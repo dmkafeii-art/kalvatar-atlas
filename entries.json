@@ -11913,18 +11913,26 @@
   "category": "place",
   "region": "Northern Frontier",
   "subtitle": "A truce in the water",
-  "summary": "Terraced mineral hot springs near Bastion, protected by an iron custom of peace.",
+  "summary": "Terraced mineral hot springs on the hillside near Bastion, kept by an iron custom: no steel is drawn at the springs, and even a blood-feud pauses in the water.",
   "sections": [
    {
-    "title": "The place",
+    "title": "The springs",
     "paragraphs": [
-     "No steel is drawn at the springs. Even a blood-feud pauses while its enemies share the water."
+     "On the hillside below Bastion, a stair of terraced pools steams in the cold. The water comes up hot from the rock, tastes of iron and salt, and runs from pool to pool down the slope, cooler at each step, until it reaches the bottom terrace warm enough to sit in all winter. The stone around the pools is stained red and white with the minerals, and the steam can be seen from the walls of Bastion on a cold morning."
     ]
    },
    {
-    "title": "Seeing it",
+    "title": "The custom",
     "paragraphs": [
-     "Terraced pools steam on the hillside near Bastion, and the water tastes of iron and salt. Anyone may bathe; no one may draw steel. Old enemies have been seen sharing a pool in silence and leaving by different roads."
+     "No steel is drawn at the Soldiers’ Rest. Anyone may bathe, of any house or none, and nobody may draw a blade, aim a gun, or raise a hand while they are in the water or on the terraces. Even a blood-feud pauses there: old enemies have been seen sharing a pool in silence and leaving by different roads.",
+     "The custom is older than anyone’s grandfather, and nobody wrote it down; nobody has needed to. The Frontier says the springs keep it themselves."
+    ]
+   },
+   {
+    "title": "Who comes",
+    "paragraphs": [
+     "Soldiers off the wall, with old wounds that ache in the Murk; veterans who came back to the north and never quite left the war; Hunters between contracts; drovers down from Northreach; and the quiet ones who come to sit across the water from someone they cannot speak to anywhere else. Bastion’s garrison bathes on Restday, by long habit, and the town’s healers send the sick to the lower pools.",
+     "Weapons are left at the stone shelf by the path, where anyone could take them and no one does."
     ]
    },
    {
@@ -11942,6 +11950,14 @@
    [
     "Kind",
     "Natural wonder"
+   ],
+   [
+    "Near",
+    "Bastion"
+   ],
+   [
+    "The custom",
+    "no steel drawn, by anyone, for any reason"
    ]
   ],
   "source": "Bible Lite · §2, Natural Wonders",
@@ -11953,7 +11969,9 @@
   "related": [
    "northern-frontier",
    "hospitality",
-   "tarvan"
+   "tarvan",
+   "bastion",
+   "house-faust"
   ],
   "illustration": {
    "src": "assets/scenes/soldiers-rest-painterly-v1-960.webp",
@@ -12420,18 +12438,31 @@
   "category": "place",
   "region": "The Sea",
   "subtitle": "Pillars at low water",
-  "summary": "Orka-era pillars that emerge from the open sea at low tide.",
+  "summary": "A line of Orka-era pillars that rises out of the open sea at low tide. Every chart marks it, every captain gives it a wide berth, and at King Tide the Hollow Song is said to echo up the stone.",
   "sections": [
    {
-    "title": "The place",
+    "title": "The pillars",
     "paragraphs": [
-     "Charts mark them, but captains do not linger. At King Tide the Hollow Song is said to echo up the stone."
+     "At low tide a line of carved pillars rises out of the open sea, far from any island, crusted with shell and weed. There are more than forty of them, standing in two straight rows, and the carvings on them are Orka work: bands of glyphs, worn smooth on the seaward side, and faces near the tops that the gulls will not sit on.",
+     "At high tide only the tops show, and then only in a calm. In a swell the Colonnade disappears altogether, which is why every chart marks it and every captain counts the bells when they pass."
     ]
    },
    {
-    "title": "Seeing it",
+    "title": "The Hollow Song",
     "paragraphs": [
-     "At low tide a line of carved pillars rises out of the open sea, crusted with shell. Every chart marks it, every captain gives it a wide berth, and nobody fishes in its shadow."
+     "At the King Tide, when the sea draws back farther than at any other time, sailors who have been near the Colonnade say they heard the **Hollow Song** echo up the stone: a low sound under the water, like a great voice singing in an empty hall, that carried for miles. Nobody who has heard it wanted to stay to hear the end."
+    ]
+   },
+   {
+    "title": "What is down there",
+    "paragraphs": [
+     "Some captains say the pillars are the roof-posts of a hall, and that the hall is still down there, under the sand, with its doors shut. Divers who have gone down a little way say the pillars go down a long way further than a diver can. Nobody has gone down to the bottom, and the Chartwrights have filed the place under *mark and avoid*."
+    ]
+   },
+   {
+    "title": "Sailing past",
+    "paragraphs": [
+     "Captains give it a mile. Crews do not whistle within sight of it, and nobody fishes in its shadow. Old helmsmen touch the rail and say nothing when it comes in view; young ones laugh, the first time."
     ]
    },
    {
@@ -12449,18 +12480,28 @@
    [
     "Kind",
     "Natural wonder"
+   ],
+   [
+    "Seen",
+    "at low tide"
+   ],
+   [
+    "Built by",
+    "the Orka, before the islands were the islands"
    ]
   ],
   "source": "Bible Lite · §2, Natural Wonders",
   "epigraph": {
-   "quote": "Mark it on the chart, give it a mile, and don't fish in its shadow. My grandfather did, once.",
+   "quote": "Mark it on the chart, give it a mile, and don’t fish in its shadow. My grandfather did, once.",
    "by": "An old helmsman"
   },
   "aliases": [],
   "related": [
    "orcs",
    "below",
-   "king-tide"
+   "king-tide",
+   "orka",
+   "ulgrenn-the-hollow-song"
   ],
   "illustration": {
    "src": "assets/scenes/drowned-colonnade-painterly-v1-960.webp",
@@ -14994,12 +15035,31 @@
   "category": "place",
   "region": "Central Heartland",
   "subtitle": "Quiet, prosperous, and watchful",
-  "summary": "Briarcrown is the seat of House Silverthorn, a fortified town on a hill above the eastern shore.",
+  "summary": "The seat of House Silverthorn, a walled town on a hill above the eastern shore: quiet, prosperous, discreet, and watching everything.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The town",
     "paragraphs": [
-     "Briarcrown is quiet, prosperous, and watchful, with a reputation for discretion that is nearly a crime in itself. Its houses have high walls and silent gardens, and the Silverthorn spies keep a register of every visitor to the Heartland's shadow markets. The house's rivalry with House Alastor is cold and deep. Neither trusts the other, and both trade in secrets for a living."
+     "Briarcrown sits on a hill above the eastern shore, behind a wall that is older and higher than any danger the town has faced. It is quiet, prosperous, and orderly. Its houses have high walls and silent gardens, its streets are swept before dawn, and its people have a reputation for discretion that is nearly a crime in itself.",
+     "Nothing loud happens in Briarcrown. Markets are held behind walls, quarrels are settled in gardens, and a visitor who raises his voice in the street is looked at, once, by everyone, and remembers it."
+    ]
+   },
+   {
+    "title": "The Quiet Knife",
+    "paragraphs": [
+     "Briarcrown is the seat of **House Silverthorn**, the Quiet Knife, a discreet house of arcane spies and quiet operators. Its spies keep a register of every visitor to the Heartland’s shadow markets, and most of the visitors know it. The house trades in secrets for a living, and Briarcrown is where the secrets are kept."
+    ]
+   },
+   {
+    "title": "Visiting Briarcrown",
+    "paragraphs": [
+     "Visitors give their names at the gate, and the gate writes them down. Nobody asks a visitor’s business twice; nobody needs to. The inns are clean and expensive, the wine is good, and the walls are thick. Anyone who wants to be overheard in Briarcrown has only to say something in the inn’s common room. Anyone who does not want to be overheard should not come."
+    ]
+   },
+   {
+    "title": "The cold rivalry",
+    "paragraphs": [
+     "Silverthorn’s rivalry with **House Alastor**, the Rose House, is cold and deep. Both houses deal in shadows, and neither trusts the other an inch. Briarcrown and the Rose House’s gardens are a day apart by sea, and the Heartland says the two houses spend more on watching each other than on watching anyone else."
     ]
    }
   ],
@@ -15007,6 +15067,18 @@
    [
     "Region",
     "The Central Heartland"
+   ],
+   [
+    "House",
+    "Silverthorn, the Quiet Knife"
+   ],
+   [
+    "Head",
+    "Lord Silas Silverthorn"
+   ],
+   [
+    "Colors",
+    "a silver thorn-branch on midnight blue"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -15016,6 +15088,10 @@
    "house-alastor",
    "noble-houses"
   ],
+  "epigraph": {
+   "quote": "Spoken Soft, Cut Deep.",
+   "by": "The motto of House Silverthorn"
+  },
   "translations": {
    "es": "complete"
   }
@@ -15116,12 +15192,27 @@
   "category": "place",
   "region": "Central Heartland",
   "subtitle": "Three working towns of the Heartland",
-  "summary": "Easthold is the fishing port of the east coast, with its fleets, herb-gardens, and seafood markets.",
+  "summary": "Three working towns of the Heartland: Easthold, the fishing port of the east coast; Westwatch, the mining town of the western heights; and Pearl Groove, the lagoon of the pearl-clans and the Bell House.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Easthold",
     "paragraphs": [
-     "Westwatch is the mining town of the western heights, its quarries and coal-pits supplying the Heartland's stone and fuel. Pearl Groove is a shallow lagoon of pearl-clans, where the divers work the beds under the watchful eyes of the Belmaris house and its bell-mistress. The pearls and the murex-dyed reefpurple are the region's most exclusive exports, and the Coral Kingdoms' sound-trade passes through the Groove on the way to the Congress."
+     "Easthold is the fishing port of the Heartland’s east coast, facing the Coral Kingdoms. Its fleets go out before dawn and its seafood markets are the loudest in the Heartland by mid-morning; behind the town, its herb-gardens climb the slopes in terraces, and the whole port smells of salt and thyme. Half the fish and most of the herbs on Goldwind’s tables come from Easthold.",
+     "Easthold remembers the **Breakwater** of 91 EC, when an Armada squadron held its harbor closed under a Council writ in the Plague of the Burning Sea, and the town would not be closed. It is also the home port of the old Tidecaller **Ondrel Greywake**, who read the moons for the Concord for thirty years, and the fishers still ask his blessing before the season."
+    ]
+   },
+   {
+    "title": "Westwatch",
+    "paragraphs": [
+     "Westwatch is the mining town of the western heights, on the mountainous edge of the Heartland. Its quarries and coal-pits supply the Heartland’s stone and fuel, and its smiths turn the rest into tools. It is a hard, sooty, practical town, and proud of all three.",
+     "Westwatch’s other craft is louder: the **Lowe founders** cast the great harbor-bells for House Belmaris, and when a new bell is tested, the whole valley hears it."
+    ]
+   },
+   {
+    "title": "Pearl Groove",
+    "paragraphs": [
+     "Pearl Groove is a shallow, warm lagoon where the **Gennet pearl-clans** dive the beds, taking Belmaris bells down and bringing pearls up. It is the seat of **House Belmaris**, the Bell House, and its Bell-Mistress, **Orlaine Belmaris**, who has never once raised her voice and is heard across any room.",
+     "The Groove’s pearls and the murex-dyed reefpurple are the region’s most exclusive exports, and the Coral courts’ **sound-trade** comes through the Groove on its way to the Congress: the deep courts buy bells, music, and song, and pay in pearls, kelp-silk, and reefpurple. On a still night, the divers say, you can hear the courts listening."
     ]
    }
   ],
@@ -15129,6 +15220,18 @@
    [
     "Region",
     "The Central Heartland"
+   ],
+   [
+    "Easthold",
+    "seafood and herbs, on the east coast"
+   ],
+   [
+    "Westwatch",
+    "stone and coal, in the western heights"
+   ],
+   [
+    "Pearl Groove",
+    "pearls, bells, and the Coral sound-trade"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -15141,8 +15244,16 @@
    "breakwater",
    "heartland",
    "concord",
-   "plague-of-the-burning-sea"
+   "plague-of-the-burning-sea",
+   "ondrel-greywake",
+   "trade-of-the-coral-courts",
+   "house-pelagar",
+   "coral-kingdoms"
   ],
+  "epigraph": {
+   "quote": "Goldwind talks. Easthold feeds it, Westwatch warms it, and the Groove makes it sound pretty.",
+   "by": "A Heartland carter"
+  },
   "translations": {
    "es": "complete"
   }
@@ -15153,12 +15264,32 @@
   "category": "place",
   "region": "Central Heartland",
   "subtitle": "The white towers of the deathless",
-  "summary": "Elyria is the elven hold of House Caelvaron, the only major seat ruled by the deathless.",
+  "summary": "The elven hold of House Caelvaron in the eastern hills, white and pale-green towers among ancient trees: the only major seat ruled by the deathless, and the most patient court in the islands.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The hold",
     "paragraphs": [
-     "Elyria’s towers are white and pale green, set among ancient trees on the eastern hills. The Caelvaron rulers rotate on the Hundred-Year Cycle, and the Elyria court is the most patient and least hurried in the Heartland. The elves of Elyria remember grudges older than the Charter, and the court keeps records that the Council would give much to read."
+     "Elyria stands on the eastern hills of the Heartland, among trees that were old when the Exodus fleets came in. Its towers are white and pale green, grown as much as built, and the paths between them wind through the trees rather than through streets. From the sea it is a glimpse of white through green, and from inside it is very quiet.",
+     "The lands around it, the Elderwood, are kept wild on purpose, and the house’s rangers keep them so. A road reaches the hold from the coast; no road reaches it from anywhere else, and the elves like it that way."
+    ]
+   },
+   {
+    "title": "The Hundred-Year Throne",
+    "paragraphs": [
+     "House Caelvaron is bound to the Hundred-Year Cycle: ten years in the Faewild for every hundred in the world. The house rotates its rulers every century, so that one of them is always away and one always at home, and Elyria has had fewer heads in the life of the islands than a human house has in a generation.",
+     "Its head is **Lady Elyria Caelvaron**, immortal, serene, and centuries deep. The court around her is the most patient and least hurried in the Heartland. It answers letters in seasons, settles quarrels in decades, and remembers grudges older than the Charter."
+    ]
+   },
+   {
+    "title": "The court’s memory",
+    "paragraphs": [
+     "*We Remember* is the house’s motto and its work. The court keeps records that the Council would give much to read: histories of the Exodus, of the Landing, and of every house’s promises, kept and broken. Its bards keep the house’s memory in verse, and its grudges with it. A guest who gives the court a fact it did not know is remembered kindly; a guest who gives it a lie is remembered longer."
+    ]
+   },
+   {
+    "title": "Visiting",
+    "paragraphs": [
+     "Elyria receives guests with great courtesy and very little hurry. A visitor is housed, fed, and asked nothing on the first day; on the second, someone asks what they came for; on the third, the court decides whether it heard. Envoys from the University and House Starborn come and go on the court’s long business, and are the visitors it likes best."
     ]
    }
   ],
@@ -15166,6 +15297,18 @@
    [
     "Region",
     "The Central Heartland"
+   ],
+   [
+    "House",
+    "Caelvaron, the Hundred-Year Throne"
+   ],
+   [
+    "Head",
+    "Lady Elyria Caelvaron"
+   ],
+   [
+    "Colors",
+    "white and pale green, a rising sun split by a silver leaf"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -15174,8 +15317,15 @@
    "house-caelvaron",
    "cycle",
    "heartland",
-   "council"
+   "council",
+   "faewild",
+   "house-starborn",
+   "university"
   ],
+  "epigraph": {
+   "quote": "We Remember.",
+   "by": "The motto of House Caelvaron"
+  },
   "translations": {
    "es": "complete"
   }
@@ -16722,12 +16872,33 @@
   "category": "place",
   "region": "Southern Wilds",
   "subtitle": "The last Council town",
-  "summary": "Zal'Kareth is the last Council town on the southwestern edge of the Wilds, a fortified river-port beyond which the Council's maps go blank.",
+  "summary": "The last Council town on the southwestern edge of the Wilds: a walled river-port of looters, buyers, and guards paid to look away, beyond which the Council’s maps go blank.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The last town",
     "paragraphs": [
-     "Zal'Kareth is the home of the Ninth Shovel, the grave-robbers and ruin-looters who feed the Quiet Auction with Orka relics and native sacred things. The Ninth Shovel is at war with the Reclaimers, the Sacred Flame, and anyone else who stands in the way of the next treasure. The town's walls are high, and its guard is paid well to look away from what comes up the river at night."
+     "Zal'Kareth is a fortified river-port on the southwestern edge of the Wilds, and the last town in the south that pays Council dues. Its walls are high and its gates shut at dusk. Beyond it the interior is ruins and tribal strongholds, and the Council’s maps go blank.",
+     "Ask in any southern port about the far reaches beyond Zal'Kareth, and you will get the same few stories, told with the same uneasy laugh."
+    ]
+   },
+   {
+    "title": "The Ninth Shovel",
+    "paragraphs": [
+     "Zal'Kareth is the home of **the Ninth Shovel**, the grave-robbers and ruin-looters who feed the Quiet Auction with Orka relics and native sacred things. They are led by **Half-Hand Dorrin**, who has lost a finger to every curse he ever tripped, and who still has, by his own count, six more to spend.",
+     "The Shovel is at war with the Reclaimers, the Sacred Flame, and anyone else who thinks some doors should stay shut. In Zal'Kareth, that war is fought in the taverns, at the auction-tables, and occasionally in the street, and the town’s guard is very good at arriving afterward."
+    ]
+   },
+   {
+    "title": "Up the river",
+    "paragraphs": [
+     "The river is Zal'Kareth’s road and its living. Down it comes timber, jade, hides, and whatever the Shovel has dug up; up it go powder, steel, and the boats of anyone foolish or brave enough to go and look. The guard is paid well to look away from what comes up the river at night, and earns every coin of it.",
+     "Native traders come down to the river-market at the new moon, and leave before dawn. They will sell, and they will buy, and they will not say where they came from."
+    ]
+   },
+   {
+    "title": "Who you meet",
+    "paragraphs": [
+     "Looters with new money, and looters with new curses. Buyers for the Quiet Auction, who never give their real names. Sacred Flame wardens watching the gates. Boatmen who will take you upriver for a price, and fewer who will promise to bring you back."
     ]
    }
   ],
@@ -16735,6 +16906,14 @@
    [
     "Region",
     "The Southern Wilds"
+   ],
+   [
+    "Known for",
+    "the Ninth Shovel, ruin-looting, and the river trade"
+   ],
+   [
+    "Beyond it",
+    "ruins, tribal strongholds, and blank map"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -16746,8 +16925,14 @@
    "orcs",
    "southern-movements",
    "jakupur",
-   "sacred-flame"
+   "sacred-flame",
+   "orka",
+   "golgarma"
   ],
+  "epigraph": {
+   "quote": "Upriver, the map stops. The river doesn’t.",
+   "by": "A Zal'Kareth boatman"
+  },
   "translations": {
    "es": "complete"
   }
@@ -40837,16 +41022,56 @@
   "category": "place",
   "region": "Southern Wilds",
   "subtitle": "An independent trading island",
-  "summary": "Merchant ships share Kaskan’s bay with patrol vessels, while aurocs carry riders and loads ashore.",
+  "summary": "An independent trading island and a neutral port, rich in gold, ruled by a regent who weighs every offer against the island’s freedom, with a fleet of its own to make the point.",
   "sections": [
    {
-    "title": "The regent’s harbor",
+    "title": "The neutral port",
     "paragraphs": [
-     "Kaskan’s gold mines and trade in goods from across the region have paid for a private army and a fleet of roughly nine vessels. At least three guard the bay. Regent Hugo Goldvein governs the island as a neutral port, and riding and working aurocs are part of daily life."
+     "Kaskan belongs to no Flag and answers to no house, and it has kept it that way by being too useful to quarrel with. Its bay is wide and safe, its harbor dues are fair and always collected, and its regent will deal with anyone who keeps the peace inside the breakwater. Council traders, southern houses, Pocchin traders, and the occasional Imperial officer all tie up at the same quays, and the patrol boats make sure they stay polite to one another."
+    ]
+   },
+   {
+    "title": "Gold and aurocs",
+    "paragraphs": [
+     "The island’s wealth is gold, from the mines in its hills, and trade in goods from across the region. The gold pays for everything else, the private army and the fleet among them. Ashore, Kaskan runs on aurocs: great horned cattle that carry riders in the hills and haul ore-carts and cargo on the quays, and every child on the island learns to ride one before they learn to swim."
+    ]
+   },
+   {
+    "title": "The regent’s fleet",
+    "paragraphs": [
+     "Kaskan keeps a private army and a fleet of about nine ships, at least three of which are always on the bay. They are not pirates and not the Armada, and the regent is careful never to let either of those mistakes be made. They escort what pays to be escorted, they turn back what has not paid, and they make a neutral port a port that can afford to be neutral."
+    ]
+   },
+   {
+    "title": "The Goldveins",
+    "paragraphs": [
+     "**Regent Hugo Goldvein** rules the island, and weighs every offer against its independence: a treaty is worth signing only if Kaskan is still Kaskan afterward. His son, **Viktor Goldvein**, is quick, relaxed, and well aware of his own talents, and is the first person most important visitors meet.",
+     "Visitors who need to know who matters on the island ask **Rhal**, Imperial-born and long settled, who keeps a tavern on the harbor and knows which introductions are worth asking for."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Region",
+    "The Southern Wilds"
+   ],
+   [
+    "Rule",
+    "Regent Hugo Goldvein"
+   ],
+   [
+    "Wealth",
+    "gold mines and regional trade"
+   ],
+   [
+    "Fleet",
+    "about nine ships, at least three on the bay"
+   ],
+   [
+    "Known for",
+    "aurocs, ridden and worked"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -40856,6 +41081,10 @@
    "rhal",
    "aurocs"
   ],
+  "epigraph": {
+   "quote": "Everyone is welcome in Kaskan. Everyone pays the harbor dues. Everyone leaves when they are asked.",
+   "by": "The regent’s harbor notice"
+  },
   "translations": {
    "es": "complete"
   }
@@ -40866,23 +41095,70 @@
   "category": "place",
   "region": "Southern Wilds",
   "subtitle": "Island of Slatemouth and Blackstone",
-  "summary": "A southern island where the wealth beneath the rock has shaped the politics above it.",
+  "summary": "A southern island of black rock, whose Blackstone Mines are one of the three great sources of Krysta in the islands, and whose merchant lord has called himself its king.",
   "sections": [
    {
-    "title": "The mines and the crown",
+    "title": "The island",
     "paragraphs": [
-     "The Blackstone Mines are a major source of Krysta. In Slatemouth, merchants and sailors feel the reach of Lord Hadros Kelloran, whose claim to a crown put the island at the center of a dispute over who gets to rule it."
+     "Monumak is a hard, dark island in the southern waters, all slate cliffs and scrub, with one good harbor at Slatemouth and very little worth farming. It would be nobody’s prize but for what is under it. The black rock of its hills runs deep, and the deeper the miners go, the more it glitters.",
+     "The island lives on its mines and its port. The miners’ towns climb the hills above the pits, the port takes everything they bring down, and the rest of Monumak is goat-paths, slate-quarries, and a few fishing coves that have never had to decide whose side they are on."
+    ]
+   },
+   {
+    "title": "The Blackstone Mines",
+    "paragraphs": [
+     "The Blackstone Mines are one of the three great sources of Krysta in the islands, with the Darlath mines under Everfall and the southern workings near Karn Sorroch. The ore comes out black and glittering, is crushed and washed in the pits, and goes down to Slatemouth in locked carts. Whoever holds the mines holds a share of the Registry’s trade, and a great deal of everyone else’s attention.",
+     "The galleries are deep, hot, and dangerous, and the Blackstone crews are proud of it. They mark every year of work with a black bead on a cord at the wrist, and a miner with a full cord buys his own drinks for the rest of his life."
+    ]
+   },
+   {
+    "title": "The king of Monumak",
+    "paragraphs": [
+     "**Hadros Kelloran** made his fortune as a merchant lord, buying into the mines and the port until there was little left on the island that did not pay him. Then he styled himself king of Monumak, and held a masquerade for his own coronation, with guests from half the great houses of the islands.",
+     "The Council calls him a merchant lord with ideas. The miners who live on his wages call him what he pays them to, mostly. The island is quieter than it was in the year of the crown, but nobody on Monumak has forgotten the unrest in Slatemouth, or decided yet how it ends."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Kelloran has sent to the Council for a seat, and to the Imperium for a treaty, in the same month. Whichever answers first gets the mines.” (heard in Slatemouth)",
+     "“They broke into an old gallery under the third pit, and the ore in it was already cut.” (heard in Slatemouth)"
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Region",
+    "The Southern Wilds"
+   ],
+   [
+    "Port",
+    "Slatemouth"
+   ],
+   [
+    "Wealth",
+    "Krysta, from the Blackstone Mines"
+   ],
+   [
+    "Rule",
+    "Hadros Kelloran, merchant lord, who calls himself king"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
    "southern-wilds",
    "ironport",
-   "hadros-morvain"
+   "hadros-morvain",
+   "krysta",
+   "arcane-registry",
+   "veyren-quill",
+   "everfall"
   ],
+  "epigraph": {
+   "quote": "The rock here is black all the way down, and the deeper you go, the more it glitters.",
+   "by": "A Blackstone miner"
+  },
   "translations": {
    "es": "complete"
   }
@@ -40893,23 +41169,66 @@
   "category": "place",
   "region": "Southern Wilds",
   "subtitle": "A port on Monumak",
-  "summary": "On Monumak, Slatemouth brings merchants, sailors and smugglers into the same streets.",
+  "summary": "Monumak’s port, where merchants, sailors, and smugglers share the same steep streets, and where the island’s crown was fought over in the taverns before it was fought over anywhere else.",
   "sections": [
    {
-    "title": "Around the port",
+    "title": "The port",
     "paragraphs": [
-     "The Gull’s Rest and the Rusty Bucket are landmarks from the party’s time in town. The city was also the setting for much of the unrest around Hadros Kelloran’s attempt to establish his kingdom."
+     "Slatemouth is built of the island’s own stone: slate roofs, slate steps, and slate quays worn smooth by a century of ore-carts. The town climbs from the harbor in tight terraces, and every street ends either at the water or at a wall. The ore comes down from the Blackstone Mines in locked carts and goes out in locked holds, and everything else that moves through the port moves in the spaces between.",
+     "Merchants, sailors, and smugglers share the same streets, and in Slatemouth they are often the same people. The customs-house is the largest building on the quay, and the second-busiest."
+    ]
+   },
+   {
+    "title": "The Gull’s Rest and the Rusty Bucket",
+    "paragraphs": [
+     "The town’s two landmarks are its two taverns. **The Gull’s Rest** sits halfway up the hill, with a view of the harbor and a landlady who knows every captain’s credit; it is where factors meet, contracts are signed, and the island’s gentry drink when they want to be seen.",
+     "**The Rusty Bucket** is on the quay itself, below the tide-line in a bad winter, and it is where everything the Gull’s Rest will not discuss gets discussed. It has never been closed by the customs-house, which tells you most of what you need to know about the customs-house."
+    ]
+   },
+   {
+    "title": "The year of the crown",
+    "paragraphs": [
+     "When Hadros Kelloran styled himself king of Monumak, Slatemouth was where the island argued about it. There were Kelloran’s men, who were paid to cheer; there were the miners’ crews, who thought the mines belonged to the people who dug them; there were Council factors who thought the whole thing was a joke until it was not; and there were the smugglers, who wanted to know whose permits they would need next year. The unrest is over. The arguments are not."
+    ]
+   },
+   {
+    "title": "Who you meet",
+    "paragraphs": [
+     "Mine factors and ore-buyers; slate-cutters from the quarries; sailors off the ore-hulks; and the smuggler-brokers who pass through on their way to everywhere, **Veyren Quill** the most charming of them. If you need something that is not on a manifest, the Rusty Bucket will know who to ask, and the Gull’s Rest will pretend it does not."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Region",
+    "The Southern Wilds"
+   ],
+   [
+    "Island",
+    "Monumak"
+   ],
+   [
+    "Known for",
+    "Krysta ore, slate, and smugglers"
+   ],
+   [
+    "Landmarks",
+    "the Gull’s Rest and the Rusty Bucket"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
    "monumak",
    "hadros-morvain",
-   "veyren-quill"
+   "veyren-quill",
+   "krysta",
+   "undertow"
   ],
+  "epigraph": {
+   "quote": "In Slatemouth everyone is a merchant. Some of them have permits.",
+   "by": "A Council factor"
+  },
   "translations": {
    "es": "complete"
   }

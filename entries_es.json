@@ -8830,7 +8830,7 @@
  "soldiers-rest": {
   "gloss": "The Soldiers’ Rest",
   "subtitle": "Una tregua en el agua",
-  "summary": "Manantiales termales minerales en terrazas cerca de Bastión, protegidos por una férrea costumbre de paz.",
+  "summary": "Manantiales termales minerales en terrazas en la ladera cerca de Bastión, guardados por una costumbre de hierro: en los manantiales no se desenvaina el acero, y hasta una venganza de sangre se detiene en el agua.",
   "epigraph": {
    "quote": "Me senté en el agua frente al hombre que mató a mi hermano. No dijimos nada. Después los dos nos fuimos a casa.",
    "by": "Un veterano de la Frontera"
@@ -8843,20 +8843,36 @@
    [
     "Tipo",
     "Maravilla natural"
+   ],
+   [
+    "Cerca de",
+    "[[Bastión|Bastion]]"
+   ],
+   [
+    "La costumbre",
+    "no se desenvaina el acero, nadie, por ningún motivo"
    ]
   ],
   "title": "El Descanso de los Soldados",
   "sections": [
    {
-    "title": "El lugar",
+    "title": "Los manantiales",
     "paragraphs": [
-     "En los manantiales no se desenvaina el acero. Hasta una venganza de sangre se detiene mientras sus enemigos comparten el agua."
+     "En la ladera bajo Bastión, una escalera de pozas en terrazas humea en el frío. El agua sube caliente de la roca, sabe a hierro y a sal, y corre de poza en poza ladera abajo, más fresca en cada escalón, hasta llegar a la terraza de abajo lo bastante tibia para sentarse en ella todo el invierno. La piedra alrededor de las pozas está manchada de rojo y blanco por los minerales, y el vapor se ve desde las murallas de Bastión en una mañana fría."
     ]
    },
    {
-    "title": "Verlo",
+    "title": "La costumbre",
     "paragraphs": [
-     "Pozas en terrazas humean en la ladera cerca de [[Bastión|Bastion]], y el agua sabe a hierro y a sal. Cualquiera puede bañarse; nadie puede desenvainar el acero. Se ha visto a viejos enemigos compartir una poza en silencio y salir por caminos distintos."
+     "En el [[Descanso de los Soldados|Soldiers’ Rest]] no se desenvaina el acero. Cualquiera puede bañarse, de cualquier casa o de ninguna, y nadie puede sacar una hoja, apuntar un arma ni levantar la mano mientras está en el agua o en las terrazas. Hasta una venganza de sangre se detiene ahí: se ha visto a viejos enemigos compartir una poza en silencio e irse por caminos distintos.",
+     "La costumbre es más vieja que el abuelo de cualquiera, y nadie la escribió; nadie ha tenido necesidad. La [[Frontera|Frontier]] dice que los manantiales la hacen cumplir solos."
+    ]
+   },
+   {
+    "title": "La costumbre",
+    "paragraphs": [
+     "Soldados de la muralla, con heridas viejas que duelen en la [[Bruma|Murk]]; veteranos que volvieron al norte y nunca terminaron de dejar la guerra; [[Cazadores|Hunters]] entre un contrato y otro; arrieros que bajan de [[Confín del Norte|Northreach]]; y los callados, que vienen a sentarse frente a alguien al otro lado del agua con quien no pueden hablar en ningún otro lugar. La guarnición de Bastión se baña en [[Reposadía|Restday]], por costumbre vieja, y los curanderos del pueblo mandan a los enfermos a las pozas de abajo.",
+     "Las armas se dejan en la repisa de piedra junto al sendero, donde cualquiera podría llevárselas y nadie lo hace."
     ]
    },
    {
@@ -9211,9 +9227,9 @@
  "drowned-colonnade": {
   "gloss": "The Drowned Colonnade",
   "subtitle": "Pilares con la marea baja",
-  "summary": "Pilares de la época orka que salen del mar abierto con la marea baja.",
+  "summary": "Una hilera de pilares de la era orka que asoma del mar abierto con la marea baja. Todas las cartas la marcan, todos los capitanes le dan un rodeo amplio, y en la Marea Rey dicen que la Canción Hueca resuena por la piedra.",
   "epigraph": {
-   "quote": "Márcalo en la carta, dale una milla y no pesques a su sombra. Mi abuelo lo hizo, una vez.",
+   "quote": "Márcala en la carta, dale una milla y no pesques a su sombra. Mi abuelo lo hizo, una vez.",
    "by": "Un viejo timonel"
   },
   "facts": [
@@ -9224,20 +9240,41 @@
    [
     "Tipo",
     "Maravilla natural"
+   ],
+   [
+    "Se ve",
+    "con la marea baja"
+   ],
+   [
+    "Construida por",
+    "los orka, antes de que las islas fueran las islas"
    ]
   ],
   "title": "La Columnata Ahogada",
   "sections": [
    {
-    "title": "El lugar",
+    "title": "Los pilares",
     "paragraphs": [
-     "Las cartas los marcan, pero los capitanes no se quedan. Se dice que en la [[Marea Rey|King Tide]] la [[Canción Hueca|Hollow Song]] sube haciendo eco por la piedra."
+     "Con la marea baja, una hilera de pilares tallados asoma del mar abierto, lejos de cualquier isla, cubierta de conchas y algas. Son más de cuarenta, en dos filas rectas, y las tallas son trabajo orka: bandas de glifos, gastadas del lado del mar, y caras cerca de la punta en las que las gaviotas no se posan.",
+     "Con la marea alta solo se ven las puntas, y solo con calma. Con mar de fondo la Columnata desaparece del todo, y por eso todas las cartas la marcan y todos los capitanes cuentan las campanas al pasar."
     ]
    },
    {
-    "title": "Verlo",
+    "title": "La Canción Hueca",
     "paragraphs": [
-     "Con la marea baja se alza del mar abierto una fila de pilares tallados, cubiertos de conchas. Todas las cartas la marcan, todos los capitanes la rodean de lejos, y nadie pesca a su sombra."
+     "En la [[Marea Rey|King Tide]], cuando el mar se retira más que en cualquier otro momento, los marineros que han estado cerca de la Columnata dicen que oyeron la **[[Canción Hueca|Hollow Song]]** resonar por la piedra: un sonido bajo bajo el agua, como una gran voz cantando en una sala vacía, que se oía a millas. Nadie que la haya oído quiso quedarse a oír el final."
+    ]
+   },
+   {
+    "title": "Lo que hay ahí abajo",
+    "paragraphs": [
+     "Algunos capitanes dicen que los pilares son los postes del techo de una sala, y que la sala sigue ahí abajo, bajo la arena, con las puertas cerradas. Los buzos que han bajado un poco dicen que los pilares siguen hacia abajo mucho más de lo que un buzo puede bajar. Nadie ha llegado al fondo, y los [[Cartógrafos|Chartwrights]] archivaron el lugar bajo *marcar y evitar*."
+    ]
+   },
+   {
+    "title": "Al pasar",
+    "paragraphs": [
+     "Los capitanes le dan una milla. Las tripulaciones no silban a la vista de ella, y nadie pesca a su sombra. Los timoneles viejos tocan la borda y no dicen nada cuando aparece; los jóvenes se ríen, la primera vez."
     ]
    },
    {
@@ -11153,19 +11190,54 @@
  "briarcrown": {
   "gloss": "Briarcrown",
   "subtitle": "Tranquila, próspera y atenta",
-  "summary": "Corona de Zarzas es la sede de la Casa Espinaplata, un pueblo fortificado en una colina sobre la costa del este.",
+  "summary": "La sede de la Casa Espinaplata, un pueblo amurallado sobre un cerro encima de la costa este: tranquilo, próspero, discreto, y atento a todo.",
   "facts": [
    [
     "Región",
     "El [[Corazón Central|Central Heartland]]"
+   ],
+   [
+    "Casa",
+    "[[Espinaplata|Silverthorn]], el [[Cuchillo Callado|Quiet Knife]]"
+   ],
+   [
+    "Cabeza",
+    "[[Señor|Lord]] Silas Espinaplata"
+   ],
+   [
+    "Colores",
+    "una rama de espino de plata sobre azul de medianoche"
    ]
   ],
   "title": "Corona de Zarzas",
+  "epigraph": {
+   "quote": "Habla suave, corta hondo.",
+   "by": "El lema de la Casa Espinaplata"
+  },
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El pueblo",
     "paragraphs": [
-     "[[Corona de Zarzas|Briarcrown]] es tranquila, próspera y atenta, con una fama de discreción que casi es un delito en sí misma. Sus casas tienen muros altos y jardines callados, y los espías [[Espinaplata|Silverthorn]] llevan un registro de cada visitante de los [[mercados de sombra|shadow markets]] del [[Corazón|Heartland]]. La rivalidad de la casa con la Casa Alastor es fría y honda. Ninguna confía en la otra, y las dos viven de comerciar secretos."
+     "[[Corona de Zarzas|Briarcrown]] está en un cerro sobre la costa este, detrás de una muralla más vieja y más alta que cualquier peligro que el pueblo haya enfrentado. Es tranquila, próspera y ordenada. Sus casas tienen muros altos y jardines silenciosos, sus calles se barren antes del alba, y su gente tiene una fama de discreción que casi es un delito en sí misma.",
+     "En Corona de Zarzas no pasa nada ruidoso. Los mercados se hacen detrás de muros, las peleas se arreglan en jardines, y al visitante que levanta la voz en la calle lo mira, una vez, todo el mundo, y no se le olvida."
+    ]
+   },
+   {
+    "title": "El Cuchillo Callado",
+    "paragraphs": [
+     "Corona de Zarzas es la sede de la **Casa Espinaplata**, el Cuchillo Callado, una casa discreta de espías arcanos y operadores silenciosos. Sus espías llevan un registro de cada visitante de los [[mercados de sombra|shadow markets]] del [[Corazón|Heartland]], y casi todos los visitantes lo saben. La casa vive de comerciar secretos, y Corona de Zarzas es donde se guardan los secretos."
+    ]
+   },
+   {
+    "title": "De visita en Corona de Zarzas",
+    "paragraphs": [
+     "Los visitantes dan su nombre en la puerta, y la puerta lo anota. Nadie le pregunta dos veces a un visitante a qué vino; nadie lo necesita. Las posadas son limpias y caras, el vino es bueno y los muros son gruesos. Quien quiera que lo oigan en Corona de Zarzas solo tiene que decir algo en el salón común de la posada. Quien no quiera que lo oigan, mejor que no venga."
+    ]
+   },
+   {
+    "title": "La rivalidad fría",
+    "paragraphs": [
+     "La rivalidad de Espinaplata con la **Casa Alastor**, la [[Casa de la Rosa|Rose House]], es fría y honda. Las dos casas tratan con las sombras, y ninguna se fía de la otra ni un pelo. Corona de Zarzas y los jardines de la Casa de la Rosa están a un día de distancia por mar, y el Corazón dice que las dos casas gastan más en vigilarse entre ellas que en vigilar a cualquier otro."
     ]
    }
   ]
@@ -11232,38 +11304,105 @@
  "easthold-westwatch-and-pearl-groove": {
   "gloss": "Easthold, Westwatch, and Pearl Groove",
   "subtitle": "Tres pueblos de trabajo del Corazón",
-  "summary": "Bastión del Este es el puerto pesquero de la costa del este, con sus flotas, sus huertos de hierbas y sus mercados de mariscos.",
+  "summary": "Tres pueblos de trabajo del Corazón: Bastión del Este, el puerto pesquero de la costa este; Atalaya del Oeste, el pueblo minero de las alturas del oeste; y el Surco de Perlas, la laguna de los clanes perleros y de la Casa de las Campanas.",
   "facts": [
    [
     "Región",
     "El [[Corazón Central|Central Heartland]]"
+   ],
+   [
+    "Bastión del Este",
+    "mariscos y hierbas, en la costa este"
+   ],
+   [
+    "Atalaya del Oeste",
+    "piedra y carbón, en las alturas del oeste"
+   ],
+   [
+    "El Surco de Perlas",
+    "perlas, campanas y el comercio del sonido de las cortes de coral"
    ]
   ],
   "title": "Bastión del Este, Atalaya del Oeste y el Surco de Perlas",
+  "epigraph": {
+   "quote": "Ventoro habla. Bastión del Este le da de comer, Atalaya del Oeste le da calor y el Surco hace que suene bonito.",
+   "by": "Un carretero del Corazón"
+  },
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Bastión del Este",
     "paragraphs": [
-     "[[Atalaya del Oeste|Westwatch]] es el pueblo minero de las alturas del oeste, y sus canteras y minas de carbón le dan al [[Corazón|Heartland]] su piedra y su combustible. [[Surco de Perlas|Pearl Groove]] es una laguna poco profunda de clanes perleros, donde los buzos trabajan los bancos bajo los ojos atentos de la casa Belmaris y su señora de las campanas. Las perlas y el [[púrpura de arrecife|reefpurple]], teñido con múrice, son las exportaciones más exclusivas de la región, y el comercio de sonido de los [[Reinos de Coral|Coral Kingdoms]] pasa por el Surco camino del Congreso."
+     "[[Bastión del Este|Easthold]] es el puerto pesquero de la costa este del [[Corazón|Heartland]], frente a los [[Reinos de Coral|Coral Kingdoms]]. Sus flotas salen antes del alba y sus mercados de mariscos son los más ruidosos del Corazón a media mañana; detrás del pueblo, sus huertos de hierbas suben las laderas en terrazas, y todo el puerto huele a sal y a tomillo. La mitad del pescado y casi todas las hierbas de las mesas de [[Ventoro|Goldwind]] vienen de Bastión del Este.",
+     "Bastión del Este recuerda el **[[Rompeolas|Breakwater]]** del 91 EC, cuando una escuadra de la Armada le cerró el puerto bajo una orden del [[Consejo|Council]] en la [[Peste del Mar Ardiente|Plague of the Burning Sea]], y el pueblo no se dejó cerrar. Es también el puerto de origen del viejo [[Llamamareas|Tidecaller]] **Ondrel [[Estelagrís|Greywake]]**, que leyó las lunas para la [[Concordia|Concord]] durante treinta años, y los pescadores todavía le piden su bendición antes de la temporada."
+    ]
+   },
+   {
+    "title": "Atalaya del Oeste",
+    "paragraphs": [
+     "[[Atalaya del Oeste|Westwatch]] es el pueblo minero de las alturas del oeste, en el borde montañoso del Corazón. Sus canteras y pozos de carbón le dan al Corazón su piedra y su combustible, y sus herreros convierten el resto en herramientas. Es un pueblo duro, tiznado y práctico, y orgulloso de las tres cosas.",
+     "El otro oficio de Atalaya del Oeste es más ruidoso: los **fundidores Lowe** funden las grandes campanas de puerto para la Casa Belmaris, y cuando se prueba una campana nueva, todo el valle la oye."
+    ]
+   },
+   {
+    "title": "El Surco de Perlas",
+    "paragraphs": [
+     "El [[Surco de Perlas|Pearl Groove]] es una laguna baja y tibia donde los **clanes perleros Gennet** bucean los bancos, llevando campanas de Belmaris hacia abajo y subiendo perlas. Es la sede de la **Casa Belmaris**, la Casa de las Campanas, y de su Señora de las Campanas, **Orlaine Belmaris**, que nunca ha levantado la voz y se le oye en cualquier sala.",
+     "Las perlas del Surco y la [[púrpura de arrecife|reefpurple]] teñida con múrice son las exportaciones más exclusivas de la región, y el **comercio del sonido** de las cortes de coral pasa por el Surco camino al Congreso: las cortes del fondo compran campanas, música y canto, y pagan en perlas, seda de algas y púrpura de arrecife. En una noche quieta, dicen los buzos, se oye a las cortes escuchando."
     ]
    }
   ]
  },
  "elyria": {
   "subtitle": "Las torres blancas de los que no mueren",
-  "summary": "Elyria es el bastión élfico de la Casa Caelvaron, la única gran sede gobernada por los que no mueren.",
+  "summary": "El bastión élfico de la Casa Caelvaron en los cerros del este, torres blancas y verde pálido entre árboles antiguos: la única gran sede gobernada por los que no mueren, y la corte más paciente de las islas.",
   "facts": [
    [
     "Región",
     "El [[Corazón Central|Central Heartland]]"
+   ],
+   [
+    "Casa",
+    "Caelvaron, el [[Trono de los Cien Años|Hundred-Year Throne]]"
+   ],
+   [
+    "Cabeza",
+    "[[Dama|Lady]] Elyria Caelvaron"
+   ],
+   [
+    "Colores",
+    "blanco y verde pálido, un sol naciente partido por una hoja de plata"
    ]
   ],
   "title": "Elyria",
+  "epigraph": {
+   "quote": "Recordamos.",
+   "by": "El lema de la Casa Caelvaron"
+  },
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El bastión",
     "paragraphs": [
-     "Las torres de Elyria son blancas y verde pálido, entre árboles antiguos en las colinas del este. Los gobernantes Caelvaron se turnan según el [[Ciclo de los Cien Años|Hundred-Year Cycle]], y la corte de Elyria es la más paciente y menos apurada del [[Corazón|Heartland]]. Los elfos de Elyria recuerdan rencores más viejos que la Carta, y la corte guarda registros que el [[Consejo|Council]] daría mucho por leer."
+     "Elyria se alza en los cerros del este del [[Corazón|Heartland]], entre árboles que ya eran viejos cuando llegaron las flotas del [[Éxodo|Exodus]]. Sus torres son blancas y verde pálido, tan cultivadas como construidas, y los senderos entre ellas serpentean entre los árboles y no por calles. Desde el mar es un destello blanco entre el verde, y desde adentro es muy silenciosa.",
+     "Las tierras que la rodean, el [[Bosque Antiguo|Elderwood]], se mantienen salvajes a propósito, y los guardabosques de la casa las mantienen así. Un camino llega al bastión desde la costa; ningún camino llega desde ningún otro lado, y a los elfos les gusta así."
+    ]
+   },
+   {
+    "title": "El Trono de los Cien Años",
+    "paragraphs": [
+     "La [[Casa Caelvaron|House Caelvaron]] está atada al [[Ciclo de los Cien Años|Hundred-Year Cycle]]: diez años en el [[Feérico|Faewild]] por cada cien en el mundo. La casa rota a sus gobernantes cada siglo, de modo que uno siempre está lejos y otro siempre en casa, y Elyria ha tenido menos cabezas en toda la vida de las islas que una casa humana en una generación.",
+     "Su cabeza es **Dama Elyria Caelvaron**, inmortal, serena y de siglos de hondura. La corte que la rodea es la más paciente y menos apurada del Corazón. Contesta las cartas en estaciones, resuelve las disputas en décadas y recuerda rencores más viejos que la Carta."
+    ]
+   },
+   {
+    "title": "La memoria de la corte",
+    "paragraphs": [
+     "*Recordamos* es el lema de la casa y su trabajo. La corte guarda registros que el [[Consejo|Council]] daría mucho por leer: historias del Éxodo, del [[Desembarco|Landing]] y de las promesas de cada casa, cumplidas y rotas. Sus bardos guardan en verso la memoria de la casa, y sus rencores con ella. El huésped que le da a la corte un dato que no sabía es recordado con cariño; el que le da una mentira es recordado más tiempo."
+    ]
+   },
+   {
+    "title": "De visita",
+    "paragraphs": [
+     "Elyria recibe a sus huéspedes con mucha cortesía y muy poca prisa. Al visitante se le aloja, se le alimenta y no se le pregunta nada el primer día; el segundo, alguien le pregunta a qué vino; el tercero, la corte decide si lo escuchó. Los enviados de la [[Universidad|University]] y de la Casa [[Cunaestrella|Starborn]] van y vienen por los largos asuntos de la corte, y son los visitantes que más le gustan."
     ]
    }
   ]
@@ -12443,19 +12582,52 @@
  },
  "zalkareth": {
   "subtitle": "El último pueblo del Consejo",
-  "summary": "Zal'Kareth es el último pueblo del Consejo en el borde suroeste de las Tierras Salvajes, un puerto de río fortificado más allá del cual los mapas del Consejo quedan en blanco.",
+  "summary": "El último pueblo del Consejo en el borde suroeste de las Tierras Salvajes: un puerto de río amurallado de saqueadores, compradores y guardias pagados para mirar a otro lado, más allá del cual los mapas del Consejo quedan en blanco.",
   "facts": [
    [
     "Región",
     "Las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Conocido por",
+    "la [[Novena Pala|Ninth Shovel]], el saqueo de ruinas y el comercio del río"
+   ],
+   [
+    "Más allá",
+    "ruinas, fortalezas tribales y mapa en blanco"
    ]
   ],
   "title": "Zal'Kareth",
+  "epigraph": {
+   "quote": "Río arriba, el mapa se acaba. El río no.",
+   "by": "Un botero de Zal'Kareth"
+  },
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El último pueblo",
     "paragraphs": [
-     "Zal'Kareth es el hogar de la [[Novena Pala|Ninth Shovel]], los saqueadores de tumbas y de ruinas que alimentan la [[Subasta Callada|Quiet Auction]] con reliquias orka y cosas sagradas de los pueblos nativos. La Novena Pala está en guerra con los [[Recuperadores|Reclaimers]], con la [[Llama Sagrada|Sacred Flame]] y con cualquier otro que se ponga en el camino del próximo tesoro. Los muros del pueblo son altos, y a su guardia le pagan bien para que mire para otro lado cuando algo sube por el río de noche."
+     "Zal'Kareth es un puerto de río fortificado en el borde suroeste de las [[Tierras Salvajes|Wilds]], y el último pueblo del sur que paga derechos al [[Consejo|Council]]. Sus muros son altos y sus puertas se cierran al anochecer. Más allá, el interior son ruinas y fortalezas tribales, y los mapas del Consejo quedan en blanco.",
+     "Pregunta en cualquier puerto del sur por las tierras lejanas más allá de Zal'Kareth, y te contarán las mismas pocas historias, con la misma risa incómoda."
+    ]
+   },
+   {
+    "title": "La Novena Pala",
+    "paragraphs": [
+     "Zal'Kareth es la casa de **la Novena Pala**, los ladrones de tumbas y saqueadores de ruinas que alimentan la [[Subasta Callada|Quiet Auction]] con reliquias orka y cosas sagradas de los pueblos nativos. Los guía **Dorrin [[Media Mano|Half-Hand]]**, que ha perdido un dedo con cada maldición que ha pisado, y al que todavía le quedan, según su propia cuenta, seis por gastar.",
+     "La Pala está en guerra con los [[Recuperadores|Reclaimers]], con la [[Llama Sagrada|Sacred Flame]] y con cualquiera que piense que hay puertas que deben quedarse cerradas. En Zal'Kareth, esa guerra se pelea en las tabernas, en las mesas de la subasta y de vez en cuando en la calle, y la guardia del pueblo es muy buena para llegar después."
+    ]
+   },
+   {
+    "title": "Río arriba",
+    "paragraphs": [
+     "El río es el camino de Zal'Kareth y su sustento. Por él bajan madera, jade, cueros y lo que la Pala haya desenterrado; por él suben pólvora, acero y los botes de cualquiera lo bastante tonto o valiente para ir a mirar. A la guardia se le paga bien por mirar a otro lado ante lo que sube por el río de noche, y se gana cada moneda.",
+     "Los comerciantes nativos bajan al mercado del río con la luna nueva, y se van antes del alba. Venden y compran, y no dicen de dónde vienen."
+    ]
+   },
+   {
+    "title": "A quién te encuentras",
+    "paragraphs": [
+     "Saqueadores con dinero nuevo, y saqueadores con maldiciones nuevas. Compradores de la Subasta Callada, que nunca dan su nombre verdadero. Guardianes de la Llama Sagrada vigilando las puertas. Botes que te llevan río arriba por un precio, y menos botes que te prometen traerte de vuelta."
     ]
    }
   ]
@@ -29868,6 +30040,177 @@
   ],
   "title": "La Mesa de Hierro"
  },
+ "monumak": {
+  "subtitle": "Isla de Bocapizarra y Piedranegra",
+  "summary": "Una isla del sur de roca negra, cuyas Minas de Piedranegra son una de las tres grandes fuentes de Krysta de las islas, y cuyo señor mercader se ha proclamado su rey.",
+  "epigraph": {
+   "quote": "La roca aquí es negra hasta el fondo, y cuanto más bajas, más brilla.",
+   "by": "Un minero de Piedranegra"
+  },
+  "facts": [
+   [
+    "Región",
+    "Las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Puerto",
+    "[[Bocapizarra|Slatemouth]]"
+   ],
+   [
+    "Riqueza",
+    "Krysta, de las Minas de [[Piedranegra|Blackstone]]"
+   ],
+   [
+    "Gobierno",
+    "Hadros Kelloran, señor mercader, que se llama a sí mismo rey"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La isla",
+    "paragraphs": [
+     "Monumak es una isla dura y oscura de las aguas del sur, toda acantilados de pizarra y matorral, con un solo buen puerto en Bocapizarra y muy poco que valga la pena cultivar. No sería premio de nadie si no fuera por lo que tiene debajo. La roca negra de sus cerros corre honda, y cuanto más bajan los mineros, más brilla.",
+     "La isla vive de sus minas y de su puerto. Los pueblos mineros trepan los cerros por encima de los pozos, el puerto se lleva todo lo que ellos bajan, y el resto de Monumak son sendas de cabras, canteras de pizarra y unas pocas caletas de pescadores que nunca han tenido que decidir de qué lado están."
+    ]
+   },
+   {
+    "title": "Las Minas de Piedranegra",
+    "paragraphs": [
+     "Las Minas de Piedranegra son una de las tres grandes fuentes de Krysta de las islas, junto con las minas de Darlath bajo [[Caída Eterna|Everfall]] y las explotaciones del sur cerca de Karn Sorroch. El mineral sale negro y brillante, se tritura y se lava en los pozos, y baja a Bocapizarra en carretas con candado. Quien tiene las minas tiene una parte del comercio del [[Registro|Registry]], y muchísima atención de todos los demás.",
+     "Las galerías son hondas, calientes y peligrosas, y las cuadrillas de Piedranegra están orgullosas de eso. Marcan cada año de trabajo con una cuenta negra en un cordón a la muñeca, y un minero con el cordón lleno se paga sus propios tragos el resto de su vida."
+    ]
+   },
+   {
+    "title": "El rey de Monumak",
+    "paragraphs": [
+     "**Hadros Kelloran** hizo su fortuna como señor mercader, comprando parte de las minas y del puerto hasta que quedó poco en la isla que no le pagara a él. Después se proclamó rey de Monumak, y dio una mascarada para su propia coronación, con invitados de media docena de grandes casas de las islas.",
+     "El [[Consejo|Council]] lo llama un señor mercader con ideas. Los mineros que viven de su paga lo llaman como él les paga para que lo llamen, casi siempre. La isla está más tranquila que en el año de la corona, pero nadie en Monumak ha olvidado los disturbios de Bocapizarra, ni ha decidido todavía cómo terminan."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Kelloran le ha pedido un escaño al Consejo y un tratado al Imperio en el mismo mes. El que conteste primero se queda con las minas.” (se oye en Bocapizarra)",
+     "“Abrieron una galería vieja bajo el tercer pozo, y el mineral que había adentro ya estaba cortado.” (se oye en Bocapizarra)"
+    ]
+   }
+  ],
+  "title": "Monumak"
+ },
+ "ironport": {
+  "gloss": "Slatemouth",
+  "subtitle": "Un puerto de Monumak",
+  "summary": "El puerto de Monumak, donde mercaderes, marineros y contrabandistas comparten las mismas calles empinadas, y donde la corona de la isla se peleó en las tabernas antes que en ningún otro lugar.",
+  "epigraph": {
+   "quote": "En Bocapizarra todo el mundo es mercader. Algunos tienen permiso.",
+   "by": "Un factor del Consejo"
+  },
+  "facts": [
+   [
+    "Región",
+    "Las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Isla",
+    "Monumak"
+   ],
+   [
+    "Conocida por",
+    "Mineral de Krysta, pizarra y contrabandistas"
+   ],
+   [
+    "Lugares conocidos",
+    "el [[Descanso de la Gaviota|Gull’s Rest]] y el [[Balde Oxidado|Rusty Bucket]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El puerto",
+    "paragraphs": [
+     "[[Bocapizarra|Slatemouth]] está hecha con la piedra de la propia isla: techos de pizarra, escalones de pizarra y muelles de pizarra gastados por un siglo de carretas de mineral. El pueblo sube desde el puerto en terrazas apretadas, y cada calle termina o en el agua o en un muro. El mineral baja de las Minas de [[Piedranegra|Blackstone]] en carretas con candado y sale en bodegas con candado, y todo lo demás que pasa por el puerto pasa por los huecos de en medio.",
+     "Mercaderes, marineros y contrabandistas comparten las mismas calles, y en Bocapizarra muchas veces son las mismas personas. La aduana es el edificio más grande del muelle, y el segundo más concurrido."
+    ]
+   },
+   {
+    "title": "El Descanso de la Gaviota y el Balde Oxidado",
+    "paragraphs": [
+     "Los dos lugares conocidos del pueblo son sus dos tabernas. **El Descanso de la Gaviota** está a media cuesta, con vista al puerto y una dueña que conoce el crédito de cada capitán; ahí se reúnen los factores, se firman los contratos, y ahí bebe la gente bien de la isla cuando quiere que la vean.",
+     "**El Balde Oxidado** está en el mismo muelle, por debajo de la línea de la marea en un mal invierno, y es donde se habla de todo lo que en el Descanso de la Gaviota no se toca. La aduana nunca lo ha cerrado, lo que dice casi todo lo que hace falta saber de la aduana."
+    ]
+   },
+   {
+    "title": "El año de la corona",
+    "paragraphs": [
+     "Cuando Hadros Kelloran se proclamó rey de Monumak, Bocapizarra fue donde la isla lo discutió. Estaban los hombres de Kelloran, a los que se les pagaba por aplaudir; estaban las cuadrillas de mineros, que pensaban que las minas eran de quienes las cavaban; estaban los factores del [[Consejo|Council]], que creyeron que todo era una broma hasta que dejó de serlo; y estaban los contrabandistas, que querían saber de quién iban a necesitar los permisos el año siguiente. Los disturbios terminaron. Las discusiones no."
+    ]
+   },
+   {
+    "title": "A quién te encuentras",
+    "paragraphs": [
+     "Factores de las minas y compradores de mineral; cortadores de pizarra de las canteras; marineros de los cascos mineraleros; y los corredores de contrabando que pasan camino a todas partes, **Veyren Quill** el más encantador de todos. Si necesitas algo que no figura en ningún manifiesto, en el Balde Oxidado sabrán a quién preguntarle, y en el Descanso de la Gaviota harán como que no."
+    ]
+   }
+  ],
+  "title": "Bocapizarra"
+ },
+ "kaskan": {
+  "subtitle": "Una isla de comercio independiente",
+  "summary": "Una isla de comercio independiente y un puerto neutral, rica en oro, gobernada por un regente que pesa cada oferta contra la libertad de la isla, con una flota propia para dejarlo claro.",
+  "epigraph": {
+   "quote": "Todos son bienvenidos en Kaskan. Todos pagan los derechos de puerto. Todos se van cuando se les pide.",
+   "by": "El aviso del puerto del regente"
+  },
+  "facts": [
+   [
+    "Región",
+    "Las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Gobierno",
+    "El regente Hugo Goldvein"
+   ],
+   [
+    "Riqueza",
+    "minas de oro y comercio regional"
+   ],
+   [
+    "Flota",
+    "unos nueve barcos, por lo menos tres en la bahía"
+   ],
+   [
+    "Conocida por",
+    "los [[uros|aurocs]], de monta y de trabajo"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El puerto neutral",
+    "paragraphs": [
+     "Kaskan no pertenece a ninguna [[Bandera|Flag]] ni responde a ninguna casa, y lo ha mantenido así siendo demasiado útil para pelearse con ella. Su bahía es ancha y segura, sus derechos de puerto son justos y siempre se cobran, y su regente trata con cualquiera que guarde la paz dentro del rompeolas. Comerciantes del [[Consejo|Council]], casas del sur, comerciantes pocchin y algún que otro oficial imperial amarran en los mismos muelles, y las lanchas de patrulla se aseguran de que se traten con cortesía."
+    ]
+   },
+   {
+    "title": "Oro y uros",
+    "paragraphs": [
+     "La riqueza de la isla es el oro, de las minas de sus cerros, y el comercio de mercancías de toda la región. El oro paga todo lo demás, el ejército privado y la flota entre ellos. En tierra, Kaskan funciona con uros: grandes reses de cuernos que llevan jinetes en los cerros y tiran de las carretas de mineral y de carga en los muelles, y todo niño de la isla aprende a montar uno antes de aprender a nadar."
+    ]
+   },
+   {
+    "title": "La flota del regente",
+    "paragraphs": [
+     "Kaskan mantiene un ejército privado y una flota de unos nueve barcos, y por lo menos tres están siempre en la bahía. No son piratas ni son la Armada, y el regente tiene mucho cuidado de que nadie cometa ninguno de esos dos errores. Escoltan lo que paga por ser escoltado, mandan de vuelta lo que no ha pagado, y hacen de un puerto neutral un puerto que puede darse el lujo de serlo."
+    ]
+   },
+   {
+    "title": "Los Goldvein",
+    "paragraphs": [
+     "El **regente Hugo Goldvein** gobierna la isla, y pesa cada oferta contra su independencia: un tratado vale la pena firmarse solo si Kaskan sigue siendo Kaskan después. Su hijo, **Viktor Goldvein**, es rápido, relajado y muy consciente de sus propios talentos, y es la primera persona que conocen casi todos los visitantes importantes.",
+     "Los visitantes que necesitan saber quién importa en la isla le preguntan a **Rhal**, nacido en el Imperio y asentado hace mucho, que tiene una taberna en el puerto y sabe qué presentaciones vale la pena pedir."
+    ]
+   }
+  ],
+  "title": "Kaskan"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -31110,49 +31453,6 @@
    }
   ],
   "title": "La Ciudadela de los Cazadores"
- },
- "kaskan": {
-  "subtitle": "Una isla de comercio independiente",
-  "summary": "Los barcos mercantes comparten la bahía de Kaskan con naves de patrulla, mientras los uros llevan jinetes y cargas en tierra.",
-  "facts": [],
-  "sections": [
-   {
-    "title": "El puerto del regente",
-    "paragraphs": [
-     "Las minas de oro de Kaskan y su comercio de mercancías de toda la región han pagado un ejército privado y una flota de unas nueve naves. Por lo menos tres guardan la bahía. El regente Hugo [[Vetaoro|Goldvein]] gobierna la isla como un puerto neutral, y los [[uros|aurocs]] de monta y de trabajo son parte de la vida diaria."
-    ]
-   }
-  ],
-  "title": "Kaskan"
- },
- "monumak": {
-  "subtitle": "Isla de Bocapizarra y Piedranegra",
-  "summary": "Una isla del sur donde la riqueza bajo la roca ha dado forma a la política de encima.",
-  "facts": [],
-  "sections": [
-   {
-    "title": "Las minas y la corona",
-    "paragraphs": [
-     "Las Minas de [[Piedranegra|Blackstone]] son una fuente importante de Krysta. En [[Bocapizarra|Slatemouth]], los mercaderes y marineros sienten el alcance del Señor Hadros Kelloran, cuyo reclamo de una corona puso a la isla en el centro de una disputa sobre quién tiene derecho a gobernarla."
-    ]
-   }
-  ],
-  "title": "Monumak"
- },
- "ironport": {
-  "gloss": "Slatemouth",
-  "subtitle": "Un puerto de Monumak",
-  "summary": "En Monumak, Bocapizarra junta en las mismas calles a mercaderes, marineros y contrabandistas.",
-  "facts": [],
-  "sections": [
-   {
-    "title": "Alrededor del puerto",
-    "paragraphs": [
-     "El [[Descanso de la Gaviota|Gull’s Rest]] y el [[Balde Oxidado|Rusty Bucket]] son puntos de referencia del paso del grupo por el pueblo. La ciudad también fue el escenario de buena parte de los disturbios alrededor del intento de Hadros Kelloran de fundar su reino."
-    ]
-   }
-  ],
-  "title": "Bocapizarra"
  },
  "slowwater": {
   "gloss": "The Slowwater",
