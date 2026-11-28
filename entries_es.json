@@ -10527,7 +10527,8 @@
        "Reposadía",
        "El día libre de las islas: templo, la Llamada de la Marea y la comida larga"
       ]
-     ]
+     ],
+     "caption": ""
     }
    },
    {
@@ -10668,7 +10669,8 @@
        "Foca",
        "[[Pedernal|Flint]]"
       ]
-     ]
+     ],
+     "caption": ""
     }
    },
    {
@@ -10738,7 +10740,8 @@
        "Un saurio entrenado",
        "100 Anclas, y más"
       ]
-     ]
+     ],
+     "caption": ""
     }
    },
    {
@@ -18641,14 +18644,27 @@
  "languages-of-the-archipelago": {
   "gloss": "Languages of the Archipelago",
   "subtitle": "Quién habla qué",
-  "summary": "Todo el mundo habla la lengua de las islas para comerciar; casi todos hablan además la lengua de su propio pueblo o región.",
+  "summary": "Todo el mundo habla la lengua de las islas; casi todos hablan además la lengua de su propio pueblo o región; y cada oficio, puerto y fortaleza tiene sus señales.",
   "title": "Los idiomas del archipiélago",
-  "facts": [],
+  "epigraph": {
+   "quote": "Campana arriba, Bruma adentro. Atranca la puerta.",
+   "by": "La lengua de las islas, en el habla de la Puerta"
+  },
+  "facts": [
+   [
+    "Todos hablan",
+    "la [[lengua de las islas|Island tongue]] (Común)"
+   ],
+   [
+    "Una palabra en todas las lenguas",
+    "Ors, el sol"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Cómo funcionan las lenguas",
     "paragraphs": [
-     "Cada personaje sabe Común y otros dos idiomas. En Kalvatar, elige los dos entre los idiomas estándar de abajo. Un idioma raro necesita una razón en tu historia."
+     "Cada personaje sabe la lengua de las islas y otros dos idiomas. Elige los dos entre las lenguas estándar; una lengua rara necesita una razón en tu historia, y la lengua de tu propio pueblo siempre es razón suficiente. Saber una lengua quiere decir que puedes hablarla, entenderla, y leer y escribir su escritura. Una palabra es igual en todas las lenguas: *Ors*, el sol."
     ]
    },
    {
@@ -18662,7 +18678,7 @@
      ],
      "rows": [
       [
-       "La [[lengua de las islas|Island tongue]]",
+       "La lengua de las islas",
        "Común",
        "Todo el mundo en las tierras del [[Consejo|Council]], y casi todos los demás"
       ],
@@ -18746,8 +18762,54 @@
        "Raro",
        "La jerga de la [[Resaca|Undertow]]"
       ]
-     ]
+     ],
+     "caption": ""
     }
+   },
+   {
+    "title": "La lengua de las islas",
+    "paragraphs": [
+     "La lengua de las islas nació en los campamentos del [[Éxodo|Exodus]], del habla de una docena de pueblos que tenían que cargar los mismos barcos, y ciento setenta y cinco años de puertos la han pulido. La Carta se escribió en ella, y por eso los eruditos la llaman la lengua de la Carta, y en ella la misma palabra quiere decir *carta de navegación* y *carta fundacional*. Su escritura es la letra de la Carta, letras simples y rápidas hechas para escribanos con malas plumas."
+    ],
+    "list": [
+     "**El habla de la Puerta** (la [[Frontera del Norte|Northern Frontier]]): cortada y gastada por el clima, con una palabra de campana para todo.",
+     "**El habla del Anillo** ([[Ventoro|Goldwind]] y el [[Corazón|Heartland]]): lenta, pulida y de doble filo. Cada cumplido se puede leer de dos maneras, y se lee.",
+     "**La labia de la costa** (las [[Tierras Salvajes del Sur|Southern Wilds]]): rápida y brillante, la mitad prestada del habla de la Confederación y del pocchin.",
+     "**El habla del hielo** (la [[Extensión Helada|Icy Expanse]]): pocas palabras, dichas en voz baja, porque el aliento es calor.",
+     "**El habla de cubierta** (cada barco de las islas): órdenes, nudos, tiempo y los rangos de la Armada."
+    ]
+   },
+   {
+    "title": "La seña de cubierta",
+    "paragraphs": [
+     "En un vendaval nadie oye nada, así que los marineros de las islas hablan con las manos. La seña de cubierta empezó como un puñado de órdenes que se pasaban entre los mástiles y creció hasta ser una lengua entera, que se habla en cada muelle, en cada forja ruidosa, entre buzos bajo el agua, y de un lado a otro de las tabernas entre gente que prefiere que no la oigan. Se dice que los sordos de las islas son los mejores oficiales de señales de la Armada."
+    ]
+   },
+   {
+    "title": "Las lenguas raras",
+    "paragraphs": [
+     "Algunas lenguas son de pocos: el vessai, los rollos de estrellas de los aethyn y los cantos de tormenta de los galven; el shaelen, el canto del Coral de la gente del mar y de los [[Llamamareas|Tidecallers]]; el tesk, la jerga de forja de los cindren; el [[lisseth|Lisseth]], el [[habla de las hojas|leaf-speech]] de los liriath y de los druidas de arboleda; el [[habla del Nudo|Knot-speech]], que se habla Abajo; los glifos orka, que nadie habla; las palabras del Pacto; y la habla de salmuera, la jerga de la Resaca. Cada una necesita una razón, un maestro o un pueblo."
+    ]
+   },
+   {
+    "title": "Jergas y señales",
+    "paragraphs": [
+     "Una jerga o una señal no es una lengua. Lleva un número fijo de mensajes y no puede decir nada nuevo: un código de campanas puede decir *rocas a babor*, pero no *siento lo de tu hermano*. Aprender una lleva un Ciclo con alguien dispuesto a enseñarte, y casi nadie lo está."
+    ],
+    "list": [
+     "**Los códigos de campana** de [[Puerto Gris|Greyhaven]] y la [[Bruma|Murk]], que los niños aprenden antes que las letras.",
+     "**Las lámparas de la [[Vigilia de la Tormenta|Storm-Watch]]**, que destellan de torre de puerto en torre de puerto: *viene la Bruma*, *barco perdido*, *todo en orden*.",
+     "**La [[Luz que Responde|Answering Light]]** de las costas amables: una inclinación de la lámpara de una casa a un barco que pasa. *Te vemos; no estás solo.*",
+     "**La mano de la [[Logia|Lodge]]**, las señas silenciosas de los [[Cazadores|Hunters]] en una cacería.",
+     "**La llamada de tambor**, de aldea en aldea a lo largo de los ríos del sur.",
+     "**Las marcas de tiza** de los pocchin, **las señas de posada** de los medianos y **los golpes de cuenta** que los enanos tocan a través de la piedra."
+    ]
+   },
+   {
+    "title": "Aprender una lengua",
+    "paragraphs": [
+     "Con un maestro, aprender una lengua lleva diez Ciclos, menos para una mente rápida; un maestro de una lengua estándar cuesta cerca de un [[Ancla|Anchor]] por Ciclo en cualquier buen puerto. Vivir entre hablantes lleva el doble, y es gratis. Después de un Ciclo entre ellos tienes unas nociones: lo suficiente para saludar, regatear, preguntar el camino y maldecir. El druídico y los códigos de los [[Corredores de la Niebla|Fogrunners]] nunca se les enseñan a los de afuera."
+    ]
    }
   ]
  },
@@ -18843,16 +18905,51 @@
  "festivals-everywhere": {
   "gloss": "Festivals Everywhere",
   "subtitle": "Se guardan en todos los puertos",
-  "summary": "Los Días Quietos y la Marea Rey se guardan en todos los puertos de las islas.",
+  "summary": "Las fiestas y costumbres que guarda cada puerto, sea de la región que sea: los Días Quietos, el primer fuego, la Reposadía, la Marea Rey y el regreso de las flotas.",
   "title": "Fiestas de todas partes",
-  "facts": [],
+  "epigraph": {
+   "quote": "Nadie con sentido común hace una promesa en los Días Quietos.",
+   "by": "Un dicho de todos los puertos"
+  },
+  "facts": [
+   [
+    "Cuándo",
+    "todo el año, en cada puerto"
+   ],
+   [
+    "El calendario",
+    "diez meses de 36 días, y cinco [[Días Quietos|Still Days]]"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Los Días Quietos",
     "paragraphs": [
-     "Los [[Días Quietos|Still Days]]: cinco días entre Okram y Eo que no son de ningún dios. Las deudas se detienen, los tribunales cierran, y todo trato feérico se cobra.",
-     "La [[Marea Rey|King Tide]]: quédate en casa, protege la puerta.",
-     "[[Reposadía|Restday]]: templo, la Llamada de la Marea y la comida larga, cada Ciclo."
+     "Cinco días al fondo del año, entre Okram y Eo, no pertenecen a ningún mes, y por lo tanto a ningún dios. Sin ningún dios mirando, las deudas se detienen, los tribunales cierran y todo trato feérico de las islas se cobra. La gente se queda en casa con los suyos, y nadie con sentido común hace una promesa."
+    ]
+   },
+   {
+    "title": "El primer fuego",
+    "paragraphs": [
+     "En la mañana del 1 de Eo, alguien en cada casa se levanta a oscuras y enciende el primer fuego del año. Es la misma mañana del [[Día del Desembarco|Landing-Day]], el primer día del año de la Carta: solemne en la mañana, ruidoso en la noche, con las familias reunidas y los pleitos viejos que, en teoría, se quedan afuera."
+    ]
+   },
+   {
+    "title": "La Reposadía",
+    "paragraphs": [
+     "Las islas llevan el Ciclo de diez días, y su último día, la [[Reposadía|Restday]], es el día libre de todos: templo en la mañana, la Llamada de la Marea en la playa o en el muelle en la tarde, y la comida larga en la noche. Ni siquiera las [[Manos Doradas|Gilt Hands]], los carteristas de [[Ventoro|Goldwind]], le sacan la bolsa a nadie en el templo en Reposadía."
+    ]
+   },
+   {
+    "title": "La Marea Rey",
+    "paragraphs": [
+     "Cuando las dos lunas vienen de visita a la vez, el mar sube con la pelea, y la gente sensata se queda adentro. Todos los puertos de las islas guardan la [[Marea Rey|King Tide]] de la misma manera: quedarse en casa, proteger la puerta y no bajar al agua a ver hasta dónde subió."
+    ]
+   },
+   {
+    "title": "Las Tazas del Regreso",
+    "paragraphs": [
+     "En Okram las flotas vuelven a casa. En cada casa de las islas con alguien en el mar, la taza del marinero ausente cuelga boca abajo todo el año; el día que se le espera, se pone boca arriba en la ventana, y los vecinos dejan comida. Se cierran las cuentas del año, las Tazas del Regreso se ponen boca arriba a lo largo de todas las costas, y en la última noche de Okram se encienden los [[Faroles de la Unidad|Lanterns of Unity]] para guiar el año a puerto."
     ]
    }
   ]
@@ -18860,19 +18957,57 @@
  "festivals-of-the-frontier": {
   "gloss": "Festivals of the Frontier",
   "subtitle": "Hogueras, torneos y la bendición de los barcos",
-  "summary": "Las fiestas y los ritos de la Frontera del Norte.",
+  "summary": "Las fiestas y los ritos de la Frontera del Norte: el Día del Desembarco y la Vela de Hierro en el frío, la Primera Vela y los torneos de Bastión en la primavera, y la Vigilia de la Tormenta antes de la niebla.",
   "title": "Fiestas de la Frontera",
-  "facts": [],
+  "epigraph": {
+   "quote": "Los hijos de Ezra no se quedan en casa.",
+   "by": "Un dicho de la Frontera"
+  },
+  "facts": [
+   [
+    "Región",
+    "La [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "El mes más ajetreado",
+    "Ezra, por la [[Primera Vela|First-Sail]] y los torneos"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El Día del Desembarco, 1 de Eo",
     "paragraphs": [
-     "El [[Día del Desembarco|Landing-Day]], 1 de Eo: solemne, y después ruidoso.",
-     "La [[Vela de Hierro|Ironwake]]: hogueras de pleno invierno por los muertos de la guarnición.",
-     "La [[Primera Vela|First-Sail]]: la bendición de primavera de los barcos, en Ezra.",
-     "La [[Vigilia de la Tormenta|Storm-Watch]]: cada farol de puerto del norte bendecido y encendido antes de la [[Bruma|Murk]], la temporada de niebla del otoño, en Memnara.",
-     "Los torneos de [[Bastión|Bastion]]: el gran espectáculo marcial del norte, cada primavera, en Ezra.",
-     "La [[Reunión|Gathering]] Tarvan en [[Confín del Norte|Northreach]], el año en que todos los clanes bajan juntos."
+     "El aniversario del fin del [[Desembarco|Landing]] y el primer día del año de la Carta. La [[Frontera|Frontier]] lo guarda con más fuerza que nadie: solemne en la mañana, con los nombres de los primeros colonos leídos en los patios de las guarniciones, y ruidoso en la noche."
+    ]
+   },
+   {
+    "title": "La Vela de Hierro, en pleno invierno",
+    "paragraphs": [
+     "La fiesta de pleno invierno de la Frontera por los muertos de la guarnición y los fundadores que primero sostuvieron el norte. Las hogueras arden a lo largo de los acantilados, y los nombres de los caídos se gritan al viento, uno por uno, hasta que los fuegos se apagan."
+    ]
+   },
+   {
+    "title": "La Primera Vela, en Ezra",
+    "paragraphs": [
+     "La bendición de primavera de los barcos, que marca la primera travesía segura de la temporada. Se bendice cada casco del puerto, y el marinero más joven de cada tripulación le lanza una moneda a Lilim. Las flotas de la Armada dejan sus puestos de invierno, y salen los convoyes de larga travesía."
+    ]
+   },
+   {
+    "title": "Los torneos de Bastión, en Ezra",
+    "paragraphs": [
+     "El gran espectáculo marcial del norte. La Casa Faust muestra su destreza, y los jóvenes de la Frontera vienen a probarse con la lanza, la espada y la escalada de la muralla. Un buen asiento en el torneo de [[Bastión|Bastion]] vale lo que se paga por él, y cuesta muchísimo."
+    ]
+   },
+   {
+    "title": "La Vigilia de la Tormenta, en Memnara",
+    "paragraphs": [
+     "Antes de la [[Bruma|Murk]], la temporada de niebla del otoño, se bendice y se enciende cada farol de puerto del norte. Se toca una campana en cada puerto por cada nombre que el mar se llevó ese año, y las familias visitan a sus muertos. *Tiempo de Memnara*, dicen las islas: gris, mojado y lleno de fantasmas."
+    ]
+   },
+   {
+    "title": "La Reunión Tarvan, en Confín del Norte",
+    "paragraphs": [
+     "El año en que todos los clanes bajan juntos, los tarvan se reúnen en [[Confín del Norte|Northreach]]: rebaños y caballos, tartán y cuerno, competencias de fuerza y de monta, y el comercio de todo un año en una semana. Es la gran feria de la Frontera, y nadie que haya ido a una la olvida."
     ]
    }
   ]
@@ -18880,20 +19015,57 @@
  "festivals-of-the-heartland": {
   "gloss": "Festivals of the Heartland",
   "subtitle": "Cometas, regatas y el merrin",
-  "summary": "Las fiestas y los ritos del Corazón Central.",
+  "summary": "Las fiestas y los ritos del Corazón Central: cometas y regatas, los Juegos del Merrin, la Abundancia del Mar, los Faroles de la Unidad y una fiesta de la unidad que nadie encuentra amistosa.",
   "title": "Fiestas del Corazón",
-  "facts": [],
+  "epigraph": {
+   "quote": "El Corazón jura que los Juegos del Merrin han casado a más gente que la Concordia.",
+   "by": "Volumen XV, el Año de la Carta"
+  },
+  "facts": [
+   [
+    "Región",
+    "El [[Corazón Central|Central Heartland]]"
+   ],
+   [
+    "El mes más ajetreado",
+    "Liora, por los [[Juegos del Merrin|Merrin Games]]"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Los Juegos del Merrin, todo Liora",
     "paragraphs": [
-     "La [[Fiesta de los Vientos|Festival of Winds]], en Idel: cometas, regatas y [[Pastel Alavento|Windborne Cake]].",
-     "La [[Fundación de Ventoro|Founding of Goldwind]].",
-     "Los [[Juegos del Merrin|Merrin Games]], durante todo Liora.",
-     "La [[Abundancia del Mar|Bounty of the Sea]], en Halvenir: salar, ahumar y guardar; todos los alféizares rebosan.",
-     "Los [[Faroles de la Unidad|Lanterns of Unity]], en Okram.",
-     "La [[Feria de los Artesanos|Artisans' Faire]].",
-     "El [[Acuerdo de Bastión del Sol|Sunhold Accord]], 6 de Veriden: una rivalidad “amistosa” que nadie encuentra amistosa."
+     "Cada Liora, los puertos del [[Corazón|Heartland]] celebran un mes de doce pruebas en el agua: el Asalto al Banderín, el Mástil Engrasado, la Remada de los Faroles, la Olla del Guiso juzgada por las abuelas del puerto, y las demás. Cada ganador se lleva un merrin, un pañuelo rojo bordado con la marca del puerto. El 18, cuando la gran luna Valtaire se llena, los ganadores cuelgan sus merrins en botes adornados como pavos reales, y la joven que quiere una tarde en el agua con uno de ellos baja por el muelle y lo desata. No es un compromiso; solo dice *estoy dispuesta a que me cortejen*."
+    ]
+   },
+   {
+    "title": "La Fundación de Ventoro y la Feria de los Artesanos, en Rhor",
+    "paragraphs": [
+     "En Rhor los gremios nombran a sus nuevos maestros, y el [[Congreso Mercantil|Mercantile Congress]] celebra la Feria de los Artesanos en [[Ventoro|Goldwind]]: una semana de oficios, piezas de exhibición y obras maestras, donde toda la carrera de un oficial puede cambiar por una sola mesa. El mismo mes trae la [[Fundación de Ventoro|Founding of Goldwind]], la orgullosa fiesta cívica de la capital."
+    ]
+   },
+   {
+    "title": "La Fiesta de los Vientos, en Idel",
+    "paragraphs": [
+     "Las cometas vuelan sobre Ventoro todo el verano, y la corona de la temporada es la [[Fiesta de los Vientos|Festival of Winds]], cuando la ciudad entera baja al golfo. Hay carreras de vela, exhibiciones y duelos de cometas, acróbatas en la famosa brisa, y el [[Tirón Largo|Long Pull]] de la temporada, la gran carrera de botes de remo de las islas. Todo el mundo come [[Pastel Alavento|Windborne Cake]], y las caravanas pocchin tienen las semanas más gordas del año."
+    ]
+   },
+   {
+    "title": "El Acuerdo de Bastión del Sol, en Veriden",
+    "paragraphs": [
+     "Una tensa fiesta anual en [[Bastión del Sol|Sunhold]] que marca la fundación del [[Consejo|Council]]. Oficialmente celebra la unidad. En la práctica es una fría exhibición de la rivalidad entre Bastión del Sol y Ventoro, con regatas rivales y competencias amistosas que todo el mundo se toma muy en serio. *En Veriden nadie miente*, dice el dicho; en Veriden todos mienten, con más cuidado."
+    ]
+   },
+   {
+    "title": "La Abundancia del Mar, en Halvenir",
+    "paragraphs": [
+     "La cosecha del mar: salar, ahumar y guardar, concursos de pesca en cada puerto y banquetes de mariscos en los muelles. Todos los alféizares rebosan, y la costa entera huele a humo y a salmuera durante un mes."
+    ]
+   },
+   {
+    "title": "Los Faroles de la Unidad, en Okram",
+    "paragraphs": [
+     "En la última noche de Okram, cuando las flotas ya están en casa, se sueltan miles de faroles sobre los puertos, por la unión del archipiélago, y para guiar el año a puerto antes de los [[Días Quietos|Still Days]]."
     ]
    }
   ]
@@ -18901,18 +19073,51 @@
  "festivals-of-the-ice": {
   "gloss": "Festivals of the Ice",
   "subtitle": "Lámparas contra la Larga Noche",
-  "summary": "Las fiestas y los ritos de la Extensión Helada.",
+  "summary": "Las fiestas y los ritos de la Extensión Helada: la sombría Larga Noche y la alegre Vuelta del Sol, la Vigilia de la Luz Fantasma, los banquetes balleneros y el Nombramiento de los Sobrevivientes.",
   "title": "Fiestas del hielo",
-  "facts": [],
+  "epigraph": {
+   "quote": "Come ahora; la Larga Noche tiene hambre.",
+   "by": "Un dicho de la Extensión"
+  },
+  "facts": [
+   [
+    "Región",
+    "La [[Extensión Helada|Icy Expanse]]"
+   ],
+   [
+    "El rito más oscuro",
+    "la [[Larga Noche|Long Night]]"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Larga Noche",
     "paragraphs": [
-     "La [[Larga Noche|Long Night]]: la vigilia del hambre, cuando las lámparas se mantienen encendidas en cada salón.",
-     "La [[Vuelta del Sol|Return of the Sun]]: la alegría de la primera luz del día.",
-     "La [[Vigilia de la Luz Fantasma|Ghostlight Vigil]]: la noche de la aurora más fuerte, cuando la costa sale al hielo a ver las luces juntarse debajo del borde de la [[Bóveda Auroral|Auroral Vault]].",
-     "Los banquetes balleneros, después de cada gran presa.",
-     "El [[Nombramiento de los Sobrevivientes|Naming of the Survived]]."
+     "La vigilia del hambre de los meses oscuros, cuando el sol no llega y el día es luz de lámpara. Las lámparas se mantienen encendidas en cada salón, la comida se cuenta dos veces, y la [[Extensión|Expanse]] profunda teme que Vukharr se esté moviendo. En los salones largos se juega el [[Cuento Largo|Long Tell]]: una competencia por contar una sola historia el mayor tiempo posible sin repetir ningún relato, que mantiene cuerdo a un salón hasta que vuelve la luz."
+    ]
+   },
+   {
+    "title": "La Vuelta del Sol",
+    "paragraphs": [
+     "Cuando por fin vuelve el sol después de los meses oscuros, sobrevivir es la celebración. Las comunidades que lo lograron se reúnen, cuentan a sus muertos y hacen un banquete, y la primera luz del día se recibe desde el hielo con canto de garganta y tambor de hueso."
+    ]
+   },
+   {
+    "title": "El Nombramiento de los Sobrevivientes",
+    "paragraphs": [
+     "Después de cada invierno largo, cada comunidad recita quién vivió y a quién se llevó el frío. Los que se refugiaron bajo un mismo techo durante una Larga Noche son parientes de por vida: *invernamos juntos*."
+    ]
+   },
+   {
+    "title": "La Vigilia de la Luz Fantasma",
+    "paragraphs": [
+     "En la noche de la aurora más fuerte, la costa sale al hielo a ver las luces juntarse debajo del borde de la [[Bóveda Auroral|Auroral Vault]]. La gente mira en silencio y deja ofrendas, y nunca está del todo segura de si le da las gracias a una diosa o la está ahuyentando."
+    ]
+   },
+   {
+    "title": "Los banquetes balleneros",
+    "paragraphs": [
+     "Después de cada gran presa, un pueblo ballenero hace banquete durante días. En [[Bastión de Escarcha|Frosthold]], en los banquetes balleneros se cierran los contratos de aceite del año, y un buen banquete se recuerda por sus precios tanto como por sus canciones."
     ]
    },
    {
@@ -18926,18 +19131,51 @@
  "festivals-of-the-wilds": {
   "gloss": "Festivals of the Wilds",
   "subtitle": "La lluvia, los ancestros y el Agua que Ríe",
-  "summary": "Las fiestas y los ritos de las Tierras Salvajes del Sur.",
+  "summary": "Las fiestas y los ritos de las Tierras Salvajes del Sur: ruidosas, luminosas y bailadas, del Despertar Verde a la Noche de los Ancestros, con los ritos de tributo a los Señores Salvajes entretejidos entre ellas.",
   "title": "Fiestas de las Tierras Salvajes",
-  "facts": [],
+  "epigraph": {
+   "quote": "La alegría y el miedo comparten un mismo tambor.",
+   "by": "Se dice de los Días del Tributo"
+  },
+  "facts": [
+   [
+    "Región",
+    "Las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Estaciones",
+    "las lluvias y la seca"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El Despertar Verde",
     "paragraphs": [
-     "El [[Despertar Verde|Green Waking]]: vuelven las lluvias; la gran fiesta de la renovación de la selva.",
-     "La [[Noche de los Ancestros|Night of the Ancestors]]: caras pintadas como calaveras, luces sobre el agua, y los [[guardianes del canto|chant-keepers]] recitando los linajes hasta el alba.",
-     "El [[Agua que Ríe|Laughing Water]]: la fiesta del río de Malim, con carreras, música y ofrendas de pescado al pie de la [[Escalera de Malim|Malim's Stair]].",
-     "La [[Carrera del Espinazo del Sol|Sunspine Run]]: la gran reunión de carreras de saurianos de Jakupur, una fiesta por derecho propio.",
-     "Los [[Días del Tributo|Tribute Days]]: ofrendas en los bordes de los territorios de los [[Señores Salvajes|Savage Lords]], donde la alegría y el miedo comparten un mismo tambor."
+     "El sur siente dos estaciones, las lluvias y la seca, y el [[Despertar Verde|Green Waking]] marca la vuelta de las lluvias a comienzos del [[Agua Abierta|Open Water]]. La selva despierta, y los pueblos del sur celebran su renovación con tambores, baile y ofrendas al río. Es la fiesta más ruidosa de las islas, y el sur está orgulloso de eso."
+    ]
+   },
+   {
+    "title": "La Noche de los Ancestros",
+    "paragraphs": [
+     "Se honra a los muertos. Las caras se pintan como calaveras, se ponen luces y ofrendas sobre el agua y en los santuarios de la selva, y los [[guardianes del canto|chant-keepers]] recitan los linajes hasta el alba. Es solemne y hermosa, y todo el sur la guarda."
+    ]
+   },
+   {
+    "title": "El Agua que Ríe",
+    "paragraphs": [
+     "La fiesta del río de Malim, al pie de la [[Escalera de Malim|Malim’s Stair]]: carreras de botes, música y ofrendas de pescado a la [[Inundación que Ríe|Laughing Flood]], de la que se dice que disfruta más las carreras que las ofrendas."
+    ]
+   },
+   {
+    "title": "La Carrera del Espinazo del Sol",
+    "paragraphs": [
+     "La gran reunión de carreras de saurianos de Jakupur es una fiesta por derecho propio: fortunas en apuestas, multitudes a lo largo de todo el recorrido, y jinetes que son famosos en todo el sur durante una temporada."
+    ]
+   },
+   {
+    "title": "Los Días del Tributo",
+    "paragraphs": [
+     "En los bordes de los territorios de los [[Señores Salvajes|Savage Lords]], los pueblos de la selva dejan ofrendas para comprar otra temporada de paz: fruta para Momumba, pescado para Malim. Los ritos son cautelosos además de alegres, y los tambores se tocan por las dos cosas."
     ]
    }
   ]

@@ -31722,12 +31722,12 @@
   "category": "culture",
   "region": "All regions",
   "subtitle": "Who speaks what",
-  "summary": "Everyone speaks the Island tongue for trade; most people also speak the tongue of their own people or region.",
+  "summary": "Everyone speaks the Island tongue; most people also speak the tongue of their own people or region; and every trade, harbor, and hold has its signals.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "How tongues work",
     "paragraphs": [
-     "Every character knows Common and two other languages. In Kalvatar, choose the two from the standard languages below. A rare language needs a reason in your story."
+     "Every character knows the Island tongue and two other languages. Choose the two from the standard tongues; a rare tongue needs a reason in your story, and your people’s own tongue is always reason enough. Knowing a tongue means you can speak it, understand it, and read and write its script. One word is the same in every tongue: *Ors*, the sun."
     ]
    },
    {
@@ -31828,9 +31828,63 @@
      ],
      "caption": ""
     }
+   },
+   {
+    "title": "The Island tongue",
+    "paragraphs": [
+     "The Island tongue grew up in the Exodus camps, out of the speech of a dozen peoples who had to load the same ships, and a hundred and seventy-five years of harbors have worn it smooth. The Charter was written in it, which is why scholars call it the Charter tongue, and in it the same word means both *chart* and *charter*. Its script is the Charter hand, plain quick letters made for clerks with bad pens."
+    ],
+    "list": [
+     "**Gate-speech** (the Northern Frontier): clipped and weather-worn, with a bell-word for everything.",
+     "**Ring-speech** (Goldwind and the Heartland): slow, polished, and double-edged. Every compliment can be read two ways, and is.",
+     "**Coast-patter** (the Southern Wilds): fast and bright, half of it borrowed from Confederacy speech and Pocchin.",
+     "**Ice-talk** (the Icy Expanse): few words, said low, because breath is warmth.",
+     "**Deck-talk** (every ship in the islands): orders, knots, weather, and the Armada’s ranks."
+    ]
+   },
+   {
+    "title": "Deck-sign",
+    "paragraphs": [
+     "In a gale nobody hears anything, so the islands’ sailors talk with their hands. Deck-sign began as a handful of orders passed between the masts and grew into a whole tongue, spoken on every dock, in every loud forge, by divers under the water, and across tavern rooms by people who would rather not be overheard. The islands’ Deaf are said to make the best signal-officers in the Armada."
+    ]
+   },
+   {
+    "title": "The rare tongues",
+    "paragraphs": [
+     "Some tongues belong to a few: Vessai, the star-rolls of the Aethyn and the storm-songs of the Galven; Shaelen, the Coral song of the sea-folk and the Tidecallers; Tesk, the forge-cant of the Cindren; Lisseth, the leaf-speech of the Liriath and the grove-druids; Knot-speech, which is spoken Below; the Orka glyphs, which no one speaks; the Pact-words; and Brine-talk, the cant of the Undertow. Each needs a reason, a teacher, or a people."
+    ]
+   },
+   {
+    "title": "Cants and signals",
+    "paragraphs": [
+     "A cant or a signal is not a language. It carries a fixed set of messages and can’t say anything new: a bell-code can say *rocks to port*, but not *I’m sorry about your brother*. Learning one takes a Cycle with someone willing to teach you, and most of them aren’t."
+    ],
+    "list": [
+     "**The bell-codes** of Greyhaven and the Murk, which children learn before their letters.",
+     "**The Storm-Watch lamps**, flashed from harbor tower to harbor tower: *Murk coming*, *ship lost*, *all clear*.",
+     "**The Answering Light** of the kind coasts: one dip of a house lamp to a passing ship. *We see you; you are not alone.*",
+     "**The Lodge hand**, the Hunters’ silent signs on a hunt.",
+     "**Drum-call**, from village to village along the southern rivers.",
+     "**The chalk-marks** of the Pocchin, the **inn-signs** of the halflings, and the **tally-taps** the dwarves knock through stone."
+    ]
+   },
+   {
+    "title": "Learning a tongue",
+    "paragraphs": [
+     "With a teacher, learning a tongue takes ten Cycles, less for a quick mind; a teacher of a standard tongue costs about an Anchor a Cycle in any good port. Living among speakers takes twice as long, and is free. After one Cycle among them you have a smattering: enough to greet, haggle, ask the way, and swear. Druidic and the Fogrunners’ codes are never taught to outsiders."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Everyone speaks",
+    "the Island tongue (Common)"
+   ],
+   [
+    "One word in every tongue",
+    "Ors, the sun"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -31841,8 +31895,13 @@
    "vorthani",
    "goliaths",
    "galven",
-   "aethyn"
+   "aethyn",
+   "cycle"
   ],
+  "epigraph": {
+   "quote": "Bell’s up, Murk’s in. Bar the door.",
+   "by": "The Island tongue, in Gate-speech"
+  },
   "translations": {
    "es": "complete"
   }
@@ -31990,26 +32049,67 @@
   "category": "culture",
   "region": "All regions",
   "subtitle": "Kept in every port",
-  "summary": "The Still Days and the King Tide are kept in every port in the islands.",
+  "summary": "The feasts and customs every port keeps, whatever its region: the Still Days, the first fire, Restday, the King Tide, and the coming home of the fleets.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The Still Days",
     "paragraphs": [
-     "The Still Days: five days between Okram and Eo that belong to no god. Debts pause, the courts close, and every fae bargain comes due.",
-     "The King Tide: stay home, ward the door.",
-     "Restday: temple, tidecall, and the long meal, every Cycle."
+     "Five days at the bottom of the year, between Okram and Eo, belong to no month, and so to no god. With no god watching, debts pause, the courts close, and every fae bargain in the islands comes due. People stay home with their own, and nobody sensible makes a promise."
+    ]
+   },
+   {
+    "title": "The first fire",
+    "paragraphs": [
+     "On the morning of Eo 1st, someone in every house rises in the dark and lights the first fire of the year. It is the same morning as Landing-Day, the first day of the Charter year: solemn in the morning, rowdy by night, with families gathered and old quarrels supposed to stay outside."
+    ]
+   },
+   {
+    "title": "Restday",
+    "paragraphs": [
+     "The islands keep the ten-day Cycle, and its last day, Restday, is everyone’s day off: temple in the morning, tidecall on the beach or the quay in the afternoon, and the long meal in the evening. Even the Gilt Hands, Goldwind’s pickpockets, will not lift a purse at the temple on Restday."
+    ]
+   },
+   {
+    "title": "The King Tide",
+    "paragraphs": [
+     "When both moons come calling at once, the sea rises with the quarrel, and sensible people stay indoors. Every port in the islands keeps the King Tide the same way: stay home, ward the door, and do not go down to the water to see how high it has come."
+    ]
+   },
+   {
+    "title": "The Returning Cups",
+    "paragraphs": [
+     "In Okram the fleets come home. In every island house with someone at sea, the absent sailor’s cup hangs upside down all year; on the day they are due, it is turned up in the window, and the neighbors leave food. The year’s accounts are closed, the Returning Cups are turned up all along the coasts, and on the last night of Okram the Lanterns of Unity are lit to guide the year into harbor."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "When",
+    "all year, in every port"
+   ],
+   [
+    "The calendar",
+    "ten months of 36 days, and five Still Days"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
    "calendar",
    "faewild",
    "king-tide",
-   "cycle"
+   "cycle",
+   "still-days",
+   "month-names",
+   "festivals-of-the-heartland",
+   "festivals-of-the-frontier",
+   "festivals-of-the-wilds",
+   "festivals-of-the-ice"
   ],
+  "epigraph": {
+   "quote": "Nobody sensible makes a promise in the Still Days.",
+   "by": "A saying in every port"
+  },
   "translations": {
    "es": "complete"
   }
@@ -32020,21 +32120,55 @@
   "category": "culture",
   "region": "Northern Frontier",
   "subtitle": "Bonfires, tourneys, and the blessing of ships",
-  "summary": "The feasts and rites of the Northern Frontier.",
+  "summary": "The feasts and rites of the Northern Frontier: Landing-Day and the Ironwake in the cold, First-Sail and the Bastion tourneys in the spring, and the Storm-Watch before the fog.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Landing-Day, Eo 1st",
     "paragraphs": [
-     "Landing-Day, Eo 1st: solemn, then rowdy.",
-     "The Ironwake: midwinter bonfires for the garrison-dead.",
-     "First-Sail: the spring blessing of the ships, in Ezra.",
-     "Storm-Watch: every harbor-light in the north blessed and lit before the Murk, the autumn fog season, in Memnara.",
-     "The Bastion tourneys: the great martial spectacle of the north, every spring, in Ezra.",
-     "The Tarvan Gathering at Northreach, in the year all the clans come down together."
+     "The anniversary of the Landing’s end and the first day of the Charter year. The Frontier keeps it hardest of all: solemn in the morning, with the names of the first settlers read in the garrison yards, and rowdy by night."
+    ]
+   },
+   {
+    "title": "The Ironwake, in midwinter",
+    "paragraphs": [
+     "The Frontier’s midwinter festival for the garrison-dead and the founders who first held the north. Bonfires burn along the cliffs, and the names of the fallen are called into the wind, one by one, until the fires burn down."
+    ]
+   },
+   {
+    "title": "First-Sail, in Ezra",
+    "paragraphs": [
+     "The spring blessing of the ships, marking the first safe crossing of the season. Every hull in the harbor is blessed, and the youngest sailor of each crew throws a coin to Lilim. The Armada’s fleets leave their winter stations, and the long-haul convoys depart."
+    ]
+   },
+   {
+    "title": "The Bastion tourneys, in Ezra",
+    "paragraphs": [
+     "The great martial spectacle of the north. House Faust shows its prowess, and the Frontier’s young people come to prove themselves at the lance, the sword, and the wall-climb. A good seat at the Bastion tourney is worth paying for, and costs a great deal."
+    ]
+   },
+   {
+    "title": "Storm-Watch, in Memnara",
+    "paragraphs": [
+     "Before the Murk, the autumn fog season, every harbor-light in the north is blessed and lit. A bell is rung in every port for each name the sea took that year, and families visit their dead. *Memnara weather*, the islands say: grey, wet, and full of ghosts."
+    ]
+   },
+   {
+    "title": "The Tarvan Gathering, at Northreach",
+    "paragraphs": [
+     "In the year all the clans come down together, the Tarvan gather at Northreach: herds and horses, tartan and horn, contests of strength and riding, and the trading of a whole year in a week. It is the Frontier’s great fair, and nobody who has been to one forgets it."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Region",
+    "The Northern Frontier"
+   ],
+   [
+    "Busiest month",
+    "Ezra, for First-Sail and the tourneys"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -32042,8 +32176,16 @@
    "northreach",
    "bastion",
    "echo-finch",
-   "northern-frontier"
+   "northern-frontier",
+   "exodus-and-the-landing",
+   "house-faust",
+   "tarvan",
+   "festivals-everywhere"
   ],
+  "epigraph": {
+   "quote": "Ezra’s children don’t stay home.",
+   "by": "A Frontier saying"
+  },
   "translations": {
    "es": "complete"
   }
@@ -32054,30 +32196,71 @@
   "category": "culture",
   "region": "Central Heartland",
   "subtitle": "Kites, regattas, and the merrin",
-  "summary": "The feasts and rites of the Central Heartland.",
+  "summary": "The feasts and rites of the Central Heartland: kites and regattas, the Merrin Games, the Bounty of the Sea, the Lanterns of Unity, and a festival of unity that nobody finds friendly.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The Merrin Games, all through Liora",
     "paragraphs": [
-     "The Festival of Winds, in Idel: kites, regattas, and Windborne Cake.",
-     "The Founding of Goldwind.",
-     "The Merrin Games, all through Liora.",
-     "The Bounty of the Sea, in Halvenir: salting, smoking, and storing; every windowsill overflows.",
-     "The Lanterns of Unity, in Okram.",
-     "The Artisans' Faire.",
-     "The Sunhold Accord, Veriden 6th: a \"friendly\" rivalry no one finds friendly."
+     "Every Liora, the harbors of the Heartland hold a month of twelve trials on the water: the Pennant Raid, the Greased Mast, the Lantern Row, the Chowder Pot judged by the harbor’s grandmothers, and the rest. Each winner earns a merrin, a red kerchief stitched with the port’s mark. On the 18th, when the great moon Valtaire comes full, the winners hang their merrins on boats dressed like peacocks, and a young woman who wants an evening on the water with one of them walks down the quay and unties it. It is not a betrothal; it only says *I am willing to be courted*."
+    ]
+   },
+   {
+    "title": "The Founding of Goldwind and the Artisans’ Faire, in Rhor",
+    "paragraphs": [
+     "In Rhor the guilds name their new masters, and the Mercantile Congress holds the Artisans’ Faire in Goldwind: a week of crafts, showpieces, and masterworks, where a journeyman’s whole career can turn on a single table. The same month brings the Founding of Goldwind, the capital’s proud civic holiday."
+    ]
+   },
+   {
+    "title": "The Festival of Winds, in Idel",
+    "paragraphs": [
+     "Kites fly over Goldwind all summer, and the season’s crown is the Festival of Winds, when the whole city comes down to the gulf. There are sailing races, kite-displays and kite-duels, acrobats in the famous breeze, and the season’s Long Pull, the great gig-race of the islands. Everyone eats Windborne Cake, and the Pocchin caravans have their fattest weeks of the year."
+    ]
+   },
+   {
+    "title": "The Sunhold Accord, in Veriden",
+    "paragraphs": [
+     "A tense annual festival on Sunhold marking the founding of the Council. Officially it celebrates unity. In practice it is a cold display of the rivalry between Sunhold and Goldwind, with rival regattas and friendly contests that everyone takes very seriously. *Nobody lies in Veriden*, the saying goes; everyone lies in Veriden, more carefully."
+    ]
+   },
+   {
+    "title": "The Bounty of the Sea, in Halvenir",
+    "paragraphs": [
+     "The harvest of the sea: salting, smoking, and storing, fishing competitions in every port, and seafood feasts on the quays. Every windowsill overflows, and the whole coast smells of smoke and brine for a month."
+    ]
+   },
+   {
+    "title": "The Lanterns of Unity, in Okram",
+    "paragraphs": [
+     "On the last night of Okram, when the fleets are home, thousands of lanterns are released over the harbors, for the union of the archipelago, and to guide the year into harbor before the Still Days."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Region",
+    "The Central Heartland"
+   ],
+   [
+    "Busiest month",
+    "Liora, for the Merrin Games"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
    "food-of-the-islands",
    "merrin-games",
    "sunhold",
-   "calendar"
+   "calendar",
+   "goldwind",
+   "goldwind-kites",
+   "mercantile-congress",
+   "festivals-everywhere"
   ],
+  "epigraph": {
+   "quote": "The Heartland swears the Merrin Games have married more people than the Concord.",
+   "by": "Volume XV, the Charter Year"
+  },
   "translations": {
    "es": "complete"
   }
@@ -32088,16 +32271,36 @@
   "category": "culture",
   "region": "Icy Expanse",
   "subtitle": "Lamps against the Long Night",
-  "summary": "The feasts and rites of the Icy Expanse.",
+  "summary": "The feasts and rites of the Icy Expanse: the grim Long Night and the joyous Return of the Sun, the Ghostlight Vigil, the whaling-feasts, and the Naming of the Survived.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The Long Night",
     "paragraphs": [
-     "The Long Night: the famine-watch, when the lamps are kept lit in every hall.",
-     "The Return of the Sun: the joy of the first daylight.",
-     "The Ghostlight Vigil: the night of the strongest aurora, when the coast goes out on the ice to watch the lights pool below the rim of the Auroral Vault.",
-     "The whaling-feasts, after every great kill.",
-     "The Naming of the Survived."
+     "The famine-watch of the dark months, when the sun does not come and the day is lamp-light. The lamps are kept lit in every hall, food is counted twice, and the deep Expanse fears that Vukharr is moving. In the long halls the Long Tell is played: a contest to tell one story the longest without repeating a single tale, which keeps a hall sane until the light comes back."
+    ]
+   },
+   {
+    "title": "The Return of the Sun",
+    "paragraphs": [
+     "When the sun finally comes back after the dark months, survival itself is the celebration. The communities that made it through gather, count their dead, and feast, and the first daylight is greeted from the ice with throat-song and bone-drum."
+    ]
+   },
+   {
+    "title": "The Naming of the Survived",
+    "paragraphs": [
+     "After each long winter, every community recites who lived and who the cold took. Those who sheltered under one roof through a Long Night are counted kin for life: *we wintered together*."
+    ]
+   },
+   {
+    "title": "The Ghostlight Vigil",
+    "paragraphs": [
+     "On the night of the strongest aurora, the coast goes out on the ice to watch the lights pool below the rim of the Auroral Vault. The people watch in silence and leave offerings, and are never quite sure whether they are thanking a goddess or warding one off."
+    ]
+   },
+   {
+    "title": "The whaling-feasts",
+    "paragraphs": [
+     "After every great kill, a whaling town feasts for days. In Frosthold, the whaling-feasts are where the oil-contracts for the year are struck, and a good feast is remembered by its prices as well as its songs."
     ]
    },
    {
@@ -32107,7 +32310,16 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Region",
+    "The Icy Expanse"
+   ],
+   [
+    "Darkest rite",
+    "the Long Night"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -32116,8 +32328,13 @@
    "scarf-stoat",
    "icy-expanse",
    "vukharr-the-white-hunger",
-   "winter-kin"
+   "winter-kin",
+   "festivals-everywhere"
   ],
+  "epigraph": {
+   "quote": "Eat now; the Long Night is hungry.",
+   "by": "An Expanse saying"
+  },
   "translations": {
    "es": "complete"
   }
@@ -32128,20 +32345,49 @@
   "category": "culture",
   "region": "Southern Wilds",
   "subtitle": "Rain, ancestors, and the Laughing Water",
-  "summary": "The feasts and rites of the Southern Wilds.",
+  "summary": "The feasts and rites of the Southern Wilds: loud, bright, and dancing, from the Green Waking to the Night of the Ancestors, with the tribute-rites to the Savage Lords threaded among them.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The Green Waking",
     "paragraphs": [
-     "The Green Waking: the rains return; the great festival of the jungle's renewal.",
-     "The Night of the Ancestors: faces painted as skulls, lights on the water, and the chant-keepers reciting the lineages until dawn.",
-     "The Laughing Water: Malim's river-festival of races, music, and fish-offerings at the foot of Malim's Stair.",
-     "The Sunspine Run: Jakupur's great saurian racing meet, a festival in its own right.",
-     "The Tribute Days: offerings at the edges of the Savage Lords' territories, where joy and fear share a drumbeat."
+     "The south feels two seasons, the rains and the dry, and the Green Waking marks the rains’ return early in Open Water. The jungle wakes, and the peoples of the south celebrate its renewal with drums, dance, and offerings to the river. It is the loudest festival in the islands, and the south is proud of it."
+    ]
+   },
+   {
+    "title": "The Night of the Ancestors",
+    "paragraphs": [
+     "The dead are honored. Faces are painted as skulls, lights and offerings are set on the water and at the jungle shrines, and the chant-keepers recite the lineages until dawn. It is solemn and beautiful, and the whole south keeps it."
+    ]
+   },
+   {
+    "title": "The Laughing Water",
+    "paragraphs": [
+     "Malim’s river-festival, held at the foot of Malim’s Stair: boat-races, music, and fish-offerings to the Laughing Flood, who is said to enjoy the races more than the offerings."
+    ]
+   },
+   {
+    "title": "The Sunspine Run",
+    "paragraphs": [
+     "Jakupur’s great saurian racing meet is a festival in its own right: fortunes in wagers, crowds along the whole course, and riders who are famous across the south for a season."
+    ]
+   },
+   {
+    "title": "The Tribute Days",
+    "paragraphs": [
+     "At the edges of the Savage Lords’ territories, the jungle peoples leave offerings to buy another season’s peace: fruit for Momumba, fish for Malim. The rites are wary as well as joyful, and the drums are played for both."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Region",
+    "The Southern Wilds"
+   ],
+   [
+    "Seasons",
+    "the rains and the dry"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -32150,8 +32396,14 @@
    "herd-otter",
    "liriath",
    "southern-wilds",
-   "sunspine-run"
+   "sunspine-run",
+   "malim-the-laughing-flood",
+   "festivals-everywhere"
   ],
+  "epigraph": {
+   "quote": "Joy and fear share a drumbeat.",
+   "by": "Said of the Tribute Days"
+  },
   "translations": {
    "es": "complete"
   }
