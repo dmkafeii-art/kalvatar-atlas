@@ -33613,6 +33613,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "Nobody is sure what *The Painter’s Palette* looks like. She is said to be a plain merchant ketch that changes her name, her paint, and her flag in every port, and no two sightings of her agree."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Nobody agrees what “Painted” Cora looks like either, and that is the whole of her fame. Her crew are nearly as good as she is: one of them can sign any harbor-master’s name, and another can do any harbor-master’s voice. She leaves the rose, the docks say, because she likes to be thanked."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "In the great ports, wearing someone else’s face. Goldwind, Silverport, and Southhaven have all had her, and each of them learned it from the rose."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "She takes a ship from the inside: a forged order, a changed watch, a cargo signed over to the wrong hands, and the ship sails with her aboard and her people in its crew. The owner finds out when the rose comes back to him by post."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -33643,6 +33667,10 @@
    [
     "Sails for",
     "nobody"
+   ],
+   [
+    "Seen in",
+    "The great ports, wearing someone else’s face"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -33676,6 +33704,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Red Vengeance* is a fast schooner with a red stripe along her waterline, painted, her crew says, in the color of what the slavers owe. She is small for a pirate and quick in shallow water, and she has run into shoal water where no Armada frigate can follow."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "“Red” Mara is the pirate the south’s plantation houses fear most, and the one their factors write the longest reports about. She keeps no cabin of her own and sleeps on deck with the watch. She asks nothing of her crew but the Free Tide’s oath, and they would die for her, which on that ship is not a figure of speech."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "Along the southern coasts, and on the routes the slaver-rings still use. If a ship with sealed hatches and too much water aboard goes missing in the south, the docks say Mara, and they are usually right."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "She takes slavers first, then anyone carrying for them. A slaver’s crew she puts ashore on the nearest island with water and no boats; the people in the hold she asks one question, whether they want to go home or go to sea, and takes them where they say."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -33706,6 +33758,10 @@
    [
     "Sails for",
     "the Free Tide"
+   ],
+   [
+    "Seen in",
+    "The southern coasts and the slavers’ routes"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -33739,6 +33795,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Ocean’s Grace* is a pretty brigantine with a silver-painted figurehead of a leaping fish, and mermaids have been seen swimming in her wake. Her crew keeps her clean as a yacht, and sings while it works."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "“Silverfin” Davin is handsome, generous, and almost impossible to dislike, and he knows it. He pays for his water, tips the pilots, and sends gifts to the families of the merchant captains he robs."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "At sea. When he does come ashore it is for an hour, on a quay, and then he is back aboard. Look in the warm waters of the Sunlit courts, where his trade is, and listen for the singing."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He takes ships with charm as often as with guns: he comes alongside, asks for the cargo, and is so pleasant about it that half his prizes are handed over without a shot."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -33769,6 +33849,10 @@
    [
     "Sails for",
     "nobody"
+   ],
+   [
+    "Seen in",
+    "Everywhere but ashore"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -33798,6 +33882,30 @@
     "paragraphs": [
      "“Storm-Eye” Jorvik is a one-eyed Galven, and *The Stormcutter* is never caught out by weather. He is priced at 560 Anchors.",
      "Honest pilots watch his sails. When Jorvik reefs, they reef."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Stormcutter* is a Stormreach-built schooner, low and tough, with a storm-trysail always bent on and her boats lashed double. She has never lost a spar to weather."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "The scar where “Storm-Eye” Jorvik’s eye used to be runs in branches down his cheek, like frost on glass. He looks at a man as if he can see straight through him, and most men he looks at believe it. He is a hard captain, fair with shares, and patient as a heron."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "In the Stormreach waters, and wherever the weather is about to turn. He is the last ship out of a harbor before a storm closes it, and the first ship into the lanes after."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He lets the weather do his work. He shadows a merchant until the storm he knew was coming breaks over it, and takes what the storm leaves. Merchant captains have started hiring Galven of their own to read the sky, and Jorvik has started hiring them away."
     ]
    },
    {
@@ -33831,6 +33939,10 @@
    [
     "Sails for",
     "nobody"
+   ],
+   [
+    "Seen in",
+    "The Stormreach waters, and wherever the weather is about to turn"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -33860,6 +33972,30 @@
     "paragraphs": [
      "*The Ironclad* is plated in iron and fitted with clockwork grapnels, and it leaves a smear of gun-smoke wherever it fights. Arcturus Ironheart is priced at 700 Anchors.",
      "He builds the best weapons on the sea, and at Hollowkey he sells them to anyone."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Ironclad* is slab-sided and sits low in the water under her iron, and she turns like a cart. She does not need to turn. Her guns fire faster than anything else on the sea, and her plating has turned shot that would have holed a frigate."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Arcturus Ironheart is a dwarf, gruff, exact, and very proud of his work, and half the poster carries guns with his mark on the breech. He does not ask what his guns are for. His crew argue about everything except the work."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "At Hollowkey, in the drift-market’s yards, most of the year. When he goes to sea it is to test something, and the lanes around Hollowkey learn about his new guns the hard way."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He takes few ships, and those he takes he takes to prove a point: a grapnel that holds at a greater range, a gun that fires twice as fast. A prize of his is usually towed back to Hollowkey and taken apart to see how it was built."
     ]
    },
    {
@@ -33893,6 +34029,10 @@
    [
     "Sails for",
     "Hollowkey, where he is master shipwright"
+   ],
+   [
+    "Seen in",
+    "Hollowkey, and the lanes around it"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -33925,6 +34065,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Banshee’s Call* is long and low, and the singing aboard her carries over the water before her sails show. Merchant crews have learned to stop their ears with wax at the first note. Some of them still turn the helm."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Azura Blackbeak’s crew are women from every port in the islands, and they board in silence, because the singing belongs to the captain. She picks them herself, trains them herself, and has never left one behind. The refugee rule costs her: she has let fat prizes go because there were families on deck, and her crew has never once complained of it."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "She hunts the warm southern lanes, where the sea is clear and a ship can be seen a long way off. She is said to winter somewhere the Armada has never found, and to come out with the first warm month."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "The song comes first, and the guns come second, and by the time a merchant captain has decided which to fear, her boarders are over the rail. She takes coin, silk, and powder, and leaves the crew their boats, their lives, and usually their boots."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -33954,6 +34118,10 @@
    [
     "Sails for",
     "the Free Tide"
+   ],
+   [
+    "Seen in",
+    "The warm southern lanes"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -33982,6 +34150,30 @@
     "title": "On the poster",
     "paragraphs": [
      "Bellamy the Bold of *The Daring Venture* is worth 560 Anchors and has already been caught once. He keeps a parrot that he feeds better than his officers and apologizes to when he thinks nobody is listening."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Daring Venture* is a battered, much-mended brig with a figurehead of a laughing man, and she is held together, her crew says, by luck and the captain’s mouth. She is faster than she looks and slower than Bellamy says."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Bellamy the Bold is cheerful, vain, and incurably lucky, and he talks for a living. He has a map he swears leads to a city of gold, and shows it to anyone who buys him a drink. His officers say he is the bravest man they know and the worst liar, and they love him for both."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "Wherever he has not been hanged yet. He likes the busy Heartland ports and the southern coasts, and he likes to be recognized, which is the main reason he has been caught."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He takes ships by bluff as often as by force: false colors, false papers, and a story so good the merchant captain helps him load. When the bluff fails he fights, badly and bravely, and his crew has never once left him behind."
     ]
    },
    {
@@ -34015,6 +34207,10 @@
    [
     "Sails for",
     "nobody"
+   ],
+   [
+    "Seen in",
+    "Wherever there is a gallows to be talked out of"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34044,6 +34240,30 @@
     "paragraphs": [
      "Captain Blackstorm commands *The Phantom Tide* and the loyalty of the crews who came out of the Kraken’s Maw alive. He is worth 1,000 Anchors to the Council.",
      "He means to rebuild the old fleet under his own flag, which puts him at odds with the Last Smile. The quarrel between them is getting worse."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Phantom Tide* is a heavy brig that came out of the Kraken’s Maw with half her rigging gone, and was rebuilt ugly and fast. Sharks follow her. Every sailor on the northern lanes knows the sight: a dark hull, a wake full of fins, and a crew that never seems to look over the side."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Captain Blackstorm speaks of the old admiral the way other men speak of a father. He flies the admiral’s old colors, and he does not think the admiral’s daughter has any right to them. He speaks softly and seldom, and when he does, the crews of the Remnants listen."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "He keeps to the north, where Seren does not: the northern lanes and the coasts off Greyhaven, where the autumn fog of the Murk comes in for days at a time. He is the only pirate on the poster who has ever outrun the whole Armada, and he did it during a King Tide, through water no chart calls passable."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He takes ships at the edge of fog, where a convoy loses sight of its escort, and he takes the guns before the cargo. Every gun he takes goes to the fleet he means to build. Captains he spares are told to carry a message to the Last Smile, and most of them would rather not."
     ]
    },
    {
@@ -34077,6 +34297,10 @@
    [
     "Sails for",
     "the Remnants of Blackheart"
+   ],
+   [
+    "Seen in",
+    "The northern lanes and the fog off Greyhaven"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34106,6 +34330,30 @@
     "paragraphs": [
      "Captain Sabletooth’s *Deepforge* carries the best gun-crews on the poster and, oddly, a full company of divers. He is priced at 600 Anchors.",
      "He spends long weeks anchored over empty water, and does not welcome company there."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Deepforge* is a stout, broad-beamed gunship with a diving bell slung amidships, and every gun aboard her is polished like silver. Her decks smell of oil and seawater, and her divers sleep in the best berths."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Captain Sabletooth was a gunner before he was a captain. He is a short, scarred, patient man who polishes his own guns, and he pays his divers more than his gun crews, which every gunner on the poster finds insulting."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "Far from any lane, in places he will not name. The fishers know where he anchors, because the fish leave, and because something down there is warm."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He takes ships rarely, and only when he needs something: iron, coal, rope, and once a whole cargo of lamp-oil. He takes it with two broadsides, very fast, and is back over his empty water before the news is ashore."
     ]
    },
    {
@@ -34139,6 +34387,10 @@
    [
     "Sails for",
     "himself"
+   ],
+   [
+    "Seen in",
+    "Over empty water, far from the lanes"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34168,6 +34420,30 @@
     "title": "On the poster",
     "paragraphs": [
      "Nobody can describe Captain Umbrel, because nobody has seen him in daylight. *The Shadow Serpent* strikes at night, without a light showing, and is gone before the bells. The bounty is 700 Anchors."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Shadow Serpent* is a long, black-hulled lugger with dark-dyed sails, low enough to hide behind a swell. Watchmen who have seen her say she makes no sound at all, not a block or a rope, and some say she sails only on moonless nights."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "The crews Captain Umbrel has boarded say he is tall, quiet, and courteous, and that he keeps his face in shadow even in his own cabin, with the lantern lit. He has never been heard to raise his voice, and he says please."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "On the Heartland lanes and among the outer islands, on the darkest nights of the month. A ship anchored in an open roadstead on a moonless night is the kind he likes."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He boards at anchor, in the dark, before the watch knows there is anything on the water. He takes coin, charts, and lamps, and the crews say he puts out every light on the ship before he leaves. He has never killed anyone who did not draw on him first."
     ]
    },
    {
@@ -34201,6 +34477,10 @@
    [
     "Sails for",
     "himself, as far as anyone knows"
+   ],
+   [
+    "Seen in",
+    "Moonless nights on the Heartland lanes"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34230,6 +34510,30 @@
     "paragraphs": [
      "Corvath Stormbringer’s *Black Vortex* is seen inside its own weather: a knot of cloud and lightning that travels against the wind. The Council prices him at 1,200 Anchors and has never had a claimant.",
      "He sells nothing. No fence in the islands has handled a cargo of his, and no port admits to watering him."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Black Vortex* is never seen in clear weather. A ship that sails into the storm around her comes out of it with ice on the rigging in summer, and those who have been close say her sails are always wet, and that nobody walks her deck who casts a shadow."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "The docks agree on one thing about Corvath Stormbringer: he throws lightning from his own hands. Everything else is told by people who were not close enough to be sure: that he is tall, that he is old, that he wears a captain’s coat a hundred years out of fashion. In twenty years on the poster, nobody has tried to collect."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "Out on the open water, in bad weather, where no lane runs. Look for the storm that moves the wrong way. Most captains, when they see it, change course and pray it was not looking for them."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He takes no cargo. The ships he has boarded are found with their holds full and their cabins untouched, and one person missing from the roll. The Council lists the missing as lost at sea, and has stopped explaining to the families how a ship can lose one sailor at anchor."
     ]
    },
    {
@@ -34263,6 +34567,10 @@
    [
     "Sails for",
     "no flag and no port"
+   ],
+   [
+    "Seen in",
+    "Open water, inside his own weather"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34399,6 +34707,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "The *Warbringer* is a heavy galley with oars as well as sails, and war-drums on the rowing deck to keep the stroke. Her bow is armored for ramming. In a dead calm, when every other ship on the poster is sitting still, the *Warbringer* is still coming."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Grogar the Relentless is huge even for an orc, and patient in a way nobody expects of him. He feeds his crews well, pays them in ships, and expects them to row when the wind fails. The orc captains he courts say he keeps every promise he makes, and makes a great many."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "In the southern waters and off the orc coasts, where the crews he is courting sail. He calls the orc captains to meet him at sea, ship to ship, and the ones who come back say he fed them well."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He rams, and boards over the ram. He takes ships rather than cargo when he can, and puts orc crews aboard them under his banner. Every ship he takes is one more for the fleet he means to have, and one less for Harrow Mane."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -34429,6 +34761,10 @@
    [
     "Sails for",
     "his own banner"
+   ],
+   [
+    "Seen in",
+    "The southern waters and the orc coasts"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34461,6 +34797,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Frozen Crown* is a black longship rigged for the Expanse, with a hull iced white from the bow back, and her crew can drag her over pack ice by hand. Not one face aboard her is painted, and on the ice coast every whaler knows what that means."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Hrothgar Icevein is a tall Frost Elf with a face like weathered ice. He does not explain why he was cast out, and his crew do not explain why they followed him."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "On the ice coast, near the whaling towns, and wherever a painted warband is raiding. He goes where they go, a day behind or a day ahead."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He hunts the warbands of the Painted Hunger, and takes what they have taken. What he takes from them, he gives back to the towns they took it from, mostly. The Council’s complaint is that he also takes from honest ships when the hunting is thin."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -34490,6 +34850,10 @@
    [
     "Sails for",
     "nobody"
+   ],
+   [
+    "Seen in",
+    "The ice coast and the whaling towns"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34519,6 +34883,30 @@
     "paragraphs": [
      "The Iceblade Twins are Frost Elves, a brother and a sister, and the Council prices them at 800 Anchors each. Their ship is the *Frostfang*, and cold travels with it into waters that have never seen ice.",
      "What they take turns up for sale at Varan Port."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*Frostfang* is a sleek ice-runner with a white hull, and she carries winter with her: rime on her rails in the warm south, and a skin of ice that forms under her keel and melts behind her. Sailors who have seen her in warm water say it sounds like the sea cracking."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "The Iceblade Twins speak to each other without words, and to everyone else as little as possible. Nobody outside their crew knows their names; the poster calls them the Twins, and they answer to it. Expanse sealers sail with them for the shares, and do not talk about them afterward."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "On the ice coast and in the Expanse, and, lately, much farther south than any Frost Elf ought to be. The fences of Varan Port are the surest place to learn where they have been."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "They come up out of a morning fog that should not be there, and the first a merchant knows of them is ice on his own rigging. They take furs, oil, silver, and anything a fence will buy, and they kill the ones who fight, quickly."
     ]
    },
    {
@@ -34552,6 +34940,10 @@
    [
     "Sails for",
     "nobody"
+   ],
+   [
+    "Seen in",
+    "The Icy Expanse, and warm water that turns cold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34581,6 +34973,30 @@
     "paragraphs": [
      "Kaida Dragonfire is a dragonborn out of Assios, and *The Dragon’s Fury* is red and gold with dragons carved at bow and stern. The Council offers 800 Anchors.",
      "She hunts Imperial ships before any other prize, and finds them when nobody else can."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Dragon’s Fury* is built for chasing: a deep keel, a raked mast, and bow-chasers mounted where most ships carry their anchors. Her decks are hot to the touch after a fight, and her crew of dragonborn and lizardfolk like them that way."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Kaida Dragonfire is quick-tempered, slow to forgive, and very hard to shake off once she has a ship’s scent. She has never said why she left Assios, and she does not like being asked."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "Near the northern strait, and anywhere a ship flying imperial colors or carrying Rankar cargo is at sea. Imperial captains have taken to sailing in convoy south of the strait, which Kaida takes as a compliment."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "She runs a prize down with her bow-chasers, comes alongside, and her dragonborn go over the rail breathing fire. Imperial crews she sets adrift in their boats, and their ship she burns to the waterline. Other ships she lets pass, if they keep their distance."
     ]
    },
    {
@@ -34614,6 +35030,10 @@
    [
     "Sails for",
     "the Free Tide"
+   ],
+   [
+    "Seen in",
+    "The northern strait, and wherever an imperial hull is sailing"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34642,6 +35062,30 @@
     "title": "On the poster",
     "paragraphs": [
      "Lirelai the Siren sails *The Enchanter* with a crew that plays as well as it smuggles. She is worth 600 Anchors, and half the harbor taverns know her songs without knowing whose they are."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Enchanter* is a trim little smuggler’s ketch with painted sails, and there is always music aboard her: fiddles, pipes, and a drum. Harbor-masters have learned that the music is the best part of her cargo, and the only part on the manifest."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Lirelai the Siren is a singer before she is anything else, and she has never stayed in a harbor where nobody would listen. She writes her own songs, sells none of them, and gives them to anyone who will sing them in a tavern."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "In harbor taverns and smugglers’ coves, wherever there is a crowd and a customs-house to slip past. She is often in a port for a week before anyone works out who she is."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "She rarely takes a ship at all. She plays a harbor until it loves her, and smuggles out under its nose whatever the customs-house was keeping. When she does fight, the docks say, the storm stops to listen and the other ship does not."
     ]
    },
    {
@@ -34675,6 +35119,10 @@
    [
     "Sails for",
     "nobody"
+   ],
+   [
+    "Seen in",
+    "Harbor taverns and smugglers’ coves"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -34704,6 +35152,30 @@
     "paragraphs": [
      "Morga Stormdrum beats a great hide drum from the quarterdeck of *The Tempest Wreaker*, and the weather answers. She is worth 800 Anchors.",
      "For two seasons she has kept moving, port to port, as if something were behind her."
+    ]
+   },
+   {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Tempest Wreaker* is broad, heavy, and built to take a sea over the bow, and her sails are patched with sharkskin. The drum sits on her quarterdeck under an oiled hide. Her crew of orcs, Galven, and storm-folk sail her into weather that would sink anything else on the poster."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Morga Stormdrum has a voice like surf on rocks, and the Free Tide would welcome her if she would stay anywhere long enough to be asked. Lately she has started paying harbor-masters to forget her, and paying them well."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "Wherever she was not last month. She is seen in the Stormreach waters, then on the Frontier, then in the south, always moving and never anchoring twice in the same place. The storm-sailors of Stormreach have started watching the sky for her."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "She calls a squall down on her prize and boards in the rain, while its crew are fighting the weather. She takes powder, food, and sailcloth, the things a ship on the run needs, and very little else."
     ]
    },
    {
@@ -34737,6 +35209,10 @@
    [
     "Sails for",
     "nobody, though the Free Tide would welcome her"
+   ],
+   [
+    "Seen in",
+    "Wherever she was not last month"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -35003,6 +35479,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "Whatever sails as the *Dread Sovereign* now is black-hulled, longer than the ship that went down at the Kraken’s Maw, and faster than anything the Coalition can put on the water. No Armada captain who has seen her close has asked to see her again."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Seren Blackheart is the reason the Free Tide is a fleet and not a rumor. She remembers names, pays shares to the last Bit, and buries her dead at sea with her own hands, and the islands that hate her most have a hard time explaining why so many of their sons have gone to her. The poster carries no likeness of her, because no two people who say they have seen her describe the same face."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "Wherever the Remnants of Blackheart gather, sooner or later the pale crescent comes over the horizon. She keeps to the southern lanes and the waters around Hollowkey, and the Armada has learned that where the *Dread Sovereign* is seen, the rest of the Free Tide is never far behind it."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "She does not take ships alone. Her fleet comes up in a crescent, and the *Sovereign* shows her bow and waits. A crew that strikes its colors is offered a choice: join the Free Tide, or take the boats and go. Most of them go. More of them every year stay."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -35033,6 +35533,10 @@
    [
     "Sails for",
     "the Free Tide, which she leads"
+   ],
+   [
+    "Seen in",
+    "The southern lanes, Hollowkey, and wherever the Remnants gather"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -35069,6 +35573,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Wind Dancer* is a narrow sloop with more sail than any sloop should carry. Armada captains who have chased her describe the same thing: a slack sea, their own sails hanging, and the *Wind Dancer* leaning away from them as if into a gale."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Siroc the Swift is a lean, cheerful man who has never been seen to hurry on deck. After every escape he sends a note of thanks, by the Corvane post, to the captain he escaped. The Admiralty keeps the notes in a box, and has never yet been able to answer one."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "Anywhere. He is seen in the Heartland in one week and the south in the next, which is not possible, and the Chartwrights have stopped arguing about it. He likes busy lanes, because he likes to be seen leaving."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "He runs alongside, takes what can be carried in ten minutes, and is gone before the merchant’s gun crews have cleared for action. He has never fired first, and he has never been boarded."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -35099,6 +35627,10 @@
    [
     "Sails for",
     "himself"
+   ],
+   [
+    "Seen in",
+    "Everywhere, and never for long"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -35180,6 +35712,30 @@
     ]
    },
    {
+    "title": "The ship",
+    "paragraphs": [
+     "*The Nightingale* is a small, fast cutter built to get in and out of harbors quietly, and she has more hidden compartments than a smuggler’s coat."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Theodora Nightshade is small, polite, and easy to forget, which is the point. She has been in rooms that were supposed to be sealed, and nobody can say how she got out. People who cross her tend to fall ill, and the healers can never say of what."
+    ]
+   },
+   {
+    "title": "Where to look",
+    "paragraphs": [
+     "In port towns, more often than at sea: the Heartland harbors, Southhaven, and anywhere a customs-house keeps something worth stealing. If she works for the Undertow, as the docks assume, nobody has been brave enough to ask it."
+    ]
+   },
+   {
+    "title": "Taking a prize",
+    "paragraphs": [
+     "She does not take ships. She takes what is in them, at the quay, the night before they sail, and the theft is noticed a week out at sea. Her crew load cargo for honest merchants by day, and know exactly where everything is stowed."
+    ]
+   },
+   {
     "title": "What the docks say",
     "paragraphs": [],
     "list": [
@@ -35210,6 +35766,10 @@
    [
     "Sails for",
     "the Undertow, the docks assume"
+   ],
+   [
+    "Seen in",
+    "Port towns, more often than the sea"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",

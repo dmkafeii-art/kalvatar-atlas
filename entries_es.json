@@ -19796,7 +19796,7 @@
    ],
    [
     "Barco",
-    "capitán de la *[[Ira de la Retribución|Retribution's Wrath]]*"
+    "capitán de la [[Ira de la Retribución|Retribution's Wrath]]"
    ]
   ],
   "aliases": [
@@ -19873,11 +19873,11 @@
  "painted-cora": {
   "gloss": "\"Painted\" Cora",
   "subtitle": "Una rosa roja en cada presa",
-  "summary": "Capitana de la *Paleta del Pintor*. Recompensa: 520 Anclas.",
+  "summary": "Capitana de la Paleta del Pintor. Recompensa: 520 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Paleta del Pintor|Painter's Palette]]*"
+    "La [[Paleta del Pintor|Painter's Palette]]"
    ],
    [
     "Recompensa",
@@ -19890,6 +19890,10 @@
    [
     "Navega para",
     "nadie"
+   ],
+   [
+    "Se deja ver en",
+    "Los grandes puertos, con la cara de otra persona"
    ]
   ],
   "title": "Cora, \"la Pintada\"",
@@ -19902,6 +19906,30 @@
     "title": "En el cartel",
     "paragraphs": [
      "Cora, \"la Pintada\", toma barcos subiendo a bordo como alguien que pertenece ahí. A la *Paleta del Pintor* casi nunca se la ve. Su precio es de 520 Anclas y deja una rosa roja pintada en cada presa."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "Nadie está seguro de cómo es la *Paleta del Pintor*. Dicen que es un queche mercante sencillo que cambia de nombre, de pintura y de bandera en cada puerto, y no hay dos avistamientos que coincidan."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "Tampoco nadie está de acuerdo en cómo es Cora, \"la Pintada\", y en eso consiste toda su fama. Su tripulación es casi tan buena como ella: uno puede firmar con el nombre de cualquier capitán de puerto, y otro puede imitar su voz. Deja la rosa, dicen los muelles, porque le gusta que le den las gracias."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En los grandes puertos, con la cara de otra persona. [[Ventoro|Goldwind]], [[Puerto Plata|Silverport]] y [[Puerto Sur|Southhaven]] la han tenido, y cada uno se enteró por la rosa."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Toma un barco desde adentro: una orden falsificada, una guardia cambiada, una carga firmada a nombre de las manos equivocadas, y el barco zarpa con ella a bordo y su gente en la tripulación. El dueño se entera cuando la rosa le llega por correo."
     ]
    },
    {
@@ -19922,12 +19950,12 @@
  },
  "red-mara": {
   "gloss": "\"Red\" Mara",
-  "subtitle": "La *Venganza Roja* y su tripulación liberada",
-  "summary": "Capitana de la *Venganza Roja*. Recompensa: 900 Anclas.",
+  "subtitle": "La Venganza Roja y su tripulación liberada",
+  "summary": "Capitana de la Venganza Roja. Recompensa: 900 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Venganza Roja|Red Vengeance]]*"
+    "La [[Venganza Roja|Red Vengeance]]"
    ],
    [
     "Recompensa",
@@ -19940,6 +19968,10 @@
    [
     "Navega para",
     "la [[Marea Libre|Free Tide]]"
+   ],
+   [
+    "Se deja ver en",
+    "Las costas del sur y las rutas de los esclavistas"
    ]
   ],
   "title": "Mara, \"la Roja\"",
@@ -19953,6 +19985,30 @@
     "paragraphs": [
      "Mara, \"la Roja\", de la *Venganza Roja*, vale 900 Anclas, y las casas de plantación del sur pagarían más. Su tripulación es gente que ella sacó encadenada de otros barcos.",
      "Su juramento es el credo de la Marea Libre: el mar no es de nadie, y nosotros tampoco."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Venganza Roja* es una goleta rápida con una franja roja a lo largo de la línea de flotación, pintada, dice su tripulación, del color de lo que deben los esclavistas. Es chica para ser pirata y rápida en aguas bajas, y se ha metido en bajíos donde ninguna fragata de la Armada puede seguirla."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "Mara, \"la Roja\", es la pirata a la que más temen las casas de plantación del sur, y aquella sobre la que sus factores escriben los informes más largos. No tiene camarote propio y duerme en cubierta con la guardia. No le pide a su tripulación nada más que el juramento de la Marea Libre, y morirían por ella, lo que en ese barco no es una manera de hablar."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "Por las costas del sur, y en las rutas que todavía usan las redes de esclavistas. Si en el sur desaparece un barco con las escotillas selladas y demasiada agua a bordo, los muelles dicen Mara, y casi siempre tienen razón."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Primero toma a los esclavistas, después a cualquiera que cargue para ellos. A la tripulación de un esclavista la deja en la isla más cercana, con agua y sin botes; a la gente de la bodega le hace una sola pregunta, si quiere volver a casa o hacerse a la mar, y la lleva adonde diga."
     ]
    },
    {
@@ -19974,11 +20030,11 @@
  "silverfin-davin": {
   "gloss": "\"Silverfin\" Davin",
   "subtitle": "El pirata contra el que nadie quiere declarar",
-  "summary": "Capitán de la *Gracia del Océano*. Recompensa: 600 Anclas, solo vivo.",
+  "summary": "Capitán de la Gracia del Océano. Recompensa: 600 Anclas, solo vivo.",
   "facts": [
    [
     "Barco",
-    "La *[[Gracia del Océano|Ocean's Grace]]*"
+    "La [[Gracia del Océano|Ocean's Grace]]"
    ],
    [
     "Recompensa",
@@ -19991,6 +20047,10 @@
    [
     "Navega para",
     "nadie"
+   ],
+   [
+    "Se deja ver en",
+    "En todas partes menos en tierra"
    ]
   ],
   "title": "Davin, \"Aleta de Plata\"",
@@ -20004,6 +20064,30 @@
     "paragraphs": [
      "Davin, \"[[Aleta de Plata|Silverfin]]\", de la *Gracia del Océano*, es el pirata más querido de las islas, y el único nombre del cartel al que se busca solo vivo: 600 Anclas. El [[Consejo|Council]] lo quiere por su comercio con las cortes soleadas.",
      "Casi nunca se le ve en tierra. Los capitanes de la Armada se quejan de que ningún testigo quiere hablar contra él."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Gracia del Océano* es un bergantín bonito con un mascarón de proa pintado de plata en forma de pez que salta, y se han visto sirenas nadando en su estela. Su tripulación la tiene limpia como un yate, y canta mientras trabaja."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Davin, \"Aleta de Plata\", es guapo, generoso y casi imposible de detestar, y lo sabe. Paga el agua que toma, les da propina a los prácticos y les manda regalos a las familias de los capitanes mercantes que roba."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En el mar. Cuando baja a tierra es por una hora, en un muelle, y luego vuelve a bordo. Búscalo en las aguas cálidas de las Cortes Soleadas, donde está su comercio, y escucha el canto."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Toma barcos con encanto tanto como con cañones: se pone a la par, pide la carga y es tan amable al hacerlo que la mitad de sus presas se la entregan sin un disparo."
     ]
    },
    {
@@ -20025,11 +20109,11 @@
  "storm-eye-jorvik": {
   "gloss": "\"Storm-Eye\" Jorvik",
   "subtitle": "Sabe de la tormenta antes que el cielo",
-  "summary": "Capitán del *Cortatormentas*. Recompensa: 560 Anclas.",
+  "summary": "Capitán del Cortatormentas. Recompensa: 560 Anclas.",
   "facts": [
    [
     "Barco",
-    "El *[[Cortatormentas|Stormcutter]]*"
+    "El [[Cortatormentas|Stormcutter]]"
    ],
    [
     "Recompensa",
@@ -20042,6 +20126,10 @@
    [
     "Navega para",
     "nadie"
+   ],
+   [
+    "Se deja ver en",
+    "Las aguas de Confín de Tormentas, y dondequiera que el tiempo esté por cambiar"
    ]
   ],
   "title": "Jorvik, \"Ojo de Tormenta\"",
@@ -20055,6 +20143,30 @@
     "paragraphs": [
      "Jorvik, \"[[Ojo de Tormenta|Storm-Eye]]\", es un galven tuerto, y al *Cortatormentas* nunca lo agarra desprevenido el tiempo. Su precio es de 560 Anclas.",
      "Los prácticos honrados miran sus velas. Cuando Jorvik toma rizos, ellos toman rizos."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "El *Cortatormentas* es una goleta hecha en Confín de Tormentas, baja y dura, con la vela de capa siempre envergada y los botes trincados el doble. Nunca ha perdido una verga por el tiempo."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "La cicatriz donde antes estaba el ojo de Jorvik, \"Ojo de Tormenta\", le baja por la mejilla en ramas, como escarcha en un vidrio. Mira a un hombre como si pudiera ver a través de él, y casi todos los hombres a los que mira se lo creen. Es un capitán duro, justo con las partes y paciente como una garza."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En las aguas de Confín de Tormentas, y dondequiera que el tiempo esté por cambiar. Es el último barco que sale de un puerto antes de que una tormenta lo cierre, y el primero que entra en las rutas después."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Deja que el tiempo haga su trabajo. Sigue a un mercante hasta que la tormenta que él sabía que venía le revienta encima, y se lleva lo que la tormenta deja. Los capitanes mercantes empezaron a contratar galven propios para leer el cielo, y Jorvik empezó a contratárselos a ellos."
     ]
    },
    {
@@ -20076,11 +20188,11 @@
  "arcturus-ironheart": {
   "gloss": "Arcturus Ironheart",
   "subtitle": "El carpintero de ribera en hierro",
-  "summary": "Capitán del *Blindado*. Recompensa: 700 Anclas.",
+  "summary": "Capitán del Blindado. Recompensa: 700 Anclas.",
   "facts": [
    [
     "Barco",
-    "El *[[Blindado|Ironclad]]*"
+    "El [[Blindado|Ironclad]]"
    ],
    [
     "Recompensa",
@@ -20093,6 +20205,10 @@
    [
     "Navega para",
     "[[Cayo Hueco|Hollowkey]], donde es maestro carpintero de ribera"
+   ],
+   [
+    "Se deja ver en",
+    "Cayo Hueco, y las rutas que lo rodean"
    ]
   ],
   "title": "Arcturus Corazón de Hierro",
@@ -20106,6 +20222,30 @@
     "paragraphs": [
      "El *Blindado* está forrado de hierro y equipado con garfios de relojería, y deja una mancha de humo de pólvora dondequiera que pelea. El precio de [[Arcturus Corazón de Hierro|Arcturus Ironheart]] es de 700 Anclas.",
      "Hace las mejores armas del mar, y en Cayo Hueco se las vende a cualquiera."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "El *Blindado* es de costados planos, va hundido en el agua bajo su hierro y gira como una carreta. No le hace falta girar. Sus cañones disparan más rápido que cualquier otra cosa en el mar, y su blindaje ha rechazado balas que le habrían abierto un agujero a una fragata."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Arcturus Corazón de Hierro es un enano gruñón, exacto y muy orgulloso de su trabajo, y la mitad del cartel lleva cañones con su marca en la recámara. No pregunta para qué son sus cañones. Su tripulación discute por todo menos por el trabajo."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En Cayo Hueco, en los astilleros del mercado flotante, casi todo el año. Cuando sale al mar es para probar algo, y las rutas alrededor de Cayo Hueco se enteran de sus cañones nuevos por las malas."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Toma pocos barcos, y los que toma los toma para demostrar algo: un garfio que agarra a más distancia, un cañón que dispara el doble de rápido. Una presa suya casi siempre termina remolcada hasta Cayo Hueco y desarmada para ver cómo estaba hecha."
     ]
    },
    {
@@ -20127,11 +20267,11 @@
  "azura-blackbeak-the-siren-of-the-seas": {
   "gloss": "Azura Blackbeak, \"the Siren of the Seas\"",
   "subtitle": "La canción antes de los cañones",
-  "summary": "Capitana de la *Llamada de la Plañidera*. Recompensa: 900 Anclas.",
+  "summary": "Capitana de la Llamada de la Plañidera. Recompensa: 900 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Llamada de la Plañidera|Banshee's Call]]*"
+    "La [[Llamada de la Plañidera|Banshee's Call]]"
    ],
    [
     "Recompensa",
@@ -20144,6 +20284,10 @@
    [
     "Navega para",
     "la [[Marea Libre|Free Tide]]"
+   ],
+   [
+    "Se deja ver en",
+    "Las rutas cálidas del sur"
    ]
   ],
   "title": "Azura Pico Negro, \"la Sirena de los Mares\"",
@@ -20157,6 +20301,30 @@
     "paragraphs": [
      "La *Llamada de la Plañidera* está pintada de azul hondo y trabajada en plata y oro, y casi siempre se la oye antes de verla. [[Azura Pico Negro|Azura Blackbeak]] es una buena espadachina y una estratega mejor, con un precio de 900 Anclas.",
      "Tiene una regla conocida: nunca toma un barco que lleve refugiados."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Llamada de la Plañidera* es larga y baja, y el canto a bordo se oye sobre el agua antes de que asomen sus velas. Las tripulaciones mercantes han aprendido a taparse los oídos con cera a la primera nota. Algunos igual giran el timón."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "La tripulación de Azura Pico Negro son mujeres de todos los puertos de las islas, y abordan en silencio, porque el canto es de la capitana. Ella las elige, ella las entrena y nunca ha dejado a ninguna atrás. La regla de los refugiados le cuesta: ha dejado ir presas gordas porque había familias en cubierta, y su tripulación nunca se ha quejado."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "Caza en las rutas cálidas del sur, donde el mar es claro y un barco se ve desde muy lejos. Dicen que pasa el invierno en algún lugar que la Armada nunca ha encontrado, y que sale con el primer mes cálido."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Primero viene el canto y después los cañones, y para cuando un capitán mercante decidió a cuál temerle más, sus abordadoras ya están sobre la borda. Se lleva monedas, seda y pólvora, y les deja a las tripulaciones sus botes, sus vidas y, casi siempre, sus botas."
     ]
    },
    {
@@ -20177,11 +20345,11 @@
  "bellamy-the-bold": {
   "gloss": "Bellamy the Bold",
   "subtitle": "El hombre que se salvó de la horca hablando",
-  "summary": "Capitán de la *Empresa Audaz*. Recompensa: 560 Anclas.",
+  "summary": "Capitán de la Empresa Audaz. Recompensa: 560 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Empresa Audaz|Daring Venture]]*"
+    "La [[Empresa Audaz|Daring Venture]]"
    ],
    [
     "Recompensa",
@@ -20194,6 +20362,10 @@
    [
     "Navega para",
     "nadie"
+   ],
+   [
+    "Se deja ver en",
+    "Dondequiera que haya una horca de la que salvarse hablando"
    ]
   ],
   "title": "Bellamy el Audaz",
@@ -20206,6 +20378,30 @@
     "title": "En el cartel",
     "paragraphs": [
      "[[Bellamy el Audaz|Bellamy the Bold]], de la *Empresa Audaz*, vale 560 Anclas y ya lo atraparon una vez. Tiene un loro al que alimenta mejor que a sus oficiales y al que le pide perdón cuando cree que nadie lo oye."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Empresa Audaz* es un bergantín golpeado y muy remendado con un mascarón de un hombre que ríe, y la mantienen entera, dice su tripulación, la suerte y la boca del capitán. Es más rápida de lo que parece y más lenta de lo que dice Bellamy."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Bellamy el Audaz es alegre, vanidoso e incurablemente suertudo, y vive de hablar. Tiene un mapa que jura que lleva a una ciudad de oro, y se lo muestra a cualquiera que le invite un trago. Sus oficiales dicen que es el hombre más valiente que conocen y el peor mentiroso, y lo quieren por las dos cosas."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "Dondequiera que todavía no lo hayan ahorcado. Le gustan los puertos concurridos del [[Corazón|Heartland]] y las costas del sur, y le gusta que lo reconozcan, que es la razón principal de que lo hayan atrapado."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Toma barcos tanto con engaños como con la fuerza: colores falsos, papeles falsos y una historia tan buena que el capitán mercante le ayuda a cargar. Cuando el engaño falla, pelea, mal y con valor, y su tripulación nunca lo ha dejado atrás."
     ]
    },
    {
@@ -20226,12 +20422,12 @@
  },
  "captain-blackstorm": {
   "gloss": "Captain Blackstorm",
-  "subtitle": "Capitán de la *Marea Fantasma*",
-  "summary": "Capitán de la *Marea Fantasma*. Recompensa: 1,000 Anclas.",
+  "subtitle": "Capitán de la Marea Fantasma",
+  "summary": "Capitán de la Marea Fantasma. Recompensa: 1,000 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Marea Fantasma|Phantom Tide]]*"
+    "La [[Marea Fantasma|Phantom Tide]]"
    ],
    [
     "Recompensa",
@@ -20244,6 +20440,10 @@
    [
     "Navega para",
     "los [[Restos de Corazón Negro|Remnants of Blackheart]]"
+   ],
+   [
+    "Se deja ver en",
+    "Las rutas del norte y la niebla frente a [[Puerto Gris|Greyhaven]]"
    ]
   ],
   "title": "Capitán Tormenta Negra",
@@ -20260,12 +20460,36 @@
     ]
    },
    {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Marea Fantasma* es un bergantín pesado que salió de las Fauces del Kraken con media jarcia perdida, y la reconstruyeron fea y rápida. Los tiburones la siguen. Todo marinero de las rutas del norte conoce la imagen: un casco oscuro, una estela llena de aletas y una tripulación que nunca parece mirar por la borda."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "El capitán Tormenta Negra habla del viejo almirante como otros hombres hablan de un padre. Enarbola los viejos colores del almirante, y no cree que la hija del almirante tenga ningún derecho a ellos. Habla bajo y poco, y cuando habla, las tripulaciones de los Restos lo escuchan."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "Se mueve por el norte, donde Seren no anda: las rutas del norte y las costas frente a Puerto Gris, donde la niebla de otoño de la [[Bruma|Murk]] entra durante días. Es el único pirata del cartel que alguna vez le ha ganado en carrera a la Armada entera, y lo hizo durante una [[Marea Rey|King Tide]], por aguas que ninguna carta da por navegables."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Toma barcos al borde de la niebla, donde un convoy pierde de vista a su escolta, y se lleva los cañones antes que la carga. Cada cañón que toma es para la flota que piensa armar. A los capitanes que perdona les encarga llevarle un mensaje a la Última Sonrisa, y casi todos preferirían no hacerlo."
+    ]
+   },
+   {
     "title": "Lo que dicen los muelles",
     "paragraphs": [],
     "list": [
      "Manda a los muertos con palabras susurradas.",
      "Lleva el perdido [[Anillo de las Profundidades|Ring of Depths]], que le da poder sobre las criaturas del mar.",
-     "Una vez dejó atrás a toda la Armada durante una [[Marea Rey|King Tide]]."
+     "Una vez dejó atrás a toda la Armada durante una Marea Rey."
     ]
    },
    {
@@ -20278,11 +20502,11 @@
  "captain-sabletooth": {
   "gloss": "Captain Sabletooth",
   "subtitle": "Artillero, buzo, excavador",
-  "summary": "Capitán de la *Forjahonda*. Recompensa: 600 Anclas.",
+  "summary": "Capitán de la Forjahonda. Recompensa: 600 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Forjahonda|Deepforge]]*"
+    "La [[Forjahonda|Deepforge]]"
    ],
    [
     "Recompensa",
@@ -20295,6 +20519,10 @@
    [
     "Navega para",
     "él mismo"
+   ],
+   [
+    "Se deja ver en",
+    "Sobre aguas vacías, lejos de las rutas"
    ]
   ],
   "title": "Capitán Diente de Sable",
@@ -20308,6 +20536,30 @@
     "paragraphs": [
      "La *Forjahonda* del capitán Diente de Sable lleva las mejores dotaciones de cañón del cartel y, curiosamente, una compañía completa de buzos. Su precio es de 600 Anclas.",
      "Pasa largas semanas anclado sobre agua vacía, y no le gusta tener compañía ahí."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Forjahonda* es un buque de cañones robusto y ancho de manga, con una campana de buceo colgada en el centro, y cada cañón a bordo está pulido como plata. Su cubierta huele a aceite y a agua de mar, y sus buzos duermen en las mejores literas."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "El capitán Diente de Sable era artillero antes de ser capitán. Es un hombre bajo, lleno de cicatrices y paciente que pule sus propios cañones, y les paga a sus buzos más que a sus artilleros, lo que a todos los artilleros del cartel les parece un insulto."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "Lejos de cualquier ruta, en lugares que no nombra. Los pescadores saben dónde fondea, porque los peces se van, y porque algo allá abajo está tibio."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Toma barcos rara vez, y solo cuando necesita algo: hierro, carbón, cabos y, una vez, toda una carga de aceite para lámparas. Lo toma con dos andanadas, muy rápido, y vuelve a su agua vacía antes de que la noticia llegue a tierra."
     ]
    },
    {
@@ -20329,11 +20581,11 @@
  "captain-umbrel": {
   "gloss": "Captain Umbrel",
   "subtitle": "Nunca de día",
-  "summary": "Capitán de la *Serpiente de Sombra*. Recompensa: 700 Anclas.",
+  "summary": "Capitán de la Serpiente de Sombra. Recompensa: 700 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Serpiente de Sombra|Shadow Serpent]]*"
+    "La [[Serpiente de Sombra|Shadow Serpent]]"
    ],
    [
     "Recompensa",
@@ -20346,6 +20598,10 @@
    [
     "Navega para",
     "él mismo, por lo que se sabe"
+   ],
+   [
+    "Se deja ver en",
+    "Noches sin luna en las rutas del [[Corazón|Heartland]]"
    ]
   ],
   "title": "Capitán Umbrel",
@@ -20358,6 +20614,30 @@
     "title": "En el cartel",
     "paragraphs": [
      "Nadie puede describir al capitán Umbrel, porque nadie lo ha visto de día. La *Serpiente de Sombra* ataca de noche, sin mostrar una luz, y se va antes de las campanas. La recompensa es de 700 Anclas."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Serpiente de Sombra* es un lugre largo de casco negro y velas teñidas de oscuro, tan bajo que se esconde detrás de una ola. Los vigías que la han visto dicen que no hace ni un ruido, ni una polea ni un cabo, y algunos dicen que solo navega en noches sin luna."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Las tripulaciones que el capitán Umbrel ha abordado dicen que es alto, callado y cortés, y que mantiene la cara en sombra hasta en su propio camarote, con el farol encendido. Nunca lo han oído levantar la voz, y pide las cosas por favor."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En las rutas del Corazón y entre las islas de afuera, en las noches más oscuras del mes. Un barco fondeado en una rada abierta en una noche sin luna es de los que le gustan."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Aborda barcos fondeados, en la oscuridad, antes de que la guardia sepa que hay algo en el agua. Se lleva monedas, cartas de navegación y faroles, y las tripulaciones dicen que apaga cada luz del barco antes de irse. Nunca ha matado a nadie que no sacara el arma primero."
     ]
    },
    {
@@ -20379,11 +20659,11 @@
  "corvath-stormbringer": {
   "gloss": "Corvath Stormbringer",
   "subtitle": "La tormenta que no rompe",
-  "summary": "Capitán del *Vórtice Negro*. Recompensa: 1,200 Anclas.",
+  "summary": "Capitán del Vórtice Negro. Recompensa: 1,200 Anclas.",
   "facts": [
    [
     "Barco",
-    "El *[[Vórtice Negro|Black Vortex]]*"
+    "El [[Vórtice Negro|Black Vortex]]"
    ],
    [
     "Recompensa",
@@ -20396,6 +20676,10 @@
    [
     "Navega para",
     "ninguna bandera y ningún puerto"
+   ],
+   [
+    "Se deja ver en",
+    "Mar abierto, dentro de su propio tiempo"
    ]
   ],
   "title": "Corvath Trae Tormentas",
@@ -20409,6 +20693,30 @@
     "paragraphs": [
      "El *Vórtice Negro* de [[Corvath Trae Tormentas|Corvath Stormbringer]] se ve dentro de su propio clima: un nudo de nube y rayo que viaja contra el viento. El [[Consejo|Council]] le pone un precio de 1,200 Anclas y nunca ha tenido un reclamante.",
      "No vende nada. Ningún perista de las islas ha manejado una carga suya, y ningún puerto admite haberle dado agua."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "Al *Vórtice Negro* nunca se le ve con buen tiempo. El barco que entra en la tormenta que lo rodea sale con hielo en la jarcia en pleno verano, y los que han estado cerca dicen que sus velas siempre están mojadas, y que en su cubierta no anda nadie que dé sombra."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Los muelles están de acuerdo en una sola cosa sobre Corvath Trae Tormentas: lanza relámpagos con sus propias manos. Todo lo demás lo cuenta gente que no estuvo lo bastante cerca para estar segura: que es alto, que es viejo, que lleva una casaca de capitán pasada de moda hace cien años. En veinte años en el cartel, nadie ha intentado cobrarlo."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En mar abierto, con mal tiempo, donde no pasa ninguna ruta. Busca la tormenta que se mueve al revés. Casi todos los capitanes, cuando la ven, cambian de rumbo y rezan para que no los estuviera buscando a ellos."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "No se lleva carga. Los barcos que ha abordado aparecen con las bodegas llenas y los camarotes intactos, y con una persona menos en la lista. El Consejo da a los desaparecidos por perdidos en el mar, y ya dejó de explicarles a las familias cómo un barco fondeado puede perder a un solo marinero."
     ]
    },
    {
@@ -20481,11 +20789,11 @@
  "grogar-the-relentless": {
   "gloss": "Grogar the Relentless",
   "subtitle": "Una sola bandera para todos los orcos del mar",
-  "summary": "Capitán del *Traeguerras*. Recompensa: 700 Anclas.",
+  "summary": "Capitán del Traeguerras. Recompensa: 700 Anclas.",
   "facts": [
    [
     "Barco",
-    "*[[Traeguerras|Warbringer]]*"
+    "[[Traeguerras|Warbringer]]"
    ],
    [
     "Recompensa",
@@ -20498,6 +20806,10 @@
    [
     "Navega para",
     "su propia bandera"
+   ],
+   [
+    "Se deja ver en",
+    "Las aguas del sur y las costas orcas"
    ]
   ],
   "title": "Grogar el Implacable",
@@ -20511,6 +20823,30 @@
     "paragraphs": [
      "[[Grogar el Implacable|Grogar the Relentless]] manda el *Traeguerras* y lleva un gran ojo colgado de un cordón al cuello. Vale 700 Anclas.",
      "Quiere juntar a todas las tripulaciones orcas del mar bajo una sola bandera, y [[Harrow Melena|Harrow Mane]], que quiere las mismas tripulaciones, se le atraviesa."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "El *Traeguerras* es una galera pesada con remos además de velas, y tambores de guerra en la cubierta de remos para marcar la boga. Su proa está blindada para embestir. En una calma chicha, cuando todos los demás barcos del cartel están quietos, el *Traeguerras* sigue viniendo."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Grogar el Implacable es enorme hasta para un orco, y paciente de una manera que nadie espera de él. Alimenta bien a sus tripulaciones, les paga en barcos y espera que remen cuando falla el viento. Los capitanes orcos a los que corteja dicen que cumple cada promesa que hace, y hace muchísimas."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En las aguas del sur y frente a las costas orcas, por donde navegan las tripulaciones que corteja. Cita a los capitanes orcos a reunirse con él en el mar, de barco a barco, y los que vuelven dicen que les dio bien de comer."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Embiste, y aborda por encima del espolón. Cuando puede, se lleva barcos y no carga, y les pone tripulaciones orcas bajo su bandera. Cada barco que toma es uno más para la flota que quiere tener, y uno menos para Harrow Melena."
     ]
    },
    {
@@ -20532,11 +20868,11 @@
  "hrothgar-icevein": {
   "gloss": "Hrothgar Icevein",
   "subtitle": "El desterrado sin pintura",
-  "summary": "Capitán de la *Corona Helada*. Recompensa: 520 Anclas.",
+  "summary": "Capitán de la Corona Helada. Recompensa: 520 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Corona Helada|Frozen Crown]]*"
+    "La [[Corona Helada|Frozen Crown]]"
    ],
    [
     "Recompensa",
@@ -20549,6 +20885,10 @@
    [
     "Navega para",
     "nadie"
+   ],
+   [
+    "Se deja ver en",
+    "La costa del hielo y los pueblos balleneros"
    ]
   ],
   "title": "Hrothgar Vena de Hielo",
@@ -20562,6 +20902,30 @@
     "paragraphs": [
      "A [[Hrothgar Vena de Hielo|Hrothgar Icevein]] lo echó su propia banda de guerra, y la *Corona Helada* va tripulada por Elfos de la Escarcha con la cara desnuda. El [[Consejo|Council]] le pone un precio de 520 Anclas.",
      "Saquea a los saqueadores. Se sabe de pueblos balleneros de la costa del hielo que le dejan aceite afuera."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Corona Helada* es un barco largo y negro aparejado para la [[Extensión|Expanse]], con el casco blanco de hielo desde la proa hacia atrás, y su tripulación puede arrastrarla a mano sobre el hielo flotante. No hay una sola cara pintada a bordo, y en la costa del hielo todo ballenero sabe lo que eso significa."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Hrothgar Vena de Hielo es un [[Elfo de la Escarcha|Frost Elf]] alto con una cara como hielo curtido. No explica por qué lo echaron, y su tripulación no explica por qué lo siguió."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En la costa del hielo, cerca de los pueblos balleneros, y dondequiera que esté saqueando una banda de guerra pintada. Va adonde ellos van, un día detrás o un día adelante."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Caza a las bandas de guerra del [[Hambre Pintada|Painted Hunger]], y se lleva lo que ellas se llevaron. Lo que les quita, se lo devuelve a los pueblos a los que se lo quitaron, casi siempre. La queja del Consejo es que también les quita a barcos honrados cuando la caza anda flaca."
     ]
    },
    {
@@ -20582,11 +20946,11 @@
  "iceblade-twins": {
   "gloss": "The Iceblade Twins",
   "subtitle": "Un camino de hielo en agua tibia",
-  "summary": "Capitanes del *Colmillo de Escarcha*. Recompensa: 800 Anclas cada uno.",
+  "summary": "Capitanes del Colmillo de Escarcha. Recompensa: 800 Anclas cada uno.",
   "facts": [
    [
     "Barco",
-    "*[[Colmillo de Escarcha|Frostfang]]*"
+    "[[Colmillo de Escarcha|Frostfang]]"
    ],
    [
     "Recompensa",
@@ -20599,6 +20963,10 @@
    [
     "Navega para",
     "nadie"
+   ],
+   [
+    "Se dejan ver en",
+    "La [[Extensión Helada|Icy Expanse]], y aguas cálidas que se vuelven frías"
    ]
   ],
   "title": "Los Gemelos Hoja de Hielo",
@@ -20612,6 +20980,30 @@
     "paragraphs": [
      "Los [[Gemelos Hoja de Hielo|Iceblade Twins]] son Elfos de la Escarcha, un hermano y una hermana, y el [[Consejo|Council]] les pone un precio de 800 Anclas a cada uno. Su barco es el *Colmillo de Escarcha*, y el frío viaja con él hasta aguas que nunca han visto hielo.",
      "Lo que se llevan aparece a la venta en [[Puerto Varan|Varan Port]]."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "El *Colmillo de Escarcha* es un corredor de hielo esbelto de casco blanco, y lleva el invierno consigo: escarcha en la borda en el sur cálido, y una piel de hielo que se forma bajo su quilla y se derrite detrás. Los marineros que lo han visto en aguas cálidas dicen que suena como si el mar se rajara."
+    ]
+   },
+   {
+    "title": "Los capitanes",
+    "paragraphs": [
+     "Los Gemelos Hoja de Hielo se hablan sin palabras, y a todos los demás les hablan lo menos posible. Nadie fuera de su tripulación sabe sus nombres; el cartel los llama los Gemelos, y ellos responden a eso. Los foqueros de la Extensión navegan con ellos por las partes, y después no hablan de ellos."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En la costa del hielo y en la Extensión, y, últimamente, mucho más al sur de lo que debería andar cualquier [[Elfo de la Escarcha|Frost Elf]]. Los peristas de Puerto Varan son el lugar más seguro para saber por dónde han andado."
+    ]
+   },
+   {
+    "title": "Cómo toman una presa",
+    "paragraphs": [
+     "Salen de una niebla de mañana que no debería estar ahí, y lo primero que sabe un mercante de ellos es el hielo en su propia jarcia. Se llevan pieles, aceite, plata y cualquier cosa que compre un perista, y a los que pelean los matan, rápido."
     ]
    },
    {
@@ -20633,11 +21025,11 @@
  "kaida-dragonfire": {
   "gloss": "Kaida Dragonfire",
   "subtitle": "Azote de los barcos imperiales",
-  "summary": "Capitana de la *Furia del Dragón*. Recompensa: 800 Anclas.",
+  "summary": "Capitana de la Furia del Dragón. Recompensa: 800 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Furia del Dragón|Dragon's Fury]]*"
+    "La [[Furia del Dragón|Dragon's Fury]]"
    ],
    [
     "Recompensa",
@@ -20650,6 +21042,10 @@
    [
     "Navega para",
     "la [[Marea Libre|Free Tide]]"
+   ],
+   [
+    "Se deja ver en",
+    "El estrecho del norte, y dondequiera que navegue un casco imperial"
    ]
   ],
   "title": "Kaida Fuego de Dragón",
@@ -20663,6 +21059,30 @@
     "paragraphs": [
      "[[Kaida Fuego de Dragón|Kaida Dragonfire]] es una dracónida de Assios, y la *Furia del Dragón* es roja y dorada, con dragones tallados en la proa y en la popa. El [[Consejo|Council]] ofrece 800 Anclas.",
      "Caza barcos imperiales antes que cualquier otra presa, y los encuentra cuando nadie más puede."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Furia del Dragón* está hecha para la caza: quilla honda, palo lanzado y cañones de proa montados donde casi todos los barcos llevan las anclas. Su cubierta queda caliente al tacto después de una pelea, y a su tripulación de dracónidos y hombres lagarto le gusta así."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "Kaida Fuego de Dragón es de mecha corta, lenta para perdonar y muy difícil de sacarse de encima una vez que le agarró el olor a un barco. Nunca ha dicho por qué se fue de Assios, y no le gusta que se lo pregunten."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "Cerca del estrecho del norte, y dondequiera que ande en el mar un barco con colores imperiales o carga de Rankar. Los capitanes imperiales se acostumbraron a navegar en convoy al sur del estrecho, y Kaida lo toma como un cumplido."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Alcanza a su presa con los cañones de proa, se pone a la par, y sus dracónidos pasan la borda echando fuego. A las tripulaciones imperiales las deja a la deriva en sus botes, y su barco lo quema hasta la línea de flotación. A los demás barcos los deja pasar, si guardan la distancia."
     ]
    },
    {
@@ -20684,11 +21104,11 @@
  "lirelai-the-siren": {
   "gloss": "Lirelai the Siren",
   "subtitle": "La voz que calma la tormenta",
-  "summary": "Capitana del *Encantador*. Recompensa: 600 Anclas.",
+  "summary": "Capitana del Encantador. Recompensa: 600 Anclas.",
   "facts": [
    [
     "Barco",
-    "El *[[Encantador|Enchanter]]*"
+    "El [[Encantador|Enchanter]]"
    ],
    [
     "Recompensa",
@@ -20701,6 +21121,10 @@
    [
     "Navega para",
     "nadie"
+   ],
+   [
+    "Se deja ver en",
+    "Tabernas de puerto y caletas de contrabandistas"
    ]
   ],
   "title": "Lirelai la Sirena",
@@ -20713,6 +21137,30 @@
     "title": "En el cartel",
     "paragraphs": [
      "[[Lirelai la Sirena|Lirelai the Siren]] navega en el *Encantador* con una tripulación que toca tan bien como contrabandea. Vale 600 Anclas, y la mitad de las tabernas de puerto se saben sus canciones sin saber de quién son."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "El *Encantador* es un queche de contrabandista chico y pulcro con velas pintadas, y a bordo siempre hay música: violines, flautas y un tambor. Los capitanes de puerto aprendieron que la música es lo mejor de su carga, y lo único que figura en el manifiesto."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "Lirelai la Sirena es cantante antes que cualquier otra cosa, y nunca se ha quedado en un puerto donde nadie quisiera escucharla. Escribe sus propias canciones, no vende ninguna y se las regala a cualquiera que las cante en una taberna."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En tabernas de puerto y caletas de contrabandistas, dondequiera que haya gente y una aduana que esquivar. Muchas veces lleva una semana en un puerto antes de que alguien se dé cuenta de quién es."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Rara vez toma un barco. Toca en un puerto hasta que el puerto la quiere, y saca de contrabando delante de sus narices lo que la aduana estaba guardando. Cuando sí pelea, dicen los muelles, la tormenta se detiene a escuchar y el otro barco no."
     ]
    },
    {
@@ -20734,11 +21182,11 @@
  "morga-stormdrum": {
   "gloss": "Morga Stormdrum",
   "subtitle": "El tambor que llama al tiempo",
-  "summary": "Capitana del *Desatatempestades*. Recompensa: 800 Anclas.",
+  "summary": "Capitana del Desatatempestades. Recompensa: 800 Anclas.",
   "facts": [
    [
     "Barco",
-    "El *[[Desatatempestades|Tempest Wreaker]]*"
+    "El [[Desatatempestades|Tempest Wreaker]]"
    ],
    [
     "Recompensa",
@@ -20751,6 +21199,10 @@
    [
     "Navega para",
     "nadie, aunque la [[Marea Libre|Free Tide]] la recibiría"
+   ],
+   [
+    "Se deja ver en",
+    "Dondequiera que no estuvo el mes pasado"
    ]
   ],
   "title": "Morga Tambor de Tormenta",
@@ -20764,6 +21216,30 @@
     "paragraphs": [
      "[[Morga Tambor de Tormenta|Morga Stormdrum]] toca un gran tambor de cuero desde el alcázar del *Desatatempestades*, y el tiempo responde. Vale 800 Anclas.",
      "Lleva dos temporadas moviéndose, de puerto en puerto, como si algo la siguiera."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "El *Desatatempestades* es ancho, pesado y hecho para aguantar el mar por la proa, y sus velas están remendadas con piel de tiburón. El tambor va en el alcázar bajo un cuero aceitado. Su tripulación de orcos, galven y gente de la tormenta lo lleva a un tiempo que hundiría a cualquier otro barco del cartel."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "Morga Tambor de Tormenta tiene una voz como de oleaje contra las rocas, y la Marea Libre la recibiría con gusto si se quedara en algún lado el tiempo suficiente para que se lo pidieran. Últimamente empezó a pagarles a los capitanes de puerto para que se olviden de ella, y les paga bien."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "Dondequiera que no estuvo el mes pasado. La ven en las aguas de [[Confín de Tormentas|Stormreach]], después en la [[Frontera|Frontier]], después en el sur, siempre moviéndose y sin fondear dos veces en el mismo lugar. Los marineros de tormenta de Confín de Tormentas empezaron a mirar el cielo buscándola."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Le echa encima una turbonada a su presa y aborda bajo la lluvia, mientras la tripulación pelea con el tiempo. Se lleva pólvora, comida y lona, lo que necesita un barco que huye, y muy poco más."
     ]
    },
    {
@@ -20967,11 +21443,11 @@
  "seren-blackheart-the-last-smile": {
   "gloss": "Seren Blackheart, \"the Last Smile\"",
   "subtitle": "Reina de la Marea Libre",
-  "summary": "Capitana del *Soberano del Pavor*. Recompensa: 2,500 Anclas.",
+  "summary": "Capitana del Soberano del Pavor. Recompensa: 2,500 Anclas.",
   "facts": [
    [
     "Barco",
-    "*[[Soberano del Pavor|Dread Sovereign]]*"
+    "[[Soberano del Pavor|Dread Sovereign]]"
    ],
    [
     "Recompensa",
@@ -20984,6 +21460,10 @@
    [
     "Navega para",
     "la Marea Libre, que ella guía"
+   ],
+   [
+    "Se deja ver en",
+    "Las rutas del sur, [[Cayo Hueco|Hollowkey]] y dondequiera que se reúnan los Restos"
    ]
   ],
   "title": "Seren Corazón Negro, \"la Última Sonrisa\"",
@@ -20997,6 +21477,30 @@
     "paragraphs": [
      "[[Seren Corazón Negro|Seren Blackheart]] es la hija del almirante [[Corazón Negro|Blackheart]], que murió en las [[Fauces del Kraken|Kraken’s Maw]], y el precio más alto del cartel: 2,500 Anclas. Su bandera es una media luna pálida que sonríe sobre negro.",
      "Está juntando lo que queda de la armada de su padre en algo parecido a una nación pirata. Su buque insignia es el *Soberano del Pavor*, que los marineros viejos juran que se hundió con el almirante."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "Lo que hoy navega como el *Soberano del Pavor* es de casco negro, más largo que el barco que se hundió en las Fauces del Kraken y más rápido que cualquier cosa que la Coalición pueda echar al agua. Ningún capitán de la Armada que lo haya visto de cerca ha pedido volver a verlo."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "Seren Corazón Negro es la razón de que la Marea Libre sea una flota y no un rumor. Se acuerda de los nombres, paga las partes hasta la última [[Ola|Bit]] y sepulta a sus muertos en el mar con sus propias manos, y a las islas que más la odian les cuesta explicar por qué tantos de sus hijos se han ido con ella. El cartel no trae su retrato, porque no hay dos personas que digan haberla visto que describan la misma cara."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "Dondequiera que se reúnen los [[Restos de Corazón Negro|Remnants of Blackheart]], tarde o temprano asoma la media luna pálida en el horizonte. Ella se mueve por las rutas del sur y las aguas alrededor de Cayo Hueco, y la Armada ha aprendido que donde se ve el *Soberano del Pavor*, el resto de la Marea Libre nunca anda lejos."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "No toma barcos sola. Su flota llega en media luna, y el *Soberano* muestra la proa y espera. A la tripulación que arría su bandera se le ofrece elegir: unirse a la Marea Libre o tomar los botes e irse. Casi todos se van. Cada año se quedan más."
     ]
    },
    {
@@ -21018,11 +21522,11 @@
  "siroc-the-swift": {
   "gloss": "Siroc the Swift",
   "subtitle": "El casco más rápido de las islas",
-  "summary": "Capitán de la *Danzarina del Viento*. Recompensa: 900 Anclas.",
+  "summary": "Capitán de la Danzarina del Viento. Recompensa: 900 Anclas.",
   "facts": [
    [
     "Barco",
-    "La *[[Danzarina del Viento|Wind Dancer]]*"
+    "La [[Danzarina del Viento|Wind Dancer]]"
    ],
    [
     "Recompensa",
@@ -21035,6 +21539,10 @@
    [
     "Navega para",
     "él mismo"
+   ],
+   [
+    "Se deja ver en",
+    "En todas partes, y nunca por mucho tiempo"
    ]
   ],
   "title": "Siroc el Veloz",
@@ -21048,6 +21556,30 @@
     "paragraphs": [
      "Nada que flote ha alcanzado a la *Danzarina del Viento*. El precio de [[Siroc el Veloz|Siroc the Swift]] es de 900 Anclas, casi todo por la vergüenza: llena sus velas en plena calma chicha y desaparece.",
      "Se lleva poco y hace daño a pocos. La Armada lo quiere igual."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "La *Danzarina del Viento* es una balandra angosta con más vela de la que debería llevar cualquier balandra. Los capitanes de la Armada que la han perseguido cuentan lo mismo: un mar flojo, sus propias velas colgando, y la *Danzarina del Viento* escorándose lejos de ellos como si fuera contra un vendaval."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Siroc el Veloz es un hombre flaco y alegre al que nunca se le ha visto apurarse en cubierta. Después de cada escape le manda una nota de agradecimiento, por el correo de Corvane, al capitán del que escapó. El [[Almirantazgo|Admiralty]] guarda las notas en una caja, y todavía no ha podido contestar ninguna."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En cualquier parte. Lo ven en el [[Corazón|Heartland]] una semana y en el sur la siguiente, lo que no es posible, y los [[Cartógrafos|Chartwrights]] ya dejaron de discutirlo. Le gustan las rutas concurridas, porque le gusta que lo vean irse."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "Se pone a la par, se lleva lo que se puede cargar en diez minutos y se va antes de que los artilleros del mercante hayan zafado para el combate. Nunca ha disparado primero, y nunca lo han abordado."
     ]
    },
    {
@@ -21093,11 +21625,11 @@
  "theodora-nightshade": {
   "gloss": "Theodora Nightshade",
   "subtitle": "Ninguna cerradura la ha retenido",
-  "summary": "Capitana del *Ruiseñor*. Recompensa: 650 Anclas.",
+  "summary": "Capitana del Ruiseñor. Recompensa: 650 Anclas.",
   "facts": [
    [
     "Barco",
-    "El *[[Ruiseñor|Nightingale]]*"
+    "El [[Ruiseñor|Nightingale]]"
    ],
    [
     "Recompensa",
@@ -21110,6 +21642,10 @@
    [
     "Navega para",
     "la [[Resaca|Undertow]], suponen los muelles"
+   ],
+   [
+    "Se deja ver en",
+    "Los puertos, más a menudo que el mar"
    ]
   ],
   "title": "Theodora Belladona",
@@ -21122,6 +21658,30 @@
     "title": "En el cartel",
     "paragraphs": [
      "El *Ruiseñor* de [[Theodora Belladona|Theodora Nightshade]] es esbelto, rápido y rara vez la razón por la que la buscan. Es ladrona y envenenadora primero y capitana de barco después, y el [[Consejo|Council]] pagará 650 Anclas por ella."
+    ]
+   },
+   {
+    "title": "El barco",
+    "paragraphs": [
+     "El *Ruiseñor* es un cúter chico y rápido hecho para entrar y salir de los puertos sin ruido, y tiene más compartimentos escondidos que el abrigo de un contrabandista."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "Theodora Belladona es menuda, educada y fácil de olvidar, y de eso se trata. Ha estado en cuartos que se suponía que estaban sellados, y nadie sabe decir cómo salió. La gente que se cruza con ella suele enfermarse, y los curanderos nunca saben decir de qué."
+    ]
+   },
+   {
+    "title": "Dónde buscar",
+    "paragraphs": [
+     "En los puertos, más a menudo que en el mar: los puertos del [[Corazón|Heartland]], [[Puerto Sur|Southhaven]] y cualquier lugar donde una aduana guarde algo que valga la pena robar. Si trabaja para la Resaca, como suponen los muelles, nadie ha tenido el valor de preguntárselo."
+    ]
+   },
+   {
+    "title": "Cómo toma una presa",
+    "paragraphs": [
+     "No toma barcos. Toma lo que llevan, en el muelle, la noche antes de que zarpen, y el robo se nota a una semana de mar. Su tripulación carga mercancía para comerciantes honrados de día, y sabe exactamente dónde va estibado cada bulto."
     ]
    },
    {
@@ -21692,7 +22252,7 @@
  "kalivos-durant": {
   "title": "Gran Almirante Kalivos Durant",
   "subtitle": "El Yunque en el corazón de la flota",
-  "summary": "Señor de las Nueve Flotas y Señor de Flota del Muro de Hierro: Kalivos Durant manda la Armada desde el *Conquistador*, con la capital a la espalda y un archipiélago por delante.",
+  "summary": "Señor de las Nueve Flotas y Señor de Flota del Muro de Hierro: Kalivos Durant manda la Armada desde el Conquistador, con la capital a la espalda y un archipiélago por delante.",
   "sections": [
    {
     "title": "El escudo de la capital",
@@ -30660,11 +31220,11 @@
    "Finca Espino"
   ],
   "subtitle": "Las tierras vacías de Magnus, y un campamento de guerra",
-  "summary": "Las tierras del capitán Magnus Espino del *Mazo*, abandonadas desde que murió en las Fauces del Kraken y su hijo se fue de las islas. Ahora acampan ahí los Wingate: un campamento de guerra de tiendas entre las ruinas, con un muelle viejo que todavía aguanta.",
+  "summary": "Las tierras del capitán Magnus Espino del Mazo, abandonadas desde que murió en las Fauces del Kraken y su hijo se fue de las islas. Ahora acampan ahí los Wingate: un campamento de guerra de tiendas entre las ruinas, con un muelle viejo que todavía aguanta.",
   "facts": [
    [
     "Era de",
-    "el capitán Magnus [[Espino|Thorne]] del *[[Mazo|Sledgehammer]]*"
+    "el capitán Magnus [[Espino|Thorne]] del [[Mazo|Sledgehammer]]"
    ],
    [
     "Abandonada",
@@ -32812,7 +33372,7 @@
    ],
    [
     "Barcos",
-    "cinco: la *[[Vista Clara|Clear Sight]]* (buque insignia), la *Medida*, la *[[Tercera Alba|Third Dawn]]*, la *Obediencia* y la *[[Mano Firme|Steady Hand]]*"
+    "cinco: la [[Vista Clara|Clear Sight]] (buque insignia), la Medida, la [[Tercera Alba|Third Dawn]], la Obediencia y la [[Mano Firme|Steady Hand]]"
    ],
    [
     "Comandante",
@@ -34912,7 +35472,7 @@
    "Colmillosierpe"
   ],
   "subtitle": "El lugarteniente de la hoja envenenada",
-  "summary": "El lugarteniente de hoja envenenada de Corazón Negro, que mató al capitán Magnus del *Mazo* en las Fauces del Kraken y se escapó en la noche. Ahora es la mano derecha de la Última Sonrisa.",
+  "summary": "El lugarteniente de hoja envenenada de Corazón Negro, que mató al capitán Magnus del Mazo en las Fauces del Kraken y se escapó en la noche. Ahora es la mano derecha de la Última Sonrisa.",
   "facts": [
    [
     "Sirvió a",
@@ -34928,7 +35488,7 @@
    ],
    [
     "Mató",
-    "al capitán Magnus del *[[Mazo|Sledgehammer]]*, en las [[Fauces del Kraken|Kraken's Maw]]"
+    "al capitán Magnus del [[Mazo|Sledgehammer]], en las [[Fauces del Kraken|Kraken's Maw]]"
    ]
   ],
   "sections": [
