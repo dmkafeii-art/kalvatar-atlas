@@ -33690,14 +33690,32 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "A name the children fear",
-  "summary": "The ancient vampire-lord of Karn Sorroch, whose name mothers use to frighten children.",
+  "summary": "The ancient vampire-lord of Karn Sorroch, a dark and jungled land of Krysta-mines in the deep south, whose name, Velemnos, mothers use to frighten children.",
   "sections": [
    {
-    "title": "Background",
+    "title": "Karn Sorroch",
     "paragraphs": [
-     "The Midnight Patron is the ancient vampire-lord of Karn Sorroch, a dark and jungled land of Krysta-mines worked by the unfree.",
-     "His name is Velemnos, and mothers use it to frighten children.",
-     "No visitor is allowed to see the Patron, and most visitors who try do not come back out."
+     "Karn Sorroch is a dark, jungled land in the deep south, under a canopy so thick that the day is green dusk. Its wealth is Krysta: the southern workings near Karn Sorroch are one of the three great sources of the crystal in the islands, with the Darlath mines under Everfall and the Blackstone Mines of Monumak. The mines are worked by the unfree, and the raw stone goes out by river to buyers who prefer not to ask.",
+     "The Council has never ended the slavery at Karn Sorroch, and has never found the will to try."
+    ]
+   },
+   {
+    "title": "The Patron",
+    "paragraphs": [
+     "The lord of Karn Sorroch is **the Midnight Patron**, an ancient vampire whose name is **Velemnos**. He is older than the Charter, and some say older than the Landing; nobody in the south remembers a time when Karn Sorroch had another master.",
+     "No visitor is allowed to see the Patron, and most visitors who try do not come back out. His business is done by stewards and factors, by night, and his letters are sealed in black wax and always arrive."
+    ]
+   },
+   {
+    "title": "A name to frighten children",
+    "paragraphs": [
+     "Across the south, mothers use his name to keep their children home after dark, and the children believe them. So do the grown-ups. Ships that trade upriver to Karn Sorroch tie up before sunset and keep their lamps lit; crews that go ashore after dark are paid double, and some of them earn it."
+    ]
+   },
+   {
+    "title": "What the south says",
+    "paragraphs": [
+     "That the Patron collects things: old charts, old books, old names, and things dug up from ruins the Ninth Shovel would not touch. That he pays in uncut Krysta, generously, and never forgets a seller. That the great southern houses pay him a courtesy they pay nobody else, and that the reason is not respect."
     ]
    },
    {
@@ -33724,6 +33742,10 @@
    [
     "Domain",
     "Karn Sorroch"
+   ],
+   [
+    "Trade",
+    "raw Krysta, from mines worked by the unfree"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -33733,12 +33755,20 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "karn-sorroch",
-   "talk-of-175-ec"
-  ]
+   "talk-of-175-ec",
+   "krysta",
+   "house-vossreth",
+   "zalkareth",
+   "southern-wilds"
+  ],
+  "epigraph": {
+   "quote": "Be home before dark, or the Patron will send for you.",
+   "by": "What southern mothers say"
+  }
  },
  {
   "id": "mother-kess",
@@ -33746,19 +33776,38 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "Debts keep the harbor",
-  "summary": "The polite, matronly, terrifying head of the Fairweather Combine that runs Varan Port.",
+  "summary": "The polite, matronly, terrifying head of the Fairweather Combine, which runs Varan Port: the largest black market in the archipelago, and the only law south of Kaldmark.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Combine",
     "paragraphs": [
-     "Mother Kess is the polite, matronly, terrifying head of the Fairweather Combine, which runs Varan Port.",
-     "She brokers ransoms, settles disputes, and owns everyone's debts.",
-     "She rules over three chairs:",
-     "Marcus, the vice trade.",
-     "Mira, the smuggling: the heir or the usurper, depending on whom you ask.",
-     "Elendor, the slave trade: a high elf whose family has never been seen without a white glove.",
-     "The muscle: Admiral-Retired Gerrit Haskell and his fifteen ships.",
-     "The Combine signs with a white glove."
+     "Mother Kess is the head of the **Fairweather Combine**, the syndicate that runs Varan Port: the largest black market in the archipelago, and the only law south of Kaldmark. She brokers ransoms, settles disputes, and owns everyone’s debts. There is no Reckoners’ counting-house in Varan Port; Fairweather keeps its own books, and Mother Kess keeps them.",
+     "Her one tax is **Kess’s tenth**, a tenth of every sale in the port. It is the only tax in Varan Port, and the only one in the islands that nobody ever evades."
+    ]
+   },
+   {
+    "title": "The three chairs",
+    "paragraphs": [
+     "Under her sit three chairs, and the Combine signs everything with a white glove."
+    ],
+    "list": [
+     "**Marcus**, the vice trade.",
+     "**Mira**, the smuggling: the heir or the usurper, depending on whom you ask.",
+     "**Elendor**, the slave trade: a high elf whose family has never been seen without a white glove.",
+     "**The muscle:** Admiral-Retired **Gerrit Haskell** and his fifteen ships."
+    ]
+   },
+   {
+    "title": "Supper with Mother Kess",
+    "paragraphs": [
+     "Mother Kess does her business at supper. She is grey-haired, soft-spoken, and fond of good linen, and she serves the best food in Varan Port to people she is about to ruin. Ransoms are brokered at her table, quarrels between crews are settled over her soup, and debts are bought and sold between the fish and the cake.",
+     "Nobody refuses Mother Kess’s supper. Those who have tried are remembered in Varan Port, mostly in the past tense."
+    ]
+   },
+   {
+    "title": "What she wants",
+    "paragraphs": [
+     "Everyone’s debts, and everyone’s gratitude, which in Varan Port are the same thing. After two lean seasons she bought the debts of House Brennvar, the Lamplight House, and Astri Brennvar has been to supper. The captains of the Expanse say that sooner or later every ship on the ice owes Mother Kess something, and the wise ones make sure it is only money."
     ]
    },
    {
@@ -33779,6 +33828,10 @@
    [
     "Trade",
     "Ransoms, debts and dispute settlement"
+   ],
+   [
+    "Her tax",
+    "Kess’s tenth, on every sale"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -33788,14 +33841,19 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "varan-port",
    "icy-expanse",
    "talk-of-175-ec",
-   "undertow"
-  ]
+   "undertow",
+   "trade-of-the-icy-expanse"
+  ],
+  "epigraph": {
+   "quote": "Sit, dear. Eat something. Then we’ll talk about what you owe.",
+   "by": "Mother Kess, at supper"
+  }
  },
  {
   "id": "reinhardt-holst",
@@ -36742,15 +36800,27 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "All accounts come due",
-  "summary": "First Reckoner of the Reckoners' Hall and head of House Blackstrand, who holds half the islands' debts.",
+  "summary": "First Reckoner of the Reckoners’ Hall and head of House Blackstrand, the Ledger’s Lord: the woman who holds half the islands’ debts, and the real power of the Mercantile Congress.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The First Reckoner",
     "paragraphs": [
-     "A merchant who needs a loan or wants to insure a cargo can turn to the Reckoners’ Hall, the bank of the Mercantile Congress. Its First Reckoner is Lady Maera Blackstrand. She also heads House Blackstrand, the Ledger’s Lord.",
-     "Horace Goldspire has the Congress's chair on the Council. Everyone knows the real power of the Congress is the Hall, and that the Hall is Maera Blackstrand.",
-     "She holds half the islands' debts. The house motto is All Accounts Come Due.",
-     "Her Second Reckoner is Ecler, who runs the Hall's day and sits the Bench of Accounts when she does not."
+     "A merchant who needs a loan or wants to insure a cargo can turn to the **Reckoners’ Hall**, the bank of the Mercantile Congress, which keeps counting-houses in nine cities of the islands. Its First Reckoner is **Lady Maera Blackstrand**, who also heads **House Blackstrand**, the Ledger’s Lord.",
+     "Horace Goldspire has the Congress’s chair on the Council. Everyone knows the real power of the Congress is the Hall, and that the Hall is Maera Blackstrand. She holds half the islands’ debts."
+    ]
+   },
+   {
+    "title": "The Hall’s ways",
+    "paragraphs": [
+     "The Hall runs by its own calendar. The Bench of Accounts sits every Wardsday, with the First or the Second Reckoner in the high chair, and judges debts. Three Coinsdays unpaid puts a name in the Ledger, in red, and the islands treat a name in the Ledger the way the Frontier treats a broken oath.",
+     "In the Quiet Room, a hundred counters work in silence under a roof of thick glass, and under glass beside them sits Madam Tally, the masterpiece abacus whose tenant will not add up a dishonest sum."
+    ]
+   },
+   {
+    "title": "The woman",
+    "paragraphs": [
+     "Maera Blackstrand is spare, grey, and very still, and she does not raise her voice; in the Hall, nobody does. She keeps no secretary and forgets nothing. Her Second Reckoner, **Ecler**, runs the Hall’s day and sits the Bench when she does not, and is the only person in the building who interrupts her.",
+     "She is courteous to debtors, exact with lords, and patient with everyone. *All accounts come due* is her house’s motto, and she says it the way other people say good morning."
     ]
    },
    {
@@ -36772,11 +36842,15 @@
    ],
    [
     "House",
-    "Blackstrand, the Ledger's Lord"
+    "Blackstrand, the Ledger’s Lord"
    ],
    [
     "Motto",
     "\"All Accounts Come Due.\""
+   ],
+   [
+    "Second Reckoner",
+    "Ecler"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36789,7 +36863,7 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "reckoners-hall",
@@ -36800,8 +36874,13 @@
    "reckoners-ledger",
    "charter-mint",
    "hera-seaworth",
-   "coinsday-reading"
-  ]
+   "coinsday-reading",
+   "horace-goldspire"
+  ],
+  "epigraph": {
+   "quote": "All Accounts Come Due.",
+   "by": "The motto of House Blackstrand"
+  }
  },
  {
   "id": "imelda-roque",
@@ -36861,13 +36940,27 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The Longshore sets the pace",
-  "summary": "Boss of the Longshore, the dockers' guild, on the wharves of Goldwind.",
+  "summary": "Boss of the Longshore on the wharves of Goldwind: an orc woman nobody has ever seen lose an argument or a tidecall match, who can shut the capital’s harbor with one whistle.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Longshore",
     "paragraphs": [
-     "Morgha Wall-Holder runs the Longshore in Goldwind: the dockers' guild of the Mercantile Congress, and the people who decide how fast anything is unloaded.",
-     "Captains who want their cargo ashore before it spoils learn her name early, and learn to say it politely."
+     "The **Longshore** is the guild of the porters and stevedores, in every harbor of the islands, and one of the great guilds of the Mercantile Congress. Every cargo that comes ashore comes ashore on its backs, and a porter earns four or five Bits a day for it. The Longshore can shut a port with one whistle, and every Flag knows it.",
+     "Morgha Wall-Holder runs it in Goldwind, the busiest harbor in the islands. Captains who want their cargo ashore before it spoils learn her name early, and learn to say it politely."
+    ]
+   },
+   {
+    "title": "Wall-Holder",
+    "paragraphs": [
+     "Morgha is an orc, and her name was given to her at the Telling, where the orcs grant deed-names for what a person has done. The wharves tell three different stories of how she earned it, and Morgha confirms none of them. All three end with a wall still standing and Morgha in front of it.",
+     "She is broad, grey-tusked, and patient, and nobody has ever seen her lose an argument or a tidecall match. On Restday she plays tidecall on the quay with her porters, and the quay bets on her, and the quay wins."
+    ]
+   },
+   {
+    "title": "How she bargains",
+    "paragraphs": [
+     "Morgha does not threaten; she does not need to. She names the pace, a captain names his hurry, and somewhere between them is a price. A captain who pays it fairly finds his cargo ashore by noon. A captain who argues finds that every crane on his quay needs mending, and that the porters are terribly sorry.",
+     "The Congress’s merchants complain about her and hire through her, in that order, and the Longshore’s people would walk into the sea if she whistled."
     ]
    },
    {
@@ -36884,7 +36977,15 @@
    ],
    [
     "Where",
-    "Goldwind's wharves"
+    "Goldwind’s wharves"
+   ],
+   [
+    "People",
+    "Orc"
+   ],
+   [
+    "Deed-name",
+    "Wall-Holder, from her Telling"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36894,12 +36995,17 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "mercantile-congress",
-   "goldwind"
-  ]
+   "goldwind",
+   "orcs"
+  ],
+  "epigraph": {
+   "quote": "Your cargo’s in a hurry. My people aren’t. Let’s find a number we can both live with.",
+   "by": "Morgha Wall-Holder, to a captain"
+  }
  },
  {
   "id": "ottilie-veldane",

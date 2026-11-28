@@ -20064,45 +20064,138 @@
   "gloss": "Lactinius Windcaller"
  },
  "midnight-patron": {
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "El antiguo señor vampiro de Karn Sorroch, cuyo nombre usan las madres para asustar a los niños.",
+  "gloss": "The Midnight Patron",
+  "subtitle": "Un nombre que temen los niños",
+  "summary": "El antiguo señor vampiro de Karn Sorroch, una tierra oscura y selvática de minas de Krysta en el sur profundo, cuyo nombre, Velemnos, usan las madres para asustar a los niños.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Karn Sorroch",
     "paragraphs": [
-     "El Patrón de Medianoche es el antiguo señor vampiro de Karn Sorroch, una tierra oscura y selvática de minas de Krysta trabajadas por quienes no son libres.",
-     "Su nombre es Velemnos, y las madres lo usan para asustar a los niños.",
-     "A ningún visitante se le permite ver al Patrón, y casi todos los que lo intentan no vuelven a salir."
+     "Karn Sorroch es una tierra oscura y selvática del sur profundo, bajo un dosel tan espeso que el día es un crepúsculo verde. Su riqueza es la Krysta: las explotaciones del sur cerca de Karn Sorroch son una de las tres grandes fuentes del cristal en las islas, junto con las minas de Darlath bajo [[Caída Eterna|Everfall]] y las Minas de [[Piedranegra|Blackstone]] de Monumak. Las minas las trabajan los no libres, y la piedra en bruto sale por el río hacia compradores que prefieren no preguntar.",
+     "El [[Consejo|Council]] nunca ha acabado con la esclavitud en Karn Sorroch, y nunca ha encontrado la voluntad de intentarlo."
+    ]
+   },
+   {
+    "title": "El Patrón",
+    "paragraphs": [
+     "El señor de Karn Sorroch es **el [[Patrón de Medianoche|Midnight Patron]]**, un vampiro antiguo cuyo nombre es **Velemnos**. Es más viejo que la Carta, y algunos dicen que más viejo que el [[Desembarco|Landing]]; nadie en el sur recuerda un tiempo en que Karn Sorroch tuviera otro amo.",
+     "A ningún visitante se le permite ver al Patrón, y casi todos los visitantes que lo intentan no vuelven a salir. Sus asuntos los llevan administradores y factores, de noche, y sus cartas van selladas con cera negra y siempre llegan."
+    ]
+   },
+   {
+    "title": "Un nombre para asustar a los niños",
+    "paragraphs": [
+     "En todo el sur, las madres usan su nombre para que los niños no salgan después de oscurecer, y los niños les creen. Los grandes también. Los barcos que comercian río arriba hasta Karn Sorroch amarran antes de la puesta del sol y mantienen las lámparas encendidas; a las tripulaciones que bajan a tierra de noche se les paga el doble, y algunas se lo ganan."
+    ]
+   },
+   {
+    "title": "Lo que dice el sur",
+    "paragraphs": [
+     "Que el Patrón colecciona cosas: cartas viejas, libros viejos, nombres viejos, y cosas desenterradas de ruinas que ni la [[Novena Pala|Ninth Shovel]] tocaría. Que paga en Krysta sin cortar, con generosidad, y nunca olvida a un vendedor. Que las grandes casas del sur le guardan una cortesía que no le guardan a nadie más, y que la razón no es el respeto."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Patrón de Medianoche está comprando todas las cartas viejas del extremo sur, y paga con Krysta sin tallar.” (un vendedor de cartas de Zal'Kareth)"
+     "“El Patrón de Medianoche ha estado comprando todas las cartas viejas del sur lejano, y paga en Krysta sin cortar.” (un vendedor de cartas de Zal'Kareth)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlZlbGVtbm9zLCBlbCBbW1BhdHLDs24gZGUgTWVkaWFub2NoZXxNaWRuaWdodCBQYXRyb25dXTogbG8gcXVlIGNhemEqKiIsICJFbCBhbnRpZ3VvIHZhbXBpcm8gZGUgKipLYXJuIFNvcnJvY2gqKiAoVm9sdW1lbiBWSUlJKSBubyBwZXJzaWd1ZSBsYSByaXF1ZXphLCBuaSBzaXF1aWVyYSBsYSBtZXJhIHN1cGVydml2ZW5jaWEuIEEgbG8gbGFyZ28gZGUgc3VzIGxhcmdvcyBzaWdsb3Mgc2UgaGEgY29udmVuY2lkbyBkZSBxdWUgbG9zICoqc2VjcmV0b3MgbcOhcyBob25kb3MgZGUgS2FsdmF0YXIqKiwgbGFzIHJ1aW5hcyBkZSBsb3MgW1tQcmltb2fDqW5pdG9zfEZpcnN0Ym9ybl1dLCBsb3MgcG9ydGFsZXMgb3JrYSBzZWxsYWRvcyB5IHNvYnJlIHRvZG8gbGFzIGNvc2FzIGRlIGxhcyBmb3NhcyBhYmlzYWxlcywgc29uIGhpbG9zIHF1ZSBsbGV2YW4gZGUgdnVlbHRhIGFsIMO6bmljbyBwb2RlciBxdWUgZWwgbXVuZG8gcGFzw7MgdHJlaW50YSB5IGNpbmNvIG1pbCBhw7FvcyBvbHZpZGFuZG86IGxhICoqb3NjdXJpZGFkIHNlbGxhZGEgZGVsIFtbRcOzbiBkZSBsYSBPc2N1cmlkYWR8RW9uIG9mIERhcmtuZXNzXV0qKiAoVm9sdW1lbiBWSUkpLiBWZWxlbW5vcyBwaWVuc2EgKiplbmNvbnRyYXIgdW4gZnJhZ21lbnRvIGRlIGVzYSBvc2N1cmlkYWQgcHJpbW9yZGlhbCwgbyBlbCBzZWNyZXRvIGRlIGPDs21vIHNlIGhpem8geSBzZSBlbmphdWzDsywgeSByZWNsYW1hcmxvKiosIHBhcmEgdm9sdmVyc2UgYWxnbyBtw6FzIGFsbMOhIGRlIHVuIHZhbXBpcm86IHVuIHBvZGVyIHF1ZSBubyBsZSByZXNwb25kYSBuaSBhbCBzb2wsIG5pIGEgZGlvcyBhbGd1bm8sIG5pIGFsIGxlbnRvIGltcHVlc3RvIGRlbCB0aWVtcG8uIFBvciBlc28gc3VzIHNpcnZpZW50ZXMgcGVpbmFuIGxhcyBydWluYXMsIHBvciBlc28gZmluYW5jaWEgbGFzIGV4cGVkaWNpb25lcyBkZSBsYSBbW1VuaXZlcnNpZGFkfFVuaXZlcnNpdHldXSBiYWpvIHVuYSBiYW5kZXJhIGxpbXBpYSwgeSBwb3IgZXNvIHN1IGFsY2FuY2UgbGxlZ2EgaGFzdGEgZWwgY29udGluZW50ZSwgcG9ycXVlIGxhcyByZXNwdWVzdGFzIGNvcnJlbiBoYWNpYSBlbCBub3J0ZSwgaGFjaWEgQXNzaW9zIHkgbGEgaGlzdG9yaWEgYWhvZ2FkYSBkZSBYYXRobmF0cmF6LiBFcyB1biBidXNjYWRvciBkZSBsYSBPc2N1cmlkYWQsIHkgZXMgcGFjaWVudGUsIHkgeWEgZXN0w6EgbcOhcyBjZXJjYSBkZSBsbyBxdWUgbmFkaWUgc2FiZS4iLCAiKipDYWxkcmVuLCBkZSBsYSBDYXNhIFZvc3NyZXRoLCoqIHNhYmUgYSBtZWRpYXMgbGEgdmVyZGFkIGRlIHN1IHNlcnZpZHVtYnJlIHkgaGEgZGVqYWRvIGRlIHBlcm1pdGlyc2UgbWlyYXJsYSBkZSBmcmVudGU7IGxhIHBhcnRlIGRlIMOpbCBxdWUgdG9kYXbDrWEgZXMgdW4gaG9tYnJlIGVzdMOhIGVudGVycmFkYSBiYWpvIGxhIHBhcnRlIHF1ZSBzaXJ2ZSwgeSBzaSBhbGd1bmEgdmV6IHBvZHLDoSBzZXIgbGliZXJhZG8gKG8gc2kgcXVpZXJlIHNlcmxvKSBlcyB1biBoaWxvIGRlbCBxdWUgcHVlZGUgdGlyYXIgdW4gZ3J1cG8gdmFsaWVudGUuIiwgIioqQ2FsZHJlbiBWb3NzcmV0aCBlcyB1biBzaWVydm8uKiogRWwgU2XDsW9yIGRlIGxhIFtbQ29yb25hIEh1ZWNhfEhvbGxvdyBDcm93bl1dIGVzIHNpZXJ2byBkZSBWZWxlbW5vcywgZWwgUGF0csOzbiBkZSBNZWRpYW5vY2hlLCB5IGxvIHNhYmUuIEhhIG1hbnRlbmlkbyBjcnVlbCBhIHN1IGNhc2EgcGFyYSBtYW50ZW5lcmxhIHZpdmEsIHkgYnVzY2EgdW5hIGZvcm1hIGRlIHJvbXBlciBsYSBzZXJ2aWR1bWJyZSBkZXNkZSBxdWUgbXVyacOzIHN1IHBhZHJlLiJdfQ=="
    }
   ],
-  "title": "The Midnight Patron"
+  "title": "El Patrón de Medianoche",
+  "epigraph": {
+   "quote": "Vuelve antes de que oscurezca, o el Patrón mandará por ti.",
+   "by": "Lo que dicen las madres del sur"
+  },
+  "facts": [
+   [
+    "Nombre",
+    "Velemnos"
+   ],
+   [
+    "Pueblo",
+    "Vampiro antiguo"
+   ],
+   [
+    "Dominio",
+    "Karn Sorroch"
+   ],
+   [
+    "Comercio",
+    "Krysta en bruto, de minas trabajadas por los no libres"
+   ]
+  ]
  },
  "mother-kess": {
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "La educada, maternal y aterradora cabeza del Consorcio de Buentiempo, que manda en Puerto Varan.",
+  "gloss": "Mother Kess",
+  "subtitle": "Las deudas sostienen el puerto",
+  "summary": "La cortés, maternal y aterradora cabeza del Consorcio de Buentiempo, que gobierna Puerto Varan: el mercado negro más grande del archipiélago, y la única ley al sur de Kaldmarca.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El Consorcio",
     "paragraphs": [
-     "[[Madre Kess|Mother Kess]] es la educada, maternal y aterradora cabeza del [[Consorcio de Buentiempo|Fairweather Combine]], que manda en [[Puerto Varan|Varan Port]].",
-     "Negocia rescates, resuelve disputas y es dueña de las deudas de todo el mundo.",
-     "Gobierna sobre tres sillas:",
-     "Marcus, el comercio del vicio.",
-     "Mira, el contrabando: la heredera o la usurpadora, según a quién le preguntes.",
-     "Elendor, el comercio de esclavos: un alto elfo cuya familia nunca ha sido vista sin un guante blanco.",
-     "El músculo: el Almirante retirado Gerrit Haskell y sus quince barcos.",
-     "El [[Consorcio|Combine]] firma con un guante blanco."
+     "La [[Madre Kess|Mother Kess]] es la cabeza del **Consorcio de Buentiempo**, el sindicato que gobierna Puerto Varan: el mercado negro más grande del archipiélago, y la única ley al sur de [[Kaldmarca|Kaldmark]]. Negocia rescates, resuelve disputas y es dueña de las deudas de todo el mundo. En Puerto Varan no hay [[casa de cuentas|counting-house]] de los Tesoreros; [[Buentiempo|Fairweather]] lleva sus propios libros, y la Madre Kess los lleva.",
+     "Su único impuesto es **el décimo de Kess**, una décima parte de cada venta del puerto. Es el único impuesto de Puerto Varan, y el único de las islas que nadie evade jamás."
     ]
+   },
+   {
+    "title": "Las tres sillas",
+    "paragraphs": [
+     "Bajo ella se sientan tres sillas, y el [[Consorcio|Combine]] firma todo con un guante blanco."
+    ],
+    "list": [
+     "**Marcus**, el comercio del vicio.",
+     "**Mira**, el contrabando: la heredera o la usurpadora, según a quién le preguntes.",
+     "**Elendor**, el comercio de esclavos: un alto elfo de una familia a la que nunca se ha visto sin un guante blanco.",
+     "**El músculo:** el Almirante Retirado **Gerrit Haskell** y sus quince barcos."
+    ]
+   },
+   {
+    "title": "La cena con la Madre Kess",
+    "paragraphs": [
+     "La Madre Kess hace sus negocios en la cena. Tiene el pelo gris, habla bajito y le gusta la buena mantelería, y sirve la mejor comida de Puerto Varan a la gente que está a punto de arruinar. Los rescates se negocian en su mesa, las peleas entre tripulaciones se arreglan sobre su sopa, y las deudas se compran y se venden entre el pescado y el pastel.",
+     "Nadie rechaza la cena de la Madre Kess. A los que lo han intentado se les recuerda en Puerto Varan, casi siempre en pasado."
+    ]
+   },
+   {
+    "title": "Lo que quiere",
+    "paragraphs": [
+     "Las deudas de todos, y la gratitud de todos, que en Puerto Varan son la misma cosa. Después de dos temporadas flacas compró las deudas de la Casa Brennvar, la [[Casa de la Lámpara|Lamplight House]], y Astri Brennvar ya fue a cenar. Los capitanes de la [[Extensión|Expanse]] dicen que tarde o temprano cada barco del hielo le debe algo a la Madre Kess, y los sabios se aseguran de que sea solo dinero."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIFtbTWFkcmUgS2Vzc3xNb3RoZXIgS2Vzc11dIGNvbGVjY2lvbmEgZWwgenVtYmlkby4qKiBFc3TDoSBhcm1hbmRvIHVuYSByZWQgZGUgdHJpcHVsYWNpb25lcyBjdXlhcyBtZW50ZXMgaGFuIHJvemFkbyBlbCBbW1p1bWJpZG98SHVtXV0sIHkgcGFnYSBwb3IgY2FkYSB1bmEgcXVlIHB1ZWRlIGxsZXZhciBhIFtbUHVlcnRvIFZhcmFufFZhcmFuIFBvcnRdXS4gQ3JlZSBxdWUgcHVlZGVuIG/DrXIgbG9zIGJhcmNvcyBkZSBsYSBbW1ZpZ2lsaWEgZGUgUGxhdGF8U2lsdmVyIFZpZ2lsXV0sIHkgcXVlIHVuYSB0cmlwdWxhY2nDs24gcXVlIHB1ZWRlIG/DrXIgdW4gYmFyY28gcHVlZGUgZW5jb250cmFybG8uIE5vIHNlIGxvIGhhIGRpY2hvIGEgTWlyYSwgeSBubyBwaWVuc2EgaGFjZXJsby4iLCAiKipNaXJhIGVzIGxhIGhlcmVkZXJhLCB5IE1hcmN1cyBsbyBzYWJlLioqIE1pcmEgZXMgbGEgdmVyZGFkZXJhIGhpamEgZGUgbGEgTWFkcmUgS2VzcywgeSBNYXJjdXMgbG8gc2FiZSBkZXNkZSBsYSBtdWVydGUgZGUgbGEgbWFkcmUgZGUgTWlyYS4gUXVpZXJlIGhhY2VyIGRlIE1pcmEgbGEgdXN1cnBhZG9yYSBwYXJhIHBvZGVyIHF1ZWRhcnNlIGNvbiBsYSBzaWxsYS4gRWxlbmRvciBzZSBwb25kcsOhIGRlbCBsYWRvIGRlIGN1YWxxdWllcmEgZGUgbG9zIGRvcyBxdWUgbGUgcGFndWUgZW4gb3JvLiJdfQ=="
    }
   ],
-  "title": "Mother Kess"
+  "title": "Madre Kess",
+  "epigraph": {
+   "quote": "Siéntate, querido. Come algo. Después hablamos de lo que debes.",
+   "by": "La Madre Kess, en la cena"
+  },
+  "facts": [
+   [
+    "Cargo",
+    "Cabeza del [[Consorcio de Buentiempo|Fairweather Combine]]"
+   ],
+   [
+    "Hogar",
+    "[[Puerto Varan|Varan Port]]"
+   ],
+   [
+    "Oficio",
+    "Rescates, deudas y arreglo de disputas"
+   ],
+   [
+    "Su impuesto",
+    "el décimo de Kess, sobre cada venta"
+   ]
+  ]
  },
  "reinhardt-holst": {
   "subtitle": "Las armas de Corina, su propio rumbo",
@@ -22470,39 +22563,66 @@
   ]
  },
  "maera-blackstrand": {
-  "title": "Maera Blackstrand",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Primera Tesorera de la Casa de los Tesoreros y jefa de la Casa Hebranegra, que tiene en sus manos la mitad de las deudas de las islas.",
+  "title": "Maera Hebranegra",
+  "subtitle": "Toda cuenta se cobra",
+  "summary": "Primera Tesorera de la Casa de los Tesoreros y cabeza de la Casa Hebranegra, el Señor del Libro Mayor: la mujer que tiene la mitad de las deudas de las islas, y el verdadero poder del Congreso Mercantil.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Primera Tesorera",
     "paragraphs": [
-     "[[Dama|Lady]] Maera Hebranegra es la Primera Tesorera de la Casa de los Tesoreros, el banco del Congreso Mercantil, y la jefa de la Casa Hebranegra, el Señor del Libro Mayor.",
-     "Horace [[Doraguja|Goldspire]] tiene la silla del Congreso en el Consejo. Todo el mundo sabe que el verdadero poder del Congreso es la Casa, y que la Casa es Maera Hebranegra.",
-     "Tiene en sus manos la mitad de las deudas de las islas. El lema de la casa es Toda cuenta se cobra."
+     "El mercader que necesita un préstamo o quiere asegurar una carga puede acudir a la **[[Casa de los Tesoreros|Reckoners’ Hall]]**, el banco del [[Congreso Mercantil|Mercantile Congress]], que tiene casas de cuentas en nueve ciudades de las islas. Su Primera Tesorera es **[[Dama|Lady]] Maera Hebranegra**, que además encabeza la **Casa Hebranegra**, el Señor del Libro Mayor.",
+     "Horace [[Doraguja|Goldspire]] tiene la silla del Congreso en el [[Consejo|Council]]. Todo el mundo sabe que el verdadero poder del Congreso es la Casa, y que la Casa es Maera Hebranegra. Tiene la mitad de las deudas de las islas."
+    ]
+   },
+   {
+    "title": "Las costumbres de la Casa",
+    "paragraphs": [
+     "La Casa se rige por su propio calendario. El [[Tribunal de Cuentas|Bench of Accounts]] se reúne cada [[Guardadía|Wardsday]], con el Primero o el [[Segundo Tesorero|Second Reckoner]] en la silla alta, y juzga las deudas. Tres [[Monedías|Coinsdays]] sin pagar ponen un nombre en el Libro Mayor, en rojo, y las islas tratan un nombre en el Libro Mayor como la [[Frontera|Frontier]] trata un juramento roto.",
+     "En la [[Sala Silenciosa|Quiet Room]], cien contadores trabajan en silencio bajo un techo de vidrio grueso, y bajo vidrio junto a ellos está [[Doña Cuenta|Madam Tally]], el ábaco de obra maestra cuyo [[inquilino|tenant]] no suma una cuenta deshonesta."
+    ]
+   },
+   {
+    "title": "La mujer",
+    "paragraphs": [
+     "Maera Hebranegra es enjuta, gris y muy quieta, y no levanta la voz; en la Casa, nadie lo hace. No tiene secretario y no olvida nada. Su Segundo Tesorero, **Ecler**, lleva el día de la Casa y preside el Tribunal cuando ella no, y es la única persona del edificio que la interrumpe.",
+     "Es cortés con los deudores, exacta con los señores y paciente con todos. *Toda cuenta se cobra* es el lema de su casa, y ella lo dice como otros dicen buenos días."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Maera Hebranegra lee ella misma cada libro mayor de la Casa. Los escribientes dicen que nunca ha tenido que leer uno dos veces.” (un contador novato)"
+     "“Maera Hebranegra lee ella misma cada libro de la Casa. Los escribientes dicen que nunca ha tenido que leer uno dos veces.” (un tesorero joven)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvcyBbW3F1ZSBTdWJlbnxVcHdhcmRdXS4qKiBTdSBqZWZhLCBPcmlhbmRlbCwgZGVqw7MgYXZpc28gZW4gbG9zIG5pY2hvcyBkZWwgbGlicm8gZGUgbG9zIGZvcnRpbmVzIHRhcGlhZG9zLiBFbiBlbCAxNzYgRUMgcGllbnNhIHN1YmlyIHBvciBsYSBbW1B1ZXJ0YSBkZSBsYSBDaXN0ZXJuYXxDaXN0ZXJuIERvb3JdXSB5IHByZXNlbnRhciBlbCByZWNsYW1vIGFudGUgbGEgW1tDYXNhIGRlIGxvcyBUZXNvcmVyb3N8UmVja29uZXJzJyBIYWxsXV0sIGJham8gbGEgbGV5IGVuYW5hLiBObyBxdWllcmUgbG9zIGZvcnRpbmVzLiBRdWllcmUgdW5hIGx1eiBwb3IgbGEgbHV6LCB5IGxlcyBwZXJkb25hcsOhIGxvcyBhdHJhc29zIGEgbG9zIGZvcnRpbmVzIHF1ZSBheXVkZW4gYSBwYWdhcmxhLiIsICIqKltbTGEgRMOpY2ltYSBDdWVudGF8VGhlIFRlbnRoIEFjY291bnRdXSBlcyBsYSBmdWdhIGRlIHBsYXRhLioqIE1hZXJhIFtbSGVicmFuZWdyYXxCbGFja3N0cmFuZF1dIGxlIHBhZ2EgYSBsYSBbW1ZpZ2lsaWF8VmlnaWxdXSBhIHRyYXbDqXMgZGUgdW4gbGlicm8gcXVlIG5pbmfDum4gb3RybyBtaWVtYnJvIGRlbCBbW0NvbnNlam98Q291bmNpbF1dIHB1ZWRlIHZlciwgeSBsYXMgW1tNYXJlYXN8VGlkZXNdXSBhZGVsZ2F6YWRhcyBkZSBsYSBbW0NlY2F8TWludF1dIHNvbiBzdSBmdWVudGUuIEhlYnJhbmVncmEgc2FiZSBxdWUgZWwgQ29uc2VqbyBlc3TDoSBwYWdhbmRvIHVuYSBmbG90YSBxdWUgbm8gcHVlZGUgbm9tYnJhciwgeSBoYSBkZWNpZGlkbyBxdWUgZXNhIGRldWRhIHNlIHZhIGEgY29icmFyIGFsZ8O6biBkw61hLCB5IHF1ZSBlbGxhIHF1aWVyZSBzZXIgbGEgcXVlIGNvYnJlLiIsICIqKltbRG/DsWEgQ3VlbnRhfE1hZGFtIFRhbGx5XV0geSBsYSBbW0TDqWNpbWEgQ3VlbnRhfFRlbnRoIEFjY291bnRdXS4qKiBMYSBDYXNhIG51bmNhIGhhIHNhY2FkbyBhIERvw7FhIFtbQ3VlbnRhfFRhbGx5XV0gcGFyYSBsYSBEw6ljaW1hIEN1ZW50YS4gTWFlcmEgbm8gcXVpZXJlIHNhYmVyIHNpIGxhcyBjdWVudGFzIHNlIGRldGVuZHLDrWFuLiIsICIqKkxhIGRldWRhIGRlbCBDb25zZWpvLioqIEVsIENvbnNlam8gbGUgcGlkacOzIHByZXN0YWRvIGEgbGEgQ2FzYSBwYXJhIHBhZ2FyIGxhIENvYWxpY2nDs24gZGUgbGFzIFtbRmF1Y2VzIGRlbCBLcmFrZW58S3Jha2VuJ3MgTWF3XV0uIE1hZXJhIG51bmNhIGxhIGhhIGNvYnJhZG8sIHkgY2FkYSBhc2llbnRvIGRlbCBDb25zZWpvIHNhYmUgcXVlIHBvZHLDrWEgaGFjZXJsby4iLCAiKipbW0xvcyBMb2JvcyBkZWwgTGlicm8gTWF5b3J8VGhlIExlZGdlciBXb2x2ZXNdXS4qKiBObyBzb24gbGEgbWFubyBkZSBsYSBDYXNhLiBTb24gc3VzIHByb3ZlZWRvcmVzLiBDYWRhIFtbTW9uZWTDrWF8Q29pbnNkYXldXSwgdW4gZmFjdG9yIGRlIGxvcyBUaHJhbmUgbGVzIGNvbXByYSBjb24gZGVzY3VlbnRvIGEgbG9zIExvYm9zIHN1IHBhcGVsIG3DoXMgbWFkdXJvLCB5IGxhIENhc2EgbG8gY29icmEgYSB2YWxvciBjb21wbGV0bywgZW4gW1t0aW50YSBkZSBsaWJybyBtYXlvcnxsZWRnZXIgaW5rXV0sIHNpbiB1biBjdWNoaWxsbyBhIGxhIHZpc3RhLiBMYSBuZWdhY2nDs24gZGUgTWFlcmEgZXMgY2llcnRhLCB5IG5vIHphbmphIG5hZGEgcG9ycXVlIG5vIGRlYmUgemFuamFybG8uIiwgIioqRWwgw7puaWNvIGJvcnLDs24uKiogTGEgbWFuY2hhIHJvamEgZGVsIFtbTGlicm8gTWF5b3J8TGVkZ2VyXV0gZXMgZWwgbm9tYnJlIGRlIFNhYmluIEhlYnJhbmVncmEuIEEgbG9zIGRpZWNpbnVldmUgYcOxb3MgbGUgcGlkacOzIHByZXN0YWRvIGEgbGEgQ2FzYSBkZSBzdSBwcm9waWEgZmFtaWxpYSwgcGVyZGnDsyBsYSBjYXJnYSB5IGVudHLDsyBlbiBlbCBMaWJybyBNYXlvciBlbCB0ZXJjZXIgTW9uZWTDrWEsIGNvbW8gY3VhbHF1aWVyIG90cm8uIE1hZXJhIGludGVudMOzIGJvcnJhciBsYSBsw61uZWEsIGxhIMO6bmljYSB2ZXogcXVlIHVuYSBbW1ByaW1lcmEgVGVzb3JlcmF8Rmlyc3QgUmVja29uZXJdXSBsbyBoYSBpbnRlbnRhZG8sIHkgbGEgdGludGEgZGVsIGxpYnJvIGxvIGRlasOzIHZlci4gRGVzZGUgZW50b25jZXMgU2FiaW4gbmF2ZWdhIGNvbW8gSGVyYSBbW1ZhbGVtYXJ8U2Vhd29ydGhdXSwgeSBudW5jYSBsZSBoYSBwZXJkb25hZG8gYSBzdSB0w61hIGVsIGZhdm9yLiJdfQ=="
    }
   ],
   "facts": [
    [
     "Título",
-    "Primera Tesorera"
+    "[[Primera Tesorera|First Reckoner]]"
    ],
    [
     "Casa",
-    "[[Hebranegra|Blackstrand]], el Señor del Libro Mayor"
+    "[[Hebranegra|Blackstrand]], el Señor del [[Libro Mayor|Ledger]]"
    ],
    [
     "Lema",
     "\"Toda cuenta se cobra.\""
+   ],
+   [
+    "Segundo Tesorero",
+    "Ecler"
    ]
-  ]
+  ],
+  "gloss": "Maera Blackstrand",
+  "epigraph": {
+   "quote": "Toda cuenta se cobra.",
+   "by": "El lema de la Casa Hebranegra"
+  }
  },
  "imelda-roque": {
   "title": "Imelda Roque",
@@ -22536,34 +22656,61 @@
   ]
  },
  "morgha-wall-holder": {
-  "title": "Morgha Wall-Holder",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Jefa del Costalarga, el gremio de estibadores, en los muelles de Ventoro.",
+  "title": "Morgha Sostenmuros",
+  "subtitle": "La Costalarga marca el paso",
+  "summary": "Jefa de la Costalarga en los muelles de Ventoro: una orca a la que nadie ha visto perder una discusión ni una partida de Llamada de la Marea, y que puede cerrar el puerto de la capital con un silbido.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Costalarga",
     "paragraphs": [
-     "Morgha [[Sostenmuros|Wall-Holder]] manda el Costalarga en Ventoro: el gremio de estibadores del Congreso Mercantil, la gente que decide qué tan rápido se descarga cualquier cosa.",
-     "Los capitanes que quieren su carga en tierra antes de que se eche a perder aprenden pronto su nombre, y aprenden a decirlo con educación."
+     "La **Costalarga** es el gremio de los cargadores y estibadores, en cada puerto de las islas, y uno de los grandes gremios del [[Congreso Mercantil|Mercantile Congress]]. Cada carga que llega a tierra llega en sus espaldas, y un cargador gana cuatro o cinco [[Olas|Bits]] al día por eso. La Costalarga puede cerrar un puerto con un silbido, y todas las Banderas lo saben.",
+     "Morgha Sostenmuros la dirige en Ventoro, el puerto más concurrido de las islas. Los capitanes que quieren su carga en tierra antes de que se eche a perder aprenden su nombre temprano, y aprenden a decirlo con cortesía."
+    ]
+   },
+   {
+    "title": "Sostenmuros",
+    "paragraphs": [
+     "Morgha es orca, y su nombre se lo dieron en el Relato, donde los orcos conceden nombres de hazaña por lo que alguien ha hecho. Los muelles cuentan tres historias distintas de cómo se lo ganó, y Morgha no confirma ninguna. Las tres terminan con un muro todavía en pie y Morgha delante de él.",
+     "Es ancha, de colmillos grises y paciente, y nadie la ha visto perder una discusión ni una partida de Llamada de la Marea. En [[Reposadía|Restday]] juega a la Llamada de la Marea en el muelle con sus cargadores, y el muelle apuesta por ella, y el muelle gana."
+    ]
+   },
+   {
+    "title": "Cómo negocia",
+    "paragraphs": [
+     "Morgha no amenaza; no le hace falta. Ella pone el paso, el capitán pone su prisa, y en algún punto entre los dos hay un precio. El capitán que lo paga con justicia tiene su carga en tierra a mediodía. El que discute descubre que cada grúa de su muelle necesita arreglo, y que los cargadores lo sienten muchísimo.",
+     "Los mercaderes del Congreso se quejan de ella y contratan a través de ella, en ese orden, y la gente de la Costalarga se metería al mar si ella silbara."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“En un día de huelga no sale nada de los muelles de Ventoro. Ni la marea, si Morgha Sostenmuros lo dice.” (un práctico del puerto de Ventoro)"
+     "“En un día de huelga no sale nada de los muelles de Ventoro. Ni siquiera la marea, si Morgha Sostenmuros lo dice.” (un práctico del puerto de Ventoro)"
     ]
    }
   ],
   "facts": [
    [
     "Gremio",
-    "El [[Costalarga|Longshore]] (estibadores)"
+    "La [[Costalarga|Longshore]] (cargadores)"
    ],
    [
     "Dónde",
-    "Los muelles de [[Ventoro|Goldwind]]"
+    "los muelles de [[Ventoro|Goldwind]]"
+   ],
+   [
+    "Pueblo",
+    "Orca"
+   ],
+   [
+    "Nombre de hazaña",
+    "[[Sostenmuros|Wall-Holder]], de su [[Relato|Telling]]"
    ]
-  ]
+  ],
+  "gloss": "Morgha Wall-Holder",
+  "epigraph": {
+   "quote": "Tu carga tiene prisa. Mi gente no. Busquemos un número con el que los dos podamos vivir.",
+   "by": "Morgha Sostenmuros, a un capitán"
+  }
  },
  "ottilie-veldane": {
   "title": "Grand Dame Ottilie Veldane",
