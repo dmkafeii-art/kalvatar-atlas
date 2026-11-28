@@ -511,6 +511,7 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "kohr-imperium": ["scenes", "At dawn, the Iron Host climbs the causeway to Kohrvantis beneath the golden dome.", "Al amanecer, la Hueste de Hierro sube por la calzada de Kohrvantis bajo la cúpula dorada.", "kohr-imperium-kohrvantis-dawn-approved-v1", {height:864}],
  "brother-dog": ["scenes", "A traveler fills a wayside bowl for her dog on a coastal road.", "Una viajera llena un cuenco junto al camino de la costa para su perro.", "brother-dog-wayside-bowl-approved-v1"],
  "ash-wardens": ["powers", "Two Ash Wardens listen among the obsidian trees of Everfall’s Glass Forest.", "Dos Guardianes de Ceniza escuchan entre los árboles de obsidiana del Bosque de Vidrio de Everfall.", "ash-wardens-glass-forest-approved-v1"],
  "patchwork": ["folk", "Travelers compare embroidered patches at the Artisans’ Faire in Goldwind.", "Unos viajeros comparan sus parches bordados en la feria de artesanos de Ventoro.", "patchwork-artisans-faire-approved-v1"],
