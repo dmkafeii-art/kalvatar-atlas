@@ -28988,6 +28988,205 @@
   ],
   "title": "Las bestias comunes"
  },
+ "iron-table": {
+  "gloss": "The Iron Table",
+  "aliases": [
+   "Mesa de Hierro",
+   "la Mesa de Hierro"
+  ],
+  "subtitle": "Ocho casas, y el Martillo",
+  "summary": "Las ocho grandes casas del Imperio Kohr y la mesa donde se sientan, bajo la cúpula de Kohrvantis. Cada casa lleva una parte del Imperio, cada una tiene su silla solo mientras la merezca, y cuando se parten cuatro y cuatro, decide el Emperador.",
+  "epigraph": {
+   "quote": "Cuatro y cuatro. El Sol decide.",
+   "by": "Lo que dice la Mesa de Hierro cuando una votación empata, que es seguido"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "Bajo la cúpula de Kohrvantis"
+   ],
+   [
+    "Sillas",
+    "Ocho, y la del Emperador en la cabecera"
+   ],
+   [
+    "El Martillo",
+    "El voto del Emperador, solo para romper un empate"
+   ],
+   [
+    "Deshechas",
+    "Tres casas en mil años"
+   ],
+   [
+    "Fuera de la Mesa",
+    "La [[Inquisición|Inquisition]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La Mesa",
+    "paragraphs": [
+     "La [[Mesa de Hierro|Iron Table]] está bajo la cúpula de Kohrvantis, debajo del [[Trono del Sol|Sun-Throne]] y a la vista de él: una mesa larga de hierro negro con ocho sillas, y el asiento del Emperador en la cabecera. Cada silla es de una de las ocho grandes casas del [[Imperio|Imperium]], y cada casa lleva una parte de él: la Hueste, la moneda y el grano, la Flota, la Forja, el Collar, el [[Velo|Veil]], la Guardia y la Memoria. Lo que la Mesa decide, el Imperio lo hace.",
+     "El Emperador no vota en la Mesa, salvo para romper un empate. Cuando las casas se parten cuatro y cuatro, pone su mano enguantada de hierro sobre la mesa, y el asunto queda zanjado. La corte lo llama el Martillo. Una mesa de ocho se parte cuatro y cuatro más seguido de lo que permitiría el azar, y hace mucho que al Imperio eso dejó de parecerle raro.",
+     "La Inquisición no tiene silla en la Mesa. No le hace falta: tiene al dragón."
+    ]
+   },
+   {
+    "title": "Se tiene, no se posee",
+    "paragraphs": [
+     "Una silla en la Mesa se tiene, no se posee. A la casa que falla en su parte del Imperio se la pesa en la Mesa, y si cae el Martillo se la deshace como a una Hueste rota: su nombre se borra de cada registro, su silla pasa a la casa que hizo mejor su trabajo, y sus hijos van al [[Año de Hierro|Year of Iron]] a recibir nombres nuevos. Ha pasado tres veces en mil años. La última fue la casa que tenía la Flota antes de los Tallaran. Nadie dice su nombre, y cada registro del Imperio guarda el hueco donde estaba."
+    ],
+    "list": [
+     "**Ninguna casa corona a su primogénito.** Como el Trono, la cabeza de cada casa nombra al más digno de su sangre y pasa por encima de los demás.",
+     "**Todas las casas adoptan.** A los mejores de cada Año de Hierro una casa puede tomarlos y darles su nombre y el *Vol*. La hija de un granjero puede terminar sus días como una Vol Tallaran. La casa que deja de adoptar se pudre, y la Mesa lo nota.",
+     "**El soldado se queda sin nombre.** Las Huestes de Hierro son del Trono, grises y con número. El soldado que quiere que recuerden su nombre tiene que ganarse un lugar en los colores de una casa, y casi todos mueren intentándolo."
+    ]
+   },
+   {
+    "title": "Los colores",
+    "paragraphs": [
+     "Visto desde una colina, un ejército imperial es un mar gris con números adentro, y ocho colores de pie en medio del mar. El gris es del Trono: las Huestes de Hierro. Los colores son de las casas.",
+     "Cada estandarte de los ocho lleva el [[Sol de Hierro|Iron Sun]] en la esquina más cercana al asta, y el resto del campo es de la casa. Cada soldado de una casa viste el gris de la Hueste debajo y el color de la casa encima, en la capa, en la sobreveste y en el acabado del yelmo. Cada casa tiene sus propias tropas para su propio trabajo, y una élite cuyo nombre conoce el Frente. Sus nombres son de kohrano viejo, la lengua del norte helado de donde salió el Imperio."
+    ]
+   },
+   {
+    "title": "Vol Zarkhaun: la Hueste",
+    "paragraphs": [
+     "La casa de la Hueste recluta, entrena, alimenta y mueve las Huestes de Hierro, y construye las fortalezas de las Marcas. Su sede es Endersgard, la primera y más grande de las ciudades de entrenamiento del Año de Hierro, así que todo Heredero vivo ha dormido bajo un techo de los Zarkhaun. En kohrano viejo, *zarkh* es el muro de escudos que no retrocede. Su cabeza es Haldric Vol Zarkhaun, [[Mariscal de las Salas|Marshal of the Halls]], que ha sostenido una línea en el Frente en cada década de su vida.",
+     "Su estandarte es un muro blanco de siete piedras sobre gris hierro, y sus tropas visten capotes color carbón y acero sin pulir.",
+     "Su élite es **el [[Muro de Tumbas|Gravewall]]**: infantería pesada con escudos torre, cada uno con una raya blanca pintada por cada año que su portador ha sostenido una línea. Avanzan un paso por cada golpe de tambor, y nunca cargan. A sus muertos los dejan de pie en el muro hasta que termina la batalla."
+    ],
+    "list": [
+     "**Aliada:** Vol Vharrogan. La Hueste marcha con el estómago, y el Granero lo llena.",
+     "**Enemiga:** Vol Kaurgath. La Forja pule sus cañones mientras la Hueste se muere esperándolos.",
+     "**Su Rayo:** Ardric, el Primero, el elegido de la Hueste."
+    ]
+   },
+   {
+    "title": "Vol Vharrogan: el Granero y la Ceca",
+    "paragraphs": [
+     "La casa del Granero acuña el kohrval, alimenta a las Huestes, guarda los caminos y los peajes, y cobra lo que se le debe al Imperio. Su sede son las [[Salas de Cuentas|Counting Halls]] bajo la cúpula, con los graneros de los tres ríos debajo. En kohrano viejo, *vharr* es lo que se debe, y cada Heredero oye el [[Catecismo|Catechism]] en el nombre: *¿Qué se debe? Todo.* Su cabeza es Orvessa Vol Vharrogan, [[Señora de los Graneros|Mistress of the Granaries]], que nunca ha pasado hambre y decide quién la pasa.",
+     "Su estandarte es una balanza negra sobre una gavilla de oro, y sus tropas visten de negro con fajas del color del trigo maduro.",
+     "Su élite son **los [[Jinetes de la Llave|Keyriders]]**: caballería acorazada, cada jinete con la llave de hierro de un granero colgada de una cadena al cuello. No sitian a una provincia que se ha alzado. Le cierran los graneros y esperan. Una provincia se acuerda de su lealtad, dicen los Jinetes, en más o menos un mes."
+    ],
+    "list": [
+     "**Aliada:** Vol Zarkhaun, su socia más vieja en la Mesa.",
+     "**Enemiga:** Vol Tallaran. Cada acorazado es una cosecha hundida en el mar.",
+     "**Su Rayo:** Vessaline, la Segunda, Canciller del Trono del Sol."
+    ]
+   },
+   {
+    "title": "Vol Tallaran: la Flota",
+    "paragraphs": [
+     "La casa de la Flota construye y navega la [[Flota de Hierro|Iron Fleet]], unos 2,500 cascos y doscientos acorazados, desde los astilleros de Skadrel en la costa oeste. Llegó a la Mesa tomando la silla de la casa que se deshizo antes que ella. Su cabeza es Ismund Vol Tallaran, Señor de Skadrel, y el comandante del [[Reconocimiento del Sur|Southern Survey]] en la Rada de los Forasteros, Than Val Corisse Tallaran, es un Val de su sangre.",
+     "Su estandarte es un espolón de bronce sobre azul tormenta, y sus tropas visten casacas azul tormenta con bronce en el cuello.",
+     "Su élite son **los [[Rompecascos|Hullbreakers]]**: infantería de abordaje con medias máscaras de bronce en forma de espolón, hachas de garfio y armas cortas. Saltan por la borda desde el espolón mientras los cascos todavía están rechinando uno contra otro. Cada Rompecascos lleva al cinto un cordel con nudos, un nudo por cada barco tomado."
+    ],
+    "list": [
+     "**Aliada:** Vol Meyrandar. Tres generaciones de bodas, y la mitad de la [[Guardia del Mediodía|Noonguard]] empezó en los Rompecascos.",
+     "**Enemiga:** Vol Zarkhaun. La Hueste se lleva los hombres y la gloria, y la Flota espera en el estrecho.",
+     "**Su Rayo:** Isembeth, la Cuarta, [[Gran Almirante|Grand Admiral]] de la Flota de Hierro."
+    ]
+   },
+   {
+    "title": "Vol Kaurgath: la Forja",
+    "paragraphs": [
+     "La casa de la Forja guarda las ciencias recuperadas en el [[Forjado|Forging]] y lleva las fundiciones de las [[Tierras de la Forja|Forge-Lands]]: los cañones, los carros blindados, las planchas de los acorazados y todo lo que el Imperio construye y el resto del mundo no puede. Su sede es Hammerkeld, donde los hornos llevan seiscientos años sin apagarse. En kohrano viejo, *kaur* es una brasa y *gath* es lo que no se apaga. Su cabeza es Ulmar Vol Kaurgath, [[Maestro de los Hornos|Master of the Furnaces]], que quedó ciego por un fogonazo a los veinte años y lee un plano con la punta de los dedos.",
+     "Su estandarte es la boca de un horno, naranja brasa sobre negro hollín, y sus tropas visten cuero color brasa sobre placa ennegrecida.",
+     "Su élite es **el [[Coro de Hierro|Iron Choir]]**: los artilleros y las tripulaciones de máquinas de la Forja, con anteojos de vidrio ahumado. Cada cañón lleva el nombre de un dicho de la Forja, y las tripulaciones cantan el Catecismo mientras cargan, así que la batería se oye antes de verse."
+    ],
+    "list": [
+     "**Aliada:** Vol Oskhareth. La Forja solo lee lo que la Memoria le presta.",
+     "**Enemiga:** Vol Hethgor. El Collar raciona a los [[Atados|Bound]], y los hornos pasan hambre.",
+     "**Su Rayo:** Marrec, el Quinto, Señor de las Tierras de la Forja. Dicen que la casa admira a Velantha, la Sexta, más de lo que puede decir en voz alta."
+    ]
+   },
+   {
+    "title": "Vol Hethgor: el Collar",
+    "paragraphs": [
+     "La casa del Collar guarda la ley: los tribunales, las horcas, el registro de cada collar y de cada marca de dueño, y los treinta y cinco millones de Atados que están escritos en él. Su sede es Sonte, en la Valghi conquistada, donde la mitad de la gente lleva quince siglos Atada. En kohrano viejo, *heth* es el lazo que no se suelta y *gor* es hierro. Su cabeza es Dorrane Vol Hethgor, [[Señora de los Collares|Mistress of Collars]], que nunca ha olvidado una marca de dueño.",
+     "Su estandarte es un collar de hierro abierto sobre rojo óxido, y sus tropas visten capas rojo óxido sobre hierro negro.",
+     "Su élite son **los [[Guardacadenas|Chainwardens]]**. Cada uno lleva al cuello un collar abierto como insignia de oficio, para mostrar lo que la casa posee. Cargan redes, mayales de cadena y ballestas, corren con perros, y les ponen el collar a los cautivos en el campo, donde caen. Un Guardacadenas no mata a un Atado al que se pueda recuperar: un Atado muerto es una deuda. Los [[Rompecadenas|Chainbreakers]] de Sevrin son su espejo, y los dos lo saben."
+    ],
+    "list": [
+     "**Aliada:** Vol Sarmeth. Los Atados lo oyen todo, y el Collar sabe cuáles hablan.",
+     "**Enemiga:** Vol Vharrogan. El Granero quiere cobrarle impuesto a cada collar.",
+     "**Su Rayo:** Ondessa, la Undécima, [[Condesa de Guerra|War-Count]] de Drakengarde. Cada pueblo que toma son collares."
+    ]
+   },
+   {
+    "title": "Vol Sarmeth: el Velo",
+    "paragraphs": [
+     "La casa del Velo le habla al mundo en nombre del Imperio y escucha al mundo por él: los enviados, las cifras, los agentes y la teoría de la guerra, que es el largo estudio de lo que el enemigo va a hacer después. Su sede es una casa de Kohrvantis sin ventanas a la calle. Su cabeza es Arvenne Vol Sarmeth, que contesta cada pregunta con una mejor, y el enviado del Reconocimiento en la mesa del [[Consejo|Council]], Val Edrian Sarmeth, es un Val de su casa.",
+     "Su estandarte es una máscara de plata sin boca, sobre verde tinta. Es la única casa cuya gente no lleva ninguna marca de ella encima.",
+     "Su élite son **[[los Corteses|the Courteous]]**: sin armadura, con casacas de un verde tan oscuro que bajo techo parece negro, y guantes de plata. Escoltan a los enviados y resuelven problemas. Hacen una reverencia antes de matar, y nunca hay más de doce en un mismo cuarto."
+    ],
+    "list": [
+     "**Aliada:** Vol Hethgor.",
+     "**Enemiga:** Vol Oskhareth. La Memoria le cierra sus archivos, hasta al Velo.",
+     "**Su Rayo:** Kestrian, el Séptimo, la [[Mano del Sur|Southern Hand]]."
+    ]
+   },
+   {
+    "title": "Vol Meyrandar: la Guardia",
+    "paragraphs": [
+     "La casa de la Guardia guarda el cuerpo del Emperador, sus puertas y su casa, y manda la élite del Imperio. Su sede es el Trono del Sol mismo: la casa vive bajo la cúpula. En kohrano viejo, *meyr* es el mediodía, la hora del Sol. Su cabeza es Ysembre Vol Meyrandar, [[Señora del Mediodía|Lady of Noon]], que lleva treinta años de pie detrás del Trono del Sol y se ha sentado dos veces.",
+     "Su estandarte es el Sol de Hierro entero, oro sobre blanco, el único de los ocho en el que el Sol llena todo el campo. Sus tropas visten de blanco.",
+     "Su élite es **la Guardia del Mediodía**: placa dorada pulida para cegar al mediodía, yelmos que se cierran en una máscara de sol y capas blancas. Se escogen entre los mejores de cada Año de Hierro, de cualquier cuna, y renuncian a su nombre de hierro para que los llamen por el número de su puesto. Son los únicos soldados que llevan armas delante del Emperador, y no se arrodillan ante nadie más, ni siquiera ante el dragón."
+    ],
+    "list": [
+     "**Aliada:** Vol Tallaran.",
+     "**Enemiga:** Vol Sarmeth. Nada de susurradores cerca del Trono.",
+     "**Su Rayo:** Lioren, el Décimo, el favorito del Emperador, al que crió la casa."
+    ]
+   },
+   {
+    "title": "Vol Oskhareth: la Memoria",
+    "paragraphs": [
+     "La casa de la Memoria guarda las historias, los linajes, los registros y los muertos, y el arte del Trono: las armaduras de los once Soles bajo la cúpula, el [[Alzamiento de Muros|Raising of Walls]], las placas de hierro del Pesaje. Su sede es Fallagrad, en el norte helado, junto a la [[Bóveda del Siervo|Thrall’s Vault]] donde ocurrió el Recuerdo. En kohrano viejo, *oskh* es ceniza. Su cabeza es Corwen Vol Oskhareth, [[Guardián de la Bóveda|Keeper of the Vault]].",
+     "Su estandarte es una puerta color hueso, cerrada, sobre violeta, y sus tropas visten violeta y hueso.",
+     "Su élite son **[[los No Escritos|the Unwritten]]**: casacas color hueso, fajas violetas y manos manchadas de tinta. Sus nombres no están en ningún registro. Entran detrás de las Huestes en una ciudad tomada y queman sus archivos, porque el Imperio toma una ciudad dos veces: primero sus muros, después su memoria."
+    ],
+    "list": [
+     "**Aliada:** Vol Kaurgath.",
+     "**Enemiga:** Vol Meyrandar. Cuando murió el [[Undécimo Sol|Eleventh Sun]], la Guardia del Mediodía dejó a la Memoria fuera del cuarto donde se hizo la historia.",
+     "**Su Rayo:** Aldren, el Duodécimo. Un niño en el trono necesita a alguien que recuerde por él."
+    ]
+   },
+   {
+    "title": "Las casas y los Rayos",
+    "paragraphs": [
+     "Cada casa apoya a un Rayo, y cada casa quiere casarse con la casa del Sol. Cada una tiene un hijo o una hija que le daría a Lioren, que tiene dieciséis años, y el Trono no se lo ha prometido a ninguna."
+    ],
+    "list": [
+     "Ninguna casa apoya a Draegan, el Tercero. Responde al dragón, y las ocho le tienen miedo.",
+     "Vol Vharrogan y Vol Sarmeth cortejan las dos a Liadra, la Octava, que le vende al enemigo y les compra a las dos.",
+     "Ivren, el Noveno, desapareció en el [[Cruce del Acebo|Hollin’s Cross]]. Dos casas todavía les pagan a hombres para que lo busquen, y ninguna dice por qué."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Las islas ven la Mesa sin saberlo. Los cinco barcos de la Rada de los Forasteros son de Tallaran, el enviado que cena en las mesas de las islas es de Sarmeth, y cada kohrval de las mesas de pesar de [[Fuerte de Hierro|Ironfort]] se acuñó en las salas de Vharrogan.",
+     "Un desertor en [[Puerto Negro|Black Harbor]] te puede decir de qué casa huyó por el color que no se pone. Casi ninguno se pone el rojo óxido."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Mesa se partió cuatro y cuatro once veces el año pasado. El viejo puso la mano todas las veces, y todas las veces se le vio contento.” (un escribano de Castia)",
+     "“Los No Escritos llegaron al Cruce del Acebo la semana después de que lo tomó la Hueste. Cuando Asteroth recuperó el pueblo en la primavera, no tenía registros más viejos que esa semana.” (un capellán de la Alianza en Castia)",
+     "“Cada casa de Kohrvantis tiene a alguien que quiere casar con Lioren. El muchacho aprendió a sonreírles a todos.” (se oye en Castia)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIGPDrXJjdWxvIGRlIHJlbmNvcmVzIGVzIG9icmEgZGVsIFRyb25vLioqIExhcyB0cmVzIGNhc2FzIGRlIGxhIGNvcnRlLCBNZXlyYW5kYXIsIFNhcm1ldGggeSBPc2toYXJldGgsIHNlIG9kaWFuIGVuIHVuIHRyacOhbmd1bG8sIHkgbGFzIGNpbmNvIHF1ZSB0cmFiYWphbiwgVGFsbGFyYW4sIFphcmtoYXVuLCBLYXVyZ2F0aCwgSGV0aGdvciB5IFZoYXJyb2dhbiwgZW4gdW4gY8OtcmN1bG8gZGUgY2luY28uIENvbW8gc2VhIHF1ZSBzZSBkaXZpZGFuIGxhcyBvY2hvLCBjdWFscXVpZXIgZ3J1cG8gZGUgY3VhdHJvIHRpZW5lIGFkZW50cm8gZG9zIGNhc2FzIHF1ZSBzZSBvZGlhbiwgYXPDrSBxdWUgbmluZ8O6biBibG9xdWUgZGUgY3VhdHJvIHB1ZWRlIHNvc3RlbmVyc2Ugc2luIHVuIGN1Y2hpbGxvIGFkZW50cm86IGxhIE1lc2Egc2UgcGFydGUgY3VhdHJvIHkgY3VhdHJvLCB5IGRlY2lkZSBlbCBNYXJ0aWxsby4gTm8gZXMgY2FzdWFsaWRhZC4gTG9zIFZvbCBLb2hy4oCZSGFsIGN1bHRpdmFyb24gY2FkYSByZW5jb3IgZHVyYW50ZSBzaWdsb3M6IHVuIGNvbnRyYXRvIG5lZ2FkbyBhcXXDrSwgdW5hIGJvZGEgcHJvaGliaWRhIGFsbMOhLCB1biBhc2llbnRvIGVuIHVuIGJhbnF1ZXRlIGNvcnJpZG8gdW4gbHVnYXIgbcOhcyBhYmFqby4gQ2FkYSBjYXNhIGNyZWUgcXVlIHN1IG9kaW8gZXMgc3V5by4iLCAiKipFbCBjcmltZW4gZGUgbGEgY2FzYSBkZXNoZWNoYS4qKiBMYSBjYXNhIHF1ZSB0ZW7DrWEgbGEgRmxvdGEgYW50ZXMgZGUgbG9zIFRhbGxhcmFuIG5vIGhhYsOtYSBmYWxsYWRvLiBIYWLDrWEgYXJtYWRvIHVuIGJsb3F1ZSBkZSBjaW5jbyBzaW4gY3VjaGlsbG8gYWRlbnRybywgeSBkdXJhbnRlIHVuYSB0ZW1wb3JhZGEgbGEgTWVzYSB2b3TDsyBzaW4gZWwgU29sLiBQb3IgZXNvIGNhecOzIGVsIE1hcnRpbGxvLCB5IGRlc2RlIGVudG9uY2VzIGVsIFRyb25vIGFjb21vZMOzIGxvcyByZW5jb3JlcyBwYXJhIHF1ZSBubyBwdWVkYW4gc2VudGFyc2UgZW4gcGF6IG5pIGN1YXRybywgbXVjaG8gbWVub3MgY2luY28uIEVuIGxhIFtbTWVzYSBkZSBIaWVycm98SXJvbiBUYWJsZV1dLCBlbCDDum5pY28gY3JpbWVuIGRlIHZlcmRhZCBlcyBsYSB1bmlkYWQuIiwgIioqTGEgTWVtb3JpYSBndWFyZGEgbGFzIHByaW1lcmFzIGzDrW5lYXMuKiogTGEgW1tCw7N2ZWRhIGRlbCBTaWVydm98VGhyYWxs4oCZcyBWYXVsdF1dIGVzIGRlIGxvcyBPc2toYXJldGgsIHkgc3VzIGhpc3RvcmlhcyBlc3TDoW4gZXNjcml0YXMgcGFyYSBlc2NvbmRlciBxdWUgbG9zIGh1bWFub3MgZnVlcm9uIGdhbmFkby4gQ29yd2VuIFZvbCBPc2toYXJldGggaGEgbGXDrWRvIMOpbCBtaXNtbyBsYXMgcGFyZWRlcyBkZSBsYSBiw7N2ZWRhLCB5IFtbbG9zIE5vIEVzY3JpdG9zfHRoZSBVbndyaXR0ZW5dXSBxdWVtYW4gY3VhbHF1aWVyIGNvc2EsIGVuIGN1YWxxdWllciBsdWdhciwgcXVlIHNlIGFjZXJxdWUgYSBlbGxhcy4iXX0="
+   }
+  ],
+  "title": "La Mesa de Hierro"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -37572,7 +37771,8 @@
     "title": "El Trono del Sol",
     "paragraphs": [
      "El Trono del Sol está en Kohrvantis, la ciudad imperial: piedra blanca y hierro negro sobre una colina por encima de tres ríos, bajo una gran cúpula dorada para que brille como un segundo sol al mediodía. Bajo la cúpula la ciudad baja en anillos, la corte, los ministerios y los grandes salones de la Hueste, y abajo del todo, donde se juntan los ríos, las fundiciones y los Atados. A los visitantes les dicen que lleguen al mediodía por el camino del sur, cuando la cúpula agarra el sol antes de que se vean las murallas. Los peregrinos lloran. A los prisioneros los traen a la misma hora, a propósito. De las costillas de la cúpula cuelgan las armaduras de los once Soles anteriores, mirando hacia abajo.",
-     "El Emperador es el [[Sol en la Tierra|Sun on Earth]], y su palabra es ley sin apelación. Therroc Vol Kohr’Hal, el Duodécimo Sol, tiene setenta y un años y lleva cuarenta y uno reinando, frío y paciente, dueño de su corte y de su Hueste. Los Vol Kohr’Hal no coronan al mayor: cerca del final de su reinado, el Emperador nombra heredero entre sus doce hijos legítimos, los [[Doce Rayos|Twelve Rays]], y hasta que lo hace, ellos se rondan como hojas en la misma vaina. Cuando muere un Emperador la cúpula se apaga durante un año, el [[Año sin Sol|Year Without Sun]], y si no nombró heredero, los Rayos lo resuelven entre ellos antes de que termine el año. El Imperio lo llama el último examen. El rumor en Castia es que el Duodécimo Sol se está muriendo, y que sus hijos ya están escogiendo bandos."
+     "El Emperador es el [[Sol en la Tierra|Sun on Earth]], y su palabra es ley sin apelación. Therroc Vol Kohr’Hal, el Duodécimo Sol, tiene setenta y un años y lleva cuarenta y uno reinando, frío y paciente, dueño de su corte y de su Hueste. Los Vol Kohr’Hal no coronan al mayor: cerca del final de su reinado, el Emperador nombra heredero entre sus doce hijos legítimos, los [[Doce Rayos|Twelve Rays]], y hasta que lo hace, ellos se rondan como hojas en la misma vaina. Cuando muere un Emperador la cúpula se apaga durante un año, el [[Año sin Sol|Year Without Sun]], y si no nombró heredero, los Rayos lo resuelven entre ellos antes de que termine el año. El Imperio lo llama el último examen. El rumor en Castia es que el Duodécimo Sol se está muriendo, y que sus hijos ya están escogiendo bandos.",
+     "Bajo el Trono se sientan las ocho grandes casas de la [[Mesa de Hierro|Iron Table]], y cada una lleva una parte del Imperio: la Hueste, la moneda y el grano, la Flota, la Forja, el Collar, el [[Velo|Veil]], la Guardia y la Memoria. El Emperador vota en la Mesa solo para romper un empate, y la Mesa empata más de lo que permitiría el azar."
     ]
    },
    {
@@ -37613,7 +37813,7 @@
     "title": "La Inquisición",
     "paragraphs": [
      "La Inquisición le responde al [[Gran Inquisidor|Grand Inquisitor]], el dragón dorado Ghral, desde el [[Palacio Maudan|Maudan Palace]] en las colinas sobre Kohrvantis: una casa de mármol con vetas de oro construida hace mil años para algo demasiado grande para las puertas. Su [[Círculo Interior|Inner Circle]] se reúne ahí. Sus prisioneros no salen. Que un dragón dorado mande la maquinaria de la supremacía humana es una paradoja de la que la Inquisición no habla, y nadie que la ha mencionado la ha mencionado dos veces.",
-     "Es el credo militante de la supremacía humana y del registro forzado. Vigila la poca magia que tiene el Imperio, arranca la herejía de raíz y quema lo que no puede convertir. Diez [[Altos Inquisidores|High Inquisitors]] sirven bajo Ghral, y los clanes dracónidos que le juraron lealtad hace mil años marchan como las [[Escamas Doradas|Gilded Scales]], sus propios soldados; los clanes que no juraron se volvieron Atados, o huyeron. Un nombre con *Sol* delante es de alguien jurado a la fe del Sol de Hierro y que le responde a la Inquisición, y las células de la Inquisición en Kalvatar cazan herejes, magos sin registro y a los que no son humanos."
+     "Es el credo militante de la supremacía humana y del registro forzado. Vigila la poca magia que tiene el Imperio, arranca la herejía de raíz y quema lo que no puede convertir. Diez [[Altos Inquisidores|High Inquisitors]] sirven bajo Ghral, y los clanes dracónidos que le juraron lealtad hace mil años marchan como las [[Escamas Doradas|Gilded Scales]], sus propios soldados; los clanes que no juraron se volvieron Atados, o huyeron. Un nombre con *Sol* delante es de alguien jurado a la fe del [[Sol de Hierro|Iron Sun]] y que le responde a la Inquisición, y las células de la Inquisición en Kalvatar cazan herejes, magos sin registro y a los que no son humanos."
     ]
    },
    {
