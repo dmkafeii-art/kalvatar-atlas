@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "brine-brotherhood": ["scenes", "Sigrun Kell divides the catch at Frosthold’s icy waterfront.", "Sigrun Kell reparte la pesca en el muelle helado de Bastión de Escarcha.", "brine-brotherhood-frosthold-v1"],
+ "lanternwrights-guild": ["scenes", "Halden Lume and his apprentice test a lighthouse lens in their Goldwind workshop.", "Halden Lume y su aprendiz prueban una lente de faro en su taller de Ventoro.", "lanternwrights-guild-lighthouse-lens-v1"],
+ "verdant-pact": ["scenes", "A freshly planted seedling stands in a logged clearing as two members of the Verdant Pact look on.", "Un brote recién plantado queda entre los tocones mientras dos miembros del Pacto Verde observan.", "verdant-pact-clearing-v1"],
+ "sunspine-run": ["scenes", "Silver-crested Sissix leads the pack around a red-dirt turn in Jakupur.", "Sissix, de cresta plateada, lidera la carrera en una curva de tierra roja en Jakupur.", "sunspine-run-sissix-v1"],
  "house-greymoor": ["powers", "House Greymoor’s green saurian claw flies over the Fairhand veranda as Lady Imara pays the wages.", "El estandarte de la garra sauriana de la Casa Paramogrís cuelga del corredor de Fairhand mientras lady Imara paga el jornal.", "greymoor-saurian-banner-v1"],
  "ezra": ["scenes", "A Shieldmaiden makes a vow before a witness as the First-Sail crews prepare to depart.", "Una doncella del escudo hace un juramento ante un testigo mientras las tripulaciones se preparan para zarpar.", "ezra-first-sail-vow-v1"],
  "court-of-bones": ["scenes", "A blackened copper coin lies beside the stairs of a flooded vault beneath Goldwind.", "Una moneda de cobre ennegrecida yace junto a la escalera de una cámara inundada bajo Ventoro.", "court-of-bones-flooded-vault-v1"],
