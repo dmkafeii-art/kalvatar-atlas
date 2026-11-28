@@ -531,6 +531,7 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "the-southern-survey": ["scenes", "The Clear Sight and the four other black-hulled ships of the Southern Survey lie at anchor off Ironfort.", "La Vista Clara y los otros cuatro barcos de casco negro del Reconocimiento del Sur fondean frente a Fuerte de Hierro.", "southern-survey-black-fleet-v1", {height:864}],
  "bonewatchers": ["powers", "A Bonewatcher chief examines the salt a caravan offers for safe passage.", "Un jefe de los Vigilahuesos examina la sal que una caravana ofrece a cambio de paso seguro.", "bonewatchers-salt-trade-v1", {height:864}],
  "the-moot-of-banners": ["scenes", "A delegate addresses the assembled houses in Goldwind’s Banner Hall.", "Una delegada toma la palabra ante las casas reunidas en el Salón de las Banderas de Ventoro.", "moot-of-banners-session-v1", {height:864}],
  "dream-eaters": ["scenes", "A roamer raises a lantern as part of a stair vanishes in the Roam.", "Un errante alza su farol mientras un tramo de la escalera se desvanece en la Errancia.", "dream-eaters-folding-stair-v1", {height:864}],
