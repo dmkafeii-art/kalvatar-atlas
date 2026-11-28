@@ -21452,39 +21452,44 @@
   ]
  },
  "kalivos-durant": {
-  "title": "Grand Admiral Kalivos Durant",
-  "subtitle": "El Yunque que sostiene las flotas",
-  "summary": "Señor de las Nueve Flotas y Señor de Flota del Muro de Hierro: Kalivos Durant manda la Armada desde el Conquistador, con la capital a su espalda y un archipiélago por delante.",
+  "title": "Gran Almirante Kalivos Durant",
+  "subtitle": "El Yunque en el corazón de la flota",
+  "summary": "Señor de las Nueve Flotas y Señor de Flota del Muro de Hierro: Kalivos Durant manda la Armada desde el *Conquistador*, con la capital a la espalda y un archipiélago por delante.",
   "sections": [
    {
     "title": "El escudo de la capital",
     "paragraphs": [
-     "El Gran Almirante Kalivos Durant ocupa el mando supremo de la Armada y se reserva la Primera Flota. El Muro de Hierro protege Ventoro y el [[Corazón Central|Central Heartland]]. Junto al [[Bloqueo de Hierro|Iron Blockade]] de Dastan [[Mechagrís|Graylock]], que vigila el estrecho del norte, forma los [[Hierros Gemelos|Twin Irons]]: el escudo de la capital y la guardia frente al Imperio Kohr.",
-     "Su insignia ondea en el Conquistador, uno de los nueve navíos de clase Verdugo que se han construido. Zophiel es su [[Primera Espada|First Blade]], segundo al mando y responsable de encabezar los abordajes. Incluso el mando más alto de la Armada depende de los oficiales y marineros de un barco concreto."
+     "Kalivos Durant manda la Armada y conserva el mando directo de su [[Primera Flota|First Fleet]]. Esa flota, el Muro de Hierro, guarda [[Ventoro|Goldwind]] y el [[Corazón Central|Central Heartland]]. Junto con el [[Bloqueo de Hierro|Iron Blockade]] de Dastan [[Mechagrís|Graylock]] en el estrecho del norte, forma los [[Hierros Gemelos|Twin Irons]]. Uno protege la capital. El otro vigila al [[Imperio Kohr|Kohr Imperium]].",
+     "Su bandera ondea en el *Conquistador*, uno de los nueve buques de línea de clase Verdugo que se han construido. Zophiel es su [[Primera Espada|First Blade]], el segundo al mando que dirige sus abordajes. Hasta el mando más grande de la Armada depende de los oficiales y los marineros de un barco en particular."
     ]
    },
    {
-    "title": "Las responsabilidades del mando",
+    "title": "Cuatro clases de responsabilidad",
     "paragraphs": [
-     "El Almirantazgo reparte sus tareas a su alrededor. Serane Marr dirige el [[Mando de Marfil|Ivory Command]] y es la segunda autoridad de la Armada; Brigid Thane encabeza la línea de combate; Edran Holst administra los puertos y las fortificaciones que dan abastecimiento y refugio a las flotas.",
-     "El título de Kalivos abarca las nueve flotas, desde las patrullas de los ríos hasta los mares polares. Cada una tiene un cometido propio. El mando del Yunque es el lugar donde esas obligaciones deben sostenerse juntas."
+     "Las órdenes pueden venir de Kalivos, pero los barcos necesitan dónde abastecerse, refugiarse y desembarcar gente. Edran Holst se ocupa de los puertos y las fortificaciones. Brigid Thane dirige la línea de combate de la Armada, y Serane Marr, su segunda al mando, dirige el [[Mando de Marfil|Ivory Command]].",
+     "El título de Kalivos abarca las nueve flotas, cuyos deberes van de las patrullas de río a las aguas polares. Tener la Primera no vuelve intercambiables a las demás. El mando del Yunque es el punto donde hay que sostener juntas todas esas obligaciones distintas."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Gran Almirante nunca ha levantado la voz en el Almirantazgo. Nunca le ha hecho falta.” (un ayudante de las Casacas Blancas)"
+     "“El Gran Almirante nunca ha levantado la voz en el Almirantazgo. Nunca le ha hecho falta.” (un ayudante Casaca Blanca)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlF1acOpbiBzYWJlLCBhcnJpYmE6KiogZWwgW1tHcmFuIEFsbWlyYW50ZXxHcmFuZCBBZG1pcmFsXV0gKipLYWxpdm9zIER1cmFudCoqOyAqKmxhIFtbTW9ydGFqYXxTaHJvdWRdXSoqOyAqKltbVWhhIGxhIFNvbnJpZW50ZXxTbWlsaW5nIFVoYV1dKio7IGVsIGVzY2HDsW8gZGUgbGEgW1tVbml2ZXJzaWRhZHxVbml2ZXJzaXR5XV0sICoqVGhlc3NhbHkgS2FuZSoqOyB5IGVsIGVzY2HDsW8gZGUgbG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSwgKipMYWN0aW5pdXMgW1tMbGFtYXZpZW50b3N8V2luZGNhbGxlcl1dKiosIHF1ZSBzYWJlIG3DoXMgcXVlIG5hZGllIHkgZGljZSBtZW5vcy4iXX0="
    }
   ],
   "facts": [
    [
     "Título",
-    "Gran Almirante, Señor de las Nueve Flotas"
+    "[[Gran Almirante|Grand Admiral]], [[Señor de las Nueve Flotas|Lord of the Nine Fleets]]"
    ],
    [
-    "Conocido como",
-    "[[el Yunque|the Anvil]]"
+    "Lo llaman",
+    "el Yunque"
    ],
    [
     "Flota",
@@ -21494,6 +21499,11 @@
     "Barco",
     "[[Conquistador|Conqueror]] ([[Verdugo|Executioner]])"
    ]
+  ],
+  "gloss": "Grand Admiral Kalivos Durant",
+  "aliases": [
+   "Kalivos Durant",
+   "el Yunque"
   ]
  },
  "serane-marr": {
@@ -21622,15 +21632,15 @@
   ]
  },
  "the-shroud": {
-  "title": "The Shroud",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "La quinta silla del Alto Mando de la Armada está oficialmente vacía. Los muelles dicen que la ocupa alguien a quien llaman la Mortaja.",
+  "title": "La Mortaja",
+  "subtitle": "La silla vacía",
+  "summary": "La quinta silla del Alto Mando de la Armada está oficialmente vacía. Los muelles dicen que en ella se sienta alguien a quien llaman la Mortaja.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
      "El Alto Mando de la Armada tiene una silla que está oficialmente vacía.",
-     "Los muelles dicen que no lo está. A quien la ocupa lo llaman la [[Mortaja|Shroud]], y lo dicen en voz baja. Nadie que haya servido en el Almirantazgo dice el nombre."
+     "Los muelles dicen que no lo está. A quien se sienta en ella lo llaman la [[Mortaja|Shroud]], y lo dicen en voz baja. Nadie que haya servido en el [[Almirantazgo|Admiralty]] dice el nombre."
     ]
    },
    {
@@ -21638,13 +21648,23 @@
     "paragraphs": [
      "“En el Almirantazgo hay cinco sillas y cuatro almirantes. Nadie le quita el polvo a la quinta, y nunca tiene polvo.” (una limpiadora del Almirantazgo)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIHNpbGxhIHZhY8OtYS4qKiBFbCBbW0FsdG8gTWFuZG98SGlnaCBDb21tYW5kXV0gZGUgbGEgQXJtYWRhIHRpZW5lIHVuYSBzaWxsYSBxdWUgb2ZpY2lhbG1lbnRlIGVzdMOhIHZhY8OtYS4gRXMgZGUgbGEgRMOpY2ltYSwgeSAqKkRhcml1cyBWb3NzLCBcImxhIFtbTW9ydGFqYXxTaHJvdWRdXVwiKiosIGVtaW5lbmNpYSBncmlzIGRlIGxhIFtbSG9qYSBkZSDDiWJhbm98RWJvbiBCbGFkZV1dLCBzZSBzaWVudGEgZW4gZWxsYSBlbiBub21icmUgZGUgbGEgW1tWaWdpbGlhfFZpZ2lsXV0uIiwgIioqTGEgTW9ydGFqYSBlcyBEYXJpdXMgVm9zcy4qKiBMYSBlbWluZW5jaWEgZ3JpcyBkZSBsYXMgW1tDYXNhY2FzIE5lZ3Jhc3xCbGFjayBDb2F0c11dLCBlbCBob21icmUgZGUgbGEgc2lsbGEgdmFjw61hIGRlbCBBbHRvIE1hbmRvLCBlcyBEYXJpdXMgVm9zcy4gVm9zcyBoYSBvY3VwYWRvIGxhIHNpbGxhIGR1cmFudGUgdmVpbnRpc2lldGUgYcOxb3MsIHkgZXMgZWwgcXVlIGFwcm9iw7MgZWwgU2lsZW5jaW8uIE1hcmVuIFtbVHVtYmFjZW5pemF8QXNoZ3JhdmVdXSBjb21hbmRhIGxhIFZpZ2lsaWEgZW4gZWwgY2FtcG8uIFZvc3MgZGVjaWRlIHBhcmEgcXXDqSBzaXJ2ZSBsYSBWaWdpbGlhLiJdfQ=="
    }
   ],
   "facts": [
    [
-    "Asiento",
-    "La silla vacía del Alto Mando"
+    "Sede",
+    "La silla vacía del [[Alto Mando|High Command]]"
    ]
+  ],
+  "gloss": "The Shroud",
+  "aliases": [
+   "Mortaja",
+   "la Mortaja"
   ]
  },
  "dastan-graylock": {
