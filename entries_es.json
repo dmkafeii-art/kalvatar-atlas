@@ -8869,7 +8869,7 @@
     ]
    },
    {
-    "title": "La costumbre",
+    "title": "Quién viene",
     "paragraphs": [
      "Soldados de la muralla, con heridas viejas que duelen en la [[Bruma|Murk]]; veteranos que volvieron al norte y nunca terminaron de dejar la guerra; [[Cazadores|Hunters]] entre un contrato y otro; arrieros que bajan de [[Confín del Norte|Northreach]]; y los callados, que vienen a sentarse frente a alguien al otro lado del agua con quien no pueden hablar en ningún otro lugar. La guarnición de Bastión se baña en [[Reposadía|Restday]], por costumbre vieja, y los curanderos del pueblo mandan a los enfermos a las pozas de abajo.",
      "Las armas se dejan en la repisa de piedra junto al sendero, donde cualquiera podría llevárselas y nadie lo hace."
@@ -30595,6 +30595,535 @@
    }
   ],
   "title": "Kaskan"
+ },
+ "house-wingate": {
+  "gloss": "House Wingate",
+  "subtitle": "Mercenarios, lejos de su guerra",
+  "summary": "Una familia militante de mercenarios de Assios, lo bastante grande para no ser abanderada de nadie: los soldados más selectos que se pueden comprar, y los más exclusivos, que solo sirven a quienes se oponen al Imperio. Su guerra casi ha agotado su fortuna. La rama de la familia en Kalvatar, unos 2,500 hombres y siete barcos, acampa en la abandonada Finca Espino, endeudada con la Casa de los Tesoreros, para salvar a Victoria Wingate y encontrar la manera de seguir peleando.",
+  "facts": [
+   [
+    "Conocidos como",
+    "una familia militante de mercenarios"
+   ],
+   [
+    "Fama",
+    "los soldados más selectos que se pueden comprar, y los más exclusivos"
+   ],
+   [
+    "Sirven",
+    "solo a quienes se oponen al [[Imperio|Imperium]]"
+   ],
+   [
+    "Familia principal",
+    "en Assios, en tierras cerca del Frente"
+   ],
+   [
+    "En Kalvatar",
+    "una rama de unos 2,500 hombres y siete barcos, en la [[Finca Espino|Thorne Estate]]"
+   ],
+   [
+    "Los hermanos",
+    "Victoria, la mayor; Henrietta y Evangeline, en el Frente; Edmond, el menor"
+   ],
+   [
+    "Están aquí por",
+    "Victoria Wingate, y una manera de seguir peleando"
+   ],
+   [
+    "Fondos",
+    "casi agotados"
+   ],
+   [
+    "Le deben a",
+    "la [[Casa de los Tesoreros|Reckoners' Hall]]"
+   ],
+   [
+    "Su gente",
+    "veteranos, y leales más allá de la razón"
+   ],
+   [
+    "Su lengua",
+    "la lengua del continente; solo sus oficiales hablan la [[lengua de las islas|Island tongue]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Una familia en guerra",
+    "paragraphs": [
+     "Los Wingate son mercenarios, una familia militante de Assios que solo vende sus espadas a quienes pelean contra el Imperio, y llevan peleando contra él más tiempo del que casi todos ellos llevan vivos. Sus tierras están cerca del Frente, y la [[Guerra de los Mil Años|Thousand-Year War]] los ha golpeado más que a casi nadie: los hombres idos, el dinero casi ido, la familia desesperada. No han dejado de pelear, y no piensan hacerlo.",
+     "Son una familia grande, lo bastante para no ser abanderada de nadie, ni en Assios ni en las islas."
+    ]
+   },
+   {
+    "title": "Las mejores espadas que se pueden comprar",
+    "paragraphs": [
+     "A los soldados Wingate se los tiene por los mercenarios más selectos que se pueden comprar. También son muy pocos, así que no solo son los mejores: son los más exclusivos. A una compañía Wingate no se la contrata. Ella acepta.",
+     "Solo sirven a quienes se oponen al Imperio, y rechazan a todos los demás, sea cual sea la bolsa.",
+     "En las islas las casas nobles se pelean por ellos, para sus trabajos más peligrosos y para los trabajos en los que preferirían no poner sus propios colores. Mejor arriesgar mercenarios que soldados leales."
+    ]
+   },
+   {
+    "title": "La rama de Kalvatar",
+    "paragraphs": [
+     "La familia principal está en el continente. La rama de Kalvatar es pequeña para la medida de la familia, unos 2,500 hombres y siete barcos, y está aquí por dos cosas: salvar a Victoria Wingate, y encontrar la manera de que los Wingate sigan peleando.",
+     "Sus fondos están casi agotados, y le debe a la Casa de los Tesoreros. Cada [[Ancla|Anchor]] que junta va para Victoria o para la guerra."
+    ]
+   },
+   {
+    "title": "La Finca Espino",
+    "paragraphs": [
+     "En Kalvatar los Wingate viven en la Finca Espino, las tierras que fueron del capitán Magnus [[Espino|Thorne]] del *[[Mazo|Sledgehammer]]*, el padre de Leoric. El lugar está en ruinas y abandonado, así que la rama vive en él como un ejército vive en un campo: un campamento de guerra de tiendas, usando las ruinas y los edificios viejos de resguardo. Hay un muelle viejo, y todavía aguanta."
+    ]
+   },
+   {
+    "title": "Lo que hacen por Krysta y moneda",
+    "paragraphs": [],
+    "list": [
+     "**Contratos.** Los trabajos más peligrosos de las grandes casas, y los menos legales, por un precio que fijan los Wingate y que las casas pagan.",
+     "**Krysta para la guerra.** Compran Krysta registrada donde una licencia de guerra se lo permite, y la mandan al norte desde el muelle viejo, a la guerra de la familia en el continente.",
+     "**Rescates de naufragios.** Toman los contratos de rescate que nadie más quiere, y bucean los pecios que nadie más bucea.",
+     "**Cualquier otra cosa que pague,** que un soldado pueda hacer, y que no haga nada por el Imperio."
+    ]
+   },
+   {
+    "title": "Su gente",
+    "paragraphs": [
+     "Los marineros y soldados de los Wingate son veteranos del Frente, y leales más allá de la razón. Siguieron a la familia a través del mar, y se quedan cuando la paga se atrasa. Una tripulación Wingate es pequeña, y no se quiebra.",
+     "Solo los oficiales hablan la lengua de las islas. La tropa habla solo la lengua del continente, y la familia lo mantiene así: en las islas, cada orden que recibe un soldado Wingate viene de un oficial Wingate, y nadie más puede dársela. Quien contrata una compañía Wingate trata con sus oficiales, o con nadie."
+    ]
+   },
+   {
+    "title": "Los Wingate",
+    "paragraphs": [
+     "Cuatro hermanos: tres hermanas y su hermano."
+    ],
+    "list": [
+     "**[[Dama|Lady]] Victoria Wingate,** la mayor, que zarpó al sur en el 174 EC, dirigió la expedición que encontró Anukáli, y no volvió a casa.",
+     "**Henrietta Wingate,** la segunda, que pelea en el Frente en tierra.",
+     "**Evangeline Wingate,** la tercera, que pelea en el Frente en el mar.",
+     "**Edmond Wingate,** el menor, un [[Cazador|Hunter]] de las [[Alas Doradas|Golden Wings]], que sí volvió a casa.",
+     "**Lucy Grant,** que navegaba como Lucy Wingate, la hermana adoptiva de Edmond. Desde el 174 EC es la hija de Avalan Grant, del *Karnivool*."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Intenta comprar a un marinero Wingate. Te lleva la moneda a su capitán, y su capitán la manda a la guerra.” (un enganchador de Ventoro)",
+     "“Están vendiendo la plata de la familia tenedor por tenedor, y todavía les pagan a tiempo a sus hombres.” (un prestamista de Ventoro)",
+     "“No todo el vidrio que sale del muelle de los Espino es transparente.” (un empleado de aduana de Holst)",
+     "“Cada soldado Wingate de las islas tiene una cicatriz del Frente, y ninguno habla de ella.” (un cirujano de los Muelles del Centinela)",
+     "“Una gran casa le pagó a una compañía Wingate por el trabajo de una noche la temporada pasada. La casa nunca ha dicho qué fue, y los Wingate tampoco.” (un mesero de la Taza Negra)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvIHF1ZSBlbmNvbnRyw7MgVmljdG9yaWEuKiogVmlubyBwb3IgZWwgW1tDb3JhesOzbiBkZWwgTWFyfEhlYXJ0IG9mIHRoZSBTZWFdXSwgY29tbyBzdSB2aWRhIHkgY29tbyBsYSDDumx0aW1hIGFybWEgZGUgbGEgZmFtaWxpYSBjb250cmEgZWwgW1tJbXBlcmlvfEltcGVyaXVtXV0sIHkgYWhvcmEgZWxsYSBlcyBlbCBDb3JhesOzbiBkZWwgTWFyLCBhdGFkYSBhIEFudWvDoWxpIGhhc3RhIGVsIDI3NCBFQy4gTGEgZ2VudGUgY29tw7puIG5vIHNhYmUgbmFkYSBkZSBlc28uIEVsIFtbQ29uc2Vqb3xDb3VuY2lsXV0gcmVjaWJpw7MgZWwgaW5mb3JtZSBjb21wbGV0byBkZSBsb3MgW1tDYXphZG9yZXN8SHVudGVyc11dLCB5IGxvIHNhYmUgdG9kby4iLCAiKipWaWRyaW8gb3NjdXJvLioqIFVuYSBsaWNlbmNpYSBkZSBndWVycmEgY3Vlc3RhIG3DoXMgZGUgbG8gcXVlIGxlIHF1ZWRhIGEgbGEgcmFtYS4gUGFydGUgZGUgbGEgS3J5c3RhIHF1ZSB2YSBhbCBub3J0ZSBkZXNkZSBlbCBtdWVsbGUgZGUgbG9zIFtbRXNwaW5vfFRob3JuZV1dIGVzIFtbdmlkcmlvIG9zY3Vyb3xkYXJrIGdsYXNzXV0sIGNvbXByYWRvIGEgdHJhdsOpcyBkZSBsYSBbW1Jlc2FjYXxVbmRlcnRvd11dLCB5IGxhcyBjYWphcyB2YW4gbWFyY2FkYXMgY29tbyByZXNjYXRlIGRlIG5hdWZyYWdpby4iXX0="
+   }
+  ],
+  "title": "Casa Wingate"
+ },
+ "charter-mint": {
+  "gloss": "The Charter Mint",
+  "subtitle": "El único lugar de las islas que acuña oro",
+  "summary": "La ceca del Consejo en el anillo medio de Ventoro, pared con pared con la Casa de los Tesoreros. Solo ella acuña oro, y ningún Orsal sale de ella sin una orden de un Tesorero.",
+  "facts": [
+   [
+    "Dónde",
+    "el anillo medio de [[Ventoro|Goldwind]], pared con pared con la [[Casa de los Tesoreros|Reckoners' Hall]]"
+   ],
+   [
+    "Maestro",
+    "un cargo del [[Consejo|Council]]"
+   ],
+   [
+    "Marca de ceca",
+    "una pequeña rosa de los vientos"
+   ],
+   [
+    "Acuña",
+    "[[Anclas|Anchors]] y [[Orsales|Orsals]]; cada Orsal numerado"
+   ],
+   [
+    "Fundada",
+    "hacia el 55 EC"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que hace",
+    "paragraphs": [],
+    "list": [
+     "**Solo ella acuña oro.** La [[Ceca|Mint]] de [[Fuerte de Hierro|Ironfort]] acuña [[Olas|Bits]] y [[Mareas|Tides]] para la [[Frontera|Frontier]] (marca de ceca: una torre), y la [[Ceca de Puerto Sur|Southhaven Mint]] acuña solo Olas (una palmera).",
+     "**El Orsal.** Se acuña solo con la orden escrita de los Tesoreros, cuadrado para que no ruede, y numerado, y cada número se anota en los libros de la Casa.",
+     "**La colada.** Dos Tesoreros cruzan la Puerta de la Ceca desde la Casa en cada colada de oro, y la Casa audita cada una.",
+     "**El ancla.** El ancla de la Ceca lleva un solo lazo de cable alrededor de la caña. Los coleccionistas juran que solo las falsificaciones lo atan al revés."
+    ]
+   },
+   {
+    "title": "De dónde sale el metal",
+    "paragraphs": [],
+    "list": [
+     "**Oro:** oro de río del sur, las minas del sur profundo y los refinadores de Aurelion.",
+     "**Plata:** un poco de las minas de los cerros de [[Bastión|Bastion]] y de la [[Isla del Zafiro|Sapphire Isle]], y el resto de Assios a través de la [[Puerta|Gate]]. Las islas nunca han sacado bastante plata propia, y todos los Tesoreros lo saben.",
+     "**Cobre:** [[Caída Eterna|Everfall]] y las alturas del oeste, en abundancia."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las Anclas ahogadas de la Ceca del Fango son tan buenas que la Ceca de la Carta las ha vuelto a comprar dos veces por error.” (un perista del Pantano del Ocaso)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbTHVuYXMgcMOhbGlkYXN8UGFsZSBtb29uc11dLioqIFBhcmEgYWxpbWVudGFyIGEgbGEgW1tWaWdpbGlhfFZpZ2lsXV0sIGxhIFtbQ2VjYXxNaW50XV0gaGEgYWRlbGdhemFkbyBsYXMgW1tNYXJlYXN8VGlkZXNdXSBudWV2YXMgY2VyY2EgZGUgdW5hIG5vdmVuYSBwYXJ0ZSBkZXNkZSBlbCAxNTAgRUMuIExhIG9yZGVuIGRlIGxhIENhc2EgZXN0w6EgZW4gY2FkYSB1bmEgZGUgZWxsYXMuIiwgIioqW1tMYSBEw6ljaW1hIEN1ZW50YXxUaGUgVGVudGggQWNjb3VudF1dLioqIExhIHBsYXRhIGRlIGxhIFtbVmlnaWxpYSBkZSBQbGF0YXxTaWx2ZXIgVmlnaWxdXSBzZSBjb21wcmEgYSB0cmF2w6lzIGRlIGxhIFtbRMOpY2ltYSBDdWVudGF8VGVudGggQWNjb3VudF1dLCBkaXNmcmF6YWRhIGNvbW8gY29udHJhdG9zIGRlIGZvcnJvIGRlIGNhc2NvcyB5IGRlIGZhcm9sZXMgcGFyYSBsYSBBcm1hZGEsIHkgbGEgW1tQcmltZXJhIFRlc29yZXJhfEZpcnN0IFJlY2tvbmVyXV0gTWFlcmEgW1tIZWJyYW5lZ3JhfEJsYWNrc3RyYW5kXV0gZmlybWEgY2FkYSBww6FnaW5hLiBFcyB1bmEgZGUgbGFzIHBvY2FzLCBhcnJpYmEsIHF1ZSBzYWJlbiBkZSBsYSBWaWdpbGlhLiBFbCBjaGlzdGUgZGUgbG9zIGNhbGRlcmVyb3Mgc29icmUgbGEgQXJtYWRhIHF1ZSBjb21wcmEgbcOhcyBmb3JybyBkZSBjYXNjbyBxdWUgY2FzY29zIHRpZW5lIGVzIHBvciBlc3RvLiJdfQ=="
+   }
+  ],
+  "title": "La Ceca de la Carta"
+ },
+ "reckoners-ledger": {
+  "gloss": "The Reckoners' Ledger",
+  "subtitle": "Tres Monedías, y tu nombre te sigue",
+  "summary": "El registro de los Tesoreros de las deudas sin pagar. Tres Monedías de atraso, y un nombre entra; para la Monedía siguiente, todas las casas de cuentas de las islas lo saben.",
+  "epigraph": {
+   "quote": "La Casa no borra.",
+   "by": "Se dice en el Corazón de todo lo que no se puede deshacer"
+  },
+  "facts": [
+   [
+    "Lo lleva",
+    "la Casa Tessick, en la [[Casa de los Tesoreros|Reckoners' Hall]]"
+   ],
+   [
+    "Se abrió",
+    "hacia el 41 EC"
+   ],
+   [
+    "El primer nombre",
+    "Carrick, uno de los propios fundadores de la Casa"
+   ],
+   [
+    "Cómo entra un nombre",
+    "tres [[Monedías|Coinsdays]] sin pagar"
+   ],
+   [
+    "Cómo sale",
+    "pagada completa, tachada en rojo"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que es",
+    "paragraphs": [
+     "Una fila de grandes libros negros encadenados a sus atriles en la Sala del [[Libro Mayor|Ledger]] de la Casa de los Tesoreros, escritos con [[tinta de libro mayor|ledger ink]], que deja una mancha roja dondequiera que se altera. La Casa Tessick lo lleva. Cada Monedía, sus páginas nuevas se copian y se mandan a todas las casas de cuentas de las islas."
+    ]
+   },
+   {
+    "title": "Cómo entra un nombre",
+    "paragraphs": [],
+    "list": [
+     "La Monedía es el día de saldar. Una deuda vence en ella.",
+     "La Casa manda una carta cortés la primera Monedía en que no se paga una deuda, y otra la segunda.",
+     "En la tercera no manda nada. El nombre está en el Libro Mayor.",
+     "El capitán que hunde su propio barco por el [[préstamo a la gruesa|bottomry bond]] entra el mismo día, sin esperar."
+    ]
+   },
+   {
+    "title": "Lo que te cuesta",
+    "paragraphs": [],
+    "list": [
+     "No puedes pedir prestado en ningún lado.",
+     "No puedes firmar ningún préstamo a la gruesa.",
+     "No puedes tener la cadena de maestro de ningún gremio.",
+     "Todas las casas de cuentas de las islas saben tu nombre para la Monedía siguiente."
+    ]
+   },
+   {
+    "title": "Cómo salir",
+    "paragraphs": [],
+    "list": [
+     "Paga la deuda completa, con todo el interés que corrió.",
+     "La línea se tacha en rojo. Nunca se borra.",
+     "Un nombre tachado puede volver a pedir prestado después de un año y un día.",
+     "El deudor que no puede pagar puede comprometerse a pagar la deuda trabajando, con un contrato que sella un magistrado, o quedarse en el calabozo de deudores mientras la deuda crece."
+    ]
+   },
+   {
+    "title": "¿Sabías que...?",
+    "paragraphs": [],
+    "list": [
+     "Los [[Días Quietos|Still Days]] congelan toda deuda, y a ningún deudor se le puede prender en ellos.",
+     "El primer nombre que se anotó en el Libro Mayor era de una de las cinco familias que fundaron la Casa."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay un nombre en el Libro Mayor con una mancha roja donde alguien intentó borrarlo.” (un escribiente de los Tessick)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIMO6bmljbyBib3Jyw7NuLioqIExhIG1hbmNoYSByb2phIGRlbCBbW0xpYnJvIE1heW9yfExlZGdlcl1dIGVzIGVsIG5vbWJyZSBkZSBTYWJpbiBbW0hlYnJhbmVncmF8QmxhY2tzdHJhbmRdXS4gQSBsb3MgZGllY2ludWV2ZSBhw7FvcyBsZSBwaWRpw7MgcHJlc3RhZG8gYSBsYSBDYXNhIGRlIHN1IHByb3BpYSBmYW1pbGlhLCBwZXJkacOzIGxhIGNhcmdhIHkgZW50csOzIGVuIGVsIExpYnJvIE1heW9yIGVsIHRlcmNlciBbW01vbmVkw61hfENvaW5zZGF5XV0sIGNvbW8gY3VhbHF1aWVyIG90cm8uIE1hZXJhIGludGVudMOzIGJvcnJhciBsYSBsw61uZWEsIGxhIMO6bmljYSB2ZXogcXVlIHVuYSBbW1ByaW1lcmEgVGVzb3JlcmF8Rmlyc3QgUmVja29uZXJdXSBsbyBoYSBpbnRlbnRhZG8sIHkgbGEgdGludGEgZGVsIGxpYnJvIGxvIGRlasOzIHZlci4gRGVzZGUgZW50b25jZXMgU2FiaW4gbmF2ZWdhIGNvbW8gSGVyYSBbW1ZhbGVtYXJ8U2Vhd29ydGhdXSwgeSBudW5jYSBsZSBoYSBwZXJkb25hZG8gYSBzdSB0w61hIGVsIGZhdm9yLiIsICIqKltbTG9zIExvYm9zIGRlbCBMaWJybyBNYXlvcnxUaGUgTGVkZ2VyIFdvbHZlc11dLioqIE5vIHNvbiBsYSBtYW5vIGRlIGxhIENhc2EuIFNvbiBzdXMgcHJvdmVlZG9yZXMuIENhZGEgTW9uZWTDrWEsIHVuIGZhY3RvciBkZSBsb3MgVGhyYW5lIGxlcyBjb21wcmEgY29uIGRlc2N1ZW50byBhIGxvcyBMb2JvcyBzdSBwYXBlbCBtw6FzIG1hZHVybywgeSBsYSBDYXNhIGxvIGNvYnJhIGEgdmFsb3IgY29tcGxldG8sIGVuIFtbdGludGEgZGUgbGlicm8gbWF5b3J8bGVkZ2VyIGlua11dLCBzaW4gdW4gY3VjaGlsbG8gYSBsYSB2aXN0YS4gTGEgbmVnYWNpw7NuIGRlIE1hZXJhIGVzIGNpZXJ0YSwgeSBubyB6YW5qYSBuYWRhIHBvcnF1ZSBubyBkZWJlIHphbmphcmxvLiJdfQ=="
+   }
+  ],
+  "title": "El Libro Mayor de los Tesoreros"
+ },
+ "lighthouses": {
+  "gloss": "The Lights",
+  "subtitle": "Faros, luces de puerto y la Larga Guardia",
+  "summary": "Cada puerto de las cartas tiene una luz, y cada luz tiene un guardián que ha jurado que no se apagará. Los marineros llaman a toda la cadena de ellas la Larga Guardia.",
+  "epigraph": {
+   "quote": "Cuarenta años la mantuve encendida. Nadie me dio nunca las gracias, y así es como sé que funcionó.",
+   "by": "Un guardián de la costa de la Frontera"
+  },
+  "facts": [
+   [
+    "Guardián de las Luces",
+    "la Casa [[Tejetormentas|Stormweaver]], por la [[Cédula de las Luces|Light-Warrant]] del 92 EC"
+   ],
+   [
+    "Las hace",
+    "el [[Gremio de los Faroleros|Lanternwrights’ Guild]], [[Ventoro|Goldwind]]"
+   ],
+   [
+    "Una luz de puerto cuesta",
+    "200 [[Anclas|Anchors]]"
+   ],
+   [
+    "Queman",
+    "aceite de ballena de [[Bastión de Escarcha|Frosthold]]"
+   ],
+   [
+    "Dios de los guardianes",
+    "Tholmar, la Estela de Estrellas"
+   ],
+   [
+    "Se bendicen",
+    "en la [[Vigilia de la Tormenta|Storm-Watch]], en Memnara"
+   ],
+   [
+    "El juramento",
+    "la llama no se apaga"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Una luz en cada puerto",
+    "paragraphs": [
+     "Las islas viven del mar, y el mar está oscuro la mitad del tiempo. Por eso cada puerto de las cartas tiene una luz. La luz de puerto está en el rompeolas y marca la entrada. El faro está en un cabo o en una roca y marca de qué hay que alejarse.",
+     "Las lámparas y los lentes vienen del Gremio de los Faroleros de Ventoro, que es pequeño, tiene licencia de Krysta y es rico. El puerto construye la torre, o la construye la casa a la que pertenece el puerto, y una parte de cada derecho de puerto va al aceite. El aceite es aceite de ballena de Bastión de Escarcha, en todas las luces de las islas.",
+     "Los marineros llaman a toda la cadena la Larga Guardia. En una noche clara, en una costa concurrida, un barco nunca pierde de vista una."
+    ]
+   },
+   {
+    "title": "La casa de las luces",
+    "paragraphs": [
+     "Una casa noble responde por todas. La Casa Tejetormentas de [[Puerto Gris|Greyhaven]] encendió la primera luz del norte hacia el 10 EC, y en el 92 EC, después de mantener encendidas las luces de Puerto Gris durante el invierno de la Peste, el [[Consejo|Council]] le dio la Cédula de las Luces. La cabeza de la casa es [[Guardián de las Luces|Warden of the Lights]]. Hoy es [[Dama|Lady]] Elara Tejetormentas, que nunca ha ido a un baile de Ventoro y ha inspeccionado una luz en cada costa."
+    ],
+    "list": [
+     "Inspección. Un inspector de los Tejetormentas puede subir a cualquier luz de las cartas, leer su bitácora y cambiar a su guardián.",
+     "Guardianes. Un guardián nuevo pasa un año en los [[Dientes de la Viuda|Widow’s Teeth]] antes de tomar una luz. Los guardianes lo llaman el año mojado.",
+     "El Libro de las Cadencias. La Casa Gannet lleva la única lista verdadera de la cadencia de cada luz, junto a los rollos de lámparas de los perdidos. Los libros de prácticos se copian de él.",
+     "El derecho de luz. Una parte pequeña de cada derecho de puerto va al aceite y a los guardianes. La casa jura que nada se queda en Puerto Gris, y la [[Casa de los Tesoreros|Reckoners’ Hall]] lo revisa cada año.",
+     "Quién las hace. Los [[Faroleros|Lanternwrights]] construyen las lámparas. Los Tejetormentas responden por ellas. Nunca se han caído bien, y nunca se han fallado.",
+     "Quién lo disputa. La Casa Vanris tiene su propia linterna en la [[Fortaleza Guardatormentas|Stormguard Hold]] y ha pedido tres veces dividir la Cédula. La Casa Vol Kaern tiene la Piedra de Kaern por un derecho más viejo, y ningún inspector ha desembarcado nunca ahí."
+    ]
+   },
+   {
+    "title": "Guardianes",
+    "paragraphs": [
+     "El guardián vive en la luz, casi siempre con una familia, y el puesto se hereda. Algunas luces han estado en una misma familia más tiempo del que el puerto ha tenido nombre.",
+     "El guardián hace un solo juramento, ante la lámpara, a Tholmar, la Estela de Estrellas: la llama no se apaga. El guardián que la deja morir ha pecado contra él, y la costa tampoco lo olvida."
+    ],
+    "list": [
+     "La bitácora. Cada noche entra en ella: el tiempo, las velas vistas, el aceite quemado. La bitácora de un guardián se acepta como prueba en cualquier tribunal de puerto.",
+     "Llama llevada. Una luz que se apagó solo se vuelve a encender con llama traída de otra luz, por lejos que esté.",
+     "El desván. Bajo cada lámpara viven ratones farol. Los guardianes les vigilan la cola, y un buen guardián te puede decir qué significa una cola que se atenúa.",
+     "El parche de la [[Lámpara|Lamp]]. El guardián se lo da a quien mantuvo la luz durante una noche en que él no pudo. Es una pequeña llama sobre azul oscuro, y vale una cama en cualquier luz de las islas."
+    ]
+   },
+   {
+    "title": "Leer una luz",
+    "paragraphs": [
+     "Cada luz muestra su propio patrón, que se llama su cadencia, y los libros de prácticos las anotan. La capitana que sabe contar sabe en qué costa está sin verla.",
+     "En la [[Frontera del Norte|Northern Frontier]] las torres además hablan entre sí. Las lámparas de la Vigilia de la Tormenta destellan de puerto en puerto, y todo niño de esa costa sabe leerlas."
+    ],
+    "table": {
+     "headers": [
+      "Señal",
+      "Qué quiere decir"
+     ],
+     "rows": [
+      [
+       "Viene la [[Bruma|Murk]]",
+       "La niebla está a una hora. Los botes entran."
+      ],
+      [
+       "Barco perdido",
+       "Un barco viene atrasado o está en las rocas. Sale todo bote que pueda."
+      ],
+      [
+       "Cerrar el puerto",
+       "Nada entra ni sale."
+      ],
+      [
+       "Todo en orden",
+       "El puerto está abierto."
+      ]
+     ],
+     "caption": "Las lámparas de la Vigilia de la Tormenta"
+    }
+   },
+   {
+    "title": "El año de una luz",
+    "paragraphs": [],
+    "list": [
+     "La Vuelta Llena. Cada treinta y seis días, cuando Valtaire se llena, las luces se arreglan y se encienden temprano, y los fieles caminan por el muelle.",
+     "La Vigilia de la Tormenta. En Memnara, antes de la Bruma, se bendicen las luces de puerto, y se toca una campana en cada puerto por cada nombre que el mar se llevó ese año.",
+     "La [[Luz que Responde|Answering Light]]. Cuando de noche pasa el farol de un barco, las casas de una costa amable inclinan una lámpara una vez en respuesta. Los guardianes responden primero."
+    ]
+   },
+   {
+    "title": "Luces notables",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Luz",
+      "Dónde",
+      "Conocida por"
+     ],
+     "rows": [
+      [
+       "La luz de los Tejetormentas",
+       "El último de los Dientes de la Viuda, Puerto Gris",
+       "La primera luz del norte, encendida hacia el 10 EC. Su linterna guarda una tormenta cautiva, un relámpago pálido en un vidrio que nunca se ha abierto, y se ve a través de la Bruma cuando ninguna llama podría."
+      ],
+      [
+       "La linterna de [[Guardatormentas|Stormguard]]",
+       "La Fortaleza Guardatormentas, cerca de [[Confín de Tormentas|Stormreach]]",
+       "La Casa Vanris la encendió hacia el 12 EC, dos años después de la de Puerto Gris, como respuesta. Desde entonces las dos casas discuten de qué luces debe fiarse el norte."
+      ],
+      [
+       "La Piedra de Kaern",
+       "El golfo bajo Ventoro",
+       "Una roca pelada con un faro y una torre de señales. Ve cada vela que entra en el golfo y avisa a las alturas antes de que el barco llegue al puerto. La tiene la Casa Vol Kaern."
+      ],
+      [
+       "Las torres del rayo",
+       "Las costas de tormenta de los galven y las islas de afuera",
+       "Torres galven coronadas con varas de cobre, sagradas para Vael el que Llama a la Tormenta. En una noche de tormenta no queman nada de aceite."
+      ],
+      [
+       "La luz de [[Confín de Sal|Saltreach]]",
+       "Confín de Sal, Frontera del Norte",
+       "Una torre baja en una costa plana de salinas. Su guardiana se fía más de su ratón farol que de sus propios ojos."
+      ],
+      [
+       "El Primer Barril",
+       "Bastión de Escarcha, [[Extensión Helada|Icy Expanse]]",
+       "Todas las luces de las islas queman aceite de Bastión de Escarcha. Bastión de Escarcha quema el primer barril de cada temporada en su propia lámpara, y ningún barco carga hasta que está encendida."
+      ],
+      [
+       "La [[Luz Ciega|Blind Light]]",
+       "Una roca de afuera frente a la costa de la [[Frontera|Frontier]]",
+       "Apagada hace treinta años. Nadie que haya llevado llama hasta ella se ha quedado."
+      ],
+      [
+       "[[Refugio de Cristal|Crystalhaven]]",
+       "La costa de hielo azul, Extensión Helada",
+       "El único puerto de las cartas sin luz de puerto propia. A los capitanes se les dice que no se fíen de nada que brille en esa costa."
+      ]
+     ],
+     "caption": "Luces que un marinero conoce por su nombre"
+    }
+   },
+   {
+    "title": "Luces falsas",
+    "paragraphs": [
+     "Una luz es una promesa, y por eso se puede usar para matar. Los saqueadores de naufragios cuelgan un farol donde no hay puerto, y despojan lo que llega a la orilla. Colgar una luz falsa es delito de horca en todos los puertos del Consejo.",
+     "Las [[Luces Falsas|False Lights]] de Refugio de Cristal lo hacen de todos modos, en la costa de hielo azul. Los capitanes del sur dicen “no toda costa amable es amable” al pasar."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Una luz se apagó. La bitácora del guardián termina a mitad de una frase, y la lámpara todavía está tibia.",
+     "Alguien tiene que llevar llama a una luz muerta antes de que entre la Bruma. Son cuatro días por mar, y la llama no puede apagarse en el camino.",
+     "Una luz muestra la cadencia equivocada. La guardiana jura que no la ha tocado, y ya dos barcos se fiaron de ella.",
+     "Los Faroleros quieren que alguien traiga un lente de una torre a la que nadie ha subido en treinta años. No dicen por qué ese lente.",
+     "Un guardián viejo quiere una noche libre después de cuarenta años. Paga con el parche de la Lámpara y con lo que dice la bitácora de un barco que el grupo anda buscando."
+    ]
+   },
+   {
+    "title": "Consejos",
+    "paragraphs": [],
+    "list": [
+     "Un guardián ve cada vela que pasa y la anota. Si necesitas saber quién pasó, pregunta en la luz antes que en la oficina del puerto.",
+     "Lleva aceite, noticias o pan a una luz, y te darán de comer. A los guardianes les faltan las tres cosas.",
+     "En una costa extraña, cuenta la luz antes de poner rumbo hacia ella. Una luz sin cadencia en el libro de prácticos no es un puerto."
+    ]
+   },
+   {
+    "title": "¿Sabías que...?",
+    "paragraphs": [],
+    "list": [
+     "Bastión de Escarcha quema el primer barril de aceite de cada temporada en su propia lámpara. Ningún barco carga hasta que está encendida.",
+     "Las torres del rayo de los galven no queman aceite en una noche de tormenta. Las varas de cobre hacen el trabajo.",
+     "La Casa Tejetormentas lleva un faro en sus armas, bajo un rayo partido.",
+     "Una luz de puerto cuesta 200 Anclas, más de lo que casi ningún guardián ve en toda su vida."
+    ]
+   },
+   {
+    "title": "Luces de paso",
+    "paragraphs": [
+     "En las travesías largas hay luces que no marcan ningún puerto. Una luz de paso está en una roca o en una isla pequeña con un pozo, un proveedor de barcos y casi siempre una posada, y un barco hace escala ahí un día para hacer aguada y oír las noticias. Los marineros cuentan un viaje en luces de paso."
+    ],
+    "table": {
+     "headers": [
+      "Luz",
+      "Dónde",
+      "Conocida por"
+     ],
+     "rows": [
+      [
+       "La Luz de Reposagaviotas",
+       "Entre la Frontera y el [[Corazón|Heartland]]",
+       "Una isla verde y baja, un pozo y una posada que nunca ha cerrado."
+      ],
+      [
+       "La Luz de Mitad de Camino",
+       "La travesía del norte, a dieciocho días de [[Fuerte de Hierro|Ironfort]]",
+       "La luz desde la que cuenta todo marinero del norte. Mitad de camino a qué depende de hacia dónde vayas."
+      ],
+      [
+       "La Luz del Adiós",
+       "La travesía del sur, antes del frío",
+       "La última luz antes del hielo. Aquí los marineros se despiden del agua cálida, en voz alta."
+      ],
+      [
+       "La Luz de las Rocas de las Focas",
+       "Entre Bastión de Escarcha y Snowvah",
+       "Una luz, un campamento de foqueros y muchísimo ruido."
+      ]
+     ],
+     "caption": "Luces de paso de las travesías largas"
+    }
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Luz Ciega no está apagada. Tres tripulaciones fueron a encenderla, y las tres dicen que estaba ardiendo cuando desembarcaron y apagada en la mañana.” (un práctico de Puerto Gris)",
+     "“Hay una cadencia en los libros de prácticos viejos que ya no muestra ninguna torre. La vi el invierno pasado, mar adentro, donde no hay roca.” (un patrón de la Hermandad de la Salmuera)",
+     "“Los Faroleros guardan un lente que no venden. Pregunta para qué es y la tienda cierra temprano.” (un vendedor de lámparas de Ventoro)"
+    ]
+   }
+  ],
+  "title": "Las Luces"
  },
  "cat-kin": {
   "gloss": "The Cat-kin",
