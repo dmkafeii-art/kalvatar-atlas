@@ -3914,40 +3914,62 @@
   "category": "culture",
   "region": "All regions",
   "subtitle": "When the sea comes ashore",
-  "summary": "Roughly every third year, the moons and Ors align and the sea rises beyond its usual bounds.",
+  "summary": "Roughly every third year the two moons and Ors come into line, and for three days and three nights the sea comes ashore: the highest water in three years, deep things rising, the Savage Lords waxing, and the Veil to the Faewild worn thin. The last was in 174 EC. The next is due in 177.",
   "sections": [
    {
-    "title": "Three days and nights",
+    "title": "The Three Nights",
     "paragraphs": [
-     "Low shores drown and reefs and ruins emerge. The Savage Lords stir, deep things rise, and the Veil to the Faewild thins. Sensible households stay behind warded doors."
+     "Kalvatar has two moons, and both of them drag at the sea. Roughly every third year they come into line with Ors, and for three days and three nights the sea answers. The islands call it the King Tide, and the nights the Three Nights."
+    ],
+    "list": [
+     "**The water.** The highest water in three years floats ships over reefs they could never cross, and strands them on islands that are not there the next morning. Low shores drown; reefs and ruins nobody has seen in three years come up.",
+     "**The islands.** A few islands appear only at the King Tide, which is one reason the Chartwrights’ census is wrong in both directions every year.",
+     "**The deep.** What lives in the deep water comes up. The Killing Tide sails on the Three Nights for exactly that reason.",
+     "**The Lords.** The Savage Lords wax, and their country grows stranger for the three days.",
+     "**The Veil.** The Veil to the Faewild runs thin, and the fae cross at the thin places. The Aethyn fly wildest of all, and a sky full of soaring skykin is also a sky the Veil has worn through.",
+     "**Below.** The country under the islands breathes with the tides, and floods at the King Tide."
     ]
    },
    {
-    "title": "The next alignment",
+    "title": "Reading the moons",
     "paragraphs": [
-     "The last King Tide occurred in 174 EC. The next is expected in 177 EC, though Tidecallers publicly dispute the week. Once in a generation, the greater alignment called the Deep King redraws coastlines; the next is reckoned for 180 EC."
+     "Island children learn the moons from the water. Every morning of a high tide they chalk the high-water line on the harbor steps, the Chalk Tide, and watch their marks climb and fall, and climb higher toward the King Tide.",
+     "The Tidecallers read it properly, and agree on the year. They do not agree on the week, and this time they are quarreling about it in public, from harbor walls and in printed sheets, which the Concord finds embarrassing and the Reckoners find expensive.",
+     "Once in a generation the moons, Ors, and something under the sea come into a greater line, and the King Tide becomes the Deep King, which redraws coastlines. The Tidecallers reckon the next for 180 EC, and do not like to talk about it."
     ]
    },
    {
-    "title": "How the islands keep the Three Nights",
-    "paragraphs": [
-     "Every port closes, and a ship caught at sea is on its own.",
-     "Families ward their doors and stay inside. The Tidecallers keep vigil on the harbor walls.",
-     "Harbor children chalk the morning's high-water line on the harbor steps: the Chalk Tide. That is how they learn the moons.",
-     "The sea uncovers reefs and ruins no one has seen in three years, and floats boats over places they could never cross."
+    "title": "How the islands keep it",
+    "paragraphs": [],
+    "list": [
+     "**The ports close.** Every port in the islands shuts for the Three Nights, and a ship caught at sea is on its own.",
+     "**The doors are warded.** Families ward their doors and stay inside. Sensible folk are home and warded on a King Tide night.",
+     "**The last bell.** At dusk on the first night every harbor rings its bell once, and not again until the third dawn. A bell that rings in between is not being rung by anyone in the town.",
+     "**The window-candle.** A candle burns in every window that faces the sea, for the ones the water has taken, so they can find the right house if they come back.",
+     "**The vigil.** The Tidecallers keep vigil on the harbor walls all three nights, and take their sea-blessing back from the boats one by one.",
+     "**The Shallows.** Swimming in the Pearl Shallows during the King Tide is forbidden, and the Registry’s wardens have never been known to bend the ban. Even the bright mermaids grow wary: the King Tide belongs to the deep."
     ]
    },
    {
-    "title": "In the islands",
+    "title": "Salvage, pilgrimage, and danger",
     "paragraphs": [
-     "The Tidecallers agree on the year and are publicly arguing over the week. Coastal land is quietly changing hands.",
-     "The Tidecallers reckon the next for 180 EC."
+     "The King Tide is a season of salvage, of pilgrimage, and of danger, often for the same people. Wrecks the sea has kept for three years lie in the open for three days, and every diver and wrecker in the islands knows where. Islands that appear only at the King Tide can be walked on, and charted, and the Chartwrights pay well for a survey of one. Pilgrims go to the thin places to see what comes through. Smugglers run the last low water before the ports close.",
+     "The money knows it is coming. The Reckoners’ Hall is already pricing the King Tide of 177 EC: insurance will triple, and coastal land is quietly changing hands at prices that make no sense to anyone who does not expect to see it under water."
+    ]
+   },
+   {
+    "title": "The last one, and the next",
+    "paragraphs": [
+     "In 174 EC the Maw-Pit at Jakupur flooded and the Sunspine Run’s track was swept away and rebuilt in a season. Captains came home with stories nobody believed, and at least one island was charted on the second night that has not been seen since.",
+     "In 177 the islands will close their ports again, and this time the Tidecallers are arguing, the Hall is pricing, and the old families of the coast are buying high ground. Children born on the Three Nights are said to be touched by the thin places, and in a King Tide year more of them are born strange than in any other."
     ]
    },
    {
     "title": "Rumors",
     "paragraphs": [
-     "“Captain Blackstorm: he once outmaneuvered the whole Armada during a King Tide.” (the docks, about the Most Wanted)"
+     "“Captain Blackstorm once outmaneuvered the whole Armada during a King Tide.” (the docks, about the Most Wanted)",
+     "“The buyers taking up coastal land this year all pay in new Anchors, and none of them will say who for.” (a Greyhaven notary)",
+     "“On the second night of the last one, the bell at Merrowmouth rang three times. The bell-ringer was in bed with a fever. So was everyone else.” (a Merrowmouth fisher)"
     ]
    },
    {
@@ -3958,22 +3980,30 @@
   ],
   "facts": [
    [
-    "Duration",
-    "Three days and nights"
+    "Called",
+    "The Three Nights"
    ],
    [
-    "Next King Tide",
+    "Comes",
+    "Roughly every third year"
+   ],
+   [
+    "Last",
+    "174 EC"
+   ],
+   [
+    "Next",
     "177 EC"
    ],
    [
-    "Next Deep King",
-    "180 EC"
+    "Once a generation",
+    "The Deep King, next reckoned for 180 EC"
    ]
   ],
   "source": "What Everyone Knows · 175 EC",
   "epigraph": {
-   "quote": "By the Three Nights, stay home. Ward the door. Let the sea have what it wants.",
-   "by": "A Tidecaller's warning"
+   "quote": "Sensible folk are home and warded on a King Tide night.",
+   "by": "A saying of every coast"
   },
   "aliases": [],
   "related": [
@@ -3983,8 +4013,21 @@
    "gilded-shallows",
    "veil",
    "thin-places",
-   "still-days"
-  ]
+   "still-days",
+   "two-moons-and-the-tides",
+   "chalk-tide",
+   "sea-pacts",
+   "nine-fleets",
+   "reckoners-hall",
+   "chartwrights",
+   "maw-pit",
+   "sunspine-run",
+   "concord",
+   "the-great-flows"
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "coinage",
@@ -32250,15 +32293,44 @@
   "category": "history",
   "region": "All regions",
   "subtitle": "Copper remembers the siege.",
-  "summary": "105 EC: the Archmage Eldric Morvane raised a Krysta-bound mage-army and nearly took the Heartland. Out of it came the Arcane Registry.",
+  "summary": "105 EC: the archmage Eldric Morvane, the Ascendant, raised an army of the willing, the coerced, and the Krysta-bound, and nearly took the Heartland, until the first Grand Coalition broke him short of Goldwind’s gates. Out of it came the Arcane Registry, the copper rings, and the Emerald Wrath.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The Ascendant",
     "paragraphs": [
-     "In 105 EC the Archmage Eldric Morvane, \"the Ascendant,\" raised a Krysta-bound mage-army and nearly took the Heartland.",
-     "His army was halted short of Goldwind's gates by the first Grand Coalition; the Frontier garrisons held the strait against his fleets.",
-     "Out of it came the Arcane Registry and its copper rings, and the Emerald Wrath was founded as the river-guard of the south.",
-     "Goldwind's grandparents still tell the siege as a warning, and the Registry is enforced in the capital with particular zeal because of it."
+     "Eldric Morvane was the most gifted mage the University had trained in a generation, and in 99 EC it expelled him for binding a spell into a living thing. He took eleven students with him.",
+     "He believed he was right, and he said so in words the islands still quote: that registered, controlled, leashed magic was a cage built by the small to bind the great, and that mages were the world’s natural rulers. In 105 EC he set out to prove it."
+    ]
+   },
+   {
+    "title": "The war",
+    "paragraphs": [
+     "He gathered an army of the willing, the coerced, and the Krysta-bound, people enslaved by a thaumaturgy of his own devising that bound mind and magic into the stone, and he came for the Heartland. Island after island fell to him, and his fleets came at the strait, where the Frontier garrisons held them.",
+     "It took everyone to stop him. The first Grand Coalition, the Hunters, the Armada, the noble houses, and the University together, met him short of Goldwind’s gates and broke him there. The sea-folk of the Glass Gardens kept the shipping lanes open while the Armada fought. The orcs of the prison island, whose guards had sailed for Goldwind and never come back, went to war beside the other tribes. The south sent its gunboats north."
+    ]
+   },
+   {
+    "title": "What it left",
+    "paragraphs": [],
+    "list": [
+     "**The Arcane Registry.** Every arcane caster in Council lands enrolls and wears copper rings, one for each circle mastered, nine at the summit. It is the very cage Morvane died railing against. The Concord refuses to register its casters, and everyone pretends not to notice.",
+     "**Goldwind’s zeal.** The capital enforces the Registry with a particular zeal, because its grandparents remember the siege.",
+     "**The Emerald Wrath.** The river-guard of the south was founded out of the gunboats the south sent north.",
+     "**The Grand Coalition.** The islands learned that they could fight as one when they had to. They did it again sixty years later, at the Kraken’s Maw."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "In Goldwind a child who shows a spark is taken to the Registry by a grandmother who remembers. *Ascendant* is still an insult among mages, the worst one, and a scholar who calls a colleague ambitious had better smile when he says it.",
+     "Copper remembers the siege, the Heartland says: every ring on every caster’s hand is a promise that it will not happen again."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Morvane took eleven students when he left. The Coalition counted ten bodies.” (a Registry warden)",
+     "“The old rings from before the war are being bought up at the Gullmarket, a few at a time, by somebody who pays in silver.” (a Gullmarket stall-keeper)"
     ]
    },
    {
@@ -32277,8 +32349,12 @@
     "Eldric Morvane, the Ascendant"
    ],
    [
-    "Result",
-    "the Arcane Registry"
+    "Against him",
+    "The first Grand Coalition"
+   ],
+   [
+    "Born of it",
+    "The Arcane Registry and the Emerald Wrath"
    ]
   ],
   "source": "History of the Charted Isles",
@@ -32288,8 +32364,20 @@
    "northern-frontier",
    "arcane-registry",
    "nine-fleets",
-   "eldric-morvane"
-  ]
+   "eldric-morvane",
+   "university",
+   "goldwind",
+   "concord",
+   "krysta",
+   "battle-of-the-krakens-maw"
+  ],
+  "epigraph": {
+   "quote": "Leashed magic is a cage built by the small to bind the great.",
+   "by": "Eldric Morvane, the Ascendant"
+  },
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "battle-of-the-krakens-maw",
@@ -32445,20 +32533,44 @@
   "category": "history",
   "region": "All regions",
   "subtitle": "Thirty-one names. One lesson.",
-  "summary": "91 EC: the one time the Armada and the Hunters fought each other in earnest. It gave the islands the Breakwater Protocols and the yearly Wargames.",
+  "summary": "91 EC, the second year of the Plague: the one time the Armada and the Hunters fought each other in earnest, for an hour, in fog, at Easthold’s harbor mouth. Thirty-one died. It gave the islands the Breakwater Protocols, the yearly Wargames, and the Charter Match.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Two orders, one harbor",
     "paragraphs": [
-     "The Breakwater (91 EC) was the one battle between the Armada and the Hunters.",
-     "It was the second year of the Plague of the Burning Sea. A Council quarantine writ, held by the Armada, and an Easthold rescue contract, held by the Hunters, collided at Easthold's harbor mouth.",
-     "The standoff lasted two days in fog. On the second night the ebb carried a refugee ship across the line, a frightened gun crew fired, and both sides fought for an hour.",
-     "It ended when Larissa Whitewave and the Gold Hunter Odran Halloway rowed out between the lines, unarmed.",
-     "200 wounded, 31 dead. The refugees were healthy.",
-     "What it changed:",
-     "The Breakwater Protocols: when an Armada order and a Hunter contract collide, both stand down and the matter goes to the nearest Council officer.",
-     "The Wargames: every year in Veriden, joint maneuvers, convoy drills, boarding contests, and joint command. They close by reading the 31 names.",
-     "The Charter Match of Tidecall on the Goldwind sands is the friendly face of the same rivalry."
+     "It was the second year of the Plague of the Burning Sea. A Council quarantine writ, held by the Armada, said that no ship was to leave Easthold. An Easthold rescue contract, held by the Hunters, said that a shipload of the town’s healthy was to be taken out. Both were lawful, and both were signed.",
+     "The Armada’s squadron lay across the harbor mouth. The Hunters’ ships lay inside it. For two days, in fog, they waited for the other to give way."
+    ]
+   },
+   {
+    "title": "The hour",
+    "paragraphs": [
+     "On the second night the ebb carried the refugee ship across the line. Nobody ordered it; nobody stopped it. A frightened gun crew fired, and both sides fought for an hour in a fog so thick that some of the dead were killed by their own side.",
+     "It ended when Larissa Whitewave, an Armada officer risen from the lower deck, and the Gold Hunter Odran Halloway rowed out together between the lines, unarmed, and the guns stopped because nobody would fire on them. Two hundred were wounded and thirty-one were dead. The refugees were healthy."
+    ]
+   },
+   {
+    "title": "What it changed",
+    "paragraphs": [],
+    "list": [
+     "**The Breakwater Protocols.** When an Armada order and a Hunter contract collide, both stand down, and the matter goes before the nearest Council officer. Every captain in both orders can recite them.",
+     "**The Wargames.** Within two years, every year in Veriden: joint maneuvers, convoy drills, boarding contests, and joint command. They close by reading the thirty-one names.",
+     "**The Charter Match.** Played on the Goldwind sands at Tidecall, the friendly face of the same rivalry.",
+     "**Whitewave’s road.** Larissa Whitewave went on to be the Armada’s first admiral risen from the lower deck, and her example opened the way for the Blooded to rise."
+    ]
+   },
+   {
+    "title": "The thirty-one",
+    "paragraphs": [
+     "The names are carved on a stone on Easthold’s mole, Armada and Hunter mixed together in the order they died, as near as anyone could tell. Easthold leaves no flowers there. It leaves a lit lamp, every night, at the harbor mouth where the line was.",
+     "At the Kraken’s Maw, seventy-four years later, the two orders fought together for the islands’ survival. Both say the Breakwater is why they knew how."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The gun crew that fired first was Armada. The Hunters have always said so, and the Admiralty has never said it wasn’t.” (an Easthold net-mender)",
+     "“The Wargames still keep a thirty-second name, and read it last. Nobody will say whose it is.” (a Veriden innkeeper)"
     ]
    }
   ],
@@ -32469,7 +32581,7 @@
    ],
    [
     "Where",
-    "Easthold's harbor mouth"
+    "Easthold’s harbor mouth"
    ],
    [
     "Dead",
@@ -32478,6 +32590,10 @@
    [
     "Wounded",
     "200"
+   ],
+   [
+    "Ended by",
+    "Larissa Whitewave and Odran Halloway, unarmed"
    ]
   ],
   "source": "History of the Charted Isles",
@@ -32491,8 +32607,17 @@
    "games-and-pastimes",
    "goldwind",
    "larissa-whitewave",
-   "odran-halloway"
-  ]
+   "odran-halloway",
+   "admiralty",
+   "battle-of-the-krakens-maw"
+  ],
+  "epigraph": {
+   "quote": "The refugees were healthy.",
+   "by": "The last line of the Council’s report on the Breakwater"
+  },
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "exodus-and-the-landing",
@@ -32500,31 +32625,75 @@
   "category": "history",
   "region": "All regions",
   "subtitle": "Fifteen years to a first shore.",
-  "summary": "About 190 years ago the anti-imperial houses of Assios fled south: fifteen years of desperate crossings, guarded by the companies that became the Hunters.",
+  "summary": "About 190 years ago the great anti-imperial houses of Assios lost their war with the Kohr Imperium and fled south by way of Castia: fifteen years of desperate crossings, wave after wave, guarded by the escort-companies that became the Hunters, until the nobles declared the Landing complete and signed the Charter at Ironfort in 1 EC.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Why they fled",
     "paragraphs": [
-     "About 190 years ago (about −15 EC), after catastrophic defeats on the mainland, the great anti-imperial houses of Assios and their people made the hard choice to abandon everything and flee south, by way of Castia.",
-     "It was no overnight crossing but fifteen years of desperate evacuation, guarded by the escort-companies that became the Hunters.",
-     "The refugees came ashore on the fog-bound coasts of the Northern Frontier. Every great house in Kalvatar has, somewhere in its family, an ancestor who landed in the Frontier fog and decided to stay.",
-     "1 EC: the nobles declared the Landing complete and signed the Charter at Ironfort. The Council, the Count of years, and the Hunters were founded the same year.",
-     "Landing-Day, Eo 1st, is New Year: solemn, then rowdy."
+     "Assios had known for three centuries that the islands were there, charted by sailors, by the Imperium’s navy, and by traders as a wild green frontier at the edge of the maps. Knowing of them and going to them were different things.",
+     "Then the great houses who stood against the Kohr Imperium lost their war on the mainland, one catastrophic defeat after another, and made the hard choice to abandon everything and go. The Imperium does not forgive the houses that left. It calls them, and every family that sailed with them, the Unforged."
+    ]
+   },
+   {
+    "title": "Fifteen years at sea",
+    "paragraphs": [
+     "The Exodus was no single crossing. It was a slow, desperate evacuation, a flight that took fifteen years, with Castia, the port city of the Free Cities, as its great embarkation. Wave after wave sailed south, and ships went back for the next, across a sea of pirates, storms, and worse. Castians still say the islands owe them for the ships.",
+     "The convoys were guarded by escort-companies, paid when there was money and unpaid when there was not. They are the Hunters’ beginning, and the Lodges still speak of the Exodus decks as if they were centuries old. The money-changers of Castia came too: the Blackstrands lent to the great houses for their passage, and the house’s chronicle says every one of those loans was repaid.",
+     "The elves of the islands came south through Castia with them, and so did the families whose names are now the islands’ oldest: a pearl-diver called Ilsa Pelagar among them, who would drown and come back in 9 EC."
+    ]
+   },
+   {
+    "title": "The Landing",
+    "paragraphs": [
+     "Most of the ships made landfall on the fog-bound coasts of the Northern Frontier. Provisional governance gathered at the arrival-ports, Ironfort first among them, and for fifteen years the Frontier was a camp, a court, and a harbor all at once.",
+     "Every great house in Kalvatar has, somewhere in its family, an ancestor who landed in the Frontier fog and decided to stay. The old houses still keep Exodus Imperial, the tongue as it was spoken when the ships left, like an heirloom, and use it for what the servants should not follow."
+    ]
+   },
+   {
+    "title": "The Charter",
+    "paragraphs": [
+     "In the fifteenth year the nobles declared the Landing complete and signed the Charter at Ironfort. The Council of the Charted Isles was founded that day, the Count of years began at 1, and the escort-companies organized themselves into the Hunters proper, to make the work legitimate. It is the same work they do still: escort the ships, and kill what hunts them.",
+     "The coming of the refugees is called the Landing, or more formally the Arrival, and the years after it the Founding Years. The people who were already here, the tribes and Confederacies of the south and the peoples older than either, call it by other names."
+    ]
+   },
+   {
+    "title": "Landing-Day",
+    "paragraphs": [
+     "Eo 1st, Landing-Day, is the anniversary of the Landing’s end and the first day of the Charter year: solemn in the morning, rowdy by night. The first fire of the year is lit, the Arbiters are drawn by lot, and in the Frontier ports somebody always walks down to the water at dawn and stands in the fog for a while, without saying why."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“There is a deed in a Frontier chest to land outside Sonte, signed before the Exodus. The Imperium has offered to honor it.” (heard in Ironfort)",
+     "“Not everyone on the Exodus ships was running from the Imperium. Some of them were sent.” (a University historian, after the second bottle)"
     ]
    }
   ],
   "facts": [
    [
     "Began",
-    "about 190 years ago"
+    "About 190 years ago, about −15 EC"
    ],
    [
     "Lasted",
-    "about fifteen years"
+    "Fifteen years"
+   ],
+   [
+    "From",
+    "Castia and the southern coasts of Assios"
+   ],
+   [
+    "To",
+    "The fog-bound coasts of the Northern Frontier"
    ],
    [
     "Ended",
     "1 EC, the Charter at Ironfort"
+   ],
+   [
+    "Kept",
+    "Landing-Day, Eo 1st"
    ]
   ],
   "source": "History of the Charted Isles",
@@ -32537,8 +32706,19 @@
    "council",
    "ironfort",
    "calendar",
-   "elves"
-  ]
+   "elves",
+   "kohr-imperium",
+   "reckoners-hall",
+   "house-pelagar",
+   "long-war"
+  ],
+  "epigraph": {
+   "quote": "We stood on the decks of the Exodus and kept the dark off people who had nothing left to pay us with.",
+   "by": "From the Hunters’ manifesto"
+  },
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "great-slave-rebellion",
@@ -32546,26 +32726,68 @@
   "category": "history",
   "region": "All regions",
   "subtitle": "No person is cargo.",
-  "summary": "About 60 EC: the enslaved of the young federation rose, and slavery was abolished in Council lands.",
+  "summary": "About 60 EC the enslaved of the young federation rose, from the plantations of the south to the Heartland’s docks, and the Abolition ended slavery in Council lands. The south kept it anyway, in all but name, and the Rebellion’s heirs have been fighting that ever since.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The rising",
     "paragraphs": [
-     "In about 60 EC the enslaved of the young federation rose.",
-     "Slavery was abolished in Council lands, though it survives, illegal and stubborn, in the south to this day.",
-     "The plantations of the south were the flashpoint. The Southern Rebels trace themselves to it, and the Chainbreakers, the Reclaimers, and the Free Tide all grew out of the same grievance.",
-     "The Frontier's ports refused the slave-traders' ships for a generation afterward."
+     "Sixty years after the Landing, the young federation still bought and sold people. The plantations of the south ran on them, and so did half the mines. In about 60 EC the enslaved rose, and the plantations were the flashpoint.",
+     "The songs remember the Night of Fires, when the cane-fields of the southern coast burned from one end to the other on the same night, and the people who had worked them walked away by the light. The rising spread up the rivers and along the coasts to the Heartland’s docks, and for a season nobody in the south slept without a guard at the door."
+    ]
+   },
+   {
+    "title": "The Abolition",
+    "paragraphs": [
+     "It ended in the Council. Lady Sereth Varselis argued the Abolition through the chamber against the votes of half the peerage, and slavery was abolished in Council lands. The southern plantation houses have never forgiven House Varselis for it.",
+     "House Greymoor freed every worker on its estates and hired them back at a wage; the other planters called it madness, and Greymoor coffee became the islands’ boycott. The Vossreth of the day declared that his holding was not Council land in the sense the Council meant, and the Council, which needed his Krysta, did not press the point. It never has."
+    ]
+   },
+   {
+    "title": "What it left",
+    "paragraphs": [],
+    "list": [
+     "**The law.** Slavery is illegal in Council lands, and has been since the Rebellion. Ghost-cargo has been outlawed as long.",
+     "**The Chainbreakers.** In 63 EC the Rebellion’s veterans swore that the trade would never come back, and began hunting the ships that carried it. They have never stopped.",
+     "**The heirs.** The Southern Rebels trace themselves to the rising, and the Reclaimers and the Free Tide grew out of the same grievance.",
+     "**The Frontier’s refusal.** The Frontier ports refused the slave-traders’ ships for a generation afterward, and the older harbor-masters still do.",
+     "**Sevrin.** The liberty-god, the Chainbreaker, whose sign is a snapped iron collar, was prayed to in the cane-fields before anyone in the Heartland had heard the name."
+    ]
+   },
+   {
+    "title": "What it did not end",
+    "paragraphs": [
+     "The south kept slavery after the Abolition, in all but name: through debt-bondage, false contracts, indenture paper, and the mines of Karn Sorroch, where it never ended at all. The Charterhouse Company’s indentures are legal on paper and an open wound everywhere else.",
+     "The south calls the Rebellion unfinished, and means it two ways."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“There are still people alive in the Wilds who walked away from the cane by the light of the Night of Fires. They do not talk to Council clerks.” (a Southhaven chaplain)",
+     "“Half the peerage voted against the Abolition, and the Council has the roll. It has never been printed.” (a Goldwind printer)"
     ]
    }
   ],
   "facts": [
    [
     "When",
-    "about 60 EC"
+    "About 60 EC"
+   ],
+   [
+    "Flashpoint",
+    "The plantations of the south"
    ],
    [
     "Result",
-    "slavery abolished in Council lands"
+    "The Abolition: slavery ended in Council lands"
+   ],
+   [
+    "Argued through the Council by",
+    "Lady Sereth Varselis"
+   ],
+   [
+    "Heirs",
+    "The Southern Rebels, the Chainbreakers, the Reclaimers, the Free Tide"
    ]
   ],
   "source": "History of the Charted Isles",
@@ -32574,8 +32796,24 @@
    "southern-movements",
    "free-tide",
    "hospitality",
-   "chainbreakers"
-  ]
+   "chainbreakers",
+   "house-varselis",
+   "house-greymoor",
+   "house-vossreth",
+   "karn-sorroch",
+   "sevrin-the-chainbreaker",
+   "charterhouse-company",
+   "council",
+   "southhaven",
+   "field-mine-and-herd"
+  ],
+  "epigraph": {
+   "quote": "No person is cargo.",
+   "by": "What was painted on the Council’s doors the night the Abolition passed"
+  },
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "plague-of-the-burning-sea",
@@ -32583,26 +32821,67 @@
   "category": "history",
   "region": "All regions",
   "subtitle": "The sea carried more than sails.",
-  "summary": "About 90 EC: a great maritime pestilence that swept the archipelago and scarred a generation.",
+  "summary": "About 90 EC a pestilence came out of the warm water called the Burning Sea and swept the archipelago for two years. It closed the ports, scarred a generation, and left the islands the Light-Warrant, the Breakwater, the Company’s first salt grant, and a debt to the coral courts the coasts still pay.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The Burning Sea",
     "paragraphs": [
-     "In about 90 EC a great pestilence spread from the warm, treacherous water called the Burning Sea, and swept the archipelago.",
-     "The ports closed for a season. The sea-folk of the Sunlit courts healed the sick brought to them, and the sea-pacts were renewed in gratitude.",
-     "In its second year came the Breakwater, when the Armada and the Hunters fought at Easthold.",
-     "The Charterhouse Company's first southern salt monopoly was granted in the crisis."
+     "The Burning Sea is warm, treacherous water, and the currents carry its heat through a band of sea that no Charter ship has ever sailed without a loss. The islands knew it for its storms and its wrecks. In about 90 EC it gave them a plague, and its name.",
+     "It came north in the holds of the southern lanes in the warm months: a fever that burns in the blood like the Burning Sea’s heat, and goes from a ship to a harbor to a town faster than a rumor."
+    ]
+   },
+   {
+    "title": "The two years",
+    "paragraphs": [
+     "The first year the ports closed for a season, one after another, and the Council sent quarantine writs to every harbor that had not closed itself. The Armada enforced them. The Hunters took rescue contracts to bring the healthy out of the towns where the fever was, and the two orders met, more than once, at the same harbor mouth.",
+     "The second year was worse. It was the year of the Breakwater, when an Armada writ and a Hunter contract collided at Easthold and thirty-one people died in an hour. Some ports lost one soul in ten. A generation of island children grew up afraid of a ship coming in at night."
+    ]
+   },
+   {
+    "title": "Who held",
+    "paragraphs": [],
+    "list": [
+     "**Stormweaver.** House Stormweaver kept the Greyhaven lights burning through the Plague winter, with three mages who had not slept in a week, and in 92 EC the Council gave the house the Light-Warrant for it.",
+     "**The Hall.** When the Plague stopped trade and half the merchant houses of the Heartland could not pay, the Reckoners’ Hall did not call in their debts. The houses that survived have not forgotten it, and neither has the Hall.",
+     "**The coral courts.** The sea-folk of the Sunlit courts healed the sick who were brought to them, and asked for nothing. The sea-pacts were renewed in gratitude, and the coasts still keep them.",
+     "**The Hearthkeepers.** The order’s hospices took in the sick nobody else would touch, and its oldest houses still have the plague-rooms, scrubbed white."
+    ]
+   },
+   {
+    "title": "What it left",
+    "paragraphs": [
+     "The Charterhouse Company’s first southern salt grant was given in the crisis, when salt-fish was all that stood between the closed ports and hunger. The Breakwater gave the islands its Protocols and the yearly Wargames. The Light-Warrant gave the lights a house.",
+     "And it left a custom. A red rag tied to a ship’s mooring still means sickness aboard, and in any harbor in the islands nobody boards that ship, nobody sells to it, and nobody asks it to move."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“There is an island in the warm water where no ship has landed in living memory without the crew falling to the fever. The charts mark it with a red rag.” (a Southhaven pilot)",
+     "“The Hall did not call in the debts in the Plague years. It wrote them down instead, and it has never once forgotten a name.” (a Heartland merchant’s widow)"
     ]
    }
   ],
   "facts": [
    [
     "When",
-    "about 90 EC"
+    "About 90 EC, for two years"
    ],
    [
-    "Source",
-    "the Burning Sea"
+    "Out of",
+    "The Burning Sea"
+   ],
+   [
+    "The ports",
+    "Closed for a season"
+   ],
+   [
+    "Healed by",
+    "The sea-folk of the Sunlit courts"
+   ],
+   [
+    "Left",
+    "The Light-Warrant, the Breakwater, the Company’s salt"
    ]
   ],
   "source": "History of the Charted Isles",
@@ -32613,8 +32892,19 @@
    "armada",
    "hunters",
    "easthold-westwatch-and-pearl-groove",
-   "charterhouse-company"
-  ]
+   "charterhouse-company",
+   "house-stormweaver",
+   "reckoners-hall",
+   "lighthouses",
+   "southern-quarantine"
+  ],
+  "epigraph": {
+   "quote": "Keep the lamp lit and the door shut, and pray the ship that comes in is empty.",
+   "by": "A saying of the Plague years, still heard on the Frontier"
+  },
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "southern-quarantine",

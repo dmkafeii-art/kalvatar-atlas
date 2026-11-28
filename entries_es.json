@@ -2993,65 +2993,95 @@
  },
  "king-tide": {
   "gloss": "The King Tide",
-  "subtitle": "Las Tres Noches",
-  "summary": "Más o menos cada tres años, las lunas y Ors se alinean y el mar sube más allá de sus límites de siempre.",
+  "subtitle": "Cuando el mar sube a tierra",
+  "summary": "Más o menos cada tres años las dos lunas y Ors se ponen en línea, y durante tres días y tres noches el mar sube a tierra: el agua más alta en tres años, cosas hondas que salen, los Señores Salvajes que crecen y el Velo hacia el Feérico gastado. La última fue en 174 EC. La próxima toca en 177.",
   "epigraph": {
-   "quote": "En las Tres Noches, quédate en casa. Protege la puerta. Deja que el mar se lleve lo que quiera.",
-   "by": "La advertencia de un Llamamareas"
+   "quote": "La gente sensata está en casa y protegida en una noche de Marea Rey.",
+   "by": "Un dicho de todas las costas"
   },
   "facts": [
    [
-    "Duración",
-    "Tres días con sus noches"
+    "Se llama",
+    "Las [[Tres Noches|Three Nights]]"
    ],
    [
-    "Próxima Marea Rey",
+    "Llega",
+    "Más o menos cada tres años"
+   ],
+   [
+    "La última",
+    "174 EC"
+   ],
+   [
+    "La próxima",
     "177 EC"
    ],
    [
-    "Próximo Rey Hondo",
-    "180 EC"
+    "Una vez por generación",
+    "El [[Rey Hondo|Deep King]], calculado para 180 EC"
    ]
   ],
   "sections": [
    {
-    "title": "Tres días con sus noches",
+    "title": "Las Tres Noches",
     "paragraphs": [
-     "Las costas bajas se ahogan, y salen a la luz arrecifes y ruinas. Los [[Señores Salvajes|Savage Lords]] se agitan, suben cosas de lo hondo y el Velo hacia el [[Feérico|Faewild]] se adelgaza. Las casas sensatas se quedan detrás de puertas protegidas."
+     "Kalvatar tiene dos lunas, y las dos tiran del mar. Más o menos cada tres años se ponen en línea con Ors, y durante tres días y tres noches el mar responde. Las islas lo llaman la [[Marea Rey|King Tide]], y a las noches, las Tres Noches."
+    ],
+    "list": [
+     "**El agua.** El agua más alta en tres años hace flotar barcos sobre arrecifes que nunca podrían cruzar, y los deja varados en islas que a la mañana siguiente ya no están. Las costas bajas se ahogan; salen arrecifes y ruinas que nadie ha visto en tres años.",
+     "**Las islas.** Algunas islas solo aparecen en la Marea Rey, que es una de las razones por las que el censo de los [[Cartógrafos|Chartwrights]] se equivoca para los dos lados cada año.",
+     "**Lo hondo.** Lo que vive en el agua honda sube. La [[Marea Asesina|Killing Tide]] navega en las Tres Noches justamente por eso.",
+     "**Los Señores.** Los [[Señores Salvajes|Savage Lords]] crecen, y su país se vuelve más raro durante los tres días.",
+     "**El [[Velo|Veil]].** El Velo hacia el [[Feérico|Faewild]] se adelgaza, y las hadas cruzan por los [[lugares delgados|thin places]]. Los Aethyn vuelan más salvajes que nunca, y un cielo lleno de gente alada también es un cielo en el que el Velo se gastó.",
+     "**[[Abajo|Below]].** El país que hay bajo las islas respira con las mareas, y se inunda en la Marea Rey."
     ]
    },
    {
-    "title": "La próxima alineación",
+    "title": "Leer las lunas",
     "paragraphs": [
-     "El último [[Marea Rey|King Tide]] fue en 174 EC. El próximo se espera en 177 EC, aunque los [[Llamamareas|Tidecallers]] discuten en público la semana. Una vez por generación, la gran alineación llamada el [[Rey Hondo|Deep King]] redibuja las costas; la próxima se calcula para 180 EC."
+     "Los niños de las islas aprenden las lunas en el agua. Cada mañana de marea alta marcan con tiza la línea del agua en las escaleras del puerto, la [[Marea de Tiza|Chalk Tide]], y ven sus marcas subir y bajar, y subir más alto hacia la Marea Rey.",
+     "Los [[Llamamareas|Tidecallers]] la leen como se debe, y están de acuerdo en el año. En la semana no, y esta vez se están peleando en público, desde los muros del puerto y en hojas impresas, cosa que a la [[Concordia|Concord]] le da vergüenza y a los Tesoreros les sale cara.",
+     "Una vez por generación las lunas, Ors y algo bajo el mar se ponen en una línea mayor, y la Marea Rey se vuelve el Rey Hondo, que redibuja las costas. Los Llamamareas calculan el próximo para 180 EC, y no les gusta hablar de eso."
     ]
    },
    {
-    "title": "Cómo guardan las islas las Tres Noches",
-    "paragraphs": [
-     "Todos los puertos cierran, y un barco atrapado en el mar está solo.",
-     "Las familias protegen sus puertas y se quedan adentro. Los Llamamareas velan en los muros del puerto.",
-     "Los niños del puerto marcan con tiza en las escaleras del puerto la línea de pleamar de la mañana: la Marea de Tiza. Así aprenden las lunas.",
-     "El mar destapa arrecifes y ruinas que nadie ha visto en tres años, y hace flotar a los botes sobre lugares que nunca podrían cruzar."
+    "title": "Cómo la guardan las islas",
+    "paragraphs": [],
+    "list": [
+     "**Los puertos cierran.** Cada puerto de las islas cierra durante las Tres Noches, y el barco que queda en el mar está solo.",
+     "**Las puertas se protegen.** Las familias protegen sus puertas y se quedan adentro. La gente sensata está en casa y protegida en una noche de Marea Rey.",
+     "**La última campana.** Al atardecer de la primera noche cada puerto toca su campana una vez, y no otra vez hasta el tercer amanecer. Una campana que suena en medio no la está tocando nadie del pueblo.",
+     "**La vela de la ventana.** En cada ventana que da al mar arde una vela por los que se llevó el agua, para que encuentren la casa correcta si vuelven.",
+     "**La vigilia.** Los Llamamareas hacen vigilia en los muros del puerto las tres noches, y les retiran a los barcos, uno por uno, la bendición del mar.",
+     "**Los Bajíos.** Está prohibido nadar en los [[Bajíos de Perlas|Pearl Shallows]] durante la Marea Rey, y nunca se ha visto a los guardianes del [[Registro|Registry]] doblar la prohibición. Hasta las sirenas claras se ponen recelosas: la Marea Rey es de lo hondo."
     ]
    },
    {
-    "title": "En las islas",
+    "title": "Rescate, peregrinación y peligro",
     "paragraphs": [
-     "Los Llamamareas están de acuerdo en el año y discuten en público la semana. Las tierras de la costa cambian de dueño en silencio.",
-     "Los Llamamareas calculan el próximo para 180 EC."
+     "La Marea Rey es temporada de rescate, de peregrinación y de peligro, muchas veces para la misma gente. Los naufragios que el mar ha guardado tres años quedan a la vista tres días, y cada buzo y cada saqueador de naufragios de las islas sabe dónde. Las islas que solo aparecen en la Marea Rey se pueden caminar y cartografiar, y los Cartógrafos pagan bien por el levantamiento de una. Los peregrinos van a los lugares delgados a ver qué cruza. Los contrabandistas aprovechan la última bajamar antes de que cierren los puertos.",
+     "El dinero sabe que viene. La [[Casa de los Tesoreros|Reckoners’ Hall]] ya le está poniendo precio a la Marea Rey de 177 EC: los seguros se van a triplicar, y la tierra de la costa está cambiando de manos en silencio, a precios que no tienen sentido para nadie que no espere verla bajo el agua."
+    ]
+   },
+   {
+    "title": "La última, y la próxima",
+    "paragraphs": [
+     "En 174 EC se inundó el [[Foso de las Fauces|Maw-Pit]] de Jakupur, y el agua se llevó la pista de la [[Carrera del Espinazo del Sol|Sunspine Run]], que se reconstruyó en una temporada. Los capitanes volvieron a casa con historias que nadie les creyó, y por lo menos una isla se cartografió la segunda noche y no se ha vuelto a ver.",
+     "En 177 las islas van a cerrar sus puertos otra vez, y esta vez los Llamamareas discuten, la Casa pone precios y las familias viejas de la costa compran terreno alto. De los niños nacidos en las Tres Noches se dice que los tocaron los lugares delgados, y en un año de Marea Rey nacen más niños raros que en cualquier otro."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Capitán Tormenta Negra: una vez burló a toda la Armada durante una Marea Rey.” (los muelles, sobre los Más Buscados)"
+     "“El Capitán Tormenta Negra una vez dejó atrás a toda la Armada durante una Marea Rey.” (los muelles, sobre los Más Buscados)",
+     "“Los que están comprando tierra de costa este año pagan todos en Anclas nuevas, y ninguno dice para quién.” (un notario de Puerto Gris)",
+     "“La segunda noche de la última, la campana de Bocasirena sonó tres veces. El campanero estaba en cama con fiebre. Todos los demás también.” (un pescador de Bocasirena)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkFsIFtbUGVyc2VndWlkb3xIdW50ZWRdXSBsbyBhdHJhZSBsYSBbW0VtcGFsaXphZGF8UGFsZV1dLioqIEVsIGFzY2VuZGVudGUgam92ZW4gYWwgcXVlIHNlIHVuZW4gbGFzIHByb2dlbmllcyBwYXJhIG1hdGFybG8sIGVsIFBlcnNlZ3VpZG8sIGhhIHNpZG8gdmlzdG8gcm9uZGFuZG8gbG9zIHBvc3RlcyBkZSBsYSBFbXBhbGl6YWRhIGVuIGNhZGEgW1tNYXJlYSBSZXl8S2luZyBUaWRlXV0uIEJ1c2NhIHVuYSBmb3JtYSBkZSBlbnRyYXIsIHkgbGEgcGxhdGEgZGUgbGEgW1tWaWdpbGlhfFZpZ2lsXV0gZXMgbG8gw7puaWNvIHF1ZSBsbyBtYW50aWVuZSBhZnVlcmEuIiwgIioqTGEgTWFyZWEgUmV5IGRlbCAxNzcgRUMuKiogTGEgVmlnaWxpYSBlc3BlcmEgcXVlIGxhIHByw7N4aW1hIE1hcmVhIFJleSBzZWEgbGEgcGVvciBkZXNkZSBxdWUgc2UgYWJyacOzIGxhIFtbSGVyaWRhfFdvdW5kXV0uIFZlbGVtbm9zIGVzdMOhIHRhbnRlYW5kbyBbW1ZlcmRlcXVpZXRvfFN0aWxsZ3JlZW5dXS4gQWwgUGVyc2VndWlkbyBsbyBhdHJhZSBsYSBFbXBhbGl6YWRhLiBMYSBsw61uZWEgZGUgQ2F1bCBlbiBsb3MgW1tTYWxvbmVzIGRlIFZpZHJpb3xHbGFzcyBIYWxsc11dIGRpY2UgcXVlIGVsIFtbRHVybWllbnRlfFNsZWVwZXJdXSBlc3TDoSBlc2N1Y2hhbmRvLCB5IGxhIFZpZ2lsaWEgZGVjaWRpw7MsIGNvbnRyYSBsYSBvcmRlbiBkZSBsYSBbW01vcnRhamF8U2hyb3VkXV0sIGF2ZXJpZ3VhciBxdcOpIGVzIGxvIHF1ZSBlc2N1Y2hhLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkFsIFBlcnNlZ3VpZG8gbG8gYXRyYWUgbGEgW1tFbXBhbGl6YWRhfFBhbGVdXS4qKiBFbCBhc2NlbmRlbnRlIGpvdmVuIGFsIHF1ZSBzZSB1bmVuIGxhcyBwcm9nZW5pZXMgcGFyYSBtYXRhcmxvLCBlbCBQZXJzZWd1aWRvLCBoYSBzaWRvIHZpc3RvIHJvbmRhbmRvIGxvcyBwb3N0ZXMgZGUgbGEgRW1wYWxpemFkYSBlbiBjYWRhIFtbTWFyZWEgUmV5fEtpbmcgVGlkZV1dLiBCdXNjYSB1bmEgZm9ybWEgZGUgZW50cmFyLCB5IGxhIHBsYXRhIGRlIGxhIFtbVmlnaWxpYXxWaWdpbF1dIGVzIGxvIMO6bmljbyBxdWUgbG8gbWFudGllbmUgYWZ1ZXJhLiIsICIqKkxhIE1hcmVhIFJleSBkZWwgMTc3IEVDLioqIExhIFZpZ2lsaWEgZXNwZXJhIHF1ZSBsYSBwcsOzeGltYSBNYXJlYSBSZXkgc2VhIGxhIHBlb3IgZGVzZGUgcXVlIHNlIGFicmnDsyBsYSBbW0hlcmlkYXxXb3VuZF1dLiBWZWxlbW5vcyBlc3TDoSB0YW50ZWFuZG8gW1tWZXJkZXF1aWV0b3xTdGlsbGdyZWVuXV0uIEFsIFBlcnNlZ3VpZG8gbG8gYXRyYWUgbGEgRW1wYWxpemFkYS4gTGEgbMOtbmVhIGRlIENhdWwgZW4gbG9zIFtbU2Fsb25lcyBkZSBWaWRyaW98R2xhc3MgSGFsbHNdXSBkaWNlIHF1ZSBlbCBbW0R1cm1pZW50ZXxTbGVlcGVyXV0gZXN0w6EgZXNjdWNoYW5kbywgeSBsYSBWaWdpbGlhIGRlY2lkacOzLCBjb250cmEgbGEgb3JkZW4gZGUgbGEgW1tNb3J0YWphfFNocm91ZF1dLCBhdmVyaWd1YXIgcXXDqSBlcyBsbyBxdWUgZXNjdWNoYS4iXX0="
    }
   ],
   "title": "La Marea Rey"
@@ -18958,8 +18988,8 @@
  },
  "ascendants-war": {
   "gloss": "The Ascendant's War",
-  "subtitle": "El cobre recuerda el asedio.",
-  "summary": "105 EC: el Archimago Eldric Morvane levantó un ejército de magos atados a la Krysta y casi se queda con el Corazón. De ahí nació el Registro Arcano.",
+  "subtitle": "El cobre recuerda el sitio.",
+  "summary": "105 EC: el archimago Eldric Morvane, el Ascendente, levantó un ejército de voluntarios, de obligados y de atados a la Krysta, y casi tomó el Corazón, hasta que la primera Gran Coalición lo rompió antes de las puertas de Ventoro. De ahí salieron el Registro Arcano, los anillos de cobre y la Ira Esmeralda.",
   "facts": [
    [
     "Cuándo",
@@ -18967,21 +18997,54 @@
    ],
    [
     "Enemigo",
-    "Eldric Morvane, el Ascendente"
+    "Eldric Morvane, el [[Ascendente|Ascendant]]"
    ],
    [
-    "Resultado",
-    "El Registro Arcano"
+    "Contra él",
+    "La primera [[Gran Coalición|Grand Coalition]]"
+   ],
+   [
+    "Nació de ella",
+    "El [[Registro Arcano|Arcane Registry]] y la [[Ira Esmeralda|Emerald Wrath]]"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El Ascendente",
     "paragraphs": [
-     "En 105 EC, el Archimago Eldric Morvane, \"el Ascendente\", levantó un ejército de magos atados a la Krysta y casi se queda con el [[Corazón|Heartland]].",
-     "La primera Gran Coalición detuvo a su ejército antes de las puertas de [[Ventoro|Goldwind]]; las guarniciones de la [[Frontera|Frontier]] defendieron el estrecho contra sus flotas.",
-     "De ahí nacieron el Registro Arcano y sus anillos de cobre, y se fundó la [[Ira Esmeralda|Emerald Wrath]] como guardia fluvial del sur.",
-     "Los abuelos de Ventoro todavía cuentan el asedio como una advertencia, y por eso el Registro se aplica en la capital con un celo especial."
+     "Eldric Morvane era el mago más dotado que la [[Universidad|University]] había formado en una generación, y en 99 EC lo expulsó por atar un conjuro a un ser vivo. Se llevó once estudiantes con él.",
+     "Creía tener la razón, y lo dijo con palabras que las islas todavía citan: que la magia registrada, controlada y con correa era una jaula construida por los pequeños para atar a los grandes, y que los magos eran los gobernantes naturales del mundo. En 105 EC salió a probarlo."
+    ]
+   },
+   {
+    "title": "La guerra",
+    "paragraphs": [
+     "Juntó un ejército de voluntarios, de obligados y de atados a la Krysta, gente esclavizada por una taumaturgia inventada por él que ataba la mente y la magia a la piedra, y vino por el [[Corazón|Heartland]]. Isla tras isla cayó, y sus flotas llegaron al estrecho, donde las guarniciones de la [[Frontera|Frontier]] las aguantaron.",
+     "Hizo falta todo el mundo para pararlo. La primera Gran Coalición, los [[Cazadores|Hunters]], la Armada, las casas nobles y la Universidad juntos, le salió al paso antes de las puertas de [[Ventoro|Goldwind]] y lo rompió ahí. La gente del mar de los [[Jardines de Vidrio|Glass Gardens]] mantuvo abiertas las rutas mientras la Armada peleaba. Los orcos de la isla prisión, cuyos guardias habían zarpado hacia Ventoro y nunca volvieron, fueron a la guerra junto a las otras tribus. El sur mandó sus cañoneras al norte."
+    ]
+   },
+   {
+    "title": "Lo que dejó",
+    "paragraphs": [],
+    "list": [
+     "**El Registro Arcano.** Cada lanzador arcano de las tierras del [[Consejo|Council]] se inscribe y lleva anillos de cobre, uno por cada círculo dominado, nueve en la cima. Es la misma jaula contra la que Morvane murió gritando. La [[Concordia|Concord]] se niega a registrar a sus lanzadores, y todos fingen no darse cuenta.",
+     "**El celo de Ventoro.** La capital hace cumplir el [[Registro|Registry]] con un celo especial, porque sus abuelos se acuerdan del sitio.",
+     "**La Ira Esmeralda.** La guardia de río del sur se fundó con las cañoneras que el sur mandó al norte.",
+     "**La Gran Coalición.** Las islas aprendieron que podían pelear como una sola cuando hacía falta. Lo volvieron a hacer sesenta años después, en las [[Fauces del Kraken|Kraken’s Maw]]."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "En Ventoro, al niño que muestra una chispa lo lleva al Registro una abuela que se acuerda. *Ascendente* todavía es un insulto entre magos, el peor, y el erudito que llama ambicioso a un colega más le vale sonreír al decirlo.",
+     "El cobre recuerda el sitio, dice el Corazón: cada anillo en la mano de cada lanzador es una promesa de que no volverá a pasar."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Morvane se llevó once estudiantes cuando se fue. La Coalición contó diez cuerpos.” (un guardián del Registro)",
+     "“Alguien está comprando los anillos viejos de antes de la guerra en el Mercado de las Gaviotas, de a pocos, y paga en plata.” (un puestero del Mercado de las Gaviotas)"
     ]
    },
    {
@@ -18990,7 +19053,11 @@
     "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIFtbR3VlcnJhIGRlbCBBc2NlbmRlbnRlfEFzY2VuZGFudCdzIFdhcl1dKioiLCAiTGEgY2F0w6FzdHJvZmUgYSBsYSBxdWUgYW50ZXMgbGxhbWFiYW4gXCJlbCBbW0luY2lkZW50ZSBkZWwgTWFnbyBMb2NvfE1hZCBNYWdlIEluY2lkZW50XV1cIiBhaG9yYSB0aWVuZSB1biBub21icmUgY29tbyBzZSBkZWJlIHkgdW4gdmlsbGFubyBjb21vIHNlIGRlYmUuIiwgIkhhY2Ugc2V0ZW50YSBhw7FvcyAoaGFjaWEgZWwgMTA1IEVDKSwgZWwgYXJjaGltYWdvICoqRWxkcmljIE1vcnZhbmUsIGxsYW1hZG8gZWwgW1tBc2NlbmRlbnRlfEFzY2VuZGFudF1dKiosIGRlY2xhcsOzIHF1ZSBsYSBtYWdpYSByZWdpc3RyYWRhLCBjb250cm9sYWRhIHkgY29uIGNvcnJlYSBlcmEgdW5hIGphdWxhIGNvbnN0cnVpZGEgcG9yIGxvcyBwZXF1ZcOxb3MgcGFyYSBhdGFyIGEgbG9zIGdyYW5kZXMsIHkgcXVlIGxvcyBtYWdvcyBlcmFuIGxvcyBnb2Jlcm5hbnRlcyBuYXR1cmFsZXMgZGVsIG11bmRvLiBSZXVuacOzIHVuIGVqw6lyY2l0byBkZSB2b2x1bnRhcmlvcywgZGUgb2JsaWdhZG9zIHkgZGUgKiphdGFkb3MgYSBsYSBLcnlzdGEqKiAoZXNjbGF2aXphZG9zIHBvciB1bmEgdGF1bWF0dXJnaWEgcHJvaGliaWRhIGRlIHN1IHByb3BpYSBpbnZlbmNpw7NuKSB5IGNhc2kgY29ucXVpc3RhIGxhcyBpc2xhcyBkZWwgW1tDb3JhesOzbnxIZWFydGxhbmRdXSBhbnRlcyBkZSBxdWUgbGEgcHJpbWVyYSAqKltbR3JhbiBDb2FsaWNpw7NufEdyYW5kIENvYWxpdGlvbl1dKiosIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSwgQXJtYWRhLCBjYXNhcyBub2JsZXMgeSBbW1VuaXZlcnNpZGFkfFVuaXZlcnNpdHldXSBqdW50b3MsIGxvIGRlcnJpYmFyYSBlbiBsYSBndWVycmEgcXVlIGxsZXZhIHN1IG5vbWJyZSwgKipsYSBHdWVycmEgZGVsIEFzY2VuZGVudGUuKioiLCAiTGEgYW1hcmdhIGlyb27DrWEgZXMgc3UgbGVnYWRvOiBsYSBkZXJyb3RhIGRlIE1vcnZhbmUgY3Jlw7MgZWwgKipbW1JlZ2lzdHJvIEFyY2Fub3xBcmNhbmUgUmVnaXN0cnldXSoqLCBsYSBtaXNtYSBqYXVsYSBjb250cmEgbGEgcXVlIG11cmnDsyBkZXNwb3RyaWNhbmRvLCBjZXJyYWRhIGFob3JhIHNvYnJlIGNhZGEgYXJjYW5pc3RhIGRlIGxhcyB0aWVycmFzIGRlbCBbW0NvbnNlam98Q291bmNpbF1dLiBQZXJvIGVsIHBlbGlncm8gbcOhcyBob25kbyBlcyBzdSAqKmludmVzdGlnYWNpw7NuLioqIExhcyB0w6ljbmljYXMgcHJvaGliaWRhcyBkZSBNb3J2YW5lIHBhcmEgYXRhciBhIGxhIEtyeXN0YSwgbGEgZXNjbGF2aXR1ZCBkZSBsYSBtZW50ZSB5IGxhIG1hZ2lhIGEgdHJhdsOpcyBkZSBsYSBwaWVkcmEgY2F0YWxpemFkb3JhLCBubyBtdXJpZXJvbiBjb24gw6lsLiBTdXMgZ3JpbW9yaW9zIHkgc3VzIG5vdGFzIHNlICoqZGlzcGVyc2Fyb24qKjogYWxndW5vcyBzZWxsYWRvcyBlbiBsYXMgYsOzdmVkYXMgbcOhcyBob25kYXMgZGUgbGEgVW5pdmVyc2lkYWQsIGFsZ3Vub3MgZW4gbGEgY29sZWNjacOzbiBwcml2YWRhIGRlIGxvcyBbW0VzcGluYXBsYXRhfFNpbHZlcnRob3JuXV0sIGFsZ3Vub3MgcGVyZGlkb3MgZW4gZWwgbWVyY2FkbyBuZWdyby4gWSBlc2UgbGluYWplIGRlIHRhdW1hdHVyZ2lhIHByb2hpYmlkYSBkZSBsYSBLcnlzdGEgZXMgZWwgKiphbnRlcGFzYWRvIGRpcmVjdG8qKiBkZSBsbyBxdWUgaGFjZSBob3kgbGEgKipbW0NvcnBvcmFjacOzbiBSYW5rYXJ8UmFua2FyIENvcnBvcmF0aW9uXV0qKiBlbiBsYXMgY3ViYXMgcXVlIG1hbnRpZW5lbiBhbCBmYWxzbyBEaW86IGF0YXIgbGEgY29uY2llbmNpYSBhIHRyYXbDqXMgZGUgbGEgS3J5c3RhLiBNb3J2YW5lIHBlcmRpw7Mgc3UgZ3VlcnJhIGhhY2Ugc2V0ZW50YSBhw7Fvczsgc3UgY2llbmNpYSBzaWd1ZSBnYW5hbmRvLCBjYWxsYWRhLCBlbiBsYSBvc2N1cmlkYWQuIChVbiBjYWJvIHN1ZWx0bywgcXVlIHNlIGRlamEgdml2bzogdW4gKipoZXJlZGVybyBvIMO6bHRpbW8gYXByZW5kaXoqKiBlc2NvbmRpZG8gZGVsIEFzY2VuZGVudGUsIHkgZWwgZ3JhbiBpbnRlcsOpcyBkZWwgKipbW0ltcGVyaW98SW1wZXJpdW1dXSoqIHBvciByZWN1cGVyYXIgc3Ugb2JyYS4pIl19"
    }
   ],
-  "title": "La Guerra del Ascendente"
+  "title": "La Guerra del Ascendente",
+  "epigraph": {
+   "quote": "La magia con correa es una jaula construida por los pequeños para atar a los grandes.",
+   "by": "Eldric Morvane, el Ascendente"
+  }
  },
  "battle-of-the-krakens-maw": {
   "gloss": "The Battle of the Kraken's Maw",
@@ -19066,7 +19133,7 @@
  "breakwater": {
   "gloss": "The Breakwater",
   "subtitle": "Treinta y un nombres. Una lección.",
-  "summary": "91 EC: la única vez que la Armada y los Cazadores pelearon en serio entre sí. Dejó a las islas los Protocolos del Rompeolas y los Juegos de Guerra anuales.",
+  "summary": "91 EC, el segundo año de la Peste: la única vez que la Armada y los Cazadores pelearon entre sí en serio, durante una hora, en la niebla, en la boca del puerto de Bastión del Este. Murieron treinta y uno. Les dio a las islas los Protocolos del Rompeolas, los Juegos de Guerra de cada año y el Partido de la Carta.",
   "facts": [
    [
     "Cuándo",
@@ -19083,111 +19150,282 @@
    [
     "Heridos",
     "200"
+   ],
+   [
+    "La terminaron",
+    "Larissa [[Olablanca|Whitewave]] y Odran Halloway, desarmados"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Dos órdenes, un puerto",
     "paragraphs": [
-     "El [[Rompeolas|Breakwater]] (91 EC) fue la única batalla entre la Armada y los [[Cazadores|Hunters]].",
-     "Era el segundo año de la Peste del Mar Ardiente. Un mandato de cuarentena del Consejo, en manos de la Armada, y un contrato de rescate de Bastión del Este, en manos de los Cazadores, chocaron en la boca del puerto de Bastión del Este.",
-     "El pulso duró dos días en la niebla. La segunda noche, la marea baja empujó un barco de refugiados a través de la línea, una dotación de cañón asustada disparó y los dos bandos pelearon durante una hora.",
-     "Terminó cuando Larissa [[Olablanca|Whitewave]] y el [[Cazador|Hunter]] de oro Odran Halloway remaron hasta quedar entre las líneas, desarmados.",
-     "200 heridos, 31 muertos. Los refugiados estaban sanos.",
-     "Lo que cambió:",
-     "Los Protocolos del Rompeolas: cuando una orden de la Armada y un contrato de los Cazadores chocan, los dos se retiran y el asunto va al oficial del Consejo más cercano.",
-     "Los Juegos de Guerra: cada año en Veriden, maniobras conjuntas, ejercicios de convoy, concursos de abordaje y mando conjunto. Terminan leyendo los 31 nombres.",
-     "El [[Partido de la Carta|Charter Match]] de [[Llamada de la Marea|Tidecall]] en las arenas de [[Ventoro|Goldwind]] es la cara amistosa de la misma rivalidad."
+     "Era el segundo año de la [[Peste del Mar Ardiente|Plague of the Burning Sea]]. Una orden de cuarentena del [[Consejo|Council]], en manos de la Armada, decía que ningún barco podía salir de Bastión del Este. Un contrato de rescate de Bastión del Este, en manos de los [[Cazadores|Hunters]], decía que había que sacar a los sanos del pueblo en un barco. Los dos eran legales, y los dos estaban firmados.",
+     "La escuadra de la Armada estaba atravesada en la boca del puerto. Los barcos de los Cazadores estaban adentro. Durante dos días, en la niebla, esperaron a que el otro cediera."
+    ]
+   },
+   {
+    "title": "La hora",
+    "paragraphs": [
+     "La segunda noche la bajamar arrastró el barco de los refugiados a través de la línea. Nadie lo ordenó; nadie lo detuvo. Una dotación asustada disparó un cañón, y los dos lados pelearon una hora en una niebla tan espesa que a algunos de los muertos los mató su propio bando.",
+     "Terminó cuando Larissa Olablanca, una oficial de la Armada que había subido desde la cubierta baja, y el Cazador de Oro Odran Halloway remaron juntos entre las líneas, desarmados, y los cañones se callaron porque nadie quiso dispararles. Hubo doscientos heridos y treinta y un muertos. Los refugiados estaban sanos."
+    ]
+   },
+   {
+    "title": "Lo que cambió",
+    "paragraphs": [],
+    "list": [
+     "**Los [[Protocolos del Rompeolas|Breakwater Protocols]].** Cuando una orden de la Armada y un contrato de los Cazadores chocan, los dos se detienen y el asunto va ante el oficial del Consejo más cercano. Cada capitán de las dos órdenes los sabe de memoria.",
+     "**Los [[Juegos de Guerra|Wargames]].** Desde los dos años siguientes, cada año en Veriden: maniobras conjuntas, ejercicios de convoy, concursos de abordaje y mando conjunto. Terminan leyendo los treinta y un nombres.",
+     "**El [[Partido de la Carta|Charter Match]].** Se juega en las arenas de [[Ventoro|Goldwind]] en la [[Llamada de la Marea|Tidecall]], y es la cara amistosa de la misma rivalidad.",
+     "**El camino de Olablanca.** Larissa Olablanca llegó a ser la primera almirante de la Armada salida de la cubierta baja, y su ejemplo les abrió el camino a los [[Fogueados|Blooded]]."
+    ]
+   },
+   {
+    "title": "Los treinta y uno",
+    "paragraphs": [
+     "Los nombres están tallados en una piedra del malecón de Bastión del Este, de la Armada y de los Cazadores mezclados, en el orden en que murieron, hasta donde se pudo saber. Bastión del Este no deja flores ahí. Deja una lámpara encendida, cada noche, en la boca del puerto donde estaba la línea.",
+     "En las [[Fauces del Kraken|Kraken’s Maw]], setenta y cuatro años después, las dos órdenes pelearon juntas por la supervivencia de las islas. Las dos dicen que supieron cómo por el [[Rompeolas|Breakwater]]."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La dotación que disparó primero era de la Armada. Los Cazadores siempre lo han dicho, y el Almirantazgo nunca ha dicho que no.” (una remendadora de redes de Bastión del Este)",
+     "“Los Juegos de Guerra todavía guardan un nombre trigésimo segundo, y lo leen al final. Nadie dice de quién es.” (un posadero de Veriden)"
     ]
    }
   ],
-  "title": "El Rompeolas"
+  "title": "El Rompeolas",
+  "epigraph": {
+   "quote": "Los refugiados estaban sanos.",
+   "by": "La última línea del informe del Consejo sobre el Rompeolas"
+  }
  },
  "exodus-and-the-landing": {
   "gloss": "The Exodus and the Landing",
-  "subtitle": "Quince años hasta una primera orilla.",
-  "summary": "Hace unos 190 años, las casas antiimperiales de Assios huyeron hacia el sur: quince años de travesías desesperadas, protegidas por las compañías que se convirtieron en los Cazadores.",
+  "subtitle": "Quince años hasta una primera costa",
+  "summary": "Hace unos 190 años, las grandes casas antiimperiales de Assios perdieron su guerra con el Imperio Kohr y huyeron al sur por Castia: quince años de travesías desesperadas, oleada tras oleada, custodiadas por las compañías de escolta que se volvieron los Cazadores, hasta que los nobles dieron el Desembarco por terminado y firmaron la Carta en Fuerte de Hierro en 1 EC.",
   "facts": [
    [
-    "Comenzó",
-    "Hace unos 190 años"
+    "Empezó",
+    "Hace unos 190 años, hacia −15 EC"
    ],
    [
     "Duró",
-    "Unos quince años"
+    "Quince años"
+   ],
+   [
+    "Desde",
+    "Castia y las costas del sur de Assios"
+   ],
+   [
+    "Hasta",
+    "Las costas de niebla de la [[Frontera del Norte|Northern Frontier]]"
    ],
    [
     "Terminó",
-    "1 EC, la Carta de [[Fuerte de Hierro|Ironfort]]"
+    "1 EC, la Carta en [[Fuerte de Hierro|Ironfort]]"
+   ],
+   [
+    "Se recuerda",
+    "El [[Día del Desembarco|Landing-Day]], 1 de Eo"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Por qué huyeron",
     "paragraphs": [
-     "Hace unos 190 años (hacia −15 EC), después de derrotas catastróficas en el continente, las grandes casas antiimperiales de Assios y su gente tomaron la dura decisión de abandonarlo todo y huir al sur, pasando por Castia.",
-     "No fue una travesía de una noche, sino quince años de evacuación desesperada, protegida por las compañías de escolta que se convirtieron en los [[Cazadores|Hunters]].",
-     "Los refugiados desembarcaron en las costas envueltas en niebla de la [[Frontera del Norte|Northern Frontier]]. Cada gran casa de Kalvatar tiene, en algún lugar de su familia, un antepasado que desembarcó en la niebla de la [[Frontera|Frontier]] y decidió quedarse.",
-     "1 EC: los nobles declararon terminado el Desembarco y firmaron la Carta en Fuerte de Hierro. El Consejo, la Cuenta de los años y los Cazadores se fundaron ese mismo año.",
-     "El Día del Desembarco, el 1 de Eo, es Año Nuevo: solemne al principio, y después ruidoso."
+     "Assios sabía desde hacía tres siglos que las islas estaban ahí, cartografiadas por marineros, por la armada del [[Imperio|Imperium]] y por comerciantes como una frontera verde y salvaje al borde de los mapas. Saber de ellas e ir a ellas eran cosas distintas.",
+     "Entonces las grandes casas que se le enfrentaban al [[Imperio Kohr|Kohr Imperium]] perdieron su guerra en el continente, una derrota catastrófica tras otra, y tomaron la decisión difícil de dejarlo todo e irse. El Imperio no perdona a las casas que se fueron. Las llama, a ellas y a cada familia que navegó con ellas, los [[Sin Forja|Unforged]]."
+    ]
+   },
+   {
+    "title": "Quince años en el mar",
+    "paragraphs": [
+     "El [[Éxodo|Exodus]] no fue una sola travesía. Fue una evacuación lenta y desesperada, una huida que duró quince años, con Castia, la ciudad puerto de las [[Ciudades Libres|Free Cities]], como su gran embarcadero. Oleada tras oleada navegó al sur, y los barcos volvían por la siguiente, a través de un mar de piratas, tormentas y cosas peores. Los de Castia todavía dicen que las islas les deben los barcos.",
+     "A los convoyes los custodiaban compañías de escolta, pagadas cuando había dinero y sin paga cuando no. Son el principio de los [[Cazadores|Hunters]], y las [[Logias|Lodges]] todavía hablan de las cubiertas del Éxodo como si fueran de hace siglos. Los cambistas de Castia también vinieron: los Hebranegra les prestaron a las grandes casas para su pasaje, y la crónica de la casa dice que cada uno de esos préstamos se pagó.",
+     "Los elfos de las islas bajaron por Castia con ellos, y también las familias cuyos nombres son hoy los más viejos de las islas: entre ellas una buceadora de perlas llamada Ilsa Pelagar, que se ahogaría y volvería en 9 EC."
+    ]
+   },
+   {
+    "title": "El Desembarco",
+    "paragraphs": [
+     "Casi todos los barcos tocaron tierra en las costas de niebla de la Frontera del Norte. El gobierno provisional se reunió en los puertos de llegada, Fuerte de Hierro el primero, y durante quince años la [[Frontera|Frontier]] fue campamento, corte y puerto a la vez.",
+     "Cada gran casa de Kalvatar tiene, en algún lugar de su familia, un antepasado que desembarcó en la niebla de la Frontera y decidió quedarse. Las casas viejas todavía guardan el imperial del Éxodo, la lengua como se hablaba cuando salieron los barcos, como una reliquia, y la usan para lo que no deben seguir los criados."
+    ]
+   },
+   {
+    "title": "La Carta",
+    "paragraphs": [
+     "En el año quince los nobles dieron el [[Desembarco|Landing]] por terminado y firmaron la Carta en Fuerte de Hierro. Ese día se fundó el [[Consejo|Council]] de las [[Islas Cartografiadas|Charted Isles]], la Cuenta de los años empezó en 1, y las compañías de escolta se organizaron como los Cazadores propiamente dichos, para que el trabajo fuera legítimo. Es el mismo trabajo que hacen todavía: escoltar los barcos y matar lo que los caza.",
+     "A la llegada de los refugiados se le llama el Desembarco, o más formalmente la Llegada, y a los años que vinieron después, los [[Años de la Fundación|Founding Years]]. La gente que ya estaba aquí, las tribus y Confederaciones del sur y los pueblos más viejos que las dos, le dice de otras maneras."
+    ]
+   },
+   {
+    "title": "El Día del Desembarco",
+    "paragraphs": [
+     "El 1 de Eo, el Día del Desembarco, es el aniversario del fin del Desembarco y el primer día del año de la Carta: solemne en la mañana, ruidoso en la noche. Se enciende el primer fuego del año, se sortean los [[Árbitros|Arbiters]], y en los puertos de la Frontera siempre hay alguien que baja al agua al amanecer y se queda un rato parado en la niebla, sin decir por qué."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“En un baúl de la Frontera hay una escritura de tierras a las afueras de Sonte, firmada antes del Éxodo. El Imperio ofreció respetarla.” (se oye en Fuerte de Hierro)",
+     "“No todos en los barcos del Éxodo venían huyendo del Imperio. A algunos los mandaron.” (un historiador de la Universidad, después de la segunda botella)"
     ]
    }
   ],
-  "title": "El Éxodo y el Desembarco"
+  "title": "El Éxodo y el Desembarco",
+  "epigraph": {
+   "quote": "Estuvimos en las cubiertas del Éxodo y le cerramos el paso a la oscuridad por gente que no tenía nada con qué pagarnos.",
+   "by": "Del manifiesto de los Cazadores"
+  }
  },
  "great-slave-rebellion": {
   "gloss": "The Great Slave Rebellion",
-  "subtitle": "Ninguna persona es carga.",
-  "summary": "Hacia 60 EC: los esclavizados de la joven federación se alzaron, y la esclavitud quedó abolida en las tierras del Consejo.",
+  "subtitle": "Ninguna persona es carga",
+  "summary": "Hacia 60 EC se alzaron los esclavizados de la joven federación, desde las plantaciones del sur hasta los muelles del Corazón, y la Abolición acabó con la esclavitud en las tierras del Consejo. El sur la siguió teniendo de todos modos, en todo menos en el nombre, y los herederos de la Rebelión pelean contra eso desde entonces.",
   "facts": [
    [
     "Cuándo",
     "Hacia 60 EC"
    ],
    [
+    "Dónde prendió",
+    "Las plantaciones del sur"
+   ],
+   [
     "Resultado",
-    "La esclavitud abolida en las tierras del Consejo"
+    "La [[Abolición|Abolition]]: se acabó la esclavitud en las tierras del [[Consejo|Council]]"
+   ],
+   [
+    "La defendió en el Consejo",
+    "[[Dama|Lady]] Sereth Varselis"
+   ],
+   [
+    "Herederos",
+    "Los [[Rebeldes del Sur|Southern Rebels]], los [[Rompecadenas|Chainbreakers]], los [[Recuperadores|Reclaimers]], la [[Marea Libre|Free Tide]]"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El alzamiento",
     "paragraphs": [
-     "Hacia 60 EC se alzaron los esclavizados de la joven federación.",
-     "La esclavitud quedó abolida en las tierras del Consejo, aunque sobrevive, ilegal y terca, en el sur hasta hoy.",
-     "Las plantaciones del sur fueron el detonante. Los Rebeldes del Sur dicen descender de aquel alzamiento, y los Rompecadenas, los Reclamadores y la Marea Libre nacieron del mismo agravio.",
-     "Durante una generación, los puertos de la [[Frontera|Frontier]] rechazaron los barcos de los traficantes de esclavos."
+     "Sesenta años después del [[Desembarco|Landing]], la joven federación todavía compraba y vendía personas. Las plantaciones del sur funcionaban con ellas, y la mitad de las minas también. Hacia 60 EC los esclavizados se alzaron, y las plantaciones fueron donde prendió.",
+     "Las canciones recuerdan la [[Noche de los Fuegos|Night of Fires]], cuando los cañaverales de la costa del sur ardieron de un extremo al otro en la misma noche, y la gente que los trabajaba se fue caminando a la luz del fuego. El alzamiento subió por los ríos y por las costas hasta los muelles del [[Corazón|Heartland]], y durante una temporada nadie en el sur durmió sin un guardia en la puerta."
+    ]
+   },
+   {
+    "title": "La Abolición",
+    "paragraphs": [
+     "Terminó en el Consejo. Dama Sereth Varselis defendió la Abolición en la sala contra los votos de la mitad de la nobleza, y la esclavitud se abolió en las tierras del Consejo. Las casas de plantación del sur nunca se lo han perdonado a la Casa Varselis.",
+     "La Casa [[Paramogrís|Greymoor]] liberó a cada trabajador de sus haciendas y los volvió a contratar con salario; los otros hacendados lo llamaron locura, y el café de Paramogrís se volvió el boicot de las islas. El Vossreth de esa época declaró que su propiedad no era tierra del Consejo en el sentido que el Consejo quería decir, y el Consejo, que necesitaba su Krysta, no insistió. Nunca lo ha hecho."
+    ]
+   },
+   {
+    "title": "Lo que dejó",
+    "paragraphs": [],
+    "list": [
+     "**La ley.** La esclavitud es ilegal en las tierras del Consejo, y lo es desde la Rebelión. La carga fantasma está prohibida desde entonces.",
+     "**Los Rompecadenas.** En 63 EC los veteranos de la Rebelión juraron que el comercio nunca volvería, y empezaron a cazar los barcos que lo llevaban. Nunca han parado.",
+     "**Los herederos.** Los Rebeldes del Sur dicen venir del alzamiento, y los Recuperadores y la Marea Libre salieron del mismo agravio.",
+     "**El rechazo de la [[Frontera|Frontier]].** Los puertos de la Frontera les negaron la entrada a los barcos de los esclavistas durante una generación, y los capitanes de puerto más viejos todavía lo hacen.",
+     "**Sevrin.** Al dios de la libertad, el Rompecadenas, cuya señal es un collar de hierro partido, ya le rezaban en los cañaverales antes de que nadie en el Corazón hubiera oído su nombre."
+    ]
+   },
+   {
+    "title": "Lo que no terminó",
+    "paragraphs": [
+     "El sur siguió teniendo esclavitud después de la Abolición, en todo menos en el nombre: por servidumbre por deudas, contratos falsos, papeles de servidumbre y las minas de Karn Sorroch, donde nunca terminó. Los contratos de servidumbre de la [[Compañía Casacarta|Charterhouse Company]] son legales en el papel y una herida abierta en todo lo demás.",
+     "El sur dice que la Rebelión no ha terminado, y lo dice en los dos sentidos."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“En las Tierras Salvajes todavía vive gente que se fue caminando del cañaveral a la luz de la Noche de los Fuegos. No hablan con escribientes del Consejo.” (un capellán de Puerto Sur)",
+     "“La mitad de la nobleza votó contra la Abolición, y el Consejo tiene la lista. Nunca se ha impreso.” (un impresor de Ventoro)"
     ]
    }
   ],
-  "title": "La Gran Rebelión de los Esclavos"
+  "title": "La Gran Rebelión de los Esclavos",
+  "epigraph": {
+   "quote": "Ninguna persona es carga.",
+   "by": "Lo que apareció pintado en las puertas del Consejo la noche que pasó la Abolición"
+  }
  },
  "plague-of-the-burning-sea": {
   "gloss": "The Plague of the Burning Sea",
-  "subtitle": "El mar trajo algo más que velas.",
-  "summary": "Hacia 90 EC: una gran pestilencia marítima que barrió el archipiélago y marcó a una generación.",
+  "subtitle": "El mar trajo algo más que velas",
+  "summary": "Hacia 90 EC salió una peste del agua tibia llamada el Mar Ardiente y recorrió el archipiélago durante dos años. Cerró los puertos, marcó a una generación y les dejó a las islas la Cédula de las Luces, el Rompeolas, la primera concesión de sal de la Compañía y una deuda con las cortes de coral que las costas todavía pagan.",
   "facts": [
    [
     "Cuándo",
-    "Hacia 90 EC"
+    "Hacia 90 EC, durante dos años"
    ],
    [
-    "Origen",
+    "De dónde salió",
     "El [[Mar Ardiente|Burning Sea]]"
+   ],
+   [
+    "Los puertos",
+    "Cerrados una temporada"
+   ],
+   [
+    "La curaron",
+    "La gente del mar de las Cortes Soleadas"
+   ],
+   [
+    "Dejó",
+    "La [[Cédula de las Luces|Light-Warrant]], el [[Rompeolas|Breakwater]], la sal de la Compañía"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El Mar Ardiente",
     "paragraphs": [
-     "Hacia 90 EC, una gran pestilencia salió de las aguas cálidas y traicioneras llamadas el Mar Ardiente y barrió el archipiélago.",
-     "Los puertos cerraron durante una temporada. La gente del mar de las cortes [[soleadas|Sunlit]] sanó a los enfermos que les llevaron, y los pactos de mar se renovaron en agradecimiento.",
-     "En su segundo año llegó el [[Rompeolas|Breakwater]], cuando la Armada y los [[Cazadores|Hunters]] pelearon en [[Bastión del Este|Easthold]].",
-     "En plena crisis se le concedió a la [[Compañía Casacarta|Charterhouse Company]] su primer monopolio de la sal del sur."
+     "El Mar Ardiente es agua tibia y traicionera, y las corrientes llevan su calor por una franja de mar que ningún barco de la Carta ha cruzado nunca sin una pérdida. Las islas lo conocían por sus tormentas y sus naufragios. Hacia 90 EC les dio una peste, y su nombre.",
+     "Subió al norte en las bodegas de las rutas del sur, en los meses tibios: una fiebre que arde en la sangre como el calor del Mar Ardiente, y que pasa de un barco a un puerto y a un pueblo más rápido que un rumor."
+    ]
+   },
+   {
+    "title": "Los dos años",
+    "paragraphs": [
+     "El primer año los puertos cerraron una temporada, uno tras otro, y el [[Consejo|Council]] mandó órdenes de cuarentena a cada puerto que no se había cerrado solo. La Armada las hizo cumplir. Los [[Cazadores|Hunters]] tomaron contratos de rescate para sacar a los sanos de los pueblos con fiebre, y las dos órdenes se encontraron, más de una vez, en la misma boca de puerto.",
+     "El segundo año fue peor. Fue el año del Rompeolas, cuando una orden de la Armada y un contrato de los Cazadores chocaron en [[Bastión del Este|Easthold]] y treinta y una personas murieron en una hora. Algunos puertos perdieron un alma de cada diez. Una generación de niños de las islas creció con miedo a un barco que entra de noche."
+    ]
+   },
+   {
+    "title": "Quién aguantó",
+    "paragraphs": [],
+    "list": [
+     "**[[Tejetormentas|Stormweaver]].** La Casa Tejetormentas mantuvo encendidas las luces de [[Puerto Gris|Greyhaven]] durante el invierno de la Peste, con tres magos que llevaban una semana sin dormir, y en 92 EC el Consejo le dio por eso la Cédula de las Luces.",
+     "**La Casa.** Cuando la Peste paró el comercio y la mitad de las casas mercantes del [[Corazón|Heartland]] no podían pagar, la [[Casa de los Tesoreros|Reckoners’ Hall]] no les cobró sus deudas. Las casas que sobrevivieron no lo han olvidado, y la Casa tampoco.",
+     "**Las cortes de coral.** La gente del mar de las Cortes Soleadas curó a los enfermos que les llevaron, y no pidió nada. Los pactos del mar se renovaron en agradecimiento, y las costas todavía los cumplen.",
+     "**Los [[Guardianes del Hogar|Hearthkeepers]].** Los hospicios de la orden recibieron a los enfermos que nadie más tocaba, y sus casas más viejas todavía tienen los cuartos de la peste, fregados de blanco."
+    ]
+   },
+   {
+    "title": "Lo que dejó",
+    "paragraphs": [
+     "La primera concesión de sal del sur de la [[Compañía Casacarta|Charterhouse Company]] se dio en la crisis, cuando el pescado salado era lo único entre los puertos cerrados y el hambre. El Rompeolas les dio a las islas sus Protocolos y los [[Juegos de Guerra|Wargames]] de cada año. La Cédula de las Luces les dio una casa a las luces.",
+     "Y dejó una costumbre. Un trapo rojo atado a la amarra de un barco todavía quiere decir enfermedad a bordo, y en cualquier puerto de las islas nadie sube a ese barco, nadie le vende y nadie le pide que se mueva."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay una isla en el agua tibia donde ningún barco ha desembarcado en la memoria de nadie sin que la tripulación caiga con la fiebre. Las cartas la marcan con un trapo rojo.” (un práctico de Puerto Sur)",
+     "“La Casa no cobró las deudas en los años de la Peste. Las anotó, y nunca ha olvidado un nombre.” (la viuda de un mercader del Corazón)"
     ]
    }
   ],
-  "title": "La Peste del Mar Ardiente"
+  "title": "La Peste del Mar Ardiente",
+  "epigraph": {
+   "quote": "Mantén la lámpara encendida y la puerta cerrada, y reza para que el barco que entra venga vacío.",
+   "by": "Un dicho de los años de la Peste, que todavía se oye en la Frontera"
+  }
  },
  "southern-quarantine": {
   "gloss": "The Southern Quarantine",
