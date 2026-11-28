@@ -23997,26 +23997,48 @@
  },
  "avalan-grant": {
   "title": "Avalan Grant",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Capitán y maestro de ceremonias del Karnivool, barco de Cazadores y espectáculo ambulante a la vez.",
+  "subtitle": "Un contrato y un telón",
+  "summary": "Capitán y maestro de ceremonias del Karnivool, un barco de Cazadores y un espectáculo ambulante a la vez: un Cazador de rango Plata a quien la Logia le ha dicho más de una vez que puede ser Oro, y desde el 174 EC el padre de Lucy Grant.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Un espectáculo a bordo del Karnivool",
     "paragraphs": [
-     "Avalan Grant es el capitán y maestro de ceremonias del Karnivool: un barco de [[Cazadores|Hunters]] y un espectáculo ambulante a la vez.",
-     "Su primer oficial y director es Henry Amigo, y su intendente es Alabuena. En la compañía están Gibits Binclarg, un erudito gnomo; [[Traspié|Trip]], un malabarista semiorco; [[Bengala|Flare]], una tragafuegos semielfa de belleza famosa; y [[Bravata|Brag]], un cocinero enano.",
-     "Desde 174 EC la compañía tiene una más: Lucy Grant, una joven [[Cazador|Hunter]] a quien Avalan adoptó como hija."
+     "Un boleto para el Karnivool te da un espectáculo. Un contrato te da una tripulación de [[Cazadores|Hunters]]. Avalan Grant lleva las dos cosas desde la misma cubierta, como capitán del barco y maestro de ceremonias de la compañía.",
+     "Henry Amigo es el primer oficial de Avalan y el director del espectáculo. Alabuena mantiene el barco abastecido. En el cartel están [[Traspié|Trip]], un malabarista semiorco, y [[Bengala|Flare]], una tragafuegos semielfa tan famosa por su belleza como por su número. La compañía navega además con Gibits Binclarg, un erudito gnomo, y [[Bravata|Brag]], un cocinero enano."
+    ]
+   },
+   {
+    "title": "Plata",
+    "paragraphs": [
+     "Avalan es un Cazador de rango Plata. La [[Logia|Lodge]] ha ido a buscarlo más de una vez para decirle que puede ser Oro, y cada vez él les ha dado las gracias, les ha servido un trago y se ha quedado en Plata. Nunca ha dicho por qué. La gente del Karnivool dice que no es asunto suyo, y lo dice de una manera que termina la conversación."
+    ]
+   },
+   {
+    "title": "El maestro de ceremonias",
+    "paragraphs": [
+     "En cubierta es todo sonrisas: voz de feriante, pelo rojo y un chiste para cada desastre. Los que navegan con él dicen que cada mañana se levanta, se pone la sonrisa y se dice que el show debe continuar, y que lleva tanto tiempo haciéndolo que casi todos los días es verdad.",
+     "En el 174 EC vio lo mismo en una joven Cazadora de las [[Alas Doradas|Golden Wings]], una tiflin alada con su carácter y su pelo rojo. Bromearon mucho tiempo con que él era su padre, hasta que la broma dejó de serlo: la adoptó en [[Ventoro|Goldwind]] en cuanto tocaron puerto, y ahora ella es Lucy Grant, y la estrella de su espectáculo."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Karnivool vende entradas para sus propios contratos. La primera fila cuesta más, y la primera fila se moja.” (un cartel de Puerto Plata)",
-     "“Pregúntale a cualquier marinero del Karnivool por la última Marea Rey y te hablará de una isla que las canciones viejas llaman Anukáli, y de un leviatán que los siguió al norte, llamando como una ballena, hasta que se hundió. La Logia dice que los del Karnivool beben.” (un tabernero de Ventoro)"
+     "“El Karnivool vende boletos para sus propios contratos. La primera fila cuesta más, y la primera fila se moja.” (un cartel de Puerto Plata)",
+     "“Pregúntale a cualquier marinero del Karnivool por la última Marea Rey y te hablará de una isla que las canciones viejas llaman Anukáli, y de un leviatán que los siguió al norte, llamando como una ballena, hasta que se hundió. La Logia dice que los del Karnivool beben.” (un tabernero de Ventoro)",
+     "“Avalan rechazó el Oro otra vez. Dice que un capitán de Oro no puede venderle boletos a sus propios contratos.” (un escribiente de la Logia de Ventoro)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkFudWvDoWxpLCBbW01hcmVhIFJleXxLaW5nIFRpZGVdXSBkZWwgMTc0IEVDLioqIExhIERhbWEgVmljdG9yaWEgV2luZ2F0ZSwgcXVlIHNlIG1vcsOtYSBkZSB1bmEgdmllamEgaGVyaWRhLCB2aW5vIHBvciBlbCBbW0NvcmF6w7NuIGRlbCBNYXJ8SGVhcnQgb2YgdGhlIFNlYV1dLiBTdSBob21icmUsIExlb3JpYyBbW0VzcGlub3xUaG9ybmVdXSwgYXRhZG8gcG9yIHBhY3RvIGEgdW4gcG9kZXIgc2VsbGFkbywgbWF0w7MgYSBsYXMgW1tBbGFzIERvcmFkYXN8R29sZGVuIFdpbmdzXV0gZW4gbGEgY3VldmEgZGVsIENvcmF6w7NuLiBFbCBDb3JhesOzbiB5IHN1IEd1YXJkacOhbiB2b2xjYXJvbiBzdXMgdmlkYXMgZW4gZWxsb3MuIFNlIGxldmFudGFyb24gcGFyYSB1bmEgw7psdGltYSBwZWxlYSwgdm9sdmllcm9uIGEgc2VsbGFyIGFsIHBhdHLDs24geSBsZSBxdWl0YXJvbiBzdSBwb2RlciBhIExlb3JpYy4gVmljdG9yaWEsIG11cmnDqW5kb3NlLCB0b23DsyBlbCBsdWdhciBkZWwgQ29yYXrDs24gbW9yaWJ1bmRvLiIsICIqKkRlc3B1w6lzLioqIExvcyBbW0NhemFkb3Jlc3xIdW50ZXJzXV0gZGUgQXZhbGFuIEdyYW50IGxsZXZhcm9uIGEgTGVvcmljIEVzcGlubyBhIFtbVmVudG9yb3xHb2xkd2luZF1dLiBbW0FsYmlvbiBUZW1wZXN0YWR8QWxiaW9uIFRlbXBlc3RdXSwgZGUgbGEgW1tNYXJlYSBDYXJtZXPDrXxDcmltc29uIFRpZGVdXSwgbGUganVyw7MgcHJvdGVjY2nDs24gYSBsYSBpc2xhLiBBZGVseW4gW1tWYWxlbWFyfFNlYXdvcnRoXV0gc2UgcXVlZMOzIGEgZ3VhcmRhcmxhLiBMdWN5LCBkZSBsYXMgQWxhcyBEb3JhZGFzLCBzZSB1bmnDsyBhbCBLYXJuaXZvb2wuIiwgIioqUXVpw6luIGxvIHNhYmUuKiogTGEgZ2VudGUgY29tw7puIG5vIHNhYmUgbmFkYSBkZSBlc28uIEVsIFtbQ29uc2Vqb3xDb3VuY2lsXV0gcmVjaWJpw7MgZWwgaW5mb3JtZSBjb21wbGV0byBkZSBsb3MgQ2F6YWRvcmVzLCB5IGxvIHNhYmUgdG9kby4iXX0="
    }
   ],
   "facts": [
+   [
+    "Rango",
+    "Plata (puede ser Oro, más de una vez)"
+   ],
    [
     "Barco",
     "Karnivool"
@@ -24033,7 +24055,11 @@
     "Hija",
     "Lucy Grant (adoptada, 174 EC)"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "El show debe continuar.",
+   "by": "Avalan Grant, cada noche"
+  }
  },
  "odessa-braith": {
   "title": "Odessa Braith",
@@ -31176,7 +31202,7 @@
    {
     "title": "El mar",
     "paragraphs": [
-     "A los trece años cruzó a Kalvatar con Edmond. En el camino lo perdieron todo más de una vez, y más de una vez los salvaron los Cazadores, y desde entonces Lucy ha querido ser uno de ellos. Se alojaron con un pescador en un pueblo del campo, donde aprendió a navegar y a pescar, y se enamoró del mar.",
+     "A los trece años cruzó con Edmond a Kalvatar, a la que las casas viejas de Assios todavía llaman las tierras nuevas. En el camino lo perdieron todo más de una vez, y más de una vez los salvaron los Cazadores, y desde entonces Lucy ha querido ser uno de ellos. Se alojaron con un pescador, **Matten**, en un pueblo del campo, donde aprendió a navegar y a pescar, y se enamoró del mar.",
      "Ahí aprendió los caminos de **Okram**, de la costa y de los pescadores, y se hizo su sacerdotisa. Siempre ha sentido que él la aceptó tal como era, con cuernos y todo. Su símbolo sagrado es una pequeña pulsera de oro con dijes náuticos."
     ]
    },
@@ -31189,7 +31215,7 @@
    {
     "title": "El Karnivool",
     "paragraphs": [
-     "A los dieciocho, a bordo del *Karnivool*, conoció a **Avalan Grant**, capitán de rango Plata y maestro de ceremonias del espectáculo, que sonríe todos los días porque el show debe continuar. Bromearon mucho tiempo con que él era su padre: el mismo carácter, el mismo pelo rojo. En algún momento la broma dejó de serlo, y él la adoptó en [[Ventoro|Goldwind]] en el 174 EC, en cuanto tocaron puerto.",
+     "A los dieciocho, a bordo del *Karnivool*, conoció a **Avalan Grant**, capitán de rango Plata a quien la [[Logia|Lodge]] no deja de decirle que podría ser Oro, y maestro de ceremonias del espectáculo, que sonríe todos los días porque el show debe continuar. Bromearon mucho tiempo con que él era su padre: el mismo carácter, el mismo pelo rojo. En algún momento la broma dejó de serlo, y él la adoptó en [[Ventoro|Goldwind]] en el 174 EC, en cuanto tocaron puerto.",
      "Los Wingate la recibieron con cariño, y ella los quiere. Pero sus acentos, sus modales y todo el asunto de ser un señor nunca le quedaron bien. El *Karnivool* sí, desde el primer día, como volver a un hogar que no sabía que tenía. Tomó el puesto que la compañía le ofreció la primera vez que la vio: la estrella de sus espectáculos."
     ]
    },
@@ -31204,7 +31230,9 @@
     "paragraphs": [
      "“Mírala a ella y mira a Avalan, y dime que no es su hija perdida. El mismo pelo, la misma sonrisa, los mismos chistes malísimos.” (un vendedor de boletos del Karnivool)",
      "“Lucy Grant bendijo mi bote antes de la temporada, y pesqué más en un mes que en todo el año pasado. Mi mujer dice que fue el clima. Mi mujer no vio las alas.” (un pescador de Confín de Sal)",
-     "“Los niños de la primera fila siempre gritan cuando la chica demonio baja del aparejo. Después lloran cuando se acaba el espectáculo.” (un vendedor de programas de Puerto Plata)"
+     "“Los niños de la primera fila siempre gritan cuando la chica demonio baja del aparejo. Después lloran cuando se acaba el espectáculo.” (un vendedor de programas de Puerto Plata)",
+     "“Nació dama en el continente, en una de las casas viejas. Pregúntale cuál y cambia de tema, y Lucy nunca cambia de tema.” (un oficial de los Wingate)",
+     "“Esa muchacha tiene una deuda vieja en el alma, más vieja que ella. Le reza a Okram como quien sabe que algo más está escuchando.” (un sacerdote del mar de Puerto Gris)"
     ]
    }
   ],

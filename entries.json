@@ -39112,21 +39112,34 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "A contract and a curtain call",
-  "summary": "Captain and ringmaster of the Karnivool, a Hunter ship and a traveling show at once.",
+  "summary": "Captain and ringmaster of the Karnivool, a Hunters’ ship and a traveling show at once: a Silver-rank Hunter whom the Lodge has more than once told he is eligible for Gold, and since 174 EC Lucy Grant’s father.",
   "sections": [
    {
     "title": "A show aboard the Karnivool",
     "paragraphs": [
      "A ticket to the Karnivool gets you a show. A contract gets you a Hunters’ crew. Avalan Grant runs both from the same deck, as captain of the ship and ringmaster of the company.",
-     "Henry Friend is Avalan’s first mate and the show’s director. Goodwing keeps the ship supplied. On the bill are Trip, a half-orc juggler, and Flare, a half-elf fire-breather as famous for her beauty as for her act. The company also sails with Gibits Binclarg, a gnome scholar, and Brag, a dwarf cook.",
-     "Since 174 EC the company has one more: Lucy Grant, a young Hunter whom Avalan adopted as his daughter."
+     "Henry Friend is Avalan’s first mate and the show’s director. Goodwing keeps the ship supplied. On the bill are Trip, a half-orc juggler, and Flare, a half-elf fire-breather as famous for her beauty as for her act. The company also sails with Gibits Binclarg, a gnome scholar, and Brag, a dwarf cook."
+    ]
+   },
+   {
+    "title": "Silver",
+    "paragraphs": [
+     "Avalan is a Silver-rank Hunter. The Lodge has come to him more than once to tell him he is eligible for Gold, and every time he has thanked them, poured them a drink, and stayed Silver. He has never said why. The Karnivool’s people say it is not their business, and say it in a way that ends the conversation."
+    ]
+   },
+   {
+    "title": "The ringmaster",
+    "paragraphs": [
+     "On deck he is all smiles: a showman’s voice, red hair, and a joke for every disaster. Those who sail with him say he gets up every morning, puts the smile on, and tells himself the show must go on, and that he has done it for so long that most days it is true.",
+     "In 174 EC he saw the same thing in a young Hunter of the Golden Wings, a winged tiefling with his temper and his red hair. They joked for a long time that he was her father, until the joke stopped being one: he adopted her in Goldwind as soon as they made port, and she is Lucy Grant now, and the star of his show."
     ]
    },
    {
     "title": "Rumors",
     "paragraphs": [
      "“The Karnivool sells tickets to its own contracts. Front row costs extra, and the front row gets wet.” (a Silverport playbill)",
-     "“Ask any Karnivool hand about the last King Tide and you will hear about an island the old songs call Anukáli, and a leviathan that followed them north, calling like a whale, until it sank. The Lodge says the Karnivool’s hands drink.” (a Goldwind tavern-keeper)"
+     "“Ask any Karnivool hand about the last King Tide and you will hear about an island the old songs call Anukáli, and a leviathan that followed them north, calling like a whale, until it sank. The Lodge says the Karnivool’s hands drink.” (a Goldwind tavern-keeper)",
+     "“Avalan turned down Gold again. Says a Gold captain can’t sell tickets to his own contracts.” (a clerk of the Goldwind Lodge)"
     ]
    },
    {
@@ -39136,6 +39149,10 @@
    }
   ],
   "facts": [
+   [
+    "Rank",
+    "Silver (eligible for Gold, more than once)"
+   ],
    [
     "Ship",
     "Karnivool"
@@ -39160,7 +39177,7 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "great-hunter-crews",
@@ -39171,7 +39188,11 @@
    "house-wingate",
    "victoria-wingate",
    "lucy-grant"
-  ]
+  ],
+  "epigraph": {
+   "quote": "The show must go on.",
+   "by": "Avalan Grant, every night"
+  }
  },
  {
   "id": "odessa-braith",
@@ -62756,7 +62777,7 @@
    {
     "title": "The sea",
     "paragraphs": [
-     "At thirteen she crossed to Kalvatar with Edmond. They lost everything more than once on the way, and were saved by Hunters more than once, and Lucy has wanted to be one of them ever since. They lodged with a fisherman in a country village, where she learned to sail and to fish, and fell in love with the sea.",
+     "At thirteen she crossed with Edmond to Kalvatar, which the old houses of Assios still call the new lands. They lost everything more than once on the way, and were saved by Hunters more than once, and Lucy has wanted to be one of them ever since. They lodged with a fisherman, **Matten**, in a country village, where she learned to sail and to fish, and fell in love with the sea.",
      "There she learned the ways of **Okram**, of the coast and the fishers, and became his priestess. She has always felt that he took her as she was, horns and all. Her holy symbol is a small gold bracelet hung with nautical charms."
     ]
    },
@@ -62769,7 +62790,7 @@
    {
     "title": "The Karnivool",
     "paragraphs": [
-     "At eighteen, aboard the *Karnivool*, she met **Avalan Grant**, a Silver-rank captain and the show’s ringmaster, who smiles every day because the show must go on. They joked for a long time that he was her father: the same temper, the same red hair. Somewhere along the way the joke stopped being one, and he adopted her in Goldwind in 174 EC, as soon as they made port.",
+     "At eighteen, aboard the *Karnivool*, she met **Avalan Grant**, a Silver-rank captain whom the Lodge keeps telling he could be Gold, and the show’s ringmaster, who smiles every day because the show must go on. They joked for a long time that he was her father: the same temper, the same red hair. Somewhere along the way the joke stopped being one, and he adopted her in Goldwind in 174 EC, as soon as they made port.",
      "The Wingates welcomed her warmly, and she loves them. But their accents, their manners, and all the business of being a lord never fit her. The *Karnivool* did, from the first day, like coming home to a home she had not known she had. She took the place the company had offered her the first time she saw it: the star of its shows."
     ]
    },
@@ -62784,7 +62805,9 @@
     "paragraphs": [
      "“Look at her and look at Avalan, and tell me she isn’t his own lost girl. Same hair, same grin, same terrible jokes.” (a Karnivool ticket-seller)",
      "“Lucy Grant blessed my boat before the season, and I caught more in a month than all last year. My wife says it was the weather. My wife didn’t see the wings.” (a Saltreach fisherman)",
-     "“The children in the front row always scream when the devil girl comes down out of the rigging. Then they cry when the show ends.” (a Silverport playbill-seller)"
+     "“The children in the front row always scream when the devil girl comes down out of the rigging. Then they cry when the show ends.” (a Silverport playbill-seller)",
+     "“She was born a lady on the continent, in one of the old houses. Ask her which one and she changes the subject, and Lucy never changes the subject.” (a Wingate officer)",
+     "“There’s an old debt on that girl’s soul, older than she is. She prays to Okram like someone who knows something else is listening.” (a sea-priest of Greyhaven)"
     ]
    }
   ],
