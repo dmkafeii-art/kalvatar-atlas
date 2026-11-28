@@ -11365,6 +11365,1285 @@
    ]
   }
  ],
+ "iron-table": [
+  {
+   "name": "Gravewall Shieldbearer",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "20"
+    ],
+    [
+     "Initiative",
+     "+0 (10)"
+    ],
+    [
+     "Hit Points",
+     "97 (13d8 + 39)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "18",
+     "+4"
+    ],
+    [
+     "DEX",
+     "10",
+     "+0"
+    ],
+    [
+     "CON",
+     "16",
+     "+3"
+    ],
+    [
+     "INT",
+     "10",
+     "+0"
+    ],
+    [
+     "WIS",
+     "12",
+     "+1"
+    ],
+    [
+     "CHA",
+     "10",
+     "+0"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Str +7, Con +6"
+    ],
+    [
+     "Skills",
+     "Athletics +7, Perception +4"
+    ],
+    [
+     "Gear",
+     "Plate Armor, tower shield, war-spear"
+    ],
+    [
+     "Senses",
+     "Passive Perception 14"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "5 (XP 1,800; PB +3)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The shieldbearer has Advantage on saving throws against the Frightened condition.",
+      "**The Wall.** While the shieldbearer is within 5 feet of another Gravewall, each of them has Half Cover against attacks from the front.",
+      "**Left Standing.** If the shieldbearer drops to 0 Hit Points while another Gravewall is within 5 feet of it, its body stays on its feet in the line and still counts for The Wall until the battle is over."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The shieldbearer makes two War-Spear attacks.",
+      "**War-Spear.** *Melee Attack Roll:* +7, reach 10 ft. *Hit:* 9 (1d10 + 4) Piercing damage."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**One Step to the Drum.** The shieldbearer moves 5 feet without provoking Opportunity Attacks. It never moves farther than that toward an enemy in one turn: the Gravewall does not charge."
+     ]
+    },
+    {
+     "title": "Reactions",
+     "items": [
+      "**Close the Gap.** *Trigger:* An ally within 5 feet of the shieldbearer is hit by an attack. *Response:* The shieldbearer raises its shield across the ally, adding 2 to the ally's Armor Class against that attack, which can turn the hit into a miss."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Zarkhaun's elite, the Host's. A white bar on the shield for every year its bearer has held a line."
+   ]
+  },
+  {
+   "name": "Keyrider",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "18"
+    ],
+    [
+     "Initiative",
+     "+1 (11)"
+    ],
+    [
+     "Hit Points",
+     "78 (12d8 + 24)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "16",
+     "+3"
+    ],
+    [
+     "DEX",
+     "12",
+     "+1"
+    ],
+    [
+     "CON",
+     "14",
+     "+2"
+    ],
+    [
+     "INT",
+     "12",
+     "+1"
+    ],
+    [
+     "WIS",
+     "12",
+     "+1"
+    ],
+    [
+     "CHA",
+     "12",
+     "+1"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Str +6, Con +5"
+    ],
+    [
+     "Skills",
+     "Animal Handling +4, Athletics +6, Perception +4"
+    ],
+    [
+     "Gear",
+     "Plate Armor, lance, longsword, horse pistol, a granary key"
+    ],
+    [
+     "Senses",
+     "Passive Perception 14"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "5 (XP 1,800; PB +3)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The keyrider has Advantage on saving throws against the Frightened condition.",
+      "**Mounted Combatant.** While mounted, the keyrider has Advantage on melee attack rolls against an unmounted creature that is smaller than its mount, and its mount has Advantage on Dexterity saving throws."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The keyrider makes two Lance attacks or two Longsword attacks, and can replace one of them with a Horse Pistol attack.",
+      "**Lance.** *Melee Attack Roll:* +6, reach 10 ft. *Hit:* 8 (1d10 + 3) Piercing damage. If the keyrider moved at least 20 feet straight toward the target this turn, the target takes an extra 9 (2d8) Piercing damage.",
+      "**Longsword.** *Melee Attack Roll:* +6, reach 5 ft. *Hit:* 7 (1d8 + 3) Slashing damage.",
+      "**Horse Pistol.** *Ranged Attack Roll:* +4, range 30/90 ft. *Hit:* 6 (1d10 + 1) Piercing damage."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Vharrogan's elite, the Granary's. Mount it on a warhorse. The Keyriders do not besiege a province that has risen; they lock its granaries and wait."
+   ]
+  },
+  {
+   "name": "Litany War-Chaplain",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "16"
+    ],
+    [
+     "Initiative",
+     "+0 (10)"
+    ],
+    [
+     "Hit Points",
+     "78 (12d8 + 24)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "16",
+     "+3"
+    ],
+    [
+     "DEX",
+     "10",
+     "+0"
+    ],
+    [
+     "CON",
+     "14",
+     "+2"
+    ],
+    [
+     "INT",
+     "12",
+     "+1"
+    ],
+    [
+     "WIS",
+     "16",
+     "+3"
+    ],
+    [
+     "CHA",
+     "16",
+     "+3"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Wis +6, Cha +6"
+    ],
+    [
+     "Skills",
+     "Insight +6, Intimidation +6, Religion +4"
+    ],
+    [
+     "Gear",
+     "Chain Mail, mace, iron censer"
+    ],
+    [
+     "Senses",
+     "Passive Perception 13"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "5 (XP 1,800; PB +3)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The chaplain has Advantage on saving throws against the Frightened condition.",
+      "**The Catechism.** While the chaplain is reciting (it always is, in battle), each ally within 30 feet of it that can hear it can't have the Frightened condition and has Advantage on saving throws against the Charmed condition."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The chaplain makes two Mace attacks.",
+      "**Mace.** *Melee Attack Roll:* +6, reach 5 ft. *Hit:* 10 (2d6 + 3) Bludgeoning damage.",
+      "**The Censer (Recharge 5–6).** The chaplain swings the iron censer in which it burns the names of deserters. *Constitution Saving Throw:* DC 14, each creature in a 15-foot Cone. *Failure:* 14 (4d6) Fire damage, and the target has the Blinded condition until the end of its next turn. *Success:* Half damage only."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**A Line of the Creed.** One ally within 30 feet that can hear the chaplain gains 7 (2d6) Temporary Hit Points."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Nekhrath's elite, the Creed's. Every line of the Catechism is sewn in crimson thread on the surcoat."
+   ]
+  },
+  {
+   "name": "Hullbreaker",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "16"
+    ],
+    [
+     "Initiative",
+     "+2 (12)"
+    ],
+    [
+     "Hit Points",
+     "71 (11d8 + 22)"
+    ],
+    [
+     "Speed",
+     "30 ft., Climb 30 ft., Swim 30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "16",
+     "+3"
+    ],
+    [
+     "DEX",
+     "14",
+     "+2"
+    ],
+    [
+     "CON",
+     "14",
+     "+2"
+    ],
+    [
+     "INT",
+     "10",
+     "+0"
+    ],
+    [
+     "WIS",
+     "12",
+     "+1"
+    ],
+    [
+     "CHA",
+     "10",
+     "+0"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Str +5, Dex +4"
+    ],
+    [
+     "Skills",
+     "Acrobatics +4, Athletics +5"
+    ],
+    [
+     "Gear",
+     "Breastplate, grapnel-axe, short gun, ram's-prow half-mask"
+    ],
+    [
+     "Senses",
+     "Passive Perception 11"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "4 (XP 1,100; PB +2)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The hullbreaker has Advantage on saving throws against the Frightened condition.",
+      "**From the Ram.** The hullbreaker can jump from one deck to an adjoining one, up to 15 feet, without a check, and climbing rigging costs it no extra movement."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The hullbreaker makes two Grapnel-Axe attacks, or one Grapnel-Axe attack and one Short Gun attack.",
+      "**Grapnel-Axe.** *Melee Attack Roll:* +5, reach 5 ft. *Hit:* 7 (1d8 + 3) Slashing damage. If the target is Medium or smaller, it has the Grappled condition (escape DC 13), and the hullbreaker can drag it 5 feet.",
+      "**Short Gun.** *Ranged Attack Roll:* +4, range 30/90 ft. *Hit:* 7 (1d10 + 2) Piercing damage."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**Over the Side.** The hullbreaker moves up to half its Speed to board an adjoining ship."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Tallaran's elite, the Fleet's. A knot in the cord at the belt for every ship taken."
+   ]
+  },
+  {
+   "name": "Iron Choir Gunner",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "16"
+    ],
+    [
+     "Initiative",
+     "+2 (12)"
+    ],
+    [
+     "Hit Points",
+     "65 (10d8 + 20)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "14",
+     "+2"
+    ],
+    [
+     "DEX",
+     "14",
+     "+2"
+    ],
+    [
+     "CON",
+     "14",
+     "+2"
+    ],
+    [
+     "INT",
+     "14",
+     "+2"
+    ],
+    [
+     "WIS",
+     "12",
+     "+1"
+    ],
+    [
+     "CHA",
+     "10",
+     "+0"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Dex +4, Con +4"
+    ],
+    [
+     "Skills",
+     "Perception +3"
+    ],
+    [
+     "Gear",
+     "Breastplate, musket, hanger, smoked-glass goggles"
+    ],
+    [
+     "Senses",
+     "Passive Perception 13"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "4 (XP 1,100; PB +2)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The gunner has Advantage on saving throws against the Frightened condition.",
+      "**Smoked Glass.** The gunner can't have the Blinded condition from bright light or a flash.",
+      "**The Choir.** While two other Iron Choir gunners are within 30 feet of it, the gunner's Musket deals an extra 3 (1d6) Piercing damage, and the battery is heard singing the Catechism a mile away."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The gunner makes one Musket attack and one Hanger attack.",
+      "**Musket.** *Ranged Attack Roll:* +4, range 40/120 ft. *Hit:* 8 (1d12 + 2) Piercing damage.",
+      "**Hanger.** *Melee Attack Roll:* +4, reach 5 ft. *Hit:* 5 (1d6 + 2) Slashing damage.",
+      "**Shell (Recharge 5–6).** *Dexterity Saving Throw:* DC 12, each creature in a 10-foot-radius Sphere centered on a point within 60 feet. *Failure:* 14 (4d6) Fire damage. *Success:* Half damage."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Kaurgath's elite, the Forge's. Every gun is named for a saying of the Forge."
+   ]
+  },
+  {
+   "name": "Namebreaker",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "15"
+    ],
+    [
+     "Initiative",
+     "+5 (15)"
+    ],
+    [
+     "Hit Points",
+     "65 (10d8 + 20)"
+    ],
+    [
+     "Speed",
+     "35 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "14",
+     "+2"
+    ],
+    [
+     "DEX",
+     "16",
+     "+3"
+    ],
+    [
+     "CON",
+     "14",
+     "+2"
+    ],
+    [
+     "INT",
+     "10",
+     "+0"
+    ],
+    [
+     "WIS",
+     "10",
+     "+0"
+    ],
+    [
+     "CHA",
+     "10",
+     "+0"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Dex +5, Con +4"
+    ],
+    [
+     "Skills",
+     "Athletics +4, Intimidation +2"
+    ],
+    [
+     "Immunities",
+     "Charmed, Frightened"
+    ],
+    [
+     "Gear",
+     "Chain Shirt, iron saber"
+    ],
+    [
+     "Senses",
+     "Passive Perception 10"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "4 (XP 1,100; PB +2)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Nothing Else.** The namebreaker was chosen at eight and has never known anything but the Year of Iron. It can't be talked out of a fight, and it never surrenders.",
+      "**Sent in First.** On its first turn in a fight, the namebreaker has Advantage on attack rolls."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The namebreaker makes two Iron Saber attacks.",
+      "**Iron Saber.** *Melee Attack Roll:* +5, reach 5 ft. *Hit:* 7 (1d8 + 3) Slashing damage."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**Close.** The namebreaker moves up to half its Speed toward an enemy it can see."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Ilvarrak's elite, the Year of Iron's: the drill-masters who burn each child's birth-name and give the iron name. In war they are picked from each Year's best and sent in first."
+   ]
+  },
+  {
+   "name": "The Courteous",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "15"
+    ],
+    [
+     "Initiative",
+     "+7 (17)"
+    ],
+    [
+     "Hit Points",
+     "91 (14d8 + 28)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "10",
+     "+0"
+    ],
+    [
+     "DEX",
+     "18",
+     "+4"
+    ],
+    [
+     "CON",
+     "14",
+     "+2"
+    ],
+    [
+     "INT",
+     "14",
+     "+2"
+    ],
+    [
+     "WIS",
+     "14",
+     "+2"
+    ],
+    [
+     "CHA",
+     "16",
+     "+3"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Dex +7, Wis +5"
+    ],
+    [
+     "Skills",
+     "Deception +6, Insight +5, Perception +5, Persuasion +6, Stealth +7"
+    ],
+    [
+     "Gear",
+     "a green coat lined with mail, silver gloves, three stilettos"
+    ],
+    [
+     "Senses",
+     "Passive Perception 15"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane, and two others"
+    ],
+    [
+     "Challenge",
+     "6 (XP 2,300; PB +3)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The Courteous has Advantage on saving throws against the Frightened condition.",
+      "**Twelve in a Room.** The Courteous has Advantage on an attack roll against a creature if another of the Courteous is within 5 feet of it."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The Courteous makes three Stiletto attacks.",
+      "**Stiletto.** *Melee or Ranged Attack Roll:* +7, reach 5 ft. or range 20/60 ft. *Hit:* 6 (1d4 + 4) Piercing damage plus 7 (2d6) Poison damage."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**The Bow.** The Courteous bows, and takes the Disengage or Hide action."
+     ]
+    },
+    {
+     "title": "Reactions",
+     "items": [
+      "**For the Envoy.** *Trigger:* A creature within 5 feet of the Courteous that it is guarding is hit by an attack. *Response:* The Courteous takes the hit instead."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Sarmeth's elite, the Veil's. They guard the envoys and solve problems. They bow before they kill."
+   ]
+  },
+  {
+   "name": "Knell Officer",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "18"
+    ],
+    [
+     "Initiative",
+     "+1 (11)"
+    ],
+    [
+     "Hit Points",
+     "112 (15d8 + 45)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "18",
+     "+4"
+    ],
+    [
+     "DEX",
+     "12",
+     "+1"
+    ],
+    [
+     "CON",
+     "16",
+     "+3"
+    ],
+    [
+     "INT",
+     "12",
+     "+1"
+    ],
+    [
+     "WIS",
+     "16",
+     "+3"
+    ],
+    [
+     "CHA",
+     "16",
+     "+3"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Str +7, Wis +6, Cha +6"
+    ],
+    [
+     "Skills",
+     "Insight +6, Intimidation +6, Perception +6"
+    ],
+    [
+     "Gear",
+     "Plate Armor, executioner's sword, pistol, an iron bell at the belt"
+    ],
+    [
+     "Senses",
+     "Passive Perception 16"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "7 (XP 2,900; PB +3)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The officer has Advantage on saving throws against the Frightened condition.",
+      "**The Verdict Is Given Once.** Each ally within 60 feet of the officer that can see it can't have the Frightened condition, and doesn't retreat."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The officer makes two Executioner's Sword attacks, or one Executioner's Sword attack and one Pistol attack.",
+      "**Executioner's Sword.** *Melee Attack Roll:* +7, reach 5 ft. *Hit:* 11 (2d6 + 4) Slashing damage.",
+      "**Pistol.** *Ranged Attack Roll:* +4, range 30/90 ft. *Hit:* 6 (1d10 + 1) Piercing damage.",
+      "**The Knell (Recharge 5–6).** The officer strikes the iron bell at its belt once. *Wisdom Saving Throw:* DC 14, each enemy within 30 feet that can hear it. *Failure:* The target has the Frightened condition until the end of its next turn, and its Speed is 0 while it is Frightened."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**Back in the Line.** One ally within 30 feet that can see the officer ends the Frightened condition on itself and takes a Reaction to make one weapon attack."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Uzhrakhan's elite, the Oath's. Never more than three hundred, each captain of a squad of loyalty-enforcers attached to a Host. The soldiers say the Knell is the last sound a traitor hears."
+   ]
+  },
+  {
+   "name": "Long Leash",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "15"
+    ],
+    [
+     "Initiative",
+     "+3 (13)"
+    ],
+    [
+     "Hit Points",
+     "78 (12d8 + 24)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "14",
+     "+2"
+    ],
+    [
+     "DEX",
+     "16",
+     "+3"
+    ],
+    [
+     "CON",
+     "14",
+     "+2"
+    ],
+    [
+     "INT",
+     "12",
+     "+1"
+    ],
+    [
+     "WIS",
+     "16",
+     "+3"
+    ],
+    [
+     "CHA",
+     "10",
+     "+0"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Dex +6, Wis +6"
+    ],
+    [
+     "Skills",
+     "Insight +6, Perception +9, Stealth +6, Survival +9"
+    ],
+    [
+     "Senses",
+     "Passive Perception 19"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane, and one other"
+    ],
+    [
+     "Challenge",
+     "5 (XP 1,800; PB +3)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The Long Leash has Advantage on saving throws against the Frightened condition.",
+      "**Patient.** The Long Leash has Advantage on Wisdom (Survival) checks to find a trail it has followed before, however old, and it never stops looking."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The Long Leash makes two Shortsword attacks, or one Leash-Chain attack and one Shortsword attack.",
+      "**Shortsword.** *Melee Attack Roll:* +6, reach 5 ft. *Hit:* 6 (1d6 + 3) Piercing damage.",
+      "**Leash-Chain.** *Melee Attack Roll:* +6, reach 15 ft. *Hit:* 6 (1d6 + 3) Piercing damage, and the target has the Grappled condition (escape DC 14). The Long Leash can pull it up to 10 feet closer.",
+      "**Heavy Crossbow.** *Ranged Attack Roll:* +6, range 100/400 ft. *Hit:* 8 (1d10 + 3) Piercing damage."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**Quarry.** The Long Leash names one creature it can see as its quarry. Until it names another, its attacks deal an extra 3 (1d6) damage to the quarry."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Ysgharr's elite, the Hunt's. They work alone or in threes. A Long Leash who loses a trail goes home and waits, sometimes for years."
+   ]
+  },
+  {
+   "name": "Noonguard",
+   "meta": "Medium Humanoid (Human), Lawful Neutral",
+   "top": [
+    [
+     "Armor Class",
+     "20"
+    ],
+    [
+     "Initiative",
+     "+1 (11)"
+    ],
+    [
+     "Hit Points",
+     "127 (17d8 + 51)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "18",
+     "+4"
+    ],
+    [
+     "DEX",
+     "12",
+     "+1"
+    ],
+    [
+     "CON",
+     "16",
+     "+3"
+    ],
+    [
+     "INT",
+     "12",
+     "+1"
+    ],
+    [
+     "WIS",
+     "14",
+     "+2"
+    ],
+    [
+     "CHA",
+     "14",
+     "+2"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Str +7, Con +6, Wis +5"
+    ],
+    [
+     "Skills",
+     "Athletics +7, Insight +5, Perception +5"
+    ],
+    [
+     "Gear",
+     "gilded Plate Armor, shield, longsword, white cloak"
+    ],
+    [
+     "Senses",
+     "Passive Perception 15"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "8 (XP 3,900; PB +3)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The Noonguard has Advantage on saving throws against the Frightened condition.",
+      "**Polished to Blind.** While the Noonguard is in sunlight, ranged attack rolls against it have Disadvantage, and at noon so do melee attack rolls against it."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The Noonguard makes three Longsword attacks.",
+      "**Longsword.** *Melee Attack Roll:* +7, reach 5 ft. *Hit:* 13 (2d8 + 4) Slashing damage."
+     ]
+    },
+    {
+     "title": "Reactions",
+     "items": [
+      "**The Post.** *Trigger:* A creature within 5 feet of the Noonguard that it is guarding is hit by an attack. *Response:* The Noonguard takes the hit instead.",
+      "**Parry.** The Noonguard adds 3 to its Armor Class against one melee attack that would hit it. To do so, it must see the attacker and be holding a melee weapon."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Meyrandar's elite, the Guard's. Chosen from the best of every Year, of any birth; they give up their iron names to be called by the number of their post, and kneel to no one but the Emperor."
+   ]
+  },
+  {
+   "name": "Chainwarden",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "17"
+    ],
+    [
+     "Initiative",
+     "+2 (12)"
+    ],
+    [
+     "Hit Points",
+     "71 (11d8 + 22)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "16",
+     "+3"
+    ],
+    [
+     "DEX",
+     "14",
+     "+2"
+    ],
+    [
+     "CON",
+     "14",
+     "+2"
+    ],
+    [
+     "INT",
+     "10",
+     "+0"
+    ],
+    [
+     "WIS",
+     "14",
+     "+2"
+    ],
+    [
+     "CHA",
+     "10",
+     "+0"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Str +5, Wis +4"
+    ],
+    [
+     "Skills",
+     "Animal Handling +4, Athletics +5, Perception +4, Survival +4"
+    ],
+    [
+     "Gear",
+     "Chain Shirt, shield, chain-flail, net, light crossbow, an open collar of office"
+    ],
+    [
+     "Senses",
+     "Passive Perception 14"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane"
+    ],
+    [
+     "Challenge",
+     "4 (XP 1,100; PB +2)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The chainwarden has Advantage on saving throws against the Frightened condition.",
+      "**A Dead Bound Is a Debt.** When the chainwarden reduces a creature to 0 Hit Points with a melee attack, it knocks the creature out instead of killing it, and the creature is Stable.",
+      "**Hounds.** A chainwarden runs with two mastiffs (use the mastiff)."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The chainwarden makes two Chain-Flail attacks, or uses Net and makes one Chain-Flail attack.",
+      "**Chain-Flail.** *Melee Attack Roll:* +5, reach 10 ft. *Hit:* 7 (1d8 + 3) Bludgeoning damage.",
+      "**Net.** *Dexterity Saving Throw:* DC 12, one Large or smaller creature within 15 feet. *Failure:* The target has the Restrained condition until it frees itself or another creature does (a DC 10 Strength (Athletics) check, or 5 Slashing damage to the net).",
+      "**Light Crossbow.** *Ranged Attack Roll:* +4, range 80/320 ft. *Hit:* 6 (1d8 + 2) Piercing damage."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**Collar.** The chainwarden locks an iron collar on a creature within 5 feet that is Restrained, Incapacitated, or Unconscious. It takes a DC 20 Strength check or the key to get it off."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Hethgor's elite, the Collar's. They collar the captives on the field where they fall. Sevrin's Chainbreakers are their mirror, and both of them know it."
+   ]
+  },
+  {
+   "name": "Unwritten",
+   "meta": "Medium Humanoid (Human), Lawful Evil",
+   "top": [
+    [
+     "Armor Class",
+     "14"
+    ],
+    [
+     "Initiative",
+     "+3 (13)"
+    ],
+    [
+     "Hit Points",
+     "49 (9d8 + 9)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "10",
+     "+0"
+    ],
+    [
+     "DEX",
+     "16",
+     "+3"
+    ],
+    [
+     "CON",
+     "12",
+     "+1"
+    ],
+    [
+     "INT",
+     "16",
+     "+3"
+    ],
+    [
+     "WIS",
+     "14",
+     "+2"
+    ],
+    [
+     "CHA",
+     "12",
+     "+1"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Dex +5, Int +5"
+    ],
+    [
+     "Skills",
+     "History +7, Investigation +5, Sleight of Hand +5, Stealth +5"
+    ],
+    [
+     "Gear",
+     "Leather Armor, archive knife, firepots, a violet sash"
+    ],
+    [
+     "Senses",
+     "Passive Perception 12"
+    ],
+    [
+     "Languages",
+     "Common, Kohrane, and three others, read and written"
+    ],
+    [
+     "Challenge",
+     "3 (XP 700; PB +2)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**Weakness Is a Choice.** The Unwritten has Advantage on saving throws against the Frightened condition.",
+      "**No Name in the Roll.** The Unwritten gives no name, and none can be found for it; a captured Unwritten answers nothing, in any tongue."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** The Unwritten makes two Archive Knife attacks.",
+      "**Archive Knife.** *Melee or Ranged Attack Roll:* +5, reach 5 ft. or range 20/60 ft. *Hit:* 5 (1d4 + 3) Piercing damage.",
+      "**Firepot (Recharge 5–6).** *Dexterity Saving Throw:* DC 13, each creature in a 10-foot-radius Sphere centered on a point within 60 feet. *Failure:* 10 (3d6) Fire damage. *Success:* Half damage. Every paper, scroll, and ledger in the area burns to ash."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**Into the Smoke.** The Unwritten takes the Disengage or Hide action."
+     ]
+    }
+   ],
+   "notes": [
+    "Vol Oskhareth's elite, the Memory's. They follow the Hosts into a taken city and burn its records: the Imperium takes a city twice, first its walls, then its memory."
+   ]
+  }
+ ],
  "house-wingate": [
   {
    "name": "Wingate Sellsword",
