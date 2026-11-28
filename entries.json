@@ -61154,15 +61154,15 @@
   "title": "The Iron Table",
   "category": "power",
   "region": "All regions",
-  "subtitle": "Eight houses, and the Hammer",
+  "subtitle": "Twelve houses, and the Hammer",
   "aliases": [
    "Iron Table",
    "the Iron Table",
    "the great houses of Kohrvantis"
   ],
-  "summary": "The eight great houses of the Kohr Imperium and the table where they sit, under the dome of Kohrvantis. Each house runs one part of the Imperium, each holds its chair only as long as it deserves it, and when they split four and four, the Emperor decides.",
+  "summary": "The twelve great houses of the Kohr Imperium, each a ray of the Sun and each born of one of the twelve who followed Kohr, and the round table where they sit under the dome of Kohrvantis. Each house runs one part of the Imperium, each holds its chair only as long as it deserves it, and when they split six and six, the Emperor decides.",
   "epigraph": {
-   "quote": "Four and four. The Sun decides.",
+   "quote": "Six and six. The Sun decides.",
    "by": "What the Iron Table says when a vote is tied, which is often"
   },
   "facts": [
@@ -61172,11 +61172,15 @@
    ],
    [
     "Chairs",
-    "Eight, and the Emperor’s at the head"
+    "Twelve, around the Sun’s"
    ],
    [
     "The Hammer",
     "The Emperor’s vote, cast only to break a tie"
+   ],
+   [
+    "The chair at noon",
+    "The first disciple’s, given each year by the Emperor"
    ],
    [
     "Unmade",
@@ -61191,15 +61195,23 @@
    {
     "title": "The Table",
     "paragraphs": [
-     "The Iron Table stands under the dome of Kohrvantis, below the Sun-Throne and within sight of it: a long table of black iron with eight chairs, and the Emperor’s seat at its head. Each chair belongs to one of the eight great houses of the Imperium, and each house runs one part of it: the Host, the coin and the grain, the Fleet, the Forge, the Collar, the Veil, the Guard, and the Memory. What the Table decides, the Imperium does.",
-     "The Emperor does not vote at the Table, except to break a tie. When the houses split four and four, he lays his gauntleted hand flat on the iron, and the matter is struck. The court calls it the Hammer. A table of eight splits four and four more often than chance would have it, and the Imperium has long since stopped finding that strange.",
+     "The Iron Table stands under the dome of Kohrvantis: a round table of black iron with twelve chairs set around it like the rays of a sun, and the Emperor’s seat raised at its center, where the disc would be. Each chair belongs to one of the twelve great houses of the Imperium, and each house runs one part of it: the Host, the Granary, the Creed, the Fleet, the Forge, the Year of Iron, the Veil, the Oath, the Hunt, the Guard, the Collar, and the Memory. The Sun’s own house, the Vol Kohr’Hal, is the thirteenth, and does not count itself among them. What the Table decides, the Imperium does.",
+     "The Emperor does not vote at the Table, except to break a tie. When the houses split six and six, he lays his gauntleted hand flat on the iron, and the matter is struck. The court calls it the Hammer. A table of twelve splits six and six more often than chance would have it, and the Imperium has long since stopped finding that strange.",
      "The Inquisition has no chair at the Table. It does not need one: it has the dragon."
+    ]
+   },
+   {
+    "title": "The twelve disciples",
+    "paragraphs": [
+     "The Imperium’s story begins in the Rime, at the Thrall’s Vault in Fallagrad. There Kohr asked the first question, *What do you choose?*, and twelve stood up. They walked south with him on the road every Emperor still walks on foot, and every great house at the Table descends from one of the twelve, or says it does.",
+     "Which of them stood first is the oldest quarrel in Kohrvantis. Every house keeps its own chronicle of the walk, and in every one its own founder was on his feet before the others had raised their heads. The Throne has never ruled on it. Instead, at the first Sun Hour of every year, the Emperor names the house that will sit in the chair at noon, the chair of the first disciple, for that year, and the other eleven spend the year deciding what to do about it.",
+     "The custom asks the Sun for twelve legitimate children, one for each ray, and each Ray is given at birth to the house sitting at noon that year, to sponsor, to guard, and to back. Therroc gave the Table twelve. His bastards do not count."
     ]
    },
    {
     "title": "Held, not owned",
     "paragraphs": [
-     "A chair at the Table is held, not owned. A house that fails its part of the Imperium is weighed at the Table, and if the Hammer falls it is unmade like a broken Host: its name is struck from every roll, its chair goes to the house that did its work better, and its children go to the Year of Iron to be given new names. It has happened three times in a thousand years. The last was the house that held the Fleet before the Tallaran. Nobody says its name, and every roll in the Imperium keeps the gap where it stood."
+     "A chair at the Table is held, not owned. A house that fails its part of the Imperium is weighed at the Table, and if the Hammer falls it is unmade like a broken Host: its name is struck from every roll, its chair goes to the house that did its work better, and its children go to the Year of Iron to be given new names. It has happened three times in a thousand years. The last was the house that held the Fleet before the Tallaran. Nobody says its name, and every roll in the Imperium keeps the gap where it stood. The three houses that took those chairs hold a chair and no disciple. The Tallaran are one, and the old houses never let them forget it; the other two are not named, and will not say."
     ],
     "list": [
      "**No house crowns its eldest.** Like the Throne, the head of each house names the worthiest of its blood and passes over the rest.",
@@ -61210,14 +61222,14 @@
    {
     "title": "The colors",
     "paragraphs": [
-     "Seen from a hill, an imperial army is a grey sea with numbers in it, and eight colors standing in the sea. The grey is the Throne’s: the Iron Hosts. The colors are the houses’.",
-     "Every banner of the eight carries the Iron Sun in the corner nearest the staff, and the rest of the field is the house’s own. Every soldier of a house wears Host grey underneath and the house’s color over it, on the cloak, the tabard, and the finish of the helm. Each house keeps its own troops for its own work, and one elite whose name the Front knows. Their names are old Kohrane, the tongue of the Rime the Imperium came out of."
+     "Seen from a hill, an imperial army is a grey sea with numbers in it, and twelve colors standing in the sea. The grey is the Throne’s: the Iron Hosts. The colors are the houses’.",
+     "Every banner of the twelve carries the Iron Sun in the corner nearest the staff, and the rest of the field is the house’s own. Every soldier of a house wears Host grey underneath and the house’s color over it, on the cloak, the tabard, and the finish of the helm. Each house keeps its own troops for its own work, and one elite whose name the Front knows. Their names are old Kohrane, the tongue of the Rime the Imperium came out of. The houses are given here in the order of the Rays they hold."
     ]
    },
    {
     "title": "Vol Zarkhaun: the Host",
     "paragraphs": [
-     "The Host’s house raises, trains, feeds, and moves the Iron Hosts, and builds the fortresses of the Marches. Its seat is Endersgard, the first and greatest training-city of the Year of Iron, so every Inheritor alive has slept under a Zarkhaun roof. In old Kohrane, *zarkh* is the shield-wall that does not step back. Its head is Haldric Vol Zarkhaun, Marshal of the Halls, who has held a line at the Front in every decade of his life.",
+     "The Host’s house raises, feeds, and moves the Iron Hosts, and builds the fortresses of the Marches. Its seat is Rimeholt, the oldest fortress of the Rime, where the Imperium raised its first wall. In old Kohrane, *zarkh* is the shield-wall that does not step back. Its head is Haldric Vol Zarkhaun, Marshal of the Halls, who has held a line at the Front in every decade of his life.",
      "Its banner is a white wall of seven stones on iron-grey, and its troops wear charcoal greatcoats and unpolished steel.",
      "Its elite is **the Gravewall**: heavy infantry with tower shields, each with a white bar painted on it for every year its bearer has held a line. They advance one step to each beat of the drum, and they never charge. Their dead are left standing in the wall until the battle is over."
     ],
@@ -61236,14 +61248,27 @@
     ],
     "list": [
      "**Ally:** Vol Zarkhaun, its oldest partner at the Table.",
-     "**Enemy:** Vol Tallaran. Every ironclad is a harvest sunk at sea.",
+     "**Enemy:** Vol Ysgharr. The Hunt spends a province’s harvest chasing one man across the sea.",
      "**Its Ray:** Vessaline, the Second, Chancellor of the Sun-Throne."
+    ]
+   },
+   {
+    "title": "Vol Nekhrath: the Creed",
+    "paragraphs": [
+     "The Creed’s house teaches. Every Inheritor learns the Catechism from its masters, in every village school and every barracks: that humankind is the summit of the world, that weakness is a choice, and that loyalty to the Sun is owed whole and forever. An Inheritor who wavers is sent back to the Creed’s halls to learn it again, and nobody comes out of them needing a second lesson. Its seat is the Halls of Teaching on the second ring of Kohrvantis. In old Kohrane, *nekhr* is the word that is burned in. Its head is Vaedra Vol Nekhrath, the First Voice, who has not spoken a sentence of her own in thirty years, only the Catechism, and has never needed to.",
+     "Its banner is an open iron book with a crimson flame rising from its pages, on white, and its troops wear white surcoats edged in crimson.",
+     "Its elite is **the Litany**: war-chaplains who march at the head of the Hosts reciting the Catechism, with a mace in one hand and an iron censer in the other, in which they burn the names of deserters. Every line of the Catechism is sewn in crimson thread on their surcoats, so that each of them carries the whole creed into battle."
+    ],
+    "list": [
+     "**Ally:** Vol Oskhareth. The Memory writes the history, and the Creed teaches it.",
+     "**Enemy:** Vol Uzhrakhan. Every execution is a lesson the Oath stole.",
+     "**Its Ray:** Draegan, the Third, Sol-sworn, the only Ray the Grand Inquisitor listens to. The other houses fear them both."
     ]
    },
    {
     "title": "Vol Tallaran: the Fleet",
     "paragraphs": [
-     "The Fleet’s house builds and sails the Iron Fleet, some 2,500 hulls and two hundred ironclads, from the yards at Skadrel on the western coast. It came to the Table by taking the chair of the house that was unmade before it. Its head is Ismund Vol Tallaran, Lord of Skadrel, and the commander of the Southern Survey in the Strangers’ Roads, Than Val Corisse Tallaran, is a Val of his blood.",
+     "The Fleet’s house builds and sails the Iron Fleet, some 2,500 hulls and two hundred ironclads, from the yards at Skadrel on the western coast. It came to the Table by taking the chair of the house that was unmade before it, and holds a chair with no disciple behind it. Its head is Ismund Vol Tallaran, Lord of Skadrel, and the commander of the Southern Survey in the Strangers’ Roads, Than Val Corisse Tallaran, is a Val of his blood.",
      "Its banner is a bronze ram on storm-blue, and its troops wear storm-blue coats with bronze at the collar.",
      "Its elite is **the Hullbreakers**: boarding marines in bronze half-masks shaped like a ram’s prow, with grapnel-axes and short guns. They go over the side from the ram while the hulls are still grinding together. Every Hullbreaker wears a knotted cord at the belt, a knot for every ship taken."
     ],
@@ -61261,22 +61286,22 @@
      "Its elite is **the Iron Choir**: the gunners and engine-crews of the Forge, in smoked-glass goggles. Every gun is named for a saying of the Forge, and the crews sing the Catechism as they load, so that a battery is heard before it is seen."
     ],
     "list": [
-     "**Ally:** Vol Oskhareth. The Forge reads only what the Memory lends it.",
-     "**Enemy:** Vol Hethgor. The Collar rations the Bound, and the furnaces go hungry.",
-     "**Its Ray:** Marrec, the Fifth, Master of the Forge-Lands. The house is said to admire Velantha, the Sixth, more than it can say aloud."
+     "**Ally:** Vol Ilvarrak. The Year sends the Forge its cleverest children, and the Forge arms the rest.",
+     "**Enemy:** Vol Tallaran. Every ironclad that goes down is a year of the Forge’s work at the bottom of the sea.",
+     "**Its Ray:** Marrec, the Fifth, Master of the Forge-Lands."
     ]
    },
    {
-    "title": "Vol Hethgor: the Collar",
+    "title": "Vol Ilvarrak: the Year of Iron",
     "paragraphs": [
-     "The Collar’s house keeps the law: the courts, the hangings, the registry of every collar and every owner’s mark, and the thirty-five million Bound who are written in it. Its seat is Sonte, in conquered Valghi, where half the people have been Bound for fifteen centuries. In old Kohrane, *heth* is the bond that does not loosen, and *gor* is iron. Its head is Dorrane Vol Hethgor, Mistress of Collars, who has never forgotten an owner’s mark.",
-     "Its banner is an open iron collar on rust-red, and its troops wear rust-red cloaks over black iron.",
-     "Its elite is **the Chainwardens**. Every warden wears an open collar of office at the throat, to show what the house owns. They carry nets, chain-flails, and crossbows, run with hounds, and collar the captives on the field where they fall. A Chainwarden will not kill a Bound who can be taken back: a dead Bound is a debt. Sevrin’s Chainbreakers are their mirror, and both of them know it."
+     "The Year’s house takes every Inheritor child at fourteen for a year in the training-cities, and gives the Imperium back a soldier. At the end of the year it asks each child the one question, *What do you choose?*, and writes the answer in the rolls forever. Its seat is Endersgard, the first and greatest of the training-cities, so every Inheritor alive has slept under an Ilvarrak roof. In old Kohrane, *ilv* is a child, and *arrak* is broken to the line. Its head is Hedvar Vol Ilvarrak, First of the Year, who has asked the question of forty thousand children and never once heard a new answer.",
+     "Its banner is a black slip of paper burning in a white flame, on tan: the birth-name, burned at the end of the Year. Its troops wear tan leather and iron half-helms.",
+     "Its elite is **the Namebreakers**: the drill-masters who burn each child’s birth-name in front of them and give the iron name. In war they are the youngest elite in the Imperium, picked from each Year’s best and sent in first, because they were chosen at fourteen and have never known anything else."
     ],
     "list": [
-     "**Ally:** Vol Sarmeth. The Bound hear everything, and the Collar knows which of them talk.",
-     "**Enemy:** Vol Vharrogan. The Granary wants a tax on every collar.",
-     "**Its Ray:** Ondessa, the Eleventh, War-Count of Drakengarde. Every town she takes is collars."
+     "**Ally:** Vol Kaurgath.",
+     "**Enemy:** Vol Nekhrath. The Creed takes back the Year’s children to teach them again, as if the Year had failed.",
+     "**Its Ray:** Velantha, the Sixth, the best teacher the Imperium has. The house prays nobody asks whom she teaches."
     ]
    },
    {
@@ -61287,22 +61312,61 @@
      "Its elite is **the Courteous**: no armor, coats of a green so dark it reads black indoors, and silver gloves. They guard the envoys and solve problems. They bow before they kill, and there are never more than twelve of them in one room."
     ],
     "list": [
-     "**Ally:** Vol Hethgor.",
+     "**Ally:** Vol Ysgharr. The Veil finds them, and the Hunt brings them back.",
      "**Enemy:** Vol Oskhareth. The Memory keeps its archives shut, even to the Veil.",
      "**Its Ray:** Kestrian, the Seventh, the Southern Hand."
+    ]
+   },
+   {
+    "title": "Vol Uzhrakhan: the Oath",
+    "paragraphs": [
+     "The Oath’s house keeps the loyalty of the Imperium the way the Collar keeps its Bound. An officer of the Oath marches with every company of every Host, with the right to execute anyone, of any rank, for hesitation, because hesitation is the first step of treason. They are not hated in the ranks, which is the frightening part: a company fights harder with an Oath-officer behind it, and every soldier in it knows why. Its seat is Winterfrost, in the Rime. In old Kohrane, *uzhr* is the knee that bends. Its head is Mordaine Vol Uzhrakhan, First of the Oath, who has signed eleven thousand death-warrants and remembers each of them by the hesitation that earned it.",
+     "Its banner is a cracked white bell on black. Its officers wear long black coats with a single white band at the throat, and a small iron bell at the belt that rings as they walk. The ranks say you hear an Uzhrakhan before you see one, and that a silent one is worse.",
+     "Its elite is **the Knell**: never more than three hundred, each of them captain of a squad of loyalty-enforcers attached to a Host. A Knell officer gives a verdict once and does not repeat it. The soldiers say the Knell is the last sound a traitor hears."
+    ],
+    "list": [
+     "**Ally:** Vol Hethgor. The Collar chains the body, and the Oath the will.",
+     "**Enemy:** Vol Ilvarrak. The Year sends the Hosts children who gave the right answer and meant it wrong.",
+     "**Its Ray:** Liadra, the Eighth, who sells to the enemy. The Oath stands behind her, which is to say directly behind her."
+    ]
+   },
+   {
+    "title": "Vol Ysgharr: the Hunt",
+    "paragraphs": [
+     "The Hunt’s house finds people: deserters, runaways, traitors, and anyone the Throne has decided it wants, inside the borders or beyond them. The recall teams that come ashore at Black Harbor after a deserter are Ysgharr’s, and so are the quiet men who leave again with him, or with his insignia. Its seat is Vanafrost, in the Rime, where its hunters learn to track over snow. In old Kohrane, *ysgh* is the trail that does not go cold. Its head is Ashvar Vol Ysgharr, Master of the Leash, who has never come home empty-handed, and once came home after nineteen years.",
+     "Its banner is an unblinking yellow eye on ash-brown, and at home its hunters wear ash-brown coats with yellow at the cuff. Abroad they wear whatever the town wears.",
+     "Its elite is **the Long Leash**: manhunters who work alone or in threes, each with an iron leash-chain at the belt and a hook at its end. They are patient in a way the rest of the Imperium is not. A Long Leash who loses a trail goes home and waits, sometimes for years, for the quarry to make one mistake."
+    ],
+    "list": [
+     "**Ally:** Vol Sarmeth.",
+     "**Enemy:** Vol Hethgor. The Collar loses its runaways, the Hunt brings them back, and the Collar takes the bounty.",
+     "**Its Ray:** Ivren, the Ninth, who vanished at Hollin’s Cross. The Imperium has never failed to find someone it decided to find, except the Hunt’s own Ray."
     ]
    },
    {
     "title": "Vol Meyrandar: the Guard",
     "paragraphs": [
      "The Guard’s house keeps the Emperor’s body, his doors, and his household, and commands the Imperium’s elite. Its seat is the Sun-Throne itself: the house lives under the dome. In old Kohrane, *meyr* is noon, the Sun’s hour. Its head is Ysembre Vol Meyrandar, Lady of Noon, who has stood behind the Sun-Throne for thirty years and sat down twice.",
-     "Its banner is the Iron Sun whole, gold on white, the only banner of the eight on which the Sun fills the field. Its troops wear white.",
+     "Its banner is the Iron Sun whole, gold on white, the only banner of the twelve on which the Sun fills the field. Its troops wear white.",
      "Its elite is **the Noonguard**: gilded plate polished to blind at noon, helms that close in a mask of the Sun, and white cloaks. They are chosen from the best of every Year of Iron, of any birth, and give up their iron names to be called by the number of their post. They are the only soldiers who bear arms in the Emperor’s presence, and they kneel to no one else, not even the dragon."
     ],
     "list": [
      "**Ally:** Vol Tallaran.",
      "**Enemy:** Vol Sarmeth. No whisperers near the Throne.",
      "**Its Ray:** Lioren, the Tenth, the Emperor’s favorite, whom the house raised."
+    ]
+   },
+   {
+    "title": "Vol Hethgor: the Collar",
+    "paragraphs": [
+     "The Collar’s house keeps the law: the courts, the hangings, the registry of every collar and every owner’s mark, and the thirty-five million Bound who are written in it. Its seat is Sonte, in conquered Valghi, where half the people have been Bound for fifteen centuries. In old Kohrane, *heth* is the bond that does not loosen, and *gor* is iron. Its head is Dorrane Vol Hethgor, Mistress of Collars, who has never forgotten an owner’s mark.",
+     "Its banner is an open iron collar on rust-red, and its troops wear rust-red cloaks over black iron.",
+     "Its elite is **the Chainwardens**. Every warden wears an open collar of office at the throat, to show what the house owns. They carry nets, chain-flails, and crossbows, run with hounds, and collar the captives on the field where they fall. A Chainwarden will not kill a Bound who can be taken back: a dead Bound is a debt. Sevrin’s Chainbreakers are their mirror, and both of them know it."
+    ],
+    "list": [
+     "**Ally:** Vol Uzhrakhan.",
+     "**Enemy:** Vol Vharrogan. The Granary wants a tax on every collar.",
+     "**Its Ray:** Ondessa, the Eleventh, War-Count of Drakengarde. Every town she takes is collars."
     ]
    },
    {
@@ -61313,41 +61377,31 @@
      "Its elite is **the Unwritten**: bone-white coats, violet sashes, and ink-stained hands. Their names are in no roll. They follow the Hosts into a taken city and burn its records, because the Imperium takes a city twice: first its walls, then its memory."
     ],
     "list": [
-     "**Ally:** Vol Kaurgath.",
+     "**Ally:** Vol Nekhrath.",
      "**Enemy:** Vol Meyrandar. When the Eleventh Sun died, the Noonguard kept the Memory out of the room where history was made.",
      "**Its Ray:** Aldren, the Twelfth. A child on the throne needs someone to remember for him."
     ]
    },
    {
-    "title": "The houses and the Rays",
-    "paragraphs": [
-     "Every house backs a Ray, and every house means to marry into the Sun’s house. Each has a son or a daughter it would give to Lioren, who is sixteen, and the Throne has promised him to none of them."
-    ],
-    "list": [
-     "No house backs Draegan, the Third. He answers to the dragon, and all eight are afraid of him.",
-     "Vol Vharrogan and Vol Sarmeth both court Liadra, the Eighth, who sells to the enemy and buys from both of them.",
-     "Ivren, the Ninth, vanished at Hollin’s Cross. Two houses still pay men to look for him, and neither will say why."
-    ]
-   },
-   {
     "title": "In the islands",
     "paragraphs": [
-     "The islands see the Table without knowing it. The five ships in the Strangers’ Roads are Tallaran’s, the envoy who dines at island tables is Sarmeth’s, and every kohrval at the Ironfort scale-tables was struck in Vharrogan’s halls.",
-     "A deserter at Black Harbor can tell you which house’s men he ran from by the color he will not wear. Most of them will not wear rust-red."
+     "The islands see the Table without knowing it. The five ships in the Strangers’ Roads are Tallaran’s, the envoy who dines at island tables is Sarmeth’s, every kohrval at the Ironfort scale-tables was struck in Vharrogan’s halls, and the quiet men who come ashore at Black Harbor after a deserter are Ysgharr’s.",
+     "A deserter at Black Harbor can tell you which house’s men he ran from by the color he will not wear. Most of them will not wear rust-red, and none of them will stand near a bell."
     ]
    },
    {
     "title": "Rumors",
     "paragraphs": [
-     "“The Table split four and four eleven times last year. The old man laid his hand down every time, and every time he looked pleased.” (a Castia scrivener)",
+     "“The Table split six and six eleven times last year. The old man laid his hand down every time, and every time he looked pleased.” (a Castia scrivener)",
      "“The Unwritten came to Hollin’s Cross the week after the Host took it. When Asteroth took the town back in the spring, it had no records older than that week.” (an Alliance chaplain at Castia)",
-     "“Every house in Kohrvantis has someone it means to marry to Lioren. The boy has learned to smile at all of them.” (heard in Castia)"
+     "“Every house in Kohrvantis has someone it means to marry to Lioren. The boy has learned to smile at all of them.” (heard in Castia)",
+     "“The Long Leash took a man off a Black Harbor dock last spring. He had deserted twenty-two years ago, and married, and had grandchildren. They let him say goodbye.” (a Black Harbor boatman)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSByaW5nIG9mIGdydWRnZXMgaXMgdGhlIFRocm9uZeKAmXMgd29yay4qKiBUaGUgdGhyZWUgaG91c2VzIG9mIHRoZSBjb3VydCwgTWV5cmFuZGFyLCBTYXJtZXRoLCBhbmQgT3NraGFyZXRoLCBoYXRlIG9uZSBhbm90aGVyIGluIGEgcmluZyBvZiB0aHJlZSwgYW5kIHRoZSBmaXZlIHRoYXQgZG8gdGhlIHdvcmssIFRhbGxhcmFuLCBaYXJraGF1biwgS2F1cmdhdGgsIEhldGhnb3IsIGFuZCBWaGFycm9nYW4sIGluIGEgcmluZyBvZiBmaXZlLiBIb3dldmVyIHRoZSBlaWdodCBkaXZpZGUsIGFueSBmb3VyIG9mIHRoZW0gaG9sZCB0d28gaG91c2VzIHRoYXQgaGF0ZSBlYWNoIG90aGVyLCBzbyBubyBibG9jIG9mIGZvdXIgY2FuIHN0YW5kIHdpdGhvdXQgYSBrbmlmZSBpbnNpZGUgaXQ6IHRoZSBUYWJsZSBzcGxpdHMgZm91ciBhbmQgZm91ciwgYW5kIHRoZSBIYW1tZXIgZGVjaWRlcy4gSXQgaXMgbm90IGNoYW5jZS4gVGhlIFZvbCBLb2hy4oCZSGFsIGdyZXcgZXZlcnkgZ3J1ZGdlIG92ZXIgY2VudHVyaWVzLCBhIGNvbnRyYWN0IHJlZnVzZWQgaGVyZSwgYSBtYXJyaWFnZSBmb3JiaWRkZW4gdGhlcmUsIGEgc2VhdCBhdCBhIGZlYXN0IG1vdmVkIG9uZSBwbGFjZSBkb3duLiBFdmVyeSBob3VzZSBiZWxpZXZlcyBpdHMgaGF0cmVkIGlzIGl0cyBvd24uIiwgIioqVGhlIGNyaW1lIG9mIHRoZSB1bm1hZGUgaG91c2UuKiogVGhlIGhvdXNlIHRoYXQgaGVsZCB0aGUgRmxlZXQgYmVmb3JlIHRoZSBUYWxsYXJhbiBoYWQgbm90IGZhaWxlZC4gSXQgaGFkIGJ1aWx0IGEgYmxvYyBvZiBmaXZlIHdpdGggbm8ga25pZmUgaW5zaWRlIGl0LCBhbmQgZm9yIG9uZSBzZWFzb24gdGhlIFRhYmxlIHZvdGVkIHdpdGhvdXQgdGhlIFN1bi4gVGhlIEhhbW1lciBmZWxsIGZvciB0aGF0LCBhbmQgdGhlIFRocm9uZSBoYXMgYXJyYW5nZWQgdGhlIGdydWRnZXMgZXZlciBzaW5jZSBzbyB0aGF0IG5vIGZvdXIgb2YgdGhlbSwgbGV0IGFsb25lIGZpdmUsIGNhbiBzaXQgdG9nZXRoZXIgaW4gcGVhY2UuIEF0IHRoZSBJcm9uIFRhYmxlIHRoZSBvbmx5IHRydWUgY3JpbWUgaXMgdW5pdHkuIiwgIioqVGhlIE1lbW9yeSBrZWVwcyB0aGUgZmlyc3QgbGluZXMuKiogVGhlIFRocmFsbOKAmXMgVmF1bHQgaXMgT3NraGFyZXRo4oCZcywgYW5kIGl0cyBoaXN0b3JpZXMgYXJlIHdyaXR0ZW4gdG8gaGlkZSB0aGF0IHRoZSBodW1hbnMgd2VyZSBjaGF0dGVsLiBDb3J3ZW4gVm9sIE9za2hhcmV0aCBoYXMgcmVhZCB0aGUgdmF1bHTigJlzIHdhbGxzIGhpbXNlbGYsIGFuZCB0aGUgVW53cml0dGVuIGJ1cm4gd2hhdGV2ZXIsIGFueXdoZXJlLCBjb21lcyBjbG9zZSB0byB0aGVtLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSByaW5nIG9mIGdydWRnZXMgaXMgdGhlIFRocm9uZeKAmXMgd29yay4qKiBUaGUgdHdlbHZlIGhvdXNlcyBoYXRlIG9uZSBhbm90aGVyIGluIGZvdXIgcmluZ3Mgb2YgdGhyZWU6IHRoZSBDb3VydCAoTWV5cmFuZGFyIGhhdGVzIFNhcm1ldGgsIFNhcm1ldGggaGF0ZXMgT3NraGFyZXRoLCBPc2toYXJldGggaGF0ZXMgTWV5cmFuZGFyKSwgdGhlIE1pbmQgKE5la2hyYXRoLCBVemhyYWtoYW4sIElsdmFycmFrKSwgdGhlIFdhciAoVGFsbGFyYW4sIFphcmtoYXVuLCBLYXVyZ2F0aCksIGFuZCB0aGUgQ2hhaW4gKEhldGhnb3IsIFZoYXJyb2dhbiwgWXNnaGFyciksIGFuZCBldmVyeSBhbGxpYW5jZSBjcm9zc2VzIGZyb20gb25lIHJpbmcgdG8gYW5vdGhlci4gSG93ZXZlciB0aGUgdHdlbHZlIGRpdmlkZSwgYW55IGZpdmUgb2YgdGhlbSBob2xkIHR3byBob3VzZXMgdGhhdCBoYXRlIGVhY2ggb3RoZXIsIHNvIG5vIGJsb2Mgb2Ygc2V2ZW4gY2FuIGV2ZXIgZm9ybSwgYW5kIGluIGV2ZXJ5IHNpeCBhZ2FpbnN0IHNpeCB0aGVyZSBpcyBhIGtuaWZlIG9uIGJvdGggc2lkZXM6IHRoZSBUYWJsZSBzcGxpdHMsIGFuZCB0aGUgSGFtbWVyIGRlY2lkZXMuIEl0IGlzIG5vdCBjaGFuY2UuIFRoZSBWb2wgS29ocuKAmUhhbCBncmV3IGV2ZXJ5IGdydWRnZSBvdmVyIGNlbnR1cmllcywgYSBjb250cmFjdCByZWZ1c2VkIGhlcmUsIGEgbWFycmlhZ2UgZm9yYmlkZGVuIHRoZXJlLCBhIHNlYXQgYXQgYSBmZWFzdCBtb3ZlZCBvbmUgcGxhY2UgZG93bi4gRXZlcnkgaG91c2UgYmVsaWV2ZXMgaXRzIGhhdHJlZCBpcyBpdHMgb3duLiIsICIqKlRoZSBjcmltZSBvZiB0aGUgdW5tYWRlIGhvdXNlLioqIFRoZSBob3VzZSB0aGF0IGhlbGQgdGhlIEZsZWV0IGJlZm9yZSB0aGUgVGFsbGFyYW4gaGFkIG5vdCBmYWlsZWQuIEl0IGhhZCBidWlsdCBhIGJsb2Mgb2Ygc2V2ZW4gd2l0aCBubyBrbmlmZSBpbnNpZGUgaXQsIGFuZCBmb3Igb25lIHNlYXNvbiB0aGUgVGFibGUgdm90ZWQgd2l0aG91dCB0aGUgU3VuLiBUaGUgSGFtbWVyIGZlbGwgZm9yIHRoYXQsIGFuZCB0aGUgVGhyb25lIGhhcyBhcnJhbmdlZCB0aGUgZ3J1ZGdlcyBldmVyIHNpbmNlIHNvIHRoYXQgbm8gZml2ZSBvZiB0aGVtIGNhbiBzaXQgdG9nZXRoZXIgaW4gcGVhY2UuIEF0IHRoZSBJcm9uIFRhYmxlIHRoZSBvbmx5IHRydWUgY3JpbWUgaXMgdW5pdHkuIiwgIioqTm9ib2R5IHdhcyBmaXJzdC4qKiBLb2hy4oCZcyBvd24gYWNjb3VudCBvZiB0aGUgVmF1bHQsIGluIGhpcyBoYW5kLCBzYXlzIHRoZSB0d2VsdmUgc3Rvb2QgdXAgdG9nZXRoZXIsIGF0IG9uY2UuIFRoZSBTdW7igJlzIGhvdXNlIGhhcyBrZXB0IGl0IGZvciBmaWZ0ZWVuIGNlbnR1cmllcyBhbmQgbmV2ZXIgc2hvd24gaXQsIGJlY2F1c2UgdGhlIHF1YXJyZWwgb3ZlciB0aGUgY2hhaXIgYXQgbm9vbiBpcyB3b3J0aCBtb3JlIHRvIHRoZSBUaHJvbmUgdGhhbiB0aGUgdHJ1dGguIiwgIioqU29tZWJvZHkgd2FzLioqIEJlZm9yZSB0aGUgdHdlbHZlIHN0b29kLCBvbmUgd2FzIGFscmVhZHkgc3RhbmRpbmcgYmVzaWRlIEtvaHIsIGFuZCB3YXMgbm90IGh1bWFuLiBUaGUgb2xkZXN0IGNvcGllcyBvZiB0aGUgd2FsayBzYXkgc28gaW4gYSBzaW5nbGUgbGluZSwgYW5kIHRoZSBNZW1vcnkgYnVybnMgdGhhdCBsaW5lIHdoZXJldmVyIGl0IHR1cm5zIHVwOyB0aGUgVW53cml0dGVuIGFyZSwgYmVmb3JlIGFueXRoaW5nIGVsc2UsIHRoZSBodW50ZXJzIG9mIHRoYXQgcGFnZS4gVGhlIGZpcnN0IHRydXRoIHdvdWxkIGVuZCB0aGUgcXVhcnJlbC4gVGhlIHNlY29uZCB3b3VsZCBlbmQgdGhlIEltcGVyaXVtLiJdfQ=="
    }
   ],
   "related": [
