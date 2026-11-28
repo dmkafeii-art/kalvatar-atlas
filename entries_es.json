@@ -31125,6 +31125,91 @@
   ],
   "title": "Las Luces"
  },
+ "lucy-grant": {
+  "aliases": [
+   "Lucy Grant",
+   "Lucy Wingate"
+  ],
+  "subtitle": "La estrella del Karnivool, con cuernos y todo",
+  "summary": "Una joven Cazadora de las Alas Doradas: una tiflin alada, sacerdotisa de Okram y, desde el 174 EC, hija adoptiva de Avalan Grant y estrella de los espectáculos del Karnivool. Llegó a las islas a los trece años como Lucy Wingate.",
+  "epigraph": {
+   "quote": "Si una cara roja y un par de cuernos le pueden decir a alguien que todo va a estar bien, los voy a llevar todos los días.",
+   "by": "Lucy Grant"
+  },
+  "facts": [
+   [
+    "Pueblo",
+    "[[Tiflin|Tiefling]], con alas"
+   ],
+   [
+    "Tripulación",
+    "las [[Alas Doradas|Golden Wings]], [[Cazadores|Hunters]]"
+   ],
+   [
+    "Barco",
+    "el Karnivool"
+   ],
+   [
+    "Fe",
+    "sacerdotisa de Okram"
+   ],
+   [
+    "Símbolo sagrado",
+    "una pequeña pulsera de oro con dijes náuticos"
+   ],
+   [
+    "Padre",
+    "Avalan Grant (adoptada, 174 EC)"
+   ],
+   [
+    "Antes",
+    "Lucy Wingate, la hermana adoptiva de Edmond Wingate"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Una Wingate por elección",
+    "paragraphs": [
+     "Lucy nació en el continente, en una casa noble de Assios que no se quedó con su hija tiflin. Era muy pequeña cuando la dejaron valerse por sí misma, y los años que siguieron fueron duros. Un joven noble, **Edmond Wingate**, se la llevó con él, y sus padres la adoptaron en la Casa Wingate. Fue **Lucy Wingate** mucho tiempo después de eso, y todavía llama hermano a Edmond."
+    ]
+   },
+   {
+    "title": "El mar",
+    "paragraphs": [
+     "A los trece años cruzó a Kalvatar con Edmond. En el camino lo perdieron todo más de una vez, y más de una vez los salvaron los Cazadores, y desde entonces Lucy ha querido ser uno de ellos. Se alojaron con un pescador en un pueblo del campo, donde aprendió a navegar y a pescar, y se enamoró del mar.",
+     "Ahí aprendió los caminos de **Okram**, de la costa y de los pescadores, y se hizo su sacerdotisa. Siempre ha sentido que él la aceptó tal como era, con cuernos y todo. Su símbolo sagrado es una pequeña pulsera de oro con dijes náuticos."
+    ]
+   },
+   {
+    "title": "Las Alas Doradas",
+    "paragraphs": [
+     "A los diecisiete se unió a los Cazadores con Edmond, y con otros formó una tripulación propia. Se llamaron las **Alas Doradas**, porque todos podían volar, de una manera u otra, y porque todos querían llegar a ser alguien. Las Alas Doradas trabajaron contratos por todas las islas, y en la [[Marea Rey|King Tide]] del 174 EC navegaron más lejos que casi nadie."
+    ]
+   },
+   {
+    "title": "El Karnivool",
+    "paragraphs": [
+     "A los dieciocho, a bordo del *Karnivool*, conoció a **Avalan Grant**, capitán de rango Plata y maestro de ceremonias del espectáculo, que sonríe todos los días porque el show debe continuar. Bromearon mucho tiempo con que él era su padre: el mismo carácter, el mismo pelo rojo. En algún momento la broma dejó de serlo, y él la adoptó en [[Ventoro|Goldwind]] en el 174 EC, en cuanto tocaron puerto.",
+     "Los Wingate la recibieron con cariño, y ella los quiere. Pero sus acentos, sus modales y todo el asunto de ser un señor nunca le quedaron bien. El *Karnivool* sí, desde el primer día, como volver a un hogar que no sabía que tenía. Tomó el puesto que la compañía le ofreció la primera vez que la vio: la estrella de sus espectáculos."
+    ]
+   },
+   {
+    "title": "Aspecto",
+    "paragraphs": [
+     "Piel roja, largo pelo carmesí y ojos morados; cuernos que se curvan hacia atrás desde la frente, una cola larga y grandes alas rojas de murciélago que la bajan sobre la cubierta del *Karnivool* al final del espectáculo. Alguna vez quiso alas de ángel y la cara clara de una elfa. Ya no. Para mucha gente de las islas su cara ha llegado a querer decir que todo va a estar bien, y la lleva con orgullo y con alegría."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Mírala a ella y mira a Avalan, y dime que no es su hija perdida. El mismo pelo, la misma sonrisa, los mismos chistes malísimos.” (un vendedor de boletos del Karnivool)",
+     "“Lucy Grant bendijo mi bote antes de la temporada, y pesqué más en un mes que en todo el año pasado. Mi mujer dice que fue el clima. Mi mujer no vio las alas.” (un pescador de Confín de Sal)",
+     "“Los niños de la primera fila siempre gritan cuando la chica demonio baja del aparejo. Después lloran cuando se acaba el espectáculo.” (un vendedor de programas de Puerto Plata)"
+    ]
+   }
+  ],
+  "title": "Lucy Grant"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [

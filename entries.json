@@ -27890,7 +27890,8 @@
    "the-moot-of-banners",
    "festivals-everywhere",
    "calendar",
-   "brine-brotherhood"
+   "brine-brotherhood",
+   "lucy-grant"
   ]
  },
  {
@@ -39168,7 +39169,8 @@
    "king-tide",
    "captain-magnus-and-leoric",
    "house-wingate",
-   "victoria-wingate"
+   "victoria-wingate",
+   "lucy-grant"
   ]
  },
  {
@@ -56378,7 +56380,8 @@
    "captain-magnus-and-leoric",
    "avalan-grant",
    "hunter-companies",
-   "assios-and-the-wider-world"
+   "assios-and-the-wider-world",
+   "lucy-grant"
   ],
   "aliases": [
    "Lady Victoria Wingate"
@@ -56528,7 +56531,8 @@
    "avalan-grant",
    "captain-magnus-and-leoric",
    "assios-and-the-wider-world",
-   "goldwind"
+   "goldwind",
+   "lucy-grant"
   ],
   "aliases": [
    "the Wingates"
@@ -62687,6 +62691,111 @@
    "coinage",
    "janus-rune",
    "dragonborn"
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "lucy-grant",
+  "category": "folk",
+  "region": "All regions",
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "title": "Lucy Grant",
+  "subtitle": "The Karnivool’s star, horns and all",
+  "aliases": [
+   "Lucy Grant",
+   "Lucy Wingate"
+  ],
+  "summary": "A young Hunter of the Golden Wings: a winged tiefling, a priestess of Okram, and since 174 EC Avalan Grant’s adopted daughter and the star of the Karnivool’s shows. She came to the islands at thirteen as Lucy Wingate.",
+  "epigraph": {
+   "quote": "If a red face and a pair of horns can tell somebody it’s going to be all right, I’ll wear them every day.",
+   "by": "Lucy Grant"
+  },
+  "facts": [
+   [
+    "People",
+    "Tiefling, with wings"
+   ],
+   [
+    "Crew",
+    "the Golden Wings, Hunters"
+   ],
+   [
+    "Ship",
+    "the Karnivool"
+   ],
+   [
+    "Faith",
+    "a priestess of Okram"
+   ],
+   [
+    "Holy symbol",
+    "a small gold bracelet hung with nautical charms"
+   ],
+   [
+    "Father",
+    "Avalan Grant (adopted, 174 EC)"
+   ],
+   [
+    "Once",
+    "Lucy Wingate, Edmond Wingate’s adopted sister"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "A Wingate by choice",
+    "paragraphs": [
+     "Lucy was born on the continent, to a noble house of Assios that did not keep its tiefling child. She was very small when she was left to fend for herself, and the years that followed were hard. A young noble, **Edmond Wingate**, took her with him, and his parents adopted her into House Wingate. She was **Lucy Wingate** for a long time after that, and she still calls Edmond her brother."
+    ]
+   },
+   {
+    "title": "The sea",
+    "paragraphs": [
+     "At thirteen she crossed to Kalvatar with Edmond. They lost everything more than once on the way, and were saved by Hunters more than once, and Lucy has wanted to be one of them ever since. They lodged with a fisherman in a country village, where she learned to sail and to fish, and fell in love with the sea.",
+     "There she learned the ways of **Okram**, of the coast and the fishers, and became his priestess. She has always felt that he took her as she was, horns and all. Her holy symbol is a small gold bracelet hung with nautical charms."
+    ]
+   },
+   {
+    "title": "The Golden Wings",
+    "paragraphs": [
+     "At seventeen she joined the Hunters with Edmond, and with others formed a crew of their own. They called themselves the **Golden Wings**, because every one of them could fly, by one means or another, and because every one of them wanted to be someone. The Golden Wings worked contracts across the islands, and at the King Tide of 174 EC they sailed farther than most."
+    ]
+   },
+   {
+    "title": "The Karnivool",
+    "paragraphs": [
+     "At eighteen, aboard the *Karnivool*, she met **Avalan Grant**, a Silver-rank captain and the show’s ringmaster, who smiles every day because the show must go on. They joked for a long time that he was her father: the same temper, the same red hair. Somewhere along the way the joke stopped being one, and he adopted her in Goldwind in 174 EC, as soon as they made port.",
+     "The Wingates welcomed her warmly, and she loves them. But their accents, their manners, and all the business of being a lord never fit her. The *Karnivool* did, from the first day, like coming home to a home she had not known she had. She took the place the company had offered her the first time she saw it: the star of its shows."
+    ]
+   },
+   {
+    "title": "Appearance",
+    "paragraphs": [
+     "Red skin, long crimson hair, and purple eyes; horns that curl back from her brow, a long tail, and great red bat’s wings that carry her over the *Karnivool*’s deck at the end of the show. She once wished for angel’s wings and an elf’s fair face. She does not any more. For many people in the islands her face has come to mean that everything will be all right, and she wears it with pride and with joy."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Look at her and look at Avalan, and tell me she isn’t his own lost girl. Same hair, same grin, same terrible jokes.” (a Karnivool ticket-seller)",
+     "“Lucy Grant blessed my boat before the season, and I caught more in a month than all last year. My wife says it was the weather. My wife didn’t see the wings.” (a Saltreach fisherman)",
+     "“The children in the front row always scream when the devil girl comes down out of the rigging. Then they cry when the show ends.” (a Silverport playbill-seller)"
+    ]
+   }
+  ],
+  "related": [
+   "avalan-grant",
+   "house-wingate",
+   "victoria-wingate",
+   "okram",
+   "hunters",
+   "great-hunter-crews",
+   "king-tide"
   ],
   "source": "Kalvatar Library · 175 EC",
   "translations": {
