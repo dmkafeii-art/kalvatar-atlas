@@ -353,7 +353,8 @@
    "chainbreakers",
    "brassfield",
    "mirehorn",
-   "drinkseed"
+   "drinkseed",
+   "verdant-pact"
   ]
  },
  {
@@ -442,7 +443,8 @@
    "calendar",
    "whalefall-gardens",
    "rimehound",
-   "frost-elves"
+   "frost-elves",
+   "brine-brotherhood"
   ]
  },
  {
@@ -810,7 +812,8 @@
    "ecler",
    "eamos-goldwind",
    "house-wingate",
-   "the-commons"
+   "the-commons",
+   "spire-floor"
   ],
   "illustration": {
    "src": "assets/scenes/goldwind-painterly-v2-960.webp",
@@ -1206,7 +1209,8 @@
    "aurocs",
    "mercantile-congress",
    "giant-betta",
-   "sacred-flame"
+   "sacred-flame",
+   "sunspine-run"
   ],
   "illustration": {
    "src": "assets/scenes/jakupur-painterly-v3-960.webp",
@@ -2171,7 +2175,8 @@
   "related": [
    "cathedral-green",
    "florians",
-   "southern-wilds"
+   "southern-wilds",
+   "verdant-pact"
   ],
   "illustration": {
    "src": "assets/peoples/liriath-v1-960.webp",
@@ -3644,7 +3649,8 @@
    "southern-wilds",
    "twincrest",
    "songcrest",
-   "packthumb"
+   "packthumb",
+   "sunspine-run"
   ],
   "illustration": {
    "src": "assets/scenes/jakupur-painterly-v2-960.webp",
@@ -5632,7 +5638,8 @@
    "long-war",
    "taelon-stormrider",
    "larissa-whitewave",
-   "faelen-wolf"
+   "faelen-wolf",
+   "admiralty"
   ],
   "illustration": {
    "src": "assets/powers/armada-painterly-v1-960.webp",
@@ -6030,7 +6037,8 @@
    "crafts-and-guilds",
    "harbor-and-road-work",
    "morgha-wall-holder",
-   "quiet-auction"
+   "quiet-auction",
+   "spire-floor"
   ],
   "translations": {
    "es": "complete"
@@ -13104,7 +13112,8 @@
   "related": [
    "saurians",
    "jakupur",
-   "southern-wilds"
+   "southern-wilds",
+   "sunspine-run"
   ],
   "illustration": {
    "src": "assets/creatures/swiftcrest-v1-960.webp",
@@ -15231,7 +15240,8 @@
    "lighthouses",
    "trade-of-the-icy-expanse",
    "kellum",
-   "southhaven"
+   "southhaven",
+   "brine-brotherhood"
   ],
   "epigraph": {
    "quote": "When the wolves slap the water, you run. You can finish your soup in the boat.",
@@ -15442,7 +15452,8 @@
    "house-faust",
    "long-war",
    "plague-of-the-burning-sea",
-   "trade-of-the-northern-frontier"
+   "trade-of-the-northern-frontier",
+   "brine-brotherhood"
   ],
   "epigraph": {
    "quote": "Learn the bells first. Your letters will wait. The rocks won’t.",
@@ -17004,7 +17015,8 @@
   "aliases": [],
   "related": [
    "jakupur",
-   "southern-wilds"
+   "southern-wilds",
+   "sunspine-run"
   ],
   "illustration": {
    "src": "assets/scenes/maw-pit-painterly-v1-960.webp",
@@ -18032,7 +18044,8 @@
    "field-mine-and-herd",
    "trade-of-the-southern-wilds",
    "council",
-   "reckoners-hall"
+   "reckoners-hall",
+   "spire-floor"
   ],
   "epigraph": {
    "quote": "The Company doesn’t break the law. It brings its own.",
@@ -18337,7 +18350,8 @@
    "swords-and-hunters",
    "the-great-flows",
    "house-wingate",
-   "coinsday-reading"
+   "coinsday-reading",
+   "spire-floor"
   ],
   "illustration": {
    "src": "assets/atlas-scenes/reckoners-hall-960.webp",
@@ -18650,7 +18664,8 @@
    "frosthold",
    "jakupur",
    "saltreach",
-   "sister-smoke"
+   "sister-smoke",
+   "spire-floor"
   ],
   "translations": {
    "es": "complete"
@@ -19064,7 +19079,8 @@
    "serane-marr",
    "brigid-thane",
    "edran-holst",
-   "chartwrights"
+   "chartwrights",
+   "admiralty"
   ]
  },
  {
@@ -19234,7 +19250,8 @@
    "uha-farsight",
    "zyanya-greymoor",
    "runa-kaldmark",
-   "skarrei-ninth-squall"
+   "skarrei-ninth-squall",
+   "admiralty"
   ],
   "gallery": [
    {
@@ -20772,7 +20789,8 @@
    "sigil",
    "southhaven",
    "noble-houses",
-   "chainbreakers"
+   "chainbreakers",
+   "verdant-pact"
   ]
  },
  {
@@ -22520,7 +22538,9 @@
    "northern-frontier",
    "sigil",
    "noble-houses",
-   "lighthouses"
+   "lighthouses",
+   "brine-brotherhood",
+   "lanternwrights-guild"
   ]
  },
  {
@@ -23872,7 +23892,8 @@
    "southhaven",
    "noble-houses",
    "chainbreakers",
-   "brassfield"
+   "brassfield",
+   "verdant-pact"
   ]
  },
  {
@@ -25603,7 +25624,8 @@
    "florians",
    "southern-wilds",
    "savage-lords",
-   "aoifel-the-green-laugh"
+   "aoifel-the-green-laugh",
+   "verdant-pact"
   ]
  },
  {
@@ -26093,7 +26115,8 @@
    "green-hunter",
    "liriath",
    "elves",
-   "southern-wilds"
+   "southern-wilds",
+   "verdant-pact"
   ]
  },
  {
@@ -27638,7 +27661,8 @@
    "coral-peoples",
    "the-moot-of-banners",
    "festivals-everywhere",
-   "calendar"
+   "calendar",
+   "brine-brotherhood"
   ]
  },
  {
@@ -31897,7 +31921,8 @@
    "jakupur",
    "herd-otter",
    "liriath",
-   "southern-wilds"
+   "southern-wilds",
+   "sunspine-run"
   ],
   "translations": {
    "es": "complete"
@@ -34834,7 +34859,8 @@
    "southern-wilds",
    "talk-of-175-ec",
    "zalkareth",
-   "chainbreakers"
+   "chainbreakers",
+   "verdant-pact"
   ],
   "illustration": {
    "src": "assets/atlas-scenes/southern-movements-960.webp",
@@ -35206,7 +35232,8 @@
    "maera-blackstrand",
    "celestine-goldspire",
    "vesper-zane",
-   "coinsday-reading"
+   "coinsday-reading",
+   "spire-floor"
   ],
   "illustration": {
    "src": "assets/folk/horace-council-v1-960.webp",
@@ -35537,7 +35564,8 @@
   "related": [
    "charterhouse-company",
    "mercantile-congress",
-   "talk-of-175-ec"
+   "talk-of-175-ec",
+   "spire-floor"
   ]
  },
  {
@@ -35818,7 +35846,8 @@
    "serane-marr",
    "brigid-thane",
    "edran-holst",
-   "zophiel"
+   "zophiel",
+   "admiralty"
   ],
   "illustration": {
    "src": "assets/folk/kalivos-durant-painterly-v1-960.webp",
@@ -35899,7 +35928,8 @@
    "kalivos-durant",
    "brigid-thane",
    "edran-holst",
-   "council"
+   "council",
+   "admiralty"
   ],
   "illustration": {
    "src": "assets/folk/serane-marr-painterly-v1-960.webp",
@@ -35979,7 +36009,8 @@
    "coats-and-ranks-of-the-armada",
    "serane-marr",
    "kalivos-durant",
-   "innaro-of-the-fifteenth"
+   "innaro-of-the-fifteenth",
+   "admiralty"
   ],
   "illustration": {
    "src": "assets/folk/brigid-thane-painterly-v1-960.webp",
@@ -36070,7 +36101,8 @@
    "coats-and-ranks-of-the-armada",
    "ironfort",
    "kalivos-durant",
-   "long-war"
+   "long-war",
+   "admiralty"
   ],
   "illustration": {
    "src": "assets/folk/edran-holst-painterly-v1-960.webp",
@@ -36141,7 +36173,8 @@
   },
   "related": [
    "armada",
-   "coats-and-ranks-of-the-armada"
+   "coats-and-ranks-of-the-armada",
+   "admiralty"
   ],
   "illustration": {
    "src": "assets/folk/the-shroud-painterly-v1-960.webp",
@@ -43077,7 +43110,8 @@
    "hospitality",
    "work-at-sea",
    "the-great-flows",
-   "goldwind"
+   "goldwind",
+   "lanternwrights-guild"
   ]
  },
  {
@@ -43389,7 +43423,8 @@
    "goldwind",
    "harbor-and-road-work",
    "signed-works",
-   "guilds-of-the-congress"
+   "guilds-of-the-congress",
+   "lanternwrights-guild"
   ]
  },
  {
@@ -48400,7 +48435,8 @@
    "galven",
    "stormcaller-vael",
    "two-moons-and-the-tides",
-   "festivals-of-the-frontier"
+   "festivals-of-the-frontier",
+   "lanternwrights-guild"
   ],
   "aliases": [
    "lighthouse",
@@ -53714,7 +53750,8 @@
    "twelve-flags",
    "reckoners-hall",
    "maera-blackstrand",
-   "vesper-zane"
+   "vesper-zane",
+   "spire-floor"
   ],
   "aliases": [],
   "dossier": {
@@ -57948,7 +57985,9 @@
    "sporrn",
    "undertow",
    "charterhouse-company",
-   "coinsday-reading"
+   "coinsday-reading",
+   "brine-brotherhood",
+   "lanternwrights-guild"
   ],
   "sections": [
    {
@@ -60372,6 +60411,732 @@
    "black-harbor",
    "council",
    "trade-of-the-northern-frontier"
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "brine-brotherhood",
+  "title": "The Brine Brotherhood",
+  "category": "power",
+  "region": "All regions",
+  "subtitle": "Every net in the islands",
+  "aliases": [
+   "Brine Brotherhood",
+   "the Brine Brotherhood"
+  ],
+  "summary": "The guild of the fishers and the whalers: humble, archipelago-wide, devout to Okram, and strongest at Frosthold. Its head is the Eldest Net, Sigrun Kell, and if it is crossed it can empty every fish-market in the islands in a week.",
+  "epigraph": {
+   "quote": "Cross the Brotherhood, and see how long you like bread.",
+   "by": "A Greyhaven fishwife"
+  },
+  "facts": [
+   [
+    "Head",
+    "Sigrun Kell, the Eldest Net"
+   ],
+   [
+    "Strongest at",
+    "Frosthold"
+   ],
+   [
+    "Members",
+    "Fishers and whalers, in every port"
+   ],
+   [
+    "Devout to",
+    "Okram"
+   ],
+   [
+    "Its weapon",
+    "An empty fish-market, in a week"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Every net in the islands",
+    "paragraphs": [
+     "The Brine Brotherhood is the fishers’ and whalers’ guild, and it is the only great guild with members in every harbor of the islands, charted and uncharted. It sits beside the Mercantile Congress more than under it, and has a vote in the Hall of Chains like the other great guilds. Its members are the poorest people who ever wore a guild’s token, and its power is real wherever the coast is.",
+     "Every boat that goes out for fish or whale, from a Lower Harbor skiff to a Frosthold whaler, goes out under the Brotherhood’s custom: what is landed, who is paid, what a widow is owed. A town that loses the Brotherhood’s good will loses its fish, and the Brotherhood can empty every fish-market in the islands in a week if it is crossed."
+    ]
+   },
+   {
+    "title": "The Eldest Net",
+    "paragraphs": [
+     "Its head is the Eldest Net, Sigrun Kell, who has buried two husbands at sea and fishes still. She lives at Frosthold, where the Brotherhood is stronger than in any other port, and she goes out with the boats whenever the ice allows.",
+     "In the Hall of Chains a vote is counted by the weight of the chains laid on the table. The Eldest Net’s chain of office is a whalebone net-needle on a cord, and it weighs nothing. The Brotherhood has never minded. It votes with the fish-markets instead."
+    ]
+   },
+   {
+    "title": "Shares, not wages",
+    "paragraphs": [
+     "The Brotherhood’s crews sail for shares, not wages. A harpooner is paid by the Brotherhood’s table, the reckoning made on the quay when a boat comes in, and every share is set down before the catch is sold: so much to the boat, so much to the gear, so much to each pair of hands, and a share to the widows.",
+     "On the ice the Brotherhood’s whaling councils rule the coast and keep the peace between the towns. At Frosthold its whalers bring in the whale-oil that is the lamp-light of the whole archipelago, and House Brennvar’s tryworks render it. On the Frontier its boats bring the herring and the salt-fish to Greyhaven, beside House Hallorn’s; at Greyhaven the fleets pay House Stormweaver’s mages to keep the fishing boats off the rocks."
+    ]
+   },
+   {
+    "title": "Its quarrels",
+    "paragraphs": [
+     "Its oldest quarrel is with the salters, every herring season, over the price. The salters want the fish cheap, because a barrel of salt-fish is the food of every fleet and every fort; the Brotherhood wants it dear, because a fisher in a bad season is a fisher in debt. Every season it is settled on the quay, and every season it is not quite settled.",
+     "It has quarreled with the Flensers since the day they took the name. The Flensers are badge-stripped Hunters who butcher protected beasts and Savage Lord progeny, and their sign is a flensing hook. The honest flensers of the ice, who strip the blubber from a whale on the beach, want their name back."
+    ]
+   },
+   {
+    "title": "Okram’s people",
+    "paragraphs": [
+     "The Brotherhood is devout to Okram, the salt-tongued god of everyone who works the water, in every coastal town. The first fish of the day is never sold. In Okram’s month the fleets come home, the Returning Cups are turned up, and on the last night the Lanterns of Unity are lit to guide the year into harbor; a Brotherhood boat that has not come home by then gets a lantern of its own.",
+     "The Tidecallers bless the fleets before they go out, and at Frosthold every whaling fleet takes its sea-blessing at the little temple on the harbor wall. The Brotherhood’s own prayers are short, like Okram’s: a full net, a calm sea, and the boat home."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "The Brotherhood is older than the Charter. Its first fleets worked the bays of the far south before there was a Council to charter anything, and the Frost Elves watched them from the ice.",
+     "Nobody in the islands is grand enough to do without it. The Council’s fleets eat its salt-fish, the Heartland’s lamps burn its oil, and the poorest harbor in the south eats what its boats bring in. When the Brotherhood is quiet, nobody notices it; when it stops, everybody does."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Brotherhood has stopped landing fish in one port, and nobody there knows what they did.” (a Saltreach fish-buyer)",
+     "“A Painted Hunger warband carried a Frosthold oil-house's seal on the Kaldmark march. The Brotherhood says the seal is forged. The Kaldmarks say it is not.” (heard on the ice)",
+     "“Sigrun Kell has never lost a boat she sailed in. She has lost two she didn't.” (a Frosthold harpooner)"
+    ]
+   }
+  ],
+  "related": [
+   "frosthold",
+   "okram",
+   "guilds-of-the-congress",
+   "mercantile-congress",
+   "house-stormweaver",
+   "greyhaven",
+   "twelve-flags",
+   "icy-expanse",
+   "lighthouses",
+   "work-at-sea",
+   "trade-of-the-icy-expanse",
+   "trade-of-the-northern-frontier",
+   "frost-elves",
+   "whale-wolves",
+   "lower-harbor",
+   "sea-customs"
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "lanternwrights-guild",
+  "title": "The Lanternwrights’ Guild",
+  "category": "power",
+  "region": "Central Heartland",
+  "subtitle": "Small, vital, and rich",
+  "aliases": [
+   "Lanternwrights’ Guild",
+   "Lanternwrights' Guild",
+   "Lanternwrights"
+  ],
+  "summary": "The Goldwind guild that makes the harbor-lights, the lamps, and the Goldwind lanterns, under a Krysta license: small, vital, and rich. Its head is the Master of Lights, Halden Lume, who has not seen the city dark in forty years and does not mean to.",
+  "epigraph": {
+   "quote": "Forty years, and not one night dark. I mean to make it fifty.",
+   "by": "Halden Lume, Master of Lights"
+  },
+  "facts": [
+   [
+    "Seat",
+    "Goldwind"
+   ],
+   [
+    "Head",
+    "Halden Lume, Master of Lights"
+   ],
+   [
+    "Makes",
+    "Harbor-lights, lamps, and the Goldwind lanterns"
+   ],
+   [
+    "License",
+    "Krysta"
+   ],
+   [
+    "A harbor-light",
+    "200 Anchors"
+   ],
+   [
+    "Its quarrel",
+    "Anyone whose oil is late; this year, Brennvar"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Small, vital, and rich",
+    "paragraphs": [
+     "The Lanternwrights’ Guild of Goldwind makes the lamps and lenses of every charted light in the islands, the lamps of every great house, and the famous Goldwind lanterns. It works under a Krysta license, because its harbor-lights are magical and throw their light farther than any flame can, and it is one of the few guilds in Council lands that may buy refined Krysta as a matter of course. It is small, it is vital to navigation, and it is rich.",
+     "A harbor-light costs 200 Anchors. The guild makes the lamp and the lens; the port builds the tower, or the house that holds the port does, and pays the keeper, and a share of every harbor fee goes to the oil. House Stormweaver answers for every light under the Light-Warrant. The Lanternwrights build the lamps, Stormweaver keeps them burning, and the two have never liked each other and have never failed each other.",
+     "A Lanternwright journeyman earns twice what a lamplighter does, and knows it. The lamplighters walk the quays at dusk with a pole and a pint of Frosthold oil; the Lanternwrights climb the towers once a year, and are paid by the climb."
+    ]
+   },
+   {
+    "title": "The Master of Lights",
+    "paragraphs": [
+     "The guild’s head is the Master of Lights, Halden Lume, who has not seen Goldwind dark in forty years and does not mean to. He walks the rings every night of the midwinter weeks, counting the lanterns, and the guild’s journeymen walk behind him with a ladder.",
+     "He has the patience of a man who grinds lenses for a living and the temper of one who has been made to wait for oil. His quarrel is with anyone whose oil is late, which this year is Brennvar."
+    ]
+   },
+   {
+    "title": "The light of the capital",
+    "paragraphs": [
+     "Goldwind’s light is made of three things: Brennvar’s oil, Saffrane’s candles, and the Lanternwrights’ glass, which is blown by Cindren hands at the Pendry glassworks of Everfall. When one of the three fails, Goldwind goes dark.",
+     "This year it is the oil. The Lamplight House is a full season short, and the Goldwind lanterns will dim by midwinter unless someone finds a season’s oil. The guild stopped saying they will not some weeks ago. On the Reckoners’ Board the Lanternwrights’ Paper, the guild’s bonds, has been steady at 5 Anchors for years, and every factor on the middle ring is watching it now."
+    ]
+   },
+   {
+    "title": "The guild’s ways",
+    "paragraphs": [],
+    "list": [
+     "**The masterwork.** A journeyman becomes a master by grinding a lens without a flaw and setting it in a lamp that is lit in front of the whole guild. A lamp that smokes at its lighting is broken on the spot.",
+     "**The mark.** Every lamp leaves the workshop with the guild’s mark scratched inside the glass, where only a keeper will see it. A keeper who finds a lamp without one sends for the Lanternwrights before the oil.",
+     "**The climb.** Once a year a journeyman climbs every tower the guild has lit on their circuit, cleans the lens, and signs the keeper’s log.",
+     "**Rhor’s luck.** The guild keeps Rhor’s day, the Artisans’ Faire, and gives away the first lamp a new master makes. The rival glassblowers say the guild has more of Rhor’s luck than is decent."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "Every charted harbor’s light came out of a Lanternwright workshop, and every captain who has come home in the dark owes the guild something. Very few of them have ever met a Lanternwright. The guild is a door on a Goldwind street with a lamp over it that is never out.",
+     "The guild keeps one lens it will not sell, and wants a lens brought back from a tower nobody has climbed in thirty years. It will not say why that lens."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Last midwinter Halden Lume counted the lanterns on the Council ring and came to one more than the guild has ever made. He has been counting again every night since.” (a Goldwind lamplighter)",
+     "“The guild's journeymen won't climb the Sentinel after dark. They say the lens up there isn't one of theirs.” (a Sentinel Docks shipwright)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBsYW50ZXJuIGNvbnRyYWN0cy4qKiBUaGUgU2lsdmVyIFZpZ2lsJ3Mgc2lsdmVyIGlzIGJvdWdodCB0aHJvdWdoIHRoZSBSZWNrb25lcnMnIFRlbnRoIEFjY291bnQsIGRpc2d1aXNlZCBhcyBodWxsLXNoZWF0aGluZyBhbmQgbGFudGVybiBjb250cmFjdHMgZm9yIHRoZSBBcm1hZGEgKHRoZSBSZWNrb25lcnMnIEhhbGwgaGFzIHRoZSByZXN0KS4gVGhlIGd1aWxkIGhhcyBuZXZlciBzZWVuIHRoYXQgbW9uZXkuIEhhbGRlbiBMdW1lIGhhcyBub3RpY2VkIHRoYXQgdGhlIEFybWFkYSdzIGxhbnRlcm4gYWNjb3VudCBhdCB0aGUgSGFsbCBpcyBsYXJnZXIgdGhhbiBhbnkgYmlsbCB0aGUgZ3VpbGQgaGFzIGV2ZXIgc2VudCBpdCwgYW5kIGhhcyBkZWNpZGVkIG5vdCB0byBhc2suIl19"
+   }
+  ],
+  "related": [
+   "goldwind",
+   "lighthouses",
+   "guilds-of-the-congress",
+   "mercantile-congress",
+   "crafts-and-guilds",
+   "house-stormweaver",
+   "twelve-flags",
+   "krysta",
+   "everfall",
+   "frosthold",
+   "rhor",
+   "harbor-and-road-work",
+   "reckoners-hall",
+   "trade-of-the-central-heartland",
+   "answering-light"
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "admiralty",
+  "title": "The Admiralty",
+  "category": "power",
+  "region": "Central Heartland",
+  "subtitle": "Five chairs and four admirals",
+  "aliases": [
+   "Admiralty",
+   "the Admiralty",
+   "High Command",
+   "the High Command"
+  ],
+  "summary": "The Armada’s High Command, in Goldwind: the Grand Admiral and three marshals at a table with five chairs, one of them officially empty. It sends the nine fleets, keeps the Castellan’s Register and the sealed orders of the Charter Call, and answers most questions about a missing ship with one word.",
+  "epigraph": {
+   "quote": "The Admiralty says storm.",
+   "by": "What the Admiralty said about the Executioner that missed muster, and about most things"
+  },
+  "facts": [
+   [
+    "Seat",
+    "Goldwind, above the Sentinel Docks"
+   ],
+   [
+    "Grand Admiral",
+    "Kalivos Durant, Lord of the Nine Fleets"
+   ],
+   [
+    "Second of the Armada",
+    "Serane Marr, Lady High Marshal"
+   ],
+   [
+    "Storm Marshal",
+    "Brigid Thane"
+   ],
+   [
+    "Lord Castellan",
+    "Edran Holst"
+   ],
+   [
+    "The fifth chair",
+    "Officially empty"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Five chairs",
+    "paragraphs": [
+     "The Admiralty is the Armada’s High Command, and the house in Goldwind where it sits. Its table has five chairs."
+    ],
+    "list": [
+     "**The Grand Admiral:** Kalivos Durant, Lord of the Nine Fleets, called the Anvil, who flies his flag from the *Conqueror* and keeps the First Fleet, the Iron Wall, in Goldwind’s waters. He has never raised his voice at the table, and has never needed to.",
+     "**The Lady High Marshal:** Serane Marr, second of the Armada and First of the Ivory Command, the White Coats. When the Admiralty plans a war, it does so in her rooms.",
+     "**The Storm Marshal:** Brigid Thane, senior of the Cerulean Vanguard, the Blue Coats, and the fighting line’s voice at the table.",
+     "**The Lord Castellan:** Edran Holst, master of the Armada’s ports, stations, and fortifications, and keeper of the Castellan’s Register. He is the most correct man in the Admiralty and the least loved.",
+     "**The fifth chair,** which is officially empty. The docks call it Shroud’s chair, and say it quietly. Nobody who has served in the Admiralty will say the name at all."
+    ]
+   },
+   {
+    "title": "The house on the Sentinel",
+    "paragraphs": [
+     "The Admiralty keeps its house above the Sentinel Docks, at the mouth of Goldwind’s gulf, under the lesser of the two lights. Below it are the shipwrights’ yards and the post-houses where the mail-chests come in; before it, in the bay, rides the Iron Wall. The Council’s white halls are higher up the rings, and the Admiralty has never minded being lower, since it can see the sea from where it is.",
+     "Its lamps burn late. Its copy-clerks are the best-paid clerks in Goldwind and the least talkative, and a sailor who is sent up the Admiralty stair with a letter is told not to wait for an answer."
+    ]
+   },
+   {
+    "title": "What the Admiralty does",
+    "paragraphs": [],
+    "list": [
+     "**It sends the fleets.** The nine Fleetlords keep their own fleets and waters, and answer to the table for them. A Fleetlord commanding a joint line takes the style Battle-Admiral, and the Admiralty decides when there is to be one.",
+     "**It keeps the Register.** Every armed hull of the noble houses, about a third of the warships in the islands, is entered by name on the Castellan’s Register.",
+     "**It keeps the Call.** In a war the Council declares, the Charter Call would bring every hull on the Register under Armada command. The orders for it sit sealed at the Admiralty, and every house keeps its own sealed answer. The Call has never been made, not even for the Kraken’s Maw.",
+     "**It keeps the peace with the Hunters.** Since the Breakwater in 91 EC, conflicting Armada orders and Hunter contracts stand down and go before the nearest Council officer. The Wargames in Veriden end every year with the reading of the thirty-one names.",
+     "**It keeps the guns.** The Admiralty owns a handful of Krysta cannons, rare and ruinous, each of which fires once and must be recharged in port. Since the *Dread Sovereign*’s Drowning Star, everyone assumes it is trying to build an answer.",
+     "**It takes petitions.** A house that wants a squadron sent somewhere, or a son sent far away, petitions the Admiralty. Lord Mortimer Vanris has petitioned it to give his brother a squadron in the far south."
+    ]
+   },
+   {
+    "title": "The Admiralty and the Council",
+    "paragraphs": [
+     "The Navy holds a seat on the Council of the Charted Isles, and Arios Fafner holds it, and rarely attends; Alina Fafner carries his views on security and defense to the chamber, and has begun to bring her own. The operational command of the Armada rests with the Grand Admiral and the Admiralty. The Council decides what the Armada is for; the Admiralty decides how.",
+     "The two have disagreed most loudly about the Charter Call. Captains on both sides of the argument still say the Call would have ended the Kraken’s Maw a day sooner, or lost it."
+    ]
+   },
+   {
+    "title": "This year",
+    "paragraphs": [
+     "An Executioner-class flagship missed the Armada’s muster this year. The Admiralty says storm. The docks say the Last Smile. The Far Watch says nothing, as usual.",
+     "Meanwhile Legion raids push north of Golgarma, the Emerald Wrath has requested a second squadron to hold the river-ports, and the Council reviews. The Admiralty has said nothing about that either, which the south has noticed."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Every widow in the Lower Harbor has been told storm, one time or another.” (a Lower Harbor net-mender)",
+     "“They read the Charter Call to the Admirals once a year behind a shut door. The fifth chair is pulled out for the reading.” (an Admiralty copy-clerk)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSB0ZW50aCBmbGVldC4qKiBUaGUgQWRtaXJhbHR5J3Mgb3duIGxlZGdlcnMgY291bnQgbmluZSBmbGVldHMuIEl0cyBzZWFsZWQgYm9va3MgY291bnQgdGVuOiB0aGUgU2lsdmVyIFZpZ2lsLCBjYWxsZWQgdGhlcmUgc2ltcGx5IHRoZSBUZW50aCwgd2hpY2gga2VlcHMgdGhlIFdvdW5kIGF0IHRoZSBib3R0b20gb2YgdGhlIHdvcmxkLiBUaGUgZmlmdGggY2hhaXIgYmVsb25ncyB0byB0aGUgVGVudGggKHRoZSBTaHJvdWQncyBwYWdlIGhhcyB3aG8gc2l0cyBpbiBpdCkuIiwgIioqVGhlIGVzY2FwZS1sZWRnZXIuKiogVGhlIFZpZ2lsJ3MgZXNjYXBlLWxlZGdlciwgdGhlIHJlY29yZCBvZiBldmVyeXRoaW5nIHRoYXQgaGFzIGdvdCBvdXQgb2YgdGhlIFBhbGUsIGlzIHRoZSBtb3N0IHRpZ2h0bHkgc2VhbGVkIGRvY3VtZW50IGluIHRoZSBBZG1pcmFsdHkuIiwgIioqVGhlIG1pc3NpbmcgRXhlY3V0aW9uZXIuKiogVGhlIGZsYWdzaGlwIHRoYXQgbWlzc2VkIG11c3RlciBpbiAxNzUgRUMgaXMgdGhlICpEZWVwd2FyZCouIEl0IHdhcyBub3QgbG9zdDogaXQgaGFzIGJlZW4gZGV0YWNoZWQgdG8gdGhlIFNpbHZlciBWaWdpbCwgYW5kIGlzIGl0cyBmbGFnc2hpcC4iLCAiKipUaGUgaGlkZGVuIGh1bGxzLioqIFRoZSBBZG1pcmFsdHkga2VlcHMgYSBoYW5kZnVsIG9mIHN1Ym1lcnNpYmxlcyBhbmQgc2t5c2hpcHMsIGtub3duIG9ubHkgdG8gdGhlIEhpZ2ggQ29tbWFuZCBhbmQgdGhlIGNyZXdzIHdobyBzYWlsIHRoZW07IHRoZXkgcnVuIG9uIEtyeXN0YSwgbm90IHN0ZWFtICh0aGUgQXJtYWRhJ3MgcGFnZSBoYXMgdGhlIHJlc3QpLiIsICIqKlRoZSBhbnN3ZXIuKiogVGhlIEFkbWlyYWx0eSBpcyBxdWlldGx5IHJhY2luZyB0byBidWlsZCBhIEtyeXN0YS1ndW4gYW5zd2VyIHRvIHRoZSBEcm93bmluZyBTdGFyLiBJZiBub2JvZHkgaW50ZXJ2ZW5lcyBpdCBsYXVuY2hlcyBpbiAxODAgRUMsIGFuZCB0aGUgc2VhIGdldHMgbW9yZSBkYW5nZXJvdXMsIG5vdCBsZXNzLiBJdHMgc3Ryb25ncm9vbXMgYWxzbyBob2xkIGEgZmV3IG9mIHRoZSBvbGQgUmVnaXN0cnkncyBtYXN0ZXJwaWVjZSBiYXR0ZXJpZXMsIGNoYXJnZWQgYmVmb3JlIHRoZSBBc2NlbmRhbnQncyBXYXIgYW5kIG5ldmVyIGxvb3NlZC4iXX0="
+   }
+  ],
+  "related": [
+   "armada",
+   "the-shroud",
+   "kalivos-durant",
+   "serane-marr",
+   "brigid-thane",
+   "edran-holst",
+   "nine-fleets",
+   "coats-and-ranks-of-the-armada",
+   "ship-classes-of-the-armada",
+   "council",
+   "arios-and-alina-fafner",
+   "goldwind",
+   "long-war",
+   "krakens-maw",
+   "house-holst",
+   "house-vanris",
+   "seren-blackheart-the-last-smile"
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "verdant-pact",
+  "title": "The Verdant Pact",
+  "category": "outlaws",
+  "region": "Southern Wilds",
+  "subtitle": "The green militants",
+  "aliases": [
+   "Verdant Pact",
+   "the Verdant Pact"
+  ],
+  "summary": "A coalition of wood elves, the grove-druids of Ilis, and certain tribes of the Southern Wilds, sworn to protect the jungle from those who take more than comes back. It sabotages loggers, miners, and slavers, and its loyalty is to the land, not to any cause of mortals.",
+  "epigraph": {
+   "quote": "We are not against the axe. We are against the second axe.",
+   "by": "A Verdant Pact warden"
+  },
+  "facts": [
+   [
+    "Who",
+    "Wood elves, the druids of Ilis, certain tribes, and many Liriath"
+   ],
+   [
+    "Where",
+    "The Wilds’ oldest country, south and east"
+   ],
+   [
+    "Against",
+    "Loggers, miners, and slavers"
+   ],
+   [
+    "Allied in spirit",
+    "House Greymoor and the Reclaimers"
+   ],
+   [
+    "Enemy of",
+    "House Vossreth"
+   ],
+   [
+    "Its color",
+    "Green"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Who they are",
+    "paragraphs": [
+     "The Verdant Pact is a coalition, not an order, and it has no seat, no chief, and no flag. It is made of wood elves, of the druids who are the faithful of Ilis, and of certain native tribes of the Southern Wilds, and many of the Liriath stand with it. Their wardens are counted among the south’s fiercest defenders of the wild.",
+     "The wood elves bring the Pact its archers and its patience. They are deep allies of the native tribes, unbothered by High Elf condescension, and they find the High Elves’ Cycle a little cowardly: “always one foot out the door.” The grove-druids bring Druidic, which they never teach outside their circles, and the leaf-speech of the groves. The Liriath bring their ancestor-groves, which are the thing most often in the way of a saw."
+    ]
+   },
+   {
+    "title": "What they defend",
+    "paragraphs": [
+     "The jungle to the south and east is the Wilds’ oldest country, and it is the one the Verdant Pact defends with its lives. Its ironwood is the best keel-timber in the islands, its heartcedar the most fragrant, and its trees the oldest family the Liriath have.",
+     "The Pact keeps Ilis’s reckoning. The faith has no quarrel with the axe, the net, or the plough; its quarrel is with taking more than comes back. A forest cut faster than it grows is, to the faithful, a debt, and the Pact collects it."
+    ]
+   },
+   {
+    "title": "What they do",
+    "paragraphs": [
+     "The Pact sabotages loggers, miners, and slavers, and it objects to native and colonial loggers alike. It burns logging camps, spikes ironwood so that the saws break on it, cuts timber rafts loose in the night, and leads survey crews in circles until they turn back. The slaver-rings it does not lead anywhere.",
+     "It warns first. A camp that has cut too far wakes one morning to find a seedling planted in the middle of its cut, and has until the seedling wilts to leave. Every logger in the south knows what the seedling means, and every foreman has been tempted to pull it up."
+    ]
+   },
+   {
+    "title": "Friends and enemies",
+    "paragraphs": [
+     "House Greymoor, the Fair Hand of the South, is allied with it in spirit, and the Pact counts it among its fellow travelers. The Reclaimers are allied with it in spirit too, and the Chainbreakers count it among their few quiet friends. None of them commands it. Its loyalty is to the land, not to any cause of mortals, and it has turned on friends who forgot that.",
+     "House Vossreth, whose unfree estates and mines eat the jungle, is its enemy, and so are the slaver-rings that supply them. House Cendrel, the ironwood and heartcedar loggers of the south, cuts every keel the Corvane Line sails, and the Pact would like a word about that."
+    ]
+   },
+   {
+    "title": "How to know them",
+    "paragraphs": [
+     "Green is the Pact’s color. Wood elves and wardens wear the leaf- and lichen-dyes, and so, quietly, do those who sympathize with the Pact, which in the south is more people than will say so.",
+     "Its holy days are the Liriath’s and the green faith’s: the Green Waking above all, when the groves flower as one and the dead are sung to in the new growth. A warden who stood watch over an ancestor-grove, or a wild place the Pact protects, knows what the axe costs."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "Like every movement of the south, the Pact is freedom-fighters or criminals, depending on who you ask. In Southhaven’s counting-houses it is sabotage; in the groves it is the only law that has ever held. The Heartland buys ironwood and does not ask.",
+     "Its first wardens are older than the Charter, and some of the wood elves who walk with it now remember the jungle coming down to the sea where Southhaven’s warehouses stand."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“A Cendrel camp upriver found a seedling in the middle of its cut. The foreman pulled it up. Nobody has heard from the camp since.” (a Southhaven timber-factor)",
+     "“The Pact has a warden in every Company town. The trees tell it which ones.” (a Jakupur guide)"
+    ]
+   }
+  ],
+  "related": [
+   "southern-wilds",
+   "ilis",
+   "green-fire",
+   "liriath",
+   "elves",
+   "southern-movements",
+   "house-greymoor",
+   "house-vossreth",
+   "chainbreakers",
+   "spring-court",
+   "southhaven",
+   "charterhouse-company",
+   "trade-of-the-southern-wilds",
+   "field-mine-and-herd",
+   "festivals-of-the-wilds"
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "sunspine-run",
+  "title": "The Sunspine Run",
+  "category": "place",
+  "region": "Southern Wilds",
+  "subtitle": "Jakupur’s cathedral of speed",
+  "aliases": [
+   "Sunspine Run",
+   "the Sunspine Run"
+  ],
+  "summary": "A sprawling, roaring Swiftcrest track on Jakupur’s edge, where champion bloodlines, daredevil jockeys, and fortunes in wagers all collide. It turns over more coin in a race-season than most Heartland cities do in a year.",
+  "epigraph": {
+   "quote": "Nobody has ever fixed the Comet. Plenty have paid to try.",
+   "by": "A Sunspine bookmaker"
+  },
+  "facts": [
+   [
+    "Where",
+    "Jakupur’s edge, beside the Sukuun stables"
+   ],
+   [
+    "First run",
+    "84 EC, for a purse of three Orsals"
+   ],
+   [
+    "Champion",
+    "Sissix-the-Comet, silver-crested"
+   ],
+   [
+    "Riders",
+    "A Tide a race and a tenth of the purse"
+   ],
+   [
+    "Its shadow",
+    "The Crest Syndicate"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The track",
+    "paragraphs": [
+     "Saurian-racing is a southern passion to rival any sport in the archipelago, and its cathedral is the Sunspine Run, a sprawling, roaring track on Jakupur’s edge. It is cut like the rest of the city into terraces of stone, and the stands climb the hill on both sides of a long oval of packed red earth. The hill’s spine of pale rock catches the sun before the city does, and gave the Run its name.",
+     "The racers are Swiftcrests: tall, slender, long-legged saurians built for pure speed, crested and beautiful. The Sukuun stables stand beside the track, and the Comet stable, the Sukuun racing-stable kept by a cousin, stands nearest the start."
+    ]
+   },
+   {
+    "title": "A race-day",
+    "paragraphs": [],
+    "list": [
+     "**The heats.** A race-day is run in heats from the morning on, and the winners of the heats run the last race at sunset, when the stands are full and the betting-books close.",
+     "**The riders.** A Swiftcrest rider is paid a Tide a race and a tenth of the purse, and the best of them are richer than the planters who bet on them. Most of them are small, and all of them are brave.",
+     "**The books.** The wagering never sleeps. The betting-books are kept in the stands, in Mumit Port’s taverns, and in every Heartland salon that has a factor in the south.",
+     "**The meets.** The Run’s race-meets are a festival in their own right, and the Congress counts them among the great fairs of the islands."
+    ]
+   },
+   {
+    "title": "The Comet",
+    "paragraphs": [
+     "The reigning champion is a silver-crested Swiftcrest called Sissix-the-Comet, of the Comet stable, who has not lost a heat in two seasons and has made, and ruined, a great many gamblers. She is known throughout the circuit, and the crowd stands when she comes out.",
+     "Someone offered Teoma Sukuun two thousand Orsals for her this year. Teoma refused. The Comet’s groom has disappeared, and the next Sunspine Run is in ten days."
+    ]
+   },
+   {
+    "title": "The books and the Syndicate",
+    "paragraphs": [
+     "The Run turns over more coin in a race-season than most Heartland cities do in a year, most of it through the betting-books. Where the wagering is, the crime is: race-fixing, doped beasts, sabotaged stables, and coin laundered through the betting-books, work that ties the Run quietly to the southern crime-web and, through it, to the brokers of the Skein.",
+     "Most of that is the Crest Syndicate, which is run by Teshka Orrin, the Odds-Mother, who has never placed a losing bet. Its sign is a cut crest-feather. It wants the Sukuun bloodlines, to fix the Run at the root, and has started asking politely. The Saurian Handlers’ Lodge, which keeps the world’s only saurian monopoly, quarrels with it every season over exactly that.",
+     "The city watch keeps order at the Run. Its rot is Captain Dariok Mulsen, and the whole city whispers about whom he really works for."
+    ]
+   },
+   {
+    "title": "History",
+    "paragraphs": [
+     "The first Sunspine Run was raced at Jakupur in 84 EC, on Swiftcrests, for a purse of three Orsals. The purse has grown since.",
+     "At the last King Tide, in 174 EC, the Maw-Pit flooded and the Run’s track was swept away. Jakupur rebuilt it in a season, because the city could not afford a season without it."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "A Swiftcrest in the Sunspine Run is one of the luxuries of the Heartland, beside a tamed saurian on a silver chain and a box at the Charter Match, and the richest houses keep one for the pleasure of saying so. The Patchwork gives a patch called the Sunspine to anyone who finishes the Run.",
+     "Goldwind swears nobody fixes a kite. Jakupur says nobody in Goldwind has ever watched a kite closely enough to tell."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Sissix-the-Comet has lost a heat for the first time in two seasons. The jockey who beat her has a Vossreth brand on his wrist and no memory of the race.” (heard in the Southern Wilds)",
+     "“A rider found a cut crest-feather in his boot the morning of the last heat. He rode anyway. He fell at the second turn.” (a Comet stable hand)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBDb21ldCdzIGdyb29tLioqIFRoZSBvZmZlciBmb3IgU2lzc2l4LXRoZS1Db21ldCBjYW1lIGZyb20gdGhlIENyZXN0IFN5bmRpY2F0ZSwgYW5kIHRoZSBtaXNzaW5nIGdyb29tIGlzIGJlaW5nIGtlcHQgYXQgdGhlIE1hdy1QaXQuIiwgIioqTXVsc2VuLioqIENhcHRhaW4gRGFyaW9rIE11bHNlbiBvZiB0aGUgY2l0eSB3YXRjaCBiZWxvbmdzIHRvIHRoZSBDcmVzdCBTeW5kaWNhdGUsIGFuZCBzbyBkbyBhIGdvb2QgbWFueSBvZiB0aGUgZ3VhcmRzbWVuIHVuZGVyIGhpbS4iXX0="
+   }
+  ],
+  "related": [
+   "jakupur",
+   "swiftcrest",
+   "saurians",
+   "maw-pit",
+   "twelve-flags",
+   "guilds-of-the-congress",
+   "undertow",
+   "patchwork",
+   "southern-wilds",
+   "festivals-of-the-wilds",
+   "games-and-pastimes",
+   "trade-of-the-southern-wilds",
+   "field-mine-and-herd",
+   "goldwind-kites",
+   "luxuries-of-the-isles",
+   "king-tide"
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "spire-floor",
+  "title": "The Spire Floor",
+  "category": "place",
+  "region": "Central Heartland",
+  "subtitle": "Where the price is called",
+  "aliases": [
+   "Spire Floor",
+   "the Spire Floor",
+   "Goldspire Exchange",
+   "the Goldspire Exchange"
+  ],
+  "summary": "The trading hall of the Goldspire Exchange on Goldwind’s middle ring: a great round hall ringed by twelve flag-posts, where every Coinsday the Flag Table calls the board-price that every factor in the islands quotes for months afterward.",
+  "epigraph": {
+   "quote": "The Price Is the Truth.",
+   "by": "The motto of House Goldspire, which owns the floor"
+  },
+  "facts": [
+   [
+    "Where",
+    "The Goldspire Exchange, Goldwind’s middle ring"
+   ],
+   [
+    "Owned by",
+    "House Goldspire"
+   ],
+   [
+    "Its posts",
+    "Twelve, and a thirteenth socket that has never held a flag"
+   ],
+   [
+    "Called",
+    "Every Coinsday morning"
+   ],
+   [
+    "To hold a post",
+    "A post-bond of 1,000 Orsals, and twenty years on the floor"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The round hall",
+    "paragraphs": [
+     "The Goldspire Exchange stands on Goldwind’s middle ring, between the coffee-houses and the Reckoners’ Hall. Its trading floor, the Spire Floor, is a great round hall ringed by twelve flag-posts, and each post flies the house-flag of one family. The families are the Twelve Flags, and to hold a post is to sit at the Flag Table.",
+     "Why twelve: one for each ray on the Anchor, say the families. Because the Exchange’s founder had twelve creditors, say the cynics.",
+     "The floor was cast with thirteen flag-sockets: one for each ray of the Anchor around the walls, and one at the center for the sun itself. The center socket has never held a flag. Custom says it waits for a family the whole floor agrees on, which is to say forever.",
+     "House Goldspire owns the floor and takes one part in two hundred of every trade called on it. The factors, brokers, and runners stand outside the ring of posts; only a flag may step inside it."
+    ]
+   },
+   {
+    "title": "Coinsday morning",
+    "paragraphs": [
+     "At first light on Coinsday the Spire Floor’s doors open, and the factors come in with yesterday’s prices from every port in the islands, carried overnight by fast packet and town runner. By noon the Flag Table has called the board-price: the price every factor in the islands will quote, as *board*, for months afterward, for the great staples. Then the clerks copy it onto slates for every coffee-house in the city, and at the noon bell, next door, the Reckoners’ Hall reads the price of every part on its Board."
+    ],
+    "list": [
+     "Coffee and sugar.",
+     "Whale-oil.",
+     "Salt and grain, and drinkseed with the grains.",
+     "Brightleaf.",
+     "Cotton.",
+     "Raw Krysta, with the Registry’s leave."
+    ]
+   },
+   {
+    "title": "How a post is held",
+    "paragraphs": [],
+    "list": [
+     "**A family, never a company and never a guild.** It is the one rule all twelve have always agreed on.",
+     "**The post-bond:** a thousand Orsals on deposit with the Reckoners, untouched, for as long as the post is held.",
+     "**Twenty years on the floor:** a family must have traded through the Exchange for twenty years before it may stand for a post.",
+     "**The fall:** a family that cannot keep its bond loses its post on the next Coinsday, and the remaining flags vote on who takes it."
+    ]
+   },
+   {
+    "title": "The Flag-Oath",
+    "paragraphs": [
+     "A merchant house’s bannermen, its sworn houses, flag-captains, and bought bannerets, are bound to it by the Flag-Oath, sworn on the Spire Floor before witnesses: *“I carry your flag. I buy at your price. I keep your ledger true.”*",
+     "A bannerman who breaks it has their flag struck: lowered from the great family’s post in front of the whole floor, which ends their credit in every counting-house in the islands before the news is a day old. The floor goes quiet for a striking, which is the only time it does."
+    ]
+   },
+   {
+    "title": "The last fall",
+    "paragraphs": [
+     "In 171 EC House Darrowen, whale-oil carriers for three generations, lost an entire season’s convoy to the sea-beast in the southern lanes and could not cover its bond. That winter the floor voted the Oruma into Darrowen’s post. The river-clan had sold its gold through the Exchange for forty years, and the vote astonished Goldwind for a season.",
+     "Jaseh Oruma stands at the Oruma post now, and wears a Goldwind coat over his feathers on Coinsdays. Tana Sukuun, whose family holds another post, has never once set foot on the floor and never will."
+    ]
+   },
+   {
+    "title": "The thirteenth socket",
+    "paragraphs": [
+     "The Charterhouse Company has noticed that nothing in the Exchange’s rules forbids a thirteenth post. Governor Imelda Roque has asked three times to fill it and been refused three times, on the one rule the Twelve have always agreed on. Lately, the floor notices, she has been asking after the health of certain widowed heirs, since a company may not hold a post, but a family may.",
+     "She is not the only one who wants a post. Vesper Zane, a Heartland banneret bound to Goldspire by debt, wants one of his own and does not hide it well."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "Whoever calls the board-price tells every factor in the islands what things are worth. A planter in Southhaven, a whaler at Frosthold, and a salter at Saltreach all learn the price of their year’s work from twelve families in a round room in Goldwind, a week or a month after it was called.",
+     "On Coinsday, while the Twelve call the board-price on the Spire Floor, a fishwife on an upturned crate calls the Gullmarket’s price of everything, and the Commons says hers is the more honest of the two."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“A runner who gets the board-price to Southhaven a day ahead of the packet can buy a house with one trip. Three tried it this year. One came back.” (a Spire Floor runner)",
+     "“The Company’s clerks have started reading the death notices before the prices.” (a Goldwind coffee-house waiter)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkdvbGRzcGlyZSBpcyBpbnNvbHZlbnQuKiogVGhlIEV4Y2hhbmdlJ3Mgb3duIHBvc3QtYm9uZCBpcywgaW4gdHJ1dGgsIEJsYWNrc3RyYW5kIG1vbmV5LCBhbmQgTWFlcmEgQmxhY2tzdHJhbmQgaG9sZHMgZW5vdWdoIG9mIEdvbGRzcGlyZSdzIHBhcGVyIHRvIGNsb3NlIHRoZSBmbG9vciBhbnkgQ29pbnNkYXkgc2hlIGNob29zZXMuIFRoZSBDaGFydGVyaG91c2UgQ29tcGFueSBpcyBidXlpbmcgR29sZHNwaXJlIGRlYnQgaW4gc21hbGwgbG90cyBhY3Jvc3Mgc2l4IHBvcnRzLCB0aHJvdWdoIEhvdXNlIFphbmUuIFRoZSBUd2VsdmUgRmxhZ3MgZG8gbm90IGtub3cgaXQgKHRoZWlyIHBhZ2UgaGFzIHRoZSByZXN0KS4iLCAiKipUaGUgQ29tcGFueSdzIHBsYXkuKiogVGhlIHRoaXJ0ZWVudGggc29ja2V0IGlzIHRoZSBDb21wYW55J3MgcmVhbCBvYmplY3RpdmU6IHRocm91Z2ggYSBtYXJyaWFnZSB0byBhIHdpZG93ZWQgaGVpciwgb3IgdGhyb3VnaCBIb3VzZSBaYW5lLCBvciBhbGwgb2YgR29sZHNwaXJlIHRocm91Z2ggaXRzIGRlYnRzLiBXaG9ldmVyIGNhbGxzIHRoZSBib2FyZC1wcmljZSB0ZWxscyBldmVyeSBmYWN0b3IgaW4gdGhlIGlzbGFuZHMgd2hhdCB0aGluZ3MgYXJlIHdvcnRoLCBhbmQgaWYgbm9ib2R5IGludGVydmVuZXMgdGhlIENvbXBhbnkgdGFrZXMgdGhlIHNvY2tldCBhbmQgdGhlIGJvYXJkLXByaWNlIGluIDE3OCBFQy4iXX0="
+   }
+  ],
+  "related": [
+   "twelve-flags",
+   "goldwind",
+   "horace-goldspire",
+   "celestine-goldspire",
+   "reckoners-hall",
+   "coinsday-reading",
+   "mercantile-congress",
+   "charterhouse-company",
+   "imelda-roque",
+   "vesper-zane",
+   "gullmarket",
+   "trade-of-the-central-heartland",
+   "coinage",
+   "drinkseed",
+   "the-great-flows"
   ],
   "source": "Kalvatar Library · 175 EC",
   "translations": {

@@ -2483,7 +2483,7 @@
  },
  {
   "id": "rumor-unsold-lens",
-  "text": "Los [[Hacedores de Faroles|Lanternwrights]] guardan una lente que no venden. Pregunta para qué sirve y el taller cierra temprano.",
+  "text": "Los [[Faroleros|Lanternwrights]] guardan una lente que no venden. Pregunta para qué sirve y el taller cierra temprano.",
   "heardAt": "se oye en [[Ventoro|Goldwind]]",
   "region": "Central Heartland",
   "entries": [
