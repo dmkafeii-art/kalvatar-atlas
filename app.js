@@ -531,6 +531,9 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "bonewatchers": ["powers", "A Bonewatcher chief examines the salt a caravan offers for safe passage.", "Un jefe de los Vigilahuesos examina la sal que una caravana ofrece a cambio de paso seguro.", "bonewatchers-salt-trade-v1", {height:864}],
+ "the-moot-of-banners": ["scenes", "A delegate addresses the assembled houses in Goldwind’s Banner Hall.", "Una delegada toma la palabra ante las casas reunidas en el Salón de las Banderas de Ventoro.", "moot-of-banners-session-v1", {height:864}],
+ "dream-eaters": ["scenes", "A roamer raises a lantern as part of a stair vanishes in the Roam.", "Un errante alza su farol mientras un tramo de la escalera se desvanece en la Errancia.", "dream-eaters-folding-stair-v1", {height:864}],
  "hugo-goldvein": ["folk", "Kaskan’s regent considers a trade offer overlooking the harbor.", "El regente de Kaskan considera una oferta comercial frente al puerto.", "hugo-goldvein-kaskan-harbor-v1", {height:864}],
  "ghral": ["folk", "Ghral reads a dispatch at the Maudan Palace while a member of the Gilded Scales waits.", "Ghral lee un informe en el Palacio Maudan mientras un miembro de las Escamas Doradas espera.", "ghral-maudan-palace-v1", {height:864}],
  "elowen-silverthorn": ["folk", "Elowen Silverthorn watches a hand take shape in the mist beside a tomb in Briarcrown.", "Elowen Espinaplata observa cómo una mano toma forma en la niebla junto a una tumba en Corona de Zarzas.", "elowen-silverthorn-briarcrown-v1", {height:864}],
