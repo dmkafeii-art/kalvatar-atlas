@@ -18431,11 +18431,11 @@
  },
  "laughing-beast": {
   "gloss": "The Laughing Beast",
-  "subtitle": "El instinto salvaje, el yo indómito.",
-  "summary": "Los berserkers y los tocados por la licantropía",
+  "subtitle": "El instinto salvaje y el yo indómito",
+  "summary": "La Bestia que Ríe es la divinidad de quitarse de encima la civilización y correr con lo salvaje. Los berserkers, los cambiantes y todos los que sienten al animal bajo la piel la conocen.",
   "epigraph": {
-   "quote": "Naciste con un colmillo y un aullido. La civilización te hizo olvidarlo. Recuérdalo, y corre.",
-   "by": "Un berserker de las Tierras Salvajes del Sur, después de un banquete, a un soldado del Consejo que le pidió que se quedara quieto"
+   "quote": "Naciste con un colmillo y un aullido. La civilización te hizo olvidarlo. Acuérdate, y corre.",
+   "by": "un berserker de las Tierras Salvajes del Sur, después de un banquete, a un soldado del Consejo que le había pedido que se quedara quieto"
   },
   "facts": [
    [
@@ -18445,22 +18445,56 @@
    [
     "Dominios",
     "El instinto salvaje, el yo indómito"
+   ],
+   [
+    "Símbolo",
+    "unas fauces con colmillos que sonríen"
+   ],
+   [
+    "Ofrendas",
+    "una noche pasada fuera de toda muralla"
+   ],
+   [
+    "Su gente",
+    "berserkers, cambiantes, los tocados por la bestia, los inquietos"
    ]
   ],
   "title": "La Bestia que Ríe",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "La Bestia Risueña atrae a los berserkers y a quienes están marcados por la licantropía. Su dominio es el instante en que manda el instinto y el cuerpo responde a una amenaza antes de que la mente pueda nombrar esa respuesta."
+     "La Bestia que Ríe guarda el instinto salvaje y el yo indómito. No es una divinidad de la crueldad. Es la del aullido, la carrera y la comida que se come con las manos, y su credo es que a una persona que nunca ha sido un animal, ni una sola vez, le falta la mitad de lo que es."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los berserkers entran en batalla bajo ella. Los **cambiantes**, que nacen con una bestia en la sangre, le rezan cuando dejan que la bestia suba, y a algo más tranquilo cuando necesitan que vuelva a bajar."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La noche afuera.** Una noche sin techo, sin fuego y sin nombre.",
+     "**El aullido.** Sus fieles aúllan en un banquete, una vez, todos juntos, y después siguen comiendo.",
+     "**El regreso.** Volver es parte del rito. Un fiel que no vuelve dejó de adorar y empezó otra cosa."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Los cultos de los Señores Salvajes usan sus ritos y dicen que son propios. A la Bestia no parece importarle. A los Señores puede que sí.” (un Explorador de los Cazadores)",
+     "“Un cambiante que no puede volver a bajar a la bestia se fue con ella para siempre. Su familia le deja comida al borde de los árboles.” (una partera de Puerto Sur)"
     ]
    }
   ]
  },
  "law-the-sun-king": {
   "gloss": "Law, the Sun King",
-  "subtitle": "El Rey Sol.",
-  "summary": "Dios Mayor; los jueces, las cortes nobles, la Marina del norte",
+  "subtitle": "El Primer Nombrador: la ley, el sol, el fuego y la purificación",
+  "summary": "Law es el Dios Mayor del orden, el soberano ardiente cuya luz sostiene y quema. Sus fieles lo llaman el Rey Sol y el Primer Nombrador. Los jueces, las cortes nobles y las flotas del norte de la Armada juran por él, y también, al otro lado del agua, el Imperio.",
   "facts": [
    [
     "Alineamiento",
@@ -18469,21 +18503,69 @@
    [
     "Dominios",
     "Ley, sol, fuego, purificación"
+   ],
+   [
+    "Rango",
+    "Dios Mayor"
+   ],
+   [
+    "Símbolo",
+    "un sol coronado"
+   ],
+   [
+    "Hora sagrada",
+    "el amanecer"
+   ],
+   [
+    "Su gente",
+    "jueces, cortes nobles, la Armada del norte, los Caballeros del Alba"
    ]
   ],
   "title": "Law, el Rey Sol",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Los jueces, las cortes nobles y la Marina del norte encuentran parte de su autoridad en el Rey Sol. Su luz y su fuego purificador dan fuerza divina a la idea de que un juicio puede sacar una falta a la luz y exigir que se corrija."
+     "Law guarda el orden, el sol y el fuego que limpia. Su título más viejo es el Primer Nombrador: en el relato más antiguo, nombrar una cosa era hacerla, y él le dio forma al mundo nombrándolo. Por eso un nombre verdadero todavía pesa en las islas, y por eso un juramento hecho por el nombre es el más pesado de todos."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Es el primer dios en los altares de la [[Concordia|Concord]], y el **[[Mirasol|Sunward]]**, el sumo sacerdote de la Concordia para los dioses del sol y del orden, habla por él. Los **Caballeros del Alba**, una orden militante del sol, mantienen su vigilia en su nombre; la mayoría de los isleños los conocen simplemente como los caballeros del sol y los matadores de monstruos."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**El juramento del alba.** Un juez asume su cargo al amanecer, mirando al este, y un veredicto dado a plena luz del día se tiene por más difícil de anular.",
+     "**La purificación.** Sus sacerdotes limpian con fuego y luz: una lámpara que recorre una casa, una tea que se pasa sobre una hoja.",
+     "**Los tribunales.** Sobre el estrado de cada tribunal del [[Consejo|Council]] hay un sol tallado."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Law es un dios del norte y de las casas viejas más que de los muelles de pesca. El [[Imperio|Imperium]] también lo adora, como el [[Sol de Hierro|Iron Sun]] cuya luz el Emperador lleva en la tierra, y los sacerdotes de las islas tienen cuidado de decir que el sol sale para todos."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Los Caballeros del Alba no están esperando monstruos. Están esperando una noche, y creen que va a volver.” (un antiguo escudero de un Caballero)",
+     "“El Sol del Imperio y el nuestro son el mismo dios. Pregúntale a un Mirasol de qué lado está y fíjate cuánto tarda la respuesta.” (un capellán de la Frontera)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "El sol no odia lo que quema. Por eso es un juez.",
+   "by": "un magistrado de Ventoro"
+  }
  },
  "lilim": {
-  "subtitle": "Tempestad, mar, protección, gloria.",
-  "summary": "La ira legítima del mar; los marineros le suplican piedad",
+  "subtitle": "La ira legal del mar: la tempestad, el mar, la protección y la gloria",
+  "summary": "Lilim es el mar como ley. Sus tormentas son juicios, y los marinos le suplican piedad antes de las aguas oscuras. Donde Okram alimenta y Mhavros devora, Lilim decide.",
   "facts": [
    [
     "Alineamiento",
@@ -18491,26 +18573,68 @@
    ],
    [
     "Dominios",
-    "Tempestad, mar, protección, gloria"
+    "[[Tempestad|Tempest]], mar, protección, gloria"
+   ],
+   [
+    "Símbolo",
+    "una ola coronada de rayos"
+   ],
+   [
+    "Día sagrado",
+    "la [[Primera Vela|First-Sail]]"
+   ],
+   [
+    "Ofrendas",
+    "una moneda que tira el más joven de la tripulación"
+   ],
+   [
+    "Su gente",
+    "capitanes, pilotos, la Armada, cualquiera que cruce aguas hondas"
    ]
   ],
   "title": "Lilim",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Los marineros le piden clemencia a Lilim porque su protección y su tempestad pertenecen al mismo mar. La fuerza que puede llevar a una tripulación a la gloria también puede dejar a todos a bordo buscando refugio."
+     "Lilim guarda la tempestad, el mar, la protección y la gloria. Una tripulación que navega bien, cumple sus juramentos y respeta el agua tiene su protección. Una que no, descubre lo que significa la otra mitad de su dominio."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "La [[Concordia|Concord]] tiene su altar entre sus dioses del mar, a cargo del [[Llamamareas|Tidecaller]]. Los capitanes le hacen sus votos, y la Armada la honra junto a Ezra."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La Primera Vela.** En la bendición de primavera de los barcos, el marino más joven de cada tripulación le tira una moneda a Lilim.",
+     "**La oración de las aguas oscuras.** La dice en voz alta toda la guardia antes de una travesía en la que se pierde de vista la tierra.",
+     "**El ajuste de cuentas.** Un barco que sale de una tormenta con toda la tripulación le debe un día en tierra haciendo el trabajo de otro."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Lleva un libro de cuentas. Un capitán que rompe un pacto del mar recibe una tormenta por cada nombre que quedó del lado equivocado.” (un Llamamareas)",
+     "“La gente de Vael el que Llama a la Tormenta dice que Lilim es una magistrada con el abrigo mojado. Lo dicen en tierra.” (un contrabandista de Cayo Hueco)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "A Lilim no le pides un viento favorable. Le preguntas qué le debes.",
+   "by": "un primer oficial de la Quinta Flota"
+  }
  },
  "liora-of-the-open-heart": {
   "gloss": "Liora of the Open Heart",
-  "subtitle": "Amor, deseo, unión, pasión.",
-  "summary": "El amor dado libremente; las dos lunas son sus amantes; su símbolo son dos manos entrelazadas. Mes: Liora, del Corazón y la Mano",
+  "subtitle": "El Corazón y la Mano: el amor que se da libremente",
+  "summary": "Liora es la diosa del amor: el romántico, el de familia y el que se encuentra. El suyo es el amor que deja libre a la gente, y es la patrona de los amantes, los casados y los solitarios. Los puertos dicen que las dos lunas son sus amantes, y el cuarto mes es suyo.",
   "epigraph": {
    "quote": "El amor dado libremente es el único que no se convierte en deuda. He visto el otro, y no le voy a rezar.",
-   "by": "Una capellana de Liora de los puertos del Corazón, en una boda donde la familia de la novia había exigido la dote por escrito"
+   "by": "una capellana de Liora de los puertos del Corazón, en una boda donde la familia de la novia había exigido la dote por escrito"
   },
   "facts": [
    [
@@ -18523,26 +18647,75 @@
    ],
    [
     "Mes",
-    "Liora, del Corazón y la Mano"
+    "Liora del Corazón y la Mano"
+   ],
+   [
+    "Símbolo",
+    "dos manos entrelazadas"
+   ],
+   [
+    "Día sagrado",
+    "el [[Desate|Untying]], 18 de Liora"
+   ],
+   [
+    "Ave",
+    "la paloma de la promesa"
+   ],
+   [
+    "Ofrendas",
+    "un nudo atado entre dos personas"
+   ],
+   [
+    "Su gente",
+    "amantes, casados, amigos, solitarios"
    ]
   ],
   "title": "Liora del Corazón Abierto",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Las dos manos entrelazadas de Liora representan el amor que se da libremente: el gesto requiere a ambas personas. Su amor por las dos lunas lleva esa intimidad al cielo, y su mes recibe el nombre de Corazón y Mano."
+     "Liora guarda el amor, el deseo, la unión y la pasión, y todo vínculo que se elige. Sus fieles la ponen frente a **Elisse**, la diosa del deseo que consume: el amor de Liora deja libre a quien es amado, y así es como distinguen a las dos."
+    ]
+   },
+   {
+    "title": "Sus amantes",
+    "paragraphs": [
+     "Los puertos dicen que las dos lunas aman a Liora. Valtaire se pone llena en su mes para cortejarla; Ciel se va por ahí y vuelve. Cuando las dos la visitan a la vez, la [[Marea Rey|King Tide]] sube con la pelea."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**Los nudos de amigos.** El 1 de Liora, los amigos atan un nudo juntos y cada uno se queda con la mitad del cordel.",
+     "**Los [[Juegos del Merrin|Merrin Games]].** Durante su mes, los puertos del [[Corazón|Heartland]] celebran doce pruebas en el agua, y cada ganador se lleva un merrin, un pañuelo rojo.",
+     "**El Desate.** Bajo la luna llena del 18 de Liora, una muchacha que quiere una tarde en el agua con un ganador le desata el merrin.",
+     "**Las bodas.** Las bodas más afortunadas del año se celebran en Liora."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Sus templos crían palomas de la promesa, que llevan un juramento entre dos personas y nadie más. En [[Ventoro|Goldwind]] la mitad de los amoríos de la ciudad viajan por ardilla mensajera, sobre todo en su mes."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Un nudo atado el 1 de Liora no lo puede desatar nadie más que los dos que lo ataron. Hay quien lo ha intentado, con cuchillos.” (un cordelero de Ventoro)",
+     "“Los sacerdotes de Liora casan a cualquiera con cualquiera. Las grandes casas odian eso más que la piratería.” (un notario de Bastión del Sol)"
     ]
    }
   ]
  },
  "lunia-the-lady-of-light": {
   "gloss": "Lunia, the Lady of Light",
-  "subtitle": "La Señora de la Luz.",
-  "summary": "Sus clérigos erradican la corrupción",
+  "subtitle": "La Señora de la Luz: la pureza, el exorcismo y la limpieza de la corrupción",
+  "summary": "Lunia es la diosa que limpia lo que se echó a perder. Sus clérigos hacen exorcismos y arrancan la oscuridad de raíz, y adonde van, las cosas que estaban escondidas dejan de estarlo.",
   "epigraph": {
-   "quote": "La luz no es amable. Solo te muestra lo que escondías, y después te deja decidir qué hacer con eso.",
-   "by": "Una exorcista luniana de Ventoro, a una viuda del Corazón que le trajo el anillo viejo de su esposo, que la exorcista descubrió maldito"
+   "quote": "La luz no es amable. Solo te muestra lo que estabas escondiendo, y después te deja decidir qué hacer con eso.",
+   "by": "una exorcista luniana de Ventoro, a una viuda del Corazón que le había traído el anillo viejo de su marido, que la exorcista descubrió maldito"
   },
   "facts": [
    [
@@ -18552,25 +18725,59 @@
    [
     "Dominios",
     "Pureza, exorcismo, gloria, ley"
+   ],
+   [
+    "Símbolo",
+    "una lámpara blanca"
+   ],
+   [
+    "Ofrendas",
+    "una lámpara que se mantiene encendida durante una noche entera"
+   ],
+   [
+    "Su gente",
+    "exorcistas, purificadores, los vigilantes"
    ]
   ],
   "title": "Lunia, la Señora de la Luz",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Los clérigos de Lunia ponen la pureza y la ley al servicio del exorcismo y la búsqueda de la corrupción. Para sus seguidores, sacar una falta a la luz forma parte de purgarla, pues el secreto puede permitir que vuelva a echar raíces."
+     "Lunia guarda la pureza, el exorcismo, la gloria y la ley. Está cerca de Law, el [[Rey Sol|Sun King]], y sus fieles explican la diferencia así: la luz de él juzga, y la de ella limpia. Una aparición, una maldición, una podredumbre en una casa o en una familia son suyas para expulsar."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Sus clérigos son pocos y viajan sin parar, porque los mandan a buscar. Un exorcista luniano llega con una lámpara, pregunta quién ha estado mintiendo, y casi siempre tiene lo peor del trabajo hecho antes de que empiece el rito."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La lámpara de la noche.** Una casa a la que algo invisible perturba mantiene una lámpara encendida en su nombre del anochecer al amanecer.",
+     "**La pregunta.** Antes de cualquier rito, a cada persona de la casa se le pregunta, de una en una, qué es lo que no ha dicho.",
+     "**El hilo blanco.** Un trozo de hilo blanco atado de lado a lado de una puerta después de una limpieza, que se deja hasta que se cae."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Un luniano no cobra. Te pide una promesa, y vuelve a ver si la cumpliste.” (una casera de Ventoro)",
+     "“La mitad de lo que expulsan nunca fue un espíritu. Ellos lo saben. Hacen el rito igual, porque la familia necesita que se haga.” (un Guardián del Hogar)"
     ]
    }
   ]
  },
  "maela-the-mender": {
   "gloss": "Maela the Mender",
-  "subtitle": "Medicina, sanación, misericordia, parto.",
-  "summary": "Hospicios y salas de peste; su símbolo es una cruz verde de juncos atados",
+  "subtitle": "La medicina, la curación, la misericordia y el parto: la diosa del cuarto del enfermo",
+  "summary": "Maela es la diosa callada del cuarto del enfermo y de las manos de la partera. Sana con destreza y sacrificio, y sus clérigos llevan los hospicios y los pabellones de la peste de las islas y nunca le niegan la atención a un paciente, sea amigo o enemigo.",
   "epigraph": {
-   "quote": "Deja que el enemigo duerma también en la enfermería. La fiebre no pregunta de qué lado estás.",
-   "by": "Un cirujano de la Frontera de la Casa de la Misericordia, junto a la cama de un prisionero de la Marina"
+   "quote": "Deja que el enemigo también duerma en la enfermería. Una fiebre no se fija de qué lado estás.",
+   "by": "un cirujano de la Frontera de la Casa de la Misericordia, junto a la cama de un prisionero de la Marina"
   },
   "facts": [
    [
@@ -18579,22 +18786,56 @@
    ],
    [
     "Dominios",
-    "Medicina, sanación, misericordia, parto"
+    "Medicina, curación, misericordia, parto"
+   ],
+   [
+    "Símbolo",
+    "una cruz verde de juncos atados"
+   ],
+   [
+    "Ofrendas",
+    "lino limpio, y una noche de vela junto a una cama"
+   ],
+   [
+    "Su gente",
+    "sanadores, parteras, cirujanos, los [[Guardianes del Hogar|Hearthkeepers]]"
    ]
   ],
   "title": "Maela la Remendadora",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "La cruz verde de juncos atados de Maela tiene lugar en los hospicios, las salas de peste y junto al lecho de parto. La medicina y la misericordia se encuentran allí en la tarea diaria de seguir atendiendo al enfermo después de que pasa lo peor."
+     "Maela guarda la medicina, la curación, la misericordia y el parto. Su regla es la más difícil de cumplir de todo el panteón: a nadie se le niega la atención. Un pirata, un desertor y el hombre que quemó la aldea son pacientes antes que nada, y lo demás que sean puede esperar hasta que se puedan poner de pie."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Junto con Eo, es la diosa de los **Guardianes del Hogar**, que llevan los orfanatos, los hospicios y los refugios del archipiélago. Sus sanadores ambulantes llevan sus hierbas y ungüentos en una tortuga [[lomo de carta|chartback]], así que a un sanador se lo huele como a un mercado de especias a veinte pasos. Sus hospicios tienen un perezoso de musgo en cada sala."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La cruz de juncos.** Atada sobre una puerta, quiere decir que adentro hay enfermedad y que la ayuda es bienvenida.",
+     "**La vela.** Pasar una noche despierto junto a los enfermos de otro es la ofrenda común para ella.",
+     "**El primer aliento.** Una partera dice el nombre de Maela antes que el del niño."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Los pabellones de la peste han recibido a hombres que la Armada andaba cazando, y la Armada esperó afuera. Nadie ha entrado nunca a sacar a uno.” (un vigilante del puerto de Puerto Sur)",
+     "“Hay un hospicio en el sur donde los peores casos entran por una puerta y salen por otra, de noche. Yo no pregunto.” (un Remendador del Surco de Perlas)"
     ]
    }
   ]
  },
  "magnus": {
-  "subtitle": "Destino, civilización, valor, humanidad.",
-  "summary": "Quizá el Kohr divinizado; el rostro público del Imperio",
+  "subtitle": "El destino, la civilización, el valor y la humanidad",
+  "summary": "Magnus es el dios de la gente que construye: la ciudad, el camino, la ley, la voluntad de convertir una tierra salvaje en un país. Es la cara pública de la fe del Imperio, y las viejas familias imperiales de las islas todavía lo miran a él.",
   "facts": [
    [
     "Alineamiento",
@@ -18603,25 +18844,63 @@
    [
     "Dominios",
     "Destino, civilización, valor, humanidad"
+   ],
+   [
+    "Símbolo",
+    "una torre bajo una estrella que sube"
+   ],
+   [
+    "Ofrendas",
+    "una piedra puesta en algo que va a durar más que tú"
+   ],
+   [
+    "Su gente",
+    "constructores, fundadores, magistrados, los de ascendencia imperial"
    ]
   ],
   "title": "Magnus",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Magnus le da al Imperio un lenguaje público para hablar del valor, la civilización y el destino humano. La posibilidad de que sea Kohr elevado a la divinidad sigue abierta, incluso donde la memoria imperial acerca ambos nombres."
+     "Magnus guarda el destino, la civilización, el valor y la humanidad. Su fe sostiene que la gente fue hecha para construir, y que una cosa bien construida es una especie de virtud. Es un credo orgulloso, y a los pueblos nativos del sur, que estaban aquí primero, les cuesta escucharlo."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los humanos de ascendencia imperial del norte y del [[Corazón|Heartland]] miran a Magnus y a la memoria de Kohr el Libertador. Algunos dicen que Magnus es el propio Kohr, hecho dios; el [[Imperio|Imperium]] deja esa pregunta abierta a propósito. En las islas sus santuarios están en las plazas de fundación, sobre la primera piedra de un pueblo."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La primera piedra.** Un pueblo nuevo pone su primera piedra en su nombre, con los nombres de los fundadores grabados debajo, donde nadie los va a ver.",
+     "**El juramento del constructor.** Un maestro albañil jura dejar la obra más fuerte que el plano.",
+     "**El día de la fundación.** Cada pueblo tiene el suyo, y [[Ventoro|Goldwind]] celebra el suyo en el mes de Rhor."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Magnus es la cara que muestran. Hay otro dios detrás de él en el Imperio, con corona, y todas las grandes casas de allá cenan con él en privado.” (un capellán de la Frontera)",
+     "“Pregúntale a un guardián del canto qué había bajo la primera piedra de Ventoro antes de que la pusieran. Después pregúntale a un sacerdote de Magnus, y compara.” (un historiador de la Universidad)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Cada muralla que alguien levantó es una oración a Magnus. No es exigente con para qué sirve la muralla.",
+   "by": "un albañil de Bastión"
+  }
  },
  "memnara-the-unbroken-thread": {
   "gloss": "Memnara, the Unbroken Thread",
-  "subtitle": "El Hilo que no se Rompe.",
-  "summary": "Enemiga de toda falsificación y de todo nombre borrado. Mes: Memnara, de la Campana y el Recuerdo",
+  "subtitle": "La Campana y el Recuerdo: la memoria, el linaje y el registro verdadero",
+  "summary": "Memnara es la diosa de la memoria: la historia, el linaje y el registro que se guarda fiel. Es enemiga de toda falsificación y de todo nombre borrado. El noveno mes, cuando las islas recuerdan a sus muertos y a sus ahogados, es suyo.",
   "epigraph": {
-   "quote": "Un nombre que se escribe y se lee en voz alta nunca está del todo muerto. Escríbelo y yo lo guardaré. Bórralo y te preguntaré por qué.",
-   "by": "Un escribiente de los Archivos Imperiales, copiando el linaje de una casa noble que había pedido una falsificación"
+   "quote": "Un nombre que se escribe y se lee en voz alta nunca está muerto del todo. Escríbelo, y yo lo voy a guardar. Bórralo, y te voy a preguntar por qué.",
+   "by": "un escribiente de los Archivos Imperiales, copiando el linaje de una casa noble que había pedido una falsificación"
   },
   "facts": [
    [
@@ -18634,22 +18913,72 @@
    ],
    [
     "Mes",
-    "Memnara, de la Campana y el Recuerdo"
+    "Memnara de la Campana y el Recuerdo"
+   ],
+   [
+    "Símbolo",
+    "un hilo sin cortes hilado entre dos manos"
+   ],
+   [
+    "Días sagrados",
+    "la [[Vigilia de la Tormenta|Storm-Watch]]"
+   ],
+   [
+    "Ave",
+    "el chorlito espejo; en sus campanarios se crían lechucitas"
+   ],
+   [
+    "Ofrendas",
+    "un nombre dicho en voz alta"
+   ],
+   [
+    "Su gente",
+    "[[guardianes del canto|chant-keepers]], genealogistas, historiadores, sepultureros"
    ]
   ],
   "title": "Memnara, el Hilo que no se Rompe",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Memnara custodia el vínculo entre un nombre, el registro que lo conserva y las personas que lo recuerdan. Una falsificación o un nombre borrado pueden romper ese vínculo por generaciones. Su mes se conoce como Campana y Recuerdo."
+     "Memnara guarda lo que pasó. Tres clases de personas la veneran por tres razones: los pueblos nativos como la guardiana de los cantos ancestrales, los nobles como la protectora del linaje y los eruditos como la patrona de la historia verdadera. Los tres están de acuerdo en que ella recuerda, quiera alguien o no."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "En las aldeas del sur, un **guardián del canto** guarda toda la historia de un pueblo en cantos aprendidos de memoria: nacimientos, muertes, hazañas, pactos y rencores. En el norte, las casas viejas llevan sus genealogías como un deber sagrado hacia ella. Sus templos tienen campanarios, y al aprendiz de un sepulturero le dan una lechucita del campanario junto con la pala."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**La Vigilia de la Tormenta.** Se bendicen los faros del puerto antes de que entre la niebla.",
+     "**Las campanas.** En cada puerto se toca una campana por cada nombre que el mar se llevó ese año.",
+     "**La visita.** Las familias visitan a sus muertos en su mes.",
+     "**El [[Relato|Telling]].** Los orcos recitan el Relato en Memnara.",
+     "**Los pinzones.** Durante la Vigilia de la Tormenta se ponen pinzones del eco en las ventanas."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Sus fieles y el [[Imperio|Imperium]] son enemigos naturales: el Imperio borra lo que conquista, y Memnara lo recuerda igual. Sus sacerdotes son a quienes manda a buscar un tribunal cuando un documento está en duda."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay un rollo en su templo de Ventoro con la línea verdadera de cada casa, bastardos incluidos. Tres casas han tratado de comprarlo y una trató de quemarlo.” (un genealogista de Ventoro)",
+     "“Una campana que suena sola en la Vigilia de la Tormenta está sonando por alguien que el mar todavía no se ha llevado.” (un campanero de Puerto Gris)"
     ]
    }
   ]
  },
  "mhavros": {
-  "subtitle": "Las profundidades del océano, el odio, el sufrimiento, el abismo.",
-  "summary": "Dios Mayor del mal; los ahogados y las cosas de Abyssara",
+  "subtitle": "El mar como abismo: las profundidades, el odio y el sufrimiento",
+  "summary": "Mhavros es el Dios Mayor del mal, y su país es el mar que está debajo de la luz. Los ahogados pertenecen a sus historias, y también las cosas que viven en Abyssara. Todos los marinos de las islas le temen, y casi ninguno admite haberle rezado.",
   "facts": [
    [
     "Rango",
@@ -18662,17 +18991,61 @@
    [
     "Dominios",
     "Las profundidades del océano, el odio, el sufrimiento, el abismo"
+   ],
+   [
+    "Símbolo",
+    "una ola negra que se cierra sobre una mano"
+   ],
+   [
+    "Ofrendas",
+    "nada que se dé de buena gana; los marinos le pagan para que mire hacia otro lado"
+   ],
+   [
+    "Su gente",
+    "los cultos oscuros de lo hondo, y los desesperados de todas las costas"
    ]
   ],
   "title": "Mhavros",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Mhavros rige el sufrimiento y el odio de las profundidades. Su dominio se asocia con los ahogados y con las cosas de Abyssara. Su lugar en el panteón le da una presencia divina al mar que queda por debajo de la luz."
+     "Mhavros guarda las profundidades del océano, y el odio y el sufrimiento que las historias viejas pusieron ahí. Si Okram es el mar como sustento y Lilim el mar como ley, Mhavros es el mar como boca. Su alcance está atado a los ahogados, a los [[Tronos Hundidos|Sunken Thrones]] y a lo que tenga su guarida en Abyssara, la [[Negrura de Abajo|Black Below]]."
+    ]
+   },
+   {
+    "title": "Quién le reza",
+    "paragraphs": [
+     "En la superficie no tiene templos abiertos. Tiene raqueros, ahogadores y capitanes a los que se les acabaron los dioses mejores. Bajo el agua es otra cosa: los pueblos del coral honran a la [[Madre que Ahoga|Drowning Mother]] y a su propia [[Soberana del Coral|Coral Sovereign]] en la luz, y en la oscuridad de lo hondo algunas cortes guardan a Mhavros."
+    ]
+   },
+   {
+    "title": "Señales y costumbres",
+    "paragraphs": [],
+    "list": [
+     "**La moneda vuelta.** Un marino que ha maldecido al mar tira una moneda por encima del hombro equivocado, boca abajo, para pagarle a Mhavros que mire hacia otro lado.",
+     "**La guardia sin luz.** De noche, en aguas hondas, no se muestra ninguna lámpara por la borda. Algo podría seguirla hacia arriba.",
+     "**La ola negra.** Su marca, tallada en una quilla, es una maldición sobre el barco, y el carpintero de ribera que la encuentra quema la madera."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Los [[Llamamareas|Tidecallers]] lo nombran en sus bendiciones solo para dejarlo afuera. Los capellanes de la Armada dicen que cada hombre que se pierde por la borda es un hombre que Tholmar le tiene que quitar."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Tirano de la Marea es su mano. Cuando sube, es porque él estiró el brazo.” (un Llamamareas del Surco de Perlas)",
+     "“Las cortes de lo hondo tienen un nombre para la cosa de allá abajo, y no es Mhavros. Mhavros es solo como le decimos nosotros para poder dormir.” (un vocero del coral, fuera de servicio)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Okram es el mar que te alimenta. Lilim es el mar que te juzga. Mhavros es el mar que te quiere.",
+   "by": "un dicho de la Hermandad de la Salmuera"
+  }
  },
  "morthryn-the-pale-empress-of-air-and-ending": {
   "gloss": "Morthryn, the Pale Empress of Air and Ending",
@@ -18785,11 +19158,11 @@
  },
  "nameless-god": {
   "gloss": "The Nameless God",
-  "subtitle": "Esperanza, purificación, meditación.",
-  "summary": "La esperanza en la hora más oscura; su nombre perdido, su máscara sin rostro",
+  "subtitle": "La esperanza, la purificación y la meditación: la esperanza en la hora más oscura",
+  "summary": "El Dios sin Nombre es el dios de la esperanza cuando no hay razón para tenerla. Su nombre se perdió con el tiempo y su máscara no tiene cara. La gente acude a él al final, y muchos dicen que fue el único que respondió.",
   "epigraph": {
    "quote": "No sé mi nombre. Los sacerdotes que lo sabían están muertos, y los que lo recuerdan no lo dicen en voz alta. Pero sigo aquí, y sigo teniendo esperanza por ti.",
-   "by": "Un ermitaño de las cuevas de hielo de la Frontera, a un soldado moribundo que preguntó si el dios tenía nombre"
+   "by": "un ermitaño de las cuevas de hielo de la Frontera, a un soldado moribundo que le preguntó si el dios tenía nombre"
   },
   "facts": [
    [
@@ -18799,25 +19172,59 @@
    [
     "Dominios",
     "Esperanza, purificación, meditación"
+   ],
+   [
+    "Símbolo",
+    "una máscara sin rostro"
+   ],
+   [
+    "Ofrendas",
+    "una hora de silencio"
+   ],
+   [
+    "Su gente",
+    "ermitaños, los que están de duelo, los presos, los sitiados"
    ]
   ],
   "title": "El Dios sin Nombre",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "La máscara sin rostro del Dios Sin Nombre da forma a la devoción sin devolverle el nombre perdido. La esperanza, la purificación y la meditación se encuentran en la hora más oscura, cuando quizá solo queda resistir."
+     "El Dios sin Nombre guarda la esperanza, la purificación y la meditación. Nadie sabe cómo se llamaba. Sus imágenes llevan una máscara lisa, y sus fieles sostienen que de eso se trata: cualquiera puede tener esperanza en él, porque no pertenece a la historia de nadie."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Sus servidores son ermitaños y cuidadores solitarios de santuarios pequeños y desnudos, casi todos en lugares duros: una cueva de hielo en la [[Frontera|Frontier]], una roca frente a una costa de sotavento, una celda al final del pasillo de una prisión. No predican. Se sientan con la gente."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La hora callada.** Su único rito es una hora de silencio, guardada con alguien más en el cuarto.",
+     "**La piedra en blanco.** Una piedra lisa, sin nada tallado, que se deja donde alguien se perdió sin un cuerpo que enterrar.",
+     "**El lavado.** Antes del silencio se lavan las manos y la cara, en el agua que haya."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Alguien sabe el nombre. Los que lo saben no lo dicen, y no quieren decir por qué.” (un ermitaño de la Frontera)",
+     "“Los sacerdotes de Memnara lo han salido a buscar más de una vez. Lo que sea que encontraron, no lo escribieron, y ellos lo escriben todo.” (un archivero de Ventoro)"
     ]
    }
   ]
  },
  "naxithe-the-dream-eater": {
   "gloss": "Naxithe the Dream-Eater",
-  "subtitle": "Pesadillas, locura, miedo.",
-  "summary": "Sueños que te cazan; un ojo sin párpado que llora",
+  "subtitle": "La Devoradora de Sueños: las pesadillas, la locura y el miedo",
+  "summary": "Naxithe es la diosa que vive en el lugar donde los sueños se pudren. Si Skaia guarda los sueños y el destino, Naxithe es el sueño que te caza. La sirven los que hacen del terror un arma, y también los locos.",
   "epigraph": {
-   "quote": "Eso no lo soñaste tú. Algo lo soñó por ti, y tiene hambre. Quédate despierta, niña, y tendrá que buscar a otra.",
-   "by": "Una lectora de sueños de Puerto Gris, junto a una cama en la noche, a una niña que no dejaba de gritar dormida"
+   "quote": "Eso no lo soñaste tú. Algo lo soñó por ti, y tiene hambre. Quédate despierta, niña, y va a tener que buscar a otra.",
+   "by": "una lectora de sueños de Puerto Gris, junto a una cama en la noche, a una niña que no dejaba de gritar dormida"
   },
   "facts": [
    [
@@ -18827,25 +19234,59 @@
    [
     "Dominios",
     "Pesadillas, locura, miedo"
+   ],
+   [
+    "Símbolo",
+    "un ojo sin párpado, que llora"
+   ],
+   [
+    "Culto",
+    "prohibido; los lectores de sueños de Skaia están atentos a él"
+   ],
+   [
+    "Su gente",
+    "los que hacen del terror un arma, y los locos que la sirven"
    ]
   ],
   "title": "Naxithe la Devoradora de Sueños",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "El ojo lloroso y sin párpado de Naxithe le da forma a una pesadilla que persigue a quien sueña. El miedo ocupa el centro de su dominio: la persona dormida no puede apartar la vista de lo que el sueño le devuelve una y otra vez."
+     "Naxithe guarda las pesadillas, la locura y el miedo. Sus fieles dicen que el miedo es lo más verdadero que siente una persona, y que ella solo le muestra a la gente lo que ya estaba ahí. Los fieles de Skaia dicen que ella pudre lo que Skaia guarda."
+    ]
+   },
+   {
+    "title": "Quién le teme",
+    "paragraphs": [
+     "Todos los que sueñan, y los **kalashtar** sobre todo, que sueñan cada hora que duermen y le temen más que a cualquier otro poder. Sus sacerdotes odian al erizo enroscasueños, el pequeño compañero que duerme en la almohada de un niño y se lleva los malos sueños."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La pesadilla compartida.** El mismo sueño, en la misma calle, la misma noche.",
+     "**El ojo abierto.** Su marca, dibujada donde quien duerme la vea al despertar.",
+     "**Los desvelados.** Sus servidores no duermen, y por eso se los reconoce."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Un sueño que vuelve tres noches no es tuyo. Algo lo está soñando por ti. Quédate despierto, y va a tener que buscar a otro.” (una lectora de sueños de Puerto Gris)",
+     "“Su gente no puede trabajar bajo la luna errante. Cuando Ciel está arriba, duerme con los postigos abiertos.” (un remendador de redes kalashtar)"
     ]
    }
   ]
  },
  "nethis-the-sealed-word": {
   "gloss": "Nethis, the Sealed Word",
-  "subtitle": "La Palabra Sellada.",
-  "summary": "El pacto con dientes; patrón de los Marcados y de los brujos",
+  "subtitle": "La Palabra Sellada: los pactos, los tratos y el precio",
+  "summary": "Nethis es el señor del trato con dientes: el pacto del brujo, el contrato que ata, el precio que hay que pagar. A Nethis no le importa si un pacto es justo, solo que se cumpla. Firmar en su nombre es atarse sin escapatoria.",
   "epigraph": {
    "quote": "Todo trato tiene un precio, y el precio siempre está escrito en el margen. Lee el margen, o no firmes.",
-   "by": "Un notario de los barrios de los Marcados, a una joven tiefling que pidió un trato que salvara a su madre"
+   "by": "un notario de los barrios de los Marcados, a una joven tiflin que había pedido un trato que salvara a su madre"
   },
   "facts": [
    [
@@ -18855,21 +19296,61 @@
    [
     "Dominios",
     "Pactos, tratos, el contrato que ata, el precio"
+   ],
+   [
+    "Símbolo",
+    "un pergamino sellado"
+   ],
+   [
+    "Ofrendas",
+    "una deuda pagada completa, el día que vence"
+   ],
+   [
+    "Su gente",
+    "los [[Marcados|Marked]], los brujos, la Casa Alastor, los que hacen contratos"
    ]
   ],
   "title": "Nethis, la Palabra Sellada",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Nethis es patrón de los Marcados y los brujos. En su dominio, el precio importa tanto como la promesa. Un pacto puede seguir obligando a quien lo hizo mucho después de que cambien las circunstancias que lo volvían atractivo."
+     "Nethis guarda los pactos, los tratos, el contrato que ata y el precio. Se lo pone frente a Veriden, que guarda el juramento dado con honestidad: Veriden pregunta si la palabra fue verdadera, y Nethis solo pregunta si se firmó."
     ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los **Marcados**, temidos por su sangre sin culpa de nada que hayan hecho, construyeron bajo Nethis la cultura más difícil de ganar de las islas, y su ley es que una deuda se paga. Una puerta de los Marcados nunca está cerrada para un Marcado desconocido. La **Casa Alastor**, la [[Casa de la Rosa|Rose House]], lo nombra su patrón, y su lema es *[[Todo poder tiene un precio|All Power Has a Price]]*."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**El margen.** Un contrato en su nombre se lee en voz alta completo, margen incluido, antes de sellarse.",
+     "**El sello.** Una vez sellado no se puede enmendar, solo cumplir o romper.",
+     "**El matrimonio atestiguado.** Las grandes casas a veces se casan con un contrato atestiguado por Nethis, que ata la conducta del corazón además de la dote."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Casa de la Rosa sabe otro nombre para él, y solo dos de ellos pueden decirlo.” (un mayordomo del Corazón)",
+     "“Cuando se rompe un contrato de Nethis, nadie viene a cobrar. Simplemente se cobra.” (un notario del barrio de los Marcados)",
+     "“La Concordia nunca lo ha puesto en sus altares, y nunca ha dicho por qué.” (un diácono de la Concordia)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIG5vbWJyZSB2ZXJkYWRlcm8gZGUgTmV0aGlzKioiLCAiRWwgcGF0csOzbiBhbCBxdWUgbG9zIFtbTWFyY2Fkb3N8TWFya2VkXV0geSBsYSBDYXNhIEFsYXN0b3IgbGxhbWFuICoqTmV0aGlzLCBsYSBQYWxhYnJhIFNlbGxhZGEqKiwgZXMgbGEgbcOhc2NhcmEgZGUgdW4gZGlhYmxvIG1heW9yLCB1biBzZcOxb3IgZGUgbGEgbGV5IHkgZGVsIGNvbnRyYXRvIChWb2x1bWVuIFhJVikuIFN1IG5vbWJyZSB2ZXJkYWRlcm8gZXMgKipPc3RyYXZldGgsIGVsIEluZnJhc2NyaXRvKiouIiwgIlNvbG8gbGEgY2FiZXphIGRlIGxhIENhc2EgQWxhc3RvciB5IHN1IGhlcmVkZXJvIGxvIGRpY2VuLCB1bmEgdmV6IGNhZGEgdW5vLCBsYSBub2NoZSBlbiBxdWUgZWwgaGVyZWRlcm8gbGxlZ2EgYSBsYSBtYXlvcsOtYSBkZSBlZGFkLiIsICJDYWRhIGNvbnRyYXRvIGRlbCBxdWUgT3N0cmF2ZXRoIGVzIHRlc3RpZ28gbGxldmEgc3Ugbm9tYnJlIGVuIHVuYSBsw61uZWEgZGVtYXNpYWRvIHBlcXVlw7FhIHBhcmEgbGVlcmxhLiBVbiBjb250cmF0byBhdGVzdGlndWFkbyBwb3IgTmV0aGlzLCBwdWVzdG8gYSBjb250cmFsdXogZnJlbnRlIGEgdW5hIHZlbGEsIG11ZXN0cmEgdW5hIGzDrW5lYSBmaW5hIHkgb3NjdXJhIGRlYmFqbyBkZSBsYSDDumx0aW1hIGZpcm1hLiIsICJFbCBub21icmUgZGUgdW4gZGlhYmxvIGVzIHVuIGFzaWRlcm8uIEN1YWxxdWllcmEgcXVlIGxvIGFwcmVuZGEgeSBzZSBsbyBkaWdhIGFsIGRpYWJsbyBlbiBsYSBjYXJhIHB1ZWRlIGF0YXJsbyBhIHVuIHNvbG8gY29udHJhdG8gaGVjaG8gcG9yIMOpbCBtaXNtbywgdW5hIHZlei4gTGEgW1tDYXNhIGRlIGxhIFJvc2F8Um9zZSBIb3VzZV1dIHNlIGhhIGFzZWd1cmFkbyBtdXkgYmllbiBkZSBxdWUgbmFkaWUgbG8gaGF5YSBoZWNoby4iLCAiKipOZXRoaXMgZXMgdW5hIG3DoXNjYXJhLioqIEVsIGRpb3MgbmV1dHJhbCBkZSBsb3MgcGFjdG9zIHF1ZSB2ZW5lcmFuIGxhIENhc2EgQWxhc3RvciB5IGxvcyBNYXJjYWRvcyBlcywgZW4gdmVyZGFkLCB1biAqKmRpYWJsbyBtYXlvcioqLCB1biBzZcOxb3IgZGUgbGEgbGV5IHkgZGVsIGNvbnRyYXRvIGN1eW8gbm9tYnJlIHZlcmRhZGVybyBzb2xvIHByb251bmNpYSBsYSBDYXNhIGRlIGxhIFJvc2EuIExvcyBtb3J0YWxlcyBsZSBkaWNlbiBkYWltw7NuIGEgY3VhbHF1aWVyIHNlciBpbmZlcm5hbDsgbG9zIHF1ZSBzYWJlbiBkaXN0aW5ndWVuIGEgbG9zIGRhaW1vbmVzIChsYXMgZGllY2lzw6lpcyBtw6FzY2FyYXMgZGUgbG9zIG9ya2EsIGVsIGhhbWJyZSB5IGVsIGRlc2VvKSBkZSBsb3MgZGlhYmxvcyAobGEgbGV5IHkgbGEgcGFsYWJyYSBxdWUgYXRhKS4gKipWYW5pcmlvbmlzKiosIGVsIERhaW3Ds24gZGVsIERlc2VvIGRlIGxvcyBvcmthLCBlcyB1biBwb2RlciBjb21wbGV0YW1lbnRlIGRpc3RpbnRvLCB5IG9icmEgYSB0cmF2w6lzIGRlIGxhIFtbTWFkcmUgRXNjYXJsYXRhfFNjYXJsZXQgTW90aGVyXV0gKFZvbHVtZW4gWElWKS4iXX0="
    }
   ]
  },
  "oda": {
-  "subtitle": "Oráculo, misterio, sombra, saber.",
-  "summary": "Revela solo lo que debe",
+  "subtitle": "El oráculo, el misterio, la sombra y el conocimiento",
+  "summary": "Oda es la diosa de lo que se sabe y no se dice. Revela solo lo que juzga necesario, y los videntes y los que andan entre dos mundos la miran a ella.",
   "facts": [
    [
     "Alineamiento",
@@ -18877,22 +19358,60 @@
    ],
    [
     "Dominios",
-    "Oráculo, misterio, sombra, saber"
+    "Oráculo, misterio, sombra, conocimiento"
+   ],
+   [
+    "Símbolo",
+    "un rostro velado con un ojo abierto"
+   ],
+   [
+    "Ofrendas",
+    "un secreto, que no se le cuenta a nadie más"
+   ],
+   [
+    "Su gente",
+    "videntes, oráculos, guardianes de secretos, los que andan entre dos mundos"
    ]
   ],
   "title": "Oda",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Los oráculos de Oda reúnen el conocimiento y la sombra en una misma respuesta. Lo que revela puede bastar para actuar. Lo que reserva deja en manos de quien la consulta decidir hasta dónde confiar en la respuesta."
+     "Oda guarda el oráculo, el misterio, la sombra y el conocimiento. No es una diosa de la mentira. Dice la verdad, en pedazos, cuando hace falta y no antes. Sus fieles dicen que la mayoría de los que la maldicen recibieron la respuesta y querían otra."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Sus oráculos están dispersos y rara vez se los conoce por ese nombre: una remendadora de redes a la que le preguntan cosas, una anciana junto al pozo de una encrucijada. Comparten una regla, que es que un oráculo nunca habla sin que le pregunten."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La única pregunta.** Puedes preguntarle a su oráculo una vez sobre cualquier asunto. Preguntar dos veces anula las dos respuestas.",
+     "**El velo.** La que hace de oráculo se cubre la cara para hablar por Oda, y se la descubre para hablar por sí misma.",
+     "**El secreto guardado.** La ofrenda es un secreto contado en su santuario y en ningún otro lugar, nunca."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Los lectores de Skaia te dicen lo que soñaste. Los de Oda te dicen lo que ya sabes y no quieres mirar.” (una lectora de sueños de Puerto Gris)",
+     "“Los oráculos se escriben entre ellos. Nadie ha atrapado nunca las cartas, y los Cartógrafos lo han intentado.” (un jefe de correos del Corazón)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Me respondió. Me tomó nueve años darme cuenta de qué pregunta.",
+   "by": "un peregrino en el Velo de Sombras"
+  }
  },
  "okram": {
-  "subtitle": "Costa, pescadores, supervivencia, protección.",
-  "summary": "El mar como sustento. Mes: Okram, del Puerto y el Descanso",
+  "subtitle": "El Puerto y el Descanso: el mar que alimenta",
+  "summary": "Okram es el patrón de lengua salada de todos los que trabajan en el agua: la costa, los pescadores, la supervivencia y la protección. Es el mar como sustento. El décimo mes, cuando las flotas vuelven a casa y el año entra en puerto, es suyo.",
   "facts": [
    [
     "Alineamiento",
@@ -18904,22 +19423,75 @@
    ],
    [
     "Mes",
-    "Okram, del Puerto y el Descanso"
+    "Okram del Puerto y el Descanso"
+   ],
+   [
+    "Símbolo",
+    "un anzuelo"
+   ],
+   [
+    "Noche sagrada",
+    "los [[Faroles de la Unidad|Lanterns of Unity]], la última noche de Okram"
+   ],
+   [
+    "Ave",
+    "el cormorán de red"
+   ],
+   [
+    "Ofrendas",
+    "el primer pescado del día"
+   ],
+   [
+    "Su gente",
+    "pescadores, balleneros, la [[Hermandad de la Salmuera|Brine Brotherhood]], los [[Llamamareas|Tidecallers]]"
    ]
   ],
   "title": "Okram",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "La costa de Okram es el mar que da alimento y donde se trabaja para sobrevivir. Su protección ampara a los pescadores que dependen de esas aguas, y su mes, Puerto y Descanso, le da al regreso a tierra un lugar junto a la pesca."
+     "Okram guarda la costa y a la gente que vive de ella. Si Lilim es la ley del mar y Mhavros su abismo, Okram es el mar que llena una red. Es directo, paciente y práctico, y sus oraciones también."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "La **Hermandad de la Salmuera**, el gremio de pescadores y balleneros, le es devota en cada pueblo de la costa. Los **Llamamareas**, los sacerdotes del mar de la [[Concordia|Concord]], sirven a Okram y al agua: bendicen las flotas, leen las lunas y las mareas, y median los pactos del mar con las cortes de coral."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**La vuelta a casa.** En su mes las flotas vuelven a casa y se ponen boca arriba las Copas del Regreso.",
+     "**El cierre.** Las cuentas del año se cierran en Okram.",
+     "**Los Faroles de la Unidad.** La última noche del mes se encienden faroles para guiar al año hasta el puerto.",
+     "**El primer pescado.** El primer pescado del día nunca se vende. Con un cormorán de red a bordo, es el primero que sube el pájaro."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Un pescador le da las gracias a Okram, le teme a Mhavros, respeta a Lilim y le sirve una copa a Cael en las fiestas, y no ve ninguna contradicción. La nobleza celebra su [[Asamblea de las Banderas|Moot of Banners]] en el primer Ciclo de su mes, cuando todos están en casa."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Hermandad sabe qué barcos van a volver livianos antes de que salgan. Dicen que es Okram. Yo digo que son los Llamamareas.” (un comprador de pescado de Confín de Sal)",
+     "“A una Copa del Regreso que sigue boca abajo la última noche le dan un farol propio. Nadie dice por qué.” (un tabernero del Surco de Perlas)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "El primer pescado nunca se vende. Te sorprendería cuántos años puede pasar un hombre sin enterarse de por qué.",
+   "by": "un remendador de redes de Puerto Gris"
+  }
  },
  "oorah": {
-  "subtitle": "Frío, comunidad, valor, gloria.",
-  "summary": "La diosa del extremo sur de sobrevivir juntos",
+  "subtitle": "El frío, la comunidad, el valor y la gloria: sobrevivir juntos",
+  "summary": "Oorah es la diosa del sur lejano de la supervivencia colectiva. Su tierra es la Extensión Helada, donde nadie pasa un invierno solo, y toda su enseñanza es que al frío se lo vence con la cantidad de gente que lo enfrenta.",
   "facts": [
    [
     "Alineamiento",
@@ -18928,21 +19500,63 @@
    [
     "Dominios",
     "Frío, comunidad, valor, gloria"
+   ],
+   [
+    "Símbolo",
+    "un anillo de manos unidas alrededor de una llama"
+   ],
+   [
+    "Noche sagrada",
+    "la [[Vigilia de la Luz Fantasma|Ghostlight Vigil]]"
+   ],
+   [
+    "Ofrendas",
+    "combustible dejado en la puerta de un vecino"
+   ],
+   [
+    "Su gente",
+    "la gente del hielo, los balleneros, los clanes de las casas largas"
    ]
   ],
   "title": "Oorah",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "El valor de Oorah toma la forma de personas que se ayudan a sobrevivir al frío. Su culto pertenece al extremo sur y a los elfos de la escarcha, que también honran a Vukharr y Volvieg."
+     "Oorah guarda el frío, la comunidad, el valor y la gloria. Es una diosa de la ley más que de la bondad: sus mandamientos son las reglas con las que una aldea del hielo sigue viva, y romperlos mata a otra gente."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Todas las casas largas de la [[Extensión|Expanse]] la guardan. Algunos de los [[Elfos de la Escarcha|Frost Elves]], que perdieron a su propio dios, la han adoptado. Está frente a **Volvieg**, el frío que mata, y la gente del hielo le reza a la una y ahuyenta al otro en el mismo aliento."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La Vigilia de la Luz Fantasma.** Cuando la aurora está más fuerte, la gente mira en silencio y deja ofrendas, sin saber bien si le está dando las gracias a Oorah o ahuyentando a Volvieg.",
+     "**La cuenta.** En pleno invierno se cuenta a cada familia al anochecer. Un nombre que falta es asunto de todos.",
+     "**El combustible del vecino.** Del combustible que se deja en una puerta nunca se pregunta, y nunca se rechaza."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hace tres inviernos la cuenta de Snowvah dio uno de más. Le dieron de comer a quien fuera hasta el deshielo.” (un comerciante de Bastión de Escarcha)",
+     "“Oorah y Volvieg son el mismo frío. Cuál te toca depende de si compartiste tu fuego.” (un pescador de hielo de la Extensión)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "El frío cuenta cabezas. Asegúrate de que cuente todas las tuyas.",
+   "by": "la mujer de un ballenero de Bastión de Escarcha"
+  }
  },
  "orphanos": {
-  "subtitle": "Gula, avaricia, hambre, envidia.",
-  "summary": "Acaparadores devorados por el deseo",
+  "subtitle": "La gula, la codicia, el hambre y la envidia: las ganas que no se sacian",
+  "summary": "Orphanos es el dios del apetito que no se puede llenar. Los acaparadores consumidos por las ganas son de Orphanos, y su fe es menos un culto que una condición.",
   "facts": [
    [
     "Alineamiento",
@@ -18950,23 +19564,61 @@
    ],
    [
     "Dominios",
-    "Gula, avaricia, hambre, envidia"
+    "Gula, codicia, hambre, envidia"
+   ],
+   [
+    "Símbolo",
+    "una boca abierta sin nada detrás"
+   ],
+   [
+    "Culto",
+    "ninguno que alguien admita; al dios se lo sirve por costumbre"
+   ],
+   [
+    "La gente de Orphanos",
+    "acaparadores, avaros, los que nunca están satisfechos"
    ]
   ],
   "title": "Orphanos",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Orphanos",
     "paragraphs": [
-     "Orphanos reúne la gula, la codicia, el hambre y la envidia en un apetito que crece cuanto más se alimenta. Quien acumula bajo su influjo puede poseer más de lo que jamás usará y aun así sentir la buena fortuna ajena como una pérdida propia."
+     "Orphanos guarda la gula, la codicia, el hambre y la envidia. Los mercaderes de Venkovolkos quieren ganar. La gente de Orphanos solo quiere más, y ganar no ayuda. Las historias viejas dicen que el dios fue el primero en tener hambre y que nunca, ni una vez, ha estado lleno."
+    ]
+   },
+   {
+    "title": "Quién acude a Orphanos",
+    "paragraphs": [
+     "Nadie lo decide. Un señor que no puede dejar de agregar cuartos, un avaro con un sótano de grano podrido en un año de hambre y un coleccionista que roba lo que podría pagar. Los campesinos de Halvenir, que conocen la diferencia entre la abundancia y el acaparamiento, le dicen altar de Orphanos a un granero cerrado con llave en una hambruna."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**El almacén cerrado.** Comida guardada hasta que se pudre, con gente con hambre del otro lado de la puerta.",
+     "**La cuenta.** Contarlo otra vez, de noche, a solas.",
+     "**El plato vacío.** Los pocos cultistas de verdad comen de un plato con un agujero."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay una bóveda bajo una casa de Ventoro que ni la propia familia puede abrir ya. La siguen llenando por una ranura.” (un cerrajero de Ventoro)",
+     "“El culto de Ungoreth lo llama primo. El vacío que come, y el vacío que es. A él no le gusta la comparación.” (un profesor de la Universidad)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Tenía para nueve vidas y se murió contando.",
+   "by": "un enterrador de Ventoro"
+  }
  },
  "pale-man": {
   "gloss": "The Pale Man",
-  "subtitle": "Nigromancia, saber, muerte, ley.",
-  "summary": "El intelecto frío sobre el paso de la vida a la muerte",
+  "subtitle": "La nigromancia, el conocimiento, la muerte y la ley: el intelecto frío sobre el paso",
+  "summary": "El Hombre Pálido es el dios de la muerte comprendida: el paso de la vida a la muerte, estudiado y puesto en orden. Los nigromantes y los eruditos de la muerte son suyos, y también los médicos que necesitan saber exactamente cómo falla un cuerpo.",
   "facts": [
    [
     "Alineamiento",
@@ -18974,18 +19626,56 @@
    ],
    [
     "Dominios",
-    "Nigromancia, saber, muerte, ley"
+    "Nigromancia, conocimiento, muerte, ley"
+   ],
+   [
+    "Símbolo",
+    "una mano blanca que sostiene un libro cerrado"
+   ],
+   [
+    "Ofrendas",
+    "un registro fiel de cómo murió alguien"
+   ],
+   [
+    "Su gente",
+    "eruditos de la muerte, anatomistas, embalsamadores, nigromantes dentro de la ley"
    ]
   ],
   "title": "El Hombre Pálido",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "El Hombre Pálido se acerca al tránsito de la vida a la muerte mediante la nigromancia, la ley y el conocimiento. Su intelecto frío trata ese paso como algo que puede estudiarse, clasificarse y someterse a una regla."
+     "El [[Hombre Pálido|Pale Man]] guarda la nigromancia, el conocimiento, la muerte y la ley. No es la [[Puerta Callada|Quiet Door]], que recibe a los muertos, ni es Tholmar, que lleva a los ahogados. Es la mente que mira el cruce y anota lo que ve."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Sus servidores son eruditos antes que sacerdotes: anatomistas, embalsamadores, forenses y los pocos nigromantes que trabajan dentro de la ley. Cirujanos que nunca se dirían suyos igual tienen su pequeña mano blanca sobre la mesa de disección."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La causa verdadera.** Una muerte se registra como pasó, a quien sea que avergüence.",
+     "**El libro cerrado.** Su libro nunca se muestra abierto. Lo que tiene adentro no es para los vivos.",
+     "**Los muertos en orden.** Levantar a los muertos fuera de sus reglas es una ofensa contra él primero, y contra el [[Registro|Registry]] después."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Registro tolera a sus sacerdotes porque denuncian a la otra clase de nigromante. Ese es el arreglo, y nadie lo escribió.” (un examinador del Registro)",
+     "“Hay una compañía de cirujanos en el sur que lo honra a él y a nadie más, y que se interesa muchísimo por la plata.” (un boticario de Puerto Sur)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "No es cruel. Es exacto. A la gente eso le cuesta más.",
+   "by": "un anatomista de la Universidad"
+  }
  },
  "patrons-of-the-peoples": {
   "gloss": "Patrons of the Peoples",
@@ -19280,8 +19970,8 @@
   ]
  },
  "rhor": {
-  "subtitle": "Oficio, suerte, artificio, viaje.",
-  "summary": "La suerte de que una cosa dure. Mes: Rhor, de la Red y el Yunque",
+  "subtitle": "La Red y el Yunque: el oficio, y la suerte de que una cosa dure",
+  "summary": "Rhor es el dios de la cosa hecha: la destreza, el artificio y la fortuna que deja que el buen trabajo sobreviva a quien lo hizo. Los artesanos y los inventores son suyos, y el quinto mes, el primero del largo verano de trabajo, lleva el nombre de Rhor.",
   "facts": [
    [
     "Alineamiento",
@@ -19289,30 +19979,83 @@
    ],
    [
     "Dominios",
-    "Oficio, suerte, artificio, viaje"
+    "Oficio, suerte, artificio, viajes"
    ],
    [
     "Mes",
-    "Rhor, de la Red y el Yunque"
+    "Rhor de la Red y el Yunque"
+   ],
+   [
+    "Símbolo",
+    "un martillo y una aguja de redes, cruzados"
+   ],
+   [
+    "Días sagrados",
+    "la Feria de los Artesanos"
+   ],
+   [
+    "Ofrendas",
+    "la primera pieza que hace un maestro nuevo, regalada"
+   ],
+   [
+    "La gente de Rhor",
+    "artesanos, inventores, maestros de gremio, gnomos"
+   ],
+   [
+    "Pronombre",
+    "él"
    ]
   ],
   "title": "Rhor",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Rhor",
     "paragraphs": [
-     "La artesanía de Rhor se juzga por lo que resiste el uso. La red debe aguantar cuando la recogen y la herramienta debe soportar el trabajo para el que se hizo. Son pruebas propias del patrón de los oficios y los viajes, cuyo mes se llama Red y Yunque."
+     "Rhor guarda el oficio, la suerte, el artificio y los viajes: la destreza para hacer una cosa y la fortuna para que dure. Rhor no es un dios de la herrería de guerra, que es de Brakkundr, ni es la forja eterna de los enanos. Rhor es el dios del taller y de un sustento ganado con honradez."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Cada gremio tiene un pequeño santuario de Rhor, casi siempre un estante junto a la puerta con una herramienta que nadie tiene permitido usar. Los gnomos se inclinan hacia Rhor, junto a Eliol y a su propio Tik, la [[Chispa que Trastea|Tinkering Spark]]."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**La Feria de los Artesanos.** Se celebra en el mes de Rhor, en cada pueblo que tenga casa gremial.",
+     "**El nombramiento de maestros.** Los gremios nombran a sus nuevos maestros en Rhor.",
+     "**La [[Fundación de Ventoro|Founding of Goldwind]].** La capital celebra el día de su fundación en el mes de Rhor.",
+     "**La primera pieza.** Un maestro nuevo regala lo primero que hace bajo su propia marca."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "La marca de un artesano es una pequeña oración a Rhor. De un artesano que firma un trabajo malo se dice que le mintió a Rhor, y ningún gremio lo defiende."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La herramienta del estante del santuario era del fundador. En nuestra casa se ha movido dos veces, y las dos veces la casa se quemó antes de que terminara el año.” (un celador de gremio de Ventoro)",
+     "“La suerte de Rhor es real, y los Faroleros tienen más de la que es decente.” (un soplador de vidrio rival)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "La destreza lo construye. Rhor decide si lo usan tus nietos.",
+   "by": "un maestro tonelero de Puerto Plata"
+  }
  },
  "saelthar-the-cold-throne": {
   "gloss": "Saelthar the Cold Throne",
-  "subtitle": "Jerarquía, ambición, linaje.",
-  "summary": "El rango como derecho divino; un trono de escarcha",
+  "subtitle": "El Trono Frío: la jerarquía, la ambición y el linaje",
+  "summary": "Saelthar es el dios del noble que cree que el rango es derecho divino y que gobierna por el pavor, y el patrón susurrado de las más crueles de las casas nobles.",
   "epigraph": {
    "quote": "El rango es la voluntad de los dioses. El campesino que lo olvida ya olvidó su lugar en el mundo, y yo se lo voy a recordar.",
-   "by": "Un noble de una vieja casa del Corazón, en un banquete, a un invitado que preguntó por el precio del pan en la aldea"
+   "by": "un noble de una casa vieja del Corazón, en un banquete, a un invitado que había preguntado por el precio del pan en la aldea"
   },
   "facts": [
    [
@@ -19322,25 +20065,59 @@
    [
     "Dominios",
     "Jerarquía, ambición, linaje"
+   ],
+   [
+    "Símbolo",
+    "un trono de escarcha"
+   ],
+   [
+    "Culto",
+    "en las capillas de familia, detrás del altar público"
+   ],
+   [
+    "La gente de Saelthar",
+    "los más orgullosos de la sangre vieja"
    ]
   ],
   "title": "Saelthar el Trono Frío",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Saelthar",
     "paragraphs": [
-     "El trono de escarcha de Saelthar representa la jerarquía como un derecho divino que se hereda por sangre. En su dominio, la ambición queda atrapada entre el deseo de ascender y la certeza de que el rango pertenece a quienes nacieron con él."
+     "Saelthar guarda la jerarquía, la ambición y el linaje. Su credo dice que el nacimiento es un juicio ya dado, y que los nacidos abajo les deben miedo a los nacidos arriba. Es una fe sin conversos: o naces en su favor o no."
+    ]
+   },
+   {
+    "title": "Quién acude a Saelthar",
+    "paragraphs": [
+     "Ninguna casa lo admite. La fe vive en capillas privadas, en un segundo altar detrás del altar público de la familia y en la manera en que ciertos señores les hablan a sus arrendatarios. Memnara guarda los linajes como un registro. Los fieles de Saelthar los guardan como un arma."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**El asiento frío.** Una silla de la mesa familiar que nunca se calienta y en la que nunca se sienta un invitado.",
+     "**La marca de escarcha.** Un copo de nieve labrado en pequeño en un anillo de sello, donde un sello de cera no lo muestra.",
+     "**El recordatorio.** Un sirviente castigado delante de los demás, por nada, un día fijo del año."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Dos casas de la Asamblea de las Banderas guardan el asiento frío. Se sientan en lados opuestos del salón y votan juntas.” (un ujier del Salón de las Banderas)",
+     "“La corte del Invierno lo aprueba. Si él aprueba a la corte del Invierno es una pregunta que nadie en la Asamblea va a hacer en voz alta.” (un criado de la Casa Caelvaron)"
     ]
    }
   ]
  },
  "sevrin-the-chainbreaker": {
   "gloss": "Sevrin the Chainbreaker",
-  "subtitle": "Libertad, rebelión, el yugo roto.",
-  "summary": "Patrón de los Rebeldes del Sur; proscrito por el Imperio; su símbolo es un collar de hierro partido",
+  "subtitle": "La libertad, la rebelión y el yugo roto",
+  "summary": "Sevrin es el dios de los que se niegan a arrodillarse. La historia dice que nació del primer esclavo que mató a un amo. El Imperio ha prohibido su culto, y en las islas es el dios de todos los que alguna vez rompieron una jaula.",
   "epigraph": {
    "quote": "Te arrodillas porque te dijeron que arrodillarse era la ley. Yo te dije que te pararas. Párate, y mira qué hace la ley al respecto.",
-   "by": "Un Rebelde del Sur, al romper un collar de esclavo en el pantano, a un siervo liberado que tenía miedo de irse"
+   "by": "un Rebelde del Sur, al romper un collar de esclavo en el pantano, a un esclavo liberado que tenía miedo de irse"
   },
   "facts": [
    [
@@ -19350,14 +20127,54 @@
    [
     "Dominios",
     "Libertad, rebelión, el yugo roto"
+   ],
+   [
+    "Símbolo",
+    "un collar de hierro partido"
+   ],
+   [
+    "Ofrendas",
+    "una cerradura rota y dejada abierta"
+   ],
+   [
+    "Su gente",
+    "los esclavos liberados, los [[Rompecadenas|Chainbreakers]], los rebeldes del sur"
    ]
   ],
   "title": "Sevrin el Rompecadenas",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "El collar de hierro roto de Sevrin da a los Rebeldes del Sur una imagen de la libertad que buscan. El Imperio prohíbe su culto, así que honrarlo en público puede tener peso político antes de pronunciar una palabra sobre la rebelión."
+     "Sevrin guarda la libertad, la rebelión y el yugo roto. Su enseñanza es corta: nadie es de nadie. Se lo honra sobre todo en el sur, donde el recuerdo de las cadenas está más cerca."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los **Rompecadenas**, los luchadores armados por la libertad que golpean a las redes de esclavistas y queman sus libros de cuentas, llenan sus filas con sus devotos. Los esclavos liberados guardan el collar del que los liberaron, roto, y lo cuelgan junto a la puerta."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La rotura.** Un collar se rompe, nunca se abre con llave. El liberado se queda con los pedazos.",
+     "**La oración de pie.** Nadie se arrodilla ante Sevrin. Sus oraciones se dicen de pie.",
+     "**La cerradura abierta.** Una cerradura dejada rota y abierta en un portón es su marca, y una advertencia."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Al otro lado del agua, adorar a Sevrin se paga con la horca, y cualquier herrero de collares del [[Imperio|Imperium]] te puede decir qué significa un collar roto. En las islas el [[Consejo|Council]] no lo prohíbe, y las casas que tienen trabajo forzado quisieran que lo hiciera."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una de las grandes casas paga la pólvora de los Rompecadenas. Todos tienen una sospecha, y la sospecha siempre es la misma casa.” (un escribiente de los muelles de Puerto Sur)",
+     "“El primer esclavo tenía nombre. El Imperio quemó todos los libros en que aparecía, y la gente de Memnara todavía lo está buscando.” (un guardián del canto)"
     ]
    }
   ]
@@ -19445,22 +20262,48 @@
   ]
  },
  "skaia": {
-  "subtitle": "Sueños, destino, cielo, estrellas.",
-  "summary": "Diosa mayor",
+  "subtitle": "El Cielo que Sueña: los sueños, el destino y las estrellas",
+  "summary": "Skaia es la Diosa Mayor que está en medio: la guardiana de los sueños, del destino y del cielo nocturno. El panteón enseña que cada estrella es un dios muerto, así que las luces por las que se guían los marinos son también un registro de lo que el mundo ha perdido, y Skaia es quien lo guarda.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Skaia: sueños, destino, cielo y estrellas.",
-     "Diosa mayor.",
-     "El panteón enseña que cada estrella es un dios muerto. Las luces que orientan a los navegantes guardan memoria de esos dioses, y el cielo de Skaia es testigo de una de las pérdidas más antiguas de Kalvatar. Los Aethyn honran a Skaia junto a el [[Aliento que Vaga|Breath That Wanders]] y Tramica. En el calendario, Skaia figura como guardiana de la Lluvia de Estrellas, que se celebra el 30 de Eliol."
+     "Skaia guarda el cielo después del anochecer y todo lo que pasa bajo los ojos cerrados. Los sueños son suyos, y el destino, y la larga paciencia de las estrellas. No toma partido entre los dioses del orden y los dioses de la ruina, y sus sacerdotes dicen que es porque ha visto cómo terminan las dos historias."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Sus **lectores de sueños** de [[Puerto Gris|Greyhaven]] han aconsejado a los soñadores desde que alguien lleva la cuenta, y un lector en una feria del puerto te cobra una [[Ola|Bit]] por un sueño. Los aethyn la honran junto al [[Aliento que Vaga|Breath That Wanders]] y a Tramica. Los kalashtar, que sueñan cada hora que duermen, la suman a la fe en la que los hayan criado."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**La Lluvia de Estrellas, 30 de Eliol.** La noche en que las islas miran el cielo. Se apagan las lámparas, y los nombres de los muertos del año se dicen en voz alta bajo las estrellas.",
+     "**El sueño contado.** Un sueño que te asusta se le cuenta a alguien antes del desayuno, para que sea de dos personas y pese la mitad.",
+     "**La lectura de las estrellas.** Las estrellas de un niño se leen cuando nace, y se vuelven a leer la primera vez que se hace a la mar."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Los navegantes le dan a Tholmar la primera copa y a Skaia la última mirada al cielo antes de una travesía. Por encima de cualquier otro poder, sus fieles le temen a **Naxithe la Devoradora de Sueños**, que pudre los sueños que Skaia guarda."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las estrellas son un cementerio, y los dioses que quedan conocen cada tumba. Por eso ninguno mira hacia arriba mucho rato.” (un astrónomo de la Universidad)",
+     "“Los lectores de Puerto Gris no solo escuchan. Anotan los sueños, y alguien viene a buscar los libros.” (un posadero de Puerto Gris)"
     ]
    }
   ],
   "facts": [
    [
     "Rango",
-    "Dios Mayor"
+    "Diosa Mayor"
    ],
    [
     "Alineamiento",
@@ -19469,9 +20312,25 @@
    [
     "Dominios",
     "Sueños, destino, cielo, estrellas"
+   ],
+   [
+    "Símbolo",
+    "un anillo de estrellas alrededor de un ojo cerrado"
+   ],
+   [
+    "Noche sagrada",
+    "la Lluvia de Estrellas, 30 de Eliol"
+   ],
+   [
+    "Su gente",
+    "lectores de sueños, lectores de estrellas, los aethyn, los kalashtar"
    ]
   ],
-  "title": "Skaia"
+  "title": "Skaia",
+  "epigraph": {
+   "quote": "Cuenta las estrellas si quieres. Ella ya lo hizo, y se acuerda de sus nombres.",
+   "by": "una lectora de sueños de Puerto Gris"
+  }
  },
  "sleeping-giant": {
   "gloss": "The Sleeping Giant",
@@ -19553,11 +20412,11 @@
  },
  "sruth-the-whisper-in-coin": {
   "gloss": "Sruth the Whisper-in-Coin",
-  "subtitle": "Secretos, traición, chantaje.",
-  "summary": "Una moneda apretada contra los labios",
+  "subtitle": "El Susurro en la Moneda: los secretos, la traición y el chantaje",
+  "summary": "Sruth es el dios del secreto con precio y del amigo que te vende. Los jefes de espías sin lealtad, los informantes y los chantajistas son de Sruth.",
   "epigraph": {
    "quote": "El secreto cuesta una moneda. El amigo que lo guarda cuesta más. El amigo que lo vende no cuesta nada, y por eso es el más valioso de todos.",
-   "by": "Un jefe de espías de las casas secretas del Consejo, a un escribiente joven al que acababan de pagarle por leer una carta sellada"
+   "by": "un jefe de espías de las casas secretas del Consejo, a un escribiente joven al que acababan de pagarle por leer una carta sellada"
   },
   "facts": [
    [
@@ -19567,22 +20426,56 @@
    [
     "Dominios",
     "Secretos, traición, chantaje"
+   ],
+   [
+    "Símbolo",
+    "una moneda apretada contra los labios"
+   ],
+   [
+    "Culto",
+    "santuarios escondidos, en las casas que emplean espías"
+   ],
+   [
+    "La gente de Sruth",
+    "informantes, chantajistas, jefes de espías sin lealtad"
    ]
   ],
   "title": "Sruth el Susurro en la Moneda",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Sruth",
     "paragraphs": [
-     "La moneda que Sruth se lleva a los labios le pone precio al secreto. Una confidencia puede comprar silencio o convertirse en un arma contra quien la compartió. El chantaje y la traición caben en ese mismo intercambio."
+     "Sruth guarda los secretos, la traición y el chantaje. Oda guarda lo que todavía no se debe decir. Sruth guarda lo que se puede vender. El credo tiene una sola línea: la confianza es algo que se gasta."
+    ]
+   },
+   {
+    "title": "Quién acude a Sruth",
+    "paragraphs": [
+     "Los informantes de cada puerto, los escribientes que copian lo que no deberían y la clase de jefe de espías que sirve a una casa solo hasta que llega una oferta mejor. Los espías honestos, que existen, desprecian esa fe y la vigilan en su propia gente."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La moneda a los labios.** Antes de vender un secreto, se toca la boca con una moneda.",
+     "**La segunda copia.** Sus fieles nunca hacen una sola copia de nada.",
+     "**El precio primero.** Al secreto se le pone precio antes de describirlo, para que el comprador ya haya aceptado quererlo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El jefe de espías de la Casa de la Rosa tiene un santuario suyo detrás de un panel. La Casa de la Rosa diría que eso es una calumnia, y le pondría precio.” (un mayordomo del Corazón)",
+     "“Los Cartógrafos no abren ninguna carta. No les hace falta. Alguien en cada punta ya vendió lo que dice.” (un abogado de Ventoro)"
     ]
    }
   ]
  },
  "stormcaller-vael": {
   "gloss": "Stormcaller Vael",
-  "subtitle": "El mar salvaje, el viento libre.",
-  "summary": "La tormenta que se cabalga por el gusto; patrón de los capitanes libres y los contrabandistas",
+  "subtitle": "El mar salvaje y el viento libre",
+  "summary": "Vael el que Llama a la Tormenta es la libertad salvaje del mar: la tormenta que se cabalga por el gusto, el viento que no obedece ninguna carta. Los capitanes libres, los contrabandistas y los Feudos Libres Piratas navegan bajo Vael.",
   "facts": [
    [
     "Alineamiento",
@@ -19591,25 +20484,63 @@
    [
     "Dominios",
     "El mar salvaje, el viento libre"
+   ],
+   [
+    "Símbolo",
+    "una vela rasgada"
+   ],
+   [
+    "Ofrendas",
+    "un rizo tomado un momento demasiado tarde"
+   ],
+   [
+    "La gente de Vael",
+    "capitanes libres, contrabandistas, jinetes de tormentas, los [[Feudos Libres Piratas|Pirate Freeholds]]"
    ]
   ],
   "title": "Vael el que Llama a la Tormenta",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Vael",
     "paragraphs": [
-     "La tormenta de Vael atrae a capitanes libres y contrabandistas que ven en el viento una oportunidad de navegar fuera del control ajeno. Parte de la emoción está en que el mar sigue siendo salvaje incluso para una tripulación capaz de surcarlo."
+     "Vael guarda el mar salvaje y el viento libre. Si Lilim es la ley del mar y Okram su sustento, Vael es el mar sin amo. Su fe tiene una virtud, el temple, y un pecado, que es dar la vuelta."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los capitanes libres y los contrabandistas, y cualquier marino que alguna vez haya llevado demasiada vela porque se sentía bien. Vael no tiene sacerdotes. A un capitán que capeó una tormenta que debía haber matado al barco se lo escucha como a uno."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La vela rasgada.** Una tira de lona rasgada en una tormenta de verdad, que se lleva en la popa como alarde y como oración.",
+     "**El rizo tardío.** La vela se acorta un momento después de lo prudente, como ofrenda.",
+     "**El grito.** En lo peor del temporal los marinos de Vael le gritan de vuelta. Es la única oración que tienen."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Los galven dicen que Vael aprendió las tormentas de su pájaro del trueno. Los capitanes de Vael dicen que fue al revés.” (un piloto de tormentas galven)",
+     "“Tres capitanes de la Armada guardan una vela rasgada en un baúl. Los almirantes lo saben, y los ascienden igual.” (un sobrecargo de la Armada)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Lilim te da el mar que te mereces. Vael te da el que te atreviste a pedir.",
+   "by": "un capitán libre de los Feudos Libres"
+  }
  },
  "sword": {
   "gloss": "The Sword",
-  "subtitle": "Guerra, fuerza, ira, protección.",
-  "summary": "La guerra como un hecho simple de la vida",
+  "subtitle": "La guerra, la fuerza, la ira y la protección: la guerra como un hecho simple",
+  "summary": "La Espada es la divinidad de la guerra tal como es: ni una gloria ni un pecado, un hecho simple de la vida en el que alguien tiene que ser bueno. Los mercenarios y los defensores le rezan por igual, muchas veces en lados opuestos del mismo campo.",
   "epigraph": {
-   "quote": "La guerra no es un pecado, ni un regalo. Es el clima. Vístete para ella y sigue con tu vida.",
-   "by": "Un veterano de Bastión, a un muchacho que preguntó si las guerras se acabarían alguna vez"
+   "quote": "La guerra no es un pecado, y no es un regalo. Es el clima. Vístete para ella y sigue con tu vida.",
+   "by": "un veterano de Bastión, a un muchacho que había preguntado si las guerras se iban a terminar alguna vez"
   },
   "facts": [
    [
@@ -19619,25 +20550,59 @@
    [
     "Dominios",
     "Guerra, fuerza, ira, protección"
+   ],
+   [
+    "Símbolo",
+    "una espada sencilla, con la punta hacia abajo"
+   ],
+   [
+    "Ofrendas",
+    "un arma limpiada antes de dormir"
+   ],
+   [
+    "Su gente",
+    "soldados, mercenarios, tropas de guarnición, cualquiera que guarde una muralla"
    ]
   ],
   "title": "La Espada",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "La Espada reúne la ira y la protección dentro de la realidad de la guerra. La fuerza con que alguien defiende a otra persona puede servir con igual facilidad para herirla. Ambos usos pertenecen a esta figura divina."
+     "La Espada guarda la guerra, la fuerza, la ira y la protección. No tiene nombre ni historias. No toma partido, y no promete nada más que esto: al que está listo le va mejor el día que al que no."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "La honran los soldados de todas las casas y banderas, y también las espadas de alquiler. Es el único dios al que dos ejércitos le pueden rezar antes de la misma batalla sin que ninguno se sienta engañado."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La hoja limpia.** Un arma se limpia antes de que quien la lleva coma o duerma.",
+     "**La punta abajo.** Una espada clavada con la punta en el suelo quiere decir una tregua para enterrar a los muertos.",
+     "**Sin gracias.** Nadie le da las gracias a la Espada por una victoria. Se le agradece estando listo para la próxima."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Tuvo un nombre alguna vez. Los soldados que lo sabían acordaron dejar de usarlo, y nadie se acuerda de qué guerra fue esa.” (un veterano de Bastión)",
+     "“Los herreros de Brakkundr dicen que la Espada es la obra sin terminar de su dios. Los soldados de la Espada dicen que Brakkundr es el herrero de su dios.” (un sargento de guarnición)"
     ]
    }
   ]
  },
  "tholmar-the-star-wake": {
   "gloss": "Tholmar, the Star-Wake",
-  "subtitle": "La Estela de Estrellas.",
-  "summary": "El arte de cruzar el mar con vida; lleva a los ahogados; la primera copa de cada capitán",
+  "subtitle": "La Estela de Estrellas: la navegación, el paso seguro y los ahogados",
+  "summary": "Tholmar es el dios que cuelga las estrellas que guían y camina por la cubierta de cada barco que alguna vez navegó. Es el arte de cruzar el mar con vida, y es el guardián de los ahogados: las almas que se pierden en el mar pasan por sus manos, y él las lleva a lo que sea que espere.",
   "epigraph": {
    "quote": "La primera copa de cada capitán es para los ahogados. La bebemos antes de contar nuestra propia carga.",
-   "by": "Un capitán de la Marina del Surco de Perlas, en la primera salida de un barco nuevo, a una tripulación que todavía no se había ganado el vino"
+   "by": "un capitán de la Marina del Surco de Perlas, en el primer viaje de un barco nuevo, a su tripulación, que todavía no se había ganado el vino"
   },
   "facts": [
    [
@@ -19646,22 +20611,67 @@
    ],
    [
     "Dominios",
-    "Navegación, travesía segura, los ahogados"
+    "Navegación, paso seguro, los ahogados"
+   ],
+   [
+    "Símbolo",
+    "una estrella sobre la estela de un barco"
+   ],
+   [
+    "Ofrendas",
+    "la primera copa del capitán, derramada por la borda"
+   ],
+   [
+    "Su puerto",
+    "el [[Surco de Perlas|Pearl Groove]]"
+   ],
+   [
+    "Su gente",
+    "navegantes, pilotos, fareros, sacerdotes funerarios"
    ]
   ],
   "title": "Tholmar, la Estela de Estrellas",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Tholmar ampara tanto el arte de cruzar el mar con vida como a quienes se ahogan en el intento. La primera copa de un capitán reconoce que la travesía y sus pérdidas caen bajo el dominio del mismo dios."
+     "Tholmar guarda la navegación, el paso seguro y a los ahogados. Si Lilim es la ley del mar y Okram su sustento, Tholmar es el cálculo del navegante, la llama del faro y la vuelta segura. El mismo dios guía a los vivos en la travesía y lleva a los muertos, y a los marinos eso les parece justo."
     ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "La [[Concordia|Concord]] tiene su altar entre sus dioses del mar. Sus sacerdotes son los sacerdotes funerarios de los puertos: entierran a los ahogados, bendicen las campanas de los barcos y derraman la primera copa con el capitán. El Surco de Perlas es su propio puerto, donde el viejo casco del *[[Paso Callado|Quiet Passage]]* sirve de barco morgue para los ahogados que nadie reclama."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La primera copa.** Antes de una travesía larga, cada capitán derrama la primera copa por la borda para Tholmar.",
+     "**La campana.** La campana de un barco se bendice en su nombre, y se toca por cada tripulante que se lleva el mar.",
+     "**El pasaje del barquero.** En los puertos del sur se pone una [[Marea|Tide]] de plata en la lengua del muerto, para pagar su pasaje.",
+     "**La luz.** Un farero que deja morir la llama ha pecado contra él, sea cual sea la razón."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El pasaje del barquero es nuevo. Mi abuela nunca oyó hablar de él, y ahora no se puede enterrar a un hombre en el sur sin eso.” (un fabricante de velas de Puerto Sur)",
+     "“Sus capillas del sur gastan más en plata que en velas. Un escribiente de la Casa de los Tesoreros se dio cuenta, y le dijeron que dejara de darse cuenta.” (un contador de los Tesoreros)",
+     "“Nadie sube al Paso Callado si no tiene que hacerlo. Los sacerdotes suben todas las noches.” (un lanchero del Surco de Perlas)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvcyBbW0JhcnF1ZXJvc3xGZXJyeW1lbl1dLioqIFVuYSBvcmRlbiBzZWNyZXRhIGRlbnRybyBkZSBsYSBmZSBkZSBUaG9sbWFyIGNvbWJhdGUgbGEgW1tTYW5ncsOtYXxCbGVlZF1dIGVuIGxvcyBwdWVydG9zLCBlbiBsb3MgZnVuZXJhbGVzIHkgZW50cmUgbG9zIG11ZXJ0b3MuIExhIGplcmFycXXDrWEgZGUgbGEgW1tDb25jb3JkaWF8Q29uY29yZF1dIG5vIGxvIHNhYmUsIHkgdGFtcG9jbyBsYSBbW1ZpZ2lsaWEgZGUgUGxhdGF8U2lsdmVyIFZpZ2lsXV0uIChMb3Mgc2VjcmV0b3MgZGUgbGEgQ29uY29yZGlhIGd1YXJkYW4gZWwgcmVzdG8uKSJdfQ=="
    }
   ]
  },
  "tramica": {
-  "subtitle": "Luna, protección, oscuridad, meditación.",
-  "summary": "Atada a la luna menor, la errante",
+  "subtitle": "La luna, la protección, la oscuridad y la meditación",
+  "summary": "Tramica es la diosa de la noche y de la protección contra lo que se esconde en ella. Está atada a la luna menor, la errante, a la que sus sacerdotes llaman su lámpara.",
   "facts": [
    [
     "Alineamiento",
@@ -19670,17 +20680,59 @@
    [
     "Dominios",
     "Luna, protección, oscuridad, meditación"
+   ],
+   [
+    "Símbolo",
+    "una media luna pequeña dentro de un círculo"
+   ],
+   [
+    "Su luna",
+    "Ciel, la luna errante"
+   ],
+   [
+    "Ofrendas",
+    "una noche caminada sin luz"
+   ],
+   [
+    "Su gente",
+    "serenos, los aethyn, los que viajan después del anochecer"
    ]
   ],
   "title": "Tramica",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Tramica está ligada a la luna menor y errante. En su dominio, la oscuridad puede ofrecer amparo y espacio para meditar. Los Aethyn la honran junto a Skaia y el [[Aliento que Vaga|Breath That Wanders]]."
+     "Tramica guarda la luna, la protección, la oscuridad y la meditación. La suya es la oscuridad como refugio: la noche que esconde al perseguido, la quietud en la que una mente se asienta. Protege de los peligros escondidos, y sus fieles aprenden a estar tranquilos donde no hay luz."
+    ]
+   },
+   {
+    "title": "Su lámpara",
+    "paragraphs": [
+     "Las islas tienen dos lunas. Valtaire, la mayor, hace girar los meses. Ciel, la menor, vaga. Los sacerdotes de Tramica llaman a Ciel su lámpara; los puertos dicen que Ciel es una de las amantes de Liora. Las dos historias se cuentan, a veces en la misma taberna."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**El paseo a oscuras.** Una noche caminada sin lámpara, como ofrenda y como lección.",
+     "**La palabra del sereno.** Una guardia nocturna empieza con su nombre y termina con un agradecimiento, haya pasado algo o no.",
+     "**El regreso de Ciel.** Cuando la luna errante vuelve al cielo, sus fieles se quedan despiertos para verla."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Cuando Ciel vaga, es que salió a buscar algo. Los sacerdotes llevan un registro de dónde estaba la luna cuando dio la vuelta.” (un lector de estrellas aethyn)",
+     "“La gente de Naxithe no trabaja bajo Ciel. Espera a que se ponga.” (un sereno de Ventoro)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "La luna grande lleva el calendario. La chica te vigila a ti.",
+   "by": "un volador nocturno aethyn"
+  }
  },
  "unbound": {
   "gloss": "The Unbound",
@@ -19822,11 +20874,11 @@
  },
  "ungoreth-the-hollow-hunger": {
   "gloss": "Ungoreth the Hollow Hunger",
-  "subtitle": "El Vacío, la aniquilación, el deshacer.",
-  "summary": "El dios de la nada; un círculo negro",
+  "subtitle": "El Hambre Hueca: el Vacío, la aniquilación y el deshacer",
+  "summary": "Ungoreth es el dios de la nada: el frío entre las estrellas, el hambre de la oscuridad honda, el silencio que se come el sentido. Sus cultos buscan el olvido, y su nombre está atado a Abyssara, la fosa sin fondo en el borde del mundo.",
   "epigraph": {
    "quote": "La nada te está esperando. Esa es la buena noticia. Ven, y deja de tenerle miedo.",
-   "by": "Un cultista de los Hollows, en el borde del Vacío, a un hombre que había perdido a su esposa y quería dejar de sentir la pérdida"
+   "by": "un cultista de los Huecos, al borde del Vacío, a un hombre que había perdido a su esposa y quería dejar de sentir la pérdida"
   },
   "facts": [
    [
@@ -19836,14 +20888,54 @@
    [
     "Dominios",
     "El Vacío, la aniquilación, el deshacer"
+   ],
+   [
+    "Símbolo",
+    "un círculo negro"
+   ],
+   [
+    "Culto",
+    "prohibido en todas partes; sus cultistas no esperan que se los perdone"
+   ],
+   [
+    "Su gente",
+    "los cultistas de los [[Huecos|Hollows]], los desesperados del todo"
    ]
   ],
   "title": "Ungoreth el Hambre Hueca",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "El círculo negro de Ungoreth representa la aniquilación y el vacío. Su poder deshace las cosas por completo, un destino más definitivo que dejar ruinas o restos que alguien pueda encontrar."
+     "Ungoreth guarda el Vacío, la aniquilación y el deshacer. Mhavros quiere a los ahogados. Ungoreth quiere que nunca haya habido nadie que se ahogara. Su fe ofrece un solo consuelo, el fin del miedo, y a cambio lo pide todo."
+    ]
+   },
+   {
+    "title": "Quién acude a él",
+    "paragraphs": [
+     "Gente que ha perdido tanto que la nada le parece descanso. Sus cultistas son callados, amables y completamente serios, y eso los hace más difíciles de reconocer que a los servidores de dioses más ruidosos. Los Caballeros del Alba los tienen por el enemigo contra el que se fundaron."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**El círculo negro.** Pintado, nunca tallado: no se le debe permanencia.",
+     "**El nombre que no se dice.** Sus cultistas dejan de usar sus propios nombres, una sílaba a la vez.",
+     "**El cuarto vacío.** Su lugar de reunión no tiene nada adentro, y se llevan lo que trajeron."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Abyssara, la [[Negrura de Abajo|Black Below]], pasa por ser su dominio: lo que cae no vuelve, y lo que vuelve está cambiado. Los marinos no dicen su nombre en el suroeste."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las cosas a las que llaman Huecos son suyas. O él es de ellas. Los sacerdotes no dicen qué vino primero.” (un Caballero del Alba)",
+     "“Los lectores de Skaia le temen a Naxithe. De él no hablan para nada. Pregúntale a uno por qué y va a dejar de leerte.” (un posadero de Puerto Gris)"
     ]
    }
   ]
@@ -19950,11 +21042,11 @@
  },
  "varneth-the-threshold-warden": {
   "gloss": "Varneth, the Threshold Warden",
-  "subtitle": "El Guardián del Umbral.",
-  "summary": "Las protecciones contra los cruces feéricos se juran en su nombre",
+  "subtitle": "El Guardián del Umbral: los límites, las puertas, el Velo y los lugares delgados",
+  "summary": "Varneth es el dios de la línea de en medio: entre cuartos, entre tierras, entre mundos. En unas islas cruzadas de lugares delgados, donde el Velo hacia el Feérico se gasta, es en silencio uno de los dioses más importantes que hay.",
   "epigraph": {
    "quote": "Cada puerta es una pregunta. Yo estoy en el marco y decido quién puede hacerla. Si quieres cruzar, toca, y dime tu nombre.",
-   "by": "Un Guardián del Velo, ante una puerta sellada del barrio viejo de Puerto Plata, a un ladrón del Corazón que intentó atravesar una pared"
+   "by": "un Guardián del Velo, ante una puerta sellada del barrio viejo de Puerto Plata, a un ladrón del Corazón que había tratado de atravesar una pared"
   },
   "facts": [
    [
@@ -19963,26 +21055,66 @@
    ],
    [
     "Dominios",
-    "Los límites, las puertas, el Velo, los lugares delgados"
+    "Límites, puertas, el [[Velo|Veil]], [[lugares delgados|thin places]]"
+   ],
+   [
+    "Símbolo",
+    "un marco de puerta sin nada adentro"
+   ],
+   [
+    "Ofrendas",
+    "un umbral barrido, y un nombre dado antes de cruzar"
+   ],
+   [
+    "Su gente",
+    "guardianes del Velo, guardafronteras, porteros, guardias de portón"
    ]
   ],
   "title": "Varneth, el Guardián del Umbral",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Los umbrales de Varneth incluyen los lugares donde el velo es tan tenue que puede cruzarse. Un resguardo jurado en su nombre pone ese límite bajo su protección y distingue una puerta de un paso por el que podría entrar algo feérico."
+     "Varneth guarda los límites, las puertas, el Velo y los lugares delgados. No abre ni cierra. Vigila la línea, y pide que se cruce con honestidad: por la puerta, con un nombre y con permiso."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Se lo invoca en cada puerta y en cada mojón de frontera, y sobre todo en los lugares delgados. Las protecciones contra los cruces feéricos se juran en su nombre. Sus sacerdotes llevan un registro de los kalashtar en cada puerto del [[Consejo|Council]], por costumbre y no por ley, y a un soñador nuevo se lo bendice ante una puerta en su nombre. Sus fieles cuelgan un frasco de [[mariposas del velo|veil butterflies]] junto a la puerta."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**El umbral barrido.** Un umbral se barre hacia afuera, nunca hacia adentro.",
+     "**El nombre en la puerta.** Un desconocido da un nombre antes de cruzar. En un lugar delgado, nunca uno verdadero.",
+     "**La protección.** Una línea de sal, de hierro o de piedra tallada, jurada en su nombre y renovada cada Día Quieto."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Sus guardianes tienen más trabajo en la [[Marea Rey|King Tide]] y en los [[Días Quietos|Still Days]], cuando el Velo está más delgado y vencen los tratos feéricos."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay uno que cruza sus umbrales como si no estuvieran. Los guardianes no dicen el nombre, porque no hay ninguno.” (un Guardián del Velo)",
+     "“El registro de los soñadores no es solo para bendecirlos. Alguien lo lee.” (un remendador de redes kalashtar)"
     ]
    }
   ]
  },
  "vautun-the-ledger-keeper": {
   "gloss": "Vautun the Ledger-Keeper",
-  "subtitle": "La ley cruel, la servidumbre por contrato, la deuda.",
-  "summary": "La cadena que es legal; una pluma que gotea negro",
+  "subtitle": "El Guardián del Libro Mayor: la ley cruel, la servidumbre por contrato y la deuda",
+  "summary": "Vautun es el dios de la cadena legal: la esclavitud por deudas, la ley injusta obedecida al pie de la letra, el escribiente que arruina a una familia siguiendo las reglas. Cada palabra de sus contratos ata, y esa es la crueldad.",
   "epigraph": {
    "quote": "Nada de lo que he hecho es ilegal. Lee el contrato. Cada palabra es tuya, y cada palabra te ata a mí.",
-   "by": "Un escribiente de deudas del Registro del Corazón, a un granjero que preguntó por qué la deuda de su abuela nunca se terminó de pagar"
+   "by": "un escribiente de deudas del Registro del Corazón, a un campesino que había preguntado por qué la deuda de su abuela nunca se terminó de pagar"
   },
   "facts": [
    [
@@ -19991,22 +21123,56 @@
    ],
    [
     "Dominios",
-    "La ley cruel, la servidumbre por contrato, la deuda"
+    "Ley cruel, servidumbre por contrato, deuda"
+   ],
+   [
+    "Símbolo",
+    "una pluma que gotea negro"
+   ],
+   [
+    "Culto",
+    "en los escritorios, por gente que negaría que es un culto"
+   ],
+   [
+    "Su gente",
+    "magistrados corruptos, escribientes de deudas, los hombres de contrato de las redes de esclavistas"
    ]
   ],
   "title": "Vautun el Guardián del Libro Mayor",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "La pluma de Vautun gotea tinta negra. Una deuda escrita puede atar a alguien con tanta firmeza como el hierro. Su ley cruel da a la servidumbre el aspecto de un acuerdo en regla y permite al dueño del contrato imponerlo como un derecho."
+     "Vautun guarda la ley cruel, la servidumbre por contrato y la deuda. Sus fieles nunca rompen una regla. Las escriben. Un contrato de Vautun es exacto, legal y ruinoso, y quien lo firmó no tiene ninguna queja que algún tribunal vaya a escuchar."
+    ]
+   },
+   {
+    "title": "Quién acude a él",
+    "paragraphs": [
+     "Los magistrados corruptos y los hombres de contrato de las redes de esclavistas. Al otro lado del agua es el patrón de los escribientes de la [[Inquisición|Inquisition]] del [[Imperio|Imperium]], y de todo inquisidor que obedece la letra. Los sacerdotes de Veriden tienen la suya por la peor blasfemia que existe: un juramento usado como trampa."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La pluma negra.** Una pluma que se guarda para una sola clase de documento y nunca se usa para otra.",
+     "**La cláusula.** Un término que convierte una deuda en un plazo de servicio, puesto donde un lector cansado no lo vea.",
+     "**La línea del heredero.** Sus contratos nombran a los hijos del deudor. Sus fieles dicen que una deuda no termina con la muerte."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay un escribiente en la Casa de los Tesoreros que nunca ha perdido un caso y nunca ha levantado la voz. Su tintero es del color equivocado.” (un abogado de Ventoro)",
+     "“En el sur se están cobrando deudas a los muertos. Y no me refiero a sus herencias.” (un sepulturero de Puerto Sur)"
     ]
    }
   ]
  },
  "venkovolkos": {
-  "subtitle": "Comercio, avaricia, riqueza, encanto.",
-  "summary": "La riqueza por encima de todo",
+  "subtitle": "El comercio, la codicia, la riqueza y el encanto: la riqueza por encima de todo",
+  "summary": "Venkovolkos es el dios del mercader despiadado: la riqueza como única medida, y el encanto como la herramienta que la consigue. Donde Idel bendice el trato honesto y el astuto, Venkovolkos bendice el que pague.",
   "facts": [
    [
     "Alineamiento",
@@ -20014,26 +21180,64 @@
    ],
    [
     "Dominios",
-    "Comercio, avaricia, riqueza, encanto"
+    "Comercio, codicia, riqueza, encanto"
+   ],
+   [
+    "Símbolo",
+    "una moneda de oro con una cara sonriente"
+   ],
+   [
+    "Culto",
+    "en las salas de cuentas, como una broma privada que no es una broma"
+   ],
+   [
+    "La gente de Venkovolkos",
+    "mercaderes despiadados, especuladores, monopolistas"
    ]
   ],
   "title": "Venkovolkos",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Venkovolkos",
     "paragraphs": [
-     "Venkovolkos pone el encanto al servicio de la riqueza. Bajo su credo, un trato cordial puede servir para anteponer el lucro a cualquier obligación, incluso si quien está al otro lado de la mesa confunde la simpatía con buena voluntad."
+     "Venkovolkos guarda el comercio, la codicia, la riqueza y el encanto. Su credo es corto: todo tiene un precio, y una persona que no dice el suyo solo está regateando. Es la más agradable de las fes oscuras para tener sentada al lado en una cena."
+    ]
+   },
+   {
+    "title": "Quién acude a Venkovolkos",
+    "paragraphs": [
+     "Los mercaderes que acaparan un mercado en un año de hambre, los prestamistas que compran las deudas de un pueblo y los factores que le ponen precio a un rescate antes de lanzarlo. Ninguno lo llamaría una religión. Guardan una moneda en un cajón y la tocan antes de una negociación."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La moneda sonriente.** Una moneda acuñada con una cara que sonríe, que se guarda y nunca se gasta.",
+     "**El primer precio.** Sus fieles nunca aceptan un primer precio, por principio, aunque sea justo.",
+     "**El regalo.** Un regalo de uno de ellos es la apertura de un libro de cuentas."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las monedas sonrientes salen todas de un mismo cuño. Alguien todavía las acuña, y los Tesoreros no encuentran la ceca.” (un contador de los Tesoreros)",
+     "“Los sacerdotes de Idel no resuelven una disputa si una de las partes es suya. Dicen que no hay nada que resolver. Él ya lo tiene.” (un corredor de Bocapizarra)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Te va a sonreír, y le vas a dar las gracias, y vas a ir a medio camino de tu casa antes de contarlo.",
+   "by": "un dicho de las casas de café de Ventoro"
+  }
  },
  "veriden-the-oathkeeper": {
   "gloss": "Veriden the Oathkeeper",
-  "subtitle": "Justicia, verdad, juramentos, honor.",
-  "summary": "Testigo de toda promesa; su símbolo es un anillo de plata sin romper. Mes: Veriden, de la Verdad y la Justicia",
+  "subtitle": "La Verdad y la Justicia: el testigo de cada promesa",
+  "summary": "Veriden es el dios que atestigua cada promesa y recuerda cada traición. Es el patrón de los magistrados, de los Cazadores honestos y de cualquiera que dé una palabra que ata, en una tierra donde los contratos y los juramentos pesan de verdad. El séptimo mes es suyo.",
   "epigraph": {
    "quote": "En Veriden nadie miente. En Veriden todos mienten. Solo que con más cuidado, porque Veriden está mirando.",
-   "by": "Una magistrada del Consejo en Bastión del Sol, a un mercader que había jurado sobre la campana equivocada"
+   "by": "una magistrada del Consejo en Bastión del Sol, a un mercader que había jurado sobre la campana equivocada"
   },
   "facts": [
    [
@@ -20046,26 +21250,76 @@
    ],
    [
     "Mes",
-    "Veriden, de la Verdad y la Justicia"
+    "Veriden de la Verdad y la Justicia"
+   ],
+   [
+    "Símbolo",
+    "un anillo de plata sin cortes"
+   ],
+   [
+    "Días sagrados",
+    "la renovación de los juramentos, en su mes"
+   ],
+   [
+    "Ave",
+    "la paloma de la promesa"
+   ],
+   [
+    "Ofrendas",
+    "una deuda pagada antes de que la pidan"
+   ],
+   [
+    "Su gente",
+    "magistrados, notarios, [[Cazadores|Hunters]] honestos, cualquiera que esté bajo juramento"
    ]
   ],
   "title": "Veriden el Guardián de Juramentos",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "El anillo de plata intacto de Veriden representa una promesa que sigue en pie cuando cumplirla se vuelve difícil. Como testigo de los juramentos, une la verdad al honor y a la justicia. La verdad y la justicia dan nombre a su mes."
+     "Veriden guarda la justicia, la verdad, los juramentos y el honor. Es el dios del juramento dado con honestidad, y sus fieles se apuran a distinguirlo de **Nethis**, cuyos pactos atan sean justos o no. A Veriden le importa que la palabra haya sido verdadera."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los magistrados abren sus tribunales en su nombre. Los notarios que recorren un circuito de aldeas lo hacen bajo su juramento, con testamentos, escrituras y contratos sellados a su cuidado. Los Cazadores juran su propio [[Juramento|Oath]] ante la sala, y a los honestos se los cuenta como suyos."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**El despeje.** En su mes los tribunales despachan los casos atrasados.",
+     "**La renovación.** Los juramentos, los contratos y las cartas de los gremios se renuevan en Veriden.",
+     "**El [[Acuerdo de Bastión del Sol|Sunhold Accord]].** Se renueva en [[Bastión del Sol|Sunhold]] cada año, el 6 de Veriden.",
+     "**Los [[Juegos de Guerra|Wargames]].** Los Juegos de Guerra anuales se celebran en su mes.",
+     "**El anillo.** Un testigo de un juramento toca plata mientras se pronuncia."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Sus templos, como los de Liora, crían palomas de la promesa. Sus tribunales son estrictos con los testimonios, y es un refrán que no aceptan la palabra de un chorlito. Los [[Perseguidores|Pursuers]] sin rostro de la [[Concordia|Concord]], que van tras los que rompen juramentos, no son suyos, aunque la gente suele creerlo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Un anillo que se rompe solo quiere decir que el juramento se rompió primero. Los joyeros se callan cuántas veces les piden arreglar uno.” (un platero de Ventoro)",
+     "“Los Perseguidores no les responden a los sacerdotes de Veriden. Pregunta a quién sí les responden, y fíjate quién deja de hablar.” (un diácono de la Concordia)"
     ]
    }
   ]
  },
  "veshanna-the-two-faced": {
   "gloss": "Veshanna the Two-Faced",
-  "subtitle": "Cambio, transformación, mareas, estaciones.",
-  "summary": "Todas las transiciones; una moneda siempre en el aire",
+  "subtitle": "El cambio, la transformación, las mareas y las estaciones",
+  "summary": "Veshanna es la divinidad de toda transición: la muda, la marea que gira, la mente que cambia. A Veshanna le rezan los que están en medio de volverse otra cosa: los moribundos, los recién hechos y los renacidos.",
   "epigraph": {
-   "quote": "El cambio no es una pérdida. Es la marea que gira, y o giras con ella o te ahogas en el agua vieja. Nunca me ha tomado por sorpresa.",
-   "by": "Una lanzadora de monedas de las casas de tránsito pocchin, a un moribundo que preguntó si debía tener miedo"
+   "quote": "El cambio no es una pérdida. Es la marea que gira, y o giras con ella o te ahogas en el agua vieja. Nunca me ha tomado por sorpresa, ni una vez.",
+   "by": "una lanzadora de monedas de las casas de tránsito de los pocchin, a un moribundo que le había preguntado si debía tener miedo"
   },
   "facts": [
    [
@@ -20075,21 +21329,55 @@
    [
     "Dominios",
     "Cambio, transformación, mareas, estaciones"
+   ],
+   [
+    "Símbolo",
+    "una moneda siempre en el aire"
+   ],
+   [
+    "Ofrendas",
+    "algo de tu vida vieja, regalado"
+   ],
+   [
+    "La gente de Veshanna",
+    "los moribundos, los recién cambiados, las parteras, cualquiera que vuelva a empezar"
    ]
   ],
   "title": "Veshanna la de Dos Caras",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Veshanna",
     "paragraphs": [
-     "La moneda de Veshanna gira siempre entre sus dos caras. Las mareas y las estaciones llevan esa imagen a la vida cotidiana: en cada cambio hay un momento en que lo anterior se desvanece y lo nuevo aún no se ha asentado."
+     "Veshanna guarda el cambio, la transformación, las mareas y las estaciones. Tiene dos caras y nunca se la muestra mirando dos veces hacia el mismo lado. Su fe enseña que en un cambio no se pierde nada, solo se pasa de mano, y que pelear contra la marea es el único error de verdad."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Veshanna no tiene un sacerdocio fijo, lo que le sienta bien. Quienes la sirven son personas que han pasado por algo: un esclavo liberado, una viuda, un marino que dejó el mar. Entre los pocchin hay casas de tránsito adonde van los moribundos para que los acompañen."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La moneda lanzada.** Se lanza una moneda y se atrapa, y no se mira. La ofrenda es no saber.",
+     "**El regalo de lo viejo.** Al empezar una vida nueva, regalas una cosa de la vieja que preferirías conservar.",
+     "**El giro de la marea.** Los votos de cambio se hacen en la estoa, cuando la marea ni entra ni sale."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Los cambiantes le rezan a Veshanna antes de dejar subir a la bestia. Los kalashtar también, la noche en que les pasa por primera vez.” (una partera de Puerto Sur)",
+     "“La moneda del altar de Agua Quieta lleva cien años en el aire. La gente viaja para verla no caer.” (una madre de caravana pocchin)"
     ]
    }
   ]
  },
  "volvieg": {
-  "subtitle": "Invierno, frío, ventisca.",
-  "summary": "El frío que mata; un dios de los elfos de la escarcha",
+  "subtitle": "El invierno, el frío y la ventisca: el frío que mata",
+  "summary": "Volvieg es la crueldad del invierno. Los magos de la escarcha y los que sobreviven dejando que otros se congelen le rezan a Volvieg, y la gente del hielo se protege de su nombre. Los viejos de la Extensión dicen que no siempre fue así.",
   "facts": [
    [
     "Alineamiento",
@@ -20098,25 +21386,63 @@
    [
     "Dominios",
     "Invierno, frío, ventisca"
+   ],
+   [
+    "Símbolo",
+    "un viento blanco sobre una puerta cerrada"
+   ],
+   [
+    "Noche sagrada",
+    "la [[Vigilia de la Luz Fantasma|Ghostlight Vigil]], que se guarda tanto contra él como por él"
+   ],
+   [
+    "La gente de Volvieg",
+    "magos de la escarcha, los duros de corazón del hielo, algunos de los [[Elfos de la Escarcha|Frost Elves]]"
    ]
   ],
   "title": "Volvieg",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Volvieg",
     "paragraphs": [
-     "Volvieg rige la ventisca y el frío que mata. Los elfos de la escarcha lo honran junto a Vukharr y Oorah. Su fe da cabida al peligro del invierno y al valor necesario para sobrevivirlo en comunidad."
+     "Volvieg guarda el invierno, el frío y la ventisca. La única enseñanza de su fe es que el calor se acaba, y que quien lo comparte muere con quien lo necesitaba. Todo en la ley de Oorah existe para responder a eso."
+    ]
+   },
+   {
+    "title": "El frío limpio",
+    "paragraphs": [
+     "Las tradiciones viejas de la [[Extensión|Expanse]] recuerdan a otro Volvieg: el frío limpio de la aurora, servido por purificadores que arreglaban el hielo y combatían lo que salía de él. Dicen que el culto se volvió cruel dentro de la memoria de los elfos más viejos, y el dios con él. Nadie se pone de acuerdo en qué cambió primero."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La Vigilia de la Luz Fantasma.** Cuando la aurora está más fuerte, la gente mira en silencio y deja ofrendas, sin saber bien si le está dando las gracias a Oorah o ahuyentando a Volvieg.",
+     "**La puerta cerrada.** Una puerta atrancada contra alguien que toca en una tormenta es el rito de Volvieg, y es asesinato según la ley de Castellyn.",
+     "**El viento blanco.** A una tormenta que sale de un cielo despejado se le dice de Volvieg, y nadie viaja al día siguiente."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“A la Corte del Invierno le gusta más así. Hay quien dice que por eso es así.” (un elfo de la escarcha de los Sin Pintar)",
+     "“Todavía hay purificadores. Guardan al Volvieg viejo, y no entran a los pueblos.” (un comerciante de Bastión de Escarcha)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Oorah es el invierno que pasas acompañado. Volvieg es la puerta que te cerraron cuando tocaste.",
+   "by": "un pescador de hielo de la Extensión"
+  }
  },
  "wanderlight-the-far-strider": {
   "gloss": "Wanderlight the Far-Strider",
-  "subtitle": "Exploración, el horizonte, el descubrimiento.",
-  "summary": "Los cartógrafos y la juventud inquieta; una rosa de los vientos sin norte fijo",
+  "subtitle": "El que Anda Lejos: la exploración, el horizonte y el descubrimiento",
+  "summary": "Luzerrante es el dios de los que tienen que ver qué hay más allá de la próxima isla. Los cartógrafos, los exploradores y los jóvenes inquietos son de Luzerrante, y también el borde de cada carta.",
   "epigraph": {
    "quote": "Trázalo en la carta, y después navega más allá de la carta. El horizonte no espera al cartógrafo.",
-   "by": "Una cartógrafa de la Liga de Aventureros, en el borde de la última hoja de las Islas Cartografiadas, a un joven agrimensor al que le habían dicho que el mar lejano estaba vacío"
+   "by": "una cartógrafa de la Liga de Aventureros, en el borde de la última hoja de las Islas Cartografiadas, a un joven agrimensor al que le habían dicho que el mar lejano estaba vacío"
   },
   "facts": [
    [
@@ -20125,15 +21451,49 @@
    ],
    [
     "Dominios",
-    "Exploración, el horizonte, el descubrimiento"
+    "Exploración, el horizonte, descubrimiento"
+   ],
+   [
+    "Símbolo",
+    "una rosa de los vientos sin un norte fijo"
+   ],
+   [
+    "Ofrendas",
+    "un lugar nuevo, descrito con verdad a alguien que no lo ha visto"
+   ],
+   [
+    "La gente de Luzerrante",
+    "exploradores, cartógrafos, la Liga de [[Aventureros|Adventurers]], los inquietos"
    ]
   ],
   "title": "Luzerrante, el que Anda Lejos",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Luzerrante",
     "paragraphs": [
-     "La rosa de los vientos de [[Luzerrante|Wanderlight]] carece de norte fijo. Es propia de los cartógrafos y jóvenes inquietos que buscan un horizonte aún sin trazar, para quienes un espacio en blanco en el mapa basta para ponerse en camino."
+     "[[Luzerrante|Wanderlight]] guarda la exploración, el horizonte y el descubrimiento. La mayor parte del archipiélago sigue fuera de las cartas del [[Consejo|Council]], lo que hace de este uno de los dioses más ocupados de las islas. Su credo es sencillo: ve y mira, y vuelve y di qué había."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "La Liga de Aventureros y los cartógrafos del [[Pacto de los Impresores de Cartas|Cartographers’ Compact]] están atados a esta fe. Sus santuarios son mojones de piedra en los cabos, cada uno levantado por quien llegó primero, con una piedra agregada por cada uno que llegó después."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La piedra.** Agrega una piedra al mojón de un cabo, y no te lleves nada.",
+     "**El relato verdadero.** De un explorador que miente sobre lo que encontró se dice que dejó ciego al dios.",
+     "**La esquina en blanco.** Una buena carta deja una esquina vacía a propósito."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay un mojón en una isla que no está en ninguna carta, y sus piedras están tibias. Alguien sigue llegando primero.” (un agrimensor del Pacto)",
+     "“La Liga lleva un libro con todos los que navegaron más allá de la última carta y no volvieron. Lo llaman la Lista Lejana, y están orgullosos de él.” (un intendente de la Liga)"
     ]
    }
   ]

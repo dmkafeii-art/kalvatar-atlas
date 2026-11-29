@@ -27282,7 +27282,10 @@
    "savage-lords",
    "southern-wilds",
    "hask-the-red-hand"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "law-the-sun-king",
@@ -27367,7 +27370,10 @@
    "veriden-the-oathkeeper",
    "gods-of-the-pantheon",
    "hask-the-red-hand"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "lilim",
@@ -27449,7 +27455,10 @@
    "sea-pacts",
    "sea-customs",
    "tholmar-the-star-wake"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "liora-of-the-open-heart",
@@ -27543,7 +27552,10 @@
    "tramica",
    "festivals-of-the-heartland",
    "calendar"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "lunia-the-lady-of-light",
@@ -27614,7 +27626,10 @@
    "law-the-sun-king",
    "concord",
    "gods-of-the-pantheon"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "maela-the-mender",
@@ -27689,7 +27704,10 @@
    "concord",
    "learned-work",
    "gods-of-the-pantheon"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "magnus",
@@ -27762,7 +27780,10 @@
    "humans",
    "exodus-and-the-landing",
    "goldwind"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "memnara-the-unbroken-thread",
@@ -27857,7 +27878,10 @@
    "festivals-everywhere",
    "tholmar-the-star-wake",
    "calendar"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "mhavros",
@@ -27944,7 +27968,10 @@
    "okram",
    "lilim",
    "tholmar-the-star-wake"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "morthryn-the-pale-empress-of-air-and-ending",
@@ -28145,7 +28172,10 @@
   "related": [
    "memnara-the-unbroken-thread",
    "gods-of-the-pantheon"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "naxithe-the-dream-eater",
@@ -28220,7 +28250,10 @@
    "tramica",
    "ungoreth-the-hollow-hunger",
    "dream-eaters"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "nethis-the-sealed-word",
@@ -28262,7 +28295,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk5ldGhpcyBpcyBhIG1hc2suKiogVGhlIG5ldXRyYWwgcG93ZXIgb2YgcGFjdHMgdGhhdCBIb3VzZSBBbGFzdG9yIGFuZCB0aGUgTWFya2VkIHJldmVyZSBpcyBhIGdyZWF0ZXIgZGV2aWwsIGEgbG9yZCBvZiBsYXcgYW5kIGNvbnRyYWN0LiBJdHMgdHJ1ZSBuYW1lIGlzIE9zdHJhdmV0aCwgdGhlIFVuZGVyc2lnbmVkLiBPbmx5IHRoZSBoZWFkIG9mIEhvdXNlIEFsYXN0b3IgYW5kIHRoZSBoZWlyIHNwZWFrIGl0LCBvbmNlIGVhY2gsIG9uIHRoZSBuaWdodCB0aGUgaGVpciBjb21lcyBvZiBhZ2UuIiwgIioqQSBkZXZpbCdzIG5hbWUgaXMgYSBoYW5kbGUuKiogRXZlcnkgY29udHJhY3QgTmV0aGlzIHdpdG5lc3NlcyBjYXJyaWVzIHRoZSBuYW1lIGluIGEgbGluZSB0b28gc21hbGwgdG8gcmVhZC4gQW55b25lIHdobyBsZWFybnMgaXQgYW5kIHNheXMgaXQgdG8gdGhlIGRldmlsJ3MgZmFjZSBjYW4gaG9sZCBpdCB0byBvbmUgY29udHJhY3Qgb2YgdGhlaXIgb3duIG1ha2luZywgb25jZS4iLCAiKipUaGUgdHJ1ZSBuYW1lIG9mIE5ldGhpcyoqIiwgIlRoZSBwYXRyb24gdGhlIE1hcmtlZCBhbmQgSG91c2UgQWxhc3RvciBjYWxsICoqTmV0aGlzLCB0aGUgU2VhbGVkIFdvcmQqKiwgaXMgdGhlIG1hc2sgb2YgYSBncmVhdGVyIGRldmlsLCBhIGxvcmQgb2YgbGF3IGFuZCBjb250cmFjdCAoVm9sdW1lIFhJVikuIEl0cyB0cnVlIG5hbWUgaXMgKipPc3RyYXZldGgsIHRoZSBVbmRlcnNpZ25lZCoqLiIsICJPbmx5IHRoZSBoZWFkIG9mIEhvdXNlIEFsYXN0b3IgYW5kIGhpcyBoZWlyIHNwZWFrIGl0LCBvbmNlIGVhY2gsIG9uIHRoZSBuaWdodCB0aGUgaGVpciBjb21lcyBvZiBhZ2UuIiwgIkV2ZXJ5IGNvbnRyYWN0IE9zdHJhdmV0aCB3aXRuZXNzZXMgY2FycmllcyBpdHMgbmFtZSBpbiBhIGxpbmUgdG9vIHNtYWxsIHRvIHJlYWQuIEEgTmV0aGlzLXdpdG5lc3NlZCBjb250cmFjdCBoZWxkIHVwIHRvIGEgY2FuZGxlIHNob3dzIGEgdGhpbiBkYXJrIGxpbmUgdW5kZXIgdGhlIGxhc3Qgc2lnbmF0dXJlLiIsICJBIGRldmlsJ3MgbmFtZSBpcyBhIGhhbmRsZS4gQW55b25lIHdobyBsZWFybnMgaXQgYW5kIHNheXMgaXQgdG8gdGhlIGRldmlsJ3MgZmFjZSBjYW4gaG9sZCBpdCB0byBhIHNpbmdsZSBjb250cmFjdCBvZiB0aGVpciBvd24gbWFraW5nLCBvbmNlLiBUaGUgUm9zZSBIb3VzZSBoYXMgbWFkZSB2ZXJ5IHN1cmUgdGhhdCBub2JvZHkgaGFzLiIsICIqKk5ldGhpcyBpcyBhIG1hc2suKiogVGhlIG5ldXRyYWwgZ29kIG9mIHBhY3RzIHRoYXQgSG91c2UgQWxhc3RvciBhbmQgdGhlIE1hcmtlZCByZXZlcmUgaXMsIGluIHRydXRoLCBhICoqZ3JlYXRlciBkZXZpbCoqLCBhIGxvcmQgb2YgbGF3IGFuZCBjb250cmFjdCB3aG9zZSB0cnVlIG5hbWUgb25seSB0aGUgUm9zZSBIb3VzZSBzcGVha3MuIE1vcnRhbHMgY2FsbCBldmVyeSBmaWVuZCBhIGRhZW1vbjsgdGhvc2Ugd2hvIGtub3cgdGVsbCBkZW1vbnMgKHRoZSBPcmthJ3Mgc2l4dGVlbiBtYXNrcywgaHVuZ2VyIGFuZCBkZXNpcmUpIGZyb20gZGV2aWxzIChsYXcgYW5kIHRoZSBiaW5kaW5nIHdvcmQpLiAqKlZhbmlyaW9uaXMqKiwgdGhlIE9ya2EncyBEYWVtb24gb2YgRGVzaXJlLCBpcyBhbm90aGVyIHBvd2VyIGVudGlyZWx5LCBhbmQgaXQgd29ya3MgdGhyb3VnaCB0aGUgU2NhcmxldCBNb3RoZXIgKFZvbHVtZSBYSVYpLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSB0cnVlIG5hbWUgb2YgTmV0aGlzKioiLCAiVGhlIHBhdHJvbiB0aGUgTWFya2VkIGFuZCBIb3VzZSBBbGFzdG9yIGNhbGwgKipOZXRoaXMsIHRoZSBTZWFsZWQgV29yZCoqLCBpcyB0aGUgbWFzayBvZiBhIGdyZWF0ZXIgZGV2aWwsIGEgbG9yZCBvZiBsYXcgYW5kIGNvbnRyYWN0IChWb2x1bWUgWElWKS4gSXRzIHRydWUgbmFtZSBpcyAqKk9zdHJhdmV0aCwgdGhlIFVuZGVyc2lnbmVkKiouIiwgIk9ubHkgdGhlIGhlYWQgb2YgSG91c2UgQWxhc3RvciBhbmQgaGlzIGhlaXIgc3BlYWsgaXQsIG9uY2UgZWFjaCwgb24gdGhlIG5pZ2h0IHRoZSBoZWlyIGNvbWVzIG9mIGFnZS4iLCAiRXZlcnkgY29udHJhY3QgT3N0cmF2ZXRoIHdpdG5lc3NlcyBjYXJyaWVzIGl0cyBuYW1lIGluIGEgbGluZSB0b28gc21hbGwgdG8gcmVhZC4gQSBOZXRoaXMtd2l0bmVzc2VkIGNvbnRyYWN0IGhlbGQgdXAgdG8gYSBjYW5kbGUgc2hvd3MgYSB0aGluIGRhcmsgbGluZSB1bmRlciB0aGUgbGFzdCBzaWduYXR1cmUuIiwgIkEgZGV2aWwncyBuYW1lIGlzIGEgaGFuZGxlLiBBbnlvbmUgd2hvIGxlYXJucyBpdCBhbmQgc2F5cyBpdCB0byB0aGUgZGV2aWwncyBmYWNlIGNhbiBob2xkIGl0IHRvIGEgc2luZ2xlIGNvbnRyYWN0IG9mIHRoZWlyIG93biBtYWtpbmcsIG9uY2UuIFRoZSBSb3NlIEhvdXNlIGhhcyBtYWRlIHZlcnkgc3VyZSB0aGF0IG5vYm9keSBoYXMuIiwgIioqTmV0aGlzIGlzIGEgbWFzay4qKiBUaGUgbmV1dHJhbCBnb2Qgb2YgcGFjdHMgdGhhdCBIb3VzZSBBbGFzdG9yIGFuZCB0aGUgTWFya2VkIHJldmVyZSBpcywgaW4gdHJ1dGgsIGEgKipncmVhdGVyIGRldmlsKiosIGEgbG9yZCBvZiBsYXcgYW5kIGNvbnRyYWN0IHdob3NlIHRydWUgbmFtZSBvbmx5IHRoZSBSb3NlIEhvdXNlIHNwZWFrcy4gTW9ydGFscyBjYWxsIGV2ZXJ5IGZpZW5kIGEgZGFlbW9uOyB0aG9zZSB3aG8ga25vdyB0ZWxsIGRhZW1vbnMgKHRoZSBPcmthJ3Mgc2l4dGVlbiBtYXNrcywgaHVuZ2VyIGFuZCBkZXNpcmUpIGZyb20gZGV2aWxzIChsYXcgYW5kIHRoZSBiaW5kaW5nIHdvcmQpLiAqKlZhbmlyaW9uaXMqKiwgdGhlIE9ya2EncyBEYWVtb24gb2YgRGVzaXJlLCBpcyBhbm90aGVyIHBvd2VyIGVudGlyZWx5LCBhbmQgaXQgd29ya3MgdGhyb3VnaCB0aGUgU2NhcmxldCBNb3RoZXIgKFZvbHVtZSBYSVYpLiJdfQ=="
    }
   ],
   "facts": [
@@ -28300,7 +28333,10 @@
    "house-alastor",
    "vautun-the-ledger-keeper",
    "faewild"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "oda",
@@ -28372,7 +28408,10 @@
    "veil-of-shadows",
    "tramica",
    "gods-of-the-pantheon"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "okram",
@@ -28469,7 +28508,10 @@
    "calendar",
    "brine-brotherhood",
    "lucy-grant"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "oorah",
@@ -28495,7 +28537,7 @@
     "title": "Rites and signs",
     "paragraphs": [],
     "list": [
-     "**The Ghostlight Vigil.** When the aurora is strongest the people watch in silence and leave offerings, unsure whether they are thanking one goddess or warding off another.",
+     "**The Ghostlight Vigil.** When the aurora is strongest the people watch in silence and leave offerings, unsure whether they are thanking Oorah or warding off Volvieg.",
      "**The count.** Every household is counted at dusk in deep winter. A missing name is everyone’s business.",
      "**The neighbor’s fuel.** Fuel left at a door is never asked about and never refused."
     ]
@@ -28547,7 +28589,10 @@
    "festivals-of-the-ice",
    "frosthold",
    "castellyn-the-open-hearth"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "orphanos",
@@ -28619,7 +28664,10 @@
    "halvenir-the-reaper-of-grain",
    "ungoreth-the-hollow-hunger",
    "elisse"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "pale-man",
@@ -28692,7 +28740,10 @@
    "arcane-registry",
    "university",
    "daelhir"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "patrons-of-the-peoples",
@@ -29129,7 +29180,10 @@
    "eliol",
    "goldwind",
    "calendar"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "saelthar-the-cold-throne",
@@ -29201,7 +29255,10 @@
    "the-moot-of-banners",
    "memnara-the-unbroken-thread",
    "morthryn-the-pale-empress-of-air-and-ending"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "sevrin-the-chainbreaker",
@@ -29283,7 +29340,10 @@
    "azhani",
    "chainbreakers",
    "brassfield"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "six-aspects",
@@ -29470,7 +29530,10 @@
    "tholmar-the-star-wake",
    "the-roam",
    "dream-eaters"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "sleeping-giant",
@@ -29637,7 +29700,10 @@
    "house-alastor",
    "venkovolkos",
    "chartwrights"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "stormcaller-vael",
@@ -29691,7 +29757,7 @@
    ],
    [
     "Offerings",
-    "a reef left unshaken a moment too long"
+    "a reef taken in a moment too late"
    ],
    [
     "Vael’s people",
@@ -29711,7 +29777,10 @@
    "galven",
    "badron-queen-of-feathers",
    "sea-customs"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "sword",
@@ -29783,7 +29852,10 @@
    "swords-and-hunters",
    "armada",
    "bastion"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "tholmar-the-star-wake",
@@ -29871,7 +29943,10 @@
    "reckoners-hall",
    "quiet-door",
    "lighthouses"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "tramica",
@@ -29949,7 +30024,10 @@
    "liora-of-the-open-heart",
    "skaia",
    "naxithe-the-dream-eater"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "unbound",
@@ -30188,7 +30266,10 @@
    "mhavros",
    "orphanos",
    "naxithe-the-dream-eater"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "vael-mournthorn-the-crimson-reaper-king",
@@ -30392,7 +30473,10 @@
    "thin-places",
    "still-days",
    "sacred-flame"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "vautun-the-ledger-keeper",
@@ -30466,7 +30550,10 @@
    "reckoners-hall",
    "assios-and-the-wider-world",
    "reckoners-ledger"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "venkovolkos",
@@ -30539,7 +30626,10 @@
    "orphanos",
    "sruth-the-whisper-in-coin",
    "the-great-flows"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "veriden-the-oathkeeper",
@@ -30634,7 +30724,10 @@
    "council",
    "learned-work",
    "calendar"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "veshanna-the-two-faced",
@@ -30707,7 +30800,10 @@
    "shifters",
    "kalashtar",
    "quiet-door"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "volvieg",
@@ -30783,7 +30879,10 @@
    "vukharr-the-white-hunger",
    "festivals-of-the-ice",
    "auroral-vault"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "wanderlight-the-far-strider",
@@ -30855,7 +30954,10 @@
    "travel",
    "kalvatar",
    "kessa-of-the-crossroads"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "badron-queen-of-feathers",
