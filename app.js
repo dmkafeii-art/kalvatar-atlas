@@ -531,6 +531,7 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "lucy-grant": ["folk", "Lucy Grant flies over the Karnivool’s deck in the finale, wearing her gold bracelet of Okram.", "Lucy Grant vuela sobre la cubierta del Karnivool en el cierre del espectáculo, con su brazalete de oro de Okram.", "lucy-grant-karnivool-finale-v1", {height:864}],
  "janus-rune": ["scenes", "Imperial gold changes hands beside a shipment of dark glass in Black Harbor.", "Oro imperial cambia de manos junto a un cargamento de vidrio oscuro en Puerto Negro.", "janus-rune-dark-glass-v1", {height:864}],
  "siroc-the-swift": ["scenes", "Siroc sails the Wind Dancer across a dead calm while his pursuers’ sails hang slack.", "Siroc lleva la Danzarina del Viento a toda vela en un mar en calma, mientras las velas de sus perseguidores cuelgan inmóviles.", "siroc-wind-dancer-v1", {height:864}],
  "daemons": ["scenes", "A scholar hesitates before an Orka mask as a strange shape appears in the reflection.", "Una estudiosa vacila ante una máscara orka mientras una silueta extraña aparece en el reflejo.", "daemons-pact-mask-reflection-v1", {height:864}],
