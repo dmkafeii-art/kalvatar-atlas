@@ -32128,6 +32128,401 @@
   ],
   "title": "El servicio y las grandes casas"
  },
+ "tenants": {
+  "gloss": "Tenants",
+  "aliases": [
+   "inquilino",
+   "inquilinos",
+   "habitada",
+   "ummari",
+   "ummar",
+   "alquilar",
+   "para alquilar",
+   "Guiño",
+   "Glotón",
+   "Doña Cuenta",
+   "Nuevededos",
+   "Contramaestre",
+   "El Almirante",
+   "Abuelo",
+   "Pequeña Piedad",
+   "Cariño",
+   "Frío Consuelo",
+   "espíritus de armas",
+   "objetos conscientes",
+   "Sello despierto"
+  ],
+  "subtitle": "Los ummari: lo que se muda a una obra maestra",
+  "summary": "Espíritus pequeños y viejos a los que atrae el trabajo perfecto. Muy de vez en cuando uno se muda a una obra maestra, y la pieza despierta con un nombre y con opiniones.",
+  "epigraph": {
+   "quote": "Hice una espada. Otra cosa decidió que era un hogar. Me dicen que es el mayor elogio que existe.",
+   "by": "Un maestro del Gremio de Herreros"
+  },
+  "facts": [
+   [
+    "Qué son",
+    "espíritus; no fantasmas, ni feéricos, ni dioses"
+   ],
+   [
+    "Dónde viven",
+    "solo en obras maestras"
+   ],
+   [
+    "Qué tan seguido",
+    "casi nunca"
+   ],
+   [
+    "Su propio nombre",
+    "los ummari; uno es un ummar"
+   ],
+   [
+    "Caracteres",
+    "buenos, malos y raros"
+   ],
+   [
+    "Inquilinos conocidos",
+    "diez, según la cuenta del [[Gremio de Herreros|Smiths’ Guild]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo bastante buena para vivir en ella",
+    "paragraphs": [
+     "Una obra maestra es lo bastante buena para vivir en ella, y de vez en cuando algo se muda. Los herreros los llaman inquilinos: espíritus pequeños y viejos a los que atrae el trabajo perfecto. Una pieza con [[inquilino|tenant]] está habitada. Despierta, tiene un nombre que se puso ella misma y tiene opiniones.",
+     "Ellos se llaman a sí mismos los ummari, y uno de ellos es un ummar. Los dos nombres se usan. Inquilino es lo que dice un herrero o un marinero. Ummari es lo que dice un erudito, o cualquiera a quien uno de ellos haya corregido.",
+     "Es una de las cosas más raras de las islas. Un maestro puede hacer obras maestras durante cuarenta años y nunca ver que pase."
+    ]
+   },
+   {
+    "title": "Lo que se sabe",
+    "paragraphs": [],
+    "list": [
+     "**Buenos y malos:** algunos inquilinos son amables y algunos son malvados. Casi todos son simplemente raros.",
+     "**Solo una obra maestra** puede alojar uno, y no tiene que ser un arma. Ha habido catalejos, campanas, cucharones y libros de cuentas habitados.",
+     "**Las señales:** la pieza está tibia cuando no debería. Zumba. No está exactamente donde la dejaron. Su dueño sueña con ella.",
+     "**El [[Sello|Sigil]] de un [[Cazador|Hunter]]** que despierta es un Sello habitado. Los [[Forjasellos|Sigilwrights]] dicen que no pueden explicarlo. Todos los demás herreros dicen que un Sello es una obra maestra, y que eso lo explica.",
+     "**El [[Registro|Registry]]** ha decidido tres veces si una pieza habitada debe el décimo. Las tres decisiones no se ponen de acuerdo."
+    ]
+   },
+   {
+    "title": "Dejar para alquilar",
+    "paragraphs": [
+     "Se dice que muy pocos maestros forjadores saben hacer una pieza para alquilar: terminar una obra maestra de modo que venga un inquilino. Es casi leyenda. La pieza se termina en un [[lugar delgado|thin place]], o en el cambio de una [[Marea Rey|King Tide]], y se deja sin firmar una noche con la puerta abierta y un cuenco de sal limpia al lado.",
+     "Nadie elige qué inquilino viene. Una pieza dejada para alquilar atrae a un inquilino malo tan fácil como a uno bueno."
+    ]
+   },
+   {
+    "title": "Los inquilinos que la gente conoce",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Inquilino",
+      "Carácter",
+      "Vive en"
+     ],
+     "rows": [
+      [
+       "Guiño",
+       "bueno, e insoportable",
+       "el catalejo de obra maestra de la capitana Dessa Varrow, de la [[Segunda Flota|Second Fleet]] de la Armada"
+      ],
+      [
+       "Glotón",
+       "malo, y honesto al respecto",
+       "el hacha grande de Hesk Espinaestela, Cazador de Oro, un Matador"
+      ],
+      [
+       "[[Doña Cuenta|Madam Tally]]",
+       "buena, y sin piedad",
+       "un ábaco de obra maestra en la [[Casa de los Tesoreros|Reckoners' Hall]] de [[Ventoro|Goldwind]]"
+      ],
+      [
+       "Nuevededos",
+       "malo, y encantador",
+       "un juego de ganzúas de obra maestra, paradero desconocido"
+      ],
+      [
+       "Contramaestre",
+       "bueno, y ruidoso",
+       "el pito de contramaestre del barco de Cazadores *Contra Todo Pronóstico*"
+      ],
+      [
+       "El Almirante",
+       "bueno, y pomposo",
+       "el timón del buque insignia de la Armada *Inquebrantable*"
+      ],
+      [
+       "[[Abuelo|Grandfather]]",
+       "bueno, y severo",
+       "el gran yunque de la sala del Gremio de Herreros en Aurelion"
+      ],
+      [
+       "Pequeña Piedad",
+       "buena, y terca",
+       "el bisturí de Mirel Ferrow, Cazadora de Plata, una Guardiana"
+      ],
+      [
+       "Cariño",
+       "malo, y devoto",
+       "la pistola de Aurelion del teniente Corvin Asher, de la Armada"
+      ],
+      [
+       "Frío Consuelo",
+       "malo, y paciente",
+       "el arpón de Hroda Estelahielo, una ballenera Elfa de la Escarcha"
+      ]
+     ],
+     "caption": "Los diez inquilinos conocidos"
+    }
+   },
+   {
+    "title": "Guiño",
+    "paragraphs": [
+     "Guiño ve más lejos de lo que el vidrio debería y le dice a la capitana lo que piensa de cada barco que mira: su asiento, su pintura, su moral. Nunca se ha equivocado con una bandera falsa. Se niega a mirar cualquier cosa que le parezca aburrida, lo que incluye casi todo el mar."
+    ]
+   },
+   {
+    "title": "Glotón",
+    "paragraphs": [
+     "Glotón quiere que le den de comer, y come monstruos. Alimentada, el hacha es ligera como una vara y muerde más hondo de lo que debería el acero. Hambrienta, pesa más cada día. Espinaestela no ha tomado un contrato en tierra en seis años, y la gente que conoce el hacha no pregunta por qué."
+    ]
+   },
+   {
+    "title": "Doña Cuenta",
+    "paragraphs": [
+     "Doña Cuenta no suma una cuenta deshonesta. Las cuentas del ábaco simplemente se detienen. La Casa la tiene bajo vidrio y la saca para las cuentas más grandes, y tres casas mercantes han intentado comprarla para tirarla al puerto."
+    ]
+   },
+   {
+    "title": "Nuevededos",
+    "paragraphs": [
+     "Nuevededos abre cualquier cosa y susurra lo que hay detrás de la puerta antes de abrirla. Elige a su propio ladrón, se va cuando se aburre y nunca, ni una vez, lo han robado. Este año ha estado en cuatro ciudades."
+    ]
+   },
+   {
+    "title": "Contramaestre",
+    "paragraphs": [
+     "Contramaestre pita las órdenes antes de que nadie las dé, y casi siempre acierta. La tripulación del *Contra Todo Pronóstico* obedece primero al pito y después al capitán, y el capitán ya dejó de molestarse. En una calma pita melodías viejas que nadie a bordo le enseñó."
+    ]
+   },
+   {
+    "title": "El Almirante",
+    "paragraphs": [
+     "El Almirante ha sostenido el mismo timón a lo largo de cinco almirantes humanos y tiene opiniones sobre todos. No gira hacia una costa a sotavento, quiera lo que quiera el timonel. Dos veces ha traído el *Inquebrantable* a casa sin nadie al timón, y la Armada lo anotó las dos veces en la bitácora como tiempo."
+    ]
+   },
+   {
+    "title": "Abuelo",
+    "paragraphs": [
+     "Abuelo suena limpio bajo el buen trabajo y muerto bajo el malo. Cada oficial de Aurelion golpea en él su primera hoja, delante de los maestros, y escucha. Ha sonado muerto con la obra propia de tres maestros, y el Gremio nunca ha anotado de cuáles."
+    ]
+   },
+   {
+    "title": "Pequeña Piedad",
+    "paragraphs": [
+     "Pequeña Piedad corta limpio, nunca resbala y nunca corta lo que no se puede salvar: la hoja se gira en la mano. Ferrow ha aprendido a confiar en ella y nunca se lo ha perdonado. Los heridos piden por las dos, por su nombre."
+    ]
+   },
+   {
+    "title": "Cariño",
+    "paragraphs": [
+     "Cariño nunca ha fallado, y nunca le ha disparado a nadie que le cayera bien. Tiene celos de cualquiera con quien el teniente hable mucho rato. Él se ha comprometido tres veces. No está casado."
+    ]
+   },
+   {
+    "title": "Frío Consuelo",
+    "paragraphs": [
+     "Frío Consuelo le dice a su portadora dónde están las ballenas, siempre, y a cambio pide una vida del bote cada temporada. Nunca dice cuál. El bote de Estelahielo tiene la mejor pesca de la costa del hielo, y el peor trabajo para encontrar tripulación."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Una hoja empezó a hablar, y su dueño quiere saber si lo que se mudó es bueno o malo antes de que aprenda su nombre.",
+     "Se dice que un maestro forjador va a dejar una pieza para alquilar en la próxima Marea Rey. Cuatro grupos quieren estar en el cuarto, y uno quiere la puerta cerrada.",
+     "Nuevededos eligió a alguien de la mesa. No preguntó.",
+     "El invierno pasado se rompió la pieza de un inquilino malo. Todos los que estaban en el cuarto están teniendo el mismo sueño."
+    ]
+   },
+   {
+    "title": "¿Sabías que...?",
+    "paragraphs": [],
+    "list": [
+     "Rompe una pieza habitada y el inquilino queda libre. Recuerda quién lo hizo.",
+     "Un inquilino se pone su propio nombre. Nadie ha logrado nunca cambiárselo.",
+     "Casi todas las obras con nombre por las que se han peleado guerras están habitadas, y el nombre famoso es el del inquilino.",
+     "Pregúntale a un inquilino qué quiere decir ummari y te dirá que quiere decir nosotros. Pregúntale qué quiere decir más allá de eso y cambiará de tema."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Último Perro, el séptimo de las Guardias, no está perdido. Se habitó la noche en que lo terminaron, y se fue caminando.” (un oficial de Aurelion)",
+     "“Hay un herrero de alquiler vivo. Uno. El Gremio de Herreros sabe dónde y paga para que no se sepa.” (un mozo de la Subasta Callada)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbRG/DsWEgQ3VlbnRhfE1hZGFtIFRhbGx5XV0geSBsYSBbW0TDqWNpbWEgQ3VlbnRhfFRlbnRoIEFjY291bnRdXS4qKiBMYSBDYXNhIG51bmNhIGhhIHNhY2FkbyBhIERvw7FhIFtbQ3VlbnRhfFRhbGx5XV0gcGFyYSBsYSBEw6ljaW1hIEN1ZW50YS4gTWFlcmEgbm8gcXVpZXJlIHNhYmVyIHNpIGxhcyBjdWVudGFzIHNlIGRldGVuZHLDrWFuLiJdfQ=="
+   }
+  ],
+  "title": "Inquilinos"
+ },
+ "swords-and-hunters": {
+  "gloss": "Swords and Hunters",
+  "aliases": [
+   "mercenarios",
+   "paga de los soldados",
+   "contratos de Cazadores",
+   "recompensas",
+   "la guardia"
+  ],
+  "subtitle": "La guardia, el soldado de casa, la espada de Fuerte de Hierro y el contrato del Cazador",
+  "summary": "Un guardia del pueblo gana un Ancla y media al mes, un soldado de casa lo mismo y su manutención, y una espada de Fuerte de Hierro tres, seis en temporada de guerra. A un Cazador se le paga por contrato, desde cinco Anclas por el mataborregos de una tripulación de Bronce hasta cuatrocientas por un monstruo de Oro, y la Logia se queda un Ancla de cada diez.",
+  "epigraph": {
+   "quote": "Una espada de alquiler cuesta tres Anclas al mes. Una espada que se queda contratada cuesta seis, y una espada que muere por ti no está a la venta.",
+   "by": "un capitán de compañía de Fuerte de Hierro"
+  },
+  "facts": [
+   [
+    "Guardia del pueblo",
+    "1½ [[Anclas|Anchors]] al mes"
+   ],
+   [
+    "Un soldado de casa",
+    "unas 1½ Anclas al mes, con todo pagado, y la casaca de la casa; un sargento, 3"
+   ],
+   [
+    "Una espada de alquiler, una compañía de Fuerte de Hierro",
+    "3 Anclas al mes; 6 en temporada de guerra"
+   ],
+   [
+    "Un contrato de Bronce",
+    "de 5 a 10 Anclas"
+   ],
+   [
+    "Un contrato de Plata",
+    "de 20 a 60 Anclas"
+   ],
+   [
+    "Un contrato de Oro",
+    "de 100 a 400 Anclas"
+   ],
+   [
+    "El diezmo de la Logia",
+    "un Ancla de cada diez del pago del contrato"
+   ],
+   [
+    "Un hierro",
+    "10 [[Orsales|Orsals]] en el [[Crisol|Crucible]], dos al año como máximo"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La guardia",
+    "paragraphs": [
+     "Todo puerto del [[Consejo|Council]] tiene una guardia del pueblo, a 1½ Anclas al mes, más o menos el sueldo de un cargador. La guardia recorre los muelles y los mercados, mantiene la paz en las tabernas y encierra a quien el magistrado le diga. Un guardia que mira para otro lado, dicen los muelles, cuesta una [[Marea|Tide]]. Un sargento de la guardia gana 3 Anclas, y un capitán de la guardia de un gran puerto 6 y el derecho a cenar con el capitán del puerto."
+    ]
+   },
+   {
+    "title": "Soldados de casa",
+    "paragraphs": [
+     "Las grandes casas tienen tropas propias, unas 24,500 entre las Veinte, y les pagan como a marineros de primera: unas 1½ Anclas al mes, con todo pagado, con la casaca de la casa. Un sargento gana 3 Anclas, un oficial de las compañías de una casa de 4 a 10 según su rango, y al capitán de la guardia de una gran casa se le paga como a un [[Señor de Barco|Ship-Lord]]."
+    ],
+    "list": [
+     "**El costo.** Con la manutención, un soldado de casa le cuesta a su casa unos dos Orsales al año. Mil soldados son dos mil Orsales, y por eso solo las grandes casas los tienen, y por eso las menores levantan una leva solo cuando llega el [[Llamado de la Carta|Charter Call]].",
+     "**La leva.** La leva de un abanderado se levanta de sus propias granjas y aldeas de pescadores, la alimenta él durante la campaña, y se le paga si puede pagarla.",
+     "**El Frente.** Los soldados que cada casa le manda a la [[Alianza|Alliance]] bajo la [[Leva del Frente|Front Levy]] sirven turnos de dos años en el Frente bajo sus propios estandartes, pagados por sus propias casas."
+    ]
+   },
+   {
+    "title": "Espadas de alquiler",
+    "paragraphs": [
+     "Las **compañías de [[Fuerte de Hierro|Ironfort]]** son los mercenarios de las islas, y Fuerte de Hierro las exporta como exporta hierro."
+    ],
+    "list": [
+     "**Una espada:** 3 Anclas al mes, y 6 en temporada de guerra, sin manutención. Una espada de alquiler cuesta el doble que un soldado de casa porque nadie le da de comer, nadie le da techo y nadie puede estar seguro de ella.",
+     "**Una compañía** se alquila entera, capitán y sargentos incluidos, y su contrato lo sella un notario y lo atestigua la [[Logia|Lodge]].",
+     "**Un guardaespaldas** en [[Ventoro|Goldwind]] gana de 4 a 6 Anclas al mes, y el doble con un mercader que tiene enemigos.",
+     "**Un guardia de caravana** en los caminos de la [[Frontera|Frontier]] gana el sueldo de un peón y una parte de que la carga llegue a salvo."
+    ]
+   },
+   {
+    "title": "Cazadores",
+    "paragraphs": [
+     "A los **[[Cazadores|Hunters]]** se les paga por contrato, y su insignia pone el precio."
+    ],
+    "list": [
+     "**Bronce:** de 5 a 10 Anclas. Los contratos menores: nidos de alimañas, escoltas, una bestia que se llevó las cabras.",
+     "**Plata:** de 20 a 60 Anclas.",
+     "**Oro:** de 100 a 400 Anclas. El *contrato de monstruo* de las leyendas de taberna.",
+     "**Platino:** nunca se publica. El Consejo paga en Orsales, o en cosas que el dinero no puede comprar.",
+     "**Las reglas de la Logia:**",
+     "**El diezmo.** Cada Logia se queda con un Ancla de cada diez del pago de un contrato. De Plata para arriba también votan en qué se gasta.",
+     "**Los vales de la Logia.** Un crédito del [[Intendente|Quartermaster]] contra el siguiente contrato de un Cazador, bueno en la Logia y en las tiendas que confían en ella.",
+     "**El [[Mercado Gris|Grey Market]]** paga el doble, no deja anotación en el Libro de Hazañas y cuesta prestigio si sale a la luz.",
+     "**El patrocinio.** Una tripulación patrocinada por una casa o por una familia de mercaderes recibe una iguala, una tripulación de Plata quizá 30 Anclas al mes, equipo y un amarre, y el patrocinador se queda con una parte de los rescates y el derecho a llamarlos primero.",
+     "**Escoltas.** Una tripulación de Bronce acompaña un viaje por 5 a 10 Anclas el tramo; una de Plata por 30 a 60."
+    ]
+   },
+   {
+    "title": "Los hierros, y la manera de entrar",
+    "paragraphs": [
+     "No existe el rango de Hierro. Para presentarse a las **[[Pruebas de Ascensión|Trials of Ascension]]** de cada año un candidato necesita el aval de un Cazador, casi siempre un **hierro**: una moneda de hierro acuñada con el escudo de los Cazadores, solo 300 al año."
+    ],
+    "list": [
+     "**El costo.** Un hierro le cuesta a un Cazador 10 Orsales en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo. Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de su paga.",
+     "**El candidato.** Un candidato que lleva un hierro no toma contratos propios. Casi todos trabajan bajo el Cazador que les dio el hierro, por la comida y de 2 a 5 [[Mareas|Tides]] el trabajo, hasta las [[Pruebas|Trials]].",
+     "**El cuño.** Los hierros de cada año se acuñan con un cuño nuevo, y los del año pasado no valen nada. Vendérselo a un esperanzado que no sabe distinguir los cuños es la estafa más vieja de los muelles.",
+     "**En los muelles,** un hierro se vende por 150 a 300 Anclas en la temporada antes de las Pruebas, y nadie pregunta de dónde salió."
+    ]
+   },
+   {
+    "title": "Recompensas y rescates",
+    "paragraphs": [],
+    "list": [
+     "**Las recompensas de los [[Cartógrafos|Chartwrights]]** se pagan además de cualquier contrato: de 10 a 50 Anclas por un peligro verificado, de 50 a 200 por un paso nuevo, de 100 a 1,000 por una isla nueva.",
+     "**Rescates.** Quien lo encuentra se queda con un tercio, el dueño o el asegurador con el resto, menos el décimo de los Tesoreros por registrar el reclamo. En [[aguas de pacto|pact-water]], la Corte de Coral elige primero.",
+     "**El dinero de presa,** de los corsarios y de la Armada, se reparte por rango después de la cuarta parte del Consejo.",
+     "**Nombres buscados.** El Consejo y las grandes casas ofrecen recompensas por los [[Más Buscados|Most Wanted]], y a la tripulación de Cazadores que trae a uno se le paga en Orsales."
+    ]
+   },
+   {
+    "title": "Lo que las islas no pagan",
+    "paragraphs": [
+     "El Cazador que mata por dinero no es Cazador. Los cuchillos de la [[Resaca|Undertow]] lo hacen por 20 a 100 Anclas, y a la tripulación con insignia que lo hace por más las Logias le quitan las insignias."
+    ]
+   },
+   {
+    "title": "Como lo cuentan las Logias",
+    "paragraphs": [
+     "El tablero de contratos de cada Logia se lee antes del desayuno. Las tripulaciones de Bronce se amontonan en las filas de abajo, donde están clavados los mataborregos y las escoltas, y las tripulaciones de Plata hacen como que no miran la fila de Oro, donde una tarjeta lleva un mes colgada porque nadie que la tomó volvió. El Intendente se sienta bajo el tablero con el libro de vales, y todos los Cazadores del cuarto le deben algo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una tripulación de Bronce tomó un contrato de mataborregos por ocho Anclas, y el mataborregos era una cría de un Señor Salvaje. La Logia pagó tarifa de Oro, a las viudas.” (un Intendente de Logia)",
+     "“Contrataron a las compañías de Fuerte de Hierro, a todas, para la próxima temporada, alguien que pagó por adelantado y en kohrvales.” (un vivandero de Fuerte de Hierro)",
+     "“Alguien ha estado comprando hierros del año pasado, los que no valen nada, por docenas.” (un perista de Puerto Negro)",
+     "“Hay un contrato de Oro en el tablero de Puerto Sur desde hace un año por cuatrocientas Anclas, y la Logia ya no deja que las tripulaciones lo lean.” (un escribiente de la Logia de Puerto Sur)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una candidata con un hierro necesita un Cazador bajo el cual trabajar antes de las Pruebas, y el Cazador que se lo dio está muerto.",
+     "El patrón de una tripulación patrocinada quiere algo fuera del contrato, y la iguala está atrasada.",
+     "Una compañía de Fuerte de Hierro desertó de su contrato y se llevó el cofre de la paga.",
+     "Un contrato de Bronce no es lo que dice la tarjeta.",
+     "Hay una recompensa de los Cartógrafos por una isla que el grupo ya vio, y nadie les cree."
+    ]
+   }
+  ],
+  "title": "Espadas y Cazadores"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
