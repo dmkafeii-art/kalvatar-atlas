@@ -34615,6 +34615,298 @@
   ],
   "title": "Hask, la Mano Roja"
  },
+ "faewild-politics": {
+  "gloss": "The Politics of the Faewild",
+  "aliases": [
+   "política del Feérico",
+   "Perla del Año",
+   "los Relevos",
+   "la Marcha Clara",
+   "el Asentamiento",
+   "el Cierre",
+   "la Quinta Corte"
+  ],
+  "subtitle": "Cuatro tronos, ningún heredero y un huésped con el que nadie puede contar",
+  "summary": "Los soberanos del Feérico no mueren de viejos, así que ahí nada se hereda y nada termina nunca. Su política es de fronteras, deudas y memoria, y un rencor de antes del Desembarco sigue siendo un asunto de actualidad.",
+  "epigraph": {
+   "quote": "Los mortales creen que tardamos en perdonar. Todavía no hemos llegado a empezar.",
+   "by": "Un enviado de la Cosecha Roja, en Duermevela"
+  },
+  "facts": [
+   [
+    "Tronos",
+    "cuatro"
+   ],
+   [
+    "Herederos",
+    "ninguno"
+   ],
+   [
+    "Las estaciones cambian por",
+    "el [[Giro|Turn]], la última perla, pasada de mano en mano"
+   ],
+   [
+    "Fronteras",
+    "la [[Marcha Clara|Bright March]], el Asentamiento, el Cierre, el [[Deshielo|Thaw]]"
+   ],
+   [
+    "Terreno neutral",
+    "[[Duermevela|Halfwake]], bajo la [[Cúpula|Dome]]"
+   ],
+   [
+    "División en cada Corte",
+    "[[Luminosos|Seelie]] y [[Sombríos|Unseelie]]"
+   ],
+   [
+    "Temido por las cuatro",
+    "el [[Desatado|Unbound]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Cuatro tronos y ningún heredero",
+    "paragraphs": [
+     "Antes de la [[Guerra Orka|Orka War]] el [[Feérico|Faewild]] no tenía tronos. Pyraxis y [[Vael Espinaluto|Vael Mournthorn]] fueron los primeros en guiar a su gente, y todavía lo hacen. La primera Reina de la Primavera murió levantando el [[Velo|Veil]], y el primer Rey del Invierno salió del [[Salón Pálido|Pale Hall]] y no se le volvió a ver, así que Aoifel y Morthryn son cada una la segunda de su línea. Ninguno de los cuatro espera que lo reemplacen. Un soberano del Feérico no muere de viejo, nadie hereda, y ninguna pelea se entierra con quienes la empezaron.",
+     "Así que las Cortes no pelean por la sucesión. Pelean por fronteras, deudas, insultos y viejos amores, y lo hacen con la paciencia de quien todavía va a estar ahí dentro de mil años para ver quién tenía razón."
+    ]
+   },
+   {
+    "title": "Las cuatro fronteras",
+    "paragraphs": [
+     "Cada estación le entrega el año a la siguiente, y cada entrega es una frontera. Los días de la entrega no pertenecen a ninguna [[Corte|Court]]. Se llaman los Relevos, y dos soberanos que no se caen bien tienen que volver a acordarlos cada año."
+    ],
+    "table": {
+     "headers": [
+      "Frontera",
+      "Entrega",
+      "Cómo está"
+     ],
+     "rows": [
+      [
+       "La Marcha Clara",
+       "La Primavera le cede al Verano",
+       "Una rivalidad entre amigos. La entrega es un torneo y una fiesta a la vez. El Verano gana las peleas, la Primavera gana la noche, y cada lado cuenta eso como ganar."
+      ],
+      [
+       "El Asentamiento",
+       "El Verano le cede al Otoño",
+       "La frontera más agria. Las guerras del Verano se pelean a crédito, y el Otoño presenta la cuenta en la entrega, todos los años. El Verano paga, y le duele."
+      ],
+      [
+       "El Cierre",
+       "El Otoño le cede al Invierno",
+       "Un arreglo frío entre las dos Cortes que nunca olvidan. El Otoño lleva los libros y el Invierno cumple su palabra. Es el único tratado del Feérico que nunca se ha enmendado."
+      ],
+      [
+       "El Deshielo",
+       "El Invierno le cede a la Primavera",
+       "La frontera más amarga, y la única sin sangre. Cada año una Corte jura que la otra retuvo el Giro demasiado tiempo, o lo tomó demasiado pronto. Ninguna de las dos Reinas ha permitido nunca una incursión a través de ella, y ninguna quiere decir por qué."
+      ]
+     ],
+     "caption": "Donde se encuentran las estaciones"
+    }
+   },
+   {
+    "title": "El Giro",
+    "paragraphs": [
+     "Las estaciones del mundo despierto no cambian solas. Cambian cuando una esfera del tamaño de una manzana pasa de la mano de un soberano a la del siguiente. Los feéricos lo llaman el Giro. Los isleños que han oído hablar de él lo llaman la [[Perla del Año|Year-Pearl]].",
+     "La entrega se hace en el centro del Feérico, bajo el [[Abuelo|Grandfather]], donde se juntan las cuatro fronteras."
+    ],
+    "list": [
+     "El Giro es una esfera más o menos del tamaño de una manzana, y la estación está adentro. En manos de la Primavera guarda flores en el viento. En las del Verano brilla demasiado para mirarlo. En las del Otoño las hojas siempre están cayendo, y en las del Invierno nieva.",
+     "Pasa de soberano a soberano, de mano a mano desnuda. No se puede mandar, ni lo puede llevar un enviado, ni se puede dejar sobre una mesa. Los dos tienen que encontrarse.",
+     "La estación del mundo despierto no cambia hasta que el Giro cambia de manos. Una entrega tardía es una estación larga en las islas, y una temprana es una estación corta.",
+     "Mientras dos soberanos tienen los dos una mano encima, las dos estaciones están en el mundo a la vez. Eso es nieve sobre flores, o un viento caliente lleno de hojas.",
+     "Cada entrega tiene sus palabras. El que da dice: “Lo he guardado.” El que recibe dice: “Lo guardaré.” Nada más de lo que se dice durante una entrega obliga, y por eso es el único momento del año en que dos soberanos pueden hablar con libertad.",
+     "Una Corte necesita su cuarto del año con el Giro. Es lo que renueva a la Corte: su tierra, su magia, su gente. Una Corte que perdiera su turno empezaría a desvanecerse.",
+     "Tampoco ningún soberano puede quedárselo más allá de su tiempo. Una Corte que retiene el Giro demasiado empieza a deshacerse, poco a poco, y su estación se agria en el mundo: el verano en sequía, el invierno en hambruna. Se ha intentado, y las Cortes no hablan de eso.",
+     "Es el último de su clase. Cada Corte tuvo alguna vez una perla propia, y las estaciones no necesitaban entregarse. Los orka rompieron o se llevaron las cuatro. La gente menuda dice que la que queda nunca fue de ninguna Corte, y que alguien solía llevarla entre ellas."
+    ]
+   },
+   {
+    "title": "Dónde está cada uno",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Corte",
+      "Frente a las otras"
+     ],
+     "rows": [
+      [
+       "Verano",
+       "Respeta al Invierno como el único enemigo que vale la pena tener. Le tiene cariño a la Primavera y le habla de arriba abajo. Le debe al Otoño, y odia deber."
+      ],
+      [
+       "Otoño",
+       "Le presta al Verano, contrata con el Invierno y no soporta a la Primavera, que paga con chistes. Tiene un poco de la deuda de todos, y ese es su ejército."
+      ],
+      [
+       "Invierno",
+       "Las otras tres le guardan rencor por los berserkers que soltó en la guerra, y las tres le deben por lo mismo. Desprecia el ruido del Verano y cumple su contrato con el Otoño al pie de la letra. Detesta a la Primavera, a la que acusa de apurar el Deshielo cada año para robarse una semana de frío."
+      ],
+      [
+       "Primavera",
+       "Se burla del Verano y saquea los huertos del Otoño. Detesta al Invierno, al que acusa de alargar el Deshielo cada año para robarse una semana de flores."
+      ]
+     ],
+     "caption": "Cada Corte, frente a las otras"
+    }
+   },
+   {
+    "title": "Por qué pelean",
+    "paragraphs": [],
+    "list": [
+     "La duración de las estaciones. Quien tiene el Giro tiene la estación, y cada Corte sospecha que la siguiente lo toma temprano y que la anterior lo entrega tarde. El Invierno y la Primavera son las peores. Cada una jura que la otra conspira para estirar su propia estación, y sus casas no se han dicho una palabra amable en siglos.",
+     "Los Relevos. Los días en que una estación se vuelve la siguiente no pertenecen a ninguna Corte. Cada entrega se tiene que volver a acordar, cada año, entre dos soberanos que no se caen bien. Casi todas las guerras del Feérico empezaron en uno de esos días.",
+     "La [[Errancia|Roam]]. Cada Corte reclama el país de estación que lleva su color. La [[Oficina de Reclamos|Claims Office]] de Duermevela nunca ha resuelto uno solo de esos reclamos. Los escribientes dicen que hay un título más viejo sobre la tierra, y que no encuentran quién lo tiene.",
+     "Los [[lugares delgados|thin places]]. Un lugar delgado en las islas se abre sobre el país de alguien. Las Cortes los intercambian, los saquean, y de vez en cuando pierden uno a las cartas.",
+     "La Krysta. En el Feérico no hace nada, y tres Cortes la ignoran. El Invierno no, y a las otras tres les gustaría muchísimo saber por qué.",
+     "Lo viejo y lo nuevo. Luminosos contra Sombríos, dentro de cada Corte. Un soberano que se inclina demasiado hacia un lado se encuentra con media casa mirando la puerta.",
+     "Los [[Elfos de la Escarcha|Frost Elves]]. El Invierno los mandó afuera. Una vez por siglo la Primavera pide, con cortesía, que los dejen volver a casa. El Invierno dice que no, y después las dos Cortes hablan de otra cosa durante mucho tiempo.",
+     "El que no tiene Corte. Nadie puede hacer planes alrededor de él, y todo plan tiene que hacerlo."
+    ]
+   },
+   {
+    "title": "En qué están de acuerdo",
+    "paragraphs": [
+     "El Abuelo. El árbol del centro, del que se dice que vino cada feérico, apenas ha estado vivo desde la guerra. Sin las perlas, las cuatro Cortes trabajan juntas para mantenerlo vivo. Es lo único en lo que de verdad están de acuerdo."
+    ]
+   },
+   {
+    "title": "El cuento que cuenta la gente menuda",
+    "paragraphs": [
+     "Ninguna Corte confirma una palabra de esto. Cualquier duendecillo del Feérico te lo cuenta por un botón.",
+     "“Los duendecillos lo cuentan así. Hubo una vez cinco Cortes. El quinto señor guardaba los Relevos, los días entre las estaciones, y tenía tanta hambre de corona como cualquiera de ellos. Cortejó a las otras cuatro, una tras otra, y fue el primer amor de cada una. Después vendió su corona, su país y su propio nombre por una sola palabra, y la palabra era el nombre verdadero de todas las cosas. Y se fue riendo, y se llevó el primer beso con él.”",
+     "Agregan que su salón era de vidrio, y que ninguno de los cuatro soberanos recuerda un primer beso. Solo saben de quién fue."
+    ],
+    "table": {
+     "headers": [
+      "Corte",
+      "Lo que obtienes"
+     ],
+     "rows": [
+      [
+       "Verano",
+       "Pyraxis dice que fue un duelo, que ella lo ganó, y que peleará con cualquiera que diga lo contrario. Varios lo han dicho. No ha servido de nada."
+      ],
+      [
+       "Otoño",
+       "Vael Espinaluto lo tiene asentado en el libro como una deuda, sin pagar, con diez mil años de intereses. Por eso el nombre que el Otoño le da es la [[Deuda Impaga|Unpaid Debt]]."
+      ],
+      [
+       "Invierno",
+       "Morthryn no dice nada, y el cuarto se pone más frío. Parte de la gente menuda dice que de eso se trata en realidad el [[Largo Silencio|Long Silence]]. Lo dicen muy lejos del Invierno."
+      ],
+      [
+       "Primavera",
+       "Aoifel dice: “Ah, él”, y se ríe, y cambia el tema por algo más gracioso. Es la única que parece haberlo disfrutado."
+      ]
+     ],
+     "caption": "Pregúntale a una Corte"
+    }
+   },
+   {
+    "title": "Por qué le temen",
+    "paragraphs": [
+     "Las Cortes dicen que le temen al Desatado porque nada lo ata: ni guarda, ni juramento, ni trato. Es verdad, y es la mitad más chica.",
+     "El Feérico está hecho de nombres. Dale a un feérico tu nombre verdadero y eres suyo. El cuento dice que hay una persona que sabe el de todos, incluido el de ellos. Nadie lo ha oído usar uno nunca. Él nunca ha dicho que pueda. En un país hecho de nombres, eso no es ningún consuelo, y los soberanos han tenido diez mil años para pensarlo."
+    ]
+   },
+   {
+    "title": "La Primavera y el Invierno",
+    "paragraphs": [
+     "La [[Corte del Invierno|Winter Court]] y la [[Corte de la Primavera|Spring Court]] se detestan. Cada una jura que la otra conspira en el Deshielo para estirar su propia estación, y cada una tiene una lista de deshielos tardíos y primaveras tempranas para probarlo.",
+     "La gente menuda lo cuenta distinto, y con más ternura. Dicen que las dos [[Reinas|Queens]] no se detestan para nada. Dicen que empezó en una entrega del Giro, hace mucho: la Primavera dijo algo, el Invierno hizo algo que nadie le había visto hacer nunca, y la Primavera se rio una semana entera. Dicen que los deshielos tardíos y las primaveras tempranas no son conspiraciones.",
+     "Las dos Cortes lo niegan, por una vez con las mismas palabras. Las islas tienen sus propias pruebas."
+    ],
+    "table": {
+     "headers": [
+      "El clima",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "Un invierno que se alarga",
+       "“Las Reinas se están despidiendo.” Los granjeros de la [[Frontera|Frontier]] siembran una semana tarde y no se quejan mucho."
+      ],
+      [
+       "Una primavera que llega temprano",
+       "“La Primavera fue de visita.” Los florianos cuelgan cintas verdes en la puerta y esperan un buen año."
+      ],
+      [
+       "Nieve sobre flores",
+       "“Las dos tienen la mano encima.” Es el clima de más suerte que hay para una boda, y el peor para un huerto."
+      ],
+      [
+       "Un deshielo a mitad del invierno, sin viento",
+       "“Alguien dijo algo bonito.”"
+      ]
+     ],
+     "caption": "Lo que dicen las islas del clima"
+    }
+   },
+   {
+    "title": "Cómo llega a las islas",
+    "paragraphs": [],
+    "list": [
+     "Una estación que llega temprano o tarde es una entrega del Giro que salió mal, o muy bien.",
+     "Cuando los mayordomos y los segadores del Otoño se pelean, los precios se mueven a los dos lados del Velo.",
+     "Un heraldo del Verano en la puerta quiere decir un desafío. Un escribiente del Invierno en la puerta quiere decir que se venció un contrato.",
+     "Las cuatro Cortes tienen casa en Duermevela, y ahí es donde un mortal puede hablar con una sin cruzar el Velo.",
+     "La [[Casa Caelvaron|House Caelvaron]] oye casi todo primero, y le cuenta al [[Consejo|Council]] más o menos un tercio."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "No se ha acordado un Relevo. Faltan tres días para que termine la estación, y ninguna de las dos Cortes quiere mandar un enviado que la otra reciba. Un mortal serviría.",
+     "Un duendecillo está vendiendo el nombre de la persona que hizo sonrojar a la Reina del Invierno. Dos Cortes están pujando, y una de ellas es el Invierno.",
+     "El Otoño quiere que alguien sin interés en el asunto sea testigo de una deuda vieja. El deudor anotado en el libro no tiene nombre.",
+     "El Invierno se ha alargado tres semanas. La Frontera se quedó sin forraje, y alguien tiene que ir a decir, con cortesía, que ya es hora. La casa de la Primavera quiere que se diga con grosería.",
+     "El Giro se perdió entre dos manos. Las dos estaciones están en el mundo, y cada Corte está segura de que la otra lo tiene.",
+     "Un excavador salió de unas ruinas orka con una perla que nieva por dentro. Cuatro Cortes lo sabrán antes de una semana.",
+     "Alguien encontró la escritura de un tramo de la Errancia que es más vieja que el reclamo de cualquier Corte, y está a punto de registrarla."
+    ]
+   },
+   {
+    "title": "Consejos",
+    "paragraphs": [],
+    "list": [
+     "Nunca lleves un mensaje entre dos Cortes sin saber qué dice. El mensajero es parte del mensaje.",
+     "Cada feérico que conozcas tiene un lado en la pelea de los Luminosos. Averigua cuál antes de pedir nada.",
+     "Si tienes que mencionarle a un soberano al que no tiene Corte, no sonrías mientras lo haces."
+    ]
+   },
+   {
+    "title": "¿Sabías que...?",
+    "paragraphs": [],
+    "list": [
+     "El tratado del Cierre nunca se ha enmendado. Se ha leído en voz alta, completo, en cada entrega durante diez mil años, y toma casi un día entero.",
+     "El Verano ha pagado la cuenta del Otoño todos los años sin excepción, y ha impugnado la aritmética todos los años sin excepción.",
+     "En la Frontera, la nieve sobre flores es el clima de más suerte que hay para una boda."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Cúpula de Duermevela fue alguna vez un salón del trono. Pregúntate de quién.” (un escribiente de los feéricos del camino)",
+     "“Nunca ha dicho un nombre verdadero. Ni una vez. Creo que es porque solo necesita hacerlo una vez.” (un Guardián del Velo)",
+     "“Uno de los cuatro le pidió que se lo devolviera. El beso. Él dijo que lo iba a buscar.” (un duendecillo, por un botón)",
+     "“Guardaescarcha y la Dama Zarza se escriben todas las semanas. Un chambelán del Invierno y una árbitra de la Primavera. Sobre el clima, dicen.” (un Escribiente de la Escarcha)",
+     "“Los escribientes de la Oficina de Reclamos encontraron el título viejo de la Errancia hace años. Lo volvieron a guardar.” (un kalashtar de Ventoro)",
+     "“Una de las cuatro perlas perdidas está en Golgarma. Entera. La Legión la usa de pisapapeles y se pregunta por qué en ese cuarto siempre es otoño.” (un excavador, borracho)",
+     "“El viejo Rey del Invierno no desterró a esos berserkers por lo que hicieron. Los mandó a hacerlo, y después necesitó a alguien a quien culpar.” (un caballero del Verano, en voz baja)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkh1Ym8gdW5hIFtbUXVpbnRhIENvcnRlfEZpZnRoIENvdXJ0XV0uKiogR3VhcmRhYmEgbGFzIFtbUmVsZXZvc3xUdXJuaW5nc11dLCBsb3MgZMOtYXMgZW4gcXVlIHVuYSBlc3RhY2nDs24gc2UgdnVlbHZlIGxhIHNpZ3VpZW50ZS4gQ29tbyBsYXMgb3RyYXMgY3VhdHJvLCBubyB0dXZvIHNlw7FvciBoYXN0YSBsYSBndWVycmEsIHkgZW50b25jZXMgdHV2byB1bm86IG9yZ3VsbG9zbywgYXN0dXRvLCB5IHByb250byBkZWNpZGlkbyBhIGdvYmVybmFyIGxhcyBjaW5jby4iLCAiKipMb3MgY29ydGVqb3MgZnVlcm9uIHBvbMOtdGljYS4qKiBEZXNwdcOpcyBkZSBsYSBndWVycmEgbGEgc3V5YSBlcmEgbGEgw7puaWNhIHBlcmxhIHF1ZSBxdWVkYWJhLCB5IGxhIGxsZXZhYmEgZGUgW1tDb3J0ZXxDb3VydF1dIGVuIENvcnRlLCBjdWF0cm8gdmVjZXMgYWwgYcOxby4gQ29ydGVqw7MgYSBjYWRhIHVubyBkZSBsb3Mgb3Ryb3MgY3VhdHJvIGVuIGVsIGNhbWlubywgcGFyYSBhdGFyIHN1cyBDb3J0ZXMgYSBsYSBzdXlhLCB5IGZ1ZSBlbCBwcmltZXIgYW1hbnRlIGRlIHRvZG9zIGVsbG9zLiBDYWRhIHVubyBjcmV5w7MsIGVsbGEgbyDDqWwsIHF1ZSBlcmEgZWwgw7puaWNvLiIsICIqKkVsIHRyYXRvLioqIEZ1ZSBhIHZlciBhIE9kYSwgbGEgW1tPcsOhY3VsbyBTZWxsYWRhfFNlYWxlZCBPcmFjbGVdXSwgeSBsZSBoaXpvIGxhIHByZWd1bnRhIG3DoXMgZ3JhbmRlIHF1ZSBuYWRpZSBsZSBoYSBoZWNobzogZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjYWRhIGNvc2EuIE9kYSBubyB2ZW5kZS4gUHJlZ3VudGFyIGVzIGVsIHByZWNpby4gVW5hIHByZWd1bnRhIGRlIGVzZSB0YW1hw7FvIGxlIGNvc3TDsyB0b2RvIGxvIHF1ZSB0ZW7DrWE6IHN1IHJlaW5vLCBzdSBjb3JvbmEgeSBzdSBwcm9waW8gbm9tYnJlLiBPZGEgbm8gc2UgcXVlZMOzIGNvbiBuYWRhIGRlIGVzby4iLCAiKipFcyBlbCDDum5pY28gcXVlIGRpY2Ugbm9tYnJlcyB2ZXJkYWRlcm9zLioqIFBvZHLDrWEgZGVjaXIgZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjdWFscXVpZXIgW1tBcmNoaWZlw6lyaWNvfEFyY2hmZXldXSwgeSBkZSBjdWFscXVpZXIgb3RyYSBjb3NhLiBOdW5jYSBzZSBsZSBoYSB2aXN0byBoYWNlcmxvLiBMb3MgY3VhdHJvIHNvYmVyYW5vcyBubyBzYWJlbiBjb24gY2VydGV6YSBxdWUgcHVlZGEsIHkgbnVuY2Egc2UgaGFuIGF0cmV2aWRvIGEgYXZlcmlndWFybG8uIiwgIioqTGFzIHByaW1lcmFzIHZlY2VzLioqIEVuIGVsIFtbRmXDqXJpY298RmFld2lsZF1dIHVuYSBwcmltZXJhIHZleiBlcyB1bmEgY29zYSBjb24gbm9tYnJlLCB5IHNlIHB1ZWRlIHBvc2Vlci4gRWwgcHJpbWVyIGJlc28sIHkgY3VhdHJvIHByaW1lcmFzIHZlY2VzLCBzZSBmdWVyb24gY29uIGxvcyBub21icmVzIGN1YW5kbyDDqWwgc2UgbWFyY2jDsy4gTm8gcHJldGVuZMOtYSBsbGV2w6Fyc2Vsb3MsIHkgdG9kYXbDrWEgbG9zIHRpZW5lLiIsICIqKkVsIFtbR2lyb3xUdXJuXV0gZXMgbGEgcXVpbnRhIHBlcmxhLioqIENhZGEgQ29ydGUgdHV2byBhbGd1bmEgdmV6IHVuYSBwZXJsYSBxdWUgZ3VhcmRhYmEgc3UgZXN0YWNpw7NuLCB5IHF1ZSByZW5vdmFiYSBhIGxhIENvcnRlIHF1ZSBsYSB0ZW7DrWEuIExvcyBvcmthIHJvbXBpZXJvbiBvIHJvYmFyb24gbGFzIGN1YXRyby4gTGEgcXVlIHNlIHBhc2FuIGFob3JhIGxvcyBzb2JlcmFub3MgbGUgcGVydGVuZWPDrWEgYSBsYSBbW1F1aW50YSBDb3J0ZXxGaWZ0aCBDb3VydF1dLCB5IHRvZGF2w61hIGVzIGRlbCBbW0Rlc2F0YWRvfFVuYm91bmRdXS4gUG9yIGVzbyBuaW5ndW5vIHB1ZWRlIHF1ZWTDoXJzZWxhOiBudW5jYSBzZSBoaXpvIHBhcmEgdW5hIGVzdGFjacOzbiwgeSB1bmEgQ29ydGUgcXVlIGxhIHRpZW5lIG3DoXMgYWxsw6EgZGUgc3UgdGllbXBvIHNlIGRlc2hhY2UgcG9jbyBhIHBvY28uIFBlcm8gY2FkYSBDb3J0ZSBuZWNlc2l0YSBzdSBjdWFydG8gZGVsIGHDsW8gY29uIGVsbGEgcGFyYSBwb2RlciByZW5vdmFyc2UuIFZpdmVuIGRlIHVuYSBjb3NhIHF1ZSBsZSBwZXJ0ZW5lY2UgYWwgcXVlIHRlbWVuLiIsICIqKk5vIHNlIHJvbXBpZXJvbiBsYXMgY3VhdHJvLioqIEFsIG1lbm9zIHVuYSBkZSBsYXMgcGVybGFzIHBlcmRpZGFzIHNlIGxhIGxsZXZhcm9uIGVudGVyYSwgeSBlc3TDoSBlbiB1bmFzIHJ1aW5hcyBvcmthLiBVbmEgQ29ydGUgcXVlIHJlY3VwZXJhcmEgc3UgcHJvcGlhIHBlcmxhIG5vIHZvbHZlcsOtYSBhIG5lY2VzaXRhciBlbCBHaXJvLCB5IGxhcyBvdHJhcyB0cmVzIG51bmNhIGxvIHBlcm1pdGlyw61hbi4iLCAiKipMYSBbW0VycmFuY2lhfFJvYW1dXSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgRmXDqXJpY28gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBDb3J0ZSBsbyBzYWJlLCBuaW5nw7puIGthbGFzaHRhciBsbyBzYWJlLCB5IMOpbCBudW5jYSBsbyBoYSBtZW5jaW9uYWRvLiIsICIqKkPDs21vIGVtcGV6w7MuKiogRW4gdW4gW1tEZXNoaWVsb3xUaGF3XV0sIGFsIGVudHJlZ2FyIGVsIEdpcm8sIEFvaWZlbCBtaXLDsyBhIE1vcnRocnluIHkgbGUgZGlqbyBxdWUgZXJhIGxvIG3DoXMgaGVybW9zbyBxdWUgaGFiw61hIHZpc3RvIGVuIHN1IHZpZGEuIExvIGRpam8gY29uIHRvZGEgaW5vY2VuY2lhLiBMYSBbW1DDoWxpZGEgRW1wZXJhdHJpenxQYWxlIEVtcHJlc3NdXSBzZSBwdXNvIHJvc2FkYSwgbm8gZW5jb250csOzIHVuYSBwYWxhYnJhIHkgY2FzaSBkZWphIGNhZXIgZWwgYcOxby4gQW9pZmVsIHNlIHJpbyBoYXN0YSBxdWUgbm8gcHVkbyB0ZW5lcnNlIGVuIHBpZSwgeSBwYXJhIGN1YW5kbyBwYXLDsyB5YSBlc3RhYmEgcGVyZGlkYS4iLCAiKipBb2lmZWwuKiogU2UgZW5hbW9yYSBkZSBjdWFscXVpZXJhIHF1ZSBsYSBoYWdhIHJlw61yLCB5IHNpZW1wcmUgc2UgbGUgcGFzYS4gRXN0YSB2ZXogbm8uIEVzIGVsIMO6bmljbyBhbW9yIHF1ZSB0aWVuZSBxdWUgc2UgcXVlZGEsIHkgbG8gZGV0ZXN0YSwgcG9ycXVlIG5vIHB1ZWRlIHF1ZWRhcnNlIGNvbiBNb3J0aHJ5biwgeSBwb3JxdWUgbGUgcmVjdWVyZGEgcXVlIGVzIHVuYSBSZWluYSBjb24gdW5hIGVzdGFjacOzbiBxdWUgY2FyZ2FyLiIsICIqKk1vcnRocnluLioqIEFtYSBhIEFvaWZlbCwgeSBlcyBjdWlkYWRvc2EgY29uIGVzby4gTGEgcHJpbWVyYSB2ZXogbGEgYW3DsyB1biBzZcOxb3IgcXVlIGNvcnRlamFiYSBjdWF0cm8gdHJvbm9zLCB5IG5vIGxvIGhhIG9sdmlkYWRvLiBFbGxhIGVzIGxhIHByw6FjdGljYTogZW50cmVnYSBlbCBHaXJvIGVsIGTDrWEgcXVlIHRvY2EsIHkgbm8gbGUgcGlkZSBhIEFvaWZlbCBxdWUgc2UgcXVlZGUuIiwgIioqTGEgZW50cmVnYSBlcyB0b2RvIGxvIHF1ZSB0aWVuZW4uKiogQWxndW5vcyBhw7FvcyBNb3J0aHJ5biBubyBzdWVsdGEgZGUgaW5tZWRpYXRvLCB5IGVsIGludmllcm5vIHNlIGFsYXJnYS4gQWxndW5vcyBhw7FvcyBBb2lmZWwgdmllbmUgYSBidXNjYXJsbyB0ZW1wcmFubywgeSBsYSBwcmltYXZlcmEgbGxlZ2EgdGVtcHJhbm8uIiwgIioqTGFzIENvcnRlcyBsbyBlbnRpZW5kZW4gYWwgcmV2w6lzLioqIENhZGEgY2FzYSBjcmVlIHF1ZSBsYSBvdHJhIGVzdMOhIGNvbnNwaXJhbmRvIHBhcmEgZXN0aXJhciBzdSBlc3RhY2nDs24uIE5pbmd1bmEgZGUgbGFzIGRvcyBSZWluYXMgcHVlZGUgY29ycmVnaXJsYXMgc2luIGRhciBleHBsaWNhY2lvbmVzLiBFbCBbW1Nlw7FvciBHdWFyZGFlc2NhcmNoYXxMb3JkIFJpbWV3YXJkXV0geSBsYSBbW0RhbWEgWmFyemF8RGFtZSBCcmFtYmxlXV0gbG8gc2FiZW4sIHkgc2UgZXNjcmliZW4gY2FydGFzIG11eSBjdWlkYWRvc2FzLiIsICIqKkVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGVzdMOhIHZpdm8uKiogU2UgbGxhbWEgQ2FsZHJpdGguIERlc3B1w6lzIGRlbCBkZXN0aWVycm8gZGVqw7MgZWwgW1tTYWzDs24gUMOhbGlkb3xQYWxlIEhhbGxdXSB5IHNlIGVzY29uZGnDsywgYXZlcmdvbnphZG8sIHkgYSBsYSBDb3J0ZSBsYSBsbGFtYW4gZWwgW1tMYXJnbyBTaWxlbmNpb3xMb25nIFNpbGVuY2VdXSBwb3Igw6lsLiBNb3J0aHJ5biB0b23DsyBlbCB0cm9ubywgeSBlcyBsYSDDum5pY2EgcXVlIHNhYmUgcXVlIHZpdmUsIHkgZMOzbmRlLiBBbGd1bm9zIGRpY2VuIHF1ZSDDqWwgYXp1esOzIGEgbG9zIGJlcnNlcmtlcnMgeSBkZXNwdcOpcyBsb3MgaGl6byBzdXMgY2hpdm9zIGV4cGlhdG9yaW9zLiBOdW5jYSBsbyBoYSBuZWdhZG8sIHkgdW4gcmV5IGFsIHF1ZSBzb2xvIGh1YmllcmFuIHRyYWljaW9uYWRvIG5vIHNlIGhhYnLDrWEgZXNjb25kaWRvIGR1cmFudGUgZGlleiBtaWwgYcOxb3MuIiwgIkVsIFZlcmFubyB5IGVsIE90b8OxbyBzb3NwZWNoYW4gdW5hIGFsaWFuemEgc2VjcmV0YSBlbnRyZSBlbCBJbnZpZXJubyB5IGxhIFByaW1hdmVyYSwgeSBzZSBlcXVpdm9jYW4gc29icmUgZGUgcXXDqSBjbGFzZS4iLCAiKipMYSBbW0NvcnRlIGRlIGxvcyBSZWxldm9zfENvdXJ0IG9mIFR1cm5pbmdzXV0uKiogQW50ZXMgZGVsIHRyYXRvLCBlbCBwYcOtcyBlbnRyZSBsYXMgZXN0YWNpb25lcyBlcmEgdW4gcmVpbm8gcHJvcGlvOiB1biBhbmlsbG8gZGUgdGllcnJhIGRlIHVuIGTDrWEgZGUgY2FtaW5vIGRlIGFuY2hvLCBkb25kZXF1aWVyYSBxdWUgdW5hIENvcnRlIHNlIGVuY29udHJhYmEgY29uIGxhIHNpZ3VpZW50ZS4gTGEgW1tNYXJjaGEgQ2xhcmF8QnJpZ2h0IE1hcmNoXV0sIGVsIEFzZW50YW1pZW50bywgZWwgQ2llcnJlIHkgZWwgRGVzaGllbG8gZXJhbiBzdXMgY3VhdHJvIHByb3ZpbmNpYXMuIEVyYSBsYSBDb3J0ZSBtw6FzIHBlcXVlw7FhLCB5IGNhZGEgdmlhamVybywgZW52aWFkbyB5IGVqw6lyY2l0byBkZWwgRmXDqXJpY28gdGVuw61hIHF1ZSBjcnV6YXJsYS4iLCAiKipMYSBbW1F1aW50YSBFc3RhY2nDs258RmlmdGggU2Vhc29uXV0uKiogTG8gcXVlIHF1ZXLDrWEgZXJhIHVuYSBlc3RhY2nDs24gcHJvcGlhLiBFbCBwbGFuIGVyYSBwYWNpZW50ZTogcXVlZGFyc2UgY29uIGxhIHBlcmxhIHVuIGTDrWEgbcOhcyBlbiBjYWRhIFJlbGV2bywgY2FkYSBhw7FvLCBoYXN0YSBxdWUgbG9zIGTDrWFzIGRlIGVuIG1lZGlvIGZ1ZXJhbiB1biBtZXMsIGRlc3B1w6lzIHVuYSBlc3RhY2nDs24sIGRlc3B1w6lzIGVsIGHDsW8uIExvcyBjb3J0ZWpvcyBlcmFuIGxhIHByaW1lcmEgbWl0YWQuIE5pbmfDum4gc29iZXJhbm8gbGUgbmllZ2EgdW4gZMOtYSBhIHVuIGFtYW50ZS4iLCAiKipQb3IgcXXDqSBsYXMgZnJvbnRlcmFzIHNvbiBhbWFyZ2FzLioqIExhcyBjdWF0cm8gQ29ydGVzIG51bmNhIGRlYmllcm9uIHRvY2Fyc2UuIER1cmFudGUgZGlleiBtaWwgYcOxb3MgaHVibyB1biBwYcOtcyBlbnRyZSBjYWRhIHBhciwgeSBhbGd1aWVuIGN1eW8gw7puaWNvIG9maWNpbyBlcmEgaGFjZXIgYWdyYWRhYmxlIGxhIGVudHJlZ2EuIENhZGEgcGVsZWEgZW4gbGFzIGN1YXRybyBmcm9udGVyYXMgZXMgZW50cmUgdmVjaW5vcyBxdWUgYW50ZXMgdGVuw61hbiB1biBhbmZpdHJpw7NuLiJdfQ=="
+   }
+  ],
+  "title": "La política del Feérico"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -42750,7 +43042,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGVzdMOhIHZpdm8uKiogU2UgbGxhbWEgQ2FsZHJpdGguIERlc3B1w6lzIGRlbCBkZXN0aWVycm8gZGVqw7MgZWwgW1tTYWzDs24gUMOhbGlkb3xQYWxlIEhhbGxdXSB5IHNlIGVzY29uZGnDsywgYXZlcmdvbnphZG8sIHkgYSBsYSBbW0NvcnRlfENvdXJ0XV0gbGEgbGxhbWFuIGVsIFtbTGFyZ28gU2lsZW5jaW98TG9uZyBTaWxlbmNlXV0gcG9yIMOpbC4gTW9ydGhyeW4gdG9tw7MgZWwgdHJvbm8sIHkgZXMgbGEgw7puaWNhIHF1ZSBzYWJlIHF1ZSB2aXZlLCB5IGTDs25kZS4gQWxndW5vcyBkaWNlbiBxdWUgw6lsIGF6dXrDsyBhIGxvcyBiZXJzZXJrZXJzIHkgZGVzcHXDqXMgbG9zIGhpem8gc3VzIGNoaXZvcyBleHBpYXRvcmlvcy4gTnVuY2EgbG8gaGEgbmVnYWRvLCB5IHVuIHJleSBhbCBxdWUgc29sbyBodWJpZXJhbiB0cmFpY2lvbmFkbyBubyBzZSBoYWJyw61hIGVzY29uZGlkbyBkdXJhbnRlIGRpZXogbWlsIGHDsW9zLiIsICIqKkxvcyBbW0VsZm9zIGRlIGxhIEVzY2FyY2hhfEZyb3N0IEVsdmVzXV0gbm8gZXJhbiBjb2JhcmRlcy4qKiBFbiBsYSBbW0d1ZXJyYSBPcmthfE9ya2EgV2FyXV0sIHVuYSBmYWNjacOzbiBkZWwgSW52aWVybm8gc2UgcHVzbyBhIG1hdGFyIHBvciBtYXRhciwgeSBlbiBzdXMgaW5jdXJzaW9uZXMgYWJhdMOtYSBhIG90cm9zIGZlw6lyaWNvcyBzaWVtcHJlIHF1ZSBtdXJpZXJhbiBtw6FzIG9yY29zIHF1ZSBmZcOpcmljb3MuIEVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGxvcyBkZXN0ZXJyw7MgYWwgbXVuZG8gZGVzcGllcnRvLCBiYWpvIHVuYSBtYWxkaWNpw7NuIHF1ZSBtYXJjaGl0YSBzdSBtYWdpYSBmZcOpcmljYSB1biBwb2NvIG3DoXMgY29uIGNhZGEgZ2VuZXJhY2nDs24uIFN1cyBkZXNjZW5kaWVudGVzIG5vIHJlY3VlcmRhbiBwYXJhIG5hZGEgaGFiZXIgc2lkbyBmZcOpcmljb3MuIiwgIlRvZGFzIGxhcyBDb3J0ZXMgbGUgZ3VhcmRhbiByZW5jb3IgYWwgSW52aWVybm8gcG9yIGxvcyBiZXJzZXJrZXJzLiBUb2RhcyBsYXMgQ29ydGVzIHNhYmVuIHRhbWJpw6luIHF1ZSBlbCBJbnZpZXJubyBmdWUgbGEgw7puaWNhIGRlIGVsbGFzIHF1ZSBhbGd1bmEgdmV6IGlndWFsw7MgYSBsb3Mgb3JrYSBnb2xwZSBwb3IgZ29scGUuIiwgIioqTGFzIENvcnRlcyBsbyBlbnRpZW5kZW4gYWwgcmV2w6lzLioqIENhZGEgY2FzYSBjcmVlIHF1ZSBsYSBvdHJhIGVzdMOhIGNvbnNwaXJhbmRvIHBhcmEgZXN0aXJhciBzdSBlc3RhY2nDs24uIE5pbmd1bmEgZGUgbGFzIGRvcyBSZWluYXMgcHVlZGUgY29ycmVnaXJsYXMgc2luIGRhciBleHBsaWNhY2lvbmVzLiBFbCBbW1Nlw7FvciBHdWFyZGFlc2NhcmNoYXxMb3JkIFJpbWV3YXJkXV0geSBsYSBbW0RhbWEgWmFyemF8RGFtZSBCcmFtYmxlXV0gbG8gc2FiZW4sIHkgc2UgZXNjcmliZW4gY2FydGFzIG11eSBjdWlkYWRvc2FzLiIsICIqKk1vcnRocnluLioqIEFtYSBhIEFvaWZlbCwgeSBlcyBjdWlkYWRvc2EgY29uIGVzby4gTGEgcHJpbWVyYSB2ZXogbGEgYW3DsyB1biBzZcOxb3IgcXVlIGNvcnRlamFiYSBjdWF0cm8gdHJvbm9zLCB5IG5vIGxvIGhhIG9sdmlkYWRvLiBFbGxhIGVzIGxhIHByw6FjdGljYTogZW50cmVnYSBlbCBDYW1iaW8gZWwgZMOtYSBxdWUgdG9jYSwgeSBubyBsZSBwaWRlIGEgQW9pZmVsIHF1ZSBzZSBxdWVkZS4iLCAiKipDYWxkcml0aCBlc3TDoSBlbnRyZSBlbGxvcyAocHJvcHVlc3RhKS4qKiBFbCBwcmltZXIgUmV5IGRlbCBJbnZpZXJubyBzZSBlc2NvbmRlIGNvbiBlbCBwdWVibG8gcXVlIGRlc3RlcnLDszogdW4gdmllam8gY2F6YWRvciBzaW4gcGludGFyIGVuIHVuIHNhbMOzbiBkZWwgaW50ZXJpb3IgaG9uZG8sIHF1ZSBoYSBtYW50ZW5pZG8gZW5jZW5kaWRhIHN1IGzDoW1wYXJhIGR1cmFudGUgbcOhcyB0aWVtcG8gZGVsIHF1ZSBsYSBiYW5kYSBoYSB0ZW5pZG8gbm9tYnJlLiBObyBzYWJlbiBxdWnDqW4gZXMuIE1vcnRocnluIHNhYmUgZW4gcXXDqSBzYWzDs24uIiwgIioqTG8gcXVlIGxlcyBkZWJlbiBsYXMgQ29ydGVzLioqIFRvZGFzIGxhcyBDb3J0ZXMgbGUgZ3VhcmRhbiByZW5jb3IgYWwgSW52aWVybm8gcG9yIGxvcyBiZXJzZXJrZXJzLCB5IHRvZGFzIHNhYmVuIHF1ZSBmdWVyb24gbG9zIMO6bmljb3MgZmXDqXJpY29zIHF1ZSBhbGd1bmEgdmV6IGlndWFsYXJvbiBhIGxvcyBvcmthIGdvbHBlIHBvciBnb2xwZS4gTG9zIGNhYmFsbGVyb3MgZGVsIFZlcmFubyBubyBwZWxlYW4gY29udHJhIHVuYSBiYW5kYSBkZSBndWVycmEgZGUgbG9zIEVsZm9zIGRlIGxhIEVzY2FyY2hhLCB5IG5vIGRpY2VuIHF1ZSBlc3RhIGVzIGxhIHJhesOzbi4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGVzdMOhIHZpdm8uKiogU2UgbGxhbWEgQ2FsZHJpdGguIERlc3B1w6lzIGRlbCBkZXN0aWVycm8gZGVqw7MgZWwgW1tTYWzDs24gUMOhbGlkb3xQYWxlIEhhbGxdXSB5IHNlIGVzY29uZGnDsywgYXZlcmdvbnphZG8sIHkgYSBsYSBbW0NvcnRlfENvdXJ0XV0gbGEgbGxhbWFuIGVsIFtbTGFyZ28gU2lsZW5jaW98TG9uZyBTaWxlbmNlXV0gcG9yIMOpbC4gTW9ydGhyeW4gdG9tw7MgZWwgdHJvbm8sIHkgZXMgbGEgw7puaWNhIHF1ZSBzYWJlIHF1ZSB2aXZlLCB5IGTDs25kZS4gQWxndW5vcyBkaWNlbiBxdWUgw6lsIGF6dXrDsyBhIGxvcyBiZXJzZXJrZXJzIHkgZGVzcHXDqXMgbG9zIGhpem8gc3VzIGNoaXZvcyBleHBpYXRvcmlvcy4gTnVuY2EgbG8gaGEgbmVnYWRvLCB5IHVuIHJleSBhbCBxdWUgc29sbyBodWJpZXJhbiB0cmFpY2lvbmFkbyBubyBzZSBoYWJyw61hIGVzY29uZGlkbyBkdXJhbnRlIGRpZXogbWlsIGHDsW9zLiIsICIqKkxvcyBbW0VsZm9zIGRlIGxhIEVzY2FyY2hhfEZyb3N0IEVsdmVzXV0gbm8gZXJhbiBjb2JhcmRlcy4qKiBFbiBsYSBbW0d1ZXJyYSBPcmthfE9ya2EgV2FyXV0sIHVuYSBmYWNjacOzbiBkZWwgSW52aWVybm8gc2UgcHVzbyBhIG1hdGFyIHBvciBtYXRhciwgeSBlbiBzdXMgaW5jdXJzaW9uZXMgYWJhdMOtYSBhIG90cm9zIGZlw6lyaWNvcyBzaWVtcHJlIHF1ZSBtdXJpZXJhbiBtw6FzIG9yY29zIHF1ZSBmZcOpcmljb3MuIEVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGxvcyBkZXN0ZXJyw7MgYWwgbXVuZG8gZGVzcGllcnRvLCBiYWpvIHVuYSBtYWxkaWNpw7NuIHF1ZSBtYXJjaGl0YSBzdSBtYWdpYSBmZcOpcmljYSB1biBwb2NvIG3DoXMgY29uIGNhZGEgZ2VuZXJhY2nDs24uIFN1cyBkZXNjZW5kaWVudGVzIG5vIHJlY3VlcmRhbiBwYXJhIG5hZGEgaGFiZXIgc2lkbyBmZcOpcmljb3MuIiwgIlRvZGFzIGxhcyBDb3J0ZXMgbGUgZ3VhcmRhbiByZW5jb3IgYWwgSW52aWVybm8gcG9yIGxvcyBiZXJzZXJrZXJzLiBUb2RhcyBsYXMgQ29ydGVzIHNhYmVuIHRhbWJpw6luIHF1ZSBlbCBJbnZpZXJubyBmdWUgbGEgw7puaWNhIGRlIGVsbGFzIHF1ZSBhbGd1bmEgdmV6IGlndWFsw7MgYSBsb3Mgb3JrYSBnb2xwZSBwb3IgZ29scGUuIiwgIioqTGFzIENvcnRlcyBsbyBlbnRpZW5kZW4gYWwgcmV2w6lzLioqIENhZGEgY2FzYSBjcmVlIHF1ZSBsYSBvdHJhIGVzdMOhIGNvbnNwaXJhbmRvIHBhcmEgZXN0aXJhciBzdSBlc3RhY2nDs24uIE5pbmd1bmEgZGUgbGFzIGRvcyBSZWluYXMgcHVlZGUgY29ycmVnaXJsYXMgc2luIGRhciBleHBsaWNhY2lvbmVzLiBFbCBbW1Nlw7FvciBHdWFyZGFlc2NhcmNoYXxMb3JkIFJpbWV3YXJkXV0geSBsYSBbW0RhbWEgWmFyemF8RGFtZSBCcmFtYmxlXV0gbG8gc2FiZW4sIHkgc2UgZXNjcmliZW4gY2FydGFzIG11eSBjdWlkYWRvc2FzLiIsICIqKk1vcnRocnluLioqIEFtYSBhIEFvaWZlbCwgeSBlcyBjdWlkYWRvc2EgY29uIGVzby4gTGEgcHJpbWVyYSB2ZXogbGEgYW3DsyB1biBzZcOxb3IgcXVlIGNvcnRlamFiYSBjdWF0cm8gdHJvbm9zLCB5IG5vIGxvIGhhIG9sdmlkYWRvLiBFbGxhIGVzIGxhIHByw6FjdGljYTogZW50cmVnYSBlbCBbW0dpcm98VHVybl1dIGVsIGTDrWEgcXVlIHRvY2EsIHkgbm8gbGUgcGlkZSBhIEFvaWZlbCBxdWUgc2UgcXVlZGUuIiwgIioqQ2FsZHJpdGggZXN0w6EgZW50cmUgZWxsb3MgKHByb3B1ZXN0YSkuKiogRWwgcHJpbWVyIFJleSBkZWwgSW52aWVybm8gc2UgZXNjb25kZSBjb24gZWwgcHVlYmxvIHF1ZSBkZXN0ZXJyw7M6IHVuIHZpZWpvIGNhemFkb3Igc2luIHBpbnRhciBlbiB1biBzYWzDs24gZGVsIGludGVyaW9yIGhvbmRvLCBxdWUgaGEgbWFudGVuaWRvIGVuY2VuZGlkYSBzdSBsw6FtcGFyYSBkdXJhbnRlIG3DoXMgdGllbXBvIGRlbCBxdWUgbGEgYmFuZGEgaGEgdGVuaWRvIG5vbWJyZS4gTm8gc2FiZW4gcXVpw6luIGVzLiBNb3J0aHJ5biBzYWJlIGVuIHF1w6kgc2Fsw7NuLiIsICIqKkxvIHF1ZSBsZXMgZGViZW4gbGFzIENvcnRlcy4qKiBUb2RhcyBsYXMgQ29ydGVzIGxlIGd1YXJkYW4gcmVuY29yIGFsIEludmllcm5vIHBvciBsb3MgYmVyc2Vya2VycywgeSB0b2RhcyBzYWJlbiBxdWUgZnVlcm9uIGxvcyDDum5pY29zIGZlw6lyaWNvcyBxdWUgYWxndW5hIHZleiBpZ3VhbGFyb24gYSBsb3Mgb3JrYSBnb2xwZSBwb3IgZ29scGUuIExvcyBjYWJhbGxlcm9zIGRlbCBWZXJhbm8gbm8gcGVsZWFuIGNvbnRyYSB1bmEgYmFuZGEgZGUgZ3VlcnJhIGRlIGxvcyBFbGZvcyBkZSBsYSBFc2NhcmNoYSwgeSBubyBkaWNlbiBxdWUgZXN0YSBlcyBsYSByYXrDs24uIl19"
    }
   ],
   "title": "La Corte del Invierno"
