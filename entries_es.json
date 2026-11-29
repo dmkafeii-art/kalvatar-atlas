@@ -24889,21 +24889,22 @@
  },
  "robin-faust": {
   "title": "Robin Faust",
-  "subtitle": "Uno de los nombres nuevos de las islas",
-  "summary": "Una bruja kalashtar y Cazador, sobrina de Johann Faust, cuya magia viene de un lugar que no nombra.",
+  "subtitle": "Una Faust más allá de los muros de la casa",
+  "summary": "Una bruja kalashtar y Cazadora, sobrina de Johann Faust, cuya magia viene de un lugar que no nombra.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Robin Faust es una bruja kalashtar y un [[Cazador|Hunter]], con nombre propio en las páginas bajas del Ranking.",
-     "Es sobrina de Señor Johann Faust, del [[Jubiloso|Jubilant]], jefe de la Casa Faust, y creció con sus historias.",
-     "Su magia viene de un lugar que no nombra. Lleva un broche al cuello, y lo toca cuando está pensando."
+     "Robin Faust es una bruja kalashtar y Cazadora, con un nombre propio en las páginas de abajo del [[Escalafón|Ranking]].",
+     "Es sobrina del señor Johann Faust del *[[Jubiloso|Jubilant]]*, el jefe de la Casa Faust, y creció con sus historias.",
+     "Como todo kalashtar, Robin nació humana. Los sueños vinieron después.",
+     "Su magia viene de un lugar que no nombra. Lleva un broche en el cuello, y lo toca cuando está pensando."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Robin Faust mira al cielo antes de cada pelea, como si estuviera pidiendo permiso.” (un Cazador de su tripulación)"
+     "“Robin Faust mira al cielo antes de cada pelea, como si pidiera permiso.” (un Cazador de su tripulación)"
     ]
    }
   ],
@@ -24914,41 +24915,44 @@
    ],
    [
     "Tío",
-    "[[Señor|Lord]] Johann Faust"
+    "el señor Johann Faust"
    ],
    [
     "Mesa",
     "El [[Año de la Tormenta|Year of the Storm]]"
    ]
+  ],
+  "aliases": [
+   "Robin"
   ]
  },
  "crys": {
   "title": "Crys",
-  "subtitle": "Uno de los nombres nuevos de las islas",
-  "summary": "Un paladín forjado y Cazador, que juró el viejo juramento de las cosas verdes y la luz.",
+  "subtitle": "Un juramento viejo en un cuerpo forjado",
+  "summary": "Un paladín forjado y Cazador, que juró el viejo juramento de las cosas verdes y de la luz.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
      "Crys es un forjado y un paladín, que juró el juramento de los antiguos: el viejo juramento de las cosas verdes, de la luz y de la alegría que vale la pena defender.",
-     "Crys es un [[Cazador|Hunter]] con cierta fama en el sur. Nadie en la [[Junta|Board]] sabe quién construyó a Crys, y Crys no lo dice."
+     "Crys es un [[Cazador|Hunter]] con cierta fama en el sur. Nadie en la Junta sabe quién construyó a Crys, y Crys no lo dice."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Cazador forjado se detiene a mirar cada flor del camino. Y después atraviesa una pared.” (un guardia de la puerta de Garfiogrís)"
+     "“El Cazador forjado se detiene a mirar cada flor del camino. Después atraviesa una pared caminando.” (un guardia de la puerta de Garfiogrís)"
     ]
    }
   ],
   "facts": [
    [
     "Pueblo",
-    "Forjado (warforged)"
+    "Forjado"
    ],
    [
     "Juramento",
-    "Los Antiguos"
+    "Los antiguos"
    ],
    [
     "Mesa",
@@ -24958,28 +24962,28 @@
  },
  "araye-moss": {
   "title": "Araye Moss",
-  "subtitle": "Uno de los nombres nuevos de las islas",
-  "summary": "Un cuentacuentos que duerme de día, vive de noche y cuenta sus historias con teatro de sombras.",
+  "subtitle": "Las historias empiezan después del atardecer",
+  "summary": "Un cuentacuentos que duerme de día, vive de noche y cuenta sus historias en teatro de sombras.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Araye Moss duerme de día y vive de noche. Las escenas de día lo encuentran en una hamaca bajo cubierta, y las de noche son suyas.",
-     "Cuenta sus historias con teatro de sombras, con las manos, una linterna y un poco de magia: barcos, monstruos y reyes cruzan la lona de la vela mientras la tripulación se queda en silencio.",
-     "Le encantan la comida y la bebida frías, y se le olvidan las cosas, a veces algo tan reciente como esta mañana."
+     "Araye Moss duerme durante el día y vive de noche. Las escenas de día lo encuentran en una hamaca bajo cubierta, y las de noche son suyas.",
+     "Cuenta sus historias en teatro de sombras, con las manos, un farol y un poco de magia: barcos, monstruos y reyes cruzan la lona de la vela mientras la tripulación se queda callada.",
+     "Le encanta la comida fría y la bebida fría, y se olvida de las cosas, a veces tan recientes como de esta mañana."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Araye Moss cuenta una historia a medianoche mejor que nadie en el sur la cuenta a mediodía.” (un posadero de Garfiogrís)"
+     "“Araye Moss cuenta una historia a medianoche mejor que cualquiera en el sur la cuenta al mediodía.” (un posadero de Garfiogrís)"
     ]
    }
   ],
   "facts": [
    [
     "Horario",
-    "De noche"
+    "La noche"
    ],
    [
     "Oficio",
@@ -24989,24 +24993,27 @@
     "Mesa",
     "El [[Año de la Tormenta|Year of the Storm]]"
    ]
+  ],
+  "aliases": [
+   "Araye"
   ]
  },
  "astra": {
   "title": "Astra",
-  "subtitle": "Uno de los nombres nuevos de las islas",
-  "summary": "Una ranger elfa de los bosques que llegó al norte por el camino de la costa, siguiendo un sueño con un muelle.",
+  "subtitle": "El muelle que conoció en un sueño",
+  "summary": "Una exploradora elfa de los bosques que subió al norte por el camino de la costa, siguiendo el sueño de un muelle.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Astra es una elfa de los bosques y ranger que llegó al norte por el camino de la costa hasta Puerto Caleón.",
-     "Desde hace meses, cada trance le trae el mismo sueño: un muelle, un mar y una mujer joven que espera con una carta sellada. La primera vez que vio la bahía de Caleón desde el camino, reconoció el muelle."
+     "Astra es una elfa de los bosques y una exploradora que subió al norte por el camino de la costa hasta Puerto Caleón.",
+     "Desde hace meses, cada trance le trae el mismo sueño: un muelle, un mar y una joven que espera con una carta sellada. La primera vez que vio la bahía de Caleón desde el camino, reconoció el muelle."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“La elfa del arco se quedó una hora al final del muelle viejo, como si esperara que alguien le entregara algo.” (una vendedora de pescado de Caleón)"
+     "“La elfa del arco se quedó una hora parada al final del muelle viejo, como si esperara que le entregaran algo.” (una pescadera de Caleón)"
     ]
    }
   ],
@@ -25017,7 +25024,7 @@
    ],
    [
     "Oficio",
-    "Ranger"
+    "Exploradora"
    ],
    [
     "Mesa",
@@ -25027,14 +25034,14 @@
  },
  "harkmir": {
   "title": "Harkmir",
-  "subtitle": "Uno de los nombres nuevos de las islas",
+  "subtitle": "Perdido con el barco",
   "summary": "Un paladín humano cuyo tío abuelo sirvió en la Marina y nunca volvió a casa.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Harkmir es un humano y paladín, recién llegado a Puerto Caleón.",
-     "Su tío abuelo sirvió en la Marina y nunca volvió. Lo único que recibió la familia fue una línea: perdido con el navío."
+     "Harkmir es humano y paladín, recién llegado a Puerto Caleón.",
+     "Su tío abuelo sirvió en la Marina y nunca volvió. Lo único que recibió la familia fue una línea: perdido con el barco."
     ]
    },
    {
@@ -25061,20 +25068,20 @@
  },
  "juanillo": {
   "title": "Juanillo",
-  "subtitle": "Uno de los nombres nuevos de las islas",
+  "subtitle": "Doce de plata y un favor",
   "summary": "Un paladín dracónido que le debe a un hombre de Puerto Caleón doce de plata y un favor.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Juanillo es un dracónido y paladín, recién llegado a Puerto Caleón.",
-     "Un hombre ruidoso y alegre llamado Borric anuncia en cada taberna que Juanillo le debe doce de plata y un favor, y luego le paga un trago y le suma un cobre a la deuda. Los niños del puerto quieren saber si escupe fuego, y cuánto cobra por hacerlo."
+     "Juanillo es dracónido y paladín, recién llegado a Puerto Caleón.",
+     "Un hombre ruidoso y alegre llamado Borric anuncia en cada taberna que Juanillo le debe doce de plata y un favor, después le invita un trago y le suma un cobre a la deuda. Los niños del puerto quieren saber si escupe fuego, y cuánto cobra por hacerlo."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El paladín dracónido deja que los niños del puerto se le suban como a un mástil.” (un panadero de Caleón)"
+     "“El paladín dracónido deja que los niños del puerto se le suban encima como a un mástil.” (un panadero de Caleón)"
     ]
    }
   ],
@@ -25095,20 +25102,20 @@
  },
  "zumito": {
   "title": "Zumito",
-  "subtitle": "Uno de los nombres nuevos de las islas",
-  "summary": "Un ranger semielfo que entró en Puerto Caleón con un perro que conoce el puerto mejor que él.",
+  "subtitle": "El perro conoce el camino",
+  "summary": "Un explorador semielfo que entró a Puerto Caleón con un perro que conoce el puerto mejor que él.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Zumito es un semielfo y ranger que llegó a Puerto Caleón a pie.",
-     "Un perro callejero llamado Costra trota a su lado. Los pescadores del Muelle Dos saludan al perro por su nombre, y el perro conoce el puerto muchísimo mejor que Zumito."
+     "Zumito es semielfo y explorador, y llegó a Puerto Caleón a pie.",
+     "Un perro callejero llamado Costra trota a su lado. Los pescadores del Segundo Muelle saludan al perro por su nombre, y el perro conoce el puerto mucho mejor que Zumito."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Ese es Costra. Apareció en el muelle hace años. Ahora apareció con un ranger.” (un pescador de Caleón)"
+     "“Ese es Costra. Apareció en el muelle hace años. Ahora apareció con un explorador.” (un pescador de Caleón)"
     ]
    }
   ],
@@ -25119,7 +25126,7 @@
    ],
    [
     "Oficio",
-    "Ranger"
+    "Explorador"
    ],
    [
     "Compañero",
@@ -25133,20 +25140,20 @@
  },
  "ibraprime": {
   "title": "Ibraprime",
-  "subtitle": "Uno de los nombres nuevos de las islas",
-  "summary": "Un pícaro humano que lee a la multitud de un festival como otros leen un menú.",
+  "subtitle": "Tres muescas y una atención inesperada",
+  "summary": "Un pícaro humano que lee una multitud de fiesta como otros leen un menú.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Ibraprime es un humano y pícaro, recién llegado a Puerto Caleón para el festival.",
-     "Lee a la multitud como otros leen un menú. Últimamente la gente reacciona raro al ver el anillo de cobre con tres muescas que lleva en la mano: un mercader le hizo un descuento nervioso, un guardia lo saludó y una vieja le pidió que bendijera sus redes."
+     "Ibraprime es humano y pícaro, recién llegado a Puerto Caleón para la fiesta.",
+     "Lee una multitud como otros leen un menú. Últimamente la gente reacciona raro cuando ve el anillo de cobre con tres muescas que lleva en la mano: un mercader le hizo un descuento nervioso, un guardia lo saludó y una vieja le pidió que le bendijera las redes."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Un niño de diez años le vació el bolsillo al pícaro en la plaza. Todo el puerto se sigue riendo.” (una tabernera de Caleón)"
+     "“Un niño de diez años le vació el bolsillo al pícaro en la plaza. Todo el puerto se sigue riendo.” (un tabernero de Caleón)"
     ]
    }
   ],
