@@ -36889,14 +36889,40 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The Lady of Writs",
-  "summary": "Governor of the Charterhouse Company, \"the Lady of Writs,\" whose brass-collars keep its monopolies.",
+  "summary": "Governor of the Charterhouse Company, \"the Lady of Writs\", who holds three great concessions by the Council’s grant, keeps her own enforcers, and has never broken a law she did not first purchase.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Company",
     "paragraphs": [
-     "Imelda Roque is the Governor of the Charterhouse Company, the Council-chartered trading company that stands outside the guilds. The docks call her the Lady of Writs.",
-     "The Company holds the southern salt monopoly, the Verdayan jade concession, and the indenture contracts, and keeps company towns of its own. Its writ-men are the brass-collars.",
-     "When the Company won the southern salt monopoly, two ports rioted, and the brass-collars \"restored order.\""
+     "The **Charterhouse Company** is not a guild and does not answer to the Mercantile Congress. It holds its monopolies by grant of the Council itself, and uses them to go around the guilds: its own ships, its own warehouses, its own company towns, and its own enforcers. The guilds hate it. The Reckoners lend to both sides and win either way.",
+     "Imelda Roque governs it. The docks call her the Lady of Writs, because nothing the Company does is done without a writ, and every writ is hers."
+    ]
+   },
+   {
+    "title": "Three concessions",
+    "paragraphs": [],
+    "list": [
+     "**The southern salt monopoly,** won this year. Two ports rioted, and the brass-collars \"restored order\".",
+     "**The Verdayan jade concession:** the interior jade-fields, contested by the Confederacies, who have worked them for a thousand years.",
+     "**The indenture contracts:** debt-labor on the southern plantations, legal on paper. The Company pays its towns in company brass, good only at its own stores."
+    ]
+   },
+   {
+    "title": "The brass-collars",
+    "paragraphs": [
+     "The Company’s writ-men wear grey long-coats with brass writ-tags at the collar, and the docks call them brass-collars, not kindly. They keep the monopolies, walk the company towns, and serve the Company’s writs, and they answer to the Governor and to nobody else in the islands."
+    ]
+   },
+   {
+    "title": "The thirteenth socket",
+    "paragraphs": [
+     "The Spire Floor was cast with thirteen flag-sockets, and the one at the center has never held a flag. The Company has noticed that nothing in the Exchange’s rules forbids a thirteenth post. The Governor has asked three times to fill it and been refused three times, on the one rule the Twelve have always agreed on. Lately, the floor notices, she has been asking after the health of certain widowed heirs, since a company may not hold a post, but a family may."
+    ]
+   },
+   {
+    "title": "What she wants next",
+    "paragraphs": [
+     "Salt in the north as well as the south: after two bad herring years the Company has offered to buy the Saltreach pans. The southern rivers, and the cacao, jade, and river-gold that come down them. And, the Spire Floor’s runners say, the board-price itself."
     ]
    },
    {
@@ -36914,6 +36940,18 @@
    [
     "Known as",
     "the Lady of Writs"
+   ],
+   [
+    "Holds",
+    "the southern salt monopoly, the Verdayan jade concession, and the indenture contracts"
+   ],
+   [
+    "Enforcers",
+    "the writ-men, called brass-collars"
+   ],
+   [
+    "Wants",
+    "the thirteenth socket on the Spire Floor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36926,14 +36964,19 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "charterhouse-company",
    "mercantile-congress",
    "talk-of-175-ec",
-   "spire-floor"
-  ]
+   "spire-floor",
+   "twelve-flags"
+  ],
+  "epigraph": {
+   "quote": "I have never broken a law in my life. I have bought several.",
+   "by": "Governor Imelda Roque"
+  }
  },
  {
   "id": "morgha-wall-holder",
@@ -38838,14 +38881,33 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "The cost of sinking a giant",
-  "summary": "Captain of the galleon Crimson Tide, who breached and sank the colossal Gaze of Abyss at the Kraken's Maw.",
+  "summary": "Captain of the galleon Crimson Tide, one of the great Hunter crews of the islands, who breached and sank the colossal Gaze of Abyss at the Kraken’s Maw, at terrible cost.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Crimson Tide",
     "paragraphs": [
-     "Captain Bramgard commands the galleon Crimson Tide, one of the great Hunter crews.",
-     "At the Kraken's Maw, he and his crew breached and sank the colossal Gaze of Abyss, at terrible cost.",
-     "His First Mate is the Gold Hunter Albion Tempest. His crew counts Kirith, Gorman, Hangman, and Shadow."
+     "Captain Bramgard commands the galleon *Crimson Tide*, one of the great Hunter crews of the islands, and its crew is counted among the veterans of the sea: there are not many ships a captain would rather not meet in a fight. Its people wear red and black, and a Crimson Tide coat is known in every Lodge from Goldwind to the ice.",
+     "Its crew counts Kirith, Gorman, Hangman, and Shadow, and none of them has ever explained a single one of those names."
+    ]
+   },
+   {
+    "title": "The Gaze of Abyss",
+    "paragraphs": [
+     "At the Kraken’s Maw in 165 EC, Blackheart’s armada had a ship the Coalition could not sink: the colossal *Gaze of Abyss*. Bramgard and his crew breached her and sent her down, at terrible cost. The Maw remembers the Crimson Tide for that, and the Crimson Tide remembers what it paid. Bramgard does not tell the story, and his crew does not tell it for him.",
+     "Her wreck lies in the Maw with the rest, and salvagers pick at it; pieces of the *Gaze of Abyss* turn up in the wet-goods trade, sold by the piece."
+    ]
+   },
+   {
+    "title": "The first mate",
+    "paragraphs": [
+     "His First Mate is **Albion Tempest**, a Gold Hunter and a Frost Elf raised among the raids of his people in the Icy Expanse, who chose the Hunters after a chance meeting with their company. He rose to Gold on dedication and skill, his tactical calm won him the mate’s post, and he is a master of the elven courtblade and a tinkerer of devices, traps, and repairs. His Gold Sigil carries two branches, a blade and a quill.",
+     "It was Albion who took the Hunters’ contract on the trail of colossal ice across the southern seas, the one that froze ships where they sailed, and Albion who closed it."
+    ]
+   },
+   {
+    "title": "The crew-token",
+    "paragraphs": [
+     "Now and then Bramgard gives a crew-token to someone outside the crew who has helped it and stood by the Hunters. It is no Sigil, since no one but its bearer can carry one of those, but any Hunter in the islands knows what it means."
     ]
    },
    {
@@ -38862,11 +38924,19 @@
    ],
    [
     "First Mate",
-    "Albion Tempest"
+    "Albion Tempest, a Gold Hunter"
    ],
    [
     "Crew",
     "Kirith, Gorman, Hangman, Shadow"
+   ],
+   [
+    "Crew quality",
+    "veteran"
+   ],
+   [
+    "Known for",
+    "sinking the Gaze of Abyss at the Kraken’s Maw"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38882,14 +38952,18 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "great-hunter-crews",
    "albion-tempest",
    "battle-of-the-krakens-maw",
    "hunters"
-  ]
+  ],
+  "epigraph": {
+   "quote": "We sank her. That’s the whole story, and it’s the only part I’ll tell.",
+   "by": "Captain Bramgard, asked about the Maw"
+  }
  },
  {
   "id": "banestorm-brothers",
@@ -55621,15 +55695,19 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "Blackheart's most merciless lieutenant",
-  "summary": "Admiral Blackheart's most feared lieutenant, never found after the Kraken's Maw.",
+  "summary": "Admiral Blackheart’s most merciless lieutenant, the captain the Coalition feared above all the rest of his armada, never found after the Kraken’s Maw.",
   "facts": [
    [
     "Served",
     "Admiral Blackheart"
    ],
    [
+    "Known as",
+    "the Bloodblade"
+   ],
+   [
     "Last seen",
-    "the Kraken's Maw, 165 EC"
+    "the Kraken’s Maw, 165 EC"
    ],
    [
     "Body",
@@ -55642,6 +55720,18 @@
     "paragraphs": [
      "Of all the captains of Blackheart's armada, the Coalition feared Sharin Bloodblade most. At the Kraken's Maw Blackheart fell and his armada broke. Shade Serpentfang escaped into the night. The infamous Sharin Bloodblade was never found.",
      "Whether Blackheart's surviving lieutenants still live among the Remnants is one of the open and dangerous questions of the southern sea."
+    ]
+   },
+   {
+    "title": "What the Coalition feared",
+    "paragraphs": [
+     "Blackheart ruled by force and fear, and Sharin was the edge of both. The Coalition’s captains, Navy and Hunters alike, called her his most merciless lieutenant, and the ships she took were remembered for what was left of them. The songs of the Maw give her a red blade and no mercy, and the songs are all most people know of her."
+    ]
+   },
+   {
+    "title": "Never found",
+    "paragraphs": [
+     "After the Maw the Coalition counted Blackheart’s dead, and her name was not among them. Salvagers have picked over the Maw for ten years and found nothing of hers: no blade, no ring, no body. The Remnants of Blackheart’s broken fleet tell each other she is waiting somewhere for her moment; the Armada tells its recruits she drowned. Neither side has proof, and only one of them sounds sure."
     ]
    },
    {
@@ -55662,7 +55752,8 @@
    "krakens-maw",
    "seren-blackheart-the-last-smile",
    "free-tide",
-   "shade-serpentfang"
+   "shade-serpentfang",
+   "battle-of-the-krakens-maw"
   ],
   "aliases": [
    "the Bloodblade"
@@ -55674,6 +55765,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "We counted Blackheart’s dead for a month. We had a list of the ones we wanted. Her name was at the top, and it is still there.",
+   "by": "an Armada clerk of the Coalition"
   }
  },
  {
@@ -55682,7 +55777,7 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "The venom-bladed lieutenant",
-  "summary": "Blackheart's venom-bladed lieutenant, who cut down Captain Magnus of the Sledgehammer at the Kraken's Maw and escaped into the night. He is the Last Smile's right hand now.",
+  "summary": "Blackheart’s venom-bladed lieutenant, who cut down Captain Magnus of the Sledgehammer at the Kraken’s Maw and escaped into the night. He is the Last Smile’s right hand now, and never more than a shout away from her.",
   "facts": [
    [
     "Served",
@@ -55698,7 +55793,11 @@
    ],
    [
     "Killed",
-    "Captain Magnus of the Sledgehammer, at the Kraken's Maw"
+    "Captain Magnus of the Sledgehammer, at the Kraken’s Maw"
+   ],
+   [
+    "Sworn against him",
+    "Leoric Thorne, Magnus’s son"
    ]
   ],
   "sections": [
@@ -55712,6 +55811,24 @@
     "title": "Now",
     "paragraphs": [
      "He served the father. He serves the daughter now: Seren Blackheart's right hand, wherever the pale crescent flies."
+    ]
+   },
+   {
+    "title": "The man behind her",
+    "paragraphs": [
+     "Those who have seen the Last Smile up close describe her first and him second, which is how he prefers it. He stands a step behind her and a little to one side, says almost nothing, and watches everyone she speaks to. Free Tide crews say he takes no share of the prizes beyond what he needs, and that nobody has ever seen him off her ship without her."
+    ]
+   },
+   {
+    "title": "The venom",
+    "paragraphs": [
+     "His blade is venomed, and the Maw remembers it. Magnus was a legendary Hunter and a hard man to kill, and he went down in a duel. What the venom is, nobody outside the Free Tide knows; the surgeons who tended the men Serpentfang cut at the Maw said only that the wounds would not close."
+    ]
+   },
+   {
+    "title": "The son",
+    "paragraphs": [
+     "Magnus’s son Leoric took the *Sledgehammer* in the middle of the battle, fought her to the end, and swore at the Maw to avenge his father. Then he gave up the ship and left the islands. In 174 EC he came back to Goldwind under Hunter guard, and the Lodge has not said why. Everyone who knows both names assumes the vow still stands."
     ]
    },
    {
@@ -55732,7 +55849,9 @@
    "free-tide",
    "krakens-maw",
    "captain-magnus-and-leoric",
-   "admiral-blackheart"
+   "admiral-blackheart",
+   "battle-of-the-krakens-maw",
+   "sharin-bloodblade"
   ],
   "aliases": [
    "Serpentfang"
@@ -55744,6 +55863,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "He doesn’t talk. He doesn’t have to. You see him behind her, and you find you’ve agreed to everything.",
+   "by": "a merchant captain, after supper with the Last Smile"
   }
  },
  {
@@ -55752,7 +55875,7 @@
   "category": "folk",
   "region": "Southern Wilds",
   "subtitle": "Half crook, half hero",
-  "summary": "Lumai Okonja, called Sister Smoke, who leads the Blackleaf Runners: smugglers of untaxed southleaf and coffee around the Charterhouse Company's licenses, who also smuggle the Company's indentured workers out.",
+  "summary": "Lumai Okonja, called Sister Smoke, who leads the Blackleaf Runners: smugglers of untaxed southleaf and coffee around the Charterhouse Company’s licenses, who also smuggle the Company’s indentured workers out of its towns.",
   "facts": [
    [
     "Name",
@@ -55764,7 +55887,11 @@
    ],
    [
     "Where",
-    "Southhaven's plantations and the river-ports"
+    "Southhaven’s plantations and the river-ports"
+   ],
+   [
+    "Trade",
+    "untaxed southleaf and coffee, 10 to 20 parts in 100 under the market"
    ],
    [
     "Wanted by",
@@ -55773,10 +55900,22 @@
   ],
   "sections": [
    {
-    "title": "The Blackleaf Runners",
+    "title": "Blackleaf",
     "paragraphs": [
-     "Smugglers of untaxed southleaf and coffee who go around the Charterhouse Company's licenses, and who also smuggle the Company's indentured workers out of its towns. Half crooks, half heroes, entirely wanted.",
-     "The Chainbreakers want an alliance with her. The Company wants her head."
+     "The Runners’ goods are honest goods, dishonestly landed: southleaf and coffee that never paid the Company’s toll, sold 10 to 20 parts in 100 under the market in every river-port of the south, and some way north of it. House Fennick, which factors the south’s coffee, counts the Runners as its chief rival, and the coffee-houses of Goldwind buy from them anyway."
+    ]
+   },
+   {
+    "title": "The other cargo",
+    "paragraphs": [
+     "What makes Sister Smoke more than a smuggler is the cargo that does not pay. The Runners take the Company’s indentured workers out of its towns at night, by the same roads and the same boats as the leaf, and ask nothing for it. The price of a way out of a Company town, the Undertow says, is nothing at all, if Sister Smoke likes your face. Nobody has worked out what she looks for in a face, and she has never explained.",
+     "The south calls her Sister Smoke because the Runners move when the cane-fires burn, and nobody on a plantation can see far through the smoke."
+    ]
+   },
+   {
+    "title": "Between two fires",
+    "paragraphs": [
+     "The Chainbreakers want an alliance with her: her boats and her roads, their blades and their cause. The Company wants her head, and has put a price on it. Both of them want any crew that comes upriver to choose a side, and Sister Smoke has not yet chosen hers. She works with whoever is useful, and answers to none of them."
     ]
    },
    {
@@ -55811,6 +55950,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "The leaf pays for the boats. The boats are for the people.",
+   "by": "Sister Smoke, to a Chainbreaker envoy"
   }
  },
  {
@@ -56119,11 +56262,19 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "The Imperium's hand in the islands",
-  "summary": "The name behind the imperial gold that moves through the islands' underworld: the Kohr Imperium's agent in Kalvatar, who reports, the court says, to the Southern Hand.",
+  "summary": "The name behind the imperial gold that moves through the islands’ underworld: the Kohr Imperium’s agent in Kalvatar, called the White Fox, captain of the Tormentor, who reports, the court says, to the Southern Hand.",
   "facts": [
    [
     "Serves",
     "Kestrian, the Seventh Ray, the Southern Hand"
+   ],
+   [
+    "Known as",
+    "the White Fox"
+   ],
+   [
+    "Ship",
+    "the Tormentor"
    ],
    [
     "Works through",
@@ -56140,6 +56291,33 @@
     "paragraphs": [
      "The Imperium does not press Kalvatar with open fleets. It pays. Its paymasters, through the Rankar Corporation and the agent called Janus Rune, fund half the Undertow without most of it knowing: dark glass flows north to the continent, and the gold that pays for it is imperial.",
      "The Black Coats would pay a great deal for his face. Nobody they have asked agrees on one."
+    ]
+   },
+   {
+    "title": "The White Fox",
+    "paragraphs": [
+     "The docks call him the White Fox, and his ship is the *Tormentor*. The islands see the ship more often than the man: a hull on the horizon off the southern passages, there at dawn and gone by noon, which never comes into a Council harbor and never needs to.",
+     "Why the White Fox, nobody can say for certain. The quays guess at a white coat, or white hair, or simply that nobody has ever caught him."
+    ]
+   },
+   {
+    "title": "What the islands see of him",
+    "paragraphs": [
+     "Nobody in the islands can point to a thing Janus Rune has done with his own hands. They can point to a great many things somebody paid for."
+    ],
+    "list": [
+     "Kohrvals, the Imperium’s gold, on the Ironfort scale-tables, more of them every year.",
+     "The Rankar Corporation’s mining claims in the south, and its ships.",
+     "The *Tormentor* on the horizon.",
+     "Pamphlets of the Returned Crown that nobody admits to printing.",
+     "Dark glass going north, and guns going to the Crimson Legion, paid for in gold that no mint in the islands struck."
+    ]
+   },
+   {
+    "title": "Who is looking for him",
+    "paragraphs": [
+     "The Black Coats, the Armada’s eyes, have been asking after him for years, and every Lodge in the south has a clerk who has been told to listen for his name. None of them has found the man. They find his money, which by the time it is found always belongs to somebody else.",
+     "Old hands say there is only one way to end the Imperium’s hand in the south: go where it comes from, across the strait and north to Kohrvantis."
     ]
    },
    {
@@ -56161,7 +56339,8 @@
    "undertow",
    "crimson-legion",
    "assios-and-the-wider-world",
-   "month-names"
+   "month-names",
+   "kohr-imperium"
   ],
   "aliases": [],
   "dossier": {
@@ -56171,6 +56350,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Everyone in this harbor works for him. Most of them just haven’t been told.",
+   "by": "a Black Coat, to a new recruit"
   }
  },
  {

@@ -22626,34 +22626,80 @@
  },
  "imelda-roque": {
   "title": "Imelda Roque",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Gobernadora de la Compañía Casacarta, \"la Dama de los Autos\", cuyos collares de latón defienden sus monopolios.",
+  "subtitle": "La Señora de los Mandatos",
+  "summary": "Gobernadora de la Compañía Casacarta, “la Señora de los Mandatos”, que tiene tres grandes concesiones por cesión del Consejo, tiene sus propios ejecutores y nunca ha violado una ley que no haya comprado antes.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Compañía",
     "paragraphs": [
-     "Imelda Roque es la Gobernadora de la Compañía Casacarta, la compañía comercial con carta del Consejo que está fuera de los gremios. En los muelles la llaman la Dama de los Autos.",
-     "La Compañía tiene el monopolio de la sal del sur, la concesión del jade de Verdaya y los contratos de servidumbre, y mantiene pueblos propios. Sus hombres de autos son los [[collares de latón|brass-collars]].",
-     "Cuando la Compañía ganó el monopolio de la sal del sur, dos puertos se amotinaron, y los collares de latón \"restablecieron el orden\"."
+     "La **Compañía Casacarta** no es un gremio y no le responde al [[Congreso Mercantil|Mercantile Congress]]. Tiene sus monopolios por cesión del propio [[Consejo|Council]], y los usa para pasar por encima de los gremios: sus propios barcos, sus propios almacenes, sus propios pueblos de compañía y sus propios ejecutores. Los gremios la odian. Los Tesoreros les prestan a los dos lados y ganan de cualquier manera.",
+     "Imelda Roque la gobierna. En los muelles la llaman la Señora de los Mandatos, porque nada de lo que hace la Compañía se hace sin un mandato, y cada mandato es suyo."
+    ]
+   },
+   {
+    "title": "Tres concesiones",
+    "paragraphs": [],
+    "list": [
+     "**El monopolio de la sal del sur,** ganado este año. Dos puertos se amotinaron, y los collares de latón “restablecieron el orden”.",
+     "**La concesión del jade de Verdaya:** los campos de jade del interior, que disputan las Confederaciones, que los trabajan desde hace mil años.",
+     "**Los contratos de servidumbre:** trabajo por deudas en las haciendas del sur, legal en el papel. La Compañía les paga a sus pueblos en [[latón de la compañía|company brass]], que solo vale en sus propias tiendas."
+    ]
+   },
+   {
+    "title": "Los collares de latón",
+    "paragraphs": [
+     "Los hombres de mandato de la Compañía llevan levitas grises con placas de latón en el cuello, y en los muelles los llaman collares de latón, y no con cariño. Guardan los monopolios, recorren los pueblos de la compañía y entregan los mandatos de la Compañía, y le responden a la Gobernadora y a nadie más en las islas."
+    ]
+   },
+   {
+    "title": "El decimotercer encastre",
+    "paragraphs": [
+     "El Piso de la Aguja se fundió con trece encastres de bandera, y el del centro nunca ha tenido bandera. La Compañía se dio cuenta de que nada en las reglas de la Bolsa prohíbe un decimotercer poste. La Gobernadora ha pedido tres veces ocuparlo y tres veces se lo han negado, por la única regla en la que los Doce siempre han estado de acuerdo. Últimamente, nota el piso, ha estado preguntando por la salud de ciertos herederos viudos, porque una compañía no puede tener un poste, pero una familia sí."
+    ]
+   },
+   {
+    "title": "Lo que quiere después",
+    "paragraphs": [
+     "Sal en el norte además del sur: después de dos malos años de arenque, la Compañía ofreció comprar las salinas de [[Confín de Sal|Saltreach]]. Los ríos del sur, y el cacao, el jade y el oro de río que bajan por ellos. Y, dicen los mandaderos del Piso de la Aguja, el [[precio de tablero|board-price]] mismo."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“La Dama de los Autos firma con tinta verde, para que los collares de latón sepan qué órdenes son de verdad suyas.” (un estibador de Puerto Sur)"
+     "“La Señora de los Mandatos firma con tinta verde, para que los collares de latón sepan qué órdenes son de verdad suyas.” (un estibador de Puerto Sur)"
     ]
    }
   ],
   "facts": [
    [
-    "Título",
+    "Cargo",
     "Gobernadora de la [[Compañía Casacarta|Charterhouse Company]]"
    ],
    [
-    "Conocida como",
-    "la Dama de los Autos"
+    "La llaman",
+    "la [[Señora de los Mandatos|Lady of Writs]]"
+   ],
+   [
+    "Tiene",
+    "el monopolio de la sal del sur, la concesión del jade [[de Verdaya|Verdayan]] y los contratos de servidumbre"
+   ],
+   [
+    "Ejecutores",
+    "los hombres de mandato, a los que llaman [[collares de latón|brass-collars]]"
+   ],
+   [
+    "Quiere",
+    "el decimotercer encastre del [[Piso de la Aguja|Spire Floor]]"
    ]
-  ]
+  ],
+  "aliases": [
+   "Gobernadora Imelda Roque",
+   "la Señora de los Mandatos"
+  ],
+  "epigraph": {
+   "quote": "Nunca en mi vida he violado una ley. He comprado varias.",
+   "by": "la Gobernadora Imelda Roque"
+  }
  },
  "morgha-wall-holder": {
   "title": "Morgha Sostenmuros",
@@ -23803,22 +23849,41 @@
   "gloss": "The Registrar"
  },
  "captain-bramgard": {
-  "title": "Captain Bramgard",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Capitán del galeón Marea Carmesí, que abrió y hundió el colosal Mirada del Abismo en las Fauces del Kraken.",
+  "title": "Capitán Bramgard",
+  "subtitle": "El precio de hundir a un gigante",
+  "summary": "Capitán del galeón Marea Carmesí, una de las grandes tripulaciones de Cazadores de las islas, que abrió el casco de la colosal Mirada del Abismo y la hundió en las Fauces del Kraken, a un precio terrible.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Marea Carmesí",
     "paragraphs": [
-     "El Capitán Bramgard manda el galeón Marea Carmesí, una de las grandes tripulaciones de [[Cazadores|Hunters]].",
-     "En las [[Fauces del Kraken|Kraken’s Maw]], él y su tripulación abrieron y hundieron el colosal [[Mirada del Abismo|Gaze of Abyss]], a un precio terrible.",
-     "Su primer oficial es el [[Cazador|Hunter]] de oro Albion Tempestad. En su tripulación están Kirith, Gorman, Ahorcador y Shadow."
+     "El capitán Bramgard manda el galeón *Marea Carmesí*, una de las grandes tripulaciones de Cazadores de las islas, y su tripulación se cuenta entre las veteranas del mar: no hay muchos barcos que un capitán prefiera no encontrarse en una pelea. Su gente viste de rojo y negro, y una casaca de la Marea Carmesí se reconoce en cada [[Logia|Lodge]], de [[Ventoro|Goldwind]] al hielo.",
+     "En su tripulación están Kirith, Gorman, el Ahorcador y la Sombra, y ninguno ha explicado nunca uno solo de esos nombres."
+    ]
+   },
+   {
+    "title": "La Mirada del Abismo",
+    "paragraphs": [
+     "En las Fauces del Kraken, en el 165 EC, la armada de [[Corazón Negro|Blackheart]] tenía un barco que la Coalición no podía hundir: la colosal *Mirada del Abismo*. Bramgard y su tripulación le abrieron el casco y la mandaron al fondo, a un precio terrible. Las Fauces recuerdan a la Marea Carmesí por eso, y la Marea Carmesí recuerda lo que pagó. Bramgard no cuenta la historia, y su tripulación no la cuenta por él.",
+     "Su pecio está en las Fauces con los demás, y los rescatadores lo picotean; aparecen pedazos de la *Mirada del Abismo* en el comercio de mercancía mojada, que se venden por pieza."
+    ]
+   },
+   {
+    "title": "El primer oficial",
+    "paragraphs": [
+     "Su primer oficial es **Albion Tempestad**, un Cazador de Oro y un [[Elfo de la Escarcha|Frost Elf]] criado entre las incursiones de su pueblo en la [[Extensión Helada|Icy Expanse]], que eligió a los Cazadores después de un encuentro casual con su compañía. Llegó a Oro por su dedicación y su destreza, su calma táctica le ganó el puesto de primer oficial, y es un maestro de la espada cortesana élfica y un inventor de artefactos, trampas y reparaciones. Su [[Sello|Sigil]] de Oro tiene dos ramas, una hoja y una pluma.",
+     "Fue Albion quien tomó el contrato de los Cazadores sobre el rastro de hielo colosal que cruzaba los mares del sur, el que congelaba los barcos donde navegaban, y fue Albion quien lo cerró."
+    ]
+   },
+   {
+    "title": "La ficha de la tripulación",
+    "paragraphs": [
+     "De vez en cuando Bramgard le da una ficha de la tripulación a alguien de afuera que la ayudó y se mantuvo del lado de los Cazadores. No es un Sello, porque nadie más que su portador puede llevar uno de esos, pero cualquier Cazador de las islas sabe lo que quiere decir."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Bramgard no deja subir a la Marea Carmesí ni un tablón de la Mirada del Abismo. Ni como trofeo, ni como leña.” (un marinero de la Marea Carmesí)"
+     "“Bramgard no deja subir a bordo de la Marea Carmesí ni una tabla de la Mirada del Abismo. Ni como trofeo, ni como leña.” (un marinero de cubierta de la Marea Carmesí)"
     ]
    }
   ],
@@ -23829,13 +23894,31 @@
    ],
    [
     "Primer oficial",
-    "Albion [[Tempestad|Tempest]]"
+    "[[Albion Tempestad|Albion Tempest]], un [[Cazador|Hunter]] de Oro"
    ],
    [
     "Tripulación",
-    "Kirith, Gorman, [[Ahorcador|Hangman]], Shadow"
+    "Kirith, Gorman, el [[Ahorcador|Hangman]], la Sombra"
+   ],
+   [
+    "Calidad de la tripulación",
+    "veterana"
+   ],
+   [
+    "Conocido por",
+    "haber hundido la [[Mirada del Abismo|Gaze of Abyss]] en las [[Fauces del Kraken|Kraken’s Maw]]"
    ]
-  ]
+  ],
+  "gloss": "Captain Bramgard",
+  "aliases": [
+   "Bramgard",
+   "Marea Carmesí",
+   "la Marea Carmesí"
+  ],
+  "epigraph": {
+   "quote": "La hundimos. Esa es toda la historia, y es la única parte que voy a contar.",
+   "by": "el capitán Bramgard, cuando le preguntan por las Fauces"
+  }
  },
  "banestorm-brothers": {
   "title": "The Banestorm Brothers",
@@ -34907,6 +34990,301 @@
   ],
   "title": "La política del Feérico"
  },
+ "janus-rune": {
+  "aliases": [
+   "Zorro Blanco",
+   "el Zorro Blanco"
+  ],
+  "subtitle": "La mano del Imperio en las islas",
+  "summary": "El nombre detrás del oro imperial que se mueve por los bajos fondos de las islas: el agente del Imperio Kohr en Kalvatar, al que llaman el Zorro Blanco, capitán del Atormentador, que le responde, dice la corte, a la Mano del Sur.",
+  "epigraph": {
+   "quote": "Todos en este puerto trabajan para él. Lo que pasa es que a casi nadie se lo han dicho.",
+   "by": "un Casaca Negra, a un recluta nuevo"
+  },
+  "facts": [
+   [
+    "Sirve a",
+    "Kestrian, el [[Séptimo Rayo|Seventh Ray]], la [[Mano del Sur|Southern Hand]]"
+   ],
+   [
+    "Lo llaman",
+    "el Zorro Blanco"
+   ],
+   [
+    "Barco",
+    "el [[Atormentador|Tormentor]]"
+   ],
+   [
+    "Trabaja a través de",
+    "la [[Corporación Rankar|Rankar Corporation]], y el oro"
+   ],
+   [
+    "Cara",
+    "nadie se pone de acuerdo en una"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El nombre",
+    "paragraphs": [
+     "El [[Imperio|Imperium]] no presiona a Kalvatar con flotas a la vista. Paga. Sus pagadores, a través de la Corporación Rankar y del agente al que llaman Janus Rune, financian media [[Resaca|Undertow]] sin que la mayoría lo sepa: el [[vidrio oscuro|dark glass]] fluye al norte, al continente, y el oro que lo paga es imperial.",
+     "Los [[Casacas Negras|Black Coats]] pagarían mucho por su cara. Nadie de los que han interrogado se pone de acuerdo en una."
+    ]
+   },
+   {
+    "title": "El Zorro Blanco",
+    "paragraphs": [
+     "Los muelles lo llaman el Zorro Blanco, y su barco es el *Atormentador*. Las islas ven el barco más seguido que al hombre: un casco en el horizonte frente a los pasos del sur, ahí al amanecer y desaparecido al mediodía, que nunca entra en un puerto del [[Consejo|Council]] y nunca le hace falta.",
+     "Por qué el Zorro Blanco, nadie lo sabe con certeza. En los muelles adivinan que por una casaca blanca, o por el pelo blanco, o simplemente porque nadie lo ha atrapado nunca."
+    ]
+   },
+   {
+    "title": "Lo que las islas ven de él",
+    "paragraphs": [
+     "Nadie en las islas puede señalar una sola cosa que Janus Rune haya hecho con sus propias manos. Pueden señalar muchísimas que alguien pagó."
+    ],
+    "list": [
+     "Kohrvales, el oro del Imperio, en las mesas de balanza de [[Fuerte de Hierro|Ironfort]], más cada año.",
+     "Las concesiones mineras de la Corporación Rankar en el sur, y sus barcos.",
+     "El *Atormentador* en el horizonte.",
+     "Panfletos de la [[Corona Devuelta|Returned Crown]] que nadie admite haber impreso.",
+     "Vidrio oscuro que va al norte, y armas que van a la [[Legión Carmesí|Crimson Legion]], pagados con oro que no acuñó ninguna ceca de las islas."
+    ]
+   },
+   {
+    "title": "Quién lo busca",
+    "paragraphs": [
+     "Los Casacas Negras, los ojos de la Armada, llevan años preguntando por él, y cada [[Logia|Lodge]] del sur tiene un escribiente al que le dijeron que esté atento a su nombre. Ninguno ha encontrado al hombre. Encuentran su dinero, que para cuando lo encuentran siempre es de otro.",
+     "Los viejos del oficio dicen que hay una sola manera de terminar con la mano del Imperio en el sur: ir a donde viene, cruzar el estrecho y subir al norte, hasta Kohrvantis."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Janus Rune no es un hombre. Es un nombre que le pasan a quien tenga la bolsa ese año.” (un perista de Puerto Negro)",
+     "“Tiene a un hombre a bordo de un paquebote de la Línea Corvane. Cuál, nadie lo sabe.” (un clasificador de los Muelles del Centinela)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlF1acOpbiBlcy4qKiBUaGFuIFNvbCBWYWwgU2VucmlrLCB1bm8gZGUgbG9zIGJhc3RhcmRvcyBkZWwgRW1wZXJhZG9yLCBjcmlhZG8gZW4gZWwgW1tQYWxhY2lvIE1hdWRhbnxNYXVkYW4gUGFsYWNlXV0geSBlbnRyZW5hZG8gcG9yIGxhIFtbSW5xdWlzaWNpw7NufElucXVpc2l0aW9uXV0uIFJlc3BvbmRlIGEgS2VzdHJpYW4sIGVsIFtbU8OpcHRpbW8gUmF5b3xTZXZlbnRoIFJheV1dLiBRdWllcmUgcXVlIGxvIGxlZ2l0aW1lbiwgeSBjcmVlIHF1ZSB1bmEgS2FsdmF0YXIgcm90YSBlcyBlbCByZWdhbG8gcXVlIHNlIGxvIHZhIGEgZ2FuYXIuIiwgIioqU3Ugb3JvIGZpbmFuY2lhIGEgbGEgW1tMZWdpw7NuIENhcm1lc8OtfENyaW1zb24gTGVnaW9uXV0uKiogQWxkb3VzIE9zdHJlbCBsYXZhIGVsIGRpbmVybyBkZSBsYSBbW0xlZ2nDs258TGVnaW9uXV0ganVudG8gY29uIGxvcyBrb2hydmFsZXMgZGVsIGxpYnJvIGRlIHJvdHVyYXMgZGUgbG9zIFZhbnRyZXkuIiwgIioqU3UgaG9tYnJlIGEgYm9yZG8gZGUgbGEgW1tEZXVkYSBkZSBsYSBHb2xvbmRyaW5hfFN3YWxsb3cncyBEZWJ0XV0qKiBlcyBlbCBwcmltZXIgb2ZpY2lhbCBkZSBMaXNldHRlLiBBbGd1aWVuIGNvcGnDsyBlbCBtw6l0b2RvIGRlIGxhIHNhbGEgZGUgY2xhc2lmaWNhY2nDs24gZGUgQ29ydmFuZSwgeSBubyBmdWUgQ29ydmFuZS4iLCAiKipMbyBxdWUgcXVpZXJlIGFob3JhOioqIHVuIGVqZW1wbGFyIFRyYW5zZm9ybWFkbyBkZWwgW1tWZXJkZXF1aWV0b3xTdGlsbGdyZWVuXV0uIEEgbWVkaWRhIHF1ZSBhIEtlc3RyaWFuIHNlIGxlIGFjYWJlIGVsIHRpZW1wbywgbG8gdmFuIGEgZW1wdWphciBhIGhhY2VyIGFsZ28gcnVpZG9zby4iXX0="
+   }
+  ],
+  "title": "Janus Rune"
+ },
+ "sister-smoke": {
+  "gloss": "Sister Smoke",
+  "aliases": [
+   "Lumai Okonja"
+  ],
+  "subtitle": "Mitad maleante, mitad heroína",
+  "summary": "Lumai Okonja, a la que llaman Hermana Humo, que encabeza a los Corredores de la Hoja Negra: contrabandistas de hoja del sur y café sin impuestos que le dan la vuelta a las licencias de la Compañía Casacarta, y que además sacan de los pueblos de la Compañía a sus trabajadores endeudados.",
+  "epigraph": {
+   "quote": "La hoja paga los botes. Los botes son para la gente.",
+   "by": "la Hermana Humo, a un enviado de los Rompecadenas"
+  },
+  "facts": [
+   [
+    "Nombre",
+    "Lumai Okonja"
+   ],
+   [
+    "Encabeza",
+    "los [[Corredores de la Hoja Negra|Blackleaf Runners]]"
+   ],
+   [
+    "Dónde",
+    "las haciendas de [[Puerto Sur|Southhaven]] y los puertos del río"
+   ],
+   [
+    "Comercio",
+    "[[hoja del sur|southleaf]] y café sin impuestos, de 10 a 20 partes de cada 100 por debajo del mercado"
+   ],
+   [
+    "La busca",
+    "la [[Compañía Casacarta|Charterhouse Company]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Hoja negra",
+    "paragraphs": [
+     "La mercancía de los Corredores es honrada, desembarcada sin honra: hoja del sur y café que nunca pagaron el peaje de la Compañía, vendidos de 10 a 20 partes de cada 100 por debajo del mercado en cada puerto del río del sur, y un buen trecho al norte. La Casa Fennick, que hace de factora del café del sur, tiene a los Corredores por su principal rival, y las casas de café de [[Ventoro|Goldwind]] les compran igual."
+    ]
+   },
+   {
+    "title": "La otra carga",
+    "paragraphs": [
+     "Lo que hace de la [[Hermana Humo|Sister Smoke]] algo más que una contrabandista es la carga que no paga. Los Corredores sacan de noche a los trabajadores endeudados de los pueblos de la Compañía, por los mismos caminos y en los mismos botes que la hoja, y no piden nada a cambio. El precio de una salida de un pueblo de la Compañía, dice la [[Resaca|Undertow]], es nada en absoluto, si a la Hermana Humo le gusta tu cara. Nadie ha averiguado qué busca en una cara, y ella nunca lo ha explicado.",
+     "En el sur la llaman Hermana Humo porque los Corredores se mueven cuando arden los cañaverales, y en una hacienda nadie ve lejos a través del humo."
+    ]
+   },
+   {
+    "title": "Entre dos fuegos",
+    "paragraphs": [
+     "Los [[Rompecadenas|Chainbreakers]] quieren aliarse con ella: sus botes y sus caminos, las espadas y la causa de ellos. La Compañía quiere su cabeza, y le puso precio. Los dos quieren que cualquier tripulación que suba por el río elija un lado, y la Hermana Humo todavía no ha elegido el suyo. Trabaja con quien le sirva, y no le responde a ninguno."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Puedes salir gratis de un pueblo de la Compañía, si a la Hermana Humo le gusta tu cara.” (un estibador de Puerto Sur)",
+     "“Necesita un barco que le gane a un cúter de la Compañía, por una noche, con cuarenta personas en la bodega.” (se oye en una destilería de Puerto Sur)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVzIHBhcmllbnRlIGRlIGxvcyBvcnVtYSwqKiBsYSBzb2JyaW5hIGRlIFZleWFuaSBPcnVtYS4gTGFzIGNhbm9hcyBvcnVtYSBsbGV2YW4gYSBsb3MgdHJhYmFqYWRvcmVzIHF1ZSBsaWJlcmFuIGxvcyBDb3JyZWRvcmVzIGZ1ZXJhIGRlIGxvcyBwdWVibG9zIGRlIGxhIENvbXBhw7HDrWEsIHLDrW8gYXJyaWJhLCBhIGFsZGVhcyBkZSBsYSBDb25mZWRlcmFjacOzbiBxdWUgbG9zIGVzY29uZGVuLiBTaSBsYSBDb21wYcOxw61hIGxvIHBydWViYSwgdGllbmUgc3UgcHJldGV4dG8gcGFyYSBhcG9kZXJhcnNlIGRlIGxhcyBbW051ZXZlIEJvY2FzfE5pbmUgTW91dGhzXV0sIHkgY29uIGVsbGFzIGRlbCBvcm8gZGVsIHLDrW8uIl19"
+   }
+  ],
+  "title": "Hermana Humo"
+ },
+ "shade-serpentfang": {
+  "gloss": "Shade Serpentfang",
+  "aliases": [
+   "Colmillosierpe"
+  ],
+  "subtitle": "El lugarteniente de la hoja envenenada",
+  "summary": "El lugarteniente de hoja envenenada de Corazón Negro, que derribó al capitán Magnus del Mazo en las Fauces del Kraken y se escapó en la noche. Ahora es la mano derecha de la Última Sonrisa, y nunca está a más de un grito de distancia de ella.",
+  "epigraph": {
+   "quote": "No habla. No le hace falta. Lo ves detrás de ella, y te das cuenta de que ya aceptaste todo.",
+   "by": "un capitán mercante, después de cenar con la Última Sonrisa"
+  },
+  "facts": [
+   [
+    "Sirvió a",
+    "el almirante [[Corazón Negro|Blackheart]]"
+   ],
+   [
+    "Sirve a",
+    "[[Seren Corazón Negro|Seren Blackheart]], la [[Última Sonrisa|Last Smile]]"
+   ],
+   [
+    "Hoja",
+    "envenenada"
+   ],
+   [
+    "Mató",
+    "al capitán Magnus del [[Mazo|Sledgehammer]], en las [[Fauces del Kraken|Kraken’s Maw]]"
+   ],
+   [
+    "Juró contra él",
+    "Leoric [[Espino|Thorne]], el hijo de Magnus"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En las Fauces",
+    "paragraphs": [
+     "En la batalla de las Fauces del Kraken, el legendario capitán cazador Magnus del *Mazo* cayó en un duelo ante el lugarteniente de hoja envenenada de Corazón Negro, Sombra [[Colmillosierpe|Serpentfang]]. Leoric, el hijo de Magnus, tomó el mando del *Mazo* en plena batalla y siguió peleando. Cuando cayó Corazón Negro, Colmillosierpe se escapó en la noche."
+    ]
+   },
+   {
+    "title": "Ahora",
+    "paragraphs": [
+     "Sirvió al padre. Ahora sirve a la hija: es la mano derecha de Seren Corazón Negro, dondequiera que ondee la media luna pálida."
+    ]
+   },
+   {
+    "title": "El hombre detrás de ella",
+    "paragraphs": [
+     "Los que han visto de cerca a la Última Sonrisa la describen a ella primero y a él después, que es como él lo prefiere. Se queda un paso detrás de ella y un poco a un lado, casi no dice nada, y mira a todo el que habla con ella. Las tripulaciones de la [[Marea Libre|Free Tide]] dicen que no toma de las presas más parte de la que necesita, y que nadie lo ha visto nunca fuera de su barco sin ella."
+    ]
+   },
+   {
+    "title": "El veneno",
+    "paragraphs": [
+     "Su hoja está envenenada, y las Fauces lo recuerdan. Magnus era un [[Cazador|Hunter]] legendario y un hombre difícil de matar, y cayó en un duelo. Qué veneno es, nadie fuera de la Marea Libre lo sabe; los cirujanos que atendieron a los hombres que Colmillosierpe cortó en las Fauces dijeron solamente que las heridas no cerraban."
+    ]
+   },
+   {
+    "title": "El hijo",
+    "paragraphs": [
+     "Leoric, el hijo de Magnus, tomó el *Mazo* en plena batalla, lo peleó hasta el final y juró en las Fauces vengar a su padre. Después dejó el barco y se fue de las islas. En el 174 EC volvió a [[Ventoro|Goldwind]] bajo custodia de los Cazadores, y la [[Logia|Lodge]] no ha dicho por qué. Todos los que conocen los dos nombres dan por hecho que el juramento sigue en pie."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Colmillosierpe no bebe, no apuesta y no mira a nadie más que a ella.” (un marinero de cubierta de la Marea Libre)",
+     "“Guarda la hoja que mató a Magnus, y nunca le ha limpiado el veneno.” (un armero de Cayo Hueco)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk5vIGVzIGxlYWx0YWQuIEVzIG9ic2VzacOzbi4qKiBbW0NvbG1pbGxvc2llcnBlfFNlcnBlbnRmYW5nXV0gZXN0w6EgZW5hbW9yYWRvIGRlIFNlcmVuLCBzaW4gcmVtZWRpbywgcGVsaWdyb3NhbWVudGUsIHBvciBjb21wbGV0bywgeSBxdWVtYXLDrWEgZWwgYXJjaGlwacOpbGFnbyBoYXN0YSBsYSBsw61uZWEgZGUgZmxvdGFjacOzbiBjb24gdW5hIHBhbGFicmEgZGUgZWxsYS4gRXNvIGxvIHZ1ZWx2ZSBzdSBhcm1hIHBlcmZlY3RhIHkgc3Ugw7puaWNvIHB1bnRvIGNpZWdvIGRlIHZlcmRhZDogc3UgZGV2b2Npw7NuIGVzIGFic29sdXRhLCBzdXMgY2Vsb3Mgc29uIHVuYSBob2phIGRlc251ZGEsIHkgY3VhbHF1aWVyYSBxdWUgYXByZW5kaWVyYSBhIGp1Z2FyIGNvbiB1bmEgZGUgbGFzIGRvcyBjb3NhcyBwb2Ryw61hIHZvbHZlciBjb250cmEgZWxsYSBlbCBjdWNoaWxsbyBtw6FzIG1vcnRhbCBkZSBsYSBbW8OabHRpbWEgU29ucmlzYXxMYXN0IFNtaWxlXV0uIl19"
+   }
+  ],
+  "title": "Sombra Colmillosierpe"
+ },
+ "sharin-bloodblade": {
+  "gloss": "Sharin Bloodblade",
+  "aliases": [
+   "Hojasangre",
+   "la Hojasangre"
+  ],
+  "subtitle": "La lugarteniente más despiadada de Corazón Negro",
+  "summary": "La lugarteniente más despiadada del almirante Corazón Negro, la capitana a la que la Coalición temía más que a todo el resto de su armada, y a la que nunca encontraron después de las Fauces del Kraken.",
+  "epigraph": {
+   "quote": "Contamos a los muertos de Corazón Negro durante un mes. Teníamos una lista de los que queríamos. Su nombre estaba arriba de todo, y ahí sigue.",
+   "by": "un escribiente de la Armada en la Coalición"
+  },
+  "facts": [
+   [
+    "Sirvió a",
+    "el almirante [[Corazón Negro|Blackheart]]"
+   ],
+   [
+    "La llaman",
+    "la [[Hojasangre|Bloodblade]]"
+   ],
+   [
+    "Vista por última vez",
+    "las [[Fauces del Kraken|Kraken’s Maw]], 165 EC"
+   ],
+   [
+    "El cuerpo",
+    "nunca lo encontraron"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Hojasangre",
+    "paragraphs": [
+     "De todos los capitanes de la armada de Corazón Negro, a la que más temía la Coalición era a Sharin Hojasangre. En las Fauces del Kraken cayó Corazón Negro y su armada se rompió. Sombra [[Colmillosierpe|Serpentfang]] se escapó en la noche. A la infame Sharin Hojasangre nunca la encontraron.",
+     "Si los lugartenientes sobrevivientes de Corazón Negro siguen vivos entre los Restos es una de las preguntas abiertas y peligrosas del mar del sur."
+    ]
+   },
+   {
+    "title": "Lo que temía la Coalición",
+    "paragraphs": [
+     "Corazón Negro gobernaba con la fuerza y el miedo, y Sharin era el filo de los dos. Los capitanes de la Coalición, de la Armada y de los [[Cazadores|Hunters]] por igual, la llamaban su lugarteniente más despiadada, y de los barcos que tomaba se recordaba lo que quedaba de ellos. Las canciones de las Fauces le dan una hoja roja y ninguna piedad, y las canciones son todo lo que casi todo el mundo sabe de ella."
+    ]
+   },
+   {
+    "title": "Nunca la encontraron",
+    "paragraphs": [
+     "Después de las Fauces la Coalición contó a los muertos de Corazón Negro, y su nombre no estaba entre ellos. Los rescatadores llevan diez años revolviendo las Fauces y no han encontrado nada suyo: ni hoja, ni anillo, ni cuerpo. Los Restos de la flota rota de Corazón Negro se dicen unos a otros que está esperando su momento en alguna parte; la Armada les dice a sus reclutas que se ahogó. Ninguno de los dos lados tiene pruebas, y solo uno suena seguro."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hojasangre se ahogó en las Fauces. Todo el mundo lo dice. Nadie ha dicho nunca quién lo vio.” (un viejo marinero de las Fauces)",
+     "“Seren Corazón Negro tiene la bandera de su padre y los ojos de otra persona.” (un perista de Cayo Hueco)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlNoYXJpbiBbW0hvamFzYW5ncmV8Qmxvb2RibGFkZV1dIGVzdMOhIHZpdmEsKiogeSBzb2xvIHN1IGhpamEgbG8gc2FiZS4gRWxsYSB5IFtbQ29yYXrDs24gTmVncm98QmxhY2toZWFydF1dIGd1YXJkYXJvbiB0YW4gZW4gc2VjcmV0byBsYSBleGlzdGVuY2lhIGRlIFNlcmVuIHF1ZSBsYSBDb2FsaWNpw7NuIG51bmNhIHN1cG8gcXVlIGVsIHNlw7FvciBwaXJhdGEgdGVuw61hIGhlcmVkZXJhLiBTaGFyaW4gc29icmV2aXZpw7MgYSBsYXMgRmF1Y2VzIHkgY3Jpw7MgYSBTZXJlbiBhIGVzY29uZGlkYXMuIExvIHF1ZSBoYWNlIGFob3JhLCB5IGxvIHF1ZSBxdWllcmUsIHNvbG8gU2VyZW4gcHVlZGUgcmV2ZWxhcmxvOiB1bmEgZXNwYWRhIGd1YXJkYWRhIGVuIHJlc2VydmEsIHkgdW5hIHBhbGFuY2EgcGFyYSBjdWFscXVpZXJhIHF1ZSBsbGVndWUgYSBzYWJlciBsYSB2ZXJkYWQuIl19"
+   }
+  ],
+  "title": "Sharin Hojasangre"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -40417,152 +40795,6 @@
   ],
   "title": "Odran Halloway"
  },
- "sharin-bloodblade": {
-  "gloss": "Sharin Bloodblade",
-  "aliases": [
-   "Hojasangre",
-   "la Hojasangre"
-  ],
-  "subtitle": "La lugarteniente más despiadada de Corazón Negro",
-  "summary": "La lugarteniente más temida del almirante Corazón Negro, a la que nunca encontraron después de las Fauces del Kraken.",
-  "facts": [
-   [
-    "Sirvió a",
-    "el almirante [[Corazón Negro|Blackheart]]"
-   ],
-   [
-    "Vista por última vez",
-    "las [[Fauces del Kraken|Kraken's Maw]], 165 EC"
-   ],
-   [
-    "El cuerpo",
-    "nunca lo encontraron"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Hojasangre",
-    "paragraphs": [
-     "De todos los capitanes de la armada de Corazón Negro, a la que más temía la Coalición era a Sharin [[Hojasangre|Bloodblade]]. En las Fauces del Kraken cayó Corazón Negro y su armada se rompió. Sombra [[Colmillosierpe|Serpentfang]] se escapó en la noche. A la infame Sharin Hojasangre nunca la encontraron.",
-     "Si los lugartenientes sobrevivientes de Corazón Negro siguen vivos entre los Restos es una de las preguntas abiertas y peligrosas del mar del sur."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Hojasangre se ahogó en las Fauces. Todo el mundo lo dice. Nadie ha dicho nunca quién lo vio.” (un viejo marinero de las Fauces)",
-     "“Seren Corazón Negro tiene la bandera de su padre y los ojos de otra persona.” (un perista de Cayo Hueco)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlNoYXJpbiBbW0hvamFzYW5ncmV8Qmxvb2RibGFkZV1dIGVzdMOhIHZpdmEsKiogeSBzb2xvIHN1IGhpamEgbG8gc2FiZS4gRWxsYSB5IFtbQ29yYXrDs24gTmVncm98QmxhY2toZWFydF1dIGd1YXJkYXJvbiB0YW4gZW4gc2VjcmV0byBsYSBleGlzdGVuY2lhIGRlIFNlcmVuIHF1ZSBsYSBDb2FsaWNpw7NuIG51bmNhIHN1cG8gcXVlIGVsIHNlw7FvciBwaXJhdGEgdGVuw61hIGhlcmVkZXJhLiBTaGFyaW4gc29icmV2aXZpw7MgYSBsYXMgRmF1Y2VzIHkgY3Jpw7MgYSBTZXJlbiBhIGVzY29uZGlkYXMuIExvIHF1ZSBoYWNlIGFob3JhLCB5IGxvIHF1ZSBxdWllcmUsIHNvbG8gU2VyZW4gcHVlZGUgcmV2ZWxhcmxvOiB1bmEgZXNwYWRhIGd1YXJkYWRhIGVuIHJlc2VydmEsIHkgdW5hIHBhbGFuY2EgcGFyYSBjdWFscXVpZXJhIHF1ZSBsbGVndWUgYSBzYWJlciBsYSB2ZXJkYWQuIl19"
-   }
-  ],
-  "title": "Sharin Hojasangre"
- },
- "shade-serpentfang": {
-  "gloss": "Shade Serpentfang",
-  "aliases": [
-   "Colmillosierpe"
-  ],
-  "subtitle": "El lugarteniente de la hoja envenenada",
-  "summary": "El lugarteniente de hoja envenenada de Corazón Negro, que mató al capitán Magnus del Mazo en las Fauces del Kraken y se escapó en la noche. Ahora es la mano derecha de la Última Sonrisa.",
-  "facts": [
-   [
-    "Sirvió a",
-    "el almirante [[Corazón Negro|Blackheart]]"
-   ],
-   [
-    "Sirve a",
-    "[[Seren Corazón Negro|Seren Blackheart]], la [[Última Sonrisa|Last Smile]]"
-   ],
-   [
-    "Hoja",
-    "envenenada"
-   ],
-   [
-    "Mató",
-    "al capitán Magnus del [[Mazo|Sledgehammer]], en las [[Fauces del Kraken|Kraken's Maw]]"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "En las Fauces",
-    "paragraphs": [
-     "En la batalla de las Fauces del Kraken, el legendario capitán cazador Magnus del *Mazo* cayó en un duelo ante el lugarteniente de hoja envenenada de Corazón Negro, Sombra [[Colmillosierpe|Serpentfang]]. Leoric, el hijo de Magnus, tomó el mando del *Mazo* en plena batalla y siguió peleando. Cuando cayó Corazón Negro, Colmillosierpe se escapó en la noche."
-    ]
-   },
-   {
-    "title": "Ahora",
-    "paragraphs": [
-     "Sirvió al padre. Ahora sirve a la hija: es la mano derecha de Seren Corazón Negro, dondequiera que ondee la media luna pálida."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Colmillosierpe no bebe, no apuesta y no mira a nadie más que a ella.” (un marinero de cubierta de la Marea Libre)",
-     "“Guarda la hoja que mató a Magnus, y nunca le ha limpiado el veneno.” (un armero de Cayo Hueco)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk5vIGVzIGxlYWx0YWQuIEVzIG9ic2VzacOzbi4qKiBbW0NvbG1pbGxvc2llcnBlfFNlcnBlbnRmYW5nXV0gZXN0w6EgZW5hbW9yYWRvIGRlIFNlcmVuLCBzaW4gcmVtZWRpbywgcGVsaWdyb3NhbWVudGUsIHBvciBjb21wbGV0bywgeSBxdWVtYXLDrWEgZWwgYXJjaGlwacOpbGFnbyBoYXN0YSBsYSBsw61uZWEgZGUgZmxvdGFjacOzbiBjb24gdW5hIHBhbGFicmEgZGUgZWxsYS4gRXNvIGxvIHZ1ZWx2ZSBzdSBhcm1hIHBlcmZlY3RhIHkgc3Ugw7puaWNvIHB1bnRvIGNpZWdvIGRlIHZlcmRhZDogc3UgZGV2b2Npw7NuIGVzIGFic29sdXRhLCBzdXMgY2Vsb3Mgc29uIHVuYSBob2phIGRlc251ZGEsIHkgY3VhbHF1aWVyYSBxdWUgYXByZW5kaWVyYSBhIGp1Z2FyIGNvbiB1bmEgZGUgbGFzIGRvcyBjb3NhcyBwb2Ryw61hIHZvbHZlciBjb250cmEgZWxsYSBlbCBjdWNoaWxsbyBtw6FzIG1vcnRhbCBkZSBsYSBbW8OabHRpbWEgU29ucmlzYXxMYXN0IFNtaWxlXV0uIl19"
-   }
-  ],
-  "title": "Sombra Colmillosierpe"
- },
- "sister-smoke": {
-  "gloss": "Sister Smoke",
-  "aliases": [
-   "Lumai Okonja"
-  ],
-  "subtitle": "Mitad maleante, mitad heroína",
-  "summary": "Lumai Okonja, a la que llaman Hermana Humo, que encabeza a los Corredores de la Hoja Negra: contrabandistas de hoja del sur y café sin impuestos que esquivan las licencias de la Compañía Casacarta, y que además sacan de contrabando a los trabajadores endeudados de la Compañía.",
-  "facts": [
-   [
-    "Nombre",
-    "Lumai Okonja"
-   ],
-   [
-    "Encabeza",
-    "los [[Corredores de la Hoja Negra|Blackleaf Runners]]"
-   ],
-   [
-    "Dónde",
-    "las plantaciones de [[Puerto Sur|Southhaven]] y los puertos del río"
-   ],
-   [
-    "La busca",
-    "la [[Compañía Casacarta|Charterhouse Company]]"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Los Corredores de la Hoja Negra",
-    "paragraphs": [
-     "Contrabandistas de [[hoja del sur|southleaf]] y café sin impuestos que le dan la vuelta a las licencias de la Compañía Casacarta, y que además sacan de contrabando a los trabajadores endeudados de la Compañía de sus pueblos. Mitad maleantes, mitad héroes, y buscados del todo.",
-     "Los [[Rompecadenas|Chainbreakers]] quieren aliarse con ella. La Compañía quiere su cabeza."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Puedes salir gratis de un pueblo de la Compañía, si a la Hermana Humo le gusta tu cara.” (un estibador de Puerto Sur)",
-     "“Necesita un barco que le gane a un cúter de la Compañía, por una noche, con cuarenta personas en la bodega.” (se oye en una destilería de Puerto Sur)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVzIHBhcmllbnRlIGRlIGxvcyBvcnVtYSwqKiBsYSBzb2JyaW5hIGRlIFZleWFuaSBPcnVtYS4gTGFzIGNhbm9hcyBvcnVtYSBsbGV2YW4gYSBsb3MgdHJhYmFqYWRvcmVzIHF1ZSBsaWJlcmFuIGxvcyBDb3JyZWRvcmVzIGZ1ZXJhIGRlIGxvcyBwdWVibG9zIGRlIGxhIENvbXBhw7HDrWEsIHLDrW8gYXJyaWJhLCBhIGFsZGVhcyBkZSBsYSBDb25mZWRlcmFjacOzbiBxdWUgbG9zIGVzY29uZGVuLiBTaSBsYSBDb21wYcOxw61hIGxvIHBydWViYSwgdGllbmUgc3UgcHJldGV4dG8gcGFyYSBhcG9kZXJhcnNlIGRlIGxhcyBbW051ZXZlIEJvY2FzfE5pbmUgTW91dGhzXV0sIHkgY29uIGVsbGFzIGRlbCBvcm8gZGVsIHLDrW8uIl19"
-   }
-  ],
-  "title": "Hermana Humo"
- },
  "rovan-ashkar": {
   "aliases": [
    "la Tempestad del Sur"
@@ -40783,46 +41015,6 @@
    }
   ],
   "title": "Ghral"
- },
- "janus-rune": {
-  "subtitle": "La mano del Imperio en las islas",
-  "summary": "El nombre detrás del oro imperial que se mueve por los bajos fondos de las islas: el agente del Imperio Kohr en Kalvatar, que responde, según la corte, a la Mano del Sur.",
-  "facts": [
-   [
-    "Sirve a",
-    "Kestrian, el [[Séptimo Rayo|Seventh Ray]], la [[Mano del Sur|Southern Hand]]"
-   ],
-   [
-    "Trabaja a través de",
-    "la [[Corporación Rankar|Rankar Corporation]], y el oro"
-   ],
-   [
-    "Cara",
-    "nadie se pone de acuerdo en una"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "El nombre",
-    "paragraphs": [
-     "El [[Imperio|Imperium]] no presiona a Kalvatar con flotas a la vista. Paga. Sus pagadores, a través de la Corporación Rankar y del agente al que llaman Janus Rune, financian media [[Resaca|Undertow]] sin que la mayoría lo sepa: el [[vidrio oscuro|dark glass]] fluye al norte, al continente, y el oro que lo paga es imperial.",
-     "Los [[Casacas Negras|Black Coats]] pagarían mucho por su cara. Nadie de los que han interrogado se pone de acuerdo en una."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Janus Rune no es un hombre. Es un nombre que le pasan a quien tenga la bolsa ese año.” (un perista de Puerto Negro)",
-     "“Tiene a un hombre a bordo de un paquebote de la Línea Corvane. Cuál, nadie lo sabe.” (un clasificador de los Muelles del Centinela)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlF1acOpbiBlcy4qKiBUaGFuIFNvbCBWYWwgU2VucmlrLCB1bm8gZGUgbG9zIGJhc3RhcmRvcyBkZWwgRW1wZXJhZG9yLCBjcmlhZG8gZW4gZWwgW1tQYWxhY2lvIE1hdWRhbnxNYXVkYW4gUGFsYWNlXV0geSBlbnRyZW5hZG8gcG9yIGxhIFtbSW5xdWlzaWNpw7NufElucXVpc2l0aW9uXV0uIFJlc3BvbmRlIGEgS2VzdHJpYW4sIGVsIFtbU8OpcHRpbW8gUmF5b3xTZXZlbnRoIFJheV1dLiBRdWllcmUgcXVlIGxvIGxlZ2l0aW1lbiwgeSBjcmVlIHF1ZSB1bmEgS2FsdmF0YXIgcm90YSBlcyBlbCByZWdhbG8gcXVlIHNlIGxvIHZhIGEgZ2FuYXIuIiwgIioqU3Ugb3JvIGZpbmFuY2lhIGEgbGEgW1tMZWdpw7NuIENhcm1lc8OtfENyaW1zb24gTGVnaW9uXV0uKiogQWxkb3VzIE9zdHJlbCBsYXZhIGVsIGRpbmVybyBkZSBsYSBbW0xlZ2nDs258TGVnaW9uXV0ganVudG8gY29uIGxvcyBrb2hydmFsZXMgZGVsIGxpYnJvIGRlIHJvdHVyYXMgZGUgbG9zIFZhbnRyZXkuIiwgIioqU3UgaG9tYnJlIGEgYm9yZG8gZGUgbGEgW1tEZXVkYSBkZSBsYSBHb2xvbmRyaW5hfFN3YWxsb3cncyBEZWJ0XV0qKiBlcyBlbCBwcmltZXIgb2ZpY2lhbCBkZSBMaXNldHRlLiBBbGd1aWVuIGNvcGnDsyBlbCBtw6l0b2RvIGRlIGxhIHNhbGEgZGUgY2xhc2lmaWNhY2nDs24gZGUgQ29ydmFuZSwgeSBubyBmdWUgQ29ydmFuZS4iLCAiKipMbyBxdWUgcXVpZXJlIGFob3JhOioqIHVuIGVqZW1wbGFyIFRyYW5zZm9ybWFkbyBkZWwgW1tWZXJkZXF1aWV0b3xTdGlsbGdyZWVuXV0uIEEgbWVkaWRhIHF1ZSBhIEtlc3RyaWFuIHNlIGxlIGFjYWJlIGVsIHRpZW1wbywgbG8gdmFuIGEgZW1wdWphciBhIGhhY2VyIGFsZ28gcnVpZG9zby4iXX0="
-   }
-  ],
-  "title": "Janus Rune"
  },
  "king-rune-of-valengrad": {
   "gloss": "King Rune of Valengrad",
