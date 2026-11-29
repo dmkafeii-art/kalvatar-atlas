@@ -23715,13 +23715,31 @@
  "zophiel": {
   "title": "Zophiel",
   "subtitle": "La mano derecha del Yunque",
-  "summary": "Primera Espada del Conquistador, y la mano derecha del Gran Almirante.",
+  "summary": "Primera Espada del Conquistador y mano derecha de Kalivos Durant: quien dirige los abordajes del buque insignia y va adonde el Gran Almirante no puede ir.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
-     "Zophiel es la Primera Espada del *Conquistador*, el buque insignia del [[Gran Almirante|Grand Admiral]], y la mano derecha de Kalivos Durant.",
+     "Zophiel es la Primera Espada del *Conquistador*, el buque insignia del Gran Almirante, y la mano derecha de Kalivos Durant.",
      "Cuando el Yunque no puede estar en dos lugares, Zophiel está en el segundo."
+    ]
+   },
+   {
+    "title": "El trabajo de la Primera Espada",
+    "paragraphs": [
+     "La Primera Espada es el segundo al mando de un barco y quien dirige sus abordajes. En el *Conquistador* eso son dos mandos a la vez: el buque insignia del [[Muro de Hierro|Iron Wall]], y la voz del Gran Almirante dondequiera que él no pueda estar en persona. Zophiel ha dirigido a los abordadores del buque insignia en cada acción que el barco ha peleado bajo Durant, y nunca le han quitado el puesto."
+    ]
+   },
+   {
+    "title": "De memoria",
+    "paragraphs": [
+     "Zophiel no lleva órdenes escritas. Lo que decide el Gran Almirante pasa de su boca a la memoria de Zophiel, y de ahí, palabra por palabra, al [[Señor de Barco|Ship-Lord]] que la necesite. A los Señores de Barco que han insistido en tener una orden por escrito se les ha dado una, con la letra cuidadosa de Zophiel, y no han vuelto a insistir."
+    ]
+   },
+   {
+    "title": "El Segundo Lugar",
+    "paragraphs": [
+     "El Muro de Hierro tiene un dicho: el Yunque decide, y Zophiel llega. Nadie en la flota le conoce un apellido a Zophiel, y Zophiel nunca ha ofrecido uno. Las Manos del *Conquistador* le dicen a su Primera Espada *el Segundo Lugar*, aunque nunca donde Zophiel pueda oírlo."
     ]
    },
    {
@@ -23739,19 +23757,49 @@
    [
     "Barco",
     "[[Conquistador|Conqueror]]"
+   ],
+   [
+    "Sirve a",
+    "el [[Gran Almirante|Grand Admiral]] Kalivos Durant, el Yunque"
+   ],
+   [
+    "Lleva",
+    "cada orden, de memoria"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "El Gran Almirante ya dijo lo que quiere. Yo solo estoy aquí para que pase.",
+   "by": "Zophiel, a un Señor de Barco que pidió la orden por escrito"
+  }
  },
  "hoskelis-torraflame": {
   "title": "Hoskelis Torrallama",
   "subtitle": "El otro Torrallama en el mar",
-  "summary": "Señor de Barco del Duende de Guerra, primo y rival de toda la vida de Enara Torrallama.",
+  "summary": "Señor de Barco del Duende de Guerra, primo y rival de toda la vida de Enara Torrallama, y la apuesta favorita de la Marea Asesina.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
-     "Hoskelis Torrallama es el Señor de Barco del *Duende de Guerra* y el primo de Enara Torrallama, Señora de Flota de la [[Marea Asesina|Killing Tide]].",
+     "Hoskelis Torrallama es el Señor de Barco del *Duende de Guerra* y el primo de Enara Torrallama, Señora de Flota de la Marea Asesina.",
      "Los dos han competido en todo desde niños: quién navega más rápido, quién pelea mejor, a quién le dan la medalla. La Marea Asesina lleva un libro de cuentas sobre eso, y el libro es muy largo."
+    ]
+   },
+   {
+    "title": "El libro",
+    "paragraphs": [
+     "El libro existe. Vive en la cámara de oficiales de la *[[Intervención|Intervention]]*: un libro de cuentas gordo en dos tintas, roja para Enara y negra para Hoskelis, y cada oficial de la Quinta tiene una apuesta en él. Su primera entrada es una carrera a nado que los primos hicieron de niños, que el libro anota como empate y que los dos dicen haber ganado."
+    ]
+   },
+   {
+    "title": "El Duende de Guerra",
+    "paragraphs": [
+     "El *Duende de Guerra* es un [[Guardián|Warden]], una fragata de la columna vertebral de la Armada, y la más rápida de su clase en la Quinta por un margen que Hoskelis te da al nudo. Hace los encargos de la Marea Asesina que no pueden esperar a la *Intervención*: primera en llegar, primera en meterse al agua y, agrega su tripulación, primera en llegar a la taberna después."
+    ]
+   },
+   {
+    "title": "El primo",
+    "paragraphs": [
+     "Hoskelis es ruidoso, de risa fácil, de apuesta fácil y lento para olvidar una apuesta perdida. Nunca le ha ganado un ascenso a su prima, y nunca pierde la ocasión de decir que prefiere un barco a una flota. Las Manos de la Marea Asesina dicen que lo dice en serio más o menos la mitad de las veces."
     ]
    },
    {
@@ -23771,6 +23819,10 @@
     "[[Duende de Guerra|Warsprite]]"
    ],
    [
+    "Flota",
+    "la [[Marea Asesina|Killing Tide]] (5.ª)"
+   ],
+   [
     "Prima",
     "la Señora de Flota Enara [[Torrallama|Torraflame]]"
    ]
@@ -23778,18 +23830,40 @@
   "gloss": "Hoskelis Torraflame",
   "aliases": [
    "Hoskelis Torrallama"
-  ]
+  ],
+  "epigraph": {
+   "quote": "Anótame para la carrera. Anótala a ella para el rescate. Vamos a ver a quién prefiere el libro.",
+   "by": "Hoskelis Torrallama, en la cámara de oficiales de la Marea Asesina"
+  }
  },
  "maelis-windleaf": {
   "title": "Maelis Hojaviento",
   "subtitle": "Un nombre mal escrito para la suerte",
-  "summary": "Señora de Barco del Acorazado, el primer casco de la clase Acorazado, con el nombre mal escrito para la suerte.",
+  "summary": "Señora de Barco del Acorazado, el primer casco de la clase Acorazado, cuyo nombre se escribió mal en el casco y se dejó así para la suerte.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
      "Maelis [[Hojaviento|Windleaf]] es la Señora de Barco del *Acorazado*, el primer casco de la clase Acorazado.",
      "Su constructor escribió mal el nombre en el casco, y en las letras de la popa dice *Acorazado* en vez de *[[Acorazado|Dreadnought]]*. La Armada lo dejó así para la suerte, y hasta ahora la suerte ha aguantado."
+    ]
+   },
+   {
+    "title": "El primero de su clase",
+    "paragraphs": [
+     "Un Acorazado es un navío de línea, y la Armada dice de la clase que no le teme a nada. El *Acorazado* fue el primero que se construyó, y por eso el casco de prueba: cada falla que la clase llegó a tener se encontró primero en él, y se corrigió en los barcos que vinieron después. Su tripulación dice que eso lo vuelve el único Acorazado que ya sobrevivió a todo lo que tienen de malo los Acorazados."
+    ]
+   },
+   {
+    "title": "La lectura de la mañana",
+    "paragraphs": [
+     "Cada mañana en el mar, antes de dar las órdenes del día, Maelis Hojaviento camina hasta la popa y lee en voz alta el nombre del espejo de popa, mal escrito. Sus oficiales lo esperan. A un [[Teniente de Espada|Sword-Lieutenant]] nuevo que una vez preguntó por qué, le contestó que así revisa que la suerte siga a bordo."
+    ]
+   },
+   {
+    "title": "Mal escrito a propósito",
+    "paragraphs": [
+     "La falta de ortografía está en todas partes. Está en los botes del *Acorazado*, en sus barriles de agua, en su libro de señales y en el bronce de su campana, y los intendentes de la Armada aprendieron a escribir mal el nombre en sus pedidos, porque los que van bien escritos vuelven sin surtir."
     ]
    },
    {
@@ -23807,23 +23881,49 @@
    [
     "Barco",
     "[[Acorazado|Dreadnaught]]"
+   ],
+   [
+    "Clase",
+    "Acorazado, el navío de línea que \"no le teme a nada\""
    ]
   ],
   "gloss": "Maelis Windleaf",
   "aliases": [
    "Maelis Hojaviento"
-  ]
+  ],
+  "epigraph": {
+   "quote": "En la popa dice Acorazado, con a. Los demás acorazados pueden quedarse con la ortografía.",
+   "by": "Maelis Hojaviento"
+  }
  },
  "asim-kelu-manutar": {
   "title": "Asim Kelu Manutar, “el Helder”",
   "subtitle": "El Helder, los dos",
-  "summary": "Señor de Barco del Helder. El hombre y el barco comparten el nombre, y nadie recuerda quién lo tuvo primero.",
+  "summary": "Señor de Barco del Helder, una fragata vieja reconstruida tantas veces que solo el nombre es original. El hombre y el barco comparten el nombre, y nadie recuerda quién lo tuvo primero.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
      "Asim Kelu Manutar es el Señor de Barco del *Helder*, y las flotas también lo llaman a él el Helder.",
      "El hombre y el barco comparten el nombre, y nadie recuerda quién lo tuvo primero."
+    ]
+   },
+   {
+    "title": "Tabla por tabla",
+    "paragraphs": [
+     "El *Helder* es uno de los cascos más viejos de la lista de la Armada, una fragata Guardián reconstruida tantas veces que los astilleros de [[Ventoro|Goldwind]] dicen que no le queda ni una tabla del día en que la botaron. Su nombre es lo único original que tiene, y la Armada nunca ha estado segura de si eso lo vuelve el mismo barco."
+    ]
+   },
+   {
+    "title": "A bordo, siempre",
+    "paragraphs": [
+     "Asim Kelu Manutar no baja a tierra. En puerto duerme en su camarote, y cuando el *Helder* entra al dique seco para su siguiente reconstrucción, duerme en el dique seco, en una hamaca colgada bajo la quilla. Sus Manos dicen que tiene miedo de que, si alguna vez lo deja, vuelva a un barco distinto."
+    ]
+   },
+   {
+    "title": "Los dos",
+    "paragraphs": [
+     "En las flotas el nombre quiere decir los dos, y los marineros ya no se molestan en aclarar cuál. *Ahí viene el Helder* puede querer decir que el barco está doblando el rompeolas o que el hombre viene subiendo por el muelle, y en veinte años nadie ha visto a uno sin el otro."
     ]
    },
    {
@@ -23845,24 +23945,50 @@
    [
     "Lo llaman",
     "el Helder"
+   ],
+   [
+    "El barco",
+    "un [[Guardián|Warden]] viejo, reconstruido tantas veces que solo el nombre es original"
    ]
   ],
   "gloss": "Asim Kelu Manutar, \"the Helder\"",
   "aliases": [
    "Asim Kelu Manutar",
    "el Helder"
-  ]
+  ],
+  "epigraph": {
+   "quote": "El Helder es viejo. Yo también. A ninguno de los dos nos han pedido que nos retiremos, y ninguno de los dos va a sacar el tema.",
+   "by": "Asim Kelu Manutar"
+  }
  },
  "kizur-malekium": {
   "title": "Kizur Malekium",
   "subtitle": "La persecución que no termina",
-  "summary": "Señor de Barco del Vindicador Darthmaw, una balandra de persecución que nunca abandona una caza.",
+  "summary": "Señor de Barco del Vindicador Darthmaw, una balandra de persecución que nunca abandona una caza, y cuya bitácora no tiene columna para una que se escapó.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
      "Kizur Malekium es el Señor de Barco del *Darthmaw*, una balandra de persecución de clase Vindicador.",
      "El *Darthmaw* tiene fama de no abandonar nunca una persecución, y su capitán tiene fama de que así le gusta."
+    ]
+   },
+   {
+    "title": "Para qué sirve un Vindicador",
+    "paragraphs": [
+     "Un Vindicador es la balandra de persecución de la Armada: chica, rápida, poco armada y hecha para una sola cosa, que es no perder de vista a un barco que huye hasta que llegue algo más grande. Casi todos los Vindicadores le pasan la persecución a una fragata en un día o dos. El *Darthmaw* no se la pasa a nadie."
+    ]
+   },
+   {
+    "title": "La bitácora",
+    "paragraphs": [
+     "Kizur lleva de su puño y letra el registro de persecuciones del *Darthmaw*: el barco perseguido, el día en que lo avistaron, el día en que se rindió y el agua que hubo entre una cosa y otra. No hay columna para una persecución que se escapó. El [[Almirantazgo|Admiralty]] le ha pedido dos veces que agregue una, y las dos veces ha recibido de vuelta el mismo registro, sin cambios."
+    ]
+   },
+   {
+    "title": "El hombre",
+    "paragraphs": [
+     "Es un oficial callado, flaco y paciente, que come poco, duerme por las tardes y siempre está en cubierta al anochecer, que es cuando un barco que huye suele cambiar el rumbo. Los contrabandistas de las rutas del [[Corazón|Heartland]] dicen que preferirían que los atrapara una fragata en una hora a que el *Darthmaw* los siguiera una semana."
     ]
    },
    {
@@ -23880,19 +24006,49 @@
    [
     "Barco",
     "Darthmaw ([[Vindicador|Vindicator]])"
+   ],
+   [
+    "Clase",
+    "Vindicador, la balandra de persecución"
+   ],
+   [
+    "La bitácora",
+    "no tiene columna para una persecución perdida"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Una persecución termina de dos maneras. Ellos se rinden, o nosotros nos hundimos. Todavía no he tenido que aprender la segunda.",
+   "by": "Kizur Malekium"
+  }
  },
  "innaro-of-the-fifteenth": {
   "title": "Innaro de la Decimoquinta",
   "subtitle": "La Decimoquinta aborda primero",
-  "summary": "Guardián de Espada de la Decimoquinta Compañía, la compañía de infantes de marina más vieja de la Armada.",
+  "summary": "Guardián de Espada de la Decimoquinta Compañía, la compañía de infantes de marina más vieja de la Armada y la última de su primera leva, con su segundo, Thom.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
      "Innaro es el Guardián de Espada de la Decimoquinta Compañía, la compañía de infantes de marina más vieja de la Armada. Su segundo es Thom.",
      "La Decimoquinta aborda primero. Es la única compañía de la Armada que no lleva una lista de sus muertos, porque dice que nunca dejó de contarlos como suyos."
+    ]
+   },
+   {
+    "title": "Por qué la Decimoquinta",
+    "paragraphs": [
+     "A la compañía le dicen la Decimoquinta porque fue la decimoquinta que se formó, en los primeros años de la Armada, cuando los infantes de marina de cada isla se juntaron en compañías bajo una sola bandera. Las catorce que se formaron antes ya no existen: las disolvieron, les cambiaron el nombre o se ahogaron. La Decimoquinta es la única compañía de esa primera leva que sigue en la lista, y se lo recuerda al resto de la Armada en cada edición de los [[Juegos de Guerra|Wargames]]."
+    ]
+   },
+   {
+    "title": "El Guardián de Espada",
+    "paragraphs": [
+     "Un Guardián de Espada es el maestro de armas de un barco y su infante de marina de mayor rango. Innaro es el de la Decimoquinta, y dondequiera que destinen a la compañía, él es el primero en pasar la borda. Es ancho, canoso y de voz suave, y tiene una manera de quedarse quieto en una cubierta que cabecea que hace que los infantes más jóvenes también se queden quietos."
+    ]
+   },
+   {
+    "title": "Thom",
+    "paragraphs": [
+     "Thom es el segundo de Innaro y la memoria de la compañía. Te puede decir el nombre de cada infante de marina que ha servido en la Decimoquinta en lo que él lleva de vida, y dónde cayó cada uno, sin notas. Innaro da las órdenes y Thom las explica después, y la compañía dice que ese es el orden correcto."
     ]
    },
    {
@@ -23914,12 +24070,20 @@
    [
     "Segundo",
     "Thom"
+   ],
+   [
+    "Formada",
+    "la decimoquinta, en los primeros años de la Armada; las catorce de antes ya no existen"
    ]
   ],
   "gloss": "Innaro of the Fifteenth",
   "aliases": [
    "Innaro"
-  ]
+  ],
+  "epigraph": {
+   "quote": "Por la borda. Después, el papeleo.",
+   "by": "Innaro de la Decimoquinta: todo el manual de instrucción de la compañía, según la propia compañía"
+  }
  },
  "admiral-thulissa": {
   "title": "Almirante Thulissa",
@@ -24263,13 +24427,31 @@
  "banestorm-brothers": {
   "title": "Los Hermanos Malatormenta",
   "subtitle": "Dos capitanes, una cubierta ruidosa",
-  "summary": "Uther y Gunther Malatormenta, cocapitanes del barco de Cazadores Trueno Rodante.",
+  "summary": "Uther y Gunther Malatormenta, cocapitanes del barco de Cazadores Trueno Rodante, que discuten por todo menos por la orden que importa.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
      "Uther y Gunther Malatormenta son los cocapitanes del *Trueno Rodante*, una de las tripulaciones famosas de Cazadores.",
      "Dos capitanes en una sola cubierta no deberían funcionar. En el *Trueno Rodante* funciona, casi siempre, y a gritos."
+    ]
+   },
+   {
+    "title": "Dos capitanes",
+    "paragraphs": [
+     "Uther es el mayor por cuatro años y el más ruidoso por mucho, y es el que mete el barco en la pelea. Gunther es el que lee el contrato antes de que lo firme la Junta, y el que saca el barco de la pelea otra vez. Los escribientes de la [[Logia|Lodge]] dicen que contratar al *Trueno Rodante* es contratar a los dos, al precio de uno."
+    ]
+   },
+   {
+    "title": "El Trueno Rodante",
+    "paragraphs": [
+     "El barco se llama así por su andanada, que los hermanos disparan cañón por cañón de proa a popa, de modo que rueda por el costado como un trueno que viene por encima de los cerros. Es más ruidosa que disparar todos a la vez y, admite Gunther, un poco menos efectiva. Uther dice que eso no es lo importante."
+    ]
+   },
+   {
+    "title": "En la cubierta",
+    "paragraphs": [
+     "La tripulación está acostumbrada a que sus capitanes discutan y ya no les presta atención. Lo que espera es el momento en que los hermanos se callan, porque ahí llega la orden, y siempre es la misma orden de los dos."
     ]
    },
    {
@@ -24287,6 +24469,14 @@
    [
     "Capitanes",
     "Uther y Gunther [[Malatormenta|Banestorm]]"
+   ],
+   [
+    "Orden",
+    "los [[Cazadores|Hunters]]"
+   ],
+   [
+    "Cómo lo resuelven",
+    "unas vencidas"
    ]
   ],
   "gloss": "The Banestorm Brothers",
@@ -24294,7 +24484,11 @@
    "Uther Malatormenta",
    "Gunther Malatormenta",
    "los Malatormenta"
-  ]
+  ],
+  "epigraph": {
+   "quote": "Estamos de acuerdo en todo. Solo que lo estamos a gritos, y por turnos.",
+   "by": "Gunther Malatormenta"
+  }
  },
  "khaz-aimar-maa-iq": {
   "title": "Khaz'Aimar Maa'iq",
@@ -24397,13 +24591,31 @@
  "sandros-magnus": {
   "title": "Sandros Magnus",
   "subtitle": "El mago al timón del Céfiro",
-  "summary": "El capitán mago del barco de Cazadores Céfiro.",
+  "summary": "El capitán mago del barco de Cazadores Céfiro, que le llena las velas con hechizos, y que no tiene ningún parentesco con el capitán Magnus del Mazo.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
      "Sandros Magnus es un mago y el capitán del *Céfiro*, una de las tripulaciones famosas de Cazadores.",
      "El *Céfiro* es chico, rápido, y nunca está donde el viento dice que debería estar."
+    ]
+   },
+   {
+    "title": "El viento que trae",
+    "paragraphs": [
+     "Sandros navega el *Céfiro* tanto con hechizos como con lona. Se para al timón con una mano en la rueda y la otra abierta, y las velas se llenan desde el lado que él necesite, haya calma o no. Es una magia dura y cansadora, y la tripulación aprendió a darse cuenta de cuándo lo está agotando: deja de hablar."
+    ]
+   },
+   {
+    "title": "El Céfiro",
+    "paragraphs": [
+     "El *Céfiro* es un barco de Cazadores chico y liviano, con una tripulación de una docena y una bodega en la que no cabe mucho. Lo contratan por la velocidad: cartas urgentes, una cura que tiene que llegar antes que la fiebre, un Cazador que tiene que estar en otra parte para mañana. Las [[Logias|Lodges]] dicen que ningún contrato que haya tomado ha llegado tarde."
+    ]
+   },
+   {
+    "title": "El otro Magnus",
+    "paragraphs": [
+     "No tiene ningún parentesco con el capitán Magnus del *[[Mazo|Sledgehammer]]*, el Cazador que cayó en las [[Fauces del Kraken|Kraken’s Maw]], y lleva diez años diciéndolo en las tabernas de las islas. Lo dice con educación. Ya aprendió que no sirve de nada."
     ]
    },
    {
@@ -24421,8 +24633,20 @@
    [
     "Oficio",
     "Mago"
+   ],
+   [
+    "Orden",
+    "los [[Cazadores|Hunters]]"
+   ],
+   [
+    "Lo contratan por",
+    "la velocidad"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "El viento es una sugerencia.",
+   "by": "Sandros Magnus, a un capitán de puerto"
+  }
  },
  "avalan-grant": {
   "title": "Avalan Grant",
@@ -36175,6 +36399,253 @@
   ],
   "title": "Abuela Ylva Skerrow"
  },
+ "faelen-wolf": {
+  "gloss": "Faelen Wolf",
+  "aliases": [
+   "el Lobo de las Serpientes"
+  ],
+  "subtitle": "El Lobo de las Serpientes",
+  "summary": "Comandante de las Serpientes de Mar, los comandos navales de la Armada, que sirven a las órdenes de los Casacas Negras: la única Serpiente cuyo nombre conocen los muelles.",
+  "epigraph": {
+   "quote": "No saludes. Los saludos son la manera en que descubren quiénes son los oficiales.",
+   "by": "Faelen Lobo, a una Serpiente nueva"
+  },
+  "facts": [
+   [
+    "Comanda",
+    "las [[Serpientes de Mar|Sea Serpents]]"
+   ],
+   [
+    "Sirve a las órdenes de",
+    "los [[Casacas Negras|Black Coats]]"
+   ],
+   [
+    "Le dicen",
+    "el [[Lobo de las Serpientes|Wolf of the Serpents]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Las Serpientes de Mar",
+    "paragraphs": [
+     "Los comandos navales de la Armada: operaciones encubiertas, reconocimiento y guerra irregular, con un entrenamiento más duro que el de cualquier tripulación de línea. Sirven a las órdenes de los Casacas Negras, y los comanda el Lobo de las Serpientes. Pocos marineros podrían reconocer a [[Faelen Lobo|Faelen Wolf]] en una multitud, y de eso se trata."
+    ]
+   },
+   {
+    "title": "El Lobo",
+    "paragraphs": [
+     "El Lobo es la única Serpiente de Mar cuyo nombre conocen los muelles, y es casi lo único que saben. Unos dicen que Faelen es de los elfos, otros que es de los semielfos, y un guardia de [[Ventoro|Goldwind]] jura que es una mujer canosa de sesenta años con hombros de nadadora. La lista de la Armada trae un rango y un nombre, y nada más."
+    ]
+   },
+   {
+    "title": "El nombre",
+    "paragraphs": [
+     "Los muelles dicen que las Serpientes sacaron su nombre de la Escaramuza de la [[Aguja de la Serpiente|Serpent’s Spire]], la incursión que la Armada todavía cuenta en sus cámaras de oficiales por lo que trajo de vuelta y no por lo que quemó. La Armada no lo confirma ni cuenta ninguna otra historia."
+    ]
+   },
+   {
+    "title": "Cómo se elige a una Serpiente",
+    "paragraphs": [
+     "Nadie se postula a las Serpientes de Mar. El Lobo elige, entre las tripulaciones de línea, entre los [[Casacas Azules|Blue Coats]] y de vez en cuando en el calabozo, y la primera prueba es que el marinero no sepa que hay una prueba. Las Manos a las que no eligen nunca se enteran de que las tuvieron en cuenta."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Si alguna vez te cruzas con una Serpiente de Mar, no te vas a dar cuenta. Si te das cuenta, es porque él quiso.” (un artillero de la Armada)",
+     "“El Lobo nada a lo largo de la cadena del puerto de Ventoro cada alba, en todas las estaciones.” (un guardia de los Muelles del Centinela)"
+    ]
+   }
+  ],
+  "title": "Faelen Lobo"
+ },
+ "taelon-stormrider": {
+  "gloss": "Grand Admiral Taelon Stormrider",
+  "aliases": [
+   "Taelon Montatormentas"
+  ],
+  "subtitle": "El primer Gran Almirante",
+  "summary": "El primer Gran Almirante de la Armada del Archipiélago de Kalvatar, que juntó las armadas dispersas de las islas en una sola flota bajo una sola bandera, y cuyas palabras todavía jura cada recluta.",
+  "epigraph": {
+   "quote": "Una flota, una bandera, y los marineros de todas las islas debajo de ella. Lo que sea menos que eso no son más que botes.",
+   "by": "Taelon Montatormentas, como lo cita la Armada"
+  },
+  "facts": [
+   [
+    "Rango",
+    "[[Gran Almirante|Grand Admiral]], el primero"
+   ],
+   [
+    "Fundó",
+    "la Armada, en los primeros años del asentamiento"
+   ],
+   [
+    "Le dio a la Armada",
+    "el [[Juramento|Oath]] del Marinero, según la propia Armada"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Una flota bajo una bandera",
+    "paragraphs": [
+     "La Armada nació en los primeros años del asentamiento, cuando las comunidades de las islas juntaron sus barcos contra los piratas, las bestias del mar y los saqueos de unas contra otras. Taelon [[Montatormentas|Stormrider]] unió esas armadas dispersas en una sola flota bajo una sola bandera."
+    ]
+   },
+   {
+    "title": "El Juramento del Marinero",
+    "paragraphs": [
+     "La Armada dice que el Juramento del Marinero son las palabras del propio Montatormentas, dichas en la cubierta del primer buque insignia a las tripulaciones de la primera flota: honor, deber y lealtad a las islas y a su gente. Todo recluta lo ha jurado desde entonces, con las mismas palabras, y a nadie se le ha permitido nunca mejorarlas."
+    ]
+   },
+   {
+    "title": "Sin lápida",
+    "paragraphs": [
+     "Montatormentas pidió que lo entregaran al fondo como a cualquier Mano, con su nombre dicho una vez y sin lápida que lo marcara. La Armada hizo lo que pidió, y ha guardado su nombre de la única manera que él le dejó: en voz alta."
+    ]
+   },
+   {
+    "title": "Los nombres por los que brinda la Armada",
+    "paragraphs": [],
+    "list": [
+     "**El Gran Almirante Taelon Montatormentas,** el primero.",
+     "**La Señora de Barco Lyanna [[Marnacida|Seaborn]],** cuyas victorias contra las flotas piratas se enseñan en cada cámara de oficiales.",
+     "**El [[Comodoro|Commodore]] Orin Thalas,** que reconstruyó los barcos y el equipo de la Armada y le dio los cascos mejor entrenados y mejor armados de las islas.",
+     "**La Señora de Flota Larissa [[Olablanca|Whitewave]],** la primera almirante que subió desde la cubierta baja."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El primer brindis en cualquier cámara de oficiales es por Montatormentas. El segundo, por quien esté invitando.” (un guardiamarina de la Armada)"
+    ]
+   }
+  ],
+  "title": "Gran Almirante Taelon Montatormentas"
+ },
+ "hera-seaworth": {
+  "gloss": "Hera Seaworth",
+  "aliases": [
+   "Sabin Hebranegra"
+  ],
+  "subtitle": "La Hebranegra que navega con otro nombre",
+  "summary": "Una capitana y comerciante con nombre propio en el comercio marítimo de las islas, y Sabin Hebranegra de nacimiento: la sobrina de la Primera Tesorera Maera Hebranegra, que no pide prestada ni una Ola.",
+  "epigraph": {
+   "quote": "Te llevo la carga. El crédito no te lo acepto.",
+   "by": "Hera Valemar, a un factor de Confín de Tormentas"
+  },
+  "facts": [
+   [
+    "Nació",
+    "Sabin [[Hebranegra|Blackstrand]]"
+   ],
+   [
+    "Parentesco",
+    "sobrina de la [[Primera Tesorera|First Reckoner]] Maera Hebranegra"
+   ],
+   [
+    "Oficio",
+    "cargas y barcos"
+   ],
+   [
+    "Barco",
+    "la [[Página Limpia|Clean Page]]"
+   ],
+   [
+    "Condiciones",
+    "moneda en el muelle, y nunca crédito"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Dos nombres",
+    "paragraphs": [
+     "En los muelles es Hera [[Valemar|Seaworth]], capitana y comerciante con fama propia. En el libro de la Casa Hebranegra es Sabin, la sobrina de Maera. La familia no explica el segundo nombre, y Hera no contesta preguntas sobre el primero."
+    ]
+   },
+   {
+    "title": "La Página Limpia",
+    "paragraphs": [
+     "El barco de Hera es la *Página Limpia*, un mercante de panza ancha que lleva lo que pague y nunca ha llevado nada que no pagara. A los muelles el nombre les hace gracia, en una Hebranegra, y ella nunca lo ha explicado."
+    ]
+   },
+   {
+    "title": "Moneda en el muelle",
+    "paragraphs": [
+     "Les paga a sus tripulaciones en moneda el día en que se desembarca una carga, y nunca ha pedido prestada ni una [[Ola|Bit]] a ninguna Casa de las islas, ni siquiera a la de su familia. A los factores que le ofrecen crédito les da las gracias y les dice que no. Los factores de [[Confín de Tormentas|Stormreach]] dicen que sus condiciones son las más duras del agua, y le siguen mandando cargas."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hera Valemar le lleva cualquier cosa a cualquiera, salvo una libranza girada contra la Casa de los Tesoreros.” (un factor de Confín de Tormentas)",
+     "“Pregúntale por su tía y se acabó la conversación.” (un abastecedor de barcos de Puerto Plata)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIMO6bmljbyBib3Jyw7NuLioqIExhIG1hbmNoYSByb2phIGRlbCBbW0xpYnJvIE1heW9yfExlZGdlcl1dIGVzIGVsIG5vbWJyZSBkZSBTYWJpbiBbW0hlYnJhbmVncmF8QmxhY2tzdHJhbmRdXS4gQSBsb3MgZGllY2ludWV2ZSBhw7FvcyBsZSBwaWRpw7MgcHJlc3RhZG8gYSBsYSBDYXNhIGRlIHN1IHByb3BpYSBmYW1pbGlhLCBwZXJkacOzIGxhIGNhcmdhIHkgZW50csOzIGVuIGVsIExpYnJvIE1heW9yIGVsIHRlcmNlciBbW01vbmVkw61hfENvaW5zZGF5XV0sIGNvbW8gY3VhbHF1aWVyIG90cm8uIE1hZXJhIGludGVudMOzIGJvcnJhciBsYSBsw61uZWEsIGxhIMO6bmljYSB2ZXogcXVlIHVuYSBbW1ByaW1lcmEgVGVzb3JlcmF8Rmlyc3QgUmVja29uZXJdXSBsbyBoYSBpbnRlbnRhZG8sIHkgbGEgdGludGEgZGVsIGxpYnJvIGxvIGRlasOzIHZlci4gRGVzZGUgZW50b25jZXMgU2FiaW4gbmF2ZWdhIGNvbW8gSGVyYSBbW1ZhbGVtYXJ8U2Vhd29ydGhdXSwgeSBudW5jYSBsZSBoYSBwZXJkb25hZG8gYSBzdSB0w61hIGVsIGZhdm9yLiJdfQ=="
+   }
+  ],
+  "title": "Hera Valemar"
+ },
+ "elowen-silverthorn": {
+  "gloss": "Elowen Silverthorn",
+  "subtitle": "La nigromante de Corona de Zarzas",
+  "summary": "Una hija de la Casa Espinaplata, el Cuchillo Callado de Corona de Zarzas, y una nigromante de la que los salones dicen que manda a los muertos. Va a los funerales de desconocidos.",
+  "epigraph": {
+   "quote": "Al final, todo el mundo se lo cuenta a alguien. Yo solo pregunto a quién.",
+   "by": "Elowen Espinaplata, en una cena de Corona de Zarzas"
+  },
+  "facts": [
+   [
+    "Casa",
+    "[[Espinaplata|Silverthorn]], el [[Cuchillo Callado|Quiet Knife]]"
+   ],
+   [
+    "Sede",
+    "[[Corona de Zarzas|Briarcrown]]"
+   ],
+   [
+    "Conocida como",
+    "nigromante; se rumora que manda a los muertos"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Del Cuchillo Callado",
+    "paragraphs": [
+     "La Casa Espinaplata es una casa discreta de espías arcanos y operadores silenciosos, y uno de los mayores compradores no registrados del mercado negro de objetos mágicos. Su lema es *Habla Quedo, Corta Hondo.*",
+     "Cada uno de sus hijos tiene su fama: un asesino, un artífice, un bardo, y Elowen, la nigromante. De los cuatro, ella es por quien los salones bajan la voz."
+    ]
+   },
+   {
+    "title": "Funerales de desconocidos",
+    "paragraphs": [
+     "Elowen va a los funerales de desconocidos. En [[Ventoro|Goldwind]] y en Corona de Zarzas la ven al fondo de una docena de entierros al año, de gente que nadie puede relacionar con ella: un cordelero, el escribiente de un magistrado, una Mano ahogada. Se queda de pie durante el servicio, no habla con nadie y se va antes de que llenen la tumba."
+    ]
+   },
+   {
+    "title": "En los salones",
+    "paragraphs": [
+     "Los anfitriones compiten por tenerla y respiran aliviados cuando se va. Es cortés, callada y sabe escuchar, y tiene una manera de preguntar por el difunto padre de un invitado como si hubiera hablado con él hace poco. Nadie le ha preguntado nunca si lo hizo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Elowen Espinaplata puede hacerle una pregunta a un muerto y recibir respuesta. La pregunta es cuánto cuesta, y quién paga.” (un médico de Corona de Zarzas)",
+     "“Lleva un libro de cuentas en el que nadie la ha visto escribir nunca.” (un lacayo de los Espinaplata)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVzIGVsIE9qbyBkZSBsYSBbW0NvcnRlIGRlIEh1ZXNvc3xDb3VydCBvZiBCb25lc11dLioqIEVsb3dlbiBndWFyZGEgZWwgW1tMaWJybyBkZSBIdWVzb3N8Qm9uZSBMZWRnZXJdXSwgbG9zIHNlY3JldG9zIHF1ZSBsb3MgbXVlcnRvcyBzZSBsbGV2YXJvbiBhIGxhIHR1bWJhIHkgcXVlIGxhIFtbQ29ydGV8Q291cnRdXSB2b2x2acOzIGEgc2FjYXIuIEVzdMOhIGp1cmFtZW50YWRhIGNvbiBsYSBDb3J0ZSB5IG5vIGVzIGRlIHN1IHNhbmdyZS4iXX0="
+   }
+  ],
+  "title": "Elowen Espinaplata"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -41203,85 +41674,6 @@
   ],
   "title": "Otto vol Drakmar"
  },
- "faelen-wolf": {
-  "gloss": "Faelen Wolf",
-  "aliases": [
-   "el Lobo de las Serpientes"
-  ],
-  "subtitle": "El Lobo de las Serpientes",
-  "summary": "Comandante de las Serpientes de Mar, los comandos navales de la Armada, que sirven a las órdenes de los Casacas Negras.",
-  "facts": [
-   [
-    "Comanda",
-    "las [[Serpientes de Mar|Sea Serpents]]"
-   ],
-   [
-    "Sirve a las órdenes de",
-    "los [[Casacas Negras|Black Coats]]"
-   ],
-   [
-    "Le dicen",
-    "el [[Lobo de las Serpientes|Wolf of the Serpents]]"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Las Serpientes de Mar",
-    "paragraphs": [
-     "Los comandos navales de la Armada: operaciones encubiertas, reconocimiento y guerra irregular, con un entrenamiento más duro que el de cualquier tripulación de línea. Sirven a las órdenes de los Casacas Negras, y los comanda el Lobo de las Serpientes. Pocos marineros podrían reconocer a [[Faelen Lobo|Faelen Wolf]] en una multitud, y de eso se trata."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Si alguna vez te cruzas con una Serpiente de Mar, no te vas a dar cuenta. Si te das cuenta, es porque él quiso.” (un artillero de la Armada)",
-     "“El Lobo nada a lo largo de la cadena del puerto de Ventoro cada alba, en todas las estaciones.” (un guardia de los Muelles del Centinela)"
-    ]
-   }
-  ],
-  "title": "Faelen Lobo"
- },
- "elowen-silverthorn": {
-  "gloss": "Elowen Silverthorn",
-  "subtitle": "La nigromante de Corona de Zarzas",
-  "summary": "Una hija de la Casa Espinaplata, el Cuchillo Callado de Corona de Zarzas, y una nigromante de la que los salones dicen que manda a los muertos.",
-  "facts": [
-   [
-    "Casa",
-    "[[Espinaplata|Silverthorn]], el [[Cuchillo Callado|Quiet Knife]]"
-   ],
-   [
-    "Sede",
-    "[[Corona de Zarzas|Briarcrown]]"
-   ],
-   [
-    "Conocida como",
-    "nigromante; se rumora que manda a los muertos"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Del Cuchillo Callado",
-    "paragraphs": [
-     "La Casa Espinaplata es una casa discreta de espías arcanos y operadores silenciosos, y uno de los mayores compradores no registrados del mercado negro de objetos mágicos. Su lema es *Habla Quedo, Corta Hondo.*",
-     "Cada uno de sus hijos tiene su fama: un asesino, un artífice, un bardo, y Elowen, la nigromante. De los cuatro, ella es por quien los salones bajan la voz."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Elowen Espinaplata puede hacerle una pregunta a un muerto y recibir respuesta. La pregunta es cuánto cuesta, y quién paga.” (un médico de Corona de Zarzas)",
-     "“Lleva un libro de cuentas en el que nadie la ha visto escribir nunca.” (un lacayo de los Espinaplata)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVzIGVsIE9qbyBkZSBsYSBbW0NvcnRlIGRlIEh1ZXNvc3xDb3VydCBvZiBCb25lc11dLioqIEVsb3dlbiBndWFyZGEgZWwgW1tMaWJybyBkZSBIdWVzb3N8Qm9uZSBMZWRnZXJdXSwgbG9zIHNlY3JldG9zIHF1ZSBsb3MgbXVlcnRvcyBzZSBsbGV2YXJvbiBhIGxhIHR1bWJhIHkgcXVlIGxhIFtbQ29ydGV8Q291cnRdXSB2b2x2acOzIGEgc2FjYXIuIEVzdMOhIGp1cmFtZW50YWRhIGNvbiBsYSBDb3J0ZSB5IG5vIGVzIGRlIHN1IHNhbmdyZS4iXX0="
-   }
-  ],
-  "title": "Elowen Espinaplata"
- },
  "tidecaller-corisande-lark": {
   "gloss": "Tidecaller Corisande Lark",
   "aliases": [
@@ -41329,92 +41721,6 @@
    }
   ],
   "title": "Llamamareas Corisande Alondra"
- },
- "hera-seaworth": {
-  "gloss": "Hera Seaworth",
-  "aliases": [
-   "Sabin Hebranegra"
-  ],
-  "subtitle": "La Hebranegra que navega con otro nombre",
-  "summary": "Una figura propia del comercio marítimo de las islas, y Sabin Hebranegra de nacimiento: la sobrina de la Primera Tesorera Maera Hebranegra. La familia no explica por qué usa otro nombre en el mar.",
-  "facts": [
-   [
-    "Nació",
-    "Sabin [[Hebranegra|Blackstrand]]"
-   ],
-   [
-    "Parentesco",
-    "sobrina de la [[Primera Tesorera|First Reckoner]] Maera Hebranegra"
-   ],
-   [
-    "Oficio",
-    "cargas y barcos"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Dos nombres",
-    "paragraphs": [
-     "En los muelles es Hera [[Valemar|Seaworth]], capitana y comerciante con fama propia. En el libro de la Casa Hebranegra es Sabin, la sobrina de Maera. La familia no explica el segundo nombre, y Hera no contesta preguntas sobre el primero."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Hera Valemar le lleva cualquier cosa a cualquiera, salvo una libranza girada contra la Casa de los Tesoreros.” (un factor de Confín de Tormentas)",
-     "“Pregúntale por su tía y se acabó la conversación.” (un abastecedor de barcos de Puerto Plata)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIMO6bmljbyBib3Jyw7NuLioqIExhIG1hbmNoYSByb2phIGRlbCBbW0xpYnJvIE1heW9yfExlZGdlcl1dIGVzIGVsIG5vbWJyZSBkZSBTYWJpbiBbW0hlYnJhbmVncmF8QmxhY2tzdHJhbmRdXS4gQSBsb3MgZGllY2ludWV2ZSBhw7FvcyBsZSBwaWRpw7MgcHJlc3RhZG8gYSBsYSBDYXNhIGRlIHN1IHByb3BpYSBmYW1pbGlhLCBwZXJkacOzIGxhIGNhcmdhIHkgZW50csOzIGVuIGVsIExpYnJvIE1heW9yIGVsIHRlcmNlciBbW01vbmVkw61hfENvaW5zZGF5XV0sIGNvbW8gY3VhbHF1aWVyIG90cm8uIE1hZXJhIGludGVudMOzIGJvcnJhciBsYSBsw61uZWEsIGxhIMO6bmljYSB2ZXogcXVlIHVuYSBbW1ByaW1lcmEgVGVzb3JlcmF8Rmlyc3QgUmVja29uZXJdXSBsbyBoYSBpbnRlbnRhZG8sIHkgbGEgdGludGEgZGVsIGxpYnJvIGxvIGRlasOzIHZlci4gRGVzZGUgZW50b25jZXMgU2FiaW4gbmF2ZWdhIGNvbW8gSGVyYSBbW1ZhbGVtYXJ8U2Vhd29ydGhdXSwgeSBudW5jYSBsZSBoYSBwZXJkb25hZG8gYSBzdSB0w61hIGVsIGZhdm9yLiJdfQ=="
-   }
-  ],
-  "title": "Hera Valemar"
- },
- "taelon-stormrider": {
-  "gloss": "Grand Admiral Taelon Stormrider",
-  "aliases": [
-   "Taelon Montatormentas"
-  ],
-  "subtitle": "El primer Gran Almirante",
-  "summary": "El primer Gran Almirante de la Armada del Archipiélago de Kalvatar, que juntó las armadas dispersas de las islas en una sola flota bajo una sola bandera.",
-  "facts": [
-   [
-    "Rango",
-    "[[Gran Almirante|Grand Admiral]], el primero"
-   ],
-   [
-    "Fundó",
-    "la Armada, en los primeros años del asentamiento"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Una flota bajo una bandera",
-    "paragraphs": [
-     "La Armada nació en los primeros años del asentamiento, cuando las comunidades de las islas juntaron sus barcos contra los piratas, las bestias del mar y los saqueos de unas contra otras. Taelon [[Montatormentas|Stormrider]] unió esas armadas dispersas en una sola flota bajo una sola bandera."
-    ]
-   },
-   {
-    "title": "Los nombres por los que brinda la Armada",
-    "paragraphs": [],
-    "list": [
-     "**El Gran Almirante Taelon Montatormentas,** el primero.",
-     "**La Señora de Barco Lyanna [[Marnacida|Seaborn]],** cuyas victorias contra las flotas piratas se enseñan en cada cámara de oficiales.",
-     "**El [[Comodoro|Commodore]] Orin Thalas,** que reconstruyó los barcos y el equipo de la Armada y le dio los cascos mejor entrenados y mejor armados de las islas.",
-     "**La Señora de Flota Larissa [[Olablanca|Whitewave]],** la primera almirante que subió desde la cubierta baja."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“El primer brindis en cualquier cámara de oficiales es por Montatormentas. El segundo, por quien esté invitando.” (un guardiamarina de la Armada)"
-    ]
-   }
-  ],
-  "title": "Gran Almirante Taelon Montatormentas"
  },
  "larissa-whitewave": {
   "gloss": "Fleetlord Larissa Whitewave",

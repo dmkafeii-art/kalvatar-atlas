@@ -38418,13 +38418,31 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The Anvil’s right hand",
-  "summary": "First Blade of the Conqueror, and the Grand Admiral's right hand.",
+  "summary": "First Blade of the Conqueror and Kalivos Durant’s right hand: the officer who leads the flagship’s boardings and goes where the Grand Admiral cannot.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "Zophiel is the First Blade of the Conqueror, the Grand Admiral's flagship, and Kalivos Durant's right hand.",
      "When the Anvil cannot be in two places, Zophiel is in the second."
+    ]
+   },
+   {
+    "title": "The First Blade’s work",
+    "paragraphs": [
+     "A First Blade is a ship’s second-in-command and leads its boardings. On the *Conqueror* that is two commands at once: the flagship of the Iron Wall, and the Grand Admiral’s voice wherever he cannot spare himself. Zophiel has led the flagship’s boarders in every action she has fought under Durant, and has never once been relieved of the post."
+    ]
+   },
+   {
+    "title": "By heart",
+    "paragraphs": [
+     "Zophiel carries no written orders. What the Grand Admiral decides goes from his mouth to Zophiel’s memory, and from there, word for word, to whichever Ship-Lord needs it. Ship-Lords who have insisted on an order in writing have been given one, in Zophiel’s own careful hand, and have not insisted again."
+    ]
+   },
+   {
+    "title": "The Second Place",
+    "paragraphs": [
+     "The Iron Wall has a saying: the Anvil decides, and Zophiel arrives. Nobody in the fleet knows a family name for Zophiel, and Zophiel has never offered one. The *Conqueror*’s Hands call their First Blade *the Second Place*, though never where Zophiel can hear it."
     ]
    },
    {
@@ -38442,6 +38460,14 @@
    [
     "Ship",
     "Conqueror"
+   ],
+   [
+    "Serves",
+    "Grand Admiral Kalivos Durant, the Anvil"
+   ],
+   [
+    "Carries",
+    "every order by heart"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38457,7 +38483,11 @@
    "kalivos-durant",
    "coats-and-ranks-of-the-armada",
    "nine-fleets"
-  ]
+  ],
+  "epigraph": {
+   "quote": "The Grand Admiral has said what he wants. I am only here to see that it happens.",
+   "by": "Zophiel, to a Ship-Lord who asked for the order in writing"
+  }
  },
  {
   "id": "hoskelis-torraflame",
@@ -38465,13 +38495,31 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "The other Torraflame at sea",
-  "summary": "Ship-Lord of the Warsprite, Enara Torraflame's cousin and lifelong rival.",
+  "summary": "Ship-Lord of the Warsprite, Enara Torraflame’s cousin and lifelong rival, and the Killing Tide’s favorite thing to bet on.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "Hoskelis Torraflame is the Ship-Lord of the Warsprite and the cousin of Enara Torraflame, Fleetlord of the Killing Tide.",
      "The two have competed at everything since they were children: who sails faster, who fights better, who gets the medal. The Killing Tide keeps a book on it, and the book is very long."
+    ]
+   },
+   {
+    "title": "The book",
+    "paragraphs": [
+     "The book is real. It lives in the wardroom of the *Intervention*, a fat ledger in two inks, red for Enara and black for Hoskelis, and every officer of the Fifth has a wager in it. Its first entry is a race the cousins swam as children, which the book records as a draw, and which both of them say they won."
+    ]
+   },
+   {
+    "title": "The Warsprite",
+    "paragraphs": [
+     "The *Warsprite* is a Warden, a frigate of the Armada’s backbone, and the fastest of her class in the Fifth by a margin Hoskelis will give you to the knot. She runs the Killing Tide’s errands that cannot wait for the *Intervention*: first on the scene, first into the water, and, her crew add, first to the tavern after."
+    ]
+   },
+   {
+    "title": "The cousin",
+    "paragraphs": [
+     "Hoskelis is loud, quick to laugh, quick to bet, and slow to forget a wager he lost. He has never once beaten his cousin to a promotion, and never misses a chance to say he would rather have a ship than a fleet. The Killing Tide’s Hands say he means it about half the time."
     ]
    },
    {
@@ -38491,6 +38539,10 @@
     "Warsprite"
    ],
    [
+    "Fleet",
+    "the Killing Tide (5th)"
+   ],
+   [
     "Cousin",
     "Fleetlord Enara Torraflame"
    ]
@@ -38507,8 +38559,13 @@
   "related": [
    "enara-torraflame",
    "nine-fleets",
-   "coats-and-ranks-of-the-armada"
-  ]
+   "coats-and-ranks-of-the-armada",
+   "ship-classes-of-the-armada"
+  ],
+  "epigraph": {
+   "quote": "Put me down for the race. Put her down for the rescue. We’ll see which one the book likes.",
+   "by": "Hoskelis Torraflame, in the Killing Tide’s wardroom"
+  }
  },
  {
   "id": "maelis-windleaf",
@@ -38516,13 +38573,31 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "A name misspelled for luck",
-  "summary": "Ship-Lord of the Dreadnaught, first hull of the Dreadnought class, misspelled for luck.",
+  "summary": "Ship-Lord of the Dreadnaught, the first hull of the Dreadnought class, whose name was misspelled on the hull and kept for luck.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "Maelis Windleaf is the Ship-Lord of the Dreadnaught, the first hull of the Dreadnought class.",
      "Her builder misspelled the name on the hull. The Armada kept it for luck, and so far the luck has held."
+    ]
+   },
+   {
+    "title": "The first of her class",
+    "paragraphs": [
+     "A Dreadnought is a ship of the line, and the Armada’s word for the class is that it fears nothing. The *Dreadnaught* was the first one built, and so the trial hull: every fault the class ever had was found on her first, and mended in the ships that came after. Her crew say that makes her the only Dreadnought that has already survived everything wrong with Dreadnoughts."
+    ]
+   },
+   {
+    "title": "The morning reading",
+    "paragraphs": [
+     "Every morning at sea, before she gives the day’s orders, Maelis Windleaf walks aft and reads the name on the transom aloud, misspelled. Her officers wait for it. A new Sword-Lieutenant who once asked why was told that it is how she checks that the luck is still aboard."
+    ]
+   },
+   {
+    "title": "Spelled wrong on purpose",
+    "paragraphs": [
+     "The misspelling is everywhere. It is on the *Dreadnaught*’s boats, her water casks, her signal book, and the brass of her bell, and the Armada’s quartermasters have learned to spell it wrong on her requisitions, because the ones spelled right come back unfilled."
     ]
    },
    {
@@ -38540,6 +38615,10 @@
    [
     "Ship",
     "Dreadnaught"
+   ],
+   [
+    "Class",
+    "Dreadnought, the ship of the line that \"fears nothing\""
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38553,8 +38632,13 @@
   },
   "related": [
    "ship-classes-of-the-armada",
-   "nine-fleets"
-  ]
+   "nine-fleets",
+   "coats-and-ranks-of-the-armada"
+  ],
+  "epigraph": {
+   "quote": "She is the Dreadnaught, with an a. The others can keep the spelling.",
+   "by": "Maelis Windleaf"
+  }
  },
  {
   "id": "asim-kelu-manutar",
@@ -38562,13 +38646,31 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "The Helder, both of them",
-  "summary": "Ship-Lord of the Helder. The man and the ship share the name, and nobody remembers which had it first.",
+  "summary": "Ship-Lord of the Helder, an old frigate rebuilt so often that only her name is original. The man and the ship share the name, and nobody remembers which had it first.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "Asim Kelu Manutar is the Ship-Lord of the Helder, and the fleets call him the Helder too.",
      "The man and the ship share the name, and nobody remembers which had it first."
+    ]
+   },
+   {
+    "title": "Plank by plank",
+    "paragraphs": [
+     "The *Helder* is one of the oldest hulls on the Armada’s list, a Warden frigate rebuilt so many times that the Goldwind yards say there is not a plank left in her from the day she was launched. Her name is the only original part of her, and the Armada has never been sure whether that makes her the same ship."
+    ]
+   },
+   {
+    "title": "Aboard, always",
+    "paragraphs": [
+     "Asim Kelu Manutar does not go ashore. In port he sleeps in his cabin, and when the *Helder* goes into dry dock for her next rebuilding, he sleeps in the dry dock, in a hammock slung under her keel. His Hands say he is afraid that if he ever leaves her, he will come back to a different ship."
+    ]
+   },
+   {
+    "title": "Both of them",
+    "paragraphs": [
+     "In the fleets the name means the two of them, and sailors no longer bother to say which. *The Helder’s coming in* can mean the ship is rounding the breakwater or the man is walking up the quay, and in twenty years nobody has seen one without the other."
     ]
    },
    {
@@ -38590,6 +38692,10 @@
    [
     "Known as",
     "the Helder"
+   ],
+   [
+    "The ship",
+    "an old Warden, rebuilt so often that only the name is original"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38606,8 +38712,13 @@
   },
   "related": [
    "nine-fleets",
-   "coats-and-ranks-of-the-armada"
-  ]
+   "coats-and-ranks-of-the-armada",
+   "ship-classes-of-the-armada"
+  ],
+  "epigraph": {
+   "quote": "The Helder is old. So am I. Neither of us has been asked to retire, and neither of us is going to bring it up.",
+   "by": "Asim Kelu Manutar"
+  }
  },
  {
   "id": "kizur-malekium",
@@ -38615,13 +38726,31 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "The chase that will not end",
-  "summary": "Ship-Lord of the Vindicator Darthmaw, a pursuit sloop that never gives up a chase.",
+  "summary": "Ship-Lord of the Vindicator Darthmaw, a pursuit sloop that never gives up a chase, and whose log has no column for one that got away.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "Kizur Malekium is the Ship-Lord of the Darthmaw, a Vindicator-class pursuit sloop.",
      "The Darthmaw has a reputation for never giving up a chase, and its captain has a reputation for liking it that way."
+    ]
+   },
+   {
+    "title": "What a Vindicator is for",
+    "paragraphs": [
+     "A Vindicator is the Armada’s pursuit sloop: small, fast, lightly armed, and built for one thing, to keep a fleeing ship in sight until something bigger arrives. Most Vindicators hand the chase to a frigate within a day or two. The *Darthmaw* hands it to no one."
+    ]
+   },
+   {
+    "title": "The log",
+    "paragraphs": [
+     "Kizur keeps the *Darthmaw*’s chase-log in his own hand: the ship chased, the day she was sighted, the day she struck, and the water in between. There is no column for a chase that got away. The Admiralty has asked him twice to add one, and has twice received the same log back, unchanged."
+    ]
+   },
+   {
+    "title": "The man",
+    "paragraphs": [
+     "He is a quiet, thin, patient officer who eats little, sleeps in the afternoons, and is always on deck at dusk, when a fleeing ship is most likely to change course. Smugglers on the Heartland lanes say they would rather be caught by a frigate in an hour than followed by the *Darthmaw* for a week."
     ]
    },
    {
@@ -38639,6 +38768,14 @@
    [
     "Ship",
     "Darthmaw (Vindicator)"
+   ],
+   [
+    "Class",
+    "Vindicator, the pursuit sloop"
+   ],
+   [
+    "The log",
+    "has no column for a chase lost"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38652,8 +38789,13 @@
   },
   "related": [
    "ship-classes-of-the-armada",
-   "nine-fleets"
-  ]
+   "nine-fleets",
+   "coats-and-ranks-of-the-armada"
+  ],
+  "epigraph": {
+   "quote": "A chase ends two ways. They strike, or we sink. I have not yet had to learn the second.",
+   "by": "Kizur Malekium"
+  }
  },
  {
   "id": "innaro-of-the-fifteenth",
@@ -38661,13 +38803,31 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "The Fifteenth boards first",
-  "summary": "Sword-Warden of the Fifteenth Company, the oldest company of marines in the Armada.",
+  "summary": "Sword-Warden of the Fifteenth Company, the oldest company of marines in the Armada and the last of its first raising, with his second, Thom.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "Innaro is the Sword-Warden of the Fifteenth Company, the oldest company of marines in the Armada. His second is Thom.",
      "The Fifteenth boards first. It is the only company in the Armada that does not keep a list of its dead, because it says it never stopped counting them as its own."
+    ]
+   },
+   {
+    "title": "Why the Fifteenth",
+    "paragraphs": [
+     "The company is called the Fifteenth because it was raised fifteenth, in the first years of the Armada, when every island’s marines were gathered into companies under one flag. The fourteen raised before it are long gone, broken up, renamed, or drowned. The Fifteenth is the only company of the first raising still on the list, and it reminds the rest of the Armada at every Wargames."
+    ]
+   },
+   {
+    "title": "The Sword-Warden",
+    "paragraphs": [
+     "A Sword-Warden is a ship’s master-at-arms and its senior marine. Innaro is the Fifteenth’s, and wherever the company is posted, he goes over the rail first. He is broad, grey, and soft-spoken, and he has a way of standing still on a pitching deck that makes younger marines stand still too."
+    ]
+   },
+   {
+    "title": "Thom",
+    "paragraphs": [
+     "Thom is Innaro’s second and the company’s memory. He can give you the name of every marine who has served in the Fifteenth in his lifetime, and where each one fell, without notes. Innaro gives the orders and Thom explains them afterward, which the company says is the right way round."
     ]
    },
    {
@@ -38689,6 +38849,10 @@
    [
     "Second",
     "Thom"
+   ],
+   [
+    "Raised",
+    "fifteenth, in the Armada’s first years; the fourteen before it are gone"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38704,8 +38868,13 @@
   },
   "related": [
    "coats-and-ranks-of-the-armada",
-   "armada"
-  ]
+   "armada",
+   "breakwater"
+  ],
+  "epigraph": {
+   "quote": "Over the rail. Then the paperwork.",
+   "by": "Innaro of the Fifteenth, the company’s whole drill manual, by its own account"
+  }
  },
  {
   "id": "admiral-thulissa",
@@ -39191,13 +39360,31 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "Two captains, one loud deck",
-  "summary": "Uther and Gunther Banestorm, co-captains of the Hunter ship Rolling Thunder.",
+  "summary": "Uther and Gunther Banestorm, co-captains of the Hunter ship Rolling Thunder, who disagree about everything except the order that matters.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "Uther and Gunther Banestorm are the co-captains of the Rolling Thunder, one of the famous Hunter crews.",
      "Two captains on one deck should not work. On the Rolling Thunder it does, mostly, and loudly."
+    ]
+   },
+   {
+    "title": "Two captains",
+    "paragraphs": [
+     "Uther is the elder by four years and the louder by a good deal, and he takes the ship into a fight. Gunther is the one who reads the contract before the Board signs it, and the one who takes the ship out of the fight again. The Lodge clerks say that hiring the *Rolling Thunder* means hiring both, at the price of one."
+    ]
+   },
+   {
+    "title": "The Rolling Thunder",
+    "paragraphs": [
+     "The ship is named for her broadside, which the brothers fire gun by gun from bow to stern, so that it rolls down her side like thunder coming over the hills. It is louder than firing all at once and, Gunther admits, a little less effective. Uther says that is not the point."
+    ]
+   },
+   {
+    "title": "On the deck",
+    "paragraphs": [
+     "The crew are used to their captains arguing and have stopped listening to it. What they listen for is the moment the brothers stop, because that is when the order comes, and it is always the same order from both."
     ]
    },
    {
@@ -39215,6 +39402,14 @@
    [
     "Captains",
     "Uther and Gunther Banestorm"
+   ],
+   [
+    "Order",
+    "the Hunters"
+   ],
+   [
+    "Settling it",
+    "an arm-wrestle"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39233,7 +39428,11 @@
   "related": [
    "great-hunter-crews",
    "hunters"
-  ]
+  ],
+  "epigraph": {
+   "quote": "We agree on everything. We just agree loudly, and in turns.",
+   "by": "Gunther Banestorm"
+  }
  },
  {
   "id": "khaz-aimar-maa-iq",
@@ -39359,13 +39558,31 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "The mage at the Zephyr’s helm",
-  "summary": "The mage-captain of the Hunter ship Zephyr.",
+  "summary": "The mage-captain of the Hunter ship Zephyr, who fills her sails with spellwork, and who is no relation to Captain Magnus of the Sledgehammer.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "Sandros Magnus is a mage and the captain of the Zephyr, one of the famous Hunter crews.",
      "The Zephyr is small, fast, and never where the wind says it should be."
+    ]
+   },
+   {
+    "title": "The wind he brings",
+    "paragraphs": [
+     "Sandros sails the *Zephyr* with spellwork as much as canvas. He stands at the helm with one hand on the wheel and the other open, and the sails fill from whatever quarter he needs, calm or not. It is hard, tiring magic, and the crew have learned to see when it is wearing him down: he stops talking."
+    ]
+   },
+   {
+    "title": "The Zephyr",
+    "paragraphs": [
+     "The *Zephyr* is a small, light Hunter ship with a crew of a dozen and a hold that will not carry much. She is hired for speed: urgent letters, a cure that has to arrive before the fever does, a Hunter who must be somewhere else by tomorrow. The Lodges say no contract she has taken has ever arrived late."
+    ]
+   },
+   {
+    "title": "The other Magnus",
+    "paragraphs": [
+     "He is no relation to Captain Magnus of the *Sledgehammer*, the Hunter who fell at the Kraken’s Maw, and he has been saying so in the taverns of the islands for ten years. He says it politely. He has learned that it does not help."
     ]
    },
    {
@@ -39383,6 +39600,14 @@
    [
     "Craft",
     "Mage"
+   ],
+   [
+    "Order",
+    "the Hunters"
+   ],
+   [
+    "Hired for",
+    "speed"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39397,8 +39622,13 @@
   "related": [
    "great-hunter-crews",
    "hunters",
-   "magic-in-the-islands"
-  ]
+   "magic-in-the-islands",
+   "captain-magnus-and-leoric"
+  ],
+  "epigraph": {
+   "quote": "The wind is a suggestion.",
+   "by": "Sandros Magnus, to a harbor-master"
+  }
  },
  {
   "id": "avalan-grant",
@@ -55346,7 +55576,7 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The necromancer of Briarcrown",
-  "summary": "A daughter of House Silverthorn, the Quiet Knife of Briarcrown, and a necromancer the salons say can command the dead.",
+  "summary": "A daughter of House Silverthorn, the Quiet Knife of Briarcrown, and a necromancer the salons say can command the dead. She goes to the funerals of strangers.",
   "facts": [
    [
     "House",
@@ -55367,6 +55597,18 @@
     "paragraphs": [
      "House Silverthorn is a discreet house of arcane spies and quiet operators, and one of the biggest unregistered buyers in the magic-item black market. Its motto is *Spoken Soft, Cut Deep.*",
      "Its children each have a reputation: an assassin, an artificer, a bard, and Elowen, the necromancer. Of the four she is the one the salons lower their voices for."
+    ]
+   },
+   {
+    "title": "Strangers’ funerals",
+    "paragraphs": [
+     "Elowen goes to the funerals of strangers. In Goldwind and Briarcrown she is seen at the back of a dozen burials a year, of people nobody can connect to her: a ropemaker, a magistrate’s clerk, a drowned Hand. She stands through the service, speaks to no one, and leaves before the grave is filled."
+    ]
+   },
+   {
+    "title": "In the salons",
+    "paragraphs": [
+     "Hosts compete to have her and are relieved when she goes. She is courteous, quiet, and a good listener, and she has a way of asking after a guest’s late father as if she had spoken with him recently. Nobody has ever asked her whether she has."
     ]
    },
    {
@@ -55395,6 +55637,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Everyone tells someone, in the end. I only ask whom.",
+   "by": "Elowen Silverthorn, at a Briarcrown supper"
   }
  },
  {
@@ -55627,7 +55873,7 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "The Blackstrand who sails under another name",
-  "summary": "A figure of her own in the islands' maritime trade, and Sabin Blackstrand by birth: First Reckoner Maera Blackstrand's niece. The family does not explain why she uses another name at sea.",
+  "summary": "A captain and trader with a name of her own in the islands’ maritime trade, and Sabin Blackstrand by birth: First Reckoner Maera Blackstrand’s niece, who will not borrow a Bit.",
   "facts": [
    [
     "Born",
@@ -55640,6 +55886,14 @@
    [
     "Trade",
     "cargoes and ships"
+   ],
+   [
+    "Ship",
+    "the Clean Page"
+   ],
+   [
+    "Terms",
+    "coin on the quay, and no credit, ever"
    ]
   ],
   "sections": [
@@ -55647,6 +55901,18 @@
     "title": "Two names",
     "paragraphs": [
      "On the docks she is Hera Seaworth, a captain and trader with a reputation of her own. In House Blackstrand's book she is Sabin, Maera's niece. The family does not explain the second name, and Hera does not answer questions about the first."
+    ]
+   },
+   {
+    "title": "The Clean Page",
+    "paragraphs": [
+     "Hera’s ship is the *Clean Page*, a broad-bellied trader that carries whatever pays and has never carried anything that did not. The docks find the name funny, for a Blackstrand, and she has never explained it."
+    ]
+   },
+   {
+    "title": "Coin on the quay",
+    "paragraphs": [
+     "She pays her crews in coin on the day a cargo is landed, and she has never borrowed a Bit from any Hall in the islands, her family’s included. Factors who offer her credit are thanked and refused. The Stormreach factors call her terms the hardest on the water, and they keep sending her cargoes."
     ]
    },
    {
@@ -55677,6 +55943,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "I’ll take your cargo. I won’t take your credit.",
+   "by": "Hera Seaworth, to a Stormreach factor"
   }
  },
  {
@@ -55924,7 +56194,7 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "The first Grand Admiral",
-  "summary": "The first Grand Admiral of the Kalvatar Archipelago Navy, who bound the islands' scattered navies into one fleet under one flag.",
+  "summary": "The first Grand Admiral of the Kalvatar Archipelago Navy, who bound the islands’ scattered navies into one fleet under one flag, and whose words every recruit still swears.",
   "facts": [
    [
     "Rank",
@@ -55933,6 +56203,10 @@
    [
     "Founded",
     "the Armada, in the first years of settlement"
+   ],
+   [
+    "Gave the Armada",
+    "the Sailor’s Oath, in its own telling"
    ]
   ],
   "sections": [
@@ -55940,6 +56214,18 @@
     "title": "One fleet under one flag",
     "paragraphs": [
      "The Armada was born in the first years of settlement, when the island communities pooled their ships against pirates, sea-beasts, and each other's raids. Taelon Stormrider bound those scattered navies into one fleet under one flag."
+    ]
+   },
+   {
+    "title": "The Sailor’s Oath",
+    "paragraphs": [
+     "The Armada says the Sailor’s Oath is Stormrider’s own words, spoken on the deck of the first flagship to the crews of the first fleet: honor, duty, and loyalty to the islands and their people. Every recruit has sworn it since, in the same words, and nobody has ever been allowed to improve them."
+    ]
+   },
+   {
+    "title": "No stone",
+    "paragraphs": [
+     "Stormrider asked to be given to the deep like any Hand, with his name spoken once and no stone to mark it. The Armada did as he asked, and has kept his name the only way he left open to it: out loud."
     ]
    },
    {
@@ -55962,7 +56248,8 @@
   "related": [
    "armada",
    "nine-fleets",
-   "larissa-whitewave"
+   "larissa-whitewave",
+   "breakwater"
   ],
   "aliases": [
    "Taelon Stormrider"
@@ -55974,6 +56261,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "One fleet, one flag, and every island’s sailors under it. Anything less is only boats.",
+   "by": "Taelon Stormrider, as the Armada quotes him"
   }
  },
  {
@@ -56090,7 +56381,7 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "The Wolf of the Serpents",
-  "summary": "Commander of the Sea Serpents, the Armada's naval commandos, who serve under the Black Coats.",
+  "summary": "Commander of the Sea Serpents, the Armada’s naval commandos, who serve under the Black Coats: the only Serpent whose name the docks know.",
   "facts": [
    [
     "Commands",
@@ -56110,6 +56401,24 @@
     "title": "The Sea Serpents",
     "paragraphs": [
      "The Armada's naval commandos: covert operations, reconnaissance, and unconventional war, trained harder than any line crew. They serve under the Black Coats, and the Wolf of the Serpents commands them. Few sailors could pick Faelen Wolf out of a crowd, which is the point."
+    ]
+   },
+   {
+    "title": "The Wolf",
+    "paragraphs": [
+     "The Wolf is the only Sea Serpent whose name the docks know, and they know very little else. Some say Faelen is an elf, some a half-elf, and one Goldwind watchman swears to a grey-haired woman of sixty with a swimmer’s shoulders. The Armada’s list gives a rank and a name and nothing more."
+    ]
+   },
+   {
+    "title": "The name",
+    "paragraphs": [
+     "The docks say the Serpents took their name from the Skirmish at Serpent’s Spire, the raid the Armada still tells in its wardrooms for what it brought back rather than what it burned. The Armada neither confirms it nor tells any other story."
+    ]
+   },
+   {
+    "title": "How a Serpent is chosen",
+    "paragraphs": [
+     "Nobody applies to the Sea Serpents. The Wolf chooses, from the line crews, from the Blue Coats, and now and then from the brig, and the first trial is that the sailor does not know there is one. Hands who are passed over never learn they were considered."
     ]
    },
    {
@@ -56135,6 +56444,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Don’t salute. Salutes are how they find out who the officers are.",
+   "by": "Faelen Wolf, to a new Serpent"
   }
  },
  {
