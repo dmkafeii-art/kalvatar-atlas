@@ -531,6 +531,8 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "hera-seaworth": ["folk", "Hera Seaworth pays a crewmate in coin as the Clean Page unloads at the quay.", "Hera Seaworth paga en monedas a un tripulante mientras descargan el barco en el muelle.", "hera-seaworth-coin-on-the-quay-v1"],
+ "ranking-cards": ["scenes", "Two players turn over their Hunter cards in a game of Flip at Goldwind’s Lower Harbor.", "Dos jugadores revelan sus cartas de cazadores en una partida de Flip en el puerto bajo de Ventoro.", "ranking-cards-dockside-flip-v1"],
  "avalan-grant": ["folk", "Avalan Grant smiles with his hands in his pockets and his coat draped over his shoulders on the Karnivool.", "Avalan Grant sonríe a bordo del Karnivool, con las manos en los bolsillos y el abrigo sobre los hombros.", "avalan-grant-karnivool-portrait-v1", {width:1024,height:1536}],
  "lucy-grant": ["folk", "Lucy Grant flies over the Karnivool’s deck in the finale, wearing her gold bracelet of Okram.", "Lucy Grant vuela sobre la cubierta del Karnivool en el cierre del espectáculo, con su brazalete de oro de Okram.", "lucy-grant-karnivool-finale-v1", {height:864}],
  "janus-rune": ["scenes", "Imperial gold changes hands beside a shipment of dark glass in Black Harbor.", "Oro imperial cambia de manos junto a un cargamento de vidrio oscuro en Puerto Negro.", "janus-rune-dark-glass-v1", {height:864}],
@@ -846,10 +848,6 @@ function addFishbreadEntry(input, spanish) {
  const catEs = spanish[cat.id];
  if (!catEs) return;
  catEs.title = 'Panpescado';
- for (const section of catEs.sections || []) {
-  section.paragraphs = section.paragraphs.map(line =>
-   line.replace('porque eso es lo que le dejan.', 'porque le dejan panpescado de ofrenda.'));
- }
  // Keep any untranslated GM sections reachable through the same secret controls.
  if (cat.translations?.es === 'pending') {
   catEs.sections.push(...cat.sections.filter(section => section.secret));
