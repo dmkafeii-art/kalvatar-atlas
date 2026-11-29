@@ -531,6 +531,9 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "janus-rune": ["scenes", "Imperial gold changes hands beside a shipment of dark glass in Black Harbor.", "Oro imperial cambia de manos junto a un cargamento de vidrio oscuro en Puerto Negro.", "janus-rune-dark-glass-v1", {height:864}],
+ "siroc-the-swift": ["scenes", "Siroc sails the Wind Dancer across a dead calm while his pursuers’ sails hang slack.", "Siroc lleva la Danzarina del Viento a toda vela en un mar en calma, mientras las velas de sus perseguidores cuelgan inmóviles.", "siroc-wind-dancer-v1", {height:864}],
+ "daemons": ["scenes", "A scholar hesitates before an Orka mask as a strange shape appears in the reflection.", "Una estudiosa vacila ante una máscara orka mientras una silueta extraña aparece en el reflejo.", "daemons-pact-mask-reflection-v1", {height:864}],
  "sacred-flame": ["scenes", "Three Sacred Flame hunters light a white seal-lamp at a rift outside Jakupur.", "Una Pira de la Llama Sagrada enciende una lámpara de sello en el umbral de una grieta cerca de Jakupur.", "sacred-flame-white-seal-v1", {height:864}],
  "celestine-goldspire": ["folk", "Celestine checks the board-price while her father prepares to announce it at the Goldspire Exchange.", "Celestine revisa el precio de tablero mientras su padre se prepara para anunciarlo en la Bolsa Doraguja.", "celestine-goldspire-morning-ledger-v1", {height:864}],
  "the-warped": ["scenes", "A lender offers bread at a stall in a Faewild ledger-town.", "Un prestamista ofrece pan en un puesto de un pueblo del libro, en el Feérico.", "warped-frostline-ledger-v1", {height:864}],
