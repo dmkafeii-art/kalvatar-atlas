@@ -19756,8 +19756,215 @@
  "hundred-and-fifty-ways": {
   "gloss": "The Hundred and Fifty Ways",
   "subtitle": "La magia en las islas",
-  "summary": "Una lista recogida, como la tendría un libro de caminos muy viajado, según la habitación de la casa donde vive cada una.",
-  "title": "Las Ciento Cincuenta Artes"
+  "summary": "Una lista recogida, como la tendría un libro de artes muy viajado, según el cuarto de la casa donde vive cada una.",
+  "title": "Las Ciento Cincuenta Artes",
+  "facts": [],
+  "sections": [
+   {
+    "title": "I. La tetera y la taza",
+    "paragraphs": [
+     "El Endulzar: endulza una taza sin azúcar; nunca más dulce que \"lo justo\".",
+     "El Servir Parejo: sirve de cualquier tetera sin una sola gota afuera.",
+     "La Paciencia de la Tetera: la tetera se mantiene recién hervida lo que dura una visita.",
+     "La Infusión Justa: el té reposa exactamente como te gusta, siempre.",
+     "La Crema que Aguanta: la leche se mantiene dulce un día más.",
+     "El Sorbo sin Quemadura: el primer sorbo nunca quema.",
+     "La Gracia de las Dos Tazas: estira la tetera para una taza más, un poco más aguada; a nadie le importa.",
+     "Las Hojas que se Leen: las hojas de té se asientan en formas bonitas. (Sin ningún significado. El Arte es honesto en eso.)",
+     "La Cuchara Callada: al revolver, la cuchara no tintinea contra la taza.",
+     "La Taza que Calienta las Manos: la taza calienta los dedos fríos sin enfriar el té.",
+     "La Última Gota: el frasco de miel da una cucharada más de la que debería.",
+     "¿Sal o Azúcar?: te dice, solo por el olor, cuál es cuál entre dos frascos sin marca.",
+     "El Olor que Invita: el aroma de la tetera llega hasta el portón del jardín, como una invitación.",
+     "La Bandeja Firme: las tazas no se resbalan en una bandeja que cruza la cocina.",
+     "Adiós a la Borra: la borra del café se asienta, y se queda asentada."
+    ]
+   },
+   {
+    "title": "II. El horno y la olla",
+    "paragraphs": [
+     "El Levar: la masa leva incluso en una cocina fría.",
+     "La Hogaza que se Suelta: el pan sale entero del molde.",
+     "La Bendición de la Corteza: la corteza cruje justo como debe.",
+     "La Olla Vigilada: una olla que marcaste murmura tu nombre justo antes de rebalsarse.",
+     "La Tajada Pareja: el pastel y el pan se cortan en tajadas iguales, para alivio de todos los padres.",
+     "Estirar el Guiso: la olla alcanza para un invitado inesperado; todos juran que su plato estaba lleno.",
+     "La Cebolla Amable: en tu cocina, las cebollas no hacen llorar.",
+     "El Perdón del Fondo Quemado: le quita a un plato el gusto a \"se pegó un poquito\". (No a lo quemado de verdad. El Arte tiene sus estándares.)",
+     "La Grasa Tranquila: la grasa no salta de tu sartén.",
+     "Pescado sin Dedos: el olor a pescado se va de tus manos con una palabra.",
+     "La Cuenta del Maduro: un golpecito con los nudillos te dice de verdad si el melón está listo.",
+     "La Cáscara de una Vez: la cáscara de la manzana sale en una sola cinta sin cortarse.",
+     "El Gusto Honesto: tu cuchara de probar te dice exactamente qué falta. (Sal. Casi siempre es sal.)",
+     "Migas al Rincón: las migas de la mesa se juntan solas en una esquina para barrerlas.",
+     "El Pastel del Segundo Día: las sobras saben como si las hubieran hecho esta mañana."
+    ]
+   },
+   {
+    "title": "III. El hogar y la vela",
+    "paragraphs": [
+     "La Primera Chispa: un hogar bien armado prende al primer golpe. (Famosamente, se niega a funcionar al aire libre con viento.)",
+     "La Promesa Tapada: las brasas aguantan hasta la mañana sin alimentarlas.",
+     "El Humo Conoce el Tiro: el humo del hogar nunca se devuelve al cuarto.",
+     "La [[Llama Firme|Steady Flame]]: una vela no titila cuando se abre la puerta.",
+     "La Avara de Cera: una vela arde una noche más.",
+     "La Luz Suave: la luz de la lámpara se vuelve amable con los ojos cansados.",
+     "Ceniza a la Pala: las cenizas frías se barren solas a la pala.",
+     "El Color del Fuego: las llamas del hogar toman un color de fiesta por una noche.",
+     "Chasquido y Calma: el crujido del fuego cae en un ritmo agradable para contar historias.",
+     "La Manga sin Chamuscar: al estirarte por encima de tu propio hogar, el puño nunca se te prende.",
+     "El [[Aliento|Breath]] de la Chimenea: un zumbido bajo te avisa que el tiro está limpio antes de encender.",
+     "El Último Carbón: siempre hay un carbón vivo en la ceniza de la mañana para empezar.",
+     "La Vela que Piensa: la vela se apaga sola cuando te quedas dormido leyendo.",
+     "El Calor Compartido: el lugar tibio junto al fuego se ensancha justo una silla más.",
+     "La Bienvenida de la Piedra del Hogar: la piedra del hogar sigue tibia bajo los pies una hora después del fuego."
+    ]
+   },
+   {
+    "title": "IV. Aguja, hilo y tela",
+    "paragraphs": [
+     "Enhebrar la Aguja: el hilo encuentra el ojo al primer intento.",
+     "El [[Nudo|Knot]] Paciente: el hilo nunca se enreda mientras trabajas.",
+     "La Memoria del Dobladillo: un dobladillo que prendes se queda prendido, sin alfileres.",
+     "El Zurcido Escondido: un zurcido desaparece en el tejido. (Es solo apariencia. El calcetín sabe la verdad.)",
+     "La Lealtad del Botón: un botón cosido con este Arte dura más que la camisa.",
+     "El Brillo de la Prueba: una prenda a medio hacer muestra, apenas, cómo va a caer cuando esté terminada.",
+     "Adiós a las Arrugas: una prenda sacudida cuelga como si estuviera planchada.",
+     "El Tendedero Seco: la ropa se seca en el tendedero aun bajo un cielo gris.",
+     "Color Fiel: los tintes no se corren en tu lavado.",
+     "El Corte Parejo: la tela se corta por una línea recta.",
+     "La Constancia del Cedro: el olor a cedro de un baúl de lanas nunca se pierde. (Las polillas sacan sus propias conclusiones. El Arte toca el baúl, nunca la polilla, y esa es toda su ley.)",
+     "El Ajuste Prestado: la ropa heredada le cae un poco mejor a quien la estrena.",
+     "Calcetín Busca Calcetín: los calcetines perdidos aparecen de a pares el día de lavado.",
+     "El Cuello Suave: un cuello nuevo y tieso se ablanda en una noche.",
+     "La Confesión de la Mancha: una mancha te muestra qué la hizo, para que sepas cómo lavarla."
+    ]
+   },
+   {
+    "title": "V. La escoba y la palangana",
+    "paragraphs": [
+     "El Barrido que Junta: una pasada de escoba, y el polvo camina solo hasta el montón.",
+     "La Palangana Clara: el agua de lavar se mantiene tibia hasta el último plato.",
+     "La Pila sin Desportillar: la loza apilada nunca se desportilla contra sí misma.",
+     "La Grasa que Cede: las ollas sueltan la grasa a la primera restregada.",
+     "El Cuarto Fresco: un cuarto cerrado huele a ventilado.",
+     "La Claridad de la Ventana: el vidrio se seca sin rayas.",
+     "El Derrame Obediente: lo que se derrama se junta en un charquito prolijo en vez de extenderse.",
+     "La Demora del Polvo: un estante limpio se mantiene limpio una semana más.",
+     "El Balde Discreto: el balde de las sobras se guarda sus opiniones.",
+     "El Raspador de Botas: el barro suelta las botas en el umbral.",
+     "El Doblez del Destino: la ropa de cama se dobla sola, bien tiesa, con una palmadita.",
+     "El Giro del Brillo: las cucharas amanecen relucientes en el cajón.",
+     "El Espejo Amable: tu espejo te muestra como después de una buena noche de sueño. (El Arte miente, pero con cariño.)",
+     "El Aviso de la Telaraña: las telarañas brillan para que las veas antes que tus invitados.",
+     "El Colchón de Plumas Acomodado: la cama se esponja sola cuando le das palmaditas."
+    ]
+   },
+   {
+    "title": "VI. El jardín, el alféizar y el patio",
+    "paragraphs": [
+     "(Todas las Artes de este cuarto obran sobre el agua, la tierra, la maceta y el sendero, nunca sobre la planta, y nunca sobre la abeja.)",
+     "El Agua Encantada: el agua de la regadera cae como la lluvia más suave.",
+     "La Respuesta de la Tierra: una pizca de tierra les dice a tus dedos si tiene sed.",
+     "La Hilera Derecha: las semillas se siembran solas en una línea que haría llorar a un sargento.",
+     "La Cortesía de la Escarcha: la maceta del alféizar se mantiene apenas por encima de la helada.",
+     "La Sombra que se Mueve: un pedazo de sombra del jardín se inclina hacia donde estás trabajando.",
+     "¿Maleza o Brote?: te dice cuál brote verde es cuál.",
+     "La Regadera Llena: la regadera siempre está un poco más llena de lo que recuerdas haberla llenado.",
+     "La Postura del Espantapájaros: el espantapájaros mantiene cualquier pose gallarda que le pongas.",
+     "El Alféizar que Madura: la fruta del alféizar madura en un orden agradable, no toda a la vez.",
+     "El Aviso de la Ropa: un cosquilleo en la nuca te dice que entres la ropa antes de la lluvia.",
+     "Los Bulbos Tranquilos: los bulbos guardados y los frascos de semillas se mantienen secos, y no pierden sus etiquetas.",
+     "El Sendero de Pocos Charcos: los charcos del sendero del jardín se escurren antes de la mañana.",
+     "La Escalera que se Asienta: la escalera del huerto se asienta derecha en el suelo disparejo.",
+     "El Secreto del Florero: el agua mantiene frescas las flores cortadas varios días más.",
+     "La [[Cuenta|Tally]] del Portón: el pestillo del portón hace clic una vez por cada cabeza que pasó por él hoy. (Cuenta gallinas de maravilla. El Arte obra sobre el portón, ojo, nunca sobre la gallina.)"
+    ]
+   },
+   {
+    "title": "VII. Herramientas, banco y carretilla",
+    "paragraphs": [
+     "(Ningún Arte toca un arma. Se enfurruñan.)",
+     "La Herramienta Encontrada: la herramienta que dejaste \"por ahí\" zumba bajito hasta que la encuentras.",
+     "La Confianza del Clavo: los clavos entran derechos al primer golpe.",
+     "El Nivel Verdadero: un tazón de agua te muestra el nivel y la plomada verdaderos.",
+     "La Despedida de la Astilla: la madera trabajada no te clava astillas.",
+     "La Tapa Dispuesta: las tapas trabadas ceden con la sola fuerza de tu mano. (Por acuerdo general, el Arte más copiado de las islas.)",
+     "La Paciencia del Óxido: las herramientas de tu caja no se oxidan.",
+     "El Medido Dos Veces: un cordel recuerda una medida hasta la puesta del sol.",
+     "El Nudo que Sabe: los nudos de la casa aguantan hasta que tú, justamente tú, los desatas. (Paquetes, tendederos y portones, en tierra. Ver la Tercera Negativa.)",
+     "El Susurro del Remendón: una grieta finita en la loza se sella. (Aguanta la sopa, no los secretos.)",
+     "El Silencio del Chirrido: una bisagra, aceitada solo con la palabra, por una temporada.",
+     "La Carretilla Cargada: la carretilla equilibra su carga para que se empuje un poco más liviana.",
+     "El Canto del Serrucho: el serrucho canta afinado mientras tu corte va derecho.",
+     "La Tiza del Aprendiz: las líneas de tiza se mantienen nítidas hasta que se hace el corte.",
+     "La Paciencia de la Cola: las uniones encoladas se sostienen solas apretadas hasta que fragua.",
+     "El Banco Barrido: el aserrín se junta solo en el cajón al final del día."
+    ]
+   },
+   {
+    "title": "VIII. Tinta, carta y libro de cuentas",
+    "paragraphs": [
+     "La Mano sin Manchas: la tinta fresca nunca se corre bajo tu palma. (Los zurdos la llaman la Bendición.)",
+     "La Economía de la Pluma: una mojada de tinta escribe tres renglones más.",
+     "El Margen Derecho: tus renglones van parejos en papel sin rayas.",
+     "La Misericordia del Borrón: un borrón de tinta se levanta, si lo atrapas en un respiro.",
+     "El Pensamiento Sellado: los sellos de cera quedan limpios bajo tu pulgar desnudo, y muestran una florcita.",
+     "El Tiempo de la Carta: una carta que escribes le llega seca a quien la lee.",
+     "La Página Paciente: un libro te guarda la página sin ninguna marca.",
+     "Las Horas de la Vela: la luz para leer parece estirar un poco la noche.",
+     "La Suma Revisada: en tu propio librito de la casa, un total equivocado te pica en el ojo cuando vuelves a leerlo.",
+     "La Tinta de la Casa: tu tinta toma un leve color a tu elección.",
+     "La Receta Recordada: una receta leída una vez en voz alta de tu propio libro de artes queda palabra por palabra hasta que el plato está listo.",
+     "El Pliegue del Papel: el papel se dobla solo, bien marcado, por la línea de tu uña.",
+     "El Rasgueo Suave: tu pluma hace un sonido agradable en vez de rasguñar.",
+     "El Tintero Seco: el tintero nunca se vuelca. Aunque el gato lo intenta.",
+     "El Regreso de la Línea Borrosa: la tinta vieja y desvaída se oscurece mientras la lees, y después se desvanece otra vez, con educación. (Para las cartas de la abuela.)"
+    ]
+   },
+   {
+    "title": "IX. Comodidades propias",
+    "paragraphs": [
+     "(Solo para uno mismo; ver la Segunda Negativa.)",
+     "Manos Tibias: tus propias manos se calientan como si rodearan una taza.",
+     "La Cama Entibiada: las sábanas se sienten tibias, como recién dormidas, cuando te acuestas.",
+     "La Misericordia de la Mañana: el primer paso sobre un piso frío no muerde.",
+     "El Buen Estirón: tu estirón de la mañana te hace crujir todo, con gusto.",
+     "La Lluvia del Ala: la lluvia resbala en gotas por el ala de tu propio sombrero. Casi siempre.",
+     "La Trenza sin Nudos: tu propio pelo se trenza liso y aguanta todo el día.",
+     "Los Zapatos Recuerdan los Pies: los zapatos nuevos se sienten domados a la segunda puesta.",
+     "El Bostezo Callado: tus bostezos son silenciosos cuando hay gente.",
+     "El Rincón del Sol: siempre encuentras el pedazo de sol en un porche frío.",
+     "La Percha de los Anteojos: tus anteojos se quedan en la nariz, y no se empañan con la sopa.",
+     "La Tonada que se Sostiene: una canción que tarareas se mantiene afinada. Para tu propio oído, al menos.",
+     "La Dignidad de la Cana: tus canas salen como mechones distinguidos, no como manchones.",
+     "La Medida de la Siesta: te despiertas de la siesta justo cuando el pan te necesita.",
+     "El Pasamanos Amable: el pasamanos te encuentra la mano justo donde la estiras.",
+     "El Sueño que se Recuerda: un sueño agradable se queda contigo, claro, hasta después del desayuno."
+    ]
+   },
+   {
+    "title": "X. Pequeñas cortesías y maravillas inofensivas",
+    "paragraphs": [
+     "La Silla del Invitado: la silla de repuesto nunca cojea cuando hay visitas.",
+     "El Buenos Días de la Puerta: tu puerta se abre con un crujido alegre en vez de uno lúgubre.",
+     "El Paraguas Compartido: un paraguas mantiene casi secas a dos personas.",
+     "Las Cintas de Fiesta: las cintas se atan solas en moños de fiesta.",
+     "El Guiño del Farol: el farol de tu ventana baja una vez en respuesta, muy querido a lo largo de todas las costas que guardan la [[Luz que Responde|Answering Light]].",
+     "La Nieve fuera del Escalón: tu umbral se sacude solo la nieve de la noche.",
+     "El Envoltorio Paciente: el papel de regalo se dobla sin pelearte.",
+     "La Moneda de Canto: una moneda que haces girar cae de canto, para alegría de los niños y furia de los apostadores. (No decide nada. Esa es la gracia.)",
+     "La Llama del Cumpleaños: la vela se vuelve a prender una vez, para que el niño más chico también pueda soplarla.",
+     "La Tiza que Dura: los dibujos de tiza de los niños duran hasta la tercera lluvia. (La amiga más vieja de la [[Marea de Tiza|Chalk Tide]].)",
+     "El Tintineo del Brindis: las copas levantadas suenan juntas en una sola nota clara.",
+     "Formas de Humo: el humo de tu hogar se enrosca en formas sencillas para acompañar una historia.",
+     "La Verdad del Felpudo: el felpudo se queda derecho, y el barro capta la indirecta.",
+     "La Amiga de la Guarda: el fuego del alba que cuidas arde callado y con poco humo, para que la casa siga durmiendo. (Aparece en la primera página de más libros de artes que cualquier otro Arte.)",
+     "La Brasa de la Canción de Cuna: la lámpara de noche se apaga sola hasta un brillo de brasa a medida que en el cuarto se cierran los ojos.",
+     "Última página en blanco a propósito."
+    ]
+   }
+  ]
  },
  "magic-in-the-islands": {
   "gloss": "Magic in the Islands",

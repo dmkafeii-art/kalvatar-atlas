@@ -32046,7 +32046,10 @@
    "sill",
    "small-ways",
    "answering-light"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "magic-in-the-islands",
