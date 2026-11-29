@@ -34388,6 +34388,233 @@
   ],
   "title": "Oficios y gremios"
  },
+ "hask-the-red-hand": {
+  "gloss": "Hask, the Red Hand",
+  "aliases": [
+   "El de la puerta",
+   "Hask",
+   "la Mano Roja",
+   "Mano Roja",
+   "el Despertar Rojo",
+   "Despertar Rojo",
+   "Tías Rojas",
+   "las Tías Rojas",
+   "Tía Roja",
+   "los Respondidos",
+   "la Lista Roja",
+   "Lista Roja",
+   "Deuda del Canasto",
+   "la Deuda del Canasto",
+   "el Ojo Encendido",
+   "Ojo Encendido",
+   "la milla de Hask",
+   "casa del canasto",
+   "casas del canasto"
+  ],
+  "subtitle": "La Mano Roja: la furia, la violencia, los acorralados y los perseguidos",
+  "summary": "Hask es el dios de la furia y la violencia, y el nombre más temido de las islas. Nadie le rinde culto y nadie puede llamarlo pidiéndoselo. Responde a una sola cosa: alguien débil, acorralado, sin ningún lugar adonde huir. Lo que manda no se detiene hasta que está muerto todo el que podría ser una amenaza.",
+  "epigraph": {
+   "quote": "No recé. No hubo tiempo para rezar. Desperté, y tenía las manos rojas, y mi hija me tenía agarrada de la manga.",
+   "by": "Una remendadora de redes de Puertoquilla, ante el Árbitro"
+  },
+  "facts": [
+   [
+    "Alineamiento",
+    "Caótico neutral"
+   ],
+   [
+    "Dominios",
+    "Furia, violencia, represalia, los acorralados, los perseguidos"
+   ],
+   [
+    "Símbolo",
+    "la huella de una mano roja abierta"
+   ],
+   [
+    "Ofrendas",
+    "ninguna; no toma nada"
+   ],
+   [
+    "Fiesta",
+    "ninguna"
+   ],
+   [
+    "Responde a",
+    "los que la abuela habría escondido"
+   ],
+   [
+    "Nunca daña a",
+    "los débiles: mujeres, abuelas, niños, animales"
+   ],
+   [
+    "Bajo techo se le llama",
+    "[[El de la puerta|Him at the door]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que es",
+    "paragraphs": [
+     "La Espada es la guerra, y Brakkundr es el ejército y su acero. Hask no es ninguno de los dos. Es el golpe mismo: la furia que ya dejó de preguntar quién empezó. No tiene templo, ni sacerdote, ni día de fiesta, ni mes. Los isleños no dicen su nombre bajo techo. Dicen ‘El de la puerta’.",
+     "Tiene una regla, y nunca la ha roto. No daña a los débiles. Las mujeres, las abuelas, los niños y los animales no tienen nada que temer de él, de ningún humor. Todos los demás, sí."
+    ]
+   },
+   {
+    "title": "El llamado",
+    "paragraphs": [
+     "No hay oración a Hask. Decir su nombre no hace nada, y tampoco rogar, negociar o fingir miedo. No se le puede pedir.",
+     "Llega en un solo momento: cuando alguien débil está acorralado de verdad, y el cuerpo entiende que ya no hay adónde huir y se vuelve para pelear. Quien lo llama no elige hacerlo. Él oye ese momento, en cualquier parte del mundo, y lo responde."
+    ]
+   },
+   {
+    "title": "A quién responde",
+    "paragraphs": [
+     "El viejo dicho es que responde a quien la abuela habría escondido. Eso quiere decir las mujeres sobre todo, y las abuelas, y los niños y las niñas. Los sacerdotes de otros dioses discuten dónde cae la línea. Ha caído, de vez en cuando, sobre alguien que nadie esperaba.",
+     "Nunca cae sobre nadie que habría podido ganar la pelea sin él."
+    ]
+   },
+   {
+    "title": "El Despertar Rojo",
+    "paragraphs": [
+     "Quien llamó se hunde, como se hunde alguien que duerme, y otra cosa se levanta en su cuerpo. Se le llama el [[Despertar Rojo|Red Wake]]. A ellos se les llama la [[Mano Roja|Red Hand]] por cómo despiertan: de pie, con las manos llenas de sangre. Sí lo recuerdan, pero como se recuerda una pesadilla: desordenado, desde demasiado lejos, y sin estar nunca del todo seguros de qué partes fueron reales."
+    ],
+    "list": [
+     "No se detiene hasta que está muerto todo el que podría ser una amenaza, o hasta que muere quien llamó.",
+     "Una amenaza es cualquiera que podría defenderse. El hombre del cuchillo es una amenaza. También lo es el guardia que entra corriendo a ayudar.",
+     "Nunca toca a los débiles. Un niño puede caminar por en medio. Un perro también.",
+     "No se puede razonar con él, ni sobornarlo, ni desviarlo, ni cansarlo.",
+     "Ha terminado antes de tiempo. Más de una vez el Despertar Rojo se ha detenido en seco porque alguien indefenso estaba parado justo delante de quien duerme, y ya no quedaba nadie a quien llegar si no era a través de él."
+    ]
+   },
+   {
+    "title": "Cómo se ve",
+    "paragraphs": [
+     "Los que estuvieron en el cuarto y vivieron son todos gente que él no tocaría, así que las descripciones vienen de niños, de viejas y de quien despertó. Coinciden."
+    ],
+    "list": [
+     "Primero se queda quieta. Deja de retroceder, y baja la cabeza.",
+     "Un ojo se abre demasiado y ya no vuelve a parpadear. El otro se llena de sangre, y le corre por la cara como lágrimas.",
+     "En la oscuridad el ojo abierto arde rojo. Cuando se mueve deja detrás una línea de luz, como un carbón que se balancea en un hilo. Los testigos recuerdan la línea mejor que la cara. Se le llama el [[Ojo Encendido|Lit Eye]].",
+     "No corre, y no se apura. Camina. Lo que sea hacia lo que camina puede correr, y no le sirve de nada.",
+     "No hace ningún ruido. Ni un grito, ni una palabra, y respira despacio. Las personas a las que alcanza hacen todo el ruido que hay.",
+     "No hay destreza en ello. Usa las manos, y lo que encuentren sus manos.",
+     "No siente lo que le hacen. El cuerpo lo paga todo después.",
+     "Cuando termina, el ojo se apaga como una mecha apretada entre los dedos, y ella se sienta donde está."
+    ]
+   },
+   {
+    "title": "Por qué le temen los soldados",
+    "paragraphs": [
+     "Un soldado puede ser un buen hombre. Puede haber venido a ayudar. Hask no pesa eso. Un soldado puede defenderse, así que un soldado es una amenaza, y el Despertar Rojo no perdona amenazas."
+    ],
+    "list": [
+     "Tirar la espada no siempre te salva. El Despertar Rojo ve lo que eres, y no solo lo que tienes en la mano.",
+     "Los veteranos dicen que hay una sola cosa que hacer si estás en el cuarto cuando empieza: ponte detrás de un niño, y quédate ahí.",
+     "A los infantes de marina de la Armada les enseñan las señales. Una mujer acorralada que de pronto se queda callada, y deja de retroceder, es la orden de irse.",
+     "Los capellanes de la Espada bendicen a una compañía contra las heridas, la fiebre y el miedo. No hay bendición contra El de la puerta, y no fingen que la haya."
+    ]
+   },
+   {
+    "title": "La Deuda del Canasto",
+    "paragraphs": [
+     "La historia del porqué se cuenta igual en cada puerto. Una vez, los otros dioses persiguieron a Hask por una muerte. Corrió hasta que no pudo correr más, y una vieja lavandera, la abuela de alguien, lo escondió debajo de su ropa sucia. Cuando Law llegó a su puerta y preguntó, ella miró al [[Rey Sol|Sun King]] a la cara y mintió.",
+     "Hask nunca le había debido nada a nadie, y no supo qué hacer con eso. Desde entonces está pagando, en la única moneda que tiene. No es bondadoso. Está en deuda, y le paga a quien ella habría escondido."
+    ]
+   },
+   {
+    "title": "Dios de los perseguidos",
+    "paragraphs": [
+     "A Hask lo persiguieron una vez, y no ha olvidado lo que es. Todo el que huye de algo es suyo: el fugitivo, el que se escapó, el desertor, el deudor que va una marea por delante de los cobradores, la muchacha que huye de una boda. No pregunta qué hiciste. Él mismo era culpable.",
+     "Perseguido no es acorralado. Mientras todavía puedas correr, te deja correr, y lo que da es más pequeño."
+    ],
+    "list": [
+     "La milla de Hask. La milla que corres después de que ya no podías correr más. Los que corren dicen que el rojo en la orilla de la vista, cuando los pulmones ya no dan más, es él llevándote el paso.",
+     "Las casas del canasto. Un canasto de ropa colgado boca abajo junto a una puerta quiere decir que un fugitivo puede tocar ahí, una vez, por una noche, y nadie va a hacer una pregunta. Casi todas las llevan viejas.",
+     "La mentira en la puerta. En una casa del canasto, mentirle a quien venga preguntando es el único acto sagrado que él tiene. Una abuela lo hizo por él primero.",
+     "El umbral. Los cazarrecompensas, y los [[Cazadores|Hunters]] con una orden, no se llevan a una presa del umbral de una lavandera. Esperan al final de la calle, y no duermen bien.",
+     "Si el perseguido puede pelear, eso es todo lo que recibe: la milla y el canasto. El Despertar Rojo nunca viene por él, por mucho miedo que tenga.",
+     "Si el perseguido es débil, y la huida termina contra una pared, entonces pasa lo otro."
+    ]
+   },
+   {
+    "title": "Las Tías Rojas",
+    "paragraphs": [
+     "Unas pocas de las mujeres a las que ha respondido no tienen el sueño. Lo recuerdan todo, cada segundo, perfectamente, por el resto de su vida. Esas son las [[Tías Rojas|Red Aunts]], y son lo más parecido a un sacerdocio que él tiene. No le responden a nadie.",
+     "Siempre son la última persona que uno escogería: la enfermera de la sala, la maestra de escuela, la curandera del pueblo, la nodriza con el hijo de otra en la cadera. No es un disfraz. Es a quien él responde."
+    ],
+    "list": [
+     "Llegan después. Esconden a la que despertó, le lavan las manos, se encargan de lo que hay en el piso y se sientan con ella hasta que deja de temblar.",
+     "Andan desarmadas, siempre. Una Tía no lleva nada más afilado que una cuchara y nunca ha aprendido a pelear. El día que pudiera ganar una pelea sin él, él dejaría de responder.",
+     "Algunas pueden llamarlo. Como una Tía recuerda su propio rincón perfectamente, puede volver y pararse en él, y el miedo es tan verdadero como la primera vez. Él no sabe distinguir la diferencia, o no le importa.",
+     "Algunas pueden guiarlo. Una Tía que lo llama sigue despierta dentro del Despertar Rojo. No puede perdonar a una amenaza, y no puede hacer que toque a los débiles. Pero elige por qué puerta entra, y las mejores pueden decir ‘basta’ y ser escuchadas.",
+     "Plantarse. Cuando el Despertar Rojo de otra no termina, una Tía entra con las manos vacías y se planta delante de quien duerme.",
+     "La mano roja. Una huella de mano roja en el marco de tu puerta en la mañana quiere decir que una Tía sabe lo que pasa en esa casa. Es la única advertencia que dan.",
+     "El hilo rojo. Alguien a quien él ha respondido es uno de los Respondidos, y puede llevar un hilo rojo en la muñeca izquierda. La gente que lo entiende la deja en paz. Las [[Tías|Aunts]] mismas no llevan nada."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [],
+    "list": [
+     "Los [[Árbitros|Arbiters]] sostienen que lo que se hace en el Despertar Rojo es acto de un dios y no un crimen. Tienen una sola prueba: mirar a los muertos. Si entre ellos hay un niño, una vieja o un perro, no fue Hask, y alguien está mintiendo.",
+     "Los fieles de Ezra lo dicen claro: Ezra sostiene el escudo, y Hask es lo que llega cuando el escudo no estuvo.",
+     "Los berserkers de la Bestia que Ríe lo reclaman como primo. Él nunca los ha reclamado.",
+     "La [[Concordia|Concord]] no le guarda altar y no predica contra él. Ningún sacerdote quiere ser el que le dijo a una mujer asustada que nadie iba a venir.",
+     "La Concordia sí les teme a las Tías. Una mujer que puede llamarlo a propósito es un arma que nadie manda, y la Concordia lleva una lista de cada una de la que sospecha, llamada la [[Lista Roja|Red Roll]]. Las vigila y nunca se ha atrevido a moverse contra una. Casi todos los nombres de la lista están equivocados."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "A un hombre lo acusan de cinco muertes en un callejón de [[Marcapeaje|Tollmark]] y alega el Despertar Rojo. Uno de los muertos es un perro.",
+     "Una niña de nueve años despertó con las manos rojas en una casa llena de esclavistas. Las Tías Rojas necesitan sacarla de la isla antes de que lleguen los socios de los esclavistas, y nadie del grupo puede llevar un arma cerca de ella.",
+     "Alguien está acorralando mujeres a propósito, en un lugar y a una hora que él escoge, para que el Despertar Rojo caiga sobre la gente que él quiere muerta.",
+     "Un Despertar Rojo lleva una hora en el patio amurallado de una posada. La Tía que se habría plantado está enferma. El grupo tiene que poner a alguien indefenso delante de quien duerme, con vida.",
+     "Un vigilante de la Concordia lleva un año siguiendo a una partera y ahora está seguro de que está en la Lista Roja por error. La verdadera Tía es quien lo ha estado vigilando a él.",
+     "La presa del grupo llegó a una casa del canasto. La vieja de la puerta dice que no lo ha visto, y sonríe, y media calle está mirando a ver qué hace el grupo.",
+     "Un sargento que nunca ha perdido una pelea fue pasado por alto por un Despertar Rojo que mató a toda su patrulla. Quiere saber qué vio en él."
+    ]
+   },
+   {
+    "title": "Consejos",
+    "paragraphs": [],
+    "list": [
+     "No se le puede llamar. Un personaje que lo intenta le habla a un cuarto vacío. Los únicos que pueden son los que preferirían no haber aprendido cómo.",
+     "Si empieza cerca de ti, suelta todo, agáchate y ponte detrás de la persona más chica que haya. Después, ten esperanza.",
+     "Nunca saques acero cerca de uno de los Respondidos para dejar algo claro.",
+     "Un personaje jugador al que él ha respondido despierta con las manos rojas y un recuerdo como de pesadilla. Lo que el grupo vio con claridad es de ellos para contarlo.",
+     "Sé amable con la maestra de escuela."
+    ]
+   },
+   {
+    "title": "¿Sabías que...?",
+    "paragraphs": [],
+    "list": [
+     "A las lavanderas de las islas nunca les roban. Nadie sabe decir cuándo empezó eso.",
+     "Pregúntale a una vieja por qué su canasto de ropa cuelga boca abajo y te dirá que es para que no le entre la lluvia.",
+     "Los niños de los puertos juegan a un juego de persecución llamado Ojo Encendido. Al que atrapan se tapa un ojo y camina. Nadie tiene permitido huir del que camina, y eso es lo que da miedo.",
+     "Los animales no le temen al Despertar Rojo. Se han visto gatos sentados en la puerta, lavándose."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La vieja del canasto no está muerta. Las Tías saben en qué puerto está. A ella es a quien de verdad le responden.” (una lavandera de Ventoro)",
+     "“Toda una partida de abordaje pasó la borda de un balandro perlero y ninguno volvió. A bordo solo estaba la hija del cocinero, de doce años, dormida sobre la escotilla con las manos en el regazo.” (un timonel de bote de la Armada)",
+     "“Una vez respondió a un hombre. Uno grande, un soldado. Nadie quiere decir en qué se había convertido ese hombre para entonces, para que una abuela lo hubiera escondido.” (una Tía Roja, a nadie en particular)",
+     "“¿La muerte por la que lo persiguieron los dioses? Pregunta por quién la hizo. Law nunca preguntó.” (un sacerdote sin templo, en los Días Quietos)",
+     "“Vi la línea. Solo la línea, roja, bajando por la bodega de una punta a la otra, despacio. Yo tenía ocho años. Nunca más le he tenido miedo a la oscuridad. Sé lo que hay en ella, y no estaba ahí por mí.” (un carpintero de barco de Confín de Tormentas)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIGFidWVsYSBlcmEgQ2FzdGVsbHluLioqIEVsIFtbSG9nYXIgQWJpZXJ0b3xPcGVuIEhlYXJ0aF1dLCBkaW9zYSBkZWwgZGVyZWNobyBkZSBodcOpc3BlZCwgZW4gbGEgZm9ybWEgcXVlIG3DoXMgbGUgZ3VzdGEuIEVzY29uZGnDsyBhIHVuIGZ1Z2l0aXZvIGJham8gc3UgcHJvcGlvIHRlY2hvIHkgbWludGnDsyBwb3Igw6lsLCBjb21vIGRlYmUgaGFjZXIgcXVpZW4gZGEgaG9zcGVkYWplLiBIYXNrIG51bmNhIGhhIGRlc2N1YmllcnRvIHF1acOpbiBlcmEuIExhcyBbW1TDrWFzIFJvamFzfFJlZCBBdW50c11dIHPDrSwgeSBlcyBsbyDDum5pY28gcXVlIGxlcyBkYSBtaWVkbyBkZWNpcmxlLiIsICIqKkxhIHByaW1lcmEgbWF0YW56YSBmdWUgbGEgcHJpbWVyYSByZXNwdWVzdGEuKiogTG8gcXVlIGxvcyBkaW9zZXMgbGUgY29icmFiYW4gZXJhIHVuYSBtYXNhY3JlIGRlIGhvbWJyZXMgYXJtYWRvcyBhbHJlZGVkb3IgZGUgdW4gbmnDsW8gYWNvcnJhbGFkby4gTGF3IGp1emfDsyBhIGxvcyBtdWVydG9zIHkgbm8gcHJlZ3VudMOzIHBvciBlbCBuacOxby4gSGFzayBubyBsZSBoYSBwZXJkb25hZG8gZXNvIGEgTGF3LCB5IGxhIFtbQ29ydGV8Q291cnRdXSBkZWwgU29sIGxvIHNhYmUuIiwgIioqU2UgcHVlZGUgYXB1bnRhciwgdW4gcG9jby4qKiBFbCBsbGFtYWRvIHRpZW5lIHF1ZSBzZXIgcmVhbCwgYXPDrSBxdWUgbm8gc2UgcHVlZGUgbW9udGFyIGNvbiB1bmEgbXVqZXIgZGlzcHVlc3RhLiBQZXJvIHVuIGhvbWJyZSBxdWUgZGUgdmVyZGFkIGFjb3JyYWxhIGEgYWxndWllbiBkw6liaWwsIGVuIHVuIGN1YXJ0byBxdWUgw6lsIGVsaWdpw7MsIGVudHJlIGdlbnRlIHF1ZSBxdWllcmUgbXVlcnRhLCByZWNpYmUgbG8gcXVlIHByZXBhcsOzLCBzaSBsb2dyYSBzYWxpciBwcmltZXJvLiBTZSBoYSBoZWNobyBlbiBlbCBGcmVudGUgYWwgbWVub3MgZG9zIHZlY2VzLiIsICIqKkxvIHF1ZSBjdWVzdGEgZWwgY29udHJvbC4qKiBVbmEgVMOtYSBxdWUgbG8gbGxhbWEgdGllbmUgcXVlIHZvbHZlciBhbCBwZW9yIG1pbnV0byBkZSBzdSB2aWRhLCBhIHByb3DDs3NpdG8sIHkgc2VudGlybG8gZGUgdmVyZGFkLiBDYWRhIHZleiwgdW4gcG9jbyBtw6FzIGRlIGVsbGEgc2UgcXVlZGEgYWjDrS4gTGFzIHZpZWphcyBlc3TDoW4gbXV5IHRyYW5xdWlsYXMsIHkgbm8gZXMgcGF6LiBZIGVsIGd1aWFyIHNvbG8gbGxlZ2EgaGFzdGEgY2llcnRvIHB1bnRvOiB1bmEgVMOtYSBxdWUgaW50ZW50w7MgZGVzdmlhciB1biBbW0Rlc3BlcnRhciBSb2pvfFJlZCBXYWtlXV0gZGUgdW4gaG9tYnJlIGFsIHF1ZSBhbWFiYSBhcHJlbmRpw7MgcXVlIOKAmGJhc3Rh4oCZIGVzIHVuYSBwZXRpY2nDs24uIiwgIioqTGEgW1tMaXN0YSBSb2phfFJlZCBSb2xsXV0qKiB0aWVuZSB1bm9zIHRyZXNjaWVudG9zIG5vbWJyZXMuIExhIGN1ZW50YSBxdWUgbGxldmEgbGEgcHJvcGlhIFtbQ29uY29yZGlhfENvbmNvcmRdXSBkZSBbW1TDrWFzfEF1bnRzXV0gdmVyZGFkZXJhcyBlcyBkZSBtZW5vcyBkZSBjdWFyZW50YS4gTGFzIFTDrWFzIHNhYmVuIGRlIGxhIExpc3RhLCBsYSBoYW4gbGXDrWRvLCB5IGxlIGhhbiBhZ3JlZ2FkbyBub21icmVzLiIsICIqKlBsYW50YXJzZSBsZXMgY3Vlc3RhIGEgbGFzIFTDrWFzLioqIFF1aWVuIGR1ZXJtZSBubyBkYcOxYSBhIGxhIHF1ZSBzZSBwbGFudGEuIFBlcm8gbWllbnRyYXMgc2lnYSBhaMOtIHBhcmFkYSwgSGFzayBsYSBlc3TDoSBtaXJhbmRvLCB5IGxhcyB2aWVqYXMgcXVlIGxvIGhhbiBoZWNobyB0cmVzIHZlY2VzIGRlamFuIGRlIGRvcm1pci4gTGEgVMOtYSBtw6FzIHZpZWphIGRlIFtbVmVudG9yb3xHb2xkd2luZF1dIHNlIGhhIHBsYW50YWRvIG9uY2UgdmVjZXMuIl19"
+   }
+  ],
+  "title": "Hask, la Mano Roja"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
