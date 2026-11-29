@@ -33578,6 +33578,337 @@
   ],
   "title": "Puerto y camino"
  },
+ "field-mine-and-herd": {
+  "gloss": "Field, Mine, and Herd",
+  "aliases": [
+   "trabajo del campo",
+   "minería",
+   "pastoreo",
+   "haciendas",
+   "diezmo de la tierra"
+  ],
+  "subtitle": "Peones, salineros, madereros, mineros, sangradores de savia, pastores y domadores de saurios",
+  "summary": "Casi todos los isleños todavía trabajan la tierra y lo que hay debajo. Un peón de campo gana un Ancla al mes y le paga al señor una décima parte de la cosecha, un salinero o un maderero un poco más, un minero de Krysta todavía más por el peligro; y en el sur el mismo café se cosecha a sueldo en una hacienda y por nada en la de al lado.",
+  "epigraph": {
+   "quote": "Café de Paramogrís, o nada.",
+   "by": "el boicot del sur, escrito con tiza en cada pared de casa de café de Ventoro"
+  },
+  "facts": [
+   [
+    "Un peón de campo",
+    "1 [[Ancla|Anchor]] al mes (3 [[Olas|Bits]] al día)"
+   ],
+   [
+    "El diezmo de la tierra",
+    "una décima parte de la cosecha a cada señor con tierras, y una porción de ella al [[Consejo|Council]] como la Parte de la Carta"
+   ],
+   [
+    "Un salinero en Confín de Sal",
+    "más o menos el sueldo de un peón, y la sal que pueda cargar en [[Reposadía|Restday]]"
+   ],
+   [
+    "Un maderero",
+    "unas 1½ Anclas al mes"
+   ],
+   [
+    "Un minero",
+    "de 1½ a 2 Anclas al mes; un minero libre de Krysta, más"
+   ],
+   [
+    "Un domador de saurios",
+    "de 3 a 5 Anclas al mes, y una cicatriz por cada año"
+   ],
+   [
+    "Trabajo forzado",
+    "las haciendas y las minas de la Casa Vossreth, y los contratos de servidumbre de la [[Compañía Casacarta|Charterhouse Company]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Los campos",
+    "paragraphs": [
+     "Un peón de campo gana 3 Olas al día, un Ancla al mes, y trabaja de la siembra a la cosecha, con el mes de la cosecha como horas extra. En la tierra de un señor, la familia del peón paga el **diezmo de la tierra**, una décima parte de la cosecha, y el señor le manda una porción al Consejo como la **Parte de la Carta**. A los peones se les paga en [[Monedía|Coinsday]], en moneda donde hay moneda y en grano donde no, y en el mes de la cosecha en las dos cosas."
+    ],
+    "list": [
+     "**Los valles del [[Corazón|Heartland]]** cultivan el grano de las islas, y la tierra delgada de la [[Frontera|Frontier]] falla un año de cada cuatro, cuando el grano del Corazón sube al norte a 1 [[Marea|Tide]] el saco en vez de 4 Olas.",
+     "**Los cerros de [[Bastión del Sol|Sunhold]]** dan el vino y la [[hoja clara|brightleaf]]. El **[[Gremio de las Terrazas|Terrace Guild]]** cuida las terrazas de hoja clara, y sus recolectores y prensadores son los únicos peones de campo de las islas con un gremio propio, a 4 Olas al día en la temporada de recolección.",
+     "**Los campos coloniales de [[Puerto Sur|Southhaven]]** dan café, azúcar, algodón y [[hoja del sur|southleaf]].",
+     "**Los medianos** cultivan buena parte de la hoja del sur de Puerto Sur en sus propias granjas chicas, y la venden por torcido."
+    ]
+   },
+   {
+    "title": "Las dos haciendas",
+    "paragraphs": [
+     "Las haciendas del sur cultivan lo que el norte bebe, fuma, endulza y viste, y lo cultivan de dos maneras."
+    ],
+    "list": [
+     "**Las haciendas justas de la Casa [[Paramogrís|Greymoor]]** les pagan un sueldo a sus trabajadores, en moneda, en Monedía, de la mano del jefe de la casa. Paramogrís liberó a cada trabajador de sus haciendas cuando la [[Gran Rebelión de los Esclavos|Great Slave Rebellion]] terminó con la esclavitud en las tierras del Consejo, y los volvió a contratar a sueldo; los otros hacendados lo llamaron locura, y el café de Paramogrís se volvió el boicot de las islas: *Café de Paramogrís, o nada.*",
+     "**Las haciendas de trabajo forzado de la Casa Vossreth** no pagan nada. El sur se quedó con la esclavitud después de la [[Abolición|Abolition]], en todo menos en el nombre, y Vossreth es su nombre.",
+     "**La Compañía Casacarta** tiene los contratos de servidumbre: trabajo por deudas en las haciendas del sur, legal en el papel. Un trabajador se obliga a pagar una deuda con trabajo bajo un contrato sellado, y en manos de la Compañía la deuda, de algún modo, nunca se achica. La Compañía les paga a sus pueblos en **[[latón de la compañía|company brass]]**, fichas de mandato que solo valen en las tiendas de la propia Compañía.",
+     "**Los factores** compran la cosecha, muchas veces con una temporada de adelanto, por el **papel de cosecha** de la Casa Fennick. El hacendado que vende temprano su papel de cosecha come este año y pasa hambre el siguiente."
+    ]
+   },
+   {
+    "title": "La sal y la cosecha del mar",
+    "paragraphs": [],
+    "list": [
+     "**Las salinas de [[Confín de Sal|Saltreach]]** son de la Casa Hallorn, y los salineros las rastrillan de la primavera al otoño por más o menos el sueldo de un peón. Un saco de cincuenta libras cuesta 2 Olas en las salinas y 5 en [[Ventoro|Goldwind]].",
+     "**La Compañía Casacarta** ganó este año el monopolio de la sal del sur, y el precio en el sur pasó de 4 Olas el saco a una Marea. Dos puertos se amotinaron.",
+     "**Los curadores de pescado** de [[Puerto Gris|Greyhaven]] salan y ahúman el arenque, a 4 Mareas el barril, y a las mujeres que lo destripan les pagan 2 Olas el barril."
+    ]
+   },
+   {
+    "title": "La madera",
+    "paragraphs": [],
+    "list": [
+     "**Los madereros de [[Confín del Norte|Northreach]]** cortan el pino de mástil, a 5 Anclas el palo mayor en casa y 15 en Ventoro, y ganan unas 1½ Anclas al mes. La Armada compra primero.",
+     "**Los madereros del sur,** coloniales, nativos y de la Casa Cendrel, cortan el palo de hierro para las quillas, a 20 Anclas la pieza de quilla en casa, y el fragante cedro de corazón para los baúles. El [[Pacto Verde|Verdant Pact]] se opone a las dos cosas.",
+     "**Los sangradores de savia** del verde hondo sangran la savia de la selva que sella cada casco de la Armada, que se vende a 5 Mareas el barril, y les pagan 2 Mareas de eso. Sin ellos la Armada se hundiría en diez años."
+    ]
+   },
+   {
+    "title": "Bajo tierra",
+    "paragraphs": [],
+    "list": [
+     "**Las minas de los cerros de [[Bastión|Bastion]]** sacan el hierro de la Frontera y un poco de plata, y sus mineros ganan de 1½ a 2 Anclas al mes.",
+     "**Las canteras y los pozos de [[Atalaya del Oeste|Westwatch]]** sacan la piedra y el carbón del Corazón.",
+     "**[[Caída Eterna|Everfall]] y las alturas del oeste** les dan a las islas su cobre, en abundancia.",
+     "**Las minas de Krysta.** Las minas de Darlath bajo Caída Eterna, las vetas del sur cerca de Karn Sorroch y las Minas de [[Piedranegra|Blackstone]] de Monumak. Un minero libre en una mina registrada gana de 2 a 3 Anclas al mes y la parte del que encuentra una buena piedra. Karn Sorroch y la Casa Vossreth trabajan sus minas con trabajo forzado.",
+     "**Los excavadores por su cuenta** trabajan pozos sin registro en el sur y le venden a quien pague, a la mitad del precio registrado, y a algunos, dicen las [[Logias|Lodges]], les pagan en destello.",
+     "**Los kóbolds** son los mejores mineros e ingenieros de espacios chicos que se pueden contratar, y los enanos de las fortalezas hondas los mejores buscadores de Krysta."
+    ]
+   },
+   {
+    "title": "Rebaños y bestias",
+    "paragraphs": [],
+    "list": [
+     "**Los pastores de ovejas y de cabras** ganan el sueldo de un peón y un cordero o un cabrito al año. Una cabra cuesta una Marea en el norte y 5 en Jakupur, donde es un lujo menor.",
+     "**Las yeguadas de Confín del Norte** y **las granjas de remonta de la Casa Faust** crían los caballos de las islas. Un mozo de cuadra gana 5 Mareas con todo pagado, un jinete que doma un caballo para la guerra 1½ Anclas, y a un maestro de remontas le pagan como a un maestro herrero. Un caballo de monta de Confín del Norte cuesta 8 Anclas; un caballo de guerra de la Frontera, de 40 a 100.",
+     "**Los cuidadores de uros.** La Casa Ketterly lleva el corral de uros de los Faust, el más grande de las islas, y a sus cuidadores les pagan la mitad más que a un mozo de cuadra, porque un [[uro|auroc]] patea más fuerte que un caballo. Un uro doméstico cuesta de 150 a 300 Anclas, diez o veinte veces un caballo, y por eso los caballos siguen siendo la montura de las islas.",
+     "**Los criadores del sur** crían saurios para carne, huevos, cuero, dientes y plumas. Un [[Lomobramo|Bellowback]], la vaca del sur, cuesta 3 Anclas. Un criador con un rebaño chico saca de 3 a 4 Anclas al mes, y sus peones ganan el sueldo de un peón.",
+     "**Los domadores de saurios** de la **[[Logia de los Domadores de Saurios|Saurian Handlers' Lodge]]** de Jakupur entrenan los únicos saurios entrenados del mundo, y ganan de 3 a 5 Anclas al mes y una cicatriz por cada año. Un [[Lomogreda|Loamback]] entrenado para el arnés cuesta 100 Anclas, y una montura de guerra [[Dientespada|Swordtooth]] de 100 a 300, el doble con la marca Sukuun.",
+     "**Los jinetes de [[Crestaveloz|Swiftcrest]]** de la [[Carrera del Espinazo del Sol|Sunspine Run]] cobran una Marea por carrera y una décima parte del premio, y los mejores son más ricos que los hacendados que apuestan por ellos."
+    ]
+   },
+   {
+    "title": "El hielo",
+    "paragraphs": [
+     "En el hielo casi no crece nada. Su gente caza, pesca y corta."
+    ],
+    "list": [
+     "**Los cortadores de hielo** de [[Bastión de Escarcha|Frosthold]] cortan los bloques que se empacan en aserrín y se venden en Puerto Sur a una Marea cada uno, el lujo más rico del sur, y les pagan 2 Olas el bloque.",
+     "**Los foqueros y los cazadores de pieles** venden una piel por una Marea en casa y de 4 a 6 en Ventoro.",
+     "**Los pescadores del hielo** venden pescado curado al hielo a 3 Mareas el barril."
+    ]
+   },
+   {
+    "title": "El sur nativo",
+    "paragraphs": [
+     "Las Confederaciones, los clanes del río y los campos de saurios llevan su propia economía, que comercia por trueque en cacao y jade y no le debe nada a Ventoro. Un cultivador de las Confederaciones vende el cacao a 2 Olas la libra, o lo usa como moneda; los clanes del río **oruma** lo llevan río abajo, y deben y se les deben **regalos de desembarco** en cada desembarcadero nativo, en mercancía y nunca en moneda. Los campos de jade [[de Verdaya|Verdayan]], que las Confederaciones trabajan desde hace mil años, ahora son la concesión de la Compañía Casacarta, y las Confederaciones no han dado su acuerdo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“No todos los sacos sellados con Paramogrís crecieron en tierra de Paramogrís. Las casas de café lo saben, y cobran el recargo igual.” (un tostador de café de Ventoro)",
+     "“Un hombre de mandato de la Compañía ha estado caminando las salinas de Confín de Sal con una cadena de medir.” (un salinero de Confín de Sal)",
+     "“Un minero de Krysta en Darlath encontró una piedra tan clara que el capataz lo obligó a tragársela, y al capataz lo encontraron muerto a la mañana siguiente con la piedra en la boca.” (un tabernero de Caída Eterna)",
+     "“Este año faltan sangradores de savia, y los astilleros de los Vanris están pagando el doble.” (un calafate de Confín de Tormentas)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una trabajadora bajo contrato de servidumbre ya pagó su deuda dos veces según su propia cuenta, y quiere que alguien le lea el contrato.",
+     "Se robaron la mejor yegua de una granja de remonta la semana antes de que llegue un comprador de los Faust.",
+     "Un excavador por su cuenta encontró en su pozo algo que no es Krysta.",
+     "A la familia de un salinero le ofrecieron por sus salinas más de lo que valen.",
+     "Un jinete de Crestaveloz quiere protección hasta la próxima Carrera del Espinazo del Sol, y no quiere decir de quién."
+    ]
+   }
+  ],
+  "title": "Campo, mina y rebaño"
+ },
+ "the-great-flows": {
+  "gloss": "The Great Flows",
+  "aliases": [
+   "importaciones y exportaciones",
+   "flete",
+   "transporte por mar",
+   "las rutas de comercio",
+   "bienes estratégicos"
+  ],
+  "subtitle": "Adónde va la carga, cuánto cuesta llevarla y qué vigila el Consejo",
+  "summary": "Cada región de Kalvatar vive de lo que le sobra y muere de lo que le falta. La Frontera manda hierro, sal y caballos al sur; el Corazón manda productos terminados a todas partes; el sur manda café, azúcar, algodón y Krysta al norte; el hielo manda aceite a cada lámpara; y las Cortes de Coral cambian perlas por campanas a través de Surco de Perlas. El flete y los derechos le suman más o menos un tercio al costo de una carga por cada región que cruza.",
+  "epigraph": {
+   "quote": "La sal va al sur, el aceite va al norte, el café va a todas partes, y los Tesoreros se quedan un poco de todo.",
+   "by": "un capitán de correo de los Corvane"
+  },
+  "facts": [
+   [
+    "La regla del flete",
+    "más o menos un tercio sumado al costo de una carga por cada región que cruza; el hielo lo duplica"
+   ],
+   [
+    "Los lujos",
+    "se venden de rutina a cinco o diez veces su precio en el origen"
+   ],
+   [
+    "El dinero del convoy",
+    "una [[Marea|Tide]] por tonelada, que se le paga al [[Consejo|Council]] por un lugar en un convoy de la Armada"
+   ],
+   [
+    "El seguro de mar",
+    "desde uno de cada cincuenta en un viaje de costa hasta uno de cada cinco al hielo"
+   ],
+   [
+    "Assios",
+    "comercia solo por la [[Puerta|Gate]] de la [[Frontera|Frontier]]"
+   ],
+   [
+    "La Marea Rey del 177 EC",
+    "el seguro se triplica, y los puertos cierran durante las [[Tres Noches|Three Nights]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Quién manda qué",
+    "paragraphs": [
+     "Lee la línea de cada región como lo que les manda a las otras.",
+     "**La Frontera manda:**",
+     "al [[Corazón|Heartland]]: caballos, pescado salado, hierro, pino de mástil, tartán y pieles;",
+     "al sur: pescado salado, caballos, hierro y espadas de alquiler;",
+     "al hielo: madera, sal, lana y hierro.",
+     "**El Corazón manda:**",
+     "a la Frontera: vino, vidrio, libros, lámparas, Krysta registrada y armas de fuego;",
+     "al sur: herramientas, armas de fuego, tela, vino, libros y vidrio;",
+     "al hielo: grano, vidrio, medicinas, [[hoja clara|brightleaf]] y cuerda.",
+     "**El sur manda:**",
+     "a la Frontera: café, azúcar, cítricos y algodón;",
+     "al Corazón: café, cacao, algodón, azúcar, jade, oro, Krysta en bruto, palo de hierro, savia de la selva y saurios;",
+     "al hielo: cítricos, madera, grano y café.",
+     "**El hielo manda:**",
+     "a la Frontera: aceite de ballena y pieles;",
+     "al Corazón: aceite de ballena, ámbar gris, marfil y [[ardehielo|icebrand]];",
+     "al sur: aceite de ballena, hielo y pescado curado al hielo."
+    ],
+    "list": [
+     "**Las Cortes de Coral** comercian casi solo con el Corazón, por medio de los Pelagar y los Belmaris. Del mar suben perlas, seda de alga y [[púrpura de arrecife|reefpurple]]; al mar bajan campanas, latón, plata y vidrio.",
+     "**Assios** comercia solo por la Puerta de la Frontera. Al norte van Krysta, caballos y pescado salado; al sur vienen acero, vino, libros, armas de fuego, [[uros|aurocs]] y plata."
+    ]
+   },
+   {
+    "title": "Un mapa de precios",
+    "paragraphs": [
+     "Lo que cuesta la misma cosa en cada región. Lo más barato es donde se hace; lo más caro es donde más se necesita."
+    ],
+    "list": [
+     "**Sal, un saco:** Frontera 2 [[Olas|Bits]]; Corazón 5 Olas; sur una Marea, al precio de la Compañía; hielo 4 Olas.",
+     "**Grano, un saco:** Frontera 4 Olas; Corazón 3 Olas; sur 4 Olas; hielo una Marea.",
+     "**Aceite de ballena, una pinta:** Frontera 6 Olas; Corazón 5 Olas; sur 4 Olas; hielo una Ola.",
+     "**Madera, una viga:** Frontera 2 Mareas; Corazón 5 Mareas; sur una Marea; hielo 2 [[Anclas|Anchors]].",
+     "**Hierro, una barra:** Frontera una Marea; Corazón 2 Mareas; sur 3 Mareas; hielo 4 Mareas.",
+     "**Café, una libra:** Frontera 3 Mareas; Corazón 2 Mareas; sur 4 Olas; hielo 5 Mareas.",
+     "**Azúcar, un pan:** Frontera una Marea; Corazón una Marea; sur 3 Olas; hielo 2 Mareas.",
+     "**Hoja clara, un ladrillo:** Frontera 1½ Mareas; Corazón de 6 Olas a una Marea; sur 1½ Mareas; hielo 2 Mareas.",
+     "**Vino de [[Bastión del Sol|Sunhold]], una botella de mesa:** Frontera 5 Olas; Corazón 3 Olas; sur 6 Olas; hielo una Marea.",
+     "**Kellum, un trago:** Frontera una Ola; Corazón 3 Olas; sur 2 Olas; hielo 2 Olas, como ardehielo.",
+     "**Un limón:** Frontera una Ola; Corazón una Ola; sur cinco por una Ola; hielo 3 Olas.",
+     "**Tela de algodón, una pieza:** Frontera un Ancla; Corazón 8 Mareas; sur 4 Mareas; hielo 2 Anclas.",
+     "**Una jarra de cerveza:** Frontera una Ola; Corazón una Ola; sur 2 Olas; hielo 2 Olas.",
+     "**Una noche de cuarto privado:** Frontera una Marea; Corazón 2 Mareas; sur una Marea; hielo una Marea, y 6 en [[Buentiempo|Fairweather]]."
+    ]
+   },
+   {
+    "title": "El flete",
+    "paragraphs": [
+     "Lo que cuesta llevar una tonelada, en convoy o rápido y solo."
+    ],
+    "list": [
+     "**De [[Fuerte de Hierro|Ironfort]] a [[Ventoro|Goldwind]]:** un Ancla en convoy; 2 rápido.",
+     "**De Ventoro a [[Puerto Sur|Southhaven]]:** 2 Anclas en convoy; 4 rápido.",
+     "**De Puerto Sur a Jakupur:** un Ancla en convoy; 2 rápido.",
+     "**De Puerto Sur a [[Puerto Varan|Varan Port]]:** 4 Anclas en convoy; 8 rápido, y a rezar.",
+     "**De Ventoro a Puerto Varan:** 6 Anclas en convoy; 12 rápido.",
+     "**Las reglas a ojo:**",
+     "**Un tercio por región.** El flete y los derechos le suman más o menos un tercio al costo de una carga por cada región que cruza, y el hielo lo duplica.",
+     "**El resto de la diferencia** entre el precio en casa y el precio en Ventoro es el margen del factor, el almacén, el tendero y el riesgo. Los lujos se venden de rutina a cinco o diez veces su precio en el origen.",
+     "**Convoy o solo.** Un convoy es más barato y más lento, un tercio más de tiempo en el agua. Un casco rápido es un tercio más veloz y cuesta el doble.",
+     "**El dinero del convoy.** Los Contraalmirantes de la Armada cobran una Marea por tonelada por un lugar en un convoy, que se le paga al Consejo.",
+     "**Escoltas de Cazadores.** Una tripulación de Bronce acompaña por 5 a 10 Anclas el tramo; una de Plata, por 30 a 60.",
+     "**La pacotilla.** Un capitán y su tripulación llevan su propia carga pequeña libre de flete."
+    ]
+   },
+   {
+    "title": "La vida de una carga",
+    "paragraphs": [
+     "Cómo un fardo de café de Puerto Sur se vuelve una taza en Ventoro, y dónde se puede torcer cada paso.",
+     "**El cultivador** le vende a un factor, muchas veces un semielfo, a veces una familia pocchin. Aquí se pone el precio.",
+     "**Un almacén del Congreso** lo pesa, lo clasifica y lo sella. Aquí se falsifica la clase.",
+     "**La [[Casa de los Tesoreros|Reckoners' Hall]]** escribe un [[préstamo a la gruesa|bottomry bond]], un préstamo de mar que se perdona si el barco se hunde, y el capitán paga la prima. Aquí un hundimiento oportuno se vuelve negocio.",
+     "**Los escribientes de aduana de la Casa Holst** lo sellan y cobran los derechos de puerto. Aquí se copia el sello.",
+     "**El viaje,** en convoy, bajo escolta de Cazadores, o solo, rápido y rezando. Aquí se pierde, se lo llevan, o se *pierde*.",
+     "**El mercado de destino,** una sala del Congreso, el sótano de una casa de café, un puesto pocchin. Aquí lo cortan, lo aguan o le cambian la etiqueta.",
+     "*Cada paso tiene un sello. Cada sello tiene un falsificador.*"
+    ]
+   },
+   {
+    "title": "El seguro",
+    "paragraphs": [
+     "La prima a la gruesa de los Tesoreros, por un viaje:",
+     "**De costa, dentro de una región:** uno de cada cincuenta.",
+     "**Entre la Frontera y el Corazón:** uno de cada veinticinco.",
+     "**Al sur:** uno de cada diez.",
+     "**Al hielo:** uno de cada cinco.",
+     "**En un año de [[Marea Rey|King Tide]]:** el triple de lo anterior.",
+     "**Hacia las [[Aguas Selladas|Sealed Waters]]:** ninguna. La Casa no la escribe a ningún precio.",
+     "El préstamo se perdona si el barco se pierde, y por eso, cada año, unos cuantos barcos se pierden de una manera muy oportuna, y por eso los Tesoreros tienen gente cuyo único trabajo es averiguar cuáles."
+    ]
+   },
+   {
+    "title": "Lo que vigila el Consejo",
+    "paragraphs": [],
+    "list": [
+     "**La Krysta.** Registrada, gravada y con licencia para la Puerta. Cada piedra tiene papeles, o es [[vidrio oscuro|dark glass]].",
+     "**Armas de fuego y cañones.** Hechos en Aurelion y en [[Caída Eterna|Everfall]], traídos de las [[Ciudades Libres|Free Cities]], regidos por las leyes de armas del Consejo y violados por todo el mundo.",
+     "**Palo de hierro y pino de mástil.** Quillas y mástiles. La Armada compra primero; los demás compran lo que queda.",
+     "**La savia de la selva.** Sella cada casco de la Armada, y nada más lo hace igual de bien. Sin el sur la Armada se hundiría en diez años.",
+     "**El aceite de ballena.** Cada lámpara, cada faro, los faroles de Ventoro. Un mal año de ballenas deja a oscuras a la capital.",
+     "**La sal.** Conserva el pescado que alimenta a las flotas. La Compañía tiene ahora la sal del sur, y el Consejo apenas empieza a entender lo que regaló.",
+     "**El grano.** Sin él el hielo pasa hambre, y la Frontera un año de cada cuatro.",
+     "**Caballos y saurios de guerra.** El Consejo permite la caballería privada y les teme a los ejércitos privados de saurios.",
+     "**La plata.** Las islas nunca han sacado suficiente, y casi toda baja al sur por la Puerta, lo que quiere decir que el continente podría apretarles la plata a las islas cualquier año que quisiera.",
+     "**Las cartas.** Una carta sin el sello de los [[Cartógrafos|Chartwrights]] es ilegal para navegar. Una carta con él es un arma."
+    ]
+   },
+   {
+    "title": "La Marea Rey del 177 EC",
+    "paragraphs": [
+     "La próxima Marea Rey toca en el 177 EC, y los Tesoreros ya le están poniendo precio. En un año de Marea Rey el seguro se triplica y los puertos cierran durante las Tres Noches, cuando lo hondo sube con la marea y el [[Velo|Veil]] se adelgaza. Los almacenes de la costa se vacían con una temporada de adelanto, y cada [[Bandera|Flag]] del [[Piso de la Aguja|Spire Floor]] está comprando tierra alta."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Alguien ha estado comprando barato almacenes de la costa todo el año, pensando en la Marea Rey.” (un factor de Ventoro)",
+     "“Los convoyes van más lentos este año, y los Contraalmirantes duplicaron las escoltas sin duplicar el dinero.” (un capitán de correo de los Corvane)",
+     "“Un barco se hundió frente a Puerto Sur el mes pasado en plena calma chicha, asegurado hasta el último clavo, y su carga se vendió en Cayo Hueco la semana anterior.” (un escribiente de naufragios de los Tesoreros)",
+     "“La Compañía quiere cantar el precio de tablero, y cuando lo haga, va a cambiar cada precio de las islas.” (un mandadero del Piso de la Aguja)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una carga tiene que cruzar dos regiones y llegar antes de que baje el precio, y un convoy es demasiado lento.",
+     "Los Tesoreros quieren a alguien a bordo de un barco cuyo dueño lo aseguró por el doble de lo que vale.",
+     "Al convoy de un [[Contraalmirante|Rear Admiral]] le falta una escolta, y el barco del grupo está armado.",
+     "Un factor necesita pruebas de dónde se clasificó de verdad una carga.",
+     "Una Bandera quiere tierra alta en una isla antes de la Marea Rey, y el dueño de la isla no quiere vender."
+    ]
+   }
+  ],
+  "title": "Los grandes flujos"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
