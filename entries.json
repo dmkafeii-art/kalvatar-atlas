@@ -32403,15 +32403,51 @@
     "paragraphs": [
      "“Before you could chalk a tide” means when you were very young."
     ]
+   },
+   {
+    "title": "Chalk-That-Stays",
+    "paragraphs": [
+     "Among the islands’ small magics is Chalk-That-Stays, which keeps a child’s chalk drawing until the third rain. It is called the Chalk Tide’s oldest friend: a harbor-step mark made with it outlasts the spring tides, and the children who learn it first are the envy of the steps."
+    ]
+   },
+   {
+    "title": "Toward the King Tide",
+    "paragraphs": [
+     "Roughly every third year the two moons and Ors come into line, the King Tide comes, and the sea comes ashore for three days. The marks on the steps climb toward it for months beforehand, and a town’s children watch their chalk climb with the same attention the Tidecallers give their charts."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A party in a harbor town at dawn will see the children on the steps, and anyone who wants to know how high the tide ran this morning, or the morning before, only has to look. The chalk is the best tide-table in town, and the most honest."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Kept in",
+    "the harbor towns"
+   ],
+   [
+    "Every",
+    "morning, at high water"
+   ],
+   [
+    "Leads up to",
+    "the King Tide"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
    "two-moons-and-the-tides",
-   "tide-anemone"
+   "tide-anemone",
+   "king-tide"
   ],
+  "epigraph": {
+   "quote": "Mine’s highest! Mine’s highest! The sea came up to mine!",
+   "by": "a child on the harbor steps at Saltreach"
+  },
   "translations": {
    "es": "complete"
   }
@@ -32436,12 +32472,45 @@
     "paragraphs": [
      "Taking a coin from a lintel is the pettiest theft in the islands, and the unluckiest."
     ]
+   },
+   {
+    "title": "Paid true",
+    "paragraphs": [
+     "Some rows fill in a month and some take the whole year. A household whose row is still short at the year’s end is not shamed for it; the street notices, and visits more. The coins stay on the lintel after the supper, darkening over the years, and an old house can be told by the green on its doorframe."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A traveler invited into a new home in its first year is expected to leave a Bit on the lintel, and remembered kindly for it. A thief who takes one is remembered too: the islands say the luck of every house that coin was given to goes with it."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Coin",
+    "one copper Bit per visitor"
+   ],
+   [
+    "For",
+    "a new household, through its first year"
+   ],
+   [
+    "When it is full",
+    "the house is paid true, and throws a supper"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
-  "related": [],
+  "related": [
+   "coins-and-prices",
+   "sill",
+   "naming-spoon"
+  ],
+  "epigraph": {
+   "quote": "A Bit for the lintel. Welcome to the street.",
+   "by": "what every first-year visitor says, in some words or other"
+  },
   "translations": {
    "es": "complete"
   }
@@ -32831,12 +32900,40 @@
     "paragraphs": [
      "“Someone paid my first bread” means I owe this town, and I know it."
     ]
+   },
+   {
+    "title": "Who pays",
+    "paragraphs": [
+     "Regulars leave a coin with the innkeeper and say only \"for the next one off a ship\", and the innkeeper keeps it in a cup behind the bar that nobody else touches. In a busy port the cup is never empty. An innkeeper whose first-bread cup runs dry will pay the next one out of her own pocket rather than say so."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A party that comes ashore in a new port finds its first meal paid, and is never told by whom. Sooner or later one of them will be the regular at the bar, watching a stranger come in off a ship, and the islands expect them to know what to do."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Kept in",
+    "every port of the islands"
+   ],
+   [
+    "Paid",
+    "forward, never back"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
-  "related": [],
+  "related": [
+   "the-keeping",
+   "sill"
+  ],
+  "epigraph": {
+   "quote": "It’s been seen to. Eat.",
+   "by": "a Silverport innkeeper, the whole of the conversation"
+  },
   "translations": {
    "es": "complete"
   }
@@ -32861,14 +32958,50 @@
     "paragraphs": [
      "“Start with the worst roof” is island shorthand for doing the right thing in the right order."
     ]
+   },
+   {
+    "title": "The darning spider",
+    "paragraphs": [
+     "The darning spider is the companion of the Mending. The street starts with the worst roof, and the spider starts with the worst sleeve: it mends the largest tear in the house first, and the smaller ones after."
+    ]
+   },
+   {
+    "title": "How a street decides",
+    "paragraphs": [
+     "Nobody decides. The first neighbor out after the storm walks the street, and the others follow, and by the time they reach the worst-hit house there are ladders and a crowd. Shipwrights and roofers who are paid all year for the same work do it for nothing that morning, and no one would think of offering them a coin."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A party in a harbor town after a storm will find the whole street at one house, and an extra pair of hands is welcome. A traveler who walks past the work to see to their own business has not broken any law, and will not be served in that street’s tavern for a while."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "When",
+    "the morning after every storm"
+   ],
+   [
+    "Order",
+    "the worst-hit house first, then the next-worst"
+   ],
+   [
+    "Companion",
+    "the darning spider"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
-   "darning-spider"
+   "darning-spider",
+   "the-keeping"
   ],
+  "epigraph": {
+   "quote": "Ours can wait. Theirs has a baby in it.",
+   "by": "a Goldwind roofer, the morning after a storm"
+  },
   "translations": {
    "es": "complete"
   }
@@ -33014,14 +33147,50 @@
      "“We still have salt between us” means this is not over, and we owe each other a meal.",
      "To throw away your salt is the gentlest way to end a friendship, and the saddest."
     ]
+   },
+   {
+    "title": "The Drowning Mother’s",
+    "paragraphs": [
+     "The Salt Promise belongs to the Drowning Mother, the Aspect of Water, to whom the islands bring salt so that she will not take the boat. Sailors say a pinch of promise-salt in a pocket is a small prayer that the sea will let them come back and keep it."
+    ]
+   },
+   {
+    "title": "The promise doves",
+    "paragraphs": [
+     "A pair of promise doves, raised in the same nest, is sometimes given with a Salt Promise, one to each keeper. Each dove always knows where its mate is, and a keeper who breaks the promise finds their dove gone, flown to the other."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A party member who makes a Salt Promise with someone before a voyage has a reason to come back, and a meal waiting when they do. A keeper who opens the cloth years later and finds the salt still dry takes it as a good sign, and one who finds it wet does not say so."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Made",
+    "before a long parting"
+   ],
+   [
+    "Kept",
+    "a pinch of salt each, from the same cellar, folded in a cloth"
+   ],
+   [
+    "Belongs to",
+    "the Drowning Mother"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
-   "promise-doves"
+   "promise-doves",
+   "drowning-mother"
   ],
+  "epigraph": {
+   "quote": "Keep it dry. I’ll see you at the pot.",
+   "by": "a sailor’s farewell, as the Frontier says it"
+  },
   "translations": {
    "es": "complete"
   }
@@ -33083,15 +33252,53 @@
     "paragraphs": [
      "“The sill provides” is said of any small kindness nobody asked for."
     ]
+   },
+   {
+    "title": "The Open Sill Night",
+    "paragraphs": [
+     "Castellyn’s symbol is an open door with bread upon the sill, and his feast is the Open Sill Night, on Halvenir 30th, when every household leaves its surplus on the windowsill for anyone who needs it. It falls at the end of the harvest month, when the larders are fullest, and the poor of every port eat better that night than any other night of the year."
+    ]
+   },
+   {
+    "title": "In a hard year",
+    "paragraphs": [
+     "In a famine the sills go empty first, and the islands say Khagun, who empties the sill, has come to town. A street remembers, for a lifetime, the house whose sill was never bare that year, and it remembers the house that put up shutters."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A traveler who takes from a sill takes nothing that was not meant for them, and owes nothing. A traveler who fills one, with a fish, a loaf, or a mended shirt, has done what the islands think of as the first decent thing a stranger can do. Lantern mice are won with the Sill: three nights of a little food beside a covered lamp, and on the fourth there is a mouse in the window."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Kept",
+    "everywhere a window faces the street"
+   ],
+   [
+    "God",
+    "Castellyn, the Open Hearth"
+   ],
+   [
+    "Feast",
+    "the Open Sill Night, Halvenir 30th"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
    "lantern-mouse",
-   "hundred-and-fifty-ways"
+   "hundred-and-fifty-ways",
+   "khagun-the-rotmother",
+   "calendar",
+   "the-keeping"
   ],
+  "epigraph": {
+   "quote": "Take the boots. He outgrew them, and your boy hasn’t grown into them yet.",
+   "by": "a Goldwind fishwife, to a neighbor at her sill"
+  },
   "translations": {
    "es": "complete"
   }
@@ -33115,14 +33322,52 @@
     "paragraphs": [
      "“We wintered together” is a claim nobody refuses. It means a plate at the table and a bed by the fire, asked for once in twenty years and given without a question."
     ]
+   },
+   {
+    "title": "The Long Night",
+    "paragraphs": [
+     "The custom is oldest on the ice. On the Long Night, Okram 18th, the hold-folk of the Icy Expanse gather in one hall and share a single fire until the dawn returns, and no one is left out. Oorah, the far south’s goddess of collective survival, is the goddess of families who winter together, and Castellyn’s open door is said to keep the winter-kin alive."
+    ]
+   },
+   {
+    "title": "No token",
+    "paragraphs": [
+     "Winter-kin carry nothing to prove it: no ring, no paper, no mark. The claim is taken on the word, which is why a false one is the lowest lie the islands know. Among a people whose family may be a crew, a Lodge, or six strangers who wintered together, it is one of the ways a family is made; the passing of the irons is another."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A party that survives a storm-season, a siege, or a long winter under one roof is winter-kin to whoever sheltered with them, and the islands will treat it so. A stranger who says \"we wintered together\", years later, to one of them, is asking for a plate and a bed, once, and expects to get it."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Made by",
+    "a Long Night, a storm-season, or a siege under one roof"
+   ],
+   [
+    "Lasts",
+    "for life, and for the children"
+   ],
+   [
+    "Goddess",
+    "Oorah, of collective survival"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
-   "festivals-of-the-ice"
+   "festivals-of-the-ice",
+   "oorah",
+   "the-keeping",
+   "icy-expanse"
   ],
+  "epigraph": {
+   "quote": "We wintered together. That’s the whole of it.",
+   "by": "a Frosthold hold-wife, setting a place for a stranger"
+  },
   "translations": {
    "es": "complete"
   }

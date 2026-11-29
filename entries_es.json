@@ -19239,7 +19239,7 @@
    {
     "title": "La costumbre",
     "paragraphs": [
-     "Cada mañana, en los pueblos de puerto, los niños bajan corriendo a las escaleras del puerto y marcan con tiza la línea de pleamar, con el día al lado. Ven sus propias marcas subir y bajar, y subir más hacia la [[Marea Rey|King Tide]], y así aprenden las lunas.",
+     "Cada mañana, en los pueblos de puerto, los niños bajan corriendo a las escaleras del puerto y marcan con tiza la línea de pleamar, con el día al lado. Ven sus propias marcas subir y bajar, y subir más hacia la Marea Rey, y así aprenden las lunas.",
      "Un pueblo donde los niños todavía marcan la marea es un pueblo que les está enseñando a los suyos."
     ]
    },
@@ -19248,9 +19248,44 @@
     "paragraphs": [
      "“De antes de que supieras marcar una marea” quiere decir de cuando eras muy chico."
     ]
+   },
+   {
+    "title": "La Tiza que Dura",
+    "paragraphs": [
+     "Entre las magias chicas de las islas está la Tiza que Dura, que conserva el dibujo de tiza de un niño hasta la tercera lluvia. Le dicen la amiga más vieja de la [[Marea de Tiza|Chalk Tide]]: una marca hecha con ella en las escaleras del puerto dura más que las mareas vivas, y los niños que la aprenden primero son la envidia de las escaleras."
+    ]
+   },
+   {
+    "title": "Hacia la Marea Rey",
+    "paragraphs": [
+     "Más o menos cada tres años, las dos lunas y Ors se ponen en línea, llega la Marea Rey y el mar entra en tierra durante tres días. Las marcas de las escaleras suben hacia ella durante meses, y los niños de un pueblo miran subir su tiza con la misma atención con que los [[Llamamareas|Tidecallers]] miran sus cartas."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un grupo que está en un pueblo de puerto al alba va a ver a los niños en las escaleras, y quien quiera saber hasta dónde subió la marea esta mañana, o la de ayer, solo tiene que mirar. La tiza es la mejor tabla de mareas del pueblo, y la más honesta."
+    ]
    }
   ],
-  "facts": []
+  "epigraph": {
+   "quote": "¡La mía es la más alta! ¡La mía es la más alta! ¡El mar llegó hasta la mía!",
+   "by": "un niño en las escaleras del puerto de Confín de Sal"
+  },
+  "facts": [
+   [
+    "Se guarda en",
+    "los pueblos de puerto"
+   ],
+   [
+    "Cada",
+    "cada mañana, con la pleamar"
+   ],
+   [
+    "Lleva hacia",
+    "la [[Marea Rey|King Tide]]"
+   ]
+  ]
  },
  "door-coins": {
   "gloss": "Door Coins",
@@ -19261,7 +19296,7 @@
    {
     "title": "La costumbre",
     "paragraphs": [
-     "Cada visitante de una casa nueva, durante su primer año, deja una sola [[Ola|Bit]] de cobre en el dintel de la puerta. Cuando la fila de monedas va de un lado al otro, la casa está bien pagada: asentada, con suerte, y parte de la calle como se debe.",
+     "Cada visitante de una casa nueva, durante su primer año, deja una sola Ola de cobre en el dintel de la puerta. Cuando la fila de monedas va de un lado al otro, la casa está bien pagada: asentada, con suerte, y parte de la calle como se debe.",
      "Entonces la familia invita a cenar a todos los que tienen una moneda ahí arriba."
     ]
    },
@@ -19270,9 +19305,38 @@
     "paragraphs": [
      "Sacar una moneda de un dintel es el robo más mezquino de las islas, y el que trae peor suerte."
     ]
+   },
+   {
+    "title": "Pagada de verdad",
+    "paragraphs": [
+     "Algunas filas se llenan en un mes y otras tardan el año entero. Una casa cuya fila todavía está corta al terminar el año no pasa vergüenza por eso; la calle se da cuenta, y la visita más. Las monedas se quedan en el dintel después de la cena, oscureciéndose con los años, y una casa vieja se reconoce por el verde de su marco."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un viajero al que invitan a una casa nueva durante su primer año tiene que dejar una Ola en el dintel, y lo recuerdan con cariño por eso. Al ladrón que se lleva una también lo recuerdan: las islas dicen que con esa moneda se va la suerte de cada casa a la que se la dieron."
+    ]
    }
   ],
-  "facts": []
+  "epigraph": {
+   "quote": "Una Ola para el dintel. Bienvenido a la calle.",
+   "by": "lo que dice cada visita del primer año, con unas palabras u otras"
+  },
+  "facts": [
+   [
+    "Moneda",
+    "una [[Ola|Bit]] de cobre por visita"
+   ],
+   [
+    "Para",
+    "una casa nueva, durante su primer año"
+   ],
+   [
+    "Cuando se llena",
+    "la casa queda pagada de verdad, y da una cena"
+   ]
+  ]
  },
  "festivals-everywhere": {
   "gloss": "Festivals Everywhere",
@@ -19570,9 +19634,34 @@
     "paragraphs": [
      "“Alguien pagó mi primer pan” quiere decir: le debo a este pueblo, y lo sé."
     ]
+   },
+   {
+    "title": "Quién paga",
+    "paragraphs": [
+     "Los parroquianos le dejan una moneda al posadero y solo dicen \"para el próximo que baje de un barco\", y el posadero la guarda en una taza detrás de la barra que nadie más toca. En un puerto con mucho movimiento, la taza nunca está vacía. Una posadera a la que se le vacía la taza del primer pan paga al siguiente de su propio bolsillo antes que decirlo."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un grupo que baja a tierra en un puerto nuevo encuentra su primera comida pagada, y nunca le dicen quién la pagó. Tarde o temprano uno de ellos va a ser el parroquiano de la barra que mira entrar a un desconocido recién bajado de un barco, y las islas esperan que sepa qué hacer."
+    ]
    }
   ],
-  "facts": []
+  "epigraph": {
+   "quote": "Ya está pagado. Come.",
+   "by": "una posadera de Puerto Plata, toda la conversación"
+  },
+  "facts": [
+   [
+    "Se guarda en",
+    "todos los puertos de las islas"
+   ],
+   [
+    "Se paga",
+    "hacia adelante, nunca hacia atrás"
+   ]
+  ]
  },
  "mending": {
   "gloss": "The Mending",
@@ -19592,9 +19681,44 @@
     "paragraphs": [
      "“Empieza por el peor techo” es la manera corta que tienen las islas de decir hacer lo correcto en el orden correcto."
     ]
+   },
+   {
+    "title": "La araña zurcidora",
+    "paragraphs": [
+     "La araña zurcidora es la compañera del Remiendo. La calle empieza por el peor techo, y la araña empieza por la peor manga: zurce primero el desgarrón más grande de la casa, y después los chicos."
+    ]
+   },
+   {
+    "title": "Cómo decide una calle",
+    "paragraphs": [
+     "Nadie decide. El primer vecino que sale después de la tormenta recorre la calle, los demás lo siguen, y cuando llegan a la casa más dañada ya hay escaleras y gente. Los carpinteros de ribera y los techadores a los que les pagan todo el año por ese mismo trabajo lo hacen gratis esa mañana, y a nadie se le ocurriría ofrecerles una moneda."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un grupo que está en un pueblo de puerto después de una tormenta va a encontrar a toda la calle en una sola casa, y un par de manos más siempre se agradece. El viajero que pasa de largo junto al trabajo para atender sus propios asuntos no rompió ninguna ley, y por un tiempo no lo van a atender en la taberna de esa calle."
+    ]
    }
   ],
-  "facts": []
+  "epigraph": {
+   "quote": "El nuestro puede esperar. En el de ellos hay un bebé.",
+   "by": "un techador de Ventoro, la mañana después de una tormenta"
+  },
+  "facts": [
+   [
+    "Cuándo",
+    "la mañana después de cada tormenta"
+   ],
+   [
+    "Orden",
+    "primero la casa más dañada, después la siguiente"
+   ],
+   [
+    "Compañera",
+    "la araña zurcidora"
+   ]
+  ]
  },
  "merrin-games": {
   "gloss": "The Merrin Games",
@@ -19687,7 +19811,24 @@
   "subtitle": "La promesa de volver a compartir la mesa",
   "summary": "Antes de una larga despedida, dos personas guardan cada una una pizca de sal del mismo salero. Cuando vuelven a verse, las dos van a la misma olla.",
   "title": "La Promesa de Sal",
-  "facts": [],
+  "epigraph": {
+   "quote": "Cuídala de la humedad. Nos vemos en la olla.",
+   "by": "la despedida de un marinero, como la dice la Frontera"
+  },
+  "facts": [
+   [
+    "Se hace",
+    "antes de una separación larga"
+   ],
+   [
+    "Se guarda",
+    "una pizca de sal cada uno, del mismo salero, doblada en un paño"
+   ],
+   [
+    "Pertenece a",
+    "la [[Madre que Ahoga|Drowning Mother]]"
+   ]
+  ],
   "sections": [
    {
     "title": "La costumbre",
@@ -19700,6 +19841,24 @@
     "paragraphs": [
      "“Todavía tenemos sal entre nosotros” quiere decir esto no se acabó, y nos debemos una comida.",
      "Tirar tu sal es la manera más suave de terminar una amistad, y la más triste."
+    ]
+   },
+   {
+    "title": "De la Madre que Ahoga",
+    "paragraphs": [
+     "La [[Promesa de Sal|Salt Promise]] pertenece a la Madre que Ahoga, el Aspecto del Agua, a quien las islas le llevan sal para que no se lleve el barco. Los marineros dicen que una pizca de sal de promesa en el bolsillo es una oración chica para que el mar los deje volver a cumplirla."
+    ]
+   },
+   {
+    "title": "Las palomas de la promesa",
+    "paragraphs": [
+     "A veces, con una Promesa de Sal, se regala un par de palomas de la promesa criadas en el mismo nido, una para cada quien. Cada paloma sabe siempre dónde está su pareja, y quien rompe la promesa se encuentra con que su paloma se fue, volando hacia la otra persona."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un integrante del grupo que hace una Promesa de Sal con alguien antes de un viaje tiene una razón para volver, y una comida esperándolo cuando vuelva. Quien abre el paño años después y encuentra la sal todavía seca lo toma como buena señal, y quien la encuentra húmeda no lo dice."
     ]
    }
   ]
@@ -19743,9 +19902,44 @@
     "paragraphs": [
      "“El alféizar provee” se dice de cualquier pequeña bondad que nadie pidió."
     ]
+   },
+   {
+    "title": "La Noche del Alféizar Abierto",
+    "paragraphs": [
+     "El símbolo de Castellyn es una puerta abierta con pan en el alféizar, y su fiesta es la Noche del Alféizar Abierto, el 30 de Halvenir, cuando cada casa deja lo que le sobra en la ventana para quien lo necesite. Cae al final del mes de la cosecha, cuando las despensas están más llenas, y esa noche los pobres de cada puerto comen mejor que cualquier otra noche del año."
+    ]
+   },
+   {
+    "title": "En un año duro",
+    "paragraphs": [
+     "En una hambruna, los alféizares son lo primero que se vacía, y las islas dicen que llegó al pueblo Khagun, la que vacía el alféizar. Una calle recuerda toda la vida la casa cuyo alféizar nunca estuvo vacío ese año, y recuerda la casa que cerró los postigos."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un viajero que toma de un alféizar no toma nada que no fuera para él, y no debe nada. Un viajero que llena uno, con un pescado, un pan o una camisa remendada, hizo lo que las islas consideran lo primero decente que puede hacer un forastero. Los ratones farol se ganan con el Alféizar: tres noches de un poco de comida junto a una lámpara tapada, y a la cuarta hay un ratón en la ventana."
+    ]
    }
   ],
-  "facts": []
+  "epigraph": {
+   "quote": "Llévate las botas. A él ya le quedan chicas, y a tu niño todavía no le quedan.",
+   "by": "una pescadera de Ventoro, a una vecina, en su alféizar"
+  },
+  "facts": [
+   [
+    "Dónde se guarda",
+    "en todas partes donde una ventana da a la calle"
+   ],
+   [
+    "Dios",
+    "Castellyn, el [[Hogar Abierto|Open Hearth]]"
+   ],
+   [
+    "Fiesta",
+    "la Noche del Alféizar Abierto, el 30 de Halvenir"
+   ]
+  ]
  },
  "winter-kin": {
   "gloss": "Winter-kin",
@@ -19756,7 +19950,7 @@
    {
     "title": "La costumbre",
     "paragraphs": [
-     "Los que se refugian bajo un mismo techo durante una [[Larga Noche|Long Night]], una temporada de tormentas o un asedio se cuentan como parientes de por vida. Los parientes de invierno van a las bodas y a los funerales del otro como familia, y sus hijos se dicen primos."
+     "Los que se refugian bajo un mismo techo durante una Larga Noche, una temporada de tormentas o un asedio se cuentan como parientes de por vida. Los parientes de invierno van a las bodas y a los funerales del otro como familia, y sus hijos se dicen primos."
     ]
    },
    {
@@ -19764,9 +19958,44 @@
     "paragraphs": [
      "“Invernamos juntos” es una petición que nadie rechaza. Quiere decir un plato en la mesa y una cama junto al fuego, pedidos una vez en veinte años y dados sin una pregunta."
     ]
+   },
+   {
+    "title": "La Larga Noche",
+    "paragraphs": [
+     "La costumbre es más vieja en el hielo. En la Larga Noche, el 18 de Okram, la gente de los bastiones de la [[Extensión Helada|Icy Expanse]] se junta en una sola sala y comparte un solo fuego hasta que vuelve el alba, y no se deja afuera a nadie. Oorah, la diosa de la supervivencia colectiva del extremo sur, es la diosa de las familias que pasan el invierno juntas, y se dice que la puerta abierta de Castellyn mantiene vivos a los parientes de invierno."
+    ]
+   },
+   {
+    "title": "Sin prenda",
+    "paragraphs": [
+     "Los parientes de invierno no llevan nada que lo pruebe: ni anillo, ni papel, ni marca. El reclamo se acepta por la palabra, y por eso uno falso es la mentira más baja que conocen las islas. En un pueblo donde la familia puede ser una tripulación, una [[Logia|Lodge]] o seis desconocidos que pasaron el invierno juntos, es una de las maneras en que se hace una familia; el paso de los hierros es otra."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un grupo que sobrevive una temporada de tormentas, un asedio o un invierno largo bajo un mismo techo queda como pariente de invierno de quienes se refugiaron con él, y las islas lo van a tratar así. Un desconocido que, años después, le dice \"pasamos el invierno juntos\" a uno de ellos está pidiendo un plato y una cama, una vez, y espera recibirlos."
+    ]
    }
   ],
-  "facts": []
+  "epigraph": {
+   "quote": "Pasamos el invierno juntos. Eso es todo.",
+   "by": "la mujer de un bastión de Bastión de Escarcha, poniéndole un plato a un forastero"
+  },
+  "facts": [
+   [
+    "Se hace con",
+    "una [[Larga Noche|Long Night]], una temporada de tormentas o un asedio bajo un mismo techo"
+   ],
+   [
+    "Dura",
+    "toda la vida, y también para los hijos"
+   ],
+   [
+    "Diosa",
+    "Oorah, la de la supervivencia colectiva"
+   ]
+  ]
  },
  "ascendants-war": {
   "gloss": "The Ascendant's War",
