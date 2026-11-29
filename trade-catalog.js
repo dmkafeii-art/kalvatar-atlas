@@ -1,6 +1,7 @@
 /* Regional trade and retail references for Adventurers. Prices are in Bits, in
    Frontier / Heartland / South / Ice order. Ranges use [low, high] and a null
-   upper bound means "and up". Missing quotes are null. Flows list documented
+   upper bound means "and up". Missing quotes are null. A reference uses the
+   same format but is not assigned to a region. Flows list documented
    regional imports and exports, including trade via the Gate and Coral Courts. */
 'use strict';
 window.KalvatarTradeCatalog = (() => {
@@ -9,7 +10,7 @@ window.KalvatarTradeCatalog = (() => {
   {id:'black-ale', name:['Ironfort black ale','Cerveza negra de Fuerte de Hierro'], aliases:['beer','ale'], prices:[1,[2,3],null,null], source:'trade-of-the-northern-frontier'},
   {id:'heather-ale', name:['Tarvan heather ale','Cerveza de brezo tarvana'], aliases:['beer','ale'], source:'trade-of-the-northern-frontier'},
   {id:'honey', name:['Honey','Miel'], source:'food-of-the-islands', note:['Used in Heartland saltknots.','Se usa en los nudos de sal del Corazón Central.']},
-  {id:'nails', name:['Iron nails','Clavos de hierro'], aliases:['nail','clavos','clavo','hardware','ferretería'], source:'coins-and-prices', note:['Used in barter on the outer Frontier.','Se usan para el trueque en la Frontera exterior.']},
+  {id:'nails', name:['Iron nails','Clavos de hierro'], aliases:['nail','clavos','clavo','hardware','ferretería'], source:'trade-of-the-northern-frontier', note:['Used in barter on the outer Frontier, where a night’s lodging can cost one nail.','Se usan para el trueque en la Frontera exterior, donde una noche de posada puede costar un clavo.']},
   {id:'riding-horse', name:['Riding horse','Caballo de silla'], aliases:['horses','caballos','mount','mounts','montura','monturas'], prices:[600,[800,1000],null,null], source:'trade-of-the-northern-frontier', place:['Northreach studs and Goldwind','Criaderos de Confín del Norte y Ventoro']},
   {id:'warhorse', name:['Faust warhorse','Caballo de guerra Faust'], aliases:['horses','caballos','warhorses','war horse','war horses'], prices:[4000,[6000,10000],null,null], source:'trade-of-the-northern-frontier', place:['Faust remounts and Goldwind','Remontas de los Faust y Ventoro']},
   {id:'timber', aliases:['wood','lumber','madera','beam','beams','viga','vigas']},
@@ -96,7 +97,7 @@ window.KalvatarTradeCatalog = (() => {
   {id:'lamp', name:['Lamps and lanterns','Lámparas y faroles'], aliases:['lamp','lantern','lámpara','farol'], source:'trade-of-the-central-heartland'},
   {id:'harbor-light', name:['Harbor-light','Luz de puerto'], aliases:['lighthouse','faro','lantern','farol'], prices:[null,20000,null,null], source:'trade-of-the-central-heartland'},
   {id:'books', name:['Book','Libro'], aliases:['books','libros'], prices:[null,[100,1000],null,null], quotes:{2:['Twice the Goldwind price','El doble del precio de Ventoro']}, source:'trade-of-the-central-heartland'},
-  {id:'broadsheets', name:['Broadsheets','Hojas impresas'], source:'trade-of-the-central-heartland'},
+  {id:'broadsheets', name:['Inkers’ Circle broadsheet','Hoja impresa del Círculo de los Entintadores'], aliases:['broadsheets','hojas impresas'], reference:1, source:'inkers-circle'},
   {id:'chart', name:['Printed chart','Carta de navegación impresa'], aliases:['maps','mapas','chart','charts'], prices:[null,500,null,null], source:'trade-of-the-central-heartland'},
   {id:'star-chart', name:['Star charts','Cartas estelares'], source:'trade-of-the-central-heartland'},
   {id:'lens', name:['Lenses','Lentes'], source:'trade-of-the-central-heartland'},
@@ -110,14 +111,46 @@ window.KalvatarTradeCatalog = (() => {
   {id:'krysta-raw', name:['Raw Krysta','Krysta en bruto'], quotes:{1:['Broker’s price plus the Registry’s tenth','Precio del corredor más el diezmo del Registro'],2:['Broker’s price plus the Registry’s tenth','Precio del corredor más el diezmo del Registro']}, source:'trade-of-the-southern-wilds'},
   {id:'krysta-worked', name:['Registered Krysta, a refined focus','Krysta registrada, un foco refinado'], aliases:['worked Krysta','Krysta labrada'], prices:[null,[5000,30000],null,null], quotes:{0:['Heartland price plus the Gate-Tithe','Precio del Corazón más el diezmo de la Puerta']}, source:'trade-of-the-central-heartland'},
   {id:'charms', name:['Small charms and workings','Encantos y artificios pequeños'], aliases:['charms','magic items','objetos mágicos'], prices:[null,[5000,10000],null,null], source:'trade-of-the-central-heartland'},
-  {id:'stormglass', name:['Stormglass','Vidrio de tormenta'], prices:[null,[500,5000],null,null], source:'luxuries-of-the-isles', place:['Stormreach','Confín de Tormentas']}
+  {id:'stormglass', name:['Stormglass','Vidrio de tormenta'], prices:[null,[500,5000],null,null], source:'luxuries-of-the-isles', place:['Stormreach','Confín de Tormentas']},
+
+  // Additional retail and livestock quotes from Volume XXI, cross-checked with the Atlas.
+  {id:'goat', name:['Goat','Cabra'], aliases:['goats','cabras','livestock','ganado'], prices:[10,null,50,null], source:'field-mine-and-herd', place:['The Frontier and Jakupur','La Frontera y Jakupur']},
+  {id:'cluckmaw', name:['Cluckmaw or hen','Faucecloca o gallina'], aliases:['pokok','chicken','hens','fowl','pollo','gallinas','livestock','ganado'], prices:[null,null,[1,2],null], source:'cluckmaw'},
+  {id:'loamback', name:['Loamback trained to harness','Lomogreda entrenado para tiro'], aliases:['mokun','livestock','ganado','saurian','saurio'], prices:[null,null,10000,null], source:'loamback'},
+  {id:'swordtooth', name:['Trained Swordtooth war-mount','Dientespada entrenado para guerra'], aliases:['azarox','mount','montura','saurian','saurio'], prices:[null,null,[10000,30000],null], source:'swordtooth', note:['Double under the Sukuun mark.','El doble con la marca Sukuun.']},
+  {id:'swiftcrest-racer', name:['Ordinary Swiftcrest racer','Crestaveloz de carreras común'], aliases:['sissix','mount','montura','saurian','saurio'], prices:[null,null,15000,null], source:'sunspine-run', place:['Jakupur','Jakupur']},
+  {id:'domestic-auroc', name:['Domestic auroc','Auroc doméstico'], aliases:['aurocs','livestock','ganado'], reference:[15000,30000], source:'aurocs'},
+  {id:'counting-jackdaw', name:['Counting jackdaw','Grajilla contadora'], reference:[300,1000], source:'counting-jackdaw', note:['The Pocchin keep the best birds.','Los pocchin se quedan con las mejores aves.']},
+  {id:'grommoth-cheese', name:['Grommoth cheese','Queso de grommoth'], aliases:['dairy','lácteos'], source:'grommoth'},
+  {id:'roof-goat-cheese', name:['Roof-goat cheese','Queso de cabra de tejado'], aliases:['goat cheese','dairy','lácteos'], source:'roof-goats'},
+  {id:'sweetbitter', name:['Sweetbitter, cacao and jungle honey','Dulceamargo, cacao y miel de selva'], aliases:['candy','dulce'], source:'food-of-the-islands'},
+  {id:'harbor-rope', name:['Harbor-made rope, fifty feet','Cuerda de puerto, cincuenta pies'], reference:10, source:'crafts-and-guilds'},
+  {id:'proof-rope', name:['Proof-made rope, fifty feet','Cuerda de gremio, cincuenta pies'], reference:100, source:'crafts-and-guilds'},
+  {id:'harbor-knife', name:['Harbor-made knife','Cuchillo de puerto'], reference:2, source:'crafts-and-guilds'},
+  {id:'proof-knife', name:['Proof-made knife','Cuchillo de gremio'], reference:200, source:'crafts-and-guilds'},
+  {id:'harbor-lantern', name:['Harbor-made hooded lantern','Farol de puerto con capucha'], reference:5, source:'crafts-and-guilds'},
+  {id:'proof-lantern', name:['Proof-made hooded lantern','Farol de gremio con capucha'], reference:500, source:'crafts-and-guilds'},
+  {id:'oilskin-pack', name:['Oilskin pack','Mochila de lona encerada'], reference:[2,20], source:'crafts-and-guilds', note:['Harbor make to proof make.','De hechura de puerto a hechura de gremio.']},
+  {id:'bedroll', name:['Bedroll and blanket','Petate y manta'], reference:[10,100], source:'crafts-and-guilds', note:['Harbor make to proof make.','De hechura de puerto a hechura de gremio.']},
+  {id:'grappling-hook', name:['Grappling hook','Garfio de escalada'], reference:[20,200], source:'crafts-and-guilds', note:['Harbor make to proof make.','De hechura de puerto a hechura de gremio.']},
+  {id:'waterskin', name:['Waterskin','Odre'], reference:[2,20], source:'crafts-and-guilds', note:['Harbor make to proof make.','De hechura de puerto a hechura de gremio.']},
+  {id:'compass', name:['Compass','Brújula'], reference:2500, source:'crafts-and-guilds'},
+  {id:'boots', name:['Good boots','Botas buenas'], reference:[10,100], source:'crafts-and-guilds', note:['Harbor make to proof make.','De hechura de puerto a hechura de gremio.']},
+  {id:'working-clothes', name:['Oat-and-blue working clothes','Ropa de trabajo de avena y azul'], aliases:['clothing','ropa','shirt','camisa'], reference:5, source:'crafts-and-guilds'},
+  {id:'oilskin-coat', name:['Oilskin coat','Abrigo de lona encerada'], aliases:['coat','abrigo','clothing','ropa'], reference:30, source:'crafts-and-guilds'},
+  {id:'soldiers-sword', name:['Soldier’s sword','Espada de soldado'], reference:1500, source:'coins-and-prices'},
+  {id:'tarvan-horn-bow', name:['Tarvan horn-bow','Arco de cuerno tarvano'], reference:5000, source:'crafts-and-guilds'},
+  {id:'crossbow', name:['Crossbow','Ballesta'], reference:2500, source:'crafts-and-guilds'},
+  {id:'musket', name:['Musket','Mosquete'], aliases:['firearms','armas de fuego'], reference:[6000,12000], source:'crafts-and-guilds'},
+  {id:'free-city-pistol', name:['Free City pistol','Pistola de las Ciudades Libres'], aliases:['firearms','armas de fuego'], reference:[8000,15000], source:'trade-of-the-northern-frontier'},
+  {id:'healing-draught', name:['Lesser healing draught','Poción menor de curación'], aliases:['healing potion','poción curativa','medicina'], reference:5000, source:'coins-and-prices'}
  ];
 
  // This complements the four regional trade entries with the routes through
  // the Coral Courts and Ironfort’s Gate described in The Great Flows.
  const flows = {
   'northern-frontier': {
-   imports:'wine wine-bottle continental-wine coffee coffee-pound brightleaf brightleaf-brick sugar citrus lemon cotton cloth linen grain glass glass-pane lamp books clocks whale-oil whale-oil-pint krysta-worked firearms steel great-auroc silver ambergris'.split(' '),
+   imports:'wine wine-bottle continental-wine coffee coffee-pound brightleaf brightleaf-brick sugar citrus lemon cotton cloth linen grain glass glass-pane lamp books clocks whale-oil whale-oil-pint krysta-worked firearms free-city-pistol steel great-auroc silver ambergris'.split(' '),
    exports:'riding-horse warhorse salt salt-fish furs furs-pelt timber mast-pine iron tartan hornwork heather-ale woad black-ale kellum wool krysta-worked whale-oil ambergris'.split(' ')
   },
   'central-heartland': {
@@ -126,7 +159,7 @@ window.KalvatarTradeCatalog = (() => {
   },
   'southern-wilds': {
    imports:'tools firearms salt wine wine-bottle books cloth glass glass-pane brightleaf brightleaf-brick ice salt-fish riding-horse warhorse iron whale-oil frostcured'.split(' '),
-   exports:'saurians bellowback swiftcrest saurian-meat eggs saurian-hide saurian-teeth plumes feather-cape coffee coffee-pound greymoor-coffee southleaf southleaf-twist sugar cotton cacao cacao-pound jade gold timber ironwood heartcedar cedar-chest sap medicine salve pepper citrus lemon krysta-raw grain'.split(' ')
+   exports:'saurians bellowback swiftcrest swiftcrest-racer saurian-meat eggs saurian-hide saurian-teeth plumes feather-cape coffee coffee-pound greymoor-coffee southleaf southleaf-twist sugar cotton cacao cacao-pound jade gold timber ironwood heartcedar cedar-chest sap medicine salve pepper citrus lemon krysta-raw grain'.split(' ')
   },
   'icy-expanse': {
    imports:'grain timber iron steel wool rope brightleaf brightleaf-brick lamp-glass glass glass-pane medicine salve kellum citrus lemon salt coffee coffee-pound'.split(' '),
@@ -138,7 +171,7 @@ window.KalvatarTradeCatalog = (() => {
   },
   assios: {
    imports:'krysta-worked riding-horse warhorse salt-fish whale-oil ambergris'.split(' '),
-   exports:'steel continental-wine books firearms great-auroc silver'.split(' ')
+   exports:'steel continental-wine books firearms free-city-pistol great-auroc silver'.split(' ')
   }
  };
  return {goods, flows};

@@ -1621,20 +1621,25 @@ window.Adventurers = (() => {
   if(flow.exports.includes(id)) tags.push(t('Export', 'Exportación'));
   return tags.map(tag => `<span class="tr-flow">${tag}</span>`).join(' ');
  }
+ function tradeMoney(price) {
+  if(!Array.isArray(price)) return price === 0 ? t('Free', 'Gratis') : bitsCoin(price);
+  const [low, high] = price;
+  if(high == null) return t(`From ${bitsCoin(low)}`, `Desde ${bitsCoin(low)}`);
+  const [step, unit] = low % 100 === 0 && high % 100 === 0 ? [100, t('Anchors', 'Anclas')]
+   : low % 10 === 0 && high % 10 === 0 ? [10, t('Tides', 'Mareas')] : [1, t('Bits', 'Olas')];
+  return `${trNum(low / step)}–${trNum(high / step)} ${unit}`;
+ }
  function tradeQuote(good, i) {
   if(good.quotes?.[i]) return L(good.quotes[i]);
   const price = good.prices?.[i];
-  if(price == null) return t('No price listed', 'Sin precio registrado');
-  if(!Array.isArray(price)) return price === 0 ? t('Free', 'Gratis') : bitsCoin(price);
-  const [low, high] = price;
-  return high == null ? t(`From ${bitsCoin(low)}`, `Desde ${bitsCoin(low)}`) : `${bitsCoin(low)} – ${bitsCoin(high)}`;
+  return price == null ? t('No price listed', 'Sin precio registrado') : tradeMoney(price);
  }
  function tradePriceResults() {
   const query = tradeSearchText(tr.query);
   if(!query && !tr.browse) return '';
   const regions = data.trade.regions.map(region => tradeRegionIds[region]);
   const matches = tradeIndex().map(good => {
-   const rank = query ? tradeSearchRank(query, [...good.name, ...(good.aliases || []), good.id]) : 1;
+   const rank = !query ? 1 : tradeSearchText(good.id) === query ? 4 : tradeSearchRank(query, [...good.name, ...(good.aliases || [])]);
    return {good, rank: rank || (tradeSearchRank(query, good.related || []) ? 0.5 : 0)};
   }).filter(match => match.rank).sort((a, b) => b.rank - a.rank || L(a.good.name).localeCompare(L(b.good.name)));
   if(!matches.length) return `<p class="adv-hint">${t('No goods match that search.', 'No hay mercancías que coincidan con la búsqueda.')}</p>`;
@@ -1642,11 +1647,12 @@ window.Adventurers = (() => {
   const rows = matches.map(({good, rank}) => {
    const source = `<a href="#entry/${h(good.source || 'the-great-flows')}">${h(L(good.place) || t('Atlas source', 'Fuente del Atlas'))}</a>`;
    const note = rank === 0.5 ? L(good.relatedNote) : L(good.note);
+   const reference = good.reference == null ? '' : `<span class="adv-meta">${t('Reference price', 'Precio de referencia')} · ${h(tradeMoney(good.reference))}</span>`;
    const extra = [['coral', t('Coral Courts', 'Cortes de Coral')], ['assios', 'Assios']].map(([region, label]) => {
     const tags = tradeFlowTags(good.id, region);
     return tags ? `<span class="adv-meta">${label} · ${tags}</span>` : '';
    }).join('');
-   return `<tr><th scope="row">${h(cap1(L(good.name)))}<span class="adv-meta">${source}${good.open ? ' · ' + t('Includes estimates', 'Incluye estimaciones') : ''}</span>${note ? `<span class="adv-meta">${h(note)}</span>` : ''}${extra}</th>${regions.map((region, i) => {
+   return `<tr><th scope="row">${h(cap1(L(good.name)))}${reference}<span class="adv-meta">${source}${good.open ? ' · ' + t('Includes estimates', 'Incluye estimaciones') : ''}</span>${note ? `<span class="adv-meta">${h(note)}</span>` : ''}${extra}</th>${regions.map((region, i) => {
     const tags = tradeFlowTags(good.id, region);
     return `<td data-label="${h(headers[i])}"><span>${h(tradeQuote(good, i))}${tags ? `<span class="tr-flow-list">${tags}</span>` : ''}</span></td>`;
    }).join('')}</tr>`;
