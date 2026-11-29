@@ -31344,7 +31344,7 @@
      "Cada jugador voltea la carta de arriba de su propio mazo.",
      "El que perdió la ronda anterior dice qué número cuenta. En la primera ronda lo dice el jugador más joven.",
      "El número más alto se lleva las dos cartas. Un empate vuelve debajo de cada mazo.",
-     "El primero en ganar cinco rondas gana el juego. Los niños juegan a quedarse con las cartas. Los estibadores juegan por [[Olas|Bits]]."
+     "El primero en ganar cinco rondas gana el juego. Los niños juegan a quedarse con las cartas. Los estibadores juegan por Olas."
     ]
    },
    {
@@ -31357,7 +31357,7 @@
     "title": "Consejos",
     "paragraphs": [],
     "list": [
-     "En la mesa, un cucurucho es una Ola bien gastado: abre uno en la sección de [[Aventureros|Adventurers]] y mira a quién te salió.",
+     "En la mesa, un cucurucho es una Ola bien gastada: abre uno en la sección de [[Aventureros|Adventurers]] y mira a quién te salió.",
      "Una carta dorada de un Cazador vivo es un buen regalo para la compañía de ese Cazador, y un soborno mejor.",
      "Juega al Volteo con una cuadrilla del muelle antes de preguntarles nada. Pierde el primer juego."
     ]
@@ -31579,7 +31579,7 @@
      "**Perfume de [[Puerto Plata|Silverport]],** un frasco. De la Casa Saffrane. De 5 a 50 Anclas. Los salones del Corazón.",
      "**Perfume pocchin verdadero,** un frasco. De las caravanas pocchin. De 20 a 200 Anclas. Tocadores nobles que no preguntan de dónde salió.",
      "**Café de [[Paramogrís|Greymoor]],** una libra. De [[Puerto Sur|Southhaven]]. 3 [[Mareas|Tides]] en [[Ventoro|Goldwind]]. Cualquiera que quiera que lo vean cumpliendo el boicot.",
-     "**Chocolate para beber,** una taza. Del cacao del sur. Una [[Marea|Tide]] en una casa de café de Ventoro. La gente de moda, esta temporada.",
+     "**Chocolate para beber,** una taza. Del cacao del sur. Una Marea en una casa de café de Ventoro. La gente de moda, esta temporada.",
      "**Una gran cosecha de Bastión del Sol.** De Bastión del Sol. De 1 a 10 Anclas la botella. Bodas, tratados y disculpas.",
      "**Kellum de barrica dorada, añejado veinte años.** De las destilerías del Corazón. 5 Anclas la botella. Capitanes el día que se retiran.",
      "**Ardehielo, la reserva clara.** De [[Kaldmarca|Kaldmark]]. 2 Anclas la botella en Ventoro. Gente que quiere hablar del hielo sin ir.",
@@ -31712,8 +31712,8 @@
      "**Ámbar gris,** una onza (lujo). Balleneros. 2 Anclas en casa; 10 en Ventoro, y todo perfumista de las islas lo necesita.",
      "**Pieles y piel de foca** (lujo y básico). [[Cazadores|Hunters]] y foqueros. Una [[Marea|Tide]] la piel en casa; de 4 a 6 en Ventoro.",
      "**Marfil, hueso de ballena y grabado en hueso** (oficio y lujo). Talladores. Una Marea en casa; de 1 a 50 Anclas en Ventoro.",
-     "**Pescado curado al hielo,** un barril (básico). Pescadores del hielo. 3 [[Mareas|Tides]] en casa; 7 en Ventoro.",
-     "**Ardehielo,** una botella (lujo). Las destilerías del hielo de Kaldmarca y Puerto Varan. 4 [[Olas|Bits]] en casa; 2 Mareas en Ventoro, y 2 Anclas la reserva clara.",
+     "**Pescado curado al hielo,** un barril (básico). Pescadores del hielo. 3 Mareas en casa; 7 en Ventoro.",
+     "**Ardehielo,** una botella (lujo). Las destilerías del hielo de Kaldmarca y Puerto Varan. 4 Olas en casa; 2 Mareas en Ventoro, y 2 Anclas la reserva clara.",
      "**Hielo,** un bloque prensado (lujo). Los cortadores de hielo de Bastión de Escarcha. Nada en casa; una Marea en [[Puerto Sur|Southhaven]].",
      "**Rescates de las Fauces del Kraken** ([[mercancía mojada|wet goods]]). Rescatadores con licencia, y otros. Por pieza."
     ]
@@ -31880,13 +31880,13 @@
      "**Caballos de guerra** (estratégico). Las granjas de remonta de los Faust. 40 Anclas en casa; de 60 a 100 en Ventoro.",
      "**Sal,** un saco de cincuenta libras (básico). Las salinas de Confín de Sal, de la Casa Hallorn. 2 [[Olas|Bits]] en casa; 5 en Ventoro.",
      "**Pescado salado y arenque ahumado,** un barril (básico). Los botes de Puerto Gris, la Casa Hallorn y la [[Hermandad de la Salmuera|Brine Brotherhood]]. 4 [[Mareas|Tides]] en casa; 8 en Ventoro.",
-     "**Pieles,** una piel buena (lujo). Los tramperos de Confín del Norte. 1 [[Marea|Tide]] en casa; 4 en Ventoro.",
+     "**Pieles,** una piel buena (lujo). Los tramperos de Confín del Norte. 1 Marea en casa; 4 en Ventoro.",
      "**Pino de mástil,** un palo mayor (estratégico). Los leñadores de Confín del Norte. 5 Anclas en casa; 15 en Ventoro.",
      "**Hierro,** una barra (estratégico). Las minas de los cerros de Bastión. 1 Marea en casa; 2 en Ventoro.",
      "**Tartán,** una pieza (oficio). Los clanes tarvan, por trueque y nunca por gremio. 1 Ancla en casa; 3 en Ventoro.",
      "**Trabajo en cuerno y cerveza de brezo** (oficio). Los clanes tarvan. Una taza de cuerno cuesta 2 Olas en casa y una Marea en Ventoro.",
      "**Glasto,** el azul de Fuerte de Hierro, una torta de tinte (oficio). Los tintoreros de la [[Frontera|Frontier]]. 2 Olas en casa; 6 en Ventoro.",
-     "**Cerveza negra de Fuerte de Hierro y kellum de agua gris** (bebida). Cerveceros de guarnición y destilerías locales. Una [[Ola|Bit]] en casa; 2 o 3 en Ventoro.",
+     "**Cerveza negra de Fuerte de Hierro y kellum de agua gris** (bebida). Cerveceros de guarnición y destilerías locales. Una Ola en casa; 2 o 3 en Ventoro.",
      "**Espadas de alquiler** (servicio). Las compañías de Fuerte de Hierro, a 3 Anclas al mes, dondequiera que les paguen."
     ]
    },
@@ -32063,7 +32063,7 @@
      "**Una niñera:** 5 Mareas, y el cariño de los niños, que a la institutriz le molesta.",
      "**Una criada para todo:** de 4 a 5 Mareas.",
      "**Un pinche de cocina, una fregona, un niño del asador:** 2 o 3 Mareas, y las sobras.",
-     "**Una lavandera:** 3 o 4 Mareas en la casa, o una [[Ola|Bit]] la canasta por la ropa del pueblo.",
+     "**Una lavandera:** 3 o 4 Mareas en la casa, o una Ola la canasta por la ropa del pueblo.",
      "**La guardia de la casa:** cerca de 1½ Anclas, con todo pagado, y la casaca de la casa; un sargento, 3. Un soldado de casa le cuesta a su casa unos dos [[Orsales|Orsals]] al año, manutención incluida."
     ]
    },
@@ -32082,7 +32082,7 @@
     "title": "Peinado, vestido y la temporada",
     "paragraphs": [],
     "list": [
-     "**Un peluquero** de los anillos altos de Ventoro le peina el cabello a una dama por una [[Marea|Tide]] y para el baile de la temporada por un Ancla, y algunos tienen los secretos de tres casas antes de mediodía.",
+     "**Un peluquero** de los anillos altos de Ventoro le peina el cabello a una dama por una Marea y para el baile de la temporada por un Ancla, y algunos tienen los secretos de tres casas antes de mediodía.",
      "**Una modista** de los salones cobra de 2 a 15 Anclas por ropa digna de las grandes ocasiones, y las grandes casas les deben más a sus modistas que a sus banqueros.",
      "**Un maestro de baile** les enseña a los jóvenes de las grandes casas las figuras del baile de la Asamblea, a 2 Anclas al mes, y es la persona más temida del aula."
     ]
@@ -32474,7 +32474,7 @@
     ],
     "list": [
      "**El costo.** Un hierro le cuesta a un Cazador 10 Orsales en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo. Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de su paga.",
-     "**El candidato.** Un candidato que lleva un hierro no toma contratos propios. Casi todos trabajan bajo el Cazador que les dio el hierro, por la comida y de 2 a 5 [[Mareas|Tides]] el trabajo, hasta las [[Pruebas|Trials]].",
+     "**El candidato.** Un candidato que lleva un hierro no toma contratos propios. Casi todos trabajan bajo el Cazador que les dio el hierro, por la comida y de 2 a 5 Mareas el trabajo, hasta las [[Pruebas|Trials]].",
      "**El cuño.** Los hierros de cada año se acuñan con un cuño nuevo, y los del año pasado no valen nada. Vendérselo a un esperanzado que no sabe distinguir los cuños es la estafa más vieja de los muelles.",
      "**En los muelles,** un hierro se vende por 150 a 300 Anclas en la temporada antes de las Pruebas, y nadie pregunta de dónde salió."
     ]
