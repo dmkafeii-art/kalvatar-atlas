@@ -31829,6 +31829,305 @@
   ],
   "title": "El comercio de la Extensión Helada"
  },
+ "trade-of-the-northern-frontier": {
+  "gloss": "Trade of the Northern Frontier",
+  "aliases": [
+   "exportaciones de la Frontera",
+   "importaciones de la Frontera",
+   "el comercio de la Puerta",
+   "el Diezmo de la Puerta"
+  ],
+  "subtitle": "Hierro, sal, caballos y la puerta al continente",
+  "summary": "La Frontera es una economía de guarnición. Cava, pesca, sala, cría y vigila, y le compra al sur casi todo lo terminado. Su verdadera riqueza no está en sus islas: es la Puerta, el camino de mar hacia Assios, y el diezmo sobre todo lo que pasa por ella.",
+  "epigraph": {
+   "quote": "Le vendemos al sur nuestros caballos y nuestro arenque, y le compramos su vino a tres veces el precio. Después le vendemos al continente la Krysta del sur, y nos quedamos un décimo por abrir la puerta.",
+   "by": "un factor de la Casa Ostrel, Fuerte de Hierro"
+  },
+  "facts": [
+   [
+    "Vende",
+    "caballos, sal, pescado salado, hierro, pino de mástil, pieles, tartán, glasto y espadas de alquiler"
+   ],
+   [
+    "Tiene que comprar",
+    "vino, café, [[hoja clara|brightleaf]], azúcar y cítricos, algodón y lino, grano en los años duros, vidrio, libros, relojes, aceite de ballena, Krysta y armas de fuego"
+   ],
+   [
+    "El comercio de la Puerta",
+    "todo lo que va entre las islas y Assios pasa por [[Fuerte de Hierro|Ironfort]], y paga un décimo"
+   ],
+   [
+    "Puertos de comercio",
+    "Fuerte de Hierro, [[Confín del Norte|Northreach]], [[Confín de Sal|Saltreach]], [[Puerto Gris|Greyhaven]], [[Bastión|Bastion]], [[Confín de Tormentas|Stormreach]]; y [[Puerto Negro|Black Harbor]], que no lo es"
+   ],
+   [
+    "Nombres de las monedas",
+    "una Fortaleza (oro), una Gaviota (plata), un Clavo (cobre)"
+   ],
+   [
+    "Trueque",
+    "sal, y clavos de hierro: un clavo por noche"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que vende la Frontera",
+    "paragraphs": [
+     "Precios en casa, y en [[Ventoro|Goldwind]], donde termina casi todo."
+    ],
+    "list": [
+     "**Caballos de monta** (estratégico). Las yeguadas de Confín del Norte y las granjas de remonta de la Casa Faust. 6 [[Anclas|Anchors]] en casa; de 8 a 10 en Ventoro.",
+     "**Caballos de guerra** (estratégico). Las granjas de remonta de los Faust. 40 Anclas en casa; de 60 a 100 en Ventoro.",
+     "**Sal,** un saco de cincuenta libras (básico). Las salinas de Confín de Sal, de la Casa Hallorn. 2 [[Olas|Bits]] en casa; 5 en Ventoro.",
+     "**Pescado salado y arenque ahumado,** un barril (básico). Los botes de Puerto Gris, la Casa Hallorn y la [[Hermandad de la Salmuera|Brine Brotherhood]]. 4 [[Mareas|Tides]] en casa; 8 en Ventoro.",
+     "**Pieles,** una piel buena (lujo). Los tramperos de Confín del Norte. 1 [[Marea|Tide]] en casa; 4 en Ventoro.",
+     "**Pino de mástil,** un palo mayor (estratégico). Los leñadores de Confín del Norte. 5 Anclas en casa; 15 en Ventoro.",
+     "**Hierro,** una barra (estratégico). Las minas de los cerros de Bastión. 1 Marea en casa; 2 en Ventoro.",
+     "**Tartán,** una pieza (oficio). Los clanes tarvan, por trueque y nunca por gremio. 1 Ancla en casa; 3 en Ventoro.",
+     "**Trabajo en cuerno y cerveza de brezo** (oficio). Los clanes tarvan. Una taza de cuerno cuesta 2 Olas en casa y una Marea en Ventoro.",
+     "**Glasto,** el azul de Fuerte de Hierro, una torta de tinte (oficio). Los tintoreros de la [[Frontera|Frontier]]. 2 Olas en casa; 6 en Ventoro.",
+     "**Cerveza negra de Fuerte de Hierro y kellum de agua gris** (bebida). Cerveceros de guarnición y destilerías locales. Una [[Ola|Bit]] en casa; 2 o 3 en Ventoro.",
+     "**Espadas de alquiler** (servicio). Las compañías de Fuerte de Hierro, a 3 Anclas al mes, dondequiera que les paguen."
+    ]
+   },
+   {
+    "title": "Lo que la Frontera tiene que comprar",
+    "paragraphs": [],
+    "list": [
+     "**Vino,** de [[Bastión del Sol|Sunhold]], porque la Frontera no cultiva nada: 5 Olas la botella de mesa.",
+     "**Café,** de [[Puerto Sur|Southhaven]], porque las guarniciones funcionan con él: 3 Mareas la libra.",
+     "**Hoja clara,** de Bastión del Sol, el [[té de fortaleza|hold-tea]] de toda cocina: 1½ Mareas el ladrillo.",
+     "**Azúcar y cítricos,** del sur, porque un marinero sin cítricos se muere de las encías: un limón cuesta una Ola.",
+     "**Algodón y lino,** del sur y del [[Corazón|Heartland]], porque la lana es lo único que hace la Frontera: un Ancla la pieza de algodón.",
+     "**Grano, en los años duros,** de los valles del Corazón y de los campos coloniales de Puerto Sur, porque la tierra delgada del norte falla un año de cada cuatro: 4 Olas el saco, una Marea en una hambruna.",
+     "**Vidrio, lámparas, libros y relojes,** del Corazón, que los hace, y la Frontera no: un vidrio de ventana cuesta 2 Mareas.",
+     "**Aceite de ballena,** de [[Bastión de Escarcha|Frosthold]], para cada lámpara de cada fuerte: 6 Olas la pinta.",
+     "**Krysta registrada,** de los corredores de Ventoro, para el comercio de la Puerta y los pocos lanzadores de los fuertes: el precio del Corazón, más el [[Diezmo de la Puerta|Gate-Tithe]].",
+     "**Armas de fuego,** de Aurelion y de las [[Ciudades Libres|Free Cities]], para los fuertes: la mitad más que en Ventoro."
+    ]
+   },
+   {
+    "title": "El comercio de la Puerta con Assios",
+    "paragraphs": [
+     "Por la **[[Puerta|Gate]]** de Fuerte de Hierro, y la casa del diezmo que la Casa Ostrel lleva en nombre del [[Consejo|Council]], las islas comercian con la guerra del continente.",
+     "**Al norte por la Puerta:**",
+     "Krysta registrada, con licencia de guerra, el punto de apoyo de la [[Guerra de los Mil Años|Thousand-Year War]].",
+     "Caballos de Confín del Norte.",
+     "Pescado salado para los ejércitos de las Baronías.",
+     "Aceite de ballena y ámbar gris, llevados otra vez al norte desde el hielo.",
+     "**Al sur por la Puerta:**",
+     "Acero continental, más fino que el de Bastión.",
+     "Vino, libros y las noticias de la guerra.",
+     "Armas de fuego raras de las fundiciones de las Ciudades Libres.",
+     "Grandes uros para las casas del norte, de Balmor y Amalor.",
+     "Plata. Casi toda la plata de las islas baja por este camino.",
+     "Refugiados, espías y kohrvales imperiales, todos pagando el diezmo o buscando Puerto Negro en su lugar.",
+     "**El kohrval.** El oro imperial, sellado con el [[Trono del Sol|Sun-Throne]], pesa más que un Ancla y vale once Mareas por su peso. En las mesas de balanza de Fuerte de Hierro, que lleva la Casa Ostrel, se cambia por diez, y los Ostrel se quedan con la diferencia: una de las razones más calladas por las que la Casa Ostrel es rica."
+    ]
+   },
+   {
+    "title": "Peajes y pasos estrechos",
+    "paragraphs": [],
+    "list": [
+     "**El Diezmo de la Puerta** en Fuerte de Hierro: una décima parte de todo lo que entra o sale hacia Assios, cobrado por la Casa Ostrel bajo contrato del Consejo. Hizo rica a Fuerte de Hierro y necesario a Puerto Negro.",
+     "**El dinero del estrecho** en Confín de Tormentas: una Marea por mástil para pasar el estrecho de los Vanris, cobrado por la Casa Vanris.",
+     "**Los prácticos de los [[Dientes de la Viuda|Widow's Teeth]],** que cobran un Ancla por barco y lo valen.",
+     "**Los [[Peajeros|Tollmen]],** que se llevan una Marea por mástil en el camino de mar y no valen nada.",
+     "**Los derechos de puerto,** por barco y por marea, cobrados por los escribientes de la Casa Holst."
+    ]
+   },
+   {
+    "title": "Lo que compran los ricos",
+    "paragraphs": [
+     "Equipo de guerra de Aurelion, que la Casa Faust compra y nunca admite que es el mejor.",
+     "Grandes uros y pistolas de las Ciudades Libres.",
+     "Vino del Corazón y ventanas con vidrio.",
+     "Un catalejo de [[Aguja Alta|Highspire]].",
+     "Un buen asiento en el torneo de Bastión."
+    ]
+   },
+   {
+    "title": "Lo que se cuela",
+    "paragraphs": [
+     "Mercancía sin diezmo por **Puerto Negro** y la **[[Bruma|Murk]] de Puerto Gris**, llevada por los [[Corredores de la Niebla|Fogrunners]].",
+     "Vidrio oscuro, que va al norte a la guerra.",
+     "Refugiados y agentes imperiales, que vienen al sur.",
+     "Panfletos de la [[Corona Devuelta|Returned Crown]]."
+    ]
+   },
+   {
+    "title": "Precios en la Frontera",
+    "paragraphs": [
+     "Lo que cuestan aquí las mismas cosas, frente al resto de las islas:"
+    ],
+    "list": [
+     "**Más barato aquí:** sal, 2 Olas el saco; hierro, una Marea la barra; kellum, una Ola el trago; una noche de cuarto privado, una Marea.",
+     "**Más caro aquí:** café, 3 Mareas la libra; tela de algodón, un Ancla la pieza; vino, 5 Olas la botella de mesa; aceite de ballena, 6 Olas la pinta.",
+     "**Más o menos igual:** un pan, un limón, una jarra de cerveza."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los muelles",
+    "paragraphs": [
+     "En Fuerte de Hierro la casa del diezmo abre con el cañonazo de la mañana. Los barcos continentales entran bajo los cañones de [[Fuerte Estela|Wakefort]] y amarran en el muelle del diezmo, donde los escribientes de los Ostrel lo pesan todo, las mesas de balanza cambian kohrvales por Anclas a diez Mareas, y los oficiales de los Faust en la casa de café sobre el muelle cuentan cada barco y cada pasajero. Costa abajo, en Confín de Sal, los salineros rastrillan la sal en el viento; en Confín del Norte, las yeguadas llevan sus caballos a los barcos caballeros; en Puerto Gris, el arenque entra con la marea de la tarde y en la mañana ya está salado. Y en la Bruma de Puerto Gris, adonde no va ningún escribiente, los Corredores de la Niebla desembarcan lo que la casa del diezmo habría cobrado."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las mesas de balanza de Fuerte de Hierro han cambiado este año más kohrvales que barcos imperiales ha visto la Puerta.” (un vivandero de Fuerte de Hierro)",
+     "“Las salinas de Confín de Sal se van a vender después del próximo mal año de arenque, y el comprador ya vino a verlas.” (un curador de pescado de Puerto Gris)",
+     "“Un Corredor de la Niebla me dijo que los barcos de abasto del Bloqueo siguen un horario, y que los Corredores lo tienen.” (un bebedor de Puerto Negro)",
+     "“La plata ha bajado por la Puerta todos los años desde el Desembarco. Este año bajó menos.” (un joyero de Bastión)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un barco de caballos para la Puerta necesita guardias: los caballos son para las Baronías, y alguien en Fuerte de Hierro no quiere que lleguen.",
+     "La casa del diezmo confiscó una carga de libros continentales, y su dueño pagará lo que sea por recuperar uno.",
+     "Una familia de refugiados pagará todo lo que tiene por un pasaje a Puerto Negro, y el contrabandista que contrataron desembarca a sus pasajeros en los arrecifes.",
+     "Hay que defender las salinas de Confín de Sal de un comprador que no acepta un no.",
+     "Un mercader continental quiere escolta del muelle del diezmo a Ventoro, y pagó el diezmo de todo menos de lo que lleva en el abrigo."
+    ]
+   }
+  ],
+  "title": "El comercio de la Frontera del Norte"
+ },
+ "household-and-service": {
+  "gloss": "Service and the Great Houses",
+  "aliases": [
+   "criados",
+   "servidumbre",
+   "servicio doméstico",
+   "artistas"
+  ],
+  "subtitle": "Criadas, lacayos, mayordomos, institutrices, cocineras y cómicos: la gente que lleva las casas de las islas",
+  "summary": "Un criado en una buena casa gana seis Mareas al mes, con todo pagado, que es menos moneda que un peón y una vida mucho mejor. Las grandes casas tienen cientos, desde el mayordomo que guarda las llaves hasta el niño que da vuelta al asador, y los cómicos, músicos y cantantes de las islas cobran por noche y comen de la cocina.",
+  "epigraph": {
+   "quote": "En una gran casa el señor es dueño de las paredes. El mayordomo es dueño de todo lo que hay adentro, y la cocinera es dueña del mayordomo.",
+   "by": "un submayordomo de los Veldane"
+  },
+  "facts": [
+   [
+    "Un criado en una buena casa",
+    "6 [[Mareas|Tides]] al mes, con todo pagado"
+   ],
+   [
+    "Una criada para todo",
+    "de 4 a 5 Mareas, con todo pagado"
+   ],
+   [
+    "La cocinera de una gran casa",
+    "de 1 a 2 [[Anclas|Anchors]], con todo pagado"
+   ],
+   [
+    "Un mayordomo",
+    "de 3 a 5 Anclas, con todo pagado"
+   ],
+   [
+    "Una institutriz o un tutor",
+    "de 1½ a 3 Anclas, con todo pagado"
+   ],
+   [
+    "Un músico de taberna",
+    "1 o 2 [[Olas|Bits]] la noche, la cena y lo que junte el sombrero"
+   ],
+   [
+    "Se paga",
+    "la [[Monedía|Coinsday]], y en las buenas casas por la cabeza de la casa en persona"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Por qué paga el servicio",
+    "paragraphs": [
+     "Seis Mareas al mes es menos moneda que el Ancla de un peón. Pero a un criado de una buena casa se le da todo: comida cada día, techo sólido, ropa con la librea de la casa y cuidados cuando se enferma. Un peón paga todo eso de su Ancla, y un criado no, así que un buen puesto vale más que el sueldo de un peón y es mucho más seguro. La familia que coloca a una hija en una gran casa la ha colocado bien. La familia que coloca a un hijo de lacayo en [[Ventoro|Goldwind]] lo ha colocado mejor, porque los lacayos oyen todo."
+    ]
+   },
+   {
+    "title": "La casa, por rango",
+    "paragraphs": [
+     "Lo que una gran casa le paga a su gente, por mes y con todo pagado:"
+    ],
+    "list": [
+     "**El mayordomo mayor,** que guarda las llaves, las cuentas y la casa: de 3 a 5 Anclas. En las casas más grandes, más que un maestro artesano, y se le trata como a uno.",
+     "**El mayordomo de la puerta,** que guarda la bodega, la vajilla de plata y la puerta: 3 Anclas.",
+     "**El ama de llaves,** que guarda a las criadas, la ropa blanca y la despensa de destilados: 2 Anclas.",
+     "**La cocinera:** de 1 a 2 Anclas, y en una gran casa que recibe, una cocinera que puede darle de comer a cien con un día de aviso pone su propio precio.",
+     "**Un ayuda de cámara o una doncella:** 1 Ancla, la ropa vieja del señor o de la señora, y sus secretos.",
+     "**Una institutriz:** de 1½ a 3 Anclas, y la educación de niños que la superarán en rango a los doce años.",
+     "**Un lacayo:** de 6 a 8 Mareas, más si es alto, y lo más por una pareja igualita.",
+     "**Un cochero:** 1 Ancla. En la casa de los Vol Kaern, un cochero que sube [[uros|aurocs]] con arneses violeta por las alturas del castillo gana el doble y se lo merece.",
+     "**Un mozo de cuadra:** 5 Mareas. Un mozo de uros, más.",
+     "**Una niñera:** 5 Mareas, y el cariño de los niños, que a la institutriz le molesta.",
+     "**Una criada para todo:** de 4 a 5 Mareas.",
+     "**Un pinche de cocina, una fregona, un niño del asador:** 2 o 3 Mareas, y las sobras.",
+     "**Una lavandera:** 3 o 4 Mareas en la casa, o una [[Ola|Bit]] la canasta por la ropa del pueblo.",
+     "**La guardia de la casa:** cerca de 1½ Anclas, con todo pagado, y la casaca de la casa; un sargento, 3. Un soldado de casa le cuesta a su casa unos dos [[Orsales|Orsals]] al año, manutención incluida."
+    ]
+   },
+   {
+    "title": "Las costumbres del servicio",
+    "paragraphs": [],
+    "list": [
+     "**El día de paga.** Los sueldos se pagan la Monedía. En las buenas casas los paga en persona la cabeza de la casa o el heredero, por nombre, y la Casa [[Paramogrís|Greymoor]] lo hace así desde que liberó a sus trabajadores.",
+     "**La referencia.** A un criado despedido sin una referencia escrita no lo contrata otra buena casa. La Casa [[Espinaplata|Silverthorn]] despide al criado que levanta la voz en la Casa de Espinos con un año de sueldo y una referencia, que es el despido más generoso de las islas y el más aterrador.",
+     "**La librea.** Un criado lleva los colores de la casa, y un desconocido con la librea de una casa es o un criado o un espía.",
+     "**La puerta.** Los criados de casas rivales beben en las mismas tabernas, y saben más de los amos de los otros que los propios amos.",
+     "**Con todo pagado quiere decir bien comido.** La casa que les da de comer mal a sus criados encuentra sus cocinas vacías para los [[Días Quietos|Still Days]]. La ley de hospitalidad de las islas llega también abajo de la escalera: hacerle daño a alguien a quien le diste de comer está entre los pecados más graves."
+    ]
+   },
+   {
+    "title": "Peinado, vestido y la temporada",
+    "paragraphs": [],
+    "list": [
+     "**Un peluquero** de los anillos altos de Ventoro le peina el cabello a una dama por una [[Marea|Tide]] y para el baile de la temporada por un Ancla, y algunos tienen los secretos de tres casas antes de mediodía.",
+     "**Una modista** de los salones cobra de 2 a 15 Anclas por ropa digna de las grandes ocasiones, y las grandes casas les deben más a sus modistas que a sus banqueros.",
+     "**Un maestro de baile** les enseña a los jóvenes de las grandes casas las figuras del baile de la Asamblea, a 2 Anclas al mes, y es la persona más temida del aula."
+    ]
+   },
+   {
+    "title": "Cómicos, músicos y cantantes",
+    "paragraphs": [],
+    "list": [
+     "**Un músico de taberna** toca por 1 o 2 Olas la noche, la cena y lo que junte el sombrero.",
+     "**Un cantor de salomas** que dirige el cabrestante cobra como un marinero de primera a bordo y bebe gratis en tierra.",
+     "**Una compañía de cómicos** se lleva una parte de la entrada, una Ola por cabeza en el patio de una taberna y una Marea por cabeza en una sala de Ventoro.",
+     "**Un músico de salón** toca por un Ancla la noche en los anillos altos, y las grandes casas se prestan a sus mejores músicos como cortesía y como alarde.",
+     "**Un compositor** cobra por encargo, y una marcha para la compañía de la [[Leva del Frente|Front Levy]] de una casa vale 5 Anclas y un asiento en la partida.",
+     "**Los jugadores de [[Llamada de la Marea|Tidecall]]** de las grandes regatas y del [[Partido de la Carta|Charter Match]] los paga su pueblo, y a los mejores se les paga como a capitanes.",
+     "**Un casamentero** cobra por boda, de 1 a 5 Anclas, y a uno bueno le pagan las dos familias. La Casa Veldane lo hace para las grandes casas, por nada, y por todo."
+    ]
+   },
+   {
+    "title": "Como lo cuentan las cocinas",
+    "paragraphs": [
+     "A las cinco campanadas se enciende el fuego de la cocina. La cocinera ya está levantada, el pinche ya llega tarde y el mayordomo ya está contando la plata. A mediodía los lacayos saben quién viene a cenar y por qué; a la hora de la cena la doncella sabe lo que se dijo; a medianoche lo sabe todo el salón de los criados, y en la mañana lo sabe también la casa del otro lado de la plaza. Las grandes casas gastan fortunas en protecciones y cifras, y los mejores secretos de las islas siguen saliendo por la puerta de la cocina en una canasta de ropa sucia."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“A los cocheros de los Vol Kaern les pagan el doble que a cualquier otro, y ninguno ha dicho nunca una palabra de un pasajero.” (un mozo de cuadra de Ventoro)",
+     "“A un lacayo de la Casa de la Rosa le ofrecieron cien Anclas por una lista de invitados. Le llevó el dinero a su mayordomo, y la lista que vendió era falsa.” (una doncella de Ventoro)",
+     "“Los casamenteros de la Casa Veldane llevan un libro con cada heredero soltero de las islas, con sus deudas.” (una institutriz de los Veldane)",
+     "“Una cocinera de Puerto Sur envenenó la cena de un hacendado, y todos los criados del hacendado juraron que fue el pescado.” (un pinche de cocina de Puerto Sur)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una gran casa necesita un lacayo nuevo para esta noche, y el último se fue de prisa con algo en el bolsillo.",
+     "Una institutriz quiere dejar su puesto con una referencia, y su patrón no quiere escribirla.",
+     "Los criados de dos casas rivales arreglaron un encuentro del que sus amos nunca deben enterarse.",
+     "Una compañía de cómicos necesita guardias para una gira por los fuertes de la [[Frontera|Frontier]], y una de las actrices no es lo que parece.",
+     "Un mayordomo encontró un hueco en las cuentas de la casa, y tiene la forma de un rescate."
+    ]
+   }
+  ],
+  "title": "El servicio y las grandes casas"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
