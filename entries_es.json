@@ -33909,6 +33909,485 @@
   ],
   "title": "Los grandes flujos"
  },
+ "jobs-and-wages": {
+  "gloss": "Jobs and Wages",
+  "aliases": [
+   "sueldos",
+   "jornaleros",
+   "salarios"
+  ],
+  "subtitle": "Lo que vale un día de trabajo, de los muelles al Piso de la Aguja",
+  "summary": "Tres Olas son el día de un peón, un Ancla su mes y un Orsal su año. Todo lo demás en las islas se mide contra eso: un oficial gana dos Anclas al mes, un maestro de cuatro a seis, un médico diez, un magíster cuarenta y un Señor de Flota cien.",
+  "epigraph": {
+   "quote": "Una sarta por Ciclo, un Ancla al mes, un sol al año y una tumba al final. Ese es todo el catecismo del peón.",
+   "by": "un cargador de la Costalarga, Ventoro"
+  },
+  "facts": [
+   [
+    "La paga se cuenta",
+    "por el mes de treinta y seis días; diez meses y los cinco [[Días Quietos|Still Days]] hacen el año"
+   ],
+   [
+    "Se paga el",
+    "[[Monedía|Coinsday]], día de mercado, cada diez días"
+   ],
+   [
+    "Con todo pagado",
+    "comida y cama (o hamaca) incluidas en la paga"
+   ],
+   [
+    "Un peón",
+    "3 [[Olas|Bits]] al día; una sarta (30 Olas) por Ciclo; 1 [[Ancla|Anchor]] al mes; más o menos 1 Orsal al año"
+   ],
+   [
+    "Un oficial",
+    "2 Anclas al mes"
+   ],
+   [
+    "Un maestro artesano",
+    "de 4 a 6 Anclas al mes"
+   ],
+   [
+    "La cima de la escalera",
+    "un magíster de la [[Universidad|University]], de 30 a 40 Anclas; un [[Gran Almirante|Grand Admiral]], 200, y el primer trago"
+   ],
+   [
+    "En la moneda del juego",
+    "1 Ola es una pieza de cobre, 1 [[Marea|Tide]] una de plata, 1 Ancla una de oro, 1 Orsal diez de oro"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Las medidas",
+    "paragraphs": [
+     "Todo isleño lleva cinco números en la cabeza, y cada precio de las islas tiene sentido contra ellos.",
+     "**Una Ola** compra un [[pan de pescado|fishbread]], un nudo de sal, una jarra de cerveza floja o una taza de [[hoja clara|brightleaf]].",
+     "**Tres Olas** son el día de un peón.",
+     "**Una sarta**, treinta Olas en un cordón, es el Ciclo de diez días de un peón.",
+     "**Un Ancla** es el mes de un peón.",
+     "**Un Orsal** es el año de un peón.",
+     "Así que un brebaje de curación menor a cincuenta Anclas son cinco años de la vida de un peón de campo, la espada de un soldado a quince es más de un año, y una cuerda de hechura probada a un Ancla es un mes. La magia no es rara en Kalvatar porque esté escondida. Es rara porque es cara, y lo mismo pasa con las buenas botas."
+    ]
+   },
+   {
+    "title": "El libro de sueldos",
+    "paragraphs": [
+     "Lo que pagan las islas por mes, en un puerto común. [[Ventoro|Goldwind]] paga un poco más y cobra un tercio más por todo.",
+     "**Peón de campo, jornalero, remendador de redes:** 1 Ancla (3 Olas al día). Más o menos 1 Orsal al año.",
+     "**Criado en una buena casa:** 6 Mareas, con todo pagado. Unas 6 Anclas al año y la manutención.",
+     "**Cargador de la [[Costalarga|Longshore]]:** de 4 a 5 Olas al día, unas 1½ Anclas.",
+     "**Marinero de cubierta, una Mano:** 1 Ancla, con todo pagado.",
+     "**Marinero de primera, una [[Espada Diestra|Able Blade]] en la Armada:** 1½ Anclas, con todo pagado, y una parte de las presas.",
+     "**Guardia del pueblo:** 1½ Anclas.",
+     "**Oficial artesano:** 2 Anclas.",
+     "**Escribiente, escribano, contador de los Tesoreros:** 3 Anclas.",
+     "**Espada de alquiler, una compañía de [[Fuerte de Hierro|Ironfort]]:** 3 Anclas; 6 en temporada de guerra.",
+     "**Maestro artesano:** de 4 a 6 Anclas.",
+     "**Factor de un mercader:** 5 Anclas, y de 2 a 5 de cada 100 de lo que compra.",
+     "**Lanzador registrado de uno o dos anillos,** en el trabajo de los faroles y las guardas del puerto: de 8 a 12 Anclas.",
+     "**Médico en Ventoro:** de 10 a 15 Anclas.",
+     "**Capitán mercante:** de 15 a 30 Anclas, y *pacotilla*: espacio en la bodega para su propia carga.",
+     "**Magíster de la Universidad:** de 30 a 40 Anclas.",
+     "El resto de los oficios de las islas, del velero a la institutriz, está en las entradas que siguen: El trabajo en el mar, Puerto y camino, Oficios y gremios, Oficios del saber, El servicio y las grandes casas, Espadas y [[Cazadores|Hunters]], y Campo, mina y rebaño."
+    ]
+   },
+   {
+    "title": "Cómo se paga en las islas",
+    "paragraphs": [],
+    "list": [
+     "**En Monedía.** Los sueldos se vencen cada diez días, en Monedía, que también es día de mercado y el día en que se pagan las deudas, así que la sarta de un peón muchas veces pasa de la mano de su patrón a la de su casero en la misma hora.",
+     "**En sartas.** A la gente trabajadora se le paga en Olas en un cordón, que lleva al cinto, con una Marea o dos cosidas en una costura.",
+     "**Con todo pagado.** A un criado, a un marinero, a un aprendiz o a un soldado de casa se le paga menos en moneda y además se le da comida y techo. Un sueldo con todo pagado de 6 Mareas vale más o menos lo mismo que el Ancla de un peón, y es mucho más seguro.",
+     "**En ladrillos de hoja.** A bordo, a los marineros muchas veces se les paga en parte con ladrillos prensados de hoja clara, por costumbre un ladrillo, una Marea.",
+     "**En pacotilla.** Un capitán y su tripulación llevan su propia carga pequeña libre de flete, y el verdadero sueldo de más de un marinero es el fardo de café debajo de la hamaca.",
+     "**En dinero de presa.** El verdadero sueldo de la Armada, cuando se toma una presa.",
+     "**En papel.** Vales de la Universidad entre los eruditos de Ventoro; vales de la [[Logia|Lodge]] para los Cazadores; y en los pueblos de la [[Compañía Casacarta|Charterhouse Company]], [[latón de la compañía|company brass]], fichas de mandato que solo valen en las tiendas de la propia Compañía, y que los trabajadores llaman *[[dinero de collar|collar-money]]*.",
+     "**En especie.** En la [[Frontera|Frontier]] lejana una noche de posada es *un clavo por noche*; en lo hondo de las [[Tierras Salvajes|Wilds]] un día de trabajo se paga en granos de cacao; en el hielo, en aceite de lámpara."
+    ]
+   },
+   {
+    "title": "Lo que compra un Ancla",
+    "paragraphs": [
+     "**El mes de un peón,** en un puerto común, con más o menos un Ancla:",
+     "Una parte de un cuarto con otros dos: 1 Marea.",
+     "Un pan al día: 36 Olas.",
+     "Arenquillos, pan de pescado o un tazón de guiso: unas 25 Olas.",
+     "Cerveza floja y hoja clara: unas 15 Olas.",
+     "Una pinta de aceite de lámpara: 5 Olas.",
+     "Apartado para ropa de trabajo y botas: 2 Olas.",
+     "El diezmo de la [[Concordia|Concord]], uno de cada veinte, dado con gusto: 5 Olas.",
+     "Lo que queda al final del mes: dos o tres Olas, si nadie se enfermó.",
+     "El Ancla de un peón no alcanza para una familia, y nadie espera que alcance. En la casa trabajan todos. La esposa remienda redes o lava ropa ajena, los niños hacen mandados y venden [[nudos de sal|saltknots]], y la abuela cuida el puesto."
+    ],
+    "list": [
+     "**El mes de un oficial,** con 2 Anclas: un cuarto propio por 3 Mareas; comida para dos, unas 11 Mareas; las cuotas del gremio y la ropa apartadas; una cena en la taberna en [[Reposadía|Restday]]; y una Marea y media ahorrada para el día en que haga su obra maestra.",
+     "**El mes de un maestro,** con 5 Anclas: una casa y un taller de artesano por 5 Mareas; un criado a 6 Mareas, con todo pagado; comida para una casa de seis, con los aprendices, unas 2 Anclas; las cuotas del gremio de 5 Anclas al año apartadas; buena ropa para los banquetes del gremio; el diezmo; y un Ancla al mes ahorrada o prestada, que es como el nieto de un maestro llega a mercader."
+    ]
+   },
+   {
+    "title": "Contratar por día",
+    "paragraphs": [
+     "Lo que cobran las islas por un día de trabajo, para quien contrata ayuda en el camino o en los muelles. Casi todo se contrata por mes, y un día cuesta un poco más que su parte.",
+     "**Un peón sin oficio:** de 3 a 4 Olas, un cargador 5, con una comida.",
+     "**Un peón con oficio,** un oficial de cualquier oficio: de 6 a 8 Olas.",
+     "**Un maestro** que deja su propio taller por el día: de 1½ a 2 Mareas.",
+     "**Un guía** que conoce el terreno: de 5 Olas a 1 Marea; el doble en el verde hondo o en el hielo.",
+     "**Un escribano:** 1 Ola la página.",
+     "**Un práctico** por los [[Dientes de la Viuda|Widow's Teeth]]: 1 Ancla, que paga el barco.",
+     "**Una tripulación de Cazadores de Bronce** que acompaña un viaje: de 5 a 10 Anclas el tramo.",
+     "Un forastero que ofrece una pieza de oro por un día de trabajo, como hacen los aventureros del continente, ofreció el sueldo de un mes, y va a encontrar dispuesto a todo el muelle."
+    ]
+   },
+   {
+    "title": "La escalera del gremio",
+    "paragraphs": [
+     "Casi cada oficio y comercio de las tierras del [[Consejo|Council]] tiene un gremio, y los gremios juntos son el [[Congreso Mercantil|Mercantile Congress]]."
+    ],
+    "list": [
+     "**Aprendiz.** Se le paga en manutención: una cama, comida, una casaca al año y unas cuantas Olas en Monedía. El aprendiz pertenece a la casa del maestro hasta que termina el contrato.",
+     "**Oficial.** Libre de trabajar para cualquier maestro, por sueldo de oficial. Cuotas de 1 Ancla al año.",
+     "**Maestro.** Por una obra maestra, o por prueba de negocio. Cuotas de 5 Anclas al año. La cadena de oficio de un maestro se lleva como una corona, y las cuotas sin pagar cuestan la cadena.",
+     "**El [[Libro Mayor|Ledger]].** Un nombre en el Libro Mayor de los Tesoreros, con tres Monedías sin pagar, no puede llevar la cadena de maestro en ningún gremio."
+    ]
+   },
+   {
+    "title": "La cima de la escalera",
+    "paragraphs": [
+     "Los sueldos se acaban por ahí de las cuarenta Anclas del magíster. Por encima de eso, las islas hablan de rentas, no de paga.",
+     "**El feudo de un abanderado:** de 20 a 100 [[Orsales|Orsals]] al año.",
+     "**El feudo de un [[Guardián|Warden]]:** de 200 a 1,000 Orsales.",
+     "**El dominio de un [[Gran Señor|Highlord]]:** de 5,000 a 20,000 Orsales.",
+     "**Uno de los [[Cinco|the Five]]:** de 30,000 a 80,000 Orsales.",
+     "**Una de las [[Doce Banderas|Twelve Flags]]:** de 20,000 a 100,000 Orsales de comercio, y quizá una décima parte de eso de ganancia.",
+     "Un soldado de casa le cuesta a su casa unos dos Orsales al año, con la manutención, y por eso mil soldados son dos mil Orsales, y por eso solo las grandes casas los tienen."
+    ]
+   },
+   {
+    "title": "El trabajo y su dios",
+    "paragraphs": [
+     "Las islas que trabajan guardan a **Halvenir, el [[Segador del Grano|Reaper of Grain]]**, el dios de la cosecha, las estaciones, la abundancia y el trabajo duro, que está demasiado ocupado trabajando para tener historias. Su mes es el mes de la sal y la cosecha. Del peón que muere trabajando se dice que *se fue a la mesa de Halvenir*, donde el pan siempre está fresco y a nadie le pagan por día."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los muelles",
+    "paragraphs": [
+     "Un cargador de Ventoro sube un quintal desde los [[Muelles del Centinela|Sentinel Docks]] por media Ola y canta sobre eso. Un escribiente de la [[Casa de los Tesoreros|Reckoners' Hall]] gana el doble del sueldo del cargador por estar sentado, y el cargador también canta sobre eso. Cada Monedía las sartas salen de los cofres de los pagadores, los caseros se paran al final de la fila, y las tabernas se llenan de gente gastando lo que a los caseros se les escapó."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Costalarga tiene calculada una huelga hasta la última Ola. Morgha Sostenmuros sabe lo que le cuesta a cada Bandera del Piso de la Aguja un día de puerto cerrado.” (un estibador de Ventoro)",
+     "“El latón de la compañía se cambia a la mitad de su valor detrás de la tienda de la Compañía, y alguien se lo vuelve a vender a los propios escribientes de la Compañía a tres cuartos. Nadie puede probar que ese alguien es la Compañía.” (un fugitivo de Puerto Sur)",
+     "“Desde la primavera todo subió una Ola, y los sueldos no.” (una pescadera de Ventoro)",
+     "“Hay un peón en Bastión del Este que encontró una perla perfecta en un mejillón, la vendió por trescientas Anclas, y no ha trabajado un día desde entonces. Es el hombre más infeliz de la costa.” (un remendador de redes de Bastión del Este)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un maestro necesita un oficial por una temporada y paga bien, y nadie del pueblo quiere el trabajo.",
+     "La Costalarga está a punto de ir a la huelga en un puerto donde espera la carga del grupo.",
+     "Los trabajadores de un pueblo de la Compañía quieren cambiar su latón por moneda de verdad, todos a la vez, antes de que se enteren los escribientes.",
+     "A un peón le han pagado un mes con Anclas ahogadas, y quiere saber a quién se las compró su patrón.",
+     "Alguien está contratando a todos los escribanos de Ventoro por una noche, a una Marea la página, y no quiere decir qué están copiando."
+    ]
+   }
+  ],
+  "title": "Trabajos y sueldos"
+ },
+ "crafts-and-guilds": {
+  "gloss": "Crafts and Guilds",
+  "aliases": [
+   "oficios",
+   "gremios",
+   "artesanos",
+   "hechura de puerto",
+   "hechura probada"
+  ],
+  "subtitle": "Del herrero al jabonero: cada oficio, su gremio y su sueldo",
+  "summary": "Casi cada oficio de las tierras del Consejo tiene un gremio, y cada gremio sube la misma escalera: aprendiz, oficial, maestro. Un oficial gana unas dos Anclas al mes y un maestro de cuatro a seis, pero los oficios caros (herreros, joyeros, veleros, relojeros) les pagan más a sus maestros, y los humildes (talladores, alfareros, tejedores) menos.",
+  "epigraph": {
+   "quote": "La hechura de puerto te lleva hasta el final del muelle. La hechura probada te lleva a casa.",
+   "by": "un maestro de la Cordelería, Ventoro"
+  },
+  "facts": [
+   [
+    "Un aprendiz",
+    "se le paga en manutención, y unas cuantas [[Olas|Bits]] en [[Monedía|Coinsday]]"
+   ],
+   [
+    "Un oficial",
+    "unas 2 [[Anclas|Anchors]] al mes; cuotas del gremio de 1 Ancla al año"
+   ],
+   [
+    "Un maestro",
+    "de 4 a 6 Anclas al mes en casi todos los oficios; cuotas del gremio de 5 Anclas al año"
+   ],
+   [
+    "Los oficios caros",
+    "herreros, joyeros, veleros, encuadernadores, relojeros, pulidores de lentes, alquimistas"
+   ],
+   [
+    "Dos hechuras",
+    "[[hechura de puerto|harbor make]], local y barata; [[hechura probada|proof make]], con sello de gremio y unas diez veces el precio"
+   ],
+   [
+    "La vitrina",
+    "la [[Feria de los Artesanos|Artisans' Faire]] en [[Ventoro|Goldwind]]"
+   ],
+   [
+    "Quiénes no se unen",
+    "los tarvan, los sporrn y los pocchin, por principio y con ganancia"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Las dos hechuras",
+    "paragraphs": [
+     "Todo lo ordinario en las islas viene en dos hechuras.",
+     "**La hechura de puerto** es la que usa la gente que trabaja: local, sin sello, buena para el trabajo honrado y propensa a fallar con el uso duro. Cuesta más o menos la décima parte del precio probado.",
+     "**La hechura probada** lleva el sello de un gremio, el de los [[Herreros|Smiths]], el de los Tejedores, el de la Cordelería, y una garantía. Es la que pagan los [[Cazadores|Hunters]], los soldados y cualquiera cuya vida cuelga de una cuerda.",
+     "Así que cincuenta pies de cuerda de puerto cuestan una [[Marea|Tide]] y cincuenta pies de cuerda probada un Ancla; un cuchillo de puerto 2 Olas y uno probado 2 Anclas; un farol de puerto 5 Olas y uno probado 5 Anclas. Un maestro que hace mercancía de puerto y un maestro que hace mercancía probada se ganan la vida de maneras muy distintas, y los gremios discuten cada primavera cuál de los dos es el verdadero maestro."
+    ]
+   },
+   {
+    "title": "Los oficios caros",
+    "paragraphs": [
+     "Los oficios que les pagan a sus maestros 6 Anclas al mes y más, porque el trabajo es difícil de aprender, el material es caro y un error sale caro."
+    ],
+    "list": [
+     "**Herreros, armeros y forjadores de armas.** El **[[Gremio de Herreros|Smiths' Guild]]** tiene su sede en Aurelion, la ciudad de la Casa [[Forjasol|Sunforge]], y sella cada hoja honrada. Un maestro de hojas probadas gana de 6 a 8 Anclas al mes, un maestro armero de 8 a 10; un oficial, 3. La espada de un soldado cuesta 15 Anclas, y un arnés completo de placas, mil.",
+     "**Arcabuceros.** Las armas de fuego se hacen en Aurelion y en [[Caída Eterna|Everfall]], pocas y caras. Un maestro arcabucero pide 15 Anclas al mes y se las dan, y el [[Consejo|Council]] lleva una lista de cada uno.",
+     "**Joyeros, orfebres y talladores de gemas.** El **[[Gremio de Joyeros|Jewelers' Guild]]** tiene su sede en Aurelion y en la [[Isla del Zafiro|Sapphire Isle]], pone el precio del zafiro y se pelea con el sur por el precio del oro. Un maestro joyero gana de 6 a 10 Anclas al mes, y a un tallador que sabe cortar una piedra de la Isla del Zafiro nunca le falta trabajo.",
+     "**Plateros.** Como los joyeros, y últimamente más: el precio de la plata ha subido cada año desde antes de que naciera casi cualquier aprendiz, y los plateros no saben decir por qué.",
+     "**Veleros.** Un maestro velero gana 6 Anclas al mes en los grandes astilleros, porque una vela que se raja en una tormenta mata a un barco. El **Gremio de los Tejedores** hace la lona.",
+     "**Encuadernadores e impresores.** El **[[Círculo|Circle]] de los [[Entintadores|Inkers]]** imprime las hojas sueltas, los libros y los [[rollos de aventuras|adventure-scrolls]] de los Cazadores, y hace y deshace reputaciones de Cazadores. Un maestro encuadernador gana 6 Anclas; un libro cuesta de 1 a 10.",
+     "**Relojeros y pulidores de lentes.** Casi todos gnomos, y los pulidores aethyn y gnomos de **[[Aguja Alta|Highspire]]**, donde un maestro relojero gana 8 Anclas al mes, un maestro pulidor de lentes 10, y un catalejo de Aguja Alta se vende por 100.",
+     "**Alquimistas y boticarios.** Los **Boticarios y los Alquimistas** de Ventoro hacen medicinas, tinturas y reactivos, y están metidos en una guerra cortés y permanente con los sporrn, cuyos ungüentos son mejores. Un maestro alquimista gana 6 Anclas para arriba."
+    ]
+   },
+   {
+    "title": "Los oficios del medio",
+    "paragraphs": [
+     "Los oficios que les pagan a sus maestros unas 5 Anclas al mes y a sus oficiales 2."
+    ],
+    "list": [
+     "**Sastres y modistas,** que hacen la ropa de trabajo color avena y azul por 5 Olas y los vestidos de salón de Ventoro por quince Anclas, y son el mismo gremio.",
+     "**Talabarteros,** primos de los curtidores: cinturones, botas, arneses, coletos y las mochilas de hule que lleva todo viajero.",
+     "**Toneleros,** que hacen los barriles en que viaja cada carga, y nunca se quedan sin trabajo en ningún puerto.",
+     "**Ruederos y constructores de carretas,** en los caminos de la [[Frontera|Frontier]] y del [[Corazón|Heartland]].",
+     "**Carpinteros de ribera** del **[[Gremio de los Carpinteros de Ribera|Shipwrights' Guild]]**, en los [[Muelles del Centinela|Sentinel Docks]] y los astilleros de los Vanris.",
+     "**Cerrajeros,** que tienen licencia de la guardia en cada puerto del Consejo y de los que sospechan todos los demás.",
+     "**Caldereros, latoneros y peltreros.** El cobre viene de Caída Eterna y de las alturas del oeste en abundancia, y los latoneros hacen las ollas, las sartenes y las lámparas de las islas. La Casa Belmaris funde las campanas, y a un fundidor de campanas de los Belmaris le pagan como a un joyero.",
+     "**Tintoreros,** con glasto de [[Fuerte de Hierro|Ironfort]] de la Frontera y [[púrpura de arrecife|reefpurple]] de las Cortes de Coral a 30 Anclas el frasquito.",
+     "**Mecánicos e ingenieros,** que construyen molinos, grúas y bombas, y en Caída Eterna los cañones.",
+     "**[[Faroleros|Lanternwrights]].** El **[[Gremio de los Faroleros|Lanternwrights' Guild]]** tiene licencia de Krysta, es chico, vital y rico, y hace las luces de puerto y los faroles de Ventoro. Sus oficiales ganan 3 Anclas, el doble de lo normal."
+    ]
+   },
+   {
+    "title": "Los oficios comunes",
+    "paragraphs": [
+     "Los oficios que les pagan a sus maestros unas 4 Anclas al mes."
+    ],
+    "list": [
+     "**Carpinteros y ebanistas,** en cada pueblo; la casa de un artesano cuesta 8 [[Orsales|Orsals]], y casi toda la hicieron carpinteros.",
+     "**Albañiles y canteros,** con piedra y carbón de las canteras y los pozos de [[Atalaya del Oeste|Westwatch]], a una Marea la carretada de carbón.",
+     "**Sopladores de vidrio.** Los **cindren** de Caída Eterna hacen la obsidiana y el vidrio de las islas, un vidrio de ventana por una Marea, y el vidrio cindren a veces se vende como zafiro, por gente que no es cindren.",
+     "**Cerveceros, vinateros y destiladores.** Los **[[Hacedores de Calma|Stillwrights]]** llevan cada destilería de cada puerto, y son el gremio más local y peleonero de las islas; sus maestros se reúnen en Ventoro cada primavera y no se ponen de acuerdo en nada. Los vinateros de [[Bastión del Sol|Sunhold]] hacen el vino, a 3 Olas la botella de mesa y hasta 10 Anclas por una gran cosecha.",
+     "**Fabricantes de arcos y flecheros.** Una ballesta cuesta 25 Anclas. Un **arco de cuerno tarvan** cuesta 50, y no lo hace ningún gremio.",
+     "**Pintores e iluminadores,** que pintan letreros, nombres de barcos y retratos, y cobran como albañiles hasta que una gran casa quiere un retrato.",
+     "**Escultores y talladores** de piedra y madera. En el hielo los talladores de marfil, hueso de ballena y grabado en hueso venden una pieza por una Marea en casa y por hasta 50 Anclas en Ventoro.",
+     "**Zapateros.** Unas buenas botas cuestan una Marea en hechura de puerto y un Ancla en hechura probada.",
+     "**Cereros y jaboneros,** con las velas blancas de [[Puerto Plata|Silverport]], fundidas del aceite de [[Bastión de Escarcha|Frosthold]], a 2 Olas cada una.",
+     "**Curtidores, pellejeros y cuerneros,** cuyo oficio huele, y que por eso viven en la orilla de cada pueblo.",
+     "**Molineros,** a los que les pagan con una parte del grano que muelen y en los que no confía nadie.",
+     "**Cordeleros** de la **Cordelería**, cuya cuerda probada es lo más confiable de las islas. La pesca de ballenas se come la cuerda, y el hielo paga el doble por ella."
+    ]
+   },
+   {
+    "title": "Los oficios humildes",
+    "paragraphs": [
+     "Los oficios cuyos maestros ganan más cerca de 3 Anclas al mes, y sus oficiales 1½: alfareros, tejedores de tela común, canasteros, escoberos, talladores de cucharas y tazones de madera, y cocineros fuera de las grandes casas. Son los oficios que tiene cada aldea, y un maestro alfarero que tornea ollas para un pueblo se gana la vida y no hace fortuna. El **Gremio de los Tejedores** de Ventoro los mira a todos por encima del hombro, y a los tarvan más que a nadie."
+    ]
+   },
+   {
+    "title": "Los que no se unen",
+    "paragraphs": [],
+    "list": [
+     "**Los tarvan** hacen su tartán, su trabajo en cuerno y su cerveza de brezo por clan, por trueque y nunca por gremio. Los Tejedores nunca se lo han perdonado, y una pieza de tartán tarvan, un Ancla en casa, se vende igual por tres en Ventoro.",
+     "**Los sporrn** no se unen a nada, y sus ungüentos, a 3 Mareas el bote en casa, curan en días lo que tarda semanas.",
+     "**Las familias pocchin** se niegan a unirse a los [[Perfumistas|Perfumers]] de Puerto Plata, venden más barato que todos y roban recetas por deporte."
+    ]
+   },
+   {
+    "title": "Quién hace qué",
+    "paragraphs": [
+     "Cada pueblo de las islas tiene sus oficios, y cada sala de gremio los conoce."
+    ],
+    "list": [
+     "**Enanos:** metal, libros de cuentas y la búsqueda de Krysta en las fortalezas hondas.",
+     "**Gnomos:** relojería, lentes e instrumentos.",
+     "**Medianos:** posadas, casas de té, empanadas y buena parte de la [[hoja del sur|southleaf]] de [[Puerto Sur|Southhaven]].",
+     "**Cindren:** vidrio, obsidiana y trabajo de forja.",
+     "**Aethyn:** cartas de estrellas y tablas de navegación.",
+     "**Galven:** prácticos de tormenta, y [[vidrio de tormenta|stormglass]] de las playas de [[Confín de Tormentas|Stormreach]].",
+     "**Liriath:** tintes vivos, savias y remedios.",
+     "**Kóbolds:** minería e ingeniería de espacios chicos.",
+     "**Goblinoides:** rescate y chatarra.",
+     "**Hombres lagarto:** juncos, hierbas de pantano y las mejores trampas de anguilas que existen.",
+     "**Vorthani:** reliquias raras hechas a cuatro manos, que casi nunca se venden."
+    ]
+   },
+   {
+    "title": "La Feria de los Artesanos",
+    "paragraphs": [
+     "La gran vitrina del Congreso es la **Feria de los Artesanos** de Ventoro, donde cada gremio muestra sus obras maestras, cada oficial que piensa llegar a maestro muestra la suya, y cada comprador de las islas viene a ver lo nuevo. Una obra maestra que gana la atención de la Feria hace la fortuna de su autor; una obra maestra de la que se ríen ahí se recuerda por una generación."
+    ]
+   },
+   {
+    "title": "Las cinco hechuras",
+    "paragraphs": [
+     "Improvisada, tosca, estándar, superior y obra maestra. El trabajo sellado de un oficial es estándar, que en los muelles llaman hechura probada. Solo un maestro de gremio hace trabajo superior, y solo un maestro puede firmar una obra maestra."
+    ],
+    "table": {
+     "headers": [
+      "Hechura",
+      "Precio",
+      "Quién la hace",
+      "En el juego"
+     ],
+     "rows": [
+      [
+       "Improvisada",
+       "nada, o restos",
+       "cualquiera",
+       "Un arma improvisada hace 1 de daño más la mitad de tu modificador de Fuerza (redondeado hacia abajo, y nunca menos de 1 en total), no tiene propiedad de maestría, y se rompe con una tirada de 1. Una herramienta da Desventaja. Una armadura da 1 menos de CA y se arruina con el primer golpe crítico."
+      ],
+      [
+       "Tosca (hechura de puerto)",
+       "la décima parte de la estándar",
+       "cualquiera que sea competente con la herramienta",
+       "Con una tirada de 1 con un arma o herramienta tosca, se daña: Desventaja con ella hasta que se pase una hora arreglándola. Dañada dos veces, se rompe. Una armadura tosca da 1 menos de CA después de un golpe crítico, hasta que se arregle."
+      ],
+      [
+       "Estándar (hechura probada)",
+       "el precio de la lista",
+       "un taller de gremio; el trabajo de un oficial, sellado",
+       "Como dicen las reglas."
+      ],
+      [
+       "Superior",
+       "tres veces la estándar",
+       "un maestro de gremio",
+       "Una cualidad, elegida al terminarla."
+      ],
+      [
+       "Obra maestra (una obra firmada)",
+       "diez veces la estándar, y nunca menos de 100 Anclas",
+       "un maestro de gremio, que la firma",
+       "Dos cualidades. Una pieza de uno de los grandes juegos tiene tres, y un nombre."
+      ]
+     ],
+     "caption": "Las cinco hechuras"
+    }
+   },
+   {
+    "title": "Armas exóticas",
+    "paragraphs": [
+     "Armas que no enseña ningún patio de instrucción. Cualquiera entrenado en armas marciales puede blandir una, pero necesita diez Ciclos con un maestro para usarla bien."
+    ],
+    "table": {
+     "headers": [
+      "Arma",
+      "Precio",
+      "Daño",
+      "Propiedades",
+      "Maestría"
+     ],
+     "rows": [
+      [
+       "Cadena con púas",
+       "30 Anclas",
+       "2d4 perforante",
+       "Sutil, Alcance, A dos manos",
+       "Derribar"
+      ],
+      [
+       "Guadaña de guerra",
+       "15 Anclas",
+       "2d4 cortante",
+       "Pesada, A dos manos",
+       "Hendir"
+      ],
+      [
+       "Arpón",
+       "5 Anclas",
+       "1d8 perforante",
+       "Arrojadiza (alcance 20/60), Versátil (1d10)",
+       "Ralentizar"
+      ],
+      [
+       "Lanza ballenera",
+       "12 Anclas",
+       "1d12 perforante",
+       "Pesada, Alcance, A dos manos",
+       "Empujar"
+      ],
+      [
+       "Espada gancho",
+       "20 Anclas",
+       "1d6 cortante",
+       "Sutil, Ligera",
+       "Derribar"
+      ],
+      [
+       "Hoja de dientes de sierra",
+       "12 Anclas",
+       "1d8 cortante",
+       "Versátil (1d10)",
+       "Incordiar"
+      ],
+      [
+       "Garrote de dientes de vidrio",
+       "10 Anclas",
+       "1d8 cortante",
+       "Versátil (1d10)",
+       "Debilitar"
+      ],
+      [
+       "Boleadoras",
+       "2 Anclas",
+       "1d4 contundente",
+       "Arrojadiza (alcance 20/60)",
+       "Derribar"
+      ]
+     ],
+     "caption": "Armas exóticas de las islas"
+    }
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Gremio de Herreros tiene un maestro en Aurelion que puede hacer una hoja que corta un pañuelo de seda que cae, y el Gremio no lo deja hacer más de una al año.” (un aprendiz de Aurelion)",
+     "“Un platero de Ventoro quebró esta primavera, y un factor de los Belmaris le compró todas sus existencias de plata a la mañana siguiente.” (un joyero de Ventoro)",
+     "“La mitad de los zafiros del mercado del Monedía en Puerto Sur son vidrio cindren, y la otra mitad son peores.” (un tallador de gemas de la Isla del Zafiro)",
+     "“Los maestros de los Hacedores de Calma se reunieron en Ventoro esta primavera y se pusieron de acuerdo en una cosa, y nadie quiere decir cuál.” (un tabernero de Ventoro)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un oficial necesita que lleven a salvo su obra maestra a la Feria de los Artesanos, y el maestro de su rival lo está esperando en el camino.",
+     "Un gremio quiere pruebas de que un taller vende hechura de puerto con un sello probado falso.",
+     "A una tejedora tarvan le prohibieron vender en un mercado del Corazón, y el clan va a bajar a preguntar por qué.",
+     "Un maestro arcabucero desapareció de Aurelion, y sus dibujos también.",
+     "La Cordelería le vendió al hielo la cuerda probada de toda una temporada, y los astilleros del Corazón están pagando lo que sea por lo que queda."
+    ]
+   }
+  ],
+  "title": "Oficios y gremios"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
