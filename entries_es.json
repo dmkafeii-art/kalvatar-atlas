@@ -22789,15 +22789,33 @@
   ]
  },
  "alesse-brightwater": {
-  "title": "Sunward Alesse Brightwater",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Cabeza de la Concordia del Sol Naciente y la Marea Honda, junto al Llamamareas Ondrel Estelagrís.",
+  "title": "Mirasol Alesse Aguaclara",
+  "subtitle": "Mirasol sobre un mar de oraciones",
+  "summary": "La Mirasol de la Concordia del Sol Naciente y la Marea Honda, suma sacerdotisa de los dioses del sol y del orden, que dirige la fe cívica de las islas junto al Llamamareas Ondrel Estelagrís.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Los cargos gemelos",
     "paragraphs": [
-     "El Mirasol Alesse [[Aguaclara|Brightwater]] dirige la Concordia del Sol Naciente y la Marea Honda, la fe cívica de la Piedad, la Armonía y la Justicia, junto al Llamamareas Ondrel Estelagrís.",
-     "La Concordia no tiene asiento en el Consejo ni lo necesita: casi todo el mundo reza en sus templos. Bajo el Mirasol sigue negándose a registrar a sus lanzadores ante el Registro Arcano, y todos fingen no ver el pulso."
+     "A la Concordia del Sol Naciente y la [[Marea|Tide]] Honda la gobierna la Alta Concordia, un sínodo que encabezan dos cargos gemelos: el Mirasol, sumo sacerdote de los dioses del sol y del orden, y el Llamamareas, sumo sacerdote de los dioses del mar. Ninguno tiene más rango que el otro. El símbolo de la Concordia, un sol que sale sobre el agua, es también su gobierno.",
+     "Alesse [[Aguaclara|Brightwater]] es la Mirasol. El Llamamareas a su lado es Ondrel Estelagrís, un viejo sacerdote del mar de [[Bastión del Este|Easthold]]."
+    ]
+   },
+   {
+    "title": "Una fe sin asiento",
+    "paragraphs": [
+     "La Concordia no tiene asiento en el [[Consejo|Council]] ni lo necesita. Casi todo el mundo reza en sus templos, tiene fieles en todos los círculos, y ninguna facción se le cruza a la ligera. Sus sacerdotes visten de oro de sol y azul de mar, y son, casi siempre, prácticos y amables."
+    ]
+   },
+   {
+    "title": "El pulso",
+    "paragraphs": [
+     "Bajo la Mirasol la Concordia sigue negándose, por principio, a registrar a sus lanzadores ante el [[Registro Arcano|Arcane Registry]], y el [[Registro|Registry]] nunca ha logrado que el cargo se sostenga. Un clérigo de la Concordia lanza a la vista en cualquier parte de las tierras del Consejo, y todos fingen no ver el pulso."
+    ]
+   },
+   {
+    "title": "El hierro bajo el terciopelo",
+    "paragraphs": [
+     "Debajo de los sacerdotes amables están los [[Perseguidores|Pursuers]], la orden militante de la Concordia: cazadores sin rostro, con poder divino, que persiguen a los que rompen los grandes juramentos, profanan los templos o amenazan la armonía. Son pocos, pero tener a un Perseguidor detrás es una sentencia, y hasta la Armada les abre paso."
     ]
    },
    {
@@ -22805,29 +22823,63 @@
     "paragraphs": [
      "“La Mirasol recorre los muelles de Ventoro al alba cada Albasol y bendice el barco que tenga más cerca, honrado o no.” (una remendadora de redes de Ventoro)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIGRpdmlzacOzbioqIiwgIkxvcyBbW0JhcnF1ZXJvc3xGZXJyeW1lbl1dIGVzdMOhbiBkaXZpZGlkb3Mgc29icmUgc2kgZGVjw61yc2VsbyBhIGxhIFtbTWlyYXNvbHxTdW53YXJkXV0uIFVuIHBhcnRpZG8gY3JlY2llbnRlLCBjYXNpIHRvZG8gZGUgUmVtb3MgasOzdmVuZXMgZGVsIG5vcnRlLCBxdWllcmUgbGxldmFybGUgbGEgdmVyZGFkIGEgKipsYSBNaXJhc29sIEFsZXNzZSBbW0FndWFjbGFyYXxCcmlnaHR3YXRlcl1dKiosIHBhcmEgcXVlIHRvZGEgbGEgW1tDb25jb3JkaWF8Q29uY29yZF1dIHB1ZWRhIHBvbmVyIHBsYXRhIGVuIGNhZGEgbGVuZ3VhLiAqKkxhIE1hZHJlIFtbQWdhdGhlIENob2Now61ufEFnYXRoZSBXcmVuXV0qKiBzZSBuaWVnYS4gQ3JlZSBxdWUgbGEgQ29uY29yZGlhIGxlIHJlc3BvbmRlcsOtYSBhIGxhIFtbSGVyaWRhfFdvdW5kXV0gY29uIGZ1ZWdvLCB5IHlhIGVudGVycsOzIGJhc3RhbnRlIGRlIGxvIHF1ZSBkZWphIGVsIGZ1ZWdvLiJdfQ=="
    }
   ],
   "facts": [
    [
-    "Título",
-    "[[Mirasol|Sunward]] de la Concordia"
+    "Cargo",
+    "[[Mirasol|Sunward]] de la [[Concordia|Concord]]"
    ],
    [
     "A su lado",
     "el [[Llamamareas|Tidecaller]] Ondrel [[Estelagrís|Greywake]]"
+   ],
+   [
+    "Credo",
+    "Piedad, Armonía, Justicia"
+   ],
+   [
+    "Vestiduras",
+    "oro de sol y azul de mar"
    ]
-  ]
+  ],
+  "gloss": "Sunward Alesse Brightwater",
+  "aliases": [
+   "Alesse Aguaclara",
+   "la Mirasol"
+  ],
+  "epigraph": {
+   "quote": "Piedad, Armonía y Justicia. Las tres, o ninguna.",
+   "by": "la Mirasol Alesse Aguaclara"
+  }
  },
  "ondrel-greywake": {
-  "title": "Tidecaller Ondrel Greywake",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "El Llamamareas de la Concordia: un viejo sacerdote del mar de Bastión del Este que leyó las lunas para el Último Salmo durante treinta años.",
+  "title": "Llamamareas Ondrel Estelagrís",
+  "subtitle": "Treinta años leyendo las lunas",
+  "summary": "El Llamamareas de la Concordia, sumo sacerdote de los dioses del mar: un viejo sacerdote del mar de Bastión del Este que leyó las lunas para el Último Salmo durante treinta años, y de quien aprendió, por un camino u otro, cada Llamamareas de las islas.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El Llamamareas",
     "paragraphs": [
-     "El Llamamareas Ondrel [[Estelagrís|Greywake]] dirige la Concordia junto al [[Mirasol|Sunward]] Alesse [[Aguaclara|Brightwater]].",
-     "Es un viejo sacerdote del mar de Bastión del Este, y durante treinta años leyó las lunas a bordo de los barcos del Último Salmo, la flota de la Concordia. Los [[Llamamareas|Tidecallers]] bendicen las flotas, leen las lunas y median los pactos de mar, y cada Llamamareas de las islas aprendió las lunas de alguien a quien él enseñó."
+     "Ondrel [[Estelagrís|Greywake]] es el Llamamareas, sumo sacerdote de los dioses del mar, y dirige la Concordia junto a la [[Mirasol|Sunward]] Alesse [[Aguaclara|Brightwater]]. Ninguno tiene más rango que el otro. Los Llamamareas que encabeza bendicen las flotas, leen las lunas y median los pactos de mar, y visten de verde de mar, con concha en el cuello."
+    ]
+   },
+   {
+    "title": "Treinta años en el Último Salmo",
+    "paragraphs": [
+     "Durante treinta años leyó las lunas a bordo de los barcos del Último Salmo, la Tercera Flota: la flota de la Concordia, que hace cumplir los pactos de mar y guarda la paz con los [[Reinos de Coral|Coral Kingdoms]], con un Llamamareas a bordo de cada casco. Sus capitanes llevan piedras de pacto de Krysta, con las que un Llamamareas puede hablar con una corte de coral a una milla de mar.",
+     "Cada Llamamareas de las islas aprendió las lunas de alguien a quien él enseñó."
+    ]
+   },
+   {
+    "title": "La semana de la Marea Rey",
+    "paragraphs": [
+     "La próxima [[Marea Rey|King Tide]] toca en el 177 EC, y los Llamamareas están en guerra abierta sobre en qué semana llegará. A la sombra de sus discusiones, la tierra de la costa está cambiando de manos sin ruido. Las islas esperan que Ondrel lo resuelva, y hasta ahora no lo ha hecho."
     ]
    },
    {
@@ -22839,8 +22891,8 @@
   ],
   "facts": [
    [
-    "Título",
-    "[[Llamamareas|Tidecaller]] de la Concordia"
+    "Cargo",
+    "[[Llamamareas|Tidecaller]] de la [[Concordia|Concord]]"
    ],
    [
     "De",
@@ -22848,9 +22900,21 @@
    ],
    [
     "Sirvió",
-    "Treinta años en el [[Último Salmo|Last Psalm]]"
+    "treinta años con el [[Último Salmo|Last Psalm]]"
+   ],
+   [
+    "Viste",
+    "verde de mar, con concha en el cuello"
    ]
-  ]
+  ],
+  "gloss": "Tidecaller Ondrel Greywake",
+  "aliases": [
+   "Ondrel Estelagrís"
+  ],
+  "epigraph": {
+   "quote": "Las lunas no mienten. Lo que pasa es que no hablan claro, y nunca dicen dos veces lo mismo.",
+   "by": "el Llamamareas Ondrel Estelagrís, a sus novicios"
+  }
  },
  "kalivos-durant": {
   "title": "Gran Almirante Kalivos Durant",
@@ -23237,23 +23301,41 @@
   ]
  },
  "uha-farsight": {
-  "title": "Uha Farsight",
-  "subtitle": "El Buscador más allá del mapa",
-  "summary": "Uha la Sonriente dirige la Vigía Lejana, la Sexta Flota: exploración y cartografía naval junto a los Cartógrafos.",
+  "title": "Uha Vistalarga",
+  "subtitle": "La Buscadora más allá del borde del mapa",
+  "summary": "Uha la Sonriente, Señora de Flota de la Vigía Lejana, la Sexta Flota, que cartografía las islas con los Cartógrafos: una Casaca Negra con una flota propia, y la oficial a la que la Armada llama su verdugo.",
   "sections": [
    {
     "title": "La flota que dibuja el mapa",
     "paragraphs": [
-     "El [[Señor de Flota|Fleetlord]] Uha [[Vistalarga|Farsight]] dirige la Vigía Lejana desde el Buscador. La Sexta trabaja con los [[Cartógrafos|Chartwrights]] en exploración y cartografía naval. Su aportación a la Armada comienza por conocer adónde pueden llegar los barcos.",
-     "Las islas son tantas que nadie conoce su número verdadero. Un paso verificado o una isla recién cartografiada pueden cambiar una ruta de la que dependen otros navegantes. El lugar de la Vigía Lejana entre las nueve flotas está ligado a ese trabajo continuo de descubrimiento."
+     "La Señora de Flota Uha [[Vistalarga|Farsight]] dirige la Vigía Lejana desde el *Buscador*. La Sexta trabaja con los [[Cartógrafos|Chartwrights]] en exploración y cartografía naval. Lo que aporta a la Armada empieza por saber adónde pueden llegar los barcos.",
+     "Las islas son tantas que nadie conoce su número verdadero. Un paso verificado o una isla recién cartografiada pueden cambiar una ruta de la que dependen otros navegantes. El lugar de la Vigía Lejana entre las nueve flotas está atado a ese trabajo de descubrimiento que no termina."
     ]
    },
    {
     "title": "Uha la Sonriente",
     "paragraphs": [
-     "Uha es [[Casaca Negra|Black Coat]] de la [[Hoja de Ébano|Ebon Blade]], además de Señor de Flota. Un color identifica una rama; el mando de una flota identifica un cargo. En ella se ven las dos responsabilidades a la vez.",
-     "La Vigía Lejana es conocida por no llevar un [[Verdugo|Executioner]]. Los marineros han convertido ese hecho en su frase favorita sobre la comandante: Uha la Sonriente no necesita un Verdugo porque ella misma es uno. Es la manera de los muelles de hablar de una reputación temible."
+     "Uha es Casaca Negra, de la Hoja de Ébano, además de Señora de Flota. Una casaca marca una rama; el mando de una flota marca un cargo. En la Vigía Lejana se ven los dos títulos en la misma oficial.",
+     "Es famoso que la Vigía Lejana no lleva ningún [[Verdugo|Executioner]]. Los marineros han convertido eso en su cuento favorito sobre su comandante: Uha la Sonriente no necesita un Verdugo, dicen, porque ella misma es uno. Es el juicio de los muelles sobre una reputación temible."
     ]
+   },
+   {
+    "title": "La Casaca Negra",
+    "paragraphs": [
+     "Los Casacas Negras son la mano callada de la Armada: espionaje, infiltración y muertes escogidas, sin atadura a ninguna flota. Un Casaca Negra tiene menos rango que un [[Casaca Blanca|White Coat]], pero en una misión autorizada puede pasar por encima de cualquier orden. Uha es una Casaca Negra que además tiene el mando de una flota, y eso la vuelve la única oficial de la Armada de la que nadie puede estar seguro de que solo está haciendo su trabajo.",
+     "Sonríe cuando da órdenes, y sonríe más cuando las órdenes son malas. Las tripulaciones de la Vigía Lejana dicen que uno aprende a leer el tamaño de la sonrisa."
+    ]
+   },
+   {
+    "title": "Las páginas selladas",
+    "paragraphs": [
+     "Algunas páginas de las cartas de la Vigía Lejana están selladas, y por qué la flota que escribe el mapa del mundo le responde a una Casaca Negra, en los muelles solo se susurra. Una carta sellada es el papel más raro de la [[Resaca|Undertow]]. Se vende, cuando se vende, por mil [[Anclas|Anchors]] para arriba, y el comprador puede contar con un Casaca Negra en su puerta antes de que termine la temporada. Casi todos los compradores deciden que al final no la querían."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkRlbnRybyBkZSBsYSBbW1ZpZ8OtYSBMZWphbmF8RmFyIFdhdGNoXV0uKiogTG9zIGJhcmNvcyBkZSBsYSBbW1ZpZ2lsaWF8VmlnaWxdXSBmaWd1cmFuIGVuIGxvcyBsaWJyb3MgZGUgbGEgNi7CqiBGbG90YSwgKipsYSBWaWfDrWEgTGVqYW5hKiosIGNvbW8gbmF2ZXMgZGUgcmVjb25vY2ltaWVudG8gXCJlbiBjYXJ0b2dyYWbDrWEgbGFyZ2FcIi4gUG9yIGVzbyBsYSBWaWfDrWEgTGVqYW5hIGxlIHJlc3BvbmRlIGEgdW5hIFtbQ2FzYWNhIE5lZ3JhfEJsYWNrIENvYXRdXSwgKipsYSBTZcOxb3JhIGRlIEZsb3RhIFVoYSBbW1Zpc3RhbGFyZ2F8RmFyc2lnaHRdXSwgXCJbW1VoYSBsYSBTb25yaWVudGV8U21pbGluZyBVaGFdXVwiKiosIHBvciBlc28gYWxndW5hcyBww6FnaW5hcyBkZSBzdXMgY2FydGFzIGVzdMOhbiBzZWxsYWRhcywgeSBwb3IgZXNvLCBkZSBsb3MgbnVldmUgYnVxdWVzIGRlIGzDrW5lYSBkZSBjbGFzZSBbW1ZlcmR1Z298RXhlY3V0aW9uZXJdXSBxdWUgc2UgaGFuIGNvbnN0cnVpZG8sIGxhIFZpZ8OtYSBMZWphbmEgZXMgZmFtb3NhIHBvciBubyB0ZW5lciBuaW5ndW5vOiBzdSBWZXJkdWdvLCBlbCAqKipbW0luc29tbmV8VW5zbGVlcGluZ11dKioqLCBlcyBlbCBidXF1ZSBpbnNpZ25pYSBkZSBsYSBWaWdpbGlhLCB5IHN1IG5vbWJyZSBubyBoYSBhcGFyZWNpZG8gZW4gdW5hIHJldmlzdGEgZW4gdmVpbnRpc2lldGUgYcOxb3MuIl19"
    }
   ],
   "facts": [
@@ -23262,14 +23344,27 @@
     "La [[Vigía Lejana|Far Watch]] (6.ª)"
    ],
    [
-    "Conocida como",
+    "La llaman",
     "[[Uha la Sonriente|Smiling Uha]]"
    ],
    [
     "Barco",
     "[[Buscador|Seeker]]"
+   ],
+   [
+    "Rama",
+    "los [[Casacas Negras|Black Coats]], la [[Hoja de Ébano|Ebon Blade]]"
    ]
-  ]
+  ],
+  "gloss": "Uha Farsight",
+  "aliases": [
+   "Uha la Sonriente",
+   "Uha Vistalarga"
+  ],
+  "epigraph": {
+   "quote": "El mapa nunca está terminado. Esa es la buena noticia.",
+   "by": "la Señora de Flota Uha Vistalarga"
+  }
  },
  "zyanya-greymoor": {
   "title": "Zyanya Greymoor",
@@ -24503,16 +24598,38 @@
   }
  },
  "fishbread": {
-  "title": "Fishbread",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Un gran gato atigrado que duerme en el escalón más alto de los Escalones Tibios de Ixtalu, a un día río arriba de Jakupur.",
+  "title": "Pan de Pescado",
+  "subtitle": "El escalón más alto de los Escalones Tibios",
+  "summary": "Un gran gato atigrado que duerme en el más alto de los Escalones Tibios de Ixtalu, unas ruinas a un día río arriba de Jakupur, y que habla, cuando tiene ganas.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Los Escalones Tibios",
     "paragraphs": [
-     "A un día río arriba de Jakupur, una escalera de piedra antigua sale de la selva y no lleva a ninguna parte: Ixtalu, los Escalones Tibios, tibios al tacto en todas las estaciones.",
-     "Un gran gato atigrado duerme en el escalón más alto, y ha dormido allí desde que cualquiera en Jakupur tiene memoria. La gente del río lo llama [[Pan de Pescado|Fishbread]], porque eso es lo que le dejan.",
-     "Algunos cultos han intentado adorarlo, y él se ríe de ellos. \"No soy el ser más poderoso de Kalvatar\", les dice, con una voz de tetera que ronronea. \"Solo soy su gato.\""
+     "A un día río arriba de Jakupur, una escalera de piedra antigua sale de la selva y no lleva a ninguna parte: Ixtalu, los Escalones Tibios. Nadie sabe quién la construyó, ni adónde se suponía que iba. Sus piedras están tibias al tacto en todas las estaciones, en las lluvias y en las noches frías de los meses secos, y la selva nunca ha crecido encima de ellas."
+    ]
+   },
+   {
+    "title": "El gato",
+    "paragraphs": [
+     "Un gran gato atigrado duerme en el escalón más alto, y ha dormido allí desde que cualquiera en Jakupur tiene memoria. La gente del río lo llama [[Pan de Pescado|Fishbread]], porque eso es lo que le dejan: la comida de calle de cada puerto de las islas, una [[Ola|Bit]] en cualquier puesto, y la única ofrenda que se le ha visto aceptar.",
+     "Es ancho y sin prisa, rayado de gris y pardo, con una oreja mellada. No parece viejo, y los prácticos más viejos del río dicen que tampoco parecía viejo cuando ellos eran niños."
+    ]
+   },
+   {
+    "title": "La costumbre",
+    "paragraphs": [
+     "El río tiene reglas para los Escalones, y los prácticos se las enseñan a cada pasajero que quiere bajar a tierra."
+    ],
+    "list": [
+     "Deja el pan de pescado en el segundo escalón, nunca en el de arriba. El de arriba es suyo.",
+     "No subas más allá del segundo escalón si él no te lo pide. Los que lo han intentado dicen que nunca llegaron arriba, y después no supieron decir por qué.",
+     "Si te habla, escucha. Habla poco, con una voz de tetera que ronronea, y no repite lo que dice."
+    ]
+   },
+   {
+    "title": "La costumbre",
+    "paragraphs": [
+     "Algunos cultos han intentado adorarlo, y él se ríe de ellos. “No soy el ser más poderoso de Kalvatar”, les dice. “Solo soy su gato.” De quién, nunca lo ha dicho, y los cultos nunca lo han averiguado. Casi todos se rindieron. Uno, en Jakupur, todavía se reúne en los Escalones cada luna nueva, y Pan de Pescado se lo duerme entero."
     ]
    },
    {
@@ -24520,6 +24637,11 @@
     "paragraphs": [
      "“A Pan de Pescado lo han visto en lo alto de un mástil a tres días de puerto, dormido en una bóveda cerrada con llave y en el brazo de un trono. Nadie lo ha visto llegar nunca.” (un práctico del río de Jakupur)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbUGFuIGRlIFBlc2NhZG98RmlzaGJyZWFkXV0gZXMgZWwgZ2F0byBkZWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0uKiogRWwgUXVpbnRvIFtbQXJjaGlmZcOpcmljb3xBcmNoZmV5XV0gbm8gdGllbmUgY29ydGUsIG5pIHRyb25vLCBuaSBub21icmUsIHkgc2UgYXNvbWEgYSBLYWx2YXRhciBhIHRyYXbDqXMgZGUgc3UgZ2F0by4gQSBQYW4gZGUgUGVzY2FkbyBubyBzZSBsZSBwdWVkZSBoYWNlciBkYcOxbyB5IG5vIHBlbGVhOyBsbyBxdWUgbG8gYW1lbmF6YSBzZSBlbmN1ZW50cmEgZGUgcHJvbnRvIGVuIG90cmEgcGFydGUsIGNhc2kgc2llbXByZSBlbiBlbCByw61vLiBMZSBndXN0YW4gTGFjdGluaXVzIFtbTGxhbWF2aWVudG9zfFdpbmRjYWxsZXJdXSwgZWwgW1twYW4gZGUgcGVzY2Fkb3xmaXNoYnJlYWRdXSB5IGVsIHNvbmlkbyBkZSBsYSBsbHV2aWEgZW4gbG9zIEVzY2Fsb25lcywgZW4gZXNlIG9yZGVuLiJdfQ=="
    }
   ],
   "facts": [
@@ -24529,9 +24651,23 @@
    ],
    [
     "Ofrenda",
-    "Pan de pescado"
+    "un [[pan de pescado|fishbread]], en el segundo escalón"
+   ],
+   [
+    "Dice",
+    "que es el gato de alguien"
    ]
-  ]
+  ],
+  "gloss": "Fishbread",
+  "aliases": [
+   "Ixtalu",
+   "los Escalones Tibios",
+   "Escalones Tibios"
+  ],
+  "epigraph": {
+   "quote": "Deja el pan en el segundo escalón. No subas. Si habla, escucha.",
+   "by": "un práctico del río de Jakupur, a un pasajero"
+  }
  },
  "robin-faust": {
   "title": "Robin Faust",
@@ -35285,6 +35421,158 @@
   ],
   "title": "Sharin Hojasangre"
  },
+ "elric-von-gainer": {
+  "aliases": [
+   "el Juez Vigilante",
+   "Juez Vigilante"
+  ],
+  "subtitle": "El Juez Vigilante",
+  "summary": "Antes el Valiente del Norte de Filgalia, que en el 151 EC dejó las banderas de su marca y se pasó al Imperio. Ahora es uno de los diez Altos Inquisidores, el Juez Vigilante, y su silla en Filgalia sigue vacía.",
+  "epigraph": {
+   "quote": "Guardamos la silla para que él sepa dónde está.",
+   "by": "la princesa Marisande de Filgalia"
+  },
+  "facts": [
+   [
+    "Fue",
+    "el [[Valiente del Norte|Valiant of the North]], Filgalia"
+   ],
+   [
+    "Es",
+    "un [[Alto Inquisidor|High Inquisitor]], el [[Juez Vigilante|Watchful Judge]]"
+   ],
+   [
+    "Se pasó",
+    "151 EC"
+   ],
+   [
+    "Su silla",
+    "vacía, en cada consejo de Fingrad"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Los Cuatro Valientes",
+    "paragraphs": [
+     "Filgalia, un principado del oeste entre el Frente y el mar, ha sostenido su frontera con el [[Imperio|Imperium]] durante setecientos años. La guardan los Cuatro Valientes, uno por cada cuarto del reino, cada uno un campeón que juró sostener su marca hasta la muerte. En el 175 EC el Sur es Belial Antares, el Este es Elizabeth [[Espino|Thorne]] y el Oeste es Sura [[Bastión|Bastion]]. El Norte es una silla en cada consejo de Fingrad, sin nadie en ella."
+    ]
+   },
+   {
+    "title": "La silla vacía del Valiente",
+    "paragraphs": [
+     "Hace veinticuatro años el Valiente del Norte dejó las banderas de su marca y se pasó al Imperio. Filgalia no ha nombrado un nuevo Valiente del Norte. Deja la silla vacía, para que nadie se olvide."
+    ]
+   },
+   {
+    "title": "El Juez Vigilante",
+    "paragraphs": [
+     "Es uno de los diez Altos Inquisidores que sirven a las órdenes de Ghral. En los [[Principados|Principalities]] su nombre no se dice en la mesa."
+    ]
+   },
+   {
+    "title": "Los diez",
+    "paragraphs": [
+     "Los Altos Inquisidores son diez, cada uno con un título que el continente dice en voz baja."
+    ],
+    "list": [
+     "Alistair, la Lanza Intocable de la Justicia.",
+     "Elric Von Gainer, el Juez Vigilante.",
+     "Joshua Eifman, las Diez Espadas.",
+     "Marina Alis Doraleon, la Palma Suave.",
+     "Gerard Strauss, el Virtuoso.",
+     "Irina Donner, el Puño de Hierro.",
+     "Vaclaf, el Sabueso.",
+     "Andros, el Portador de Ceniza.",
+     "Dos más, cuyos nombres las islas no han oído."
+    ]
+   },
+   {
+    "title": "Por qué se fue",
+    "paragraphs": [
+     "Nadie fuera del Imperio sabe por qué se pasó el Valiente del Norte, y las historias que cuentan los Principados no coinciden: un soborno, una fe que encontró en Kohrvantis, o la simple convicción de que el Frente no se podía sostener. El Imperio dice que vio la verdad. Él nunca ha dicho nada.",
+     "La moneda de Filgalia, la cresta, es una pieza de plata con los escudos de los cuatro Valientes, y el escudo del Norte sigue en ella."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Filgalia tiene su silla vacía. Unos dicen que es para avergonzarlo. Otros, que se la están guardando.” (el escribiente de un enviado de Castia)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhcyBjYXJ0YXMuKiogTGEgW1tWYWxpZW50ZSBkZWwgU3VyfFZhbGlhbnQgb2YgdGhlIFNvdXRoXV0sIEJlbGlhbCBBbnRhcmVzLCBsZSBoYSBlc3RhZG8gZXNjcmliaWVuZG8gZHVyYW50ZSB2ZWludGUgYcOxb3MuIExhcyBjYXJ0YXMgbm8gc29uIHRyYWljacOzbi4gU29uIGRlIGRvcyBwZXJzb25hcyBxdWUgc2UgcXVpc2llcm9uIHVuYSB2ZXosIHkgRmlsZ2FsaWEgbGEgYWhvcmNhcsOtYSBwb3IgZWxsYXMgZGUgdG9kb3MgbW9kb3MuIl19"
+   }
+  ],
+  "title": "Elric Von Gainer"
+ },
+ "old-pell": {
+  "gloss": "Old Pell",
+  "aliases": [
+   "la Vieja Pell",
+   "Pell"
+  ],
+  "subtitle": "Las manos más rápidas de Ventoro",
+  "summary": "Una abuela mediana con las manos más rápidas de Ventoro, que les enseña a las Manos Doradas, los carteristas y peristas del puerto y del Común, detrás de una puerta en la Maraña que cualquier niño sabe encontrar.",
+  "epigraph": {
+   "quote": "Manos chicas, pies callados, y nunca en Reposadía.",
+   "by": "la primera lección de la Vieja Pell, según la Maraña"
+  },
+  "facts": [
+   [
+    "Enseña a",
+    "las [[Manos Doradas|Gilt Hands]]"
+   ],
+   [
+    "Dónde",
+    "el [[Puerto Soberano|Sovereign Harbor]] de [[Ventoro|Goldwind]] y el [[Común|the Commons]]"
+   ],
+   [
+    "Quién es",
+    "una abuela mediana"
+   ],
+   [
+    "Su puerta",
+    "en algún lugar de la Maraña"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Las Manos Doradas",
+    "paragraphs": [
+     "Carteristas y peristas, casi todos niños y gente muy vieja, a los que enseña la [[Vieja Pell|Old Pell]]. Venden la mitad de lo que se roba en el puerto. Hasta las Manos Doradas respetan la Guarda, y ninguna le saca la bolsa a nadie en el templo en [[Reposadía|Restday]]."
+    ]
+   },
+   {
+    "title": "La puerta de la Vieja Pell",
+    "paragraphs": [
+     "En algún lugar de la Maraña, el barrio más viejo y más pobre del Común de Ventoro, está la puerta de la Vieja Pell. Nadie en la Maraña se la señala a un forastero, y cualquier niño sabe encontrarla.",
+     "Detrás de ella, dice el Común, enseña: cómo sacar una bolsa, cómo colocar un anillo robado y cómo cumplir la Guarda, que en la Maraña se cumple más que en ninguna otra parte de las islas. En una mañana fría siempre hay un fuego encendido antes de que nadie se levante, y nadie dice nunca quién lo encendió."
+    ]
+   },
+   {
+    "title": "Sus niños",
+    "paragraphs": [
+     "Una Mano Dorada trabaja cada multitud del [[Mercado de las Gaviotas|Gullmarket]], y los niños de la Vieja Pell conocen cada puesto. En una noche clara, dice la guardia, mandan recados por todo el Común con las cometas de pelea de la [[Colina de las Cometas|Kitehill]], aunque la guardia nunca ha logrado leer un mensaje."
+    ]
+   },
+   {
+    "title": "La paz del Común",
+    "paragraphs": [
+     "La guardia de la ciudad recorre la Maraña de dos en dos, y los barrios arreglan casi todo antes de que la guardia se entere. Las Manos Doradas vacían los bolsillos del Común y guardan su paz a su manera. Un ladrón de afuera que trabaja el Común sin pedir permiso descubre al anochecer que se quedó sin su propia bolsa."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Si se te fue la bolsa y no sentiste nada, ve a preguntarle a la Vieja Pell con buenos modos. Lleva pastel.” (un guardia de Ventoro)",
+     "“Te saca el anillo del dedo mientras te da la mano, y te lo devuelve antes de que la sueltes.” (un balsero del Puerto Soberano)"
+    ]
+   }
+  ],
+  "title": "Vieja Pell"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -40351,41 +40639,6 @@
   ],
   "title": "Ottar Glimm"
  },
- "old-pell": {
-  "gloss": "Old Pell",
-  "subtitle": "Las manos más rápidas de Ventoro",
-  "summary": "Una abuela mediana que enseña a las Manos Doradas, los carteristas y peristas del puerto de Ventoro, y que tiene las manos más rápidas de la ciudad.",
-  "facts": [
-   [
-    "Enseña a",
-    "las [[Manos Doradas|Gilt Hands]]"
-   ],
-   [
-    "Dónde",
-    "el [[Puerto Soberano|Sovereign Harbor]] y el [[Común|the Commons]] de [[Ventoro|Goldwind]]"
-   ],
-   [
-    "Tipo",
-    "una abuela mediana"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Las Manos Doradas",
-    "paragraphs": [
-     "Carteristas y peristas, casi todos niños y gente muy vieja, a los que enseña la [[Vieja Pell|Old Pell]]. Venden la mitad de lo que se roba en el puerto. Hasta las Manos Doradas respetan la Guarda, y ninguna le saca la bolsa a nadie en el templo en [[Reposadía|Restday]]."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Si se te fue la bolsa y no sentiste nada, ve a preguntarle a la Vieja Pell con buenos modos. Lleva pastel.” (un guardia de Ventoro)",
-     "“Te saca el anillo del dedo mientras te da la mano, y te lo devuelve antes de que la sueltes.” (un balsero del Puerto Soberano)"
-    ]
-   }
-  ],
-  "title": "Vieja Pell"
- },
  "granny-ylva-skerrow": {
   "gloss": "Granny Ylva Skerrow",
   "aliases": [
@@ -40845,53 +41098,6 @@
    }
   ],
   "title": "Rovan Ashkar"
- },
- "elric-von-gainer": {
-  "aliases": [
-   "el Juez Vigilante"
-  ],
-  "subtitle": "El Juez Vigilante",
-  "summary": "Antes el Valiente del Norte de Filgalia, que en el 151 EC dejó las banderas de su marca y se pasó al Imperio. Ahora es Alto Inquisidor, el Juez Vigilante.",
-  "facts": [
-   [
-    "Fue",
-    "el [[Valiente del Norte|Valiant of the North]], Filgalia"
-   ],
-   [
-    "Es",
-    "[[Alto Inquisidor|High Inquisitor]], el [[Juez Vigilante|Watchful Judge]]"
-   ],
-   [
-    "Se pasó al Imperio",
-    "151 EC"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "La silla vacía del Valiente",
-    "paragraphs": [
-     "Hace veinticuatro años el Valiente del Norte dejó las banderas de su marca y se pasó al [[Imperio|Imperium]]. Filgalia no ha nombrado un nuevo Valiente del Norte. Deja la silla vacía, para que nadie se olvide."
-    ]
-   },
-   {
-    "title": "El Juez Vigilante",
-    "paragraphs": [
-     "Es uno de los diez Altos Inquisidores que sirven a las órdenes de Ghral. En los [[Principados|Principalities]] su nombre no se dice en la mesa."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Filgalia tiene su silla vacía. Unos dicen que es para avergonzarlo. Otros, que se la están guardando.” (el escribiente de un enviado de Castia)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhcyBjYXJ0YXMuKiogTGEgW1tWYWxpZW50ZSBkZWwgU3VyfFZhbGlhbnQgb2YgdGhlIFNvdXRoXV0sIEJlbGlhbCBBbnRhcmVzLCBsZSBoYSBlc3RhZG8gZXNjcmliaWVuZG8gZHVyYW50ZSB2ZWludGUgYcOxb3MuIExhcyBjYXJ0YXMgbm8gc29uIHRyYWljacOzbi4gU29uIGRlIGRvcyBwZXJzb25hcyBxdWUgc2UgcXVpc2llcm9uIHVuYSB2ZXosIHkgRmlsZ2FsaWEgbGEgYWhvcmNhcsOtYSBwb3IgZWxsYXMgZGUgdG9kb3MgbW9kb3MuIl19"
-   }
-  ],
-  "title": "Elric Von Gainer"
  },
  "therroc-vol-kohrhal": {
   "gloss": "Emperor Therroc Vol Kohr’Hal",

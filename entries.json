@@ -37105,13 +37105,31 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "Sunward over a sea of prayers",
-  "summary": "Head of the Concord of the Risen Sun and the Deep Tide, beside the Tidecaller Ondrel Greywake.",
+  "summary": "The Sunward of the Concord of the Risen Sun and the Deep Tide, high priest of the solar and order gods, who leads the islands’ civic faith beside the Tidecaller Ondrel Greywake.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The twin offices",
     "paragraphs": [
-     "The Sunward Alesse Brightwater leads the Concord of the Risen Sun and the Deep Tide, the civic faith of Piety, Harmony, and Justice, beside the Tidecaller Ondrel Greywake.",
-     "The Concord holds no seat on the Council and needs none: nearly everyone prays at its temples. Under the Sunward it still refuses to register its casters with the Arcane Registry, and everyone pretends not to notice the standoff."
+     "The Concord of the Risen Sun and the Deep Tide is governed by the High Concord, a synod led by twin offices: the Sunward, high priest of the solar and order gods, and the Tidecaller, high priest of the sea gods. Neither outranks the other. The Concord’s symbol, a sun rising over water, is also its government.",
+     "Alesse Brightwater is the Sunward. The Tidecaller beside her is Ondrel Greywake, an old sea-priest of Easthold."
+    ]
+   },
+   {
+    "title": "A faith without a seat",
+    "paragraphs": [
+     "The Concord holds no seat on the Council and needs none. Nearly everyone prays at its temples, it has followers in every circle, and no faction crosses it lightly. Its priests wear sun-gold and sea-blue, and they are, for the most part, pragmatic and gentle."
+    ]
+   },
+   {
+    "title": "The standoff",
+    "paragraphs": [
+     "Under the Sunward the Concord still refuses, on principle, to register its casters with the Arcane Registry, and the Registry has never made the charge stick. A cleric of the Concord casts openly anywhere in Council lands, and everyone pretends not to notice the standoff."
+    ]
+   },
+   {
+    "title": "The iron under the velvet",
+    "paragraphs": [
+     "Under the gentle priests are the Pursuers, the Concord’s militant order: faceless hunters, divine-powered, who track down those who break the great oaths, defile the temples, or threaten the harmony. They are few, but a Pursuer on your trail is a sentence, and even the Armada gives them room."
     ]
    },
    {
@@ -37134,6 +37152,14 @@
    [
     "Beside her",
     "Tidecaller Ondrel Greywake"
+   ],
+   [
+    "Creed",
+    "Piety, Harmony, Justice"
+   ],
+   [
+    "Vestments",
+    "sun-gold and sea-blue"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37146,13 +37172,18 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "concord",
    "arcane-registry",
-   "goldwind"
-  ]
+   "goldwind",
+   "ondrel-greywake"
+  ],
+  "epigraph": {
+   "quote": "Piety, Harmony, and Justice. All three, or none.",
+   "by": "the Sunward Alesse Brightwater"
+  }
  },
  {
   "id": "ondrel-greywake",
@@ -37160,13 +37191,25 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "Thirty years reading the moons",
-  "summary": "The Tidecaller of the Concord: an old sea-priest of Easthold who read the moons for the Last Psalm for thirty years.",
+  "summary": "The Tidecaller of the Concord, high priest of the sea gods: an old sea-priest of Easthold who read the moons for the Last Psalm for thirty years, and whom every Tidecaller in the islands learned from, at one remove.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Tidecaller",
     "paragraphs": [
-     "Tidecaller Ondrel Greywake leads the Concord beside the Sunward Alesse Brightwater.",
-     "He is an old sea-priest of Easthold, and for thirty years he read the moons aboard the ships of the Last Psalm, the Concord's fleet. Tidecallers bless the fleets, read the moons, and broker the sea-pacts, and every Tidecaller in the islands learned the moons from someone he taught."
+     "Ondrel Greywake is the Tidecaller, high priest of the sea gods, and leads the Concord beside the Sunward Alesse Brightwater. Neither outranks the other. The Tidecallers he leads bless the fleets, read the moons, and broker the sea-pacts, and they wear sea-green, with shell at the throat."
+    ]
+   },
+   {
+    "title": "Thirty years on the Last Psalm",
+    "paragraphs": [
+     "For thirty years he read the moons aboard the ships of the Last Psalm, the Third Fleet: the Concord’s fleet, which enforces the sea-pacts and keeps the peace with the Coral Kingdoms, with a Tidecaller aboard every hull. Its captains carry Krysta pact-stones, through which a Tidecaller can speak with a Coral court across a mile of sea.",
+     "Every Tidecaller in the islands learned the moons from someone he taught."
+    ]
+   },
+   {
+    "title": "The week of the King Tide",
+    "paragraphs": [
+     "The next King Tide is due in 177 EC, and the Tidecallers are publicly at war over which week it will come. Coastal land is quietly changing hands on the strength of their arguments. The islands look to Ondrel to settle it, and so far he has not."
     ]
    },
    {
@@ -37187,7 +37230,11 @@
    ],
    [
     "Served",
-    "Thirty years with the Last Psalm"
+    "thirty years with the Last Psalm"
+   ],
+   [
+    "Wears",
+    "sea-green, with shell at the throat"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37199,15 +37246,20 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "concord",
    "king-tide",
    "nine-fleets",
    "easthold-westwatch-and-pearl-groove",
-   "two-moons-and-the-tides"
-  ]
+   "two-moons-and-the-tides",
+   "alesse-brightwater"
+  ],
+  "epigraph": {
+   "quote": "The moons don’t lie. They just don’t speak plainly, and they never say anything twice.",
+   "by": "Tidecaller Ondrel Greywake, to his novices"
+  }
  },
  {
   "id": "kalivos-durant",
@@ -37925,7 +37977,7 @@
   "category": "folk",
   "region": "The Sea",
   "subtitle": "The Seeker beyond the chart’s edge",
-  "summary": "Smiling Uha commands the Far Watch, the Sixth Fleet: exploration and naval cartography in partnership with the Chartwrights.",
+  "summary": "Smiling Uha, Fleetlord of the Far Watch, the Sixth Fleet, which charts the islands with the Chartwrights: a Black Coat with a fleet of her own, and the officer the Armada calls its executioner.",
   "sections": [
    {
     "title": "The fleet that draws the map",
@@ -37939,6 +37991,19 @@
     "paragraphs": [
      "Uha is a Black Coat, of the Ebon Blade, as well as a Fleetlord. A coat marks a branch; a fleet command marks an office. The Far Watch makes both titles visible in the same officer.",
      "It famously flies no Executioner. Sailors have turned that fact into their favorite account of its commander: Smiling Uha needs no Executioner, they say, because she is one. It is a dockside judgment of a formidable reputation."
+    ]
+   },
+   {
+    "title": "The Black Coat",
+    "paragraphs": [
+     "The Black Coats are the Armada’s quiet hand: espionage, infiltration, and selective killing, unbound from any fleet. A Black Coat ranks below a White Coat, but on a sanctioned mission may override any order. Uha is a Black Coat who also holds a fleet command, which makes her the one officer in the Armada whom nobody can be sure is only doing her job.",
+     "She smiles when she gives orders, and smiles wider when the orders are bad. The Far Watch’s crews say you learn to read the size of it."
+    ]
+   },
+   {
+    "title": "The sealed pages",
+    "paragraphs": [
+     "Some pages of the Far Watch’s charts are sealed, and why the fleet that writes the world’s map answers to a Black Coat, the docks only whisper. A sealed chart is the rarest paper in the Undertow. It sells, when it sells at all, for a thousand Anchors and up, and the buyer can count on a Black Coat at his door within the season. Most buyers decide they did not want it after all."
     ]
    },
    {
@@ -37959,6 +38024,10 @@
    [
     "Ship",
     "Seeker"
+   ],
+   [
+    "Branch",
+    "the Black Coats, the Ebon Blade"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37970,7 +38039,7 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "nine-fleets",
@@ -37978,7 +38047,11 @@
    "armada",
    "kalvatar",
    "coats-and-ranks-of-the-armada"
-  ]
+  ],
+  "epigraph": {
+   "quote": "The map is never finished. That’s the good news.",
+   "by": "Fleetlord Uha Farsight"
+  }
  },
  {
   "id": "zyanya-greymoor",
@@ -39752,14 +39825,36 @@
   "category": "folk",
   "region": "Southern Wilds",
   "subtitle": "The topmost of the Warm Steps",
-  "summary": "A large tabby cat who sleeps on the topmost of the Warm Steps of Ixtalu, a day upriver from Jakupur.",
+  "summary": "A large tabby cat who sleeps on the topmost of the Warm Steps of Ixtalu, a ruin a day upriver from Jakupur, and who talks, when he can be bothered.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Warm Steps",
     "paragraphs": [
-     "A day upriver from Jakupur, a stair of old stone climbs out of the jungle to nothing: Ixtalu, the Warm Steps, warm to the touch in every season.",
-     "A large tabby cat sleeps on the topmost step, and has slept there for as long as anyone in Jakupur can remember. The river-folk call him Fishbread, because that is what they leave him.",
-     "Cults have tried to worship him, and he laughs at them. \"I'm not the most powerful being in Kalvatar,\" he tells them, in a voice like a purring kettle. \"I'm just his cat.\""
+     "A day upriver from Jakupur, a stair of old stone climbs out of the jungle to nothing: Ixtalu, the Warm Steps. Nobody knows who built it, or where it was meant to go. Its stones are warm to the touch in every season, in the rains and in the cold nights of the dry months, and the jungle has never grown over them."
+    ]
+   },
+   {
+    "title": "The cat",
+    "paragraphs": [
+     "A large tabby sleeps on the topmost step, and has slept there for as long as anyone in Jakupur can remember. The river-folk call him Fishbread, because that is what they leave him: the street meal of every port in the islands, a Bit at any stall, and the only offering he has ever been seen to accept.",
+     "He is broad and unhurried, striped grey and brown, with one ear notched. He does not look old, and the oldest pilots on the river say he did not look old when they were children either."
+    ]
+   },
+   {
+    "title": "The custom",
+    "paragraphs": [
+     "The river has rules for the Steps, and the pilots teach them to every passenger who wants to go ashore."
+    ],
+    "list": [
+     "Leave the fishbread on the second step, never the top one. The top one is his.",
+     "Do not climb past the second step unless he asks. People who have tried say they never reached the top, and could not afterwards say why.",
+     "If he talks to you, listen. He talks rarely, in a voice like a purring kettle, and he does not repeat himself."
+    ]
+   },
+   {
+    "title": "The cults",
+    "paragraphs": [
+     "Cults have tried to worship him, and he laughs at them. \"I’m not the most powerful being in Kalvatar,\" he tells them. \"I’m just his cat.\" Whose cat, he has never said, and the cults have never found out. Most of them gave up. One, in Jakupur, still meets on the Steps every new moon, and Fishbread sleeps through it."
     ]
    },
    {
@@ -39781,7 +39876,11 @@
    ],
    [
     "Offering",
-    "Fishbread"
+    "a fishbread, on the second step"
+   ],
+   [
+    "Says",
+    "that he is somebody’s cat"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39794,13 +39893,18 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "jakupur",
    "southern-wilds",
-   "unbound"
-  ]
+   "unbound",
+   "trade-of-the-southern-wilds"
+  ],
+  "epigraph": {
+   "quote": "Leave the bread on the second step. Don’t climb. If he speaks, listen.",
+   "by": "a Jakupur river-pilot, to a passenger"
+  }
  },
  {
   "id": "robin-faust",
@@ -55371,7 +55475,7 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The fastest hands in Goldwind",
-  "summary": "A halfling grandmother who teaches the Gilt Hands, the pickpockets and fences of Goldwind's harbor, and has the fastest hands in the city.",
+  "summary": "A halfling grandmother with the fastest hands in Goldwind, who teaches the Gilt Hands, the pickpockets and fences of the harbor and the Commons, from behind a door in the Tangle that every child can find.",
   "facts": [
    [
     "Teaches",
@@ -55379,11 +55483,15 @@
    ],
    [
     "Where",
-    "Goldwind's Sovereign Harbor and the Commons"
+    "Goldwind’s Sovereign Harbor and the Commons"
    ],
    [
     "Kind",
     "a halfling grandmother"
+   ],
+   [
+    "Her door",
+    "somewhere in the Tangle"
    ]
   ],
   "sections": [
@@ -55391,6 +55499,25 @@
     "title": "The Gilt Hands",
     "paragraphs": [
      "Pickpockets and fences, mostly children and the very old, taught by Old Pell. They fence half the harbor's stolen goods. Even the Gilt Hands keep the Keeping, and none of them will lift a purse at the temple on Restday."
+    ]
+   },
+   {
+    "title": "Old Pell’s door",
+    "paragraphs": [
+     "Somewhere in the Tangle, the oldest and poorest ward of Goldwind’s Commons, is Old Pell’s door. Nobody in the Tangle will point it out to a stranger, and every child can find it.",
+     "Behind it, the Commons say, she teaches: how to lift a purse, how to fence a ring, and how to keep the Keeping, which is kept harder in the Tangle than anywhere in the islands. On a cold morning there is always a fire lit there before anyone else is up, and nobody ever says who lit it."
+    ]
+   },
+   {
+    "title": "Her children",
+    "paragraphs": [
+     "A Gilt Hand works every crowd in the Gullmarket, and Old Pell’s children know every stall in it. On a clear night, the watch says, they send word across the whole Commons with the fighting kites of Kitehill, though the watch has never managed to read a message."
+    ]
+   },
+   {
+    "title": "The peace of the Commons",
+    "paragraphs": [
+     "The city watch walks the Tangle in pairs, and the wards settle most things before the watch hears of them. The Gilt Hands pick the Commons’ pockets and keep its peace in their own way. A thief from outside who works the Commons without asking finds his own purse gone by evening."
     ]
    },
    {
@@ -55403,7 +55530,8 @@
   ],
   "related": [
    "goldwind",
-   "undertow"
+   "undertow",
+   "the-commons"
   ],
   "aliases": [],
   "dossier": {
@@ -55413,6 +55541,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Small hands, quiet feet, and never on Restday.",
+   "by": "Old Pell’s first lesson, as the Tangle tells it"
   }
  },
  {
@@ -56362,7 +56494,7 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "The Watchful Judge",
-  "summary": "Once the Valiant of the North of Filgalia, who in 151 EC laid down his march's banners and went over to the Imperium. He is now a High Inquisitor, the Watchful Judge.",
+  "summary": "Once the Valiant of the North of Filgalia, who in 151 EC laid down his march’s banners and went over to the Imperium. He is now one of the ten High Inquisitors, the Watchful Judge, and his chair in Filgalia stands empty.",
   "facts": [
    [
     "Was",
@@ -56375,9 +56507,19 @@
    [
     "Went over",
     "151 EC"
+   ],
+   [
+    "His chair",
+    "empty, at every council in Fingrad"
    ]
   ],
   "sections": [
+   {
+    "title": "The Four Valiants",
+    "paragraphs": [
+     "Filgalia, a principality of the west between the Front and the sea, has held its border with the Imperium for seven hundred years. It is guarded by the Four Valiants, one for each quarter of the realm, each a champion sworn to hold their march to the death. In 175 EC the South is Belial Antares, the East is Elizabeth Thorne, and the West is Sura Bastion. The North is a chair at every council in Fingrad, with no one in it."
+    ]
+   },
    {
     "title": "The Empty Valiancy",
     "paragraphs": [
@@ -56388,6 +56530,30 @@
     "title": "The Watchful Judge",
     "paragraphs": [
      "He is one of the ten High Inquisitors who serve under Ghral. In the Principalities his name is not said at table."
+    ]
+   },
+   {
+    "title": "The ten",
+    "paragraphs": [
+     "The High Inquisitors are ten, each with a title the continent says in a low voice."
+    ],
+    "list": [
+     "Alistair, the Untouchable Spear of Justice.",
+     "Elric Von Gainer, the Watchful Judge.",
+     "Joshua Eifman, the Ten Swords.",
+     "Marina Alis Doraleon, the Gentle Palm.",
+     "Gerard Strauss, the Virtuoso.",
+     "Irina Donner, the Iron Fist.",
+     "Vaclaf, the Bloodhound.",
+     "Andros, the Ashbringer.",
+     "Two more, whose names the islands have not heard."
+    ]
+   },
+   {
+    "title": "Why he went",
+    "paragraphs": [
+     "Nobody outside the Imperium knows why the Valiant of the North went over, and the stories the Principalities tell do not agree: a bribe, a faith he found in Kohrvantis, or the plain conviction that the Front could not be held. The Imperium says he saw the truth. He has never said anything at all.",
+     "Filgalia’s coin, the crest, is a silver piece stamped with the four Valiants’ shields, and the North’s shield is still on it."
     ]
    },
    {
@@ -56405,7 +56571,8 @@
   "related": [
    "ghral",
    "assios-and-the-wider-world",
-   "knights-of-the-northern-lights"
+   "knights-of-the-northern-lights",
+   "kohr-imperium"
   ],
   "aliases": [
    "the Watchful Judge"
@@ -56417,6 +56584,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "We keep the chair so that he knows where it is.",
+   "by": "Princess Marisande of Filgalia"
   }
  },
  {
