@@ -8993,6 +8993,18 @@
     ]
    },
    {
+    "title": "In island life",
+    "paragraphs": [
+     "An eel learns its routes the way a dog learns a house: it is walked through them, pouch on, until it goes alone, and a good one knows a dozen drops in a harbor. *Customs has ferrets,* the docks say. *The Undertow has eels.*"
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A courier eel carries a sealed pouch of up to two pounds to any place it has been before, within a mile, and waits there. It bites only to defend itself or its pouch. Its stat block is in the Player’s Companion."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“The customs house at Varan Port has started dragging the water under the piers. They have not found an eel yet.” (heard in Varan Port)"
@@ -9202,6 +9214,18 @@
     "title": "Can an adventurer keep one?",
     "paragraphs": [
      "Technically, yes. Nobody recommends it."
+    ]
+   },
+   {
+    "title": "In island life",
+    "paragraphs": [
+     "The Reckoners’ Hall keeps its own flock, and the vault-keepers are the only people in Goldwind the geese will let past without a word. A new clerk at the Hall spends a week being introduced to them, one goose at a time, before anyone trusts him with a key."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A vault goose honks at any stranger who comes within thirty feet, loud enough to be heard three hundred feet away, and anyone trying to creep near one has a hard time of it. It bites, too. Its stat block is in the Player’s Companion."
     ]
    },
    {
@@ -9697,6 +9721,18 @@
     ]
    },
    {
+    "title": "In island life",
+    "paragraphs": [
+     "Miners keep them in wire cages and let them out one at a time at the face, on a long cord. A mine that has lost its glint moles is a mine that is guessing. *Every glint mole is a thief and a guide,* the miners say, and both halves are true."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A glint mole always knows which way the nearest raw Krysta lies, within three hundred feet, and digs toward it. Its stat block is in the Player’s Companion."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“The glint moles of one Frontier mine are digging down, not toward any vein, and the miners have stopped following.” (heard in the Frontier mines)"
@@ -9762,6 +9798,18 @@
     "title": "Can an adventurer keep one?",
     "paragraphs": [
      "Yes. It is the noisiest companion in the south."
+    ]
+   },
+   {
+    "title": "In island life",
+    "paragraphs": [
+     "An Oruma family counts its otters with its canoes, and a child is given an otter pup to raise the year it learns to swim. Herd otters squeak, chatter, and argue all day long, and a quiet one is a sick one."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "Give a herd otter an hour in a river and it drives enough fish into a weir or a net to feed four people for the day. It can hold its breath for ten minutes, and it bites. Its stat block is in the Player’s Companion."
     ]
    },
    {
@@ -10044,6 +10092,18 @@
     ]
    },
    {
+    "title": "In island life",
+    "paragraphs": [
+     "Coral riders braid their tidesteeds’ crests for festivals and for war, and a court’s riders are known by the braid. A tidesteed is never sold: a court gives one, to someone it means to keep."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A tidesteed swims fast, breathes only underwater, and keeps its rider in the saddle: the rider has Advantage on anything made to stay mounted. It fights when it has to, butting with its crested head. Its stat block is in the Player’s Companion."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“A tidesteed with an empty shell saddle has been seen off Easthold three nights running.” (heard in Easthold)"
@@ -10110,6 +10170,18 @@
     "title": "Can an adventurer keep one?",
     "paragraphs": [
      "No."
+    ]
+   },
+   {
+    "title": "In island life",
+    "paragraphs": [
+     "The lamp-keepers of the coral cities are not lighters but shepherds. After a storm, a scattered shoal finds its own way back to its round within the hour, and the courts count that hour as the darkest of the night."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A lamp-shoal sheds bright blue-green and gold light for twenty feet, and dim light for twenty more. Nobody keeps one, but a diver caught in a court at night is glad of it. Its stat block is in the Player’s Companion."
     ]
    },
    {
@@ -13464,6 +13536,18 @@
     ]
    },
    {
+    "title": "What the handlers say",
+    "paragraphs": [
+     "An altisaur is an heirloom: bought once, worked for generations, and listed in a family’s will before the house. In Jakupur they lift the great stones into the city’s walls, and on the roads they carry a howdah that seats twenty."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "An altisaur is a Gargantuan beast with more than two hundred hit points, slow and placid, and the twenty passengers in its howdah have Half Cover against attacks from the ground. Its stat block is in the Bestiary."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“An altisaur carried a wedding party across a flooded river without spilling a single cup.” (heard on the Jakupur road)"
@@ -13508,6 +13592,9 @@
    "label": "Altisaur: Yaltox",
    "alt": "An Altisaur towers above adult builders and a multi-storey construction site.",
    "caption": "An Altisaur towers above adult builders and a multi-storey construction site."
+  },
+  "translations": {
+   "es": "complete"
   }
  },
  {
@@ -13599,6 +13686,18 @@
     ]
    },
    {
+    "title": "What the handlers say",
+    "paragraphs": [
+     "The bog-tribes ride them single file along marsh paths no map shows. A murkstrider that stops and will not go on has smelled something under the water worth stopping for: a mirewallow, most often, or a razorfin in the deeper channels. Its riders trust the stop more than they trust the path."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A murkstrider is a Large beast that walks at forty feet and swims at thirty, with a sharp eye for whatever moves in the reeds. Its stat block is in the Bestiary."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“A murkstrider walked a lost child home through the bog and would not leave until it was fed.” (heard among the bog-tribes)"
@@ -13643,6 +13742,9 @@
    "label": "Murkstrider: Marrox",
    "alt": "A long-legged Murkstrider carries an adult traveler along a shallow marsh path.",
    "caption": "A long-legged Murkstrider carries an adult traveler along a shallow marsh path."
+  },
+  "translations": {
+   "es": "complete"
   }
  },
  {
@@ -13892,6 +13994,18 @@
     ]
    },
    {
+    "title": "What the handlers say",
+    "paragraphs": [
+     "A hen or a cluckmaw costs a Bit or two in any southern market, and there is hardly a yard in the Wilds without a few. Children run underfoot with tame ones, and the street food of the south is cluckmaw skewers, grilled over coals with pepper paste."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A cluckmaw that loses sight of its flock screams until it finds them again, loud enough to be heard three hundred feet off. Southern scouts say a lost cluckmaw has given away more ambushes than any sentry. Its stat block is in the Bestiary."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“Every cluckmaw in a Jakupur village laid an egg with a red speckle on the same morning.” (heard in Jakupur)"
@@ -13936,6 +14050,9 @@
    "label": "Cluckmaw: Pokok",
    "alt": "Small Cluckmaws gather beside a household egg basket in a southern courtyard.",
    "caption": "Small Cluckmaws gather beside a household egg basket in a southern courtyard."
+  },
+  "translations": {
+   "es": "complete"
   }
  },
  {
@@ -13956,6 +14073,18 @@
     "title": "In southern life",
     "paragraphs": [
      "Pirrak is the older Kalvatari name for this feathered hen of the Southern Wilds."
+    ]
+   },
+   {
+    "title": "What the handlers say",
+    "paragraphs": [
+     "Quillhen are kept in the courtyards of southern houses in little flocks of six or eight, smaller and more nervous than the cluckmaw. Their plumes go to the scribes of Jakupur, to the fletchers, and into the featherwork that marks a southern family’s best clothes. A household with a good flock sells the moult every season and never buys a pen."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A quillhen is a Small beast, harmless unless someone grabs it: whoever grapples one gets a handful of quills for it. Its stat block is in the Bestiary."
     ]
    },
    {
@@ -14003,6 +14132,9 @@
    "label": "Quillhen: Pirrak",
    "alt": "A feathered Quillhen stands beside collected plumes and an adult keeper’s basket.",
    "caption": "A feathered Quillhen stands beside collected plumes and an adult keeper’s basket."
+  },
+  "translations": {
+   "es": "complete"
   }
  },
  {
