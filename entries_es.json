@@ -23283,27 +23283,27 @@
  },
  "zeras-durant": {
   "title": "Zeras Durant",
-  "subtitle": "El Rompedor más allá de casa",
-  "summary": "Zeras Durant manda la Lluvia de Lanzas desde la Punta de Lanza: la flota expedicionaria que lleva la fuerza ofensiva de la Armada adonde lo ordene el Consejo.",
+  "subtitle": "El Rompedor más allá de las aguas de casa",
+  "summary": "Zeras Durant manda la Lluvia de Lanzas desde la Punta de Lanza: la flota expedicionaria que va adonde el Consejo dirija la fuerza ofensiva de la Armada.",
   "sections": [
    {
-    "title": "Adonde señale el Consejo",
+    "title": "Adonde apunta el Consejo",
     "paragraphs": [
-     "Zeras Durant es [[Señor de Flota|Fleetlord]] de la Cuarta Flota, la Lluvia de Lanzas, y lo conocen como el Rompedor. Su barco es la Punta de Lanza. La Cuarta tiene un cometido expedicionario: llevar la ofensiva adonde señale el Consejo.",
-     "Otras flotas se identifican con una extensión de mar, un estrecho del norte o los ríos del sur. La Lluvia de Lanzas se identifica con una tarea. Su lugar en el mapa depende de la decisión del Consejo de enviarlo."
+     "Zeras Durant es [[Señor de Flota|Fleetlord]] de la Cuarta Flota, la Lluvia de Lanzas, y lo conocen como el Rompedor. Su barco es la *Punta de Lanza*. El encargo de la Cuarta es la ofensiva expedicionaria, adondequiera que apunte el [[Consejo|Council]].",
+     "A otras flotas se las identifica con un tramo de mar, un estrecho del norte o los ríos del sur. A la Lluvia de Lanzas se la identifica con una tarea. Su lugar en la carta sigue a la decisión del Consejo de mandarla."
     ]
    },
    {
-    "title": "Una flota dentro del mando",
+    "title": "Una flota en un mando más grande",
     "paragraphs": [
-     "Ese cometido exterior sitúa a Zeras dentro de un reparto mayor. El [[Muro de Hierro|Iron Wall]] de Kalivos Durant protege la capital, mientras la Lluvia de Lanzas lleva la fuerza ofensiva más allá de esas aguas. Ambos responden al mando de la Armada, la marina del Consejo.",
-     "La llegada de la Lluvia de Lanzas vuelve visible una decisión del Consejo frente a la costa. Para las islas que lo reciben, el mando del Rompedor significa que la fuerza ofensiva de la marina se ha dirigido hacia sus aguas."
+     "Ese encargo hacia afuera pone a Zeras dentro de un reparto de trabajo más grande. El [[Muro de Hierro|Iron Wall]] de Kalivos Durant guarda la capital, mientras la Lluvia de Lanzas lleva la fuerza ofensiva más allá de esas aguas de casa. Las dos responden al mando de la Armada y al Consejo, cuya marina es.",
+     "La llegada de la Lluvia de Lanzas vuelve visible frente a la costa una decisión del Consejo. Para las islas que la reciben, el mando del Rompedor quiere decir que la fuerza ofensiva de la marina se ha dirigido hacia sus aguas."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Lluvia de Lanzas siempre está en otra parte. Para eso es la Lluvia de Lanzas.” (un artillero de la Punta de Lanza)"
+     "“La Lluvia de Lanzas siempre está en otra parte. Para eso es la Lluvia de Lanzas.” (un artillero de la Punta de Lanza)"
     ]
    }
   ],
@@ -23313,38 +23313,41 @@
     "La [[Lluvia de Lanzas|Spearfall]] (4.ª)"
    ],
    [
-    "Conocido como",
-    "[[el Rompedor|the Breaker]]"
+    "Lo llaman",
+    "el Rompedor"
    ],
    [
     "Barco",
     "[[Punta de Lanza|Spearhead]]"
    ]
+  ],
+  "aliases": [
+   "el Rompedor"
   ]
  },
  "enara-torraflame": {
-  "title": "Enara Torraflame",
+  "title": "Enara Torrallama",
   "subtitle": "Uno más a bordo de la Intervención",
-  "summary": "Conocida como la Insumergible, Enara Torrallama lleva la Marea Asesina a las crisis: rescates, evacuaciones y los peligros que emergen de las profundidades.",
+  "summary": "La llaman la Inahogada, y Enara Torrallama lleva la Marea Asesina a las crisis: rescate, evacuación y los peligros que suben de lo hondo.",
   "sections": [
    {
-    "title": "Cuando algo emerge",
+    "title": "Cuando algo sale a la superficie",
     "paragraphs": [
-     "Enara [[Torrallama|Torraflame]] es [[Señor de Flota|Fleetlord]] de la Quinta Flota, la Marea Asesina. Su cometido es intervenir: crisis, rescates y evacuaciones, y sobre todo aquello que emerge de las profundidades. Cuando algo sale a la superficie, responde la Marea Asesina.",
-     "Su barco es la Intervención. Haldan Pedernal es su [[Primera Espada|First Blade]], segundo al mando y jefe de los abordajes. El trabajo de la flota reúne combate y rescate: contener un peligro y sacar a la gente de su alcance pueden ser partes de la misma emergencia."
+     "Enara [[Torrallama|Torraflame]] es Señora de Flota de la Quinta Flota, la Marea Asesina. Su encargo es la intervención: crisis, rescate y evacuación, y sobre todo lo que sube de lo hondo. Cuando algo sale a la superficie, la Marea Asesina responde.",
+     "Su barco es la *Intervención*. Haldan Pedernal sirve como su [[Primera Espada|First Blade]], segundo al mando y jefe de sus abordajes. El trabajo de la flota pone la pelea y el rescate bajo el mismo mando; hacer retroceder un peligro y sacar de él a la gente pueden ser parte de la misma emergencia."
     ]
    },
    {
-    "title": "La rivalidad Torrallama",
+    "title": "La rivalidad de los Torrallama",
     "paragraphs": [
-     "Las flotas llaman a Enara la Insumergible. El nombre ha reunido sus propias explicaciones en los muelles, pero su cometido público es claro: la Quinta responde cuando la situación ya es urgente.",
-     "Su primo Hoskelis Torrallama manda el [[Duende de Guerra|Warsprite]]. Compiten en todo desde niños y la Marea Asesina lleva un registro. Entre títulos y órdenes, esa rivalidad les da a los marineros algo mucho más personal que seguir."
+     "Las flotas llaman a Enara la Inahogada. El nombre ha juntado sus propias explicaciones de muelle, pero su encargo público es claro: la Quinta es la flota que responde cuando una situación ya se volvió urgente.",
+     "Su primo Hoskelis Torrallama manda el *[[Duende de Guerra|Warsprite]]*. Han competido en todo desde niños, y la Marea Asesina lleva un libro de cuentas sobre eso. Entre títulos de flota y órdenes, su rivalidad les da a los marineros algo bastante más personal que seguir."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“La llaman la Inahogable porque cayó por la borda en el Lago Espejo en pleno vendaval y volvió a subir por el otro lado del barco.” (un marinero de la Marea Asesina)"
+     "“La llaman la Inahogada porque se cayó por la borda en Lago Espejo en pleno temporal y volvió a subir a bordo por el otro lado del barco.” (una Mano de la Marea Asesina)"
     ]
    }
   ],
@@ -23354,8 +23357,8 @@
     "La [[Marea Asesina|Killing Tide]] (5.ª)"
    ],
    [
-    "Conocida como",
-    "[[la Inahogable|the Undrowned]]"
+    "La llaman",
+    "la Inahogada"
    ],
    [
     "Barco",
@@ -23365,6 +23368,12 @@
     "Primera Espada",
     "Haldan [[Pedernal|Flint]]"
    ]
+  ],
+  "gloss": "Enara Torraflame",
+  "aliases": [
+   "la Inahogada",
+   "Haldan Pedernal",
+   "Enara Torrallama"
   ]
  },
  "uha-farsight": {
@@ -23434,28 +23443,28 @@
   }
  },
  "zyanya-greymoor": {
-  "title": "Zyanya Greymoor",
+  "title": "Zyanya Paramogrís",
   "subtitle": "Cañoneras bajo el verde",
-  "summary": "La Jaguar manda la Ira Esmeralda desde el Colmillo de Jade y lleva a la Armada por los ríos y las costas de las Tierras Salvajes del Sur.",
+  "summary": "La Jaguar manda la Ira Esmeralda desde el Colmillo de Jade, y lleva la Armada a los ríos y a lo largo de las costas de las Tierras Salvajes del Sur.",
   "sections": [
    {
     "title": "La flota de los ríos",
     "paragraphs": [
-     "El [[Señor de Flota|Fleetlord]] Zyanya Paramogrís dirige la Séptima Flota, la Ira Esmeralda. Sus aguas son los ríos y las costas de las [[Tierras Salvajes del Sur|Southern Wilds]]; su imagen más propia, las cañoneras avanzando entre el verde. La cañonera fluvial [[Justiciero|Justicar]] es su herramienta habitual.",
-     "Su barco es el Colmillo de Jade y las flotas la llaman la Jaguar. Frente a las incursiones de la [[Legión Carmesí|Crimson Legion]], la Ira Esmeralda es la presencia de la Armada en el sur. Aquí el trabajo naval entra tierra adentro por los cauces de la mayor extensión de tierra de las islas."
+     "La Señora de Flota Zyanya Paramogrís manda la Séptima Flota, la Ira Esmeralda. Sus aguas son los ríos y las costas de las [[Tierras Salvajes del Sur|Southern Wilds]], y su trabajo emblemático son las cañoneras que se mueven por el verde. La cañonera de río [[Justiciero|Justicar]] es su bestia de carga.",
+     "Su barco es el *Colmillo de Jade*, y las flotas la llaman la Jaguar. Frente a las incursiones de la [[Legión Carmesí|Crimson Legion]], la Ira Esmeralda es la presencia de la Armada en el sur. Aquí el trabajo de una marina se mete tierra adentro, por los cauces de la tierra más grande de las islas."
     ]
    },
    {
     "title": "La Mano Justa del Sur",
     "paragraphs": [
-     "Su casa es Paramogrís, la Mano Justa del Sur. Su cometido naval y la tierra de su casa coinciden en una región donde la autoridad del Consejo convive y disputa con poderes y lealtades propios.",
-     "Con las incursiones de la [[Legión|Legion]] avanzando al norte de Golgarma en 175 EC, Zyanya ha pedido otro escuadrón al Consejo. El Consejo estudia la solicitud. Para la Séptima, la distancia entre pedir y recibir una respuesta se mide en las aguas que debe seguir patrullando."
+     "Su casa es Paramogrís, la Mano Justa del Sur. Su encargo naval y el país de su casa se encuentran en la misma región, donde la autoridad del [[Consejo|Council]] tiene que vérselas con poderes y lealtades propios.",
+     "Con las incursiones de la [[Legión|Legion]] empujando al norte de Golgarma en el 175 EC, Zyanya le pidió al Consejo otra escuadra. El Consejo está revisando la petición. Para la Séptima, la distancia entre una petición y una respuesta se mide en las aguas que tiene que seguir patrullando."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“En la temporada de lluvias la Jaguar duerme con las botas puestas en la cubierta del Colmillo de Jade, para ser la primera en llegar a los cañones.” (un timonel de un Justiciero)"
+     "“La Jaguar duerme con las botas puestas en la cubierta del Colmillo de Jade durante las lluvias, para ser la primera en llegar a los cañones.” (un timonel de un Justiciero)"
     ]
    }
   ],
@@ -23465,8 +23474,8 @@
     "La [[Ira Esmeralda|Emerald Wrath]] (7.ª)"
    ],
    [
-    "Conocida como",
-    "[[la Jaguar|the Jaguar]]"
+    "La llaman",
+    "la Jaguar"
    ],
    [
     "Barco",
@@ -23476,31 +23485,36 @@
     "Casa",
     "[[Paramogrís|Greymoor]]"
    ]
+  ],
+  "gloss": "Zyanya Greymoor",
+  "aliases": [
+   "la Jaguar",
+   "Zyanya Paramogrís"
   ]
  },
  "runa-kaldmark": {
-  "title": "Runa Kaldmark",
-  "subtitle": "El Juramento no se deshiela",
-  "summary": "Mordida de Escarcha sostiene la guardia de la Armada en el extremo sur. Desde el Corazón de Escarcha, Runa Kaldmarca manda un Voto Helado que apenas alcanza a cubrir la Extensión Helada.",
+  "title": "Runa Kaldmarca",
+  "subtitle": "El Voto no se deshiela",
+  "summary": "Mordida de Escarcha guarda la vigilancia del extremo sur de la Armada. Desde el Corazón de Escarcha, Runa Kaldmarca manda un Voto Helado estirado a lo ancho de la Extensión Helada.",
   "sections": [
    {
-    "title": "El último juramento del confín",
+    "title": "El último juramento en el borde del mundo",
     "paragraphs": [
-     "Runa Kaldmarca es [[Señor de Flota|Fleetlord]] de la Octava Flota, el Voto Helado, y la conocen como Mordida de Escarcha. Su barco es el Corazón de Escarcha. La Octava vigila la [[Extensión Helada|Icy Expanse]], muy al sur del [[Corazón|Heartland]] y del centro de poder del Almirantazgo.",
-     "La flota apenas alcanza a cubrir su territorio y sigue entera. “El Juramento no se deshiela” es su manera de describirse: una promesa de resistencia en aguas donde el clima y la distancia ya exigen mucho a cualquier barco."
+     "Runa Kaldmarca es Señora de Flota de la [[Octava Flota|Eighth Fleet]], el Voto Helado, y la conocen como Mordida de Escarcha. Su barco es el *Corazón de Escarcha*. La Octava guarda la [[Extensión Helada|Icy Expanse]], muy al sur del [[Corazón|Heartland]] y del centro de poder del [[Almirantazgo|Admiralty]].",
+     "La flota está estirada y sigue entera. “El [[Voto|Vow]] no se deshiela” es lo que dice de sí misma: una promesa de aguante en aguas donde el clima y la distancia ya le piden mucho a cualquier barco."
     ]
    },
    {
-    "title": "Perduramos",
+    "title": "Resistimos más",
     "paragraphs": [
-     "Runa pertenece a la Casa Kaldmarca, la [[Fortaleza Fría|Cold Hold]], cuyo lema es “Perduramos”. Casa y flota hablan un lenguaje parecido de perseverancia. Su mando le da a ese lenguaje un lugar en el mapa de la Armada.",
-     "[[Bastión de Escarcha|Frosthold]] y los mares balleneros comparten la región de su guardia. La historia de la Octava se lee entre esos [[fortines|holds]], barcos y largas distancias del sur, donde ver un buque naval significa que el alcance del Consejo ha llegado hasta allí."
+     "“Resistimos más” es el lema de la Casa Kaldmarca, el Bastión Frío. Le va bien a su Señora de Flota. Desde el *Corazón de Escarcha*, Runa manda el Voto Helado en la Extensión Helada, lejos del Almirantazgo de [[Ventoro|Goldwind]].",
+     "[[Bastión de Escarcha|Frosthold]] y los mares balleneros pertenecen a la misma región que su guardia. La historia de la Octava se lee contra esas fortalezas, esas flotas y esas largas distancias del sur, donde la presencia de un barco de la marina quiere decir que el alcance del [[Consejo|Council]] llegó hasta el fondo."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Escarcha nunca le ha pedido nada a Ventoro. Ventoro se ha dado cuenta, y le preocupa.” (un escribiente del puerto de Bastión de Escarcha)"
+     "“Mordida de Escarcha nunca le ha pedido nada a Ventoro. En Ventoro lo notaron, y eso los preocupa.” (un escribiente del puerto de Bastión de Escarcha)"
     ]
    }
   ],
@@ -23510,8 +23524,8 @@
     "El [[Voto Helado|Frozen Vow]] (8.ª)"
    ],
    [
-    "Conocida como",
-    "Escarcha ([[Mordida de Escarcha|Frostbite]])"
+    "La llaman",
+    "[[Mordida de Escarcha|Frostbite]]"
    ],
    [
     "Barco",
@@ -23521,31 +23535,36 @@
     "Casa",
     "[[Kaldmarca|Kaldmark]]"
    ]
+  ],
+  "gloss": "Runa Kaldmark",
+  "aliases": [
+   "Mordida de Escarcha",
+   "Runa Kaldmarca"
   ]
  },
  "skarrei-ninth-squall": {
-  "title": "Skarrei Ninth-Squall",
-  "subtitle": "Hacia la tormenta",
-  "summary": "Nubarrón dirige la Tormenta en Pie desde Confín de Tormentas. Skarrei Novena Borrasca es el Señor de Flota Galven responsable de las operaciones de la Armada en mares de tormenta.",
+  "title": "Skarrei Novena Borrasca",
+  "subtitle": "Hacia el temporal",
+  "summary": "Nubarrón encabeza la Tormenta en Pie desde Confín de Tormentas. Skarrei Novena Borrasca es la Señora de Flota galven cuyo encargo son las operaciones de la Armada con mal tiempo.",
   "sections": [
    {
     "title": "La tormenta que nunca se disipa",
     "paragraphs": [
-     "Skarrei [[Novena Borrasca|Ninth-Squall]] dirige la Novena Flota, la Tormenta en Pie, desde [[Confín de Tormentas|Stormreach]]. La flota se ocupa de las operaciones de la Armada con mal tiempo. Su nombre expresa dónde debe trabajar: en el clima que determina las rutas del norte.",
-     "Las flotas la llaman Nubarrón. Su insignia ondea en la Corona de Tormentas, uno de los nueve navíos de clase Verdugo de la Armada. Las dimensiones del buque le dan al mando de la almirante de las tormentas una presencia a la altura de su nombre."
+     "Skarrei [[Novena Borrasca|Ninth-Squall]] manda la [[Novena Flota|Ninth Fleet]], la Tormenta en Pie, desde [[Confín de Tormentas|Stormreach]]. La flota lleva las operaciones de la Armada con mal tiempo. Su nombre dice dónde se espera que trabaje: en el temporal que le da forma al camino de mar del norte.",
+     "Las flotas la llaman Nubarrón. Su bandera ondea en la *Corona de Tormentas*, uno de los nueve navíos de clase Verdugo de la Armada. El tamaño de ese casco le da al mando de la almirante de las tormentas una presencia a la altura de su nombre."
     ]
    },
    {
-    "title": "Un mando Galven",
+    "title": "Un mando galven",
     "paragraphs": [
-     "Skarrei es Galven, uno de los pueblos de piel azul cuyas marcas ramificadas brillan como relámpagos. El lugar de los Galven en la Armada también se reconoce en las fragatas pesadas [[Coloso|Juggernaut]], preparadas para las tormentas y tripuladas por su pueblo.",
-     "Su cargo es naval; las historias que la rodean pertenecen a los marineros. En Confín de Tormentas se repite el rumor de que Nubarrón le canta al clima, allí donde la reputación de una flota debe competir con el propio mar."
+     "Skarrei es galven, de la gente de las tormentas de piel azul cuyas marcas ramificadas se encienden como relámpagos. El lugar de los galven en la Armada se ve también en sus fragatas pesadas [[Coloso|Juggernaut]], las corredoras de tormentas que tripula su pueblo.",
+     "Su cargo es naval; las historias que se cuentan de ella son de los marineros. El rumor de que Nubarrón le canta al temporal se repite en Confín de Tormentas, donde la fama de una flota tiene que competir con el mar mismo."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Nubarrón saca la Corona de Tormentas cuando todos los demás barcos están entrando. La tripulación dice que le canta al tiempo, y que el tiempo le contesta.” (un mozo de muelle de Confín de Tormentas)"
+     "“Nubarrón saca la Corona de Tormentas cuando todos los demás barcos están entrando. La tripulación dice que le canta al temporal, y el temporal le contesta.” (un estibador de Confín de Tormentas)"
     ]
    }
   ],
@@ -23555,7 +23574,7 @@
     "La [[Tormenta en Pie|Standing Storm]] (9.ª)"
    ],
    [
-    "Conocida como",
+    "La llaman",
     "[[Nubarrón|Thunderhead]]"
    ],
    [
@@ -23566,6 +23585,11 @@
     "Pueblo",
     "Galven"
    ]
+  ],
+  "gloss": "Skarrei Ninth-Squall",
+  "aliases": [
+   "Nubarrón",
+   "Skarrei Novena Borrasca"
   ]
  },
  "zophiel": {
@@ -23761,50 +23785,54 @@
   ]
  },
  "admiral-thulissa": {
-  "title": "Admiral Thulissa",
-  "subtitle": "La carga que las islas aún recuerdan",
-  "summary": "Almirante del Trident y líder de la Coalición en las Fauces del Kraken, Thulissa llegó a la cubierta de Corazón Negro, lo mató y volvió a su barco con heridas a las que no sobreviviría.",
+  "title": "Almirante Thulissa",
+  "subtitle": "La carga que las islas todavía recuerdan",
+  "summary": "Almirante del Tridente y jefa de la Coalición en las Fauces del Kraken, Thulissa llegó a la cubierta de Corazón Negro, lo mató y volvió a su propio barco con heridas a las que no iba a sobrevivir.",
   "sections": [
    {
-    "title": "Dieciséis horas frente a la línea pirata",
+    "title": "Dieciséis horas contra la línea pirata",
     "paragraphs": [
-     "En 165 EC, Thulissa del Trident dirigió a la Coalición de Kalvatar en las Fauces del Kraken. Marina y [[Cazadores|Hunters]] reunieron unos cincuenta y seis barcos contra más de ciento doce bajo el almirante [[Corazón Negro|Blackheart]]. La batalla duró dieciséis horas.",
-     "Falken [[Vistaclara|Brightsight]] combatió a su lado desde el Falkoner. En otros puntos de la Coalición, el [[Jubiloso|Jubilant]] sostenía la defensa, el [[Cisne de Hierro|Iron Swan]] atravesaba la línea una y otra vez y la [[Marea Carmesí|Crimson Tide]] se enfrentaba a la [[Mirada del Abismo|Gaze of Abyss]]. El mando de Thulissa formó parte de ese esfuerzo compartido y costoso."
+     "En el 165 EC, Thulissa del *Tridente* dirigió a la Coalición de Kalvatar en las Fauces del Kraken. La Marina y los [[Cazadores|Hunters]] llevaron unos cincuenta y seis barcos contra más de ciento doce bajo el almirante [[Corazón Negro|Blackheart]]. La batalla duró dieciséis horas.",
+     "Falken [[Vistaclara|Brightsight]] peleó a su lado desde el *Falkoner*. En toda la Coalición, el *[[Jubiloso|Jubilant]]* sostuvo la defensa, el *[[Cisne de Hierro|Iron Swan]]* rompió la línea una y otra vez y la *[[Marea Carmesí|Crimson Tide]]* se enfrentó a la *[[Mirada del Abismo|Gaze of Abyss]]*. El mando de Thulissa pertenecía a ese esfuerzo compartido y costoso."
     ]
    },
    {
     "title": "En el Soberano del Pavor",
     "paragraphs": [
-     "Encabezó una carga a través de la flota pirata hasta el buque insignia de Corazón Negro, el [[Soberano del Pavor|Dread Sovereign]]. Allí combatió con él y le atravesó el corazón con su tridente. Su muerte quebró la determinación de la armada pirata.",
-     "Thulissa consiguió volver a su propio barco. Se desplomó en la cubierta y murió por sus heridas. La victoria de las islas y la pérdida de la almirante comparten el mismo desenlace: regresar no significó recuperarse."
+     "Dirigió una carga a través de la flota pirata hasta el buque insignia de Corazón Negro, el *[[Soberano del Pavor|Dread Sovereign]]*. Ahí peleó con él y le clavó su tridente en el corazón. Su muerte quebró la voluntad de la armada pirata.",
+     "Thulissa logró volver a su propio barco. Se desplomó en su cubierta y murió de sus heridas. La victoria de las islas y la pérdida de la almirante pertenecen al mismo final; su regreso no fue una recuperación."
     ]
    },
    {
-    "title": "El nombre que queda a los vivos",
+    "title": "El nombre que les queda a los vivos",
     "paragraphs": [
-     "Diez años después sigue siendo la gran heroína de su época. La batalla ayuda a explicar que Armada y Cazadores puedan discutir tanto y aun así unirse cuando las islas los necesitan. Vistaclara dirige hoy el [[Último Salmo|Last Psalm]] desde el mismo Falkoner que capitaneó junto a ella."
+     "Diez años después, sigue siendo la gran heroína de la época. La batalla es parte de la razón por la que la Armada y los Cazadores pueden pelearse con tanta saña y aun así estar juntos cuando las islas los necesitan. Vistaclara manda hoy el [[Último Salmo|Last Psalm]] desde el mismo *Falkoner* que capitaneó a su lado."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El tridente de Thulissa nunca apareció. Dicen que el mar se lo quedó, y que se lo devolverá al próximo que se lo gane.” (un rescatador de las Fauces del Kraken)"
+     "“El tridente de Thulissa nunca apareció. Algunos dicen que el mar se lo quedó, y que se lo va a devolver al próximo que se lo gane.” (un rescatador de las Fauces del Kraken)"
     ]
    }
   ],
   "facts": [
    [
     "Barco",
-    "Trident"
+    "[[Tridente|Trident]]"
    ],
    [
     "Batalla",
-    "Las [[Fauces del Kraken|Kraken’s Maw]], 165 EC"
+    "Las [[Fauces del Kraken|Kraken's Maw]], 165 EC"
    ],
    [
     "Destino",
     "Murió de sus heridas después de la batalla"
    ]
+  ],
+  "gloss": "Admiral Thulissa",
+  "aliases": [
+   "Thulissa"
   ]
  },
  "captain-magnus-and-leoric": {
