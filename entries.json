@@ -24645,7 +24645,10 @@
    "vautun-the-ledger-keeper",
    "great-slave-rebellion",
    "southern-wilds"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "aoifel-the-green-laugh",
@@ -24770,7 +24773,10 @@
    "spring-court",
    "faewild-politics",
    "morthryn-the-pale-empress-of-air-and-ending"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "asmodul",
@@ -24843,7 +24849,10 @@
    "pale-man",
    "plague-of-the-burning-sea",
    "arcane-registry"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "athuraz",
@@ -24916,7 +24925,10 @@
    "twelve-flags",
    "armada",
    "northern-frontier"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "brakkundr-the-war-forge",
@@ -24990,7 +25002,10 @@
    "house-sunforge",
    "armada",
    "crafts-and-guilds"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "breath-that-wanders",
@@ -25079,7 +25094,10 @@
    "skaia",
    "tramica",
    "stormcaller-vael"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "brother-dog",
@@ -25153,7 +25171,10 @@
    "travel",
    "castellyn-the-open-hearth",
    "eo"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "cael-the-vintner",
@@ -25227,7 +25248,10 @@
    "festivals-everywhere",
    "food-of-the-islands",
    "okram"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "castellyn-the-open-hearth",
@@ -25304,7 +25328,10 @@
    "brother-dog",
    "hask-the-red-hand",
    "driftborn"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "chaos",
@@ -25382,7 +25409,10 @@
    "gods-of-the-pantheon",
    "law-the-sun-king",
    "ungoreth-the-hollow-hunger"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "daelhir",
@@ -25454,7 +25484,10 @@
    "pale-man",
    "quiet-door",
    "crafts-and-guilds"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "drowning-mother",
@@ -25547,7 +25580,10 @@
    "mhavros",
    "sea-customs",
    "icy-expanse"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "elcifer",
@@ -25619,7 +25655,10 @@
    "idel",
    "arcane-registry",
    "games-and-pastimes"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "eliol",
@@ -25709,7 +25748,10 @@
    "skaia",
    "rhor",
    "calendar"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "elisse",
@@ -25785,7 +25827,10 @@
    "goldwind",
    "noble-houses",
    "orphanos"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "elros",
@@ -25857,7 +25902,10 @@
    "abysm",
    "korthax-the-iron-crown",
    "law-the-sun-king"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "eo",
@@ -25949,7 +25997,10 @@
    "halflings",
    "festivals-everywhere",
    "gods-of-the-pantheon"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "ezra",
@@ -26040,7 +26091,10 @@
    "festivals-everywhere",
    "calendar",
    "hask-the-red-hand"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "fortura-the-fickle",
@@ -26117,7 +26171,10 @@
    "elcifer",
    "games-and-pastimes",
    "kessa-of-the-crossroads"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "gods-of-the-pantheon",
@@ -26338,7 +26395,10 @@
    "savage-lords",
    "aoifel-the-green-laugh",
    "verdant-pact"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "green-hunter",
@@ -26412,7 +26472,10 @@
    "hunters",
    "savage-lords",
    "southern-wilds"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "halvenir-the-reaper-of-grain",
@@ -26440,7 +26503,7 @@
     "list": [
      "**The Bounty of the Sea.** The great autumn festival of his month.",
      "**The putting-by.** Salting, smoking, and storing fill the month, and every windowsill overflows.",
-     "**The last sheaf.** The last sheaf cut is left standing in the field for him.",
+     "**The last sheaf.** The last sheaf is never cut. It is left standing in the field for him.",
      "**The first barrel.** The first barrel salted in a season is given to a house that has none."
     ]
    },
@@ -26500,7 +26563,10 @@
    "okram",
    "festivals-everywhere",
    "calendar"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "hunger-that-warms",
@@ -26589,7 +26655,10 @@
    "kakankal-emperor-of-flames",
    "hearth-customs",
    "eo"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "idel",
@@ -26682,7 +26751,10 @@
    "kessa-of-the-crossroads",
    "festivals-everywhere",
    "calendar"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "iliriel-the-perfect-form",
@@ -26755,7 +26827,10 @@
    "house-alastor",
    "dress-and-the-five-glance-read",
    "luxuries-of-the-isles"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "ilis",
@@ -26829,7 +26904,10 @@
    "elves",
    "southern-wilds",
    "verdant-pact"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "kessa-of-the-crossroads",
@@ -26901,7 +26979,10 @@
    "idel",
    "wanderlight-the-far-strider",
    "fortura-the-fickle"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "khadras",
@@ -26974,7 +27055,10 @@
    "eo",
    "games-and-pastimes",
    "gods-of-the-pantheon"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "khagun-the-rotmother",
@@ -27047,7 +27131,10 @@
    "maela-the-mender",
    "sporrn",
    "quiet-door"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "korthax-the-iron-crown",
@@ -27119,7 +27206,10 @@
    "assios-and-the-wider-world",
    "memnara-the-unbroken-thread",
    "elros"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "laughing-beast",

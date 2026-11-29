@@ -16273,117 +16273,331 @@
  },
  "abysm": {
   "title": "Abysm",
-  "subtitle": "Dominio, fuerza, esclavitud.",
-  "summary": "Esclavistas y déspotas.",
+  "subtitle": "Dominio, fuerza y esclavitud",
+  "summary": "Abysm es el dios del poder absoluto sobre los demás. Los esclavistas y los déspotas son de Abysm, y su fe enseña que ser dueño de otra persona es la recompensa natural de ser más fuerte.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Abysm",
     "paragraphs": [
-     "Abysm: dominio, fuerza, esclavitud.",
-     "Esclavistas y déspotas.",
-     "Los esclavistas y déspotas de Abysm ven la fuerza como un derecho sobre la vida ajena. La cadena lleva esa creencia hasta sus últimas consecuencias: quien impone su voluntad exige que la obediencia perdure."
+     "Abysm guarda el dominio, la fuerza y la esclavitud. Si Vautun es la cadena legal, Abysm es la cadena misma, sin ningún argumento de por medio. Sus fieles sostienen que los débiles existen para que se los use."
     ]
+   },
+   {
+    "title": "Quién acude a Abysm",
+    "paragraphs": [
+     "Las redes de esclavistas del sur y los amos del trabajo forzado. El culto de Abysm es la razón por la que los [[Guardianes del Hogar|Hearthkeepers]] atrancan de noche las puertas de sus orfanatos, y la razón por la que los [[Rompecadenas|Chainbreakers]] no toman prisioneros entre los capataces."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La cadena enrollada.** Un trozo de cadena que da tres vueltas a la muñeca, bajo la manga.",
+     "**El collar marcado.** Un esclavista que estampa un collar con el puño y la cadena nombra a su dios además de su propiedad.",
+     "**La respuesta.** Los fieles de Sevrin rompen cada collar así que encuentran, y dejan los pedazos en la puerta del propio esclavista."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las redes tienen un templo, uno de verdad, con techo. Está en una isla que la Armada patrulla dos veces al año y en la que nunca ha desembarcado.” (un Rompecadenas)",
+     "“Algunos de los nombres de sus libros de cuentas son de gente que se cree libre.” (un escribiente de los muelles de Puerto Sur)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIHBvZGVyIGRlbCBWYWPDrW8uKiogVW5hIGNvc2EgcGFjaWVudGUgeSBzdXN1cnJhbnRlIGRlbCBWYWPDrW8gZW5nYcOxw7MgYWwgW1tSZXkgVHJhaWRvcnxUcmFpdG9yIEtpbmddXSBkZSBBdGhhcyB5IGFicmnDsyBlbCBbW0XDs24gZGUgbGEgT3NjdXJpZGFkfEVvbiBvZiBEYXJrbmVzc11dLiBUb2RhdsOtYSBoYWJsYSwgZGVzZGUgbGFzIGdyaWV0YXM6IGVuIGxhIFtbSGVyaWRhfFdvdW5kXV0sIHkgZGVzZGUgbGEgZ3JpZXRhIGRlIGxhIFtbTMOhbXBhcmF8TGFtcF1dIGJham8gSWxtYXJvdGggKFZvbMO6bWVuZXMgWEksIFhYLCBYWElJKS4iXX0="
    }
   ],
   "facts": [
    [
     "Alineamiento",
-    "Legal maligno"
+    "Legal malvado"
    ],
    [
     "Dominios",
     "Dominio, fuerza, esclavitud"
+   ],
+   [
+    "Símbolo",
+    "una cadena enrollada alrededor de un puño"
+   ],
+   [
+    "Culto",
+    "entre las redes de esclavistas, y nunca abiertamente en tierras del [[Consejo|Council]]"
+   ],
+   [
+    "La gente de Abysm",
+    "esclavistas, déspotas, capataces"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "No nos odiaba. Eso habría significado que éramos personas.",
+   "by": "un esclavo liberado de las minas del sur"
+  }
  },
  "aoifel-the-green-laugh": {
   "title": "Aoifel, la Risa Verde",
-  "subtitle": "La risa del primer brote.",
-  "summary": "Archifeérico del Feérico. Primavera, el Primer Brote. Renovación, juventud y juegos; la más amable, según los criterios feéricos.",
+  "subtitle": "Archifeérica de la Primavera: soberana de la Primera Flor",
+  "summary": "Aoifel es la Reina Archifeérica de la Primavera, soberana de la Corte de la Primera Flor: la renovación, la juventud y los juegos. Es la más amable de los cuatro soberanos, según la medida feérica, lo que quiere decir que sus juegos todavía pueden matar.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Quién es",
     "paragraphs": [
-     "Aoifel, la [[Risa Verde|Green Laugh]] es una del [[Archifeérico|Archfey]], las gobernantes del [[Feérico|Faewild]] con poder divino.",
-     "Corte: Primavera, el Primer Brote.",
-     "Guarda la renovación, la juventud y los juegos. Es la más amable, según los criterios feéricos.",
-     "La dulzura de Aoifel se mide según las costumbres del Feérico. Al soberano de la Primera Floración le divierten la juventud y el juego, y un mortal que juegue en la Corte de Primavera puede descubrir qué distinto entienden los feéricos la idea de volver a empezar."
+     "Aoifel gobierna la Primavera del [[Feérico|Faewild]]. La suya es la [[Corte|Court]] que mejor conserva la vieja inocencia de los feéricos, o la que mejor la finge. Juega los juegos de siempre, con el deleite de siempre, y los jugadores no siempre se levantan después."
     ]
+   },
+   {
+    "title": "Su Corte y las islas",
+    "paragraphs": [
+     "Los liriath y los florianos honran a la Corte de la Primavera junto al [[Fuego Verde|Green Fire]] y a su propia Yarrowen. De las cuatro Cortes, la suya es aquella de la que más probablemente vuelva un niño perdido, y la que más probablemente se lo llevó en primer lugar."
+    ]
+   },
+   {
+    "title": "Si te encuentras con su Corte",
+    "paragraphs": [],
+    "list": [
+     "**Nunca des un nombre verdadero.**",
+     "**Nunca des las gracias.**",
+     "**Cuenta cada trato tres veces.**",
+     "**No aceptes jugar.** Ni un juego, ni una adivinanza, ni una carrera. Si no te queda otra, pregunta cómo termina antes de que empiece."
+    ]
+   },
+   {
+    "title": "Cómo aparece",
+    "paragraphs": [
+     "Una muchacha de unos diecinueve años con los pies manchados de pasto, una corona de lo que esté floreciendo y una risa que se oye a tres jardines de distancia. Es más vieja que las islas. Nunca está donde se la espera, siempre está en medio de algo, y lo deja al instante por cualquier cosa nueva."
+    ]
+   },
+   {
+    "title": "Lo que ama y lo que no soporta",
+    "paragraphs": [],
+    "list": [
+     "Ama un chiste que no ha oído, un juego que no ha jugado, a quien sabe perder y a cualquiera que no le tenga miedo.",
+     "No soporta el aburrimiento, un libro de cuentas ni una respuesta directa.",
+     "Una vez se rió de la Reina del Invierno, en su cara, y nunca ha dicho qué le hizo gracia."
+    ]
+   },
+   {
+    "title": "Conseguir una audiencia",
+    "paragraphs": [
+     "No se pide. Sé interesante cerca de un [[lugar delgado|thin place]] en primavera, y puede que ella venga a buscarte."
+    ]
+   },
+   {
+    "title": "Lo que nadie le dice en la cara",
+    "paragraphs": [
+     "La [[Risa Verde|Green Laugh]] se enamora de cualquiera que la haga reír. Enamorada de verdad, cada vez, de golpe. Le dura hasta que aparece alguien más gracioso.",
+     "La gente menuda dice que una vez tuvo siete amantes al mismo tiempo, todos graciosos, y que ese año la Primavera duró tres semanas de más mientras ella trataba de elegir. El [[Marqués de las Efímeras|Marquis of Mayflies]] es quien la hizo reír por última vez. Es un honor peligroso: su cariño es sincero, su Corte es celosa, y a sus antiguos favoritos nunca los suelta del todo."
+    ]
+   },
+   {
+    "title": "La Primavera y el Invierno",
+    "paragraphs": [
+     "Una vez al año, en el [[Deshielo|Thaw]], el Invierno le pasa el [[Giro|Turn]] a la Primavera, mano desnuda a mano desnuda, y la estación cambia en el mundo. Sus dos Cortes se detestan, y cada una acusa a la otra de estirar su estación.",
+     "La gente menuda dice que las [[Reinas|Queens]] mismas son otro asunto, y lo son desde una entrega de hace mucho. Ninguna de las dos Cortes habla de eso.",
+     "Las islas dicen que el tiempo lo delata. Cuando el invierno se alarga, las Reinas se están despidiendo. Cuando la primavera llega temprano, la Primavera fue de visita."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Algo de su Corte se perdió en las islas hace mucho, y uno de los suyos anda por aquí buscándolo, con la cara que le sirva.” (un comerciante de arte de Jakupur)",
+     "“Una vez se rió de la Reina del Invierno, en su cara. Desde entonces la primavera es corta.” (un anciano floriano)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk9ud2VuLCBsYSBbW1ByaW1lcmEgRmxvcnxGaXJzdCBCbG9vbV1dLioqIExhIHByaW1lcmEgUmVpbmEgZGUgbGEgUHJpbWF2ZXJhIGRpbyBzdSB2aWRhIHBhcmEgbGV2YW50YXIgZWwgW1tWZWxvfFZlaWxdXS4gQW9pZmVsIGVzIGxhIHNlZ3VuZGEgUmVpbmEgZGUgbGEgUHJpbWF2ZXJhLCB5IGxhIGVsaWdpZXJvbiBwb3JxdWUgc2UgcmlvIGVuIGVsIGZ1bmVyYWwsIHF1ZSBlcyBsbyBxdWUgT253ZW4gaGFiw61hIHBlZGlkby4iLCAiKipDw7NtbyBlbXBlesOzLioqIEVuIHVuIFtbRGVzaGllbG98VGhhd11dLCBhbCBlbnRyZWdhciBlbCBbW0dpcm98VHVybl1dLCBBb2lmZWwgbWlyw7MgYSBNb3J0aHJ5biB5IGxlIGRpam8gcXVlIGVyYSBsbyBtw6FzIGhlcm1vc28gcXVlIGhhYsOtYSB2aXN0byBlbiBzdSB2aWRhLiBMbyBkaWpvIGNvbiB0b2RhIGlub2NlbmNpYS4gTGEgW1tQw6FsaWRhIEVtcGVyYXRyaXp8UGFsZSBFbXByZXNzXV0gc2UgcHVzbyByb3NhZGEsIG5vIGVuY29udHLDsyB1bmEgcGFsYWJyYSB5IGNhc2kgZGVqYSBjYWVyIGVsIGHDsW8uIEFvaWZlbCBzZSByaW8gaGFzdGEgcXVlIG5vIHB1ZG8gdGVuZXJzZSBlbiBwaWUsIHkgcGFyYSBjdWFuZG8gcGFyw7MgeWEgZXN0YWJhIHBlcmRpZGEuIiwgIioqQW9pZmVsLioqIFNlIGVuYW1vcmEgZGUgY3VhbHF1aWVyYSBxdWUgbGEgaGFnYSByZcOtciwgeSBzaWVtcHJlIHNlIGxlIHBhc2EuIEVzdGEgdmV6IG5vLiBFcyBlbCDDum5pY28gYW1vciBxdWUgdGllbmUgcXVlIHNlIHF1ZWRhLCB5IGxvIGRldGVzdGEsIHBvcnF1ZSBubyBwdWVkZSBxdWVkYXJzZSBjb24gTW9ydGhyeW4sIHkgcG9ycXVlIGxlIHJlY3VlcmRhIHF1ZSBlcyB1bmEgUmVpbmEgY29uIHVuYSBlc3RhY2nDs24gcXVlIGNhcmdhci4iLCAiKipMYSBlbnRyZWdhIGVzIHRvZG8gbG8gcXVlIHRpZW5lbi4qKiBBbGd1bm9zIGHDsW9zIE1vcnRocnluIG5vIHN1ZWx0YSBkZSBpbm1lZGlhdG8sIHkgZWwgaW52aWVybm8gc2UgYWxhcmdhLiBBbGd1bm9zIGHDsW9zIEFvaWZlbCB2aWVuZSBhIGJ1c2NhcmxvIHRlbXByYW5vLCB5IGxhIHByaW1hdmVyYSBsbGVnYSB0ZW1wcmFuby4iLCAiKipMYXMgQ29ydGVzIGxvIGVudGllbmRlbiBhbCByZXbDqXMuKiogQ2FkYSBjYXNhIGNyZWUgcXVlIGxhIG90cmEgZXN0w6EgY29uc3BpcmFuZG8gcGFyYSBlc3RpcmFyIHN1IGVzdGFjacOzbi4gTmluZ3VuYSBkZSBsYXMgZG9zIFJlaW5hcyBwdWVkZSBjb3JyZWdpcmxhcyBzaW4gZGFyIGV4cGxpY2FjaW9uZXMuIEVsIFtbU2XDsW9yIEd1YXJkYWVzY2FyY2hhfExvcmQgUmltZXdhcmRdXSB5IGxhIFtbRGFtYSBaYXJ6YXxEYW1lIEJyYW1ibGVdXSBsbyBzYWJlbiwgeSBzZSBlc2NyaWJlbiBjYXJ0YXMgbXV5IGN1aWRhZG9zYXMuIiwgIioqTG9zIGNvcnRlam9zIGZ1ZXJvbiBwb2zDrXRpY2EuKiogRGVzcHXDqXMgZGUgbGEgZ3VlcnJhIGxhIHN1eWEgZXJhIGxhIMO6bmljYSBwZXJsYSBxdWUgcXVlZGFiYSwgeSBsYSBsbGV2YWJhIGRlIFtbQ29ydGV8Q291cnRdXSBlbiBDb3J0ZSwgY3VhdHJvIHZlY2VzIGFsIGHDsW8uIENvcnRlasOzIGEgY2FkYSB1bm8gZGUgbG9zIG90cm9zIGN1YXRybyBlbiBlbCBjYW1pbm8sIHBhcmEgYXRhciBzdXMgQ29ydGVzIGEgbGEgc3V5YSwgeSBmdWUgZWwgcHJpbWVyIGFtYW50ZSBkZSB0b2RvcyBlbGxvcy4gQ2FkYSB1bm8gY3JlecOzLCBlbGxhIG8gw6lsLCBxdWUgZXJhIGVsIMO6bmljby4iLCAiKipQb3IgcXXDqSBBb2lmZWwgYW5kYSBkZXNjYWx6YS4qKiBTYWJlIGxvIHF1ZSBlcyBlbCBWZWxvLiBObyB2YSBhIGNhbWluYXIgY2FsemFkYSBzb2JyZSBzdSBwcmVkZWNlc29yYSwgeSBubyB2YSBhIGRlamFyIHF1ZSBuYWRpZSBtw6FzIGxvIGhhZ2EuIl19"
    }
   ],
   "facts": [
    [
     "Corte",
-    "Primavera, el Primer Brote"
+    "Primavera, la [[Primera Flor|First Bloom]]"
+   ],
+   [
+    "Estación",
+    "Primavera"
+   ],
+   [
+    "Abarca",
+    "la renovación, la juventud, los juegos"
+   ],
+   [
+    "Los kalashtar que sueñan su corte",
+    "ojos verdes"
+   ],
+   [
+    "Su gente",
+    "la [[Corte de la Primavera|Spring Court]]; la honran los liriath y los florianos"
+   ],
+   [
+    "Sede",
+    "el [[Jardín que Ríe|Laughing Garden]]"
    ]
   ],
   "epigraph": {
-   "quote": "Ríete de la escarcha, pequeño. No entiende los chistes, así que simplemente se irá.",
-   "by": "Un niño Florian del borde de la Corte de Primavera, en el Deshielo Risueño, a un abuelo que temía la escarcha tardía"
+   "quote": "Ríete de la helada, niño. No entiende un chiste, así que simplemente se va a ir.",
+   "by": "un niño floriano del borde de la Corte de la Primavera, en el Deshielo que Ríe, a un abuelo que le tenía miedo a la helada tardía"
   },
   "gloss": "Aoifel, the Green Laugh"
  },
  "asmodul": {
   "title": "Asmodul",
-  "subtitle": "Nigromancia, peste, decadencia.",
-  "summary": "La peste como crueldad deliberada.",
+  "subtitle": "Nigromancia, peste y decadencia: la plaga como crueldad deliberada",
+  "summary": "Asmodul es el dios de la podredumbre provocada a propósito. La muerte, la decadencia y la enfermedad son las herramientas de Asmodul, y los portadores de la plaga que lo sirven esparcen la enfermedad como un arma.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Asmodul",
     "paragraphs": [
-     "Asmodul: nigromancia, peste y decadencia.",
-     "La peste como crueldad deliberada.",
-     "Asmodul une la nigromancia, la pestilencia y la descomposición a través de la intención. Su nombre corresponde a la propagación deliberada de la enfermedad, cuando alguien cultiva un mal que podría contener para usarlo como instrumento de crueldad."
+     "Asmodul guarda la nigromancia, la peste y la decadencia. En las islas se distinguen dos dioses de la plaga. **Khagun** es la plaga como naturaleza ciega: el enjambre y la hambruna. Asmodul es la plaga con intención: la enfermedad apuntada a alguien."
+    ]
+   },
+   {
+    "title": "Quién acude a Asmodul",
+    "paragraphs": [
+     "Muy pocos, y ninguno abiertamente. Un sitiador que ensucia un pozo, un envenenador que trabaja despacio, un nigromante que dejó atrás las reglas del [[Hombre Pálido|Pale Man]]. Los sanadores de Maela son enemigos jurados del dios, y casi siempre son los primeros en reconocer su obra."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La guirnalda marchita.** Se deja en una puerta antes de que llegue la enfermedad, no después.",
+     "**El patrón.** Una enfermedad que respeta murallas, estandartes o deudas.",
+     "**Las manos limpias.** Los servidores del dios nunca se enferman, y así es como se los encuentra."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Peste del Mar Ardiente tenía una guirnalda en la primera puerta. Los Remendadores la quitaron y nunca lo dijeron.” (una vieja Guardiana del Hogar)",
+     "“Los sacerdotes del Hombre Pálido le entregan al Registro la gente de Asmodul sin que nadie se lo pida. Es lo único en lo que las dos fes están de acuerdo.” (un examinador del Registro)"
     ]
    }
   ],
   "facts": [
    [
     "Alineamiento",
-    "Neutral maligno"
+    "Neutral malvado"
    ],
    [
     "Dominios",
     "Nigromancia, peste, decadencia"
+   ],
+   [
+    "Símbolo",
+    "una guirnalda marchita"
+   ],
+   [
+    "Culto",
+    "prohibido; los Remendadores y el [[Registro|Registry]] lo persiguen por igual"
+   ],
+   [
+    "La gente de Asmodul",
+    "portadores de la plaga, envenenadores de pozos, los nigromantes más crueles"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Una fiebre que sigue a los pozos y se salta la guarnición no es una fiebre. Es un plan.",
+   "by": "un Remendador de Puerto Sur"
+  }
  },
  "athuraz": {
   "title": "Athuraz",
-  "subtitle": "Destrucción, caos, tiranía.",
-  "summary": "Saqueadores y señores de la guerra.",
+  "subtitle": "Destrucción, caos y tiranía: derribar para sacar provecho",
+  "summary": "Athuraz es el dios del saqueador: de derribar lo que otros construyeron y llevarse lo que queda. Los saqueadores y los caudillos le rezan a Athuraz antes de un incendio.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Athuraz",
     "paragraphs": [
-     "Athuraz: destrucción, caos y tiranía.",
-     "Saqueadores y señores de la guerra.",
-     "Saqueadores y señores de la guerra recurren a Athuraz cuando la destrucción es una forma de gobernar. Un pueblo puede seguir bajo el dominio de un tirano después de la partida de sus tropas si sus vecinos recuerdan qué ocurrió en el último lugar que se resistió."
+     "Athuraz guarda la destrucción, el caos y la tiranía. Elros quiere gobernar lo conquistado. Athuraz lo quiere roto. Sus fieles miden a un jefe por lo que ardió."
+    ]
+   },
+   {
+    "title": "Quién acude a Athuraz",
+    "paragraphs": [
+     "Bandas de saqueo, tripulaciones de raqueros y lo peor de los capitanes piratas. [[Las Doce Banderas|The Twelve Flags]] de los Feudos Libres, que quieren puertos donde vender, no les tienen ningún cariño a estos saqueadores, y a más de uno lo han entregado a la Armada otros piratas."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La hoguera de la playa.** Un fuego encendido en la playa del desembarco antes de un saqueo, y alimentado con algo que se tomó en el anterior.",
+     "**La marca de la torre.** Quemada en una puerta, significa que esa casa debe quedar en pie, como mensaje.",
+     "**Sin rescate.** Los fieles no cobran rescates. Así los distingue la Armada de los piratas comunes."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una banda de guerra de la Frontera lleva su marca y ha empezado a dejar en paz los graneros. Alguien les está pagando para que escojan.” (un explorador de Bastión)",
+     "“Él y el Caos no son lo mismo. Su gente quiere algo. Eso los hace peores.” (un Caballero del Alba)"
     ]
    }
   ],
   "facts": [
    [
     "Alineamiento",
-    "Caótico maligno"
+    "Caótico malvado"
    ],
    [
     "Dominios",
     "Destrucción, caos, tiranía"
+   ],
+   [
+    "Símbolo",
+    "una torre rota en llamas"
+   ],
+   [
+    "Culto",
+    "entre los saqueadores, en las playas, antes de un desembarco"
+   ],
+   [
+    "La gente de Athuraz",
+    "saqueadores, raqueros, caudillos de las islas sin gobierno"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "No querían el pueblo. Querían haberlo tomado.",
+   "by": "un sobreviviente de un saqueo en la Frontera"
+  }
  },
  "brakkundr-the-war-forge": {
   "title": "Brakkundr, la Forja de Guerra",
-  "subtitle": "El acero recuerda el agua.",
-  "summary": "La hoja templada y el ejército en marcha.",
+  "subtitle": "La Forja de Guerra: la herrería de guerra y la hueste armada",
+  "summary": "Brakkundr es el dios herrero de la guerra: la forja de las armas y el espíritu del ejército que las lleva. Bendice la hoja cuando se templa y la hueste cuando marcha.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Brakkundr, la [[Forja de Guerra|War-Forge]]: la forja de guerra y el ejército en armas.",
-     "La hoja templada y el ejército en marcha.",
-     "El dominio de Brakkundr abarca desde la hoja recién templada hasta la hueste en marcha. El herrero que termina un arma y el soldado que depende de ella comparten un mismo acto de preparación, mucho antes de conocer el desenlace de una batalla."
+     "Brakkundr guarda la herrería de guerra y la hueste armada. No es Rhor, el dios del oficio con suerte, ni es el yunque eterno de los enanos. Es el dios del arma hecha para usarse, y de la disciplina que hace de un ejército algo más que una multitud."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Es sagrado para la Casa Corascua y la Casa Forjasol, para los armeros de la Armada y para cualquier herrero que haga equipo de guerra. Las forjas de las guarniciones de la [[Frontera|Frontier]] tienen su yunque junto a la puerta."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**El temple.** Una hoja se templa en silencio, y solo se le pone nombre cuando se ha enfriado.",
+     "**La bendición de la marcha.** A una hueste se la bendice cuando parte, nunca cuando vuelve.",
+     "**La hoja rota.** Un arma que le falla a quien la lleva vuelve a la forja que la hizo, y el herrero responde por ella."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una hoja templada en su nombre no se puede rendir. Te la pueden quitar, pero la mano te la tiene que abrir otro.” (un armero de Bastión)",
+     "“Corascua y Forjasol dicen cada una que él prefiere su acero. Lo han zanjado con duelos cuatro veces y con un matrimonio una vez.” (un heraldo del Corazón)"
     ]
    }
   ],
@@ -16394,27 +16608,65 @@
    ],
    [
     "Dominios",
-    "Forja de guerra, ejército en armas"
+    "La herrería de guerra, la hueste armada"
+   ],
+   [
+    "Símbolo",
+    "una espada que se enfría sobre un yunque negro"
+   ],
+   [
+    "Ofrendas",
+    "la primera hoja de una forja, regalada a alguien que la va a necesitar"
+   ],
+   [
+    "Su gente",
+    "armeros, espaderos, sargentos, la Casa [[Corascua|Emberheart]], la Casa [[Forjasol|Sunforge]]"
    ]
   ],
   "epigraph": {
-   "quote": "Templa la hoja en la misma agua que beberás mañana. Así sabrás para qué sirve.",
-   "by": "Un armero de la guarnición de la Frontera, a un recluta que había roto su primera espada"
+   "quote": "Templa la hoja en la misma agua que vas a tomar mañana. Entonces sabrás para qué sirve.",
+   "by": "un armero de la guarnición de la Frontera, a un recluta joven que había roto su primera espada"
   },
   "gloss": "Brakkundr, the War-Forge"
  },
  "breath-that-wanders": {
   "title": "El Aliento que Vaga",
-  "subtitle": "El cielo no tiene cerrojos.",
-  "summary": "El Aspecto del Cielo: viento, tormenta, aliento, libertad y las cinco capas de los cielos.",
+  "subtitle": "El Aspecto del Cielo: el viento, la tormenta, el aliento y la libertad",
+  "summary": "El Aliento que Vaga es el Aspecto del Cielo: el viento y la tormenta, el aliento y la libertad, y las cinco capas de los cielos. Lo honran los marinos y los espíritus libres, y los aethyn alados lo veneran por encima de todo.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que es",
     "paragraphs": [
-     "El [[Aliento que Vaga|Breath That Wanders]] es el Aspecto del Cielo, uno de los Seis Aspectos a los que los pueblos nativos rezan directamente.",
-     "Nombres primordiales: Aëthyr-Vol, los Cinco Cielos, la Boca Abierta.",
-     "Nombres cotidianos: el Viento, el Alto Azul, el Errante.",
-     "Guarda el viento, la tormenta, el aliento, la libertad y las cinco capas de los cielos."
+     "El Cielo es el Aspecto que nadie retiene. Llena una vela o no la llena, y está en cada pecho que sigue vivo. Sus fieles dicen que lo primero que hace un niño es tomar un poco de él, y lo último que hace cualquiera es devolverlo."
+    ]
+   },
+   {
+    "title": "Sus nombres",
+    "paragraphs": [
+     "Sus nombres primordiales son Aëthyr-Vol, los Cinco Cielos y la Boca Abierta. Junto al fuego de la casa es el Viento, el Alto Azul y el Errante."
+    ]
+   },
+   {
+    "title": "Los Cinco Cielos",
+    "paragraphs": [
+     "La enseñanza antigua cuenta cinco capas de cielo, una sobre otra, cada una con sus propios vientos. Los aethyn, que vuelan las de abajo, dicen que los cielos de arriba no son lugar para nada que tenga nombre. Se dice que Kayuntu, el Monarca Violento de los Cinco Cielos, los gobierna todos."
+    ]
+   },
+   {
+    "title": "Ritos y costumbres",
+    "paragraphs": [],
+    "list": [
+     "**El primer aliento.** A un recién nacido se lo saca al aire libre para su primer aliento completo.",
+     "**El silbido.** Los marinos silban para llamar al viento en una calma, y nunca en un temporal.",
+     "**La vista lejana.** La fe de los aethyn es de mucha paciencia: ver la tormenta cuando todavía es una mancha en el horizonte.",
+     "**Tormenta y Espíritu.** Los chamanes invocan a sus hijos menores: la Tormenta, que comparte con el Agua, y el Espíritu, que comparte con la Vida."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El quinto cielo tiene piso. Un aethyn voló lo bastante alto para tocarlo, y bajó sin poder decir de qué estaba hecho.” (un lector de estrellas aethyn)",
+     "“Allá arriba hay dos cosas grandes peleando, y llevan años así. El clima del sur es lo que se cae de la mesa.” (un piloto de tormentas galven)"
     ]
    }
   ],
@@ -16425,26 +16677,62 @@
    ],
    [
     "Nombres primordiales",
-    "Aëthyr-Vol, los Cinco Cielos, la Boca Abierta"
+    "Aëthyr-Vol, los [[Cinco Cielos|Five Skies]], la Boca Abierta"
    ],
    [
     "Nombres cotidianos",
     "el Viento, el Alto Azul, el Errante"
+   ],
+   [
+    "Abarca",
+    "el viento, la tormenta, el aliento, la libertad, las cinco capas de los cielos"
+   ],
+   [
+    "Ofrendas",
+    "un aliento, contenido y soltado"
+   ],
+   [
+    "Su gente",
+    "los pueblos nativos, los aethyn, los galven, los marinos"
    ]
   ],
-  "gloss": "The Breath That Wanders"
+  "gloss": "The Breath That Wanders",
+  "epigraph": {
+   "quote": "Silba si quieres. Iba a venir de todos modos, o no.",
+   "by": "un piloto de tormentas galven"
+  }
  },
  "brother-dog": {
   "title": "Hermano Perro",
-  "subtitle": "La alegría del camino.",
-  "summary": "Lealtad y alegría en el camino.",
+  "subtitle": "Viajes, animales y compañía: la lealtad y la alegría del camino",
+  "summary": "Hermano Perro es el dios que camina a tu lado. La lealtad, el camino y los animales que comparten ambos son suyos, y los viajeros y los pastores le rezan como le hablarían a un amigo.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "[[Hermano Perro|Brother Dog]]: viajes, animales y compañía.",
-     "Lealtad y alegría en el camino.",
-     "Hermano Perro acompaña al animal que camina junto a un viajero y al compañero que lo espera cuando aminora el paso. Los medianos lo honran junto a Eo, Castellyn y la santa popular Penny [[Pasoverde|Greenstep]]."
+     "[[Hermano Perro|Brother Dog]] guarda los viajes, los animales y la compañía. En una tierra donde casi todo el mundo tiene un pequeño compañero con un oficio, se le reza más a menudo que a casi todos los grandes dioses, y con menos ceremonia. Pide una sola cosa: no dejes atrás lo que confió en ti."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "No tiene templos. Tiene postes junto al camino con un tazón de agua al pie, que se espera que llene quien pase. Los medianos lo cuentan entre sus tres, con Eo y Castellyn. Dicen que el sabueso de logia es de su propia raza."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**El tazón.** Llena el tazón de un poste del camino, aunque no lleves ningún animal contigo.",
+     "**El mendrugo compartido.** Lo último de la comida de un viajero se parte con su compañero antes de que coma el viajero.",
+     "**El portón.** A un perro que espera junto a un portón a alguien que no va a volver lo alimenta toda la calle."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Un perro callejero que te sigue tres días es suyo. Échalo y verás cómo te van los caminos después.” (un arriero tarvan)",
+     "“Es el único dios al que nadie le ha tenido miedo nunca. Los sacerdotes de los oscuros no lo soportan.” (un posadero mediano)"
     ]
    }
   ],
@@ -16456,25 +16744,57 @@
    [
     "Dominios",
     "Viajes, animales, compañía"
+   ],
+   [
+    "Símbolo",
+    "una huella de pata"
+   ],
+   [
+    "Ofrendas",
+    "lo último de tu comida, compartido con un animal"
+   ],
+   [
+    "Su gente",
+    "viajeros, pastores, medianos, cualquiera que tenga un compañero"
    ]
   ],
   "epigraph": {
-   "quote": "No le importa adónde vas. Solo quiere saber si volverás, y esperará junto a la puerta hasta que lo hagas.",
-   "by": "Un pastor de los páramos Tarvan, a un niño que había perdido al perro de la familia en el camino"
+   "quote": "No le importa adónde vas. Solo quiere saber si vas a volver, y se va a quedar esperando junto al portón hasta que vuelvas.",
+   "by": "un pastor de los páramos tarvan, a un niño que había perdido en el camino al perro de la familia"
   },
   "gloss": "Brother Dog"
  },
  "cael-the-vintner": {
   "title": "Cael el Vinatero",
-  "subtitle": "La copa siempre alcanza.",
-  "summary": "Sus fiestas son revueltas sagradas; su imagen, una copa que se desborda.",
+  "subtitle": "La juerga, el vino, la alegría y la fiesta",
+  "summary": "Cael es el dios del banquete y de la copa, de la risa que desafía a un mundo duro. Sus fiestas son motines sagrados de alegría, y todo isleño le sirve una copa, sean cuales sean los otros dioses que guarde.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "[[Cael el Vinatero|Cael the Vintner]]: celebración, vino, alegría y fiestas.",
-     "Sus fiestas son revueltas sagradas; su imagen, una copa que se desborda.",
-     "La copa desbordada le va a un dios cuyas fiestas desbordan el orden de un banquete. El vino, la alegría y la juerga van juntos en el culto de Cael, y una celebración que cobra fuerza conforme avanza la noche hace honor a su carácter."
+     "Cael guarda la juerga, el vino, la alegría y la fiesta. No es un embaucador: su caos es pura celebración. Enseña que la alegría es una forma de valor, y que un pueblo que todavía puede dar un banquete no ha sido vencido."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los vinateros y los cerveceros cuidan sus altares, que casi siempre son un barril. Las terrazas de [[Bastión del Sol|Sunhold]] y las casas de vino del [[Corazón|Heartland]] son su tierra, y ninguna fiesta de las islas empieza sin una copa derramada en el suelo para él."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La copa derramada.** La primera copa de cualquier barril nuevo va al suelo.",
+     "**El orden de los brindis.** Se bebe primero por los vivos, después por los muertos y después por los que queden.",
+     "**El motín.** En sus fiestas el rango se deja a un lado hasta el amanecer, y lo que se dijo no se le echa en cara a nadie."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Lo que se dice en el banquete de Cael no se puede usar en un tribunal. Tres magistrados lo han puesto a prueba, y los tres estaban en el banquete.” (un vinatero de Bastión del Sol)",
+     "“El único año que Ventoro se saltó el Motín de las Copas fue el año de la peste. Hay quien dice que el orden fue al revés.” (un tabernero de Ventoro)"
     ]
    }
   ],
@@ -16485,26 +16805,58 @@
    ],
    [
     "Dominios",
-    "Celebración, vino, alegría, fiestas"
+    "Juerga, vino, alegría, fiesta"
+   ],
+   [
+    "Símbolo",
+    "una copa que rebalsa"
+   ],
+   [
+    "Ofrendas",
+    "la primera copa de un barril nuevo, derramada"
+   ],
+   [
+    "Su gente",
+    "vinateros, cerveceros, juerguistas, cualquiera que esté en una fiesta"
    ]
   ],
   "epigraph": {
-   "quote": "Brinda primero por los vivos, después por los muertos y solo entonces por quien quede. La copa siempre está más llena que el dolor.",
-   "by": "Un vinicultor del Corazón en la Revuelta de las Copas, sirviendo a las viudas de la Larga Noche"
+   "quote": "Bebe primero por los vivos, después por los muertos, y solo entonces por los que queden. La copa siempre está más llena que la pena.",
+   "by": "un vinatero del Corazón en el Motín de las Copas, sirviéndoles a las viudas de la Larga Noche"
   },
   "gloss": "Cael the Vintner"
  },
  "castellyn-the-open-hearth": {
   "title": "Castellyn, el Hogar Abierto",
-  "subtitle": "Pan en el umbral.",
-  "summary": "Dañar a quien has alimentado es uno de los pecados más graves. Su símbolo es una puerta abierta con pan en el alféizar.",
+  "subtitle": "El Hogar Abierto: la hospitalidad y el derecho del huésped",
+  "summary": "Castellyn es el dios del lazo entre el anfitrión y el huésped. Es el testigo callado dondequiera que se alimente a un forastero, y hacerle daño a alguien a quien alimentaste, o a alguien que te alimentó, está entre los pecados más graves que puede cometer un isleño.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Castellyn, el [[Hogar Abierto|Open Hearth]]: hospitalidad y derecho del huésped.",
-     "Dañar a quien has alimentado es uno de los pecados más graves. Su símbolo es una puerta abierta con pan en el alféizar.",
-     "La puerta abierta y el pan en el alféizar de Castellyn señalan el momento en que la hospitalidad se convierte en deber. Una vez que el anfitrión ha dado de comer a su invitado, hasta un antiguo agravio queda sujeto a la protección que le otorga esa comida."
+     "Castellyn guarda la hospitalidad y el derecho del huésped. En la [[Extensión Helada|Icy Expanse]], negarle comida a un viajero es asesinato, y Castellyn es testigo de esa ley dondequiera que se respete. En las aldeas del sur, a los forasteros se los recibe, o se los juzga, primero junto al [[fuego del corazón|heart-fire]] de la comunidad, y allí el derecho del huésped es suyo."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Todo posadero es su sacerdote, lo sepa o no. Los medianos lo cuentan entre sus tres, con Eo y [[Hermano Perro|Brother Dog]]. No tiene templos, porque cualquier casa con pan en el alféizar es uno."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**Pan en el alféizar.** Pan dejado en el alféizar de una ventana dice que aquí un forastero puede pedir.",
+     "**El primer bocado.** Cuando un huésped ha comido en una casa, anfitrión y huésped quedan atados, y ninguno puede hacerle daño al otro bajo ese techo.",
+     "**La copa de despedida.** Un huésped que se va sin la copa de despedida ha dejado atrás una pelea."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una vez dos casas enemistadas comieron en la misma mesa por equivocación. Tuvieron que parar la enemistad hasta la mañana, y para la mañana ya se habían olvidado de por qué empezaron.” (un posadero del Corazón)",
+     "“El hombre que rompió el derecho del huésped en Kaldmarca sigue vivo. Nadie le vende pan. Ese es el castigo.” (un carretero de la Frontera)"
     ]
    }
   ],
@@ -16516,46 +16868,126 @@
    [
     "Dominios",
     "Hospitalidad, derecho del huésped"
+   ],
+   [
+    "Símbolo",
+    "una puerta abierta, con pan en el alféizar"
+   ],
+   [
+    "Ofrendas",
+    "un lugar en la mesa para quien llame a la puerta"
+   ],
+   [
+    "Su gente",
+    "posaderos, anfitriones, viajeros, medianos"
    ]
   ],
   "epigraph": {
-   "quote": "Alimenta al desconocido en tu mesa y nadie en el pueblo le hará daño. Es la única ley que hemos necesitado.",
-   "by": "Una posadera del Corazón, a un oficial de la Armada que preguntó por qué nunca rechazaba a un mendigo"
+   "quote": "Dale de comer al forastero en tu mesa, y nadie en el pueblo le va a hacer daño nunca. Es la única ley que alguien ha necesitado.",
+   "by": "una posadera del Corazón, a un oficial de la Marina de visita que le había preguntado por qué nunca echaba a un mendigo"
   },
   "gloss": "Castellyn, the Open Hearth"
  },
  "chaos": {
   "title": "Caos",
-  "subtitle": "El primer ser, encadenado.",
-  "summary": "Destrucción y locura. El primer ser enjaulado, al que solo rezan los locos y los desesperados.",
+  "subtitle": "El primer ser, enjaulado: la destrucción y la locura",
+  "summary": "El Caos es lo más viejo que nombra el panteón: el primer ser, vasto y desatado, enjaulado por sus propios hijos antes de que el mundo estuviera terminado. Se lo cuenta entre los cinco Dioses Mayores, y solo los locos y los desesperados le rezan.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que es",
     "paragraphs": [
-     "Chaos es uno de los cinco Dioses Mayores: destrucción y locura. El primer ser enjaulado, al que solo rezan los locos y los desesperados.",
-     "La imagen de la jaula da fuerza al relato antiguo: el primer ser sigue existiendo y el panteón recuerda lo que hubo que contener. Una plegaria a Chaos nace en el extremo de la desesperación, cuando alguien se atreve a invocar el mismo poder del que advierte la historia."
+     "El relato antiguo dice que el Caos fue primero, que Law y los otros poderes hondos salieron de él, y que juntos lo enjaularon, porque el Caos desatado habría disuelto todo lo que ellos habían nombrado. La jaula es el corazón de la historia: el primer ser todavía existe, y el mundo se construyó con él encerrado adentro."
     ]
+   },
+   {
+    "title": "Quién le reza",
+    "paragraphs": [
+     "No hay templo del Caos ni sacerdote que admita servirlo. Una oración al Caos viene del borde más lejano de la desesperación: un jugador arruinado, un preso antes de la soga, alguien que quiere destruir algo y ya no le importa qué se lleve consigo."
+    ]
+   },
+   {
+    "title": "Señales y costumbres",
+    "paragraphs": [],
+    "list": [
+     "**El anillo roto.** Un círculo rayado con un hueco, que aparece en las paredes de las celdas y en la parte de abajo de las mesas.",
+     "**Nombrarlo.** Los marinos no dicen su nombre a bordo. Dicen *el Primero* y escupen a sotavento.",
+     "**La respuesta.** La sabiduría popular sostiene que el Caos siempre responde, y nunca con lo que se le pidió."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "La [[Concordia|Concord]] predica contra él sin mucho esfuerzo, porque casi nadie necesita que lo convenzan. Su verdadero lugar en la vida de las islas es como maldición y advertencia: *que se lo lleve el Caos* es lo que dice un capitán cuando un plan ya no tiene arreglo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una jaula tan vieja gotea. Pregúntales a los sacerdotes qué es el Vacío y mira cómo cambian de tema.” (un profesor de la Universidad)",
+     "“Hay una tripulación en los Feudos Libres que navega bajo el anillo roto. Nunca han perdido un barco. Han perdido todo lo demás.” (un perista de Cayo Hueco)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIG11bmRvIGhvbmRvOiBwb3IgcXXDqSBlbCBbW1JleSBUcmFpZG9yfFRyYWl0b3IgS2luZ11dIGFicmnDsyBsYSBwdWVydGEqKiIsICJMYSBncmFuIHByZWd1bnRhIHNpbiByZXNwdWVzdGEgZGUgQXJnZW50dXMgdGllbmUgcmVzcHVlc3RhIGFob3JhLCB5IGVzIHVuYSB0cmFnZWRpYSBtw6FzIHF1ZSB1bmEgdmlsbGFuw61hLiBFbCAqKlJleSBUcmFpZG9yKiogZGUgQXRoYXMgbm8gYWJyacOzIGVsIHBvcnRhbCBhbCBDYW9zIHBvciBwb2RlciwgbmkgcG9yIGNvbnF1aXN0YSwgbmkgcG9yIGxvY3VyYS4gTG8gYWJyacOzICoqcGFyYSBlbmdhw7FhciBhIGxhIG11ZXJ0ZSoqLCBwYXJhIHNhbHZhciB1bmEgc29sYSB2aWRhLiBTdSBoZXJlZGVybyAoZW4gYWxndW5vcyByZWxhdG9zIHN1IGVzcG9zYSwgZW4gb3Ryb3Mgc3UgaGlqbykgc2UgZXN0YWJhIG11cmllbmRvLCBtw6FzIGFsbMOhIGRlbCBhcnRlIGRlIGN1YWxxdWllciBzYW5hZG9yLCB5IHVuYSBjb3NhIHBhY2llbnRlIHF1ZSBzdXN1cnJhYmEgZGVzZGUgZWwgVmFjw61vIGxlIHByb21ldGnDsyBxdWUgbGEgY3VyYSwgbGEgZGVzaGVjaHVyYSBkZSBsYSBtdWVydGUgbWlzbWEsIGVzdGFiYSBqdXN0byBkZXRyw6FzIGRlIHVuYSBwdWVydGEgcXVlIGxvIGF5dWRhcsOtYSBhIGFicmlyLiBMZSBjcmV5w7MuIEFicmnDsyBsYSBwdWVydGEuIFkgbGEgb3NjdXJpZGFkIHF1ZSBlbnRyw7MgcGFyYSBcInNhbHZhciB1bmEgdmlkYVwiICoqc2UgdHJhZ8OzIGVsIHNvbCBkZWwgbXVuZG8gZW50ZXJvKiogcG9yIHVuYSBlcmEsIGNvbmRlbsOzIHN1IHJlaW5vIHkgY29tcHLDsyB0cmVpbnRhIHkgY2luY28gbWlsIGHDsW9zIGRlIG9zY3VyaWRhZCBhbCBwcmVjaW8gZGUgdW4gZG9sb3IgcXVlIMOpbCBubyBwdWRvIHNvcG9ydGFyLiIsICJFcyBsYSBsZWNjacOzbiBtw6FzIHZpZWphIGRlbCBtdW5kbyBob25kbywgeSBsYSBxdWUgZWwgVmFjw61vIGN1ZW50YSBtZWpvcjogKmxhIG9zY3VyaWRhZCBubyBtaWVudGUgc29icmUgbG8gcXVlIG9mcmVjZSwgc29sbyBzb2JyZSBsbyBxdWUgY3Vlc3RhLiogWSBsZSBkYSBzdSBmb3JtYSBmaW5hbCBhIGxhIHBlbGVhIGV0ZXJuYSBkZSBSdW5lIGVuIGxhIG1hbGRpdGEgWGF0aG5hdHJhejogZWwgbGluYWplIGRlIEFsY3lvciBsbGV2YSB0cmVpbnRhIHkgY2luY28gbWlsZW5pb3MgcGFnYW5kbywgdmlkYSB0cmFzIHZpZGEgcmVlbmNhcm5hZGEsIHBvciBsYSBuZWdhdGl2YSBkZSB1biBhbnRlcGFzYWRvIGEgZGVqYXIgbW9yaXIgYSB1bmEgcGVyc29uYS4iLCAiKipFbCBwb2RlciBkZWwgVmFjw61vLioqIFVuYSBjb3NhIHBhY2llbnRlIHkgc3VzdXJyYW50ZSBkZWwgVmFjw61vIGVuZ2HDscOzIGFsIFJleSBUcmFpZG9yIGRlIEF0aGFzIHkgYWJyacOzIGVsIFtbRcOzbiBkZSBsYSBPc2N1cmlkYWR8RW9uIG9mIERhcmtuZXNzXV0uIFRvZGF2w61hIGhhYmxhLCBkZXNkZSBsYXMgZ3JpZXRhczogZW4gbGEgW1tIZXJpZGF8V291bmRdXSwgeSBkZXNkZSBsYSBncmlldGEgZGUgbGEgW1tMw6FtcGFyYXxMYW1wXV0gYmFqbyBJbG1hcm90aCAoVm9sw7ptZW5lcyBYSSwgWFgsIFhYSUkpLiIsICIqKkxhIEVudHJvcMOtYSwgeSBlbCBuYWNpbWllbnRvIGRlbCBDYW9zKioiLCAiRW4gZWwgcHJpbmNpcGlvIG5vIGhhYsOtYSBsdXogbmkgb3NjdXJpZGFkLCBuaSB2YWPDrW8gbmkgc3VzdGFuY2lhOiBzb2xvIGxhICoqRW50cm9ww61hKiosIGxhIHRlbmRlbmNpYSBzaW4gZm9ybWEgZGUgdG9kYXMgbGFzIGNvc2FzIGEgZGlzb2x2ZXJzZSwgZWwgbm8tZXN0YWRvIGRlIGFudGVzIGRlIHF1ZSBodWJpZXJhIGVzdGFkb3MsIGxhIG5hZGEgbGVudGEgcXVlIHRvZGF2w61hIG5vIGVyYSBzaXF1aWVyYSAqbmFkYSosIHBvcnF1ZSBubyBzZSBoYWLDrWEgbm9tYnJhZG8gbmFkYSBxdWUgcHVkaWVyYSBkZXNoYWNlcnNlLiIsICJZIGRlIGxhIEVudHJvcMOtYSBuYWNpw7MgbG8gcHJpbWVybyBxdWUgZGUgdmVyZGFkICpmdWUqOiBlbCAqKkNhb3MuKiogTm8gZXJhIHVuIGRpb3M7IGVyYSBtw6FzIHZpZWpvIHkgbcOhcyBjcnVkbyBxdWUgY3VhbHF1aWVyIGRpb3MuIEVsIENhb3MgZnVlIGVsIHByaW1lciAqc2VyKiwgdmFzdG8sIGRlc2F0YWRvIHkgcmV2dWVsdG8sIGxvIHByaW1lcm8gcXVlIGV4aXN0acOzIGVuIHZleiBkZSBzb2xvIHRlbmRlciBhIGRlamFyIGRlIGV4aXN0aXIuIEVsIENhb3MgZXMgbGEgcmHDrXogZGVsIMOhcmJvbCBkZWwgbXVuZG8sIHkgZGVzZGUgZW50b25jZXMgZWwgbXVuZG8gaGEgZXN0YWRvIHRyYXRhbmRvIGRlIHNvYnJldml2aXIgYSBzdSBwcm9waWEgcmHDrXouIiwgIioqRWwgQ2FvcywgTGF3IHkgZWwgbm9tYnJhcioqIiwgIkVsIENhb3MsIGRlbnRybyBkZSBsbyBpbGltaXRhZG8gZGUgc3UgcHJvcGlhIG5hdHVyYWxlemEsIGhpem8gYWxnbyBxdWUgdGFsIHZleiBubyBwb2TDrWEgZGVqYXIgZGUgaGFjZXI6ICoqY3Jlw7MgYSBMYXcuKiogQ29tbyByZWZsZWpvLCBjb21vIHJlYmVsacOzbiBvIHNpbXBsZW1lbnRlIHBvcnF1ZSBlcmEgaW5ldml0YWJsZSwgb3JkZW4gbmFjaWRvIGRlbCBjb3JhesOzbiBtaXNtbyBkZWwgZGVzb3JkZW4sICoqTGF3KiogZnVlIGVsIHNlZ3VuZG8gc2VyLCB5IGVsIHByaW1lcm8gcXVlIGJ1c2PDsyAqc29zdGVuZXIqIGVuIHZleiBkZSBkaXNvbHZlci4iLCAiWSBMYXcgZW1wZXrDsyBhICoqbm9tYnJhci4qKiIsICJFbiBlc29zIHByaW1lcm9zIG1vbWVudG9zLCBub21icmFyIHVuYSBjb3NhIGVyYSAqaGFjZXJsYSosIHkgYSBtZWRpZGEgcXVlIExhdyBwcm9udW5jaWFiYSBsYXMgZ3JhbmRlcyBwcmltZXJhcyBwYWxhYnJhcywgKipzdXMgaGVybWFub3MgdG9tYXJvbiBmb3JtYSoqOiBsb3MgcHJpbmNpcGlvcyBwcmltb3JkaWFsZXMsIGxhcyBlc2VuY2lhcyBjb24gbGFzIHF1ZSBzZSBjb25zdHJ1eWUgdG9kbyBsbyBxdWUgdmlubyBkZXNwdcOpcywgKipsYSBWaWRhLCBsYSBNdWVydGUsIGxhIFNvbWJyYSwgbGEgTHV6KiogeSBlbCByZXN0byBkZSBsb3MgcG9kZXJlcyBob25kb3MuIEEgY2FkYSB1bm8gbG8gbGxhbcOzIGRlc2RlIGxvIGluZm9ybWUgZWwgbm9tYnJhciBkZSBMYXcsIHkgY2FkYSB1bm8gcmVjaWJpw7MgZm9ybWEsIHNlciB5IHVuIG5vbWJyZSBxdWUgc29zdHV2aWVyYSBlc2Ugc2VyIGVuIHN1IGx1Z2FyLiBFc3RvcyBzb24gbG9zICoqW1tQcmltb3JkaWFsZXN8UHJpbW9yZGlhbHNdXSoqOiBsb3MgcHJpbWVyb3MgcG9kZXJlcyBvcmRlbmFkb3MgZGUgbGEgY3JlYWNpw7NuLCBsYSBmYW1pbGlhIGRlIExhdywgbG9zIGFycXVpdGVjdG9zIGRlIHRvZG8gbG8gcXVlIHZlbmRyw61hLiIsICJBc8OtLCBlbCBjb3Ntb3MgZGVzY2Fuc2Egc29icmUgdW5hIHBhcmFkb2phIGVuIHN1IHJhw616OiAqKmVsIE9yZGVuIGVzIGhpam8gZGVsIENhb3MqKiwgeSB0b2RvIGxvIHF1ZSB0aWVuZSBmb3JtYSB5IG5vbWJyZSBsZSBkZWJlIGVzYSBmb3JtYSBhIHVuIE5vbWJyYWRvciBxdWUgdGFtYmnDqW4gbmFjacOzIGRlIGxvIGluZm9ybWUuIiwgIioqRWwgZW5jaWVycm8gZGVsIENhb3MqKiIsICJMYXcgeSBzdXMgaGVybWFub3MgbWlyYXJvbiBhbCBDYW9zLCBzdSBwcm9waW8gcHJvZ2VuaXRvciwgeSBlbnRlbmRpZXJvbiBhbGdvIHRlcnJpYmxlOiBxdWUgZWwgQ2FvcyBkZXNhdGFkbyBkZXNoYXLDrWEgdG9kbyBsbyBxdWUgZWxsb3MgaGFiw61hbiBub21icmFkbywgZGlzb2x2ZXLDrWEgY2FkYSBmb3JtYSBkZSB2dWVsdGEgZW4gbG8gaW5mb3JtZSB5IHRlcm1pbmFyw61hIGVsIG11bmRvIGFudGVzIGRlIHF1ZSBodWJpZXJhIGVtcGV6YWRvIGRlIHZlcmRhZC4gQ29uIGxhIHJhw616IGRlIGxhIGRpc29sdWNpw7NuIG5vIHNlIG5lZ29jaWEuIiwgIkFzw60gcXVlIGxvcyAqKlByaW1vcmRpYWxlcywganVudG9zLCBhcHJpc2lvbmFyb24gYWwgQ2FvcyoqOiBlbmphdWxhcm9uIGFsIHByaW1lciBzZXIsIGF0YXJvbiBsbyBkZXNhdGFkbyB5IGxvIHNlbGxhcm9uIGxlam9zIGRlbCBtdW5kbyBxdWUgcGVuc2FiYW4gY29uc3RydWlyLiIsICJQZXJvIGVsIENhb3MgZXMgKnRhbiB2YXN0byogcXVlIG5pIGVuamF1bGFkbywgbmkgYXRhZG8geSBzZWxsYWRvLCBzZSBsbyBwdWVkZSBzaWxlbmNpYXIgZGVsIHRvZG8uICoqU3Ugc29sYSBpbmZsdWVuY2lhIHRvZGF2w61hIHNlIGZpbHRyYSBlbiBlbCBtdW5kbyoqLCB1biByZXNpZHVvLCB1bmEgZmlsdHJhY2nDs24gcXVlIHNlIHNpZW50ZSBlbiBjYWRhIGltcHVsc28gaGFjaWEgbGEgcnVpbmEsIGxhIGxvY3VyYSwgbGEgZGVjYWRlbmNpYSB5IGVsIGRlc2hhY2VyLiBFc2UgcmVzaWR1byBlcyBsbyBxdWUgbGFzIGVkYWRlcyBwb3N0ZXJpb3JlcyBsbGFtYXLDrWFuIGVsICoqVmFjw61vKiosIHkgZGUgw6lsIG5hY2VuIGxvcyAqKltbSHVlY29zfEhvbGxvd3NdXSoqLCBsYXMgY29zYXMgcXVlIGVzdMOhbiAqZGVzaGVjaGFzKiAoVm9sdW1lbiBWKS4gQ2FkYSBjYXTDoXN0cm9mZSBxdWUgbm8gZGViacOzIHBhc2FyLCBjYWRhIG1lbnRlIHF1ZSBzZSBkZXNoYWNlLCBjYWRhIHB1ZXJ0YSBhcnJhbmNhZGEgaGFjaWEgYWxnbyBxdWUgbm8gZGViZXLDrWEgZXhpc3RpciwgdG9kbyBlcyBsYSBwcmVzacOzbiBsZWphbmEgZGUgdW4gZGlvcyBlbmphdWxhZG8gcXVlIGVtcHVqYSBjb250cmEgbG9zIGJhcnJvdGVzIHF1ZSBlbCBtdW5kbyBzZSBjb25zdHJ1ecOzIHBhcmEgc29zdGVuZXIuIEVsIHByb3BpbyBFw7NuIGRlIGxhIE9zY3VyaWRhZCAoVm9sdW1lbiBWSUkpIGZ1ZSBlbCBDYW9zIG1ldGllbmRvIGxhIG1hbm8gcG9yIHVuYSBncmlldGEgcXVlIHVuIHJleSBuZWNpbyBhYnJpw7MgYSBsYSBmdWVyemEuIiwgIioqT3JzLCB5IGxhIGhlY2h1cmEgZGUgQXJnZW50dXMqKiIsICJDb24gZWwgQ2FvcyBlbmphdWxhZG8sIGxvcyBQcmltb3JkaWFsZXMgcGFzYXJvbiBkZWwgZW5jaWVycm8gYSBsYSBjcmVhY2nDs24uIEUgaGljaWVyb24gKipPcnMuKioiLCAiT3JzIG5vIGVzIHVuIGRpb3MsIG5pIHVuIHNvbCwgYXVucXVlIGEgdW5hIGRlIHN1cyBsdWNlcyBzZSBsYSBjb25mdW5kZSBjb24gbG9zIGRvcy4gT3JzIGVzIHVuICoqcmVjaXBpZW50ZSB5IHVuIG1vdG9yKiosIHVuYSBpbm1lbnNhIG5hdmUgY2VsZXN0ZSBxdWUgbGxldmEgZW4gZWwgY29yYXrDs24gdW4gKiptb3RvciBkZSBnw6luZXNpcyoqLCB1biBuw7pjbGVvIGZvcmphZG9yIGRlIG11bmRvcyBjYXBheiBkZSBkYXIgYSBsdXogcGxhbmV0YXMgZW50ZXJvcyBhIHBhcnRpciBkZSBsYSBtYXRlcmlhIGVuIGJydXRvIGRlIGxhIGNyZWFjacOzbi4gT3JzIGZ1ZSBlbCBpbnN0cnVtZW50byBkZSBsb3MgUHJpbW9yZGlhbGVzOiBlbCB0ZWxhciBlbiBlbCBxdWUgc2UgdGVqZW4gbG9zIG11bmRvcy4iLCAiWSBjb24gT3JzIGxvcyBQcmltb3JkaWFsZXMgdGVqaWVyb24gKipBcmdlbnR1cyoqOiBlbmNlbmRpZXJvbiBzdXMgdGllcnJhcyB5IHN1cyBtYXJlcywgY29sZ2Fyb24gc3VzIGRvcyBsdW5hcyB5IHByZW5kaWVyb24gZWwgKipzb2wqKiBjdXlvIHJlc3BsYW5kb3Igc2UgbGxhbWEsIGhhc3RhIGhveSB5IGVuIHRvZGFzIGxhcyBmZXMsICoqbGEgbHV6IGRlIE9ycy4qKiAqKEFzw60gcXVlIGN1YW5kbyBsYXMgZWRhZGVzIHBvc3RlcmlvcmVzIGRpY2VuIHF1ZSBlbCBFw7NuIGRlIGxhIE9zY3VyaWRhZCDigJxzZSB0cmFnw7MgbGEgbHV6IGRlIE9yc+KAnSwgc2UgcmVmaWVyZW4gYWwgc29sIHF1ZSBPcnMgZW5jZW5kacOzIHBhcmEgQXJnZW50dXM6IGxhIGx1eiBkZWwgaGFjZWRvciwgYXBhZ2FkYS4pKiIsICJFbiBlbCBoYWJsYSBjb23Dum4gYWwgc29sIG1pc21vIHNlIGxlIGxsYW1hIHNpbXBsZW1lbnRlICoqT3JzKiouIEVuIHRvZGFzIGxhcyBsZW5ndWFzIGRlIGxhcyBpc2xhcywgY29uIGVzZSBub21icmUgbGEgZ2VudGUgc2UgbGV2YW50YSBjb24gw6lsLCBqdXJhIHBvciDDqWwgeSByZXphIGJham8gw6lsLiBQb2NvcyBzYWJlbiBxdWUgZWwgbm9tYnJlIGVzIHByaW1lcm8gZGVsIHJlY2lwaWVudGUgaGFjZWRvciwgeSBxdWUgbGEgbHV6IHF1ZSBlbmNlbmRpw7Mgc29sbyBsbyB0b23DsyBwcmVzdGFkbywgeSBsb3MgZXJ1ZGl0b3MgcXVlIGxvIHNhYmVuIGhhY2UgbXVjaG8gcXVlIGRlamFyb24gZGUgY29ycmVnaXIgYSBuYWRpZS4iLCAiKipMYXMgdHJlcyBNZXJrYWJhcyB5IGxvcyBbW1ByaW1vZ8Opbml0b3N8Rmlyc3Rib3JuXV0qKiIsICJBbCBtdW5kbyBudWV2byB5IHZhY8OtbyBsbGVnw7MgbGEgc2lndWllbnRlIGdlbmVyYWNpw7NuIGRlIHNlcmVzOiBsb3MgKipBbmdlbHVzKiosIG1pbGVzIHkgbWlsZXMgZGUgc2VyZXMgY2VsZXN0aWFsZXMsIGxvcyBoaWpvcyByYWRpYW50ZXMgZGUgbGEgZXJhIGRlIGxvcyBQcmltb3JkaWFsZXMsIGxhIGh1ZXN0ZSBkZWwgY2llbG8uICooTG9zIGRpb3NlcyBxdWUgZWwgbXVuZG8gYWRvcmEgaG95IHNvbiBkZSBsb3MgQW5nZWx1cywgYXVucXVlLCBjb21vIHNlIHZlcsOhLCBzb2xvIHVuIHJlc3RvIGRlIGVsbG9zLikqIiwgIkxvcyBBbmdlbHVzIG5vIGNhbWluYXJvbiBwb3IgbGEgam92ZW4gQXJnZW50dXM7ICoqbmF2ZWdhcm9uIHN1cyBjaWVsb3MqKiwgeSB2aXbDrWFuIGVuICoqdHJlcyBNZXJrYWJhcyoqLCBlbm9ybWVzICoqY2l1ZGFkZXMgdm9sYWRvcmFzKiosIG5hdmVzIGNlbGVzdGlhbGVzIGRlIHVuYSBiZWxsZXphIGltcG9zaWJsZSwgY2FkYSB1bmEgdW4gY2llbG8gZW4gc8OtIG1pc21hLCBmbG90YW5kbyBzb2JyZSBlbCBtdW5kbyBzaW4gdGVybWluYXI6ICoqQXJ0aGVzaWEqKiwgKipLYW5vaWkqKiB5ICoqTHVtaW5hKiouIFkgZGVzZGUgbGFzIE1lcmthYmFzIGxvcyBBbmdlbHVzIGhpY2llcm9uIGxhIGdyYW4gb2JyYSBkZWwgKipTZWd1bmRvIEXDs24sIGxhIFtbSWx1bWluYWNpw7NufEVubGlnaHRlbmluZ11dKio6ICoqbGUgZGllcm9uIGZvcm1hIGEgQXJnZW50dXMqKiwgbW9sZGVhcm9uIHN1cyBjb250aW5lbnRlcywgYXZpdmFyb24gc3VzIG1hcmVzLCBlbnZlcmRlY2llcm9uIHN1cyB0aWVycmFzIHkgKipsYSBzZW1icmFyb24gZGUgdmlkYS4qKiBEZSBlc2EgcHJpbWVyYSBzaWVtYnJhIHNhbGllcm9uIGxvcyAqKlByaW1vZ8Opbml0b3MqKjogbG9zIHB1ZWJsb3MgbWF5b3JlcyBkZWwgbXVuZG8sIGNvbiBsb3MgZ2lnYW50ZXMgYSBsYSBjYWJlemEsIGxhIHByaW1lcmEgdmlkYSBtb2xkZWFkYSBtaWVudHJhcyBzZSBtb2xkZWFiYSBlbCBwcm9waW8gbXVuZG8uIiwgIkR1cmFudGUgdW5hIGxhcmdhIGVkYWQsIGxhcyB0cmVzIE1lcmthYmFzIG5hdmVnYXJvbiBlbiBnbG9yaWEsIHkgZWwgbXVuZG8gZmxvcmVjacOzIGRlYmFqbyBkZSBlbGxhcy4iLCAiKipMYSBndWVycmEgZGUgbG9zIEFuZ2VsdXMqKiIsICJQZXJvIHRyZXMgY2llbG9zIG5vIHB1ZWRlbiBjb21wYXJ0aXIgdW4gc29sbyBjaWVsbyBwYXJhIHNpZW1wcmUuIiwgIkNhZGEgTWVya2FiYSwgYSBsbyBsYXJnbyBkZSBsYXMgbGFyZ2FzIGVkYWRlcywgc2Ugdm9sdmnDsyB1biBtdW5kbyBlbiBzw60gbWlzbWEsIHkgY2FkYSB1bmEgY3JlY2nDsyBjb24gc3UgcHJvcGlhICoqdmlzacOzbiwgc3UgcHJvcGlhIGlkZW9sb2fDrWEqKiwgc3UgcHJvcGlhIGNvbnZpY2Npw7NuIHNvYnJlIGxvIHF1ZSBBcmdlbnR1cyB5IHN1IHZpZGEgKmRlYmVyw61hbiBzZXIqLiBMYSBkaWZlcmVuY2lhIHNlIGVuZHVyZWNpw7MgZW4gZGl2aXNpw7NuOyBsYSBkaXZpc2nDs24gc2UgYWdyacOzIGVuIHJpdmFsaWRhZDsgeSBsYSByaXZhbGlkYWQsIGFsIGZpbiwgZXN0YWxsw7MgZW4gbGEgcHJpbWVyYSB5IGxhIG3DoXMgZ3JhbmRlIGRlIGxhcyBndWVycmFzIHF1ZSBlbCBtdW5kbyBoYSBjb25vY2lkbzogbGEgKipHdWVycmEgZGUgbG9zIEFuZ2VsdXMuKioiLCAiRnVlIHVuYSBndWVycmEgZGUgKmRpb3NlcyosIHBlbGVhZGEgZW4gbG9zIGNpZWxvcyBhbHRvcyBjb24gcG9kZXJlcyBxdWUgZGVqYXJvbiBjaWNhdHJpY2VzIGVuIGxhIGNyZWFjacOzbiBtaXNtYS4gRnVlIHRhbiBlbm9ybWUgeSB0YW4gdGVycmlibGUgcXVlIGxhIGh1ZXN0ZSBsdW1pbm9zYSBkZSBsb3MgQW5nZWx1cywgbWlsZXMgZGUgZWxsb3MsIHF1ZWTDsyBjYXNpIGNvbnN1bWlkYS4gKipMb3MgZGlvc2VzIGEgbG9zIHF1ZSBlbCBtdW5kbyBsZXMgcmV6YSBob3kgc29uIGFwZW5hcyBsb3Mgc29icmV2aXZpZW50ZXMqKjogdW4gcmVzdG8sIHVuIHB1w7FhZG8gZGUgdmVuY2Vkb3JlcyB5IHJlZnVnaWFkb3MgcXVlIHNhbGllcm9uIGRlIHVuYSBndWVycmEgcXVlIG1hdMOzIGEgY2FzaSB0b2RhIHN1IGVzcGVjaWUuIiwgIlkgbG9zIG11ZXJ0b3Mgbm8gZGVzYXBhcmVjaWVyb24gc2luIG3DoXMuICoqQ2FkYSBBbmdlbHVzIHF1ZSBjYXnDsyBlbiBsYSBndWVycmEgc2Ugdm9sdmnDsyB1bmEgZXN0cmVsbGEuKiogUG9yIGVzbyBlbCBjaWVsbyBub2N0dXJubyBkZSBBcmdlbnR1cyBhcmRlIGNvbiB0YW50YXM6IGNhZGEgbHV6IGZyw61hIGFsbMOhIGFycmliYSBlcyB1biBkaW9zIGNhw61kbywgdW4gY2VsZXN0aWFsIHF1ZSBubyBzb2JyZXZpdmnDsyBhIGxhIEd1ZXJyYSBkZSBsb3MgQW5nZWx1cyB5IHF1ZSBzaWd1ZSBhcmRpZW5kbyBlbiBsYSBvc2N1cmlkYWQgbXVjaG8gZGVzcHXDqXMgZGUgc3UgbXVlcnRlLiBNaXJhciBsYXMgZXN0cmVsbGFzIGVzIG1pcmFyIHVuIGNlbWVudGVyaW8gZGUgZGlvc2VzLCB5IGxvcyBkaW9zZXMgcXVlIHNvYnJldml2aWVyb24sIHF1ZSBsbyByZWN1ZXJkYW4sIG51bmNhIHRlcm1pbmFuIGRlIG9sdmlkYXJsby4gKihQb3IgZXNvIHRhbWJpw6luIGxvcyBmaWVsZXMgZGUgbGFzIGVzdHJlbGxhcyB5IGRlIGxhIG9zY3VyaWRhZCwgU2thaWEgeSBsb3Mgc3V5b3MsIHRvY2FuIGFsZ28gdGFuIHZpZWpvIHkgdGFuIHRyaXN0ZS4pKiIsICIqKkxhIGNhw61kYSBkZSBBcnRoZXNpYSwgeSBsYSBPbGVhZGEqKiIsICJMYSBndWVycmEgdGVybWluw7MgY29tbyB0ZXJtaW5hbiBlc2FzIGd1ZXJyYXM6IGNvbiB1bmEgY2HDrWRhIGRlbWFzaWFkbyBncmFuZGUgcGFyYSBzb2JyZXZpdmlybGEuIiwgIkxhICoqbcOhcyBncmFuZGUgZGUgbGFzIHRyZXMgTWVya2FiYXMgZXJhIEFydGhlc2lhKiosIGxhIG1heW9yIHkgbGEgbcOhcyBnbG9yaW9zYSBkZSBsYXMgY2l1ZGFkZXMgdm9sYWRvcmFzLCB1biBjaWVsbyBwb3IgZW5jaW1hIGRlIGxvcyBjaWVsb3MuIFkgZW4gZWwgY2F0YWNsaXNtbyBmaW5hbCBkZSBsYSBndWVycmEsICoqQXJ0aGVzaWEgY2F5w7MuKiogQWwgY2Flciwgc3UgKipuw7pjbGVvKiosIGVsIGNvcmF6w7NuIGNlbGVzdGlhbCBkZSBsYSBjaXVkYWQgbcOhcyBwb2Rlcm9zYSBkZWwgY2llbG8sICoqZXN0YWxsw7MqKiwgZW4gdW5hIGV4cGxvc2nDs24gcGFyYSBsYSBxdWUgZWwgbXVuZG8gbm8gdGVuw61hIG5vbWJyZSwgcG9ycXVlIG51bmNhIGhhYsOtYSBwYXNhZG8gbmFkYSBwYXJlY2lkby4iLCAiRXNhIGV4cGxvc2nDs24gZnVlIGxhICoqT2xlYWRhLioqIiwgIkxhIE9sZWFkYSBmdWUgdW5hIG9sYSBkZSBwb2RlciBjcmVhZG9yIGVuIGJydXRvLCBkZXNhdGFkbywgcXVlIHNlIGRlcnJhbcOzIHNvYnJlIHRvZGEgQXJnZW50dXMgeSAqKmRlc3BlcnTDsyBsYSBtYWdpYSBlbiB0b2RvKio6IGVuIGxhIHBpZWRyYSB5IGVuIGVsIG1hciwgZW4gbGFzIGJlc3RpYXMgeSBlbiBsb3MgcHVlYmxvcywgZW4gZWwgYWlyZSwgZW4gbGEgc2FuZ3JlIHkgZW4gbG9zIGh1ZXNvcyBkZWwgbXVuZG8uIEFyZ2VudHVzLCBxdWUgaGFzdGEgZW50b25jZXMgc29sbyBoYWLDrWEgc2lkbyAqaGVjaGEqLCBxdWVkw7MgKmNhcmdhZGEqOiB1biBtdW5kbyBkb25kZSBsYSBtYWdpYSBjb3Jyw61hIHBvciB0b2RhcyBsYXMgY29zYXMsIHBvcnF1ZSBlbCBjb3JhesOzbiBkZSB1biBjaWVsbyBtdWVydG8gaGFiw61hIGVzdGFsbGFkbyBzb2JyZSBlbGxhIGNvbW8gdW4gc2VndW5kbyBhbWFuZWNlciwgbcOhcyBleHRyYcOxby4iLCAiQXPDrSBlbXBlesOzIGVsICoqQ3VhcnRvIEXDs24sIGxhIEdyYW4gT2xlYWRhLCBsYSBFcmEgZGUgbG9zIE1hZ29zKio6IHVuYSBlcmEgZGUgdW4gcG9kZXIgbcOhZ2ljbyBhc29tYnJvc28geSBkZSBjYXTDoXN0cm9mZXMgYXNvbWJyb3NhcywgZW4gbGEgcXVlIGVsIG11bmRvIHNlIHRhbWJhbGXDsyBjb24gbGEgZnVlcnphIG51ZXZhIHN1ZWx0YSBwb3Igc3VzIHZlbmFzLiBZIGVzYSBlcmEgdGVybWluYXLDrWEsIGEgc3UgdmV6LCBjdWFuZG8gdW4gcmV5IGRlIGxhIGlzbGEgZGUgQXRoYXMgYWJyacOzIHVuYSBncmlldGEgaGFjaWEgbGEgcmHDrXogZW5qYXVsYWRhIGRlIHRvZGFzIGxhcyBjb3NhcywgeSBlbXBlesOzIGVsICoqRcOzbiBkZSBsYSBPc2N1cmlkYWQqKiAoVm9sdW1lbiBWSUkpLiIsICJBcnRoZXNpYSBubyBmdWUgbGEgw7puaWNhIGNpdWRhZCBxdWUgY2F5w7MuICoqS2Fub2lpKiosIGxhIHNlZ3VuZGEgTWVya2FiYSwgY2F5w7MgZW4gbGEgbWlzbWEgZXJhIHNvYnJlIHVuYSB0aWVycmEgbGVqYW5hLCBwZXJvIG1pZW50cmFzIGxvcyByZXN0b3MgZGUgQXJ0aGVzaWEgYWxnw7puIGTDrWEgYWN1bmFyw61hbiB1bmEgY2l2aWxpemFjacOzbiAoZW4gZWwgbm9ydGUgZGVsIGNvbnRpbmVudGUgZGUgKipLYWRldXMqKiksIGNvbiBzdXMgZ3JhbmRlcyBlc3RydWN0dXJhcyBsZXZhbnRhZGFzIG90cmEgdmV6IGNvbW8gc2FsYXMgdml2YXMsIGxhIGNhw61kYSBkZSBLYW5vaWkgc29sbyAqKmNvcnJvbXBpw7MqKiB0b2RvIGxvIHF1ZSB0b2PDsywgeSBwdWRyacOzIHRvZGEgc3UgcmVnacOzbiBoYXN0YSB2b2x2ZXJsYSBlbCBjb250aW5lbnRlIG9zY3VybyB5IHRlbWlkbyBkZSAqKktvdGhtdXVyKiosIHF1ZSBob3kgZWwgbXVuZG8gZXZpdGEuIFkgKipMdW1pbmEqKiwgbGEgdGVyY2VyYSwgKipubyBjYXnDsyBudW5jYSoqOiB0b2RhdsOtYSBmbG90YSwgYWx0YSB5IGVzY29uZGlkYSwgZW52dWVsdGEgZW4gbnViZXMsIHRvcm1lbnRhIHkgdW4gYXJ0ZSBkZSBvY3VsdGFtaWVudG8gbcOhcyB2aWVqbyBxdWUgY3VhbHF1aWVyIG9maWNpbyBxdWUgaG95IHNlIGNvbm96Y2EsIHRhbiBjb21wbGV0YW1lbnRlIG9jdWx0YSBxdWUgc3UgcHJvcGlhIGdlbnRlIG51bmNhIHN1cG8gcXVlIGV4aXN0ZSB1biBtdW5kbyBmdWVyYSBkZSBzdSBjYXNhIHZvbGFkb3JhLCB5IHZpdmUgY29tbyBnZW50ZSBjb23Dum4gcXVlIGNyZWUgcXVlIHN1IE1lcmthYmEgZXMgdG9kYSBsYSBjcmVhY2nDs24uICooUGFyYSBsYXMgdGllcnJhcyBlbiBxdWUgc2UgY29udmlydGllcm9uIGxhcyB0cmVzLCB5IGxhIHF1ZSB0b2RhdsOtYSBuYXZlZ2EgZWwgY2llbG8sIHZlciBlbCBWb2x1bWVuIFZJSSwgbG9zIENvbnRpbmVudGVzIGRlIEFyZ2VudHVzLikqIiwgIlNvbG8gcGFyYSBlbCBEaXJlY3RvciBkZSBKdWVnby4gTG9zIGV4Y2F2YWRvcmVzIGNvbm9jZW4gbGFzIFtbQm9jYXMgSHVlY2FzfEhvbGxvdy1tb3V0aHNdXSB5IHNhYmVuIHF1ZSBhbGdvIHN1YmUgcG9yIGVsbGFzLiBDYXNpIG5hZGllIHZpdm8gc2FiZSBsbyBxdWUgZXMgdW4gSHVlY28uIl19"
    }
   ],
   "facts": [
    [
     "Rango",
     "Dios Mayor"
+   ],
+   [
+    "Símbolo",
+    "ninguno; sus fieles dibujan un anillo roto"
+   ],
+   [
+    "Culto",
+    "ni templo ni sacerdote, y rechazado en todas las costas"
+   ],
+   [
+    "Su gente",
+    "los locos, los arruinados y los desesperados"
    ]
   ],
-  "gloss": "Chaos"
+  "gloss": "Chaos",
+  "epigraph": {
+   "quote": "Nadie le reza a él primero. Es el nombre al que llegas cuando se te acabaron los otros.",
+   "by": "un Guardián del Hogar de Puerto Sur"
+  }
  },
  "daelhir": {
   "title": "Daelhir",
-  "subtitle": "El destino cae grano a grano.",
-  "summary": "El destino escrito en la arena que cae.",
+  "subtitle": "La arena, el tiempo, la muerte y el destino",
+  "summary": "Daelhir es el guardián del tiempo: el destino escrito en arena que cae. Donde Fortura tira los dados, Daelhir cuenta, y todo lo que tiene una duración le pertenece a este dios: una guardia, un contrato, una vida.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Daelhir",
     "paragraphs": [
-     "Daelhir: arena, tiempo, muerte y destino.",
-     "El destino escrito en la arena que cae.",
-     "La arena que cae reúne los dominios de Daelhir: el tiempo, la muerte, el destino y la arena misma. Cada grano marca el tiempo transcurrido y el descenso entero sugiere un final que puede ser seguro aunque quienes lo viven ignoren cuánto les queda."
+     "Daelhir guarda la arena, el tiempo, la muerte y el destino. Su fe sostiene que cada vida tiene una medida, ya servida, y que la única elección es qué se hace mientras corre. Es una fe tranquila, y no una cómoda."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los relojeros guardan una pizca de arena de su primer reloj. Los guardatiempos de los barcos, que dan vuelta la ampolleta de la guardia toda la noche, le dicen una palabra a Daelhir en cada vuelta. Los jugadores de Fortura y los contadores de Daelhir son viejos rivales: ella tira, y él cuenta."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La vuelta.** El reloj se da vuelta con la mano izquierda, y nunca antes de tiempo.",
+     "**La última arena.** Se pone una pizca de arena en la mano de los moribundos, para que lleguen con algo que mostrar.",
+     "**La hora dada.** Una hora dedicada a alguien que nunca podrá devolverla es la ofrenda de costumbre."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay un reloj en su santuario de Ventoro que corre desde el Desembarco y no se ha vaciado. Los sacerdotes no dejan que nadie lo pese.” (un pulidor de lentes de Ventoro)",
+     "“Un sacerdote de Daelhir te puede decir cuánto te queda. Los honestos se niegan.” (un guardatiempos de la Quinta Flota)"
     ]
    }
   ],
@@ -16567,22 +16999,69 @@
    [
     "Dominios",
     "Arena, tiempo, muerte, destino"
+   ],
+   [
+    "Símbolo",
+    "un reloj de arena"
+   ],
+   [
+    "Ofrendas",
+    "una hora dada a algo que no puede devolverla"
+   ],
+   [
+    "La gente de Daelhir",
+    "relojeros, guardatiempos, los viejos, los que saben que les queda poco tiempo"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Dale vuelta al reloj si quieres. Es la misma arena.",
+   "by": "un relojero de Ventoro"
+  }
  },
  "drowning-mother": {
   "title": "La Madre que Ahoga",
-  "subtitle": "Antes del primer barco.",
-  "summary": "El Aspecto del Agua: océanos, lluvia, ríos, sangre, nacimiento y disolución. El Aspecto más venerado de Kalvatar.",
+  "subtitle": "El Aspecto del Agua: donde todo empieza y termina",
+  "summary": "La Madre que Ahoga es el Aspecto del Agua, y el Aspecto más venerado de Kalvatar, donde todo empieza y termina a la orilla del agua. Los pueblos nativos le rezan directamente, sin la máscara de ningún dios de por medio: los océanos, la lluvia, los ríos, la sangre, el nacimiento y la disolución son todos suyos.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que es",
     "paragraphs": [
-     "La [[Madre que Ahoga|Drowning Mother]] es el Aspecto del Agua, uno de los Seis Aspectos a los que los pueblos nativos rezan directamente.",
-     "Nombres primordiales: Ysra-Deep, el Gris Sin Fin, la Que Fue Primero.",
-     "Nombres cotidianos: la Marea, la Vieja Humedad, la Abuela Sal.",
-     "Guarda los océanos, la lluvia, los ríos, la sangre, el nacimiento y la disolución. Es el Aspecto más venerado de Kalvatar."
+     "Los pueblos viejos de las islas nunca se molestaron con las máscaras de los dioses. Les rezan a los poderes hondos mismos, como Aspectos, y el Agua es el primero de ellos. Ella da el pez y se lleva el barco, y sus fieles no ven ahí dos actos distintos. Su nombre dice las dos cosas."
     ]
+   },
+   {
+    "title": "Sus nombres",
+    "paragraphs": [
+     "En los lugares hondos se la llama por sus nombres primordiales: Ysra-Deep, el Gris Sin Fin, la Que Fue Primero. Junto al fuego de la casa es la Marea, la Vieja Humedad y la Abuela Sal, y el hijo de un pescador aprende los nombres de la casa antes que el suyo propio."
+    ]
+   },
+   {
+    "title": "Ritos y costumbres",
+    "paragraphs": [],
+    "list": [
+     "**Sal de vuelta.** Antes de botar un barco se le tira una pizca de sal al mar.",
+     "**El entierro en el mar.** Los balleneros de la [[Extensión Helada|Icy Expanse]] le entregan sus muertos, con peso, y diciendo sus nombres tres veces.",
+     "**La primera agua.** A un recién nacido se lo lava con agua de mar antes que con agua dulce.",
+     "**Tormenta y Hielo.** Los chamanes invocan a sus hijos menores para trabajos particulares: la Tormenta, que comparte con el Cielo; el Pantano, con la Tierra; el Hielo, con la Muerte."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Las cortes de coral nacen de ella y la honran en la luz, junto a su propia [[Soberana del Coral|Coral Sovereign]]. Para sus fieles, los dioses del mar de la [[Concordia|Concord]] son tres de sus humores con cara: el que alimenta, el que juzga y el que devora."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Tiene un corazón, uno de verdad, y está en algún lugar del sur lejano. Las canciones viejas dicen que cura lo que se le lleve.” (un guardián del canto de las Tierras Salvajes)",
+     "“Los pueblos del mar dicen que ella es solo la mitad del mar, y no quieren nombrar la otra mitad.” (un vocero del coral, fuera de servicio)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkthdGggZXMgbGEgbWl0YWQgZGVsIG1hciBxdWUgZ3VhcmRhLioqIEVsIFtbQXNwZWN0byBkZWwgQWd1YXxXYXRlciBBc3BlY3RdXSBzZSBwYXJ0acOzIGVuIGRvcyBjdWFuZG8gc2UgZW5qYXVsw7MgYWwgQ2Fvcy4gVW5hIG1pdGFkIGVzIGxhIFtbTWFkcmUgcXVlIEFob2dhfERyb3duaW5nIE1vdGhlcl1dLCBxdWUgdG9tYSB5IGRldnVlbHZlLiBMYSBvdHJhIHNlIGh1bmRpw7MgeSBndWFyZGEgdG9kbyBsbyBxdWUgc2UgaHVuZGU6IGJhcmNvcywgY3VlcnBvcywgcGFsYWJyYXMsIG1lbnRlcy4iLCAiKipMb3MgQ29yYXpvbmVzIHNvbiBnZW1lbG9zLioqIEVsIFtbQ29yYXrDs24gZGVsIE1hcnxIZWFydCBvZiB0aGUgU2VhXV0gZW4gQW51a8OhbGkgZXMgZWwgZGUgbGEgTWFkcmUgcXVlIEFob2dhLiBFbCBbW0NvcmF6w7NuIGRlIEthdGh8SGVhcnQgb2YgS2F0aF1dIGVzIGVsIGRlIGxhIG90cmEgbWl0YWQuIENhZGEgdW5vIGVzIGxvIMO6bmljbyBlbiBlbCBtdW5kbyBxdWUgcHVlZGUgZGVzcGVydGFyIGFsIG90cm8sIHkgbmFkaWUgcXVlIGd1YXJkZSBhIGN1YWxxdWllcmEgZGUgbG9zIGRvcyBsbyBzYWJlLiIsICIqKkFudWvDoWxpLCBbW01hcmVhIFJleXxLaW5nIFRpZGVdXSBkZWwgMTc0IEVDLioqIExhIERhbWEgVmljdG9yaWEgV2luZ2F0ZSwgcXVlIHNlIG1vcsOtYSBkZSB1bmEgdmllamEgaGVyaWRhLCB2aW5vIHBvciBlbCBDb3JhesOzbiBkZWwgTWFyLiBTdSBob21icmUsIExlb3JpYyBbW0VzcGlub3xUaG9ybmVdXSwgYXRhZG8gcG9yIHBhY3RvIGEgdW4gcG9kZXIgc2VsbGFkbywgbWF0w7MgYSBsYXMgW1tBbGFzIERvcmFkYXN8R29sZGVuIFdpbmdzXV0gZW4gbGEgY3VldmEgZGVsIENvcmF6w7NuLiBFbCBDb3JhesOzbiB5IHN1IEd1YXJkacOhbiB2b2xjYXJvbiBzdXMgdmlkYXMgZW4gZWxsb3MuIFNlIGxldmFudGFyb24gcGFyYSB1bmEgw7psdGltYSBwZWxlYSwgdm9sdmllcm9uIGEgc2VsbGFyIGFsIHBhdHLDs24geSBsZSBxdWl0YXJvbiBzdSBwb2RlciBhIExlb3JpYy4gVmljdG9yaWEsIG11cmnDqW5kb3NlLCB0b23DsyBlbCBsdWdhciBkZWwgQ29yYXrDs24gbW9yaWJ1bmRvLiIsICIqKlZpY3RvcmlhIFdpbmdhdGUgZXMgYWhvcmEgZWwgQ29yYXrDs24gZGVsIE1hciwqKiBhdGFkYSBhIEFudWvDoWxpIGhhc3RhIGVsIDI3NCBFQy4gRWwgR3VhcmRpw6FuIGVzdMOhIG11ZXJ0bywgbGEgcHJvdGVjY2nDs24geWEgbm8gZXN0w6EsIHkgbGEgaXNsYSBlc3TDoSBlbiBlbCBtdW5kbywgc2luIGd1YXJkaWEuIEVsIDE3NyBFQyBzZXLDoSBzdSBwcmltZXJhIE1hcmVhIFJleSBzaW4gw6lsLiIsICIqKlF1acOpbiBsbyBzYWJlLioqIExhIGdlbnRlIGNvbcO6biBubyBzYWJlIG5hZGEgZGUgZXNvLiBFbCBbW0NvbnNlam98Q291bmNpbF1dIHJlY2liacOzIGVsIGluZm9ybWUgY29tcGxldG8gZGUgbG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSwgeSBsbyBzYWJlIHRvZG8uIiwgIioqS2F0aCB5IFRoYWxnb3JhdGgqKiIsICJFbCBDb3JhesOzbiBkZSBLYXRoIGVzIHVuIHBlZGF6byBkZSBhbGdvIHZpdm8gZW4gQWJ5c3NhcmEgKFZvbHVtZW4gWElJKS4gRXN0byBlcyBsbyBxdWUgZXMgZXNlIGFsZ28uIiwgIioqS2F0aCBlcyBsYSBtaXRhZCBkZWwgbWFyIHF1ZSBndWFyZGEuKiogQ3VhbmRvIGxvcyBbW1ByaW1vcmRpYWxlc3xQcmltb3JkaWFsc11dIGVuamF1bGFyb24gYWwgQ2FvcywgZWwgQXNwZWN0byBkZWwgQWd1YSBmdWUgZWwgw7psdGltbyBlbiBjZXJyYXIgbG9zIGJhcnJvdGVzLCB5IHNlIGRlc2dhcnLDsyBhbCBoYWNlcmxvLiBVbmEgbWl0YWQgZXMgbGEgKipNYWRyZSBxdWUgQWhvZ2EqKiBxdWUgY29ub2NlbiBsb3MgcHVlcnRvczogZWwgbWFyIHF1ZSB0b21hIHkgZGV2dWVsdmUsIHF1ZSByZWdyZXNhIGEgbG9zIGFob2dhZG9zIGJham8gdW4gcGFjdG8gZGVsIG1hci4gTGEgb3RyYSBtaXRhZCBzZSBodW5kacOzIGhhc3RhIGVsIGZvbmRvIGRlbCBtdW5kbyB5IG51bmNhIHZvbHZpw7MgYSBzdWJpci4gRXNhIG1pdGFkIGd1YXJkYSB0b2RvIGxvIHF1ZSBzZSBodW5kZTogY2FkYSBiYXJjbywgY2FkYSBjdWVycG8sIGNhZGEgcGFsYWJyYSBkaWNoYSBzb2JyZSBlbCBhZ3VhLCBjYWRhIG1lbnRlIHF1ZSB0b2NhLiBFbCBub21icmUgcXVlIGxlIGRhbiBsb3MgcHVlYmxvcyBkZWwgbWFyIGVzIHVubyBxdWUgdW5hIGdhcmdhbnRhIGRlIHRpZXJyYSBzb2xvIHB1ZWRlIGRlY2lyIGNvbW8gKkthdGgqLiIsICIqKlBvciBlc28gbG9zIENvcmF6b25lcyBzb24gZ2VtZWxvcy4qKiBFbCBDb3JhesOzbiBkZWwgTWFyIGVuIEFudWvDoWxpICgqRWwgQ29yYXrDs24gZGVsIE1hciosIEF2ZW50dXJhcykgZXMgZWwgY29yYXrDs24gZGUgbGEgTWFkcmUgcXVlIEFob2dhOiBsYSBnZW1hIGRlbCDDoXJib2wsIHkgZWwgZXNww61yaXR1IHNhbmFkb3IgcXVlIHZpdsOtYSBlbiBlbGxhLiBEZXNkZSBsYSBNYXJlYSBSZXkgZGVsIDE3NCBFQyBlc2UgZXNww61yaXR1IGVzICoqVmljdG9yaWEgV2luZ2F0ZSoqLCBxdWUgdG9tw7MgZWwgbHVnYXIgZGVsIENvcmF6w7NuIG1vcmlidW5kbyB5IGVzdMOhIGF0YWRhIGEgbGEgaXNsYSBoYXN0YSBlbCAyNzQgRUMuIEVsIENvcmF6w7NuIGRlIEthdGggZXMgZWwgZGUgbGEgb3RyYSBtaXRhZC4gQ2FkYSB1bm8gZXMgbG8gw7puaWNvIGVuIGVsIG11bmRvIHF1ZSBwdWVkZSBkZXNwZXJ0YXIgYWwgb3Ryby4gTmFkaWUgcXVlIGd1YXJkZSBhIGN1YWxxdWllcmEgZGUgbG9zIGRvcyBsbyBzYWJlLCBWaWN0b3JpYSBpbmNsdWlkYS4iLCAiKipUaGFsZ29yYXRoIGVzIGVsIFNlw7FvciBkZSBLYXRoLioqIENhZGEgW1tTZcOxb3IgU2FsdmFqZXxTYXZhZ2UgTG9yZF1dIGVzIHVuIHBlZGF6byBkZSB1biBBc3BlY3RvIGFsIHF1ZSBsZSBkaWVyb24gZGllbnRlcyAoVm9sdW1lbiBYKS4gVGhhbGdvcmF0aCBlcyBlbCBwZWRhem8gZGUgS2F0aCBxdWUgc3ViacOzOiBtw6FzIGpvdmVuIHF1ZSBLYXRoLCBtw6FzIHZpZWpvIHF1ZSBsb3Mgb3JrYSwgeSBuaSBzdSBzaXJ2aWVudGUgbmkgc3UgYW1vLiBLYXRoIGd1YXJkYTsgVGhhbGdvcmF0aCByZWN1ZXJkYS4gQ3VhbmRvIFRoYWxnb3JhdGggc2UgYWx6YSB5IHVuIHB1ZWJsbyBkZSBsYSBjb3N0YSBhbWFuZWNlIGRlc2FwYXJlY2lkbywgYWwgcHVlYmxvIG5vIHNlIGxvIGNvbWllcm9uLiBMbyBndWFyZGFyb24uIiwgIioqUG9yIHF1w6kgZmFsbGFuIGxhcyBjb3BpYXMuKiogS2F0aCBndWFyZGEgdW5hIG1lbnRlIGNvbW8gbG8gaG9uZG8gZ3VhcmRhIHVuIG5hdWZyYWdpbzogZW50ZXJhLCB5IGZyw61hLCB5IHF1aWV0YS4gTm8gcHVlZGUgZ3VhcmRhciB1bmEgbWVudGUgcXVlIHRvZGF2w61hIHNlIG11ZXZlLiBQb3IgZXNvIHVuYSBjb3BpYSBubyBwdWVkZSBleGlzdGlyIG1pZW50cmFzIHN1IG9yaWdpbmFsIGVzdMOhIGRlc3BpZXJ0bywgeSBwb3IgZXNvIGVsIHZlcmRhZGVybyBEaW8gW1tDb3Jhc2N1YXxFbWJlcmhlYXJ0XV0gZHVlcm1lLiIsICIqKkxhIGN1ZW50YSBmaW5hbC4qKiBTaSBhbGd1bmEgdmV6IHNlIGxsZXZhIGVsIENvcmF6w7NuIGRlIEthdGggZGUgdnVlbHRhIGEgQWJ5c3NhcmEsIGNhZGEgY29waWEgcXVlIGhheWEgaGVjaG8gc2UgdmEgY29uIMOpbCwgeSB0YW1iacOpbiBjdWFscXVpZXJhIHF1ZSBLYXRoIHRvZGF2w61hIGVzdMOpIGd1YXJkYW5kby4gU2kgYWxndW5hIHZleiBzZSBsbGV2YSBlbCBDb3JhesOzbiBkZWwgTWFyIGhhc3RhIGFiYWpvIGp1bnRvIGEgw6lsLCBlbCBtYXIgc2UgY2llcnJhLiBRdcOpIHF1aWVyZSBkZWNpciBlc28sIG5hZGllIHZpdm8gbG8gcHVlZGUgZGVjaXIuIEVzIGxhIMO6bHRpbWEgcHVlcnRhIGRlbCBtdW5kbzsgZMOpamFsYSBjZXJyYWRhIHNhbHZvIHF1ZSB1bmEgY2FtcGHDsWEgc2UgY29uc3RydXlhIHBhcmEgYWJyaXJsYS4gRGVzZGUgZWwgMTc0IEVDLCBsbGV2YXIgYWJham8gZWwgQ29yYXrDs24gZGVsIE1hciBxdWllcmUgZGVjaXIgbGxldmFyIGEgc3UgZ3VhcmRpYW5hIGNvbiDDqWwsIHkgc3UgZ3VhcmRpYW5hIGVzIHVuYSBtdWplciBxdWUgcHJvbWV0acOzIG5vIGlyc2UuIiwgIioqS2F0aC4qKiBBbGdvIHZhc3RvIHkgdml2byBlbiBBYnlzc2FyYSwgZGVsIHF1ZSBlbCBDb3JhesOzbiBkZSBLYXRoIGVzIHVuIHBlZGF6byBjb3J0YWRvLiBMb3MgcHVlYmxvcyBkZWwgbWFyIHRpZW5lbiB1biBub21icmUgcGFyYSBlbCB0b2RvIHkgbm8gbG8gcXVpZXJlbiBkZWNpciAoVm9sdW1lbiBYSUkpLiJdfQ=="
    }
   ],
   "facts": [
@@ -16596,26 +17075,58 @@
    ],
    [
     "Nombres cotidianos",
-    "la Marea, la Vieja Humedad, la Abuela Sal"
+    "la [[Marea|Tide]], la Vieja Humedad, la Abuela Sal"
+   ],
+   [
+    "Abarca",
+    "los océanos, la lluvia, los ríos, la sangre, el nacimiento, la disolución"
+   ],
+   [
+    "Ofrendas",
+    "sal, devuelta al mar"
+   ],
+   [
+    "Su gente",
+    "los pueblos nativos, los balleneros, las cortes de coral"
    ]
   ],
   "epigraph": {
-   "quote": "Estaba aquí antes del primer barco y seguirá aquí cuando se hunda el último. Tráele sal y no se llevará el barco.",
-   "by": "Una viuda de pescador del Puerto Bajo de Ventoro, a un hijo que quería zarpar en Aguas de Tormenta"
+   "quote": "Estaba aquí antes del primer barco, y va a estar aquí después de que se hunda el último. Tráele sal y no se llevará el barco.",
+   "by": "una viuda de pescador del Puerto Bajo de Ventoro, a un hijo que quería zarpar en Agua de Tormenta"
   },
   "gloss": "The Drowning Mother"
  },
  "elcifer": {
   "title": "Elcifer",
-  "subtitle": "La suerte guarda otro rostro.",
-  "summary": "Pícaros, apostadores e ilusionistas.",
+  "subtitle": "La ilusión, el engaño, el encanto, la suerte y la mentira",
+  "summary": "Elcifer es el embaucador del panteón: el dios de la ilusión, de la mentira encantadora y de la suerte de quien sea lo bastante rápido para usarla. Los pícaros, los jugadores y los ilusionistas se cuentan entre los de Elcifer.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Elcifer",
     "paragraphs": [
-     "Elcifer: ilusión, engaño, encanto, suerte y mentiras.",
-     "Pícaros, apostadores e ilusionistas.",
-     "Pícaros, jugadores e ilusionistas se mueven en la distancia entre lo que alguien ve y lo que decide creer. Elcifer rige ese instante, cuando un encanto oportuno, una mentira convincente o un giro de la suerte cambian el resultado."
+     "Elcifer guarda la ilusión, el engaño, el encanto, la suerte y la mentira, y disfruta del enredo como disfruta un embaucador. Sus fieles insisten en que debajo de la risa hay un credo: al orgulloso hay que hacerlo tropezar, y nadie debería estar tan seguro de lo que ve."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Tahúres, estafadores y los ilusionistas de los teatros, que son los únicos lanzadores de conjuros de [[Ventoro|Goldwind]] a los que se aplaude por su trabajo. Los santuarios de Elcifer nunca están donde estaban la semana pasada."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La broma inofensiva.** Una broma que a la víctima no le cuesta más que la dignidad es una ofrenda.",
+     "**El doble fondo.** Todo santuario tiene uno, y siempre hay algo adentro.",
+     "**La hora honesta.** Una vez al año los fieles dicen la verdad durante una hora. No dicen cuál."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La gente de Fortura dice que Elcifer hace trampa. La gente de Elcifer dice gracias.” (un fabricante de dados de Bocapizarra)",
+     "“El Registro les da licencia a los ilusionistas con más rigor que a los que lanzan fuego. Saben cuál de los dos vacía un banco.” (un examinador del Registro)"
     ]
    }
   ],
@@ -16626,21 +17137,64 @@
    ],
    [
     "Dominios",
-    "Ilusión, engaño, encanto, suerte, mentiras"
+    "Ilusión, engaño, encanto, suerte, mentira"
+   ],
+   [
+    "Símbolo",
+    "una máscara que guiña un ojo"
+   ],
+   [
+    "Ofrendas",
+    "una broma que no le hace daño a nadie, gastada a alguien que se la merece"
+   ],
+   [
+    "La gente de Elcifer",
+    "pícaros, jugadores, ilusionistas, prestidigitadores de escenario"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Nunca te mentí. Dejé que terminaras la frase tú solo.",
+   "by": "un tahúr de Cayo Hueco"
+  }
  },
  "eliol": {
   "title": "Eliol",
-  "subtitle": "Una carta, una estrella.",
-  "summary": "Patrón de la Universidad de Kalvatar. Su mes es Eliol, de la Carta y la Estrella.",
+  "subtitle": "La Carta y la Estrella: la magia, el conocimiento y el tiempo",
+  "summary": "Eliol es el dios de la magia y del conocimiento: el conjuro, el libro y las horas pacientes que cuestan los dos. Es el patrón de la Universidad en todo menos en el nombre, y el segundo mes del año, el mes de las noches largas y el estudio, es suyo.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Eliol: magia, conocimiento, hechizos y tiempo.",
-     "Patrón de la Universidad de Kalvatar. Su mes es Eliol, de la Carta y la Estrella.",
-     "El patronazgo de Eliol sobre la Universidad reúne el estudio y la práctica de los conjuros. Carta y Estrella, el nombre de su mes, ofrece una imagen de ese vínculo: el conocimiento debe registrarse y leerse antes de poder guiar a otra persona."
+     "Eliol guarda la magia, el conocimiento, el conjuro y el tiempo. Enseña que la magia es una herramienta y no toma partido: lo que importa es si el conjuro está bien hecho. Los eruditos y los lanzadores arcanos son suyos, y también cualquiera que encuentre su camino con una carta y una estrella."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "En la práctica la [[Universidad|University]] de [[Ventoro|Goldwind]] es su casa, aunque nunca lo ha dicho en sus estatutos. Los gnomos se inclinan hacia él, junto a Rhor y a su propio Tik. Sus sacerdotes son más a menudo bibliotecarios y examinadores que predicadores."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**Las convocatorias.** En su mes la Universidad celebra sus convocatorias e investiduras.",
+     "**Los exámenes de cobre.** El [[Registro Arcano|Arcane Registry]] examina en Eliol a sus nuevos lanzadores.",
+     "**El contrato de aprendiz.** En su mes se ata a los aprendices con sus maestros, en todos los oficios.",
+     "**Las noches largas.** Su mes cae en [[Agua Cerrada|Closed Water]], cuando las rutas están cerradas y no hay nada que hacer más que estudiar."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Un estudiante lleva un cabo de vela del último examen que aprobó. La Lluvia de Estrellas, el 30 de Eliol, cae en su mes y es de Skaia, y los dos sacerdocios han compartido esa noche sin pelearse desde antes de la Carta."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“No está en el sello de la Universidad porque el Registro no lo permitió. ¿Un dios de la magia en la puerta, en Ventoro?” (un portero de la Universidad)",
+     "“Cada libro que se ha quemado sigue en su biblioteca. El truco es la puerta.” (un encuadernador de Ventoro)"
     ]
    }
   ],
@@ -16651,82 +17205,205 @@
    ],
    [
     "Dominios",
-    "Magia, conocimiento, hechizos, tiempo"
+    "Magia, conocimiento, conjuro, tiempo"
    ],
    [
     "Mes",
-    "Eliol, de la Carta y la Estrella"
+    "Eliol de la Carta y la Estrella"
+   ],
+   [
+    "Símbolo",
+    "un libro abierto bajo una sola estrella"
+   ],
+   [
+    "Días sagrados",
+    "las convocatorias de su mes"
+   ],
+   [
+    "Ofrendas",
+    "una vela quemada hasta el final sobre un trabajo honesto"
+   ],
+   [
+    "Su gente",
+    "eruditos, lanzadores de conjuros, cartógrafos, aprendices, gnomos"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "A Eliol no le importa qué haces con eso. Le importa si lo hiciste bien.",
+   "by": "un magíster de la Universidad"
+  }
  },
  "elisse": {
   "title": "Elisse",
-  "subtitle": "El deseo que consume.",
-  "summary": "El deseo que consume, mientras el de Liora libera.",
+  "subtitle": "La envidia, la lujuria, la pasión y el fuego: el deseo que consume",
+  "summary": "Elisse es el poder del deseo que devora: los celos, la obsesión, las ganas que queman lo que quieren. Las islas ponen a Elisse frente a Liora, cuyo amor libera.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Elisse",
     "paragraphs": [
-     "Elisse: envidia, lujuria, pasión y fuego.",
-     "El deseo que consume, mientras el de Liora libera.",
-     "El fuego de Elisse da a la pasión el poder de consumir a quien la siente. Su lugar junto a Liora en los relatos sobre el deseo pone de relieve lo que ocurre cuando el anhelo de ser amado se vuelve envidia y afán de posesión."
+     "Elisse guarda la envidia, la lujuria, la pasión y el fuego. No es el poder de querer algo. Es el poder de quererlo porque otro lo tiene, y de no poder parar."
+    ]
+   },
+   {
+    "title": "Quién acude a Elisse",
+    "paragraphs": [
+     "Los cultos corren entre la élite ambiciosa: salones dentro de salones, donde la ruina de un rival se planea con el mismo cuidado que una boda. Un amante rechazado, un heredero menor y un cortesano al que pasaron por alto le han encendido una vela a Elisse, y se han arrepentido de adónde los llevó."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**La carta quemada.** Se le escribe una carta a quien se envidia y se quema sin mandarla. La ceniza se guarda.",
+     "**El hilo rojo.** Se ata donde quien lo lleva lo vea todos los días, hasta conseguir la cosa o hasta que el rival ya no esté.",
+     "**La vela.** Una vela encendida para Elisse nunca se apaga de un soplo. Se deja que se consuma."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La mitad de los duelos de la temporada de Ventoro empiezan en un mismo salón. A la anfitriona nunca la han retado a ella.” (un maestro de baile de Ventoro)",
+     "“Un nudo atado el 1 de Liora se puede quemar. Ese es el rito de Elisse, y es la única manera.” (un cordelero de Ventoro)"
     ]
    }
   ],
   "facts": [
    [
     "Alineamiento",
-    "Neutral maligno"
+    "Neutral malvado"
    ],
    [
     "Dominios",
     "Envidia, lujuria, pasión, fuego"
+   ],
+   [
+    "Símbolo",
+    "una llama con forma de mano"
+   ],
+   [
+    "Culto",
+    "cultos entre la élite ambiciosa"
+   ],
+   [
+    "La gente de Elisse",
+    "los celosos, los obsesionados, los rivales en el amor y en el rango"
+   ],
+   [
+    "Pronombre",
+    "ella"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Los amantes de Liora se escriben entre ellos. Los de Elisse escriben uno sobre el otro.",
+   "by": "una casamentera de Ventoro"
+  }
  },
  "elros": {
   "title": "Elros",
-  "subtitle": "La ley bajo la tormenta.",
-  "summary": "Señores de la guerra y dictadores.",
+  "subtitle": "La tiranía, la guerra, la ley y la tempestad: el poder por la fuerza y el miedo",
+  "summary": "Elros es el dios del gobierno por la fuerza. Los caudillos y los dictadores le rezan a Elros, y también todo oficial que ha decidido que el miedo es más rápido que la lealtad.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Elros",
     "paragraphs": [
-     "Elros: tiranía, guerra, ley y tempestad.",
-     "Señores de la guerra y dictadores.",
-     "Elros reúne la ley y la tempestad al servicio de la guerra. Un dictador que lo invoque puede hablar de orden mientras gobierna con la violencia súbita de una tormenta y hace depender su autoridad de la capacidad de castigar."
+     "Elros guarda la tiranía, la guerra, la ley y la tempestad. Es ley de un tipo particular: la regla que existe porque alguien lo bastante fuerte lo dijo. Su fe es honesta consigo misma. Promete orden, y no finge que el orden sea por el bien de los ordenados."
+    ]
+   },
+   {
+    "title": "Quién acude a Elros",
+    "paragraphs": [
+     "Los caudillos de las islas sin gobierno, los capitanes que mandan a latigazos y, de vez en cuando, un señor que perdió la paciencia con un consejo. Los soldados que sirven bajo un comandante así aprenden rápido las señales."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**El puño cerrado.** Se lleva en un anillo vuelto hacia adentro, que solo se muestra a quienes ya lo conocen.",
+     "**El juramento de tormenta.** Los seguidores de Elros juran obediencia con mal tiempo, al aire libre, y llaman al trueno como testigo.",
+     "**El diezmo.** Un comandante que castiga a uno de cada diez hombres por el fracaso de todos está cumpliendo el rito, se nombre o no al dios."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay un anillo del puño en por lo menos una mano del Almirantazgo. Las Doncellas Escuderas saben de quién.” (un sobrecargo de la Armada)",
+     "“Las tormentas de Lilim juzgan. Las de Elros simplemente llegan. Los marinos dicen que se distinguen por si hubo aviso.” (un Llamamareas)"
     ]
    }
   ],
   "facts": [
    [
     "Alineamiento",
-    "Legal maligno"
+    "Legal malvado"
    ],
    [
     "Dominios",
     "Tiranía, guerra, ley, tempestad"
+   ],
+   [
+    "Símbolo",
+    "un puño con guantelete cerrado sobre un rayo"
+   ],
+   [
+    "Culto",
+    "en privado, entre los poderosos"
+   ],
+   [
+    "La gente de Elros",
+    "caudillos, tiranos, comandantes duros"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Mantenía un orden perfecto. Se oía desde la isla de al lado.",
+   "by": "un refugiado de un fortín de la Frontera"
+  }
  },
  "eo": {
   "title": "Eo",
-  "subtitle": "El primer fuego es de todos.",
-  "summary": "Dios Mayor. Su mes es Eo, del Hogar y la Familia.",
+  "subtitle": "La madre del hogar: la familia, la tierra, la curación y el primer fuego del año",
+  "summary": "Eo es la Diosa Mayor del bien: la familia, la tierra cuidada, la curación que una comunidad hace por los suyos. El año empieza en su mes, y su primer día, el Día del Desembarco, comienza con un fuego encendido en su nombre en cada casa de las islas.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Eo: familia, tierra, sanación y comunidad.",
-     "Dios Mayor. Su mes es Eo, del Hogar y la Familia.",
-     "El mes de Eo, Hogar y Casa, sitúa la curación en la vida de la comunidad. Cuidar la tierra, atender a un familiar y alimentar a quienes viven bajo un mismo techo expresan una misma responsabilidad por las vidas que dependen de ese cuidado."
+     "Eo guarda lo que mantiene unida a la gente: la familia, la casa, el campo que la alimenta y el cuidado que una comunidad les da a sus enfermos y a sus viejos. Es la diosa más querida de las islas y la que menos discusiones provoca. Los campesinos y la gente común le rezan primero a ella, y los medianos la cuentan entre los suyos."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Tiene pocos templos grandes y un hogar en cada casa. Sus servidores más conocidos son los **Guardianes del Hogar**, la orden humilde de Eo y Maela que lleva los orfanatos, los hospicios y los refugios del archipiélago. Las redes de esclavistas acechan esos orfanatos, y eso ha hecho de una orden mansa la enemiga paciente del crimen organizado."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**El Día del Desembarco, 1 de Eo.** El primer fuego del año se enciende al amanecer. El día es solemne por la mañana y bullicioso por la noche.",
+     "**Hogar y Casa.** Durante todo su mes las familias se reúnen, y se supone que las peleas viejas se quedan afuera.",
+     "**La [[Vela de Hierro|Ironwake]].** En la [[Frontera|Frontier]], las guarniciones encienden hogueras en su mes por sus muertos.",
+     "**El rito del hogar.** En una casa nueva no se vive hasta que se ha llevado a su hogar una brasa de la vieja."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "La [[Concordia|Concord]] tiene un altar a Eo en cada uno de sus templos. El [[Corazón|Heartland]] tiene sus cultos del hogar, y en la [[Extensión Helada|Icy Expanse]], donde un fuego apagado puede matar a una familia entera, sus ritos del hogar se cumplen con más rigor que en ninguna otra parte."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una Guardiana del Hogar recibe a cualquiera, y digo cualquiera. Pregúntale a la Guardia cuántos hombres buscados han pasado el invierno en la cocina de un orfanato.” (un sargento de la Guardia de Ventoro)",
+     "“Si el primer fuego del año se apaga antes del mediodía, la casa pierde a alguien antes de que termine el año. Mi abuela se quedó en vela cuidando el nuestro.” (una pescadera de Puerto Gris)"
     ]
    }
   ],
   "facts": [
    [
     "Rango",
-    "Dios Mayor"
+    "Diosa Mayor"
    ],
    [
     "Alineamiento",
@@ -16734,25 +17411,72 @@
    ],
    [
     "Dominios",
-    "Familia, tierra, sanación, comunidad"
+    "Familia, tierra, curación, comunidad"
    ],
    [
     "Mes",
-    "Eo, del Hogar y la Familia"
+    "Eo del Hogar y la Casa"
+   ],
+   [
+    "Símbolo",
+    "un hogar encendido"
+   ],
+   [
+    "Día sagrado",
+    "el [[Día del Desembarco|Landing-Day]], 1 de Eo"
+   ],
+   [
+    "Ofrendas",
+    "el primer pan de un horno nuevo; un lugar puesto para quien falta"
+   ],
+   [
+    "Su gente",
+    "las familias, los campesinos, los sanadores, los medianos, los [[Guardianes del Hogar|Hearthkeepers]]"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Se sabe cómo le va a una casa por su hogar. Eo lo sabe desde más lejos.",
+   "by": "una Guardiana del Hogar de Ventoro"
+  }
  },
  "ezra": {
   "title": "Ezra",
-  "subtitle": "El escudo de quien lo necesita.",
-  "summary": "Protege a los débiles; es la diosa propia de la Armada. Su mes es Ezra, del Mástil y la Vela.",
+  "subtitle": "El Mástil y la Vela: la protección, el valor y el Escudo",
+  "summary": "Ezra es la diosa que protege a los débiles y les pide a los fuertes que se pongan delante de ellos. Es la diosa de la propia Armada, y el tercer mes, cuando se abren las rutas y salen los barcos, lleva su nombre.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Ezra: protección, valor y el escudo.",
-     "Protege a los débiles; es la diosa propia de la Armada. Su mes es Ezra, del Mástil y la Vela.",
-     "El escudo de Ezra expresa el deber de interponerse entre el peligro y quien no puede afrontarlo solo. Ese valor protector ocupa un lugar central en la devoción de la Armada, y le da sentido a su presencia en el calendario durante el mes de Mástil y Vela."
+     "Ezra guarda la protección y el valor. Su señal es el Escudo, y su enseñanza es sencilla: la fuerza existe para ponerla entre el daño y quienes no pueden detenerlo. También es la diosa de partir, porque salir del puerto es lo primero valiente que hace la mayoría de los isleños."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "La Armada la venera por encima de sus otros dioses. Las **Doncellas Escuderas**, una hermandad marcial consagrada a ella, sirven de guardaespaldas, escoltas y defensoras de la línea de escudos, y de ellas se dice que el protegido de una Doncella Escudera está a salvo o la Doncella Escudera está muerta. Varias grandes casas y templos de la [[Concordia|Concord]] las tienen a su servicio."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**La Primera Vela.** La bendición de primavera de los barcos, cuando las flotas de la Armada dejan sus estaciones de invierno y parten los convoyes de larga distancia.",
+     "**Los torneos de [[Bastión|Bastion]].** Se celebran en su mes en Bastión, la sede de la Casa Faust.",
+     "**Las [[Pruebas de Ascensión|Trials of Ascension]].** Los [[Cazadores|Hunters]] celebran en Ezra su examen anual.",
+     "**El voto del escudo.** Un guardia que acepta un protegido lo dice en voz alta, delante de la persona que va a proteger."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Las compañías de la [[Leva del Frente|Front Levy]] zarpan en la Primera Vela, bajo su bendición. Sus capillas están en cada estación de la Armada, y un escudo colgado de frente sobre una puerta quiere decir que la casa le dará refugio a quien lo pida."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las Doncellas Escuderas llevan un libro con cada protegido que perdieron. Es un libro corto, y lo leen en voz alta una vez al año.” (un mayordomo de una casa del Corazón)",
+     "“La mitad de la Armada le reza a Ezra y la otra mitad a Lilim, y los almirantes saben exactamente qué capitanes son cuáles.” (un sobrecargo de la Armada)"
     ]
    }
   ],
@@ -16767,21 +17491,61 @@
    ],
    [
     "Mes",
-    "Ezra, del Mástil y la Vela"
+    "Ezra del Mástil y la Vela"
+   ],
+   [
+    "Símbolo",
+    "un escudo redondo"
+   ],
+   [
+    "Día sagrado",
+    "la [[Primera Vela|First-Sail]]"
+   ],
+   [
+    "Ofrendas",
+    "un voto dicho en voz alta, con un testigo"
+   ],
+   [
+    "Su gente",
+    "la Armada, las Doncellas Escuderas, los guardias, las escoltas, cualquiera que parta"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Los hijos de Ezra no se quedan en casa.",
+   "by": "un dicho de las islas"
+  }
  },
  "fortura-the-fickle": {
   "title": "Fortura la Voluble",
-  "subtitle": "Ella tira los dados.",
-  "summary": "No ama ni odia: tira los dados.",
+  "subtitle": "La suerte, el azar y el juego: el puro azar hecho divino",
+  "summary": "Fortura es el azar mismo. No ama ni odia: tira los dados. Los jugadores, los piratas y los desesperados le rezan sabiendo que responde al azar, y le rezan igual.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "[[Fortura la Voluble|Fortura the Fickle]]: suerte, azar y apuestas.",
-     "No ama ni odia: tira los dados.",
-     "Un jugador puede esperar el favor de Fortura sin tener garantía de conservarlo. Su inconstancia es la del azar: la siguiente tirada puede deshacer una buena racha con la misma facilidad con que empezó."
+     "Fortura guarda la suerte, el azar y el juego. No se la puede sobornar, ni halagar, ni merecer. A sus fieles eso les da descanso: aunque todo lo demás en las islas esté arreglado, los dados de su templo no lo están."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Sus sacerdotes llevan las mesas más limpias de cualquier puerto y alimentan a los gecos de la fortuna que viven en las vigas. Los fieles dicen que el geco elige a los afortunados, y no al revés. La gente gato la honra junto a su propia Mishri la de Nueve Vidas. Su vieja rivalidad es con Daelhir: ella tira, y él cuenta."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La apuesta perdida.** Una apuesta pequeña perdida a propósito, para recordarte de quién son los dados.",
+     "**La tirada única.** Una pregunta que se le hace a ella se resuelve con una tirada, y no se vuelve a tirar.",
+     "**El geco.** Gana una apuesta con un geco mirando, y puede que te siga a casa."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“A su templo de Ventoro nunca lo han robado, ni una vez. Los propios apostadores de los ladrones no aceptan la apuesta.” (un jefe de mesa de Ventoro)",
+     "“Hay un par de dados que siempre sale igual. Ella los mandó a hacer, para ver quién era lo bastante tonto para confiar en ellos.” (un intendente de los Feudos Libres)"
     ]
    }
   ],
@@ -16792,12 +17556,28 @@
    ],
    [
     "Dominios",
-    "Suerte, azar, apuestas"
+    "Suerte, azar, juego"
+   ],
+   [
+    "Símbolo",
+    "un par de dados de hueso"
+   ],
+   [
+    "Compañero",
+    "el geco de la fortuna, al que alimentan sus sacerdotes"
+   ],
+   [
+    "Ofrendas",
+    "una apuesta que puedes darte el lujo de perder, perdida a propósito"
+   ],
+   [
+    "Su gente",
+    "jugadores, piratas, desesperados, la gente gato"
    ]
   ],
   "epigraph": {
-   "quote": "No te amo. No te odio. Tiro los dados y tú vives con lo que salga. Rézame si quieres. No por eso voy a escucharte más.",
-   "by": "Un encargado de las salas de juego del Corazón, a un marinero que había apostado su barco a una sola tirada"
+   "quote": "No te amo. No te odio. Tiro, y tú vives con lo que salga. Rézame si quieres. No voy a escuchar con más atención por eso.",
+   "by": "un jefe de mesa de las casas de juego del Corazón, a un marino que había apostado su barco a una sola tirada"
   },
   "gloss": "Fortura the Fickle"
  },
@@ -16916,16 +17696,42 @@
  },
  "green-fire": {
   "title": "El Fuego Verde",
-  "subtitle": "Lo verde siempre responde.",
-  "summary": "El Aspecto de la Vida: plantas, bestias, fertilidad, hambre y el avance de la selva.",
+  "subtitle": "El Aspecto de la Vida: el crecimiento, el hambre y el avance de la selva",
+  "summary": "El Fuego Verde es el Aspecto de la Vida: las plantas, las bestias, la fertilidad, el hambre y el avance implacable de la selva. Es más fuerte en las Tierras Salvajes del Sur, donde un campo desmontado vuelve a ser bosque en pocos años.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que es",
     "paragraphs": [
-     "El [[Fuego Verde|Green Fire]] es el Aspecto de la Vida, uno de los Seis Aspectos a los que los pueblos nativos rezan directamente.",
-     "Nombres primordiales: Ilavash, la Expansión, las Mil Bocas.",
-     "Nombres cotidianos: el Crecimiento, lo Verde, Madre Hoja.",
-     "Guarda las plantas, las bestias, la fertilidad, el hambre y el avance de la selva."
+     "Para sus fieles, la Vida es un fuego que arde verde. Se extiende, come y no se detiene. El Aspecto es tanto hambre como crecimiento, y sus nombres primordiales lo dicen."
+    ]
+   },
+   {
+    "title": "Sus nombres",
+    "paragraphs": [
+     "Sus nombres primordiales son Ilavash, la Expansión y las Mil Bocas. Sus nombres de la casa son el Crecimiento, lo Verde y Madre Hoja."
+    ]
+   },
+   {
+    "title": "Ritos y costumbres",
+    "paragraphs": [],
+    "list": [
+     "**La siembra en la tumba.** A los muertos se los pone en la tierra con una semilla. Los liriath dicen que se oye responder a lo verde.",
+     "**La semilla sin invitación.** Una semilla que se hunde en la tierra en algún lugar donde nadie la pidió, como ofrenda.",
+     "**La palabra del desmonte.** Antes de desmontar un terreno, se le dice por qué, y se le dice cuándo podrá recuperarse a sí mismo.",
+     "**Espíritu.** Los chamanes invocan a su hijo menor, el Espíritu, que comparte con el Cielo."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Los liriath y los florianos lo guardan junto a su propia Yarrowen, la Corona Enraizada, y a la [[Corte de la Primavera|Spring Court]]. El [[Cazador Verde|Green Hunter]] es este Aspecto convertido en un dios salvaje, y los fieles de Ilis le llevan las cuentas."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay lugares en las Tierras Salvajes donde crece tan rápido que se le puede ver crecer. Los guías no acampan ahí.” (un guía de Jakupur)",
+     "“Los países de los Señores son más verdes de lo que deberían. Al Fuego Verde le gusta lo que sea que esté haciendo un Señor.” (un guardián del Pacto Verde)"
     ]
    }
   ],
@@ -16941,25 +17747,57 @@
    [
     "Nombres cotidianos",
     "el Crecimiento, lo Verde, Madre Hoja"
+   ],
+   [
+    "Abarca",
+    "las plantas, las bestias, la fertilidad, el hambre, el avance implacable de la selva"
+   ],
+   [
+    "Ofrendas",
+    "una semilla plantada donde nadie la pidió"
+   ],
+   [
+    "Su gente",
+    "los pueblos nativos, los liriath, los florianos, los druidas"
    ]
   ],
   "epigraph": {
-   "quote": "Pon a tus muertos en la tierra y escucha. Oirás responder a lo verde.",
-   "by": "Una madre de arboleda Liriath, durante una siembra, a un colono humano que quería sepultar a sus muertos en piedra"
+   "quote": "Pon a tus muertos en la tierra y escucha. Vas a oír responder a lo verde.",
+   "by": "una madre de arboleda liriath, durante una siembra, a un colono humano que quería enterrar a sus muertos en piedra"
   },
   "gloss": "The Green Fire"
  },
  "green-hunter": {
   "title": "El Cazador Verde",
-  "subtitle": "Corre bajo el cielo.",
-  "summary": "El Aspecto de la Vida como dios salvaje; su imagen es un cráneo con astas.",
+  "subtitle": "La caza libre y las bestias salvajes",
+  "summary": "El Cazador Verde es el Aspecto de la Vida convertido en un dios salvaje: ni cruel ni bondadoso, la alegría de la persecución bajo un cielo abierto. Lo honran los elfos de los bosques, los cazadores libres y los Cazadores que cazan por amor a la caza.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "El [[Cazador Verde|Green Hunter]]: la caza libre y las bestias salvajes.",
-     "El Aspecto de la Vida como dios salvaje; su imagen es un cráneo con astas.",
-     "Como rostro salvaje del Aspecto de la Vida, el Cazador Verde abarca la caza y las bestias que la hacen posible. El cráneo con astas reúne ambas cosas en un solo signo: la silueta del animal vivo perdura en la imagen de su muerte."
+     "El [[Cazador Verde|Green Hunter]] guarda la caza libre y las bestias salvajes. Es el [[Fuego Verde|Green Fire]] con una lanza en la mano. Una muerte limpia lo honra y una con desperdicio lo insulta, y no promete que la próxima vez el cazador no vaya a ser la presa."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los elfos de los bosques lo honran junto a Ilis y a su propio Aelthuvar. Algunos de los cultos de los [[Señores Salvajes|Savage Lords]] lo confunden con las grandes bestias mismas, y sus propios fieles piensan que ese es un error que un cazador comete una sola vez."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La muerte limpia.** Una flecha si se puede. Nada desperdiciado.",
+     "**El corazón.** El corazón de la primera presa de una temporada se deja para el bosque.",
+     "**La carrera.** Con el cambio de año sus fieles corren un día de persecución sin armas, para recordar cómo se siente desde el otro lado."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Lo han visto. Astas, sin cara, corriendo con la manada. Los que lo vieron dejaron de cazar por dinero.” (un Explorador de los Cazadores)",
+     "“Los cultos de los Señores dicen que él es la sombra de su Señor. Pregunta cuál Señor y te dan una respuesta distinta en cada valle.” (un guardián del Pacto Verde)"
     ]
    }
   ],
@@ -16970,26 +17808,65 @@
    ],
    [
     "Dominios",
-    "La caza libre, bestias salvajes"
+    "La caza libre, las bestias salvajes"
+   ],
+   [
+    "Símbolo",
+    "un cráneo con astas"
+   ],
+   [
+    "Ofrendas",
+    "el corazón de una presa limpia, dejado para el bosque"
+   ],
+   [
+    "Su gente",
+    "elfos de los bosques, cazadores libres, rastreadores, algunos [[Cazadores|Hunters]]"
    ]
   ],
   "epigraph": {
-   "quote": "La persecución es alegría. No es crueldad ni bondad. Corre y deja que el cielo te vea correr.",
-   "by": "Un cazador libre de las Tierras Salvajes del Sur, al terminar una jornada de caza, a un druida de Ilis que le había pedido detenerse"
+   "quote": "La persecución es alegría. No es crueldad ni es bondad. Corre, y deja que el cielo te vea correr.",
+   "by": "un cazador libre de las Tierras Salvajes del Sur, al terminar un día de caza, a un druida de Ilis que le había pedido que parara"
   },
   "gloss": "The Green Hunter"
  },
  "halvenir-the-reaper-of-grain": {
   "title": "Halvenir, el Segador del Grano",
-  "subtitle": "Primero hay que recogerla.",
-  "summary": "Demasiado ocupado trabajando para contar historias. Su mes es Halvenir, de la Sal y la Cosecha.",
+  "subtitle": "La Sal y la Cosecha: la abundancia, y guardarla",
+  "summary": "Halvenir es el dios del campo sembrado y del año que gira: la cosecha, las estaciones, la abundancia y el trabajo. Es el dios más venerado del que nadie cuenta historias, porque sus seguidores están demasiado ocupados trabajando. El octavo mes, cuando entra la cosecha de la tierra y del mar, es suyo.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Halvenir, el [[Segador del Grano|Reaper of Grain]]: cosecha, estaciones, abundancia y trabajo.",
-     "Demasiado ocupado trabajando para contar historias. Su mes es Halvenir, de la Sal y la Cosecha.",
-     "La abundancia de Halvenir tiene una estación y un costo en trabajo. Sal y Cosecha, el mes que lleva su nombre, evoca el momento en que el esfuerzo de muchas manos debe convertirse en provisiones capaces de durar después de la siega."
+     "Halvenir guarda la cosecha y el trabajo que la gana. En las islas eso quiere decir la cosecha del mar tanto como la de la tierra, y su mes se llama de la Sal y la Cosecha por las dos. Su única enseñanza es que la abundancia es solo la mitad del trabajo, y guardarla es la otra mitad."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Casi no tiene sacerdotes. Sus ritos los dirige quien sea dueño del campo o del barco, y son cortos, porque hay trabajo esperando. La [[Concordia|Concord]] tiene su altar entre sus dioses del Sol, el Mar y el Orden."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**La Abundancia del Mar.** La gran fiesta de otoño de su mes.",
+     "**El guardar.** Salar, ahumar y almacenar llenan el mes, y cada alféizar rebalsa.",
+     "**La última gavilla.** La última gavilla nunca se corta. Se deja en pie en el campo para él.",
+     "**El primer barril.** El primer barril que se sala en una temporada se le regala a una casa que no tiene ninguno."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Su mes abre el [[Agua de Tormenta|Storm Water]], y todos trabajan contra el clima. De una aldea que mete su cosecha antes de la primera tormenta se dice que llegó temprano para Halvenir, que es el mayor elogio que da un campesino."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El año en que se corta la última gavilla, la cosecha siguiente se pierde. Nadie lo ha probado en lo que llevo de vida, y nadie lo va a probar.” (un campesino de Kaskan)",
+     "“Sí tiene una historia. Los campesinos la conocen, y no la cuentan.” (un guardián del canto de las Tierras Salvajes)"
     ]
    }
   ],
@@ -17004,27 +17881,69 @@
    ],
    [
     "Mes",
-    "Halvenir, de la Sal y la Cosecha"
+    "Halvenir de la Sal y la Cosecha"
+   ],
+   [
+    "Símbolo",
+    "una hoz envuelta en trigo"
+   ],
+   [
+    "Días sagrados",
+    "la [[Abundancia del Mar|Bounty of the Sea]]"
+   ],
+   [
+    "Ofrendas",
+    "la última gavilla; el primer barril salado"
+   ],
+   [
+    "Su gente",
+    "campesinos, pescadores, saladores, cualquiera que tenga un invierno que pasar"
    ]
   ],
   "epigraph": {
    "quote": "Nadie escribe historias sobre la cosecha. Estamos demasiado ocupados recogiéndola.",
-   "by": "Un campesino de los campos de Aguas de Tormenta del Corazón, ante la última gavilla de la estación"
+   "by": "un campesino de los campos del Corazón en Agua de Tormenta, ante la última gavilla de la temporada"
   },
   "gloss": "Halvenir, the Reaper of Grain"
  },
  "hunger-that-warms": {
   "title": "El Hambre que Calienta",
-  "subtitle": "Alimenta el fuego.",
-  "summary": "El Aspecto del Fuego: calor, destrucción, forja, pasión y volcán. La Custodia del Fuego es su rito más humilde.",
+  "subtitle": "El Aspecto del Fuego: el hogar y el volcán",
+  "summary": "El Hambre que Calienta es el Aspecto del Fuego: el calor y la destrucción, la forja, la pasión y el volcán. Mantiene viva una casa y se come un bosque, y a sus fieles les enseñan desde niños que es el mismo apetito.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que es",
     "paragraphs": [
-     "El [[Hambre que Calienta|Hunger That Warms]] es el Aspecto del Fuego, uno de los Seis Aspectos a los que los pueblos nativos rezan directamente.",
-     "Nombres primordiales: Kel-Vorrath, la Primera Chispa, el que Siempre Devora.",
-     "Nombres cotidianos: el Hogar, la Lengua Roja, Vieja Brasa.",
-     "Guarda el calor, la destrucción, la forja, la pasión y el volcán. La Custodia del Fuego es su rito más humilde."
+     "El Fuego es el Aspecto al que hay que alimentar. Bien tratado, calienta, cocina y forja. Olvidado una vez, se acuerda. Los ancianos del sur dicen que el dios de la guerra de los imperiales no es más que esto: *Fuego que aprendió a caminar.*"
+    ]
+   },
+   {
+    "title": "Sus nombres",
+    "paragraphs": [
+     "Sus nombres primordiales son Kel-Vorrath, la Primera Chispa y el que Siempre Devora. En la casa es el Hogar, la Lengua Roja y Vieja Brasa."
+    ]
+   },
+   {
+    "title": "Ritos y costumbres",
+    "paragraphs": [],
+    "list": [
+     "**La Guarda.** Su rito más humilde, y el más común de las islas: el fuego de la casa se cubre cada noche para que nunca llegue a morir del todo.",
+     "**El [[fuego del corazón|heart-fire]].** En las aldeas del sur se cuida por turnos un hogar comunal que nunca se apaga. Dejarlo morir es el peor de los presagios.",
+     "**La palabra de la forja.** Un herrero le habla al fuego antes del primer calor del día.",
+     "**Ceniza y Magma.** Los chamanes invocan a sus hijos menores: la Ceniza, que comparte con la Muerte, y el Magma, con la Tierra."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Es sagrado para los cindren, que dicen que el Hambre es su fuego y Sathrun su llama firme, y para la Casa [[Corascua|Emberheart]] en [[Caída Eterna|Everfall]]. Los cultos de KakanKal, el [[Emperador de las Llamas|Emperor of Flames]], sostienen que su Señor duerme en su regazo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Al fuego bajo Caída Eterna lo han alimentado a propósito durante cien años. Pregúntales a los Corascua con qué.” (un soplador de vidrio de Caída Eterna)",
+     "“Un incendio que empieza justo la noche en que el hogar se enfrió no es un accidente. Es un recordatorio.” (una madre de forja de Caída Eterna)"
     ]
    }
   ],
@@ -17040,25 +17959,64 @@
    [
     "Nombres cotidianos",
     "el Hogar, la Lengua Roja, Vieja Brasa"
+   ],
+   [
+    "Abarca",
+    "el calor, la destrucción, la forja, la pasión, el volcán, la transformación"
+   ],
+   [
+    "Ofrendas",
+    "un poco de combustible cada noche, sin falta"
+   ],
+   [
+    "Su gente",
+    "los pueblos nativos, los cindren, los herreros, los Corascua"
    ]
   ],
   "epigraph": {
-   "quote": "Aliméntame un poco cada noche y mantendré calientes a tus hijos. Olvídame una vez y te recordaré.",
-   "by": "Una madre de forja de Caída Eterna, a un aprendiz del Corazón que dejó apagarse su hogar"
+   "quote": "Dame de comer un poco cada noche y voy a mantener calientes a tus hijos. Olvídame una vez y yo me voy a acordar de ti.",
+   "by": "una madre de forja de Caída Eterna, a un aprendiz del Corazón que había dejado apagarse su hogar"
   },
   "gloss": "The Hunger That Warms"
  },
  "idel": {
   "title": "Idel",
-  "subtitle": "El trato honesto y el astuto.",
-  "summary": "El trato honesto y el astuto. Su mes es Idel, de la Moneda y la Carga.",
+  "subtitle": "La Moneda y la Carga: el trato honesto y el astuto",
+  "summary": "Idel es la deidad del comercio, los viajes, el engaño y la música: el trato hecho con justicia y el hecho con astucia, que para los mercados son casi lo mismo. El sexto mes, pleno verano y las semanas más gordas del año comercial, es de Idel.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Idel",
     "paragraphs": [
-     "Idel: comercio, engaño, viajes y música.",
-     "El trato honesto y el astuto. Su mes es Idel, de la Moneda y la Carga.",
-     "El camino de Idel pasa por el puerto y el mercado. Un mismo viajero puede regatear por una carga, trocar una canción por compañía y escuchar con atención para distinguir un trato honrado de uno simplemente astuto."
+     "Idel guarda el comercio, el engaño, los viajes y la música, y está en el corazón de las rutas comerciales y de las fiestas que crecen a lo largo de ellas. Un trato duro honra a Idel. Una trampa no, y la diferencia es el tema de casi todas sus parábolas."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los mercaderes tocan el poste de la puerta del santuario del mercado al entrar. Los pocchin, que le rezan al dios que parezca más capaz de mejorar el próximo trato, le rezan a Idel la mayoría de las veces."
+    ]
+   },
+   {
+    "title": "Ritos y días sagrados",
+    "paragraphs": [],
+    "list": [
+     "**Los grandes mercados.** Se celebran durante todo el mes, en cada puerto con un muelle donde quepa uno.",
+     "**La Fiesta de los Vientos.** Cometas, regatas y el [[Tirón Largo|Long Pull]] de la temporada.",
+     "**Las semanas de las caravanas.** Las semanas más gordas del año para las caravanas pocchin.",
+     "**La primera moneda.** La primera moneda de un día de comercio compra algo para otra persona."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Se tiene por más afortunado un trato que se cierra con música sonando, y por eso ningún gran mercado está nunca en silencio. Los sacerdotes de Idel resuelven en el acto las disputas pequeñas, cobrando, y rara vez se apela lo que deciden."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Idel no tiene templo en Ventoro porque los bancos no quisieron vender el terreno. Los bancos dicen que fue al revés.” (un escribiente de los Tesoreros)",
+     "“El mejor tramposo de las islas le paga el diezmo a Idel cada año, a tiempo y completo. Piensa lo que quieras.” (un corredor de Bocapizarra)"
     ]
    }
   ],
@@ -17073,21 +18031,65 @@
    ],
    [
     "Mes",
-    "Idel, de la Moneda y la Carga"
+    "Idel de la Moneda y la Carga"
+   ],
+   [
+    "Símbolo",
+    "una moneda en un cordel"
+   ],
+   [
+    "Días sagrados",
+    "la [[Fiesta de los Vientos|Festival of Winds]]"
+   ],
+   [
+    "Ofrendas",
+    "la primera moneda de un día de comercio, gastada en un desconocido"
+   ],
+   [
+    "La gente de Idel",
+    "mercaderes, buhoneros, caravanas, músicos callejeros"
+   ],
+   [
+    "Pronombre",
+    "el que Idel quiera, y casi siempre ella"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Idel bendice el trato honesto y el astuto. Si el tuyo no fue ninguno de los dos, no lo traigas al altar.",
+   "by": "un jefe de caravana pocchin"
+  }
  },
  "iliriel-the-perfect-form": {
   "title": "Iliriel, la Forma Perfecta",
-  "subtitle": "Aprende a amar el filo.",
-  "summary": "La perfección, indiferente a si consuela o hiere.",
+  "subtitle": "La Forma Perfecta: la belleza, el arte y la gloria estética",
+  "summary": "Iliriel es la diosa de la belleza hecha presente: la obra maestra pintada, la línea sin falla, la terrible hermosura de una cosa a la que no le falta nada. Le es indiferente si esa perfección consuela o hiere.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Iliriel, la [[Forma Perfecta|Perfect Form]]: belleza, arte y gloria estética.",
-     "La perfección, indiferente a si consuela o hiere.",
-     "Iliriel mide una obra por la forma que alcanza. Su perfección admite la belleza que perturba a quien la contempla: una obra puede satisfacer todas las exigencias de su arte y seguir siendo dolorosa de mirar."
+     "Iliriel guarda la belleza, el arte y la gloria estética. Si Khadras es la alegría del arte, Iliriel es su perfección. Su fe le hace una sola pregunta a toda cosa hecha, *¿está bien?*, y no pregunta si alguien fue feliz haciéndola."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Las cortes de la moda de Ventoro se inclinan ante ella, y también los grandes arquitectos. Una modista de los salones, un escultor del Salón de los Espejos y un joyero que talla una piedra por tercera vez están todos rezando."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La rotura.** Una obra que no está a la altura la destruye la mano que la hizo. Venderla es el pecado.",
+     "**El espejo.** Sus espejos se guardan cubiertos, y solo se descubren para juzgar una obra terminada.",
+     "**La temporada.** Los salones de Ventoro abren su temporada con un solo vestido mostrado en silencio."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La belleza de la Casa de la Rosa es suya, y no es natural. Mira un retrato de cualquier Alastor de hace cien años, y después mira al que tienes enfrente.” (un retratista de Ventoro)",
+     "“Hay una estatua en el Salón de los Espejos que se guarda bajo una tela. El último aprendiz que la miró no ha vuelto a trabajar.” (un cantero de Ventoro)"
     ]
    }
   ],
@@ -17099,17 +18101,29 @@
    [
     "Dominios",
     "Belleza, arte, gloria estética"
+   ],
+   [
+    "Símbolo",
+    "un espejo enmarcado en laurel"
+   ],
+   [
+    "Ofrendas",
+    "una obra con fallas destruida por quien la hizo"
+   ],
+   [
+    "Su gente",
+    "artistas, arquitectos, las cortes de la moda de [[Ventoro|Goldwind]], los exigentes"
    ]
   ],
   "epigraph": {
-   "quote": "La perfección no consuela. Corta con limpieza y te deja con la herida. Aprende a amar el filo.",
-   "by": "Un escultor del Salón de los Espejos de Ventoro, a un aprendiz que había llorado ante la primera estatua terminada"
+   "quote": "La perfección no consuela. Corta limpio, y te deja con el corte. Aprende a amar el filo.",
+   "by": "un escultor del Salón de los Espejos de Ventoro, a un aprendiz que había llorado ante la primera estatua terminada"
   },
   "gloss": "Iliriel, the Perfect Form"
  },
  "ilis": {
-  "subtitle": "Animales, equilibrio, vida, plantas.",
-  "summary": "Druidas y guardianes del equilibrio",
+  "subtitle": "Los animales, el equilibrio, la vida y las plantas",
+  "summary": "Ilis es el dios del equilibrio de los seres vivos: lo que crece, lo que se alimenta de eso y lo que la tierra puede soportar. Los druidas y los guardianes de los lugares salvajes son los fieles de Ilis.",
   "facts": [
    [
     "Alineamiento",
@@ -17118,25 +18132,63 @@
    [
     "Dominios",
     "Animales, equilibrio, vida, plantas"
+   ],
+   [
+    "Símbolo",
+    "una hoja y un diente, en equilibrio"
+   ],
+   [
+    "Ofrendas",
+    "algo plantado que no vas a vivir para cosechar"
+   ],
+   [
+    "La gente de Ilis",
+    "los druidas, el [[Pacto Verde|Verdant Pact]], los elfos de los bosques, los liriath"
    ]
   ],
   "title": "Ilis",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Ilis",
     "paragraphs": [
-     "Para los druidas y guardianes del equilibrio que recurren a Ilis, los animales y las plantas forman parte de un mismo sistema vivo. Un cambio pequeño, como perder la vegetación que cobija a un animal, puede tener consecuencias lejos de donde empezó."
+     "Ilis guarda los animales, el equilibrio, la vida y las plantas. Su fe no tiene nada contra el hacha, la red ni el arado. Lo que no acepta es tomar más de lo que vuelve. Un bosque talado más rápido de lo que crece es, para sus fieles, una deuda, e Ilis la cobra."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Los druidas son los fieles de Ilis. Con los elfos de los bosques y ciertas tribus forman el **Pacto Verde**, la coalición jurada para proteger las [[Tierras Salvajes|Wilds]] de la sobreexplotación, que sabotea a leñadores, mineros y esclavistas. Los elfos de los bosques honran a Ilis junto al [[Cazador Verde|Green Hunter]], y los liriath dicen su nombre en cada siembra."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La siembra.** Por cada nacimiento se planta un árbol, y la persona para quien se plantó no recoge su fruta.",
+     "**Lo que se deja.** Un décimo de cualquier cosecha de tierra salvaje se deja donde creció.",
+     "**El dicho.** *Ilis anneth, Ilis shorra:* Ilis da, Ilis quita."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Pacto no solo quema campamentos madereros. Pregúntale a la Casacarta cuántos agrimensores ha perdido.” (un factor maderero de Jakupur)",
+     "“Los druidas dicen que hay una cuenta de cada ser vivo, y que ha empezado a bajar.” (una madre de arboleda liriath)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Ilis da; Ilis quita.",
+   "by": "un dicho liriath, que se dice en una siembra y en una muerte"
+  }
  },
  "kessa-of-the-crossroads": {
   "gloss": "Kessa of the Crossroads",
-  "subtitle": "Viajes, elección, encuentros casuales.",
-  "summary": "Monedas dejadas en los cruces; tres caminos que se encuentran",
+  "subtitle": "Los viajes, la elección y los encuentros casuales",
+  "summary": "Kessa es la diosa de la decisión que todavía no se toma y del desconocido que te encuentras en el camino. Los vagabundos le dejan monedas en las encrucijadas.",
   "epigraph": {
-   "quote": "Todo camino tiene tres salidas. Elige una y te encontrarás con alguien que eligió otra. Déjale una moneda antes de elegir.",
-   "by": "Una guardiana de un altar de camino en las rutas del sur del Corazón, a un joven viajero que no sabía qué camino tomar"
+   "quote": "Todo camino tiene tres salidas. Elige una, y te vas a encontrar con alguien que eligió otra. Déjale una moneda antes de elegir.",
+   "by": "una guardiana de un santuario del camino en las rutas del sur del Corazón, a un joven vagabundo que no podía decidir qué camino tomar"
   },
   "facts": [
    [
@@ -17146,21 +18198,55 @@
    [
     "Dominios",
     "Viajes, elección, encuentros casuales"
+   ],
+   [
+    "Símbolo",
+    "tres caminos que se juntan"
+   ],
+   [
+    "Ofrendas",
+    "una moneda dejada en una encrucijada"
+   ],
+   [
+    "Su gente",
+    "vagabundos, mensajeros, fugitivos, cualquiera que no se haya decidido"
    ]
   ],
   "title": "Kessa de las Encrucijadas",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "El signo de Kessa muestra tres caminos que se encuentran, y las monedas que se dejan en las encrucijadas le pertenecen. Allí se juntan sus dominios: el viajero elige por dónde seguir, y esa decisión cambia con quién puede encontrarse."
+     "Kessa guarda los viajes, la elección y los encuentros casuales. No tiene nada que decir sobre qué camino es el correcto. Su don es el momento antes de elegir, y la persona que no habrías conocido si hubieras elegido distinto."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Sus santuarios son las encrucijadas mismas, marcadas con un poste o con un montón de monedas pequeñas. Un guardián de santuario del camino cuida cada una, no toma nada del montón y, de algún modo, nunca pasa hambre."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La moneda.** Deja una moneda antes de elegir tu camino. Nunca tomes una.",
+     "**Lo que se le debe al desconocido.** Al primer desconocido que encuentras después de una encrucijada se le escucha con justicia, tenga el aspecto que tenga.",
+     "**El tercer camino.** Cuando las dos opciones son malas, sus fieles dicen que hay un tercer camino, y se detienen a buscarlo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las monedas de una encrucijada nunca se roban. De vez en cuando alguien lo intenta, y en el camino se encuentra con alguien.” (un guardián de santuario del Corazón)",
+     "“Los mercaderes de Idel le dejan una moneda al salir y nada al volver. Ella se ha dado cuenta.” (un jefe de caravana pocchin)"
     ]
    }
   ]
  },
  "khadras": {
-  "subtitle": "Vida, gloria, música, magia.",
-  "summary": "La alegría a través del arte y el valor; bardos y sanadores",
+  "subtitle": "La vida, la gloria, la música y la magia: la alegría por el arte y el valor",
+  "summary": "Khadras es el dios de la alegría hecha a propósito: la canción, el acto valiente, la curación que viene de que te levanten el ánimo. Los bardos, los sanadores y todos los que tienen por oficio darles corazón a los demás miran a Khadras.",
   "facts": [
    [
     "Alineamiento",
@@ -17169,25 +18255,63 @@
    [
     "Dominios",
     "Vida, gloria, música, magia"
+   ],
+   [
+    "Símbolo",
+    "un arpa con cuerdas de oro"
+   ],
+   [
+    "Ofrendas",
+    "una canción cantada entera, para quien esté ahí"
+   ],
+   [
+    "La gente de Khadras",
+    "bardos, sanadores, heraldos, los que inspiran"
    ]
   ],
   "title": "Khadras",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda Khadras",
     "paragraphs": [
-     "Khadras reúne a bardos y sanadores en la alegría de vivir. La música, la magia y el valor pueden devolverle algo a una persona antes de que cierre una herida. Así, la gloria cabe en un acto de cuidado y en una hazaña digna de canción."
+     "Khadras guarda la vida, la gloria, la música y la magia. Sus fieles dicen que hay tres maneras de sanar: Eo sana por la comunidad, Maela por la destreza y el sacrificio, y Khadras por el arte. Una tripulación que canta tira con más fuerza, y en un cuarto de enfermos con música se pierden menos."
+    ]
+   },
+   {
+    "title": "Los fieles",
+    "paragraphs": [
+     "Khadras tiene más cantores que sacerdotes. Los cantores de salomas, los músicos de taberna y los heraldos de las grandes casas se cuentan todos entre los suyos. También los jugadores de la [[Llamada de la Marea|Tidecall]], que ganan para sus pueblos y a los que se quiere por eso."
+    ]
+   },
+   {
+    "title": "Ritos y señales",
+    "paragraphs": [],
+    "list": [
+     "**La canción entera.** Una canción empezada en nombre de Khadras se termina, la interrumpa lo que la interrumpa.",
+     "**La copa valiente.** Después de un rescate, el rescatado paga la primera bebida y el rescatador canta para ganársela.",
+     "**La cuerda de oro.** El instrumento de un músico lleva una cuerda envuelta en hilo de oro, para la suerte y para lucirse."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay una canción que para las hemorragias. Tres personas en las islas se la saben entera, y no se caen bien.” (un maestro de música de la Universidad)",
+     "“La gente de Iliriel dice que el arte debe ser perfecto. La de Khadras dice que debe hacer ruido. Los dos templos de Ventoro comparten una pared.” (un tramoyista de Ventoro)"
     ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Cualquiera canta cuando el barco está seco. Khadras escucha a los que cantan mientras achican.",
+   "by": "un violinista de barco de la Quinta Flota"
+  }
  },
  "khagun-the-rotmother": {
   "gloss": "Khagun the Rotmother",
-  "subtitle": "Peste, hambruna, el enjambre.",
-  "summary": "La peste como naturaleza ciega; una mosca sobre un cráneo",
+  "subtitle": "La Madre Podrida: la peste, la hambruna y el enjambre",
+  "summary": "Khagun es la enfermedad como fuerza de la naturaleza: la nube de langostas, la enfermedad que consume, la hambruna que sigue a la guerra. No odia. Solo come, y lo que come alimenta a otra cosa.",
   "epigraph": {
-   "quote": "La naturaleza no te odia. Solo come. Aprende a que te coman con elegancia, y quizá alimentes algo que valga la pena alimentar.",
-   "by": "Un sacerdote de la hambruna de los años secos del Corazón, frente a un campo de grano ennegrecido, a un granjero que preguntó por qué había venido el enjambre"
+   "quote": "La naturaleza no te odia. Solo come. Aprende a que te coman con elegancia, y puede que todavía alimentes algo que valga la pena alimentar.",
+   "by": "un sacerdote de la hambruna de los años secos del Corazón, ante un campo de grano ennegrecido, a un campesino que había preguntado por qué había venido el enjambre"
   },
   "facts": [
    [
@@ -17197,25 +18321,59 @@
    [
     "Dominios",
     "Peste, hambruna, el enjambre"
+   ],
+   [
+    "Símbolo",
+    "una mosca sobre un cráneo"
+   ],
+   [
+    "Culto",
+    "lo celebran los sacerdotes de la hambruna, en los años malos, para pedirle que pase de largo"
+   ],
+   [
+    "Su gente",
+    "sacerdotes de la hambruna, guardianes de los pabellones de la peste, los que viven donde llega el enjambre"
    ]
   ],
   "title": "Khagun la Madre Podrida",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "La peste de Khagun sigue la lógica ciega de un enjambre y avanza por donde encuentra una vía de propagación. Su signo, una mosca sobre un cráneo, muestra cómo el enjambre puede seguir viviendo donde el hambre y la enfermedad han acabado con otras vidas."
+     "Khagun guarda la peste, la hambruna y el enjambre. Las islas la distinguen de **Asmodul**, cuya plaga es crueldad deliberada. Khagun no tiene ningún fin. Es lo que pasa cuando hay demasiadas bocas, muy poca lluvia o un ejército que deja a sus muertos en los campos."
+    ]
+   },
+   {
+    "title": "Quién acude a ella",
+    "paragraphs": [
+     "A Khagun se le reza para pedirle que se vaya a otra parte. En los años secos, los sacerdotes de la hambruna del [[Corazón|Heartland]] recorren los campos con un plato tapado y lo entierran en el lindero. Es una de las pocas fes oscuras que la [[Concordia|Concord]] tolera, porque a nadie se le ha ocurrido nada mejor que hacer."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**El plato enterrado.** Una porción de la última buena cosecha, enterrada al borde del campo para que ella coma ahí primero.",
+     "**La mosca.** Matar una mosca en un cuarto de enfermo trae mala suerte. Se la saca por la ventana.",
+     "**El año de barbecho.** Un campo que ella tomó se deja un año entero antes de que alguien lo siembre."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La historia de Halvenir, la que los campesinos no cuentan, la tiene a ella adentro.” (un guardián del canto de las Tierras Salvajes)",
+     "“Los sporrn no le tienen nada de miedo. Dicen que ella es la mitad de algo, y que ellos guardan la otra mitad.” (un Cazador de la Junta del sur)"
     ]
    }
   ]
  },
  "korthax-the-iron-crown": {
   "gloss": "Korthax the Iron Crown",
-  "subtitle": "Conquista, imperio, dominio.",
-  "summary": "La verdad susurrada detrás del Magnus del Imperio",
+  "subtitle": "La Corona de Hierro: la conquista, el imperio y el dominio",
+  "summary": "Korthax es el dios del derecho del conquistador: que la civilización fuerte puede gobernar a la débil, o borrarla. En el Imperio, Magnus es la cara pública de la fe, y Korthax es la verdad susurrada detrás.",
   "epigraph": {
-   "quote": "La civilización fuerte gobierna. La débil se borra. No es crueldad. Es historia, y la historia es misericordiosa con quien la escribe.",
-   "by": "Un oficial kohr de la frontera imperial, en privado, a un guía nativo que preguntó por qué estaban quemando su aldea"
+   "quote": "La civilización fuerte gobierna. La civilización débil se borra. Esto no es crueldad. Es historia, y la historia es misericordiosa con los que la escriben.",
+   "by": "un oficial kohr de la frontera imperial, en privado, a un guía nativo que había preguntado por qué estaban quemando su aldea"
   },
   "facts": [
    [
@@ -17225,14 +18383,48 @@
    [
     "Dominios",
     "Conquista, imperio, dominio"
+   ],
+   [
+    "Símbolo",
+    "una corona de hierro"
+   ],
+   [
+    "Culto",
+    "en privado; en el [[Imperio|Imperium]] su banquete se celebra a puertas cerradas, y asisten todas las grandes casas"
+   ],
+   [
+    "Su gente",
+    "conquistadores, oficiales imperiales, los que creen en el derecho del fuerte"
    ]
   ],
   "title": "Korthax la Corona de Hierro",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Lo que guarda",
     "paragraphs": [
-     "Korthax encarna la conquista como derecho a dominar a otros. Se susurra que se oculta tras la devoción pública del Imperio a Magnus. Esa relación sigue siendo un rumor dentro de la religión imperial."
+     "Korthax guarda la conquista, el imperio y el dominio. Su credo dice que la historia es de quien la escribe, y que ser conquistado es prueba de habérselo merecido. Los fieles de Memnara, que recuerdan lo que la conquista borra, lo tienen por su enemigo particular."
+    ]
+   },
+   {
+    "title": "Quién acude a él",
+    "paragraphs": [
+     "Al otro lado del agua, los oficiales y las grandes casas del Imperio. En las islas, fundadas por las casas que huyeron del Imperio, su culto está cerca de la traición, y se encuentra sobre todo entre quienes creen que las islas estarían mejor gobernadas por una sola mano."
+    ]
+   },
+   {
+    "title": "Señales",
+    "paragraphs": [],
+    "list": [
+     "**El banquete privado.** Una cena sin sirvientes en la sala y con una silla vacía en la cabecera.",
+     "**El aro de hierro.** Un anillo de hierro liso que se lleva en la mano que firma las órdenes.",
+     "**La palabra.** Sus seguidores hablan de *orden restaurado* donde cualquier otro diría *conquista*."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay una casa de las islas que celebra su banquete. La misma noche cada año, las lámparas del último piso arden hasta el amanecer.” (un farolero de Ventoro)",
+     "“Los sacerdotes de Memnara llevan una lista de todos los que han brindado por él en las islas. Es más corta de lo que temerías y más larga de lo que te gustaría.” (un archivero de Ventoro)"
     ]
    }
   ]
