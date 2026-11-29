@@ -20470,7 +20470,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkNvcmEsIOKAnGxhIFBpbnRhZGHigJ0qKiBlcyB1bmEgY2FtYmlhZGEgZGUgbGEgW1tDb3J0ZXxDb3VydF1dIGRlIEFvaWZlbCwgeSBhc8OtIGVzIGNvbW8gbGxldmEgY3VhbHF1aWVyIGNhcmEuIEVsIFtbUGluY2VsIGRlIGxhIENyZWFjacOzbnxCcnVzaCBvZiBDcmVhdGlvbl1dIGVzIHVuYSByZWxpcXVpYSBmZcOpcmljYSBwZXJkaWRhIGVuIGxhcyBpc2xhcywgeSBsYSBQcmltYXZlcmEgbGEgbWFuZMOzIGEgZW5jb250cmFybG8uIiwgIioqTGVhbHRhZDoqKiBuaW5ndW5hLiIsICIqKlRyaXB1bGFjacOzbjoqKiBmYWxzaWZpY2Fkb3JlcywgYWN0b3JlcyB5IGxhZHJvbmVzLiIsICIqKkxhIHZlcmRhZDoqKiBDb3JhIGVzIHVuYSAqKmNhbWJpYW50ZSoqIGRlIGxhIFtbQ29ydGUgZGUgbGEgUHJpbWF2ZXJhfFNwcmluZyBDb3VydF1dIGRlICoqQW9pZmVsKiosIHkgcG9yIGVzbyBsbGV2YSBjdWFscXVpZXIgY2FyYS4gRWwgUGluY2VsIGRlIGxhIENyZWFjacOzbiBlcyB1bmEgcmVsaXF1aWEgZmXDqXJpY2EgcGVyZGlkYSBlbiBsYXMgaXNsYXMsIHkgc3UgY29ydGUgbGEgbWFuZMOzIGEgZW5jb250cmFybG8uIiwgIioqTGEgcmFyZXphOioqIGxhIHBpbnR1cmEgZXMgZGUgbGEgUHJpbWF2ZXJhLCBkZSBsYSBDb3J0ZSBkZSBBb2lmZWwsIHkgdW5hIHJvc2EgZGUgZXNhIHBpbnR1cmEgbWFyY2EgdW4gYmFyY28gcGFyYSBsYSBjb3J0ZS4gQ29yYSBkZWphIHVuYSBlbiBjYWRhIGNhc2NvIGRvbmRlIHlhIGJ1c2PDsyBlbCBQaW5jZWwgZGUgbGEgQ3JlYWNpw7NuLCBwYXJhIHF1ZSBsYSBQcmltYXZlcmEgc2VwYSBxdcOpIGJhcmNvcyBubyBoYWNlIGZhbHRhIHZvbHZlciBhIHJldmlzYXIsIHkgbGEgY29ydGUgcHVlZGUgZW5jb250cmFyIGN1YWxxdWllciBiYXJjbyBxdWUgbGxldmUgdW5hLiBTdSByZWZsZWpvIG11ZXN0cmEgc3UgcHJvcGlhIGNhcmEsIGxhIGRlIGNhbWJpYW50ZSwgcG9ycXVlIGVsIHZpZHJpbyB5IGVsIGFndWEgcXVpZXRhIG5vIGFjZXB0YW4gdW5hIGNhcmEgcHJlc3RhZGEuIl0sICJibG9ja3MiOiBbeyJuYW1lIjogIlwiUGFpbnRlZFwiIENvcmEiLCAibWV0YSI6ICJNZWRpdW0gRmV5LCBDaGFvdGljIE5ldXRyYWwiLCAidG9wIjogW1siQXJtb3IgQ2xhc3MiLCAiMTQiXSwgWyJJbml0aWF0aXZlIiwgIiszICgxMykiXSwgWyJIaXQgUG9pbnRzIiwgIjY2ICgxMmQ4ICsgMTIpIl0sIFsiU3BlZWQiLCAiMzAgZnQuIl1dLCAiYWJpbGl0aWVzIjogW1siU1RSIiwgIjEwIiwgIiswIl0sIFsiREVYIiwgIjE2IiwgIiszIl0sIFsiQ09OIiwgIjEyIiwgIisxIl0sIFsiSU5UIiwgIjE0IiwgIisyIl0sIFsiV0lTIiwgIjE0IiwgIisyIl0sIFsiQ0hBIiwgIjE4IiwgIis0Il1dLCAibWlkIjogW1siU2F2aW5nIFRocm93cyIsICJEZXggKzYsIENoYSArNyJdLCBbIlNraWxscyIsICJEZWNlcHRpb24gKzEwLCBJbnNpZ2h0ICs1LCBQZXJmb3JtYW5jZSArNywgU2xlaWdodCBvZiBIYW5kICs2LCBTdGVhbHRoICs2Il0sIFsiU2Vuc2VzIiwgIkRhcmt2aXNpb24gNjAgZnQuOyBQYXNzaXZlIFBlcmNlcHRpb24gMTIiXSwgWyJMYW5ndWFnZXMiLCAiQ29tbW9uLCBTeWx2YW4sIGFuZCBldmVyeSBsYW5ndWFnZSBpdHMgbGVuZGVycyBzcGVhayJdLCBbIkNoYWxsZW5nZSIsICI1IChYUCAxLDgwMDsgUEIgKzMpIl1dLCAic2VjdGlvbnMiOiBbeyJ0aXRsZSI6ICJUcmFpdHMiLCAiaXRlbXMiOiBbIioqQSBEcmF3ZXIgb2YgRmFjZXMuKiogQ29yYSBjYXJyaWVzIHNldmVyYWwgbGVudCBmYWNlcyBhdCBvbmNlLCB3aXRoIHRoZWlyIHZvaWNlcyBhbmQgdGhlaXIgbWVtb3JpZXMsIHdoZXJlIGEgbGVzc2VyIGNoYW5nZWxpbmcgY2FycmllcyBvbmUuIEEgY3JlYXR1cmUgdGhhdCBrbmV3IGEgbGVuZGVyIHdlbGwgY2FuIHNlZSB0aHJvdWdoIHRoZSBmYWNlIHdpdGggYSBzdWNjZXNzZnVsIERDIDE1IFdpc2RvbSAoSW5zaWdodCkgY2hlY2suIiwgIioqRXllcyBNZWV0LioqIElmIGEgbGVuZGVyIGFuZCBDb3JhIG1lZXQgZWFjaCBvdGhlcidzIGV5ZXMgd2hpbGUgc2hlIHdlYXJzIHRoYXQgbGVuZGVyJ3MgZmFjZSwgdGhlIGZhY2UgZ29lcyBob21lIGF0IG9uY2UuIiwgIioqVHJ1ZSBSZWZsZWN0aW9uLioqIEluIGEgbWlycm9yIG9yIHN0aWxsIHdhdGVyLCBDb3JhJ3MgcmVmbGVjdGlvbiBzaG93cyBoZXIgb3duIGZhY2UsIHdoYXRldmVyIGZhY2Ugc2hlIHdlYXJzLiBBIGNyZWF0dXJlIHRoYXQgc2VlcyB0aGUgcmVmbGVjdGlvbiB3aGlsZSBzaGUgd2VhcnMgYSBsZW50IGZhY2Uga25vd3MgdGhlIGZhY2UgaXNuJ3QgaGVycy4iLCAiKipTcHJpbmcncyBQYWludC4qKiBDb3JhIGFsd2F5cyBrbm93cyB0aGUgZGlyZWN0aW9uIGFuZCBkaXN0YW5jZSBvZiBhbnkgc2hpcCB0aGF0IGNhcnJpZXMgb25lIG9mIGhlciBwYWludGVkIHJvc2VzLiJdfSwgeyJ0aXRsZSI6ICJBY3Rpb25zIiwgIml0ZW1zIjogWyIqKk11bHRpYXR0YWNrLioqIENvcmEgbWFrZXMgdHdvIEdsYXNzIEtuaWZlIGF0dGFja3MuIiwgIioqR2xhc3MgS25pZmUuKiogKk1lbGVlIG9yIFJhbmdlZCBBdHRhY2sgUm9sbDoqICs2LCByZWFjaCA1IGZ0LiBvciByYW5nZSAyMC82MCBmdC4gKkhpdDoqIDUgKDFkNCArIDMpIFBpZXJjaW5nIGRhbWFnZSBwbHVzIDcgKDJkNikgUHN5Y2hpYyBkYW1hZ2UuIiwgIioqU3BlbGxjYXN0aW5nLioqIENvcmEgY2FzdHMgb25lIG9mIHRoZSBmb2xsb3dpbmcgc3BlbGxzLCB1c2luZyBDaGFyaXNtYSBhcyB0aGUgc3BlbGxjYXN0aW5nIGFiaWxpdHkgKHNwZWxsIHNhdmUgREMgMTUpOiAqKkF0IHdpbGw6KiogKk1pbm9yIElsbHVzaW9uKiwgKkRpc2d1aXNlIFNlbGYqLiAqKjEvRGF5IGVhY2g6KiogKkNoYXJtIFBlcnNvbiosICpJbnZpc2liaWxpdHkqLCAqU3VnZ2VzdGlvbiouIl19LCB7InRpdGxlIjogIkJvbnVzIEFjdGlvbnMiLCAiaXRlbXMiOiBbIioqQ2hhbmdlIEZhY2VzLioqIENvcmEgY2hhbmdlcyBpbnRvIGFub3RoZXIgb2YgdGhlIGZhY2VzIHNoZSBjYXJyaWVzLCBvciBiYWNrIGludG8gaGVyIG93bi4iXX1dLCAibm90ZXMiOiBbIlNoZSBpcyBhIGNoYW5nZWxpbmcgb2YgdGhlIFNwcmluZyBDb3VydCBvZiBBb2lmZWwgKHVzZSB0aGUgY2hhbmdlbGluZywgUGFydCBTZXZlbiwgZm9yIGhlciBjcmV3J3Mgb25lIG9yIHR3byBvZiBoZXIga2luZCkuIFRoZSBCcnVzaCBvZiBDcmVhdGlvbiBpcyBhIGZhZSByZWxpYyBsb3N0IGluIHRoZSBpc2xhbmRzLCBhbmQgaGVyIGNvdXJ0IGhhcyBzZW50IGhlciB0byBmaW5kIGl0LiJdfV19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkNvcmEsIOKAnGxhIFBpbnRhZGHigJ0qKiBlcyB1bmEgY2FtYmlhZGEgZGUgbGEgW1tDb3J0ZXxDb3VydF1dIGRlIEFvaWZlbCwgeSBhc8OtIGVzIGNvbW8gbGxldmEgY3VhbHF1aWVyIGNhcmEuIEVsIFtbUGluY2VsIGRlIGxhIENyZWFjacOzbnxCcnVzaCBvZiBDcmVhdGlvbl1dIGVzIHVuYSByZWxpcXVpYSBmZcOpcmljYSBwZXJkaWRhIGVuIGxhcyBpc2xhcywgeSBsYSBQcmltYXZlcmEgbGEgbWFuZMOzIGEgZW5jb250cmFybG8uIiwgIioqTGVhbHRhZDoqKiBuaW5ndW5hLiIsICIqKlRyaXB1bGFjacOzbjoqKiBmYWxzaWZpY2Fkb3JlcywgYWN0b3JlcyB5IGxhZHJvbmVzLiIsICIqKkxhIHZlcmRhZDoqKiBDb3JhIGVzIHVuYSAqKmNhbWJpYW50ZSoqIGRlIGxhIFtbQ29ydGUgZGUgbGEgUHJpbWF2ZXJhfFNwcmluZyBDb3VydF1dIGRlICoqQW9pZmVsKiosIHkgcG9yIGVzbyBsbGV2YSBjdWFscXVpZXIgY2FyYS4gRWwgUGluY2VsIGRlIGxhIENyZWFjacOzbiBlcyB1bmEgcmVsaXF1aWEgZmXDqXJpY2EgcGVyZGlkYSBlbiBsYXMgaXNsYXMsIHkgc3UgY29ydGUgbGEgbWFuZMOzIGEgZW5jb250cmFybG8uIiwgIioqTGEgcmFyZXphOioqIGxhIHBpbnR1cmEgZXMgZGUgbGEgUHJpbWF2ZXJhLCBkZSBsYSBDb3J0ZSBkZSBBb2lmZWwsIHkgdW5hIHJvc2EgZGUgZXNhIHBpbnR1cmEgbWFyY2EgdW4gYmFyY28gcGFyYSBsYSBjb3J0ZS4gQ29yYSBkZWphIHVuYSBlbiBjYWRhIGNhc2NvIGRvbmRlIHlhIGJ1c2PDsyBlbCBQaW5jZWwgZGUgbGEgQ3JlYWNpw7NuLCBwYXJhIHF1ZSBsYSBQcmltYXZlcmEgc2VwYSBxdcOpIGJhcmNvcyBubyBoYWNlIGZhbHRhIHZvbHZlciBhIHJldmlzYXIsIHkgbGEgY29ydGUgcHVlZGUgZW5jb250cmFyIGN1YWxxdWllciBiYXJjbyBxdWUgbGxldmUgdW5hLiBTdSByZWZsZWpvIG11ZXN0cmEgc3UgcHJvcGlhIGNhcmEsIGxhIGRlIHVuYSBjYW1iaWFkYSwgcG9ycXVlIGVsIHZpZHJpbyB5IGVsIGFndWEgcXVpZXRhIG5vIGFjZXB0YW4gdW5hIGNhcmEgcHJlc3RhZGEuIl0sICJibG9ja3MiOiBbeyJuYW1lIjogIlwiUGFpbnRlZFwiIENvcmEiLCAibWV0YSI6ICJNZWRpdW0gRmV5LCBDaGFvdGljIE5ldXRyYWwiLCAidG9wIjogW1siQXJtb3IgQ2xhc3MiLCAiMTQiXSwgWyJJbml0aWF0aXZlIiwgIiszICgxMykiXSwgWyJIaXQgUG9pbnRzIiwgIjY2ICgxMmQ4ICsgMTIpIl0sIFsiU3BlZWQiLCAiMzAgZnQuIl1dLCAiYWJpbGl0aWVzIjogW1siU1RSIiwgIjEwIiwgIiswIl0sIFsiREVYIiwgIjE2IiwgIiszIl0sIFsiQ09OIiwgIjEyIiwgIisxIl0sIFsiSU5UIiwgIjE0IiwgIisyIl0sIFsiV0lTIiwgIjE0IiwgIisyIl0sIFsiQ0hBIiwgIjE4IiwgIis0Il1dLCAibWlkIjogW1siU2F2aW5nIFRocm93cyIsICJEZXggKzYsIENoYSArNyJdLCBbIlNraWxscyIsICJEZWNlcHRpb24gKzEwLCBJbnNpZ2h0ICs1LCBQZXJmb3JtYW5jZSArNywgU2xlaWdodCBvZiBIYW5kICs2LCBTdGVhbHRoICs2Il0sIFsiU2Vuc2VzIiwgIkRhcmt2aXNpb24gNjAgZnQuOyBQYXNzaXZlIFBlcmNlcHRpb24gMTIiXSwgWyJMYW5ndWFnZXMiLCAiQ29tbW9uLCBTeWx2YW4sIGFuZCBldmVyeSBsYW5ndWFnZSBpdHMgbGVuZGVycyBzcGVhayJdLCBbIkNoYWxsZW5nZSIsICI1IChYUCAxLDgwMDsgUEIgKzMpIl1dLCAic2VjdGlvbnMiOiBbeyJ0aXRsZSI6ICJUcmFpdHMiLCAiaXRlbXMiOiBbIioqQSBEcmF3ZXIgb2YgRmFjZXMuKiogQ29yYSBjYXJyaWVzIHNldmVyYWwgbGVudCBmYWNlcyBhdCBvbmNlLCB3aXRoIHRoZWlyIHZvaWNlcyBhbmQgdGhlaXIgbWVtb3JpZXMsIHdoZXJlIGEgbGVzc2VyIGNoYW5nZWxpbmcgY2FycmllcyBvbmUuIEEgY3JlYXR1cmUgdGhhdCBrbmV3IGEgbGVuZGVyIHdlbGwgY2FuIHNlZSB0aHJvdWdoIHRoZSBmYWNlIHdpdGggYSBzdWNjZXNzZnVsIERDIDE1IFdpc2RvbSAoSW5zaWdodCkgY2hlY2suIiwgIioqRXllcyBNZWV0LioqIElmIGEgbGVuZGVyIGFuZCBDb3JhIG1lZXQgZWFjaCBvdGhlcidzIGV5ZXMgd2hpbGUgc2hlIHdlYXJzIHRoYXQgbGVuZGVyJ3MgZmFjZSwgdGhlIGZhY2UgZ29lcyBob21lIGF0IG9uY2UuIiwgIioqVHJ1ZSBSZWZsZWN0aW9uLioqIEluIGEgbWlycm9yIG9yIHN0aWxsIHdhdGVyLCBDb3JhJ3MgcmVmbGVjdGlvbiBzaG93cyBoZXIgb3duIGZhY2UsIHdoYXRldmVyIGZhY2Ugc2hlIHdlYXJzLiBBIGNyZWF0dXJlIHRoYXQgc2VlcyB0aGUgcmVmbGVjdGlvbiB3aGlsZSBzaGUgd2VhcnMgYSBsZW50IGZhY2Uga25vd3MgdGhlIGZhY2UgaXNuJ3QgaGVycy4iLCAiKipTcHJpbmcncyBQYWludC4qKiBDb3JhIGFsd2F5cyBrbm93cyB0aGUgZGlyZWN0aW9uIGFuZCBkaXN0YW5jZSBvZiBhbnkgc2hpcCB0aGF0IGNhcnJpZXMgb25lIG9mIGhlciBwYWludGVkIHJvc2VzLiJdfSwgeyJ0aXRsZSI6ICJBY3Rpb25zIiwgIml0ZW1zIjogWyIqKk11bHRpYXR0YWNrLioqIENvcmEgbWFrZXMgdHdvIEdsYXNzIEtuaWZlIGF0dGFja3MuIiwgIioqR2xhc3MgS25pZmUuKiogKk1lbGVlIG9yIFJhbmdlZCBBdHRhY2sgUm9sbDoqICs2LCByZWFjaCA1IGZ0LiBvciByYW5nZSAyMC82MCBmdC4gKkhpdDoqIDUgKDFkNCArIDMpIFBpZXJjaW5nIGRhbWFnZSBwbHVzIDcgKDJkNikgUHN5Y2hpYyBkYW1hZ2UuIiwgIioqU3BlbGxjYXN0aW5nLioqIENvcmEgY2FzdHMgb25lIG9mIHRoZSBmb2xsb3dpbmcgc3BlbGxzLCB1c2luZyBDaGFyaXNtYSBhcyB0aGUgc3BlbGxjYXN0aW5nIGFiaWxpdHkgKHNwZWxsIHNhdmUgREMgMTUpOiAqKkF0IHdpbGw6KiogKk1pbm9yIElsbHVzaW9uKiwgKkRpc2d1aXNlIFNlbGYqLiAqKjEvRGF5IGVhY2g6KiogKkNoYXJtIFBlcnNvbiosICpJbnZpc2liaWxpdHkqLCAqU3VnZ2VzdGlvbiouIl19LCB7InRpdGxlIjogIkJvbnVzIEFjdGlvbnMiLCAiaXRlbXMiOiBbIioqQ2hhbmdlIEZhY2VzLioqIENvcmEgY2hhbmdlcyBpbnRvIGFub3RoZXIgb2YgdGhlIGZhY2VzIHNoZSBjYXJyaWVzLCBvciBiYWNrIGludG8gaGVyIG93bi4iXX1dLCAibm90ZXMiOiBbIlNoZSBpcyBhIGNoYW5nZWxpbmcgb2YgdGhlIFNwcmluZyBDb3VydCBvZiBBb2lmZWwgKHVzZSB0aGUgY2hhbmdlbGluZywgUGFydCBTZXZlbiwgZm9yIGhlciBjcmV3J3Mgb25lIG9yIHR3byBvZiBoZXIga2luZCkuIFRoZSBCcnVzaCBvZiBDcmVhdGlvbiBpcyBhIGZhZSByZWxpYyBsb3N0IGluIHRoZSBpc2xhbmRzLCBhbmQgaGVyIGNvdXJ0IGhhcyBzZW50IGhlciB0byBmaW5kIGl0LiJdfV19"
    }
   ]
  },
@@ -22018,19 +22018,68 @@
  "quiet-auction": {
   "gloss": "The Quiet Auction",
   "subtitle": "Una perla negra en tu taza",
-  "summary": "Una subasta flotante del mercado negro de reliquias y maravillas ahogadas, solo con invitación, nunca allanada ni una vez. La invitación es una perla negra que cae en tu taza.",
+  "summary": "Una subasta flotante del mercado negro de reliquias y maravillas ahogadas, solo con invitación y nunca allanada. La invitación es una perla negra que te dejan caer en la taza, y un asiento no se puede comprar.",
   "title": "La Subasta Callada",
-  "facts": [],
+  "epigraph": {
+   "quote": "Sin nombres, sin hojas, sin devoluciones.",
+   "by": "las tres reglas de la Subasta Callada"
+  },
+  "facts": [
+   [
+    "La lleva",
+    "el [[Maestro del Silencio|Hushmaster]]"
+   ],
+   [
+    "Invitación",
+    "una perla negra que te dejan caer en la taza"
+   ],
+   [
+    "Reglas",
+    "sin nombres, sin hojas, sin devoluciones"
+   ],
+   [
+    "Pago",
+    "[[vidrio oscuro|dark glass]], moneda o favores"
+   ],
+   [
+    "Primera venta",
+    "el 126 EC, en un sótano de [[Ventoro|Goldwind]]"
+   ]
+  ],
   "sections": [
    {
     "title": "Panorama",
     "paragraphs": [
      "La [[Subasta Callada|Quiet Auction]] es una subasta flotante del mercado negro de reliquias y maravillas ahogadas.",
      "Es solo con invitación, y la invitación es una perla negra que te dejan caer en la taza.",
-     "La lleva el [[Maestro del Silencio|Hushmaster]].",
+     "La lleva el Maestro del Silencio.",
      "Las reglas: sin nombres, sin hojas, sin devoluciones.",
      "Nunca la han allanado ni una vez.",
      "Se dice que se hace, algunos años, en los cuartos de atrás de [[Puerto Varan|Varan Port]]."
+    ]
+   },
+   {
+    "title": "El Maestro del Silencio",
+    "paragraphs": [
+     "El Maestro del Silencio usa máscara, habla bajito y nunca tiene la misma estatura dos veces. Nadie sabe quién mantiene la paz en la sala. El rumor favorito es la [[Corriente que Susurra|Whispering Current]], el bajo mundo de la propia gente del mar, y nadie lo ha puesto nunca a prueba."
+    ]
+   },
+   {
+    "title": "Los lotes",
+    "paragraphs": [
+     "Lo que se vende en la Subasta Callada es lo que no se vende en ningún otro lado: [[perlas de memoria|memory-pearls]] robadas, que solo se venden ahí; máscaras de demonio de los orkas, que valen más de cien [[Orsales|Orsals]]; hueso de señor de los [[Desolladores|Flensers]], cosas sagradas de la [[Novena Pala|Ninth Shovel]] y reliquias que deberían haberse quedado ahogadas. Un asiento no se puede comprar. De eso se trata."
+    ]
+   },
+   {
+    "title": "La perla negra",
+    "paragraphs": [
+     "Una perla negra vale mil [[Anclas|Anchors]] para arriba en cualquier mercado honrado, y también es la invitación. Los coleccionistas que compran una suelen preguntarse, después, para qué taza era."
+    ]
+   },
+   {
+    "title": "La primera venta",
+    "paragraphs": [
+     "La primera venta fue en el 126 EC, en un sótano de Ventoro, y se vendió un solo lote: una sola máscara orka. Nunca nadie ha sabido quién la vendió."
     ]
    },
    {
@@ -22038,21 +22087,60 @@
     "paragraphs": [
      "“El Maestro del Silencio ha vendido la misma corona ahogada tres veces, a tres compradores, y ninguno se ha quejado.” (un perista de Puerto Varan)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIG3DoXNjYXJhIHNvbnJpZW50ZSBkZSBCcmlra28uKiogTGEgbcOhc2NhcmEgZGVsIEN1Y2hpbGxvIFNvbnJpZW50ZSBzZSBoYSB2ZW5kaWRvIGN1YXRybyB2ZWNlcyBlbiBsYSBbW1N1YmFzdGEgQ2FsbGFkYXxRdWlldCBBdWN0aW9uXV0gZGVzZGUgZWwgMTYwIEVDLiBObyBoYWNlIG5hZGEuIEEgY2FkYSBjb21wcmFkb3IgbG8gdHJhaWNpb27DsyBhbGd1aWVuIGNlcmNhbm8gYW50ZXMgZGUgdW4gYcOxbywgeSBsYSB2b2x2acOzIGEgdmVuZGVyLiIsICIqKkVsIGxvdGUgZGUgcGxhdGEuKiogVW5hIGNhcmF2YW5hIHBvY2NoaW4gY29tcHLDsyB1biBcImxvdGUgZGUgcGxhdGFcIiBlbiBsYSBTdWJhc3RhIENhbGxhZGE6IGxhIHBsYXRhIGRlIGxhIGNhc2EgZ3JhbmRlIGRlIFtbQnVlbmFlc3BlcmFuemF8RmFpcmhvcGVdXSwgc2FjYWRhIGRlbCBbW1ZlcmRlcXVpZXRvfFN0aWxsZ3JlZW5dXS4gTGEgbWl0YWQgZGUgbGEgY2FyYXZhbmEgZW1wZXrDsyBhIHRhcmFyZWFyLiJdfQ=="
    }
   ]
  },
  "returned-crown-and-the-tollmen": {
   "gloss": "The Returned Crown and the Tollmen",
   "subtitle": "Panfletos en Fuerte de Hierro, peajes en el camino del mar",
-  "summary": "En el norte: monárquicos que invitarían al Imperio a volver con condiciones, y una extorsión de veteranos en el camino del mar.",
+  "summary": "En el norte: monárquicos de buena familia que invitarían al Imperio a volver con condiciones, y una extorsión de veteranos condecorados que cobran una Marea por mástil en el camino del mar.",
   "title": "La Corona Devuelta y los Peajeros",
-  "facts": [],
+  "epigraph": {
+   "quote": "Una Marea por mástil, capitán. El Consejo nos debe mucho más que eso. Solo le estamos pidiendo a usted un poquito.",
+   "by": "Brann Fessick, \"el Maestro del Peaje\""
+  },
+  "facts": [
+   [
+    "Dónde",
+    "la [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "La Corona Devuelta",
+    "monárquicos de buena familia; panfletos en [[Fuerte de Hierro|Ironfort]]"
+   ],
+   [
+    "Los Peajeros",
+    "veteranos en el camino del mar, de Fuerte de Hierro a [[Confín de Tormentas|Stormreach]]"
+   ],
+   [
+    "El peaje",
+    "1 [[Marea|Tide]] por mástil, en cada pasada"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Corona Devuelta",
     "paragraphs": [
-     "La [[Corona Devuelta|Returned Crown]] son monárquicos de la [[Frontera|Frontier]] que invitarían al [[Imperio|Imperium]] a volver \"con condiciones honorables\". Sus panfletos siguen apareciendo en [[Fuerte de Hierro|Ironfort]], y nadie ha encontrado a los impresores.",
-     "Los [[Peajeros|Tollmen]] son una extorsión de veteranos en el camino del mar bajo Brann Fessick, \"el [[Maestro del Peaje|Tollmaster]]\"."
+     "La [[Corona Devuelta|Returned Crown]] son monárquicos de buena familia de la [[Frontera|Frontier]] que invitarían al [[Imperio|Imperium]] a volver \"con condiciones honorables\". Se reúnen en salones elegantes, no en sótanos, y los muelles lo llaman traición con buenos modales, y con mejor financiamiento del que suelen tener los buenos modales.",
+     "Sus panfletos siguen apareciendo en Fuerte de Hierro, en las puertas de las capillas y en el fondo de los cajones de pescado, y a la Frontera no le hace gracia. Nadie ha encontrado a los impresores. Hasta al heredero de un arrendador del diezmo lo han visto leyéndolos, y eso a la Frontera le hace todavía menos gracia."
+    ]
+   },
+   {
+    "title": "Los Peajeros",
+    "paragraphs": [
+     "Los [[Peajeros|Tollmen]] son veteranos condecorados que llevan una extorsión de \"protección\" en el camino del mar de Fuerte de Hierro a Confín de Tormentas. Son organizados, disciplinados y están convencidos de verdad de que el [[Consejo|Council]] les debe la guerra que nunca les pagó, y la cobran una Marea a la vez.",
+     "Su jefe es Brann Fessick, \"el [[Maestro del Peaje|Tollmaster]]\": cojo de una pierna, lleno de medallas e infaliblemente cortés."
+    ]
+   },
+   {
+    "title": "Pagar el peaje",
+    "paragraphs": [
+     "El peaje es una Marea por mástil, en cada pasada. Al barco que paga le clavan una ficha de peaje de latón en el palo mayor, y la ficha se respeta a todo lo largo del camino del mar durante ese viaje. El barco que no paga recibe una segunda visita, y el Maestro del Peaje es igual de cortés la segunda vez."
     ]
    },
    {
@@ -22235,18 +22323,62 @@
  "southern-movements": {
   "gloss": "The Southern Movements",
   "subtitle": "Luchadores por la libertad o criminales",
-  "summary": "Los Rebeldes del Sur, los Recuperadores y los Rompecadenas: luchadores por la libertad o criminales, según a quién le preguntes.",
+  "summary": "Los Rebeldes del Sur, los Recuperadores, los Rompecadenas y el Pacto Verde: luchadores por la libertad o criminales, según a quién le preguntes, y no todos quieren lo mismo.",
   "title": "Los movimientos del sur",
-  "facts": [],
+  "epigraph": {
+   "quote": "En el sur, \"rebelde\" no quiere decir nada hasta que preguntas cuál.",
+   "by": "un dicho de los puertos del sur"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "las [[Tierras Salvajes|Wilds]] y el sur"
+   ],
+   [
+    "Herederos de",
+    "la [[Gran Rebelión de los Esclavos|Great Slave Rebellion]]"
+   ],
+   [
+    "Dioses que invocan",
+    "Sevrin el Rompecadenas; Yaxqel, el [[Primer Caminante|First Walker]]"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Pregunta cuál",
     "paragraphs": [
-     "Los [[Rebeldes del Sur|Southern Rebels]]: el gran levantamiento del sur, herederos de la [[Gran Rebelión de los Esclavos|Great Slave Rebellion]].",
-     "Los [[Recuperadores|Reclaimers]]: quieren recuperar el sur, e invocan a Yaxqel, el [[Primer Caminante|First Walker]].",
-     "Los [[Rompecadenas|Chainbreakers]]: liberan a los esclavizados, y no son villanos para todo el mundo.",
-     "El [[Pacto Verde|Verdant Pact]]: los militantes verdes que defienden con su vida la tierra más vieja de las [[Tierras Salvajes|Wilds]].",
+     "El sur arde despacio, y no todos sus fuegos quieren lo mismo. *Los [[Rebeldes del Sur|Southern Rebels]]* son menos un movimiento que un paraguas: los herederos de la Gran Rebelión de los Esclavos, unidos solo por la convicción de que al sur le han hecho daño. Bajo ese paraguas, los movimientos tiran en direcciones muy distintas: la abolición, la reconquista, la piratería, la independencia, la venganza. Algunas células son idealistas. Otras son peones de alguien más.",
      "Según a quién le preguntes, son luchadores por la libertad o criminales."
+    ]
+   },
+   {
+    "title": "Los Recuperadores",
+    "paragraphs": [
+     "Los [[Recuperadores|Reclaimers]] son la reconquista nativa: el ala radical de las tribus y las Confederaciones, que quiere lo único que los negociadores no piden, que es el sur de vuelta. Donde las Confederaciones negocian, los Recuperadores les hacen la guerra a los colonos, a los mineros y a las casas tiranas, montados en saurios de guerra que salen de lo hondo de las Tierras Salvajes. Invocan a Yaxqel y a los ancestros, y no le reconocen al [[Consejo|Council]] el derecho de conceder ni un acre de su mundo. También están en guerra con la [[Novena Pala|Ninth Shovel]], por las puertas que abre."
+    ]
+   },
+   {
+    "title": "Los Rompecadenas",
+    "paragraphs": [
+     "Los [[Rompecadenas|Chainbreakers]] liberan a los que no son libres. Golpean las redes de esclavistas, las minas de Krysta y las casas tiranas, queman los libros de cuentas y rompen los collares, y son a la vez el más simpático de los movimientos del sur y uno de los más despiadados: héroes para los esclavizados, terroristas para las casas tiranas. Muchos llevan el collar de hierro partido de Sevrin el Rompecadenas."
+    ]
+   },
+   {
+    "title": "El Pacto Verde",
+    "paragraphs": [
+     "El [[Pacto Verde|Verdant Pact]] es la militancia verde: elfos de los bosques, druidas de Ilis y ciertas tribus juramentadas para defender las Tierras Salvajes de quienes quieren despojarlas. Sabotean por igual a leñadores, mineros y esclavistas, y su lealtad es con la tierra, no con ninguna causa de los mortales."
+    ]
+   },
+   {
+    "title": "La Legión Carmesí",
+    "paragraphs": [
+     "El más organizado y el más peligroso de los movimientos armados del sur no es ninguno de estos. La [[Legión Carmesí|Crimson Legion]] ocupa las ruinas orkas de Golgarma: [[ex-Cazadores|ex-Hunters]], ex-marinos de la Armada, desertores y creyentes de verdad que quieren purgar por la fuerza la corrupción de las islas, y que veneran a una mujer con cuernos y cola como algo cercano a una diosa. Los demás movimientos no quieren saber nada de ella, y lo dicen."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Un Rompecadenas te libera y después te pide que pelees. Un Recuperador primero te pregunta dónde nació tu abuela.” (un piloto de río de Jakupur)"
     ]
    },
    {
@@ -24252,14 +24384,33 @@
  },
  "harrow-mane": {
   "title": "Harrow Melena",
-  "subtitle": "Forajidos de las islas",
-  "summary": "El señor saqueador de las tripulaciones de manada, demasiado brutales incluso para la Última Sonrisa.",
+  "subtitle": "Hambre sin bandera",
+  "summary": "El señor saqueador de las manadas, las tripulaciones demasiado brutales incluso para la Última Sonrisa: todo hambre donde ella es todo carisma, y un hombre que come en la mesa de sus víctimas antes de decidir qué hacer con ellas.",
   "sections": [
    {
     "title": "Panorama",
     "paragraphs": [
-     "[[Harrow Melena|Harrow Mane]] es el señor saqueador que está uniendo a las tripulaciones de manada, demasiado brutales incluso para la flota de la Última Sonrisa.",
-     "Si la Última Sonrisa es carisma y leyenda, Harrow Melena es hambre. La Marea Libre los desprecia a los dos por apropiarse de su credo."
+     "[[Harrow Melena|Harrow Mane]] es el señor saqueador que está uniendo a las tripulaciones de manada, demasiado brutales incluso para la flota de la [[Última Sonrisa|Last Smile]].",
+     "Si la Última Sonrisa es carisma y leyenda, Harrow Melena es hambre. La [[Marea Libre|Free Tide]] los desprecia a los dos por apropiarse de su credo."
+    ]
+   },
+   {
+    "title": "Las manadas",
+    "paragraphs": [
+     "Las manadas no son una flota sino una cacería: de cinco a nueve balandras bajas y rápidas que persiguen juntas a un barco durante días, turnándose para que su tripulación nunca descanse, y que cierran el cerco de noche. Son tripulaciones de todos los pueblos, y cada año más tripulaciones orcas, y por eso [[Grogar el Implacable|Grogar the Relentless]] lo odia. [[Cayo Hueco|Hollowkey]] no las recibe con gusto. Igual llegan."
+    ]
+   },
+   {
+    "title": "La rareza",
+    "paragraphs": [
+     "Harrow Melena come primero. Cuando sus manadas toman un barco, va al camarote del capitán y se come lo que haya en la mesa del capitán, todo, despacio, mientras la tripulación espera en cubierta a oscuras. Los sobrevivientes dicen que lo que les pasa después depende de lo buena que haya estado la comida, y en el sur el consejo para un capitán que ve venir a las manadas es que ponga una buena mesa.",
+     "Tiene una cresta de pelaje gris que le baja por la columna y le sube por la nuca, y de ahí viene el nombre, y los ojos le brillan con la luz de los faroles como a un perro."
+    ]
+   },
+   {
+    "title": "Fuera del cartel",
+    "paragraphs": [
+     "El cartel del [[Consejo|Council]] no lo trae. Pregúntale a un escribiente del Consejo por qué, y te va a decir que una recompensa es para un hombre al que se pueda traer vivo."
     ]
    },
    {
@@ -24267,6 +24418,11 @@
     "paragraphs": [
      "“Harrow Melena no iza bandera. Dice que el mar sabe que es él por la estela.” (un comerciante flotante de Cayo Hueco)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIHJhcmV6YToqKiBbW0hhcnJvdyBNZWxlbmF8SGFycm93IE1hbmVdXSBlcyB1biBjYW1iaWFudGUsIGNvbiB1biBkaWVudGUgZGUgbG9ibyBlbiBsYSBzYW5ncmUsIHkgZXMgbG8gcXVlIHRvZGEgZmFtaWxpYSBkZSBjYW1iaWFudGVzIHRlbWU6IGVsIHF1ZSBubyBwdWRvIHZvbHZlciBhIGJhamFyIGEgbGEgYmVzdGlhLiBMYSBkZWrDsyBzdWJpciBhIGxvcyBvbmNlIGHDsW9zLCBlbiB1biBiYXJjbyBkZSByZWZ1Z2lhZG9zIHF1ZSB1bmEgdG9ybWVudGEgc2Fjw7MgZGUgbGEgW1tSdXRhIGRlIGxhIENvcm9uYXxDcm93biBSb3V0ZV1dIHkgcXVlIHNlIHF1ZWTDsyBzaW4gY29taWRhIGEgc2VtYW5hcyBkZSB0aWVycmEsIHkgbm8gaGEgdnVlbHRvIGEgYmFqYXIgZGVzZGUgZW50b25jZXMuIENhbWJpYXIgZGVqYSBjb24gaGFtYnJlIGEgdW4gY2FtYmlhbnRlLCB5IEhhcnJvdyBsbGV2YSB0cmVpbnRhIGHDsW9zIGNvbiBoYW1icmUuIMOJbCBsbGVnw7MgYSB0aWVycmEgZGVzZGUgZXNlIGJhcmNvLiBMYSBtYXlvcsOtYSBkZSBsb3MgcXVlIGliYW4gYSBib3JkbyBuby4gTnVuY2EgaGEgZGljaG8gY8OzbW8sIHkgZGVzZGUgZW50b25jZXMgbnVuY2EgaGEgZGVqYWRvIHVuIHBsYXRvIHNpbiB0ZXJtaW5hci4iXX0="
    }
   ],
   "facts": [
@@ -24277,9 +24433,21 @@
    [
     "Tripulaciones",
     "las manadas"
+   ],
+   [
+    "Bandera",
+    "ninguna"
+   ],
+   [
+    "En el cartel del Consejo",
+    "no"
    ]
   ],
-  "gloss": "Harrow Mane"
+  "gloss": "Harrow Mane",
+  "epigraph": {
+   "quote": "Siéntese, capitán. Yo como primero. Después vemos qué clase de anfitrión ha sido usted.",
+   "by": "Harrow Melena, a bordo de un mercante tomado"
+  }
  },
  "the-registrar": {
   "title": "El Registrador",
@@ -24893,14 +25061,32 @@
  },
  "petra-sallow": {
   "title": "Petra Sauce, \"Cuchillo Viejo\"",
-  "subtitle": "Forajidos de las islas",
-  "summary": "Jefa de los Desolladores: ex-Cazadores despojados de su insignia y convertidos en cazadores furtivos, a quienes ningún Logia decente nombra.",
+  "subtitle": "La vergüenza de los Cazadores",
+  "summary": "Jefa de los Desolladores: ex-Cazadores despojados de su insignia y convertidos en cazadores furtivos, a quienes ninguna Logia decente nombra. Los perros se callan cuando ella entra a un patio.",
   "sections": [
    {
     "title": "Panorama",
     "paragraphs": [
-     "Petra [[Sauce|Sallow]], \"Cuchillo Viejo\", dirige a los Desolladores: [[ex-Cazadores|ex-Hunters]] despojados de su insignia y convertidos en cazadores furtivos, que despiezan bestias protegidas y venden las partes a través de la Resaca.",
-     "Ningún [[Logia|Lodge]] decente los nombra. Todos las [[Logias|Lodges]] saben quiénes son."
+     "Petra [[Sauce|Sallow]], \"Cuchillo Viejo\", dirige a los Desolladores: [[ex-Cazadores|ex-Hunters]] despojados de su insignia y convertidos en cazadores furtivos, que despiezan bestias protegidas y venden las partes a través de la [[Resaca|Undertow]].",
+     "Ninguna [[Logia|Lodge]] decente los nombra. Todas las Logias saben quiénes son."
+    ]
+   },
+   {
+    "title": "Los Desolladores",
+    "paragraphs": [
+     "Los Desolladores trabajan en las Tierras Salvajes y en las Tierras de Huesos, donde están las bestias protegidas y las Logias son pocas. Despiezan progenie de los Señores Salvajes y especies protegidas por el hueso de señor: cuerno, cuero y dientes que valen cientos de [[Anclas|Anchors]] a través de la Resaca, y más en la [[Subasta Callada|Quiet Auction]]. Su señal es un gancho de desollar, y por eso los desolladores honrados de las balleneras del hielo quieren que les devuelvan el nombre."
+    ]
+   },
+   {
+    "title": "La rareza",
+    "paragraphs": [
+     "Las bestias la conocen. Los perros se callan cuando Petra Sauce entra a un patio, los caballos se van al fondo de sus establos, y los pájaros de un mercado de las Tierras Salvajes dejan de hablar todos a la vez. Los [[Cazadores|Hunters]] que sirvieron con ella antes de que la despojaran dicen que entonces no era así. A ella parece servirle."
+    ]
+   },
+   {
+    "title": "El Sello en la cadena",
+    "paragraphs": [
+     "El [[Sello|Sigil]] de un Cazador está atado a quien lo lleva, y una vez que una Logia despoja a su Cazador, el Sello se vuelve contra quien lo cargue, incluido el Cazador despojado: una mano entumecida, el estómago revuelto, un cansancio que crece con cada hora. Petra Sauce lleva el suyo colgado de una cadena al cuello de todos modos, todos los días, y trabaja así. Las Logias nunca han decidido si es orgullo, penitencia o una advertencia para los Desolladores sobre lo que ella es capaz de aguantar."
     ]
    },
    {
@@ -24908,6 +25094,11 @@
     "paragraphs": [
      "“Cuchillo Viejo se quedó con su Sello cuando se lo quitaron. Lo lleva colgado de una cadena, y ha aprendido a aguantar el dolor.” (un Intendente de una Logia)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIHJhcmV6YToqKiB0b2RvIFtbU2XDsW9yIFNhbHZhamV8U2F2YWdlIExvcmRdXSBjdXlhIHByb2dlbmllIFBldHJhIGhhIGRlc3BpZXphZG8gY29ub2NlIHN1IG9sb3IsIHkgdGFtYmnDqW4gbG8gY29ub2NlIGNhZGEgYmVzdGlhIGRlIHN1IHBhw61zLiBMb3MgU2XDsW9yZXMgc29uIHBhY2llbnRlczogbm8gbGEgY2F6YW4sIHkgbm8gbGEgcGVyZG9uYW4uIEVsIGTDrWEgcXVlIGVudHJlIGEgbGFzIFtbVGllcnJhcyBTYWx2YWplc3xXaWxkc11dIHNpbiBzdXMgW1tEZXNvbGxhZG9yZXN8RmxlbnNlcnNdXSBhbHJlZGVkb3IsIGFsZ28gdmEgYSB2ZW5pciBwb3IgZWxsYSwgeSBsbyBzYWJlLiBQb3IgZXNvIGxvcyBEZXNvbGxhZG9yZXMgbnVuY2Egc2Ugc2VwYXJhbiwgeSBwb3IgZXNvIGxlcyBwYWdhIGVsIGRvYmxlIGRlIGxvIHF1ZSBwYWdhcsOtYSBjdWFscXVpZXIgW1tMb2dpYXxMb2RnZV1dLiJdfQ=="
    }
   ],
   "facts": [
@@ -24918,9 +25109,25 @@
    [
     "Conocida como",
     "[[Cuchillo Viejo|Old Knife]]"
+   ],
+   [
+    "Trabaja en",
+    "las [[Tierras Salvajes|Wilds]] y las [[Tierras de Huesos|Bonewilds]]"
+   ],
+   [
+    "Señal",
+    "un gancho de desollar"
    ]
   ],
-  "gloss": "\"Old Knife\" Petra Sallow"
+  "gloss": "\"Old Knife\" Petra Sallow",
+  "aliases": [
+   "Petra Sauce",
+   "Cuchillo Viejo"
+  ],
+  "epigraph": {
+   "quote": "Protegido es una palabra para la gente que no alcanza.",
+   "by": "Petra Sauce, \"Cuchillo Viejo\""
+  }
  },
  "ninthalarion": {
   "title": "Ninthalarion",

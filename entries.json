@@ -35985,7 +35985,7 @@
   "category": "outlaws",
   "region": "All regions",
   "subtitle": "A black pearl in your cup",
-  "summary": "A floating black-market auction of relics and drowned wonders, by invitation only, never once raided. The invitation is a black pearl dropped in your cup.",
+  "summary": "A floating black-market auction of relics and drowned wonders, by invitation only, never once raided. The invitation is a black pearl dropped in your cup, and a seat cannot be bought.",
   "sections": [
    {
     "title": "Overview",
@@ -35999,20 +35999,73 @@
     ]
    },
    {
+    "title": "The Hushmaster",
+    "paragraphs": [
+     "The Hushmaster is masked, speaks softly, and is never the same height twice. Nobody knows who keeps the peace in the room. The favorite rumor is the Whispering Current, the sea-folk’s own underworld, and nobody has ever tested it."
+    ]
+   },
+   {
+    "title": "The lots",
+    "paragraphs": [
+     "What sells at the Quiet Auction is what sells nowhere else: stolen memory-pearls, which are sold only there; Orka daemon-masks, which fetch more than a hundred Orsals; Lord-bone from the Flensers, sacred things from the Ninth Shovel, and relics that should have stayed drowned. A seat cannot be bought. That is the point."
+    ]
+   },
+   {
+    "title": "The black pearl",
+    "paragraphs": [
+     "A black pearl is worth a thousand Anchors and up on any honest market, and it is also the invitation. Collectors who buy one tend to wonder, afterward, whose cup it was meant for."
+    ]
+   },
+   {
+    "title": "The first sale",
+    "paragraphs": [
+     "The first sale was in 126 EC, in a Goldwind cellar, and only one lot was sold: a single Orka mask. Nobody has ever learned who sold it."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“The Hushmaster has sold the same drowned crown three times, to three buyers, and none of them has complained.” (a Varan Port fence)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkJyaWtrbydzIGdyaW5uaW5nIG1hc2suKiogVGhlIEdyaW5uaW5nIEtuaWZlJ3MgbWFzayBoYXMgYmVlbiBzb2xkIGZvdXIgdGltZXMgYXQgdGhlIFF1aWV0IEF1Y3Rpb24gc2luY2UgMTYwIEVDLiBJdCBkb2VzIG5vdGhpbmcuIEV2ZXJ5IGJ1eWVyIHdhcyBiZXRyYXllZCBieSBzb21lb25lIGNsb3NlIHdpdGhpbiB0aGUgeWVhciwgYW5kIHNvbGQgaXQgb24uIiwgIioqVGhlIHNpbHZlciBsb3QuKiogQSBQb2NjaGluIGNhcmF2YW4gYm91Z2h0IGEgXCJzaWx2ZXIgbG90XCIgYXQgdGhlIFF1aWV0IEF1Y3Rpb246IEZhaXJob3BlJ3MgbWFub3Igc2lsdmVyLCBvdXQgb2YgdGhlIFN0aWxsZ3JlZW4uIEhhbGYgdGhlIGNhcmF2YW4gaGFzIHN0YXJ0ZWQgaHVtbWluZy4iXX0="
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Run by",
+    "the Hushmaster"
+   ],
+   [
+    "Invitation",
+    "a black pearl dropped in your cup"
+   ],
+   [
+    "Rules",
+    "no names, no blades, no refunds"
+   ],
+   [
+    "Payment",
+    "dark glass, coin, or favors"
+   ],
+   [
+    "First sale",
+    "126 EC, in a Goldwind cellar"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
    "varan-port",
    "undertow",
    "zalkareth",
-   "vice-and-the-black-market"
+   "vice-and-the-black-market",
+   "whispering-current",
+   "orka",
+   "petra-sallow"
   ],
   "illustration": {
    "src": "assets/atlas-scenes/quiet-auction-v3-960.webp",
@@ -36022,6 +36075,10 @@
    "height": 1024,
    "alt": "A dripping sea relic is raised for bids at a lanternlit auction aboard ship.",
    "caption": "A dripping sea relic is raised for bids at a lanternlit auction aboard ship."
+  },
+  "epigraph": {
+   "quote": "No names, no blades, no refunds.",
+   "by": "the three rules of the Quiet Auction"
   },
   "translations": {
    "es": "complete"
@@ -36033,13 +36090,26 @@
   "category": "outlaws",
   "region": "All regions",
   "subtitle": "Pamphlets in Ironfort, tolls on the sea-road",
-  "summary": "In the north: monarchists who would invite the Imperium back on terms, and a veteran racket on the sea-road.",
+  "summary": "In the north: gentry monarchists who would invite the Imperium back on terms, and a racket of decorated veterans who take a Tide a mast on the sea-road.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The Returned Crown",
     "paragraphs": [
-     "The Returned Crown are Frontier monarchists who would invite the Imperium back \"on honorable terms.\" Their pamphlets keep appearing in Ironfort, and nobody has found the printers.",
-     "The Tollmen are a veteran racket on the sea-road under Brann Fessick, \"the Tollmaster.\""
+     "The Returned Crown are gentry monarchists of the Frontier who would invite the Imperium back \"on honorable terms\". They meet in fine parlors, not in cellars, and the docks call it treason with good manners, and better funding than good manners usually get.",
+     "Their pamphlets keep turning up in Ironfort, on chapel doors and in the bottoms of fish crates, and the Frontier is not amused. Nobody has found the printers. Even a tithe-farmer’s heir has been seen reading them, which the Frontier finds less amusing still."
+    ]
+   },
+   {
+    "title": "The Tollmen",
+    "paragraphs": [
+     "The Tollmen are decorated veterans running a \"protection\" racket on the sea-road from Ironfort to Stormreach. They are organized, disciplined, and genuinely convinced the Council owes them for the war it never paid out, and they collect it a Tide at a time.",
+     "Their master is Brann Fessick, \"the Tollmaster\": one-legged, medalled, and unfailingly polite."
+    ]
+   },
+   {
+    "title": "Paying the toll",
+    "paragraphs": [
+     "The toll is a Tide a mast, every passage. A ship that pays gets a brass toll-token nailed to her mainmast, and the token is honored the length of the sea-road for that run. A ship that does not pay gets a second visit, and the Tollmaster is just as polite the second time."
     ]
    },
    {
@@ -36048,15 +36118,38 @@
     "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBPc3RyZWwgbGVkZ2Vycy4qKiBUaGUgR2F0ZS1UaXRoZSBob3VzZSdzIGJvb2tzIGFyZSBub3QgYWxsIHRoZSBDb3VuY2lsJ3MuIFRoZSBWYW50cmV5IGhvdXNlIGtlZXBzIGEgYnJlYWthZ2UgbGVkZ2VyLCBhbmQgdGhhdCBsZWRnZXIgc2hpcHMgb25lIERhcmxhdGggc3RvbmUgaW4gdHdlbHZlIG5vcnRoIHVuZGVyIHRoZSBPc3RyZWwgc2VhbCwgdG8gdGhlIFJhbmthciBDb3Jwb3JhdGlvbi4gVGhlIHBheW1lbnQgY29tZXMgYmFjayBpbiBrb2hydmFscywgd2hpY2ggQWxkb3VzIE9zdHJlbCB3YXNoZXMgYWxvbmcgd2l0aCBKYW51cyBSdW5lJ3MgTGVnaW9uIG1vbmV5LiBUaGUgQ291bmNpbCBoYXMgYW4gYXVkaXQgc2NoZWR1bGVkIGZvciAxNzYgRUMgdGhhdCB0aGUgT3N0cmVsIGJvbmQgaW50ZW5kcyB0byBwYXNzLiIsICIqKlRoZSBSZXR1cm5lZCBDcm93biBpcyBhbiBpbXBlcmlhbCBwbGFudC4qKiBUaGUgcGFtcGhsZXRzIGFyZSByZWFsLCBhbmQgc29tZSBvZiB0aGUgbWVuIHdobyB3cm90ZSB0aGVtIG1lYW4gd2VsbC4gVGhlIHBhcGVyIGFuZCB0aGUgcHJpbnRpbmcgcHJlc3Mgd2VyZSBib3VnaHQgd2l0aCBSYW5rYXIgbW9uZXkgcm91dGVkIHRocm91Z2ggdGhlIElyb25mb3J0IGNoYW5kbGVycywgYW5kIHRoZSBJbXBlcml1bSdzIGFnZW50LCBKYW51cyBSdW5lLCBoYXMgYmVlbiBzZWVuIGF0IHRoZSBJcm9uZm9ydCBxdWF5IHVuZGVyIGEgZGlmZmVyZW50IG5hbWUuIiwgIioqU2VjcmV0OioqIGZvciB0aHJlZSB5ZWFycywgRGFybGF0aCdzIHN0b25lcyBoYXZlIHJlYWNoZWQgQWhsZ2Ftb3JhIG9uZSBpbiB0d2VsdmUgZmV3ZXIgdGhhbiBEYXJsYXRoJ3MgeWllbGRzIHNob3VsZCBnaXZlLiBUaGUgbWlzc2luZyBzdG9uZSBpcyB0aGUgb25lIFZhbnRyZXkncyBicmVha2FnZSBsZWRnZXIgZW50ZXJzIGFzIGJyb2tlbiBhbmQgc2VuZHMgbm9ydGggdW5kZXIgT3N0cmVsJ3Mgc2VhbCB0byBSYW5rYXIgKFZvbHVtZSBYWEkpLiBBaGxnYW1vcmEncyBMYW1wLUNvdW5jaWwga25vd3MgdGhlIHNob3J0ZmFsbCBhbmQgbm90IHRoZSBjYXVzZSwgYW5kIGl0IHN1c3BlY3RzIHRoZSBDb3VuY2lsIG9mIHRoZSBDaGFydGVkIElzbGVzLiIsICIqKlNlY3JldDoqKiB0aGUgUmV0dXJuZWQgQ3Jvd24gcGFtcGhsZXRzIGluIElyb25mb3J0IGFyZSBzZXQgaW4gYSBCcmFubm9jayB0eXBlZmFjZS4gVGhlIHByZXNzIHRoYXQgcHJpbnRzIHRoZW0gd2FzIGJ1aWx0IGluIEJyYW5ub2NrIGFuZCBzaGlwcGVkIHNvdXRoIGluIHBpZWNlcywgcGFpZCBmb3Igd2l0aCBSYW5rYXIgbW9uZXkgdGhyb3VnaCB0aGUgSXJvbmZvcnQgY2hhbmRsZXJzICh0aGUgUmVnaW9uYWwgR2F6ZXR0ZWVyKS4iXX0="
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Where",
+    "the Northern Frontier"
+   ],
+   [
+    "The Returned Crown",
+    "gentry monarchists; pamphlets in Ironfort"
+   ],
+   [
+    "The Tollmen",
+    "veterans on the sea-road, Ironfort to Stormreach"
+   ],
+   [
+    "The toll",
+    "1 Tide a mast, every passage"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
    "assios-and-the-wider-world",
    "ironfort",
    "undertow",
-   "talk-of-175-ec"
+   "talk-of-175-ec",
+   "stormreach",
+   "northern-frontier"
   ],
+  "epigraph": {
+   "quote": "A Tide a mast, captain. The Council owes us a great deal more than that. We are only asking you for a little of it.",
+   "by": "Brann Fessick, \"the Tollmaster\""
+  },
   "translations": {
    "es": "complete"
   }
@@ -36263,16 +36356,43 @@
   "category": "outlaws",
   "region": "All regions",
   "subtitle": "Freedom-fighters or criminals",
-  "summary": "The Southern Rebels, the Reclaimers, and the Chainbreakers: freedom-fighters or criminals, depending on who you ask.",
+  "summary": "The Southern Rebels, the Reclaimers, the Chainbreakers, and the Verdant Pact: freedom-fighters or criminals, depending on who you ask, and not all of them want the same thing.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Ask which",
     "paragraphs": [
-     "The Southern Rebels: the broad uprising of the south, heirs of the Great Slave Rebellion.",
-     "The Reclaimers: they want the south back, and invoke Yaxqel, the First Walker.",
-     "The Chainbreakers: they free the enslaved, and are not universally villains.",
-     "The Verdant Pact: the green militants who defend the Wilds' oldest country with their lives.",
+     "The south burns slowly, and not all its fires want the same thing. *The Southern Rebels* is less a movement than an umbrella: the heirs of the Great Slave Rebellion, united only by the conviction that the south has been wronged. Under it, the movements pull in very different directions: abolition, reconquest, piracy, independence, vengeance. Some cells are idealists. Some are somebody else’s pawns.",
      "Depending on who you ask, they are freedom-fighters or criminals."
+    ]
+   },
+   {
+    "title": "The Reclaimers",
+    "paragraphs": [
+     "The Reclaimers are the native reconquest: the radical fringe of the tribes and Confederacies, who want the one thing the negotiators will not demand, which is the south back. Where the Confederacies bargain, the Reclaimers make war on the colonists, the miners, and the tyrant-houses, riding war-saurians out of the deep Wilds. They invoke Yaxqel and the ancestors, and they do not recognize the Council’s right to grant a single acre of their world. They are at war with the Ninth Shovel too, over the doors it opens."
+    ]
+   },
+   {
+    "title": "The Chainbreakers",
+    "paragraphs": [
+     "The Chainbreakers free the unfree. They strike the slaver-rings, the Krysta-mines, and the tyrant-houses, burn the ledgers, and break the collars, and they are at once the most sympathetic of the southern movements and among the most ruthless: heroes to the enslaved, terrorists to the tyrant-houses. Many of them wear the snapped iron collar of Sevrin the Chainbreaker."
+    ]
+   },
+   {
+    "title": "The Verdant Pact",
+    "paragraphs": [
+     "The Verdant Pact is the green militancy: wood elves, druids of Ilis, and certain tribes sworn to defend the Wilds from those who would strip them. They sabotage loggers, miners, and slavers alike, and their loyalty is to the land, not to any cause of mortals."
+    ]
+   },
+   {
+    "title": "The Crimson Legion",
+    "paragraphs": [
+     "The most organized and most dangerous of the southern armed movements is none of these. The Crimson Legion holds the Orka ruins of Golgarma: ex-Hunters, ex-Armada, deserters, and true believers who mean to purge the islands’ corruption by force, and who revere a horned, tailed woman as something near a goddess. The other movements want nothing to do with it, and say so."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“A Chainbreaker will free you and then ask you to fight. A Reclaimer will ask you first where your grandmother was born.” (a Jakupur river-pilot)"
     ]
    },
    {
@@ -36281,7 +36401,20 @@
     "secret": "eyJwYXJhZ3JhcGhzIjogWyI5LiAqKlRoZSBPcnVtYSBhbmQgU2lzdGVyIFNtb2tlLioqICoqTHVtYWkgT2tvbmphLCBcIlNpc3RlciBTbW9rZSxcIioqIG9mIHRoZSBCbGFja2xlYWYgUnVubmVycywgaXMgVmV5YW5pIE9ydW1hJ3MgbmllY2UuIFRoZSBPcnVtYSBjYW5vZXMgY2FycnkgdGhlIGluZGVudHVyZWQgd29ya2VycyB0aGUgUnVubmVycyBmcmVlIG91dCBvZiB0aGUgQ29tcGFueSB0b3ducywgdXByaXZlciwgdG8gQ29uZmVkZXJhY3kgdmlsbGFnZXMgdGhhdCBoaWRlIHRoZW0uIElmIHRoZSBDb21wYW55IHByb3ZlcyBpdCwgaXQgaGFzIGl0cyBwcmV0ZXh0IHRvIHNlaXplIHRoZSBOaW5lIE1vdXRocywgYW5kIHRoZSByaXZlci1nb2xkIHdpdGggaXQuIl19"
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Where",
+    "the Southern Wilds and the south"
+   ],
+   [
+    "Heirs of",
+    "the Great Slave Rebellion"
+   ],
+   [
+    "Gods invoked",
+    "Sevrin the Chainbreaker; Yaxqel, the First Walker"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -36292,7 +36425,10 @@
    "talk-of-175-ec",
    "zalkareth",
    "chainbreakers",
-   "verdant-pact"
+   "verdant-pact",
+   "crimson-legion",
+   "golgarma",
+   "ilis"
   ],
   "illustration": {
    "src": "assets/atlas-scenes/southern-movements-960.webp",
@@ -36302,6 +36438,10 @@
    "height": 1024,
    "alt": "Dockworkers argue beside rival broadsides as a patrol enters the harbor street at dawn.",
    "caption": "Dockworkers argue beside rival broadsides as a patrol enters the harbor street at dawn."
+  },
+  "epigraph": {
+   "quote": "In the south, \"rebel\" means nothing until you ask which.",
+   "by": "a saying of the southern ports"
   },
   "translations": {
    "es": "complete"
@@ -39138,7 +39278,7 @@
   "category": "outlaws",
   "region": "The Sea",
   "subtitle": "Appetite under no flag",
-  "summary": "The reaver-lord of the wolf-pack crews too brutal even for the Last Smile.",
+  "summary": "The reaver-lord of the wolf-packs, the crews too brutal even for the Last Smile: all appetite where she is all charisma, and a man who eats at his victims’ tables before he decides what to do with them.",
   "sections": [
    {
     "title": "Overview",
@@ -39148,10 +39288,34 @@
     ]
    },
    {
+    "title": "The wolf-packs",
+    "paragraphs": [
+     "The wolf-packs are not a fleet but a hunt: five to nine low, fast cutters that run a ship down together over days, taking turns at her so her crew never rests, and closing in at night. They are crews of every people, and more orc crews every year, which is why Grogar the Relentless hates him. Hollowkey does not welcome them. They come anyway."
+    ]
+   },
+   {
+    "title": "The strangeness",
+    "paragraphs": [
+     "Harrow Mane eats first. When his packs take a ship, he goes to the captain’s cabin and eats whatever is on the captain’s table, all of it, slowly, while the crew wait on deck in the dark. The survivors say that what happens to them afterward depends on how good the meal was, and in the south the advice to a captain who sees the packs coming is to set a good table.",
+     "There is a ridge of grey pelt down his spine and up the back of his neck, which is where the name comes from, and his eyes catch the lamplight like a dog’s."
+    ]
+   },
+   {
+    "title": "Not on the poster",
+    "paragraphs": [
+     "The Council’s poster does not carry him. Ask a Council clerk why, and you will be told that a bounty is for a man who might be brought in alive."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“Harrow Mane doesn't fly a flag. He says the sea can tell it's him by the wake.” (a Hollowkey drift-trader)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBzdHJhbmdlbmVzczoqKiBIYXJyb3cgTWFuZSBpcyBhIHNoaWZ0ZXIsIHdpdGggYSB3b2xmJ3MgdG9vdGggaW4gdGhlIGJsb29kLCBhbmQgaGUgaXMgdGhlIHRoaW5nIGV2ZXJ5IHNoaWZ0ZXIgZmFtaWx5IGZlYXJzOiB0aGUgb25lIHdobyBjb3VsZCBub3QgYnJpbmcgdGhlIGJlYXN0IGJhY2sgZG93bi4gSGUgbGV0IGl0IHVwIGF0IGVsZXZlbiwgb24gYSByZWZ1Z2VlIHNoaXAgYmxvd24gb2ZmIHRoZSBDcm93biBSb3V0ZSB0aGF0IHJhbiBvdXQgb2YgZm9vZCB3ZWVrcyBmcm9tIGxhbmQsIGFuZCBpdCBoYXMgbm90IGdvbmUgZG93biBzaW5jZS4gU2hpZnRpbmcgbGVhdmVzIGEgc2hpZnRlciBodW5ncnksIGFuZCBIYXJyb3cgaGFzIGJlZW4gaHVuZ3J5IGZvciB0aGlydHkgeWVhcnMuIEhlIGNhbWUgYXNob3JlIGZyb20gdGhhdCBzaGlwLiBNb3N0IG9mIHRoZSBwZW9wbGUgYWJvYXJkIGRpZCBub3QuIEhlIGhhcyBuZXZlciBzYWlkIGhvdywgYW5kIGhlIGhhcyBuZXZlciBzaW5jZSBsZWZ0IGEgcGxhdGUgdW5maW5pc2hlZC4iXX0="
    }
   ],
   "facts": [
@@ -39162,6 +39326,14 @@
    [
     "Crews",
     "the wolf-packs"
+   ],
+   [
+    "Flag",
+    "none"
+   ],
+   [
+    "On the Council’s poster",
+    "no"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39170,8 +39342,17 @@
    "free-tide",
    "seren-blackheart-the-last-smile",
    "most-wanted",
-   "hollowkey"
-  ]
+   "hollowkey",
+   "grogar-the-relentless",
+   "shifters"
+  ],
+  "epigraph": {
+   "quote": "Sit down, captain. I’ll eat first. Then we’ll see what kind of host you’ve been.",
+   "by": "Harrow Mane, aboard a taken merchantman"
+  },
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "the-registrar",
@@ -39947,7 +40128,7 @@
   "category": "outlaws",
   "region": "All regions",
   "subtitle": "The Hunters’ shame",
-  "summary": "Leader of the Flensers: badge-stripped ex-Hunters turned poachers, whom no decent Lodge will name.",
+  "summary": "Leader of the Flensers: badge-stripped ex-Hunters turned poachers, whom no decent Lodge will name. Dogs go quiet when she walks into a yard.",
   "sections": [
    {
     "title": "Overview",
@@ -39957,10 +40138,33 @@
     ]
    },
    {
+    "title": "The Flensers",
+    "paragraphs": [
+     "The Flensers work the Wilds and the Bonewilds, where the protected beasts are and the Lodges are thin. They butcher Savage Lord progeny and protected kinds for Lord-bone: horn, hide, and teeth that fetch hundreds of Anchors through the Undertow, and more at the Quiet Auction. Their sign is a flensing hook, which is why the honest whaling-flensers of the ice want their name back."
+    ]
+   },
+   {
+    "title": "The strangeness",
+    "paragraphs": [
+     "Beasts know her. Dogs go quiet when Petra Sallow walks into a yard, horses back into the far end of their stalls, and the birds of a Wilds market stop talking all at once. Hunters who served beside her before the stripping say it was never like that then. She seems to find it useful."
+    ]
+   },
+   {
+    "title": "The Sigil on the chain",
+    "paragraphs": [
+     "A Hunter’s Sigil is bearer-bound, and once a Lodge strips its Hunter it turns on whoever carries it, the stripped Hunter included: a numb hand, a sick stomach, a weariness that grows by the hour. Petra Sallow wears hers on a chain at her throat anyway, every day, and works through it. The Lodges have never decided whether that is pride, penance, or a warning to the Flensers about what she can stand."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“Old Knife kept her Sigil when they stripped her. She wears it on a chain, and she has learned to stand the pain.” (a Lodge Quartermaster)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBzdHJhbmdlbmVzczoqKiBldmVyeSBTYXZhZ2UgTG9yZCB3aG9zZSBwcm9nZW55IFBldHJhIGhhcyBjdXQgdXAga25vd3MgaGVyIHNtZWxsLCBhbmQgc28gZG9lcyBldmVyeSBiZWFzdCBpbiBpdHMgY291bnRyeS4gVGhlIExvcmRzIGFyZSBwYXRpZW50OiB0aGV5IGRvIG5vdCBodW50IGhlciwgYW5kIHRoZXkgZG8gbm90IGZvcmdpdmUgaGVyLiBUaGUgZGF5IHNoZSB3YWxrcyBpbnRvIHRoZSBXaWxkcyB3aXRob3V0IGhlciBGbGVuc2VycyBhcm91bmQgaGVyLCBzb21ldGhpbmcgd2lsbCBjb21lIGZvciBoZXIsIGFuZCBzaGUga25vd3MgaXQuIEl0IGlzIHdoeSB0aGUgRmxlbnNlcnMgbmV2ZXIgc3BsaXQgdXAsIGFuZCB3aHkgc2hlIHBheXMgdGhlbSB0d2ljZSB3aGF0IGFueSBMb2RnZSB3b3VsZC4iXX0="
    }
   ],
   "facts": [
@@ -39971,6 +40175,14 @@
    [
     "Known as",
     "Old Knife"
+   ],
+   [
+    "Works",
+    "the Wilds and the Bonewilds"
+   ],
+   [
+    "Sign",
+    "a flensing hook"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39982,8 +40194,18 @@
    "great-hunter-crews",
    "undertow",
    "most-wanted",
-   "sigil"
-  ]
+   "sigil",
+   "savage-lords",
+   "bonewilds",
+   "quiet-auction"
+  ],
+  "epigraph": {
+   "quote": "Protected is a word for people who can’t reach it.",
+   "by": "\"Old Knife\" Petra Sallow"
+  },
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "ninthalarion",
