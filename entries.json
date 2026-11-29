@@ -26127,7 +26127,7 @@
    {
     "title": "Overview",
     "paragraphs": [
-     "The pantheon of the imperials and the Council's peoples, by alignment. Most islanders are practical polytheists: a fisherman thanks Okram, fears Mhavros, respects Lilim, and pours a cup for Cael at festival, and sees no contradiction. Gods marked with a month are the patrons of the Charter calendar (Part Five)."
+     "The pantheon of the imperials and the Council’s peoples, by alignment. Most islanders are practical polytheists: a fisherman thanks Okram, fears Mhavros, respects Lilim, and pours a cup for Cael at festival, and sees no contradiction. Ten of the gods are also the patrons of the Charter calendar’s months, below."
     ]
    },
    {
@@ -26143,9 +26143,85 @@
    {
     "title": "The gods of the months",
     "paragraphs": [
-     "The Charter calendar names each month for a god and the part of life that god keeps (Volume XV).",
-     "| Month | God | Keeps | Season | |"
-    ]
+     "The Charter calendar names each month for a god and the part of life that god keeps."
+    ],
+    "table": {
+     "headers": [
+      "Month",
+      "God",
+      "Keeps",
+      "Season"
+     ],
+     "rows": [
+      [
+       "Eo",
+       "Eo of Hearth and Home",
+       "Family, the house, beginnings",
+       "Closed Water"
+      ],
+      [
+       "Eliol",
+       "Eliol of Chart and Star",
+       "Learning, finding your way",
+       "Closed Water"
+      ],
+      [
+       "Ezra",
+       "Ezra of Mast and Sail",
+       "Setting out, courage",
+       "Open Water"
+      ],
+      [
+       "Liora",
+       "Liora of Heart and Hand",
+       "Love and friendship, desire",
+       "Open Water"
+      ],
+      [
+       "Rhor",
+       "Rhor of Net and Anvil",
+       "Work and craft",
+       "Fair Water"
+      ],
+      [
+       "Idel",
+       "Idel of Coin and Cargo",
+       "Trade and fortune",
+       "Fair Water"
+      ],
+      [
+       "Veriden",
+       "Veriden of Truth and Justice",
+       "Oaths, courts, honesty",
+       "Fair Water"
+      ],
+      [
+       "Halvenir",
+       "Halvenir of Salt and Harvest",
+       "Plenty, and keeping it",
+       "Storm Water"
+      ],
+      [
+       "Memnara",
+       "Memnara of Bell and Remembrance",
+       "The dead and the drowned",
+       "Storm Water"
+      ],
+      [
+       "Okram",
+       "Okram of Harbor and Rest",
+       "Coming home, rest",
+       "Closed Water"
+      ],
+      [
+       "The Still Days",
+       "no god",
+       "Five days with no god",
+       "Deep winter"
+      ]
+     ],
+     "caption": "The ten months of the Charter year, and the Still Days"
+    }
    },
    {
     "title": "Game Master’s secrets",
@@ -26166,7 +26242,10 @@
    "abyssara-the-black-below",
    "concord",
    "hask-the-red-hand"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "green-fire",
@@ -28645,7 +28724,10 @@
    "dwarves",
    "orcs",
    "goblinoids"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "pyraxis-the-unbowed-flame",
@@ -28852,7 +28934,10 @@
    "memnara-the-unbroken-thread",
    "daelhir",
    "hearth-customs"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "rhor",
@@ -29195,7 +29280,10 @@
    "noble-houses",
    "green-fire",
    "quiet-door"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "skaia",
@@ -29375,7 +29463,10 @@
    "below",
    "field-mine-and-herd",
    "quiet-door"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "sruth-the-whisper-in-coin",

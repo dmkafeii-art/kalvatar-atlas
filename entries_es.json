@@ -542,6 +542,10 @@
    [
     "Fundador",
     "El Archimago Eamos"
+   ],
+   [
+    "La bahía",
+    "el Común, el Puerto Soberano, los Muelles del Centinela"
    ]
   ],
   "sections": [
@@ -4916,7 +4920,11 @@
    ],
    [
     "Señal",
-    "Anillos de cobre; hasta nueve círculos"
+    "Anillos de cobre"
+   ],
+   [
+    "Máximo de anillos",
+    "Nueve"
    ],
    [
     "Mandato obligatorio",
@@ -10083,7 +10091,7 @@
    {
     "title": "Lo que dicen los cuidadores",
     "paragraphs": [
-     "También lo montan mensajeros y jinetes de avanzada. Los precios van de 150 anclas por un ejemplar lento a 5.000 por uno de linaje campeón."
+     "También lo montan mensajeros y jinetes de avanzada. Los precios van de 150 anclas por un ejemplar lento a 5,000 por uno de linaje campeón."
     ]
    },
    {
@@ -14606,7 +14614,7 @@
      "[[Marea Carmesí|Crimson Tide]]: el capitán Bramgard, que abrió y hundió la *[[Mirada del Abismo|Gaze of Abyss]]* en las [[Fauces del Kraken|Kraken's Maw]], y su primer oficial [[Albion Tempestad|Albion Tempest]].",
      "[[Trueno Rodante|Rolling Thunder]]: los cocapitanes Uther y Gunther [[Malatormenta|Banestorm]].",
      "[[Jubiloso|Jubilant]]: el capitán Johann Faust de la Casa Faust.",
-     "La [[Última Palabra|Last Word]]: el capitán Khaz'Aimar Maa'iq, la [[Mano Negra|Blackhand]], con tres cascos bajo una mano negra abierta.",
+     "La [[Última Palabra|Last Word]]: el capitán Khaz'Aimar Maa'iq, el [[Manonegra|Blackhand]], con tres cascos bajo una mano negra abierta.",
      "[[Céfiro|Zephyr]]: Sandros Magnus.",
      "Karnivool: un barco de [[Cazadores|Hunters]] y un espectáculo ambulante a la vez, bajo el capitán y maestro de pista Avalan Grant.",
      "[[Ira de la Retribución|Retribution's Wrath]]: Reinhardt Holst, desheredado por la Casa Holst; el Oro más joven, decimoséptimo en el [[Escalafón|Ranking]].",
@@ -16731,9 +16739,116 @@
  },
  "gods-of-the-pantheon": {
   "gloss": "The Gods of the Pantheon",
-  "subtitle": "Un nombre que las islas conocen.",
+  "subtitle": "Los dioses de los pueblos del Consejo",
   "summary": "El panteón de los imperiales y de los pueblos del Consejo: cinco Dioses Mayores sobre los Dioses con Nombre, por alineamiento, y los diez dioses de los meses.",
-  "title": "Los dioses del Panteón"
+  "title": "Los dioses del Panteón",
+  "facts": [],
+  "sections": [
+   {
+    "title": "Panorama",
+    "paragraphs": [
+     "El panteón de los imperiales y de los pueblos del [[Consejo|Council]], por alineamiento. Casi todos los isleños son politeístas prácticos: un pescador le da las gracias a Okram, le teme a Mhavros, respeta a Lilim y le sirve una copa a Cael en las fiestas, y no ve ninguna contradicción. Diez de los dioses son además los patrones de los meses del calendario de la Carta, más abajo."
+    ]
+   },
+   {
+    "title": "Los Dioses Mayores",
+    "paragraphs": [
+     "Eo: la familia, la tierra, la curación, la comunidad. El año empieza en su mes.",
+     "Law, el [[Rey Sol|Sun King]]: la ley, el sol, el fuego, la purificación. El Primer Nombrador, como lo conocen sus fieles.",
+     "Skaia: los sueños, el destino, el cielo, las estrellas. Toca la pena más vieja de todas, porque cada estrella es un dios muerto.",
+     "Caos: la destrucción y la locura. El primer ser, enjaulado, al que solo le rezan los locos y los desesperados.",
+     "Mhavros: las profundidades del océano, el odio, el sufrimiento, el abismo. Señor de las cosas de Abyssara."
+    ]
+   },
+   {
+    "title": "Los dioses de los meses",
+    "paragraphs": [
+     "El calendario de la Carta le pone a cada mes el nombre de un dios y de la parte de la vida que ese dios guarda."
+    ],
+    "table": {
+     "headers": [
+      "Mes",
+      "Dios",
+      "Guarda",
+      "Estación"
+     ],
+     "rows": [
+      [
+       "Eo",
+       "Eo del Hogar y la Casa",
+       "La familia, la casa, los comienzos",
+       "[[Agua Cerrada|Closed Water]]"
+      ],
+      [
+       "Eliol",
+       "Eliol de la Carta y la Estrella",
+       "El aprendizaje, encontrar el camino",
+       "Agua Cerrada"
+      ],
+      [
+       "Ezra",
+       "Ezra del Mástil y la Vela",
+       "Zarpar, el valor",
+       "[[Agua Abierta|Open Water]]"
+      ],
+      [
+       "Liora",
+       "Liora del Corazón y la Mano",
+       "El amor y la amistad, el deseo",
+       "Agua Abierta"
+      ],
+      [
+       "Rhor",
+       "Rhor de la Red y el Yunque",
+       "El trabajo y el oficio",
+       "[[Agua Buena|Fair Water]]"
+      ],
+      [
+       "Idel",
+       "Idel de la Moneda y la Carga",
+       "El comercio y la fortuna",
+       "Agua Buena"
+      ],
+      [
+       "Veriden",
+       "Veriden de la Verdad y la Justicia",
+       "Los juramentos, los tribunales, la honestidad",
+       "Agua Buena"
+      ],
+      [
+       "Halvenir",
+       "Halvenir de la Sal y la Cosecha",
+       "La abundancia, y guardarla",
+       "[[Agua de Tormenta|Storm Water]]"
+      ],
+      [
+       "Memnara",
+       "Memnara de la Campana y el Recuerdo",
+       "Los muertos y los ahogados",
+       "Agua de Tormenta"
+      ],
+      [
+       "Okram",
+       "Okram del Puerto y el Descanso",
+       "Volver a casa, el descanso",
+       "Agua Cerrada"
+      ],
+      [
+       "Los [[Días Quietos|Still Days]]",
+       "ningún dios",
+       "Cinco días sin dios",
+       "Pleno invierno"
+      ]
+     ],
+     "caption": "Los diez meses del año de la Carta, y los Días Quietos"
+    }
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhcyB0cmVzIE1lcmthYmFzIHkgbG9zIFtbUHJpbW9nw6luaXRvc3xGaXJzdGJvcm5dXSoqIiwgIkFsIG11bmRvIG51ZXZvIHkgdmFjw61vIGxsZWfDsyBsYSBzaWd1aWVudGUgZ2VuZXJhY2nDs24gZGUgc2VyZXM6IGxvcyAqKkFuZ2VsdXMqKiwgbWlsZXMgeSBtaWxlcyBkZSBzZXJlcyBjZWxlc3RpYWxlcywgbG9zIGhpam9zIHJhZGlhbnRlcyBkZSBsYSBlcmEgZGUgbG9zIFtbUHJpbW9yZGlhbGVzfFByaW1vcmRpYWxzXV0sIGxhIGh1ZXN0ZSBkZWwgY2llbG8uICooTG9zIGRpb3NlcyBxdWUgZWwgbXVuZG8gYWRvcmEgaG95IHNvbiBkZSBsb3MgQW5nZWx1cywgYXVucXVlLCBjb21vIHNlIHZlcsOhLCBzb2xvIHVuIHJlc3RvIGRlIGVsbG9zLikqIiwgIkxvcyBBbmdlbHVzIG5vIGNhbWluYXJvbiBwb3IgbGEgam92ZW4gQXJnZW50dXM7ICoqbmF2ZWdhcm9uIHN1cyBjaWVsb3MqKiwgeSB2aXbDrWFuIGVuICoqdHJlcyBNZXJrYWJhcyoqLCBlbm9ybWVzICoqY2l1ZGFkZXMgdm9sYWRvcmFzKiosIG5hdmVzIGNlbGVzdGlhbGVzIGRlIHVuYSBiZWxsZXphIGltcG9zaWJsZSwgY2FkYSB1bmEgdW4gY2llbG8gZW4gc8OtIG1pc21hLCBmbG90YW5kbyBzb2JyZSBlbCBtdW5kbyBzaW4gdGVybWluYXI6ICoqQXJ0aGVzaWEqKiwgKipLYW5vaWkqKiB5ICoqTHVtaW5hKiouIFkgZGVzZGUgbGFzIE1lcmthYmFzIGxvcyBBbmdlbHVzIGhpY2llcm9uIGxhIGdyYW4gb2JyYSBkZWwgKipTZWd1bmRvIEXDs24sIGxhIFtbSWx1bWluYWNpw7NufEVubGlnaHRlbmluZ11dKio6ICoqbGUgZGllcm9uIGZvcm1hIGEgQXJnZW50dXMqKiwgbW9sZGVhcm9uIHN1cyBjb250aW5lbnRlcywgYXZpdmFyb24gc3VzIG1hcmVzLCBlbnZlcmRlY2llcm9uIHN1cyB0aWVycmFzIHkgKipsYSBzZW1icmFyb24gZGUgdmlkYS4qKiBEZSBlc2EgcHJpbWVyYSBzaWVtYnJhIHNhbGllcm9uIGxvcyAqKlByaW1vZ8Opbml0b3MqKjogbG9zIHB1ZWJsb3MgbWF5b3JlcyBkZWwgbXVuZG8sIGNvbiBsb3MgZ2lnYW50ZXMgYSBsYSBjYWJlemEsIGxhIHByaW1lcmEgdmlkYSBtb2xkZWFkYSBtaWVudHJhcyBzZSBtb2xkZWFiYSBlbCBwcm9waW8gbXVuZG8uIiwgIkR1cmFudGUgdW5hIGxhcmdhIGVkYWQsIGxhcyB0cmVzIE1lcmthYmFzIG5hdmVnYXJvbiBlbiBnbG9yaWEsIHkgZWwgbXVuZG8gZmxvcmVjacOzIGRlYmFqbyBkZSBlbGxhcy4iLCAiKipMYSBndWVycmEgZGUgbG9zIEFuZ2VsdXMqKiIsICJQZXJvIHRyZXMgY2llbG9zIG5vIHB1ZWRlbiBjb21wYXJ0aXIgdW4gc29sbyBjaWVsbyBwYXJhIHNpZW1wcmUuIiwgIkNhZGEgTWVya2FiYSwgYSBsbyBsYXJnbyBkZSBsYXMgbGFyZ2FzIGVkYWRlcywgc2Ugdm9sdmnDsyB1biBtdW5kbyBlbiBzw60gbWlzbWEsIHkgY2FkYSB1bmEgY3JlY2nDsyBjb24gc3UgcHJvcGlhICoqdmlzacOzbiwgc3UgcHJvcGlhIGlkZW9sb2fDrWEqKiwgc3UgcHJvcGlhIGNvbnZpY2Npw7NuIHNvYnJlIGxvIHF1ZSBBcmdlbnR1cyB5IHN1IHZpZGEgKmRlYmVyw61hbiBzZXIqLiBMYSBkaWZlcmVuY2lhIHNlIGVuZHVyZWNpw7MgZW4gZGl2aXNpw7NuOyBsYSBkaXZpc2nDs24gc2UgYWdyacOzIGVuIHJpdmFsaWRhZDsgeSBsYSByaXZhbGlkYWQsIGFsIGZpbiwgZXN0YWxsw7MgZW4gbGEgcHJpbWVyYSB5IGxhIG3DoXMgZ3JhbmRlIGRlIGxhcyBndWVycmFzIHF1ZSBlbCBtdW5kbyBoYSBjb25vY2lkbzogbGEgKipHdWVycmEgZGUgbG9zIEFuZ2VsdXMuKioiLCAiRnVlIHVuYSBndWVycmEgZGUgKmRpb3NlcyosIHBlbGVhZGEgZW4gbG9zIGNpZWxvcyBhbHRvcyBjb24gcG9kZXJlcyBxdWUgZGVqYXJvbiBjaWNhdHJpY2VzIGVuIGxhIGNyZWFjacOzbiBtaXNtYS4gRnVlIHRhbiBlbm9ybWUgeSB0YW4gdGVycmlibGUgcXVlIGxhIGh1ZXN0ZSBsdW1pbm9zYSBkZSBsb3MgQW5nZWx1cywgbWlsZXMgZGUgZWxsb3MsIHF1ZWTDsyBjYXNpIGNvbnN1bWlkYS4gKipMb3MgZGlvc2VzIGEgbG9zIHF1ZSBlbCBtdW5kbyBsZXMgcmV6YSBob3kgc29uIGFwZW5hcyBsb3Mgc29icmV2aXZpZW50ZXMqKjogdW4gcmVzdG8sIHVuIHB1w7FhZG8gZGUgdmVuY2Vkb3JlcyB5IHJlZnVnaWFkb3MgcXVlIHNhbGllcm9uIGRlIHVuYSBndWVycmEgcXVlIG1hdMOzIGEgY2FzaSB0b2RhIHN1IGVzcGVjaWUuIiwgIlkgbG9zIG11ZXJ0b3Mgbm8gZGVzYXBhcmVjaWVyb24gc2luIG3DoXMuICoqQ2FkYSBBbmdlbHVzIHF1ZSBjYXnDsyBlbiBsYSBndWVycmEgc2Ugdm9sdmnDsyB1bmEgZXN0cmVsbGEuKiogUG9yIGVzbyBlbCBjaWVsbyBub2N0dXJubyBkZSBBcmdlbnR1cyBhcmRlIGNvbiB0YW50YXM6IGNhZGEgbHV6IGZyw61hIGFsbMOhIGFycmliYSBlcyB1biBkaW9zIGNhw61kbywgdW4gY2VsZXN0aWFsIHF1ZSBubyBzb2JyZXZpdmnDsyBhIGxhIEd1ZXJyYSBkZSBsb3MgQW5nZWx1cyB5IHF1ZSBzaWd1ZSBhcmRpZW5kbyBlbiBsYSBvc2N1cmlkYWQgbXVjaG8gZGVzcHXDqXMgZGUgc3UgbXVlcnRlLiBNaXJhciBsYXMgZXN0cmVsbGFzIGVzIG1pcmFyIHVuIGNlbWVudGVyaW8gZGUgZGlvc2VzLCB5IGxvcyBkaW9zZXMgcXVlIHNvYnJldml2aWVyb24sIHF1ZSBsbyByZWN1ZXJkYW4sIG51bmNhIHRlcm1pbmFuIGRlIG9sdmlkYXJsby4gKihQb3IgZXNvIHRhbWJpw6luIGxvcyBmaWVsZXMgZGUgbGFzIGVzdHJlbGxhcyB5IGRlIGxhIG9zY3VyaWRhZCwgU2thaWEgeSBsb3Mgc3V5b3MsIHRvY2FuIGFsZ28gdGFuIHZpZWpvIHkgdGFuIHRyaXN0ZS4pKiIsICIqKkxhIGNhw61kYSBkZSBBcnRoZXNpYSwgeSBsYSBPbGVhZGEqKiIsICJMYSBndWVycmEgdGVybWluw7MgY29tbyB0ZXJtaW5hbiBlc2FzIGd1ZXJyYXM6IGNvbiB1bmEgY2HDrWRhIGRlbWFzaWFkbyBncmFuZGUgcGFyYSBzb2JyZXZpdmlybGEuIiwgIkxhICoqbcOhcyBncmFuZGUgZGUgbGFzIHRyZXMgTWVya2FiYXMgZXJhIEFydGhlc2lhKiosIGxhIG1heW9yIHkgbGEgbcOhcyBnbG9yaW9zYSBkZSBsYXMgY2l1ZGFkZXMgdm9sYWRvcmFzLCB1biBjaWVsbyBwb3IgZW5jaW1hIGRlIGxvcyBjaWVsb3MuIFkgZW4gZWwgY2F0YWNsaXNtbyBmaW5hbCBkZSBsYSBndWVycmEsICoqQXJ0aGVzaWEgY2F5w7MuKiogQWwgY2Flciwgc3UgKipuw7pjbGVvKiosIGVsIGNvcmF6w7NuIGNlbGVzdGlhbCBkZSBsYSBjaXVkYWQgbcOhcyBwb2Rlcm9zYSBkZWwgY2llbG8sICoqZXN0YWxsw7MqKiwgZW4gdW5hIGV4cGxvc2nDs24gcGFyYSBsYSBxdWUgZWwgbXVuZG8gbm8gdGVuw61hIG5vbWJyZSwgcG9ycXVlIG51bmNhIGhhYsOtYSBwYXNhZG8gbmFkYSBwYXJlY2lkby4iLCAiRXNhIGV4cGxvc2nDs24gZnVlIGxhICoqT2xlYWRhLioqIiwgIkxhIE9sZWFkYSBmdWUgdW5hIG9sYSBkZSBwb2RlciBjcmVhZG9yIGVuIGJydXRvLCBkZXNhdGFkbywgcXVlIHNlIGRlcnJhbcOzIHNvYnJlIHRvZGEgQXJnZW50dXMgeSAqKmRlc3BlcnTDsyBsYSBtYWdpYSBlbiB0b2RvKio6IGVuIGxhIHBpZWRyYSB5IGVuIGVsIG1hciwgZW4gbGFzIGJlc3RpYXMgeSBlbiBsb3MgcHVlYmxvcywgZW4gZWwgYWlyZSwgZW4gbGEgc2FuZ3JlIHkgZW4gbG9zIGh1ZXNvcyBkZWwgbXVuZG8uIEFyZ2VudHVzLCBxdWUgaGFzdGEgZW50b25jZXMgc29sbyBoYWLDrWEgc2lkbyAqaGVjaGEqLCBxdWVkw7MgKmNhcmdhZGEqOiB1biBtdW5kbyBkb25kZSBsYSBtYWdpYSBjb3Jyw61hIHBvciB0b2RhcyBsYXMgY29zYXMsIHBvcnF1ZSBlbCBjb3JhesOzbiBkZSB1biBjaWVsbyBtdWVydG8gaGFiw61hIGVzdGFsbGFkbyBzb2JyZSBlbGxhIGNvbW8gdW4gc2VndW5kbyBhbWFuZWNlciwgbcOhcyBleHRyYcOxby4iLCAiQXPDrSBlbXBlesOzIGVsICoqQ3VhcnRvIEXDs24sIGxhIEdyYW4gT2xlYWRhLCBsYSBFcmEgZGUgbG9zIE1hZ29zKio6IHVuYSBlcmEgZGUgdW4gcG9kZXIgbcOhZ2ljbyBhc29tYnJvc28geSBkZSBjYXTDoXN0cm9mZXMgYXNvbWJyb3NhcywgZW4gbGEgcXVlIGVsIG11bmRvIHNlIHRhbWJhbGXDsyBjb24gbGEgZnVlcnphIG51ZXZhIHN1ZWx0YSBwb3Igc3VzIHZlbmFzLiBZIGVzYSBlcmEgdGVybWluYXLDrWEsIGEgc3UgdmV6LCBjdWFuZG8gdW4gcmV5IGRlIGxhIGlzbGEgZGUgQXRoYXMgYWJyacOzIHVuYSBncmlldGEgaGFjaWEgbGEgcmHDrXogZW5qYXVsYWRhIGRlIHRvZGFzIGxhcyBjb3NhcywgeSBlbXBlesOzIGVsICoqW1tFw7NuIGRlIGxhIE9zY3VyaWRhZHxFb24gb2YgRGFya25lc3NdXSoqIChWb2x1bWVuIFZJSSkuIiwgIkFydGhlc2lhIG5vIGZ1ZSBsYSDDum5pY2EgY2l1ZGFkIHF1ZSBjYXnDsy4gKipLYW5vaWkqKiwgbGEgc2VndW5kYSBNZXJrYWJhLCBjYXnDsyBlbiBsYSBtaXNtYSBlcmEgc29icmUgdW5hIHRpZXJyYSBsZWphbmEsIHBlcm8gbWllbnRyYXMgbG9zIHJlc3RvcyBkZSBBcnRoZXNpYSBhbGfDum4gZMOtYSBhY3VuYXLDrWFuIHVuYSBjaXZpbGl6YWNpw7NuIChlbiBlbCBub3J0ZSBkZWwgY29udGluZW50ZSBkZSAqKkthZGV1cyoqKSwgY29uIHN1cyBncmFuZGVzIGVzdHJ1Y3R1cmFzIGxldmFudGFkYXMgb3RyYSB2ZXogY29tbyBzYWxhcyB2aXZhcywgbGEgY2HDrWRhIGRlIEthbm9paSBzb2xvICoqY29ycm9tcGnDsyoqIHRvZG8gbG8gcXVlIHRvY8OzLCB5IHB1ZHJpw7MgdG9kYSBzdSByZWdpw7NuIGhhc3RhIHZvbHZlcmxhIGVsIGNvbnRpbmVudGUgb3NjdXJvIHkgdGVtaWRvIGRlICoqS290aG11dXIqKiwgcXVlIGhveSBlbCBtdW5kbyBldml0YS4gWSAqKkx1bWluYSoqLCBsYSB0ZXJjZXJhLCAqKm5vIGNhecOzIG51bmNhKio6IHRvZGF2w61hIGZsb3RhLCBhbHRhIHkgZXNjb25kaWRhLCBlbnZ1ZWx0YSBlbiBudWJlcywgdG9ybWVudGEgeSB1biBhcnRlIGRlIG9jdWx0YW1pZW50byBtw6FzIHZpZWpvIHF1ZSBjdWFscXVpZXIgb2ZpY2lvIHF1ZSBob3kgc2UgY29ub3pjYSwgdGFuIGNvbXBsZXRhbWVudGUgb2N1bHRhIHF1ZSBzdSBwcm9waWEgZ2VudGUgbnVuY2Egc3VwbyBxdWUgZXhpc3RlIHVuIG11bmRvIGZ1ZXJhIGRlIHN1IGNhc2Egdm9sYWRvcmEsIHkgdml2ZSBjb21vIGdlbnRlIGNvbcO6biBxdWUgY3JlZSBxdWUgc3UgTWVya2FiYSBlcyB0b2RhIGxhIGNyZWFjacOzbi4gKihQYXJhIGxhcyB0aWVycmFzIGVuIHF1ZSBzZSBjb252aXJ0aWVyb24gbGFzIHRyZXMsIHkgbGEgcXVlIHRvZGF2w61hIG5hdmVnYSBlbCBjaWVsbywgdmVyIGVsIFZvbHVtZW4gVklJLCBsb3MgQ29udGluZW50ZXMgZGUgQXJnZW50dXMuKSoiXX0="
+   }
+  ]
  },
  "green-fire": {
   "title": "El Fuego Verde",
@@ -17521,9 +17636,117 @@
  },
  "patrons-of-the-peoples": {
   "gloss": "Patrons of the Peoples",
-  "subtitle": "Un nombre que las islas conocen.",
+  "subtitle": "Un dios para cada pueblo",
   "summary": "Cada pueblo honra a un patrón propio, o comparte uno, junto al panteón más amplio y la Concordia.",
-  "title": "Los patrones de los pueblos"
+  "title": "Los patrones de los pueblos",
+  "facts": [],
+  "sections": [
+   {
+    "title": "De un vistazo",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Pueblo",
+      "Patrón o fe"
+     ],
+     "rows": [
+      [
+       "Elfos",
+       "Aelthuvar, la Primera Luz, el Padre del Alba, que sacó a los elfos del [[Feérico|Faewild]]. Los elfos altos honran su rostro atado al Feérico, y los elfos de los bosques, su rostro enraizado en el mundo. Los elfos de la escarcha lo olvidaron y siguen a Vukharr, Oorah y Volvieg. Los drow guardan un tercer rostro, el [[Alba Enterrada|Buried Dawn]], la luz que bajó a la oscuridad y se quedó"
+      ],
+      [
+       "Enanos",
+       "El [[Panteón de la Forja|Forge-Pantheon]]: Durmakhâim, el Yunque de Todo (también el Temple), señor del metal, el oficio y el destino; Khazrûkk, la Deuda de [[Abajo|Below]] (también la [[Cuenta|Tally]]), dios de los rencores y del libro de cuentas que no perdona; Varganthûr, el Hogar Hondo, dios del fortín del clan"
+      ],
+      [
+       "Orcos",
+       "Gorrokar, el Colmillo Devorador, el viejo dios de la guerra de los orka, que las [[Tribus que Recuerdan|Remembering Tribes]] guardan austero y privado"
+      ],
+      [
+       "Goblinoides",
+       "El Skarn, el [[de Muchas Bocas|Many-Mouthed]]: lo pequeño y astuto sobrevive a lo grande y orgulloso. Su rostro torcido por el Feérico lo veneran los goblinoides atrapados en el Feérico"
+      ],
+      [
+       "Humanos",
+       "Los de ascendencia imperial miran a Magnus y al recuerdo de Kohr; los pueblos nativos les rezan a los Aspectos y honran a Yaxqel, el [[Primer Caminante|First Walker]], el antepasado más viejo del sur; la gente del [[Consejo|Council]] guarda la [[Concordia|Concord]]"
+      ],
+      [
+       "Medianos",
+       "Penny [[Pasoverde|Greenstep]], santa popular de la suerte y de la mesa bien puesta, con Eo, [[Hermano Perro|Brother Dog]] y Castellyn"
+      ],
+      [
+       "Gnomos",
+       "Tik, la [[Chispa que Trastea|Tinkering Spark]], con Rhor y Eliol"
+      ],
+      [
+       "Gigantes y goliats",
+       "Vorthung, la Primera Corona, el dios progenitor de los gigantes; los goliats lo guardan junto a Khaurun"
+      ],
+      [
+       "Vorthani",
+       "Khaurun, el Cuádruple: la disciplina, el equilibrio, el fuego interior; compartido con los monjes de todos los pueblos"
+      ],
+      [
+       "Hombres lagarto",
+       "Sszathra, la Madre de Sangre Fría, trenzada con el [[Señor Salvaje|Savage Lord]] Ssvayuk, \"su mano viva\""
+      ],
+      [
+       "[[Dracónidos|Dragonborn]]",
+       "Tharuun, el [[Aliento|Breath]] Jurado, el dios del juramento de clan; el Vrix de los kobolds es el primo cuya escama robada rompió el juramento más viejo"
+      ],
+      [
+       "Kobolds",
+       "Vrix, el [[Bajaescama|Underscale]], astuto antepasado por debajo de los verdaderos dragones"
+      ],
+      [
+       "Pueblos alados",
+       "Aevyr, el Ala Abierta; los aethyn también honran al [[Aliento que Vaga|Breath That Wanders]], a Tramica y a Skaia"
+      ],
+      [
+       "Galven",
+       "Eirhal, el [[Relámpago Vivo|Living Lightning]], su propio dios; Badron es su dios bestia"
+      ],
+      [
+       "Cindren",
+       "Sathrun, la [[Llama Firme|Steady Flame]]; el [[Hambre que Calienta|Hunger That Warms]] es su fuego"
+      ],
+      [
+       "[[Pueblos del Coral|Coral peoples]]",
+       "Vaythra, la [[Soberana del Coral|Coral Sovereign]]; la [[Madre que Ahoga|Drowning Mother]] y las cortes; en lo hondo, Mhavros"
+      ],
+      [
+       "Liriath y florianos",
+       "Yarrowen, la Corona Enraizada; el [[Fuego Verde|Green Fire]] y la [[Corte de la Primavera|Spring Court]] (Aoifel)"
+      ],
+      [
+       "Tarvan",
+       "Ulmach, el [[Padre del Rebaño|Herd-Father]]; el [[Gigante Dormido|Sleeping Giant]] bajo las piedras erguidas; los muertos pastan en el Pastizal Sin Fin, el Maghren"
+      ],
+      [
+       "Sporrn",
+       "Hyssen, el Mantillo que Gira; la [[Puerta Callada|Quiet Door]] como abono para la vida siguiente"
+      ],
+      [
+       "Semielfos",
+       "Coriell, el de En Medio, el puente entre las dos familias"
+      ],
+      [
+       "Los [[Marcados|Marked]]",
+       "Nethis, señor de los pactos"
+      ],
+      [
+       "Pocchin",
+       "Un credo de urraca, del dios que parezca más capaz de mejorar el próximo trato"
+      ],
+      [
+       "Felinos y gente de voz",
+       "Fortura y Mishri la de Nueve Vidas; un rostro del Skarn de voz robada"
+      ]
+     ],
+     "caption": ""
+    }
+   }
+  ]
  },
  "pyraxis-the-unbowed-flame": {
   "gloss": "Pyraxis, the Unbowed Flame",
@@ -17543,11 +17766,11 @@
  },
  "quiet-door": {
   "gloss": "The Quiet Door",
-  "subtitle": "Un nombre que las islas conocen.",
-  "summary": "El Aspecto de la Muerte. Abarca: la muerte, la descomposición, la memoria, los antepasados, el paso",
+  "subtitle": "El Aspecto de la Muerte: el paso, la memoria y los antepasados",
+  "summary": "La Puerta Callada es el Aspecto de la Muerte: la muerte y la descomposición, la memoria, los antepasados y el paso. Los pueblos nativos no le temen tanto como la respetan. La muerte es una visita que siempre llega, así que uno mantiene la casa limpia.",
   "epigraph": {
-   "quote": "La puerta se abre para todos, y se cierra detrás de ellos con un ruido de pestillo. No te quedes en el marco.",
-   "by": "Un viejo elfo de la escarcha de los Sin Pintar, ante una tumba tallada en el hielo, a un niño que quería seguir a su padre"
+   "quote": "La puerta se abre para todos, y se cierra detrás de ellos con un ruido de pestillo. No te quedes parado en el marco.",
+   "by": "Una vieja elfa de la escarcha de los Sin Pintar, junto a una tumba cavada en el hielo, a un niño que quería seguir a su padre al otro lado"
   },
   "facts": [
    [
@@ -17555,15 +17778,69 @@
     "Muerte"
    ],
    [
-    "Nombres primales",
+    "Nombres primordiales",
     "Morr-Ungal, el Último Frío, el que Espera"
    ],
    [
-    "Nombres corrientes",
+    "Nombres cotidianos",
     "el Final, el Largo Sueño, el Huésped Gris"
+   ],
+   [
+    "Abarca",
+    "la muerte, la descomposición, la memoria, los antepasados, el paso"
+   ],
+   [
+    "Ofrendas",
+    "una casa limpia, y un lugar guardado para la visita"
+   ],
+   [
+    "Su gente",
+    "los pueblos nativos, los sporrn, los sepultureros, los viejos"
    ]
   ],
-  "title": "La Puerta Callada"
+  "title": "La Puerta Callada",
+  "sections": [
+   {
+    "title": "Lo que es",
+    "paragraphs": [
+     "La Puerta se abre para todos, una vez, y se cierra detrás de ellos. No es una enemiga y no regatea. Sus fieles sostienen que lo peor que se puede hacer con una muerte es hacerle trampa, y lo segundo peor, que te tome por sorpresa."
+    ]
+   },
+   {
+    "title": "Sus nombres",
+    "paragraphs": [
+     "Sus nombres primordiales son Morr-Ungal, el Último Frío y el que Espera. Junto al fuego es el Final, el Largo Sueño y el Huésped Gris."
+    ]
+   },
+   {
+    "title": "Ritos y costumbres",
+    "paragraphs": [],
+    "list": [
+     "**La casa limpia.** Una casa mantiene sus asuntos en orden, sus deudas cortas y sus peleas remendadas, porque la visita puede llegar esta noche.",
+     "**El lugar de la visita.** En una comida de funeral se pone un lugar y se deja vacío.",
+     "**El marco.** Nadie se queda parado en una puerta mientras alguien se está muriendo en la casa.",
+     "**Ceniza y Hielo.** Los chamanes invocan a sus hijos menores: la Ceniza con el Fuego, el Hielo con el Agua."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Los sporrn la honran como el abono de la vida siguiente, y son el pueblo más tranquilo de las islas ante la muerte. Los sacerdotes de Tholmar dicen que su dios lleva a los ahogados hasta la Puerta y no más allá."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“En el extremo sur algunos han vuelto a cruzarla. La Puerta no los mandó de vuelta. Ese es el problema.” (un sepulturero de Puerto Sur)",
+     "“Una vez se llevó a una niña hasta la mitad, en el hielo, y otra cosa le tenía agarrada la otra mitad. Todavía está ahí.” (una elfa de la escarcha de los Sin Pintar)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIFtbUHVlcnRhIENhbGxhZGF8UXVpZXQgRG9vcl1dKioiLCAiRW4gc2VjcmV0bywgbG9zIFtbQmFycXVlcm9zfEZlcnJ5bWVuXV0gaG9ucmFuIGEgKipsYSBQdWVydGEgQ2FsbGFkYSoqIGp1bnRvIGEgVGhvbG1hci4gVGhvbG1hciBsbGV2YSBhIGxvcyBtdWVydG9zLCBsYSBQdWVydGEgbG9zIHJlY2liZSwgeSBsYSBbW1Nhbmdyw61hfEJsZWVkXV0gZXMgbG8gcXVlIHBhc2EgY3VhbmRvIGEgbGEgUHVlcnRhIGxhIGVuZ2HDsWFuLiBMYSBbW0NvbmNvcmRpYXxDb25jb3JkXV0gbG8gbGxhbWFyw61hIGhlcmVqw61hLiBTdXMgcmV1bmlvbmVzIHNlIGhhY2VuIGJham8gbGEgbMOtbmVhIGRlIGZsb3RhY2nDs24gY29uIHVuYSBzb2xhIHZlbGEsIGVuIHNpbGVuY2lvIGhhc3RhIHF1ZSBoYWJsYSBlbCBbW1ByaW1lciBSZW1vfEZpcnN0IE9hcl1dOiBzb2xlbW5lcyB5IG9zY3VyYXMsIHVuIGZ1bmVyYWwgcG9yIGNhZGEgbm9tYnJlIHBlcmRpZG8gZGVzZGUgbGEgcmV1bmnDs24gYW50ZXJpb3IuIl19"
+   }
+  ]
  },
  "rhor": {
   "subtitle": "Oficio, suerte, artificio, viaje.",
@@ -17650,9 +17927,85 @@
  },
  "six-aspects": {
   "gloss": "The Six Aspects",
-  "subtitle": "Un nombre que las islas conocen.",
+  "subtitle": "Los poderes viejos, a los que se les reza directamente",
   "summary": "Más antiguos y más extraños que la Concordia: Agua, Fuego, Tierra, Cielo, Vida y Muerte, a quienes los pueblos nativos les rezan directamente.",
-  "title": "Los Seis Aspectos"
+  "title": "Los Seis Aspectos",
+  "facts": [],
+  "sections": [
+   {
+    "title": "Panorama",
+    "paragraphs": [
+     "Los nativos de Kalvatar nunca se molestaron con las máscaras de los dioses. Les rezan a los [[Primordiales|Primordials]] directamente, como Aspectos, por sus nombres primordiales en los lugares hondos y por sus nombres cotidianos junto al fuego."
+    ]
+   },
+   {
+    "title": "De un vistazo",
+    "paragraphs": [
+     "Los Aspectos derivados, hijos menores de los seis, que los chamanes invocan para trabajos particulares:",
+     "Tormenta: Agua y Cielo.",
+     "Ceniza: Fuego y Muerte.",
+     "Pantano: Agua y Tierra.",
+     "Espíritu: Cielo y Vida.",
+     "Hielo: Agua y Muerte.",
+     "Magma: Fuego y Tierra.",
+     "\"Ustedes, los imperiales, le rezan a un hombre con una espada y lo llaman Guerra. Nosotros no le rezamos a la Guerra. La guerra no es más que Fuego que aprendió a caminar.\" Un anciano del sur."
+    ],
+    "table": {
+     "headers": [
+      "Aspecto",
+      "Le dicen",
+      "Nombres primordiales",
+      "Nombres cotidianos",
+      "Abarca"
+     ],
+     "rows": [
+      [
+       "Agua",
+       "La [[Madre que Ahoga|Drowning Mother]]",
+       "Ysra-Deep, el Gris Sin Fin, la Que Fue Primero",
+       "la [[Marea|Tide]], la Vieja Humedad, la Abuela Sal",
+       "Océanos, lluvia, ríos, sangre, nacimiento, disolución. El Aspecto más venerado de Kalvatar"
+      ],
+      [
+       "Fuego",
+       "El [[Hambre que Calienta|Hunger That Warms]]",
+       "Kel-Vorrath, la Primera Chispa, el que Siempre Devora",
+       "el Hogar, la Lengua Roja, Vieja Brasa",
+       "Calor, destrucción, la forja, la pasión, el volcán. La Guarda es su rito más humilde"
+      ],
+      [
+       "Tierra",
+       "El [[Gigante Dormido|Sleeping Giant]]",
+       "Durn-Hakka, el Hueso de [[Abajo|Below]], la Piedra que Sueña",
+       "el Suelo, el Viejo Lomo, la Madre Raíz",
+       "Montañas, piedra, suelo, resistencia, los muertos de abajo, los gigantes de antaño"
+      ],
+      [
+       "Cielo",
+       "El [[Aliento que Vaga|Breath That Wanders]]",
+       "Aëthyr-Vol, los [[Cinco Cielos|Five Skies]], la Boca Abierta",
+       "el Viento, el Alto Azul, el Errante",
+       "Viento, tormenta, aliento, libertad, las cinco capas de los cielos"
+      ],
+      [
+       "Vida",
+       "El [[Fuego Verde|Green Fire]]",
+       "Ilavash, la Expansión, las Mil Bocas",
+       "el Crecimiento, lo Verde, Madre Hoja",
+       "Plantas, bestias, fertilidad, hambre, el avance de la selva"
+      ],
+      [
+       "Muerte",
+       "La [[Puerta Callada|Quiet Door]]",
+       "Morr-Ungal, el Último Frío, el que Espera",
+       "el Final, el Largo Sueño, el Huésped Gris",
+       "Muerte, descomposición, memoria, antepasados, el paso"
+      ]
+     ],
+     "caption": ""
+    }
+   }
+  ]
  },
  "skaia": {
   "subtitle": "Sueños, destino, cielo, estrellas.",
@@ -17685,11 +18038,11 @@
  },
  "sleeping-giant": {
   "gloss": "The Sleeping Giant",
-  "subtitle": "Un nombre que las islas conocen.",
-  "summary": "El Aspecto de la Tierra. Abarca: las montañas, la piedra, el suelo, la resistencia, los muertos de abajo, los gigantes de antaño",
+  "subtitle": "El Aspecto de la Tierra: la piedra, el suelo y los muertos de abajo",
+  "summary": "El Gigante Dormido es el Aspecto de la Tierra: las montañas, la piedra, el suelo, la resistencia y los muertos de abajo. Muchos creen que la tierra es, literalmente, un gigante dormido, y que las grandes ruinas de las islas son lo que sueña.",
   "epigraph": {
-   "quote": "Al suelo no le importa lo que pensemos de él. Por eso podemos descansar sobre él.",
-   "by": "Un pastor tarvan en el alto páramo, junto a una piedra en pie, a un comerciante de las tierras bajas que pedía mejor precio"
+   "quote": "Al suelo no le importa lo que pensemos de él. Por eso podemos descansar encima.",
+   "by": "Un pastor tarvan en el páramo alto, junto a una piedra erguida, a un comerciante de las tierras bajas que le pidió un mejor precio"
   },
   "facts": [
    [
@@ -17697,15 +18050,69 @@
     "Tierra"
    ],
    [
-    "Nombres primales",
-    "Durn-Hakka, el Hueso de Abajo, la Piedra que Sueña"
+    "Nombres primordiales",
+    "Durn-Hakka, el Hueso de [[Abajo|Below]], la Piedra que Sueña"
    ],
    [
-    "Nombres corrientes",
+    "Nombres cotidianos",
     "el Suelo, el Viejo Lomo, la Madre Raíz"
+   ],
+   [
+    "Abarca",
+    "las montañas, la piedra, el suelo, la resistencia, los muertos de abajo, los gigantes de antaño"
+   ],
+   [
+    "Ofrendas",
+    "una piedra puesta en pie"
+   ],
+   [
+    "Su gente",
+    "los pueblos nativos, los tarvan, los mineros, los goliats"
    ]
   ],
-  "title": "El Gigante Dormido"
+  "title": "El Gigante Dormido",
+  "sections": [
+   {
+    "title": "Lo que es",
+    "paragraphs": [
+     "La Tierra es el Aspecto que no responde, y sus fieles lo cuentan como una virtud. Lo sostiene todo, recibe de vuelta a todos y nunca, ni una vez, se ha apurado. Lo que hacen los demás Aspectos, lo hacen sobre su lomo."
+    ]
+   },
+   {
+    "title": "Sus nombres",
+    "paragraphs": [
+     "Sus nombres primordiales son Durn-Hakka, el Hueso de Abajo y la Piedra que Sueña. Sus nombres del hogar son el Suelo, el Viejo Lomo y la Madre Raíz."
+    ]
+   },
+   {
+    "title": "Ritos y costumbres",
+    "paragraphs": [],
+    "list": [
+     "**La piedra erguida.** Los tarvan levantan piedras en los páramos altos, y dicen que el Gigante está acostado debajo.",
+     "**El golpe del minero.** Tres golpes en la roca antes del primer corte, para pedir permiso.",
+     "**El juramento descalzo.** Un juramento hecho con los pies descalzos sobre la tierra desnuda se jura sobre el lomo del Gigante.",
+     "**Pantano y Magma.** Los chamanes invocan a sus hijos menores: el Pantano con el Agua, el Magma con el Fuego."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "A los gigantes de antaño se los tiene por sus hijos, y los goliats, que guardan al dios de los gigantes, lo honran bajo las montañas. Los mineros de todos los pueblos golpean la roca, crean lo que crean."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una tarvan en la Mesa del Gigante oyó al Gigante Dormido darse vuelta en el sueño. Se fue a casa y vendió todos los caballos que tenía.” (se oye en la Frontera del Norte)",
+     "“Las ruinas se mueven. No mucho. Los Cartógrafos vuelven a medir las viejas cada diez años y no publican la diferencia.” (un agrimensor de la Universidad)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIEdpZ2FudGUgZGVzcGllcnRhIGRlc3BhY2lvLioqIEVsIGVzcMOtcml0dSBkZSBsYSB0aWVycmEgYmFqbyBlbCBww6FyYW1vIGRlIFtbQ29uZsOtbiBkZWwgTm9ydGV8Tm9ydGhyZWFjaF1dIG5vIGVzdMOhIGRvcm1pZG8uIFNlIGVzdMOhIG1vdmllbmRvLCB1biBwb2NvIGEgbGEgdmV6LCBiYWpvIGxvcyByZWJhw7FvcyB0YXJ2YW4sIHkgZWwgYWx6YXJzZSBkZSBsYXMgdmllamFzIHBpZWRyYXMgZGVsIHDDoXJhbW8gZXMgbGEgcHJpbWVyYSBzZcOxYWwuIExhcyBhc2FtYmxlYXMgdGFydmFuIGxvIHNhYmVuLCB5IHNlIGxvIGhhbiBvY3VsdGFkbyBhIGxhcyBndWFybmljaW9uZXMgZGUgbGEgW1tGcm9udGVyYXxGcm9udGllcl1dIGR1cmFudGUgc2VpcyBhw7Fvcy4iXX0="
+   }
+  ]
  },
  "sruth-the-whisper-in-coin": {
   "gloss": "Sruth the Whisper-in-Coin",
@@ -18917,6 +19324,10 @@
    [
     "Umbral del Mandato",
     "Tercer Círculo"
+   ],
+   [
+    "Rareza",
+    "Magia escasa: los conjuros verdaderos son raros"
    ]
   ],
   "title": "La magia en las islas",
@@ -18932,7 +19343,7 @@
     "title": "Materiales y precios",
     "paragraphs": [
      "Existen materiales como el mithril y la adamantina, pero son muy raros. Una pieza de mithril puede ser una herencia familiar o el premio de un [[Cazador|Hunter]] de oro.",
-     "Un encanto cuesta entre 50 y 100 [[Anclas|Anchors]]; un trabajo menor, entre 100 y 500; uno mayor, entre 500 y 5.000; una obra maestra, entre 500 y 5.000 [[Orsales|Orsals]]. Una poción curativa cuesta 50 Anclas; una mayor, 250."
+     "Un encanto cuesta entre 50 y 100 [[Anclas|Anchors]]; un trabajo menor, entre 100 y 500; uno mayor, entre 500 y 5,000; una obra maestra, entre 500 y 5,000 [[Orsales|Orsals]]. Una poción curativa cuesta 50 Anclas; una mayor, 250."
     ]
    }
   ]
@@ -26391,6 +26802,10 @@
   ]
  },
  "twincrest": {
+  "epigraph": {
+   "quote": "Más chico que un dientespada, dicen los cuidadores. También lo es un cuchillo.",
+   "by": "Un maestro de caza de Jakupur"
+  },
   "title": "Crestadoble",
   "subtitle": "Keshix · Tradición de caza",
   "summary": "Un depredador ligero de dos crestas, más pequeño que un dientespada y peligroso a corta distancia.",
@@ -26429,6 +26844,10 @@
   "gloss": "Twincrest"
  },
  "songcrest": {
+  "epigraph": {
+   "quote": "A la manada la oyes una hora antes de verla, y bajas el paso para escuchar.",
+   "by": "Un jinete de caravana"
+  },
   "title": "Cantocresta",
   "subtitle": "Saalix · Tradición de montura",
   "summary": "Un herbívoro de montar elegante, con una gran cresta hueca y una llamada que resuena a distancia.",
@@ -26480,6 +26899,10 @@
   "gloss": "Songcrest"
  },
  "packthumb": {
+  "epigraph": {
+   "quote": "Nadie le canta al lomoespolón. Pero la cena de todos llegó en uno.",
+   "by": "Un cocinero de caravana"
+  },
   "title": "Lomoespolón",
   "subtitle": "Tammok · Tradición de trabajo",
   "summary": "Una categoría de saurianos herbívoros robustos, criados para llevar equipaje en caravanas y travesías largas.",
@@ -42561,7 +42984,7 @@
    {
     "title": "El Rompeolas",
     "paragraphs": [
-     "En el 91 EC, en el segundo año de la Plaga del [[Mar Ardiente|Burning Sea]], una escuadra de la Armada que mantenía cerrado el puerto de [[Bastión del Este|Easthold]] por mandato del [[Consejo|Council]] y una tripulación de Cazadores que traía once barcos de sobrevivientes en cuarentena se encontraron en la niebla. Un barco de refugiados derivó y cruzó la línea, una dotación de cañón asustada disparó, y la boca del puerto ardió.",
+     "En el 91 EC, en el segundo año de la [[Peste del Mar Ardiente|Plague of the Burning Sea]], una escuadra de la Armada que mantenía cerrado el puerto de [[Bastión del Este|Easthold]] por mandato del [[Consejo|Council]] y una tripulación de Cazadores que traía once barcos de sobrevivientes en cuarentena se encontraron en la niebla. Un barco de refugiados derivó y cruzó la línea, una dotación de cañón asustada disparó, y la boca del puerto ardió.",
      "Se detuvo cuando Larissa [[Olablanca|Whitewave]] y Odran Halloway remaron juntos en un solo bote entre las líneas, sin armas y sin colores, y les ordenaron a los dos bandos que se retiraran. Murieron treinta y uno. Cada año, los [[Juegos de Guerra|Wargames]] terminan con la lectura de sus nombres."
     ]
    },
