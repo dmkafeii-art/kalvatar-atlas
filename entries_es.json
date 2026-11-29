@@ -31522,6 +31522,313 @@
   ],
   "title": "El comercio de las Cortes de Coral"
  },
+ "luxuries-of-the-isles": {
+  "gloss": "Luxuries of the Isles",
+  "aliases": [
+   "artículos de lujo",
+   "perlas",
+   "perfume",
+   "púrpura de arrecife",
+   "bienes finos"
+  ],
+  "subtitle": "Lo que los ricos compran para que los vean comprarlo, y de dónde viene",
+  "summary": "En Kalvatar, un lujo es cualquier cosa que se vende a cinco o diez veces su precio en origen, y las islas tienen docenas: púrpura de arrecife y seda de algas de las cortes del fondo, perlas, zafiros, ámbar gris y perfumes, grandes cosechas y kellum añejo, jade, cedro de corazón, grabado en hueso, Crestaveloces de campeonato y los grandes uros que bajan al sur por la Puerta.",
+  "epigraph": {
+   "quote": "Una perla es una perla. Una perla que todos te vieron comprar es una carrera.",
+   "by": "una anfitriona de salón de Ventoro"
+  },
+  "facts": [
+   [
+    "La tela más cara",
+    "[[púrpura de arrecife|reefpurple]], 30 [[Anclas|Anchors]] el frasco para una banda; seda de algas, 20 Anclas la pieza"
+   ],
+   [
+    "La joya más cara",
+    "una perla negra, 1,000 Anclas o más"
+   ],
+   [
+    "La bestia más cara",
+    "un [[Crestaveloz|Swiftcrest]] de sangre de campeón, 5,000 Anclas"
+   ],
+   [
+    "La botella más cara",
+    "una gran cosecha de [[Bastión del Sol|Sunhold]], de 1 a 10 Anclas"
+   ],
+   [
+    "Nunca se vende",
+    "un suéter de [[tejido de la familia|kin-knit]], una reliquia vorthani de cuatro manos, una obra con nombre, un compañero que te eligió"
+   ],
+   [
+    "La regla del mercado",
+    "los lujos se venden a cinco o diez veces su precio en origen"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Los grandes lujos",
+    "paragraphs": [
+     "De dónde viene cada uno, cuánto cuesta y quién lo compra."
+    ],
+    "list": [
+     "**Púrpura de arrecife,** un frasco para una banda. De las Cortes de Coral, por los Pelagar y los Belmaris. 30 Anclas. Por costumbre la llevan los asientos del [[Consejo|Council]] y el alto clero; cualquier otro se arriesga a que la sala se quede callada.",
+     "**Seda de algas,** una pieza. De los [[Jardines de Vidrio|Glass Gardens]]. 20 Anclas. Los nobles del [[Corazón|Heartland]] y la [[Casa de la Rosa|Rose House]].",
+     "**Una perla perfecta.** Del [[Surco de Perlas|Pearl Groove]] y los Jardines de Vidrio. De 10 a 500 Anclas. Todo el que tenga cuello.",
+     "**Una perla negra.** De las cortes del fondo. 1,000 Anclas o más. Coleccionistas, y la [[Subasta Callada|Quiet Auction]].",
+     "**Un zafiro.** De la [[Isla del Zafiro|Sapphire Isle]]. De 20 a 2,000 Anclas. El [[Gremio de Joyeros|Jewelers' Guild]] pone el precio, y todos los demás lo pagan.",
+     "**Ámbar gris,** una onza. Del hielo. 10 Anclas. Todos los perfumistas de las islas.",
+     "**Perfume de [[Puerto Plata|Silverport]],** un frasco. De la Casa Saffrane. De 5 a 50 Anclas. Los salones del Corazón.",
+     "**Perfume pocchin verdadero,** un frasco. De las caravanas pocchin. De 20 a 200 Anclas. Tocadores nobles que no preguntan de dónde salió.",
+     "**Café de [[Paramogrís|Greymoor]],** una libra. De [[Puerto Sur|Southhaven]]. 3 [[Mareas|Tides]] en [[Ventoro|Goldwind]]. Cualquiera que quiera que lo vean cumpliendo el boicot.",
+     "**Chocolate para beber,** una taza. Del cacao del sur. Una [[Marea|Tide]] en una casa de café de Ventoro. La gente de moda, esta temporada.",
+     "**Una gran cosecha de Bastión del Sol.** De Bastión del Sol. De 1 a 10 Anclas la botella. Bodas, tratados y disculpas.",
+     "**Kellum de barrica dorada, añejado veinte años.** De las destilerías del Corazón. 5 Anclas la botella. Capitanes el día que se retiran.",
+     "**Ardehielo, la reserva clara.** De [[Kaldmarca|Kaldmark]]. 2 Anclas la botella en Ventoro. Gente que quiere hablar del hielo sin ir.",
+     "**Jade tallado.** De las Confederaciones. De 5 a 500 Anclas. Los coleccionistas del Corazón, para disgusto eterno del sur.",
+     "**Un cofre de cedro de corazón.** Del sur. 30 Anclas. Toda novia con dote.",
+     "**Grabado en hueso y marfil.** Del hielo. De 1 a 50 Anclas. Marineros, coleccionistas y Almirantes de flota nostálgicos.",
+     "**Hielo de [[Bastión de Escarcha|Frosthold]],** un bloque. Del hielo. Una Marea en Puerto Sur. Los hacendados, para enfriar el [[quemaboca|burnmouth]] en el [[calor quieto|still-heat]].",
+     "**Vidrio de tormenta.** De las playas de [[Confín de Tormentas|Stormreach]], por los galven. De 5 a 50 Anclas. Faroleros y coleccionistas.",
+     "**Un Crestaveloz de sangre de campeón.** De Jakupur. 5,000 Anclas. Apostadores que no pueden darse el lujo de perderlo.",
+     "**Un gran uro.** De Balmor y Amalor, por la [[Puerta|Gate]]. 500 Anclas o más. Casas del norte que quieren dejar algo claro.",
+     "**Una pistola fina de Aurelion.** De Aurelion. 200 Anclas o más. Capitanes, duelistas y los hijos menores de la Casa Faust.",
+     "**Un catalejo de [[Aguja Alta|Highspire]].** De Aguja Alta. 100 Anclas. Todo capitán que tiene uno, y todo el que quiere uno.",
+     "**Una reliquia vorthani de cuatro manos.** De los monasterios. Casi nunca se vende, a ningún precio. Nadie, y de eso se trata."
+    ]
+   },
+   {
+    "title": "Lo que compran los ricos, región por región",
+    "paragraphs": [],
+    "list": [
+     "**En la [[Frontera|Frontier]]:** equipo de guerra de Aurelion, grandes uros, pistolas de las Ciudades Libres, vino del Corazón, ventanas con vidrio, un catalejo de Aguja Alta y un buen asiento en el torneo de [[Bastión|Bastion]].",
+     "**En el Corazón:** púrpura de arrecife donde la costumbre lo permite, vestidos de seda de algas, perfumes de ámbar gris, un sauriano domado con cadena de plata, un Crestaveloz en la [[Carrera del Espinazo del Sol|Sunspine Run]], un palco en el [[Partido de la Carta|Charter Match]], una parte de una casa de café, amuletos de Krysta, carruajes tirados por uros y una gran cosecha abierta delante de testigos.",
+     "**En el sur:** vino y tela del norte, pistolas de las Ciudades Libres, una montura de guerra sukuun, libros con las páginas todavía sin cortar, hielo de Bastión de Escarcha en un vaso de quemaboca y oro llevado a la vista sobre el cuerpo.",
+     "**En el hielo:** una casa de madera con ventanas de vidrio, café del sur, vino del Corazón, acero de arpón de Aurelion, lana fina y una estufa que no echa humo."
+    ]
+   },
+   {
+    "title": "Lo que nunca se vende",
+    "paragraphs": [],
+    "list": [
+     "**Un suéter de tejido de la familia.** Ofrecer comprar uno es un insulto.",
+     "**Un compañero que te eligió.** Ofrecer comprar uno es un insulto.",
+     "**Un sabueso de la [[Logia|Lodge]].** La Logia lo asigna.",
+     "**Una [[Tortuga Lomo de Carta|Chartback Tortoise]],** fuera de sus tres oficios.",
+     "**Un grommoth.** Un pocchin te vende cualquier cosa menos esto.",
+     "**Una obra con nombre.** Se pelean guerras por ellas.",
+     "**Una [[perla de memoria|memory-pearl]],** salvo como regalo de una corte. Cualquier otra perla de memoria es robada."
+    ]
+   },
+   {
+    "title": "Los lujos falsos",
+    "paragraphs": [
+     "Cada lujo tiene su falsificación, y las islas las conocen todas."
+    ],
+    "list": [
+     "**Perlas teñidas,** vendidas como verdaderas.",
+     "**Cuerno,** vendido como marfil.",
+     "**Vidrio cindren,** vendido como zafiro.",
+     "**Paramogrís falso:** cualquier café, sellado con la marca del boicot y vendido a su sobreprecio.",
+     "**Kellum aguado,** y barrica dorada de dos años y no de veinte.",
+     "**Perfume pocchin,** que a veces es perfume de Puerto Plata con etiqueta pocchin, y a veces al revés."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [
+     "En los anillos altos de Ventoro un lujo es una frase en un idioma que todos hablan. Una banda de púrpura de arrecife dice *tengo un asiento en el Consejo*, o *me gustaría que lo creyeras*. Un vestido de seda de algas dice *la Casa de la Rosa me manda a su modista*. Una perla negra no dice nada, muy fuerte, y la gente que sabe lo que significa se va temprano. Una gran cosecha de Bastión del Sol abierta delante de testigos dice *esto es una disculpa*, y los testigos están ahí para asegurarse de que se acepte."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El mes pasado sirvieron lado a lado en un salón un perfume de Puerto Plata y un perfume pocchin, y nadie pudo distinguirlos. Los Perfumistas se fueron todos juntos.” (una anfitriona de salón de Ventoro)",
+     "“Un gran uro bajó al sur por la Puerta la primavera pasada con una marca de Balmor y una montura imperial.” (un mozo de cuadra de Fuerte de Hierro)",
+     "“Este año hay más perlas negras en Ventoro de las que las cortes del fondo han soltado en un siglo.” (un factor de perlas del Surco de Perlas)",
+     "“El Gremio de Joyeros ha subido calladito el precio del trabajo en plata tres veces desde la primavera.” (un aprendiz de joyero de Ventoro)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Hay que llevar sin romper una gran cosecha a una cena de tratado en Ventoro, y alguien la quiere rota.",
+     "Un coleccionista pagará lo que sea por un jade tallado que la Confederación de donde salió quiere de vuelta.",
+     "Al grupo le entregaron por error una perla negra, con invitación.",
+     "Hay que mandar de Jakupur a Ventoro un Crestaveloz de sangre de campeón, vivo y tranquilo.",
+     "Un perfumista necesita un trozo de ámbar gris antes de la [[Feria de los Artesanos|Artisans' Faire]], y al hielo le falta una temporada."
+    ]
+   }
+  ],
+  "title": "Los lujos de las islas"
+ },
+ "trade-of-the-icy-expanse": {
+  "gloss": "Trade of the Icy Expanse",
+  "aliases": [
+   "exportaciones del hielo",
+   "importaciones del hielo",
+   "el comercio de la ballena",
+   "Buentiempo"
+  ],
+  "subtitle": "El aceite de lámpara del mundo",
+  "summary": "El hielo le vende luz, perfume y calor a todo el archipiélago, y tiene que comprar casi todo lo que necesita para seguir vivo. Un ballenero de Bastión de Escarcha puede ser rico en aceite y morirse de hambre de pan en el mismo invierno. Lo que el hielo honrado no consigue lo vende Buentiempo, y Buentiempo vende de todo.",
+  "epigraph": {
+   "quote": "Cada lámpara de Ventoro quema nuestro aceite, y cada pan de Bastión de Escarcha se hornea con su grano. Nosotros tenemos la mejor mitad del trato, y ellos tienen el pan.",
+   "by": "un maestro de los hornos de grasa de Bastión de Escarcha"
+  },
+  "facts": [
+   [
+    "Vende",
+    "aceite de ballena, ámbar gris, pieles y piel de foca, marfil, hueso de ballena y grabado en hueso, pescado curado al hielo, [[ardehielo|icebrand]], hielo prensado y los rescates de las [[Fauces del Kraken|Kraken's Maw]]"
+   ],
+   [
+    "Tiene que comprar",
+    "grano, madera, hierro y acero, lana, cabo, [[hoja clara|brightleaf]], vidrio de lámpara, medicina, kellum y cítricos"
+   ],
+   [
+    "Puertos de comercio",
+    "[[Bastión de Escarcha|Frosthold]]; los pueblos balleneros de [[Kaldmarca|Kaldmark]]; y [[Puerto Varan|Varan Port]], donde [[Buentiempo|Fairweather]] lleva sus propios libros"
+   ],
+   [
+    "Nombres de las monedas",
+    "una [[Lámpara|Lamp]] (oro), una Foca (plata), un [[Pedernal|Flint]] (cobre)"
+   ],
+   [
+    "Trueque",
+    "aceite de ballena, una lámpara llena es el cambio chico del hielo; pescado seco; pieles; y en Buentiempo, [[vidrio oscuro|dark glass]]"
+   ],
+   [
+    "Derechos",
+    "el tributo de la Casa Kaldmarca; en Buentiempo, el décimo del [[Consorcio|Combine]] y ningún derecho al [[Consejo|Council]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que vende el hielo",
+    "paragraphs": [
+     "Precios en casa, y en [[Ventoro|Goldwind]]."
+    ],
+    "list": [
+     "**Aceite de ballena,** un barril (básico y estratégico). Los balleneros de la [[Hermandad de la Salmuera|Brine Brotherhood]] y los hornos de grasa de la Casa Brennvar. Un [[Ancla|Anchor]] en casa; 3 en Ventoro.",
+     "**Aceite de ballena,** una pinta (básico). Lo mismo. Una [[Ola|Bit]] en casa; 5 en Ventoro.",
+     "**Ámbar gris,** una onza (lujo). Balleneros. 2 Anclas en casa; 10 en Ventoro, y todo perfumista de las islas lo necesita.",
+     "**Pieles y piel de foca** (lujo y básico). [[Cazadores|Hunters]] y foqueros. Una [[Marea|Tide]] la piel en casa; de 4 a 6 en Ventoro.",
+     "**Marfil, hueso de ballena y grabado en hueso** (oficio y lujo). Talladores. Una Marea en casa; de 1 a 50 Anclas en Ventoro.",
+     "**Pescado curado al hielo,** un barril (básico). Pescadores del hielo. 3 [[Mareas|Tides]] en casa; 7 en Ventoro.",
+     "**Ardehielo,** una botella (lujo). Las destilerías del hielo de Kaldmarca y Puerto Varan. 4 [[Olas|Bits]] en casa; 2 Mareas en Ventoro, y 2 Anclas la reserva clara.",
+     "**Hielo,** un bloque prensado (lujo). Los cortadores de hielo de Bastión de Escarcha. Nada en casa; una Marea en [[Puerto Sur|Southhaven]].",
+     "**Rescates de las Fauces del Kraken** ([[mercancía mojada|wet goods]]). Rescatadores con licencia, y otros. Por pieza."
+    ]
+   },
+   {
+    "title": "Lo que el hielo tiene que comprar",
+    "paragraphs": [
+     "Precios en el hielo."
+    ],
+    "list": [
+     "**Grano,** del [[Corazón|Heartland]] y del sur, porque casi nada crece: una Marea el saco.",
+     "**Madera,** de [[Confín del Norte|Northreach]] y del sur: 2 Anclas la viga. Una casa de madera es riqueza.",
+     "**Hierro y acero,** de [[Bastión|Bastion]] y Aurelion, para arpones, clavos y estufas: 4 Mareas la barra.",
+     "**Lana,** de la [[Frontera|Frontier]], que se lleva debajo de las pieles: el doble que en Ventoro.",
+     "**Cabo,** de las cordelerías del Corazón, porque la caza de ballenas se come el cabo: el doble que en Ventoro.",
+     "**Hoja clara,** de [[Bastión del Sol|Sunhold]], el [[té de grasa|fat-tea]]: 2 Mareas el ladrillo.",
+     "**Vidrio de lámpara,** de [[Caída Eterna|Everfall]], porque la lámpara nunca se apaga: el doble que en Ventoro.",
+     "**Medicina,** de Ventoro y de los sporrn, porque el frío mata despacio y seguido: el doble que en Ventoro.",
+     "**Kellum,** de todos los puertos, destilado por congelación en ardehielo y vendido de vuelta a cuatro veces el precio: una Ola el trago.",
+     "**Cítricos,** del sur, otra vez por las encías: 3 Olas el limón."
+    ]
+   },
+   {
+    "title": "El año de la ballena",
+    "paragraphs": [
+     "El hielo vive de la ballena, y el año de la ballena manda en el hielo."
+    ],
+    "list": [
+     "**La partida.** Los balleneros van al sur cuando se abre el hielo, por la temporada, y los pueblos quedan en manos de mujeres, niños, talladores y peones de los hornos de grasa hasta que vuelven.",
+     "**Los hornos de grasa.** Las ballenas se derriten en aceite en los hornos de grasa de la Casa Brennvar y en los de la [[Hermandad|Brotherhood]], y el humo es el olor del dinero.",
+     "**Los banquetes balleneros** de Bastión de Escarcha cierran los contratos de aceite del año con los compradores del Corazón, y los contratos de una mala temporada son los tratos más duros de las islas.",
+     "**Un mal año** deja a Ventoro a oscuras. Cada lámpara, cada faro y los faroles de Ventoro queman aceite de Bastión de Escarcha, y el Consejo vigila el aceite como vigila la Krysta."
+    ]
+   },
+   {
+    "title": "Buentiempo",
+    "paragraphs": [
+     "El bajo mundo de Puerto Varan, **Buentiempo**, es el otro mercado del hielo, y la [[Madre Kess|Mother Kess]] lleva sus libros."
+    ],
+    "list": [
+     "**Todo cuesta tres veces** el precio de Ventoro, salvo el vicio, que es más barato que en cualquier otro lugar de las islas.",
+     "**Un cuarto privado** cuesta 6 Mareas la noche, y la cerradura es problema tuyo.",
+     "**El décimo del Consorcio,** *el décimo de Kess*, se cobra sobre cada venta, y todo vendedor lo paga. Es el único impuesto de Puerto Varan, y el único que nunca se evade.",
+     "**Una deuda contraída en Buentiempo** se le debe a la Madre Kess al final de la temporada, se la hayas pedido a quien se la hayas pedido.",
+     "**Los rescates** se negocian en la mesa de Kess: un marinero por 5 Anclas, un capitán por 50 a 500, el heredero de un mercader por 100 [[Orsales|Orsals]] o más, un noble por mil Orsales. Kess se queda con un décimo por la cortesía.",
+     "**No hay [[casa de cuentas|counting-house]] de los Tesoreros** en Puerto Varan. Buentiempo lleva sus propios libros."
+    ]
+   },
+   {
+    "title": "Peajes y pasos estrechos",
+    "paragraphs": [],
+    "list": [
+     "**El tributo de la Casa Kaldmarca** sobre los pueblos balleneros.",
+     "**Buentiempo no paga ningún derecho al Consejo.** El décimo del Consorcio es el único tributo ahí, y nadie lo ha discutido dos veces.",
+     "**El seguro.** La prima de préstamo a la gruesa de los Tesoreros para un viaje al hielo es de uno en cinco, la más alta que firman fuera de un año de [[Marea Rey|King Tide]]."
+    ]
+   },
+   {
+    "title": "Lo que compran los ricos",
+    "paragraphs": [
+     "Una casa de madera, con ventanas de vidrio.",
+     "Café del sur y vino del Corazón.",
+     "Acero de arpón de Aurelion.",
+     "Lana fina.",
+     "Una estufa que no echa humo."
+    ]
+   },
+   {
+    "title": "Lo que se cuela",
+    "paragraphs": [
+     "Todo.",
+     "Rescates.",
+     "Carga fantasma, a través de Elendor.",
+     "Mercancía mojada de las Fauces del Kraken.",
+     "[[Destello|Glint]] y vidrio oscuro.",
+     "Cosas más raras del sur, que el Consorcio compra calladito y vende todavía más calladito."
+    ]
+   },
+   {
+    "title": "Precios en el hielo",
+    "paragraphs": [],
+    "list": [
+     "**Más barato aquí:** aceite de ballena, una Ola la pinta; pieles; pescado curado al hielo; ardehielo.",
+     "**Más caro aquí:** grano, una Marea el saco; madera, 2 Anclas la viga; hierro, 4 Mareas la barra; café, 5 Mareas la libra; azúcar, 2 Mareas el pan; tela de algodón, 2 Anclas la pieza; un limón, 3 Olas; una jarra de cerveza, 2 Olas.",
+     "**En Buentiempo:** tres veces Ventoro, y una noche de cuarto 6 Mareas."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los muelles",
+    "paragraphs": [
+     "En Bastión de Escarcha los hornos de grasa humean todo el verano, y todo el pueblo huele a aceite y a dinero. Los talladores se sientan al abrigo de los almacenes con hueso de ballena y un cuchillo. Los barcos de grano llegan del Corazón antes de que se cierre el hielo, y el pueblo entero sale a descargarlos, porque un barco de grano que no llega antes del hielo es un invierno de hambre. Costa abajo, en Puerto Varan, las lámparas de Buentiempo arden toda la noche, y cada una es la deuda de alguien."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“A los Brennvar les falta una temporada de aceite, y los faroles de Ventoro lo van a notar a mitad del invierno.” (un arponero de Bastión de Escarcha)",
+     "“Las zonas de ballenas más ricas que quedan están en aguas donde nadie tiene permiso de navegar, y un barco de los Brennvar fue igual.” (un bebedor de Puerto Varan)",
+     "“La Madre Kess tiene más deudas del hielo que los Tesoreros.” (una viuda de Bastión de Escarcha)",
+     "“Una tripulación volvió del sur lejano tarareando una melodía que ninguno recordaba haber aprendido.” (un peón de los hornos de grasa de Bastión de Escarcha)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un barco de grano tiene que llegar a Bastión de Escarcha antes de que se cierre el hielo, y alguien compró a su capitán.",
+     "Una tripulación ballenera quiere escolta al sur por una temporada, a unas zonas que el capitán no nombra.",
+     "Hay que llevar un rescate a la mesa de la Madre Kess, y la familia mandó exactamente el precio y ni una Ola para el décimo.",
+     "Encontraron un trozo de ámbar gris del tamaño de una cabeza, y tres balleneros lo reclaman.",
+     "Un reclamo de rescate de las Fauces del Kraken se registró dos veces, por dos tripulaciones que nunca se han visto."
+    ]
+   }
+  ],
+  "title": "El comercio de la Extensión Helada"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
