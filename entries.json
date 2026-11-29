@@ -55577,7 +55577,7 @@
    ],
    [
     "Makes",
-    "drowned Anchors"
+    "drowned Anchors, at 3 real Tides apiece"
    ],
    [
     "Temper",
@@ -55589,6 +55589,24 @@
     "title": "The Mint-in-the-Mire",
     "paragraphs": [
      "A drowned Anchor sells for three real Tides, and Ottar Glimm's are the best ever struck. Collectors swear the only way to tell them from the Mint's is the loop of cable on the anchor's shank, which the forgeries tie the wrong way, very slightly."
+    ]
+   },
+   {
+    "title": "Duskmire Haven",
+    "paragraphs": [
+     "The Mint-in-the-Mire works out of Duskmire Haven, the misty fen near Goldwind: stilt-houses, reed-boats, and fog that comes up off the water at dusk and stays. Nobody in Duskmire knows where the coiners strike, and everybody in Duskmire knows not to ask."
+    ]
+   },
+   {
+    "title": "The face",
+    "paragraphs": [
+     "The newest drowned Anchors carry a face nobody recognizes. Glimm does not make errors, so the face is taken for a message, and the Undertow says someone in the capital has started killing to read it. Glimm, asked, says it is a good face and he liked engraving it."
+    ]
+   },
+   {
+    "title": "The man",
+    "paragraphs": [
+     "He is small, ink-stained, and short-sighted everywhere but at the bench, where he can see a hair’s width of difference in a die. Passers buy his Anchors by the hundred; he has never spent one himself, and says real gold is for people with no taste."
     ]
    },
    {
@@ -55613,6 +55631,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "The Mint makes money. I make art that happens to be money.",
+   "by": "Ottar Glimm, to an apprentice"
   }
  },
  {
@@ -55712,6 +55734,10 @@
    [
     "Known for",
     "her knitting, and her lanterns"
+   ],
+   [
+    "The law",
+    "a false light is a hanging crime in every Council port"
    ]
   ],
   "sections": [
@@ -55719,6 +55745,25 @@
     "title": "The False Lights",
     "paragraphs": [
      "The False Lights are the dark mirror of the Answering Light, and the reason southern captains say *not every kind coast is kind.* They hang lanterns where no harbor is, wait for the ice to do its work, and strip the wrecks."
+    ]
+   },
+   {
+    "title": "The kind coasts",
+    "paragraphs": [
+     "On the kind coasts of the islands, a ship’s lantern at night is answered from the shore, and sailors count the answering lights like friends. It is the lamp in *Bring Her Home*, the shanty everyone knows. The False Lights live off that kindness.",
+     "Hanging a false light is a hanging crime in every Council port. The Skerrows do it anyway, because there is no Council port on the blue-ice coasts."
+    ]
+   },
+   {
+    "title": "The clan",
+    "paragraphs": [
+     "The False Lights are not a gang but a family, the Skerrow clan of Crystalhaven, and Granny Ylva is its head. She is small, white-haired, and kind to children, she knits beautifully, and the clan does what she says without being told twice."
+    ]
+   },
+   {
+    "title": "Three lights in a row",
+    "paragraphs": [
+     "The old custom of the coasts is that a kind shore answers a lantern with three lights in a row. The Skerrows know the custom as well as anyone, and use it. A captain who sees three lights on the blue-ice coast has to decide whether he is looking at kindness or at the Skerrows, and the ones who decide wrong do not come home to say so."
     ]
    },
    {
@@ -55733,7 +55778,8 @@
    "crystalhaven",
    "lighthouses",
    "undertow",
-   "icy-expanse"
+   "icy-expanse",
+   "trade-of-the-icy-expanse"
   ],
   "aliases": [
    "the False Lights",
@@ -55746,6 +55792,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Sit by the fire, dear, and hold this yarn for me. It’s going to be a long night for somebody.",
+   "by": "Granny Ylva Skerrow"
   }
  },
  {

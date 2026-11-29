@@ -35819,6 +35819,136 @@
   ],
   "title": "Celestine Doraguja"
  },
+ "ottar-glimm": {
+  "aliases": [
+   "Glimm"
+  ],
+  "subtitle": "El grabador de las Anclas ahogadas",
+  "summary": "El maestro grabador de la Ceca del Fango, los monederos del Pantano del Ocaso cuyas Anclas ahogadas son tan buenas que la Ceca de la Carta las ha vuelto a comprar dos veces por error. Un gnomo de un genio terrible y un carácter peor.",
+  "epigraph": {
+   "quote": "La Ceca hace dinero. Yo hago arte que resulta ser dinero.",
+   "by": "Ottar Glimm, a un aprendiz"
+  },
+  "facts": [
+   [
+    "Trabaja para",
+    "la [[Ceca del Fango|Mint-in-the-Mire]]"
+   ],
+   [
+    "Dónde",
+    "el [[Refugio del Pantano del Ocaso|Duskmire Haven]], la ciénaga brumosa cerca de [[Ventoro|Goldwind]]"
+   ],
+   [
+    "Hace",
+    "[[Anclas|Anchors]] ahogadas, a 3 [[Mareas|Tides]] de verdad cada una"
+   ],
+   [
+    "Carácter",
+    "peor de lo bueno que es su genio"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La Ceca del Fango",
+    "paragraphs": [
+     "Un Ancla ahogada se vende por tres Mareas de verdad, y las de Ottar Glimm son las mejores que se han acuñado nunca. Los coleccionistas juran que la única manera de distinguirlas de las de la [[Ceca|Mint]] es la vuelta de cabo en la caña del ancla, que las falsas atan para el otro lado, apenas."
+    ]
+   },
+   {
+    "title": "El Pantano del Ocaso",
+    "paragraphs": [
+     "La Ceca del Fango trabaja desde el Refugio del Pantano del Ocaso, la ciénaga brumosa cerca de Ventoro: casas sobre pilotes, botes de junco y una niebla que sube del agua al atardecer y se queda. Nadie en el Pantano sabe dónde acuñan los monederos, y todo el mundo en el Pantano sabe que no hay que preguntar."
+    ]
+   },
+   {
+    "title": "La cara",
+    "paragraphs": [
+     "Las Anclas ahogadas más nuevas llevan una cara que nadie reconoce. Glimm no comete errores, así que la cara se toma por un mensaje, y la [[Resaca|Undertow]] dice que alguien en la capital ha empezado a matar para leerlo. Glimm, si le preguntan, dice que es una buena cara y que le gustó grabarla."
+    ]
+   },
+   {
+    "title": "El hombre",
+    "paragraphs": [
+     "Es chico, manchado de tinta y corto de vista en todas partes menos en el banco de trabajo, donde ve en un cuño una diferencia del ancho de un pelo. Los pasadores compran sus Anclas por centenares; él nunca ha gastado una, y dice que el oro de verdad es para la gente sin gusto."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Las Anclas ahogadas más nuevas llevan una cara que nadie reconoce. No es un error del grabador. Glimm no comete errores.” (un perista del Pantano del Ocaso)",
+     "“Una vez Glimm le tiró una prensa de cuños a un hombre por llamar falsificación a su obra. Él prefiere decirle ‘segunda edición’.” (un perista de las Manos Doradas)"
+    ]
+   }
+  ],
+  "title": "Ottar Glimm"
+ },
+ "granny-ylva-skerrow": {
+  "gloss": "Granny Ylva Skerrow",
+  "aliases": [
+   "las Luces Falsas",
+   "los Skerrow",
+   "Abuela Ylva"
+  ],
+  "subtitle": "Las Luces Falsas",
+  "summary": "La jefa del clan Skerrow, las Luces Falsas del Refugio de Cristal: náufragos de oficio que cuelgan faroles falsos para atraer a los barcos contra el hielo. Teje de maravilla, y ha ahogado a más marineros que la Larga Noche.",
+  "epigraph": {
+   "quote": "Siéntate junto al fuego, querida, y sostenme esta lana. Va a ser una noche larga para alguien.",
+   "by": "la Abuela Ylva Skerrow"
+  },
+  "facts": [
+   [
+    "Encabeza",
+    "las [[Luces Falsas|False Lights]], el clan Skerrow"
+   ],
+   [
+    "Dónde",
+    "el [[Refugio de Cristal|Crystalhaven]] y las costas de hielo azul"
+   ],
+   [
+    "Conocida por",
+    "su tejido, y sus faroles"
+   ],
+   [
+    "La ley",
+    "una luz falsa es delito de horca en cada puerto del [[Consejo|Council]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Las Luces Falsas",
+    "paragraphs": [
+     "Las Luces Falsas son el espejo oscuro de la [[Luz que Responde|Answering Light]], y la razón por la que los capitanes del sur dicen *no toda costa amable es amable.* Cuelgan faroles donde no hay puerto, esperan a que el hielo haga su trabajo y desvalijan los naufragios."
+    ]
+   },
+   {
+    "title": "Las costas amables",
+    "paragraphs": [
+     "En las costas amables de las islas, al farol de un barco de noche le contestan desde la orilla, y los marineros cuentan las luces que responden como si fueran amigos. Es la lámpara de *[[Tráela a Casa|Bring Her Home]]*, la saloma que todos conocen. Las Luces Falsas viven de esa amabilidad.",
+     "Colgar una luz falsa es delito de horca en cada puerto del Consejo. Los Skerrow lo hacen igual, porque en las costas de hielo azul no hay ningún puerto del Consejo."
+    ]
+   },
+   {
+    "title": "El clan",
+    "paragraphs": [
+     "Las Luces Falsas no son una banda sino una familia, el clan Skerrow del Refugio de Cristal, y la Abuela Ylva es su cabeza. Es chiquita, de pelo blanco y buena con los niños, teje de maravilla, y el clan hace lo que ella dice sin que se lo tenga que repetir."
+    ]
+   },
+   {
+    "title": "Tres luces seguidas",
+    "paragraphs": [
+     "La vieja costumbre de las costas es que una orilla amable le contesta a un farol con tres luces seguidas. Los Skerrow conocen la costumbre tan bien como cualquiera, y la usan. Un capitán que ve tres luces en la costa de hielo azul tiene que decidir si está viendo amabilidad o a los Skerrow, y los que deciden mal no vuelven a casa a contarlo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una costa le contestó a nuestro farol con tres luces seguidas, a la antigua. El capitán se mantuvo lejos hasta el alba. Tenía razón.” (un cazador de focas de la Extensión)",
+     "“Cada niño Skerrow recibe una bufanda de la Abuela. A un Skerrow lo reconoces por el patrón.” (una viuda de Bastión de Escarcha)"
+    ]
+   }
+  ],
+  "title": "Abuela Ylva Skerrow"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -40846,83 +40976,6 @@
    }
   ],
   "title": "Otto vol Drakmar"
- },
- "ottar-glimm": {
-  "subtitle": "El grabador de las Anclas ahogadas",
-  "summary": "El maestro grabador de la Ceca del Fango, los falsificadores del Pantano del Ocaso cuyas Anclas ahogadas son tan buenas que la Ceca de la Carta las ha recomprado dos veces por error. Un gnomo de genio terrible y peor carácter.",
-  "facts": [
-   [
-    "Trabaja para",
-    "la [[Ceca del Fango|Mint-in-the-Mire]]"
-   ],
-   [
-    "Dónde",
-    "el [[Refugio del Pantano del Ocaso|Duskmire Haven]], la ciénaga brumosa cerca de [[Ventoro|Goldwind]]"
-   ],
-   [
-    "Hace",
-    "[[Anclas|Anchors]] ahogadas"
-   ],
-   [
-    "Carácter",
-    "peor de lo bueno que es su genio"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "La Ceca del Fango",
-    "paragraphs": [
-     "Un Ancla ahogada se vende por tres [[Mareas|Tides]] de verdad, y las de Ottar Glimm son las mejores que se han acuñado nunca. Los coleccionistas juran que la única manera de distinguirlas de las de la [[Ceca|Mint]] es la vuelta de cabo en la caña del ancla, que las falsas atan para el otro lado, apenas."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Las Anclas ahogadas más nuevas llevan una cara que nadie reconoce. No es un error del grabador. Glimm no comete errores.” (un perista del Pantano del Ocaso)",
-     "“Una vez Glimm le tiró una prensa de cuños a un hombre por llamar falsificación a su obra. Él prefiere decirle ‘segunda edición’.” (un perista de las Manos Doradas)"
-    ]
-   }
-  ],
-  "title": "Ottar Glimm"
- },
- "granny-ylva-skerrow": {
-  "gloss": "Granny Ylva Skerrow",
-  "aliases": [
-   "las Luces Falsas",
-   "los Skerrow"
-  ],
-  "subtitle": "Las Luces Falsas",
-  "summary": "La cabeza del clan Skerrow, las Luces Falsas del Refugio de Cristal: raqueros que cuelgan faroles falsos para atraer a los barcos contra el hielo. Teje precioso, y ha ahogado a más marineros que la Larga Noche.",
-  "facts": [
-   [
-    "Encabeza",
-    "las [[Luces Falsas|False Lights]], el clan Skerrow"
-   ],
-   [
-    "Dónde",
-    "el [[Refugio de Cristal|Crystalhaven]] y las costas de hielo azul"
-   ],
-   [
-    "Conocida por",
-    "su tejido, y sus faroles"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Las Luces Falsas",
-    "paragraphs": [
-     "Las Luces Falsas son el espejo oscuro de la [[Luz que Responde|Answering Light]], y la razón por la que los capitanes del sur dicen *no toda costa amable es amable.* Cuelgan faroles donde no hay puerto, esperan a que el hielo haga su trabajo y desvalijan los naufragios."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Una costa le contestó a nuestro farol con tres luces seguidas, a la antigua. El capitán se mantuvo lejos hasta el alba. Tenía razón.” (un cazador de focas de la Extensión)",
-     "“Cada niño Skerrow recibe una bufanda de la Abuela. A un Skerrow lo reconoces por el patrón.” (una viuda de Bastión de Escarcha)"
-    ]
-   }
-  ],
-  "title": "Abuela Ylva Skerrow"
  },
  "faelen-wolf": {
   "gloss": "Faelen Wolf",
