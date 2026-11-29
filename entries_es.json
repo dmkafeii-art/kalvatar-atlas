@@ -23594,20 +23594,20 @@
  },
  "zophiel": {
   "title": "Zophiel",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Primera Espada del Conquistador y mano derecha del Gran Almirante.",
+  "subtitle": "La mano derecha del Yunque",
+  "summary": "Primera Espada del Conquistador, y la mano derecha del Gran Almirante.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Zophiel es la Primera Espada del Conquistador, el buque insignia del Gran Almirante, y la mano derecha de Kalivos Durant.",
+     "Zophiel es la Primera Espada del *Conquistador*, el buque insignia del [[Gran Almirante|Grand Admiral]], y la mano derecha de Kalivos Durant.",
      "Cuando el Yunque no puede estar en dos lugares, Zophiel está en el segundo."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Zophiel lleva once años cargando las órdenes del Gran Almirante y nunca le han pedido que repita una.” (un marinero del Conquistador)"
+     "“Zophiel lleva once años llevando las órdenes del Gran Almirante y nunca le han pedido que repita una.” (una Mano del Conquistador)"
     ]
    }
   ],
@@ -23623,21 +23623,21 @@
   ]
  },
  "hoskelis-torraflame": {
-  "title": "Hoskelis Torraflame",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Señor de Barco del Duende de Guerra, primo de Enara Torrallama y su rival de toda la vida.",
+  "title": "Hoskelis Torrallama",
+  "subtitle": "El otro Torrallama en el mar",
+  "summary": "Señor de Barco del Duende de Guerra, primo y rival de toda la vida de Enara Torrallama.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Hoskelis Torrallama es el Señor de Barco del Duende de Guerra y primo de Enara Torrallama, Señor de Flota de la [[Marea Asesina|Killing Tide]].",
-     "Los dos compiten en todo desde que eran niños: quién navega más rápido, quién pelea mejor, quién se lleva la medalla. La Marea Asesina lleva un libro de apuestas, y el libro es muy largo."
+     "Hoskelis Torrallama es el Señor de Barco del *Duende de Guerra* y el primo de Enara Torrallama, Señora de Flota de la [[Marea Asesina|Killing Tide]].",
+     "Los dos han competido en todo desde niños: quién navega más rápido, quién pelea mejor, a quién le dan la medalla. La Marea Asesina lleva un libro de cuentas sobre eso, y el libro es muy largo."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Duende de Guerra entró en Ventoro con un colmillo de serpiente marina atado a la proa. La Intervención entró a la mañana siguiente con dos.” (un muchacho del puerto de Ventoro)"
+     "“El Duende de Guerra entró en Ventoro con un diente de serpiente marina amarrado a la proa. La Intervención entró a la mañana siguiente con dos.” (un muchacho del puerto de Ventoro)"
     ]
    }
   ],
@@ -23652,56 +23652,64 @@
    ],
    [
     "Prima",
-    "el [[Señor de Flota|Fleetlord]] Enara [[Torrallama|Torraflame]]"
+    "la Señora de Flota Enara [[Torrallama|Torraflame]]"
    ]
+  ],
+  "gloss": "Hoskelis Torraflame",
+  "aliases": [
+   "Hoskelis Torrallama"
   ]
  },
  "maelis-windleaf": {
-  "title": "Maelis Windleaf",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Señor de Barco del Acorazado, primer casco de la clase Acorazado, mal escrito para la buena suerte.",
+  "title": "Maelis Hojaviento",
+  "subtitle": "Un nombre mal escrito para la suerte",
+  "summary": "Señora de Barco del Acorazado, el primer casco de la clase Acorazado, con el nombre mal escrito para la suerte.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Maelis [[Hojaviento|Windleaf]] es el Señor de Barco del Acorazado, el primer casco de la clase [[Acorazado|Dreadnought]].",
-     "Su constructor escribió mal el nombre en el casco. La Armada lo dejó así para la buena suerte, y hasta ahora la suerte ha aguantado."
+     "Maelis [[Hojaviento|Windleaf]] es la Señora de Barco del *Acorazado*, el primer casco de la clase Acorazado.",
+     "Su constructor escribió mal el nombre en el casco, y en las letras de la popa dice *Acorazado* en vez de *[[Acorazado|Dreadnought]]*. La Armada lo dejó así para la suerte, y hasta ahora la suerte ha aguantado."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Si le pintas bien el nombre al Acorazado, se hunde. Todo carpintero de ribera de Ventoro lo sabe, y Maelis Hojaviento hace azotar al pintor que lo intente.” (un carpintero de ribera de Ventoro, que puede que esté bromeando)"
+     "“Píntale bien el nombre al Acorazado y se hunde. Cada carpintero de ribera de Ventoro lo sabe, y Maelis Hojaviento hizo azotar a un pintor por intentarlo.” (un carpintero de ribera de Ventoro, que quizá está bromeando)"
     ]
    }
   ],
   "facts": [
    [
     "Rango",
-    "[[Señor de Barco|Ship-Lord]]"
+    "Señora de Barco"
    ],
    [
     "Barco",
     "[[Acorazado|Dreadnaught]]"
    ]
+  ],
+  "gloss": "Maelis Windleaf",
+  "aliases": [
+   "Maelis Hojaviento"
   ]
  },
  "asim-kelu-manutar": {
-  "title": "Asim Kelu Manutar, \"the Helder\"",
-  "subtitle": "Un nombre en boca de todos",
+  "title": "Asim Kelu Manutar, “el Helder”",
+  "subtitle": "El Helder, los dos",
   "summary": "Señor de Barco del Helder. El hombre y el barco comparten el nombre, y nadie recuerda quién lo tuvo primero.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Asim Kelu Manutar es el Señor de Barco del Helder, y las flotas también lo llaman el Helder.",
+     "Asim Kelu Manutar es el Señor de Barco del *Helder*, y las flotas también lo llaman a él el Helder.",
      "El hombre y el barco comparten el nombre, y nadie recuerda quién lo tuvo primero."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Pregúntale al Helder si le pusieron el nombre por el barco, y te pregunta si al barco le pusieron el nombre por él.” (un marinero del Helder)"
+     "“Pregúntale al Helder si le pusieron el nombre por el barco, y te pregunta si al barco le pusieron el nombre por él.” (una Mano del Helder)"
     ]
    }
   ],
@@ -23715,21 +23723,26 @@
     "Helder"
    ],
    [
-    "Conocido como",
+    "Lo llaman",
     "el Helder"
    ]
+  ],
+  "gloss": "Asim Kelu Manutar, \"the Helder\"",
+  "aliases": [
+   "Asim Kelu Manutar",
+   "el Helder"
   ]
  },
  "kizur-malekium": {
   "title": "Kizur Malekium",
-  "subtitle": "Un nombre en boca de todos",
+  "subtitle": "La persecución que no termina",
   "summary": "Señor de Barco del Vindicador Darthmaw, una balandra de persecución que nunca abandona una caza.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Kizur Malekium es el Señor de Barco del Darthmaw, una balandra de persecución de clase Vindicador.",
-     "El Darthmaw tiene fama de no abandonar nunca una caza, y su capitán tiene fama de que así le gusta."
+     "Kizur Malekium es el Señor de Barco del *Darthmaw*, una balandra de persecución de clase Vindicador.",
+     "El *Darthmaw* tiene fama de no abandonar nunca una persecución, y su capitán tiene fama de que así le gusta."
     ]
    },
    {
@@ -23751,37 +23764,41 @@
   ]
  },
  "innaro-of-the-fifteenth": {
-  "title": "Innaro of the Fifteenth",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Guardián de Espada de la Decimoquinta Compañía, la compañía de infantes de marina más antigua de la Armada.",
+  "title": "Innaro de la Decimoquinta",
+  "subtitle": "La Decimoquinta aborda primero",
+  "summary": "Guardián de Espada de la Decimoquinta Compañía, la compañía de infantes de marina más vieja de la Armada.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Innaro es el Guardián de Espada de la Decimoquinta Compañía, la compañía de infantes de marina más antigua de la Armada. Su segundo es Thom.",
+     "Innaro es el Guardián de Espada de la Decimoquinta Compañía, la compañía de infantes de marina más vieja de la Armada. Su segundo es Thom.",
      "La Decimoquinta aborda primero. Es la única compañía de la Armada que no lleva una lista de sus muertos, porque dice que nunca dejó de contarlos como suyos."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“A Innaro de la Decimoquinta le han ofrecido un barco cuatro veces, y las cuatro veces lo ha rechazado. Dice que un barco le estorbaría para abordar.” (un infante de las Casacas Azules)"
+     "“A Innaro de la Decimoquinta le han ofrecido un barco cuatro veces y las cuatro veces lo rechazó. Dice que un barco le estorbaría para el abordaje.” (un infante de marina de los Casacas Azules)"
     ]
    }
   ],
   "facts": [
    [
-    "Cargo",
+    "Puesto",
     "[[Guardián de Espada|Sword-Warden]]"
    ],
    [
     "Compañía",
-    "La Decimoquinta (infantería de marina)"
+    "La Decimoquinta (infantes de marina)"
    ],
    [
     "Segundo",
     "Thom"
    ]
+  ],
+  "gloss": "Innaro of the Fifteenth",
+  "aliases": [
+   "Innaro"
   ]
  },
  "admiral-thulissa": {
@@ -23836,36 +23853,42 @@
   ]
  },
  "captain-magnus-and-leoric": {
-  "title": "Captain Magnus and Leoric",
-  "subtitle": "El mando del Mazo, heredado en batalla",
-  "summary": "Magnus cayó ante Sombra Colmillosierpe en las Fauces del Kraken. Su hijo Leoric tomó el mando del Mazo mientras la batalla aún seguía.",
+  "title": "El Capitán Magnus y Leoric",
+  "subtitle": "El mando del Mazo, tomado en batalla y dejado",
+  "summary": "Magnus cayó ante Sombra Colmillosierpe en las Fauces del Kraken. Su hijo Leoric tomó el mando del Mazo cuando la batalla todavía se estaba peleando, y lo dejó cuando se ganó.",
   "sections": [
    {
-    "title": "Magnus en la Maw",
+    "title": "Magnus en las Fauces",
     "paragraphs": [
-     "El capitán Magnus era un [[Cazador|Hunter]] legendario y mandaba el Mazo. En 165 EC, su barco combatió con la Coalición de Marina y [[Cazadores|Hunters]] contra el almirante [[Corazón Negro|Blackheart]] en las Fauces del Kraken.",
-     "Sombra Colmillosierpe, lugarteniente de Corazón Negro, llevaba un arma de hoja envenenada. Abatió a Magnus en un duelo. La muerte de un capitán se sumó a una batalla en la que la Coalición ya luchaba en gran inferioridad numérica."
+     "El capitán Magnus era un Cazador legendario, capitán del *Mazo*. En el 165 EC su barco peleó en la Coalición de la Marina y los [[Cazadores|Hunters]] contra el almirante [[Corazón Negro|Blackheart]] en las Fauces del Kraken.",
+     "Sombra Colmillosierpe, el lugarteniente de Corazón Negro, llevaba un arma de hoja envenenada. En su duelo derribó a Magnus. La muerte de un capitán se volvió parte de una batalla en la que la Coalición ya estaba en gran desventaja."
     ]
    },
    {
     "title": "Leoric toma la cubierta",
     "paragraphs": [
-     "Leoric tomó el mando del barco de su padre en pleno combate y siguió luchando. Su nombre entra en el relato de la batalla en el instante en que termina la participación de Magnus.",
-     "La Coalición venció y Corazón Negro murió, pero Colmillosierpe escapó en la noche. Leoric juró en la Maw vengar a su padre. Después no quiso capitanear el Mazo ni un día más. Lo dejó a las órdenes de la [[Logia|Lodge]] y se fue de las islas."
+     "Leoric tomó el mando del barco de su padre en medio de la pelea y siguió adelante. Su nombre entra en el relato que las islas hacen de la batalla en el instante en que termina el papel de Magnus.",
+     "La Coalición ganó y Corazón Negro murió, pero Colmillosierpe se escapó en la noche. Leoric juró en las Fauces vengar a su padre. Después no quiso capitanear el *Mazo* ni un día más. Lo dejó a las órdenes de la [[Logia|Lodge]], y se fue de las islas."
     ]
    },
    {
     "title": "El Mazo desde entonces",
     "paragraphs": [
-     "El Mazo sigue navegando, a las órdenes de la Logia. En 174 EC, Leoric [[Espino|Thorne]] volvió a Ventoro bajo custodia de los Cazadores, y la Logia no ha dicho por qué."
+     "El *Mazo* todavía navega, a las órdenes de la Logia. En el 174 EC Leoric [[Espino|Thorne]] volvió a Ventoro bajo custodia de los Cazadores, y la Logia no ha dicho por qué.",
+     "Las tierras de su padre, la [[Finca Espino|Thorne Estate]], estuvieron vacías diez años. Ahora acampan ahí los Wingate."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
      "“Nadie se sienta en la silla del capitán en el alcázar del Mazo. La tripulación dice que se guarda para un Espino.” (un Cazador de la Logia de Ventoro)",
-     "“Se fue al continente y le vendió la espada a una dama con una guerra perdida. Lo que ella vino a buscar al sur, no se lo llevó a casa.” (un bebedor de los muelles de Ventoro)"
+     "“Se fue al continente y le vendió su espada a una dama con una guerra perdida. Para lo que sea que ella lo haya traído al sur, no se lo llevó de vuelta.” (un bebedor de los muelles de Ventoro)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIHZlbmdhbnphIGRlIExlb3JpYy4qKiBFbCBoaWpvIGRlIE1hZ251cywgKipMZW9yaWMgW1tFc3Bpbm98VGhvcm5lXV0qKiwgdG9tw7MgZWwgKltbTWF6b3xTbGVkZ2VoYW1tZXJdXSogZW4gcGxlbmEgYmF0YWxsYSB5IGxvIHBlbGXDsyBoYXN0YSBlbCBmaW5hbCwgeSBqdXLDsyBlbiBsYXMgW1tGYXVjZXMgZGVsIEtyYWtlbnxLcmFrZW4ncyBNYXddXSB2ZW5nYXIgYSBzdSBwYWRyZSBlbiBbW0NvbG1pbGxvc2llcnBlfFNlcnBlbnRmYW5nXV0uIERlc3B1w6lzIGxvIGRlasOzLiBObyBxdWlzbyBjYXBpdGFuZWFyIGVsIGJhcmNvIGRlIHN1IHBhZHJlIG5pIHVuIGTDrWEgbcOhczsgbG8gZGVqw7MgYSBsYXMgw7NyZGVuZXMgZGUgbGEgW1tMb2dpYXxMb2RnZV1dLCBjcnV6w7MgYWwgY29udGluZW50ZSB5IGJlYmnDsywgeSBsbyBxdWUgc2FsacOzIGFycmFzdHLDoW5kb3NlIGRlbCBvdHJvIGxhZG8gbm8gZXJhIHVuIFtbQ2F6YWRvcnxIdW50ZXJdXSBzaW5vIHVuICoqbWVyY2VuYXJpbyoqLCB1bmEgZXNwYWRhIGEgc3VlbGRvIHF1ZSBlbmNvbnRyw7MgZWwgc2VydmljaW8gZGUgdW5hIGRlc2VzcGVyYWRhIGRhbWEgZGVsIGNvbnRpbmVudGUsICoqVmljdG9yaWEgV2luZ2F0ZSoqLCB5IGxhIHNpZ3Vpw7MgZHVyYW50ZSBhw7Fvcy4gRW4gZWwgMTc0IEVDIGhpem8gdW4gcGFjdG8gcGFyYSBtYW50ZW5lcmxhIHZpdmEsIHkgY2FzaSBhYnJlIEFudWvDoWxpIHBvciBlc28gKCpFbCBbW0NvcmF6w7NuIGRlbCBNYXJ8SGVhcnQgb2YgdGhlIFNlYV1dKiwgQXZlbnR1cmFzKS4gVm9sdmnDsyBhIGNhc2EgYmFqbyBjdXN0b2RpYSBkZSBsb3MgQ2F6YWRvcmVzIGNvbiBzdSBwYXRyb25vIHNlbGxhZG8geSBzdSBwb2RlciBwZXJkaWRvLCB5IGVuIGVsIDE3NSBFQyBlc3TDoSBlbiB1bmEgY2VsZGEgZGUgW1tWZW50b3JvfEdvbGR3aW5kXV0sIHRvZGF2w61hIGFsaW1lbnRhbmRvIHVuIHZvdG8gZGUgaGFjZSB1bmEgZMOpY2FkYSBjb250cmEgZWwgaG9tYnJlIHF1ZSBtYXTDsyBhIHN1IHBhZHJlLCBzaW4gaWRlYSBkZSBxdWUgQ29sbWlsbG9zaWVycGUgYWhvcmEgc2lydmUgYSB1bmEgcmVpbmEgcGlyYXRhIGVuIGFzY2Vuc28gcmVzcGFsZGFkYSBwb3IgZWwgW1tJbXBlcmlvfEltcGVyaXVtXV0uIFN1IHZlbmdhbnphIHByaXZhZGEgbm8gdGllbmUgYWTDs25kZSBpciwgaGFzdGEgcXVlIGFsZ3VpZW4gYWJyYSBsYSBwdWVydGEuIl19"
    }
   ],
   "facts": [
@@ -23875,16 +23898,23 @@
    ],
    [
     "Batalla",
-    "Las [[Fauces del Kraken|Kraken’s Maw]], 165 EC"
+    "Las [[Fauces del Kraken|Kraken's Maw]], 165 EC"
    ],
    [
     "Lo mató",
-    "[[Sombra|Shade]] [[Colmillosierpe|Serpentfang]]"
+    "Sombra [[Colmillosierpe|Serpentfang]]"
    ],
    [
     "Leoric",
-    "Entregó el mando; volvió a [[Ventoro|Goldwind]] bajo custodia, 174 EC"
+    "Dejó el mando; volvió a [[Ventoro|Goldwind]] bajo custodia, 174 EC"
    ]
+  ],
+  "gloss": "Captain Magnus and Leoric",
+  "aliases": [
+   "Capitán Magnus",
+   "Leoric",
+   "Leoric Espino",
+   "Magnus Espino"
   ]
  },
  "admiral-blackheart": {
@@ -24111,33 +24141,39 @@
   }
  },
  "banestorm-brothers": {
-  "title": "The Banestorm Brothers",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Uther y Gunther Malatormenta, cocapitanes del barco Cazador Rolling Thunder.",
+  "title": "Los Hermanos Malatormenta",
+  "subtitle": "Dos capitanes, una cubierta ruidosa",
+  "summary": "Uther y Gunther Malatormenta, cocapitanes del barco de Cazadores Trueno Rodante.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Uther y Gunther Malatormenta son los cocapitanes del Rolling Thunder, una de las famosas tripulaciones de [[Cazadores|Hunters]].",
-     "Dos capitanes en una cubierta no deberían funcionar. En el Rolling Thunder funciona, casi siempre, y a gritos."
+     "Uther y Gunther Malatormenta son los cocapitanes del *Trueno Rodante*, una de las tripulaciones famosas de Cazadores.",
+     "Dos capitanes en una sola cubierta no deberían funcionar. En el *Trueno Rodante* funciona, casi siempre, y a gritos."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Los Malatormenta resuelven cualquier discusión en el Rolling Thunder echando un pulso. El barco no ha llegado tarde ni una vez.” (un escribiente de la Logia de Ventoro)"
+     "“Los Malatormenta resuelven cada discusión del Trueno Rodante con unas vencidas. El barco nunca ha llegado tarde ni una vez.” (un escribiente de la Logia de Ventoro)"
     ]
    }
   ],
   "facts": [
    [
     "Barco",
-    "Rolling Thunder"
+    "[[Trueno Rodante|Rolling Thunder]]"
    ],
    [
     "Capitanes",
     "Uther y Gunther [[Malatormenta|Banestorm]]"
    ]
+  ],
+  "gloss": "The Banestorm Brothers",
+  "aliases": [
+   "Uther Malatormenta",
+   "Gunther Malatormenta",
+   "los Malatormenta"
   ]
  },
  "khaz-aimar-maa-iq": {
@@ -24240,27 +24276,27 @@
  },
  "sandros-magnus": {
   "title": "Sandros Magnus",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "El mago capitán del barco Cazador Zephyr.",
+  "subtitle": "El mago al timón del Céfiro",
+  "summary": "El capitán mago del barco de Cazadores Céfiro.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Antecedentes",
     "paragraphs": [
-     "Sandros Magnus es mago y capitán del Zephyr, una de las famosas tripulaciones de [[Cazadores|Hunters]].",
-     "El Zephyr es pequeño, rápido y nunca está donde el viento dice que debería estar."
+     "Sandros Magnus es un mago y el capitán del *Céfiro*, una de las tripulaciones famosas de Cazadores.",
+     "El *Céfiro* es chico, rápido, y nunca está donde el viento dice que debería estar."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Zephyr entró en Aguja Alta sin nada de viento, con todas las velas llenas.” (un vigía aethyn del puerto)"
+     "“El Céfiro entró en Aguja Alta sin nada de viento, con todas las velas llenas.” (un vigía de puerto aethyn)"
     ]
    }
   ],
   "facts": [
    [
     "Barco",
-    "Zephyr"
+    "[[Céfiro|Zephyr]]"
    ],
    [
     "Oficio",
