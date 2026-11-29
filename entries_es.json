@@ -3451,14 +3451,14 @@
  },
  "krysta": {
   "subtitle": "El cristal que mueve la época",
-  "summary": "Un cristal raro que se encuentra principalmente en Kalvatar. Antes de imbuirla, la krysta más pura y valiosa es completamente transparente y no tiene color, vetas ni burbujas.",
+  "summary": "Un cristal raro que se encuentra principalmente en Kalvatar. Antes de imbuirla, la Krysta más pura y valiosa es completamente transparente y no tiene color, vetas ni burbujas.",
   "epigraph": {
-   "quote": "Solo, es una piedrita bonita. En las manos adecuadas, es una guerra.",
+   "quote": "Sola, es una piedrita bonita. En las manos adecuadas, es una guerra.",
    "by": "Un refinador de la Universidad"
   },
   "facts": [
    [
-    "Solo",
+    "Sola",
     "Inerte"
    ],
    [
@@ -3475,18 +3475,82 @@
    ],
    [
     "Pureza máxima",
-    "Totalmente transparente, sin color, vetas ni burbujas"
+    "Totalmente transparente, sin color, vetas, motas ni burbujas"
    ],
    [
     "Tras imbuirla",
-    "El color del hechizo se ve dentro del cristal"
+    "El color del conjuro se ve dentro del cristal"
    ],
    [
     "Fuera de Kalvatar",
-    "Depósitos escasos de calidad variable"
+    "Yacimientos escasos de calidad variable"
    ]
   ],
-  "title": "Krysta"
+  "title": "Krysta",
+  "sections": [
+   {
+    "title": "La pureza y el conjuro de adentro",
+    "paragraphs": [
+     "La mejor Krysta es completamente transparente antes de imbuirla: ni color natural, ni vetas, ni motas, ni burbujas, ni nubosidad en ninguna parte de su interior. Su claridad se valora por encima de cualquier otro grado. Una piedra con inclusiones todavía se puede trabajar, pero no es la de más valor.",
+     "Cuando se le imbuye un conjuro, su color aparece dentro del cristal transparente. Se puede ver la obra desplegándose en sus profundidades, un espectáculo que hace que una pieza terminada sea tan fascinante de mirar como útil. El color es del conjuro, no de la piedra intacta."
+    ]
+   },
+   {
+    "title": "Foco y batería",
+    "paragraphs": [
+     "Sola, la Krysta es inerte. Como foco, fortalece la magia de quien lanza el conjuro. Como batería, guarda un conjuro que otra persona puede liberar. Las piedras más grandes cargan obras más fuertes; un mejor oficio las conserva por más tiempo.",
+     "El tamaño determina cuánto puede guardar una piedra; la calidad de su trabajo determina cuánto tiempo lo guarda. La pureza es una medida aparte, de la piedra misma."
+    ]
+   },
+   {
+    "title": "Dónde se encuentra",
+    "paragraphs": [
+     "Kalvatar tiene los yacimientos que construyeron su comercio de cristal, sobre todo las minas de Darlath bajo [[Caída Eterna|Everfall]] y las explotaciones del sur cerca de Karn Sorroch. También se ha encontrado Krysta fuera del archipiélago, pero allá los yacimientos son escasos y su calidad varía. Una fuente de afuera no vuelve inferior a toda piedra extranjera, y tampoco termina con el dominio de las islas sobre el comercio."
+    ]
+   },
+   {
+    "title": "Las manos detrás",
+    "paragraphs": [
+     "Los magos y las casas nobles conocen a los [[Artesanos de Krysta|Krystawrights]] por su propio nombre y por la familia cuyo taller los emplea. Un artesano famoso puede ser tan codiciado como la piedra sin defecto que está sobre su banco.",
+     "Su gremio pertenece al [[Congreso Mercantil|Mercantile Congress]]. Algunos maestros llevan talleres enteros dedicados a formar aprendices. Unas pocas casas y talleres intentan robarles el talento sobresaliente a sus rivales; muchos otros se niegan a jugar ese juego."
+    ]
+   },
+   {
+    "title": "La ley y el valor",
+    "paragraphs": [
+     "La Krysta registrada es legal y cara. El [[vidrio oscuro|dark glass]] sin registrar es otra cosa. Su rareza y su utilidad la vuelven central para el poder del archipiélago y para el interés del continente en las islas."
+    ]
+   },
+   {
+    "title": "Más allá del Velo",
+    "paragraphs": [
+     "La Krysta no hace nada en el [[Feérico|Faewild]]. Las reglas conocidas de un taller de las islas no viajan a todas partes."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "El tamaño es la capacidad: una piedra chica guarda más o menos una obra de primer círculo; el tamaño siguiente, una de segundo círculo o dos de primero.",
+     "El oficio es la duración: una piedra refinada deja escapar su conjuro en días; una obra maestra lo guarda para siempre.",
+     "Los grados: en bruto, refinada, trabajada y obra maestra.",
+     "El vidrio oscuro es Krysta sin registrar, no un color ni un grado de pureza; cuesta entre una vez y media y tres veces lo que cuesta un material registrado de grado parecido.",
+     "El [[Destello|Glint]] es la droga de la [[Resaca|Undertow]]: rapé de polvo de Krysta, magia salvaje y ojos vidriosos.",
+     "De dónde viene: de las minas de Darlath bajo Caída Eterna, refinada en el [[Corazón|Heartland]]; la Krysta en bruto, de Karn Sorroch y de las minas Vossreth en el sur."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Patrón de Medianoche ha estado comprando todas las cartas viejas del extremo sur, y paga con Krysta sin tallar.” (un vendedor de cartas de Zal'Kareth)",
+     "“Un cajón de cada doce de piedra de Darlath sale de Caída Eterna marcado como roto y nunca se ve en la refinería.” (un carretero de Caída Eterna)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk9icmFzIGNvbiBub21icmUgcXVlIGxhIG1lc2Egbm8gZGViZXLDrWEgY29ub2NlcioqIiwgIioqTGFzIEx1bWluYXJpYXM6KiogbGFzIGzDoW1wYXJhcyBoZWNoYXMgcG9yIGxvcyBkaW9zZXMsIGZvcmphZGFzIGNvbW8gY2Vycm9qb3MgYWwgZmluYWwgZGVsIFtbRcOzbiBkZSBsYSBPc2N1cmlkYWR8RW9uIG9mIERhcmtuZXNzXV0uIFRyZXMgeWFjZW4gbXVlcnRhcyBlbiBlbCBzdXIgKFZvbHVtZW4gWFgpOyBsYSBjdWFydGEgZXMgbGEgW1tMw6FtcGFyYXxMYW1wXV0gZGUgbG9zIGRyb3cgYmFqbyBJbG1hcm90aCAoVm9sdW1lbiBYWElJKS4gTGEgZGUgVmFsZW5ncmFkIHRvZGF2w61hIGFyZGUsIGEgdW4gbXVuZG8gZGUgZGlzdGFuY2lhIChWb2x1bWVuIFZJSSkuIiwgIioqRWwgW1tDb3JhesOzbiBkZSBLYXRofEhlYXJ0IG9mIEthdGhdXToqKiB1biBwZWRhem8gZGUgbGEgbWl0YWQgcXVlIGd1YXJkYSBlbCBtYXIsIGJham8gW1tDYcOtZGEgRXRlcm5hfEV2ZXJmYWxsXV0gKFZvbHVtZW4gWElJOyBWb2x1bWVuIFhYSUlJKS4iLCAiKipMYXMgYmF0ZXLDrWFzIG1hZXN0cmFzIGRlbCB2aWVqbyBbW1JlZ2lzdHJvfFJlZ2lzdHJ5XV06KiogdW5hcyBwb2NhcyBkb2NlbmFzIGRlIHBpZWRyYXMgY2FyZ2FkYXMgYW50ZXMgZGUgbGEgW1tHdWVycmEgZGVsIEFzY2VuZGVudGV8QXNjZW5kYW50J3MgV2FyXV0geSBudW5jYSBsaWJlcmFkYXMsIGVuIGLDs3ZlZGFzIGRlIGJhbmNvcywgZW4gY8OhbWFyYXMgZnVlcnRlcyBkZWwgW1tBbG1pcmFudGF6Z298QWRtaXJhbHR5XV0geSBlbiBlbCBvc2FyaW8gZGUgbGEgW1tDb3J0ZSBkZSBIdWVzb3N8Q291cnQgb2YgQm9uZXNdXS4iLCAiKipWaWRyaW8gb3NjdXJvKioiLCAiS3J5c3RhIHNpbiByZWdpc3RyYXIsIGRlIEthcm4gU29ycm9jaCwgZGUgbGFzIG1pbmFzIFZvc3NyZXRoLCBkZSB1bmEgc2lzYSBkZSBEYXJsYXRoIG8gZGUgdW4gbWluZXJvIHBvciBzdSBjdWVudGEuIEVzIGxhIMO6bmljYSBtb25lZGEgZGUgW1tCdWVudGllbXBvfEZhaXJ3ZWF0aGVyXV0gcXVlIGRlIHZlcmRhZCBpbXBvcnRhLiBGdW5jaW9uYSwgcGVybyBuYWRpZSBsYSByZXZpc8OzLiIsICIqKlBpZWRyYSBjb24gZGVmZWN0by4qKiBDdWFuZG8gc2UgY2FyZ2EgdW5hIGJhdGVyw61hIGRlIHZpZHJpbyBvc2N1cm8gbyBzZSBzaW50b25pemEgdW4gZm9jbyBkZSB2aWRyaW8gb3NjdXJvLCBlbCBNw6FzdGVyIHRpcmEgdW4gZDIwIGVuIHNlY3JldG8uIENvbiB1biAxLCBsYSBwaWVkcmEgdGllbmUgdW4gZGVmZWN0bzogdW5hIGJhdGVyw61hIHN1ZWx0YSBzdSBjb25qdXJvIGVuIGVsIHBlb3IgbW9tZW50byBwb3NpYmxlLCB5IHVuIGZvY28gc2UgcmFqYSBsYSBwcmltZXJhIHZleiBxdWUgcXVpZW4gbG8gbGxldmEgZmFsbGEgdW4gYXRhcXVlIGRlIGNvbmp1cm8uIiwgIioqU2luIHBhcGVsZXMuKiogRWwgdmlkcmlvIG9zY3VybyBxdWUgc2UgbGUgZW5jdWVudHJhIGEgYWxndWllbiBlbiB0aWVycmFzIGRlbCBbW0NvbnNlam98Q291bmNpbF1dIHNlIGNvbmZpc2NhLCB5IGEgZXNhIHBlcnNvbmEgc2UgbGEgbXVsdGEgY29uIGRpZXogdmVjZXMgc3UgdmFsb3IgbyBzZSBsYSByZXRpZW5lIHBhcmEgZWwgUmVnaXN0cm8uIiwgIioqVHJhYmFqbyBicmlsbGFudGUqKiIsICJDb25qdXJvcyBzaW4gcmVnaXN0cmFyIGEgY2FtYmlvIGRlIHBhZ28sIGVsIG9maWNpbyBkZSBsb3MgW1tTaW4gQW5pbGxvfFJpbmdsZXNzXV0gZW4gbGEgW1tSZXNhY2F8VW5kZXJ0b3ddXS4gVW4gZW5jYW50byBvIHVuYSBvYnJhIGRlIHRyYWJham8gYnJpbGxhbnRlIGN1ZXN0YSBsYSBtaXRhZCBkZSBsYXMgdGFyaWZhcyBkZWwgUmVnaXN0cm8geSB2aWVuZSBzaW4gZ2FyYW50w61hIHkgc2luIG5vbWJyZS4gRWwgUmVnaXN0cm8gcGFnYSByZWNvbXBlbnNhcyBwb3IgbG9zIFNpbiBBbmlsbG8uIExvcyBTaW4gQW5pbGxvIHBhZ2FuIG1lam9yZXMgcmVjb21wZW5zYXMgcG9yIGxvcyBzb3Bsb25lcy4iXX0="
+   }
+  ]
  },
  "faewild": {
   "subtitle": "El otro lado del Velo, donde cada palabra es un trato",
@@ -3623,7 +3687,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvcyBbW0VsZm9zIGRlIGxhIEVzY2FyY2hhfEZyb3N0IEVsdmVzXV0gbm8gZXJhbiBjb2JhcmRlcy4qKiBFbiBsYSBbW0d1ZXJyYSBPcmthfE9ya2EgV2FyXV0sIHVuYSBmYWNjacOzbiBkZWwgSW52aWVybm8gc2UgcHVzbyBhIG1hdGFyIHBvciBtYXRhciwgeSBlbiBzdXMgaW5jdXJzaW9uZXMgYWJhdMOtYSBhIG90cm9zIGZlw6lyaWNvcyBzaWVtcHJlIHF1ZSBtdXJpZXJhbiBtw6FzIG9yY29zIHF1ZSBmZcOpcmljb3MuIEVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGxvcyBkZXN0ZXJyw7MgYWwgbXVuZG8gZGVzcGllcnRvLCBiYWpvIHVuYSBtYWxkaWNpw7NuIHF1ZSBtYXJjaGl0YSBzdSBtYWdpYSBmZcOpcmljYSB1biBwb2NvIG3DoXMgY29uIGNhZGEgZ2VuZXJhY2nDs24uIFN1cyBkZXNjZW5kaWVudGVzIG5vIHJlY3VlcmRhbiBwYXJhIG5hZGEgaGFiZXIgc2lkbyBmZcOpcmljb3MuIiwgIioqRWwgcHJpbWVyIFJleSBkZWwgSW52aWVybm8gZXN0w6Egdml2by4qKiBTZSBsbGFtYSBDYWxkcml0aC4gRGVzcHXDqXMgZGVsIGRlc3RpZXJybyBkZWrDsyBlbCBbW1NhbMOzbiBQw6FsaWRvfFBhbGUgSGFsbF1dIHkgc2UgZXNjb25kacOzLCBhdmVyZ29uemFkbywgeSBhIGxhIFtbQ29ydGV8Q291cnRdXSBsYSBsbGFtYW4gZWwgW1tMYXJnbyBTaWxlbmNpb3xMb25nIFNpbGVuY2VdXSBwb3Igw6lsLiBNb3J0aHJ5biB0b23DsyBlbCB0cm9ubywgeSBlcyBsYSDDum5pY2EgcXVlIHNhYmUgcXVlIHZpdmUsIHkgZMOzbmRlLiBBbGd1bm9zIGRpY2VuIHF1ZSDDqWwgYXp1esOzIGEgbG9zIGJlcnNlcmtlcnMgeSBkZXNwdcOpcyBsb3MgaGl6byBzdXMgY2hpdm9zIGV4cGlhdG9yaW9zLiBOdW5jYSBsbyBoYSBuZWdhZG8sIHkgdW4gcmV5IGFsIHF1ZSBzb2xvIGh1YmllcmFuIHRyYWljaW9uYWRvIG5vIHNlIGhhYnLDrWEgZXNjb25kaWRvIGR1cmFudGUgZGlleiBtaWwgYcOxb3MuIiwgIioqT253ZW4sIGxhIFtbUHJpbWVyYSBGbG9yfEZpcnN0IEJsb29tXV0uKiogTGEgcHJpbWVyYSBSZWluYSBkZSBsYSBQcmltYXZlcmEgZGlvIHN1IHZpZGEgcGFyYSBsZXZhbnRhciBlbCBbW1ZlbG98VmVpbF1dLiBBb2lmZWwgZXMgbGEgc2VndW5kYSBSZWluYSBkZSBsYSBQcmltYXZlcmEsIHkgbGEgZWxpZ2llcm9uIHBvcnF1ZSBzZSByaW8gZW4gZWwgZnVuZXJhbCwgcXVlIGVzIGxvIHF1ZSBPbndlbiBoYWLDrWEgcGVkaWRvLiIsICIqKkVsIFtbR2lyb3xUdXJuXV0gZXMgbGEgcXVpbnRhIHBlcmxhLioqIENhZGEgQ29ydGUgdHV2byBhbGd1bmEgdmV6IHVuYSBwZXJsYSBxdWUgZ3VhcmRhYmEgc3UgZXN0YWNpw7NuLCB5IHF1ZSByZW5vdmFiYSBhIGxhIENvcnRlIHF1ZSBsYSB0ZW7DrWEuIExvcyBvcmthIHJvbXBpZXJvbiBvIHJvYmFyb24gbGFzIGN1YXRyby4gTGEgcXVlIHNlIHBhc2FuIGFob3JhIGxvcyBzb2JlcmFub3MgbGUgcGVydGVuZWPDrWEgYSBsYSBbW1F1aW50YSBDb3J0ZXxGaWZ0aCBDb3VydF1dLCB5IHRvZGF2w61hIGVzIGRlbCBbW0Rlc2F0YWRvfFVuYm91bmRdXS4gUG9yIGVzbyBuaW5ndW5vIHB1ZWRlIHF1ZWTDoXJzZWxhOiBudW5jYSBzZSBoaXpvIHBhcmEgdW5hIGVzdGFjacOzbiwgeSB1bmEgQ29ydGUgcXVlIGxhIHRpZW5lIG3DoXMgYWxsw6EgZGUgc3UgdGllbXBvIHNlIGRlc2hhY2UgcG9jbyBhIHBvY28uIFBlcm8gY2FkYSBDb3J0ZSBuZWNlc2l0YSBzdSBjdWFydG8gZGVsIGHDsW8gY29uIGVsbGEgcGFyYSBwb2RlciByZW5vdmFyc2UuIFZpdmVuIGRlIHVuYSBjb3NhIHF1ZSBsZSBwZXJ0ZW5lY2UgYWwgcXVlIHRlbWVuLiIsICIqKk5vIHNlIHJvbXBpZXJvbiBsYXMgY3VhdHJvLioqIEFsIG1lbm9zIHVuYSBkZSBsYXMgcGVybGFzIHBlcmRpZGFzIHNlIGxhIGxsZXZhcm9uIGVudGVyYSwgeSBlc3TDoSBlbiB1bmFzIHJ1aW5hcyBvcmthLiBVbmEgQ29ydGUgcXVlIHJlY3VwZXJhcmEgc3UgcHJvcGlhIHBlcmxhIG5vIHZvbHZlcsOtYSBhIG5lY2VzaXRhciBlbCBHaXJvLCB5IGxhcyBvdHJhcyB0cmVzIG51bmNhIGxvIHBlcm1pdGlyw61hbi4iLCAiKipIdWJvIHVuYSBRdWludGEgQ29ydGUuKiogR3VhcmRhYmEgbGFzIFtbUmVsZXZvc3xUdXJuaW5nc11dLCBsb3MgZMOtYXMgZW4gcXVlIHVuYSBlc3RhY2nDs24gc2UgdnVlbHZlIGxhIHNpZ3VpZW50ZS4gQ29tbyBsYXMgb3RyYXMgY3VhdHJvLCBubyB0dXZvIHNlw7FvciBoYXN0YSBsYSBndWVycmEsIHkgZW50b25jZXMgdHV2byB1bm86IG9yZ3VsbG9zbywgYXN0dXRvLCB5IHByb250byBkZWNpZGlkbyBhIGdvYmVybmFyIGxhcyBjaW5jby4iLCAiKipMYSBbW0VycmFuY2lhfFJvYW1dXSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgW1tGZcOpcmljb3xGYWV3aWxkXV0gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBDb3J0ZSBsbyBzYWJlLCBuaW5nw7puIGthbGFzaHRhciBsbyBzYWJlLCB5IMOpbCBudW5jYSBsbyBoYSBtZW5jaW9uYWRvLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvcyBbW0VsZm9zIGRlIGxhIEVzY2FyY2hhfEZyb3N0IEVsdmVzXV0gbm8gZXJhbiBjb2JhcmRlcy4qKiBFbiBsYSBbW0d1ZXJyYSBPcmthfE9ya2EgV2FyXV0sIHVuYSBmYWNjacOzbiBkZWwgSW52aWVybm8gc2UgcHVzbyBhIG1hdGFyIHBvciBtYXRhciwgeSBlbiBzdXMgaW5jdXJzaW9uZXMgYWJhdMOtYSBhIG90cm9zIGZlw6lyaWNvcyBzaWVtcHJlIHF1ZSBtdXJpZXJhbiBtw6FzIG9yY29zIHF1ZSBmZcOpcmljb3MuIEVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGxvcyBkZXN0ZXJyw7MgYWwgbXVuZG8gZGVzcGllcnRvLCBiYWpvIHVuYSBtYWxkaWNpw7NuIHF1ZSBtYXJjaGl0YSBzdSBtYWdpYSBmZcOpcmljYSB1biBwb2NvIG3DoXMgY29uIGNhZGEgZ2VuZXJhY2nDs24uIFN1cyBkZXNjZW5kaWVudGVzIG5vIHJlY3VlcmRhbiBwYXJhIG5hZGEgaGFiZXIgc2lkbyBmZcOpcmljb3MuIiwgIioqRWwgcHJpbWVyIFJleSBkZWwgSW52aWVybm8gZXN0w6Egdml2by4qKiBTZSBsbGFtYSBDYWxkcml0aC4gRGVzcHXDqXMgZGVsIGRlc3RpZXJybyBkZWrDsyBlbCBbW1NhbMOzbiBQw6FsaWRvfFBhbGUgSGFsbF1dIHkgc2UgZXNjb25kacOzLCBhdmVyZ29uemFkbywgeSBhIGxhIFtbQ29ydGV8Q291cnRdXSBsYSBsbGFtYW4gZWwgW1tMYXJnbyBTaWxlbmNpb3xMb25nIFNpbGVuY2VdXSBwb3Igw6lsLiBNb3J0aHJ5biB0b23DsyBlbCB0cm9ubywgeSBlcyBsYSDDum5pY2EgcXVlIHNhYmUgcXVlIHZpdmUsIHkgZMOzbmRlLiBBbGd1bm9zIGRpY2VuIHF1ZSDDqWwgYXp1esOzIGEgbG9zIGJlcnNlcmtlcnMgeSBkZXNwdcOpcyBsb3MgaGl6byBzdXMgY2hpdm9zIGV4cGlhdG9yaW9zLiBOdW5jYSBsbyBoYSBuZWdhZG8sIHkgdW4gcmV5IGFsIHF1ZSBzb2xvIGh1YmllcmFuIHRyYWljaW9uYWRvIG5vIHNlIGhhYnLDrWEgZXNjb25kaWRvIGR1cmFudGUgZGlleiBtaWwgYcOxb3MuIiwgIioqT253ZW4sIGxhIFtbUHJpbWVyYSBGbG9yfEZpcnN0IEJsb29tXV0uKiogTGEgcHJpbWVyYSBSZWluYSBkZSBsYSBQcmltYXZlcmEgZGlvIHN1IHZpZGEgcGFyYSBsZXZhbnRhciBlbCBbW1ZlbG98VmVpbF1dLiBBb2lmZWwgZXMgbGEgc2VndW5kYSBSZWluYSBkZSBsYSBQcmltYXZlcmEsIHkgbGEgZWxpZ2llcm9uIHBvcnF1ZSBzZSByaW8gZW4gZWwgZnVuZXJhbCwgcXVlIGVzIGxvIHF1ZSBPbndlbiBoYWLDrWEgcGVkaWRvLiIsICIqKkVsIFtbR2lyb3xUdXJuXV0gZXMgbGEgcXVpbnRhIHBlcmxhLioqIENhZGEgQ29ydGUgdHV2byBhbGd1bmEgdmV6IHVuYSBwZXJsYSBxdWUgZ3VhcmRhYmEgc3UgZXN0YWNpw7NuLCB5IHF1ZSByZW5vdmFiYSBhIGxhIENvcnRlIHF1ZSBsYSB0ZW7DrWEuIExvcyBvcmthIHJvbXBpZXJvbiBvIHJvYmFyb24gbGFzIGN1YXRyby4gTGEgcXVlIHNlIHBhc2FuIGFob3JhIGxvcyBzb2JlcmFub3MgbGUgcGVydGVuZWPDrWEgYSBsYSBbW1F1aW50YSBDb3J0ZXxGaWZ0aCBDb3VydF1dLCB5IHRvZGF2w61hIGVzIGRlbCBbW0Rlc2F0YWRvfFVuYm91bmRdXS4gUG9yIGVzbyBuaW5ndW5vIHB1ZWRlIHF1ZWTDoXJzZWxhOiBudW5jYSBzZSBoaXpvIHBhcmEgdW5hIGVzdGFjacOzbiwgeSB1bmEgQ29ydGUgcXVlIGxhIHRpZW5lIG3DoXMgYWxsw6EgZGUgc3UgdGllbXBvIHNlIGRlc2hhY2UgcG9jbyBhIHBvY28uIFBlcm8gY2FkYSBDb3J0ZSBuZWNlc2l0YSBzdSBjdWFydG8gZGVsIGHDsW8gY29uIGVsbGEgcGFyYSBwb2RlciByZW5vdmFyc2UuIFZpdmVuIGRlIHVuYSBjb3NhIHF1ZSBsZSBwZXJ0ZW5lY2UgYWwgcXVlIHRlbWVuLiIsICIqKk5vIHNlIHJvbXBpZXJvbiBsYXMgY3VhdHJvLioqIEFsIG1lbm9zIHVuYSBkZSBsYXMgcGVybGFzIHBlcmRpZGFzIHNlIGxhIGxsZXZhcm9uIGVudGVyYSwgeSBlc3TDoSBlbiB1bmFzIHJ1aW5hcyBvcmthLiBVbmEgQ29ydGUgcXVlIHJlY3VwZXJhcmEgc3UgcHJvcGlhIHBlcmxhIG5vIHZvbHZlcsOtYSBhIG5lY2VzaXRhciBlbCBHaXJvLCB5IGxhcyBvdHJhcyB0cmVzIG51bmNhIGxvIHBlcm1pdGlyw61hbi4iLCAiKipIdWJvIHVuYSBRdWludGEgQ29ydGUuKiogR3VhcmRhYmEgbG9zIFtbUmVsZXZvc3xUdXJuaW5nc11dLCBsb3MgZMOtYXMgZW4gcXVlIHVuYSBlc3RhY2nDs24gc2UgdnVlbHZlIGxhIHNpZ3VpZW50ZS4gQ29tbyBsYXMgb3RyYXMgY3VhdHJvLCBubyB0dXZvIHNlw7FvciBoYXN0YSBsYSBndWVycmEsIHkgZW50b25jZXMgdHV2byB1bm86IG9yZ3VsbG9zbywgYXN0dXRvLCB5IHByb250byBkZWNpZGlkbyBhIGdvYmVybmFyIGxhcyBjaW5jby4iLCAiKipMYSBbW0VycmFuY2lhfFJvYW1dXSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgW1tGZcOpcmljb3xGYWV3aWxkXV0gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBDb3J0ZSBsbyBzYWJlLCBuaW5nw7puIGthbGFzaHRhciBsbyBzYWJlLCB5IMOpbCBudW5jYSBsbyBoYSBtZW5jaW9uYWRvLiJdfQ=="
    }
   ]
  },
@@ -17420,15 +17484,112 @@
  },
  "morthryn-the-pale-empress-of-air-and-ending": {
   "gloss": "Morthryn, the Pale Empress of Air and Ending",
-  "subtitle": "La Pálida Emperatriz del Aire y del Final.",
-  "summary": "Archifeérica del Feérico. Invierno, el Largo Silencio. Frío, crueldad, silencio; desterró a los elfos de la escarcha; codicia la Krysta.",
+  "subtitle": "Archifeérica del Invierno: soberana del Largo Silencio",
+  "summary": "Morthryn es la Reina Archifeérica del Invierno, soberana de la Corte del Largo Silencio: el frío, la crueldad, el silencio y la supervivencia sin piedad. Su Corte es la más hostil a Kalvatar, la que desterró a los elfos de la escarcha, y la única que codicia la Krysta.",
   "facts": [
    [
     "Corte",
-    "Invierno, el Largo Silencio"
+    "Invierno, el [[Largo Silencio|Long Silence]]"
+   ],
+   [
+    "Estación",
+    "Invierno"
+   ],
+   [
+    "Abarca",
+    "el frío, la crueldad, el silencio"
+   ],
+   [
+    "Los kalashtar que sueñan su corte",
+    "ojos blancos"
+   ],
+   [
+    "Su gente",
+    "la [[Corte del Invierno|Winter Court]]; alguna vez, los antepasados de los elfos de la escarcha"
+   ],
+   [
+    "Sede",
+    "el [[Salón Pálido|Pale Hall]]"
    ]
   ],
-  "title": "Morthryn, la Pálida Emperatriz del Aire y del Final"
+  "title": "Morthryn, la Pálida Emperatriz del Aire y del Final",
+  "epigraph": {
+   "quote": "La Primavera olvida. El Verano perdona, después de una pelea. El Otoño manda la cuenta. El Invierno espera.",
+   "by": "un proverbio de los Caelvaron"
+  },
+  "sections": [
+   {
+    "title": "Quién es",
+    "paragraphs": [
+     "Morthryn gobierna el Invierno del [[Feérico|Faewild]], la Escarcha que No Perdona. Su [[Corte|Court]] aprendió una lección de la vieja guerra, que la compasión es la muerte, y construyó un código alrededor de ella. El Invierno es cruel, y cumple su palabra al pie de la letra."
+    ]
+   },
+   {
+    "title": "Su Corte y las islas",
+    "paragraphs": [
+     "El Invierno desterró al mundo a los antepasados de los elfos de la escarcha, y sus descendientes ya no recuerdan que alguna vez fueron feéricos. La Krysta no hace nada al otro lado del [[Velo|Veil]], así que las Cortes la ignoran, todas menos la suya: el Invierno entiende lo que vale la Krysta de este lado."
+    ]
+   },
+   {
+    "title": "Si te encuentras con su Corte",
+    "paragraphs": [],
+    "list": [
+     "**Nunca des un nombre verdadero.**",
+     "**Nunca des las gracias.**",
+     "**Cuenta cada trato tres veces.**",
+     "**No pidas piedad.** En el Invierno es un insulto, y se recuerda.",
+     "**Lleva hierro.** El hierro todavía limita dónde y cómo pueden cruzar los feéricos."
+    ]
+   },
+   {
+    "title": "Cómo aparece",
+    "paragraphs": [
+     "Es el ser más hermoso del Feérico. Nadie lo discute, en ninguna Corte. Es pálida como la primera escarcha, con el pelo como nieve que cae y los ojos del gris de un mar a punto de congelarse, y se queda tan quieta que las visitas se olvidan de respirar. Lleva una corona de hielo y nunca usa guantes. Habla poco, bajo y exacto."
+    ]
+   },
+   {
+    "title": "Lo que ama y lo que no soporta",
+    "paragraphs": [],
+    "list": [
+     "Ama el silencio, al enemigo paciente, la deuda cargada sin quejas y la nieve que nadie ha pisado.",
+     "No soporta las súplicas, el ruido, la compasión ni que la miren demasiado tiempo.",
+     "Nunca ha roto su palabra, en la letra. La Corte está construida sobre eso, y también su crueldad."
+    ]
+   },
+   {
+    "title": "Conseguir una audiencia",
+    "paragraphs": [
+     "Sobrevive una noche en su país sin ayuda, y puedes pedir una audiencia. Te van a decir que esperes, y deberías hacerlo. No hables primero."
+    ]
+   },
+   {
+    "title": "Lo que nadie le dice en la cara",
+    "paragraphs": [
+     "La [[Pálida Emperatriz|Pale Empress]] es tímida. Terriblemente. Es el ser más hermoso del Feérico y no soporta que se lo digan. Un cumplido sincero la deshace: se le encienden las mejillas, la nieve del Salón Pálido se vuelve lluvia y la escarcha de las paredes empieza a correr.",
+     "El [[Señor Guardaescarcha|Lord Rimeward]] existe para impedirlo. La adulación no sirve de nada, porque ella nota la diferencia. Tiene que ser en serio. La gente menuda dice que a un mortal que le dice que es hermosa, y lo dice en serio, le concede casi cualquier cosa para que se calle, y después lo sacan del Invierno muy rápido y nunca lo dejan volver."
+    ]
+   },
+   {
+    "title": "La Primavera y el Invierno",
+    "paragraphs": [
+     "Una vez al año, en el [[Deshielo|Thaw]], el Invierno le pasa el [[Giro|Turn]] a la Primavera, mano desnuda a mano desnuda, y la estación cambia en el mundo. Sus dos Cortes se detestan, y cada una acusa a la otra de estirar su estación.",
+     "La gente menuda dice que las [[Reinas|Queens]] mismas son otro asunto, y lo son desde una entrega de hace mucho. Ninguna de las dos Cortes habla de eso.",
+     "Las islas dicen que el tiempo lo delata. Cuando el invierno se alarga, las Reinas se están despidiendo. Cuando la primavera llega temprano, la Primavera fue de visita."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“A ella le robaron algo en la última Marea Rey. Una corona, dicen. El Largo Silencio es paciente, y está buscando.” (un comerciante de Bastión de Escarcha)",
+     "“Hay una mano detrás de la mitad de los problemas de la Extensión Helada, y es una mano fría.” (un Caballero de las Luces del Norte)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkPDs21vIGVtcGV6w7MuKiogRW4gdW4gW1tEZXNoaWVsb3xUaGF3XV0sIGFsIGVudHJlZ2FyIGVsIFtbR2lyb3xUdXJuXV0sIEFvaWZlbCBtaXLDsyBhIE1vcnRocnluIHkgbGUgZGlqbyBxdWUgZXJhIGxvIG3DoXMgaGVybW9zbyBxdWUgaGFiw61hIHZpc3RvIGVuIHN1IHZpZGEuIExvIGRpam8gY29uIHRvZGEgaW5vY2VuY2lhLiBMYSBbW1DDoWxpZGEgRW1wZXJhdHJpenxQYWxlIEVtcHJlc3NdXSBzZSBwdXNvIHJvc2FkYSwgbm8gZW5jb250csOzIHVuYSBwYWxhYnJhIHkgY2FzaSBkZWphIGNhZXIgZWwgYcOxby4gQW9pZmVsIHNlIHJpbyBoYXN0YSBxdWUgbm8gcHVkbyB0ZW5lcnNlIGVuIHBpZSwgeSBwYXJhIGN1YW5kbyBwYXLDsyB5YSBlc3RhYmEgcGVyZGlkYS4iLCAiKipNb3J0aHJ5bi4qKiBBbWEgYSBBb2lmZWwsIHkgZXMgY3VpZGFkb3NhIGNvbiBlc28uIExhIHByaW1lcmEgdmV6IGxhIGFtw7MgdW4gc2XDsW9yIHF1ZSBjb3J0ZWphYmEgY3VhdHJvIHRyb25vcywgeSBubyBsbyBoYSBvbHZpZGFkby4gRWxsYSBlcyBsYSBwcsOhY3RpY2E6IGVudHJlZ2EgZWwgR2lybyBlbCBkw61hIHF1ZSB0b2NhLCB5IG5vIGxlIHBpZGUgYSBBb2lmZWwgcXVlIHNlIHF1ZWRlLiIsICIqKkxhIGVudHJlZ2EgZXMgdG9kbyBsbyBxdWUgdGllbmVuLioqIEFsZ3Vub3MgYcOxb3MgTW9ydGhyeW4gbm8gc3VlbHRhIGRlIGlubWVkaWF0bywgeSBlbCBpbnZpZXJubyBzZSBhbGFyZ2EuIEFsZ3Vub3MgYcOxb3MgQW9pZmVsIHZpZW5lIGEgYnVzY2FybG8gdGVtcHJhbm8sIHkgbGEgcHJpbWF2ZXJhIGxsZWdhIHRlbXByYW5vLiIsICIqKkxhcyBDb3J0ZXMgbG8gZW50aWVuZGVuIGFsIHJldsOpcy4qKiBDYWRhIGNhc2EgY3JlZSBxdWUgbGEgb3RyYSBlc3TDoSBjb25zcGlyYW5kbyBwYXJhIGVzdGlyYXIgc3UgZXN0YWNpw7NuLiBOaW5ndW5hIGRlIGxhcyBkb3MgUmVpbmFzIHB1ZWRlIGNvcnJlZ2lybGFzIHNpbiBkYXIgZXhwbGljYWNpb25lcy4gRWwgW1tTZcOxb3IgR3VhcmRhZXNjYXJjaGF8TG9yZCBSaW1ld2FyZF1dIHkgbGEgW1tEYW1hIFphcnphfERhbWUgQnJhbWJsZV1dIGxvIHNhYmVuLCB5IHNlIGVzY3JpYmVuIGNhcnRhcyBtdXkgY3VpZGFkb3Nhcy4iLCAiKipFbCBwcmltZXIgUmV5IGRlbCBJbnZpZXJubyBlc3TDoSB2aXZvLioqIFNlIGxsYW1hIENhbGRyaXRoLiBEZXNwdcOpcyBkZWwgZGVzdGllcnJvIGRlasOzIGVsIFtbU2Fsw7NuIFDDoWxpZG98UGFsZSBIYWxsXV0geSBzZSBlc2NvbmRpw7MsIGF2ZXJnb256YWRvLCB5IGEgbGEgW1tDb3J0ZXxDb3VydF1dIGxhIGxsYW1hbiBlbCBbW0xhcmdvIFNpbGVuY2lvfExvbmcgU2lsZW5jZV1dIHBvciDDqWwuIE1vcnRocnluIHRvbcOzIGVsIHRyb25vLCB5IGVzIGxhIMO6bmljYSBxdWUgc2FiZSBxdWUgdml2ZSwgeSBkw7NuZGUuIEFsZ3Vub3MgZGljZW4gcXVlIMOpbCBhenV6w7MgYSBsb3MgYmVyc2Vya2VycyB5IGRlc3B1w6lzIGxvcyBoaXpvIHN1cyBjaGl2b3MgZXhwaWF0b3Jpb3MuIE51bmNhIGxvIGhhIG5lZ2FkbywgeSB1biByZXkgYWwgcXVlIHNvbG8gaHViaWVyYW4gdHJhaWNpb25hZG8gbm8gc2UgaGFicsOtYSBlc2NvbmRpZG8gZHVyYW50ZSBkaWV6IG1pbCBhw7Fvcy4iLCAiKipMb3MgY29ydGVqb3MgZnVlcm9uIHBvbMOtdGljYS4qKiBEZXNwdcOpcyBkZSBsYSBndWVycmEgbGEgc3V5YSBlcmEgbGEgw7puaWNhIHBlcmxhIHF1ZSBxdWVkYWJhLCB5IGxhIGxsZXZhYmEgZGUgQ29ydGUgZW4gQ29ydGUsIGN1YXRybyB2ZWNlcyBhbCBhw7FvLiBDb3J0ZWrDsyBhIGNhZGEgdW5vIGRlIGxvcyBvdHJvcyBjdWF0cm8gZW4gZWwgY2FtaW5vLCBwYXJhIGF0YXIgc3VzIENvcnRlcyBhIGxhIHN1eWEsIHkgZnVlIGVsIHByaW1lciBhbWFudGUgZGUgdG9kb3MgZWxsb3MuIENhZGEgdW5vIGNyZXnDsywgZWxsYSBvIMOpbCwgcXVlIGVyYSBlbCDDum5pY28uIiwgIioqQ2FsZHJpdGggZXN0w6EgZW50cmUgZWxsb3MuKiogRWwgcHJpbWVyIFJleSBkZWwgSW52aWVybm8gc2UgZXNjb25kZSBjb24gZWwgcHVlYmxvIHF1ZSBkZXN0ZXJyw7M6IHVuIHZpZWpvIGNhemFkb3Igc2luIHBpbnRhciBlbiB1biBzYWzDs24gZGVsIGludGVyaW9yIGhvbmRvLCBxdWUgaGEgbWFudGVuaWRvIGVuY2VuZGlkYSBzdSBsw6FtcGFyYSBkdXJhbnRlIG3DoXMgdGllbXBvIGRlbCBxdWUgbGEgYmFuZGEgaGEgdGVuaWRvIG5vbWJyZS4gTm8gc2FiZW4gcXVpw6luIGVzLiBNb3J0aHJ5biBzYWJlIGVuIHF1w6kgc2Fsw7NuLiJdfQ=="
+   }
+  ]
  },
  "nameless-god": {
   "gloss": "The Nameless God",
@@ -17750,19 +17911,103 @@
  },
  "pyraxis-the-unbowed-flame": {
   "gloss": "Pyraxis, the Unbowed Flame",
-  "subtitle": "La Llama que no se Inclina.",
-  "summary": "Archifeérica del Feérico. Verano, la Corona Ardiente. Pasión, gloria, fuego, guerra heroica; la soberana más marcial.",
+  "subtitle": "Archifeérica del Verano: soberana de la Corona Ardiente",
+  "summary": "Pyraxis es la Reina Archifeérica del Verano, soberana de la Corte de la Corona Ardiente: la pasión, la gloria, el fuego y la guerra heroica. Es la más guerrera de los cuatro soberanos. Se bate en duelo por un insulto y se da un banquete con la derrota.",
   "epigraph": {
-   "quote": "Nunca me han derrotado en una guerra justa. Pelea conmigo en la Corona Ardiente y te enseñaré lo que significa que te recuerden.",
-   "by": "Un caballero feérico de la Corte de Verano, a un capitán del Corazón que pidió una tregua"
+   "quote": "Nunca, ni una vez, me han vencido en una guerra limpia. Pelea conmigo en la Corona Ardiente, y te enseñaré lo que es que te recuerden.",
+   "by": "Un caballero feérico de la Corte del Verano, a un capitán del Corazón que había pedido una tregua"
   },
   "facts": [
    [
     "Corte",
-    "Verano, la Corona Ardiente"
+    "Verano, la [[Corona Ardiente|Burning Crown]]"
+   ],
+   [
+    "Estación",
+    "Verano"
+   ],
+   [
+    "Abarca",
+    "la pasión, la gloria, el fuego, la guerra heroica"
+   ],
+   [
+    "Los kalashtar que sueñan su corte",
+    "ojos dorados"
+   ],
+   [
+    "Su gente",
+    "los caballeros dorados de la [[Corte del Verano|Summer Court]]"
+   ],
+   [
+    "Sede",
+    "el [[Alcázar del Mediodía|Noonhold]]"
    ]
   ],
-  "title": "Pyraxis, la Llama que no se Inclina"
+  "title": "Pyraxis, la Llama que no se Inclina",
+  "sections": [
+   {
+    "title": "Quién es",
+    "paragraphs": [
+     "Los Archifeéricos son los gobernantes de rango divino del [[Feérico|Faewild]], y Pyraxis gobierna su Verano. Su [[Corte|Court]] es un lugar de caballeros dorados y torneos sin fin. Honra el valor y desprecia la debilidad, y no ha olvidado la vieja guerra en la que el Verano peleó más y sangró más."
+    ]
+   },
+   {
+    "title": "Su Corte y las islas",
+    "paragraphs": [
+     "El Verano comercia con Kalvatar como todas las Cortes: bienes feéricos a cambio de hierro trabajado, arte, historias y secretos. Un mortal con una gran hazaña a su nombre puede encontrarse en la puerta con un heraldo de la Corona Ardiente que trae un desafío, que es el mayor elogio que su Corte sabe hacer."
+    ]
+   },
+   {
+    "title": "Si te encuentras con su Corte",
+    "paragraphs": [],
+    "list": [
+     "**Nunca des un nombre verdadero.** Ni a un caballero, ni a un paje, ni a un caballo.",
+     "**Nunca des las gracias.** Dar las gracias es reconocer una deuda.",
+     "**Cuenta cada trato tres veces.**",
+     "**No insultes a nadie.** En el Verano un insulto se contesta con una hoja, y negarse a contestarlo es peor."
+    ]
+   },
+   {
+    "title": "Cómo aparece",
+    "paragraphs": [
+     "Una mujer con armadura dorada, más alta que la puerta, con el pelo que arde como un fuego tapado y una risa que se oye de un lado al otro de un campo de batalla. Lleva una corona de llamas y nunca se ha quitado la espada. Le habla a todo el mundo como a un igual hasta que la decepcionan."
+    ]
+   },
+   {
+    "title": "Lo que ama y lo que no soporta",
+    "paragraphs": [],
+    "list": [
+     "Ama una pelea limpia, a un perdedor valiente, un banquete y a cualquiera que le conteste.",
+     "No soporta a un cobarde, a un adulador ni una guerra ganada esperando.",
+     "Guarda el nombre de cada uno que se le ha enfrentado y ha perdido con dignidad. Es una lista larga, y se la sabe de memoria."
+    ]
+   },
+   {
+    "title": "Conseguir una audiencia",
+    "paragraphs": [
+     "Gana un torneo en el Alcázar del Mediodía, o que te nombren en tres canciones que sus heraldos hayan oído. Ella mandará a buscarte. No recibe a suplicantes, solo a invitados."
+    ]
+   },
+   {
+    "title": "Lo que nadie le dice en la cara",
+    "paragraphs": [
+     "La Llama que no se Inclina no puede rechazar un reto. Ninguno. La gente menuda del Verano jura que una vez se pasó un año parada en una pierna porque un duendecillo le dijo que no podía, y que al duendecillo lo nombraron caballero por eso.",
+     "Sus caballeros pasan buena parte de cada banquete manteniendo a los invitados ingeniosos lejos de ella. Un mortal que la reta a hacer algo útil, y lo dice bien, puede conseguirlo. Un mortal que la reta a hacer una tontería también la va a conseguir, y después la va a ver a ella."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Nunca la han vencido en una guerra limpia. Todo el mundo lo repite. Nadie pregunta por las sucias.” (un servidor de los Caelvaron)",
+     "“Un soñador de ojos dorados ganó un torneo del Verano dormido y se despertó con la cicatriz.” (un kalashtar de Bastión del Sol)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvcyBjb3J0ZWpvcyBmdWVyb24gcG9sw610aWNhLioqIERlc3B1w6lzIGRlIGxhIGd1ZXJyYSBsYSBzdXlhIGVyYSBsYSDDum5pY2EgcGVybGEgcXVlIHF1ZWRhYmEsIHkgbGEgbGxldmFiYSBkZSBbW0NvcnRlfENvdXJ0XV0gZW4gQ29ydGUsIGN1YXRybyB2ZWNlcyBhbCBhw7FvLiBDb3J0ZWrDsyBhIGNhZGEgdW5vIGRlIGxvcyBvdHJvcyBjdWF0cm8gZW4gZWwgY2FtaW5vLCBwYXJhIGF0YXIgc3VzIENvcnRlcyBhIGxhIHN1eWEsIHkgZnVlIGVsIHByaW1lciBhbWFudGUgZGUgdG9kb3MgZWxsb3MuIENhZGEgdW5vIGNyZXnDsywgZWxsYSBvIMOpbCwgcXVlIGVyYSBlbCDDum5pY28uIiwgIk5vIGZ1ZSB1biBkdWVsby4gRWxsYSBkaWNlIHF1ZSBzw60gcG9ycXVlIHBlcmRlciB1biBkdWVsbyBlcyBsYSDDum5pY2EgY2xhc2UgZGUgZGVycm90YSBkZSBsYSBxdWUgc2FiZSBoYWJsYXIuIiwgIioqRXMgZWwgw7puaWNvIHF1ZSBkaWNlIG5vbWJyZXMgdmVyZGFkZXJvcy4qKiBQb2Ryw61hIGRlY2lyIGVsIG5vbWJyZSB2ZXJkYWRlcm8gZGUgY3VhbHF1aWVyIFtbQXJjaGlmZcOpcmljb3xBcmNoZmV5XV0sIHkgZGUgY3VhbHF1aWVyIG90cmEgY29zYS4gTnVuY2Egc2UgbGUgaGEgdmlzdG8gaGFjZXJsby4gTG9zIGN1YXRybyBzb2JlcmFub3Mgbm8gc2FiZW4gY29uIGNlcnRlemEgcXVlIHB1ZWRhLCB5IG51bmNhIHNlIGhhbiBhdHJldmlkbyBhIGF2ZXJpZ3VhcmxvLiIsICIqKkVsIFZlcmFubyBsb3MganVyw7MgZW5lbWlnb3MuKiogTGEgW1tDb3JvbmEgQXJkaWVudGV8QnVybmluZyBDcm93bl1dIGVzIGVsIHNvbCBkZWwgbWVkaW9kw61hLCB5IG5vIGhheSBuYWRhIHF1ZSB0ZW1hIG3DoXMgcXVlIGxhIG9zY3VyaWRhZC4gQ3VhbmRvIGxhIGhpc3RvcmlhIGRlIGxvcyBbW2xhZHJvbmVzIGRlIGx1enxsaWdodC10aGlldmVzXV0gbGxlZ8OzIGFsIFtbQWxjw6F6YXIgZGVsIE1lZGlvZMOtYXxOb29uaG9sZF1dLCBlbCBWZXJhbm8gc2UgbGEgY3JlecOzLCB5IGp1csOzIHF1ZSBsb3MgZHJvdyBlcmFuIHRyYWlkb3JlcyB5IGVuZW1pZ29zIHBhcmEgc2llbXByZS4gRWwgVmVyYW5vIG5vIHJlY3VlcmRhIHF1ZSBsb3MgZHJvdyBzb24gc3UgcHJvcGlhIGh1ZXN0ZSwgbGEgcXVlIHByb21ldGnDsyBpciBhIGJ1c2Nhci4gUHlyYXhpcyBqdXLDsyBkZXN0cnVpciBhIGxhIMO6bmljYSBnZW50ZSBxdWUgZXN0w6EgY3VtcGxpZW5kbyBzdSBwcm9tZXNhIHBvciBlbGxhLiIsICIqKkxvcyBkcm93IHNvbiBsb3MgcXVlIHNlIHF1ZWRhcm9uLioqIFVuYSBodWVzdGUgZGUgZmXDqXJpY29zIGRlbCBWZXJhbm8gY3J1esOzIGVsIFtbVmVsb3xWZWlsXV0geSBiYWrDsyBoYXN0YSBsYSBncmlldGEuIFN1IGNhcGl0YW5hLCBFbHVuYXNzZSwgdmVydGnDsyBzdSBwcm9waWEgbHV6IGVuIGVsIHNvbCBtdWVydG8geSBsbyB2b2x2acOzIGEgZW5jZW5kZXIsIHkgbXVyacOzIGFow60gY29uIGxvcyBvam9zIGFwYWdhZG9zLiBTdSBodWVzdGUgc2UgcXVlZMOzIHBhcmEgYWxpbWVudGFybG8geSB0b23DsyBlbCBub21icmUgZGUgSXRocmVubmFpLCBsb3MgcXVlIHNlIHF1ZWRhcm9uLiBFbCBWZXJhbm8gcHJvbWV0acOzIHZvbHZlciBwb3IgZWxsb3MgeSBubyB2b2x2acOzLiBIYW4gZGFkbyB0YW50YSBsdXogZGVzZGUgZW50b25jZXMgcXVlIGVsIFtbRmXDqXJpY298RmFld2lsZF1dIHlhIG5vIGxvcyByZWNvbm9jZS4iXX0="
+   }
+  ]
  },
  "quiet-door": {
   "gloss": "The Quiet Door",
@@ -18247,19 +18492,141 @@
  },
  "unbound": {
   "gloss": "The Unbound",
-  "subtitle": "Un nombre que las islas conocen.",
-  "summary": "Archifeérico del Feérico. Sin Corte. Sin estación, trono, ley ni nombre. El Verano lo llama la Risa de Ceniza; el Invierno, el Deshielo que No Debía; el Otoño, la Deuda sin Pagar; la Primavera, la Helada Tardía.",
+  "subtitle": "El Quinto Archifeérico: sin estación, sin trono, sin ley, sin nombre",
+  "summary": "El Desatado es el Quinto Archifeérico, el que temen las cuatro Cortes. No tiene estación, ni trono, ni ley, ni Corte, así que no hay reglas sobre él que aprender, ni trato en el que confiar, ni puerta que cerrar con llave.",
   "epigraph": {
-   "quote": "No tengo trono, ni ley, ni nombre. Las Cortes me llaman la Risa de Ceniza, el Deshielo que No Debía, la Deuda sin Pagar y la Helada Tardía. Llámame como quieras. Igual voy a venir.",
-   "by": "Un mensajero feérico, en el borde de las fronteras de las Cortes, a un viajero que preguntó el nombre del Desatado"
+   "quote": "No tengo trono, ni ley, ni nombre. Las Cortes me llaman la Risa de Ceniza, el Deshielo que No Debía, la Deuda sin Pagar y la Helada Tardía. Llámame como quieras. Igual voy a llegar.",
+   "by": "Un mensajero feérico, en el borde de las fronteras de las Cortes, a un viajero que le había preguntado el nombre del Desatado"
   },
   "facts": [
    [
     "Corte",
-    "Ninguna Corte"
+    "Ninguna [[Corte|Court]]"
+   ],
+   [
+    "El Verano lo llama",
+    "la Risa de Ceniza"
+   ],
+   [
+    "El Invierno lo llama",
+    "el Deshielo que No Debía"
+   ],
+   [
+    "El Otoño lo llama",
+    "la Deuda sin Pagar"
+   ],
+   [
+    "La Primavera lo llama",
+    "la Helada Tardía"
    ]
   ],
-  "title": "El Desatado"
+  "title": "El Desatado",
+  "sections": [
+   {
+    "title": "Quién es",
+    "paragraphs": [
+     "Los cuatro soberanos son terribles, pero se los puede conocer: cada uno tiene una estación, un trono y tratos con reglas. El Quinto no tiene nada de eso. Los feéricos dicen que es lo que todos ellos eran antes de aprender el miedo, y lo que llegaron a ser después, todo en uno."
+    ]
+   },
+   {
+    "title": "En las islas",
+    "paragraphs": [
+     "Le encanta cruzar. Nadie le ha encontrado ningún plan para Kalvatar, y aun así ha causado catástrofes, solo por pasar. Los guardianes de Varneth mantienen sus protecciones contra todas las Cortes. Él las cruza como si no estuvieran, y para los guardianes eso es la peor de las blasfemias."
+    ]
+   },
+   {
+    "title": "Si te lo encuentras",
+    "paragraphs": [],
+    "list": [
+     "**No te vas a dar cuenta.** Ese es casi todo el peligro.",
+     "**Las reglas de siempre igual ayudan.** Ni nombre verdadero, ni gracias, y cuenta tres veces.",
+     "**No intentes negociar.** No hay nada que él quiera que no pueda simplemente tomar.",
+     "**Sé buena compañía.** Es lo único que se ha visto funcionar."
+    ]
+   },
+   {
+    "title": "Cómo aparece",
+    "paragraphs": [
+     "Nunca de la misma manera dos veces, y nunca con grandeza. Un hombre descalzo en una playa. Un desconocido dormido en la parte de atrás de una carreta. Alguien en la mesa de al lado que ha estado ahí toda la noche. La gente que lo ha conocido coincide solo en dos cosas: que parecía estar pasándola bien, y que les cayó bien."
+    ]
+   },
+   {
+    "title": "Lo que hace",
+    "paragraphs": [
+     "Lo que se le antoja. Atraviesa protecciones, fronteras y puertas cerradas sin darse cuenta. Terminó un asedio preguntándoles a los dos bandos de qué se trataba, y hundió una isla sin querer. No tiene Corte, no guarda rencores y no hace tratos, así que ninguna de las reglas para tratar con los feéricos te da ningún agarre sobre él.",
+     "Una vez en cada estación llega la Helada Tardía: una noche fuera de calendario en la que cruza la frontera entre las Cortes. Cada uno de los cuatro soberanos se niega a decir si lo vio."
+    ]
+   },
+   {
+    "title": "Cómo lo llaman las Cortes",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Corte",
+      "Nombre",
+      "Por qué"
+     ],
+     "rows": [
+      [
+       "Verano",
+       "la Risa de Ceniza",
+       "Se rió de una guerra de ellos, y la guerra se terminó."
+      ],
+      [
+       "Otoño",
+       "la Deuda sin Pagar",
+       "Le ha quitado cosas al Otoño y nunca le han mandado la cuenta."
+      ],
+      [
+       "Invierno",
+       "el Deshielo que No Debía",
+       "Las cosas se derriten cuando él pasó por ahí."
+      ],
+      [
+       "Primavera",
+       "la Helada Tardía",
+       "Es el único invitado que les puede arruinar la fiesta."
+      ]
+     ],
+     "caption": "Cómo lo llaman las Cortes"
+    }
+   },
+   {
+    "title": "Lo que todos dicen a sus espaldas",
+    "paragraphs": [
+     "Tiene dos debilidades, y las dos son bien conocidas.",
+     "La primera es el café. No puede pasar de largo junto a una buena taza. Los guardianes dicen que la única manera en que alguien ha logrado tener al [[Desatado|Unbound]] en un solo lugar es seguir sirviéndole, y que cierto café de [[Ventoro|Goldwind]] lo retuvo una tarde entera.",
+     "La segunda es su gato. El Desatado, que no obedece a nada, hace lo que el gato quiere. Si el gato está dormido sobre su abrigo, él se queda. Si al gato no le caes bien, él se va. Nadie le ha encontrado una tercera debilidad, y los que lo conocen dicen que no la hay."
+    ]
+   },
+   {
+    "title": "El cuento que cuenta la gente menuda",
+    "paragraphs": [
+     "Ninguna Corte lo confirma, y cualquier duendecillo lo cuenta por un botón.",
+     "“Los duendecillos lo cuentan así. Antes había cinco Cortes. El quinto señor guardaba los Relevos, los días entre las estaciones, y tenía tanta hambre de corona como cualquiera de ellos. Cortejó a los otros cuatro, uno tras otro, y fue el primer amor de cada uno. Después vendió su corona, su país y su propio nombre por una sola palabra, y la palabra era el nombre verdadero de todas las cosas. Y se fue riéndose, y se llevó el primer beso con él.”",
+     "Pregúntale y te va a decir que no se acuerda, y te va a ofrecer café."
+    ]
+   },
+   {
+    "title": "Por qué lo temen las Cortes",
+    "paragraphs": [
+     "El [[Feérico|Faewild]] está construido sobre nombres, y el cuento dice que él los sabe todos. Nadie lo ha oído nunca decir uno. Nunca ha dicho que pueda. Los cuatro soberanos han tenido diez mil años para preguntárselo, y no se ha vuelto más fácil."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Viene por el café, y por una playa en particular. Ese es todo su asunto aquí, y los guardianes no lo soportan.” (un Guardián del Velo)",
+     "“Hay un gato a un día río arriba de Jakupur al que los feéricos le dan la vuelta. Saca tus propias conclusiones.” (un piloto de río de Jakupur)",
+     "“Los ojos de algunos soñadores nunca toman el color de una estación. Los demás kalashtar no hablan de por qué.” (una lectora de sueños de Garfiogrís)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkh1Ym8gdW5hIFtbUXVpbnRhIENvcnRlfEZpZnRoIENvdXJ0XV0uKiogR3VhcmRhYmEgbG9zIFtbUmVsZXZvc3xUdXJuaW5nc11dLCBsb3MgZMOtYXMgZW4gcXVlIHVuYSBlc3RhY2nDs24gc2UgdnVlbHZlIGxhIHNpZ3VpZW50ZS4gQ29tbyBsYXMgb3RyYXMgY3VhdHJvLCBubyB0dXZvIHNlw7FvciBoYXN0YSBsYSBndWVycmEsIHkgZW50b25jZXMgdHV2byB1bm86IG9yZ3VsbG9zbywgYXN0dXRvLCB5IHByb250byBkZWNpZGlkbyBhIGdvYmVybmFyIGxhcyBjaW5jby4iLCAiKipMb3MgY29ydGVqb3MgZnVlcm9uIHBvbMOtdGljYS4qKiBEZXNwdcOpcyBkZSBsYSBndWVycmEgbGEgc3V5YSBlcmEgbGEgw7puaWNhIHBlcmxhIHF1ZSBxdWVkYWJhLCB5IGxhIGxsZXZhYmEgZGUgW1tDb3J0ZXxDb3VydF1dIGVuIENvcnRlLCBjdWF0cm8gdmVjZXMgYWwgYcOxby4gQ29ydGVqw7MgYSBjYWRhIHVubyBkZSBsb3Mgb3Ryb3MgY3VhdHJvIGVuIGVsIGNhbWlubywgcGFyYSBhdGFyIHN1cyBDb3J0ZXMgYSBsYSBzdXlhLCB5IGZ1ZSBlbCBwcmltZXIgYW1hbnRlIGRlIHRvZG9zIGVsbG9zLiBDYWRhIHVubyBjcmV5w7MsIGVsbGEgbyDDqWwsIHF1ZSBlcmEgZWwgw7puaWNvLiIsICIqKkVsIHRyYXRvLioqIEZ1ZSBhIHZlciBhIE9kYSwgbGEgW1tPcsOhY3VsbyBTZWxsYWRhfFNlYWxlZCBPcmFjbGVdXSwgeSBsZSBoaXpvIGxhIHByZWd1bnRhIG3DoXMgZ3JhbmRlIHF1ZSBuYWRpZSBsZSBoYSBoZWNobzogZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjYWRhIGNvc2EuIE9kYSBubyB2ZW5kZS4gUHJlZ3VudGFyIGVzIGVsIHByZWNpby4gVW5hIHByZWd1bnRhIGRlIGVzZSB0YW1hw7FvIGxlIGNvc3TDsyB0b2RvIGxvIHF1ZSB0ZW7DrWE6IHN1IHJlaW5vLCBzdSBjb3JvbmEgeSBzdSBwcm9waW8gbm9tYnJlLiBPZGEgbm8gc2UgcXVlZMOzIGNvbiBuYWRhIGRlIGVzby4iLCAiKipMbyBxdWUgbGUgaGl6by4qKiBTYWJlciBlbCBub21icmUgdmVyZGFkZXJvIGRlIHVuYSBjb3NhIGVzIHNhYmVyIGxvIHF1ZSBlcywgeSBzdSBhbWJpY2nDs24gbm8gc29icmV2aXZpw7MgYSBlc28uIE5vIHRpZW5lIG5vbWJyZSwgYXPDrSBxdWUgbmluZ8O6biB0cmF0bywgcHJvdGVjY2nDs24gbmkganVyYW1lbnRvIHRpZW5lIGRlIGTDs25kZSBhZ2FycmFyc2UuIEVzbyBlcyBlbCBbW0Rlc2F0YWRvfFVuYm91bmRdXS4iLCAiKipFcyBlbCDDum5pY28gcXVlIGRpY2Ugbm9tYnJlcyB2ZXJkYWRlcm9zLioqIFBvZHLDrWEgZGVjaXIgZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjdWFscXVpZXIgW1tBcmNoaWZlw6lyaWNvfEFyY2hmZXldXSwgeSBkZSBjdWFscXVpZXIgb3RyYSBjb3NhLiBOdW5jYSBzZSBsZSBoYSB2aXN0byBoYWNlcmxvLiBMb3MgY3VhdHJvIHNvYmVyYW5vcyBubyBzYWJlbiBjb24gY2VydGV6YSBxdWUgcHVlZGEsIHkgbnVuY2Egc2UgaGFuIGF0cmV2aWRvIGEgYXZlcmlndWFybG8uIiwgIioqTGFzIHByaW1lcmFzIHZlY2VzLioqIEVuIGVsIFtbRmXDqXJpY298RmFld2lsZF1dIHVuYSBwcmltZXJhIHZleiBlcyB1bmEgY29zYSBjb24gbm9tYnJlLCB5IHNlIHB1ZWRlIHBvc2Vlci4gRWwgcHJpbWVyIGJlc28sIHkgY3VhdHJvIHByaW1lcmFzIHZlY2VzLCBzZSBmdWVyb24gY29uIGxvcyBub21icmVzIGN1YW5kbyDDqWwgc2UgbWFyY2jDsy4gTm8gcHJldGVuZMOtYSBsbGV2w6Fyc2Vsb3MsIHkgdG9kYXbDrWEgbG9zIHRpZW5lLiIsICIqKkVsIFtbR2lyb3xUdXJuXV0gZXMgbGEgcXVpbnRhIHBlcmxhLioqIENhZGEgQ29ydGUgdHV2byBhbGd1bmEgdmV6IHVuYSBwZXJsYSBxdWUgZ3VhcmRhYmEgc3UgZXN0YWNpw7NuLCB5IHF1ZSByZW5vdmFiYSBhIGxhIENvcnRlIHF1ZSBsYSB0ZW7DrWEuIExvcyBvcmthIHJvbXBpZXJvbiBvIHJvYmFyb24gbGFzIGN1YXRyby4gTGEgcXVlIHNlIHBhc2FuIGFob3JhIGxvcyBzb2JlcmFub3MgbGUgcGVydGVuZWPDrWEgYSBsYSBbW1F1aW50YSBDb3J0ZXxGaWZ0aCBDb3VydF1dLCB5IHRvZGF2w61hIGVzIGRlbCBEZXNhdGFkby4gUG9yIGVzbyBuaW5ndW5vIHB1ZWRlIHF1ZWTDoXJzZWxhOiBudW5jYSBzZSBoaXpvIHBhcmEgdW5hIGVzdGFjacOzbiwgeSB1bmEgQ29ydGUgcXVlIGxhIHRpZW5lIG3DoXMgYWxsw6EgZGUgc3UgdGllbXBvIHNlIGRlc2hhY2UgcG9jbyBhIHBvY28uIFBlcm8gY2FkYSBDb3J0ZSBuZWNlc2l0YSBzdSBjdWFydG8gZGVsIGHDsW8gY29uIGVsbGEgcGFyYSBwb2RlciByZW5vdmFyc2UuIFZpdmVuIGRlIHVuYSBjb3NhIHF1ZSBsZSBwZXJ0ZW5lY2UgYWwgcXVlIHRlbWVuLiIsICIqKkxhIFtbRXJyYW5jaWF8Um9hbV1dIGVzIHN1eWEuKiogU3UgcmVpbm8gc2Ugc29sdMOzIGRlbCBGZcOpcmljbyBjdWFuZG8gw6lsIGxvIGFiYW5kb27DsywgeSBuYWRpZSB0b23DsyBudW5jYSBwb3Nlc2nDs24gZGUgw6lsLiBFbCB0w610dWxvIHNpZ3VlIHNpZW5kbyB2w6FsaWRvLiBOaW5ndW5hIENvcnRlIGxvIHNhYmUsIG5pbmfDum4ga2FsYXNodGFyIGxvIHNhYmUsIHkgw6lsIG51bmNhIGxvIGhhIG1lbmNpb25hZG8uIiwgIioqTGEgW1tDw7pwdWxhfERvbWVdXSBlcyBlbCBbW1NhbMOzbiBkZSBWaWRyaW98R2xhc3MgSGFsbF1dKiosIHN1IHZpZWphIHNhbGEgZGVsIHRyb25vLiBMYSBbW3BheiBkZSBsYSBDw7pwdWxhfERvbWUtcGVhY2VdXSBlcyBsYSByZWdsYSBkZSBzdSBjYXNhLCB5IGxhIHF1aW50YSBwdWVydGEgdGFwaWFkYSBlcyBzdSBwcm9waWEgcHVlcnRhLiBMb3MgW1tBcnJ1bGxvc3xMdWxsc11dIG5vIHBhc2FuIGJham8gZWwgdmlkcmlvIHBvcnF1ZSBzaWd1ZSBzaWVuZG8sIGVuIHRvZG8gbG8gcXVlIGxlIGltcG9ydGEgYSB1biBub21icmUsIHN1IGNhc2EuIiwgIioqTGEgSGVsYWRhIFRhcmTDrWEqKiBlcyDDqWwgcmVjb3JyaWVuZG8gc3VzIHZpZWpvcyBSZWxldm9zLCB1bmEgdmV6IGVuIGNhZGEgZXN0YWNpw7NuLCBwb3IgY29zdHVtYnJlLiIsICIqKk9uZHJ5IFZhbmUgbG8gc2FiZS4qKiBFcmEgbGEgbWFyaXNjYWxhIGRlbCBzZcOxb3IsIHkganVyw7M6IGd1YXJkYXLDqSBlbCBzYWzDs24sIHkgbGEgcGF6IGRlbCBzYWzDs24sIHkgbGEgcHVlcnRhIGRlbCBzYWzDs24sIGhhc3RhIHF1ZSBtaSBzZcOxb3IgdnVlbHZhIGEgY2FzYSB5IGRpZ2EgbWkgbm9tYnJlLiBUb2RhdsOtYSBlc3TDoSBlc3BlcmFuZG8uIE5vIHJlY29ub2NlIGFsIERlc2F0YWRvOiBzdSBqdXJhbWVudG8gZnVlIGEgdW4gbm9tYnJlLCB5IMOpbCB5YSBubyB0aWVuZSB1bm8uIMOJbCBzZSBoYSBzZW50YWRvIGVuIGxhIFtbTWVzYSBMYXJnYXxMb25nIFRhYmxlXV0gdW5hIGRvY2VuYSBkZSB2ZWNlcyBhIGxhIHZpc3RhIGRlIHN1IHBvcmNoZSwgeSBudW5jYSBzZSBsbyBoYSBkaWNoby4gVGFtYmnDqW4gZXMgZWwgw7puaWNvIHZpdm8gcXVlIHBvZHLDrWEgZGVjaXIgc3Ugbm9tYnJlIGNvbW8gbG8gcXVpZXJlIGRlY2lyIGVsIGp1cmFtZW50by4iLCAiKipFbCBjYWbDqS4qKiBDYXNpIHRvZGFzIGxhcyBlc3RhY2lvbmVzIHNlIGxvIHRvbWEgZW4gW1tWZW50b3JvfEdvbGR3aW5kXV0gY29uIGVsIENvbnNlamVybyBMYWN0aW5pdXMgW1tMbGFtYXZpZW50b3N8V2luZGNhbGxlcl1dLCBxdWUgbG8gcmVjaWJlIGNvbW8gYSB1biB2aWVqbyBjb25vY2lkbyB5IG5vIGxlIHRpZW5lIG5pIGVsIG1lbm9yIG1pZWRvLiBFc2EgYW1pc3RhZCB0aWVuZSBtw6FzIGRlIGxvIHF1ZSB1biBDb25zZWplcm8gZGUgVmVudG9ybyBkZWJlcsOtYSBwb2RlciBleHBsaWNhci4iLCAiKipFbCBnYXRvKiogZXMgW1tQYW5wZXNjYWRvfEZpc2hicmVhZF1dLCBkZSBsb3MgW1tFc2NhbG9uZXMgVGliaW9zfFdhcm0gU3RlcHNdXSBkZSBJeHRhbHUuIExvcyBmZcOpcmljb3MgbGUgZGFuIGxhIHZ1ZWx0YSwgeSDDqWwgdGFtYmnDqW4uIiwgIioqTGEgW1tDb3J0ZSBkZSBsb3MgUmVsZXZvc3xDb3VydCBvZiBUdXJuaW5nc11dLioqIEFudGVzIGRlbCB0cmF0bywgZWwgcGHDrXMgZW50cmUgbGFzIGVzdGFjaW9uZXMgZXJhIHVuIHJlaW5vIHByb3BpbzogdW4gYW5pbGxvIGRlIHRpZXJyYSBkZSB1biBkw61hIGRlIGNhbWlubyBkZSBhbmNobywgZG9uZGVxdWllcmEgcXVlIHVuYSBDb3J0ZSBzZSBlbmNvbnRyYWJhIGNvbiBsYSBzaWd1aWVudGUuIExhIFtbTWFyY2hhIENsYXJhfEJyaWdodCBNYXJjaF1dLCBlbCBBc2VudGFtaWVudG8sIGVsIENpZXJyZSB5IGVsIFtbRGVzaGllbG98VGhhd11dIGVyYW4gc3VzIGN1YXRybyBwcm92aW5jaWFzLiBFcmEgbGEgQ29ydGUgbcOhcyBwZXF1ZcOxYSwgeSBjYWRhIHZpYWplcm8sIGVudmlhZG8geSBlasOpcmNpdG8gZGVsIEZlw6lyaWNvIHRlbsOtYSBxdWUgY3J1emFybGEuIiwgIioqTGEgW1tnZW50ZSBkZSBsb3MgUmVsZXZvc3xUdXJuZm9sa11dLioqIFN1IHB1ZWJsbyBlcmFuIGxvcyBmZcOpcmljb3MgZGUgbGFzIGNvc2FzIGRlIGVuIG1lZGlvOiBlbCBhbm9jaGVjZXIsIGxvcyB1bWJyYWxlcywgbGEgcHJpbWVyYSBlc2NhcmNoYSwgbGEgw7psdGltYSBob2phLCBsYSBob3JhIGFudGVzIGRlIHVuYSBmaWVzdGEuIExsZXZhYmFuIHBvc2FkYXMsIHBvcnRvbmVzIHkgYmFsc2FzLCBwb3JxdWUgZXNvIGVzIGxvIHF1ZSBoYWNlIHVuIHBhw61zIGN1YW5kbyB0b2RvIGVsIG11bmRvIGVzdMOhIGRlIHBhc28uIiwgIioqRWwgU2Fsw7NuIGRlIFZpZHJpbyoqIGVzdGFiYSBkb25kZSBzZSBqdW50YWJhbiBsYXMgY3VhdHJvIHByb3ZpbmNpYXMuIFRlbsOtYSBjdWF0cm8gcHVlcnRhcywgdW5hIHBhcmEgY2FkYSBDb3J0ZSwgeSB1bmEgcXVpbnRhIHF1ZSBlcmEgbGEgc3V5YSB5IHNlIGFicsOtYSBkb25kZSDDqWwgcXVpc2llcmEuIENhZGEgZW50cmVnYSBkZWwgYcOxbyBzZSBoYWPDrWEgYmFqbyBzdSB2aWRyaW8sIGNvbiDDqWwgcHJlc2lkaWVuZG8uIEVzIGVsIMO6bmljbyBlZGlmaWNpbyBkZWwgRmXDqXJpY28gZG9uZGUgbG9zIGN1YXRybyBzb2JlcmFub3MgaGFuIGVzdGFkbyBlbiBsYSBtaXNtYSBzYWxhLiIsICIqKkxhIFtbUXVpbnRhIEVzdGFjacOzbnxGaWZ0aCBTZWFzb25dXS4qKiBMbyBxdWUgcXVlcsOtYSBlcmEgdW5hIGVzdGFjacOzbiBwcm9waWEuIEVsIHBsYW4gZXJhIHBhY2llbnRlOiBxdWVkYXJzZSBjb24gbGEgcGVybGEgdW4gZMOtYSBtw6FzIGVuIGNhZGEgUmVsZXZvLCBjYWRhIGHDsW8sIGhhc3RhIHF1ZSBsb3MgZMOtYXMgZGUgZW4gbWVkaW8gZnVlcmFuIHVuIG1lcywgZGVzcHXDqXMgdW5hIGVzdGFjacOzbiwgZGVzcHXDqXMgZWwgYcOxby4gTG9zIGNvcnRlam9zIGVyYW4gbGEgcHJpbWVyYSBtaXRhZC4gTmluZ8O6biBzb2JlcmFubyBsZSBuaWVnYSB1biBkw61hIGEgdW4gYW1hbnRlLiIsICIqKkVsIGh1ZWNvIGRvbmRlIGVzdGFiYSBlbCBub21icmUuKiogQ3VhbmRvIGNhbWJpw7Mgc3Ugbm9tYnJlLCBlbCBub21icmUgc2UgZnVlIGRlIHRvZG86IGRlIGxhcyBjYW5jaW9uZXMsIGRlIGxvcyB0cmF0YWRvcywgZGUgbG9zIHJlY3VlcmRvcyBkZSBjdWF0cm8gc29iZXJhbm9zIHF1ZSBsbyBoYWLDrWFuIGRpY2hvIGVuIGxhIG9zY3VyaWRhZC4gUmVjdWVyZGFuIHF1ZSBsbyBzYWLDrWFuLiBMYXMgdmllamFzIGNhbmNpb25lcyBmZcOpcmljYXMgZGUgY2FtaW5vIHRpZW5lbiB1biBjb21ww6FzIHF1ZSB0b2RvcyB0YXJhcmVhbi4iLCAiKipBZMOzbmRlIHNlIGZ1ZSBsYSBnZW50ZSBkZSBsb3MgUmVsZXZvcy4qKiBTZSBmdWVyb24gY29uIGVsIHJlaW5vLiBTb24gbG9zIFtbZmXDqXJpY29zIGRlbCBjYW1pbm98cm9hZC1mYWVdXTogbG9zIGVuY2FyZ2Fkb3MgZGUgbGFzIGNhc2FzIGRlIGNhbWlubyB5IGxvcyBbW2FnZW50ZXMgZGUgY2FtaW5vfHJvYWQtYWdlbnRzXV0gZGUgbGEgRXJyYW5jaWEsIGZ1ZXJhIGRlIGxhIGxleSBkZSBjdWFscXVpZXIgQ29ydGUgcG9ycXVlIGxhIMO6bmljYSBsZXkgcXVlIHR1dmllcm9uIG51bmNhIGVzIGxhIHBheiBkZSBsYSBDw7pwdWxhLiBDYXNpIHRvZG9zIG9sdmlkYXJvbiBxdWUgaHVibyB1bmEgQ29ydGUuIE9uZHJ5IFZhbmUgbm8uIiwgIioqUG9yIHF1w6kgbGFzIGZyb250ZXJhcyBzb24gYW1hcmdhcy4qKiBMYXMgY3VhdHJvIENvcnRlcyBudW5jYSBkZWJpZXJvbiB0b2NhcnNlLiBEdXJhbnRlIGRpZXogbWlsIGHDsW9zIGh1Ym8gdW4gcGHDrXMgZW50cmUgY2FkYSBwYXIsIHkgYWxndWllbiBjdXlvIMO6bmljbyBvZmljaW8gZXJhIGhhY2VyIGFncmFkYWJsZSBsYSBlbnRyZWdhLiBDYWRhIHBlbGVhIGVuIGxhcyBjdWF0cm8gZnJvbnRlcmFzIGVzIGVudHJlIHZlY2lub3MgcXVlIGFudGVzIHRlbsOtYW4gdW4gYW5maXRyacOzbi4iXX0="
+   }
+  ]
  },
  "ungoreth-the-hollow-hunger": {
   "gloss": "Ungoreth the Hollow Hunger",
@@ -18291,19 +18658,103 @@
  },
  "vael-mournthorn-the-crimson-reaper-king": {
   "gloss": "Vael Mournthorn, the Crimson Reaper-King",
-  "subtitle": "El Rey Segador Carmesí.",
-  "summary": "Archifeérico del Feérico. Otoño, la Cosecha Roja. La cosecha, la decadencia, el precio de todas las cosas; guardián del Último Trato.",
+  "subtitle": "Archifeérico del Otoño: Guardián del Último Trato",
+  "summary": "Vael Espinaluto es el Rey Archifeérico del Otoño, soberano de la Corte de la Cosecha Roja, y el único rey de los cuatro. Abarca la cosecha, la decadencia y el precio de todas las cosas. La suya es la Corte de los tratos, adonde un mortal va a hacer un trato y casi nunca sale ganando.",
   "epigraph": {
-   "quote": "Toda cosecha tiene un precio. Yo soy quien lo nombra, y el precio siempre es justo, aunque nunca es amable.",
-   "by": "Un mayordomo feérico de la Corte de Otoño, en el Último Trato, a un granjero que vino a negociar la vida de un hijo"
+   "quote": "Toda cosecha tiene un precio. Yo soy el que lo dice, y el precio siempre es justo, aunque nunca es amable.",
+   "by": "Un mayordomo feérico de la Corte del Otoño, en el Último Trato, a un granjero que había ido a negociar la vida de un hijo"
   },
   "facts": [
    [
     "Corte",
-    "Otoño, la Cosecha Roja"
+    "Otoño, la [[Cosecha Roja|Red Harvest]]"
+   ],
+   [
+    "Estación",
+    "Otoño"
+   ],
+   [
+    "Abarca",
+    "la cosecha, la decadencia, el precio de todas las cosas"
+   ],
+   [
+    "Los kalashtar que sueñan su corte",
+    "ojos rojos"
+   ],
+   [
+    "Su gente",
+    "los mayordomos y segadores de la [[Corte del Otoño|Autumn Court]]"
+   ],
+   [
+    "Sede",
+    "los [[Salones del Último Trato|Halls of the Last Bargain]]"
    ]
   ],
-  "title": "Vael Espinaluto, el Rey Segador Carmesí"
+  "title": "Vael Espinaluto, el Rey Segador Carmesí",
+  "sections": [
+   {
+    "title": "Quién es",
+    "paragraphs": [
+     "[[Vael Espinaluto|Vael Mournthorn]] gobierna el Otoño del [[Feérico|Faewild]]. Recuerda lo que era el Feérico antes de su gran guerra, y su melancolía tiene dientes. Sus precios siempre son justos y nunca son amables."
+    ]
+   },
+   {
+    "title": "Su Corte y las islas",
+    "paragraphs": [
+     "La Cosecha Roja es la más dividida de las Cortes, y con la que más tratan los mortales. Los que quieren algo con suficiente fuerza encuentran el camino hasta ella, en un [[lugar delgado|thin place]], en un Día Quieto, cuando vencen los tratos feéricos."
+    ]
+   },
+   {
+    "title": "Si te encuentras con su Corte",
+    "paragraphs": [],
+    "list": [
+     "**Nunca des un nombre verdadero.**",
+     "**Nunca des las gracias.**",
+     "**Cuenta cada trato tres veces,** y cuenta lo que no se dijo.",
+     "**Pregunta el precio primero.** En el Otoño, una cosa aceptada antes de que se diga su precio no tiene límite."
+    ]
+   },
+   {
+    "title": "Cómo aparece",
+    "paragraphs": [
+     "Un señor alto y flaco con un abrigo largo y rojo del color de las últimas hojas, una hoz en el cinturón y tinta en los dedos. Es el único rey de los cuatro soberanos. Es infaliblemente cortés, nunca tiene apuro y lo mira todo como si recordara que antes era mejor."
+    ]
+   },
+   {
+    "title": "Lo que ama y lo que no soporta",
+    "paragraphs": [],
+    "list": [
+     "Ama una cuenta exacta, una canción vieja, el último día tibio del año y al deudor que paga sin que se lo pidan.",
+     "No soporta el desperdicio, una promesa sin número ni que lo apuren.",
+     "Recuerda el Feérico de antes de la guerra, y es el único tema del que habla gratis."
+    ]
+   },
+   {
+    "title": "Conseguir una audiencia",
+    "paragraphs": [
+     "Tráele una deuda que no esté en su libro mayor. Recibe a cualquiera que pueda mostrarle algo sin precio, y le pone precio mientras miras."
+    ]
+   },
+   {
+    "title": "Lo que nadie le dice en la cara",
+    "paragraphs": [
+     "El [[Rey Segador Carmesí|Crimson Reaper-King]] llora con las canciones tristes. Y en las bodas, y en las despedidas en el muelle, y una vez con el dibujo de un perro hecho por un niño. Lo odia. Tiene un pañuelo para eso, y el [[Preboste Acedera|Reeve Sorrel]] hace como que no lo ve.",
+     "Los mayordomos dicen que un trato cerrado mientras el Rey está llorando es el único buen trato que un mortal ha sacado nunca del Otoño, porque redondea para abajo. A los bardos los revisan en la puerta de los Salones."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Último Trato es un contrato de verdad. Él lo guarda, nunca lo ha mostrado, y las cuatro Cortes son parte de él.” (un archivista de los Caelvaron)",
+     "“La mitad de las familias viejas del Corazón le deben algo al Otoño de los años del Desembarco. Las notas vencen en los Días Quietos, unas cuantas cada año.” (un notario de Ventoro)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvcyBjb3J0ZWpvcyBmdWVyb24gcG9sw610aWNhLioqIERlc3B1w6lzIGRlIGxhIGd1ZXJyYSBsYSBzdXlhIGVyYSBsYSDDum5pY2EgcGVybGEgcXVlIHF1ZWRhYmEsIHkgbGEgbGxldmFiYSBkZSBbW0NvcnRlfENvdXJ0XV0gZW4gQ29ydGUsIGN1YXRybyB2ZWNlcyBhbCBhw7FvLiBDb3J0ZWrDsyBhIGNhZGEgdW5vIGRlIGxvcyBvdHJvcyBjdWF0cm8gZW4gZWwgY2FtaW5vLCBwYXJhIGF0YXIgc3VzIENvcnRlcyBhIGxhIHN1eWEsIHkgZnVlIGVsIHByaW1lciBhbWFudGUgZGUgdG9kb3MgZWxsb3MuIENhZGEgdW5vIGNyZXnDsywgZWxsYSBvIMOpbCwgcXVlIGVyYSBlbCDDum5pY28uIiwgIkxhIGzDrW5lYSBkZWwgbGlicm8gbWF5b3IgZXMgcmVhbC4gRXMgbGEgw7puaWNhIGRlbCBsaWJybyBzaW4gbmluZ3VuYSBzdW1hIGFsIGxhZG8sIHBvcnF1ZSBWYWVsIG51bmNhIGhhIHBvZGlkbyBkZWNpZGlyIHF1w6kgc2UgbGUgZGViZS4iLCAiKipFcyBlbCDDum5pY28gcXVlIGRpY2Ugbm9tYnJlcyB2ZXJkYWRlcm9zLioqIFBvZHLDrWEgZGVjaXIgZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjdWFscXVpZXIgW1tBcmNoaWZlw6lyaWNvfEFyY2hmZXldXSwgeSBkZSBjdWFscXVpZXIgb3RyYSBjb3NhLiBOdW5jYSBzZSBsZSBoYSB2aXN0byBoYWNlcmxvLiBMb3MgY3VhdHJvIHNvYmVyYW5vcyBubyBzYWJlbiBjb24gY2VydGV6YSBxdWUgcHVlZGEsIHkgbnVuY2Egc2UgaGFuIGF0cmV2aWRvIGEgYXZlcmlndWFybG8uIl19"
+   }
+  ]
  },
  "varneth-the-threshold-warden": {
   "gloss": "Varneth, the Threshold Warden",
@@ -36921,7 +37372,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkh1Ym8gdW5hIFtbUXVpbnRhIENvcnRlfEZpZnRoIENvdXJ0XV0uKiogR3VhcmRhYmEgbGFzIFtbUmVsZXZvc3xUdXJuaW5nc11dLCBsb3MgZMOtYXMgZW4gcXVlIHVuYSBlc3RhY2nDs24gc2UgdnVlbHZlIGxhIHNpZ3VpZW50ZS4gQ29tbyBsYXMgb3RyYXMgY3VhdHJvLCBubyB0dXZvIHNlw7FvciBoYXN0YSBsYSBndWVycmEsIHkgZW50b25jZXMgdHV2byB1bm86IG9yZ3VsbG9zbywgYXN0dXRvLCB5IHByb250byBkZWNpZGlkbyBhIGdvYmVybmFyIGxhcyBjaW5jby4iLCAiKipMb3MgY29ydGVqb3MgZnVlcm9uIHBvbMOtdGljYS4qKiBEZXNwdcOpcyBkZSBsYSBndWVycmEgbGEgc3V5YSBlcmEgbGEgw7puaWNhIHBlcmxhIHF1ZSBxdWVkYWJhLCB5IGxhIGxsZXZhYmEgZGUgW1tDb3J0ZXxDb3VydF1dIGVuIENvcnRlLCBjdWF0cm8gdmVjZXMgYWwgYcOxby4gQ29ydGVqw7MgYSBjYWRhIHVubyBkZSBsb3Mgb3Ryb3MgY3VhdHJvIGVuIGVsIGNhbWlubywgcGFyYSBhdGFyIHN1cyBDb3J0ZXMgYSBsYSBzdXlhLCB5IGZ1ZSBlbCBwcmltZXIgYW1hbnRlIGRlIHRvZG9zIGVsbG9zLiBDYWRhIHVubyBjcmV5w7MsIGVsbGEgbyDDqWwsIHF1ZSBlcmEgZWwgw7puaWNvLiIsICIqKkVsIHRyYXRvLioqIEZ1ZSBhIHZlciBhIE9kYSwgbGEgW1tPcsOhY3VsbyBTZWxsYWRhfFNlYWxlZCBPcmFjbGVdXSwgeSBsZSBoaXpvIGxhIHByZWd1bnRhIG3DoXMgZ3JhbmRlIHF1ZSBuYWRpZSBsZSBoYSBoZWNobzogZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjYWRhIGNvc2EuIE9kYSBubyB2ZW5kZS4gUHJlZ3VudGFyIGVzIGVsIHByZWNpby4gVW5hIHByZWd1bnRhIGRlIGVzZSB0YW1hw7FvIGxlIGNvc3TDsyB0b2RvIGxvIHF1ZSB0ZW7DrWE6IHN1IHJlaW5vLCBzdSBjb3JvbmEgeSBzdSBwcm9waW8gbm9tYnJlLiBPZGEgbm8gc2UgcXVlZMOzIGNvbiBuYWRhIGRlIGVzby4iLCAiKipFcyBlbCDDum5pY28gcXVlIGRpY2Ugbm9tYnJlcyB2ZXJkYWRlcm9zLioqIFBvZHLDrWEgZGVjaXIgZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjdWFscXVpZXIgW1tBcmNoaWZlw6lyaWNvfEFyY2hmZXldXSwgeSBkZSBjdWFscXVpZXIgb3RyYSBjb3NhLiBOdW5jYSBzZSBsZSBoYSB2aXN0byBoYWNlcmxvLiBMb3MgY3VhdHJvIHNvYmVyYW5vcyBubyBzYWJlbiBjb24gY2VydGV6YSBxdWUgcHVlZGEsIHkgbnVuY2Egc2UgaGFuIGF0cmV2aWRvIGEgYXZlcmlndWFybG8uIiwgIioqTGFzIHByaW1lcmFzIHZlY2VzLioqIEVuIGVsIFtbRmXDqXJpY298RmFld2lsZF1dIHVuYSBwcmltZXJhIHZleiBlcyB1bmEgY29zYSBjb24gbm9tYnJlLCB5IHNlIHB1ZWRlIHBvc2Vlci4gRWwgcHJpbWVyIGJlc28sIHkgY3VhdHJvIHByaW1lcmFzIHZlY2VzLCBzZSBmdWVyb24gY29uIGxvcyBub21icmVzIGN1YW5kbyDDqWwgc2UgbWFyY2jDsy4gTm8gcHJldGVuZMOtYSBsbGV2w6Fyc2Vsb3MsIHkgdG9kYXbDrWEgbG9zIHRpZW5lLiIsICIqKkVsIFtbR2lyb3xUdXJuXV0gZXMgbGEgcXVpbnRhIHBlcmxhLioqIENhZGEgQ29ydGUgdHV2byBhbGd1bmEgdmV6IHVuYSBwZXJsYSBxdWUgZ3VhcmRhYmEgc3UgZXN0YWNpw7NuLCB5IHF1ZSByZW5vdmFiYSBhIGxhIENvcnRlIHF1ZSBsYSB0ZW7DrWEuIExvcyBvcmthIHJvbXBpZXJvbiBvIHJvYmFyb24gbGFzIGN1YXRyby4gTGEgcXVlIHNlIHBhc2FuIGFob3JhIGxvcyBzb2JlcmFub3MgbGUgcGVydGVuZWPDrWEgYSBsYSBbW1F1aW50YSBDb3J0ZXxGaWZ0aCBDb3VydF1dLCB5IHRvZGF2w61hIGVzIGRlbCBbW0Rlc2F0YWRvfFVuYm91bmRdXS4gUG9yIGVzbyBuaW5ndW5vIHB1ZWRlIHF1ZWTDoXJzZWxhOiBudW5jYSBzZSBoaXpvIHBhcmEgdW5hIGVzdGFjacOzbiwgeSB1bmEgQ29ydGUgcXVlIGxhIHRpZW5lIG3DoXMgYWxsw6EgZGUgc3UgdGllbXBvIHNlIGRlc2hhY2UgcG9jbyBhIHBvY28uIFBlcm8gY2FkYSBDb3J0ZSBuZWNlc2l0YSBzdSBjdWFydG8gZGVsIGHDsW8gY29uIGVsbGEgcGFyYSBwb2RlciByZW5vdmFyc2UuIFZpdmVuIGRlIHVuYSBjb3NhIHF1ZSBsZSBwZXJ0ZW5lY2UgYWwgcXVlIHRlbWVuLiIsICIqKk5vIHNlIHJvbXBpZXJvbiBsYXMgY3VhdHJvLioqIEFsIG1lbm9zIHVuYSBkZSBsYXMgcGVybGFzIHBlcmRpZGFzIHNlIGxhIGxsZXZhcm9uIGVudGVyYSwgeSBlc3TDoSBlbiB1bmFzIHJ1aW5hcyBvcmthLiBVbmEgQ29ydGUgcXVlIHJlY3VwZXJhcmEgc3UgcHJvcGlhIHBlcmxhIG5vIHZvbHZlcsOtYSBhIG5lY2VzaXRhciBlbCBHaXJvLCB5IGxhcyBvdHJhcyB0cmVzIG51bmNhIGxvIHBlcm1pdGlyw61hbi4iLCAiKipMYSBbW0VycmFuY2lhfFJvYW1dXSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgRmXDqXJpY28gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBDb3J0ZSBsbyBzYWJlLCBuaW5nw7puIGthbGFzaHRhciBsbyBzYWJlLCB5IMOpbCBudW5jYSBsbyBoYSBtZW5jaW9uYWRvLiIsICIqKkPDs21vIGVtcGV6w7MuKiogRW4gdW4gW1tEZXNoaWVsb3xUaGF3XV0sIGFsIGVudHJlZ2FyIGVsIEdpcm8sIEFvaWZlbCBtaXLDsyBhIE1vcnRocnluIHkgbGUgZGlqbyBxdWUgZXJhIGxvIG3DoXMgaGVybW9zbyBxdWUgaGFiw61hIHZpc3RvIGVuIHN1IHZpZGEuIExvIGRpam8gY29uIHRvZGEgaW5vY2VuY2lhLiBMYSBbW1DDoWxpZGEgRW1wZXJhdHJpenxQYWxlIEVtcHJlc3NdXSBzZSBwdXNvIHJvc2FkYSwgbm8gZW5jb250csOzIHVuYSBwYWxhYnJhIHkgY2FzaSBkZWphIGNhZXIgZWwgYcOxby4gQW9pZmVsIHNlIHJpbyBoYXN0YSBxdWUgbm8gcHVkbyB0ZW5lcnNlIGVuIHBpZSwgeSBwYXJhIGN1YW5kbyBwYXLDsyB5YSBlc3RhYmEgcGVyZGlkYS4iLCAiKipBb2lmZWwuKiogU2UgZW5hbW9yYSBkZSBjdWFscXVpZXJhIHF1ZSBsYSBoYWdhIHJlw61yLCB5IHNpZW1wcmUgc2UgbGUgcGFzYS4gRXN0YSB2ZXogbm8uIEVzIGVsIMO6bmljbyBhbW9yIHF1ZSB0aWVuZSBxdWUgc2UgcXVlZGEsIHkgbG8gZGV0ZXN0YSwgcG9ycXVlIG5vIHB1ZWRlIHF1ZWRhcnNlIGNvbiBNb3J0aHJ5biwgeSBwb3JxdWUgbGUgcmVjdWVyZGEgcXVlIGVzIHVuYSBSZWluYSBjb24gdW5hIGVzdGFjacOzbiBxdWUgY2FyZ2FyLiIsICIqKk1vcnRocnluLioqIEFtYSBhIEFvaWZlbCwgeSBlcyBjdWlkYWRvc2EgY29uIGVzby4gTGEgcHJpbWVyYSB2ZXogbGEgYW3DsyB1biBzZcOxb3IgcXVlIGNvcnRlamFiYSBjdWF0cm8gdHJvbm9zLCB5IG5vIGxvIGhhIG9sdmlkYWRvLiBFbGxhIGVzIGxhIHByw6FjdGljYTogZW50cmVnYSBlbCBHaXJvIGVsIGTDrWEgcXVlIHRvY2EsIHkgbm8gbGUgcGlkZSBhIEFvaWZlbCBxdWUgc2UgcXVlZGUuIiwgIioqTGEgZW50cmVnYSBlcyB0b2RvIGxvIHF1ZSB0aWVuZW4uKiogQWxndW5vcyBhw7FvcyBNb3J0aHJ5biBubyBzdWVsdGEgZGUgaW5tZWRpYXRvLCB5IGVsIGludmllcm5vIHNlIGFsYXJnYS4gQWxndW5vcyBhw7FvcyBBb2lmZWwgdmllbmUgYSBidXNjYXJsbyB0ZW1wcmFubywgeSBsYSBwcmltYXZlcmEgbGxlZ2EgdGVtcHJhbm8uIiwgIioqTGFzIENvcnRlcyBsbyBlbnRpZW5kZW4gYWwgcmV2w6lzLioqIENhZGEgY2FzYSBjcmVlIHF1ZSBsYSBvdHJhIGVzdMOhIGNvbnNwaXJhbmRvIHBhcmEgZXN0aXJhciBzdSBlc3RhY2nDs24uIE5pbmd1bmEgZGUgbGFzIGRvcyBSZWluYXMgcHVlZGUgY29ycmVnaXJsYXMgc2luIGRhciBleHBsaWNhY2lvbmVzLiBFbCBbW1Nlw7FvciBHdWFyZGFlc2NhcmNoYXxMb3JkIFJpbWV3YXJkXV0geSBsYSBbW0RhbWEgWmFyemF8RGFtZSBCcmFtYmxlXV0gbG8gc2FiZW4sIHkgc2UgZXNjcmliZW4gY2FydGFzIG11eSBjdWlkYWRvc2FzLiIsICIqKkVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGVzdMOhIHZpdm8uKiogU2UgbGxhbWEgQ2FsZHJpdGguIERlc3B1w6lzIGRlbCBkZXN0aWVycm8gZGVqw7MgZWwgW1tTYWzDs24gUMOhbGlkb3xQYWxlIEhhbGxdXSB5IHNlIGVzY29uZGnDsywgYXZlcmdvbnphZG8sIHkgYSBsYSBDb3J0ZSBsYSBsbGFtYW4gZWwgW1tMYXJnbyBTaWxlbmNpb3xMb25nIFNpbGVuY2VdXSBwb3Igw6lsLiBNb3J0aHJ5biB0b23DsyBlbCB0cm9ubywgeSBlcyBsYSDDum5pY2EgcXVlIHNhYmUgcXVlIHZpdmUsIHkgZMOzbmRlLiBBbGd1bm9zIGRpY2VuIHF1ZSDDqWwgYXp1esOzIGEgbG9zIGJlcnNlcmtlcnMgeSBkZXNwdcOpcyBsb3MgaGl6byBzdXMgY2hpdm9zIGV4cGlhdG9yaW9zLiBOdW5jYSBsbyBoYSBuZWdhZG8sIHkgdW4gcmV5IGFsIHF1ZSBzb2xvIGh1YmllcmFuIHRyYWljaW9uYWRvIG5vIHNlIGhhYnLDrWEgZXNjb25kaWRvIGR1cmFudGUgZGlleiBtaWwgYcOxb3MuIiwgIkVsIFZlcmFubyB5IGVsIE90b8OxbyBzb3NwZWNoYW4gdW5hIGFsaWFuemEgc2VjcmV0YSBlbnRyZSBlbCBJbnZpZXJubyB5IGxhIFByaW1hdmVyYSwgeSBzZSBlcXVpdm9jYW4gc29icmUgZGUgcXXDqSBjbGFzZS4iLCAiKipMYSBbW0NvcnRlIGRlIGxvcyBSZWxldm9zfENvdXJ0IG9mIFR1cm5pbmdzXV0uKiogQW50ZXMgZGVsIHRyYXRvLCBlbCBwYcOtcyBlbnRyZSBsYXMgZXN0YWNpb25lcyBlcmEgdW4gcmVpbm8gcHJvcGlvOiB1biBhbmlsbG8gZGUgdGllcnJhIGRlIHVuIGTDrWEgZGUgY2FtaW5vIGRlIGFuY2hvLCBkb25kZXF1aWVyYSBxdWUgdW5hIENvcnRlIHNlIGVuY29udHJhYmEgY29uIGxhIHNpZ3VpZW50ZS4gTGEgW1tNYXJjaGEgQ2xhcmF8QnJpZ2h0IE1hcmNoXV0sIGVsIEFzZW50YW1pZW50bywgZWwgQ2llcnJlIHkgZWwgRGVzaGllbG8gZXJhbiBzdXMgY3VhdHJvIHByb3ZpbmNpYXMuIEVyYSBsYSBDb3J0ZSBtw6FzIHBlcXVlw7FhLCB5IGNhZGEgdmlhamVybywgZW52aWFkbyB5IGVqw6lyY2l0byBkZWwgRmXDqXJpY28gdGVuw61hIHF1ZSBjcnV6YXJsYS4iLCAiKipMYSBbW1F1aW50YSBFc3RhY2nDs258RmlmdGggU2Vhc29uXV0uKiogTG8gcXVlIHF1ZXLDrWEgZXJhIHVuYSBlc3RhY2nDs24gcHJvcGlhLiBFbCBwbGFuIGVyYSBwYWNpZW50ZTogcXVlZGFyc2UgY29uIGxhIHBlcmxhIHVuIGTDrWEgbcOhcyBlbiBjYWRhIFJlbGV2bywgY2FkYSBhw7FvLCBoYXN0YSBxdWUgbG9zIGTDrWFzIGRlIGVuIG1lZGlvIGZ1ZXJhbiB1biBtZXMsIGRlc3B1w6lzIHVuYSBlc3RhY2nDs24sIGRlc3B1w6lzIGVsIGHDsW8uIExvcyBjb3J0ZWpvcyBlcmFuIGxhIHByaW1lcmEgbWl0YWQuIE5pbmfDum4gc29iZXJhbm8gbGUgbmllZ2EgdW4gZMOtYSBhIHVuIGFtYW50ZS4iLCAiKipQb3IgcXXDqSBsYXMgZnJvbnRlcmFzIHNvbiBhbWFyZ2FzLioqIExhcyBjdWF0cm8gQ29ydGVzIG51bmNhIGRlYmllcm9uIHRvY2Fyc2UuIER1cmFudGUgZGlleiBtaWwgYcOxb3MgaHVibyB1biBwYcOtcyBlbnRyZSBjYWRhIHBhciwgeSBhbGd1aWVuIGN1eW8gw7puaWNvIG9maWNpbyBlcmEgaGFjZXIgYWdyYWRhYmxlIGxhIGVudHJlZ2EuIENhZGEgcGVsZWEgZW4gbGFzIGN1YXRybyBmcm9udGVyYXMgZXMgZW50cmUgdmVjaW5vcyBxdWUgYW50ZXMgdGVuw61hbiB1biBhbmZpdHJpw7NuLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkh1Ym8gdW5hIFtbUXVpbnRhIENvcnRlfEZpZnRoIENvdXJ0XV0uKiogR3VhcmRhYmEgbG9zIFtbUmVsZXZvc3xUdXJuaW5nc11dLCBsb3MgZMOtYXMgZW4gcXVlIHVuYSBlc3RhY2nDs24gc2UgdnVlbHZlIGxhIHNpZ3VpZW50ZS4gQ29tbyBsYXMgb3RyYXMgY3VhdHJvLCBubyB0dXZvIHNlw7FvciBoYXN0YSBsYSBndWVycmEsIHkgZW50b25jZXMgdHV2byB1bm86IG9yZ3VsbG9zbywgYXN0dXRvLCB5IHByb250byBkZWNpZGlkbyBhIGdvYmVybmFyIGxhcyBjaW5jby4iLCAiKipMb3MgY29ydGVqb3MgZnVlcm9uIHBvbMOtdGljYS4qKiBEZXNwdcOpcyBkZSBsYSBndWVycmEgbGEgc3V5YSBlcmEgbGEgw7puaWNhIHBlcmxhIHF1ZSBxdWVkYWJhLCB5IGxhIGxsZXZhYmEgZGUgW1tDb3J0ZXxDb3VydF1dIGVuIENvcnRlLCBjdWF0cm8gdmVjZXMgYWwgYcOxby4gQ29ydGVqw7MgYSBjYWRhIHVubyBkZSBsb3Mgb3Ryb3MgY3VhdHJvIGVuIGVsIGNhbWlubywgcGFyYSBhdGFyIHN1cyBDb3J0ZXMgYSBsYSBzdXlhLCB5IGZ1ZSBlbCBwcmltZXIgYW1hbnRlIGRlIHRvZG9zIGVsbG9zLiBDYWRhIHVubyBjcmV5w7MsIGVsbGEgbyDDqWwsIHF1ZSBlcmEgZWwgw7puaWNvLiIsICIqKkVsIHRyYXRvLioqIEZ1ZSBhIHZlciBhIE9kYSwgbGEgW1tPcsOhY3VsbyBTZWxsYWRhfFNlYWxlZCBPcmFjbGVdXSwgeSBsZSBoaXpvIGxhIHByZWd1bnRhIG3DoXMgZ3JhbmRlIHF1ZSBuYWRpZSBsZSBoYSBoZWNobzogZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjYWRhIGNvc2EuIE9kYSBubyB2ZW5kZS4gUHJlZ3VudGFyIGVzIGVsIHByZWNpby4gVW5hIHByZWd1bnRhIGRlIGVzZSB0YW1hw7FvIGxlIGNvc3TDsyB0b2RvIGxvIHF1ZSB0ZW7DrWE6IHN1IHJlaW5vLCBzdSBjb3JvbmEgeSBzdSBwcm9waW8gbm9tYnJlLiBPZGEgbm8gc2UgcXVlZMOzIGNvbiBuYWRhIGRlIGVzby4iLCAiKipFcyBlbCDDum5pY28gcXVlIGRpY2Ugbm9tYnJlcyB2ZXJkYWRlcm9zLioqIFBvZHLDrWEgZGVjaXIgZWwgbm9tYnJlIHZlcmRhZGVybyBkZSBjdWFscXVpZXIgW1tBcmNoaWZlw6lyaWNvfEFyY2hmZXldXSwgeSBkZSBjdWFscXVpZXIgb3RyYSBjb3NhLiBOdW5jYSBzZSBsZSBoYSB2aXN0byBoYWNlcmxvLiBMb3MgY3VhdHJvIHNvYmVyYW5vcyBubyBzYWJlbiBjb24gY2VydGV6YSBxdWUgcHVlZGEsIHkgbnVuY2Egc2UgaGFuIGF0cmV2aWRvIGEgYXZlcmlndWFybG8uIiwgIioqTGFzIHByaW1lcmFzIHZlY2VzLioqIEVuIGVsIFtbRmXDqXJpY298RmFld2lsZF1dIHVuYSBwcmltZXJhIHZleiBlcyB1bmEgY29zYSBjb24gbm9tYnJlLCB5IHNlIHB1ZWRlIHBvc2Vlci4gRWwgcHJpbWVyIGJlc28sIHkgY3VhdHJvIHByaW1lcmFzIHZlY2VzLCBzZSBmdWVyb24gY29uIGxvcyBub21icmVzIGN1YW5kbyDDqWwgc2UgbWFyY2jDsy4gTm8gcHJldGVuZMOtYSBsbGV2w6Fyc2Vsb3MsIHkgdG9kYXbDrWEgbG9zIHRpZW5lLiIsICIqKkVsIFtbR2lyb3xUdXJuXV0gZXMgbGEgcXVpbnRhIHBlcmxhLioqIENhZGEgQ29ydGUgdHV2byBhbGd1bmEgdmV6IHVuYSBwZXJsYSBxdWUgZ3VhcmRhYmEgc3UgZXN0YWNpw7NuLCB5IHF1ZSByZW5vdmFiYSBhIGxhIENvcnRlIHF1ZSBsYSB0ZW7DrWEuIExvcyBvcmthIHJvbXBpZXJvbiBvIHJvYmFyb24gbGFzIGN1YXRyby4gTGEgcXVlIHNlIHBhc2FuIGFob3JhIGxvcyBzb2JlcmFub3MgbGUgcGVydGVuZWPDrWEgYSBsYSBbW1F1aW50YSBDb3J0ZXxGaWZ0aCBDb3VydF1dLCB5IHRvZGF2w61hIGVzIGRlbCBbW0Rlc2F0YWRvfFVuYm91bmRdXS4gUG9yIGVzbyBuaW5ndW5vIHB1ZWRlIHF1ZWTDoXJzZWxhOiBudW5jYSBzZSBoaXpvIHBhcmEgdW5hIGVzdGFjacOzbiwgeSB1bmEgQ29ydGUgcXVlIGxhIHRpZW5lIG3DoXMgYWxsw6EgZGUgc3UgdGllbXBvIHNlIGRlc2hhY2UgcG9jbyBhIHBvY28uIFBlcm8gY2FkYSBDb3J0ZSBuZWNlc2l0YSBzdSBjdWFydG8gZGVsIGHDsW8gY29uIGVsbGEgcGFyYSBwb2RlciByZW5vdmFyc2UuIFZpdmVuIGRlIHVuYSBjb3NhIHF1ZSBsZSBwZXJ0ZW5lY2UgYWwgcXVlIHRlbWVuLiIsICIqKk5vIHNlIHJvbXBpZXJvbiBsYXMgY3VhdHJvLioqIEFsIG1lbm9zIHVuYSBkZSBsYXMgcGVybGFzIHBlcmRpZGFzIHNlIGxhIGxsZXZhcm9uIGVudGVyYSwgeSBlc3TDoSBlbiB1bmFzIHJ1aW5hcyBvcmthLiBVbmEgQ29ydGUgcXVlIHJlY3VwZXJhcmEgc3UgcHJvcGlhIHBlcmxhIG5vIHZvbHZlcsOtYSBhIG5lY2VzaXRhciBlbCBHaXJvLCB5IGxhcyBvdHJhcyB0cmVzIG51bmNhIGxvIHBlcm1pdGlyw61hbi4iLCAiKipMYSBbW0VycmFuY2lhfFJvYW1dXSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgRmXDqXJpY28gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBDb3J0ZSBsbyBzYWJlLCBuaW5nw7puIGthbGFzaHRhciBsbyBzYWJlLCB5IMOpbCBudW5jYSBsbyBoYSBtZW5jaW9uYWRvLiIsICIqKkPDs21vIGVtcGV6w7MuKiogRW4gdW4gW1tEZXNoaWVsb3xUaGF3XV0sIGFsIGVudHJlZ2FyIGVsIEdpcm8sIEFvaWZlbCBtaXLDsyBhIE1vcnRocnluIHkgbGUgZGlqbyBxdWUgZXJhIGxvIG3DoXMgaGVybW9zbyBxdWUgaGFiw61hIHZpc3RvIGVuIHN1IHZpZGEuIExvIGRpam8gY29uIHRvZGEgaW5vY2VuY2lhLiBMYSBbW1DDoWxpZGEgRW1wZXJhdHJpenxQYWxlIEVtcHJlc3NdXSBzZSBwdXNvIHJvc2FkYSwgbm8gZW5jb250csOzIHVuYSBwYWxhYnJhIHkgY2FzaSBkZWphIGNhZXIgZWwgYcOxby4gQW9pZmVsIHNlIHJpbyBoYXN0YSBxdWUgbm8gcHVkbyB0ZW5lcnNlIGVuIHBpZSwgeSBwYXJhIGN1YW5kbyBwYXLDsyB5YSBlc3RhYmEgcGVyZGlkYS4iLCAiKipBb2lmZWwuKiogU2UgZW5hbW9yYSBkZSBjdWFscXVpZXJhIHF1ZSBsYSBoYWdhIHJlw61yLCB5IHNpZW1wcmUgc2UgbGUgcGFzYS4gRXN0YSB2ZXogbm8uIEVzIGVsIMO6bmljbyBhbW9yIHF1ZSB0aWVuZSBxdWUgc2UgcXVlZGEsIHkgbG8gZGV0ZXN0YSwgcG9ycXVlIG5vIHB1ZWRlIHF1ZWRhcnNlIGNvbiBNb3J0aHJ5biwgeSBwb3JxdWUgbGUgcmVjdWVyZGEgcXVlIGVzIHVuYSBSZWluYSBjb24gdW5hIGVzdGFjacOzbiBxdWUgY2FyZ2FyLiIsICIqKk1vcnRocnluLioqIEFtYSBhIEFvaWZlbCwgeSBlcyBjdWlkYWRvc2EgY29uIGVzby4gTGEgcHJpbWVyYSB2ZXogbGEgYW3DsyB1biBzZcOxb3IgcXVlIGNvcnRlamFiYSBjdWF0cm8gdHJvbm9zLCB5IG5vIGxvIGhhIG9sdmlkYWRvLiBFbGxhIGVzIGxhIHByw6FjdGljYTogZW50cmVnYSBlbCBHaXJvIGVsIGTDrWEgcXVlIHRvY2EsIHkgbm8gbGUgcGlkZSBhIEFvaWZlbCBxdWUgc2UgcXVlZGUuIiwgIioqTGEgZW50cmVnYSBlcyB0b2RvIGxvIHF1ZSB0aWVuZW4uKiogQWxndW5vcyBhw7FvcyBNb3J0aHJ5biBubyBzdWVsdGEgZGUgaW5tZWRpYXRvLCB5IGVsIGludmllcm5vIHNlIGFsYXJnYS4gQWxndW5vcyBhw7FvcyBBb2lmZWwgdmllbmUgYSBidXNjYXJsbyB0ZW1wcmFubywgeSBsYSBwcmltYXZlcmEgbGxlZ2EgdGVtcHJhbm8uIiwgIioqTGFzIENvcnRlcyBsbyBlbnRpZW5kZW4gYWwgcmV2w6lzLioqIENhZGEgY2FzYSBjcmVlIHF1ZSBsYSBvdHJhIGVzdMOhIGNvbnNwaXJhbmRvIHBhcmEgZXN0aXJhciBzdSBlc3RhY2nDs24uIE5pbmd1bmEgZGUgbGFzIGRvcyBSZWluYXMgcHVlZGUgY29ycmVnaXJsYXMgc2luIGRhciBleHBsaWNhY2lvbmVzLiBFbCBbW1Nlw7FvciBHdWFyZGFlc2NhcmNoYXxMb3JkIFJpbWV3YXJkXV0geSBsYSBbW0RhbWEgWmFyemF8RGFtZSBCcmFtYmxlXV0gbG8gc2FiZW4sIHkgc2UgZXNjcmliZW4gY2FydGFzIG11eSBjdWlkYWRvc2FzLiIsICIqKkVsIHByaW1lciBSZXkgZGVsIEludmllcm5vIGVzdMOhIHZpdm8uKiogU2UgbGxhbWEgQ2FsZHJpdGguIERlc3B1w6lzIGRlbCBkZXN0aWVycm8gZGVqw7MgZWwgW1tTYWzDs24gUMOhbGlkb3xQYWxlIEhhbGxdXSB5IHNlIGVzY29uZGnDsywgYXZlcmdvbnphZG8sIHkgYSBsYSBDb3J0ZSBsYSBsbGFtYW4gZWwgW1tMYXJnbyBTaWxlbmNpb3xMb25nIFNpbGVuY2VdXSBwb3Igw6lsLiBNb3J0aHJ5biB0b23DsyBlbCB0cm9ubywgeSBlcyBsYSDDum5pY2EgcXVlIHNhYmUgcXVlIHZpdmUsIHkgZMOzbmRlLiBBbGd1bm9zIGRpY2VuIHF1ZSDDqWwgYXp1esOzIGEgbG9zIGJlcnNlcmtlcnMgeSBkZXNwdcOpcyBsb3MgaGl6byBzdXMgY2hpdm9zIGV4cGlhdG9yaW9zLiBOdW5jYSBsbyBoYSBuZWdhZG8sIHkgdW4gcmV5IGFsIHF1ZSBzb2xvIGh1YmllcmFuIHRyYWljaW9uYWRvIG5vIHNlIGhhYnLDrWEgZXNjb25kaWRvIGR1cmFudGUgZGlleiBtaWwgYcOxb3MuIiwgIkVsIFZlcmFubyB5IGVsIE90b8OxbyBzb3NwZWNoYW4gdW5hIGFsaWFuemEgc2VjcmV0YSBlbnRyZSBlbCBJbnZpZXJubyB5IGxhIFByaW1hdmVyYSwgeSBzZSBlcXVpdm9jYW4gc29icmUgZGUgcXXDqSBjbGFzZS4iLCAiKipMYSBbW0NvcnRlIGRlIGxvcyBSZWxldm9zfENvdXJ0IG9mIFR1cm5pbmdzXV0uKiogQW50ZXMgZGVsIHRyYXRvLCBlbCBwYcOtcyBlbnRyZSBsYXMgZXN0YWNpb25lcyBlcmEgdW4gcmVpbm8gcHJvcGlvOiB1biBhbmlsbG8gZGUgdGllcnJhIGRlIHVuIGTDrWEgZGUgY2FtaW5vIGRlIGFuY2hvLCBkb25kZXF1aWVyYSBxdWUgdW5hIENvcnRlIHNlIGVuY29udHJhYmEgY29uIGxhIHNpZ3VpZW50ZS4gTGEgW1tNYXJjaGEgQ2xhcmF8QnJpZ2h0IE1hcmNoXV0sIGVsIEFzZW50YW1pZW50bywgZWwgQ2llcnJlIHkgZWwgRGVzaGllbG8gZXJhbiBzdXMgY3VhdHJvIHByb3ZpbmNpYXMuIEVyYSBsYSBDb3J0ZSBtw6FzIHBlcXVlw7FhLCB5IGNhZGEgdmlhamVybywgZW52aWFkbyB5IGVqw6lyY2l0byBkZWwgRmXDqXJpY28gdGVuw61hIHF1ZSBjcnV6YXJsYS4iLCAiKipMYSBbW1F1aW50YSBFc3RhY2nDs258RmlmdGggU2Vhc29uXV0uKiogTG8gcXVlIHF1ZXLDrWEgZXJhIHVuYSBlc3RhY2nDs24gcHJvcGlhLiBFbCBwbGFuIGVyYSBwYWNpZW50ZTogcXVlZGFyc2UgY29uIGxhIHBlcmxhIHVuIGTDrWEgbcOhcyBlbiBjYWRhIFJlbGV2bywgY2FkYSBhw7FvLCBoYXN0YSBxdWUgbG9zIGTDrWFzIGRlIGVuIG1lZGlvIGZ1ZXJhbiB1biBtZXMsIGRlc3B1w6lzIHVuYSBlc3RhY2nDs24sIGRlc3B1w6lzIGVsIGHDsW8uIExvcyBjb3J0ZWpvcyBlcmFuIGxhIHByaW1lcmEgbWl0YWQuIE5pbmfDum4gc29iZXJhbm8gbGUgbmllZ2EgdW4gZMOtYSBhIHVuIGFtYW50ZS4iLCAiKipQb3IgcXXDqSBsYXMgZnJvbnRlcmFzIHNvbiBhbWFyZ2FzLioqIExhcyBjdWF0cm8gQ29ydGVzIG51bmNhIGRlYmllcm9uIHRvY2Fyc2UuIER1cmFudGUgZGlleiBtaWwgYcOxb3MgaHVibyB1biBwYcOtcyBlbnRyZSBjYWRhIHBhciwgeSBhbGd1aWVuIGN1eW8gw7puaWNvIG9maWNpbyBlcmEgaGFjZXIgYWdyYWRhYmxlIGxhIGVudHJlZ2EuIENhZGEgcGVsZWEgZW4gbGFzIGN1YXRybyBmcm9udGVyYXMgZXMgZW50cmUgdmVjaW5vcyBxdWUgYW50ZXMgdGVuw61hbiB1biBhbmZpdHJpw7NuLiJdfQ=="
    }
   ],
   "title": "La política del Feérico"

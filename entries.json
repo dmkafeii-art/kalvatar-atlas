@@ -4552,6 +4552,9 @@
    "height": 1024,
    "alt": "A Krystawright inspects a flawless clear unimbued crystal beside another holding a vivid spell inside its transparent body.",
    "caption": "The finest stone has no color of its own. The color comes from the spell within."
+  },
+  "translations": {
+   "es": "complete"
   }
  },
  {
@@ -27979,7 +27982,10 @@
    "winter-court",
    "faewild-politics",
    "aoifel-the-green-laugh"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "nameless-god",
@@ -28842,7 +28848,10 @@
    "fae",
    "summer-court",
    "faewild-politics"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "quiet-door",
@@ -30007,7 +30016,10 @@
    "halfwake",
    "the-grandfather",
    "veil"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "ungoreth-the-hollow-hunger",
@@ -30201,7 +30213,10 @@
    "fae",
    "autumn-court",
    "faewild-politics"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "varneth-the-threshold-warden",
