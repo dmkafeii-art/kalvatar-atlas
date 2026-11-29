@@ -32523,6 +32523,341 @@
   ],
   "title": "Espadas y Cazadores"
  },
+ "trade-of-the-central-heartland": {
+  "gloss": "Trade of the Central Heartland",
+  "aliases": [
+   "exportaciones del Corazón",
+   "importaciones del Corazón",
+   "el comercio de Ventoro"
+  ],
+  "subtitle": "La casa de cuentas de las islas",
+  "summary": "El Corazón hace lo que nadie más puede (Krysta refinada, libros, lentes, vidrio, armas de fuego, cañones, faroles, barcos), y presta, asegura, pone precio y cobra impuesto a todo lo que hacen las otras regiones. Compra casi todo en bruto y lo vuelve a vender terminado, y cada carga de las islas pasa, tarde o temprano, por un libro de cuentas de Ventoro.",
+  "epigraph": {
+   "quote": "La moneda recuerda.",
+   "by": "el dicho de los mercaderes de Ventoro"
+  },
+  "facts": [
+   [
+    "Vende",
+    "Krysta refinada, encantos y conjuros, libros y cartas, faroles, banca y seguros, vino, [[hoja clara|brightleaf]], perfume, vidrio, metalistería, armas de fuego, cañones, perlas, zafiros, lentes, campanas y barcos"
+   ],
+   [
+    "Tiene que comprar",
+    "Krysta en bruto, café, cacao, algodón, azúcar, pieles, madera, aceite de ballena, ámbar gris, jade y oro, tintes, caballos, saurios, hierro y sal"
+   ],
+   [
+    "Puertos de comercio",
+    "[[Ventoro|Goldwind]], [[Bastión del Sol|Sunhold]], [[Puerto Plata|Silverport]], [[Bastión del Este|Easthold]], [[Atalaya del Oeste|Westwatch]], Aurelion, [[Caída Eterna|Everfall]], [[Surco de Perlas|Pearl Groove]], la [[Isla del Zafiro|Sapphire Isle]] y [[Aguja Alta|Highspire]]"
+   ],
+   [
+    "Nombres de las monedas",
+    "las de la [[Ceca|Mint]], el [[Ancla|Anchor]], la [[Marea|Tide]] y la [[Ola|Bit]], y el [[Corazón|Heartland]] no quiere oír hablar de otras"
+   ],
+   [
+    "Trueque",
+    "vales de la [[Universidad|University]] en los barrios de los eruditos; en todo lo demás, manda la moneda"
+   ],
+   [
+    "Precios",
+    "en Ventoro, un tercio más que en un puerto común"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que vende el Corazón",
+    "paragraphs": [],
+    "list": [
+     "**Krysta refinada y trabajada** (estratégico). Los refinadores con licencia de la Universidad, con la Casa Vantrey de corredora. Un foco refinado cuesta de 50 a 300 Anclas.",
+     "**Encantos y conjuros** (lujo). Refinadores con licencia y lanzadores registrados. Un encanto, una taza que se mantiene caliente o un farol que nunca se apaga, cuesta de 50 a 100 Anclas.",
+     "**Libros, hojas sueltas y cartas impresas** (oficio). El [[Círculo|Circle]] de los [[Entintadores|Inkers]] y el [[Pacto de los Impresores de Cartas|Cartographers' Compact]]. Un libro cuesta de 1 a 10 Anclas; una carta impresa, 5.",
+     "**Faroles y luces de puerto** (estratégico). Los [[Faroleros|Lanternwrights]]. Una luz de puerto cuesta 200 Anclas.",
+     "**Banca, crédito y seguros** (servicio). La [[Casa de los Tesoreros|Reckoners' Hall]].",
+     "**Vino** (básico y lujo). Los cerros de Bastión del Sol y los valles del oeste. De 3 Olas a 10 Anclas la botella.",
+     "**Hoja clara** (básico). El [[Gremio de las Terrazas|Terrace Guild]] de Bastión del Sol. 6 Olas el ladrillo en la terraza.",
+     "**Seda, incienso y perfume** (lujo). Las casas de Puerto Plata, la Casa Saffrane primero. Un frasquito de perfume de Puerto Plata cuesta de 5 a 50 Anclas.",
+     "**Aceite fino de lámpara y velas blancas** (básico y lujo). Los fundidores de grasa de Puerto Plata, con aceite de [[Bastión de Escarcha|Frosthold]]. Una vela blanca cuesta 2 Olas.",
+     "**Mariscos y hierbas de huerto** (básico). Las flotas y los huertos de Bastión del Este, a precio de mercado.",
+     "**Piedra y carbón** (básico). Las canteras y los pozos de Atalaya del Oeste. Una carretada de carbón cuesta una Marea.",
+     "**Metalistería, joyería y armas de fuego** (oficio y estratégico). La Casa [[Forjasol|Sunforge]] y el [[Gremio de Herreros|Smiths' Guild]] en Aurelion.",
+     "**Cañones y hierro de guerra** (estratégico). La Casa [[Corascua|Emberheart]] en Caída Eterna. Un cañón largo de barco cuesta 300 Anclas.",
+     "**Obsidiana y vidrio** (oficio). Los cindren de Caída Eterna. Un vidrio de ventana cuesta una Marea.",
+     "**Perlas y trabajo en concha** (lujo). Los buzos de Surco de Perlas y la Casa Pelagar. De 10 a 500 Anclas la perla.",
+     "**Zafiros** (lujo). La Isla del Zafiro y el [[Gremio de Joyeros|Jewelers' Guild]]. De 20 a 2,000 Anclas.",
+     "**Cartas de estrellas y lentes** (estratégico). La Casa [[Cunaestrella|Starborn]], y los pulidores aethyn y gnomos de Aguja Alta. Un catalejo cuesta 100 Anclas.",
+     "**Campanas, latón y cajas de música** (oficio). La Casa Belmaris en Surco de Perlas. Una campana de barco cuesta 5 Anclas.",
+     "**Barcos** (estratégico). El [[Gremio de los Carpinteros de Ribera|Shipwrights' Guild]] en Ventoro y los astilleros de los Vanris en [[Confín de Tormentas|Stormreach]]."
+    ]
+   },
+   {
+    "title": "Lo que el Corazón tiene que comprar",
+    "paragraphs": [
+     "Precios en Ventoro."
+    ],
+    "list": [
+     "**Krysta en bruto,** de las minas del sur y de las minas de Darlath en Caída Eterna: el precio del corredor, más el décimo del [[Registro|Registry]].",
+     "**Café,** de [[Puerto Sur|Southhaven]]: 2 Mareas la libra, 3 por el café de [[Paramogrís|Greymoor]].",
+     "**Cacao,** de las Confederaciones, por los clanes del río: 1½ Mareas la libra.",
+     "**Algodón,** de Puerto Sur: 5 Anclas la paca.",
+     "**Azúcar de caña,** de Puerto Sur: una Marea el pan.",
+     "**Pieles,** de [[Confín del Norte|Northreach]] y del hielo: 4 Mareas la piel.",
+     "**Madera,** pino de mástil de Confín del Norte y palo de hierro del sur: 15 Anclas un palo mayor; 60 una pieza de quilla de palo de hierro.",
+     "**Aceite de ballena,** de Bastión de Escarcha: 5 Olas la pinta, y cada lámpara de Ventoro lo quema.",
+     "**Ámbar gris,** del hielo: 10 Anclas la onza.",
+     "**Jade y oro,** de las Confederaciones y los clanes del río: el oro a la Ceca, el jade por pieza.",
+     "**Tintes,** glasto de la [[Frontera|Frontier]] y [[púrpura de arrecife|reefpurple]] de las Cortes de Coral: 6 Olas la torta de glasto; 30 Anclas el frasquito de púrpura de arrecife.",
+     "**Caballos,** de Confín del Norte: de 8 a 10 Anclas.",
+     "**Saurios, por prestigio,** de Jakupur: 100 Anclas para arriba.",
+     "**Hierro,** de [[Bastión|Bastion]]: 2 Mareas la barra.",
+     "**Sal y pescado salado,** de [[Confín de Sal|Saltreach]] y [[Puerto Gris|Greyhaven]]: 5 Olas el saco; 8 Mareas el barril."
+    ]
+   },
+   {
+    "title": "Los puertos",
+    "paragraphs": [],
+    "list": [
+     "**Ventoro,** la capital, el [[Piso de la Aguja|Spire Floor]], la Casa de los Tesoreros, la [[Ceca de la Carta|Charter Mint]], la Universidad y los derechos de puerto más altos de las islas.",
+     "**Bastión del Sol,** vino y hoja clara, y el dinero viejo del Gremio de las Terrazas en ladrillos de hoja.",
+     "**Puerto Plata,** seda, incienso, perfume y los fundidores de grasa que vuelven velas blancas el aceite de Bastión de Escarcha. Los [[Perfumistas|Perfumers]] de Puerto Plata están en guerra abierta con las familias pocchin.",
+     "**Bastión del Este,** las flotas de pesca y los huertos de hierbas.",
+     "**Atalaya del Oeste,** piedra y carbón de las alturas del oeste.",
+     "**Aurelion,** la ciudad de la Casa Forjasol y del Gremio de Herreros: metalistería, joyas y armas de fuego.",
+     "**Caída Eterna,** cañones, vidrio, obsidiana y Krysta de las minas bajo el volcán.",
+     "**Surco de Perlas,** perlas, concha y las campanas de la Casa Belmaris.",
+     "**La Isla del Zafiro,** zafiros y un poco de plata vieja.",
+     "**Aguja Alta,** lentes, cartas de estrellas y catalejos."
+    ]
+   },
+   {
+    "title": "Peajes y pasos estrechos",
+    "paragraphs": [],
+    "list": [
+     "**Los derechos de puerto** en Ventoro, los más altos de las islas.",
+     "**El décimo del Registro** sobre cada venta de Krysta y cada conjuro pagado: una Marea por cada Ancla, con papeles.",
+     "**El dinero del estrecho** en Confín de Tormentas, sobre todo lo que va al norte.",
+     "**El [[precio de tablero|board-price]].** Cada [[Monedía|Coinsday]] las [[Doce Banderas|Twelve Flags]] cantan el precio de tablero en el Piso de la Aguja, y cada factor de las islas aprende de él lo que valen las cosas."
+    ]
+   },
+   {
+    "title": "Lo que compran los ricos",
+    "paragraphs": [
+     "Púrpura de arrecife, donde la costumbre lo permite, y vestidos de seda de alga.",
+     "Perfumes de ámbar gris.",
+     "Un saurio domado con cadena de plata, o un [[Crestaveloz|Swiftcrest]] en la [[Carrera del Espinazo del Sol|Sunspine Run]].",
+     "Un palco en el [[Partido de la Carta|Charter Match]], y una parte de una casa de café.",
+     "Encantos de Krysta y catalejos de Aguja Alta.",
+     "Carruajes tirados por uros.",
+     "Una gran cosecha de Bastión del Sol, abierta delante de testigos."
+    ]
+   },
+   {
+    "title": "Lo que se cuela",
+    "paragraphs": [
+     "Vidrio oscuro y destello.",
+     "Obra brillante, de los [[Sin Anillo|Ringless]].",
+     "Papeles falsos y Anclas ahogadas, de la [[Ceca del Fango|Mint-in-the-Mire]].",
+     "Deudas cobradas a cuchillo, por los [[Lobos del Libro Mayor|Ledger Wolves]].",
+     "Bolsas levantadas, por las [[Manos Doradas|Gilt Hands]].",
+     "Secretos, por la [[Madeja|Skein]]."
+    ]
+   },
+   {
+    "title": "Precios en el Corazón",
+    "paragraphs": [],
+    "list": [
+     "**Más barato aquí:** grano, 3 Olas el saco; vino, 3 Olas la botella de mesa; hoja clara, de 6 Olas a una Marea el ladrillo; kellum, según la destilería.",
+     "**Más caro aquí:** sal, 5 Olas el saco; madera, 5 Mareas la viga; una noche de cuarto privado, 2 Mareas.",
+     "**El tercio de la capital.** Ventoro cobra un tercio más que un puerto común por casi todo, y por casi todo paga también un poco más."
+    ]
+   },
+   {
+    "title": "Como lo cuentan las casas de cuentas",
+    "paragraphs": [
+     "Con la primera luz se abren las puertas del Piso de la Aguja y entran los factores con los precios de ayer de cada puerto de las islas, traídos durante la noche por paquebote rápido y por mensajero. A mediodía los Doce ya cantaron el precio de tablero, y los escribientes lo copian en pizarras para cada casa de café de la ciudad. Para la tarde del Monedía la Casa de los Tesoreros ya asentó cada carga que se movió, cada fianza que se escribió y cada nombre que entró en el [[Libro Mayor|Ledger]]. En Ventoro nadie cultiva nada, y a todo el mundo en Ventoro le pagan por ello."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Ceca acuñó menos Anclas este año que el pasado, y dice que es el costo del metal.” (un pesador de Ventoro)",
+     "“Los faroles de Ventoro van a bajar a mitad del invierno si no llega el aceite, y los Faroleros ya dejaron de decir que va a llegar.” (un encendedor de faroles de Ventoro)",
+     "“Alguien está comprando las deudas de una Bandera en lotes chicos, en seis puertos a la vez.” (un contador de los Tesoreros)",
+     "“La Casa Vantrey rompe más piedras que cualquier refinador de las islas, y nunca parece importarle.” (un aprendiz de refinador de Ventoro)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una carga de Krysta refinada tiene que llegar a [[Fuerte de Hierro|Ironfort]] con sus papeles en orden, y alguien copió sus papeles.",
+     "A una casa de café la demandan por café de Paramogrís falso, y el dueño dice que los sacos venían sellados antes de llegar a él.",
+     "Una perfumista de Puerto Plata le pagará a quien pueda probar que una familia pocchin le robó la receta.",
+     "Un pulidor de lentes de Aguja Alta hizo una lente que solo le venderá a la Armada, y la Armada no ha contestado sus cartas.",
+     "La [[Feria de los Artesanos|Artisans' Faire]] abre en diez días, y un maestro de gremio quiere que la obra maestra de un rival se retrase, no que se dañe."
+    ]
+   }
+  ],
+  "title": "El comercio del Corazón Central"
+ },
+ "learned-work": {
+  "gloss": "Learned Work",
+  "aliases": [
+   "escribientes",
+   "médicos",
+   "lanzadores de alquiler",
+   "eruditos",
+   "factores",
+   "abogados"
+  ],
+  "subtitle": "Escribientes, factores, médicos, lanzadores, magísteres y la gente a la que se le paga por lo que sabe",
+  "summary": "Saber cosas paga mejor que cargarlas. Un escribiente gana tres Anclas al mes sentado, un factor cinco y una parte de cada carga, un médico de Ventoro de diez a quince, un lanzador registrado de ocho a doce, y un magíster de la Universidad de treinta a cuarenta, que es más que un capitán mercante.",
+  "epigraph": {
+   "quote": "El cargador lleva el fardo. Yo anoto que lo llevó. Adivina a cuál de los dos le pagan más los Tesoreros.",
+   "by": "un contador de los Tesoreros, Ventoro"
+  },
+  "facts": [
+   [
+    "Un escribiente, un escribano o un contador de los Tesoreros",
+    "3 [[Anclas|Anchors]] al mes"
+   ],
+   [
+    "El factor de un mercader",
+    "5 Anclas al mes, y de 2 a 5 de cada 100 de lo que compra"
+   ],
+   [
+    "Un médico en Ventoro",
+    "de 10 a 15 Anclas al mes; 1 [[Marea|Tide]] la visita"
+   ],
+   [
+    "Un lanzador registrado de uno o dos anillos",
+    "de 8 a 12 Anclas al mes"
+   ],
+   [
+    "Un conjuro de primer círculo, pagado",
+    "10 Anclas, más el décimo del [[Registro|Registry]]"
+   ],
+   [
+    "Un magíster de la Universidad",
+    "de 30 a 40 Anclas al mes"
+   ],
+   [
+    "Una recompensa de los Cartógrafos por una isla nueva",
+    "de 100 a 1,000 Anclas"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Escribientes y contadores",
+    "paragraphs": [
+     "Cada [[casa de cuentas|counting-house]], almacén, aduana y gran casa de las islas funciona con escribientes."
+    ],
+    "list": [
+     "**Un escribiente** gana 3 Anclas al mes, el doble del sueldo de un cargador, y se espera que tenga un buen abrigo.",
+     "**Un contador de los Tesoreros** gana lo mismo, y muchos de los escribientes de la Casa son enanos, porque la cuenta de un enano, una vez asentada, nunca caduca.",
+     "**Un escribano del muelle** escribe cartas, peticiones y contratos para los que no saben, a una [[Ola|Bit]] la página, y se los vuelve a leer gratis.",
+     "**Un copista** del [[Círculo|Circle]] de los [[Entintadores|Inkers]] o de la [[Universidad|University]] copia a una Ola la página y cobra por Ciclo.",
+     "**El aprendiz de un escribiente de cuentas** cobra en manutención y una pluma, y aprende a escribir con una letra que los Tesoreros acepten, lo que toma años."
+    ]
+   },
+   {
+    "title": "Factores y corredores",
+    "paragraphs": [],
+    "list": [
+     "**La factora de un mercader** compra para una casa: café en [[Puerto Sur|Southhaven]], caballos en [[Confín del Norte|Northreach]], aceite en [[Bastión de Escarcha|Frosthold]]. Le pagan 5 Anclas al mes y una parte, de 2 a 5 de cada 100 de lo que compra, lo que en una buena temporada hace a una factora más rica que los capitanes de su patrón. Muchos factores son semielfos, que pueden cerrar un trato en cuatro idiomas y con una ceja levantada, y algunos son familias pocchin.",
+     "**Los corredores** se paran entre el comprador y el vendedor y se llevan uno de cada 100 de los dos. La Casa Vantrey hace de corredora de la Krysta refinada del [[Corazón|Heartland]]; corredores con licencia venden la Krysta en bruto por el pulgar.",
+     "**Los [[Marcados|Marked]]** son los grandes corredores y abogados de las islas, y sus reuniones de ayuda mutua de los Monedías saldan más deudas que los tribunales."
+    ]
+   },
+   {
+    "title": "La ley",
+    "paragraphs": [],
+    "list": [
+     "**Los abogados** alegan ante los árbitros del [[Salón de las Balanzas|Hall of Scales]] y los tribunales de los magistrados. Cobran por caso, un Ancla por uno chico y diez por uno grande, y mucho más a una gran casa.",
+     "**Los notarios** redactan y sellan contratos, fianzas de deuda y testamentos, a una Marea el sello.",
+     "**Los magistrados** son oficiales del [[Consejo|Council]], a los que el Consejo paga 20 Anclas al mes, y en los tribunales coloniales del sur los muelles dicen que sus sentencias también las pagan otros."
+    ]
+   },
+   {
+    "title": "La curación",
+    "paragraphs": [],
+    "list": [
+     "**Una curandera de aldea o un huesero:** de 2 a 5 Olas la visita, muchas veces pagadas en huevos.",
+     "**Una partera:** una Marea el parto en la ciudad; una gallina y una bendición en una aldea. Las parteras guardan a [[Maela la Remendadora|Maela the Mender]], la diosa de la medicina, la misericordia y el parto.",
+     "**Un médico en [[Ventoro|Goldwind]]:** 1 Marea la visita, y de 10 a 15 Anclas al mes con una buena clientela.",
+     "**Un cirujano:** 1 Ancla para arriba por un corte, y el barbero cirujano de un barco 3 Anclas al mes, con todo pagado.",
+     "**El templo de la [[Concordia|Concord]]:** por donación, y al pobre nunca lo echan la primera vez.",
+     "**La curación de un [[Llamamareas|Tidecaller]]:** por donación, y según el juicio del Llamamareas.",
+     "**Los sporrn:** un bote de ungüento por 5 Mareas que cura en días lo que tarda semanas, y los Boticarios nunca se lo han perdonado."
+    ]
+   },
+   {
+    "title": "Conjuros de alquiler",
+    "paragraphs": [
+     "Todo conjuro pagado legal lleva el **décimo del Registro**, una Marea por cada Ancla, con papeles. Un lanzador sin papeles hace *obra brillante*, y el precio, y el peligro, son otros."
+    ],
+    "list": [
+     "**Un lanzador registrado de uno o dos anillos** cuida los faroles, pone las guardas del puerto y trabaja para un señor o para un gremio, por 8 a 12 Anclas al mes.",
+     "**Un conjuro de primer círculo:** 10 Anclas. **De segundo:** 25. **De tercero:** 60.",
+     "**De cuarto círculo para arriba:** por contrato y con permiso del Registro, 100 Anclas para arriba.",
+     "**Un [[Pequeño Arte|Small Way]]:** gratis. *Un Arte por otro.*"
+    ]
+   },
+   {
+    "title": "Los eruditos",
+    "paragraphs": [],
+    "list": [
+     "**Un magíster de la Universidad** gana de 30 a 40 Anclas al mes, más que un capitán mercante, y le pagan en parte en vales de la Universidad, buenos en las salas de la Universidad, en las imprentas y en las tabernas que atienden a los estudiantes.",
+     "**Un tutor** en una casa de Ventoro gana de 2 a 3 Anclas al mes, con todo pagado, y les enseña a los hijos de gente que podría comprar la Universidad.",
+     "**Un sabio** cobra por pregunta, una Marea por una fácil, y uno bueno cobra más por las preguntas que no puede contestar.",
+     "**Las lectoras de sueños de [[Puerto Gris|Greyhaven]]** leen los sueños en nombre de Skaia, el [[Cielo que Sueña|Dreaming Sky]], a una Ola el sueño en una feria y mucho más a un mercader que quiere un sueño de buena fortuna."
+    ]
+   },
+   {
+    "title": "Las cartas y el saber del mar",
+    "paragraphs": [],
+    "list": [
+     "**El Gremio de [[Cartógrafos|Chartwrights]]** sella cada carta legal para navegar, y paga recompensas además de cualquier contrato: de 10 a 50 Anclas por un peligro verificado, de 50 a 200 por un paso nuevo, de 100 a 1,000 por una isla nueva, y el doble por una isla que solo descubre la [[Marea Rey|King Tide]]. Cuenta con otros tres reclamos antes de que se seque la tinta.",
+     "**El [[Pacto de los Impresores de Cartas|Cartographers' Compact]]** imprime cartas a 5 Anclas cada una, y todos los días le guarda rencor al sello de los Cartógrafos.",
+     "**Los navegantes y los lectores de estrellas aethyn** cobran como oficiales de a bordo, y las tablas de estrellas de los aethyn son las mejores que se hacen."
+    ]
+   },
+   {
+    "title": "Las lenguas",
+    "paragraphs": [],
+    "list": [
+     "**Los intérpretes** ganan una Marea al día en el muelle y el sueldo de un escribiente en una casa de cuentas. Los dracónidos, que cruzaron el estrecho desde Assios, son los intérpretes de las islas para el comercio con el continente, y los semielfos para todo lo demás.",
+     "**Un hablante de coral,** que puede saludar en canto a las cortes hondas, cobra lo que la casa Pelagar le ofrezca, y siempre es suficiente."
+    ]
+   },
+   {
+    "title": "Ingenieros y constructores",
+    "paragraphs": [],
+    "list": [
+     "**Los arquitectos** diseñan las grandes casas y las salas del Consejo, y cobran por encargo: una casa de ciudad cuesta 200 [[Orsales|Orsals]] para arriba, y los honorarios de su arquitecto son una décima parte.",
+     "**Los ingenieros** construyen los molinos, las grúas del puerto, las bombas de las minas y, en [[Caída Eterna|Everfall]], los cañones, por sueldo de maestro y más.",
+     "**Los ingenieros de asedio** son raros en las islas, donde las murallas importan menos que los cascos. Ganan 15 Anclas al mes, 25 en el Frente, y las casas que los tienen los mandan allá."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Un contador de los Tesoreros encontró un error de una Ola en los libros de una Bandera el Monedía pasado. La Bandera le pagó cien Anclas para que lo encontrara en otra parte.” (un escribiente de Ventoro)",
+     "“Hay un magíster en la Universidad que no ha dado una clase en nueve años, y le pagan cuarenta Anclas al mes por contestar cartas de Aguja Alta.” (un portero de la Universidad)",
+     "“Las lectoras de sueños de Puerto Gris leen un sueño por una Ola, y compran uno por un Ancla, si es el sueño correcto.” (una pescadera de Puerto Gris)",
+     "“Un lanzador de Puerto Sur hace conjuros de tercer círculo por veinte Anclas, sin papeles, sin preguntas, y nunca lo han atrapado. Todavía.” (un escribiente de la Logia de Puerto Sur)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una factora necesita un guardaespaldas para su temporada de compras en el sur, y el último renunció con prisa.",
+     "Un escribiente encontró en los libros algo que no debía encontrar, y quiere venderlo antes de que alguien lo encuentre a él.",
+     "Se publicó una recompensa de los Cartógrafos por un paso nuevo, y tres tripulaciones ya están corriendo por ella.",
+     "Un médico necesita un ungüento de los sporrn y no puede dejar que lo vean comprándolo.",
+     "Buscan un intérprete para una reunión en el mar con un barco que no lleva colores."
+    ]
+   }
+  ],
+  "title": "Oficios del saber"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
