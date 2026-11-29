@@ -31238,6 +31238,290 @@
   ],
   "title": "Lucy Grant"
  },
+ "ranking-cards": {
+  "gloss": "Ranking Cards",
+  "aliases": [
+   "Carta del Escalafón",
+   "Cartas del Escalafón",
+   "cartas coleccionables",
+   "Volteo",
+   "cucurucho",
+   "carta dorada",
+   "Temporada Completa"
+  ],
+  "subtitle": "Cinco por una Ola, y nadie sabe cuáles cinco",
+  "summary": "Cartas impresas de los Cazadores y las compañías del Escalafón público, que se venden en cucuruchos de papel. Los niños las cambian, los estibadores apuestan con ellas y todo el mundo juega al Volteo.",
+  "epigraph": {
+   "quote": "He peleado con un kraken. A mi hijo no le importa. Me tiene en cobre y me quiere en dorada.",
+   "by": "Un Cazador de Plata de la Logia de Ventoro"
+  },
+  "facts": [
+   [
+    "Las imprime",
+    "el [[Círculo de los Entintadores|Inkers’ Circle]]"
+   ],
+   [
+    "Se venden en",
+    "un cucurucho de cinco, por una [[Ola|Bit]]"
+   ],
+   [
+    "Una temporada",
+    "120 cartas, nuevas cada año el día del [[Voto|Vow]]"
+   ],
+   [
+    "El juego",
+    "el [[Volteo|Flip]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La temporada",
+    "paragraphs": [
+     "Cada año sale un juego nuevo el día del Voto, cuando terminan las [[Pruebas de Ascensión|Trials of Ascension]] y los nuevos Bronce hacen su juramento. Una temporada completa son 120 cartas: los Treinta de la cima del [[Escalafón|Ranking]], las grandes compañías y sus barcos, los que subieron ese año, las [[Logias|Lodges]] y un puñado de Grandes Hazañas.",
+     "Las cartas se venden en un cucurucho de papel, cinco por una Ola. Nadie sabe qué hay en un cucurucho hasta que lo abre, y en eso está toda la gracia."
+    ]
+   },
+   {
+    "title": "Frente y reverso",
+    "paragraphs": [
+     "El frente de una carta lo tiene todo: un retrato grabado, el nombre, tres números y una vida corta en pocas líneas. Quién es, por qué se le conoce y una cosa que el [[Círculo|Circle]] pensó que la gente iba a repetir. Media isla conoce a sus héroes por sus cartas.",
+     "Todos los reversos son iguales: la marca del Círculo, un anillo de tinta atravesado por una pluma. Así que cualquier carta se puede barajar con cualquier otra, de cualquier temporada, y cada jugador arma su propio mazo.",
+     "Los [[Cazadores|Hunters]] no escriben la suya. Varios han intentado que se la cambien, y la respuesta del Círculo siempre es que la próxima temporada es una carta nueva."
+    ]
+   },
+   {
+    "title": "Los bordes",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Borde",
+      "Quién sale",
+      "Qué tan seguido"
+     ],
+     "rows": [
+      [
+       "Papel sencillo",
+       "Bronces, Logias y Cazadores de oficio",
+       "Casi todo el cucurucho"
+      ],
+      [
+       "Borde de cobre",
+       "Un nombre que la gente conoce",
+       "Una o dos por cucurucho"
+      ],
+      [
+       "Borde de plata",
+       "Un gran nombre o una gran compañía",
+       "Un cucurucho de cada cinco"
+      ],
+      [
+       "Dorada",
+       "Las mismas caras, en pan de oro",
+       "Un cucurucho de cada cuarenta, más o menos"
+      ],
+      [
+       "Una silueta",
+       "Uno de los Diez: una figura negra y un número",
+       "Más rara que la dorada"
+      ]
+     ],
+     "caption": "Lo que te puede salir"
+    }
+   },
+   {
+    "title": "Los Diez",
+    "paragraphs": [
+     "Los [[Diez de Platino|Platinum Ten]] son secretos, así que sus cartas muestran una silueta negra y un número. Lactinius [[Llamavientos|Windcaller]], el único Platino público, es el único con cara. Las siluetas se vuelven a dibujar cada temporada, y los que las estudian están seguros de que quieren decir algo."
+    ]
+   },
+   {
+    "title": "El Volteo",
+    "paragraphs": [
+     "El juego que juega todo el mundo. Cada carta lleva tres números del 1 al 9: Acero, Ingenio y Suerte."
+    ],
+    "list": [
+     "Cada jugador trae un mazo de sus propias cartas, barajado y boca abajo. Todos los reversos son iguales, así que nadie sabe lo que viene.",
+     "Cada jugador voltea la carta de arriba de su propio mazo.",
+     "El que perdió la ronda anterior dice qué número cuenta. En la primera ronda lo dice el jugador más joven.",
+     "El número más alto se lleva las dos cartas. Un empate vuelve debajo de cada mazo.",
+     "El primero en ganar cinco rondas gana el juego. Los niños juegan a quedarse con las cartas. Los estibadores juegan por [[Olas|Bits]]."
+    ]
+   },
+   {
+    "title": "La Temporada Completa",
+    "paragraphs": [
+     "Quien muestre una temporada completa en una tienda del Círculo se gana el parche propio del Círculo, con el año bordado debajo. Es uno de los pocos parches que puede ganarse un niño, y los adultos que tienen uno te dirán que les costó más que su [[Sello|Sigil]]."
+    ]
+   },
+   {
+    "title": "Consejos",
+    "paragraphs": [],
+    "list": [
+     "En la mesa, un cucurucho es una Ola bien gastado: abre uno en la sección de [[Aventureros|Adventurers]] y mira a quién te salió.",
+     "Una carta dorada de un Cazador vivo es un buen regalo para la compañía de ese Cazador, y un soborno mejor.",
+     "Juega al Volteo con una cuadrilla del muelle antes de preguntarles nada. Pierde el primer juego."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Un niño te cambia la carta que necesitas por un favor que solo un aventurero puede hacer.",
+     "La familia de un Cazador muerto quiere que se compren y se quemen todas las copias de una carta. No dicen por qué.",
+     "Una carta del juego de esta temporada muestra una compañía que no está en ningún Libro de Hazañas. Alguien ha empezado a preguntar por ella en las Logias.",
+     "Un apostador perdió al Volteo una carta que no era suya, y su dueño ya viene en camino."
+    ]
+   },
+   {
+    "title": "¿Sabías que...?",
+    "paragraphs": [],
+    "list": [
+     "Un cucurucho cuesta lo mismo que un [[pan de pescado|fishbread]], y en una semana dura los niños eligen el cucurucho.",
+     "La carta de Titania ha sido la Oro más buscada ocho temporadas seguidas, y la plancha se está gastando.",
+     "Los hermanos [[Malatormenta|Banestorm]] comparten una sola carta. Cada año piden dos y cada año se las niegan."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay una carta de la temporada del 168 que muestra a la Primera de los Diez con cara. Tres copias. El Círculo dice que fue una broma del impresor, y ya ha comprado dos de vuelta.” (un comerciante de cartas de Ventoro)",
+     "“Alguien ha estado sacando una carta que no está en el juego. Borde sencillo, sin nombre, y los números cambian cada vez que la miras.” (un jugador de Volteo del muelle)"
+    ]
+   }
+  ],
+  "title": "Cartas del Escalafón"
+ },
+ "trade-of-the-coral-courts": {
+  "gloss": "Trade of the Coral Courts",
+  "aliases": [
+   "comercio del Coral",
+   "el comercio del mar",
+   "comercio de perlas",
+   "púrpura de arrecife"
+  ],
+  "subtitle": "Perlas por campanas, secretos por canciones",
+  "summary": "Las cortes del fondo no usan moneda ni pueden forjar bajo las olas. Venden lo que hace el mar y compran lo que hace la tierra, y sobre todo compran sonido. Sus socios en tierra son la Casa Pelagar, que guarda los pactos del mar, y la Casa Belmaris, que funde las campanas.",
+  "epigraph": {
+   "quote": "Llévales una campana. Nunca les lleves hierro. Y nunca, jamás, les lleves una canción que no sientas.",
+   "by": "una guardiana del pacto de los Pelagar, a un factor nuevo"
+  },
+  "facts": [
+   [
+    "Venden",
+    "perlas, coral, piedra de arrecife viva, seda de algas, múrice de [[púrpura de arrecife|reefpurple]], conchas raras, materiales del fondo, rescates e información"
+   ],
+   [
+    "Compran",
+    "bronce, latón, plata y oro trabajados; vidrio; y sobre todo sonido: campanas, cajas de música e instrumentos"
+   ],
+   [
+    "Nunca ofrezcas",
+    "hierro desnudo, que es un insulto, y el mar recuerda los insultos"
+   ],
+   [
+    "Los socios en tierra",
+    "la Casa Pelagar, que guarda los pactos del mar; la Casa Belmaris, que funde las campanas"
+   ],
+   [
+    "Moneda",
+    "ninguna. El metal trabajado se valora por su peso y por el sonido que hace"
+   ],
+   [
+    "Trueque",
+    "canto y favor"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que venden las cortes, y lo que quieren",
+    "paragraphs": [
+     "Cada corte comercia a su manera."
+    ],
+    "list": [
+     "**Los [[Jardines de Vidrio|Glass Gardens]]** venden perlas, coral, piedra de arrecife viva y seda de algas, y dan [[perlas de memoria|memory-pearls]] solo como regalo de la corte. Quieren campanas, cajas de música, vidrio y trabajo en plata.",
+     "**La [[Corriente que Susurra|Whispering Current]]** vende información: cada palabra dicha sobre el agua. Quiere secretos, canciones y latón trabajado.",
+     "**Las [[Brazas Grises|Grey Fathoms]]** venden la devolución de los ahogados, es decir, el rescate de los muertos. Quieren sonido, nombres y una canción por cada cuerpo.",
+     "**El [[Coro Rojo|Red Choir]]** no vende nada honrado. No comercies con el Coro Rojo.",
+     "**Los [[Viejos Caparazones|Old Shells]]** dan tres respuestas por generación, y no quieren nada que nadie haya podido ofrecerles nunca.",
+     "**Las cortes más bajas** venden múrice de púrpura de arrecife, conchas raras, materiales del fondo y rescates de naufragios, y quieren bronce, latón, plata, vidrio y campanas."
+    ]
+   },
+   {
+    "title": "Precios del coral en tierra",
+    "paragraphs": [],
+    "list": [
+     "**Una perla perfecta:** de 10 a 500 [[Anclas|Anchors]].",
+     "**Una perla negra:** 1,000 Anclas o más. También es la invitación de la [[Subasta Callada|Quiet Auction]]; piénsalo dos veces antes de comprar una.",
+     "**Una pieza de seda de algas:** 20 Anclas.",
+     "**Un frasco de púrpura de arrecife,** suficiente para teñir una banda: 30 Anclas. Por costumbre la llevan los asientos del [[Consejo|Council]] y el alto clero, y cualquier otro que la lleve se arriesga a que la sala se quede callada.",
+     "**Una perla de memoria robada:** miles, y solo en la Subasta Callada."
+    ]
+   },
+   {
+    "title": "El sonido como moneda",
+    "paragraphs": [
+     "Bajo las olas, la plata, el bronce y el latón trabajados se valoran por su peso y por el **sonido** que hacen. Una campana de plata vale más bajo el mar que la misma plata en [[Mareas|Tides]]. La Casa Belmaris, en el [[Surco de Perlas|Pearl Groove]], funde las campanas de las islas, una campana de barco por 5 Anclas, y las Cortes de Coral pagan una buena en perlas. Una caja de música que toca una melodía que las cortes nunca han oído vale más que una carreta de perlas para la corte indicada, y los Jardines de Vidrio llevan una lista de las melodías que ya tienen."
+    ]
+   },
+   {
+    "title": "Cómo se hace el comercio",
+    "paragraphs": [],
+    "list": [
+     "**Por el Surco de Perlas.** Las Cortes de Coral comercian casi solo con el [[Corazón|Heartland]], a través de la Casa Pelagar y la Casa Belmaris. Del mar suben perlas, seda de algas y púrpura de arrecife. Al mar bajan campanas, latón, plata y vidrio.",
+     "**Con canto.** Un trato con una corte empieza con un saludo cantado, y las cortes no negocian con nadie que no sepa cantar uno.",
+     "**Bajo pacto.** Cada trato se hace bajo los pactos del mar, y el puerto que rompe uno pierde la buena voluntad del mar. Los marineros viejos dicen que la [[Marea Rey|King Tide]] recuerda qué puertos son.",
+     "**En [[aguas de pacto|pact-water]],** la Corte de Coral elige primero cualquier rescate, antes que quien lo encontró y que el asegurador.",
+     "**Los linajes de orilla.** Los linajes anfibios de los pueblos del Coral recorren los puertos del mundo seco como guardianes del pacto, factores de perlas y prácticos de marea, y un puerto con una familia de coral viviendo en él es un puerto que el fondo está mirando."
+    ]
+   },
+   {
+    "title": "Lo que compra la tierra",
+    "paragraphs": [],
+    "list": [
+     "**Perlas,** para todo el que tenga cuello.",
+     "**Seda de algas,** para los nobles del Corazón y la [[Casa de la Rosa|Rose House]].",
+     "**Púrpura de arrecife,** para las bandas del Consejo y las del alto clero.",
+     "**Coral y trabajo en concha,** para cada coleccionista de [[Ventoro|Goldwind]].",
+     "**Información,** de la Corriente que Susurra, para quien pueda pagar en secretos."
+    ]
+   },
+   {
+    "title": "Lo que se cuela",
+    "paragraphs": [],
+    "list": [
+     "**Perlas teñidas,** vendidas como verdaderas.",
+     "**Perlas de memoria robadas,** en la Subasta Callada.",
+     "**Rescates sacados de aguas de pacto** sin el permiso de la corte, cosa que el mar recuerda."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los muelles",
+    "paragraphs": [
+     "En el Surco de Perlas los buzos bajan al alba y los hornos de los fundidores de campanas se encienden a mediodía. Con la marea de la tarde los linajes de orilla suben los escalones desde el agua, con la seda de algas secándoseles encima en un suspiro y campanas en las muñecas, y los guardianes del pacto de los Pelagar los reciben en el último escalón con una canción. Las perlas cambian de manos en los escalones. Las campanas bajan en la oscuridad, y el mar suena mucho tiempo después."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Una campana ha estado sonando bajo el mar frente al Surco de Perlas a medianoche, y los fundidores de Belmaris dicen que no es de ellos.” (un buzo del Surco de Perlas)",
+     "“La Corriente que Susurra sabe lo que se dijo en la barcaza del Consejo el mes pasado, y pide un precio que nadie en Ventoro puede pagar.” (un guardián del pacto de los Pelagar)",
+     "“La Casa Belmaris ha estado comprando plata más rápido de lo que funde campanas.” (un joyero de Ventoro)",
+     "“Un comerciante de Ventoro vendió una perla negra en el mercado de la Monedía, y el comprador recibió una invitación esa misma noche.” (una anfitriona de salón de Ventoro)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un factor tiene que llevar una caja de música a los Jardines de Vidrio, y la melodía que toca ya se ha cantado antes.",
+     "Las Brazas Grises devolvieron el cuerpo de un marinero ahogado, y quieren una canción que la familia no sabe cantar.",
+     "Una carga de hierro desnudo se subió a un barco que va al Surco de Perlas, y alguien lo hizo a propósito.",
+     "Un factor de perlas necesita pruebas de que las perlas de un rival están teñidas.",
+     "La Corriente que Susurra tiene un secreto a la venta, y el precio es otro."
+    ]
+   }
+  ],
+  "title": "El comercio de las Cortes de Coral"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
