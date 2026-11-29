@@ -1597,16 +1597,13 @@ window.Adventurers = (() => {
  /* Cargo and trade (the DM's word, 23 November): buy in one port, sell in another. Prices, freight, insurance and dues from Volume
     XXI; the days at sea from the Passages. A manifest of up to ten cargoes sails in one hold. "Price it" gives the plain arithmetic;
     "Sail" rolls the markets and the sea. Data: "trade". */
- const tr = {from: 'southhaven', to: 'goldwind', lines: [{good: 'coffee', qty: 20}], way: 'convoy', insure: true, escort: 'none', king: false, out: null, query: ''};
+ const tr = {from: 'southhaven', to: 'goldwind', lines: [{good: 'coffee', qty: 20}], way: 'convoy', insure: true, escort: 'none', king: false, out: null, query: '', browse: false};
  const tradeRegionIds = {'Northern Frontier': 'northern-frontier', 'Central Heartland': 'central-heartland', 'Southern Wilds': 'southern-wilds', 'Icy Expanse': 'icy-expanse'};
- // Local retail quotes from the linked entries, in Bits per unit. Unlisted regions have no quote.
- const tradeRetail = [
-  {name: ['Drinking chocolate, one cup', 'Chocolate para beber, una taza'],
-   aliases: ['hot chocolate', 'chocolate caliente'], prices: {'Central Heartland': 10}, source: 'luxuries-of-the-isles', place: ['Goldwind coffeehouses', 'Casas de café de Ventoro']},
-  {name: ['White candle from Frosthold oil, one candle', 'Vela blanca de aceite de Bastión de Escarcha, una vela'],
-   aliases: ['candles', 'velas'], related: ['wax candle', 'wax candles', 'beeswax candle', 'vela de cera', 'velas de cera'],
-   prices: {'Central Heartland': 2}, source: 'silverport', place: ['Goldwind', 'Ventoro']}
- ];
+ const tradeIndex = () => {
+  const goods = new Map(data.trade.goods.map(good => [good.id, good]));
+  for(const good of window.KalvatarTradeCatalog?.goods || []) goods.set(good.id, {...goods.get(good.id), ...good});
+  return [...goods.values()];
+ };
  const tradeSearchText = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
  function tradeSearchRank(query, names) {
   return Math.max(0, ...names.map(name => {
@@ -1616,23 +1613,42 @@ window.Adventurers = (() => {
    return query.split(' ').every(word => label.split(' ').some(part => part.startsWith(word))) ? 1 : 0;
   }));
  }
- function tradePriceResults(queryText) {
-  const query = tradeSearchText(queryText);
-  if(!query) return '';
-  const {goods, regions} = data.trade;
-  const matches = [...goods, ...tradeRetail].map(good => {
-   const rank = tradeSearchRank(query, [...good.name, ...(good.aliases || []), good.id || '']);
+ function tradeFlowTags(id, region) {
+  const flow = window.KalvatarTradeCatalog?.flows[region];
+  if(!flow) return '';
+  const tags = [];
+  if(flow.imports.includes(id)) tags.push(t('Import', 'Importación'));
+  if(flow.exports.includes(id)) tags.push(t('Export', 'Exportación'));
+  return tags.map(tag => `<span class="tr-flow">${tag}</span>`).join(' ');
+ }
+ function tradeQuote(good, i) {
+  if(good.quotes?.[i]) return L(good.quotes[i]);
+  const price = good.prices?.[i];
+  if(price == null) return t('No price listed', 'Sin precio registrado');
+  if(!Array.isArray(price)) return price === 0 ? t('Free', 'Gratis') : bitsCoin(price);
+  const [low, high] = price;
+  return high == null ? t(`From ${bitsCoin(low)}`, `Desde ${bitsCoin(low)}`) : `${bitsCoin(low)} – ${bitsCoin(high)}`;
+ }
+ function tradePriceResults() {
+  const query = tradeSearchText(tr.query);
+  if(!query && !tr.browse) return '';
+  const regions = data.trade.regions.map(region => tradeRegionIds[region]);
+  const matches = tradeIndex().map(good => {
+   const rank = query ? tradeSearchRank(query, [...good.name, ...(good.aliases || []), good.id]) : 1;
    return {good, rank: rank || (tradeSearchRank(query, good.related || []) ? 0.5 : 0)};
   }).filter(match => match.rank).sort((a, b) => b.rank - a.rank || L(a.good.name).localeCompare(L(b.good.name)));
-  if(!matches.length) return `<p class="adv-hint">${t('No priced goods match that search.', 'No hay productos con precio que coincidan con la búsqueda.')}</p>`;
-  const headers = regions.map(region => regionName(tradeRegionIds[region]));
+  if(!matches.length) return `<p class="adv-hint">${t('No goods match that search.', 'No hay mercancías que coincidan con la búsqueda.')}</p>`;
+  const headers = regions.map(regionName);
   const rows = matches.map(({good, rank}) => {
-   const priced = good.source ? `<a href="#entry/${h(good.source)}">${h(L(good.place))}</a>`
-    : good.open ? t('Includes estimates', 'Incluye estimaciones') : '';
-   const note = rank === 0.5 ? t('No wax candle price is listed. This is an oil candle.', 'No hay precio registrado para una vela de cera. Esta es de aceite.') : '';
-   return `<tr><th scope="row">${h(cap1(L(good.name)))}${priced ? `<span class="adv-meta">${priced}</span>` : ''}${note ? `<span class="adv-meta">${note}</span>` : ''}</th>${regions.map((region, i) => {
-    const price = good.source ? good.prices[region] : good.prices[i];
-    return `<td data-label="${h(headers[i])}">${price == null ? t('No price listed', 'Sin precio registrado') : h(bitsCoin(price))}</td>`;
+   const source = `<a href="#entry/${h(good.source || 'the-great-flows')}">${h(L(good.place) || t('Atlas source', 'Fuente del Atlas'))}</a>`;
+   const note = rank === 0.5 ? L(good.relatedNote) : L(good.note);
+   const extra = [['coral', t('Coral Courts', 'Cortes de Coral')], ['assios', 'Assios']].map(([region, label]) => {
+    const tags = tradeFlowTags(good.id, region);
+    return tags ? `<span class="adv-meta">${label} · ${tags}</span>` : '';
+   }).join('');
+   return `<tr><th scope="row">${h(cap1(L(good.name)))}<span class="adv-meta">${source}${good.open ? ' · ' + t('Includes estimates', 'Incluye estimaciones') : ''}</span>${note ? `<span class="adv-meta">${h(note)}</span>` : ''}${extra}</th>${regions.map((region, i) => {
+    const tags = tradeFlowTags(good.id, region);
+    return `<td data-label="${h(headers[i])}"><span>${h(tradeQuote(good, i))}${tags ? `<span class="tr-flow-list">${tags}</span>` : ''}</span></td>`;
    }).join('')}</tr>`;
   }).join('');
   return `<div class="tr-table-wrap"><table class="tr-table" aria-label="${t('Prices by region', 'Precios por región')}"><thead><tr><th scope="col">${t('Good and unit', 'Producto y unidad')}</th>${headers.map(label => `<th scope="col">${h(label)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -1791,8 +1807,11 @@ window.Adventurers = (() => {
   frame('trade', `<p class="adv-lead">${t('Buy where it is cheap, sail, and sell where it is needed: the islands’ prices, freight by the ton, convoy money, the Reckoners’ premium, and the sea in between.', 'Compra donde es barato, navega, y vende donde hace falta: los precios de las islas, el flete por tonelada, el derecho de convoy, la prima de los Tesoreros, y el mar de por medio.')}</p>
   <section class="adv-panel adv-shop tr-price-lookup" aria-labelledby="tr-lookup-title">
   <h2 id="tr-lookup-title"><label for="tr-lookup">${t('Find a price', 'Buscar precios')}</label></h2>
-  <input type="search" id="tr-lookup" value="${h(tr.query)}" placeholder="${t('Chocolate, candle, coffee…', 'Chocolate, vela, café…')}" autocomplete="off">
-  <div id="tr-lookup-results" aria-live="polite">${tradePriceResults(tr.query)}</div></section>
+  <div class="tr-lookup-controls">
+  <input type="search" id="tr-lookup" value="${h(tr.query)}" placeholder="${t('Wood, nails, horses, honey, ale…', 'Madera, clavos, caballos, miel, cerveza…')}" autocomplete="off">
+  <button type="button" class="button cream" id="tr-browse" aria-pressed="${tr.browse}">${t('Browse goods', 'Ver mercancías')} (${tradeIndex().length})</button>
+  </div>
+  <div id="tr-lookup-results" aria-live="polite">${tradePriceResults()}</div></section>
   <section class="adv-panel"><div class="adv-controls">
   <label class="pack-label">${t('Buy in', 'Comprar en')}${sel('tr-from', portOpts, tr.from)}</label>
   <label class="pack-label">${t('Sell in', 'Vender en')}${sel('tr-to', portOpts, tr.to)}</label>
@@ -1819,7 +1838,13 @@ window.Adventurers = (() => {
   const show = roll => {read(); tr.out = trRun(roll); $('#tr-out').innerHTML = (tr.out.rows ? `<div class="adv-sheet-actions">${copyButton('tr-sheet')}</div>` : '') + trSheet(tr.out);};
   $('#tr-lookup').addEventListener('input', e => {
    tr.query = e.target.value;
-   $('#tr-lookup-results').innerHTML = tradePriceResults(tr.query);
+   $('#tr-lookup-results').innerHTML = tradePriceResults();
+  });
+  $('#tr-browse').addEventListener('click', e => {
+   tr.browse = !tr.browse;
+   tr.query = $('#tr-lookup').value = '';
+   e.currentTarget.setAttribute('aria-pressed', tr.browse);
+   $('#tr-lookup-results').innerHTML = tradePriceResults();
   });
   $('#tr-lines').addEventListener('input', live);
   $('#tr-lines').addEventListener('click', e => {const b = e.target.closest('[data-del]'); if(!b || tr.lines.length < 2) return; tr.lines = readLines(); tr.lines.splice(+b.dataset.del, 1); redraw();});
