@@ -295,6 +295,9 @@ html.sb-open{overflow:hidden}
 .np-board strong{font:600 16px/1.4 var(--serif);color:var(--ink)}
 
 /* Cargo and trade: several cargoes in one hold, the weight of it, and the ship it needs. Only the atlas's own tokens, so day and lantern both read. */
+.tr-price-lookup input{display:block;width:100%;max-width:460px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--serif)}
+.tr-price-lookup input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tr-price-lookup .tr-table tbody th{max-width:34ch}
 .tr-sub{font:11px/1.6 var(--mono);letter-spacing:.9px;text-transform:uppercase;color:var(--gold);margin:24px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
 .tr-lines{display:grid;gap:10px;margin:6px 0 0}
 .tr-linehead,.tr-line{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(86px,1fr) minmax(90px,1fr) 40px;gap:10px;align-items:center}
