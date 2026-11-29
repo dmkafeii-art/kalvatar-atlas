@@ -33257,6 +33257,327 @@
   ],
   "title": "El trabajo en el mar"
  },
+ "trade-of-the-southern-wilds": {
+  "gloss": "Trade of the Southern Wilds",
+  "aliases": [
+   "exportaciones del sur",
+   "importaciones del sur",
+   "las haciendas",
+   "el comercio de saurios"
+  ],
+  "subtitle": "La despensa, el tesoro y la herida abierta",
+  "summary": "El sur cultiva y cava lo que el norte bebe, fuma, endulza, viste y quema para tener poder. Ahí se hace casi todo el dinero de las islas, y ahí se hacen las peores cosas para hacerlo. Dos economías corren lado a lado: la colonial, de haciendas, minas y tribunales del Consejo, y la nativa, de las Confederaciones, los clanes del río y los campos de saurios, que comercia por trueque en cacao y jade y no le debe nada a Ventoro.",
+  "epigraph": {
+   "quote": "En el sur, el oro en el brazo es un voto de desconfianza en Ventoro.",
+   "by": "un dicho de Puerto Sur"
+  },
+  "facts": [
+   [
+    "Vende",
+    "saurios, café, [[hoja del sur|southleaf]], azúcar, algodón, cacao, jade, oro de río, plumas y cueros, palo de hierro y cedro de corazón, savia de la selva, hierbas y ungüentos, especias, cítricos y Krysta en bruto"
+   ],
+   [
+    "Tiene que comprar",
+    "metal trabajado y herramientas, armas de fuego, sal, vino y libros, tela del norte, [[hoja clara|brightleaf]], vidrio y hielo de [[Bastión de Escarcha|Frosthold]]"
+   ],
+   [
+    "Puertos de comercio",
+    "[[Puerto Sur|Southhaven]], Jakupur ([[Puerto Mumit|Mumit Port]]), los puertos del río, y [[Cayo Hueco|Hollowkey]], que no lo es"
+   ],
+   [
+    "Nombres de las monedas",
+    "un Jaguar (oro), una Luna (plata), un Grano (cobre)"
+   ],
+   [
+    "Trueque",
+    "granos de cacao, cuentas de jade, dientes de saurio y plumas trabajadas; un colmillo de [[Dientespada|Swordtooth]] es una pequeña fortuna"
+   ],
+   [
+    "La gran pelea",
+    "café de [[Paramogrís|Greymoor]], o nada"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que vende el sur",
+    "paragraphs": [
+     "Precios en casa, y en [[Ventoro|Goldwind]]."
+    ],
+    "list": [
+     "**Saurios** (estratégico y lujo), para la guerra, el trabajo, la velocidad y el prestigio. La [[Logia de los Domadores de Saurios|Saurian Handlers' Lodge]] y la Casa Sukuun. El doble en Ventoro, y un permiso del [[Consejo|Council]] para las bestias de guerra.",
+     "**Carne, huevos, cuero, dientes y plumas de saurio** (básico y oficio). Criadores por todo el sur. Un [[Lomobramo|Bellowback]] cuesta 3 [[Anclas|Anchors]]; los cueros y los dientes se venden por pieza.",
+     "**Café,** una libra (básico). Las haciendas de Puerto Sur: las haciendas justas de la Casa Paramogrís y las de trabajo forzado de la Casa Vossreth, con la Casa Fennick de factora. 4 [[Olas|Bits]] en casa; 2 [[Mareas|Tides]] en Ventoro.",
+     "**Hoja del sur para pipa,** un torcido (básico). Los cultivadores medianos y las haciendas. Una Ola en casa; 3 en Ventoro.",
+     "**Azúcar de caña,** un pan (básico). Las haciendas. 3 Olas en casa; una Marea en Ventoro.",
+     "**Algodón,** una paca (básico). Las haciendas. 2 Anclas en casa; 5 en Ventoro.",
+     "**Cacao,** una libra (lujo). Los cultivadores de las Confederaciones, llevado por los clanes del río oruma. 2 Olas en casa, o se usa como moneda; 1½ Mareas en Ventoro.",
+     "**Jade trabajado** (lujo). Las Confederaciones y la concesión [[de Verdaya|Verdayan]] de la [[Compañía Casacarta|Charterhouse Company]]. De 1 a 50 Anclas en casa; de 5 a 500 en Ventoro.",
+     "**Oro de río** (estratégico). Las Confederaciones y los oruma. Por peso, a la [[Ceca|Mint]].",
+     "**Plumas y cueros finos** (lujo). Las tribus. Una capa de plumas trabajada cuesta 5 Anclas en casa y 25 en Ventoro.",
+     "**Palo de hierro,** una pieza de quilla (estratégico). Madereros coloniales y nativos, y la Casa Cendrel. 20 Anclas en casa; 60 en Ventoro.",
+     "**Cedro de corazón** (lujo). Los mismos madereros. Una tabla cuesta una Marea en casa; un baúl de cedro, 30 Anclas en Ventoro.",
+     "**Savia de la selva,** un barril (estratégico). Los sangradores de savia del verde hondo. 5 Mareas en casa; 2 Anclas en Ventoro. Sella cada casco de la Armada.",
+     "**Hierbas medicinales y de sueño, y ungüentos de los sporrn** (oficio). Los guardianes del canto, los liriath y los sporrn. Un bote de ungüento cuesta 3 Mareas en casa y 5 en Ventoro.",
+     "**Especias y ají de fuego** (básico). Todo el mundo. Una bolsita cuesta una Ola en casa y una Marea en Ventoro.",
+     "**Cítricos** (básico). Cada huerto del sur. Cinco limones por una Ola en casa; una Ola cada uno en Ventoro.",
+     "**Krysta en bruto** (estratégico). Las minas de Karn Sorroch y de la Casa Vossreth, con trabajo forzado, y los excavadores por su cuenta. El precio del corredor, más el décimo del [[Registro|Registry]]."
+    ]
+   },
+   {
+    "title": "Lo que el sur tiene que comprar",
+    "paragraphs": [
+     "Precios en el sur."
+    ],
+    "list": [
+     "**Metal trabajado y herramientas,** de Aurelion y [[Bastión|Bastion]], porque el sur tiene mineral y pocas forjas: la mitad más que en Ventoro.",
+     "**Armas de fuego, legales y no,** de Aurelion y de las [[Ciudades Libres|Free Cities]], porque las colonias le temen a la [[Legión|Legion]] y la Legión no le teme a nadie: el doble, y más río arriba.",
+     "**Sal,** ahora solo por la Compañía Casacarta, que este año ganó el monopolio del sur: una Marea el saco. Antes costaba 4 Olas.",
+     "**Vino y libros,** del [[Corazón|Heartland]], por prestigio colonial: el doble que en Ventoro.",
+     "**Tela del norte,** del Corazón y de la [[Frontera|Frontier]]: el doble que en Ventoro. La lana con este calor es la manera en que un hacendado muestra que puede darse el lujo de sufrir.",
+     "**Hoja clara,** de [[Bastión del Sol|Sunhold]], la [[hoja de pimienta|pepperleaf]] de las colonias, aunque casi siempre gana el café: 1½ Mareas el ladrillo.",
+     "**Vidrio,** de [[Caída Eterna|Everfall]], para ventanas, lámparas y botellas: el doble que en Ventoro.",
+     "**Hielo,** de Bastión de Escarcha, empacado en aserrín: una Marea el bloque, el lujo más rico de Puerto Sur.",
+     "**El comercio que nadie nombra,** por las redes de esclavistas, para las minas. Está prohibido desde la [[Gran Rebelión de los Esclavos|Great Slave Rebellion]], y los [[Rompecadenas|Chainbreakers]] cazan a los que trafican con él."
+    ]
+   },
+   {
+    "title": "Jakupur, la ciudad de los saurios",
+    "paragraphs": [
+     "Jakupur no es parte del Consejo. Comercia con el Consejo porque quiere, usa moneda del Consejo porque le conviene, y tiene el único monopolio de saurios del mundo."
+    ],
+    "list": [
+     "**La Logia de los Domadores de Saurios** da licencia a cada bestia que sale de la ciudad, y cobra una **fianza de saurio** por cada una: una décima parte de su precio por una bestia de trabajo, una quinta parte por una bestia de guerra.",
+     "**Los saurios de guerra** necesitan un permiso del Consejo para desembarcar en puertos del Consejo. Casi todos desembarcan igual, en partes de la costa que el Consejo nunca ha visto.",
+     "**La [[Carrera del Espinazo del Sol|Sunspine Run]]** mueve más moneda en una temporada de carreras que casi cualquier ciudad del Corazón en un año, casi toda por los libros de apuestas.",
+     "**La marca Sukuun** duplica el precio de un saurio en cualquier parte de las islas.",
+     "**Los precios.** Un [[Lomogreda|Loamback]] entrenado para el arnés cuesta 100 Anclas; una montura de guerra Dientespada entrenada, de 100 a 300; un corredor [[Crestaveloz|Swiftcrest]], 150 por uno lento y 5,000 por la sangre de un campeón."
+    ]
+   },
+   {
+    "title": "Las dos leyes del sur",
+    "paragraphs": [],
+    "list": [
+     "**El sur colonial** se queda con la moneda, los tribunales y los derechos de puerto del Consejo, las haciendas y las minas. Su dinero se mueve por Puerto Sur y por el papel de cosecha de la Casa Fennick, que se negocia en el [[Piso de la Aguja|Spire Floor]] de Ventoro.",
+     "**El sur nativo** se queda con lo suyo: las Confederaciones, los clanes del río, los [[guardianes del canto|chant-keepers]] y los campos de saurios. Comercia por trueque en cacao y jade, y los clanes del río **oruma** llevan sus mercancías a la costa. En cada desembarcadero nativo un comerciante les debe a los clanes del río un **regalo de desembarco**, en mercancía y nunca en moneda, y el comerciante que se olvida no desembarca ahí dos veces."
+    ]
+   },
+   {
+    "title": "Peajes y pasos estrechos",
+    "paragraphs": [],
+    "list": [
+     "**Los peajes de la Compañía** dondequiera que la [[Casacarta|Charterhouse]] tiene un monopolio: la sal y el jade.",
+     "**Los derechos de puerto** en Puerto Sur.",
+     "**La fianza de saurio de Jakupur.**",
+     "**Los regalos de desembarco de los clanes del río.**"
+    ]
+   },
+   {
+    "title": "Lo que compran los ricos",
+    "paragraphs": [
+     "Vino del norte y tela del norte.",
+     "Pistolas de las Ciudades Libres.",
+     "Una montura de guerra Sukuun.",
+     "Libros con las páginas todavía sin cortar.",
+     "Hielo de Bastión de Escarcha en un vaso de [[quemaboca|burnmouth]].",
+     "Oro, llevado a la vista en el cuerpo."
+    ]
+   },
+   {
+    "title": "Lo que se cuela",
+    "paragraphs": [
+     "Hoja negra y café sin impuesto, por los [[Corredores de la Hoja Negra|Blackleaf Runners]].",
+     "Hueso de señor, por los [[Desolladores|Flensers]].",
+     "Antigüedades, por la [[Novena Pala|Ninth Shovel]].",
+     "Armas para la Legión y para los rebeldes.",
+     "Krysta de excavadores sin licencia.",
+     "Carreras arregladas, por el [[Sindicato de la Cresta|Crest Syndicate]].",
+     "Carga fantasma, por las redes de esclavistas."
+    ]
+   },
+   {
+    "title": "Precios en el sur",
+    "paragraphs": [],
+    "list": [
+     "**Más barato aquí:** café, 4 Olas la libra; azúcar, 3 Olas el pan; limones, cinco por una Ola; madera, una Marea la viga; aceite de ballena, curiosamente, 4 Olas la pinta, porque los barcos del hielo navegan aquí primero; huevos, una Ola la docena.",
+     "**Más caro aquí:** sal, una Marea el saco al precio de la Compañía; hierro, 3 Mareas la barra; una jarra de cerveza, 2 Olas; vino, 6 Olas la botella de mesa."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los muelles",
+    "paragraphs": [
+     "Los muelles de Puerto Sur huelen a café, a brea y a ají de fuego. Las carretas de las haciendas bajan al amanecer con los sacos, y los factores los clasifican en el muelle a la sombra de los toldos de los almacenes; un saco con la marca de Paramogrís se vende por la mitad más que el de al lado. Río arriba, las canoas oruma bajan con cacao y jade y vuelven con sal, tela y hierro, y los regalos de desembarco se cuentan en la orilla. En Jakupur, la [[Logia|Lodge]] de los Domadores baja un saurio de guerra por la rampa de un barco de bestias, y cada hacendado del muelle da un paso atrás. En los pueblos de la Compañía, nadie da un paso sin que lo mire un hombre de mandato."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“No todos los sacos sellados con Paramogrís crecieron en tierra de Paramogrís.” (un factor de Puerto Sur)",
+     "“Las canoas oruma suben el río más pesadas de lo que bajan, y no es sal.” (un hombre de mandato de la Compañía)",
+     "“La Compañía quiere los ríos después, y el oro de río con ellos.” (un escribiente de los Holst en Puerto Sur)",
+     "“Un comprador del Corazón ha estado sacando saurios de guerra de las rampas de Jakupur, por medio de una tercera casa, por docenas.” (un estibador de Jakupur)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un hacendado quiere escolta para llevar su café a Puerto Sur, y sus trabajadores quieren escolta para salir de su hacienda.",
+     "El precio de la sal de la Compañía vació los ahumaderos de un pueblo, y el pueblo se va a amotinar el [[Monedía|Coinsday]].",
+     "Rechazaron un regalo de desembarco en un desembarcadero oruma, y nadie sabe por qué.",
+     "Un saurio de guerra desembarcó sin permiso en una playa que el Consejo nunca ha cartografiado.",
+     "Falta un Crestaveloz de sangre de campeón diez días antes de la Carrera del Espinazo del Sol."
+    ]
+   }
+  ],
+  "title": "El comercio de las Tierras Salvajes del Sur"
+ },
+ "harbor-and-road-work": {
+  "gloss": "Harbor and Road",
+  "aliases": [
+   "trabajo de muelle",
+   "la Costalarga",
+   "cargadores",
+   "mensajeros",
+   "carreteros"
+  ],
+  "subtitle": "Cargadores, pesadores, barqueros, mensajeros y carreteros: el trabajo que mueve todo lo demás",
+  "summary": "Cada carga de las islas pasa por las manos de un cargador, la balanza de un pesador y el sello de un escribiente antes de llegar a un comprador. La Costalarga puede cerrar un puerto con un silbido, el correo de los Corvane lleva una carta a través de una región por 3 Olas, y en el sur se alquila una carreta de saurio con su conductor por 3 Olas al día.",
+  "epigraph": {
+   "quote": "Las Banderas son dueñas de los barcos. Los Tesoreros son dueños de las Banderas. Nosotros somos dueños de la plancha, y nada la cruza sin nosotros.",
+   "by": "Morgha Sostenmuros, jefa de la Costalarga en Ventoro"
+  },
+  "facts": [
+   [
+    "Un cargador de la Costalarga",
+    "de 4 a 5 [[Olas|Bits]] al día, más o menos 1½ [[Anclas|Anchors]] al mes"
+   ],
+   [
+    "Un remendador de redes, un peón del muelle",
+    "1 Ancla al mes"
+   ],
+   [
+    "La tarifa de un pesador",
+    "1 Ola por pesada"
+   ],
+   [
+    "Un escribiente de aduana de la Casa Holst",
+    "unas 3 Anclas al mes"
+   ],
+   [
+    "Una carta",
+    "1 Ola dentro de una isla; 3 Olas a otro puerto de la misma región; 1 [[Marea|Tide]] entre regiones"
+   ],
+   [
+    "Una carreta de saurio con su conductor",
+    "3 Olas al día, en el sur"
+   ],
+   [
+    "Un caballo por un día",
+    "2 Olas, en la [[Frontera|Frontier]]"
+   ],
+   [
+    "El gremio",
+    "la [[Costalarga|Longshore]], los cargadores y estibadores de cada puerto"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La Costalarga",
+    "paragraphs": [
+     "Los cargadores y estibadores de cada puerto de las tierras del [[Consejo|Council]] pertenecen a **la Costalarga**, y la Costalarga puede cerrar un puerto con un silbido. Un cargador gana 4 o 5 Olas al día, más que un peón de campo y menos que un oficial artesano, subiendo fardos, barriles y cajas de las bodegas y bajándolos a los almacenes. Una cuadrilla de doce descarga un mercante en dos días, y al capataz que lo hace en uno le pagan como a un maestro.",
+     "La jefa de [[Ventoro|Goldwind]] es **Morgha [[Sostenmuros|Wall-Holder]]**, una orca a la que nadie ha visto nunca perder una discusión ni una partida de Llamada de la Marea. Los orcos y semiorcos de las islas son la columna de la Costalarga, de los muelles y de los caminos de arreo, y los cantos de trabajo de la Costalarga se cantan en gorrakh en cada muelle desde [[Fuerte de Hierro|Ironfort]] hasta [[Puerto Sur|Southhaven]]."
+    ],
+    "list": [
+     "**El silbido.** Una huelga de la Costalarga empieza con un silbido en un muelle y para el anochecer se oye en cada puerto de la región. Ha pasado cuatro veces en la memoria de los vivos, y las Banderas llegaron a un arreglo cada vez antes de un Ciclo.",
+     "**La plancha.** Por vieja costumbre, nadie más que la Costalarga baja carga de un barco en un puerto del Consejo. La tripulación que descarga su propia bodega descubre que su próxima carga tarda muchísimo en llegar.",
+     "**El diezmo de la Costalarga.** Una Ola de cada sarta va a la caja de la cuadrilla, que paga a los heridos, a los ahogados y los funerales."
+    ]
+   },
+   {
+    "title": "Los pesadores y los escribientes",
+    "paragraphs": [],
+    "list": [
+     "**Los pesadores** son cambistas con licencia, con balanzas de latón en cada muelle. Pesan la moneda por una Ola la pesada, cambian metal extranjero por una tarifa y prueban un Ancla dudosa en la piedra que suena. Un pesador con trabajo junta en un mes de Olas el sueldo de un escribiente. El mercader que no confía en una bolsa la manda con un pesador, y el mercader que no confía en el pesador trae sus propias pesas.",
+     "**Los escribientes de aduana de la Casa Holst** sellan las cargas y cobran los derechos de puerto, 5 Olas por marea a un barco de cabotaje y 5 Mareas por marea a un barco grande, en cada puerto del Consejo. Un escribiente de los Holst gana unas 3 Anclas al mes, y se dice que uno honrado es lo más difícil de comprar en las islas.",
+     "**Los almaceneros** pesan, clasifican y sellan cada fardo en los almacenes del Congreso, por sueldo de oficial, y el sello de clase es donde un fardo pobre se vuelve uno bueno, si alguien paga.",
+     "**Los llevadores de cuentas** de los grandes muelles cuentan cada barril a bordo y en tierra por 2 Anclas al mes, y muchos son enanos, porque la cuenta de un enano se asienta y nunca caduca."
+    ]
+   },
+   {
+    "title": "Luz y agua",
+    "paragraphs": [],
+    "list": [
+     "**Los encendedores de faroles** recorren los muelles al anochecer con una pértiga y una pinta de aceite de [[Bastión de Escarcha|Frosthold]], por más o menos el sueldo de un guardia, 1½ Anclas al mes. Las grandes luces de puerto son asunto de los [[Faroleros|Lanternwrights]], y un oficial de los Faroleros gana el doble que un encendedor.",
+     "**Los barqueros** cobran una Ola por cruce en cada puerto, río y estrecho demasiado angosto para un barco, y un barquero con un buen cruce gana más que un maestro artesano.",
+     "**Los aguadores** venden agua dulce por cubeta en los puertos que no tienen pozos, una Ola por dos cubetas, y los aguadores del sur son los primeros en saberlo todo.",
+     "**Los buzos** bajan por anclas perdidas, cables enredados y carga caída, por una Marea la bajada, y los buzos de [[Surco de Perlas|Pearl Groove]] no bucean para nadie más que para los clanes perleros."
+    ]
+   },
+   {
+    "title": "Cartas y correos",
+    "paragraphs": [
+     "La **[[Línea Corvane|Corvane Line]]**, *Cada marea, cada puerto*, lleva el correo de las islas y sus paquebotes rápidos.",
+     "**Una carta dentro de una isla:** 1 Ola, la lleva un mensajero del pueblo.",
+     "**Una carta a otro puerto de la misma región:** 3 Olas, por correo Corvane.",
+     "**Una carta entre regiones:** 1 Marea.",
+     "**Un expreso sellado por paquebote rápido:** 1 Ancla.",
+     "**Un escribano que la escriba:** 1 Ola la página, en cualquier muelle.",
+     "A un mensajero del pueblo le pagan por carta, unas pocas Olas al día, y los mejores son niños que conocen cada callejón del puerto. Un correo de fuera del pueblo recorre los caminos de la Frontera en un caballo alquilado a 2 Olas al día, y le pagan sueldo de oficial y su dinero de camino. A un capitán de correo de los Corvane le pagan como a un capitán mercante y le confían todos los secretos de las islas, y por eso todos le dan propina."
+    ]
+   },
+   {
+    "title": "Los caminos",
+    "paragraphs": [
+     "El gran camino de las islas es el mar, pero cada isla tiene sus carretas."
+    ],
+    "list": [
+     "**Los carreteros y los mozos de tiro** recorren los caminos entre las granjas y los puertos, por sueldo de peón o un poco más, y son dueños de sus carretas cuando pueden.",
+     "**En la Frontera,** un caballo se alquila por 2 Olas al día, y los carreteros de [[Confín del Norte|Northreach]] llevan yuntas de caballos; las carretas de guerra de la Casa Faust van detrás de [[uros|aurocs]] domésticos.",
+     "**En el sur,** una carreta de saurio y su conductor se alquilan juntos por 3 Olas al día, porque nadie más que su conductor puede hacer que un [[Lomogreda|Loamback]] vaya a ninguna parte.",
+     "**Los arrieros** llevan los rebaños a pie hasta el mercado por los caminos de arreo, un Ciclo o más cada vez, por sueldo de peón y una parte de la venta; casi todos son orcos, y nadie le roba dos veces a un arreo.",
+     "**Los guías** que conocen el terreno cobran de 5 Olas a 1 Marea al día, y el doble en el verde hondo, en el hielo o cerca de cualquier [[lugar delgado|thin place]].",
+     "**Los cargadores de camino,** para los que no pueden pagar una carreta, llevan un quintal en un armazón por 4 Olas al día."
+    ]
+   },
+   {
+    "title": "Las posadas y el comercio del camino",
+    "paragraphs": [
+     "Los medianos son dueños de la mitad de las casas de té y de las posadas de las islas, y el posadero es el primero en levantarse y el último en acostarse."
+    ],
+    "list": [
+     "**Una hamaca en una casa de marineros:** 1 Ola la noche. Una cama en un cuarto compartido: 3 Olas.",
+     "**Un mozo o una moza de servir:** 4 o 5 Mareas al mes, con todo pagado, y las propinas.",
+     "**El cocinero de una posada:** 1 Ancla al mes, con todo pagado.",
+     "**Un posadero** con una buena casa en un buen muelle saca el ingreso de un maestro y sabe más que el capitán del puerto."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los muelles",
+    "paragraphs": [
+     "Al amanecer las cuadrillas de la Costalarga se juntan en la cabeza del muelle para que las escojan. Los capataces se llevan a los fuertes y a los conocidos, y el resto espera la segunda marea. A mediodía los pesadores ya sacaron sus balanzas, los escribientes de los Holst sellan manifiestos, los aguadores les venden cubetas a los cargadores, y los mensajeros del pueblo suben los precios de la mañana a las casas de cuentas más rápido de lo que podría el correo Corvane. Al anochecer llegan los encendedores de faroles, y abren las tabernas."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“A un escribiente de los Holst en Puerto Sur le ofrecieron cincuenta Anclas por sellar un manifiesto sin leerlo. Lo selló, lo leyó después y devolvió las cincuenta Anclas con el manifiesto. Nadie lo ha visto desde entonces.” (un almacenero de Puerto Sur)",
+     "“Si un paquebote Corvane llega con el sello un poco demasiado perfecto, es que lo abrieron. Los capitanes de correo viejos lo dicen, muy bajito.” (un mensajero del pueblo de Ventoro)",
+     "“La Costalarga sabe qué hay en cada caja de cada muelle, y Morgha sabe qué hay en las que importan.” (un factor de Ventoro)",
+     "“Un pesador de Fuerte de Hierro pesa dos veces las Mareas nuevas, y da menos por ellas.” (un vivandero de Fuerte de Hierro)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una carga tiene que estar fuera de un barco antes del silbido de la Costalarga, y la Costalarga está a punto de silbar.",
+     "Un mensajero del pueblo lleva un mes llevando todos los días la misma carta sellada entre dos casas, y nadie la ha abierto nunca.",
+     "Un arreo de Lomogredas tiene que llegar a Puerto Sur antes de la venta del [[Monedía|Coinsday]], por un terreno que los arrieros no quieren cruzar.",
+     "Un pesador necesita escolta para llevarles a los Tesoreros un cofre de plata extranjera.",
+     "Un posadero del muelle paga en información, y tiene algo que vale más que la moneda."
+    ]
+   }
+  ],
+  "title": "Puerto y camino"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
