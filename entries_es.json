@@ -22759,15 +22759,26 @@
   }
  },
  "ottilie-veldane": {
-  "title": "Grand Dame Ottilie Veldane",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "La matriarca en el centro de la Red de Bodas de la Casa Veldane: todo compromiso del Corazón pasa por su mesa.",
+  "title": "Gran Dama Ottilie Veldane",
+  "subtitle": "Pariente de todos, de nadie guardada",
+  "summary": "La matriarca en el centro de la Red de Bodas de la Casa Veldane: todo compromiso del Corazón pasa por su mesa, y ella arregla la mitad de sus bodas.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Red de Bodas",
     "paragraphs": [
-     "La Gran Dama Ottilie Veldane es la matriarca de la Casa Veldane, la Red de Bodas, cuyo lema es Pariente de todos, de nadie guardada.",
-     "Todo compromiso del [[Corazón|Heartland]] pasa por su mesa, y ella arregla la mitad de sus bodas. Dama Mirabel Veldane encabeza la casa; la Gran Dama decide quién se casa para entrar en ella, y quién para salir."
+     "La Casa Veldane es la casa cortesana de la diplomacia y el matrimonio, una casa de Gran Señor del Corazón Central. Está emparentada por sangre o por boda con la mitad de la nobleza, y todo su poder corre por el parentesco, las obligaciones y las cosas que la gente les cuenta a sus suegros. No tiene un ejército que valga la pena nombrar y no lo necesita: una casa atada a todos es una casa contra la que nadie puede darse el lujo de moverse."
+    ]
+   },
+   {
+    "title": "La Gran Dama",
+    "paragraphs": [
+     "Dama Mirabel Veldane encabeza la casa. La Gran Dama Ottilie, su matriarca, decide quién se casa para entrar en ella y quién para salir, y bastante más: todo compromiso del [[Corazón|Heartland]] pasa por su mesa, y ella arregla la mitad de sus bodas. La difunta esposa de Horace [[Doraguja|Goldspire]] era una Veldane, y también lo es, por un lado o por otro, la de casi todos los demás."
+    ]
+   },
+   {
+    "title": "Su mesa",
+    "paragraphs": [
+     "La Gran Dama recibe en una mesa larga de la casa de los Veldane en [[Ventoro|Goldwind]], y el lugar en la mesa es el mensaje: una familia sabe dónde está parada en el Corazón por dónde sienta ella a su hija. No levanta la voz, no acepta sobornos y no olvida un desaire, y nadie recuerda una boda arreglada por ella que no le haya servido a alguien."
     ]
    },
    {
@@ -22783,10 +22794,31 @@
     "Veldane, la Red de Bodas"
    ],
    [
+    "Rango",
+    "[[Gran Señor|Highlord]], [[Corazón Central|Central Heartland]]"
+   ],
+   [
     "Jefa de la casa",
-    "[[Dama|Lady]] Mirabel Veldane"
+    "Dama Mirabel Veldane"
+   ],
+   [
+    "Lema",
+    "Pariente de todos, de nadie guardada"
+   ],
+   [
+    "Emblema",
+    "dos manos entrelazadas rodeadas de laurel, sobre crema y oro rosa"
    ]
-  ]
+  ],
+  "gloss": "Grand Dame Ottilie Veldane",
+  "aliases": [
+   "Ottilie Veldane",
+   "la Gran Dama"
+  ],
+  "epigraph": {
+   "quote": "Nunca te cases por amor, querida. Cásate por los suegros. El amor llega o no llega. Los suegros siempre llegan.",
+   "by": "la Gran Dama Ottilie Veldane, a una debutante"
+  }
  },
  "alesse-brightwater": {
   "title": "Mirasol Alesse Aguaclara",
@@ -24241,20 +24273,32 @@
  },
  "odessa-braith": {
   "title": "Odessa Braith",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Capitana de la Estela Dorada, los consentidos patrocinados por las casas, que llegan segundos y se llevan el mérito primero.",
+  "subtitle": "Segunda en llegar, primera en los pliegos",
+  "summary": "Capitana de la Estela Dorada, los consentidos patrocinados de la Junta, que llegan segundos, se llevan el mérito primero y pelean con titulares y abogados tan a gusto como con espadas.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Estela Dorada",
     "paragraphs": [
-     "La Capitana Odessa Braith dirige la Estela Dorada, una tripulación rival de la [[Junta|Board]]: consentidos patrocinados por las casas, que llegan segundos y se llevan el mérito primero.",
-     "La Estela Dorada pelea con titulares y abogados tan a gusto como con espadas, y gana más contratos en los pliegos de noticias que en el agua."
+     "La Estela Dorada es una de las tripulaciones rivales con nombre de la Junta, y la más famosa de todas en los pliegos de noticias. Su gente son consentidos patrocinados: una gran casa les paga los colores, los criados y el barco, y espera ver su nombre en cada historia que traen a casa. Llegan segundos y se llevan el mérito primero.",
+     "Pelean con titulares y abogados tan a gusto como con espadas, y ganan más contratos en los pliegos que en el agua. El [[Círculo de los Entintadores|Inkers’ Circle]] imprime sus cartas, y las cartas se venden."
+    ]
+   },
+   {
+    "title": "El patrocinio",
+    "paragraphs": [
+     "Las grandes casas y las firmas del Congreso patrocinan tripulaciones de Cazadores como patrocinan cuadras de carreras: colores, criados y expectativas. La gloria sube; el escándalo baja. La Estela Dorada es el modelo del arreglo, y la razón por la que media Junta no comparte muelle con una tripulación patrocinada."
+    ]
+   },
+   {
+    "title": "La capitana",
+    "paragraphs": [
+     "Odessa Braith es guapa, rápida y siempre la Cazadora mejor vestida del cuarto, y nadie le ha visto nunca el [[Sello|Sigil]] sin pulir. También es, admiten las tripulaciones que le han perdido contratos, muy buena Cazadora. La Estela Dorada llega segunda, pero llega, y no huye."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Si la Estela Dorada está en el muelle cuando llegas con la bestia, cuenta tus trofeos dos veces.” (una Cazador de bronce)"
+     "“Si la Estela Dorada está en el muelle cuando llegas con la bestia, cuenta tus trofeos dos veces.” (una Cazadora de Bronce)"
     ]
    }
   ],
@@ -24266,19 +24310,46 @@
    [
     "Rango",
     "Capitana"
+   ],
+   [
+    "La paga",
+    "una gran casa, como se paga una cuadra de carreras"
+   ],
+   [
+    "Conocida por",
+    "llegar segunda y llevarse el mérito primero"
    ]
-  ]
+  ],
+  "aliases": [
+   "Capitana Odessa Braith",
+   "Estela Dorada"
+  ],
+  "epigraph": {
+   "quote": "La bestia está muerta. La pregunta ahora es quién la mató, y esa, amigos míos, es una pregunta para los impresores.",
+   "by": "la capitana Odessa Braith"
+  }
  },
  "rhona-cravoch": {
   "title": "Rhona Cravoch",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Guardián de los Nueve Nacidos de la Sal: exactamente nueve profesionales fríos e impecables.",
+  "subtitle": "Exactamente nueve",
+  "summary": "Guardiana de los Nueve Nacidos de la Sal, una tarvan: exactamente nueve profesionales fríos e impecables que se quedan con contratos ajenos simplemente terminándolos más rápido que nadie.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Exactamente nueve",
     "paragraphs": [
-     "El [[Guardián|Warden]] Rhona Cravoch, una tarvan, dirige a los Nueve Nacidos de la Sal: exactamente nueve profesionales fríos e impecables.",
-     "Los Nueve Nacidos de la Sal se quedan con contratos ajenos simplemente terminándolos más rápido que nadie. Siempre son nueve. Nadie los ha visto reclutar, y nadie los ha visto enterrar a nadie."
+     "Los Nueve Nacidos de la Sal son una de las tripulaciones rivales con nombre de la Junta: profesionales fríos e impecables que se quedan con contratos ajenos simplemente terminándolos más rápido que nadie. Siempre son nueve. Nadie los ha visto reclutar, y nadie los ha visto enterrar a nadie."
+    ]
+   },
+   {
+    "title": "Cómo trabajan",
+    "paragraphs": [
+     "Los Nueve leen la Junta antes de que nadie más en la Logia esté despierto, toman el contrato que nadie supo ponerle bien el precio, y están de vuelta antes de que la tripulación que pensaba tomarlo haya terminado de desayunar. Las otras tripulaciones lo llaman robar contratos. Las [[Logias|Lodges]] lo llaman un contrato cerrado, y pagan."
+    ]
+   },
+   {
+    "title": "La Guardiana",
+    "paragraphs": [
+     "Rhona Cravoch los dirige. Es tarvan, de los clanes cornudos del alto país de la [[Frontera|Frontier]], ancha y callada, y le habla a un [[Maestro de Contratos|Contract-Master]] con tan pocas palabras como permite un contrato."
     ]
    },
    {
@@ -24286,6 +24357,11 @@
     "paragraphs": [
      "“Los Nueve Nacidos de la Sal tomaron un contrato en Confín de Sal al alba y a mediodía ya estaban bebiendo. La bestia estaba a tres días de navegación.” (un escribiente de la Logia de Confín de Sal)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVuIHNlY3JldG8sIGxvcyBOdWV2ZSBzZSBlc3TDoW4gYWhvZ2FuZG8gZW4gZGV1ZGFzLioqIFNlIHF1ZWRhbiBjb24gY29udHJhdG9zIGFqZW5vcyB0ZXJtaW7DoW5kb2xvcyBtw6FzIHLDoXBpZG8gcG9ycXVlIG5vIHB1ZWRlbiBkYXJzZSBlbCBsdWpvIGRlIHBlcmRlciBuaSB1bm8sIHkgbmFkaWUgZnVlcmEgZGUgbG9zIE51ZXZlIHNhYmUgcXXDqSB0YW4gaG9uZGEgZXMgbGEgZGV1ZGEuIl19"
    }
   ],
   "facts": [
@@ -24294,21 +24370,48 @@
     "Los [[Nueve Nacidos de la Sal|Saltborn Nine]]"
    ],
    [
+    "Cargo",
+    "Guardiana"
+   ],
+   [
     "Pueblo",
     "Tarvan"
+   ],
+   [
+    "Número",
+    "siempre nueve"
    ]
-  ]
+  ],
+  "aliases": [
+   "Guardiana Rhona Cravoch",
+   "Nueve Nacidos de la Sal"
+  ],
+  "epigraph": {
+   "quote": "Nos publicaron al alba. Es mediodía. Páguennos.",
+   "by": "la Guardiana Rhona Cravoch, a un Maestro de Contratos"
+  }
  },
  "lucan-alastor": {
   "title": "Lucan Alastor",
-  "subtitle": "Un nombre en boca de todos",
-  "summary": "Capitán de los Segundos Hijos: nobles repudiados y oficiales expulsados en busca de redención.",
+  "subtitle": "Repudiado, generoso, siempre sin un cobre",
+  "summary": "Capitán de los Segundos Hijos, una tripulación rival de la Junta hecha de nobles repudiados y oficiales expulsados en busca de redención: temerarios, generosos y siempre sin un cobre.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Los Segundos Hijos",
     "paragraphs": [
-     "El Capitán Lucan Alastor dirige a los Segundos Hijos, una tripulación rival de la [[Junta|Board]]: nobles repudiados y oficiales expulsados en busca de redención.",
-     "Son temerarios, generosos y están siempre sin un cobre. Cada tripulación de la Junta tiene una historia de los Segundos Hijos salvándola, y otra de los Segundos Hijos empeorando las cosas."
+     "Los Segundos Hijos son una de las tripulaciones rivales con nombre de la Junta: nobles repudiados y oficiales expulsados que buscan su redención en el mar. Son temerarios, generosos y están siempre sin un cobre. Cada tripulación de la Junta tiene una historia de los Segundos Hijos salvándola, y otra de los Segundos Hijos empeorando las cosas."
+    ]
+   },
+   {
+    "title": "Amigos-enemigos",
+    "paragraphs": [
+     "Las otras tripulaciones de la Junta los llaman amigos-enemigos, y lo dicen por las dos mitades. Los Segundos Hijos te roban un contrato y después reparten la bolsa con la tripulación a la que se lo robaron; se quedan con un muelle y después invitan una ronda a todos los que están en él. Pierden más peleas contra los abogados de la [[Estela Dorada|Gilded Wake]] que contra cualquier bestia."
+    ]
+   },
+   {
+    "title": "El capitán",
+    "paragraphs": [
+     "Lucan Alastor lleva el nombre de la Casa de la Rosa, y la Casa de la Rosa ya no lleva el suyo. No dice por qué, y su tripulación no pregunta: en los Segundos Hijos nadie le pregunta a nadie por qué. Es encantador, descuidado con el dinero y cuidadoso con su gente, y nunca ha dejado atrás a un Hijo."
     ]
    },
    {
@@ -24324,10 +24427,26 @@
     "Los [[Segundos Hijos|Second Sons]]"
    ],
    [
-    "Apellido",
-    "Alastor, de la Casa de la Rosa"
+    "Rango",
+    "Capitán"
+   ],
+   [
+    "Nombre",
+    "de la [[Casa de la Rosa|Rose House]], que ya no lo cuenta"
+   ],
+   [
+    "Bolsa",
+    "vacía, siempre"
    ]
-  ]
+  ],
+  "aliases": [
+   "Capitán Lucan Alastor",
+   "Segundos Hijos"
+  ],
+  "epigraph": {
+   "quote": "La redención sale cara. Por suerte, eso nunca nos ha detenido.",
+   "by": "el capitán Lucan Alastor"
+  }
  },
  "petra-sallow": {
   "title": "Petra Sauce, \"Cuchillo Viejo\"",
@@ -35573,6 +35692,133 @@
   ],
   "title": "Vieja Pell"
  },
+ "vesper-zane": {
+  "aliases": [
+   "Casa Zane"
+  ],
+  "subtitle": "Un abanderado que quiere un poste",
+  "summary": "El jefe de la Casa Zane, un abanderado del Corazón de fortuna mediana atado a Doraguja por deudas, que quiere un poste propio en el Piso de la Aguja y no lo disimula bien.",
+  "epigraph": {
+   "quote": "Es pura curiosidad, entiéndame. A un hombre le gusta saber qué hay disponible.",
+   "by": "Vesper Zane, en la Taza Negra"
+  },
+  "facts": [
+   [
+    "Casa",
+    "Zane, un abanderado del [[Corazón|Heartland]]"
+   ],
+   [
+    "Fortuna",
+    "mediana"
+   ],
+   [
+    "Atado a",
+    "la Casa [[Doraguja|Goldspire]], por deudas"
+   ],
+   [
+    "Quiere",
+    "un poste propio en el [[Piso de la Aguja|Spire Floor]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Ambición mal disimulada",
+    "paragraphs": [
+     "La Casa Zane sirve a Doraguja porque le debe a Doraguja. A Vesper Zane le gustaría que fuera al revés. Se viste mejor de lo que gana, invita rondas que no puede pagar en los cafés, y les pregunta a las Banderas por los postes vacantes como si solo tuviera curiosidad."
+    ]
+   },
+   {
+    "title": "La Casa Zane",
+    "paragraphs": [
+     "La Casa Zane es un abanderado del Corazón de fortuna mediana, uno de los abanderados de la Casa Doraguja, los que cantan el precio. Los otros son los pregoneros de precios Pellow, la familia de voces fuertes y memoria perfecta del piso, y los viñateros Tallis de [[Bastión del Sol|Sunhold]], cuyo vino sale al mercado con el sello de Doraguja. Los Zane sirven porque deben, y todo el anillo medio lo sabe."
+    ]
+   },
+   {
+    "title": "Lo que cuesta un poste",
+    "paragraphs": [
+     "Un poste en el Piso de la Aguja es solo para familias. Pide una fianza de mil [[Orsales|Orsals]] depositada con los Tesoreros, intacta mientras se tenga el poste, y veinte años de comerciar en el piso. La Casa Zane no tiene ni el dinero ni los años, como el piso le recuerda a Vesper cada vez que pregunta, que es seguido."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“A Zane lo han visto en seis puertos este año, y no es hombre al que le guste el mar.” (un escribiente del puerto de Puerto Plata)",
+     "“Pagó la cena en la Taza Negra con una libranza girada contra una casa que no lo quiere.” (un mesero de la Taza Negra)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKsOJbCBlcyBlbCBjb21wcmFkb3IgZGUgbGEgQ29tcGHDscOtYS4qKiBMYSBbW0NvbXBhw7HDrWEgQ2FzYWNhcnRhfENoYXJ0ZXJob3VzZSBDb21wYW55XV0gY29tcHJhIGRldWRhIGRlIFtbRG9yYWd1amF8R29sZHNwaXJlXV0gZW4gbG90ZXMgY2hpY29zIGVuIHNlaXMgcHVlcnRvcyBhIHRyYXbDqXMgZGUgbGEgQ2FzYSBaYW5lLCBlIEltZWxkYSBSb3F1ZSBsZSBoYSBwcm9tZXRpZG8gYSBWZXNwZXIgdW4gcG9zdGUgcHJvcGlvLiBTaSBsYSBDb21wYcOxw61hIGp1bnRhIHN1ZmljaWVudGVzIHBhZ2Fyw6lzIGRlIERvcmFndWphLCB2YSBhIHNlciBkdWXDsWEgZGVsIHBpc28gcXVlIHNlIG5pZWdhIGEgZGFybGUgYXNpZW50by4iXX0="
+   }
+  ],
+  "title": "Vesper Zane"
+ },
+ "celestine-goldspire": {
+  "gloss": "Celestine Goldspire",
+  "aliases": [
+   "Celestine Doraguja"
+  ],
+  "subtitle": "La heredera que lleva el piso",
+  "summary": "La hija y heredera de Horace Doraguja, que lleva el Piso de la Aguja mientras su padre lleva la voz cantante, y que es mejor con los números que cualquiera en Ventoro salvo la Primera Tesorera.",
+  "epigraph": {
+   "quote": "Mi padre canta el precio. Yo me aseguro de que sea el correcto.",
+   "by": "Celestine Doraguja"
+  },
+  "facts": [
+   [
+    "Familia",
+    "[[Doraguja|Goldspire]], los que cantan el precio, de las [[Doce Banderas|Twelve Flags]]"
+   ],
+   [
+    "Padre",
+    "Horace Doraguja"
+   ],
+   [
+    "Lleva",
+    "el [[Piso de la Aguja|Spire Floor]] de la [[Bolsa Doraguja|Goldspire Exchange]]"
+   ],
+   [
+    "Lema",
+    "El precio es la verdad"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La heredera de los que cantan el precio",
+    "paragraphs": [
+     "La Bolsa Doraguja está en el anillo medio de [[Ventoro|Goldwind]], y cada [[Monedía|Coinsday]] la [[Mesa de las Banderas|Flag Table]] de su Piso de la Aguja canta el [[precio de tablero|board-price]] que cada factor de las islas cita durante meses. Horace Doraguja lo anuncia. Celestine lo calcula.",
+     "Es seca, está cansada, y es mejor con los números que cualquiera en Ventoro salvo la [[Primera Tesorera|First Reckoner]] Maera [[Hebranegra|Blackstrand]]. El piso sabe quién canta de verdad el precio."
+    ]
+   },
+   {
+    "title": "La Bolsa",
+    "paragraphs": [
+     "La Bolsa Doraguja se queda con una parte de cada doscientas de cada trato que se canta en su piso, y la casa además hace de corredora, vende vino de [[Bastión del Sol|Sunhold]] con el sello de Doraguja y trae lujos para la capital. Su bandera es una aguja de oro sobre azul cobalto, rodeada de doce estrellitas de oro, y su lema es *El precio es la verdad*.",
+     "Su padre, el [[Señor Mercader|Merchant Lord]] Horace Doraguja, ocupa el asiento del Congreso en el [[Consejo|Council]] de las [[Islas Cartografiadas|Charted Isles]]: pomposo, generoso y, últimamente, asustado."
+    ]
+   },
+   {
+    "title": "Los pagarés de su padre",
+    "paragraphs": [
+     "Alguien ha estado comprando lotes chicos de deuda de Doraguja, en seis puertos distintos. Celestine se dio cuenta. Quiere una tripulación discreta que averigüe quién, y no le ha dicho a su padre que está buscando."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Celestine revisa dos veces el precio de tablero. Su padre lo anuncia una vez, a gritos.” (un mandadero del Piso de la Aguja)",
+     "“Empezó a preguntar quién ha estado comprando los pagarés de su padre.” (un factor del Congreso)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbRG9yYWd1amF8R29sZHNwaXJlXV0gZXN0w6EgZW4gcXVpZWJyYS4qKiBMYSBmaWFuemEgZGVsIHBvc3RlIGRlIGxhIHByb3BpYSBCb2xzYSBlcywgZW4gdmVyZGFkLCBkaW5lcm8gZGUgbG9zIFtbSGVicmFuZWdyYXxCbGFja3N0cmFuZF1dLCB5IE1hZXJhIHRpZW5lIHN1ZmljaWVudGVzIHBhZ2Fyw6lzIGRlIERvcmFndWphIHBhcmEgY2VycmFyIGVsIHBpc28gZWwgW1tNb25lZMOtYXxDb2luc2RheV1dIHF1ZSBxdWllcmEuIiwgIioqRWwgY29tcHJhZG9yIGRlIGxvdGVzIGNoaWNvcyoqIHF1ZSBqdW50YSBkZXVkYSBkZSBEb3JhZ3VqYSBlbiBzZWlzIHB1ZXJ0b3MgZXMgbGEgW1tDb21wYcOxw61hIENhc2FjYXJ0YXxDaGFydGVyaG91c2UgQ29tcGFueV1dLCBhIHRyYXbDqXMgZGUgbGEgQ2FzYSBaYW5lLCBlbCBwcm9waW8gYWJhbmRlcmFkbyBkZSBEb3JhZ3VqYS4iXX0="
+   }
+  ],
+  "title": "Celestine Doraguja"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -40756,89 +41002,6 @@
    }
   ],
   "title": "Elowen Espinaplata"
- },
- "celestine-goldspire": {
-  "gloss": "Celestine Goldspire",
-  "subtitle": "La heredera que lleva el piso",
-  "summary": "La hija y heredera de Horace Doraguja, que lleva el Piso de la Aguja mientras su padre habla de más, y que es mejor con los números que cualquiera en Ventoro salvo la Primera Tesorera.",
-  "facts": [
-   [
-    "Familia",
-    "[[Doraguja|Goldspire]], los que cantan el precio, de las [[Doce Banderas|Twelve Flags]]"
-   ],
-   [
-    "Padre",
-    "Horace Doraguja"
-   ],
-   [
-    "Dirige",
-    "el [[Piso de la Aguja|Spire Floor]] de la [[Bolsa Doraguja|Goldspire Exchange]]"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "La heredera de los que cantan el precio",
-    "paragraphs": [
-     "La Bolsa Doraguja está en el anillo medio de [[Ventoro|Goldwind]], y cada [[Monedía|Coinsday]] la [[Mesa de las Banderas|Flag Table]] de su Piso de la Aguja canta el [[precio de tablero|board-price]] que cada factor de las islas cita durante meses. Horace Doraguja lo anuncia. Celestine lo calcula.",
-     "Es seca, está cansada, y es mejor con los números que cualquiera en Ventoro salvo la [[Primera Tesorera|First Reckoner]] Maera [[Hebranegra|Blackstrand]]. El piso sabe quién canta de verdad el precio."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“Celestine revisa dos veces el precio de tablero. Su padre lo anuncia una vez, a gritos.” (un mandadero del Piso de la Aguja)",
-     "“Empezó a preguntar quién ha estado comprando los pagarés de su padre.” (un factor del Congreso)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbRG9yYWd1amF8R29sZHNwaXJlXV0gZXN0w6EgZW4gcXVpZWJyYS4qKiBMYSBmaWFuemEgZGVsIHBvc3RlIGRlIGxhIHByb3BpYSBCb2xzYSBlcywgZW4gdmVyZGFkLCBkaW5lcm8gZGUgbG9zIFtbSGVicmFuZWdyYXxCbGFja3N0cmFuZF1dLCB5IE1hZXJhIHRpZW5lIHN1ZmljaWVudGVzIHBhZ2Fyw6lzIGRlIERvcmFndWphIHBhcmEgY2VycmFyIGVsIHBpc28gZWwgW1tNb25lZMOtYXxDb2luc2RheV1dIHF1ZSBxdWllcmEuIiwgIioqRWwgY29tcHJhZG9yIGRlIGxvdGVzIGNoaWNvcyoqIHF1ZSBqdW50YSBkZXVkYSBkZSBEb3JhZ3VqYSBlbiBzZWlzIHB1ZXJ0b3MgZXMgbGEgW1tDb21wYcOxw61hIENhc2FjYXJ0YXxDaGFydGVyaG91c2UgQ29tcGFueV1dLCBhIHRyYXbDqXMgZGUgbGEgQ2FzYSBaYW5lLCBlbCBwcm9waW8gYWJhbmRlcmFkbyBkZSBEb3JhZ3VqYS4iXX0="
-   }
-  ],
-  "title": "Celestine Doraguja"
- },
- "vesper-zane": {
-  "aliases": [
-   "Casa Zane"
-  ],
-  "subtitle": "Un abanderado que quiere un poste",
-  "summary": "La cabeza de la Casa Zane, un abanderado del Corazón de fortuna mediana atado a Doraguja por deudas, que quiere un poste propio en el Piso de la Aguja y no lo disimula bien.",
-  "facts": [
-   [
-    "Casa",
-    "Zane, abanderados del [[Corazón|Heartland]]"
-   ],
-   [
-    "Atada a",
-    "la Casa [[Doraguja|Goldspire]], por deudas"
-   ],
-   [
-    "Quiere",
-    "un poste propio en el [[Piso de la Aguja|Spire Floor]]"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Ambición mal disimulada",
-    "paragraphs": [
-     "La Casa Zane sirve a Doraguja porque le debe a Doraguja. A Vesper Zane le gustaría que fuera al revés. Se viste mejor de lo que gana, invita rondas que no puede pagar en los cafés, y les pregunta a las Banderas por los postes vacantes como si solo tuviera curiosidad."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“A Zane lo han visto en seis puertos este año, y no es hombre al que le guste el mar.” (un escribiente del puerto de Puerto Plata)",
-     "“Pagó la cena en la Taza Negra con una libranza girada contra una casa que no lo quiere.” (un mesero de la Taza Negra)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKsOJbCBlcyBlbCBjb21wcmFkb3IgZGUgbGEgQ29tcGHDscOtYS4qKiBMYSBbW0NvbXBhw7HDrWEgQ2FzYWNhcnRhfENoYXJ0ZXJob3VzZSBDb21wYW55XV0gY29tcHJhIGRldWRhIGRlIFtbRG9yYWd1amF8R29sZHNwaXJlXV0gZW4gbG90ZXMgY2hpY29zIGVuIHNlaXMgcHVlcnRvcyBhIHRyYXbDqXMgZGUgbGEgQ2FzYSBaYW5lLCBlIEltZWxkYSBSb3F1ZSBsZSBoYSBwcm9tZXRpZG8gYSBWZXNwZXIgdW4gcG9zdGUgcHJvcGlvLiBTaSBsYSBDb21wYcOxw61hIGp1bnRhIHN1ZmljaWVudGVzIHBhZ2Fyw6lzIGRlIERvcmFndWphLCB2YSBhIHNlciBkdWXDsWEgZGVsIHBpc28gcXVlIHNlIG5pZWdhIGEgZGFybGUgYXNpZW50by4iXX0="
-   }
-  ],
-  "title": "Vesper Zane"
  },
  "tidecaller-corisande-lark": {
   "gloss": "Tidecaller Corisande Lark",

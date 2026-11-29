@@ -37057,13 +37057,24 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "Kin to all, kept by none",
-  "summary": "The matriarch at the center of House Veldane's Marriage-Web: every betrothal in the Heartland crosses her table.",
+  "summary": "The matriarch at the center of House Veldane’s Marriage-Web: every betrothal in the Heartland crosses her table, and she arranges half the weddings in it.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Marriage-Web",
     "paragraphs": [
-     "Grand Dame Ottilie Veldane is the matriarch of House Veldane, the Marriage-Web, whose motto is Kin to All, Kept by None.",
-     "Every betrothal in the Heartland crosses her table, and she arranges half the weddings in it. Lady Mirabel Veldane heads the house; the Grand Dame decides who marries into it, and who marries out."
+     "House Veldane is the courtly house of diplomacy and marriage, a Highlord of the Central Heartland. It is related by blood or wedding to half the peerage, and its power runs entirely through kinship, obligation, and the things people tell their in-laws. It keeps no army worth the name and needs none: a house tied to everyone is a house no one can afford to move against."
+    ]
+   },
+   {
+    "title": "The Grand Dame",
+    "paragraphs": [
+     "Lady Mirabel Veldane heads the house. Grand Dame Ottilie, its matriarch, decides who marries into it and who marries out, and a good deal more besides: every betrothal in the Heartland crosses her table, and she arranges half the weddings in it. Horace Goldspire’s late wife was a Veldane, and so, at one remove or another, is nearly everyone else’s."
+    ]
+   },
+   {
+    "title": "Her table",
+    "paragraphs": [
+     "The Grand Dame receives at a long table in the Veldane house in Goldwind, and the seating is the message: a family learns where it stands in the Heartland by where she puts its daughter. She does not raise her voice, does not take bribes, and does not forget a slight, and nobody can remember a match of hers that failed to serve somebody."
     ]
    },
    {
@@ -37079,8 +37090,20 @@
     "Veldane, the Marriage-Web"
    ],
    [
+    "Rank",
+    "Highlord, Central Heartland"
+   ],
+   [
     "Head of the house",
     "Lady Mirabel Veldane"
+   ],
+   [
+    "Motto",
+    "Kin to All, Kept by None"
+   ],
+   [
+    "Sigil",
+    "two clasped hands ringed in laurel, on cream and rose-gold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37092,12 +37115,16 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "house-veldane",
    "noble-houses"
-  ]
+  ],
+  "epigraph": {
+   "quote": "Never marry for love, dear. Marry for the in-laws. Love comes or it doesn’t. The in-laws always come.",
+   "by": "Grand Dame Ottilie Veldane, to a debutante"
+  }
  },
  {
   "id": "alesse-brightwater",
@@ -39347,13 +39374,25 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "Second to arrive, first in print",
-  "summary": "Captain of the Gilded Wake, the house-sponsored darlings who arrive second and claim credit first.",
+  "summary": "Captain of the Gilded Wake, the house-sponsored darlings of the Board, who arrive second, claim credit first, and fight with headlines and lawyers as readily as with blades.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Gilded Wake",
     "paragraphs": [
-     "Captain Odessa Braith leads the Gilded Wake, a rival crew of the Board: house-sponsored darlings who arrive second and claim credit first.",
-     "The Gilded Wake fights with headlines and lawyers as readily as with blades, and it wins more contracts in the broadsheets than on the water."
+     "The Gilded Wake is one of the named rival crews of the Board, and the most famous of them in the broadsheets. Its people are house-sponsored darlings: a great house pays for their colors, their retainers, and their ship, and expects its name in every story they bring home. They arrive second and claim credit first.",
+     "They fight with headlines and lawyers as readily as with blades, and they win more contracts in the broadsheets than on the water. The Inkers’ Circle prints their cards, and the cards sell."
+    ]
+   },
+   {
+    "title": "Patronage",
+    "paragraphs": [
+     "Great houses and Congress firms sponsor Hunter crews the way they sponsor racing stables: colors, retainers, and expectations. Glory flows up; scandal flows down. The Gilded Wake is the model of the arrangement, and the reason half the Board will not share a dock with a sponsored crew."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Odessa Braith is handsome, quick, and always the best-dressed Hunter in the room, and nobody has seen her Sigil unpolished. She is also, the crews who have lost contracts to her admit, a very good Hunter. The Gilded Wake arrives second, but it arrives, and it does not run."
     ]
    },
    {
@@ -39371,6 +39410,14 @@
    [
     "Rank",
     "Captain"
+   ],
+   [
+    "Paid for by",
+    "a great house, as a racing stable is"
+   ],
+   [
+    "Known for",
+    "arriving second and claiming credit first"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39382,12 +39429,18 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "great-hunter-crews",
-   "hunters"
-  ]
+   "hunters",
+   "ranking-cards",
+   "inkers-circle"
+  ],
+  "epigraph": {
+   "quote": "The beast is dead. The question now is who killed it, and that, my friends, is a question for the printers.",
+   "by": "Captain Odessa Braith"
+  }
  },
  {
   "id": "rhona-cravoch",
@@ -39395,13 +39448,24 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "Exactly nine",
-  "summary": "Warden of the Saltborn Nine: exactly nine cold, flawless professionals.",
+  "summary": "Warden of the Saltborn Nine, a Tarvan: exactly nine cold, flawless professionals who poach contracts by simply finishing them faster than anyone else.",
   "sections": [
    {
-    "title": "Background",
+    "title": "Exactly nine",
     "paragraphs": [
-     "Warden Rhona Cravoch, a Tarvan, leads the Saltborn Nine: exactly nine cold, flawless professionals.",
-     "The Saltborn Nine poach contracts by simply finishing them faster than anyone else. There are always nine. Nobody has seen the Nine recruit, and nobody has seen them bury anyone."
+     "The Saltborn Nine are one of the named rival crews of the Board: cold, flawless professionals who poach contracts by simply finishing them faster than anyone else. There are always nine. Nobody has seen the Nine recruit, and nobody has seen them bury anyone."
+    ]
+   },
+   {
+    "title": "How they work",
+    "paragraphs": [
+     "The Nine read the Board before anyone else in the Lodge is awake, take the contract nobody has priced right, and are back before the crew that meant to take it has finished breakfast. Other crews call it poaching. The Lodges call it a contract closed, and pay."
+    ]
+   },
+   {
+    "title": "The Warden",
+    "paragraphs": [
+     "Rhona Cravoch leads them. She is a Tarvan, of the horned clans of the Frontier’s high country, broad and silent, and she speaks to a Contract-Master in as few words as a contract allows."
     ]
    },
    {
@@ -39409,6 +39473,11 @@
     "paragraphs": [
      "“The Saltborn Nine took a contract in Saltreach at dawn and were drinking by noon. The beast was three days' sail away.” (a Saltreach Lodge clerk)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlNlY3JldGx5LCB0aGUgTmluZSBhcmUgZHJvd25pbmcgaW4gZGVidC4qKiBUaGV5IHBvYWNoIGNvbnRyYWN0cyBieSBmaW5pc2hpbmcgZmFzdGVyIGJlY2F1c2UgdGhleSBjYW5ub3QgYWZmb3JkIHRvIGxvc2UgYSBzaW5nbGUgb25lLCBhbmQgbm9ib2R5IG91dHNpZGUgdGhlIE5pbmUga25vd3MgaG93IGRlZXAgdGhlIGRlYnQgZ29lcy4iXX0="
    }
   ],
   "facts": [
@@ -39417,8 +39486,16 @@
     "The Saltborn Nine"
    ],
    [
+    "Title",
+    "Warden"
+   ],
+   [
     "People",
     "Tarvan"
+   ],
+   [
+    "Number",
+    "always nine"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39430,13 +39507,17 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "great-hunter-crews",
    "hunters",
    "tarvan"
-  ]
+  ],
+  "epigraph": {
+   "quote": "We were posted at dawn. It is noon. Pay us.",
+   "by": "Warden Rhona Cravoch, to a Contract-Master"
+  }
  },
  {
   "id": "lucan-alastor",
@@ -39444,13 +39525,24 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "Disowned, generous, permanently broke",
-  "summary": "Captain of the Second Sons: disowned nobles and cashiered officers chasing redemption.",
+  "summary": "Captain of the Second Sons, a rival crew of the Board made of disowned nobles and cashiered officers chasing redemption: reckless, generous, and permanently broke.",
   "sections": [
    {
-    "title": "Background",
+    "title": "The Second Sons",
     "paragraphs": [
-     "Captain Lucan Alastor leads the Second Sons, a rival crew of the Board: disowned nobles and cashiered officers chasing redemption.",
-     "They are reckless, generous, and permanently broke. Every crew on the Board has a story of the Second Sons saving them, and another of the Second Sons making things worse."
+     "The Second Sons are one of the named rival crews of the Board: disowned nobles and cashiered officers, chasing redemption at sea. They are reckless, generous, and permanently broke. Every crew on the Board has a story of the Second Sons saving them, and another of the Second Sons making things worse."
+    ]
+   },
+   {
+    "title": "Frenemies",
+    "paragraphs": [
+     "The Board’s other crews call them frenemies, and mean both halves. The Second Sons will poach a contract and then share the purse with the crew they poached it from; they will take a dock and then buy everyone on it a drink. They lose more fights to the Gilded Wake’s lawyers than to any beast."
+    ]
+   },
+   {
+    "title": "The captain",
+    "paragraphs": [
+     "Lucan Alastor bears the name of the Rose House, and the Rose House no longer bears his. He does not say why, and his crew does not ask: nobody in the Second Sons asks anybody why. He is charming, careless with money, and careful with his people, and he has never left a Son behind."
     ]
    },
    {
@@ -39466,8 +39558,16 @@
     "The Second Sons"
    ],
    [
+    "Rank",
+    "Captain"
+   ],
+   [
     "Name",
-    "Alastor, of the Rose House"
+    "of the Rose House, which no longer counts him"
+   ],
+   [
+    "Purse",
+    "empty, always"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39479,13 +39579,17 @@
    "status": "source-limited"
   },
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "related": [
    "great-hunter-crews",
    "hunters",
    "house-alastor"
-  ]
+  ],
+  "epigraph": {
+   "quote": "Redemption is expensive. Fortunately, we’ve never let that stop us.",
+   "by": "Captain Lucan Alastor"
+  }
  },
  {
   "id": "petra-sallow",
@@ -55179,7 +55283,7 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The heir who runs the floor",
-  "summary": "Horace Goldspire's daughter and heir, who runs the Spire Floor while her father runs his mouth, and is better with numbers than anyone in Goldwind but the First Reckoner.",
+  "summary": "Horace Goldspire’s daughter and heir, who runs the Spire Floor while her father runs his mouth, and is better with numbers than anyone in Goldwind but the First Reckoner.",
   "facts": [
    [
     "Family",
@@ -55192,6 +55296,10 @@
    [
     "Runs",
     "the Spire Floor of the Goldspire Exchange"
+   ],
+   [
+    "Motto",
+    "The Price Is the Truth"
    ]
   ],
   "sections": [
@@ -55200,6 +55308,19 @@
     "paragraphs": [
      "The Goldspire Exchange stands on Goldwind's middle ring, and every Coinsday the Flag Table on its Spire Floor calls the board-price that every factor in the islands quotes for months afterward. Horace Goldspire announces it. Celestine works it out.",
      "She is dry, tired, and better with numbers than anyone in Goldwind but First Reckoner Maera Blackstrand. The floor knows who is really calling the price."
+    ]
+   },
+   {
+    "title": "The Exchange",
+    "paragraphs": [
+     "The Goldspire Exchange takes one part in two hundred of every trade called on its floor, and the house also brokers, sells Sunhold wine under the Goldspire seal, and brings in luxuries for the capital. Its flag is a gold spire on cobalt blue, ringed by twelve small gold stars, and its motto is *The Price Is the Truth*.",
+     "Her father, Merchant Lord Horace Goldspire, holds the Congress’s seat on the Council of the Charted Isles: pompous, generous, and lately frightened."
+    ]
+   },
+   {
+    "title": "Her father’s paper",
+    "paragraphs": [
+     "Somebody has been buying up small lots of Goldspire debt, in six different ports. Celestine has noticed. She wants a discreet crew to learn who, and she has not told her father she is looking."
     ]
    },
    {
@@ -55231,6 +55352,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "My father calls the price. I make sure it is the right one.",
+   "by": "Celestine Goldspire"
   }
  },
  {
@@ -55246,6 +55371,10 @@
     "Zane, a Heartland banneret"
    ],
    [
+    "Fortune",
+    "middling"
+   ],
+   [
     "Bound to",
     "House Goldspire, by debt"
    ],
@@ -55259,6 +55388,18 @@
     "title": "Ambition, badly hidden",
     "paragraphs": [
      "House Zane serves Goldspire because it owes Goldspire. Vesper Zane would like that to be the other way round. He dresses better than his income, buys rounds he cannot afford at the coffee-houses, and asks the Flags about vacant posts as if he were only curious."
+    ]
+   },
+   {
+    "title": "House Zane",
+    "paragraphs": [
+     "House Zane is a Heartland banneret of middling fortune, one of the bannermen of House Goldspire, the Price-Callers. The others are the Pellow criers, the floor’s family of loud voices and perfect memories, and the Tallis vintners of Sunhold, whose wine goes to market under the Goldspire seal. The Zanes serve because they owe, and everyone on the middle ring knows it."
+    ]
+   },
+   {
+    "title": "What a post costs",
+    "paragraphs": [
+     "A post on the Spire Floor is for families only. It takes a post-bond of a thousand Orsals on deposit with the Reckoners, untouched for as long as the post is held, and twenty years of trading on the floor. House Zane has neither the money nor the years, as the floor reminds Vesper whenever he asks, which is often."
     ]
    },
    {
@@ -55278,7 +55419,8 @@
    "twelve-flags",
    "celestine-goldspire",
    "horace-goldspire",
-   "charterhouse-company"
+   "charterhouse-company",
+   "spire-floor"
   ],
   "aliases": [
    "House Zane"
@@ -55290,6 +55432,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "I’m only curious, you understand. A man likes to know what’s available.",
+   "by": "Vesper Zane, at the Black Cup"
   }
  },
  {
