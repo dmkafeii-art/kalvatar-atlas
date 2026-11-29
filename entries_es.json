@@ -289,7 +289,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbUGFuIGRlIFBlc2NhZG98RmlzaGJyZWFkXV0gZXMgZWwgZ2F0byBkZWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0uKiogRWwgUXVpbnRvIFtbQXJjaGlmZcOpcmljb3xBcmNoZmV5XV0gbm8gdGllbmUgY29ydGUsIG5pIHRyb25vLCBuaSBub21icmUsIHkgc2UgYXNvbWEgYSBLYWx2YXRhciBhIHRyYXbDqXMgZGUgc3UgZ2F0by4gQSBQYW4gZGUgUGVzY2FkbyBubyBzZSBsZSBwdWVkZSBoYWNlciBkYcOxbyB5IG5vIHBlbGVhOyBsbyBxdWUgbG8gYW1lbmF6YSBzZSBlbmN1ZW50cmEgZGUgcHJvbnRvIGVuIG90cmEgcGFydGUsIGNhc2kgc2llbXByZSBlbiBlbCByw61vLiBMZSBndXN0YW4gTGFjdGluaXVzIFtbTGxhbWF2aWVudG9zfFdpbmRjYWxsZXJdXSwgZWwgW1twYW4gZGUgcGVzY2Fkb3xmaXNoYnJlYWRdXSB5IGVsIHNvbmlkbyBkZSBsYSBsbHV2aWEgZW4gbG9zIEVzY2Fsb25lcywgZW4gZXNlIG9yZGVuLiIsICIqKkphbnVzIFJ1bmUgZmluYW5jaWEgYSBsYSBbW0xlZ2nDs258TGVnaW9uXV0uKiogRWwgY29mcmUgZGUgZ3VlcnJhIGRlIGxhIFtbTGVnacOzbiBDYXJtZXPDrXxDcmltc29uIExlZ2lvbl1dIGVzIGltcGVyaWFsLiBMYSBtYXlvcsOtYSBkZSBzdXMgc29sZGFkb3Mgc29uIHNpbmNlcm9zLCB5IGxhIG1heW9yw61hIG5vIHRpZW5lIGlkZWEgZGUgcXVlIHN1IGRpbmVybyB2aWVuZSBkZWwgYWdlbnRlIGRlbCBbW0ltcGVyaW98SW1wZXJpdW1dXS4gTG9zIGplZmVzIGRlIGxhIExlZ2nDs24gbG8gc2FiZW4sIHkgbGVzIGhhbiBkaWNobyBxdWUgZXNlIGRpbmVybyBjb21wcmFyw6EgYWwgZmluYWwgbGEgbGliZXJ0YWQgZGVsIHN1ci4iLCAiKipMYSBbW01hZHJlIEVzY2FybGF0YXxTY2FybGV0IE1vdGhlcl1dIGVzIFZlbHphLioqIExhIHRpZmxpbiBhIGxhIHF1ZSBhZG9yYSBsYSBMZWdpw7NuIGVzIHVuYSBtdWplciBsbGFtYWRhIFZlbHphLCB1c2FkYSBwb3IgZWwgSW1wZXJpbyB5IHBvciBlbCBkYWltw7NuIG9ya2EgVmFuaXJpb25pcywgcXVlIG5vIHRpZW5lIG5hZGEgcXVlIHZlciBjb24gbGEgW1tDYXNhfEhvdXNlXV0gQWxhc3Rvci4gTGEgbcOhc2NhcmEgYmFqbyBHb2xnYXJtYSBlcyBkZSBWYW5pcmlvbmlzLCB5IGF0cmFlIGEgbGEgTWFkcmUgRXNjYXJsYXRhLCBxdWUgcXVpZXJlIGFycm9kaWxsYXJzZSBhbnRlIGVsbGEuIiwgIioqQ2FsZHJlbiBWb3NzcmV0aCBlcyB1biBzaWVydm8uKiogRWwgW1tTZcOxb3J8TG9yZF1dIGRlIGxhIFtbQ29yb25hIEh1ZWNhfEhvbGxvdyBDcm93bl1dIGVzIHNpZXJ2byBkZSBWZWxlbW5vcywgZWwgW1tQYXRyw7NuIGRlIE1lZGlhbm9jaGV8TWlkbmlnaHQgUGF0cm9uXV0sIHkgbG8gc2FiZS4gSGEgbWFudGVuaWRvIGNydWVsIGEgc3UgY2FzYSBwYXJhIG1hbnRlbmVybGEgdml2YSwgeSBidXNjYSB1bmEgZm9ybWEgZGUgcm9tcGVyIGxhIHNlcnZpZHVtYnJlIGRlc2RlIHF1ZSBtdXJpw7Mgc3UgcGFkcmUuIiwgIioqW1tQYXJhbW9ncsOtc3xHcmV5bW9vcl1dIGF5dWRhIGEgbG9zIFtbUm9tcGVjYWRlbmFzfENoYWluYnJlYWtlcnNdXS4qKiBMYSBjYXNhIGp1c3RhIGRlbCBzdXIgbGVzIGRhIGEgbG9zIFJvbXBlY2FkZW5hcyBwbGF0YSwgcGFsbyBkZSBoaWVycm8geSBjYXNhcyBzZWd1cmFzIGEgbG8gbGFyZ28gZGVsIHLDrW8uIEltYXJhIFBhcmFtb2dyw61zIGNyZWUgcXVlIG5hZGllIGxvIHNhYmUsIHkgYSBzdSBtYXlvcmRvbW8gbGUgcGFnYW4gcGFyYSBxdWUgZ3VhcmRlIGVsIHNlY3JldG8uIExhIFtbTWFkcmUgZGUgbGFzIEFwdWVzdGFzfE9kZHMtTW90aGVyXV0gbG8gc2FiZS4iLCAiKipFbCBnYW5hZG8gZGUgZ3VlcnJhIGRlIGxvcyBTdWt1dW4gdmEgYWwgbm9ydGUuKiogTGFzIG1lam9yZXMgbMOtbmVhcyBkZSBzYW5ncmUgZGUgVGFuYSBTdWt1dW4gc2UgZW1iYXJjYW4gaGFjaWEgbGEgQ2FzYSBWb2wgS2Flcm4gYSB0cmF2w6lzIGRlIGxvcyBhYmFuZGVyYWRvcyBEYWx0cm9zc29zLiBMb3MgYWdlbnRlcyBkZSBLYXN0YW4gVm9sIEthZXJuIGNvbXByYW4gc2F1cmlvcyBkZSBndWVycmEgcGFyYSBxdWUgbG9zIG1vbnRlIGVsIGVqw6lyY2l0byBkZWwgW1tDb3JhesOzbnxIZWFydGxhbmRdXSwgeSBsb3MgZXN0YWJsb3MgU3VrdXVuIG5vIHByZWd1bnRhbiBwb3IgcXXDqS4iLCAiKipGZW5uaWNrIHZlbmRlIGVsIGNhZsOpIG5vIGxpYnJlIGNvbW8gc2kgZnVlcmEgZGUgUGFyYW1vZ3LDrXMuKiogTG9zIGZhY3RvcmVzIEZlbm5pY2sgY29tcHJhbiBjYWbDqSBkZSBsYXMgcGxhbnRhY2lvbmVzIG5vIGxpYnJlcyBkZSBsb3MgVm9zc3JldGggeSBsbyB2ZW5kZW4gY29uIGVsIG5vbWJyZSBkZSBQYXJhbW9ncsOtcywgZGUgbW9kbyBxdWUgbGEgcmVwdXRhY2nDs24gZGUgbGEgY2FzYSBqdXN0YSBwYWdhIGxhIGNvc2VjaGEgZGUgbGEgY2FzYSBxdWUgbm8gbG8gZXMuIiwgIioqTG9zIG9ydW1hIHNhY2FuIGEgbG9zIGxpYmVyYWRvcy4qKiBMYSBbW0hlcm1hbmEgSHVtb3xTaXN0ZXIgU21va2VdXSwgbGEgW1tDb3JyZWRvcmEgZGUgbGEgSG9qYSBOZWdyYXxCbGFja2xlYWYgUnVubmVyXV0sIGVzIGRlbCBjbGFuIGZsdXZpYWwgb3J1bWEsIHkgbGFzIGNhbm9hcyBvcnVtYSBsbGV2YW4gYSBsb3MgdHJhYmFqYWRvcmVzIGxpYmVyYWRvcyBwb3IgbGFzIFtbTnVldmUgQm9jYXN8TmluZSBNb3V0aHNdXSBhcnJpYmEgaGFzdGEgbGFzIGFsZGVhcyBkZSBsb3MgW1tSZWN1cGVyYWRvcmVzfFJlY2xhaW1lcnNdXS4gQSBsb3MgbGlicm9zIGRlIHNlcnZpZHVtYnJlIGRlIGxhIFtbQ29tcGHDscOtYSBDYXNhY2FydGF8Q2hhcnRlcmhvdXNlIENvbXBhbnldXSBsZXMgZmFsdGFuIGp1c3RvIGxvcyBub21icmVzIHF1ZSBsbGV2YW4gbGFzIGNhbm9hcy4iLCAiKipMYSAqW1tDdWxlYnJpbmF8Q3VsdmVyaW5dXSogdnVlbGEuKiogRWwgYmFyY28gZGUgRGFteWVsIERvcidWYWxpYXRoIGVzIHVuYSBuYXZlIGNlbGVzdGUga2FyYXp1biBxdWUgYXRyYWNhIGNvbW8gbWVyY2FudGUuIERhbXllbCBuZWdvY2nDsyBsYXMgbmF2ZXMgY2VsZXN0ZXMgc2VjcmV0YXMgZGUgbGEgQXJtYWRhIHkgZXMgdW5vIGRlIGxhIGRvY2VuYSBxdWUgc2FiZW4gcXVlIGV4aXN0ZW4gKFZvbHVtZW4gWEkpLiBMYXMgW1tDYXNhY2FzIE5lZ3Jhc3xCbGFjayBDb2F0c11dIGd1YXJkYW4gc3Ugc2VjcmV0byB5IGxvIG1hbnRpZW5lbiB2aWdpbGFkby4gVGhlcnJlayBbW01hcnRpbGxvcGXDsWF8S3JhZ2hhbW1lcl1dIHZpbyBhIGxhICpDdWxlYnJpbmEqIHNhbGlyIGRlbCBhZ3VhIHVuYSBub2NoZSwgeSBwb3IgZXNvIHF1aWVyZSBzdWJpciBhIGJvcmRvIGNvbiB0YW50YXMgZ2FuYXMuIiwgIioqRHVuc2xpIGVzIHVuIGV4cGxvcmFkb3IgZGUgW1tsb3MgcXVlIFN1YmVufHRoZSBVcHdhcmRdXS4qKiAqRHVuc2xpKiBlcyBlbCByZWNvcnRlIHF1ZSBoYWNlbiBsb3MgbXVlbGxlcyBkZSB1biBsYXJnbyBub21icmUgZHJvdyBxdWUgw6lsIG5vIGRpY2UgZG9zIHZlY2VzLiBTdWJpw7MgcGFyYSBjb25vY2VyIGxhIHN1cGVyZmljaWUgeSBxdWnDqW4gbGUgZGViZSBxdcOpIGEgcXVpw6luLCB5IHZpdmUgZW4gSmFrdXB1ciBwb3JxdWUgbGEgW1tQdWVydGEgZGUgbGEgTGxhbWF8RmxhbWUgR2F0ZV1dIGJham8gbGEgY2l1ZGFkIGVzIGxhIHB1ZXJ0YSBtw6FzIGNlcmNhbmEgYSBzdSBjYXNhIChWb2x1bWVuIFhYSUkpLiBMYSBbW0xsYW1hIFNhZ3JhZGF8U2FjcmVkIEZsYW1lXV0gc2FiZSBsbyBxdWUgZXMgZGVzZGUgbGEgbm9jaGUgZW4gcXVlIGxsZWfDsy4iLCAiKipFbCBzb2JlcmFubyBkZSBsYSByZWdlbmNpYSBlcyBsYSBMbGFtYSBTYWdyYWRhLioqIEVsIHBhY3RvIGZ1bmRhY2lvbmFsIGRlIEpha3VwdXIgbm9tYnJhIGEgbGEgaG9qYSBlc2NvbmRpZGEgY29tbyB2ZXJkYWRlcmEgZ29iZXJuYW50ZSBkZSBsYSBjaXVkYWQsIHkgbGEgW1tMbGFtYSBCbGFuY2F8V2hpdGUgRmxhbWVdXSBnb2JpZXJuYSBlbiBzdSBub21icmUuIFRoaXNsdW0gQmxhY2tob2dlbiBsZSByZXNwb25kZSBhIGVsbGEuIl19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbUGFucGVzY2Fkb3xGaXNoYnJlYWRdXSBlcyBlbCBnYXRvIGRlbCBbW0Rlc2F0YWRvfFVuYm91bmRdXS4qKiBFbCBRdWludG8gW1tBcmNoaWZlw6lyaWNvfEFyY2hmZXldXSBubyB0aWVuZSBjb3J0ZSwgbmkgdHJvbm8sIG5pIG5vbWJyZSwgeSBzZSBhc29tYSBhIEthbHZhdGFyIGEgdHJhdsOpcyBkZSBzdSBnYXRvLiBBIFBhbnBlc2NhZG8gbm8gc2UgbGUgcHVlZGUgaGFjZXIgZGHDsW8geSBubyBwZWxlYTsgbG8gcXVlIGxvIGFtZW5hemEgc2UgZW5jdWVudHJhIGRlIHByb250byBlbiBvdHJhIHBhcnRlLCBjYXNpIHNpZW1wcmUgZW4gZWwgcsOtby4gTGUgZ3VzdGFuIExhY3Rpbml1cyBbW0xsYW1hdmllbnRvc3xXaW5kY2FsbGVyXV0sIGVsIFtbcGFucGVzY2Fkb3xmaXNoYnJlYWRdXSB5IGVsIHNvbmlkbyBkZSBsYSBsbHV2aWEgZW4gbG9zIEVzY2Fsb25lcywgZW4gZXNlIG9yZGVuLiIsICIqKkphbnVzIFJ1bmUgZmluYW5jaWEgYSBsYSBbW0xlZ2nDs258TGVnaW9uXV0uKiogRWwgY29mcmUgZGUgZ3VlcnJhIGRlIGxhIFtbTGVnacOzbiBDYXJtZXPDrXxDcmltc29uIExlZ2lvbl1dIGVzIGltcGVyaWFsLiBMYSBtYXlvcsOtYSBkZSBzdXMgc29sZGFkb3Mgc29uIHNpbmNlcm9zLCB5IGxhIG1heW9yw61hIG5vIHRpZW5lIGlkZWEgZGUgcXVlIHN1IGRpbmVybyB2aWVuZSBkZWwgYWdlbnRlIGRlbCBbW0ltcGVyaW98SW1wZXJpdW1dXS4gTG9zIGplZmVzIGRlIGxhIExlZ2nDs24gbG8gc2FiZW4sIHkgbGVzIGhhbiBkaWNobyBxdWUgZXNlIGRpbmVybyBjb21wcmFyw6EgYWwgZmluYWwgbGEgbGliZXJ0YWQgZGVsIHN1ci4iLCAiKipMYSBbW01hZHJlIEVzY2FybGF0YXxTY2FybGV0IE1vdGhlcl1dIGVzIFZlbHphLioqIExhIHRpZmxpbiBhIGxhIHF1ZSBhZG9yYSBsYSBMZWdpw7NuIGVzIHVuYSBtdWplciBsbGFtYWRhIFZlbHphLCB1c2FkYSBwb3IgZWwgSW1wZXJpbyB5IHBvciBlbCBkYWltw7NuIG9ya2EgVmFuaXJpb25pcywgcXVlIG5vIHRpZW5lIG5hZGEgcXVlIHZlciBjb24gbGEgW1tDYXNhfEhvdXNlXV0gQWxhc3Rvci4gTGEgbcOhc2NhcmEgYmFqbyBHb2xnYXJtYSBlcyBkZSBWYW5pcmlvbmlzLCB5IGF0cmFlIGEgbGEgTWFkcmUgRXNjYXJsYXRhLCBxdWUgcXVpZXJlIGFycm9kaWxsYXJzZSBhbnRlIGVsbGEuIiwgIioqQ2FsZHJlbiBWb3NzcmV0aCBlcyB1biBzaWVydm8uKiogRWwgW1tTZcOxb3J8TG9yZF1dIGRlIGxhIFtbQ29yb25hIEh1ZWNhfEhvbGxvdyBDcm93bl1dIGVzIHNpZXJ2byBkZSBWZWxlbW5vcywgZWwgW1tQYXRyw7NuIGRlIE1lZGlhbm9jaGV8TWlkbmlnaHQgUGF0cm9uXV0sIHkgbG8gc2FiZS4gSGEgbWFudGVuaWRvIGNydWVsIGEgc3UgY2FzYSBwYXJhIG1hbnRlbmVybGEgdml2YSwgeSBidXNjYSB1bmEgZm9ybWEgZGUgcm9tcGVyIGxhIHNlcnZpZHVtYnJlIGRlc2RlIHF1ZSBtdXJpw7Mgc3UgcGFkcmUuIiwgIioqW1tQYXJhbW9ncsOtc3xHcmV5bW9vcl1dIGF5dWRhIGEgbG9zIFtbUm9tcGVjYWRlbmFzfENoYWluYnJlYWtlcnNdXS4qKiBMYSBjYXNhIGp1c3RhIGRlbCBzdXIgbGVzIGRhIGEgbG9zIFJvbXBlY2FkZW5hcyBwbGF0YSwgcGFsbyBkZSBoaWVycm8geSBjYXNhcyBzZWd1cmFzIGEgbG8gbGFyZ28gZGVsIHLDrW8uIEltYXJhIFBhcmFtb2dyw61zIGNyZWUgcXVlIG5hZGllIGxvIHNhYmUsIHkgYSBzdSBtYXlvcmRvbW8gbGUgcGFnYW4gcGFyYSBxdWUgZ3VhcmRlIGVsIHNlY3JldG8uIExhIFtbTWFkcmUgZGUgbGFzIEFwdWVzdGFzfE9kZHMtTW90aGVyXV0gbG8gc2FiZS4iLCAiKipFbCBnYW5hZG8gZGUgZ3VlcnJhIGRlIGxvcyBTdWt1dW4gdmEgYWwgbm9ydGUuKiogTGFzIG1lam9yZXMgbMOtbmVhcyBkZSBzYW5ncmUgZGUgVGFuYSBTdWt1dW4gc2UgZW1iYXJjYW4gaGFjaWEgbGEgQ2FzYSBWb2wgS2Flcm4gYSB0cmF2w6lzIGRlIGxvcyBhYmFuZGVyYWRvcyBEYWx0cm9zc29zLiBMb3MgYWdlbnRlcyBkZSBLYXN0YW4gVm9sIEthZXJuIGNvbXByYW4gc2F1cmlvcyBkZSBndWVycmEgcGFyYSBxdWUgbG9zIG1vbnRlIGVsIGVqw6lyY2l0byBkZWwgW1tDb3JhesOzbnxIZWFydGxhbmRdXSwgeSBsb3MgZXN0YWJsb3MgU3VrdXVuIG5vIHByZWd1bnRhbiBwb3IgcXXDqS4iLCAiKipGZW5uaWNrIHZlbmRlIGVsIGNhZsOpIG5vIGxpYnJlIGNvbW8gc2kgZnVlcmEgZGUgUGFyYW1vZ3LDrXMuKiogTG9zIGZhY3RvcmVzIEZlbm5pY2sgY29tcHJhbiBjYWbDqSBkZSBsYXMgcGxhbnRhY2lvbmVzIG5vIGxpYnJlcyBkZSBsb3MgVm9zc3JldGggeSBsbyB2ZW5kZW4gY29uIGVsIG5vbWJyZSBkZSBQYXJhbW9ncsOtcywgZGUgbW9kbyBxdWUgbGEgcmVwdXRhY2nDs24gZGUgbGEgY2FzYSBqdXN0YSBwYWdhIGxhIGNvc2VjaGEgZGUgbGEgY2FzYSBxdWUgbm8gbG8gZXMuIiwgIioqTG9zIG9ydW1hIHNhY2FuIGEgbG9zIGxpYmVyYWRvcy4qKiBMYSBbW0hlcm1hbmEgSHVtb3xTaXN0ZXIgU21va2VdXSwgbGEgW1tDb3JyZWRvcmEgZGUgbGEgSG9qYSBOZWdyYXxCbGFja2xlYWYgUnVubmVyXV0sIGVzIGRlbCBjbGFuIGZsdXZpYWwgb3J1bWEsIHkgbGFzIGNhbm9hcyBvcnVtYSBsbGV2YW4gYSBsb3MgdHJhYmFqYWRvcmVzIGxpYmVyYWRvcyBwb3IgbGFzIFtbTnVldmUgQm9jYXN8TmluZSBNb3V0aHNdXSBhcnJpYmEgaGFzdGEgbGFzIGFsZGVhcyBkZSBsb3MgW1tSZWN1cGVyYWRvcmVzfFJlY2xhaW1lcnNdXS4gQSBsb3MgbGlicm9zIGRlIHNlcnZpZHVtYnJlIGRlIGxhIFtbQ29tcGHDscOtYSBDYXNhY2FydGF8Q2hhcnRlcmhvdXNlIENvbXBhbnldXSBsZXMgZmFsdGFuIGp1c3RvIGxvcyBub21icmVzIHF1ZSBsbGV2YW4gbGFzIGNhbm9hcy4iLCAiKipMYSAqW1tDdWxlYnJpbmF8Q3VsdmVyaW5dXSogdnVlbGEuKiogRWwgYmFyY28gZGUgRGFteWVsIERvcidWYWxpYXRoIGVzIHVuYSBuYXZlIGNlbGVzdGUga2FyYXp1biBxdWUgYXRyYWNhIGNvbW8gbWVyY2FudGUuIERhbXllbCBuZWdvY2nDsyBsYXMgbmF2ZXMgY2VsZXN0ZXMgc2VjcmV0YXMgZGUgbGEgQXJtYWRhIHkgZXMgdW5vIGRlIGxhIGRvY2VuYSBxdWUgc2FiZW4gcXVlIGV4aXN0ZW4gKFZvbHVtZW4gWEkpLiBMYXMgW1tDYXNhY2FzIE5lZ3Jhc3xCbGFjayBDb2F0c11dIGd1YXJkYW4gc3Ugc2VjcmV0byB5IGxvIG1hbnRpZW5lbiB2aWdpbGFkby4gVGhlcnJlayBbW01hcnRpbGxvcGXDsWF8S3JhZ2hhbW1lcl1dIHZpbyBhIGxhICpDdWxlYnJpbmEqIHNhbGlyIGRlbCBhZ3VhIHVuYSBub2NoZSwgeSBwb3IgZXNvIHF1aWVyZSBzdWJpciBhIGJvcmRvIGNvbiB0YW50YXMgZ2FuYXMuIiwgIioqRHVuc2xpIGVzIHVuIGV4cGxvcmFkb3IgZGUgW1tsb3MgcXVlIFN1YmVufHRoZSBVcHdhcmRdXS4qKiAqRHVuc2xpKiBlcyBlbCByZWNvcnRlIHF1ZSBoYWNlbiBsb3MgbXVlbGxlcyBkZSB1biBsYXJnbyBub21icmUgZHJvdyBxdWUgw6lsIG5vIGRpY2UgZG9zIHZlY2VzLiBTdWJpw7MgcGFyYSBjb25vY2VyIGxhIHN1cGVyZmljaWUgeSBxdWnDqW4gbGUgZGViZSBxdcOpIGEgcXVpw6luLCB5IHZpdmUgZW4gSmFrdXB1ciBwb3JxdWUgbGEgW1tQdWVydGEgZGUgbGEgTGxhbWF8RmxhbWUgR2F0ZV1dIGJham8gbGEgY2l1ZGFkIGVzIGxhIHB1ZXJ0YSBtw6FzIGNlcmNhbmEgYSBzdSBjYXNhIChWb2x1bWVuIFhYSUkpLiBMYSBbW0xsYW1hIFNhZ3JhZGF8U2FjcmVkIEZsYW1lXV0gc2FiZSBsbyBxdWUgZXMgZGVzZGUgbGEgbm9jaGUgZW4gcXVlIGxsZWfDsy4iLCAiKipFbCBzb2JlcmFubyBkZSBsYSByZWdlbmNpYSBlcyBsYSBMbGFtYSBTYWdyYWRhLioqIEVsIHBhY3RvIGZ1bmRhY2lvbmFsIGRlIEpha3VwdXIgbm9tYnJhIGEgbGEgaG9qYSBlc2NvbmRpZGEgY29tbyB2ZXJkYWRlcmEgZ29iZXJuYW50ZSBkZSBsYSBjaXVkYWQsIHkgbGEgW1tMbGFtYSBCbGFuY2F8V2hpdGUgRmxhbWVdXSBnb2JpZXJuYSBlbiBzdSBub21icmUuIFRoaXNsdW0gQmxhY2tob2dlbiBsZSByZXNwb25kZSBhIGVsbGEuIl19"
    }
   ],
   "title": "Tierras Salvajes del Sur"
@@ -3200,7 +3200,7 @@
      "Ola: de cobre, con un agujero en el medio para ensartarlo. Treinta en un cordel hacen una sarta, el Ciclo de un trabajador.",
      "Una moneda falsa es una Ancla ahogado.",
      "Paga barcos, dotes, tierras y rescates, y la mayoría de la gente nunca tiene uno en la mano. Los viejos todavía lo llaman un sol.",
-     "Una Ola compra un [[pan de pescado|fishbread]], una jarra de cerveza o una taza de hoja clara.",
+     "Una Ola compra un [[panpescado|fishbread]], una jarra de cerveza o una taza de hoja clara.",
      "Capitán mercante: de 15 a 30 Anclas.",
      "[[Señor de Flota|Fleetlord]]: 100 Anclas.",
      "La magia nunca es un catálogo. Un pueblo con mercado tiene una o dos piezas trabajadas en venta, si acaso. [[Ventoro|Goldwind]] tiene docenas. Cada venta legal le paga su décimo al Registro.",
@@ -10625,7 +10625,7 @@
     "title": "De un vistazo",
     "paragraphs": [
      "Lo que significa el dinero:",
-     "Con una Ola se compra un [[pan de pescado|fishbread]], una jarra de cerveza o una taza de [[hoja clara|brightleaf]].",
+     "Con una Ola se compra un [[panpescado|fishbread]], una jarra de cerveza o una taza de [[hoja clara|brightleaf]].",
      "Tres Olas son el jornal de un trabajador. Una Ancla es el mes de un trabajador. Un Orsal es el año de un trabajador.",
      "Sueldos, por mes:",
      "Peón: 1 Ancla.",
@@ -18598,7 +18598,7 @@
  "food-of-the-islands": {
   "gloss": "Food of the Islands",
   "subtitle": "Lo que comen las islas, puerto por puerto",
-  "summary": "Nudos de sal, dulce de alga, pan de pescado, arenquillos, hogazas de sopa, pibcha y caldo de sangre: lo que comen las islas, puerto por puerto.",
+  "summary": "Nudos de sal, dulce de alga, panpescado, arenquillos, hogazas de sopa, pibcha y caldo de sangre: lo que comen las islas, puerto por puerto.",
   "title": "La comida de las islas",
   "facts": [],
   "sections": [
@@ -18608,7 +18608,7 @@
      "En todas partes:",
      "[[Nudos de sal|Saltknots]]: pan hervido en agua de mar y retorcido en verdaderos nudos marineros. Los niños aprenden los nudos comiéndoselos: de centeno en el norte, de miel en el [[Corazón|Heartland]], nudos rojos en el sur, nudos de grasa en el hielo.",
      "Dulce de alga: [[algamiel|honeywrack]] confitada. El primer corte de cada temporada se le debe al pacto del mar.",
-     "Pan de pescado: la comida rápida de la calle; con una [[Ola|Bit]] se compra uno.",
+     "[[Panpescado|Fishbread]]: la comida rápida de la calle; con una [[Ola|Bit]] se compra uno.",
      "Por región:",
      "La [[Frontera|Frontier]]: pescado salado y pan negro, guiso de raíces y cebada, carnes ahumadas, queso duro, la cerveza negra de [[Fuerte de Hierro|Ironfort]], la [[olla de la Frontera|Frontier Pot]], y los [[arenquillos|pickets]], palitos de arenque ahumado de las carretillas del muelle.",
      "El Corazón: platos especiados y salsas delicadas, los vinos de [[Bastión del Sol|Sunhold]], las [[hogazas de sopa|chowder-loaves]], los cafés, y el [[Pastel Alavento|Windborne Cake]], que se vende en la muralla del puerto de [[Ventoro|Goldwind]] al alba.",
@@ -24717,7 +24717,7 @@
   }
  },
  "fishbread": {
-  "title": "Pan de Pescado",
+  "title": "Panpescado",
   "subtitle": "El escalón más alto de los Escalones Tibios",
   "summary": "Un gran gato atigrado que duerme en el más alto de los Escalones Tibios de Ixtalu, unas ruinas a un día río arriba de Jakupur, y que habla, cuando tiene ganas.",
   "sections": [
@@ -24730,7 +24730,7 @@
    {
     "title": "El gato",
     "paragraphs": [
-     "Un gran gato atigrado duerme en el escalón más alto, y ha dormido allí desde que cualquiera en Jakupur tiene memoria. La gente del río lo llama [[Pan de Pescado|Fishbread]], porque eso es lo que le dejan: la comida de calle de cada puerto de las islas, una [[Ola|Bit]] en cualquier puesto, y la única ofrenda que se le ha visto aceptar.",
+     "Un gran gato atigrado duerme en el escalón más alto, y ha dormido allí desde que cualquiera en Jakupur tiene memoria. La gente del río lo llama [[Panpescado|Fishbread]], porque eso es lo que le dejan: la comida de calle de cada puerto de las islas, una [[Ola|Bit]] en cualquier puesto, y la única ofrenda que se le ha visto aceptar.",
      "Es ancho y sin prisa, rayado de gris y pardo, con una oreja mellada. No parece viejo, y los prácticos más viejos del río dicen que tampoco parecía viejo cuando ellos eran niños."
     ]
    },
@@ -24740,7 +24740,7 @@
      "El río tiene reglas para los Escalones, y los prácticos se las enseñan a cada pasajero que quiere bajar a tierra."
     ],
     "list": [
-     "Deja el pan de pescado en el segundo escalón, nunca en el de arriba. El de arriba es suyo.",
+     "Deja el panpescado en el segundo escalón, nunca en el de arriba. El de arriba es suyo.",
      "No subas más allá del segundo escalón si él no te lo pide. Los que lo han intentado dicen que nunca llegaron arriba, y después no supieron decir por qué.",
      "Si te habla, escucha. Habla poco, con una voz de tetera que ronronea, y no repite lo que dice."
     ]
@@ -24748,19 +24748,19 @@
    {
     "title": "La costumbre",
     "paragraphs": [
-     "Algunos cultos han intentado adorarlo, y él se ríe de ellos. “No soy el ser más poderoso de Kalvatar”, les dice. “Solo soy su gato.” De quién, nunca lo ha dicho, y los cultos nunca lo han averiguado. Casi todos se rindieron. Uno, en Jakupur, todavía se reúne en los Escalones cada luna nueva, y Pan de Pescado se lo duerme entero."
+     "Algunos cultos han intentado adorarlo, y él se ríe de ellos. “No soy el ser más poderoso de Kalvatar”, les dice. “Solo soy su gato.” De quién, nunca lo ha dicho, y los cultos nunca lo han averiguado. Casi todos se rindieron. Uno, en Jakupur, todavía se reúne en los Escalones cada luna nueva, y Panpescado se lo duerme entero."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“A Pan de Pescado lo han visto en lo alto de un mástil a tres días de puerto, dormido en una bóveda cerrada con llave y en el brazo de un trono. Nadie lo ha visto llegar nunca.” (un práctico del río de Jakupur)"
+     "“A Panpescado lo han visto en lo alto de un mástil a tres días de puerto, dormido en una bóveda cerrada con llave y en el brazo de un trono. Nadie lo ha visto llegar nunca.” (un práctico del río de Jakupur)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbUGFuIGRlIFBlc2NhZG98RmlzaGJyZWFkXV0gZXMgZWwgZ2F0byBkZWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0uKiogRWwgUXVpbnRvIFtbQXJjaGlmZcOpcmljb3xBcmNoZmV5XV0gbm8gdGllbmUgY29ydGUsIG5pIHRyb25vLCBuaSBub21icmUsIHkgc2UgYXNvbWEgYSBLYWx2YXRhciBhIHRyYXbDqXMgZGUgc3UgZ2F0by4gQSBQYW4gZGUgUGVzY2FkbyBubyBzZSBsZSBwdWVkZSBoYWNlciBkYcOxbyB5IG5vIHBlbGVhOyBsbyBxdWUgbG8gYW1lbmF6YSBzZSBlbmN1ZW50cmEgZGUgcHJvbnRvIGVuIG90cmEgcGFydGUsIGNhc2kgc2llbXByZSBlbiBlbCByw61vLiBMZSBndXN0YW4gTGFjdGluaXVzIFtbTGxhbWF2aWVudG9zfFdpbmRjYWxsZXJdXSwgZWwgW1twYW4gZGUgcGVzY2Fkb3xmaXNoYnJlYWRdXSB5IGVsIHNvbmlkbyBkZSBsYSBsbHV2aWEgZW4gbG9zIEVzY2Fsb25lcywgZW4gZXNlIG9yZGVuLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbUGFucGVzY2Fkb3xGaXNoYnJlYWRdXSBlcyBlbCBnYXRvIGRlbCBbW0Rlc2F0YWRvfFVuYm91bmRdXS4qKiBFbCBRdWludG8gW1tBcmNoaWZlw6lyaWNvfEFyY2hmZXldXSBubyB0aWVuZSBjb3J0ZSwgbmkgdHJvbm8sIG5pIG5vbWJyZSwgeSBzZSBhc29tYSBhIEthbHZhdGFyIGEgdHJhdsOpcyBkZSBzdSBnYXRvLiBBIFBhbnBlc2NhZG8gbm8gc2UgbGUgcHVlZGUgaGFjZXIgZGHDsW8geSBubyBwZWxlYTsgbG8gcXVlIGxvIGFtZW5hemEgc2UgZW5jdWVudHJhIGRlIHByb250byBlbiBvdHJhIHBhcnRlLCBjYXNpIHNpZW1wcmUgZW4gZWwgcsOtby4gTGUgZ3VzdGFuIExhY3Rpbml1cyBbW0xsYW1hdmllbnRvc3xXaW5kY2FsbGVyXV0sIGVsIFtbcGFucGVzY2Fkb3xmaXNoYnJlYWRdXSB5IGVsIHNvbmlkbyBkZSBsYSBsbHV2aWEgZW4gbG9zIEVzY2Fsb25lcywgZW4gZXNlIG9yZGVuLiJdfQ=="
    }
   ],
   "facts": [
@@ -24770,7 +24770,7 @@
    ],
    [
     "Ofrenda",
-    "un [[pan de pescado|fishbread]], en el segundo escalón"
+    "un [[panpescado|fishbread]], en el segundo escalón"
    ],
    [
     "Dice",
@@ -31714,7 +31714,7 @@
     "title": "¿Sabías que...?",
     "paragraphs": [],
     "list": [
-     "Un cucurucho cuesta lo mismo que un [[pan de pescado|fishbread]], y en una semana dura los niños eligen el cucurucho.",
+     "Un cucurucho cuesta lo mismo que un [[panpescado|fishbread]], y en una semana dura los niños eligen el cucurucho.",
      "La carta de Titania ha sido la Oro más buscada ocho temporadas seguidas, y la plancha se está gastando.",
      "Los hermanos [[Malatormenta|Banestorm]] comparten una sola carta. Cada año piden dos y cada año se las niegan."
     ]
@@ -34299,7 +34299,7 @@
     "title": "Las medidas",
     "paragraphs": [
      "Todo isleño lleva cinco números en la cabeza, y cada precio de las islas tiene sentido contra ellos.",
-     "**Una Ola** compra un [[pan de pescado|fishbread]], un nudo de sal, una jarra de cerveza floja o una taza de [[hoja clara|brightleaf]].",
+     "**Una Ola** compra un [[panpescado|fishbread]], un nudo de sal, una jarra de cerveza floja o una taza de [[hoja clara|brightleaf]].",
      "**Tres Olas** son el día de un peón.",
      "**Una sarta**, treinta Olas en un cordón, es el Ciclo de diez días de un peón.",
      "**Un Ancla** es el mes de un peón.",
@@ -34349,7 +34349,7 @@
      "**El mes de un peón,** en un puerto común, con más o menos un Ancla:",
      "Una parte de un cuarto con otros dos: 1 Marea.",
      "Un pan al día: 36 Olas.",
-     "Arenquillos, pan de pescado o un tazón de guiso: unas 25 Olas.",
+     "Arenquillos, panpescado o un tazón de guiso: unas 25 Olas.",
      "Cerveza floja y hoja clara: unas 15 Olas.",
      "Una pinta de aceite de lámpara: 5 Olas.",
      "Apartado para ropa de trabajo y botas: 2 Olas.",
