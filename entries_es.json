@@ -19881,38 +19881,43 @@
   "title": "La Cuarentena del Sur"
  },
  "albion-tempest": {
-  "subtitle": "Una espada, una pluma, otro camino",
-  "summary": "Cazador de oro y primer oficial de la Marea Carmesí, Albion Tempestad reúne en una misma cubierta la destreza del guerrero, las manos del inventor y una esperanza elegida para su pueblo.",
+  "subtitle": "Una espada cortesana, una pluma, otro camino",
+  "summary": "Cazador de Oro y primer oficial de la Marea Carmesí, Albion Tempestad lleva a la misma cubierta la destreza de un guerrero, las manos de un inventor y una esperanza deliberada para su pueblo.",
   "sections": [
    {
-    "title": "El camino que sale del hielo",
+    "title": "El camino fuera del hielo",
     "paragraphs": [
-     "Albion creció en la [[Extensión Helada|Icy Expanse]] entre las incursiones de los [[Elfos de la Escarcha|Frost Elves]]. Un encuentro fortuito con los [[Cazadores|Hunters]] le abrió otro camino. Su dedicación y habilidad en combate lo llevaron al oro; su calma táctica le ganó el puesto de primer oficial del galeón Marea Carmesí.",
-     "Sirve con una intención que va más allá de su propio ascenso: cambiar cómo ven las islas a los Elfos de la Escarcha. La reputación de su pueblo llega antes que ellos. Cada servicio le permite dejar un recuerdo distinto."
+     "Albion creció en la [[Extensión Helada|Icy Expanse]] entre las incursiones de los [[Elfos de la Escarcha|Frost Elves]]. Un encuentro casual con los Cazadores le dio otro camino. La dedicación y la destreza en combate lo llevaron a Oro; su calma táctica le ganó el puesto de primer oficial a bordo del galeón *Marea Carmesí*.",
+     "Sirve con un propósito que va más allá de su propio ascenso: cambiar cómo ven las islas a los Elfos de la Escarcha. La fama de su pueblo llega antes que ellos. Cada servicio le da la oportunidad de dejar atrás un recuerdo distinto."
     ]
    },
    {
-    "title": "Espada y pluma",
+    "title": "Hoja y pluma",
     "paragraphs": [
-     "Su [[Sello|Sigil]] de oro tiene forma de espada y pluma, con dos ramas por guerrero y administrador. Ambas pertenecen a su trabajo. Un primer oficial debe ayudar a que el barco y su tripulación funcionen, además de dirigir cuando comienza el combate.",
-     "Albion domina la espada élfica de corte y es un inventor hábil. Lleva herramientas, construye dispositivos y trampas, y hace reparaciones para los Cazadores. El mismo oficial que combate en primera línea puede volcar su atención en un mecanismo que necesita arreglo."
+     "El [[Sello|Sigil]] de Oro de Albion tiene dos ramas. La hoja es por el guerrero, la pluma por el administrador. En la *Marea Carmesí* necesita las dos: tiene una tripulación que mantener trabajando en los días comunes y que dirigir cuando estalla una pelea.",
+     "Albion es un maestro de la espada cortesana élfica y un inventor con práctica. Lleva herramientas, construye artefactos y trampas, y hace reparaciones para los Cazadores. El mismo oficial que puede pelear en la primera línea puede volcar su atención en un mecanismo que hay que arreglar."
     ]
    },
    {
-    "title": "Mithril en una cubierta de trabajo",
+    "title": "Mitril en una cubierta de trabajo",
     "paragraphs": [
-     "Viste una de las escasas armaduras completas de mithril de las islas y reserva atuendos regios para la [[Logia|Lodge]] y la cubierta. El cabello negro y liso, la complexión ancha de Elfo de la Escarcha, el ojo ámbar y el parche izquierdo le dan una silueta propia. Una cicatriz cruza la mejilla izquierda y la nariz hasta el ojo cubierto.",
-     "La Marea Carmesí es también uno de los nombres recordados de las [[Fauces del Kraken|Kraken’s Maw]]. Su tripulación abrió una brecha en el colosal [[Mirada del Abismo|Gaze of Abyss]] y lo hundió, a un precio terrible. El cargo actual de Albion pertenece a una compañía que lleva esa historia compartida, junto a Kirith, Gorman, [[Ahorcador|Hangman]] y Shadow."
+     "Lleva una de las raras armaduras completas de mitril de las islas, y guarda ropa de gala para la [[Logia|Lodge]] y la cubierta. El pelo negro y lacio, la complexión ancha de un Elfo de la Escarcha, un ojo ámbar y un parche en el izquierdo hacen una figura inconfundible encima de esa armadura. Una cicatriz le cruza la mejilla izquierda y la nariz hacia el ojo tapado.",
+     "La *Marea Carmesí* es uno de los nombres que se recuerdan de las [[Fauces del Kraken|Kraken’s Maw]]. Su tripulación abrió el casco de la colosal *[[Mirada del Abismo|Gaze of Abyss]]* y la hundió a un precio terrible. El cargo de Albion pertenece a una compañía que carga esa historia compartida, junto a Kirith, Gorman, el [[Ahorcador|Hangman]] y la Sombra."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Un gigante de elfo de la escarcha camina por el hielo con un sacerdote encapuchado que nunca come. Los Cazadores publicaron un contrato sobre él, y Albion Tempestad lo tomó.” (un escribiente de la Logia de Bastión de Escarcha)"
+     "“Un gigante de Elfo de la Escarcha recorre el hielo con un sacerdote encapuchado que nunca come. Los Cazadores publicaron un contrato por él, y Albion Tempestad lo tomó.” (un escribiente de la Logia de Bastión de Escarcha)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbVGVtcGVzdGFkfFRlbXBlc3RdXSBlcyB1biB0w610dWxvLCBubyB1biBhcGVsbGlkby4qKiBBbGJpb24gbm8gbmFjacOzIFRlbXBlc3RhZC4gUXVpZW4gbGxldmEgZWwgbm9tYnJlIHB1ZWRlIHRvbWFyIHVuIGFwcmVuZGl6IHkgZW50cmVuYXJsbyBoYXN0YSBsbyBtZWpvciBkZSBzdSBwcm9waWEgZGVzdHJlemEsIHkgZWwgYXByZW5kaXogcXVlIHNhbGUgZGUgZXNvIGxsZXZhIGVsIG5vbWJyZSBkZXNwdcOpcyBkZSDDqWwuIEVsIG11bmRvIGNyZWUgcXVlIGxvcyBUZW1wZXN0YWQgc29uIHVuYSBmYW1pbGlhLiBTb24gdW5hIGzDrW5lYSBkZSBtYWVzdHJvcyB5IGFsdW1ub3MuIiwgIioqRWwgbWFlc3RybyBkZSBBbGJpb24gZnVlIEtpZGQgVGVtcGVzdGFkLioqIFNlIGxlIGRhIHBvciBtdWVydG8uIl19"
    }
   ],
-  "title": "Albion Tempest",
+  "title": "Albion Tempestad",
   "facts": [
    [
     "Pueblo",
@@ -19920,45 +19925,53 @@
    ],
    [
     "Rango",
-    "[[Cazador|Hunter]] de oro"
+    "[[Cazador|Hunter]] de Oro"
    ],
    [
     "Cargo",
-    "Primer oficial de la [[Marea Carmesí|Crimson Tide]]"
+    "Primer oficial, [[Marea Carmesí|Crimson Tide]]"
    ],
    [
     "Sello",
-    "Espada y pluma; dos ramas"
+    "Hoja y pluma; dos ramas"
    ],
    [
-    "Oficios",
-    "Espada de corte, dispositivos, trampas y reparaciones"
+    "Oficio",
+    "Espada cortesana, artefactos, trampas y reparaciones"
+   ],
+   [
+    "Ramas",
+    "Matador y Heraldo; Artífice honorario"
    ]
+  ],
+  "gloss": "Albion Tempest",
+  "aliases": [
+   "Albion Tempestad"
   ]
  },
  "johann-faust": {
   "subtitle": "La Puerta del Norte, la cubierta del Jubiloso",
-  "summary": "Jefe de la Casa Faust y Cazador célebre, Johann Faust lleva las obligaciones de una casa y el juramento de un capitán. En la Maw sostuvo la defensa de la Coalición.",
+  "summary": "Jefe de la Casa Faust y Cazador célebre, Johann Faust carga a la vez las obligaciones de una casa y el juramento de un capitán. En las Fauces sostuvo la defensa de la Coalición.",
   "sections": [
    {
     "title": "Bastión y el Jubiloso",
     "paragraphs": [
-     "[[Señor|Lord]] Johann Faust encabeza la Casa Faust, la Puerta del Norte, una de las Cinco grandes casas nobles. Gobierna desde Bastión y manda el Jubiloso como [[Cazador|Hunter]] célebre. Su autoridad pertenece tanto a una casa como a una compañía en el mar.",
-     "Johann ya está en sus cincuenta, aunque aparenta menos edad. Su pelo rubio oscuro, su bigote rizado hacia arriba y su perilla puntiaguda lo hacen fácil de reconocer tanto en la corte como a bordo.",
-     "Esas responsabilidades traen lealtades distintas. Una casa se sostiene en la familia, la herencia y la tierra; un mando Cazador, en el juramento de la orden y las personas que sirven a bordo. La lealtad dividida de Johann entre sangre y juramento es el conflicto privado del que más se habla en su casa."
+     "El señor Johann Faust encabeza la Casa Faust, la Puerta del Norte, una de las [[Cinco|the Five]] casas nobles principales. Gobierna desde Bastión y manda el *Jubiloso* como [[Cazador|Hunter]] célebre. Su autoridad pertenece a la vez a una casa y a una compañía en el mar.",
+     "Con cincuenta y tantos años, Johann parece más joven de lo que es. El pelo rubio oscuro, el bigote rizado y vuelto hacia arriba y la perilla en punta lo hacen fácil de reconocer en la corte o en cubierta.",
+     "Esas responsabilidades traen lealtades de distinta clase. A una casa la cargan la sangre, la herencia y la tierra; al mando de un Cazador lo cargan el juramento de la orden y la gente que sirve a bordo. La lealtad de Johann, dividida entre la sangre y el juramento, es el problema privado de la casa del que más se habla."
     ]
    },
    {
     "title": "Sostener la defensa",
     "paragraphs": [
-     "En las [[Fauces del Kraken|Kraken’s Maw]], en 165 EC, el Jubiloso formó parte de la Coalición de Marina y [[Cazadores|Hunters]] frente a la fuerza mucho mayor de [[Corazón Negro|Blackheart]]. Johann sostuvo la defensa mientras a su alrededor se sucedían ataques y duelos.",
-     "Las islas recuerdan la carga de Thulissa, los ataques repetidos del [[Cisne de Hierro|Iron Swan]] y la costosa victoria de la [[Marea Carmesí|Crimson Tide]] sobre la [[Mirada del Abismo|Gaze of Abyss]]. La tarea recordada de Johann pertenece a la línea que tuvo que resistir mientras se tomaban esas oportunidades."
+     "En las [[Fauces del Kraken|Kraken’s Maw]], en el 165 EC, el *Jubiloso* fue parte de la Coalición de la Armada y los Cazadores frente a la fuerza mucho mayor de [[Corazón Negro|Blackheart]]. Johann mantuvo unida la defensa de la Coalición mientras a su alrededor se desataban los ataques y los duelos de la batalla.",
+     "Las islas recuerdan la carga de Thulissa, los ataques repetidos del *[[Cisne de Hierro|Iron Swan]]* y la costosa victoria de la *[[Marea Carmesí|Crimson Tide]]* sobre la *[[Mirada del Abismo|Gaze of Abyss]]*. La tarea por la que se recuerda a Johann pertenece a la línea que tenía que aguantar mientras se tomaban esas oportunidades."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Vieron a Johann Faust en una taberna de Puerto Gris con un hombre que lleva la insignia del Último Salmo. Nadie sabe de qué lado piensa ponerse.” (se oye en la Frontera del Norte)"
+     "“A Johann Faust lo vieron en una taberna de Puerto Gris con un hombre que lleva la insignia del Último Salmo. Nadie sabe de qué lado piensa ponerse.” (se oye en la Frontera del Norte)"
     ]
    }
   ],
@@ -19966,7 +19979,7 @@
   "facts": [
    [
     "Casa",
-    "Faust; la Puerta del Norte"
+    "Faust; la [[Puerta del Norte|Gate of the North]]"
    ],
    [
     "Sede",
@@ -19977,9 +19990,13 @@
     "[[Jubiloso|Jubilant]]"
    ],
    [
-    "Recordado por",
-    "Sostener la defensa de la Coalición en la Maw"
+    "Se le recuerda por",
+    "Sostener la defensa de la Coalición en las Fauces"
    ]
+  ],
+  "aliases": [
+   "Johan Faust",
+   "Capitán Johan Faust"
   ]
  },
  "lactinius-windcaller": {
@@ -23004,77 +23021,85 @@
   ]
  },
  "serane-marr": {
-  "title": "Lady High Marshal Serane Marr",
+  "title": "Gran Mariscal Serane Marr",
   "subtitle": "La guerra antes de la primera andanada",
-  "summary": "Segunda autoridad de la Armada y primera del Mando de Marfil, Serane Marr trabaja donde los mapas, la diplomacia y los movimientos de las flotas se convierten en un plan.",
+  "summary": "Segunda de la Armada y Primera del Mando de Marfil, Serane Marr trabaja donde las cartas, la diplomacia y el movimiento de las flotas se vuelven un plan.",
   "sections": [
    {
     "title": "El Mando de Marfil",
     "paragraphs": [
-     "[[Gran Mariscal|Lady High Marshal]] Serane Marr solo tiene al Gran Almirante por encima en el mando de la Armada. Es la primera del [[Mando de Marfil|Ivory Command]], las Casacas Blancas: una rama estratégica y diplomática, en su mayoría noble, cuyos oficiales no están adscritos a una sola flota.",
-     "Su lema es “La sabiduría guía; el poder sigue”. El puesto de Serane en el Alto Mando le da un peso concreto: una flota necesita saber adónde va, qué debe conseguir y cuánto les costará esa orden a los otros barcos que hacen falta en otra parte."
+     "La Gran Mariscal Serane Marr solo le responde al [[Gran Almirante|Grand Admiral]] en el mando de la Armada. Es la Primera del Mando de Marfil, los Casacas Blancas: una rama casi toda noble, estratégica y diplomática, cuyos oficiales no están atados a ninguna flota.",
+     "Su lema es “La sabiduría guía; el poder sigue”. El lugar de Serane en el [[Alto Mando|High Command]] le da a ese lema un peso práctico. Una flota tiene que saber adónde va, qué tiene que lograr y qué les van a costar sus órdenes a los otros barcos que hacen falta en otra parte."
     ]
    },
    {
-    "title": "Alrededor de la mesa de mapas",
+    "title": "Al otro lado de la mesa de cartas",
     "paragraphs": [
-     "Cuando el Almirantazgo prepara una guerra, la prepara en sus salas. Ese trabajo reúne el mando general de Kalivos Durant, la [[Vanguardia Cerúlea|Cerulean Vanguard]] de Brigid Thane y las estaciones y defensas portuarias de Edran Holst. La responsabilidad de Serane atraviesa esas fronteras.",
-     "Las Casacas Blancas acceden a su rama mediante la [[Investidura de Marfil|Ivory Investiture]]. Su color identifica su trabajo; su rango, el lugar que ocupan en el mando. Quien lleve una propuesta, una advertencia o una orden en disputa al Almirantazgo necesita conocer ambas cosas."
+     "Cuando el [[Almirantazgo|Admiralty]] planea una guerra, la planea en las salas de Serane. Un movimiento propuesto tiene que tener sentido para Kalivos Durant en el mando general, para Brigid Thane con la [[Vanguardia Cerúlea|Cerulean Vanguard]] y para Edran Holst en las estaciones y las defensas de los puertos. El trabajo de Serane la lleva por los tres mandos.",
+     "Un oficial se vuelve Casaca Blanca en la [[Investidura de Marfil|Ivory Investiture]]. Si llevas una advertencia o una orden disputada ante el Almirantazgo, el blanco te dice qué clase de trabajo hace ese oficial. Lee el rango para ver qué puede hacer con tu problema."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Serane Marr tiene en las paredes de su estudio la carta de cada puerto de las islas, y un alfiler en cada uno que tomaría primero.” (un cadete de las Casacas Blancas)"
+     "“Serane Marr tiene en las paredes de su estudio una carta de cada puerto de las islas, y un alfiler en cada uno que tomaría primero.” (un cadete de los Casacas Blancas)"
     ]
    }
   ],
   "facts": [
    [
-    "Título",
-    "Gran Mariscal"
+    "Cargo",
+    "[[Gran Mariscal|Lady High Marshal]]"
    ],
    [
     "Casaca",
-    "Primera del Mando de Marfil ([[Casacas Blancas|White Coats]])"
+    "Primera del [[Mando de Marfil|Ivory Command]] ([[Casacas Blancas|White Coats]])"
    ]
+  ],
+  "gloss": "Lady High Marshal Serane Marr",
+  "aliases": [
+   "Serane Marr"
   ]
  },
  "brigid-thane": {
-  "title": "Storm Marshal Brigid Thane",
-  "subtitle": "Donde resiste la línea azul",
-  "summary": "Mariscal de Tormenta Brigid Thane dirige la Vanguardia Cerúlea, la línea de combate de la Armada: las Casacas Azules que deben llevar un plan entre disparos, espuma y bordas enemigas.",
+  "title": "Mariscal de Tormenta Brigid Thane",
+  "subtitle": "Donde aguanta la línea azul",
+  "summary": "La Mariscal de Tormenta Brigid Thane encabeza la Vanguardia Cerúlea, la línea de combate de la Armada: los Casacas Azules, que tienen que llevar un plan a través de la metralla, la espuma y una borda de abordaje.",
   "sections": [
    {
     "title": "La Vanguardia Cerúlea",
     "paragraphs": [
-     "Brigid Thane es la oficial de mayor autoridad de la [[Vanguardia Cerúlea|Cerulean Vanguard]] y su voz en el Alto Mando. Las Casacas Azules forman la línea de combate de la Armada y su lema es “En el valor, resistimos”. Se entra en su rama mediante las [[Pruebas Cerúleas|Cerulean Trials]].",
-     "Su cargo une los planes del Almirantazgo con quienes deben combatir. Serane Marr dirige la labor estratégica del [[Mando de Marfil|Ivory Command]]; Brigid responde por la línea que debe resistir cuando esos planes encuentran al enemigo."
+     "Brigid Thane es la oficial de más rango de la Vanguardia Cerúlea y su voz en el [[Alto Mando|High Command]]. Los Casacas Azules son la línea de combate de la Armada, y su lema es “En el valor, resistimos”. A su rama se entra por las [[Pruebas Cerúleas|Cerulean Trials]].",
+     "Su cargo conecta los planes del [[Almirantazgo|Admiralty]] con la gente que los pelea. Serane Marr dirige el trabajo estratégico del [[Mando de Marfil|Ivory Command]]; la responsabilidad de Brigid está con la línea de la que se espera que aguante cuando esos planes se encuentran con un enemigo."
     ]
    },
    {
     "title": "Ganarse el azul",
     "paragraphs": [
-     "Un recluta comienza de gris y debe ganarse su color. Vestir de azul acredita una preparación. La cadena de mando sigue vigente a bordo: la [[Primera Espada|First Blade]] encabeza el abordaje, el [[Teniente de Espada|Sword-Lieutenant]] lleva la guardia y el [[Maestro del Trueno|Master of Thunder]] dirige los cañones.",
-     "Las Casacas Azules que vuelven de las [[Pruebas|Trials]] dicen que prefieren enfrentarse al mar antes que a las inspecciones de Brigid. Es una historia que acompaña bien a su cargo: en una rama que se apoya en el valor, la preparación permite que ese valor sirva de algo."
+     "Un recluta empieza de gris. Ganarse una casaca azul quiere decir pasar las Pruebas Cerúleas, y a bordo todavía hay una guardia que hacer y una cadena de mando que aprender. El [[Teniente de Espada|Sword-Lieutenant]] lleva la guardia, el [[Maestro del Trueno|Master of Thunder]] manda los cañones y, cuando llega la hora del abordaje, la [[Primera Espada|First Blade]] va al frente.",
+     "Los Casacas Azules que vuelven de las [[Pruebas|Trials]] dicen que prefieren enfrentarse al mar que a las inspecciones de Brigid. La historia va bien con su cargo: en una rama construida alrededor del valor, estar lista es lo que hace útil al valor."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Brigid Thane abordó sola una balandra pirata con un bichero y volvió con sus colores y su cocinero.” (un contramaestre de las Casacas Azules)"
+     "“Brigid Thane abordó sola una balandra pirata con un bichero y volvió con sus colores y su cocinero.” (un contramaestre de los Casacas Azules)"
     ]
    }
   ],
   "facts": [
    [
-    "Título",
-    "Mariscal de Tormenta"
+    "Cargo",
+    "[[Mariscal de Tormenta|Storm Marshal]]"
    ],
    [
     "Casaca",
-    "Decana de la Vanguardia Cerúlea ([[Casacas Azules|Blue Coats]])"
+    "La de más rango de la [[Vanguardia Cerúlea|Cerulean Vanguard]] ([[Casacas Azules|Blue Coats]])"
    ]
+  ],
+  "gloss": "Storm Marshal Brigid Thane",
+  "aliases": [
+   "Brigid Thane"
   ]
  },
  "edran-holst": {
@@ -23165,28 +23190,28 @@
   ]
  },
  "dastan-graylock": {
-  "title": "Dastan Graylock",
+  "title": "Dastan Mechagrís",
   "subtitle": "Rebelde en la puerta del norte",
-  "summary": "Desde el Juramento de la Carta, Dastan Mechagrís manda el Bloqueo de Hierro: la guardia del norte frente al Imperio Kohr y una mitad de los Hierros Gemelos.",
+  "summary": "Desde el Juramento de la Carta, Dastan Mechagrís manda el Bloqueo de Hierro: la guardia del norte contra el Imperio Kohr y una mitad de los Hierros Gemelos.",
   "sections": [
    {
     "title": "El estrecho y la Ruta de la Corona",
     "paragraphs": [
-     "El [[Señor de Flota|Fleetlord]] Dastan [[Mechagrís|Graylock]] dirige la Segunda Flota, el Bloqueo de Hierro. Le corresponden la vigilancia del estrecho del norte y la interdicción de la [[Ruta de la Corona|Crown Route]]. Más allá de esa guardia está el Imperio Kohr; a su espalda, las islas.",
-     "Las flotas lo llaman Rebelde. Su insignia ondea en el Juramento de la Carta, un navío de clase Verdugo. El trabajo del Bloqueo de Hierro también corresponde a los cruceros Interdictor, construidos para el bloqueo y el control de una zona: barcos que convierten el paso en una cuestión de poder naval."
+     "El [[Señor de Flota|Fleetlord]] Dastan [[Mechagrís|Graylock]] manda la [[Segunda Flota|Second Fleet]], el Bloqueo de Hierro. Su encargo es el estrecho del norte y la interdicción de la [[Ruta de la Corona|Crown Route]]. Más allá de esa guardia está el [[Imperio Kohr|Kohr Imperium]]; detrás de ella, las islas.",
+     "Las flotas lo llaman Rebelde. Su buque insignia es el *Juramento de la Carta*, un navío de clase Verdugo. Al trabajo del Bloqueo de Hierro también pertenecen los cruceros Interdictores, construidos para el bloqueo y la negación de zona: barcos pensados para que el paso sea una cuestión de poder naval."
     ]
    },
    {
     "title": "Los Hierros Gemelos",
     "paragraphs": [
-     "La Segunda y la Primera Flota de Kalivos Durant comparten el nombre de [[Hierros Gemelos|Twin Irons]]. El [[Muro de Hierro|Iron Wall]] protege Ventoro y el [[Corazón|Heartland]]; el Bloqueo de Hierro vigila el acceso del norte. Sus nombres describen dos responsabilidades unidas por la misma ruta marítima.",
-     "El puesto de Dastan se entiende desde ese estrecho. La exploración, los rescates y las expediciones lejanas tienen otros [[Señores de Flota|Fleetlords]]. A su flota le toca sostener el acceso por el que tendría que llegar el Imperio."
+     "La Segunda y la [[Primera Flota|First Fleet]] de Kalivos Durant comparten el nombre de [[Hierros Gemelos|Twin Irons]]. El [[Muro de Hierro|Iron Wall]] protege [[Ventoro|Goldwind]] y el [[Corazón|Heartland]]; el Bloqueo de Hierro guarda la entrada del norte. Sus nombres describen dos deberes unidos a lo largo del mismo camino de mar.",
+     "El lugar de Dastan en la Armada se entiende mejor desde ese estrecho. La exploración, el rescate y las expediciones lejanas tienen otros Señores de Flota. La tarea de su flota es sostener la entrada por la que el [[Imperio|Imperium]] tendría que venir."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Rebelde ha devuelto a tres enviados imperiales en el estrecho sin leer sus cartas. El Consejo le ha pedido que lea la cuarta.” (un aduanero de Fuerte de Hierro)"
+     "“Rebelde ha devuelto a tres enviados imperiales en el estrecho sin leer sus cartas. El Consejo le pidió que lea la cuarta.” (un aduanero de Fuerte de Hierro)"
     ]
    }
   ],
@@ -23196,38 +23221,43 @@
     "El [[Bloqueo de Hierro|Iron Blockade]] (2.ª)"
    ],
    [
-    "Conocido como",
+    "Lo llaman",
     "[[Rebelde|Maverick]]"
    ],
    [
     "Barco",
-    "[[Juramento de la Carta|Charter’s Oath]] ([[Verdugo|Executioner]])"
+    "[[Juramento de la Carta|Charter's Oath]] ([[Verdugo|Executioner]])"
    ]
+  ],
+  "gloss": "Dastan Graylock",
+  "aliases": [
+   "Rebelde",
+   "Dastan Mechagrís"
   ]
  },
  "falken-brightsight": {
-  "title": "Falken Brightsight",
+  "title": "Falken Vistaclara",
   "subtitle": "El Salmista y el barco que recuerda",
-  "summary": "Veterano de las Fauces del Kraken, Falken Vistaclara aún manda desde el Falkoner. Su Último Salmo lleva las obligaciones de la Armada ante los pactos del mar y los Reinos de Coral.",
+  "summary": "Veterano de las Fauces del Kraken, Falken Vistaclara todavía manda desde el Falkoner. Su Último Salmo carga con las obligaciones de la Armada hacia los pactos de mar y los Reinos de Coral.",
   "sections": [
    {
-    "title": "Un Llamamareas en cada barco",
+    "title": "Un Llamamareas en cada casco",
     "paragraphs": [
-     "Falken [[Vistaclara|Brightsight]], el Salmista, es [[Señor de Flota|Fleetlord]] de la Tercera Flota, el Último Salmo. Es la flota de la Concordia y debe hacer cumplir los pactos del mar y mantener las relaciones con los [[Reinos de Coral|Coral Kingdoms]]. Cada barco lleva un [[Llamamareas|Tidecaller]].",
-     "Estos sacerdotes bendicen las partidas y median en los pactos entre los pueblos de la superficie y los del agua. Su presencia hace que el Último Salmo deba guardar promesas además de ejercer la fuerza. La flota inspira tanta veneración como temor."
+     "Falken [[Vistaclara|Brightsight]], el Salmista, es [[Señor de Flota|Fleetlord]] de la Tercera Flota, el Último Salmo. Es la flota de la [[Concordia|Concord]], encargada de hacer cumplir los pactos de mar y de mantener las relaciones con los [[Reinos de Coral|Coral Kingdoms]]. Cada casco lleva un [[Llamamareas|Tidecaller]].",
+     "Esos sacerdotes bendicen las salidas y median los pactos entre los pueblos de arriba y de abajo del agua. Su presencia hace del Último Salmo una flota cuyos deberes incluyen cumplir promesas además de imponer la fuerza. Se la bendice y se la teme por igual."
     ]
    },
    {
-    "title": "El Falkoner en la Maw",
+    "title": "El Falkoner en las Fauces",
     "paragraphs": [
-     "En 165 EC, Vistaclara era capitán del Falkoner y combatió junto a la almirante Thulissa en las [[Fauces del Kraken|Kraken’s Maw]]. La Coalición sobrevivió; Thulissa murió por sus heridas. Diez años después, él es Señor de Flota y sigue izando su insignia en el barco que mandó aquel día.",
-     "La Armada tiene nueve [[Verdugos|Executioners]], aunque sus [[Señores de Flota|Fleetlords]] no mandan todos desde uno. El Falkoner de Vistaclara recuerda que el lugar de un buque en la memoria de las islas puede pesar tanto como su clase."
+     "En el 165 EC, Vistaclara era capitán del *Falkoner* y peleó junto a la almirante Thulissa en las [[Fauces del Kraken|Kraken’s Maw]]. La Coalición sobrevivió; Thulissa no. Diez años después es Señor de Flota, y todavía iza su bandera en el barco que mandó ese día.",
+     "La Armada tiene nueve [[Verdugos|Executioners]], pero no todos sus Señores de Flota mandan desde uno. El *Falkoner* de Vistaclara es el recordatorio más claro de que el lugar de un buque insignia en la memoria de las islas puede importar tanto como su clase."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“El Salmista tiene colgado en su camarote el tablón del Falkoner marcado en el Maw, y todo capitán al que asciende tiene que tocarlo.” (un marinero del Último Salmo)"
+     "“El Salmista tiene colgada en su camarote la tabla del Falkoner marcada por las Fauces, y cada capitán al que asciende tiene que tocarla.” (una Mano del Último Salmo)"
     ]
    }
   ],
@@ -23237,13 +23267,18 @@
     "El [[Último Salmo|Last Psalm]] (3.ª)"
    ],
    [
-    "Conocido como",
-    "[[el Salmista|the Psalmist]]"
+    "Lo llaman",
+    "el Salmista"
    ],
    [
     "Barco",
     "Falkoner"
    ]
+  ],
+  "gloss": "Falken Brightsight",
+  "aliases": [
+   "el Salmista",
+   "Falken Vistaclara"
   ]
  },
  "zeras-durant": {
