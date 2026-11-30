@@ -296,9 +296,21 @@ html.sb-open{overflow:hidden}
 
 /* Cargo and trade: several cargoes in one hold, the weight of it, and the ship it needs. Only the atlas's own tokens, so day and lantern both read. */
 .tr-lookup-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.tr-price-lookup input{display:block;flex:1 1 16rem;width:100%;max-width:460px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--serif)}
+.tr-price-lookup input[type="search"]{display:block;flex:1 1 16rem;width:100%;max-width:460px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--serif)}
 .tr-price-lookup input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tr-lookup-options,.tr-kinds{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0}
+.tr-lookup-options label{display:flex;align-items:center;gap:7px;font:12px/1.4 var(--mono);color:var(--muted);margin:0}
+.tr-kinds{gap:6px}
+.tr-kinds button,.tr-manifest-add{cursor:pointer}
+.tr-kinds [aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tr-manifest-add{margin-top:6px}
+.tr-barter{display:block;margin-top:4px;font:12px/1.4 var(--serif);letter-spacing:normal;text-transform:none}
+.tr-mobile-barter{display:none}
+#tr-manifest-status:empty{display:none}
 .tr-price-lookup .tr-table tbody th{max-width:34ch}
+.tr-price-lookup .tr-table .tr-cheap .tr-price-mark{color:var(--ink)}
+.tr-price-lookup .tr-table .tr-price-mark{font-weight:700}
+.tr-price-lookup .tr-table .tr-wide-quote{font-weight:600}
 .tr-flow-list{display:block;margin-top:3px}
 .tr-flow{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:var(--muted);font:11px/1.35 var(--mono)}
 .tr-sub{font:11px/1.6 var(--mono);letter-spacing:.9px;text-transform:uppercase;color:var(--gold);margin:24px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
@@ -328,6 +340,12 @@ html.sb-open{overflow:hidden}
 .tr-table tfoot th,.tr-table tfoot td{border-top:1px solid var(--line);border-bottom:0;font-weight:700}
 .tr-table .adv-meta{margin-top:2px}
 @media(max-width:720px){
+ .tr-mobile-barter{display:block;color:var(--muted);font:14px/1.4 var(--serif);margin:8px 0}
+ .tr-mobile-barter summary{cursor:pointer}
+ .tr-mobile-barter dt{font-weight:600}
+ .tr-mobile-barter dd{margin:0 0 5px}
+ .tr-price-lookup .tr-table .tr-wide-quote{text-align:left}
+ .tr-price-lookup .tr-table .tr-wide-quote:before{content:none}
  .tr-linehead{display:none}
  .tr-line{grid-template-columns:minmax(0,1fr) 36px;grid-template-areas:"good del" "qty wt";gap:8px}
  .tr-line .tr-good{grid-area:good}.tr-line .tr-qty{grid-area:qty}.tr-line .tr-wt{grid-area:wt}.tr-line .tr-del{grid-area:del}

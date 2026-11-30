@@ -1564,7 +1564,12 @@ window.Adventurers = (() => {
  /* The weight of a cargo and the ship it needs. A ton is 2,000 pounds. The hulls are the Ship's purse's: a gig carries half a ton,
     a smack five, a coaster forty, an ocean merchantman two hundred; more than that is a fleet. */
  const TR_MAX = 10, TR_LB = 2000, TR_SHIPS = ['gig', 'smack', 'coaster', 'merchantman'];
- const trGood = id => data.trade.goods.find(g => g.id === id);
+ const trGood = id => data.trade.goods.find(g => g.id === id) ||
+  window.KalvatarTradeCatalog?.goods.find(g => g.id === id && g.per_ton > 0);
+ const trCargoGoods = () => [
+  ...data.trade.goods,
+  ...(window.KalvatarTradeCatalog?.goods || []).filter(g => g.per_ton > 0 && !data.trade.goods.some(base => base.id === g.id))
+ ];
  const trNum = n => n.toLocaleString('en-US');  // the DM's rule, both languages: 2,500 and 0.5
  const trN = n => trNum(n >= 100 ? Math.round(n) : Math.round(n * 10) / 10);
  const trTons = l => Math.max(1, Math.round(+l.qty || 1)) / trGood(l.good).per_ton;
@@ -1597,7 +1602,7 @@ window.Adventurers = (() => {
  /* Cargo and trade (the DM's word, 23 November): buy in one port, sell in another. Prices, freight, insurance and dues from Volume
     XXI; the days at sea from the Passages. A manifest of up to ten cargoes sails in one hold. "Price it" gives the plain arithmetic;
     "Sail" rolls the markets and the sea. Data: "trade". */
- const tr = {from: 'southhaven', to: 'goldwind', lines: [{good: 'coffee', qty: 20}], way: 'convoy', insure: true, escort: 'none', king: false, out: null, query: '', browse: false};
+ const tr = {from: 'southhaven', to: 'goldwind', lines: [{good: 'coffee', qty: 20}], way: 'convoy', insure: true, escort: 'none', king: false, out: null, query: '', browse: false, sort: 'match', kinds: new Set(), localCoins: false, port: 'common'};
  const tradeRegionIds = {'Northern Frontier': 'northern-frontier', 'Central Heartland': 'central-heartland', 'Southern Wilds': 'southern-wilds', 'Icy Expanse': 'icy-expanse'};
  const tradeIndex = () => {
   const goods = new Map(data.trade.goods.map(good => [good.id, good]));
@@ -1621,43 +1626,123 @@ window.Adventurers = (() => {
   if(flow.exports.includes(id)) tags.push(t('Export', 'Exportación'));
   return tags.map(tag => `<span class="tr-flow">${tag}</span>`).join(' ');
  }
+ const tradeKinds = [
+  ['staple', 'Staple', 'Básico'], ['strategic', 'Strategic', 'Estratégico'],
+  ['luxury', 'Luxury', 'Lujo'], ['craft', 'Craft', 'Artesanía'],
+  ['service', 'Service', 'Servicio'], ['toll', 'Toll', 'Peaje'],
+  ['arms', 'Arms', 'Armas'], ['magic', 'Magic', 'Magia'],
+  ['beasts', 'Beasts', 'Bestias'], ['never-sold', 'Never sold', 'No se vende']
+ ];
+ const tradeBarter = {
+  'northern-frontier': ['Iron nails and salt', 'Clavos de hierro y sal'],
+  'southern-wilds': ['Cacao beans, jade beads, saurian teeth, worked feathers', 'Granos de cacao, cuentas de jade, dientes de saurio y plumas trabajadas'],
+  'icy-expanse': ['A lamp-full of whale oil, dried fish, furs', 'Una lámpara llena de aceite de ballena, pescado seco y pieles']
+ };
+ const tradeCoinNames = {
+  'northern-frontier': [['Nail', 'Nails', 'Gull', 'Gulls', 'Hold', 'Holds'], ['Clavo', 'Clavos', 'Gaviota', 'Gaviotas', 'Fortaleza', 'Fortalezas']],
+  'southern-wilds': [['Bean', 'Beans', 'Moon', 'Moons', 'Jaguar', 'Jaguars'], ['Grano', 'Granos', 'Luna', 'Lunas', 'Jaguar', 'Jaguares']],
+  'icy-expanse': [['Flint', 'Flints', 'Seal', 'Seals', 'Lamp', 'Lamps'], ['Pedernal', 'Pedernales', 'Foca', 'Focas', 'Lámpara', 'Lámparas']]
+ };
+ function tradeLocalMoney(label, region) {
+  if(!tr.localCoins || !tradeCoinNames[region]) return label;
+  const common = t(['Bit', 'Bits', 'Tide', 'Tides', 'Anchor', 'Anchors'], ['Ola', 'Olas', 'Marea', 'Mareas', 'Ancla', 'Anclas']);
+  const local = L(tradeCoinNames[region]);
+  return label.replace(/\b(?:Bits?|Tides?|Anchors?|Olas?|Mareas?|Anclas?)\b/g, word => local[common.indexOf(word)] ?? word);
+ }
  function tradeMoney(price) {
   if(!Array.isArray(price)) return price === 0 ? t('Free', 'Gratis') : bitsCoin(price);
   const [low, high] = price;
   if(high == null) return t(`From ${bitsCoin(low)}`, `Desde ${bitsCoin(low)}`);
+  if(low === high) return tradeMoney(low);
   const [step, unit] = low % 100 === 0 && high % 100 === 0 ? [100, t('Anchors', 'Anclas')]
    : low % 10 === 0 && high % 10 === 0 ? [10, t('Tides', 'Mareas')] : [1, t('Bits', 'Olas')];
-  return `${trNum(low / step)}–${trNum(high / step)} ${unit}`;
+  return `${trNum(low / step)} ${t('to', 'a')} ${trNum(high / step)} ${unit}`;
  }
- function tradeQuote(good, i) {
-  if(good.quotes?.[i]) return L(good.quotes[i]);
+ const tradeScale = (price, factor) => {
+  const round = value => Math.round(value * factor);
+  return Array.isArray(price) ? [round(price[0]), price[1] == null ? null : round(price[1])] : round(price);
+ };
+ const tradeDocumentedGoldwind = good => /\bGoldwind\b/i.test(good.place?.[0] || '');
+ const tradeRegionalPrice = (good, i, region) => {
   const price = good.prices?.[i];
-  return price == null ? t('No price listed', 'Sin precio registrado') : tradeMoney(price);
+  return price != null && region === 'central-heartland' && tr.port === 'goldwind' && !tradeDocumentedGoldwind(good)
+   ? tradeScale(price, 4 / 3) : price;
+ };
+ function tradeComparablePrice(good, i, price) {
+  if(price != null) return price;
+  // The Atlas quotes southern lemons in a bundle. Compare per fruit.
+  const bundle = /^Five for (\d+) Bits?$/.exec(good.quotes?.[i]?.[0] || '');
+  return bundle ? Number(bundle[1]) / 5 : null;
+ }
+ const tradeNever = good => good.never === true ||
+  (Object.keys(good.quotes || {}).length === 4 && Object.values(good.quotes).every(quote => quote[0] === 'Never sold'));
+ const tradeKind = good => String(good.kind || '').trim().toLowerCase().replace(/[ _]+/g, '-');
+ const tradeMagic = good => tradeKind(good) === 'magic' || good.id.startsWith('krysta-') ||
+  /^working-[1-4]$/.test(good.id) || good.source === 'magic-in-the-islands' ||
+  ['charms', 'healing-draught'].includes(good.id);
+ const tradeRegistryTotal = (good, price, region) => {
+  if(price == null || !tradeMagic(good)) return '';
+  const total = tradeLocalMoney(tradeMoney(tradeScale(price, 1.1)), region);
+  return `<span class="adv-meta">${t('With the Registry’s tenth', 'Con el décimo del Registro')}: ${h(total)}</span>`;
+ };
+ function tradeBarterText(region) {
+  const goods = L(tradeBarter[region]);
+  return goods ? `<span class="tr-barter">${t('Barter', 'Trueque')}: ${h(goods)}</span>` : '';
  }
  function tradePriceResults() {
   const query = tradeSearchText(tr.query);
-  if(!query && !tr.browse) return '';
+  if(!query && !tr.browse && !tr.kinds.size) return '';
   const regions = data.trade.regions.map(region => tradeRegionIds[region]);
-  const matches = tradeIndex().map(good => {
-   const rank = !query ? 1 : tradeSearchText(good.id) === query ? 4 : tradeSearchRank(query, [...good.name, ...(good.aliases || [])]);
-   return {good, rank: rank || (tradeSearchRank(query, good.related || []) ? 0.5 : 0)};
-  }).filter(match => match.rank).sort((a, b) => b.rank - a.rank || L(a.good.name).localeCompare(L(b.good.name)));
-  if(!matches.length) return `<p class="adv-hint">${t('No goods match that search.', 'No hay mercancías que coincidan con la búsqueda.')}</p>`;
   const headers = regions.map(regionName);
-  const rows = matches.map(({good, rank}) => {
+  const matches = tradeIndex().map(good => {
+   const never = tradeNever(good);
+   const rank = !query ? 1 : tradeSearchText(good.id) === query ? 4 : tradeSearchRank(query, [...good.name, ...(good.aliases || [])]);
+   const prices = never ? [] : regions.map((region, i) => tradeRegionalPrice(good, i, region));
+   const comparablePrices = prices.map((price, i) => tradeComparablePrice(good, i, price));
+   const comparable = comparablePrices.filter(price => price != null);
+   const low = Math.min(...comparable.map(price => Array.isArray(price) ? price[0] : price));
+   const high = Math.max(...comparable.map(price => Array.isArray(price) ? price[1] ?? price[0] : price));
+   return {good, never, prices, comparablePrices, low, high, compare: comparable.length > 1,
+    rank: rank || (tradeSearchRank(query, good.related || []) ? 0.5 : 0)};
+  }).filter(({good, never, rank}) => rank && (!tr.kinds.size || tr.kinds.has(tradeKind(good)) || (never && tr.kinds.has('never-sold'))))
+   .sort((a, b) => (tr.sort === 'buy' && a.low !== b.low ? a.low - b.low : 0) ||
+    b.rank - a.rank || L(a.good.name).localeCompare(L(b.good.name)));
+  if(!matches.length) return `<p class="adv-hint">${t('No goods match these filters.', 'No hay mercancías que coincidan con estos filtros.')}</p>`;
+  const rows = matches.map(({good, never, prices, comparablePrices, low, high, compare, rank}) => {
    const source = `<a href="#entry/${h(good.source || 'the-great-flows')}">${h(L(good.place) || t('Atlas source', 'Fuente del Atlas'))}</a>`;
    const note = rank === 0.5 ? L(good.relatedNote) : L(good.note);
-   const reference = good.reference == null ? '' : `<span class="adv-meta">${t('Reference price', 'Precio de referencia')} · ${h(tradeMoney(good.reference))}</span>`;
-   const extra = [['coral', t('Coral Courts', 'Cortes de Coral')], ['assios', 'Assios']].map(([region, label]) => {
+   const referenceOnly = good.reference != null && prices.every(price => price == null) && !Object.values(good.quotes || {}).some(Boolean);
+   const flowLine = (region, label) => {
     const tags = tradeFlowTags(good.id, region);
-    return tags ? `<span class="adv-meta">${label} · ${tags}</span>` : '';
+    return tags ? `<span class="adv-meta">${h(label)} · ${tags}</span>` : '';
+   };
+   const extra = flowLine('coral', t('Coral Courts', 'Cortes de Coral')) + flowLine('assios', 'Assios');
+   const add = !never && good.per_ton > 0 ? `<button type="button" class="adv-chip tr-manifest-add" data-tr-add="${h(good.id)}">${t('Add to manifest', 'Añadir al manifiesto')}</button>` : '';
+   const reference = !never && !referenceOnly && good.reference != null
+    ? `<span class="adv-meta">${t('Reference price', 'Precio de referencia')}: ${h(tradeMoney(good.reference))}${tradeRegistryTotal(good, good.reference)}</span>` : '';
+   const head = `<th scope="row">${h(cap1(L(good.name)))}${reference}<span class="adv-meta">${source}${good.open ? ' · ' + t('Includes estimates', 'Incluye estimaciones') : ''}</span>${note ? `<span class="adv-meta">${h(note)}</span>` : ''}${extra}${add}</th>`;
+   if(never || referenceOnly) {
+    const message = never ? t('Never sold', 'No se vende') : `${t('Anywhere', 'En cualquier parte')}: ${tradeMoney(good.reference)}`;
+    const tax = never ? '' : tradeRegistryTotal(good, good.reference);
+    return `<tr>${head}<td colspan="${regions.length}" class="tr-wide-quote"><span>${h(message)}${tax}${regions.map((region, i) => flowLine(region, headers[i])).join('')}</span></td></tr>`;
+   }
+   const fields = regions.map((region, i) => {
+    const price = prices[i], quote = L(good.quotes?.[i]), tags = tradeFlowTags(good.id, region);
+    const label = quote || (price == null ? t('No price listed', 'Sin precio registrado') : tradeMoney(price));
+    const value = tradeLocalMoney(label, region);
+    const amount = comparablePrices[i];
+    const cheap = compare && amount != null && (Array.isArray(amount) ? amount[0] : amount) === low;
+    const dear = compare && amount != null && (Array.isArray(amount) ? amount[1] ?? amount[0] : amount) === high;
+    const mark = cheap && dear ? t('Cheapest and dearest', 'Más barato y más caro') : cheap ? t('Cheapest', 'Más barato') : dear ? t('Dearest', 'Más caro') : '';
+    return `<td data-label="${h(headers[i])}" class="${cheap ? 'tr-cheap' : ''}${dear ? ' tr-dear' : ''}"><span>${h(value)}${tradeRegistryTotal(good, price, region)}${mark ? `<span class="adv-meta tr-price-mark">${mark}</span>` : ''}${tags ? `<span class="tr-flow-list">${tags}</span>` : ''}</span></td>`;
    }).join('');
-   return `<tr><th scope="row">${h(cap1(L(good.name)))}${reference}<span class="adv-meta">${source}${good.open ? ' · ' + t('Includes estimates', 'Incluye estimaciones') : ''}</span>${note ? `<span class="adv-meta">${h(note)}</span>` : ''}${extra}</th>${regions.map((region, i) => {
-    const tags = tradeFlowTags(good.id, region);
-    return `<td data-label="${h(headers[i])}"><span>${h(tradeQuote(good, i))}${tags ? `<span class="tr-flow-list">${tags}</span>` : ''}</span></td>`;
-   }).join('')}</tr>`;
+   return `<tr>${head}${fields}</tr>`;
   }).join('');
-  return `<div class="tr-table-wrap"><table class="tr-table" aria-label="${t('Prices by region', 'Precios por región')}"><thead><tr><th scope="col">${t('Good and unit', 'Producto y unidad')}</th>${headers.map(label => `<th scope="col">${h(label)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const headings = regions.map((region, i) => {
+   const city = region === 'central-heartland' && tr.port === 'goldwind' ? `<span class="tr-barter">${t('Goldwind · common prices +⅓', 'Ventoro · precios comunes +⅓')}</span>` : '';
+   return `<th scope="col">${h(headers[i])}${city}${tradeBarterText(region)}</th>`;
+  }).join('');
+  return `<div class="tr-table-wrap"><table class="tr-table" aria-label="${t('Prices by region', 'Precios por región')}"><thead><tr><th scope="col">${t('Good and unit', 'Producto y unidad')}</th>${headings}</tr></thead><tbody>${rows}</tbody></table></div>`;
  }
  const trPort = id => data.travel.ports.find(p => p.id === id);
  const trPortName = id => canSee(id) ? titleOf(id) : (trPort(id)?.name || id);
@@ -1698,9 +1783,9 @@ window.Adventurers = (() => {
   tr.lines.forEach(l => want.set(l.good, (want.get(l.good) || 0) + Math.max(1, Math.round(+l.qty || 1))));
   const rows = [], skipped = [];
   want.forEach((qty, id) => {
-   const g = trGood(id), buyUnit = g.prices[ra], sellUnit = g.prices[rb];
-   if(buyUnit === null) {skipped.push({g, why: 'nobuy'}); return;}
-   if(sellUnit === null) {skipped.push({g, why: 'nosell'}); return;}
+   const g = trGood(id), buyUnit = g.prices?.[ra], sellUnit = g.prices?.[rb];
+   if(!Number.isFinite(buyUnit)) {skipped.push({g, why: 'nobuy'}); return;}
+   if(!Number.isFinite(sellUnit)) {skipped.push({g, why: 'nosell'}); return;}
    const r = {g, qty, buyUnit, sellUnit, tons: qty / g.per_ton};
    if(roll) {r.buyM = trMarket(roll2()); r.sellM = trMarket(roll2());}
    r.cost = Math.round(buyUnit * qty * (roll ? r.buyM[1] : 1));
@@ -1800,7 +1885,7 @@ window.Adventurers = (() => {
   ${o.notes.length ? line(t('Notes', 'Notas'), o.notes.map(h).join('<br>')) : ''}</dl></article>`;
  }
  const trLinesHtml = () => {
-  const goods = data.trade.goods.map(g => [g.id, `${cap1(L(g.name))} (${trUnit(g)})`]);
+  const goods = trCargoGoods().map(g => [g.id, `${cap1(L(g.name))} (${trUnit(g)})`]);
   return `<div class="tr-linehead" aria-hidden="true"><span>${t('Cargo', 'Carga')}</span><span>${t('How many', 'Cuántos')}</span><span>${t('Weight', 'Peso')}</span><span></span></div>` + tr.lines.map((l, i) =>
    `<div class="tr-line"><select class="tr-good" aria-label="${t('Cargo', 'Carga')} ${i + 1}">${goods.map(([v, label]) => `<option value="${h(v)}"${v === l.good ? ' selected' : ''}>${h(label)}</option>`).join('')}</select>
    <input class="tr-qty" type="number" min="1" max="100000" value="${l.qty}" inputmode="numeric" aria-label="${t('How many', 'Cuántos')} ${i + 1}"><span class="tr-wt">${h(trWeight(trTons(l)))}</span>
@@ -1817,6 +1902,19 @@ window.Adventurers = (() => {
   <input type="search" id="tr-lookup" value="${h(tr.query)}" placeholder="${t('Wood, nails, horses, honey, ale…', 'Madera, clavos, caballos, miel, cerveza…')}" autocomplete="off">
   <button type="button" class="button cream" id="tr-browse" aria-pressed="${tr.browse}">${t('Browse goods', 'Ver mercancías')} (${tradeIndex().length})</button>
   </div>
+  <div class="tr-lookup-options">
+  <label>${t('Port', 'Puerto')}${sel('tr-lookup-port', [['common', t('Common port', 'Puerto común')], ['goldwind', t('Goldwind', 'Ventoro')]], tr.port)}</label>
+  <label>${t('Sort', 'Orden')}${sel('tr-lookup-sort', [['match', t('Best match', 'Mejor coincidencia')], ['buy', t('Where to buy', 'Dónde comprar')]], tr.sort)}</label>
+  <label class="adv-check"><input type="checkbox" id="tr-local-coins"${tr.localCoins ? ' checked' : ''}> ${t('Regional coin names', 'Nombres regionales de monedas')}</label>
+  </div>
+  <div class="tr-kinds" id="tr-kinds" role="group" aria-label="${t('Filter by kind', 'Filtrar por tipo')}">
+  ${[['', t('All', 'Todo')], ...tradeKinds.map(([id, en, es]) => [id, t(en, es)])].map(([id, label]) =>
+    `<button type="button" class="adv-chip" data-tr-kind="${id}" aria-pressed="${id ? tr.kinds.has(id) : !tr.kinds.size}">${label}</button>`).join('')}
+  </div>
+  <p class="adv-hint">${t('Aboard ship: one leaf-brick is one Tide.', 'A bordo: un ladrillo de hoja clara vale una Marea.')}</p>
+  <details class="tr-mobile-barter"><summary>${t('Regional barter', 'Trueque regional')}</summary>
+  <dl>${Object.keys(tradeBarter).map(region => `<div><dt>${h(regionName(region))}</dt><dd>${h(L(tradeBarter[region]))}</dd></div>`).join('')}</dl></details>
+  <p id="tr-manifest-status" class="adv-hint" role="status"></p>
   <div id="tr-lookup-results" aria-live="polite">${tradePriceResults()}</div></section>
   <section class="adv-panel"><div class="adv-controls">
   <label class="pack-label">${t('Buy in', 'Comprar en')}${sel('tr-from', portOpts, tr.from)}</label>
@@ -1842,15 +1940,53 @@ window.Adventurers = (() => {
   const redraw = () => {$('#tr-lines').innerHTML = trLinesHtml(); $('#tr-add').disabled = tr.lines.length >= TR_MAX; live();};
   const read = () => {tr.from = $('#tr-from').value; tr.to = $('#tr-to').value; tr.lines = readLines(); tr.way = $('#tr-way').value; tr.escort = $('#tr-escort').value; tr.insure = $('#tr-insure').checked; tr.king = $('#tr-king').checked;};
   const show = roll => {read(); tr.out = trRun(roll); $('#tr-out').innerHTML = (tr.out.rows ? `<div class="adv-sheet-actions">${copyButton('tr-sheet')}</div>` : '') + trSheet(tr.out);};
+  const refreshPrices = () => {$('#tr-lookup-results').innerHTML = tradePriceResults();};
   $('#tr-lookup').addEventListener('input', e => {
    tr.query = e.target.value;
-   $('#tr-lookup-results').innerHTML = tradePriceResults();
+   refreshPrices();
   });
   $('#tr-browse').addEventListener('click', e => {
-   tr.browse = !tr.browse;
+   tr.browse = Boolean(tr.query) || !tr.browse;
    tr.query = $('#tr-lookup').value = '';
    e.currentTarget.setAttribute('aria-pressed', tr.browse);
-   $('#tr-lookup-results').innerHTML = tradePriceResults();
+   refreshPrices();
+  });
+  $('#tr-lookup-port').addEventListener('change', e => {tr.port = e.target.value; refreshPrices();});
+  $('#tr-lookup-sort').addEventListener('change', e => {tr.sort = e.target.value; refreshPrices();});
+  $('#tr-local-coins').addEventListener('change', e => {tr.localCoins = e.target.checked; refreshPrices();});
+  $('#tr-kinds').addEventListener('click', e => {
+   const chip = e.target.closest('[data-tr-kind]');
+   if(!chip) return;
+   const kind = chip.dataset.trKind;
+   if(!kind) tr.kinds.clear();
+   else if(tr.kinds.has(kind)) tr.kinds.delete(kind);
+   else tr.kinds.add(kind);
+   e.currentTarget.querySelectorAll('[data-tr-kind]').forEach(button => {
+    const id = button.dataset.trKind;
+    button.setAttribute('aria-pressed', id ? tr.kinds.has(id) : !tr.kinds.size);
+   });
+   refreshPrices();
+  });
+  $('#tr-lookup-results').addEventListener('click', e => {
+   const button = e.target.closest('[data-tr-add]');
+   if(!button) return;
+   const good = trGood(button.dataset.trAdd);
+   if(!good) return;
+   tr.lines = readLines();
+   const line = tr.lines.find(item => item.good === good.id);
+   const status = $('#tr-manifest-status');
+   if(!line && tr.lines.length >= TR_MAX) {
+    status.textContent = t('The manifest already has ten cargo lines.', 'El manifiesto ya tiene diez líneas de carga.');
+    return;
+   }
+   if(line?.qty >= 100000) {
+    status.textContent = t('This cargo line is at its quantity limit.', 'Esta línea de carga llegó a su cantidad máxima.');
+    return;
+   }
+   if(line) line.qty++;
+   else tr.lines.push({good: good.id, qty: 1});
+   redraw();
+   status.textContent = t(`Added one unit of ${L(good.name)} to the manifest.`, `Se añadió una unidad de ${L(good.name)} al manifiesto.`);
   });
   $('#tr-lines').addEventListener('input', live);
   $('#tr-lines').addEventListener('click', e => {const b = e.target.closest('[data-del]'); if(!b || tr.lines.length < 2) return; tr.lines = readLines(); tr.lines.splice(+b.dataset.del, 1); redraw();});
