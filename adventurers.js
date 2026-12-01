@@ -1607,7 +1607,13 @@ window.Adventurers = (() => {
  const tradeIndex = () => {
   const goods = new Map(data.trade.goods.map(good => [good.id, good]));
   for(const good of window.KalvatarTradeCatalog?.goods || []) goods.set(good.id, {...goods.get(good.id), ...good});
-  return [...goods.values()];
+  const catalog = window.KalvatarTradeCatalog;
+  return [...goods.values()].map(good => {
+   const anchor = catalog?.estimateAnchors?.[good.id];
+   return {...good, estimateAnchor: anchor?.slice(0, 2),
+    name: anchor?.[2] ? anchor.slice(2, 4) : good.name,
+    regionalOnly: catalog?.regionalOnly?.[good.id]};
+  });
  };
  const tradeSearchText = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
  function tradeSearchRank(query, names) {
@@ -1663,8 +1669,48 @@ window.Adventurers = (() => {
   return Array.isArray(price) ? [round(price[0]), price[1] == null ? null : round(price[1])] : round(price);
  };
  const tradeDocumentedGoldwind = good => /\bGoldwind\b/i.test(good.place?.[0] || '');
+ const tradeDistance = [[0,1,2,2],[1,0,1,1],[2,1,0,2],[2,1,2,0]];
+ const tradeRouteFactor = (good, i) => {
+  const region = ['northern-frontier','central-heartland','southern-wilds','icy-expanse'][i];
+  const route = window.KalvatarTradeCatalog?.flows?.[region];
+  return route?.exports.includes(good.id) ? 1 : route?.imports.includes(good.id) ? 1.33 : 1.5;
+ };
+ const tradeEstimateRound = value => {
+  const step = value < 20 ? 1 : value < 100 ? 5 : value < 1000 ? 10 : value < 10000 ? 50 : value < 100000 ? 500 : 5000;
+  return Math.max(1, Math.round(value / step) * step);
+ };
+ function tradeEstimate(good, i) {
+  if(good.regionalOnly && !good.regionalOnly.includes(i)) return null;
+  if(good.id === 'ice') return [20,15,null,null][i];
+  const known = (good.prices || []).map((price, region) => ({price, region})).filter(item => item.price != null);
+  const anchors = good.estimateAnchor ? [{region: good.estimateAnchor[0], price: good.estimateAnchor[1]}] : known;
+  if(!anchors.length) return null;
+  anchors.sort((a, b) => tradeDistance[a.region][i] - tradeDistance[b.region][i] ||
+   tradeRouteFactor(good, a.region) - tradeRouteFactor(good, b.region));
+  const {price, region} = anchors[0];
+  const factor = tradeRouteFactor(good, i) / tradeRouteFactor(good, region) * Math.pow(1.08, tradeDistance[region][i]);
+  const round = amount => {
+   const value = amount * factor;
+   return value < 10 && i !== region ? Math.max(1, Math.ceil(value)) : tradeEstimateRound(value);
+  };
+  return Array.isArray(price) ? [round(price[0]), price[1] == null ? null : round(price[1])] : round(price);
+ }
+ function tradeRelativeQuote(good, i) {
+  const quote = good.quotes?.[i]?.[0] || '';
+  const multiplier = /^(?:Twice (?:the )?Goldwind)/.test(quote) ? 2 :
+   /^(?:50% above Goldwind)/.test(quote) ? 1.5 : 0;
+  if(!multiplier || i === 1) return null;
+  const heartland = good.prices?.[1] ?? tradeEstimate(good, 1);
+  if(heartland == null) return null;
+  const goldwind = tradeDocumentedGoldwind(good) ? heartland : tradeScale(heartland, 4 / 3);
+  const scaled = tradeScale(goldwind, multiplier);
+  const round = amount => amount < 100 ? amount : tradeEstimateRound(amount);
+  return Array.isArray(scaled)
+   ? [round(scaled[0]), scaled[1] == null ? null : round(scaled[1])]
+   : round(scaled);
+ }
  const tradeRegionalPrice = (good, i, region) => {
-  const price = good.prices?.[i];
+  const price = good.prices?.[i] ?? tradeRelativeQuote(good, i) ?? tradeEstimate(good, i);
   return price != null && region === 'central-heartland' && tr.port === 'goldwind' && !tradeDocumentedGoldwind(good)
    ? tradeScale(price, 4 / 3) : price;
  };
@@ -1720,7 +1766,8 @@ window.Adventurers = (() => {
    const add = !never && good.per_ton > 0 ? `<button type="button" class="adv-chip tr-manifest-add" data-tr-add="${h(good.id)}">${t('Add to manifest', 'Añadir al manifiesto')}</button>` : '';
    const reference = !never && !referenceOnly && good.reference != null
     ? `<span class="adv-meta">${t('Reference price', 'Precio de referencia')}: ${h(tradeMoney(good.reference))}${tradeRegistryTotal(good, good.reference)}</span>` : '';
-   const head = `<th scope="row">${h(cap1(L(good.name)))}${reference}<span class="adv-meta">${source}${good.open ? ' · ' + t('Includes estimates', 'Incluye estimaciones') : ''}</span>${note ? `<span class="adv-meta">${h(note)}</span>` : ''}${extra}${add}</th>`;
+   const hasEstimates = prices.some((price, i) => price != null && good.prices?.[i] == null);
+   const head = `<th scope="row">${h(cap1(L(good.name)))}${reference}<span class="adv-meta">${source}${good.open || hasEstimates ? ' · ' + t('Includes estimates', 'Incluye estimaciones') : ''}</span>${note ? `<span class="adv-meta">${h(note)}</span>` : ''}${extra}${add}</th>`;
    if(never || referenceOnly) {
     const message = never ? t('Never sold', 'No se vende') : `${t('Anywhere', 'En cualquier parte')}: ${tradeMoney(good.reference)}`;
     const tax = never ? '' : tradeRegistryTotal(good, good.reference);
@@ -1728,13 +1775,16 @@ window.Adventurers = (() => {
    }
    const fields = regions.map((region, i) => {
     const price = prices[i], quote = L(good.quotes?.[i]), tags = tradeFlowTags(good.id, region);
-    const label = quote || (price == null ? t('No price listed', 'Sin precio registrado') : tradeMoney(price));
+    const relative = price != null && /^(?:Twice (?:the )?Goldwind|50% above Goldwind)/.test(good.quotes?.[i]?.[0] || '');
+    const estimated = price != null && good.prices?.[i] == null;
+    const label = relative ? tradeMoney(price) : quote ||
+     (price == null ? t('Not offered here', 'No se ofrece aquí') : tradeMoney(price));
     const value = tradeLocalMoney(label, region);
     const amount = comparablePrices[i];
     const cheap = compare && amount != null && (Array.isArray(amount) ? amount[0] : amount) === low;
     const dear = compare && amount != null && (Array.isArray(amount) ? amount[1] ?? amount[0] : amount) === high;
     const mark = cheap && dear ? t('Cheapest and dearest', 'Más barato y más caro') : cheap ? t('Cheapest', 'Más barato') : dear ? t('Dearest', 'Más caro') : '';
-    return `<td data-label="${h(headers[i])}" class="${cheap ? 'tr-cheap' : ''}${dear ? ' tr-dear' : ''}"><span>${h(value)}${tradeRegistryTotal(good, price, region)}${mark ? `<span class="adv-meta tr-price-mark">${mark}</span>` : ''}${tags ? `<span class="tr-flow-list">${tags}</span>` : ''}</span></td>`;
+    return `<td data-label="${h(headers[i])}" class="${cheap ? 'tr-cheap' : ''}${dear ? ' tr-dear' : ''}"><span>${estimated ? '≈ ' : ''}${h(value)}${tradeRegistryTotal(good, price, region)}${estimated ? `<span class="adv-meta">${t('Estimated', 'Estimado')}${relative ? ' · ' + h(quote) : ''}</span>` : ''}${mark ? `<span class="adv-meta tr-price-mark">${mark}</span>` : ''}${tags ? `<span class="tr-flow-list">${tags}</span>` : ''}</span></td>`;
    }).join('');
    return `<tr>${head}${fields}</tr>`;
   }).join('');
@@ -1911,7 +1961,7 @@ window.Adventurers = (() => {
   ${[['', t('All', 'Todo')], ...tradeKinds.map(([id, en, es]) => [id, t(en, es)])].map(([id, label]) =>
     `<button type="button" class="adv-chip" data-tr-kind="${id}" aria-pressed="${id ? tr.kinds.has(id) : !tr.kinds.size}">${label}</button>`).join('')}
   </div>
-  <p class="adv-hint">${t('Aboard ship: one leaf-brick is one Tide.', 'A bordo: un ladrillo de hoja clara vale una Marea.')}</p>
+  <p class="adv-hint">${t('Aboard ship: one leaf-brick is one Tide. ≈ marks a price estimated from Atlas quotes and trade routes; regional services are priced only where offered.', 'A bordo: un ladrillo de hoja clara vale una Marea. ≈ indica un precio estimado según las cotizaciones y rutas del Atlas; los servicios regionales solo tienen precio donde se ofrecen.')}</p>
   <details class="tr-mobile-barter"><summary>${t('Regional barter', 'Trueque regional')}</summary>
   <dl>${Object.keys(tradeBarter).map(region => `<div><dt>${h(regionName(region))}</dt><dd>${h(L(tradeBarter[region]))}</dd></div>`).join('')}</dl></details>
   <p id="tr-manifest-status" class="adv-hint" role="status"></p>

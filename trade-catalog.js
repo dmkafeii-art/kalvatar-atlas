@@ -22,6 +22,7 @@ window.KalvatarTradeCatalog = (() => {
   {id:'greymoor-coffee', name:['Greymoor coffee, a pound','Café de Greymoor, una libra'], prices:[null,30,null,null], source:'luxuries-of-the-isles', place:['Goldwind','Ventoro']},
   {id:'chocolate', name:['Drinking chocolate, one cup','Chocolate para beber, una taza'], aliases:['hot chocolate','chocolate caliente'], prices:[null,10,null,null], source:'luxuries-of-the-isles', place:['Goldwind coffeehouses','Casas de café de Ventoro']},
   {id:'white-candle', name:['White candle from Frosthold oil, one candle','Vela blanca de aceite de Bastión de Escarcha, una vela'], aliases:['candles','velas'], related:['wax candle','wax candles','beeswax candle','vela de cera','velas de cera'], prices:[null,2,null,null], source:'silverport', place:['Goldwind','Ventoro'], relatedNote:['Wax candles have no documented quote. This is an oil candle.','Las velas de cera no tienen precio documentado. Esta es de aceite.']},
+  {id:'wax-candle', name:['Beeswax candle, one','Vela de cera de abeja, una'], aliases:['wax candle','wax candles','beeswax candle','vela de cera','velas de cera','candles','velas'], source:'crafts-and-guilds', note:['Estimated price; no Atlas quote for beeswax candles.','Precio estimado; el Atlas no cotiza velas de cera de abeja.']},
   {id:'tallow-candle', name:['Tallow candle','Vela de sebo'], aliases:['candles','velas'], source:'below', note:['Used in trade Below, where prices are counted in hours of light.','Se comercia en Abajo, donde los precios se cuentan en horas de luz.']},
   {id:'long-night-candle', name:['Long-Night Candle','Vela de la Larga Noche'], source:'frosthold'},
   {id:'whale-oil-pint', name:['Whale oil, a pint','Aceite de ballena, una pinta'], prices:[6,5,4,1], source:'the-great-flows'},
@@ -244,5 +245,64 @@ window.KalvatarTradeCatalog = (() => {
    exports:'steel continental-wine books firearms free-city-pistol great-auroc silver'.split(' ')
   }
  };
- return {goods, flows};
+ // DM estimates for goods without a documented numeric quote. Each tuple is
+ // [anchor region, price in Bits, English unit, Spanish unit]. The UI marks
+ // every derived regional price, so these do not become Atlas canon by accident.
+ const estimateAnchors = {
+  'heather-ale':[0,1,'Tarvan heather ale, a mug','Cerveza de brezo tarvana, un tarro'],
+  honey:[1,5,'Honey, a small jar','Miel, un tarro pequeño'],
+  nails:[0,1,'Iron nail, each','Clavo de hierro, cada uno'],
+  'tallow-candle':[1,1,'Tallow candle, each','Vela de sebo, cada una'],
+  'wax-candle':[1,3],
+  'long-night-candle':[3,100,'Long-Night Candle, one','Vela de la Larga Noche, una'],
+  'lamp-oil':[1,6,'Fine lamp oil, a pint','Aceite fino para lámparas, una pinta'],
+  'continental-wine':[0,10,'Continental wine, a bottle','Vino continental, una botella'],
+  wrackcandy:[1,1,'Wrackcandy, one piece','Dulce de alga, una pieza'],
+  'saurian-meat':[2,2,'Saurian meat, a pound','Carne de saurio, una libra'],
+  'saurian-hide':[2,50,'Cured saurian hide, one','Piel de saurio curtida, una'],
+  'saurian-teeth':[2,5,'Saurian tooth, one','Diente de saurio, uno'],
+  plumes:[2,20,'Fine plumes, a bundle','Plumas finas, un manojo'],
+  linen:[0,80,'Linen, a bolt','Lino, una pieza'],
+  wool:[0,80,'Wool, a bolt','Lana, una pieza'],
+  silk:[1,500,'Silk, a bolt','Seda, una pieza'],
+  coral:[1,50,'Coral, a branch','Coral, una rama'],
+  'reef-stone':[1,2000,'Living reef-stone, a block','Piedra viva de arrecife, un bloque'],
+  shell:[1,20,'Rare shell, one','Concha rara, una'],
+  'deep-materials':[1,500,'Deep-sea salvage, a lot','Rescate de aguas profundas, un lote'],
+  gold:[2,100,'River gold, an ounce','Oro de río, una onza'],
+  silver:[0,10,'Silver, an ounce','Plata, una onza'],
+  silverwork:[1,50,'Silverwork, a small piece','Platería, una pieza pequeña'],
+  brass:[1,5,'Brass, a bar','Latón, una barra'],
+  bronze:[1,8,'Bronze, a bar','Bronce, una barra'],
+  'kraken-salvage':[3,1000,'Kraken’s Maw salvage, a lot','Rescate de las Fauces del Kraken, un lote'],
+  incense:[1,10,'Incense, a bundle','Incienso, un manojo'],
+  herbs:[1,2,'Garden herbs, a bundle','Hierbas de huerto, un manojo'],
+  medicine:[1,10,'Medicinal herbs and remedies, a bundle','Hierbas medicinales y remedios, un manojo'],
+  stone:[1,30,'Quarried stone, a cartload','Piedra de cantera, una carreta'],
+  steel:[0,50,'Steel, a bar','Acero, una barra'],
+  tools:[1,10,'Worked metal tool, one','Herramienta de metal trabajado, una'],
+  jewelry:[1,200,'Jewelry, a modest piece','Joyería, una pieza modesta'],
+  firearms:[1,8000,'Firearm, a common musket','Arma de fuego, un mosquete común'],
+  obsidian:[1,10,'Obsidian, a raw piece','Obsidiana, una pieza en bruto'],
+  'lamp-glass':[1,10,'Lamp glass, a pane','Vidrio de lámpara, un panel'],
+  lamp:[1,5,'Hooded lantern, harbor make','Farol con capucha, hechura de puerto'],
+  'star-chart':[1,1000,'Printed star chart, one','Carta estelar impresa, una'],
+  lens:[1,200,'Glass lens, one','Lente de vidrio, una'],
+  clocks:[0,500,'Clock, a modest one','Reloj, uno modesto'],
+  'music-box':[1,300,'Music box, a small one','Caja de música, una pequeña'],
+  ships:[1,200000,'Coastal trader, one mast','Mercante costero, de un palo'],
+  rope:[1,10,'Rope, fifty feet','Cuerda, cincuenta pies'],
+  seafood:[1,2,'Fresh seafood, a pound','Mariscos frescos, una libra'],
+  'krysta-raw':[2,3000,'Raw Krysta, an uncut stone','Krysta en bruto, una piedra sin tallar'],
+  'grommoth-cheese':[1,20,'Grommoth cheese, a small wheel','Queso de grommoth, una rueda pequeña'],
+  'roof-goat-cheese':[1,5,'Roof-goat cheese, a small wheel','Queso de cabra de tejado, una rueda pequeña'],
+  sweetbitter:[2,2,'Sweetbitter, one piece','Dulceamargo, una pieza']
+ };
+ // These named fees only exist at the stated place. A fabricated price in
+ // another region would suggest that the service is offered there.
+ const regionalOnly = {
+  'widows-teeth-pilot':[0], 'coil-pilot':[0],
+  'strait-money':[0], tollmen:[0], 'dream-reading':[0]
+ };
+ return {goods, flows, estimateAnchors, regionalOnly};
 })();
