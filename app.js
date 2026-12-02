@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "salt-promise": ["scenes", "Before a voyage, a sailor and his mother each fold a pinch of salt from the same cellar into a cloth to keep until they meet again.", "Antes de un viaje, un marinero y su madre guardan cada uno una pizca de sal del mismo salero en un paño hasta volver a encontrarse.", "salt-promise-departure-v1", {height:864}],
+ "house-starborn": ["scenes", "House Starborn astronomers chart the sky and the tides above the clouds of Highspire.", "Los astrónomos de la Casa Starborn trazan las estrellas y las mareas sobre las nubes de Highspire.", "house-starborn-observatory-v1", {height:864}],
+ "green-fire": ["scenes", "The Green Fire reclaims a cleared field as the jungle advances fast enough for a guide to watch it grow.", "El Fuego Verde recupera un campo despejado mientras la selva avanza tan rápido que un guía puede verla crecer.", "green-fire-reclaims-field-v1", {height:864}],
+ "eamos-goldwind": ["folk", "Eamos surveys the windblown gulf as the first harbor and University of Goldwind rise below him.", "Eamos contempla el golfo azotado por el viento mientras se levantan el primer puerto y la Universidad de Ventoro.", "eamos-goldwind-founding-v1", {height:864}],
  "mending": ["scenes", "Neighbors repair the worst-damaged roof together after the storm, while a darning spider tends a torn sleeve.", "Los vecinos reparan juntos el tejado más dañado tras la tormenta, mientras una araña zurcidora remienda una manga.", "mending-roof-after-storm-v1", {height:864}],
  "iliriel-the-perfect-form": ["scenes", "A sculptor searches for the smallest flaw in a marble figure beside a covered mirror in Iliriel's hall.", "Una escultora busca el defecto más pequeño en una figura de mármol junto a un espejo cubierto en el salón de Iliriel.", "iliriel-perfect-form-mirror-hall-v1", {width:1086,height:1448}],
  "drow": ["scenes", "Drow raiders carry stolen lamps, salt, and iron down into a mine shaft.", "Asaltantes drow llevan lámparas, sal y hierro robados al interior de una mina.", "drow-minehead-raid-v1", {height:864}],
@@ -745,6 +749,7 @@ const entryIllustrations = {
  'sunhold': ['scenes', 'Two workers lift a block of pressed brightleaf on Sunhold’s terraces.', 'Dos trabajadores levantan un ladrillo de hoja clara prensada en las terrazas de Bastión del Sol.']
 };
 const galleryScenes = {
+ "house-starborn": [["highspire-painterly-v2", "A night at Highspire", "Una noche en Highspire", "Astronomers work inside a Highspire observatory as an Aethyn glides past beneath Valtaire and Ciel.", "Los astrónomos trabajan en un observatorio de Highspire mientras un Aethyn planea ante Valtaire y Ciel.", {width:1536,height:1024,presentation:"gallery"}]],
  "fishbread-food": [
   ["fishbread-goldwind-approved-v1", "Goldwind", "Ventoro", "Grilled sea fish with spiced oil in toasted flatbread on the Goldwind quay.", "Pescado de mar a la brasa con aceite especiado en pan plano tostado, en el muelle de Ventoro."],
   ["fishbread-frontier-approved-v1", "Northern Frontier", "Frontera Norte", "Grilled salt fish in dark rye flatbread on a cold northern quay.", "Pescado salado a la parrilla en pan plano de centeno oscuro, en un muelle de la Frontera Norte."]
