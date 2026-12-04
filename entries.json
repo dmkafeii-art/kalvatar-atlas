@@ -20508,7 +20508,10 @@
    "ledger-wolves",
    "ecler",
    "hera-seaworth"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-caelvaron",
@@ -20969,7 +20972,10 @@
    "kakankal-emperor-of-flames",
    "sigil",
    "noble-houses"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-faust",
@@ -21424,7 +21430,10 @@
    "noble-houses",
    "chainbreakers",
    "verdant-pact"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-holst",
@@ -21647,7 +21656,10 @@
    "noble-houses",
    "northern-frontier",
    "long-war"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-kaldmark",
@@ -21867,7 +21879,10 @@
    "sigil",
    "kaldmark",
    "frost-elves"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-pelagar",
@@ -22296,7 +22311,10 @@
   "related": [
    "sigil",
    "noble-houses"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-silverthorn",
@@ -22514,7 +22532,10 @@
    "sigil",
    "noble-houses",
    "elowen-silverthorn"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-solenne",
@@ -22725,7 +22746,10 @@
    "heartland",
    "sigil",
    "noble-houses"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-starborn",
@@ -22943,7 +22967,10 @@
    "aethyn",
    "noble-houses",
    "singing-cliffs"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-stormweaver",
@@ -23174,7 +23201,10 @@
    "lighthouses",
    "brine-brotherhood",
    "lanternwrights-guild"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-sunforge",
@@ -23393,7 +23423,10 @@
    "mercantile-congress",
    "sigil",
    "noble-houses"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-vanris",
@@ -24068,7 +24101,10 @@
    "heartland",
    "sigil",
    "noble-houses"
-  ]
+  ],
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "house-vol-kaern",

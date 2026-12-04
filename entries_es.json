@@ -15293,47 +15293,206 @@
  "house-blackstrand": {
   "gloss": "House Blackstrand",
   "subtitle": "El Señor del Libro Mayor",
-  "summary": "El Señor del Libro Mayor: una casa Gran Señor (por influencia; su rango en tierras es lo de menos en su poder) cuyo lema es “Toda cuenta se cobra”.",
+  "summary": "El Señor del Libro Mayor: la casa banquera de Ventoro, cuya cabeza es Primera Tesorera de la Casa de los Tesoreros, cuyo sello está en cada Orsal, que tiene las deudas de media nobleza y que no necesita un asiento en el Consejo para gobernar el Congreso.",
   "facts": [
    [
     "Conocida como",
-    "El Señor del Libro Mayor"
+    "el Señor del [[Libro Mayor|Ledger]]"
    ],
    [
     "Rango",
-    "[[Gran Señor|Highlord]] (por influencia; su rango en tierras es lo de menos en su poder)"
+    "[[Gran Señor|Highlord]] (por influencia; su rango de tierras es lo de menos en su poder)"
    ],
    [
     "Sede",
-    "El barrio de la banca de [[Ventoro|Goldwind]]"
+    "el barrio de los bancos de [[Ventoro|Goldwind]]"
    ],
    [
     "Emblema",
-    "Una franja negra sobre una moneda de oro, en verde y negro"
+    "una franja negra sobre una moneda de oro, en verde y negro"
    ],
    [
     "Lema",
-    "\"Toda cuenta se cobra.\""
+    "“Toda cuenta se cobra.”"
    ],
    [
-    "Jefa",
-    "[[Dama|Lady]] Maera [[Hebranegra|Blackstrand]]"
+    "Jefe",
+    "la Dama Maera [[Hebranegra|Blackstrand]]"
+   ],
+   [
+    "Parientes notables",
+    "Sabin Hebranegra, conocida en el comercio marítimo como Hera [[Valemar|Seaworth]]"
+   ],
+   [
+    "Dominio",
+    "unas pocas haciendas en el golfo de Ventoro; su verdadero dominio es la [[Casa de los Tesoreros|Reckoners' Hall]]"
+   ],
+   [
+    "Negocios",
+    "la parte de la familia en la Casa de los Tesoreros: depósitos, préstamos, letras, préstamos a la gruesa, el Libro Mayor y la garantía de cada Orsal"
+   ],
+   [
+    "Ingresos",
+    "unos 6,000 [[Orsales|Orsals]] al año por sus tierras (la cifra de los propios Tesoreros); el dinero de la Casa no se cuenta, y la Casa no lo dice"
+   ],
+   [
+    "Vasallos",
+    "tres casas juramentadas, y muchísimos señores en sus libros"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 250 guardias de bóveda, la Guardia de las Cuentas"
+   ],
+   [
+    "Leva completa",
+    "unos 600"
+   ],
+   [
+    "Buques de guerra",
+    "ninguno"
+   ],
+   [
+    "Cascos mercantes",
+    "ninguno propio; tiene préstamos a la gruesa sobre cientos"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "ningún soldado; la Casa les presta a las casas el dinero para los suyos, a uno de cada veinte"
+   ],
+   [
+    "Aliados",
+    "el [[Congreso Mercantil|Mercantile Congress]], que gobierna"
+   ],
+   [
+    "Rivales",
+    "ninguno que admita; el Mostrador Violeta, al que desprecia"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Hebranegra, el Señor del Libro Mayor.",
-     "Rango: Gran Señor (por influencia; su rango en tierras es lo de menos en su poder).",
-     "Sede: el barrio de la banca de Ventoro.",
-     "Emblema: una franja negra sobre una moneda de oro, en verde y negro.",
-     "Lema: \"Toda cuenta se cobra.\"",
-     "Jefa: Dama Maera Hebranegra."
+     "Hebranegra es la casa banquera, Gran Señor por influencia: su rango de tierras es lo de menos en su poder. Su emblema es una franja negra sobre una moneda de oro, en verde y negro, y su lema es *“Toda cuenta se cobra.”* El emblema está tallado sobre las puertas de la Casa de los Tesoreros, y la marca de libro de la Casa está acuñada en el reverso de cada Orsal de las islas.",
+     "Tiene las deudas de media nobleza y una buena parte del Congreso además, y su cabeza puede arruinar a más señores con un libro de cuentas que la mayoría con una flota. La Dama Maera Hebranegra es la [[Primera Tesorera|First Reckoner]], ama de la Casa de los Tesoreros y el verdadero poder detrás del Congreso Mercantil. No tiene asiento en el [[Consejo|Council]] y no le hace falta. El representante del Congreso dice solo lo que Hebranegra puede darse el lujo de dejarle decir."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Hebranegra eran cambistas de las [[Ciudades Libres|Free Cities]], una familia que pesaba monedas en una mesa de balanza del puerto de Castia. Durante el [[Éxodo|Exodus]] les prestaron a las grandes casas para su pasaje, y la crónica de la casa dice que cada uno de esos préstamos se pagó. Los enemigos de la casa dicen que por eso es tan rica.",
+     "**La Casa de los Tesoreros (hacia el 30 EC).** Cuando se fundó Ventoro, un Hebranegra y otras cuatro familias banqueras fundaron la Casa de los Tesoreros en su nuevo barrio de los bancos, como un gremio para guardar depósitos y prestar. Un Hebranegra ha sido Primer Tesorero durante la mayor parte de la historia de la Casa.",
+     "**La garantía (hacia el 55 EC).** Cuando el Consejo se mudó a Ventoro y montó la [[Ceca de la Carta|Charter Mint]], le pidió a la Casa que garantizara su moneda. Desde entonces no se ha acuñado ningún Orsal sin el sello de un Tesorero, y cada Orsal lleva la marca de libro de los Tesoreros y un número de serie acuñado.",
+     "**La Peste (hacia el 90 EC).** Durante la [[Peste del Mar Ardiente|Plague of the Burning Sea]], cuando el comercio se detuvo y la mitad de las casas mercantes del [[Corazón|Heartland]] no podían pagar, la Casa no les cobró sus deudas. Se las compró. Cuando volvió el comercio, Hebranegra era dueña del papel de casi todo el Congreso.",
+     "**Hoy (175 EC).** La Dama Maera es Primera Tesorera. La Casa tiene casas de cuentas en nueve ciudades y ninguna en [[Puerto Varan|Varan Port]], donde [[Buentiempo|Fairweather]] lleva sus propios libros. Tres [[Monedías|Coinsdays]] sin pagar todavía ponen un nombre en el Libro Mayor, y un nombre en el Libro Mayor todavía lo conoce cada banquero de las islas para el Monedía siguiente."
+    ]
+   },
+   {
+    "title": "El barrio de los bancos",
+    "paragraphs": [
+     "La sede de la casa es el barrio de los bancos de Ventoro, en el anillo sobre los muelles."
+    ],
+    "list": [
+     "**La Casa de los Tesoreros**, un edificio cuadrado de piedra oscura sin ventanas en la planta baja y con la franja negra y la moneda sobre la puerta. Su gran sala tiene cien escritorios de cuentas y es tan silenciosa como un templo.",
+     "**Las bóvedas**, bajo la Casa, talladas en la roca, protegidas por los propios conjuradores de la casa y por cerraduras que, notan los salones, no son de los [[Espinaplata|Silverthorn]].",
+     "**La Casa Hebranegra**, detrás de la Casa de los Tesoreros, el hogar de la familia: angosta, alta y amueblada con los regalos de deudores agradecidos.",
+     "**Las casas de cuentas** de [[Fuerte de Hierro|Ironfort]], [[Bastión|Bastion]], [[Confín de Tormentas|Stormreach]], Ventoro, [[Puerto Plata|Silverport]], Aurelion, [[Puerto Sur|Southhaven]], [[Bastión de Escarcha|Frosthold]] y Jakupur, esta última por tratado y de mala gana."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "Las tierras de la casa dejan unos 6,000 Orsales al año. Nadie cuenta el resto, porque el resto es de la Casa de los Tesoreros, y la Casa no publica. La familia tiene la parte más grande de ella."
+    ],
+    "list": [
+     "**Los depósitos.** La cuota de la bóveda es un [[Ancla|Anchor]] por cada cien, al año.",
+     "**Los préstamos.** Uno de cada veinte al año para el Consejo o una de las [[Cinco|the Five]], uno de cada doce para una gran casa, uno de cada ocho para un mercader y hasta uno de cada cinco para un artesano.",
+     "**Las letras.** Cartas de crédito selladas, pagaderas en cualquier [[casa de cuentas|counting-house]], por dos de cada cien.",
+     "**El préstamo a la gruesa.** Préstamos de mar sobre barcos y cargas, que se perdonan si el barco se pierde, lo que hace de la Casa el asegurador de las islas.",
+     "**Naufragios y rescates.** La Casa registra cada reclamo, por un décimo.",
+     "**La garantía.** La cuota de la Casa por sellar los Orsales del Consejo."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Tres casas están juramentadas a Hebranegra, y son las menos de cualquier gran casa, porque Hebranegra no necesita vasallos. Tiene deudores.",
+     "**Casa Thrane**, Hacendado. Tesoreros desde hace cuatro generaciones, y los principales contadores de la casa en la Casa de los Tesoreros.",
+     "**Casa Tessick**, Abanderado. Guardianes del Libro Mayor, el registro de las deudas sin pagar, que mandan sus páginas a cada casa de cuentas cada Monedía.",
+     "**Casa Ullard**, Abanderado. Capitanes de la Guardia de las Cuentas.",
+     "La mitad de los abanderados que acuñó la Casa Quillane están en los libros de alguna casa mercante, y casi todas esas casas mercantes están en los de Hebranegra."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Hebranegra no tiene ejército ni flota, y los señores de las islas le temen más que a la mayoría de las casas que sí los tienen."
+    ],
+    "list": [
+     "**La Guardia de las Cuentas:** unos 250 guardias que cuidan la Casa de los Tesoreros, las bóvedas y las casas de cuentas. Nunca han tenido que pelear una batalla, solo muchísimas discusiones muy cortas.",
+     "**La leva completa:** unos 600 con las levas de los vasallos, que la casa nunca ha llamado.",
+     "**En el mar:** ningún buque de guerra en el Registro del Castellano, y ningún casco mercante propio. La Casa tiene préstamos a la gruesa sobre cientos de barcos, lo que quiere decir que una buena parte de la flota mercante de las islas es, en cierto sentido, de Hebranegra hasta que vuelve a casa.",
+     "**La fuerza de verdad:** una carta de la Casa. Un señor al que le cobran la deuda no puede pagarles a sus soldados, y un señor que no puede pagarles a sus soldados no tiene soldados.",
+     "**El [[Llamado de la Carta|Charter Call]]** no la toca. La casa ha señalado que el Llamado de la Carta hay que pagarlo, y que el Consejo pide prestado a uno de cada veinte."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**El Monedía.** La Casa salda las cuentas en Monedía, el noveno día de cada Ciclo, y esa noche la familia come una cena sencilla, sea lo que sea que les sirvan a sus invitados.",
+     "**El tercer Monedía.** Tres Monedías sin pagar ponen un nombre en el Libro Mayor. La casa manda una carta cortés en el primero y otra en el segundo. En el tercero no manda nada, porque ya no le hace falta.",
+     "**El número de serie.** A cada niño Hebranegra le dan al nacer un Orsal con un número de serie anotado en el libro de la familia. El de Maera todavía está en su monedero.",
+     "**Ningún regalo rechazado.** La casa acepta cada regalo de un deudor, y lo anota en el haber de la cuenta del deudor, cosa que se le hace saber al deudor.",
+     "**La sala callada.** La gran sala de la Casa se mantiene en silencio. Una voz levantada ahí se multa con una [[Marea|Tide]], y la multa se anota."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [],
+    "list": [
+     "**La Dama Maera.** Maera Hebranegra es una mujer pequeña, pulcra y de pelo blanco, con una voz suave y una memoria perfecta para las cifras. Va a muy pocas fiestas y se habla de ella en todas. Los salones dicen que puede decirte lo que debe cualquier señor del salón, hasta la Marea, sin buscarlo, y casi tienen razón: no le hace falta estar en el salón.",
+     "**Sabin.** Sabin Hebranegra es conocida en el comercio marítimo como Hera Valemar, una figura propia en los muelles, y la familia no explica por qué la sobrina de Maera usa otro nombre en el mar.",
+     "**En la Casa.** Un señor viene a la Casa a pedir prestado. Lo llevan a una sala callada, le dan buen vino y no le preguntan nada sobre para qué es el dinero. Firma. Al salir, un escribiente de los Tessick le entrega una tarjetita con su Monedía, y él se la guarda en el bolsillo, y por el resto de su vida va a saber qué día del Ciclo es ese."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "La casa gobierna el Congreso Mercantil a través de la Casa de los Tesoreros y de las deudas. Es cortés con Vol Kaern y desprecia al Mostrador Violeta, que presta a cambio de favores y no paga su parte de la dignidad de la Casa. Tiene papel sobre Vanris, sobre los abanderados de Quillane y sobre más de las Cinco de lo que a cualquiera de las Cinco le gustaría que se supiera. Todos le deben a Hebranegra. Nadie lo dice en el piso del Congreso."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Maera Hebranegra tiene una deuda del propio Consejo, y nunca la ha cobrado.” (un escribiente de la Casa de los Tesoreros)",
+     "“Cada gran casa le ha pagado a Hebranegra por lo menos una vez. Solo una ha pagado completo.” (se oye en el barrio de los bancos)",
+     "“La Casa está investigando la fuga de plata, y la Primera Tesorera firma los papeles de la investigación con la misma tinta que todo lo demás.” (un contador de los Thrane)",
+     "“La Bolsa Doraguja no es lo que parece. Pregunta de quién es el dinero que respalda su fianza.” (un factor del Congreso)",
+     "“La Armada compra cada año más forro para cascos del que tiene cascos que forrar.” (un calderero de Aurelion)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una deuda que compró Hebranegra, con tu nombre, y una carta muy cortés.",
+     "La Casa de los Tesoreros necesita que se verifique un contrato en un lugar adonde no puede mandar a sus propios escribientes.",
+     "Un señor que le debe a Hebranegra quiere ayuda para desaparecer antes del tercer Monedía.",
+     "Un escribiente de los Tessick encontró en el Libro Mayor un nombre que se anotó y después se borró, y el borrón lo hizo la Casa.",
+     "Hera Valemar necesita que alguien lleve una carga, y no quiere que la familia se entere."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbRG/DsWEgQ3VlbnRhfE1hZGFtIFRhbGx5XV0geSBsYSBbW0TDqWNpbWEgQ3VlbnRhfFRlbnRoIEFjY291bnRdXS4qKiBMYSBDYXNhIG51bmNhIGhhIHNhY2FkbyBhIERvw7FhIFtbQ3VlbnRhfFRhbGx5XV0gcGFyYSBsYSBEw6ljaW1hIEN1ZW50YS4gTWFlcmEgbm8gcXVpZXJlIHNhYmVyIHNpIGxhcyBjdWVudGFzIHNlIGRldGVuZHLDrWFuLiIsICIqKltbTG9zIExvYm9zIGRlbCBMaWJybyBNYXlvcnxUaGUgTGVkZ2VyIFdvbHZlc11dLioqIE5vIHNvbiBsYSBtYW5vIGRlIGxhIENhc2EuIFNvbiBzdXMgcHJvdmVlZG9yZXMuIENhZGEgW1tNb25lZMOtYXxDb2luc2RheV1dLCB1biBmYWN0b3IgZGUgbG9zIFRocmFuZSBsZXMgY29tcHJhIGNvbiBkZXNjdWVudG8gYSBsb3MgTG9ib3Mgc3UgcGFwZWwgbcOhcyBtYWR1cm8sIHkgbGEgQ2FzYSBsbyBjb2JyYSBhIHZhbG9yIGNvbXBsZXRvLCBlbiBbW3RpbnRhIGRlIGxpYnJvIG1heW9yfGxlZGdlciBpbmtdXSwgc2luIHVuIGN1Y2hpbGxvIGEgbGEgdmlzdGEuIExhIG5lZ2FjacOzbiBkZSBNYWVyYSBlcyBjaWVydGEsIHkgbm8gemFuamEgbmFkYSBwb3JxdWUgbm8gZGViZSB6YW5qYXJsby4iLCAiKipFbCDDum5pY28gYm9ycsOzbi4qKiBMYSBtYW5jaGEgcm9qYSBkZWwgW1tMaWJybyBNYXlvcnxMZWRnZXJdXSBlcyBlbCBub21icmUgZGUgU2FiaW4gW1tIZWJyYW5lZ3JhfEJsYWNrc3RyYW5kXV0uIEEgbG9zIGRpZWNpbnVldmUgYcOxb3MgbGUgcGlkacOzIHByZXN0YWRvIGEgbGEgQ2FzYSBkZSBzdSBwcm9waWEgZmFtaWxpYSwgcGVyZGnDsyBsYSBjYXJnYSB5IGVudHLDsyBlbiBlbCBMaWJybyBNYXlvciBlbCB0ZXJjZXIgTW9uZWTDrWEsIGNvbW8gY3VhbHF1aWVyIG90cm8uIE1hZXJhIGludGVudMOzIGJvcnJhciBsYSBsw61uZWEsIGxhIMO6bmljYSB2ZXogcXVlIHVuYSBbW1ByaW1lcmEgVGVzb3JlcmF8Rmlyc3QgUmVja29uZXJdXSBsbyBoYSBpbnRlbnRhZG8sIHkgbGEgdGludGEgZGVsIGxpYnJvIGxvIGRlasOzIHZlci4gRGVzZGUgZW50b25jZXMgU2FiaW4gbmF2ZWdhIGNvbW8gSGVyYSBbW1ZhbGVtYXJ8U2Vhd29ydGhdXSwgeSBudW5jYSBsZSBoYSBwZXJkb25hZG8gYSBzdSB0w61hIGVsIGZhdm9yLiIsICIqKkxvIHF1ZSB2YWxlIGxhIENhc2EuKiogRW4gbGFzIELDs3ZlZGFzIGRlIGxhIE1vbmVkYSBoYXkgdW5vcyAzMDAsMDAwIFtbT3JzYWxlc3xPcnNhbHNdXSwgeSBtZW5vcyBkZSB1biB0ZXJjaW8gZXMgZGUgbGEgcHJvcGlhIENhc2EuIFN1IHBhcGVsIHNvYnJlIGxhcyBpc2xhcyB2YWxlIHF1aXrDoXMgY2luY28gdmVjZXMgZXNvLCBzaSBhbGd1bmEgdmV6IHNlIGNvYnJhcmEgdG9kbyBkZSBnb2xwZSwgY29zYSBxdWUgdGVybWluYXLDrWEgY29uIGxhIENhcnRhLiJdLCAibGlzdCI6IFsiKipbW0xhIETDqWNpbWEgQ3VlbnRhfFRoZSBUZW50aCBBY2NvdW50XV0uKiogTGEgcGxhdGEgZGUgbGEgW1tWaWdpbGlhfFZpZ2lsXV0gc2UgY29tcHJhIGEgdHJhdsOpcyBkZSBsYSBEw6ljaW1hIEN1ZW50YSBkZSBsYSBbW0Nhc2EgZGUgbG9zIFRlc29yZXJvc3xSZWNrb25lcnMnIEhhbGxdXSwgZGlzZnJhemFkYSBkZSBjb250cmF0b3MgZGUgZm9ycm8gZGUgY2FzY29zIHkgZGUgZmFyb2xlcyBwYXJhIGxhIEFybWFkYSwgeSBNYWVyYSBmaXJtYSBjYWRhIHDDoWdpbmEgKFZvbHVtZW4gWFhJKS4gRXMgZGUgbGFzIHBvY2FzIHBlcnNvbmFzIHF1ZSBzYWJlbiBkZSBsYSBWaWdpbGlhLiBFbCBydW1vciBkZWwgY2FsZGVyZXJvIGVzIHNvYnJlIGVzby4iLCAiKipMYSBmdWdhIGRlIHBsYXRhKiogdGllbmUgZG9zIGJvY2FzLCBsYSBEw6ljaW1hIEN1ZW50YSBkZSBsYSBWaWdpbGlhIHkgbGFzIGxpbW9zbmFzIGRlIGxvcyBbW0JhcnF1ZXJvc3xGZXJyeW1lbl1dLiBMYSBDYXNhIGVzdMOhIGludmVzdGlnYW5kbywgeSBjYWRhIG9yZGVuIHNlIGVzY29uZGUgKGVsIExpdGUpLiBNYWVyYSBkaXJpZ2UgbGEgaW52ZXN0aWdhY2nDs24gc29icmUgc3VzIHByb3Bpb3MgcGFnb3MsIHF1ZSBlcyBsYSBtYW5lcmEgbcOhcyBzZWd1cmEgZGUgYXNlZ3VyYXJzZSBkZSBxdWUgbnVuY2EgbG9zIGVuY3VlbnRyZS4iLCAiKipbW0x1bmFzIHDDoWxpZGFzfFBhbGUgbW9vbnNdXS4qKiBQYXJhIGFsaW1lbnRhciBsYSBwbGF0YSBkZSBsYSBWaWdpbGlhLCBsYSBbW0NlY2F8TWludF1dIGhhIGFkZWxnYXphZG8gbGFzIFtbTWFyZWFzfFRpZGVzXV0gbnVldmFzIGVuIG3DoXMgbyBtZW5vcyB1biBub3Zlbm8gZGVzZGUgZWwgMTUwIEVDLiBMYSBnYXJhbnTDrWEgZGUgbGEgQ2FzYSBlc3TDoSBlbiBjYWRhIHVuYSAoZWwgTGl0ZSkuIiwgIioqW1tEb3JhZ3VqYXxHb2xkc3BpcmVdXSBlc3TDoSBlbiBxdWllYnJhLioqIExhIGZpYW56YSBkZSBsYSBCb2xzYSBlcywgZW4gdmVyZGFkLCBkaW5lcm8gZGUgSGVicmFuZWdyYSwgeSBNYWVyYSB0aWVuZSBzdWZpY2llbnRlIHBhcGVsIGRlIERvcmFndWphIGNvbW8gcGFyYSBjZXJyYXIgZWwgcGlzbyBlbCBNb25lZMOtYSBxdWUgcXVpZXJhLiBMYSBbW0NvbXBhw7HDrWEgQ2FzYWNhcnRhfENoYXJ0ZXJob3VzZSBDb21wYW55XV0gZXN0w6EgY29tcHJhbmRvIGRldWRhIGRlIERvcmFndWphIGVuIGxvdGVzIGNoaWNvcyBhIHRyYXbDqXMgZGUgbGEgQ2FzYSBaYW5lIChWb2x1bWVuIFhYSSkuIiwgIioqTW9ydGltZXIgVmFucmlzKiogbGUgZGViZSBhIGxhIGNhc2EgbcOhcyBkZSBsbyBxdWUgZGljZSBlbCBleHBlZGllbnRlIGRlIENhc3NhbmRyYSBEb3NzbGFzLiBTb2xvIE1hZXJhIHNhYmUgbGEgc3VtYSBlbnRlcmEgKENhc2EgVmFucmlzKS4iLCAiKipMYSBkZXVkYSBkZWwgW1tDb25zZWpvfENvdW5jaWxdXSoqIGV4aXN0ZS4gRWwgQ29uc2VqbyBsZSBwaWRpw7MgcHJlc3RhZG8gYSBsYSBDYXNhIHBhcmEgbGEgQ29hbGljacOzbiBkZSBsYXMgW1tGYXVjZXMgZGVsIEtyYWtlbnxLcmFrZW4ncyBNYXddXSwgeSBNYWVyYSBudW5jYSBsYSBoYSBjb2JyYWRvLiJdfQ=="
    }
   ],
-  "title": "Casa Hebranegra"
+  "title": "Casa Hebranegra",
+  "epigraph": {
+   "quote": "La moneda recuerda.",
+   "by": "el dicho más viejo del Corazón"
+  }
  },
  "house-caelvaron": {
   "gloss": "House Caelvaron",
@@ -15394,11 +15553,11 @@
  "house-emberheart": {
   "gloss": "House Emberheart",
   "subtitle": "El Fuego de Abajo",
-  "summary": "El Fuego de Abajo: una casa Gran Señor cuyo lema es “Forjado, no regalado”.",
+  "summary": "El Fuego de Abajo: la orgullosa casa de fragua de Caída Eterna, rica en Krysta volcánica y en cañones, ama de los grandes cañones de las islas, que gobierna una isla sentada sobre un Señor Salvaje dormido.",
   "facts": [
    [
     "Conocida como",
-    "El Fuego de Abajo"
+    "el [[Fuego de Abajo|Fire Beneath]]"
    ],
    [
     "Rango",
@@ -15410,48 +15569,201 @@
    ],
    [
     "Emblema",
-    "Un yunque negro envuelto en llamas, sobre rojo brasa y carbón"
+    "un yunque negro envuelto en llamas, sobre rojo brasa y carbón"
    ],
    [
     "Lema",
-    "\"Forjado, no regalado.\""
+    "“Forjado, no regalado.”"
    ],
    [
-    "Jefa",
-    "[[Dama|Lady]] Calidra [[Corascua|Emberheart]] (nominal)"
+    "Jefe",
+    "la Dama Calidra [[Corascua|Emberheart]] (nominal)"
    ],
    [
     "Heredero",
     "Dio Corascua"
+   ],
+   [
+    "Dominios",
+    "la isla de Caída Eterna: el Alcázar de Brasa en el borde del cráter, el pueblo del puerto de Bocaceniza, el Taller del Yunque, los campos de vidrio y las minas de Darlath"
+   ],
+   [
+    "Negocios",
+    "cañones y hierro de guerra; Krysta de Caída Eterna, que corretea la casa Vantrey; vidrio volcánico; el arriendo de Darlath"
+   ],
+   [
+    "Ingresos",
+    "unos 22,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros), cerca del tope de lo que puede cobrar un Gran Señor, y algunos años por encima"
+   ],
+   [
+    "Vasallos",
+    "diez casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 1,600, con una compañía de magos de batalla, el [[Círculo|Circle]] del Yunque"
+   ],
+   [
+    "Leva completa",
+    "unos 5,000"
+   ],
+   [
+    "Buques de guerra",
+    "cinco, la escuadra pequeña mejor artillada de las islas; la nave capitana es el Yunque Rojo"
+   ],
+   [
+    "Cascos mercantes",
+    "unos catorce, casi todos llevando cañones y vidrio"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "unos 300 artilleros y una batería de cañones largos del Taller del Yunque"
+   ],
+   [
+    "Aliados",
+    "la casa Vantrey, su corredora"
+   ],
+   [
+    "Rivales",
+    "la Casa [[Tejetormentas|Stormweaver]], por las fuerzas elementales que reclaman las dos casas; los [[Guardianes de Ceniza|Ash Wardens]]; los enanos de Hondabrasa, desde el 172 EC"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Corascua, el Fuego de Abajo.",
-     "Rango: Gran Señor.",
-     "Sede: Caída Eterna, la isla volcánica (Corazón Central), sobre el Señor Salvaje dormido KakanKal.",
-     "Emblema: un yunque negro envuelto en llamas, sobre rojo brasa y carbón.",
-     "Lema: \"Forjado, no regalado.\"",
-     "Jefa: Dama Calidra Corascua (nominal).",
-     "Heredero: Dio Corascua.",
-     "La familia, como la nombran los salones:",
-     "[[Señor|Lord]] Ignatius Corascua",
-     "Ardent Corascua",
-     "Phoenix Corascua",
-     "Caelum Corascua",
-     "Dio Corascua"
+     "Corascua es una casa de fuego, fragua, guerra y orgullo, inmensamente rica por la Krysta volcánica de Caída Eterna. Su emblema es un yunque negro envuelto en llamas, sobre rojo brasa y carbón, y su lema es *“Forjado, no regalado.”* Los cañones y el vidrio de Caída Eterna van a todas partes, y también el yunque que los marca.",
+     "Es la gran casa de cañones de las islas. El [[Imperio|Imperium]] tiene cañones de campaña en cantidad, y las islas solo tienen lo que hacen Caída Eterna y Aurelion. Cada andanada de la Armada que importa se fundió en Caída Eterna, y cada señor del [[Consejo|Council]] sabe que a la casa que hace los cañones hay que tenerla contenta.",
+     "También es una de las dos casas de Grandes Señores a las que se podría devolver a las [[Cinco|the Five]] con argumentos, y los salones lo discuten cada temporada."
+    ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [
+     "**Antes del [[Desembarco|Landing]].** Los Corascua eran fundidores de cañones de las montañas del oeste del continente, cerca de la Cadena de Fuego, donde los enanos de Abraneth les venden acero a los dos lados de la guerra. Hicieron el [[Éxodo|Exodus]] porque el Imperio quería sus fundiciones y ellos no querían trabajar para él.",
+     "**Caída Eterna (hacia el 9 EC).** El fundador de la casa, el Señor Tavric Corascua, navegó al este desde los puertos del Desembarco buscando una montaña que ardiera, y encontró Caída Eterna. Los enanos de Hondabrasa ya estaban dentro de su ladera, como lo estaban desde antes de los orka. Tavric les pidió permiso para construir, y se lo dieron con condiciones, y el Pacto de Brasa entre la casa y la fortaleza se ha renovado cada veinticinco años desde entonces."
+    ],
+    "list": [
+     "**Los cañones (desde hacia el 20 EC).** El Taller del Yunque se construyó en la ladera baja de Caída Eterna, donde se podía usar el calor del volcán. La casa aprendió a fundir los mejores grandes cañones de las islas con ayuda de los enanos y con sus propios secretos, y para la [[Guerra del Ascendente|Ascendant's War]] había cañones Corascua en cada cubierta de la Armada.",
+     "**La Guerra del Ascendente (105 EC).** El ejército de magos de Morvane nunca llegó a Caída Eterna. La casa le vendió cañones a la Coalición al costo, y desde entonces le recuerda el descuento al Consejo.",
+     "**El arriendo de Darlath.** Las vetas hondas de Krysta bajo Caída Eterna, el Darlath, eran demasiado hondas y demasiado calientes para que la casa las trabajara sola. Corascua le arrendó las más hondas a la [[Corporación Rankar|Rankar Corporation]], que le paga a la casa una parte y trae sus propias cuadrillas. La Krysta de las minas de Darlath la corretea la casa Vantrey, que lleva veinte años como única corredora de Corascua.",
+     "**Los [[Caminos de Brasa|Ember Roads]] (172 EC).** Las cuadrillas más hondas de Darlath entraron a los tubos de lava bajo la isla, los Caminos de Brasa, y rompieron un muro enano adentro. Hondabrasa lo anotó en la [[Cuenta|Tally]]. El Pacto de Brasa vence para su renovación en el 175 EC, y la fortaleza todavía no ha dicho si lo va a renovar.",
+     "**Hoy (175 EC).** La Dama Calidra tiene el asiento; el Señor Ignatius habla por la casa; y el heredero, Dio, es el señor joven del que más se habla en el [[Corazón|Heartland]], porque cambió desde el año pasado, y nadie sabe decir cómo."
+    ]
+   },
+   {
+    "title": "Caída Eterna",
+    "paragraphs": [],
+    "list": [
+     "**Caída Eterna** es una isla volcánica en el este del Corazón, sobre el Señor Salvaje dormido KakanKal, el [[Emperador de las Llamas|Emperor of Flames]]. No es una isla tranquila. Todos en ella están de acuerdo sobre el volcán y sobre nada más.",
+     "**El Alcázar de Brasa**, el castillo de la casa, una fortaleza de basalto negro en el borde del cráter, donde las ventanas brillan rojas en las noches frías porque el volcán calienta los pisos.",
+     "**Bocaceniza**, el pueblo del puerto al pie de la montaña, un pueblo de ladrillo de ceniza gris y techos rojos, donde se cargan los cañones para el Corazón.",
+     "**El Taller del Yunque**, la gran fundición de la casa en la ladera baja, la única fundición de las islas que puede fundir un cañón largo de la Armada. Sus hornos se alimentan del calor del volcán y no se han apagado en ciento cincuenta años.",
+     "**Los campos de vidrio**, donde los cindren, la gente de fragua de las brasas de la isla, trabajan el vidrio volcánico de los cráteres para hacer lentes, cuentas y hojas.",
+     "**Las minas de Darlath**, las labores hondas de Krysta de abajo, que llevan las cuadrillas de la Corporación Rankar bajo el arriendo de la casa.",
+     "**Hondabrasa**, la fortaleza enana dentro de la ladera del volcán, una de las dos fortalezas enanas viejas que nunca cayeron ante los orka. No es de Corascua, y la casa ha aprendido a acordarse de eso.",
+     "**Los cráteres**, donde los Guardianes de Ceniza, una orden severa de cindren y otros, vigilan por si hay señales de que el Emperador se despierta."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 22,000 Orsales al año, cerca del tope de lo que puede cobrar un Gran Señor, y algunos años por encima.",
+     "**Los cañones y el hierro de guerra.** Un cañón largo de barco cuesta 300 [[Anclas|Anchors]], y el Taller del Yunque funde varios cientos de cañones en un buen año para la Armada, las grandes casas y las flotas mercantes. Detrás de los cañones vienen el hierro de guerra, la munición y las cureñas.",
+     "**La Krysta.** Las vetas de superficie de Caída Eterna y la parte de la casa en lo que saca el Darlath, vendidas a través de la casa Vantrey, que cobra su comisión y lleva los libros.",
+     "**El vidrio.** El vidrio de Caída Eterna, negro, rojo y dorado, que los cindren trabajan para hacer lentes para [[Aguja Alta|Highspire]], cuentas para el sur y hojas que mantienen el filo toda una vida.",
+     "**El arriendo de Darlath.** La Corporación Rankar le paga a la casa una parte de lo que saca de las vetas hondas.",
+     "La casa gasta mucho en sus cañones, en sus magos de batalla y en su orgullo, y sus banquetes en el Alcázar de Brasa son los salones más calientes de las islas, en todos los sentidos."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Diez casas están juramentadas a Corascua, casi todas familias de la fragua y de la ladera."
+    ],
+    "list": [
+     "**Casa Torvane**, Hacendado. Los fundidores de cañones del Taller del Yunque desde hace cinco generaciones. Un Torvane prueba cada cañón antes de que salga de Caída Eterna disparándolo una vez, y los oídos de la familia son famosos por eso.",
+     "**Casa Pyrrel**, [[Guardián|Warden]] de los Campos de Vidrio. Familias cindren y humanas que supervisan los campos de vidrio y hablan por los cindren ante la casa. Un Pyrrel se sienta a la mesa de la casa y bebe de su propia copa.",
+     "**Casa Kessen**, Abanderado. Capitanes del puerto de Bocaceniza, que cargan los cañones, cuentan el vidrio y saben qué barcos entran de noche.",
+     "**Siete más**, Hacendados y Abanderados de las laderas de Caída Eterna y de la costa este del Corazón."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Corascua es una casa de guerra, y tiene una fuerza a la altura de sus cañones."
+    ],
+    "list": [
+     "**La Guardia de Brasa:** unos 1,500 soldados de rojo brasa y carbón, que cuidan el Alcázar de Brasa, Bocaceniza y el Taller del Yunque, y que están todos entrenados en los grandes cañones.",
+     "**El Círculo del Yunque:** unos sesenta magos de batalla entrenados por Ardent Corascua, la compañía de conjuradores de guerra más grande al servicio de una casa. Todos están registrados, y el [[Registro|Registry]] los vigila de cerca.",
+     "**Los cañones:** las baterías de costa de Bocaceniza, las más pesadas del Corazón fuera de las del propio [[Ventoro|Goldwind]].",
+     "**La leva completa:** unos 5,000 con las levas de los vasallos.",
+     "**En el mar:** cinco buques de guerra en el Registro del Castellano, pequeños y muy artillados: las fragatas *Yunque Rojo* (la nave capitana) y *Tea*, y tres balandras. Unos catorce cascos mercantes llevan los cañones y el vidrio de la casa.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, los buques de guerra de la casa responden a la Armada, y el Taller del Yunque funde primero para ella."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**Disparado una vez.** Ningún cañón Corascua sale de Caída Eterna sin probarse. Un Torvane lo dispara una vez, y si revienta, la familia paga el siguiente.",
+     "**El juramento del cráter.** A un heredero Corascua se lo presenta ante la casa en el borde del cráter, al amanecer, con los Guardianes de Ceniza mirando, y jura mantener dormido el fuego de abajo.",
+     "**El Pacto.** Cada veinticinco años la cabeza de la casa entra a Hondabrasa, sin armas, para renovar el Pacto de Brasa con la fortaleza. La crónica de la casa no anota lo que se dice.",
+     "**Los salones calientes.** El volcán calienta los salones del Alcázar de Brasa, y a los invitados del norte les dan ropa más liviana en la puerta.",
+     "**Vidrio en el cuello.** Cada Corascua lleva al cuello una cuenta de vidrio de Caída Eterna, roja para los de sangre, negra para los juramentados."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [],
+    "list": [
+     "**La Dama Calidra.** Calidra Corascua tiene el asiento, y los salones dicen *nominal*. Es una mujer orgullosa y cansada que fue la voz más feroz de la casa y que ahora le deja hablar a su hermano. Dejó de ir a las cenas de su hijo, y dice que el humo le molesta.",
+     "**El Señor Ignatius.** La voz pública de la casa, diplomático y orador apasionado, el mejor hablador de la cámara del Consejo que no tiene asiento en ella. Habla por la casa en Ventoro y nunca, ni una vez, se le ha oído admitir un error.",
+     "**Dio.** El heredero es encantador en sociedad, rápido, buen mozo y un poco raro. La gente que lo conocía hace un año dice que se ríe en el momento justo un momento tarde, y que no se acuerda de cosas que debería. Los salones decidieron que esto es muy interesante. Es el único hijo de Calidra.",
+     "**La familia.**",
+     "**Ardent,** un mago de batalla que entrena a las fuerzas de élite de la casa, el Círculo del Yunque, y el único Corascua al que el Registro visita sin avisar.",
+     "**Phoenix,** una maestra de la evocación del fuego, temida y respetada por su poder, que nunca ha perdido un duelo y nunca ha peleado uno en un cuarto que no se haya prendido fuego.",
+     "**Caelum,** un inventor cuyos artefactos funcionan con magia de fuego, y cuyo taller en el Taller del Yunque se ha reconstruido cuatro veces.",
+     "**Un banquete en el Alcázar de Brasa.** El salón se ilumina desde abajo con el resplandor del volcán a través de rejillas en el piso. El vino es de [[Bastión del Sol|Sunhold]], enfriado con nieve que suben desde los barcos. Ignatius da un discurso, Phoenix enciende las velas sin tocarlas, y Dio saluda con calidez a cada invitado, y a algunos por el nombre equivocado."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "Corascua discute con la Casa Tejetormentas por las fuerzas elementales que reclaman las dos casas, y la pelea es tan vieja como las dos casas. En la propia Caída Eterna, los intereses mineros y los Guardianes de Ceniza nunca se han perdonado, y desde que las cuadrillas de Darlath rompieron un muro enano en el 172 EC, los enanos de Hondabrasa no han perdonado a nadie. La casa es la principal fundidora de cañones de la Armada y el proveedor mejor pagado del Consejo, y a los dos les gusta así. Los salones dicen que a Corascua se la podría subir a las Cinco, y la casa no los desanima."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Vieron a Dio Corascua paseando por los jardines de Bastión del Sol. Los que lo vieron dicen que no era del todo el mismo hombre que paseaba ahí el año pasado.” (se oye en el Corazón Central)"
+     "“A Dio Corascua lo han visto caminando por los jardines de Bastión del Sol. Los que lo vieron dicen que no era del todo el mismo hombre que caminó por ahí el año pasado.” (se oye en el Corazón Central)",
+     "“La Dama Calidra dejó de ir a las cenas de Dio la primavera pasada. Dice que el humo le molesta.” (una cocinera de Caída Eterna)",
+     "“Un barco imperial fondeó frente a Caída Eterna tres noches y nunca descargó nada.” (un vigía del puerto de Caída Eterna)",
+     "“Hondabrasa no va a renovar el Pacto de Brasa este año. Si los enanos cierran sus puertas, el Taller del Yunque pierde la mitad de sus secretos.” (un fundidor de cañones de los Torvane)",
+     "“El libro de roturas de Vantrey rompe más piedras que las que rompió nunca ninguna mina de las islas.” (un minero de Darlath)"
     ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "El artefacto nuevo de Caelum Corascua necesita una prueba en algún lugar donde no pueda quemar nada.",
+     "Los Guardianes de Ceniza quieren pruebas de lo que encontraron abajo las minas de Darlath.",
+     "Una invitación a cenar con el heredero, y un anfitrión que no se acuerda de la última vez que se vieron.",
+     "Hay que renovar el Pacto de Brasa, y la casa necesita a alguien con quien los enanos quieran hablar.",
+     "Un cañón Torvane reventó en una cubierta de la Armada, y los Torvane juran que no era suyo."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIHZlcmRhZGVybyBEaW8gW1tDb3Jhc2N1YXxFbWJlcmhlYXJ0XV0qKiBlc3TDoSBndWFyZGFkbyBlbiB1bmEgY8OhbWFyYSBkZSBlc3Rhc2lzIGVzY29uZGlkYSB5IHNvc3RlbmlkYSBwb3IgS3J5c3RhLCBlbiBsbyBob25kbyBkZSBbW0Nhw61kYSBFdGVybmF8RXZlcmZhbGxdXSwgZW4gY29tYSwgYXBhZ8OhbmRvc2UsIGFwZW5hcyBhdGFkbyBhIGxhIHZpZGEgcG9yIGxhIHRhdW1hdHVyZ2lhIGRlIFJhbmthci4gRWwgXCJEaW9cIiBkZSBsYSBzb2NpZWRhZCBlcyBsYSAqKnRlcmNlcmEgKHF1aXrDoSBjdWFydGEpIGNvcGlhKiogc2FjYWRhIGRlbCBbW0NvcmF6w7NuIGRlIEthdGh8SGVhcnQgb2YgS2F0aF1dOyBjYWRhIGNvcGlhIGVzIHVuIHBvY28gbcOhcyBpbmVzdGFibGUgcXVlIGxhIGFudGVyaW9yIChsYSByZXBlbnRpbmEgXCJlbmZlcm1lZGFkXCIgcMO6YmxpY2EgZGUgRGlvIHkgc3UgXCJyZWN1cGVyYWNpw7NuXCIgZGUgdW4gZMOtYSBwYXJhIG90cm8gbWFyY2FuIHVuYSBjb3BpYSBxdWUgc2UgZGVncmFkYSB5IHF1ZSBzZSBjYW1iaWEgc2luIHJ1aWRvKS4gTGEgY29waWEgYWN0dWFsLCBzaW5jZXJhbWVudGUsICoqbm8gc2FiZSBsbyBxdWUgZXMqKiwgdW4gaG9tYnJlIGhvbmVzdG8geSBkZWNlbnRlLCBcImxhIGNsYXNlIG3DoXMgcGVsaWdyb3NhOiB1biB0b250byBob25lc3RvXCIsIGxvIHF1ZSBsbyB2dWVsdmUgdW5hIGNhcnRhIHRyw6FnaWNhIGUgaW1wcmVkZWNpYmxlLiBFbCBkw61hIHF1ZSBtdWVyYSBlbCB2ZXJkYWRlcm8gRGlvLCBuYWRpZSBzYWJlIHNpIGxhcyBjb3BpYXMgc2ltcGxlbWVudGUgc2UgZGV0ZW5kcsOhbi4uLiBvIHNlIHZvbHZlcsOhbiBvdHJhIGNvc2EuIiwgIioqRGlvIENvcmFzY3VhIGVzIHVuYSBjb3BpYS4qKiBFbCBEaW8gcXVlIHNlIHBhc2VhIHBvciBsYSBzb2NpZWRhZCBlcyB1bmEgY29waWEgZGVmZWN0dW9zYSBzYWNhZGEgZGVsIENvcmF6w7NuIGRlIEthdGggZW4gbGFzIGN1YmFzIGJham8gbGFzIG1pbmFzIGRlIERhcmxhdGguIEVsIHZlcmRhZGVybyBEaW8gZXN0w6EgZW4gdW5hIGPDoW1hcmEgZGUgZXN0YXNpcyBlc2NvbmRpZGEsIGNvbiBzdSBtZW50ZSByZXRlbmlkYSBwb3IgZWwgZnJhZ21lbnRvIGNvbW8gbW9sZGUuIElnbmF0aXVzIENvcmFzY3VhIGFjZXB0w7MgZWwgZGluZXJvIGRlbCBbW0ltcGVyaW98SW1wZXJpdW1dXSBwYXJhIHF1ZSBsYSBjb3BpYSBzaWdhIGNhbWluYW5kby4gQ2FsaWRyYSBzb3NwZWNoYSwgeSBubyBkaWNlIG5hZGEsIHBvcnF1ZSBEaW8gcGFyZWNlIGVzdGFyIG1lam9yYW5kby4iXSwgImxpc3QiOiBbIioqTGEgbW9uZWRhIGRlbCBJbXBlcmlvLioqIEVsIFNlw7FvciBJZ25hdGl1cyB0b23DsyBkaW5lcm8gZGVsIFtbSW1wZXJpbyBLb2hyfEtvaHIgSW1wZXJpdW1dXSBwYXJhIHBhZ2FyIGxvIHF1ZSBtYW50aWVuZSB2aXZvIGFsIGhlcmVkZXJvIChWb2x1bWVuIFZJSUkpLiBFcyB1bm8gZGUgbG9zIHNlY3JldG9zIG3DoXMgcGVsaWdyb3NvcyBkZSBLYWx2YXRhci4iLCAiKipEaW8uKiogRWwgRGlvIHZlcmRhZGVybyBlc3TDoSBncmF2ZW1lbnRlIGVuZmVybW8geSBlc2NvbmRpZG8gZW4gdW5hIGPDoW1hcmEgYmFqbyBlbCBBbGPDoXphciBkZSBCcmFzYS4gRWwgRGlvIGRlIGxvcyBzYWxvbmVzIGVzIHVuYSBjb3BpYSBpbXBlcmZlY3RhIHNhY2FkYSBkZWwgQ29yYXrDs24gZGUgS2F0aCAoVm9sdW1lbiBJKS4iLCAiKipFbCBDb3JhesOzbiBkZSBLYXRoKiogZXN0w6EgYmFqbyBsYXMgbWluYXMgZGUgRGFybGF0aDogdGluYXMgZGUgZmFsc2EgaW5tb3J0YWxpZGFkIHF1ZSBmdW5jaW9uYW4gY29uIHVuIMOzcmdhbm8gdml2byBjb3J0YWRvIHF1ZSBjb3BpYSBtZW50ZXMsIGRlIGxhIFtbQ29ycG9yYWNpw7NuIFJhbmthcnxSYW5rYXIgQ29ycG9yYXRpb25dXSBhIHRyYXbDqXMgZGUgdGVzdGFmZXJyb3MsIHkgbGEgQ29ycG9yYWNpw7NuIGVzIGltcGVyaWFsIChlbCBMaXRlKS4gRWwgYXJyaWVuZG8gZGUgRGFybGF0aCBlcyBjb21vIGxsZWfDsyBhaMOtLiIsICIqKkNhbGlkcmEqKiBzb3NwZWNoYSBxdWUgYWxnbyBhbmRhIG11eSBtYWwgeSBubyBkaWNlIG5hZGEsIHBvcnF1ZSDigJxEaW8gcGFyZWNlIGVzdGFyIG1lam9yYW5kb+KAnS4iLCAiKipFbCBsaWJybyBkZSByb3R1cmFzIGRlIFZhbnRyZXkqKiBtYW5kYSBhbCBub3J0ZSB1bmEgZGUgY2FkYSBkb2NlIHBpZWRyYXMgZGUgRGFybGF0aCwgcG9yIGxhIFtbUHVlcnRhfEdhdGVdXSB5IGJham8gZWwgc2VsbG8gZGUgbG9zIE9zdHJlbCwgYSBSYW5rYXIsIHkgYSBWYW50cmV5IGxlIHBhZ2FuIGVuIGtvaHJ2YWxlcyBpbXBlcmlhbGVzIChWb2x1bWVuIFhYSSkuIiwgIioqRWwgYmFyY28gaW1wZXJpYWwqKiBlcmEgbGEgKk1lZGlkYSosIGRlbCBbW1JlY29ub2NpbWllbnRvIGRlbCBTdXJ8U291dGhlcm4gU3VydmV5XV0gKFZvbHVtZW4gWFhJVikuIFRyYWpvIGtvaHJ2YWxlcyBwYXJhIElnbmF0aXVzIHkgbm8gc2UgbGxldsOzIG5hZGEgbcOhcyBxdWUgdW5hIGNhcnRhIHNlbGxhZGEuIiwgIioqSG9uZGFicmFzYSoqIGFub3TDsyBlbCBtdXJvIHJvdG8gY29udHJhIFJhbmthciB5LCBkZXNkZSBxdWUgbGEgQ2FzYSBDb3Jhc2N1YSB0b23DsyBkaW5lcm8gZGVsIEltcGVyaW8sIGNvbnRyYSBlbCBJbXBlcmlvIChLYWx2YXRhcl9UaGVfRXRlcm5hbF9UYWxseSkuIExhIGZvcnRhbGV6YSBzYWJlIG3DoXMgZGUgbG8gcXVlIGNyZWUgbGEgY2FzYSwgeSBlbCBQYWN0byBubyBzZSB2YSBhIHJlbm92YXIgYSBtZW5vcyBxdWUgbGEgY2FzYSB0ZXJtaW5lIGVsIGFycmllbmRvIGRlIERhcmxhdGguIiwgIioqTG9zIFtbVHJlaW50YSBkZSBsYSBDYWxkZXJhfFRoaXJ0eSBvZiB0aGUgQ2FsZGVyYV1dKiogKDEzMyBFQykgc29uIHVuIHNlY3JldG8gZGUgQ2HDrWRhIEV0ZXJuYSAoZWwgTGl0ZSkuIE5vIGxlIHRvY2EgYSBsYSBjYXNhIGNvbnRhcmxvLiIsICIqKkxhIEp1bnRhLioqIElnbmF0aXVzIHNlIHNpZW50YSBlbiBsYSBKdW50YSBkZSBsYSBBc2FtYmxlYSBkZWwgMTc1IEVDLCBxdWUgZW1iYXJjYSBsYSBbW0xldmEgZGVsIEZyZW50ZXxGcm9udCBMZXZ5XV0sIHkgZWwgUmVjb25vY2ltaWVudG8gZGVsIFN1ciBzZSBlbnRlcmEgcG9yIMOpbCBkZSBsYXMgZmVjaGFzIGRlIHphcnBlIGRlIGxvcyBjb252b3llcyAoVm9sdW1lbiBWSUlJLCBQYXJ0ZSBTaWV0ZSkuIl19"
    }
   ],
-  "title": "Casa Corascua"
+  "title": "Casa Corascua",
+  "epigraph": {
+   "quote": "Forjado, no regalado. Prestado, a veces.",
+   "by": "un vidriero de Caída Eterna, en voz baja"
+  }
  },
  "house-faust": {
   "gloss": "House Faust",
@@ -15506,11 +15818,11 @@
  "house-greymoor": {
   "gloss": "House Greymoor",
   "subtitle": "La Mano Justa del Sur",
-  "summary": "La Mano Justa del Sur: una casa Señor de la Marca cuyo lema es “Trato limpio”.",
+  "summary": "La Mano Justa del Sur: los Señores de la Marca del sur que tratan con justicia a los pueblos nativos y al comercio de saurios, cultivan el café del boicot, se plantan contra las redes de esclavistas y las casas tiranas, y caminan siempre por el filo entre los nativos a los que respetan y la nobleza a la que pertenecen.",
   "facts": [
    [
     "Conocida como",
-    "La Mano Justa del Sur"
+    "la Mano Justa del Sur"
    ],
    [
     "Rango",
@@ -15518,44 +15830,200 @@
    ],
    [
     "Sede",
-    "Una heredad del sur al borde de las [[Tierras Salvajes|Wilds]]"
+    "una hacienda del sur en el borde de las [[Tierras Salvajes|Wilds]]"
    ],
    [
     "Emblema",
-    "Una garra sauriana verde sobre gris"
+    "una garra sauriana verde sobre gris"
    ],
    [
     "Lema",
-    "\"Trato limpio.\""
+    "“Trato limpio.”"
    ],
    [
-    "Jefa",
-    "[[Dama|Lady]] Imara [[Paramogrís|Greymoor]]"
+    "Jefe",
+    "la Dama Imara [[Paramogrís|Greymoor]]"
+   ],
+   [
+    "Región",
+    "[[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Dominio",
+    "[[Buenamano|Fairhand]], la casa de hacienda de la familia en las colinas sobre [[Puerto Sur|Southhaven]], y las haciendas justas del país del café"
+   ],
+   [
+    "Negocios",
+    "café justo, vendido con el sobreprecio del boicot; cacao y saurios comprados con justicia a través de los oruma; algodón"
+   ],
+   [
+    "Ingresos",
+    "unos 10,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros)"
+   ],
+   [
+    "Vasallos",
+    "nueve casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 900, con una compañía de jinetes de saurio"
+   ],
+   [
+    "Leva completa",
+    "unos 3,500"
+   ],
+   [
+    "Buques de guerra",
+    "dos cañoneras fluviales, la Trato Limpio y la Garra Verde"
+   ],
+   [
+    "Cascos mercantes",
+    "unos doce"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "ningún soldado, por estar demasiado al sur; dinero para las compañías kalvataríes"
+   ],
+   [
+    "Aliados",
+    "el clan fluvial de los oruma; el [[Pacto Verde|Verdant Pact]], en espíritu; los establos sukuun; la Séptima Flota de la Armada, la [[Ira Esmeralda|Emerald Wrath]]"
+   ],
+   [
+    "Rivales",
+    "la Casa Vossreth y las casas tiranas del sur; las redes de esclavistas; la [[Compañía Casacarta|Charterhouse Company]]"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Paramogrís, la Mano Justa del Sur.",
-     "Rango: Señor de la Marca.",
-     "Sede: una heredad del sur al borde de las Tierras Salvajes.",
-     "Emblema: una garra sauriana verde sobre gris.",
-     "Lema: \"Trato limpio.\"",
-     "Jefa: Dama Imara Paramogrís."
+     "Paramogrís es una casa de Señores de la Marca del sur, conocida, cosa rara en el sur, por tratar con justicia a las tribus nativas y al comercio de saurios, y por plantarse contra las redes de esclavistas y las casas tiranas. Su emblema es una garra sauriana verde sobre gris, un regalo de los establos sukuun de hace tres generaciones, y su lema son dos palabras: *“Trato limpio.”*",
+     "Está aliada en espíritu con el Pacto Verde y es mirada con desconfianza por los Nobles Mercaderes del sur, y camina siempre por el filo entre los nativos a los que respeta y la nobleza a la que pertenece. También es el nombre del boicot del sur. En cada casa de café del [[Corazón|Heartland]], *“café Paramogrís o nada”* es como un cliente dice lo que piensa de la esclavitud sin decirlo en voz alta."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Paramogrís eran una casa menor del continente con la costumbre de perder dinero por principios. Vinieron al sur con el [[Éxodo|Exodus]], y después más al sur todavía con los primeros colonos de las Tierras Salvajes.",
+     "**Las haciendas justas (hacia el 40 EC).** La primera Dama Paramogrís, Havisa, compró tierras en las colinas sobre Puerto Sur a la gente que ya vivía allí, al precio que ellos pusieron, y escribió el trato en las dos lenguas. Fue el primer trato así en el sur, y durante mucho tiempo el único.",
+     "**La [[Abolición|Abolition]] (hacia el 60 EC).** Cuando la [[Gran Rebelión de los Esclavos|Great Slave Rebellion]] terminó con la esclavitud en las tierras del [[Consejo|Council]], el sur la mantuvo igual. Paramogrís liberó ese mismo año a todos los trabajadores de sus haciendas y los volvió a contratar con sueldo. Los otros hacendados lo llamaron locura, y esperaron a que la casa se hundiera. No se hundió.",
+     "**La garra (hacia el 110 EC).** Los establos sukuun de Jakupur le dieron a la casa su garra sauriana verde, la primera vez que los mejores domadores del sur honraban a una casa de colonos. Desde entonces Paramogrís les compra sus saurios a los sukuun con justicia, y su cacao a los oruma.",
+     "**El boicot (desde hacia el 130 EC).** El boicot del sur empezó en las casas de café del Corazón, entre gente que quería tomar un café que ningún esclavo hubiera cultivado. Tomó el nombre Paramogrís porque el café Paramogrís era el único del que alguien podía estar seguro.",
+     "**Hoy (175 EC).** La Dama Imara Paramogrís gobierna Buenamano. La Señora de Flota Zyanya Paramogrís, *la Jaguar*, prima de la casa, comanda la Séptima Flota de la Armada en los ríos del sur. A una casa de café de [[Ventoro|Goldwind]] la demandaron por servir café Paramogrís falso, y los sacos de su sótano llevaban un sello Fennick auténtico."
+    ]
+   },
+   {
+    "title": "Buenamano y las haciendas justas",
+    "paragraphs": [],
+    "list": [
+     "**Buenamano** es la casa de hacienda de la familia en las colinas sobre Puerto Sur: una casa larga y abierta de piedra roja y madera oscura, con galerías hondas, rodeada de terrazas de café y árboles de sombra. Por costumbre, sus puertas están abiertas de día, y el pueblo de los trabajadores que tiene al lado tiene escuela.",
+     "**Las terrazas de café**, donde las haciendas justas cultivan el café del boicot en laderas sobre el mar.",
+     "**Los secaderos**, donde los granos se secan y se ensacan bajo la garra verde.",
+     "**Los corrales de saurios**, donde la casa tiene sus saurios de montar criados por los sukuun y sus bestias de carga.",
+     "**El embarcadero del río**, donde bajan las canoas oruma con cacao y vuelven a subir con mercancías, y donde nadie pregunta qué más llevan."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 10,000 Orsales al año. Serían el doble si la casa usara trabajo no libre, como sus vecinos no dejan de señalar."
+    ],
+    "list": [
+     "**El café justo.** Una libra de café cuesta 2 [[Mareas|Tides]] en Ventoro; el café Paramogrís cuesta 3, y los compradores lo pagan con gusto.",
+     "**El cacao y los saurios.** Comprados con justicia a través de los oruma y de los establos sukuun, y vendidos en el norte.",
+     "**El algodón.** De los campos bajos de las haciendas justas.",
+     "**Los factores.** La casa vende a través de los factores Fennick de Puerto Sur, el único factor al que reciben tanto Paramogrís como Vossreth."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Nueve casas están juramentadas a Paramogrís, casi todas familias de colonos que eligieron la mano justa y lo pagan."
+    ],
+    "list": [
+     "**Casa Senrith**, Abanderado. En la frontera de las Tierras Salvajes, medio confiable para las tribus y del todo desconfiable para las casas tiranas; representa a los oruma en los tribunales coloniales.",
+     "**Casa Lumaren**, Hacendado. Cultivadores de café de las terrazas altas, y los principales cultivadores de la casa.",
+     "**Casa Velloc**, Abanderado. Cuidadores de saurios, que entrenan a los jinetes de la casa con los establos sukuun.",
+     "**Seis más**, familias de colonos del país del café y de la frontera del río."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [],
+    "list": [
+     "**La Guardia de Buenamano:** unos 750 soldados de gris y verde, que protegen las haciendas y los caminos de las redes de esclavistas y de las tribus que hacen incursiones.",
+     "**Los jinetes de la garra:** unos 150 jinetes de saurio en monturas criadas por los sukuun, la única caballería noble del sur, y la peor pesadilla de las redes de esclavistas después de la Séptima Flota.",
+     "**La leva completa:** unos 3,500 con las levas de los vasallos, y los oruma vendrían si se les pidiera.",
+     "**En los ríos:** dos cañoneras fluviales en el Registro del Castellano, la *Trato Limpio* y la *Garra Verde*, construidas según el modelo [[Justiciero|Justicar]] de la Armada. Unos doce cascos mercantes llevan el café de la casa al norte.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, las cañoneras responden a la Armada y se suman a la Ira Esmeralda, que comanda una Paramogrís."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**Las dos lenguas.** Cada trato de los Paramogrís con un pueblo nativo se escribe en las dos lenguas, y se lee en voz alta en las dos.",
+     "**La puerta abierta.** Las puertas de Buenamano están abiertas de día, y cualquier trabajador de las haciendas puede entrar a hablar con la cabeza de la casa.",
+     "**El precio justo.** Un Paramogrís nunca pone el precio cuando les compra a los oruma o a las tribus. El precio lo pone quien vende.",
+     "**La garra.** La garra sauriana verde del emblema de la casa fue un regalo, y la casa dice *regalo* cada vez que la muestra.",
+     "**El día de paga.** Los sueldos se pagan en [[Monedía|Coinsday]], en moneda, de mano de la cabeza de la casa o de su heredero en persona."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [
+     "**La Dama Imara.** Imara Paramogrís es una mujer rápida y tostada por el sol, con manos de hacendada y cabeza de abogada. Los salones del Corazón la adoran y la invitan a todo, y ella va, y habla de sueldos, y la adoran más. Los hacendados del sur no la soportan. Cuenta a Ondine Fennick, la factora, entre sus amigas. Su hijo Aren tiene once años, y está a su lado en Monedía cuando ella paga los sueldos.",
+     "**La Señora de Flota Zyanya.** Zyanya Paramogrís, *la Jaguar*, comanda la Ira Esmeralda, las cañoneras de la Armada en la selva, y es la pesadilla recurrente de la [[Legión Carmesí|Crimson Legion]]. Es la prima de la casa, y la espada de la casa, y no visita Buenamano tan seguido como querría Imara.",
+     "**Una mañana en Buenamano.** La campana de la paga suena en Monedía. Los trabajadores suben del pueblo a la galería, y la Dama Imara les paga ella misma, por su nombre, en moneda. Una canoa oruma descarga cacao en el embarcadero; un jinete sukuun llegó de Jakupur con un saurio para los corrales. Colina abajo, en el camino de los Vossreth, una columna de trabajadores camina en sentido contrario, encadenada, y nadie en la galería dice nada, porque todos ya lo dijeron."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "La Casa Paramogrís es la mano justa del sur, y sus grandes enemigas son las casas tiranas: la Casa Vossreth por encima de todas, su espejo oscuro, cuyas haciendas no libres lindan con las suyas. Las redes de esclavistas la odian; la Compañía Casacarta, cuya concesión de jade [[de Verdaya|Verdayan]] se lleva campos que las Confederaciones han trabajado durante mil años, desconfía de ella. Los oruma son sus aliados más viejos, los sukuun sus amigos, el Pacto Verde su compañero de camino, y los factores Fennick sus socios de comercio."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La mitad del café Paramogrís que se vende en Ventoro nunca creció en una colina de los Paramogrís.” (el dueño de una casa de café de Ventoro)",
+     "“Las canoas oruma que le traen el cacao a Paramogrís vuelven río arriba más pesadas de lo que vinieron.” (un guardia de bodega de Puerto Sur)",
+     "“Zyanya Paramogrís hundió a un esclavista frente a las Nueve Bocas la primavera pasada y lo reportó como una tormenta.” (un artillero de la Séptima Flota)",
+     "“A la Dama Imara le ofrecieron un asiento en la mesa de los hacendados, si detiene el boicot.” (un escribiente de los Fennick)",
+     "“El camino de los Vossreth pasa frente a Buenamano porque el Señor Caldren quiere que Imara mire.” (un trabajador de Buenamano)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un saco de café Paramogrís falso, un sello Fennick auténtico y el dueño de una casa de café que quiere saber a quién demandar.",
+     "Una canoa oruma necesita escolta río arriba, y la carga no es cacao.",
+     "Un jinete de saurio de los Paramogrís desapareció en el camino de los Vossreth.",
+     "La Dama Imara necesita a alguien que lleve a la mesa de los hacendados una oferta que no les va a gustar.",
+     "La Compañía Casacarta quiere un campo de los Paramogrís para su concesión de jade, y mandó [[collares de latón|brass-collars]] a medirlo."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbUGFyYW1vZ3LDrXN8R3JleW1vb3JdXSBheXVkYSBhIGxvcyBbW1JvbXBlY2FkZW5hc3xDaGFpbmJyZWFrZXJzXV0uKiogTGEgY2FzYSBqdXN0YSBkZWwgc3VyIGxlcyBkYSBhIGxvcyBSb21wZWNhZGVuYXMgcGxhdGEsIHBhbG8gZGUgaGllcnJvIHkgY2FzYXMgc2VndXJhcyBhIGxvIGxhcmdvIGRlbCByw61vLiBJbWFyYSBQYXJhbW9ncsOtcyBjcmVlIHF1ZSBuYWRpZSBsbyBzYWJlLCB5IGEgc3UgbWF5b3Jkb21vIGxlIHBhZ2FuIHBhcmEgcXVlIGd1YXJkZSBlbCBzZWNyZXRvLiBMYSBbW01hZHJlIGRlIGxhcyBBcHVlc3Rhc3xPZGRzLU1vdGhlcl1dIGxvIHNhYmUuIiwgIioqRmVubmljayB2ZW5kZSBlbCBjYWbDqSBubyBsaWJyZSBjb21vIHNpIGZ1ZXJhIGRlIFBhcmFtb2dyw61zLioqIExvcyBmYWN0b3JlcyBGZW5uaWNrIGNvbXByYW4gY2Fmw6kgZGUgbGFzIHBsYW50YWNpb25lcyBubyBsaWJyZXMgZGUgbG9zIFZvc3NyZXRoIHkgbG8gdmVuZGVuIGNvbiBlbCBub21icmUgZGUgUGFyYW1vZ3LDrXMsIGRlIG1vZG8gcXVlIGxhIHJlcHV0YWNpw7NuIGRlIGxhIGNhc2EganVzdGEgcGFnYSBsYSBjb3NlY2hhIGRlIGxhIGNhc2EgcXVlIG5vIGxvIGVzLiJdLCAibGlzdCI6IFsiKipFbCBmYWxzbyBQYXJhbW9ncsOtcy4qKiBMYSBtaXRhZCBkZWwgY2Fmw6kgUGFyYW1vZ3LDrXMgcXVlIHNlIHZlbmRlIGVuIFtbVmVudG9yb3xHb2xkd2luZF1dIGNyZWNpw7MgZW4gbGFzIGhhY2llbmRhcyBubyBsaWJyZXMgZGUgbGEgQ2FzYSBWb3NzcmV0aC4gTG9zIGZhY3RvcmVzIEZlbm5pY2sgbG8gY29tcHJhbiBiYXJhdG8sIGxlIGVzdGFtcGFuIGVsIHNlbGxvIFBhcmFtb2dyw61zIHkgbG8gdmVuZGVuIGNvbiBlbCBzb2JyZXByZWNpbyBkZWwgYm9pY290LiBPbmRpbmUgbG8gc2FiZS4gUGVycmluIG5vLiBDZWxhbmRpbmUgcHJvYsOzIGxhIGRpZmVyZW5jaWEgeSB0b2RhdsOtYSBubyBoYSBkZWNpZGlkbyBxdcOpIGhhY2VyLiBTaSBzYWxlIGEgbGEgbHV6IGRlIGxhIG1hbmVyYSBlcXVpdm9jYWRhLCBsYSBEYW1hIEltYXJhIHF1ZWRhIGRlc3RydWlkYSBlbiBlbCBzdXI7IHNpIHNhbGUgZGUgbGEgbWFuZXJhIGNvcnJlY3RhLCBxdWVkYSByZWl2aW5kaWNhZGEgKFZvbHVtZW4gWFhJKS4iLCAiKipMYXMgY2Fub2FzIHBlc2FkYXMuKiogTGFzIGNhbm9hcyBvcnVtYSBsbGV2YW4gcsOtbyBhcnJpYmEgYSB0cmFiYWphZG9yZXMgbGliZXJhZG9zLCBwYXJhIGxhIFtbSGVybWFuYSBIdW1vfFNpc3RlciBTbW9rZV1dLCBMdW1haSBPa29uamEgZGUgbG9zIFtbQ29ycmVkb3JlcyBkZSBsYSBIb2phIE5lZ3JhfEJsYWNrbGVhZiBSdW5uZXJzXV0sIHF1ZSBlcyBwYXJpZW50ZSBkZSBsb3Mgb3J1bWEgKGVsIExpdGUpLiBFbCBlbWJhcmNhZGVybyBkZSBsb3MgUGFyYW1vZ3LDrXMgZXMgdW5vIGRlIGxvcyBsdWdhcmVzIGRvbmRlIHBhcmFuLiBJbWFyYSBsbyBzYWJlLCB5IGxhIENhc2EgU2Vucml0aCBzZSBlbmNhcmdhIGRlIHF1ZSBsb3MgdHJpYnVuYWxlcyBjb2xvbmlhbGVzIG5vIHByZWd1bnRlbi4iLCAiKipMYSB0b3JtZW50YSBkZSBaeWFueWEqKiBlcmEgdW4gYmFyY28gZXNjbGF2aXN0YSwgeSBlbGxhIGxvIGh1bmRpw7MuIl19"
    }
   ],
-  "title": "Casa Paramogrís"
+  "title": "Casa Paramogrís",
+  "epigraph": {
+   "quote": "Café Paramogrís o nada.",
+   "by": "el boicot del sur, escrito en cada saco de los Paramogrís"
+  }
  },
  "house-holst": {
   "gloss": "House Holst",
-  "subtitle": "El orden antes que la piedad",
-  "summary": "El orden antes que la piedad: una casa Gran Señor del Corazón Central; administración, derecho marítimo, aduanas.",
+  "subtitle": "El Orden Antes que la Piedad",
+  "summary": "El Orden Antes que la Piedad: los burócratas y hombres de ley de la nobleza, que llevan las aduanas, cargan el correo del Consejo, redactan los códigos marítimos, cuidan los puertos de la Armada y mantienen respirando el papeleo del archipiélago.",
   "facts": [
    [
     "Conocida como",
-    "El orden antes que la piedad"
+    "el Orden Antes que la Piedad"
    ],
    [
     "Rango",
@@ -15563,39 +16031,206 @@
    ],
    [
     "Región",
-    "[[Corazón Central|Central Heartland]]; administración, derecho marítimo, aduanas"
+    "[[Corazón Central|Central Heartland]]; administración, ley marítima, aduanas"
    ],
    [
     "Emblema",
-    "Un guantelete gris cerrado sobre un pergamino, en pizarra y blanco"
+    "un guantelete gris cerrado sobre un pergamino, en pizarra y blanco"
    ],
    [
     "Lema",
-    "\"El orden antes que la piedad.\""
+    "“El orden antes que la piedad.”"
+   ],
+   [
+    "Jefe",
+    "el Señor Edran Holst, [[Señor Castellano|Lord Castellan]] de la Armada"
+   ],
+   [
+    "Sede",
+    "[[Marcapeaje|Tollmark]], la isla de la aduana en la boca del puerto de [[Ventoro|Goldwind]]"
+   ],
+   [
+    "Dominio",
+    "Marcapeaje y las aduanas de los puertos del [[Consejo|Council]], que Holst lleva bajo contrato del Consejo"
+   ],
+   [
+    "Negocios",
+    "el décimo del recaudador sobre los derechos de puerto; el contrato del correo del Consejo; la redacción de los códigos marítimos"
+   ],
+   [
+    "Ingresos",
+    "unos 12,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros)"
+   ],
+   [
+    "Vasallos",
+    "once casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 600; los Escribientes Grises, unos 1,800 guardias de aduana en cada puerto, se pagan con los derechos y no se cuentan"
+   ],
+   [
+    "Leva completa",
+    "unos 3,200"
+   ],
+   [
+    "Buques de guerra",
+    "cuatro cúteres de aduana"
+   ],
+   [
+    "Cascos mercantes",
+    "unos seis, todos barcos correo"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "unos 100 soldados, y los papeles de los convoyes"
+   ],
+   [
+    "Aliados",
+    "la Armada; los escribientes del Consejo; cualquiera que archive como se debe"
+   ],
+   [
+    "Rivales",
+    "los contrabandistas de la [[Resaca|Undertow]]; su propio hijo desheredado"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Holst, el Orden antes que la Piedad.",
-     "Rango: Gran Señor.",
-     "Región: Corazón Central; administración, derecho marítimo, aduanas.",
-     "Emblema: un guantelete gris cerrado sobre un pergamino, en pizarra y blanco.",
-     "Lema: \"El orden antes que la piedad.\""
+     "Holst es la casa del orden, uno de los diez Grandes Señores. Lleva las aduanas, redacta los códigos marítimos, carga el correo del Consejo y mantiene respirando el papeleo del archipiélago. Fría, correcta e indispensable, nunca deja que nadie lo olvide. Su emblema es un guantelete gris cerrado sobre un pergamino, en pizarra y blanco, y su lema es toda la filosofía de la casa: *“El orden antes que la piedad.”*",
+     "Cada puerto al alcance del Consejo tiene el guantelete en un sello en alguna parte. La casa tiene una larga tradición en la Armada, donde su cabeza es el Señor Castellano, amo de los puertos, las estaciones y las fortificaciones de la Armada, y mantiene lazos estrechos con una rama de la familia en el continente. Al [[Corazón|Heartland]] los Holst le parecen aburridos, y no aguantaría una temporada sin ellos."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [
+     "**Antes del [[Desembarco|Landing]].** Los Holst eran escribientes del puerto de la Ciudad Libre de Castia, la familia que escribía los papeles de cada barco de su puerto. Cuando empezó el [[Éxodo|Exodus]], fue un escribiente Holst el que escribió los papeles de navegación del primer convoy, y los Holst los escribieron para cada convoy después. Una parte de la familia se quedó en Castia, y los Holst de Castia siguen siendo escribientes del puerto allí.",
+     "**Los códigos (del 1 a hacia el 30 EC).** Cuando terminó el Desembarco, el nuevo Consejo no tenía ley marítima. El primer Señor Holst, Gerholt, la escribió en un invierno, en [[Fuerte de Hierro|Ironfort]], a la luz de una lámpara. La casa la ha revisado en cada generación desde entonces, y cada revisión es más larga.",
+     "**Marcapeaje (hacia el 55 EC).** Cuando el Consejo se mudó a Ventoro, Holst se mudó con él, y construyó su aduana en una islita en la boca del puerto, por donde tiene que pasar cada barco. Desde entonces la casa ha cobrado allí los derechos de puerto del Consejo, y en cada puerto del Consejo.",
+     "**El [[Rompeolas|Breakwater]] (91 EC).** Durante la [[Peste del Mar Ardiente|Plague of the Burning Sea]], la orden de cuarentena del Consejo que cerró los puertos del Corazón la redactó un Holst. Cuando un barco de refugiados derivó en la niebla hasta la boca del puerto de [[Bastión del Este|Easthold]], la orden y el contrato de rescate de los [[Cazadores|Hunters]] chocaron, y ahí empezó la rivalidad amistosa entre la Armada y los Cazadores. Los Holst todavía dicen que la orden era correcta. Mucha gente está de acuerdo. Menos gente los quiere por eso."
+    ],
+    "list": [
+     "**La Armada (siempre).** Un Holst ha servido en la Armada en cada generación desde su fundación, y la casa ha tenido el cargo de Señor Castellano en cuatro de ellas.",
+     "**Reinhardt (170 EC).** En el 170 EC, cinco años después de las [[Fauces del Kraken|Kraken's Maw]], a Corina Holst, del *[[Serafín del Mar|Sea Seraph]]*, la mataron en el mar. Su hermano Reinhardt, de catorce años, salió tras sus asesinos sin permiso, y la casa borró su nombre por insubordinación. Hoy es el Cazador de Oro más joven de la historia, capitán de la *[[Ira de la Retribución|Retribution's Wrath]]*, y Holst no lo menciona.",
+     "**Hoy (175 EC).** El Señor Edran Holst es Señor Castellano de la Armada y cabeza de la casa, y firma él mismo cada requisición de la Armada. Los Escribientes Grises persiguen a los contrabandistas de la Resaca en cada puerto. La revisión del código marítimo que prepara la casa vence en el 177 EC y ya es más larga que la anterior."
+    ]
+   },
+   {
+    "title": "Marcapeaje y las aduanas",
+    "paragraphs": [],
+    "list": [
+     "**Marcapeaje** es una isla pequeña y plana en la boca del puerto de Ventoro, casi cubierta por la Casa de Aduanas: un edificio gris y largo con una torre de reloj, una campana que toca las mareas y un muelle donde todo barco que entra a la capital tiene que detenerse y mostrar sus papeles. La familia vive en los pisos de arriba, sobre las salas de cuentas, y desde su estudio la cabeza de la casa ve cada mástil del puerto.",
+     "**Las aduanas** de los puertos del Consejo, de Fuerte de Hierro a [[Puerto Sur|Southhaven]], las lleva Holst bajo contrato del Consejo. Cada una tiene un guantelete sobre la puerta, un escribiente que leyó el código y un [[Escribiente Gris|Grey Clerk]] que leyó al escribiente.",
+     "**La Casa de Correos**, en el extremo este de Marcapeaje, ordena el correo del Consejo. Holst tiene el contrato del correo, y revisa los sellos. Sus jinetes montan [[uros|aurocs]] domésticos, y un jinete Holst puede llevar una carta de Ventoro a Aurelion en un día."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 12,000 Orsales al año. Muy poco de eso es tierra de los Holst. Casi todo es papel de los Holst."
+    ],
+    "list": [
+     "**El décimo del recaudador.** Los derechos de puerto se cobran por barco y por marea: 5 [[Olas|Bits]] por marea para un barco de cabotaje y 5 [[Mareas|Tides]] por marea para un gran barco, en todos los puertos del Consejo. La casa se queda con una parte de cada diez de lo que cobra, como honorario, y el Consejo con el resto.",
+     "**El correo.** El correo del Consejo se lleva por contrato con la Casa Holst, por una suma fija al año, en los barcos correo de la casa.",
+     "**Los códigos.** El Consejo le paga a la casa por redactar y revisar los códigos marítimos, y cada abogado de las islas tiene que comprar la edición vigente.",
+     "**Las multas.** La casa se queda con un décimo de cada multa de aduana que ponen sus escribientes. Los Escribientes Grises son muy buenos para ponerlas."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Once casas están juramentadas a Holst, casi todas familias de escribientes de los puertos."
+    ],
+    "list": [
+     "**Casa Mardle**, Hacendado. Los redactores del código, que escriben las revisiones del código marítimo de la casa. Un Mardle puede citar cualquier artículo por su número, y lo hace, en la cena.",
+     "**Casa Quentry**, Hacendado. Maestros de la Casa de Correos, que ordenan el correo del Consejo y saben qué cartas pesan más de lo que deberían.",
+     "**Casa Dovell**, Abanderado. La familia que entrena a los Escribientes Grises, en una escuela de Marcapeaje cuyos egresados son temidos en cada puerto.",
+     "**Ocho más**, familias de escribientes y capitanes de puerto de los puertos del Consejo."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Holst no tiene un ejército. Tiene un registro."
+    ],
+    "list": [
+     "**La Guardia de Marcapeaje:** unos 600 soldados de pizarra y blanco, que cuidan Marcapeaje, la Casa de Correos y las cámaras fuertes de las aduanas.",
+     "**Los Escribientes Grises:** unos 1,800 guardias de aduana en cada puerto del Consejo, pagados con los derechos bajo el contrato del Consejo y al mando de Holst. Visten de gris, llevan libros de cuentas y son mucho más peligrosos de lo que parecen, que es justamente la idea.",
+     "**La Armada:** la cabeza de la casa es el Señor Castellano, amo de los puertos, las estaciones y las fortificaciones de la Armada. La casa no comanda las flotas, pero cada flota zarpa de un puerto que cuida Holst.",
+     "**La leva completa:** unos 3,200 con las levas de los vasallos, casi todos escribientes con ballestas.",
+     "**En el mar:** cuatro cúteres de aduana en el Registro del Castellano, el *Formulario*, el *[[Libro Mayor|Ledger]]*, el *Sello* y el *Duplicado*, que persiguen contrabandistas. Unos seis barcos correo llevan las cartas del Consejo.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, los cúteres responden a la Armada. La casa redactó los procedimientos del Llamado de la Carta, y le gustaría que todo el mundo los leyera."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**Archivado, no perdonado.** Un Holst no perdona una ofensa. La archiva. La casa lleva un registro de cada desaire en su contra, y actúa sobre él, siempre dentro de la ley, a veces décadas después.",
+     "**El primer formulario.** La primera lección de cada niño Holst es llenar bien los papeles de un barco. La segunda es encontrar el error en los de otro.",
+     "**Gris siempre.** La familia viste de gris, en todas las estaciones y en todos los bailes, y de un Holst con color se da por hecho que está de luto por algo.",
+     "**La campana de la marea.** La campana de la Casa de Aduanas toca cada marea, de día y de noche, y la familia ya no la oye.",
+     "**Los nombres borrados.** Un nombre borrado de la casa no se pronuncia en Marcapeaje, y en el libro de la familia se escribe con una sola raya gris encima, que todavía deja leerlo.",
+     "**Las listas de la Asamblea.** Los escribientes Mardle llevan las listas de la [[Asamblea de las Banderas|Moot of Banners]] y cuentan sus votos. Ningún conteo de los Mardle se ha impugnado dos veces."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [],
+    "list": [
+     "**El Señor Edran.** Edran Holst es un hombre flaco, gris y preciso que firma él mismo cada requisición de la Armada, cada una, y las ha leído todas. Es el hombre más correcto del [[Almirantazgo|Admiralty]] y el menos querido, y nunca, ni una vez, lo han pillado en un error, cosa que a los oficiales jóvenes del Almirantazgo se les hace insoportable. No baila. Es viudo, con dos hijos en la Armada y una hija en la escuela de los Dovell.",
+     "**Reinhardt.** El hijo más famoso de la casa es el que desheredó. Reinhardt Holst salió tras los asesinos de su hermana a los catorce, y la casa borró su nombre. Hoy es el Cazador de Oro más joven de la historia, capitán de la *Ira de la Retribución*, y los salones dicen que nunca le ha perdonado a su familia ni que lo borrara ni que mantuviera sus lazos con el continente.",
+     "**La casa a la mesa.** Una cena en Marcapeaje empieza al toque de la campana de la marea y termina con el siguiente. La comida es sencilla y excelente. Se conversa de códigos, de puertos y del clima, y a los Holst les interesan las tres cosas. A un invitado que menciona a Reinhardt no lo vuelven a invitar, y no le dicen por qué, pero un año después recibe una carta muy correcta sobre sus derechos de puerto."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "La casa es cercana a la Armada, cercana a los escribientes del Consejo y cercana a nadie más. Los contrabandistas de la Resaca odian a los Escribientes Grises, y el sentimiento queda anotado en el libro de cada aduana. Los Cazadores no han olvidado el Rompeolas. La rama de Castia escribe todos los meses. Y está Reinhardt."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Edran Holst firma él mismo cada requisición de la Armada. Cada una. Las ha leído todas.” (un intendente de Fuerte de Hierro)",
+     "“Los Escribientes Grises tienen un libro con el nombre de Reinhardt, y nadie quiere decir en qué columna está.” (un corredor de aduanas de Ventoro)",
+     "“La tripulación de Reinhardt fue, alguna vez, de desertores de la Armada, y sus nombres deberían estar en las listas de desertores. No están.” (un escribiente de la Armada)",
+     "“Los Holst de Castia escriben todos los meses, y sus cartas no se abren en la Casa de Correos.” (un clasificador de los Quentry)",
+     "“La revisión del 177 del código marítimo tiene un artículo que a nadie le han dejado leer.” (un aprendiz de los Mardle)",
+     "“Los papeles de los barcos del Reconocimiento imperial están perfectos en cada puerto. Eso es lo que les preocupa a los Escribientes Grises.” (un escribiente de aduanas de Fuerte de Hierro)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una carga retenida en una aduana Holst por un formulario que nadie ha visto nunca.",
+     "Los Escribientes Grises quieren ayuda con un contrabandista, y van a pagar con favores en los muelles.",
+     "Un primo Holst quiere que alguien le lleve un mensaje a Reinhardt, y no puede dejarse ver mandándolo.",
+     "Una carta del Consejo pasó por la Casa de Correos con un sello que alguien levantó y volvió a poner, y Quentry quiere saber quién fue.",
+     "Un Escribiente Gris entrenado por los Dovell desapareció en la Resaca con un libro de cuentas."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxhcyBsaXN0YXMgZGUgZGVzZXJ0b3Jlcy4qKiBMYSBDYXNhIEhvbHN0IG1hbnR1dm8gZW4gc2lsZW5jaW8gYSBsb3MgY29tcGHDsWVyb3MgZGUgUmVpbmhhcmR0IGZ1ZXJhIGRlIGxhcyBsaXN0YXMgZGUgZGVzZXJ0b3JlcyBkZSBsYSBBcm1hZGEgKGxhIExpc3RhIGRlIGxhIERpc2NvcmRpYSkuIExhIGNhc2EgYm9ycsOzIHN1IG5vbWJyZSB5IHByb3RlZ2nDsyBhIHN1IHRyaXB1bGFjacOzbiBlbCBtaXNtbyBhw7FvLCB5IG51bmNhIGhhIGV4cGxpY2FkbyBuaW5ndW5hIGRlIGxhcyBkb3MgY29zYXMuIiwgIioqTGEgY29sdW1uYSBkZSBSZWluaGFyZHQqKiBlbiBlbCBsaWJybyBkZSBsb3MgRXNjcmliaWVudGVzIEdyaXNlcyBlcyBsYSBkZSBsYXMgZGV1ZGFzIHF1ZSBzZSBsZXMgZGViZW4gKmEqIGxvcyBtdWVydG9zIGRlIGxhIGNhc2EuIEVzIGxhIGRlIENvcmluYS4iLCAiKipMYXMgY2FydGFzIGRlIENhc3RpYSoqIHNvbiBsbyBxdWUgcGFyZWNlbjogbm90aWNpYXMgZGUgZmFtaWxpYSBlIGluZm9ybWVzIGRlbCBwdWVydG8gZGUgQ2FzdGlhLCBkb25kZSBlbXBpZXphIGxhIFtbUnV0YSBkZSBsYSBDb3JvbmF8Q3Jvd24gUm91dGVdXS4gTm8gc2UgYWJyZW4gcG9ycXVlIEVkcmFuIGNvbmbDrWEgZW4gZWxsYXMsIHkgdGllbmUgcmF6w7NuLiIsICIqKkVsIGFydMOtY3VsbyBzZWNyZXRvKiogZGUgbGEgcmV2aXNpw7NuIGRlbCAxNzcgbGUgcGVybWl0aXLDrWEgYWwgW1tTZcOxb3IgQ2FzdGVsbGFub3xMb3JkIENhc3RlbGxhbl1dIGNlcnJhciBjdWFscXVpZXIgcHVlcnRvIGRlbCBbW0NvbnNlam98Q291bmNpbF1dIGNvbiBzdSBwcm9waW8gc2VsbG8gZW4gdW5hIGVtZXJnZW5jaWEsIHNpbiB2b3RvIGRlbCBDb25zZWpvLiBMbyBlc2NyaWJpw7MgZWwgcHJvcGlvIEVkcmFuLCBkZXNwdcOpcyBkZSBsZWVyIGxvcyBpbmZvcm1lcyBkZWwgW1tBbG1pcmFudGF6Z298QWRtaXJhbHR5XV0gc29icmUgbGEgKltbRXN0cmVsbGEgcXVlIHNlIEFob2dhfERyb3duaW5nIFN0YXJdXSouIl19"
    }
   ],
-  "title": "Casa Holst"
+  "title": "Casa Holst",
+  "epigraph": {
+   "quote": "Holst no perdona. Holst archiva.",
+   "by": "un corredor de aduanas de Ventoro"
+  }
  },
  "house-kaldmark": {
   "gloss": "House Kaldmark",
-  "subtitle": "El Bastión Frío",
-  "summary": "El Bastión Frío: una casa Señor de la Marca cuyo lema es “Resistimos más”.",
+  "subtitle": "La Fortaleza Fría",
+  "summary": "La Fortaleza Fría: la única casa noble de verdad de la Extensión Helada, dura, austera y tercamente autosuficiente, que sostiene una marca de pueblos balleneros y hielo contra una frontera que mata a los descuidados, y que está trabada en una vieja guerra fría con Buentiempo.",
   "facts": [
    [
     "Conocida como",
-    "El Bastión Frío"
+    "la [[Fortaleza Fría|Cold Hold]]"
    ],
    [
     "Rango",
@@ -15603,35 +16238,197 @@
    ],
    [
     "Sede",
-    "Un bastión fortificado cerca de [[Bastión de Escarcha|Frosthold]], [[Extensión Helada|Icy Expanse]]"
+    "una fortaleza cerca de [[Bastión de Escarcha|Frosthold]], en la [[Extensión Helada|Icy Expanse]]"
    ],
    [
     "Emblema",
-    "Un cráneo de oso blanco sobre campo negro con borde azul hielo"
+    "un cráneo de oso blanco sobre campo negro con borde azul hielo"
    ],
    [
     "Lema",
-    "\"Resistimos más.\""
+    "“Resistimos más.”"
    ],
    [
     "Jefe",
-    "[[Señor|Lord]] Sten [[Kaldmarca|Kaldmark]]"
+    "el Señor Sten [[Kaldmarca|Kaldmark]]"
+   ],
+   [
+    "Región",
+    "Extensión Helada"
+   ],
+   [
+    "Dominio",
+    "la fortaleza de Kaldmarca en las colinas sobre Bastión de Escarcha, y la marca de pueblos balleneros a lo largo de la costa"
+   ],
+   [
+    "Negocios",
+    "el tributo de los pueblos balleneros; el [[ardehielo|Icebrand]], de las destilerías de la casa; pieles y marfil de ballena"
+   ],
+   [
+    "Ingresos",
+    "unos 5,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros), los más pequeños de las Veinte y los más difíciles de ganar"
+   ],
+   [
+    "Vasallos",
+    "seis casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 700, los soldados más duros de las islas"
+   ],
+   [
+    "Leva completa",
+    "unos 2,800, con los balleneros"
+   ],
+   [
+    "Buques de guerra",
+    "tres (una fragata y dos balandras), y las flotas balleneras bajo su tributo; la nave capitana es la Calavera Blanca"
+   ],
+   [
+    "Cascos mercantes",
+    "unos treinta balleneros le deben su tributo a la casa"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "unos 100 [[huscarles|huscarls]]; los [[Principados|Principalities]] del norte de la [[Alianza|Alliance]] los piden para el frente de la nieve"
+   ],
+   [
+    "Aliados",
+    "la [[Hermandad de la Salmuera|Brine Brotherhood]]; la casa Brennvar de Bastión de Escarcha; la [[Octava Flota|Eighth Fleet]] de la Armada, el [[Voto Helado|Frozen Vow]]"
+   ],
+   [
+    "Rivales",
+    "el [[Consorcio de Buentiempo|Fairweather Combine]] de [[Puerto Varan|Varan Port]]; la corrupta [[Logia de Varan|Varan Lodge]], por venganza de sangre"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Kaldmarca, el Bastión Frío.",
-     "Rango: Señor de la Marca.",
-     "Sede: un bastión fortificado cerca de Bastión de Escarcha, Extensión Helada.",
-     "Emblema: un cráneo de oso blanco sobre campo negro con borde azul hielo.",
-     "Lema: \"Resistimos más.\"",
-     "Jefe: Señor Sten Kaldmarca."
+     "Kaldmarca es la única casa noble de verdad de la Extensión Helada, un linaje de Señores de la Marca. Su emblema es un cráneo de oso blanco sobre campo negro con borde azul hielo, y su lema es *“Resistimos más.”* Ha aprendido, por las malas, exactamente lo que eso quiere decir.",
+     "Es dura, austera y tercamente autosuficiente, y sostiene una marca de pueblos balleneros y hielo contra una frontera que mata a los descuidados. Su gran problema está en su propia frontera: el puerto contrabandista de Puerto Varan, al que su propia gente llama [[Buentiempo|Fairweather]], con el que Kaldmarca está trabada en una lucha fría, corrupta e imposible de ganar."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [
+     "**Antes del [[Desembarco|Landing]].** Los Kaldmarca eran una familia del norte del continente, del borde frío de las tierras de la Alianza, que había peleado contra el [[Imperio|Imperium]] en la nieve más tiempo que nadie. Vinieron al sur con el [[Éxodo|Exodus]] y siguieron hasta que volvieron a encontrar el frío.",
+     "**La fortaleza (hacia el 35 EC).** El primer Señor Kaldmarca, Arnulf, cruzó las [[Tierras Salvajes|Wilds]] y llegó a la [[Extensión|Expanse]] con tres barcos y doscientas personas. Construyó la fortaleza en las colinas sobre la bahía de los balleneros, de piedra negra y con un portón de hueso de ballena, y les tomó juramento a los pueblos balleneros a cambio de mantenerlos vivos durante los primeros inviernos. Solo la mitad de su gente vio la primera primavera. La crónica de la casa los nombra a todos."
+    ],
+    "list": [
+     "**Los enanos (hacia el 40 EC).** Las fortalezas hondas de la Extensión, las Khûnhaldar, ya estaban bajo el hielo cuando llegaron los Kaldmarca. Las dos casas han mantenido desde entonces una paz fría y correcta: los enanos cambian hierro y Krysta por aceite de ballena y pieles en el portón de la fortaleza, y ningún lado ha entrado nunca a los salones del otro.",
+     "**La venganza de sangre (hacia el 70 EC).** La logia de los [[Cazadores|Hunters]] de Puerto Varan aceptó el dinero de Buentiempo y dejó morir en el hielo a un heredero Kaldmarca antes que romper un contrato con el [[Consorcio|Combine]]. Desde entonces la casa mantiene una venganza de sangre con la Logia de Varan, más vieja que cualquier Kaldmarca vivo.",
+     "**El Voto Helado.** Cuando la Armada apostó su Octava Flota en la Extensión, un Kaldmarca tomó el mando, y el lema de la flota, *“El [[Voto|Vow]] no se deshiela”*, es el juramento de la propia casa con otras palabras. La Señora de Flota Runa Kaldmarca lo sostiene hoy, estirado al límite, medio comprado e intacto.",
+     "**Hoy (175 EC).** El Señor Sten Kaldmarca gobierna con la ley severa de la fortaleza. El Consorcio de Buentiempo compró las deudas de la casa Brennvar de Bastión de Escarcha después de dos temporadas flacas, y la [[Madre Kess|Mother Kess]] fue a cenar con la [[Señora de la Lámpara|Lamp-Mistress]] Astri. La casa lo notó."
+    ]
+   },
+   {
+    "title": "Kaldmarca y la marca",
+    "paragraphs": [],
+    "list": [
+     "**Kaldmarca** es una fortaleza en las colinas sobre Bastión de Escarcha, con una torre del homenaje de piedra negra y un portón de hueso de ballena, y estandartes del cráneo de oso blanco. Sus salones se calientan con aceite de ballena y sus murallas tienen tres pasos de espesor.",
+     "**El portón de hueso de ballena**, hecho con la quijada de una ballena que mató el primer Señor Kaldmarca en el primer invierno, y el único portón de las islas más viejo que su muralla.",
+     "**Las destilerías**, donde la casa destila el ardehielo, el aguardiente claro del hielo, que abastece a los guerreros de la casa y se vende a 2 [[Anclas|Anchors]] la botella en [[Ventoro|Goldwind]].",
+     "**El [[salón de la lista|roll-hall]]**, donde los nombres de todos los que han muerto sosteniendo la marca están tallados en las paredes, empezando por los cien que no vieron la primera primavera.",
+     "**Los pueblos balleneros** de la marca: Bastión de Escarcha, la capital de la costa ballenera y sede de las casas de aceite de los Brennvar; los tres pueblos de la Casa [[Marcaescarcha|Frostmark]]; y los pueblos más chicos de la bahía, [[Aguahueso|Bonewater]], [[Bahía del Caldero|Kettlebay]] y [[Atalaya de Escarcha|Rimewatch]], el fuerte del norte de la casa."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 5,000 Orsales al año, los más pequeños de las Veinte, y la casa diría que los más difíciles de ganar."
+    ],
+    "list": [
+     "**El tributo.** La Casa Kaldmarca cobra un tributo a los pueblos balleneros de su marca: una parte de cada captura y de cada barril de aceite, a cambio de mantener seguros los pueblos.",
+     "**El ardehielo.** Las destilerías de la casa hacen el aguardiente claro del hielo. Una botella cuesta 4 [[Olas|Bits]] en la puerta de la destilería y 2 [[Mareas|Tides]] en el [[Corazón|Heartland]]; la reserva clara cuesta 2 Anclas en Ventoro, y la compra gente que quiere hablar del hielo sin ir.",
+     "**Las pieles y el marfil.** Pieles de oso y de foca y marfil de ballena, que se comercian a través de Bastión de Escarcha.",
+     "**El portón de los enanos.** El comercio de la casa con las fortalezas hondas, hierro y Krysta por aceite y pieles, es pequeño, constante y la envidia de cada corredor del Corazón."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Seis casas están juramentadas a Kaldmarca, todas familias balleneras de la marca.",
+     "**Casa Marcaescarcha**, Hacendado. Una casa menor que tiene tres pueblos balleneros bajo la marca de Kaldmarca, Brennvar por matrimonio, que manda a sus hijos menores a aprender el hielo en las cubiertas de los Brennvar.",
+     "**Casa Askeld**, Hacendado. Guardianes de Atalaya de Escarcha, el fuerte del norte de la casa, que vigilan el hielo por las cosas que vienen por encima de él.",
+     "**Casa Thorvess**, Abanderado. Maestros destiladores de las destilerías del ardehielo.",
+     "**Casa Rimewald**, Abanderado. Capitanes balleneros de Aguahueso, que comandan a los balleneros cuando la casa los llama a la guerra.",
+     "**Dos más**, familias balleneras de la bahía.",
+     "La **casa Brennvar** de Bastión de Escarcha tiene las casas de aceite y cobra el tributo de Kaldmarca. Es una casa mercante, una de las [[Doce Banderas|Twelve Flags]], y no está juramentada, aunque las dos casas llevan un siglo casándose entre ellas."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Kaldmarca tiene un ejército pequeño, y cada soldado de él ha sobrevivido al hielo."
+    ],
+    "list": [
+     "**Los huscarles:** unos 700 soldados de pieles negras y azul hielo, con hachas, ballestas y arcos de cuerno, que cuidan la fortaleza, Atalaya de Escarcha y los caminos de la marca. Son los soldados más duros de las islas, y lo dicen.",
+     "**Los balleneros:** en una guerra, cada tripulación ballenera de la marca responde al llamado de la casa, y un ballenero con un arpón es un soldado que la casa no tiene que entrenar.",
+     "**La leva completa:** unos 2,800 con los vasallos y los balleneros.",
+     "**En el mar:** tres buques de guerra en el Registro del Castellano, la fragata *Calavera Blanca* (la nave capitana) y las balandras *Aguante* y *Primer Invierno*, y unos treinta balleneros bajo su tributo. Para todo lo demás la casa depende de la Octava Flota de la Armada, y la Octava está estirada al límite.",
+     "**El hielo:** la verdadera defensa de la casa. Ningún ejército ha marchado nunca sobre Kaldmarca, porque ningún ejército podría alimentarse en el camino.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, los buques de guerra de la casa responden a la Armada y se suman al Voto Helado, que ya está en sus aguas y ya lo comanda una Kaldmarca."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**Los nombres del primer invierno.** En la fiesta de mitad del invierno la casa lee en voz alta los nombres de los cien que murieron en el primer invierno, y cada niño Kaldmarca se los aprende.",
+     "**El portón de hueso de ballena.** A un señor Kaldmarca se lo asienta haciéndolo salir solo por el portón de hueso de ballena a mitad del invierno y volver a entrar al amanecer.",
+     "**El ardehielo en la puerta.** A cada invitado de la fortaleza le dan una copa de ardehielo en el portón. Rechazarla no es un insulto. Solo se nota.",
+     "**Las orcas.** Los [[lobos balleneros|whale-wolves]], la manada de orcas que caza con los balleneros de Bastión de Escarcha a cambio de la lengua de cada presa, nunca reciben daño de un barco Kaldmarca.",
+     "**La venganza.** Ningún Kaldmarca se sienta en un cuarto con un Cazador de la Logia de Varan, y a los huscarles de la casa les enseñan a reconocer las caras de los miembros de la [[Logia|Lodge]]."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [
+     "**El Señor Sten.** Sten Kaldmarca es un hombre grande, gris y callado que gobierna con la ley severa de la fortaleza y ha aprendido exactamente lo que quiere decir el lema de su casa. Ha venido a Ventoro una sola vez en su vida, para una sesión del [[Consejo|Council]], y se fue antes de la cena. Al Corazón le parece un bárbaro. A la Extensión le parece el único señor que alguna vez le cumplió una promesa. Tiene dos hijos: el mayor tiene Atalaya de Escarcha y va a la [[Asamblea de las Banderas|Moot of Banners]] en lugar de su padre, y el menor navega en el Voto Helado bajo su tía."
+    ],
+    "list": [
+     "**La Señora de Flota Runa.** Runa Kaldmarca, *[[Mordida de Escarcha|Frostbite]]*, la hermana de Sten, sostiene la Octava Flota de la Armada, el Voto Helado, con muy pocos barcos y demasiado hielo. Los salones dicen que a la mitad de sus capitanes los compró Buentiempo y que la otra mitad moriría por ella, y que ella sabe qué mitad es cuál.",
+     "**Mitad del invierno en la fortaleza.** La fiesta se hace en el salón de la lista, a la luz de lámparas de aceite de ballena, bajo los nombres. Se leen los nombres del primer invierno; la carne es de foca y la bebida es ardehielo. A medianoche el señor recién asentado, si lo hay, sale por el portón de hueso de ballena hacia la oscuridad, y el salón espera en silencio hasta el amanecer para ver si vuelve."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "El Consorcio de Buentiempo de Puerto Varan es el gran problema de la casa: un puerto contrabandista en su propia frontera, con la Madre Kess a la cabeza, los quince barcos del Almirante Retirado Haskell como músculo y la corrupta Logia de Varan en el bolsillo. La lucha es fría, corrupta e imposible de ganar. La Hermandad de la Salmuera respeta a la casa; la casa Brennvar es pariente, y ahora le debe a Kess; las fortalezas hondas mantienen con ella una paz correcta. El Corazón se olvida de que la casa existe hasta que quiere ardehielo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Madre Kess compró las deudas de los Brennvar, y lo próximo que va a comprar es el tributo.” (un escribiente de una casa de aceite de Bastión de Escarcha)",
+     "“Runa Kaldmarca lleva una lista de cuáles de sus capitanes compró Buentiempo, y los deja seguir navegando, para saber qué va a oír Kess.” (un marino de la Octava Flota)",
+     "“Una tripulación de los Brennvar volvió de Agua Muda tarareando, y la Madre Kess quiere a uno de ellos.” (se oye en la Extensión Helada)",
+     "“Los enanos le han cerrado el portón a la casa dos veces en cien años, y las dos veces, un invierno después, algo vino por encima del hielo.” (un vigía de los Askeld)",
+     "“El heredero que dejó morir la Logia de Varan no fue el único. La casa nunca ha dicho quién fue el otro.” (un huscarl de los Kaldmarca, borracho)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un pueblo ballenero dejó de pagar el tributo, y dice que ahora le paga a Buentiempo.",
+     "La casa quiere que encuentren a un Cazador de la Logia de Varan, y no dice qué va a hacer después.",
+     "Alguien envenenó un barril de reserva de ardehielo camino a Ventoro.",
+     "Atalaya de Escarcha vio algo en el hielo, y la casa necesita que vaya a mirar alguien que no sea huscarl.",
+     "La Señora de la Lámpara Astri necesita ayuda para mantener a uno de sus marinos que tararean lejos de las manos de la Madre Kess."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxvcyBtYXJpbm9zIHF1ZSB0YXJhcmVhbi4qKiBVbmEgdHJpcHVsYWNpw7NuIGRlIGxvcyBCcmVubnZhciBjYXrDsyBiYWxsZW5hcyBmcmVudGUgYSBbW0FndWEgTXVkYXxNdXRld2F0ZXJdXSB5IHZvbHZpw7MgYSBjYXNhIHRhcmFyZWFuZG8uIExhIFtbTWFkcmUgS2Vzc3xNb3RoZXIgS2Vzc11dLCBxdWUgdGllbmUgbGFzIGRldWRhcyBkZSBsb3MgQnJlbm52YXIsIGxlIHBpZGnDsyBhIEFzdHJpIHVubyBkZSBlbGxvcyBjb21vIHBhcnRlIGRlbCBwYWdvLCB5IEtlc3MgbGUgdmVuZGUgYSBxdWllbiBwYWd1ZSBtw6FzOyBKYW51cyBSdW5lIGxsZXZhIGHDsW9zIHF1ZXJpZW5kbyB1biBlamVtcGxhciBUcmFuc2Zvcm1hZG8gKGVsIExpdGUpLiIsICIqKkxhIGxpc3RhIGRlIFJ1bmEqKiBleGlzdGUuIExvcyBjYXBpdGFuZXMgY29tcHJhZG9zIHNvbiBzdSBtZWpvciBmdWVudGUgc29icmUgZWwgW1tDb25zb3JjaW98Q29tYmluZV1dLiIsICIqKkVsIHBvcnTDs24gZGUgbG9zIGVuYW5vcyoqIHNlIGhhIGNlcnJhZG8gZG9zIHZlY2VzLCBlbiBlbCAxMzEgeSBlbiBlbCAxNDggRUMuIExhcyBmb3J0YWxlemFzIGhvbmRhcyBsbyBjZXJyYXJvbiBwb3JxdWUgc2Fiw61hbiBsbyBxdWUgdmVuw61hIHN1YmllbmRvLCB5IG5vIGxlIGRpamVyb24gbmFkYSBhIGxhIGNhc2EuIExhIGNhc2EgYW5vdMOzIGxhcyBkb3MgdmVjZXMgZW4gc3UgcHJvcGlhIGxpc3RhLiIsICIqKkVsIHNlZ3VuZG8gaGVyZWRlcm8qKiBsbyBkZWNpZGUgZWwgTcOhc3Rlci4iXX0="
    }
   ],
-  "title": "Casa Kaldmarca"
+  "title": "Casa Kaldmarca",
+  "epigraph": {
+   "quote": "Aquí arriba todo te sobrevive, menos nosotros.",
+   "by": "un huscarl de los Kaldmarca, a un enviado del Corazón"
+  }
  },
  "house-pelagar": {
   "gloss": "House Pelagar",
@@ -15681,51 +16478,213 @@
  "house-quillane": {
   "gloss": "House Quillane",
   "subtitle": "Los Señores Hechos de Monedas",
-  "summary": "Los Señores Hechos de Monedas: una casa Guardián (la única de rango Guardián contada entre las Mayores) cuyo lema es “Un título para quien lo tome”.",
+  "summary": "Los Señores Hechos de Monedas: la única casa de rango Guardián contada entre las Veinte, por su riqueza y no por su valía, que lleva dos generaciones vendiéndole títulos a cualquiera que tenga dinero y un uso para uno, y que es la principal culpable del exceso de vasallos.",
   "facts": [
    [
     "Conocida como",
-    "Los Señores Hechos de Monedas"
+    "los Señores Hechos de Monedas"
    ],
    [
     "Rango",
-    "[[Guardián|Warden]] (la única de rango Guardián contada entre las Mayores)"
+    "[[Guardián|Warden]] (la única casa de rango Guardián contada entre las Mayores)"
    ],
    [
     "Emblema",
-    "Una pluma cruzada con una llave, sobre oro turbio"
+    "una pluma cruzada con una llave, sobre oro turbio"
    ],
    [
     "Lema",
-    "\"Un título para quien lo tome.\""
+    "“Un título para quien lo tome.”"
    ],
    [
     "Jefe",
-    "[[Señor|Lord]] Pellam Quillane"
+    "el Señor Pellam Quillane"
+   ],
+   [
+    "Región",
+    "[[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Sede",
+    "la [[Casa de la Pluma|Quill House]], en la ciudad alta de [[Puerto Sur|Southhaven]]"
+   ],
+   [
+    "Dominio",
+    "la Casa de la Pluma y un puñado de haciendas pequeñas por todo el sur, casi todas otorgadas otra vez"
+   ],
+   [
+    "Negocios",
+    "títulos: rangos de abanderado acuñados y vendidos; las cuotas que paga cada abanderado nuevo; crédito para los señores que hizo"
+   ],
+   [
+    "Ingresos",
+    "unos 12,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros), más de lo que cobran muchos [[Grandes Señores|Highlords]]"
+   ],
+   [
+    "Vasallos",
+    "unos setenta en el papel, más que ninguna casa de las islas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 300"
+   ],
+   [
+    "Leva completa",
+    "unos 9,000 en el papel; quizás 2,000 en la realidad"
+   ],
+   [
+    "Buques de guerra",
+    "ninguno"
+   ],
+   [
+    "Cascos mercantes",
+    "unos cuatro"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "unos 300 hijos menores de sus abanderados, que buscan gloria; casi todos vuelven"
+   ],
+   [
+    "Aliados",
+    "los abanderados que hizo, cuando les conviene; las casas mercantes que tienen su papel"
+   ],
+   [
+    "Rivales",
+    "todas las casas viejas de las islas, que la desprecian"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Quillane, los Señores Hechos de Monedas.",
-     "Rango: Guardián (la única casa de rango Guardián contada entre las Mayores).",
-     "Emblema: una pluma cruzada con una llave, sobre oro turbio.",
-     "Lema: \"Un título para quien lo tome.\"",
-     "Jefe: Señor Pellam Quillane."
+     "Quillane es la única casa de rango Guardián contada entre las Mayores, por su riqueza y no por su valía. Su emblema es una pluma cruzada con una llave, sobre oro turbio, y su lema es lo único honesto que ha dicho nunca en público: *“Un título para quien lo tome.”*",
+     "Es rica, descuidada y codiciosa, y la principal culpable del exceso de vasallos. Donde las casas responsables otorgan títulos rara vez y examinan sin piedad, Quillane lleva dos generaciones, en la práctica, vendiéndole el rango de abanderado a cualquiera que tenga dinero y un uso para él, y ha llenado el sur de nobles menores, sin recursos y de calidad dudosa. Las casas viejas la desprecian. El [[Consejo|Council]] no la puede detener. Y Quillane sigue acuñando señores, porque cada abanderado nuevo le debe."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Quillane eran notarios del continente, la gente que redactaba y sellaba los papeles que hacían verdaderos los reclamos de otros.",
+     "**La guardianía (hacia el 90 EC).** Durante la [[Peste del Mar Ardiente|Plague of the Burning Sea]], un notario Quillane llevó los registros de tierras del sur cuando la mitad de los escribientes de Puerto Sur estaban muertos, y el Consejo lo hizo Guardián por eso, con su feudo directamente del Consejo. Es la única guardianía de las islas otorgada así.",
+     "**La cláusula del otorgamiento.** Para ennoblecer, un señor que otorga tiene que ser Guardián o más, tener la tierra y la riqueza que respalden el otorgamiento, contar con la posición para que se sostenga y conseguir el consentimiento de su propio señor. El señor de Quillane es el Consejo, y por un artículo viejo del código de tierras, el consentimiento del Consejo se da por otorgado a menos que el Consejo se oponga dentro de un Ciclo desde que se registra el otorgamiento. El Consejo nunca, ni una vez, se ha opuesto a tiempo.",
+     "**El exceso (desde hacia el 140 EC).** El padre del Señor Pellam vio lo que quería decir la cláusula, y empezó a acuñar abanderados: primero para mercaderes que querían un asiento en la mesa de los señores, y después para cualquiera que pudiera pagar. El Señor Pellam lo ha hecho por docenas. La mitad de los abanderados que acuñó la Casa Quillane están en los libros de alguna casa mercante.",
+     "**Hoy (175 EC).** El Señor Pellam gobierna la Casa de la Pluma. Un mercader de especias pocchin llamado Pobbo le compró el rango de abanderado y se hace llamar *Señor de Nada en Particular*. Las casas viejas están espantadas, y le compran las especias igual."
+    ]
+   },
+   {
+    "title": "La Casa de la Pluma",
+    "paragraphs": [],
+    "list": [
+     "**La Casa de la Pluma** está en la ciudad alta de Puerto Sur: una casa grande, nueva y chillona, con demasiadas ventanas, construida al estilo de una gran sede del [[Corazón|Heartland]] y amueblada con los regalos de señores agradecidos.",
+     "**La sala de los otorgamientos**, donde los títulos se escriben, se sellan y se entregan, con una ceremonia que la casa ha hecho un poco más larga y un poco más cara cada década.",
+     "**La lista**, un gran libro con cada abanderado que la casa ha acuñado, con sus armas pintadas, que crece varias páginas al año.",
+     "**El jardín**, donde los abanderados nuevos se presentan ante la casa en una fiesta cada [[Día del Desembarco|Landing-Day]], y adonde los sirvientes de las casas viejas vienen a mirar y a reírse."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 12,000 Orsales al año, más de lo que cobran muchos Grandes Señores."
+    ],
+    "list": [
+     "**Los títulos.** Un rango de abanderado de Quillane cuesta de 100 a 500 Orsales, según el comprador y la tierra, y la tierra casi siempre es muy poca.",
+     "**Las cuotas.** Cada abanderado que la casa acuñó le paga una pequeña cuota cada año, como hacen los vasallos. Setenta cuotas pequeñas hacen un ingreso grande.",
+     "**El crédito.** La casa les presta a sus propios abanderados, a la tasa de los mercaderes, para que vivan con el estilo que prometen sus títulos."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Unas setenta casas están juramentadas a Quillane, más que a ninguna otra casa de las islas. Casi todas son abanderados sin una tierra que merezca ese nombre, y pocas podrían levantar una docena de soldados."
+    ],
+    "list": [
+     "**Casa Marrow**, Abanderado. Una casa del sur acuñada por Quillane, que vive muy por encima de su tierra con crédito de los Fennick y les presta a los factores Fennick su asiento en la mesa de los hacendados.",
+     "**Pobbo, Señor de Nada en Particular**, Abanderado. Un mercader de especias pocchin que compró el título como broma, lo usa en cada carta y es el abanderado más solvente de la lista.",
+     "**Sesenta y tantos más**, mercaderes, hacendados, factores y aventureros, casi todos en los libros de una casa mercante, y unos pocos de ellos, admiten las casas viejas, bastante buenos."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Quillane casi no tiene fuerza propia, y tiene muchísima en el papel."
+    ],
+    "list": [
+     "**La Guardia de la Pluma:** unos 300 guardias que cuidan la Casa de la Pluma y la sala de los otorgamientos.",
+     "**La leva completa:** unos 9,000 en el papel, si cada abanderado de la lista levantara la leva que promete su título. En la realidad, quizás 2,000, y muchos de esos pedirían que les pagaran primero.",
+     "**En el mar:** ningún buque de guerra en el Registro del Castellano. Unos cuatro cascos mercantes.",
+     "**La fuerza de verdad:** setenta votos en cada mesa de señores del sur, y cada uno de ellos debido.",
+     "**El [[Llamado de la Carta|Charter Call]]** no le pide nada. La casa le ofreció al Consejo cartas de nobleza para cualquier capitán que se distinga, y el Consejo no ha contestado."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**La ceremonia más larga.** Cada década la casa le agrega un paso a la ceremonia del otorgamiento. Ya son once, entre ellos un juramento cantado y un regalo de guantes.",
+     "**El Día del Desembarco.** La casa presenta a sus abanderados nuevos en su jardín cada Día del Desembarco, y les paga a los músicos para que toquen lo bastante fuerte como para tapar las risas.",
+     "**Los guantes.** A cada abanderado de Quillane le dan un par de guantes de oro turbio cuando lo hacen, y se espera que los use en la mesa de los señores. Casi todos lo hacen, una vez.",
+     "**Nunca rechazar dinero.** Un Quillane nunca rechaza a un comprador que pueda pagar. Se sabe que la casa ha rechazado a compradores que no podían pagar lo suficiente.",
+     "**La lista.** Las armas de cada abanderado las pinta en la lista una mano Quillane, y la casa nunca, ni una vez, las ha pintado bien.",
+     "**El bloque.** En la Elección, cada cinco años, cada abanderado de la Asamblea puede dar una voz por diez Orsales. Los setenta de Quillane votan como uno, su dinero de las voces siempre está pagado, y la casa dice que votan por el bien de la nobleza."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [],
+    "list": [
+     "**El Señor Pellam.** Pellam Quillane es un hombre redondo, alegre y vestido caro al que todo lo encanta, incluido el desprecio de las casas viejas, que según él es bueno para el negocio. No es tonto, y eso es lo que a las casas viejas más les cuesta perdonar. Tiene seis hijos, y a cada uno lo hizo abanderado por su cuenta.",
+     "**La lista.** Los salones leen la lista de los Quillane como leen el Libro de los Regalos de los Varselis, buscando escándalos. Cada Día del Desembarco aparece alguien nuevo, y alguien en [[Ventoro|Goldwind]] se muere de vergüenza al enterarse de que su almacenero ahora es un señor.",
+     "**Un Día del Desembarco en la Casa de la Pluma.** El jardín está lleno de señores nuevos con guantes nuevos. La ceremonia dura una hora y media. El Señor Pellam da un discurso sobre la dignidad de la nobleza. Al otro lado de la calle, los sirvientes de tres casas viejas miran desde un balcón con una botella de vino, y los músicos de Quillane tocan más fuerte."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "Todas las casas viejas de las islas desprecian a Quillane, y cada una de ellas ha tenido, en algún momento, un primo que le compró un título. El Consejo no la puede detener. Las casas mercantes tienen la mitad del papel de sus abanderados, y [[Hebranegra|Blackstrand]] tiene el de ellas. Las casas tiranas del sur también han acuñado vasallos a puñados, y están felices de que la culpa se la lleve Quillane."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Quillane le vendió un título a un pirata, y el pirata se sentó el mes pasado en una mesa de señores de Puerto Sur con guantes de oro turbio.” (un lacayo de Puerto Sur)",
+     "“La mitad de los abanderados de la lista de los Quillane no podrían levantar una docena de soldados entre todos.” (un vasallo de los Faust, en Bastión)",
+     "“Pellam Quillane lleva una segunda lista, de los títulos que vendió y que no están en la primera.” (un escribiente de la Casa de la Pluma)",
+     "“El Consejo ha tratado de cerrar la cláusula del otorgamiento tres veces, y cada vez la moción se registró un día tarde.” (un escribiente de los Holst)",
+     "“Pobbo es el señor más solvente del sur, y las casas viejas le piden prestado.” (un factor de Puerto Sur)",
+     "“En la Elección del 173 EC el bloque Quillane votó por Halsof Varselis, y alguien pagó cada voto.” (un contador de votos de los Mardle)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un título en venta, barato, y un vendedor que no termina de explicar por qué es barato.",
+     "Un abanderado de Quillane está llamando a su leva para una guerra privada, y su leva son ustedes.",
+     "Alguien quiere que borren su nombre de la lista de los Quillane, y la casa no borra nombres.",
+     "El Consejo necesita pruebas de que un título de Quillane se le vendió a un pirata antes de poder actuar.",
+     "Pobbo, Señor de Nada en Particular, necesita un heraldo, y paga bien."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxhIHNlZ3VuZGEgbGlzdGEqKiBleGlzdGU6IHTDrXR1bG9zIHZlbmRpZG9zIGEgY29tcHJhZG9yZXMgcXVlIG5vIHF1ZXLDrWFuIHF1ZSBzZSBzdXBpZXJhbiBzdXMgbm9tYnJlcywgZW50cmUgZWxsb3MsIHNlZ8O6biBsYSBwcm9waWEgbm90YSBkZSBQZWxsYW0sIHVuIGNhcGl0w6FuIGRlbCBbW0NvbnNvcmNpbyBkZSBCdWVudGllbXBvfEZhaXJ3ZWF0aGVyIENvbWJpbmVdXSwgdW4gcGFnYWRvciBkZSBsYSBbW0xlZ2nDs24gQ2FybWVzw618Q3JpbXNvbiBMZWdpb25dXSB5IGRvcyBmYWN0b3JlcyBkZSBsYSBbW0NvbXBhw7HDrWEgQ2FzYWNhcnRhfENoYXJ0ZXJob3VzZSBDb21wYW55XV0uIFNpIHNhbGUgYSBsYSBsdXosIGVsIFtbQ29uc2Vqb3xDb3VuY2lsXV0gcG9yIGZpbiB2YSBhIGFjdHVhciwgeSBsb3MgY29tcHJhZG9yZXMgdGFtYmnDqW4uIiwgIioqTGFzIG1vY2lvbmVzIHRhcmTDrWFzKiogbm8gc29uIHVuIGFjY2lkZW50ZS4gVW4gZXNjcmliaWVudGUgZGUgbGEgb2ZpY2luYSBkZSB0aWVycmFzIGRlbCBDb25zZWpvIHZpdmUgZGVsIGNyw6lkaXRvIGRlIFF1aWxsYW5lLCB5IGFzw60gbGxldmEgdmVpbnRlIGHDsW9zLiIsICIqKkVsIHBpcmF0YSoqIGxvIGRlY2lkZSBlbCBNw6FzdGVyLiIsICIqKkxhIEVsZWNjacOzbiBkZWwgMTczLioqIExvcyBzZXRlY2llbnRvcyBbW09yc2FsZXN8T3JzYWxzXV0gZGVsIGRpbmVybyBkZSBsYXMgdm9jZXMsIHkgYmFzdGFudGUgbcOhcywgbG9zIHBhZ8OzIFZvbCBLYWVybi4gS2FzdGFuIHByZWZpZXJlIGVuZnJlbnRhcnNlIGEgdW4gVmFyc2VsaXMgam92ZW4geSBhbWJpY2lvc28gYWwgcXVlIHNhYmUgbGVlciBxdWUgYSB1bm8gdmllam8gYWwgcXVlIG5vLiBIYWxzb2Ygbm8gbG8gc2FiZS4iXX0="
    }
   ],
-  "title": "Casa Quillane"
+  "title": "Casa Quillane",
+  "epigraph": {
+   "quote": "Cada abanderado nuevo nos debe. En eso consiste todo el negocio.",
+   "by": "el Señor Pellam Quillane, en una cena de Puerto Sur"
+  }
  },
  "house-silverthorn": {
   "gloss": "House Silverthorn",
   "subtitle": "El Cuchillo Callado",
-  "summary": "El Cuchillo Callado: una casa Gran Señor cuyo lema es “Habla suave, corta hondo”.",
+  "summary": "El Cuchillo Callado: una casa discreta de operadores arcanos en la amurallada Corona de Zarzas, que hace las mejores cerraduras del Corazón, lleva el registro de sus mercados de sombra y es la rival fría de la Casa de la Rosa.",
   "facts": [
    [
     "Conocida como",
-    "El Cuchillo Callado"
+    "el [[Cuchillo Callado|Quiet Knife]]"
    ],
    [
     "Rango",
@@ -15737,45 +16696,200 @@
    ],
    [
     "Emblema",
-    "Una rama de espino plateada sobre azul medianoche"
+    "una rama de espino plateada sobre azul medianoche"
    ],
    [
     "Lema",
-    "\"Habla suave, corta hondo.\""
+    "“Habla suave, corta hondo.”"
    ],
    [
     "Jefe",
-    "[[Señor|Lord]] Silas [[Espinaplata|Silverthorn]]"
+    "el Señor Silas [[Espinaplata|Silverthorn]]"
+   ],
+   [
+    "Dominio",
+    "Corona de Zarzas y las colinas de alrededor, en la costa este del [[Corazón|Heartland]]"
+   ],
+   [
+    "Negocios",
+    "cerraduras y cofres Espinaplata; correos sellados; el trabajo encantado de Cedric Espinaplata; lo que la casa sabe"
+   ],
+   [
+    "Ingresos",
+    "unos 9,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros, que los Tesoreros no se creen)"
+   ],
+   [
+    "Vasallos",
+    "cinco casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 400 (la Guardia de la Zarza); sus agentes no se cuentan, y nadie sabe cuántos son"
+   ],
+   [
+    "Leva completa",
+    "unos 1,500"
+   ],
+   [
+    "Buques de guerra",
+    "uno, la balandra rápida Silencio"
+   ],
+   [
+    "Cascos mercantes",
+    "unos cuatro"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "ningún soldado; la casa le manda información a la [[Alianza|Alliance]]"
+   ],
+   [
+    "Aliados",
+    "ninguno, cosa que la casa considera una fortaleza"
+   ],
+   [
+    "Rivales",
+    "la [[Casa de la Rosa|Rose House]], una guerra fría de secretos tan vieja como las dos casas"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Espinaplata, el Cuchillo Callado.",
-     "Rango: Gran Señor.",
-     "Sede: Corona de Zarzas, Corazón Central.",
-     "Emblema: una rama de espino plateada sobre azul medianoche.",
-     "Lema: \"Habla suave, corta hondo.\"",
-     "Jefe: Señor Silas Espinaplata.",
-     "La familia, como la nombran los salones:",
-     "[[Dama|Lady]] Vivian Espinaplata",
-     "Cedric Espinaplata",
-     "Elowen Espinaplata",
-     "Lucan Espinaplata"
+     "Espinaplata es una casa de espías arcanos y operadores callados, uno de los diez Grandes Señores. Su emblema es una rama de espino plateada sobre azul medianoche, y su lema, *“Habla suave, corta hondo”*, es lo único ruidoso que tiene.",
+     "Es la más pequeña de las grandes casas en tierras y en gente, y una de las más difíciles de leer. Hace las mejores cerraduras del Corazón, lleva cartas que no se le pueden confiar a nadie más y lleva un registro de todos los que compran o venden en los [[mercados de sombra|shadow markets]] del Corazón. Los salones dicen que Espinaplata sabe algo de cada casa de las islas. Espinaplata no dice nada, y los salones lo toman como un sí."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Espinaplata dicen que eran cerrajeros. Sus enemigos dicen que eran la gente a la que contrataban cerrajeros para dejar afuera. Las dos cosas pueden ser ciertas, y la casa nunca ha corregido ninguna de las dos historias.",
+     "**Corona de Zarzas (hacia el 25 EC).** La casa construyó Corona de Zarzas sobre una colina encima de la costa este, un pueblo amurallado con una sola puerta, y le concedieron las tierras de las colinas de alrededor cuando su primer señor, Orrel Espinaplata, le entregó al [[Consejo|Council]] una carta que otros cuatro correos habían muerto llevando. Nadie supo nunca qué decía la carta, y de eso se trataba.",
+     "**La guerra callada (desde hacia el 70 EC).** Cuando la Casa de la Rosa subió a las [[Cinco|the Five]], Espinaplata fue la primera casa en notar cómo había pasado. La guerra fría entre las dos viene de ese año. Ninguna de las dos casas ha golpeado nunca a la otra en público, y las dos han enterrado agentes cuyos nombres conoce la otra.",
+     "**La [[Guerra del Ascendente|Ascendant's War]] (105 EC).** Espinaplata no le mandó soldados a la Coalición. Les mandó a los generales de la Coalición los nombres de tres capitanes de Morvane dispuestos a cambiar de bando, y los tres cambiaron. La casa nunca se ha atribuido el mérito, y por eso todo el mundo se lo da.",
+     "**La fundación del [[Registro|Registry]] (después del 105 EC).** Cuando se fundó el [[Registro Arcano|Arcane Registry]], Espinaplata registró a todos los conjuradores de la casa en el primer mes, y desde entonces el Registro desconfía de ella, porque nadie es tan obediente sin una razón.",
+     "**Hoy (175 EC).** El Señor Silas gobierna desde Corona de Zarzas. El registro de los mercados de sombra crece cada año, el taller de Cedric toma encargos de tres grandes casas a la vez, y la Casa de la Rosa y Espinaplata son, como siempre, perfectamente corteses."
+    ]
+   },
+   {
+    "title": "Corona de Zarzas",
+    "paragraphs": [],
+    "list": [
+     "**Corona de Zarzas** es un pueblo fortificado en una colina sobre la costa este del Corazón. Tiene una sola puerta, murallas altas y jardines silenciosos, y sus calles son tan calladas que los visitantes lo notan. Casi siempre lo notan al salir.",
+     "**La Casa del Espino**, la sede de la familia en lo alto de la colina: una casa gris y sencilla detrás de un muro de zarzas, sin ventanas hacia la calle.",
+     "**El taller de cerraduras**, una fila de talleres debajo de la Casa del Espino donde los herreros Ferrant hacen las cerraduras y los cofres Espinaplata, y donde cada aprendiz firma un juramento antes de tocar una llave.",
+     "**La casa del registro**, un edificio en el que no entra nadie más que los Morne y la familia, donde se guarda el registro de los mercados de sombra.",
+     "**El patio de los correos**, junto a la puerta, donde los correos sellados de la casa van y vienen a toda hora, y donde nadie pregunta adónde van."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 9,000 Orsales al año, y no se lo cree."
+    ],
+    "list": [
+     "**Las cerraduras.** Una cerradura Espinaplata cuesta de 5 [[Anclas|Anchors]] para una puerta a 50 Orsales para una bóveda. Las grandes casas del Corazón las compran porque son las mejores. El chiste de [[Ventoro|Goldwind]] es que la casa puede abrir cada una de ellas, y la casa nunca, ni una vez, lo ha negado.",
+     "**Los correos.** Los correos sellados de la casa llevan cartas, contratos y paquetes pequeños entre las grandes casas, por una tarifa de 1 Ancla por día de viaje y mucho más por el silencio. Un correo Espinaplata nunca ha perdido una carta, y dos han muerto por guardar una.",
+     "**El trabajo de Cedric.** Artefactos encantados, registrados y sin registrar, hechos por encargo.",
+     "**El registro.** La casa no vende el registro. Vende una sola respuesta sacada de él, una vez, a alguien que pueda pagar, por un precio que nadie repite."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Cinco casas están juramentadas a Espinaplata, todas pequeñas y todas calladas."
+    ],
+    "list": [
+     "**Casa Ferrant**, Hacendado. Los cerrajeros de Corona de Zarzas, que han hecho cada cerradura Espinaplata desde la primera, y que guardan las llaves de la casa.",
+     "**Casa Morne**, Abanderado. Guardianes de la casa del registro. Un Morne escribe cada entrada y no olvida nada, y a los niños de la familia les enseñan a leer antes que a hablar delante de gente.",
+     "**Casa Lanthis**, Abanderado. Los correos. Un jinete Lanthis en un [[uro|auroc]] doméstico puede cruzar el Corazón en dos días, y no te va a decir qué camino tomó.",
+     "**Dos más**, Abanderados de las colinas del este."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Espinaplata casi no tiene ejército. No pelea guerras. Las termina antes de que empiecen, o se asegura de que le pasen a otro."
+    ],
+    "list": [
+     "**La Guardia de la Zarza:** unos 400 soldados de azul medianoche, que cuidan las murallas y la puerta de Corona de Zarzas y la Casa del Espino.",
+     "**Los agentes:** sin contar. La gente de la casa está en cada gran puerto, en cada salón y, dicen los salones, en la cocina de cada una de las otras casas.",
+     "**La leva completa:** unos 1,500 con las levas de los vasallos, en el papel. En una guerra, Espinaplata mandaría muchos menos soldados y muchas más cartas.",
+     "**En el mar:** un buque de guerra en el Registro del Castellano, la balandra *Silencio*, el casco más rápido del este del Corazón, y unos cuatro cascos mercantes.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, la *Silencio* responde a la Armada. Cada vez que se ha ensayado el Llamado, la casa ha ofrecido mandar información en su lugar."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**Ninguna voz levantada.** Nadie en la Casa del Espino levanta la voz, y al sirviente que lo hace lo despiden con un año de sueldo y una carta de recomendación.",
+     "**La única puerta.** Corona de Zarzas tiene una sola puerta, y cada persona que pasa por ella queda anotada, al entrar y al salir.",
+     "**La espina.** Un Espinaplata que quiere amenazar a alguien le manda una espina de plata, sin envolver y sin nota. Ha pasado once veces en la historia de la casa. Los salones conocen las once.",
+     "**El silencio de los muertos.** La casa entierra a sus muertos de noche, sin ceremonia, y no vuelve a decir sus nombres en voz alta durante un año.",
+     "**Cortesía con la Casa de la Rosa.** Un Espinaplata es perfectamente cortés con un Alastor en todo momento, y al Espinaplata que no lo es lo llaman a casa."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [],
+    "list": [
+     "**El Señor Silas.** Silas Espinaplata es un hombre menudo, gris y agradable que parece un escribiente y escucha como un confesor. Va a todos los salones, dice poco y se va temprano. Los salones nunca lo han pillado en una mentira, y nunca han estado seguros de haberle oído decir la verdad. Es viudo y no tiene hijos que los salones conozcan, que es lo que a los salones les parece más sospechoso de él.",
+     "**La familia.**",
+     "**La Dama Vivian,** de quien se dice que es maestra de las sombras, y lo que sea que los salones susurran cuando ella ya salió del salón. Es muy hermosa, muy quieta, y nunca la han visto comer en una fiesta.",
+     "**Cedric,** un artífice, el creador de casi todas las creaciones mágicas de la familia, que te va a comprar un objeto raro que encontraste y te va a pagar de más.",
+     "**Elowen,** una nigromante de quien se rumorea que manda a los muertos. Su servidumbre no ha cambiado en cuarenta años.",
+     "**Lucan,** un bardo carismático y maestro del engaño, el único Espinaplata ruidoso, y los salones sospechan que es ruidoso a propósito.",
+     "**Una visita a Corona de Zarzas.** Das tu nombre en la puerta y miras cómo lo anotan. Las calles están limpias y vacías. Un jinete Lanthis pasa a tu lado sin hacer ruido. En la Casa del Espino te dan té en un cuarto sin ventanas, y el Señor Silas te pregunta por tu familia, por nombre, incluido el primo con el que no hablas desde hace años."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "Espinaplata y la Casa de la Rosa trafican las dos con sombras, y ninguna confía en la otra ni un poco. Su guerra fría es la enemistad callada más larga del Corazón. El Registro sospecha de la casa y no puede probar nada. Cada gran casa compra cerraduras Espinaplata, y cada gran casa se pregunta, a veces, qué quiere decir eso."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La mitad de la magia sin registrar que se vende en Ventoro termina en Corona de Zarzas. La otra mitad empezó ahí.” (un perista de Ventoro)",
+     "“La servidumbre de Elowen Espinaplata no ha cambiado en cuarenta años. Y ellos tampoco.” (un carretero de Corona de Zarzas)",
+     "“Cada cerradura Espinaplata tiene dos llaves, y la casa se queda con la segunda.” (un cerrajero de Ventoro, sin trabajo)",
+     "“El registro de Corona de Zarzas tiene una página por cada señor del Consejo, y el Señor Silas lee una cada noche antes de dormir.” (un sirviente de los Morne, despedido)",
+     "“Hay una sala de lectura bajo Ventoro donde los muertos cuentan sus secretos, y un Espinaplata lleva el libro.” (un sepulturero)",
+     "“El Señor Silas tiene a un jinete Lanthis vigilando la Rada de los Forasteros desde el 171 EC, y el jinete nunca, ni una vez, ha visto volver los botes de los barcos imperiales por donde se fueron.” (un carretero de Corona de Zarzas)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un Espinaplata quiere que le roben de vuelta algo a la Casa de la Rosa, y jura que era suyo primero.",
+     "Cedric Espinaplata te va a comprar un objeto raro que encontraste, y te va a pagar de más.",
+     "Sus nombres están en el registro de Corona de Zarzas, y alguien pagó para leerlos.",
+     "A un correo Espinaplata lo mataron en el camino, y la carta desapareció. La casa quiere la carta más que al asesino.",
+     "Alguien recibió una espina de plata, y quiere saber qué hizo."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsIG1lcmNhZG8gbmVncm8uKiogW1tFc3BpbmFwbGF0YXxTaWx2ZXJ0aG9ybl1dIGVzIHVubyBkZSBsb3MgbWF5b3JlcyBjb21wcmFkb3JlcyBzaW4gcmVnaXN0cmFyIGRlbCBtZXJjYWRvIG5lZ3JvIGRlIG9iamV0b3MgbcOhZ2ljb3MgKFZvbHVtZW4gVklJSSkuIEVsIHJ1bW9yIGRlbCBwZXJpc3RhIGRlIFtbVmVudG9yb3xHb2xkd2luZF1dIGVzIGNpZXJ0by4iLCAiKipFbG93ZW4qKiBlcyBlbCBPam8gZGUgbGEgW1tDb3J0ZSBkZSBIdWVzb3N8Q291cnQgb2YgQm9uZXNdXSwgbGEgb3JkZW4gc2VjcmV0YSwgcmVsaWdpb3NhIHkgY3JpbWluYWwgcXVlIGhheSBiYWpvIFZlbnRvcm86IGxsZXZhIGVsIFtbTGlicm8gZGUgSHVlc29zfEJvbmUgTGVkZ2VyXV0gY29uIGxvcyBzZWNyZXRvcyBkZSBsb3MgbXVlcnRvcywganVyYWRhIGEgbGEgW1tDb3J0ZXxDb3VydF1dIHkgbm8gZGUgc3Ugc2FuZ3JlIChlbCBMaXRlOyAqW1tMYSBDb3J0ZSBkZSBIdWVzb3N8VGhlIENvdXJ0IG9mIEJvbmVzXV0qKS4gU3Ugc2VydmlkdW1icmUgc29uIGxvcyBHdWFyZGFkb3MuIEVsIHJ1bW9yIGRlbCBzZXB1bHR1cmVybyBlcyBzb2JyZSBlbGxhLiIsICIqKkxhIHNlZ3VuZGEgbGxhdmUuKiogQ2FkYSBjZXJyYWR1cmEgRXNwaW5hcGxhdGEgaGVjaGEgcGFyYSB1bmEgYsOzdmVkYSB0aWVuZSB1bmEgc2VndW5kYSBsbGF2ZSwgcXVlIGd1YXJkYW4gbG9zIEZlcnJhbnQgZW4gbGEgQ2FzYSBkZWwgRXNwaW5vLiBMYSBjYXNhIGxhcyBoYSB1c2FkbyBjdWF0cm8gdmVjZXMgZW4gY2llbnRvIGNpbmN1ZW50YSBhw7Fvcywgc2llbXByZSBwb3IgYWxnbyBxdWUganV6Z8OzIHF1ZSBsbyB2YWzDrWEuIiwgIioqTGEgcMOhZ2luYSBkZSBjYWRhIG5vY2hlIGRlIFNpbGFzKiogZXMgdW4gcnVtb3IgY2llcnRvLiBMZWUgZWwgcmVnaXN0cm8sIHVuYSBww6FnaW5hIHBvciBub2NoZSwgZW4gb3JkZW4sIHkgeWEgbG8gdGVybWluw7MgZG9zIHZlY2VzLiIsICIqKkxvcyBpbmdyZXNvcyByZWFsZXMgZGUgbGEgY2FzYSoqIHNvbiBtw6FzIG8gbWVub3MgZWwgdHJpcGxlIGRlbCBjw6FsY3VsbyBkZSBsb3MgVGVzb3Jlcm9zLiBDYXNpIHRvZG8gc29uIGxhcyByZXNwdWVzdGFzIGRlbCByZWdpc3Ryby4iXX0="
    }
   ],
-  "title": "Casa Espinaplata"
+  "title": "Casa Espinaplata",
+  "epigraph": {
+   "quote": "Si oíste venir a un Espinaplata, era otro Espinaplata.",
+   "by": "un dicho de Corona de Zarzas"
+  }
  },
  "house-solenne": {
   "gloss": "House Solenne",
   "subtitle": "La Sede Fiel",
-  "summary": "La Sede Fiel: una casa Gran Señor del Corazón Central cuyo lema es “Sol, mar y orden”.",
+  "summary": "La Sede Fiel: la casa devota de Bastión del Sol, atada a la Concordia más de cerca que al Consejo, anfitriona del Acuerdo de Bastión del Sol y la voz noble de la gran fe.",
   "facts": [
    [
     "Conocida como",
-    "La Sede Fiel"
+    "la [[Sede Fiel|Faithful Seat]]"
    ],
    [
     "Rango",
@@ -15787,40 +16901,195 @@
    ],
    [
     "Emblema",
-    "Un sol que sale sobre una ola (la señal de la propia Concordia), sobre blanco y azul profundo"
+    "un sol que sale sobre una ola (la señal de la propia [[Concordia|Concord]]), sobre blanco y azul profundo"
    ],
    [
     "Lema",
-    "\"Sol, mar y orden.\""
+    "“Sol, mar y orden.”"
    ],
    [
     "Jefe",
-    "[[Señor|Lord]] Aurelian Solenne"
+    "el Señor Aurelian Solenne"
+   ],
+   [
+    "Sede",
+    "la [[Casa del Alba|Dawn House]] en [[Bastión del Sol|Sunhold]], en la costa oeste del [[Corazón|Heartland]]"
+   ],
+   [
+    "Dominio",
+    "Bastión del Sol y las tierras del templo de las terrazas del oeste"
+   ],
+   [
+    "Negocios",
+    "las tierras del templo y los diezmos; los viñedos de Bastión del Sol en las terrazas de la casa; el favor de la Concordia"
+   ],
+   [
+    "Ingresos",
+    "unos 9,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros)"
+   ],
+   [
+    "Vasallos",
+    "siete casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 500 guardias del templo, la [[Guardia del Alba|Dawnward]]"
+   ],
+   [
+    "Leva completa",
+    "unos 2,200"
+   ],
+   [
+    "Buques de guerra",
+    "una fragata, el Canto del Alba, que navega con el [[Último Salmo|Last Psalm]]"
+   ],
+   [
+    "Cascos mercantes",
+    "unos tres"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "unos 100 sanadores y capellanes con las compañías kalvataríes"
+   ],
+   [
+    "Aliados",
+    "la Concordia; la Tercera Flota de la Armada, el Último Salmo"
+   ],
+   [
+    "Rivales",
+    "ninguno que quiera nombrar; a veces, el [[Registro Arcano|Arcane Registry]]"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Solenne, la Sede Fiel.",
-     "Rango: Gran Señor.",
-     "Región: Corazón Central.",
-     "Emblema: un sol que sale sobre una ola (la señal de la propia Concordia), sobre blanco y azul profundo.",
-     "Lema: \"Sol, mar y orden.\"",
-     "Jefe: Señor Aurelian Solenne."
+     "Solenne es la casa devota, uno de los diez Grandes Señores, atada a la Concordia más de cerca que al [[Consejo|Council]]. Su emblema es la señal de la propia Concordia, un sol que sale sobre una ola, sobre blanco y azul profundo. Ninguna otra casa se atrevería. Su lema es *“Sol, mar y orden.”*",
+     "Es lo más parecido que tiene la gran fe a una voz noble. Solenne le presta a la Concordia legitimidad ante la nobleza, y le presta a la nobleza un hilo hacia la Concordia. Su primera lealtad, todos lo entienden, es para la fe. A algunos en el Consejo les inquieta mucho una gran casa cuya lealtad verdadera está fuera del Consejo, y de eso se trata, más o menos."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Solenne eran una familia de templo del continente, guardianes de un santuario del sol en la costa, y cuando llegó el [[Éxodo|Exodus]] llevaron su piedra de altar al sur en la bodega del primer convoy. La piedra está hoy en la Casa del Alba.",
+     "**Bastión del Sol (hacia el 25 EC).** A la casa le concedieron las terrazas luminosas del oeste del Corazón, y allí construyó Bastión del Sol, un pueblo de murallas blancas sobre el mar, donde el amanecer sale por las colinas de atrás e ilumina el agua de enfrente. El primer gran santuario de la Concordia en el Corazón estuvo en Bastión del Sol antes de que se construyera el [[Gran Templo|Grand Temple]] de [[Ventoro|Goldwind]].",
+     "**El [[Acuerdo de Bastión del Sol|Sunhold Accord]].** Cada 6 de Veriden, la Concordia y el Consejo se reúnen en Bastión del Sol para renovar el Acuerdo de Bastión del Sol, el tratado que mantiene a cada uno fuera de la casa del otro. Solenne es la anfitriona, y lo ha sido desde el primero.",
+     "**El Último Salmo.** Cuando la Tercera Flota de la Armada se puso al servicio de los pactos del mar de la Concordia, una fragata de los Solenne fue el primer barco de una casa en navegar con ella, y desde entonces siempre ha navegado un barco Solenne con el Último Salmo.",
+     "**Hoy (175 EC).** El Señor Aurelian Solenne gobierna Bastión del Sol. A la Concordia la dirigen la [[Mirasol|Sunward]] Alesse [[Aguaclara|Brightwater]] y el [[Llamamareas|Tidecaller]] Ondrel [[Estelagrís|Greywake]]. Cuando la Concordia necesita que se le abra una puerta en la nobleza, Solenne la abre. Cuando la nobleza necesita hablar con la Concordia, Solenne lleva el mensaje."
+    ]
+   },
+   {
+    "title": "Bastión del Sol y la Casa del Alba",
+    "paragraphs": [],
+    "list": [
+     "**Bastión del Sol** es el pueblo más luminoso del Corazón, un pueblo de terrazas y murallas blancas sobre la costa oeste. Sus colinas cultivan la [[hoja clara|brightleaf]] que el [[Gremio de las Terrazas|Terrace Guild]] prensa en ladrillos de hoja, y sus viñas dan los vinos de Bastión del Sol, que los bancos de Ventoro juzgan por el sabor.",
+     "**La Casa del Alba**, la sede de la casa, un salón blanco con sus grandes ventanas mirando al este, donde la familia se levanta antes del amanecer para saludar al sol.",
+     "**La piedra de altar**, traída del continente en el Éxodo, que está en la capilla de la Casa del Alba y es la piedra labrada de la Concordia más vieja de las islas.",
+     "**El [[Salón del Acuerdo|Accord Hall]]**, donde la Concordia y el Consejo se reúnen cada 6 de Veriden, con dos puertas, una para cada uno, y una sola mesa.",
+     "**Las terrazas del templo**, viñedos y campos de hoja clara que la casa tiene para la Concordia y trabaja para ella."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 9,000 Orsales al año, y la mayor parte no es de la casa para gastarla.",
+     "**Las tierras del templo.** Las terrazas que la casa tiene para la Concordia, cuyo vino y cuya hoja clara vende, quedándose con una parte y dándole el resto a la fe.",
+     "**Los diezmos.** Los fieles de Bastión del Sol le pagan el diezmo a la Concordia a través de la casa.",
+     "**El Acuerdo.** El Consejo y la Concordia le pagan los dos a la casa por recibir el Acuerdo, y cada uno sospecha que el otro paga más.",
+     "La casa gasta mucho en la fe, en el Acuerdo y en el *Canto del Alba*, y vive con sencillez. Un Solenne en un baile de Ventoro es el único noble del salón que no lleva más joya que un prendedor de sol."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Siete casas están juramentadas a Solenne, casi todas familias de la fe."
+    ],
+    "list": [
+     "**Casa Ammeline**, Hacendado. Guardianes de la piedra de altar y de la capilla de la Casa del Alba, una familia de Mirasoles.",
+     "**Casa Teyl**, Abanderado. Capitanes de la Guardia del Alba, la guardia del templo.",
+     "**Casa Calloh**, Abanderado. Vinateros de las terrazas del templo, cuyo vino se sirve en el Acuerdo.",
+     "**Cuatro más**, familias de las terrazas del oeste."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Solenne tiene una guardia para sus santuarios y un barco para la fe."
+    ],
+    "list": [
+     "**La Guardia del Alba:** unos 500 guardias del templo, de blanco y azul profundo, que cuidan la Casa del Alba, el Salón del Acuerdo y los santuarios de las terrazas.",
+     "**La leva completa:** unos 2,200 con las levas de los vasallos, que la casa solo llamaría con la bendición de la Concordia.",
+     "**En el mar:** un buque de guerra en el Registro del Castellano, la fragata *Canto del Alba*, que navega con el Último Salmo bajo un capitán Solenne, con un Llamamareas a bordo. Unos tres cascos mercantes llevan vino y hoja clara.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, el *Canto del Alba* responde a la Armada, y ya está en ella."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**El amanecer.** La familia se levanta antes del amanecer todos los días y saluda al sol desde las ventanas del este de la Casa del Alba. Un Solenne que se queda dormido durante el amanecer ayuna hasta el mediodía.",
+     "**El juramento del sol.** Cada Solenne le hace el juramento del sol a la Concordia a los quince años. Unos pocos lo vuelven a hacer más tarde, como si el primero se hubiera gastado.",
+     "**Dos puertas.** En el Acuerdo, la Concordia y el Consejo entran por puertas distintas y se sientan a una sola mesa. La casa dice que las puertas son lo importante y la mesa es la esperanza.",
+     "**Sin joyas.** Un Solenne solo lleva un prendedor de sol, y la casa le da sus joyas a la fe.",
+     "**La primera vela.** Todo barco que se bota en el puerto de Bastión del Sol lo bendice un Solenne antes que un Llamamareas, para que tenga las dos bendiciones."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [],
+    "list": [
+     "**El Señor Aurelian.** Aurelian Solenne es un hombre alto y grave, de cara amable y una voz que se oye lejos. Su primera lealtad, todos lo entienden, es para la fe, y nunca ha fingido otra cosa. Volvió a hacer el juramento del sol a los cincuenta, y los salones todavía tratan de adivinar por qué. Tiene nueve hijos, y el tercero es aquel del que susurran los salones.",
+     "**La familia.** Los Solenne son muchos y devotos, y los salones tienen una sola queja de ellos: que no hay manera de chismear sobre ellos. La única excepción es el heredero del que se dice que quiere dejar la fe, y que le preguntó a un [[Cazador|Hunter]] cómo se hace.",
+     "**El Acuerdo.** La mañana del 6 de Veriden, las campanas de Bastión del Sol tocan al amanecer. La Mirasol entra por la puerta del este, la delegación del Consejo por la del oeste, y se sientan a la única mesa, bajo las ventanas. El Señor Aurelian lee el Acuerdo en voz alta, como siempre lo ha hecho un Solenne. Los dos lados firman. En la cena de después, el vino es de las terrazas del templo, y nadie menciona al [[Registro|Registry]]."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "La casa es la amiga de la Concordia en la nobleza y su puerta al Consejo. Navega con el Último Salmo. No tiene ningún rival que quiera nombrar, pero el Registro Arcano y la Concordia están por chocar por los sacerdotes sin registrar de la Concordia, y Solenne está parada entre los dos."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Señor Aurelian volvió a hacer el juramento del sol a los cincuenta, como si el primero se hubiera gastado.” (un acólito de Ventoro)",
+     "“Solenne ha estado dando refugio a los sacerdotes sin registrar de la Concordia, y el Registro sabe exactamente dónde.” (se oye en el Corazón Central)",
+     "“Un heredero Solenne quiere dejar la fe, y ha estado preguntando cómo.” (un Cazador de la Logia de Ventoro)",
+     "“La piedra de altar de la Casa del Alba no es del continente. Ya estaba aquí cuando llegaron los Solenne.” (un cantero de Bastión del Sol)",
+     "“El Canto del Alba navega con el Último Salmo, y el Último Salmo ha estado navegando a lugares que las cartas de la Armada dejan en blanco.” (un marino de la Tercera Flota)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "La Concordia necesita que se le lleve algo a una casa noble, y Solenne necesita que parezca un accidente.",
+     "Un heredero Solenne quiere dejar la fe, y te pregunta a ti cómo.",
+     "El Registro y la Concordia están por chocar, y Solenne está parada entre los dos.",
+     "Alguien quiere sabotear el Acuerdo de Bastión del Sol, y la casa necesita guardias que no sean suyos.",
+     "Un Llamamareas del *Canto del Alba* volvió a casa con una historia que la Concordia quiere enterrar y que el Señor Aurelian quiere contar."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxvcyBzYWNlcmRvdGVzIHNpbiByZWdpc3RyYXIqKiBleGlzdGVuLiBMYSBjYXNhIGVzY29uZGUgZW4gbGFzIHRlcnJhemFzIGRlbCB0ZW1wbG8gYSBzYWNlcmRvdGVzIGRlIGxhIFtbQ29uY29yZGlhfENvbmNvcmRdXSBxdWUgcmVjaGF6YXJvbiBsYXMgbGlzdGFzIGRlbCBbW1JlZ2lzdHJvfFJlZ2lzdHJ5XV0uIEVsIFJlZ2lzdHJvIGxvIHNhYmUsIHkgZXN0w6EgZXNwZXJhbmRvIHVuIG1vdGl2by4iLCAiKipFbCBzZWd1bmRvIGp1cmFtZW50byBkZWwgc29sLioqIEF1cmVsaWFuIHZvbHZpw7MgYSBoYWNlcmxvIGRlc3B1w6lzIGRlIHVuYSB2aXNpw7NuIGFsIGFtYW5lY2VyIHF1ZSBzb2xvIGxlIGhhIGNvbnRhZG8gYSBsYSBbW01pcmFzb2x8U3Vud2FyZF1dLiBMbyBxdWUgdmlvIGxvIGRlY2lkZSBlbCBNw6FzdGVyLiIsICIqKkxhIHBpZWRyYSBkZSBhbHRhcioqIGxhIGRlY2lkZSBlbCBNw6FzdGVyOiB0cmHDrWRhIGRlbCBjb250aW5lbnRlLCBjb21vIGRpY2UgbGEgY2FzYSwgbyBlbmNvbnRyYWRhIGFxdcOtLiIsICIqKkxhcyBjYXJ0YXMgZW4gYmxhbmNvIGRlbCBbW8OabHRpbW8gU2FsbW98TGFzdCBQc2FsbV1dKiogc29uIGVsIHRyYWJham8gZGUgbGEgVGVyY2VyYSBGbG90YSBlbiBsb3MgcGFjdG9zIGRlbCBtYXIgY29uIGxhcyBjb3J0ZXMgZGUgY29yYWwsIHF1ZSBsYSBDb25jb3JkaWEgbm8gbGUgZXhwbGljYSBhbCBbW0FsbWlyYW50YXpnb3xBZG1pcmFsdHldXS4iXX0="
    }
   ],
-  "title": "Casa Solenne"
+  "title": "Casa Solenne",
+  "epigraph": {
+   "quote": "Nos arrodillamos al amanecer. El Consejo nos puede tener después del desayuno.",
+   "by": "un capellán de los Solenne"
+  }
  },
  "house-starborn": {
   "gloss": "House Starborn",
   "subtitle": "Los Vigías del Cielo",
-  "summary": "Los Vigías del Cielo: una casa Gran Señor cuyo lema es “Vemos lejos”.",
+  "summary": "Los Vigías del Cielo: la casa astrónoma de Aguja Alta, cuyas cartas de estrellas y lentes quiere todo navegante, cuyo almanaque les dice a las islas sus mareas y su clima, y cuya sociedad con los aethyn cada lado cuenta a su manera.",
   "facts": [
    [
     "Conocida como",
-    "Los Vigías del Cielo"
+    "los [[Vigías del Cielo|Watchers of Heaven]]"
    ],
    [
     "Rango",
@@ -15832,46 +17101,199 @@
    ],
    [
     "Emblema",
-    "Una estrella de plata sobre una torre, en índigo profundo"
+    "una estrella de plata sobre una torre, en índigo profundo"
    ],
    [
     "Lema",
-    "\"Vemos lejos.\""
+    "“Vemos lejos.”"
    ],
    [
-    "Jefa",
-    "[[Dama|Lady]] Astraea [[Cunaestrella|Starborn]]"
+    "Jefe",
+    "la Dama Astraea [[Cunaestrella|Starborn]]"
+   ],
+   [
+    "Dominio",
+    "Aguja Alta, la ciudad de torres sobre su acantilado por encima de las nubes, y el pie de los [[Acantilados que Cantan|Singing Cliffs]]"
+   ],
+   [
+    "Negocios",
+    "cartas de estrellas y lentes; catalejos de Aguja Alta; el [[Almanaque Cunaestrella|Starborn Almanac]]; los derechos de puerto de Aguja Alta"
+   ],
+   [
+    "Ingresos",
+    "unos 8,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros)"
+   ],
+   [
+    "Vasallos",
+    "cinco casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 300 (la Guardia de la Torre)"
+   ],
+   [
+    "Leva completa",
+    "unos 1,200"
+   ],
+   [
+    "Buques de guerra",
+    "uno, el correo rápido Meridiano"
+   ],
+   [
+    "Cascos mercantes",
+    "unos tres"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "ningún soldado; cartas y clima para los convoyes"
+   ],
+   [
+    "Aliados",
+    "la [[Universidad|University]]; la [[Casa Caelvaron|House Caelvaron]]; la Casa Varselis; los aethyn, a su manera"
+   ],
+   [
+    "Rivales",
+    "la Casa Caelvaron, una competencia amistosa por las artes mágicas"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Cunaestrella, los Vigías del Cielo.",
-     "Rango: Gran Señor.",
-     "Sede: Aguja Alta, Corazón Central.",
-     "Emblema: una estrella de plata sobre una torre, en índigo profundo.",
-     "Lema: \"Vemos lejos.\"",
-     "Jefa: Dama Astraea Cunaestrella.",
-     "La familia, como la nombran los salones:",
-     "[[Señor|Lord]] Orion Cunaestrella",
-     "Lyral Cunaestrella",
-     "Cassiopeia Cunaestrella",
-     "Altair Cunaestrella",
-     "Relbic Cunaestrella"
+     "Cunaestrella es la casa astrónoma de la isla de la aguja, uno de los diez Grandes Señores. Su emblema es una estrella de plata sobre una torre, en índigo profundo, y su lema es *“Vemos lejos.”* Los observatorios de los Cunaestrella son los mejores de las islas, y los navegantes pagan caro por sus cartas.",
+     "Es una casa pequeña con un alcance largo. Hay una carta Cunaestrella en el cuarto de cartas de casi todos los grandes barcos de las islas, una lente Cunaestrella en casi todos los buenos catalejos y un ejemplar del Almanaque Cunaestrella en la oficina de cada capitán de puerto, de [[Fuerte de Hierro|Ironfort]] a [[Puerto Sur|Southhaven]]. La casa está enredada, sin hacer ruido, con los aethyn, la gente alada que vigilaba los cielos de Aguja Alta mucho antes de que se levantara allí ninguna casa. Si los Cunaestrella aprendieron las estrellas de la gente del cielo o solo a su lado, cada lado lo cuenta distinto, y los dos lo cuentan con cortesía."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Cunaestrella eran eruditos de la Torre de las Estrellas de Berith, la escuela flotante sobre el Frente, donde se forman los Hacedores del Clima. Cuando las grandes casas huyeron al sur, tres de los astrónomos de la familia dejaron Berith con sus instrumentos y sus cuadernos, y Berith nunca ha terminado de perdonar la pérdida de los instrumentos.",
+     "**Aguja Alta (hacia el 20 EC).** La familia encontró una cornisa en un acantilado por encima de las nubes, donde el cielo estaba más despejado que en ningún otro lugar de las islas, y a los aethyn ya anidando en los acantilados de arriba. La primera Dama Cunaestrella, Ysolwen, subió sola a los nidos de los aethyn y bajó tres días después con un acuerdo. Nadie lo ha visto nunca por escrito. Los aethyn dicen que fue una conversación.",
+     "**La gran carta (del 60 a hacia el 90 EC).** Durante treinta años la casa y los aethyn cartografiaron cada estrella visible desde las islas, y la carta de estrellas Cunaestrella se volvió el modelo con el que se enseña a los maestros cartógrafos de la Armada. La carta se ha corregido once veces desde entonces. La casa te va a contar cada corrección.",
+     "**El Almanaque (desde hacia el 95 EC).** La casa empezó a publicar el Almanaque Cunaestrella cada [[Día del Desembarco|Landing-Day]]: las mareas, las lunas, los eclipses y las fechas de las fiestas del año, con el clima que los capitanes de puerto de Aguja Alta leen en los Acantilados que Cantan. Los marinos lo llaman *el Libro*, y un barco sin él se tiene por desafortunado.",
+     "**Hoy (175 EC).** La Dama Astraea gobierna Aguja Alta. El Señor Orion no ha hecho una predicción desde que nombró la hora de la última [[Marea Rey|King Tide]], Altair prepara otro viaje, y Relbic trabaja en los observatorios junto a los aethyn y a los gnomos que hacen lentes."
+    ]
+   },
+   {
+    "title": "Aguja Alta",
+    "paragraphs": [],
+    "list": [
+     "**Aguja Alta** es una ciudad de torres amurallada sobre una cornisa angosta a medio camino de un acantilado colosal, por encima de las nubes. Su puerto está muy abajo, muchas veces perdido en la niebla, y un largo camino del acantilado y un elevador de carga unen los dos.",
+     "**Los observatorios**, cúpulas de cobre por todos los techos, con telescopios de bronce que se abren al anochecer. La gran cúpula del centro, el Ojo, tiene la lente más grande de las islas.",
+     "**El taller de lentes**, donde pulidores gnomos y aethyn dan forma a las lentes de Aguja Alta, en cuartos tan limpios que a los visitantes se les pide que dejen las botas en la puerta.",
+     "**La casa de los Cunaestrella**, un palacio de agujas delgadas pegado al acantilado, donde la familia come al mediodía y trabaja de noche.",
+     "**Los Acantilados que Cantan**, sobre la ciudad, peñascos agujereados por el viento donde anidan los aethyn. Cuando el viento cambia, los acantilados cantan, y los capitanes de puerto de Aguja Alta leen el clima de mañana por el tono."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 8,000 Orsales al año."
+    ],
+    "list": [
+     "**Las cartas de estrellas.** Una carta Cunaestrella para un barco cuesta de 20 a 50 [[Anclas|Anchors]], y la Armada compra un juego nuevo por cada casco que pone en servicio.",
+     "**Las lentes y los catalejos.** Un catalejo de Aguja Alta cuesta 100 Anclas, y los mejores capitanes pagan el doble por uno pulido por Relbic.",
+     "**El Almanaque.** Un ejemplar cuesta 5 [[Mareas|Tides]], y la casa vende unos treinta mil cada Día del Desembarco.",
+     "**El puerto.** Los derechos de puerto de Aguja Alta, que cobran los capitanes de puerto Sennet."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Cinco casas están juramentadas a Cunaestrella, todas pequeñas, y casi todas tienen más instrumentos que tierra.",
+     "**Casa Sennet**, Hacendado. Los capitanes de puerto de Aguja Alta, que leen el clima en el tono de los acantilados y escriben las páginas del clima del Almanaque.",
+     "**Casa Quarle**, Abanderado. Una familia gnoma de pulidores de lentes, los mejores de las islas después de Relbic, y los únicos gnomos de la nobleza que todavía pulen su propio vidrio.",
+     "**Casa Aldmere**, Abanderado. Los impresores del Almanaque, que componen sus tablas a mano y nunca han dejado pasar una errata, salvo una vez, en el 131 EC, de la que la familia todavía habla.",
+     "**Dos más**, Abanderados del puerto de Aguja Alta y del camino del acantilado.",
+     "Los **aethyn** no están juramentados a nadie. Comparten la guardia."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Cunaestrella casi no tiene soldados y necesita pocos. Aguja Alta está sobre un acantilado por encima de las nubes, y las únicas maneras de subir son el camino del acantilado y el elevador."
+    ],
+    "list": [
+     "**La Guardia de la Torre:** unos 300 soldados de índigo, que cuidan el camino del acantilado, el elevador y la muralla de la ciudad.",
+     "**El acantilado mismo:** la sede más difícil de tomar de las islas, y la casa lo sabe.",
+     "**La leva completa:** unos 1,200 con las levas de los vasallos.",
+     "**En el mar:** un buque de guerra en el Registro del Castellano, el correo *Meridiano*, el casco más rápido de las aguas de la casa, que lleva los primeros ejemplares del Almanaque a [[Ventoro|Goldwind]] cada Día del Desembarco. Unos tres cascos mercantes llevan lentes y cartas.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, el *Meridiano* responde a la Armada, y las cartas y lecturas del clima de la casa van primero al [[Almirantazgo|Admiralty]]."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**[[Mediodía|Noon]] y noche.** La familia come al mediodía y trabaja de noche, y a un Cunaestrella que se duerme durante una noche despejada lo molestan por un año.",
+     "**Una estrella al nacer.** A cada niño Cunaestrella le dan una estrella de la gran carta al nacer, y el nombre de la estrella se escribe junto al suyo en el libro de la casa.",
+     "**El primer ejemplar.** El primer ejemplar impreso del Almanaque de cada año se sube a los Acantilados que Cantan y se deja para los aethyn. A la mañana ya no está.",
+     "**Las correcciones.** Cuando la casa corrige la gran carta, publica la corrección con el nombre de la persona que encontró el error, sea quien sea.",
+     "**Ninguna profecía por dinero.** Un Cunaestrella puede leer las estrellas para cualquiera, y nunca puede cobrar por eso. Las predicciones de Orion han hecho famosa a la casa y nunca, ni una vez, la han hecho más rica."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [],
+    "list": [
+     "**La Dama Astraea.** Astraea Cunaestrella es una mujer alta y de mirada aguda que mira a la gente como si midiera su distancia. Lleva Aguja Alta como un observatorio: todo en su lugar, todo anotado y nada apurado. Baja a Ventoro dos veces al año, para los consejos de la Universidad, y está en casa antes de la siguiente noche despejada. Tiene dos hijos, los dos astrónomos; el mayor cuida el Ojo.",
+     "**La familia.**",
+     "**El Señor Orion,** un astrólogo conocido por predicciones que se cumplen. Nombró la hora de la última Marea Rey, y no ha predicho nada desde entonces.",
+     "**Lyral,** una encantadora de magia astral, cuyas protecciones sobre los observatorios han mantenido las lentes libres de escarcha durante veinte inviernos.",
+     "**Cassiopeia,** una investigadora del cosmos y de sus misterios, de quien se dice que encontró una estrella que cruza el cielo al revés.",
+     "**Altair,** un explorador que va adonde apuntan las estrellas, y que ha estado en más islas sin cartografiar que ningún Cunaestrella antes que él.",
+     "**Relbic,** el menor, un pulidor de lentes que trabaja en los observatorios junto a los aethyn y a los gnomos que hacen lentes, y el único Cunaestrella al que los aethyn llaman amigo.",
+     "**Una noche en Aguja Alta.** Al anochecer las cúpulas se abren con un ruido como de un campo de postigos. La ciudad se queda a oscuras, por ley, para que las lentes puedan ver. En los techos los astrónomos les cantan números a sus escribientes, y encima de ellos, contra las estrellas, los aethyn salen planeando de los Acantilados que Cantan para hacer su propia guardia. Nadie habla fuerte. En algún lugar, un pulidor de lentes sigue trabajando a la luz de una lámpara tapada."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "Cunaestrella mantiene una competencia amistosa con Caelvaron por las artes mágicas, y las dos se sientan con Varselis en el bloque de la Universidad. La Armada es su mejor cliente. Berith quiere de vuelta sus instrumentos. Los aethyn son socios, y la casa se cuida de no llamarlos nunca de otra manera."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Los astrónomos de Aguja Alta tienen una estrella en sus cartas que cruza el cielo al revés.” (un paje de los Cunaestrella)",
+     "“Orion Cunaestrella nombró la hora de la última Marea Rey. No ha predicho nada desde entonces, y no quiere decir por qué.” (un navegante de Aguja Alta)",
+     "“Los aethyn tienen su propia carta de estrellas, más vieja que la de la casa, y nunca se la han mostrado a un Cunaestrella salvo a Relbic.” (un pulidor de lentes de los Quarle)",
+     "“Altair Cunaestrella volvió de su último viaje con un marino menos y una isla más, y la isla no está en la gran carta.” (un estibador de Aguja Alta)",
+     "“El Almanaque del 177 ya está impreso, y la Dama Astraea lo guardó bajo llave.” (un aprendiz de los Aldmere)",
+     "“El Reconocimiento imperial compró una carta Cunaestrella a través de un comerciante de Ventoro, y la devolvió un mes después con una corrección en el margen. La Dama Astraea la revisó. Tenía razón.” (un aprendiz de los Aldmere)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una carta Cunaestrella con una isla a la que ningún barco ha llegado nunca.",
+     "Altair Cunaestrella se va adonde apuntan las estrellas, y necesita tripulación.",
+     "Relbic Cunaestrella te pide que le lleves una lente a los aethyn, y que no mires a través de ella.",
+     "Una errata del Almanaque de este año puso una fiesta en el día equivocado, y alguien lo hizo a propósito.",
+     "La gran lente del Ojo se rajó, y la casa necesita vidrio de algún lugar peligroso."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxhIGVzdHJlbGxhIHF1ZSB2YSBhbCByZXbDqXMqKiBleGlzdGUuIFF1w6kgZXMgbG8gZGVjaWRlIGVsIE3DoXN0ZXI6IHVuYSBvYnJhIGRlIGxvcyBbW1ByaW1vZ8Opbml0b3N8Rmlyc3Rib3JuXV0gcXVlIHNpZ3VlIGVuIGVsIGNpZWxvLCB1biBiYXJjbyBvIHVuIG9qby4iLCAiKipPcmlvbioqIHZpbyBhbGdvIGVuIGxhIFtbTWFyZWEgUmV5fEtpbmcgVGlkZV1dIGRlbCAxNzcgRUMgeSBubyBxdWllcmUgZGVjaXIgcXXDqS4gTGUgZGlqbyBhIEFzdHJhZWEgcXVlIGVsIEFsbWFuYXF1ZSBkZWwgMTc3IG5vIGRlYmUgdmVuZGVyc2UgaGFzdGEgZGVzcHXDqXMgZGUgbGEgW1tNYXJlYXxUaWRlXV0uIiwgIioqTGEgY2FydGEgZGUgbG9zIGFldGh5bioqIGV4aXN0ZSwgZXMgbcOhcyB2aWVqYSBxdWUgZWwgW1tEZXNlbWJhcmNvfExhbmRpbmddXSB5IHJlZ2lzdHJhIGVsIGNpZWxvIGNvbW8gbG8gdmlnaWxhYmFuIGxvcyBhZXRoeW4gbXVjaG8gYW50ZXMgZGUgcXVlIGxsZWdhcmEgbmluZ3VuYSBjYXNhLiBSZWxiaWMgbGEgaGEgdmlzdG8uIExhIGxlbnRlIHF1ZSBxdWllcmUgcXVlIGFsZ3VpZW4gbGxldmUgZXMgcGFyYSBsZWVybGEuIiwgIioqTGEgaXNsYSBkZSBBbHRhaXIqKiBsYSBkZWNpZGUgZWwgTcOhc3Rlci4iXX0="
    }
   ],
-  "title": "Casa Cunaestrella"
+  "title": "Casa Cunaestrella",
+  "epigraph": {
+   "quote": "Las estrellas son dioses muertos. Nosotros solo leemos sus cartas.",
+   "by": "el Señor Orion Cunaestrella"
+  }
  },
  "house-stormweaver": {
   "gloss": "House Stormweaver",
   "subtitle": "Los Cantados por la Tormenta",
-  "summary": "Los Cantados por la Tormenta: una casa Señor de la Marca cuyo lema es “Le cantamos a la tormenta”.",
+  "summary": "Los Cantados por la Tormenta: los Señores de la Marca hechiceros de tormentas de Puerto Gris, cuyos magos mantienen encendidas las luces del puerto a través de la Bruma, cuyas campanas guían a casa a las flotas pesqueras, y cuyos viejos rivales tienen el estrecho de al lado.",
   "facts": [
    [
     "Conocida como",
-    "Los Cantados por la Tormenta"
+    "los [[Cantados por la Tormenta|Storm-Sung]]"
    ],
    [
     "Rango",
@@ -15883,45 +17305,211 @@
    ],
    [
     "Emblema",
-    "Un rayo bifurcado sobre un faro, en gris y oro pálido"
+    "un rayo bifurcado sobre un faro, en gris y oro pálido"
    ],
    [
     "Lema",
-    "\"Le cantamos a la tormenta.\""
+    "“Le cantamos a la tormenta.”"
    ],
    [
-    "Jefa",
-    "[[Dama|Lady]] Elara [[Tejetormentas|Stormweaver]]"
+    "Jefe",
+    "la Dama Elara [[Tejetormentas|Stormweaver]]"
+   ],
+   [
+    "Dominio",
+    "Puerto Gris, su anillo de acantilados, los [[Dientes de la Viuda|Widow's Teeth]] y la costa pesquera de alrededor"
+   ],
+   [
+    "Negocios",
+    "las luces de Puerto Gris, que pagan las flotas pesqueras de la [[Hermandad de la Salmuera|Brine Brotherhood]] y la casa Hallorn; pescado salado; la lectura del clima"
+   ],
+   [
+    "Ingresos",
+    "unos 7,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros)"
+   ],
+   [
+    "Vasallos",
+    "siete casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 600, con un círculo de magos de tormenta"
+   ],
+   [
+    "Leva completa",
+    "unos 2,400"
+   ],
+   [
+    "Buques de guerra",
+    "cuatro (dos fragatas, dos balandras); la nave capitana es la Luz Bifurcada"
+   ],
+   [
+    "Cascos mercantes",
+    "unos cinco, y la buena voluntad de cada bote pesquero de Puerto Gris"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "unos treinta magos de tormenta para los convoyes; la [[Alianza|Alliance]] los pide por su nombre"
+   ],
+   [
+    "Aliados",
+    "la Hermandad de la Salmuera; la casa Hallorn; la Casa Faust, que comparte con ella su costa y su respeto"
+   ],
+   [
+    "Rivales",
+    "la Casa Vanris, por la costa de la niebla; la Casa [[Corascua|Emberheart]], por las fuerzas elementales que reclaman las dos casas"
+   ],
+   [
+    "Cargo",
+    "[[Guardián de las Luces|Warden of the Lights]], por la [[Cédula de las Luces|Light-Warrant]] del 92 EC"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Tejetormentas, los Cantados por la Tormenta.",
-     "Rango: Señor de la Marca.",
-     "Sede: Puerto Gris, Frontera del Norte.",
-     "Emblema: un rayo bifurcado sobre un faro, en gris y oro pálido.",
-     "Lema: \"Le cantamos a la tormenta.\"",
-     "Jefa: Dama Elara Tejetormentas.",
-     "La familia, como la nombran los salones:",
-     "[[Señor|Lord]] Corvus Tejetormentas",
-     "Vesper Tejetormentas",
-     "Maelstrom Tejetormentas",
-     "Isadora Tejetormentas"
+     "Tejetormentas es la casa de los hechiceros de tormentas, un linaje de Señores de la Marca de la Frontera del Norte. Su emblema es un rayo bifurcado sobre un faro, en gris y oro pálido, y su lema es *“Le cantamos a la tormenta.”*",
+     "Sus magos mantienen encendidas las luces del puerto de Puerto Gris a través de la famosa [[Bruma|Murk]], la niebla que vive en esa costa, y las flotas pesqueras de la Hermandad de la Salmuera les pagan para que mantengan sus botes lejos de las rocas. Es una casa pequeña con un oficio viejo y una costa dura. Sus vecinos y viejos rivales son los Vanris de [[Confín de Tormentas|Stormreach]]: dos casas marítimas en un mismo tramo de costa envuelta en niebla, cosa que nunca, ni una vez, ha salido bien."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Tejetormentas eran Hacedores del Clima de la Aguja de las Tormentas de Berith, el colegio de llamadores de tormentas que quiere toda armada. Cuando llegó el [[Éxodo|Exodus]], dos de los llamadores de tormentas de la familia navegaron con los convoyes para mantenerles lejos el mal tiempo, y se quedaron.",
+     "**Puerto Gris (hacia el 10 EC).** Las familias pescadoras de la [[Frontera|Frontier]] habían encontrado el puerto en anillo de Puerto Gris y perdían botes en los Dientes de la Viuda cada invierno. La primera Dama Tejetormentas, Halcyra, encendió la primera luz en el último de los Dientes, y desde entonces las flotas pesqueras le pagan a la casa para que la mantenga encendida.",
+     "**La tormenta cautiva (hacia el 31 EC).** El nieto de Halcyra, el Señor Taran, atrapó una tormenta y la puso en la linterna del faro Tejetormentas, donde arde desde entonces: rayos pálidos, azul blanco, que crepitan en un vidrio que nunca se ha abierto. La luz se ve a través de la Bruma cuando ninguna llama podría.",
+     "**La rivalidad (desde hacia el 12 EC).** Cuando Vanris encendió su propia linterna en la [[Fortaleza Guardatormentas|Stormguard Hold]], Puerto Gris lo tomó como un desafío, y Confín de Tormentas tomó la respuesta de Puerto Gris como un insulto. Desde entonces las dos casas discuten sobre en qué luces deberían confiar los marinos del norte, y los marinos confían en las dos y no se lo dicen a ninguna.",
+     "**La Peste (hacia el 90 EC).** Cuando la [[Peste del Mar Ardiente|Plague of the Burning Sea]] llegó al norte, la casa mantuvo encendidas las luces durante un invierno en el que la mitad de Puerto Gris estaba enferma, con tres magos que no habían dormido en una semana. Puerto Gris nunca lo ha olvidado, y la casa nunca ha dejado que lo olvide.",
+     "**Hoy (175 EC).** La Dama Elara gobierna Puerto Gris. Cuando Vanris entró en guerra con los [[Cantatormentas|Stormchanters]] este año, le pidió magos de tormenta a la casa, y Elara se negó. *“No peleamos tormentas con tormentas”*, escribió, y Confín de Tormentas no le ha perdonado la carta."
+    ]
+   },
+   {
+    "title": "Puerto Gris y los Dientes de la Viuda",
+    "paragraphs": [],
+    "list": [
+     "**Puerto Gris** es un puerto gris y duro que vive dentro de la niebla, construido en un anillo de acantilados verticales alrededor de una bahía redonda y tranquila. Su puerto es el puerto de pescado salado más rico de la Frontera, y sus campanas no paran nunca durante la Bruma.",
+     "**Los Dientes de la Viuda**, una fila de farallones dentados en la boca del puerto. En las noches quietas el viento pasa por los agujeros de la roca y hace un acorde.",
+     "**El faro Tejetormentas**, en el último de los Dientes, una torre de piedra cuya linterna guarda la tormenta cautiva.",
+     "**Los campanarios** de los farallones y las boyas de campana del canal, que tocan los códigos de campana. Cada niño de Puerto Gris aprende los códigos antes que las letras, porque un bote que no sabe leer las campanas no puede encontrar el puerto.",
+     "**La capilla de las viudas**, en el acantilado sobre el barrio viejo, donde las viudas de los perdidos encienden lámparas por los botes que no han vuelto a casa.",
+     "**La [[Casa de la Tormenta|Storm House]]**, la sede de la familia en lo alto del acantilado, un salón gris lleno de barómetros, veletas y vidrios de tormenta, donde las ventanas tiemblan con cada viento."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 7,000 Orsales al año."
+    ],
+    "list": [
+     "**Las luces.** Las flotas pesqueras de la Hermandad de la Salmuera le pagan a la casa una suma fija por temporada por las luces y las campanas, y la casa Hallorn de [[Confín de Sal|Saltreach]] ayuda a pagarlas.",
+     "**El pescado salado.** La casa se queda con una parte del pescado salado de Puerto Gris, la captura más rica de la Frontera, que alimenta a las guarniciones de Faust y a medio norte.",
+     "**El clima.** Los magos de tormenta de la casa le leen el clima a cualquier capitán que lo pida, cobrando, y muy rara vez se equivocan."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Siete casas están juramentadas a Tejetormentas, todas familias de la costa de la niebla."
+    ],
+    "list": [
+     "**Casa Skerrin**, Hacendado. Capitanes de los barcos de la casa, y su lazo con las flotas pesqueras.",
+     "**Casa Thole**, Abanderado. Guardianes de los campanarios y de los códigos de campana. Un Thole puede traer un bote a casa a través de la Bruma tocando de oído.",
+     "**Casa Gannet**, Abanderado. Guardianes de la capilla de las viudas y de las listas de lámparas, que registran cada bote perdido frente a Puerto Gris desde el 10 EC.",
+     "**Cuatro más**, Abanderados de la costa pesquera."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [],
+    "list": [
+     "**La [[Guardia de Puerto Gris|Greyhaven Guard]]:** unos 550 soldados de gris y oro pálido, que cuidan la Casa de la Tormenta, el faro y el puerto.",
+     "**Los magos de tormenta:** unos cincuenta conjuradores registrados, los de la casa, que pueden llamar al viento, a la niebla y al rayo, y que mantienen las luces.",
+     "**La leva completa:** unos 2,400 con las levas de los vasallos, casi todos pescadores.",
+     "**En el mar:** cuatro buques de guerra en el Registro del Castellano, las fragatas *Luz Bifurcada* (la nave capitana) y *Halcyra*, y dos balandras. Unos cinco cascos mercantes, y cada bote pesquero de Puerto Gris navegaría por la casa si se le pidiera.",
+     "**La Bruma:** la verdadera defensa de la casa. Ninguna flota puede encontrar Puerto Gris en la niebla sin las campanas, y las campanas le responden a la casa.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, los buques de guerra de la casa responden a la Armada, y sus magos de tormenta son los primeros conjuradores que pide el [[Almirantazgo|Admiralty]]."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**Primero las campanas.** Cada niño Tejetormentas aprende los códigos de campana antes que las letras, como cada niño de Puerto Gris.",
+     "**La noche en el faro.** Cada mago Tejetormentas pasa una noche solo en el faro Tejetormentas antes de recibir sus anillos, con la tormenta cautiva a un palmo.",
+     "**Nunca una tormenta contra una tormenta.** La casa no vuelve su clima contra otro pueblo que llama al clima. La carta de Elara a Confín de Tormentas citaba la regla al pie de la letra.",
+     "**La lámpara de la viuda.** Cuando un Tejetormentas muere en el mar, la cabeza de la casa enciende ella misma una lámpara en la capilla de las viudas, y la deja consumirse.",
+     "**Gris y oro.** La familia viste de gris en tierra y de oro pálido en el mar, para que un bote pueda reconocer a un Tejetormentas de lejos."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [
+     "**La Dama Elara.** Elara Tejetormentas es una hechicera de tormentas curtida y de pelo blanco, con risa de marino y vocabulario de marino. Nunca ha ido a un baile de [[Ventoro|Goldwind]], y a cada uno al que la invitaron mandó a un pariente distinto. Es la única cabeza de casa que le ha negado algo en público a Mortimer Vanris, y el norte la quiere por eso. Enterró a su marido y a dos de sus hijos, y tiene once nietos, y cada uno aprendió los códigos de campana antes que las letras."
+    ],
+    "list": [
+     "**La familia.**",
+     "**El Señor Corvus,** comandante naval y evocador, que capitanea la *Luz Bifurcada* y dos veces ha hecho dar la vuelta a una escuadra Vanris con un solo chubasco.",
+     "**Vesper,** exploradora y cartógrafa, que cartografía la costa de la niebla y las rocas sin cartografiar del norte.",
+     "**Maelstrom,** un druida que puede llamar al clima, y que últimamente pasa muchísimo tiempo solo en el faro Tejetormentas.",
+     "**Isadora,** una encantadora y la diplomática de la casa, a la que mandan a los bailes de Ventoro y que los disfruta más de lo que admite.",
+     "**Una noche en la Bruma.** La niebla entra al anochecer y no se levanta. El pueblo se apaga; el puerto se pone blanco. En los farallones empiezan las campanas, un código por cada canal, y afuera, en la niebla, los botes pesqueros contestan con cuernos. En el último de los Dientes el faro Tejetormentas parpadea azul, y todo el puerto lo mira como una familia mira el fuego."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "La Casa Vanris comparte la costa de la niebla y una vieja rivalidad, y este año tiene un agravio nuevo: la carta de Elara. La Casa Corascua discute con Tejetormentas por las fuerzas elementales que reclaman las dos casas. La Hermandad de la Salmuera y la casa Hallorn pagan las luces, y las guarniciones de la Casa Faust comen pescado salado de Puerto Gris. Los [[Corredores de la Niebla|Fogrunners]] de [[Puerto Negro|Black Harbor]] cruzan a ciegas los Dientes de la Viuda con los mismos códigos de campana, y la casa nunca ha preguntado cómo los aprendieron."
+    ]
+   },
+   {
+    "title": "La Cédula de las Luces",
+    "paragraphs": [
+     "En el 92 EC, después del invierno de la Peste, el [[Consejo|Council]] le dio a la casa la Cédula de las Luces: la guardianía de cada luz cartografiada de las islas. La cabeza de la casa es Guardián de las Luces.",
+     "La casa inspecciona las luces, entrena a sus fareros durante un año en los Dientes de la Viuda y lleva el Libro de las Cadencias a través de la Casa Gannet. El derecho de luz paga el aceite y a los fareros, y no a Puerto Gris, y por eso la más pequeña de las casas de Señores de la Marca tiene voz en cada puerto de las islas y no más dinero que antes.",
+     "La Casa Vanris ha pedido tres veces que se divida la Cédula. La Casa Vol Kaern nunca ha dejado que un inspector desembarque en la Piedra de Kaern."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La tormenta del faro Tejetormentas está viva, y en las noches quietas se la oye pedir que la dejen salir.” (un pescador de Puerto Gris)",
+     "“Elara Tejetormentas le dijo que no a Mortimer Vanris, por escrito, y él mandó enmarcar la carta para poder tirarle cosas.” (un escribiente de Guardaespiral)",
+     "“Los Corredores de la Niebla aprendieron los códigos de campana de un Thole al que le pagaron muy bien, y los Thole saben cuál.” (un contrabandista de Puerto Negro)",
+     "“Corvus Tejetormentas hizo dar la vuelta a una escuadra Vanris con un chubasco en el 171 EC, y las dos casas juran que nunca pasó.” (un práctico de Puerto Gris)",
+     "“Este año hay más lámparas en la capilla de las viudas que botes perdidos.” (una guardiana de los Gannet)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "La Bruma bajó temprano, y un barco que lleva algo importante está afuera, en ella, sin los códigos de campana.",
+     "Maelstrom Tejetormentas necesita que alguien pase una noche con él en el faro y le diga qué oye.",
+     "Un campanario de los Dientes se quedó callado, y los Thole dicen que no fue el clima.",
+     "Vanris quiere magos de tormenta para la guerra con los Cantatormentas y dejó de pedirlos por las buenas.",
+     "Una guardiana de los Gannet quiere saber quién ha estado encendiendo las lámparas de más en la capilla de las viudas."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxhIHRvcm1lbnRhIGNhdXRpdmEqKiBlcyB1biBlc3DDrXJpdHUgZGUgdG9ybWVudGEgcXVlIGVsIFNlw7FvciBUYXJhbiBhdMOzIGVuIGxhIGxpbnRlcm5hIGVuIGVsIDMxIEVDLiBMbGV2YSBjaWVudG8gY3VhcmVudGEgYcOxb3MgcGlkaWVuZG8gcXVlIGxvIHN1ZWx0ZW4uIE1hZWxzdHJvbSBlbXBlesOzIGEgZXNjdWNoYXJsbywgeSBubyBzZSBsbyBoYSBkaWNobyBhIEVsYXJhLiBTaSBsYSB0b3JtZW50YSBxdWVkYSBsaWJyZSwgbGEgbHV6IHNlIGFwYWdhLCB5IGxhIFtbQnJ1bWF8TXVya11dIHNlIHF1ZWRhIGNvbiBsb3MgRGllbnRlcy4iLCAiKipMYXMgbMOhbXBhcmFzIGRlIG3DoXMqKiBsYXMgZW5jaWVuZGVuIGxvcyBbW0NvcnJlZG9yZXMgZGUgbGEgTmllYmxhfEZvZ3J1bm5lcnNdXSBkZSBbW1B1ZXJ0byBOZWdyb3xCbGFjayBIYXJib3JdXSwgcG9yIHN1cyBwcm9waW9zIHBlcmRpZG9zLCBxdWUgbmF2ZWdhYmFuIHNpbiBwYXBlbGVzIHkgbm8gdGllbmVuIG90cm8gbHVnYXIgZG9uZGUgc2UgbG9zIGxsb3JlLiBXZW5uYSBIb2xsaXMsIGxhIFtbU2XDsW9yYSBkZSBsYXMgQ2FtcGFuYXN8QmVsbG1pc3RyZXNzXV0sIGVuY2llbmRlIGxhIHByaW1lcmEgY2FkYSBhw7FvLiIsICIqKkxvcyBjw7NkaWdvcyBkZSBsb3MgQ29ycmVkb3JlcyBkZSBsYSBOaWVibGEqKiBsb3MgdmVuZGnDsyB1biBUaG9sZSBoYWNlIHRyZXMgZ2VuZXJhY2lvbmVzLiBMYSBjYXNhIGxvIHNhYmUsIHkgc2UgbG8gY2FsbGEsIHBvcnF1ZSB1biBjb250cmFiYW5kaXN0YSBxdWUgc2FiZSBjcnV6YXIgbG9zIERpZW50ZXMgZXMgdW4gY29udHJhYmFuZGlzdGEgcXVlIG5vIG5hdWZyYWdhIGVuIGVsbG9zLiIsICIqKkVsIGNodWJhc2NvIGRlbCAxNzEgRUMqKiBwYXPDsy4gTGFzIGRvcyBjYXNhcyBhY29yZGFyb24gbm8gcmVwb3J0YXJsbyBudW5jYSwgcG9ycXVlIGxhcyBkb3MgaGFicsOtYW4gdGVuaWRvIHF1ZSBleHBsaWNhciBxdcOpIGhhY8OtYW4gc3VzIGJhcmNvcyBhaMOtLiJdfQ=="
    }
   ],
-  "title": "Casa Tejetormentas"
+  "title": "Casa Tejetormentas",
+  "epigraph": {
+   "quote": "En Puerto Gris la niebla es el clima, y nosotros somos el pronóstico.",
+   "by": "la Dama Elara Tejetormentas"
+  }
  },
  "house-sunforge": {
   "gloss": "House Sunforge",
-  "subtitle": "El Martillo de Oro",
-  "summary": "El Martillo de Oro: una casa Gran Señor cuyo lema es “Por la mano y el fuego”.",
+  "subtitle": "El Martillo Dorado",
+  "summary": "El Martillo Dorado: la casa de maestros herreros de Aurelion, fabulosamente rica por sus fraguas, sus armas de fuego y su orfebrería, dueña de la única casa de prueba del Corazón, y la casa noble más cercana al Congreso Mercantil.",
   "facts": [
    [
     "Conocida como",
-    "El Martillo de Oro"
+    "el [[Martillo Dorado|Golden Hammer]]"
    ],
    [
     "Rango",
@@ -15929,40 +17517,196 @@
    ],
    [
     "Sede",
-    "Aurelion, [[Corazón Central|Central Heartland]]; muy ligada al Congreso Mercantil"
+    "Aurelion, [[Corazón Central|Central Heartland]]; muy atada al [[Congreso Mercantil|Mercantile Congress]]"
    ],
    [
     "Emblema",
-    "Un martillo de oro sobre un sol radiante, en oro y blanco"
+    "un martillo de oro sobre un sol radiante, en oro y blanco"
    ],
    [
     "Lema",
-    "\"Por la mano y el fuego.\""
+    "“Por la mano y el fuego.”"
    ],
    [
     "Jefe",
-    "[[Señor|Lord]] Eamon [[Forjasol|Sunforge]]"
+    "el Señor Eamon [[Forjasol|Sunforge]]"
+   ],
+   [
+    "Dominio",
+    "Aurelion, la ciudad de las fraguas de la costa norte, y las colinas de carbón y mineral detrás de ella"
+   ],
+   [
+    "Negocios",
+    "metalistería fina y joyas; hojas y armas de fuego de hechura probada; orfebrería; equipo de guerra para la Casa Faust"
+   ],
+   [
+    "Ingresos",
+    "unos 19,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros)"
+   ],
+   [
+    "Vasallos",
+    "ocho casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 800, los soldados mejor armados de las islas"
+   ],
+   [
+    "Leva completa",
+    "unos 3,000"
+   ],
+   [
+    "Buques de guerra",
+    "dos fragatas, la Prueba y la Ensayo"
+   ],
+   [
+    "Cascos mercantes",
+    "unos dieciocho, casi todos en el comercio del Congreso"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "unos 100 armeros, y armas al costo para las compañías kalvataríes"
+   ],
+   [
+    "Aliados",
+    "el Congreso Mercantil; el [[Gremio de Herreros|Smiths' Guild]]; la Casa Faust, a los gritos"
+   ],
+   [
+    "Rivales",
+    "la Casa Faust, a los gritos; cualquiera que falsifique el martillo de oro"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Forjasol, el Martillo de Oro.",
-     "Rango: Gran Señor.",
-     "Sede: Aurelion, Corazón Central; muy ligada al Congreso Mercantil.",
-     "Emblema: un martillo de oro sobre un sol radiante, en oro y blanco.",
-     "Lema: \"Por la mano y el fuego.\"",
-     "Jefe: Señor Eamon Forjasol.",
-     "La familia, como la nombran los salones:",
-     "[[Dama|Lady]] Branwen Forjasol",
-     "Fergus Forjasol",
-     "Niamh Forjasol",
-     "Declan Forjasol"
+     "Forjasol es la casa de maestros herreros del [[Corazón|Heartland]], uno de los diez Grandes Señores, fabulosamente rica por las fraguas y la orfebrería de Aurelion y muy atada al Congreso Mercantil. Su emblema es un martillo de oro sobre un sol radiante, en oro y blanco, y su lema es *“Por la mano y el fuego.”* El martillo de oro está estampado en más metal fino que cualquier otra marca de las islas.",
+     "Es la casa noble que más se parece a una casa mercante, y la que más confianza les da a las casas mercantes. Sus fraguas, los talleres Forjasol, son el único lugar del Corazón donde se puede hacer un arma de fuego con hechura probada, y los herreros de Aurelion guardan el secreto de esa prueba con el mismo cuidado con que el [[Consejo|Council]] guarda sus asientos."
     ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Forjasol eran maestros herreros de las [[Ciudades Libres|Free Cities]] del continente, una familia de gremio elevada a la nobleza por armar a la [[Alianza|Alliance]] en una guerra que estuvo a punto de perder. Hicieron el [[Éxodo|Exodus]] con sus herramientas, sus aprendices y la posesión más valiosa de la casa: los cuadernos de la prueba.",
+     "**Aurelion (hacia el 12 EC).** La casa encontró juntos carbón, hierro y un puerto hondo en la costa norte del Corazón, y construyó Aurelion alrededor de ellos. La primera fragua se encendió el día en que se le puso nombre al pueblo, y la casa dice que nunca se ha enfriado.",
+     "**La prueba (desde hacia el 30 EC).** El Gremio de Herreros se fundó en Aurelion, bajo el patronazgo de los Forjasol, para sellar el trabajo honrado. La [[hechura probada|proof make]], el sello y la garantía del gremio, empezó aquí. Hoy todo lo común de las islas viene en [[hechura de puerto|harbor make]] o en hechura probada, y la mejor prueba es la de Aurelion.",
+     "**La [[Guerra del Ascendente|Ascendant's War]] (105 EC).** Aurelion armó a la primera [[Gran Coalición|Grand Coalition]]. La casa trabajó sus fraguas día y noche durante un año, y las campanas de los talleres tocaron los turnos tantas veces que a los niños de Aurelion nacidos ese año les pusieron de apodo *[[niños de campana|bell-babies]]*. Algunos siguen vivos y todavía responden al apodo.",
+     "**El Congreso.** A medida que crecía el Congreso Mercantil, Forjasol se volvió la casa noble más cercana a él. Sus mercancías llenan los almacenes del Congreso, y sus señores se sientan a la mesa del Congreso como invitados, cosa que no se le ofrece a ninguna otra casa noble.",
+     "**Hoy (175 EC).** El Señor Eamon gobierna Aurelion. Fergus no ha firmado una hoja en tres años, los [[Cazadores|Hunters]] le compran las pociones a Niamh por cajón, y los diseños de Declan mantienen a los talleres por delante de todos los demás."
+    ]
+   },
+   {
+    "title": "Aurelion",
+    "paragraphs": [],
+    "list": [
+     "**Aurelion** es la ciudad de las fraguas de la costa norte, y su humo se ve desde [[Ventoro|Goldwind]] en un día despejado. La ciudad huele a carbón y a bronce caliente, y las campanas de los talleres tocan los turnos.",
+     "**Los talleres Forjasol**, las grandes fraguas a lo largo del puerto, donde se hacen hojas, armas de fuego y metal fino. Cada fragua tiene su sapo fuelle, que sopla el fuego, y cada sapo tiene nombre.",
+     "**La [[casa de prueba|proof-house]]**, un edificio bajo de piedra en medio de los talleres donde se estampa el sello del gremio y donde se prueban las armas de fuego. Solo los Forjasol y los maestros de la Casa Anvell pueden entrar en su sala interior.",
+     "**El Salón Dorado**, la sede de la casa sobre la ciudad, un palacio de piedra blanca con un martillo dorado sobre el portón, donde los mercaderes del Congreso cenan como invitados.",
+     "**La calle de los joyeros**, una calle de orfebres y engastadores bajo el Salón Dorado, donde la Dama Branwen tiene su taller."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 19,000 Orsales al año."
+    ],
+    "list": [
+     "**El metal fino.** Joyas, orfebrería y vajilla, que se venden a través del Congreso y a cada gran casa. Las piezas de la Dama Branwen se lucen en cada sesión del Consejo.",
+     "**Las hojas.** Una buena espada cuesta de 20 a 100 [[Anclas|Anchors]] y más; una hoja Forjasol cuesta más, y las del propio Fergus no se venden, solo se regalan.",
+     "**Las armas de fuego.** Una pistola fina de Aurelion cuesta 200 Anclas y más, y es el arma de fuego más codiciada de las islas. Le siguen los mosquetes, las llaves y los cañones.",
+     "**El equipo de guerra.** La Casa Faust le compra a Aurelion su mejor equipo cada año, y nunca, ni una vez, ha admitido que es el mejor.",
+     "**El gremio.** El Gremio de Herreros le paga a la casa por su salón, y la casa cobra una pequeña cuota por cada sello que se estampa en Aurelion."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Ocho casas están juramentadas a Forjasol, casi todas familias de gremio elevadas a la nobleza por su oficio."
+    ],
+    "list": [
+     "**Casa Anvell**, Hacendado. Maestros de la casa de prueba. Un Anvell prueba cada arma de fuego de Aurelion y guarda el secreto de la prueba con la familia. Nunca ha habido un Anvell que no supiera guardar un secreto.",
+     "**Casa Sorrend**, Abanderado. Ensayadores de oro de la calle de los joyeros, que prueban cada lingote que entra a Aurelion y muchos que solo pasan.",
+     "**Casa Colliss**, Abanderado. Maestros del carbón de las colinas detrás de la ciudad, que mantienen alimentadas las fraguas.",
+     "**Cinco más**, Hacendados y Abanderados de Aurelion y de la costa norte."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Forjasol tiene una fuerza pequeña, mejor armada que la de cualquiera."
+    ],
+    "list": [
+     "**La [[Guardia del Martillo|Hammer Guard]]:** unos 800 soldados de oro y blanco, cada uno con una hoja de hechura probada, un peto Forjasol y un mosquete de Aurelion. Hombre por hombre son los soldados mejor armados de las islas, y a la casa le cuestan más que un ejército del doble de su tamaño.",
+     "**Los talleres:** en una guerra, las fraguas de Aurelion arman a todos los demás, y esa es la verdadera fuerza de la casa.",
+     "**La leva completa:** unos 3,000 con las levas de los vasallos, casi todos oficiales de herrero que saben disparar.",
+     "**En el mar:** dos buques de guerra en el Registro del Castellano, las fragatas *Prueba* y *Ensayo*, que escoltan las cargas de la casa. Unos dieciocho cascos mercantes llevan el trabajo de Aurelion.",
+     "**El [[Llamado de la Carta|Charter Call]]:** en una guerra declarada, las fragatas de la casa responden a la Armada, y sus fraguas trabajan para el Consejo al costo, como en el 105 EC."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**A mano.** Cada Forjasol, de cada rama, aprende un oficio en la fragua o en el banco antes de aprender a montar. El Señor Eamon es un cerrajero pasable. La Dama Branwen es una gran cerrajera.",
+     "**Los nombres de campana.** A los niños de Aurelion se les pone nombre en los talleres, bajo las campanas de los turnos, y la campana que suena en el momento del nombre se anota en el registro del niño.",
+     "**La factura.** La casa escribe a mano la factura de los Faust cada año, y siempre le agrega una línea. Un año fue *“pasable”*. Faust ha pagado cada una.",
+     "**La hoja regalada.** Una hoja de Fergus Forjasol nunca se vende. Se regala, a alguien que la casa juzga digno, y el regalo queda anotado en el libro del gremio.",
+     "**La fragua fría.** El día en que muere una cabeza de la casa, todas las fraguas de Aurelion se dejan enfriar durante una hora. Es la única hora del año en que la ciudad está callada."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [
+     "**El Señor Eamon.** Eamon Forjasol es un hombre ancho, ruidoso y alegre, con cicatrices de quemaduras en las dos manos, que cena con mercaderes y habla de precios en los bailes. A las casas viejas les parece vulgar y le compran todo lo que hace. Es el noble más querido del Congreso y no le importa mucho lo que piense de él la nobleza. Tiene cuatro hijos, todos menores todavía, cada uno de aprendiz en un banco. Va al Consejo en un carruaje dorado tirado por cuatro [[uros|aurocs]], que las casas viejas llaman vulgar y el Congreso llama una ganga."
+    ],
+    "list": [
+     "**La familia.**",
+     "**La Dama Branwen,** una joyera cuyas piezas se lucen en cada sesión del Consejo, y que puede saber desde el otro lado de un salón qué collar es falso.",
+     "**Fergus,** un maestro armero, la mano detrás de muchas de las hojas legendarias de las islas. No ha firmado una hoja en tres años, y dice que la próxima va a ser la última.",
+     "**Niamh,** una alquimista cuyas pociones y elixires los Cazadores compran por cajón. Su poción más nueva solo se les vende a los Cazadores de Oro.",
+     "**Declan,** un ingeniero cuyos diseños mantienen a las fraguas de Aurelion por delante de todos los demás, y que tiene opinión sobre cada arma de fuego de las islas.",
+     "**Un día en los talleres.** La primera campana suena antes del amanecer, y los sapos fuelle empiezan antes que los herreros. A media mañana el puerto retumba de martillos y el aire sabe a carbón. Un factor del Congreso sube al Salón Dorado a regatear con el Señor Eamon durante el almuerzo, y pierde, y lo disfruta. En la casa de prueba se dispara una pistola contra un cajón de arena, y un Anvell anota un número en un libro que nadie más puede leer."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "La Casa Faust compra equipo de guerra Forjasol y nunca ha admitido que es el mejor. La rivalidad es amistosa, ruidosa y una de las más viejas de la nobleza. La casa es la amiga noble del Congreso Mercantil y la patrona del Gremio de Herreros. Compite con el Taller del Yunque de [[Caída Eterna|Everfall]] por los contratos de cañones de la Armada, y las dos casas son corteses al respecto, a la manera de la gente que sabe exactamente lo bueno que es el otro."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Fergus Forjasol no ha firmado una hoja en tres años. Dice que la próxima va a ser la última.” (un aprendiz de Aurelion)",
+     "“La poción más nueva de Niamh Forjasol solo se les vende a los Cazadores de Oro. Nadie por debajo de Oro ha visto la etiqueta.” (un intendente de la Logia)",
+     "“Hay una familia en Aurelion que compra más plata que toda la calle de los joyeros y no hace ninguna joya con ella.” (el muchacho de un ensayador de los Sorrend)",
+     "“Declan Forjasol vio un arma de fuego que se carga por atrás, y se quedó muy callado.” (un cañonero de Aurelion)",
+     "“Alguien está estampando el martillo de oro en hojas que nunca vieron Aurelion, y son lo bastante buenas para engañar a un Forjasol.” (un vendedor de espadas de Ventoro)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una hoja Forjasol con una marca falsificada, y un Forjasol que quiere saber quién la hizo.",
+     "Declan Forjasol necesita un mineral raro de un lugar adonde no va nadie cuerdo.",
+     "La pieza más nueva de la Dama Branwen desaparece la noche antes de una sesión del Consejo.",
+     "Fergus Forjasol busca a la persona digna de su última hoja, y oyó hablar de uno de ustedes.",
+     "Una carga de pistolas de Aurelion desapareció entre los talleres y los almacenes del Congreso."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxhIFtbUGxhdGVyw61hfEFyZ2VudHJ5XV0uKiogTGEgQ2FzYSBbW0Zvcmphc29sfFN1bmZvcmdlXV0gYWJhc3RlY2UgYSBsb3MgaGVycmVyb3MgZGUgbGEgUGxhdGVyw61hIGEgdHJhdsOpcyBkZSB1bmEgc29sYSBmYW1pbGlhIGRlIGNvbmZpYW56YSAoVm9sdW1lbiBYWEkpLiBMYSBmYW1pbGlhIGVzIGxhIENhc2EgU29ycmVuZCwgeSBsYSBwbGF0YSBxdWUgbm90w7MgZWwgbXVjaGFjaG8gZGVsIGVuc2F5YWRvciBlcyBkZSBlbGxvcy4iLCAiKipFbCBhcm1hIHF1ZSBzZSBjYXJnYSBwb3IgYXRyw6FzLioqIERlY2xhbiB2aW8gZWwgYXJtYSBkZSByZXRyb2NhcmdhIGRlIFdpbGhlbG0gRmF1c3QsIHkgc2FiZSBxdWUgZWwgZGlzZcOxbyBlcyBpbXBlcmlhbCAoQ2FzYSBGYXVzdCkuIE5vIGhhIGRlY2lkaWRvIHNpIGRlY8OtcnNlbG8gYSBXaWxoZWxtLCBhbCBbW0NvbnNlam98Q291bmNpbF1dIG8gYSBuYWRpZS4iLCAiKipMYSDDumx0aW1hIGhvamEgZGUgRmVyZ3VzKiogbGEgcmVnYWxhIGVsIE3DoXN0ZXIuIiwgIioqRWwgbWFydGlsbG8gZmFsc2lmaWNhZG8qKiBsbyBkZWNpZGUgZWwgTcOhc3RlcjogdW5hIGhlcnJlcsOtYSByaXZhbCwgdW5hIGJyb21hIHBvY2NoaW4gbyBhbGd1aWVuIHF1ZSByb2LDsyBsYSBwcnVlYmEuIl19"
    }
   ],
-  "title": "Casa Forjasol"
+  "title": "Casa Forjasol",
+  "epigraph": {
+   "quote": "Faust compra nuestro acero y lo llama pasable. Eso lo ponemos en la factura.",
+   "by": "el Señor Eamon Forjasol"
+  }
  },
  "house-vanris": {
   "gloss": "House Vanris",
@@ -16085,11 +17829,11 @@
  "house-veldane": {
   "gloss": "House Veldane",
   "subtitle": "La Red de Bodas",
-  "summary": "La Red de Bodas: una casa Gran Señor del Corazón Central cuyo lema es “Pariente de todos, de nadie guardada”.",
+  "summary": "La Red de Bodas: la casa cortesana de la diplomacia y el matrimonio, emparentada por sangre o por boda con la mitad de la nobleza, cuyas bodas son donde se hacen las alianzas de las islas y cuyos planos de mesa se leen como tratados.",
   "facts": [
    [
     "Conocida como",
-    "La Red de Bodas"
+    "la Red de Bodas"
    ],
    [
     "Rango",
@@ -16101,37 +17845,189 @@
    ],
    [
     "Emblema",
-    "Dos manos entrelazadas rodeadas de laurel, sobre crema y oro rosa"
+    "dos manos entrelazadas rodeadas de laurel, sobre crema y oro rosa"
    ],
    [
     "Lema",
-    "\"Pariente de todos, de nadie guardada.\""
+    "“Pariente de todos, de nadie guardada.”"
    ],
    [
-    "Jefa",
-    "[[Dama|Lady]] Mirabel Veldane"
+    "Jefe",
+    "la Dama Mirabel Veldane"
+   ],
+   [
+    "Sede",
+    "Lagolaurel, la casa del lago del [[Corazón|Heartland]] central"
+   ],
+   [
+    "La memoria de la familia",
+    "la Gran Dama Ottilie Veldane, la gran anfitriona"
+   ],
+   [
+    "Negocios",
+    "la parte Veldane de los matrimonios que arregla; las bodas en Lagolaurel; el Registro de la Guirnalda de los parientes de la nobleza"
+   ],
+   [
+    "Ingresos",
+    "unos 7,000 [[Orsales|Orsals]] al año (el cálculo de los Tesoreros)"
+   ],
+   [
+    "Vasallos",
+    "seis casas juramentadas"
+   ],
+   [
+    "Guardia de la casa",
+    "unos 150; la casa no tiene un ejército que merezca ese nombre"
+   ],
+   [
+    "Leva completa",
+    "unos 900"
+   ],
+   [
+    "Buques de guerra",
+    "ninguno"
+   ],
+   [
+    "Cascos mercantes",
+    "dos, las dos barcazas de recreo"
+   ],
+   [
+    "Leva del Frente (175 EC)",
+    "ningún soldado; un regalo de bodas para cada compañía que zarpa"
+   ],
+   [
+    "Aliados",
+    "todos, por matrimonio"
+   ],
+   [
+    "Rivales",
+    "nadie puede darse el lujo de serlo"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La casa",
     "paragraphs": [
-     "Casa Veldane, la Red de Bodas.",
-     "Rango: Gran Señor.",
-     "Región: Corazón Central.",
-     "Emblema: dos manos entrelazadas rodeadas de laurel, sobre crema y oro rosa.",
-     "Lema: \"Pariente de todos, de nadie guardada.\"",
-     "Jefa: Dama Mirabel Veldane."
+     "Veldane es la casa cortesana de la diplomacia y el matrimonio, uno de los diez Grandes Señores. Su emblema son dos manos entrelazadas rodeadas de laurel, sobre crema y oro rosa, y su lema es *“Pariente de todos, de nadie guardada.”*",
+     "Está emparentada por sangre o por boda con la mitad de la nobleza, y su poder corre entero por el parentesco, la obligación y las cosas que la gente les cuenta a sus suegros. No tiene un ejército que merezca ese nombre y no le hace falta. Una casa atada a todos es una casa contra la que nadie puede darse el lujo de moverse."
+    ]
+   },
+   {
+    "title": "Historia",
+    "paragraphs": [],
+    "list": [
+     "**Antes del [[Desembarco|Landing]].** Los Veldane eran una casa menor del continente con muchísimas hijas. Las casaron con casi todas las casas que hicieron el [[Éxodo|Exodus]], y llegaron a las islas como primos de todo el mundo.",
+     "**Lagolaurel (hacia el 35 EC).** La casa construyó Lagolaurel, una casa larga y pálida junto a un lago del Corazón central, con un salón donde caben cuatrocientas personas sentadas. La primera boda que se celebró allí unió a dos casas que estaban enemistadas desde el Desembarco, y el plano de mesa, que sentó a las dos madres una al lado de la otra, todavía se guarda.",
+     "**La red (desde hacia el 50 EC).** Durante el siglo siguiente, la casa hizo un oficio de lo que siempre había hecho. Un Veldane arreglaba matrimonios para casas que no podían hablarse, recibía las bodas y llevaba el registro de quién era pariente de quién, y la nobleza llegó a depender de las tres cosas.",
+     "**El Registro de la Guirnalda.** El registro que lleva la casa de los matrimonios y las descendencias de la nobleza, desde el Desembarco, es el más completo de las islas. Cuando dos casas se disputan una herencia, las dos mandan primero a Lagolaurel.",
+     "**Hoy (175 EC).** La Dama Mirabel gobierna la casa. La Gran Dama Ottilie, su memoria, dibuja ella misma los planos de mesa, y los ha guardado todos durante cuarenta años. La difunta esposa de Horace [[Doraguja|Goldspire]] era una Veldane. Y también lo es, a cierta distancia, casi todo el mundo."
+    ]
+   },
+   {
+    "title": "Lagolaurel",
+    "paragraphs": [],
+    "list": [
+     "**Lagolaurel** es una casa larga y pálida de piedra color crema a la orilla de un lago quieto del Corazón central, rodeada de setos de laurel y de prados que bajan hasta el agua.",
+     "**El Salón de la Guirnalda**, el gran salón donde se celebran las bodas, donde caben cuatrocientos sentados y que se ha vuelto a decorar para cada boda desde el 35 EC.",
+     "**El cuarto de los planos**, donde la Gran Dama Ottilie dibuja los planos de mesa sobre una mesa larga, y donde se guardan en armarios, por año, los planos de cada boda.",
+     "**El cuarto del Registro**, donde se guarda el Registro de la Guirnalda, y donde los escribientes de la casa contestan las cartas de todas las casas de las islas sobre quién se casó con quién.",
+     "**El lago**, donde las dos barcazas de recreo de la casa llevan a los invitados de las bodas al atardecer, y donde, dicen los salones, se han acordado más matrimonios que en el altar."
+    ]
+   },
+   {
+    "title": "Riqueza",
+    "paragraphs": [
+     "La [[Casa de los Tesoreros|Reckoners' Hall]] calcula los ingresos de la casa en unos 7,000 Orsales al año, y la casa podría juntar diez veces eso en una semana pidiéndoselo a sus parientes."
+    ],
+    "list": [
+     "**La parte Veldane.** Cuando la casa arregla un matrimonio, se queda con la parte de costumbre, uno de cada cincuenta de la dote. La dote de una gran casa llega a miles de Orsales.",
+     "**Las bodas.** Una boda en Lagolaurel cuesta una fortuna, y la casa pone todo.",
+     "**El Registro.** Una búsqueda en el Registro de la Guirnalda cuesta 5 Orsales; una descendencia certificada, sellada para un tribunal, cuesta 20.",
+     "**Los regalos.** Cada familia a la que la casa casó bien manda un regalo cada [[Día del Desembarco|Landing-Day]], y la casa no ha tenido que comprar su propio vino en un siglo."
+    ]
+   },
+   {
+    "title": "Vasallos",
+    "paragraphs": [
+     "Seis casas están juramentadas a Veldane, todas pequeñas, todas casadas con alguien importante."
+    ],
+    "list": [
+     "**Casa Amberlin**, Hacendado. Mayordomos de Lagolaurel, que llevan las bodas y nunca, ni una vez, se han quedado sin nada.",
+     "**Casa Pennard**, Abanderado. Los escribientes del Registro, que pueden rastrear cualquier descendencia noble de las islas hasta el Desembarco en una tarde.",
+     "**Casa Wendle**, Abanderado. Músicos y maestros de baile, que les enseñan a los hijos de la nobleza los pasos que espera cada boda.",
+     "**Tres más**, Abanderados del país de los lagos."
+    ]
+   },
+   {
+    "title": "Fuerza",
+    "paragraphs": [
+     "Veldane no tiene un ejército que merezca ese nombre, y no le hace falta."
+    ],
+    "list": [
+     "**La guardia de la casa:** unos 150 guardias y mayordomos que cuidan Lagolaurel, y que son mejores para sentar a la gente que para detenerla.",
+     "**La leva completa:** unos 900 con las levas de los vasallos, que la casa nunca ha llamado.",
+     "**En el mar:** ningún buque de guerra en el Registro del Castellano. Dos barcazas de recreo en el lago.",
+     "**Su verdadera defensa:** cada ejército que podría marchar sobre Lagolaurel lo comanda alguien que tiene un primo Veldane.",
+     "**El [[Llamado de la Carta|Charter Call]]** no le pide nada. La casa le manda un regalo de bodas a cada barco que responde."
+    ]
+   },
+   {
+    "title": "Costumbres de la casa",
+    "paragraphs": [],
+    "list": [
+     "**El plano es la ceremonia.** En una boda Veldane, el plano de mesa es la verdadera ceremonia. Quién se sienta al lado de quién es un mensaje para todas las casas de la mesa, y algunos de esos mensajes son chistes.",
+     "**Nunca decir que no.** Un Veldane nunca rechaza una invitación, y siempre manda a alguien.",
+     "**Los primos.** Cada niño Veldane aprende los nombres de trescientos primos antes de los doce años, y le toman examen en la cena.",
+     "**Los márgenes.** La Gran Dama Ottilie escribe notas en los márgenes de cada plano de mesa. Nadie las ha leído nunca.",
+     "**El laurel.** Cada novia que se casa en Lagolaurel recibe una ramita de laurel de los setos de la casa, y a los setos nunca se les ha permitido ralear.",
+     "**Las Gradas.** Veldane sienta a las Gradas en la [[Asamblea de las Banderas|Moot of Banners]], y los abanderados leen sus lugares como las casas leen el plano de una boda."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los salones",
+    "paragraphs": [
+     "**La Dama Mirabel.** Mirabel Veldane es una mujer rellenita, alegre y muy astuta, que se acuerda de los nombres de los hijos de todos y de los agravios de la abuela de todos. Es la cabeza de la casa, y la lleva como una anfitriona, es decir, siempre sonriendo y siempre al mando. Tiene seis hijos, todos casados, cada uno con una gran casa distinta.",
+     "**La Gran Dama Ottilie.** La memoria de la familia, y la anfitriona más temida del Corazón. Es muy vieja, muy pequeña, y dibuja ella misma cada plano de mesa. Los ha guardado todos durante cuarenta años, y nadie ha leído nunca los márgenes. La mitad de la nobleza le tiene miedo, y a la otra mitad todavía no la han sentado mal.",
+     "**Una boda Veldane.** Cuatrocientos invitados, un lago al atardecer, laurel en cada puerta. El plano de mesa se cuelga en el salón al mediodía, y para la una cada casa del salón lo leyó dos veces y decidió qué significa. En la mesa larga, un Gran Señor se encuentra al lado de la mujer cuyo padre arruinó al suyo. Dos casas enemistadas quedan sentadas tan cerca que tienen que pasarse la sal. Al otro lado del salón, la diplomática de la [[Casa de la Rosa|Rose House]] está sentada al lado de la historiadora de la Casa de los Cien Años, como hace seis años. La Gran Dama Ottilie mira desde la mesa principal y anota algo en un librito."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "paragraphs": [
+     "Veldane es pariente de la Casa de la Rosa y de Vol Kaern, que se ha casado con los suyos dos veces bajo Kastan. Es pariente de la [[Bolsa Doraguja|Goldspire Exchange]] a través de la difunta esposa de Horace, y pariente, a cierta distancia, de casi todos los demás. Sus rivales son las casas que hacen matrimonios sin ella, y son muy pocas."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Dama Xanthea Alastor y Dama Lysandria Caelvaron bailan juntas en cada boda de los Veldane, y en ninguna otra.” (una invitada a una boda de los Veldane)"
+     "“La Dama Xanthea Alastor y la Dama Lysandria Caelvaron bailan juntas en cada boda Veldane, y en ninguna otra.” (una invitada a una boda Veldane)",
+     "“La Gran Dama Ottilie ha guardado el plano de mesa de cada boda durante cuarenta años. Nadie ha leído nunca los márgenes.” (un mayordomo de los Veldane)",
+     "“El Registro de la Guirnalda tiene una página que dice que una gran casa no es quien dice ser.” (un escribiente de los Pennard)",
+     "“La Dama Mirabel y la Gran Dama no se han puesto de acuerdo sobre un plano de mesa en diez años, y la Gran Dama ha ganado todas las veces.” (un mayordomo de los Amberlin)",
+     "“Los Veldane saben qué contrato de matrimonio preparó la Casa de la Rosa para su heredero, porque les pidieron que recibieran la boda.” (una costurera de Lagolaurel)"
     ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una invitación a una boda Veldane, y un asiento que es claramente un mensaje.",
+     "Dos casas quieren un matrimonio, y uno de los novios quiere salirse.",
+     "Desapareció un plano de mesa, y sus márgenes dan nombres.",
+     "Una herencia disputada depende de una descendencia certificada del Registro de la Guirnalda, y alguien cortó la página.",
+     "La Gran Dama Ottilie quiere que alguien se siente al lado de cierto invitado en la próxima boda y recuerde todo lo que diga."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxhIGJyb21hIHF1ZSBkZWrDsyBkZSBzZXJsby4qKiBIYWNlIHNlaXMgYcOxb3MgbGEgR3JhbiBEYW1hIE90dGlsaWUgc2VudMOzIGEgWGFudGhlYSBBbGFzdG9yIGFsIGxhZG8gZGUgTHlzYW5kcmlhIENhZWx2YXJvbiwgY29tbyBicm9tYSwgeSBkZWrDsyBkZSBzZXIgYnJvbWEgYW50ZXMgZGUgcXVlIGVtcGV6YXJhIGVsIGJhaWxlIChWb2x1bWVuIFZJSUkpLiBTb3NwZWNoYSBxdWUgc29uIGFtYW50ZXMsIHBvcnF1ZSBwYXPDsyBlbiBzdSBtZXNhLiIsICIqKkxvcyBtw6FyZ2VuZXMqKiBhbm90YW4gbG8gcXVlIHNlIGRpam8gZW4gY2FkYSBtZXNhIHF1ZSBlbGxhIGFsY2FuemFiYSBhIG/DrXIsIGVuIHVuYSB0YXF1aWdyYWbDrWEgcHJvcGlhLiBDdWFyZW50YSBhw7FvcyBkZSBtw6FyZ2VuZXMgc29uIGxvcyBwYXBlbGVzIG3DoXMgcGVsaWdyb3NvcyBkZWwgW1tDb3JhesOzbnxIZWFydGxhbmRdXSwgeSBNaXJhYmVsIG5vIHNhYmUgcXVlIGV4aXN0ZW4uIiwgIioqTGEgcMOhZ2luYSBjb3J0YWRhIGRlbCBSZWdpc3RybyoqIGxhIGRlY2lkZSBlbCBNw6FzdGVyLiBMYXMgbGlzdGFzIGRlbCBbW8OJeG9kb3xFeG9kdXNdXSBxdWUgZ3VhcmRhIGxhIENhc2EgVmFyc2VsaXMgbW9zdHJhcsOtYW4gc2kgZXMgdmVyZGFkLiIsICIqKkxhIGJvZGEgZGUgbGEgW1tDYXNhIGRlIGxhIFJvc2F8Um9zZSBIb3VzZV1dLioqIEEgbG9zIFZlbGRhbmUgbGVzIHBpZGllcm9uLCBlbiB2b3ogYmFqYSwgcXVlIHJlc2VydmVuIHVuYSBmZWNoYSBlbiBMYWdvbGF1cmVsIHBhcmEgdW4gbWF0cmltb25pbyBlbnRyZSBlbCBoZXJlZGVybyBkZSBsYSBDYXNhIGRlIGxhIFJvc2EgeSB1bmEgVm9sIEthZXJuLiBFbCBjb250cmF0byB0b2RhdsOtYSBlc3BlcmEgbGEgZmlybWEgZGUgSHlhY2ludGggKENhc2EgQWxhc3RvcikuIl19"
    }
   ],
-  "title": "Casa Veldane"
+  "title": "Casa Veldane",
+  "epigraph": {
+   "quote": "Todo el mundo es primo de un Veldane. A algunos nos avisaron.",
+   "by": "un novio de Ventoro"
+  }
  },
  "house-vol-kaern": {
   "gloss": "House Vol Kaern",
