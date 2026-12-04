@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "maelis-windleaf": ["folk", "Maelis Windleaf recites the Dreadnaught’s name at dawn as her officers wait.", "Maelis Windleaf recita el nombre del Dreadnaught al amanecer mientras sus oficiales esperan.", "maelis-windleaf-dreadnaught-dawn-v1"],
+ "captain-sabletooth": ["folk", "Captain Sabletooth polishes a cannon while a diver prepares the Deepforge’s diving bell.", "El capitán Sabletooth pule un cañón mientras un buzo prepara la campana de inmersión del Deepforge.", "captain-sabletooth-deepforge-bell-v1"],
+ "elric-von-gainer": ["folk", "Elric von Gainer looks up from his grimoire in a hall overlooking Kohrvantis.", "Elric von Gainer levanta la vista de su grimorio en un salón con vistas a Kohrvantis.", "elric-von-gainer-black-grimoire-v2"],
+ "innaro-of-the-fifteenth": ["folk", "Innaro gives orders to the Fifteenth Company on a pitching deck with Thom at his side.", "Innaro da órdenes a la Decimoquinta Compañía sobre la cubierta que cabecea, con Thom a su lado.", "innaro-thom-fifteenth-command-v1"],
  "storm-eye-jorvik": ["folk", "Storm-Eye Jorvik watches a squall approach as his crew reefs sail aboard the Stormcutter.", "Jorvik Ojo de Tormenta observa cómo se acerca un chubasco mientras su tripulación riza las velas a bordo del Stormcutter.", "storm-eye-jorvik-stormcutter-v1"],
  "zophiel": ["folk", "Zophiel delivers an order from memory aboard the Conqueror.", "Zophiel transmite de memoria una orden a bordo del Conqueror.", "zophiel-orders-by-heart-v1"],
  "vesper-zane": ["folk", "Vesper Zane buys a round in a Goldwind coffeehouse.", "Vesper Zane invita a una ronda en una casa de café de Ventoro.", "vesper-zane-coffeehouse-v1"],

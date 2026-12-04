@@ -1729,7 +1729,7 @@ window.Adventurers = (() => {
  const tradeRegistryTotal = (good, price, region) => {
   if(price == null || !tradeMagic(good)) return '';
   const total = tradeLocalMoney(tradeMoney(tradeScale(price, 1.1)), region);
-  return `<span class="adv-meta">${t('With the Registry’s tenth', 'Con el décimo del Registro')}: ${h(total)}</span>`;
+  return `<span class="adv-meta">${t('With the Registry’s tenth', 'Con el diezmo del Registro')}: ${h(total)}</span>`;
  };
  function tradeBarterText(region) {
   const goods = L(tradeBarter[region]);
