@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "house-emberheart": ["scenes", "Founders inspect a newly cast cannon at the Anvilworks on Everfall.", "Los fundidores inspeccionan un cañón recién fundido en los talleres de Everfall.", "house-emberheart-everfall-foundry-v1"],
+ "packthumb": ["creatures", "A barefoot guide pauses with a laden Spurback on a jungle caravan road.", "Una guía descalza hace una pausa con un lomoespolón de carga en un camino de la selva.", "spurback-barefoot-caravan-guide-v1"],
+ "reckoners-ledger": ["scenes", "A clerk strikes through a name in red after the debt is paid.", "Una escribana tacha un nombre en rojo tras saldarse la deuda.", "reckoners-ledger-red-line-v1"],
+ "veyren-quill": ["folk", "Veyren Quill sits in a Slatemouth tavern with a pearl and a sealed letter on the table.", "Veyren Quill está en una taberna de Slatemouth, con una perla y una carta sellada sobre la mesa.", "veyren-quill-slatemouth-knowing-gaze-v1"],
  "azura-blackbeak-the-siren-of-the-seas": ["folk", "Azura Blackbeak sings an order at dawn aboard the Banshee’s Call.", "Azura Pico Negro canta una orden al amanecer a bordo de la Llamada de la Plañidera.", "azura-blackbeak-dawn-order-v1"],
  "hrothgar-icevein": ["folk", "Hrothgar Icevein leads his crew across the sea ice ahead of the Frozen Crown.", "Hrothgar Vena de Hielo guía a su tripulación por el hielo marino frente a la Corona Helada.", "hrothgar-icevein-frozen-crown-v1"],
  "captain-umbrel": ["folk", "Captain Umbrel stands beside a lantern whose flame has dwindled to a blue bead.", "El capitán Umbrel está junto a un farol cuya llama se ha reducido a un punto azul.", "captain-umbrel-fading-lantern-v2"],
@@ -765,6 +769,7 @@ const entryIllustrations = {
  'sunhold': ['scenes', 'Two workers lift a block of pressed brightleaf on Sunhold’s terraces.', 'Dos trabajadores levantan un ladrillo de hoja clara prensada en las terrazas de Bastión del Sol.']
 };
 const galleryScenes = {
+ "packthumb": [["loadback-painterly-v5", "Tammoks on the caravan trail", "Tammoks en la ruta de las caravanas", "Two herbivorous pack saurians carry balanced baggage on a jungle caravan trail beside their guide.", "Dos saurios herbívoros de carga llevan alforjas equilibradas por la selva junto a su guía.", {"directory": "creatures", "presentation": "gallery"}]],
  "house-starborn": [["highspire-painterly-v2", "A night at Highspire", "Una noche en Highspire", "Astronomers work inside a Highspire observatory as an Aethyn glides past beneath Valtaire and Ciel.", "Los astrónomos trabajan en un observatorio de Highspire mientras un Aethyn planea ante Valtaire y Ciel.", {width:1536,height:1024,presentation:"gallery"}]],
  "fishbread-food": [
   ["fishbread-goldwind-approved-v1", "Goldwind", "Ventoro", "Grilled sea fish with spiced oil in toasted flatbread on the Goldwind quay.", "Pescado de mar a la brasa con aceite especiado en pan plano tostado, en el muelle de Ventoro."],
