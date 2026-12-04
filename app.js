@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "silverfin-davin": ["folk", "Silverfin Davin laughs with his crew aboard the Ocean’s Grace.", "Davin, Aleta de Plata, se ríe con su tripulación a bordo de la Gracia del Océano.", "silverfin-davin-sunlit-laugh-v2"],
+ "arcturus-ironheart": ["folk", "Arcturus Ironheart inspects a mechanism at Hollowkey with the Ironclad moored behind him.", "Arcturus Corazón de Hierro inspecciona un mecanismo en Cayo Hueco, con el Blindado amarrado detrás.", "arcturus-ironheart-hollowkey-shipyard-v1"],
+ "kizur-malekium": ["folk", "Kizur keeps a distant sail in sight at dusk aboard the Darthmaw.", "Kizur mantiene a la vista una vela lejana al anochecer a bordo del Darthmaw.", "kizur-darthmaw-dusk-watch-v1"],
+ "brightleaf": ["scenes", "A host serves brightleaf churned with seal fat in the Icy Expanse.", "Una anfitriona sirve hoja clara batida con grasa de foca en la Extensión Helada.", "brightleaf-icy-expanse-fat-tea-v1"],
  "maelis-windleaf": ["folk", "Maelis Windleaf recites the Dreadnaught’s name at dawn as her officers wait.", "Maelis Windleaf recita el nombre del Dreadnaught al amanecer mientras sus oficiales esperan.", "maelis-windleaf-dreadnaught-dawn-v1"],
  "captain-sabletooth": ["folk", "Captain Sabletooth polishes a cannon while a diver prepares the Deepforge’s diving bell.", "El capitán Sabletooth pule un cañón mientras un buzo prepara la campana de inmersión del Deepforge.", "captain-sabletooth-deepforge-bell-v1"],
  "elric-von-gainer": ["folk", "Elric von Gainer looks up from his grimoire in a hall overlooking Kohrvantis.", "Elric von Gainer levanta la vista de su grimorio en un salón con vistas a Kohrvantis.", "elric-von-gainer-black-grimoire-v2"],
