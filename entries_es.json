@@ -12304,7 +12304,7 @@
    {
     "title": "Las Profundidades",
     "paragraphs": [
-     "Desde hacia 70 EC Karn Sorroch se volvió la gran fuente de Krysta del sur, y el Krysta de las minas de Darlath llega al sur pasando por ella. El Krysta sale de las Profundidades en carretas bajo el sello Vossreth y se vende por medio de corredores al precio del corredor, más el décimo del [[Registro|Registry]], que la casa paga sobre una parte. Las minas son la fuente más rica de vidrio oscuro del sur, y el Krysta sin registrar que sale de ellas llega a [[Buentiempo|Fairweather]], a [[Puerto Negro|Black Harbor]], a los agentes de las Ciudades Libres, a los rebeldes y a la [[Legión|Legion]] a entre una vez y media y tres veces el precio legal.",
+     "Desde hacia 70 EC Karn Sorroch se volvió la gran fuente de Krysta del sur, y el Krysta de las minas de Darlath llega al sur pasando por ella. El Krysta sale de las Profundidades en carretas bajo el sello Vossreth y se vende por medio de corredores al precio del corredor, más el diezmo del [[Registro|Registry]], que la casa paga sobre una parte. Las minas son la fuente más rica de vidrio oscuro del sur, y el Krysta sin registrar que sale de ellas llega a [[Buentiempo|Fairweather]], a [[Puerto Negro|Black Harbor]], a los agentes de las Ciudades Libres, a los rebeldes y a la [[Legión|Legion]] a entre una vez y media y tres veces el precio legal.",
      "Las Profundidades las trabajan manos que no son libres. La esclavitud terminó en las tierras del [[Consejo|Council]] con la [[Abolición|Abolition]]; nunca terminó en Karn Sorroch, y el Consejo nunca ha encontrado la voluntad de hacer que termine. Las redes de esclavistas alimentan las minas, unos 800 capataces armados impiden que los mineros se vayan, y los capataces les dan mula, una raíz negra que les deja trabajar sin dormir, para que el trabajo no pare nunca."
     ]
    },
@@ -41008,7 +41008,7 @@
      "Precios en Ventoro."
     ],
     "list": [
-     "**Krysta en bruto,** de las minas del sur y de las minas de Darlath en Caída Eterna: el precio del corredor, más el décimo del [[Registro|Registry]].",
+     "**Krysta en bruto,** de las minas del sur y de las minas de Darlath en Caída Eterna: el precio del corredor, más el diezmo del [[Registro|Registry]].",
      "**Café,** de [[Puerto Sur|Southhaven]]: 2 Mareas la libra, 3 por el café de [[Paramogrís|Greymoor]].",
      "**Cacao,** de las Confederaciones, por los clanes del río: 1½ Mareas la libra.",
      "**Algodón,** de Puerto Sur: 5 Anclas la paca.",
@@ -41046,7 +41046,7 @@
     "paragraphs": [],
     "list": [
      "**Los derechos de puerto** en Ventoro, los más altos de las islas.",
-     "**El décimo del Registro** sobre cada venta de Krysta y cada conjuro pagado: una Marea por cada Ancla, con papeles.",
+     "**El diezmo del Registro** sobre cada venta de Krysta y cada conjuro pagado: una Marea por cada Ancla, con papeles.",
      "**El dinero del estrecho** en Confín de Tormentas, sobre todo lo que va al norte.",
      "**El [[precio de tablero|board-price]].** Cada [[Monedía|Coinsday]] las [[Doce Banderas|Twelve Flags]] cantan el precio de tablero en el Piso de la Aguja, y cada factor de las islas aprende de él lo que valen las cosas."
     ]
@@ -41146,7 +41146,7 @@
    ],
    [
     "Un conjuro de primer círculo, pagado",
-    "10 Anclas, más el décimo del [[Registro|Registry]]"
+    "10 Anclas, más el diezmo del [[Registro|Registry]]"
    ],
    [
     "Un magíster de la Universidad",
@@ -41205,7 +41205,7 @@
    {
     "title": "Conjuros de alquiler",
     "paragraphs": [
-     "Todo conjuro pagado legal lleva el **décimo del Registro**, una Marea por cada Ancla, con papeles. Un lanzador sin papeles hace *obra brillante*, y el precio, y el peligro, son otros."
+     "Todo conjuro pagado legal lleva el **diezmo del Registro**, una Marea por cada Ancla, con papeles. Un lanzador sin papeles hace *obra brillante*, y el precio, y el peligro, son otros."
     ],
     "list": [
      "**Un lanzador registrado de uno o dos anillos** cuida los faroles, pone las guardas del puerto y trabaja para un señor o para un gremio, por 8 a 12 Anclas al mes.",
@@ -41734,7 +41734,7 @@
      "**Hierbas medicinales y de sueño, y ungüentos de los sporrn** (oficio). Los guardianes del canto, los liriath y los sporrn. Un bote de ungüento cuesta 3 Mareas en casa y 5 en Ventoro.",
      "**Especias y ají de fuego** (básico). Todo el mundo. Una bolsita cuesta una Ola en casa y una Marea en Ventoro.",
      "**Cítricos** (básico). Cada huerto del sur. Cinco limones por una Ola en casa; una Ola cada uno en Ventoro.",
-     "**Krysta en bruto** (estratégico). Las minas de Karn Sorroch y de la Casa Vossreth, con trabajo forzado, y los excavadores por su cuenta. El precio del corredor, más el décimo del [[Registro|Registry]]."
+     "**Krysta en bruto** (estratégico). Las minas de Karn Sorroch y de la Casa Vossreth, con trabajo forzado, y los excavadores por su cuenta. El precio del corredor, más el diezmo del [[Registro|Registry]]."
     ]
    },
    {
@@ -44271,6 +44271,736 @@
    }
   ],
   "title": "Elowen Espinaplata"
+ },
+ "price-list": {
+  "gloss": "The Price List",
+  "aliases": [
+   "precios",
+   "lista de precios",
+   "cuánto cuesta",
+   "costos",
+   "compras"
+  ],
+  "subtitle": "Lo que cuestan las cosas en un puerto común",
+  "summary": "Los precios del Volumen XXI, completos: comida y bebida, alojamiento y alquiler, pasajes y cartas, curación, ropa, bestias, barcos, las dos hechuras, armas y armaduras, y magia, como los cobra un puerto común.",
+  "facts": [
+   [
+    "Precios de",
+    "un puerto común"
+   ],
+   [
+    "En Ventoro",
+    "un tercio más"
+   ],
+   [
+    "En las islas de afuera",
+    "menos por lo que hacen, mucho más por lo que traen"
+   ],
+   [
+    "Hechura de puerto",
+    "más o menos la décima parte de la probada"
+   ],
+   [
+    "Krysta y conjuros",
+    "el diezmo del [[Registro|Registry]]: una [[Marea|Tide]] por cada [[Ancla|Anchor]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Panorama",
+    "paragraphs": [
+     "Los precios son los de un puerto común. En [[Ventoro|Goldwind]] todo cuesta un tercio más; las islas de afuera cobran menos por lo que hacen y mucho más por lo que tienen que traer. El mapa de precios, región por región, está en los Grandes Flujos.",
+     "Una Ola compra un [[panpescado|fishbread]], un tarro de cerveza o una taza de [[hoja clara|brightleaf]]. Tres [[Olas|Bits]] son el día de un peón, un Ancla su mes, un Orsal su año. Diez Olas hacen una Marea, diez Mareas un Ancla, y diez Anclas un Orsal.",
+     "Esta es la lista del Volumen XXI, completa. La búsqueda de comercio de [[Aventureros|Adventurers]] tiene los mismos precios, región por región."
+    ]
+   },
+   {
+    "title": "Comida y bebida",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Cosa",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "[[Panpescado|Fishbread]], nudo de sal, un cucurucho de [[dulce de alga|wrackcandy]]",
+       "1 Ola"
+      ],
+      [
+       "Tres [[arenquillos|pickets]] (palitos de arenque ahumado)",
+       "1 Ola"
+      ],
+      [
+       "Una hogaza de pan",
+       "1 Ola"
+      ],
+      [
+       "Un tazón de sopa de pescado u [[olla de la Frontera|Frontier Pot]]",
+       "2 Olas"
+      ],
+      [
+       "Una comida en la mesa común de una taberna",
+       "3 Olas"
+      ],
+      [
+       "Una buena cena con vino",
+       "1 Marea"
+      ],
+      [
+       "Un banquete para una mesa de diez",
+       "De 2 a 5 Anclas"
+      ],
+      [
+       "Un tarro de cerveza floja",
+       "1 Ola"
+      ],
+      [
+       "Cerveza negra de [[Fuerte de Hierro|Ironfort]]",
+       "2 Olas"
+      ],
+      [
+       "Un trago de kellum aguagris o [[quemaboca|burnmouth]]",
+       "De 1 a 2 Olas"
+      ],
+      [
+       "Un trago de kellum Barrica de Oro",
+       "3 Olas"
+      ],
+      [
+       "Un trago de [[ardehielo|icebrand]]",
+       "2 Olas en el hielo; 8 Olas en Ventoro"
+      ],
+      [
+       "Una taza de hoja clara",
+       "1 Ola"
+      ],
+      [
+       "Una taza de café de [[Puerto Sur|Southhaven]] en un café de Ventoro",
+       "2 Olas"
+      ],
+      [
+       "Una botella de vino de [[Bastión del Sol|Sunhold]]",
+       "3 Olas (de mesa), 1 Marea (bueno), de 1 a 10 Anclas (un gran año)"
+      ],
+      [
+       "Un ladrillo de hoja",
+       "1 Marea, por costumbre"
+      ],
+      [
+       "Una docena de huevos",
+       "2 Olas en el norte; 1 Ola en el sur"
+      ],
+      [
+       "Una jarra de leche de cabra en Jakupur",
+       "3 Olas"
+      ],
+      [
+       "Raciones de barco (galleta, pescado salado, un limón), un día",
+       "2 Olas"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Alojamiento y alquiler",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Cosa",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Una hamaca en una casa de marineros",
+       "1 Ola la noche"
+      ],
+      [
+       "Una cama en un cuarto compartido",
+       "3 Olas la noche"
+      ],
+      [
+       "Un cuarto privado en una posada decente",
+       "De 1 a 2 Mareas la noche"
+      ],
+      [
+       "El mejor cuarto de una posada de los anillos altos de Ventoro",
+       "1 Ancla la noche"
+      ],
+      [
+       "Un cuarto en los anillos bajos de Ventoro",
+       "3 Mareas al mes"
+      ],
+      [
+       "Casa y taller de artesano en un pueblo",
+       "5 Mareas al mes (2 Anclas en Ventoro)"
+      ],
+      [
+       "Una casa de ciudad en los anillos altos de Ventoro",
+       "15 Anclas al mes para arriba"
+      ],
+      [
+       "Para comprar: una casita de pescador en una isla de afuera",
+       "1 Orsal"
+      ],
+      [
+       "Para comprar: una casa de artesano en un pueblo",
+       "8 [[Orsales|Orsals]]"
+      ],
+      [
+       "Para comprar: una casa de ciudad en los anillos altos de Ventoro",
+       "200 Orsales para arriba"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Pasajes y viajes",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Cosa",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Barca del puerto",
+       "1 Ola"
+      ],
+      [
+       "Pasaje en cubierta, con comida propia",
+       "3 Olas al día"
+      ],
+      [
+       "Pasaje en cubierta con raciones de barco",
+       "5 Olas al día"
+      ],
+      [
+       "Pasaje en camarote, con comidas en la mesa del capitán",
+       "2 Mareas al día"
+      ],
+      [
+       "Un paquebote rápido ([[Línea Corvane|Corvane Line]])",
+       "La mitad más"
+      ],
+      [
+       "De Fuerte de Hierro a Ventoro (de 3 a 4 Ciclos)",
+       "De 1½ a 2 Anclas en cubierta con raciones; de 6 a 8 en camarote"
+      ],
+      [
+       "De Ventoro a Puerto Sur (unos 6 Ciclos)",
+       "3 Anclas en cubierta; 12 en camarote"
+      ],
+      [
+       "De Puerto Sur a [[Puerto Varan|Varan Port]] (de 7 a 8 Ciclos)",
+       "4 Anclas en cubierta; 18 en camarote (el hielo cobra por el hielo)"
+      ],
+      [
+       "De punta a punta, de la [[Frontera|Frontier]] lejana al hielo lejano (de 5 a 6 meses)",
+       "10 Anclas en cubierta; 40 en camarote"
+      ],
+      [
+       "Un práctico por los [[Dientes de la Viuda|Widow's Teeth]]",
+       "1 Ancla, que paga el barco"
+      ],
+      [
+       "Un caballo alquilado por un día (Frontera)",
+       "2 Olas"
+      ],
+      [
+       "Una carreta de saurio con conductor por un día (sur)",
+       "3 Olas"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Cartas y noticias",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Cosa",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Una carta llevada dentro de una isla",
+       "1 Ola"
+      ],
+      [
+       "Una carta a otro puerto de la misma región (correo Corvane)",
+       "3 Olas"
+      ],
+      [
+       "Una carta entre regiones",
+       "1 Marea"
+      ],
+      [
+       "Un expreso sellado por paquebote rápido",
+       "1 Ancla"
+      ],
+      [
+       "Un escribano que escriba una carta",
+       "1 Ola la página"
+      ],
+      [
+       "Una hoja impresa del [[Círculo|Circle]] de los [[Entintadores|Inkers]]",
+       "1 Ola"
+      ],
+      [
+       "Un rollo de aventuras de Cazadores",
+       "2 Olas"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Curación",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Cosa",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Una curandera de aldea o un huesero",
+       "De 2 a 5 Olas"
+      ],
+      [
+       "El templo de la [[Concordia|Concord]]",
+       "Por donación; a los pobres nunca se los rechaza la primera vez"
+      ],
+      [
+       "Un médico en Ventoro",
+       "1 Marea la visita"
+      ],
+      [
+       "Un cirujano",
+       "1 Ancla para arriba"
+      ],
+      [
+       "Un tarro de ungüento sporrn (cura en días lo que tarda semanas)",
+       "5 Mareas"
+      ],
+      [
+       "Un conjuro de curación de primer círculo de un lanzador registrado",
+       "10 Anclas, más el diezmo del Registro"
+      ],
+      [
+       "La curación de un [[Llamamareas|Tidecaller]]",
+       "Por donación, y según el juicio del Llamamareas"
+      ],
+      [
+       "Una poción menor de curación",
+       "50 Anclas"
+      ],
+      [
+       "Una poción mayor de curación",
+       "250 Anclas"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Ropa",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Cosa",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Ropa de trabajo de avena y azul (camisa, pantalón, jubón)",
+       "5 Olas"
+      ],
+      [
+       "Un abrigo de lona encerada",
+       "3 Mareas"
+      ],
+      [
+       "Botas buenas",
+       "1 Marea ([[hechura de puerto|harbor make]]), 1 Ancla ([[hechura probada|proof make]])"
+      ],
+      [
+       "Ropa digna de la [[Vuelta|Turning]]",
+       "De 2 a 15 Anclas"
+      ],
+      [
+       "Una banda de [[púrpura de arrecife|reefpurple]]",
+       "50 Anclas para arriba, y el derecho a llevarla"
+      ],
+      [
+       "Un suéter de [[tejido de la familia|kin-knit]]",
+       "No se vende. Ofrecer comprarlo es un insulto"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Bestias",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Bestia",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Una gallina o un [[Faucecloca|Cluckmaw]]",
+       "De 1 a 2 Olas"
+      ],
+      [
+       "Una cabra",
+       "1 Marea en el norte; 5 Mareas en Jakupur, donde es un lujo menor"
+      ],
+      [
+       "Un [[Lomobramo|Bellowback]] (la vaca del sur)",
+       "3 Anclas"
+      ],
+      [
+       "Un caballo de silla del [[Confín del Norte|Northreach]]",
+       "8 Anclas"
+      ],
+      [
+       "Un caballo de guerra de la Frontera",
+       "De 40 a 100 Anclas"
+      ],
+      [
+       "Un [[Lomogreda|Loamback]] (saurio de trabajo, entrenado para tiro)",
+       "100 Anclas"
+      ],
+      [
+       "Un [[Dientespada|Swordtooth]] entrenado como montura de guerra",
+       "De 100 a 300 Anclas; el doble con la marca Sukuun"
+      ],
+      [
+       "Un [[Crestaveloz|Swiftcrest]] de carreras",
+       "150 Anclas por uno lerdo; 5,000 por un linaje de campeón"
+      ],
+      [
+       "Un [[uro|auroc]] doméstico",
+       "De 150 a 300 Anclas"
+      ],
+      [
+       "Un gran uro",
+       "500 Anclas para arriba: estatus, no sensatez"
+      ],
+      [
+       "Un grommoth",
+       "Un pocchin te vende cualquier cosa menos esto"
+      ],
+      [
+       "Una grajilla contadora",
+       "De 3 a 10 Anclas; los pocchin se quedan con las mejores"
+      ],
+      [
+       "Una [[Tortuga Lomo de Carta|Chartback Tortoise]]",
+       "Nunca se vende fuera de sus tres oficios"
+      ],
+      [
+       "Un sabueso de logia",
+       "No se vende; la [[Logia|Lodge]] asigna uno"
+      ],
+      [
+       "Un compañero que te eligió",
+       "No se vende. Ofrecer comprarlo es un insulto"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Barcos",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Casco, construido y aparejado",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Una falúa de remos",
+       "3 Anclas"
+      ],
+      [
+       "Un balandro de pesca",
+       "De 3 a 5 Orsales"
+      ],
+      [
+       "Un mercante costero, de un mástil",
+       "De 100 a 300 Orsales"
+      ],
+      [
+       "Un mercante oceánico, de tres mástiles",
+       "De 800 a 1,500 Orsales"
+      ],
+      [
+       "Una fragata clase Guardián",
+       "De 2,500 a 4,000 Orsales"
+      ],
+      [
+       "Un [[Acorazado|Dreadnought]]",
+       "10,000 Orsales para arriba"
+      ],
+      [
+       "Un navío de guerra [[Verdugo|Executioner]]",
+       "20,000 Orsales y una década de discusiones en el [[Consejo|Council]]"
+      ],
+      [
+       "Una reparación después de una tormenta dura",
+       "Más o menos la décima parte del casco"
+      ],
+      [
+       "Sueldos de un mercante de sesenta tripulantes",
+       "Unas 100 a 120 Anclas al mes"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Dos hechuras: de puerto y probada",
+    "paragraphs": [
+     "Todo lo común en las islas viene en dos hechuras.",
+     "La hechura de puerto es la que usa la gente que trabaja: local, sin sello, buena para el trabajo honrado y con tendencia a fallar con el uso duro. Cuesta más o menos la décima parte del precio de la probada.",
+     "La hechura probada lleva el sello de un gremio (el de los [[Herreros|Smiths]], el de los Tejedores, el de la Cordelería) y una garantía. Es la que pagan los [[Cazadores|Hunters]], los soldados y cualquiera cuya vida cuelga de una cuerda."
+    ],
+    "table": {
+     "headers": [
+      "Cosa",
+      "Hechura de puerto",
+      "Hechura probada"
+     ],
+     "rows": [
+      [
+       "Cuerda, cincuenta pies",
+       "1 Marea",
+       "1 Ancla"
+      ],
+      [
+       "Un cuchillo",
+       "2 Olas",
+       "2 Anclas"
+      ],
+      [
+       "Una linterna con capucha",
+       "5 Olas",
+       "5 Anclas"
+      ],
+      [
+       "Una mochila de lona encerada",
+       "2 Olas",
+       "2 Mareas"
+      ],
+      [
+       "Petate y manta",
+       "1 Marea",
+       "1 Ancla"
+      ],
+      [
+       "Un garfio de abordaje",
+       "2 Mareas",
+       "2 Anclas"
+      ],
+      [
+       "Un rollo de herramientas de artesano",
+       "5 Mareas",
+       "5 Anclas"
+      ],
+      [
+       "Un odre",
+       "2 Olas",
+       "2 Mareas"
+      ],
+      [
+       "Una brújula",
+       "(no hay)",
+       "25 Anclas"
+      ],
+      [
+       "Un catalejo de [[Aguja Alta|Highspire]]",
+       "(no hay)",
+       "100 Anclas"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Armas, armaduras y armas de fuego",
+    "paragraphs": [
+     "Todo de hechura probada; el [[Gremio de Herreros|Smiths' Guild]] sella cada hoja honrada."
+    ],
+    "table": {
+     "headers": [
+      "Cosa",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Una daga",
+       "2 Anclas"
+      ],
+      [
+       "Una lanza o una pica de abordaje",
+       "1 Ancla"
+      ],
+      [
+       "Un hacha de abordaje",
+       "5 Anclas"
+      ],
+      [
+       "Un alfanje",
+       "10 Anclas"
+      ],
+      [
+       "Una espada de soldado",
+       "15 Anclas"
+      ],
+      [
+       "Una buena espada",
+       "De 20 a 100 Anclas para arriba"
+      ],
+      [
+       "Un arco de cuerno tarvano",
+       "50 Anclas"
+      ],
+      [
+       "Una ballesta",
+       "25 Anclas"
+      ],
+      [
+       "Un mosquete",
+       "De 60 a 120 Anclas"
+      ],
+      [
+       "Una pistola de la Ciudad Libre",
+       "De 80 a 150 Anclas"
+      ],
+      [
+       "Una pistola fina de Aurelion",
+       "200 Anclas para arriba"
+      ],
+      [
+       "Pólvora y balas para veinte tiros",
+       "3 Anclas"
+      ],
+      [
+       "Un jubón de cuero o acolchado",
+       "De 5 a 10 Anclas"
+      ],
+      [
+       "Una cota de malla",
+       "50 Anclas"
+      ],
+      [
+       "Un peto",
+       "De 150 a 400 Anclas"
+      ],
+      [
+       "Un arnés completo de placas",
+       "1,000 Anclas para arriba: un barco sale más barato"
+      ],
+      [
+       "Platear una hoja",
+       "100 Anclas, y sube cada año"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Magia, Krysta y el diezmo del Registro",
+    "paragraphs": [
+     "Toda venta legal de Krysta o de un conjuro pagado lleva el diezmo del Registro: una Marea por cada Ancla, con papeles. Sin papeles es [[vidrio oscuro|dark glass]] u obra brillante, y el precio cambia.",
+     "La regla del mercado: la magia nunca es un catálogo."
+    ],
+    "list": [
+     "Un pueblo de mercado tiene una o dos piezas trabajadas a la venta, si tiene alguna, y el vendedor sabe exactamente lo raras que eso las vuelve.",
+     "Una ciudad regional tiene unas cuantas, por medio de un refinador licenciado o de un [[Intendente|Quartermaster]] de la Logia.",
+     "Ventoro tiene docenas, por medio de los refinadores con licencia de la Universidad, y cualquier cosa que no sea de verdad legendaria se puede encontrar ahí si uno les hace las preguntas correctas a las personas correctas.",
+     "Todo lo demás se le compra a la familia de un Cazador muerto, se encuentra en un naufragio o se gana en la [[Subasta Callada|Quiet Auction]]."
+    ],
+    "table": {
+     "headers": [
+      "Qué",
+      "Precio"
+     ],
+     "rows": [
+      [
+       "Un pulgar de Krysta en bruto (solo con un corredor licenciado)",
+       "De 2 a 10 Anclas"
+      ],
+      [
+       "Una batería refinada chica (guarda un conjuro de primer círculo por días)",
+       "30 Anclas"
+      ],
+      [
+       "Una batería trabajada (lo guarda por semanas)",
+       "100 Anclas"
+      ],
+      [
+       "Un foco refinado",
+       "De 50 a 300 Anclas"
+      ],
+      [
+       "Una piedra de obra maestra",
+       "1,000 Anclas para arriba; rara vez se vende a la vista"
+      ],
+      [
+       "Un encanto: una obra chica que dura (una taza que no se enfría, una linterna que nunca se apaga)",
+       "De 50 a 100 Anclas"
+      ],
+      [
+       "Una obra menor",
+       "De 100 a 500 Anclas"
+      ],
+      [
+       "Una obra mayor",
+       "De 500 a 5,000 Anclas"
+      ],
+      [
+       "Una obra maestra",
+       "De 500 a 5,000 Orsales; casi nunca a la venta abierta"
+      ],
+      [
+       "Una obra con nombre",
+       "No se vende. Por ellas se pelean guerras"
+      ],
+      [
+       "El conjuro de un lanzador registrado, primer círculo",
+       "10 Anclas"
+      ],
+      [
+       "Segundo círculo",
+       "25 Anclas"
+      ],
+      [
+       "Tercer círculo",
+       "60 Anclas"
+      ],
+      [
+       "Cuarto círculo para arriba",
+       "Por contrato y con permiso del Registro; 100 Anclas para arriba"
+      ],
+      [
+       "Un [[Pequeño Arte|Small Way]]",
+       "Gratis. Un Arte por otro"
+      ]
+     ],
+     "caption": ""
+    }
+   }
+  ],
+  "title": "La lista de precios"
  },
  "cat-kin": {
   "gloss": "The Cat-kin",

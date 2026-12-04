@@ -14882,7 +14882,8 @@
    "coats-and-ranks-of-the-armada",
    "jobs-and-wages",
    "the-great-flows",
-   "signed-works"
+   "signed-works",
+   "price-list"
   ],
   "translations": {
    "es": "complete"
@@ -48370,7 +48371,8 @@
    "reckoners-hall",
    "armada",
    "king-tide",
-   "assios-and-the-wider-world"
+   "assios-and-the-wider-world",
+   "price-list"
   ]
  },
  {
@@ -63627,6 +63629,759 @@
      "“The wolves on the Ironfort road have learned the Gate's bells. They come down when the evening bell rings, because that's when the carts stop.” (a Frontier carter)",
      "“There's a lion on the savanna with a white mane that no Hunter has been able to find twice. The chant-keepers call it Ruhxa's grandmother, and won't say more.” (a southern guide)"
     ]
+   }
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "price-list",
+  "title": "The Price List",
+  "category": "culture",
+  "region": "All regions",
+  "subtitle": "What things cost in a common port",
+  "summary": "Volume XXI's prices, whole: food and drink, lodging and rent, passage and letters, healing, clothes, beasts, ships, the two makes, arms and armor, and magic, as a common port charges them.",
+  "facts": [
+   [
+    "Prices for",
+    "a common port"
+   ],
+   [
+    "In Goldwind",
+    "a third higher"
+   ],
+   [
+    "On the outer islands",
+    "lower in what they make, far higher in what they import"
+   ],
+   [
+    "Harbor make",
+    "about a tenth of proof make"
+   ],
+   [
+    "Krysta and workings",
+    "the Registry's tenth: a Tide in every Anchor"
+   ]
+  ],
+  "aliases": [
+   "prices",
+   "price list",
+   "what things cost",
+   "cost",
+   "costs",
+   "shopping",
+   "buying"
+  ],
+  "related": [
+   "coins-and-prices",
+   "the-great-flows",
+   "jobs-and-wages",
+   "crafts-and-guilds",
+   "charms-and-workings",
+   "learned-work",
+   "ship-classes-of-the-armada",
+   "saurians",
+   "kellum",
+   "brightleaf",
+   "food-of-the-islands",
+   "arcane-registry",
+   "small-ways"
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "Prices are for a common port. Goldwind runs a third higher; the outer islands run lower in what they make and far higher in what they must import. The price map, region by region, is in the Great Flows.",
+     "A Bit buys a fishbread, a mug of ale, or a cup of brightleaf. Three Bits are a laborer's day, an Anchor a laborer's month, an Orsal a laborer's year. Ten Bits make a Tide, ten Tides an Anchor, and ten Anchors an Orsal.",
+     "This is Volume XXI's list, whole. The trade search in Adventurers has the same prices, region by region."
+    ]
+   },
+   {
+    "title": "Food and drink",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Item",
+      "Price"
+     ],
+     "rows": [
+      [
+       "Fishbread, saltknot, a twist of wrackcandy",
+       "1 Bit"
+      ],
+      [
+       "Three pickets (smoked-herring sticks)",
+       "1 Bit"
+      ],
+      [
+       "A loaf of bread",
+       "1 Bit"
+      ],
+      [
+       "A bowl of chowder or Frontier Pot",
+       "2 Bits"
+      ],
+      [
+       "A common-table meal at a tavern",
+       "3 Bits"
+      ],
+      [
+       "A good dinner with wine",
+       "1 Tide"
+      ],
+      [
+       "A feast for a table of ten",
+       "2 to 5 Anchors"
+      ],
+      [
+       "Mug of small ale",
+       "1 Bit"
+      ],
+      [
+       "Ironfort black ale",
+       "2 Bits"
+      ],
+      [
+       "Tot of greywater or burnmouth kellum",
+       "1 to 2 Bits"
+      ],
+      [
+       "Tot of goldcask kellum",
+       "3 Bits"
+      ],
+      [
+       "Tot of icebrand",
+       "2 Bits on the ice; 8 Bits in Goldwind"
+      ],
+      [
+       "Cup of brightleaf",
+       "1 Bit"
+      ],
+      [
+       "Cup of Southhaven coffee in a Goldwind coffee-house",
+       "2 Bits"
+      ],
+      [
+       "Bottle of Sunhold wine",
+       "3 Bits (table), 1 Tide (good), 1 to 10 Anchors (a great year)"
+      ],
+      [
+       "A leaf-brick",
+       "1 Tide, by custom"
+      ],
+      [
+       "A dozen eggs",
+       "2 Bits in the north; 1 Bit in the south"
+      ],
+      [
+       "A jug of goat's milk in Jakupur",
+       "3 Bits"
+      ],
+      [
+       "Ship's rations (biscuit, salt-fish, a lemon), one day",
+       "2 Bits"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Lodging and rent",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Item",
+      "Price"
+     ],
+     "rows": [
+      [
+       "A hammock in a sailors' house",
+       "1 Bit a night"
+      ],
+      [
+       "A bed in a shared room",
+       "3 Bits a night"
+      ],
+      [
+       "A private room at a decent inn",
+       "1 to 2 Tides a night"
+      ],
+      [
+       "The best room in an upper-ring Goldwind inn",
+       "1 Anchor a night"
+      ],
+      [
+       "A room in Goldwind's lower rings",
+       "3 Tides a month"
+      ],
+      [
+       "A craftsman's house and shop in a town",
+       "5 Tides a month (2 Anchors in Goldwind)"
+      ],
+      [
+       "An upper-ring townhouse in Goldwind",
+       "15 Anchors a month and up"
+      ],
+      [
+       "To buy: a fisher's cottage on an outer island",
+       "1 Orsal"
+      ],
+      [
+       "To buy: a craftsman's house in a town",
+       "8 Orsals"
+      ],
+      [
+       "To buy: a Goldwind townhouse on the upper rings",
+       "200 Orsals and up"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Passage and travel",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Item",
+      "Price"
+     ],
+     "rows": [
+      [
+       "Harbor ferry",
+       "1 Bit"
+      ],
+      [
+       "Deck passage, bring your own food",
+       "3 Bits a day"
+      ],
+      [
+       "Deck passage with ship's rations",
+       "5 Bits a day"
+      ],
+      [
+       "Cabin passage, meals at the captain's table",
+       "2 Tides a day"
+      ],
+      [
+       "A fast packet (Corvane Line)",
+       "Half again"
+      ],
+      [
+       "Ironfort to Goldwind (3 to 4 Cycles)",
+       "1½ to 2 Anchors on deck with rations; 6 to 8 in a cabin"
+      ],
+      [
+       "Goldwind to Southhaven (about 6 Cycles)",
+       "3 Anchors on deck; 12 in a cabin"
+      ],
+      [
+       "Southhaven to Varan Port (7 to 8 Cycles)",
+       "4 Anchors on deck; 18 in a cabin (the ice charges for the ice)"
+      ],
+      [
+       "Tip to tip, far Frontier to far ice (5 to 6 months)",
+       "10 Anchors on deck; 40 in a cabin"
+      ],
+      [
+       "A pilot through the Widow's Teeth",
+       "1 Anchor, paid by the ship"
+      ],
+      [
+       "A horse hired for a day (Frontier)",
+       "2 Bits"
+      ],
+      [
+       "A saurian-cart and driver for a day (south)",
+       "3 Bits"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Letters and news",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Item",
+      "Price"
+     ],
+     "rows": [
+      [
+       "A letter carried across one island",
+       "1 Bit"
+      ],
+      [
+       "A letter to another port in the same region (Corvane post)",
+       "3 Bits"
+      ],
+      [
+       "A letter across regions",
+       "1 Tide"
+      ],
+      [
+       "A sealed express by fast packet",
+       "1 Anchor"
+      ],
+      [
+       "A scribe to write a letter",
+       "1 Bit a page"
+      ],
+      [
+       "A broadsheet from the Inkers' Circle",
+       "1 Bit"
+      ],
+      [
+       "A Hunter adventure-scroll",
+       "2 Bits"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Healing",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Item",
+      "Price"
+     ],
+     "rows": [
+      [
+       "A village healer or bonesetter",
+       "2 to 5 Bits"
+      ],
+      [
+       "The Concord's temple",
+       "By donation; the poor are never turned away the first time"
+      ],
+      [
+       "A physician in Goldwind",
+       "1 Tide a visit"
+      ],
+      [
+       "A surgeon",
+       "1 Anchor and up"
+      ],
+      [
+       "A pot of Sporrn salve (heals in days what takes weeks)",
+       "5 Tides"
+      ],
+      [
+       "A first-circle healing working from a registered caster",
+       "10 Anchors, plus the Registry's tenth"
+      ],
+      [
+       "A Tidecaller's healing",
+       "By donation, and by the Tidecaller's judgment"
+      ],
+      [
+       "A lesser healing draught",
+       "50 Anchors"
+      ],
+      [
+       "A greater healing draught",
+       "250 Anchors"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Clothing",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Item",
+      "Price"
+     ],
+     "rows": [
+      [
+       "Working clothes in oat-and-blue (shirt, trousers, jerkin)",
+       "5 Bits"
+      ],
+      [
+       "An oilskin coat",
+       "3 Tides"
+      ],
+      [
+       "Good boots",
+       "1 Tide (harbor make), 1 Anchor (proof make)"
+      ],
+      [
+       "Clothes fit for the Turning",
+       "2 to 15 Anchors"
+      ],
+      [
+       "A reefpurple sash",
+       "50 Anchors and up, and the right to wear it"
+      ],
+      [
+       "A kin-knit sweater",
+       "Never sold. To offer to buy one is an insult"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Beasts",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Beast",
+      "Price"
+     ],
+     "rows": [
+      [
+       "A hen or a Cluckmaw",
+       "1 to 2 Bits"
+      ],
+      [
+       "A goat",
+       "1 Tide in the north; 5 Tides in Jakupur, where it is a minor luxury"
+      ],
+      [
+       "A Bellowback (the south's cow)",
+       "3 Anchors"
+      ],
+      [
+       "A Northreach riding horse",
+       "8 Anchors"
+      ],
+      [
+       "A Frontier warhorse",
+       "40 to 100 Anchors"
+      ],
+      [
+       "A Loamback (working saurian, trained to harness)",
+       "100 Anchors"
+      ],
+      [
+       "A trained Swordtooth war-mount",
+       "100 to 300 Anchors; double under the Sukuun mark"
+      ],
+      [
+       "A Swiftcrest racer",
+       "150 Anchors for a plodder; 5,000 for a champion's bloodline"
+      ],
+      [
+       "A domestic auroc",
+       "150 to 300 Anchors"
+      ],
+      [
+       "A great-auroc",
+       "500 Anchors and up: status, not sense"
+      ],
+      [
+       "A grommoth",
+       "A Pocchin will sell you anything but this"
+      ],
+      [
+       "A counting jackdaw",
+       "3 to 10 Anchors; the Pocchin keep the best"
+      ],
+      [
+       "A Chartback Tortoise",
+       "Never sold outside its three trades"
+      ],
+      [
+       "A lodge hound",
+       "Never sold; the Lodge assigns one"
+      ],
+      [
+       "A companion that chose you",
+       "Never sold. To offer to buy one is an insult"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Ships",
+    "paragraphs": [],
+    "table": {
+     "headers": [
+      "Hull, built and rigged",
+      "Price"
+     ],
+     "rows": [
+      [
+       "A rowing gig",
+       "3 Anchors"
+      ],
+      [
+       "A fishing smack",
+       "3 to 5 Orsals"
+      ],
+      [
+       "A coastal trader, one mast",
+       "100 to 300 Orsals"
+      ],
+      [
+       "An ocean merchantman, three masts",
+       "800 to 1,500 Orsals"
+      ],
+      [
+       "A Warden-class frigate",
+       "2,500 to 4,000 Orsals"
+      ],
+      [
+       "A Dreadnought",
+       "10,000 Orsals and up"
+      ],
+      [
+       "An Executioner man-o-war",
+       "20,000 Orsals and a decade of Council argument"
+      ],
+      [
+       "A refit after a hard storm",
+       "About a tenth of the hull"
+      ],
+      [
+       "Wages for a merchantman of sixty hands",
+       "About 100 to 120 Anchors a month"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Two makes: harbor and proof",
+    "paragraphs": [
+     "Everything ordinary in the islands comes in two makes.",
+     "Harbor make is what working people use: local, unstamped, good enough for honest work and likely to fail under hard use. It costs about a tenth of the proof price.",
+     "Proof make carries a guild's stamp (the Smiths', the Weavers', the Ropewalk's) and a guarantee. It is what Hunters, soldiers, and anyone whose life hangs on a rope will pay for."
+    ],
+    "table": {
+     "headers": [
+      "Item",
+      "Harbor make",
+      "Proof make"
+     ],
+     "rows": [
+      [
+       "Rope, fifty feet",
+       "1 Tide",
+       "1 Anchor"
+      ],
+      [
+       "A knife",
+       "2 Bits",
+       "2 Anchors"
+      ],
+      [
+       "A hooded lantern",
+       "5 Bits",
+       "5 Anchors"
+      ],
+      [
+       "An oilskin pack",
+       "2 Bits",
+       "2 Tides"
+      ],
+      [
+       "Bedroll and blanket",
+       "1 Tide",
+       "1 Anchor"
+      ],
+      [
+       "A grappling hook",
+       "2 Tides",
+       "2 Anchors"
+      ],
+      [
+       "A craftsman's tool-roll",
+       "5 Tides",
+       "5 Anchors"
+      ],
+      [
+       "A waterskin",
+       "2 Bits",
+       "2 Tides"
+      ],
+      [
+       "A compass",
+       "(none)",
+       "25 Anchors"
+      ],
+      [
+       "A Highspire spyglass",
+       "(none)",
+       "100 Anchors"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Arms, armor, and firearms",
+    "paragraphs": [
+     "All proof make; the Smiths' Guild stamps every honest blade."
+    ],
+    "table": {
+     "headers": [
+      "Item",
+      "Price"
+     ],
+     "rows": [
+      [
+       "A dagger",
+       "2 Anchors"
+      ],
+      [
+       "A spear or boarding pike",
+       "1 Anchor"
+      ],
+      [
+       "A boarding axe",
+       "5 Anchors"
+      ],
+      [
+       "A cutlass",
+       "10 Anchors"
+      ],
+      [
+       "A soldier's sword",
+       "15 Anchors"
+      ],
+      [
+       "A good sword",
+       "20 to 100 Anchors and up"
+      ],
+      [
+       "A Tarvan horn-bow",
+       "50 Anchors"
+      ],
+      [
+       "A crossbow",
+       "25 Anchors"
+      ],
+      [
+       "A musket",
+       "60 to 120 Anchors"
+      ],
+      [
+       "A Free City pistol",
+       "80 to 150 Anchors"
+      ],
+      [
+       "An Aurelion fine-work pistol",
+       "200 Anchors and up"
+      ],
+      [
+       "Powder and shot for twenty",
+       "3 Anchors"
+      ],
+      [
+       "A leather or padded jerkin",
+       "5 to 10 Anchors"
+      ],
+      [
+       "A mail shirt",
+       "50 Anchors"
+      ],
+      [
+       "A breastplate",
+       "150 to 400 Anchors"
+      ],
+      [
+       "A full harness of plate",
+       "1,000 Anchors and up: a ship is cheaper"
+      ],
+      [
+       "Silvering a blade",
+       "100 Anchors, and climbing every year"
+      ]
+     ],
+     "caption": ""
+    }
+   },
+   {
+    "title": "Magic, Krysta, and the Registry's tenth",
+    "paragraphs": [
+     "Every legal sale of Krysta or of a paid working carries the Registry's tenth: one Tide in every Anchor, with papers. Without papers, it is dark glass or bright work, and the price changes.",
+     "The rule of the market: magic is never a catalog."
+    ],
+    "list": [
+     "A market town has one or two worked pieces for sale, if any, and the seller will know exactly how rare that makes them.",
+     "A regional city has a handful, through a licensed refiner or a Lodge Quartermaster.",
+     "Goldwind has dozens, through the University-licensed refiners, and anything short of the truly legendary can be found there by someone who asks the right questions of the right people.",
+     "Everything else is bought from a dead Hunter's kin, found in a wreck, or won at the Quiet Auction."
+    ],
+    "table": {
+     "headers": [
+      "Thing",
+      "Price"
+     ],
+     "rows": [
+      [
+       "A thumb of raw Krysta (licensed broker only)",
+       "2 to 10 Anchors"
+      ],
+      [
+       "A small refined battery (holds a first-circle working for days)",
+       "30 Anchors"
+      ],
+      [
+       "A worked battery (holds for weeks)",
+       "100 Anchors"
+      ],
+      [
+       "A refined focus",
+       "50 to 300 Anchors"
+      ],
+      [
+       "A masterpiece stone",
+       "1,000 Anchors and up; seldom sold in the open"
+      ],
+      [
+       "A charm: a small working that lasts (a cup that keeps warm, a lantern that never gutters)",
+       "50 to 100 Anchors"
+      ],
+      [
+       "A lesser working",
+       "100 to 500 Anchors"
+      ],
+      [
+       "A greater working",
+       "500 to 5,000 Anchors"
+      ],
+      [
+       "A masterwork",
+       "500 to 5,000 Orsals; almost never for open sale"
+      ],
+      [
+       "A named work",
+       "Not for sale. Wars are fought over them"
+      ],
+      [
+       "A registered caster's working, first circle",
+       "10 Anchors"
+      ],
+      [
+       "Second circle",
+       "25 Anchors"
+      ],
+      [
+       "Third circle",
+       "60 Anchors"
+      ],
+      [
+       "Fourth circle and above",
+       "By contract and a Registry permit; 100 Anchors and up"
+      ],
+      [
+       "A Small Way",
+       "Free. A way for a way"
+      ]
+     ],
+     "caption": ""
+    }
    }
   ],
   "source": "Kalvatar Library · 175 EC",
