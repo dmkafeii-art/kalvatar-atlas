@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "azura-blackbeak-the-siren-of-the-seas": ["folk", "Azura Blackbeak sings an order at dawn aboard the Banshee’s Call.", "Azura Pico Negro canta una orden al amanecer a bordo de la Llamada de la Plañidera.", "azura-blackbeak-dawn-order-v1"],
+ "hrothgar-icevein": ["folk", "Hrothgar Icevein leads his crew across the sea ice ahead of the Frozen Crown.", "Hrothgar Vena de Hielo guía a su tripulación por el hielo marino frente a la Corona Helada.", "hrothgar-icevein-frozen-crown-v1"],
+ "captain-umbrel": ["folk", "Captain Umbrel stands beside a lantern whose flame has dwindled to a blue bead.", "El capitán Umbrel está junto a un farol cuya llama se ha reducido a un punto azul.", "captain-umbrel-fading-lantern-v2"],
+ "guilds-of-the-congress": ["scenes", "The Stillwrights hold their spring debate in a stillhouse beside a Goldwind canal.", "El gremio de destiladores celebra su debate de primavera en una destilería junto a un canal de Goldwind.", "guilds-of-the-congress-stillwrights-v1"],
  "silverfin-davin": ["folk", "Silverfin Davin laughs with his crew aboard the Ocean’s Grace.", "Davin, Aleta de Plata, se ríe con su tripulación a bordo de la Gracia del Océano.", "silverfin-davin-sunlit-laugh-v2"],
  "arcturus-ironheart": ["folk", "Arcturus Ironheart inspects a mechanism at Hollowkey with the Ironclad moored behind him.", "Arcturus Corazón de Hierro inspecciona un mecanismo en Cayo Hueco, con el Blindado amarrado detrás.", "arcturus-ironheart-hollowkey-shipyard-v1"],
  "kizur-malekium": ["folk", "Kizur keeps a distant sail in sight at dusk aboard the Darthmaw.", "Kizur mantiene a la vista una vela lejana al anochecer a bordo del Darthmaw.", "kizur-darthmaw-dusk-watch-v1"],
