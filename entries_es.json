@@ -28731,18 +28731,79 @@
  "crimson-legion": {
   "gloss": "The Crimson Legion",
   "subtitle": "Los estandartes sobre Golgarma",
-  "summary": "Exsoldados fanáticos atrincherados en las ruinas orka de Golgarma, juramentados a purgar las islas, que adoran a la Madre Escarlata, con cuernos y velo.",
+  "summary": "El movimiento armado más organizado y más peligroso del sur: ex Cazadores, ex Armada, desertores y creyentes verdaderos en las ruinas orka de Golgarma, jurados para purgar las islas, arrodillados ante una mujer con cuernos y velo a la que llaman la Madre Escarlata.",
   "title": "La Legión Carmesí",
-  "facts": [],
+  "epigraph": {
+   "quote": "Les dijeron que el sur estaba salvado. Mírate las manos, hermano, y dime para quién lo salvaron.",
+   "by": "un reclutador de la Legión, en el muelle de Puerto Sur"
+  },
+  "facts": [
+   [
+    "Base",
+    "las ruinas orka de Golgarma"
+   ],
+   [
+    "Tiene",
+    "la Garganta de Golgarma, desde el 175 EC"
+   ],
+   [
+    "Adora",
+    "la [[Madre Escarlata|Scarlet Mother]]"
+   ],
+   [
+    "Colores",
+    "carmesí, de la cabeza a los pies"
+   ],
+   [
+    "Su pesadilla",
+    "la [[Ira Esmeralda|Emerald Wrath]], la 7.ª Flota"
+   ]
+  ],
   "sections": [
    {
     "title": "Panorama",
     "paragraphs": [
-     "La [[Legión Carmesí|Crimson Legion]] son exsoldados fanáticos atrincherados en Golgarma, juramentados a \"purgar\" las islas.",
-     "Adoran a una diosa con cuernos y velo a la que llaman la [[Madre Escarlata|Scarlet Mother]].",
-     "Desde el 175 EC tienen la Garganta de Golgarma, la gran escalera orka hacia la oscuridad.",
-     "Sus incursiones empujan al norte de Golgarma cada temporada. La [[Ira Esmeralda|Emerald Wrath]] pidió otra escuadra; el [[Consejo|Council]] lo está \"revisando\".",
-     "Son la pesadilla de siempre de la Ira Esmeralda, y la Ira es la de ellos."
+     "La [[Legión Carmesí|Crimson Legion]] es el más organizado y el más peligroso de los movimientos armados del sur, una fuerza paramilitar de ex Cazadores, ex Armada, desertores y creyentes verdaderos. Tiene las ruinas orka de Golgarma y quiere purgar a la fuerza la corrupción de Kalvatar.",
+     "Sus soldados no son, casi ninguno, malvados. Creen que luchan por la libertad, y muchos llegaron a la [[Legión|Legion]] porque nadie más los quería. Eso es lo que la vuelve terrible: gente sincera, bien armada y segura de tener razón."
+    ]
+   },
+   {
+    "title": "Quién marcha bajo el rojo",
+    "paragraphs": [
+     "La Legión toma a la gente que el resto del sur tiró: thralls liberados sin adónde ir, tiflin echados de las colonias, desertores con precio por su cabeza, [[Cazadores|Hunters]] a los que les quitaron la insignia, y los hijos de las familias arruinadas por las servidumbres de la [[Compañía Casacarta|Charterhouse Company]]. Les da de comer, los arma y les da un nombre.",
+     "Hace la instrucción como la Armada de la que en parte salió, y pelea como los Cazadores de los que en parte salió. Sus oficiales conservan sus rangos viejos sin las casacas viejas."
+    ]
+   },
+   {
+    "title": "La Madre Escarlata",
+    "paragraphs": [
+     "La Legión se arrodilla ante una mujer con cuernos y cola que anda velada de carmesí. Su evangelio es la liberación de los marginados y los despreciados, y para un movimiento lleno de descartados no es mentira: ella lo dice en serio, y su gente lo nota.",
+     "La ven en Golgarma, y casi en ningún otro lugar. Su sacerdote de guerra, el [[Abad Rojo|Red Abbot]], dirige los ritos rojos de la Legión, y por esos ritos la gente decente del sur hoy lleva el rojo solo como detalle. El carmesí de la cabeza a los pies es de la Legión, y todos lo saben."
+    ]
+   },
+   {
+    "title": "La Garganta de Golgarma",
+    "paragraphs": [
+     "Desde el 175 EC la Legión tiene la Garganta de Golgarma, la gran escalera orka que baja a la ciudad ahogada de Nadhûr, tan ancha que una columna puede bajarla en formación. La [[Novena Pala|Ninth Shovel]] trabajó la Garganta durante años. La Legión la tomó este año, por razones que no ha explicado, y puso guardias en cada rellano.",
+     "Sus incursiones empujan al norte de Golgarma cada temporada. La Ira Esmeralda, la 7.ª Flota de la Armada, la pelea río arriba y río abajo con cañoneras en lo verde, y pidió una segunda escuadra. El [[Consejo|Council]] lo está revisando."
+    ]
+   },
+   {
+    "title": "Moneda y armas",
+    "paragraphs": [
+     "La Legión paga bien, y con monedas limadas para que nadie vea de quién era la cara. Compra armas a dos y tres veces el precio legal, importadas de la Ciudad Libre y desviadas de Aurelion, y [[vidrio oscuro|dark glass]] cuando lo consigue. De dónde sale el dinero, los soldados no preguntan.",
+     "La Novena Pala le vende lo que sube de las ruinas. La [[Llama Sagrada|Sacred Flame]], los [[Recuperadores|Reclaimers]] y los demás movimientos del sur no quieren tener nada que ver con ella."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Un desertor de la Legión quiere pasaje al norte y jura que la Madre Escarlata cojea las mañanas frías. Alguien pagó para que nunca llegue a la [[Frontera|Frontier]].",
+     "La Ira Esmeralda necesita un grupo que explore el rellano de arriba de la Garganta antes de que sus cañoneras suban el río.",
+     "Un reclutador de la Legión está trabajando el muelle de [[Puerto Sur|Southhaven]], y tres de los peones del grupo desaparecieron desde que llegó.",
+     "Un sargento sincero de la Legión salvó a un pueblo de una red de esclavistas, y ahora el pueblo iza el rojo. El Consejo quiere el estandarte abajo.",
+     "Alguien tiene que averiguar qué encontró la Legión al fondo de la escalera."
     ]
    },
    {
@@ -30815,13 +30876,36 @@
  "the-shroud": {
   "title": "La Mortaja",
   "subtitle": "La silla vacía",
-  "summary": "La quinta silla del Alto Mando de la Armada está oficialmente vacía. Los muelles dicen que en ella se sienta alguien a quien llaman la Mortaja.",
+  "summary": "La quinta silla del Alto Mando de la Armada está vacía, oficialmente. Los muelles dicen que ahí se sienta alguien al que llaman la Mortaja, y que las Casacas Negras le responden.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
      "El Alto Mando de la Armada tiene una silla que está oficialmente vacía.",
      "Los muelles dicen que no lo está. A quien se sienta en ella lo llaman la [[Mortaja|Shroud]], y lo dicen en voz baja. Nadie que haya servido en el [[Almirantazgo|Admiralty]] dice el nombre."
+    ]
+   },
+   {
+    "title": "Las Casacas Negras",
+    "paragraphs": [
+     "Las Casacas Negras de la Armada, la Hoja de Ébano, son sus fuerzas especiales: espionaje, infiltración y muertes selectivas, con el lema *La fuerza da la razón*. Una Casaca Negra está por debajo de una [[Casaca Blanca|White Coat]], pero en una misión autorizada puede pasar por encima de cualquier orden contraria.",
+     "Los muelles dicen que la Mortaja es la eminencia gris de la Hoja de Ébano, el que autoriza esas misiones. [[Uha la Sonriente|Smiling Uha]], la verdugo de la Armada, es Casaca Negra y no dice nada al respecto, cosa que los muelles toman como una respuesta."
+    ]
+   },
+   {
+    "title": "Lo que notan los muelles",
+    "paragraphs": [
+     "Llegan órdenes que ningún almirante firmó. Un barco zarpa sin lista y vuelve con menos tripulantes. Una carta despachada en [[Ventoro|Goldwind]] nunca le llega al hombre al que iba dirigida. Nada se le puede achacar a nadie, y esa es la idea.",
+     "Los capitanes que han conocido a la Mortaja, si es que alguno la conoció, describen a un hombre callado con una casaca sencilla que sabía el nombre de su barco antes de que se lo dijeran."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Un teniente de las Casacas Negras le pide al grupo que entregue un paquete sellado en una silla donde no se sienta nadie.",
+     "Un capitán quiere saber quién anuló sus órdenes el mes pasado. La respuesta es un nombre que nadie va a escribir.",
+     "Al grupo lo vieron en un lugar donde no tenía que estar. Un hombre sencillo con una casaca sencilla quiere hablar un momento."
     ]
    },
    {
@@ -30838,15 +30922,27 @@
   ],
   "facts": [
    [
-    "Sede",
-    "La silla vacía del [[Alto Mando|High Command]]"
+    "Asiento",
+    "la silla vacía del [[Alto Mando|High Command]]"
+   ],
+   [
+    "Rama, según los muelles",
+    "las [[Casacas Negras|Black Coats]], la [[Hoja de Ébano|Ebon Blade]]"
+   ],
+   [
+    "Nombre",
+    "ninguno que alguien diga en voz alta"
    ]
   ],
   "gloss": "The Shroud",
   "aliases": [
    "Mortaja",
    "la Mortaja"
-  ]
+  ],
+  "epigraph": {
+   "quote": "Nadie firma una orden con ese nombre. A nadie le hace falta.",
+   "by": "un escribiente retirado del Almirantazgo"
+  }
  },
  "dastan-graylock": {
   "title": "Dastan Mechagrís",
@@ -33160,14 +33256,56 @@
  "veyren-quill": {
   "title": "Veyren Quill",
   "subtitle": "El intermediario contrabandista de las islas",
-  "summary": "Veyren es capaz de hacer que un comentario mordaz suene a invitación a sentarse.",
+  "summary": "El intermediario contrabandista más encantador de las islas, que se mueve entre todas las bandas de la Resaca y no pertenece a ninguna. Si algo tiene que ir adonde no debe, Quill conoce a alguien; si algo desapareció, Quill ya sabe dónde está.",
   "sections": [
    {
-    "title": "En las islas del sur",
+    "title": "En Bocapizarra",
     "paragraphs": [
-     "Veyren se mueve con soltura por los bajos fondos de [[Bocapizarra|Slatemouth]], donde conoció a Agari y sus compañeros. Su trato con la emisaria contrasta con la compañía noble de la mascarada: se permite picarla con bromas aunque su nombre lleve el peso de la Casa Alastor."
+     "Rápido para el chiste y como en su casa en el bajo mundo de [[Bocapizarra|Slatemouth]], Quill conoció a Agari, la enviada de la Casa Alastor, y a sus compañeros mientras estaban en la ciudad, y disfrutó especialmente de burlarse de la enviada.",
+     "Poca gente en las islas bromea con alguien que lleva el nombre de la [[Casa de la Rosa|Rose House]]. Quill lo hace como si no se diera cuenta, y esa es la idea."
+    ]
+   },
+   {
+    "title": "Lo que hace Quill",
+    "paragraphs": [
+     "Quill no lleva carga y no roba. Sabe quién lo hace, qué quiere y qué aceptaría a cambio. Se mueve entre todas las bandas de la [[Resaca|Undertow]] y no pertenece a ninguna, y a todas les resulta lo bastante útil como para no soltarlo.",
+     "En el mar trata con reliquias, perlas y secretos, los mismos bienes con los que tratan la [[Subasta Callada|Quiet Auction]] y los [[Nacidos a la Deriva|Driftborn]], y se habla con las dos."
+    ]
+   },
+   {
+    "title": "Los modales del intermediario",
+    "paragraphs": [
+     "Quill cumple el [[Código|Code]] de la Resaca con más cuidado que la mayoría de los que lo juraron. No pone nada en papel, nunca hace negocios junto a un fuego del alba, y un trato que cierra se cumple. No le vende a nadie a la [[Inquisición|Inquisition]], a ningún precio, y lo dice.",
+     "Sabe hacer que un comentario cortante suene a invitación a sentarse, y casi siempre lo es."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Algo que el grupo perdió apareció en un puerto que nunca ha visitado. Quill sabe dónde, y primero quiere un favor.",
+     "Quill necesita que lleve una carga gente a la que ninguna banda conozca de vista.",
+     "Dos bandas creen que Quill le vendió a la otra su ruta. A Quill le gustaría que el grupo averigüe quién lo hizo."
     ]
    }
+  ],
+  "epigraph": {
+   "quote": "Yo no robo cosas, querida. Les encuentro casa nueva.",
+   "by": "Veyren Quill, a una magistrada que le había preguntado"
+  },
+  "facts": [
+   [
+    "Oficio",
+    "intermediario contrabandista"
+   ],
+   [
+    "Pertenece a",
+    "a ninguna banda, y a todas"
+   ],
+   [
+    "Comercia con",
+    "reliquias, perlas y secretos"
+   ]
   ]
  },
  "beck": {
@@ -45002,6 +45140,387 @@
   ],
   "title": "La lista de precios"
  },
+ "tidecaller-corisande-lark": {
+  "gloss": "Tidecaller Corisande Lark",
+  "aliases": [
+   "Corisande Alondra"
+  ],
+  "subtitle": "La Llamamareas de la Puerta del Mar",
+  "summary": "La Llamamareas de la Concordia en la capilla de la Puerta del Mar, en el barrio del puerto de Ventoro: antes ayudante de cirujano de la Armada, práctica, buena y terca más allá de toda razón.",
+  "epigraph": {
+   "quote": "Quédate quieto. Puedes rezar cuando termine.",
+   "by": "la Llamamareas Corisande Alondra, acomodándole el brazo a un estibador"
+  },
+  "facts": [
+   [
+    "Capilla",
+    "la [[Puerta del Mar|Sea-Gate]], barrio del puerto de [[Ventoro|Goldwind]]"
+   ],
+   [
+    "Fe",
+    "la [[Concordia|Concord]]"
+   ],
+   [
+    "Edad",
+    "cuarenta y uno"
+   ],
+   [
+    "Antes",
+    "ayudante de cirujano de la Armada"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En la Puerta del Mar",
+    "paragraphs": [
+     "La capilla de la Puerta del Mar sirve al barrio del puerto: marineros, estibadores y ahogados. Su [[Llamamareas|Tidecaller]] aprendió el oficio en el sollado de una fragata de la Armada antes de aprender sus oraciones, y todavía acomoda un hueso más rápido de lo que lo bendice.",
+     "Es práctica y buena, y terca más allá de toda razón. El barrio del puerto le trae a sus enfermos y sus moribundos, y ella se sienta con ellos."
+    ]
+   },
+   {
+    "title": "La ayudante de cirujano",
+    "paragraphs": [
+     "Corisande aprendió su oficio en el sollado de una fragata, entre los heridos de una batalla en el mar, antes de aprender las oraciones de la Concordia. Todavía guarda en la capilla su viejo rollo de cuchillos de cirujano, y el barrio del puerto le trae primero sus huesos rotos y después sus curas.",
+     "Acompaña a los moribundos, toda la noche si hace falta toda la noche. El barrio del puerto dice que en nueve años nadie se ha muerto solo en la Puerta del Mar."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Un marinero al que la Llamamareas cuidaba desapareció del catre de la Puerta del Mar, y ella quiere que lo encuentren antes de que la fiebre empeore.",
+     "La Llamamareas le pide al grupo que lleve una carta suya, en mano, al alto consejo de la Concordia. No va a decir qué dice.",
+     "Alguien está vigilando la capilla de noche, y a ella le gustaría saber quién."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Llamamareas de la Puerta del Mar se quedó toda la noche con un marinero moribundo y salió blanca como la sal. No ha dicho qué le contó.” (una lavandera del barrio del puerto)",
+     "“Ha estado escribiéndole al alto consejo. Las cartas nunca llegan.” (un empleado del cofre de correo de Ventoro)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk95w7MgZWwgW1tadW1iaWRvfEh1bV1dKiogZW4gZWwgcGVjaG8gZGUgdW4gbWFyaW5lcm8gbW9yaWJ1bmRvLiBMZSBoYSBlc2NyaXRvIGRvcyB2ZWNlcyBhbCBhbHRvIGNvbnNlam8gZGUgbGEgW1tDb25jb3JkaWF8Q29uY29yZF1dOyBsb3MgW1tDYXNhY2FzIE5lZ3Jhc3xCbGFjayBDb2F0c11dIGFicmllcm9uIGxhcyBkb3MgY2FydGFzLiBMYSB0ZXJjZXJhIGxhIGxsZXZhIGVsbGEgbWlzbWEuIl19"
+   }
+  ],
+  "title": "Llamamareas Corisande Alondra"
+ },
+ "orc-tribes": {
+  "gloss": "Orc Tribes",
+  "subtitle": "Estandartes de guerra y ritos viejos",
+  "summary": "Casi todos los orcos de las islas son estibadores, arrieros y gente de pueblo. A las tribus de saqueo se las mantiene dispersas por los caminos de la Frontera y los accesos al Corazón, y están ganando fuerza en las Tierras Salvajes del Sur.",
+  "epigraph": {
+   "quote": "Digan los nombres. Todos. Después vamos.",
+   "by": "un jefe de guerra de los Colmillos de Brasa, ante un portón"
+  },
+  "facts": [
+   [
+    "Amenaza creciente",
+    "[[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Más saber",
+    "Los orcos y los semiorcos"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Donde se juntan los estandartes",
+    "paragraphs": [
+     "Por los caminos del norte y los accesos al [[Corazón Central|Central Heartland]], las guarniciones y las patrullas regulares mantienen dispersas a casi todas las partidas armadas de saqueo. En las Tierras Salvajes del Sur, algunas tribus han ganado guerreros, tomado cruces y obligado a poblados aislados a pagar tributo. Su fuerza cambia con la temporada y con qué jefes logran mantener juntos a sus seguidores."
+    ]
+   },
+   {
+    "title": "Ritos viejos",
+    "paragraphs": [
+     "Entre las tribus que ahora llaman la atención, los [[Colmillos de Brasa|Embertusks]] llevan brasas de un santuario más viejo que su antepasado más viejo registrado, mientras que las [[Calaveras de Junco|Reedskulls]] ofrecen su primer botín a una presencia que dicen que vive bajo un túmulo ahogado. El [[Relato|Telling]] sobrevive en las dos, aunque cada una recita una cuenta distinta de lo que se les debe a los muertos."
+    ]
+   },
+   {
+    "title": "El Relato en la guerra",
+    "paragraphs": [
+     "Una tribu de saqueadores entra a la pelea con sus muertos detrás. El jefe de guerra recita los nombres de los muertos de la tribu, todo el linaje hasta la caída de los orka, y mientras los guerreros oyen los nombres no huyen.",
+     "Si matas al jefe de guerra, o tapas el recitado, una incursión que habría aguantado se rompe."
+    ]
+   },
+   {
+    "title": "No todos los orcos",
+    "paragraphs": [
+     "La mayoría de los orcos de las islas son estibadores, arrieros, marineros y gente de pueblo, y les molesta que los tomen por saqueadores. Un arriero de la [[Frontera|Frontier]] con anillos en los colmillos y un Relato propio se lo explicará a un desconocido, con detalle, y tendrá razón.",
+     "Las tribus saqueadoras son la excepción, y en el sur están creciendo."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Un pueblo en un cruce de río les paga a las Calaveras de Junco con clavos desde hace tres años y ya no le quedan.",
+     "Una olla de brasas de los Colmillos de Brasa humea al pie del portón de una misión. La respuesta tiene que llegar antes de que se apague.",
+     "Un estibador orco de [[Puerto Sur|Southhaven]] le pide al grupo que traiga de vuelta a su primo de los Colmillos de Brasa antes de que el primo se gane un nombre de hazaña del que se arrepienta."
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhcyBbW1RyaWJ1cyBxdWUgUmVjdWVyZGFufFJlbWVtYmVyaW5nIFRyaWJlc11dKiogc2FiZW4gZWwgbm9tYnJlIGRlIGxhIFtbTm92aWEgZGVsIE1hcnxTZWEtQnJpZGVdXSB5IGxvIHF1ZSBoaXpvLiBIcmFza2EgW1tWb3RvcGllZHJhfFN0b25ldm93XV0gZW5zZcOxYSBxdWUgZWwgaW1wZXJpbyBjYXnDsyBwb3JxdWUgbGxldsOzIGxhcyBtw6FzY2FyYXMsIHkgZW50aWVycmEgY2FkYSB1bmEgcXVlIGVuY3VlbnRyYS4gVXpnb3IgZGUgbGEgW1tGcmVudGUgRGVzbnVkYXxCYXJlIEJyb3ddXSBidXNjYSBsYSBtw6FzY2FyYSBkZSBNYXJhZGFuYXNoLCB5IGF2ZXJpZ3XDsyBkw7NuZGUgZXN0w6EuIiwgIioqTGEgW1tDdWVudGEgZGUgbG9zIEN1ZXJub3N8Q291bnQgb2YgSG9ybnNdXS4qKiBMb3MgZGFpbW9uZXMgc3ViZW4gaGFjaWEgbGEgZGl2aW5pZGFkIHNvbHRhbmRvIGN1ZXJub3MuIExvcyBkZSBtdWNob3MgY3Vlcm5vcyBzb24gbG9zIG3DoXMgZMOpYmlsZXMsIGxvcyBkZSB1biBzb2xvIGN1ZXJubyBzb24gUHLDrW5jaXBlcywgeSBlbCBwcmltZXJvIHF1ZSBzdWVsdGUgc3Ugw7psdGltbyBjdWVybm8gc2Ugdm9sdmVyw6EgdW4gZGlvcy4gTmluZ3VubyBsbyBoYSBoZWNobyB0b2RhdsOtYS4gTG9zIG9ya2Egc2lydmllcm9uIGEgZGllY2lzw6lpcywgbG9zIFtbUGFkcmVzIGRlIGxhcyBNw6FzY2FyYXN8TWFza2ZhdGhlcnNdXSwgeSBjYWRhIHVubyB0aWVuZSB1bmEgbcOhc2NhcmEuIiwgIioqQ2luY28gbcOhc2NhcmFzIHNlIHB1ZWRlbiBlbmNvbnRyYXIuKiogTGEgbcOhc2NhcmEgZGUgZ3VlcnJhIGRlIE1hcmFkYW5hc2ggZXN0w6EgZW4gZWwgc2Fsw7NuIGRlbCB0cm9ubyBtw6FzIGhvbmRvIGJham8gR29sZ2FybWEuIExhIG3DoXNjYXJhIHNvbnJpZW50ZSBkZSBEYW1vbnVzIHRvZGF2w61hIHNlIGxsZXZhIHB1ZXN0YSwgZW4gdW4gdHJvbm8gYWhvZ2FkbyBkZSBOYWRow7tyLiBMYSBtw6FzY2FyYSBkZSBoaWVycm8gZGUgTXVuZHVzIGVzdMOhIGVuIGxhIGNhcmEgZGUgdW4gZXNjbGF2aXN0YSBxdWUgc2UgaGFjZSBsbGFtYXIgZWwgW1tQYWRyZSBkZSBsYXMgQ2FkZW5hc3xDaGFpbmZhdGhlcl1dIHkgbm8gc2UgbGEgcHVlZGUgcXVpdGFyLiBMYSBtw6FzY2FyYSBxdWUgc29ucsOtZSBkZSBCcmlra28gc2UgaGEgdmVuZGlkbyBjdWF0cm8gdmVjZXMgZW4gbGEgW1tTdWJhc3RhIENhbGxhZGF8UXVpZXQgQXVjdGlvbl1dLCB5IGEgY2FkYSBjb21wcmFkb3IgbG8gdHJhaWNpb25hcm9uIGFudGVzIGRlIHVuIGHDsW8uIExhIG3DoXNjYXJhIGRlIFppa2FuaXRyYXogbm8gZXN0w6EgZW4gbmluZ3VuYSBwYXJ0ZSwgeSBzZSBsYSB2ZSBjZXJjYSBkZSBsYXMgW1tCb2NhcyBIdWVjYXN8SG9sbG93LW1vdXRoc11dLiJdfQ=="
+   }
+  ],
+  "title": "Las tribus orcas"
+ },
+ "embertusks": {
+  "gloss": "Embertusks",
+  "subtitle": "Las brasas bajo la cresta negra",
+  "summary": "Una tribu orca de las Tierras Salvajes del Sur que lleva brasas sagradas a la batalla y saquea los caminos debajo de su santuario.",
+  "epigraph": {
+   "quote": "La olla está encendida. Tienen hasta que se apague.",
+   "by": "un jefe de guerra de los Colmillos de Brasa, ante un portón"
+  },
+  "facts": [
+   [
+    "Territorio",
+    "Crestas secas y caminos de valle"
+   ],
+   [
+    "Señal",
+    "Brasas encendidas en ollas de barro con tapa"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El hogar enterrado",
+    "paragraphs": [
+     "Los [[Colmillos de Brasa|Embertusks]] dicen que su santuario ya ardía cuando el primer antepasado lo encontró bajo una cresta partida. Llevan sus brasas en ollas de barro con tapa. Un jefe de guerra pone una al pie de una puerta antes de exigir tributo, y los guerreros esperan la respuesta mientras la olla humea."
+    ]
+   },
+   {
+    "title": "El camino de la cresta",
+    "paragraphs": [
+     "Han sumado bandas más chicas a sus filas ofreciéndoles acceso al santuario y una parte del ganado que suben de los caminos de abajo. Algunos ancianos quieren que la tribu defienda la cresta. Los jefes de guerra más jóvenes empujan más abajo por los valles, donde un cruce capturado puede dejar más que una granja quemada."
+    ]
+   },
+   {
+    "title": "En la pelea",
+    "paragraphs": [
+     "Los portadores de brasas pelean con mazos pesados cuyas cabezas van rellenas con las brasas del santuario, y no sienten el fuego como lo siente el resto. Cuando una pelea se da vuelta, uno de ellos tira una olla de brasas en lo más tupido del enemigo.",
+     "Como toda tribu saqueadora, pelean con el [[Relato|Telling]] a la espalda. Mientras oyen a su jefe de guerra recitar los nombres de sus muertos, no se quiebran."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "El grupo llega a una granja justo cuando ponen una olla de los Colmillos de Brasa en su portón.",
+     "Un anciano de los Colmillos de Brasa quiere que alguien detenga a los jefes de guerra jóvenes antes de que traigan a la [[Ira Esmeralda|Emerald Wrath]] valle arriba, y no puede dejarse ver pidiéndolo.",
+     "Alguien robó una olla de brasas del santuario. La tribu la quiere de vuelta, y no le importa quién se ponga en medio."
+    ]
+   }
+  ],
+  "title": "Los Colmillos de Brasa"
+ },
+ "reedskulls": {
+  "gloss": "Reedskulls",
+  "subtitle": "Lo que duerme bajo el túmulo ahogado",
+  "summary": "Una tribu orca que se extiende por los humedales de las Tierras Salvajes del Sur, donde reclama los cruces y cobra tributo en hierro.",
+  "epigraph": {
+   "quote": "En las aguas bajas decimos sus nombres, y responde con sus voces.",
+   "by": "una anciana de las Calaveras de Junco"
+  },
+  "facts": [
+   [
+    "Territorio",
+    "Humedales y cruces de río"
+   ],
+   [
+    "Señal",
+    "Calaveras atadas con juncos"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El túmulo ahogado",
+    "paragraphs": [
+     "Las [[Calaveras de Junco|Reedskulls]] atan juncos alrededor de calaveras de animales y las cuelgan sobre los canales que reclaman. Con el agua más baja vadean hasta un túmulo ahogado y hunden una ofrenda de hierro. Sus ancianos dicen que algo de abajo aprendió el sonido de los nombres de sus antepasados y todavía contesta cuando el agua está baja."
+    ]
+   },
+   {
+    "title": "Los cruces",
+    "paragraphs": [
+     "La tribu ha tomado más cruces a medida que creció. Las partidas de las Calaveras de Junco cortan las sogas de los transbordadores y se llevan los botes de los pueblos que rechazan sus exigencias. Prefieren el tributo en clavos, herramientas y hojas, y cada botín renueva la disputa sobre cuánto forjar y cuánto darle a la cosa de abajo."
+    ]
+   },
+   {
+    "title": "En la pelea",
+    "paragraphs": [
+     "Los guardianes del cruce pelean desde el agua. Pueden aguantar la respiración lo que tarda un bote en pasar a la deriva sobre ellos, y esperan en los juncos hasta que pasa. Un bote que cruza un canal de las Calaveras de Junco sin pagar se suelta desde abajo.",
+     "Como toda tribu saqueadora, pelean con el [[Relato|Telling]] a la espalda, y no se quiebran mientras oyen los nombres de sus muertos."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Cortaron la soga de una balsa en un cruce, y la hija del balsero iba en el bote.",
+     "Las Calaveras de Junco quieren que una ofrenda de hierro la lleve al túmulo ahogado alguien que no sea de la tribu. No van a decir por qué.",
+     "Una erudita pagó por una zambullida al túmulo en las aguas más bajas del año."
+    ]
+   }
+  ],
+  "title": "Las Calaveras de Junco"
+ },
+ "ironfang-warband": {
+  "gloss": "Ironfang Warband",
+  "subtitle": "El primer mordisco es de Kharveth",
+  "summary": "Una banda jurada que lleva dientes de hierro y le da la bienvenida al Hambre en pleno saqueo.",
+  "epigraph": {
+   "quote": "El primer mordisco es suyo. El resto es nuestro.",
+   "by": "un jefe de los Colmillo de Hierro"
+  },
+  "facts": [
+   [
+    "Lealtad",
+    "Jurada a Kharveth"
+   ],
+   [
+    "Señal",
+    "Dientes de hierro en un cordón"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Hierro en la boca",
+    "paragraphs": [
+     "Los guerreros [[Colmillo de Hierro|Ironfang]] se ponen fundas de hierro atadas con alambre sobre los dientes rotos. Sus jefes llevan en un cordón las fundas de sus predecesores y solo se las entregan a un sucesor que haya sobrevivido al Hambre. Sus estandartes muestran los dientes de Kharveth vueltos hacia adentro."
+    ]
+   },
+   {
+    "title": "El corral abierto",
+    "paragraphs": [
+     "Cuando un guerrero empieza a cambiar, los sacerdotes sueltan el ganado y llaman al resto de la banda a comer. Los Colmillo de Hierro cuentan a cada [[Pedernal|Flint]] que se levanta de un saqueo así como una voz nueva de Kharveth. También recuerdan los nombres de los saqueos de los que nadie volvió."
+    ]
+   },
+   {
+    "title": "En la pelea",
+    "paragraphs": [
+     "Un Colmillo de Hierro pelea con un mayal y un mordisco con casquillos de hierro que desgarra donde el de un gnoll común solo cortaría. Cuando el Hambre se agita en la banda, un Colmillo de Hierro no la pelea. La recibe.",
+     "Ese es el peligro y también la oportunidad. Una banda que dejó entrar el Hambre se lanza contra lo que tenga más cerca cuando el enemigo queda fuera de alcance, sea amigo o no."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Soltaron y masacraron un rebaño en una granja de las [[Tierras de Huesos|Bonewilds]], y los granjeros saben lo que eso significa.",
+     "Le robaron a un jefe de los Colmillo de Hierro su cordel de casquillos de hierro, y la banda va a destrozar la región para recuperarlo.",
+     "Una [[Logia|Lodge]] quiere pruebas de que una banda de los Colmillo de Hierro cruzó el estrecho hacia la [[Frontera|Frontier]]."
+    ]
+   }
+  ],
+  "title": "La Banda de Guerra Colmillo de Hierro"
+ },
+ "ashmaws": {
+  "gloss": "Ashmaws",
+  "subtitle": "Las mandíbulas bajo la ceniza",
+  "summary": "Los devotos errantes de Kharveth se marcan el hocico con ceniza y buscan los saqueos que anuncian sus Pedernales.",
+  "epigraph": {
+   "quote": "El Pedernal vio la puerta. Vamos a la puerta.",
+   "by": "un devoto de las Fauces de Ceniza"
+  },
+  "facts": [
+   [
+    "Lealtad",
+    "[[Jurados|Sworn]] a Kharveth"
+   ],
+   [
+    "Señal",
+    "Ceniza frotada en el hocico"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El rastro de ceniza",
+    "paragraphs": [
+     "Las [[Fauces de Ceniza|Ashmaws]] llevan tinajas de barro con ceniza de los fuegos de saqueos anteriores. Antes de marchar se la frotan en el hocico y dejan la huella de una mandíbula en el polvo detrás de ellos. Un [[Pedernal|Flint]] elige su destino a partir de visiones de lugares que nunca han visto."
+    ]
+   },
+   {
+    "title": "Lo que recuerdan los sacerdotes",
+    "paragraphs": [
+     "Han cruzado la tierra seca por un granero que ofrecía poco botín, y después pasaron a la vista de una caravana rica sin seguirla. Sus sacerdotes dijeron que habían visto la puerta del granero en una visión compartida. Los sobrevivientes del saqueo recordaron que las Fauces de Ceniza llamaban por su nombre a alguien que estaba adentro."
+    ]
+   },
+   {
+    "title": "En la pelea",
+    "paragraphs": [
+     "Antes de una incursión, el Pedernal de las Fauces de Ceniza nombra a una persona del lugar adonde van, y todos los devotos de la banda van primero por esa. Un grupo que se entera del nombre puede proteger al que fue nombrado, o usarlo de carnada.",
+     "Pelean con hachas de mano y a mordiscos, y el Hambre los toma tan fácil como a cualquier banda jurada."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Una huella de mandíbula en el polvo afuera de un pueblo. A alguien de adentro están por llamarlo por su nombre.",
+     "Una banda de las Fauces de Ceniza dejó pasar una caravana rica y marcha hacia un granero vacío. La [[Logia|Lodge]] quiere saber qué hay adentro.",
+     "Una sobreviviente de una incursión de las Fauces de Ceniza jura que los gnolls la llamaron por su nombre. Nunca ha estado en las [[Tierras de Huesos|Bonewilds]]."
+    ]
+   }
+  ],
+  "title": "Las Fauces de Ceniza"
+ },
+ "bonewatchers": {
+  "gloss": "Bonewatchers",
+  "subtitle": "La guardia en el borde de las llanuras blancas",
+  "summary": "Saqueadores No Jurados que protegen sus campamentos contra el Hambre y a veces mantienen tratos con las caravanas.",
+  "epigraph": {
+   "quote": "Paguen el peaje, sigan hasta el próximo pozo, y que su gente no se coma a nuestros muertos.",
+   "by": "un jefe vigilahuesos, a un jefe de caravana"
+  },
+  "facts": [
+   [
+    "Lealtad",
+    "[[No Jurados|Unsworn]]"
+   ],
+   [
+    "Señal",
+    "Estacas de hueso en pareja en el borde del campamento"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En el borde de los huesos",
+    "paragraphs": [
+     "Los [[Vigilahuesos|Bonewatchers]] acampan por el borde de las [[Tierras de Huesos|Bonewilds]], más allá de las grandes llanuras blancas. Un jefe puede aceptar sal, ganado o un rescate y garantizar el paso seguro hasta el próximo pozo. Sus centinelas recuerdan qué caravanas pagaron y cuáles trataron de rodearlos.",
+     "Lo que vigilan, dicen, son los huesos de Shakarr."
+    ]
+   },
+   {
+    "title": "Hacer la guardia de noche",
+    "paragraphs": [
+     "Después de un saqueo, parejas de vigías se sientan aparte del festín. A la primera señal de un cambio, alejan al afectado de los fuegos y le cierran el sendero detrás. Sus cantores nombran a los antepasados que le dieron la espalda a Kharveth, aunque no se ponen de acuerdo sobre hace cuánto fue la ruptura."
+    ]
+   },
+   {
+    "title": "En la pelea",
+    "paragraphs": [
+     "Los Vigilahuesos pelean con lanza y arco largo, y a un centinela vigilahuesos no se lo agarra dormido. Son los mejores de las Tierras de Huesos para ver las primeras señales del Hambre, en su gente o en cualquier otro.",
+     "Son saqueadores, pero cumplen sus tratos, y una caravana que les pagó es una caravana que van a defender."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Una caravana les pagó a los Vigilahuesos la temporada pasada y quiere saber por qué el jefe de esta temporada pide el doble.",
+     "Un centinela vigilahuesos necesita ayuda para alejar de los fuegos a un hermano afectado antes de que el frenesí se contagie.",
+     "Los [[Jurados|Sworn]] están cazando un campamento vigilahuesos. Un jefe vigilahuesos le ofrece al grupo paso seguro por un año a cambio de un aviso."
+    ]
+   }
+  ],
+  "title": "Los Vigilahuesos"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -48142,132 +48661,6 @@
   ],
   "title": "Las bandas de guerra gnoll"
  },
- "orc-tribes": {
-  "gloss": "Orc Tribes",
-  "subtitle": "Estandartes de guerra y ritos viejos",
-  "summary": "Casi todos los orcos de las islas son estibadores, arrieros y gente de pueblo. A las tribus de saqueo se las mantiene dispersas por los caminos de la Frontera y los accesos al Corazón, y están ganando fuerza en las Tierras Salvajes del Sur.",
-  "facts": [
-   [
-    "Amenaza creciente",
-    "[[Tierras Salvajes del Sur|Southern Wilds]]"
-   ],
-   [
-    "Saber relacionado",
-    "Los orcos y los semiorcos"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Donde se juntan los estandartes",
-    "paragraphs": [
-     "Por los caminos del norte y los accesos al [[Corazón Central|Central Heartland]], las guarniciones y las patrullas regulares mantienen dispersas a casi todas las partidas armadas de saqueo. En las Tierras Salvajes del Sur, algunas tribus han ganado guerreros, tomado cruces y obligado a poblados aislados a pagar tributo. Su fuerza cambia con la temporada y con qué jefes logran mantener juntos a sus seguidores."
-    ]
-   },
-   {
-    "title": "Ritos viejos",
-    "paragraphs": [
-     "Entre las tribus que ahora llaman la atención, los [[Colmillos de Brasa|Embertusks]] llevan brasas de un santuario más viejo que su antepasado más viejo registrado, mientras que las [[Calaveras de Junco|Reedskulls]] ofrecen su primer botín a una presencia que dicen que vive bajo un túmulo ahogado. El [[Relato|Telling]] sobrevive en las dos, aunque cada una recita una cuenta distinta de lo que se les debe a los muertos."
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhcyBbW1RyaWJ1cyBxdWUgUmVjdWVyZGFufFJlbWVtYmVyaW5nIFRyaWJlc11dKiogc2FiZW4gZWwgbm9tYnJlIGRlIGxhIFtbTm92aWEgZGVsIE1hcnxTZWEtQnJpZGVdXSB5IGxvIHF1ZSBoaXpvLiBIcmFza2EgW1tWb3RvcGllZHJhfFN0b25ldm93XV0gZW5zZcOxYSBxdWUgZWwgaW1wZXJpbyBjYXnDsyBwb3JxdWUgbGxldsOzIGxhcyBtw6FzY2FyYXMsIHkgZW50aWVycmEgY2FkYSB1bmEgcXVlIGVuY3VlbnRyYS4gVXpnb3IgZGUgbGEgW1tGcmVudGUgRGVzbnVkYXxCYXJlIEJyb3ddXSBidXNjYSBsYSBtw6FzY2FyYSBkZSBNYXJhZGFuYXNoLCB5IGF2ZXJpZ3XDsyBkw7NuZGUgZXN0w6EuIiwgIioqTGEgW1tDdWVudGEgZGUgbG9zIEN1ZXJub3N8Q291bnQgb2YgSG9ybnNdXS4qKiBMb3MgZGFpbW9uZXMgc3ViZW4gaGFjaWEgbGEgZGl2aW5pZGFkIHNvbHRhbmRvIGN1ZXJub3MuIExvcyBkZSBtdWNob3MgY3Vlcm5vcyBzb24gbG9zIG3DoXMgZMOpYmlsZXMsIGxvcyBkZSB1biBzb2xvIGN1ZXJubyBzb24gUHLDrW5jaXBlcywgeSBlbCBwcmltZXJvIHF1ZSBzdWVsdGUgc3Ugw7psdGltbyBjdWVybm8gc2Ugdm9sdmVyw6EgdW4gZGlvcy4gTmluZ3VubyBsbyBoYSBoZWNobyB0b2RhdsOtYS4gTG9zIG9ya2Egc2lydmllcm9uIGEgZGllY2lzw6lpcywgbG9zIFtbUGFkcmVzIGRlIGxhcyBNw6FzY2FyYXN8TWFza2ZhdGhlcnNdXSwgeSBjYWRhIHVubyB0aWVuZSB1bmEgbcOhc2NhcmEuIiwgIioqQ2luY28gbcOhc2NhcmFzIHNlIHB1ZWRlbiBlbmNvbnRyYXIuKiogTGEgbcOhc2NhcmEgZGUgZ3VlcnJhIGRlIE1hcmFkYW5hc2ggZXN0w6EgZW4gZWwgc2Fsw7NuIGRlbCB0cm9ubyBtw6FzIGhvbmRvIGJham8gR29sZ2FybWEuIExhIG3DoXNjYXJhIHNvbnJpZW50ZSBkZSBEYW1vbnVzIHRvZGF2w61hIHNlIGxsZXZhIHB1ZXN0YSwgZW4gdW4gdHJvbm8gYWhvZ2FkbyBkZSBOYWRow7tyLiBMYSBtw6FzY2FyYSBkZSBoaWVycm8gZGUgTXVuZHVzIGVzdMOhIGVuIGxhIGNhcmEgZGUgdW4gZXNjbGF2aXN0YSBxdWUgc2UgaGFjZSBsbGFtYXIgZWwgW1tQYWRyZSBkZSBsYXMgQ2FkZW5hc3xDaGFpbmZhdGhlcl1dIHkgbm8gc2UgbGEgcHVlZGUgcXVpdGFyLiBMYSBtw6FzY2FyYSBxdWUgc29ucsOtZSBkZSBCcmlra28gc2UgaGEgdmVuZGlkbyBjdWF0cm8gdmVjZXMgZW4gbGEgW1tTdWJhc3RhIENhbGxhZGF8UXVpZXQgQXVjdGlvbl1dLCB5IGEgY2FkYSBjb21wcmFkb3IgbG8gdHJhaWNpb25hcm9uIGFudGVzIGRlIHVuIGHDsW8uIExhIG3DoXNjYXJhIGRlIFppa2FuaXRyYXogbm8gZXN0w6EgZW4gbmluZ3VuYSBwYXJ0ZSwgeSBzZSBsYSB2ZSBjZXJjYSBkZSBsYXMgW1tCb2NhcyBIdWVjYXN8SG9sbG93LW1vdXRoc11dLiJdfQ=="
-   }
-  ],
-  "title": "Las tribus orcas"
- },
- "ironfang-warband": {
-  "gloss": "Ironfang Warband",
-  "subtitle": "El primer mordisco es de Kharveth",
-  "summary": "Una banda jurada que lleva dientes de hierro y le da la bienvenida al Hambre en pleno saqueo.",
-  "facts": [
-   [
-    "Lealtad",
-    "Jurada a Kharveth"
-   ],
-   [
-    "Señal",
-    "Dientes de hierro en un cordón"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Hierro en la boca",
-    "paragraphs": [
-     "Los guerreros [[Colmillo de Hierro|Ironfang]] se ponen fundas de hierro atadas con alambre sobre los dientes rotos. Sus jefes llevan en un cordón las fundas de sus predecesores y solo se las entregan a un sucesor que haya sobrevivido al Hambre. Sus estandartes muestran los dientes de Kharveth vueltos hacia adentro."
-    ]
-   },
-   {
-    "title": "El corral abierto",
-    "paragraphs": [
-     "Cuando un guerrero empieza a cambiar, los sacerdotes sueltan el ganado y llaman al resto de la banda a comer. Los Colmillo de Hierro cuentan a cada [[Pedernal|Flint]] que se levanta de un saqueo así como una voz nueva de Kharveth. También recuerdan los nombres de los saqueos de los que nadie volvió."
-    ]
-   }
-  ],
-  "title": "La Banda de Guerra Colmillo de Hierro"
- },
- "bonewatchers": {
-  "gloss": "Bonewatchers",
-  "subtitle": "La guardia en el borde de las llanuras blancas",
-  "summary": "Saqueadores No Jurados que protegen sus campamentos contra el Hambre y a veces mantienen tratos con las caravanas.",
-  "facts": [
-   [
-    "Lealtad",
-    "[[No Jurados|Unsworn]]"
-   ],
-   [
-    "Señal",
-    "Estacas de hueso en pareja en el borde del campamento"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "En el borde de los huesos",
-    "paragraphs": [
-     "Los [[Vigilahuesos|Bonewatchers]] acampan por el borde de las [[Tierras de Huesos|Bonewilds]], más allá de las grandes llanuras blancas. Un jefe puede aceptar sal, ganado o un rescate y garantizar el paso seguro hasta el próximo pozo. Sus centinelas recuerdan qué caravanas pagaron y cuáles trataron de rodearlos.",
-     "Lo que vigilan, dicen, son los huesos de Shakarr."
-    ]
-   },
-   {
-    "title": "Hacer la guardia de noche",
-    "paragraphs": [
-     "Después de un saqueo, parejas de vigías se sientan aparte del festín. A la primera señal de un cambio, alejan al afectado de los fuegos y le cierran el sendero detrás. Sus cantores nombran a los antepasados que le dieron la espalda a Kharveth, aunque no se ponen de acuerdo sobre hace cuánto fue la ruptura."
-    ]
-   }
-  ],
-  "title": "Los Vigilahuesos"
- },
- "ashmaws": {
-  "gloss": "Ashmaws",
-  "subtitle": "Las mandíbulas bajo la ceniza",
-  "summary": "Los devotos errantes de Kharveth se marcan el hocico con ceniza y buscan los saqueos que anuncian sus Pedernales.",
-  "facts": [
-   [
-    "Lealtad",
-    "[[Jurados|Sworn]] a Kharveth"
-   ],
-   [
-    "Señal",
-    "Ceniza frotada en el hocico"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "El rastro de ceniza",
-    "paragraphs": [
-     "Las [[Fauces de Ceniza|Ashmaws]] llevan tinajas de barro con ceniza de los fuegos de saqueos anteriores. Antes de marchar se la frotan en el hocico y dejan la huella de una mandíbula en el polvo detrás de ellos. Un [[Pedernal|Flint]] elige su destino a partir de visiones de lugares que nunca han visto."
-    ]
-   },
-   {
-    "title": "Lo que recuerdan los sacerdotes",
-    "paragraphs": [
-     "Han cruzado la tierra seca por un granero que ofrecía poco botín, y después pasaron a la vista de una caravana rica sin seguirla. Sus sacerdotes dijeron que habían visto la puerta del granero en una visión compartida. Los sobrevivientes del saqueo recordaron que las Fauces de Ceniza llamaban por su nombre a alguien que estaba adentro."
-    ]
-   }
-  ],
-  "title": "Las Fauces de Ceniza"
- },
  "redjaws": {
   "gloss": "Redjaws",
   "subtitle": "Quijadas rojas en los caminos del mar",
@@ -48307,66 +48700,6 @@
    }
   ],
   "title": "Las Mandíbulas Rojas"
- },
- "embertusks": {
-  "gloss": "Embertusks",
-  "subtitle": "Las brasas bajo la cresta negra",
-  "summary": "Una tribu orca de las Tierras Salvajes del Sur que lleva brasas sagradas a la batalla y saquea los caminos debajo de su santuario.",
-  "facts": [
-   [
-    "Territorio",
-    "Crestas secas y caminos de valle"
-   ],
-   [
-    "Señal",
-    "Brasas encendidas en ollas de barro con tapa"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "El hogar enterrado",
-    "paragraphs": [
-     "Los [[Colmillos de Brasa|Embertusks]] dicen que su santuario ya ardía cuando el primer antepasado lo encontró bajo una cresta partida. Llevan sus brasas en ollas de barro con tapa. Un jefe de guerra pone una al pie de una puerta antes de exigir tributo, y los guerreros esperan la respuesta mientras la olla humea."
-    ]
-   },
-   {
-    "title": "El camino de la cresta",
-    "paragraphs": [
-     "Han sumado bandas más chicas a sus filas ofreciéndoles acceso al santuario y una parte del ganado que suben de los caminos de abajo. Algunos ancianos quieren que la tribu defienda la cresta. Los jefes de guerra más jóvenes empujan más abajo por los valles, donde un cruce capturado puede dejar más que una granja quemada."
-    ]
-   }
-  ],
-  "title": "Los Colmillos de Brasa"
- },
- "reedskulls": {
-  "gloss": "Reedskulls",
-  "subtitle": "Lo que duerme bajo el túmulo ahogado",
-  "summary": "Una tribu orca que se extiende por los humedales de las Tierras Salvajes del Sur, donde reclama los cruces y cobra tributo en hierro.",
-  "facts": [
-   [
-    "Territorio",
-    "Humedales y cruces de río"
-   ],
-   [
-    "Señal",
-    "Calaveras atadas con juncos"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "El túmulo ahogado",
-    "paragraphs": [
-     "Las [[Calaveras de Junco|Reedskulls]] atan juncos alrededor de calaveras de animales y las cuelgan sobre los canales que reclaman. Con el agua más baja vadean hasta un túmulo ahogado y hunden una ofrenda de hierro. Sus ancianos dicen que algo de abajo aprendió el sonido de los nombres de sus antepasados y todavía contesta cuando el agua está baja."
-    ]
-   },
-   {
-    "title": "Los cruces",
-    "paragraphs": [
-     "La tribu ha tomado más cruces a medida que creció. Las partidas de las Calaveras de Junco cortan las sogas de los transbordadores y se llevan los botes de los pueblos que rechazan sus exigencias. Prefieren el tributo en clavos, herramientas y hojas, y cada botín renueva la disputa sobre cuánto forjar y cuánto darle a la cosa de abajo."
-    ]
-   }
-  ],
-  "title": "Las Calaveras de Junco"
  },
  "storm-listeners": {
   "gloss": "Stormchanters",
@@ -50029,54 +50362,6 @@
    }
   ],
   "title": "Otto vol Drakmar"
- },
- "tidecaller-corisande-lark": {
-  "gloss": "Tidecaller Corisande Lark",
-  "aliases": [
-   "Corisande Alondra"
-  ],
-  "subtitle": "La Llamamareas de la Puerta del Mar",
-  "summary": "La Llamamareas de la Concordia en la capilla de la Puerta del Mar, en el barrio del puerto de Ventoro: antes ayudante de cirujano de la Armada, práctica, buena y terca más allá de toda razón.",
-  "facts": [
-   [
-    "Capilla",
-    "la [[Puerta del Mar|Sea-Gate]], barrio del puerto de [[Ventoro|Goldwind]]"
-   ],
-   [
-    "Fe",
-    "la [[Concordia|Concord]]"
-   ],
-   [
-    "Edad",
-    "cuarenta y uno"
-   ],
-   [
-    "Antes",
-    "ayudante de cirujano de la Armada"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "En la Puerta del Mar",
-    "paragraphs": [
-     "La capilla de la Puerta del Mar sirve al barrio del puerto: marineros, estibadores y ahogados. Su [[Llamamareas|Tidecaller]] aprendió el oficio en el sollado de una fragata de la Armada antes de aprender sus oraciones, y todavía acomoda un hueso más rápido de lo que lo bendice.",
-     "Es práctica y buena, y terca más allá de toda razón. El barrio del puerto le trae a sus enfermos y sus moribundos, y ella se sienta con ellos."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“La Llamamareas de la Puerta del Mar se quedó toda la noche con un marinero moribundo y salió blanca como la sal. No ha dicho qué le contó.” (una lavandera del barrio del puerto)",
-     "“Ha estado escribiéndole al alto consejo. Las cartas nunca llegan.” (un empleado del cofre de correo de Ventoro)"
-    ]
-   },
-   {
-    "title": "Game Master’s secrets",
-    "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk95w7MgZWwgW1tadW1iaWRvfEh1bV1dKiogZW4gZWwgcGVjaG8gZGUgdW4gbWFyaW5lcm8gbW9yaWJ1bmRvLiBMZSBoYSBlc2NyaXRvIGRvcyB2ZWNlcyBhbCBhbHRvIGNvbnNlam8gZGUgbGEgW1tDb25jb3JkaWF8Q29uY29yZF1dOyBsb3MgW1tDYXNhY2FzIE5lZ3Jhc3xCbGFjayBDb2F0c11dIGFicmllcm9uIGxhcyBkb3MgY2FydGFzLiBMYSB0ZXJjZXJhIGxhIGxsZXZhIGVsbGEgbWlzbWEuIl19"
-   }
-  ],
-  "title": "Llamamareas Corisande Alondra"
  },
  "larissa-whitewave": {
   "gloss": "Fleetlord Larissa Whitewave",

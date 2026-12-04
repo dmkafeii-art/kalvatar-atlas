@@ -36167,16 +36167,52 @@
   "category": "outlaws",
   "region": "All regions",
   "subtitle": "The banners over Golgarma",
-  "summary": "Fanatic ex-soldiers holed up in the Orka ruins of Golgarma, sworn to purge the isles, worshipping the horned, veiled Scarlet Mother.",
+  "summary": "The most organized and most dangerous armed movement of the south: ex-Hunters, ex-Armada, deserters and true believers in the Orka ruins of Golgarma, sworn to purge the isles, kneeling to a horned, veiled woman they call the Scarlet Mother.",
   "sections": [
    {
     "title": "Overview",
     "paragraphs": [
-     "The Crimson Legion are fanatic ex-soldiers holed up in Golgarma, sworn to \"purge\" the isles.",
-     "They worship a horned, veiled goddess they call the Scarlet Mother.",
-     "Since 175 EC they hold Golgarma's Throat, the great Orka stair into the dark.",
-     "Their raids push north of Golgarma each season. The Emerald Wrath has asked for another squadron; the Council is \"reviewing.\"",
-     "They are the Emerald Wrath's recurring nightmare, and the Wrath is theirs."
+     "The Crimson Legion is the most organized and most dangerous of the south’s armed movements, a paramilitary of ex-Hunters, ex-Armada, deserters, and true believers. It holds the Orka ruins of Golgarma and means to purge Kalvatar’s corruption by force.",
+     "Its foot-soldiers are not, most of them, wicked. They believe they are freedom fighters, and many came to the Legion because nobody else would have them. That is what makes the Legion terrible: sincere people, well armed, sure they are right."
+    ]
+   },
+   {
+    "title": "Who marches under the red",
+    "paragraphs": [
+     "The Legion takes the people the rest of the south has thrown away: freed thralls with nowhere to go, tieflings run out of the colonies, deserters with a price on them, Hunters stripped of their badges, and the sons and daughters of families ruined by the Charterhouse Company’s indentures. It feeds them, arms them, and gives them a name.",
+     "It drills like the Armada it was partly made from, and it fights like the Hunters it was partly made from. Its officers keep their old ranks without the old coats."
+    ]
+   },
+   {
+    "title": "The Scarlet Mother",
+    "paragraphs": [
+     "The Legion kneels to a horned, tailed woman who goes veiled in crimson. Her gospel is the liberation of the marginalized and the despised, and to a movement full of the cast-off it is not a lie: she means it, and her people can tell.",
+     "She is seen at Golgarma, and almost nowhere else. Her war-priest, the Red Abbot, leads the Legion’s red rites, and the rites are why decent southern folk now wear red only as an accent. Head-to-toe crimson is the Legion’s, and everyone knows it."
+    ]
+   },
+   {
+    "title": "Golgarma’s Throat",
+    "paragraphs": [
+     "Since 175 EC the Legion holds Golgarma’s Throat, the great Orka stair down into the drowned undercity of Nadhûr, wide enough for a column to march down it abreast. The Ninth Shovel had worked the Throat for years before. The Legion took it this year, for reasons it has not explained, and has posted guards on every landing.",
+     "Its raids push north of Golgarma each season. The Emerald Wrath, the Armada’s 7th Fleet, fights it up and down the rivers with gunboats in the green, and has asked for a second squadron. The Council is reviewing."
+    ]
+   },
+   {
+    "title": "Coin and guns",
+    "paragraphs": [
+     "The Legion pays well, and in coin filed smooth so that nobody can see whose face was on it. It buys guns at two and three times the legal price, Free City imports and Aurelion skim, and dark glass when it can get it. Where the money comes from, the foot-soldiers do not ask.",
+     "The Ninth Shovel sells it what comes up out of the ruins. The Sacred Flame, the Reclaimers, and the other southern movements want nothing to do with it."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A Legion deserter wants passage north and swears the Scarlet Mother limps on cold mornings. Someone has paid to see that he never reaches the Frontier.",
+     "The Emerald Wrath needs a party to scout the Throat’s top landing before its gunboats go up the river.",
+     "A Legion recruiter is working the Southhaven quay, and three of the party’s hired hands have gone missing since he arrived.",
+     "A sincere Legion sergeant saved a village from a slaver-ring, and the village now flies the red. The Council wants the banner down.",
+     "Someone has to find out what the Legion found at the bottom of the stair."
     ]
    },
    {
@@ -36192,7 +36228,28 @@
     "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBTY2FybGV0IE1vdGhlcioqIGhhcyBkcmVhbWVkIGZvciB0aHJlZSB5ZWFycyBvZiBhIGRyb3duZWQgdGhyb25lIHVuZGVyIEdvbGdhcm1hIGFuZCBhIGJlYXV0aWZ1bCB0d28taG9ybmVkIGZhY2UuIEl0IGlzIGEgbWFzayBvZiBWYW5pcmlvbmlzLCBzdGlsbCB3b3JuLiBJdCBpcyB3aGF0IHRoZSBOaW50aCBTaG92ZWwgb3BlbmVkLCBhbmQgaXQgaXMgd2h5IHRoZSBMZWdpb24gaG9sZHMgdGhlIFRocm9hdC4gU2hlIGRvZXMgbm90IHdhbnQgdGhlIG1hc2suIFNoZSB3YW50cyB3aGF0IGlzIHdlYXJpbmcgaXQuIiwgIioqVGhlIFJlZCBBYmJvdCwqKiB0aGUgTGVnaW9uJ3Mgd2FyLXByaWVzdCwgYmVsaWV2ZXMgaGUgc2VydmVzIHRoZSBTY2FybGV0IE1vdGhlcidzIGdvZC4gSGUgc2VydmVzIFpoaXJhaywgdGhlIEJsb29kLURyaW5rZXIsIGFuZCBpcyBoYWxmIHJpZ2h0LiIsICJTZXJlbiBpcyAqKndvcmtpbmcgd2l0aCB0aGUgS29ociBJbXBlcml1bS4qKiBUaGV5IGJhbmtyb2xsIGhlciBhcm1hZGEgYW5kIGFybWVkIGhlciB3aXRoIHRoZSBLcnlzdGEtdGhhdW1hdHVyZ3kgb2YgdGhlIERyb3duaW5nIFN0YXIsIGZvciB0aGUgc2FtZSByZWFzb24gdGhleSBmdW5kIHRoZSBDcmltc29uIExlZ2lvbiBhbmQgcnVuIEphbnVzIFJ1bmUgdGhyb3VnaCB0aGUgc291dGg6IHRvICoqZHJvd24gS2FsdmF0YXIncyBzZWEtbGFuZXMgaW4gY2hhb3MqKiBhbmQgc29mdGVuIHRoZSBhcmNoaXBlbGFnbyBmb3IgdGhlIEltcGVyaXVtJ3MgZGVzaWduLiBCdXQgU2VyZW4gaXMgbm8gZHVwZSBsaWtlIHRoZSBMZWdpb24ncyBmb290LXNvbGRpZXJzLCBzaGUga25vd3MgZXhhY3RseSB3aG9zZSBjb2luIHNoZSBzcGVuZHMsIGFuZCBzaGUgaW50ZW5kcyB0byAqKnVzZSB0aGUgSW1wZXJpdW0gYXMgdGhvcm91Z2hseSBhcyBpdCBtZWFucyB0byB1c2UgaGVyLioqIFRoZSBJbXBlcml1bSB0aGlua3MgaXQgaGFzIGJvdWdodCBhIHVzZWZ1bCBjYXRhc3Ryb3BoZS4gU2VyZW4gdGhpbmtzIHNoZSBpcyBidWlsZGluZyBoZXIgb3duIG5hdGlvbiBvbiBpbXBlcmlhbCBzaWx2ZXIsIGFuZCBtZWFucyB0byBrZWVwIHRoZSBmbGVldCwgdGhlIGNhbm5vbiwgYW5kIHRoZSBzZWEgbG9uZyBhZnRlciB0aGUgSW1wZXJpdW0gZXhwZWN0cyBoZXIgdG8gaGF2ZSBzZXJ2ZWQgaGVyIHB1cnBvc2UuIE9uZSBvZiB0aGVtIGlzIHdyb25nLCBhbmQgbmVpdGhlciBrbm93cyB3aGljaCB5ZXQuIiwgIioqVGhlIFNjYXJsZXQgTW90aGVyOiB0aGUgQ3JpbXNvbiBMZWdpb24ncyBnb2RkZXNzKioiLCAiVGhlIGhvcm5lZCwgdGFpbGVkIHdvbWFuIHRoZSBDcmltc29uIExlZ2lvbiByZXZlcmVzIGlzIHJlYWw6IGEgKip0aWVmbGluZyBwcm9waGV0KiogY2FsbGVkICoqdGhlIFNjYXJsZXQgTW90aGVyKiogKGJvcm4gKipWZWx6YSoqKSwgYW5kIGhlciBnb3NwZWwgaXMgc2luY2VyZSwgc2hlIHByZWFjaGVzIHRoZSBsaWJlcmF0aW9uIG9mIHRoZSBtYXJnaW5hbGl6ZWQgYW5kIHRoZSBkZXNwaXNlZCwgYW5kIHRvIGEgbW92ZW1lbnQgZnVsbCBvZiB0aGUgY2FzdC1vZmYgYW5kIHRoZSBwZXJzZWN1dGVkICh0aWVmbGluZ3MgY2hpZWYgYW1vbmcgdGhlbSksIHNoZSBpcyBhIGdlbnVpbmUgbWVzc2lhaC4gVGhlIGhvcnJvciBpcyB0d29mb2xkLCBhbmQgc2hlIG1heSBub3Qga25vdyBlaXRoZXIgaGFsZi4gRmlyc3QsIHRoZSAqKkltcGVyaXVtIGZ1bmRzIHRoZSBMZWdpb24qKiBiZW5lYXRoIGhlciBmZWV0LCB0dXJuaW5nIGhlciBzaW5jZXJlIHJldm9sdXRpb24gaW50byBhIHRvb2wgb2YgY29ucXVlc3QuIFNlY29uZCwgYW5kIHdvcnNlLCB0aGUgU2NhcmxldCBNb3RoZXIgaXMgdW5rbm93aW5nbHkgYSAqKnZlc3NlbCB0b3VjaGVkIGJ5IGFuIGFuY2llbnQgT3JrYSBkZW1vbioqOiBWYW5pcmlvbmlzLCB0aGUgRGFlbW9uIG9mIERlc2lyZSwgd29ya2luZyB0aHJvdWdoIGhlciBhcyBpdCBvbmNlIHdvcmtlZCB0aHJvdWdoIHRoZSBPcmthJ3MgbWFza2VkIGxvcmRzLiBBbmQgdGhlcmUgaXMgKipIeWFjaW50aCBBbGFzdG9yKiosIHRoZSBub2JsZSBoZWlyIHdob3NlIGNyZWVkIGlzICpcInRoZXkgZG8gbm90IGtuZWVsIGZvciBtZeKApiB5ZXRcIiosIHRoZSBtaXJyb3IgaW1hZ2Ugb2YgYSB0aWVmbGluZyB3b21hbiBiZWZvcmUgd2hvbSB0aG91c2FuZHMgYWxyZWFkeSBrbmVlbC4gVHdvIGhvcm5lZCB3b21lbiwgb25lIHdobyBkZW1hbmRzIHdvcnNoaXAgYW5kIG9uZSB3aG8gcmVjZWl2ZXMgaXQsIG1vdmVkIGJ5IGRpZmZlcmVudCBkYXJrIGhhbmRzOiBvbmUgYnkgYSBkZW1vbidzIGRlc2lyZSwgdGhlIG90aGVyIGJ5IGEgZGV2aWwncyBjb250cmFjdC4gVGhlaXIgY29sbGlzaW9uIGlzIG9uZSBvZiB0aGUgZ3JlYXQgY29taW5nIHN0b3Jtcy4iLCAiKipKYW51cyBSdW5lIGJhbmtyb2xscyB0aGUgTGVnaW9uLioqIFRoZSBDcmltc29uIExlZ2lvbidzIHdhci1jaGVzdCBpcyBpbXBlcmlhbC4gTW9zdCBvZiBpdHMgZm9vdC1zb2xkaWVycyBhcmUgc2luY2VyZSwgYW5kIG1vc3Qgb2YgdGhlbSBoYXZlIG5vIGlkZWEgdGhhdCB0aGVpciBjb2luIGNvbWVzIGZyb20gdGhlIEltcGVyaXVtJ3MgYWdlbnQuIFRoZSBMZWdpb24ncyBsZWFkZXJzaGlwIGtub3dzLCBhbmQgaXQgaGFzIGJlZW4gdG9sZCB0aGF0IHRoZSBjb2luIHdpbGwgYnV5IHRoZSBzb3V0aCdzIGZyZWVkb20gaW4gdGhlIGVuZC4iLCAiKipUaGUgU2NhcmxldCBNb3RoZXIgaXMgVmVsemEuKiogVGhlIHRpZWZsaW5nIHRoZSBMZWdpb24gd29yc2hpcHMgaXMgYSB3b21hbiBuYW1lZCBWZWx6YSwgdXNlZCBieSB0aGUgSW1wZXJpdW0gYW5kIGJ5IHRoZSBPcmthIGRhZW1vbiBWYW5pcmlvbmlzLCB3aGljaCBoYXMgbm90aGluZyB0byBkbyB3aXRoIEhvdXNlIEFsYXN0b3IuIFRoZSBtYXNrIHVuZGVyIEdvbGdhcm1hIGlzIFZhbmlyaW9uaXMncywgYW5kIGl0IGRyYXdzIHRoZSBTY2FybGV0IE1vdGhlciwgd2hvIG1lYW5zIHRvIGtuZWVsIHRvIGl0LiJdfQ=="
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Base",
+    "the Orka ruins of Golgarma"
+   ],
+   [
+    "Holds",
+    "Golgarma’s Throat, since 175 EC"
+   ],
+   [
+    "Worships",
+    "the Scarlet Mother"
+   ],
+   [
+    "Colors",
+    "crimson, head to toe"
+   ],
+   [
+    "Their nightmare",
+    "the Emerald Wrath, the 7th Fleet"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -36203,7 +36260,12 @@
    "nine-fleets",
    "southern-wilds",
    "orka",
-   "daemons"
+   "daemons",
+   "zyanya-greymoor",
+   "southern-movements",
+   "sacred-flame",
+   "quiet-auction",
+   "undertow"
   ],
   "illustration": {
    "src": "assets/atlas-scenes/crimson-legion-960.webp",
@@ -36213,6 +36275,10 @@
    "height": 1024,
    "alt": "Armored veterans kneel before an image of the Scarlet Mother in the ruins of Golgarma.",
    "caption": "Armored veterans kneel before an image of the Scarlet Mother in the ruins of Golgarma."
+  },
+  "epigraph": {
+   "quote": "They told you the south was saved. Look at your hands, brother, and tell me who it was saved for.",
+   "by": "a Legion recruiter, on the Southhaven quay"
   },
   "translations": {
    "es": "complete"
@@ -38921,13 +38987,36 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "The empty chair",
-  "summary": "The fifth chair of the Armada's High Command is officially empty. The docks say someone called the Shroud sits in it.",
+  "summary": "The fifth chair of the Armada’s High Command is officially empty. The docks say someone called the Shroud sits in it, and that the Black Coats answer to him.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
      "The Armada's High Command has a chair that is officially empty.",
      "The docks say it is not. They call whoever sits in it the Shroud, and they say it quietly. Nobody who has served in the Admiralty will say the name at all."
+    ]
+   },
+   {
+    "title": "The Black Coats",
+    "paragraphs": [
+     "The Armada’s Black Coats, the Ebon Blade, are its spec-ops: espionage, infiltration, and selective killing, under the motto *Might Makes Right*. A Black Coat ranks below a White Coat, but on a sanctioned mission may override any contrary order.",
+     "The docks say the Shroud is the Ebon Blade’s grey eminence, the one who sanctions those missions. Smiling Uha, the Armada’s executioner, is a Black Coat and says nothing about it, which the docks take as an answer."
+    ]
+   },
+   {
+    "title": "What the docks notice",
+    "paragraphs": [
+     "Orders arrive that no admiral signed. A ship sails without a muster and comes back with fewer hands. A letter posted in Goldwind never reaches the man it was written to. None of it can be pinned on anyone, which is the point.",
+     "Captains who have met the Shroud, if any have, describe a quiet man in a plain coat who knew their ship’s name before they gave it."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A Black Coat lieutenant asks the party to deliver a sealed packet to a chair that nobody sits in.",
+     "A captain wants to know who countermanded his orders last month. The answer is a name nobody will write down.",
+     "The party has been seen somewhere it should not have been. A plain man in a plain coat would like a word."
     ]
    },
    {
@@ -38945,7 +39034,15 @@
   "facts": [
    [
     "Seat",
-    "The empty chair of the High Command"
+    "the empty chair of the High Command"
+   ],
+   [
+    "Branch, the docks say",
+    "the Black Coats, the Ebon Blade"
+   ],
+   [
+    "Name",
+    "none that anyone will say"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38962,7 +39059,9 @@
   "related": [
    "armada",
    "coats-and-ranks-of-the-armada",
-   "admiralty"
+   "admiralty",
+   "uha-farsight",
+   "nine-fleets"
   ],
   "illustration": {
    "src": "assets/folk/the-shroud-painterly-v1-960.webp",
@@ -38985,7 +39084,11 @@
     "label": "The High Command",
     "presentation": "gallery"
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Nobody signs an order with that name. Nobody has to.",
+   "by": "a retired Admiralty clerk"
+  }
  },
  {
   "id": "dastan-graylock",
@@ -43690,24 +43793,69 @@
   "category": "folk",
   "region": "Southern Wilds",
   "subtitle": "The islands' smuggler-broker",
-  "summary": "Veyren can make a cutting remark sound like an invitation to sit down.",
+  "summary": "The islands’ most charming smuggler-broker, who moves among every outfit of the Undertow and belongs to none. If something needs to go where it shouldn’t, Quill knows someone; if something has gone missing, Quill already knows where.",
   "sections": [
    {
-    "title": "In the southern islands",
+    "title": "In Slatemouth",
     "paragraphs": [
-     "Veyren Quill is the islands' most charming smuggler-broker: he moves among every outfit and belongs to none. If something needs to go where it shouldn't, Quill knows someone.",
-     "Quick with a joke and comfortable among Slatemouth’s underworld, he met Agari and her companions during their time in the city. He took particular pleasure in teasing the envoy.",
-     "Veyren’s familiarity with Slatemouth’s underworld gives his encounter with Agari a different setting from the noble company of the masquerade. His habit of teasing the envoy makes the contrast plain: he is comfortable joking with her even when her name carries the weight of House Alastor."
+     "Quick with a joke and at home in Slatemouth’s underworld, Quill met Agari, House Alastor’s envoy, and her companions while they were in the city, and took particular pleasure in teasing the envoy.",
+     "Few people in the islands joke with someone who carries the Rose House’s name. Quill does it without seeming to notice, which is the point."
+    ]
+   },
+   {
+    "title": "What Quill does",
+    "paragraphs": [
+     "Quill does not run cargo, and he does not steal. He knows who does, and what they want, and what they would take instead. He moves among every outfit of the Undertow and belongs to none, and every one of them finds him useful enough not to cut loose.",
+     "At sea he deals in relics, pearls, and secrets, the same goods the Quiet Auction and the Driftborn deal in, and he is on speaking terms with both."
+    ]
+   },
+   {
+    "title": "The broker’s manners",
+    "paragraphs": [
+     "Quill keeps the Undertow’s Code more carefully than most of the people who swore it. He puts nothing on paper, he never does business at a dawn fire, and a deal he strikes holds. He will not sell anyone to the Inquisition, at any price, and says so.",
+     "He can make a cutting remark sound like an invitation to sit down, and usually it is one."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "Something the party lost has turned up in a port it has never visited. Quill knows where, and would like a favor first.",
+     "Quill needs a cargo carried by people no outfit knows by sight.",
+     "Two outfits each think Quill sold the other their route. Quill would like the party to find out who did."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Trade",
+    "smuggler-broker"
+   ],
+   [
+    "Belongs to",
+    "no outfit, and every one"
+   ],
+   [
+    "Deals in",
+    "relics, pearls, and secrets"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
    "ironport",
-   "agari"
-  ]
+   "agari",
+   "undertow",
+   "quiet-auction",
+   "vice-and-the-black-market"
+  ],
+  "epigraph": {
+   "quote": "I don’t steal things, darling. I find them new homes.",
+   "by": "Veyren Quill, to a magistrate who had asked"
+  },
+  "translations": {
+   "es": "complete"
+  }
  },
  {
   "id": "otto-van-galen",
@@ -44964,6 +45112,29 @@
     ]
    },
    {
+    "title": "The Telling in war",
+    "paragraphs": [
+     "A raiding tribe goes into a fight with its dead behind it. The war leader recites the names of the tribe’s dead, the whole line back toward the fall of the Orka, and while the fighters can hear the names they do not run.",
+     "Kill the war leader, or drown out the recital, and a raid that would have held breaks."
+    ]
+   },
+   {
+    "title": "Not every orc",
+    "paragraphs": [
+     "Most of the islands’ orcs are dockers, drovers, sailors and townsfolk, and they resent being taken for raiders. A Frontier drover with tusk-rings and a Telling of his own will tell a stranger so, at length, and is right.",
+     "The raiding tribes are the exception, and in the south they are growing."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A village on a river crossing has paid the Reedskulls in nails for three years and has none left.",
+     "An Embertusk pot of coals smokes at the foot of a mission’s gate. The answer is due when it goes out.",
+     "An orc docker in Southhaven asks the party to bring his cousin back from the Embertusks before the cousin earns a deed-name he will regret."
+    ]
+   },
+   {
     "title": "Game Master’s secrets",
     "paragraphs": [],
     "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBSZW1lbWJlcmluZyBUcmliZXMqKiBrbm93IHRoZSBTZWEtQnJpZGUncyBuYW1lIGFuZCB3aGF0IHNoZSBkaWQuIEhyYXNrYSBTdG9uZXZvdyB0ZWFjaGVzIHRoYXQgdGhlIGVtcGlyZSBmZWxsIGJlY2F1c2UgaXQgd29yZSB0aGUgbWFza3MsIGFuZCBidXJpZXMgZXZlcnkgb25lIHNoZSBmaW5kcy4gVXpnb3Igb2YgdGhlIEJhcmUgQnJvdyBpcyBsb29raW5nIGZvciBNYXJhZGFuYXNoJ3MgbWFzaywgYW5kIGhhcyBmb3VuZCBvdXQgd2hlcmUgaXQgaXMuIiwgIioqVGhlIENvdW50IG9mIEhvcm5zLioqIERhZW1vbnMgY2xpbWIgdG93YXJkIGdvZGhvb2QgYnkgc2hlZGRpbmcgaG9ybnMuIFRoZSBtYW55LWhvcm5lZCBhcmUgdGhlIHdlYWtlc3QsIHRoZSBvbmUtaG9ybmVkIGFyZSBQcmluY2VzLCBhbmQgdGhlIGZpcnN0IHRvIHNoZWQgaXRzIGxhc3QgaG9ybiBiZWNvbWVzIGEgZ29kLiBOb25lIGhhcyB5ZXQuIFRoZSBPcmthIHNlcnZlZCBzaXh0ZWVuLCB0aGUgTWFza2ZhdGhlcnMsIGFuZCBlYWNoIGhhcyBhIG1hc2suIiwgIioqRml2ZSBtYXNrcyBjYW4gYmUgZm91bmQuKiogTWFyYWRhbmFzaCdzIHdhci1tYXNrIGxpZXMgaW4gdGhlIGRlZXBlc3QgdGhyb25lLWhhbGwgdW5kZXIgR29sZ2FybWEuIERhbW9udXMncyBzbWlsaW5nIG1hc2sgaXMgc3RpbGwgd29ybiwgb24gYSBkcm93bmVkIHRocm9uZSBpbiBOYWRow7tyLiBNdW5kdXMncyBpcm9uIG1hc2sgaXMgb24gdGhlIGZhY2Ugb2YgYSBzbGF2ZXIgd2hvIGNhbGxzIGhpbXNlbGYgdGhlIENoYWluZmF0aGVyIGFuZCBjYW4ndCB0YWtlIGl0IG9mZi4gQnJpa2tvJ3MgZ3Jpbm5pbmcgbWFzayBoYXMgYmVlbiBzb2xkIGZvdXIgdGltZXMgYXQgdGhlIFF1aWV0IEF1Y3Rpb24sIGFuZCBldmVyeSBidXllciB3YXMgYmV0cmF5ZWQgd2l0aGluIHRoZSB5ZWFyLiBaaWthbml0cmF6J3MgbWFzayBpcyBub3doZXJlLCBhbmQgaXMgc2VlbiBuZWFyIEhvbGxvdy1tb3V0aHMuIl19"
@@ -44991,8 +45162,14 @@
    "northern-frontier",
    "heartland",
    "orka",
-   "daemons"
+   "daemons",
+   "embertusks",
+   "reedskulls"
   ],
+  "epigraph": {
+   "quote": "Say the names. All of them. Then we go.",
+   "by": "an Embertusk war leader, at a gate"
+  },
   "translations": {
    "es": "complete"
   }
@@ -45016,6 +45193,22 @@
     "paragraphs": [
      "When a warrior begins to change, the priests cut the livestock loose and call the rest of the band to feed. The Ironfangs count every Flint who rises from such a raid as a new voice of Kharveth. They also remember the names of raids from which nobody returned."
     ]
+   },
+   {
+    "title": "In a fight",
+    "paragraphs": [
+     "An Ironfang fights with a flail and an iron-capped bite that tears where an ordinary gnoll’s would only cut. When the Hunger stirs in the band, an Ironfang does not fight it. It welcomes it.",
+     "That is the danger and the opening both. A band that has let the Hunger in turns on whatever is nearest when the enemy is out of reach, friend or not."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A herd has been cut loose and slaughtered on a Bonewilds farm, and the farmers know what that means.",
+     "An Ironfang chief’s string of iron caps has been stolen, and the band will tear the country apart to get it back.",
+     "A Lodge wants proof that an Ironfang band has crossed the strait into the Frontier."
+    ]
    }
   ],
   "facts": [
@@ -45034,6 +45227,10 @@
    "gnoll-warbands",
    "bonewilds"
   ],
+  "epigraph": {
+   "quote": "The first bite is his. The rest is ours.",
+   "by": "an Ironfang chief"
+  },
   "translations": {
    "es": "complete"
   }
@@ -45058,6 +45255,22 @@
     "paragraphs": [
      "Pairs of watchers sit apart from the feasting after a raid. At the first sign of a change, they draw the afflicted away from the fires and bar the trail behind them. Their singers name the ancestors who turned away from Kharveth, though they disagree about how long ago the break came."
     ]
+   },
+   {
+    "title": "In a fight",
+    "paragraphs": [
+     "Bonewatchers fight with spear and longbow, and a bonewatcher sentry is not caught napping. They are the best in the Bonewilds at spotting the first signs of the Hunger, in their own people or in anyone else.",
+     "They are raiders, but they keep their bargains, and a caravan that paid them is a caravan they will defend."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A caravan paid the Bonewatchers last season and wants to know why this season’s chief is asking twice the price.",
+     "A Bonewatcher sentry needs help dragging an afflicted brother away from the fires before the frenzy spreads.",
+     "The Sworn are hunting a Bonewatcher camp. A Bonewatcher chief offers the party safe passage for a year in exchange for a warning."
+    ]
    }
   ],
   "facts": [
@@ -45074,8 +45287,13 @@
   "foeParent": "gnoll-warbands",
   "related": [
    "gnoll-warbands",
-   "bonewilds"
+   "bonewilds",
+   "shakarr-the-shadow-of-death"
   ],
+  "epigraph": {
+   "quote": "Pay the toll, ride on to the next well, and do not let your people eat our dead.",
+   "by": "a Bonewatcher chief, to a caravan master"
+  },
   "translations": {
    "es": "complete"
   }
@@ -45098,6 +45316,22 @@
     "title": "What the priests remember",
     "paragraphs": [
      "They have crossed the dry country for a granary that offered little plunder, then passed within sight of a wealthy caravan without following it. Their priests claimed they had seen the granary door in a shared vision. The survivors of the raid remembered the Ashmaws calling for someone inside by name."
+    ]
+   },
+   {
+    "title": "In a fight",
+    "paragraphs": [
+     "Before a raid the Ashmaws’ Flint names one person in the place they are going, and every devotee in the band goes for that one first. A party that learns the name can guard the one who was named, or use them as bait.",
+     "They fight with handaxes and bite, and the Hunger takes them as easily as any sworn band."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A jawprint in the dust outside a village. Someone inside is about to be called by name.",
+     "An Ashmaw band has passed a rich caravan by and is marching on an empty granary. The Lodge wants to know what is in it.",
+     "A survivor of an Ashmaw raid swears the gnolls called her by her name. She has never been to the Bonewilds."
     ]
    }
   ],
@@ -45126,6 +45360,10 @@
    "height": 1024,
    "alt": "An Ashmaw Flint leads ash-marked gnolls through a dry ravine at dusk.",
    "caption": "An Ashmaw Flint leads ash-marked gnolls through a dry ravine at dusk."
+  },
+  "epigraph": {
+   "quote": "The Flint saw the door. We go to the door.",
+   "by": "an Ashmaw devotee"
   },
   "translations": {
    "es": "complete"
@@ -45214,6 +45452,22 @@
     "paragraphs": [
      "They have drawn smaller bands into their ranks by offering access to the shrine and a share of the cattle driven up from the low roads. Some elders want the tribe to hold the ridge. Younger war leaders are pushing farther down the valleys, where a captured crossing can bring in more than a burned farm."
     ]
+   },
+   {
+    "title": "In a fight",
+    "paragraphs": [
+     "The coal-bearers fight with heavy mauls whose heads are packed with the shrine’s coals, and they do not feel fire the way other people do. When a fight turns, one of them throws a pot of coals into the thickest of the enemy.",
+     "Like every raiding tribe they fight with the Telling at their backs. While they can hear their war leader recite the names of their dead, they do not break."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "The party arrives at a farm as an Embertusk pot is set at its gate.",
+     "An Embertusk elder wants the young war leaders stopped before they draw the Emerald Wrath up the valley, and cannot be seen to ask.",
+     "Someone has stolen a pot of the shrine’s coals. The tribe wants it back, and it does not care who stands between."
+    ]
    }
   ],
   "facts": [
@@ -45242,6 +45496,10 @@
    "alt": "An orc chief sets down a pot of sacred embers before a valley outpost.",
    "caption": "An orc chief sets down a pot of sacred embers before a valley outpost."
   },
+  "epigraph": {
+   "quote": "The pot is lit. You have until it goes out.",
+   "by": "an Embertusk war leader, at a gate"
+  },
   "translations": {
    "es": "complete"
   }
@@ -45264,6 +45522,22 @@
     "title": "The crossings",
     "paragraphs": [
      "The tribe has taken more crossings as its numbers have grown. Reedskull parties cut ferry ropes and carry off boats from villages that refuse their demands. They prefer tribute in nails, tools and blades, and each haul renews the dispute over how much to forge and how much to give to the thing below."
+    ]
+   },
+   {
+    "title": "In a fight",
+    "paragraphs": [
+     "The crossing-wardens fight from the water. They can hold their breath for the time it takes a boat to drift past them, and they wait in the reeds until it does. A boat that crosses a Reedskull channel without paying is cut loose from beneath.",
+     "Like every raiding tribe they fight with the Telling at their backs, and they do not break while they can hear the names of their dead."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A ferry rope has been cut at a crossing, and the ferryman’s daughter was on the boat.",
+     "The Reedskulls want an iron offering carried to the drowned mound by someone who is not a Reedskull. They will not say why.",
+     "A scholar has paid for a dive to the mound at the lowest water of the year."
     ]
    }
   ],
@@ -45292,6 +45566,10 @@
    "height": 1024,
    "alt": "Reedskull orcs carry an iron offering through mist toward a drowned mound.",
    "caption": "Reedskull orcs carry an iron offering through mist toward a drowned mound."
+  },
+  "epigraph": {
+   "quote": "At low water we say their names, and it answers in their voices.",
+   "by": "a Reedskull elder"
   },
   "translations": {
    "es": "complete"
@@ -57073,6 +57351,22 @@
     ]
    },
    {
+    "title": "The surgeon’s mate",
+    "paragraphs": [
+     "Corisande learned her trade on the orlop deck of a frigate, among the wounded of a sea fight, before she ever learned the Concord’s prayers. She still keeps her old surgeon’s roll of knives in the chapel, and the harbor quarter brings her its broken bones first and its priests second.",
+     "She sits with the dying, all night if it takes all night. The harbor quarter says nobody has died alone at the Sea-Gate in nine years."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A sailor the Tidecaller nursed has disappeared from the Sea-Gate’s cot, and she wants him found before his fever turns.",
+     "The Tidecaller asks the party to carry a letter for her, by hand, to the Concord’s high council. She will not say what is in it.",
+     "Someone has been watching the chapel at night, and she would like to know who."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“The Sea-Gate's Tidecaller sat with a dying sailor all night and came out white as salt. She hasn't said what he told her.” (a harbor-quarter washerwoman)",
@@ -57100,6 +57394,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Hold still. You can pray when I’m done.",
+   "by": "Tidecaller Corisande Lark, setting a docker’s arm"
   }
  },
  {
