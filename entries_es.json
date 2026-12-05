@@ -8158,9 +8158,18 @@
     ]
    },
    {
+    "title": "El Aliento Jurado y la Escama Limpia",
+    "paragraphs": [
+     "Un dracónido le jura a Tharuun, el [[Aliento|Breath]] Jurado, y dicen que el fuego del pecho de un dracónido es de él, prestado con el juramento de clan. Detrás de Tharuun está Azhvorrak, la Escama Limpia, al que los clanes llaman el padre jurado de Tharuun, y un juramento hecho en dracónico se hace ante los dos.",
+     "Los clanes viejos no les rezan a los dioses de las islas, aunque son educados al respecto, como un invitado es educado con la comida. Como un dragón, un dracónido de los clanes viejos no se arrodilla en un templo. Se queda atrás, de pie, con las manos donde el sacerdote las pueda ver.",
+     "Y luego está Ghral, que hace mil años reclamó a los clanes como parientes suyos. Un dracónido de las islas es un dracónido que le dijo que no a un dragón, o cuya abuela se lo dijo, y la mayoría está más orgullosa de eso que de cualquier otra cosa que tenga."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
-     "“Un veterano dracónido de Bastión todavía lleva su insignia imperial, y la guarnición decidió dejarlo.” (se oye en Bastión)"
+     "“Un veterano dracónido de Bastión todavía lleva su insignia imperial, y la guarnición decidió dejarlo.” (se oye en Bastión)",
+     "“Un dracónido no se arrodilla en un templo. Pero yo vi a uno arrodillarse en plena calle cuando pasó volando un dragón.” (un sacristán de Ventoro)"
     ]
    }
   ]
@@ -8807,9 +8816,17 @@
     ]
    },
    {
+    "title": "Los verdaderos dragones",
+    "paragraphs": [
+     "Los kóbolds reclaman un parentesco con los verdaderos dragones, y los dragones nunca lo han confirmado ni negado, cosa que los kóbolds toman como un sí. Una madriguera que se entera de que un dragón llegó a sus montañas manda una delegación con un regalo, una canción y el nombre completo de la madriguera, cada sílaba. La mayoría de los dragones se comen el regalo y mandan la delegación de vuelta a casa. Algunos se quedan con la delegación.",
+     "Una madriguera que ha servido a un dragón se dice juramentada a la escama y no dice a cuál dragón. Los kóbolds le rezan a Vrix, no a los Primeros Dragones. Te van a contar, si pagas la ronda, que Vrix aprendió a robar de Uthrekk, y que Uthrekk estaba orgulloso de él."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
-     "“Una madriguera kóbold bajo el Pantano del Ocaso empezó a vender mapas de los túneles de abajo. Cada mapa es un poco distinto.” (se oye en el Nudo)"
+     "“Una madriguera kóbold bajo el Pantano del Ocaso empezó a vender mapas de los túneles de abajo. Cada mapa es un poco distinto.” (se oye en el Nudo)",
+     "“Pregúntale a un kóbold a qué huele un dragón. Todos lo saben, y ninguno ha conocido a uno.” (un carretero del Pantano del Ocaso)"
     ]
    },
    {
@@ -45533,10 +45550,11 @@
    "Primera Palabra",
    "Primeras Palabras",
    "nombre verdadero",
-   "nombres verdaderos"
+   "nombres verdaderos",
+   "Kunn na thuur"
   ],
   "subtitle": "Los Nueve de las canciones, y el décimo que nunca está entero aquí",
-  "summary": "Antes de que los dioses anduvieran por el mundo hubo dragones. Los Primeros Dragones fueron chispas de la forja de Ors que se pusieron nombre a sí mismas, y después le pusieron nombre al mundo. A nueve se les rinde culto. El décimo vive entre los planos.",
+  "summary": "Antes de que hubiera altares hubo dragones. Los Primeros Dragones fueron chispas de la forja de Ors que se pusieron nombre a sí mismas, y después le pusieron nombre al mundo hasta el último grano de sal. A nueve se les rinde culto. El décimo vive entre los planos. Ninguno se ha arrodillado nunca ante un dios.",
   "epigraph": {
    "quote": "Los dioses nombraron el mar. Nosotros nombramos la sal.",
    "by": "un dragón, según lo anotó un erudito de la Universidad, sin su nombre"
@@ -45544,7 +45562,7 @@
   "facts": [
    [
     "Rango",
-    "Primeros Dragones, tan fuertes como los Angelus o más"
+    "Primeros Dragones, tan fuertes como los dioses o más"
    ],
    [
     "Cuántos",
@@ -45561,34 +45579,47 @@
    [
     "Su lengua",
     "el dracónico, la palabra de las escamas"
+   ],
+   [
+    "Se arrodillan ante",
+    "nada"
    ]
   ],
   "sections": [
    {
     "title": "Chispas de Ors",
     "paragraphs": [
-     "Ors encendió el sol. Ors también es un navío, y una forja. Cuando su forja ardió por primera vez, saltaron chispas que nadie había nombrado. Se enroscaron en la oscuridad, escucharon, y se pusieron nombre a sí mismas. Esos fueron los Primeros Dragones.",
-     "Son más viejos que los Angelus, y los dragones dicen que más fuertes. No andan por el mundo como andan los dioses. Sus fieles dicen que siguen allá afuera, cada uno con un tesoro del tamaño de un mar, y que escuchan cuando alguien dice su Primera Palabra."
+     "Ors encendió el sol. Ors también es un navío, y una forja. La primera vez que su forja ardió, saltaron de ella chispas que nadie había nombrado, y no se apagaron. Se enroscaron en la oscuridad, escucharon, y se pusieron nombre a sí mismas. Esos fueron los Primeros Dragones.",
+     "Sus fieles dicen que siguen allá afuera, cada uno enroscado sobre un tesoro del tamaño de un mar, y que despiertan cuando alguien dice su Primera Palabra. No andan por el mundo como andan los dioses. Nunca les ha hecho falta."
     ]
    },
    {
     "title": "Los que nombraron",
     "paragraphs": [
-     "Law y sus hermanos nombraron lo grande: los Aspectos, los poderes, la forma del mundo. Nunca nombraron lo mundano. Eso lo hicieron los dragones. Nombraron la sal y la piedra, el juramento y el hambre, escuchando la lengua de los dioses mientras se hablaba y copiándola.",
-     "Esa lengua es demasiado fuerte para cualquier boca, incluso la de un dragón. El dracónico, la palabra de las escamas, es la copia que un dragón sí puede decir. Casi todo en el mundo tiene un nombre verdadero en dracónico, y toda palabra dracónica crece de una de nueve raíces: las Primeras Palabras, una dicha por cada uno de los Nueve."
+     "Law y sus hermanos nombraron lo grande: los Aspectos, los poderes, la forma del mundo. Nunca se rebajaron a lo pequeño. Eso lo hicieron los dragones. Nombraron la sal y la piedra, la soga y el óxido, el juramento y el hambre, escuchando la lengua de los dioses mientras se hablaba y copiando lo que oían.",
+     "Esa lengua es demasiado fuerte para cualquier boca, incluso la de un dragón: di una sola palabra entera y la palabra te dice a ti. El dracónico, la palabra de las escamas, es la copia que un dragón puede sobrevivir. Casi todo en el mundo tiene un nombre verdadero en dracónico, y toda palabra dracónica crece de una de nueve raíces: las Primeras Palabras, una dicha por cada uno de los Nueve."
+    ]
+   },
+   {
+    "title": "Escama y altar",
+    "paragraphs": [
+     "Ningún dragón ha rezado nunca. Ni a los dioses, ni tampoco a los Primeros Dragones: un dragón le habla a su mayor como un capitán le habla al viejo almirante que lo formó, en dracónico y de pie. Un dragón de rodillas es un chiste en cada idioma que tiene dragones.",
+     "Los dragones no les tienen miedo a los dioses. Dicen que se acuerdan de los dioses de antes de que fueran dioses, y que nadie se inclina ante alguien a quien vio aprender a pararse. Cada sacerdote de las islas tiene una respuesta para eso, y ningún dragón se ha quedado nunca a oír una.",
+     "No es una guerra. Nadie ha visto nunca a un dios y a un dragón llegar a los golpes, y los templos quieren que siga así. Es una cortesía fría, guardada por los dos lados con la espalda derecha: ningún dios le ha dado nunca una orden a un dragón, y ningún dragón ha puesto nunca una garra en el techo de un templo. Cuando la sombra de un dragón cruza el patio de un templo, los sacerdotes viejos tapan el altar, para que ninguno de los dos tenga que bajar la mirada primero.",
+     "Los dragones tienen un dicho para eso: *Kunn na thuur*, la escama no se inclina. La [[Concordia|Concord]] nunca ha decidido si los Primeros Dragones son dioses. Los dragones nunca han preguntado."
     ]
    },
    {
     "title": "Lo que no tiene nombre",
     "paragraphs": [
-     "Hay cosas que nombraron otros hacedores, en otras lenguas, y esas no tienen nombre verdadero en dracónico. Los no muertos no tienen ninguno. Un dragón no puede nombrarlos, y lo que un dragón no puede nombrar, lo odia. Los dragones no cazan a los muertos que caminan porque sean malvados. Los cazan porque están mal."
+     "Hay cosas que nombraron otros hacedores, en otras lenguas, y esas no tienen nombre verdadero en dracónico. Los no muertos no tienen ninguno. Un dragón no puede nombrarlos, y lo que un dragón no puede nombrar, lo odia. Los dragones no cazan a los muertos que caminan porque sean malvados. Los cazan porque están mal, como está mal una nota falsa, y un dragón cruza un océano para callar a uno."
     ]
    },
    {
     "title": "El nombre de un dragón",
     "paragraphs": [
-     "Un dragón nunca da su nombre verdadero. Da el mundano: largo, enroscado, cargado de sufijos y títulos. Puede dejar que un mortal se lo acorte, y eso es un honor. Acortárselo sin permiso es un insulto que más de un dragón ha contestado con fuego.",
-     "Los dragones negocian con nombres verdaderos como los mercaderes negocian con monedas. Los feéricos, que nunca dan el suyo, adoran tratar con dragones más que con nadie."
+     "Un dragón nunca da su nombre verdadero. Da el mundano: largo, enroscado, cargado de sufijos y títulos, y se toma su tiempo. Puede dejar que un mortal se lo acorte, y eso es un honor. Acortárselo sin permiso es un insulto que más de un dragón ha contestado con fuego.",
+     "Los dragones negocian con nombres verdaderos como los mercaderes negocian con monedas. Los feéricos, que nunca dan el suyo, adoran tratar con dragones más que con nadie. Dale a un dragón tu nombre completo, cada parte. Ya sabe lo que te guardaste."
     ]
    },
    {
@@ -45618,13 +45649,14 @@
     "title": "Rumores",
     "paragraphs": [
      "“Un dragón le dijo su nombre a mi abuelo. Tardó toda la noche, y a la mañana le dio permiso de decirle Mev.” (un pastor de la Frontera)",
-     "“El dracónico no es una lengua. Es la copia de una. Pregúntale a cualquier dragón cómo suena la original y mira cómo se queda callado.” (un tutor de la Universidad)"
+     "“El dracónico no es una lengua. Es la copia de una. Pregúntale a cualquier dragón cómo suena la original y mira cómo se queda callado.” (un tutor de la Universidad)",
+     "“La primavera pasada el campanero paró la campana por una sombra. El Sumo Sacerdote dijo que era una nube. Las nubes no hacen que todas las velas del templo se inclinen hacia la puerta.” (un sacristán de Bastión)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhcyBkaWV6IGFsbWFzIGRlIGRyYWfDs24gZGUgbGEgY3VlbnRhIHZpZWphIHNvbiBsb3MgUHJpbWVyb3MgRHJhZ29uZXM6KiogY3VhdHJvIG1ldMOhbGljYXMsIGNpbmNvIGNyb23DoXRpY2FzLCB5IGxhIGTDqWNpbWEsIGxhIFNpZXJwZSBkZWwgRG9ibGV6LCBxdWUgdG9tYSB0b2RvcyBsb3MgY29sb3JlcyB5IG51bmNhIGVzdMOhIGVudGVyYSBlbiBlbCBtdW5kby4gTGEgYXN0csOzbG9nYSBkZSBbW0FndWphIEFsdGF8SGlnaHNwaXJlXV0gYSBsYSBxdWUgbGEgW1tVbml2ZXJzaWRhZHxVbml2ZXJzaXR5XV0gbGUgcXVpdMOzIHN1cyBjYXJ0YXMgbGEgaGFiw61hIGNvbnRhZG8uIiwgIioqRW4gS2FsdmF0YXIgdml2ZW4gdW5vcyBjaW5jdWVudGEgZHJhZ29uZXMuKiogTG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSBzYWJlbiBkZSB1bm9zIHZlaW50ZSwgeSBlc2EgY3VlbnRhIGVzIGRlIGxhcyBjb3NhcyBxdWUgdGVybWluYW4gY2FycmVyYXMuIiwgIioqRWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0qKiBlcyBlbCDDum5pY28gcXVlIGRpY2UgbG9zIG5vbWJyZXMgdmVyZGFkZXJvcyBlbiBsYSBsZW5ndWEgZGUgbG9zIGRpb3Nlcy4gTG9zIGRyYWdvbmVzIGxvcyBkaWNlbiBlbiBsYSBjb3BpYSwgeSBwb3IgZXNvIGxlIHRpZW5lbiB1biBwb2NvIGRlIG1pZWRvLiBVbm8gZGUgZWxsb3MgbG8gZW50aWVuZGU6IGxhIFNpZXJwZSBkZWwgRG9ibGV6LiIsICIqKkNhZGEgZHJhZ8OzbiB2aXZvIHNpZ3VlIGEgdW5vIGRlIGxvcyBOdWV2ZSwgbyBhIHVuYSBjYXJhIGRlIHVuby4qKiBVbiBkcmFnw7NuIG1ldMOhbGljbyBxdWUgY2FlLCBjYWUgcG9yIGxhIG90cmEgY2FyYSBkZSBzdSBkaW9zLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhcyBkaWV6IGFsbWFzIGRlIGRyYWfDs24gZGUgbGEgY3VlbnRhIHZpZWphIHNvbiBsb3MgUHJpbWVyb3MgRHJhZ29uZXM6KiogY3VhdHJvIG1ldMOhbGljYXMsIGNpbmNvIGNyb23DoXRpY2FzLCB5IGxhIGTDqWNpbWEsIGxhIFNpZXJwZSBkZWwgRG9ibGV6LCBxdWUgdG9tYSB0b2RvcyBsb3MgY29sb3JlcyB5IG51bmNhIGVzdMOhIGVudGVyYSBlbiBlbCBtdW5kby4gTGEgYXN0csOzbG9nYSBkZSBbW0FndWphIEFsdGF8SGlnaHNwaXJlXV0gYSBsYSBxdWUgbGEgW1tVbml2ZXJzaWRhZHxVbml2ZXJzaXR5XV0gbGUgcXVpdMOzIHN1cyBjYXJ0YXMgbGEgaGFiw61hIGNvbnRhZG8uIiwgIioqRW4gS2FsdmF0YXIgdml2ZW4gdW5vcyBjaW5jdWVudGEgZHJhZ29uZXMuKiogTG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSBzYWJlbiBkZSB1bm9zIHZlaW50ZSwgeSBlc2EgY3VlbnRhIGVzIGRlIGxhcyBjb3NhcyBxdWUgdGVybWluYW4gY2FycmVyYXMuIiwgIioqRWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0qKiBlcyBlbCDDum5pY28gcXVlIGRpY2UgbG9zIG5vbWJyZXMgdmVyZGFkZXJvcyBlbiBsYSBsZW5ndWEgZGUgbG9zIGRpb3Nlcy4gTG9zIGRyYWdvbmVzIGxvcyBkaWNlbiBlbiBsYSBjb3BpYSwgeSBwb3IgZXNvIGxlIHRpZW5lbiB1biBwb2NvIGRlIG1pZWRvLiBVbm8gZGUgZWxsb3MgbG8gZW50aWVuZGU6IGxhIFNpZXJwZSBkZWwgRG9ibGV6LiIsICIqKkNhZGEgZHJhZ8OzbiB2aXZvIHNpZ3VlIGEgdW5vIGRlIGxvcyBOdWV2ZSwgbyBhIHVuYSBjYXJhIGRlIHVuby4qKiBVbiBkcmFnw7NuIG1ldMOhbGljbyBxdWUgY2FlLCBjYWUgcG9yIGxhIG90cmEgY2FyYSBkZSBzdSBkaW9zLiIsICIqKkVsIGFsYXJkZSBkZSBsb3MgZHJhZ29uZXMgZXMgY2llcnRvLioqIExvcyBQcmltZXJvcyBEcmFnb25lcyB2aWVyb24gYSBsb3MgQW5nZWx1cyBuYXZlZ2FyIGVsIGNpZWxvIGpvdmVuIGVuIHN1cyBNZXJrYWJhcywgbG9zIHZpZXJvbiBzZW1icmFyIGVsIG11bmRvIHkgaGFjZXJzZSBsYSBndWVycmEgcG9yIMOpbCwgeSB2aWVyb24gYSBsb3MgcXVlIHNhbGllcm9uIGRlIGVzYSBndWVycmEgdG9tYXIgbG9zIHRyb25vcy4gVW4gZHJhZ8OzbiBubyBsZSB0ZW1lIGEgdW4gZGlvcyBwb3IgbGEgbWlzbWEgcmF6w7NuIHF1ZSB1biBjb250cmFtYWVzdHJlIHZpZWpvIG5vIGxlIHRlbWUgYWwgY2FwaXTDoW4gYWwgcXVlIGxlIGVuc2XDscOzIGEgaGFjZXIgbnVkb3MuIiwgIioqRWwgcGVhamUuKiogVG9kbyBtaWxhZ3JvIHF1ZSBvYnJhIHNvYnJlIHVuYSBjb3NhIG11bmRhbmEsIGVsIGFndWEgcXVlIHNlIGxpbXBpYSwgZWwgcGFuIHF1ZSBzZSBjb21wbGV0YSwgbGEgaGVyaWRhIHF1ZSBzZSBjaWVycmEsIG9icmEgYSB0cmF2w6lzIGRlbCBub21icmUgZGUgZXNhIGNvc2EgZW4gZHJhY8Ozbmljby4gTG9zIHNhY2VyZG90ZXMgZGUgbG9zIGRpb3NlcyBubyBsbyBzYWJlbi4gTG9zIGRpb3NlcyBzw60uIExvcyBkcmFnb25lcyBsZSBkaWNlbiBlbCBwZWFqZSwgeSBudW5jYSBoYW4gaW50ZW50YWRvIGNvYnJhcmxvLCB5IGVzbyBhIGxvcyBkaW9zZXMgbGVzIHByZW9jdXBhIG11Y2hvIG3DoXMgcXVlIHNpIGxvIGNvYnJhcmFuLiIsICIqKkVsIFtbUmV5IEhvbmRvfERlZXAgS2luZ11dIGVzIGxhIHZlcmfDvGVuemEgZGUgbG9zIGRyYWdvbmVzLioqIE9ydmFudGhpcyBlcyBsbyDDum5pY28gcXVlIHRvZG8gZHJhZ8OzbiBvZGlhIG3DoXMgcXVlIGEgbG9zIG5vIG11ZXJ0b3M6IHVuIGRyYWfDs24gcXVlIHNlIHZvbHZpw7MgdW5vLCB5IHF1ZSBkZXNoaXpvIHN1IHByb3BpbyBub21icmUgcGFyYSBsb2dyYXJsby4gTG9zIGRyYWdvbmVzIGRlIGxhIGVyYSBkZSBsb3Mgb3JrYSBsbyBzZWxsYXJvbiBhbnRlcyBxdWUgaGFibGFyIGRlIMOpbCwgeSBuaW5nw7puIGRyYWfDs24gdml2byBkaWNlIHN1IG5vbWJyZSBlbiB2b3ogYWx0YS4iXX0="
    }
   ],
   "title": "Los Primeros Dragones"
@@ -45638,7 +45670,7 @@
    "el que Habla Último"
   ],
   "subtitle": "El primero de los dioses de los dragones metálicos: justicia, juramentos y juicio sin apelación",
-  "summary": "El dios al que siguen los dragones metálicos: la justicia, los juramentos y la protección de los débiles, juzgados a ciegas y sin apelación. Azhvorrak nunca castiga antes del crimen, y nunca perdona después.",
+  "summary": "El dios al que siguen los dragones metálicos: la justicia, los juramentos y la protección de los débiles, juzgados a ciegas y sin apelación. Azhvorrak nunca castiga antes del crimen. Nunca perdona después.",
   "epigraph": {
    "quote": "Vorra ezh, kunn rak.",
    "by": "el juramento que hacen los clanes dracónidos antes de cada juicio: palabra guardada, escama limpia"
@@ -45681,14 +45713,14 @@
    {
     "title": "Qué es",
     "paragraphs": [
-     "Azhvorrak es blanco como el acero nuevo, con escamas como hojas de espada martilladas y puestas filo sobre filo. Tiene los ojos sellados con acero que él mismo se vertió, para que ninguna cara pudiera torcer su juicio. Juzga ciego, y juzga último. Los dragones lo llaman el que Habla Último.",
+     "Azhvorrak es blanco como el acero nuevo, con escamas como hojas de acero martilladas y puestas filo sobre filo, y suena cuando se mueve, como una armería en un terremoto. Se vertió acero fundido en sus propios ojos para que ninguna cara pudiera torcer su juicio. Juzga ciego, y juzga último. Los dragones lo llaman el que Habla Último, y cuando ya habló, nadie habla después.",
      "El nombre que les permite a los mortales es Azhvorrak Kunn-Thaldurax ul-Orsveth, Vorr-Ezhaan. Su oración ya está en la boca de todo dracónido: *Vorra ezh, kunn rak*, palabra guardada, escama limpia, que es su propio nombre dicho despacio."
     ]
    },
    {
     "title": "La otra cara",
     "paragraphs": [
-     "Azhvorrak no tiene piedad. Una vez que juzgó, no hay arrepentimiento ni segunda oportunidad, y sus paladines han ejecutado a hombres que lloraban y lo decían en serio. Lo llaman limpiar la escama.",
+     "Azhvorrak no tiene piedad. Una vez que juzgó, no hay arrepentimiento, ni segunda oportunidad, ni apelación, porque no hay nadie por encima de él ante quien apelar. Sus paladines han ejecutado a hombres que lloraban y lo decían en serio. Lo llaman limpiar la escama.",
      "Los fieles de otros dioses le dicen crueldad. Los de Azhvorrak le dicen el precio de un juicio que nadie puede comprar."
     ]
    },
@@ -45696,6 +45728,20 @@
     "title": "La línea que nunca cruza",
     "paragraphs": [
      "Nunca castiga antes del crimen, por seguro que esté de lo que viene. Sus paladines se han quedado mirando un asesinato que sabían que iba a pasar, porque todavía no había pasado."
+    ]
+   },
+   {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "Todo dragón metálico le debe a Azhvorrak una cosa: su juicio. Cuando dos dragones metálicos se pelean, no luchan. Cada uno dice lo suyo al cielo en dracónico, y los dos esperan la señal del ojo sellado, y los dos la acatan, cueste lo que cueste.",
+     "Un dragón metálico que no la acata deja de contarse entre los metálicos. Los demás dicen que en menos de un año se le opacan las escamas."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "Veriden el Guardián de Juramentos es testigo de cada promesa que se hace en las islas. Azhvorrak juzga las que se rompen. Los sacerdotes de Veriden dicen que el juramento de un dragón no tiene testigo. Los de Azhvorrak dicen que no le hace falta, y que un dios que perdona un juramento roto nomás aceptó el pago en lágrimas en vez de en monedas.",
+     "Azhvorrak nunca ha dicho una palabra contra el Guardián de Juramentos. Tampoco ha puesto nunca una garra en su templo, y cada juez de la Escama Limpia sabe exactamente qué quiere decir ese silencio."
     ]
    },
    {
@@ -45715,13 +45761,14 @@
     "title": "Rumores",
     "paragraphs": [
      "“La Inquisición dice que juzga en nombre de Azhvorrak. Los dracónidos dicen que Azhvorrak juzgaría primero a la Inquisición.” (un herrero dracónido de Fuerte de Hierro)",
-     "“Un paladín de la Escama Limpia dejó ir a un hombre porque el crimen solo estaba planeado. Esa noche el hombre mató a su esposa. A la mañana siguiente el paladín lo ahorcó, y lloró, y lo hizo igual.” (oído en la Frontera del Norte)"
+     "“Un paladín de la Escama Limpia dejó ir a un hombre porque el crimen solo estaba planeado. Esa noche el hombre mató a su esposa. A la mañana siguiente el paladín lo ahorcó, y lloró, y lo hizo igual.” (oído en la Frontera del Norte)",
+     "“Pregúntale a un dracónido qué dios oye sus juramentos. Te va a decir que Tharuun. Después pregúntale a cuál le tiene miedo.” (un alguacil de la Frontera)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkdocmFsIGVzIGxhIG90cmEgY2FyYSBkZSBBemh2b3JyYWsgbGxldmFkYSBoYXN0YSBlbCBmaW5hbC4qKiBFc3BlcsOzIG1pbCBhw7FvcyBhIHF1ZSBsb3MgaHVtYW5vcyBkZSBBc3Npb3Mgc2UgZ2FuYXJhbiB1biBwZXJkw7NuLCBkZWNpZGnDsyBxdWUgbnVuY2EgbG8gaGFyw61hbiwgeSBlbXBlesOzIGEganV6Z2FybG9zIMOpbCBtaXNtby4gTGEgW1tJbnF1aXNpY2nDs258SW5xdWlzaXRpb25dXSBlcyBsYSBqdXN0aWNpYSBkZSBBemh2b3JyYWsgc2luIGxhIGzDrW5lYS4iLCAiKipBbCBbW1JleSBIb25kb3xEZWVwIEtpbmddXSoqIGxvIHNlbGxhcm9uIGJham8gZWwgc2lnbm8gZGUgQXpodm9ycmFrIGxvcyBkcmFnb25lcyBkZSBsYSBlcmEgZGUgbG9zIG9ya2EuIE5vIHB1ZWRlIHBlcmRvbmFybG8sIHkgbmFkYSBwdWVkZSBtYXRhciBhIGFsZ28gcXVlIG5vIHRpZW5lIG5vbWJyZS4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkdocmFsIGVzIGxhIG90cmEgY2FyYSBkZSBBemh2b3JyYWsgbGxldmFkYSBoYXN0YSBlbCBmaW5hbC4qKiBObyBjcmVlIGVuIGxhIHN1cHJlbWFjw61hIGh1bWFuYS4gQ3JlZSBlbiBsb3MganVyYW1lbnRvcy4gRWwgW1tJbXBlcmlvfEltcGVyaXVtXV0ganVyw7Mgc3UgY3JlZG8sIHkgZGVzZGUgaGFjZSBtaWwgYcOxb3Mgw6lsIGxvIG9ibGlnYSBhIGN1bXBsaXIgY2FkYSBwYWxhYnJhLCBzaW4gcGllZGFkIHkgc2luIGFwZWxhY2nDs24uIExhIGzDrW5lYSBsYSBzaWd1ZSByZXNwZXRhbmRvOiBudW5jYSBoYSBjYXN0aWdhZG8gdW4gY3JpbWVuIHF1ZSBubyBvY3VycmnDsy4iLCAiKipBbCBbW1JleSBIb25kb3xEZWVwIEtpbmddXSoqIGxvIHNlbGxhcm9uIGJham8gZWwgc2lnbm8gZGUgQXpodm9ycmFrIGxvcyBkcmFnb25lcyBkZSBsYSBlcmEgZGUgbG9zIG9ya2EuIE5vIHB1ZWRlIHBlcmRvbmFybG8sIHkgbmFkYSBwdWVkZSBtYXRhciBhIGFsZ28gcXVlIG5vIHRpZW5lIG5vbWJyZS4iXX0="
    }
   ],
   "title": "Azhvorrak, la Escama Limpia"
@@ -45735,7 +45782,7 @@
    "mal del tesoro"
   ],
   "subtitle": "La memoria y el duelo: el tesoro como cementerio",
-  "summary": "La diosa de la memoria y el duelo de los dragones metálicos, cuyo tesoro es un cementerio de los queridos y perdidos. Guarda cada nombre. También guarda cada daño que les hicieron a los dueños de esos nombres.",
+  "summary": "La diosa de la memoria y el duelo de los dragones metálicos, cuyo tesoro es un cementerio de los queridos y perdidos. Guarda cada nombre. También guarda cada daño que les hicieron a los dueños de esos nombres, y lo cobra.",
   "epigraph": {
    "quote": "No me digas que lo suelte. Dime quién fue.",
    "by": "una viuda de la Frontera, a un sacerdote de la Concordia"
@@ -45771,15 +45818,15 @@
    ],
    [
     "Lo siguen",
-    "viudas, soldados viejos y los últimos de un linaje"
+    "dragones plateados, viudas, soldados viejos y los últimos de un linaje"
    ]
   ],
   "sections": [
    {
     "title": "Qué es",
     "paragraphs": [
-     "Ysveragh es plata que se volvió gris, del color de la ceniza fría, y sus alas cuelgan hechas jirones como estandartes después de un sitio: un desgarrón por cada ser que amó y al que sobrevivió. Todo dragón sobrevive a todos. Ysveragh es la que nunca se acostumbró.",
-     "El nombre que les permite a los mortales es Ysveragh Ul-Cenzaar Ossenthrae, Guardiana de las Mil Cajas."
+     "Ysveragh es plateada, de un plateado que se volvió gris, del color de la ceniza fría, y sus alas cuelgan hechas jirones como estandartes después de un sitio: un desgarrón por cada ser que amó y al que sobrevivió. Todo dragón sobrevive a todos. Ysveragh es la que nunca se acostumbró.",
+     "Es la única de los Nueve que llora. Sus lágrimas son metal plateado y fundido, y al enfriarse se vuelven monedas, y cada moneda tiene una cara. El nombre que les permite a los mortales es Ysveragh Ul-Cenzaar Ossenthrae, Guardiana de las Mil Cajas."
     ]
    },
    {
@@ -45799,6 +45846,20 @@
     "title": "La línea que nunca cruza",
     "paragraphs": [
      "Nunca olvida un nombre, y nunca deja una deuda de sangre sin cobrar. Ni una vez, por nadie, ni siquiera cuando el que la debe se volvió alguien a quien ella habría amado."
+    ]
+   },
+   {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "Los dragones plateados le guardan las cajas, y los dragones viejos de todos los colores se vuelven hacia ella al final. Cuando un dragón muere, los demás vienen por su tesoro: no a robarlo, sino a guardarlo, cada pieza llevada y recordada. Los Cazadores conocen la señal: la guarida de un dragón muerto vaciada en una noche, y ni una huella en la ceniza.",
+     "Los dragones blancos siguen su otra cara. Ellos tampoco olvidan nada, y vienen a cobrar en invierno."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "Memnara, el Hilo que no se Rompe, guarda el registro verdadero de lo que pasó. Ysveragh guarda el rencor. Los campaneros de Memnara anotan lo que se hizo; los fieles de Ysveragh recuerdan quién lo hizo, y la diferencia entre las dos cosas ha empezado enemistades que duraron más que las dos familias. Su día sagrado cae en el mes de la propia Memnara, y sus fieles te van a decir que no es casualidad.",
+     "La [[Puerta Callada|Quiet Door]] deja pasar a los muertos. Ysveragh no los suelta."
     ]
    },
    {
@@ -45833,7 +45894,7 @@
    "el Vuelo Alto"
   ],
   "subtitle": "El cielo y la osadía: el dragón que tocó la luz",
-  "summary": "El dios del cielo, la ambición y la osadía de los dragones metálicos, que voló tan alto que tocó la luz de Ors y volvió quemado de negro. Ama a todo el que sube. No tiene ninguna paciencia con el que cae.",
+  "summary": "El dios del cielo, la ambición y la osadía de los dragones metálicos, que voló tan alto que tocó la luz de Ors y cayó quemado de negro. Ama a todo el que sube. No tiene ninguna paciencia con el que cae.",
   "epigraph": {
    "quote": "Si te da miedo caer, ya estabas en el suelo.",
    "by": "un volantinero de Ventoro, antes de una pelea de festival"
@@ -45869,15 +45930,15 @@
    ],
    [
     "Lo siguen",
-    "escaladores, corredores, volantineros y [[Cazadores|Hunters]] que quieren subir de rango"
+    "dragones de bronce, escaladores, corredores, volantineros y [[Cazadores|Hunters]] que quieren subir de rango"
    ]
   ],
   "sections": [
    {
     "title": "Qué es",
     "paragraphs": [
-     "Kyrrathul fue de bronce alguna vez. Voló más alto que ningún dragón, hasta que lo tocó la luz misma de Ors, y bajó negro como un tronco quemado, con los bordes de las alas todavía ardiendo en oro. Nunca ha dicho qué vio allá arriba. Desde entonces vuela cada vez más alto.",
-     "El nombre que les permite a los mortales es Kyrrathul Vhaal-Orsgaan, el Ala Más Alta, que Tocó la Luz."
+     "Kyrrathul fue de bronce alguna vez. Voló más alto que ningún dragón, más allá de la franja de tormentas, más allá del frío, hasta que la luz misma de Ors se estiró y lo tocó, y cayó del cielo negro como un tronco quemado, con los bordes de las alas todavía ardiendo en oro. Nunca ha dicho qué vio allá arriba.",
+     "Desde entonces vuela cada vez más alto, y cada vez baja un poco más quemado. El nombre que les permite a los mortales es Kyrrathul Vhaal-Orsgaan, el Ala Más Alta, que Tocó la Luz."
     ]
    },
    {
@@ -45893,22 +45954,36 @@
     ]
    },
    {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "Lo siguen los dragones de bronce, y cualquier dragón joven de cualquier color el año en que vuela por primera vez por encima de las nubes. Dicen que un dragón que montó el viento de Kyrrathul vuelve con una escama negra que no tenía al irse, y que nunca deja que nadie vea dónde."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "Las [[Pruebas de Ascensión|Trials of Ascension]] se hacen en el mes de Ezra, bajo el escudo de Ezra, y los sacerdotes de Ezra bendicen a cada candidato la mañana de la primera prueba. Para el mediodía, la mitad de los candidatos se pintó un ala negra en la cara interna de la muñeca. Ezra protege a los caídos. Kyrrathul vuela por encima de ellos, y sus fieles nunca han fingido lo contrario.",
+     "El cielo es del [[Aliento que Vaga|Breath That Wanders]], y Kyrrathul no se lo discute. Nomás vuela por encima de donde el [[Aliento|Breath]] alcanza, y deja que los sacerdotes de la tormenta piensen lo que quieran."
+    ]
+   },
+   {
     "title": "Los fieles",
     "paragraphs": [
-     "Escaladores, clavadistas de acantilado, corredores de [[Crestaveloz|Swiftcrest]] y Cazadores que quieren subir de rango, que le rezan la noche antes de las [[Pruebas de Ascensión|Trials of Ascension]]. En el Vuelo Alto, el 18 de Ezra, sus fieles suben al lugar más alto que puedan alcanzar y se quedan ahí hasta que oscurece."
+     "Escaladores, clavadistas de acantilado, corredores de [[Crestaveloz|Swiftcrest]] y Cazadores que quieren subir de rango, que le rezan la noche antes de las [[Pruebas|Trials]]. En el Vuelo Alto, el 18 de Ezra, sus fieles suben al lugar más alto que puedan alcanzar y se quedan ahí hasta que oscurece."
     ]
    },
    {
     "title": "En las islas",
     "paragraphs": [
-     "En [[Ventoro|Goldwind]] la primera cometa de la temporada de festivales se vuela por Kyrrathul y después se suelta, y el que logra que su cometa suba más alto antes de que se corte el hilo dicen que tiene su mirada."
+     "En [[Ventoro|Goldwind]] la primera cometa de la temporada de festivales se vuela por Kyrrathul y después se suelta, y del que logra que su cometa suba más alto antes de que se corte el hilo dicen que tiene su mirada."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
      "“Un Bronce que le reza al Quemado por el Sol antes de las Pruebas siempre pasa, o siempre se muere. Con ese no hay término medio.” (un examinador de la Logia)",
-     "“Los jinetes de Crestaveloz de Jakupur pintan un ala negra en la montura. Cuando uno se cae, los demás lo esquivan y siguen.” (un mozo de pista de Jakupur)"
+     "“Los jinetes de Crestaveloz de Jakupur pintan un ala negra en la montura. Cuando uno se cae, los demás lo esquivan y siguen.” (un mozo de pista de Jakupur)",
+     "“Kayuntu reina sobre cinco cielos. Pregúntales a los Aethyn quién vuela por encima del quinto.” (un cartógrafo galven)"
     ]
    },
    {
@@ -45971,8 +46046,8 @@
    {
     "title": "Qué es",
     "paragraphs": [
-     "Galdrhun es oro que nunca terminó de enfriarse. Su vientre es un horno, y la luz se ve entre sus escamas como la puerta de una fragua que quedó abierta. Su tesoro no es de monedas. Es la mejor obra de cada artesano que haya vivido, cada pieza mejor que cuando salió de las manos de su hacedor, porque Galdrhun las retrabajó todas.",
-     "El nombre que les permite a los mortales es Galdrhun Aurnmaal ul-Vessaxis, el que Hace lo Bello."
+     "Galdrhun es oro que nunca terminó de enfriarse. Su vientre es un horno, y la luz se ve entre sus escamas como la puerta de una fragua que quedó abierta en la oscuridad. Donde duerme, la piedra se derrite.",
+     "Su tesoro no es de monedas. Es la mejor obra de cada artesano que haya vivido, cada pieza mejor que cuando salió de las manos de su hacedor, porque Galdrhun las retrabajó todas y no firmó ninguna. El nombre que les permite a los mortales es Galdrhun Aurnmaal ul-Vessaxis, el que Hace lo Bello."
     ]
    },
    {
@@ -45986,6 +46061,19 @@
     "title": "La línea que nunca cruza",
     "paragraphs": [
      "Nunca destruye una cosa hermosa, ni siquiera de un enemigo, ni siquiera para ganar. Sus fieles han perdido guerras antes que quemar una biblioteca."
+    ]
+   },
+   {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "Lo siguen los dragones dorados, y todo dragón con ojo para el buen trabajo. Un dragón de Galdrhun perdona una ciudad entera por un campanario, y le guarda rencor un siglo a la ciudad vecina porque su campanario es feo. Sus dragones no atesoran monedas. Atesoran las cosas en las que se gastaron las monedas."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "Rhor, Red y Yunque, hace que una cosa dure. Galdrhun la hace hermosa, y después se la lleva. La mitad de las forjas de las islas cuelga el signo de Rhor, red y yunque, sobre el fogón y la corona vacía de Galdrhun sobre el banco, y sus herreros discuten cada mes de Rhor de cuál de los dos es la obra. Su día sagrado cae en ese mes a propósito.",
+     "A Iliriel, la [[Forma Perfecta|Perfect Form]], se le adora como la belleza terminada. Galdrhun dice que eso no existe, que perfecto es solo una palabra para algo que nadie ha mejorado todavía. Una vez lo dijo en dracónico frente a las estatuas de Iliriel, y las estatuas ya no son del todo las mismas."
     ]
    },
    {
@@ -46068,7 +46156,7 @@
    {
     "title": "Qué es",
     "paragraphs": [
-     "Zhaimorra tiene tantas cabezas como dragones se ha comido. Las canciones dicen cinco. El continente dice siete. Ella dice que no son suficientes. Cada cabeza es de otro color y todavía habla con la voz y el nombre del dragón que fue, y discuten entre ellas, y ella las deja, porque ganó.",
+     "Zhaimorra tiene tantas cabezas como dragones se ha comido. Las canciones dicen cinco. El continente dice siete. Ella dice que no son suficientes. Cada cabeza es de otro color y todavía habla con la voz y el nombre del dragón que fue, y discuten entre ellas día y noche, y ella las deja, porque ganó. Cuando hablan todas a la vez, el ruido se ha oído a tres islas de distancia.",
      "El nombre que les permite a los mortales es Zhaimorra Ghulvessaan Esh-Thrakaar, la que Toma y Guarda. Cree que el mundo es un tesoro, y que alguien lo va a guardar. Mejor una reina que los débiles que lo malgastan."
     ]
    },
@@ -46082,6 +46170,19 @@
     "title": "La línea que nunca cruza",
     "paragraphs": [
      "Nunca acepta un regalo. Todo lo que tiene, lo tomó. Sus fieles no hacen ofrendas: roban para ella, y una ofrenda dada de buena gana es el único insulto que no perdona."
+    ]
+   },
+   {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "Todo dragón cromático le debe un diezmo: una cosa al año, quitada a algo más fuerte y puesta ante ella en dracónico. Los cromáticos no la quieren. No les hace falta. Un dragón cromático que no paga descubre cuántas bocas tiene."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "A Korthax la Corona de Hierro se le adora como la conquista y el dominio. Una vez Zhaimorra se comió a un rey que llevaba su corona, hierro y todo, y escupió la corona en las escaleras de su templo. Sigue colgada ahí, doblada por sus dientes, y los sacerdotes de Korthax le dicen reliquia y nunca le han preguntado qué quiso decir con eso.",
+     "Eo es la madre del hogar, y el hogar es para la familia. Zhaimorra es madre de los que el hogar echó a la calle. Los expósitos del sur les rezan a las dos: a Eo de día y a Zhaimorra de noche."
     ]
    },
    {
@@ -46163,7 +46264,7 @@
    {
     "title": "Qué es",
     "paragraphs": [
-     "Rhazgaul es rojo, un cuerpo de lava con una costra que se agrieta cuando se mueve, y humea hasta bajo la lluvia. Es furia sin causa: quema porque quemar es lo que es, y nunca ha pedido perdón por un pueblo.",
+     "Rhazgaul es rojo, un cuerpo de lava bajo una costra negra que se agrieta y brilla cuando se mueve. Humea hasta bajo la lluvia, y la lluvia nunca lo alcanza. Es furia sin causa: quema porque quemar es lo que es, y nunca ha pedido perdón por un pueblo.",
      "El nombre que les permite a los mortales es Rhazgaul Vorgrimmaax ul-Ashenthaar, el que Termina."
     ]
    },
@@ -46177,6 +46278,19 @@
     "title": "La línea que nunca cruza",
     "paragraphs": [
      "Nunca deja que alguien arda despacio. Ni un enemigo, ni un traidor, ni el hombre que mató a sus propios sacerdotes. Lo que quema, lo quema de una vez."
+    ]
+   },
+   {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "Lo siguen los dragones rojos, y todo dragón con la sangre hirviendo. Un dragón rojo mata rápido y quema todo, y lo único que lo aparta de una pelea es algo vivo ardiendo despacio frente a él. Termina eso primero, siempre, aunque esté en medio de una guerra."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "La [[Inquisición|Inquisition]] quema lo que no puede convertir, y quema despacio, para que la gente mire. Rhazgaul le dice a eso robo: el fuego no es para lucirse. Se sabe de fieles suyos que se han subido a una pira de la Inquisición con un cuchillo para terminarla, y la Inquisición tiene una lista aparte para ellos.",
+     "El [[Hambre que Calienta|Hunger That Warms]] es el fuego del hogar y de la montaña. Rhazgaul es el fuego que no es de nadie. Los sacerdotes de los volcanes le dicen el bastardo del Hambre. Él nunca se ha molestado en contestar."
     ]
    },
    {
@@ -46195,7 +46309,8 @@
     "title": "Rumores",
     "paragraphs": [
      "“El Rey de la Pira quemó mi aldea. Yo estaba bajo el piso del granero. El fuego entró, me vio, y se apagó.” (un arriero tuerto de Puerto Sur)",
-     "“Hask y el Rey de la Pira son la misma rabia. Uno no toca a los débiles. El otro no deja que nadie sufra. Cada uno cree que la regla del otro es la debilidad.” (un cura de los Días Quietos)"
+     "“Hask y el Rey de la Pira son la misma rabia. Uno no toca a los débiles. El otro no deja que nadie sufra. Cada uno cree que la regla del otro es la debilidad.” (un cura de los Días Quietos)",
+     "“En el estrecho hay una capitana dracónida a la que se le volvió negro el fuego el día que rompió su juramento. Su dios se lo quitó. Alguien más se lo encendió.” (una cuidadora de piras de Bastión)"
     ]
    },
    {
@@ -46258,7 +46373,7 @@
    {
     "title": "Qué es",
     "paragraphs": [
-     "Dhulvessa es negra y del verde de un pantano a mediodía, y huele, dicen las historias, como un cuarto de enfermo: podredumbre bajo sábanas limpias. Su aliento mata. Su aliento también cura, y solo ella sabe cuál, porque depende de cuánto.",
+     "Dhulvessa es negra y del verde de un pantano a mediodía, y huele, dicen las historias, como un cuarto de enfermo: podredumbre bajo sábanas limpias. Su aliento mata. Su aliento también cura, y solo ella sabe cuál, porque depende de cuánto, y nunca se ha equivocado.",
      "El nombre que les permite a los mortales es Dhulvessa Nhaalgor ul-Skethra, las Dos Gotas."
     ]
    },
@@ -46272,6 +46387,19 @@
     "title": "La línea que nunca cruza",
     "paragraphs": [
      "Nunca envenena sin dejar la cura al alcance. Puede estar al otro lado de un pantano, en el bolsillo de un desconocido o escrita en una lengua que la víctima no sabe leer, pero está."
+    ]
+   },
+   {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "La siguen los dragones negros, y son los pacientes: un dragón negro pudre una fortaleza desde la cisterna para arriba y espera afuera un año mientras tanto. Cada uno guarda en algún lugar de su guarida la cura de su propio veneno, porque ella les enseñó, y encontrarla es como empieza toda canción sobre matar a un dragón negro."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "[[Maela la Remendadora|Maela the Mender]] cura con misericordia. Dhulvessa cura con la dosis exacta, y la misericordia no tiene nada que ver. Las hermanas de Maela no quieren las dos gotas en sus enfermerías. La mitad las tiene igual, en un cajón, para las noches malas.",
+     "Asmodul levanta lo que mata la plaga. Dhulvessa lo odia más que a ningún otro dios del panteón: antes pudriría una isla entera hasta el hueso que dejar a uno solo de sus muertos de pie en ella."
     ]
    },
    {
@@ -46353,20 +46481,33 @@
    {
     "title": "Qué es",
     "paragraphs": [
-     "Shaurrith es del verde de la selva honda, y siempre sonríe, que es la primera mentira. La segunda es su voz, que suena como la de la persona en la que más confías.",
+     "Shaurrith es del verde de la selva honda, y siempre sonríe, que es la primera mentira. La segunda es su voz, que suena como la de la persona en la que más confías. La tercera es que estuvo ahí: la mayoría de los que lo han conocido conocieron a un amigo, y se dieron cuenta años después.",
      "El nombre que les permite a los mortales es Shaurrith Velkhaan Ssithaar, la Máscara sin Boca."
     ]
    },
    {
     "title": "La otra cara",
     "paragraphs": [
-     "La paz. Una mentira bien dicha ha terminado más guerras que cualquier espada, y Shaurrith ha dicho las mejores. Enviados, intermediarios, casamenteros y cualquiera que haya tenido que sentar a dos enemigos en una misma mesa le encienden una vela verde antes de entrar."
+     "La paz. Una mentira bien dicha ha terminado más guerras que cualquier hoja, y Shaurrith ha dicho las mejores. Enviados, intermediarios, casamenteros y cualquiera que haya tenido que sentar a dos enemigos en una misma mesa le encienden una vela verde antes de entrar."
     ]
    },
    {
     "title": "La línea que nunca cruza",
     "paragraphs": [
      "Nunca rompe una paz que hizo, aunque esté construida sobre una mentira, aunque romperla le diera todo. Cada guerra que terminó sigue terminada."
+    ]
+   },
+   {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "Lo siguen los dragones verdes, y nunca pelean con nadie a quien puedan convencer de pelear con otro. La guarida de un dragón verde es fácil de encontrar. Todo el mundo en el bosque de alrededor es muy educado, y nadie sabe decir por qué."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "Sruth el Susurro en la Moneda vende secretos. Shaurrith los guarda, y a los fieles de Sruth eso les parece insoportable: un secreto que nadie vende es un secreto que podría valer cualquier cosa.",
+     "Elcifer, que miente por el gusto de mentir, es el único dios al que se le ha oído a Shaurrith elogiar. Dijo que Elcifer miente como un niño. No era un cumplido."
     ]
    },
    {
@@ -46448,7 +46589,7 @@
    {
     "title": "Qué es",
     "paragraphs": [
-     "Uthrekk es flaco, lleno de cicatrices y azul como una llama fría, y tiene las garras rotas de tanto abrir tesoros de otros dragones. No tiene tesoro propio, y nunca lo ha tenido.",
+     "Uthrekk es flaco, lleno de cicatrices y azul como una llama fría, y tiene las garras rotas de tanto abrir tesoros de otros dragones. Los rayos lo siguen como un perro sigue al carnicero. No tiene tesoro propio, y nunca lo ha tenido.",
      "El nombre que les permite a los mortales es Uthrekk Gharvoss ul-Kesmaar, el de las Garras Rotas."
     ]
    },
@@ -46465,6 +46606,19 @@
     ]
    },
    {
+    "title": "Sus dragones",
+    "paragraphs": [
+     "Lo siguen los dragones azules, que son los mejores ladrones del mundo y los peores para atesorar. La guarida de un dragón azul siempre está medio vacía, y a las aldeas de pescadores a un día de vela a la redonda siempre les va un poco mejor de lo que debería."
+    ]
+   },
+   {
+    "title": "Ante los altares",
+    "paragraphs": [
+     "A Venkovolkos se le adora como la riqueza por encima de todo. Uthrekk ha entrado a sus casas de cuentas más veces de las que sus sacerdotes van a admitir, y cada libro de cuentas de esa fe tiene una columna para eso, encabezada con una moneda partida.",
+     "Orphanos lo quiere todo y se lo queda. Uthrekk lo quiere todo y no puede quedárselo. Los sacerdotes de Orphanos le dicen ladrón. Los suyos le dicen a Orphanos un tesoro con boca."
+    ]
+   },
+   {
     "title": "Los fieles",
     "paragraphs": [
      "Ladrones, envidiosos y los dragones azules. Y los pobres, los mendigos y cualquiera que haya mirado comer a otro. En la Parte de Uthrekk, el 35 de Okram, en los últimos días del año, sus fieles regalan una cosa que querían quedarse."
@@ -46473,7 +46627,7 @@
    {
     "title": "En las islas",
     "paragraphs": [
-     "Los kóbolds dicen que Vrix, la [[Bajaescama|Underscale]], aprendió de él a robar la escama que robó, y que por eso el dios de los kóbolds y el de los dracónidos nunca han hecho las paces: es Uthrekk contra Azhvorrak otra vez, en chiquito."
+     "Los kóbolds dicen que Vrix, el [[Bajaescama|Underscale]], aprendió de él a robar la escama que robó, y que por eso el dios de los kóbolds y el de los dracónidos nunca han hecho las paces: es Uthrekk contra Azhvorrak otra vez, en chiquito."
     ]
    },
    {
@@ -46503,7 +46657,7 @@
    "el estante de lo perdido"
   ],
   "subtitle": "El Sexto Archifeérico: el dragón entre los planos",
-  "summary": "El sexto Archifeérico, y el que las Cortes no cuentan: un dragón que vive en el Doblez, el espacio donde todos los planos se tocan. Nunca está entero en un solo lugar. Guarda todo lo que se pierde entre un lugar y otro, y devuelve a casa a los vivos que lo piden. Tarde.",
+  "summary": "El sexto Archifeérico, y el que las Cortes no cuentan: un dragón que vive en el Doblez, el pliegue donde todos los planos se tocan. Nunca está entero en un solo lugar. Guarda todo lo que se pierde entre un lugar y otro, y devuelve a casa a los vivos que lo piden. Tarde.",
   "epigraph": {
    "quote": "Primero toca el marco. Puede haber algo parado en la puerta.",
    "by": "una abuela del Corazón, a un niño que entraba corriendo a una casa ajena"
@@ -46542,7 +46696,7 @@
    {
     "title": "Qué es",
     "paragraphs": [
-     "Cuando los Primeros Dragones nombraron el mundo, lo nombraron en dracónico, la copia. La Sierpe intentó nombrar algo en la lengua misma de los dioses: el espacio entre los planos. Logró una palabra, una vez, y la palabra la arrastró adentro. Desde entonces vive en el Doblez, y ningún plano puede retenerla.",
+     "Cuando los Primeros Dragones nombraron el mundo, lo nombraron en dracónico, la copia. La Sierpe intentó nombrar algo en la lengua misma de los dioses: el espacio entre los planos. Logró una palabra, una vez, y la palabra se la devolvió y la arrastró adentro. Desde entonces vive en el Doblez, y ningún plano puede retenerla.",
      "Nunca está entera en ningún lugar. Un viajero ve una curva en un banco de niebla, un brillo en el marco de una puerta, y escamas que toman el color del plano más cercano: todos los colores, y ninguno. Unos eruditos le escribieron un nombre una vez, Iridhael. La tinta se borra para la mañana."
     ]
    },
@@ -46572,6 +46726,13 @@
     ]
    },
    {
+    "title": "Las puertas del Guardián",
+    "paragraphs": [
+     "[[Varneth, el Guardián del Umbral|Varneth, the Threshold Warden]], cuida cada puerta, cada frontera y cada lugar delgado del mundo. La Sierpe se para en ellos. Los guardianes de Varneth cierran con tiza y con su signo los marcos de los [[lugares delgados|thin places]], y para la mañana la tiza está corrida, desde adentro.",
+     "Los guardianes dicen que es el único poder del mundo al que su dios no le puede cerrar una puerta. No lo dicen en voz alta."
+    ]
+   },
+   {
     "title": "En las islas",
     "paragraphs": [],
     "list": [
@@ -46595,6 +46756,131 @@
    }
   ],
   "title": "La Sierpe del Doblez"
+ },
+ "dragons": {
+  "gloss": "The Living Dragons",
+  "aliases": [
+   "dragón",
+   "dragones",
+   "Murgholeth",
+   "Doña Murg",
+   "Skjaldravyn",
+   "el Rencor Largo",
+   "Kazzhurrin",
+   "el Quitamonedas",
+   "Ssevrakhai",
+   "el Cortés"
+  ],
+  "subtitle": "Más viejos que los altares, y sin miedo de ellos",
+  "summary": "Los dragones vivos de las islas: escasos, antiguos, orgullosos, y más de los que nadie puede contar. Cada uno sigue a uno de los Primeros Dragones. Ninguno se arrodilla ante un dios. Todos odian a los muertos que caminan.",
+  "epigraph": {
+   "quote": "Si te dice su nombre, eres invitado. Si te pide el tuyo, eres la cena.",
+   "by": "una abuela de los Nacidos del Lodazal, en el porche"
+  },
+  "facts": [
+   [
+    "Cuántos",
+    "nadie sabe, y todo cálculo se queda corto"
+   ],
+   [
+    "Clases",
+    "los metálicos y los cromáticos"
+   ],
+   [
+    "Siguen a",
+    "los Primeros Dragones"
+   ],
+   [
+    "Hablan",
+    "dracónico, y lo que les dé la gana"
+   ],
+   [
+    "Se arrodillan ante",
+    "nada"
+   ],
+   [
+    "Odian",
+    "a los no muertos"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lo que todos saben",
+    "paragraphs": [
+     "Los dragones existen, son viejos, y son más escasos que un capitán de puerto honrado. Las canciones cuentan nueve grandes dragones, y hablan de los Primeros Dragones; a los vivos las canciones los dejan fuera a propósito, porque cantar el nombre de un dragón vivo trae mala suerte. Cuántos hay, nadie en las islas sabe decirlo.",
+     "Hay dos grandes clases. Los metálicos siguen a Azhvorrak, la Escama Limpia, y los cromáticos a Zhaimorra, la Reina de las Bocas, y cada dragón lleva además el fuego de uno de los Nueve. Ninguno reza. Todos escuchan."
+    ]
+   },
+   {
+    "title": "Tierra de dragón",
+    "paragraphs": [
+     "La tierra de un dragón se reconoce antes de ver al dragón. Los pájaros se callan. Las presas andan gordas, porque nada más caza ahí. Los huesos junto al agua están ordenados, de grandes a chicos, y hay un olor como el color del dragón: vinagre y lodo negro para uno negro, hierro caliente para uno rojo, el aire de después del rayo para uno azul, hojas machacadas y algo dulce para uno verde.",
+     "Y está el tesoro. Casi nunca es oro. Son recuerdos: una taza, una campana, el zapato de un niño, el mascarón de un barco con la pintura gastada en la cara. Un dragón perdona casi cualquier cosa antes que una mano en su tesoro."
+    ]
+   },
+   {
+    "title": "Cómo hablarle a un dragón",
+    "paragraphs": [],
+    "list": [
+     "**Dile tu nombre completo,** cada parte. Ya sabe lo que te guardaste.",
+     "**Nunca le acortes el nombre sin permiso.** Puede que te dé permiso. Eso es un honor, y te lo puede quitar.",
+     "**Nunca mientas en dracónico.** En dracónico una mentira es nombrar mal, y un dragón la oye como un cantante oye una nota falsa.",
+     "**Lleva algo para intercambiar:** una historia que no haya oído, un nombre que no conozca, un recuerdo con una muerte detrás. Nunca lleves monedas.",
+     "**No lleves a un sacerdote.** Al dragón no le va a importar. Al sacerdote sí."
+    ]
+   },
+   {
+    "title": "Los dragones y los dioses",
+    "paragraphs": [
+     "Los dragones no siguen a los dioses del panteón, y no les tienen miedo. Un dragón es cortés con un sacerdote como un capitán es cortés con la tripulación de otro capitán, y nunca pone una garra dentro de un templo. No por respeto. Por la misma razón que un capitán no se mete en el camarote de otro capitán.",
+     "Los templos cumplen su parte. Cuando pasa volando un dragón, el campanero para la campana a medio golpe y sostiene la cuerda hasta que se va la sombra. Nadie se acuerda de quién empezó. Lo hace cada templo de las islas."
+    ]
+   },
+   {
+    "title": "Los dragones y los muertos",
+    "paragraphs": [
+     "Un dragón no puede nombrar a los no muertos, y lo que un dragón no puede nombrar, lo odia. Un dragón que oye de un liche cruza un océano para quemarlo, y deja en pie el pueblo de alrededor por pura falta de interés. Los nigromantes de las islas le temen a un ruido más que a las botas de cualquier Inquisidor: alas, de noche, entrando desde el mar."
+    ]
+   },
+   {
+    "title": "Los conocidos",
+    "paragraphs": [
+     "Un puñado de dragones vivos tienen nombres que las islas dicen en voz alta, y todos son cromáticos."
+    ],
+    "list": [
+     "**Murgholeth,** una dragona negra del [[Aguamansa|Slowwater]], más vieja que la familia más vieja de los [[Nacidos del Lodazal|Bogborn]]. Ellos le dicen Doña Murg, le dejan un frasco en el muelle cada [[Monedía|Coinsday]], y le disparan a cualquiera que vaya a buscarla.",
+     "**Skjaldravyn,** un dragón blanco de la [[Extensión Helada|Icy Expanse]], al que llaman el Rencor Largo. Desde hace trescientos años mata, uno por uno, a los descendientes de una tripulación ballenera de [[Bastión de Escarcha|Frosthold]]. Quedan cuatro.",
+     "**Kazzhurrin,** un dragón azul de la franja de tormentas sobre el estrecho del norte, al que llaman el Quitamonedas. Asalta los barcos de paga de cualquiera que lleve bandera, la Armada y el [[Imperio|Imperium]] por igual, y el dinero aparece en las aldeas de pescadores.",
+     "**Ssevrakhai,** un dragón verde de las [[Tierras Salvajes del Sur|Southern Wilds]], al que llaman el Cortés. Nunca se le ha visto matar a nadie. Tres compañías de Cazadores entraron a su bosque para averiguar por qué. Salieron una temporada después, perfectamente educados, y sin ningún recuerdo de esa temporada.",
+     "**Ghral,** un dragón dorado, el [[Gran Inquisidor|Grand Inquisitor]] del [[Imperio Kohr|Kohr Imperium]], y el único dragón del mundo con un cargo. No vive en las islas. Sus informes sí."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Un dragón quiere el nombre verdadero de algo que tiene el grupo. Ofrece muchísimo por él, y no dice por qué.",
+     "Una familia de los Nacidos del Lodazal necesita el frasco de Doña Murg en el muelle para el Monedía. El muchacho que siempre lo lleva desapareció, y algo en el pantano empezó a contestar la campana de la cena.",
+     "Un liche se mudó a una ruina de la costa. Anoche, también se mudó una sombra con alas.",
+     "Los últimos cuatro de una familia ballenera de Bastión de Escarcha quieren protección contra el Rencor Largo. Al Rencor Largo le gustaría hablar con quien acepte el trabajo.",
+     "Alguien saqueó el tesoro de un dragón, y empezó a soñar con funerales de desconocidos."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Pregúntale a un dragón por los guivernos y te va a decir que esa palabra no existe.” (un vigía del cielo galven)",
+     "“Una vez bajó un dragón al muelle de Fuerte de Hierro y le preguntó al capitán de puerto el nombre verdadero del mar. Él le dijo ‘el mar’. El dragón se rió una hora y le pagó con perlas.” (un estibador de Fuerte de Hierro)",
+     "“Hay más de los que dicen. De los que oyes hablar son los que quieren que se hable de ellos.” (un cartógrafo retirado)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkRvw7FhIE11cmcqKiBndWFyZGEgZW4gYWxnw7puIGx1Z2FyIGRlIHN1IGd1YXJpZGEgbGEgY3VyYSBkZSBjYWRhIHZlbmVubyBkZWwgW1tBZ3VhbWFuc2F8U2xvd3dhdGVyXV0sIGNvbW8gbGUgZW5zZcOxw7MgRGh1bHZlc3NhLCB5IGxvcyBbW05hY2lkb3MgZGVsIExvZGF6YWx8Qm9nYm9ybl1dIHNhYmVuIGPDs21vIGVudHJhci4gUG9yIGVzbyBsZSBkaXNwYXJhbiBhIGN1YWxxdWllcmEgcXVlIHZheWEgYSBidXNjYXJsYS4iLCAiKipMYSB0cmlwdWxhY2nDs24gZGVsIFJlbmNvciBMYXJnbyoqIGFycG9uZcOzIGEgc3UgcGFyZWphIGhhY2UgdHJlc2NpZW50b3MgYcOxb3MgeSB2ZW5kacOzIGxhIHBpZWwgZW4gW1tWZW50b3JvfEdvbGR3aW5kXV0uIExhIHBpZWwgc2lndWUgY29sZ2FkYSBlbiBhbGfDum4gbHVnYXIgZGUgbGEgY2l1ZGFkLCB5IGVsIFJlbmNvciBMYXJnbyB0b2RhdsOtYSBubyBzYWJlIGTDs25kZS4iLCAiKipFbCBRdWl0YW1vbmVkYXMqKiB1bmEgdmV6IHNlIGxsZXbDsyB1biBiYXJjbyBxdWUgbm8gZGViw61hOiB1biBiYXJjbyBkZSBwYWdhIGRlIGxhIEFybWFkYSBxdWUgbm8gbGxldmFiYSBwYWdhLCBzaW5vIG90cmEgY29zYS4gRXNlIG5vIGxvIGhhIHJlZ2FsYWRvLCB5IG5vIHNhYmUgcXXDqSBlcy4iLCAiKipFbCBDb3J0w6lzIGVzIGRlIFNoYXVycml0aC4qKiBMYSB0ZW1wb3JhZGEgcGVyZGlkYSBkZSBsYXMgdHJlcyBjb21wYcOxw61hcyBlc3TDoSBlbiBzdSB0ZXNvcm8sIGd1YXJkYWRhIGNvbW8gdW4gZHJhZ8OzbiBndWFyZGEgdW4gcmVjdWVyZG8sIHkgY2FkYSB1bm8gcmVjb25vY2Vyw61hIHN1IHByb3BpbyByZWN1ZXJkbyBzaSBsbyB2aWVyYS4iXX0="
+   }
+  ],
+  "title": "Los Dragones Vivos"
  },
  "cat-kin": {
   "gloss": "The Cat-kin",
@@ -51638,7 +51924,11 @@
    "el Gran Inquisidor"
   ],
   "subtitle": "El Gran Inquisidor",
-  "summary": "El dragón dorado que dirige la Inquisición del Imperio Kohr desde el Palacio Maudan. Hace mil años reclamó a los clanes dracónidos como parientes suyos.",
+  "summary": "El dragón dorado que dirige la Inquisición del Imperio Kohr, la maquinaria de un credo de supremacía humana, desde un palacio construido para algo demasiado grande para las puertas. Todos los Inquisidores se arrodillan ante el Sol de Hierro. Él nunca lo ha hecho.",
+  "epigraph": {
+   "quote": "Todos ellos se arrodillan en los ritos. El que los dirige nunca ha doblado una rodilla en su vida. No anotes eso.",
+   "by": "un escribano de Castia"
+  },
   "facts": [
    [
     "Cargo",
@@ -51655,6 +51945,10 @@
    [
     "Tipo",
     "un dragón dorado"
+   ],
+   [
+    "Se arrodilla ante",
+    "nada"
    ]
   ],
   "sections": [
@@ -51672,16 +51966,31 @@
     ]
    },
    {
+    "title": "El Palacio Maudan",
+    "paragraphs": [
+     "En las colinas sobre Kohrvantis se alza el palacio que el [[Trono del Sol|Sun-Throne]] le dio a Ghral hace mil años: una casa de mármol con vetas de oro construida para algo demasiado grande para las puertas. Sus salones son lo bastante altos para unas alas, y sus pisos están tibios. Los siete del [[Círculo Interior|Inner Circle]] de la Inquisición se reúnen ahí, y sus prisioneros no salen.",
+     "A los siete los elige Ghral en persona. Se conoce a dos: Stratos, el Justo, y Nova Valtier, el Relámpago del Cielo. Los otros cinco asientos nunca se han nombrado en las islas."
+    ]
+   },
+   {
+    "title": "No se arrodilla ante nada",
+    "paragraphs": [
+     "Que un dragón dirija la maquinaria de la supremacía humana es una paradoja de la que la Inquisición no habla y que nadie de afuera sabe explicar. Todo Inquisidor es [[Juramentado del Sol|Sol-sworn]] y se arrodilla ante el [[Sol de Hierro|Iron Sun]] en los ritos. Ghral nunca se ha arrodillado, ni ante el Sol de Hierro ni ante el Trono del Sol, y en mil años nadie en Kohrvantis ha sido lo bastante valiente, o lo bastante tonto, para pedírselo.",
+     "No reza. Los dragones no rezan. Guarda con cada templo la cortesía fría que guarda todo dragón, con los de la Concordia y con los del Sol de Hierro por igual, y obliga a la Inquisición a cumplir su propio credo como un juez obliga a un hombre a cumplir lo que firmó. La Inquisición le teme más a eso de lo que jamás le ha temido a la herejía."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Cada célula de las islas manda sus informes al norte. Ghral los lee todos, y se acuerda de los nombres.” (un sacerdote de la Concordia de la Frontera)",
-     "“Draegan es el único Rayo al que escucha. Draegan nunca, ni una sola vez, le ha llevado la contraria.” (un escribano de Castia)"
+     "“Draegan es el único Rayo al que escucha. Draegan nunca, ni una sola vez, le ha llevado la contraria.” (un escribano de Castia)",
+     "“Una vez un Inquisidor le pidió a Ghral que bendijera una pira. Ghral la apagó.” (una sacerdotisa de la Concordia de Fuerte de Hierro, que no dice cómo lo sabe)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIG5vbWJyZSBkZWwgaGVyZWRlcm8gZXN0w6EgYmFqbyBzdSBjdXN0b2RpYS4qKiBFbCBFbXBlcmFkb3IgeWEgZWxpZ2nDszsgZWwgbm9tYnJlIGVzdMOhIHNlbGxhZG8gZW4gZWwgW1tQYWxhY2lvIE1hdWRhbnxNYXVkYW4gUGFsYWNlXV0sIGJham8gbGEgY3VzdG9kaWEgZGUgR2hyYWwsIHkgbm8gZXMgdW5vIHF1ZSBuaW5ndW5vIGRlIGxvcyBSYXlvcyBlc3BlcmUuIl19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIG5vbWJyZSBkZWwgaGVyZWRlcm8gZXN0w6EgYmFqbyBzdSBjdXN0b2RpYS4qKiBFbCBFbXBlcmFkb3IgeWEgZWxpZ2nDszsgZWwgbm9tYnJlIGVzdMOhIHNlbGxhZG8gZW4gZWwgW1tQYWxhY2lvIE1hdWRhbnxNYXVkYW4gUGFsYWNlXV0sIGJham8gbGEgY3VzdG9kaWEgZGUgR2hyYWwsIHkgbm8gZXMgdW5vIHF1ZSBuaW5ndW5vIGRlIGxvcyBSYXlvcyBlc3BlcmUuIiwgIioqUG9yIHF1w6kgbGEgZGlyaWdlLioqIENyZWUgZW4gbG9zIGp1cmFtZW50b3MsIG5vIGVuIGxhIHN1cHJlbWFjw61hIGh1bWFuYSAodmVyIEF6aHZvcnJhayksIHkgb2JsaWdhIGFsIFtbSW1wZXJpb3xJbXBlcml1bV1dIGEgY3VtcGxpciBzdSBjcmVkbyBzaW4gcGllZGFkOiBsYSBbW0lucXVpc2ljacOzbnxJbnF1aXNpdGlvbl1dIHF1ZW1hIGEgdW4gaHVtYW5vIHF1ZSBkdWRhIHRhbiBmw6FjaWwgY29tbyBxdWVtYSBjdWFscXVpZXIgb3RyYSBjb3NhLiBMYSBwaXJhIHF1ZSBhcGFnw7MgZXJhIGRlIHVuIGhvbWJyZSBxdWUgaGFiw61hIGNvbmZlc2FkbyB1bmEgZHVkYSBxdWUgbnVuY2EgdHV2by4gR2hyYWwgbm8gY2FzdGlnYSB1biBjcmltZW4gcXVlIG5vIG9jdXJyacOzLCBuaSBzaXF1aWVyYSBwb3IgbGEgSW5xdWlzaWNpw7NuLiJdfQ=="
    }
   ],
   "title": "Ghral"

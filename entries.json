@@ -5801,7 +5801,8 @@
    "arcane-registry",
    "council",
    "arbiters",
-   "tidecaller-corisande-lark"
+   "tidecaller-corisande-lark",
+   "dragons"
   ],
   "illustration": {
    "src": "assets/powers/concord-painterly-v1-960.webp",
@@ -10819,9 +10820,18 @@
     ]
    },
    {
+    "title": "The Sworn Breath and the Clean Scale",
+    "paragraphs": [
+     "A dragonborn swears to Tharuun, the Sworn Breath, and the fire in a dragonborn’s chest is said to be his, lent on the clan-oath. Behind Tharuun stands Azhvorrak, the Clean Scale, whom the clans call Tharuun’s sworn father, and an oath sworn in Draconic is sworn before them both.",
+     "The old clans do not pray to the gods of the islands, though they are polite about it, the way a guest is polite about the food. Like a dragon, a dragonborn of the old clans will not kneel in a temple. They stand at the back, and they keep their hands where the priest can see them.",
+     "And then there is Ghral, who claimed the clans as his kin a thousand years ago. A dragonborn in the islands is a dragonborn who said no to a dragon, or whose grandmother did, and most of them are prouder of that than of anything else they own."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
-     "“A dragonborn veteran in Bastion still wears his imperial insignia, and the garrison has decided to let him.” (heard in Bastion)"
+     "“A dragonborn veteran in Bastion still wears his imperial insignia, and the garrison has decided to let him.” (heard in Bastion)",
+     "“A dragonborn won’t kneel in a temple. I’ve seen one kneel in the street, though, when a dragon flew over.” (a Goldwind verger)"
     ]
    }
   ],
@@ -10845,7 +10855,8 @@
    "northern-frontier",
    "humans",
    "kobolds",
-   "first-dragons"
+   "first-dragons",
+   "dragons"
   ],
   "illustration": {
    "src": "assets/peoples/dragonborn-painterly-v1-960.webp",
@@ -11674,9 +11685,17 @@
     ]
    },
    {
+    "title": "The true dragons",
+    "paragraphs": [
+     "Kobolds claim kinship with the true dragons, and the dragons have never once confirmed it or denied it, which the kobolds take as a yes. A warren that learns a dragon has come into its mountains sends a delegation with a gift, a song, and the warren’s whole name, every syllable of it. Most dragons eat the gift and send the delegation home. Some keep the delegation.",
+     "A warren that has served a dragon calls itself scale-sworn and will not say which dragon. The kobolds pray to Vrix, not to the First Dragons. They will tell you, if you buy the round, that Vrix learned to steal from Uthrekk, and that Uthrekk was proud of him."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
-     "“A kobold warren under Duskmire has started selling maps of the tunnels below. Every map is a little different.” (heard at the Knot)"
+     "“A kobold warren under Duskmire has started selling maps of the tunnels below. Every map is a little different.” (heard at the Knot)",
+     "“Ask a kobold what a dragon smells like. Every one of them knows, and not one of them has met one.” (a Duskmire teamster)"
     ]
    },
    {
@@ -11709,7 +11728,8 @@
    "below",
    "dragonborn",
    "button-badger",
-   "first-dragons"
+   "first-dragons",
+   "dragons"
   ],
   "illustration": {
    "src": "assets/peoples/kobolds-painterly-v1-960.webp",
@@ -30540,7 +30560,8 @@
    "veil",
    "thin-places",
    "still-days",
-   "sacred-flame"
+   "sacred-flame",
+   "wyrm-in-the-fold"
   ],
   "translations": {
    "es": "complete"
@@ -36711,7 +36732,8 @@
   "aliases": [],
   "related": [
    "most-wanted",
-   "coins-and-prices"
+   "coins-and-prices",
+   "rhazgaul"
   ],
   "epigraph": {
    "quote": "She let our barque pass. The Imperial trader behind us, she burned to the waterline.",
@@ -49699,7 +49721,8 @@
    "reedskulls",
    "malim-the-laughing-flood",
    "murkstrider",
-   "southern-wilds"
+   "southern-wilds",
+   "dragons"
   ],
   "aliases": [
    "Slowwater",
@@ -49804,7 +49827,8 @@
    "razorfin",
    "murkstrider",
    "ssvayuk-the-mud-that-breathes",
-   "southern-wilds"
+   "southern-wilds",
+   "dragons"
   ],
   "aliases": [
    "Bogborn",
@@ -58491,7 +58515,7 @@
   "category": "folk",
   "region": "All regions",
   "subtitle": "The Grand Inquisitor",
-  "summary": "The gold dragon who leads the Kohr Imperium's Inquisition from the Maudan Palace. A thousand years ago he claimed the dragonborn clans as his kin.",
+  "summary": "The gold dragon who leads the Kohr Imperium’s Inquisition, the engine of a creed of human supremacy, from a palace built for something too large for doors. Every Inquisitor kneels to the Iron Sun. He never has.",
   "facts": [
    [
     "Office",
@@ -58508,6 +58532,10 @@
    [
     "Kind",
     "a gold dragon"
+   ],
+   [
+    "Kneels to",
+    "nothing"
    ]
   ],
   "sections": [
@@ -58525,16 +58553,31 @@
     ]
    },
    {
+    "title": "The Maudan Palace",
+    "paragraphs": [
+     "In the hills above Kohrvantis stands the palace the Sun-Throne gave Ghral a thousand years ago: a house of gold-veined marble built for something too large for doors. Its halls are tall enough for wings, and its floors are warm. The Inquisition’s Inner Circle meets there, and its prisoners do not leave.",
+     "The Inner Circle is seven, chosen by Ghral himself. Two are known: Stratos, the Just, and Nova Valtier, the Lightning from Heaven. The other five seats have never been named in the islands."
+    ]
+   },
+   {
+    "title": "Kneels to nothing",
+    "paragraphs": [
+     "That a dragon commands the engine of human supremacy is a paradox the Inquisition does not discuss and nobody outside it can explain. Every Inquisitor is Sol-sworn and kneels to the Iron Sun at the rites. Ghral has never knelt, not to the Iron Sun and not to the Sun-Throne, and in a thousand years nobody in Kohrvantis has been brave enough, or foolish enough, to ask him to.",
+     "He does not pray. Dragons don’t. He keeps the cold courtesy every dragon keeps with every temple, the Concord’s and the Iron Sun’s alike, and he holds the Inquisition to its own creed the way a judge holds a man to his signature. The Inquisition fears that more than it has ever feared heresy."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“Every cell in the islands sends its reports north. Ghral reads them all, and he remembers the names.” (a Frontier priest of the Concord)",
-     "“Draegan is the only Ray he listens to. Draegan has never once disagreed with him.” (a Castia scrivener)"
+     "“Draegan is the only Ray he listens to. Draegan has never once disagreed with him.” (a Castia scrivener)",
+     "“An Inquisitor once asked Ghral to bless a pyre. Ghral put it out.” (a Concord priest in Ironfort, who will not say how she knows)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBoZWlyJ3MgbmFtZSBpcyBpbiBoaXMga2VlcGluZy4qKiBUaGUgRW1wZXJvciBoYXMgYWxyZWFkeSBjaG9zZW47IHRoZSBuYW1lIGlzIHNlYWxlZCBpbiB0aGUgTWF1ZGFuIFBhbGFjZSwgaW4gR2hyYWwncyBrZWVwaW5nLCBhbmQgaXQgaXMgbm90IG9uZSBhbnkgb2YgdGhlIFJheXMgZXhwZWN0LiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBoZWlyJ3MgbmFtZSBpcyBpbiBoaXMga2VlcGluZy4qKiBUaGUgRW1wZXJvciBoYXMgYWxyZWFkeSBjaG9zZW47IHRoZSBuYW1lIGlzIHNlYWxlZCBpbiB0aGUgTWF1ZGFuIFBhbGFjZSwgaW4gR2hyYWwncyBrZWVwaW5nLCBhbmQgaXQgaXMgbm90IG9uZSBhbnkgb2YgdGhlIFJheXMgZXhwZWN0LiIsICIqKldoeSBoZSBsZWFkcyBpdC4qKiBIZSBiZWxpZXZlcyBpbiBvYXRocywgbm90IGluIGh1bWFuIHN1cHJlbWFjeSAoc2VlIEF6aHZvcnJhayksIGFuZCBoZSBob2xkcyB0aGUgSW1wZXJpdW0gdG8gaXRzIGNyZWVkIHdpdGhvdXQgbWVyY3k6IHRoZSBJbnF1aXNpdGlvbiBidXJucyBhIGRvdWJ0aW5nIGh1bWFuIGFzIHJlYWRpbHkgYXMgYW55dGhpbmcgZWxzZSBpdCBidXJucy4gVGhlIHB5cmUgaGUgcHV0IG91dCBiZWxvbmdlZCB0byBhIG1hbiB3aG8gaGFkIGNvbmZlc3NlZCB0byBhIGRvdWJ0IGhlIG5ldmVyIGhhZC4gR2hyYWwgZG9lcyBub3QgcHVuaXNoIGEgY3JpbWUgdGhhdCBkaWQgbm90IGhhcHBlbiwgbm90IGV2ZW4gZm9yIHRoZSBJbnF1aXNpdGlvbi4iXX0="
    }
   ],
   "related": [
@@ -58545,6 +58588,7 @@
    "elric-von-gainer",
    "concord",
    "first-dragons",
+   "dragons",
    "iron-table"
   ],
   "aliases": [
@@ -58557,6 +58601,10 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Every one of them kneels at the rites. The one who leads them has never bent a knee in his life. Don’t write that down.",
+   "by": "a Castia scrivener"
   }
  },
  {
@@ -64703,7 +64751,7 @@
   "region": "All regions",
   "source": "The Pantheon",
   "subtitle": "The Nine of the songs, and the tenth that is never wholly here",
-  "summary": "Before the gods walked the world there were dragons. The First Dragons were sparks off the forge of Ors that named themselves, and then named the world. Nine of them are worshipped. The tenth lives between the planes.",
+  "summary": "Before there were altars there were dragons. The First Dragons were sparks off the forge of Ors that named themselves, and then named the world down to the last grain of salt. Nine are worshipped. The tenth lives between the planes. Not one of them has ever knelt to a god.",
   "epigraph": {
    "quote": "The gods named the sea. We named the salt.",
    "by": "a dragon, as a University scholar wrote it down, without its name"
@@ -64711,7 +64759,7 @@
   "facts": [
    [
     "Rank",
-    "First Dragons, as strong as the Angelus or stronger"
+    "First Dragons, as strong as the gods or stronger"
    ],
    [
     "How many",
@@ -64728,34 +64776,47 @@
    [
     "Their tongue",
     "Draconic, the word of scales"
+   ],
+   [
+    "Kneel to",
+    "nothing"
    ]
   ],
   "sections": [
    {
     "title": "Sparks of Ors",
     "paragraphs": [
-     "Ors lit the sun. Ors is also a vessel, and a forge. When its forge first burned, sparks flew off it that nobody had named. They coiled in the dark, and they listened, and they named themselves. Those were the First Dragons.",
-     "They are older than the Angelus, and the dragons say they are stronger. They do not walk the world the way the gods do. Their faithful say they are still out there, each with a hoard the size of a sea, and that they listen when their First Word is spoken."
+     "Ors lit the sun. Ors is also a vessel, and a forge. The first time its forge burned, sparks flew off it that nobody had named, and they did not go out. They coiled in the dark, and they listened, and they named themselves. Those were the First Dragons.",
+     "Their faithful say they are still out there, each one coiled around a hoard the size of a sea, and that they wake when their First Word is spoken. They do not walk the world the way the gods do. They have never needed to."
     ]
    },
    {
     "title": "The namers",
     "paragraphs": [
-     "Law and its siblings named the great things: the Aspects, the powers, the shape of the world. They never named the mundane. The dragons did. They named the salt and the stone, the oath and the hunger, by listening to the gods’ own tongue as it was spoken and copying it.",
-     "That tongue is too strong for any mouth, even a dragon’s. Draconic, the word of scales, is the copy a dragon can say. Almost everything in the world has a true name in Draconic, and every Draconic word grows from one of nine roots: the First Words, one spoken by each of the Nine."
+     "Law and its siblings named the great things: the Aspects, the powers, the shape of the world. They never stooped to the small ones. The dragons did. They named the salt and the stone, the rope and the rust, the oath and the hunger, by listening to the gods’ own tongue as it was spoken and copying what they heard.",
+     "That tongue is too strong for any mouth, even a dragon’s: say one word of it whole and the word says you back. Draconic, the word of scales, is the copy a dragon can survive. Almost everything in the world has a true name in Draconic, and every Draconic word grows from one of nine roots: the First Words, one spoken by each of the Nine."
+    ]
+   },
+   {
+    "title": "Scale and altar",
+    "paragraphs": [
+     "No dragon has ever prayed. Not to the gods, and not to the First Dragons either: a dragon speaks to its eldest the way a captain speaks to the old admiral who trained him, in Draconic, standing up. A dragon on its knees is a joke in every language that has dragons in it.",
+     "Dragons do not fear the gods. They say they remember the gods before they were gods, and that nobody bows to someone they watched learn to stand. Every priest in the islands has an answer to that, and no dragon has ever stayed to hear one.",
+     "It is not a war. Nobody has ever seen a god and a dragon come to blows, and the temples would like to keep it that way. It is a cold courtesy, kept on both sides with a straight back: no god has ever sent a dragon an order, and no dragon has ever set a claw on a temple roof. When a dragon’s shadow crosses a temple yard, the old priests cover the altar, so that neither of them has to look away first.",
+     "The dragons have a saying for it: *Kunn na thuur*, the scale does not bow. The Concord has never decided whether the First Dragons are gods. The dragons have never asked."
     ]
    },
    {
     "title": "What has no name",
     "paragraphs": [
-     "Some things were named by other makers, in other tongues, and those have no true name in Draconic. The undead have none at all. A dragon cannot name them, and what a dragon cannot name, it hates. Dragons do not hunt the dead that walk because they are evil. They hunt them because they are wrong."
+     "Some things were named by other makers, in other tongues, and those have no true name in Draconic. The undead have none at all. A dragon cannot name them, and what a dragon cannot name, it hates. Dragons do not hunt the dead that walk because they are evil. They hunt them because they are wrong, the way a false note is wrong, and a dragon will cross an ocean to silence one."
     ]
    },
    {
     "title": "A dragon’s name",
     "paragraphs": [
-     "A dragon never gives its true name. It gives the mundane one: long, coiled, heavy with suffixes and titles. It may let a mortal shorten it, and that is an honor. To shorten it without leave is an insult some dragons have answered with fire.",
-     "Dragons bargain in true names the way merchants bargain in coin. The fae, who never give their own, love dealing with dragons above everyone."
+     "A dragon never gives its true name. It gives the mundane one: long, coiled, heavy with suffixes and titles, and it takes a while. It may let a mortal shorten it, and that is an honor. To shorten it without leave is an insult some dragons have answered with fire.",
+     "Dragons bargain in true names the way merchants bargain in coin. The fae, who never give their own, love dealing with dragons above everyone. Give a dragon your own name in full, every part of it. It already knows what you left out."
     ]
    },
    {
@@ -64785,22 +64846,25 @@
     "title": "Rumors",
     "paragraphs": [
      "“A dragon told my grandfather its name. It took the whole night, and in the morning he was allowed to call it Mev.” (a Frontier shepherd)",
-     "“Draconic is not a language. It is a copy of one. Ask any dragon what the original sounds like and watch it go quiet.” (a University tutor)"
+     "“Draconic is not a language. It is a copy of one. Ask any dragon what the original sounds like and watch it go quiet.” (a University tutor)",
+     "“Our bell-ringer stopped the bell for a shadow last spring. The High Priest said it was a cloud. Clouds don’t make every candle in the temple lean toward the door.” (a Bastion verger)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSB0ZW4gZHJhZ29uLXNvdWxzIG9mIHRoZSBvbGQgcmVja29uaW5nIGFyZSB0aGUgRmlyc3QgRHJhZ29uczoqKiBmb3VyIG1ldGFsbGljLCBmaXZlIGNocm9tYXRpYywgYW5kIHRoZSB0ZW50aCwgdGhlIFd5cm0gaW4gdGhlIEZvbGQsIHdoaWNoIHRha2VzIGV2ZXJ5IGNvbG9yIGFuZCBpcyBuZXZlciB3aG9sbHkgaW4gdGhlIHdvcmxkLiBUaGUgSGlnaHNwaXJlIHN0YXItcmVhZGVyIHdob3NlIGNoYXJ0cyB0aGUgVW5pdmVyc2l0eSB0b29rIGhhZCBjb3VudGVkIGl0LiIsICIqKlNvbWUgZmlmdHkgZHJhZ29ucyBsaXZlIGluIEthbHZhdGFyLioqIFRoZSBIdW50ZXJzIGtub3cgb2YgYWJvdXQgdHdlbnR5LCBhbmQgdGhlIGNvdW50IGlzIG9uZSBvZiB0aGUgdGhpbmdzIHRoYXQgZW5kIGNhcmVlcnMuIiwgIioqVGhlIFVuYm91bmQqKiBpcyB0aGUgb25seSBvbmUgd2hvIHNwZWFrcyB0cnVlIG5hbWVzIGluIHRoZSBnb2Rz4oCZIG93biB0b25ndWUuIFRoZSBkcmFnb25zIHNwZWFrIHRoZW0gaW4gdGhlIGNvcHksIGFuZCB0aGV5IGFyZSBhIGxpdHRsZSBhZnJhaWQgb2YgaGltIGZvciBpdC4gT25lIG9mIHRoZW0gdW5kZXJzdGFuZHMgaGltOiB0aGUgV3lybSBpbiB0aGUgRm9sZC4iLCAiKipFYWNoIGxpdmluZyBkcmFnb24gZm9sbG93cyBvbmUgb2YgdGhlIE5pbmUsIG9yIG9uZSBmYWNlIG9mIG9uZS4qKiBBIG1ldGFsbGljIGRyYWdvbiB0aGF0IGZhbGxzLCBmYWxscyBieSBpdHMgZ29k4oCZcyBvdGhlciBmYWNlLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSB0ZW4gZHJhZ29uLXNvdWxzIG9mIHRoZSBvbGQgcmVja29uaW5nIGFyZSB0aGUgRmlyc3QgRHJhZ29uczoqKiBmb3VyIG1ldGFsbGljLCBmaXZlIGNocm9tYXRpYywgYW5kIHRoZSB0ZW50aCwgdGhlIFd5cm0gaW4gdGhlIEZvbGQsIHdoaWNoIHRha2VzIGV2ZXJ5IGNvbG9yIGFuZCBpcyBuZXZlciB3aG9sbHkgaW4gdGhlIHdvcmxkLiBUaGUgSGlnaHNwaXJlIHN0YXItcmVhZGVyIHdob3NlIGNoYXJ0cyB0aGUgVW5pdmVyc2l0eSB0b29rIGhhZCBjb3VudGVkIGl0LiIsICIqKlNvbWUgZmlmdHkgZHJhZ29ucyBsaXZlIGluIEthbHZhdGFyLioqIFRoZSBIdW50ZXJzIGtub3cgb2YgYWJvdXQgdHdlbnR5LCBhbmQgdGhlIGNvdW50IGlzIG9uZSBvZiB0aGUgdGhpbmdzIHRoYXQgZW5kIGNhcmVlcnMuIiwgIioqVGhlIFVuYm91bmQqKiBpcyB0aGUgb25seSBvbmUgd2hvIHNwZWFrcyB0cnVlIG5hbWVzIGluIHRoZSBnb2Rz4oCZIG93biB0b25ndWUuIFRoZSBkcmFnb25zIHNwZWFrIHRoZW0gaW4gdGhlIGNvcHksIGFuZCB0aGV5IGFyZSBhIGxpdHRsZSBhZnJhaWQgb2YgaGltIGZvciBpdC4gT25lIG9mIHRoZW0gdW5kZXJzdGFuZHMgaGltOiB0aGUgV3lybSBpbiB0aGUgRm9sZC4iLCAiKipFYWNoIGxpdmluZyBkcmFnb24gZm9sbG93cyBvbmUgb2YgdGhlIE5pbmUsIG9yIG9uZSBmYWNlIG9mIG9uZS4qKiBBIG1ldGFsbGljIGRyYWdvbiB0aGF0IGZhbGxzLCBmYWxscyBieSBpdHMgZ29k4oCZcyBvdGhlciBmYWNlLiIsICIqKlRoZSBkcmFnb25z4oCZIGJvYXN0IGlzIHRydWUuKiogVGhlIEZpcnN0IERyYWdvbnMgd2F0Y2hlZCB0aGUgQW5nZWx1cyBzYWlsIHRoZSB5b3VuZyBza3kgaW4gdGhlaXIgTWVya2FiYXMsIHdhdGNoZWQgdGhlbSBzZWVkIHRoZSB3b3JsZCBhbmQgZ28gdG8gd2FyIG92ZXIgaXQsIGFuZCB3YXRjaGVkIHRoZSBvbmVzIHdobyBjYW1lIHRocm91Z2ggdGFrZSB0aGUgdGhyb25lcy4gQSBkcmFnb24gZG9lcyBub3QgZmVhciBhIGdvZCBmb3IgdGhlIHNhbWUgcmVhc29uIGFuIG9sZCBib3N1biBkb2VzIG5vdCBmZWFyIHRoZSBjYXB0YWluIGhlIHRhdWdodCB0byB0aWUga25vdHMuIiwgIioqVGhlIHRvbGwuKiogRXZlcnkgbWlyYWNsZSB0aGF0IHdvcmtzIG9uIGEgbXVuZGFuZSB0aGluZywgd2F0ZXIgbWFkZSBjbGVhbiwgYnJlYWQgbWFkZSB3aG9sZSwgYSB3b3VuZCBjbG9zZWQsIHdvcmtzIHRocm91Z2ggdGhhdCB0aGluZ+KAmXMgbmFtZSBpbiBEcmFjb25pYy4gVGhlIGdvZHPigJkgcHJpZXN0cyBkbyBub3Qga25vdyBpdC4gVGhlIGdvZHMgZG8uIFRoZSBkcmFnb25zIGNhbGwgaXQgdGhlIHRvbGwsIGFuZCB0aGV5IGhhdmUgbmV2ZXIgb25jZSB0cmllZCB0byBjb2xsZWN0IGl0LCB3aGljaCB3b3JyaWVzIHRoZSBnb2RzIGZhciBtb3JlIHRoYW4gaWYgdGhleSBoYWQuIiwgIioqVGhlIERlZXAgS2luZyBpcyB0aGUgZHJhZ29uc+KAmSBzaGFtZS4qKiBPcnZhbnRoaXMgaXMgdGhlIG9uZSB0aGluZyBldmVyeSBkcmFnb24gaGF0ZXMgbW9yZSB0aGFuIHRoZSB1bmRlYWQ6IGEgZHJhZ29uIHdobyBtYWRlIGhpbXNlbGYgb25lLCBhbmQgdW5tYWRlIGhpcyBvd24gbmFtZSB0byBkbyBpdC4gVGhlIGRyYWdvbnMgb2YgdGhlIE9ya2EgYWdlIHNlYWxlZCBoaW0gcmF0aGVyIHRoYW4gc3BlYWsgb2YgaGltLCBhbmQgbm8gbGl2aW5nIGRyYWdvbiB3aWxsIHNheSBoaXMgbmFtZSBhbG91ZC4iXX0="
    }
   ],
   "related": [
    "gods-of-the-pantheon",
+   "dragons",
    "ghral",
    "dragonborn",
    "kobolds",
    "unbound",
    "orka",
+   "concord",
    "azhvorrak",
    "ysveragh",
    "kyrrathul",
@@ -64822,7 +64886,8 @@
    "First Word",
    "First Words",
    "true name",
-   "true names"
+   "true names",
+   "Kunn na thuur"
   ],
   "translations": {
    "es": "complete"
@@ -64835,7 +64900,7 @@
   "region": "All regions",
   "source": "The Pantheon",
   "subtitle": "First of the metallic dragons’ gods: justice, oaths, and judgment without appeal",
-  "summary": "The god the metallic dragons follow: justice, oaths, and the protection of the weak, judged blind and without appeal. Azhvorrak never punishes before the crime, and never pardons after it.",
+  "summary": "The god the metallic dragons follow: justice, oaths, and the protection of the weak, judged blind and without appeal. Azhvorrak never punishes before the crime. It never pardons after it.",
   "epigraph": {
    "quote": "Vorra ezh, kunn rak.",
    "by": "the oath the dragonborn clans swear before every judgment: word kept, scale clean"
@@ -64878,14 +64943,14 @@
    {
     "title": "What it is",
     "paragraphs": [
-     "Azhvorrak is white as new steel, its scales like sword-blades hammered and laid edge over edge. Its eyes are sealed with steel it poured into them itself, so that no face could ever sway its judgment. It judges blind, and it judges last. The dragons call it the One Who Speaks Last.",
+     "Azhvorrak is white as new steel, its scales like blades hammered flat and laid edge over edge, and it rings when it moves, like an armory in an earthquake. It poured molten steel into its own eyes so that no face could ever sway its judgment. It judges blind, and it judges last. The dragons call it the One Who Speaks Last, and when it has spoken, nobody speaks after.",
      "The name it allows mortals is Azhvorrak Kunn-Thaldurax ul-Orsveth, Vorr-Ezhaan. Its prayer is in every dragonborn mouth already: *Vorra ezh, kunn rak*, word kept, scale clean, which is its own name said slowly."
     ]
    },
    {
     "title": "The other face",
     "paragraphs": [
-     "Azhvorrak has no mercy. Once it has judged, there is no repentance and no second chance, and its paladins have put men to death who wept and meant it. They call it cleaning the scale.",
+     "Azhvorrak has no mercy. Once it has judged, there is no repentance, no second chance, and no appeal, because there is nobody above it to appeal to. Its paladins have put men to death who wept and meant it. They call it cleaning the scale.",
      "The faithful of other gods call that cruelty. Azhvorrak’s call it the price of a judgment nobody can buy."
     ]
    },
@@ -64893,6 +64958,20 @@
     "title": "The line it never crosses",
     "paragraphs": [
      "It never punishes before the crime, however sure it is of what is coming. Its paladins have stood and watched a murder they knew was about to happen, because it had not happened yet."
+    ]
+   },
+   {
+    "title": "Its dragons",
+    "paragraphs": [
+     "Every metallic dragon owes Azhvorrak one thing: its judgment. When two metallic dragons quarrel, they do not fight. Each says its piece to the sky in Draconic, and both wait for the sign of the sealed eye, and both abide by it, whatever it costs.",
+     "A metallic dragon that will not abide is no longer counted among the metallic. The others say its scales go dull within the year."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "Veriden the Oathkeeper witnesses every promise made in the islands. Azhvorrak judges the ones that break. Veriden’s priests say a dragon’s oath has no witness. Azhvorrak’s say it needs none, and that a god who pardons a broken oath has simply been paid in tears instead of coin.",
+     "Azhvorrak has never said a word against the Oathkeeper. It has never set a claw in his temple either, and every judge of the Clean Scale knows exactly what that silence means."
     ]
    },
    {
@@ -64912,25 +64991,27 @@
     "title": "Rumors",
     "paragraphs": [
      "“The Inquisition says it judges in Azhvorrak’s name. The dragonborn say Azhvorrak would judge the Inquisition first.” (a dragonborn smith in Ironfort)",
-     "“A paladin of the Clean Scale let a man walk free because the crime was only planned. The man killed his wife that night. The paladin hanged him the next morning, and wept, and did it anyway.” (heard in the Northern Frontier)"
+     "“A paladin of the Clean Scale let a man walk free because the crime was only planned. The man killed his wife that night. The paladin hanged him the next morning, and wept, and did it anyway.” (heard in the Northern Frontier)",
+     "“Ask a dragonborn which god hears his oaths. He’ll say Tharuun. Then ask him which one he’s afraid of.” (a Frontier bailiff)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkdocmFsIGlzIEF6aHZvcnJha+KAmXMgb3RoZXIgZmFjZSB0YWtlbiB0byBpdHMgZW5kLioqIEhlIHdhaXRlZCBhIHRob3VzYW5kIHllYXJzIGZvciB0aGUgaHVtYW5zIG9mIEFzc2lvcyB0byBlYXJuIGEgcGFyZG9uLCBkZWNpZGVkIHRoZXkgbmV2ZXIgd291bGQsIGFuZCBiZWdhbiBqdWRnaW5nIHRoZW0gaGltc2VsZi4gVGhlIElucXVpc2l0aW9uIGlzIEF6aHZvcnJha+KAmXMganVzdGljZSB3aXRob3V0IHRoZSBsaW5lLiIsICIqKlRoZSBEZWVwIEtpbmcqKiB3YXMgc2VhbGVkIHVuZGVyIEF6aHZvcnJha+KAmXMgc2lnbiBieSB0aGUgZHJhZ29ucyBvZiB0aGUgT3JrYSBhZ2UuIEl0IGNhbm5vdCBwYXJkb24gaGltLCBhbmQgbm90aGluZyBjYW4ga2lsbCBhIHRoaW5nIHRoYXQgaGFzIG5vIG5hbWUuIl19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkdocmFsIGlzIEF6aHZvcnJha+KAmXMgb3RoZXIgZmFjZSwgdGFrZW4gdG8gaXRzIGVuZC4qKiBIZSBkb2VzIG5vdCBiZWxpZXZlIGluIGh1bWFuIHN1cHJlbWFjeS4gSGUgYmVsaWV2ZXMgaW4gb2F0aHMuIFRoZSBJbXBlcml1bSBzd29yZSBpdHMgY3JlZWQsIGFuZCBmb3IgYSB0aG91c2FuZCB5ZWFycyBoZSBoYXMgaGVsZCBpdCB0byBldmVyeSB3b3JkLCB3aXRob3V0IG1lcmN5IGFuZCB3aXRob3V0IGFwcGVhbC4gSGUgc3RpbGwga2VlcHMgdGhlIGxpbmU6IGhlIGhhcyBuZXZlciBwdW5pc2hlZCBhIGNyaW1lIHRoYXQgZGlkIG5vdCBoYXBwZW4uIiwgIioqVGhlIERlZXAgS2luZyoqIHdhcyBzZWFsZWQgdW5kZXIgQXpodm9ycmFr4oCZcyBzaWduIGJ5IHRoZSBkcmFnb25zIG9mIHRoZSBPcmthIGFnZS4gSXQgY2Fubm90IHBhcmRvbiBoaW0sIGFuZCBub3RoaW5nIGNhbiBraWxsIGEgdGhpbmcgdGhhdCBoYXMgbm8gbmFtZS4iXX0="
    }
   ],
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "ysveragh",
    "zhaimorra",
    "ghral",
    "dragonborn",
    "patrons-of-the-peoples",
    "arbiters",
-   "hask-the-red-hand"
+   "veriden-the-oathkeeper"
   ],
   "aliases": [
    "Azhvorrak",
@@ -64950,7 +65031,7 @@
   "region": "All regions",
   "source": "The Pantheon",
   "subtitle": "Memory and mourning: the hoard as a graveyard",
-  "summary": "The metallic dragons’ goddess of memory and mourning, whose hoard is a graveyard of the loved and lost. She keeps every name. She also keeps every wrong done to the people the names belonged to.",
+  "summary": "The metallic dragons’ goddess of memory and mourning, whose hoard is a graveyard of the loved and lost. She keeps every name. She also keeps every wrong done to the people the names belonged to, and she collects.",
   "epigraph": {
    "quote": "Don’t tell me to let it go. Tell me who did it.",
    "by": "a Frontier widow, to a priest of the Concord"
@@ -64986,7 +65067,7 @@
    ],
    [
     "Followed by",
-    "widows, old soldiers, and the last of a line"
+    "silver dragons, widows, old soldiers, and the last of a line"
    ]
   ],
   "sections": [
@@ -64994,7 +65075,7 @@
     "title": "What she is",
     "paragraphs": [
      "Ysveragh is silver gone grey, the color of cold ash, and her wings hang in tatters like banners after a siege: one tear for every one she has loved and outlived. Every dragon outlives everyone. Ysveragh is the one who never got used to it.",
-     "The name she allows mortals is Ysveragh Ul-Cenzaar Ossenthrae, Keeper of the Thousand Boxes."
+     "She is the only one of the Nine who weeps. Her tears are molten silver, and they cool into coins, and every coin has a face on it. The name she allows mortals is Ysveragh Ul-Cenzaar Ossenthrae, Keeper of the Thousand Boxes."
     ]
    },
    {
@@ -65014,6 +65095,20 @@
     "title": "The line she never crosses",
     "paragraphs": [
      "She never forgets a name, and she never lets a blood-debt go unpaid. Not once, for anyone, not even when the one who owes it has become someone she would have loved."
+    ]
+   },
+   {
+    "title": "Her dragons",
+    "paragraphs": [
+     "Silver dragons keep her boxes, and old dragons of every color turn to her at the end. When a dragon dies, the others come for its hoard: not to steal it, but to keep it, every piece carried off and remembered. The Hunters know the sign, a dead dragon’s lair stripped bare overnight and not one track in the ash.",
+     "White dragons follow her other face. They forget nothing either, and they come to collect in winter."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "Memnara, the Unbroken Thread, keeps the true record of what happened. Ysveragh keeps the grudge. Memnara’s bell-ringers write down what was done; Ysveragh’s faithful remember who did it, and the difference between the two has started feuds that outlived both families. Her holy day falls in Memnara’s own month, and her faithful will tell you that is no accident.",
+     "The Quiet Door takes the dead through. Ysveragh does not let them go."
     ]
    },
    {
@@ -65039,8 +65134,10 @@
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "azhvorrak",
    "memnara-the-unbroken-thread",
+   "quiet-door",
    "pale-man"
   ],
   "aliases": [
@@ -65060,7 +65157,7 @@
   "region": "All regions",
   "source": "The Pantheon",
   "subtitle": "The sky and daring: the dragon that touched the light",
-  "summary": "The metallic dragons’ god of the sky, ambition, and daring, who flew so high it touched the light of Ors and came back burned black. It loves anyone who climbs. It has no use at all for anyone who falls.",
+  "summary": "The metallic dragons’ god of the sky, ambition, and daring, who flew so high it touched the light of Ors and fell back burned black. It loves anyone who climbs. It has no use at all for anyone who falls.",
   "epigraph": {
    "quote": "If you’re afraid of falling, you were already on the ground.",
    "by": "a Goldwind kite-flier, before a festival bout"
@@ -65096,15 +65193,15 @@
    ],
    [
     "Followed by",
-    "climbers, racers, kite-fliers, and Hunters chasing rank"
+    "bronze dragons, climbers, racers, kite-fliers, and Hunters chasing rank"
    ]
   ],
   "sections": [
    {
     "title": "What it is",
     "paragraphs": [
-     "Kyrrathul was bronze once. It flew higher than any dragon ever had, until the light of Ors itself touched it, and it came back down black as a burnt log, with the edges of its wings still burning gold. It has never said what it saw up there. It has flown higher every time since.",
-     "The name it allows mortals is Kyrrathul Vhaal-Orsgaan, the Highest Wing, Who Touched the Light."
+     "Kyrrathul was bronze once. It flew higher than any dragon ever had, past the storm-band, past the cold, until the light of Ors itself reached out and touched it, and it fell out of the sky black as a burnt log, with the edges of its wings still burning gold. It has never said what it saw up there.",
+     "It has flown higher every time since, and every time it comes back down a little more burned. The name it allows mortals is Kyrrathul Vhaal-Orsgaan, the Highest Wing, Who Touched the Light."
     ]
    },
    {
@@ -65120,9 +65217,22 @@
     ]
    },
    {
+    "title": "Its dragons",
+    "paragraphs": [
+     "Bronze dragons follow it, and so does any young dragon of any color in the year it first flies above the clouds. A dragon that has ridden Kyrrathul’s wind is said to come back with one black scale it did not leave with, and it never lets anyone see where."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "The Trials of Ascension are held in Ezra’s month, under Ezra’s shield, and Ezra’s priests bless every candidate on the morning of the first trial. By noon half the candidates have painted a black wing on the inside of the wrist. Ezra shields the fallen. Kyrrathul flies over them, and its faithful have never once pretended otherwise.",
+     "The sky belongs to the Breath That Wanders, and Kyrrathul does not dispute it. It simply flies above where the Breath can reach, and lets the storm-priests make of that whatever they like."
+    ]
+   },
+   {
     "title": "The faithful",
     "paragraphs": [
-     "Climbers, cliff-divers, Swiftcrest racers, and Hunters chasing rank, who pray to it the night before the Trials of Ascension. On the High Flight, Ezra 18th, its faithful climb the highest place they can reach and stay there until dark."
+     "Climbers, cliff-divers, Swiftcrest racers, and Hunters chasing rank, who pray to it the night before the Trials. On the High Flight, Ezra 18th, its faithful climb the highest place they can reach and stay there until dark."
     ]
    },
    {
@@ -65135,7 +65245,8 @@
     "title": "Rumors",
     "paragraphs": [
      "“A Bronze who prays to the Sun-Scorched before the Trials always passes, or always dies. There’s nothing in between with that one.” (a Lodge examiner)",
-     "“The Swiftcrest jockeys of Jakupur paint a black wing on their saddles. When one falls, the others ride around him.” (a Jakupur track-boy)"
+     "“The Swiftcrest jockeys of Jakupur paint a black wing on their saddles. When one falls, the others ride around him.” (a Jakupur track-boy)",
+     "“Kayuntu rules five skies. Ask the Aethyn who flies above the fifth.” (a Galven chart-maker)"
     ]
    },
    {
@@ -65147,9 +65258,13 @@
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "galdrhun",
    "hunters",
-   "goldwind-kites"
+   "goldwind-kites",
+   "ezra",
+   "breath-that-wanders",
+   "trials-of-ascension"
   ],
   "aliases": [
    "Kyrrathul",
@@ -65212,8 +65327,8 @@
    {
     "title": "What it is",
     "paragraphs": [
-     "Galdrhun is gold that has never finished cooling. Its belly is a furnace, and its light shows through the gaps between its scales like a forge door left open. Its hoard is not coin. It is the finest work of every maker who ever lived, each piece better than when it left the maker’s hands, because Galdrhun has reworked them all.",
-     "The name it allows mortals is Galdrhun Aurnmaal ul-Vessaxis, Who Makes Lovely."
+     "Galdrhun is gold that has never finished cooling. Its belly is a furnace, and the light shows through the gaps between its scales like a forge door left open in the dark. Where it sleeps, the stone runs.",
+     "Its hoard is not coin. It is the finest work of every maker who ever lived, each piece better than when it left the maker’s hands, because Galdrhun has reworked every one of them and signed none. The name it allows mortals is Galdrhun Aurnmaal ul-Vessaxis, Who Makes Lovely."
     ]
    },
    {
@@ -65227,6 +65342,19 @@
     "title": "The line it never crosses",
     "paragraphs": [
      "It never destroys a lovely thing, not even an enemy’s, not even to win. Its faithful have lost wars rather than burn a library."
+    ]
+   },
+   {
+    "title": "Its dragons",
+    "paragraphs": [
+     "Gold dragons follow it, and so does every dragon with an eye for workmanship. A dragon of Galdrhun’s will spare a city for the sake of one bell tower, and hold a grudge for a century against the city next door because its bell tower is ugly. Its dragons do not hoard coin. They hoard the things coin was spent on."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "Rhor, Net and Anvil, makes a thing last. Galdrhun makes it lovely, and then takes it. Half the forges of the islands hang Rhor’s net-and-anvil over the hearth and Galdrhun’s empty crown over the bench, and their smiths argue every Rhor’s month about which one the work belongs to. Its holy day falls in that month on purpose.",
+     "Iliriel, the Perfect Form, is worshipped as beauty finished. Galdrhun says there is no such thing, that perfect is only a word for something nobody has improved yet. It once said so in Draconic in front of Iliriel’s statues, and the statues have not been quite the same since."
     ]
    },
    {
@@ -65257,9 +65385,12 @@
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "kyrrathul",
    "quiet-auction",
-   "crafts-and-guilds"
+   "crafts-and-guilds",
+   "rhor",
+   "iliriel-the-perfect-form"
   ],
   "aliases": [
    "Galdrhun",
@@ -65321,7 +65452,7 @@
    {
     "title": "What she is",
     "paragraphs": [
-     "Zhaimorra has as many heads as she has eaten dragons. The songs say five. The mainland says seven. She says not enough. Each head is a different color and still speaks with the voice and the name of the dragon it was, and they argue among themselves, and she lets them, because she won.",
+     "Zhaimorra has as many heads as she has eaten dragons. The songs say five. The mainland says seven. She says not enough. Each head is a different color and still speaks with the voice and the name of the dragon it was, and they argue among themselves day and night, and she lets them, because she won. When all of them speak at once, the sound has been heard three islands away.",
      "The name she allows mortals is Zhaimorra Ghulvessaan Esh-Thrakaar, Who Takes and Keeps. She believes the world is a hoard, and that someone will keep it. Better a queen than the weak who squander it."
     ]
    },
@@ -65335,6 +65466,19 @@
     "title": "The line she never crosses",
     "paragraphs": [
      "She never accepts a gift. Everything she has, she took. Her faithful make no offerings: they steal for her, and an offering freely given is the one insult she does not forgive."
+    ]
+   },
+   {
+    "title": "Her dragons",
+    "paragraphs": [
+     "Every chromatic dragon owes her a tithe: one thing a year, taken from something stronger and laid before her in Draconic. The chromatic do not love her. They do not have to. A chromatic dragon that will not pay finds out how many mouths she has."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "Korthax the Iron Crown is worshipped as conquest and dominion. Zhaimorra once ate a king who wore his crown, iron and all, and spat the crown back onto the steps of his temple. It hangs there still, bent by her teeth, and Korthax’s priests call it a relic and have never once asked her what she meant by it.",
+     "Eo is the mother of the hearth, and the hearth is for family. Zhaimorra is mother to whoever the hearth threw out. The foundlings of the south pray to both, Eo by day and Zhaimorra by night."
     ]
    },
    {
@@ -65365,12 +65509,14 @@
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "azhvorrak",
    "uthrekk",
    "rhazgaul",
    "dhulvessa",
    "shaurrith",
-   "venkovolkos"
+   "korthax-the-iron-crown",
+   "eo"
   ],
   "aliases": [
    "Zhaimorra",
@@ -65433,7 +65579,7 @@
    {
     "title": "What he is",
     "paragraphs": [
-     "Rhazgaul is red, a body of lava with a crust that cracks when he moves, and he smokes even in the rain. He is fury without a cause: he burns because burning is what he is, and he has never once asked forgiveness for a town.",
+     "Rhazgaul is red, a body of lava under a black crust that cracks and glows when he moves. He smokes even in the rain, and the rain never reaches him. He is fury without a cause: he burns because burning is what he is, and he has never once asked forgiveness for a town.",
      "The name he allows mortals is Rhazgaul Vorgrimmaax ul-Ashenthaar, Who Ends."
     ]
    },
@@ -65447,6 +65593,19 @@
     "title": "The line he never crosses",
     "paragraphs": [
      "He never lets anyone burn slowly. Not an enemy, not a traitor, not the man who killed his own priests. Whatever he burns, he burns at once."
+    ]
+   },
+   {
+    "title": "His dragons",
+    "paragraphs": [
+     "Red dragons follow him, and so does every dragon in a rage. A red dragon kills fast and burns everything, and the one thing that will turn it from a fight is a living thing burning slowly in front of it. It will end that first, every time, even in the middle of a war."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "The Inquisition burns what it cannot convert, and it burns slowly, so the crowd can watch. Rhazgaul calls that theft: fire is not for showing. His faithful have been known to climb an Inquisition pyre with a knife and end it, and the Inquisition keeps a separate list for them.",
+     "The Hunger That Warms is the fire of the hearth and the mountain. Rhazgaul is the fire that belongs to nobody. The volcano-priests call him the Hunger’s bastard. He has never bothered to answer."
     ]
    },
    {
@@ -65465,7 +65624,8 @@
     "title": "Rumors",
     "paragraphs": [
      "“The Pyre-King burned my village. I was under the granary floor. The fire came in, saw me, and went out.” (a one-eyed drover in Southhaven)",
-     "“Hask and the Pyre-King are the same anger. One won’t touch the weak. The other won’t let anyone suffer. Each thinks the other’s rule is the weakness.” (a hedge-priest of the Still Days)"
+     "“Hask and the Pyre-King are the same anger. One won’t touch the weak. The other won’t let anyone suffer. Each thinks the other’s rule is the weakness.” (a hedge-priest of the Still Days)",
+     "“There’s a dragonborn captain in the strait whose fire went black the day she broke her oath. Her god took it back. Somebody else lit it.” (a pyre-keeper in Bastion)"
     ]
    },
    {
@@ -65477,9 +65637,12 @@
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "zhaimorra",
    "hask-the-red-hand",
-   "pyraxis-the-unbowed-flame"
+   "pyraxis-the-unbowed-flame",
+   "hunger-that-warms",
+   "kaida-dragonfire"
   ],
   "aliases": [
    "Rhazgaul",
@@ -65542,7 +65705,7 @@
    {
     "title": "What she is",
     "paragraphs": [
-     "Dhulvessa is black and the green of a swamp at noon, and she smells, the stories say, like a sickroom: rot under clean linen. Her breath kills. Her breath also cures, and only she knows which, because it depends on how much.",
+     "Dhulvessa is black and the green of a swamp at noon, and she smells, the stories say, like a sickroom: rot under clean linen. Her breath kills. Her breath also cures, and only she knows which, because it depends on how much, and she has never once got it wrong.",
      "The name she allows mortals is Dhulvessa Nhaalgor ul-Skethra, the Two Drops."
     ]
    },
@@ -65556,6 +65719,19 @@
     "title": "The line she never crosses",
     "paragraphs": [
      "She never poisons without leaving the cure within reach. It may be across a swamp, in a stranger’s pocket, or written in a language the victim can’t read, but it is there."
+    ]
+   },
+   {
+    "title": "Her dragons",
+    "paragraphs": [
+     "Black dragons follow her, and they are the patient ones: a black dragon will rot a fortress from the cistern up and wait outside a year while it does. Every one of them keeps the cure to its own poison somewhere in its lair, because she taught them to, and finding it is how every song about killing a black dragon begins."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "Maela the Mender heals with mercy. Dhulvessa heals with the exact dose, and mercy has nothing to do with it. Maela’s sisters will not keep the two drops in their infirmaries. Half of them keep them anyway, in a drawer, for the bad nights.",
+     "Asmodul raises what the plague kills. Dhulvessa hates him more than any other god in the pantheon: she would rot a whole island to the bone sooner than leave one of his dead standing on it."
     ]
    },
    {
@@ -65586,9 +65762,11 @@
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "zhaimorra",
    "khagun-the-rotmother",
-   "maela-the-mender"
+   "maela-the-mender",
+   "asmodul"
   ],
   "aliases": [
    "Dhulvessa",
@@ -65650,20 +65828,33 @@
    {
     "title": "What he is",
     "paragraphs": [
-     "Shaurrith is the green of deep jungle, and he is always smiling, which is the first lie. The second is his voice, which sounds like whoever you trust most.",
+     "Shaurrith is the green of deep jungle, and he is always smiling, which is the first lie. The second is his voice, which sounds like whoever you trust most. The third is that he was there at all: most of the people who have met him met a friend, and worked it out years later.",
      "The name he allows mortals is Shaurrith Velkhaan Ssithaar, the Mask Without a Mouth."
     ]
    },
    {
     "title": "The other face",
     "paragraphs": [
-     "Peace. A well-told lie has ended more wars than any sword, and Shaurrith has told the best of them. Envoys, go-betweens, matchmakers, and anyone who has had to sit two enemies down at one table light a green candle for him before they go in."
+     "Peace. A well-told lie has ended more wars than any blade, and Shaurrith has told the best of them. Envoys, go-betweens, matchmakers, and anyone who has had to sit two enemies down at one table light a green candle for him before they go in."
     ]
    },
    {
     "title": "The line he never crosses",
     "paragraphs": [
      "He never breaks a peace he made, even one built on a lie, even when breaking it would win him everything. Every war he ever ended is still over."
+    ]
+   },
+   {
+    "title": "His dragons",
+    "paragraphs": [
+     "Green dragons follow him, and they never fight anyone they can talk into fighting someone else. A green dragon’s lair is easy to find. Everyone in the forest around it is very polite, and nobody can say why."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "Sruth, the Whisper-in-Coin, sells secrets. Shaurrith keeps them, and Sruth’s faithful find that unbearable: a secret nobody sells is a secret that could be worth anything.",
+     "Elcifer, who lies for the joy of it, is the one god Shaurrith has ever been heard to praise. He said Elcifer lies like a child. It was not a compliment."
     ]
    },
    {
@@ -65694,6 +65885,7 @@
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "zhaimorra",
    "elcifer",
    "sruth-the-whisper-in-coin"
@@ -65758,7 +65950,7 @@
    {
     "title": "What he is",
     "paragraphs": [
-     "Uthrekk is lean and scarred and blue as a cold flame, and his claws are broken from cracking other dragons’ hoards. He has no hoard of his own, and never has.",
+     "Uthrekk is lean and scarred and blue as a cold flame, and his claws are broken from cracking other dragons’ hoards. Lightning follows him the way a dog follows a butcher. He has no hoard of his own, and never has.",
      "The name he allows mortals is Uthrekk Gharvoss ul-Kesmaar, the Broken-Clawed."
     ]
    },
@@ -65772,6 +65964,19 @@
     "title": "The line he never crosses",
     "paragraphs": [
      "He never keeps what he steals. Not a coin, not a crumb, not the crown he once took off a dragon’s head."
+    ]
+   },
+   {
+    "title": "His dragons",
+    "paragraphs": [
+     "Blue dragons follow him, and they make the best thieves in the world and the worst hoarders. A blue dragon’s lair is always half empty, and the fishing villages a day’s sail around it are always doing a little better than they should."
+    ]
+   },
+   {
+    "title": "Before the altars",
+    "paragraphs": [
+     "Venkovolkos is worshipped as wealth above everything. Uthrekk has broken into his counting-houses more often than his priests will admit, and every ledger of that faith has a column for it, headed with a broken coin.",
+     "Orphanos wants everything and keeps it. Uthrekk wants everything and cannot keep it. Orphanos’s priests call him a thief. His call Orphanos a hoard with a mouth."
     ]
    },
    {
@@ -65802,10 +66007,13 @@
   "related": [
    "first-dragons",
    "gods-of-the-pantheon",
+   "dragons",
    "zhaimorra",
    "azhvorrak",
    "kobolds",
-   "patrons-of-the-peoples"
+   "patrons-of-the-peoples",
+   "venkovolkos",
+   "orphanos"
   ],
   "aliases": [
    "Uthrekk",
@@ -65824,7 +66032,7 @@
   "region": "All regions",
   "source": "The Pantheon",
   "subtitle": "The Sixth Archfey: the dragon between the planes",
-  "summary": "The sixth Archfey, and the one the Courts don’t count: a dragon that lives in the Fold, the space where every plane touches every other. It is never wholly in one place. It keeps everything lost between places, and it sends the living home when they ask. Late.",
+  "summary": "The sixth Archfey, and the one the Courts don’t count: a dragon that lives in the Fold, the crease where every plane touches every other. It is never wholly in one place. It keeps everything lost between places, and it sends the living home when they ask. Late.",
   "epigraph": {
    "quote": "Knock on the frame first. Something might be standing in the door.",
    "by": "a Heartland grandmother, to a child running into a stranger’s house"
@@ -65863,7 +66071,7 @@
    {
     "title": "What it is",
     "paragraphs": [
-     "When the First Dragons named the world, they named it in Draconic, the copy. The Wyrm tried to name something in the gods’ own tongue: the space between the planes. It managed one word, once, and the word pulled it in. It has lived in the Fold ever since, and no plane can hold it.",
+     "When the First Dragons named the world, they named it in Draconic, the copy. The Wyrm tried to name something in the gods’ own tongue: the space between the planes. It managed one word, once, and the word said it back and pulled it in. It has lived in the Fold ever since, and no plane can hold it.",
      "It is never wholly anywhere. A traveler sees a coil in a fog bank, a gleam in a doorway, and scales that take the color of whatever plane is nearest: every color, and none. Scholars once wrote down a name for it, Iridhael. The ink fades by morning."
     ]
    },
@@ -65890,6 +66098,13 @@
     "title": "The line it never crosses",
     "paragraphs": [
      "It never keeps a living thing that asks to go home. But time runs wrong in the Fold: a night there can be years here, or the other way round, and the Wyrm has never promised when."
+    ]
+   },
+   {
+    "title": "The Warden’s doors",
+    "paragraphs": [
+     "Varneth, the Threshold Warden, guards every door, every boundary, and every thin place in the world. The Wyrm stands in them. Varneth’s wardens chalk the frames of thin places shut with his sign, and by morning the chalk is smudged, from the inside.",
+     "The wardens say it is the one power in the world their god cannot close a door on. They do not say it loudly."
     ]
    },
    {
@@ -65920,7 +66135,8 @@
    "gods-of-the-pantheon",
    "unbound",
    "aoifel-the-green-laugh",
-   "faewild"
+   "faewild",
+   "varneth-the-threshold-warden"
   ],
   "aliases": [
    "the Wyrm in the Fold",
@@ -65930,6 +66146,153 @@
    "Old Fold",
    "Iridhael",
    "the lost shelf"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "dragons",
+  "title": "The Living Dragons",
+  "category": "power",
+  "region": "All regions",
+  "source": "What Everyone Knows · 175 EC",
+  "subtitle": "Older than the altars, and not afraid of them",
+  "summary": "The living dragons of the islands: rare, ancient, proud, and more of them than anyone can count. Each follows one of the First Dragons. None of them kneels to a god. All of them hate the dead that walk.",
+  "epigraph": {
+   "quote": "If it gives you its name, you’re a guest. If it asks for yours, you’re dinner.",
+   "by": "a Bogborn grandmother, on the porch"
+  },
+  "facts": [
+   [
+    "How many",
+    "nobody knows, and every guess is too low"
+   ],
+   [
+    "Kinds",
+    "the metallic and the chromatic"
+   ],
+   [
+    "Follow",
+    "the First Dragons"
+   ],
+   [
+    "Speak",
+    "Draconic, and whatever else they please"
+   ],
+   [
+    "Kneel to",
+    "nothing"
+   ],
+   [
+    "Hate",
+    "the undead"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What everyone knows",
+    "paragraphs": [
+     "Dragons are real, and old, and rarer than an honest harbor-master. The songs count nine great dragons, and they mean the First Dragons; the living ones the songs leave out on purpose, because it is bad luck to sing a living dragon’s name. How many there are, nobody in the islands can say.",
+     "There are two great kinds. The metallic follow Azhvorrak, the Clean Scale, and the chromatic follow Zhaimorra, the Queen of Mouths, and each dragon also carries the fire of one of the Nine. None of them prays. All of them listen."
+    ]
+   },
+   {
+    "title": "Dragon country",
+    "paragraphs": [
+     "You know a dragon’s country before you see the dragon. The birds go quiet. The game runs fat, because nothing else hunts there. The bones by the water are sorted, big to small, and there is a smell like the dragon’s color: vinegar and black mud for a black, hot iron for a red, the air after lightning for a blue, crushed leaves and something sweet for a green.",
+     "And there is the hoard. Not gold, mostly. Keepsakes: a cup, a bell, a child’s shoe, a ship’s figurehead with the paint worn off the face. A dragon forgives almost anything faster than a hand in its hoard."
+    ]
+   },
+   {
+    "title": "Speaking to a dragon",
+    "paragraphs": [],
+    "list": [
+     "**Give your own name in full,** every part of it. It already knows what you left out.",
+     "**Never shorten its name without leave.** It may give you leave. That is an honor, and it can be taken back.",
+     "**Never lie in Draconic.** In Draconic a lie is a misnaming, and a dragon hears it the way a singer hears a wrong note.",
+     "**Bring something to trade:** a story it has not heard, a name it does not know, a keepsake with a death behind it. Never bring coin.",
+     "**Do not bring a priest.** The dragon will not mind. The priest will."
+    ]
+   },
+   {
+    "title": "Dragons and the gods",
+    "paragraphs": [
+     "Dragons do not follow the gods of the pantheon, and they are not afraid of them. A dragon is courteous to a priest the way one captain is courteous to another captain’s crew, and it will never set a claw inside a temple. Not out of respect. For the same reason a captain does not walk into another captain’s cabin.",
+     "The temples keep their side of it. When a dragon flies over, the bell-ringer stops the bell mid-stroke and holds the rope until the shadow is gone. Nobody remembers who started it. Every temple in the islands does it."
+    ]
+   },
+   {
+    "title": "Dragons and the dead",
+    "paragraphs": [
+     "A dragon cannot name the undead, and what a dragon cannot name, it hates. A dragon that hears of a lich will cross an ocean to burn it, and leave the town around it standing out of sheer lack of interest. The necromancers of the islands fear one sound above every Inquisitor’s boots: wings, at night, coming in off the sea."
+    ]
+   },
+   {
+    "title": "The known",
+    "paragraphs": [
+     "A handful of living dragons have names the islands say out loud, and every one of them is chromatic."
+    ],
+    "list": [
+     "**Murgholeth,** a black dragon of the Slowwater, older than the oldest Bogborn family. The Bogborn call her Miss Murg, leave a jar on the dock for her every Coinsday, and shoot anyone who goes looking for her.",
+     "**Skjaldravyn,** a white dragon of the Icy Expanse, called the Long Grudge. For three hundred years it has been killing the descendants of one Frosthold whaling crew, one at a time. There are four left.",
+     "**Kazzhurrin,** a blue dragon of the storm-band over the northern strait, called the Coin-Taker. It robs the pay-ships of anyone who flies a flag, Armada and Imperium alike, and the money turns up in the fishing villages.",
+     "**Ssevrakhai,** a green dragon of the Southern Wilds, called the Polite One. It has never been seen to kill anyone. Three Hunter companies went into its forest to find out why. They came out a season later, perfectly polite, with no memory of the season.",
+     "**Ghral,** a gold dragon, the Grand Inquisitor of the Kohr Imperium, and the only dragon in the world with an office. He does not live in the islands. His reports do."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "A dragon wants the true name of something the party owns. It is offering a great deal for it, and it will not say why.",
+     "A Bogborn family needs Miss Murg’s jar on the dock by Coinsday. The boy who usually carries it has gone missing, and something in the swamp has started answering the dinner bell.",
+     "A lich has moved into a ruin on the coast. So, last night, has a shadow with wings.",
+     "The last four of a Frosthold whaling family want protection from the Long Grudge. The Long Grudge would like a word with whoever takes the job.",
+     "Someone has looted a dragon’s hoard, and has started dreaming of strangers’ funerals."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Ask a dragon about wyverns and it’ll tell you there’s no such word.” (a Galven sky-watcher)",
+     "“A dragon came down on the Ironfort quay once and asked the harbor-master the true name of the sea. He said ’the sea’. It laughed for an hour and paid him in pearls.” (an Ironfort stevedore)",
+     "“There are more of them than anyone says. The ones you hear about are the ones that want to be heard about.” (a retired cartographer)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk1pc3MgTXVyZyoqIGtlZXBzIHRoZSBjdXJlIHRvIGV2ZXJ5IHBvaXNvbiBpbiB0aGUgU2xvd3dhdGVyIHNvbWV3aGVyZSBpbiBoZXIgbGFpciwgdGhlIHdheSBEaHVsdmVzc2EgdGF1Z2h0IGhlciwgYW5kIHRoZSBCb2dib3JuIGtub3cgdGhlIHdheSBpbi4gVGhhdCBpcyB3aHkgdGhleSBzaG9vdCBhbnlvbmUgd2hvIGdvZXMgbG9va2luZy4iLCAiKipUaGUgTG9uZyBHcnVkZ2XigJlzKiogd2hhbGluZyBjcmV3IGhhcnBvb25lZCBpdHMgbWF0ZSB0aHJlZSBodW5kcmVkIHllYXJzIGFnbyBhbmQgc29sZCB0aGUgaGlkZSBpbiBHb2xkd2luZC4gVGhlIGhpZGUgc3RpbGwgaGFuZ3Mgc29tZXdoZXJlIGluIHRoZSBjaXR5LCBhbmQgdGhlIExvbmcgR3J1ZGdlIGRvZXMgbm90IHlldCBrbm93IHdoZXJlLiIsICIqKlRoZSBDb2luLVRha2VyKiogb25jZSB0b29rIGEgc2hpcCBpdCBzaG91bGQgbm90IGhhdmU6IGFuIEFybWFkYSBwYXktc2hpcCB0aGF0IHdhcyBjYXJyeWluZyBzb21ldGhpbmcgb3RoZXIgdGhhbiBwYXkuIEl0IGhhcyBub3QgZ2l2ZW4gdGhhdCBvbmUgYXdheSwgYW5kIGl0IGRvZXMgbm90IGtub3cgd2hhdCBpdCBpcy4iLCAiKipUaGUgUG9saXRlIE9uZSBpcyBTaGF1cnJpdGjigJlzLioqIFRoZSB0aHJlZSBjb21wYW5pZXPigJkgbG9zdCBzZWFzb24gaXMgaW4gaXRzIGhvYXJkLCBrZXB0IHRoZSB3YXkgYSBkcmFnb24ga2VlcHMgYSBrZWVwc2FrZSwgYW5kIGVhY2ggb2YgdGhlbSB3b3VsZCBrbm93IHRoZWlyIG93biBtZW1vcnkgaWYgdGhleSBzYXcgaXQuIl19"
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "ghral",
+   "azhvorrak",
+   "zhaimorra",
+   "ysveragh",
+   "dhulvessa",
+   "shaurrith",
+   "uthrekk",
+   "slowwater",
+   "bogborn",
+   "icy-expanse",
+   "frosthold",
+   "southern-wilds",
+   "kayuntu-the-violent-monarch-of-the-five-skies"
+  ],
+  "aliases": [
+   "dragon",
+   "dragons",
+   "Murgholeth",
+   "Miss Murg",
+   "Skjaldravyn",
+   "the Long Grudge",
+   "Kazzhurrin",
+   "the Coin-Taker",
+   "Ssevrakhai",
+   "the Polite One"
   ],
   "translations": {
    "es": "complete"
