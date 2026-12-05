@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "asim-kelu-manutar": ["folk", "Asim Kelu Manutar sits beside his hammock beneath the Helder’s hull in dry dock.", "Asim Kelu Manutar se sienta junto a su hamaca bajo el casco del Helder en el dique seco.", "asim-kelu-manutar-helder-dry-dock-v1"],
+ "odessa-braith": ["folk", "Odessa Braith wears her polished Sigil beside a Goldwind printing press.", "Odessa Braith luce su Sigilo pulido junto a una imprenta de Ventoro.", "odessa-braith-goldwind-press-v1"],
+ "halvenir-the-reaper-of-grain": ["scenes", "The last sheaf is left standing for Halvenir as a storm approaches the coast.", "La última gavilla queda en pie para Halvenir mientras una tormenta se acerca a la costa.", "halvenir-last-sheaf-v1"],
+ "varneth-the-threshold-warden": ["scenes", "A line of salt and a jar of veil butterflies mark a stone threshold.", "Una línea de sal y un frasco con mariposas del Velo marcan un umbral de piedra.", "varneth-veil-butterflies-v1"],
  "robin-faust": ["folk", "Robin Faust watches a bird made of blue light, with a cat on her lap.", "Robin Faust observa un ave hecha de luz azul, con un gato en el regazo.", "robin-faust-starlit-bluebird-v2"],
  "fortura-the-fickle": ["scenes", "A fortune gecko watches the dice from the rafters of Fortura’s temple.", "Un gecko de la suerte vigila los dados desde una viga del templo de Fortura.", "fortura-gecko-over-dice-v1"],
  "sleeping-giant": ["scenes", "Tarvan standing stones crown a moor above the Northern Frontier.", "Las piedras alzadas por los Tarvan coronan un páramo de la Frontera del Norte.", "sleeping-giant-tarvan-stones-v1"],
