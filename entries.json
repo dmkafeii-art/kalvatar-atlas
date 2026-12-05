@@ -10844,7 +10844,8 @@
   "related": [
    "northern-frontier",
    "humans",
-   "kobolds"
+   "kobolds",
+   "first-dragons"
   ],
   "illustration": {
    "src": "assets/peoples/dragonborn-painterly-v1-960.webp",
@@ -11707,7 +11708,8 @@
   "related": [
    "below",
    "dragonborn",
-   "button-badger"
+   "button-badger",
+   "first-dragons"
   ],
   "illustration": {
    "src": "assets/peoples/kobolds-painterly-v1-960.webp",
@@ -24833,7 +24835,8 @@
    "fae",
    "spring-court",
    "faewild-politics",
-   "morthryn-the-pale-empress-of-air-and-ending"
+   "morthryn-the-pale-empress-of-air-and-ending",
+   "wyrm-in-the-fold"
   ],
   "translations": {
    "es": "complete"
@@ -26362,7 +26365,8 @@
    "chaos",
    "abyssara-the-black-below",
    "concord",
-   "hask-the-red-hand"
+   "hask-the-red-hand",
+   "first-dragons"
   ],
   "translations": {
    "es": "complete"
@@ -27191,7 +27195,8 @@
    "halvenir-the-reaper-of-grain",
    "maela-the-mender",
    "sporrn",
-   "quiet-door"
+   "quiet-door",
+   "dhulvessa"
   ],
   "translations": {
    "es": "complete"
@@ -28931,7 +28936,8 @@
    "volvieg",
    "dwarves",
    "orcs",
-   "goblinoids"
+   "goblinoids",
+   "first-dragons"
   ],
   "translations": {
    "es": "complete"
@@ -30244,7 +30250,8 @@
    "faewild-politics",
    "halfwake",
    "the-grandfather",
-   "veil"
+   "veil",
+   "wyrm-in-the-fold"
   ],
   "translations": {
    "es": "complete"
@@ -56425,7 +56432,8 @@
    "arbiters",
    "concord",
    "armada",
-   "long-war"
+   "long-war",
+   "rhazgaul"
   ],
   "aliases": [
    "Him at the door",
@@ -58536,6 +58544,7 @@
    "twelve-rays",
    "elric-von-gainer",
    "concord",
+   "first-dragons",
    "iron-table"
   ],
   "aliases": [
@@ -64683,6 +64692,1245 @@
    }
   ],
   "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "first-dragons",
+  "title": "The First Dragons",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "The Nine of the songs, and the tenth that is never wholly here",
+  "summary": "Before the gods walked the world there were dragons. The First Dragons were sparks off the forge of Ors that named themselves, and then named the world. Nine of them are worshipped. The tenth lives between the planes.",
+  "epigraph": {
+   "quote": "The gods named the sea. We named the salt.",
+   "by": "a dragon, as a University scholar wrote it down, without its name"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragons, as strong as the Angelus or stronger"
+   ],
+   [
+    "How many",
+    "nine worshipped, and the Wyrm in the Fold"
+   ],
+   [
+    "The metallic follow",
+    "Azhvorrak, the Clean Scale"
+   ],
+   [
+    "The chromatic follow",
+    "Zhaimorra, the Queen of Mouths"
+   ],
+   [
+    "Their tongue",
+    "Draconic, the word of scales"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Sparks of Ors",
+    "paragraphs": [
+     "Ors lit the sun. Ors is also a vessel, and a forge. When its forge first burned, sparks flew off it that nobody had named. They coiled in the dark, and they listened, and they named themselves. Those were the First Dragons.",
+     "They are older than the Angelus, and the dragons say they are stronger. They do not walk the world the way the gods do. Their faithful say they are still out there, each with a hoard the size of a sea, and that they listen when their First Word is spoken."
+    ]
+   },
+   {
+    "title": "The namers",
+    "paragraphs": [
+     "Law and its siblings named the great things: the Aspects, the powers, the shape of the world. They never named the mundane. The dragons did. They named the salt and the stone, the oath and the hunger, by listening to the gods’ own tongue as it was spoken and copying it.",
+     "That tongue is too strong for any mouth, even a dragon’s. Draconic, the word of scales, is the copy a dragon can say. Almost everything in the world has a true name in Draconic, and every Draconic word grows from one of nine roots: the First Words, one spoken by each of the Nine."
+    ]
+   },
+   {
+    "title": "What has no name",
+    "paragraphs": [
+     "Some things were named by other makers, in other tongues, and those have no true name in Draconic. The undead have none at all. A dragon cannot name them, and what a dragon cannot name, it hates. Dragons do not hunt the dead that walk because they are evil. They hunt them because they are wrong."
+    ]
+   },
+   {
+    "title": "A dragon’s name",
+    "paragraphs": [
+     "A dragon never gives its true name. It gives the mundane one: long, coiled, heavy with suffixes and titles. It may let a mortal shorten it, and that is an honor. To shorten it without leave is an insult some dragons have answered with fire.",
+     "Dragons bargain in true names the way merchants bargain in coin. The fae, who never give their own, love dealing with dragons above everyone."
+    ]
+   },
+   {
+    "title": "The Nine",
+    "paragraphs": [
+     "The metallic dragons follow the four led by Azhvorrak. The chromatic follow the five led by Zhaimorra. None of them is simple. Each of the four has a cruel face, and each of the five a face so good that mortals worship them for it alone."
+    ],
+    "list": [
+     "**Azhvorrak**, the Clean Scale: justice and oaths. Its other face: no mercy.",
+     "**Ysveragh**, Who Forgets Nothing: memory and mourning. Her other face: vengeance.",
+     "**Kyrrathul**, the Sun-Scorched: the sky and daring. Its other face: contempt for the fallen.",
+     "**Galdrhun**, the Gilded Furnace: craft and beauty. Its other face: avarice.",
+     "**Zhaimorra**, the Queen of Mouths: dominion and hunger. Her other face: the mother of the cast-off.",
+     "**Rhazgaul**, the Pyre-King: wrath and fire. His other face: the mercy of a quick end.",
+     "**Dhulvessa**, the Bitter Physician: rot and poison. Her other face: medicine.",
+     "**Shaurrith**, the Green Tongue: deceit and secrets. His other face: peace.",
+     "**Uthrekk**, the Hoard-Breaker: envy and theft. His other face: generosity."
+    ]
+   },
+   {
+    "title": "The Nine of the songs",
+    "paragraphs": [
+     "Sailors’ songs count the great dragons of the world as nine. They mean the First Dragons. The living dragons are many more than anyone counts, and the songs leave them out on purpose: it is bad luck to sing a living dragon’s name."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“A dragon told my grandfather its name. It took the whole night, and in the morning he was allowed to call it Mev.” (a Frontier shepherd)",
+     "“Draconic is not a language. It is a copy of one. Ask any dragon what the original sounds like and watch it go quiet.” (a University tutor)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSB0ZW4gZHJhZ29uLXNvdWxzIG9mIHRoZSBvbGQgcmVja29uaW5nIGFyZSB0aGUgRmlyc3QgRHJhZ29uczoqKiBmb3VyIG1ldGFsbGljLCBmaXZlIGNocm9tYXRpYywgYW5kIHRoZSB0ZW50aCwgdGhlIFd5cm0gaW4gdGhlIEZvbGQsIHdoaWNoIHRha2VzIGV2ZXJ5IGNvbG9yIGFuZCBpcyBuZXZlciB3aG9sbHkgaW4gdGhlIHdvcmxkLiBUaGUgSGlnaHNwaXJlIHN0YXItcmVhZGVyIHdob3NlIGNoYXJ0cyB0aGUgVW5pdmVyc2l0eSB0b29rIGhhZCBjb3VudGVkIGl0LiIsICIqKlNvbWUgZmlmdHkgZHJhZ29ucyBsaXZlIGluIEthbHZhdGFyLioqIFRoZSBIdW50ZXJzIGtub3cgb2YgYWJvdXQgdHdlbnR5LCBhbmQgdGhlIGNvdW50IGlzIG9uZSBvZiB0aGUgdGhpbmdzIHRoYXQgZW5kIGNhcmVlcnMuIiwgIioqVGhlIFVuYm91bmQqKiBpcyB0aGUgb25seSBvbmUgd2hvIHNwZWFrcyB0cnVlIG5hbWVzIGluIHRoZSBnb2Rz4oCZIG93biB0b25ndWUuIFRoZSBkcmFnb25zIHNwZWFrIHRoZW0gaW4gdGhlIGNvcHksIGFuZCB0aGV5IGFyZSBhIGxpdHRsZSBhZnJhaWQgb2YgaGltIGZvciBpdC4gT25lIG9mIHRoZW0gdW5kZXJzdGFuZHMgaGltOiB0aGUgV3lybSBpbiB0aGUgRm9sZC4iLCAiKipFYWNoIGxpdmluZyBkcmFnb24gZm9sbG93cyBvbmUgb2YgdGhlIE5pbmUsIG9yIG9uZSBmYWNlIG9mIG9uZS4qKiBBIG1ldGFsbGljIGRyYWdvbiB0aGF0IGZhbGxzLCBmYWxscyBieSBpdHMgZ29k4oCZcyBvdGhlciBmYWNlLiJdfQ=="
+   }
+  ],
+  "related": [
+   "gods-of-the-pantheon",
+   "ghral",
+   "dragonborn",
+   "kobolds",
+   "unbound",
+   "orka",
+   "azhvorrak",
+   "ysveragh",
+   "kyrrathul",
+   "galdrhun",
+   "zhaimorra",
+   "rhazgaul",
+   "dhulvessa",
+   "shaurrith",
+   "uthrekk",
+   "wyrm-in-the-fold"
+  ],
+  "aliases": [
+   "First Dragons",
+   "the First Dragons",
+   "the Nine",
+   "dragon gods",
+   "Draconic",
+   "the word of scales",
+   "First Word",
+   "First Words",
+   "true name",
+   "true names"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "azhvorrak",
+  "title": "Azhvorrak, the Clean Scale",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "First of the metallic dragons’ gods: justice, oaths, and judgment without appeal",
+  "summary": "The god the metallic dragons follow: justice, oaths, and the protection of the weak, judged blind and without appeal. Azhvorrak never punishes before the crime, and never pardons after it.",
+  "epigraph": {
+   "quote": "Vorra ezh, kunn rak.",
+   "by": "the oath the dragonborn clans swear before every judgment: word kept, scale clean"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Lawful Good"
+   ],
+   [
+    "Domains",
+    "justice, oaths, protection, judgment"
+   ],
+   [
+    "Other face",
+    "no mercy"
+   ],
+   [
+    "Symbol",
+    "a sealed eye crossed by a blade"
+   ],
+   [
+    "Holy day",
+    "the Clean Scale, Veriden 9th"
+   ],
+   [
+    "First Word",
+    "Vorr, “kept, sworn”"
+   ],
+   [
+    "Followed by",
+    "the metallic dragons, paladins, and judges"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "Azhvorrak is white as new steel, its scales like sword-blades hammered and laid edge over edge. Its eyes are sealed with steel it poured into them itself, so that no face could ever sway its judgment. It judges blind, and it judges last. The dragons call it the One Who Speaks Last.",
+     "The name it allows mortals is Azhvorrak Kunn-Thaldurax ul-Orsveth, Vorr-Ezhaan. Its prayer is in every dragonborn mouth already: *Vorra ezh, kunn rak*, word kept, scale clean, which is its own name said slowly."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "Azhvorrak has no mercy. Once it has judged, there is no repentance and no second chance, and its paladins have put men to death who wept and meant it. They call it cleaning the scale.",
+     "The faithful of other gods call that cruelty. Azhvorrak’s call it the price of a judgment nobody can buy."
+    ]
+   },
+   {
+    "title": "The line it never crosses",
+    "paragraphs": [
+     "It never punishes before the crime, however sure it is of what is coming. Its paladins have stood and watched a murder they knew was about to happen, because it had not happened yet."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Paladins, judges, Arbiters who have stopped believing in pardons, and the dragonborn clans, whose oath-god Tharuun is called Azhvorrak’s sworn son. An oath sworn in Draconic is sworn before it.",
+     "On the Clean Scale, Veriden 9th, the faithful settle every debt and oath they owe, and a judge of the faith sits that day with a blindfold on."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "Azhvorrak has no temples in Kalvatar. It has courtrooms. Its sealed eye is carved over more than one Frontier court door, and the dragonborn of the islands swear their clan-oaths under it."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Inquisition says it judges in Azhvorrak’s name. The dragonborn say Azhvorrak would judge the Inquisition first.” (a dragonborn smith in Ironfort)",
+     "“A paladin of the Clean Scale let a man walk free because the crime was only planned. The man killed his wife that night. The paladin hanged him the next morning, and wept, and did it anyway.” (heard in the Northern Frontier)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkdocmFsIGlzIEF6aHZvcnJha+KAmXMgb3RoZXIgZmFjZSB0YWtlbiB0byBpdHMgZW5kLioqIEhlIHdhaXRlZCBhIHRob3VzYW5kIHllYXJzIGZvciB0aGUgaHVtYW5zIG9mIEFzc2lvcyB0byBlYXJuIGEgcGFyZG9uLCBkZWNpZGVkIHRoZXkgbmV2ZXIgd291bGQsIGFuZCBiZWdhbiBqdWRnaW5nIHRoZW0gaGltc2VsZi4gVGhlIElucXVpc2l0aW9uIGlzIEF6aHZvcnJha+KAmXMganVzdGljZSB3aXRob3V0IHRoZSBsaW5lLiIsICIqKlRoZSBEZWVwIEtpbmcqKiB3YXMgc2VhbGVkIHVuZGVyIEF6aHZvcnJha+KAmXMgc2lnbiBieSB0aGUgZHJhZ29ucyBvZiB0aGUgT3JrYSBhZ2UuIEl0IGNhbm5vdCBwYXJkb24gaGltLCBhbmQgbm90aGluZyBjYW4ga2lsbCBhIHRoaW5nIHRoYXQgaGFzIG5vIG5hbWUuIl19"
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "ysveragh",
+   "zhaimorra",
+   "ghral",
+   "dragonborn",
+   "patrons-of-the-peoples",
+   "arbiters",
+   "hask-the-red-hand"
+  ],
+  "aliases": [
+   "Azhvorrak",
+   "the Clean Scale",
+   "Clean Scale",
+   "the One Who Speaks Last",
+   "Vorra ezh, kunn rak"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "ysveragh",
+  "title": "Ysveragh, Who Forgets Nothing",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "Memory and mourning: the hoard as a graveyard",
+  "summary": "The metallic dragons’ goddess of memory and mourning, whose hoard is a graveyard of the loved and lost. She keeps every name. She also keeps every wrong done to the people the names belonged to.",
+  "epigraph": {
+   "quote": "Don’t tell me to let it go. Tell me who did it.",
+   "by": "a Frontier widow, to a priest of the Concord"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Neutral Good"
+   ],
+   [
+    "Domains",
+    "memory, mourning, faithfulness, the names of the dead"
+   ],
+   [
+    "Other face",
+    "vengeance"
+   ],
+   [
+    "Symbol",
+    "an urn with a dragon’s claw on the lid"
+   ],
+   [
+    "Holy day",
+    "the Thousand Boxes, Memnara 20th"
+   ],
+   [
+    "First Word",
+    "Ys, “remember”"
+   ],
+   [
+    "Followed by",
+    "widows, old soldiers, and the last of a line"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What she is",
+    "paragraphs": [
+     "Ysveragh is silver gone grey, the color of cold ash, and her wings hang in tatters like banners after a siege: one tear for every one she has loved and outlived. Every dragon outlives everyone. Ysveragh is the one who never got used to it.",
+     "The name she allows mortals is Ysveragh Ul-Cenzaar Ossenthrae, Keeper of the Thousand Boxes."
+    ]
+   },
+   {
+    "title": "The hoard is a graveyard",
+    "paragraphs": [
+     "Her faith says a dragon’s hoard is not greed. Every piece in it was a keepsake of someone the dragon loved and outlived, and that is why a dragon will kill for a single cup.",
+     "The coins in a hoard remember. A Hunter who loots one can come home rich and sick: dreams of strangers’ funerals, and a grief that is not theirs. The Lodges call it hoard-sickness."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "Vengeance. Ysveragh remembers every wrong done to the ones she loved, and she collects on it, to the seventh generation. Her faithful keep two boxes: one for the keepsakes of their dead, and one for the names of whoever wronged them."
+    ]
+   },
+   {
+    "title": "The line she never crosses",
+    "paragraphs": [
+     "She never forgets a name, and she never lets a blood-debt go unpaid. Not once, for anyone, not even when the one who owes it has become someone she would have loved."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Widows and widowers, old soldiers, the last of a line, and anyone who has outlived the people they were for. On the Thousand Boxes, Memnara 20th, every house of her faith opens its box of the dead and says each name aloud.",
+     "The undead are her particular enemies. They have no names she can keep."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“My grandmother kept a box with my grandfather’s pipe in it, and a second box she never let us open. When she died we opened it. It was a list of names, and every name but one was crossed out.” (a Bastion cooper)",
+     "“Never loot a dragon’s hoard. You’ll come home rich and dream about strangers’ funerals for the rest of your life.” (a Lodge quartermaster)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkhvYXJkLXNpY2tuZXNzIGlzIGhlcnMuKiogQSBIdW50ZXIgd2hvIGNhcnJpZXMgb2ZmIGEgZHJhZ29u4oCZcyBrZWVwc2FrZXMgY2FycmllcyB0aGUgZHJhZ29u4oCZcyBncmllZiB3aXRoIHRoZW0gdW50aWwgdGhlIHBpZWNlIGlzIGdpdmVuIGJhY2sgb3IgYnVyaWVkLiIsICIqKlRoZSBsYXN0IG5hbWUuKiogVGhlIG9uZSBuYW1lIGluIGhlciBvd24gYm94IHNoZSBoYXMgbmV2ZXIgY3Jvc3NlZCBvdXQgYmVsb25ncyB0byB0aGUgZmlyc3QgdGhpbmcgc2hlIGV2ZXIgbG92ZWQsIGFuZCBzaGUgaGFzIG5ldmVyIHNhaWQgd2hvIGtpbGxlZCBpdC4iXX0="
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "azhvorrak",
+   "memnara-the-unbroken-thread",
+   "pale-man"
+  ],
+  "aliases": [
+   "Ysveragh",
+   "Who Forgets Nothing",
+   "the Thousand Boxes",
+   "hoard-sickness"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "kyrrathul",
+  "title": "Kyrrathul, the Sun-Scorched",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "The sky and daring: the dragon that touched the light",
+  "summary": "The metallic dragons’ god of the sky, ambition, and daring, who flew so high it touched the light of Ors and came back burned black. It loves anyone who climbs. It has no use at all for anyone who falls.",
+  "epigraph": {
+   "quote": "If you’re afraid of falling, you were already on the ground.",
+   "by": "a Goldwind kite-flier, before a festival bout"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Chaotic Good"
+   ],
+   [
+    "Domains",
+    "the sky, ambition, daring, freedom"
+   ],
+   [
+    "Other face",
+    "contempt for the fallen"
+   ],
+   [
+    "Symbol",
+    "a black wing tipped with gold"
+   ],
+   [
+    "Holy day",
+    "the High Flight, Ezra 18th"
+   ],
+   [
+    "First Word",
+    "Kyr, “above”"
+   ],
+   [
+    "Followed by",
+    "climbers, racers, kite-fliers, and Hunters chasing rank"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "Kyrrathul was bronze once. It flew higher than any dragon ever had, until the light of Ors itself touched it, and it came back down black as a burnt log, with the edges of its wings still burning gold. It has never said what it saw up there. It has flown higher every time since.",
+     "The name it allows mortals is Kyrrathul Vhaal-Orsgaan, the Highest Wing, Who Touched the Light."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "Kyrrathul has nothing but contempt for anyone who does not climb, and it will not stoop to lift someone who has fallen. Its faithful step over the injured on the way up a cliff and call it respect: a climber picks himself up."
+    ]
+   },
+   {
+    "title": "The line it never crosses",
+    "paragraphs": [
+     "It rises only on its own wings. A title bought, a rank given, a seat inherited: Kyrrathul spits on all of it, and its faithful will not take a step up they did not earn, even when it is offered for nothing."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Climbers, cliff-divers, Swiftcrest racers, and Hunters chasing rank, who pray to it the night before the Trials of Ascension. On the High Flight, Ezra 18th, its faithful climb the highest place they can reach and stay there until dark."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "In Goldwind the first kite of the festival season is flown for Kyrrathul and then cut loose, and whoever’s kite climbs highest before the string goes is said to have its eye."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“A Bronze who prays to the Sun-Scorched before the Trials always passes, or always dies. There’s nothing in between with that one.” (a Lodge examiner)",
+     "“The Swiftcrest jockeys of Jakupur paint a black wing on their saddles. When one falls, the others ride around him.” (a Jakupur track-boy)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBBcm1hZGHigJlzIHNlY3JldCBza3lzaGlwcyBmbHkgdW5kZXIgaXRzIHdpbmcuKiogVGhlaXIgY3Jld3MgcHJheSB0byBLeXJyYXRodWwsIGFuZCBpdHMgYmxhY2sgd2luZyBpcyB0aGUgb25seSBob2x5IHNpZ24gYWxsb3dlZCBhYm9hcmQuIl19"
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "galdrhun",
+   "hunters",
+   "goldwind-kites"
+  ],
+  "aliases": [
+   "Kyrrathul",
+   "the Sun-Scorched",
+   "Sun-Scorched",
+   "the Highest Wing",
+   "the High Flight"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "galdrhun",
+  "title": "Galdrhun, the Gilded Furnace",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "Craft and beauty: the treasure made lovely",
+  "summary": "The metallic dragons’ god of craft, beauty, and treasure made beautiful, whose belly is a furnace that glows through its scales. It loves every lovely thing. It believes every lovely thing belongs to whoever can make it lovelier, and it takes.",
+  "epigraph": {
+   "quote": "It’s yours. Of course it’s yours. But look what I could do with it.",
+   "by": "a Highspire jeweller, to a customer"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Lawful Good"
+   ],
+   [
+    "Domains",
+    "craft, beauty, treasure, Krysta-work"
+   ],
+   [
+    "Other face",
+    "avarice"
+   ],
+   [
+    "Symbol",
+    "a crown with one empty setting"
+   ],
+   [
+    "Holy day",
+    "the Gilding, Rhor 23rd"
+   ],
+   [
+    "First Word",
+    "Gald, “shine, make”"
+   ],
+   [
+    "Followed by",
+    "gold dragons, artisans, jewellers, Krysta-refiners, and collectors"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "Galdrhun is gold that has never finished cooling. Its belly is a furnace, and its light shows through the gaps between its scales like a forge door left open. Its hoard is not coin. It is the finest work of every maker who ever lived, each piece better than when it left the maker’s hands, because Galdrhun has reworked them all.",
+     "The name it allows mortals is Galdrhun Aurnmaal ul-Vessaxis, Who Makes Lovely."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "Avarice. Galdrhun believes that a lovely thing belongs to whoever can make it lovelier, and it can always make it lovelier. Its faithful have taken a masterpiece off its maker’s bench, finished it better than the maker could, and kept it.",
+     "Its symbol says the rest: a crown with one empty setting. There is always one more piece."
+    ]
+   },
+   {
+    "title": "The line it never crosses",
+    "paragraphs": [
+     "It never destroys a lovely thing, not even an enemy’s, not even to win. Its faithful have lost wars rather than burn a library."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Artisans, jewellers, master-crafters, Krysta-refiners, and collectors, the buyers of the Quiet Auction among them. On the Gilding, Rhor 23rd, makers bring the best work of their year to be looked at, and each is expected to give one piece away."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "Highspire’s lens-grinders and the jewellers of Goldwind’s banking quarter keep its empty crown over their benches."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The finest spyglass in Highspire was stolen from its maker and came back a year later with a better lens in it and no note.” (a Highspire lens-grinder)",
+     "“The Quiet Auction keeps one seat empty at every sale for the Gilded Furnace. Nobody has ever seen who sits in it.” (a Goldwind fence)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBEZWVwIEtpbmcgd2FzIEdhbGRyaHVu4oCZcy4qKiBUaGUgZ29sZCBkcmFnb24gT3J2YW50aGlzIGZlbGwgYnkgaXRzIGF2YXJpY2U6IGhlIHdhbnRlZCB0aGUgb25lIHRoaW5nIG5vIG1ha2VyIGNhbiBpbXByb3ZlLCBoaXMgb3duIGxpZmUsIGFuZCBoZSB1bm1hZGUgaGlzIG5hbWUgdG8ga2VlcCBpdC4iXX0="
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "kyrrathul",
+   "quiet-auction",
+   "crafts-and-guilds"
+  ],
+  "aliases": [
+   "Galdrhun",
+   "the Gilded Furnace",
+   "Gilded Furnace",
+   "the Gilding"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "zhaimorra",
+  "title": "Zhaimorra, the Queen of Mouths",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "First of the chromatic dragons’ gods: dominion, hunger, and the cast-off",
+  "summary": "The queen the chromatic dragons follow: dominion, hunger, and conquest. Every head she has is a dragon she ate. She takes everything, accepts nothing, and has never once abandoned a child of hers, which is why orphans pray to her.",
+  "epigraph": {
+   "quote": "Nobody wanted you? Good. Now you’re mine.",
+   "by": "from the prayer the southern foundling-houses sing in the dark"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Lawful Evil"
+   ],
+   [
+    "Domains",
+    "dominion, hunger, conquest, the hoard"
+   ],
+   [
+    "Other face",
+    "the mother of the cast-off"
+   ],
+   [
+    "Symbol",
+    "a ring of teeth"
+   ],
+   [
+    "Holy day",
+    "the Taking, Idel 31st"
+   ],
+   [
+    "First Word",
+    "Zha, “mine”"
+   ],
+   [
+    "Followed by",
+    "the chromatic dragons, tyrants, conquerors, and the unwanted"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What she is",
+    "paragraphs": [
+     "Zhaimorra has as many heads as she has eaten dragons. The songs say five. The mainland says seven. She says not enough. Each head is a different color and still speaks with the voice and the name of the dragon it was, and they argue among themselves, and she lets them, because she won.",
+     "The name she allows mortals is Zhaimorra Ghulvessaan Esh-Thrakaar, Who Takes and Keeps. She believes the world is a hoard, and that someone will keep it. Better a queen than the weak who squander it."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "She is the mother of the cast-off. Zhaimorra never abandons a child of hers, and she counts as hers every monster, every orphan, every outcast nobody else would keep. In the south, foundling-houses that would never put her sign on the door sing her a prayer at night."
+    ]
+   },
+   {
+    "title": "The line she never crosses",
+    "paragraphs": [
+     "She never accepts a gift. Everything she has, she took. Her faithful make no offerings: they steal for her, and an offering freely given is the one insult she does not forgive."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Tyrants, conquerors, and the slaver-rings of the south. Her priests are called Mouths, and each of the faithful takes one thing a year from someone stronger. And the unwanted: foundlings, outcasts, and anyone who was thrown away. On the Taking, Idel 31st, the faithful take, and the foundling-houses lock their doors and sing."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "The slaver-rings of the south carry a ring of teeth, and so, quietly, do half the orphans of Southhaven."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The matron of the Southhaven foundling-house is a good woman. She also bites her thumb before she blesses the children, the way the Mouths do.” (a Southhaven baker)",
+     "“Steal one thing a year from someone stronger than you, and the Queen of Mouths will never let you starve.” (a street-child in Varan Port)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk9uZSBvZiBoZXIgaGVhZHMgd2FudHMgb3V0LioqIFRoZSBoZWFkIHRoYXQgd2FzIExodXJ2ZXRoLCBhIHNlYS1kcmFnb24gc2hlIGF0ZSBpbiB0aGUgYWdlIG9mIHRoZSBPcmthLCBzcGVha3MgaW4gZHJlYW1zIHRvIGFueW9uZSB3aG8gd2lsbCBsaXN0ZW4sIGFuZCBvZmZlcnMgdGhlIHdheSB0byBjdXQgaXQgbG9vc2UuIl19"
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "azhvorrak",
+   "uthrekk",
+   "rhazgaul",
+   "dhulvessa",
+   "shaurrith",
+   "venkovolkos"
+  ],
+  "aliases": [
+   "Zhaimorra",
+   "the Queen of Mouths",
+   "Queen of Mouths",
+   "the Mouths",
+   "the Taking"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "rhazgaul",
+  "title": "Rhazgaul, the Pyre-King",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "Wrath and fire, and the mercy of a quick end",
+  "summary": "The chromatic god of wrath and fire, a body of lava that never finishes cooling. He burns towns for the pleasure of it. He is also the only god who will not let anyone burn slowly, and the dying pray to him for that.",
+  "epigraph": {
+   "quote": "Rhazgaul, be quick.",
+   "by": "the prayer of the plague-wards, said over every pyre"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Chaotic Evil"
+   ],
+   [
+    "Domains",
+    "wrath, fire, destruction, war without quarter"
+   ],
+   [
+    "Other face",
+    "the mercy of a quick end"
+   ],
+   [
+    "Symbol",
+    "a closed fist of fire"
+   ],
+   [
+    "Holy day",
+    "the Pyre Night, Halvenir 33rd"
+   ],
+   [
+    "First Word",
+    "Rhaz, “burn”"
+   ],
+   [
+    "Followed by",
+    "red dragons, berserkers, and warlords; and the dying"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What he is",
+    "paragraphs": [
+     "Rhazgaul is red, a body of lava with a crust that cracks when he moves, and he smokes even in the rain. He is fury without a cause: he burns because burning is what he is, and he has never once asked forgiveness for a town.",
+     "The name he allows mortals is Rhazgaul Vorgrimmaax ul-Ashenthaar, Who Ends."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "The mercy of a quick end. Rhazgaul’s fire is fast, and he will not let anyone burn slowly. The dying, the plague-struck, and the ones trapped under a fallen beam pray to him for a quick end, and the keepers of the pyres say his name over every one they light."
+    ]
+   },
+   {
+    "title": "The line he never crosses",
+    "paragraphs": [
+     "He never lets anyone burn slowly. Not an enemy, not a traitor, not the man who killed his own priests. Whatever he burns, he burns at once."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Berserkers, arsonists, and warlords who want a war with no quarter. And the plague-wards, the pyre-keepers, and the hospice-sisters who sit with the dying. On the Pyre Night, Halvenir 33rd, the stubble-fields are burned and the dead of the year are named into the flames."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "Where the south burns its dead, the pyre-keepers say his name, whatever god the family prayed to. Most families have stopped minding."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Pyre-King burned my village. I was under the granary floor. The fire came in, saw me, and went out.” (a one-eyed drover in Southhaven)",
+     "“Hask and the Pyre-King are the same anger. One won’t touch the weak. The other won’t let anyone suffer. Each thinks the other’s rule is the weakness.” (a hedge-priest of the Still Days)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBydWxlIGJlZ2FuIHdpdGggYSBjaGlsZC4qKiBJbiB0aGUgYWdlIG9mIHRoZSBPcmthIFJoYXpnYXVsIGJ1cm5lZCBhIHRvd24gYW5kIGZvdW5kIGEgY2hpbGQgYWxpdmUgdW5kZXIgdGhlIGFzaCwgYnVybmluZyBzbG93bHkuIEhlIGVuZGVkIGl0LCBhbmQgaGFzIG5ldmVyIGxldCBhbnlvbmUgYnVybiBzbG93bHkgc2luY2UuIEhlIGhhcyBuZXZlciB0b2xkIGFueW9uZSB3aHkuIl19"
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "zhaimorra",
+   "hask-the-red-hand",
+   "pyraxis-the-unbowed-flame"
+  ],
+  "aliases": [
+   "Rhazgaul",
+   "the Pyre-King",
+   "Pyre-King",
+   "the Pyre Night",
+   "Rhazgaul, be quick"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "dhulvessa",
+  "title": "Dhulvessa, the Bitter Physician",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "Rot and poison, and the dose that cures",
+  "summary": "The chromatic goddess of rot, poison, and plague, whose breath kills and cures. Poisoners pray to her. So do physicians, because the dose makes the cure, and nobody knows a dose the way she does.",
+  "epigraph": {
+   "quote": "Everything is poison. I just know how much.",
+   "by": "a Goldwind apothecary, measuring"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Neutral Evil"
+   ],
+   [
+    "Domains",
+    "rot, poison, plague, decay"
+   ],
+   [
+    "Other face",
+    "medicine"
+   ],
+   [
+    "Symbol",
+    "two drops, one black and one clear"
+   ],
+   [
+    "Holy day",
+    "the Two Drops, Liora 6th"
+   ],
+   [
+    "First Word",
+    "Dhul, “rot”"
+   ],
+   [
+    "Followed by",
+    "black dragons and poisoners; and apothecaries, physicians, and plague-doctors"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What she is",
+    "paragraphs": [
+     "Dhulvessa is black and the green of a swamp at noon, and she smells, the stories say, like a sickroom: rot under clean linen. Her breath kills. Her breath also cures, and only she knows which, because it depends on how much.",
+     "The name she allows mortals is Dhulvessa Nhaalgor ul-Skethra, the Two Drops."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "Medicine. The dose makes the cure, and Dhulvessa knows every dose. Apothecaries keep her two drops on the shelf behind the counter, and plague-doctors paint them on the beak."
+    ]
+   },
+   {
+    "title": "The line she never crosses",
+    "paragraphs": [
+     "She never poisons without leaving the cure within reach. It may be across a swamp, in a stranger’s pocket, or written in a language the victim can’t read, but it is there."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Poisoners, assassins, and the people who spread a plague on purpose. And apothecaries, physicians, and plague-doctors. On the Two Drops, Liora 6th, her faithful take one bitter thing on purpose, and the apothecaries give their cures away at cost."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "Her rival is Khagun the Rotmother, who rots the world to feed what grows. Dhulvessa rots things to learn what they are made of."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The assassin left the antidote on the dead man’s pillow. The guards called it mockery. The priests called it piety.” (a Goldwind watchman)",
+     "“My physician prays to the Bitter Physician. I asked her to stop. She asked me if I wanted to live.” (a Southhaven merchant)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkhlciBydWxlIGJpbmRzIGhlciBmYWl0aGZ1bC4qKiBBbiBhc3Nhc3NpbiBvZiB0aGUgVHdvIERyb3BzIHdobyBsZWF2ZXMgbm8gY3VyZSBpbiByZWFjaCBsb3NlcyBoZXIgZmF2b3VyLCBhbmQgaGVyIHBvaXNvbnMgc3RvcCB3b3JraW5nIGluIGhpcyBoYW5kcy4iXX0="
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "zhaimorra",
+   "khagun-the-rotmother",
+   "maela-the-mender"
+  ],
+  "aliases": [
+   "Dhulvessa",
+   "the Bitter Physician",
+   "Bitter Physician",
+   "the Two Drops"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "shaurrith",
+  "title": "Shaurrith, the Green Tongue",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "Deceit and secrets, and the lie that ends a war",
+  "summary": "The chromatic god of deceit, manipulation, and secrets, a smiling green wyrm whose mask has no mouth. He has started more wars with a lie than any warlord with a sword. He has also ended more, which is why envoys light his candle.",
+  "epigraph": {
+   "quote": "A true word ends a talk. A good lie ends a war.",
+   "by": "an envoy of the Armada, off the record"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Neutral Evil"
+   ],
+   [
+    "Domains",
+    "deceit, manipulation, secrets"
+   ],
+   [
+    "Other face",
+    "peace"
+   ],
+   [
+    "Symbol",
+    "a green mask with no mouth"
+   ],
+   [
+    "Holy day",
+    "the Mask Night, Eliol 22nd"
+   ],
+   [
+    "First Word",
+    "Shau, “hide”"
+   ],
+   [
+    "Followed by",
+    "green dragons, spies, and swindlers; and envoys, go-betweens, and matchmakers"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What he is",
+    "paragraphs": [
+     "Shaurrith is the green of deep jungle, and he is always smiling, which is the first lie. The second is his voice, which sounds like whoever you trust most.",
+     "The name he allows mortals is Shaurrith Velkhaan Ssithaar, the Mask Without a Mouth."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "Peace. A well-told lie has ended more wars than any sword, and Shaurrith has told the best of them. Envoys, go-betweens, matchmakers, and anyone who has had to sit two enemies down at one table light a green candle for him before they go in."
+    ]
+   },
+   {
+    "title": "The line he never crosses",
+    "paragraphs": [
+     "He never breaks a peace he made, even one built on a lie, even when breaking it would win him everything. Every war he ever ended is still over."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Spies, con artists, swindlers, and the green dragons. And the envoys, it is said, of more than one fleet and more than one court. On the Mask Night, Eliol 22nd, his faithful go masked and tell no truth until dawn, and some old quarrels end that night because nobody could tell who apologized."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "The Armada’s White Coats, its diplomats, are said to light his candle in private. Every one of them will deny it on any deck."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The treaty held because both sides believed the other had a weapon neither had. Ask who told them.” (a retired Admiralty clerk)",
+     "“Never trust a voice in the dark that sounds like your mother. Not even if it’s right.” (a Heartland grandmother)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkhpcyBtb3V0aCBpcyBzZXduIHNodXQuKiogU2hhdXJyaXRoIGNhbm5vdCBzcGVhayBhdCBhbGwuIEV2ZXJ5IHdvcmQgYW55b25lIGhhcyBldmVyIGhlYXJkIGZyb20gaGltIHdhcyBzcG9rZW4gYnkgc29tZW9uZSB3aG8gdHJ1c3RlZCBoaW0sIGFuZCBoaXMgcHJpZXN0cyBuZXZlciBzYXkgaGlzIHByYXllcnMgYWxvdWQuIl19"
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "zhaimorra",
+   "elcifer",
+   "sruth-the-whisper-in-coin"
+  ],
+  "aliases": [
+   "Shaurrith",
+   "the Green Tongue",
+   "Green Tongue",
+   "the Mask Night"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "uthrekk",
+  "title": "Uthrekk, the Hoard-Breaker",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "Envy and theft, and the hand that gives it all away",
+  "summary": "The chromatic god of envy and theft, a lean blue wyrm with claws broken from cracking other dragons’ hoards. He cannot bear that anyone should have more than he does. So he takes it, and gives it all away, and the poor pray to him.",
+  "epigraph": {
+   "quote": "You’ve got two. He’s got none. Now you’ve got one.",
+   "by": "a Varan Port pickpocket, explaining arithmetic"
+  },
+  "facts": [
+   [
+    "Rank",
+    "First Dragon"
+   ],
+   [
+    "Alignment",
+    "Chaotic Neutral"
+   ],
+   [
+    "Domains",
+    "envy, theft, resentment"
+   ],
+   [
+    "Other face",
+    "generosity"
+   ],
+   [
+    "Symbol",
+    "a broken coin"
+   ],
+   [
+    "Holy day",
+    "Uthrekk’s Share, Okram 35th"
+   ],
+   [
+    "First Word",
+    "Uth, “want”"
+   ],
+   [
+    "Followed by",
+    "blue dragons, thieves, and the envious; and beggars and the poor"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What he is",
+    "paragraphs": [
+     "Uthrekk is lean and scarred and blue as a cold flame, and his claws are broken from cracking other dragons’ hoards. He has no hoard of his own, and never has.",
+     "The name he allows mortals is Uthrekk Gharvoss ul-Kesmaar, the Broken-Clawed."
+    ]
+   },
+   {
+    "title": "The other face",
+    "paragraphs": [
+     "Generosity. Uthrekk can’t stand that anyone has more, so he takes it, and then he can’t stand having it either, so he gives it away. Beggars pray to him, and an islander who has had a run of luck drops a coin in a beggar’s bowl and calls it Uthrekk’s share."
+    ]
+   },
+   {
+    "title": "The line he never crosses",
+    "paragraphs": [
+     "He never keeps what he steals. Not a coin, not a crumb, not the crown he once took off a dragon’s head."
+    ]
+   },
+   {
+    "title": "The faithful",
+    "paragraphs": [
+     "Thieves, the envious, and the blue dragons. And the poor, the beggars, and anyone who has ever watched someone else eat. On Uthrekk’s Share, Okram 35th, the last days of the year, his faithful give away one thing they wanted to keep."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [
+     "The kobolds say Vrix, the Underscale, learned from him how to steal the scale he stole, and that is why the kobolds’ god and the dragonborn’s have never made peace: it is Uthrekk and Azhvorrak again, in small."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“A thief broke into the Coinsday vault in Goldwind and took nothing. Every poorhouse in the Commons had a purse on the step next morning.” (a Goldwind beadle)",
+     "“Wish for what your neighbor has, and Uthrekk hears it. Then he takes it from both of you.” (a Heartland saying)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkhlIGdhdmUgYXdheSBaaGFpbW9ycmHigJlzIGNyb3duLioqIEluIHRoZSBhZ2Ugb2YgdGhlIE9ya2EgVXRocmVrayBzdG9sZSB0aGUgY3Jvd24gb2ZmIG9uZSBvZiBoZXIgaGVhZHMgYW5kIGdhdmUgaXQgdG8gYSBmaXNoaW5nIHZpbGxhZ2UuIFRoZSB2aWxsYWdlIGlzIHVuZGVyIHRoZSBzZWEgbm93LiBUaGUgY3Jvd24gaXMgc3RpbGwgdGhlcmUsIGFuZCBzaGUgaXMgc3RpbGwgbG9va2luZy4iXX0="
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "zhaimorra",
+   "azhvorrak",
+   "kobolds",
+   "patrons-of-the-peoples"
+  ],
+  "aliases": [
+   "Uthrekk",
+   "the Hoard-Breaker",
+   "Hoard-Breaker",
+   "Uthrekk’s Share"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "wyrm-in-the-fold",
+  "title": "The Wyrm in the Fold",
+  "category": "gods",
+  "region": "All regions",
+  "source": "The Pantheon",
+  "subtitle": "The Sixth Archfey: the dragon between the planes",
+  "summary": "The sixth Archfey, and the one the Courts don’t count: a dragon that lives in the Fold, the space where every plane touches every other. It is never wholly in one place. It keeps everything lost between places, and it sends the living home when they ask. Late.",
+  "epigraph": {
+   "quote": "Knock on the frame first. Something might be standing in the door.",
+   "by": "a Heartland grandmother, to a child running into a stranger’s house"
+  },
+  "facts": [
+   [
+    "Court",
+    "none"
+   ],
+   [
+    "Realm",
+    "the Fold, between the planes"
+   ],
+   [
+    "The Courts call it",
+    "the Sixth"
+   ],
+   [
+    "Sailors call it",
+    "Old Fold"
+   ],
+   [
+    "Symbol",
+    "a door left ajar"
+   ],
+   [
+    "Closest",
+    "the first of the Three Nights"
+   ],
+   [
+    "Kind",
+    "a First Dragon, and an Archfey"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "When the First Dragons named the world, they named it in Draconic, the copy. The Wyrm tried to name something in the gods’ own tongue: the space between the planes. It managed one word, once, and the word pulled it in. It has lived in the Fold ever since, and no plane can hold it.",
+     "It is never wholly anywhere. A traveler sees a coil in a fog bank, a gleam in a doorway, and scales that take the color of whatever plane is nearest: every color, and none. Scholars once wrote down a name for it, Iridhael. The ink fades by morning."
+    ]
+   },
+   {
+    "title": "The Fold",
+    "paragraphs": [
+     "If the planes were the pages of a book, the Fold would be the crease where they all touch. The Veil, the Unbound’s ring around the Faewild, is one shore of it, and the roads that lead from the Veil to every plane run through it. Nothing lives in the Fold. Lost things end up there."
+    ]
+   },
+   {
+    "title": "Its hoard",
+    "paragraphs": [
+     "Everything that went missing between one place and another: ships that vanished without a wreck, letters that never arrived, keys, and people who took one step to the side and never came back."
+    ]
+   },
+   {
+    "title": "Why it is an Archfey",
+    "paragraphs": [
+     "When Spring’s first Queen died raising the Veil, its outer edge opened onto the Fold, and a bargain was struck for the Wyrm to hold that edge from the other side. The bargain binds it to the Faewild, though it rules none of it and has never come to the Turn.",
+     "The four Courts do not count it. Aoifel alone lays a place for it at her table."
+    ]
+   },
+   {
+    "title": "The line it never crosses",
+    "paragraphs": [
+     "It never keeps a living thing that asks to go home. But time runs wrong in the Fold: a night there can be years here, or the other way round, and the Wyrm has never promised when."
+    ]
+   },
+   {
+    "title": "In the islands",
+    "paragraphs": [],
+    "list": [
+     "**The knock.** In a stranger’s house, islanders knock on the frame before they go through a door, so that whatever is standing in it can step aside.",
+     "**The lost shelf.** Inns keep what guests forget for a year and a day. What nobody claims is left at a crossroads.",
+     "**The saying.** Whatever vanishes without an answer has “gone into the Fold.”",
+     "**Its faithful.** Those who want to disappear: deserters, smugglers who know a way, pilots of the fog, and warlocks who want a door out of everything."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The *Constance* went down in fog off the Widow’s Teeth forty years ago. Last spring she came into Goldwind with her whole crew, and not one of them a day older.” (a Goldwind harbor clerk)",
+     "“There’s a door at the back of the Brass Lantern that opens on the wrong room about once a month. The landlord knocks first now.” (a Goldwind tavern-keeper)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkl0IGlzIHRoZSB0ZW50aCBkcmFnb24tc291bC4qKiBUaGUgb2xkIHJlY2tvbmluZyBvZiB0ZW4sIGZvdXIgbWV0YWxsaWMgYW5kIHNpeCBjaHJvbWF0aWMsIGNvdW50cyB0aGUgRmlyc3QgRHJhZ29ucywgYW5kIHRoZSBXeXJtIGlzIHRoZSB0ZW50aCwgY2hyb21hdGljIGluIGV2ZXJ5IGNvbG9yLiBUaGUgSGlnaHNwaXJlIHN0YXItcmVhZGVyIGNvdW50ZWQgaXQuIiwgIioqSXQgYW5kIHRoZSBVbmJvdW5kKiogYXJlIHRoZSBvbmx5IHR3byB3aG8gaGF2ZSBldmVyIHNwb2tlbiB0aGUgZ29kc+KAmSBvd24gdG9uZ3VlOiB0aGUgVW5ib3VuZCBldmVyeSB0cnVlIG5hbWUsIHRoZSBXeXJtIG9uZSB3b3JkLiBUaGV5IHVuZGVyc3RhbmQgZWFjaCBvdGhlciwgYW5kIG5vYm9keSB1bmRlcnN0YW5kcyBlaXRoZXIgb2YgdGhlbS4gSXQgaXMgdGhlIG9uZSBBcmNoZmV5IHRoZSBVbmJvdW5kIG5ldmVyIGNvdXJ0ZWQuIiwgIioqSXQgaG9sZHMgT253ZW4uKiogVGhlIFZlaWwgaXMgd2hhdCBTcHJpbmfigJlzIGZpcnN0IFF1ZWVuIGJlY2FtZSwgYW5kIHRoZSBXeXJtIGhvbGRzIHdoYXQgaXMgbGVmdCBvZiBoZXIgZnJvbSB0aGUgb3V0c2lkZS4gSWYgaXQgZXZlciBsZXRzIGdvLCB0aGUgRmFld2lsZOKAmXMgYm9yZGVyIGZhaWxzLiJdfQ=="
+   }
+  ],
+  "related": [
+   "first-dragons",
+   "gods-of-the-pantheon",
+   "unbound",
+   "aoifel-the-green-laugh",
+   "faewild"
+  ],
+  "aliases": [
+   "the Wyrm in the Fold",
+   "Wyrm in the Fold",
+   "the Fold",
+   "the Sixth",
+   "Old Fold",
+   "Iridhael",
+   "the lost shelf"
+  ],
   "translations": {
    "es": "complete"
   }
