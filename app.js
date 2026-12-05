@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "taelon-stormrider": ["folk", "Taelon Stormrider speaks the Sailor’s Oath aboard the first flagship.", "Taelon Montatormentas pronuncia el Juramento del Marinero a bordo de la primera nave insignia.", "taelon-stormrider-dawn-oath-v1"],
+ "oda": ["scenes", "An oracle of Oda wears her veil beside a crossroads well.", "Una oráculo de Oda se cubre con el velo junto al pozo de una encrucijada.", "oda-veiled-oracle-v1"],
+ "castellyn-the-open-hearth": ["scenes", "Bread on a snowy windowsill marks a home that will welcome a traveler.", "El pan en el alféizar nevado indica que la casa acoge al viajero.", "castellyn-bread-on-the-sill-v1"],
+ "venn-shae": ["scenes", "A diver swims beside a wreck with a jar of Venn-shae tied to his waist.", "Un buzo nada junto a un pecio con un frasco de Venn-shae atado a la cintura.", "venn-shae-diver-beside-wreck-v3"],
  "house-emberheart": ["scenes", "Founders inspect a newly cast cannon at the Anvilworks on Everfall.", "Los fundidores inspeccionan un cañón recién fundido en los talleres de Everfall.", "house-emberheart-everfall-foundry-v1"],
  "packthumb": ["creatures", "A barefoot guide pauses with a laden Spurback on a jungle caravan road.", "Una guía descalza hace una pausa con un lomoespolón de carga en un camino de la selva.", "spurback-barefoot-caravan-guide-v1"],
  "reckoners-ledger": ["scenes", "A clerk strikes through a name in red after the debt is paid.", "Una escribana tacha un nombre en rojo tras saldarse la deuda.", "reckoners-ledger-red-line-v1"],
