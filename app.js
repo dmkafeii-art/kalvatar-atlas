@@ -531,6 +531,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "robin-faust": ["folk", "Robin Faust watches a bird made of blue light, with a cat on her lap.", "Robin Faust observa un ave hecha de luz azul, con un gato en el regazo.", "robin-faust-starlit-bluebird-v2"],
+ "fortura-the-fickle": ["scenes", "A fortune gecko watches the dice from the rafters of Fortura’s temple.", "Un gecko de la suerte vigila los dados desde una viga del templo de Fortura.", "fortura-gecko-over-dice-v1"],
+ "sleeping-giant": ["scenes", "Tarvan standing stones crown a moor above the Northern Frontier.", "Las piedras alzadas por los Tarvan coronan un páramo de la Frontera del Norte.", "sleeping-giant-tarvan-stones-v1"],
+ "household-and-service": ["scenes", "A Goldwind steward inspects the dining hall with the household keys at his belt.", "Un mayordomo de Ventoro inspecciona el comedor con las llaves de la casa al cinto.", "household-service-goldwind-steward-v1"],
  "taelon-stormrider": ["folk", "Taelon Stormrider speaks the Sailor’s Oath aboard the first flagship.", "Taelon Montatormentas pronuncia el Juramento del Marinero a bordo de la primera nave insignia.", "taelon-stormrider-dawn-oath-v1"],
  "oda": ["scenes", "An oracle of Oda wears her veil beside a crossroads well.", "Una oráculo de Oda se cubre con el velo junto al pozo de una encrucijada.", "oda-veiled-oracle-v1"],
  "castellyn-the-open-hearth": ["scenes", "Bread on a snowy windowsill marks a home that will welcome a traveler.", "El pan en el alféizar nevado indica que la casa acoge al viajero.", "castellyn-bread-on-the-sill-v1"],
