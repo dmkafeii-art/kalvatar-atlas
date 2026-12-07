@@ -25,7 +25,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | # | Task | Status |
 | --- | --- | --- |
-| 10 | Interactive map, connected to entries | **In progress — Nova: chart layers and locator** |
+| 10 | Interactive map, connected to entries | **Implemented in main — regional inspector, chart layers and locator; browser checks pending** |
 | 11 | Entry previews on hover and tap | **Initial implementation in main — Nova** (hover on article links, preview buttons on connections and map; browser tests pending) |
 | 12 | Editorial redesign of articles | **Done** — Nova (on `main`, PR #3) |
 | 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **In progress — relations, dated index and illustrated catalogue in main; dedicated heraldry pending** |

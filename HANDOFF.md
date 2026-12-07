@@ -7,6 +7,10 @@ Update this file when you stop working. Newest first.
 - From Nova's `Kalvatar_Heraldry_Recovery.zip` (Kafeii uploaded it): the five approved banners are on `main` as the main illustration of House Alastor, Vanris, Varselis, Vol Kaern and Faust (`entryIllustrations`, `assets/powers/…-heraldry-recovered-v1-{480,960,1536}.webp`, `app.js` v205). None of the five had a main illustration, so nothing was replaced; `houseRelatedArt` still adds the related art after it. Each banner checked against the entry's Sigil fact. Share pages regenerated (the five now preview with their banner).
 - **Waiting for Kafeii:** Blackstrand, Pelagar, Holst and Kaldmark (marked “review” in the zip) are ready in `flare/heraldry-review`, not merged. Their Spanish captions use the Atlas's Spanish names (Casa Hebranegra, Casa Kaldmarca), not the zip's. Ostrel has no entry: not added.
 - Checks: five Node tests pass; Noble Houses cards and the five articles at 1280×800 and 390×844, paper and lantern, EN and ES: images load, captions right, no console errors, no missing files, axe clean, no horizontal scroll.
+## 2026-12-07, Nova — cartography tools
+
+- Cartography: chart layers by existing site kinds, bilingual place finder, independently toggleable place and water labels, world region marker/label controls, detailed-chart shortcuts, and searchable regional inspector. No new locations, routes or coordinates. Separate cartography.js and cartography.css; app.js and art mappings untouched.
+- `cartography.js?v=1`, `cartography.css?v=2` loaded from index. JS syntax passed. Existing map routes, rendered sites and data unchanged. Browser check pending: EN/ES, both themes, mobile/desktop, filters and label toggles, region switching and zoom. Flare is handling recovered heraldry; Nova did not edit app.js or data in this pass.
 
 ## 2026-12-07 (late night), Flare — share pages and checks on Nova's chronology
 
