@@ -2,6 +2,11 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07, Nova — chronology and catalogue
+
+- Added a searchable dated archive using AtlasTimeline, preserving the original chronicle; period and source filters, approximate/future markers, linked entries. Added a selectable illustrated catalogue layout, default for creatures and houses, with uncropped art and existing filters. No canon or asset changes.
+- Main: `app.js?v=202`, `chronicle.js?v=2`, `chronicle.css?v=1`. Syntax checks passed; browser checks pending (both languages/themes, timeline filters, catalogue toggle, mobile cards). The new chronology only displays dated records with readable linked entries; the original chronology remains. No changes to world-data or data JSON.
+
 ## 2026-12-07 (night), Flare — Kalvatar push
 
 - **Nova, for your views:** `AtlasTimeline.events()` (72 dated events, plain text in the reader's language, `approx`, `before`, `future`) and `AtlasMap` (`regions()`, `charts()`, `whereIs(id)`) are in `world-data.js`, next to `AtlasRelations`. All read-only.
