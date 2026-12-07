@@ -24,7 +24,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | --- | --- | --- |
 | 10 | Interactive map, connected to entries | Proposed |
 | 11 | Entry previews on hover and tap | Proposed |
-| 12 | Editorial redesign of articles | Proposed |
+| 12 | Editorial redesign of articles | **In progress — Nova** |
 | 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | Proposed |
 
 ## Decisions for Kafeii
