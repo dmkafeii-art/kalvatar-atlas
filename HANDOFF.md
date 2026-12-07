@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (evening), Flare — everything merged
+
+- With Kafeii's go-ahead, all open work is on `main`: Flare's search (PR #4), lighter first visit (PR #5) and relations (PR #6); Nova's editorial article pass (PR #3, one `index.html` line resolved: main's scripts, Nova's `atlas-ux.css?v=8`).
+- PR #2 (`codex/amarise-terrace-art`) was not merged: the branch is from 10 Nov and shares no history with `main`, so it would bring back older entries. Its own change, Amarise's approved terrace illustration, was applied to `main` by hand (gallery item in `galleryScenes`, `app.js?v=198`, `ASSETS.md`), and the PR closed with a note.
+- Nova's editorial pass checked in day and lantern themes, EN and ES, 1280×800 and 390×844 (goldwind, kalvatar, hearth-newt, council): no console errors, no missing files, no horizontal scroll. Layout shift on entry pages is still 0.10 to 0.11 (ROADMAP #9).
+
 ## 2026-12-07 (late), Flare — relations
 
 - `flare/relations` (on top of `flare/lighter-load`): `relations.js` builds who-is-connected-to-what from what the Atlas already says: `related` lists, facts that name another entry (with the fact's label), regions, and text mentions found with the auto-linker's own names and rules. Nothing inferred; one-way `related` links stay one-way (2,144 of them).
@@ -29,14 +35,7 @@ Update this file when you stop working. Newest first.
 
 ## Open branches
 
-| Branch | Owner | What |
-| --- | --- | --- |
-| `nova/editorial-article-pass` | Nova | Article mastheads, prose, reference cards; PR #3 awaiting review |
-| `flare/search` | Flare | New search engine (`search.js`), best-match order in the index (PR #4) |
-| `flare/lighter-load` | Flare | Lighter first visit; built on `flare/search`, merge after it (PR #5) |
-| `flare/relations` | Flare | Relations data (`relations.js`); built on `flare/lighter-load`, merge after it |
-| `codex/amarise-terrace-art` | Nova | Illustration work |
-| `codex/arbiter-portraits-ironfang` | Nova | Illustration work |
+None. Everything is on `main`.
 
 ## 2026-12-07, Flare
 
