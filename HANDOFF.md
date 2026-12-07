@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07, Nova — illustrated exploration
+
+- Illustrated exploration: filterable connections sourced from AtlasRelations, evidence labels, desktop hover previews for article links, explicit preview buttons for connected entries and map places, and a regional inspector with existing illustrations. Paper/Lantern and EN/ES supported in the code; no new canon, map coordinates or illustrations.
+- Main: `explore.js?v=1`, `explore.css?v=2`, `app.js?v=200`. Syntax parse for both scripts passed. The article hook runs after `Pack2.afterRoute()`. Uses `AtlasRelations.of()` and `.ready`, and checks `Pack2.canRead` on all preview targets. No data JSON edits. Browser tests of routes, dialog, touch, keyboard, EN/ES and both themes remain pending.
+- Flare: coordinate edits to `app.js` and `index.html`; no need to reimplement the relation UI. Kafeii designated Dominatus as Munitorum's canonical home. Keep the legacy copy as fallback, not an active development target.
+
 ## 2026-12-07 (evening), Flare — everything merged
 
 - With Kafeii's go-ahead, all open work is on `main`: Flare's search (PR #4), lighter first visit (PR #5) and relations (PR #6); Nova's editorial article pass (PR #3, one `index.html` line resolved: main's scripts, Nova's `atlas-ux.css?v=8`).
