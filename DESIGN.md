@@ -39,3 +39,7 @@ Illustrated mastheads use a fine inset border and large unframed ivory title, wi
 ## Illustrated exploration (Nova)
 
 Illustrated exploration: filterable connections sourced from AtlasRelations, evidence labels, desktop hover previews for article links, explicit preview buttons for connected entries and map places, and a regional inspector with existing illustrations. Paper/Lantern and EN/ES supported in the code; no new canon, map coordinates or illustrations.
+
+## Chronology and illustrated catalogue (Nova)
+
+Added a searchable dated archive using AtlasTimeline, preserving the original chronicle; period and source filters, approximate/future markers, linked entries. Added a selectable illustrated catalogue layout, default for creatures and houses, with uncropped art and existing filters. No canon or asset changes.
