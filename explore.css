@@ -1,0 +1,52 @@
+/* Nova: illustrated connections and previews. Paper and Lantern share the same tokens. */
+.atlas-connections{margin:42px 0;scroll-margin-top:82px}
+.explore-heading h2{font:600 clamp(32px,4vw,45px)/1.1 var(--ux-serif);color:var(--ux-ink);margin:5px 0 10px}
+.explore-heading>p:not(.eyebrow){color:var(--ux-muted);font-size:15px;line-height:1.65;max-width:70ch}
+.explore-panel{background:var(--ux-surface);border:1px solid var(--ux-line);padding:12px 16px;border-radius:4px}
+.explore-panel>summary{cursor:pointer;font-weight:650;color:var(--ux-ink);min-height:44px;line-height:44px}
+.explore-count{margin-left:8px;font:600 12px var(--mono,monospace);color:var(--ux-gold)}
+.explore-controls{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 15px}
+.explore-controls button,.explore-preview,.explore-more,.atlas-preview-actions button{border:1px solid var(--ux-line);background:var(--ux-surface);color:var(--ux-ink);padding:8px 10px;min-height:44px;cursor:pointer;font-size:13px;border-radius:3px}
+.explore-controls button[aria-pressed=true]{border-color:var(--ux-gold);background:var(--ux-stripe);font-weight:700}
+.explore-controls small{color:var(--ux-muted)}
+.explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.explore-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--ux-line);background:var(--ux-row);padding:9px;gap:7px}
+.explore-entry{display:grid;grid-template-columns:64px minmax(0,1fr) 14px;gap:10px;align-items:center;color:var(--ux-ink);text-decoration:none}
+.explore-entry>img,.explore-placeholder{width:64px;height:64px;object-fit:cover;border:1px solid var(--ux-line);background:var(--ux-note)}
+.explore-placeholder{display:grid;place-items:center;color:var(--ux-gold);font-size:25px}
+.explore-entry>span:nth-child(2){min-width:0;display:grid;gap:3px}
+.explore-entry small{font-size:10px;color:var(--ux-muted);text-transform:uppercase;letter-spacing:.06em}
+.explore-entry strong{font:600 23px/1.05 var(--ux-serif);overflow-wrap:anywhere}
+.explore-evidence{font-size:11px;line-height:1.4;color:var(--ux-muted);overflow-wrap:anywhere}
+.explore-preview{align-self:flex-end;min-height:38px;padding:5px 10px}
+.explore-more{display:block;width:100%;margin-top:12px}
+.explore-card:hover,.explore-preview:hover,.explore-more:hover{border-color:var(--ux-gold)}
+.atlas-preview-dialog,.atlas-hover-preview{background:var(--ux-surface);color:var(--ux-ink);border:1px solid var(--ux-gold);box-shadow:0 12px 38px #0005;border-radius:4px;padding:0;overflow:auto}
+.atlas-preview-dialog{width:min(480px,calc(100vw - 28px));max-height:85dvh;margin:auto;overscroll-behavior:contain}
+.atlas-preview-dialog::backdrop{background:#07171cba}
+.atlas-preview-art{width:100%;height:auto;max-height:210px;object-fit:cover;display:block}
+.atlas-preview-copy{padding:17px}
+.atlas-preview-copy h2{font:600 32px/1.1 var(--ux-serif);margin:8px 0;color:var(--ux-ink)}
+.atlas-preview-copy p:not(.eyebrow){color:var(--ux-muted);font-size:15px;line-height:1.55;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.atlas-preview-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 17px 17px;align-items:center}
+.atlas-preview-actions .button{min-height:44px;display:inline-flex;align-items:center}
+.atlas-preview-actions form{margin:0}
+.atlas-hover-preview{position:fixed;z-index:1500;width:min(310px,calc(100vw - 20px));pointer-events:none;max-height:min(430px,90vh)}
+.atlas-hover-preview .atlas-preview-art{max-height:145px}
+.atlas-hover-preview .atlas-preview-copy{padding:12px}
+.atlas-hover-preview .atlas-preview-copy h2{font-size:25px}
+.atlas-hover-preview .atlas-preview-copy p:not(.eyebrow){font-size:13px;-webkit-line-clamp:3}
+.atlas-connections :focus-visible,.atlas-preview-dialog :focus-visible{outline:2px solid var(--ux-gold);outline-offset:2px}
+@media(max-width:720px){.explore-grid{grid-template-columns:1fr}.explore-panel{padding:9px 11px}.explore-controls button{font-size:12px}.explore-preview{min-height:44px}}
+
+/* Existing map geography stays untouched; only the regional inspector changes. */
+.map-region-art{display:block;width:100%;padding:0;margin:0 0 13px;border:1px solid var(--ux-line);background:var(--ux-note);cursor:zoom-in;overflow:hidden}
+.map-region-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.map-place-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;border-top:1px solid var(--ux-line)}
+.atlas-map-page .map-place-row .question-link{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.map-place-row img,.map-place-mark{display:block;width:40px;height:40px;object-fit:cover;flex-shrink:0}
+.map-place-mark{display:grid;place-items:center;background:var(--ux-note);color:var(--ux-gold);border:1px solid var(--ux-line)}
+.map-place-row button{background:var(--ux-surface);color:var(--ux-ink);border:1px solid var(--ux-line);min-height:44px;padding:5px 8px;font-size:11px;cursor:pointer}
+.map-place-row button:hover,.map-place-row button:focus-visible{border-color:var(--ux-gold)}
+.atlas-map-page .map-region-list{max-height:420px;overscroll-behavior:contain}
+@media(max-width:720px){.atlas-map-page .map-region-list{max-height:none}}

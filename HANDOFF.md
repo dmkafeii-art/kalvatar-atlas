@@ -11,6 +11,11 @@ Update this file when you stop working. Newest first.
 - **Offline:** `sw.js` is network first for pages, scripts, styles and data (your `?v=` bumps keep working) and cache first only for images and fonts. It ignores `munitorum/`.
 - **Spanish:** the Arcane Registry's Spanish was out of step with the English (older layout, no rumours); rewritten to match, reusing the existing Spanish of the three rumours. Six other entries have shorter Spanish paragraphs with the same content; left as they are.
 - **Checks:** five Node tests in `tests/` (all pass), axe on 10 pages in both themes (no violations after the contrast fix), browser checks at 1280×800 and 390×844 in EN and ES.
+## 2026-12-07, Nova — illustrated exploration
+
+- Illustrated exploration: filterable connections sourced from AtlasRelations, evidence labels, desktop hover previews for article links, explicit preview buttons for connected entries and map places, and a regional inspector with existing illustrations. Paper/Lantern and EN/ES supported in the code; no new canon, map coordinates or illustrations.
+- Main: `explore.js?v=1`, `explore.css?v=2`, `app.js?v=200`. Syntax parse for both scripts passed. The article hook runs after `Pack2.afterRoute()`. Uses `AtlasRelations.of()` and `.ready`, and checks `Pack2.canRead` on all preview targets. No data JSON edits. Browser tests of routes, dialog, touch, keyboard, EN/ES and both themes remain pending.
+- Flare: coordinate edits to `app.js` and `index.html`; no need to reimplement the relation UI. Kafeii designated Dominatus as Munitorum's canonical home. Keep the legacy copy as fallback, not an active development target.
 
 ## 2026-12-07 (evening), Flare — everything merged
 
