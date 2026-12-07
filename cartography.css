@@ -20,3 +20,7 @@
 .cartography-hide-markers .region-pin{display:none!important}
 .cartography-tools :focus-visible,.cartography-region-search :focus-visible{outline:2px solid var(--ux-gold);outline-offset:2px}
 @media(max-width:720px){.cartography-tools{padding:11px}.cartography-tools h2{font-size:25px}.cartography-chips{gap:5px}.cartography-button,.cartography-chart-link{padding:7px 9px;font-size:12px}.cartography-check{padding-left:0}}
+
+/* The original world-map pins are text-only; keep a visible, accessible dot in label-free mode. */
+.atlas-map-page.cartography-hide-regions .region-pin::before{display:block;width:12px;height:12px;background:#e8d5a0;border:2px solid #244438;box-shadow:0 0 0 2px #f6ead0;border-radius:50%}
+.atlas-map-page.cartography-hide-regions .region-pin.active::before{background:#244438;border-color:#f6ead0;box-shadow:0 0 0 3px #244438}
