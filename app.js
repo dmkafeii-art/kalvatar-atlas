@@ -36,11 +36,27 @@ function mapSvg(uid){return `<svg viewBox="0 0 1371 2078" preserveAspectRatio="n
 function articleCard(e,illustrated=false){
  if(!e)return '';if(!Pack2.canRead(e.id))return Pack2.lockedCard();
  const glyph=e.id==='aethyn'?'wing':e.id==='lampet'?'lampet':e.id==='florians'?'flower':categories[e.category].icon;
- const art=e.illustration||(illustrated?articleImages(e).find(a=>a.kind!=='plate'):null);
+ const art=e.illustration||((illustrated||e.category==='houses')?articleImages(e).find(a=>a.kind!=='plate'):null);
  const visual=art?`<div class="entry-illustration has-art"><img src="${esc(art.thumb)}" alt="" loading="lazy" decoding="async" width="480" height="320"></div>`:illustrated?`<div class="entry-illustration ${e.category}">${icon(glyph)}<span class="mono">FIELD NOTES / ${esc(e.region.toUpperCase())}</span></div>`:'';
  return `<a class="entry-card" href="#entry/${e.id}">${visual}<div class="entry-card-copy"><span class="entry-type">${e.creatureKind?(e.creatureKind==='working'?'Working beast':e.creatureKind==='companion'?'Companion':'Saurian'):categories[e.category].short}</span><h3>${esc(e.title)} ${Pack2.newBadge(e.id)}</h3>${e.saurianParent?`<span class="entry-native">${esc(e.aliases?.[0]||e.subtitle.split(' · ')[0])}</span>`:''}<p>${esc(e.summary)}</p><div class="entry-card-bottom"><span>${esc(e.region)}</span><span aria-hidden="true">↗</span></div></div></a>`;
 }
-function articleImages(e){return [e.illustration,...(e.gallery||[])].filter(Boolean)}
+// Existing portraits and seats are explicitly labelled as related artwork, never as replacement heraldry.
+const houseRelatedArt={"house-alastor":["hyacinth-alastor"],"house-blackstrand":["maera-blackstrand"],"house-faust":["johann-faust"],"house-holst":["edran-holst","reinhardt-holst"],"house-kaldmark":["kaldmark","runa-kaldmark"],"house-sunforge":["aurelion"],"house-veldane":["ottilie-veldane"],"house-wingate":["thorne-estate"]};
+function articleImages(e){
+ const own=[e.illustration,...(e.gallery||[])].filter(Boolean);
+ if(e.category!=='houses')return own;
+ const seen=new Set(own.map(a=>a.full||a.src));
+ for(const id of houseRelatedArt[e.id]||[]){
+  if(!Pack2.canRead(id))continue;
+  const source=byId[id];
+  if(!source)continue;
+  const a=source.illustration||source.gallery?.find(x=>x.kind!=='plate');
+  if(!a||seen.has(a.full||a.src))continue;
+  seen.add(a.full||a.src);
+  own.push({...a,label:source.title,caption:Pack2.text('Related illustration: ','Ilustración relacionada: ')+(a.caption||source.title)});
+ }
+ return own;
+}
 const articleArtSizes='(max-width: 720px) calc(100vw - 36px), (max-width: 1180px) calc(100vw - 260px), 1100px';
 function articleArtSources(a){
  return `src="${esc(a.src)}" srcset="${esc(a.thumb)} 480w, ${esc(a.src)} 960w, ${esc(a.full)} ${a.width}w" sizes="${articleArtSizes}"`;
@@ -175,7 +191,7 @@ function drawDirectory(savedOnly=false){
  const sort=directoryQuery.trim()&&!directorySortChosen?'relevance':directorySort;
  if($('#directory-sort')&&$('#directory-sort').value!==sort)$('#directory-sort').value=sort;
  const rank=new Map(sort==='relevance'&&directoryQuery.trim()?entries.map(e=>[e,searchRank(e,directoryQuery)]):[]);
- const filtered=entries.filter(e=>(currentCategory==='all'||e.category===currentCategory)&&(currentCategory!=='foes'||!e.foeParent||!!directoryQuery||!!directoryRegion)&&(!savedOnly||saved.has(e.id))&&(!directoryKind||e.creatureKind===directoryKind)&&(!directoryRegion||e.region===directoryRegion||e.region==='All regions'||e.regions?.includes(directoryRegion))&&(!directoryQuery||Pack2.canRead(e.id))&&matches(e,directoryQuery)).sort((a,b)=>Number(Pack2.canRead(b.id))-Number(Pack2.canRead(a.id))||(sort==='relevance'?(rank.get(b)||0)-(rank.get(a)||0):0)||(sort==='illustrated'?Number(!!b.illustration)-Number(!!a.illustration):0)||(sort==='region'?a.region.localeCompare(b.region):0)||a.title.localeCompare(b.title));
+ const filtered=entries.filter(e=>(currentCategory==='all'||e.category===currentCategory)&&(currentCategory!=='foes'||!e.foeParent||!!directoryQuery||!!directoryRegion)&&(!savedOnly||saved.has(e.id))&&(!directoryKind||e.creatureKind===directoryKind)&&(!directoryRegion||e.region===directoryRegion||e.region==='All regions'||e.regions?.includes(directoryRegion))&&(!directoryQuery||Pack2.canRead(e.id))&&matches(e,directoryQuery)).sort((a,b)=>Number(Pack2.canRead(b.id))-Number(Pack2.canRead(a.id))||(sort==='relevance'?(rank.get(b)||0)-(rank.get(a)||0):0)||(sort==='illustrated'?Number(Pack2.canRead(b.id)&&articleImages(b).some(x=>x.kind!=='plate'))-Number(Pack2.canRead(a.id)&&articleImages(a).some(x=>x.kind!=='plate')):0)||(sort==='region'?a.region.localeCompare(b.region):0)||a.title.localeCompare(b.title));
  const hasFilters=!!(directoryQuery||directoryKind||directoryRegion);
  $('#reset-filters').disabled=!hasFilters;
  $('#result-count').textContent=filtered.length+' '+(filtered.length===1?'ENTRY':'ENTRIES')+' '+(hasFilters?'FOUND':'TO EXPLORE');
