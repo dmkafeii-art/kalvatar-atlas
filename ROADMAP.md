@@ -22,10 +22,10 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | # | Task | Status |
 | --- | --- | --- |
-| 10 | Interactive map, connected to entries | Proposed |
-| 11 | Entry previews on hover and tap | **In progress — Nova** |
+| 10 | Interactive map, connected to entries | **In progress — regional inspector done in main; layers pending** |
+| 11 | Entry previews on hover and tap | **Initial implementation in main — Nova** (hover on article links, preview buttons on connections and map; browser tests pending) |
 | 12 | Editorial redesign of articles | **Done** — Nova (on `main`, PR #3) |
-| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **In progress — Nova (relations first)** |
+| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **In progress — relations view in main; browser tests pending** |
 
 ## Decisions for Kafeii
 
