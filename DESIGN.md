@@ -35,3 +35,7 @@ Theme colour (browser bar): `#142b30`. A dark "lantern" theme also exists (`data
 ## Editorial article pass (Nova)
 
 Illustrated mastheads use a fine inset border and large unframed ivory title, with a gradient preserving legibility. Normal prose flows between thin rules rather than repeated panels; secret and rumour sections retain their distinct treatment. Reference cards, related links and captions use the existing UX tokens for paper and lantern themes. Touch targets remain at least 44px where adjusted. Reduced-motion preferences are respected. No canon or art assets changed.
+
+## Illustrated exploration (Nova)
+
+Illustrated exploration: filterable connections sourced from AtlasRelations, evidence labels, desktop hover previews for article links, explicit preview buttons for connected entries and map places, and a regional inspector with existing illustrations. Paper/Lantern and EN/ES supported in the code; no new canon, map coordinates or illustrations.
