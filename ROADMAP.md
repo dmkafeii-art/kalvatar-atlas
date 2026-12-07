@@ -27,7 +27,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 10 | Interactive map, connected to entries | **In progress — regional inspector done in main; layers pending** |
 | 11 | Entry previews on hover and tap | **Initial implementation in main — Nova** (hover on article links, preview buttons on connections and map; browser tests pending) |
 | 12 | Editorial redesign of articles | **Done** — Nova (on `main`, PR #3) |
-| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **In progress — relations view in main; browser tests pending** |
+| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **In progress — Nova: dated index, illustrated bestiary and houses** |
 
 ## Decisions for Kafeii
 
