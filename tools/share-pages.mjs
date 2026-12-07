@@ -20,19 +20,28 @@ const es = JSON.parse(read('entries_es.json'));
 
 // The illustration tables in app.js are plain data: read them without running the app.
 function table(name) {
-  const src = read('app.js'), start = src.indexOf(`const ${name} = {`);
-  if (start < 0) throw Error(`app.js: ${name} not found`);
-  const end = src.indexOf('\n};', start);
-  return vm.runInNewContext('(' + src.slice(src.indexOf('{', start), end + 2) + ')');
+  const src = read('app.js'), at = src.search(new RegExp(`const ${name}\\s*=\\s*\\{`));
+  if (at < 0) throw Error(`app.js: ${name} not found`);
+  // find the closing brace, skipping braces inside strings
+  let i = src.indexOf('{', at), depth = 0, quote = null;
+  for (; i < src.length; i++) {
+    const c = src[i];
+    if (quote) { if (c === '\\') i++; else if (c === quote) quote = null; continue; }
+    if (c === '"' || c === "'" || c === '`') quote = c;
+    else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) break;
+  }
+  return vm.runInNewContext('(' + src.slice(src.indexOf('{', at), i + 1) + ')');
 }
-const illustrations = table('entryIllustrations'), scenes = table('galleryScenes');
+const illustrations = table('entryIllustrations'), scenes = table('galleryScenes'), houseArt = table('houseRelatedArt');
+const byId = Object.fromEntries(en.map(e => [e.id, e]));
 
 const plain = s => String(s ?? '').replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/\s+/g, ' ').trim();
 const esc = s => plain(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clip = (s, n) => { s = plain(s); return s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…'; };
 
 // The picture a reader sees first: the entry's illustration, else its first gallery scene, else the Atlas cover.
-export function pictureFor(e) {
+export function pictureFor(e, cover = true) {
   const pick = (base, w = 1536, h = 1024, alt = ['', '']) => {
     // WhatsApp drops previews over about 300 KB: use the 960 size, or the 480 one if the 960 is heavier
     const big = base + '-960.webp', small = base + '-480.webp';
@@ -48,6 +57,9 @@ export function pictureFor(e) {
   if (ill) { const [dir, cap, capEs, filename = e.id, o = {}] = ill; const p = pick(`assets/${dir}/${filename}`, o.width, o.height, [cap, capEs]); if (p) return p; }
   for (const [filename, , , cap, capEs, o = {}] of scenes[e.id] || []) { const p = pick(`assets/${o.directory || 'scenes'}/${filename}`, o.width, o.height, [cap, capEs]); if (p) return p; }
   for (const g of e.gallery || []) { const p = pick(String(g.src || '').replace(/-960\.webp$/, ''), g.width, g.height, [g.alt, g.alt]); if (p) return p; }
+  // a noble house without art of its own shows related art (a member's portrait, its seat), as the article does
+  if (e.category === 'houses') for (const id of houseArt[e.id] || []) { const p = byId[id] && pictureFor(byId[id], false); if (p) return p; }
+  if (!cover) return null;
   return { file: 'assets/og/kalvatar.jpg', width: 1200, height: 630, alt: ['Kalvatar: The Living Atlas', 'Kalvatar: El Atlas Viviente'] };
 }
 

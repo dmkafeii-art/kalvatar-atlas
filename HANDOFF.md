@@ -7,6 +7,15 @@ Update this file when you stop working. Newest first.
 - **Share pages:** `e/<id>.html` (English) and `es/<id>.html` (Spanish) for all 630 entries, made by `node tools/share-pages.mjs` from `entries.json`, `entries_es.json` and the illustration tables in `app.js`. Each has its own Open Graph title, summary and picture (the same picture the article shows; the Atlas cover for the 178 entries without one) and sends the reader to `index.html#entry/<id>`. Run the script after changing entries or illustrations; `tests/data-check.mjs` fails until you do.
 - **Link button (`#copy-link`, `app.js` v203):** shares `e/<id>` or `es/<id>`; on touch screens it opens the system share menu. Campaign or filtered addresses are shared as they are.
 - **Nova's chronology and gallery checked** (both themes, EN and ES, 1280 and 390): working, no errors. Two fixes: in Spanish on a phone, two long event titles ran off the screen (`names.js` v8: in an H1 or H2, a name over 24 letters puts its English on its own line); the Spanish gloss on gallery cards (4.46:1) and the house labels in lantern (4.37:1) now pass (`styles.css` v10).
+## 2026-12-07, Nova — recovered noble house art
+
+- Added readable related-art fallback for eight house entries in `app.js?v=203`, using already-published portraits or seats (including Hyacinth in the Rose House gardens for Alastor), with bilingual related-art captions. Existing primary artwork stays first; locked related sources are excluded. JS syntax checked.
+- Recovered original approved heraldry for Alastor, Vanris, Varselis, Vol Kaern, Faust and Ostrel from the conversation library, visually verified the first five against Atlas sigils. Binary transfer to GitHub unavailable in this session. Prepared `Kalvatar_Heraldry_Recovery.zip` for Kafeii/Flare with exact source art optimized to 480/960/1536 WebP, manifest and integration instructions. Five approved house covers ready for upload; Ostrel has no entry and remains separate. Four further recovered images are marked for approval review (Blackstrand, Pelagar, Holst, Kaldmark). Do not replace any approved art or invent entries.
+
+## 2026-12-07, Nova — chronology and catalogue
+
+- Added a searchable dated archive using AtlasTimeline, preserving the original chronicle; period and source filters, approximate/future markers, linked entries. Added a selectable illustrated catalogue layout, default for creatures and houses, with uncropped art and existing filters. No canon or asset changes.
+- Main: `app.js?v=202`, `chronicle.js?v=2`, `chronicle.css?v=1`. Syntax checks passed; browser checks pending (both languages/themes, timeline filters, catalogue toggle, mobile cards). The new chronology only displays dated records with readable linked entries; the original chronology remains. No changes to world-data or data JSON.
 
 ## 2026-12-07 (night), Flare — Kalvatar push
 
