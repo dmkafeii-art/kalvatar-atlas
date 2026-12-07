@@ -28,7 +28,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 10 | Interactive map, connected to entries | **Implemented in main — regional inspector, chart layers and locator; browser checks pending** |
 | 11 | Entry previews on hover and tap | **Initial implementation in main — Nova** (hover on article links, preview buttons on connections and map; browser tests pending) |
 | 12 | Editorial redesign of articles | **Done** — Nova (on `main`, PR #3) |
-| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **In progress — Nova: interactive relation diagram and chain finder**; chronology/catalogue implemented |
+| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **Diagram, chain finder, chronology and illustrated catalogue implemented in main — browser checks pending for diagram; dedicated heraldry gallery pending** |
 | 15 | Recover existing house art and expose it in the catalogue | **Five approved banners on main** (Alastor, Vanris, Varselis, Vol Kaern, Faust). Blackstrand, Pelagar, Holst and Kaldmark wait for Kafeii's approval (ready in `flare/heraldry-review`); Ostrel has no entry. |
 
 ## Decisions for Kafeii
