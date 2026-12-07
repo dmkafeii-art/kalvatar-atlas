@@ -4,6 +4,8 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Added a searchable dated archive using AtlasTimeline, preserving the original chronicle; period and source filters, approximate/future markers, linked entries. Added a selectable illustrated catalogue layout, default for creatures and houses, with uncropped art and existing filters. No canon or asset changes. (Nova)
+
 - Read offline: pages, entries and pictures you have opened keep working without signal, handy at the table. (Flare)
 - Save a copy of your reading list, notes, characters and settings, and restore it on another device, from the reading list page. (Flare)
 - Calmer articles: a name is linked once per section instead of every time it appears. (Flare)
