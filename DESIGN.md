@@ -43,3 +43,7 @@ Illustrated exploration: filterable connections sourced from AtlasRelations, evi
 ## Chronology and illustrated catalogue (Nova)
 
 Added a searchable dated archive using AtlasTimeline, preserving the original chronicle; period and source filters, approximate/future markers, linked entries. Added a selectable illustrated catalogue layout, default for creatures and houses, with uncropped art and existing filters. No canon or asset changes.
+
+## Cartography tools (Nova)
+
+Cartography: chart layers by existing site kinds, bilingual place finder, independently toggleable place and water labels, world region marker/label controls, detailed-chart shortcuts, and searchable regional inspector. No new locations, routes or coordinates. Separate cartography.js and cartography.css; app.js and art mappings untouched.
