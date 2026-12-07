@@ -11,7 +11,10 @@ window.Pack2 = (() => {
  const text=(en,es)=>lang==='es'?(es||data.i18n?.ui?.[en]||en):en;
  const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const load=async file=>{const r=await fetch(file+'?v='+version);if(!r.ok)throw Error(file);return r.json()};
- const ready=Promise.all(['glossary','tours','calendar','music','i18n_es','entries_es'].map(async name=>[name,await load(name+'.json')])).then(values=>{data=Object.fromEntries(values);data.i18n=data.i18n_es;});
+ // The Spanish entries (3.3 MB) are only fetched in Spanish, or when an English search needs the Spanish names.
+ const ready=Promise.all(['glossary','tours','calendar','music','i18n_es',...(lang==='es'?['entries_es']:[])].map(async name=>[name,await load(name+'.json')])).then(values=>{data=Object.fromEntries(values);data.entries_es??={};data.i18n=data.i18n_es;});
+ let spanishNames=null;
+ function loadSpanishNames(){if(lang==='es'||spanishNames)return spanishNames;spanishNames=ready.then(()=>load('entries_es.json')).then(es=>{data.entries_es=Object.assign(es,data.entries_es);if(entries.length)reindex();for(const id of ['global-search','directory-search']){const box=document.getElementById(id);if(box?.value.trim())box.dispatchEvent(new Event('input'))}}).catch(()=>{spanishNames=null});return spanishNames}
  const canRead=id=>!campaign||unlocked.has(id);
  const newBadge=id=>newIds.has(id)?`<span class="new-badge">${text('New','Nuevo')}</span>`:'';
  const lockedCard=()=>`<div class="entry-card uncharted-card"><span aria-hidden="true">✧</span><h3>${text('Uncharted','Sin cartografiar')}</h3><p>${text('Your table has yet to discover this thread.','Tu mesa todavía no ha descubierto este hilo.')}</p></div>`;
@@ -81,5 +84,5 @@ window.Pack2 = (() => {
  document.addEventListener('DOMContentLoaded',()=>{let pending=false;new MutationObserver(()=>{if(pending)return;pending=true;queueMicrotask(()=>{pending=false;translate()})}).observe(document.body,{childList:true,subtree:true})});
  function activateServer(value){const previous=campaign;newIds=new Set(previous?.id===value.id?(previous.version===value.version?previous.new||[]:value.unlocked.filter(id=>!unlocked.has(id))):[]);campaign={server:true,id:value.id,name:value.name,user_id:value.user_id,version:value.version,unlocked:value.unlocked,new:[...newIds]};unlocked=new Set(value.unlocked);put(key,campaign);renderMainNavigation();nav()}
  function clearServer(){if(!campaign?.server)return;campaign=null;unlocked=new Set();newIds.clear();put(key,null);if(typeof entries!=='undefined'&&entries.length){renderMainNavigation();nav()}}
- return {ready,prepare,reindex,nav,text,canRead,activateServer,clearServer,lockedCard,newBadge,header,rumorSection,extraArt,music,notePanel,customRoute,afterRoute,renderLocked,renderRumorsFor,encode,decode,charterDate,nextFeasts,get campaign(){return campaign},get language(){return lang},get data(){return data}};
+ return {ready,prepare,reindex,loadSpanishNames,nav,text,canRead,activateServer,clearServer,lockedCard,newBadge,header,rumorSection,extraArt,music,notePanel,customRoute,afterRoute,renderLocked,renderRumorsFor,encode,decode,charterDate,nextFeasts,get campaign(){return campaign},get language(){return lang},get raw(){return raw},get data(){return data}};
 })();

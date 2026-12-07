@@ -14,7 +14,9 @@
  };
  const seen = () => store.get('kalvatar-secrets-seen-v1', []);
  let entries = null;
- const load = () => entries ||= fetch(document.querySelector('script[src^="app.js"]') ? 'entries.json?s=' + (document.querySelector('script[src^="app.js"]').src.split('v=')[1] || '1') : 'entries.json')
+ // Reuse the English entries the Atlas already loaded (they carry the encoded secrets) instead of
+ // downloading the 3 MB file a second time; fetch it only on a page without the Atlas.
+ const load = () => entries ||= window.Pack2?.raw?.length ? Promise.resolve(window.Pack2.raw) : fetch(document.querySelector('script[src^="app.js"]') ? 'entries.json?s=' + (document.querySelector('script[src^="app.js"]').src.split('v=')[1] || '1') : 'entries.json')
   .then(r => r.json()).catch(() => []);
  const count = hit => fetch(`${COUNTER}/${hit ? 'hit' : 'get'}/${KEY}`).then(r => r.ok ? r.json() : Promise.reject()).then(v => Math.max(0, +v.value || 0)).catch(() => seen().length);
 

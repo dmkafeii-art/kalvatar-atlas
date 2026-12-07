@@ -141,6 +141,9 @@ window.AtlasSearch = (() => {
     if (corpus.length && p.tokens.length > 1 && !p.tokens.some(k => k.alts) && !corpus.some(x => p.tokens.every(k => wordScore(x, k.t)))) {
       for (const k of p.tokens) if (k.t.length >= 4) k.alts = [k.t, ...closeWords(k.t).filter(w => w !== k.t)];
     }
+    // In English the Spanish names arrive only when needed: a word the English text does not
+    // have may be a Spanish name ("marea"), so fetch them once and search again.
+    if (p.tokens.some(k => k.t.length >= 4 && k.alts)) window.Pack2?.loadSpanishNames?.();
     if (plans.size > 200) plans.clear();
     plans.set(key, p);
     return p;

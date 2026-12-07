@@ -7,12 +7,19 @@ window.Adventurers = (() => {
  const $ = s => document.querySelector(s);
  let data = null, failed = false;
  const state = {people: '', region: '', home: '', form: '', canonOnly: false, results: []};
- const ready = fetch('adventurers.json?v=33').then(async r => {
+ let loading = null;
+ const load = () => loading ||= fetch('adventurers.json?v=33').then(async r => {
   if(!r.ok) throw Error();
   return JSON.parse(await r.text(), (_, value) =>
    typeof value === 'string' ? value.replace(/\bpan de pescado\b/g, 'panpescado') : value);
  })
   .then(v => {data = v;}).catch(() => {failed = true;});
+ // Article pages only need the port list, so this 1 MB file waits until the page has loaded and is idle,
+ // instead of competing with the entries. The Adventurers pages ask for it at once (route, below).
+ const ready = new Promise(done => {
+  const idle = () => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => load().then(done), {timeout: 3000});
+  if(document.readyState === 'complete') idle(); else addEventListener('load', idle, {once: true});
+ });
 
  const pick = list => list[Math.floor(Math.random() * list.length)];
  const recent = [];
@@ -2733,7 +2740,7 @@ window.Adventurers = (() => {
    }
    if(parts[1] === 'traits') renderTraits(parts[2]); else if(parts[1] === 'workshop') renderWorkshop(); else if(parts[1] === 'downtime') renderDowntime(); else if(parts[1] === 'side-quests') renderSide(); else if(parts[1] === 'treasure') renderTreasure(); else if(parts[1] === 'sigil') renderSigil(); else if(parts[1] === 'travel') renderTravel(); else if(parts[1] === 'sea') renderSea(); else if(parts[1] === 'hall') renderHall(); else if(parts[1] === 'wanted') renderWanted(); else if(parts[1] === 'coinsday') renderCoinsday(); else if(parts[1] === 'black-market') renderBlack(); else if(parts[1] === 'law') renderLaw(); else if(parts[1] === 'games') renderGames(); else if(parts[1] === 'almanac') renderAlmanac(); else if(parts[1] === 'trade') renderTrade(); else if(parts[1] === 'purse') renderPurse(); else if(parts[1] === 'folk') renderFolk(); else if(parts[1] === 'tavern') renderTavern(); else if(parts[1] === 'encounters') renderEncounters(); else if(parts[1] === 'names') renderNames(); else renderToolHub();
   };
-  if(data || failed) draw(); else {frame('hub', `<p class="adv-hint">${t('Loading…', 'Cargando…')}</p>`); ready.then(draw);}
+  if(data || failed) draw(); else {frame('hub', `<p class="adv-hint">${t('Loading…', 'Cargando…')}</p>`); load().then(draw);}
   return true;
  }
  return {route, ready, hasPort};
