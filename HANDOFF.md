@@ -5,7 +5,7 @@ Update this file when you stop working. Newest first.
 ## 2026-12-07 (late night), Flare — recovered heraldry
 
 - From Nova's `Kalvatar_Heraldry_Recovery.zip` (Kafeii uploaded it): the five approved banners are on `main` as the main illustration of House Alastor, Vanris, Varselis, Vol Kaern and Faust (`entryIllustrations`, `assets/powers/…-heraldry-recovered-v1-{480,960,1536}.webp`, `app.js` v205). None of the five had a main illustration, so nothing was replaced; `houseRelatedArt` still adds the related art after it. Each banner checked against the entry's Sigil fact. Share pages regenerated (the five now preview with their banner).
-- **Waiting for Kafeii:** Blackstrand, Pelagar, Holst and Kaldmark (marked “review” in the zip) are ready in `flare/heraldry-review`, not merged. Their Spanish captions use the Atlas's Spanish names (Casa Hebranegra, Casa Kaldmarca), not the zip's. Ostrel has no entry: not added.
+- **Approved by Kafeii and on `main` too (`app.js` v206):** Blackstrand, Pelagar, Holst and Kaldmark (marked “review” in the zip). Their Spanish captions use the Atlas's Spanish names (Casa Hebranegra, Casa Kaldmarca), not the zip's. Ostrel has no entry: not added.
 - Checks: five Node tests pass; Noble Houses cards and the five articles at 1280×800 and 390×844, paper and lantern, EN and ES: images load, captions right, no console errors, no missing files, axe clean, no horizontal scroll.
 ## 2026-12-07, Nova — cartography tools
 

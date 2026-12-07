@@ -821,7 +821,12 @@ const entryIllustrations = {
  "house-vanris": ["powers", "The sea-serpent and tower of House Vanris.", "La serpiente marina y la torre de la Casa Vanris.", "house-vanris-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
  "house-varselis": ["powers", "The silver scales and open book of House Varselis.", "La balanza de plata y el libro abierto de la Casa Varselis.", "house-varselis-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
  "house-vol-kaern": ["powers", "The black tower and silver flame of House Vol Kaern.", "La torre negra y la llama de plata de la Casa Vol Kaern.", "house-vol-kaern-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
- "house-faust": ["powers", "The fist and sword of House Faust.", "El puño y la espada de la Casa Faust.", "house-faust-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
+ "house-faust": ["powers", "The fist and sword of House Faust.", "El puño y la espada de la Casa Faust.", "house-faust-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ // Recovered heraldry approved by Kafeii (marked "review" in the recovery zip)
+ "house-blackstrand": ["powers", "The black band and gold coin of House Blackstrand.", "La banda negra y la moneda de oro de la Casa Hebranegra.", "house-blackstrand-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ "house-pelagar": ["powers", "The pearl shell of House Pelagar.", "La concha con perla de la Casa Pelagar.", "house-pelagar-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ "house-holst": ["powers", "The gauntlet and scroll of House Holst.", "El guantelete y el pergamino de la Casa Holst.", "house-holst-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ "house-kaldmark": ["powers", "The bear skull of House Kaldmark.", "El cráneo de oso de la Casa Kaldmarca.", "house-kaldmark-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
 };
 const galleryScenes = {
  "lysandra-vellune": [["amarise-vellune-terrace", "Under the Goldwind awning", "Bajo el toldo de Ventoro", "Amarise gives instructions to a scribe while seated on a shaded terrace.", "Amarise da instrucciones a un escriba desde una terraza a la sombra.", {"directory":"folk","presentation":"gallery"}]],
