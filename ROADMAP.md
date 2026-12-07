@@ -9,7 +9,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | # | Task | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | **Auto-linker audit**: the seven shared names and aliases (`CANON.md`), links inside headings and facts, first-mention-only rules | Proposed | Needs Kafeii's call on which entry each shared name should open. |
-| 2 | **Search and filters**: ranking, aliases, Spanish accents, category and region filters | Proposed | |
+| 2 | **Search and filters**: ranking, aliases, Spanish accents, category and region filters | **Done** in `flare/search` | `search.js`: typos (one letter off finds the entry 98–100% of the time, was 0.2%), names in the other language, compound names ("catkin", "half orcs"), best match first in the index. Category and region filters were already there. |
 | 3 | **Relations structure**: characters, houses, factions and places, built only from existing `related` links and entry text | Proposed | Data first; Nova designs the view. |
 | 4 | **Timeline infrastructure** from `timeline.json` and dated entries | Proposed | No invented dates. |
 | 5 | **Map data structure**: markers, layers, regions | Proposed | Coordinates only from Kafeii's map. |
