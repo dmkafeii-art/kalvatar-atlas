@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- New entry: House Ostrel, the Flag that farms the Gate-Tithe at Ironfort, with its banner. Ironfort and The Twelve Flags now link to it. (Flare, at Kafeii's request)
 - Four more noble houses show their banners: Blackstrand, Pelagar, Holst and Kaldmark. (Flare, from Nova's recovery, approved by Kafeii)
 - Interactive Map of Connections: on article pages, an optional illustrated diagram of up to eight strongest filtered neighbours; recenter by clicking a node, preview or open an entry, inspect directional evidence, and find a chain of up to five links between readable entries. Default uses facts and authored related lists, with region references and text mentions separately opt-in. No changes to data, relations engine or art. (Nova)
 - Five noble houses show their banners: Alastor, Vanris, Varselis, Vol Kaern and Faust, recovered from the approved originals. (Flare, from Nova's recovery)

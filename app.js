@@ -826,7 +826,9 @@ const entryIllustrations = {
  "house-blackstrand": ["powers", "The black band and gold coin of House Blackstrand.", "La banda negra y la moneda de oro de la Casa Hebranegra.", "house-blackstrand-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
  "house-pelagar": ["powers", "The pearl shell of House Pelagar.", "La concha con perla de la Casa Pelagar.", "house-pelagar-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
  "house-holst": ["powers", "The gauntlet and scroll of House Holst.", "El guantelete y el pergamino de la Casa Holst.", "house-holst-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
- "house-kaldmark": ["powers", "The bear skull of House Kaldmark.", "El cráneo de oso de la Casa Kaldmarca.", "house-kaldmark-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
+ "house-kaldmark": ["powers", "The bear skull of House Kaldmark.", "El cráneo de oso de la Casa Kaldmarca.", "house-kaldmark-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ // House Ostrel: recovered approved banner, published with its new entry (Kafeii, 7 Dec)
+ "house-ostrel": ["powers", "The gate-arch and gold coin of House Ostrel.", "El arco de puerta y la moneda de oro de la Casa Ostrel.", "ostrel-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
 };
 const galleryScenes = {
  "lysandra-vellune": [["amarise-vellune-terrace", "Under the Goldwind awning", "Bajo el toldo de Ventoro", "Amarise gives instructions to a scribe while seated on a shaded terrace.", "Amarise da instrucciones a un escriba desde una terraza a la sombra.", {"directory":"folk","presentation":"gallery"}]],
@@ -1001,7 +1003,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const response=await fetch('entries.json?v=93');if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const response=await fetch('entries.json?v=94');if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{
   try{const r=await fetch('assets/scenes/'+filename+'-480.webp',{method:'HEAD'});return r.ok?filename:null}catch{return null}
  }))).filter(Boolean));

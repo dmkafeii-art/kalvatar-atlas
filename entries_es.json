@@ -14688,6 +14688,110 @@
    }
   ]
  },
+ "house-ostrel": {
+  "gloss": "House Ostrel",
+  "subtitle": "La Balanza de la Puerta",
+  "summary": "La Balanza de la Puerta: una de las Doce Banderas, la casa que arrienda el Diezmo de la Puerta en Fuerte de Hierro, pesa todo lo que pasa hacia Assios o desde Assios, y cambia el oro imperial por moneda del Consejo.",
+  "facts": [
+   [
+    "Conocida como",
+    "la Balanza de la Puerta"
+   ],
+   [
+    "Tipo",
+    "una casa mercante, una de las [[Doce Banderas|Twelve Flags]]"
+   ],
+   [
+    "Bandera",
+    "un arco de puerta gris hierro con una moneda de oro en la clave, sobre negro"
+   ],
+   [
+    "Lema",
+    "“Nada pasa sin pesarse.”"
+   ],
+   [
+    "Cabeza",
+    "Maren Ostrel, [[Señora del Diezmo|Tithe-Mistress]] de [[Fuerte de Hierro|Ironfort]]"
+   ],
+   [
+    "Sede",
+    "la Casa del Diezmo, Fuerte de Hierro"
+   ],
+   [
+    "Comercio",
+    "el [[Diezmo de la Puerta|Gate-Tithe]] sobre todo lo que va y viene de Assios; las mesas de pesar de Fuerte de Hierro; acero, vino, libros y armas de fuego de las Ciudades Libres"
+   ],
+   [
+    "Concesión",
+    "el [[Consejo|Council]], que le arrienda el Diezmo de la Puerta a Ostrel por una suma fija"
+   ],
+   [
+    "Rivales",
+    "los contrabandistas de [[Puerto Negro|Black Harbor]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La casa",
+    "paragraphs": [
+     "La Casa Ostrel es una de las [[Doce Banderas|Twelve Flags]]. Desde la Casa del Diezmo de [[Fuerte de Hierro|Ironfort]] arrienda el Diezmo de la Puerta, le paga al Consejo una suma fija y se queda con lo que cobra de más; maneja las mesas de pesar de Fuerte de Hierro, donde los kohrvales y la plata del continente se vuelven moneda del Consejo; e importa acero, vino, libros y armas de fuego de las Ciudades Libres.",
+     "Su bandera es un arco de puerta gris hierro con una moneda de oro en la clave, sobre negro. Su lema es “Nada pasa sin pesarse.”"
+    ]
+   },
+   {
+    "title": "El Diezmo de la Puerta",
+    "paragraphs": [
+     "Los monopolios y los peajes son del Consejo para darlos, y el [[Diezmo de la Puerta|Gate-Tithe]] es de Ostrel: una décima parte de todo lo que entra o sale hacia Assios, una Marea por cada Ancla, cobrada bajo contrato del Consejo. Hizo rica a Fuerte de Hierro y necesario a [[Puerto Negro|Black Harbor]].",
+     "La [[Señora del Diezmo|Tithe-Mistress]] lo recoge con el cuidado de un escribiente y el peso de una guarnición detrás. Por la Puerta, y la casa del diezmo que la Casa Ostrel lleva en nombre del Consejo, las islas comercian con la guerra del continente."
+    ]
+   },
+   {
+    "title": "Las mesas de pesar",
+    "paragraphs": [
+     "El kohrval es oro imperial, sellado con el [[Trono del Sol|Sun-Throne]], más pesado que un Ancla, que vale once Mareas por su peso y lleva en el canto LA DEBILIDAD ES UNA ELECCIÓN. En las mesas de pesar de Fuerte de Hierro se cambia por diez, y los Ostrel se quedan con la diferencia: una de las razones más calladas por las que la Casa Ostrel es rica."
+    ]
+   },
+   {
+    "title": "La familia",
+    "list": [
+     "**Maren Ostrel**, Señora del Diezmo de Fuerte de Hierro, cabeza de la casa.",
+     "**Aldous Ostrel**, su hermano, maestro de las mesas de pesar.",
+     "**Hedric Ostrel**, su hijo, que lee más panfletos de la Corona Devuelta de lo que le conviene al heredero de un arrendador de diezmos."
+    ]
+   },
+   {
+    "title": "Amigos y rivales",
+    "list": [
+     "**Casa Faust.** El Consejo paga la mitad de la guarnición de Bastión, y la paga tarde. Cuando se atrasa, la fianza Ostrel de Fuerte de Hierro les paga a los soldados a crédito, y el Consejo le paga a Ostrel todavía más tarde. La Casa Aubrel, los pagadores de la guarnición, lleva las cuentas de los Faust con Ostrel.",
+     "**Vantrey.** Ostrel cobra el diezmo de lo que Vantrey manda al norte, y las dos casas se auditan una a la otra con un cuidado que casi es cariño.",
+     "**Puerto Negro.** La Casa Ostrel tiene a los contrabandistas de Puerto Negro por rivales, y ellos le devuelven el cumplido."
+    ]
+   },
+   {
+    "title": "Como lo cuentan los muelles",
+    "paragraphs": [
+     "En Fuerte de Hierro la casa del diezmo abre con el cañonazo de la mañana. Los barcos continentales entran bajo los cañones de [[Fuerte Estela|Wakefort]] y amarran en el muelle del diezmo, donde los escribientes de los Ostrel lo pesan todo, las mesas de pesar cambian kohrvales por Anclas a diez Mareas, y los oficiales de los Faust en la casa de café sobre el muelle cuentan cada barco y cada pasajero."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El invierno pasado apareció un kohrval imperial en el cofre de la paga de Bastión. La Casa Faust quiere saber cómo llegó ahí. La Casa Ostrel quiere que se olvide.” (un escribiente Aubrel)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Apareció un kohrval imperial en el cofre de la paga de la guarnición de Bastión, y nadie en Bastión ha ido al norte de la Puerta."
+    ]
+   }
+  ],
+  "title": "Casa Ostrel",
+  "aliases": [
+   "Casa Ostrel",
+   "la fianza Ostrel"
+  ]
+ },
  "great-hunter-crews": {
   "gloss": "The Great Hunter Crews",
   "subtitle": "Los nombres de la Junta",

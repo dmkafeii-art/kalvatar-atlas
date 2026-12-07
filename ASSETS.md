@@ -23,6 +23,7 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 | 2026-12-07 | `assets/powers/house-pelagar-heraldry-recovered-v1-{480,960,1536}.webp` | House Pelagar's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “Pelagar’s pearl shell banner diptych.png”), approved by Kafeii. Matches the entry's Sigil fact. |
 | 2026-12-07 | `assets/powers/house-holst-heraldry-recovered-v1-{480,960,1536}.webp` | House Holst's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “House Holst Banner at Goldwind Harbor.png”), approved by Kafeii. Matches the entry's Sigil fact. |
 | 2026-12-07 | `assets/powers/house-kaldmark-heraldry-recovered-v1-{480,960,1536}.webp` | House Kaldmark's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “Bear Skull Banner Over Frosthold.png”), approved by Kafeii. Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/ostrel-heraldry-recovered-v1-{480,960,1536}.webp` | House Ostrel's main illustration (new entry) | Recovered approved banner from Nova's zip (original: “Ostrel’s Gold-Coin Gate Banner at Ironfort.png”). Matches the Flag in The Twelve Flags. |
 
 ## Audit, 2026-12-07
 

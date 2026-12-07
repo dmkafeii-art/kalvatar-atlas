@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (night), Flare — House Ostrel entry
+
+- At Kafeii's request, a new entry `house-ostrel` (**Powers & factions**, Northern Frontier): Ostrel is one of the Twelve Flags, a merchant house, not a noble house. Written only from what the Atlas already says (The Twelve Flags' Ostrel section, Ironfort, Council, Mercantile Congress, Black Harbor, House Faust, Trade of the Northern Frontier, Kohr Imperium), in English and Spanish with the Atlas's own Spanish terms. No secrets, no new canon.
+- Its banner (`assets/powers/ostrel-heraldry-recovered-v1-*`) is the main illustration. Aliases (“Ostrel”, “the Ostrel bond”; ES “Casa Ostrel”, “la fianza Ostrel”) make the existing mentions link to it; The Twelve Flags and Ironfort list it as related. Data versions: `entries.json?v=94`, pack2 data `98`, `app.js` v207, `pack2.js` v105. Share pages: 1,262.
+- **Open for Kafeii:** his October world document also gives Ostrel bannermen (the Brask scale-men, House Greycastle, the Tannick carters) and a correspondence with House Vol Kaern. They are not in the Atlas, so they were left out until he confirms them.
+
 ## 2026-12-07, Nova — visual connection atlas
 
 - Interactive Map of Connections: on article pages, an optional illustrated diagram of up to eight strongest filtered neighbours; recenter by clicking a node, preview or open an entry, inspect directional evidence, and find a chain of up to five links between readable entries. Default uses facts and authored related lists, with region references and text mentions separately opt-in. No changes to data, relations engine or art.

@@ -29,7 +29,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 11 | Entry previews on hover and tap | **Initial implementation in main — Nova** (hover on article links, preview buttons on connections and map; browser tests pending) |
 | 12 | Editorial redesign of articles | **Done** — Nova (on `main`, PR #3) |
 | 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **Diagram, chain finder, chronology and illustrated catalogue implemented in main — browser checks pending for diagram; dedicated heraldry gallery pending** |
-| 15 | Recover existing house art and expose it in the catalogue | **Nine approved banners on main** (Alastor, Vanris, Varselis, Vol Kaern, Faust; Blackstrand, Pelagar, Holst, Kaldmark approved by Kafeii). Ostrel has no entry. |
+| 15 | Recover existing house art and expose it in the catalogue | **Done: ten banners on main.** Nine noble houses (Alastor, Vanris, Varselis, Vol Kaern, Faust, Blackstrand, Pelagar, Holst, Kaldmark) and House Ostrel, whose entry was written for it at Kafeii's request. |
 
 ## Decisions for Kafeii
 
