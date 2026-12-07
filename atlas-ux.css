@@ -232,3 +232,46 @@
  .quick-reference-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
  .quick-reference-inner>.quick-actions{grid-column:1/-1}
 }
+
+
+/* Nova: editorial field-guide edition. Scoped to articles; both themes use UX tokens. */
+.article-wrap{padding-top:clamp(20px,4vw,46px)}
+.article-wrap .article-cover{border-radius:4px;box-shadow:0 6px 22px #00000017}
+.article-wrap .article-cover--illustrated{box-shadow:0 10px 30px #0000002e}
+.article-wrap .article-cover--illustrated::after{content:"";position:absolute;inset:10px;border:1px solid #e6d3a75c;pointer-events:none}
+.article-wrap .article-cover--illustrated .article-title-copy{padding:clamp(20px,4vw,42px);z-index:1}
+.article-wrap .article-cover--illustrated .article-title-copy h1{background:transparent;clip-path:none;padding:0;color:#fff1d0;text-shadow:0 2px 14px #081a1c;font-size:clamp(38px,6vw,72px);line-height:1.02}
+.article-wrap .article-cover--illustrated .article-title-copy h1::before{content:none}
+.article-wrap .article-cover--illustrated .article-title-copy .eyebrow{font-size:11px;letter-spacing:.16em}
+.article-wrap .article-cover-art::after{background:linear-gradient(0deg,#0c2228f2 0%,#102c33bd 22%,#102c3330 53%,transparent 74%)}
+.article-wrap .article-intro{max-width:76ch;margin:clamp(20px,3vw,34px) 0}
+.article-wrap .article-intro .article-lead{font-family:var(--serif)!important;font-size:clamp(17px,2vw,21px)!important;line-height:1.65;color:var(--ux-ink)}
+.article-wrap .article-intro .article-subtitle{color:var(--ux-muted);font-size:clamp(21px,2.6vw,31px)}
+.article-wrap .article-intro .entry-epigraph{border:0;border-left:3px solid var(--ux-gold);border-radius:0;padding:15px 20px;background:var(--ux-note)}
+.article-wrap .article-actions{gap:9px;flex-wrap:wrap}
+.article-wrap .article-actions button,.article-wrap .article-actions a{min-height:44px}
+.article-wrap .article-prose>section:not(.article-box-secret):not(.entry-rumors){background:transparent;border:0;border-top:1px solid var(--ux-line);border-radius:0;padding:clamp(18px,3vw,32px) 0}
+.article-wrap .article-prose>section:not(.article-box-secret):not(.entry-rumors)>h2{display:block;clip-path:none;background:transparent;padding:0;margin:0 0 14px;font-family:var(--ux-serif);font-size:clamp(31px,3.5vw,43px);font-weight:600;line-height:1.1}
+.article-wrap .article-prose>section:not(.article-box-secret):not(.entry-rumors)>h2::before{content:none}
+.article-wrap .article-prose>section:not(.article-box-secret)>p{font-size:clamp(16px,1.5vw,18px);line-height:1.8;color:var(--ux-ink);max-width:72ch}
+.article-wrap .article-prose .atlas-ornament{margin:2px 0 15px;opacity:.75}
+.article-wrap .article-facts,.article-wrap .article-toc{border:1px solid var(--ux-line);background:var(--ux-surface);border-radius:3px;padding:16px}
+.article-wrap .article-facts>.mono,.article-wrap .article-toc>.mono{display:block;font-size:10px;color:var(--ux-gold);letter-spacing:.13em;margin:0 0 10px}
+.article-wrap .article-facts dt{font-size:10px;letter-spacing:.08em;color:var(--ux-muted)}
+.article-wrap .article-facts dd{font-size:14px;line-height:1.5;color:var(--ux-ink);overflow-wrap:anywhere}
+.article-wrap .article-toc button{font-size:13px}
+.article-wrap .article-related .related-link{min-height:68px;background:var(--ux-surface);color:var(--ux-ink);border-color:var(--ux-line);transition:border-color .18s,transform .18s}
+.article-wrap .article-related .related-link small{color:var(--ux-muted);font-size:10px}
+.article-wrap .article-related .related-link:hover{border-color:var(--ux-gold);transform:translateY(-2px)}
+.article-wrap .article-art figcaption{background:var(--ux-note);color:var(--ux-ink);border-color:var(--ux-line)}
+.article-wrap a:focus-visible,.article-wrap button:focus-visible{outline:2px solid var(--ux-gold);outline-offset:3px}
+@media(max-width:720px){
+ .article-wrap .article-cover--illustrated{min-height:clamp(310px,86vw,440px)}
+ .article-wrap .article-cover--illustrated::after{inset:7px}
+ .article-wrap .article-cover--illustrated .article-title-copy{padding:20px}
+ .article-wrap .article-cover--illustrated .article-title-copy h1{font-size:clamp(36px,9vw,58px)}
+ .article-wrap .article-prose>section:not(.article-box-secret):not(.entry-rumors){padding:20px 0}
+ .article-wrap .article-toc{padding:10px}
+ .article-wrap .article-toc button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.article-wrap .article-related .related-link{transition:none}.article-wrap .article-related .related-link:hover{transform:none}}
