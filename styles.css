@@ -52,3 +52,26 @@
 .atlas-backup-restore{cursor:pointer}
 .atlas-backup-status:empty{display:none}
 .atlas-backup-status .button{margin:8px 8px 0 0}
+
+/* Flare: contrast in the paper theme. Links, rumour labels and muted text sat at 3.8 to 4.3:1 on the
+   tinted panels; these shades reach 4.5:1 or more on every paper surface. Lantern is unchanged. */
+html:not([data-theme=lantern]){--muted:#56645e}
+html:not([data-theme=lantern]) .article-prose a.wiki-link{color:#7a5d2f}
+html:not([data-theme=lantern]) .rumor-card .eyebrow{color:#7f5636}
+html:not([data-theme=lantern]) .article-table thead th{background:transparent}
+html:not([data-theme=lantern]) .article-table caption{color:#6b5634}
+html:not([data-theme=lantern]) .nav-count,html:not([data-theme=lantern]) .nav-small{color:#cfd8c4}
+/* Lantern: gallery labels were dark on dark */
+[data-theme=lantern] .atlas-gallery-grid .article-art figcaption strong{color:var(--ink)}
+/* Small labels that sat between 3.0 and 4.4:1 (index cards, filters, map, calendar, empty pages, sidebar counts) */
+html:not([data-theme=lantern]) .entry-card-bottom{color:#656a5b!important}
+html:not([data-theme=lantern]) .directory-refinements label{color:#665638}
+html:not([data-theme=lantern]) .today-widget li strong,html:not([data-theme=lantern]) .pack-page li strong{color:#7f6131}
+[data-theme=lantern] .today-widget li strong,[data-theme=lantern] .pack-page li strong{color:#c5a062}
+html:not([data-theme=lantern]) .map-caption{color:#575240!important}
+html:not([data-theme=lantern]) .map-region-list>p{color:#5f6853}
+[data-theme=lantern] .map-region-list>p{color:#a3ad95}
+html:not([data-theme=lantern]) .question-link>span{color:#7a5d2f}
+[data-theme=lantern] .question-link>span{color:#c4a060}
+html:not([data-theme=lantern]) .empty-state p{color:#5c6554}
+html .nav-count,html .nav-small{color:#cfd8c4}
