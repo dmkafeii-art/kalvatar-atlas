@@ -41,6 +41,7 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 | --- | --- |
 | `entries.json` / `entries_es.json` | All entries: id, title, category, region, sections, facts, aliases, related (Spanish keyed by id) |
 | `app.js` | Core app: routing (`#entry/<id>`), rendering, auto-linking, illustrations |
+| `search.js` | Search: ranking, aliases, accents, typos, names in the other language. Used by the search window, the index and every filter box. Check: `node tests/search-check.mjs` |
 | `pack2.js`, `pack3.js` | Spanish, glossary, tours, calendar, music, reading list and more |
 | `welcome.js` | Landing screen |
 | `secrets.js` | Game Master secrets wall and counter |

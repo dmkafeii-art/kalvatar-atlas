@@ -1,7 +1,7 @@
 /* Player-facing reading tools. Local data never leaves this browser. */
 'use strict';
 window.Pack2 = (() => {
- const version='95', key='kalvatar-campaign-v1', noteKey='kalvatar-notes-v1';
+ const version='96', key='kalvatar-campaign-v1', noteKey='kalvatar-notes-v1';
  const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
  let lang=read('kalvatar-language-v1','en')==='es'?'es':'en';document.documentElement.lang=lang;
@@ -16,7 +16,7 @@ window.Pack2 = (() => {
  const newBadge=id=>newIds.has(id)?`<span class="new-badge">${text('New','Nuevo')}</span>`:'';
  const lockedCard=()=>`<div class="entry-card uncharted-card"><span aria-hidden="true">✧</span><h3>${text('Uncharted','Sin cartografiar')}</h3><p>${text('Your table has yet to discover this thread.','Tu mesa todavía no ha descubierto este hilo.')}</p></div>`;
  function localized(){return raw.map(e=>{const es=lang==='es'&&e.translations?.es!=='pending'?data.entries_es?.[e.id]:null;const fields=Object.fromEntries(Object.entries(es||{}).filter(([,v])=>v!==null&&v!==undefined&&v!==''));return {...e,...fields,id:e.id,category:e.category,region:e.region,illustration:e.illustration,gallery:e.gallery,related:e.related,aliases:[...new Set([e.title,...(e.aliases||[]),...(es?.aliases||[])])],_translated:!!es?.sections}})}
- function reindex(){for(const e of entries)e.searchText=fold([e.title,e.summary,e.subtitle,e.region,categories[e.category].name,...(e.aliases||[]),...e.sections.flatMap(s=>[s.title,...(s.paragraphs||[]),...(s.list||[]),...(s.table?[s.table.caption,...s.table.headers,...s.table.rows.flat()]:[])]),...e.facts.flat(),creatureKinds[e.creatureKind]||''].join(' '));byId=Object.fromEntries(entries.map(e=>[e.id,e]));buildAliases()}
+ function reindex(){for(const e of entries)e.searchText=fold([e.title,e.summary,e.subtitle,e.region,categories[e.category].name,...(e.aliases||[]),...e.sections.flatMap(s=>[s.title,...(s.paragraphs||[]),...(s.list||[]),...(s.table?[s.table.caption,...s.table.headers,...s.table.rows.flat()]:[])]),...e.facts.flat(),creatureKinds[e.creatureKind]||''].join(' '));AtlasSearch.index(entries);byId=Object.fromEntries(entries.map(e=>[e.id,e]));buildAliases()}
  async function consumeLink(){
   if(!location.hash.startsWith('#c='))return false;
   try{const params=new URLSearchParams(location.hash.slice(1));const name=params.get('c')?.trim();const payload=params.get('u');if(!name||name.length>100||!payload)throw Error();

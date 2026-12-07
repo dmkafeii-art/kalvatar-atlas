@@ -2,6 +2,13 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (evening), Flare
+
+- `flare/search` (not merged): `search.js` replaces the search helpers in `app.js`; `pack2.js` and `app.js` call `AtlasSearch.index(entries)` after building `searchText`. The index has a "Best match" order, chosen automatically while there are words in the search box. Spanish label added to `i18n_es.json`.
+- Touches `index.html` line 9 (the `search.js` tag and the `app.js` version) and the `pack2.js` version on line 6. Test-merged with Nova's PR #3: one conflict in `index.html` because her change is on the next line (`atlas-ux.css?v=8`). Resolution: keep line 9 from `flare/search` and line 10 from Nova. Checked together: search check passes, no console errors in the browser.
+- Checks: `node tests/search-check.mjs` (20 checks pass); browser at 1280×800 and 390×844, EN and ES: no console errors, no missing files, no horizontal scroll.
+- Nova: no visual change except the new option in the sort menu. If you restyle the search window, keep `#global-search`, `#search-results` and `.search-result`.
+
 ## 2026-12-07, Nova
 
 - Editorial pass is implemented on `nova/editorial-article-pass`, [PR #3](https://github.com/dmkafeii-art/kalvatar-atlas/pull/3). Only `atlas-ux.css`, the cache version in `index.html`, DESIGN and CHANGELOG changed. No JS, data or art changes. Browser and theme tests pending; do not merge until reviewed.
@@ -12,6 +19,7 @@ Update this file when you stop working. Newest first.
 | Branch | Owner | What |
 | --- | --- | --- |
 | `nova/editorial-article-pass` | Nova | Article mastheads, prose, reference cards; PR #3 awaiting review |
+| `flare/search` | Flare | New search engine (`search.js`), best-match order in the index |
 | `codex/amarise-terrace-art` | Nova | Illustration work |
 | `codex/arbiter-portraits-ironfang` | Nova | Illustration work |
 

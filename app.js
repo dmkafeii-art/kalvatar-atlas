@@ -18,7 +18,7 @@ function icon(name,cls=''){return `<svg class="${cls}" viewBox="0 0 64 64" aria-
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const storageKey='kalvatar-reading-list-v1';
-let rumors=[],timeline=[],entries=[],byId={},saved=new Set(),readingStorage=true,toastTimer,limit=18,currentCategory='all',directoryQuery='',directorySort='az',directoryKind='',directoryRegion='',mapZoom=1,mapX=0,mapY=0,mapMove=false;
+let rumors=[],timeline=[],entries=[],byId={},saved=new Set(),readingStorage=true,toastTimer,limit=18,currentCategory='all',directoryQuery='',directorySort='az',directorySortChosen=false,directoryKind='',directoryRegion='',mapZoom=1,mapX=0,mapY=0,mapMove=false;
 try{const data=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(data))saved=new Set(data.filter(x=>typeof x==='string'))}catch(e){readingStorage=false}
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3800)}
 function updateSavedCount(){$('#saved-count').textContent=saved.size}
@@ -145,11 +145,12 @@ function directoryFrontispiece(cat){
  const image=cat==='creature'?'assets/creatures/lampet-v1-960.webp':cat==='people'?byId.tarvan.illustration.src:cat==='place'?'assets/scenes/harbor-v1-960.webp':null;
  return `<div class="directory-frontispiece ${image?'with-image':''}" aria-hidden="true">${image?`<img src="${image}" alt="" width="960" height="640">`:icon(c.icon)}<span class="folio-stamp">${icon(c.icon)}</span></div>`;
 }
-function matches(e,q){const tokens=fold(q).trim().split(/\s+/).filter(Boolean);return tokens.every(t=>e.searchText.includes(t))}
+// Search lives in search.js (ranking, aliases, accents, typos, names in the other language).
+function matches(e,q){return AtlasSearch.matches(e,q)}
 const regionNames=['Northern Frontier','Central Heartland','Southern Wilds','Icy Expanse','The Sea','Below'];
 const creatureKinds={companion:'Companions',working:'Working beasts',saurian:'Saurians'};
 function renderDirectory(cat='all',query='',savedOnly=false){
- currentCategory=cat;directoryQuery=query;limit=18;directorySort=['people','creature'].includes(cat)?'illustrated':'az';directoryKind='';directoryRegion='';
+ currentCategory=cat;directoryQuery=query;limit=18;directorySort=['people','creature'].includes(cat)?'illustrated':'az';directorySortChosen=false;directoryKind='';directoryRegion='';
  const title=savedOnly?'Your reading list':cat==='all'?'The collected atlas':categories[cat]?.name||'The collected atlas';
  const description=savedOnly?'Keep the threads you want to follow. Your reading list is saved in this browser.':cat==='all'?'An index of places, peoples, creatures, and customs. Every name is a way into another story.':categories[cat].description;
  setNavigation(savedOnly?'saved':cat);
@@ -157,17 +158,21 @@ function renderDirectory(cat='all',query='',savedOnly=false){
  const categoryNav=savedOnly?'':'<nav class="filter-row" aria-label="Article categories"><a href="#browse" class="'+(cat==='all'?'active':'')+'">All entries</a>'+visibleCategories().map(([id,c])=>'<a href="#category/'+id+'" class="'+(cat===id?'active':'')+'">'+c.name+'</a>').join('')+'</nav>';
  const kindFilter=cat==='creature'?'<label>Creature kind<select id="directory-kind" aria-label="Creature kind"><option value="">All creatures</option>'+Object.entries(creatureKinds).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select></label>':'';
  const refinements='<div class="directory-refinements">'+kindFilter+'<label>Region<select id="directory-region" aria-label="Region"><option value="">All regions</option>'+regionNames.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('')+'</select></label><button id="reset-filters" type="button" disabled>Reset filters</button></div>';
- const sortOptions=(['people','creature'].includes(cat)?'<option value="illustrated">Illustrated first</option>':'')+'<option value="az">Title A to Z</option><option value="region">By region</option>';
+ const sortOptions=(['people','creature'].includes(cat)?'<option value="illustrated">Illustrated first</option>':'')+'<option value="az">Title A to Z</option><option value="region">By region</option><option value="relevance">Best match</option>';
  $('#content').innerHTML='<div class="content-wrap"><div class="directory-heading">'+(savedOnly?'':directoryFrontispiece(cat))+'<div class="page-intro"><p class="eyebrow">THE LIVING ATLAS / '+(savedOnly?'YOUR FIELD NOTES':'ENCYCLOPEDIA')+'</p><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p></div></div><div class="directory-tools"><label class="directory-search"><span aria-hidden="true">⌕</span><input id="directory-search" type="search" aria-label="Filter the article index" placeholder="Search by name, region, or something you remember…" value="'+esc(query)+'"></label>'+categoryNav+refinements+'</div><div class="directory-status"><span class="mono" id="result-count" role="status" aria-live="polite"></span><label><span class="sr-only">Sort articles</span><select id="directory-sort" aria-label="Sort articles">'+sortOptions+'</select></label></div><div id="directory-results"></div></div>';
  $('#directory-search').addEventListener('input',event=>{directoryQuery=event.target.value;limit=18;drawDirectory(savedOnly)});
- $('#directory-sort').addEventListener('change',event=>{directorySort=event.target.value;drawDirectory(savedOnly)});
+ $('#directory-sort').addEventListener('change',event=>{directorySort=event.target.value;directorySortChosen=true;drawDirectory(savedOnly)});
  $('#directory-region').addEventListener('change',event=>{directoryRegion=event.target.value;limit=18;drawDirectory(savedOnly)});
  if($('#directory-kind'))$('#directory-kind').addEventListener('change',event=>{directoryKind=event.target.value;limit=18;drawDirectory(savedOnly)});
  $('#reset-filters').addEventListener('click',()=>{directoryQuery='';directoryRegion='';directoryKind='';limit=18;$('#directory-search').value='';$('#directory-region').value='';if($('#directory-kind'))$('#directory-kind').value='';drawDirectory(savedOnly)});
  drawDirectory(savedOnly);
 }
 function drawDirectory(savedOnly=false){
- const filtered=entries.filter(e=>(currentCategory==='all'||e.category===currentCategory)&&(currentCategory!=='foes'||!e.foeParent||!!directoryQuery||!!directoryRegion)&&(!savedOnly||saved.has(e.id))&&(!directoryKind||e.creatureKind===directoryKind)&&(!directoryRegion||e.region===directoryRegion||e.region==='All regions'||e.regions?.includes(directoryRegion))&&(!directoryQuery||Pack2.canRead(e.id))&&matches(e,directoryQuery)).sort((a,b)=>Number(Pack2.canRead(b.id))-Number(Pack2.canRead(a.id))||(directorySort==='illustrated'?Number(!!b.illustration)-Number(!!a.illustration):0)||(directorySort==='region'?a.region.localeCompare(b.region):0)||a.title.localeCompare(b.title));
+ // With words in the search box, the best matches come first unless the reader picked another order.
+ const sort=directoryQuery.trim()&&!directorySortChosen?'relevance':directorySort;
+ if($('#directory-sort')&&$('#directory-sort').value!==sort)$('#directory-sort').value=sort;
+ const rank=new Map(sort==='relevance'&&directoryQuery.trim()?entries.map(e=>[e,searchRank(e,directoryQuery)]):[]);
+ const filtered=entries.filter(e=>(currentCategory==='all'||e.category===currentCategory)&&(currentCategory!=='foes'||!e.foeParent||!!directoryQuery||!!directoryRegion)&&(!savedOnly||saved.has(e.id))&&(!directoryKind||e.creatureKind===directoryKind)&&(!directoryRegion||e.region===directoryRegion||e.region==='All regions'||e.regions?.includes(directoryRegion))&&(!directoryQuery||Pack2.canRead(e.id))&&matches(e,directoryQuery)).sort((a,b)=>Number(Pack2.canRead(b.id))-Number(Pack2.canRead(a.id))||(sort==='relevance'?(rank.get(b)||0)-(rank.get(a)||0):0)||(sort==='illustrated'?Number(!!b.illustration)-Number(!!a.illustration):0)||(sort==='region'?a.region.localeCompare(b.region):0)||a.title.localeCompare(b.title));
  const hasFilters=!!(directoryQuery||directoryKind||directoryRegion);
  $('#reset-filters').disabled=!hasFilters;
  $('#result-count').textContent=filtered.length+' '+(filtered.length===1?'ENTRY':'ENTRIES')+' '+(hasFilters?'FOUND':'TO EXPLORE');
@@ -517,9 +522,9 @@ function syncArticleToc(){
  });
 }
 window.addEventListener('scroll',syncArticleToc,{passive:true});
-function searchRank(e,q){const term=fold(q).trim();const title=fold(e.title).replace(/^the /,'');return (title===term?1000:0)+(e.aliases?.some(a=>fold(a).replace(/^the /,'')===term.replace(/^the /,''))?1000:0)+(title.startsWith(term)?150:0)+(title.includes(term)?80:0)+(fold(e.region).includes(term)?15:0)+(fold(e.summary).includes(term)?5:0)}
+function searchRank(e,q){return AtlasSearch.score(e,q)}
 function renderSearch(query=''){
- const selected=(query.trim()?entries.filter(e=>Pack2.canRead(e.id)&&matches(e,query)).sort((a,b)=>searchRank(b,query)-searchRank(a,query)||a.title.localeCompare(b.title)):['kalvatar','goldwind','lampet','liriath','king-tide','hunters'].map(id=>byId[id])).filter(e=>Pack2.canRead(e.id)).slice(0,10);
+ const selected=(query.trim()?AtlasSearch.search(entries.filter(e=>Pack2.canRead(e.id)),query).map(r=>r.entry):['kalvatar','goldwind','lampet','liriath','king-tide','hunters'].map(id=>byId[id])).filter(e=>Pack2.canRead(e.id)).slice(0,10);
  $('#search-results').innerHTML=selected.length?selected.map(e=>`<a class="search-result" href="#entry/${e.id}"><span><strong>${esc(e.title)}</strong><small>${categories[e.category].short} / ${esc(e.region)}</small>${query?`<p>${esc(e.summary)}</p>`:''}</span><span aria-hidden="true">↗</span></a>`).join(''):'<p class="search-empty">No entry found. Try “Goldwind”, “Florians”, “Krysta”, or “moons”.</p>';
  const storyMatches=window.AtlasLibrary?.searchResults(query)||'';if(storyMatches){if(!selected.length)$('#search-results').innerHTML='';$('#search-results').insertAdjacentHTML('beforeend',storyMatches);}
 }
@@ -962,6 +967,7 @@ function applyEntryIllustrations(entries) {
  const optional=async name=>{try{const r=await fetch(name+'?v=93');const data=r.ok?await r.json():[];return Array.isArray(data)?data:[]}catch{return []}};
  [rumors,timeline]=await Promise.all([optional('rumors.json'),optional('timeline.json')]);
  for(const e of entries)e.searchText=fold([e.title,e.summary,e.subtitle,e.region,categories[e.category].name,...(e.aliases||[]),...e.sections.flatMap(s=>[s.title,...(s.paragraphs||[]),...(s.list||[]),...(s.table?[s.table.caption,...s.table.headers,...s.table.rows.flat()]:[])]),...e.facts.flat(),creatureKinds[e.creatureKind]||''].join(' '));
+ AtlasSearch.index(entries);
  saved=new Set([...saved].filter(id=>byId[id]));buildAliases();renderMainNavigation();Pack2.nav();updateSavedCount();route();
  }catch(error){$('#content').innerHTML='<div class="loading">The atlas could not be opened.<br>Please reload the page to try again.</div>';console.error(error)}})();
 
