@@ -508,7 +508,7 @@ function route(){
  else if(view==='search'){let query='';try{query=decodeURIComponent(parts.slice(1).join('/'))}catch(e){}renderDirectory('all',query);document.title='Search | Kalvatar'}
  else if(!view){renderHome();document.title='Kalvatar | The Living Atlas'}else{renderNotFound();document.title='Uncharted | Kalvatar'}
  markCurrentBreadcrumb();
- window.scrollTo({top:0,behavior:'instant'});$('#content').focus({preventScroll:true});Pack2.afterRoute();focusMappedDistrict(parts);syncArticleToc();
+ window.scrollTo({top:0,behavior:'instant'});$('#content').focus({preventScroll:true});Pack2.afterRoute();focusMappedDistrict(parts);syncArticleToc();if(view==='entry')window.AtlasExplore?.mount(parts[1]);
 }
 function syncArticleToc(){
  const links=[...document.querySelectorAll('.article-toc [data-scroll-to]')];
