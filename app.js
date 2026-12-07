@@ -815,7 +815,13 @@ const entryIllustrations = {
  'frosthold': ['scenes', 'A Tidecaller blesses a crew at Frosthold’s harbor.', 'Una Llamamareas bendice a una tripulación en el puerto de Bastión de Escarcha.'],
  'kaldmark': ['scenes', 'A guard pushes open the whalebone gate beneath Kaldmark’s black banners.', 'Un guardia abre el portón bajo el arco de hueso de ballena y los estandartes negros de Kaldmark.'],
  'snowvah': ['scenes', 'A woman sets down a bowl of steaming stew overlooking Snowvah’s icy plain.', 'Una mujer sirve un guiso humeante en una sala con vista a la llanura helada de Snowvah.'],
- 'sunhold': ['scenes', 'Two workers lift a block of pressed brightleaf on Sunhold’s terraces.', 'Dos trabajadores levantan un ladrillo de hoja clara prensada en las terrazas de Bastión del Sol.']
+ 'sunhold': ['scenes', 'Two workers lift a block of pressed brightleaf on Sunhold’s terraces.', 'Dos trabajadores levantan un ladrillo de hoja clara prensada en las terrazas de Bastión del Sol.'],
+ // Recovered approved heraldry (Nova, 7 Dec; Kalvatar_Heraldry_Recovery.zip)
+ "house-alastor": ["powers", "The black rose and red drop of House Alastor.", "La rosa negra y la gota roja de la Casa Alastor.", "house-alastor-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ "house-vanris": ["powers", "The sea-serpent and tower of House Vanris.", "La serpiente marina y la torre de la Casa Vanris.", "house-vanris-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ "house-varselis": ["powers", "The silver scales and open book of House Varselis.", "La balanza de plata y el libro abierto de la Casa Varselis.", "house-varselis-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ "house-vol-kaern": ["powers", "The black tower and silver flame of House Vol Kaern.", "La torre negra y la llama de plata de la Casa Vol Kaern.", "house-vol-kaern-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ "house-faust": ["powers", "The fist and sword of House Faust.", "El puño y la espada de la Casa Faust.", "house-faust-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
 };
 const galleryScenes = {
  "lysandra-vellune": [["amarise-vellune-terrace", "Under the Goldwind awning", "Bajo el toldo de Ventoro", "Amarise gives instructions to a scribe while seated on a shaded terrace.", "Amarise da instrucciones a un escriba desde una terraza a la sombra.", {"directory":"folk","presentation":"gallery"}]],

@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (late night), Flare — recovered heraldry
+
+- From Nova's `Kalvatar_Heraldry_Recovery.zip` (Kafeii uploaded it): the five approved banners are on `main` as the main illustration of House Alastor, Vanris, Varselis, Vol Kaern and Faust (`entryIllustrations`, `assets/powers/…-heraldry-recovered-v1-{480,960,1536}.webp`, `app.js` v205). None of the five had a main illustration, so nothing was replaced; `houseRelatedArt` still adds the related art after it. Each banner checked against the entry's Sigil fact. Share pages regenerated (the five now preview with their banner).
+- **Waiting for Kafeii:** Blackstrand, Pelagar, Holst and Kaldmark (marked “review” in the zip) are ready in `flare/heraldry-review`, not merged. Their Spanish captions use the Atlas's Spanish names (Casa Hebranegra, Casa Kaldmarca), not the zip's. Ostrel has no entry: not added.
+- Checks: five Node tests pass; Noble Houses cards and the five articles at 1280×800 and 390×844, paper and lantern, EN and ES: images load, captions right, no console errors, no missing files, axe clean, no horizontal scroll.
+
 ## 2026-12-07 (late night), Flare — share pages and checks on Nova's chronology
 
 - **Share pages:** `e/<id>.html` (English) and `es/<id>.html` (Spanish) for all 630 entries, made by `node tools/share-pages.mjs` from `entries.json`, `entries_es.json` and the illustration tables in `app.js`. Each has its own Open Graph title, summary and picture (the same picture the article shows; the Atlas cover for the 178 entries without one) and sends the reader to `index.html#entry/<id>`. Run the script after changing entries or illustrations; `tests/data-check.mjs` fails until you do.

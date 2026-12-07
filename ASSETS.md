@@ -14,6 +14,11 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 | Date | File | Where | Note |
 | --- | --- | --- | --- |
 | 2026-12-07 | `assets/folk/amarise-vellune-terrace-{480,960,1536}.webp` | Amarise Vellune's gallery ("Under the Goldwind awning") | Approved illustration from the November branch `codex/amarise-terrace-art` (PR #2), brought over unchanged by Flare. |
+| 2026-12-07 | `assets/powers/house-alastor-heraldry-recovered-v1-{480,960,1536}.webp` | House Alastor's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Twin Tear-Rose Gonfalons at Rose House.png”). Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/house-vanris-heraldry-recovered-v1-{480,960,1536}.webp` | House Vanris's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Stormguard Hold’s Coiled Serpent Banner.png”). Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/house-varselis-heraldry-recovered-v1-{480,960,1536}.webp` | House Varselis's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Varhall’s scales and open book.png”). Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/house-vol-kaern-heraldry-recovered-v1-{480,960,1536}.webp` | House Vol Kaern's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Violet Tower Banner Over Goldwind’s Coast.png”). Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/house-faust-heraldry-recovered-v1-{480,960,1536}.webp` | House Faust's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Fist-and-Sword Banner at a Sea Fortress.png”). Matches the entry's Sigil fact. |
 
 ## Audit, 2026-12-07
 

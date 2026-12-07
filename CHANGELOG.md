@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Five noble houses show their banners: Alastor, Vanris, Varselis, Vol Kaern and Faust, recovered from the approved originals. (Flare, from Nova's recovery)
 - Sharing an entry by WhatsApp now shows that entry's title, summary and illustration. On a phone, the article's link button opens the share menu; Spanish links open the Atlas in Spanish. (Flare)
 - On a phone in Spanish, the chronology page no longer runs off the side of the screen. (Flare)
 - Noble Houses uses existing readable portraits and seat illustrations as labelled supplementary art where dedicated art is missing; existing house covers preserved. (Nova)
