@@ -42,6 +42,7 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 | `entries.json` / `entries_es.json` | All entries: id, title, category, region, sections, facts, aliases, related (Spanish keyed by id) |
 | `app.js` | Core app: routing (`#entry/<id>`), rendering, auto-linking, illustrations |
 | `search.js` | Search: ranking, aliases, accents, typos, names in the other language. Used by the search window, the index and every filter box. Check: `node tests/search-check.mjs` |
+| `relations.js` | Relations between entries (`AtlasRelations.of`, `path`, `around`, `check`), read-only, built from `related`, facts, regions and text mentions. Check: `node tests/relations-check.mjs` |
 | `pack2.js`, `pack3.js` | Spanish, glossary, tours, calendar, music, reading list and more. `entries_es.json` is loaded only in Spanish (or by `Pack2.loadSpanishNames()` when an English search needs it): in English, `Pack2.data.entries_es` starts empty. |
 | `welcome.js` | Landing screen |
 | `secrets.js` | Game Master secrets wall and counter |
