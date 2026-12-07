@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Amarise Vellune's gallery has her approved terrace illustration, "Under the Goldwind awning". (Flare, from Nova's November art branch)
 - The Atlas opens with 40% less to download in English: the Spanish text and the Adventurers tables arrive only when they are needed. (Flare)
 - Search forgives typos ("goldwnd" finds Goldwind), finds the Spanish name of an entry in English and the English name in Spanish, and lists the best matches first in the index, with a new "Best match" order. (Flare)
 - WhatsApp and social link preview with the harbour illustration, and a phone home-screen icon. (Flare)

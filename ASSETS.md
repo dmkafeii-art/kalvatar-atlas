@@ -9,6 +9,12 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 - Names say what the picture is and which version: `harbor-v1`, `…-painterly-v1`, `…-approved-v1`.
 - Link preview: `assets/og/kalvatar.jpg` (1200×630, cropped from `scenes/harbor-v1-1536.webp`, Flare 2026-12-07). Phone icon: `assets/icons/apple-touch-icon-180.png`, rendered from `assets/mark.svg`.
 
+## Added
+
+| Date | File | Where | Note |
+| --- | --- | --- | --- |
+| 2026-12-07 | `assets/folk/amarise-vellune-terrace-{480,960,1536}.webp` | Amarise Vellune's gallery ("Under the Goldwind awning") | Approved illustration from the November branch `codex/amarise-terrace-art` (PR #2), brought over unchanged by Flare. |
+
 ## Audit, 2026-12-07
 
 - About 293 MB of images in the repository; no duplicate files.

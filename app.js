@@ -786,6 +786,7 @@ const entryIllustrations = {
  'sunhold': ['scenes', 'Two workers lift a block of pressed brightleaf on Sunhold’s terraces.', 'Dos trabajadores levantan un ladrillo de hoja clara prensada en las terrazas de Bastión del Sol.']
 };
 const galleryScenes = {
+ "lysandra-vellune": [["amarise-vellune-terrace", "Under the Goldwind awning", "Bajo el toldo de Ventoro", "Amarise gives instructions to a scribe while seated on a shaded terrace.", "Amarise da instrucciones a un escriba desde una terraza a la sombra.", {"directory":"folk","presentation":"gallery"}]],
  "packthumb": [["loadback-painterly-v5", "Tammoks on the caravan trail", "Tammoks en la ruta de las caravanas", "Two herbivorous pack saurians carry balanced baggage on a jungle caravan trail beside their guide.", "Dos saurios herbívoros de carga llevan alforjas equilibradas por la selva junto a su guía.", {"directory": "creatures", "presentation": "gallery"}]],
  "house-starborn": [["highspire-painterly-v2", "A night at Highspire", "Una noche en Highspire", "Astronomers work inside a Highspire observatory as an Aethyn glides past beneath Valtaire and Ciel.", "Los astrónomos trabajan en un observatorio de Highspire mientras un Aethyn planea ante Valtaire y Ciel.", {width:1536,height:1024,presentation:"gallery"}]],
  "fishbread-food": [
