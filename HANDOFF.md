@@ -2,6 +2,11 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07, Nova — visual connection atlas
+
+- Interactive Map of Connections: on article pages, an optional illustrated diagram of up to eight strongest filtered neighbours; recenter by clicking a node, preview or open an entry, inspect directional evidence, and find a chain of up to five links between readable entries. Default uses facts and authored related lists, with region references and text mentions separately opt-in. No changes to data, relations engine or art.
+- `relation-web.js?v=1`, `relation-web.css?v=1`, index only; no app.js changes. JS syntax passed; six synthetic chain tests passed (direct, region inclusion/exclusion, mention inclusion, locked node, depth bound); real 630-entry English data checks passed for Alastor/Vol Kaern, Faust/Holst, Alastor/Hyacinth. Browser tests pending for route mount, modal focus, filters, theme, EN/ES and 390/1280 layouts. On mobile the diagram uses a two-column list with the centre on top and evidence underneath. Flare's recovered banners left untouched.
+
 ## 2026-12-07 (late night), Flare — recovered heraldry
 
 - From Nova's `Kalvatar_Heraldry_Recovery.zip` (Kafeii uploaded it): the five approved banners are on `main` as the main illustration of House Alastor, Vanris, Varselis, Vol Kaern and Faust (`entryIllustrations`, `assets/powers/…-heraldry-recovered-v1-{480,960,1536}.webp`, `app.js` v205). None of the five had a main illustration, so nothing was replaced; `houseRelatedArt` still adds the related art after it. Each banner checked against the entry's Sigil fact. Share pages regenerated (the five now preview with their banner).
