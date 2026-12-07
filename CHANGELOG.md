@@ -4,6 +4,8 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Interactive Map of Connections: on article pages, an optional illustrated diagram of up to eight strongest filtered neighbours; recenter by clicking a node, preview or open an entry, inspect directional evidence, and find a chain of up to five links between readable entries. Default uses facts and authored related lists, with region references and text mentions separately opt-in. No changes to data, relations engine or art. (Nova)
+
 - Five noble houses show their banners: Alastor, Vanris, Varselis, Vol Kaern and Faust, recovered from the approved originals. (Flare, from Nova's recovery)
 - Cartography: chart layers by existing site kinds, bilingual place finder, independently toggleable place and water labels, world region marker/label controls, detailed-chart shortcuts, and searchable regional inspector. No new locations, routes or coordinates. Separate cartography.js and cartography.css; app.js and art mappings untouched. (Nova)
 - Sharing an entry by WhatsApp now shows that entry's title, summary and illustration. On a phone, the article's link button opens the share menu; Spanish links open the Atlas in Spanish. (Flare)
