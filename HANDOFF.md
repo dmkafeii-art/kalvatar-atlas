@@ -2,6 +2,11 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07, Nova — cartography tools
+
+- Cartography: chart layers by existing site kinds, bilingual place finder, independently toggleable place and water labels, world region marker/label controls, detailed-chart shortcuts, and searchable regional inspector. No new locations, routes or coordinates. Separate cartography.js and cartography.css; app.js and art mappings untouched.
+- `cartography.js?v=1`, `cartography.css?v=2` loaded from index. JS syntax passed. Existing map routes, rendered sites and data unchanged. Browser check pending: EN/ES, both themes, mobile/desktop, filters and label toggles, region switching and zoom. Flare is handling recovered heraldry; Nova did not edit app.js or data in this pass.
+
 ## 2026-12-07 (late night), Flare — share pages and checks on Nova's chronology
 
 - **Share pages:** `e/<id>.html` (English) and `es/<id>.html` (Spanish) for all 630 entries, made by `node tools/share-pages.mjs` from `entries.json`, `entries_es.json` and the illustration tables in `app.js`. Each has its own Open Graph title, summary and picture (the same picture the article shows; the Atlas cover for the 178 entries without one) and sends the reader to `index.html#entry/<id>`. Run the script after changing entries or illustrations; `tests/data-check.mjs` fails until you do.
