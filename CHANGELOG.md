@@ -4,6 +4,8 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Illustrated exploration: filterable connections sourced from AtlasRelations, evidence labels, desktop hover previews for article links, explicit preview buttons for connected entries and map places, and a regional inspector with existing illustrations. Paper/Lantern and EN/ES supported in the code; no new canon, map coordinates or illustrations. (Nova)
+
 - Amarise Vellune's gallery has her approved terrace illustration, "Under the Goldwind awning". (Flare, from Nova's November art branch)
 - The Atlas opens with 40% less to download in English: the Spanish text and the Adventurers tables arrive only when they are needed. (Flare)
 - Search forgives typos ("goldwnd" finds Goldwind), finds the Spanish name of an entry in English and the English name in Spanish, and lists the best matches first in the index, with a new "Best match" order. (Flare)
