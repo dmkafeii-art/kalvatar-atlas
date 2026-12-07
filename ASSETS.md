@@ -19,6 +19,10 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 | 2026-12-07 | `assets/powers/house-varselis-heraldry-recovered-v1-{480,960,1536}.webp` | House Varselis's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Varhall’s scales and open book.png”). Matches the entry's Sigil fact. |
 | 2026-12-07 | `assets/powers/house-vol-kaern-heraldry-recovered-v1-{480,960,1536}.webp` | House Vol Kaern's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Violet Tower Banner Over Goldwind’s Coast.png”). Matches the entry's Sigil fact. |
 | 2026-12-07 | `assets/powers/house-faust-heraldry-recovered-v1-{480,960,1536}.webp` | House Faust's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Fist-and-Sword Banner at a Sea Fortress.png”). Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/house-blackstrand-heraldry-recovered-v1-{480,960,1536}.webp` | House Blackstrand's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “Blackstrand banner in the Reckoners’ Hall.png”), approved by Kafeii. Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/house-pelagar-heraldry-recovered-v1-{480,960,1536}.webp` | House Pelagar's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “Pelagar’s pearl shell banner diptych.png”), approved by Kafeii. Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/house-holst-heraldry-recovered-v1-{480,960,1536}.webp` | House Holst's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “House Holst Banner at Goldwind Harbor.png”), approved by Kafeii. Matches the entry's Sigil fact. |
+| 2026-12-07 | `assets/powers/house-kaldmark-heraldry-recovered-v1-{480,960,1536}.webp` | House Kaldmark's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “Bear Skull Banner Over Frosthold.png”), approved by Kafeii. Matches the entry's Sigil fact. |
 
 ## Audit, 2026-12-07
 

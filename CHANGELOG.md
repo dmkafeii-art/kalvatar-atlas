@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Four more noble houses show their banners: Blackstrand, Pelagar, Holst and Kaldmark. (Flare, from Nova's recovery, approved by Kafeii)
 - Five noble houses show their banners: Alastor, Vanris, Varselis, Vol Kaern and Faust, recovered from the approved originals. (Flare, from Nova's recovery)
 - Cartography: chart layers by existing site kinds, bilingual place finder, independently toggleable place and water labels, world region marker/label controls, detailed-chart shortcuts, and searchable regional inspector. No new locations, routes or coordinates. Separate cartography.js and cartography.css; app.js and art mappings untouched. (Nova)
 - Sharing an entry by WhatsApp now shows that entry's title, summary and illustration. On a phone, the article's link button opens the share menu; Spanish links open the Atlas in Spanish. (Flare)
