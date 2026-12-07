@@ -4,6 +4,8 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Editorial article pass: cinematic mastheads, larger reading typography, less boxed prose, clearer reference panels and related links, with paper and lantern theme support. (Nova)
+
 - WhatsApp and social link preview with the harbour illustration, and a phone home-screen icon. (Flare)
 - Shared working documents: AGENTS.md, CANON.md, DESIGN.md, ROADMAP.md, ASSETS.md, HANDOFF.md. (Flare)
 
