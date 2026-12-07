@@ -19,6 +19,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 9 | **Layout shift on entry pages** (CLS 0.104 on desktop, target 0.1) | **Done** | 0.003 to 0.009 now: the loading screen keeps the page tall, so the footer no longer jumps. |
 
 | 14 | **Offline reading** | **Done** | `sw.js` + `offline.js`: pages, data and pictures already opened work without signal; online, everything still comes from the network first. |
+| 15 | **Share pages**: a link to an entry shows its own title, summary and picture in WhatsApp and other apps | **Done** | `e/<id>` and `es/<id>` (1,260 small pages) made by `node tools/share-pages.mjs`; the article's link button shares them (system share menu on phones). `tests/data-check.mjs` fails while they are out of date. |
 
 ## Look and exploration (Nova)
 

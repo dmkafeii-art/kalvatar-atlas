@@ -75,3 +75,6 @@ html:not([data-theme=lantern]) .question-link>span{color:#7a5d2f}
 [data-theme=lantern] .question-link>span{color:#c4a060}
 html:not([data-theme=lantern]) .empty-state p{color:#5c6554}
 html .nav-count,html .nav-small{color:#cfd8c4}
+/* Nova's illustrated gallery: the Spanish gloss on cards (4.46:1) and the house labels in lantern (4.37:1) */
+html:not([data-theme=lantern]) .directory-gallery .kv-gloss{opacity:.85}
+[data-theme=lantern] .directory-gallery .entry-illustration .mono{color:#a9bcae!important}

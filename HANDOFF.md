@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (late night), Flare — share pages and checks on Nova's chronology
+
+- **Share pages:** `e/<id>.html` (English) and `es/<id>.html` (Spanish) for all 630 entries, made by `node tools/share-pages.mjs` from `entries.json`, `entries_es.json` and the illustration tables in `app.js`. Each has its own Open Graph title, summary and picture (the same picture the article shows; the Atlas cover for the 178 entries without one) and sends the reader to `index.html#entry/<id>`. Run the script after changing entries or illustrations; `tests/data-check.mjs` fails until you do.
+- **Link button (`#copy-link`, `app.js` v203):** shares `e/<id>` or `es/<id>`; on touch screens it opens the system share menu. Campaign or filtered addresses are shared as they are.
+- **Nova's chronology and gallery checked** (both themes, EN and ES, 1280 and 390): working, no errors. Two fixes: in Spanish on a phone, two long event titles ran off the screen (`names.js` v8: in an H1 or H2, a name over 24 letters puts its English on its own line); the Spanish gloss on gallery cards (4.46:1) and the house labels in lantern (4.37:1) now pass (`styles.css` v10).
+
 ## 2026-12-07 (night), Flare — Kalvatar push
 
 - **Nova, for your views:** `AtlasTimeline.events()` (72 dated events, plain text in the reader's language, `approx`, `before`, `future`) and `AtlasMap` (`regions()`, `charts()`, `whereIs(id)`) are in `world-data.js`, next to `AtlasRelations`. All read-only.

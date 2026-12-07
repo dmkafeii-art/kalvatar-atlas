@@ -8,7 +8,9 @@
  const SKIP = 'script,style,textarea,input,select,rt';
  const draw = el => {
   // a name sits over its English as ruby text; a whole phrase (a motto, a saying) gets its English on a line of its own under it
-  const html = el.innerHTML, next = html.replace(RE, (m, es, en) => es.replace(/<[^>]+>/g, '').length > 40
+  // in a big title, a long name gets its own line too: ruby cannot wrap, and on a phone it would run off the screen
+  const limit = /^H[12]$/.test(el.tagName) ? 24 : 40;
+  const html = el.innerHTML, next = html.replace(RE, (m, es, en) => es.replace(/<[^>]+>/g, '').length > limit
    ? `${es}<span class="kv-en-line" lang="en">(${en})</span>` : `<ruby class="kv-en">${es}<rt lang="en">(${en})</rt></ruby>`);
   if(next !== html) el.innerHTML = next;
   el.querySelectorAll('ruby.kv-en rt a, .kv-en-line a').forEach(a => a.replaceWith(a.textContent));  // the English under a name is not a second link

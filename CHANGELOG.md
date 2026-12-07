@@ -4,6 +4,8 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Sharing an entry by WhatsApp now shows that entry's title, summary and illustration. On a phone, the article's link button opens the share menu; Spanish links open the Atlas in Spanish. (Flare)
+- On a phone in Spanish, the chronology page no longer runs off the side of the screen. (Flare)
 - Read offline: pages, entries and pictures you have opened keep working without signal, handy at the table. (Flare)
 - Save a copy of your reading list, notes, characters and settings, and restore it on another device, from the reading list page. (Flare)
 - Calmer articles: a name is linked once per section instead of every time it appears. (Flare)

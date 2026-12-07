@@ -46,6 +46,7 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 | `world-data.js` | `AtlasTimeline` (dated events from `timeline.json` and facts) and `AtlasMap` (regions, charts, sites, `whereIs`), read-only. Check: `node tests/world-data-check.mjs` |
 | `backup.js` | Save and restore every `kalvatar-…` key in this browser (reading list page) |
 | `sw.js`, `offline.js` | Offline reading (service worker, network first). Never cache-first anything but images and fonts. |
+| `e/`, `es/`, `tools/share-pages.mjs` | Share pages, one per entry and language, for link previews. **After adding or renaming entries, or changing a title, summary or illustration, run `node tools/share-pages.mjs`** (the data check fails until you do). |
 | `tests/` | `data-check.mjs` (EN/ES parity, links, images), `search-check.mjs`, `relations-check.mjs`, `world-data-check.mjs`, `trade-check.mjs`: run them all before pushing data changes |
 | `pack2.js`, `pack3.js` | Spanish, glossary, tours, calendar, music, reading list and more. `entries_es.json` is loaded only in Spanish (or by `Pack2.loadSpanishNames()` when an English search needs it): in English, `Pack2.data.entries_es` starts empty. |
 | `welcome.js` | Landing screen |

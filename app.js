@@ -341,7 +341,14 @@ function renderArticle(id){
   });
  }
  $('#save-article').addEventListener('click',()=>{const present=saved.has(e.id);if(present)saved.delete(e.id);else saved.add(e.id);saveList();const b=$('#save-article');b.classList.toggle('saved',!present);b.setAttribute('aria-pressed',String(!present));b.innerHTML=`<span aria-hidden="true">${!present?'◆':'◇'}</span>${!present?'Saved to reading list':'Save for later'}`;toast(readingStorage?(present?'Removed from your reading list.':'Saved for your next visit.'):'Saved for this visit. This browser could not keep the reading list.')});
- $('#copy-link').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('Article link copied.')}catch(err){toast('Copy the article’s address from your browser to share it.')}});
+ // Share the entry's own page (e/<id>, es/<id>): link previews then show its title, summary and picture.
+ // A campaign or filtered address is shared as it is. On a phone the system share menu opens.
+ $('#copy-link').addEventListener('click',async()=>{
+  const own=/^#entry\/[a-z0-9-]+$/.test(location.hash)&&e.id!=='fishbread-food';  // fishbread-food is added by the app at load, so it has no page of its own
+  const url=own?new URL((Pack2.language==='es'?'es/':'e/')+e.id,location.href.split('#')[0].replace(/[^/]*$/,'')).href:location.href;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:e.title,url});return}catch(err){if(err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast(Pack2.text('Article link copied.','Enlace del artículo copiado.'))}catch(err){toast(Pack2.text('Copy the article’s address from your browser to share it.','Copia la dirección del artículo desde tu navegador para compartirlo.'))}
+ });
 }
 const regions=[{id:'northern-frontier',x:30,y:34,places:['ironfort','tarvan','aurocs']},{id:'heartland',x:53,y:51,places:['goldwind','highspire','everfall']},{id:'southern-wilds',x:28,y:70,places:['jakupur','cathedral-green','liriath']},{id:'icy-expanse',x:59,y:89,places:['varan-port','auroral-vault','hospitality']},{id:'coral-kingdoms',x:77,y:64,places:['sea-pacts','coral-peoples','starfall-reef']},{id:'below',surface:false,places:['sporrn','haulbeetle','lantern-mouse']}];
 let mapSelection=null,mapReturnEntry=null;

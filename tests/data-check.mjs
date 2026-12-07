@@ -46,5 +46,15 @@ for (const name of ['glossary', 'rumors', 'timeline', 'tours']) {
 const ca = read('calendar.json'), cb = read('calendar_es.json');
 check(JSON.stringify(Object.keys(ca)) === JSON.stringify(Object.keys(cb)) && (ca.months || []).length === (cb.months || []).length, 'calendar: same parts and months in both languages');
 
+// Share pages (e/<id>.html, es/<id>.html) must match the entries: run `node tools/share-pages.mjs` after changes.
+const { page } = await import('../tools/share-pages.mjs');
+const stale = [];
+for (const e of en) for (const [dir, lang] of [['e', 'en'], ['es', 'es']]) {
+  const file = root + dir + '/' + e.id + '.html';
+  if (!existsSync(file)) stale.push(`${dir}/${e.id}.html is missing`);
+  else if (readFileSync(file, 'utf8') !== page(e, lang)) stale.push(`${dir}/${e.id}.html is out of date`);
+}
+check(!stale.length, `share pages are up to date (${en.length * 2}); if not, run node tools/share-pages.mjs`, stale);
+
 console.log(failures ? `\n${failures} check(s) failed.` : '\nAll checks passed.');
 process.exit(failures ? 1 : 0);
