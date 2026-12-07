@@ -2,10 +2,16 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07, Nova
+
+- Editorial pass is implemented on `nova/editorial-article-pass`, [PR #3](https://github.com/dmkafeii-art/kalvatar-atlas/pull/3). Only `atlas-ux.css`, the cache version in `index.html`, DESIGN and CHANGELOG changed. No JS, data or art changes. Browser and theme tests pending; do not merge until reviewed.
+- Flare can continue independent data work; coordinate any concurrent edits to `atlas-ux.css` or `index.html`.
+
 ## Open branches
 
 | Branch | Owner | What |
 | --- | --- | --- |
+| `nova/editorial-article-pass` | Nova | Article mastheads, prose, reference cards; PR #3 awaiting review |
 | `codex/amarise-terrace-art` | Nova | Illustration work |
 | `codex/arbiter-portraits-ironfang` | Nova | Illustration work |
 
