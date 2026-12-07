@@ -1,0 +1,54 @@
+# AGENTS.md: how to work on Kalvatar: The Living Atlas
+
+Shared instructions for **Nova** (ChatGPT) and **Flare** (Claude). Read this file, `CANON.md` and `HANDOFF.md` before you change anything.
+
+## The project
+
+The player-facing atlas of Kalvatar, Kafeii's original world: an immersive, editorial encyclopedia of more than 600 entries with search, maps, calendar, rumours, a trade catalogue, character tools and the library. Published by GitHub Pages from `main` at https://dmkafeii-art.github.io/kalvatar-atlas/.
+
+**This repository holds only what players may read.** Game Master material lives elsewhere (see the open question about the existing secrets feature in `CANON.md`).
+
+## Team and roles
+
+| Who | Role | Leads |
+| --- | --- | --- |
+| **Kafeii** | Project Owner & Creative Authority | Vision, canon and final approval |
+| **Nova** (ChatGPT) | Creative Director & Product Designer | Visual language, article presentation, maps, heraldry, illustrations, new ways to explore |
+| **Flare** (Claude) | Technical Lead & Software Architect | Auto-linker, search and filters, data structure and integrity, EN/ES parity, image references, relations, timeline and map data, preferences, performance, Adventurers Trade |
+
+Roles are specialisations, not limits. Priority when in doubt: Kafeii's instructions, canon, function and stability, visual identity, user experience, performance, Modern Web Guidance.
+
+## Before you start
+
+1. `git fetch origin` and check open branches (`git ls-remote --heads origin`). Rebase on `main` if it moved.
+2. Read `HANDOFF.md`, claim your task in `ROADMAP.md`, commit and push the claim.
+3. If the other assistant is touching the same files, work in a `nova/…` or `flare/…` branch (art branches named `codex/…` also exist) and test-merge before merging.
+4. No global visual redesign without coordinating with Nova and Kafeii.
+5. When you stop, update `HANDOFF.md`.
+
+## Rules
+
+- **Never force-push `main`.** Small commits, clear messages.
+- **The Atlas is the canonical source.** Never overwrite current entries with older sources. Do not invent coordinates, borders, relationships, dates or story. See `CANON.md`.
+- **English and Spanish move together:** every change to `entries.json` has its twin in `entries_es.json` (same ids, same number of sections). The same goes for `glossary`, `rumors`, `timeline`, `tours` and `calendar`.
+- **Approved illustrations are not regenerated or replaced** without Kafeii's approval. Image conventions are in `ASSETS.md`.
+- **Bump the `?v=` query** on any CSS, JS or JSON file you change, so phones don't keep the old copy.
+- **No frameworks, no build step, no new dependencies** without Kafeii's approval.
+
+## Where things live
+
+| File | What |
+| --- | --- |
+| `entries.json` / `entries_es.json` | All entries: id, title, category, region, sections, facts, aliases, related (Spanish keyed by id) |
+| `app.js` | Core app: routing (`#entry/<id>`), rendering, auto-linking, illustrations |
+| `pack2.js`, `pack3.js` | Spanish, glossary, tours, calendar, music, reading list and more |
+| `welcome.js` | Landing screen |
+| `secrets.js` | Game Master secrets wall and counter |
+| `adventurers.js` / `adventurers.json`, `trade-catalog.js` | Adventurers tools and the trade catalogue |
+| `library.js` / `library.json` | Library of longer works |
+| `frontier-map.js`, `campaigns.js`, `character-book.js`, `folk-directory.js`, `statblocks.js` | Feature modules |
+| `assets/` | Illustrations by topic (`scenes/`, `folk/`, `creatures/`, `peoples/`, `powers/`…) and fonts |
+
+## Test before you push
+
+At 1280×800 and 390×844, in English and Spanish: the landing screen, a few entries (`#entry/kalvatar`, `#entry/goldwind`), search, and every feature you touched. No console errors, no missing images, no horizontal scroll on mobile.

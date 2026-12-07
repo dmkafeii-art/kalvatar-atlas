@@ -1,0 +1,33 @@
+# DESIGN.md: the look of the Living Atlas
+
+An immersive fantasy encyclopedia: elegant, editorial and tied to exploring the world. Sea-green and navy surfaces, warm paper, brass gold, an engraved serif. **Nova leads the visual language**; this file records what is in the code today. Update it when the look changes.
+
+## Tokens
+
+The base palette is in `styles.css`; `aesthetic.css` refines it and loads later, so its values win.
+
+| Token | `styles.css` | `aesthetic.css` (current) |
+| --- | --- | --- |
+| `--ink` | `#233c40` | `#244547` |
+| `--muted` | `#6e7975` | `#62716a` |
+| `--paper` | `#f2f0e7` | `#f4efe2` |
+| `--white` | `#fbfaf4` | `#fffcf2` |
+| `--line` | `#d8dbcf` | `#d8ceba` |
+| `--navy` | `#142b30` | `#153b40` |
+| `--deep` | `#102328` | `#102c33` |
+| `--gold` | `#b49a61` | `#aa884e` |
+| `--sage` | `#72856c` | `#7e8b6d` |
+| `--rust` | none | `#a85d41` |
+| `--serif` | Georgia | `'Atlas Serif'`, Georgia |
+| `--sidebar` | 224px | 232px |
+
+Theme colour (browser bar): `#142b30`. A dark "lantern" theme also exists (`data-theme="lantern"`); new CSS should use the tokens so it works in both themes.
+
+## Type
+
+- **Atlas Serif** (`assets/fonts/atlas-serif.woff`, preloaded): titles and body.
+- Courier New and Arial for labels and interface text.
+
+## Marks
+
+- `assets/mark.svg`: compass star in a ring, gold on navy. Favicon and phone icon.

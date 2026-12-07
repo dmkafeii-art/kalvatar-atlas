@@ -1,0 +1,33 @@
+# ASSETS.md: illustrations and fonts
+
+Approved illustrations are not regenerated or replaced without Kafeii's approval. Nova leads new art.
+
+## Conventions
+
+- Illustrations live in `assets/<topic>/` (`scenes`, `folk`, `creatures`, `peoples`, `powers`, `history`, `savage-lords`, `atlas-scenes`, `foes`, `field-guide`, `culture`).
+- Each illustration comes in three WebP widths: `-480`, `-960` and `-1536`, so phones download the small one.
+- Names say what the picture is and which version: `harbor-v1`, `…-painterly-v1`, `…-approved-v1`.
+- Link preview: `assets/og/kalvatar.jpg` (1200×630, cropped from `scenes/harbor-v1-1536.webp`, Flare 2026-12-07). Phone icon: `assets/icons/apple-touch-icon-180.png`, rendered from `assets/mark.svg`.
+
+## Audit, 2026-12-07
+
+- About 293 MB of images in the repository; no duplicate files.
+- 29 images are over 600 KB (the largest 725 KB). All are `-1536` versions, which only large screens should load.
+- 18 images are not referenced by any page, script or data file. They may be waiting to be used; nothing has been deleted:
+
+| File |
+| --- |
+| `assets/ventoro-city-chart.webp` (the page uses `ventoro-city-chart-v2.webp`) |
+| `assets/goldwind-city-chart.svg` |
+| `assets/folk/aoifel-the-green-laugh-portrait-480.webp`, `-960`, `-1536` |
+| `assets/history/maw-chronicle-what-victory-left-960.webp` |
+| `assets/history/maw-chronicle-broken-armada-960.webp` |
+| `assets/history/maw-chronicle-islanders-rescue-960.webp` |
+| `assets/history/maw-chronicle-opposing-fleets-960.webp` |
+| `assets/history/maw-chronicle-leoric-first-command-960.webp` |
+| `assets/history/maw-chronicle-gaze-of-abyss-falls-960.webp` |
+| `assets/history/maw-chronicle-thulissa-returns-960.webp` |
+| `assets/scenes/returning-cup-okram-approved-v1-480.webp`, `-960`, `-1536` |
+| `assets/scenes/tenants-squint-approved-v1-480.webp`, `-960`, `-1536` |
+
+Ask Kafeii before removing any of them.

@@ -1,0 +1,34 @@
+# ROADMAP.md: what's next for the Living Atlas
+
+Claim a task before starting it (owner and **In progress**), commit and push. Kafeii approves anything that touches canon; Nova leads anything visual.
+
+Status: **Proposed**, **Approved**, **In progress**, **Done**.
+
+## Data and engine (Flare)
+
+| # | Task | Status | Notes |
+| --- | --- | --- | --- |
+| 1 | **Auto-linker audit**: the seven shared names and aliases (`CANON.md`), links inside headings and facts, first-mention-only rules | Proposed | Needs Kafeii's call on which entry each shared name should open. |
+| 2 | **Search and filters**: ranking, aliases, Spanish accents, category and region filters | Proposed | |
+| 3 | **Relations structure**: characters, houses, factions and places, built only from existing `related` links and entry text | Proposed | Data first; Nova designs the view. |
+| 4 | **Timeline infrastructure** from `timeline.json` and dated entries | Proposed | No invented dates. |
+| 5 | **Map data structure**: markers, layers, regions | Proposed | Coordinates only from Kafeii's map. |
+| 6 | **Preferences and reading lists**: one storage layer, export and import | Proposed | |
+| 7 | **Load less on first visit**: load `entries_es.json` (3.4 MB) only in Spanish; let `secrets.js` reuse the entries already loaded instead of downloading `entries.json` again | Proposed | About 10 MB of uncompressed data on first visit today. |
+| 8 | **Adventurers Trade**: regional currencies, filters, price consistency | Proposed | |
+| 9 | **Layout shift on entry pages** (CLS 0.104 on desktop, target 0.1) | Proposed | |
+
+## Look and exploration (Nova)
+
+| # | Task | Status |
+| --- | --- | --- |
+| 10 | Interactive map, connected to entries | Proposed |
+| 11 | Entry previews on hover and tap | Proposed |
+| 12 | Editorial redesign of articles | Proposed |
+| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | Proposed |
+
+## Decisions for Kafeii
+
+- Game Master secrets inside the public data (`CANON.md`, open questions).
+- Which entry each of the seven shared names should link to.
+- Whether the copy of Munitorum in `munitorum/` should stay here (it also lives in the WarRoom repository).
