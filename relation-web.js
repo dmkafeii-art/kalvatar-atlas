@@ -66,7 +66,7 @@ function mount(){
   const pathBox=el('section','web-path');pathBox.append(el('h3','',t('Follow a thread','Sigue un hilo')),el('p','web-intro',t('Find a chain of up to five recorded connections from the current centre. Category filters affect the diagram only.','Busca una cadena de hasta cinco conexiones registradas desde el centro actual. Los filtros de categoría solo afectan al diagrama.')));
   const queryLabel=el('label','web-field',t('Find destination','Buscar destino')),query=el('input');query.type='search';query.placeholder=t('Name or alias','Nombre o alias');queryLabel.append(query);
   const destination=options(t('Destination entry','Entrada de destino'),[['',t('Choose an entry','Elige una entrada')]]);
-  const pathControls=el('div','web-controls');const run=button(t('Find connection','Buscar conexión'),solve);pathControls.append(queryLabel,destination.l,run);
+  const pathControls=el('div','web-controls');const run=button(t('Find connection','Buscar conexión'),()=>{requested=true;solve()});pathControls.append(queryLabel,destination.l,run);
   const pathResult=el('div','web-path-result');pathResult.setAttribute('aria-live','polite');pathBox.append(pathControls,pathResult);
   panel.append(intro,fields,count,graph,detail,pathBox);
   let requested=false;
@@ -114,12 +114,11 @@ function mount(){
    const list=el('ol','web-chain');
    result.forEach((r,i)=>{const li=el('li','web-chain-node');if(i)for(const s of evidence(result[i-1].id,r.id,r.via,mode.select.value))li.append(el('p','web-chain-evidence',s));li.append(entryLink(r.id));list.append(li)});pathResult.append(list);
   }
-  run.addEventListener('click',()=>{requested=true;solve()});
   query.addEventListener('input',()=>{populate();solve()});
   destination.select.addEventListener('change',solve);
   group.select.addEventListener('change',draw);
   mode.select.addEventListener('change',()=>{draw();solve()});
-  draw();AtlasRelations.ready.then(()=>{if(section.isConnected&&panel.open){draw();solve()}});
+  draw();AtlasRelations.ready.then(()=>{if(section.isConnected){draw();solve()}});
  }
 }
 const root=document.getElementById('content');
