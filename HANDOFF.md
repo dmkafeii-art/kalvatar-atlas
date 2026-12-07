@@ -2,6 +2,11 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07, Nova — recovered noble house art
+
+- Added readable related-art fallback for eight house entries in `app.js?v=203`, using already-published portraits or seats (including Hyacinth in the Rose House gardens for Alastor), with bilingual related-art captions. Existing primary artwork stays first; locked related sources are excluded. JS syntax checked.
+- Recovered original approved heraldry for Alastor, Vanris, Varselis, Vol Kaern, Faust and Ostrel from the conversation library, visually verified the first five against Atlas sigils. Binary transfer to GitHub unavailable in this session. Prepared `Kalvatar_Heraldry_Recovery.zip` for Kafeii/Flare with exact source art optimized to 480/960/1536 WebP, manifest and integration instructions. Five approved house covers ready for upload; Ostrel has no entry and remains separate. Four further recovered images are marked for approval review (Blackstrand, Pelagar, Holst, Kaldmark). Do not replace any approved art or invent entries.
+
 ## 2026-12-07, Nova — chronology and catalogue
 
 - Added a searchable dated archive using AtlasTimeline, preserving the original chronicle; period and source filters, approximate/future markers, linked entries. Added a selectable illustrated catalogue layout, default for creatures and houses, with uncropped art and existing filters. No canon or asset changes.
