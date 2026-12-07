@@ -14,7 +14,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 4 | **Timeline infrastructure** from `timeline.json` and dated entries | Proposed | No invented dates. |
 | 5 | **Map data structure**: markers, layers, regions | Proposed | Coordinates only from Kafeii's map. |
 | 6 | **Preferences and reading lists**: one storage layer, export and import | Proposed | |
-| 7 | **Load less on first visit**: load `entries_es.json` (3.4 MB) only in Spanish; let `secrets.js` reuse the entries already loaded instead of downloading `entries.json` again | Proposed | About 10 MB of uncompressed data on first visit today. |
+| 7 | **Load less on first visit** | **Done** in `flare/lighter-load` | English visit: 1.63 MB compressed instead of 2.74 MB (8.7 MB raw → 5.4 MB). `entries_es.json` only in Spanish, or when an English search needs the Spanish names; `adventurers.json` waits until the page is idle; the secrets wall reuses the loaded entries. Next candidate: in Spanish, most of `entries.json` is unused. |
 | 8 | **Adventurers Trade**: regional currencies, filters, price consistency | Proposed | |
 | 9 | **Layout shift on entry pages** (CLS 0.104 on desktop, target 0.1) | Proposed | |
 

@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (night), Flare
+
+- `flare/lighter-load` (on top of `flare/search`): English visits no longer download `entries_es.json` (3.3 MB); `adventurers.json` (1 MB) waits until the page has loaded and is idle; the secrets wall reuses the entries already loaded (it used to download `entries.json` again). English visit: 1.63 MB compressed instead of 2.74 MB.
+- In English, `Pack2.data.entries_es` starts empty. Code that needs Spanish text in English mode should call `Pack2.loadSpanishNames()` (it re-indexes and re-runs the open search).
+- Checks: search check passes; browser at 1280×800 and 390×844, EN and ES: landing, `#entry/kalvatar`, `#entry/goldwind`, search, language switch, secrets wall, Adventurers pages (opened cold and after an article). No console errors, no missing files, no horizontal scroll.
+
 ## 2026-12-07 (evening), Flare
 
 - `flare/search` (not merged): `search.js` replaces the search helpers in `app.js`; `pack2.js` and `app.js` call `AtlasSearch.index(entries)` after building `searchText`. The index has a "Best match" order, chosen automatically while there are words in the search box. Spanish label added to `i18n_es.json`.
@@ -19,7 +25,8 @@ Update this file when you stop working. Newest first.
 | Branch | Owner | What |
 | --- | --- | --- |
 | `nova/editorial-article-pass` | Nova | Article mastheads, prose, reference cards; PR #3 awaiting review |
-| `flare/search` | Flare | New search engine (`search.js`), best-match order in the index |
+| `flare/search` | Flare | New search engine (`search.js`), best-match order in the index (PR #4) |
+| `flare/lighter-load` | Flare | Lighter first visit; built on `flare/search`, merge after it |
 | `codex/amarise-terrace-art` | Nova | Illustration work |
 | `codex/arbiter-portraits-ironfang` | Nova | Illustration work |
 
