@@ -1,0 +1,38 @@
+/* Nova: chronology and illustrated catalogue. */
+.dated-archive{margin:45px 0 20px;scroll-margin-top:85px}
+.archive-heading{border-top:1px solid var(--ux-line);padding-top:25px}
+.archive-heading h2{font:600 clamp(34px,5vw,52px)/1.1 var(--ux-serif);color:var(--ux-ink);margin:4px 0 12px}
+.archive-heading>p:not(.eyebrow){color:var(--ux-muted);max-width:70ch}
+.chronicle-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px;background:var(--ux-surface);border:1px solid var(--ux-line)}
+.chronicle-tools label{display:grid;gap:5px;min-width:0;font-size:12px;font-weight:600;color:var(--ux-ink)}
+.chronicle-tools input,.chronicle-tools select{min-width:0;width:100%;min-height:44px;border:1px solid var(--ux-line);border-radius:3px;background:var(--ux-row);color:var(--ux-ink);padding:8px;font-size:14px}
+.chronicle-status{font-size:12px;color:var(--ux-muted);margin:14px 0}
+.chronicle-events{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chronicle-events>li{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3fr);border:1px solid var(--ux-line);background:var(--ux-surface);min-width:0}
+.chronicle-date{display:flex;flex-direction:column;gap:6px;background:var(--ux-note);padding:15px;border-right:1px solid var(--ux-line);overflow-wrap:anywhere}
+.chronicle-date strong{font:600 22px/1.15 var(--ux-serif);color:var(--ux-ink)}
+.chronicle-date span,.chronicle-date small{font-size:11px;color:var(--ux-muted)}
+.chronicle-event-copy{padding:15px;min-width:0}
+.chronicle-event-copy h3{font:600 25px/1.1 var(--ux-serif);margin:0 0 7px;color:var(--ux-ink)}
+.chronicle-event-copy p{margin:0 0 9px;color:var(--ux-muted)}
+.chronicle-event-copy .timeline-links{display:flex;flex-wrap:wrap;gap:7px}
+.chronicle-event-copy .timeline-links a{min-height:44px;display:inline-flex;align-items:center;color:var(--ux-ink);text-decoration:underline;text-underline-offset:3px}
+.chronicle-more{margin-top:12px;width:100%;min-height:44px;border:1px solid var(--ux-line);background:var(--ux-surface);color:var(--ux-ink)}
+.chronicle-more[hidden]{display:none}
+.chronicle-events .chronicle-empty{display:block;padding:20px;color:var(--ux-muted)}
+.directory-gallery .entry-card{background:var(--ux-surface);border-color:var(--ux-line)}
+.directory-gallery .entry-illustration{height:auto;aspect-ratio:4/3;min-height:0;background:var(--ux-note);border-color:var(--ux-line)}
+.directory-gallery .entry-illustration.has-art img{width:100%;height:100%;object-fit:contain}
+.directory-gallery .entry-illustration:not(.has-art) svg{color:var(--ux-gold)}
+.directory-gallery .entry-illustration .mono{color:var(--ux-muted)}
+.directory-gallery .entry-card-copy{padding:16px}
+.directory-gallery .entry-card h3{font:600 clamp(24px,2.6vw,32px)/1.08 var(--ux-serif);color:var(--ux-ink)}
+.directory-gallery .entry-card p{color:var(--ux-muted);font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.directory-gallery .entry-type,.directory-gallery .entry-card-bottom{color:var(--ux-muted)}
+.directory-gallery .entry-card:hover{border-color:var(--ux-gold)}
+.directory-view-toggle{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.directory-view-toggle button{background:var(--ux-surface);color:var(--ux-ink);border:1px solid var(--ux-line);border-radius:3px;min-height:44px;padding:6px 12px}
+.directory-view-toggle button[aria-pressed=true]{background:var(--ux-stripe);border-color:var(--ux-gold);font-weight:650}
+@media(max-width:720px){.chronicle-tools{grid-template-columns:1fr 1fr}.chronicle-tools label:first-child{grid-column:1/-1}.chronicle-events>li{grid-template-columns:1fr}.chronicle-date{border-right:0;border-bottom:1px solid var(--ux-line);padding:10px 14px}.chronicle-date strong{font-size:20px}.directory-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.directory-gallery .entry-card-copy{padding:11px}.directory-gallery .entry-card h3{font-size:22px}.directory-gallery .entry-card p{font-size:13px}.directory-gallery .entry-card-bottom{overflow-wrap:anywhere;gap:5px}}
+@media(max-width:350px){.directory-gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.directory-gallery .entry-card{transition:none}.directory-gallery .entry-card:hover{transform:none}}
