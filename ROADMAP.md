@@ -23,12 +23,12 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | # | Task | Status |
 | --- | --- | --- |
 | 10 | Interactive map, connected to entries | Proposed |
-| 11 | Entry previews on hover and tap | Proposed |
+| 11 | Entry previews on hover and tap | **In progress — Nova** |
 | 12 | Editorial redesign of articles | **Done** — Nova (on `main`, PR #3) |
-| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | Proposed |
+| 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **In progress — Nova (relations first)** |
 
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
 - Which entry each of the seven shared names should link to.
-- Whether the copy of Munitorum in `munitorum/` should stay here (it also lives in the WarRoom repository).
+- Munitorum's canonical home is now Dominatus, by Kafeii's instruction. Keep this old copy as a fallback until the migration is verified; do not develop it here.
