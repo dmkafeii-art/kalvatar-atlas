@@ -4,6 +4,8 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Cartography: chart layers by existing site kinds, bilingual place finder, independently toggleable place and water labels, world region marker/label controls, detailed-chart shortcuts, and searchable regional inspector. No new locations, routes or coordinates. Separate cartography.js and cartography.css; app.js and art mappings untouched. (Nova)
+
 - Sharing an entry by WhatsApp now shows that entry's title, summary and illustration. On a phone, the article's link button opens the share menu; Spanish links open the Atlas in Spanish. (Flare)
 - On a phone in Spanish, the chronology page no longer runs off the side of the screen. (Flare)
 - Noble Houses uses existing readable portraits and seat illustrations as labelled supplementary art where dedicated art is missing; existing house covers preserved. (Nova)
