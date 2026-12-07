@@ -27,7 +27,7 @@ html.kv-landing body{visibility:hidden;overflow:hidden}
 .kv-choice-new{background:#ece3c9;border-color:#ece3c9;color:#203d3e}
 .kv-choice-new:hover,.kv-choice-new:focus-visible{background:#f7efdc;border-color:#f7efdc}
 .kv-choice-kicker{font:8px/1 var(--mono,'Courier New',monospace);letter-spacing:.24em;color:#c9b17a}
-.kv-choice-new .kv-choice-kicker{color:#8a6c38}
+.kv-choice-new .kv-choice-kicker{color:#765a2a}
 .kv-choice strong{font:400 27px/1.1 var(--serif,'Atlas Serif',Georgia,serif);letter-spacing:-.3px;margin-top:4px}
 .kv-choice-line{font:12px/1.5 var(--sans,Arial,Helvetica,sans-serif);opacity:.82}
 .kv-choice-arrow{position:absolute;top:15px;right:17px;font-size:13px;opacity:.7}

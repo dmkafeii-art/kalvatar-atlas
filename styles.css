@@ -41,3 +41,14 @@
 .atlas-gallery-grid .article-art-open>img{aspect-ratio:auto;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#183133}
 .atlas-gallery-grid .article-art figcaption strong{color:#293f37}
 @media(max-width:720px){.atlas-gallery-grid .article-art-open>img{max-height:none}.atlas-photo-gallery{padding-top:18px}}
+
+/* Flare: keep the page tall while the atlas loads, so the footer does not jump when the article arrives (layout shift), and reserve the height of the top-bar controls that load later. */
+.loading{min-height:100vh;min-height:100svh;box-sizing:border-box}
+.topbar-right{min-height:36px}
+.atlas-backup{margin-top:18px;max-width:570px}
+.atlas-backup>p{color:var(--muted);line-height:1.9;margin:0}
+.atlas-backup-status{font-size:13px;line-height:1.7;margin:0}
+.atlas-backup-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.atlas-backup-restore{cursor:pointer}
+.atlas-backup-status:empty{display:none}
+.atlas-backup-status .button{margin:8px 8px 0 0}

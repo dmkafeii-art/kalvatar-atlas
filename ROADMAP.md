@@ -8,15 +8,17 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | # | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | **Auto-linker audit**: the seven shared names and aliases (`CANON.md`), links inside headings and facts, first-mention-only rules | Proposed | Needs Kafeii's call on which entry each shared name should open. |
+| 1 | **Auto-linker audit**: the seven shared names and aliases (`CANON.md`), links inside headings and facts, first-mention-only rules | **Done** except the shared names | A name now links once per section (repeat links fell from 40% to 29% of all links; what remains is one link per section). The seven shared names still wait for Kafeii. |
 | 2 | **Search and filters**: ranking, aliases, Spanish accents, category and region filters | **Done** (on `main`, PR #4) | `search.js`: typos (one letter off finds the entry 98–100% of the time, was 0.2%), names in the other language, compound names ("catkin", "half orcs"), best match first in the index. Category and region filters were already there. |
 | 3 | **Relations structure**: characters, houses, factions and places, built only from existing `related` links and entry text | **Done** (on `main`, PR #6) | `relations.js` (`AtlasRelations`): related lists, 482 fact links with their labels ("Allies", "Seat", "Held by"…), 265 region links, and text mentions with the auto-linker's rules. `of()`, `path()`, `around()` for Nova's view (#13). |
-| 4 | **Timeline infrastructure** from `timeline.json` and dated entries | Proposed | No invented dates. |
-| 5 | **Map data structure**: markers, layers, regions | Proposed | Coordinates only from Kafeii's map. |
-| 6 | **Preferences and reading lists**: one storage layer, export and import | Proposed | |
+| 4 | **Timeline infrastructure** from `timeline.json` and dated entries | **Done** | `world-data.js` → `AtlasTimeline`: the 8 timeline events plus 64 facts with an EC year, oldest first, approximate years and years still to come marked. No date added. |
+| 5 | **Map data structure**: markers, layers, regions | **Done** | `world-data.js` → `AtlasMap`: world-map regions, the Frontier and Goldwind charts with their sites, and `whereIs(id)`. Only the coordinates already in `app.js` and `frontier-map.js`. |
+| 6 | **Preferences and reading lists**: one storage layer, export and import | **Done** | `backup.js`: "Save a copy" and "Restore a copy" on the reading list page, covering every `kalvatar-…` key (reading list, notes, characters, library, theme, language, tools). |
 | 7 | **Load less on first visit** | **Done** (on `main`, PR #5) | English visit: 1.63 MB compressed instead of 2.74 MB (8.7 MB raw → 5.4 MB). `entries_es.json` only in Spanish, or when an English search needs the Spanish names; `adventurers.json` waits until the page is idle; the secrets wall reuses the loaded entries. Next candidate: in Spanish, most of `entries.json` is unused. |
-| 8 | **Adventurers Trade**: regional currencies, filters, price consistency | Proposed | |
-| 9 | **Layout shift on entry pages** (CLS 0.104 on desktop, target 0.1) | Proposed | Measured again after the editorial pass: 0.10 to 0.11 in both themes and languages. |
+| 8 | **Adventurers Trade**: regional currencies, filters, price consistency | Checks **done** | `node tests/trade-check.mjs`: 254 goods, names in both languages, sources, four regional prices, ranges. No problem found. |
+| 9 | **Layout shift on entry pages** (CLS 0.104 on desktop, target 0.1) | **Done** | 0.003 to 0.009 now: the loading screen keeps the page tall, so the footer no longer jumps. |
+
+| 14 | **Offline reading** | **Done** | `sw.js` + `offline.js`: pages, data and pictures already opened work without signal; online, everything still comes from the network first. |
 
 ## Look and exploration (Nova)
 

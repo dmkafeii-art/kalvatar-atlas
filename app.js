@@ -219,6 +219,8 @@ function isAliasInContext(match,id,text){
   precedingNameWord.test(before)||followingNameWord.test(after)
  );
 }
+// Inside an article section, a name is linked the first time it appears; later mentions stay plain text.
+let linkScope=null;
 function linkify(text,current){
  // Alternations are tried in order, so try the longest registered name first.
  const names=aliases.map(([name])=>name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
@@ -238,6 +240,7 @@ function linkify(text,current){
    continue;
   }
   if(id===current||!Pack2.canRead(id))continue;
+  if(linkScope){if(linkScope.has(id))continue;linkScope.add(id);}
   result+=esc(text.slice(last,m.index))+'<a class="wiki-link" href="#entry/'+id+'">'+esc(m[0])+'</a>';
   last=m.index+m[0].length;
  }
@@ -249,12 +252,14 @@ function articleSectionTitle(title){
 }
 function renderArticleSection(s,i,current,art=''){
  if(s.title==='Rumors'||s.title==='Rumores')return Pack2.rumorSection(s,i,current);
+ linkScope=new Set();
  let body=(s.paragraphs||[]).map(p=>'<p>'+linkify(p,current)+'</p>').join('');
  if(s.list?.length)body+='<ul>'+s.list.map(p=>'<li>'+linkify(p,current)+'</li>').join('')+'</ul>';
  if(s.table){
   const t=s.table;
   body+='<div class="article-table-wrap" role="region" aria-label="'+esc(t.caption)+'" tabindex="0"><table class="article-table'+(t.headers.length>3?' article-table-wide':'')+'" role="table"><caption>'+esc(t.caption)+'</caption><thead role="rowgroup"><tr role="row">'+t.headers.map(h=>'<th scope="col" role="columnheader">'+esc(h)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+t.rows.map(row=>'<tr role="row">'+row.map((cell,j)=>j===0?'<th scope="row" role="rowheader">'+linkify(cell,current)+'</th>':'<td role="cell" data-column="'+esc(t.headers[j]||'')+'">'+linkify(cell,current)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
+ linkScope=null;
  const box={'Game Master’s secrets':'secret','The Code':'verse','Adventure hooks':'hooks','Tips':'tips','Did you know?':'curio','Ganchos de aventura':'hooks','Consejos':'tips','¿Sabías que?':'curio'}[s.title];
  return '<section id="article-section-'+i+'"'+(box?' class="article-box article-box-'+box+'"':'')+'><h2>'+esc(articleSectionTitle(s.title))+'</h2>'+art+body+'</section>';
 }

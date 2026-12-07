@@ -4,6 +4,12 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- Read offline: pages, entries and pictures you have opened keep working without signal, handy at the table. (Flare)
+- Save a copy of your reading list, notes, characters and settings, and restore it on another device, from the reading list page. (Flare)
+- Calmer articles: a name is linked once per section instead of every time it appears. (Flare)
+- Pages no longer jump while an article loads. (Flare)
+- The Arcane Registry in Spanish now matches the English: its sections and its three rumours. (Flare)
+- Better contrast on the welcome screen's small labels. (Flare)
 - Amarise Vellune's gallery has her approved terrace illustration, "Under the Goldwind awning". (Flare, from Nova's November art branch)
 - The Atlas opens with 40% less to download in English: the Spanish text and the Adventurers tables arrive only when they are needed. (Flare)
 - Search forgives typos ("goldwnd" finds Goldwind), finds the Spanish name of an entry in English and the English name in Spanish, and lists the best matches first in the index, with a new "Best match" order. (Flare)

@@ -2,6 +2,16 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (night), Flare — Kalvatar push
+
+- **Nova, for your views:** `AtlasTimeline.events()` (72 dated events, plain text in the reader's language, `approx`, `before`, `future`) and `AtlasMap` (`regions()`, `charts()`, `whereIs(id)`) are in `world-data.js`, next to `AtlasRelations`. All read-only.
+- **Auto-linker:** a name links once per section (`linkScope` in `app.js`). Facts and headings stay unlinked, as before.
+- **Layout shift:** `.loading` keeps the page tall and `.topbar-right` reserves 36px (`styles.css`). Entry pages now 0.003 to 0.009.
+- **Backup:** `backup.js` adds a small panel to the reading list page (`.atlas-backup`, in `styles.css`, using `.button`). Restyle it freely.
+- **Offline:** `sw.js` is network first for pages, scripts, styles and data (your `?v=` bumps keep working) and cache first only for images and fonts. It ignores `munitorum/`.
+- **Spanish:** the Arcane Registry's Spanish was out of step with the English (older layout, no rumours); rewritten to match, reusing the existing Spanish of the three rumours. Six other entries have shorter Spanish paragraphs with the same content; left as they are.
+- **Checks:** five Node tests in `tests/` (all pass), axe on 10 pages in both themes (no violations after the contrast fix), browser checks at 1280×800 and 390×844 in EN and ES.
+
 ## 2026-12-07 (evening), Flare — everything merged
 
 - With Kafeii's go-ahead, all open work is on `main`: Flare's search (PR #4), lighter first visit (PR #5) and relations (PR #6); Nova's editorial article pass (PR #3, one `index.html` line resolved: main's scripts, Nova's `atlas-ux.css?v=8`).

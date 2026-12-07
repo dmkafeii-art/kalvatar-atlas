@@ -5004,26 +5004,33 @@
    {
     "title": "El precio de una guerra",
     "paragraphs": [
-     "La Guerra del Ascendente de 105 EC dejó a las islas decididas a supervisar el poder arcano. El Registro de la Universidad nació tras el avance del ejército de Eldric Morvane hacia [[Ventoro|Goldwind]]. Sus anillos de cobre muestran los círculos de maestría certificados, uno por círculo, hasta nueve."
+     "La Guerra del Ascendente de 105 EC dejó a las islas sin ganas de dejar el poder arcano sin supervisión. Los anillos del Registro son de cobre, uno por cada círculo dominado, hasta nueve en la cima.",
+     "Todo lanzador arcano de las tierras del Consejo queda inscrito, examinado y marcado con los anillos. Lanzar conjuros sin registro es un delito, sobre todo en [[Ventoro|Goldwind]]."
     ]
    },
    {
     "title": "El umbral del Tercer Círculo",
     "paragraphs": [
-     "La magia de Tercer Círculo en adelante hace resonar la Krysta del mundo y requiere un [[Mandato|Writ]] del Registro para practicarse en las tierras del Consejo. Las [[Pequeñas Artes|Small Ways]] y los conjuros de Primer y Segundo Círculo no necesitan Mandato. Los anillos acreditan maestría; el Mandato autoriza la práctica regulada."
-    ]
-   },
-   {
-    "title": "El sorteo y el conflicto",
-    "paragraphs": [
-     "Cada Día de la Carta se sortean los Árbitros entre los practicantes registrados de Tercer Círculo o superior, incluidos los sacerdotes que cumplen los requisitos. La [[Concordia|Concord]] se niega a registrar a los suyos. La disputa sigue sin resolverse."
+     "La magia del Tercer Círculo en adelante hace resonar la Krysta del mundo como una campana golpeada. Lanzarla en las tierras del Consejo exige un [[Mandato|Writ]] del Registro Arcano. Las [[Pequeñas Artes|Small Ways]] y los conjuros del Primer y el Segundo Círculo no necesitan Mandato. Los anillos de cobre acreditan los círculos de maestría certificados; el Mandato autoriza la práctica regulada.",
+     "Cada Día de la Carta, el Registro sortea los Árbitros del año entre los lanzadores registrados de Tercer Círculo o superior. El servicio alcanza a todos los oficios, incluidos los sacerdotes registrados. La [[Concordia|Concord]] se niega a registrar a sus lanzadores, y el pulso entre las dos instituciones está a la vista de todos.",
+     "El Mandato es una licencia para el conjuro, además del anillo."
     ]
    },
    {
     "title": "En las islas",
     "paragraphs": [
-     "La Krysta registrada es legal y cara. El [[vidrio oscuro|dark glass]], la Krysta sin registrar, circula por otros canales.",
-     "Alguien caza a practicantes sin licencia entre la niebla de Ventoro. La Universidad niega que exista ese funcionario."
+     "El Registro Arcano de la Universidad nació de la Guerra del Ascendente, en 105 EC, cuando el ejército de magos del Archimago Eldric Morvane estuvo a punto de llegar a Ventoro.",
+     "La Concordia se niega a registrar a sus lanzadores. La disputa sigue sin resolverse.",
+     "La Krysta registrada es legal y cara; el [[vidrio oscuro|dark glass]] sin registrar no es ninguna de las dos cosas.",
+     "Alguien caza a lanzadores sin licencia entre la niebla de Ventoro. La Universidad dice que ese funcionario no existe."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Registrador existe. Es un hombre alto de gris que visita de noche los sótanos de la Universidad, y la Universidad niega que haya venido nunca a la ciudad.” (se oye en el Corazón Central)",
+     "“Los Bajíos Dorados ahora brillan de noche, aunque la marea esté baja. La Concordia dice que es una bendición. El Registro dice que es un incendio.” (se oye en el Corazón Central)",
+     "“Las terrazas de Bastión del Sol cultivan una hoja clara de la que el Registro compra hasta la última hoja, y nunca han dejado que nadie la pruebe.” (un recolector del Gremio de las Terrazas)"
     ]
    },
    {
