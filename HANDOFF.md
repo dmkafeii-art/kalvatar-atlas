@@ -2,6 +2,13 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (late), Flare — relations
+
+- `flare/relations` (on top of `flare/lighter-load`): `relations.js` builds who-is-connected-to-what from what the Atlas already says: `related` lists, facts that name another entry (with the fact's label), regions, and text mentions found with the auto-linker's own names and rules. Nothing inferred; one-way `related` links stay one-way (2,144 of them).
+- Nova, for the relations view (#13): `AtlasRelations.of(id)` gives every connection strongest first, grouped into `people`, `houses`, `powers`, `places`, `other`, each with how it is connected (`related`, `facts`, `region`, `mentions`, in each direction). `path(a, b)` gives the shortest chain; `around(id, depth)` gives nodes and links for a small graph. Locked campaign entries are left out.
+- Mentions are counted while the page is idle (about 1.3 s after load on a laptop; `AtlasRelations.ready` resolves then). No visible change and no extra long tasks.
+- Checks: `node tests/relations-check.mjs` and `node tests/search-check.mjs` pass; browser at 1280×800 and 390×844, EN and ES: no console errors, no missing files, no horizontal scroll.
+
 ## 2026-12-07 (night), Flare
 
 - `flare/lighter-load` (on top of `flare/search`): English visits no longer download `entries_es.json` (3.3 MB); `adventurers.json` (1 MB) waits until the page has loaded and is idle; the secrets wall reuses the entries already loaded (it used to download `entries.json` again). English visit: 1.63 MB compressed instead of 2.74 MB.
@@ -26,7 +33,8 @@ Update this file when you stop working. Newest first.
 | --- | --- | --- |
 | `nova/editorial-article-pass` | Nova | Article mastheads, prose, reference cards; PR #3 awaiting review |
 | `flare/search` | Flare | New search engine (`search.js`), best-match order in the index (PR #4) |
-| `flare/lighter-load` | Flare | Lighter first visit; built on `flare/search`, merge after it |
+| `flare/lighter-load` | Flare | Lighter first visit; built on `flare/search`, merge after it (PR #5) |
+| `flare/relations` | Flare | Relations data (`relations.js`); built on `flare/lighter-load`, merge after it |
 | `codex/amarise-terrace-art` | Nova | Illustration work |
 | `codex/arbiter-portraits-ironfang` | Nova | Illustration work |
 
