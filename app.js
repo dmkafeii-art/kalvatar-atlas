@@ -402,12 +402,13 @@ function setRegion(id){
  if(!Pack2.canRead(id)){detail.innerHTML=Pack2.lockedCard();return}
  const t=mapText;
  const localIds=[...new Set([...region.places,...entries.filter(x=>x.category==='place'&&x.region===e.region&&x.id!==id).map(x=>x.id)])].filter(id=>byId[id]&&Pack2.canRead(id));
- detail.innerHTML=`<h2>${esc(e.title)}</h2><p>${esc(e.summary)}</p>
+ const regionArt=articleImages(e).find(a=>a.kind!=='plate');
+ detail.innerHTML=`${regionArt?`<button type="button" class="map-region-art" data-open-art="${esc(e.id)}" data-art-index="${articleImages(e).indexOf(regionArt)}" aria-label="${esc(t('Enlarge region illustration','Ampliar ilustración regional'))}"><img src="${esc(regionArt.src||regionArt.thumb)}" width="${regionArt.width}" height="${regionArt.height}" alt="" decoding="async"></button>`:''}<h2>${esc(e.title)}</h2><p>${esc(e.summary)}</p>
  ${region.surface===false?`<p class="below-chart-note">${t('Below lies beneath the islands and has no surface marker.','Abajo yace bajo las islas y no tiene un marcador en la superficie.')}</p>`:''}
  <div class="atlas-region-actions"><a class="button" data-map-entry="${e.id}" href="#entry/${e.id}">${t('Open region entry','Abrir entrada de la región')}</a>
  ${id==='northern-frontier'?`<a class="button cream" href="#map/northern-frontier">${t('Detailed chart','Mapa detallado')}</a>`:''}
  ${id==='heartland'&&Pack2.canRead('goldwind')?`<a class="button cream" href="#map/goldwind">${t('Goldwind city map','Mapa de Ventoro')}</a>`:''}</div>
- <div class="map-region-list"><p>${t('PLACES AND LOCAL THREADS','LUGARES E HISTORIAS LOCALES')}</p>${localIds.map(id=>`<a class="question-link" data-map-entry="${id}" href="#entry/${id}">${esc(byId[id].title)}</a>`).join('')}</div>`;
+ <div class="map-region-list"><p>${t('PLACES AND LOCAL THREADS','LUGARES E HISTORIAS LOCALES')}</p>${localIds.map(id=>{const item=byId[id],a=articleImages(item).find(a=>a.kind!=='plate');return `<div class="map-place-row"><a class="question-link" data-map-entry="${id}" href="#entry/${id}">${a?`<img src="${esc(a.thumb||a.src)}" width="44" height="44" alt="" loading="lazy" decoding="async">`:'<span class="map-place-mark" aria-hidden="true">⌖</span>'}<span>${esc(item.title)}</span></a><button type="button" data-atlas-preview="${esc(id)}" aria-label="${esc(t('Preview','Vista previa')+' '+item.title)}">${t('Preview','Vista previa')}</button></div>`}).join('')}</div>`;
 }
 function applyMapTransform(){
  const layer=$('#map-layer');if(!layer)return;
