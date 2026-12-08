@@ -1,0 +1,18 @@
+/* Compact soundtrack controls, available on every route. */
+.atlas-soundtrack{position:fixed;z-index:40;bottom:max(14px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right));display:flex;gap:2px;align-items:stretch;color:var(--ux-ink);background:var(--ux-surface);border:1px solid var(--ux-gold);border-radius:5px;box-shadow:0 3px 18px #0003;font-size:12px}
+.ost-toggle,.ost-details>summary,.ost-next{min-height:44px;background:var(--ux-surface);color:var(--ux-ink);border:0;cursor:pointer;font:inherit}
+.ost-toggle{display:flex;align-items:center;gap:8px;padding:8px 12px;font-weight:650}
+.ost-icon{font-size:20px;color:var(--ux-gold)}
+.ost-details>summary{display:grid;place-items:center;min-width:44px;border-left:1px solid var(--ux-line);list-style:none;font-size:19px}
+.ost-details>summary::-webkit-details-marker{display:none}
+.ost-panel{position:absolute;bottom:calc(100% + 8px);right:0;width:min(300px,calc(100vw - 28px));padding:15px;background:var(--ux-surface);color:var(--ux-ink);border:1px solid var(--ux-gold);box-shadow:0 5px 25px #0004;border-radius:5px}
+.ost-heading{font-size:10px;font-weight:650;letter-spacing:.08em;color:var(--ux-muted);margin:0 0 8px}
+.ost-track{display:block;font:600 23px/1.1 var(--ux-serif)}
+.ost-state{color:var(--ux-muted);font-size:12px;margin:6px 0 10px}
+.ost-controls{display:grid;gap:8px}
+.ost-next{border:1px solid var(--ux-line);background:var(--ux-row);border-radius:3px}
+.ost-next:disabled{opacity:.6;cursor:default}
+.ost-volume-label{display:grid;gap:3px;color:var(--ux-ink)}
+.ost-volume-label input{width:100%;min-height:44px;accent-color:var(--ux-gold)}
+.atlas-soundtrack :focus-visible{outline:2px solid var(--ux-gold);outline-offset:2px}
+@media(max-width:600px){.atlas-soundtrack{bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right))}.ost-toggle{padding:7px 10px}}
