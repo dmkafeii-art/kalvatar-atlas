@@ -31,7 +31,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 13 | Relations view, interactive timeline, heraldry gallery, bestiary cards | **Diagram, chain finder, chronology and illustrated catalogue implemented in main — browser checks pending for diagram; dedicated heraldry gallery pending** |
 | 15 | Recover existing house art and expose it in the catalogue | **Done: ten banners on main.** Nine noble houses (Alastor, Vanris, Varselis, Vol Kaern, Faust, Blackstrand, Pelagar, Holst, Kaldmark) and House Ostrel, whose entry was written for it at Kafeii's request. |
 
-| 17 | Original regional soundtrack | **In progress — Nova: playback and audio handoff** |
+| 17 | Original regional soundtrack | **Engine integrated on main; four audio assets and activation manifest await upload — Nova/Flare** |
 
 ## Decisions for Kafeii
 
