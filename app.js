@@ -568,6 +568,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "therroc-vol-kohrhal": ["folk", "Therroc Vol Kohr’Hal sits on the Sun-Throne in an ornate crown and robes.", "Therroc Vol Kohr’Hal ocupa el Trono Solar con una corona de rayos y un manto bordado.", "therroc-vol-kohrhal-solar-crown-v2"],
+ "liora-of-the-open-heart": ["scenes", "Two friends share a laugh beside their friendship knot at the harbor.", "Dos amigas ríen en el puerto, con su nudo de amistad sobre el banco.", "liora-harbor-friendship-knot-v3"],
+ "tholmar-the-star-wake": ["scenes", "A lighthouse guides a sailing ship along a rocky coast at night.", "Un faro guía a un velero junto a una costa rocosa de noche.", "tholmar-midnight-beacon-v1"],
+ "veshanna-the-two-faced": ["scenes", "A copper coin hangs in the air above Veshanna’s altar at Stillwater.", "Una moneda de cobre flota sobre el altar de Veshanna en Stillwater.", "veshanna-stillwater-floating-coin-v1"],
  "asim-kelu-manutar": ["folk", "Asim Kelu Manutar sits beside his hammock beneath the Helder’s hull in dry dock.", "Asim Kelu Manutar se sienta junto a su hamaca bajo el casco del Helder en el dique seco.", "asim-kelu-manutar-helder-dry-dock-v1"],
  "odessa-braith": ["folk", "Odessa Braith wears her polished Sigil beside a Goldwind printing press.", "Odessa Braith luce su Sigilo pulido junto a una imprenta de Ventoro.", "odessa-braith-goldwind-press-v1"],
  "halvenir-the-reaper-of-grain": ["scenes", "The last sheaf is left standing for Halvenir as a storm approaches the coast.", "La última gavilla queda en pie para Halvenir mientras una tormenta se acerca a la costa.", "halvenir-last-sheaf-v1"],
