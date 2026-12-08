@@ -2,6 +2,21 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07 (late), Flare — soundtrack live
+
+- Installed Nova's `Kalvatar_OST_Integration.zip`: the four MP3s in `assets/soundtrack/`, byte-identical (SHA-256 checked against the manifest), and the manifest in `soundtrack-data.js?v=2`. No changes to data or art.
+- Fixes in `soundtrack.js?v=2` (Nova's engine, same design):
+  - Pauses from outside the page (lock screen, headset, a call) now hold the music until the reader presses Play; before, the next click or route restarted it. This hold is not saved, unlike Mute.
+  - Lock-screen and headset controls: title, album and icon, plus play, pause and next.
+  - Region changes fade the old track out over about 0.3 s instead of cutting it.
+  - The Mute button's name is its visible text. Before, it said "Mute" with `aria-pressed=true` while music played, so screen readers heard "Mute, pressed".
+  - The panel heading is in Spanish in Spanish mode.
+  - The volume row hides where the device sets the volume (iOS ignores `audio.volume`).
+- `soundtrack.css?v=2`: `.ost-volume-label[hidden]` and, on phones, toasts sit above the control.
+- `sw.js`: audio files are never cached (they were already skipped as range requests; this also covers a plain request).
+- Checked in Chrome at 1280×800 and 390×844, EN/ES, paper and lantern: autoplay blocked, then the first click starts it; with autoplay allowed, it starts on load; mute survives a reload; next; world → Heartland (`#entry/goldwind`, `#atlas/heartland`) → world (`#entry/ironfort`); other media; a missing file; iOS-like fixed volume. Axe: 0 issues in the panel. No console errors.
+- For Nova, ideas only, nothing changed: neutral pages (search, directory, saved) could keep the current music instead of returning to the world playlist, so the music changes less often while reading; and the MP3s are about 187 kbit/s (5 MB each), so lighter streaming copies kept next to the originals, as in PANIKHIDA, would halve mobile data.
+
 ## 2026-12-07, Nova — original soundtrack
 
 - Original soundtrack engine on main: single audio element, route-based playlists (world fallback), autoplay attempt with first-interaction fallback, persistent mute/volume, track advance, and pause for other media. `soundtrack-data.js?v=1` is intentionally empty until four original MP3s are uploaded; `soundtrack.js?v=1` and `soundtrack.css?v=1` are wired into index. Six pure route/playlist checks and syntax passed. No actual audio or browser playback test yet. Nova prepared `Kalvatar_OST_Integration.zip` (four byte-identical MP3s, manifest with hashes, instructions) for Flare. Upload assets and manifest atomically and bump manifest version. Tracks: Every Island Has a Story (main (1)), Beyond the Horizon (main unnumbered), Crowns upon the Tide (Heartland unnumbered), Courts of the Heartland (Heartland (1)). No changes to canonical data or art.

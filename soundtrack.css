@@ -18,3 +18,7 @@
 @media(max-width:600px){.atlas-soundtrack{bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right))}.ost-toggle{padding:7px 10px}}
 
 .ost-start{min-height:44px;border:1px solid var(--ux-gold);background:var(--ux-row);color:var(--ux-ink);border-radius:3px;cursor:pointer;font:inherit}.ost-start[hidden]{display:none}
+
+/* Flare: the volume row hides where the device sets the volume (iOS); toasts sit above the control on phones. */
+.ost-volume-label[hidden]{display:none}
+@media(max-width:600px){body:has(>.atlas-soundtrack) .toast{bottom:calc(66px + env(safe-area-inset-bottom))}}
