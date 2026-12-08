@@ -2,6 +2,10 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-07, Nova — original soundtrack
+
+- Original soundtrack engine on main: single audio element, route-based playlists (world fallback), autoplay attempt with first-interaction fallback, persistent mute/volume, track advance, and pause for other media. `soundtrack-data.js?v=1` is intentionally empty until four original MP3s are uploaded; `soundtrack.js?v=1` and `soundtrack.css?v=1` are wired into index. Six pure route/playlist checks and syntax passed. No actual audio or browser playback test yet. Nova prepared `Kalvatar_OST_Integration.zip` (four byte-identical MP3s, manifest with hashes, instructions) for Flare. Upload assets and manifest atomically and bump manifest version. Tracks: Every Island Has a Story (main (1)), Beyond the Horizon (main unnumbered), Crowns upon the Tide (Heartland unnumbered), Courts of the Heartland (Heartland (1)). No changes to canonical data or art.
+
 ## 2026-12-07 (night), Flare — House Ostrel entry
 
 - At Kafeii's request, a new entry `house-ostrel` (**Powers & factions**, Northern Frontier): Ostrel is one of the Twelve Flags, a merchant house, not a noble house. Written only from what the Atlas already says (The Twelve Flags' Ostrel section, Ironfort, Council, Mercantile Congress, Black Harbor, House Faust, Trade of the Northern Frontier, Kohr Imperium), in English and Spanish with the Atlas's own Spanish terms. No secrets, no new canon.
