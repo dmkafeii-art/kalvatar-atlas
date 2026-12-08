@@ -45,7 +45,8 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 | `relations.js` | Relations between entries (`AtlasRelations.of`, `path`, `around`, `check`), read-only, built from `related`, facts, regions and text mentions. Check: `node tests/relations-check.mjs` |
 | `world-data.js` | `AtlasTimeline` (dated events from `timeline.json` and facts) and `AtlasMap` (regions, charts, sites, `whereIs`), read-only. Check: `node tests/world-data-check.mjs` |
 | `backup.js` | Save and restore every `kalvatar-…` key in this browser (reading list page) |
-| `sw.js`, `offline.js` | Offline reading (service worker, network first). Never cache-first anything but images and fonts. |
+| `sw.js`, `offline.js` | Offline reading (service worker, network first). Never cache-first anything but images and fonts. Audio is never cached. |
+| `soundtrack.js`, `soundtrack-data.js`, `assets/soundtrack/` | Original soundtrack: one audio element, a playlist per region (`world` when a region has none), mute and volume saved in `kalvatar-soundtrack-v1`. To add a track, put the MP3 in `assets/soundtrack/` unchanged and add its line (with `sha256`) to `soundtrack-data.js`. |
 | `e/`, `es/`, `tools/share-pages.mjs` | Share pages, one per entry and language, for link previews. **After adding or renaming entries, or changing a title, summary or illustration, run `node tools/share-pages.mjs`** (the data check fails until you do). |
 | `tests/` | `data-check.mjs` (EN/ES parity, links, images), `search-check.mjs`, `relations-check.mjs`, `world-data-check.mjs`, `trade-check.mjs`: run them all before pushing data changes |
 | `pack2.js`, `pack3.js` | Spanish, glossary, tours, calendar, music, reading list and more. `entries_es.json` is loaded only in Spanish (or by `Pack2.loadSpanishNames()` when an English search needs it): in English, `Pack2.data.entries_es` starts empty. |

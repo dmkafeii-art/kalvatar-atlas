@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-07
 
+- The original soundtrack plays: two world tracks (Every Island Has a Story, Beyond the Horizon) and two for the Heartland (Crowns upon the Tide, Courts of the Heartland). Music starts on its own where the browser allows it, otherwise on the first tap; the Mute button is always at the bottom right and is remembered. The music fades when you move between regions, pauses for other media and for the phone's own controls, and shows on the lock screen. (Nova's engine, audio installed and tested by Flare)
 - Original soundtrack playback engine with regional playlists and persistent mute added; activation awaits MP3 upload. (Nova)
 
 - New entry: House Ostrel, the Flag that farms the Gate-Tithe at Ironfort, with its banner. Ironfort and The Twelve Flags now link to it. (Flare, at Kafeii's request)

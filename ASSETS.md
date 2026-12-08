@@ -24,6 +24,8 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 | 2026-12-07 | `assets/powers/house-holst-heraldry-recovered-v1-{480,960,1536}.webp` | House Holst's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “House Holst Banner at Goldwind Harbor.png”), approved by Kafeii. Matches the entry's Sigil fact. |
 | 2026-12-07 | `assets/powers/house-kaldmark-heraldry-recovered-v1-{480,960,1536}.webp` | House Kaldmark's main illustration | Recovered heraldry marked “review” in Nova's zip (original: “Bear Skull Banner Over Frosthold.png”), approved by Kafeii. Matches the entry's Sigil fact. |
 | 2026-12-07 | `assets/powers/ostrel-heraldry-recovered-v1-{480,960,1536}.webp` | House Ostrel's main illustration (new entry) | Recovered approved banner from Nova's zip (original: “Ostrel’s Gold-Coin Gate Banner at Ironfort.png”). Matches the Flag in The Twelve Flags. |
+| 2026-12-07 | `assets/soundtrack/every-island-has-a-story.mp3`, `beyond-the-horizon.mp3` | Soundtrack, world playlist (every route without its own music) | Kafeii's original recordings from Nova's `Kalvatar_OST_Integration.zip`, byte-identical (SHA-256 in `soundtrack-data.js`). Source files: main (1) and main (unnumbered). |
+| 2026-12-07 | `assets/soundtrack/crowns-upon-the-tide.mp3`, `courts-of-the-heartland.mp3` | Soundtrack, Heartland playlist (Heartland entries, Goldwind, the Heartland map) | Same package and checks. Source files: Heartland (unnumbered) and Heartland (1). The titles are the names proposed earlier; the files' own tags still carry the old titles. |
 
 ## Audit, 2026-12-07
 

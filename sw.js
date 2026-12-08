@@ -31,6 +31,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(scope) || url.pathname.startsWith(scope + 'munitorum/')) return;
   if (request.headers.has('range')) return;
+  if (/\.(?:mp3|m4a|ogg|opus|wav)$/i.test(url.pathname)) return; // music streams from the network, never into the cache
   const asset = /\.(?:webp|png|jpe?g|gif|svg|woff2?|ttf)$/i.test(url.pathname);
   event.respondWith(asset ? cacheFirst(request) : networkFirst(request));
 });
