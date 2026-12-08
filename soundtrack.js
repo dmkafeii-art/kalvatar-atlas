@@ -24,18 +24,18 @@ function init(){
  let muted=pref.muted===true,region='world',queue=[],index=0,current=null,blocked=false,failed=false,external=null,generation=0;
  const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify({muted,volume:audio.volume}))}catch{}};
  const ui=document.createElement('div');ui.className='atlas-soundtrack';ui.dataset.contentLang='true';
- ui.innerHTML='<button type="button" class="ost-toggle"><span aria-hidden="true" class="ost-icon">♫</span><span class="ost-toggle-label"></span></button><details class="ost-details"><summary aria-label="Soundtrack details" title="Soundtrack">⋯</summary><div class="ost-panel"><p class="ost-heading">KALVATAR / ORIGINAL SOUNDTRACK</p><strong class="ost-track"></strong><p class="ost-state" role="status"></p><div class="ost-controls"><button type="button" class="ost-next"></button><label class="ost-volume-label"><span></span><input type="range" min="0" max="1" step=".05"></label></div></div></details>';
+ ui.innerHTML='<button type="button" class="ost-toggle"><span aria-hidden="true" class="ost-icon">♫</span><span class="ost-toggle-label"></span></button><details class="ost-details"><summary aria-label="Soundtrack details" title="Soundtrack">⋯</summary><div class="ost-panel"><p class="ost-heading">KALVATAR / ORIGINAL SOUNDTRACK</p><strong class="ost-track"></strong><p class="ost-state" role="status"></p><div class="ost-controls"><button type="button" class="ost-start"></button><button type="button" class="ost-next"></button><label class="ost-volume-label"><span></span><input type="range" min="0" max="1" step=".05"></label></div></div></details>';
  document.body.append(ui);
- const toggle=ui.querySelector('.ost-toggle'),label=ui.querySelector('.ost-toggle-label'),state=ui.querySelector('.ost-state'),name=ui.querySelector('.ost-track'),next=ui.querySelector('.ost-next'),volume=ui.querySelector('input'),detail=ui.querySelector('summary');
+ const toggle=ui.querySelector('.ost-toggle'),label=ui.querySelector('.ost-toggle-label'),state=ui.querySelector('.ost-state'),name=ui.querySelector('.ost-track'),next=ui.querySelector('.ost-next'),volume=ui.querySelector('input'),start=ui.querySelector('.ost-start'),detail=ui.querySelector('summary');
  volume.value=String(audio.volume);
  function render(){
   const playing=!audio.paused&&!muted&&!external;
-  label.textContent=playing?t('Mute','Silenciar'):t('Play music','Activar música');
-  toggle.setAttribute('aria-label',label.textContent);toggle.setAttribute('aria-pressed',String(playing));
+  label.textContent=muted?t('Play music','Activar música'):t('Mute','Silenciar');
+  toggle.setAttribute('aria-label',label.textContent);toggle.setAttribute('aria-pressed',String(!muted));
   ui.querySelector('.ost-icon').textContent=playing?'♫':'♪';
   name.textContent=current?.title||t('Original soundtrack','Banda sonora original');
   state.textContent=failed?t('Track unavailable. Try the next track.','Pista no disponible. Prueba la siguiente.'):muted?t('Music silenced','Música silenciada'):external?t('Paused for other media','En pausa por otro contenido'):blocked?t('Tap to start music','Toca para activar la música'):playing?t('Playing','Reproduciendo'):t('Ready','Lista para reproducir');
-  next.textContent=t('Next track','Siguiente pista');next.disabled=queue.length<2;ui.querySelector('.ost-volume-label span').textContent=t('Volume','Volumen');
+  start.textContent=t('Start playback','Iniciar reproducción');start.hidden=!blocked||muted;next.textContent=t('Next track','Siguiente pista');next.disabled=queue.length<2;ui.querySelector('.ost-volume-label span').textContent=t('Volume','Volumen');
   detail.setAttribute('aria-label',t('Soundtrack settings','Ajustes de banda sonora'));detail.title=t('Soundtrack','Banda sonora');
  }
  async function attempt(){
@@ -59,11 +59,11 @@ function init(){
   render();
  }
  toggle.addEventListener('click',()=>{
-  if(!audio.paused&&!muted){muted=true;generation++;audio.pause()}
-  else if(!muted&&external){muted=true;generation++;audio.pause()}
+  if(!muted){muted=true;generation++;audio.pause()}
   else{muted=false;failed=false;blocked=false;attempt()}
   save();render();
  });
+ start.addEventListener('click',()=>{blocked=false;attempt()});
  next.addEventListener('click',()=>select(index+1,!muted));
  volume.addEventListener('input',()=>{audio.volume=Number(volume.value);save()});
  audio.addEventListener('ended',()=>select(index+1));audio.addEventListener('play',render);audio.addEventListener('pause',render);
