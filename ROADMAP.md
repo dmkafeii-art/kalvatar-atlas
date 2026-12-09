@@ -41,6 +41,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 22 | Family trees, creature size comparison, mount and companion finder, and political atlas | **Implemented — Nova** (browser checks passed) |
 
+| 23 | Expeditions: regional itinerary and table handout | **In progress — Nova** |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
