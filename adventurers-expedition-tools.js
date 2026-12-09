@@ -72,7 +72,7 @@ window.KalvatarExpeditionTools=(()=>{
   const pos=a=>[24+(a.x-minX)*82,24+(a.y-minY)*82],w=(maxX-minX)*82+108,h=(maxY-minY)*82+108;
   const coords=new Map(m.rooms.map(a=>[a.id,pos(a)]));
   const lines=m.edges.map(([a,b])=>{const [x,y]=coords.get(a),[u,v]=coords.get(b);return '<path d="M'+(x+30)+' '+(y+30)+'L'+(u+30)+' '+(v+30)+'" stroke="#95836b" stroke-width="15" stroke-linecap="round"/><path d="M'+(x+30)+' '+(y+30)+'L'+(u+30)+' '+(v+30)+'" stroke="#e7dcc2" stroke-width="10"/>'}).join('');
-  const nodes=m.rooms.map(a=>{const [x,y]=coords.get(a),active=a.id===selected,special=a.id===1||reveal&&a.id===m.target;return '<g><rect x="'+x+'" y="'+y+'" width="60" height="60" rx="'+(m.theme==='caves'?13:2)+'" fill="'+(active?'#c8d7ca':special?'#d4c19a':'#f5edd9')+'" stroke="'+(active?'#365b54':'#73664e')+'" stroke-width="'+(active?3:1.5)+'"/><text x="'+(x+30)+'" y="'+(y+35)+'" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#233933">'+a.id+'</text></g>'}).join('');
+  const nodes=m.rooms.map(a=>{const [x,y]=coords.get(a.id),active=a.id===selected,special=a.id===1||reveal&&a.id===m.target;return '<g><rect x="'+x+'" y="'+y+'" width="60" height="60" rx="'+(m.theme==='caves'?13:2)+'" fill="'+(active?'#c8d7ca':special?'#d4c19a':'#f5edd9')+'" stroke="'+(active?'#365b54':'#73664e')+'" stroke-width="'+(active?3:1.5)+'"/><text x="'+(x+30)+'" y="'+(y+35)+'" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#233933">'+a.id+'</text></g>'}).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" class="exp-map-svg"><title>Dungeon map / Mapa de mazmorra</title><rect width="100%" height="100%" fill="#eee4cc"/>'+lines+nodes+'</svg>';
  }
  function renderDungeon(api){
