@@ -241,14 +241,14 @@ window.Adventurers = (() => {
    <h2>${t('Browse by task','Explora por tarea')}</h2><div class="adv-tool-groups">${toolGroups.map(([icon,en,es,tools])=>`<details><summary><span aria-hidden="true">${icon}</span>${t(en,es)}<small>${tools.length}</small></summary><nav aria-label="${t(en,es)}">${tools.map(toolLink).join('')}</nav></details>`).join('')}</div></div>
    <div id="adv-tool-matches" class="adv-tool-matches" aria-live="polite" hidden></div>`);
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('’',"'");
-  const keywords={names:'character roll nombre personaje',folk:'npc pnjs personaje',purse:'budget costs wages rations salvage presupuesto viaje salarios',workshop:'crafting calculator making costs fabricar calculadora',trade:'prices profit calculator precios ganancias',law:'calculator multa delito',black:'slaves slavery slave trade esclavos esclavitud trata de esclavos carga fantasma ghost-cargo'};
+  const keywords={names:'character roll nombre personaje',folk:'npc pnjs personaje',purse:'budget costs wages rations salvage presupuesto viaje salarios',workshop:'crafting calculator making costs fabricar calculadora',trade:'prices profit calculator precios ganancias',law:'calculator multa delito',black:'slaves slavery slave trade esclavos esclavitud trata de esclavos carga fantasma ghost-cargo',contracts:'jobs quest missions rewards encargos trabajo misiones recompensas', 'notice-board':'rumors notices quests rumores anuncios misiones', 'market-stalls':'shops stores inventory tiendas mercado inventario precios', expeditions:'explore travel survey viaje exploración', 'trade-opportunities':'profit arbitrage cargo ganancias comercio',dice:'roll d20 d6 advantage tirada dados ventaja',initiative:'combat turns rounds hp fight combate turnos rondas pg', 'field-notes':'notes saved journal notas diario guardado'};
   $('#adv-tool-search').addEventListener('input',e=>{
    const query=fold(e.target.value.trim());
    $('#adv-tool-browse').hidden=!!query;
    const matches=$('#adv-tool-matches');
    matches.hidden=!query;
    if(!query)return;
-   const found=allTools.filter(tool=>fold(`${tool[2]} ${tool[3]} ${keywords[tool[0]]||''}`).includes(query));
+   const found=allTools.filter(tool=>query.split(/\s+/).every(word=>fold(`${tool[2]} ${tool[3]} ${keywords[tool[0]]||''}`).includes(word)));
    matches.innerHTML=found.length?found.map(toolLink).join(''):`<p>${t('No tools match that search.','No hay herramientas que coincidan.')}</p>`;
   });
  }
@@ -2747,7 +2747,7 @@ window.Adventurers = (() => {
       const f=es=>Array.isArray(p)?p[1]==null?(es?'Desde ':'From ')+format(p[0],es):format(p[0],es)+(es?' a ':' to ')+format(p[1],es):format(p,es);
       return [f(false),f(true)];
     };
-    window.KalvatarFieldkit.render(parts[1],{h,t,frame,sel,data,linkTo,regionName,canSee,titleOf,goods:tradeIndex,regionPair,portPair,pricePair});
+    window.KalvatarFieldkit.render(parts[1],{h,t,frame,sel,data,linkTo,regionName,canSee,titleOf,goods:tradeIndex,regionPair,portPair,pricePair,ports:(enData?.travel||data.travel).ports});
    } else if(parts[1] === 'traits') renderTraits(parts[2]); else if(parts[1] === 'workshop') renderWorkshop(); else if(parts[1] === 'downtime') renderDowntime(); else if(parts[1] === 'side-quests') renderSide(); else if(parts[1] === 'treasure') renderTreasure(); else if(parts[1] === 'sigil') renderSigil(); else if(parts[1] === 'travel') renderTravel(); else if(parts[1] === 'sea') renderSea(); else if(parts[1] === 'hall') renderHall(); else if(parts[1] === 'wanted') renderWanted(); else if(parts[1] === 'coinsday') renderCoinsday(); else if(parts[1] === 'black-market') renderBlack(); else if(parts[1] === 'law') renderLaw(); else if(parts[1] === 'games') renderGames(); else if(parts[1] === 'almanac') renderAlmanac(); else if(parts[1] === 'trade') renderTrade(); else if(parts[1] === 'purse') renderPurse(); else if(parts[1] === 'folk') renderFolk(); else if(parts[1] === 'tavern') renderTavern(); else if(parts[1] === 'encounters') renderEncounters(); else if(parts[1] === 'names') renderNames(); else renderToolHub();
   };
   if(data || failed) draw(); else {frame('hub', `<p class="adv-hint">${t('Loading…', 'Cargando…')}</p>`); load().then(draw);}
