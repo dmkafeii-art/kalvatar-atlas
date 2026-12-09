@@ -1,0 +1,7 @@
+/* Nova: merchant accounts and contract records. Atlas palette; no fixed desktop widths. */
+.merchant-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 20px}
+.merchant-kpis>div{padding:12px;border:1px solid var(--line);border-radius:3px;background:var(--white);min-width:0}
+.merchant-kpis small,.merchant-kpis strong{display:block}.merchant-kpis small{font:12px/1.4 var(--sans);color:var(--muted);margin-bottom:6px}.merchant-kpis strong{font:20px/1.3 var(--serif);overflow-wrap:anywhere}
+.merchant-table{overflow-x:auto;margin:12px 0}.merchant-table table{border-collapse:collapse;width:100%;font:15px/1.5 var(--serif)}.merchant-table th,.merchant-table td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:middle}.merchant-table th{font:12px/1.4 var(--sans);color:var(--muted)}.merchant-table td:nth-child(2){min-width:100px}.merchant-table td small{display:block;font:12px/1.4 var(--sans);color:var(--muted)}.merchant-table td:last-child{text-align:right}
+.merchant-contract{border:1px solid var(--line);padding:14px;margin:12px 0;border-radius:3px}.merchant-contract h3{font:normal 23px/1.3 var(--serif);overflow-wrap:anywhere;margin:0 0 8px}.merchant-contract p{font:15px/1.5 var(--serif);overflow-wrap:anywhere}.merchant-tools button{min-height:38px}
+@media(max-width:420px){.merchant-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.merchant-kpis>div{padding:9px}.merchant-kpis strong{font-size:17px}.merchant-table td{font-size:13px}}
