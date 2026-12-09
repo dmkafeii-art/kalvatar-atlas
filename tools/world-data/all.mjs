@@ -1,12 +1,14 @@
 import { buildHouses, vocab as houseVocab } from './houses.mjs';
 import { buildBestiary, vocab as beastVocab } from './bestiary.mjs';
 import { buildPlaces, vocab as placeVocab } from './places.mjs';
+import { buildEconomy, vocab as econVocab } from './economy.mjs';
 
 export function buildAll() {
   const audit = [];
   const houses = buildHouses(audit);
   const beasts = buildBestiary();
   const carto = buildPlaces();
+  const econ = buildEconomy();
   return {
     'houses.json': {
       schema: 1,
@@ -36,6 +38,15 @@ export function buildAll() {
       },
       vocab: placeVocab,
       ...carto,
+    },
+    'economy.json': {
+      schema: 1,
+      about: {
+        en: 'Economy audit of Kalvatar, built from the published Atlas: coins, the Price List, every coin amount written in the entries (with its sentence in both languages), wages, fees and tolls, the trade catalogue’s documented quotes against its marked estimates, consistency checks, and gaps for Kafeii. Amounts are in Bits (1 Tide = 10, 1 Anchor = 100, 1 Orsal = 1,000).',
+        es: 'Auditoría económica de Kalvatar, construida con el Atlas publicado: monedas, la Lista de precios, cada importe escrito en las entradas (con su frase en ambos idiomas), salarios, tasas y peajes, las cotizaciones documentadas del catálogo de comercio frente a sus estimaciones marcadas, comprobaciones de coherencia y huecos para Kafeii. Los importes van en Olas (1 Marea = 10, 1 Ancla = 100, 1 Orsal = 1.000).',
+      },
+      vocab: econVocab,
+      ...econ,
     },
   };
 }
