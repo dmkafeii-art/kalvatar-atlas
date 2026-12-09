@@ -528,6 +528,8 @@ function markCurrentBreadcrumb(){
 function route(){
  const parts=location.hash.slice(1).split('/');const view=parts[0];closeMenu();if($('#illustration-dialog').open)$('#illustration-dialog').close();if($('#search-dialog').open)$('#search-dialog').close();
  if(Pack2.customRoute(view,parts)){}
+ else if(view==='bestiary'&&window.AtlasFieldGuides){window.AtlasFieldGuides.render('creature')}
+ else if(view==='house-ledger'&&window.AtlasFieldGuides){window.AtlasFieldGuides.render('houses')}
  else if(view==='entry'){renderArticle(parts[1]);document.title=(Pack2.canRead(parts[1])?byId[parts[1]]?.title||'Uncharted':'Uncharted')+' | Kalvatar'}
  else if(view==='rumors'){Pack2.renderRumorsFor(parts[1]);document.title='Rumors | Kalvatar'}
  else if(view==='timeline'){renderTimeline();document.title='Timeline | Kalvatar'}
@@ -540,7 +542,7 @@ function route(){
  else if(view==='search'){let query='';try{query=decodeURIComponent(parts.slice(1).join('/'))}catch(e){}renderDirectory('all',query);document.title='Search | Kalvatar'}
  else if(!view){renderHome();document.title='Kalvatar | The Living Atlas'}else{renderNotFound();document.title='Uncharted | Kalvatar'}
  markCurrentBreadcrumb();
- window.scrollTo({top:0,behavior:'instant'});$('#content').focus({preventScroll:true});Pack2.afterRoute();focusMappedDistrict(parts);syncArticleToc();if(view==='entry')window.AtlasExplore?.mount(parts[1]);if(view==='timeline')window.AtlasChronicle?.mount();
+ window.scrollTo({top:0,behavior:'instant'});$('#content').focus({preventScroll:true});Pack2.afterRoute();focusMappedDistrict(parts);syncArticleToc();if(view==='entry')window.AtlasExplore?.mount(parts[1]);if(view==='timeline')window.AtlasChronicle?.mount();window.AtlasFieldGuides?.mount(view,parts);
 }
 function syncArticleToc(){
  const links=[...document.querySelectorAll('.article-toc [data-scroll-to]')];
