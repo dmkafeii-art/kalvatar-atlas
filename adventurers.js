@@ -177,6 +177,8 @@ window.Adventurers = (() => {
   ["◈", "Law & black market", "Ley y mercado negro", [["law", "#adventurers/law", "Law and fines", "Ley y multas"], ["black", "#adventurers/black-market", "Black market", "Mercado negro"], ["wanted", "#adventurers/wanted", "Most Wanted", "Los más buscados"]]],
  ];
  if(window.KalvatarFieldkit)toolGroups.push(['✧','Field kit','Kit de campo',window.KalvatarFieldkit.tools]);
+ if(window.KalvatarExpeditionTools)toolGroups.push(['◇','Party & exploration','Grupo y exploración',window.KalvatarExpeditionTools.tools]);
+ if(window.KalvatarMerchantTools)toolGroups.push(['▤','Businesses & contracts','Negocios y contratos',window.KalvatarMerchantTools.tools]);
  const allTools=toolGroups.flatMap(group=>group[3]);
  const toolLabel=tool=>t(tool[2],tool[3]);
  const toolLink=tool=>`<a href="${tool[1]}">${h(toolLabel(tool))}</a>`;
@@ -230,6 +232,19 @@ window.Adventurers = (() => {
    const tool=tools.find(tool=>tool[0]===id);
    return `<a href="${tool[1]}"><span aria-hidden="true">${icon}</span><strong>${h(toolLabel(tool))}</strong><small>${t(en,es)}</small></a>`;
   };
+  const tableCards=[
+   ['dungeon','drowned-colonnade','Sketch a site to explore','Traza un lugar por explorar'],
+   ['party','soldiers-rest','Keep the party’s shared records','Lleva los registros del grupo'],
+   ['initiative','hunters-citadel','Run turns, rounds and hit points','Controla turnos, rondas y puntos de golpe'],
+   ['trade-opportunities','goldwind','Find documented price differences','Encuentra diferencias de precios documentadas'],
+   ['merchant-ledger','reckoners-hall','Manage enterprise accounts and payroll','Administra las cuentas y la nómina del negocio'],
+   ['contract-journal','ironfort','Track jobs and agreed rewards','Lleva los encargos y las recompensas acordadas']
+  ].flatMap(([id,artId,en,es])=>{
+   const tool=allTools.find(x=>x[0]===id);if(!tool)return [];
+   const e=canSee(artId)?atlasById()[artId]:null;
+   const art=e?.illustration?.thumb||e?.gallery?.find(a=>a.kind!=='plate')?.thumb;
+   return ['<a class="exp-tool-card" href="'+h(tool[1])+'">'+(art?'<img src="'+h(art)+'" alt="" loading="lazy" decoding="async" width="120" height="90">':'<span class="exp-tool-icon" aria-hidden="true">✧</span>')+'<span><strong>'+h(toolLabel(tool))+'</strong><small>'+h(t(en,es))+'</small></span><span aria-hidden="true">↗</span></a>'];
+  }).join('');
   frame('hub',`<p class="adv-lead">${t('Tools for characters, voyages and life between adventures.','Herramientas para personajes, viajes y la vida entre aventuras.')}</p>
    <label class="adv-tool-search"><span aria-hidden="true">⌕</span><input id="adv-tool-search" type="search" aria-label="${t('Find a tool','Busca una herramienta')}" placeholder="${t('Find a tool…','Busca una herramienta…')}"></label>
    <div id="adv-tool-browse">
@@ -238,10 +253,11 @@ window.Adventurers = (() => {
    <h2>${t('Quick access','Acceso rápido')}</h2><div class="adv-quick">
     ${quickIds.map(quick).join('')}
    </div><div class="atlas-ornament" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+   ${tableCards?`<h2>${t('At the table','En la mesa')}</h2><div class="exp-tool-grid">${tableCards}</div>`:''}
    <h2>${t('Browse by task','Explora por tarea')}</h2><div class="adv-tool-groups">${toolGroups.map(([icon,en,es,tools])=>`<details><summary><span aria-hidden="true">${icon}</span>${t(en,es)}<small>${tools.length}</small></summary><nav aria-label="${t(en,es)}">${tools.map(toolLink).join('')}</nav></details>`).join('')}</div></div>
    <div id="adv-tool-matches" class="adv-tool-matches" aria-live="polite" hidden></div>`);
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('’',"'");
-  const keywords={names:'character roll nombre personaje',folk:'npc pnjs personaje',purse:'budget costs wages rations salvage presupuesto viaje salarios',workshop:'crafting calculator making costs fabricar calculadora',trade:'prices profit calculator precios ganancias',law:'calculator multa delito',black:'slaves slavery slave trade esclavos esclavitud trata de esclavos carga fantasma ghost-cargo',contracts:'jobs quest missions rewards encargos trabajo misiones recompensas', 'notice-board':'rumors notices quests rumores anuncios misiones', 'market-stalls':'shops stores inventory tiendas mercado inventario precios', expeditions:'explore travel survey viaje exploración', 'trade-opportunities':'profit arbitrage cargo ganancias comercio',dice:'roll d20 d6 advantage tirada dados ventaja',initiative:'combat turns rounds hp fight combate turnos rondas pg', 'field-notes':'notes saved journal notas diario guardado'};
+  const keywords={names:'character roll nombre personaje',folk:'npc pnjs personaje',purse:'budget costs wages rations salvage presupuesto viaje salarios',workshop:'crafting calculator making costs fabricar calculadora',trade:'prices profit calculator precios ganancias',law:'calculator multa delito',black:'slaves slavery slave trade esclavos esclavitud trata de esclavos carga fantasma ghost-cargo',contracts:'jobs quest missions rewards encargos trabajo misiones recompensas', 'notice-board':'rumors notices quests rumores anuncios misiones', 'market-stalls':'shops stores inventory tiendas mercado inventario precios', expeditions:'explore travel survey viaje exploración', 'trade-opportunities':'profit arbitrage cargo ganancias comercio',dice:'roll d20 d6 advantage tirada dados ventaja',initiative:'combat turns rounds hp fight combate turnos rondas pg', 'field-notes':'notes saved journal notas diario guardado',dungeon:'map dungeon cave ruins shipwreck rooms seed mapa mazmorra cueva ruinas naufragio salas semilla',party:'group inventory supplies treasury loot split grupo inventario suministros tesorería botín reparto','merchant-ledger':'business shop tavern property wages accounting profit negocio tienda taberna propiedad salarios contabilidad beneficio','contract-journal':'accepted quests jobs rewards deadlines misiones encargos recompensas plazos'};
   $('#adv-tool-search').addEventListener('input',e=>{
    const query=fold(e.target.value.trim());
    $('#adv-tool-browse').hidden=!!query;
@@ -2739,7 +2755,11 @@ window.Adventurers = (() => {
     activeToolRoute=requested;
     applyToolContext(parts[1],new URLSearchParams(query));
    }
-   if(window.KalvatarFieldkit?.tools.some(tool=>tool[0]===parts[1])) {
+   if(window.KalvatarMerchantTools?.tools.some(tool=>tool[0]===parts[1])) {
+    window.KalvatarMerchantTools.render(parts[1],{h,t,frame,sel,canSee});
+   } else if(window.KalvatarExpeditionTools?.tools.some(tool=>tool[0]===parts[1])) {
+    window.KalvatarExpeditionTools.render(parts[1],{h,t,frame,sel});
+   } else if(window.KalvatarFieldkit?.tools.some(tool=>tool[0]===parts[1])) {
     const regionPair=id=>{const en=data.regions[id]?.name||id;return [en,data.es?.[en]||en]};
     const portPair=id=>{const en=(enData?.travel||data.travel).ports.find(p=>p.id===id)?.name||id;return [en,data.es?.[en]||en]};
     const pricePair=p=>{
