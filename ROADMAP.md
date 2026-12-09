@@ -23,6 +23,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 18 | **World data expansion, P1: noble houses** (members, kinship, seats, allies, rivals, heraldry, bannermen; confirmed vs rumour vs unknown; EN/ES) | **Done (data) — Flare** | `data/houses.json`: 21 houses, 92 people, 26 kinship lines, 32 unnamed kin, 7 ties, 95 bannermen, 124 rumours, every value with its source. `node tests/houses-check.mjs`. Open questions in `data/REVIEW.md`. |
 | 19 | **World data expansion, P2: bestiary** (habitats, size, type, regions, keeping, uses, materials; gaps and inconsistencies apart) | **Done (data) — Flare** | `data/bestiary.json`: 85 creatures, 84 parsed stat blocks (all pass the arithmetic check), habitats and regions, keeping, 11 mounts, 14 draught beasts, 13 with products, prices; 70 gaps and 2 inconsistencies apart. `node tests/bestiary-check.mjs`. |
 | 20 | World data expansion, P3–P5: cartography inventory, regional adventurer tables, economy audit | **Next — Flare** | P3 starts from the places with no entry listed in `data/REVIEW.md`. |
+| 21 | **Shared campaign ledger: offline safety, review and server plan** | **Review done — Flare; deployment and signed-in tests with Nova** | `sw.js` never keeps signed-in data; `tests/ledger-check.mjs`; findings, test plan and API plan in `CAMPAIGN-LEDGER.md`. |
 
 ## Look and exploration (Nova)
 
