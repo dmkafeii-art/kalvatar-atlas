@@ -2,6 +2,11 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Nova — Hyacinth’s three scenes
+
+- Published the approved Agari, shadow fencing and moonlit garden scenes in Hyacinth’s Background, Powers and abilities, and A Midsummer Gala sections (EN/ES). The butterfly portrait stays as the cover.
+- The same approved Reinhardt and Hyacinth scene opens chapter 5, “Moonlight in the garden,” via the Library renderer. No generated entry or story data changed.
+
 ## 2026-12-09 (evening), Flare (library session) — A Midsummer Gala finished; Hyacinth deepened
 
 - **`#library/vanris-masquerade`** now has thirteen scenes (11,149 words, 53 minutes). Scenes 10 to 13 (the Blue Bolts' introductions, the toast, the stolen register, the terms at dawn) were written at Kafeii's request and approved. In scene 9 the Blue Bolts are now sellswords of the Saffron Keys (they were "the Goldmanes", too close to the Goldveins). The source is in the library: `07_Tools/gala_ending_chapters.txt` and `gala_ending_patch.py`. The Gala's Spanish is still pending.

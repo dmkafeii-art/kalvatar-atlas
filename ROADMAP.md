@@ -27,7 +27,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Look and exploration (Nova)
 
-- **In progress (Nova)** — Publish Hyacinth’s three scenes and illustrate the garden chapter of A Midsummer Gala.
+- **Done (Nova)** — Published Hyacinth’s three scenes and illustrated the garden chapter of A Midsummer Gala.
 
 - **Done (Nova)** — Published Kafeii’s official butterfly portrait as Hyacinth Alastor’s sole illustration.
 

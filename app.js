@@ -863,6 +863,11 @@ const entryIllustrations = {
  "house-ostrel": ["powers", "The gate-arch and gold coin of House Ostrel.", "El arco de puerta y la moneda de oro de la Casa Ostrel.", "ostrel-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
 };
 const galleryScenes = {
+ "hyacinth-alastor": [
+  ["hyacinth-agari-rose-garden-v1", "With Agari", "Con Agari", "Hyacinth and Agari share a smile in the gardens of the Rose House.", "Hyacinth y Agari se sonríen en los jardines de la Casa Rosa.", {directory: "folk"}],
+  ["hyacinth-shadow-fencing-v1", "Shadow fencing", "Esgrima de sombras", "A thin veil of shadow follows Hyacinth’s blade as she practices in the courtyard.", "Un fino velo de sombra sigue la hoja de Hyacinth mientras practica en el patio.", {directory: "folk"}],
+  ["hyacinth-reinhardt-moonlit-garden-v1", "Moonlight in the garden", "Luz de luna en el jardín", "Hyacinth walks barefoot with Reinhardt through the Floating Pavilion garden while a shadow carries her shoes.", "Hyacinth camina descalza con Reinhardt por el jardín del Pabellón Flotante mientras una sombra lleva sus zapatos.", {directory: "folk"}]
+ ],
  "lysandra-vellune": [["amarise-vellune-terrace", "Under the Goldwind awning", "Bajo el toldo de Ventoro", "Amarise gives instructions to a scribe while seated on a shaded terrace.", "Amarise da instrucciones a un escriba desde una terraza a la sombra.", {"directory":"folk","presentation":"gallery"}]],
  "packthumb": [["loadback-painterly-v5", "Tammoks on the caravan trail", "Tammoks en la ruta de las caravanas", "Two herbivorous pack saurians carry balanced baggage on a jungle caravan trail beside their guide.", "Dos saurios herbívoros de carga llevan alforjas equilibradas por la selva junto a su guía.", {"directory": "creatures", "presentation": "gallery"}]],
  "house-starborn": [["highspire-painterly-v2", "A night at Highspire", "Una noche en Highspire", "Astronomers work inside a Highspire observatory as an Aethyn glides past beneath Valtaire and Ciel.", "Los astrónomos trabajan en un observatorio de Highspire mientras un Aethyn planea ante Valtaire y Ciel.", {width:1536,height:1024,presentation:"gallery"}]],
@@ -910,6 +915,11 @@ const galleryScenes = {
 
 // Use the exact English section titles from the build, before Pack2 localizes entries.
 const gallerySectionTitles = {
+ "hyacinth-alastor": {
+  "hyacinth-agari-rose-garden-v1": "Background",
+  "hyacinth-shadow-fencing-v1": "Powers and abilities",
+  "hyacinth-reinhardt-moonlit-garden-v1": "A Midsummer Gala"
+ },
  "arbiters": {"hall-of-threads-approved-v1":"The Hall of Threads"},
  'house-wingate': {"henrietta-wingate-approved-v1": "The Wingates", "evangeline-wingate-approved-v1": "The Wingates", "edmond-wingate-approved-v1": "The Wingates"},
  'aethyn': {'highspire-painterly-v2':'High places'},
@@ -999,6 +1009,8 @@ function addFishbreadEntry(input, spanish) {
 }
 function applyEntryIllustrations(entries) {
  for (const entry of entries) {
+  const [directory, caption, captionEs, filename = entry.id, options = {}] = entryIllustrations[entry.id] ?? [];
+  if (options.replaceGallery) entry.gallery = [];
   const placements = new Map();
   for (const [filename, title] of Object.entries(gallerySectionTitles[entry.id] ?? {})) {
    const index = entry.sections.findIndex(section => section.title === title);
@@ -1021,10 +1033,7 @@ function applyEntryIllustrations(entries) {
    if(existing===-1)gallery.push(scene);
    else gallery[existing]=scene;
   }
-  const illustration = entryIllustrations[entry.id];
-  if (!illustration) continue;
-  const [directory, caption, captionEs, filename = entry.id, options = {}] = illustration;
-  if (options.replaceGallery) entry.gallery = [];
+  if (!directory) continue;
   const base = `assets/${directory}/${filename}`;
   entry.illustration = {
    thumb: base + '-480.webp', src: base + '-960.webp', full: base + '-1536.webp',

@@ -80,6 +80,14 @@ window.AtlasLibrary = (() => {
   const scene = book.id === 'krakens-maw' && mawChapterArt[chapter.id];
   const prose = chapterProse(chapter);
   const existing = chapterFigure(chapter.illustration);
+  if (book.id === 'vanris-masquerade' && chapter.id === 'chapter-5') {
+   const caption = 'Hyacinth walks barefoot through the Floating Pavilion garden with Reinhardt, her shoes carried by a shadow.';
+   return existing + chapterFigure({
+    src: 'assets/folk/hyacinth-reinhardt-moonlit-garden-v1-960.webp',
+    alt: caption,
+    caption
+   }) + prose;
+  }
   if(!scene) return existing + prose;
   const [filename, caption] = scene;
   const figure = chapterFigure({src: `assets/history/maw-chronicle-${filename}-960.webp`, alt: caption, caption});
