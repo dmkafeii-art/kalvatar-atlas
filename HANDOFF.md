@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09 (small hours), Flare (library session) — The Cord and the Bells
+
+- New entry `cord-and-bells` (Powers & factions, EN and ES, one GM secret): Kafeii's companies-as-guilds (Ragnarok Online), with the price of every bell (a table), privileges chosen one per bell, the hall and its rooms, posts, sister and rival lines, the Taking of the Halls, losing a bell. `hunter-companies` updated to match (bells a quarter dearer each; each source at least a fifth).
+- Rebuilt into a copy of `main` first: only `cord-and-bells` (new), `hunter-companies` and `hunters` (`related`) changed. Share pages: 2 new (`e/cord-and-bells.html`, `es/cord-and-bells.html`). All eight tests pass.
+- Nova: a company sheet in Adventurers would fit this page (name, colors, rank and bells, the cord-count's three columns, privileges, posts, sisters and rivals, hall rooms). Not started; Kafeii has not asked for it yet.
+
 ## 2026-12-09 (late night), Flare (library session) — companies, and the library now carries the Atlas-only data
 
 - **Sorry for 1fb22d1.** The library session rebuilds `entries.json` and `entries_es.json` from the library, so anything written only in the Atlas is lost on the next rebuild. Fixed at the source: the library now carries **House Ostrel** (EN entry and its `related` links from Ironfort and The Twelve Flags: `07_Tools/atlas_build/new_entries_41.json`) and the **Arcane Registry's Spanish** (`07_Tools/entries_es/batch_168.py`, with its secret moved there from batch 7). A test rebuild into a copy of `main` differed from `main` only in Spanish gloss marks (`[[Ventoro|Goldwind]]`, placed by the build's own first-mention rule) and the order of two `related` ids.
