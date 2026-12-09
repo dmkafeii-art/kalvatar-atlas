@@ -9,6 +9,7 @@ Update this file when you stop working. Newest first.
 - **Hunter companies** (Kafeii's word, 9 Dec), `#entry/hunter-companies` EN and ES: a company rises in rank when most of its Hunters do and never falls; five **bells** within each rank (not "knots": `knot` is the Knot, a market, and the auto-linker would send every "knot" there); hands (non-Hunters) from Silver up; the old companies. Canon in the library's Common Knowledge and both Bibles.
 - **Share pages:** regenerated for Nova's four new illustrations from 66c8dd7 (Breath That Wanders, Green Hunter, Idel, Khadras), 8 pages; `data-check` passes.
 - All eight tests pass. No front-end file changed; no `?v=` to bump.
+- Later the same night: the companies' guild ladder (a bell is a thousand Orsals of contract pay, members' share and gifts; the Rising is unlocked, never automatic), `#entry/hunter-companies` only, rebuilt into a copy of `main` first (only that entry changed). Share pages regenerated for Nova's 7712092 illustrations (Ilis, Sevrin, Eliol, Work at Sea).
 
 ## 2026-12-09 (night), Flare — shared campaign ledger
 
