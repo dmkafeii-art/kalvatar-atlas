@@ -231,6 +231,17 @@ window.Adventurers = (() => {
    const tool=tools.find(tool=>tool[0]===id);
    return `<a href="${tool[1]}"><span aria-hidden="true">${icon}</span><strong>${h(toolLabel(tool))}</strong><small>${t(en,es)}</small></a>`;
   };
+  const tableCards=[
+   ['dungeon','drowned-colonnade','Sketch a site to explore','Traza un lugar por explorar'],
+   ['party','soldiers-rest','Keep the party’s shared records','Lleva los registros del grupo'],
+   ['initiative','hunters-citadel','Run turns, rounds and hit points','Controla turnos, rondas y puntos de golpe'],
+   ['trade-opportunities','goldwind','Find documented price differences','Encuentra diferencias de precios documentadas']
+  ].flatMap(([id,artId,en,es])=>{
+   const tool=allTools.find(x=>x[0]===id);if(!tool)return [];
+   const e=canSee(artId)?atlasById()[artId]:null;
+   const art=e?.illustration?.thumb||e?.gallery?.find(a=>a.kind!=='plate')?.thumb;
+   return ['<a class="exp-tool-card" href="'+h(tool[1])+'">'+(art?'<img src="'+h(art)+'" alt="" loading="lazy" decoding="async" width="120" height="90">':'<span class="exp-tool-icon" aria-hidden="true">✧</span>')+'<span><strong>'+h(toolLabel(tool))+'</strong><small>'+h(t(en,es))+'</small></span><span aria-hidden="true">↗</span></a>'];
+  }).join('');
   frame('hub',`<p class="adv-lead">${t('Tools for characters, voyages and life between adventures.','Herramientas para personajes, viajes y la vida entre aventuras.')}</p>
    <label class="adv-tool-search"><span aria-hidden="true">⌕</span><input id="adv-tool-search" type="search" aria-label="${t('Find a tool','Busca una herramienta')}" placeholder="${t('Find a tool…','Busca una herramienta…')}"></label>
    <div id="adv-tool-browse">
@@ -239,6 +250,7 @@ window.Adventurers = (() => {
    <h2>${t('Quick access','Acceso rápido')}</h2><div class="adv-quick">
     ${quickIds.map(quick).join('')}
    </div><div class="atlas-ornament" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+   ${tableCards?`<h2>${t('At the table','En la mesa')}</h2><div class="exp-tool-grid">${tableCards}</div>`:''}
    <h2>${t('Browse by task','Explora por tarea')}</h2><div class="adv-tool-groups">${toolGroups.map(([icon,en,es,tools])=>`<details><summary><span aria-hidden="true">${icon}</span>${t(en,es)}<small>${tools.length}</small></summary><nav aria-label="${t(en,es)}">${tools.map(toolLink).join('')}</nav></details>`).join('')}</div></div>
    <div id="adv-tool-matches" class="adv-tool-matches" aria-live="polite" hidden></div>`);
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('’',"'");
