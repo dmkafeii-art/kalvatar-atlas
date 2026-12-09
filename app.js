@@ -571,6 +571,7 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "hyacinth-alastor": ["folk", "Hyacinth raises her hand to a lavender butterfly among the roses of the Rose House.", "Hyacinth levanta la mano hacia una mariposa lila entre los rosales de la Casa Rosa.", "hyacinth-butterfly-official-v1", {replaceGallery: true}],
  "ilis": ["scenes", "A family plants a tree to celebrate a birth in honor of Ilis.", "Una familia planta un árbol en honor a Ilis para celebrar un nacimiento.", "ilis-birth-tree"],
  "sevrin-the-chainbreaker": ["scenes", "A freed man hangs his broken iron collar by the door.", "Un hombre libre cuelga su antiguo collar de hierro, ya roto, junto a la puerta.", "sevrin-broken-collar"],
  "eliol": ["scenes", "An apprentice studies a star chart during the Registry’s copper examinations.", "Una aprendiz estudia una carta celeste durante los exámenes de cobre del Registro.", "eliol-copper-examination"],
@@ -862,7 +863,6 @@ const entryIllustrations = {
  "house-ostrel": ["powers", "The gate-arch and gold coin of House Ostrel.", "El arco de puerta y la moneda de oro de la Casa Ostrel.", "ostrel-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
 };
 const galleryScenes = {
- "hyacinth-alastor": [["hyacinth-rose-house-garden-v1", "The Pink Lady in the gardens", "La Dama Rosa en los jardines", "Hyacinth stands among the roses of the Rose House, wearing her crimson butterfly cloak with her sword at her side.", "Hyacinth está entre las rosas de la Casa Rosa, con su capa carmesí de mariposas y la espada al cinto.", {directory:"folk", presentation:"gallery"}]],
  "lysandra-vellune": [["amarise-vellune-terrace", "Under the Goldwind awning", "Bajo el toldo de Ventoro", "Amarise gives instructions to a scribe while seated on a shaded terrace.", "Amarise da instrucciones a un escriba desde una terraza a la sombra.", {"directory":"folk","presentation":"gallery"}]],
  "packthumb": [["loadback-painterly-v5", "Tammoks on the caravan trail", "Tammoks en la ruta de las caravanas", "Two herbivorous pack saurians carry balanced baggage on a jungle caravan trail beside their guide.", "Dos saurios herbívoros de carga llevan alforjas equilibradas por la selva junto a su guía.", {"directory": "creatures", "presentation": "gallery"}]],
  "house-starborn": [["highspire-painterly-v2", "A night at Highspire", "Una noche en Highspire", "Astronomers work inside a Highspire observatory as an Aethyn glides past beneath Valtaire and Ciel.", "Los astrónomos trabajan en un observatorio de Highspire mientras un Aethyn planea ante Valtaire y Ciel.", {width:1536,height:1024,presentation:"gallery"}]],
@@ -937,7 +937,6 @@ const gallerySectionTitles = {
  'brigid-thane': {'admiralty-high-command-painterly-v2':'The Cerulean Vanguard'},
  'edran-holst': {'admiralty-high-command-painterly-v2':'The shoreward command'},
  'admiral-thulissa': {'trident-through-the-line-painterly-v1':'On the Dread Sovereign'},
- 'hyacinth-alastor': {'hyacinth-vesna-ride-v1':'Vesna, her prized Songcrest'},
  'songcrest': {'hyacinth-vesna-ride-v1':'Vesna'},
  'radan-sunmere': {'lysandra-radan-harbor-debate-v1':'Amarise knew him before'},
  'lysandra-vellune': {'lysandra-radan-harbor-debate-v1':'An assignment she tried to change'},
@@ -1025,6 +1024,7 @@ function applyEntryIllustrations(entries) {
   const illustration = entryIllustrations[entry.id];
   if (!illustration) continue;
   const [directory, caption, captionEs, filename = entry.id, options = {}] = illustration;
+  if (options.replaceGallery) entry.gallery = [];
   const base = `assets/${directory}/${filename}`;
   entry.illustration = {
    thumb: base + '-480.webp', src: base + '-960.webp', full: base + '-1536.webp',

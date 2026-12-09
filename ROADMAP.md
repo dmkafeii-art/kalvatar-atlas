@@ -27,7 +27,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Look and exploration (Nova)
 
-- **In progress (Nova)** — Publish Kafeii’s official butterfly portrait as Hyacinth Alastor’s sole illustration.
+- **Done (Nova)** — Published Kafeii’s official butterfly portrait as Hyacinth Alastor’s sole illustration.
 
 | # | Task | Status |
 | --- | --- | --- |

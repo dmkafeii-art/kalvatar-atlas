@@ -2,6 +2,10 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Nova — Official Hyacinth illustration
+
+- Kafeii selected `hyacinth-butterfly-official-v1` as Hyacinth Alastor’s sole illustration. The app-level art override clears the older gallery in her entry. Vesna’s illustration remains in the Songcrest entry. The EN/ES share previews use the official portrait.
+
 ## 2026-12-09, Nova — Expeditions
 
 - `#adventurers/expeditions` builds a local session handout with ordered places across regions, notes, and selected published creatures, mounts, and rumours. The world map opens the planner in the selected region. The existing procedural generator is still available at `#adventurers/expedition-ideas`.
