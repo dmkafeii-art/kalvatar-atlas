@@ -49883,11 +49883,15 @@
    ],
    [
     "Rank",
-    "rises with its Hunters, and never falls"
+    "never falls; rising is earned, not given"
    ],
    [
     "Bells",
-    "five in each rank"
+    "five in each rank, a thousand Orsals each"
+   ],
+   [
+    "A bell needs",
+    "contract pay, the members’ share, and gifts"
    ],
    [
     "Hands",
@@ -49920,12 +49924,35 @@
     ]
    },
    {
-    "title": "Rank, bells and hands",
+    "title": "Rank and bells",
     "paragraphs": [
-     "A company has a rank. It signs Bronze, and it rises when most of its Hunters hold the next rank: Silver, then Gold. A company never falls. Once it has reached a rank it keeps it, however many new Bronzes it signs afterward, so an old Gold company can be mostly fresh faces and still fly Gold.",
-     "Within each rank a company climbs by **bells**, from the first to the fifth, the way a fighter climbs the grades of a school. The Chronicler hangs each bell on the company’s cord, the braided cord under its colors in the Lodge where it signed, when the Ledger shows the company has earned it: contracts kept, deeds done, a name the Lodge can’t ignore. A company that rises in rank starts again at one bell, and an old company’s cord is heard before it is seen. Nobody calls a Gold company of one bell anything but Gold.",
-     "Rank and bells are worth more than pride. The higher a company stands, the more the Hunters give it: first pick of the board, sealed contracts, berths and beds at the Lodges, credit with the Quartermaster, and, at the top, an iron of its own to give each year. A Bronze company is Hunters and nobody else.",
-     "From Silver up, a company can sign **hands**: people who are not Hunters but belong to the company all the same. Crew and gunners, cooks and quartermasters, a shipwright, a surgeon, a scholar who never misses a voyage, an ally the company owes its life to. Hands sign their own line under the company’s name, and from that day they are as much the company as anyone on it."
+     "A company has a rank. It signs Bronze, with an empty cord, and it never falls: once it has reached a rank it keeps it, however many new Bronzes it signs afterward, so an old Gold company can be full of fresh faces and still fly Gold.",
+     "Within each rank a company climbs five **bells**, the way a fighter climbs the grades of a school. The bells are of the company’s metal (bronze on a Bronze company’s cord, silver on a Silver’s, gold on a Gold’s), and the Chronicler hangs each one on the company’s cord, the braided cord under its colors in the Lodge where it signed. An old company’s cord is heard before it is seen.",
+     "Rank and bells are worth more than pride. The higher a company stands, the more the Hunters give it: first pick of the board, sealed contracts, berths and beds at the Lodges, credit with the Quartermaster, and, at the top, an iron of its own to give each year."
+    ]
+   },
+   {
+    "title": "Filling the cord",
+    "paragraphs": [
+     "A bell is a thousand Orsals in the company’s cord-count, the column the Chronicler keeps beside its line in the Ledger. Three things fill it, and a bell rings only when all three have gone into it, each at least a tenth of it: no company can buy a bell, work one up alone, or tax its own members up the cord."
+    ],
+    "list": [
+     "**Deeds.** The pay of every contract the company keeps counts in full: a contract worth fifty Orsals puts fifty on the count. The company keeps the money; the count only measures the work. A Bronze company hunting goat-killers fills its cord slowly, and a Gold company that brings down a four-hundred-Orsal monster hears its bells come by the season.",
+     "**The share of the cord.** What the members pay into the company’s chest from their own purses, at the rate the articles set for each post. It counts as it is paid in.",
+     "**Gifts.** Donations to the company, in coin or in kind: a sponsor’s purse, a patron’s gift, a rare thing given to the hall. The Chronicler weighs each at its worth."
+    ]
+   },
+   {
+    "title": "The Rising",
+    "paragraphs": [
+     "Rising is never automatic. When most of a company’s Hunters hold the next rank, the company has earned the right to try, and nothing more. It still has to fill its cord: five bells in its present rank, then one more, the bell of the Rising, filled the same way as the others.",
+     "When it rings, the Chronicler cuts the old bells from the cord in front of the whole company and ties on a single bell of the new metal. The captain takes the old ones home to the hall, and the old companies keep every bell they ever cut, in a row above the door."
+    ]
+   },
+   {
+    "title": "Hands",
+    "paragraphs": [
+     "A Bronze company is Hunters and nobody else. From Silver up, a company can sign **hands**: people who are not Hunters but belong to the company all the same. Crew and gunners, cooks and quartermasters, a shipwright, a surgeon, a scholar who never misses a voyage, an ally the company owes its life to. Hands sign their own line under the company’s name, and from that day they are as much the company as anyone on it."
     ],
     "list": [
      "**A hand wears the colors,** on the back like anyone. No sigil, and no curse to go with one.",

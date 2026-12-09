@@ -49323,11 +49323,15 @@
    ],
    [
     "Rango",
-    "sube con sus [[Cazadores|Hunters]], y nunca baja"
+    "nunca baja; subir se gana, no se regala"
    ],
    [
     "Campanas",
-    "cinco en cada rango"
+    "cinco en cada rango, mil [[Orsales|Orsals]] cada una"
+   ],
+   [
+    "Una campana pide",
+    "paga de contratos, la parte de los miembros y regalos"
    ],
    [
     "Brazos",
@@ -49343,7 +49347,7 @@
     "title": "Firmar la línea",
     "paragraphs": [
      "Una compañía se hace en una Logia. Sus miembros firman una línea en el [[Libro de Hazañas|Ledger of Deeds]] del Cronista, bajo un nombre, y desde ese día el Libro registra sus hazañas juntas.",
-     "La compañía elige su propio nombre, y el Libro guarda uno solo de cada uno: las [[Alas Doradas|Golden Wings]], la [[Estela Dorada|Gilded Wake]]. Un nombre no se puede tomar mientras su línea siga viva, y una línea sigue viva mientras haya un Cazador firmado en ella. Una compañía puede firmar Cazadores nuevos en su línea, así que un nombre puede sobrevivir a todos los que lo fundaron."
+     "La compañía elige su propio nombre, y el Libro guarda uno solo de cada uno: las [[Alas Doradas|Golden Wings]], la [[Estela Dorada|Gilded Wake]]. Un nombre no se puede tomar mientras su línea siga viva, y una línea sigue viva mientras haya un Cazador firmado en ella. Una compañía puede firmar [[Cazadores|Hunters]] nuevos en su línea, así que un nombre puede sobrevivir a todos los que lo fundaron."
     ]
    },
    {
@@ -49360,12 +49364,35 @@
     ]
    },
    {
-    "title": "El rango, las campanas y los brazos",
+    "title": "El rango y las campanas",
     "paragraphs": [
-     "Una compañía tiene rango. Firma de Bronce, y sube cuando la mayoría de sus Cazadores tiene el rango siguiente: Plata, y después Oro. Una compañía nunca baja. Una vez que llegó a un rango se queda con él, aunque después firme a todos los Bronces que quiera, así que una compañía vieja de Oro puede estar llena de caras nuevas y seguir luciendo el Oro.",
-     "Dentro de cada rango, una compañía sube por **campanas**, de la primera a la quinta, como un luchador sube los grados de una escuela. El Cronista cuelga cada campana en el cordón de la compañía, el cordón trenzado bajo sus colores en la Logia donde firmó, cuando el Libro muestra que se la ganó: contratos cumplidos, hazañas hechas, un nombre que la Logia no puede ignorar. Una compañía que sube de rango empieza otra vez con una campana, y el cordón de una compañía vieja se oye antes de verse. Nadie le dice a una compañía de Oro de una campana otra cosa que de Oro.",
-     "El rango y las campanas valen más que el orgullo. Entre más arriba está una compañía, más le dan los Cazadores: la primera elección del tablón, contratos sellados, amarraderos y camas en las Logias, crédito con el [[Intendente|Quartermaster]] y, arriba de todo, un hierro propio para dar cada año. Una compañía de Bronce es de Cazadores y de nadie más.",
-     "Desde Plata, una compañía puede firmar **brazos**: gente que no es Cazadora pero que es de la compañía igual. Tripulantes y artilleros, cocineros e intendentes, un carpintero de ribera, un cirujano, una erudita que no se pierde un viaje, un aliado al que la compañía le debe la vida. Los brazos firman su propia línea bajo el nombre de la compañía, y desde ese día son tan de la compañía como cualquiera."
+     "Una compañía tiene rango. Firma de Bronce, con el cordón vacío, y nunca baja: una vez que llegó a un rango se queda con él, aunque después firme a todos los Bronces que quiera, así que una compañía vieja de Oro puede estar llena de caras nuevas y seguir luciendo el Oro.",
+     "Dentro de cada rango, una compañía sube cinco **campanas**, como un luchador sube los grados de una escuela. Las campanas son del metal de la compañía (de bronce en el cordón de una compañía de Bronce, de plata en el de una de Plata, de oro en el de una de Oro), y el Cronista cuelga cada una en el cordón de la compañía, el cordón trenzado bajo sus colores en la Logia donde firmó. El cordón de una compañía vieja se oye antes de verse.",
+     "El rango y las campanas valen más que el orgullo. Entre más arriba está una compañía, más le dan los Cazadores: la primera elección del tablón, contratos sellados, amarraderos y camas en las Logias, crédito con el [[Intendente|Quartermaster]] y, arriba de todo, un hierro propio para dar cada año."
+    ]
+   },
+   {
+    "title": "Llenar el cordón",
+    "paragraphs": [
+     "Una campana son mil Orsales en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. Tres cosas la llenan, y una campana solo suena cuando las tres entraron en ella, cada una por lo menos con una décima parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros."
+    ],
+    "list": [
+     "**Hazañas.** La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Orsales pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Orsales oye llegar sus campanas por temporada.",
+     "**La parte del cordón.** Lo que los miembros pagan al cofre de la compañía de su propia bolsa, según la tasa que los artículos fijan para cada puesto. Cuenta conforme entra.",
+     "**Regalos.** Donaciones a la compañía, en moneda o en especie: la bolsa de un patrocinador, el regalo de un mecenas, una cosa rara dada al salón. El Cronista pesa cada una por lo que vale."
+    ]
+   },
+   {
+    "title": "El Ascenso",
+    "paragraphs": [
+     "Subir de rango nunca es automático. Cuando la mayoría de los Cazadores de una compañía tiene el rango siguiente, la compañía se ganó el derecho de intentarlo, y nada más. Todavía tiene que llenar su cordón: cinco campanas en su rango de ahora y después una más, la campana del Ascenso, que se llena igual que las demás.",
+     "Cuando suena, el Cronista corta las campanas viejas del cordón frente a toda la compañía y ata una sola campana del metal nuevo. El capitán se lleva las viejas al salón, y las compañías viejas guardan cada campana que alguna vez les cortaron, en fila sobre la puerta."
+    ]
+   },
+   {
+    "title": "Los brazos",
+    "paragraphs": [
+     "Una compañía de Bronce es de Cazadores y de nadie más. Desde Plata, una compañía puede firmar **brazos**: gente que no es Cazadora pero que es de la compañía igual. Tripulantes y artilleros, cocineros e intendentes, un carpintero de ribera, un cirujano, una erudita que no se pierde un viaje, un aliado al que la compañía le debe la vida. Los brazos firman su propia línea bajo el nombre de la compañía, y desde ese día son tan de la compañía como cualquiera."
     ],
     "list": [
      "**Un brazo lleva los colores,** en la espalda como cualquiera. Sin sello, y sin la maldición que viene con uno.",
