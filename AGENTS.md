@@ -47,8 +47,9 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 | `backup.js` | Save and restore every `kalvatar-…` key in this browser (reading list page) |
 | `sw.js`, `offline.js` | Offline reading (service worker, network first). Never cache-first anything but images and fonts. Audio is never cached. |
 | `soundtrack.js`, `soundtrack-data.js`, `assets/soundtrack/` | Original soundtrack: one audio element, a playlist per region (`world` when a region has none), mute and volume saved in `kalvatar-soundtrack-v1`. To add a track, put the MP3 in `assets/soundtrack/` unchanged and add its line (with `sha256`) to `soundtrack-data.js`. |
+| `data/`, `tools/world-data/` | Structured world data built from the published entries: `data/houses.json`, `data/bestiary.json` (schema in `data/README.md`, open questions in `data/REVIEW.md`). Rebuild with `node tools/world-data/build.mjs` after changing entries or stat blocks; people, kinship and creature uses read by hand are in `tools/world-data/houses-people.mjs` and `bestiary-uses.mjs`. Checks: `node tests/houses-check.mjs`, `node tests/bestiary-check.mjs`. |
 | `e/`, `es/`, `tools/share-pages.mjs` | Share pages, one per entry and language, for link previews. **After adding or renaming entries, or changing a title, summary or illustration, run `node tools/share-pages.mjs`** (the data check fails until you do). |
-| `tests/` | `data-check.mjs` (EN/ES parity, links, images), `search-check.mjs`, `relations-check.mjs`, `world-data-check.mjs`, `trade-check.mjs`: run them all before pushing data changes |
+| `tests/` | `data-check.mjs` (EN/ES parity, links, images), `search-check.mjs`, `relations-check.mjs`, `world-data-check.mjs`, `trade-check.mjs`, `houses-check.mjs`, `bestiary-check.mjs`: run them all before pushing data changes |
 | `pack2.js`, `pack3.js` | Spanish, glossary, tours, calendar, music, reading list and more. `entries_es.json` is loaded only in Spanish (or by `Pack2.loadSpanishNames()` when an English search needs it): in English, `Pack2.data.entries_es` starts empty. |
 | `welcome.js` | Landing screen |
 | `secrets.js` | Game Master secrets wall and counter |

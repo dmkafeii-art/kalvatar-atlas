@@ -2,6 +2,41 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Flare — world data: noble houses and bestiary
+
+Kafeii's brief: strengthen the world data (houses, bestiary, then cartography, adventurer tables, economy) without touching Nova's front end. Done: P1 and P2 as data; no front-end file changed.
+
+- **New files.**
+  - `data/houses.json` (21 houses) and `data/bestiary.json` (85 creatures), built by `node tools/world-data/build.mjs` from the published entries, `statblocks.json`, the rumour lists and the trade catalogue.
+  - Read by hand: `tools/world-data/houses-people.mjs` (people, kinship, unnamed kin, ties) and `bestiary-uses.mjs` (ridden, draught, products).
+  - Schema: `data/README.md`. Open questions and gaps: `data/REVIEW.md`.
+  - Checks: `tests/houses-check.mjs`, `tests/bestiary-check.mjs`.
+- **Rules followed.**
+  - Every value points to its source (`house-faust#/sections/7/paragraphs/5`), and the same pointer works in `entries_es.json`.
+  - Text is `{en, es}` from the two published versions; code labels are in `vocab`. Stat blocks stay English, as the Atlas publishes them.
+  - Nothing is inferred from surnames: people listed together are "family" until a sentence states the kinship (Lucan of Silverthorn is not Lucan Alastor).
+  - Statuses: `confirmed`, `rumor`, `unknown` / `not-named`; gaps and inconsistencies are kept apart.
+- **Houses.** Facts with links to houses, places and powers; heir status; places whose facts say the house holds them; 92 people (17 with their own entry); 26 kinship lines; 32 unnamed kin (Gavriel's three sons…); 7 ties between houses; 95 bannermen and orders; 124 rumours; the rank group from The Noble Houses overview.
+- **Bestiary.**
+  - From the entries: habitats, places and regions, keeping, trust, gift and work in both languages, 11 mounts, 14 draught beasts, 13 creatures with products, stated prices, matching trade goods, rumours.
+  - From the stat blocks: all 84 parsed. They pass a 2024 arithmetic check (XP and proficiency by challenge rating, modifiers, Hit Points and hit die by size, Constitution bonus, Initiative, Passive Perception, attacks, damage), and the test proves the check catches planted mistakes.
+  - Apart: 70 gaps and 2 inconsistencies (two Spanish sections shorter than the English).
+- **Checks.**
+  - Both new tests pass: data up to date, 1,487 references readable in both languages, every person named in the passages they cite in both languages, every kinship line with a passage naming both people, every use and product written in its source in both languages, no half-translated value.
+  - Every run of eight words was compared with the 3,116 Game Master secret passages: no match that is not also public.
+  - The five older tests pass.
+- **Share pages.** `tests/data-check.mjs` was failing on main: Nova's new art for eight entries (Quiet Door, Liora, Tholmar, Veshanna, Trade of the Icy Expanse…) had not been carried into the share pages. Regenerated with `node tools/share-pages.mjs` (16 pages); it passes again.
+- **For Nova.**
+  - `atlas-field-guides.js` can read `data/houses.json` (members, kinship, `heir.status`, `unknown`) and `data/bestiary.json` (`habitat.regions`, `mount`, `draught`, `products`, `sections.keeping`) instead of parsing facts.
+  - Labels are in each file's `vocab`.
+  - Nothing is wired into the app; that part is yours.
+- **For Kafeii:** questions in `data/REVIEW.md`:
+  - heirs for fifteen houses;
+  - kinship the text suggests but never states (Faust, Emberheart, Starborn, Varselis, Vol Kaern, Alastor…);
+  - places named as seats with no entry;
+  - whether the Coral Courts are the Coral Kingdoms.
+- **Next (P3–P5):** cartography inventory, regional adventurer tables, economy audit.
+
 ## 2026-12-07 (late), Flare — soundtrack live
 
 - Installed Nova's `Kalvatar_OST_Integration.zip`: the four MP3s in `assets/soundtrack/`, byte-identical (SHA-256 checked against the manifest), and the manifest in `soundtrack-data.js?v=2`. No changes to data or art.
