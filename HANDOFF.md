@@ -2,6 +2,14 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Nova — family trees and field guide tools
+
+- Implemented by Nova with Kafeii’s approval to publish to `main`.
+- `#house-ledger` shows sourced, confirmed family branches, including counts of unnamed relatives. `#house-ledger/politics` filters allies, rivals, seats and holdings, and house ties, with links to the existing regional charts. Reported ties retain their rumour status.
+- `#bestiary/size` compares up to three published stat block size categories, including creature variants. `#bestiary/finder` filters documented mounts, companions and draught animals by habitat and stat block movement. Field notes carry the existing Atlas passages on keeping and trust.
+- `atlas-field-guides.js?v=3` and `atlas-field-guides.css?v=3`. No changes to generated data, canonical entries, map data or artwork. Merchant Simulator integration awaits the economy audit schema.
+- Chromium checks at 1280×800 and 390×844 in EN/ES and day/lantern, including filters, source links, horizontal comparison scrolling and focus restoration. Axe reported no WCAG A/AA violations in the four tools tested on desktop and mobile. All eight repository checks pass.
+
 ## 2026-12-09 (small hours), Flare (library session) — The Cord and the Bells
 
 - New entry `cord-and-bells` (Powers & factions, EN and ES, one GM secret): Kafeii's companies-as-guilds (Ragnarok Online), with the price of every bell (a table), privileges chosen one per bell, the hall and its rooms, posts, sister and rival lines, the Taking of the Halls, losing a bell. `hunter-companies` updated to match (bells a quarter dearer each; each source at least a fifth).
