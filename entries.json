@@ -613,8 +613,7 @@
    "hunters",
    "council",
    "coinage",
-   "long-war",
-   "house-ostrel"
+   "long-war"
   ],
   "illustration": {
    "src": "assets/scenes/ironfort-painterly-v2-960.webp",
@@ -19322,130 +19321,7 @@
    "jakupur",
    "saltreach",
    "sister-smoke",
-   "spire-floor",
-   "house-ostrel"
-  ],
-  "translations": {
-   "es": "complete"
-  }
- },
- {
-  "id": "house-ostrel",
-  "title": "House Ostrel",
-  "category": "power",
-  "region": "Northern Frontier",
-  "subtitle": "The Scale at the Gate",
-  "summary": "The Scale at the Gate: one of the Twelve Flags, the house that farms the Gate-Tithe at Ironfort, weighs everything that passes to or from Assios, and changes imperial gold for Council coin.",
-  "sections": [
-   {
-    "title": "The house",
-    "paragraphs": [
-     "House Ostrel is one of the Twelve Flags. From the Tithe-House at Ironfort it farms the Gate-Tithe, paying the Council a fixed sum and keeping whatever it collects beyond that; it runs the Ironfort scale-tables, where kohrvals and continental silver become Council coin; and it imports continental steel, wine, books, and Free City firearms.",
-     "Its flag is an iron-grey gate-arch with a gold coin in the keystone, on black. Its motto is “Nothing Passes Unweighed.”"
-    ]
-   },
-   {
-    "title": "The Gate-Tithe",
-    "paragraphs": [
-     "Monopolies and tolls are the Council’s to give, and the Gate-Tithe is Ostrel’s: a tenth of everything entering or leaving for Assios, one Tide in every Anchor, collected under Council contract. It made Ironfort rich and Black Harbor necessary.",
-     "The Tithe-Mistress gathers it with a clerk’s care and a garrison’s weight behind her. Through the Gate, and the tithe-house House Ostrel runs on the Council’s behalf, the islands trade with the continent’s war."
-    ]
-   },
-   {
-    "title": "The scale-tables",
-    "paragraphs": [
-     "The kohrval is imperial gold, stamped with the Sun-Throne, heavier than an Anchor, worth eleven Tides by weight, and rimmed WEAKNESS IS A CHOICE. At the Ironfort scale-tables it changes for ten, and Ostrel keeps the difference: one of the quieter reasons House Ostrel is rich."
-    ]
-   },
-   {
-    "title": "The family",
-    "list": [
-     "**Maren Ostrel**, Tithe-Mistress of Ironfort, head of the house.",
-     "**Aldous Ostrel**, her brother, master of the scale-tables.",
-     "**Hedric Ostrel**, her son, who reads more Returned Crown pamphlets than is wise for a tithe-farmer’s heir."
-    ]
-   },
-   {
-    "title": "Friends and rivals",
-    "list": [
-     "**House Faust.** The Council pays half the Bastion garrison, and pays it late. When it is late, the Ostrel bond of Ironfort pays the soldiers on credit, and the Council pays Ostrel later still. House Aubrel, the garrison’s paymasters, keeps the Faust accounts with Ostrel.",
-     "**Vantrey.** Ostrel tithes what Vantrey ships north, and the two houses audit each other with a thoroughness that is almost affection.",
-     "**Black Harbor.** House Ostrel counts Black Harbor’s smugglers as its rivals, and they return the compliment."
-    ]
-   },
-   {
-    "title": "As the quays tell it",
-    "paragraphs": [
-     "At Ironfort the tithe-house opens with the morning gun. The continental ships come in under Wakefort’s guns and tie up at the tithe-quay, where Ostrel’s clerks weigh everything, the scale-tables change kohrvals for Anchors at ten Tides, and the Faust officers in the coffee-house above the quay count every ship and every passenger."
-    ]
-   },
-   {
-    "title": "Rumors",
-    "paragraphs": [
-     "“There was an imperial kohrval in the Bastion pay-chest last winter. House Faust wants to know how it got there. House Ostrel wants it forgotten.” (an Aubrel clerk)"
-    ]
-   },
-   {
-    "title": "At the table",
-    "paragraphs": [
-     "An imperial kohrval has turned up in the Bastion garrison’s pay-chest, and nobody in Bastion has been north of the Gate."
-    ]
-   }
-  ],
-  "facts": [
-   [
-    "Known as",
-    "the Scale at the Gate"
-   ],
-   [
-    "Kind",
-    "a merchant house, one of the Twelve Flags"
-   ],
-   [
-    "Flag",
-    "an iron-grey gate-arch with a gold coin in the keystone, on black"
-   ],
-   [
-    "Motto",
-    "“Nothing Passes Unweighed.”"
-   ],
-   [
-    "Head",
-    "Maren Ostrel, Tithe-Mistress of Ironfort"
-   ],
-   [
-    "Seat",
-    "the Tithe-House, Ironfort"
-   ],
-   [
-    "Trade",
-    "the Gate-Tithe on everything to and from Assios; the Ironfort scale-tables; continental steel, wine, books, and Free City firearms"
-   ],
-   [
-    "Granted by",
-    "the Council, which farms the Gate-Tithe to Ostrel for a fixed sum"
-   ],
-   [
-    "Rivals",
-    "Black Harbor’s smugglers"
-   ]
-  ],
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [
-   "Ostrel",
-   "the Ostrel bond",
-   "Ostrel bond"
-  ],
-  "related": [
-   "ironfort",
-   "twelve-flags",
-   "northern-frontier",
-   "council",
-   "trade-of-the-northern-frontier",
-   "house-faust",
-   "black-harbor",
-   "kohr-imperium",
-   "mercantile-congress"
+   "spire-floor"
   ],
   "translations": {
    "es": "complete"
@@ -49974,7 +49850,7 @@
   "category": "power",
   "region": "All regions",
   "subtitle": "One line in the Ledger, under one name",
-  "summary": "Hunters who work together are a company: a name in a Lodge’s Ledger, a set of articles, colors on the back, and, for the great ones, a ship.",
+  "summary": "Hunters who work together are a company: a name in a Lodge’s Ledger, a set of articles, colors on the back, and, for the great ones, a ship. The oldest have kept their names for a hundred years and more.",
   "epigraph": {
    "quote": "Alone you’re a Hunter. Sign the line and you’re somebody’s problem and somebody’s family. Usually the same somebodies.",
    "by": "A Lodge Chronicler"
@@ -49999,6 +49875,18 @@
    [
     "Without one",
     "a dry company"
+   ],
+   [
+    "Rank",
+    "the rank most of its Hunters hold"
+   ],
+   [
+    "Hands",
+    "non-Hunters, signed from Silver up"
+   ],
+   [
+    "The oldest",
+    "past a hundred years"
    ]
   ],
   "sections": [
@@ -50006,7 +49894,7 @@
     "title": "Signing the line",
     "paragraphs": [
      "A company is made at a Lodge. Its members sign one line in the Chronicler’s Ledger of Deeds, under a name, and from that day the Ledger records their deeds together.",
-     "The company chooses its own name, and the Ledger holds only one of each: the Golden Wings, the Gilded Wake. A name can’t be taken while any member of the old company is alive."
+     "The company chooses its own name, and the Ledger holds only one of each: the Golden Wings, the Gilded Wake. A name can’t be taken while its line is alive, and a line stays alive as long as one Hunter is signed on it. A company can sign new Hunters onto its line, so a name can outlive everyone who founded it."
     ]
    },
    {
@@ -50018,8 +49906,35 @@
    {
     "title": "The ship",
     "paragraphs": [
-     "The great companies have a ship, and a company with a ship is known by the ship’s name: the *Crimson Tide*, the *Jubilant*, the *Rolling Thunder*. Then the company is the whole crew, Hunters and hands alike, and “crew” and “company” mean the same thing.",
+     "The great companies have a ship, and a company with a ship is known by the ship’s name: the *Crimson Tide*, the *Jubilant*, the *Rolling Thunder*. Then the company is the whole crew, Hunters and hands alike, and “crew” and “company” mean the same thing. Only a Silver company can sign hands, so a Bronze company that wins a ship hires its crew until it makes Silver.",
      "A company without a hull is a dry company. Most start dry. When one buys or wins a ship, it usually takes the ship’s name, and the old name is painted small on the stern board."
+    ]
+   },
+   {
+    "title": "Rank and hands",
+    "paragraphs": [
+     "A company has a rank, and it is the rank most of its Hunters hold. A company signs Bronze and, if it lasts, becomes Silver, because most Hunters do. A Bronze company is Hunters and nobody else.",
+     "From Silver up, a company can sign **hands**: people who are not Hunters but belong to the company all the same. Crew and gunners, cooks and quartermasters, a shipwright, a surgeon, a scholar who never misses a voyage, an ally the company owes its life to. Hands sign their own line under the company’s name, and from that day they are as much the company as anyone on it."
+    ],
+    "list": [
+     "**A hand wears the colors,** on the back like anyone. No sigil, and no curse to go with one.",
+     "**A hand draws a share,** whatever the articles say, and the Lodge tithes it with the rest of the purse.",
+     "**A hand takes no contract.** Only a Hunter signs for work at a Lodge. A hand goes where the company goes.",
+     "**A hand can’t keep the name alive.** When the last Hunter strikes the line, the hands go with it, however many there are.",
+     "**A hand can sit the Trials,** with an iron like anyone else, and an old company often spends its own iron on its best hand."
+    ]
+   },
+   {
+    "title": "The old companies",
+    "paragraphs": [
+     "Some companies are older than anyone in them. They have signed new Hunters onto the same line for fifty, eighty, a hundred years and more, so the name never dies, and their articles have grown as thick as a ship’s log. Every great port has a few, and knows them the way a town knows its oldest tavern.",
+     "They live like a family, and a little like a fraternity. They keep a hall in their port, with the colors of every year on the walls and one chair nobody sits in. They keep traditions nobody remembers starting: a toast, a song, a dare for the new blood, a nickname the company gives and the Hunter keeps for life. And every year, after the Trials of Ascension, they go looking for new Bronzes."
+    ],
+    "list": [
+     "**Signing season.** In the weeks after the Vow, the old companies court the new Bronzes of every Lodge port with dinners, dares, and offers. A Bronze with three invitations is the talk of the Lodge. One with none signs a new line, and some of the great names began exactly that way.",
+     "**The new blood’s dare.** Every old company has one, and none will say what it is. A few are dangerous, most are ridiculous, and all of them end in the hall with a drink.",
+     "**Old members.** Hunters who struck the line years ago still belong, the way a ship still belongs to its harbor. They come to dinner, they argue about the articles, and when the company is short of coin or courage, they are the first people the captain writes to.",
+     "**Keeping the name.** The worst thing that can happen to an old company is to run out of Hunters. One that is down to its last two will sign almost anyone, and the Lodges have seen hundred-year names saved by Bronzes nobody else wanted."
     ]
    },
    {
@@ -50095,7 +50010,8 @@
    {
     "title": "Ending",
     "paragraphs": [
-     "A company ends when its last member strikes the line in the Ledger. Its colors are hung in the Lodge where it signed, and every old Lodge has a wall of them."
+     "A company ends when its last Hunter strikes the line in the Ledger, and its hands go with it. Its colors are hung in the Lodge where it signed, and every old Lodge has a wall of them.",
+     "The old companies keep a wall of their own in their hall: a set of colors for every year the name was kept, a hundred and more, and one empty nail at the end, for next year’s."
     ]
    },
    {
@@ -50105,26 +50021,30 @@
      "Choose the name before you go in. The Chronicler has heard every joke.",
      "Write down what happens to a dead member’s share. Every company that skipped it wishes it had not.",
      "Colors first, sponsor second. A sponsor’s mark is sewn below the colors for a reason.",
-     "Read the articles of sponsorship twice, and ask what the last company did to lose them."
+     "Read the articles of sponsorship twice, and ask what the last company did to lose them.",
+     "Want an old name? Earn an invitation. Want a new one? Sign it, and make it old."
     ]
    },
    {
     "title": "Adventure hooks",
     "paragraphs": [],
     "list": [
-     "A company’s last living member wants help striking the line, and somebody does not want that name freed.",
+     "A company’s last Hunter wants help striking the line, and somebody does not want that name freed.",
      "A sponsor is paying a dry company to lose one contract, quietly, to a rival it also sponsors.",
      "A sponsor has gone bankrupt overnight, and its creditors say the company’s ship was part of the estate.",
      "Two sponsors want the same delving company, and each has sent a gift that can’t politely be returned.",
      "A company’s sponsor has asked for one small thing that is not quite against the Code.",
-     "Your company’s favor has turned up on a stranger’s coat, with a first stitch none of you gave."
+     "Your company’s favor has turned up on a stranger’s coat, with a first stitch none of you gave.",
+     "An old company is down to two Hunters, and its captain is offering the party’s newest Bronze a place, a share, and a hundred years of enemies.",
+     "A company’s oldest hand, a cook who has sailed with it for forty years, wants to sit the Trials before he dies, and the company’s iron has already been promised to someone else."
     ]
    },
    {
     "title": "Rumors",
     "paragraphs": [
      "“There’s a line in the Goldwind Ledger with a name and no signatures under it. The Chronicler won’t strike it and won’t say who asked him to hold it.” (a Lodge clerk)",
-     "“A dry company out of Southhaven won a ship at dice, renamed themselves for it, and found out the next morning why the last company wanted rid of it.” (a Southhaven dockhand)"
+     "“A dry company out of Southhaven won a ship at dice, renamed themselves for it, and found out the next morning why the last company wanted rid of it.” (a Southhaven dockhand)",
+     "“The oldest company in Goldwind has kept its line for a hundred and twelve years. Its new blood still has to steal the Chronicler’s pen and get it back on his desk before he notices.” (a Lodge clerk)"
     ]
    }
   ],

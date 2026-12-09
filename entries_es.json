@@ -5004,33 +5004,26 @@
    {
     "title": "El precio de una guerra",
     "paragraphs": [
-     "La Guerra del Ascendente de 105 EC dejó a las islas sin ganas de dejar el poder arcano sin supervisión. Los anillos del Registro son de cobre, uno por cada círculo dominado, hasta nueve en la cima.",
-     "Todo lanzador arcano de las tierras del Consejo queda inscrito, examinado y marcado con los anillos. Lanzar conjuros sin registro es un delito, sobre todo en [[Ventoro|Goldwind]]."
+     "La Guerra del Ascendente de 105 EC dejó a las islas decididas a supervisar el poder arcano. El Registro de la Universidad nació tras el avance del ejército de Eldric Morvane hacia [[Ventoro|Goldwind]]. Sus anillos de cobre muestran los círculos de maestría certificados, uno por círculo, hasta nueve."
     ]
    },
    {
     "title": "El umbral del Tercer Círculo",
     "paragraphs": [
-     "La magia del Tercer Círculo en adelante hace resonar la Krysta del mundo como una campana golpeada. Lanzarla en las tierras del Consejo exige un [[Mandato|Writ]] del Registro Arcano. Las [[Pequeñas Artes|Small Ways]] y los conjuros del Primer y el Segundo Círculo no necesitan Mandato. Los anillos de cobre acreditan los círculos de maestría certificados; el Mandato autoriza la práctica regulada.",
-     "Cada Día de la Carta, el Registro sortea los Árbitros del año entre los lanzadores registrados de Tercer Círculo o superior. El servicio alcanza a todos los oficios, incluidos los sacerdotes registrados. La [[Concordia|Concord]] se niega a registrar a sus lanzadores, y el pulso entre las dos instituciones está a la vista de todos.",
-     "El Mandato es una licencia para el conjuro, además del anillo."
+     "La magia de Tercer Círculo en adelante hace resonar la Krysta del mundo y requiere un [[Mandato|Writ]] del Registro para practicarse en las tierras del Consejo. Las [[Pequeñas Artes|Small Ways]] y los conjuros de Primer y Segundo Círculo no necesitan Mandato. Los anillos acreditan maestría; el Mandato autoriza la práctica regulada."
+    ]
+   },
+   {
+    "title": "El sorteo y el conflicto",
+    "paragraphs": [
+     "Cada Día de la Carta se sortean los Árbitros entre los practicantes registrados de Tercer Círculo o superior, incluidos los sacerdotes que cumplen los requisitos. La [[Concordia|Concord]] se niega a registrar a los suyos. La disputa sigue sin resolverse."
     ]
    },
    {
     "title": "En las islas",
     "paragraphs": [
-     "El Registro Arcano de la Universidad nació de la Guerra del Ascendente, en 105 EC, cuando el ejército de magos del Archimago Eldric Morvane estuvo a punto de llegar a Ventoro.",
-     "La Concordia se niega a registrar a sus lanzadores. La disputa sigue sin resolverse.",
-     "La Krysta registrada es legal y cara; el [[vidrio oscuro|dark glass]] sin registrar no es ninguna de las dos cosas.",
-     "Alguien caza a lanzadores sin licencia entre la niebla de Ventoro. La Universidad dice que ese funcionario no existe."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“El Registrador existe. Es un hombre alto de gris que visita de noche los sótanos de la Universidad, y la Universidad niega que haya venido nunca a la ciudad.” (se oye en el Corazón Central)",
-     "“Los Bajíos Dorados ahora brillan de noche, aunque la marea esté baja. La Concordia dice que es una bendición. El Registro dice que es un incendio.” (se oye en el Corazón Central)",
-     "“Las terrazas de Bastión del Sol cultivan una hoja clara de la que el Registro compra hasta la última hoja, y nunca han dejado que nadie la pruebe.” (un recolector del Gremio de las Terrazas)"
+     "La Krysta registrada es legal y cara. El [[vidrio oscuro|dark glass]], la Krysta sin registrar, circula por otros canales.",
+     "Alguien caza a practicantes sin licencia entre la niebla de Ventoro. La Universidad niega que exista ese funcionario."
     ]
    },
    {
@@ -14686,110 +14679,6 @@
     "paragraphs": [],
     "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIHBsYW4gZGUgS2FzdGFuIFZvbCBLYWVybiB5YSBlc3TDoSBlbiBtYXJjaGEsIGF1bnF1ZSBubyBkb25kZSBtaXJhIFZlbnRvcm8uKiogTGFzIGNvbXByYXMgZGUgZGV1ZGEgcXVlIGxvcyBzYWxvbmVzIGxlIGF0cmlidXllbiBzb24gZGUgbGEgQ2FzYSBaYW5lLCBwYXJhIGxhIENvbXBhw7HDrWEgQ2FzYWNhcnRhIHkgY29udHJhIGVsIHBhcGVsIGRlIGxvcyBEb3JhZ3VqYSwgeSBhIMOpbCBsZSBwYXJlY2UgYmllbiBxdWUgbG8gY3VscGVuIChWb2x1bWVuIFhYSSkuIFN1cyBwcm9waW9zIHBhZ2Fyw6lzIHNvbiBsb3MgZmF2b3JlcyBkZWwgTW9zdHJhZG9yIFZpb2xldGEsIHF1ZSBzZSBub21icmFuIGRlc3B1w6lzLiBUb2RhdsOtYSBubyB0aWVuZSBlbCBDb25zZWpvLCBwZXJvIHRpZW5lIGxvcyBwYWdhcsOpcyBxdWUgZGVjaWRpcsOhbiBxdWnDqW4gc2Ugc2llbnRhIGVuIHN1cyBzaWxsYXMuIiwgIioqTGEgQm9sc2EgRG9yYWd1amEgZXMgaW5zb2x2ZW50ZS4qKiBIZWJyYW5lZ3JhIHRpZW5lIHN1IHBhcGVsLCB5IGxhIENvbXBhw7HDrWEgQ2FzYWNhcnRhIGNvbXByw7MgbGEgZGV1ZGEgYSB0cmF2w6lzIGRlIGxhIENhc2EgWmFuZSBwYXJhIHF1ZWRhcnNlIGNvbiBlbCBwaXNvIGRlIGxhIEJvbHNhLiBMYXMgRG9jZSBCYW5kZXJhcyBubyBsbyBzYWJlbi4gRWwgZGVjaW1vdGVyY2VyIGVuY2FzdHJlLCBxdWUgbnVuY2EgaGEgdGVuaWRvIGJhbmRlcmEsIGVzIGVsIHZlcmRhZGVybyBvYmpldGl2byBkZSBsYSBDb21wYcOxw61hLiIsICIqKkNvcnZhbmUgbGVlIGVsIGNvcnJlby4qKiBMYSBjYXNhIENvcnZhbmUgbGVlIGxhIGNvcnJlc3BvbmRlbmNpYSBkZWwgQ29yYXrDs24gcGFyYSBsb3MgQ2FzYWNhcyBOZWdyYXMgeSBsZSB2ZW5kZSBlbCByZXN0byBhIGxhIE1hZGVqYS4gSmFudXMgUnVuZSB0aWVuZSB1biBob21icmUgYSBib3JkbyBkZSBsYSBEZXVkYSBkZSBsYSBHb2xvbmRyaW5hIHF1ZSBsZSBpbmZvcm1hIGRlIGNhZGEgY2FydGEgcXVlIHRvY2EgYWwgQ29uZ3Jlc28uIiwgIioqTG9zIHNlY3JldG9zIGRlIGxhcyBEb2NlKioiLCAiMS4gKipbW0RvcmFndWphfEdvbGRzcGlyZV1dIGVzIGluc29sdmVudGUuKiogTGEgcHJvcGlhIGZpYW56YSBkZSBwb3N0ZSBkZSBsYSBCb2xzYSBlcywgZW4gdmVyZGFkLCBkaW5lcm8gZGUgSGVicmFuZWdyYSwgeSBNYWVyYSB0aWVuZSBzdWZpY2llbnRlIHBhcGVsIGRlIERvcmFndWphIHBhcmEgY2VycmFyIGVsIHBpc28gY3VhbHF1aWVyIE1vbmVkw61hIHF1ZSBxdWllcmEuIFF1aWVuIGp1bnRhIGRldWRhIGRlIERvcmFndWphIGVuIHBlcXVlw7FvcyBsb3RlcyBlbiBzZWlzIHB1ZXJ0b3MgZXMgKipsYSBDb21wYcOxw61hIENhc2FjYXJ0YSoqLCBhIHRyYXbDqXMgZGUgKipsYSBDYXNhIFphbmUqKiwgYWJhbmRlcmFkYSBkZSBsYSBwcm9waWEgRG9yYWd1amEuIEltZWxkYSBSb3F1ZSBsZSBwcm9tZXRpw7MgYSBWZXNwZXIgWmFuZSB1biBwb3N0ZSBwcm9waW8uIFNpIGxhIENvbXBhw7HDrWEganVudGEgc3VmaWNpZW50ZSBwYXBlbCBkZSBEb3JhZ3VqYSwgc2Vyw6EgZHVlw7FhIGRlbCBwaXNvIHF1ZSBzZSBuaWVnYSBhIGRhcmxlIGFzaWVudG8uIiwgIjIuICoqQ29ydmFuZSBsZWUgZWwgY29ycmVvLioqIENhZGEgY29mcmUgZGUgY29ycmVvIHBhc2EgcG9yIHVuYSBzYWxhIGRlIGNsYXNpZmljYWNpw7NuIGVuIGxvcyBNdWVsbGVzIGRlbCBDZW50aW5lbGEgZG9uZGUgY29waXN0YXMgZGUgQ29ydmFuZSBsZWVuIGxvIHF1ZSBwaWRhbiBsb3MgQ2FzYWNhcyBOZWdyYXMgKHVuIGFycmVnbG8gYmFqbyBlbCBTaWxlbmNpbykgeSBlbCBDdWVydm8gVmllam8gbGUgdmVuZGUgbG8gcXVlIHNvYnJhIGEgbGEgTWFkZWphLiBFbCBwYXF1ZXRlIHZ1ZWx0byBhIHNlbGxhciBkZSBsYSBEZXVkYSBkZSBsYSBHb2xvbmRyaW5hIG5vIGZ1ZSBvYnJhIGRlIENvcnZhbmUuIEFsZ3VpZW4gY29wacOzIGVsIG3DqXRvZG8gZGUgbGEgc2FsYSBkZSBjbGFzaWZpY2FjacOzbiwgeSBlbCBwcmltZXIgb2ZpY2lhbCBkZSBMaXNldHRlIGVzIGVsIGhvbWJyZSBkZSAqKkphbnVzIFJ1bmUqKi4iLCAiMy4gKipMb3MgbWVqb3JlcyBwZXJmdW1lcyBkZSBTYWZmcmFuZSBzb24gcm9iYWRvcy4qKiAqUm9zYSBOZWdyYSosIGVsIHBlcmZ1bWUgZGUgbGEgQ2FzYSBkZSBsYSBSb3NhLCB5IG90cmFzIGRvcyBvYnJhcyBtYWVzdHJhcyBkZSBTYWZmcmFuZSBzZSBsYXMgcm9iw7MgYSBsYSBtYW5hZGEgVG9iYmluIGhhY2UgdHJlaW50YSBhw7FvcyBlbCBkaWZ1bnRvIG1hcmlkbyBkZSBJbHNhYmV0LiBMb3MgVG9iYmluIHRpZW5lbiBsYSBwcnVlYmEuIEVsIGZyYXNjbyBzZWxsYWRvIHF1ZSBQb2JibyBxdWllcmUgZW50cmVnYXIgZW4gbGEgRmVyaWEgZGUgbG9zIEFydGVzYW5vcyBndWFyZGEgbGEgYm90ZWxsYSBvcmlnaW5hbCBkZSBsYSByZWNldGEsIGNvbiBlbCBzZWxsbyBUb2JiaW4uIFNlZ8O6biBsYSBjb3N0dW1icmUgcG9jY2hpbiwgbGEgdmVyZ8O8ZW56YSBmdWUgZGUgbG9zIFRvYmJpbiBlbCBkw61hIGVuIHF1ZSBsYSByZWNldGEgc2FsacOzIGRlIGxhIGNhcmF2YW5hLCB5IGxhIGhhbiBjYXJnYWRvIGVuIHNpbGVuY2lvIHRyZWludGEgYcOxb3MuIExhIHZlbmdhbnphIHRhbWJpw6luIGVzIHN1eWE6IHVuYSByZWNldGEgcXVlIHNhbGUgYSBsYSBsdXogbGEgcHVlZGUgY29waWFyIGN1YWxxdWllcmEsIHkgbG9zIFRvYmJpbiBzZSB2YW4gYSBhc2VndXJhciBkZSBxdWUgdG9kb3MgbG8gaGFnYW4uIEFiaWVydG8gZW4gcMO6YmxpY28sIGxpYmVyYSBhIGNhZGEgcGVyZnVtaXN0YSBkZSBQdWVydG8gUGxhdGEgcGFyYSBjb3BpYXIgKlJvc2EgTmVncmEqLCB5ICoqbGEgQ2FzYSBBbGFzdG9yIG5vIHBlcmRvbmFyw6EgYSBxdWllbiBoYXlhIHZ1ZWx0byBjb23Dum4gc3UgcGVyZnVtZS4qKiIsICI0LiAqKkVsIGxpYnJvIGRlIHJvdHVyYXMgZGUgVmFudHJleS4qKiBVbmEgcGllZHJhIGRlIGNhZGEgZG9jZSBkZSBsYXMgbWluYXMgZGUgRGFybGF0aCBzZSBhbm90YSBjb21vIGRlZmVjdHVvc2EgeSBkZXN0cnVpZGEuIEVuIHJlYWxpZGFkIHN1YmUgYWwgbm9ydGUgcG9yIGxhIFB1ZXJ0YSBjb24gZWwgc2VsbG8gZGUgT3N0cmVsIGNvbW8gdmlkcmlvIHJlZ2lzdHJhZG8sIGhhY2lhICoqbGEgQ29ycG9yYWNpw7NuIFJhbmthcioqLCBkdWXDsWEgZGUgbG8gcXVlIGhheSBiYWpvIERhcmxhdGguIEEgVmFudHJleSBsZSBwYWdhbiBlbiBrb2hydmFsZXMgaW1wZXJpYWxlcy4gTGEgZW5zYXlhZG9yYSBLZXJyb3cgbXVlcnRhIGhhYsOtYSBlbmNvbnRyYWRvIGVsIGxpYnJvIGRlIHJvdHVyYXM7IGxhIHBpZWRyYSBwZXJmZWN0YSBlbiBzdSBib2NhIGZ1ZSB1bmEgYWR2ZXJ0ZW5jaWEgcGFyYSBjdWFscXVpZXJhIHF1ZSBsbyBsZWEuIiwgIjUuICoqQmVsbWFyaXMgeSBsYSBWaWdpbGlhLioqIE3DoXMgYWxsw6EgZGUgbGFzIGNhbXBhbmFzIGRlIHBsYXRhOiBsYSBjYW1wYW5hIGRlIG1lZGlhbm9jaGUgZnJlbnRlIGFsIFN1cmNvIGRlIFBlcmxhcyBlcyB1bmEgY2FtcGFuYSBkZSBsYSBWaWdpbGlhLCBxdWUgc3ViacOzIGRlc2RlIGVsIFDDoWxpZG8gcG9yIGxhIENvcnJpZW50ZSBOZWdyYS4gTG9zICoqSmFyZGluZXMgZGUgVmlkcmlvKiogbGEgZW5jb250cmFyb24geSBsYSB0b2NhbiBwYXJhIHByZWd1bnRhcmxlIGEgVGFtc2luLCBsYSDDum5pY2Egdm96IGRlIHRpZXJyYSBlbiBsYSBxdWUgY29uZsOtYW4sIHF1w6kgZXMuIFNpIFRhbXNpbiByZXNwb25kZSBjb24gbGEgdmVyZGFkLCBsYXMgY29ydGVzIGRlbCBmb25kbyBzYWJyw6FuIHF1ZSBsYSB0aWVycmEgc2llbXByZSBzdXBvIHF1w6kgc2lsZW5jacOzIEFndWFtdWRhLCB5IHNlIGxvIG9jdWx0w7MuIiwgIjYuICoqTGFzIG1lc2FzIGRlIHBlc2FyIGRlIE9zdHJlbCBsYXZhbiBvcm8gaW1wZXJpYWwuKiogQWxkb3VzIE9zdHJlbCBjb252aWVydGUgbG9zIGtvaHJ2YWxlcyBkZSAqKkphbnVzIFJ1bmUqKiBlbiBBbmNsYXMgbGltcGlhczogZWwgZGluZXJvIHF1ZSBsZSBwYWdhIGEgbGEgTGVnacOzbiBDYXJtZXPDrSwgeSBlbCBxdWUgbGUgcGFnYSBlbCBkZXN2w61vIGEgVmFudHJleS4gTWFyZW4gbm8gbG8gc2FiZS4gRWwga29ocnZhbCBkZWwgY29mcmUgZGUgcGFnYSBkZSBCYXN0acOzbiBzZSBsZSBlc2NhcMOzIGEgdW4gcGFnYWRvciBkZSBPc3RyZWwuIExvcyBwYW5mbGV0b3MgZGUgbGEgQ29yb25hIERldnVlbHRhIGRlIEhlZHJpYyBzZSBpbXByaW1lbiBlbiBwYXBlbCBPc3RyZWwsIGVuIHVuYSBpbXByZW50YSBhIGxhIHF1ZSBwYWdhIEFsZG91cy4iLCAiNy4gKipMYSBmdWdhIGRlIEhhbGxvcm4uKiogV3lubmUgSGFsbG9ybiBsZXMgdmVuZGUgYSBsb3MgKipDb3JyZWRvcmVzIGRlIGxhIE5pZWJsYSoqIGVsIGNhbGVuZGFyaW8gZGUgYXZpdHVhbGxhbWllbnRvIGRlbCBCbG9xdWVvIGRlIEhpZXJybyAocXVlIGRpY2UgZXhhY3RhbWVudGUgY3XDoW5kbyB5IGTDs25kZSBzZSBhYmFzdGVjZXLDoW4gbGFzIHBhdHJ1bGxhcywgeSBwb3IgbG8gdGFudG8gZMOzbmRlIGVzdGFyw6FuKSwgYSBjYW1iaW8gZGUgZGluZXJvIGRlIHNhbCBzaW4gaW1wdWVzdG8sIHBhcmEgbWFudGVuZXIgdml2YSBsYSBjYXNhIHVuYSB0ZW1wb3JhZGEgbcOhcy4gQWxkcmljIGxlcyB2ZW5kZXLDoSBsYXMgc2FsaW5hcyBkZSBDb25mw61uIGRlIFNhbCBhIGxhIENvbXBhw7HDrWEgZGVzcHXDqXMgZGVsIHByw7N4aW1vIG1hbCBhw7FvIGRlIGFyZW5xdWUsIGEgbWVub3MgcXVlIGFsZ3VpZW4gbGUgZMOpIHVuYSByYXrDs24gcGFyYSBubyBoYWNlcmxvLiIsICI4LiAqKkVsIGZhbHNvIFBhcmFtb2dyw61zIGRlIEZlbm5pY2suKiogTGEgbWl0YWQgZGVsICpjYWbDqSBQYXJhbW9ncsOtcyogcXVlIHNlIHZlbmRlIGVuIFZlbnRvcm8gY3JlY2nDsyBlbiBsYXMgZmluY2FzIG5vIGxpYnJlcyBkZSBsYSAqKkNhc2EgVm9zc3JldGgqKi4gRmVubmljayBsbyBjb21wcmEgYmFyYXRvLCBsZSBwb25lIGVsIHNlbGxvIFBhcmFtb2dyw61zIHkgbG8gdmVuZGUgY29uIGVsIHJlY2FyZ28gZGVsIGJvaWNvdC4gT25kaW5lIGxvIHNhYmUuIFBlcnJpbiBuby4gQ2VsYW5kaW5lIHByb2LDsyBsYSBkaWZlcmVuY2lhIHkgdG9kYXbDrWEgbm8gZGVjaWRlIHF1w6kgaGFjZXIuIEEgW1tEYW1hfExhZHldXSBJbWFyYSBQYXJhbW9ncsOtcyBsYSBkZXN0cnVpcsOhbiBlbiBlbCBzdXIgc2kgc2FsZSBhIGxhIGx1eiBkZSBsYSBtYW5lcmEgZXF1aXZvY2FkYSwgeSBsYSByZWl2aW5kaWNhcsOhbiBzaSBzYWxlIGRlIGxhIGNvcnJlY3RhLiIsICI5LiAqKkxvcyBPcnVtYSB5IGxhIEhlcm1hbmEgSHVtby4qKiAqKkx1bWFpIE9rb25qYSwgbGEgSGVybWFuYSBIdW1vLCoqIGRlIGxvcyBDb3JyZWRvcmVzIGRlIGxhIEhvamEgTmVncmEsIGVzIHNvYnJpbmEgZGUgVmV5YW5pIE9ydW1hLiBMYXMgY2Fub2FzIE9ydW1hIGxsZXZhbiByw61vIGFycmliYSBhIGxvcyB0cmFiYWphZG9yZXMgZW5kZXVkYWRvcyBxdWUgbG9zIENvcnJlZG9yZXMgbGliZXJhbiBkZSBsb3MgcHVlYmxvcyBkZSBsYSBDb21wYcOxw61hLCBoYXN0YSBhbGRlYXMgZGUgbGEgQ29uZmVkZXJhY2nDs24gcXVlIGxvcyBlc2NvbmRlbi4gU2kgbGEgQ29tcGHDscOtYSBsbyBwcnVlYmEsIHRpZW5lIHN1IHByZXRleHRvIHBhcmEgdG9tYXIgbGFzIE51ZXZlIEJvY2FzLCB5IGVsIG9ybyBkZSByw61vIGNvbiBlbGxhcy4iLCAiMTAuICoqTGFzIGJlc3RpYXMgZGUgZ3VlcnJhIGRlIFN1a3V1bi4qKiBUZW9tYSBTdWt1dW4gdmVuZGUgYmVzdGlhcyBkZSBndWVycmEgRGllbnRlc3BhZGEgeSBMb21vZXNwaW5hIGEgdHJhdsOpcyBkZSAqKmxhIENhc2EgRGFsdHJvc3NvcyoqIGEgdW4gY29tcHJhZG9yIGRlbCBDb3JhesOzbi4gRWwgY29tcHJhZG9yIGVzICoqbGEgQ2FzYSBWb2wgS2Flcm4qKiwgcXVlIGxldmFudGEgZW4gc2lsZW5jaW8gdW5hIGNhYmFsbGVyw61hIHByaXZhZGEgZGUgc2F1cmlvcyBlbiB1bmEgZmluY2EgZGUgaXNsYSwgdW5hIHBpZXphIG3DoXMgZGVsIGp1ZWdvIGxhcmdvIGRlIEthc3Rhbi4gVGFuYSBubyBsbyBzYWJlOyBsbyB0ZXJtaW5hcsOtYS4gTGEgb2ZlcnRhIHBvciBTaXNzaXggZWwgQ29tZXRhIHZpbm8gZGVsICoqU2luZGljYXRvIGRlIGxhIENyZXN0YSoqLCB5IGFsIG1vem8gZGVzYXBhcmVjaWRvIGxvIHRpZW5lbiBlbiBlbCBGb3NvIGRlIGxhcyBGYXVjZXMuIiwgIjExLiAqKkJyZW5udmFyIGNhemEgZW4gbGFzIEFndWFzIFNlbGxhZGFzLioqIExvcyBtZWpvcmVzIGNhbGFkZXJvcyBkZSBiYWxsZW5hcyBxdWUgcXVlZGFuIGVuIGVsIHN1ciBlc3TDoW4gZnJlbnRlIGEgKipBZ3VhbXVkYSoqLCBkb25kZSBsYXMgYmFsbGVuYXMgc2UganVudGFuIHBvcnF1ZSBuYWRhIGxhcyBjYXphIGFow60uIExhIFZpZ2lsaWEgaGEgaGVjaG8gdm9sdmVyIGEgZG9zIGJhcmNvcyBkZSBCcmVubnZhci4gVW4gdGVyY2VybyB2b2x2acOzIGNvbiB1bmEgdHJpcHVsYWNpw7NuIHF1ZSB6dW1iYS4gKipNYWRyZSBLZXNzKiosIHF1ZSB0aWVuZSBsYXMgZGV1ZGFzIGRlIEJyZW5udmFyLCBsZSBwaWRpw7MgYSBBc3RyaSB1bm8gZGUgbG9zIG1hcmluZXJvcyBxdWUgenVtYmFuIGNvbW8gcGFydGUgZGVsIHBhZ28sIHkgS2VzcyBsZSB2ZW5kZSBhIHF1aWVuIHBhZ3VlIG3DoXM7IEphbnVzIFJ1bmUgbGxldmEgYcOxb3MgcXVlcmllbmRvIHVuIGVqZW1wbGFyIGRlIGxvcyBWdWVsdG9zLiIsICIxMi4gKipMb3MgVG9iYmluIHNhYmVuIGRvcyBjb3NhcyBxdWUgbmFkaWUgbcOhcyBoYSBqdW50YWRvOioqIHF1ZSBsb3MgcGVyZnVtZXMgZGUgU2FmZnJhbmUgc29uIHN1eW9zLCB5IHF1ZSBsYSBwbGF0YSBkZSBsYXMgaXNsYXMgc2UgdmEgYWwgc3VyIHkgbm8gdnVlbHZlLiBObyBzYWJlbiBwb3IgcXXDqS4gUGllbnNhbiB2ZW5kZXIgbGFzIGRvcyBjb3NhcywgcG9yIHNlcGFyYWRvLCBhbCBtZWpvciBwb3N0b3IsIGVuIGVsIG1vbWVudG8gZGUgbWF5b3IgZWZlY3RvLiJdfQ=="
    }
-  ]
- },
- "house-ostrel": {
-  "gloss": "House Ostrel",
-  "subtitle": "La Balanza de la Puerta",
-  "summary": "La Balanza de la Puerta: una de las Doce Banderas, la casa que arrienda el Diezmo de la Puerta en Fuerte de Hierro, pesa todo lo que pasa hacia Assios o desde Assios, y cambia el oro imperial por moneda del Consejo.",
-  "facts": [
-   [
-    "Conocida como",
-    "la Balanza de la Puerta"
-   ],
-   [
-    "Tipo",
-    "una casa mercante, una de las [[Doce Banderas|Twelve Flags]]"
-   ],
-   [
-    "Bandera",
-    "un arco de puerta gris hierro con una moneda de oro en la clave, sobre negro"
-   ],
-   [
-    "Lema",
-    "“Nada pasa sin pesarse.”"
-   ],
-   [
-    "Cabeza",
-    "Maren Ostrel, [[Señora del Diezmo|Tithe-Mistress]] de [[Fuerte de Hierro|Ironfort]]"
-   ],
-   [
-    "Sede",
-    "la Casa del Diezmo, Fuerte de Hierro"
-   ],
-   [
-    "Comercio",
-    "el [[Diezmo de la Puerta|Gate-Tithe]] sobre todo lo que va y viene de Assios; las mesas de pesar de Fuerte de Hierro; acero, vino, libros y armas de fuego de las Ciudades Libres"
-   ],
-   [
-    "Concesión",
-    "el [[Consejo|Council]], que le arrienda el Diezmo de la Puerta a Ostrel por una suma fija"
-   ],
-   [
-    "Rivales",
-    "los contrabandistas de [[Puerto Negro|Black Harbor]]"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "La casa",
-    "paragraphs": [
-     "La Casa Ostrel es una de las [[Doce Banderas|Twelve Flags]]. Desde la Casa del Diezmo de [[Fuerte de Hierro|Ironfort]] arrienda el Diezmo de la Puerta, le paga al Consejo una suma fija y se queda con lo que cobra de más; maneja las mesas de pesar de Fuerte de Hierro, donde los kohrvales y la plata del continente se vuelven moneda del Consejo; e importa acero, vino, libros y armas de fuego de las Ciudades Libres.",
-     "Su bandera es un arco de puerta gris hierro con una moneda de oro en la clave, sobre negro. Su lema es “Nada pasa sin pesarse.”"
-    ]
-   },
-   {
-    "title": "El Diezmo de la Puerta",
-    "paragraphs": [
-     "Los monopolios y los peajes son del Consejo para darlos, y el [[Diezmo de la Puerta|Gate-Tithe]] es de Ostrel: una décima parte de todo lo que entra o sale hacia Assios, una Marea por cada Ancla, cobrada bajo contrato del Consejo. Hizo rica a Fuerte de Hierro y necesario a [[Puerto Negro|Black Harbor]].",
-     "La [[Señora del Diezmo|Tithe-Mistress]] lo recoge con el cuidado de un escribiente y el peso de una guarnición detrás. Por la Puerta, y la casa del diezmo que la Casa Ostrel lleva en nombre del Consejo, las islas comercian con la guerra del continente."
-    ]
-   },
-   {
-    "title": "Las mesas de pesar",
-    "paragraphs": [
-     "El kohrval es oro imperial, sellado con el [[Trono del Sol|Sun-Throne]], más pesado que un Ancla, que vale once Mareas por su peso y lleva en el canto LA DEBILIDAD ES UNA ELECCIÓN. En las mesas de pesar de Fuerte de Hierro se cambia por diez, y los Ostrel se quedan con la diferencia: una de las razones más calladas por las que la Casa Ostrel es rica."
-    ]
-   },
-   {
-    "title": "La familia",
-    "list": [
-     "**Maren Ostrel**, Señora del Diezmo de Fuerte de Hierro, cabeza de la casa.",
-     "**Aldous Ostrel**, su hermano, maestro de las mesas de pesar.",
-     "**Hedric Ostrel**, su hijo, que lee más panfletos de la Corona Devuelta de lo que le conviene al heredero de un arrendador de diezmos."
-    ]
-   },
-   {
-    "title": "Amigos y rivales",
-    "list": [
-     "**Casa Faust.** El Consejo paga la mitad de la guarnición de Bastión, y la paga tarde. Cuando se atrasa, la fianza Ostrel de Fuerte de Hierro les paga a los soldados a crédito, y el Consejo le paga a Ostrel todavía más tarde. La Casa Aubrel, los pagadores de la guarnición, lleva las cuentas de los Faust con Ostrel.",
-     "**Vantrey.** Ostrel cobra el diezmo de lo que Vantrey manda al norte, y las dos casas se auditan una a la otra con un cuidado que casi es cariño.",
-     "**Puerto Negro.** La Casa Ostrel tiene a los contrabandistas de Puerto Negro por rivales, y ellos le devuelven el cumplido."
-    ]
-   },
-   {
-    "title": "Como lo cuentan los muelles",
-    "paragraphs": [
-     "En Fuerte de Hierro la casa del diezmo abre con el cañonazo de la mañana. Los barcos continentales entran bajo los cañones de [[Fuerte Estela|Wakefort]] y amarran en el muelle del diezmo, donde los escribientes de los Ostrel lo pesan todo, las mesas de pesar cambian kohrvales por Anclas a diez Mareas, y los oficiales de los Faust en la casa de café sobre el muelle cuentan cada barco y cada pasajero."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“El invierno pasado apareció un kohrval imperial en el cofre de la paga de Bastión. La Casa Faust quiere saber cómo llegó ahí. La Casa Ostrel quiere que se olvide.” (un escribiente Aubrel)"
-    ]
-   },
-   {
-    "title": "En la mesa",
-    "paragraphs": [
-     "Apareció un kohrval imperial en el cofre de la paga de la guarnición de Bastión, y nadie en Bastión ha ido al norte de la Puerta."
-    ]
-   }
-  ],
-  "title": "Casa Ostrel",
-  "aliases": [
-   "Casa Ostrel",
-   "la fianza Ostrel"
   ]
  },
  "great-hunter-crews": {
@@ -49293,7 +49182,7 @@
    "compañía de Cazadores"
   ],
   "subtitle": "Una línea en el Libro, bajo un nombre",
-  "summary": "Los Cazadores que trabajan juntos son una compañía: un nombre en el Libro de una Logia, unos artículos, colores en la espalda y, para las grandes, un barco.",
+  "summary": "Los Cazadores que trabajan juntos son una compañía: un nombre en el Libro de una Logia, unos artículos, colores en la espalda y, para las grandes, un barco. Las más viejas llevan cien años y más con el mismo nombre.",
   "epigraph": {
    "quote": "Solo eres un Cazador. Firma la línea y eres el problema de alguien y la familia de alguien. Casi siempre los mismos alguien.",
    "by": "Un Cronista de la Logia"
@@ -49318,6 +49207,18 @@
    [
     "Sin barco",
     "una [[compañía seca|dry company]]"
+   ],
+   [
+    "Rango",
+    "el que tiene la mayoría de sus [[Cazadores|Hunters]]"
+   ],
+   [
+    "Brazos",
+    "gente que no es Cazadora, firmada desde Plata"
+   ],
+   [
+    "Las más viejas",
+    "pasan de los cien años"
    ]
   ],
   "sections": [
@@ -49325,20 +49226,47 @@
     "title": "Firmar la línea",
     "paragraphs": [
      "Una compañía se hace en una Logia. Sus miembros firman una línea en el [[Libro de Hazañas|Ledger of Deeds]] del Cronista, bajo un nombre, y desde ese día el Libro registra sus hazañas juntas.",
-     "La compañía elige su propio nombre, y el Libro guarda uno solo de cada uno: las [[Alas Doradas|Golden Wings]], la [[Estela Dorada|Gilded Wake]]. Un nombre no se puede tomar mientras viva algún miembro de la vieja compañía."
+     "La compañía elige su propio nombre, y el Libro guarda uno solo de cada uno: las [[Alas Doradas|Golden Wings]], la [[Estela Dorada|Gilded Wake]]. Un nombre no se puede tomar mientras su línea siga viva, y una línea sigue viva mientras haya un Cazador firmado en ella. Una compañía puede firmar Cazadores nuevos en su línea, así que un nombre puede sobrevivir a todos los que lo fundaron."
     ]
    },
    {
     "title": "Capitán y artículos",
     "paragraphs": [
-     "Una compañía elige un capitán y escribe sus artículos: quién tiene qué parte, quién habla con los clientes y qué pasa con la parte de un miembro muerto. La Logia guarda una copia y cobra su diezmo de toda la bolsa, no de cada [[Cazador|Hunter]]."
+     "Una compañía elige un capitán y escribe sus artículos: quién tiene qué parte, quién habla con los clientes y qué pasa con la parte de un miembro muerto. La Logia guarda una copia y cobra su diezmo de toda la bolsa, no de cada Cazador."
     ]
    },
    {
     "title": "El barco",
     "paragraphs": [
-     "Las grandes compañías tienen un barco, y a una compañía con barco se la conoce por el nombre del barco: la *[[Marea Carmesí|Crimson Tide]]*, el *[[Jubiloso|Jubilant]]*, el *[[Trueno Rodante|Rolling Thunder]]*. Entonces la compañía es toda la tripulación, Cazadores y marineros por igual, y \"tripulación\" y \"compañía\" quieren decir lo mismo.",
+     "Las grandes compañías tienen un barco, y a una compañía con barco se la conoce por el nombre del barco: la *[[Marea Carmesí|Crimson Tide]]*, el *[[Jubiloso|Jubilant]]*, el *[[Trueno Rodante|Rolling Thunder]]*. Entonces la compañía es toda la tripulación, Cazadores y marineros por igual, y \"tripulación\" y \"compañía\" quieren decir lo mismo. Solo una compañía de Plata puede firmar brazos, así que una compañía de Bronce que gana un barco contrata a su tripulación hasta que llega a Plata.",
      "Una compañía sin casco es una compañía seca. Casi todas empiezan secas. Cuando una compra o gana un barco, casi siempre toma el nombre del barco, y el nombre viejo se pinta chiquito en la tabla de popa."
+    ]
+   },
+   {
+    "title": "El rango y los brazos",
+    "paragraphs": [
+     "Una compañía tiene rango, y es el rango que tiene la mayoría de sus Cazadores. Una compañía firma de Bronce y, si dura, se vuelve de Plata, porque la mayoría de los Cazadores llega ahí. Una compañía de Bronce es de Cazadores y de nadie más.",
+     "Desde Plata, una compañía puede firmar **brazos**: gente que no es Cazadora pero que es de la compañía igual. Tripulantes y artilleros, cocineros e intendentes, un carpintero de ribera, un cirujano, una erudita que no se pierde un viaje, un aliado al que la compañía le debe la vida. Los brazos firman su propia línea bajo el nombre de la compañía, y desde ese día son tan de la compañía como cualquiera."
+    ],
+    "list": [
+     "**Un brazo lleva los colores,** en la espalda como cualquiera. Sin sello, y sin la maldición que viene con uno.",
+     "**Un brazo cobra su parte,** la que digan los artículos, y la Logia le saca el diezmo con el resto de la bolsa.",
+     "**Un brazo no toma contratos.** Solo un Cazador firma trabajo en una Logia. Un brazo va adonde va la compañía.",
+     "**Un brazo no puede mantener vivo el nombre.** Cuando el último Cazador tacha la línea, los brazos se van con ella, sean cuantos sean.",
+     "**Un brazo puede presentarse a las [[Pruebas|Trials]],** con un hierro como cualquiera, y una compañía vieja muchas veces gasta su propio hierro en su mejor brazo."
+    ]
+   },
+   {
+    "title": "Las compañías viejas",
+    "paragraphs": [
+     "Hay compañías más viejas que cualquiera de sus miembros. Llevan cincuenta, ochenta, cien años y más firmando Cazadores nuevos en la misma línea, así que el nombre nunca muere, y sus artículos ya son tan gruesos como una bitácora. Cada gran puerto tiene unas cuantas, y las conoce como un pueblo conoce su taberna más vieja.",
+     "Viven como una familia, y un poco como una fraternidad. Tienen un salón en su puerto, con los colores de cada año en las paredes y una silla en la que nadie se sienta. Tienen tradiciones que nadie se acuerda de haber empezado: un brindis, una canción, un reto para la sangre nueva, un apodo que la compañía pone y el Cazador conserva de por vida. Y cada año, después de las [[Pruebas de Ascensión|Trials of Ascension]], salen a buscar Bronces nuevos."
+    ],
+    "list": [
+     "**La temporada de firmas.** En las semanas después del [[Voto|Vow]], las compañías viejas cortejan a los Bronces nuevos de cada puerto con Logia, con cenas, retos y ofertas. Un Bronce con tres invitaciones es la comidilla de la Logia. Uno sin ninguna firma una línea nueva, y algunos de los grandes nombres empezaron justo así.",
+     "**El reto de la sangre nueva.** Cada compañía vieja tiene uno, y ninguna dice cuál es. Unos pocos son peligrosos, la mayoría son ridículos, y todos terminan en el salón con un trago.",
+     "**Los viejos miembros.** Los Cazadores que tacharon la línea hace años siguen perteneciendo, como un barco sigue perteneciendo a su puerto. Van a cenar, discuten los artículos, y cuando a la compañía le falta plata o valor, son los primeros a los que el capitán les escribe.",
+     "**Guardar el nombre.** Lo peor que le puede pasar a una compañía vieja es quedarse sin Cazadores. Una que está en sus últimos dos firma a casi cualquiera, y las Logias han visto nombres de cien años salvados por Bronces que nadie más quería."
     ]
    },
    {
@@ -49356,7 +49284,7 @@
     "list": [
      "**Lo que da un patrocinador:** un anticipo o una reparación, equipo de hechura superior, presentaciones, un amarradero en un puerto cerrado y un abogado cuando hace falta.",
      "**Lo que recibe un patrocinador:** su marca cosida debajo de los colores de la compañía, la primera llamada sobre el tiempo de la compañía y lo que digan los artículos del patrocinio.",
-     "**Lo que un patrocinador no puede comprar:** el [[Voto|Vow]]. Ningún patrocinador puede ordenarle a una compañía romper el [[Código|Code]], y una Logia tacha cualquier artículo que lo intente.",
+     "**Lo que un patrocinador no puede comprar:** el Voto. Ningún patrocinador puede ordenarle a una compañía romper el [[Código|Code]], y una Logia tacha cualquier artículo que lo intente.",
      "**A palo seco:** una compañía sin patrocinador. Unos lo llaman pobreza y otros libertad, muchas veces la misma compañía en la misma semana.",
      "**Cortar la marca:** cualquiera de las dos partes puede terminarlo. La compañía corta la marca del patrocinador de sus colores frente al Cronista, y los agujeros de la puntada se quedan."
     ],
@@ -49414,7 +49342,8 @@
    {
     "title": "El final",
     "paragraphs": [
-     "Una compañía termina cuando su último miembro tacha la línea en el Libro. Sus colores se cuelgan en la Logia donde firmó, y cada Logia vieja tiene un muro de ellos."
+     "Una compañía termina cuando su último Cazador tacha la línea en el Libro, y sus brazos se van con ella. Sus colores se cuelgan en la Logia donde firmó, y cada Logia vieja tiene un muro de ellos.",
+     "Las compañías viejas tienen un muro propio en su salón: un juego de colores por cada año que guardaron el nombre, cien y más, y un clavo vacío al final, para el del año que viene."
     ]
    },
    {
@@ -49424,26 +49353,30 @@
      "Elige el nombre antes de entrar. El Cronista ya oyó todos los chistes.",
      "Escribe qué pasa con la parte de un miembro muerto. Todas las compañías que se lo saltaron desearían no haberlo hecho.",
      "Primero los colores, después el patrocinador. La marca de un patrocinador se cose debajo de los colores por algo.",
-     "Lee dos veces los artículos del patrocinio, y pregunta qué hizo la última compañía para perderlos."
+     "Lee dos veces los artículos del patrocinio, y pregunta qué hizo la última compañía para perderlos.",
+     "¿Quieres un nombre viejo? Gánate una invitación. ¿Quieres uno nuevo? Fírmalo, y hazlo viejo."
     ]
    },
    {
     "title": "Ganchos de aventura",
     "paragraphs": [],
     "list": [
-     "El último miembro vivo de una compañía quiere ayuda para tachar la línea, y alguien no quiere que ese nombre quede libre.",
+     "El último Cazador de una compañía quiere ayuda para tachar la línea, y alguien no quiere que ese nombre quede libre.",
      "Un patrocinador le paga a una compañía seca para que pierda un contrato, sin ruido, frente a un rival que también patrocina.",
      "Un patrocinador quebró de la noche a la mañana, y sus acreedores dicen que el barco de la compañía era parte de los bienes.",
      "Dos patrocinadores quieren a la misma compañía de exploradores de profundidades, y cada uno mandó un regalo que no se puede devolver con cortesía.",
      "El patrocinador de una compañía pidió una cosita que no va del todo en contra del Código.",
-     "La prenda de tu compañía apareció en el abrigo de un desconocido, con una primera puntada que ninguno de ustedes dio."
+     "La prenda de tu compañía apareció en el abrigo de un desconocido, con una primera puntada que ninguno de ustedes dio.",
+     "A una compañía vieja le quedan dos Cazadores, y su capitán le ofrece al Bronce más nuevo del grupo un lugar, una parte y cien años de enemigos.",
+     "El brazo más viejo de una compañía, un cocinero que lleva cuarenta años navegando con ella, quiere presentarse a las Pruebas antes de morir, y el hierro de la compañía ya se le prometió a otro."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
      "“Hay una línea en el Libro de Ventoro con un nombre y ninguna firma debajo. El Cronista no la tacha y no dice quién le pidió que la guardara.” (un escribiente de la Logia)",
-     "“Una compañía seca de Puerto Sur ganó un barco a los dados, se cambió el nombre por el del barco y descubrió a la mañana siguiente por qué la compañía anterior quería deshacerse de él.” (un estibador de Puerto Sur)"
+     "“Una compañía seca de Puerto Sur ganó un barco a los dados, se cambió el nombre por el del barco y descubrió a la mañana siguiente por qué la compañía anterior quería deshacerse de él.” (un estibador de Puerto Sur)",
+     "“La compañía más vieja de Ventoro lleva ciento doce años guardando su línea. Su sangre nueva todavía tiene que robarle la pluma al Cronista y devolvérsela a su escritorio antes de que se dé cuenta.” (un escribiente de la Logia)"
     ]
    }
   ],
@@ -52921,8 +52854,7 @@
  "silver-stingray": {
   "gloss": "Silver Stingray",
   "aliases": [
-   "Raya de Plata",
-   "Plata"
+   "Raya de Plata"
   ],
   "subtitle": "Saber cuándo hablar, actuar y huir",
   "summary": "Ex pirata, charlatán y falsificador, y Cazador de Rango Oro en tiempo récord.",
