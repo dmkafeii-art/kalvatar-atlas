@@ -2,6 +2,13 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Nova — soundtrack player
+
+- The Atlas soundtrack has an expandable bilingual playlist, previous/next, play/pause, seek, volume, mute and repeat off/all/one. The existing mute and volume preferences carry over and repeat is now stored alongside them.
+- The player starts automatically when permitted and tries again on interaction if autoplay is blocked. Moving between routes preserves the current song and playback position. Routes with their own published themes offer an optional suggestion. The full playlist advances automatically, with repeat-all as the default.
+- Kept the single audio element, Media Session controls and pause/resume around other media. The approved recordings and manifest are unchanged. Cache versions are `soundtrack.js?v=3` and `soundtrack.css?v=3`.
+- Checked the player with the published MP3s in Chromium at 1280×800 and 390×844, EN/ES, paper and lantern. All eleven repository checks passed.
+
 ## 2026-12-09, Nova — Official Hyacinth illustration
 
 - Kafeii selected `hyacinth-butterfly-official-v1` as Hyacinth Alastor’s sole illustration. The app-level art override clears the older gallery in her entry. Vesna’s illustration remains in the Songcrest entry. The EN/ES share previews use the official portrait.

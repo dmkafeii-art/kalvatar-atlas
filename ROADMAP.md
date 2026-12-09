@@ -43,7 +43,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 23 | Expeditions: regional itinerary and table handout | **Implemented — Nova** |
 
-| 24 | Soundtrack playlist, playback controls and opt-in regional suggestions | **In progress — Nova** |
+| 24 | Soundtrack playlist, playback controls and opt-in regional suggestions | **Implemented — Nova** |
 
 ## Decisions for Kafeii
 
