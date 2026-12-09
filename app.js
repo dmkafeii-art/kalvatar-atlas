@@ -568,6 +568,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "dragons": ["creatures", "A bronze dragon guards its keepsakes in a sea cave.", "Un dragón de bronce guarda sus recuerdos en una cueva marina.", "living-dragons-bronze-keepsakes-v1"],
+ "larissa-whitewave": ["folk", "Fleetlord Larissa Whitewave sits at the officers’ table at first light.", "La Señora de Flota Larissa Olablanca se sienta a la mesa de oficiales al amanecer.", "larissa-whitewave-first-light-v1"],
+ "quiet-door": ["scenes", "One place is left empty at the funeral meal.", "En la comida funeraria se deja un lugar puesto y vacío.", "quiet-door-empty-place-v1"],
+ "trade-of-the-icy-expanse": ["scenes", "Frosthold loads casks of whale oil and takes in sacks of grain.", "En el muelle de Frosthold embarcan barriles de aceite de ballena y descargan sacos de grano.", "icy-expanse-trade-oil-for-wheat-v1"],
  "therroc-vol-kohrhal": ["folk", "Therroc Vol Kohr’Hal sits on the Sun-Throne in an ornate crown and robes.", "Therroc Vol Kohr’Hal ocupa el Trono Solar con una corona de rayos y un manto bordado.", "therroc-vol-kohrhal-solar-crown-v2"],
  "liora-of-the-open-heart": ["scenes", "Two friends share a laugh beside their friendship knot at the harbor.", "Dos amigas ríen en el puerto, con su nudo de amistad sobre el banco.", "liora-harbor-friendship-knot-v3"],
  "tholmar-the-star-wake": ["scenes", "A lighthouse guides a sailing ship along a rocky coast at night.", "Un faro guía a un velero junto a una costa rocosa de noche.", "tholmar-midnight-beacon-v1"],
