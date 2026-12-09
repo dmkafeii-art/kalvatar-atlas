@@ -68,9 +68,9 @@
     "Rumour",
     "Rumor"
    ],
-   "question": [
-    "Question for Kafeii",
-    "Pregunta para Kafeii"
+   "implied": [
+    "Implied by the text; reading approved by Kafeii (9 Dec 2026)",
+    "Implícito en el texto; lectura aprobada por Kafeii (9 dic 2026)"
    ]
   },
   "checks": {
@@ -85,6 +85,14 @@
    "unclear": [
     "Unclear",
     "Poco claro"
+   ],
+   "decided": [
+    "Decided",
+    "Decidido"
+   ],
+   "gap": [
+    "Gap",
+    "Hueco"
    ]
   }
  },
@@ -4126,16 +4134,18 @@
    "fromEntry": "bastion",
    "toEntry": null,
    "mode": "sea",
-   "days": null,
-   "status": "confirmed",
+   "days": 20,
+   "returnDays": 10,
+   "status": "implied",
    "refs": [
-    "bastion#/sections/2/paragraphs/0"
+    "bastion#/sections/2/paragraphs/0",
+    "cycle#/facts/0"
    ],
    "text": {
     "en": "Most people come to Bastion by the road from Ironfort, behind the Tannick carters, who haul everything on it, and cross the causeway under the gate-towers. Ships come in along the sea-road under the guns of the Gate forts and tie up at the Mole. From Bastion, as from Ironfort, the Crown Route runs north to Castia: a fortnight against the Crown Current, and a week home again with it behind you.",
     "es": "Casi todo el mundo llega a Bastión por el camino de Fuerte de Hierro, detrás de los carreteros Tannick, que acarrean todo lo que va por él, y cruza la calzada bajo las torres de la puerta. Los barcos entran por el camino de mar bajo los cañones de los fuertes de la Puerta y amarran en el Malecón. Desde Bastión, como desde Fuerte de Hierro, la Ruta de la Corona sube al norte hasta Castia: quince días contra la Corriente de la Corona, y una semana de vuelta con ella a favor."
    },
-   "note": "Ironfort sails the same route (\"From Bastion, as from Ironfort\")."
+   "note": "Ironfort sails the same route (\"From Bastion, as from Ironfort\"). A fortnight north and a week home, read as two ten-day Cycles and one: Kafeii approved the reading (9 Dec 2026)."
   },
   {
    "id": "goldwind-aurelion-courier",
@@ -4833,13 +4843,12 @@
    ]
   },
   {
-   "kind": "unclear",
-   "note": "The Crown Route takes \"a fortnight\" north and \"a week\" home. A week is a ten-day Cycle in Kalvatar; is a fortnight two Cycles (20 days) or 14 days?",
+   "kind": "decided",
+   "note": "The Crown Route takes \"a fortnight\" north and \"a week\" home. A week is a ten-day Cycle, so the route is read as 20 days north and 10 home (Kafeii approved the reading, 9 Dec 2026).",
    "refs": [
     "bastion#/sections/2/paragraphs/0",
     "cycle#/facts/0"
-   ],
-   "question": true
+   ]
   },
   {
    "kind": "gap",

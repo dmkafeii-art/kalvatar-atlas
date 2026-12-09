@@ -2,6 +2,11 @@
 
 Changes players would notice, newest first. Started 2026-12-07; earlier history is in the commit log.
 
+## 2026-12-09
+
+- The Price List's passage tip to tip now costs 45 Anchors in a cabin (it said 40), as the passage tool's daily rates give; the trade catalogue's note follows. (Flare, decided at Kafeii's request)
+- Spanish names agree everywhere: "mesas de pesar" for the scale-tables of The Twelve Flags, and "Escribientes Grises" in the Adventurers law tool. (Flare)
+
 ## 2026-12-07
 
 - The original soundtrack plays: two world tracks (Every Island Has a Story, Beyond the Horizon) and two for the Heartland (Crowns upon the Tide, Courts of the Heartland). Music starts on its own where the browser allows it, otherwise on the first tap; the Mute button is always at the bottom right and is remembered. The music fades when you move between regions, pauses for other media and for the phone's own controls, and shows on the lock screen. (Nova's engine, audio installed and tested by Flare)

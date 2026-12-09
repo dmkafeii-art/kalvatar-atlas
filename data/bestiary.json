@@ -6153,8 +6153,12 @@
       "ref": "tide-anemone#/facts/1"
      }
     ],
-    "places": [],
-    "regions": []
+    "places": [
+     "coral-kingdoms"
+    ],
+    "regions": [
+     "coral-kingdoms"
+    ]
    },
    "sizes": [
     "Tiny"
@@ -6272,9 +6276,7 @@
      "ref": "tide-anemone#/sections/4/paragraphs/1"
     }
    ],
-   "gaps": [
-    "no-place"
-   ]
+   "gaps": []
   },
   {
    "id": "lodge-hound",
@@ -9478,8 +9480,12 @@
       "ref": "strider-crab#/facts/1"
      }
     ],
-    "places": [],
-    "regions": []
+    "places": [
+     "coral-kingdoms"
+    ],
+    "regions": [
+     "coral-kingdoms"
+    ]
    },
    "sizes": [
     "Large"
@@ -9594,9 +9600,7 @@
      "ref": "strider-crab#/sections/5/paragraphs/0"
     }
    ],
-   "gaps": [
-    "no-place"
-   ]
+   "gaps": []
   },
   {
    "id": "tidesteed",
@@ -9643,8 +9647,12 @@
       "ref": "tidesteed#/facts/1"
      }
     ],
-    "places": [],
-    "regions": []
+    "places": [
+     "coral-kingdoms"
+    ],
+    "regions": [
+     "coral-kingdoms"
+    ]
    },
    "sizes": [
     "Large"
@@ -9758,9 +9766,7 @@
      "ref": "tidesteed#/sections/5/paragraphs/0"
     }
    ],
-   "gaps": [
-    "no-place"
-   ]
+   "gaps": []
   },
   {
    "id": "lamp-shoal",
@@ -9807,8 +9813,12 @@
       "ref": "lamp-shoal#/facts/1"
      }
     ],
-    "places": [],
-    "regions": []
+    "places": [
+     "coral-kingdoms"
+    ],
+    "regions": [
+     "coral-kingdoms"
+    ]
    },
    "sizes": [
     "Medium"
@@ -9923,9 +9933,7 @@
      "ref": "lamp-shoal#/sections/5/paragraphs/0"
     }
    ],
-   "gaps": [
-    "no-place"
-   ]
+   "gaps": []
   },
   {
    "id": "reefpurple-whelk",
@@ -14633,27 +14641,11 @@
     "gap": "no-place"
    },
    {
-    "creature": "tide-anemone",
-    "gap": "no-place"
-   },
-   {
     "creature": "glint-mole",
     "gap": "no-place"
    },
    {
     "creature": "herd-otter",
-    "gap": "no-place"
-   },
-   {
-    "creature": "strider-crab",
-    "gap": "no-place"
-   },
-   {
-    "creature": "tidesteed",
-    "gap": "no-place"
-   },
-   {
-    "creature": "lamp-shoal",
     "gap": "no-place"
    },
    {

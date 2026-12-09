@@ -35,7 +35,7 @@
     'tours.json': 'tours_es.json'
   };
   // Bump this when the data files change, so browsers fetch the new copies instead of cached ones.
-  var DATA_VERSION = 'p3z';
+  var DATA_VERSION = 'p3za';
   if (window.fetch) {
     var plain = window.fetch.bind(window);
     window.fetch = function (input, init) {

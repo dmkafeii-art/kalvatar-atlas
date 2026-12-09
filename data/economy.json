@@ -1797,8 +1797,8 @@
     "es": "De punta a punta, de la Frontera lejana al hielo lejano (de 5 a 6 meses)"
    },
    "price": {
-    "en": "10 Anchors on deck; 40 in a cabin",
-    "es": "10 Anclas en cubierta; 40 en camarote"
+    "en": "10 Anchors on deck; 45 in a cabin",
+    "es": "10 Anclas en cubierta; 45 en camarote"
    },
    "prices": [
     {
@@ -1807,8 +1807,8 @@
       "es": "Precio"
      },
      "value": {
-      "en": "10 Anchors on deck; 40 in a cabin",
-      "es": "10 Anclas en cubierta; 40 en camarote"
+      "en": "10 Anchors on deck; 45 in a cabin",
+      "es": "10 Anclas en cubierta; 45 en camarote"
      },
      "bits": [
       [
@@ -1816,8 +1816,8 @@
        1000
       ],
       [
-       4000,
-       4000
+       4500,
+       4500
       ]
      ]
     }
@@ -1828,8 +1828,8 @@
      1000
     ],
     [
-     4000,
-     4000
+     4500,
+     4500
     ]
    ],
    "ref": "price-list#/sections/3/table/rows/8"
@@ -8889,7 +8889,7 @@
    "kind": "documented",
    "text": {
     "en": "Ostrel also runs the scale-tables, where an imperial kohrval changes for ten Tides instead of the eleven it weighs, and keeps the difference.",
-    "es": "Los Ostrel también manejan las mesas de balanzas, donde un kohrval imperial se cambia por diez Mareas en vez de las once que pesa, y se quedan con la diferencia."
+    "es": "Los Ostrel también manejan las mesas de pesar, donde un kohrval imperial se cambia por diez Mareas en vez de las once que pesa, y se quedan con la diferencia."
    },
    "bits": [
     [
@@ -25008,8 +25008,8 @@
    ]
   },
   {
-   "kind": "inconsistent",
-   "note": "Tip to tip, far Frontier to far ice (5 to 6 months): 205 days × 5 Bits = 1025 Bits on deck (list: 1000–1000), 20 Bits a day in a cabin, a fifth more on legs to or from the ice = 4540 Bits (list: 4000–4000).",
+   "kind": "rounded",
+   "note": "Tip to tip, far Frontier to far ice (5 to 6 months): 205 days × 5 Bits = 1025 Bits on deck (list: 1000–1000), 20 Bits a day in a cabin, a fifth more on legs to or from the ice = 4540 Bits (list: 4500–4500).",
    "refs": [
     "price-list#/sections/3/table/rows/8",
     "adventurers.json#travel.modes"
@@ -25203,7 +25203,7 @@
   },
   {
    "kind": "consistent",
-   "note": "\"Passage, tip to tip\": 1000 Bits, as the Price List's \"Tip to tip, far Frontier to far ice (5 to 6 months): 10 Anchors on deck; 40 in a cabin\".",
+   "note": "\"Passage, tip to tip\": 1000 Bits, as the Price List's \"Tip to tip, far Frontier to far ice (5 to 6 months): 10 Anchors on deck; 45 in a cabin\".",
    "refs": [
     "price-list#/sections/3/table/rows/8",
     "trade-catalog.js#passage-tip-to-tip"

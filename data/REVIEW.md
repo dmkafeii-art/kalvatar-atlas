@@ -2,15 +2,27 @@
 
 Found while building the world data (9 Dec 2026). Nothing below was filled in: each item stays unknown in the data until Kafeii answers or the Atlas says it.
 
+## Decided (9 Dec 2026)
+
+Kafeii asked Flare to take the pending decisions "that make the most sense". Each reading below is marked `implied` in the data (never `confirmed`), with the passages it rests on:
+
+- **Faust.** Gavriel, Lady Eleanor and Wilhelm are Johann's siblings: the "brothers and sisters" who resent him (`house-faust` s0.p2, s7.p2–p4).
+- **Emberheart.** Lord Ignatius is Lady Calidra's brother: she "leaves the speaking to her brother", and he "speaks for the house" (s7.l0, s1.l4).
+- **Greymoor.** Aren is Lady Imara's heir: wages are paid "by the head of the house or her heir", and Aren stands beside her when she pays them (s6.l4, s7.p0). `heir.status` is `implied`, with `heir.member`.
+- **The Crown Route.** A fortnight north and a week home are 20 and 10 days: two ten-day Cycles and one (`bastion` s2.p0, `cycle` facts).
+- **The Coral Courts** and **the coral cities** are the courts of the Coral Kingdoms: tidesteed, strider-crab, tide-anemone and lamp-shoal now sit in `coral-kingdoms`.
+- **Tip to tip in a cabin.** The Price List now says 45 Anchors, as the passage tool's rates give (45.4). The catalogue note follows.
+- **Spanish names.** "Mesas de pesar" everywhere (The Twelve Flags and its rumour now match Ironfort) and "Escribientes Grises" everywhere (the law tool now matches House Holst).
+- **Procedural tables** stay, marked procedural, as built.
+
+The other heirs and kinship questions below stay open: the text does not point one way.
+
 ## Noble houses: questions for Kafeii
 
-**Heirs.** Fifteen of the twenty noble houses name no heir: Blackstrand, Caelvaron, Greymoor, Holst, Kaldmark, Pelagar, Quillane, Silverthorn, Solenne, Starborn, Stormweaver, Sunforge, Veldane, Vossreth (and Wingate). Faust and Vanris say "not named"; Vol Kaern has an heir presumptive (Lady Vaela).
+**Heirs.** Fourteen of the twenty noble houses name no heir: Blackstrand, Caelvaron, Holst, Kaldmark, Pelagar, Quillane, Silverthorn, Solenne, Starborn, Stormweaver, Sunforge, Veldane, Vossreth (and Wingate). Faust and Vanris say "not named"; Vol Kaern has an heir presumptive (Lady Vaela).
 
 **Kinship the text suggests but never states.** These people are in the data as "listed among the family", with no kinship line:
 
-- **Faust.** Gavriel, Lady Eleanor and Wilhelm. The entry speaks of Johann's resentful "brothers and sisters" and calls Seraphina "the only sibling who stands with Johann". Are the three his siblings?
-- **Emberheart.** Lady Calidra "leaves the speaking to her brother", and Lord Ignatius "speaks for the house". Is Ignatius her brother?
-- **Greymoor.** Is Aren, Lady Imara's eleven-year-old son, her heir? (The wage-day custom says "the head of the house or her heir".)
 - **Holst.** How are Reinhardt and his late sister Corina related to Lord Edran, who has two sons in the Armada and a daughter?
 - **Starborn.** Lady Astraea has two sons, both astronomers. Are they among Lord Orion, Altair and Relbic ("the youngest")?
 - **Varselis.** Are Lady Octavia, Julius, Calista and Aelius Lord Linus's children? (A rumour has Aelius asking "his father" for a frigate.)
@@ -33,7 +45,7 @@ Found while building the world data (9 Dec 2026). Nothing below was filled in: e
 - **No habitat or home (8):** aurocs, chartback-tortoise, grommoth, twincrest, songcrest, packthumb, giant-betta, common-beasts.
 - **No kind (23):** mostly the southern saurians, which have a Tradition instead of Companion or Working beast.
 - **Nothing on keeping or taming (24):** the same saurians, plus giant-betta and common-beasts.
-- **Habitat names no place with an entry (9):** ink-octopus, bookmark-silverfish, bubble-seahorse, tide-anemone, glint-mole (the Krysta mines), herd-otter (the Nine Mouths), strider-crab, tidesteed and lamp-shoal (the Coral Courts and coral cities).
+- **Habitat names no place with an entry (5):** ink-octopus, bookmark-silverfish, bubble-seahorse, glint-mole (the Krysta mines) and herd-otter (the Nine Mouths).
 - **Products:** only 13 creatures say what people take from them; prices appear in the text of 7 creatures, in the facts of 2 (one says "never sold") and in 4 stat block notes; 11 creatures match goods of the trade catalogue.
 
 **Inconsistencies** (listed in `audit.inconsistencies`):
@@ -41,7 +53,6 @@ Found while building the world data (9 Dec 2026). Nothing below was filled in: e
 - The Spanish is shorter in two sections: Craghorn, "Form and character" (2 English paragraphs, 1 Spanish) and Songcrest, "Vesna" (2 and 1).
 - All 84 creature stat blocks pass the arithmetic check (XP and proficiency by challenge rating, ability modifiers, Hit Points and hit dice by size, Constitution bonus, Initiative, Passive Perception, attack bonuses, damage averages). The same check over all 144 non-ship blocks, foes and Savage Lords included, finds nothing either.
 
-**Question for Kafeii.** Are "the Coral Courts" the courts of the Coral Kingdoms (the region `coral-kingdoms`)? If so, four creatures can be placed on the map.
 
 ## Cartography (`places.json`)
 
@@ -67,7 +78,7 @@ Found while building the world data (9 Dec 2026). Nothing below was filled in: e
 - Ironfort to Snowvah by the main legs is 205 days (5.7 months), within "five to six months".
 - Southhaven's fare (3 Anchors on deck, 12 in a cabin) matches the tool's daily rates.
 
-**Question for Kafeii.** The Crown Route takes "a fortnight" north and "a week" home. If a week is a ten-day Cycle, is a fortnight 20 days, or 14?
+**Decided.** The Crown Route is 20 days north and 10 home (see "Decided" above).
 
 ## Economy (`economy.json`)
 
@@ -79,12 +90,9 @@ Found while building the world data (9 Dec 2026). Nothing below was filled in: e
 - 53 trade catalogue goods, against the Price List.
 - The merchant ledger's wage presets, against Jobs and Wages.
 
-**Inconsistent:**
-
-- **Tip to tip in a cabin.** The Price List says 40 Anchors. The passage tool's own rates give 45.4: 20 Bits a day for 205 days, and a fifth more on the two legs to and from the ice. On deck the two agree (10 Anchors against 10.25). Which one should change?
-
 **Rounded, as written:**
 
+- **Tip to tip in a cabin.** 45 Anchors on the list against 45.4 by the rates (the list said 40 until 9 Dec 2026).
 - **Southhaven to Varan Port on deck.** 4 Anchors on the list against 3.75 by the rates.
 - **A laborer's month.** 1 Anchor (100 Bits), while 3 Bits a day over a 36-day month is 108.
 
@@ -98,10 +106,7 @@ Found while building the world data (9 Dec 2026). Nothing below was filled in: e
 - **No regional split.** 172 goods have one reference price only.
 - **Estimates.** 48 prices are DM estimates that the tools mark as such. Approving any of them as canon is Kafeii's call.
 
-**Spanish naming to settle:**
-
-- **Scale-tables:** "mesas de pesar" (Ironfort) and "mesas de balanzas" (The Twelve Flags).
-- **Grey Clerks:** "Escribientes Grises" (House Holst) and "Escribanos Grises" (the Adventurers law tool).
+**Spanish naming:** settled on 9 Dec 2026 ("mesas de pesar", "Escribientes Grises").
 
 ## Adventure tables (`adventure-tables.json`)
 

@@ -11,7 +11,8 @@
 //   house's people, no kinship stated), kin (kinship to the house stated), cousin-of-house,
 //   married-in, household (serves the house, not stated to be of the blood), struck (struck
 //   from the house or disowned), adopted, founder, historical, external (not of the house).
-// kin: [a, rel, b, ref, status?] with rel parent (a is b's parent), sibling, spouse, cousin,
+// kin: [a, rel, b, ref, status?] with status 'implied' for a reading Kafeii approved (9 Dec 2026:
+//   "take the decisions that make the most sense"), never shown as stated; rel parent (a is b's parent), sibling, spouse, cousin,
 //   aunt-uncle (a is b's aunt or uncle), grandparent, adoptive-parent, adoptive-sibling.
 // unnamed: kin the Atlas counts but does not name, from the named person's side
 //   (kin: child, parent, sibling, spouse, grandparent, grandchild).
@@ -87,6 +88,8 @@ export default {
     ],
     kin: [
       ['calidra', 'parent', 'dio', 's7.l2'],
+      // Calidra "leaves the speaking to her brother" (s7.l0); "Lord Ignatius speaks for the house" (s1.l4).
+      ['ignatius', 'sibling', 'calidra', 's1.l4', 'implied'], ['ignatius', 'sibling', 'calidra', 's7.l0', 'implied'],
     ],
     unnamed: [
       { of: 'calidra', kin: 'sibling', count: 1, ref: 's7.l0' },
@@ -107,6 +110,10 @@ export default {
       ['seraphina', 'parent', 'robin', 's7.p5'],
       ['johann', 'aunt-uncle', 'robin', 's7.p5'],
       ['johann', 'aunt-uncle', 'robin', 'robin-faust#f:Uncle'],
+      // "his brothers and sisters resent him" (s0.p2), and Seraphina is "the only sibling who stands with Johann".
+      ['gavriel', 'sibling', 'johann', 's7.p2', 'implied'], ['gavriel', 'sibling', 'johann', 's0.p2', 'implied'],
+      ['eleanor', 'sibling', 'johann', 's7.p3', 'implied'], ['eleanor', 'sibling', 'johann', 's0.p2', 'implied'],
+      ['wilhelm', 'sibling', 'johann', 's7.p4', 'implied'], ['wilhelm', 'sibling', 'johann', 's0.p2', 'implied'],
     ],
     unnamed: [
       { of: 'johann', kin: 'sibling', count: null, ref: 's0.p2' },
@@ -121,7 +128,8 @@ export default {
   'house-greymoor': {
     members: [
       { key: 'imara', name: 'Imara Greymoor', title: ['Lady', 'Dama'], roles: ['head'], refs: ['f:Head', 's7.p0', 's1.l5'] },
-      { key: 'aren', name: 'Aren', roles: ['kin'], refs: ['s7.p0'] },
+      // Wages are paid "by the head of the house or her heir in person" (s6.l4); Aren stands beside her when she pays them.
+      { key: 'aren', name: 'Aren', roles: ['kin', 'heir'], implied: ['heir'], refs: ['s7.p0', 's6.l4'] },
       { key: 'zyanya', name: 'Zyanya Greymoor', title: ['Fleetlord', 'Señora de Flota'], entry: 'zyanya-greymoor', roles: ['cousin-of-house'], refs: ['s7.p1', 's1.l5'] },
     ],
     kin: [

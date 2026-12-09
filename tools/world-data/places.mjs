@@ -17,13 +17,13 @@ export const vocab = {
   portKind: { great: ['Great port', 'Gran puerto'], legal: ['Port of call', 'Puerto de escala'], hidden: ['Hidden harbor', 'Puerto oculto'] },
   siteKind: { port: ['Port', 'Puerto'], sea: ['Sea feature', 'Accidente marino'], land: ['Inland', 'Interior'], area: ['District', 'Barrio'], lighthouse: ['Lighthouse', 'Faro'] },
   mode: { sea: ['By sea', 'Por mar'], river: ['Upriver', 'Río arriba'], road: ['By road', 'Por tierra'], rider: ['Courier on an auroc', 'Correo en uro'] },
-  status: { confirmed: ['Stated in the Atlas', 'Dicho en el Atlas'], rumor: ['Rumour', 'Rumor'], question: ['Question for Kafeii', 'Pregunta para Kafeii'] },
-  checks: { consistent: ['Consistent', 'Coherente'], inconsistent: ['Inconsistent', 'Incoherente'], unclear: ['Unclear', 'Poco claro'] },
+  status: { confirmed: ['Stated in the Atlas', 'Dicho en el Atlas'], rumor: ['Rumour', 'Rumor'], implied: ['Implied by the text; reading approved by Kafeii (9 Dec 2026)', 'Implícito en el texto; lectura aprobada por Kafeii (9 dic 2026)'] },
+  checks: { consistent: ['Consistent', 'Coherente'], inconsistent: ['Inconsistent', 'Incoherente'], unclear: ['Unclear', 'Poco claro'], decided: ['Decided', 'Decidido'], gap: ['Gap', 'Hueco'] },
 };
 
 // Routes and rules the entries state outside the sea network (refs read by hand).
 const OTHER_ROUTES = [
-  { id: 'crown-route', from: 'bastion', to: 'castia', mode: 'sea', refs: ['bastion#s2.p0'], note: 'Ironfort sails the same route ("From Bastion, as from Ironfort").' },
+  { id: 'crown-route', from: 'bastion', to: 'castia', mode: 'sea', days: 20, returnDays: 10, status: 'implied', refs: ['bastion#s2.p0', 'cycle#f:Length'], note: 'Ironfort sails the same route ("From Bastion, as from Ironfort"). A fortnight north and a week home, read as two ten-day Cycles and one: Kafeii approved the reading (9 Dec 2026).' },
   { id: 'goldwind-aurelion-courier', from: 'goldwind', to: 'aurelion', mode: 'rider', days: 1, refs: ['aurelion#s2.p0', 'house-holst#s2.l2'] },
   { id: 'heartland-crossing', from: 'heartland', to: 'heartland', mode: 'rider', days: 2, refs: ['house-silverthorn#s4.l2'], note: 'Across the Heartland, by a Lanthis rider; the road is not named.' },
   { id: 'briarcrown-rosemarch', from: 'briarcrown', to: 'house-alastor', mode: 'sea', days: 1, refs: ['briarcrown#s3.p0'], note: "To the Rose House's gardens on Rosemarch, which has no entry." },
@@ -103,11 +103,11 @@ export function buildPlaces() {
   const gs = legs.find(l => l.from === 'goldwind' && l.to === 'southhaven'), rate = id => T.modes.find(m => m.id === id).bits;
   const deck = gs.days * rate('rations') / 100, cabin = gs.days * rate('cabin') / 100;
   audit.push({ kind: deck === 3 && cabin === 12 ? 'consistent' : 'inconsistent', note: `Goldwind to Southhaven: ${gs.days} days × ${rate('rations')} Bits (deck, ship's rations) = ${deck} Anchors and × ${rate('cabin')} Bits (cabin) = ${cabin} Anchors; Southhaven says 3 Anchors on deck or 12 in a cabin.`, refs: ['southhaven#/sections/2/paragraphs/0', gs.source] });
-  audit.push({ kind: 'unclear', note: 'The Crown Route takes "a fortnight" north and "a week" home. A week is a ten-day Cycle in Kalvatar; is a fortnight two Cycles (20 days) or 14 days?', refs: ['bastion#/sections/2/paragraphs/0', 'cycle#/facts/0'], question: true });
+  audit.push({ kind: 'decided', note: 'The Crown Route takes "a fortnight" north and "a week" home. A week is a ten-day Cycle, so the route is read as 20 days north and 10 home (Kafeii approved the reading, 9 Dec 2026).', refs: ['bastion#/sections/2/paragraphs/0', 'cycle#/facts/0'] });
 
   const other = OTHER_ROUTES.map(r => {
     const refs = r.refs.map(x => resolve(x));
-    return { id: r.id, from: r.from, to: r.to, fromEntry: byId[r.from] ? r.from : null, toEntry: byId[r.to] ? r.to : null, mode: r.mode, days: r.days ?? null, status: r.status || 'confirmed', refs: refs.map(x => x.pointer), text: { en: refs[0].en, es: refs[0].es }, ...(r.note ? { note: r.note } : {}) };
+    return { id: r.id, from: r.from, to: r.to, fromEntry: byId[r.from] ? r.from : null, toEntry: byId[r.to] ? r.to : null, mode: r.mode, days: r.days ?? null, ...(r.returnDays ? { returnDays: r.returnDays } : {}), status: r.status || 'confirmed', refs: refs.map(x => x.pointer), text: { en: refs[0].en, es: refs[0].es }, ...(r.note ? { note: r.note } : {}) };
   });
   const rules = RULES.map(r => { const refs = r.refs.map(x => resolve(x)); return { id: r.id, text: { en: refs[0].kind === 'fact' ? `${refs[0].label.en}: ${refs[0].en}` : refs[0].en, es: refs[0].kind === 'fact' ? `${refs[0].label.es}: ${refs[0].es}` : refs[0].es }, refs: refs.map(x => x.pointer) }; });
   const hazards = HAZARDS.map(h => {
