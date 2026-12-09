@@ -27,6 +27,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Look and exploration (Nova)
 
+- **Done (Nova)** — Published the approved Rose House garden portrait in Hyacinth Alastor’s gallery.
+
 | # | Task | Status |
 | --- | --- | --- |
 | 10 | Interactive map, connected to entries | **Implemented in main — regional inspector, chart layers and locator; browser checks pending** |

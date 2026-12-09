@@ -2,6 +2,10 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Nova — Hyacinth’s Rose House garden portrait
+
+- Added Kafeii’s selected full-scene garden portrait to Hyacinth Alastor’s gallery via `app.js`, with English and Spanish captions and three responsive WebP sizes. The generated entry data needs no change.
+
 ## 2026-12-09 (morning), Flare — Kafeii's pending decisions taken
 
 Kafeii asked Flare to take the pending world-data decisions "that make the most sense". Taken, and recorded in `data/REVIEW.md` ("Decided"):
