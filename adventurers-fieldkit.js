@@ -9,7 +9,8 @@ window.KalvatarFieldkit=(()=>{
  ['expeditions','#adventurers/expeditions','Expeditions','Expediciones'],
  ['trade-opportunities','#adventurers/trade-opportunities','Trade opportunities','Oportunidades comerciales'],
  ['dice','#adventurers/dice','Dice roller','Tirador de dados'],
- ['field-notes','#adventurers/field-notes','Field notebook','Cuaderno de campo']];
+ ['field-notes','#adventurers/field-notes','Field notebook','Cuaderno de campo'],
+ ['initiative','#adventurers/initiative','Initiative tracker','Gestor de iniciativa']];
  const P=(en,es)=>[en,es],pick=a=>a[Math.floor(Math.random()*a.length)],roll=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  const sample=(a,n)=>{let b=a.slice(),out=[];while(b.length&&out.length<n)out.push(b.splice(roll(0,b.length-1),1)[0]);return out};
  const jobs=[
@@ -53,7 +54,7 @@ window.KalvatarFieldkit=(()=>{
   const goods=api.goods().filter(g=>Array.isArray(g.name)&&g.name.length>=2&&g.name.every(x=>typeof x==='string')&&(!g.source||api.canSee(g.source))&&(!g.regionalOnly||g.regionalOnly.includes(ri))&&g.prices?.[ri]!=null&&['staple','craft','luxury'].includes(g.kind));
   if(id==='market-stalls'){
    const choices=shops.filter(s=>goods.some(g=>s[1].includes(g.kind))),shop=ctx.shop==='any'?pick(choices):shops[Number(ctx.shop)];
-   if(!shop)return [];
+   if(!shop||!goods.some(g=>shop[1].includes(g.kind)))return [];
    return [card(shop[0],[[P('Stock','Inventario'),P('Sample inventory; documented unit prices only.','Inventario de ejemplo; solo precios unitarios documentados.')],...sample(goods.filter(g=>shop[1].includes(g.kind)),6).map(g=>[g.name,api.pricePair(g.prices[ri])]),[P('Market condition','Condición del mercado'),pick([P('A small delivery has just arrived.','Acaba de llegar un pequeño envío.'),P('The seller is taking orders for the next sailing.','El vendedor acepta pedidos para la próxima salida.'),P('Several buyers are comparing prices.','Varios compradores comparan precios.')])]],port?[port.id]:[])];
   }
   if(id==='trade-opportunities'){
@@ -66,13 +67,23 @@ window.KalvatarFieldkit=(()=>{
  }
  function parseDice(raw){const m=String(raw).trim().match(/^(\d{1,2})?d(4|6|8|10|12|20|100)(?:\s*([+-])\s*(\d{1,3}))?$/i);if(!m)return null;let n=+(m[1]||1);if(n<1||n>50)return null;return {n,sides:+m[2],mod:(m[3]==='-'?-1:1)*+(m[4]||0)}}
  function render(id,api){
+  if(id==='initiative')return renderInitiative(api);
   const {h,t,frame,sel,data,linkTo,regionName,canSee,titleOf}=api;
   const l=p=>t(p[0],p[1]??p[0]), tr=(en,es)=>h(t(en,es));
   const s=states.get(id)||{region:regions[1],port:'',risk:'1',shop:'any',destination:regions[0],results:[],expr:'1d20',diceMode:'normal'};states.set(id,s);
   const root=()=>document.querySelector('#fieldkit');
   const status=msg=>{const e=root()?.querySelector('[data-status]');if(e)e.textContent=msg};
-  const portOptions=()=>data.travel.ports.filter(p=>p.kind!=='hidden'&&canSee(p.id)&&p.region===data.regions[s.region].name).map(p=>[p.id,titleOf(p.id)]);
-  function portContext(){const p=data.travel.ports.find(p=>p.id===s.port&&portOptions().some(x=>x[0]===p.id));return p?{id:p.id,name:api.portPair(p.id)[0],nameEs:api.portPair(p.id)[1]}:null}
+  const publicPorts=()=>api.ports.filter(p=>p.kind!=='hidden'&&canSee(p.id));
+  const portOptions=()=>publicPorts().filter(p=>p.region===api.regionPair(s.region)[0]).map(p=>[p.id,titleOf(p.id)]);
+  if(s.context!==location.hash){
+   s.context=location.hash;
+   const params=new URLSearchParams(location.hash.split('?')[1]||'');
+   const p=publicPorts().find(p=>p.id===params.get('port'));
+   const region=p?regions.find(r=>api.regionPair(r)[0]===p.region):params.get('region');
+   if(regions.includes(region)){s.region=region;s.port=p?.id||'';s.results=[];if(s.destination===region)s.destination=regions.find(r=>r!==region);}
+  }
+  if(!portOptions().some(p=>p[0]===s.port))s.port='';
+  function portContext(){const p=publicPorts().find(p=>p.id===s.port&&portOptions().some(x=>x[0]===p.id));return p?{id:p.id,name:api.portPair(p.id)[0],nameEs:api.portPair(p.id)[1]}:null}
   function renderCards(cards,notebook=false){
    return cards.length?cards.map((c,i)=>'<article class="adv-sheet fk-card"><header><p class="adv-sheet-kicker">'+tr('Generated field note','Nota de campo generada')+'</p><h3 class="adv-sheet-name">'+h(l(c.title))+'</h3></header><dl>'+c.rows.map(([k,v])=>'<div class="adv-row"><dt>'+h(l(k))+'</dt><dd>'+h(l(v))+'</dd></div>').join('')+'</dl>'+(c.links?.length?'<p class="adv-note">'+c.links.filter(canSee).map(x=>linkTo(x)).join(' · ')+'</p>':'')+'<div class="pack-actions"><button type="button" class="adv-copy" data-copy="'+i+'">'+tr('Copy','Copiar')+'</button><button type="button" class="adv-copy" data-save="'+i+'">'+(notebook?tr('Remove','Quitar'):tr('Save to notebook','Guardar en cuaderno'))+'</button></div></article>').join(''):'<p class="adv-empty">'+tr(notebook?'No saved notes yet.':'No matching results with documented prices.',notebook?'Todavía no hay notas guardadas.':'No hay resultados que coincidan con precios documentados.')+'</p>';
   }
@@ -112,5 +123,59 @@ window.KalvatarFieldkit=(()=>{
    }
   });
  }
- return {tools,render,generate,parseDice};
+
+ const initiativeKey='kalvatar-initiative-v1';
+ const bounded=(v,min,max,fallback=0)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Math.trunc(Number(v)))):fallback;
+ function initiativeOrder(rows){return rows.slice().sort((a,b)=>b.init-a.init||a.seq-b.seq)}
+ function advanceTurn(rows,current,round,step){
+  if(!rows.length)return {current:null,round:1};
+  let i=rows.findIndex(r=>r.id===current);
+  if(i<0)return {current:rows[0].id,round:Math.max(1,round)};
+  if(step>0)return {current:rows[(i+1)%rows.length].id,round:round+(i===rows.length-1?1:0)};
+  if(i===0&&round===1)return {current,round};
+  return {current:rows[(i+rows.length-1)%rows.length].id,round:Math.max(1,round-(i===0?1:0))};
+ }
+ let initiative=null;
+ function loadInitiative(){
+  if(initiative)return initiative;
+  let saved={};try{saved=JSON.parse(localStorage.getItem(initiativeKey)||'{}')||{}}catch{}
+  const used=new Set(),rows=[];
+  for(const r of Array.isArray(saved.rows)?saved.rows.slice(0,80):[]){
+   if(!r||typeof r.id!=='string'||used.has(r.id)||typeof r.name!=='string'||!r.name.trim())continue;
+   used.add(r.id);let max=bounded(r.max,0,99999);
+   rows.push({id:r.id,name:r.name.slice(0,80),init:bounded(r.init,-100,100),max,hp:bounded(r.hp,0,max),note:typeof r.note==='string'?r.note.slice(0,250):'',seq:rows.length});
+  }
+  initiative={rows:initiativeOrder(rows),current:used.has(saved.current)?saved.current:null,round:bounded(saved.round??1,1,9999,1),seq:rows.length};
+  return initiative
+ }
+ function renderInitiative(api){
+  const {h,t,frame}=api,st=loadInitiative(),tr=(en,es)=>h(t(en,es));
+  const root=()=>document.querySelector('#fk-initiative');
+  const status=(msg)=>{const e=root()?.querySelector('[data-status]');if(e)e.textContent=msg};
+  function persist(){try{localStorage.setItem(initiativeKey,JSON.stringify(st));return true}catch{return false}}
+  const save=()=>{if(!persist())status(t('Could not save on this device.','No se pudo guardar en este dispositivo.'));};
+  frame('initiative','<div id="fk-initiative"><p class="adv-lead">'+tr('Keep the table moving: track turn order, rounds, hit points and conditions. Everything stays on this device.','Mantén el ritmo de la partida: controla iniciativa, rondas, puntos de golpe y condiciones. Todo queda en este dispositivo.')+'</p><section class="adv-panel adv-shop"><form id="fk-init-add"><div class="adv-controls"><label class="pack-label">'+tr('Combatant','Combatiente')+'<input name="name" maxlength="80" required placeholder="'+tr('Name','Nombre')+'"></label><label class="pack-label">'+tr('Initiative','Iniciativa')+'<input name="init" type="number" min="-100" max="100" value="10" required></label><label class="pack-label">'+tr('Maximum HP (optional)','PG máximos (opcional)')+'<input name="max" type="number" min="0" max="99999" placeholder="0"></label></div><div class="pack-actions"><button class="button" type="submit">'+tr('Add combatant','Añadir combatiente')+'</button></div></form><p class="adv-hint">'+tr('Ties keep insertion order. Combatants at 0 HP are not skipped automatically.','Los empates mantienen el orden de entrada. Los combatientes con 0 PG no se saltan automáticamente.')+'</p><div class="pack-actions"><button type="button" class="button cream" data-step="-1">'+tr('Previous turn','Turno anterior')+'</button><button type="button" class="button" data-step="1">'+tr('Next turn','Siguiente turno')+'</button><button type="button" class="button cream" data-reset>'+tr('Reset combat','Reiniciar combate')+'</button></div><p role="status" class="adv-hint" data-status></p><div id="fk-init-board"></div></section><p><a href="#adventurers/dice">'+tr('Open dice roller','Abrir tirador de dados')+' →</a> · <a href="#adventurers/encounters">'+tr('Encounter generator','Generador de encuentros')+' →</a></p></div>');
+  const input=(label,key,value,min,max)=>'<label>'+label+'<input data-edit="'+key+'" type="number" min="'+min+'" max="'+max+'" value="'+value+'"></label>';
+  function draw(){
+   const board=root().querySelector('#fk-init-board');
+   st.rows=initiativeOrder(st.rows);
+   const active=st.rows.find(r=>r.id===st.current);
+   board.innerHTML='<div class="fk-init-round"><strong>'+tr('Round','Ronda')+' '+st.round+'</strong><span>'+h(active?active.name:t('Not started','Sin comenzar'))+'</span></div>'+
+   (st.rows.length?st.rows.map(r=>'<article class="fk-init-row'+(r.id===st.current?' fk-current':'')+'" data-combatant="'+h(r.id)+'"><header><strong>'+h(r.name)+'</strong><span>'+ (r.id===st.current?tr('Current turn','Turno actual'):'')+'</span></header><div class="fk-init-fields">'+input(tr('Initiative','Iniciativa'),'init',r.init,-100,100)+(r.max?input(tr('HP','PG'),'hp',r.hp,0,r.max):'')+input(tr('Max HP','PG máx.'),'max',r.max,0,99999)+'</div><label class="fk-init-note">'+tr('Conditions / notes','Condiciones / notas')+'<input data-edit="note" maxlength="250" value="'+h(r.note)+'"></label><div class="pack-actions"><button type="button" class="adv-copy" data-activate>'+tr('Set turn','Fijar turno')+'</button><button type="button" class="adv-copy" data-remove>'+tr('Remove','Quitar')+'</button></div></article>').join(''):'<p class="adv-empty">'+tr('Add the first combatant to begin.','Añade al primer combatiente para comenzar.')+'</p>');
+  }
+  root().querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(st.rows.length>=80){status(t('Maximum 80 combatants.','Máximo de 80 combatientes.'));return}const form=e.currentTarget,fd=new FormData(form),name=String(fd.get('name')||'').trim();if(!name)return;let max=bounded(fd.get('max'),0,99999);st.rows.push({id:String(Date.now())+'-'+st.seq,seq:st.seq++,name:name.slice(0,80),init:bounded(fd.get('init'),-100,100),max,hp:max,note:''});form.reset();draw();save();form.elements.name.focus()});
+  root().addEventListener('change',e=>{const k=e.target.dataset.edit,id=e.target.closest('[data-combatant]')?.dataset.combatant,r=st.rows.find(x=>x.id===id);if(!r)return;if(k==='note')r.note=e.target.value.slice(0,250);else if(k==='init')r.init=bounded(e.target.value,-100,100);else if(k==='hp')r.hp=bounded(e.target.value,0,r.max);else if(k==='max'){r.max=bounded(e.target.value,0,99999);r.hp=Math.min(r.hp,r.max)}draw();save()});
+  root().addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.hasAttribute('data-step')){Object.assign(st,advanceTurn(st.rows,st.current,st.round,Number(b.dataset.step)));draw();save();return}
+   if(b.hasAttribute('data-reset')){if(!confirm(t('Clear every combatant and start over?','¿Eliminar todos los combatientes y empezar de nuevo?')))return;Object.assign(st,{rows:[],current:null,round:1,seq:0});draw();save();return}
+   const id=b.closest('[data-combatant]')?.dataset.combatant;if(!id)return;
+   if(b.hasAttribute('data-activate'))st.current=id;
+   else if(b.hasAttribute('data-remove')){if(st.current===id){const next=advanceTurn(st.rows,id,st.round,1);st.current=next.current===id?null:next.current;st.round=next.round;}st.rows=st.rows.filter(r=>r.id!==id);if(!st.rows.length){st.current=null;st.round=1;}}
+   else return;
+   draw();save()
+  });
+  draw();
+ }
+
+ return {tools,render,generate,parseDice,initiativeOrder,advanceTurn};
 })();
