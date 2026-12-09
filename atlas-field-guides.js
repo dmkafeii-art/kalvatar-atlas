@@ -4,7 +4,7 @@ window.AtlasFieldGuides=(()=>{
 const t=(en,es)=>Pack2.text(en,es),fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const plain=s=>String(s??'').replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,'$1');
 const clean=s=>esc(plain(s)), readable=id=>!!byId[id]&&Pack2.canRead(id);
-const art=e=>articleImages(e).find(x=>x.kind!=='plate');
+const art=e=>e?articleImages(e).find(x=>x.kind!=='plate'):null;
 const thumb=(e)=>{const a=art(e);return a?.thumb?'<img src="'+esc(a.thumb)+'" alt="" width="160" height="120" loading="lazy" decoding="async">':'<span class="fg-art-fallback" aria-hidden="true">✧</span>'};
 const entryLink=e=>'<a href="#entry/'+esc(e.id)+'">'+clean(e.title)+'</a>';
 const missing=()=>t('Not recorded','Sin registrar');
@@ -30,7 +30,7 @@ const labelFor=k=>factLabels[k]?t(...factLabels[k]):k;
 const factHtml=(f,r,v)=>f&&supported(f.ref,r.id)?evidence(v,clean(lang(f.value))+[...new Set([...(f.houses||[]),...(f.entries||[]),...(f.places||[])])].filter(readable).map(id=>'<span class="fg-related">'+linked(id)+'</span>').join(''),f.ref,r.id):unknown(v);
 const heirHtml=(r,v)=>{
  const status=r.heir?.status||'unknown',f=r.facts.heir||r.facts.heirPresumptive;
- if(status==='unknown'||!f||!supported(f.ref,r.id))return unknown(v);
+ if(status==='unknown'||!f||!supported(f.ref,r.id))return unknown(v)+sources(r.id,r.id);
  const labels={named:['Named','Nombrado'], 'heir-presumptive':['Heir presumptive','Heredero presunto']};
  return evidence(v,clean(lang(f.value))+' <span class="fg-tag">'+clean(labels[status]?t(...labels[status]):statusLabel(v,status))+'</span>',f.ref,r.id,status==='not-named'?'not-named':'confirmed')
 };
@@ -76,7 +76,7 @@ function familyHtml(r,v){
  const kin=r.kinship.filter(k=>people.has(k.a)&&people.has(k.b)&&supported(k.refs,r.id));
  const unnamed=r.unnamedKin.filter(k=>people.has(k.of)&&supported(k.ref,r.id));
  const relations=kin.map(k=>'<li><div class="fg-kin-line"><strong>'+name(k.a)+'</strong><span>'+clean(code(v,'kin',k.rel))+'</span><strong>'+name(k.b)+'</strong></div>'+badge(v,k.status)+sources(k.refs,r.id)+'</li>').join('');
- const un=unnamed.map(k=>{const named=(k.named||[]).filter(id=>people.has(id));return '<li><strong>'+name(k.of)+'</strong> · '+clean(code(v,'unnamed',k.kin))+' · '+(k.count==null?t('Count not recorded','Cantidad sin registrar'):clean(k.count))+(k.count!=null&&!(k.named||[]).length?' · '+t('Unnamed','Sin nombrar'):'')+(named.length?' · '+t('Named among them','Nombrados entre ellos')+': '+named.map(name).join(', '):'')+(k.family?' · '+linked(k.familyHouse,k.family):'')+(k.deceased?' · '+t('Deceased','Fallecidos'):'')+' '+badge(v,k.status)+sources(k.ref,r.id)+'</li>'}).join('');
+ const un=unnamed.map(k=>{const named=(k.named||[]).filter(id=>people.has(id));return '<li><strong>'+name(k.of)+'</strong> · '+clean(code(v,'unnamed',k.kin))+' · '+(k.count==null?t('Count not recorded','Cantidad sin registrar'):clean(k.count))+(k.count!=null&&!(k.named||[]).length?' · '+t('Unnamed','Sin nombrar'):'')+(k.count!=null&&(k.named||[]).length&&k.count>k.named.length?' · '+(k.count-k.named.length)+' '+t('unnamed','sin nombrar'):'')+(named.length?' · '+t('Named among them','Nombrados entre ellos')+': '+named.map(name).join(', '):'')+(k.family?' · '+linked(k.familyHouse,k.family):'')+(k.deceased?' · '+t('Deceased','Fallecidos'):'')+' '+badge(v,k.status)+sources(k.ref,r.id)+'</li>'}).join('');
  return '<p class="fg-foot">'+t('Listed among the family is a role, not a relationship. Only the sourced lines below state kinship.','Figurar en la familia es un rol, no un parentesco. Solo las líneas con fuente de abajo declaran parentesco.')+'</p><div class="fg-people">'+(members.map(person).join('')||unknown(v))+'</div><h4>'+t('Documented kinship','Parentescos documentados')+'</h4>'+(relations?'<ul class="fg-kin">'+relations+'</ul>':unknown(v))+'<h4>'+t('Unnamed kin','Parientes sin nombre')+'</h4>'+(un?'<ul class="fg-kin">'+un+'</ul>':unknown(v))
 }
 const panel=(title,html,open=false)=>'<details class="fg-detail-section"'+(open?' open':'')+'><summary>'+clean(title)+'</summary><div>'+html+'</div></details>';
@@ -149,7 +149,7 @@ function draw(host,kind,dataset){
    const e=byId[r.id],meta=creature?[b?.size?code(v,'size',b.size):missing(),b?.cr?'CR '+b.cr.label:'']: [rankGroup(r,v)|| (r.type==='family'?t('Family','Familia'):missing()),lang(r.region)];
    const intro=creature?r.habitat.facts.find(f=>supported(f.ref,r.id)):r.facts.motto;
    return '<article class="fg-card"><a class="fg-entry" href="#entry/'+esc(r.id)+'">'+thumb(e)+'<div><small>'+clean(meta.filter(Boolean).join(' · '))+'</small><h3>'+clean(lang(r.name))+'</h3>'+(creature&&b?.name&&b.name!==lang(r.name)?'<small>'+clean(b.name)+'</small>':'')+'<p>'+clean(intro&&supported(intro.ref,r.id)?lang(intro.value):lang(r.region))+'</p></div></a>'+
-   '<div class="fg-card-evidence">'+(intro&&supported(intro.ref,r.id)?badge(v)+sources(intro.ref,r.id):unknown(v))+(creature?Object.keys(v.uses).filter(k=>hasUse(r,k)).map(k=>'<span class="fg-tag">'+clean(code(v,'uses',k))+'</span>').join(''):rankGroup(r,v)?sources(r.rankGroup.ref,r.id):'')+'</div>'+
+   '<div class="fg-card-evidence">'+(intro&&supported(intro.ref,r.id)?badge(v)+sources(intro.ref,r.id):unknown(v))+(creature?Object.keys(v.uses).filter(k=>hasUse(r,k)).map(k=>'<span class="fg-tag">'+clean(code(v,'uses',k))+'</span>'+sources(useRefs(r,k),r.id)).join('')+(b?.source?sources(b.source,r.id):''):rankGroup(r,v)?sources(r.rankGroup.ref,r.id):'')+'</div>'+
    '<div class="fg-card-actions"><button type="button" class="adv-copy" data-fg-detail="'+esc(key)+'">'+t(creature?'Field notes':'Family & records',creature?'Notas de campo':'Familia y registros')+'</button><button type="button" class="adv-copy" data-fg-compare="'+esc(key)+'" aria-pressed="'+state.selected.has(key)+'"'+(!state.selected.has(key)&&state.selected.size>=3?' disabled':'')+'>'+ (state.selected.has(key)?t('Selected ✓','Seleccionado ✓'):t('Compare','Comparar'))+'</button>'+(creature&&b?.source?'<button type="button" class="adv-copy" data-fg-block="'+esc(key)+'">'+t('Stat block','Stat block')+'</button>':'')+'</div></article>'
   }).join(''):'<p>'+t('No records match these filters.','Ningún registro coincide con estos filtros.')+'</p>';
  }
