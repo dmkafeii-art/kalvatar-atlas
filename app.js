@@ -570,6 +570,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "ilis": ["scenes", "A family plants a tree to celebrate a birth in honor of Ilis.", "Una familia planta un árbol en honor a Ilis para celebrar un nacimiento.", "ilis-birth-tree"],
+ "sevrin-the-chainbreaker": ["scenes", "A freed man hangs his broken iron collar by the door.", "Un hombre libre cuelga su antiguo collar de hierro, ya roto, junto a la puerta.", "sevrin-broken-collar"],
+ "eliol": ["scenes", "An apprentice studies a star chart during the Registry’s copper examinations.", "Una aprendiz estudia una carta celeste durante los exámenes de cobre del Registro.", "eliol-copper-examination"],
+ "work-at-sea": ["scenes", "The first mate checks the pay-book while the crew waits on deck.", "La primera oficial consulta el libro de pagos mientras la tripulación espera en cubierta.", "work-at-sea-merchant-payday"],
  "breath-that-wanders": ["scenes", "An Aethyn watches a distant storm from above the clouds.", "Un Aethyn observa una tormenta lejana desde lo alto de las nubes.", "breath-that-wanders-far-view"],
  "green-hunter": ["scenes", "A wood elf runs unarmed through the forest in honor of the Green Hunter.", "Una elfa del bosque corre desarmada en honor al Cazador Verde.", "green-hunter-rite-of-the-run"],
  "idel": ["scenes", "A Pocchin matriarch spends her first coin of the day on bread for someone else.", "Una matriarca pucchin usa la primera moneda del día para comprarle pan a otra persona.", "idel-first-coin-pucchin"],
