@@ -613,7 +613,8 @@
    "hunters",
    "council",
    "coinage",
-   "long-war"
+   "long-war",
+   "house-ostrel"
   ],
   "illustration": {
    "src": "assets/scenes/ironfort-painterly-v2-960.webp",
@@ -19321,7 +19322,130 @@
    "jakupur",
    "saltreach",
    "sister-smoke",
-   "spire-floor"
+   "spire-floor",
+   "house-ostrel"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "house-ostrel",
+  "title": "House Ostrel",
+  "category": "power",
+  "region": "Northern Frontier",
+  "subtitle": "The Scale at the Gate",
+  "summary": "The Scale at the Gate: one of the Twelve Flags, the house that farms the Gate-Tithe at Ironfort, weighs everything that passes to or from Assios, and changes imperial gold for Council coin.",
+  "sections": [
+   {
+    "title": "The house",
+    "paragraphs": [
+     "House Ostrel is one of the Twelve Flags. From the Tithe-House at Ironfort it farms the Gate-Tithe, paying the Council a fixed sum and keeping whatever it collects beyond that; it runs the Ironfort scale-tables, where kohrvals and continental silver become Council coin; and it imports continental steel, wine, books, and Free City firearms.",
+     "Its flag is an iron-grey gate-arch with a gold coin in the keystone, on black. Its motto is “Nothing Passes Unweighed.”"
+    ]
+   },
+   {
+    "title": "The Gate-Tithe",
+    "paragraphs": [
+     "Monopolies and tolls are the Council’s to give, and the Gate-Tithe is Ostrel’s: a tenth of everything entering or leaving for Assios, one Tide in every Anchor, collected under Council contract. It made Ironfort rich and Black Harbor necessary.",
+     "The Tithe-Mistress gathers it with a clerk’s care and a garrison’s weight behind her. Through the Gate, and the tithe-house House Ostrel runs on the Council’s behalf, the islands trade with the continent’s war."
+    ]
+   },
+   {
+    "title": "The scale-tables",
+    "paragraphs": [
+     "The kohrval is imperial gold, stamped with the Sun-Throne, heavier than an Anchor, worth eleven Tides by weight, and rimmed WEAKNESS IS A CHOICE. At the Ironfort scale-tables it changes for ten, and Ostrel keeps the difference: one of the quieter reasons House Ostrel is rich."
+    ]
+   },
+   {
+    "title": "The family",
+    "list": [
+     "**Maren Ostrel**, Tithe-Mistress of Ironfort, head of the house.",
+     "**Aldous Ostrel**, her brother, master of the scale-tables.",
+     "**Hedric Ostrel**, her son, who reads more Returned Crown pamphlets than is wise for a tithe-farmer’s heir."
+    ]
+   },
+   {
+    "title": "Friends and rivals",
+    "list": [
+     "**House Faust.** The Council pays half the Bastion garrison, and pays it late. When it is late, the Ostrel bond of Ironfort pays the soldiers on credit, and the Council pays Ostrel later still. House Aubrel, the garrison’s paymasters, keeps the Faust accounts with Ostrel.",
+     "**Vantrey.** Ostrel tithes what Vantrey ships north, and the two houses audit each other with a thoroughness that is almost affection.",
+     "**Black Harbor.** House Ostrel counts Black Harbor’s smugglers as its rivals, and they return the compliment."
+    ]
+   },
+   {
+    "title": "As the quays tell it",
+    "paragraphs": [
+     "At Ironfort the tithe-house opens with the morning gun. The continental ships come in under Wakefort’s guns and tie up at the tithe-quay, where Ostrel’s clerks weigh everything, the scale-tables change kohrvals for Anchors at ten Tides, and the Faust officers in the coffee-house above the quay count every ship and every passenger."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“There was an imperial kohrval in the Bastion pay-chest last winter. House Faust wants to know how it got there. House Ostrel wants it forgotten.” (an Aubrel clerk)"
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "An imperial kohrval has turned up in the Bastion garrison’s pay-chest, and nobody in Bastion has been north of the Gate."
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Known as",
+    "the Scale at the Gate"
+   ],
+   [
+    "Kind",
+    "a merchant house, one of the Twelve Flags"
+   ],
+   [
+    "Flag",
+    "an iron-grey gate-arch with a gold coin in the keystone, on black"
+   ],
+   [
+    "Motto",
+    "“Nothing Passes Unweighed.”"
+   ],
+   [
+    "Head",
+    "Maren Ostrel, Tithe-Mistress of Ironfort"
+   ],
+   [
+    "Seat",
+    "the Tithe-House, Ironfort"
+   ],
+   [
+    "Trade",
+    "the Gate-Tithe on everything to and from Assios; the Ironfort scale-tables; continental steel, wine, books, and Free City firearms"
+   ],
+   [
+    "Granted by",
+    "the Council, which farms the Gate-Tithe to Ostrel for a fixed sum"
+   ],
+   [
+    "Rivals",
+    "Black Harbor’s smugglers"
+   ]
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [
+   "Ostrel",
+   "the Ostrel bond",
+   "Ostrel bond"
+  ],
+  "related": [
+   "ironfort",
+   "twelve-flags",
+   "northern-frontier",
+   "council",
+   "trade-of-the-northern-frontier",
+   "house-faust",
+   "black-harbor",
+   "kohr-imperium",
+   "mercantile-congress"
   ],
   "translations": {
    "es": "complete"
