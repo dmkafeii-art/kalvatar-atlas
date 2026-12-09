@@ -46995,6 +46995,213 @@
   ],
   "title": "Casa Ostrel"
  },
+ "cord-and-bells": {
+  "gloss": "The Cord and the Bells",
+  "aliases": [
+   "el cordón",
+   "cuenta del cordón",
+   "campanas del cordón",
+   "el Ascenso",
+   "la Toma de Salones",
+   "Salón Tomado",
+   "línea hermana",
+   "línea rival",
+   "privilegios de compañía"
+  ],
+  "subtitle": "Cómo sube una compañía, y lo que gana en el camino",
+  "summary": "La escalera de las compañías de los Cazadores: campanas llenadas con la paga de los contratos, la parte de los miembros y los regalos; el Ascenso de rango en rango; y los privilegios que una compañía escoge, uno por cada campana de su cordón.",
+  "epigraph": {
+   "quote": "Cuéntales las campanas antes de contarles las espadas.",
+   "by": "un Maestro de Contratos de la Logia, a un cliente"
+  },
+  "facts": [
+   [
+    "Una campana",
+    "hazañas, la parte del cordón y regalos"
+   ],
+   [
+    "Cada fuente",
+    "por lo menos una quinta parte de cada campana"
+   ],
+   [
+    "La primera campana",
+    "1,000 [[Orsales|Orsals]]"
+   ],
+   [
+    "La última campana de oro",
+    "23,000 Orsales"
+   ],
+   [
+    "Cada campana",
+    "un privilegio, a elección de la compañía"
+   ],
+   [
+    "Se pierde",
+    "por deshonra, cortada frente a la [[Logia|Lodge]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El precio de una campana",
+    "paragraphs": [
+     "Cada campana cuesta una cuarta parte más que la anterior, redondeada como les gustan las cuentas a los Cronistas. Una compañía nueva hace sonar su primera campana de bronce por mil Orsales. La primera campana de plata y la primera de oro son las campanas del Ascenso: una compañía solo las llena cuando la mayoría de sus [[Cazadores|Hunters]] tiene ese rango, y cuando una suena, las campanas viejas salen del cordón.",
+     "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Orsales en su cuenta. Menos de una docena de compañías de las islas lo ha logrado alguna vez, y todas son más viejas que su miembro más viejo."
+    ],
+    "table": {
+     "headers": [
+      "Rango",
+      "1.ª",
+      "2.ª",
+      "3.ª",
+      "4.ª",
+      "5.ª"
+     ],
+     "rows": [
+      [
+       "Bronce",
+       "1,000",
+       "1,250",
+       "1,500",
+       "2,000",
+       "2,500"
+      ],
+      [
+       "Plata",
+       "3,000",
+       "4,000",
+       "5,000",
+       "6,000",
+       "7,500"
+      ],
+      [
+       "Oro",
+       "9,500",
+       "12,000",
+       "15,000",
+       "18,000",
+       "23,000"
+      ]
+     ],
+     "caption": "El precio de cada campana, en Orsales"
+    }
+   },
+   {
+    "title": "Llenar una campana",
+    "paragraphs": [
+     "Tres cosas llenan una campana: las hazañas (la paga entera de cada contrato que la compañía cumple), la parte del cordón (lo que sus miembros pagan a su cofre) y los regalos (donaciones en moneda o en especie, entre ellas las bolsas de los patrocinadores). Cada una de las tres tiene que poner por lo menos una quinta parte de cada campana. De ahí en adelante, la compañía la llena como quiera.",
+     "Así, una compañía de Bronce con dos campanas necesita mil quinientos Orsales para la tercera, y por lo menos trescientos de cada fuente. Derriba un draco de río por novecientos, sus miembros meten trescientos al cofre durante la temporada, y un proveedor de barcos que quiere su marca bajo sus colores da otros trescientos. El [[Cronista|Chronicler]] lo pesa, y la campana suena."
+    ]
+   },
+   {
+    "title": "Privilegios",
+    "paragraphs": [
+     "Cada campana le da a la compañía un privilegio, que escoge su capitán y que se escribe en el Libro junto a la campana. Un privilegio con niveles se puede tomar otra vez con una campana posterior, de nivel en nivel. Una compañía a la que le cortan una campana pierde el privilegio que esa campana pagó."
+    ],
+    "list": [
+     "**Crédito del Libro** (tres niveles). La Logia le presta a la compañía hasta 100, 250 o 500 Orsales, con el diezmo de la Logia como interés.",
+     "**El favor del [[Intendente|Quartermaster]]** (tres niveles). 5, 10 o 15 por ciento de descuento con el Intendente de la Logia. Junto con el descuento propio de un Cazador, nunca pasa de una cuarta parte.",
+     "**Literas** (tres niveles). Cama y comida gratis en cualquier Logia, para dos, cuatro u ocho miembros a la vez.",
+     "**Primera mirada.** La compañía ve los contratos nuevos del tablón un día antes de que se publiquen.",
+     "**El Arcón.** Un baúl con llave en la Logia de la compañía, donde cualquier miembro puede dejar y sacar cosas. El Cronista lleva el registro de las llaves.",
+     "**Una línea más larga** (tres niveles). La línea de una compañía tiene lugar para doce nombres, brazos incluidos. Cada nivel suma seis.",
+     "**Órdenes de batalla** (desde Plata). Una vez por pelea, como acción adicional, el capitán da una orden: cada aliado que la oye gana +1 a las tiradas de ataque o a las tiradas de salvación, a elección del capitán, hasta el final de su siguiente turno.",
+     "**Brazos entrenados** (desde Plata). Los brazos de la compañía suman +1 a las pruebas con las herramientas de su puesto.",
+     "**El cirujano de la compañía.** Una vez por aventura, después de una pelea, un miembro recupera Puntos de Golpe como si le hubieran lanzado *curar heridas*.",
+     "**Colores conocidos** (dos niveles). +1, y después +2, a las pruebas de Carisma (Persuasión) con los clientes de la Logia, y en cualquier puerto donde la compañía sea famosa.",
+     "**La memoria vieja** (compañías de cincuenta años o más). Una vez por aventura, un miembro hace una prueba de Inteligencia, con ventaja, sobre algo que la compañía haya visto en sus años.",
+     "**Un salón** (desde Plata). El derecho a tener un salón en el puerto de la compañía, con los cuartos que se cuentan en El salón.",
+     "**El Llamado** (Oro, solo con la quinta campana). El capitán tira del cordón de la compañía en su Logia, y el sello de cada miembro zumba, esté donde esté. Saben quién llama, y desde qué Logia."
+    ]
+   },
+   {
+    "title": "Lo que da el rango",
+    "paragraphs": [
+     "Algunas cosas vienen con el rango mismo, tenga las campanas que tenga."
+    ],
+    "list": [
+     "**Bronce.** El tablón abierto, y literas de la Logia al costo.",
+     "**Plata.** Brazos en la línea, y un amarradero para el barco de la compañía en el muelle de la Logia.",
+     "**Oro.** Contratos sellados, un hierro propio para dar cada año, y una Logia que paga la fianza de sus miembros."
+    ]
+   },
+   {
+    "title": "El salón",
+    "paragraphs": [
+     "Una compañía con salón le va agregando cuartos, de uno en uno. Cada cuarto cuesta quinientos Orsales y un favor de alguien que conozca el oficio, y es de la compañía mientras conserve el salón."
+    ],
+    "list": [
+     "**Una forja.** Fabricar ahí en los descansos cuesta una quinta parte menos.",
+     "**Una enfermería.** Un miembro que hace un descanso largo ahí recupera todos sus Dados de Golpe.",
+     "**Una sala de mapas.** Un viaje planeado ahí dura un día menos por cada semana en el mar.",
+     "**Un criadero de compañeros.** Los compañeros que viven ahí aprenden sus trucos en la mitad del tiempo.",
+     "**Un patio de entrenamiento.** Aprender una herramienta o un idioma ahí en los descansos toma una cuarta parte menos de tiempo.",
+     "**Un santuario.** Una vez por aventura, un miembro que rezó ahí antes de salir suma 1d4 a una tirada de salvación.",
+     "**Un muelle.** El barco de la compañía se amarra y se repara ahí al costo."
+    ]
+   },
+   {
+    "title": "Puestos y títulos",
+    "paragraphs": [
+     "Los artículos crean los puestos de la compañía, y cada puesto tiene un título, una parte de la bolsa y una tasa para la parte del cordón. Los de siempre son capitán, primer oficial, intendente, el cronista de la compañía y la voz que habla con los clientes. Las compañías viejas tienen títulos que nadie de afuera entiende: la Abuela Soga, el Farol, el que Cuenta Hasta Tres."
+    ]
+   },
+   {
+    "title": "Líneas hermanas y líneas rivales",
+    "paragraphs": [
+     "Dos compañías pueden firmar una línea hermana en el Libro. Las hermanas comparten sus salones y sus Literas, se ayudan en los contratos y se venden al costo. Una compañía puede tener tres.",
+     "Una compañía también puede declarar una línea rival, y el Cronista también la anota. Las rivales compiten por los contratos, se enfrentan en duelos con juez y ganan puntos del [[Escalafón|Ranking]] por vencerse. Una compañía puede tener tres de esas también, y hay rivalidades de ochenta años que nadie recuerda por qué empezaron."
+    ]
+   },
+   {
+    "title": "La Toma de Salones",
+    "paragraphs": [
+     "Cada gran puerto con Logia guarda un salón viejo que no es de ninguna compañía. Cada año, después de las [[Pruebas de Ascensión|Trials of Ascension]], las compañías de ese puerto pelean por él: un asedio con armas romas y los jueces de la propia Logia, mientras toda la ciudad apuesta. Quien tiene el salón al caer el sol se lo queda un año, con la renta del salón, el cofre de su sótano, los colores de la compañía en su torre y una línea en el Libro.",
+     "A una compañía que conserva un Salón Tomado tres años seguidos le suena una campana, y los regalos de la ciudad entran en la cuenta."
+    ]
+   },
+   {
+    "title": "Perder una campana",
+    "paragraphs": [
+     "Una compañía nunca baja de rango, pero sí puede perder campanas. Por una deshonra (romper el [[Código|Code]], encubrir a un miembro tachado, fallar un contrato de compañía de un modo que la Logia no puede perdonar), una asamblea de la Logia puede ordenar que se corte una campana. El Cronista la corta del cordón frente a toda la Logia, el privilegio que pagó se va con ella, y la lazada donde colgaba se queda en el cordón."
+    ]
+   },
+   {
+    "title": "El cordón",
+    "paragraphs": [
+     "El cordón de cada compañía cuelga bajo sus colores en la Logia donde firmó. Los Cronistas viejos dicen que cuando un miembro muere lejos, el cordón suena solo, una vez, y ellos se levantan de noche a ver de quién es."
+    ],
+    "list": [
+     "**Contratos de compañía.** Hay trabajos tan grandes que la Logia solo se los da a una compañía entera: escoltar una flota, cazar a una cría de un [[Señor Salvaje|Savage Lord]]. Pagan como cualquier otro, y cuentan.",
+     "**El compañero de la compañía.** La mayoría de las compañías viejas tiene uno, que pasa de capitán en capitán.",
+     "**La carta de la compañía.** El [[Círculo de los Entintadores|Inkers’ Circle]] imprime la carta de una compañía cuando hace sonar su tercera campana de plata."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Dale a la compañía una hoja: su nombre, colores, rango y campanas, la cuenta del cordón con sus tres columnas, sus privilegios, puestos, hermanas y rivales, y su salón.",
+     "Cuenta la paga de los contratos conforme la compañía la gana, y pregúntales a los jugadores cada sesión cuánto están metiendo al cofre.",
+     "El regalo de un patrocinador es la quinta parte más fácil de llenar, y la que trae más hilos.",
+     "La Toma es un arco de festival por sí sola: apuestas, sabotaje, rivales viejos y un asedio en el que se supone que nadie muere."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La última campana de la Estela Dorada fue casi toda la bolsa de su patrocinador. La Logia la pesó dos veces.” (un escribiente de la Logia de Ventoro)",
+     "“Nuestro cordón sonó a medianoche. No había nadie muerto. Tres días después, sí lo había.” (una Cronista de Puerto Sur)",
+     "“El Salón Tomado de Puerto Varan tiene en el sótano un cofre que nadie ha abierto nunca. Cada compañía que lo tiene jura que va a ser la que lo abra.” (un estibador de Puerto Varan)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlBvciBxdcOpIHN1ZW5hIGVsIGNvcmTDs24uKiogQ2FkYSBzZWxsbyBzZSBmb3JqYSBlbiBsYSBmb3JqYSBkZSBsYSBbW0xvZ2lhIGRlIFZlbnRvcm98R29sZHdpbmQgTG9kZ2VdXSB5IHNlIHRlbXBsYSBjb24gdW4gaGlsbyBkZSBLcnlzdGEsIHkgZWwgY29yZMOzbiBkZSBjYWRhIGNvbXBhw7HDrWEgc2UgdHJlbnphIGNvbiB1biBoaWxvIGRlbCBtaXNtbyBjYXJyZXRlLiBDdWFuZG8gdW4gc2VsbG8gc2UgZW5mcsOtYSwgc3UgY29yZMOzbiByZXNwb25kZS4gRWwgTWFlc3RybyBkZSBsYSBGb3JqYSBwdWVkZSBvw61yIHRvZG9zIGxvcyBjb3Jkb25lcyBkZSBsYXMgaXNsYXMgYSBsYSB2ZXosIHNpIGVzY3VjaGEsIHkgZW1wZXrDsyBhIGVzY3VjaGFyLiJdfQ=="
+   }
+  ],
+  "title": "El Cordón y las Campanas"
+ },
  "cat-kin": {
   "gloss": "The Cat-kin",
   "aliases": [
@@ -49327,7 +49534,7 @@
    ],
    [
     "Campanas",
-    "cinco en cada rango, mil [[Orsales|Orsals]] cada una"
+    "cinco en cada rango, de 1,000 a 23,000 [[Orsales|Orsals]]"
    ],
    [
     "Una campana pide",
@@ -49374,7 +49581,7 @@
    {
     "title": "Llenar el cordón",
     "paragraphs": [
-     "Una campana son mil Orsales en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. Tres cosas la llenan, y una campana solo suena cuando las tres entraron en ella, cada una por lo menos con una décima parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros."
+     "Las campanas se cuentan en Orsales, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Orsales, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
     ],
     "list": [
      "**Hazañas.** La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Orsales pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Orsales oye llegar sus campanas por temporada.",
