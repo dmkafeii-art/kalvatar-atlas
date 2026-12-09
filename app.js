@@ -570,6 +570,10 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "breath-that-wanders": ["scenes", "An Aethyn watches a distant storm from above the clouds.", "Un Aethyn observa una tormenta lejana desde lo alto de las nubes.", "breath-that-wanders-far-view"],
+ "green-hunter": ["scenes", "A wood elf runs unarmed through the forest in honor of the Green Hunter.", "Una elfa del bosque corre desarmada en honor al Cazador Verde.", "green-hunter-rite-of-the-run"],
+ "idel": ["scenes", "A Pocchin matriarch spends her first coin of the day on bread for someone else.", "Una matriarca pucchin usa la primera moneda del día para comprarle pan a otra persona.", "idel-first-coin-pucchin"],
+ "khadras": ["scenes", "A singer brings a gold-strung cittern to a sickroom.", "Una cantante lleva una cítara de cuerda dorada a la habitación de una enferma.", "khadras-gold-string-sickroom"],
  "eldric-morvane": ["folk", "Eldric Morvane leaves the University in the rain with his students behind him.", "Eldric Morvane sale de la Universidad bajo la lluvia, seguido de sus estudiantes.", "eldric-university-departure"],
  "elisse": ["scenes", "A letter burns unsent in a private rite to Elisse.", "Una carta que nunca se envió arde en un rito privado de Elisse.", "elisse-unsent-letter"],
  "tramica": ["scenes", "A traveler walks without a lamp beneath the crescent of Ciel.", "Un viajero camina sin lámpara bajo el creciente de Ciel.", "tramica-dark-walk"],
