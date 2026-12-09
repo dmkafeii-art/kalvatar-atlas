@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09 (afternoon), Flare (library session) — A Midsummer Gala corrected; your decisions carried
+
+- **`#library/vanris-masquerade`:** grammar and continuity fixes in chapters 1 to 9 (Kafeii's request), made in the library by `07_Tools/gala_corrections_patch.py`; only `library.json` changed. The new closing chapters are waiting for Kafeii's approval and are not published.
+- **Carried into the library** from `9425b52`, so rebuilds keep them: the 45-Anchor cabin fare (Price List EN and ES, Bible, Volume XXI), "mesas de pesar" and "Escribientes Grises" in every source (entries, rumors, adventurers law and market data). A dry build now matches the live Atlas entry for entry.
+- All eleven checks pass.
+
 ## 2026-12-09, Nova — Hyacinth’s Rose House garden portrait
 
 - Added Kafeii’s selected full-scene garden portrait to Hyacinth Alastor’s gallery via `app.js`, with English and Spanish captions and three responsive WebP sizes. The generated entry data needs no change.
