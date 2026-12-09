@@ -570,6 +570,18 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "eldric-morvane": ["folk", "Eldric Morvane leaves the University in the rain with his students behind him.", "Eldric Morvane sale de la Universidad bajo la lluvia, seguido de sus estudiantes.", "eldric-university-departure"],
+ "elisse": ["scenes", "A letter burns unsent in a private rite to Elisse.", "Una carta que nunca se envió arde en un rito privado de Elisse.", "elisse-unsent-letter"],
+ "tramica": ["scenes", "A traveler walks without a lamp beneath the crescent of Ciel.", "Un viajero camina sin lámpara bajo el creciente de Ciel.", "tramica-dark-walk"],
+ "trade-of-the-southern-wilds": ["scenes", "Cacao dries by the river before it is carried away by canoe.", "El cacao se seca junto al río antes de salir en canoa.", "southern-wilds-cacao-trade"],
+ "magnus": ["scenes", "Masons lower a town’s first stone in Magnus’s name.", "Los canteros colocan la primera piedra de un pueblo en nombre de Magnus.", "magnus-first-stone"],
+ "cael-the-vintner": ["scenes", "The first cup of wine from a new cask is poured onto the ground for Cael.", "La primera copa de un barril nuevo se vierte en la tierra para Cael.", "cael-first-cup"],
+ "wanderlight-the-far-strider": ["scenes", "A mapmaker adds a stone to a cairn above uncharted islands.", "Una cartógrafa añade una piedra a un montículo frente a islas sin cartografiar.", "wanderlight-headland-cairn"],
+ "nethis-the-sealed-word": ["scenes", "A notary reads a pact in full before it is sealed in Nethis’s name.", "Un notario lee un pacto entero antes de sellarlo en nombre de Nethis.", "nethis-reading-the-pact"],
+ "faelen-wolf": ["folk", "A Goldwind watchman’s account of a woman who might be Faelen Wolf.", "La mujer que un vigilante de Ventoro creyó reconocer como Faelen Lobo.", "faelen-wolf-watchman-rumor"],
+ "elcifer": ["scenes", "Paper birds take flight in an illusionist’s show.", "Unas aves de papel alzan el vuelo en la función de un ilusionista.", "elcifer-paper-birds"],
+ "skaia": ["scenes", "A dream-reader listens to a visitor at Greyhaven’s harbor fair.", "Una lectora de sueños escucha a una visitante en la feria portuaria de Greyhaven.", "skaia-greyhaven-dream-reader"],
+ "trade-of-the-northern-frontier": ["scenes", "Two Northreach horses are checked at the gate in Ironfort.", "Dos caballos de Northreach pasan inspección en la aduana de Ironfort.", "northern-frontier-ironfort-horse-trade"],
  "dragons": ["creatures", "A bronze dragon guards its keepsakes in a sea cave.", "Un dragón de bronce guarda sus recuerdos en una cueva marina.", "living-dragons-bronze-keepsakes-v1"],
  "larissa-whitewave": ["folk", "Fleetlord Larissa Whitewave sits at the officers’ table at first light.", "La Señora de Flota Larissa Olablanca se sienta a la mesa de oficiales al amanecer.", "larissa-whitewave-first-light-v1"],
  "quiet-door": ["scenes", "One place is left empty at the funeral meal.", "En la comida funeraria se deja un lugar puesto y vacío.", "quiet-door-empty-place-v1"],
