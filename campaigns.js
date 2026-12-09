@@ -196,9 +196,9 @@ async function mount(ctx,ledgerId){
  '<h3>'+L('Activity','Actividad')+' ('+data.events.length+')</h3>'+([...data.events].reverse().map(e=>'<article class="forum-reply"><header><strong>'+H(e.author||L('Member','Miembro'))+'</strong><span>'+H(safeDate(e.createdAt))+'</span></header><p>'+H(eventText(e))+'</p>'+(e.date?'<small>'+H(e.date)+'</small>':'')+'</article>').join('')||'<p>'+empty+'</p>')+
  '<p class="campaign-fine">'+L('This view includes the replies returned by the server; archived records do not affect totals. Refresh to see new entries from other members.','Esta vista incluye las respuestas que devuelve el servidor; los registros archivados no afectan los totales. Actualiza para ver nuevas entradas de otros miembros.')+'</p>');
  const host=document.querySelector('#shared-ledger');host.querySelector('#ledger-refresh').onclick=()=>{mount(ctx,ledgerId).catch(e=>status(errorText(e),true))};
- const drafts=new WeakMap();
+ const drafts=new WeakMap();let saving=false;
  host.querySelectorAll('[data-ledger-kind]').forEach(f=>f.onsubmit=async ev=>{
-  ev.preventDefault();const d=new FormData(f),kind=f.dataset.ledgerKind,read=k=>String(d.get(k)||'').trim(),num=k=>Number(d.get(k));
+  ev.preventDefault();if(saving)return;const d=new FormData(f),kind=f.dataset.ledgerKind,read=k=>String(d.get(k)||'').trim(),num=k=>Number(d.get(k));
   const previous=drafts.get(f);const event={format,id:previous?.id||uid(),kind,date:read('date'),description:read('description')};
   if(kind==='cash')event.amount=num('amount')*(read('direction')==='out'?-1:1);
   if(kind==='item')Object.assign(event,{name:read('name'),holder:read('holder'),quantity:num('quantity')*(read('direction')==='out'?-1:1)});
@@ -208,14 +208,14 @@ async function mount(ctx,ledgerId){
   const out=f.querySelector('[data-entry-status]'),button=f.querySelector('button[type=submit]'),body=JSON.stringify(event);
   if(!parse(body)){out.textContent=L('Check required fields and numbers.','Revisa los campos obligatorios y números.');return}
   if(previous&&previous.body!==body){out.textContent=L('The previous save may have succeeded. Restore the original fields and retry, or refresh the ledger before posting a new record.','El guardado anterior pudo haber tenido éxito. Restaura los campos originales y reintenta, o actualiza el registro antes de publicar otro movimiento.');return}
-  drafts.set(f,{id:event.id,body});const controls=[...f.querySelectorAll('input,select,textarea,button')];controls.forEach(x=>x.disabled=true);out.textContent=L('Saving online…','Guardando en línea…');
+  drafts.set(f,{id:event.id,body});saving=true;const controls=[...host.querySelectorAll('input,select,textarea,button')].filter(x=>!x.disabled);controls.forEach(x=>x.disabled=true);out.textContent=L('Saving online…','Guardando en línea…');
   try{
    // Check a previous uncertain request before retrying; identical IDs are also deduplicated on read.
    const current=await api(url);
    if(!current.replies?.some(r=>!r.archived&&parse(r.body)?.id===event.id))await api(url+'/replies','POST',{body});
    if(!active())return;drafts.delete(f);f.reset();out.textContent=L('Saved online.','Guardado en línea.');
    await mount(ctx,ledgerId);
-  }catch(e){if(active()){out.textContent=errorText(e);controls.forEach(x=>x.disabled=false)}}
+  }catch(e){if(active()){out.textContent=errorText(e);controls.forEach(x=>x.disabled=false)}}finally{saving=false}
  });
 }
 return {mount,isLedger,parse,project,money};
