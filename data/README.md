@@ -49,11 +49,11 @@ The checks fail when a file is out of date, when a source does not exist in both
 | `rankGroup {group, ref}` | `five`, `highlords`, `marchlords` or `warden`, from The Noble Houses overview |
 | `facts.<key>` | `{ label {en,es}, value {en,es}, ref }` for `knownAs`, `rank`, `region`, `sigil`, `motto`, `head`, `heir`, `heirPresumptive`, `seat`, `holding`, `dominion`, `trades`, `income`, `bannermen`, `household`, `fullMuster`, `warships`, `merchantHulls`, `frontLevy`, `allies`, `rivals`, `bloodline`, `houseGod`, `notableKin`, `formerlyStyled`, `rulerOfTheCentury`, `office`, `familyMemory`. `allies` and `rivals` add `houses` and `entries` named in them; `seat`, `holding` and `dominion` add `places`. |
 | `otherFacts` | Facts with other labels (mostly Wingate) |
-| `heir.status` | `named`, `not-named` (the Atlas says so), `heir-presumptive`, or `unknown` |
+| `heir.status` | `named`, `not-named` (the Atlas says so), `heir-presumptive`, `implied` (with `member`: a reading Kafeii approved, see `REVIEW.md`), or `unknown` |
 | `holdings` | Refs of the seat, holding and dominion facts |
 | `heldBy` | Places whose own facts say the house holds them |
 | `members` | People (below) |
-| `kinship` | `{ a, rel, b, status, refs }`: `a` is `rel` of `b` (`parent`, `sibling`, `spouse`, `cousin`, `aunt-uncle`, `grandparent`, `adoptive-parent`, `adoptive-sibling`) |
+| `kinship` | `{ a, rel, b, status, refs }`: `a` is `rel` of `b` (`parent`, `sibling`, `spouse`, `cousin`, `aunt-uncle`, `grandparent`, `adoptive-parent`, `adoptive-sibling`). `status` is `confirmed`, `rumor` or `implied` (the text points to it without saying it; Kafeii approved the reading). Show `implied` apart from `confirmed`. |
 | `unnamedKin` | Kin the Atlas counts but does not name: `{ of, kin, count, named?, family?, familyHouse?, deceased?, status, ref }` (Gavriel's three sons, Lord Castor's two children…) |
 | `ties` | Documented marriage or kinship with another house, family or person: `{ house | name | entry, kind, status, ref, note? }` |
 | `bannermen` | `{ name {en,es}, kind: house|other, rank {en,es}, text {en,es}, ref }` from the Bannermen section |
@@ -69,6 +69,7 @@ The checks fail when a file is out of date, when a source does not exist in both
 | `name {en,es}`, `fullName? {en,es}`, `also?`, `title? {en,es}` | As written in the Atlas (Spanish surnames follow the Spanish house name: Imara Paramogrís) |
 | `entry` | Their own Atlas entry, if any |
 | `roles` | Codes in `vocab.roles`: `head`, `heir`, `heir-presumptive`, `next-of-blood`, `family`, `kin`, `cousin-of-house`, `married-in`, `household`, `struck`, `adopted`, `founder`, `historical`, `external` |
+| `implied?` | Roles in `roles` that the text points to without stating (Greymoor's `heir`); Kafeii approved the reading, see `REVIEW.md` |
 | `deceased?`, `status`, `refs` | |
 | `text? {en,es}` | The passage that introduces them, when it is about them alone |
 | `note?` | For editors (e.g. "Not Lucan Alastor") |
@@ -111,7 +112,7 @@ The stat block check recomputes XP and proficiency from the challenge rating, ab
 | `network.legs[]` | The passage tool's legs: `from`, `to`, `days`, `main`, `stops[] { id, day, entry, name }`, `source` |
 | `network.ways`, `modes`, `notes`, `iceFactor` | Way-lights, fares (`bitsPerDay`, `timeFactor`), port notes, and the cabin surcharge to and from the ice |
 | `network.fairPassages[]` | The Travel entry's table, in days (a week is a ten-day Cycle), checked against the legs |
-| `routes[]` | Other routes the entries state (`days` when the text gives them), `status`, `refs`, `text {en,es}` |
+| `routes[]` | Other routes the entries state (`days` when the text gives them, `returnDays` when the way back differs), `status` (`confirmed`, `rumor`, or `implied` when the days are read from the text, such as a fortnight as two ten-day Cycles), `refs`, `text {en,es}` |
 | `rules[]` | Fast hulls, convoys, the King Tide, Graveday, the ten-day week |
 | `hazards[]` | `place`, `text {en,es}`, `sources` |
 | `mapNeeds` | `regions[]` (places, places with coordinates, ports) and `cities[]` (ports without a city chart, ranked by port rank, links and legs) |

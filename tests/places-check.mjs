@@ -49,8 +49,12 @@ check(data.network.fairPassages.every(f => f.check === 'consistent'), `the Trave
 
 // Other routes: the days given are written in the source.
 const words = { 1: /\ba day\b|\bone day\b|\ba day's\b|\ba day’s\b|\bday apart\b|\bin a day\b/i, 2: /\btwo days\b/i, 11: /\beleven days\b/i };
-const unsaid = data.routes.filter(r => r.days != null && !r.refs.some(p => (words[r.days] || /$^/).test(textAt(p, 'en') || ''))).map(r => `${r.id}: ${r.days} days`);
-check(!unsaid.length, `every route's days are written in its source (${data.routes.filter(r => r.days != null).length} routes with days)`, unsaid);
+const unsaid = data.routes.filter(r => r.days != null && r.status !== 'implied' && !r.refs.some(p => (words[r.days] || /$^/).test(textAt(p, 'en') || ''))).map(r => `${r.id}: ${r.days} days`);
+check(!unsaid.length, `every route's days are written in its source (${data.routes.filter(r => r.days != null && r.status !== 'implied').length} routes with days)`, unsaid);
+// Implied days (Kafeii's 9 Dec 2026 decisions): a fortnight is two ten-day Cycles, a week is one, and the Cycle entry is cited.
+const cycleDays = +textAt('cycle#/facts/0', 'en').match(/\d+/)[0];
+const implied = data.routes.filter(r => r.status === 'implied');
+check(implied.every(r => r.refs.includes('cycle#/facts/0') && r.refs.some(p => (r.days === 2 * cycleDays ? /\bfortnight\b/i : /$^/).test(textAt(p, 'en') || '')) && (!r.returnDays || r.refs.some(p => (r.returnDays === cycleDays ? /\ba week\b/i : /$^/).test(textAt(p, 'en') || '')))), `${implied.length} route(s) with implied days read a fortnight as two Cycles and a week as one, citing the Cycle`, implied.map(r => r.id));
 check(data.routes.filter(r => r.status === 'rumor').every(r => r.refs.every(p => /Rumors/.test(byId[p.split('#')[0]].sections[+p.split('/')[2]]?.title || ''))), 'routes marked rumour come from a Rumors section');
 
 check(data.mapNeeds.regions.every(r => r.withCoordinates <= r.places) && data.mapNeeds.cities.length > 0, 'map needs are counted from the data');

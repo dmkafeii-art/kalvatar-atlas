@@ -153,6 +153,10 @@
    "not-named": [
     "Not named",
     "Sin nombrar"
+   ],
+   "implied": [
+    "Implied by the text; reading approved by Kafeii (9 Dec 2026)",
+    "Implícito en el texto; lectura aprobada por Kafeii (9 dic 2026)"
    ]
   },
   "rankGroups": {
@@ -2315,6 +2319,16 @@
      "refs": [
       "house-emberheart#/sections/7/list/2"
      ]
+    },
+    {
+     "a": "house-emberheart/calidra",
+     "rel": "sibling",
+     "b": "house-emberheart/ignatius",
+     "status": "implied",
+     "refs": [
+      "house-emberheart#/sections/1/list/4",
+      "house-emberheart#/sections/7/list/0"
+     ]
     }
    ],
    "unnamedKin": [
@@ -2899,6 +2913,36 @@
       "house-faust#/sections/7/paragraphs/5",
       "robin-faust#/facts/1"
      ]
+    },
+    {
+     "a": "house-faust/gavriel",
+     "rel": "sibling",
+     "b": "house-faust/johann",
+     "status": "implied",
+     "refs": [
+      "house-faust#/sections/7/paragraphs/2",
+      "house-faust#/sections/0/paragraphs/2"
+     ]
+    },
+    {
+     "a": "house-faust/eleanor",
+     "rel": "sibling",
+     "b": "house-faust/johann",
+     "status": "implied",
+     "refs": [
+      "house-faust#/sections/7/paragraphs/3",
+      "house-faust#/sections/0/paragraphs/2"
+     ]
+    },
+    {
+     "a": "house-faust/johann",
+     "rel": "sibling",
+     "b": "house-faust/wilhelm",
+     "status": "implied",
+     "refs": [
+      "house-faust#/sections/7/paragraphs/4",
+      "house-faust#/sections/0/paragraphs/2"
+     ]
     }
    ],
    "unnamedKin": [
@@ -3401,7 +3445,8 @@
    },
    "otherFacts": [],
    "heir": {
-    "status": "unknown"
+    "status": "implied",
+    "member": "house-greymoor/aren"
    },
    "holdings": [
     "house-greymoor#/facts/2",
@@ -3444,11 +3489,16 @@
      },
      "entry": null,
      "roles": [
-      "kin"
+      "kin",
+      "heir"
+     ],
+     "implied": [
+      "heir"
      ],
      "status": "confirmed",
      "refs": [
-      "house-greymoor#/sections/7/paragraphs/0"
+      "house-greymoor#/sections/7/paragraphs/0",
+      "house-greymoor#/sections/6/list/4"
      ]
     },
     {
@@ -3619,9 +3669,7 @@
     }
    ],
    "friendsAndRivals": "house-greymoor#/sections/8",
-   "unknown": [
-    "heir"
-   ]
+   "unknown": []
   },
   {
    "id": "house-holst",

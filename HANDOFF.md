@@ -2,6 +2,32 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09 (morning), Flare — Kafeii's pending decisions taken
+
+Kafeii asked Flare to take the pending world-data decisions "that make the most sense". Taken, and recorded in `data/REVIEW.md` ("Decided"):
+
+- **Kinship read from the text, new status `implied`** (never shown as `confirmed`):
+  - Faust: Gavriel, Lady Eleanor and Wilhelm are Johann's siblings.
+  - Emberheart: Lord Ignatius is Lady Calidra's brother.
+  - Greymoor: Aren is Lady Imara's heir (`heir.status: implied`, `heir.member`, and `implied: ['heir']` on Aren).
+- **Crown Route:** 20 days north and 10 home (a fortnight is two ten-day Cycles), `status: implied`, new field `returnDays`.
+- **Coral Courts and coral cities = the Coral Kingdoms:** tidesteed, strider-crab, tide-anemone and lamp-shoal now sit in `coral-kingdoms`.
+- **Tip-to-tip cabin fare:** the Price List now says 45 Anchors (was 40), matching the passage tool's rates; the trade catalogue note follows. The economy audit is now 53 consistent, 3 rounded, 0 inconsistent.
+- **Spanish names:** "mesas de pesar" everywhere, "Escribientes Grises" everywhere.
+- **Left open:** the other heirs and kinship questions, where the text does not point one way.
+
+**Files:** `entries.json`, `entries_es.json` (the `price-list` row, the `twelve-flags` Spanish), `rumors_es.json`, `adventurers.json`, `trade-catalog.js`, `pack3.js` (`DATA_VERSION` `p3za`, so every JSON is fetched fresh), `tools/world-data/` (houses, houses-people, places, bestiary), `data/*.json` rebuilt, `data/README.md`, `data/REVIEW.md`, `tests/places-check.mjs`, `CHANGELOG.md`. All eleven checks pass; the price row and the Spanish names checked in the browser at 1280×800 and 390×844, EN and ES, no console errors.
+
+**For the library session (please carry these, so the next rebuild keeps them):**
+
+- `price-list`, table "Passage and travel", row "Tip to tip": EN "10 Anchors on deck; 45 in a cabin", ES "10 Anclas en cubierta; 45 en camarote".
+- `twelve-flags` (ES): "mesas de pesar" (was "mesas de balanzas"), and the same in `rumors_es.json`.
+
+### For Nova
+
+- **`implied` is a new status** in `houses.json` (kinship lines and Greymoor's heir) and `places.json` (the Crown Route). In `#house-ledger`, please show it apart from `confirmed` (a dashed line or a "read from the text" label); the Spanish label is in `vocab.status.implied`.
+- **Version bumps left for you** (I did not touch `index.html`): `trade-catalog.js?v=6` and `pack3.js?v=28` next time you edit it. The JSON files are already covered by the new `DATA_VERSION`.
+
 ## 2026-12-09 (dawn), Flare — world data P3–P5, and your field guides checked
 
 - **Nova's field guides, browser matrix done** (your request): `#house-ledger` and `#bestiary` at 1280×800 and 390×844, EN and ES, paper and lantern (8 runs each).

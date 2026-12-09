@@ -56,6 +56,7 @@ export const vocab = {
     rumor: ['Rumour', 'Rumor'],
     unknown: ['Not recorded', 'Sin registrar'],
     'not-named': ['Not named', 'Sin nombrar'],
+    implied: ['Implied by the text; reading approved by Kafeii (9 Dec 2026)', 'Implícito en el texto; lectura aprobada por Kafeii (9 dic 2026)'],
   },
   rankGroups: {},
 };
@@ -136,6 +137,7 @@ export function buildHouses(audit) {
         ...(m.title ? { title: pair(m.title) } : {}),
         entry: m.entry || null,
         roles: m.roles,
+        ...(m.implied ? { implied: m.implied } : {}),
         ...(m.deceased ? { deceased: true } : {}),
         status: refs.every(isRumorRef) ? 'rumor' : 'confirmed',
         refs: refs.map(r => r.pointer),
@@ -152,7 +154,7 @@ export function buildHouses(audit) {
       const r = resolve(ref, id), k = `${x}|${rel}|${y}`;
       const st = status || (isRumorRef(r) ? 'rumor' : 'confirmed');
       const row = kinMap.get(k) || { a: `${id}/${x}`, rel, b: `${id}/${y}`, status: st, refs: [] };
-      if (st === 'confirmed') row.status = 'confirmed';
+      if (st === 'confirmed' || (st === 'implied' && row.status === 'rumor')) row.status = st;
       if (!row.refs.includes(r.pointer)) row.refs.push(r.pointer);
       kinMap.set(k, row);
     };
@@ -173,7 +175,8 @@ export function buildHouses(audit) {
 
     // Heir status.
     const heirText = field.heir?.value.en || '';
-    const heir = field.heir ? (/^not named/i.test(heirText) ? 'not-named' : 'named') : field.heirPresumptive ? 'heir-presumptive' : 'unknown';
+    const impliedHeir = members.find(m => m.implied?.includes('heir'));
+    const heir = field.heir ? (/^not named/i.test(heirText) ? 'not-named' : 'named') : field.heirPresumptive ? 'heir-presumptive' : impliedHeir ? 'implied' : 'unknown';
 
     // Bannermen and orders listed in the Bannermen section.
     const bi = sectionIndex(id, 'Bannermen');
@@ -205,7 +208,7 @@ export function buildHouses(audit) {
       region: { en: e.region, es: regionIds[e.region] ? plain(es[regionIds[e.region]].title) : null, id: regionIds[e.region] || null },
       rankGroup: groups[id] || null,
       facts: field, otherFacts: other,
-      heir: { status: heir },
+      heir: { status: heir, ...(heir === 'implied' ? { member: impliedHeir.id } : {}) },
       holdings: holdings.map(h => h.ref), heldBy: heldHere,
       members, kinship: [...kinMap.values()], unnamedKin: unnamed, ties,
       bannermen, rumors: houseRumors,

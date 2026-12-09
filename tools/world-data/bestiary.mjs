@@ -141,7 +141,9 @@ export function parseBlock(b, where, issues) {
 export function buildBestiary() {
   const audit = { gaps: [], inconsistencies: [] };
   // Places and regions; the Atlas calls the Central Heartland "the Heartland" throughout.
-  const placeIndex = [...nameIndex(e => e.category === 'place' || ['heartland', 'northern-frontier', 'southern-wilds', 'icy-expanse', 'coral-kingdoms'].includes(e.id)), ['Heartland', 'heartland']].sort((a, b) => b[0].length - a[0].length);
+  // The Coral Courts and the coral cities are the courts the sea peoples keep in the Coral Kingdoms
+  // (coral-kingdoms#s0.p0; reading approved by Kafeii, 9 Dec 2026).
+  const placeIndex = [...nameIndex(e => e.category === 'place' || ['heartland', 'northern-frontier', 'southern-wilds', 'icy-expanse', 'coral-kingdoms'].includes(e.id)), ['Heartland', 'heartland'], ['Coral Courts', 'coral-kingdoms'], ['coral cities', 'coral-kingdoms']].sort((a, b) => b[0].length - a[0].length);
   const creatures = [];
   const SECTIONS = { keeping: 'Can an adventurer keep one?', trust: 'Earning its trust', gift: 'Its gift', work: 'The work' };
   for (const e of entries.filter(e => e.category === 'creature')) {
@@ -150,7 +152,8 @@ export function buildBestiary() {
     const kind = fact('Kind');
     const habitatFacts = ['Found in', 'Home'].map(fact).filter(Boolean);
     const places = [...new Set(habitatFacts.flatMap(f => mentions(f.value.en, placeIndex)))];
-    const regions = [...new Set([regionIds[e.region], ...places.map(p => regionIds[byId[p].region] || (regionIds[byId[p].title] ?? null))].filter(Boolean))];
+    const regionOf = p => Object.values(regionIds).includes(p) ? p : regionIds[byId[p].region] || null;
+    const regions = [...new Set([regionIds[e.region], ...places.map(regionOf)].filter(Boolean))];
     const regionLabel = vocab.regions[e.region] || (regionIds[e.region] ? [e.region, plain(es[regionIds[e.region]].title)] : [e.region, null]);
 
     // Sections a reader uses for keeping and uses, whole, in both languages.
