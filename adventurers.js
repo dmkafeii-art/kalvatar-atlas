@@ -176,6 +176,7 @@ window.Adventurers = (() => {
   ["▤", "People & reference", "Pueblos y referencias", [["traits", "#adventurers/traits", "Peoples and traits", "Pueblos y rasgos"], ["almanac", "#adventurers/almanac", "Almanac", "Almanaque"], ["hall", "#adventurers/hall", "The Reckoners’ Hall", "La Casa de los Tesoreros"], ["coinsday", "#adventurers/coinsday", "Coinsday Reading", "Lectura de Monedía"]]],
   ["◈", "Law & black market", "Ley y mercado negro", [["law", "#adventurers/law", "Law and fines", "Ley y multas"], ["black", "#adventurers/black-market", "Black market", "Mercado negro"], ["wanted", "#adventurers/wanted", "Most Wanted", "Los más buscados"]]],
  ];
+ if(window.KalvatarFieldkit)toolGroups.push(['✧','Field kit','Kit de campo',window.KalvatarFieldkit.tools]);
  const allTools=toolGroups.flatMap(group=>group[3]);
  const toolLabel=tool=>t(tool[2],tool[3]);
  const toolLink=tool=>`<a href="${tool[1]}">${h(toolLabel(tool))}</a>`;
@@ -223,7 +224,7 @@ window.Adventurers = (() => {
   }
  }
  function renderToolHub(){
-  const quickIds=[...new Set([...recentTools,'names','purse'])].slice(0,2);
+  const quickIds=[...new Set([...recentTools,'contracts','market-stalls','names','purse'].filter(id=>allTools.some(tool=>tool[0]===id)))].slice(0,2);
   const quick=id=>{
    const [icon,en,es,tools]=toolGroups.find(group=>group[3].some(tool=>tool[0]===id));
    const tool=tools.find(tool=>tool[0]===id);
@@ -2738,7 +2739,16 @@ window.Adventurers = (() => {
     activeToolRoute=requested;
     applyToolContext(parts[1],new URLSearchParams(query));
    }
-   if(parts[1] === 'traits') renderTraits(parts[2]); else if(parts[1] === 'workshop') renderWorkshop(); else if(parts[1] === 'downtime') renderDowntime(); else if(parts[1] === 'side-quests') renderSide(); else if(parts[1] === 'treasure') renderTreasure(); else if(parts[1] === 'sigil') renderSigil(); else if(parts[1] === 'travel') renderTravel(); else if(parts[1] === 'sea') renderSea(); else if(parts[1] === 'hall') renderHall(); else if(parts[1] === 'wanted') renderWanted(); else if(parts[1] === 'coinsday') renderCoinsday(); else if(parts[1] === 'black-market') renderBlack(); else if(parts[1] === 'law') renderLaw(); else if(parts[1] === 'games') renderGames(); else if(parts[1] === 'almanac') renderAlmanac(); else if(parts[1] === 'trade') renderTrade(); else if(parts[1] === 'purse') renderPurse(); else if(parts[1] === 'folk') renderFolk(); else if(parts[1] === 'tavern') renderTavern(); else if(parts[1] === 'encounters') renderEncounters(); else if(parts[1] === 'names') renderNames(); else renderToolHub();
+   if(window.KalvatarFieldkit?.tools.some(tool=>tool[0]===parts[1])) {
+    const regionPair=id=>{const en=data.regions[id]?.name||id;return [en,data.es?.[en]||en]};
+    const portPair=id=>{const en=(enData?.travel||data.travel).ports.find(p=>p.id===id)?.name||id;return [en,data.es?.[en]||en]};
+    const pricePair=p=>{
+      const format=(v,es)=>{if(v===0)return es?'Gratis':'Free';return v%100===0?(v/100)+' '+(es?'Anclas':'Anchors'):v%10===0?(v/10)+' '+(es?'Mareas':'Tides'):v+' '+(es?'Olas':'Bits')};
+      const f=es=>Array.isArray(p)?p[1]==null?(es?'Desde ':'From ')+format(p[0],es):format(p[0],es)+(es?' a ':' to ')+format(p[1],es):format(p,es);
+      return [f(false),f(true)];
+    };
+    window.KalvatarFieldkit.render(parts[1],{h,t,frame,sel,data,linkTo,regionName,canSee,titleOf,goods:tradeIndex,regionPair,portPair,pricePair});
+   } else if(parts[1] === 'traits') renderTraits(parts[2]); else if(parts[1] === 'workshop') renderWorkshop(); else if(parts[1] === 'downtime') renderDowntime(); else if(parts[1] === 'side-quests') renderSide(); else if(parts[1] === 'treasure') renderTreasure(); else if(parts[1] === 'sigil') renderSigil(); else if(parts[1] === 'travel') renderTravel(); else if(parts[1] === 'sea') renderSea(); else if(parts[1] === 'hall') renderHall(); else if(parts[1] === 'wanted') renderWanted(); else if(parts[1] === 'coinsday') renderCoinsday(); else if(parts[1] === 'black-market') renderBlack(); else if(parts[1] === 'law') renderLaw(); else if(parts[1] === 'games') renderGames(); else if(parts[1] === 'almanac') renderAlmanac(); else if(parts[1] === 'trade') renderTrade(); else if(parts[1] === 'purse') renderPurse(); else if(parts[1] === 'folk') renderFolk(); else if(parts[1] === 'tavern') renderTavern(); else if(parts[1] === 'encounters') renderEncounters(); else if(parts[1] === 'names') renderNames(); else renderToolHub();
   };
   if(data || failed) draw(); else {frame('hub', `<p class="adv-hint">${t('Loading…', 'Cargando…')}</p>`); load().then(draw);}
   return true;
