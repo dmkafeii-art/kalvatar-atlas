@@ -2,6 +2,7 @@ import { buildHouses, vocab as houseVocab } from './houses.mjs';
 import { buildBestiary, vocab as beastVocab } from './bestiary.mjs';
 import { buildPlaces, vocab as placeVocab } from './places.mjs';
 import { buildEconomy, vocab as econVocab } from './economy.mjs';
+import { buildTables, vocab as tableVocab } from './tables.mjs';
 
 export function buildAll() {
   const audit = [];
@@ -9,6 +10,7 @@ export function buildAll() {
   const beasts = buildBestiary();
   const carto = buildPlaces();
   const econ = buildEconomy();
+  const adventure = buildTables();
   return {
     'houses.json': {
       schema: 1,
@@ -47,6 +49,15 @@ export function buildAll() {
       },
       vocab: econVocab,
       ...econ,
+    },
+    'adventure-tables.json': {
+      schema: 1,
+      about: {
+        en: 'Regional tables for play, built from the published Atlas: its hooks, rumours and travel notes by region, with their sources, and a smaller set of procedural suggestions written from Atlas facts, marked as not canon.',
+        es: 'Tablas regionales para jugar, construidas con el Atlas publicado: sus ganchos, rumores y notas de viaje por región, con sus fuentes, y un grupo menor de sugerencias procedimentales escritas a partir de datos del Atlas, marcadas como no canon.',
+      },
+      vocab: tableVocab,
+      ...adventure,
     },
   };
 }

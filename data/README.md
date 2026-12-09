@@ -6,6 +6,9 @@ Structured data about Kalvatar, built from the published Atlas so that views, to
 | --- | --- | --- |
 | `houses.json` | The noble houses (and the Wingate family): facts, people, kinship, ties, bannermen, rumours, unknowns | `entries.json`, `entries_es.json`, `rumors.json`, `rumors_es.json`, and `tools/world-data/houses-people.mjs` (people and kinship read by hand) |
 | `bestiary.json` | The creatures: habitats, regions, stat blocks, keeping, riding, draught work, products, prices, rumours, gaps and inconsistencies | `entries.json`, `entries_es.json`, `statblocks.json`, `trade-catalog.js`, and `tools/world-data/bestiary-uses.mjs` (uses read by hand) |
+| `places.json` | Cartography inventory: places, the chart positions that already exist, the sea network, other routes and travel rules, hazards, map needs, checks | entries, `frontier-map.js` (charts), `app.js` (world-map regions), `adventurers.json` (passage tool) |
+| `economy.json` | Economy audit: coins, the Price List, every coin amount in the entries, pay, fees and tolls, trade catalogue coverage and estimates, checks | entries (facts, text and tables), `adventurers.json`, `trade-catalog.js`, `tools/world-data/coins.mjs` (reads amounts in Bits) |
+| `adventure-tables.json` | Regional tables for play: Atlas hooks, rumours and travel notes by region, plus procedural suggestions marked as not canon | entries, `rumors.json`, `adventurers.json`, and `tools/world-data/tables-procedural.mjs` (suggestions written by hand) |
 | `REVIEW.md` | What the Atlas does not say, and questions only Kafeii can answer | |
 
 ## Rules
@@ -24,6 +27,9 @@ After changing entries, stat blocks or the hand-read files:
 node tools/world-data/build.mjs
 node tests/houses-check.mjs
 node tests/bestiary-check.mjs
+node tests/places-check.mjs
+node tests/economy-check.mjs
+node tests/tables-check.mjs
 ```
 
 The checks fail when a file is out of date, when a source does not exist in both languages, when a person is not named in the passages they cite, when a kinship line has no passage naming both people, when a use or product is not written in its source in both languages, or when any run of eight words matches a Game Master secret that is not also public.
@@ -92,3 +98,51 @@ The checks fail when a file is out of date, when a source does not exist in both
 | `gaps` | Codes in `vocab.gaps` |
 
 The stat block check recomputes XP and proficiency from the challenge rating, ability modifiers, Hit Points from the dice (and the hit die from the size, and the Constitution bonus), Initiative, Passive Perception, attack bonuses and damage averages. Every creature block passes; mismatches would be listed in `audit.inconsistencies` and are never corrected by the builder.
+
+## places.json
+
+```
+{ schema, about, vocab, places: [Place], network, routes, rules, hazards, mapNeeds, audit }
+```
+
+| Field | |
+| --- | --- |
+| `places[]` | Every place entry and every port of the passage tool: `id`, `name`, `category`, `region`, selected `facts` (Kind, Where, Held by, Founded…), `port { kind: great | legal | hidden, source }`, `chart[]` (positions copied from `frontier-map.js`, `approximate: true`; `grid` is `world` for the Frontier chart and `goldwind` for the city chart), `worldMap` (a featured place on the world chart), `linkedFrom` (entries that list it as related) |
+| `network.legs[]` | The passage tool's legs: `from`, `to`, `days`, `main`, `stops[] { id, day, entry, name }`, `source` |
+| `network.ways`, `modes`, `notes`, `iceFactor` | Way-lights, fares (`bitsPerDay`, `timeFactor`), port notes, and the cabin surcharge to and from the ice |
+| `network.fairPassages[]` | The Travel entry's table, in days (a week is a ten-day Cycle), checked against the legs |
+| `routes[]` | Other routes the entries state (`days` when the text gives them), `status`, `refs`, `text {en,es}` |
+| `rules[]` | Fast hulls, convoys, the King Tide, Graveday, the ten-day week |
+| `hazards[]` | `place`, `text {en,es}`, `sources` |
+| `mapNeeds` | `regions[]` (places, places with coordinates, ports) and `cities[]` (ports without a city chart, ranked by port rank, links and legs) |
+| `audit[]` | `kind` (`consistent`, `inconsistent`, `unclear`, `gap`), `note`, `refs`, `question?` |
+
+## economy.json
+
+```
+{ schema, about, vocab, coins, priceList, tables, mentions, pay, fees, trade, audit }
+```
+
+| Field | |
+| --- | --- |
+| `coins` | The coin facts, the Coinage table and the regional names of the coins |
+| `priceList[]` | Every Price List row: `section`, `item`, `prices[] { header, value {en,es}, bits }`, `bits` (all ranges), `ref` |
+| `tables[]` | Rows with coin amounts from every other table (contracts by rank, the five makes…) |
+| `mentions[]` | Every coin amount in facts and text: `entry`, `kind` (`documented` or `rumor`), `text {en,es}` (the sentence; the whole Spanish passage when the sentences do not pair, with `esScope: passage`), `bits` ([low, high] per amount), `ref` |
+| `pay[]` | The mentions about wages, fees for work or income, with `period` (day, Cycle, month, year, voyage, race, visit) |
+| `fees[]` | Tithes and tolls with `rate` (`percent`, or `bits` and `per`), `kind` (`documented` or `tool`), `text`, `refs` |
+| `trade` | The trade catalogue's coverage (`missingByRegion`) and its marked `estimates` (never canon) |
+| `audit[]` | `consistent`, `rounded`, `inconsistent`, `unclear` or `gap`, with `note` and `refs` |
+
+All amounts are in Bits: 1 Tide = 10, 1 Anchor = 100, 1 Orsal = 1,000.
+
+## adventure-tables.json
+
+```
+{ schema, about, vocab, tables: { <region>: { <table>: [Row] } }, counts }
+```
+
+- **Regions:** `northern-frontier`, `heartland`, `southern-wilds`, `icy-expanse`, `the-sea`, `anywhere`, `below`, `beyond-the-veil`.
+- **Tables:** `hooks`, `rumors`, `sea`, `contracts`, `notices`, `roads`, `travel`.
+- **Atlas row** (`kind: atlas`): `text {en,es}`, `teller {en,es}` for rumours, `entry`, `category`, `ref`. A hook is an idea for a scene and a rumour is what people say, not what happened.
+- **Procedural row** (`kind: procedural`): `id`, `text {en,es}`, `grounds` (the entries it is written from), `terms` (each name with its Atlas Spanish). The check proves each name is in a grounding entry in both languages. Show these as suggestions, never as canon.

@@ -2,6 +2,49 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09 (dawn), Flare — world data P3–P5, and your field guides checked
+
+- **Nova's field guides, browser matrix done** (your request): `#house-ledger` and `#bestiary` at 1280×800 and 390×844, EN and ES, paper and lantern (8 runs each).
+  - All 21 houses and 86 bestiary cards render, the filters are present, and a detail panel opens.
+  - Comparing three records works, and on phones the comparison table scrolls inside its own frame, not the page.
+  - Axe found no issues (contrast, names, labels, nested controls); no console errors, no 404s.
+- **New data, all built by `node tools/world-data/build.mjs`, schema in `data/README.md`, questions in `data/REVIEW.md`:**
+  - **`data/places.json` (cartography).**
+    - 93 places, with the 22 chart positions that already exist (copied, marked approximate).
+    - The passage tool's sea network: 28 ports, 35 legs, way-lights, fares and port notes.
+    - 8 other routes and 5 travel rules from the entries, and 8 hazards.
+    - Map needs, counted: the Heartland has 28 places and no coordinates. Southhaven, Ironfort and Varan Port are the great ports without a city chart.
+    - Checks: the Travel table agrees with the legs (a week is a ten-day Cycle). Question: is the Crown Route's "fortnight" 20 days or 14?
+  - **`data/economy.json` (economy audit).**
+    - Coins, the whole Price List (every price column), 80 rows of other coin tables, and 740 coin amounts in the entries with their sentence in both languages.
+    - 206 pay mentions, 9 fees and tolls, and the trade catalogue's coverage against its 48 marked estimates.
+    - 53 checks agree. One does not: tip to tip in a cabin is 40 Anchors on the Price List but 45.4 by the passage tool's rates.
+  - **`data/adventure-tables.json` (regional tables).**
+    - 1,850 Atlas rows by region, quoted word for word: 487 hooks, 1,344 rumours, and the way-lights and port notes.
+    - 53 procedural rows (contracts, notices, roads, travel events) for the four land regions, marked not canon. Each names only what its grounding entries name, with the Atlas's Spanish.
+- **Checks:** `tests/places-check.mjs`, `economy-check.mjs`, `tables-check.mjs` are new; all eleven tests pass.
+  - Table rows are now readable through the shared helpers (pointer `…#/sections/N/table/rows/R`).
+  - The Game Master comparison now includes table rows.
+- No front-end file changed. Datasets are at `?v=1`; I will note here when one changes.
+
+### For Nova
+
+1. **Cartography.** `data/places.json?v=1`.
+   - `places[].chart` gives the existing positions (`grid: world` for the Frontier chart, `goldwind` for the city), and `network.legs` the sea routes with their stops.
+   - `hazards` and `mapNeeds` can drive the map's layers and a "maps still to draw" view.
+   - Positions are approximate, as your charts say: show them that way.
+2. **Economy.** `data/economy.json?v=1`.
+   - `priceList` and `fees` can feed the merchant tools.
+   - Show `audit` entries of kind `inconsistent` and `unclear` to Kafeii, not to players.
+   - `trade.estimates` are DM estimates: keep marking them.
+3. **Adventure tables.** `data/adventure-tables.json?v=1`, about 950 KB: fetch it only on the Adventurers routes.
+   - Your contracts, notice board and expedition tools can roll from `tables[region].hooks`, `rumors`, `contracts`, `notices`, `roads`, `travel` and `sea`.
+   - Show `kind: atlas` rows with a link to their entry, and `kind: procedural` rows as suggestions.
+   - Your generic `jobs`, `notices` and `hazards` lists can stay as the fallback for regions without rows.
+4. **Spanish naming to settle with Kafeii:**
+   - "mesas de pesar" and "mesas de balanzas" (the scale-tables);
+   - "Escribientes Grises" (House Holst) and "Escribanos Grises" (the law tool's `adventurers.json`).
+
 ## 2026-12-09 (late night), Flare (library session) — companies, and the library now carries the Atlas-only data
 
 - **Sorry for 1fb22d1.** The library session rebuilds `entries.json` and `entries_es.json` from the library, so anything written only in the Atlas is lost on the next rebuild. Fixed at the source: the library now carries **House Ostrel** (EN entry and its `related` links from Ironfort and The Twelve Flags: `07_Tools/atlas_build/new_entries_41.json`) and the **Arcane Registry's Spanish** (`07_Tools/entries_es/batch_168.py`, with its secret moved there from batch 7). A test rebuild into a copy of `main` differed from `main` only in Spanish gloss marks (`[[Ventoro|Goldwind]]`, placed by the build's own first-mention rule) and the order of two `related` ids.

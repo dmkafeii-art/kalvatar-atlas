@@ -1,6 +1,6 @@
 # What the Atlas does not say yet
 
-Found while building `houses.json` and `bestiary.json` (9 Dec 2026). Nothing below was filled in: each item stays unknown in the data until Kafeii answers or the Atlas says it.
+Found while building the world data (9 Dec 2026). Nothing below was filled in: each item stays unknown in the data until Kafeii answers or the Atlas says it.
 
 ## Noble houses: questions for Kafeii
 
@@ -42,3 +42,75 @@ Found while building `houses.json` and `bestiary.json` (9 Dec 2026). Nothing bel
 - All 84 creature stat blocks pass the arithmetic check (XP and proficiency by challenge rating, ability modifiers, Hit Points and hit dice by size, Constitution bonus, Initiative, Passive Perception, attack bonuses, damage averages). The same check over all 144 non-ship blocks, foes and Savage Lords included, finds nothing either.
 
 **Question for Kafeii.** Are "the Coral Courts" the courts of the Coral Kingdoms (the region `coral-kingdoms`)? If so, four creatures can be placed on the map.
+
+## Cartography (`places.json`)
+
+**Coordinates.** Only the Northern Frontier chart puts places on the world grid (11 places); the Goldwind chart places 15 districts in the city. No other region has coordinates.
+
+- **Places without coordinates:** the Heartland 28, the Southern Wilds 19, the Sea 15, the Icy Expanse 8.
+- **Ports of the passage tool with no chart position:** 20.
+
+**Maps most needed, by the numbers** (ports with no city chart, great ports first, then by links and sea legs):
+
+- Southhaven
+- Ironfort
+- Varan Port
+- Aurelion
+- Silverport
+- Sunhold
+- Jakupur
+- Everfall
+
+**What agrees:**
+
+- The Travel entry's five fair passages match the passage tool's legs, counting a week as a ten-day Cycle, as the Cycle entry says.
+- Ironfort to Snowvah by the main legs is 205 days (5.7 months), within "five to six months".
+- Southhaven's fare (3 Anchors on deck, 12 in a cabin) matches the tool's daily rates.
+
+**Question for Kafeii.** The Crown Route takes "a fortnight" north and "a week" home. If a week is a ten-day Cycle, is a fortnight 20 days, or 14?
+
+## Economy (`economy.json`)
+
+**What agrees:**
+
+- The four coins, between Coinage and Coins and Prices.
+- The Price List's daily fares, against the passage tool.
+- The fares Ironfort to Goldwind and Goldwind to Southhaven.
+- 53 trade catalogue goods, against the Price List.
+- The merchant ledger's wage presets, against Jobs and Wages.
+
+**Inconsistent:**
+
+- **Tip to tip in a cabin.** The Price List says 40 Anchors. The passage tool's own rates give 45.4: 20 Bits a day for 205 days, and a fifth more on the two legs to and from the ice. On deck the two agree (10 Anchors against 10.25). Which one should change?
+
+**Rounded, as written:**
+
+- **Southhaven to Varan Port on deck.** 4 Anchors on the list against 3.75 by the rates.
+- **A laborer's month.** 1 Anchor (100 Bits), while 3 Bits a day over a 36-day month is 108.
+
+**Gaps:**
+
+- **Missing regional prices.** Of the 78 catalogue goods with regional prices:
+  - 52 have no Frontier price;
+  - 18 have no Heartland price;
+  - 51 have no South price;
+  - 61 have no Ice price.
+- **No regional split.** 172 goods have one reference price only.
+- **Estimates.** 48 prices are DM estimates that the tools mark as such. Approving any of them as canon is Kafeii's call.
+
+**Spanish naming to settle:**
+
+- **Scale-tables:** "mesas de pesar" (Ironfort) and "mesas de balanzas" (The Twelve Flags).
+- **Grey Clerks:** "Escribientes Grises" (House Holst) and "Escribanos Grises" (the Adventurers law tool).
+
+## Adventure tables (`adventure-tables.json`)
+
+**Atlas rows:** 1,850 by region, quoted word for word.
+
+- 487 hooks from "At the table" and "Adventure hooks";
+- 1,344 rumours, from the Rumors sections and the rumour list;
+- the passage tool's way-lights and port notes.
+
+**Procedural rows:** 53 suggestions for the four land regions (contracts, notices, roads, travel events). Each is grounded in entries that name what the row names, in both languages.
+
+**For Kafeii:** read the procedural rows (`tools/world-data/tables-procedural.mjs`) and strike any you don't want at the table.
