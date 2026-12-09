@@ -27,7 +27,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Look and exploration (Nova)
 
-- **Done (Nova)** — Published the approved Rose House garden portrait in Hyacinth Alastor’s gallery.
+- **In progress (Nova)** — Publish Kafeii’s official butterfly portrait as Hyacinth Alastor’s sole illustration.
 
 | # | Task | Status |
 | --- | --- | --- |
