@@ -10,3 +10,53 @@
 @media(max-width:720px){.exp-map-layout{grid-template-columns:1fr}.exp-map-svg{max-height:420px}.exp-record{gap:8px}.exp-record label{max-width:72px}.exp-record strong{font-size:18px}}
 
 .exp-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}.exp-tool-card{display:flex;align-items:center;gap:12px;padding:10px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:3px;color:var(--ink);text-decoration:none}.exp-tool-card:hover{border-color:var(--gold)}.exp-tool-card img,.exp-tool-icon{width:94px;height:72px;object-fit:cover;border-radius:2px;flex:none}.exp-tool-icon{display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);font:27px var(--serif)}.exp-tool-card>span:nth-last-child(2){flex:1;min-width:0}.exp-tool-card strong,.exp-tool-card small{display:block}.exp-tool-card strong{font:20px/1.25 var(--serif)}.exp-tool-card small{font:12px/1.45 var(--sans);color:var(--muted);margin-top:5px}.exp-tool-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}@media(max-width:720px){.exp-tool-grid{grid-template-columns:1fr}.exp-tool-card img,.exp-tool-icon{width:80px;height:64px}}
+
+.exp-plan-editor { margin-bottom: 1rem; }
+.exp-plan-picker {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+ gap: .75rem;
+ align-items: end;
+}
+.exp-plan-links, .exp-plan-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: .45rem .9rem;
+}
+.exp-plan-links { margin-bottom: 0; }
+.exp-plan-layout {
+ display: grid;
+ grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+ gap: 1rem;
+ align-items: start;
+}
+.exp-plan-context { display: grid; gap: 1rem; }
+.exp-plan-editor label, .exp-plan-layout label { min-width: 0; }
+.exp-plan-picker .pack-label { margin: 0; }
+.exp-plan-editor input, .exp-plan-editor select, .exp-plan-layout textarea {
+ box-sizing: border-box;
+ width: 100%;
+ max-width: 100%;
+}
+.exp-plan-layout textarea { resize: vertical; }
+.exp-plan-layout [data-exp-copy] { margin-top: .75rem; min-height: 8rem; }
+.exp-plan-stops, .exp-plan-pins, .exp-plan-reference { margin: 0 0 1rem; overflow-wrap: anywhere; }
+.exp-plan-stops { padding-inline-start: 2rem; }
+.exp-plan-stops li { padding-inline-start: .35rem; margin-bottom: .7rem; }
+.exp-plan-stop { border-inline-start: 2px solid var(--line); padding: .65rem .75rem; }
+.exp-plan-stop small, .exp-plan-reference small, .exp-plan-pins small { display: block; margin: .25rem 0; }
+.exp-plan-leg { padding: .1rem 0 .35rem; font-size: .9rem; }
+.exp-plan-leg p { margin: .15rem 0; }
+.exp-plan-pins { padding-inline-start: 1.2rem; }
+.exp-plan-pins li { margin-bottom: .5rem; }
+.exp-plan-reference { list-style: none; padding: 0; }
+.exp-plan-reference li { padding: .65rem 0; border-top: 1px solid var(--line); }
+.exp-plan-reference p { margin: 0 0 .3rem; }
+.exp-plan-reference button { margin-top: .35rem; }
+.exp-plan-reference button[aria-pressed="true"] { border-color: var(--gold); font-weight: 700; }
+@media (max-width: 750px) {
+ .exp-plan-layout { grid-template-columns: minmax(0, 1fr); }
+ .exp-plan-picker { grid-template-columns: minmax(0, 1fr); }
+ .exp-plan-picker .button { justify-self: start; }
+ .exp-plan-actions .adv-copy, .exp-plan-reference .adv-copy, .exp-plan-pins .adv-copy { min-height: 44px; }
+}

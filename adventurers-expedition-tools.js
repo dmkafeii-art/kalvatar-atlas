@@ -2,6 +2,7 @@
 'use strict';
 window.KalvatarExpeditionTools=(()=>{
  const tools=[
+ ['expeditions','#adventurers/expeditions','Expeditions','Expediciones'],
  ['dungeon','#adventurers/dungeon','Dungeon mapper','Generador de mazmorras'],
  ['party','#adventurers/party','Party ledger','Registro del grupo']];
  const P=(en,es)=>[en,es],themes={
@@ -123,5 +124,5 @@ window.KalvatarExpeditionTools=(()=>{
   root().addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.removeMember!==undefined)s.members.splice(+b.dataset.removeMember,1);else if(b.dataset.removeItem!==undefined)s.items.splice(+b.dataset.removeItem,1);else if(b.hasAttribute('data-reset')){if(!confirm(t('Clear this local party ledger?','¿Vaciar este registro local del grupo?')))return;Object.assign(s,{name:'',members:[],items:[],bits:0,notes:''});save();renderParty(api);return}else if(b.hasAttribute('data-copy')){const text=[s.name,t('Members','Integrantes'),...s.members.map(r=>r.name+' · '+r.role+' · '+r.level),t('Treasury','Tesorería')+': '+money(s.bits),t('Supplies','Suministros'),...s.items.map(r=>r.qty+' × '+r.name+(r.holder?' ('+r.holder+')':'')),s.notes].join('\n');try{await navigator.clipboard.writeText(text);status(t('Copied.','Copiado.'))}catch{const area=document.createElement('textarea');area.value=text;root().append(area);area.select();status(t('Select and copy the text.','Selecciona y copia el texto.'))}return}else return;draw();save()});
   draw()
  }
- return {tools,render:(id,api)=>id==='dungeon'?renderDungeon(api):renderParty(api),generate,split,mapSvg};
+ return {tools,render:(id,api)=>id==='expeditions'?window.AtlasExpeditions.render(api):id==='dungeon'?renderDungeon(api):renderParty(api),generate,split,mapSvg};
 })();

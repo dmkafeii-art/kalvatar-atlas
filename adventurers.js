@@ -2758,7 +2758,7 @@ window.Adventurers = (() => {
    if(window.KalvatarMerchantTools?.tools.some(tool=>tool[0]===parts[1])) {
     window.KalvatarMerchantTools.render(parts[1],{h,t,frame,sel,canSee});
    } else if(window.KalvatarExpeditionTools?.tools.some(tool=>tool[0]===parts[1])) {
-    window.KalvatarExpeditionTools.render(parts[1],{h,t,frame,sel});
+    window.KalvatarExpeditionTools.render(parts[1],{h,t,frame,sel,canSee,titleOf});
    } else if(window.KalvatarFieldkit?.tools.some(tool=>tool[0]===parts[1])) {
     const regionPair=id=>{const en=data.regions[id]?.name||id;return [en,data.es?.[en]||en]};
     const portPair=id=>{const en=(enData?.travel||data.travel).ports.find(p=>p.id===id)?.name||id;return [en,data.es?.[en]||en]};

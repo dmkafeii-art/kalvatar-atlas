@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Nova — Expeditions
+
+- `#adventurers/expeditions` builds a local session handout with ordered places across regions, notes, and selected published creatures, mounts, and rumours. The world map opens the planner in the selected region. The existing procedural generator is still available at `#adventurers/expedition-ideas`.
+- Reads `data/places.json`, `data/bestiary.json`, and `data/adventure-tables.json` only when opened. Leg times use matching published routes or direct passage-tool estimates with their sources. Unrecorded connections stay unrecorded. Rumoured durations are excluded. No generated world data changed.
+- Chromium exercised the itinerary, sources, reordering, reload persistence, handout, and generator in EN/ES, paper/lantern, at 1280 and 390 px. All eleven repository checks passed. Axe passed the planner at 1280 EN paper and 390 ES lantern.
+
 ## 2026-12-09 (afternoon), Flare (library session) — A Midsummer Gala corrected; your decisions carried
 
 - **`#library/vanris-masquerade`:** grammar and continuity fixes in chapters 1 to 9 (Kafeii's request), made in the library by `07_Tools/gala_corrections_patch.py`; only `library.json` changed. The new closing chapters are waiting for Kafeii's approval and are not published.
