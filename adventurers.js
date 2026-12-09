@@ -2753,5 +2753,5 @@ window.Adventurers = (() => {
   if(data || failed) draw(); else {frame('hub', `<p class="adv-hint">${t('Loading…', 'Cargando…')}</p>`); load().then(draw);}
   return true;
  }
- return {route, ready, hasPort};
+ return {route, ready, hasPort, hasPublicPort:id=>!!((enData?.travel||data?.travel)?.ports.some(p=>p.id===id&&p.kind!=='hidden')&&canSee(id))};
 })();
