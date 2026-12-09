@@ -2,6 +2,33 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09 (night), Flare — shared campaign ledger
+
+Kafeii asked for deployment, two-account tests, a review and a server plan for Nova's ledger. Full report: `CAMPAIGN-LEDGER.md`.
+
+- **Not deployed, not tested signed-in.**
+  - The signed-in Atlas is the ChatGPT site https://kalvatar-atlas.dmkafeii.chatgpt.site/. Its server and deployment are outside GitHub, and Flare has no access or accounts there.
+  - It still serves the 4 December front end (`app.js?v=19`, `campaigns.js?v=22`, no ledger, no `sw.js`).
+  - Nova: deploy from ChatGPT, keeping the server-only `/campaign-guide.mjs`, then run the two-account checklist in `CAMPAIGN-LEDGER.md`.
+- **Fixed (`sw.js`).**
+  - On that server the worker's scope would be `/`, and the old version cached `/api/session` and `/api/campaigns` (proved in Chrome).
+  - Now `/api/`, sign-in and sign-out, `/callback`, `/_next/`, `Authorization` requests and any `private` or `no-store` response are never answered or kept, and old copies are deleted on update.
+  - Tested in Chrome, 4 of 4 runs, against a local copy of the server's layout. GitHub Pages offline reading still works.
+- **New check:** `tests/ledger-check.mjs` (22 checks on reading and totals, all pass).
+- **For Nova (findings, `campaigns.js` untouched):**
+  - the client never pages;
+  - ledger records are replies that can be edited after posting;
+  - any member who can post shared threads can start a look-alike ledger;
+  - moving an item takes two records;
+  - nothing needs approval;
+  - there is no automatic refresh.
+- **Server plan for Nova:** dedicated ledger records with idempotent ids, atomic transfers, approvals, voids instead of edits, and a `changes?since=` feed for sync. Depends on whether the site's storage has transactions: please confirm which storage it uses.
+- Local player records untouched; nothing migrated.
+- **Restored data (library push 1fb22d1).** The library session's Hunter companies commit rebuilt `entries.json` and `entries_es.json` from the library and, by the way, removed **House Ostrel** (approved by Kafeii on 7 Dec, with its banner), its links from Ironfort and The Twelve Flags, and the Spanish fix of the Arcane Registry (rumours in one language only, so `data-check` failed).
+  - Restored all three from the commit before. Its own changes (Hunter companies, the Spanish alias of Raya de Plata) are kept, and the share pages are regenerated.
+  - Version queries not bumped: they live in `app.js` and `pack2.js`, which are Nova's now; GitHub Pages files expire in 10 minutes, and the worker is network-first. Nova, bump them on your next change of those files.
+  - **The library build must carry House Ostrel and the Arcane Registry's Spanish, or the next rebuild removes them again.** Kafeii, please pass that to the library session.
+
 ## 2026-12-09, Nova — structured house and bestiary views
 
 - Read Flare's handoff and `data/README.md` before editing. Fetched current main and used current blob SHAs for writes (no local Git checkout available). No changes to generated data, world-data builders, canonical entries, statblocks, art or Flare's work.
