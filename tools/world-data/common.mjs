@@ -64,6 +64,23 @@ export function blocksOf(id) {
   return out;
 }
 
+// Table rows of an entry (no Game Master sections): { pointer, title, headers, caption, en: [cells], es: [cells] }.
+export function tablesOf(id) {
+  const out = [], e = byId[id], t = es[id];
+  e.sections.forEach((s, si) => {
+    if (gmSection(s) || !s.table) return;
+    const u = t.sections?.[si]?.table;
+    (s.table.rows || []).forEach((row, r) => out.push({
+      pointer: `${id}#/sections/${si}/table/rows/${r}`, si, r,
+      title: { en: s.title, es: plain(t.sections?.[si]?.title) },
+      headers: { en: (s.table.headers || []).map(plain), es: (u?.headers || []).map(plain) },
+      caption: { en: plain(s.table.caption), es: plain(u?.caption) },
+      en: row.map(plain), es: (u?.rows?.[r] || []).map(plain),
+    }));
+  });
+  return out;
+}
+
 export const sectionIndex = (id, title) => byId[id].sections.findIndex(s => s.title === title);
 
 // Quotes from a Rumors section: “text” (teller).

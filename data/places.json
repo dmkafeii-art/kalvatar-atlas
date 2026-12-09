@@ -1,0 +1,4985 @@
+{
+ "schema": 1,
+ "about": {
+  "en": "Cartography inventory of Kalvatar, built from the published Atlas: places, the coordinates the charts already have, the sea network of the Adventurers passage tool, other routes and rules the entries state, hazards, consistency checks, and which regions and cities most need detailed maps. No coordinate, distance or route is added here.",
+  "es": "Inventario cartográfico de Kalvatar, construido con el Atlas publicado: lugares, las coordenadas que ya tienen los mapas, la red marítima de la herramienta de travesías de Aventureros, otras rutas y reglas que dicen las entradas, peligros, comprobaciones de coherencia, y qué regiones y ciudades necesitan más mapas detallados. Aquí no se añade ninguna coordenada, distancia ni ruta."
+ },
+ "vocab": {
+  "portKind": {
+   "great": [
+    "Great port",
+    "Gran puerto"
+   ],
+   "legal": [
+    "Port of call",
+    "Puerto de escala"
+   ],
+   "hidden": [
+    "Hidden harbor",
+    "Puerto oculto"
+   ]
+  },
+  "siteKind": {
+   "port": [
+    "Port",
+    "Puerto"
+   ],
+   "sea": [
+    "Sea feature",
+    "Accidente marino"
+   ],
+   "land": [
+    "Inland",
+    "Interior"
+   ],
+   "area": [
+    "District",
+    "Barrio"
+   ],
+   "lighthouse": [
+    "Lighthouse",
+    "Faro"
+   ]
+  },
+  "mode": {
+   "sea": [
+    "By sea",
+    "Por mar"
+   ],
+   "river": [
+    "Upriver",
+    "Río arriba"
+   ],
+   "road": [
+    "By road",
+    "Por tierra"
+   ],
+   "rider": [
+    "Courier on an auroc",
+    "Correo en uro"
+   ]
+  },
+  "status": {
+   "confirmed": [
+    "Stated in the Atlas",
+    "Dicho en el Atlas"
+   ],
+   "rumor": [
+    "Rumour",
+    "Rumor"
+   ],
+   "question": [
+    "Question for Kafeii",
+    "Pregunta para Kafeii"
+   ]
+  },
+  "checks": {
+   "consistent": [
+    "Consistent",
+    "Coherente"
+   ],
+   "inconsistent": [
+    "Inconsistent",
+    "Incoherente"
+   ],
+   "unclear": [
+    "Unclear",
+    "Poco claro"
+   ]
+  }
+ },
+ "places": [
+  {
+   "id": "northern-frontier",
+   "name": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Gateway to": {
+     "label": {
+      "en": "Gateway to",
+      "es": "Puerta a"
+     },
+     "value": {
+      "en": "Assios",
+      "es": "Assios"
+     },
+     "ref": "northern-frontier#/facts/2"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 49
+  },
+  {
+   "id": "heartland",
+   "name": {
+    "en": "Central Heartland",
+    "es": "Corazón Central"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Capital": {
+     "label": {
+      "en": "Capital",
+      "es": "Capital"
+     },
+     "value": {
+      "en": "Goldwind",
+      "es": "Ventoro"
+     },
+     "ref": "heartland#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 47
+  },
+  {
+   "id": "southern-wilds",
+   "name": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 96
+  },
+  {
+   "id": "icy-expanse",
+   "name": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 42
+  },
+  {
+   "id": "coral-kingdoms",
+   "name": {
+    "en": "The Coral Kingdoms",
+    "es": "Los Reinos de Coral"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 31
+  },
+  {
+   "id": "ironfort",
+   "name": {
+    "en": "Ironfort",
+    "es": "Fuerte de Hierro"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {},
+   "port": {
+    "kind": "great",
+    "source": "adventurers.json#travel.ports/0"
+   },
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "ironfort",
+     "x": 390,
+     "y": 611,
+     "kind": "port",
+     "grid": "world",
+     "label": {
+      "en": "Sheltered northern anchorage on the Crown Route",
+      "es": "Fondeadero protegido en la Ruta de la Corona"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": {
+    "region": "northern-frontier"
+   },
+   "linkedFrom": 24
+  },
+  {
+   "id": "goldwind",
+   "name": {
+    "en": "Goldwind",
+    "es": "Ventoro"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Population": {
+     "label": {
+      "en": "Population",
+      "es": "Población"
+     },
+     "value": {
+      "en": "About 92,000",
+      "es": "Unas 92,000"
+     },
+     "ref": "goldwind#/facts/1"
+    },
+    "Founded": {
+     "label": {
+      "en": "Founded",
+      "es": "Fundación"
+     },
+     "value": {
+      "en": "Around 30 EC",
+      "es": "Hacia 30 EC"
+     },
+     "ref": "goldwind#/facts/2"
+    }
+   },
+   "port": {
+    "kind": "great",
+    "source": "adventurers.json#travel.ports/7"
+   },
+   "chart": [
+    {
+     "chart": "goldwind",
+     "site": "sovereign-harbor",
+     "x": 368,
+     "y": 361,
+     "kind": "port",
+     "grid": "goldwind",
+     "label": {
+      "en": "Merchant fleets, customs and the Turning",
+      "es": "Flotas mercantes, aduana y paseo de la Vuelta"
+     },
+     "approximate": true
+    },
+    {
+     "chart": "goldwind",
+     "site": "sentinel-docks",
+     "x": 595,
+     "y": 175,
+     "kind": "port",
+     "grid": "goldwind",
+     "label": {
+      "en": "Shipyards under the Sentinel light",
+      "es": "Astilleros bajo el faro del Centinela"
+     },
+     "approximate": true
+    },
+    {
+     "chart": "goldwind",
+     "site": "old-quarter",
+     "x": 198,
+     "y": 370,
+     "kind": "area",
+     "grid": "goldwind",
+     "label": {
+      "en": "Theaters and crooked streets above the wharves",
+      "es": "Teatros y calles sinuosas sobre los muelles"
+     },
+     "approximate": true
+    },
+    {
+     "chart": "goldwind",
+     "site": "banking-quarter",
+     "x": 280,
+     "y": 320,
+     "kind": "area",
+     "grid": "goldwind",
+     "label": {
+      "en": "The Reckoners’ Hall, the Mint and the Exchange",
+      "es": "La Casa de los Tesoreros, la Ceca y la Bolsa"
+     },
+     "approximate": true
+    },
+    {
+     "chart": "goldwind",
+     "site": "vol-kaern-heights",
+     "x": 192,
+     "y": 96,
+     "kind": "area",
+     "grid": "goldwind",
+     "label": {
+      "en": "The castle at the crown of the city",
+      "es": "El castillo que corona la ciudad"
+     },
+     "approximate": true
+    },
+    {
+     "chart": "goldwind",
+     "site": "heartland-bazaar",
+     "x": 323,
+     "y": 449,
+     "kind": "land",
+     "grid": "goldwind",
+     "label": {
+      "en": "Food and merchandise below the rings",
+      "es": "Comida y mercancías al pie de los anillos"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": {
+    "region": "heartland"
+   },
+   "linkedFrom": 87
+  },
+  {
+   "id": "hunters-citadel",
+   "name": {
+    "en": "Hunter’s Citadel",
+    "es": "La Ciudadela de los Cazadores"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {},
+   "port": null,
+   "chart": [
+    {
+     "chart": "goldwind",
+     "site": "hunters-citadel",
+     "x": 409,
+     "y": 115,
+     "kind": "area",
+     "grid": "goldwind",
+     "label": {
+      "en": "The Hunters’ fortress beside the cataract",
+      "es": "La fortaleza de los Cazadores junto a la catarata"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "highspire",
+   "name": {
+    "en": "Highspire",
+    "es": "Aguja Alta"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Starborn, under Lady Astraea",
+      "es": "La Casa Cunaestrella, bajo Dama Astraea"
+     },
+     "ref": "highspire#/facts/1"
+    },
+    "Founded": {
+     "label": {
+      "en": "Founded",
+      "es": "Fundación"
+     },
+     "value": {
+      "en": "About 20 EC",
+      "es": "Hacia 20 EC"
+     },
+     "ref": "highspire#/facts/3"
+    }
+   },
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/10"
+   },
+   "chart": [],
+   "worldMap": {
+    "region": "heartland"
+   },
+   "linkedFrom": 6
+  },
+  {
+   "id": "everfall",
+   "name": {
+    "en": "Everfall",
+    "es": "Caída Eterna"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/11"
+   },
+   "chart": [],
+   "worldMap": {
+    "region": "heartland"
+   },
+   "linkedFrom": 19
+  },
+  {
+   "id": "jakupur",
+   "name": {
+    "en": "Jakupur",
+    "es": "Jakupur"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/18"
+   },
+   "chart": [],
+   "worldMap": {
+    "region": "southern-wilds"
+   },
+   "linkedFrom": 45
+  },
+  {
+   "id": "varan-port",
+   "name": {
+    "en": "Varan Port",
+    "es": "Puerto Varan"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {},
+   "port": {
+    "kind": "great",
+    "source": "adventurers.json#travel.ports/23"
+   },
+   "chart": [],
+   "worldMap": {
+    "region": "icy-expanse"
+   },
+   "linkedFrom": 12
+  },
+  {
+   "id": "gilded-shallows",
+   "name": {
+    "en": "The Gilded Shallows",
+    "es": "Los Bajíos Dorados"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Type": {
+     "label": {
+      "en": "Type",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "gilded-shallows#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "singing-cliffs",
+   "name": {
+    "en": "The Singing Cliffs",
+    "es": "Los Acantilados que Cantan"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Type": {
+     "label": {
+      "en": "Type",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "singing-cliffs#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "glass-forest",
+   "name": {
+    "en": "The Glass Forest",
+    "es": "El Bosque de Vidrio"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Type": {
+     "label": {
+      "en": "Type",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "glass-forest#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "cathedral-green",
+   "name": {
+    "en": "The Cathedral Green",
+    "es": "La Catedral Verde"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "cathedral-green#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": {
+    "region": "southern-wilds"
+   },
+   "linkedFrom": 4
+  },
+  {
+   "id": "auroral-vault",
+   "name": {
+    "en": "The Auroral Vault",
+    "es": "La Bóveda Auroral"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "auroral-vault#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": {
+    "region": "icy-expanse"
+   },
+   "linkedFrom": 7
+  },
+  {
+   "id": "starfall-reef",
+   "name": {
+    "en": "The Starfall Reef",
+    "es": "El Arrecife de las Estrellas Caídas"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {
+    "Type": {
+     "label": {
+      "en": "Type",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "starfall-reef#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": {
+    "region": "coral-kingdoms"
+   },
+   "linkedFrom": 5
+  },
+  {
+   "id": "below",
+   "name": {
+    "en": "Below",
+    "es": "Abajo"
+   },
+   "category": "place",
+   "region": {
+    "en": "Below",
+    "es": "Abajo",
+    "id": null
+   },
+   "facts": {
+    "Connections": {
+     "label": {
+      "en": "Connections",
+      "es": "Conexiones"
+     },
+     "value": {
+      "en": "Roads beneath the seabed",
+      "es": "Caminos bajo el lecho del mar"
+     },
+     "ref": "below#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 25
+  },
+  {
+   "id": "anvil-reach",
+   "name": {
+    "en": "The Anvil Reach",
+    "es": "La Sierra del Yunque"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 5
+  },
+  {
+   "id": "widows-teeth",
+   "name": {
+    "en": "The Widow’s Teeth",
+    "es": "Los Dientes de la Viuda"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "widows-teeth#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "widows-teeth",
+     "x": 518,
+     "y": 656,
+     "kind": "sea",
+     "grid": "world",
+     "label": {
+      "en": "Sea stacks and the Gap of Sorrows outside Greyhaven",
+      "es": "Farallones y paso de las Penas ante Puerto Gris"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 6
+  },
+  {
+   "id": "soldiers-rest",
+   "name": {
+    "en": "The Soldiers’ Rest",
+    "es": "El Descanso de los Soldados"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "soldiers-rest#/facts/1"
+    },
+    "Near": {
+     "label": {
+      "en": "Near",
+      "es": "Cerca de"
+     },
+     "value": {
+      "en": "Bastion",
+      "es": "Bastión"
+     },
+     "ref": "soldiers-rest#/facts/2"
+    }
+   },
+   "port": null,
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "soldiers-rest",
+     "x": 528,
+     "y": 796,
+     "kind": "land",
+     "grid": "world",
+     "label": {
+      "en": "Terraced mineral springs near Bastion",
+      "es": "Manantiales minerales en terrazas cerca de Bastión"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "malims-stair",
+   "name": {
+    "en": "Malim’s Stair",
+    "es": "La Escalera de Malim"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "malims-stair#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 4
+  },
+  {
+   "id": "bonewilds",
+   "name": {
+    "en": "The Bonewilds",
+    "es": "Las Tierras de Huesos"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "bonewilds#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 13
+  },
+  {
+   "id": "mirrormere",
+   "name": {
+    "en": "The Mirrormere",
+    "es": "El Lago Espejo"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "mirrormere#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "whalefall-gardens",
+   "name": {
+    "en": "The Whalefall Gardens",
+    "es": "Los Jardines de las Ballenas Caídas"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "whalefall-gardens#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "stillwater",
+   "name": {
+    "en": "The Stillwater",
+    "es": "El Agua Quieta"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "stillwater#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "drowned-colonnade",
+   "name": {
+    "en": "The Drowned Colonnade",
+    "es": "La Columnata Ahogada"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "drowned-colonnade#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 0
+  },
+  {
+   "id": "assios-and-the-wider-world",
+   "name": {
+    "en": "Assios and the Wider World",
+    "es": "Assios y el mundo más allá"
+   },
+   "category": "place",
+   "region": {
+    "en": "All regions",
+    "es": "Todas las regiones",
+    "id": null
+   },
+   "facts": {
+    "Ruler": {
+     "label": {
+      "en": "Ruler",
+      "es": "Gobernante"
+     },
+     "value": {
+      "en": "Emperor Therroc Vol Kohr’Hal",
+      "es": "el Emperador Therroc Vol Kohr’Hal"
+     },
+     "ref": "assios-and-the-wider-world#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 31
+  },
+  {
+   "id": "wrong-coast",
+   "name": {
+    "en": "The Wrong Coast",
+    "es": "La Costa Equivocada"
+   },
+   "category": "place",
+   "region": {
+    "en": "All regions",
+    "es": "Todas las regiones",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 5
+  },
+  {
+   "id": "aurelion",
+   "name": {
+    "en": "Aurelion",
+    "es": "Aurelion"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Sunforge, under Lord Eamon",
+      "es": "La Casa Forjasol, bajo Señor Eamon"
+     },
+     "ref": "aurelion#/facts/2"
+    },
+    "Founded": {
+     "label": {
+      "en": "Founded",
+      "es": "Fundación"
+     },
+     "value": {
+      "en": "About 12 EC",
+      "es": "Hacia 12 EC"
+     },
+     "ref": "aurelion#/facts/3"
+    }
+   },
+   "port": {
+    "kind": "great",
+    "source": "adventurers.json#travel.ports/8"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 6
+  },
+  {
+   "id": "bastion",
+   "name": {
+    "en": "Bastion",
+    "es": "Bastión"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Faust, under Lord Johann Faust",
+      "es": "La Casa Faust, bajo Señor Johann Faust"
+     },
+     "ref": "bastion#/facts/2"
+    }
+   },
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/1"
+   },
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "bastion",
+     "x": 516,
+     "y": 815,
+     "kind": "port",
+     "grid": "world",
+     "label": {
+      "en": "Fortress island on the eastern sea-road",
+      "es": "Isla fortificada en la ruta marítima oriental"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 10
+  },
+  {
+   "id": "black-harbor",
+   "name": {
+    "en": "Black Harbor",
+    "es": "Puerto Negro"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "Nobody who would admit it",
+      "es": "Nadie que lo vaya a admitir"
+     },
+     "ref": "black-harbor#/facts/2"
+    }
+   },
+   "port": {
+    "kind": "hidden",
+    "source": "adventurers.json#travel.ports/5"
+   },
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "black-harbor",
+     "x": 485,
+     "y": 686,
+     "kind": "port",
+     "grid": "world",
+     "label": {
+      "en": "Sea caves on the coast below Greyhaven",
+      "es": "Cuevas marinas en la costa al sur de Puerto Gris"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 10
+  },
+  {
+   "id": "briarcrown",
+   "name": {
+    "en": "Briarcrown",
+    "es": "Corona de Zarzas"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/15"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "crystalhaven",
+   "name": {
+    "en": "Crystalhaven",
+    "es": "Refugio de Cristal"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/26"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "duskmire-haven",
+   "name": {
+    "en": "Duskmire Haven",
+    "es": "Refugio del Pantano del Ocaso"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/12"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 5
+  },
+  {
+   "id": "easthold-westwatch-and-pearl-groove",
+   "name": {
+    "en": "Easthold, Westwatch, and Pearl Groove",
+    "es": "Bastión del Este, Atalaya del Oeste y el Surco de Perlas"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/13"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 7
+  },
+  {
+   "id": "elyria",
+   "name": {
+    "en": "Elyria",
+    "es": "Elyria"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/16"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "frosthold",
+   "name": {
+    "en": "Frosthold",
+    "es": "Bastión de Escarcha"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Brennvar’s oil-houses, under House Kaldmark’s march",
+      "es": "Las casas de aceite de la Casa Brennvar, bajo la marca de la Casa Kaldmarca"
+     },
+     "ref": "frosthold#/facts/2"
+    }
+   },
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/24"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 16
+  },
+  {
+   "id": "golgarma",
+   "name": {
+    "en": "Golgarma",
+    "es": "Golgarma"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Orka ruins",
+      "es": "Ruinas orka"
+     },
+     "ref": "golgarma#/facts/1"
+    },
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "the Crimson Legion",
+      "es": "la Legión Carmesí"
+     },
+     "ref": "golgarma#/facts/2"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 10
+  },
+  {
+   "id": "greyhaven",
+   "name": {
+    "en": "Greyhaven",
+    "es": "Puerto Gris"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Stormweaver, under Lady Elara",
+      "es": "La Casa Tejetormentas, bajo Dama Elara"
+     },
+     "ref": "greyhaven#/facts/2"
+    }
+   },
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/3"
+   },
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "greyhaven",
+     "x": 504,
+     "y": 651,
+     "kind": "port",
+     "grid": "world",
+     "label": {
+      "en": "Fishing harbor inside the Widow’s Teeth",
+      "es": "Puerto pesquero al abrigo de los Dientes de la Viuda"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 13
+  },
+  {
+   "id": "hollowkey",
+   "name": {
+    "en": "Hollowkey",
+    "es": "Cayo Hueco"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {},
+   "port": {
+    "kind": "hidden",
+    "source": "adventurers.json#travel.ports/22"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 9
+  },
+  {
+   "id": "kaldmark",
+   "name": {
+    "en": "Kaldmark",
+    "es": "Kaldmarca"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Kaldmark, under Lord Sten Kaldmark",
+      "es": "La Casa Kaldmarca, bajo Señor Sten Kaldmarca"
+     },
+     "ref": "kaldmark#/facts/1"
+    },
+    "Founded": {
+     "label": {
+      "en": "Founded",
+      "es": "Fundación"
+     },
+     "value": {
+      "en": "About 35 EC",
+      "es": "Hacia 35 EC"
+     },
+     "ref": "kaldmark#/facts/2"
+    }
+   },
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/25"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "karn-sorroch",
+   "name": {
+    "en": "Karn Sorroch",
+    "es": "Karn Sorroch"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Vossreth, under Lord Caldren Vossreth",
+      "es": "La Casa Vossreth, bajo Señor Caldren Vossreth"
+     },
+     "ref": "karn-sorroch#/facts/1"
+    },
+    "Founded": {
+     "label": {
+      "en": "Founded",
+      "es": "Fundación"
+     },
+     "value": {
+      "en": "About 45 EC",
+      "es": "Hacia 45 EC"
+     },
+     "ref": "karn-sorroch#/facts/3"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 8
+  },
+  {
+   "id": "krakens-maw",
+   "name": {
+    "en": "The Kraken's Maw",
+    "es": "Las Fauces del Kraken"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {
+    "What it is": {
+     "label": {
+      "en": "What it is",
+      "es": "Qué es"
+     },
+     "value": {
+      "en": "a passage between two reefs",
+      "es": "un paso entre dos arrecifes"
+     },
+     "ref": "krakens-maw#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 16
+  },
+  {
+   "id": "northreach",
+   "name": {
+    "en": "Northreach",
+    "es": "Confín del Norte"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Moor and horse country",
+      "es": "Páramo y tierra de caballos"
+     },
+     "ref": "northreach#/facts/1"
+    },
+    "Who lives there": {
+     "label": {
+      "en": "Who lives there",
+      "es": "Quién vive ahí"
+     },
+     "value": {
+      "en": "stud-farmers, trappers, loggers, and the Tarvan clans",
+      "es": "criadores de caballos, tramperos, leñadores y los clanes tarvan"
+     },
+     "ref": "northreach#/facts/4"
+    }
+   },
+   "port": null,
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "northreach",
+     "x": 433,
+     "y": 723,
+     "kind": "land",
+     "grid": "world",
+     "label": {
+      "en": "Horse country and open inland heath",
+      "es": "Criaderos de caballos y brezales abiertos del interior"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 6
+  },
+  {
+   "id": "saltreach",
+   "name": {
+    "en": "Saltreach",
+    "es": "Confín de Sal"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Hallorn, under Aldric Hallorn",
+      "es": "La Casa Hallorn, bajo Aldric Hallorn"
+     },
+     "ref": "saltreach#/facts/2"
+    }
+   },
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/4"
+   },
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "saltreach",
+     "x": 409,
+     "y": 746,
+     "kind": "port",
+     "grid": "world",
+     "label": {
+      "en": "Low western shore with salt pans and sluices",
+      "es": "Costa baja occidental con salinas y esclusas"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 6
+  },
+  {
+   "id": "silverport",
+   "name": {
+    "en": "Silverport",
+    "es": "Puerto Plata"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {},
+   "port": {
+    "kind": "great",
+    "source": "adventurers.json#travel.ports/14"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 7
+  },
+  {
+   "id": "snowvah",
+   "name": {
+    "en": "Snowvah",
+    "es": "Snowvah"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {
+    "What it is": {
+     "label": {
+      "en": "What it is",
+      "es": "Qué es"
+     },
+     "value": {
+      "en": "the last town of the settled ice",
+      "es": "el último pueblo del hielo habitado"
+     },
+     "ref": "snowvah#/facts/1"
+    }
+   },
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/27"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "southhaven",
+   "name": {
+    "en": "Southhaven",
+    "es": "Puerto Sur"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {},
+   "port": {
+    "kind": "great",
+    "source": "adventurers.json#travel.ports/17"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 18
+  },
+  {
+   "id": "stormreach",
+   "name": {
+    "en": "Stormreach",
+    "es": "Confín de Tormentas"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Vanris, under Lord Mortimer Vanris",
+      "es": "La Casa Vanris, bajo Señor Mortimer Vanris"
+     },
+     "ref": "stormreach#/facts/2"
+    }
+   },
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/2"
+   },
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "stormreach",
+     "x": 536,
+     "y": 879,
+     "kind": "port",
+     "grid": "world",
+     "label": {
+      "en": "Fortress rock at the entrance to the shipyards",
+      "es": "Fortaleza sobre la roca a la entrada de los astilleros"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 7
+  },
+  {
+   "id": "sunhold",
+   "name": {
+    "en": "Sunhold",
+    "es": "Bastión del Sol"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Held by": {
+     "label": {
+      "en": "Held by",
+      "es": "En manos de"
+     },
+     "value": {
+      "en": "House Solenne, under Lord Aurelian Solenne",
+      "es": "La Casa Solenne, bajo Señor Aurelian Solenne"
+     },
+     "ref": "sunhold#/facts/2"
+    },
+    "Founded": {
+     "label": {
+      "en": "Founded",
+      "es": "Fundación"
+     },
+     "value": {
+      "en": "About 25 EC",
+      "es": "Hacia 25 EC"
+     },
+     "ref": "sunhold#/facts/3"
+    }
+   },
+   "port": {
+    "kind": "great",
+    "source": "adventurers.json#travel.ports/9"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 6
+  },
+  {
+   "id": "xathnatraz",
+   "name": {
+    "en": "Xathnatraz",
+    "es": "Xathnatraz"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "off the southwest coast of Khard Muur",
+      "es": "frente a la costa suroeste de Khard Muur"
+     },
+     "ref": "xathnatraz#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "zalkareth",
+   "name": {
+    "en": "Zal'Kareth",
+    "es": "Zal'Kareth"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/21"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 5
+  },
+  {
+   "id": "cistern-door",
+   "name": {
+    "en": "The Cistern Door",
+    "es": "La Puerta de la Cisterna"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "under Goldwind’s oldest cistern",
+      "es": "bajo la cisterna más vieja de Ventoro"
+     },
+     "ref": "cistern-door#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 0
+  },
+  {
+   "id": "giants-table",
+   "name": {
+    "en": "The Giant's Table",
+    "es": "La Mesa del Gigante"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Natural wonder",
+      "es": "Maravilla natural"
+     },
+     "ref": "giants-table#/facts/1"
+    },
+    "Who lives there": {
+     "label": {
+      "en": "Who lives there",
+      "es": "Quién vive ahí"
+     },
+     "value": {
+      "en": "the Tarvan clans of the high moor",
+      "es": "los clanes tarvan del páramo alto"
+     },
+     "ref": "giants-table#/facts/4"
+    }
+   },
+   "port": null,
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "giants-table",
+     "x": 455,
+     "y": 753,
+     "kind": "land",
+     "grid": "world",
+     "label": {
+      "en": "High shoulder of the Tarvan moor above the lake",
+      "es": "Loma alta del páramo tarvan, por encima del lago"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "knot",
+   "name": {
+    "en": "The Knot",
+    "es": "El Nudo"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "under Duskmire, through the deepest reed-beds",
+      "es": "bajo el Pantano del Ocaso, por los juncales más hondos"
+     },
+     "ref": "knot#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo cuidan"
+     },
+     "value": {
+      "en": "the goblin warren-clans",
+      "es": "los clanes de madriguera trasgos"
+     },
+     "ref": "knot#/facts/2"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "maw-pit",
+   "name": {
+    "en": "The Maw-Pit",
+    "es": "El Foso de las Fauces"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "Jakupur’s southern hill",
+      "es": "la colina sur de Jakupur"
+     },
+     "ref": "maw-pit#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "rime-ways",
+   "name": {
+    "en": "The Rime Ways",
+    "es": "Los Caminos de Escarcha"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "serpents-coil",
+   "name": {
+    "en": "The Serpent's Coil",
+    "es": "El Anillo de la Serpiente"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the Stormreach strait",
+      "es": "el estrecho de Confín de Tormentas"
+     },
+     "ref": "serpents-coil#/facts/1"
+    },
+    "Run by": {
+     "label": {
+      "en": "Run by",
+      "es": "Lo corren"
+     },
+     "value": {
+      "en": "Stormreach pilots only",
+      "es": "solo los prácticos de Confín de Tormentas"
+     },
+     "ref": "serpents-coil#/facts/3"
+    }
+   },
+   "port": {
+    "kind": "hidden",
+    "source": "adventurers.json#travel.ports/6"
+   },
+   "chart": [
+    {
+     "chart": "northern-frontier",
+     "site": "serpents-coil",
+     "x": 542,
+     "y": 866,
+     "kind": "sea",
+     "grid": "world",
+     "label": {
+      "en": "Reef ring in the strait below the fortress",
+      "es": "Anillo de arrecifes en el estrecho bajo la fortaleza"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "suns-grave",
+   "name": {
+    "en": "The Sun's Grave",
+    "es": "La Tumba del Sol"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "south of the Goldwind gulf",
+      "es": "al sur del golfo de Ventoro"
+     },
+     "ref": "suns-grave#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 0
+  },
+  {
+   "id": "veil-of-shadows",
+   "name": {
+    "en": "The Veil of Shadows",
+    "es": "El Velo de Sombras"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "Goldwind’s old quarter, halfway up the rings",
+      "es": "el barrio viejo de Ventoro, a media altura de los anillos"
+     },
+     "ref": "veil-of-shadows#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "abyssara-the-black-below",
+   "name": {
+    "en": "Abyssara, the Black Below",
+    "es": "Abyssara, la Negrura de Abajo"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {
+    "Ruled by": {
+     "label": {
+      "en": "Ruled by",
+      "es": "Gobernada por"
+     },
+     "value": {
+      "en": "no court",
+      "es": "ninguna corte"
+     },
+     "ref": "abyssara-the-black-below#/facts/3"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 5
+  },
+  {
+   "id": "glass-gardens",
+   "name": {
+    "en": "The Glass Gardens",
+    "es": "Los Jardines de Vidrio"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "grey-fathoms",
+   "name": {
+    "en": "The Grey Fathoms",
+    "es": "Las Brazas Grises"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "old-shells",
+   "name": {
+    "en": "The Old Shells",
+    "es": "Los Viejos Caparazones"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "pearl-groove-and-the-pelagar-isle",
+   "name": {
+    "en": "Pearl Groove and the Pelagar Isle",
+    "es": "El Surco de Perlas y la isla Pelagar"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 9
+  },
+  {
+   "id": "red-choir",
+   "name": {
+    "en": "The Red Choir",
+    "es": "El Coro Rojo"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "sunken-thrones",
+   "name": {
+    "en": "The Sunken Thrones",
+    "es": "Los Tronos Hundidos"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "whispering-current",
+   "name": {
+    "en": "The Whispering Current",
+    "es": "La Corriente que Susurra"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "kaskan",
+   "name": {
+    "en": "Kaskan",
+    "es": "Kaskan"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/19"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 8
+  },
+  {
+   "id": "monumak",
+   "name": {
+    "en": "Monumak",
+    "es": "Monumak"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Port": {
+     "label": {
+      "en": "Port",
+      "es": "Puerto"
+     },
+     "value": {
+      "en": "Slatemouth",
+      "es": "Bocapizarra"
+     },
+     "ref": "monumak#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 4
+  },
+  {
+   "id": "ironport",
+   "name": {
+    "en": "Slatemouth",
+    "es": "Bocapizarra"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {},
+   "port": {
+    "kind": "legal",
+    "source": "adventurers.json#travel.ports/20"
+   },
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "vellune-finery-enchantments",
+   "name": {
+    "en": "Vellune: Finery & Enchantments",
+    "es": "Vellune: Galas y Encantamientos"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Location": {
+     "label": {
+      "en": "Location",
+      "es": "Ubicación"
+     },
+     "value": {
+      "en": "Above the harbor promenade, Goldwind",
+      "es": "Sobre el paseo del puerto, Ventoro"
+     },
+     "ref": "vellune-finery-enchantments#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 4
+  },
+  {
+   "id": "slowwater",
+   "name": {
+    "en": "The Slowwater",
+    "es": "El Aguamansa"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Flooded plain",
+      "es": "Llanura inundada"
+     },
+     "ref": "slowwater#/facts/1"
+    },
+    "Who lives there": {
+     "label": {
+      "en": "Who lives there",
+      "es": "Quién vive ahí"
+     },
+     "value": {
+      "en": "the Bogborn, lizardfolk, and the Reedskulls at the crossings",
+      "es": "los Nacidos del Lodazal, los hombres lagarto y las Calaveras de Junco en los cruces"
+     },
+     "ref": "slowwater#/facts/2"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "the-roam",
+   "name": {
+    "en": "The Roam",
+    "es": "La Errancia"
+   },
+   "category": "place",
+   "region": {
+    "en": "Beyond the Veil",
+    "es": "Más allá del Velo",
+    "id": null
+   },
+   "facts": {
+    "What it is": {
+     "label": {
+      "en": "What it is",
+      "es": "Qué es"
+     },
+     "value": {
+      "en": "a reality of its own, behind sleep",
+      "es": "una realidad propia, detrás del sueño"
+     },
+     "ref": "the-roam#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 10
+  },
+  {
+   "id": "halfwake",
+   "name": {
+    "en": "Halfwake",
+    "es": "Duermevela"
+   },
+   "category": "place",
+   "region": {
+    "en": "Beyond the Veil",
+    "es": "Más allá del Velo",
+    "id": null
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "where the four season-countries meet",
+      "es": "donde se encuentran los cuatro países de las estaciones"
+     },
+     "ref": "halfwake#/facts/0"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "La guarda"
+     },
+     "value": {
+      "en": "Marshal Ondry Vane",
+      "es": "la Mariscala Ondry Vane"
+     },
+     "ref": "halfwake#/facts/3"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 10
+  },
+  {
+   "id": "veil",
+   "name": {
+    "en": "The Veil",
+    "es": "El Velo"
+   },
+   "category": "place",
+   "region": {
+    "en": "Beyond the Veil",
+    "es": "Más allá del Velo",
+    "id": null
+   },
+   "facts": {
+    "What it is": {
+     "label": {
+      "en": "What it is",
+      "es": "Qué es"
+     },
+     "value": {
+      "en": "the border of the Faewild",
+      "es": "la frontera del Feérico"
+     },
+     "ref": "veil#/facts/0"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guardan"
+     },
+     "value": {
+      "en": "the Wardens of the Veil, in Varneth’s name",
+      "es": "los Guardianes del Velo, en nombre de Varneth"
+     },
+     "ref": "veil#/facts/3"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 11
+  },
+  {
+   "id": "thin-places",
+   "name": {
+    "en": "Thin Places",
+    "es": "Lugares delgados"
+   },
+   "category": "place",
+   "region": {
+    "en": "All regions",
+    "es": "Todas las regiones",
+    "id": null
+   },
+   "facts": {
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Los cuidan"
+     },
+     "value": {
+      "en": "the Wardens of the Veil, and the neighbors",
+      "es": "los Guardianes del Velo, y los vecinos"
+     },
+     "ref": "thin-places#/facts/3"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 10
+  },
+  {
+   "id": "thorne-estate",
+   "name": {
+    "en": "The Thorne Estate",
+    "es": "La Finca Espino"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "on the Heartland coast, a day's sail north of Goldwind",
+      "es": "en la costa del Corazón, a un día de navegación al norte de Ventoro"
+     },
+     "ref": "thorne-estate#/facts/3"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "the-grandfather",
+   "name": {
+    "en": "The Grandfather",
+    "es": "El Abuelo"
+   },
+   "category": "place",
+   "region": {
+    "en": "Beyond the Veil",
+    "es": "Más allá del Velo",
+    "id": null
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the center of the Faewild, where the four borders meet",
+      "es": "el centro del Feérico, donde se juntan las cuatro fronteras"
+     },
+     "ref": "the-grandfather#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 4
+  },
+  {
+   "id": "the-commons",
+   "name": {
+    "en": "The Commons",
+    "es": "El Común"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "Goldwind's bay, one of its three parts",
+      "es": "la bahía de Ventoro, una de sus tres partes"
+     },
+     "ref": "the-commons#/facts/0"
+    },
+    "Harbor": {
+     "label": {
+      "en": "Harbor",
+      "es": "Puerto"
+     },
+     "value": {
+      "en": "the Lower Harbor, the loudest in the Heartland",
+      "es": "el Puerto Bajo, el más ruidoso del Corazón"
+     },
+     "ref": "the-commons#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [
+    {
+     "chart": "goldwind",
+     "site": "the-commons",
+     "x": 128,
+     "y": 503,
+     "kind": "area",
+     "grid": "goldwind",
+     "label": {
+      "en": "Seven densely built wards around the Lower Harbor",
+      "es": "Siete barrios de calles enmarañadas alrededor del Puerto Bajo"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 14
+  },
+  {
+   "id": "lower-harbor",
+   "name": {
+    "en": "The Lower Harbor",
+    "es": "El Puerto Bajo"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Ward of": {
+     "label": {
+      "en": "Ward of",
+      "es": "Barrio de"
+     },
+     "value": {
+      "en": "the Commons, Goldwind",
+      "es": "el Común, Ventoro"
+     },
+     "ref": "lower-harbor#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [
+    {
+     "chart": "goldwind",
+     "site": "lower-harbor",
+     "x": 409,
+     "y": 521,
+     "kind": "port",
+     "grid": "goldwind",
+     "label": {
+      "en": "The Commons’ working harbor",
+      "es": "El puerto de trabajo del Común"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "the-canals",
+   "name": {
+    "en": "The Canals",
+    "es": "Los Canales"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Ward of": {
+     "label": {
+      "en": "Ward of",
+      "es": "Barrio de"
+     },
+     "value": {
+      "en": "the Commons, Goldwind",
+      "es": "el Común, Ventoro"
+     },
+     "ref": "the-canals#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [
+    {
+     "chart": "goldwind",
+     "site": "the-canals",
+     "x": 278,
+     "y": 614,
+     "kind": "land",
+     "grid": "goldwind",
+     "label": {
+      "en": "An extensive maze of waterways, bridges and doors opening onto the water",
+      "es": "Una extensa red de canales, puentes y casas con puertas al agua"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "gullmarket",
+   "name": {
+    "en": "The Gullmarket",
+    "es": "El Mercado de las Gaviotas"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Ward of": {
+     "label": {
+      "en": "Ward of",
+      "es": "Barrio de"
+     },
+     "value": {
+      "en": "the Commons, Goldwind",
+      "es": "el Común, Ventoro"
+     },
+     "ref": "gullmarket#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [
+    {
+     "chart": "goldwind",
+     "site": "gullmarket",
+     "x": 222,
+     "y": 474,
+     "kind": "land",
+     "grid": "goldwind",
+     "label": {
+      "en": "Market stalls serving the Commons",
+      "es": "Puestos del mercado del Común"
+     },
+     "approximate": true
+    }
+   ],
+   "worldMap": null,
+   "linkedFrom": 5
+  },
+  {
+   "id": "the-ropewalks",
+   "name": {
+    "en": "The Ropewalks",
+    "es": "Las Cordelerías"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Ward of": {
+     "label": {
+      "en": "Ward of",
+      "es": "Barrio de"
+     },
+     "value": {
+      "en": "the Commons, Goldwind",
+      "es": "el Común, Ventoro"
+     },
+     "ref": "the-ropewalks#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 4
+  },
+  {
+   "id": "the-smokes",
+   "name": {
+    "en": "The Smokes",
+    "es": "Los Ahumaderos"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Ward of": {
+     "label": {
+      "en": "Ward of",
+      "es": "Barrio de"
+     },
+     "value": {
+      "en": "the Commons, Goldwind",
+      "es": "el Común, Ventoro"
+     },
+     "ref": "the-smokes#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "the-tangle",
+   "name": {
+    "en": "The Tangle",
+    "es": "La Maraña"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Ward of": {
+     "label": {
+      "en": "Ward of",
+      "es": "Barrio de"
+     },
+     "value": {
+      "en": "the Commons, Goldwind",
+      "es": "el Común, Ventoro"
+     },
+     "ref": "the-tangle#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "kitehill",
+   "name": {
+    "en": "Kitehill",
+    "es": "La Colina de las Cometas"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Ward of": {
+     "label": {
+      "en": "Ward of",
+      "es": "Barrio de"
+     },
+     "value": {
+      "en": "the Commons, Goldwind",
+      "es": "el Común, Ventoro"
+     },
+     "ref": "kitehill#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 5
+  },
+  {
+   "id": "brassfield",
+   "name": {
+    "en": "Brassfield",
+    "es": "Campo de Latón"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the cane coast above Southhaven, on a slow brown river",
+      "es": "la costa cañera sobre Puerto Sur, junto a un río lento y pardo"
+     },
+     "ref": "brassfield#/facts/1"
+    },
+    "Run by": {
+     "label": {
+      "en": "Run by",
+      "es": "Lo dirige"
+     },
+     "value": {
+      "en": "Factor Pernell Sabb, for the Company",
+      "es": "el factor Pernell Sabb, por la Compañía"
+     },
+     "ref": "brassfield#/facts/5"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 10
+  },
+  {
+   "id": "savannas",
+   "name": {
+    "en": "The Savannas",
+    "es": "Las Sabanas"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Kind": {
+     "label": {
+      "en": "Kind",
+      "es": "Tipo"
+     },
+     "value": {
+      "en": "Grassland",
+      "es": "Pradera"
+     },
+     "ref": "savannas#/facts/1"
+    },
+    "Who lives there": {
+     "label": {
+      "en": "Who lives there",
+      "es": "Quién vive ahí"
+     },
+     "value": {
+      "en": "herding tribes, pride-kin, ivory-kin, centaurs",
+      "es": "tribus pastoras, la gente de la manada, la gente de marfil, centauros"
+     },
+     "ref": "savannas#/facts/2"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "sunspine-run",
+   "name": {
+    "en": "The Sunspine Run",
+    "es": "La Carrera del Espinazo del Sol"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "Jakupur’s edge, beside the Sukuun stables",
+      "es": "El borde de Jakupur, junto a los establos Sukuun"
+     },
+     "ref": "sunspine-run#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 6
+  },
+  {
+   "id": "spire-floor",
+   "name": {
+    "en": "The Spire Floor",
+    "es": "El Piso de la Aguja"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "The Goldspire Exchange, Goldwind’s middle ring",
+      "es": "La Bolsa Doraguja, en el anillo medio de Ventoro"
+     },
+     "ref": "spire-floor#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 9
+  }
+ ],
+ "network": {
+  "legs": [
+   {
+    "from": "ironfort",
+    "to": "goldwind",
+    "days": 35,
+    "main": true,
+    "stops": [
+     {
+      "id": "gullsrest",
+      "day": 9,
+      "entry": null,
+      "name": {
+       "en": "Gullsrest Light",
+       "es": "Faro del Reposo de las Gaviotas"
+      }
+     },
+     {
+      "id": "halfway",
+      "day": 18,
+      "entry": null,
+      "name": {
+       "en": "The Halfway Light",
+       "es": "El Faro de Medio Camino"
+      }
+     },
+     {
+      "id": "aurelion",
+      "day": 29,
+      "entry": "aurelion",
+      "name": {
+       "en": "Aurelion",
+       "es": "Aurelion"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/0"
+   },
+   {
+    "from": "goldwind",
+    "to": "southhaven",
+    "days": 60,
+    "main": true,
+    "stops": [
+     {
+      "id": "everfall",
+      "day": 7,
+      "entry": "everfall",
+      "name": {
+       "en": "Everfall",
+       "es": "Caída Eterna"
+      }
+     },
+     {
+      "id": "pearl-groove",
+      "day": 14,
+      "entry": null,
+      "name": {
+       "en": "Pearl Groove",
+       "es": "Surco de Perlas"
+      }
+     },
+     {
+      "id": "lastwell",
+      "day": 26,
+      "entry": null,
+      "name": {
+       "en": "Lastwell Cay",
+       "es": "Cayo del Último Pozo"
+      }
+     },
+     {
+      "id": "turtle-roads",
+      "day": 38,
+      "entry": null,
+      "name": {
+       "en": "The Turtle Roads",
+       "es": "Los Caminos de las Tortugas"
+      }
+     },
+     {
+      "id": "kaskan",
+      "day": 52,
+      "entry": "kaskan",
+      "name": {
+       "en": "Kaskan",
+       "es": "Kaskan"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/1"
+   },
+   {
+    "from": "southhaven",
+    "to": "jakupur",
+    "days": 25,
+    "main": true,
+    "stops": [
+     {
+      "id": "kettle-cove",
+      "day": 8,
+      "entry": null,
+      "name": {
+       "en": "Kettle Cove",
+       "es": "Cala de la Tetera"
+      }
+     },
+     {
+      "id": "ironport",
+      "day": 16,
+      "entry": "ironport",
+      "name": {
+       "en": "Slatemouth",
+       "es": "Bocapizarra"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/2"
+   },
+   {
+    "from": "southhaven",
+    "to": "varan-port",
+    "days": 75,
+    "main": true,
+    "stops": [
+     {
+      "id": "sawgrass-mouth",
+      "day": 10,
+      "entry": null,
+      "name": {
+       "en": "Sawgrass Mouth",
+       "es": "Boca de la Cortadera"
+      }
+     },
+     {
+      "id": "zalkareth",
+      "day": 18,
+      "entry": "zalkareth",
+      "name": {
+       "en": "Zal'Kareth",
+       "es": "Zal'Kareth"
+      }
+     },
+     {
+      "id": "farewell",
+      "day": 40,
+      "entry": null,
+      "name": {
+       "en": "The Farewell Light",
+       "es": "El Faro de la Despedida"
+      }
+     },
+     {
+      "id": "last-green",
+      "day": 55,
+      "entry": null,
+      "name": {
+       "en": "The Last Green",
+       "es": "El Último Verde"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/3"
+   },
+   {
+    "from": "varan-port",
+    "to": "snowvah",
+    "days": 35,
+    "main": true,
+    "stops": [
+     {
+      "id": "frosthold",
+      "day": 10,
+      "entry": "frosthold",
+      "name": {
+       "en": "Frosthold",
+       "es": "Bastión de Escarcha"
+      }
+     },
+     {
+      "id": "seal-rocks",
+      "day": 22,
+      "entry": null,
+      "name": {
+       "en": "Seal Rocks Light",
+       "es": "Faro de las Rocas de las Focas"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/4"
+   },
+   {
+    "from": "ironfort",
+    "to": "bastion",
+    "days": 4,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/5"
+   },
+   {
+    "from": "ironfort",
+    "to": "stormreach",
+    "days": 5,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/6"
+   },
+   {
+    "from": "stormreach",
+    "to": "greyhaven",
+    "days": 3,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/7"
+   },
+   {
+    "from": "ironfort",
+    "to": "greyhaven",
+    "days": 6,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/8"
+   },
+   {
+    "from": "greyhaven",
+    "to": "saltreach",
+    "days": 3,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/9"
+   },
+   {
+    "from": "greyhaven",
+    "to": "black-harbor",
+    "days": 1,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/10"
+   },
+   {
+    "from": "stormreach",
+    "to": "serpents-coil",
+    "days": 2,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/11"
+   },
+   {
+    "from": "ironfort",
+    "to": "aurelion",
+    "days": 30,
+    "main": false,
+    "stops": [
+     {
+      "id": "gullsrest",
+      "day": 9,
+      "entry": null,
+      "name": {
+       "en": "Gullsrest Light",
+       "es": "Faro del Reposo de las Gaviotas"
+      }
+     },
+     {
+      "id": "halfway",
+      "day": 18,
+      "entry": null,
+      "name": {
+       "en": "The Halfway Light",
+       "es": "El Faro de Medio Camino"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/12"
+   },
+   {
+    "from": "saltreach",
+    "to": "aurelion",
+    "days": 27,
+    "main": false,
+    "stops": [
+     {
+      "id": "halfway",
+      "day": 13,
+      "entry": null,
+      "name": {
+       "en": "The Halfway Light",
+       "es": "El Faro de Medio Camino"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/13"
+   },
+   {
+    "from": "goldwind",
+    "to": "aurelion",
+    "days": 6,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/14"
+   },
+   {
+    "from": "goldwind",
+    "to": "sunhold",
+    "days": 5,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/15"
+   },
+   {
+    "from": "goldwind",
+    "to": "highspire",
+    "days": 4,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/16"
+   },
+   {
+    "from": "goldwind",
+    "to": "everfall",
+    "days": 7,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/17"
+   },
+   {
+    "from": "goldwind",
+    "to": "duskmire-haven",
+    "days": 1,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/18"
+   },
+   {
+    "from": "goldwind",
+    "to": "easthold-westwatch-and-pearl-groove",
+    "days": 5,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/19"
+   },
+   {
+    "from": "easthold-westwatch-and-pearl-groove",
+    "to": "silverport",
+    "days": 3,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/20"
+   },
+   {
+    "from": "silverport",
+    "to": "briarcrown",
+    "days": 2,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/21"
+   },
+   {
+    "from": "briarcrown",
+    "to": "elyria",
+    "days": 3,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/22"
+   },
+   {
+    "from": "everfall",
+    "to": "southhaven",
+    "days": 54,
+    "main": false,
+    "stops": [
+     {
+      "id": "pearl-groove",
+      "day": 7,
+      "entry": null,
+      "name": {
+       "en": "Pearl Groove",
+       "es": "Surco de Perlas"
+      }
+     },
+     {
+      "id": "lastwell",
+      "day": 19,
+      "entry": null,
+      "name": {
+       "en": "Lastwell Cay",
+       "es": "Cayo del Último Pozo"
+      }
+     },
+     {
+      "id": "turtle-roads",
+      "day": 31,
+      "entry": null,
+      "name": {
+       "en": "The Turtle Roads",
+       "es": "Los Caminos de las Tortugas"
+      }
+     },
+     {
+      "id": "kaskan",
+      "day": 46,
+      "entry": "kaskan",
+      "name": {
+       "en": "Kaskan",
+       "es": "Kaskan"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/23"
+   },
+   {
+    "from": "sunhold",
+    "to": "southhaven",
+    "days": 57,
+    "main": false,
+    "stops": [
+     {
+      "id": "pearl-groove",
+      "day": 10,
+      "entry": null,
+      "name": {
+       "en": "Pearl Groove",
+       "es": "Surco de Perlas"
+      }
+     },
+     {
+      "id": "lastwell",
+      "day": 22,
+      "entry": null,
+      "name": {
+       "en": "Lastwell Cay",
+       "es": "Cayo del Último Pozo"
+      }
+     },
+     {
+      "id": "turtle-roads",
+      "day": 34,
+      "entry": null,
+      "name": {
+       "en": "The Turtle Roads",
+       "es": "Los Caminos de las Tortugas"
+      }
+     },
+     {
+      "id": "kaskan",
+      "day": 49,
+      "entry": "kaskan",
+      "name": {
+       "en": "Kaskan",
+       "es": "Kaskan"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/24"
+   },
+   {
+    "from": "southhaven",
+    "to": "kaskan",
+    "days": 8,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/25"
+   },
+   {
+    "from": "southhaven",
+    "to": "ironport",
+    "days": 12,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/26"
+   },
+   {
+    "from": "southhaven",
+    "to": "zalkareth",
+    "days": 18,
+    "main": false,
+    "stops": [
+     {
+      "id": "sawgrass-mouth",
+      "day": 10,
+      "entry": null,
+      "name": {
+       "en": "Sawgrass Mouth",
+       "es": "Boca de la Cortadera"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/27"
+   },
+   {
+    "from": "zalkareth",
+    "to": "hollowkey",
+    "days": 12,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/28"
+   },
+   {
+    "from": "jakupur",
+    "to": "hollowkey",
+    "days": 16,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/29"
+   },
+   {
+    "from": "zalkareth",
+    "to": "varan-port",
+    "days": 62,
+    "main": false,
+    "stops": [
+     {
+      "id": "farewell",
+      "day": 22,
+      "entry": null,
+      "name": {
+       "en": "The Farewell Light",
+       "es": "El Faro de la Despedida"
+      }
+     },
+     {
+      "id": "last-green",
+      "day": 37,
+      "entry": null,
+      "name": {
+       "en": "The Last Green",
+       "es": "El Último Verde"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/30"
+   },
+   {
+    "from": "varan-port",
+    "to": "frosthold",
+    "days": 10,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/31"
+   },
+   {
+    "from": "varan-port",
+    "to": "kaldmark",
+    "days": 12,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/32"
+   },
+   {
+    "from": "frosthold",
+    "to": "crystalhaven",
+    "days": 8,
+    "main": false,
+    "stops": [],
+    "source": "adventurers.json#travel.legs/33"
+   },
+   {
+    "from": "frosthold",
+    "to": "snowvah",
+    "days": 26,
+    "main": false,
+    "stops": [
+     {
+      "id": "seal-rocks",
+      "day": 13,
+      "entry": null,
+      "name": {
+       "en": "Seal Rocks Light",
+       "es": "Faro de las Rocas de las Focas"
+      }
+     }
+    ],
+    "source": "adventurers.json#travel.legs/34"
+   }
+  ],
+  "ways": [
+   {
+    "id": "gullsrest",
+    "name": {
+     "en": "Gullsrest Light",
+     "es": "Faro del Reposo de las Gaviotas"
+    },
+    "note": {
+     "en": "A way-light on a low green island, with a well, a chandler, and an inn that has never closed.",
+     "es": "Un faro de paso en una isla verde y baja, con un pozo, un abastecedor de barcos y una posada que nunca ha cerrado."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.gullsrest"
+   },
+   {
+    "id": "halfway",
+    "name": {
+     "en": "The Halfway Light",
+     "es": "El Faro de Medio Camino"
+    },
+    "note": {
+     "en": "The light every northern sailor counts from. Halfway to what depends on which way you are going.",
+     "es": "El faro desde el que cuenta todo marinero del norte. A medio camino de qué, depende de hacia dónde vayas."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.halfway"
+   },
+   {
+    "id": "pearl-groove",
+    "name": {
+     "en": "Pearl Groove",
+     "es": "Surco de Perlas"
+    },
+    "note": {
+     "en": "The pact-port of the pearl-clans. Ships water here and buy nothing cheap.",
+     "es": "El puerto del pacto de los clanes de las perlas. Los barcos hacen aguada aquí y no compran nada barato."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.pearl-groove"
+   },
+   {
+    "id": "lastwell",
+    "name": {
+     "en": "Lastwell Cay",
+     "es": "Cayo del Último Pozo"
+    },
+    "note": {
+     "en": "The last sweet water before the long southern reach. Fill everything.",
+     "es": "La última agua dulce antes del largo tramo del sur. Llénalo todo."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.lastwell"
+   },
+   {
+    "id": "turtle-roads",
+    "name": {
+     "en": "The Turtle Roads",
+     "es": "Los Caminos de las Tortugas"
+    },
+    "note": {
+     "en": "Open water where the Old Shells are sometimes seen. Ships anchor a night and hope.",
+     "es": "Mar abierto donde a veces se ven los Viejos Caparazones. Los barcos fondean una noche y esperan."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.turtle-roads"
+   },
+   {
+    "id": "kettle-cove",
+    "name": {
+     "en": "Kettle Cove",
+     "es": "Cala de la Tetera"
+    },
+    "note": {
+     "en": "A hot spring on a black beach, and a market that appears when a sail does.",
+     "es": "Un manantial caliente en una playa negra, y un mercado que aparece cuando aparece una vela."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.kettle-cove"
+   },
+   {
+    "id": "sawgrass-mouth",
+    "name": {
+     "en": "Sawgrass Mouth",
+     "es": "Boca de la Cortadera"
+    },
+    "note": {
+     "en": "Where the Slowwater drains to the sea. The Bogborn trade here, on stilts.",
+     "es": "Donde el Aguamansa desagua en el mar. Los Nacidos del Lodazal comercian aquí, sobre pilotes."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.sawgrass-mouth"
+   },
+   {
+    "id": "farewell",
+    "name": {
+     "en": "The Farewell Light",
+     "es": "El Faro de la Despedida"
+    },
+    "note": {
+     "en": "The last light before the cold. Sailors say goodbye to warm water here, aloud.",
+     "es": "El último faro antes del frío. Aquí los marineros se despiden del agua tibia, en voz alta."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.farewell"
+   },
+   {
+    "id": "last-green",
+    "name": {
+     "en": "The Last Green",
+     "es": "El Último Verde"
+    },
+    "note": {
+     "en": "The last island with trees on it. Ships cut firewood and count their coats.",
+     "es": "La última isla con árboles. Los barcos cortan leña y cuentan sus abrigos."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.last-green"
+   },
+   {
+    "id": "seal-rocks",
+    "name": {
+     "en": "Seal Rocks Light",
+     "es": "Faro de las Rocas de las Focas"
+    },
+    "note": {
+     "en": "A light, a sealers' camp, and a great deal of noise.",
+     "es": "Un faro, un campamento de foqueros y muchísimo ruido."
+    },
+    "entry": null,
+    "source": "adventurers.json#travel.ways.seal-rocks"
+   }
+  ],
+  "modes": [
+   {
+    "id": "deck",
+    "name": {
+     "en": "Deck passage, your own food",
+     "es": "Pasaje en cubierta, con tu propia comida"
+    },
+    "bitsPerDay": 3,
+    "timeFactor": 1,
+    "note": {
+     "en": "A patch of deck and a share of the water. Bring a blanket.",
+     "es": "Un pedazo de cubierta y una parte del agua. Trae una manta."
+    },
+    "source": "adventurers.json#travel.modes/0"
+   },
+   {
+    "id": "rations",
+    "name": {
+     "en": "Deck passage, ship's rations",
+     "es": "Pasaje en cubierta, con raciones del barco"
+    },
+    "bitsPerDay": 5,
+    "timeFactor": 1,
+    "note": {
+     "en": "Biscuit, salt-fish, and a lemon, with the crew.",
+     "es": "Galleta, pescado salado y un limón, con la tripulación."
+    },
+    "source": "adventurers.json#travel.modes/1"
+   },
+   {
+    "id": "cabin",
+    "name": {
+     "en": "Cabin passage",
+     "es": "Pasaje en camarote"
+    },
+    "bitsPerDay": 20,
+    "timeFactor": 1,
+    "note": {
+     "en": "A door that shuts, and meals at the captain's table. The ice charges a fifth more.",
+     "es": "Una puerta que cierra, y comidas en la mesa del capitán. El hielo cobra una quinta parte más."
+    },
+    "source": "adventurers.json#travel.modes/2"
+   },
+   {
+    "id": "packet-deck",
+    "name": {
+     "en": "Fast packet (Corvane Line), deck with rations",
+     "es": "Paquebote rápido (Línea Corvane), cubierta con raciones"
+    },
+    "bitsPerDay": 7.5,
+    "timeFactor": 0.6666666666666666,
+    "note": {
+     "en": "Half again the fare, and a third off the time. Packets call at the great ports. Anywhere else, it means paying a fast hull to go out of its way.",
+     "es": "La mitad más de pasaje, y un tercio menos de tiempo. Los paquebotes tocan los grandes puertos. A cualquier otro sitio, hay que pagarle a un casco rápido para que se desvíe."
+    },
+    "source": "adventurers.json#travel.modes/3"
+   },
+   {
+    "id": "packet-cabin",
+    "name": {
+     "en": "Fast packet (Corvane Line), cabin",
+     "es": "Paquebote rápido (Línea Corvane), camarote"
+    },
+    "bitsPerDay": 30,
+    "timeFactor": 0.6666666666666666,
+    "note": {
+     "en": "The quickest legal way to be anywhere.",
+     "es": "La forma legal más rápida de estar en cualquier parte."
+    },
+    "source": "adventurers.json#travel.modes/4"
+   },
+   {
+    "id": "convoy",
+    "name": {
+     "en": "In convoy, deck with rations",
+     "es": "En convoy, cubierta con raciones"
+    },
+    "bitsPerDay": 5,
+    "timeFactor": 1.3333333333333333,
+    "note": {
+     "en": "A third longer, and the safest way to cross a bad season.",
+     "es": "Un tercio más largo, y la forma más segura de cruzar una mala temporada."
+    },
+    "source": "adventurers.json#travel.modes/5"
+   },
+   {
+    "id": "quiet",
+    "name": {
+     "en": "A quiet passage (the Undertow)",
+     "es": "Un pasaje callado (la Resaca)"
+    },
+    "bitsPerDay": 10,
+    "timeFactor": 1,
+    "note": {
+     "en": "No papers, no name in the harbor book, and no questions either way. It lands where the captain says it lands.",
+     "es": "Sin papeles, sin nombre en el libro del puerto, y sin preguntas de ningún lado. Desembarca donde el capitán dice que desembarca."
+    },
+    "source": "adventurers.json#travel.modes/6"
+   },
+   {
+    "id": "own",
+    "name": {
+     "en": "Your own ship",
+     "es": "Tu propio barco"
+    },
+    "bitsPerDay": 2,
+    "timeFactor": 1,
+    "note": {
+     "en": "Rations only, two Bits a head a day. The ship, the crew, and the repairs are your own affair.",
+     "es": "Solo raciones, dos Olas por cabeza al día. El barco, la tripulación y las reparaciones son asunto tuyo."
+    },
+    "source": "adventurers.json#travel.modes/7"
+   }
+  ],
+  "notes": [
+   {
+    "port": "greyhaven",
+    "text": {
+     "en": "A pilot through the Widow's Teeth is 1 Anchor, paid by the ship.",
+     "es": "Un piloto por los Dientes de la Viuda cuesta 1 Ancla, que paga el barco."
+    },
+    "source": "adventurers.json#travel.notes.greyhaven"
+   },
+   {
+    "port": "goldwind",
+    "text": {
+     "en": "A harbor ferry between the rings is 1 Bit.",
+     "es": "Un ferry de puerto entre los anillos cuesta 1 Ola."
+    },
+    "source": "adventurers.json#travel.notes.goldwind"
+   },
+   {
+    "port": "ironfort",
+    "text": {
+     "en": "Everything that sails between the islands and Assios stops here first, and pays.",
+     "es": "Todo lo que navega entre las islas y Assios para aquí primero, y paga."
+    },
+    "source": "adventurers.json#travel.notes.ironfort"
+   },
+   {
+    "port": "varan-port",
+    "text": {
+     "en": "The ice charges for the ice.",
+     "es": "El hielo cobra por el hielo."
+    },
+    "source": "adventurers.json#travel.notes.varan-port"
+   },
+   {
+    "port": "black-harbor",
+    "text": {
+     "en": "No harbor office sells this passage. Ask for Aunt Brine.",
+     "es": "Ninguna oficina de puerto vende este pasaje. Pregunta por la Tía Salmuera."
+    },
+    "source": "adventurers.json#travel.notes.black-harbor"
+   },
+   {
+    "port": "hollowkey",
+    "text": {
+     "en": "Hollowkey is on no chart. Somebody has to take you.",
+     "es": "Cayo Hueco no está en ninguna carta. Alguien tiene que llevarte."
+    },
+    "source": "adventurers.json#travel.notes.hollowkey"
+   },
+   {
+    "port": "serpents-coil",
+    "text": {
+     "en": "Nobody lands on the Coil by accident.",
+     "es": "Nadie desembarca en el Anillo por accidente."
+    },
+    "source": "adventurers.json#travel.notes.serpents-coil"
+   },
+   {
+    "port": "crystalhaven",
+    "text": {
+     "en": "Trust no light on the blue-ice coast.",
+     "es": "No te fíes de ninguna luz en la costa del hielo azul."
+    },
+    "source": "adventurers.json#travel.notes.crystalhaven"
+   },
+   {
+    "port": "jakupur",
+    "text": {
+     "en": "Ixtalu is a day upriver by boat.",
+     "es": "Ixtalu está a un día río arriba en bote."
+    },
+    "source": "adventurers.json#travel.notes.jakupur"
+   }
+  ],
+  "iceFactor": 1.2,
+  "fairPassages": [
+   {
+    "passage": {
+     "en": "Ironfort → Goldwind",
+     "es": "Fuerte de Hierro → Ventoro"
+    },
+    "duration": {
+     "en": "3–4 weeks",
+     "es": "3 a 4 semanas"
+    },
+    "days": [
+     30,
+     40
+    ],
+    "leg": "adventurers.json#travel.legs/0",
+    "check": "consistent",
+    "ref": "travel#/sections/0/table/rows/0"
+   },
+   {
+    "passage": {
+     "en": "Goldwind → Southhaven",
+     "es": "Ventoro → Puerto Sur"
+    },
+    "duration": {
+     "en": "About 6 weeks",
+     "es": "Unas 6 semanas"
+    },
+    "days": [
+     60,
+     60
+    ],
+    "leg": "adventurers.json#travel.legs/1",
+    "check": "consistent",
+    "ref": "travel#/sections/0/table/rows/1"
+   },
+   {
+    "passage": {
+     "en": "Southhaven → Jakupur",
+     "es": "Puerto Sur → Jakupur"
+    },
+    "duration": {
+     "en": "2–3 weeks",
+     "es": "2 a 3 semanas"
+    },
+    "days": [
+     20,
+     30
+    ],
+    "leg": "adventurers.json#travel.legs/2",
+    "check": "consistent",
+    "ref": "travel#/sections/0/table/rows/2"
+   },
+   {
+    "passage": {
+     "en": "Southhaven → Varan Port",
+     "es": "Puerto Sur → Puerto Varan"
+    },
+    "duration": {
+     "en": "7–8 weeks",
+     "es": "7 a 8 semanas"
+    },
+    "days": [
+     70,
+     80
+    ],
+    "leg": "adventurers.json#travel.legs/3",
+    "check": "consistent",
+    "ref": "travel#/sections/0/table/rows/3"
+   },
+   {
+    "passage": {
+     "en": "Varan Port → far ice",
+     "es": "Puerto Varan → el hielo lejano"
+    },
+    "duration": {
+     "en": "3–4 weeks",
+     "es": "3 a 4 semanas"
+    },
+    "days": [
+     30,
+     40
+    ],
+    "leg": "adventurers.json#travel.legs/4",
+    "check": "consistent",
+    "ref": "travel#/sections/0/table/rows/4"
+   }
+  ]
+ },
+ "routes": [
+  {
+   "id": "crown-route",
+   "from": "bastion",
+   "to": "castia",
+   "fromEntry": "bastion",
+   "toEntry": null,
+   "mode": "sea",
+   "days": null,
+   "status": "confirmed",
+   "refs": [
+    "bastion#/sections/2/paragraphs/0"
+   ],
+   "text": {
+    "en": "Most people come to Bastion by the road from Ironfort, behind the Tannick carters, who haul everything on it, and cross the causeway under the gate-towers. Ships come in along the sea-road under the guns of the Gate forts and tie up at the Mole. From Bastion, as from Ironfort, the Crown Route runs north to Castia: a fortnight against the Crown Current, and a week home again with it behind you.",
+    "es": "Casi todo el mundo llega a Bastión por el camino de Fuerte de Hierro, detrás de los carreteros Tannick, que acarrean todo lo que va por él, y cruza la calzada bajo las torres de la puerta. Los barcos entran por el camino de mar bajo los cañones de los fuertes de la Puerta y amarran en el Malecón. Desde Bastión, como desde Fuerte de Hierro, la Ruta de la Corona sube al norte hasta Castia: quince días contra la Corriente de la Corona, y una semana de vuelta con ella a favor."
+   },
+   "note": "Ironfort sails the same route (\"From Bastion, as from Ironfort\")."
+  },
+  {
+   "id": "goldwind-aurelion-courier",
+   "from": "goldwind",
+   "to": "aurelion",
+   "fromEntry": "goldwind",
+   "toEntry": "aurelion",
+   "mode": "rider",
+   "days": 1,
+   "status": "confirmed",
+   "refs": [
+    "aurelion#/sections/2/paragraphs/0",
+    "house-holst#/sections/2/list/2"
+   ],
+   "text": {
+    "en": "A Holst rider on a domestic auroc can carry a letter from Goldwind to Aurelion in a day, and about eighteen merchant hulls carry Aurelion’s work to the rest of the islands. The harbor is the works’ front door, and a visitor hears the city before he sees it.",
+    "es": "Un jinete Holst en un uro doméstico puede llevar una carta de Ventoro a Aurelion en un día, y unos dieciocho cascos mercantes llevan el trabajo de Aurelion al resto de las islas. El puerto es la puerta de entrada de las obras, y un visitante oye la ciudad antes de verla."
+   }
+  },
+  {
+   "id": "heartland-crossing",
+   "from": "heartland",
+   "to": "heartland",
+   "fromEntry": "heartland",
+   "toEntry": "heartland",
+   "mode": "rider",
+   "days": 2,
+   "status": "confirmed",
+   "refs": [
+    "house-silverthorn#/sections/4/list/2"
+   ],
+   "text": {
+    "en": "House Lanthis, Banneret. The couriers. A Lanthis rider on a domestic auroc can cross the Heartland in two days, and will not tell you which road they took.",
+    "es": "Casa Lanthis, Abanderado. Los correos. Un jinete Lanthis en un uro doméstico puede cruzar el Corazón en dos días, y no te va a decir qué camino tomó."
+   },
+   "note": "Across the Heartland, by a Lanthis rider; the road is not named."
+  },
+  {
+   "id": "briarcrown-rosemarch",
+   "from": "briarcrown",
+   "to": "house-alastor",
+   "fromEntry": "briarcrown",
+   "toEntry": "house-alastor",
+   "mode": "sea",
+   "days": 1,
+   "status": "confirmed",
+   "refs": [
+    "briarcrown#/sections/3/paragraphs/0"
+   ],
+   "text": {
+    "en": "Silverthorn’s rivalry with House Alastor, the Rose House, is cold and deep. Both houses deal in shadows, and neither trusts the other an inch. Briarcrown and the Rose House’s gardens are a day apart by sea, and the Heartland says the two houses spend more on watching each other than on watching anyone else.",
+    "es": "La rivalidad de Espinaplata con la Casa Alastor, la Casa de la Rosa, es fría y honda. Las dos casas tratan con las sombras, y ninguna se fía de la otra ni un pelo. Corona de Zarzas y los jardines de la Casa de la Rosa están a un día de distancia por mar, y el Corazón dice que las dos casas gastan más en vigilarse entre ellas que en vigilar a cualquier otro."
+   },
+   "note": "To the Rose House's gardens on Rosemarch, which has no entry."
+  },
+  {
+   "id": "jakupur-ixtalu",
+   "from": "jakupur",
+   "to": "fishbread",
+   "fromEntry": "jakupur",
+   "toEntry": "fishbread",
+   "mode": "river",
+   "days": 1,
+   "status": "confirmed",
+   "refs": [
+    "fishbread#/facts/0"
+   ],
+   "text": {
+    "en": "Ixtalu, the Warm Steps, a day upriver from Jakupur",
+    "es": "Ixtalu, los Escalones Tibios, a un día río arriba de Jakupur"
+   },
+   "note": "Ixtalu, the Warm Steps, has no entry of its own."
+  },
+  {
+   "id": "goldwind-thorne-estate",
+   "from": "goldwind",
+   "to": "thorne-estate",
+   "fromEntry": "goldwind",
+   "toEntry": "thorne-estate",
+   "mode": "sea",
+   "days": 1,
+   "status": "confirmed",
+   "refs": [
+    "thorne-estate#/facts/3"
+   ],
+   "text": {
+    "en": "on the Heartland coast, a day's sail north of Goldwind",
+    "es": "en la costa del Corazón, a un día de navegación al norte de Ventoro"
+   }
+  },
+  {
+   "id": "tip-to-tip",
+   "from": "northern-frontier",
+   "to": "icy-expanse",
+   "fromEntry": "northern-frontier",
+   "toEntry": "icy-expanse",
+   "mode": "sea",
+   "days": null,
+   "status": "confirmed",
+   "refs": [
+    "travel#/facts/0",
+    "kalvatar#/sections/1/paragraphs/0"
+   ],
+   "text": {
+    "en": "Five to six months",
+    "es": "De cinco a seis meses"
+   }
+  },
+  {
+   "id": "harbinger-run",
+   "from": "ironfort",
+   "to": "goldwind",
+   "fromEntry": "ironfort",
+   "toEntry": "goldwind",
+   "mode": "sea",
+   "days": 11,
+   "status": "rumor",
+   "refs": [
+    "travel#/sections/5/paragraphs/0"
+   ],
+   "text": {
+    "en": "“A Harbinger made Ironfort to Goldwind in eleven days. The Admiralty will not say how.” (heard in Ironfort)",
+    "es": "“Un Heraldo hizo Fuerte de Hierro a Ventoro en once días. El Almirantazgo no quiere decir cómo.” (se oye en Fuerte de Hierro)"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "id": "fast-hull",
+   "text": {
+    "en": "Fast hull: One third less",
+    "es": "Casco rápido: Un tercio menos"
+   },
+   "refs": [
+    "travel#/facts/1",
+    "travel#/sections/1/paragraphs/0"
+   ]
+  },
+  {
+   "id": "convoy",
+   "text": {
+    "en": "Convoy: One third more",
+    "es": "Convoy: Un tercio más"
+   },
+   "refs": [
+    "travel#/facts/2",
+    "travel#/sections/1/paragraphs/0"
+   ]
+  },
+  {
+   "id": "king-tide",
+   "text": {
+    "en": "A fast hull cuts a third from the passage. A convoy adds a third. The King Tide closes ports. These are fair passages, not guarantees against weather, damaged rigging, or the unexpected.",
+    "es": "Un casco rápido le quita un tercio a la travesía. Un convoy le suma un tercio. La Marea Rey cierra los puertos. Son travesías con buen tiempo, no garantías contra el clima, el aparejo dañado o lo inesperado."
+   },
+   "refs": [
+    "travel#/sections/1/paragraphs/0",
+    "king-tide#/facts/1"
+   ]
+  },
+  {
+   "id": "graveday",
+   "text": {
+    "en": "Never sail on: Graveday",
+    "es": "Nunca zarpes en: Tumbadía"
+   },
+   "refs": [
+    "cycle#/facts/3"
+   ]
+  },
+  {
+   "id": "week",
+   "text": {
+    "en": "Length: 10 days",
+    "es": "Duración: 10 días"
+   },
+   "refs": [
+    "cycle#/facts/0"
+   ]
+  }
+ ],
+ "hazards": [
+  {
+   "id": "widows-teeth",
+   "place": "widows-teeth",
+   "text": {
+    "en": "A pilot through the Widow's Teeth is 1 Anchor, paid by the ship.",
+    "es": "Un piloto por los Dientes de la Viuda cuesta 1 Ancla, que paga el barco."
+   },
+   "sources": [
+    "adventurers.json#travel.notes.greyhaven",
+    "widows-teeth#/facts/1"
+   ]
+  },
+  {
+   "id": "serpents-coil",
+   "place": "serpents-coil",
+   "text": {
+    "en": "Nobody lands on the Coil by accident.",
+    "es": "Nadie desembarca en el Anillo por accidente."
+   },
+   "sources": [
+    "adventurers.json#travel.notes.serpents-coil",
+    "house-vanris#/sections/6/list/0"
+   ]
+  },
+  {
+   "id": "black-harbor",
+   "place": "black-harbor",
+   "text": {
+    "en": "No harbor office sells this passage. Ask for Aunt Brine.",
+    "es": "Ninguna oficina de puerto vende este pasaje. Pregunta por la Tía Salmuera."
+   },
+   "sources": [
+    "adventurers.json#travel.notes.black-harbor"
+   ]
+  },
+  {
+   "id": "hollowkey",
+   "place": "hollowkey",
+   "text": {
+    "en": "Hollowkey is on no chart. Somebody has to take you.",
+    "es": "Cayo Hueco no está en ninguna carta. Alguien tiene que llevarte."
+   },
+   "sources": [
+    "adventurers.json#travel.notes.hollowkey"
+   ]
+  },
+  {
+   "id": "crystalhaven",
+   "place": "crystalhaven",
+   "text": {
+    "en": "Trust no light on the blue-ice coast.",
+    "es": "No te fíes de ninguna luz en la costa del hielo azul."
+   },
+   "sources": [
+    "adventurers.json#travel.notes.crystalhaven"
+   ]
+  },
+  {
+   "id": "the-murk",
+   "place": "greyhaven",
+   "text": {
+    "en": "Ironfort is where the Charter was signed. Bastion is the seat of House Faust and its tourneys. Greyhaven lives with the Murk, a fog thick enough that ships find one another by bells. Stormreach keeps the storm-watch.",
+    "es": "Fuerte de Hierro es donde se firmó la Carta. Bastión es la sede de la Casa Faust y de sus torneos. Puerto Gris vive con la Bruma, una niebla tan espesa que los barcos se encuentran por las campanas. Confín de Tormentas guarda la Vigilia de la Tormenta."
+   },
+   "sources": [
+    "northern-frontier#/sections/1/paragraphs/0"
+   ]
+  },
+  {
+   "id": "tollmen",
+   "place": "northern-frontier",
+   "text": {
+    "en": "The Tollmen: veterans on the sea-road, Ironfort to Stormreach",
+    "es": "Los Peajeros: veteranos en el camino del mar, de Fuerte de Hierro a Confín de Tormentas"
+   },
+   "sources": [
+    "returned-crown-and-the-tollmen#/facts/2",
+    "returned-crown-and-the-tollmen#/facts/3"
+   ]
+  },
+  {
+   "id": "the-ice",
+   "place": "varan-port",
+   "text": {
+    "en": "The ice charges for the ice.",
+    "es": "El hielo cobra por el hielo."
+   },
+   "sources": [
+    "adventurers.json#travel.notes.varan-port"
+   ]
+  }
+ ],
+ "mapNeeds": {
+  "regions": [
+   {
+    "region": "heartland",
+    "name": {
+     "en": "Central Heartland",
+     "es": "Corazón Central"
+    },
+    "places": 28,
+    "withCoordinates": 0,
+    "ports": 10,
+    "portsWithCoordinates": 0,
+    "detailedChart": false
+   },
+   {
+    "region": "southern-wilds",
+    "name": {
+     "en": "Southern Wilds",
+     "es": "Tierras Salvajes del Sur"
+    },
+    "places": 19,
+    "withCoordinates": 0,
+    "ports": 6,
+    "portsWithCoordinates": 0,
+    "detailedChart": false
+   },
+   {
+    "region": "The Sea",
+    "name": {
+     "en": "The Sea",
+     "es": "El mar"
+    },
+    "places": 15,
+    "withCoordinates": 0,
+    "ports": 0,
+    "portsWithCoordinates": 0,
+    "detailedChart": false
+   },
+   {
+    "region": "icy-expanse",
+    "name": {
+     "en": "Icy Expanse",
+     "es": "Extensión Helada"
+    },
+    "places": 8,
+    "withCoordinates": 0,
+    "ports": 5,
+    "portsWithCoordinates": 0,
+    "detailedChart": false
+   },
+   {
+    "region": "Beyond the Veil",
+    "name": {
+     "en": "Beyond the Veil",
+     "es": "Más allá del Velo"
+    },
+    "places": 4,
+    "withCoordinates": 0,
+    "ports": 0,
+    "portsWithCoordinates": 0,
+    "detailedChart": false
+   },
+   {
+    "region": "All regions",
+    "name": {
+     "en": "All regions",
+     "es": "Todas las regiones"
+    },
+    "places": 3,
+    "withCoordinates": 0,
+    "ports": 0,
+    "portsWithCoordinates": 0,
+    "detailedChart": false
+   },
+   {
+    "region": "Below",
+    "name": {
+     "en": "Below",
+     "es": "Abajo"
+    },
+    "places": 1,
+    "withCoordinates": 0,
+    "ports": 0,
+    "portsWithCoordinates": 0,
+    "detailedChart": false
+   },
+   {
+    "region": "northern-frontier",
+    "name": {
+     "en": "Northern Frontier",
+     "es": "Frontera del Norte"
+    },
+    "places": 11,
+    "withCoordinates": 11,
+    "ports": 7,
+    "portsWithCoordinates": 7,
+    "detailedChart": true
+   }
+  ],
+  "cities": [
+   {
+    "id": "southhaven",
+    "name": {
+     "en": "Southhaven",
+     "es": "Puerto Sur"
+    },
+    "region": "southern-wilds",
+    "port": "great",
+    "cityChart": false,
+    "linkedFrom": 18,
+    "legs": 8
+   },
+   {
+    "id": "ironfort",
+    "name": {
+     "en": "Ironfort",
+     "es": "Fuerte de Hierro"
+    },
+    "region": "northern-frontier",
+    "port": "great",
+    "cityChart": false,
+    "linkedFrom": 24,
+    "legs": 5
+   },
+   {
+    "id": "varan-port",
+    "name": {
+     "en": "Varan Port",
+     "es": "Puerto Varan"
+    },
+    "region": "icy-expanse",
+    "port": "great",
+    "cityChart": false,
+    "linkedFrom": 12,
+    "legs": 5
+   },
+   {
+    "id": "aurelion",
+    "name": {
+     "en": "Aurelion",
+     "es": "Aurelion"
+    },
+    "region": "heartland",
+    "port": "great",
+    "cityChart": false,
+    "linkedFrom": 6,
+    "legs": 3
+   },
+   {
+    "id": "silverport",
+    "name": {
+     "en": "Silverport",
+     "es": "Puerto Plata"
+    },
+    "region": "heartland",
+    "port": "great",
+    "cityChart": false,
+    "linkedFrom": 7,
+    "legs": 2
+   },
+   {
+    "id": "sunhold",
+    "name": {
+     "en": "Sunhold",
+     "es": "Bastión del Sol"
+    },
+    "region": "heartland",
+    "port": "great",
+    "cityChart": false,
+    "linkedFrom": 6,
+    "legs": 2
+   },
+   {
+    "id": "jakupur",
+    "name": {
+     "en": "Jakupur",
+     "es": "Jakupur"
+    },
+    "region": "southern-wilds",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 45,
+    "legs": 2
+   },
+   {
+    "id": "everfall",
+    "name": {
+     "en": "Everfall",
+     "es": "Caída Eterna"
+    },
+    "region": "heartland",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 19,
+    "legs": 2
+   },
+   {
+    "id": "frosthold",
+    "name": {
+     "en": "Frosthold",
+     "es": "Bastión de Escarcha"
+    },
+    "region": "icy-expanse",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 16,
+    "legs": 3
+   },
+   {
+    "id": "greyhaven",
+    "name": {
+     "en": "Greyhaven",
+     "es": "Puerto Gris"
+    },
+    "region": "northern-frontier",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 13,
+    "legs": 4
+   },
+   {
+    "id": "stormreach",
+    "name": {
+     "en": "Stormreach",
+     "es": "Confín de Tormentas"
+    },
+    "region": "northern-frontier",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 7,
+    "legs": 3
+   },
+   {
+    "id": "zalkareth",
+    "name": {
+     "en": "Zal'Kareth",
+     "es": "Zal'Kareth"
+    },
+    "region": "southern-wilds",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 5,
+    "legs": 3
+   },
+   {
+    "id": "bastion",
+    "name": {
+     "en": "Bastion",
+     "es": "Bastión"
+    },
+    "region": "northern-frontier",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 10,
+    "legs": 1
+   },
+   {
+    "id": "easthold-westwatch-and-pearl-groove",
+    "name": {
+     "en": "Easthold, Westwatch, and Pearl Groove",
+     "es": "Bastión del Este, Atalaya del Oeste y el Surco de Perlas"
+    },
+    "region": "heartland",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 7,
+    "legs": 2
+   },
+   {
+    "id": "saltreach",
+    "name": {
+     "en": "Saltreach",
+     "es": "Confín de Sal"
+    },
+    "region": "northern-frontier",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 6,
+    "legs": 2
+   },
+   {
+    "id": "kaskan",
+    "name": {
+     "en": "Kaskan",
+     "es": "Kaskan"
+    },
+    "region": "southern-wilds",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 8,
+    "legs": 1
+   },
+   {
+    "id": "highspire",
+    "name": {
+     "en": "Highspire",
+     "es": "Aguja Alta"
+    },
+    "region": "heartland",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 6,
+    "legs": 1
+   },
+   {
+    "id": "briarcrown",
+    "name": {
+     "en": "Briarcrown",
+     "es": "Corona de Zarzas"
+    },
+    "region": "heartland",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 2,
+    "legs": 2
+   },
+   {
+    "id": "duskmire-haven",
+    "name": {
+     "en": "Duskmire Haven",
+     "es": "Refugio del Pantano del Ocaso"
+    },
+    "region": "heartland",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 5,
+    "legs": 1
+   },
+   {
+    "id": "snowvah",
+    "name": {
+     "en": "Snowvah",
+     "es": "Snowvah"
+    },
+    "region": "icy-expanse",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 2,
+    "legs": 2
+   },
+   {
+    "id": "crystalhaven",
+    "name": {
+     "en": "Crystalhaven",
+     "es": "Refugio de Cristal"
+    },
+    "region": "icy-expanse",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 3,
+    "legs": 1
+   },
+   {
+    "id": "kaldmark",
+    "name": {
+     "en": "Kaldmark",
+     "es": "Kaldmarca"
+    },
+    "region": "icy-expanse",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 3,
+    "legs": 1
+   },
+   {
+    "id": "ironport",
+    "name": {
+     "en": "Slatemouth",
+     "es": "Bocapizarra"
+    },
+    "region": "southern-wilds",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 3,
+    "legs": 1
+   },
+   {
+    "id": "elyria",
+    "name": {
+     "en": "Elyria",
+     "es": "Elyria"
+    },
+    "region": "heartland",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 2,
+    "legs": 1
+   },
+   {
+    "id": "goldwind",
+    "name": {
+     "en": "Goldwind",
+     "es": "Ventoro"
+    },
+    "region": "heartland",
+    "port": "great",
+    "cityChart": true,
+    "linkedFrom": 87,
+    "legs": 8
+   }
+  ]
+ },
+ "audit": [
+  {
+   "kind": "consistent",
+   "note": "ironfort → goldwind → southhaven → varan-port → snowvah by the main legs: 205 days, 5.7 months of 36 days; the Travel entry says five to six months tip to tip.",
+   "refs": [
+    "travel#/facts/0",
+    "adventurers.json#travel.legs/0",
+    "adventurers.json#travel.legs/1",
+    "adventurers.json#travel.legs/3",
+    "adventurers.json#travel.legs/4"
+   ]
+  },
+  {
+   "kind": "consistent",
+   "note": "Goldwind to Southhaven: 60 days × 5 Bits (deck, ship's rations) = 3 Anchors and × 20 Bits (cabin) = 12 Anchors; Southhaven says 3 Anchors on deck or 12 in a cabin.",
+   "refs": [
+    "southhaven#/sections/2/paragraphs/0",
+    "adventurers.json#travel.legs/1"
+   ]
+  },
+  {
+   "kind": "unclear",
+   "note": "The Crown Route takes \"a fortnight\" north and \"a week\" home. A week is a ten-day Cycle in Kalvatar; is a fortnight two Cycles (20 days) or 14 days?",
+   "refs": [
+    "bastion#/sections/2/paragraphs/0",
+    "cycle#/facts/0"
+   ],
+   "question": true
+  },
+  {
+   "kind": "gap",
+   "note": "Highspire is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/10"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Everfall is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/11"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Jakupur is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/18"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Varan Port is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/23"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Aurelion is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/8"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Briarcrown is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/15"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Crystalhaven is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/26"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Duskmire Haven is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/12"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Easthold, Westwatch, and Pearl Groove is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/13"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Elyria is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/16"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Frosthold is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/24"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Hollowkey is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/22"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Kaldmark is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/25"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Silverport is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/14"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Snowvah is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/27"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Southhaven is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/17"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Sunhold is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/9"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Zal'Kareth is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/21"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Kaskan is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/19"
+   ]
+  },
+  {
+   "kind": "gap",
+   "note": "Slatemouth is a port of the passage tool with no coordinates on any chart.",
+   "refs": [
+    "adventurers.json#travel.ports/20"
+   ]
+  }
+ ]
+}
