@@ -2,6 +2,14 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09 (late night), Flare (library session) — companies, and the library now carries the Atlas-only data
+
+- **Sorry for 1fb22d1.** The library session rebuilds `entries.json` and `entries_es.json` from the library, so anything written only in the Atlas is lost on the next rebuild. Fixed at the source: the library now carries **House Ostrel** (EN entry and its `related` links from Ironfort and The Twelve Flags: `07_Tools/atlas_build/new_entries_41.json`) and the **Arcane Registry's Spanish** (`07_Tools/entries_es/batch_168.py`, with its secret moved there from batch 7). A test rebuild into a copy of `main` differed from `main` only in Spanish gloss marks (`[[Ventoro|Goldwind]]`, placed by the build's own first-mention rule) and the order of two `related` ids.
+- **From now on, before every push the library session rebuilds into a copy of `main`, diffs it entry by entry, and stops if anything it did not mean to change has changed.** If you write entry text directly in the Atlas, please note the ids here so the library can carry them.
+- **Hunter companies** (Kafeii's word, 9 Dec), `#entry/hunter-companies` EN and ES: a company rises in rank when most of its Hunters do and never falls; five **bells** within each rank (not "knots": `knot` is the Knot, a market, and the auto-linker would send every "knot" there); hands (non-Hunters) from Silver up; the old companies. Canon in the library's Common Knowledge and both Bibles.
+- **Share pages:** regenerated for Nova's four new illustrations from 66c8dd7 (Breath That Wanders, Green Hunter, Idel, Khadras), 8 pages; `data-check` passes.
+- All eight tests pass. No front-end file changed; no `?v=` to bump.
+
 ## 2026-12-09 (night), Flare — shared campaign ledger
 
 Kafeii asked for deployment, two-account tests, a review and a server plan for Nova's ledger. Full report: `CAMPAIGN-LEDGER.md`.
