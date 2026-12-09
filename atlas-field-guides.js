@@ -4,84 +4,176 @@ window.AtlasFieldGuides=(()=>{
 const t=(en,es)=>Pack2.text(en,es),fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const plain=s=>String(s??'').replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,'$1');
 const clean=s=>esc(plain(s)), readable=id=>!!byId[id]&&Pack2.canRead(id);
-const fact=(e,labels)=>plain((e.facts||[]).find(([k])=>labels.includes(k))?.[1]||'');
-const field=(b,k)=>String([...(b.top||[]),...(b.mid||[]),...(b.fields||[])].find(x=>x[0]===k)?.[1]||'');
-const cr=b=>{const x=field(b,'Challenge').match(/^\s*(\d+)(?:\/(\d+))?(?=\s|$)/);return x&&Number(x[2]||1)>0?{label:x[0].trim(),value:Number(x[1])/Number(x[2]||1)}:null};
-const size=b=>String(b.meta||'').match(/^(Tiny|Small|Medium|Large|Huge|Gargantuan)\b/)?.[1]||'';
-const sizes={Tiny:['Tiny','Diminuto'],Small:['Small','Pequeño'],Medium:['Medium','Mediano'],Large:['Large','Grande'],Huge:['Huge','Enorme'],Gargantuan:['Gargantuan','Gargantuesco']};
-const sizeLabel=s=>sizes[s]?t(...sizes[s]):t('Not recorded','Sin registrar');
 const art=e=>articleImages(e).find(x=>x.kind!=='plate');
 const thumb=(e)=>{const a=art(e);return a?.thumb?'<img src="'+esc(a.thumb)+'" alt="" width="160" height="120" loading="lazy" decoding="async">':'<span class="fg-art-fallback" aria-hidden="true">✧</span>'};
 const entryLink=e=>'<a href="#entry/'+esc(e.id)+'">'+clean(e.title)+'</a>';
 const missing=()=>t('Not recorded','Sin registrar');
-const houseFields=[
- ['rank','Rank','Rango',['Rank','Rango']],
- ['head','Head','Cabeza',['Head','Cabeza']],
- ['heir','Heir','Heredero',['Heir','Heredero']],
- ['seat','Seat / holdings','Sede / dominios',['Seat','Dominion','Holding','Sede','Dominios','Dominio','Posesiones','Posesión']],
- ['motto','Motto','Lema',['Motto','Lema']],
- ['sigil','Heraldry','Heráldica',['Sigil','Emblema']],
- ['income','Income','Ingresos',['Income','Ingresos']],
- ['muster','Full muster','Leva completa',['Full muster','Leva completa']],
- ['warships','Warships','Buques de guerra',['Warships','Buques de guerra']],
- ['allies','Allies','Aliados',['Allies','Aliados']],
- ['rivals','Rivals','Rivales',['Rivals','Rivales']]];
-const creatureFields=[
- ['size','Size','Tamaño',r=>sizeLabel(size(r.block))],
- ['cr','Challenge rating','Valor de desafío',r=>cr(r.block)?.label||missing()],
- ['ac','Armor Class','Clase de armadura',r=>field(r.block,'Armor Class')],
- ['hp','Hit Points','Puntos de golpe',r=>field(r.block,'Hit Points')],
- ['speed','Speed','Velocidad',r=>field(r.block,'Speed')],
- ['habitat','Found in','Dónde se encuentra',r=>fact(r.entry,['Found in','Dónde se encuentra','Habitat','Hábitat'])]];
-function creatureRows(list,blocks,allowed){return list.filter(e=>e.category==='creature'&&allowed(e.id)).flatMap(e=>{const a=Array.isArray(blocks[e.id])?blocks[e.id].filter(b=>b.kind!=='ship'):[];return a.length?a.map((block,i)=>({key:e.id+':'+i,entry:e,block})): [{key:e.id+':none',entry:e,block:{}}]})}
-const states={creature:{q:'',region:'',size:'',cr:'',selected:new Set()},houses:{q:'',region:'',rank:'',selected:new Set()}};
-let blocksPromise;
-const load=()=>blocksPromise??=fetch('statblocks.json?v=7').then(r=>{if(!r.ok)throw Error('Stat blocks');return r.json()}).catch(e=>{blocksPromise=null;throw e});
+
+const lang=x=>typeof x==='string'?x:(x?.[Pack2.language==='es'?'es':'en']??'');
+const code=(v,group,k)=>Array.isArray(v?.[group]?.[k])?t(...v[group][k]):k;
+const statusLabel=(v,s)=>v.status?.[s]?code(v,'status',s):s==='rumor'?t('Rumour','Rumor'):s==='not-named'?t('Not named','Sin nombrar'):s==='unknown'?missing():t('Stated in the Atlas','Dicho en el Atlas');
+const badge=(v,s='confirmed')=>'<span class="fg-evidence fg-'+(s==='rumor'?'rumor':s==='unknown'||s==='not-named'?'unknown':'confirmed')+'">'+clean(statusLabel(v,s))+'</span>';
+const sourceId=(ref,owner)=>{const [id,tail]=String(ref||'').split('#');if(id==='statblocks.json')return tail?.split('/')[0]||owner;if(id==='rumors.json'||id==='rumors_es.json')return owner;return id||owner};
+const refList=x=>Array.isArray(x)?x.filter(Boolean):x?[x]:[];
+const visibleRefs=(refs,owner)=>refList(refs).filter(ref=>readable(sourceId(ref,owner)));
+const supported=(refs,owner)=>visibleRefs(refs,owner).length>0;
+function sources(refs,owner){
+ const list=[...new Set(visibleRefs(refs,owner))];
+ return list.length?'<span class="fg-sources">'+list.map((ref,i)=>'<a href="#entry/'+esc(sourceId(ref,owner))+'" title="'+esc(ref)+'" aria-label="'+esc(t('Source','Fuente')+' '+(i+1)+': '+ref)+'">'+t('Source','Fuente')+(list.length>1?' '+(i+1):'')+' ↗</a>').join('')+'</span>':'';
+}
+function linked(id,label){return readable(id)?'<a href="#entry/'+esc(id)+'">'+clean(label||byId[id].title)+'</a>':clean(label||t('Undiscovered entry','Entrada sin descubrir'))}
+function evidence(v,html,refs,owner,s='confirmed'){return '<div class="fg-value">'+html+badge(v,s)+sources(refs,owner)+'</div>'}
+function unknown(v){return badge(v,'unknown')}
+const factLabels={
+ knownAs:['Known as','Conocida como'],rank:['Rank','Rango'],head:['Head','Cabeza'],heir:['Heir','Heredero'],heirPresumptive:['Heir presumptive','Heredero presunto'],seat:['Seat','Sede'],holding:['Holding','Posesiones'],holdings:['Holdings','Dominios'],dominion:['Dominion','Dominios'],motto:['Motto','Lema'],sigil:['Heraldry','Heráldica'],income:['Income','Ingresos'],fullMuster:['Full muster','Leva completa'],warships:['Warships','Buques de guerra'],allies:['Allies','Aliados'],rivals:['Rivals','Rivales']};
+const labelFor=k=>factLabels[k]?t(...factLabels[k]):k;
+const factHtml=(f,r,v)=>f&&supported(f.ref,r.id)?evidence(v,clean(lang(f.value))+[...new Set([...(f.houses||[]),...(f.entries||[]),...(f.places||[])])].filter(readable).map(id=>'<span class="fg-related">'+linked(id)+'</span>').join(''),f.ref,r.id):unknown(v);
+const heirHtml=(r,v)=>{
+ const status=r.heir?.status||'unknown',f=r.facts.heir||r.facts.heirPresumptive;
+ if(status==='unknown'||!f||!supported(f.ref,r.id))return unknown(v);
+ const labels={named:['Named','Nombrado'], 'heir-presumptive':['Heir presumptive','Heredero presunto']};
+ return evidence(v,clean(lang(f.value))+' <span class="fg-tag">'+clean(labels[status]?t(...labels[status]):statusLabel(v,status))+'</span>',f.ref,r.id,status==='not-named'?'not-named':'confirmed')
+};
+const regionLabel=id=>readable(id)?byId[id].title:t('Undiscovered region','Región sin descubrir');
+const regionIds=r=>r.habitat?.regions?.filter(readable)||[];
+const rankGroup=(r,v)=>r.rankGroup&&supported(r.rankGroup.ref,r.id)?code(v,'rankGroups',r.rankGroup.group):'';
+function datasetRows(dataset,kind,allowed){
+ const records=kind==='creature'?dataset.creatures:dataset.houses;
+ return records.filter(r=>allowed(r.id)).flatMap(r=>kind==='creature'?(r.statBlocks.length?r.statBlocks.map((block,i)=>({key:r.id+':'+i,record:r,block})): [{key:r.id+':none',record:r,block:null}]):[{key:r.id,record:r,block:null}]);
+}
+const states={creature:{q:'',region:'',size:'',cr:'',use:'',product:'',selected:new Set(),detail:null},houses:{q:'',region:'',rank:'',selected:new Set(),detail:null}};
+const cache=new Map();
+function load(kind){
+ const key=kind==='houses'?'houses':'bestiary';
+ if(!cache.has(key))cache.set(key,fetch('data/'+key+'.json?v=1').then(r=>{if(!r.ok)throw Error('World data');return r.json()}).then(d=>{if(d.schema!==1||!Array.isArray(d[kind==='houses'?'houses':'creatures'])||!d.vocab)throw Error('Unsupported schema');return d}).catch(e=>{cache.delete(key);throw e}));
+ return cache.get(key)
+}
+let rawBlocks;
+function loadRawBlocks(){return rawBlocks??=fetch('statblocks.json?v=7').then(r=>{if(!r.ok)throw Error('Stat blocks');return r.json()}).catch(e=>{rawBlocks=null;throw e})}
+function render(kind){
+ const host=shell(kind);
+ load(kind).then(d=>{if(host.isConnected&&location.hash===(kind==='houses'?'#house-ledger':'#bestiary'))draw(host,kind,d)}).catch(()=>{if(host.isConnected)host.innerHTML='<p role="alert">'+t('The structured records could not load. Please reload or open the article catalogue.','No se pudieron cargar los registros estructurados. Recarga o abre el catálogo de entradas.')+'</p><a href="#category/'+kind+'">'+t('Open catalogue','Abrir catálogo')+'</a>'});
+}
+const useRefs=(r,k)=>k==='products'?r.products.flatMap(p=>p.refs):r[k];
+const hasUse=(r,k)=>supported(useRefs(r,k),r.id);
+function useHtml(r,v,k){
+ if(k==='products'){
+  const p=r.products.filter(p=>supported(p.refs,r.id));return p.length?p.map(x=>evidence(v,clean(code(v,'materials',x.material)),x.refs,r.id)).join(''):unknown(v)
+ }
+ return hasUse(r,k)?evidence(v,clean(code(v,'uses',k)),r[k],r.id):unknown(v)
+}
+function sectionHtml(r,v,k){
+ const s=r.sections[k];return s&&supported(s.ref,r.id)?evidence(v,'<p>'+clean(lang(s.text))+'</p>',s.ref,r.id):unknown(v)
+}
+function habitatHtml(r,v){
+ const facts=r.habitat.facts.filter(f=>supported(f.ref,r.id));
+ const names=[...new Set([...r.habitat.places,...r.habitat.regions])].filter(readable);
+ return (facts.length?facts.map(f=>evidence(v,clean(lang(f.value)),f.ref,r.id)).join(''):unknown(v))+(names.length?'<div class="fg-related-list">'+names.map(id=>linked(id)).join(' · ')+'</div>':'')
+}
+function familyHtml(r,v){
+ const members=r.members.filter(p=>supported(p.refs,r.id)),people=new Map(members.map(p=>[p.id,p])),name=id=>{const p=people.get(id);return p?linked(p.entry,lang(p.fullName||p.name)):clean(t('Undiscovered person','Persona sin descubrir'))};
+ const person=p=>'<article class="fg-person">'+(p.entry&&readable(p.entry)?thumb(byId[p.entry]):'')+'<div><strong>'+name(p.id)+'</strong><div class="fg-role-list">'+p.roles.map(role=>'<span class="fg-tag">'+clean(code(v,'roles',role))+'</span>').join('')+(p.deceased?'<span class="fg-tag">'+t('Deceased','Fallecido')+'</span>':'')+'</div>'+badge(v,p.status)+sources(p.refs,r.id)+'</div></article>';
+ const kin=r.kinship.filter(k=>people.has(k.a)&&people.has(k.b)&&supported(k.refs,r.id));
+ const unnamed=r.unnamedKin.filter(k=>people.has(k.of)&&supported(k.ref,r.id));
+ const relations=kin.map(k=>'<li><div class="fg-kin-line"><strong>'+name(k.a)+'</strong><span>'+clean(code(v,'kin',k.rel))+'</span><strong>'+name(k.b)+'</strong></div>'+badge(v,k.status)+sources(k.refs,r.id)+'</li>').join('');
+ const un=unnamed.map(k=>{const named=(k.named||[]).filter(id=>people.has(id));return '<li><strong>'+name(k.of)+'</strong> · '+clean(code(v,'unnamed',k.kin))+' · '+(k.count==null?t('Count not recorded','Cantidad sin registrar'):clean(k.count))+(k.count!=null&&!(k.named||[]).length?' · '+t('Unnamed','Sin nombrar'):'')+(named.length?' · '+t('Named among them','Nombrados entre ellos')+': '+named.map(name).join(', '):'')+(k.family?' · '+linked(k.familyHouse,k.family):'')+(k.deceased?' · '+t('Deceased','Fallecidos'):'')+' '+badge(v,k.status)+sources(k.ref,r.id)+'</li>'}).join('');
+ return '<p class="fg-foot">'+t('Listed among the family is a role, not a relationship. Only the sourced lines below state kinship.','Figurar en la familia es un rol, no un parentesco. Solo las líneas con fuente de abajo declaran parentesco.')+'</p><div class="fg-people">'+(members.map(person).join('')||unknown(v))+'</div><h4>'+t('Documented kinship','Parentescos documentados')+'</h4>'+(relations?'<ul class="fg-kin">'+relations+'</ul>':unknown(v))+'<h4>'+t('Unnamed kin','Parientes sin nombre')+'</h4>'+(un?'<ul class="fg-kin">'+un+'</ul>':unknown(v))
+}
+const panel=(title,html,open=false)=>'<details class="fg-detail-section"'+(open?' open':'')+'><summary>'+clean(title)+'</summary><div>'+html+'</div></details>';
+function rumorsHtml(r,v){
+ const list=r.rumors.filter(x=>supported(x.ref,r.id));return list.length?list.map(x=>'<article class="fg-rumor-record">'+badge(v,'rumor')+'<p>'+clean(lang(x.text))+'</p><small>'+clean(lang(x.teller))+'</small>'+sources(x.ref,r.id)+'</article>').join(''):unknown(v)
+}
+function houseDetail(r,v){
+ const facts=Object.entries(r.facts).map(([k,f])=>'<dt>'+clean(lang(f.label))+'</dt><dd>'+factHtml(f,r,v)+'</dd>').join('')+r.otherFacts.map(f=>'<dt>'+clean(lang(f.label))+'</dt><dd>'+factHtml(f,r,v)+'</dd>').join('');
+ const held=r.heldBy.filter(x=>supported(x.ref,r.id)&&readable(x.place)).map(x=>evidence(v,linked(x.place)+' — '+clean(lang(x.value)),x.ref,r.id)).join('');
+ const ties=r.ties.filter(x=>supported(x.ref,r.id)).map(x=>evidence(v,clean(code(v,'ties',x.kind))+' '+linked(x.house||x.entry,x.name),x.ref,r.id,x.status)).join('');
+ const banners=r.bannermen.filter(x=>supported(x.ref,r.id)).map(x=>evidence(v,'<strong>'+clean(lang(x.name))+'</strong> · '+clean(lang(x.rank))+'<p>'+clean(lang(x.text))+'</p>',x.ref,r.id)).join('');
+ return '<div class="fg-detail-meta">'+(rankGroup(r,v)?evidence(v,clean(rankGroup(r,v)),r.rankGroup.ref,r.id):r.type==='family'?'<span class="fg-tag">'+t('Family','Familia')+'</span>':unknown(v))+'<div><strong>'+t('Heir','Heredero')+'</strong>'+heirHtml(r,v)+'</div></div>'+
+ panel(t('Family and kinship','Familia y parentesco'),familyHtml(r,v),true)+
+ panel(t('House facts','Datos de la casa'),'<dl class="fg-facts">'+facts+'</dl>')+
+ panel(t('Places that name this house as holder','Lugares que nombran a esta casa como titular'),held||unknown(v))+
+ panel(t('Ties and bannermen','Vínculos y vasallos'),'<h4>'+t('Ties','Vínculos')+'</h4>'+(ties||unknown(v))+'<h4>'+t('Bannermen','Vasallos')+'</h4>'+(banners||unknown(v)))+
+ panel(t('Rumours','Rumores'),rumorsHtml(r,v))+
+ panel(t('Not recorded in the Atlas','Sin registrar en el Atlas'),r.unknown.length?'<ul>'+r.unknown.map(k=>'<li>'+clean(labelFor(k))+' · '+unknown(v)+sources(r.id,r.id)+'</li>').join('')+'</ul>':'<p>'+t('No gaps listed by the dataset for this record.','El dataset no enumera lagunas para este registro.')+'</p>')
+}
+function blockHtml(r,b,v){
+ if(!b||!supported(b.source,r.id))return unknown(v);
+ const stats=[['Size / type','Tamaño / tipo',b.size+' · '+b.type],['Challenge rating','Valor de desafío',b.cr?.label],['Armor Class','Clase de armadura',b.ac?.raw],['Hit Points','Puntos de golpe',b.hp?b.hp.average+' ('+b.hp.formula+')':''],['Speed','Velocidad',b.speed?.raw],['Initiative','Iniciativa',b.initiative?.bonus],['Abilities','Características',Object.entries(b.abilities||{}).map(([k,x])=>k.toUpperCase()+' '+x).join(' · ')]];
+ return '<p class="fg-foot">'+clean(t(...v.statNote))+'</p><dl class="fg-facts">'+stats.map(([en,es,value])=>'<dt>'+t(en,es)+'</dt><dd>'+((value!==undefined&&value!==null&&value!=='')?evidence(v,clean(value),b.source,r.id):unknown(v))+'</dd>').join('')+'</dl>'
+}
+function creatureDetail(r,b,v,audit){
+ const details=Object.keys(v.sections).map(k=>'<h4>'+clean(code(v,'sections',k))+'</h4>'+sectionHtml(r,v,k)).join('');
+ const uses=Object.keys(v.uses).map(k=>'<h4>'+clean(code(v,'uses',k))+'</h4>'+useHtml(r,v,k)).join('');
+ const prices=r.prices.filter(x=>supported(x.ref,r.id)).map(x=>factHtml(x,r,v)).join('')+r.pricesInText.filter(x=>supported(x.ref,r.id)).map(x=>evidence(v,clean(lang(x)),x.ref,r.id)).join('')+r.priceNotes.filter(x=>supported(x.source,r.id)).map(x=>evidence(v,clean(x.en),x.source,r.id)).join('');
+ const quote=p=>p==null?t('No quote','Sin cotización'):Array.isArray(p)?p[1]==null?t('From','Desde')+' '+p[0]:p[0]+'–'+p[1]:String(p);
+ const trade=r.tradeGoods.filter(x=>supported(x.source,r.id)).map(x=>evidence(v,'<strong>'+clean(lang(x.name))+'</strong>'+(Array.isArray(x.prices)?'<p>'+x.prices.map((p,i)=>clean(t(['Frontier','Heartland','South','Ice'][i],['Frontera','Corazón','Sur','Hielo'][i]))+': '+clean(quote(p))).join(' · ')+' '+t('Bits','Olas')+'</p>':''),x.source,r.id)).join('');
+ const gaps=(audit.gaps||[]).filter(x=>x.creature===r.id).map(x=>'<li>'+clean(code(v,'gaps',x.gap))+' · '+unknown(v)+sources(r.id,r.id)+'</li>').join('');
+ const discrepancies=(audit.inconsistencies||[]).filter(x=>x.creature===r.id&&(!x.ref||supported(x.ref,r.id))).map(x=>'<li>'+clean(t('Published language versions differ; neither is silently corrected.','Las versiones publicadas en ambos idiomas difieren; ninguna se corrige silenciosamente.'))+sources(x.ref||r.id,r.id)+'</li>').join('');
+ return panel(t('Habitat and places','Hábitat y lugares'),habitatHtml(r,v),true)+panel(t('Keeping and behaviour','Cuidados y comportamiento'),details,true)+panel(t('Documented uses','Usos documentados'),uses)+panel(t('Stat block summary','Resumen del stat block'),blockHtml(r,b,v))+panel(t('Prices and trade','Precios y comercio'),(prices+trade)||unknown(v))+panel(t('Rumours','Rumores'),rumorsHtml(r,v))+panel(t('Data gaps','Lagunas de datos'),gaps?'<ul>'+gaps+'</ul>':'<p>'+t('No gaps listed.','No hay lagunas enumeradas.')+'</p>')+(discrepancies?panel(t('Audit: inconsistencies','Auditoría: inconsistencias'),'<ul>'+discrepancies+'</ul>'):'')
+}
+function draw(host,kind,dataset){
+ const v=dataset.vocab,state=states[kind],creature=kind==='creature',rows=datasetRows(dataset,kind,readable);
+ const select=(id,label,opts)=>'<label>'+clean(label)+'<select data-fg-filter="'+id+'"><option value="">'+t('All','Todos')+'</option>'+opts.map(([val,n])=>'<option value="'+esc(val)+'"'+(state[id]===val?' selected':'')+'>'+clean(n)+'</option>').join('')+'</select></label>';
+ const unique=a=>[...new Set(a.filter(Boolean))];
+ const regions=unique(rows.flatMap(({record:r})=>creature?regionIds(r):[r.region.id].filter(readable)));
+ const reg=regions.map(id=>[id,regionLabel(id)]).sort((a,b)=>a[1].localeCompare(b[1]));
+ if(creature)reg.push(['@all',code(v,'regions','All regions')]);
+ const extra=creature?select('size',t('Size','Tamaño'),Object.keys(v.size).map(s=>[s,code(v,'size',s)]))+select('cr','CR',[['0','0'],['low','⅛–1'],['mid','2–5'],['high','6+'],['unknown',missing()]])+select('use',t('Documented use','Uso documentado'),Object.keys(v.uses).map(k=>[k,code(v,'uses',k)]))+select('product',t('Product','Producto'),unique(rows.flatMap(({record:r})=>r.products.filter(x=>supported(x.refs,r.id)).map(x=>x.material))).map(k=>[k,code(v,'materials',k)])):select('rank',t('Rank group','Grupo de rango'),[...Object.keys(v.rankGroups).map(k=>[k,code(v,'rankGroups',k)]),['@family',t('Family','Familia')],['@unknown',missing()]]);
+ host.innerHTML='<div class="fg-filters"><label>'+t('Search','Buscar')+'<input type="search" data-fg-filter="q" placeholder="'+t('Name or keyword','Nombre o palabra clave')+'" value="'+esc(state.q)+'"></label>'+select('region',t('Region','Región'),reg)+extra+'<button type="button" class="button cream" data-fg-reset>'+t('Reset','Restablecer')+'</button></div><p class="fg-foot">'+(creature?t('Regional filters follow the documented habitat regions. All regions is the Atlas classification, not a claim of presence in every habitat. Uses without a source are not recorded, not prohibited.','Los filtros regionales siguen las regiones del hábitat documentado. Todas las regiones es la clasificación del Atlas, no una afirmación de presencia en todos los hábitats. Los usos sin fuente quedan sin registrar, no prohibidos.'):t('Ranks and family relationships are sourced; a rumour is never treated as a confirmed relationship.','Los rangos y parentescos tienen fuentes; un rumor nunca se trata como parentesco confirmado.'))+'</p><p class="fg-status" role="status"></p><section class="fg-comparison" hidden></section><section class="fg-detail" hidden aria-labelledby="fg-detail-title"></section><div class="fg-grid"></div><p class="fg-foot">'+t('Compare up to three records. Sources open the original Atlas article.','Compara hasta tres registros. Las fuentes abren el artículo original del Atlas.')+'</p>';
+ const grid=host.querySelector('.fg-grid'),comparison=host.querySelector('.fg-comparison'),status=host.querySelector('.fg-status'),detail=host.querySelector('.fg-detail');
+ state.selected=new Set([...state.selected].filter(k=>rows.some(r=>r.key===k)).slice(0,3));
+ if(state.detail&&!rows.some(r=>r.key===state.detail))state.detail=null;
+ function filtered(){return rows.filter(({record:r,block:b})=>{
+  if(state.region&&(creature?(state.region==='@all'?r.region.en!=='All regions':!regionIds(r).includes(state.region)):r.region.id!==state.region))return false;
+  if(creature&&state.size&&b?.size!==state.size)return false;
+  if(creature&&state.cr){const c=b?.cr?.value;const match=state.cr==='unknown'?c==null:state.cr==='0'?c===0:state.cr==='low'?c>0&&c<=1:state.cr==='mid'?c>1&&c<=5:c>5;if(!match)return false}
+  if(creature&&state.use&&!hasUse(r,state.use))return false;
+  if(creature&&state.product&&!r.products.some(x=>x.material===state.product&&supported(x.refs,r.id)))return false;
+  if(!creature&&state.rank){const group=rankGroup(r,v)?r.rankGroup.group:r.type==='family'?'@family':'@unknown';if(group!==state.rank)return false}
+  return !state.q||fold([lang(r.name),r.name.en,r.name.es,b?.name,lang(r.region),...Object.values(r.facts).filter(f=>supported(f.ref,r.id)).map(f=>lang(f.value)),...(creature?[]:r.members.filter(p=>supported(p.refs,r.id)).map(p=>lang(p.fullName||p.name)))].join(' ')).includes(fold(state.q.trim()));
+ })}
+ const stat=(r,value)=>value!==undefined&&value!==null&&value!==''&&r.block&&supported(r.block.source,r.record.id)?evidence(v,clean(value),r.block.source,r.record.id):unknown(v);
+ const fields=creature?[
+ [t('Size','Tamaño'),r=>stat(r,r.block?.size?code(v,'size',r.block.size):null)],[t('Challenge rating','Valor de desafío'),r=>stat(r,r.block?.cr?.label)],[t('Armor Class','Clase de armadura'),r=>stat(r,r.block?.ac?.raw)],[t('Hit Points','Puntos de golpe'),r=>stat(r,r.block?.hp?.average)],[t('Speed','Velocidad'),r=>stat(r,r.block?.speed?.raw)],[t('Habitat','Hábitat'),r=>habitatHtml(r.record,v)],...Object.keys(v.uses).map(k=>[code(v,'uses',k),r=>useHtml(r.record,v,k)])]:
+ [[t('Rank group','Grupo de rango'),r=>rankGroup(r.record,v)?evidence(v,clean(rankGroup(r.record,v)),r.record.rankGroup.ref,r.record.id):unknown(v)],...['rank','head','heir','seat','dominion','holding','motto','sigil','income','fullMuster','warships','allies','rivals'].map(k=>[labelFor(k),r=>k==='heir'?heirHtml(r.record,v):factHtml(r.record.facts[k],r.record,v)])];
+ function showDetail(){
+  const row=rows.find(x=>x.key===state.detail);detail.hidden=!row;if(!row){detail.innerHTML='';return}
+  const r=row.record;detail.innerHTML='<header><div><p class="eyebrow">'+t('SOURCED RECORD','REGISTRO CON FUENTES')+'</p><h2 id="fg-detail-title" tabindex="-1">'+linked(r.id,lang(r.name))+'</h2></div><button type="button" class="adv-copy" data-fg-close>'+t('Close details','Cerrar detalles')+'</button></header>'+(creature?creatureDetail(r,row.block,v,dataset.audit):houseDetail(r,v));
+ }
+ function refresh(){
+  const shown=filtered(),picked=rows.filter(r=>state.selected.has(r.key));
+  status.textContent=shown.length+' / '+rows.length+' '+t('records','registros')+' · '+picked.length+'/3 '+t('selected','seleccionados');
+  comparison.hidden=!picked.length;
+  comparison.innerHTML=picked.length?'<header><h2>'+t('Compare records','Comparar registros')+'</h2><button type="button" class="adv-copy" data-fg-clear>'+t('Clear selection','Limpiar selección')+'</button></header><div class="fg-table" tabindex="0" role="region" aria-label="'+t('Scrollable comparison','Comparación desplazable')+'"><table><thead><tr><th>'+t('Field','Dato')+'</th>'+picked.map(r=>'<th scope="col">'+linked(r.record.id,lang(r.record.name))+(creature&&r.block?.name?'<small>'+clean(r.block.name)+'</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+fields.map(([label,get])=>'<tr><th scope="row">'+clean(label)+'</th>'+picked.map(r=>'<td>'+get(r)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
+  grid.innerHTML=shown.length?shown.map(({key,record:r,block:b})=>{
+   const e=byId[r.id],meta=creature?[b?.size?code(v,'size',b.size):missing(),b?.cr?'CR '+b.cr.label:'']: [rankGroup(r,v)|| (r.type==='family'?t('Family','Familia'):missing()),lang(r.region)];
+   const intro=creature?r.habitat.facts.find(f=>supported(f.ref,r.id)):r.facts.motto;
+   return '<article class="fg-card"><a class="fg-entry" href="#entry/'+esc(r.id)+'">'+thumb(e)+'<div><small>'+clean(meta.filter(Boolean).join(' · '))+'</small><h3>'+clean(lang(r.name))+'</h3>'+(creature&&b?.name&&b.name!==lang(r.name)?'<small>'+clean(b.name)+'</small>':'')+'<p>'+clean(intro&&supported(intro.ref,r.id)?lang(intro.value):lang(r.region))+'</p></div></a>'+
+   '<div class="fg-card-evidence">'+(intro&&supported(intro.ref,r.id)?badge(v)+sources(intro.ref,r.id):unknown(v))+(creature?Object.keys(v.uses).filter(k=>hasUse(r,k)).map(k=>'<span class="fg-tag">'+clean(code(v,'uses',k))+'</span>').join(''):rankGroup(r,v)?sources(r.rankGroup.ref,r.id):'')+'</div>'+
+   '<div class="fg-card-actions"><button type="button" class="adv-copy" data-fg-detail="'+esc(key)+'">'+t(creature?'Field notes':'Family & records',creature?'Notas de campo':'Familia y registros')+'</button><button type="button" class="adv-copy" data-fg-compare="'+esc(key)+'" aria-pressed="'+state.selected.has(key)+'"'+(!state.selected.has(key)&&state.selected.size>=3?' disabled':'')+'>'+ (state.selected.has(key)?t('Selected ✓','Seleccionado ✓'):t('Compare','Comparar'))+'</button>'+(creature&&b?.source?'<button type="button" class="adv-copy" data-fg-block="'+esc(key)+'">'+t('Stat block','Stat block')+'</button>':'')+'</div></article>'
+  }).join(''):'<p>'+t('No records match these filters.','Ningún registro coincide con estos filtros.')+'</p>';
+ }
+ host.addEventListener('input',e=>{if(e.target.dataset.fgFilter!=='q')return;state.q=e.target.value;refresh()});
+ host.addEventListener('change',e=>{const k=e.target.dataset.fgFilter;if(!k||k==='q')return;state[k]=e.target.value;refresh()});
+ host.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-fg-reset')){for(const k of ['q','region','size','cr','rank','use','product'])state[k]='';host.querySelectorAll('[data-fg-filter]').forEach(el=>el.value='');refresh();return}
+  if(b.hasAttribute('data-fg-clear')){state.selected.clear();refresh();host.querySelector('[data-fg-reset]')?.focus();return}
+  if(b.dataset.fgCompare){const key=b.dataset.fgCompare;if(state.selected.has(key))state.selected.delete(key);else if(state.selected.size<3)state.selected.add(key);refresh();[...host.querySelectorAll('[data-fg-compare]')].find(x=>x.dataset.fgCompare===key)?.focus({preventScroll:true});return}
+  if(b.dataset.fgDetail){state.detail=b.dataset.fgDetail;showDetail();detail.querySelector('h2').focus();detail.scrollIntoView({block:'start'});return}
+  if(b.hasAttribute('data-fg-close')){const key=state.detail;state.detail=null;showDetail();[...host.querySelectorAll('[data-fg-detail]')].find(x=>x.dataset.fgDetail===key)?.focus();return}
+  if(b.dataset.fgBlock){const r=rows.find(x=>x.key===b.dataset.fgBlock);if(!r||!readable(r.record.id)||!r.block?.source)return;const m=/^statblocks\.json#([^/]+)\/(\d+)$/.exec(r.block.source);if(!m||!readable(m[1]))return;b.disabled=true;
+   try{const data=await loadRawBlocks(),raw=data[m[1]]?.[Number(m[2])];if(host.isConnected&&readable(r.record.id)&&raw&&raw.name===r.block.name)window.KalvatarStatblocks?.show([raw],b);else if(host.isConnected)status.textContent=t('The full stat block is unavailable. Open the original article.','El stat block completo no está disponible. Abre el artículo original.')}
+   catch{if(host.isConnected)status.textContent=t('Could not load the full stat block.','No se pudo cargar el stat block completo.')}finally{b.disabled=false}
+  }
+ });
+ refresh();showDetail()
+}
 function shell(kind){
  const creature=kind==='creature',title=creature?t('Bestiary field guide','Guía de campo del bestiario'):t('Ledger of noble houses','Registro de casas nobles');
  setNavigation(kind);document.title=title+' | Kalvatar';
  document.querySelector('#breadcrumb').innerHTML='<a href="#">'+t('The world','El mundo')+'</a><span>/</span><a href="#category/'+kind+'">'+t(creature?'Beasts & companions':'Noble houses',creature?'Bestias y compañeros':'Casas nobles')+'</a><span>/</span>'+esc(title);
  document.querySelector('#content').innerHTML='<div class="content-wrap fg-page"><div class="page-intro"><p class="eyebrow">'+t('THE ILLUSTRATED ATLAS / FIELD REFERENCE','EL ATLAS ILUSTRADO / CONSULTA DE CAMPO')+'</p><h1 class="atlas-cartela">'+esc(title)+'</h1><p>'+t(creature?'Find, filter and compare creatures using the published 2024 stat blocks and habitat records.':'Compare the documented holdings, rulers and political ties of the houses. Nothing is inferred from surnames.',creature?'Busca, filtra y compara criaturas mediante sus stat blocks de 2024 y hábitats publicados.':'Compara dominios, gobernantes y vínculos políticos documentados. No se deduce parentesco a partir de apellidos.')+'</p></div><div class="fg-nav"><a class="button cream" href="#category/'+kind+'">‹ '+t('Article catalogue','Catálogo de entradas')+'</a><a class="button cream" href="'+(creature?'#adventurers/encounters':'#entry/noble-houses')+'">'+t(creature?'Encounter generator':'About the noble houses',creature?'Generador de encuentros':'Sobre las casas nobles')+' ↗</a></div><div id="fg-body"><p role="status">'+t('Loading records…','Cargando registros…')+'</p></div></div>';
  return document.querySelector('#fg-body');
-}
-function render(kind){
- const host=shell(kind);
- if(kind==='houses'){draw(host,kind,entries.filter(e=>e.category==='houses'&&readable(e.id)).map(entry=>({key:entry.id,entry})));return}
- load().then(b=>{if(host.isConnected&&location.hash==='#bestiary')draw(host,kind,creatureRows(entries,b,readable))}).catch(()=>{if(host.isConnected)host.innerHTML='<p>'+t('Stat blocks could not load. Open the catalogue or reload the page.','No se pudieron cargar los stat blocks. Abre el catálogo o recarga la página.')+'</p><a href="#category/creature">'+t('Open catalogue','Abrir catálogo')+'</a>'});
-}
-function draw(host,kind,rows){
- const state=states[kind],creature=kind==='creature', fields=creature?creatureFields.map(([id,en,es,get])=>({id,label:t(en,es),get})):houseFields.map(([id,en,es,labels])=>({id,label:t(en,es),get:r=>fact(r.entry,labels)}));
- const select=(id,label,opts)=>'<label>'+label+'<select data-fg-filter="'+id+'"><option value="">'+t('All','Todos')+'</option>'+opts.map(([v,n])=>'<option value="'+esc(v)+'"'+(state[id]===v?' selected':'')+'>'+clean(n)+'</option>').join('')+'</select></label>';
- const unique=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b)).map(x=>[x,x]);
- const reg=unique(rows.map(r=>r.entry.region));
- const extra=creature?select('size',t('Size','Tamaño'),Object.keys(sizes).map(s=>[s,sizeLabel(s)]))+select('cr','CR',[['0','0'],['low','⅛–1'],['mid','2–5'],['high','6+'],['unknown',t('Not recorded','Sin registrar')]]):select('rank',t('Rank','Rango'),unique(rows.map(r=>fact(r.entry,['Rank','Rango']))));
- host.innerHTML='<div class="fg-filters"><label>'+t('Search','Buscar')+'<input type="search" data-fg-filter="q" placeholder="'+t('Name or keyword','Nombre o palabra clave')+'" value="'+esc(state.q)+'"></label>'+select('region',t('Region','Región'),reg)+extra+'<button type="button" class="button cream" data-fg-reset>'+t('Reset','Restablecer')+'</button></div><p class="fg-status" role="status"></p><section class="fg-comparison" hidden></section><div class="fg-grid"></div><p class="fg-foot">'+t('Select up to three records to compare. Missing values remain unknown. Original stat block text is in English.','Selecciona hasta tres registros para comparar. Los valores faltantes quedan sin registrar. El texto original de los stat blocks está en inglés.')+'</p>';
- const grid=host.querySelector('.fg-grid'),comparison=host.querySelector('.fg-comparison'),status=host.querySelector('.fg-status');
- state.selected=new Set([...state.selected].filter(k=>rows.some(r=>r.key===k)).slice(0,3));
- function filtered(){return rows.filter(r=>{
-  const e=r.entry,v=creature?cr(r.block)?.value:null;
-  if(state.region&&e.region!==state.region)return false;
-  if(creature&&state.size&&size(r.block)!==state.size)return false;
-  if(creature&&state.cr){const match=state.cr==='unknown'?v==null:state.cr==='0'?v===0:state.cr==='low'?v>0&&v<=1:state.cr==='mid'?v>1&&v<=5:v>5;if(!match)return false}
-  if(!creature&&state.rank&&fact(e,['Rank','Rango'])!==state.rank)return false;
-  return !state.q||fold([e.title,r.block?.name,e.region,e.summary,...(e.facts||[]).flat()].join(' ')).includes(fold(state.q.trim()));
- })};
- function refresh(){
-  const shown=filtered(),picked=rows.filter(r=>state.selected.has(r.key));
-  status.textContent=shown.length+' / '+rows.length+' '+t('records','registros')+' · '+picked.length+'/3 '+t('selected','seleccionados');
-  comparison.hidden=!picked.length;
-  comparison.innerHTML=picked.length?'<header><h2>'+t('Compare records','Comparar registros')+'</h2><button type="button" class="adv-copy" data-fg-clear>'+t('Clear selection','Limpiar selección')+'</button></header><div class="fg-table"><table><thead><tr><th>'+t('Field','Dato')+'</th>'+picked.map(r=>'<th>'+entryLink(r.entry)+(creature&&r.block.name?'<small>'+clean(r.block.name)+'</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+fields.map(f=>'<tr><th scope="row">'+f.label+'</th>'+picked.map(r=>'<td>'+clean(f.get(r)||missing())+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
-  grid.innerHTML=shown.length?shown.map(r=>{const e=r.entry,b=r.block,meta=creature?[sizeLabel(size(b)),cr(b)?'CR '+cr(b).label:'']: [fact(e,['Rank','Rango']),e.region];return '<article class="fg-card"><a class="fg-entry" href="#entry/'+esc(e.id)+'">'+thumb(e)+'<div><small>'+clean(meta.filter(Boolean).join(' · '))+'</small><h3>'+clean(e.title)+'</h3>'+(creature&&b.name&&b.name!==e.title?'<small>'+clean(b.name)+'</small>':'')+'<p>'+clean(creature?fact(e,['Found in','Dónde se encuentra','Habitat','Hábitat'])||e.region:fact(e,['Motto','Lema'])||e.summary)+'</p></div></a><div class="fg-card-actions"><button type="button" class="adv-copy" data-fg-compare="'+esc(r.key)+'" aria-pressed="'+state.selected.has(r.key)+'"'+(!state.selected.has(r.key)&&state.selected.size>=3?' disabled':'')+'>'+ (state.selected.has(r.key)?t('Selected ✓','Seleccionado ✓'):t('Compare','Comparar'))+'</button>'+(creature&&b.name?'<button type="button" class="adv-copy" data-fg-block="'+esc(r.key)+'">'+t('Stat block','Stat block')+'</button>':'')+'</div></article>'}).join(''):'<p>'+t('No records match these filters.','Ningún registro coincide con estos filtros.')+'</p>';
- }
- host.addEventListener('input',e=>{const k=e.target.dataset.fgFilter;if(!k||k!=='q')return;state[k]=e.target.value;refresh()});
- host.addEventListener('change',e=>{const k=e.target.dataset.fgFilter;if(!k||k==='q')return;state[k]=e.target.value;refresh()});
- host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-fg-reset')){for(const k of ['q','region','size','cr','rank'])state[k]='';host.querySelectorAll('[data-fg-filter]').forEach(el=>el.value='');refresh();return}
-  if(b.hasAttribute('data-fg-clear')){state.selected.clear();refresh();return}
-  if(b.dataset.fgCompare){const key=b.dataset.fgCompare;if(state.selected.has(key))state.selected.delete(key);else if(state.selected.size<3)state.selected.add(key);refresh();[...host.querySelectorAll('[data-fg-compare]')].find(x=>x.dataset.fgCompare===key)?.focus({preventScroll:true});return}
-  if(b.dataset.fgBlock){const r=rows.find(x=>x.key===b.dataset.fgBlock);if(r&&readable(r.entry.id)&&r.block.name)window.KalvatarStatblocks?.show([r.block],b)}
- });
- refresh();
 }
 const miniCards=[
  ['#atlas','goldwind','Chart the islands','Cartografía las islas','Maps and regional exploration','Mapas y exploración regional'],
@@ -98,5 +190,5 @@ function mount(view,parts){
   target.insertAdjacentHTML('afterend','<section class="fg-home"><h2>'+t('Explore the living world','Explora el mundo vivo')+'</h2><div class="fg-mini-grid">'+miniCards.map(mini).join('')+'</div></section>');
  }
 }
-return {render,mount,creatureRows,cr,size,fact};
+return {render,mount,datasetRows,sourceId,visibleRefs,hasUse};
 })();
