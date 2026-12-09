@@ -42,7 +42,7 @@ window.KalvatarFieldkit=(()=>{
  function writeNotes(n){try{localStorage.setItem(key,JSON.stringify(n));return true}catch{return false}}
  function generate(id,ctx,api){
   const {region,port,risk}=ctx,ri=regions.indexOf(region);
-  const loc=P(port?.name||api.regionName(region),port?.nameEs||api.regionName(region));
+  const loc=port?P(port.name,port.nameEs):api.regionPair(region);
   const card=(title,rows,links=[])=>({title,rows:[[P('Location','Lugar'),loc],...rows],links});
   const contract=()=>{const j=pick(jobs),n=Number(risk)||1;
    return card(j[0],[[P('Client','Cliente'),pick(clients)],[P('Terms','Condiciones'),j[1]],[P('Proposed reward','Paga propuesta'),P(roll(20,40)*n+' Tides','')],[P('Deadline','Plazo'),P(roll(3,14)+' days','')],[P('Complication','Complicación'),pick(snags)],[P('Travel conditions','Condiciones de viaje'),pick(weather[region])]],port?[port.id]:[])};
@@ -54,7 +54,7 @@ window.KalvatarFieldkit=(()=>{
   if(id==='market-stalls'){
    const choices=shops.filter(s=>goods.some(g=>s[1].includes(g.kind))),shop=ctx.shop==='any'?pick(choices):shops[Number(ctx.shop)];
    if(!shop)return [];
-   return [card(shop[0],[[P('Stock','Inventario'),P('Illustrative quantities; documented unit prices only.','Cantidades orientativas; solo precios unitarios documentados.')],...sample(goods.filter(g=>shop[1].includes(g.kind)),6).map(g=>[g.name,api.pricePair(g.prices[ri])]),[P('Market condition','Condición del mercado'),pick([P('A small delivery has just arrived.','Acaba de llegar un pequeño envío.'),P('The seller is taking orders for the next sailing.','El vendedor acepta pedidos para la próxima salida.'),P('Several buyers are comparing prices.','Varios compradores comparan precios.')])]],port?[port.id]:[])];
+   return [card(shop[0],[[P('Stock','Inventario'),P('Sample inventory; documented unit prices only.','Inventario de ejemplo; solo precios unitarios documentados.')],...sample(goods.filter(g=>shop[1].includes(g.kind)),6).map(g=>[g.name,api.pricePair(g.prices[ri])]),[P('Market condition','Condición del mercado'),pick([P('A small delivery has just arrived.','Acaba de llegar un pequeño envío.'),P('The seller is taking orders for the next sailing.','El vendedor acepta pedidos para la próxima salida.'),P('Several buyers are comparing prices.','Varios compradores comparan precios.')])]],port?[port.id]:[])];
   }
   if(id==='trade-opportunities'){
    const dest=regions.indexOf(ctx.destination);if(dest<0||dest===ri)return [];
@@ -72,7 +72,7 @@ window.KalvatarFieldkit=(()=>{
   const root=()=>document.querySelector('#fieldkit');
   const status=msg=>{const e=root()?.querySelector('[data-status]');if(e)e.textContent=msg};
   const portOptions=()=>data.travel.ports.filter(p=>p.kind!=='hidden'&&canSee(p.id)&&p.region===data.regions[s.region].name).map(p=>[p.id,titleOf(p.id)]);
-  function portContext(){const p=data.travel.ports.find(p=>p.id===s.port&&portOptions().some(x=>x[0]===p.id));return p?{id:p.id,name:titleOf(p.id),nameEs:titleOf(p.id)}:null}
+  function portContext(){const p=data.travel.ports.find(p=>p.id===s.port&&portOptions().some(x=>x[0]===p.id));return p?{id:p.id,name:api.portPair(p.id)[0],nameEs:api.portPair(p.id)[1]}:null}
   function renderCards(cards,notebook=false){
    return cards.length?cards.map((c,i)=>'<article class="adv-sheet fk-card"><header><p class="adv-sheet-kicker">'+tr('Generated field note','Nota de campo generada')+'</p><h3 class="adv-sheet-name">'+h(l(c.title))+'</h3></header><dl>'+c.rows.map(([k,v])=>'<div class="adv-row"><dt>'+h(l(k))+'</dt><dd>'+h(l(v))+'</dd></div>').join('')+'</dl>'+(c.links?.length?'<p class="adv-note">'+c.links.filter(canSee).map(x=>linkTo(x)).join(' · ')+'</p>':'')+'<div class="pack-actions"><button type="button" class="adv-copy" data-copy="'+i+'">'+tr('Copy','Copiar')+'</button><button type="button" class="adv-copy" data-save="'+i+'">'+(notebook?tr('Remove','Quitar'):tr('Save to notebook','Guardar en cuaderno'))+'</button></div></article>').join(''):'<p class="adv-empty">'+tr(notebook?'No saved notes yet.':'No matching results with documented prices.',notebook?'Todavía no hay notas guardadas.':'No hay resultados que coincidan con precios documentados.')+'</p>';
   }
