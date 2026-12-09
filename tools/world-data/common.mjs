@@ -68,7 +68,7 @@ export const sectionIndex = (id, title) => byId[id].sections.findIndex(s => s.ti
 
 // Quotes from a Rumors section: “text” (teller).
 export function splitRumor(s) {
-  const m = plain(s).match(/^[“"](.+?)[”"]\s*\((.+)\)\s*$/);
+  const m = plain(s).match(/^[“"«](.+?)[”"»]\.?\s*\((.+?)\.?\)\.?\s*$/);
   return m ? { text: m[1], teller: m[2] } : { text: plain(s), teller: null };
 }
 

@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { buildAll } from '../tools/world-data/all.mjs';
 import { byId, es, plain } from '../tools/world-data/common.mjs';
+import { textAt, pointersIn, fold, halfTranslated, secretRuns } from '../tools/world-data/check-helpers.mjs';
 
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const data = JSON.parse(read('data/houses.json'));
@@ -16,21 +17,8 @@ const check = (ok, message, detail = []) => {
 const fresh = buildAll()['houses.json'];
 check(JSON.stringify(fresh) === JSON.stringify(data), 'data/houses.json is up to date (run node tools/world-data/build.mjs)');
 
-// Resolve a pointer like "house-faust#/sections/7/paragraphs/5" or "#/facts/3" in both languages.
-const text = (ptr, lang) => {
-  const m = ptr.match(/^([a-z0-9-]+)#\/(facts\/(\d+)|sections\/(\d+)(?:\/(paragraphs|list)\/(\d+))?)$/);
-  if (!m) return null;
-  const e = lang === 'en' ? byId[m[1]] : es[m[1]];
-  if (!e) return null;
-  if (m[3] != null) { const f = e.facts?.[+m[3]]; return f ? plain(f[0] + ': ' + f[1]) : null; }
-  const s = e.sections?.[+m[4]];
-  if (!s || /^Game Master/.test(byId[m[1]].sections[+m[4]].title)) return null;
-  if (!m[5]) return plain([...(s.paragraphs || []), ...(s.list || [])].join(' '));
-  const v = s[m[5]]?.[+m[6]];
-  return v == null ? null : plain(v);
-};
-const pointers = [];
-JSON.stringify(data, (k, v) => { if (typeof v === 'string' && /^[a-z0-9-]+#\//.test(v)) pointers.push(v); return v; });
+const text = textAt;
+const pointers = pointersIn(data);
 const bad = pointers.filter(p => text(p, 'en') == null || text(p, 'es') == null);
 check(!bad.length, `all ${pointers.length} references point to readable text in English and Spanish`, bad);
 
@@ -38,7 +26,6 @@ const houses = data.houses;
 check(houses.length === 21, `21 houses (20 noble houses and the Wingate family): ${houses.length}`);
 check(houses.filter(h => h.type === 'noble').every(h => h.rankGroup), 'every noble house has its rank group from The Noble Houses overview');
 
-const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const has = (t, n) => fold(t).includes(fold(n));
 const miss = [], missEs = [], titles = [];
 for (const h of houses) for (const m of h.members) {
@@ -93,36 +80,13 @@ const lucan = members['house-silverthorn/lucan'];
 check(lucan && lucan.entry === null && members['house-alastor/lucan'].entry === 'lucan-alastor', 'Lucan of Silverthorn is not linked to Lucan Alastor');
 
 // Every bilingual value has both languages.
-const half = [];
-JSON.stringify(data, function (k, v) {
-  if (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v && 'es' in v && k !== 'about') {
-    if ((v.en == null) !== (v.es == null) || (typeof v.en === 'string' && !v.en.trim()) !== (typeof v.es === 'string' && !v.es.trim())) half.push(`${k}: ${JSON.stringify(v).slice(0, 90)}`);
-  }
-  return v;
-});
+const half = halfTranslated(data);
 check(!half.length, 'every value with English has its Spanish, and the other way round', half);
 
-// Nothing from the Game Master's secrets: no run of eight words from a secret appears in the data.
-const secrets = [];
-for (const e of Object.values(byId)) for (const s of e.sections) if (s.secret) {
-  try { const x = JSON.parse(Buffer.from(s.secret, 'base64').toString('utf8')); secrets.push(...[...(x.paragraphs || []), ...(x.list || [])].map(plain)); } catch {}
-}
-for (const e of Object.values(es)) for (const s of e.sections || []) if (s.secret) {
-  try { const x = JSON.parse(Buffer.from(s.secret, 'base64').toString('utf8')); secrets.push(...[...(x.paragraphs || []), ...(x.list || [])].map(plain)); } catch {}
-}
-const shingle = (list, set) => { for (const p of list) { const w = fold(p).replace(/[^\p{L}\p{N}' ]/gu, ' ').split(/\s+/).filter(Boolean); for (let i = 0; i + 8 <= w.length; i++) set.add(w.slice(i, i + 8).join(' ')); } return set; };
-const shingles = shingle(secrets, new Set());
-// Secrets sometimes repeat a rumour that is already public; only text found nowhere else counts.
-const visible = [];
-for (const e of [...Object.values(byId), ...Object.values(es)]) { for (const s of e.sections || []) visible.push(...(s.paragraphs || []), ...(s.list || [])); for (const f of e.facts || []) visible.push(f.join(' ')); }
-for (const f of ['rumors.json', 'rumors_es.json']) for (const r of JSON.parse(read(f))) visible.push(r.text);
-const open = shingle(visible.map(plain), new Set());
-for (const s of open) shingles.delete(s);
-const words = [];
-JSON.stringify(data.houses, (k, v) => { if (typeof v === 'string') words.push(...fold(v).replace(/[^\p{L}\p{N}' ]/gu, ' ').split(/\s+/).filter(Boolean), '|'); return v; });
-const leaks = [];
-for (let i = 0; i + 8 <= words.length; i++) { const s = words.slice(i, i + 8).join(' '); if (!s.includes('|') && shingles.has(s)) leaks.push(s); }
-check(secrets.length > 0 && !leaks.length, `no Game Master secret text in the data (${secrets.length} secret passages compared)`, leaks);
+// Nothing from the Game Master's secrets: no run of eight words from a secret appears in the data,
+// unless the same words are also published (secrets sometimes repeat a public rumour).
+const { compared, leaks } = secretRuns(data.houses);
+check(compared > 0 && !leaks.length, `no Game Master secret text in the data (${compared} secret passages compared)`, leaks);
 
 console.log(failures ? `\n${failures} check(s) failed.` : '\nAll checks passed.');
 process.exit(failures ? 1 : 0);
