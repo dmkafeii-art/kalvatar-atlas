@@ -353,7 +353,7 @@ function renderArticle(id){
    const target=quick.querySelector('[data-quick-passage]');
    if(!quick.isConnected||!window.Adventurers.hasPort(e.id))return;
    target.hidden=false;
-   target.innerHTML=`<a class="quick-action" href="#adventurers/travel?from=${e.id}">${Pack2.text('Plan a passage from here','Planear una travesía desde aquí')}</a>`;
+   target.innerHTML=`<a class="quick-action" href="#adventurers/travel?from=${esc(e.id)}">${Pack2.text('Plan a passage from here','Planear una travesía desde aquí')}</a>` + (window.Adventurers.hasPublicPort(e.id) ? `<a class="quick-action" href="#adventurers/contracts?port=${esc(e.id)}">${Pack2.text('Find local contracts','Buscar contratos locales')}</a><a class="quick-action" href="#adventurers/notice-board?port=${esc(e.id)}">${Pack2.text('Generate a notice board','Generar un tablón de anuncios')}</a><a class="quick-action" href="#adventurers/market-stalls?port=${esc(e.id)}">${Pack2.text('Explore local market stalls','Explorar puestos del mercado')}</a>` : '');
   });
  }
  $('#save-article').addEventListener('click',()=>{const present=saved.has(e.id);if(present)saved.delete(e.id);else saved.add(e.id);saveList();const b=$('#save-article');b.classList.toggle('saved',!present);b.setAttribute('aria-pressed',String(!present));b.innerHTML=`<span aria-hidden="true">${!present?'◆':'◇'}</span>${!present?'Saved to reading list':'Save for later'}`;toast(readingStorage?(present?'Removed from your reading list.':'Saved for your next visit.'):'Saved for this visit. This browser could not keep the reading list.')});
