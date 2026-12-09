@@ -5560,7 +5560,8 @@
    "hunter-companies",
    "patches",
    "ranking-cards",
-   "inkers-circle"
+   "inkers-circle",
+   "cord-and-bells"
   ],
   "illustration": {
    "src": "assets/powers/hunters-painterly-v1-960.webp",
@@ -49887,7 +49888,7 @@
    ],
    [
     "Bells",
-    "five in each rank, a thousand Orsals each"
+    "five in each rank, from 1,000 to 23,000 Orsals"
    ],
    [
     "A bell needs",
@@ -49934,7 +49935,7 @@
    {
     "title": "Filling the cord",
     "paragraphs": [
-     "A bell is a thousand Orsals in the company’s cord-count, the column the Chronicler keeps beside its line in the Ledger. Three things fill it, and a bell rings only when all three have gone into it, each at least a tenth of it: no company can buy a bell, work one up alone, or tax its own members up the cord."
+     "Bells are counted in Orsals, in the company’s cord-count, the column the Chronicler keeps beside its line in the Ledger. The first bell is a thousand Orsals, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder). Three things fill a bell, and it rings only when all three have gone into it, each at least a fifth of it: no company can buy a bell, work one up alone, or tax its own members up the cord. Beyond the fifths, any mix will do."
     ],
     "list": [
      "**Deeds.** The pay of every contract the company keeps counts in full: a contract worth fifty Orsals puts fifty on the count. The company keeps the money; the count only measures the work. A Bronze company hunting goat-killers fills its cord slowly, and a Gold company that brings down a four-hundred-Orsal monster hears its bells come by the season.",
@@ -50095,7 +50096,8 @@
    "iron",
    "ranking-cards",
    "inkers-circle",
-   "house-wingate"
+   "house-wingate",
+   "cord-and-bells"
   ],
   "aliases": [
    "company",
@@ -66497,6 +66499,231 @@
    "black-harbor",
    "kohr-imperium",
    "mercantile-congress"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "cord-and-bells",
+  "title": "The Cord and the Bells",
+  "category": "power",
+  "region": "All regions",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "How a company rises, and what it earns on the way",
+  "summary": "The ladder of the Hunters’ companies: bells filled with contract pay, the members’ share and gifts; the Rising from rank to rank; and the privileges a company chooses, one for every bell on its cord.",
+  "epigraph": {
+   "quote": "Count their bells before you count their swords.",
+   "by": "a Lodge Contract-Master, to a client"
+  },
+  "facts": [
+   [
+    "A bell",
+    "deeds, the share of the cord, and gifts"
+   ],
+   [
+    "Each source",
+    "at least a fifth of every bell"
+   ],
+   [
+    "The first bell",
+    "1,000 Orsals"
+   ],
+   [
+    "The last gold bell",
+    "23,000 Orsals"
+   ],
+   [
+    "Every bell",
+    "one privilege, the company’s choice"
+   ],
+   [
+    "Lost",
+    "by disgrace, cut in front of the Lodge"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The price of a bell",
+    "paragraphs": [
+     "Every bell costs a quarter more than the one before it, rounded the way the Chroniclers like their sums. A new company rings its first bronze bell for a thousand Orsals. The first silver bell and the first gold bell are the bells of the Rising: a company fills them only when most of its Hunters hold that rank, and when one rings, the old bells come off the cord.",
+     "A company that has rung every bell on the ladder has filled 111,250 Orsals into its count. Fewer than a dozen companies in the islands ever have, and every one of them is older than its oldest member."
+    ],
+    "table": {
+     "caption": "The price of each bell, in Orsals",
+     "headers": [
+      "Rank",
+      "1st",
+      "2nd",
+      "3rd",
+      "4th",
+      "5th"
+     ],
+     "rows": [
+      [
+       "Bronze",
+       "1,000",
+       "1,250",
+       "1,500",
+       "2,000",
+       "2,500"
+      ],
+      [
+       "Silver",
+       "3,000",
+       "4,000",
+       "5,000",
+       "6,000",
+       "7,500"
+      ],
+      [
+       "Gold",
+       "9,500",
+       "12,000",
+       "15,000",
+       "18,000",
+       "23,000"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Filling a bell",
+    "paragraphs": [
+     "Three things fill a bell: deeds (the full pay of every contract the company keeps), the share of the cord (what its members pay into its chest), and gifts (donations in coin or in kind, sponsors’ purses among them). Each of the three must carry at least a fifth of every bell. Beyond that, the company fills it however it likes.",
+     "So a Bronze company with two bells needs fifteen hundred Orsals for its third, and at least three hundred of them from each source. It brings down a river-drake for nine hundred, its members pay three hundred into the chest over the season, and a chandler who wants his mark under their colors gives three hundred more. The Chronicler weighs it, and the bell rings."
+    ]
+   },
+   {
+    "title": "Privileges",
+    "paragraphs": [
+     "Every bell gives the company one privilege, chosen by its captain and written in the Ledger beside the bell. A privilege with levels can be taken again with a later bell, one level at a time. A company that has a bell cut loses the privilege that bell paid for."
+    ],
+    "list": [
+     "**Ledger Credit** (three levels). The Lodge lends the company up to 100, 250, or 500 Orsals, at the Lodge’s tithe for interest.",
+     "**The Quartermaster’s Favor** (three levels). 5, 10, or 15 percent off at the Lodge’s Quartermaster. With a Hunter’s own discount it never goes past a quarter.",
+     "**Bunks** (three levels). A free bed and the mess at any Lodge, for two, four, or eight members at once.",
+     "**First Look.** The company sees the board’s new contracts a day before they are posted.",
+     "**The Chest.** A locked chest in the company’s Lodge that every member can leave things in and take things from. The Chronicler keeps the list of keys.",
+     "**A Longer Line** (three levels). A company’s line holds twelve names, hands included. Each level adds six.",
+     "**Battle Orders** (Silver and up). Once per fight, as a bonus action, the captain gives an order: every ally who can hear gains +1 to attack rolls or to saving throws, the captain’s choice, until the end of their next turn.",
+     "**Trained Hands** (Silver and up). The company’s hands add +1 to checks with the tools of their post.",
+     "**The Company Surgeon.** Once per adventure, after a fight, one member regains Hit Points as if *cure wounds* had been cast on them.",
+     "**Known Colors** (two levels). +1, then +2, to Charisma (Persuasion) checks with the Lodge’s clients, and in any port where the company is famous.",
+     "**The Old Memory** (companies of fifty years and more). Once per adventure, a member makes an Intelligence check, with advantage, about something the company has seen in its years.",
+     "**A Hall** (Silver and up). The right to keep a hall in the company’s port, with the rooms listed under The hall.",
+     "**The Call** (Gold, fifth bell only). The captain pulls the company’s cord in its Lodge, and every member’s sigil hums, wherever they are. They know who is calling, and from which Lodge."
+    ]
+   },
+   {
+    "title": "What the rank brings",
+    "paragraphs": [
+     "Some things come with the rank itself, whatever the bells."
+    ],
+    "list": [
+     "**Bronze.** The open board, and Lodge bunks at cost.",
+     "**Silver.** Hands on the line, and a berth for the company’s ship at the Lodge quay.",
+     "**Gold.** Sealed contracts, an iron of the company’s own to give each year, and a Lodge that stands bail for its members."
+    ]
+   },
+   {
+    "title": "The hall",
+    "paragraphs": [
+     "A company with a hall adds rooms to it, one at a time. Each room costs five hundred Orsals and a favor from someone who knows the trade, and each is the company’s for as long as it keeps the hall."
+    ],
+    "list": [
+     "**A forge.** Crafting done there in downtime costs a fifth less.",
+     "**An infirmary.** A member who takes a long rest there regains all their Hit Dice.",
+     "**A map room.** A voyage planned there takes a day less for every week at sea.",
+     "**A companion loft.** Companions kept there learn their tricks in half the time.",
+     "**A training yard.** Learning a tool or a language in downtime there takes a quarter less time.",
+     "**A shrine.** Once per adventure, a member who prayed there before setting out adds 1d4 to one saving throw.",
+     "**A dock.** The company’s ship is berthed and repaired there at cost."
+    ]
+   },
+   {
+    "title": "Posts and titles",
+    "paragraphs": [
+     "The articles create the company’s posts, and each post has a title, a share of the purse, and a rate for the share of the cord. The usual ones are captain, first mate, quartermaster, the company’s chronicler, and the voice who speaks to clients. The old companies keep titles nobody outside them understands: the Grandmother Rope, the Lantern, the One Who Counts to Three."
+    ]
+   },
+   {
+    "title": "Sister lines and rival lines",
+    "paragraphs": [
+     "Two companies can sign a sister line in the Ledger. Sisters share their halls and their Bunks, help each other on contracts, and sell to each other at cost. A company may have three.",
+     "A company can also declare a rival line, and the Chronicler writes that down too. Rivals race for contracts, meet in refereed duels, and earn Ranking points for beating each other. A company may have three of those as well, and some rivalries are eighty years old and nobody remembers why."
+    ]
+   },
+   {
+    "title": "The Taking of the Halls",
+    "paragraphs": [
+     "Every great Lodge port keeps one old hall that no company owns. Every year after the Trials of Ascension, the companies of that port fight for it: a siege with blunted weapons and the Lodge’s own judges, while the whole city bets on the outcome. Whoever holds the hall at sundown keeps it for a year, with the hall’s rent, the coffer in its cellar, the company’s colors on its tower, and a line in the Ledger.",
+     "A company that holds a Taken Hall three years running has a bell rung for it, and the gifts of the city go into the count."
+    ]
+   },
+   {
+    "title": "Losing a bell",
+    "paragraphs": [
+     "A company never falls in rank, but it can lose bells. For a disgrace (breaking the Code, covering for a struck member, failing a company contract in a way the Lodge can’t forgive), a moot of the Lodge can order a bell cut. The Chronicler cuts it from the cord in front of the whole Lodge, the privilege it paid for goes with it, and the loop where it hung stays on the cord."
+    ]
+   },
+   {
+    "title": "The cord",
+    "paragraphs": [
+     "Every company’s cord hangs under its colors in the Lodge where it signed. Old Chroniclers say that when a member dies far away, the cord rings by itself, once, and they get up in the night to see whose it is."
+    ],
+    "list": [
+     "**Company contracts.** Some work is so big the Lodge gives it only to a whole company: escorting a fleet, hunting a Savage Lord’s progeny. It pays like anything else, and it counts.",
+     "**The company’s companion.** Most old companies have one, handed from captain to captain.",
+     "**The company’s card.** The Inkers’ Circle prints a company’s card when it rings its third silver bell."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "Give the company a sheet: its name, colors, rank and bells, the cord-count with its three columns, its privileges, posts, sisters and rivals, and its hall.",
+     "Count the pay of contracts as the company earns it, and ask the players each session what they are paying into the chest.",
+     "A sponsor’s gift is the easiest fifth to fill and the one with the most strings.",
+     "The Taking is a festival arc on its own: bets, sabotage, old rivals, and a siege nobody is supposed to die in."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Gilded Wake’s last bell was mostly its sponsor’s purse. The Lodge weighed it twice.” (a Goldwind Lodge clerk)",
+     "“Our cord rang at midnight. Nobody was dead. Three days later, somebody was.” (a Southhaven Chronicler)",
+     "“The Taken Hall in Varan Port has a coffer in the cellar that nobody has ever opened. Every company that holds it swears they’ll be the one.” (a Varan Port docker)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKldoeSB0aGUgY29yZCByaW5ncy4qKiBFdmVyeSBzaWdpbCBpcyBmb3JnZWQgYXQgdGhlIEdvbGR3aW5kIExvZGdl4oCZcyBmb3JnZSBhbmQgdHVuZWQgd2l0aCBhIHRocmVhZCBvZiBLcnlzdGEsIGFuZCBldmVyeSBjb21wYW554oCZcyBjb3JkIGlzIGJyYWlkZWQgd2l0aCBhIHRocmVhZCBmcm9tIHRoZSBzYW1lIHNwb29sLiBXaGVuIGEgc2lnaWwgZ29lcyBjb2xkLCBpdHMgY29yZCBhbnN3ZXJzLiBUaGUgRm9yZ2UtTWFzdGVyIGNhbiBoZWFyIGV2ZXJ5IGNvcmQgaW4gdGhlIGlzbGFuZHMgYXQgb25jZSwgaWYgaGUgbGlzdGVucywgYW5kIGhlIGhhcyBzdGFydGVkIHRvLiJdfQ=="
+   }
+  ],
+  "related": [
+   "hunter-companies",
+   "hunters",
+   "great-hunter-crews",
+   "patches",
+   "ranking-cards",
+   "inkers-circle",
+   "trials-of-ascension",
+   "iron",
+   "sigil",
+   "coins-and-prices"
+  ],
+  "aliases": [
+   "the cord",
+   "cord-count",
+   "bells of the cord",
+   "the Rising",
+   "the Taking of the Halls",
+   "Taken Hall",
+   "sister line",
+   "rival line",
+   "company privileges"
   ],
   "translations": {
    "es": "complete"

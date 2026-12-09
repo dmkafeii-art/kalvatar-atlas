@@ -5942,6 +5942,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Gilded Wake’s last bell was mostly its sponsor’s purse. The Lodge weighed it twice.",
+      "es": "La última campana de la Estela Dorada fue casi toda la bolsa de su patrocinador. La Logia la pesó dos veces."
+     },
+     "teller": {
+      "en": "a Goldwind Lodge clerk",
+      "es": "un escribiente de la Logia de Ventoro"
+     },
+     "entry": "cord-and-bells",
+     "category": "power",
+     "ref": "cord-and-bells#/sections/11/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Our cord rang at midnight. Nobody was dead. Three days later, somebody was.",
+      "es": "Nuestro cordón sonó a medianoche. No había nadie muerto. Tres días después, sí lo había."
+     },
+     "teller": {
+      "en": "a Southhaven Chronicler",
+      "es": "una Cronista de Puerto Sur"
+     },
+     "entry": "cord-and-bells",
+     "category": "power",
+     "ref": "cord-and-bells#/sections/11/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Taken Hall in Varan Port has a coffer in the cellar that nobody has ever opened. Every company that holds it swears they’ll be the one.",
+      "es": "El Salón Tomado de Puerto Varan tiene en el sótano un cofre que nadie ha abierto nunca. Cada compañía que lo tiene jura que va a ser la que lo abra."
+     },
+     "teller": {
+      "en": "a Varan Port docker",
+      "es": "un estibador de Puerto Varan"
+     },
+     "entry": "cord-and-bells",
+     "category": "power",
+     "ref": "cord-and-bells#/sections/11/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "An imperial deserter came ashore at Black Harbor with the Catechism still sewn into his coat. He wants to sell it, and three different people want to buy it.",
       "es": "Un desertor imperial desembarcó en Puerto Negro con el Catecismo todavía cosido dentro del abrigo. Quiere venderlo, y tres personas distintas lo quieren comprar."
      },
@@ -10360,6 +10402,46 @@
      "entry": "dragons",
      "category": "power",
      "ref": "dragons#/sections/6/list/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Give the company a sheet: its name, colors, rank and bells, the cord-count with its three columns, its privileges, posts, sisters and rivals, and its hall.",
+      "es": "Dale a la compañía una hoja: su nombre, colores, rango y campanas, la cuenta del cordón con sus tres columnas, sus privilegios, puestos, hermanas y rivales, y su salón."
+     },
+     "entry": "cord-and-bells",
+     "category": "power",
+     "ref": "cord-and-bells#/sections/10/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Count the pay of contracts as the company earns it, and ask the players each session what they are paying into the chest.",
+      "es": "Cuenta la paga de los contratos conforme la compañía la gana, y pregúntales a los jugadores cada sesión cuánto están metiendo al cofre."
+     },
+     "entry": "cord-and-bells",
+     "category": "power",
+     "ref": "cord-and-bells#/sections/10/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A sponsor’s gift is the easiest fifth to fill and the one with the most strings.",
+      "es": "El regalo de un patrocinador es la quinta parte más fácil de llenar, y la que trae más hilos."
+     },
+     "entry": "cord-and-bells",
+     "category": "power",
+     "ref": "cord-and-bells#/sections/10/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Taking is a festival arc on its own: bets, sabotage, old rivals, and a siege nobody is supposed to die in.",
+      "es": "La Toma es un arco de festival por sí sola: apuestas, sabotaje, rivales viejos y un asedio en el que se supone que nadie muere."
+     },
+     "entry": "cord-and-bells",
+     "category": "power",
+     "ref": "cord-and-bells#/sections/10/list/3"
     }
    ]
   },
@@ -25563,8 +25645,8 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 600,
-   "hooks": 168
+   "rumors": 603,
+   "hooks": 172
   },
   "northern-frontier": {
    "rumors": 94,

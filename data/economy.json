@@ -19751,13 +19751,13 @@
    "entry": "hunter-companies",
    "kind": "documented",
    "text": {
-    "en": "Bells: five in each rank, a thousand Orsals each",
-    "es": "Campanas: cinco en cada rango, mil Orsales cada una"
+    "en": "Bells: five in each rank, from 1,000 to 23,000 Orsals",
+    "es": "Campanas: cinco en cada rango, de 1,000 a 23,000 Orsales"
    },
    "bits": [
     [
      1000000,
-     1000000
+     23000000
     ]
    ],
    "ref": "hunter-companies#/facts/6"
@@ -19766,9 +19766,10 @@
    "entry": "hunter-companies",
    "kind": "documented",
    "text": {
-    "en": "A bell is a thousand Orsals in the company’s cord-count, the column the Chronicler keeps beside its line in the Ledger.",
-    "es": "Una campana son mil Orsales en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro."
+    "en": "The first bell is a thousand Orsals, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder).",
+    "es": "Las campanas se cuentan en Orsales, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Orsales, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
    },
+   "esScope": "passage",
    "bits": [
     [
      1000000,
@@ -20542,6 +20543,111 @@
     ]
    ],
    "ref": "house-ostrel#/sections/5/paragraphs/0"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "The first bell: 1,000 Orsals",
+    "es": "La primera campana: 1,000 Orsales"
+   },
+   "bits": [
+    [
+     1000000,
+     1000000
+    ]
+   ],
+   "ref": "cord-and-bells#/facts/2"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "The last gold bell: 23,000 Orsals",
+    "es": "La última campana de oro: 23,000 Orsales"
+   },
+   "bits": [
+    [
+     23000000,
+     23000000
+    ]
+   ],
+   "ref": "cord-and-bells#/facts/3"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "A new company rings its first bronze bell for a thousand Orsals.",
+    "es": "Una compañía nueva hace sonar su primera campana de bronce por mil Orsales."
+   },
+   "bits": [
+    [
+     1000000,
+     1000000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/0/paragraphs/0"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "A company that has rung every bell on the ladder has filled 111,250 Orsals into its count.",
+    "es": "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Orsales en su cuenta."
+   },
+   "bits": [
+    [
+     111250000,
+     111250000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/0/paragraphs/1"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "So a Bronze company with two bells needs fifteen hundred Orsals for its third, and at least three hundred of them from each source.",
+    "es": "Así, una compañía de Bronce con dos campanas necesita mil quinientos Orsales para la tercera, y por lo menos trescientos de cada fuente."
+   },
+   "bits": [
+    [
+     100000,
+     100000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "The Lodge lends the company up to 100, 250, or 500 Orsals, at the Lodge’s tithe for interest.",
+    "es": "La Logia le presta a la compañía hasta 100, 250 o 500 Orsales, con el diezmo de la Logia como interés."
+   },
+   "bits": [
+    [
+     500000,
+     500000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/2/list/0"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "Each room costs five hundred Orsals and a favor from someone who knows the trade, and each is the company’s for as long as it keeps the hall.",
+    "es": "Cada cuarto cuesta quinientos Orsales y un favor de alguien que conozca el oficio, y es de la compañía mientras conserve el salón."
+   },
+   "bits": [
+    [
+     100000,
+     100000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/4/paragraphs/0"
   },
   {
    "entry": "kohr-imperium",

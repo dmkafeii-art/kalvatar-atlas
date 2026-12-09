@@ -37,6 +37,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 17 | Original regional soundtrack | **Done: four tracks live (world and Heartland). Other regions use the world playlist until they get their own tracks.** Nova (engine, design), Flare (audio, checks) |
 
+| 22 | Family trees, creature size comparison, mount and companion finder, and political atlas | **Implemented — Nova** (browser checks passed) |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
