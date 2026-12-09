@@ -477,7 +477,7 @@
      "refs": [
       "house-alastor#/facts/6",
       "house-alastor#/sections/7/paragraphs/1",
-      "hyacinth-alastor#/facts/3"
+      "hyacinth-alastor#/facts/6"
      ],
      "text": {
       "en": "Hyacinth. The heir is an occult swordswoman whom the drawing rooms call the Pink Lady: coquettish, coldly calculating, a duelist of real skill, and an heir with an ambition that outruns even being one of the Five. \"They do not kneel for me... yet,\" she said once, at a party, and the salons have repeated it ever since, never to her face. She is Lady Xanthea's only child.",
@@ -931,6 +931,30 @@
      },
      "status": "rumor",
      "ref": "rumors.json#rumor-178"
+    },
+    {
+     "text": {
+      "en": "Getting into the Rose House is easy. Getting out is the trick. And nobody has ever asked what they feed the roses.",
+      "es": "Entrar a la Casa de la Rosa es fácil. Lo difícil es salir. Y nadie ha preguntado nunca con qué abonan las rosas."
+     },
+     "teller": {
+      "en": "a Briarwick ferryman",
+      "es": "un balsero de Zarzal"
+     },
+     "status": "rumor",
+     "ref": "rumors.json#rumor-rose-house-roses"
+    },
+    {
+     "text": {
+      "en": "A contract has been drawn up, witnessed before Nethis, to marry the Pink Lady into House Vol Kaern. They also say she hasn’t signed it. With the Alastors, only the second part matters.",
+      "es": "Ya redactaron un contrato, con Nethis como testigo, para casar a la Dama Rosa con la Casa Vol Kaern. También dicen que ella no lo ha firmado. Con los Alastor, solo importa lo segundo."
+     },
+     "teller": {
+      "en": "a Council clerk",
+      "es": "un escribiente del Consejo"
+     },
+     "status": "rumor",
+     "ref": "rumors.json#rumor-hyacinth-vol-kaern-contract"
     }
    ],
    "friendsAndRivals": "house-alastor#/sections/8",
@@ -8684,6 +8708,30 @@
      },
      "status": "rumor",
      "ref": "rumors.json#rumor-hyacinth-reinhardt-midsummer"
+    },
+    {
+     "text": {
+      "en": "Three young men asked the Pink Lady to dance at the Vanris gala. Since then one has lost his horse, one a fortune at cards and one a front tooth. Nobody has accused her of anything. Nobody would dare.",
+      "es": "Tres jóvenes sacaron a bailar a la Dama Rosa en la gala de los Vanris. Desde entonces, uno perdió su caballo, otro una fortuna a las cartas y el otro un diente de adelante. Nadie la ha acusado de nada. Nadie se atrevería."
+     },
+     "teller": {
+      "en": "a Goldwind tailor",
+      "es": "un sastre de Ventoro"
+     },
+     "status": "rumor",
+     "ref": "rumors.json#rumor-pink-lady-suitors-luck"
+    },
+    {
+     "text": {
+      "en": "The Pink Lady left the Floating Pavilion at dawn, they say, and was home before the gulf woke up. Her hair was perfect. Of course it was.",
+      "es": "La Dama Rosa salió del Pabellón Flotante al amanecer, dicen, y estaba en su casa antes de que el golfo despertara. Tenía el pelo perfecto. Claro que sí."
+     },
+     "teller": {
+      "en": "a Vanris boatman",
+      "es": "un barquero de los Vanris"
+     },
+     "status": "rumor",
+     "ref": "rumors.json#rumor-pink-lady-dawn"
     }
    ],
    "friendsAndRivals": "house-vanris#/sections/8",
@@ -10399,6 +10447,18 @@
      },
      "status": "rumor",
      "ref": "rumors.json#rumor-8"
+    },
+    {
+     "text": {
+      "en": "A contract has been drawn up, witnessed before Nethis, to marry the Pink Lady into House Vol Kaern. They also say she hasn’t signed it. With the Alastors, only the second part matters.",
+      "es": "Ya redactaron un contrato, con Nethis como testigo, para casar a la Dama Rosa con la Casa Vol Kaern. También dicen que ella no lo ha firmado. Con los Alastor, solo importa lo segundo."
+     },
+     "teller": {
+      "en": "a Council clerk",
+      "es": "un escribiente del Consejo"
+     },
+     "status": "rumor",
+     "ref": "rumors.json#rumor-hyacinth-vol-kaern-contract"
     }
    ],
    "friendsAndRivals": "house-vol-kaern#/sections/9",

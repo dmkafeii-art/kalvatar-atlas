@@ -27711,7 +27711,9 @@
    {
     "title": "Una Gala de Pleno Verano",
     "paragraphs": [
-     "En la mascarada de pleno verano del señor Mortimer Vanris, Reinhardt trabaja como seguridad pagada a bordo del [[Pabellón Flotante|Floating Pavilion]], frente a [[Ventoro|Goldwind]]. El relato lo sigue a través de un desaire público, una presentación improvisada a Hyacinth Alastor y una conversación más tranquila en el jardín. Las armas de su hermana y su chaqueta de la Armada teñida de negro siguen con él incluso en el salón de baile."
+     "En la mascarada de pleno verano del señor Mortimer Vanris, Reinhardt trabaja como seguridad pagada a bordo del [[Pabellón Flotante|Floating Pavilion]], frente a [[Ventoro|Goldwind]], contratado tanto para que lo vean en una puerta de los Vanris como para cuidarla. El relato lo sigue a través de un desaire público, una presentación improvisada a Hyacinth Alastor y una conversación más tranquila en el jardín. Las armas de su hermana y su chaqueta de la Armada teñida de negro siguen con él incluso en el salón de baile.",
+     "Antes de la medianoche, el capitán Renzo Marwe, de los Rayos Azules, una compañía de mercenarios del sur, se le presenta y le aconseja que siga cazando en el norte. Durante el brindis desaparece del estudio del señor Mortimer un registro del comercio de los Vanris en el sur. Reinhardt acepta el contrato para encontrarlo, y le corrige el nombre a la dama Cassandra: él es Reinhardt, y los Holst tacharon el resto.",
+     "Su barco, la Ira de la Retribución, está en el astillero dos semanas después de su pelea con el barco negro. Al amanecer, Hyacinth se lo pide. Él tiene una oficina en el puerto de Ventoro."
     ]
    },
    {
@@ -47566,6 +47568,189 @@
   ],
   "title": "Los Cambiantes"
  },
+ "hyacinth-alastor": {
+  "aliases": [
+   "Hyacinth Alastor",
+   "la Dama Rosa",
+   "Dama Rosa"
+  ],
+  "subtitle": "No se arrodillan ante ella, todavía",
+  "summary": "Heredera de la Casa de la Rosa, duelista ocultista y la invitada más difícil de conseguir en cualquier fiesta del Corazón: una joven que sabe que el mundo todavía no se arrodilla ante ella.",
+  "epigraph": {
+   "quote": "No se arrodillan ante mí... todavía.",
+   "by": "Hyacinth Alastor"
+  },
+  "facts": [
+   [
+    "Pueblo",
+    "[[Tiflin|Tiefling]]"
+   ],
+   [
+    "Edad",
+    "20"
+   ],
+   [
+    "Estatura",
+    "1.80 m"
+   ],
+   [
+    "La llaman",
+    "la [[Dama Rosa|Pink Lady]]"
+   ],
+   [
+    "Profesión",
+    "Ocultista, espadachina"
+   ],
+   [
+    "Facción",
+    "La Casa Alastor, la [[Casa de la Rosa|Rose House]]"
+   ],
+   [
+    "Título",
+    "heredera de la Casa Alastor"
+   ],
+   [
+    "Familia",
+    "la Dama Xanthea Alastor, su madre; Ser Merrick de la Rosa Pálida, su padre; el señor Zephyros Alastor, cabeza de la casa, su abuelo"
+   ],
+   [
+    "Sede",
+    "la Casa de la Rosa, en [[Rosamarca|Rosemarch]], frente a [[Ventoro|Goldwind]], al otro lado del golfo"
+   ],
+   [
+    "Patrón",
+    "Nethis, la Palabra Sellada, el dios de su casa"
+   ],
+   [
+    "Tutores",
+    "Valthor y Nemeia Alastor"
+   ],
+   [
+    "Amiga más cercana",
+    "Agari, una sirvienta y emisaria tiflin de la casa"
+   ],
+   [
+    "Montura preferida",
+    "Vesna, una cantocresta rosa y blanca; de cariño, “Wunwun”"
+   ],
+   [
+    "Su favorita",
+    "Dalia, una gran lomogreda rosa de la colección de animales de la Casa de la Rosa"
+   ],
+   [
+    "Le teme a",
+    "el mar, que considera maldito"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Aspecto",
+    "paragraphs": [
+     "Una tiflin excepcionalmente hermosa, alta y delgada, de complexión atlética y piel suave color rosa bebé. Tiene las orejas puntiagudas. Unos cuernitos color lavanda le salen de la frente, y su largo pelo rosa va peinado en una cola de caballo elaborada, con broches y trenzas. Sus ojos hacen juego con sus cuernos, enmarcados por puntitos rojos y pestañas claras y espesas. Su mirada suele ser severa o un poco fastidiada, y solo se suaviza cuando algo la cautiva de verdad. Viste túnicas ajustadas en el rosa y el carmesí hondo de su casa, bordadas con símbolos arcanos, bajo su posesión más preciada: una capa tejida de encantamiento cubierta de cien mariposas que aletean a cada paso. Su espada delgada arrastra un velo fino de sombra.",
+     "Mide cerca de 1.80 m, y su delgada cola rosa dice lo que su cara calla: se mece cuando algo le gusta y se queda inmóvil cuando escucha con atención. En los eventos de sociedad lleva una máscara de mariposa que no oculta nada, ni pretende hacerlo. Se supone que todos sepan exactamente quién está detrás."
+    ]
+   },
+   {
+    "title": "Antecedentes",
+    "paragraphs": [
+     "Hyacinth se crió como la heredera adorada de la Casa Alastor, atendida por una docena de sirvientes y educada por su propia familia, Valthor y Nemeia Alastor. Después de su nacimiento, su madre, la Dama Xanthea, plantó miles de flores rosas cuidadas con esmero alrededor de la finca, y los jardines de la Casa de la Rosa se volvieron un punto de referencia del [[Corazón|Heartland]].",
+     "Aprendió los términos del pacto de la casa como ningún Alastor en generaciones. Como todo niño Alastor, empezó a estudiarlos con Valthor a los diez años, y su abuelo, el señor Zephyros, la nombró su heredera por encima de su propia madre. Nemeia, la alquimista de la casa, camina con ella por los pasillos de la [[Universidad|University]], cosa que no es ningún secreto, piense lo que piense el señor Vanris.",
+     "Su educación juntó el saber, lo oculto y la esgrima. Su padre, Ser Merrick, un renombrado Caballero de la Rosa Pálida que entró a la casa por matrimonio, estaba encantado con su interés por la espada, y su orgullo se volvió inquietud cuando las sombras empezaron a juntarse alrededor de la espada de ella. Sus cuernos color lavanda son los de él. De niña le robó uno de sus saurianos preferidos y anduvo tres días montada en él con tal de no sentarse a oír una sola charla sobre Vanris y Holst.",
+     "Ha recibido deferencia toda la vida, y sabe cuánta de ella se le debe a su nacimiento y no a sus logros. Fuera de la finca quiere hacer suyo ese respeto heredado. Agari, la sirvienta y emisaria tiflin de la casa y su amiga más cercana, es la persona ante la que no tiene que actuar."
+    ]
+   },
+   {
+    "title": "Poderes y habilidades",
+    "paragraphs": [],
+    "list": [
+     "Sombras: le sirven a ella y a nadie más. Las manda a hacer mandados, pelea con ellas, se esconde en ellas, y puede levantar alrededor de una conversación un círculo de sombra del que no sale ni una palabra.",
+     "Maldiciones pequeñas: mala suerte en dosis chicas y duraderas, un caballo perdido, una racha de malas cartas, una pistola que tarda en disparar. Las echa en silencio y las levanta igual de callada.",
+     "Telepatía: habla de mente a mente y lee la superficie de los pensamientos ajenos. Una mente tranquila es para ella una puerta cerrada. Una asustada hace ruido.",
+     "Saber arcano: una comprensión excepcional de las artes arcanas, y conjuros poderosos sacados de su magia innata.",
+     "Esgrima: una duelista formidable de estilo propio, que pelea con una espada hecha a imagen de la de su padre.",
+     "Invocación: llama criaturas y espíritus de otros planos para que peleen por ella o hagan tareas."
+    ]
+   },
+   {
+    "title": "Equipo",
+    "paragraphs": [],
+    "list": [
+     "Espada: hecha a imagen del arma de su padre, engañosamente sencilla y liviana.",
+     "Túnicas: hechas a su medida exacta, en los colores de su casa, bordadas con símbolos arcanos que potencian su magia.",
+     "Bolsa: una bolsa mágica en la que cabe una cantidad sorprendente, útil para componentes de conjuros y otras necesidades.",
+     "Capa tejida de encantamiento: su posesión más preciada, adornada con cien mariposas que se mueven y aletean a cada paso.",
+     "Máscara de mariposa: la lleva a galas y mascaradas, y la reconocen al otro lado de cualquier salón de baile del Corazón."
+    ]
+   },
+   {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Hyacinth creció atendida por una docena de sirvientes y tiene poca práctica en ceder. Sabe exactamente cuánto de su influencia viene de su apellido, incluso cuando lo usa para salirse con la suya. En compañía, puede coquetear mientras le toma la medida a alguien, y va a desafiar a su familia si sus planes se cruzan con los de ella. Con Agari, que sirve a la casa, puede dejar de actuar.",
+     "La buena comida, la música y un jardín sin público pueden llamarle la atención tanto como la intriga de la corte. En la gala de pleno verano escucha con atención a las mujeres que los otros invitados descartan como chismosas, le molesta que la acorralen pretendientes que no quiere, y encuentra lugar para las bromas y la curiosidad cuando puede elegir su propia compañía. Su impaciencia con la ceremonia no le impide saber exactamente cómo usarla.",
+     "Tiene un ingenio rápido y seco, y casi nunca perdona un desaire. Tampoco suele castigarlo en público: el pretendiente que insiste demasiado descubre que la suerte se le vuelve chica y agria por unas semanas, y nadie puede probar nada. Lo único que no puede hacer es mentirle a su familia. Conocen demasiado bien sus mentiras, y ella sabe lo que la casa hace con los traidores."
+    ]
+   },
+   {
+    "title": "Metas",
+    "paragraphs": [],
+    "list": [
+     "Consolidar su poder y su influencia.",
+     "Ganarse el respeto y la admiración que siempre le dieron por derecho de nacimiento.",
+     "Imponerse a medida que se adentra en el mundo, y romper los límites que le impone su linaje noble.",
+     "Ver con sus propios ojos el comercio de Krysta del sur. Para eso necesita un barco, y odia el mar."
+    ]
+   },
+   {
+    "title": "En Kalvatar",
+    "paragraphs": [
+     "La Casa de la Rosa es una de los [[Cinco|the Five]]. Sus colores, el rosa y el carmesí hondo, y su emblema de la rosa negra hacen que la lealtad de Hyacinth se lea de inmediato.",
+     "El lema de la familia es “[[Todo poder tiene un precio|All Power Has a Price]]”. Su ambición propia es ganarse el respeto que siempre recibió por nacimiento. Su tensión con Reinhardt Holst ya es parte de lo que las islas cuentan de las casas.",
+     "Como heredera es una pieza en dos juegos, le guste o no: la Casa de la Rosa sostiene el equilibrio frente al señor Kastan Vol Kaern, que quiere unir las islas bajo su mando, y libra una guerra fría de secretos con la Casa [[Espinaplata|Silverthorn]]."
+    ]
+   },
+   {
+    "title": "Una Gala de Pleno Verano",
+    "paragraphs": [
+     "En la mascarada de pleno verano del señor Mortimer Vanris, a bordo del [[Pabellón Flotante|Floating Pavilion]], Hyacinth llega sin anunciarse, con una máscara de mariposa entre pétalos rosas que flotan, a comer, beber y escuchar. Los anfitriones aprecian mucho que aparezca la Dama Rosa, porque lo hace muy pocas veces. Obliga al señor Mortimer a presentarle como se debe al [[Cazador|Hunter]] Reinhardt Holst, maldice a los pretendientes que la acorralan y se escabulle descalza al jardín, donde la conversación se vuelve algo que ninguno de los dos había planeado.",
+     "A lo largo de la noche oye al señor Mortimer presumir del comercio de los Vanris con la Krysta del sur, y decide verlo por sí misma. El capitán Renzo Marwe, de los Rayos Azules, una compañía de mercenarios del sur, se le presenta y le aconseja quedarse en casa. Durante el brindis desaparece del estudio del señor Mortimer un registro del comercio de los Vanris, y nadie sabe decirle si su propia casa aparece en él.",
+     "Al amanecer le pide a Reinhardt su barco, pone sus términos a la manera de los Alastor, leídos en voz alta de principio a fin, y llega a su casa antes de que salga el sol."
+    ]
+   },
+   {
+    "title": "Los dientespadas rosados",
+    "paragraphs": [
+     "La Casa de la Rosa tiene la colección de saurianos más decadente del archipiélago, y Hyacinth la tiene en sus colores. Una jauría pareja de dientespadas de escamas rosadas, una variedad rara acentuada con alquimia y obscenamente cara, camina a su lado como joyería viva. Son el credo de los Alastor hecho carne: cosas letales vueltas hermosas. La sociedad de Ventoro las envidia, y se mantiene bien lejos de ellas.",
+     "Los dientespadas son el mensaje que le manda al mundo. Dalia, la gran lomogreda rosa, es la que guarda para sí misma."
+    ]
+   },
+   {
+    "title": "Vesna, su cantocresta preferida",
+    "paragraphs": [
+     "Vesna, la apreciada cantocresta rosa y blanca de Hyacinth, fue un regalo de cumpleaños. Hyacinth le dice con cariño “Wunwun”, el nombre de niña que usaba para las cantocrestas imitando sus llamados. El nombre se le quedó, una pequeña huella de la niña que hay debajo de la heredera de la Casa de la Rosa. Montar a Vesna le saca un placer más callado, y la expresión se le suaviza cuando la montura se asienta en su paso de carrera.",
+     "Dalia, la gran lomogreda rosa de su colección de animales, sigue siendo la que más adora. Vesna es la montura con la que sale a cabalgar."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“A Hyacinth Alastor y a Reinhardt Holst los vieron juntos en la Gala de Pleno Verano del señor Vanris. Una conversación casual, dicen. Por supuesto. Los salones ya se preguntan si hay algo más entre la heredera de la Casa de la Rosa y el Holst desheredado.” (susurrado detrás de un abanico de seda)",
+     "“Entrar a la Casa de la Rosa es fácil. Lo difícil es salir. Y nadie ha preguntado nunca con qué abonan las rosas.” (un balsero de Zarzal)",
+     "“Tres jóvenes sacaron a bailar a la Dama Rosa en la gala de los Vanris. Desde entonces, uno perdió su caballo, otro una fortuna a las cartas y el otro un diente de adelante. Nadie la ha acusado de nada. Nadie se atrevería.” (un sastre de Ventoro)",
+     "“Una vez se le soltó uno de sus dientespadas rosados en una fiesta de jardín. La anfitriona no se acuerda de nada. Sus invitados tampoco.” (un lacayo de Ventoro)",
+     "“Los mozos de cuadra juran que le dice ‘Wunwun’ a su cantocresta cuando cree que nadie la oye. El último mozo que lo dijo en voz alta ahora trabaja para la Casa Vanris.” (un muchacho del establo, nervioso)",
+     "“Ya redactaron un contrato, con Nethis como testigo, para casarla con la Casa Vol Kaern. También dicen que ella no lo ha firmado. Con los Alastor, solo importa lo segundo.” (un escribiente del Consejo)",
+     "“La Dama Rosa salió del Pabellón Flotante al amanecer, dicen, y estaba en su casa antes de que el golfo despertara. Tenía el pelo perfecto. Claro que sí.” (un barquero de los Vanris)",
+     "“Un pintor de la gala de los Vanris está vendiendo un lienzo pequeño: un jardín de noche, dos figuras en la hierba, una rosa y una negra. El precio sube cada vez que alguien pregunta.” (un marchante de arte de Ventoro)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIG5vbWJyZSB2ZXJkYWRlcm8uKiogRWwgbm9tYnJlIHZlcmRhZGVybyBkZWwgcGF0csOzbiBlcyBPc3RyYXZldGgsIGVsIEluZnJhc2NyaXRvLCB1biBncmFuIGRpYWJsbyBkZSBsYSBsZXkgeSBlbCBjb250cmF0by4gU29sbyBsYSBjYWJlemEgZGUgbGEgY2FzYSB5IHN1IGhlcmVkZXJvIGxvIHByb251bmNpYW4sIHVuYSB2ZXogY2FkYSB1bm8sIGxhIG5vY2hlIGVuIHF1ZSBlbCBoZXJlZGVybyBsbGVnYSBhIGxhIG1heW9yw61hIGRlIGVkYWQuIEh5YWNpbnRoIGxhIGFsY2FuemEgYSBsb3MgdmVpbnRpw7puIGHDsW9zLCBlbCBhw7FvIHF1ZSB2aWVuZS4gQ3VhbmRvIHNlcGEgZWwgbm9tYnJlIHNlcsOhIHVuYSBkZSBzb2xvIGRvcyBwZXJzb25hcyBjYXBhY2VzIGRlIGF0YXIgYWwgZGlhYmxvIGEgdW4gY29udHJhdG8gaGVjaG8gcG9yIGVsbGFzIG1pc21hcywgeSBlbCBibGFuY28gbcOhcyB2YWxpb3NvIGRlbCBhcmNoaXBpw6lsYWdvLiIsICIqKkxhIHNvbWJyYSBlbiBzdSBlc3BhZGEuKiogRXMgZWwgcGFjdG8gcXVlIGxhIHRvbWEgYW50ZXMgZGUgdGllbXBvLCBhbnRlcyBkZWwgbm9tYnJlLiBWYWx0aG9yIGxvIG5vdMOzLiBObyBzZSBsbyBoYSBkaWNobyBhIHN1IG1hZHJlLiIsICIqKkVsIGNvcmF6w7NuIGRlIHN1IG1hZHJlLioqIEVsIG1hdHJpbW9uaW8gZGUgbGEgRGFtYSBYYW50aGVhIGNvbiBTZXIgTWVycmljayBlcyB1biBjb250cmF0byBjb24gTmV0aGlzIGNvbW8gdGVzdGlnbywgeSBkZXNkZSBoYWNlIHNlaXMgYcOxb3Mgc3UgY29yYXrDs24gbGUgcGVydGVuZWNlIGEgTHlzYW5kcmlhIENhZWx2YXJvbjogdW5hIGJyZWNoYSBxdWUgZWwgcGF0csOzbiBwb2Ryw61hIHZlbmlyIGEgY29icmFyLiIsICIqKlN1IHBhZHJlLioqIFNlciBNZXJyaWNrIHNhYmUgZXhhY3RhbWVudGUgY3XDoWwgZXMgZWwgcHJlY2lvLiBDdWFuZG8gbGxlZ3VlIGxhIG5vY2hlLCBwdWVkZSBxdWUgaW50ZW50ZSBpbXBlZGlybG8sIG8gcXVlIGhhZ2EgdW4gdHJhdG8gcHJvcGlvIHBhcmEgcGFnYXJsbyBlbiBsdWdhciBkZSBlbGxhLiIsICIqKkxvIHF1ZSBsYSByb21wZXLDrWEuKiogRGViYWpvIGRlIHN1IHNvYmVyYmlhIGVzdMOhIGVsIG1pZWRvIGRlIHF1ZSBzaW4gZWwgcGFjdG8gbm8gZXMgbmFkYS4gTG8gw7puaWNvIHF1ZSBubyBzb3BvcnRhcsOtYSBwZXJkZXIgZXMgYSBBZ2FyaSwgbGEgw7puaWNhIHBlcnNvbmEgcXVlIG51bmNhIHNlIGFycm9kaWxsYSBhbnRlIGVsbGEgeSBxdWUgbnVuY2EgdHV2byBxdWUgaGFjZXJsby4iXX0="
+   }
+  ],
+  "title": "Hyacinth Alastor"
+ },
  "warforged": {
   "gloss": "The Warforged",
   "aliases": [
@@ -53304,133 +53489,6 @@
    }
   ],
   "title": "Raya de Plata"
- },
- "hyacinth-alastor": {
-  "aliases": [
-   "Hyacinth Alastor",
-   "la Dama Rosa",
-   "Dama Rosa"
-  ],
-  "subtitle": "No se arrodillan ante ella, todavía",
-  "summary": "Heredera de la Casa de la Rosa, espadachina ocultista, y una joven que sabe que el mundo todavía no se arrodilla ante ella.",
-  "epigraph": {
-   "quote": "No se arrodillan ante mí... todavía.",
-   "by": "Hyacinth Alastor"
-  },
-  "facts": [
-   [
-    "Pueblo",
-    "[[Tiflin|Tiefling]]"
-   ],
-   [
-    "Profesión",
-    "Ocultista, espadachina"
-   ],
-   [
-    "Facción",
-    "La Casa Alastor, la [[Casa de la Rosa|Rose House]]"
-   ],
-   [
-    "Título",
-    "heredera de la Casa Alastor"
-   ],
-   [
-    "Tutores",
-    "Valthor y Nemeia Alastor"
-   ],
-   [
-    "Amiga más cercana",
-    "Agari, una sirvienta y emisaria tiflin de la casa"
-   ],
-   [
-    "Montura preferida",
-    "Vesna, una cantocresta rosa y blanca; de cariño, “Wunwun”"
-   ],
-   [
-    "Su favorita",
-    "Dalia, una gran lomogreda rosa de la colección de animales de la Casa de la Rosa"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Aspecto",
-    "paragraphs": [
-     "Una tiflin excepcionalmente hermosa, alta y delgada, de complexión atlética y piel suave color rosa bebé. Tiene las orejas puntiagudas. Unos cuernitos color lavanda le salen de la frente, y su largo pelo rosa va peinado en una cola de caballo elaborada, con broches y trenzas. Sus ojos hacen juego con sus cuernos, enmarcados por puntitos rojos y pestañas claras y espesas. Su mirada suele ser severa o un poco fastidiada, y solo se suaviza cuando algo la cautiva de verdad. Viste túnicas ajustadas en el rosa y el carmesí hondo de su casa, bordadas con símbolos arcanos, bajo su posesión más preciada: una capa tejida de encantamiento cubierta de cien mariposas que aletean a cada paso. Su espada delgada arrastra un velo fino de sombra."
-    ]
-   },
-   {
-    "title": "Antecedentes",
-    "paragraphs": [
-     "Hyacinth se crió como la heredera adorada de la Casa Alastor, atendida por una docena de sirvientes y educada por Valthor y Nemeia Alastor. Después de su nacimiento, su madre plantó miles de flores rosas cuidadas con esmero alrededor de la finca. Los jardines de la Casa de la Rosa se volvieron un punto de referencia de la región.",
-     "Su educación juntó el saber, lo oculto y la esgrima. Su padre, un guerrero renombrado de los [[Caballeros de la Rosa Pálida|Knights of the Pale Rose]], estaba encantado con su interés por la espada. Su orgullo se volvió inquietud cuando las sombras empezaron a juntarse alrededor de la espada de ella.",
-     "Ha recibido deferencia toda la vida, y sabe cuánta de ella se le debe a su nacimiento y no a sus logros. Fuera de la finca quiere hacer suyo ese respeto heredado. Agari, la sirvienta y emisaria tiflin de la casa y su amiga más cercana, es la persona ante la que no tiene que actuar."
-    ]
-   },
-   {
-    "title": "Poderes y habilidades",
-    "paragraphs": [],
-    "list": [
-     "Saber arcano: una comprensión excepcional de las artes arcanas, y conjuros poderosos sacados de su magia innata.",
-     "Manipulación de sombras: dobla las sombras a su favor, para el sigilo, el ataque o la defensa.",
-     "Esgrima: una duelista formidable de estilo único, que pelea con una espada hecha a imagen de la de su padre.",
-     "Invocación: llama criaturas y espíritus de otros planos para que peleen por ella o hagan tareas.",
-     "Telepatía: habla con los demás de mente a mente, cosa útil para reunir información o coordinar tácticas."
-    ]
-   },
-   {
-    "title": "Equipo",
-    "paragraphs": [],
-    "list": [
-     "Espada: hecha a imagen del arma de su padre, engañosamente sencilla y liviana.",
-     "Túnicas: hechas a su medida exacta, en los colores de su casa, bordadas con símbolos arcanos que potencian su magia.",
-     "Bolsa: una bolsa mágica en la que cabe una cantidad sorprendente, útil para componentes de conjuros y otras necesidades.",
-     "Capa tejida de encantamiento: su posesión más preciada, adornada con cien mariposas que se mueven y aletean a cada paso."
-    ]
-   },
-   {
-    "title": "Personalidad",
-    "paragraphs": [
-     "Hyacinth creció atendida por una docena de sirvientes y tiene poca práctica en ceder. Sabe exactamente cuánto de su influencia viene de su apellido, incluso cuando lo usa para salirse con la suya. En compañía, puede coquetear mientras le toma la medida a alguien, y va a desafiar a su familia si sus planes se cruzan con los de ella. Con Agari, que sirve a la casa, puede dejar de actuar.",
-     "La buena comida, la música y un jardín sin público pueden llamarle la atención tanto como la intriga de la corte. En la gala de pleno verano escucha con atención a las mujeres que los otros invitados descartan como chismosas, le molesta que la acorralen pretendientes que no quiere, y encuentra lugar para las bromas y la curiosidad cuando puede elegir su propia compañía. Su impaciencia con la ceremonia no le impide saber exactamente cómo usarla."
-    ]
-   },
-   {
-    "title": "Metas",
-    "paragraphs": [],
-    "list": [
-     "Consolidar su poder y su influencia.",
-     "Ganarse el respeto y la admiración que siempre le dieron por derecho de nacimiento.",
-     "Imponerse a medida que se adentra en el mundo, y romper los límites que le impone su linaje noble."
-    ]
-   },
-   {
-    "title": "En Kalvatar",
-    "paragraphs": [
-     "La Casa de la Rosa es una de los [[Cinco|the Five]]. Sus colores, el rosa y el carmesí hondo, y su emblema de la rosa negra hacen que la lealtad de Hyacinth se lea de inmediato.",
-     "El lema de la familia es “[[Todo poder tiene un precio|All Power Has a Price]]”. Su ambición propia es ganarse el respeto que siempre recibió por nacimiento. Su tensión con Reinhardt Holst ya es parte de lo que las islas cuentan de las casas."
-    ]
-   },
-   {
-    "title": "Una Gala de Pleno Verano",
-    "paragraphs": [
-     "En la gala de pleno verano, Hyacinth llega con una máscara de mariposa entre pétalos rosas que flotan. Más tarde se escabulle descalza al jardín y se pone a conversar con Reinhardt Holst. Los anfitriones aprecian mucho que aparezca la [[Dama Rosa|Pink Lady]], porque lo hace muy pocas veces. El jardín es donde se ve qué es lo que de verdad le llama la atención."
-    ]
-   },
-   {
-    "title": "Vesna, su cantocresta preferida",
-    "paragraphs": [
-     "Vesna, la apreciada cantocresta rosa y blanca de Hyacinth, fue un regalo de cumpleaños. Hyacinth le dice con cariño “Wunwun”, el nombre de niña que usaba para las cantocrestas imitando sus llamados. El nombre se le quedó, una pequeña huella de la niña que hay debajo de la heredera de la Casa de la Rosa. Montar a Vesna le saca un placer más callado, y la expresión se le suaviza cuando la montura se asienta en su paso de carrera.",
-     "Dalia, la gran lomogreda rosa de su colección de animales, sigue siendo la que más adora. Vesna es la montura con la que sale a cabalgar."
-    ]
-   },
-   {
-    "title": "Rumores",
-    "paragraphs": [
-     "“A Hyacinth Alastor y a Reinhardt Holst los vieron juntos en la Gala de Pleno Verano del señor Vanris. Una conversación casual, dicen. Por supuesto. Los salones ya se preguntan si hay algo más entre la heredera de la Casa de la Rosa y el Holst desheredado.” (susurrado detrás de un abanico de seda)"
-    ]
-   }
-  ],
-  "title": "Hyacinth Alastor"
  },
  "ioranger-lyrianis": {
   "aliases": [

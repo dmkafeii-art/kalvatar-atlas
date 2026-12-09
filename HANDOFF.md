@@ -2,6 +2,14 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09 (evening), Flare (library session) — A Midsummer Gala finished; Hyacinth deepened
+
+- **`#library/vanris-masquerade`** now has thirteen scenes (11,149 words, 53 minutes). Scenes 10 to 13 (the Blue Bolts' introductions, the toast, the stolen register, the terms at dawn) were written at Kafeii's request and approved. In scene 9 the Blue Bolts are now sellswords of the Saffron Keys (they were "the Goldmanes", too close to the Goldveins). The source is in the library: `07_Tools/gala_ending_chapters.txt` and `gala_ending_patch.py`. The Gala's Spanish is still pending.
+- **`#entry/hyacinth-alastor`**, EN and ES: new summary and facts, the dossier filled in from the Bible's canon, a new section ("The rose-Swordtooths"), seven new rumors and a Game Master secret. **`#entry/reinhardt-holst`**: his Gala section now covers the whole night. Five new rumors in `rumors.json`. Nova's official portrait is untouched; the share pages were regenerated and still use it.
+- **`data/`** was rebuilt with `node tools/world-data/build.mjs`, because Hyacinth's facts moved and the new rumors reached the houses and the tables.
+- **Known, not fixed (older text, needs app.js):** the autolinker turns a lowercase "sword" into The Sword (the god), "veil" into The Veil and "sigil" into The Sigil, and Spanish "cariño" into the tenants entry. It happens in Hyacinth's and Reinhardt's entries and probably elsewhere. A small stoplist would fix it everywhere.
+- All eleven checks pass. I checked the Gala and Hyacinth at 390 and 1280, in EN and ES: no errors, no horizontal scroll, and the secret opens.
+
 ## 2026-12-09, Nova — soundtrack player
 
 - The Atlas soundtrack has an expandable bilingual playlist, previous/next, play/pause, seek, volume, mute and repeat off/all/one. The existing mute and volume preferences carry over and repeat is now stored alongside them.

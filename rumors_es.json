@@ -3010,6 +3010,57 @@
   ]
  },
  {
+  "id": "rumor-rose-house-roses",
+  "text": "Entrar a la [[Casa de la Rosa|Rose House]] es fácil. Lo difícil es salir. Y nadie ha preguntado nunca con qué abonan las rosas.",
+  "heardAt": "un balsero de [[Zarzal|Briarwick]]",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "house-alastor"
+  ]
+ },
+ {
+  "id": "rumor-pink-lady-suitors-luck",
+  "text": "Tres jóvenes sacaron a bailar a la [[Dama Rosa|Pink Lady]] en la gala de los Vanris. Desde entonces, uno perdió su caballo, otro una fortuna a las cartas y el otro un diente de adelante. Nadie la ha acusado de nada. Nadie se atrevería.",
+  "heardAt": "un sastre de [[Ventoro|Goldwind]]",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "house-vanris"
+  ]
+ },
+ {
+  "id": "rumor-hyacinth-vol-kaern-contract",
+  "text": "Ya redactaron un contrato, con Nethis como testigo, para casar a la [[Dama Rosa|Pink Lady]] con la Casa Vol Kaern. También dicen que ella no lo ha firmado. Con los Alastor, solo importa lo segundo.",
+  "heardAt": "un escribiente del [[Consejo|Council]]",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "house-vol-kaern",
+   "house-alastor"
+  ]
+ },
+ {
+  "id": "rumor-pink-lady-dawn",
+  "text": "La [[Dama Rosa|Pink Lady]] salió del [[Pabellón Flotante|Floating Pavilion]] al amanecer, dicen, y estaba en su casa antes de que el golfo despertara. Tenía el pelo perfecto. Claro que sí.",
+  "heardAt": "un barquero de los Vanris",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "house-vanris"
+  ]
+ },
+ {
+  "id": "rumor-gala-painter-canvas",
+  "text": "Un pintor de la gala de los Vanris está vendiendo un lienzo pequeño: un jardín de noche, dos figuras en la hierba, una rosa y una negra. El precio sube cada vez que alguien pregunta.",
+  "heardAt": "un marchante de arte de [[Ventoro|Goldwind]]",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "reinhardt-holst"
+  ]
+ },
+ {
   "id": "rumor-khaz-1",
   "text": "El capitán de La [[Última Palabra|Last Word]] lleva un brazo de obsidiana negra, y cuando abre la mano se le llena de luz violeta. No es Krysta, diga lo que diga el [[Registro|Registry]].",
   "heardAt": "se oye en las escaleras de una [[Logia|Lodge]]",

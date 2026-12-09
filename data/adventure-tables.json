@@ -14418,7 +14418,105 @@
      },
      "entry": "hyacinth-alastor",
      "category": "folk",
-     "ref": "hyacinth-alastor#/sections/9/paragraphs/0"
+     "ref": "hyacinth-alastor#/sections/10/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Getting into the Rose House is easy. Getting out is the trick. And nobody has ever asked what they feed the roses.",
+      "es": "Entrar a la Casa de la Rosa es fácil. Lo difícil es salir. Y nadie ha preguntado nunca con qué abonan las rosas."
+     },
+     "teller": {
+      "en": "a Briarwick ferryman",
+      "es": "un balsero de Zarzal"
+     },
+     "entry": "hyacinth-alastor",
+     "category": "folk",
+     "ref": "hyacinth-alastor#/sections/10/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Three young men asked the Pink Lady to dance at the Vanris gala. Since then one has lost his horse, one a fortune at cards and one a front tooth. Nobody has accused her of anything. Nobody would dare.",
+      "es": "Tres jóvenes sacaron a bailar a la Dama Rosa en la gala de los Vanris. Desde entonces, uno perdió su caballo, otro una fortuna a las cartas y el otro un diente de adelante. Nadie la ha acusado de nada. Nadie se atrevería."
+     },
+     "teller": {
+      "en": "a Goldwind tailor",
+      "es": "un sastre de Ventoro"
+     },
+     "entry": "hyacinth-alastor",
+     "category": "folk",
+     "ref": "hyacinth-alastor#/sections/10/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "One of her pink Swordtooths got loose at a garden party once. The hostess doesn’t remember a thing. Neither do her guests.",
+      "es": "Una vez se le soltó uno de sus dientespadas rosados en una fiesta de jardín. La anfitriona no se acuerda de nada. Sus invitados tampoco."
+     },
+     "teller": {
+      "en": "a Goldwind footman",
+      "es": "un lacayo de Ventoro"
+     },
+     "entry": "hyacinth-alastor",
+     "category": "folk",
+     "ref": "hyacinth-alastor#/sections/10/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The grooms swear she calls her Songcrest ‘Wunwun’ when she thinks nobody is listening. The last groom who said so out loud works for House Vanris now.",
+      "es": "Los mozos de cuadra juran que le dice ‘Wunwun’ a su cantocresta cuando cree que nadie la oye. El último mozo que lo dijo en voz alta ahora trabaja para la Casa Vanris."
+     },
+     "teller": {
+      "en": "a stable boy, nervously",
+      "es": "un muchacho del establo, nervioso"
+     },
+     "entry": "hyacinth-alastor",
+     "category": "folk",
+     "ref": "hyacinth-alastor#/sections/10/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A contract has been drawn up, witnessed before Nethis, to marry her into House Vol Kaern. They also say she hasn’t signed it. With the Alastors, only the second part matters.",
+      "es": "Ya redactaron un contrato, con Nethis como testigo, para casarla con la Casa Vol Kaern. También dicen que ella no lo ha firmado. Con los Alastor, solo importa lo segundo."
+     },
+     "teller": {
+      "en": "a Council clerk",
+      "es": "un escribiente del Consejo"
+     },
+     "entry": "hyacinth-alastor",
+     "category": "folk",
+     "ref": "hyacinth-alastor#/sections/10/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Pink Lady left the Floating Pavilion at dawn, they say, and was home before the gulf woke up. Her hair was perfect. Of course it was.",
+      "es": "La Dama Rosa salió del Pabellón Flotante al amanecer, dicen, y estaba en su casa antes de que el golfo despertara. Tenía el pelo perfecto. Claro que sí."
+     },
+     "teller": {
+      "en": "a Vanris boatman",
+      "es": "un barquero de los Vanris"
+     },
+     "entry": "hyacinth-alastor",
+     "category": "folk",
+     "ref": "hyacinth-alastor#/sections/10/paragraphs/6"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A painter from the Vanris gala is selling a small canvas: a garden at night, two figures in the grass, one pink and one black. The price goes up every time someone asks.",
+      "es": "Un pintor de la gala de los Vanris está vendiendo un lienzo pequeño: un jardín de noche, dos figuras en la hierba, una rosa y una negra. El precio sube cada vez que alguien pregunta."
+     },
+     "teller": {
+      "en": "a Goldwind art dealer",
+      "es": "un marchante de arte de Ventoro"
+     },
+     "entry": "hyacinth-alastor",
+     "category": "folk",
+     "ref": "hyacinth-alastor#/sections/10/paragraphs/7"
     },
     {
      "kind": "atlas",
@@ -16450,6 +16548,87 @@
       "reckoners-hall"
      ],
      "ref": "rumors.json#rumor-hall-4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Getting into the Rose House is easy. Getting out is the trick. And nobody has ever asked what they feed the roses.",
+      "es": "Entrar a la Casa de la Rosa es fácil. Lo difícil es salir. Y nadie ha preguntado nunca con qué abonan las rosas."
+     },
+     "teller": {
+      "en": "a Briarwick ferryman",
+      "es": "un balsero de Zarzal"
+     },
+     "entries": [
+      "hyacinth-alastor",
+      "house-alastor"
+     ],
+     "ref": "rumors.json#rumor-rose-house-roses"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Three young men asked the Pink Lady to dance at the Vanris gala. Since then one has lost his horse, one a fortune at cards and one a front tooth. Nobody has accused her of anything. Nobody would dare.",
+      "es": "Tres jóvenes sacaron a bailar a la Dama Rosa en la gala de los Vanris. Desde entonces, uno perdió su caballo, otro una fortuna a las cartas y el otro un diente de adelante. Nadie la ha acusado de nada. Nadie se atrevería."
+     },
+     "teller": {
+      "en": "a Goldwind tailor",
+      "es": "un sastre de Ventoro"
+     },
+     "entries": [
+      "hyacinth-alastor",
+      "house-vanris"
+     ],
+     "ref": "rumors.json#rumor-pink-lady-suitors-luck"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A contract has been drawn up, witnessed before Nethis, to marry the Pink Lady into House Vol Kaern. They also say she hasn’t signed it. With the Alastors, only the second part matters.",
+      "es": "Ya redactaron un contrato, con Nethis como testigo, para casar a la Dama Rosa con la Casa Vol Kaern. También dicen que ella no lo ha firmado. Con los Alastor, solo importa lo segundo."
+     },
+     "teller": {
+      "en": "a Council clerk",
+      "es": "un escribiente del Consejo"
+     },
+     "entries": [
+      "hyacinth-alastor",
+      "house-vol-kaern",
+      "house-alastor"
+     ],
+     "ref": "rumors.json#rumor-hyacinth-vol-kaern-contract"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Pink Lady left the Floating Pavilion at dawn, they say, and was home before the gulf woke up. Her hair was perfect. Of course it was.",
+      "es": "La Dama Rosa salió del Pabellón Flotante al amanecer, dicen, y estaba en su casa antes de que el golfo despertara. Tenía el pelo perfecto. Claro que sí."
+     },
+     "teller": {
+      "en": "a Vanris boatman",
+      "es": "un barquero de los Vanris"
+     },
+     "entries": [
+      "hyacinth-alastor",
+      "house-vanris"
+     ],
+     "ref": "rumors.json#rumor-pink-lady-dawn"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A painter from the Vanris gala is selling a small canvas: a garden at night, two figures in the grass, one pink and one black. The price goes up every time someone asks.",
+      "es": "Un pintor de la gala de los Vanris está vendiendo un lienzo pequeño: un jardín de noche, dos figuras en la hierba, una rosa y una negra. El precio sube cada vez que alguien pregunta."
+     },
+     "teller": {
+      "en": "a Goldwind art dealer",
+      "es": "un marchante de arte de Ventoro"
+     },
+     "entries": [
+      "hyacinth-alastor",
+      "reinhardt-holst"
+     ],
+     "ref": "rumors.json#rumor-gala-painter-canvas"
     },
     {
      "kind": "atlas",
@@ -25658,7 +25837,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 278,
+   "rumors": 290,
    "hooks": 135,
    "sea": 1,
    "contracts": 5,

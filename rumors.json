@@ -3010,6 +3010,57 @@
   ]
  },
  {
+  "id": "rumor-rose-house-roses",
+  "text": "Getting into the Rose House is easy. Getting out is the trick. And nobody has ever asked what they feed the roses.",
+  "heardAt": "a Briarwick ferryman",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "house-alastor"
+  ]
+ },
+ {
+  "id": "rumor-pink-lady-suitors-luck",
+  "text": "Three young men asked the Pink Lady to dance at the Vanris gala. Since then one has lost his horse, one a fortune at cards and one a front tooth. Nobody has accused her of anything. Nobody would dare.",
+  "heardAt": "a Goldwind tailor",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "house-vanris"
+  ]
+ },
+ {
+  "id": "rumor-hyacinth-vol-kaern-contract",
+  "text": "A contract has been drawn up, witnessed before Nethis, to marry the Pink Lady into House Vol Kaern. They also say she hasn’t signed it. With the Alastors, only the second part matters.",
+  "heardAt": "a Council clerk",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "house-vol-kaern",
+   "house-alastor"
+  ]
+ },
+ {
+  "id": "rumor-pink-lady-dawn",
+  "text": "The Pink Lady left the Floating Pavilion at dawn, they say, and was home before the gulf woke up. Her hair was perfect. Of course it was.",
+  "heardAt": "a Vanris boatman",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "house-vanris"
+  ]
+ },
+ {
+  "id": "rumor-gala-painter-canvas",
+  "text": "A painter from the Vanris gala is selling a small canvas: a garden at night, two figures in the grass, one pink and one black. The price goes up every time someone asks.",
+  "heardAt": "a Goldwind art dealer",
+  "region": "Central Heartland",
+  "entries": [
+   "hyacinth-alastor",
+   "reinhardt-holst"
+  ]
+ },
+ {
   "id": "rumor-khaz-1",
   "text": "The Last Word's captain wears an arm of black obsidian, and when he opens the hand it fills with violet light. It isn't Krysta, whatever the Registry says.",
   "heardAt": "heard on a Lodge's steps",
