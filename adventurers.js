@@ -177,6 +177,7 @@ window.Adventurers = (() => {
   ["◈", "Law & black market", "Ley y mercado negro", [["law", "#adventurers/law", "Law and fines", "Ley y multas"], ["black", "#adventurers/black-market", "Black market", "Mercado negro"], ["wanted", "#adventurers/wanted", "Most Wanted", "Los más buscados"]]],
  ];
  if(window.KalvatarFieldkit)toolGroups.push(['✧','Field kit','Kit de campo',window.KalvatarFieldkit.tools]);
+ if(window.KalvatarExpeditionTools)toolGroups.push(['◇','Party & exploration','Grupo y exploración',window.KalvatarExpeditionTools.tools]);
  const allTools=toolGroups.flatMap(group=>group[3]);
  const toolLabel=tool=>t(tool[2],tool[3]);
  const toolLink=tool=>`<a href="${tool[1]}">${h(toolLabel(tool))}</a>`;
@@ -241,7 +242,7 @@ window.Adventurers = (() => {
    <h2>${t('Browse by task','Explora por tarea')}</h2><div class="adv-tool-groups">${toolGroups.map(([icon,en,es,tools])=>`<details><summary><span aria-hidden="true">${icon}</span>${t(en,es)}<small>${tools.length}</small></summary><nav aria-label="${t(en,es)}">${tools.map(toolLink).join('')}</nav></details>`).join('')}</div></div>
    <div id="adv-tool-matches" class="adv-tool-matches" aria-live="polite" hidden></div>`);
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('’',"'");
-  const keywords={names:'character roll nombre personaje',folk:'npc pnjs personaje',purse:'budget costs wages rations salvage presupuesto viaje salarios',workshop:'crafting calculator making costs fabricar calculadora',trade:'prices profit calculator precios ganancias',law:'calculator multa delito',black:'slaves slavery slave trade esclavos esclavitud trata de esclavos carga fantasma ghost-cargo',contracts:'jobs quest missions rewards encargos trabajo misiones recompensas', 'notice-board':'rumors notices quests rumores anuncios misiones', 'market-stalls':'shops stores inventory tiendas mercado inventario precios', expeditions:'explore travel survey viaje exploración', 'trade-opportunities':'profit arbitrage cargo ganancias comercio',dice:'roll d20 d6 advantage tirada dados ventaja',initiative:'combat turns rounds hp fight combate turnos rondas pg', 'field-notes':'notes saved journal notas diario guardado'};
+  const keywords={names:'character roll nombre personaje',folk:'npc pnjs personaje',purse:'budget costs wages rations salvage presupuesto viaje salarios',workshop:'crafting calculator making costs fabricar calculadora',trade:'prices profit calculator precios ganancias',law:'calculator multa delito',black:'slaves slavery slave trade esclavos esclavitud trata de esclavos carga fantasma ghost-cargo',contracts:'jobs quest missions rewards encargos trabajo misiones recompensas', 'notice-board':'rumors notices quests rumores anuncios misiones', 'market-stalls':'shops stores inventory tiendas mercado inventario precios', expeditions:'explore travel survey viaje exploración', 'trade-opportunities':'profit arbitrage cargo ganancias comercio',dice:'roll d20 d6 advantage tirada dados ventaja',initiative:'combat turns rounds hp fight combate turnos rondas pg', 'field-notes':'notes saved journal notas diario guardado',dungeon:'map dungeon cave ruins shipwreck rooms seed mapa mazmorra cueva ruinas naufragio salas semilla',party:'group inventory supplies treasury loot split grupo inventario suministros tesorería botín reparto'};
   $('#adv-tool-search').addEventListener('input',e=>{
    const query=fold(e.target.value.trim());
    $('#adv-tool-browse').hidden=!!query;
@@ -2739,7 +2740,9 @@ window.Adventurers = (() => {
     activeToolRoute=requested;
     applyToolContext(parts[1],new URLSearchParams(query));
    }
-   if(window.KalvatarFieldkit?.tools.some(tool=>tool[0]===parts[1])) {
+   if(window.KalvatarExpeditionTools?.tools.some(tool=>tool[0]===parts[1])) {
+    window.KalvatarExpeditionTools.render(parts[1],{h,t,frame,sel});
+   } else if(window.KalvatarFieldkit?.tools.some(tool=>tool[0]===parts[1])) {
     const regionPair=id=>{const en=data.regions[id]?.name||id;return [en,data.es?.[en]||en]};
     const portPair=id=>{const en=(enData?.travel||data.travel).ports.find(p=>p.id===id)?.name||id;return [en,data.es?.[en]||en]};
     const pricePair=p=>{
