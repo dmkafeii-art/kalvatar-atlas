@@ -20,6 +20,9 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 14 | **Offline reading** | **Done** | `sw.js` + `offline.js`: pages, data and pictures already opened work without signal; online, everything still comes from the network first. |
 | 16 | **Share pages**: a link to an entry shows its own title, summary and picture in WhatsApp and other apps | **Done** | `e/<id>` and `es/<id>` (1,260 small pages) made by `node tools/share-pages.mjs`; the article's link button shares them (system share menu on phones). `tests/data-check.mjs` fails while they are out of date. |
+| 18 | **World data expansion, P1: noble houses** (members, kinship, seats, allies, rivals, heraldry, bannermen; confirmed vs rumour vs unknown; EN/ES) | **In progress — Flare** | `data/houses.json`, built from the published entries. |
+| 19 | **World data expansion, P2: bestiary** (habitats, size, type, regions, keeping, uses, materials; gaps and inconsistencies apart) | **In progress — Flare** | `data/bestiary.json`, from the entries and `statblocks.json`. |
+| 20 | World data expansion, P3–P5: cartography inventory, regional adventurer tables, economy audit | Queued — Flare | After P1 and P2. |
 
 ## Look and exploration (Nova)
 
