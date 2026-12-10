@@ -47,6 +47,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 24 | Soundtrack playlist, playback controls and opt-in regional suggestions | **Implemented — Nova** |
 
+| 25 | Merchant simulator powered by the Atlas economy audit and trade catalogue | **In progress — Nova** |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
