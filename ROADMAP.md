@@ -51,6 +51,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 26 | Chart layers for documented passages and hazards | **Implemented — Nova** |
 
+| 27 | Campaigns entry below Adventurers in the public Atlas navigation | **In progress — Nova** |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
