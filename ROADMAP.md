@@ -49,6 +49,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 25 | Merchant simulator powered by the Atlas economy audit and trade catalogue | **Implemented — Nova** |
 
+| 26 | Chart layers for documented passages and hazards | **In progress — Nova** |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
