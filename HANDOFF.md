@@ -2,6 +2,12 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Nova — routes and hazards on the world chart
+
+- The world map now has separate opt-in layers for sea passages and hazards, with the documentation for the selected region. The data loads on first use from `data/places.json`.
+- Dashed schematic lines use existing world-grid positions at both endpoints. Gold dots use existing positions for hazards. Remaining routes and hazards are listed, with published durations, stops and sources where available. Inferred durations are labelled. Travel rumours are omitted from the routes layer.
+- No positions or canon changed. All eleven repository checks passed. Chromium exercised the layers, region changes, sources, lazy loading and the existing detailed chart at 1280×800 and 390×844, EN/ES and paper/lantern.
+
 ## 2026-12-09, Nova — merchant simulator
 
 - `#adventurers/merchant-simulator` projects a sale per voyage or per 36-day month. It uses the existing regional catalogue's documented prices and bundle quotes, with range choices and editable unit prices. Links to Cargo and Trade and the Ship's Purse cover freight and custom operating costs.

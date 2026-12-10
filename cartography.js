@@ -41,6 +41,191 @@ function mountChart(page){
  controls.append(check(t('Place names','Nombres de lugares'),true,v=>{labels=v;showLabels()}),check(t('Water and route labels','Nombres de aguas y rutas'),true,v=>{names=v;showNames()}),reset);
  head.append(title,status);tools.append(head,finder,chips,controls);map.before(tools);q.addEventListener('input',draw);draw();
 }
+const chartLayers={passages:false,hazards:false};
+let placesData;
+function loadPlaces(){
+ placesData??=fetch('data/places.json?v=1').then(async response=>{
+  if(!response.ok)throw Error('Chart data unavailable');
+  const data=await response.json();
+  if(data.schema!==1||!Array.isArray(data.places)||!Array.isArray(data.hazards)||
+     !Array.isArray(data.routes)||!Array.isArray(data.network?.legs))throw Error('Unsupported chart data');
+  return data;
+ }).catch(error=>{placesData=null;throw error});
+ return placesData;
+}
+const referenceId=ref=>ref.startsWith('adventurers.json#')?'travel':ref.split('#')[0];
+const passageLink=ref=>ref.startsWith('adventurers.json#')?'#adventurers/travel':'#entry/'+referenceId(ref);
+const translated=value=>value?t(value.en,value.es):'';
+const days=n=>n+' '+(n===1?t('day','día'):t('days','días'));
+const chartRegion=place=>place?.region.id||({'The Sea':'coral-kingdoms','Below':'below'}[place?.region.en]);
+function sourceLinks(refs){
+ const links=make('span','cartography-source-links');
+ for(const ref of refs.filter(r=>readable(referenceId(r)))){
+  const entry=byId[referenceId(ref)];
+  const link=make('a','',ref.startsWith('adventurers.json#')?t('Passage tool','Herramienta de travesías'):t('Source','Fuente')+' · '+entry.title);
+  link.href=passageLink(ref);link.title=ref;links.append(link);
+ }
+ return links;
+}
+function chartRecord(data,region){
+ const places=new Map(data.places.filter(p=>readable(p.id)).map(p=>[p.id,p]));
+ const belongs=id=>id===region||chartRegion(places.get(id))===region;
+ const point=id=>places.get(id)?.chart.find(c=>c.grid==='world'&&Number.isFinite(c.x)&&Number.isFinite(c.y));
+ const legs=data.network.legs.filter(leg=>places.has(leg.from)&&places.has(leg.to)&&
+  (belongs(leg.from)||belongs(leg.to))&&readable(referenceId(leg.source))
+ );
+ const routes=data.routes.filter(route=>route.status!=='rumor'&&
+  [route.fromEntry,route.toEntry].some(belongs)&&
+  [route.fromEntry,route.toEntry].filter(Boolean).every(readable)&&route.refs.some(ref=>readable(referenceId(ref)))
+ );
+ const hazards=data.hazards.filter(hazard=>readable(hazard.place)&&belongs(hazard.place)&&
+  hazard.sources.some(ref=>readable(referenceId(ref)))
+ );
+ return {legs,routes,hazards,point};
+}
+function passageCards(data,record){
+ const list=make('div','cartography-records');
+ const fairQuotes=new Map(data.network.fairPassages.map(row=>[row.leg,row]));
+ const lights=new Map(data.network.ways.map(way=>[way.id,way]));
+ for(const leg of record.legs){
+  const from=byId[leg.from].title,to=byId[leg.to].title;
+  const card=make('details','cartography-record');
+  const heading=make('summary','',from+' ↔ '+to+' · '+days(leg.days));
+  const mapped=record.point(leg.from)&&record.point(leg.to);
+  const details=make('p','cartography-status',leg.main?t('Main sea passage','Travesía marítima principal'):t('Other sea passage','Otra travesía marítima'));
+  details.append(' · '+(mapped?t('Schematic on the chart','Esquema en el mapa'):t('Listed without a chart line','Tramo disponible en el listado')));
+  card.append(heading,details);
+  const quote=fairQuotes.get(leg.source);
+  if(quote&&readable(referenceId(quote.ref)))card.append(make('p','',t('Published duration','Duración publicada')+' · '+translated(quote.duration)));
+  const stops=leg.stops.filter(stop=>!stop.entry||readable(stop.entry));
+  if(stops.length){
+   const stopList=make('ul','cartography-stops');
+   for(const stop of stops){
+    const row=make('li','',t('Day','Día')+' '+stop.day+' · ');
+    if(stop.entry){
+     const link=make('a','',byId[stop.entry].title);link.href='#entry/'+stop.entry;row.append(link);
+    }else row.append(translated(stop.name));
+    const way=lights.get(stop.id);
+    if(way?.note&&(!way.entry||readable(way.entry)))row.append(make('small','',translated(way.note)));
+    stopList.append(row);
+   }
+   card.append(make('p','cartography-status',t('Stops from','Escalas desde')+' '+from),stopList);
+  }
+  card.append(sourceLinks([...(quote?[quote.ref]:[]),leg.source]));list.append(card);
+ }
+ if(record.routes.length){
+  list.append(make('h3','',t('Other routes in the Atlas','Otras rutas del Atlas')));
+  for(const route of record.routes){
+   const card=make('div','cartography-record');
+   const label=route.status==='implied'?t('Duration inferred from the text','Duración inferida del texto'):t('Documented route','Ruta documentada');
+   let heading=label;
+   if(Number.isFinite(route.days))heading+=' · '+days(route.days);
+   if(Number.isFinite(route.returnDays))heading+=' / '+days(route.returnDays)+' '+t('back','de regreso');
+   card.append(make('strong','',heading),make('p','',translated(route.text)),sourceLinks(route.refs));
+   list.append(card);
+  }
+ }
+ if(!list.childElementCount)list.append(make('p','cartography-status',t('No recorded passages for this region.','No hay travesías registradas para esta región.')));
+ return list;
+}
+function hazardCards(record){
+ const list=make('div','cartography-records');
+ for(const hazard of record.hazards){
+  const card=make('div','cartography-record');
+  const link=make('a','cartography-hazard-name',byId[hazard.place].title);
+  link.href='#entry/'+hazard.place;
+  const markerText=record.point(hazard.place)?t('Marked on the chart','Marcado en el mapa'):t('Listed hazard','Peligro en el listado');
+  card.append(link,make('p','cartography-status',markerText),make('p','',translated(hazard.text)),sourceLinks(hazard.sources));
+  list.append(card);
+ }
+ if(!list.childElementCount)list.append(make('p','cartography-status',t('No recorded hazards for this region.','No hay peligros registrados para esta región.')));
+ return list;
+}
+function overlayElement(tag,attrs){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+ return el;
+}
+function paintChart(overlay,record){
+ overlay.replaceChildren();
+ if(chartLayers.passages)for(const leg of record.legs){
+  const from=record.point(leg.from),to=record.point(leg.to);
+  if(!from||!to)continue;
+  overlay.append(overlayElement('line',{
+   x1:from.x,y1:from.y,x2:to.x,y2:to.y,
+   'data-chart-passage':leg.from+'-'+leg.to,'vector-effect':'non-scaling-stroke'
+  }));
+ }
+ if(chartLayers.hazards)for(const place of new Set(record.hazards.map(h=>h.place))){
+  const point=record.point(place);
+  if(!point)continue;
+  overlay.append(overlayElement('circle',{
+   cx:point.x,cy:point.y,r:12,'data-chart-hazard':place,'vector-effect':'non-scaling-stroke'
+  }));
+ }
+}
+function mountWorldData(page,controls,separator){
+ const map=page.querySelector('#map-layer'),select=page.querySelector('#atlas-region'),grid=window.AtlasMap?.grid;
+ if(!map||!select||!grid||!separator)return;
+ const overlay=overlayElement('svg',{
+  class:'cartography-layer-overlay',viewBox:'0 0 '+grid.width+' '+grid.height,
+  preserveAspectRatio:'none','aria-hidden':'true',focusable:'false'
+ });
+ map.querySelector('svg').after(overlay);
+ const results=make('section','cartography-tools cartography-layer-results');
+ results.setAttribute('aria-label',t('Regional passages and hazards','Travesías y peligros regionales'));
+ separator.after(results);
+ results.tabIndex=-1;
+ const view=button(t('View map records','Ver registros del mapa'),()=>{
+  results.focus({preventScroll:true});
+  results.scrollIntoView({block:'start'});
+ });
+ let data,loading=false;
+ function draw(){
+  view.hidden=results.hidden=!chartLayers.passages&&!chartLayers.hazards;
+  if(results.hidden){overlay.replaceChildren();return}
+  if(!data){
+   results.replaceChildren(make('p','cartography-status',t('Loading chart records…','Cargando registros del mapa…')));
+   if(loading)return;
+   loading=true;
+   loadPlaces().then(value=>{
+    data=value;loading=false;
+    if(page.isConnected)draw();
+   }).catch(()=>{
+    loading=false;
+    if(!page.isConnected||results.hidden)return;
+    results.replaceChildren(make('p','',t('The chart records could not load.','No se pudieron cargar los registros del mapa.')),
+     button(t('Retry','Reintentar'),draw));
+   });
+   return;
+  }
+  const record=chartRecord(data,select.value);
+  paintChart(overlay,record);
+  const section=(title,body)=>{
+   const div=make('div','cartography-layer-section');div.append(make('h2','',title),body);return div;
+  };
+  const fragments=[];
+  if(chartLayers.passages)fragments.push(section(t('Sea passages and routes','Travesías y rutas'),passageCards(data,record)));
+  if(chartLayers.hazards)fragments.push(section(t('Hazards','Peligros'),hazardCards(record)));
+  const legendText=[
+   chartLayers.passages&&t('Dashed lines connect approximate chart positions.','Las líneas discontinuas conectan posiciones aproximadas.'),
+   chartLayers.hazards&&t('Gold dots mark hazards with a chart position.','Los puntos dorados señalan peligros con posición cartográfica.')
+  ].filter(Boolean).join(' ');
+  results.replaceChildren(make('p','cartography-layer-legend',legendText),...fragments);
+ }
+ const append=(key,en,es)=>controls.append(check(t(en,es),chartLayers[key],value=>{chartLayers[key]=value;draw()}));
+ append('passages','Sea passages','Travesías marítimas');
+ append('hazards','Hazards','Peligros');
+ controls.append(view);
+ const detail=page.querySelector('#region-detail');
+ const observer=new MutationObserver(draw);
+ observer.observe(detail,{childList:true});
+ const disposal=new MutationObserver(()=>{
+  if(!page.isConnected){observer.disconnect();disposal.disconnect()}
+ });
+ disposal.observe(document.getElementById('content'),{childList:true});
+ draw();
+}
 function mountWorld(page){
  const toolbar=page.querySelector('.atlas-map-toolbar'),picker=page.querySelector('.atlas-region-picker'),detail=page.querySelector('#region-detail');
  if(!toolbar||!picker||!detail||page.querySelector('.cartography-world'))return;
@@ -54,6 +239,7 @@ function mountWorld(page){
  }
  const intro=make('p','cartography-status',t('Detailed charts','Cartas detalladas'));
  panel.append(head,controls);if(list.childElementCount)panel.append(intro,list);picker.after(panel);
+ mountWorldData(page,controls,page.querySelector('#map-hint'));
  // The inspector is regenerated when selecting a region. Observe its direct children, never the controls' own content.
  function addFinder(){
   const list=detail.querySelector('.map-region-list');

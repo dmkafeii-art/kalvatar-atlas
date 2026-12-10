@@ -24,3 +24,31 @@
 /* The original world-map pins are text-only; keep a visible, accessible dot in label-free mode. */
 .atlas-map-page.cartography-hide-regions .region-pin::before{display:block;width:12px;height:12px;background:#e8d5a0;border:2px solid #244438;box-shadow:0 0 0 2px #f6ead0;border-radius:50%}
 .atlas-map-page.cartography-hide-regions .region-pin.active::before{background:#244438;border-color:#f6ead0;box-shadow:0 0 0 3px #244438}
+
+.atlas-map-page .map-layer > .cartography-layer-overlay {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ overflow: visible;
+ pointer-events: none;
+ filter: none;
+}
+.cartography-layer-overlay line { stroke: #197c83; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.cartography-layer-overlay circle { stroke: #50301e; stroke-width: 2; fill: #ffcf75; }
+[data-theme="lantern"] .cartography-layer-overlay line { stroke: #8fe1e5; }
+.cartography-layer-results[hidden], .cartography-options button[hidden] { display: none; }
+.cartography-layer-results { margin-top: 14px; scroll-margin-top: 80px; }
+.cartography-layer-legend { color: var(--ux-muted); margin: 0 0 12px; font-size: 13px; }
+.cartography-layer-section + .cartography-layer-section { margin-top: 18px; }
+.cartography-layer-section h3 { margin: 15px 0 0; font: 600 21px/1.2 var(--ux-serif); }
+.cartography-records { display: grid; gap: 6px; margin-top: 10px; }
+.cartography-record { padding: 8px 10px; border: 1px solid var(--ux-line); border-radius: 4px; overflow-wrap: anywhere; }
+.cartography-record summary { min-height: 28px; cursor: pointer; font-weight: 650; }
+.cartography-record p { margin: 5px 0; }
+.cartography-record .cartography-status { font-size: 13px; }
+.cartography-hazard-name { font-weight: 650; }
+.cartography-stops { margin: 6px 0; padding-inline-start: 23px; }
+.cartography-stops small { display: block; color: var(--ux-muted); }
+.cartography-source-links { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 6px; font-size: 13px; }
+@media(max-width:720px){.cartography-record summary{min-height:44px}}
