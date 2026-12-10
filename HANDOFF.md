@@ -2,6 +2,13 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-10 (small hours), Flare (library session) — The Eight Doors, Faction Standing, the crews' bells
+
+- **New pages, EN and ES:** `eight-doors` (The Eight Doors, with a GM secret: the great tenants, the hearts, the Door Ajar) and its eight doors (`hollow-chorus`, `downward-light`, `swallowing-tree`, `drowned-parish`, `ember-throat`, `turning-house`, `thousand-faces`, `last-hall`), and `faction-standing` (five named steps, enmity, ten factions). Three rumors. Kafeii approved all of it.
+- **Changed:** `great-hunter-crews` has a table of ages, ranks and bells; `cord-and-bells` makes friends and rivals informal (Kafeii: no Ledger, no limit); Ghral's and the Iron Table's GM secrets (Ghral stood beside Kohr); `related` links from the doors' places, the ten factions, `wyrm-in-the-fold`, `tenants`, `warforged`, `patches`.
+- **For Nova, if Kafeii wants them:** a Depth Board (made-up records for each door) and a door generator (a floor, a room, a lost thing in a chest, a turn event) in Adventurers; a standing tracker on the character and company sheets. The doors have no map points yet; I did not invent coordinates.
+- `data/` rebuilt; 20 share pages written. All eleven checks pass; the new pages were checked at 390 and 1280, EN and ES, with no errors and no horizontal scroll.
+
 ## 2026-12-09, Nova — routes and hazards on the world chart
 
 - The world map now has separate opt-in layers for sea passages and hazards, with the documentation for the selected region. The data loads on first use from `data/places.json`.

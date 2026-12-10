@@ -125,7 +125,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 49
+   "linkedFrom": 50
   },
   {
    "id": "heartland",
@@ -173,7 +173,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 96
+   "linkedFrom": 97
   },
   {
    "id": "icy-expanse",
@@ -191,7 +191,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 42
+   "linkedFrom": 43
   },
   {
    "id": "coral-kingdoms",
@@ -449,7 +449,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 6
+   "linkedFrom": 7
   },
   {
    "id": "everfall",
@@ -472,7 +472,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 19
+   "linkedFrom": 20
   },
   {
    "id": "jakupur",
@@ -578,7 +578,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 3
+   "linkedFrom": 4
   },
   {
    "id": "glass-forest",
@@ -1443,7 +1443,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 13
+   "linkedFrom": 14
   },
   {
    "id": "hollowkey",
@@ -1898,7 +1898,7 @@
    },
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 5
+   "linkedFrom": 6
   },
   {
    "id": "cistern-door",
@@ -2072,7 +2072,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 1
+   "linkedFrom": 2
   },
   {
    "id": "serpents-coil",
@@ -3040,6 +3040,246 @@
    "chart": [],
    "worldMap": null,
    "linkedFrom": 10
+  },
+  {
+   "id": "hollow-chorus",
+   "name": {
+    "en": "The Hollow Chorus",
+    "es": "El Coro Hueco"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the Singing Cliffs, by Highspire",
+      "es": "los Acantilados que Cantan, junto a Aguja Alta"
+     },
+     "ref": "hollow-chorus#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "downward-light",
+   "name": {
+    "en": "The Downward Light",
+    "es": "La Luz que Desciende"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the fogs off Greyhaven",
+      "es": "las nieblas frente a Puerto Gris"
+     },
+     "ref": "downward-light#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "swallowing-tree",
+   "name": {
+    "en": "The Swallowing Tree",
+    "es": "El Árbol que Traga"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the jungles of the Southern Wilds",
+      "es": "las selvas de las Tierras Salvajes del Sur"
+     },
+     "ref": "swallowing-tree#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "drowned-parish",
+   "name": {
+    "en": "The Drowned Parish",
+    "es": "La Parroquia Ahogada"
+   },
+   "category": "place",
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the open sea",
+      "es": "mar abierto"
+     },
+     "ref": "drowned-parish#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "ember-throat",
+   "name": {
+    "en": "The Ember Throat",
+    "es": "La Garganta de Brasa"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "under Everfall",
+      "es": "bajo Caída Eterna"
+     },
+     "ref": "ember-throat#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "turning-house",
+   "name": {
+    "en": "The Turning House",
+    "es": "La Casa que Gira"
+   },
+   "category": "place",
+   "region": {
+    "en": "Northern Frontier",
+    "es": "Frontera del Norte",
+    "id": "northern-frontier"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the hills of the Northern Frontier",
+      "es": "las colinas de la Frontera del Norte"
+     },
+     "ref": "turning-house#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "thousand-faces",
+   "name": {
+    "en": "The Thousand Faces",
+    "es": "Los Mil Rostros"
+   },
+   "category": "place",
+   "region": {
+    "en": "Southern Wilds",
+    "es": "Tierras Salvajes del Sur",
+    "id": "southern-wilds"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "upriver from Zal’Kareth",
+      "es": "río arriba de Zal'Kareth"
+     },
+     "ref": "thousand-faces#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
+  },
+  {
+   "id": "last-hall",
+   "name": {
+    "en": "The Last Hall",
+    "es": "El Último Salón"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "under the ice of the Icy Expanse, by the Rime Ways",
+      "es": "bajo el hielo de la Extensión Helada, por los Caminos de Escarcha"
+     },
+     "ref": "last-hall#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
   },
   {
    "id": "savannas",
@@ -4428,7 +4668,7 @@
      "en": "Central Heartland",
      "es": "Corazón Central"
     },
-    "places": 28,
+    "places": 30,
     "withCoordinates": 0,
     "ports": 10,
     "portsWithCoordinates": 0,
@@ -4440,7 +4680,7 @@
      "en": "Southern Wilds",
      "es": "Tierras Salvajes del Sur"
     },
-    "places": 19,
+    "places": 21,
     "withCoordinates": 0,
     "ports": 6,
     "portsWithCoordinates": 0,
@@ -4452,7 +4692,7 @@
      "en": "The Sea",
      "es": "El mar"
     },
-    "places": 15,
+    "places": 16,
     "withCoordinates": 0,
     "ports": 0,
     "portsWithCoordinates": 0,
@@ -4464,7 +4704,7 @@
      "en": "Icy Expanse",
      "es": "Extensión Helada"
     },
-    "places": 8,
+    "places": 9,
     "withCoordinates": 0,
     "ports": 5,
     "portsWithCoordinates": 0,
@@ -4495,6 +4735,18 @@
     "detailedChart": false
    },
    {
+    "region": "northern-frontier",
+    "name": {
+     "en": "Northern Frontier",
+     "es": "Frontera del Norte"
+    },
+    "places": 13,
+    "withCoordinates": 11,
+    "ports": 7,
+    "portsWithCoordinates": 7,
+    "detailedChart": true
+   },
+   {
     "region": "Below",
     "name": {
      "en": "Below",
@@ -4505,18 +4757,6 @@
     "ports": 0,
     "portsWithCoordinates": 0,
     "detailedChart": false
-   },
-   {
-    "region": "northern-frontier",
-    "name": {
-     "en": "Northern Frontier",
-     "es": "Frontera del Norte"
-    },
-    "places": 11,
-    "withCoordinates": 11,
-    "ports": 7,
-    "portsWithCoordinates": 7,
-    "detailedChart": true
    }
   ],
   "cities": [
@@ -4613,8 +4853,20 @@
     "region": "heartland",
     "port": "legal",
     "cityChart": false,
-    "linkedFrom": 19,
+    "linkedFrom": 20,
     "legs": 2
+   },
+   {
+    "id": "greyhaven",
+    "name": {
+     "en": "Greyhaven",
+     "es": "Puerto Gris"
+    },
+    "region": "northern-frontier",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 14,
+    "legs": 4
    },
    {
     "id": "frosthold",
@@ -4627,18 +4879,6 @@
     "cityChart": false,
     "linkedFrom": 16,
     "legs": 3
-   },
-   {
-    "id": "greyhaven",
-    "name": {
-     "en": "Greyhaven",
-     "es": "Puerto Gris"
-    },
-    "region": "northern-frontier",
-    "port": "legal",
-    "cityChart": false,
-    "linkedFrom": 13,
-    "legs": 4
    },
    {
     "id": "stormreach",
@@ -4661,7 +4901,7 @@
     "region": "southern-wilds",
     "port": "legal",
     "cityChart": false,
-    "linkedFrom": 5,
+    "linkedFrom": 6,
     "legs": 3
    },
    {
@@ -4721,7 +4961,7 @@
     "region": "heartland",
     "port": "legal",
     "cityChart": false,
-    "linkedFrom": 6,
+    "linkedFrom": 7,
     "legs": 1
    },
    {

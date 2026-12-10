@@ -156,7 +156,8 @@
    "tarvan",
    "widows-teeth",
    "soldiers-rest",
-   "moorhorn"
+   "moorhorn",
+   "eight-doors"
   ]
  },
  {
@@ -354,6 +355,7 @@
    "brassfield",
    "mirehorn",
    "drinkseed",
+   "eight-doors",
    "verdant-pact"
   ]
  },
@@ -444,6 +446,7 @@
    "whalefall-gardens",
    "rimehound",
    "frost-elves",
+   "eight-doors",
    "brine-brotherhood"
   ]
  },
@@ -990,6 +993,7 @@
    "singing-cliffs",
    "heartland",
    "king-tide",
+   "eight-doors",
    "house-starborn",
    "gnomes",
    "everfall",
@@ -1091,7 +1095,8 @@
    "glass-forest",
    "vorthani",
    "savage-lords",
-   "ash-wardens"
+   "ash-wardens",
+   "eight-doors"
   ],
   "illustration": {
    "src": "assets/scenes/everfall-painterly-v2-960.webp",
@@ -1431,7 +1436,8 @@
   "related": [
    "highspire",
    "aethyn",
-   "travel"
+   "travel",
+   "eight-doors"
   ],
   "illustration": {
    "src": "assets/scenes/singing-cliffs-painterly-v1-960.webp",
@@ -5278,6 +5284,7 @@
    "armada",
    "mercantile-congress",
    "university",
+   "faction-standing",
    "chartwrights",
    "halsof-varselis",
    "lactinius-windcaller",
@@ -5561,7 +5568,9 @@
    "patches",
    "ranking-cards",
    "inkers-circle",
-   "cord-and-bells"
+   "cord-and-bells",
+   "eight-doors",
+   "faction-standing"
   ],
   "illustration": {
    "src": "assets/powers/hunters-painterly-v1-960.webp",
@@ -5687,6 +5696,7 @@
    "taelon-stormrider",
    "larissa-whitewave",
    "faelen-wolf",
+   "faction-standing",
    "admiralty"
   ],
   "illustration": {
@@ -5804,7 +5814,8 @@
    "council",
    "arbiters",
    "tidecaller-corisande-lark",
-   "dragons"
+   "dragons",
+   "faction-standing"
   ],
   "illustration": {
    "src": "assets/powers/concord-painterly-v1-960.webp",
@@ -6087,6 +6098,7 @@
    "harbor-and-road-work",
    "morgha-wall-holder",
    "quiet-auction",
+   "faction-standing",
    "spire-floor"
   ],
   "translations": {
@@ -6372,7 +6384,8 @@
    "arbiters",
    "the-commons",
    "hunters",
-   "chartwrights"
+   "chartwrights",
+   "faction-standing"
   ],
   "illustration": {
    "src": "assets/powers/university-painterly-v1-960.webp",
@@ -16070,6 +16083,7 @@
    "black-harbor",
    "merrin-games",
    "lighthouses",
+   "eight-doors",
    "skaia",
    "dream-eaters",
    "saltreach",
@@ -17359,6 +17373,7 @@
    "southern-movements",
    "jakupur",
    "sacred-flame",
+   "eight-doors",
    "orka",
    "golgarma"
   ],
@@ -19359,6 +19374,101 @@
      "The Second Sons: Capt. Lucan Alastor's disgraced nobles, reckless, lovable, and broke.",
      "The Flensers: \"Old Knife\" Petra Sallow's badge-stripped poachers no decent Lodge will name."
     ]
+   },
+   {
+    "title": "Age, rank and bells",
+    "paragraphs": [
+     "A company’s age is the age of its name in the Ledger, not of anyone in it. Four of the famous crews are older than a hundred years."
+    ],
+    "table": {
+     "caption": "The famous crews, 175 EC",
+     "headers": [
+      "Company",
+      "Age",
+      "Rank",
+      "Bells",
+      "Note"
+     ],
+     "rows": [
+      [
+       "The Saltborn Nine",
+       "160 years",
+       "Gold",
+       "2",
+       "Always nine. A dead member’s chair is won in a trial."
+      ],
+      [
+       "Crimson Tide",
+       "130 years",
+       "Gold",
+       "4",
+       ""
+      ],
+      [
+       "Karnivool",
+       "110 years",
+       "Silver",
+       "5",
+       "The show passes from ringmaster to ringmaster."
+      ],
+      [
+       "Jubilant",
+       "100 years",
+       "Gold",
+       "1",
+       "House Faust’s company. The captain is always a Faust."
+      ],
+      [
+       "The Second Sons",
+       "60 years",
+       "Silver",
+       "2",
+       "They lose bells to disgrace about as fast as they ring them."
+      ],
+      [
+       "Iron Swan",
+       "40 years",
+       "Gold",
+       "3",
+       ""
+      ],
+      [
+       "The Gilded Wake",
+       "30 years",
+       "Silver",
+       "3",
+       "Bells paid for, mostly, by its sponsor."
+      ],
+      [
+       "The Last Word",
+       "25 years",
+       "Gold",
+       "3",
+       ""
+      ],
+      [
+       "Rolling Thunder",
+       "20 years",
+       "Gold",
+       "2",
+       ""
+      ],
+      [
+       "Zephyr",
+       "15 years",
+       "Gold",
+       "1",
+       ""
+      ],
+      [
+       "Retribution’s Wrath",
+       "3 years",
+       "Silver",
+       "2",
+       ""
+      ]
+     ]
+    }
    }
   ],
   "facts": [],
@@ -19373,7 +19483,9 @@
    "reinhardt-holst",
    "house-holst",
    "hunters",
-   "hunter-companies"
+   "hunter-companies",
+   "cord-and-bells",
+   "eight-doors"
   ],
   "translations": {
    "es": "complete"
@@ -36352,7 +36464,8 @@
    "great-slave-rebellion",
    "most-wanted",
    "talk-of-175-ec",
-   "shade-serpentfang"
+   "shade-serpentfang",
+   "faction-standing"
   ],
   "illustration": {
    "src": "assets/atlas-scenes/free-tide-960.webp",
@@ -37727,7 +37840,8 @@
    "old-pell",
    "ottar-glimm",
    "granny-ylva-skerrow",
-   "vice-and-the-black-market"
+   "vice-and-the-black-market",
+   "faction-standing"
   ],
   "illustration": {
    "src": "assets/atlas-scenes/undertow-960.webp",
@@ -49285,7 +49399,8 @@
   "related": [
    "crys",
    "hunters",
-   "humans"
+   "humans",
+   "eight-doors"
   ],
   "aliases": [
    "Warforged",
@@ -49898,7 +50013,8 @@
    "murkstrider",
    "ssvayuk-the-mud-that-breathes",
    "southern-wilds",
-   "dragons"
+   "dragons",
+   "faction-standing"
   ],
   "aliases": [
    "Bogborn",
@@ -50415,7 +50531,9 @@
    "inkers-circle",
    "ranking-cards",
    "arbiters",
-   "lighthouses"
+   "lighthouses",
+   "eight-doors",
+   "faction-standing"
   ],
   "aliases": [
    "patch",
@@ -51336,7 +51454,8 @@
    "hunters",
    "mercantile-congress",
    "crafts-and-guilds",
-   "hunter-companies"
+   "hunter-companies",
+   "faction-standing"
   ],
   "aliases": [
    "Inkers",
@@ -51751,7 +51870,8 @@
    "armada",
    "hunters",
    "reckoners-hall",
-   "king-tide"
+   "king-tide",
+   "eight-doors"
   ],
   "aliases": [
    "tenant",
@@ -55393,7 +55513,8 @@
    "below",
    "drow",
    "savage-lords",
-   "hunters"
+   "hunters",
+   "eight-doors"
   ],
   "aliases": [
    "Ash Wardens",
@@ -58725,7 +58846,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBoZWlyJ3MgbmFtZSBpcyBpbiBoaXMga2VlcGluZy4qKiBUaGUgRW1wZXJvciBoYXMgYWxyZWFkeSBjaG9zZW47IHRoZSBuYW1lIGlzIHNlYWxlZCBpbiB0aGUgTWF1ZGFuIFBhbGFjZSwgaW4gR2hyYWwncyBrZWVwaW5nLCBhbmQgaXQgaXMgbm90IG9uZSBhbnkgb2YgdGhlIFJheXMgZXhwZWN0LiIsICIqKldoeSBoZSBsZWFkcyBpdC4qKiBIZSBiZWxpZXZlcyBpbiBvYXRocywgbm90IGluIGh1bWFuIHN1cHJlbWFjeSAoc2VlIEF6aHZvcnJhayksIGFuZCBoZSBob2xkcyB0aGUgSW1wZXJpdW0gdG8gaXRzIGNyZWVkIHdpdGhvdXQgbWVyY3k6IHRoZSBJbnF1aXNpdGlvbiBidXJucyBhIGRvdWJ0aW5nIGh1bWFuIGFzIHJlYWRpbHkgYXMgYW55dGhpbmcgZWxzZSBpdCBidXJucy4gVGhlIHB5cmUgaGUgcHV0IG91dCBiZWxvbmdlZCB0byBhIG1hbiB3aG8gaGFkIGNvbmZlc3NlZCB0byBhIGRvdWJ0IGhlIG5ldmVyIGhhZC4gR2hyYWwgZG9lcyBub3QgcHVuaXNoIGEgY3JpbWUgdGhhdCBkaWQgbm90IGhhcHBlbiwgbm90IGV2ZW4gZm9yIHRoZSBJbnF1aXNpdGlvbi4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBoZWlyJ3MgbmFtZSBpcyBpbiBoaXMga2VlcGluZy4qKiBUaGUgRW1wZXJvciBoYXMgYWxyZWFkeSBjaG9zZW47IHRoZSBuYW1lIGlzIHNlYWxlZCBpbiB0aGUgTWF1ZGFuIFBhbGFjZSwgaW4gR2hyYWwncyBrZWVwaW5nLCBhbmQgaXQgaXMgbm90IG9uZSBhbnkgb2YgdGhlIFJheXMgZXhwZWN0LiIsICIqKldoeSBoZSBsZWFkcyBpdC4qKiBIZSBiZWxpZXZlcyBpbiBvYXRocywgbm90IGluIGh1bWFuIHN1cHJlbWFjeSAoc2VlIEF6aHZvcnJhayksIGFuZCBoZSBob2xkcyB0aGUgSW1wZXJpdW0gdG8gaXRzIGNyZWVkIHdpdGhvdXQgbWVyY3k6IHRoZSBJbnF1aXNpdGlvbiBidXJucyBhIGRvdWJ0aW5nIGh1bWFuIGFzIHJlYWRpbHkgYXMgYW55dGhpbmcgZWxzZSBpdCBidXJucy4gVGhlIHB5cmUgaGUgcHV0IG91dCBiZWxvbmdlZCB0byBhIG1hbiB3aG8gaGFkIGNvbmZlc3NlZCB0byBhIGRvdWJ0IGhlIG5ldmVyIGhhZC4gR2hyYWwgZG9lcyBub3QgcHVuaXNoIGEgY3JpbWUgdGhhdCBkaWQgbm90IGhhcHBlbiwgbm90IGV2ZW4gZm9yIHRoZSBJbnF1aXNpdGlvbi4iLCAiKipUaGUgb25lIGJlc2lkZSBLb2hyLioqIFRoZSBsaW5lIHRoZSBNZW1vcnkgYnVybnMgaXMgYWJvdXQgR2hyYWwuIEJlZm9yZSB0aGUgdHdlbHZlIHN0b29kIHVwIGluIHRoZSBWYXVsdCwgaGUgd2FzIGFscmVhZHkgc3RhbmRpbmcgYmVzaWRlIEtvaHIsIGZpZnRlZW4gY2VudHVyaWVzIGFnbywgZml2ZSBodW5kcmVkIHllYXJzIGJlZm9yZSB0aGUgU3VuLVRocm9uZSBnYXZlIGhpbSBhIHBhbGFjZSBhbmQgYW4gb2ZmaWNlLiBUaGUgSW1wZXJpdW3igJlzIGZpcnN0IG9hdGggd2FzIHN3b3JuIHdpdGggYSBnb2xkIGRyYWdvbiBhdCB0aGUgRm91bmRlcuKAmXMgZWxib3cuIEdocmFsIGtub3dzIHRoZSBVbndyaXR0ZW4gaHVudCB0aGF0IHBhZ2UsIGFuZCBsZXRzIHRoZW0uIl19"
    }
   ],
   "related": [
@@ -66284,7 +66405,8 @@
    "unbound",
    "aoifel-the-green-laugh",
    "faewild",
-   "varneth-the-threshold-warden"
+   "varneth-the-threshold-warden",
+   "eight-doors"
   ],
   "aliases": [
    "the Wyrm in the Fold",
@@ -66712,10 +66834,10 @@
     ]
    },
    {
-    "title": "Sister lines and rival lines",
+    "title": "Friends and rivals",
     "paragraphs": [
-     "Two companies can sign a sister line in the Ledger. Sisters share their halls and their Bunks, help each other on contracts, and sell to each other at cost. A company may have three.",
-     "A company can also declare a rival line, and the Chronicler writes that down too. Rivals race for contracts, meet in refereed duels, and earn Ranking points for beating each other. A company may have three of those as well, and some rivalries are eighty years old and nobody remembers why."
+     "Companies make friends the way sailors do: a shared fight, a debt paid, a captain who stood a round when it counted. Friendly companies share their halls and their Bunks when they are in the same port, help each other on contracts, and sell to each other at cost. Nobody writes it down. Everybody knows.",
+     "Rivalries are made the same way, and kept longer. Rival companies race for the same contracts, settle things in duels with a Lodge judge watching, and count every win over the other in the taverns. Some rivalries are eighty years old, and nobody remembers how they started."
     ]
    },
    {
@@ -66746,7 +66868,7 @@
     "title": "At the table",
     "paragraphs": [],
     "list": [
-     "Give the company a sheet: its name, colors, rank and bells, the cord-count with its three columns, its privileges, posts, sisters and rivals, and its hall.",
+     "Give the company a sheet: its name, colors, rank and bells, the cord-count with its three columns, its privileges, posts, friends and rivals, and its hall.",
      "Count the pay of contracts as the company earns it, and ask the players each session what they are paying into the chest.",
      "A sponsor’s gift is the easiest fifth to fill and the one with the most strings.",
      "The Taking is a festival arc on its own: bets, sabotage, old rivals, and a siege nobody is supposed to die in."
@@ -66776,7 +66898,9 @@
    "trials-of-ascension",
    "iron",
    "sigil",
-   "coins-and-prices"
+   "coins-and-prices",
+   "eight-doors",
+   "faction-standing"
   ],
   "aliases": [
    "the cord",
@@ -66785,9 +66909,1120 @@
    "the Rising",
    "the Taking of the Halls",
    "Taken Hall",
-   "sister line",
-   "rival line",
    "company privileges"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "eight-doors",
+  "title": "The Eight Doors",
+  "category": "culture",
+  "region": "All regions",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "Where the islands go to get rich, famous, or lost",
+  "summary": "Eight old places across the islands that turn, refill, and are never the same twice. Adventurers gather at their mouths, race for their depths, and count their lives in patches. Hardly anyone has ever taken a heart.",
+  "epigraph": {
+   "quote": "Knock before you go in. Something is always standing in the door.",
+   "by": "painted over the peg wall at the Hollow Chorus"
+  },
+  "facts": [
+   [
+    "How many",
+    "eight, and hundreds of Cracks"
+   ],
+   [
+    "Who may enter",
+    "anyone: the Council made them open ground"
+   ],
+   [
+    "They turn",
+    "each on its own clock; all eight together every eight years"
+   ],
+   [
+    "Proof",
+    "a patch for every heart reached"
+   ],
+   [
+    "Hearts taken",
+    "two or three times in each door’s records, at most"
+   ],
+   [
+    "Eight patches",
+    "nobody living"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What a door is",
+    "paragraphs": [
+     "A door is a place that will not stay the same. Every few weeks, on its own clock (the fog, the tide, the moon, the season), it turns: its passages move, its chests fill again, and its halls fill again with things that bite. Clearing a door does not close it. Islanders call going in \"crossing a door\", and a delver with five behind her says she has five doors.",
+     "Every door was something else first: a lighthouse, a dwarven forge-hall, a workshop older than any people, an orka temple. Whatever made them doors came later, and nobody agrees on what it was."
+    ]
+   },
+   {
+    "title": "The eight",
+    "paragraphs": [
+     "From the first door a young company tries to the last one an old company dreams about:"
+    ],
+    "list": [
+     "**The Hollow Chorus**, in the Singing Cliffs by Highspire. Wind and song. Levels 3 to 5.",
+     "**The Downward Light**, in the fogs off Greyhaven. Light and fog. Levels 4 to 6.",
+     "**The Swallowing Tree**, in the jungles of the Southern Wilds. Root and sap. Levels 5 to 8.",
+     "**The Drowned Parish**, on the open sea. Tide and bell. Levels 6 to 9.",
+     "**The Ember Throat**, under Everfall. Fire and breath. Levels 8 to 11.",
+     "**The Turning House**, in the hills of the Northern Frontier. Gears and hours. Levels 9 to 12.",
+     "**The Thousand Faces**, upriver from Zal’Kareth. Masks and shadow. Levels 11 to 14.",
+     "**The Last Hall**, under the ice of the Icy Expanse. Frost and memory. Levels 13 to 16."
+    ]
+   },
+   {
+    "title": "Chests of lost things",
+    "paragraphs": [
+     "A door’s chests hold what the world loses: a grandfather’s ring, a sunk ship’s bell, letters that never arrived, the key to a house nobody remembers. Every camp keeps a lost-and-found ledger of what comes up, and families travel from the far islands to read it. Most of the treasure is only treasure. Now and then a widow finds her husband’s watch, still ticking."
+    ]
+   },
+   {
+    "title": "The hearts",
+    "paragraphs": [
+     "At the bottom of every door is its heart, and no two hearts are alike: a sphere of still air that holds one note, a pool of light, a seed that keeps swelling, a pearl that grows with every tide. Every heart grows. Reaching one is the deed of a delver’s life. A heart sheds its skin the way a snake does, and a sliver of that shed is the proof every camp accepts: bring one up, and the door’s patch is sewn on your coat.",
+     "Taking a heart is another thing entirely. It has been done two or three times in each door’s records, and once in the Last Hall’s. When a heart is taken, its door goes quiet: the rooms stop turning, the guardian sleeps, and only strays walk the halls, the monsters that stayed. A year later the door begins to stir, and in five to ten it is itself again.",
+     "A taken heart does not keep. As its door recovers the heart dims, and on the night the door wakes it is simply gone, into the Fold, unless it was used first. So there are rarely more than two or three in the world, and every buyer in the islands knows where each one is. The University and the Krystawrights will pay anything. A letting-smith with a heart can let a masterpiece and know that a tenant will come. Old sailors say a heart thrown into the sea at a thin place brings one lost ship home, on time."
+    ]
+   },
+   {
+    "title": "The turn bell",
+    "paragraphs": [
+     "Every camp hangs a bell that rings by itself when its door is about to turn. Whoever is still inside when it turns has gone into the Fold. Some come out years later, without a day of age on them and with a story nobody believes. Most never come out."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "At the mouth of every door a town grows, and every camp is built on the same bones."
+    ],
+    "list": [
+     "**The Depth Board.** The records: who went deepest, who reached the heart fastest, and the names of the lost.",
+     "**The peg wall.** Every company hangs a peg when it goes in and takes it down when it comes out. The pegs that stay are the dead, and an old woman sends them home.",
+     "**The Ropes.** Rescue crews, paid in advance or in gratitude.",
+     "**Map-sellers,** always one turn behind.",
+     "**Betting houses,** and Inkers drawing cards of the famous delvers.",
+     "**The shared shelf.** In the still rooms, where the door never moves and a party can rest, delvers leave food, rope and potions for whoever comes next. Taking without leaving is the worst manners in the islands."
+    ]
+   },
+   {
+    "title": "Who goes in",
+    "paragraphs": [
+     "Anyone. The Council declared the doors open ground, and no house may own one. The local powers own the camps instead: House Stormweaver takes a toll at the Downward Light, and the Ash Wardens count breaths at the Ember Throat. Delvers are the specialists. The Lodges post rescue and recovery contracts, count a heart reached as a deed worth noting, and a heart taken as a deed of Gold."
+    ]
+   },
+   {
+    "title": "The relics",
+    "paragraphs": [
+     "Each door has its relics: things made in it or for it, long ago, that its halls still recognize. A relic opens its own door’s ways (a floor that stays still, a tide that waits, a breath that holds), and a few are useful in another door, which is how the islands came to argue about the right order. Most relics are lost. Some are in the hands of companies and sellsword bands, and those go deeper than anyone else in their door. Two are tenanted.",
+     "The Smiths’ Guild does not count Hum or Grin among the known tenants. A door, the Guild says, is not a smith."
+    ],
+    "list": [
+     "**Hum**, a tuning fork of cliff-stone, tenanted. It sings the note every chord-lock in the Hollow Chorus wants, and opens the music-locks of the Turning House. The Karnivool’s bandmaster keeps it.",
+     "**The Keeper’s Lamp.** It never goes out in the Downward Light, and the floors in its glow stay where they are. The Saltborn Nine have it.",
+     "**The Grafting Knife.** Cut with it, and sap grows into a bridge where you want one, in the Swallowing Tree or the Drowned Parish. The Flensers have it, and won’t say how.",
+     "**The Low Bell.** Rung, it holds back the Drowned Parish’s tide for the length of a prayer. The Crimson Tide’s.",
+     "**The Breath-Glass.** An hourglass that counts KakanKal’s breaths exactly. Rolling Thunder’s.",
+     "**The Foreman’s Key.** It stops one room of the Turning House from turning, for an hour. The Iron Swan’s.",
+     "**Grin**, the only mask of the Thousand Faces that lets you take it off. It is tenanted, and odd. The Blue Bolts, sellswords of the Saffron Keys, have it.",
+     "**The Thaw-Brand.** A dwarven brand that thaws a way through the Last Hall without waking what is frozen in it. The Last Word’s."
+    ]
+   },
+   {
+    "title": "The Great Turn",
+    "paragraphs": [
+     "Every eight years all eight doors turn on the same night. The islands make a festival and a race of it: companies sail from every port to reach as many hearts as they can in one year, the betting houses take more than they do in a war, and the Inkers print a deck for the year. The next Great Turn is close enough that the books are already open."
+    ]
+   },
+   {
+    "title": "The coat of eight",
+    "paragraphs": [
+     "Nobody living wears all eight patches. Sixty years ago, it is said, the Wandering Gull did: the only company that ever took all eight hearts in a single year. The islands remember it as the Quiet Year, when every door slept. Then the Gull went through a door nobody else could see, and never came back. Its colors still hang in the Goldwind Lodge.",
+     "Last spring one of its Hunters walked into a tavern in Goldwind without a day of age on him, ordered the drink he always ordered, and asked why everybody was staring."
+    ]
+   },
+   {
+    "title": "Door-craft",
+    "paragraphs": [],
+    "list": [
+     "**Relics across doors.** A relic of one door is sometimes the key to another, and Delvers argue about the right order in every tavern.",
+     "**The heart-needle.** A compass that points to the door’s heart, sold at the camp. It is good until the next turn.",
+     "**Shortcuts.** A door opened from inside stays open until the turn. Companies sell where they are.",
+     "**The cost of going down.** In the Downward Light the deeper you go, the harder it is to come back: dizziness, nosebleeds, voices. Every floor down is a decision.",
+     "**The turn’s mark.** Whoever was caught in a turn and came out is changed: an eye of another color, a shadow that lags, a memory that belongs to someone else.",
+     "**A companion.** Now and then a creature of a door follows a delver out, and stays.",
+     "**The Cracks.** Besides the eight there are hundreds of small doors without a rank, good for a first season. Every delver starts in a Crack and dreams about the eight."
+    ]
+   },
+   {
+    "title": "People of the doors",
+    "paragraphs": [],
+    "list": [
+     "**The Gilded Wake** buys the maps, pays the Ropes in advance, arrives second and claims the depth record first.",
+     "**The Peg Rats**, children who grew up on the first floors of the Hollow Chorus and know every shortcut, for a price.",
+     "**Mother Teel**, a one-armed veteran with seven patches, going down the Last Hall for the eighth, for the third time.",
+     "**A squad of the Kohr Imperium’s young officers**, sent to cross doors as a rite, because weakness is a choice. The Knights of the Northern Lights follow them in.",
+     "**The keeper of the peg wall** at every camp, who sews the patches and sends the pegs home; and **a blind singer** at the Hollow Chorus, who tunes your voice before you go in."
+    ]
+   },
+   {
+    "title": "Adventure hooks",
+    "paragraphs": [],
+    "list": [
+     "A family found its drowned son’s ring in the Drowned Parish’s ledger, and wants to know why it came up wet and warm.",
+     "A company has a heart, and the door it came from is waking early. Everyone who wants the heart has worked out the date.",
+     "The turn bell at the Turning House has stopped ringing. The camp does not know whether to go in or run.",
+     "The Hunter of the Wandering Gull wants a crew. He will not say where he is going, only that it is ajar."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Last Hall gave up its heart once, three hundred years ago. The dwarves still won’t say who took it.” (a Rime Ways smuggler)",
+     "“Grin talks to the Bolts at night. They do what it says. They say they don’t.” (a Saffron Keys barmaid)",
+     "“Somebody’s going for all eight this Great Turn. The book has them at forty to one.” (a Goldwind bookmaker)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKldoYXQgaXMgc3RhbmRpbmcgaW4gdGhlIGRvb3IuKiogRWFjaCBkb29yIGlzIGEgcGxhY2Ugd2hlcmUgdGhlIEZvbGQgZHJhaW5zIGludG8gdGhlIHdvcmxkLCBhbmQgZWFjaCB3YXMgYSBtYXN0ZXJwaWVjZSBsb25nIGJlZm9yZSBpdCB3YXMgYSBkb29yLiBBIGNoaWxkIG9mIHRoZSBXeXJtIGluIHRoZSBGb2xkLCBoYXRjaGVkIGluIHRoZSBjcmVhc2UgYmV0d2VlbiB0aGUgcGxhbmVzLCBjYW1lIHRocm91Z2ggZWFjaCBkcmFpbiBhbmQgbW92ZWQgaW4sIHRoZSB3YXkgYSB0ZW5hbnQgbW92ZXMgaW50byBhIG1hc3RlcnBpZWNlLiBUaGV5IGFyZSB0aGUgZ3JlYXQgdGVuYW50czogZWlnaHQgb2YgdGhlIFd5cm3igJlzIGJyb29kLCBlYWNoIGxpdmluZyBpbiBhIGJ1aWxkaW5nLiBUaGUgdHVybmluZyBpcyB0aGUgdGVuYW50IHNoaWZ0aW5nIGluIGl0cyBzbGVlcC4iLCAiKipXaGF0IGEgaGVhcnQgaXMuKiogQSBoZWFydCBpcyBpdHMgdGVuYW504oCZcyBob2FyZDogZXZlcnl0aGluZyBsb3N0IHRoYXQgdGhlIEZvbGQgc2VuZHMgdGhyb3VnaCB0aGUgZHJhaW4sIHByZXNzZWQgaW50byBvbmUgdGhpbmcuIFRoZSB0ZW5hbnQgZ3Jvd3MgaXQgdGhlIHdheSBhIGRyYWdvbiBncm93cyBhIGhvYXJkLiBUYWtlIGl0LCBhbmQgdGhlIHRlbmFudCBzbGVlcHMgYW5kIG1vdXJucyB1bnRpbCBpdCBoYXMgYnVpbHQgYW5vdGhlci4gQSB0YWtlbiBoZWFydCBkaW1zIGJlY2F1c2UgaXRzIHRlbmFudCBpcyBjYWxsaW5nIGl0IGhvbWUsIGFuZCB3aGVuIHRoZSB0ZW5hbnQgd2FrZXMsIHRoZSBoZWFydCBnb2VzLiIsICIqKkh1bSBhbmQgR3JpbioqIHdlcmUgYm9ybiBpbiB0aGVpciBkb29ycy4gVGhleSBhcmUgdGhlIGdyZWF0IHRlbmFudHPigJkgb3duIGJyb29kLCB3aGljaCBpcyB3aHkgdGhlIGRvb3JzIGtub3cgdGhlbSBhbmQgb3BlbiBmb3IgdGhlbS4gV2hldGhlciBldmVyeSBVbW1hciBjYW1lIG91dCBvZiBhIGRvb3IsIHRoZSBVbW1hcmkgd2lsbCBub3Qgc2F5LiBBc2sgb25lLCBhbmQgaXQgdGVsbHMgeW91IHRoYXQgVW1tYXJpIG1lYW5zIHVzLiIsICIqKlRoZSBEb29yIEFqYXIuKiogSWYgYWxsIGVpZ2h0IGhlYXJ0cyBhcmUgdGFrZW4gaW4gb25lIHllYXIsIGEgbmludGggZG9vciBvcGVuczogdGhlIERvb3IgQWphciwgdGhlIFd5cm3igJlzIG93biBuZXN0LCBhdCB0aGUgY3JlYXNlIGl0c2VsZi4gTGV2ZWxzIDE3IGFuZCB1cC4gSXRzIGhvYXJkIGlzIGV2ZXJ5dGhpbmcgdGhhdCB3YXMgZXZlciBsb3N0LiBUaGUgV2FuZGVyaW5nIEd1bGwgd2VudCBpbi4gVGhlIFd5cm0ga2VlcHMgaXRzIGxpbmUgYW5kIHNlbmRzIGhvbWUgYW55IGxpdmluZyB0aGluZyB0aGF0IGFza3MsIGxhdGU6IG9uZSBvZiB0aGVtIGFza2VkLiIsICIqKlRoZSBlaWdodCB0ZW5hbnRzLioqIFRoZSBIb2xsb3cgQ2hvcnVz4oCZcyB3YW50cyBhIHNvbmcgaXQgaGFzIG5ldmVyIGhlYXJkLiBUaGUgRG93bndhcmQgTGlnaHTigJlzIHdhbnRzIGNvbXBhbnksIGFuZCBrZWVwcyBpdC4gVGhlIFN3YWxsb3dpbmcgVHJlZeKAmXMgaXMgaHVuZ3J5LCBhbmQgZmFpci4gVGhlIERyb3duZWQgUGFyaXNo4oCZcyBzdGlsbCByaW5ncyBmb3IgYSBzZXJ2aWNlIG5vYm9keSBjb21lcyB0by4gVGhlIEVtYmVyIFRocm9hdOKAmXMgaXMgYWZyYWlkIG9mIEtha2FuS2FsLiBUaGUgVHVybmluZyBIb3VzZeKAmXMgaXMgY291bnRpbmcgdG93YXJkIHNvbWV0aGluZy4gVGhlIFRob3VzYW5kIEZhY2Vz4oCZIGhhcyBubyBmYWNlIG9mIGl0cyBvd24gYW5kIHdhbnRzIHlvdXJzLiBUaGUgTGFzdCBIYWxs4oCZcyByZW1lbWJlcnMgdGhlIGJhdHRsZSwgYW5kIGlzIHN0aWxsIG9uIHRoZSBkd2FydmVz4oCZIHNpZGUuIl19"
+   }
+  ],
+  "related": [
+   "hollow-chorus",
+   "downward-light",
+   "swallowing-tree",
+   "drowned-parish",
+   "ember-throat",
+   "turning-house",
+   "thousand-faces",
+   "last-hall",
+   "wyrm-in-the-fold",
+   "tenants",
+   "patches",
+   "hunters",
+   "great-hunter-crews",
+   "inkers-circle",
+   "ranking-cards",
+   "council"
+  ],
+  "aliases": [
+   "Eight Doors",
+   "the Doors",
+   "Great Turn",
+   "the Cracks",
+   "heart-chamber",
+   "turn bell"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "hollow-chorus",
+  "title": "The Hollow Chorus",
+  "category": "place",
+  "region": "Central Heartland",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "The first door, and the loudest",
+  "summary": "Wind-carved tunnels in the Singing Cliffs whose doors open to the right note. Every delver’s first door, and the only one you can hear a mile away.",
+  "epigraph": {
+   "quote": "Hum it back. Not like that.",
+   "by": "the blind singer at the Hollow Chorus"
+  },
+  "facts": [
+   [
+    "Where",
+    "the Singing Cliffs, by Highspire"
+   ],
+   [
+    "Element",
+    "wind and song"
+   ],
+   [
+    "Levels",
+    "3 to 5"
+   ],
+   [
+    "Guardian",
+    "a chick of Badron, Queen of Feathers, the size of a ship"
+   ],
+   [
+    "Heart",
+    "a sphere of still air that holds one note"
+   ],
+   [
+    "Relic",
+    "Hum, a tuning fork (the Karnivool’s)"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "The wind made these tunnels, and something taught the wind to sing. Every door inside is shut by a chord, and opens when someone hums the right note. A wrong one brings a gust that throws a delver down the passage like a leaf. That is why chords nobody knows drift over the cliffs at night, and why Highspire stopped complaining about the noise a century ago."
+    ]
+   },
+   {
+    "title": "The way down",
+    "paragraphs": [
+     "The first floors are a school. The Peg Rats run them for coin, and most companies cross them in a morning. Farther down, the chords grow longer and the gusts worse, and at the bottom, in a nest of bent iron and ship’s timber, sits a chick of Badron, Queen of Feathers, the size of a ship and still hungry."
+    ]
+   },
+   {
+    "title": "The heart",
+    "paragraphs": [
+     "The heart is a sphere of still air the size of a cart that holds one note, and has never once let it go. Its shed is a scrap of something like glass that hums when you breathe on it."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "Pegs, Ropes, betting tents, and a blind singer who tunes your voice before you go in, for a copper. Most of the camp’s money comes from first-timers, and most of its stories from second-timers."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Chorus sang a new note last turn. Nobody has found the door it opens.” (a Peg Rat, for a copper)"
+    ]
+   }
+  ],
+  "related": [
+   "eight-doors",
+   "singing-cliffs",
+   "highspire",
+   "badron-queen-of-feathers",
+   "great-hunter-crews"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "downward-light",
+  "title": "The Downward Light",
+  "category": "place",
+  "region": "Northern Frontier",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "A lighthouse that goes down",
+  "summary": "A lighthouse in the fogs off Greyhaven that does not rise but sinks, floor after floor, into the sea, with its lamp still burning at the bottom. House Stormweaver takes a toll at the stair.",
+  "epigraph": {
+   "quote": "Carry the fire. Never let it go out. Never look at what drinks it.",
+   "by": "the toll-keeper’s warning"
+  },
+  "facts": [
+   [
+    "Where",
+    "the fogs off Greyhaven"
+   ],
+   [
+    "Element",
+    "light and fog"
+   ],
+   [
+    "Levels",
+    "4 to 6"
+   ],
+   [
+    "Guardian",
+    "the keeper who stayed"
+   ],
+   [
+    "Heart",
+    "a pool of light, still as oil"
+   ],
+   [
+    "Relic",
+    "the Keeper’s Lamp (the Saltborn Nine’s)"
+   ],
+   [
+    "Toll",
+    "House Stormweaver’s"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "From the sea it is an ordinary lighthouse on a rock, and its light is the wrong color. Inside, the stair goes down instead of up, through floors that should be underwater and are not, toward a lamp that burns at the bottom of the sea."
+    ]
+   },
+   {
+    "title": "The way down",
+    "paragraphs": [
+     "A delver carries fire from lamp to lamp. A lit floor stays where it is. A dark one moves, and the stair does not always come back. Moths live down there that drink light, and a party that loses its last flame finds the stair gone. The deeper you go, the harder the climb: dizziness first, then nosebleeds, then voices. Every floor down is a decision you have to make again on the way up."
+    ]
+   },
+   {
+    "title": "The heart",
+    "paragraphs": [
+     "At the bottom lies a pool of light, still as oil, with the keeper’s lamp burning in it. Its shed is a thin skin of light that keeps glowing for a month."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "House Stormweaver keeps the rock and takes a toll at the stair, as it takes a toll on every light it keeps. The camp is a ring of moored boats, and its Ropes are the best on the north coast, because they have to be."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The keeper who stayed still trims the lamp. Some nights he comes up the stair to ask what year it is.” (a Greyhaven boatman)"
+    ]
+   }
+  ],
+  "related": [
+   "eight-doors",
+   "greyhaven"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "swallowing-tree",
+  "title": "The Swallowing Tree",
+  "category": "place",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "A fortress eaten by a tree",
+  "summary": "A titan of a tree in the jungles of the Southern Wilds that swallowed an orka fortress whole. The paths cut through it grow back every night, and its sap grows bridges.",
+  "epigraph": {
+   "quote": "Cut nothing you can’t climb back over.",
+   "by": "a Delvers’ rule in the branch-town"
+  },
+  "facts": [
+   [
+    "Where",
+    "the jungles of the Southern Wilds"
+   ],
+   [
+    "Element",
+    "root and sap"
+   ],
+   [
+    "Levels",
+    "5 to 8"
+   ],
+   [
+    "Guardian",
+    "a son of Momumba, Lord of Apes"
+   ],
+   [
+    "Heart",
+    "a seed that keeps swelling"
+   ],
+   [
+    "Relic",
+    "the Grafting Knife (the Flensers’)"
+   ],
+   [
+    "Camp",
+    "a town in the branches"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "Long ago a tree grew over an orka fortress, and kept growing, and swallowed it. The fortress is still in there, walls and halls and wells, wrapped in wood as hard as stone, and the paths you cut through it grow back every night."
+    ]
+   },
+   {
+    "title": "The way down",
+    "paragraphs": [
+     "Sap is the key. Smeared on a wall it grows roots, and the roots make bridges, ladders and handholds until morning. Run out of sap, and the way home closes behind you. Deep in the tree waits a son of Momumba, Lord of Apes, who has never let anything leave with the tree’s fruit."
+    ]
+   },
+   {
+    "title": "The heart",
+    "paragraphs": [
+     "The heart is a seed the size of a cart, buried in the fortress’s old throne room, and it keeps swelling. Its shed is a husk that sprouts in any soil."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "A town in the branches, three hundred feet up, joined by rope bridges. It is the only camp where the delvers sleep above their door."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The tree swallowed a company last year. In the spring the leaves on that side came out in their colors.” (a branch-town cook)"
+    ]
+   }
+  ],
+  "related": [
+   "eight-doors",
+   "southern-wilds",
+   "momumba-lord-of-apes",
+   "orka"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "drowned-parish",
+  "title": "The Drowned Parish",
+  "category": "place",
+  "region": "The Sea",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "A town that sank in a night, and breathes twice a day",
+  "summary": "A town of the Landing that sank in a single night, catacombs and all, and lies whole on the sea floor. It floods and drains twice a day, and its bell rings at low tide.",
+  "epigraph": {
+   "quote": "When the bell stops, swim.",
+   "by": "carved over the camp’s only ladder"
+  },
+  "facts": [
+   [
+    "Where",
+    "the open sea"
+   ],
+   [
+    "Element",
+    "tide and bell"
+   ],
+   [
+    "Levels",
+    "6 to 9"
+   ],
+   [
+    "Guardian",
+    "a drowned knight the Grey Fathoms never gave back"
+   ],
+   [
+    "Heart",
+    "a pearl that grows with every tide"
+   ],
+   [
+    "Relic",
+    "the Low Bell (the Crimson Tide’s)"
+   ],
+   [
+    "Camp",
+    "a raft of boats lashed together"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "In the first years after the Landing a town stood on a low island here, with a church, a market and catacombs under both. One night the sea took it. It did not take it far: the town is still there, on the bottom, and twice a day the sea draws back and leaves it standing in the air, dripping, with its bell ringing."
+    ]
+   },
+   {
+    "title": "The way down",
+    "paragraphs": [
+     "Delvers go in when the bell rings and the water goes out, and they must be out, or above it, when the tide comes back. The catacombs flood first. Deep inside, a drowned knight walks the aisles, and the Grey Fathoms, who keep the drowned and give them back, have never given back this one."
+    ]
+   },
+   {
+    "title": "The heart",
+    "paragraphs": [
+     "Under the church lies the heart, a pearl that grows with every tide, the size of a man’s head and gaining. Its shed is a scale of nacre that is always wet."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "Boats lashed together into a floating town that rides above the parish and moves with the weather. Its lost-and-found ledger is the longest in the islands, because the sea gives back more than any other door."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The bell rang at high tide last month. Nobody went down. Something came up.” (a raft-town ferryman)"
+    ]
+   }
+  ],
+  "related": [
+   "eight-doors",
+   "exodus-and-the-landing"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "ember-throat",
+  "title": "The Ember Throat",
+  "category": "place",
+  "region": "Central Heartland",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "A forge that slid into a sleeping fire",
+  "summary": "A dwarven forge-hall under Everfall that slid down into the magma where KakanKal sleeps. The lava rises and falls with his breathing, and the Ash Wardens count every breath.",
+  "epigraph": {
+   "quote": "In on the out-breath. Out before the in.",
+   "by": "the Ash Wardens’ rule"
+  },
+  "facts": [
+   [
+    "Where",
+    "under Everfall"
+   ],
+   [
+    "Element",
+    "fire and breath"
+   ],
+   [
+    "Levels",
+    "8 to 11"
+   ],
+   [
+    "Guardian",
+    "a salamander born of KakanKal’s fire"
+   ],
+   [
+    "Heart",
+    "a lake of white fire that does not burn"
+   ],
+   [
+    "Relic",
+    "the Breath-Glass (Rolling Thunder’s)"
+   ],
+   [
+    "Gatekeepers",
+    "the Ash Wardens"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "A dwarven forge-hall built too close to the fire slid into it, long ago, and did not melt. It hangs in the magma under Everfall, where KakanKal, Emperor of Flames, sleeps, and the lava rises and falls through it with his breathing."
+    ]
+   },
+   {
+    "title": "The way down",
+    "paragraphs": [
+     "Delvers cross between breaths. When the Emperor breathes out the lava falls and the halls open; when he breathes in it rises, and whoever is still in the low halls is nowhere afterward. A salamander born of his fire guards the deepest forge."
+    ]
+   },
+   {
+    "title": "The heart",
+    "paragraphs": [
+     "The heart is a lake of white fire that does not burn, in the forge where the dwarves worked their last piece. Its shed is a cinder that is cold to the touch and never goes out."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "The Ash Wardens keep the stair and count the breaths aloud, day and night, in shifts. Nobody goes in without a Warden’s count, and the Wardens will not count for anyone they think might wake him."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“He breathed out twice in a row last winter. The Wardens haven’t said a word about it since.” (an Everfall innkeeper)"
+    ]
+   }
+  ],
+  "related": [
+   "eight-doors",
+   "everfall",
+   "kakankal-emperor-of-flames",
+   "ash-wardens"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "turning-house",
+  "title": "The Turning House",
+  "category": "place",
+  "region": "Northern Frontier",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "The workshop where the made were made",
+  "summary": "A workshop in the hills of the Northern Frontier, older than any people, where the warforged were made. Its rooms turn like the parts of a clock, and its sleepers wake when they are touched.",
+  "epigraph": {
+   "quote": "Don’t touch anything that’s lying down.",
+   "by": "the Frontier rule"
+  },
+  "facts": [
+   [
+    "Where",
+    "the hills of the Northern Frontier"
+   ],
+   [
+    "Element",
+    "gears and hours"
+   ],
+   [
+    "Levels",
+    "9 to 12"
+   ],
+   [
+    "Guardian",
+    "the Foreman, a warforged with eight arms"
+   ],
+   [
+    "Heart",
+    "a gear of light that turns on nothing"
+   ],
+   [
+    "Relic",
+    "the Foreman’s Key (the Iron Swan’s)"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "Nobody can build a warforged now, and this is where they were built: a workshop sunk into the hills, older than any of the islands’ peoples. Its rooms turn on great axles, slowly, like the parts of a clock, and a door that opened onto a hall an hour ago opens onto a wall."
+    ]
+   },
+   {
+    "title": "The way down",
+    "paragraphs": [
+     "Delvers learn to read the turn and ride it. The benches are full of warforged lying unfinished or asleep, and they wake when they are touched, not always friendly. Many of the islands’ found warforged came out of here. The deepest room is kept by the Foreman, who has eight arms and has never stopped working."
+    ]
+   },
+   {
+    "title": "The heart",
+    "paragraphs": [
+     "The heart is a gear made of light, turning on nothing, a little faster every year. Its shed is a brass tooth that is warm and ticks."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "A frontier camp of tents and wagons, half delvers and half warforged who come back to look for their own names on the benches."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“A warforged walked out of the House last turn and asked for its maker by name. The name was carved on the bench it woke on.” (a Frontier tinker)"
+    ]
+   }
+  ],
+  "related": [
+   "eight-doors",
+   "northern-frontier",
+   "warforged"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "thousand-faces",
+  "title": "The Thousand Faces",
+  "category": "place",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "The temple of masks",
+  "summary": "The temple upriver from Zal’Kareth where the orka made the masks of their pacts. A mask lets you see what its face saw and go where it went, and every mask wants to stay on.",
+  "epigraph": {
+   "quote": "Take it off while you still want to.",
+   "by": "a Sacred Flame warning, painted at the landing"
+  },
+  "facts": [
+   [
+    "Where",
+    "upriver from Zal’Kareth"
+   ],
+   [
+    "Element",
+    "masks and shadow"
+   ],
+   [
+    "Levels",
+    "11 to 14"
+   ],
+   [
+    "Guardian",
+    "the Faceless, who wears the faces of those who failed"
+   ],
+   [
+    "Heart",
+    "a pool of black water that shows you someone else"
+   ],
+   [
+    "Relic",
+    "Grin (the Blue Bolts’)"
+   ],
+   [
+    "Contested by",
+    "the Ninth Shovel and the Sacred Flame"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "Here the orka made the masks they wore to bargain with daemons, and hung them by the thousand on the temple’s walls. They are still there, and they are still watching the door."
+    ]
+   },
+   {
+    "title": "The way down",
+    "paragraphs": [
+     "Put on a mask and you see what its face saw, and can go where it went: through a wall that was a door once, over a bridge that fell centuries ago. Every mask wants to stay on, and the longer you wear one, the less you want to take it off. Deep inside walks the Faceless, wearing the faces of the delvers who didn’t."
+    ]
+   },
+   {
+    "title": "The heart",
+    "paragraphs": [
+     "The heart is a pool of black water that shows you your own face as somebody else’s, and grows deeper every year. Its shed is a sliver of black glass with a face in it, never the same face twice."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "The Ninth Shovel buys masks at the landing, and the Sacred Flame wants the temple sealed. The camp is where the two of them meet without killing each other, mostly."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Every mask in that temple wants to stay on. Grin is the one that lets you go. Ask yourself why.” (a Sacred Flame acolyte)"
+    ]
+   }
+  ],
+  "related": [
+   "eight-doors",
+   "zalkareth",
+   "orka",
+   "sacred-flame"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "last-hall",
+  "title": "The Last Hall",
+  "category": "place",
+  "region": "Icy Expanse",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "A battle frozen in the instant it was lost",
+  "summary": "A dwarven hall under the ice of the Icy Expanse, frozen in the instant it fell to the orka, with the battle still standing in it. Fire opens the way. What thaws, wakes.",
+  "epigraph": {
+   "quote": "Burn slow.",
+   "by": "the hold-scribes at the gate"
+  },
+  "facts": [
+   [
+    "Where",
+    "under the ice of the Icy Expanse, by the Rime Ways"
+   ],
+   [
+    "Element",
+    "frost and memory"
+   ],
+   [
+    "Levels",
+    "13 to 16"
+   ],
+   [
+    "Guardian",
+    "an orka warlord, frozen in mid-blow"
+   ],
+   [
+    "Heart",
+    "a gem of ice that grows like frost"
+   ],
+   [
+    "Relic",
+    "the Thaw-Brand (the Last Word’s)"
+   ],
+   [
+    "Hearts taken",
+    "once"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What it is",
+    "paragraphs": [
+     "When the orka broke into this hall, the cold came in behind them all at once and stopped everything. Dwarves and orka still stand in the ice where they stood that day, swinging, falling, shouting, in the light of torches frozen in mid-flame."
+    ]
+   },
+   {
+    "title": "The way down",
+    "paragraphs": [
+     "Fire opens the way, and every way you open thaws something. What thaws, wakes, and goes on with the battle exactly where it left off. At the bottom stands an orka warlord in mid-blow, and every delver who has reached the heart has had to decide whether to let him finish it."
+    ]
+   },
+   {
+    "title": "The heart",
+    "paragraphs": [
+     "The heart is a gem of ice that grows like frost on a window, slowly, in patterns. It has been taken once in all the records. Its shed is a snowflake that does not melt."
+    ]
+   },
+   {
+    "title": "The camp",
+    "paragraphs": [
+     "The hold-scribes wait at the gate with their books. They write down the name of every dwarf a delver saw in the ice, and ask everyone who comes up for the last thing the hall said."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Somebody’s been down there with a brand that doesn’t wake them. The scribes want to know who, and they’re not asking nicely.” (a Rime Ways smuggler)"
+    ]
+   }
+  ],
+  "related": [
+   "eight-doors",
+   "icy-expanse",
+   "rime-ways",
+   "orka"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "faction-standing",
+  "title": "Faction Standing",
+  "category": "culture",
+  "region": "All regions",
+  "source": "Kalvatar Library · 175 EC",
+  "subtitle": "What the islands’ powers will do for you, and against you",
+  "summary": "How a character or a company stands with the islands’ factions: five steps, each with the faction’s own name, the patch at the third, and enmity under them. Ten factions and their ladders.",
+  "epigraph": {
+   "quote": "Everybody keeps an account of you. The trick is to be worth something in it.",
+   "by": "a Mercantile Congress clerk"
+  },
+  "facts": [
+   [
+    "Steps",
+    "five, named by each faction"
+   ],
+   [
+    "Under them",
+    "enmity, -1 to -3"
+   ],
+   [
+    "The patch",
+    "at the third step"
+   ],
+   [
+    "Goodwill",
+    "+1 or +2 to Charisma checks"
+   ],
+   [
+    "Discounts",
+    "10 or 20 percent, never past a quarter"
+   ],
+   [
+    "Who has it",
+    "characters, and companies"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "How standing works",
+    "paragraphs": [
+     "Every faction in the islands keeps an account of you, whether you asked it to or not. Standing climbs in five steps, each with the faction’s own name for it, and under the first lies enmity, in three. A character has standing, and so does a company."
+    ],
+    "list": [
+     "**Up.** Work for the faction, do it favors, give it gifts, and do deeds it can boast of, and you climb. Every step is harder than the last.",
+     "**The patch at the third step.** At the third step the faction gives you its patch (or its mark, for those who don’t sew), and its benefits work when you wear it or when its people know who you are. Every keeper knows a forged patch on sight.",
+     "**Down.** Betray it, fail it, or work against it, and you fall. Wearing a faction’s patch costs you standing with its rivals: the Armada and the Free Tide, the Council and the Undertow, the Sacred Flame and the Ninth Shovel.",
+     "**Limits.** No discount goes past a quarter, and the bonuses of different factions don’t add up: use the best one.",
+     "**What it buys.** Goodwill (+1 or +2 to Charisma checks with the faction’s people), money (10 or 20 percent off, better prices, credit), access (lands, ports, archives, safe houses), services (healing, passage, a bed, a lawyer, a fence), one great favor per adventure near the top, and at the top a title or a thing."
+    ]
+   },
+   {
+    "title": "The Hunters",
+    "paragraphs": [
+     "For a Hunter, standing with the Hunters is rank, and a company’s standing is its bells (see The Cord and the Bells). What each rank brings:"
+    ],
+    "table": {
+     "caption": "The Hunters",
+     "headers": [
+      "Rank",
+      "You",
+      "Your company"
+     ],
+     "rows": [
+      [
+       "Bronze",
+       "Lodge bed and board at cost, and the open board",
+       "Third bell: first pick of the board once a month"
+      ],
+      [
+       "Silver",
+       "10 percent off at the Quartermaster, and a vote at the moots",
+       "Hands on the line, and a berth at the Lodge quay. Fifth bell: a hall"
+      ],
+      [
+       "Gold",
+       "20 percent off at the Quartermaster, sealed contracts, and credit with the Lodge",
+       "An iron of its own each year, and a Lodge that stands bail"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The Armada",
+    "paragraphs": [
+     "Saluted, Piped Aboard, Of the Fleet, Honored Officer, Brother of the Sea."
+    ],
+    "list": [
+     "**Saluted.** The harbor sentries let you through without a search.",
+     "**Piped Aboard.** Passage on a navy tender when one is going your way, at the sailors’ mess rate.",
+     "**Of the Fleet** (the patch). +1 with the Armada’s sailors and officers, and 10 percent off rope, powder and repairs at the dockyards.",
+     "**Honored Officer.** Passage on a warship once per adventure, and an officer who will vouch for you before a magistrate.",
+     "**Brother of the Sea.** +2 with the Armada. A Fleetlord knows your name, and once per adventure a ship of the line comes when you call, if it can.",
+     "**Enmity.** -1: searched in every harbor. -2: boarded on sight. -3: a price on your head in the fleet’s books."
+    ]
+   },
+   {
+    "title": "The Council of the Charted Isles",
+    "paragraphs": [
+     "Registered, Known to the Clerks, Charter-friend, Of the Chamber, Friend of the Charter."
+    ],
+    "list": [
+     "**Registered.** Your papers move at the usual speed, which is to say slowly.",
+     "**Known to the Clerks.** Permits in half the time.",
+     "**Charter-friend** (the patch). +1 with the Council’s officials, and 10 percent off fees and fines.",
+     "**Of the Chamber.** A magistrate hears your case within the week, and a sealed letter of passage between the islands.",
+     "**Friend of the Charter.** +2 with officials, the title, and once per adventure a Council seat speaks for you.",
+     "**Enmity.** -1: every permit lost twice. -2: a magistrate watching you. -3: your name in the Council’s warrants."
+    ]
+   },
+   {
+    "title": "The Concord",
+    "paragraphs": [
+     "Welcome, Of the Pew, Kept, Sheltered, Hand of the Concord."
+    ],
+    "list": [
+     "**Welcome.** A bed and a bowl at any temple, once.",
+     "**Of the Pew.** Healing at cost at any temple.",
+     "**Kept** (the patch). +1 with priests and the faithful, and sanctuary: nobody may take you out of a Concord temple for three days.",
+     "**Sheltered.** A priest travels with you for one adventure, and restorations at cost.",
+     "**Hand of the Concord.** +2 with the faithful, the title, and once per adventure a whole congregation turns out for you.",
+     "**Enmity.** -1: no bed at the temples. -2: refused healing. -3: preached against from the pulpit."
+    ]
+   },
+   {
+    "title": "The University of Kalvatar",
+    "paragraphs": [
+     "Visitor, Reader, Of the College, Fellow, Friend of the League."
+    ],
+    "list": [
+     "**Visitor.** The public halls and the lectures.",
+     "**Reader.** The reading rooms, and appraisals at cost.",
+     "**Of the College** (the patch). +1 with scholars, the archives on request, and your papers with the Arcane Registry in half the time.",
+     "**Fellow.** A scholar’s help with one question per adventure, and the League of Explorers’ maps.",
+     "**Friend of the League.** +2 with scholars, the title, and the right to name what you find.",
+     "**Enmity.** -1: the reading rooms are closed to you. -2: your discoveries credited to somebody else. -3: struck from every library."
+    ]
+   },
+   {
+    "title": "The Mercantile Congress",
+    "paragraphs": [
+     "Customer, Account, Trusted Trader, Partner, Voice of the Congress."
+    ],
+    "list": [
+     "**Customer.** A fair rate at any Congress counting-house.",
+     "**Account.** Credit up to 100 Orsals.",
+     "**Trusted Trader** (the patch). +1 with merchants, 10 percent better prices when you sell, and credit up to 500.",
+     "**Partner.** Letters of credit honored in every port, and 20 percent off one large purchase per adventure.",
+     "**Voice of the Congress.** +2 with merchants, a share in one voyage a year, and a voice at the Congress.",
+     "**Enmity.** -1: bad rates. -2: no credit anywhere. -3: boycotted: no Congress house will sell to you."
+    ]
+   },
+   {
+    "title": "The Inkers’ Circle",
+    "paragraphs": [
+     "Noticed, Inked, Carded, Collected, Legend."
+    ],
+    "list": [
+     "**Noticed.** Your name in a broadsheet, spelled wrong.",
+     "**Inked.** Your deeds in print, and +1 to Charisma checks in the ports where they sell.",
+     "**Carded** (the patch). Your own Ranking card, and the Circle pays you for your stories.",
+     "**Collected.** A special printing, and the Circle’s shops tell you who has been asking about you.",
+     "**Legend.** +2 in any port. Children play you in the street.",
+     "**Enmity.** -1: your failures in print. -2: a card that mocks you. -3: every shop in the islands sells your worst day."
+    ]
+   },
+   {
+    "title": "The Free Tide",
+    "paragraphs": [
+     "Not Shot At, Hailed, Free Hand, Sworn of the Tide, Captain’s Equal."
+    ],
+    "list": [
+     "**Not Shot At.** Free Tide ships hail before they fire.",
+     "**Hailed.** A night’s safe harbor in any Free Tide port.",
+     "**Free Hand** (the patch). +1 with Free Tide sailors, your parley honored, and 10 percent off in their markets.",
+     "**Sworn of the Tide.** A pilot through the shoals to their hidden anchorages.",
+     "**Captain’s Equal.** +2 with the Tide, a vote at its moot, and once per adventure a ship that comes when you call.",
+     "**Enmity.** -1: boarded. -2: a price on you. -3: the black flag: every Free Tide hull hunts you."
+    ]
+   },
+   {
+    "title": "The Undertow",
+    "paragraphs": [
+     "Seen, Useful, Kin of the Current, Trusted Hand, Under the Tow. The Undertow sews no patch; at the third step you are given its mark, inked where it won’t show."
+    ],
+    "list": [
+     "**Seen.** They don’t rob you.",
+     "**Useful.** A fence who pays half of what a thing is worth, which is fair.",
+     "**Kin of the Current** (the mark). +1 with the Undertow, safe houses in the great ports, and 10 percent off what isn’t legal.",
+     "**Trusted Hand.** Smuggler’s passage anywhere, no questions, and a forger at cost.",
+     "**Under the Tow.** +2 with the Undertow, and once per adventure a word from the top makes a problem disappear.",
+     "**Enmity.** -1: robbed. -2: sold to the watch. -3: the Undertow wants you in the harbor."
+    ]
+   },
+   {
+    "title": "The Bogborn",
+    "paragraphs": [
+     "Tolerated, Neighbor, Cousin, Kin, Blood of the Swamp. The Bogborn sew no patch; at the third step a family gives you a reed collar."
+    ],
+    "list": [
+     "**Tolerated.** They don’t shoot first.",
+     "**Neighbor.** A guide into the Slowwater, and local prices.",
+     "**Cousin** (the collar). +1 with the Bogborn, the deep Slowwater opened to you, and a roof in a stilt-house.",
+     "**Kin.** One of them fights at your side once per adventure.",
+     "**Blood of the Swamp.** +2 with the Bogborn. They hide you from anybody, the Council included, you have a chair on the porch council, and Miss Murg knows your name.",
+     "**Enmity.** -1: lost in the reeds. -2: the family remembers. -3: the swamp has you."
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "Keep standing on the character sheet, one line per faction, and on the company sheet beside the bells.",
+     "Move it a step for a deed the faction will talk about, not for every errand.",
+     "A patch is a promise to the faction as much as a benefit. Its people will ask you for things.",
+     "More factions will follow: the noble houses, the old companies, the dwarven holds, the Coral Courts, the Fae Courts, the southern tribes, the Mist Runners, the Sacred Flame and the Ninth Shovel."
+    ]
+   }
+  ],
+  "related": [
+   "hunters",
+   "armada",
+   "council",
+   "concord",
+   "university",
+   "mercantile-congress",
+   "inkers-circle",
+   "free-tide",
+   "undertow",
+   "bogborn",
+   "patches",
+   "cord-and-bells"
+  ],
+  "aliases": [
+   "Faction Standing",
+   "standing",
+   "reputation"
   ],
   "translations": {
    "es": "complete"
@@ -68069,7 +69304,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSByaW5nIG9mIGdydWRnZXMgaXMgdGhlIFRocm9uZeKAmXMgd29yay4qKiBUaGUgdHdlbHZlIGhvdXNlcyBoYXRlIG9uZSBhbm90aGVyIGluIGZvdXIgcmluZ3Mgb2YgdGhyZWU6IHRoZSBDb3VydCAoTWV5cmFuZGFyIGhhdGVzIFNhcm1ldGgsIFNhcm1ldGggaGF0ZXMgT3NraGFyZXRoLCBPc2toYXJldGggaGF0ZXMgTWV5cmFuZGFyKSwgdGhlIE1pbmQgKE5la2hyYXRoLCBVemhyYWtoYW4sIElsdmFycmFrKSwgdGhlIFdhciAoVGFsbGFyYW4sIFphcmtoYXVuLCBLYXVyZ2F0aCksIGFuZCB0aGUgQ2hhaW4gKEhldGhnb3IsIFZoYXJyb2dhbiwgWXNnaGFyciksIGFuZCBldmVyeSBhbGxpYW5jZSBjcm9zc2VzIGZyb20gb25lIHJpbmcgdG8gYW5vdGhlci4gSG93ZXZlciB0aGUgdHdlbHZlIGRpdmlkZSwgYW55IGZpdmUgb2YgdGhlbSBob2xkIHR3byBob3VzZXMgdGhhdCBoYXRlIGVhY2ggb3RoZXIsIHNvIG5vIGJsb2Mgb2Ygc2V2ZW4gY2FuIGV2ZXIgZm9ybSwgYW5kIGluIGV2ZXJ5IHNpeCBhZ2FpbnN0IHNpeCB0aGVyZSBpcyBhIGtuaWZlIG9uIGJvdGggc2lkZXM6IHRoZSBUYWJsZSBzcGxpdHMsIGFuZCB0aGUgSGFtbWVyIGRlY2lkZXMuIEl0IGlzIG5vdCBjaGFuY2UuIFRoZSBWb2wgS29ocuKAmUhhbCBncmV3IGV2ZXJ5IGdydWRnZSBvdmVyIGNlbnR1cmllcywgYSBjb250cmFjdCByZWZ1c2VkIGhlcmUsIGEgbWFycmlhZ2UgZm9yYmlkZGVuIHRoZXJlLCBhIHNlYXQgYXQgYSBmZWFzdCBtb3ZlZCBvbmUgcGxhY2UgZG93bi4gRXZlcnkgaG91c2UgYmVsaWV2ZXMgaXRzIGhhdHJlZCBpcyBpdHMgb3duLiIsICIqKlRoZSBjcmltZSBvZiB0aGUgdW5tYWRlIGhvdXNlLioqIFRoZSBob3VzZSB0aGF0IGhlbGQgdGhlIEZsZWV0IGJlZm9yZSB0aGUgVGFsbGFyYW4gaGFkIG5vdCBmYWlsZWQuIEl0IGhhZCBidWlsdCBhIGJsb2Mgb2Ygc2V2ZW4gd2l0aCBubyBrbmlmZSBpbnNpZGUgaXQsIGFuZCBmb3Igb25lIHNlYXNvbiB0aGUgVGFibGUgdm90ZWQgd2l0aG91dCB0aGUgU3VuLiBUaGUgSGFtbWVyIGZlbGwgZm9yIHRoYXQsIGFuZCB0aGUgVGhyb25lIGhhcyBhcnJhbmdlZCB0aGUgZ3J1ZGdlcyBldmVyIHNpbmNlIHNvIHRoYXQgbm8gZml2ZSBvZiB0aGVtIGNhbiBzaXQgdG9nZXRoZXIgaW4gcGVhY2UuIEF0IHRoZSBJcm9uIFRhYmxlIHRoZSBvbmx5IHRydWUgY3JpbWUgaXMgdW5pdHkuIiwgIioqTm9ib2R5IHdhcyBmaXJzdC4qKiBLb2hy4oCZcyBvd24gYWNjb3VudCBvZiB0aGUgVmF1bHQsIGluIGhpcyBoYW5kLCBzYXlzIHRoZSB0d2VsdmUgc3Rvb2QgdXAgdG9nZXRoZXIsIGF0IG9uY2UuIFRoZSBTdW7igJlzIGhvdXNlIGhhcyBrZXB0IGl0IGZvciBmaWZ0ZWVuIGNlbnR1cmllcyBhbmQgbmV2ZXIgc2hvd24gaXQsIGJlY2F1c2UgdGhlIHF1YXJyZWwgb3ZlciB0aGUgY2hhaXIgYXQgbm9vbiBpcyB3b3J0aCBtb3JlIHRvIHRoZSBUaHJvbmUgdGhhbiB0aGUgdHJ1dGguIiwgIioqU29tZWJvZHkgd2FzLioqIEJlZm9yZSB0aGUgdHdlbHZlIHN0b29kLCBvbmUgd2FzIGFscmVhZHkgc3RhbmRpbmcgYmVzaWRlIEtvaHIsIGFuZCB3YXMgbm90IGh1bWFuLiBUaGUgb2xkZXN0IGNvcGllcyBvZiB0aGUgd2FsayBzYXkgc28gaW4gYSBzaW5nbGUgbGluZSwgYW5kIHRoZSBNZW1vcnkgYnVybnMgdGhhdCBsaW5lIHdoZXJldmVyIGl0IHR1cm5zIHVwOyB0aGUgVW53cml0dGVuIGFyZSwgYmVmb3JlIGFueXRoaW5nIGVsc2UsIHRoZSBodW50ZXJzIG9mIHRoYXQgcGFnZS4gVGhlIGZpcnN0IHRydXRoIHdvdWxkIGVuZCB0aGUgcXVhcnJlbC4gVGhlIHNlY29uZCB3b3VsZCBlbmQgdGhlIEltcGVyaXVtLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSByaW5nIG9mIGdydWRnZXMgaXMgdGhlIFRocm9uZeKAmXMgd29yay4qKiBUaGUgdHdlbHZlIGhvdXNlcyBoYXRlIG9uZSBhbm90aGVyIGluIGZvdXIgcmluZ3Mgb2YgdGhyZWU6IHRoZSBDb3VydCAoTWV5cmFuZGFyIGhhdGVzIFNhcm1ldGgsIFNhcm1ldGggaGF0ZXMgT3NraGFyZXRoLCBPc2toYXJldGggaGF0ZXMgTWV5cmFuZGFyKSwgdGhlIE1pbmQgKE5la2hyYXRoLCBVemhyYWtoYW4sIElsdmFycmFrKSwgdGhlIFdhciAoVGFsbGFyYW4sIFphcmtoYXVuLCBLYXVyZ2F0aCksIGFuZCB0aGUgQ2hhaW4gKEhldGhnb3IsIFZoYXJyb2dhbiwgWXNnaGFyciksIGFuZCBldmVyeSBhbGxpYW5jZSBjcm9zc2VzIGZyb20gb25lIHJpbmcgdG8gYW5vdGhlci4gSG93ZXZlciB0aGUgdHdlbHZlIGRpdmlkZSwgYW55IGZpdmUgb2YgdGhlbSBob2xkIHR3byBob3VzZXMgdGhhdCBoYXRlIGVhY2ggb3RoZXIsIHNvIG5vIGJsb2Mgb2Ygc2V2ZW4gY2FuIGV2ZXIgZm9ybSwgYW5kIGluIGV2ZXJ5IHNpeCBhZ2FpbnN0IHNpeCB0aGVyZSBpcyBhIGtuaWZlIG9uIGJvdGggc2lkZXM6IHRoZSBUYWJsZSBzcGxpdHMsIGFuZCB0aGUgSGFtbWVyIGRlY2lkZXMuIEl0IGlzIG5vdCBjaGFuY2UuIFRoZSBWb2wgS29ocuKAmUhhbCBncmV3IGV2ZXJ5IGdydWRnZSBvdmVyIGNlbnR1cmllcywgYSBjb250cmFjdCByZWZ1c2VkIGhlcmUsIGEgbWFycmlhZ2UgZm9yYmlkZGVuIHRoZXJlLCBhIHNlYXQgYXQgYSBmZWFzdCBtb3ZlZCBvbmUgcGxhY2UgZG93bi4gRXZlcnkgaG91c2UgYmVsaWV2ZXMgaXRzIGhhdHJlZCBpcyBpdHMgb3duLiIsICIqKlRoZSBjcmltZSBvZiB0aGUgdW5tYWRlIGhvdXNlLioqIFRoZSBob3VzZSB0aGF0IGhlbGQgdGhlIEZsZWV0IGJlZm9yZSB0aGUgVGFsbGFyYW4gaGFkIG5vdCBmYWlsZWQuIEl0IGhhZCBidWlsdCBhIGJsb2Mgb2Ygc2V2ZW4gd2l0aCBubyBrbmlmZSBpbnNpZGUgaXQsIGFuZCBmb3Igb25lIHNlYXNvbiB0aGUgVGFibGUgdm90ZWQgd2l0aG91dCB0aGUgU3VuLiBUaGUgSGFtbWVyIGZlbGwgZm9yIHRoYXQsIGFuZCB0aGUgVGhyb25lIGhhcyBhcnJhbmdlZCB0aGUgZ3J1ZGdlcyBldmVyIHNpbmNlIHNvIHRoYXQgbm8gZml2ZSBvZiB0aGVtIGNhbiBzaXQgdG9nZXRoZXIgaW4gcGVhY2UuIEF0IHRoZSBJcm9uIFRhYmxlIHRoZSBvbmx5IHRydWUgY3JpbWUgaXMgdW5pdHkuIiwgIioqTm9ib2R5IHdhcyBmaXJzdC4qKiBLb2hy4oCZcyBvd24gYWNjb3VudCBvZiB0aGUgVmF1bHQsIGluIGhpcyBoYW5kLCBzYXlzIHRoZSB0d2VsdmUgc3Rvb2QgdXAgdG9nZXRoZXIsIGF0IG9uY2UuIFRoZSBTdW7igJlzIGhvdXNlIGhhcyBrZXB0IGl0IGZvciBmaWZ0ZWVuIGNlbnR1cmllcyBhbmQgbmV2ZXIgc2hvd24gaXQsIGJlY2F1c2UgdGhlIHF1YXJyZWwgb3ZlciB0aGUgY2hhaXIgYXQgbm9vbiBpcyB3b3J0aCBtb3JlIHRvIHRoZSBUaHJvbmUgdGhhbiB0aGUgdHJ1dGguIiwgIioqU29tZWJvZHkgd2FzLioqIEJlZm9yZSB0aGUgdHdlbHZlIHN0b29kLCBvbmUgd2FzIGFscmVhZHkgc3RhbmRpbmcgYmVzaWRlIEtvaHIsIGFuZCB3YXMgbm90IGh1bWFuLiBUaGUgb2xkZXN0IGNvcGllcyBvZiB0aGUgd2FsayBzYXkgc28gaW4gYSBzaW5nbGUgbGluZSwgYW5kIHRoZSBNZW1vcnkgYnVybnMgdGhhdCBsaW5lIHdoZXJldmVyIGl0IHR1cm5zIHVwOyB0aGUgVW53cml0dGVuIGFyZSwgYmVmb3JlIGFueXRoaW5nIGVsc2UsIHRoZSBodW50ZXJzIG9mIHRoYXQgcGFnZS4gVGhlIGZpcnN0IHRydXRoIHdvdWxkIGVuZCB0aGUgcXVhcnJlbC4gVGhlIHNlY29uZCB3b3VsZCBlbmQgdGhlIEltcGVyaXVtLiBUaGF0IG9uZSB3YXMgR2hyYWwgKHNlZSBoaXMgc2VjcmV0cykuIl19"
    }
   ],
   "related": [

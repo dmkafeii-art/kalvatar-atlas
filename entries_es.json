@@ -14713,6 +14713,101 @@
      "Los [[Segundos Hijos|Second Sons]]: los nobles caídos en desgracia del capitán Lucan Alastor, temerarios, queribles y sin un centavo.",
      "Los [[Desolladores|Flensers]]: los cazadores furtivos sin insignia de Petra [[Sauce|Sallow]], \"[[Cuchillo Viejo|Old Knife]]\", a los que ninguna [[Logia|Lodge]] decente nombra."
     ]
+   },
+   {
+    "title": "Edad, rango y campanas",
+    "paragraphs": [
+     "La edad de una compañía es la de su nombre en el Libro, no la de nadie que esté en ella. Cuatro de las tripulaciones famosas tienen más de cien años."
+    ],
+    "table": {
+     "headers": [
+      "Compañía",
+      "Edad",
+      "Rango",
+      "Campanas",
+      "Nota"
+     ],
+     "rows": [
+      [
+       "Los Nueve Nacidos de la Sal",
+       "160 años",
+       "Oro",
+       "2",
+       "Siempre nueve. La silla de un miembro muerto se gana en una prueba."
+      ],
+      [
+       "Marea Carmesí",
+       "130 años",
+       "Oro",
+       "4",
+       ""
+      ],
+      [
+       "Karnivool",
+       "110 años",
+       "Plata",
+       "5",
+       "El espectáculo pasa de maestro de pista en maestro de pista."
+      ],
+      [
+       "Jubiloso",
+       "100 años",
+       "Oro",
+       "1",
+       "La compañía de la Casa Faust. El capitán siempre es un Faust."
+      ],
+      [
+       "Los Segundos Hijos",
+       "60 años",
+       "Plata",
+       "2",
+       "Pierden campanas por deshonra casi tan rápido como las hacen sonar."
+      ],
+      [
+       "Cisne de Hierro",
+       "40 años",
+       "Oro",
+       "3",
+       ""
+      ],
+      [
+       "La Estela Dorada",
+       "30 años",
+       "Plata",
+       "3",
+       "Campanas pagadas, casi todas, por su patrocinador."
+      ],
+      [
+       "La Última Palabra",
+       "25 años",
+       "Oro",
+       "3",
+       ""
+      ],
+      [
+       "Trueno Rodante",
+       "20 años",
+       "Oro",
+       "2",
+       ""
+      ],
+      [
+       "Céfiro",
+       "15 años",
+       "Oro",
+       "1",
+       ""
+      ],
+      [
+       "Ira de la Retribución",
+       "3 años",
+       "Plata",
+       "2",
+       ""
+      ]
+     ],
+     "caption": "Las tripulaciones famosas, 175 EC"
+    }
    }
   ]
  },
@@ -39024,7 +39119,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIGPDrXJjdWxvIGRlIHJlbmNvcmVzIGVzIG9icmEgZGVsIFRyb25vLioqIExhcyBkb2NlIGNhc2FzIHNlIG9kaWFuIGVuIGN1YXRybyB0cmnDoW5ndWxvczogbGEgW1tDb3J0ZXxDb3VydF1dIChNZXlyYW5kYXIgb2RpYSBhIFNhcm1ldGgsIFNhcm1ldGggYSBPc2toYXJldGgsIE9za2hhcmV0aCBhIE1leXJhbmRhciksIGxhIE1lbnRlIChOZWtocmF0aCwgVXpocmFraGFuLCBJbHZhcnJhayksIGxhIEd1ZXJyYSAoVGFsbGFyYW4sIFphcmtoYXVuLCBLYXVyZ2F0aCkgeSBsYSBDYWRlbmEgKEhldGhnb3IsIFZoYXJyb2dhbiwgWXNnaGFyciksIHkgY2FkYSBhbGlhbnphIGNydXphIGRlIHVuIHRyacOhbmd1bG8gYSBvdHJvLiBDb21vIHNlYSBxdWUgc2UgZGl2aWRhbiBsYXMgZG9jZSwgY3VhbHF1aWVyIGdydXBvIGRlIGNpbmNvIHRpZW5lIGFkZW50cm8gZG9zIGNhc2FzIHF1ZSBzZSBvZGlhbiwgYXPDrSBxdWUgbnVuY2Egc2UgcHVlZGUgZm9ybWFyIHVuIGJsb3F1ZSBkZSBzaWV0ZSwgeSBlbiBjYWRhIHNlaXMgY29udHJhIHNlaXMgaGF5IHVuIGN1Y2hpbGxvIGRlIGxvcyBkb3MgbGFkb3M6IGxhIE1lc2Egc2UgcGFydGUsIHkgZGVjaWRlIGVsIE1hcnRpbGxvLiBObyBlcyBjYXN1YWxpZGFkLiBMb3MgVm9sIEtvaHLigJlIYWwgY3VsdGl2YXJvbiBjYWRhIHJlbmNvciBkdXJhbnRlIHNpZ2xvczogdW4gY29udHJhdG8gbmVnYWRvIGFxdcOtLCB1bmEgYm9kYSBwcm9oaWJpZGEgYWxsw6EsIHVuIGFzaWVudG8gZW4gdW4gYmFucXVldGUgY29ycmlkbyB1biBsdWdhciBtw6FzIGFiYWpvLiBDYWRhIGNhc2EgY3JlZSBxdWUgc3Ugb2RpbyBlcyBzdXlvLiIsICIqKkVsIGNyaW1lbiBkZSBsYSBjYXNhIGRlc2hlY2hhLioqIExhIGNhc2EgcXVlIHRlbsOtYSBsYSBGbG90YSBhbnRlcyBkZSBsb3MgVGFsbGFyYW4gbm8gaGFiw61hIGZhbGxhZG8uIEhhYsOtYSBhcm1hZG8gdW4gYmxvcXVlIGRlIHNpZXRlIHNpbiBjdWNoaWxsbyBhZGVudHJvLCB5IGR1cmFudGUgdW5hIHRlbXBvcmFkYSBsYSBNZXNhIHZvdMOzIHNpbiBlbCBTb2wuIFBvciBlc28gY2F5w7MgZWwgTWFydGlsbG8sIHkgZGVzZGUgZW50b25jZXMgZWwgVHJvbm8gYWNvbW9kw7MgbG9zIHJlbmNvcmVzIHBhcmEgcXVlIG5vIHB1ZWRhbiBzZW50YXJzZSBlbiBwYXogbmkgY2luY28uIEVuIGxhIFtbTWVzYSBkZSBIaWVycm98SXJvbiBUYWJsZV1dLCBlbCDDum5pY28gY3JpbWVuIGRlIHZlcmRhZCBlcyBsYSB1bmlkYWQuIiwgIioqTmFkaWUgZnVlIGVsIHByaW1lcm8uKiogRWwgcmVsYXRvIHF1ZSBLb2hyIGVzY3JpYmnDsyBkZSBzdSBwdcOxbyBzb2JyZSBsYSBbW0LDs3ZlZGF8VmF1bHRdXSBkaWNlIHF1ZSBsb3MgZG9jZSBzZSBwdXNpZXJvbiBkZSBwaWUganVudG9zLCBhbCBtaXNtbyB0aWVtcG8uIExhIGNhc2EgZGVsIFNvbCBsbyBoYSBndWFyZGFkbyBxdWluY2Ugc2lnbG9zIHNpbiBlbnNlw7FhcmxvIG51bmNhLCBwb3JxdWUgYWwgVHJvbm8gbGEgcGVsZWEgcG9yIGxhIHNpbGxhIGRlbCBtZWRpb2TDrWEgbGUgdmFsZSBtw6FzIHF1ZSBsYSB2ZXJkYWQuIiwgIioqQWxndWllbiBzw60gbG8gZnVlLioqIEFudGVzIGRlIHF1ZSBsb3MgZG9jZSBzZSBsZXZhbnRhcmFuLCB1bm8geWEgZXN0YWJhIGRlIHBpZSBqdW50byBhIEtvaHIsIHkgbm8gZXJhIGh1bWFuby4gTGFzIGNvcGlhcyBtw6FzIHZpZWphcyBkZSBsYSBtYXJjaGEgbG8gZGljZW4gZW4gdW5hIHNvbGEgbMOtbmVhLCB5IGxhIE1lbW9yaWEgcXVlbWEgZXNhIGzDrW5lYSBkb25kZXF1aWVyYSBxdWUgYXBhcmV6Y2E7IFtbbG9zIE5vIEVzY3JpdG9zfHRoZSBVbndyaXR0ZW5dXSBzb24sIGFudGVzIHF1ZSBuYWRhLCBsb3MgY2F6YWRvcmVzIGRlIGVzYSBww6FnaW5hLiBMYSBwcmltZXJhIHZlcmRhZCBhY2FiYXLDrWEgbGEgcGVsZWEuIExhIHNlZ3VuZGEgYWNhYmFyw61hIGVsIFtbSW1wZXJpb3xJbXBlcml1bV1dLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIGPDrXJjdWxvIGRlIHJlbmNvcmVzIGVzIG9icmEgZGVsIFRyb25vLioqIExhcyBkb2NlIGNhc2FzIHNlIG9kaWFuIGVuIGN1YXRybyB0cmnDoW5ndWxvczogbGEgW1tDb3J0ZXxDb3VydF1dIChNZXlyYW5kYXIgb2RpYSBhIFNhcm1ldGgsIFNhcm1ldGggYSBPc2toYXJldGgsIE9za2hhcmV0aCBhIE1leXJhbmRhciksIGxhIE1lbnRlIChOZWtocmF0aCwgVXpocmFraGFuLCBJbHZhcnJhayksIGxhIEd1ZXJyYSAoVGFsbGFyYW4sIFphcmtoYXVuLCBLYXVyZ2F0aCkgeSBsYSBDYWRlbmEgKEhldGhnb3IsIFZoYXJyb2dhbiwgWXNnaGFyciksIHkgY2FkYSBhbGlhbnphIGNydXphIGRlIHVuIHRyacOhbmd1bG8gYSBvdHJvLiBDb21vIHNlYSBxdWUgc2UgZGl2aWRhbiBsYXMgZG9jZSwgY3VhbHF1aWVyIGdydXBvIGRlIGNpbmNvIHRpZW5lIGFkZW50cm8gZG9zIGNhc2FzIHF1ZSBzZSBvZGlhbiwgYXPDrSBxdWUgbnVuY2Egc2UgcHVlZGUgZm9ybWFyIHVuIGJsb3F1ZSBkZSBzaWV0ZSwgeSBlbiBjYWRhIHNlaXMgY29udHJhIHNlaXMgaGF5IHVuIGN1Y2hpbGxvIGRlIGxvcyBkb3MgbGFkb3M6IGxhIE1lc2Egc2UgcGFydGUsIHkgZGVjaWRlIGVsIE1hcnRpbGxvLiBObyBlcyBjYXN1YWxpZGFkLiBMb3MgVm9sIEtvaHLigJlIYWwgY3VsdGl2YXJvbiBjYWRhIHJlbmNvciBkdXJhbnRlIHNpZ2xvczogdW4gY29udHJhdG8gbmVnYWRvIGFxdcOtLCB1bmEgYm9kYSBwcm9oaWJpZGEgYWxsw6EsIHVuIGFzaWVudG8gZW4gdW4gYmFucXVldGUgY29ycmlkbyB1biBsdWdhciBtw6FzIGFiYWpvLiBDYWRhIGNhc2EgY3JlZSBxdWUgc3Ugb2RpbyBlcyBzdXlvLiIsICIqKkVsIGNyaW1lbiBkZSBsYSBjYXNhIGRlc2hlY2hhLioqIExhIGNhc2EgcXVlIHRlbsOtYSBsYSBGbG90YSBhbnRlcyBkZSBsb3MgVGFsbGFyYW4gbm8gaGFiw61hIGZhbGxhZG8uIEhhYsOtYSBhcm1hZG8gdW4gYmxvcXVlIGRlIHNpZXRlIHNpbiBjdWNoaWxsbyBhZGVudHJvLCB5IGR1cmFudGUgdW5hIHRlbXBvcmFkYSBsYSBNZXNhIHZvdMOzIHNpbiBlbCBTb2wuIFBvciBlc28gY2F5w7MgZWwgTWFydGlsbG8sIHkgZGVzZGUgZW50b25jZXMgZWwgVHJvbm8gYWNvbW9kw7MgbG9zIHJlbmNvcmVzIHBhcmEgcXVlIG5vIHB1ZWRhbiBzZW50YXJzZSBlbiBwYXogbmkgY2luY28uIEVuIGxhIFtbTWVzYSBkZSBIaWVycm98SXJvbiBUYWJsZV1dLCBlbCDDum5pY28gY3JpbWVuIGRlIHZlcmRhZCBlcyBsYSB1bmlkYWQuIiwgIioqTmFkaWUgZnVlIGVsIHByaW1lcm8uKiogRWwgcmVsYXRvIHF1ZSBLb2hyIGVzY3JpYmnDsyBkZSBzdSBwdcOxbyBzb2JyZSBsYSBbW0LDs3ZlZGF8VmF1bHRdXSBkaWNlIHF1ZSBsb3MgZG9jZSBzZSBwdXNpZXJvbiBkZSBwaWUganVudG9zLCBhbCBtaXNtbyB0aWVtcG8uIExhIGNhc2EgZGVsIFNvbCBsbyBoYSBndWFyZGFkbyBxdWluY2Ugc2lnbG9zIHNpbiBlbnNlw7FhcmxvIG51bmNhLCBwb3JxdWUgYWwgVHJvbm8gbGEgcGVsZWEgcG9yIGxhIHNpbGxhIGRlbCBtZWRpb2TDrWEgbGUgdmFsZSBtw6FzIHF1ZSBsYSB2ZXJkYWQuIiwgIioqQWxndWllbiBzw60gbG8gZnVlLioqIEFudGVzIGRlIHF1ZSBsb3MgZG9jZSBzZSBsZXZhbnRhcmFuLCB1bm8geWEgZXN0YWJhIGRlIHBpZSBqdW50byBhIEtvaHIsIHkgbm8gZXJhIGh1bWFuby4gTGFzIGNvcGlhcyBtw6FzIHZpZWphcyBkZSBsYSBtYXJjaGEgbG8gZGljZW4gZW4gdW5hIHNvbGEgbMOtbmVhLCB5IGxhIE1lbW9yaWEgcXVlbWEgZXNhIGzDrW5lYSBkb25kZXF1aWVyYSBxdWUgYXBhcmV6Y2E7IFtbbG9zIE5vIEVzY3JpdG9zfHRoZSBVbndyaXR0ZW5dXSBzb24sIGFudGVzIHF1ZSBuYWRhLCBsb3MgY2F6YWRvcmVzIGRlIGVzYSBww6FnaW5hLiBMYSBwcmltZXJhIHZlcmRhZCBhY2FiYXLDrWEgbGEgcGVsZWEuIExhIHNlZ3VuZGEgYWNhYmFyw61hIGVsIFtbSW1wZXJpb3xJbXBlcml1bV1dLiBFc2UgZXJhIEdocmFsICh2ZXIgc3VzIHNlY3JldG9zKS4iXX0="
    }
   ],
   "title": "La Mesa de Hierro"
@@ -47006,8 +47101,6 @@
    "el Ascenso",
    "la Toma de Salones",
    "Salón Tomado",
-   "línea hermana",
-   "línea rival",
    "privilegios de compañía"
   ],
   "subtitle": "Cómo sube una compañía, y lo que gana en el camino",
@@ -47148,10 +47241,10 @@
     ]
    },
    {
-    "title": "Líneas hermanas y líneas rivales",
+    "title": "Amigas y rivales",
     "paragraphs": [
-     "Dos compañías pueden firmar una línea hermana en el Libro. Las hermanas comparten sus salones y sus Literas, se ayudan en los contratos y se venden al costo. Una compañía puede tener tres.",
-     "Una compañía también puede declarar una línea rival, y el Cronista también la anota. Las rivales compiten por los contratos, se enfrentan en duelos con juez y ganan puntos del [[Escalafón|Ranking]] por vencerse. Una compañía puede tener tres de esas también, y hay rivalidades de ochenta años que nadie recuerda por qué empezaron."
+     "Las compañías se hacen amigas como se hacen amigos los marineros: una pelea compartida, una deuda pagada, un capitán que invitó la ronda cuando importaba. Las compañías amigas comparten sus salones y sus Literas cuando coinciden en un puerto, se ayudan en los contratos y se venden al costo. Nadie lo escribe. Todo el mundo lo sabe.",
+     "Las rivalidades se hacen igual, y duran más. Las compañías rivales compiten por los mismos contratos, arreglan sus cuentas en duelos con un juez de la Logia mirando, y cuentan cada victoria sobre la otra en las tabernas. Hay rivalidades de ochenta años, y nadie recuerda cómo empezaron."
     ]
    },
    {
@@ -47182,7 +47275,7 @@
     "title": "En la mesa",
     "paragraphs": [],
     "list": [
-     "Dale a la compañía una hoja: su nombre, colores, rango y campanas, la cuenta del cordón con sus tres columnas, sus privilegios, puestos, hermanas y rivales, y su salón.",
+     "Dale a la compañía una hoja: su nombre, colores, rango y campanas, la cuenta del cordón con sus tres columnas, sus privilegios, puestos, amigas y rivales, y su salón.",
      "Cuenta la paga de los contratos conforme la compañía la gana, y pregúntales a los jugadores cada sesión cuánto están metiendo al cofre.",
      "El regalo de un patrocinador es la quinta parte más fácil de llenar, y la que trae más hilos.",
      "La Toma es un arco de festival por sí sola: apuestas, sabotaje, rivales viejos y un asedio en el que se supone que nadie muere."
@@ -47750,6 +47843,983 @@
    }
   ],
   "title": "Hyacinth Alastor"
+ },
+ "eight-doors": {
+  "gloss": "The Eight Doors",
+  "aliases": [
+   "Ocho Puertas",
+   "las Puertas",
+   "Gran Giro",
+   "las Rendijas",
+   "cámara del corazón",
+   "campana del giro"
+  ],
+  "subtitle": "Adonde van las islas a hacerse ricas, famosas o a perderse",
+  "summary": "Ocho lugares viejos repartidos por las islas que giran, se vuelven a llenar y nunca son iguales dos veces. Los aventureros se juntan en sus bocas, compiten por llegar a lo más hondo y cuentan su vida en parches. Casi nadie se ha llevado nunca un corazón.",
+  "epigraph": {
+   "quote": "Toca antes de entrar. Siempre hay algo parado en la puerta.",
+   "by": "pintado sobre la pared de clavijas del Coro Hueco"
+  },
+  "facts": [
+   [
+    "Cuántas",
+    "ocho, y cientos de Rendijas"
+   ],
+   [
+    "Quién puede entrar",
+    "cualquiera: el [[Consejo|Council]] las declaró suelo abierto"
+   ],
+   [
+    "Giran",
+    "cada una a su propio ritmo; las ocho juntas cada ocho años"
+   ],
+   [
+    "La prueba",
+    "un parche por cada corazón alcanzado"
+   ],
+   [
+    "Corazones llevados",
+    "dos o tres veces en los registros de cada puerta, cuando mucho"
+   ],
+   [
+    "Ocho parches",
+    "nadie vivo"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es una puerta",
+    "paragraphs": [
+     "Una puerta es un lugar que no se queda igual. Cada pocas semanas, a su propio ritmo (la niebla, la marea, la luna, la temporada), gira: sus pasillos se mueven, sus cofres se vuelven a llenar y sus salones se vuelven a llenar de cosas que muerden. Limpiar una puerta no la cierra. En las islas, entrar se dice \"cruzar una puerta\", y una exploradora con cinco a cuestas dice que tiene cinco puertas.",
+     "Cada puerta fue otra cosa antes: un faro, un salón-forja enano, un taller más viejo que cualquier pueblo, un templo orka. Lo que las volvió puertas llegó después, y nadie se pone de acuerdo en qué fue."
+    ]
+   },
+   {
+    "title": "Las ocho",
+    "paragraphs": [
+     "Desde la primera puerta que intenta una compañía joven hasta la última con la que sueña una compañía vieja:"
+    ],
+    "list": [
+     "**El Coro Hueco**, en los [[Acantilados que Cantan|Singing Cliffs]], junto a [[Aguja Alta|Highspire]]. Viento y canto. Niveles 3 a 5.",
+     "**La Luz que Desciende**, en las nieblas frente a [[Puerto Gris|Greyhaven]]. Luz y niebla. Niveles 4 a 6.",
+     "**El Árbol que Traga**, en las selvas de las [[Tierras Salvajes del Sur|Southern Wilds]]. Raíz y savia. Niveles 5 a 8.",
+     "**La Parroquia Ahogada**, en mar abierto. [[Marea|Tide]] y campana. Niveles 6 a 9.",
+     "**La Garganta de Brasa**, bajo [[Caída Eterna|Everfall]]. Fuego y aliento. Niveles 8 a 11.",
+     "**La Casa que Gira**, en las colinas de la [[Frontera del Norte|Northern Frontier]]. Engranes y horas. Niveles 9 a 12.",
+     "**Los Mil Rostros**, río arriba de Zal'Kareth. Máscaras y sombra. Niveles 11 a 14.",
+     "**El Último Salón**, bajo el hielo de la [[Extensión Helada|Icy Expanse]]. Escarcha y memoria. Niveles 13 a 16."
+    ]
+   },
+   {
+    "title": "Cofres de cosas perdidas",
+    "paragraphs": [
+     "Los cofres de una puerta guardan lo que el mundo pierde: el anillo de un abuelo, la campana de un barco hundido, cartas que nunca llegaron, la llave de una casa que nadie recuerda. Cada campamento lleva un registro de objetos perdidos con lo que sale, y hay familias que viajan desde las islas lejanas para leerlo. Casi todo el tesoro es solo tesoro. De vez en cuando una viuda encuentra el reloj de su marido, todavía andando."
+    ]
+   },
+   {
+    "title": "Los corazones",
+    "paragraphs": [
+     "En el fondo de cada puerta está su corazón, y no hay dos iguales: una esfera de aire quieto que sostiene una nota, un estanque de luz, una semilla que no deja de hincharse, una perla que crece con cada marea. Todos los corazones crecen. Llegar a uno es la hazaña de la vida de un explorador. Un corazón muda de piel como una serpiente, y una astilla de esa muda es la prueba que acepta cualquier campamento: súbela, y te cosen el parche de esa puerta en el abrigo.",
+     "Llevarse un corazón es otra cosa. Se ha hecho dos o tres veces en los registros de cada puerta, y una sola vez en los del Último Salón. Cuando alguien se lleva un corazón, su puerta se aquieta: los cuartos dejan de girar, el guardián se duerme, y por los salones solo andan los sueltos, los monstruos que se quedaron. Al año la puerta empieza a despertar, y en cinco a diez vuelve a ser la de siempre.",
+     "Un corazón llevado no dura. Conforme su puerta se recupera, el corazón se apaga, y la noche en que la puerta despierta simplemente desaparece, se va al Doblez, a menos que lo hayan usado antes. Por eso casi nunca hay más de dos o tres en el mundo, y cada comprador de las islas sabe dónde está cada uno. La [[Universidad|University]] y el Gremio de [[Artesanos de Krysta|Krystawrights]] pagan lo que sea. Un forjador que sabe dejar una pieza para alquilar puede, con un corazón, estar seguro de que llegará un [[inquilino|tenant]]. Los marineros viejos dicen que un corazón tirado al mar en un [[lugar delgado|thin place]] trae de vuelta a casa un barco perdido, a tiempo."
+    ]
+   },
+   {
+    "title": "La campana del giro",
+    "paragraphs": [
+     "Cada campamento cuelga una campana que suena sola cuando su puerta está por girar. Quien sigue adentro cuando gira se fue al Doblez. Algunos salen años después, sin un día más encima y con una historia que nadie les cree. La mayoría nunca sale."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "En la boca de cada puerta crece un pueblo, y todos los campamentos tienen los mismos huesos."
+    ],
+    "list": [
+     "**La Tabla de Hondura.** Los récords: quién bajó más hondo, quién llegó más rápido al corazón, y los nombres de los perdidos.",
+     "**La pared de clavijas.** Cada compañía cuelga una clavija al entrar y la quita al salir. Las que se quedan son los muertos, y una vieja las manda a sus casas.",
+     "**Las Sogas.** Cuadrillas de rescate, que se pagan por adelantado o con gratitud.",
+     "**Vendedores de mapas,** siempre un giro atrasados.",
+     "**Casas de apuestas,** y [[Entintadores|Inkers]] dibujando cartas de los exploradores famosos.",
+     "**El estante compartido.** En los cuartos quietos, donde la puerta nunca se mueve y un grupo puede descansar, los exploradores dejan comida, cuerda y pociones para el que venga después. Llevarse algo sin dejar nada es la peor falta de modales de las islas."
+    ]
+   },
+   {
+    "title": "Quién entra",
+    "paragraphs": [
+     "Cualquiera. El Consejo declaró las puertas suelo abierto, y ninguna casa puede ser dueña de una. Los poderes locales se quedan con los campamentos: la Casa [[Tejetormentas|Stormweaver]] cobra peaje en la Luz que Desciende, y los [[Guardianes de Ceniza|Ash Wardens]] cuentan alientos en la Garganta de Brasa. Los [[Exploradores de Ruinas|Delvers]] son los especialistas. Las [[Logias|Lodges]] publican contratos de rescate y de recuperación, cuentan un corazón alcanzado como una hazaña digna de nota, y un corazón llevado como una hazaña de Oro."
+    ]
+   },
+   {
+    "title": "Las reliquias",
+    "paragraphs": [
+     "Cada puerta tiene sus reliquias: cosas hechas en ella o para ella, hace mucho, que sus salones todavía reconocen. Una reliquia abre los caminos de su propia puerta (un piso que se queda quieto, una marea que espera, un aliento que se detiene), y unas cuantas sirven en otra puerta, y así fue como las islas empezaron a discutir el orden correcto. Casi todas las reliquias están perdidas. Algunas están en manos de compañías y de bandas de mercenarios, que llegan más hondo que nadie en su puerta. Dos tienen inquilino.",
+     "El [[Gremio de Herreros|Smiths’ Guild]] no cuenta a [[Zumbido|Hum]] ni a Mueca entre los inquilinos conocidos. Una puerta, dice el Gremio, no es un herrero."
+    ],
+    "list": [
+     "**Zumbido**, un diapasón de piedra del acantilado, con inquilino. Canta la nota que quiere cada cerradura de acordes del Coro Hueco, y abre las cerraduras musicales de la Casa que Gira. Lo guarda el maestro de banda del Karnivool.",
+     "**La [[Lámpara|Lamp]] del Farero.** Nunca se apaga bajo la Luz que Desciende, y los pisos que alumbra se quedan donde están. La tienen los [[Nueve Nacidos de la Sal|Saltborn Nine]].",
+     "**El Cuchillo de Injertar.** Corta con él, y la savia crece en un puente donde lo quieras, en el Árbol que Traga o en la Parroquia Ahogada. Lo tienen los [[Desolladores|Flensers]], que no dicen cómo.",
+     "**La Campana Baja.** Si la tocas, aguanta la marea de la Parroquia Ahogada lo que dura una oración. Es de la [[Marea Carmesí|Crimson Tide]].",
+     "**El Reloj del Aliento.** Un reloj de arena que cuenta exacto los alientos de KakanKal. Es de [[Trueno Rodante|Rolling Thunder]].",
+     "**La Llave del Capataz.** Detiene el giro de un cuarto de la Casa que Gira por una hora. Es del [[Cisne de Hierro|Iron Swan]].",
+     "**Mueca**, la única máscara de los Mil Rostros que te deja quitártela. Tiene inquilino, y es rara. La tienen los Rayos Azules, mercenarios de los Cayos del Azafrán.",
+     "**La Marca del Deshielo.** Una marca de hierro enana que abre camino en el Último Salón sin despertar lo que está congelado. Es de la [[Última Palabra|Last Word]]."
+    ]
+   },
+   {
+    "title": "El Gran Giro",
+    "paragraphs": [
+     "Cada ocho años, las ocho puertas giran la misma noche. Las islas lo vuelven un festival y una carrera: compañías de todos los puertos zarpan para alcanzar todos los corazones que puedan en un año, las casas de apuestas cobran más que en una guerra, y los Entintadores imprimen un mazo para ese año. El próximo Gran [[Giro|Turn]] está tan cerca que las apuestas ya están abiertas."
+    ]
+   },
+   {
+    "title": "El abrigo de ocho",
+    "paragraphs": [
+     "Nadie vivo lleva los ocho parches. Hace sesenta años, dicen, la Gaviota Errante los llevaba: la única compañía que se llevó los ocho corazones en un solo año. Las islas lo recuerdan como el Año Quieto, cuando todas las puertas durmieron. Después la Gaviota cruzó una puerta que nadie más podía ver, y nunca volvió. Sus colores siguen colgados en la [[Logia de Ventoro|Goldwind Lodge]].",
+     "La primavera pasada uno de sus [[Cazadores|Hunters]] entró a una taberna de [[Ventoro|Goldwind]] sin un día más encima, pidió lo que siempre pedía, y preguntó por qué todo el mundo lo estaba mirando."
+    ]
+   },
+   {
+    "title": "El oficio de las puertas",
+    "paragraphs": [],
+    "list": [
+     "**Reliquias de una puerta en otra.** La reliquia de una puerta a veces es la llave de otra, y los Exploradores de Ruinas discuten el orden correcto en cada taberna.",
+     "**La aguja de corazón.** Una brújula que apunta al corazón de la puerta, que se vende en el campamento. Sirve hasta el siguiente giro.",
+     "**Atajos.** Una puerta abierta desde adentro se queda abierta hasta el giro. Las compañías venden dónde están.",
+     "**El costo de bajar.** En la Luz que Desciende, entre más hondo bajas, más cuesta volver: mareo, sangrado de nariz, voces. Cada piso hacia abajo es una decisión.",
+     "**La marca del giro.** Quien quedó atrapado en un giro y salió vuelve distinto: un ojo de otro color, una sombra que se atrasa, un recuerdo que es de otra persona.",
+     "**Un compañero.** De vez en cuando una criatura de una puerta sigue a un explorador hasta afuera, y se queda.",
+     "**Las Rendijas.** Además de las ocho hay cientos de puertas chicas sin rango, buenas para una primera temporada. Todo explorador empieza en una Rendija y sueña con las ocho."
+    ]
+   },
+   {
+    "title": "La gente de las puertas",
+    "paragraphs": [],
+    "list": [
+     "**La [[Estela Dorada|Gilded Wake]]** compra los mapas, les paga a las Sogas por adelantado, llega segunda y reclama primero el récord de hondura.",
+     "**Las Ratas de Clavija**, niños que crecieron en los primeros pisos del Coro Hueco y conocen cada atajo, por un precio.",
+     "**La Madre Teel**, una veterana manca con siete parches, que baja al Último Salón por el octavo, por tercera vez.",
+     "**Una escuadra de oficiales jóvenes del [[Imperio Kohr|Kohr Imperium]]**, que vienen a cruzar puertas como rito, porque la debilidad es una decisión. Los [[Caballeros de las Luces del Norte|Knights of the Northern Lights]] entran detrás de ellos.",
+     "**La guardiana de la pared de clavijas** de cada campamento, que cose los parches y manda las clavijas a casa; y **un cantor ciego** en el Coro Hueco, que te afina la voz antes de entrar."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Una familia encontró el anillo de su hijo ahogado en el registro de la Parroquia Ahogada, y quiere saber por qué salió mojado y tibio.",
+     "Una compañía tiene un corazón, y la puerta de donde salió está despertando antes de tiempo. Todos los que quieren el corazón ya sacaron la cuenta de la fecha.",
+     "La campana del giro de la Casa que Gira dejó de sonar. El campamento no sabe si entrar o salir corriendo.",
+     "El Cazador de la Gaviota Errante busca tripulación. No dice adónde va, solo que está entreabierta."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Último Salón entregó su corazón una vez, hace trescientos años. Los enanos todavía no dicen quién se lo llevó.” (un contrabandista de los Caminos de Escarcha)",
+     "“Mueca les habla a los Rayos de noche. Hacen lo que les dice. Ellos dicen que no.” (una cantinera de los Cayos del Azafrán)",
+     "“Alguien va por las ocho en este Gran Giro. Las apuestas los tienen a cuarenta contra uno.” (un corredor de apuestas de Ventoro)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvIHF1ZSBlc3TDoSBwYXJhZG8gZW4gbGEgcHVlcnRhLioqIENhZGEgcHVlcnRhIGVzIHVuIGx1Z2FyIHBvciBkb25kZSBlbCBEb2JsZXogZGVzYWd1YSBlbiBlbCBtdW5kbywgeSBjYWRhIHVuYSBmdWUgdW5hIG9icmEgbWFlc3RyYSBtdWNobyBhbnRlcyBkZSBzZXIgcHVlcnRhLiBVbmEgY3LDrWEgZGUgbGEgU2llcnBlIGRlbCBEb2JsZXosIG5hY2lkYSBlbiBlbCBwbGllZ3VlIGVudHJlIGxvcyBwbGFub3MsIHNhbGnDsyBwb3IgY2FkYSBkZXNhZ8O8ZSB5IHNlIG11ZMOzIGFkZW50cm8sIGNvbW8gdW4gW1tpbnF1aWxpbm98dGVuYW50XV0gc2UgbXVkYSBhIHVuYSBvYnJhIG1hZXN0cmEuIFNvbiBsb3MgZ3JhbmRlcyBpbnF1aWxpbm9zOiBvY2hvIGNyw61hcyBkZSBsYSBTaWVycGUsIGNhZGEgdW5hIHZpdmllbmRvIGVuIHVuIGVkaWZpY2lvLiBFbCBnaXJvIGVzIGVsIGlucXVpbGlubyBtb3Zpw6luZG9zZSBlbiBzdWXDsW9zLiIsICIqKlF1w6kgZXMgdW4gY29yYXrDs24uKiogVW4gY29yYXrDs24gZXMgZWwgdGVzb3JvIGRlIHN1IGlucXVpbGlubzogdG9kbyBsbyBwZXJkaWRvIHF1ZSBlbCBEb2JsZXogbWFuZGEgcG9yIGVsIGRlc2Fnw7xlLCBhcHJldGFkbyBlbiB1bmEgc29sYSBjb3NhLiBFbCBpbnF1aWxpbm8gbG8gaGFjZSBjcmVjZXIgY29tbyB1biBkcmFnw7NuIGhhY2UgY3JlY2VyIHN1IHRlc29yby4gTGzDqXZhdGVsbywgeSBlbCBpbnF1aWxpbm8gZHVlcm1lIHkgZ3VhcmRhIGx1dG8gaGFzdGEgcXVlIGNvbnN0cnV5ZSBvdHJvLiBVbiBjb3JhesOzbiBsbGV2YWRvIHNlIGFwYWdhIHBvcnF1ZSBzdSBpbnF1aWxpbm8gbG8gZXN0w6EgbGxhbWFuZG8gYSBjYXNhLCB5IGN1YW5kbyBlbCBpbnF1aWxpbm8gZGVzcGllcnRhLCBlbCBjb3JhesOzbiBzZSB2YS4iLCAiKipbW1p1bWJpZG98SHVtXV0geSBNdWVjYSoqIG5hY2llcm9uIGVuIHN1cyBwdWVydGFzLiBTb24gY3LDrWFzIGRlIGxvcyBwcm9waW9zIGdyYW5kZXMgaW5xdWlsaW5vcywgeSBwb3IgZXNvIGxhcyBwdWVydGFzIGxvcyByZWNvbm9jZW4geSBzZSBsZXMgYWJyZW4uIFNpIHRvZG9zIGxvcyB1bW1hcmkgc2FsaWVyb24gZGUgdW5hIHB1ZXJ0YSwgbG9zIHVtbWFyaSBubyBsbyBkaWNlbi4gUHJlZ8O6bnRhbGUgYSB1bm8sIHkgdGUgZGljZSBxdWUgdW1tYXJpIHF1aWVyZSBkZWNpciBub3NvdHJvcy4iLCAiKipMYSBQdWVydGEgRW50cmVhYmllcnRhLioqIFNpIGFsZ3VpZW4gc2UgbGxldmEgbG9zIG9jaG8gY29yYXpvbmVzIGVuIHVuIGHDsW8sIHNlIGFicmUgdW5hIG5vdmVuYSBwdWVydGE6IGxhIFB1ZXJ0YSBFbnRyZWFiaWVydGEsIGVsIG5pZG8gZGUgbGEgcHJvcGlhIFNpZXJwZSwgZW4gZWwgcGxpZWd1ZSBtaXNtby4gTml2ZWxlcyAxNyBlbiBhZGVsYW50ZS4gU3UgdGVzb3JvIGVzIHRvZG8gbG8gcXVlIGFsZ3VuYSB2ZXogc2UgcGVyZGnDsy4gTGEgR2F2aW90YSBFcnJhbnRlIGVudHLDsy4gTGEgU2llcnBlIGN1bXBsZSBzdSBsw61uZWEgeSBtYW5kYSBhIGNhc2EgYSBjdWFscXVpZXIgc2VyIHZpdm8gcXVlIGxvIHBpZGEsIHRhcmRlOiB1bm8gZGUgZWxsb3MgbG8gcGlkacOzLiIsICIqKkxvcyBvY2hvIGlucXVpbGlub3MuKiogRWwgZGVsIENvcm8gSHVlY28gcXVpZXJlIHVuYSBjYW5jacOzbiBxdWUgbnVuY2EgaGEgb8OtZG8uIEVsIGRlIGxhIEx1eiBxdWUgRGVzY2llbmRlIHF1aWVyZSBjb21wYcOxw61hLCB5IHNlIGxhIHF1ZWRhLiBFbCBkZWwgw4FyYm9sIHF1ZSBUcmFnYSB0aWVuZSBoYW1icmUsIHkgZXMganVzdG8uIEVsIGRlIGxhIFBhcnJvcXVpYSBBaG9nYWRhIHRvZGF2w61hIHRvY2EgYSB1bmEgbWlzYSBhIGxhIHF1ZSBuYWRpZSB2YS4gRWwgZGUgbGEgR2FyZ2FudGEgZGUgQnJhc2EgbGUgdGllbmUgbWllZG8gYSBLYWthbkthbC4gRWwgZGUgbGEgQ2FzYSBxdWUgR2lyYSB2YSBjb250YW5kbyBoYWNpYSBhbGdvLiBFbCBkZSBsb3MgTWlsIFJvc3Ryb3Mgbm8gdGllbmUgY2FyYSBwcm9waWEgeSBxdWllcmUgbGEgdHV5YS4gRWwgZGVsIMOabHRpbW8gU2Fsw7NuIHJlY3VlcmRhIGxhIGJhdGFsbGEsIHkgc2lndWUgZGVsIGxhZG8gZGUgbG9zIGVuYW5vcy4iXX0="
+   }
+  ],
+  "title": "Las Ocho Puertas"
+ },
+ "hollow-chorus": {
+  "gloss": "The Hollow Chorus",
+  "subtitle": "La primera puerta, y la más ruidosa",
+  "summary": "Túneles labrados por el viento en los Acantilados que Cantan, cuyas puertas se abren con la nota correcta. La primera puerta de todo explorador, y la única que se oye a una milla.",
+  "epigraph": {
+   "quote": "Tararéala de vuelta. Así no.",
+   "by": "el cantor ciego del Coro Hueco"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "los [[Acantilados que Cantan|Singing Cliffs]], junto a [[Aguja Alta|Highspire]]"
+   ],
+   [
+    "Elemento",
+    "viento y canto"
+   ],
+   [
+    "Niveles",
+    "3 a 5"
+   ],
+   [
+    "Guardián",
+    "una cría de Badron, Reina de las Plumas, del tamaño de un barco"
+   ],
+   [
+    "Corazón",
+    "una esfera de aire quieto que sostiene una nota"
+   ],
+   [
+    "Reliquia",
+    "[[Zumbido|Hum]], un diapasón (del Karnivool)"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es",
+    "paragraphs": [
+     "El viento hizo estos túneles, y algo le enseñó al viento a cantar. Cada puerta de adentro está cerrada con un acorde, y se abre cuando alguien tararea la nota correcta. Una nota falsa trae una ráfaga que lanza al explorador por el pasillo como una hoja. Por eso de noche flotan sobre los acantilados acordes que nadie conoce, y por eso Aguja Alta dejó de quejarse del ruido hace un siglo."
+    ]
+   },
+   {
+    "title": "El camino hacia abajo",
+    "paragraphs": [
+     "Los primeros pisos son una escuela. Las Ratas de Clavija los recorren por una moneda, y la mayoría de las compañías los cruza en una mañana. Más abajo los acordes se alargan y las ráfagas empeoran, y en el fondo, en un nido de hierro torcido y maderos de barco, está una cría de Badron, Reina de las Plumas, del tamaño de un barco y todavía con hambre."
+    ]
+   },
+   {
+    "title": "El corazón",
+    "paragraphs": [
+     "El corazón es una esfera de aire quieto del tamaño de una carreta que sostiene una nota, y nunca la ha soltado. Su muda es un pedazo de algo como vidrio que zumba cuando le soplas."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "Clavijas, Sogas, carpas de apuestas y un cantor ciego que te afina la voz antes de entrar, por una moneda de cobre. Casi todo el dinero del campamento sale de los primerizos, y casi todas sus historias, de los que vuelven."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Coro cantó una nota nueva en el último giro. Nadie ha encontrado la puerta que abre.” (una Rata de Clavija, por una moneda)"
+    ]
+   }
+  ],
+  "title": "El Coro Hueco"
+ },
+ "downward-light": {
+  "gloss": "The Downward Light",
+  "subtitle": "Un faro que baja",
+  "summary": "Un faro en las nieblas frente a Puerto Gris que no sube, sino que baja, piso tras piso, dentro del mar, con su lámpara todavía encendida en el fondo. La Casa Tejetormentas cobra peaje en la escalera.",
+  "epigraph": {
+   "quote": "Lleva el fuego. Nunca lo dejes apagarse. Nunca mires lo que se lo bebe.",
+   "by": "la advertencia del cobrador del peaje"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "las nieblas frente a [[Puerto Gris|Greyhaven]]"
+   ],
+   [
+    "Elemento",
+    "luz y niebla"
+   ],
+   [
+    "Niveles",
+    "4 a 6"
+   ],
+   [
+    "Guardián",
+    "el farero que se quedó"
+   ],
+   [
+    "Corazón",
+    "un estanque de luz, quieto como aceite"
+   ],
+   [
+    "Reliquia",
+    "la [[Lámpara|Lamp]] del Farero (de los [[Nueve Nacidos de la Sal|Saltborn Nine]])"
+   ],
+   [
+    "Peaje",
+    "de la Casa [[Tejetormentas|Stormweaver]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es",
+    "paragraphs": [
+     "Desde el mar es un faro cualquiera sobre una roca, y su luz es del color equivocado. Adentro, la escalera baja en vez de subir, por pisos que deberían estar bajo el agua y no lo están, hacia una lámpara que arde en el fondo del mar."
+    ]
+   },
+   {
+    "title": "El camino hacia abajo",
+    "paragraphs": [
+     "Un explorador lleva el fuego de lámpara en lámpara. Un piso encendido se queda donde está. Uno a oscuras se mueve, y la escalera no siempre vuelve. Allá abajo viven polillas que se beben la luz, y el grupo que pierde su última llama se encuentra con que la escalera ya no está. Entre más hondo bajas, más cuesta subir: primero el mareo, después el sangrado de nariz, después las voces. Cada piso hacia abajo es una decisión que hay que volver a tomar en el camino de subida."
+    ]
+   },
+   {
+    "title": "El corazón",
+    "paragraphs": [
+     "En el fondo hay un estanque de luz, quieto como aceite, con la lámpara del farero ardiendo adentro. Su muda es una piel delgada de luz que sigue brillando un mes."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "La Casa Tejetormentas se queda con la roca y cobra peaje en la escalera, como cobra peaje en cada luz que cuida. El campamento es un anillo de botes amarrados, y sus Sogas son las mejores de la costa norte, porque no les queda de otra."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El farero que se quedó todavía atiende la lámpara. Algunas noches sube la escalera a preguntar en qué año estamos.” (un barquero de Puerto Gris)"
+    ]
+   }
+  ],
+  "title": "La Luz que Desciende"
+ },
+ "swallowing-tree": {
+  "gloss": "The Swallowing Tree",
+  "subtitle": "Una fortaleza que se comió un árbol",
+  "summary": "Un árbol titánico en las selvas de las Tierras Salvajes del Sur que se tragó entera una fortaleza orka. Los caminos que se abren en él vuelven a crecer cada noche, y su savia hace crecer puentes.",
+  "epigraph": {
+   "quote": "No cortes nada que no puedas volver a trepar.",
+   "by": "una regla de los Exploradores de Ruinas en el pueblo de las ramas"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "las selvas de las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Elemento",
+    "raíz y savia"
+   ],
+   [
+    "Niveles",
+    "5 a 8"
+   ],
+   [
+    "Guardián",
+    "un hijo de Momumba, Señor de los Simios"
+   ],
+   [
+    "Corazón",
+    "una semilla que no deja de hincharse"
+   ],
+   [
+    "Reliquia",
+    "el Cuchillo de Injertar (de los [[Desolladores|Flensers]])"
+   ],
+   [
+    "Campamento",
+    "un pueblo en las ramas"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es",
+    "paragraphs": [
+     "Hace mucho un árbol creció sobre una fortaleza orka, y siguió creciendo, y se la tragó. La fortaleza sigue ahí adentro, muros y salones y pozos, envuelta en madera dura como piedra, y los caminos que abres en ella vuelven a crecer cada noche."
+    ]
+   },
+   {
+    "title": "El camino hacia abajo",
+    "paragraphs": [
+     "La savia es la llave. Untada en un muro hace crecer raíces, y las raíces hacen puentes, escaleras y asideros hasta la mañana. Si se te acaba la savia, el camino de vuelta se cierra detrás de ti. En lo hondo del árbol espera un hijo de Momumba, Señor de los Simios, que nunca ha dejado salir a nadie con la fruta del árbol."
+    ]
+   },
+   {
+    "title": "El corazón",
+    "paragraphs": [
+     "El corazón es una semilla del tamaño de una carreta, enterrada en el viejo salón del trono de la fortaleza, y no deja de hincharse. Su muda es una cáscara que brota en cualquier tierra."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "Un pueblo en las ramas, a cien metros de altura, unido por puentes de cuerda. Es el único campamento donde los exploradores duermen encima de su puerta."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El árbol se tragó a una compañía el año pasado. En la primavera, las hojas de ese lado salieron con sus colores.” (un cocinero del pueblo de las ramas)"
+    ]
+   }
+  ],
+  "title": "El Árbol que Traga"
+ },
+ "drowned-parish": {
+  "gloss": "The Drowned Parish",
+  "subtitle": "Un pueblo que se hundió en una noche, y respira dos veces al día",
+  "summary": "Un pueblo del Desembarco que se hundió en una sola noche, con todo y catacumbas, y que está entero en el fondo del mar. Se inunda y se vacía dos veces al día, y su campana suena con la marea baja.",
+  "epigraph": {
+   "quote": "Cuando la campana se calle, nada.",
+   "by": "tallado sobre la única escalera del campamento"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "mar abierto"
+   ],
+   [
+    "Elemento",
+    "marea y campana"
+   ],
+   [
+    "Niveles",
+    "6 a 9"
+   ],
+   [
+    "Guardián",
+    "un caballero ahogado que las [[Brazas Grises|Grey Fathoms]] nunca devolvieron"
+   ],
+   [
+    "Corazón",
+    "una perla que crece con cada marea"
+   ],
+   [
+    "Reliquia",
+    "la Campana Baja (de la [[Marea Carmesí|Crimson Tide]])"
+   ],
+   [
+    "Campamento",
+    "una balsa de botes amarrados entre sí"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es",
+    "paragraphs": [
+     "En los primeros años después del [[Desembarco|Landing]] aquí había un pueblo sobre una isla baja, con una iglesia, un mercado y catacumbas debajo de los dos. Una noche el mar se lo llevó. No se lo llevó lejos: el pueblo sigue ahí, en el fondo, y dos veces al día el mar se retira y lo deja parado en el aire, chorreando, con su campana sonando."
+    ]
+   },
+   {
+    "title": "El camino hacia abajo",
+    "paragraphs": [
+     "Los exploradores entran cuando suena la campana y el agua se va, y tienen que estar afuera, o por encima, cuando vuelve la marea. Las catacumbas se inundan primero. En lo hondo, un caballero ahogado recorre los pasillos de la iglesia, y las Brazas Grises, que guardan a los ahogados y los devuelven, nunca han devuelto a este."
+    ]
+   },
+   {
+    "title": "El corazón",
+    "paragraphs": [
+     "Bajo la iglesia está el corazón, una perla que crece con cada marea, del tamaño de la cabeza de un hombre y creciendo. Su muda es una escama de nácar que siempre está mojada."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "Botes amarrados entre sí que forman un pueblo flotante, que se mece sobre la parroquia y se mueve con el tiempo. Su registro de objetos perdidos es el más largo de las islas, porque el mar devuelve más que cualquier otra puerta."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La campana sonó con la marea alta el mes pasado. Nadie bajó. Algo subió.” (un balsero del pueblo flotante)"
+    ]
+   }
+  ],
+  "title": "La Parroquia Ahogada"
+ },
+ "ember-throat": {
+  "gloss": "The Ember Throat",
+  "subtitle": "Una forja que se deslizó a un fuego dormido",
+  "summary": "Un salón-forja enano bajo Caída Eterna que se deslizó al magma donde duerme KakanKal. La lava sube y baja con su respiración, y los Guardianes de Ceniza cuentan cada aliento.",
+  "epigraph": {
+   "quote": "Entra cuando exhala. Sal antes de que inhale.",
+   "by": "la regla de los Guardianes de Ceniza"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "bajo [[Caída Eterna|Everfall]]"
+   ],
+   [
+    "Elemento",
+    "fuego y aliento"
+   ],
+   [
+    "Niveles",
+    "8 a 11"
+   ],
+   [
+    "Guardián",
+    "una salamandra nacida del fuego de KakanKal"
+   ],
+   [
+    "Corazón",
+    "un lago de fuego blanco que no quema"
+   ],
+   [
+    "Reliquia",
+    "el Reloj del Aliento (de [[Trueno Rodante|Rolling Thunder]])"
+   ],
+   [
+    "Porteros",
+    "los [[Guardianes de Ceniza|Ash Wardens]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es",
+    "paragraphs": [
+     "Un salón-forja enano construido demasiado cerca del fuego se deslizó dentro de él, hace mucho, y no se derritió. Cuelga en el magma bajo Caída Eterna, donde duerme KakanKal, [[Emperador de las Llamas|Emperor of Flames]], y la lava sube y baja a través de él con su respiración."
+    ]
+   },
+   {
+    "title": "El camino hacia abajo",
+    "paragraphs": [
+     "Los exploradores cruzan entre alientos. Cuando el Emperador exhala la lava baja y los salones se abren; cuando inhala sube, y quien sigue en los salones bajos ya no está en ninguna parte. Una salamandra nacida de su fuego guarda la forja más honda."
+    ]
+   },
+   {
+    "title": "El corazón",
+    "paragraphs": [
+     "El corazón es un lago de fuego blanco que no quema, en la forja donde los enanos trabajaron su última pieza. Su muda es una ceniza fría al tacto que nunca se apaga."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "Los Guardianes de Ceniza cuidan la escalera y cuentan los alientos en voz alta, de día y de noche, por turnos. Nadie entra sin la cuenta de un Guardián, y los [[Guardianes|Wardens]] no cuentan para nadie que crean capaz de despertarlo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Exhaló dos veces seguidas el invierno pasado. Los Guardianes no han dicho una palabra de eso desde entonces.” (un posadero de Caída Eterna)"
+    ]
+   }
+  ],
+  "title": "La Garganta de Brasa"
+ },
+ "turning-house": {
+  "gloss": "The Turning House",
+  "subtitle": "El taller donde se hicieron los hechos",
+  "summary": "Un taller en las colinas de la Frontera del Norte, más viejo que cualquier pueblo, donde se hicieron los forjados. Sus cuartos giran como las piezas de un reloj, y sus durmientes despiertan si los tocas.",
+  "epigraph": {
+   "quote": "No toques nada que esté acostado.",
+   "by": "la regla de la Frontera"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "las colinas de la [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "Elemento",
+    "engranes y horas"
+   ],
+   [
+    "Niveles",
+    "9 a 12"
+   ],
+   [
+    "Guardián",
+    "el Capataz, un forjado de ocho brazos"
+   ],
+   [
+    "Corazón",
+    "un engrane de luz que gira sobre nada"
+   ],
+   [
+    "Reliquia",
+    "la Llave del Capataz (del [[Cisne de Hierro|Iron Swan]])"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es",
+    "paragraphs": [
+     "Nadie puede construir un forjado hoy, y aquí es donde se construían: un taller hundido en las colinas, más viejo que cualquiera de los pueblos de las islas. Sus cuartos giran sobre grandes ejes, despacio, como las piezas de un reloj, y una puerta que daba a un salón hace una hora da a una pared."
+    ]
+   },
+   {
+    "title": "El camino hacia abajo",
+    "paragraphs": [
+     "Los exploradores aprenden a leer el giro y a montarse en él. Los bancos están llenos de forjados sin terminar o dormidos, y despiertan cuando los tocan, no siempre de buenas. Muchos de los forjados encontrados de las islas salieron de aquí. El cuarto más hondo lo cuida el Capataz, que tiene ocho brazos y nunca ha dejado de trabajar."
+    ]
+   },
+   {
+    "title": "El corazón",
+    "paragraphs": [
+     "El corazón es un engrane hecho de luz, que gira sobre nada, un poco más rápido cada año. Su muda es un diente de latón tibio que hace tictac."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "Un campamento de frontera de carpas y carretas, mitad exploradores y mitad forjados que vuelven a buscar su propio nombre en los bancos."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Un forjado salió de la Casa en el último giro y preguntó por su hacedor por su nombre. El nombre estaba tallado en el banco donde despertó.” (un hojalatero de la Frontera)"
+    ]
+   }
+  ],
+  "title": "La Casa que Gira"
+ },
+ "thousand-faces": {
+  "gloss": "The Thousand Faces",
+  "subtitle": "El templo de las máscaras",
+  "summary": "El templo río arriba de Zal'Kareth donde los orka hacían las máscaras de sus pactos. Una máscara te deja ver lo que vio su rostro e ir adonde fue, y toda máscara quiere quedarse puesta.",
+  "epigraph": {
+   "quote": "Quítatela mientras todavía quieras.",
+   "by": "una advertencia de la Llama Sagrada, pintada en el embarcadero"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "río arriba de Zal'Kareth"
+   ],
+   [
+    "Elemento",
+    "máscaras y sombra"
+   ],
+   [
+    "Niveles",
+    "11 a 14"
+   ],
+   [
+    "Guardián",
+    "el Sin Rostro, que lleva las caras de los que fallaron"
+   ],
+   [
+    "Corazón",
+    "un estanque de agua negra que te muestra a otra persona"
+   ],
+   [
+    "Reliquia",
+    "Mueca (de los Rayos Azules)"
+   ],
+   [
+    "Se lo disputan",
+    "la [[Novena Pala|Ninth Shovel]] y la [[Llama Sagrada|Sacred Flame]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es",
+    "paragraphs": [
+     "Aquí los orka hacían las máscaras que se ponían para negociar con los daimones, y las colgaban por miles en los muros del templo. Siguen ahí, y siguen mirando la puerta."
+    ]
+   },
+   {
+    "title": "El camino hacia abajo",
+    "paragraphs": [
+     "Ponte una máscara y ves lo que vio su rostro, y puedes ir adonde fue: a través de un muro que antes era una puerta, sobre un puente que se cayó hace siglos. Toda máscara quiere quedarse puesta, y entre más tiempo la traes, menos ganas tienes de quitártela. En lo hondo camina el Sin Rostro, con las caras de los exploradores que no se la quitaron."
+    ]
+   },
+   {
+    "title": "El corazón",
+    "paragraphs": [
+     "El corazón es un estanque de agua negra que te muestra tu propia cara como la de otra persona, y se hace más hondo cada año. Su muda es una astilla de vidrio negro con una cara adentro, nunca la misma dos veces."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "La Novena Pala compra máscaras en el embarcadero, y la Llama Sagrada quiere sellar el templo. El campamento es donde las dos se encuentran sin matarse, casi siempre."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Todas las máscaras de ese templo quieren quedarse puestas. Mueca es la que te deja ir. Pregúntate por qué.” (un acólito de la Llama Sagrada)"
+    ]
+   }
+  ],
+  "title": "Los Mil Rostros"
+ },
+ "last-hall": {
+  "gloss": "The Last Hall",
+  "subtitle": "Una batalla congelada en el instante en que se perdió",
+  "summary": "Un salón enano bajo el hielo de la Extensión Helada, congelado en el instante en que cayó ante los orka, con la batalla todavía de pie adentro. El fuego abre el camino. Lo que se descongela, despierta.",
+  "epigraph": {
+   "quote": "Quema despacio.",
+   "by": "los escribas de la fortaleza, en la puerta"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "bajo el hielo de la [[Extensión Helada|Icy Expanse]], por los [[Caminos de Escarcha|Rime Ways]]"
+   ],
+   [
+    "Elemento",
+    "escarcha y memoria"
+   ],
+   [
+    "Niveles",
+    "13 a 16"
+   ],
+   [
+    "Guardián",
+    "un caudillo orka, congelado a medio golpe"
+   ],
+   [
+    "Corazón",
+    "una gema de hielo que crece como escarcha"
+   ],
+   [
+    "Reliquia",
+    "la Marca del Deshielo (de la [[Última Palabra|Last Word]])"
+   ],
+   [
+    "Corazones llevados",
+    "uno"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué es",
+    "paragraphs": [
+     "Cuando los orka entraron a este salón, el frío entró detrás de ellos de golpe y lo detuvo todo. Enanos y orka siguen de pie en el hielo donde estaban ese día, golpeando, cayendo, gritando, a la luz de antorchas congeladas a media llama."
+    ]
+   },
+   {
+    "title": "El camino hacia abajo",
+    "paragraphs": [
+     "El fuego abre el camino, y cada camino que abres descongela algo. Lo que se descongela despierta, y sigue con la batalla justo donde la dejó. En el fondo está un caudillo orka a medio golpe, y todo explorador que llegó al corazón tuvo que decidir si dejarlo terminar."
+    ]
+   },
+   {
+    "title": "El corazón",
+    "paragraphs": [
+     "El corazón es una gema de hielo que crece como la escarcha en una ventana, despacio, en dibujos. En todos los registros se lo han llevado una sola vez. Su muda es un copo de nieve que no se derrite."
+    ]
+   },
+   {
+    "title": "El campamento",
+    "paragraphs": [
+     "Los escribas de la fortaleza esperan en la puerta con sus libros. Anotan el nombre de cada enano que un explorador vio en el hielo, y a todos los que suben les preguntan qué fue lo último que dijo el salón."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Alguien ha estado allá abajo con una marca que no los despierta. Los escribas quieren saber quién, y no lo están preguntando de buena manera.” (un contrabandista de los Caminos de Escarcha)"
+    ]
+   }
+  ],
+  "title": "El Último Salón"
+ },
+ "faction-standing": {
+  "gloss": "Faction Standing",
+  "aliases": [
+   "Reputación con las facciones",
+   "reputación",
+   "escalones de reputación"
+  ],
+  "subtitle": "Lo que los poderes de las islas harán por ti, y en tu contra",
+  "summary": "Cómo está un personaje o una compañía con las facciones de las islas: cinco escalones, cada uno con el nombre que le pone la facción, el parche en el tercero y la enemistad abajo. Diez facciones y sus escaleras.",
+  "epigraph": {
+   "quote": "Todo el mundo lleva una cuenta de ti. El truco es valer algo en ella.",
+   "by": "un escribiente del Congreso Mercantil"
+  },
+  "facts": [
+   [
+    "Escalones",
+    "cinco, con nombre propio en cada facción"
+   ],
+   [
+    "Debajo",
+    "la enemistad, de -1 a -3"
+   ],
+   [
+    "El parche",
+    "en el tercer escalón"
+   ],
+   [
+    "Buena voluntad",
+    "+1 o +2 a las pruebas de Carisma"
+   ],
+   [
+    "Descuentos",
+    "10 o 20 por ciento, nunca más de una cuarta parte"
+   ],
+   [
+    "Quién la tiene",
+    "los personajes, y las compañías"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Cómo funciona la reputación",
+    "paragraphs": [
+     "Cada facción de las islas lleva una cuenta de ti, se lo hayas pedido o no. La reputación sube en cinco escalones, cada uno con el nombre que le pone la facción, y debajo del primero está la enemistad, en tres. Un personaje tiene reputación, y una compañía también."
+    ],
+    "list": [
+     "**Hacia arriba.** Trabaja para la facción, hazle favores, dale regalos y haz hazañas de las que pueda presumir, y subes. Cada escalón cuesta más que el anterior.",
+     "**El parche en el tercer escalón.** En el tercer escalón la facción te da su parche (o su marca, si no cose), y sus beneficios funcionan cuando lo traes puesto o cuando su gente sabe quién eres. Cada guardián reconoce un parche falso a la primera.",
+     "**Hacia abajo.** Traiciónala, fállale o trabaja en su contra, y bajas. Llevar el parche de una facción te cuesta reputación con sus rivales: la Armada y la [[Marea Libre|Free Tide]], el [[Consejo|Council]] y la [[Resaca|Undertow]], la [[Llama Sagrada|Sacred Flame]] y la [[Novena Pala|Ninth Shovel]].",
+     "**Topes.** Ningún descuento pasa de una cuarta parte, y los bonos de distintas facciones no se suman: usa el mejor.",
+     "**Lo que compra.** Buena voluntad (+1 o +2 a las pruebas de Carisma con la gente de la facción), dinero (10 o 20 por ciento de descuento, mejores precios, crédito), acceso (tierras, puertos, archivos, casas seguras), servicios (curación, pasaje, una cama, un abogado, un perista), un gran favor por aventura cerca de la cima, y en la cima un título o un objeto."
+    ]
+   },
+   {
+    "title": "Los Cazadores",
+    "paragraphs": [
+     "Para un Cazador, la reputación con los [[Cazadores|Hunters]] es su rango, y la de una compañía son sus campanas (ver El Cordón y las Campanas). Lo que da cada rango:"
+    ],
+    "table": {
+     "headers": [
+      "Rango",
+      "Tú",
+      "Tu compañía"
+     ],
+     "rows": [
+      [
+       "Bronce",
+       "Cama y comida de la [[Logia|Lodge]] al costo, y el tablón abierto",
+       "Tercera campana: primera elección del tablón una vez al mes"
+      ],
+      [
+       "Plata",
+       "10 por ciento de descuento con el [[Intendente|Quartermaster]], y voto en las asambleas",
+       "Brazos en la línea, y un amarradero en el muelle de la Logia. Quinta campana: un salón"
+      ],
+      [
+       "Oro",
+       "20 por ciento de descuento con el Intendente, contratos sellados y crédito con la Logia",
+       "Un hierro propio cada año, y una Logia que paga la fianza"
+      ]
+     ],
+     "caption": "Los Cazadores"
+    }
+   },
+   {
+    "title": "La Armada",
+    "paragraphs": [
+     "Saludado, Subido a Bordo, De la Flota, Oficial de Honor, Hermano del Mar."
+    ],
+    "list": [
+     "**Saludado.** Los centinelas del puerto te dejan pasar sin revisarte.",
+     "**Subido a Bordo.** Pasaje en una lancha de la marina cuando va para tu lado, al precio del rancho de los marineros.",
+     "**De la Flota** (el parche). +1 con los marineros y oficiales de la Armada, y 10 por ciento de descuento en cuerda, pólvora y reparaciones en los astilleros.",
+     "**Oficial de Honor.** Pasaje en un barco de guerra una vez por aventura, y un oficial que responde por ti ante un magistrado.",
+     "**Hermano del Mar.** +2 con la Armada. Un [[Señor de Flota|Fleetlord]] sabe tu nombre, y una vez por aventura un barco de línea llega cuando lo llamas, si puede.",
+     "**Enemistad.** -1: te revisan en cada puerto. -2: te abordan en cuanto te ven. -3: un precio por tu cabeza en los libros de la flota."
+    ]
+   },
+   {
+    "title": "El Consejo de las Islas Cartografiadas",
+    "paragraphs": [
+     "Registrado, Conocido de los Escribanos, Amigo de la Carta, De la Cámara, Amigo de la Carta Mayor."
+    ],
+    "list": [
+     "**Registrado.** Tus papeles avanzan a la velocidad de siempre, o sea, despacio.",
+     "**Conocido de los Escribanos.** Permisos en la mitad del tiempo.",
+     "**Amigo de la Carta** (el parche). +1 con los funcionarios del Consejo, y 10 por ciento de descuento en derechos y multas.",
+     "**De la Cámara.** Un magistrado oye tu caso en menos de una semana, y una carta sellada de paso entre las islas.",
+     "**Amigo de la Carta Mayor.** +2 con los funcionarios, el título, y una vez por aventura un asiento del Consejo habla por ti.",
+     "**Enemistad.** -1: cada permiso se pierde dos veces. -2: un magistrado te vigila. -3: tu nombre en las órdenes de arresto del Consejo."
+    ]
+   },
+   {
+    "title": "La Concordia",
+    "paragraphs": [
+     "Bienvenido, De la Banca, Acogido, Amparado, Mano de la [[Concordia|Concord]]."
+    ],
+    "list": [
+     "**Bienvenido.** Una cama y un plato en cualquier templo, una vez.",
+     "**De la Banca.** Curación al costo en cualquier templo.",
+     "**Acogido** (el parche). +1 con los sacerdotes y los fieles, y santuario: nadie puede sacarte de un templo de la Concordia en tres días.",
+     "**Amparado.** Un sacerdote viaja contigo una aventura, y restauraciones al costo.",
+     "**Mano de la Concordia.** +2 con los fieles, el título, y una vez por aventura una congregación entera sale por ti.",
+     "**Enemistad.** -1: no hay cama para ti en los templos. -2: te niegan la curación. -3: predican en tu contra desde el púlpito."
+    ]
+   },
+   {
+    "title": "La Universidad de Kalvatar",
+    "paragraphs": [
+     "Visitante, Lector, Del Colegio, Socio, Amigo de la Liga."
+    ],
+    "list": [
+     "**Visitante.** Los salones públicos y las clases.",
+     "**Lector.** Las salas de lectura, y tasaciones al costo.",
+     "**Del Colegio** (el parche). +1 con los eruditos, los archivos a pedido, y tus papeles con el [[Registro Arcano|Arcane Registry]] en la mitad del tiempo.",
+     "**Socio.** La ayuda de un erudito con una pregunta por aventura, y los mapas de la [[Liga de Exploradores|League of Explorers]].",
+     "**Amigo de la Liga.** +2 con los eruditos, el título, y el derecho a ponerle nombre a lo que encuentres.",
+     "**Enemistad.** -1: las salas de lectura se te cierran. -2: tus descubrimientos se los acreditan a otro. -3: te borran de todas las bibliotecas."
+    ]
+   },
+   {
+    "title": "El Congreso Mercantil",
+    "paragraphs": [
+     "Cliente, Cuenta, Comerciante de Confianza, Socio, Voz del Congreso."
+    ],
+    "list": [
+     "**Cliente.** Un cambio justo en cualquier [[casa de cuentas|counting-house]] del Congreso.",
+     "**Cuenta.** Crédito hasta 100 [[Orsales|Orsals]].",
+     "**Comerciante de Confianza** (el parche). +1 con los mercaderes, 10 por ciento de mejor precio cuando vendes, y crédito hasta 500.",
+     "**Socio.** Cartas de crédito que se honran en todos los puertos, y 20 por ciento de descuento en una compra grande por aventura.",
+     "**Voz del Congreso.** +2 con los mercaderes, una parte en un viaje al año, y voz en el Congreso.",
+     "**Enemistad.** -1: malos cambios. -2: nadie te da crédito. -3: boicot: ninguna casa del Congreso te vende."
+    ]
+   },
+   {
+    "title": "El Círculo de los Entintadores",
+    "paragraphs": [
+     "Notado, Entintado, En Carta, Coleccionado, Leyenda."
+    ],
+    "list": [
+     "**Notado.** Tu nombre en una hoja suelta, mal escrito.",
+     "**Entintado.** Tus hazañas impresas, y +1 a las pruebas de Carisma en los puertos donde se venden.",
+     "**En Carta** (el parche). Tu propia carta del [[Escalafón|Ranking]], y el [[Círculo|Circle]] te paga por tus historias.",
+     "**Coleccionado.** Una edición especial, y las tiendas del Círculo te avisan quién ha estado preguntando por ti.",
+     "**Leyenda.** +2 en cualquier puerto. Los niños juegan a ser tú en la calle.",
+     "**Enemistad.** -1: tus fracasos impresos. -2: una carta que se burla de ti. -3: todas las tiendas de las islas venden tu peor día."
+    ]
+   },
+   {
+    "title": "La Marea Libre",
+    "paragraphs": [
+     "No Te Disparan, Saludado a la Voz, Mano Libre, Jurado de la [[Marea|Tide]], Igual de un Capitán."
+    ],
+    "list": [
+     "**No Te Disparan.** Los barcos de la Marea Libre te dan la voz antes de abrir fuego.",
+     "**Saludado a la Voz.** Una noche de puerto seguro en cualquier puerto de la Marea Libre.",
+     "**Mano Libre** (el parche). +1 con los marineros de la Marea Libre, tu parlamento respetado, y 10 por ciento de descuento en sus mercados.",
+     "**Jurado de la Marea.** Un práctico que te lleva por los bajos hasta sus fondeaderos escondidos.",
+     "**Igual de un Capitán.** +2 con la Marea, un voto en su asamblea, y una vez por aventura un barco que llega cuando lo llamas.",
+     "**Enemistad.** -1: te abordan. -2: un precio por ti. -3: la bandera negra: todos los cascos de la Marea Libre te cazan."
+    ]
+   },
+   {
+    "title": "La Resaca",
+    "paragraphs": [
+     "Visto, Útil, Pariente de la Corriente, Mano de Confianza, Bajo la Resaca. La Resaca no cose parches; en el tercer escalón te dan su marca, tatuada donde no se vea."
+    ],
+    "list": [
+     "**Visto.** No te roban.",
+     "**Útil.** Un perista que te paga la mitad de lo que vale una cosa, que es justo.",
+     "**Pariente de la Corriente** (la marca). +1 con la Resaca, casas seguras en los grandes puertos, y 10 por ciento de descuento en lo que no es legal.",
+     "**Mano de Confianza.** Pasaje de contrabandista a cualquier parte, sin preguntas, y un falsificador al costo.",
+     "**Bajo la Resaca.** +2 con la Resaca, y una vez por aventura una palabra de arriba hace desaparecer un problema.",
+     "**Enemistad.** -1: te roban. -2: te venden a la guardia. -3: la Resaca te quiere en el fondo del puerto."
+    ]
+   },
+   {
+    "title": "Los Nacidos del Lodazal",
+    "paragraphs": [
+     "Aguantado, Vecino, Primo, Pariente, Sangre del Pantano. Los [[Nacidos del Lodazal|Bogborn]] no cosen parches; en el tercer escalón una familia te da un collar de junco."
+    ],
+    "list": [
+     "**Aguantado.** No te disparan primero.",
+     "**Vecino.** Un guía para entrar al [[Aguamansa|Slowwater]], y precios de local.",
+     "**Primo** (el collar). +1 con los Nacidos del Lodazal, el Aguamansa hondo abierto para ti, y techo en una casa de pilotes.",
+     "**Pariente.** Uno de ellos pelea a tu lado una vez por aventura.",
+     "**Sangre del Pantano.** +2 con los Nacidos del Lodazal. Te esconden de quien sea, el Consejo incluido, tienes silla en el consejo del porche, y Doña Murg sabe tu nombre.",
+     "**Enemistad.** -1: perdido entre los juncos. -2: la familia se acuerda. -3: el pantano te tiene."
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "Anota la reputación en la hoja del personaje, una línea por facción, y en la hoja de la compañía junto a las campanas.",
+     "Muévela un escalón por una hazaña de la que la facción vaya a hablar, no por cada mandado.",
+     "Un parche es una promesa a la facción tanto como un beneficio. Su gente te va a pedir cosas.",
+     "Vendrán más facciones: las casas nobles, las compañías viejas, las fortalezas enanas, las [[Cortes de Coral|Coral Courts]], las Cortes Feéricas, las tribus del sur, los Corredores de la Niebla, la Llama Sagrada y la Novena Pala."
+    ]
+   }
+  ],
+  "title": "La reputación con las facciones"
  },
  "warforged": {
   "gloss": "The Warforged",
@@ -52572,7 +53642,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIG5vbWJyZSBkZWwgaGVyZWRlcm8gZXN0w6EgYmFqbyBzdSBjdXN0b2RpYS4qKiBFbCBFbXBlcmFkb3IgeWEgZWxpZ2nDszsgZWwgbm9tYnJlIGVzdMOhIHNlbGxhZG8gZW4gZWwgW1tQYWxhY2lvIE1hdWRhbnxNYXVkYW4gUGFsYWNlXV0sIGJham8gbGEgY3VzdG9kaWEgZGUgR2hyYWwsIHkgbm8gZXMgdW5vIHF1ZSBuaW5ndW5vIGRlIGxvcyBSYXlvcyBlc3BlcmUuIiwgIioqUG9yIHF1w6kgbGEgZGlyaWdlLioqIENyZWUgZW4gbG9zIGp1cmFtZW50b3MsIG5vIGVuIGxhIHN1cHJlbWFjw61hIGh1bWFuYSAodmVyIEF6aHZvcnJhayksIHkgb2JsaWdhIGFsIFtbSW1wZXJpb3xJbXBlcml1bV1dIGEgY3VtcGxpciBzdSBjcmVkbyBzaW4gcGllZGFkOiBsYSBbW0lucXVpc2ljacOzbnxJbnF1aXNpdGlvbl1dIHF1ZW1hIGEgdW4gaHVtYW5vIHF1ZSBkdWRhIHRhbiBmw6FjaWwgY29tbyBxdWVtYSBjdWFscXVpZXIgb3RyYSBjb3NhLiBMYSBwaXJhIHF1ZSBhcGFnw7MgZXJhIGRlIHVuIGhvbWJyZSBxdWUgaGFiw61hIGNvbmZlc2FkbyB1bmEgZHVkYSBxdWUgbnVuY2EgdHV2by4gR2hyYWwgbm8gY2FzdGlnYSB1biBjcmltZW4gcXVlIG5vIG9jdXJyacOzLCBuaSBzaXF1aWVyYSBwb3IgbGEgSW5xdWlzaWNpw7NuLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIG5vbWJyZSBkZWwgaGVyZWRlcm8gZXN0w6EgYmFqbyBzdSBjdXN0b2RpYS4qKiBFbCBFbXBlcmFkb3IgeWEgZWxpZ2nDszsgZWwgbm9tYnJlIGVzdMOhIHNlbGxhZG8gZW4gZWwgW1tQYWxhY2lvIE1hdWRhbnxNYXVkYW4gUGFsYWNlXV0sIGJham8gbGEgY3VzdG9kaWEgZGUgR2hyYWwsIHkgbm8gZXMgdW5vIHF1ZSBuaW5ndW5vIGRlIGxvcyBSYXlvcyBlc3BlcmUuIiwgIioqUG9yIHF1w6kgbGEgZGlyaWdlLioqIENyZWUgZW4gbG9zIGp1cmFtZW50b3MsIG5vIGVuIGxhIHN1cHJlbWFjw61hIGh1bWFuYSAodmVyIEF6aHZvcnJhayksIHkgb2JsaWdhIGFsIFtbSW1wZXJpb3xJbXBlcml1bV1dIGEgY3VtcGxpciBzdSBjcmVkbyBzaW4gcGllZGFkOiBsYSBbW0lucXVpc2ljacOzbnxJbnF1aXNpdGlvbl1dIHF1ZW1hIGEgdW4gaHVtYW5vIHF1ZSBkdWRhIHRhbiBmw6FjaWwgY29tbyBxdWVtYSBjdWFscXVpZXIgb3RyYSBjb3NhLiBMYSBwaXJhIHF1ZSBhcGFnw7MgZXJhIGRlIHVuIGhvbWJyZSBxdWUgaGFiw61hIGNvbmZlc2FkbyB1bmEgZHVkYSBxdWUgbnVuY2EgdHV2by4gR2hyYWwgbm8gY2FzdGlnYSB1biBjcmltZW4gcXVlIG5vIG9jdXJyacOzLCBuaSBzaXF1aWVyYSBwb3IgbGEgSW5xdWlzaWNpw7NuLiIsICIqKkVsIHF1ZSBlc3RhYmEganVudG8gYSBLb2hyLioqIExhIGzDrW5lYSBxdWUgcXVlbWEgbGEgTWVtb3JpYSBoYWJsYSBkZSBHaHJhbC4gQW50ZXMgZGUgcXVlIGxvcyBkb2NlIHNlIGxldmFudGFyYW4gZW4gbGEgW1tCw7N2ZWRhfFZhdWx0XV0sIMOpbCB5YSBlc3RhYmEgZGUgcGllIGp1bnRvIGEgS29ociwgaGFjZSBxdWluY2Ugc2lnbG9zLCBxdWluaWVudG9zIGHDsW9zIGFudGVzIGRlIHF1ZSBlbCBbW1Ryb25vIGRlbCBTb2x8U3VuLVRocm9uZV1dIGxlIGRpZXJhIHVuIHBhbGFjaW8geSB1biBjYXJnby4gRWwgcHJpbWVyIGp1cmFtZW50byBkZWwgSW1wZXJpbyBzZSBoaXpvIGNvbiB1biBkcmFnw7NuIGRlIG9ybyBqdW50byBhbCBjb2RvIGRlbCBGdW5kYWRvci4gR2hyYWwgc2FiZSBxdWUgW1tsb3MgTm8gRXNjcml0b3N8dGhlIFVud3JpdHRlbl1dIHBlcnNpZ3VlbiBlc2EgcMOhZ2luYSwgeSBsb3MgZGVqYS4iXX0="
    }
   ],
   "title": "Ghral"

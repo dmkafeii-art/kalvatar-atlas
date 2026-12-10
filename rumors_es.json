@@ -3010,6 +3010,34 @@
   ]
  },
  {
+  "id": "rumor-gull-hunter-returned",
+  "text": "Un [[Cazador|Hunter]] de la Gaviota Errante entró a una taberna de [[Ventoro|Goldwind]] la primavera pasada, sesenta años tarde y sin un día más encima, y pidió lo de siempre.",
+  "heardAt": "un tabernero de [[Ventoro|Goldwind]]",
+  "region": "Central Heartland",
+  "entries": [
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "rumor-heart-buyers",
+  "text": "Este año hay dos corazones fuera de las puertas. Todos los que pueden pagar uno saben exactamente dónde están los dos.",
+  "heardAt": "un corredor de apuestas de [[Ventoro|Goldwind]]",
+  "region": "All regions",
+  "entries": [
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "rumor-chorus-new-note",
+  "text": "El Coro Hueco cantó una nota nueva en el último giro. Nadie ha encontrado la puerta que abre.",
+  "heardAt": "una Rata de Clavija, por una moneda",
+  "region": "Central Heartland",
+  "entries": [
+   "hollow-chorus",
+   "eight-doors"
+  ]
+ },
+ {
   "id": "rumor-rose-house-roses",
   "text": "Entrar a la [[Casa de la Rosa|Rose House]] es fácil. Lo difícil es salir. Y nadie ha preguntado nunca con qué abonan las rosas.",
   "heardAt": "un balsero de [[Zarzal|Briarwick]]",

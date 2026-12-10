@@ -20650,6 +20650,36 @@
    "ref": "cord-and-bells#/sections/4/paragraphs/0"
   },
   {
+   "entry": "eight-doors",
+   "kind": "documented",
+   "text": {
+    "en": "A relic opens its own door’s ways (a floor that stays still, a tide that waits, a breath that holds), and a few are useful in another door, which is how the islands came to argue about the right order.",
+    "es": "Una reliquia abre los caminos de su propia puerta (un piso que se queda quieto, una marea que espera, un aliento que se detiene), y unas cuantas sirven en otra puerta, y así fue como las islas empezaron a discutir el orden correcto."
+   },
+   "bits": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ref": "eight-doors#/sections/7/paragraphs/0"
+  },
+  {
+   "entry": "faction-standing",
+   "kind": "documented",
+   "text": {
+    "en": "Credit up to 100 Orsals.",
+    "es": "Crédito hasta 100 Orsales."
+   },
+   "bits": [
+    [
+     100000,
+     100000
+    ]
+   ],
+   "ref": "faction-standing#/sections/6/list/1"
+  },
+  {
    "entry": "kohr-imperium",
    "kind": "documented",
    "text": {

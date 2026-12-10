@@ -5984,6 +5984,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Last Hall gave up its heart once, three hundred years ago. The dwarves still won’t say who took it.",
+      "es": "El Último Salón entregó su corazón una vez, hace trescientos años. Los enanos todavía no dicen quién se lo llevó."
+     },
+     "teller": {
+      "en": "a Rime Ways smuggler",
+      "es": "un contrabandista de los Caminos de Escarcha"
+     },
+     "entry": "eight-doors",
+     "category": "culture",
+     "ref": "eight-doors#/sections/13/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Grin talks to the Bolts at night. They do what it says. They say they don’t.",
+      "es": "Mueca les habla a los Rayos de noche. Hacen lo que les dice. Ellos dicen que no."
+     },
+     "teller": {
+      "en": "a Saffron Keys barmaid",
+      "es": "una cantinera de los Cayos del Azafrán"
+     },
+     "entry": "eight-doors",
+     "category": "culture",
+     "ref": "eight-doors#/sections/13/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody’s going for all eight this Great Turn. The book has them at forty to one.",
+      "es": "Alguien va por las ocho en este Gran Giro. Las apuestas los tienen a cuarenta contra uno."
+     },
+     "teller": {
+      "en": "a Goldwind bookmaker",
+      "es": "un corredor de apuestas de Ventoro"
+     },
+     "entry": "eight-doors",
+     "category": "culture",
+     "ref": "eight-doors#/sections/13/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "An imperial deserter came ashore at Black Harbor with the Catechism still sewn into his coat. He wants to sell it, and three different people want to buy it.",
       "es": "Un desertor imperial desembarcó en Puerto Negro con el Catecismo todavía cosido dentro del abrigo. Quiere venderlo, y tres personas distintas lo quieren comprar."
      },
@@ -8278,6 +8320,21 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "There are two hearts out of the doors this year. Everybody who can afford one knows exactly where both of them are.",
+      "es": "Este año hay dos corazones fuera de las puertas. Todos los que pueden pagar uno saben exactamente dónde están los dos."
+     },
+     "teller": {
+      "en": "a Goldwind bookmaker",
+      "es": "un corredor de apuestas de Ventoro"
+     },
+     "entries": [
+      "eight-doors"
+     ],
+     "ref": "rumors.json#rumor-heart-buyers"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "The Dome at Halfwake was a throne room once. Ask yourself whose.",
       "es": "La Cúpula de Duermevela fue una vez un salón del trono. Pregúntate de quién."
      },
@@ -10406,8 +10463,8 @@
     {
      "kind": "atlas",
      "text": {
-      "en": "Give the company a sheet: its name, colors, rank and bells, the cord-count with its three columns, its privileges, posts, sisters and rivals, and its hall.",
-      "es": "Dale a la compañía una hoja: su nombre, colores, rango y campanas, la cuenta del cordón con sus tres columnas, sus privilegios, puestos, hermanas y rivales, y su salón."
+      "en": "Give the company a sheet: its name, colors, rank and bells, the cord-count with its three columns, its privileges, posts, friends and rivals, and its hall.",
+      "es": "Dale a la compañía una hoja: su nombre, colores, rango y campanas, la cuenta del cordón con sus tres columnas, sus privilegios, puestos, amigas y rivales, y su salón."
      },
      "entry": "cord-and-bells",
      "category": "power",
@@ -10442,6 +10499,86 @@
      "entry": "cord-and-bells",
      "category": "power",
      "ref": "cord-and-bells#/sections/10/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A family found its drowned son’s ring in the Drowned Parish’s ledger, and wants to know why it came up wet and warm.",
+      "es": "Una familia encontró el anillo de su hijo ahogado en el registro de la Parroquia Ahogada, y quiere saber por qué salió mojado y tibio."
+     },
+     "entry": "eight-doors",
+     "category": "culture",
+     "ref": "eight-doors#/sections/12/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A company has a heart, and the door it came from is waking early. Everyone who wants the heart has worked out the date.",
+      "es": "Una compañía tiene un corazón, y la puerta de donde salió está despertando antes de tiempo. Todos los que quieren el corazón ya sacaron la cuenta de la fecha."
+     },
+     "entry": "eight-doors",
+     "category": "culture",
+     "ref": "eight-doors#/sections/12/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The turn bell at the Turning House has stopped ringing. The camp does not know whether to go in or run.",
+      "es": "La campana del giro de la Casa que Gira dejó de sonar. El campamento no sabe si entrar o salir corriendo."
+     },
+     "entry": "eight-doors",
+     "category": "culture",
+     "ref": "eight-doors#/sections/12/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Hunter of the Wandering Gull wants a crew. He will not say where he is going, only that it is ajar.",
+      "es": "El Cazador de la Gaviota Errante busca tripulación. No dice adónde va, solo que está entreabierta."
+     },
+     "entry": "eight-doors",
+     "category": "culture",
+     "ref": "eight-doors#/sections/12/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Keep standing on the character sheet, one line per faction, and on the company sheet beside the bells.",
+      "es": "Anota la reputación en la hoja del personaje, una línea por facción, y en la hoja de la compañía junto a las campanas."
+     },
+     "entry": "faction-standing",
+     "category": "culture",
+     "ref": "faction-standing#/sections/11/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Move it a step for a deed the faction will talk about, not for every errand.",
+      "es": "Muévela un escalón por una hazaña de la que la facción vaya a hablar, no por cada mandado."
+     },
+     "entry": "faction-standing",
+     "category": "culture",
+     "ref": "faction-standing#/sections/11/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A patch is a promise to the faction as much as a benefit. Its people will ask you for things.",
+      "es": "Un parche es una promesa a la facción tanto como un beneficio. Su gente te va a pedir cosas."
+     },
+     "entry": "faction-standing",
+     "category": "culture",
+     "ref": "faction-standing#/sections/11/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "More factions will follow: the noble houses, the old companies, the dwarven holds, the Coral Courts, the Fae Courts, the southern tribes, the Mist Runners, the Sacred Flame and the Ninth Shovel.",
+      "es": "Vendrán más facciones: las casas nobles, las compañías viejas, las fortalezas enanas, las Cortes de Coral, las Cortes Feéricas, las tribus del sur, los Corredores de la Niebla, la Llama Sagrada y la Novena Pala."
+     },
+     "entry": "faction-standing",
+     "category": "culture",
+     "ref": "faction-standing#/sections/11/list/3"
     }
    ]
   },
@@ -11370,6 +11507,34 @@
      "entry": "house-ostrel",
      "category": "power",
      "ref": "house-ostrel#/sections/6/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The keeper who stayed still trims the lamp. Some nights he comes up the stair to ask what year it is.",
+      "es": "El farero que se quedó todavía atiende la lámpara. Algunas noches sube la escalera a preguntar en qué año estamos."
+     },
+     "teller": {
+      "en": "a Greyhaven boatman",
+      "es": "un barquero de Puerto Gris"
+     },
+     "entry": "downward-light",
+     "category": "place",
+     "ref": "downward-light#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A warforged walked out of the House last turn and asked for its maker by name. The name was carved on the bench it woke on.",
+      "es": "Un forjado salió de la Casa en el último giro y preguntó por su hacedor por su nombre. El nombre estaba tallado en el banco donde despertó."
+     },
+     "teller": {
+      "en": "a Frontier tinker",
+      "es": "un hojalatero de la Frontera"
+     },
+     "entry": "turning-house",
+     "category": "place",
+     "ref": "turning-house#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -15431,6 +15596,34 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Chorus sang a new note last turn. Nobody has found the door it opens.",
+      "es": "El Coro cantó una nota nueva en el último giro. Nadie ha encontrado la puerta que abre."
+     },
+     "teller": {
+      "en": "a Peg Rat, for a copper",
+      "es": "una Rata de Clavija, por una moneda"
+     },
+     "entry": "hollow-chorus",
+     "category": "place",
+     "ref": "hollow-chorus#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "He breathed out twice in a row last winter. The Wardens haven’t said a word about it since.",
+      "es": "Exhaló dos veces seguidas el invierno pasado. Los Guardianes no han dicho una palabra de eso desde entonces."
+     },
+     "teller": {
+      "en": "an Everfall innkeeper",
+      "es": "un posadero de Caída Eterna"
+     },
+     "entry": "ember-throat",
+     "category": "place",
+     "ref": "ember-throat#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Last midwinter Halden Lume counted the lanterns on the Council ring and came to one more than the guild has ever made. He has been counting again every night since.",
       "es": "El pleno invierno pasado, Halden Lume contó los faroles del anillo del Consejo y le salió uno más de los que el gremio ha hecho nunca. Desde entonces vuelve a contarlos cada noche."
      },
@@ -16548,6 +16741,37 @@
       "reckoners-hall"
      ],
      "ref": "rumors.json#rumor-hall-4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A Hunter of the Wandering Gull walked into a Goldwind tavern last spring, sixty years late and not a day older, and ordered his usual.",
+      "es": "Un Cazador de la Gaviota Errante entró a una taberna de Ventoro la primavera pasada, sesenta años tarde y sin un día más encima, y pidió lo de siempre."
+     },
+     "teller": {
+      "en": "a Goldwind tavern-keeper",
+      "es": "un tabernero de Ventoro"
+     },
+     "entries": [
+      "eight-doors"
+     ],
+     "ref": "rumors.json#rumor-gull-hunter-returned"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Hollow Chorus sang a new note last turn. Nobody has found the door it opens.",
+      "es": "El Coro Hueco cantó una nota nueva en el último giro. Nadie ha encontrado la puerta que abre."
+     },
+     "teller": {
+      "en": "a Peg Rat, for a copper",
+      "es": "una Rata de Clavija, por una moneda"
+     },
+     "entries": [
+      "hollow-chorus",
+      "eight-doors"
+     ],
+     "ref": "rumors.json#rumor-chorus-new-note"
     },
     {
      "kind": "atlas",
@@ -19912,6 +20136,34 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The tree swallowed a company last year. In the spring the leaves on that side came out in their colors.",
+      "es": "El árbol se tragó a una compañía el año pasado. En la primavera, las hojas de ese lado salieron con sus colores."
+     },
+     "teller": {
+      "en": "a branch-town cook",
+      "es": "un cocinero del pueblo de las ramas"
+     },
+     "entry": "swallowing-tree",
+     "category": "place",
+     "ref": "swallowing-tree#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Every mask in that temple wants to stay on. Grin is the one that lets you go. Ask yourself why.",
+      "es": "Todas las máscaras de ese templo quieren quedarse puestas. Mueca es la que te deja ir. Pregúntate por qué."
+     },
+     "teller": {
+      "en": "a Sacred Flame acolyte",
+      "es": "un acólito de la Llama Sagrada"
+     },
+     "entry": "thousand-faces",
+     "category": "place",
+     "ref": "thousand-faces#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "There’s a well out past the last thorn-trees that fills on its own in the dry season. The centaurs go around it.",
       "es": "Hay un pozo pasando los últimos espinos que se llena solo en la temporada seca. Los centauros le dan la vuelta."
      },
@@ -22304,6 +22556,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Somebody’s been down there with a brand that doesn’t wake them. The scribes want to know who, and they’re not asking nicely.",
+      "es": "Alguien ha estado allá abajo con una marca que no los despierta. Los escribas quieren saber quién, y no lo están preguntando de buena manera."
+     },
+     "teller": {
+      "en": "a Rime Ways smuggler",
+      "es": "un contrabandista de los Caminos de Escarcha"
+     },
+     "entry": "last-hall",
+     "category": "place",
+     "ref": "last-hall#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "The Frost Elves have stopped raiding the Auroral Vault. The Frost Elves say Vukharr is dreaming of something new.",
       "es": "Los Elfos de la Escarcha dejaron de saquear la Bóveda Auroral. Los Elfos de la Escarcha dicen que Vukharr está soñando con algo nuevo."
      },
@@ -24074,6 +24340,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The bell rang at high tide last month. Nobody went down. Something came up.",
+      "es": "La campana sonó con la marea alta el mes pasado. Nadie bajó. Algo subió."
+     },
+     "teller": {
+      "en": "a raft-town ferryman",
+      "es": "un balsero del pueblo flotante"
+     },
+     "entry": "drowned-parish",
+     "category": "place",
+     "ref": "drowned-parish#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Emri has been seen swimming past the Drowned Colonnade with a bundle of silver on her back. Nobody has asked her what she is carrying.",
       "es": "Vieron a Emri nadando junto a la Columnata Ahogada con un bulto de plata a la espalda. Nadie le ha preguntado qué lleva."
      },
@@ -25824,11 +26104,11 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 603,
-   "hooks": 172
+   "rumors": 607,
+   "hooks": 180
   },
   "northern-frontier": {
-   "rumors": 94,
+   "rumors": 96,
    "hooks": 31,
    "sea": 4,
    "contracts": 5,
@@ -25837,7 +26117,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 290,
+   "rumors": 294,
    "hooks": 135,
    "sea": 1,
    "contracts": 5,
@@ -25846,7 +26126,7 @@
    "travel": 2
   },
   "southern-wilds": {
-   "rumors": 166,
+   "rumors": 168,
    "hooks": 73,
    "sea": 2,
    "contracts": 5,
@@ -25855,7 +26135,7 @@
    "travel": 2
   },
   "icy-expanse": {
-   "rumors": 60,
+   "rumors": 61,
    "hooks": 16,
    "sea": 2,
    "contracts": 5,
@@ -25864,7 +26144,7 @@
    "travel": 1
   },
   "the-sea": {
-   "rumors": 103,
+   "rumors": 104,
    "hooks": 18,
    "sea": 10
   },

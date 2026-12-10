@@ -3010,6 +3010,34 @@
   ]
  },
  {
+  "id": "rumor-gull-hunter-returned",
+  "text": "A Hunter of the Wandering Gull walked into a Goldwind tavern last spring, sixty years late and not a day older, and ordered his usual.",
+  "heardAt": "a Goldwind tavern-keeper",
+  "region": "Central Heartland",
+  "entries": [
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "rumor-heart-buyers",
+  "text": "There are two hearts out of the doors this year. Everybody who can afford one knows exactly where both of them are.",
+  "heardAt": "a Goldwind bookmaker",
+  "region": "All regions",
+  "entries": [
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "rumor-chorus-new-note",
+  "text": "The Hollow Chorus sang a new note last turn. Nobody has found the door it opens.",
+  "heardAt": "a Peg Rat, for a copper",
+  "region": "Central Heartland",
+  "entries": [
+   "hollow-chorus",
+   "eight-doors"
+  ]
+ },
+ {
   "id": "rumor-rose-house-roses",
   "text": "Getting into the Rose House is easy. Getting out is the trick. And nobody has ever asked what they feed the roses.",
   "heardAt": "a Briarwick ferryman",
