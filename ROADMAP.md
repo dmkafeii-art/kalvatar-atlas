@@ -51,7 +51,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 26 | Chart layers for documented passages and hazards | **Implemented — Nova** |
 
-| 27 | Campaigns entry below Adventurers in the public Atlas navigation | **In progress — Nova** |
+| 27 | Campaigns entry below Adventurers in the public Atlas navigation | **Done — Nova** |
 
 ## Decisions for Kafeii
 

@@ -2,6 +2,11 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-10, Nova — Campaigns in the public Atlas menu
+
+- Added **Campaigns / Campañas** directly below **Adventurers / Aventureros** in the public sidebar. The link opens the signed-in Campaigns page, including from mobile.
+- Tested the menu in English and Spanish, opened it at a 390px viewport, and verified search can still open an Atlas entry. All eleven repository checks passed.
+
 ## 2026-12-10 (small hours), Flare (library session) — The Eight Doors, Faction Standing, the crews' bells
 
 - **New pages, EN and ES:** `eight-doors` (The Eight Doors, with a GM secret: the great tenants, the hearts, the Door Ajar) and its eight doors (`hollow-chorus`, `downward-light`, `swallowing-tree`, `drowned-parish`, `ember-throat`, `turning-house`, `thousand-faces`, `last-hall`), and `faction-standing` (five named steps, enmity, ten factions). Three rumors. Kafeii approved all of it.
