@@ -2756,7 +2756,8 @@ window.Adventurers = (() => {
     applyToolContext(parts[1],new URLSearchParams(query));
    }
    if(window.KalvatarMerchantTools?.tools.some(tool=>tool[0]===parts[1])) {
-    window.KalvatarMerchantTools.render(parts[1],{h,t,frame,sel,canSee});
+    window.KalvatarMerchantTools.render(parts[1],{h,t,frame,sel,canSee,goods:tradeIndex,
+     documentedQuote:(good,region)=>tradeComparablePrice(good,region,good.prices?.[region])});
    } else if(window.KalvatarExpeditionTools?.tools.some(tool=>tool[0]===parts[1])) {
     window.KalvatarExpeditionTools.render(parts[1],{h,t,frame,sel,canSee,titleOf});
    } else if(window.KalvatarFieldkit?.tools.some(tool=>tool[0]===parts[1])) {

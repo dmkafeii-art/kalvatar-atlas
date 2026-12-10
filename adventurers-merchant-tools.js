@@ -1,10 +1,9 @@
 /* Nova: local merchant accounts and accepted contracts. No invented canon prices. */
 'use strict';
 window.KalvatarMerchantTools=(()=>{
- const tools=[['merchant-ledger','#adventurers/merchant-ledger','Merchant’s ledger','Libro mercantil'],['contract-journal','#adventurers/contract-journal','Contract journal','Registro de contratos']];
+ const tools=[['merchant-ledger','#adventurers/merchant-ledger','Merchant’s ledger','Libro mercantil'],['merchant-simulator','#adventurers/merchant-simulator','Merchant simulator','Simulador mercantil'],['contract-journal','#adventurers/contract-journal','Contract journal','Registro de contratos']];
  const BKEY='kalvatar-merchant-ledger-v1',CKEY='kalvatar-contract-journal-v1';
  const P=(en,es)=>[en,es],types={shop:P('Shop','Tienda'),inn:P('Inn or tavern','Posada o taberna'),ship:P('Merchant vessel','Barco mercante'),workshop:P('Workshop','Taller'),estate:P('Property','Propiedad'),other:P('Other enterprise','Otro negocio')};
- const wages=[['laborer',P('Laborer','Jornalero'),100],['journeyman',P('Journeyman','Oficial artesano'),200],['master-low',P('Master craftsman (lower quote)','Maestro artesano (mínimo)'),400],['master-high',P('Master craftsman (upper quote)','Maestro artesano (máximo)'),600]];
  const statuses={open:P('Accepted','Aceptado'),progress:P('In progress','En curso'),completed:P('Completed','Completado'),paid:P('Paid','Cobrado'),cancelled:P('Cancelled','Cancelado')};
  const limit=(v,min=0,max=1000000000)=>{const n=Number(v);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.trunc(n))):min};
  const str=(v,n=100)=>typeof v==='string'?v.slice(0,n):'';
@@ -52,7 +51,8 @@ window.KalvatarMerchantTools=(()=>{
  function renderMerchant(api){
   const {h,t,frame}=api,u=ui(api,'merchant-tools'),s=businessState??=loadBusinesses(),b=s.businesses.find(x=>x.id===s.active);
   const {root,label,input,num,select,status,btn,save,copy}=u;
-  const options=Object.entries(types).map(([k,v])=>[k,t(...v)]),wageOptions=[['custom',t('Custom wage','Salario personalizado')],...(api.canSee?.('jobs-and-wages')?wages.map(([id,v,n])=>[id,t(...v)+' · '+amount(n,t)]):[])];
+  const options=Object.entries(types).map(([k,v])=>[k,t(...v)]),wageOptions=[['custom',t('Custom wage','Salario personalizado')]];
+  let wages=[];
   const submit=(en,es)=>'<button type="submit" class="button">'+t(en,es)+'</button>';
   const actions=body=>'<div class="pack-actions">'+body+'</div>';
   const controls=body=>'<div class="adv-controls">'+body+'</div>';
@@ -60,8 +60,17 @@ window.KalvatarMerchantTools=(()=>{
   const form=(id,body,action)=>'<form data-form="'+id+'">'+controls(body)+actions(action)+'</form>';
   const note=t('All amounts are entered in Bits. 10 Bits = 1 Tide; 100 Bits = 1 Anchor; 1,000 Bits = 1 Orsal. Forecasts cover one 36-day Charter month. Forecasts do not create cash transactions.','Todos los importes se introducen en Olas. 10 Olas = 1 Marea; 100 Olas = 1 Ancla; 1,000 Olas = 1 Orsal. Las previsiones abarcan un mes de 36 días de la Carta. Las previsiones no crean movimientos de caja.');
   const source=api.canSee?.('jobs-and-wages')?'<a href="#entry/jobs-and-wages">'+t('Documented wages','Salarios documentados')+'</a> · ':'';
-  frame('merchant-ledger','<div id="merchant-tools" class="exp-tools merchant-tools"><p class="adv-lead">'+t('Keep the accounts of your shop, tavern, ship or estate. Record actual receipts and expenses separately from a monthly operating forecast.','Lleva las cuentas de tu tienda, taberna, barco o propiedad. Registra cobros y gastos reales por separado de la previsión mensual de operación.')+'</p><p class="adv-hint">'+note+'</p><section class="adv-panel adv-shop">'+title('Enterprises','Negocios')+(s.businesses.length?label('Active enterprise','Negocio activo',select('active',s.businesses.map(x=>[x.id,x.name]),s.active)):'')+form('create',label('Name','Nombre',input('name','',100,true))+label('Type','Tipo',select('type',options,'shop'))+label('Location','Ubicación',input('location'))+label('Opening cash (Bits)','Caja inicial (Olas)',num('opening')),submit('Create enterprise','Crear negocio'))+'</section>'+
+  const simulator='<p><a class="button cream" href="#adventurers/merchant-simulator">'+t('Open the merchant simulator','Abrir el simulador mercantil')+'</a></p>';
+  frame('merchant-ledger','<div id="merchant-tools" class="exp-tools merchant-tools"><p class="adv-lead">'+t('Keep the accounts of your shop, tavern, ship or estate. Record actual receipts and expenses separately from a monthly operating forecast.','Lleva las cuentas de tu tienda, taberna, barco o propiedad. Registra cobros y gastos reales por separado de la previsión mensual de operación.')+'</p><p class="adv-hint">'+note+'</p>'+simulator+'<section class="adv-panel adv-shop">'+title('Enterprises','Negocios')+(s.businesses.length?label('Active enterprise','Negocio activo',select('active',s.businesses.map(x=>[x.id,x.name]),s.active)):'')+form('create',label('Name','Nombre',input('name','',100,true))+label('Type','Tipo',select('type',options,'shop'))+label('Location','Ubicación',input('location'))+label('Opening cash (Bits)','Caja inicial (Olas)',num('opening')),submit('Create enterprise','Crear negocio'))+'</section>'+
   (b?'<section class="adv-panel adv-shop">'+title('Cash accounts','Cuentas de caja')+'<div class="merchant-kpis" data-cash></div>'+form('transaction',label('Description','Descripción',input('description','',160,true))+label('Kind','Tipo',select('kind',[['income',t('Receipt','Ingreso')],['expense',t('Expense','Gasto')]],'income'))+label('Amount (Bits)','Importe (Olas)',num('amount',1,1))+label('In-world date (optional)','Fecha en el mundo (opcional)',input('date','',80)),submit('Record transaction','Registrar movimiento'))+'<div data-transactions></div></section><section class="adv-panel adv-shop">'+title('36-day forecast','Previsión de 36 días')+'<div class="adv-controls">'+label('Expected revenue (Bits)','Ingresos previstos (Olas)',num('forecastRevenue',b.forecastRevenue))+label('Other monthly costs (Bits)','Otros costes mensuales (Olas)',num('forecastCosts',b.forecastCosts))+'</div><p class="adv-hint">'+t('Include rent, supplies, provisions and other costs as agreed with your DM. Wages below are monthly, not daily.','Incluye alquiler, suministros, manutención y otros gastos acordados con tu DM. Los salarios de abajo son mensuales, no diarios.')+'</p><div class="merchant-kpis" data-forecast></div>'+title('Workers','Trabajadores')+form('worker',label('Role','Puesto',input('role','',100,true))+label('Wage reference','Referencia salarial',select('preset',wageOptions,'custom'))+label('Workers','Trabajadores',num('count',1,1,10000))+label('Monthly pay per worker (Bits)','Salario mensual individual (Olas)',num('wage',0,0,10000000)),submit('Add workers','Añadir trabajadores'))+'<div data-workers></div></section><section class="adv-panel adv-shop">'+title('Business notes','Notas del negocio')+'<textarea name="notes" rows="4" maxlength="3000">'+h(b.notes)+'</textarea>'+actions(btn('Copy statement','Copiar estado','data-copy',true)+btn('Delete enterprise','Eliminar negocio','data-delete',true))+'</section>':'')+'<p class="adv-hint" data-status role="status"></p><p>'+source+'<a href="#adventurers/trade">'+t('Trade catalogue','Catálogo comercial')+'</a> · <a href="#adventurers/purse">'+t('Ship’s purse','Bolsa del barco')+'</a> · <a href="#adventurers/party">'+t('Party ledger','Registro del grupo')+'</a></p><p class="adv-note">'+t('Local bookkeeping only, not an automatic simulation of canon profits. Records are not shared between devices.','Contabilidad local, no una simulación automática de beneficios canónicos. Los registros no se comparten entre dispositivos.')+'</p></div>');
+  const wageSelect=root().querySelector('[name=preset]');
+  if(wageSelect&&api.canSee('jobs-and-wages'))window.AtlasMerchantSimulator.load().then(data=>{
+   if(!wageSelect.isConnected)return;
+   wages=window.AtlasMerchantSimulator.wagePresets(data,api.canSee);
+   for(const [id,desc,bits] of wages)wageSelect.add(new Option(t(...desc)+' · '+amount(bits,t),id));
+  }).catch(()=>{
+   if(wageSelect.isConnected)status(t('Wage references could not load. You can still enter a wage.','No se pudieron cargar las referencias salariales. Puedes introducir un salario.'));
+  });
   const persist=()=>save(BKEY,s);
   const kpi=(label,value)=>'<div><small>'+h(label)+'</small><strong>'+h(amount(value,t))+'</strong></div>';
   function draw(){
@@ -107,5 +116,5 @@ window.KalvatarMerchantTools=(()=>{
   root().addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-copy')){copy(s.map(c=>[c.title,t(...statuses[c.status]),c.client,c.location,c.deadline,amount(c.reward,t),c.notes].filter(Boolean).join('\n')).join('\n\n'));return}if(b.dataset.remove!==undefined){s.splice(+b.dataset.remove,1);draw();persist()}});
   draw()
  }
- return {tools,render:(id,api)=>id==='merchant-ledger'?renderMerchant(api):renderContracts(api),calculate,amount};
+ return {tools,render:(id,api)=>id==='merchant-simulator'?window.AtlasMerchantSimulator.render(api,amount):id==='merchant-ledger'?renderMerchant(api):renderContracts(api),calculate,amount};
 })();

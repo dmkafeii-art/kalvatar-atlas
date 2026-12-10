@@ -2,6 +2,13 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-09, Nova — merchant simulator
+
+- `#adventurers/merchant-simulator` projects a sale per voyage or per 36-day month. It uses the existing regional catalogue's documented prices and bundle quotes, with range choices and editable unit prices. Links to Cargo and Trade and the Ship's Purse cover freight and custom operating costs.
+- The economy audit provides monthly wage presets for the simulator and the Merchant’s Ledger, price-list references, and opt-in documented fees. A percentage applies to the entered taxable base, with the Registry fee calculated on projected sales. Voyage payroll uses the paid months entered by the reader.
+- Results include projected sales, costs, profit or loss, margin, and break-even sale price and quantity. One scenario is saved locally apart from cash accounts and forecast records. No world data changed.
+- All eleven existing checks pass. Chromium exercised both languages and themes at 1280 and 390 px, including cost arithmetic, sourced quotations, draft persistence and preservation of ledger cash.
+
 ## 2026-12-09, Nova — Hyacinth’s three scenes
 
 - Published the approved Agari, shadow fencing and moonlit garden scenes in Hyacinth’s Background, Powers and abilities, and A Midsummer Gala sections (EN/ES). The butterfly portrait stays as the cover.

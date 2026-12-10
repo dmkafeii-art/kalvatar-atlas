@@ -47,7 +47,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 24 | Soundtrack playlist, playback controls and opt-in regional suggestions | **Implemented — Nova** |
 
-| 25 | Merchant simulator powered by the Atlas economy audit and trade catalogue | **In progress — Nova** |
+| 25 | Merchant simulator powered by the Atlas economy audit and trade catalogue | **Implemented — Nova** |
 
 ## Decisions for Kafeii
 
