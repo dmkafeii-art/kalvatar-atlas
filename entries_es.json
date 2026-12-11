@@ -53499,20 +53499,7 @@
     ]
    }
   ],
-  "title": "Rovan Ashkar",
-  "gallery": [
-   {
-    "src": "assets/folk/rovan-ashkar-approved-v1.webp",
-    "thumb": "assets/folk/rovan-ashkar-approved-v1.webp",
-    "full": "assets/folk/rovan-ashkar-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Rovan Ashkar en el Salón de Guerra bajo una tormenta creciente.",
-    "caption": "La Tempestad del Sur",
-    "label": "La Tempestad del Sur",
-    "presentation": "gallery"
-   }
-  ]
+  "title": "Rovan Ashkar"
  },
  "therroc-vol-kohrhal": {
   "gloss": "Emperor Therroc Vol Kohr’Hal",
