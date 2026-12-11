@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 87
+   "linkedFrom": 89
   },
   {
    "id": "hunters-citadel",
@@ -5057,7 +5057,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 87,
+    "linkedFrom": 89,
     "legs": 8
    }
   ]
