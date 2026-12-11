@@ -15633,7 +15633,21 @@
      },
      "entry": "hellion-veyr",
      "category": "folk",
-     "ref": "hellion-veyr#/sections/6/paragraphs/0"
+     "ref": "hellion-veyr#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Three painters in the scholar-quarter have started his portrait. Not one has finished. Every one of them says the light was wrong.",
+      "es": "Tres pintores del barrio de los estudiosos empezaron su retrato. Ninguno lo terminó. Todos dicen que la luz no era la correcta."
+     },
+     "teller": {
+      "en": "a frame-maker",
+      "es": "un marquero"
+     },
+     "entry": "hellion-veyr",
+     "category": "folk",
+     "ref": "hellion-veyr#/sections/9/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -15647,7 +15661,21 @@
      },
      "entry": "hellion-veyr",
      "category": "folk",
-     "ref": "hellion-veyr#/sections/6/paragraphs/1"
+     "ref": "hellion-veyr#/sections/9/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "My cart went in the ditch on the cliff road, ox and all. He lifted the back end out with the ox still in the traces. The ox looked as surprised as I was.",
+      "es": "Se me fue la carreta a la cuneta en el camino del acantilado, buey y todo. Él levantó la parte de atrás con el buey todavía en los arreos. El buey estaba tan sorprendido como yo."
+     },
+     "teller": {
+      "en": "a drover",
+      "es": "un boyero"
+     },
+     "entry": "hellion-veyr",
+     "category": "folk",
+     "ref": "hellion-veyr#/sections/9/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -15661,7 +15689,49 @@
      },
      "entry": "hellion-veyr",
      "category": "folk",
-     "ref": "hellion-veyr#/sections/6/paragraphs/2"
+     "ref": "hellion-veyr#/sections/9/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Our goats stop grazing when he walks the cliff road. They just stand there and watch him go by, like he’s weather.",
+      "es": "Nuestras cabras dejan de pastar cuando él pasa por el camino del acantilado. Se quedan ahí paradas mirándolo, como si fuera el clima."
+     },
+     "teller": {
+      "en": "a herder outside Goldwind",
+      "es": "un pastor de las afueras de Ventoro"
+     },
+     "entry": "hellion-veyr",
+     "category": "folk",
+     "ref": "hellion-veyr#/sections/9/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The children leave wildflowers on his doorstep. He writes each one down as a gift and pays for it with a little carved bird.",
+      "es": "Los niños le dejan flores silvestres en la puerta. Él anota cada una como un regalo y la paga con un pajarito tallado."
+     },
+     "teller": {
+      "en": "a neighbor",
+      "es": "una vecina"
+     },
+     "entry": "hellion-veyr",
+     "category": "folk",
+     "ref": "hellion-veyr#/sections/9/paragraphs/6"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I stood next to him in the rain at the market. I swear it was falling slower where he was.",
+      "es": "Estuve a su lado bajo la lluvia en el mercado. Te juro que donde él estaba caía más despacio."
+     },
+     "teller": {
+      "en": "a fishwife; nobody else at the market will confirm it",
+      "es": "una pescadera; nadie más en el mercado lo confirma"
+     },
+     "entry": "hellion-veyr",
+     "category": "folk",
+     "ref": "hellion-veyr#/sections/9/paragraphs/7"
     },
     {
      "kind": "atlas",
@@ -26201,7 +26271,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 300,
+   "rumors": 305,
    "hooks": 135,
    "sea": 1,
    "contracts": 5,

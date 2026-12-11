@@ -13312,6 +13312,132 @@
    ]
   }
  ],
+ "hellion-veyr": [
+  {
+   "name": "Hellion Veyr",
+   "meta": "Medium Celestial, Lawful Neutral",
+   "top": [
+    [
+     "Armor Class",
+     "17"
+    ],
+    [
+     "Initiative",
+     "+9 (19)"
+    ],
+    [
+     "Hit Points",
+     "228 (24d8 + 120)"
+    ],
+    [
+     "Speed",
+     "30 ft."
+    ]
+   ],
+   "abilities": [
+    [
+     "STR",
+     "20",
+     "+5"
+    ],
+    [
+     "DEX",
+     "20",
+     "+5"
+    ],
+    [
+     "CON",
+     "20",
+     "+5"
+    ],
+    [
+     "INT",
+     "20",
+     "+5"
+    ],
+    [
+     "WIS",
+     "20",
+     "+5"
+    ],
+    [
+     "CHA",
+     "20",
+     "+5"
+    ]
+   ],
+   "mid": [
+    [
+     "Saving Throws",
+     "Str +9, Con +9, Wis +9, Cha +9"
+    ],
+    [
+     "Skills",
+     "Arcana +9, Athletics +13, Insight +9, Perception +9"
+    ],
+    [
+     "Resistances",
+     "Necrotic, Radiant"
+    ],
+    [
+     "Immunities",
+     "Frightened"
+    ],
+    [
+     "Gear",
+     "Solbrand, wrapped in old sailcloth"
+    ],
+    [
+     "Senses",
+     "Darkvision 60 ft., Truesight 30 ft.; Passive Perception 19"
+    ],
+    [
+     "Languages",
+     "Common, and many that no one in Kalvatar speaks"
+    ],
+    [
+     "Challenge",
+     "12 (XP 8,400; PB +4)"
+    ]
+   ],
+   "sections": [
+    {
+     "title": "Traits",
+     "items": [
+      "**The Aegis of Seven Sentences.** Seven seals hold most of what Hellion was. He can't cast spells, fly, or leave Kalvatar by any means. He must eat, drink, and sleep, and he can gain Exhaustion levels like any mortal. Whether a seal ever opens is the Game Master's decision, never a spell's.",
+      "**Majesty.** Hellion is beautiful the way a blade on a wall is beautiful. The first time on a turn that a creature that can see him makes an attack roll against him, it makes a DC 17 Wisdom saving throw. *Failure:* The attack roll has Disadvantage. *Success:* The creature is immune to this trait for 24 hours.",
+      "**The Room Notices.** Hellion has Advantage on Initiative rolls. Beasts don't willingly attack him unless he attacks them first, and lamp and candle flames within 30 feet of him lean toward him.",
+      "**Unreasonable Strength.** Hellion has Advantage on Strength and Constitution saving throws. He counts as Huge for what he can lift, push, drag, or grapple, and he deals double damage to objects and structures.",
+      "**Not Mortal (1/Day).** If Hellion would drop to 0 Hit Points without being killed outright, he drops to 1 Hit Point instead. He considers this a matter of principle."
+     ]
+    },
+    {
+     "title": "Actions",
+     "items": [
+      "**Multiattack.** Hellion makes three Solbrand attacks. He can replace one of them with Hurl.",
+      "**Solbrand.** *Melee Attack Roll:* +9, reach 5 ft. *Hit:* 16 (2d10 + 5) Slashing damage. Under the seals the blade doesn't burn. It still cuts.",
+      "**Hurl.** *Strength Saving Throw:* DC 17, one Huge or smaller creature within 5 feet of Hellion. *Failure:* 14 (4d6) Bludgeoning damage, Hellion throws the target up to 30 feet in a straight line, and it has the Prone condition. *Success:* Half damage only.",
+      "**The Room Stops (Recharge 5-6).** For a breath, Hellion lets the room see him. *Wisdom Saving Throw:* DC 17, each creature of his choice within 30 feet of him that can see him. *Failure:* Until the end of the target's next turn, its Speed is halved, it can't take Reactions, and on its turn it can take an action or a Bonus Action, not both. *Success:* The target's Speed is halved until the end of its next turn."
+     ]
+    },
+    {
+     "title": "Bonus Actions",
+     "items": [
+      "**The Handle Was Slower.** Hellion moves up to half his Speed. A door, shutter, gate, or wooden wall in his way doesn't stop him: he goes through it, and it is destroyed. He adds its price to his debt."
+     ]
+    },
+    {
+     "title": "Reactions",
+     "items": [
+      "**Stand in the Way.** *Trigger:* A creature Hellion can see makes an attack roll against an ally within 5 feet of him. *Response:* Hellion becomes the attack's target instead."
+     ]
+    }
+   ],
+   "notes": [
+    "Under the Aegis he stands at twelfth level, with every ability at its peak. The University's word for him is Angelus-equivalent; the rules' nearest word is Celestial. He fights to end a fight, not to win one, and he will not take a Bit he has not earned."
+   ]
+  }
+ ],
  "travel": [
   {
    "kind": "ship",

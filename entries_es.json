@@ -49251,7 +49251,7 @@
  },
  "hellion-veyr": {
   "subtitle": "Una corrección bajo sentencia",
-  "summary": "Un ser extraplanar cuyo poder original los eruditos de la Universidad clasifican como equivalente a un Angelus, no porque sea uno de los Angelus de Kalvatar, sino porque necesitaban una escala. La Égida de las Siete Sentencias lo ata a Kalvatar mientras paga una ruinosísima deuda de restitución.",
+  "summary": "Un ser extraplanar que alguna vez cruzaba entre realidades corrigiendo lo que juzgaba roto. La Égida de las Siete Sentencias selló casi todo su poder y nada de su majestad, y ahora el hombre más hermoso de Ventoro parte leña y carga baúles para pagar una deuda calculada contra mundos enteros. Los eruditos de la Universidad clasifican su antiguo poder como equivalente a un Angelus, no porque sea uno de los Angelus de Kalvatar, sino porque necesitaban una escala.",
   "epigraph": {
    "quote": "No soy mortal. La Égida simplemente insiste en que practique.",
    "by": "Hellion Veyr"
@@ -49270,8 +49270,12 @@
     "unos veinticinco años"
    ],
    [
+    "Ojos",
+    "dorados, y sin prisa"
+   ],
+   [
     "Atado por",
-    "la Égida de las Siete Sentencias"
+    "la Égida de las Siete Sentencias, siete sellos de metal oscuro en la garganta"
    ],
    [
     "Capturado tras",
@@ -49296,59 +49300,94 @@
   ],
   "sections": [
    {
+    "title": "Lo que hace la sala",
+    "paragraphs": [
+     "La Égida encerró casi todo lo que Hellion era detrás de siete sellos. No pudo encerrar la majestad.",
+     "Cuando entra en una sala, la sala se da cuenta primero. Las llamas de las lámparas se inclinan hacia él y luego se enderezan, como si se hubieran olvidado de sí mismas. Los perros se echan. Las conversaciones bajan medio tono sin que nadie decida bajarlas. En un rayo de luz de la tarde, el polvo deja de girar durante lo que dura un respiro.",
+     "Después la gente lo ve, y por un rato no ve nada más. Es hermoso como es hermosa una tormenta en el horizonte, o una espada colgada en la pared: del todo, y desde una distancia que nunca se siente del todo segura. El filo se nota después.",
+     "Se mueve como algo a lo que nunca le han pedido que espere. La camisa remendada no cambia eso, ni el abrigo de segunda mano, ni la leña. En el mercado, los desconocidos se apartan de su camino sin saber por qué, y luego se quedan ahí, un poco avergonzados, sosteniendo el espacio abierto cuando él ya pasó.",
+     "Su voz es baja. Llega igual, como llega el mar a todos los cuartos de una casa en la costa. Sus ojos son dorados y no tienen prisa, y la mayoría de la gente descubre que prefiere mirarle las manos.",
+     "Con luz fuerte, a veces su sombra es demasiado ancha de hombros, como si algo plegado siguiera ahí. Los eruditos de Guardas y Umbrales la han medido. Hellion les ha pedido que dejen de hacerlo.",
+     "Cuando se enoja, los sellos de su garganta se calientan y un hilo de oro aparece en sus junturas. El Colegio tiene una instrucción permanente al respecto: no discutir aritmética con él mientras el tercer sello esté visible."
+    ]
+   },
+   {
+    "title": "Lo que dejaron los sellos",
+    "paragraphs": [
+     "La Égida le quitó la luz, el vuelo y los caminos entre los mundos. Le dejó el cuerpo, y ese cuerpo fue hecho para un trabajo de otra escala.",
+     "Hellion ha subido un mástil caído por el camino del acantilado sobre un solo hombro, y después preguntó dónde lo quería el dueño. Ha sostenido con la espalda el techo de un sótano hasta que salió el último niño de abajo. Ha trabajado una semana de turnos nocturnos de invierno en los muelles con una sola camisa, quejándose del frío cada hora, sin bajar el ritmo ni una vez.",
+     "Bajo los sellos sigue siendo más fuerte, y más difícil de cansar, que cualquier cosa en Ventoro que camine en dos patas. Lo que cambió es que ahora siente el cansancio. Los estibadores dejaron de apostar en su contra el primer mes. El Colegio dejó de preguntarle cuánto puede levantar y empezó a pedirle que no lo haga.",
+     "Aun así, nadie cuenta primero lo de la fuerza. Pregúntale a cualquiera en Ventoro por Hellion Veyr y empezará por su cara."
+    ]
+   },
+   {
     "title": "Una clasificación prestada",
     "paragraphs": [
      "Hellion Veyr no es un Angelus de Kalvatar. No se sabe que pertenezca a ninguna orden celestial, dios, corte o plano registrado en los catálogos de la [[Universidad|University]]. El Colegio de Guardas y Umbrales lo llama **equivalente a un Angelus** porque, cuando los eruditos necesitaron una escala para medir lo que una vez fue capaz de hacer, Angelus era la palabra útil más cercana.",
-     "La distinción le importa a Hellion. Corrige a cualquiera que lo llame Angelus con la misma paciencia que usa para una cuenta incorrecta: una vez con cortesía, dos con precisión y una tercera con decepción visible."
+     "La distinción le importa. Corrige a cualquiera que lo llame Angelus con la paciencia que reserva para una cuenta mal hecha: una vez con cortesía, dos con precisión y una tercera con decepción visible."
     ]
    },
    {
     "title": "La corrección",
     "paragraphs": [
-     "Antes de Kalvatar, Hellion se movía entre realidades allí donde fallaban las fronteras planares. Cerraba brechas, destruía incursiones y eliminaba aquello que juzgaba incompatible con el equilibrio mayor. A veces su llegada salvaba a miles. A veces lo que él llamaba una corrección dejaba supervivientes deseando que nunca hubiese llegado.",
-     "No buscaba trono ni reunía seguidores. El peligro era más simple que la ambición: Hellion creía que, si algo amenazaba la estructura de un mundo, tenía tanto el poder como el derecho de decidir qué quedaba cuando terminara."
+     "Antes de Kalvatar, Hellion se movía entre realidades allí donde fallaban sus fronteras. Cerraba brechas, terminaba incursiones y eliminaba aquello que juzgaba incompatible con el equilibrio mayor.",
+     "Los pocos relatos que sobreviven coinciden en tres cosas. Primero, el silencio. Luego, una luz que no proyectaba sombras. Luego, la ausencia donde había estado la brecha. Algunos agregan una cuarta: la aldea que había crecido demasiado cerca, desaparecida con la brecha.",
+     "A veces su llegada salvaba a miles. A veces los supervivientes deseaban que nunca hubiera llegado.",
+     "No buscaba trono ni reunía seguidores. El peligro era más simple que la ambición. Hellion creía que, si algo amenazaba la estructura de un mundo, tenía tanto el poder como el derecho de decidir qué quedaba cuando terminara."
     ]
    },
    {
     "title": "Quince años, luego siete",
     "paragraphs": [
      "La magíster Evelyne Vaelmont empezó a estudiar los rastros de las intervenciones de Hellion quince años antes de su captura. Ocho años después ya tenía suficiente patrón para hacer una predicción, y suficientes pruebas para convencer a gente de más de una realidad de que escuchara.",
-     "El [[Velo|Veil]] hizo posible la conferencia imposible. Desde su limbo interior existe un camino, peligroso y poco conocido, hacia cada plano y realidad. Eruditos, guardianes de umbrales y testigos que jamás habrían podido encontrarse por viajes ordinarios aportaron fragmentos del mismo problema. El plan de contención resultante tomó siete años.",
-     "Kalvatar no fue elegido porque Hellion perteneciera aquí. Fue elegido porque los cálculos dijeron que, durante un breve intervalo, estaría aquí. La coalición no podía invocarlo. Solo podía construir la jaula donde él iba a pararse y esperar que la predicción fuese correcta.",
-     "Lo fue."
+     "El [[Velo|Veil]] hizo posible la conferencia imposible. Desde su limbo interior existe un camino, peligroso y poco conocido, hacia cada plano y realidad. Eruditos, guardianes de umbrales y testigos que jamás habrían podido encontrarse por viajes ordinarios aportaron fragmentos del mismo problema. El plan de contención tomó siete años.",
+     "Kalvatar no fue elegido porque Hellion perteneciera aquí. Fue elegido porque los cálculos dijeron que, durante un breve intervalo, estaría aquí. La coalición no podía invocarlo. Solo podía construir la jaula donde él iba a pararse.",
+     "Él la vio al llegar. Entró de todos modos."
     ]
    },
    {
     "title": "La Égida de las Siete Sentencias",
     "paragraphs": [
      "La restricción creada para Hellion se llama la **Égida de las Siete Sentencias**. Limita su poder mayor, impide que simplemente abandone Kalvatar por los medios que usaba antes y divide buena parte de su antigua manifestación celestial detrás de siete sellos.",
-     "La Égida **no** vuelve mortal a Hellion. Hace que la mortalidad le resulte imposible de ignorar. Siente hambre. Se cansa. Debe dormir. El frío es desagradable, el dolor permanece, las heridas exigen tiempo y las emociones que antes atravesaban una existencia medida en planos ahora duran lo suficiente para convertirse en problemas.",
+     "La Égida **no** vuelve mortal a Hellion. Hace que la mortalidad le resulte imposible de ignorar. Siente hambre. Se cansa. Debe dormir. El frío es desagradable, el dolor permanece, las heridas exigen tiempo y los sentimientos que antes atravesaban una existencia medida en planos ahora duran lo suficiente para convertirse en problemas.",
      "La culpa es nueva. También la soledad. El apego ha resultado inconveniente. El amor, si eso es lo que es, sigue bajo investigación."
+    ]
+   },
+   {
+    "title": "Solbrand",
+    "paragraphs": [
+     "Solbrand es una hoja larga, recta y de un solo filo que atravesó con él el entramado de contención. Antes de la Égida, dicen los testigos, ardía con la misma luz sin sombras que su portador. Bajo los sellos no arde en absoluto. Todavía corta.",
+     "La lleva envuelta en lona vieja de vela. Para disgusto permanente del Colegio, su uso más registrado en Kalvatar es partir leña."
     ]
    },
    {
     "title": "Restitución",
     "paragraphs": [
-     "Destruir a Hellion después de la captura se consideró inseguro, y la contención indefinida no reparaba nada para los mundos que había dañado. Los firmantes supervivientes impusieron en cambio restitución bajo lo que los registros universitarios llaman la **Custodia Séptuple**: un pacto de obligaciones, no un nuevo poder permanente. En Kalvatar, su administración diaria recae en gran medida sobre Vaelmont y el Colegio de Guardas y Umbrales.",
-     "Hellion aceptó la sentencia. Eso importa. Una deuda reconocida se ha convertido para él en un imperativo casi tan severo como el viejo equilibrio que una vez imponía a otros. Lleva la cifra hasta la última [[Ola|Bit]], disputa cada descuento y se niega a tratar un pago pequeño como insignificante solo porque el total siga siendo enorme.",
-     "Los encargos de la Universidad reducen la deuda más rápido. El trabajo privado paga comida, alquiler, reparaciones y todo lo que pueda soportar enviar al principal. Así es como una entidad que una vez cruzaba realidades a voluntad ha terminado disponible para escoltas, recuperaciones peligrosas, trabajos de carga, ganado perdido y cualquier otro contrato honrado cuyo pago no resulte insultante.",
-     "Vive barato, en una choza alquilada y castigada por el clima al alcance de Ventoro. Hellion describe el arreglo como temporal. El techo no ha opinado."
+     "Destruir a Hellion después de la captura se consideró inseguro, y contenerlo para siempre no reparaba nada para los mundos que había dañado. Los firmantes supervivientes impusieron en cambio restitución bajo lo que los registros universitarios llaman la **Custodia Séptuple**: un pacto de obligaciones, no un nuevo poder permanente. En Kalvatar, su administración diaria recae en gran medida sobre Vaelmont y el Colegio de Guardas y Umbrales.",
+     "Hellion aceptó la sentencia. Eso importa. Una deuda reconocida se ha convertido para él en un imperativo casi tan severo como el equilibrio que una vez impuso a otros. Lleva la cifra hasta la última [[Ola|Bit]], disputa cada descuento y se niega a tratar un pago pequeño como insignificante solo porque el total sea enorme.",
+     "Los encargos de la Universidad reducen la deuda más rápido. El trabajo privado paga comida, alquiler, reparaciones y todo lo que pueda soportar enviar al principal. Así es como un ser que una vez cruzaba realidades a voluntad terminó aceptando escoltas, recuperaciones peligrosas, trabajos de carga, ganado perdido y cualquier otro contrato honrado cuyo pago no resulte insultante.",
+     "Vive barato, en una choza alquilada y castigada por el clima al alcance de Ventoro. Describe el arreglo como temporal. El techo no ha opinado."
     ]
    },
    {
     "title": "Vaelmont",
     "paragraphs": [
-     "Vaelmont es su carcelera solo en el sentido más amplio. Diseñó el patrón que lo atrapó, todavía entiende la Égida mejor que nadie en Kalvatar y tiene autoridad para argumentar a favor o en contra de cambios a sus restricciones. Por eso Hellion la considera profesionalmente intolerable.",
+     "Vaelmont es su carcelera solo en el sentido más amplio. Diseñó el patrón que lo atrapó, entiende la Égida mejor que nadie en Kalvatar y tiene autoridad para argumentar a favor o en contra de cambios a sus restricciones. Por eso Hellion la considera profesionalmente intolerable.",
      "También la observa cuando cree que ella no se da cuenta.",
-     "La Égida ha introducido varias respuestas físicas desconocidas en la existencia de Hellion: calor en el rostro, pulso acelerado, distracción y una conciencia persistente de la proximidad. Las ha clasificado sucesivamente como defecto, función punitiva y efecto secundario no documentado de la contención. Vaelmont le ha asegurado, con una calma sospechosa, que ella no diseñó ninguna."
+     "La Égida ha introducido en su existencia varias respuestas físicas desconocidas: calor en el rostro, pulso acelerado, distracción y una conciencia persistente de la distancia. Las ha clasificado, en distintos momentos, como defecto, función punitiva y efecto secundario no documentado de la contención. Vaelmont le ha asegurado, con una calma sospechosa, que ella no diseñó ninguna."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
      "“¿El hombre hermoso de la choza barata? Te parte una viga caída por cuatro Olas y luego discute si intentas darle cinco.” (un carretero de Ventoro)",
+     "“Tres pintores del barrio de los estudiosos empezaron su retrato. Ninguno lo terminó. Todos dicen que la luz no era la correcta.” (un marquero)",
      "“Vaelmont le cobró una puerta de la Universidad que rompió. No ha perdonado a la puerta.” (un erudito de Guardas y Umbrales)",
-     "“Dice que no es mortal. Bien. Yo lo he visto quedarse dormido sobre un tazón de sopa de pescado.” (un tabernero del barrio de los estudiosos)"
+     "“Se me fue la carreta a la cuneta en el camino del acantilado, buey y todo. Él levantó la parte de atrás con el buey todavía en los arreos. El buey estaba tan sorprendido como yo.” (un boyero)",
+     "“Dice que no es mortal. Bien. Yo lo he visto quedarse dormido sobre un tazón de sopa de pescado.” (un tabernero del barrio de los estudiosos)",
+     "“Nuestras cabras dejan de pastar cuando él pasa por el camino del acantilado. Se quedan ahí paradas mirándolo, como si fuera el clima.” (un pastor de las afueras de Ventoro)",
+     "“Los niños le dejan flores silvestres en la puerta. Él anota cada una como un regalo y la paga con un pajarito tallado.” (una vecina)",
+     "“Estuve a su lado bajo la lluvia en el mercado. Te juro que donde él estaba caía más despacio.” (una pescadera; nadie más en el mercado lo confirma)"
     ]
    }
   ],

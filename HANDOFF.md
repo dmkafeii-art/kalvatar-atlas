@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-11 (evening), Flare — Hellion revised, and his stat block
+
+- **Kafeii approved the revision** of Hellion Veyr and *Seventy-Three Anchors*, and set his canon: even restrained, Hellion keeps a majestic aura; his strength and endurance are colossal, but his beauty and majesty are what people notice most. Under the Aegis he is equivalent to level 12, with every ability at 20.
+- **Hellion's entry (EN and ES):** a sharper summary; two new sections, "What a room does" (the majesty: flames lean, dogs lie down, strangers step aside) and "What the seals left" (the strength, told second, as Kafeii asked); a section on Solbrand; two new facts (eyes, the seals); five new rumors. Ten sections in each language.
+- **The tale (2,365 words, EN):** told more from Evelyne's side. Her robe, hair and copper rings are back from Nova's first version. Spanish is still pending, like the other Library works.
+- **Stat block:** "Hellion Veyr", Medium Celestial, CR 12, 20 in every ability, in the Bestiary's Part Eight ("The College's charge"), on his page through `statblocks.py`. It says nothing about what the seals hold: whether one opens is Kafeii's call.
+- Library: `07_Tools/hellion_majesty_data.py` and `hellion_majesty_patch.py` (idempotent) rewrite `new_entries_46.json`, `batch_173.py`, the tale in `base/library.json`, the Bestiary and `statblocks.py`. A safe build changed only Hellion.
+- Cache: `entries.json?v=98`, Spanish data `'101'`, `library.json?v=2`, `statblocks.json?v=8`, `data/*.json?v=2` in the expeditions and the merchant simulator; `app.js?v=225`, `pack2.js?v=108`, `library.js?v=8`, `statblocks.js?v=8`, `atlas-field-guides.js?v=4`, `atlas-merchant-simulator.js?v=2`, `atlas-expeditions.js?v=4`. Share pages and `data/` rebuilt. All twelve checks pass; Hellion's page, his block and the tale checked at 390 and 1280 in EN and ES: no errors, no horizontal scroll.
+
 ## 2026-12-11, Nova — Hellion Veyr and Evelyne Vaelmont
 
 - Added bilingual public Atlas entries for **Hellion Veyr** and **Magister Evelyne Vaelmont**. Hellion is explicitly extraplanar and only **Angelus-equivalent** as a University power classification, not one of Kalvatar's Angelus.
