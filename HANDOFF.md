@@ -10,6 +10,24 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11, Nova — Campaigns round two live
+
+- The live Campaigns host runs Site version 107 from GitHub `ddf071d` and
+  serves 657 Atlas entries, including the 15 published Storm NPC entries.
+- The existing D1 binding received the pending migrations through
+  `0010_readers_spoilers_keys.sql`. Verified the `readers` and `spoiler_words`
+  columns, the campaign keys table, both public journals and their recaps.
+  The host uses the existing ChatGPT identity and private R2 files.
+- The hosted release mirrors `tools/prepare-campaign-site.mjs` and
+  `server/lib/` into the existing Site checkout. Its API adapter preserves
+  Sites sign-in and dispatches `DELETE` for key revocation. Hosted Drizzle
+  migrations preserve the GitHub SQL statements and their order.
+- To fit the hosting archive limit, the Site adapter redirects listed
+  high-resolution public illustrations to the same files on GitHub Pages.
+  The deployment allowlist lives in `lib/atlas-media-routes.json` in the
+  Site checkout. The application source and Atlas content come from GitHub.
+
+
 ## 2026-12-11 (afternoon), Flare — Campaigns, round two (ROADMAP 35 to 42)
 
 Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to 46) wait in `ROADMAP.md`.
