@@ -15624,90 +15624,6 @@
     {
      "kind": "atlas",
      "text": {
-      "en": "Last midwinter Halden Lume counted the lanterns on the Council ring and came to one more than the guild has ever made. He has been counting again every night since.",
-      "es": "El pleno invierno pasado, Halden Lume contó los faroles del anillo del Consejo y le salió uno más de los que el gremio ha hecho nunca. Desde entonces vuelve a contarlos cada noche."
-     },
-     "teller": {
-      "en": "a Goldwind lamplighter",
-      "es": "un farolero de muelle de Ventoro"
-     },
-     "entry": "lanternwrights-guild",
-     "category": "power",
-     "ref": "lanternwrights-guild#/sections/5/paragraphs/0"
-    },
-    {
-     "kind": "atlas",
-     "text": {
-      "en": "The guild's journeymen won't climb the Sentinel after dark. They say the lens up there isn't one of theirs.",
-      "es": "Los oficiales del gremio no suben al Centinela después del anochecer. Dicen que la lente de allá arriba no es de ellos."
-     },
-     "teller": {
-      "en": "a Sentinel Docks shipwright",
-      "es": "un carpintero de ribera de los Muelles del Centinela"
-     },
-     "entry": "lanternwrights-guild",
-     "category": "power",
-     "ref": "lanternwrights-guild#/sections/5/paragraphs/1"
-    },
-    {
-     "kind": "atlas",
-     "text": {
-      "en": "Every widow in the Lower Harbor has been told storm, one time or another.",
-      "es": "A cada viuda del Puerto Bajo le han dicho tormenta alguna vez."
-     },
-     "teller": {
-      "en": "a Lower Harbor net-mender",
-      "es": "una remendadora de redes del Puerto Bajo"
-     },
-     "entry": "admiralty",
-     "category": "power",
-     "ref": "admiralty#/sections/5/paragraphs/0"
-    },
-    {
-     "kind": "atlas",
-     "text": {
-      "en": "They read the Charter Call to the Admirals once a year behind a shut door. The fifth chair is pulled out for the reading.",
-      "es": "Les leen el Llamado de la Carta a los Almirantes una vez al año, detrás de una puerta cerrada. Para la lectura, alguien aparta la quinta silla de la mesa."
-     },
-     "teller": {
-      "en": "an Admiralty copy-clerk",
-      "es": "un copista del Almirantazgo"
-     },
-     "entry": "admiralty",
-     "category": "power",
-     "ref": "admiralty#/sections/5/paragraphs/1"
-    },
-    {
-     "kind": "atlas",
-     "text": {
-      "en": "A runner who gets the board-price to Southhaven a day ahead of the packet can buy a house with one trip. Three tried it this year. One came back.",
-      "es": "Un mandadero que lleva el precio de tablero a Puerto Sur un día antes que el paquebote se puede comprar una casa con un solo viaje. Este año lo intentaron tres. Volvió uno."
-     },
-     "teller": {
-      "en": "a Spire Floor runner",
-      "es": "un mandadero del Piso de la Aguja"
-     },
-     "entry": "spire-floor",
-     "category": "place",
-     "ref": "spire-floor#/sections/7/paragraphs/0"
-    },
-    {
-     "kind": "atlas",
-     "text": {
-      "en": "The Company’s clerks have started reading the death notices before the prices.",
-      "es": "Los escribientes de la Compañía empezaron a leer los avisos de defunción antes que los precios."
-     },
-     "teller": {
-      "en": "a Goldwind coffee-house waiter",
-      "es": "un mesero de una casa de café de Ventoro"
-     },
-     "entry": "spire-floor",
-     "category": "place",
-     "ref": "spire-floor#/sections/7/paragraphs/1"
-    },
-    {
-     "kind": "atlas",
-     "text": {
       "en": "The beautiful man in the cheap hut? He’ll split a fallen beam for four Bits and then argue with you if you try to give him five.",
       "es": "¿El hombre hermoso de la choza barata? Te parte una viga caída por cuatro Olas y luego discute si intentas darle cinco."
      },
@@ -15788,6 +15704,90 @@
      "entry": "evelyne-vaelmont",
      "category": "folk",
      "ref": "evelyne-vaelmont#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Last midwinter Halden Lume counted the lanterns on the Council ring and came to one more than the guild has ever made. He has been counting again every night since.",
+      "es": "El pleno invierno pasado, Halden Lume contó los faroles del anillo del Consejo y le salió uno más de los que el gremio ha hecho nunca. Desde entonces vuelve a contarlos cada noche."
+     },
+     "teller": {
+      "en": "a Goldwind lamplighter",
+      "es": "un farolero de muelle de Ventoro"
+     },
+     "entry": "lanternwrights-guild",
+     "category": "power",
+     "ref": "lanternwrights-guild#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The guild's journeymen won't climb the Sentinel after dark. They say the lens up there isn't one of theirs.",
+      "es": "Los oficiales del gremio no suben al Centinela después del anochecer. Dicen que la lente de allá arriba no es de ellos."
+     },
+     "teller": {
+      "en": "a Sentinel Docks shipwright",
+      "es": "un carpintero de ribera de los Muelles del Centinela"
+     },
+     "entry": "lanternwrights-guild",
+     "category": "power",
+     "ref": "lanternwrights-guild#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Every widow in the Lower Harbor has been told storm, one time or another.",
+      "es": "A cada viuda del Puerto Bajo le han dicho tormenta alguna vez."
+     },
+     "teller": {
+      "en": "a Lower Harbor net-mender",
+      "es": "una remendadora de redes del Puerto Bajo"
+     },
+     "entry": "admiralty",
+     "category": "power",
+     "ref": "admiralty#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "They read the Charter Call to the Admirals once a year behind a shut door. The fifth chair is pulled out for the reading.",
+      "es": "Les leen el Llamado de la Carta a los Almirantes una vez al año, detrás de una puerta cerrada. Para la lectura, alguien aparta la quinta silla de la mesa."
+     },
+     "teller": {
+      "en": "an Admiralty copy-clerk",
+      "es": "un copista del Almirantazgo"
+     },
+     "entry": "admiralty",
+     "category": "power",
+     "ref": "admiralty#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A runner who gets the board-price to Southhaven a day ahead of the packet can buy a house with one trip. Three tried it this year. One came back.",
+      "es": "Un mandadero que lleva el precio de tablero a Puerto Sur un día antes que el paquebote se puede comprar una casa con un solo viaje. Este año lo intentaron tres. Volvió uno."
+     },
+     "teller": {
+      "en": "a Spire Floor runner",
+      "es": "un mandadero del Piso de la Aguja"
+     },
+     "entry": "spire-floor",
+     "category": "place",
+     "ref": "spire-floor#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Company’s clerks have started reading the death notices before the prices.",
+      "es": "Los escribientes de la Compañía empezaron a leer los avisos de defunción antes que los precios."
+     },
+     "teller": {
+      "en": "a Goldwind coffee-house waiter",
+      "es": "un mesero de una casa de café de Ventoro"
+     },
+     "entry": "spire-floor",
+     "category": "place",
+     "ref": "spire-floor#/sections/7/paragraphs/1"
     },
     {
      "kind": "atlas",

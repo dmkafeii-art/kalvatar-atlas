@@ -68029,6 +68029,920 @@
   }
  },
  {
+  "id": "renna-quill",
+  "title": "Renna Quill",
+  "subtitle": "Seneschal of Stormwatch",
+  "summary": "Stormwatch Keep's copper-haired seneschal: quick-eyed, amused, and usually carrying a notebook and far too many keys.",
+  "facts": [
+   [
+    "Office",
+    "Seneschal of Stormwatch Keep"
+   ],
+   [
+    "Known for",
+    "a foxlike smile, a notebook and an alarming number of keys"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At Stormwatch",
+    "paragraphs": [
+     "Renna Quill is the person who explains the rules Rovan does not. She handles schedules, keys, uniforms, rooms and the hundred practical details that keep a fortress from becoming chaos.",
+     "Her manner is cheerful, precise and faintly mischievous. She can make an administrative correction sound like a private joke."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "elara",
+  "title": "Elara",
+  "subtitle": "The quiet child at Stormwatch",
+  "summary": "A shy five-year-old girl with dark hair, storm-grey eyes, a worn blue blanket and a habit of collecting pretty stones.",
+  "facts": [
+   [
+    "Age",
+    "5"
+   ],
+   [
+    "Home",
+    "Stormwatch Keep"
+   ],
+   [
+    "Known for",
+    "pretty pebbles, a worn blue blanket and watching storms"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "A quiet presence",
+    "paragraphs": [
+     "Elara watches before she speaks. Unfamiliar people can overwhelm her, but she notices small things other people miss.",
+     "Storms do not frighten her. She will sit at a high window and watch the sea flash blue for as long as anyone lets her."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "tavi",
+  "title": "Tavi",
+  "subtitle": "A very small defender",
+  "summary": "Five years old, loud, stubborn, dramatic, and always ready to put himself between his sister and trouble.",
+  "facts": [
+   [
+    "Age",
+    "5"
+   ],
+   [
+    "Home",
+    "Stormwatch Keep"
+   ],
+   [
+    "Equipment",
+    "one wooden sword and far too much confidence"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Protector",
+    "paragraphs": [
+     "Tavi is noisy where Elara is quiet. He argues, escapes, challenges instructions and takes protecting his sister with absolute seriousness.",
+     "His courage is real. So is his talent for turning an ordinary afternoon into an incident report."
+    ]
+   }
+  ],
+  "aliases": [
+   "Tavian"
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "nell-merrow",
+  "title": "Nell Merrow",
+  "subtitle": "Four coppers",
+  "summary": "Greyhook's eleven-year-old aasimar runner, guide, tally-keeper and mercantile prodigy; unnervingly competent and prepared to charge for absolutely everything.",
+  "facts": [
+   [
+    "Age",
+    "11"
+   ],
+   [
+    "Ancestry",
+    "Aasimar"
+   ],
+   [
+    "Works in",
+    "Greyhook"
+   ],
+   [
+    "First price",
+    "Four coppers for directions"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Everything has a price",
+    "paragraphs": [
+     "Nell can read manifests, count inventory and spot a bad total faster than many adult merchants. She carries a worn ledger and treats every agreement as something that should be written down.",
+     "Her aasimar traits are subtle: slightly pearlescent skin, dark hair touched with silver and pale grey eyes flecked with gold."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "edrin",
+  "title": "Edrin",
+  "subtitle": "Old Ed of the Crooked Gull",
+  "summary": "The weathered sixty-seven-year-old innkeeper behind Greyhook's best meal and warmest hearth.",
+  "facts": [
+   [
+    "Age",
+    "67"
+   ],
+   [
+    "Keeps",
+    "The Crooked Gull"
+   ],
+   [
+    "Known as",
+    "Old Ed"
+   ],
+   [
+    "Rule",
+    "Food first. Misery after."
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Crooked Gull",
+    "paragraphs": [
+     "Edrin cooks, fishes, repairs, listens and seems to know every road and current around Greyhook. His inn is modest, warm and considerably better than a port this poor has any right to possess.",
+     "He looks like a man who once solved problems with a sword and has since discovered that stew is usually more useful."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [
+   "Old Ed"
+  ],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "pip",
+  "title": "Pip",
+  "subtitle": "Ship's boy of the Fair Ledger",
+  "summary": "A skinny twelve-year-old ship's boy: freckled, cheerful, barefoot whenever possible, and usually somewhere high in the rigging.",
+  "facts": [
+   [
+    "Age",
+    "12"
+   ],
+   [
+    "Ship",
+    "Fair Ledger"
+   ],
+   [
+    "Role",
+    "ship's boy"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "In the rigging",
+    "paragraphs": [
+     "Pip wears patched sailor's clothes and an oversized knitted cap that regularly falls over one eye. He has the energy of a gull stealing breakfast and roughly the same respect for personal safety.",
+     "He works hard, laughs easily and knows the Fair Ledger's rigging better than most adults aboard."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "ottilie-brask",
+  "title": "Captain Ottilie Brask",
+  "subtitle": "Captain of the Fair Ledger",
+  "summary": "A weathered merchant captain in her fifties with salt-and-pepper hair, a clay pipe and little patience for theatrics.",
+  "facts": [
+   [
+    "Ship",
+    "Fair Ledger"
+   ],
+   [
+    "Trade",
+    "House Merrow grain runs"
+   ],
+   [
+    "Known for",
+    "an unimpressed stare and a clay pipe"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At the tiller",
+    "paragraphs": [
+     "Brask has spent enough years at sea to distrust dramatic explanations. She cares about weather, cargo, crew and whether the ship arrives where the manifest says it should.",
+     "Her heavy wool coat smells of salt, smoke and rain."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "old-harl",
+  "title": "Captain Harlan “Old Harl” Ostrow",
+  "subtitle": "The Anchor",
+  "summary": "Once a celebrated sea captain; now Greyhook's loudest dockside storyteller, usually seated on a barrel with a bottle in hand.",
+  "facts": [
+   [
+    "Known as",
+    "Old Harl; the Anchor"
+   ],
+   [
+    "Age",
+    "about 70"
+   ],
+   [
+    "Found in",
+    "Greyhook's docks and the Drowned Rat"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The dockside legend",
+    "paragraphs": [
+     "Harl wears a naval coat old enough to have its own history and carries a short sailor's sword that looks much too small for him. He can make half the dock laugh before breakfast.",
+     "Some nights the laughter disappears. Greyhook has learned not to ask."
+    ]
+   }
+  ],
+  "aliases": [
+   "Old Harl",
+   "Harlan Ostrow",
+   "the Anchor"
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "sergeant-dace",
+  "title": "Sergeant Dace",
+  "subtitle": "Stormwatch's patient escort",
+  "summary": "A quiet, stern Stormwatch soldier in his forties, known for patience, discretion and a lantern after dark.",
+  "facts": [
+   [
+    "Rank",
+    "Sergeant"
+   ],
+   [
+    "Post",
+    "Stormwatch"
+   ],
+   [
+    "Known for",
+    "patience, discretion and a lantern after dark"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "After dark",
+    "paragraphs": [
+     "Dace is one of the soldiers Greyhook recognizes on sight. His manner is formal without cruelty and dry without being unkind.",
+     "When someone needs to be brought home rather than arrested, Dace is often the man sent to do it."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "tamsin-reyle",
+  "title": "Tamsin Reyle",
+  "subtitle": "Surveyor of the southern coast",
+  "summary": "A precise traveling surveyor with charts, brass instruments, many pockets and very careful questions.",
+  "facts": [
+   [
+    "Age",
+    "38"
+   ],
+   [
+    "Profession",
+    "surveyor"
+   ],
+   [
+    "Travels",
+    "the southern coast"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Measured words",
+    "paragraphs": [
+     "Tamsin is polite, patient and observant. She asks exact questions, writes exact answers and rarely wastes a sentence.",
+     "Her smile is friendly enough. Her attention is harder to ignore."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "orla-dane",
+  "title": "Orla Dane",
+  "subtitle": "Assistant quartermaster of Stormwatch",
+  "summary": "An easy-to-overlook administrator with ink-stained fingers, a ledger and the keys to a great many storerooms.",
+  "facts": [
+   [
+    "Post",
+    "Assistant quartermaster"
+   ],
+   [
+    "Works at",
+    "Stormwatch Keep"
+   ],
+   [
+    "Known for",
+    "ledgers, storerooms and ink-stained fingers"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "In the stores",
+    "paragraphs": [
+     "Orla is kind, nervous and extremely good at being overlooked. She keeps her uniform simple and her records neat.",
+     "If a crate entered Stormwatch through the proper door, there is a fair chance Orla can tell you where it went."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "mara-venn",
+  "title": "Mara Venn",
+  "subtitle": "Security commander of Stormwatch",
+  "summary": "Stormwatch's hard-eyed security commander: cropped dark hair, a scar across her chin and practical dark armour trimmed in cobalt.",
+  "facts": [
+   [
+    "Post",
+    "Security commander"
+   ],
+   [
+    "Station",
+    "Stormwatch Keep"
+   ],
+   [
+    "Known for",
+    "an inspection that misses very little"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At the gate",
+    "paragraphs": [
+     "Mara's job is simple to describe and difficult to perform: nothing unknown reaches the heart of Stormwatch without passing through her people first.",
+     "She is competent, dry and not easily charmed. Visitors tend to remember her stare."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "sabine-holt",
+  "title": "Sabine Holt",
+  "subtitle": "Governess of Stormwatch",
+  "summary": "Sixty-one years old, iron-grey hair, a severe dress, sharp kind eyes and more authority than most fortifications.",
+  "facts": [
+   [
+    "Age",
+    "61"
+   ],
+   [
+    "Role",
+    "Governess"
+   ],
+   [
+    "Station",
+    "Stormwatch Keep"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Absolute authority",
+    "paragraphs": [
+     "Sabine is strict without being cruel. She keeps the children's rooms, lessons and routines running with military efficiency and does not appear particularly impressed by rank.",
+     "A small crossbow hangs discreetly within reach in her rooms. No one seems inclined to ask why."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "ser-lucan-pomfrey",
+  "title": "Ser Lucan Pomfrey",
+  "subtitle": "Fencing master and connoisseur of himself",
+  "summary": "An immaculate thirty-six-year-old nobleman whose lacquered pompadour may be the most disciplined thing in the training yard.",
+  "facts": [
+   [
+    "Age",
+    "36"
+   ],
+   [
+    "Profession",
+    "Fencing master"
+   ],
+   [
+    "Equipment",
+    "jeweled rapier, silver mirror, pocket comb"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Perfect form",
+    "paragraphs": [
+     "Lucan dresses in sky-blue and gold, wears white gloves in places where white gloves should not survive, and can inspect his own reflection while other people are speaking to him.",
+     "His jeweled rapier is immaculate. So far, the mirror sees considerably more use."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "greyhook-goat",
+  "title": "The Greyhook Goat",
+  "subtitle": "Enemy of paperwork",
+  "summary": "A white-and-brown dock goat with no respect for manifests, crates or consequences.",
+  "facts": [
+   [
+    "Species",
+    "Goat"
+   ],
+   [
+    "Habitat",
+    "Greyhook docks"
+   ],
+   [
+    "Diet",
+    "grass, rope, shipping papers when available"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Unrepentant",
+    "paragraphs": [
+     "Greyhook has many goats. This one has achieved local distinction by treating shipping paperwork as a dietary category and reacting to complaints with complete moral certainty.",
+     "No one appears to own it when damages are being discussed."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "related": [
+   "southern-wilds"
+  ],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "hellion-veyr",
+  "title": "Hellion Veyr",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "A correction under sentence",
+  "summary": "An extraplanar being whose original power University scholars classify as Angelus-equivalent: not because he is one of Kalvatar’s Angelus, but because they needed a scale. The Aegis of Seven Sentences binds him to Kalvatar while he works down a ruinous restitution debt.",
+  "facts": [
+   [
+    "Nature",
+    "extraplanar; origin unknown in Kalvatar"
+   ],
+   [
+    "University designation",
+    "Angelus-equivalent (a measure of power, not species)"
+   ],
+   [
+    "Appears",
+    "about twenty-five"
+   ],
+   [
+    "Bound by",
+    "the Aegis of Seven Sentences"
+   ],
+   [
+    "Captured after",
+    "a seven-year containment plan"
+   ],
+   [
+    "Principal custodian",
+    "Magister Evelyne Vaelmont"
+   ],
+   [
+    "Sentence",
+    "restitution and supervised service"
+   ],
+   [
+    "Lives",
+    "in a rented hut within reach of Goldwind"
+   ],
+   [
+    "Weapon",
+    "Solbrand"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "A borrowed classification",
+    "paragraphs": [
+     "Hellion Veyr is not an Angelus of Kalvatar. He is not known to belong to any celestial order, god, court, or plane recorded in the University’s catalogues. The College of Wards and Thresholds calls him **Angelus-equivalent** because, when scholars needed a scale for what he had once been capable of doing, Angelus was the nearest useful word.",
+     "The distinction matters to Hellion. He corrects anyone who calls him an Angelus with the same patience he uses for inaccurate arithmetic: once politely, twice precisely, and a third time with visible disappointment."
+    ]
+   },
+   {
+    "title": "The correction",
+    "paragraphs": [
+     "Before Kalvatar, Hellion moved between realities wherever planar boundaries failed. He sealed breaches, destroyed incursions, and removed things he judged incompatible with the larger balance. Sometimes his arrival saved thousands. Sometimes the thing he called a correction left survivors wishing he had never come.",
+     "He sought no throne and gathered no following. The danger was simpler than ambition: Hellion believed that if something threatened the structure of a world, he had both the power and the right to decide what remained when he was finished."
+    ]
+   },
+   {
+    "title": "Fifteen years, then seven",
+    "paragraphs": [
+     "Magister Evelyne Vaelmont began studying the traces of Hellion’s interventions fifteen years before his capture. Eight years later she had enough of a pattern to make a prediction, and enough evidence to persuade people from more than one reality to listen.",
+     "The Veil made the impossible conference possible. From its inner limbo there is a road, dangerous and little known, to every plane and reality. Scholars, ward-keepers, and witnesses who could never have reached one another by ordinary travel contributed fragments of the same problem. The resulting containment plan took seven years.",
+     "Kalvatar was not chosen because Hellion belonged here. It was chosen because the calculations said that, for one narrow span of time, he would be here. The coalition could not summon him. It could only build the cage where he was going to stand and hope the prediction was right.",
+     "It was."
+    ]
+   },
+   {
+    "title": "The Aegis of Seven Sentences",
+    "paragraphs": [
+     "The restraint made for Hellion is called the **Aegis of Seven Sentences**. It limits his greater power, prevents him from simply leaving Kalvatar by the means he once used, and divides much of his former celestial manifestation behind seven seals.",
+     "The Aegis does **not** make Hellion mortal. It makes mortality impossible for him to ignore. He becomes hungry. He tires. He must sleep. Cold is unpleasant, pain lingers, wounds demand time, and emotions that once passed through an existence measured in planes now remain long enough to become problems.",
+     "Guilt is new. So is loneliness. Attachment has proved inconvenient. Love, if that is what it is, remains under investigation."
+    ]
+   },
+   {
+    "title": "Restitution",
+    "paragraphs": [
+     "Destroying Hellion after the capture was considered unsafe, and indefinite containment solved nothing for the worlds he had damaged. The surviving signatories instead imposed restitution under what University records call the **Sevenfold Custody**: a compact of obligations rather than a new standing power. In Kalvatar, its daily administration falls largely to Vaelmont and the College of Wards and Thresholds.",
+     "Hellion accepted the sentence. That matters. An acknowledged debt has become, to him, an imperative almost as severe as the old balance he once enforced on others. He keeps the figure to the Bit, disputes every deduction, and refuses to treat a small payment as meaningless merely because the whole remains enormous.",
+     "University assignments reduce the debt fastest. Private work pays for food, rent, repairs, and whatever he can bear to put toward the principal. This is how an entity once able to cross realities at will has become available for escort work, dangerous retrievals, lifting jobs, missing livestock, and any other honest contract whose pay is not insulting.",
+     "He lives cheaply in a weather-beaten rented hut within reach of Goldwind. Hellion describes the arrangement as temporary. The roof has offered no opinion."
+    ]
+   },
+   {
+    "title": "Vaelmont",
+    "paragraphs": [
+     "Vaelmont is his jailer only in the broadest sense. She designed the pattern that caught him, still understands the Aegis better than anyone in Kalvatar, and has the authority to argue for or against changes to his restrictions. Hellion therefore considers her professionally intolerable.",
+     "He also watches her when he thinks she will not notice.",
+     "The Aegis has introduced several unfamiliar physical responses into Hellion’s existence: warmth in the face, an elevated pulse, distraction, a persistent awareness of proximity. He has variously classified these as a defect, a punitive feature, and an undocumented side effect of containment. Vaelmont has assured him, with suspicious calm, that she designed none of them."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The beautiful man in the cheap hut? He’ll split a fallen beam for four Bits and then argue with you if you try to give him five.” (a Goldwind carter)",
+     "“Vaelmont charged him for a University door he broke. He has not forgiven the door.” (a scholar of Wards and Thresholds)",
+     "“He says he is not mortal. Fine. I have seen him fall asleep over a bowl of chowder.” (a scholar-quarter tavern-keeper)"
+    ]
+   }
+  ],
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "related": [
+   "evelyne-vaelmont",
+   "university",
+   "veil",
+   "goldwind",
+   "jobs-and-wages",
+   "coinage",
+   "reckoners-ledger",
+   "arcane-registry"
+  ],
+  "epigraph": {
+   "quote": "I am not mortal. The Aegis simply insists that I practice.",
+   "by": "Hellion Veyr"
+  },
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "evelyne-vaelmont",
+  "title": "Evelyne Vaelmont",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "Fifteen years to know where he would stand",
+  "summary": "A thirty-five-year-old Magister of Wards and Thresholds at the University of Kalvatar. Vaelmont studied Hellion Veyr for fifteen years, spent seven turning prediction into a prison, and now administers the most difficult part of his sentence: letting him live.",
+  "facts": [
+   [
+    "Age",
+    "35"
+   ],
+   [
+    "Rank",
+    "Magister"
+   ],
+   [
+    "College",
+    "Wards and Thresholds"
+   ],
+   [
+    "Second study",
+    "the Circle"
+   ],
+   [
+    "Robe",
+    "slate grey, with violet at the cuffs"
+   ],
+   [
+    "Studied Hellion",
+    "fifteen years"
+   ],
+   [
+    "Containment plan",
+    "seven years"
+   ],
+   [
+    "Current charge",
+    "the Aegis and Hellion’s Kalvatar custody"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The magister in slate",
+    "paragraphs": [
+     "Evelyne Vaelmont is a Magister of the Sylariel Institute’s College of Wards and Thresholds, with a second scholarly affiliation to the Circle. She wears slate grey with violet at the cuffs, several copper rings, and the composed expression of a woman who has already considered the three cleverest ways a conversation might become dangerous.",
+     "At thirty-five, she is elegant without softness and beautiful without seeming particularly interested in whether anyone notices. Students describe her lectures as exact, patient, and unnerving. She rarely raises her voice. She has never needed to."
+    ]
+   },
+   {
+    "title": "Fifteen years",
+    "paragraphs": [
+     "Vaelmont was twenty when she first encountered a surviving record of one of Hellion Veyr’s corrections. The account interested her because it did not read like the work of a conqueror, a god, or a monster. It read like weather with an opinion.",
+     "She began collecting other traces: sealed passages in foreign accounts, contradictory celestial descriptions, testimony carried through the Veil, and patterns in planar disturbances that seemed unrelated until Hellion appeared at the end of them. Fifteen years later, she knows more about his habits than he finds comfortable."
+    ]
+   },
+   {
+    "title": "Seven years of waiting",
+    "paragraphs": [
+     "After eight years of study, Vaelmont believed she could predict not merely what Hellion would do, but where his path would eventually cross Kalvatar. She spent the next seven years proving it.",
+     "The plan drew on the University, keepers of thresholds in Kalvatar, and scholars and witnesses from realities reachable by the perilous roads inside the Veil. They could not choose Hellion’s destination. They could only calculate it, prepare the containment lattice in advance, and wait for a being who had never learned to turn aside.",
+     "Hellion recognized the trap when he arrived.",
+     "He entered it anyway.",
+     "Vaelmont has always maintained that this was not arrogance alone. It was consistency. Hellion had spent too long behaving like a law of nature to imagine that a law of nature could be made to answer for itself."
+    ]
+   },
+   {
+    "title": "Custody, not victory",
+    "paragraphs": [
+     "Vaelmont argued against destroying Hellion after the capture. No one knew what releasing the power held inside him would do, and she regarded execution as a poor substitute for understanding. The Aegis of Seven Sentences became both restraint and experiment: enough limitation to keep Kalvatar safe, enough freedom to discover whether Hellion could become something other than a correction.",
+     "She now oversees the Kalvatar side of the Sevenfold Custody, audits changes to the Aegis, approves dangerous assignments, and receives an unreasonable number of complaints about his restitution ledger.",
+     "She also deducts damages."
+    ]
+   },
+   {
+    "title": "An inconvenient variable",
+    "paragraphs": [
+     "Vaelmont spent fifteen years studying Hellion before she ever stood in the same room with him. The records did not prepare her for the effect of his presence: the impossible composure, the golden eyes, the beauty of something built for a different order of existence, or the irritating fact that captivity has made him more interesting rather than less.",
+     "She is attracted to him. She is also his principal custodian, the architect of his restraint, and the person most qualified to identify how catastrophically complicated that makes everything. Vaelmont therefore treats the matter with the disciplined attention she gives all dangerous phenomena.",
+     "Hellion, meanwhile, has concluded that whatever happens to his pulse when she steps too close is probably part of his sentence.",
+     "Vaelmont has not corrected him."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Magister Vaelmont has two ledgers on her desk: University business and Veyr’s debt. He checks the second before he says good morning.” (a first-year of the Institute)",
+     "“She spent seven years building a trap for him and fifteen years studying him. If you think she stopped studying after he was caught, you have never met a scholar.” (a Circle magister)",
+     "“73 Anchors for a door. Veyr called it extortion. Vaelmont called it warded mahogany.” (a University carpenter)"
+    ]
+   }
+  ],
+  "aliases": [
+   "Magister Vaelmont"
+  ],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "related": [
+   "hellion-veyr",
+   "university",
+   "veil",
+   "arcane-registry",
+   "goldwind",
+   "jobs-and-wages"
+  ],
+  "epigraph": {
+   "quote": "I did not need to know whether I could overpower him. I needed to know where he would stand.",
+   "by": "Evelyne Vaelmont"
+  },
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
   "id": "savannas",
   "title": "The Savannas",
   "category": "place",
@@ -69433,919 +70347,6 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
-  }
- },
- {
-  "id": "renna-quill",
-  "title": "Renna Quill",
-  "subtitle": "Seneschal of Stormwatch",
-  "summary": "Stormwatch Keep's copper-haired seneschal: quick-eyed, amused, and usually carrying a notebook and far too many keys.",
-  "facts": [
-   [
-    "Office",
-    "Seneschal of Stormwatch Keep"
-   ],
-   [
-    "Known for",
-    "a foxlike smile, a notebook and an alarming number of keys"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "At Stormwatch",
-    "paragraphs": [
-     "Renna Quill is the person who explains the rules Rovan does not. She handles schedules, keys, uniforms, rooms and the hundred practical details that keep a fortress from becoming chaos.",
-     "Her manner is cheerful, precise and faintly mischievous. She can make an administrative correction sound like a private joke."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "elara-vaelor-ashkar",
-  "title": "Elara",
-  "subtitle": "The quiet child at Stormwatch",
-  "summary": "A shy five-year-old girl with dark hair, storm-grey eyes, a worn blue blanket and a habit of collecting pretty stones.",
-  "facts": [
-   [
-    "Age",
-    "5"
-   ],
-   [
-    "Home",
-    "Stormwatch Keep"
-   ],
-   [
-    "Known for",
-    "pretty pebbles, a worn blue blanket and watching storms"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "A quiet presence",
-    "paragraphs": [
-     "Elara watches before she speaks. Unfamiliar people can overwhelm her, but she notices small things other people miss.",
-     "Storms do not frighten her. She will sit at a high window and watch the sea flash blue for as long as anyone lets her."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "tavi-vaelor-ashkar",
-  "title": "Tavian “Tavi” Vaelor-Ashkar",
-  "subtitle": "A very small defender",
-  "summary": "Five years old, loud, stubborn, dramatic, and always ready to put himself between his sister and trouble.",
-  "facts": [
-   [
-    "Age",
-    "5"
-   ],
-   [
-    "Home",
-    "Stormwatch Keep"
-   ],
-   [
-    "Equipment",
-    "one wooden sword and far too much confidence"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Protector",
-    "paragraphs": [
-     "Tavi is noisy where Elara is quiet. He argues, escapes, challenges instructions and takes protecting his sister with absolute seriousness.",
-     "His courage is real. So is his talent for turning an ordinary afternoon into an incident report."
-    ]
-   }
-  ],
-  "aliases": [
-   "Tavi",
-   "Tavian Vaelor-Ashkar"
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "nell-merrow",
-  "title": "Nell Merrow",
-  "subtitle": "Four coppers",
-  "summary": "Greyhook's eleven-year-old aasimar runner, guide, tally-keeper and mercantile prodigy; unnervingly competent and prepared to charge for absolutely everything.",
-  "facts": [
-   [
-    "Age",
-    "11"
-   ],
-   [
-    "Ancestry",
-    "Aasimar"
-   ],
-   [
-    "Works in",
-    "Greyhook"
-   ],
-   [
-    "First price",
-    "Four coppers for directions"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Everything has a price",
-    "paragraphs": [
-     "Nell can read manifests, count inventory and spot a bad total faster than many adult merchants. She carries a worn ledger and treats every agreement as something that should be written down.",
-     "Her aasimar traits are subtle: slightly pearlescent skin, dark hair touched with silver and pale grey eyes flecked with gold."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "edrin-ashkar",
-  "title": "Edrin Ashkar",
-  "subtitle": "Old Ed of the Crooked Gull",
-  "summary": "The weathered sixty-seven-year-old innkeeper behind Greyhook's best meal and warmest hearth.",
-  "facts": [
-   [
-    "Age",
-    "67"
-   ],
-   [
-    "Keeps",
-    "The Crooked Gull"
-   ],
-   [
-    "Known as",
-    "Old Ed"
-   ],
-   [
-    "Rule",
-    "Food first. Misery after."
-   ]
-  ],
-  "sections": [
-   {
-    "title": "The Crooked Gull",
-    "paragraphs": [
-     "Edrin cooks, fishes, repairs, listens and seems to know every road and current around Greyhook. His inn is modest, warm and considerably better than a port this poor has any right to possess.",
-     "He looks like a man who once solved problems with a sword and has since discovered that stew is usually more useful."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "pip",
-  "title": "Pip",
-  "subtitle": "Ship's boy of the Fair Ledger",
-  "summary": "A skinny twelve-year-old ship's boy: freckled, cheerful, barefoot whenever possible, and usually somewhere high in the rigging.",
-  "facts": [
-   [
-    "Age",
-    "12"
-   ],
-   [
-    "Ship",
-    "Fair Ledger"
-   ],
-   [
-    "Role",
-    "ship's boy"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "In the rigging",
-    "paragraphs": [
-     "Pip wears patched sailor's clothes and an oversized knitted cap that regularly falls over one eye. He has the energy of a gull stealing breakfast and roughly the same respect for personal safety.",
-     "He works hard, laughs easily and knows the Fair Ledger's rigging better than most adults aboard."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "ottilie-brask",
-  "title": "Captain Ottilie Brask",
-  "subtitle": "Captain of the Fair Ledger",
-  "summary": "A weathered merchant captain in her fifties with salt-and-pepper hair, a clay pipe and little patience for theatrics.",
-  "facts": [
-   [
-    "Ship",
-    "Fair Ledger"
-   ],
-   [
-    "Trade",
-    "House Merrow grain runs"
-   ],
-   [
-    "Known for",
-    "an unimpressed stare and a clay pipe"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "At the tiller",
-    "paragraphs": [
-     "Brask has spent enough years at sea to distrust dramatic explanations. She cares about weather, cargo, crew and whether the ship arrives where the manifest says it should.",
-     "Her heavy wool coat smells of salt, smoke and rain."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "old-harl",
-  "title": "Captain Harlan “Old Harl” Ostrow",
-  "subtitle": "The Anchor",
-  "summary": "Once a celebrated sea captain; now Greyhook's loudest dockside storyteller, usually seated on a barrel with a bottle in hand.",
-  "facts": [
-   [
-    "Known as",
-    "Old Harl; the Anchor"
-   ],
-   [
-    "Age",
-    "about 70"
-   ],
-   [
-    "Found in",
-    "Greyhook's docks and the Drowned Rat"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "The dockside legend",
-    "paragraphs": [
-     "Harl wears a naval coat old enough to have its own history and carries a short sailor's sword that looks much too small for him. He can make half the dock laugh before breakfast.",
-     "Some nights the laughter disappears. Greyhook has learned not to ask."
-    ]
-   }
-  ],
-  "aliases": [
-   "Old Harl",
-   "Harlan Ostrow",
-   "the Anchor"
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "sergeant-dace",
-  "title": "Sergeant Dace",
-  "subtitle": "Stormwatch's patient escort",
-  "summary": "A quiet, stern Stormwatch soldier in his forties, known for patience, discretion and a lantern after dark.",
-  "facts": [
-   [
-    "Rank",
-    "Sergeant"
-   ],
-   [
-    "Post",
-    "Stormwatch"
-   ],
-   [
-    "Known for",
-    "patience, discretion and a lantern after dark"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "After dark",
-    "paragraphs": [
-     "Dace is one of the soldiers Greyhook recognizes on sight. His manner is formal without cruelty and dry without being unkind.",
-     "When someone needs to be brought home rather than arrested, Dace is often the man sent to do it."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "tamsin-reyle",
-  "title": "Tamsin Reyle",
-  "subtitle": "Surveyor of the southern coast",
-  "summary": "A precise traveling surveyor with charts, brass instruments, many pockets and very careful questions.",
-  "facts": [
-   [
-    "Age",
-    "38"
-   ],
-   [
-    "Profession",
-    "surveyor"
-   ],
-   [
-    "Travels",
-    "the southern coast"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Measured words",
-    "paragraphs": [
-     "Tamsin is polite, patient and observant. She asks exact questions, writes exact answers and rarely wastes a sentence.",
-     "Her smile is friendly enough. Her attention is harder to ignore."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "orla-dane",
-  "title": "Orla Dane",
-  "subtitle": "Assistant quartermaster of Stormwatch",
-  "summary": "An easy-to-overlook administrator with ink-stained fingers, a ledger and the keys to a great many storerooms.",
-  "facts": [
-   [
-    "Post",
-    "Assistant quartermaster"
-   ],
-   [
-    "Works at",
-    "Stormwatch Keep"
-   ],
-   [
-    "Known for",
-    "ledgers, storerooms and ink-stained fingers"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "In the stores",
-    "paragraphs": [
-     "Orla is kind, nervous and extremely good at being overlooked. She keeps her uniform simple and her records neat.",
-     "If a crate entered Stormwatch through the proper door, there is a fair chance Orla can tell you where it went."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "mara-venn",
-  "title": "Mara Venn",
-  "subtitle": "Security commander of Stormwatch",
-  "summary": "Stormwatch's hard-eyed security commander: cropped dark hair, a scar across her chin and practical dark armour trimmed in cobalt.",
-  "facts": [
-   [
-    "Post",
-    "Security commander"
-   ],
-   [
-    "Station",
-    "Stormwatch Keep"
-   ],
-   [
-    "Known for",
-    "an inspection that misses very little"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "At the gate",
-    "paragraphs": [
-     "Mara's job is simple to describe and difficult to perform: nothing unknown reaches the heart of Stormwatch without passing through her people first.",
-     "She is competent, dry and not easily charmed. Visitors tend to remember her stare."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "sabine-holt",
-  "title": "Sabine Holt",
-  "subtitle": "Governess of Stormwatch",
-  "summary": "Sixty-one years old, iron-grey hair, a severe dress, sharp kind eyes and more authority than most fortifications.",
-  "facts": [
-   [
-    "Age",
-    "61"
-   ],
-   [
-    "Role",
-    "Governess"
-   ],
-   [
-    "Station",
-    "Stormwatch Keep"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Absolute authority",
-    "paragraphs": [
-     "Sabine is strict without being cruel. She keeps the children's rooms, lessons and routines running with military efficiency and does not appear particularly impressed by rank.",
-     "A small crossbow hangs discreetly within reach in her rooms. No one seems inclined to ask why."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "ser-lucan-pomfrey",
-  "title": "Ser Lucan Pomfrey",
-  "subtitle": "Fencing master and connoisseur of himself",
-  "summary": "An immaculate thirty-six-year-old nobleman whose lacquered pompadour may be the most disciplined thing in the training yard.",
-  "facts": [
-   [
-    "Age",
-    "36"
-   ],
-   [
-    "Profession",
-    "Fencing master"
-   ],
-   [
-    "Equipment",
-    "jeweled rapier, silver mirror, pocket comb"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Perfect form",
-    "paragraphs": [
-     "Lucan dresses in sky-blue and gold, wears white gloves in places where white gloves should not survive, and can inspect his own reflection while other people are speaking to him.",
-     "His jeweled rapier is immaculate. So far, the mirror sees considerably more use."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds",
-   "rovan-ashkar"
-  ]
- },
- {
-  "id": "greyhook-goat",
-  "title": "The Greyhook Goat",
-  "subtitle": "Enemy of paperwork",
-  "summary": "A white-and-brown dock goat with no respect for manifests, crates or consequences.",
-  "facts": [
-   [
-    "Species",
-    "Goat"
-   ],
-   [
-    "Habitat",
-    "Greyhook docks"
-   ],
-   [
-    "Diet",
-    "grass, rope, shipping papers when available"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "Unrepentant",
-    "paragraphs": [
-     "Greyhook has many goats. This one has achieved local distinction by treating shipping paperwork as a dietary category and reacting to complaints with complete moral certainty.",
-     "No one appears to own it when damages are being discussed."
-    ]
-   }
-  ],
-  "category": "folk",
-  "region": "Southern Wilds",
-  "source": "Kalvatar Library · 175 EC",
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "southern-wilds"
-  ]
- },
- {
-  "id": "hellion-veyr",
-  "title": "Hellion Veyr",
-  "category": "folk",
-  "region": "Central Heartland",
-  "subtitle": "A correction under sentence",
-  "summary": "An extraplanar being whose original power University scholars classify as Angelus-equivalent—not because he is one of Kalvatar’s Angelus, but because they needed a scale. The Aegis of Seven Sentences binds him to Kalvatar while he works down a ruinous restitution debt.",
-  "facts": [
-   [
-    "Nature",
-    "extraplanar; origin unknown in Kalvatar"
-   ],
-   [
-    "University designation",
-    "Angelus-equivalent (a measure of power, not species)"
-   ],
-   [
-    "Appears",
-    "about twenty-five"
-   ],
-   [
-    "Bound by",
-    "the Aegis of Seven Sentences"
-   ],
-   [
-    "Captured after",
-    "a seven-year containment plan"
-   ],
-   [
-    "Principal custodian",
-    "Magister Evelyne Vaelmont"
-   ],
-   [
-    "Sentence",
-    "restitution and supervised service"
-   ],
-   [
-    "Lives",
-    "in a rented hut within reach of Goldwind"
-   ],
-   [
-    "Weapon",
-    "Solbrand"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "A borrowed classification",
-    "paragraphs": [
-     "Hellion Veyr is not an Angelus of Kalvatar. He is not known to belong to any celestial order, god, court, or plane recorded in the University’s catalogues. The College of Wards and Thresholds calls him **Angelus-equivalent** because, when scholars needed a scale for what he had once been capable of doing, Angelus was the nearest useful word.",
-     "The distinction matters to Hellion. He corrects anyone who calls him an Angelus with the same patience he uses for inaccurate arithmetic: once politely, twice precisely, and a third time with visible disappointment."
-    ]
-   },
-   {
-    "title": "The correction",
-    "paragraphs": [
-     "Before Kalvatar, Hellion moved between realities wherever planar boundaries failed. He sealed breaches, destroyed incursions, and removed things he judged incompatible with the larger balance. Sometimes his arrival saved thousands. Sometimes the thing he called a correction left survivors wishing he had never come.",
-     "He sought no throne and gathered no following. The danger was simpler than ambition: Hellion believed that if something threatened the structure of a world, he had both the power and the right to decide what remained when he was finished."
-    ]
-   },
-   {
-    "title": "Fifteen years, then seven",
-    "paragraphs": [
-     "Magister Evelyne Vaelmont began studying the traces of Hellion’s interventions fifteen years before his capture. Eight years later she had enough of a pattern to make a prediction, and enough evidence to persuade people from more than one reality to listen.",
-     "The Veil made the impossible conference possible. From its inner limbo there is a road, dangerous and little known, to every plane and reality. Scholars, ward-keepers, and witnesses who could never have reached one another by ordinary travel contributed fragments of the same problem. The resulting containment plan took seven years.",
-     "Kalvatar was not chosen because Hellion belonged here. It was chosen because the calculations said that, for one narrow span of time, he would be here. The coalition could not summon him. It could only build the cage where he was going to stand and hope the prediction was right.",
-     "It was."
-    ]
-   },
-   {
-    "title": "The Aegis of Seven Sentences",
-    "paragraphs": [
-     "The restraint made for Hellion is called the **Aegis of Seven Sentences**. It limits his greater power, prevents him from simply leaving Kalvatar by the means he once used, and divides much of his former celestial manifestation behind seven seals.",
-     "The Aegis does **not** make Hellion mortal. It makes mortality impossible for him to ignore. He becomes hungry. He tires. He must sleep. Cold is unpleasant, pain lingers, wounds demand time, and emotions that once passed through an existence measured in planes now remain long enough to become problems.",
-     "Guilt is new. So is loneliness. Attachment has proved inconvenient. Love, if that is what it is, remains under investigation."
-    ]
-   },
-   {
-    "title": "Restitution",
-    "paragraphs": [
-     "Destroying Hellion after the capture was considered unsafe, and indefinite containment solved nothing for the worlds he had damaged. The surviving signatories instead imposed restitution under what University records call the **Sevenfold Custody**: a compact of obligations rather than a new standing power. In Kalvatar, its daily administration falls largely to Vaelmont and the College of Wards and Thresholds.",
-     "Hellion accepted the sentence. That matters. An acknowledged debt has become, to him, an imperative almost as severe as the old balance he once enforced on others. He keeps the figure to the Bit, disputes every deduction, and refuses to treat a small payment as meaningless merely because the whole remains enormous.",
-     "University assignments reduce the debt fastest. Private work pays for food, rent, repairs, and whatever he can bear to put toward the principal. This is how an entity once able to cross realities at will has become available for escort work, dangerous retrievals, lifting jobs, missing livestock, and any other honest contract whose pay is not insulting.",
-     "He lives cheaply in a weather-beaten rented hut within reach of Goldwind. Hellion describes the arrangement as temporary. The roof has offered no opinion."
-    ]
-   },
-   {
-    "title": "Vaelmont",
-    "paragraphs": [
-     "Vaelmont is his jailer only in the broadest sense. She designed the pattern that caught him, still understands the Aegis better than anyone in Kalvatar, and has the authority to argue for or against changes to his restrictions. Hellion therefore considers her professionally intolerable.",
-     "He also watches her when he thinks she will not notice.",
-     "The Aegis has introduced several unfamiliar physical responses into Hellion’s existence: warmth in the face, an elevated pulse, distraction, a persistent awareness of proximity. He has variously classified these as a defect, a punitive feature, and an undocumented side effect of containment. Vaelmont has assured him, with suspicious calm, that she designed none of them."
-    ]
-   },
-   {
-    "title": "Rumors",
-    "paragraphs": [
-     "“The beautiful man in the cheap hut? He’ll split a fallen beam for four Bits and then argue with you if you try to give him five.” (a Goldwind carter)",
-     "“Vaelmont charged him for a University door he broke. He has not forgiven the door.” (a scholar of Wards and Thresholds)",
-     "“He says he is not mortal. Fine. I have seen him fall asleep over a bowl of chowder.” (a scholar-quarter tavern-keeper)"
-    ]
-   }
-  ],
-  "aliases": [],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "source": "Kalvatar Library · 175 EC",
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "evelyne-vaelmont",
-   "university",
-   "veil",
-   "goldwind",
-   "jobs-and-wages",
-   "coinage",
-   "reckoners-ledger",
-   "arcane-registry"
-  ],
-  "epigraph": {
-   "quote": "I am not mortal. The Aegis simply insists that I practice.",
-   "by": "Hellion Veyr"
-  }
- },
- {
-  "id": "evelyne-vaelmont",
-  "title": "Evelyne Vaelmont",
-  "category": "folk",
-  "region": "Central Heartland",
-  "subtitle": "Fifteen years to know where he would stand",
-  "summary": "A thirty-five-year-old Magister of Wards and Thresholds at the University of Kalvatar. Vaelmont studied Hellion Veyr for fifteen years, spent seven turning prediction into a prison, and now administers the most difficult part of his sentence: letting him live.",
-  "facts": [
-   [
-    "Age",
-    "35"
-   ],
-   [
-    "Rank",
-    "Magister"
-   ],
-   [
-    "College",
-    "Wards and Thresholds"
-   ],
-   [
-    "Second study",
-    "the Circle"
-   ],
-   [
-    "Robe",
-    "slate grey, with violet at the cuffs"
-   ],
-   [
-    "Studied Hellion",
-    "fifteen years"
-   ],
-   [
-    "Containment plan",
-    "seven years"
-   ],
-   [
-    "Current charge",
-    "the Aegis and Hellion’s Kalvatar custody"
-   ]
-  ],
-  "sections": [
-   {
-    "title": "The magister in slate",
-    "paragraphs": [
-     "Evelyne Vaelmont is a Magister of the Sylariel Institute’s College of Wards and Thresholds, with a second scholarly affiliation to the Circle. She wears slate grey with violet at the cuffs, several copper rings, and the composed expression of a woman who has already considered the three cleverest ways a conversation might become dangerous.",
-     "At thirty-five, she is elegant without softness and beautiful without seeming particularly interested in whether anyone notices. Students describe her lectures as exact, patient, and unnerving. She rarely raises her voice. She has never needed to."
-    ]
-   },
-   {
-    "title": "Fifteen years",
-    "paragraphs": [
-     "Vaelmont was twenty when she first encountered a surviving record of one of Hellion Veyr’s corrections. The account interested her because it did not read like the work of a conqueror, a god, or a monster. It read like weather with an opinion.",
-     "She began collecting other traces: sealed passages in foreign accounts, contradictory celestial descriptions, testimony carried through the Veil, and patterns in planar disturbances that seemed unrelated until Hellion appeared at the end of them. Fifteen years later, she knows more about his habits than he finds comfortable."
-    ]
-   },
-   {
-    "title": "Seven years of waiting",
-    "paragraphs": [
-     "After eight years of study, Vaelmont believed she could predict not merely what Hellion would do, but where his path would eventually cross Kalvatar. She spent the next seven years proving it.",
-     "The plan drew on the University, keepers of thresholds in Kalvatar, and scholars and witnesses from realities reachable by the perilous roads inside the Veil. They could not choose Hellion’s destination. They could only calculate it, prepare the containment lattice in advance, and wait for a being who had never learned to turn aside.",
-     "Hellion recognized the trap when he arrived.",
-     "He entered it anyway.",
-     "Vaelmont has always maintained that this was not arrogance alone. It was consistency. Hellion had spent too long behaving like a law of nature to imagine that a law of nature could be made to answer for itself."
-    ]
-   },
-   {
-    "title": "Custody, not victory",
-    "paragraphs": [
-     "Vaelmont argued against destroying Hellion after the capture. No one knew what releasing the power held inside him would do, and she regarded execution as a poor substitute for understanding. The Aegis of Seven Sentences became both restraint and experiment: enough limitation to keep Kalvatar safe, enough freedom to discover whether Hellion could become something other than a correction.",
-     "She now oversees the Kalvatar side of the Sevenfold Custody, audits changes to the Aegis, approves dangerous assignments, and receives an unreasonable number of complaints about his restitution ledger.",
-     "She also deducts damages."
-    ]
-   },
-   {
-    "title": "An inconvenient variable",
-    "paragraphs": [
-     "Vaelmont spent fifteen years studying Hellion before she ever stood in the same room with him. The records did not prepare her for the effect of his presence: the impossible composure, the golden eyes, the beauty of something built for a different order of existence, or the irritating fact that captivity has made him more interesting rather than less.",
-     "She is attracted to him. She is also his principal custodian, the architect of his restraint, and the person most qualified to identify how catastrophically complicated that makes everything. Vaelmont therefore treats the matter with the disciplined attention she gives all dangerous phenomena.",
-     "Hellion, meanwhile, has concluded that whatever happens to his pulse when she steps too close is probably part of his sentence.",
-     "Vaelmont has not corrected him."
-    ]
-   },
-   {
-    "title": "Rumors",
-    "paragraphs": [
-     "“Magister Vaelmont has two ledgers on her desk: University business and Veyr’s debt. He checks the second before he says good morning.” (a first-year of the Institute)",
-     "“She spent seven years building a trap for him and fifteen years studying him. If you think she stopped studying after he was caught, you have never met a scholar.” (a Circle magister)",
-     "“73 Anchors for a door. Veyr called it extortion. Vaelmont called it warded mahogany.” (a University carpenter)"
-    ]
-   }
-  ],
-  "aliases": [
-   "Magister Vaelmont"
-  ],
-  "dossier": {
-   "format": "character-v1",
-   "status": "source-limited"
-  },
-  "source": "Kalvatar Library · 175 EC",
-  "translations": {
-   "es": "complete"
-  },
-  "related": [
-   "hellion-veyr",
-   "university",
-   "veil",
-   "arcane-registry",
-   "goldwind",
-   "jobs-and-wages"
-  ],
-  "epigraph": {
-   "quote": "I did not need to know whether I could overpower him. I needed to know where he would stand.",
-   "by": "Evelyne Vaelmont"
   }
  }
 ]

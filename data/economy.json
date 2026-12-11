@@ -20680,6 +20680,36 @@
    "ref": "faction-standing#/sections/6/list/1"
   },
   {
+   "entry": "hellion-veyr",
+   "kind": "rumor",
+   "text": {
+    "en": "He’ll split a fallen beam for four Bits and then argue with you if you try to give him five.” (a Goldwind carter)",
+    "es": "Te parte una viga caída por cuatro Olas y luego discute si intentas darle cinco.” (un carretero de Ventoro)"
+   },
+   "bits": [
+    [
+     4,
+     4
+    ]
+   ],
+   "ref": "hellion-veyr#/sections/6/paragraphs/0"
+  },
+  {
+   "entry": "evelyne-vaelmont",
+   "kind": "rumor",
+   "text": {
+    "en": "“73 Anchors for a door.",
+    "es": "“73 Anclas por una puerta."
+   },
+   "bits": [
+    [
+     7300,
+     7300
+    ]
+   ],
+   "ref": "evelyne-vaelmont#/sections/5/paragraphs/2"
+  },
+  {
    "entry": "kohr-imperium",
    "kind": "documented",
    "text": {
@@ -20847,36 +20877,6 @@
     ]
    ],
    "ref": "spire-floor#/sections/2/list/1"
-  },
-  {
-   "entry": "hellion-veyr",
-   "kind": "rumor",
-   "text": {
-    "en": "He’ll split a fallen beam for four Bits and then argue with you if you try to give him five.” (a Goldwind carter)",
-    "es": "Te parte una viga caída por cuatro Olas y luego discute si intentas darle cinco.” (un carretero de Ventoro)"
-   },
-   "bits": [
-    [
-     4,
-     4
-    ]
-   ],
-   "ref": "hellion-veyr#/sections/6/paragraphs/0"
-  },
-  {
-   "entry": "evelyne-vaelmont",
-   "kind": "rumor",
-   "text": {
-    "en": "“73 Anchors for a door.",
-    "es": "“73 Anclas por una puerta."
-   },
-   "bits": [
-    [
-     7300,
-     7300
-    ]
-   ],
-   "ref": "evelyne-vaelmont#/sections/5/paragraphs/2"
   }
  ],
  "pay": [

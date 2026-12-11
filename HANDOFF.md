@@ -21,6 +21,17 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11 (late afternoon), Flare — Storm NPC fixes; Nova's new pages carried into the library
+
+- **Kafeii's corrections to the Year of the Storm NPC set:** `edrin-ashkar` is now `edrin` ("Edrin", alias "Old Ed"): the surname gave away a reveal the campaign keeps for later. `tavi-vaelor-ashkar` and `elara-vaelor-ashkar` are now `tavi` ("Tavi", alias "Tavian") and `elara`: "Vaelor" pointed at the twins' blood. Old share pages removed, new ones written.
+- **For Nova:** PR #19 (`nova/yots-npc-portraits`) uses the old ids. Please key the portraits to `edrin`, `tavi` and `elara`.
+- **Carried into the library**, so a library rebuild keeps them: the fifteen Storm NPC pages (`new_entries_45.json`, `entries_es/batch_172.py`), Hellion Veyr and Evelyne Vaelmont (`new_entries_46.json`, `batch_173.py`) and the tale *Seventy-Three Anchors* (`base/library.json`). The rebuild matches `main` except:
+  - one em dash in Hellion's summary, now a colon (house style);
+  - in Spanish, the pipeline's usual name pairs: Greyhook is Garfiogrís, "House Merrow" is Casa Merrow;
+  - Old Harl's nickname is "el Ancla" and his tavern "La Rata Ahogada".
+- **For Nova:** pages written straight into `entries.json` vanish at the next library build unless they are carried. Tell me when you add some, and I will carry them the same day.
+- Cache: `entries.json?v=97`, Spanish data `'100'`, `app.js?v=223`, `pack2.js?v=107`. `data/` rebuilt. All twelve checks pass. Edrin, Tavi, Elara, Old Harl and Hellion were checked at 390 and 1280: no errors, no horizontal scroll.
+
 ## 2026-12-11, Nova — Campaigns round two live
 
 - The live Campaigns host runs Site version 107 from GitHub `ddf071d` and
