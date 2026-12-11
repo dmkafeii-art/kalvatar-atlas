@@ -1,5 +1,16 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-11, Nova — Hellion Veyr and Evelyne Vaelmont
+
+- Added bilingual public Atlas entries for **Hellion Veyr** and **Magister Evelyne Vaelmont**. Hellion is explicitly extraplanar and only **Angelus-equivalent** as a University power classification, not one of Kalvatar's Angelus.
+- Grounded the capture in existing canon: Vaelmont is a 35-year-old Magister of **Wards and Thresholds** with a second Circle affiliation; she studied Hellion for fifteen years, spent seven preparing the containment, and used the Veil's interior roads to coordinate testimony and expertise from more than one reality. Kalvatar was the predicted crossing point, not Hellion's home or chosen destination.
+- The **Aegis of Seven Sentences** does not make Hellion mortal. It restricts his greater power and forces him to experience hunger, sleep, pain, cold, guilt, attachment and other mortal conditions. The surviving compact is called the **Sevenfold Custody**; it is a one-off custodial agreement, not a new standing faction.
+- Restitution now follows the published economy. The Library story gives Hellion a remaining balance of **2,147 Orsals, 8 Anchors, 3 Tides and 6 Bits**; one Orsal is roughly a laborer's yearly pay. His cheap rented hut and tiny paid errands therefore matter without making the debt meaningless.
+- Added the 1,662-word Library reading edition **Seventy-Three Anchors**, including the warded-mahogany door deduction, the seven-year trap, Hellion's odd-job notices, and the first explicit signs of mutual attraction between Hellion and Vaelmont. Spanish Library translation remains pending, matching the existing Library works.
+- Added EN/ES share pages for both entries and bumped Atlas, Spanish-data and Library cache versions. No portraits were wired yet: Hellion's conversation references and a future Vaelmont portrait need a separate binary-art pass.
+- Validation on the branch: 659 entries, EN/ES section parity for both new entries, all related/cast/Library required-entry ids resolve, no duplicate ids, four share pages present. The Library accepts arbitrary kind labels, so **Tales from Kalvatar** works without renderer changes.
+- Work branch: `nova/hellion-vaelmont`.
+
 ## 2026-12-11, Nova — Year of the Storm public NPC set
 
 - Added 15 spoiler-light public Atlas entries in EN/ES for Renna Quill, Elara, Tavi, Nell Merrow, Edrin Ashkar, Pip, Captain Ottilie Brask, Old Harl, Sergeant Dace, Tamsin Reyle, Orla Dane, Mara Venn, Sabine Holt, Ser Lucan Pomfrey and the Greyhook goat. Rovan Ashkar keeps his existing public entry.
