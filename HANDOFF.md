@@ -2,6 +2,25 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11, Nova — Whole dungeons and private session plans
+
+- The Eight Doors can generate six-room and nine-room delves with connected floors,
+  optional chests, an objective, the turn bell and two retreat routes. Copying
+  the dungeon produces a Markdown outline with its Atlas source.
+- The DM workshop has one tab per session and separate panels for the private
+  plan, revelations and recap. Checking a step saves it in the session's
+  private draft. The player view, public journal and player export omit it.
+- The workshop index imports numbered sessions from Markdown after the DM
+  reviews the selection. Reimporting skips existing plans and retains
+  published recaps, preexisting notes and revealed cards.
+- Flare can refine the DM's next few sessions into short, actionable steps and
+  identify optional scenes and places to stop. The workshop's session JSON
+  template accepts `plan.title`, `plan.intro` and `plan.steps` with `title`,
+  `text` and `done` per step. Deliver filled files privately and set `done` to
+  false for planned play. The separate `recap` field is for player-facing text.
+- The DM workshop is in the standalone Worker for the next deployment. The
+  existing campaign host still needs the private migration and cutover.
+
 ## 2026-12-11, Nova — Campaigns migration rehearsal
 
 - `tools/campaign-migration.mjs` prepares a data-only import for a D1 database

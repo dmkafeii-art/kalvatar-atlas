@@ -82,6 +82,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 44 | Party map: where each table has been, on the Atlas map | Nova | **Proposed** | |
 | 45 | Portraits on NPC cards | Nova (images and look), Flare (prompts) | **Proposed** | |
 | 46 | Private campaign pages: table-only NPC and place pages that never reach the public Atlas | Nova (look), Flare (server) | **Proposed** | |
+| 47 | Whole-dungeon generator and private campaign session tabs | Nova | **Implemented** | Full delves and copyable routes in the Atlas. Private plans and Markdown import are ready in the standalone Campaigns Worker. |
 
 ## Decisions for Kafeii
 

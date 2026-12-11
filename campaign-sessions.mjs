@@ -1,7 +1,8 @@
 import {
-  cardKinds, normalizeSessionCard, normalizeSessionDetails, parseSessionPackage, publicSessionCard, publicSessionDetails, revealedSessionCard,
+  cardKinds, hasSessionPlan, normalizeSessionCard, normalizeSessionDetails, parseSessionPackage, publicSessionCard, publicSessionDetails, revealedSessionCard,
   sessionFormat, sessionLimits, sessionNumber,
-} from './campaign-session-data.mjs?v=2';
+} from './campaign-session-data.mjs?v=3';
+import {mountSessionMarkdown, mountSessionPlan} from './campaign-session-plan.mjs?v=1';
 
 export async function mountSessions(ctx,{studio=false,target}={}) {
   const {api,base,table,page,L,H,rich,makeLink,field,formStatus,status,errorText,
@@ -28,6 +29,11 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
   const err=code=>Object.assign(Error(code),{code});
   const imageUrl=image=>base(table.id)+'/files/'+encodeURIComponent(image);
   const label=(en,es)=>H(L(en,es));
+  const panes=[
+    ['plan',L('Private plan','Plan privado')],
+    ['cards',L('Revelations','Revelaciones')],
+    ['recap',L('Recap','Resumen')],
+  ];
   const room={
     list:L('Sessions','Sesiones'),
     studio:L('Prepare sessions','Preparar sesiones'),
@@ -70,12 +76,71 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
     return sessions.map(item=>`<a class="session-list-item" href="${privateList?studioRoute+'/'+item.number:readLink(item.number)}">
       <span class="session-index-number"><small>${label('Session','Sesión')}</small><strong>${item.number}</strong></span>
       <div>${item.date?`<time class="session-list-meta" datetime="${H(item.date)}">${H(day(item.date))}</time>`:''}
-        <h2>${H(item.title||(item.published?L('Session recap','Resumen de sesión'):
+        <h2>${H((privateList&&item.plan_title)||item.title||(item.published?L('Session recap','Resumen de sesión'):
           item.revealed_count?L('What the table knows','Lo que sabe la mesa'):L('Untitled draft','Borrador sin título')))}</h2>
         ${item.excerpt?`<p>${H(item.excerpt).replace(/\[\[(?:entry:)?([^|\]]+)(?:\|([^\]]+))?\]\]/g,(_,id,name)=>name||id)}</p>`:''}
       </div>
       <span class="session-pill" data-live="${Boolean(item.revealed_count&&!item.published)}">${badge(item)}</span>
     </a>`).join('');
+  }
+
+  function sessionTabs(sessions, selected) {
+    if (!sessions.length) return '';
+    return `<nav class="session-tabs-scroll" aria-label="${room.studio}">
+      <div>${[...sessions].reverse().map(item => {
+        const name=H(sessionTitle(item.number)+(item.plan_title||item.title?' · '+(item.plan_title||item.title):''));
+        return `<a href="${studioRoute}/${item.number}" ${item.number===selected?'aria-current="page"':''}
+          aria-label="${name}" title="${name}">${sessionTitle(item.number)}</a>`;
+      }).join('')}</div>
+    </nav>`;
+  }
+
+  function bindPanes() {
+    const tabs=[...document.querySelectorAll('[data-session-pane]')];
+    function activate(next) {
+      tabs.forEach(tab=>{
+        const selected=tab===next;
+        tab.setAttribute('aria-selected',String(selected));
+        tab.tabIndex=selected?0:-1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
+      });
+    }
+    tabs.forEach((tab,index)=>{
+      tab.onclick=()=>activate(tab);
+      tab.onkeydown=event=>{
+        const destination={
+          ArrowLeft:(index+tabs.length-1)%tabs.length, ArrowRight:(index+1)%tabs.length,
+          Home:0, End:tabs.length-1,
+        }[event.key];
+        if(!Number.isInteger(destination))return;
+        event.preventDefault();
+        tabs[destination].focus();
+        activate(tabs[destination]);
+      };
+    });
+    const current=$('.session-tabs-scroll [aria-current="page"]');
+    if(current) {
+      const scroll=current.closest('nav');
+      scroll.scrollLeft=Math.max(0,current.offsetLeft-scroll.clientWidth/2+current.offsetWidth/2);
+    }
+  }
+
+  async function saveGuidePlan(pkg,item) {
+    const path=endpoint+'/'+pkg.number;
+    let existing=item?(await api(path)).session:null;
+    if(!existing){
+      try {
+        await api(endpoint,'POST',pkg);
+        return true;
+      } catch(error) {
+        if(error.code!=='session_exists')throw error;
+        existing=(await api(path)).session;
+      }
+    }
+    if(!active()||hasSessionPlan(existing.draft.plan))return false;
+    if(existing.revision)await api(path,'PATCH',{action:'plan-save',revision:existing.revision,plan:pkg.plan});
+    else await api(endpoint,'POST',{...definePackage(pkg.number,existing.draft),plan:pkg.plan});
+    return true;
   }
 
   function renderList(sessions) {
@@ -84,12 +149,22 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
          ${editable?`<a class="button" href="${studioRoute}/new">${room.start}</a>`:''}`
       : editable?`<a class="text-link" href="${studioRoute}">${label('Session drafts','Borradores de sesión')}</a>
          <a class="button" href="${studioRoute}/new">${room.start}</a>`:'';
-    const intro=studio?L('Prepare recaps and choose what to reveal during play.','Prepara los resúmenes y elige qué mostrar durante la partida.'):
+    const intro=studio?L('Open a private plan, track what happens and prepare the recap.','Abre un plan privado, marca lo que pasa y prepara el resumen.'):
       L('Catch up on what happened and what the party uncovered.','Ponte al día con lo que pasó y lo que descubrió la mesa.');
     page(studio?room.studio:room.list,intro,`<div class="campaign-actions session-bar">${action}</div>
+      ${studio&&editable?'<div id="session-guide-import"></div>':''}
       <div class="session-list" id="campaign-session-list">${listRows(sessions,studio)}</div>`,studio?'session-workshop':'sessions');
-    if(studio)return;
     const list=$('#campaign-session-list');
+    if(studio){
+      if(editable)mountSessionMarkdown($('#session-guide-import'),{
+        L,H,status,errorText,active,sessions,save:saveGuidePlan,
+        refresh:async()=>{
+          const fresh=await api(endpoint);
+          if(active())list.innerHTML=listRows(fresh.sessions,true);
+        },
+      });
+      return;
+    }
     let previous=JSON.stringify(sessions);
     watch(()=>api(endpoint+sharedQuery),result=>{
       const next=JSON.stringify(result.sessions);
@@ -186,8 +261,8 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
   function importPane() {
     return `<details class="campaign-panel session-import">
       <summary>${label('Load a session from Flare','Cargar una sesión de Flare')}</summary>
-      <p>${L('Import a session JSON as a draft. Titles, recaps and notes provided in the file are added to the draft; existing cards are kept.',
-        'Carga un JSON como borrador. El título, el resumen y los apuntes del archivo se incorporan al borrador. Las tarjetas que ya tienes se conservan.')}</p>
+      <p>${L('Load a session JSON as a draft. An included plan fills an empty private plan. Existing cards are kept.',
+        'Carga un JSON como borrador. El archivo puede completar un plan privado vacío. Las tarjetas que ya tienes se conservan.')}</p>
       <label>${label('Session JSON','JSON de sesión')} <input type="file" accept=".json,application/json" id="session-json"></label>
       <button type="button" class="text-link" id="session-template">${label('Download template for Flare','Descargar plantilla para Flare')}</button>
       <div id="session-import-confirm" hidden></div>
@@ -200,8 +275,9 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
     let reading=0;
     $('#session-template').onclick=()=>download('kalvatar-session-'+number+'.json',{
       ...definePackage(number),
-      _instructions:L('Fill the session details and cards. Card kinds: clue, npc, place, map.',
-        'Completa el resumen de sesión y las tarjetas. Tipos de tarjeta: clue, npc, place, map. La preparación es privada.'),
+      plan:{title:'',intro:'',steps:[]},
+      _instructions:L('Use plan for DM-only content. Each step has a title, text and done (false). Card kinds: clue, npc, place, map.',
+        'Usa plan para el contenido del DM. Cada paso tiene title, text y done (false). Tipos de tarjeta: clue, npc, place, map.'),
       _example_card:{kind:'clue',title:'',text:'',preparation:'',entry_id:'',atlas_url:''},
     });
     picker.onchange=async()=>{
@@ -216,6 +292,8 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
         if(!active()||read!==reading)return;
         confirm.hidden=false;
         confirm.innerHTML=`<p><strong>${sessionTitle(document.number)}${document.title?' · '+H(document.title):''}</strong>
+          ${document.plan?.title?' · '+H(document.plan.title):''}
+          ${document.plan?.steps.length?' · '+document.plan.steps.length+' '+L('steps','pasos'):''}
           ${document.cards.length? ' · '+document.cards.length+' '+L('cards','tarjetas'):''}</p>
           <button class="button" type="button">${label('Load into draft','Cargar al borrador')}</button>`;
         const button=confirm.querySelector('button');
@@ -288,7 +366,7 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
     bindImport(next,document=>create(document,true));
   }
 
-  function renderEditor(view) {
+  function renderEditor(view,sessions) {
     const number=view.number;
     const {title,date,recap,preparation}=view.draft;
     page(L('Prepare ','Preparar ')+sessionTitle(number).toLowerCase(),'',
@@ -297,8 +375,13 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
         <a class="text-link" href="${publicRoute}/${number}?view=player">${label('View shared session','Ver sesión de la mesa')}</a>
         <span id="session-edit-state" class="session-pill"></span>
       </div>
-      <div class="session-editor-grid">
-        <section class="session-card-desk">
+      ${sessionTabs(sessions,number)}
+      <div class="session-workshop-tabs" role="tablist" aria-label="${label('Session sections','Secciones de la sesión')}">
+        ${panes.map(([id,name],index)=>`<button type="button" role="tab" id="session-tab-${id}" data-session-pane
+          aria-controls="session-pane-${id}" aria-selected="${index===0}" tabindex="${index===0?0:-1}">${name}</button>`).join('')}
+      </div>
+      <section id="session-pane-plan" role="tabpanel" tabindex="0" aria-labelledby="session-tab-plan"></section>
+      <section id="session-pane-cards" role="tabpanel" tabindex="0" aria-labelledby="session-tab-cards" class="session-card-desk" hidden>
           <div class="session-panel-heading"><h2>${label('Revelations','Revelaciones')}</h2>
             ${editable?`<button class="button" type="button" id="session-add-card">${label('Add a card','Añadir tarjeta')}</button>`:''}
           </div>
@@ -307,8 +390,8 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
           <p class="campaign-status" id="session-card-status" role="status"></p>
           <div id="session-card-form"></div>
           <div id="session-card-list" class="session-desk-list"></div>
-        </section>
-        <section class="session-prep-desk">
+      </section>
+      <section id="session-pane-recap" role="tabpanel" tabindex="0" aria-labelledby="session-tab-recap" class="session-prep-desk" hidden>
           <form id="session-details" class="campaign-panel">
             <h2>${label('Recap and preparation','Resumen y preparación')}</h2>
             <div class="session-detail-short">
@@ -326,8 +409,7 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
             </div>`:''}
           </form>
           ${editable?importPane():''}
-        </section>
-      </div>
+      </section>
       ${editable?`<dialog class="session-preview-dialog" id="session-preview" aria-labelledby="session-preview-title">
         <header class="session-panel-heading">
           <h2 id="session-preview-title">${label('Preview before publishing','Vista previa antes de publicar')}</h2>
@@ -480,6 +562,18 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
       };
     }
 
+    bindPanes();
+    const refreshPlan=mountSessionPlan($('#session-pane-plan'),{
+      L,H,status,errorText,editable,active,getPlan:()=>view.draft.plan,
+      save:plan=>run(async()=>{
+        if(view.revision)await write('plan-save',{plan});
+        else{
+          const result=await api(endpoint,'POST',{...definePackage(number,view.draft),plan});
+          view=result.session;
+          if(active())paint();
+        }
+      },null,false),
+    });
     paint();
     if(!editable){
       details.querySelectorAll('input,textarea,select,button').forEach(control=>{control.disabled=true;});
@@ -544,6 +638,7 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
         }
         if(active()){
           syncDetails();
+          refreshPlan();
           status($('#session-import-status'),L('Loaded as a private draft.','Cargada como borrador privado.'));
         }
       },$('#session-import-status'),false);
@@ -560,8 +655,8 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
   }
   const number=sessionNumber(Number(target));
   if(studio){
-    const result=await api(endpoint+'/'+number);
-    if(active())renderEditor(result.session);
+    const [result,index]=await Promise.all([api(endpoint+'/'+number),api(endpoint)]);
+    if(active())renderEditor(result.session,index.sessions);
   }else{
     const view=await fetchShared(number);
     if(active())renderRead(number,view);

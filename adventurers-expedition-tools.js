@@ -133,7 +133,7 @@ window.KalvatarExpeditionTools=(()=>{
   const hash=location.hash;
   frame(id,`<p data-door-loading role="status">${t('Loading the delve generator…','Cargando el generador de incursiones…')}</p>`);
   const pending=document.querySelector('[data-door-loading]');
-  import('./atlas-eight-doors.mjs?v=1').then(module=>{
+  import('./atlas-eight-doors.mjs?v=2').then(module=>{
    if(pending.isConnected&&location.hash===hash)module.render(api);
   }).catch(()=>{
    if(pending.isConnected&&location.hash===hash)pending.textContent=t('The delve generator could not load. Try reloading the page.','No se pudo cargar el generador de incursiones. Recarga la página para reintentar.');

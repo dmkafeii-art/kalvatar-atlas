@@ -814,14 +814,9 @@ html[data-theme="lantern"] .campaign-room-switch[data-room="personal"]:not([aria
 .session-card-image img {display: block;width: 100%;max-height: 340px;object-fit: contain;}
 .session-desk-card .session-card-image img {max-height: 185px;}
 .campaign-space .session-muted {margin-block: 7px 14px;color: var(--muted);}
-.session-editor-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
-  align-items: start;
-  gap: clamp(15px, 3vw, 28px);
-}
 .session-card-desk, .session-prep-desk {min-width: 0;}
-.session-desk-list {display: grid;gap: 10px;}
+.session-desk-list {display: grid;grid-template-columns: repeat(auto-fit,minmax(min(100%, 250px),1fr));gap: 10px;}
+.session-card-desk .session-empty {grid-column: 1 / -1;}
 .session-card-desk .campaign-actions {margin: 12px 0 0;gap: 8px 14px;}
 .session-card-desk .campaign-actions .text-link {font-size: 14px;}
 .session-card-editor, .session-prep-desk > .campaign-panel {margin-top: 0;}
@@ -844,9 +839,6 @@ html[data-theme="lantern"] .campaign-room-switch[data-room="personal"]:not([aria
 .adventure-session-brief span {color: var(--muted);font: 14px/1.4 var(--sans);}
 .adventure-session-brief strong {font: normal 20px/1.35 var(--serif);}
 .adventure-session-index-link {display: inline-block;margin-top: 14px;}
-@media (max-width: 870px) {
-  .session-editor-grid {grid-template-columns: minmax(0, 1fr);}
-}
 @media (max-width: 570px) {
   .campaign-space:has(#session-reading) .campaign-page-header {padding-block: 0 8px;}
   .campaign-space:has(#session-reading) .campaign-page-header h1 {margin: 0 0 10px;}
@@ -970,3 +962,98 @@ html[data-theme="lantern"] .campaign-room-switch[data-room="personal"]:not([aria
 .standing-history li p { margin: .2rem 0; }
 .standing-history time { color: var(--muted); font: .75rem var(--sans); }
 #invite-result textarea { overflow-wrap: anywhere; }
+
+.session-tabs-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 0 14px;
+  padding: 4px 4px 8px;
+  scrollbar-color: var(--room-accent) transparent;
+}
+.session-tabs-scroll > div {
+  display: flex;
+  width: max-content;
+  position: relative;
+  gap: 6px;
+}
+.session-tabs-scroll a, .session-workshop-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  color: var(--room-text);
+  background: var(--room-paper);
+  border: 1px solid var(--room-border);
+  border-radius: 4px;
+  font: 600 14px/1.25 var(--sans);
+  text-decoration: none;
+}
+.session-tabs-scroll a[aria-current], .session-workshop-tabs button[aria-selected="true"] {
+  color: var(--room-accent);
+  background: var(--room-chip);
+  border-color: var(--room-accent);
+}
+.session-workshop-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.session-workshop-tabs button { cursor: pointer; }
+.session-workshop-tabs + [role="tabpanel"] { max-width: 900px; }
+.session-prep-desk { max-width: 900px; }
+.session-plan .session-panel-heading { flex-wrap: wrap; }
+.session-plan .session-panel-heading h2 { overflow-wrap: anywhere; }
+.session-plan .session-panel-heading button { min-height: 44px; }
+.session-plan .campaign-status:empty { display: none; }
+.session-plan-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.session-plan-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font: 600 14px/1.4 var(--sans);
+}
+.session-plan-progress progress {
+  width: min(100%, 12rem);
+  accent-color: var(--room-accent);
+}
+.session-plan-checklist, .session-guide-list {
+  list-style: none;
+  padding: 0;
+}
+.session-guide-list {
+  max-height: 24rem;
+  overflow: auto;
+  margin: 0;
+  padding-right: 6px;
+}
+.session-plan-checklist li, .session-guide-list li {
+  border-block-start: 1px solid var(--room-border);
+  padding: 8px 0;
+}
+.session-plan-checklist label, .session-guide-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.session-plan-checklist input, .session-guide-list input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--room-accent);
+}
+.session-plan-checklist details, .session-guide-list small { margin-inline-start: 30px; }
+.session-plan-checklist summary { cursor: pointer; min-height: 32px; }
+.session-plan-checklist :has(> input:checked) strong { color: var(--room-accent); }
+.session-plan fieldset {
+  min-inline-size: 0;
+  margin: 0 0 14px;
+  border: 1px solid var(--room-border);
+}
+.session-plan fieldset legend { padding-inline: 6px; }

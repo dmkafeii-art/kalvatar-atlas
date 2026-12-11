@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createCampaignService } from '../server/lib/campaign-service.mjs';
+import { parseSessionMarkdown } from '../campaign-session-markdown.mjs';
 import { blankAdventure } from '../campaign-adventure-data.mjs';
 import { createGoogleAuth } from '../server/google-auth.mjs';
 
@@ -213,8 +214,63 @@ const { session: draftSession } = await api(sessionsPath, linked.user, {
   },
 });
 await api(sessionPath + '?view=player', linked.user, { status: 404 });
+assert.equal(draftSession.draft.plan, undefined);
+const template = [
+  '# Introduction', 'Outside-session material',
+  '# SESSION 1', '# The sealed library', 'Private overview marker',
+  '### First scene', 'Private first scene marker',
+  '```', '# SESSION 90', '```',
+  '### Optional clue', 'Private clue marker',
+  '# SESIÓN 2 — The crossroads', 'Private crossroads marker',
+  '# 43. Appendix', 'Excluded appendix',
+].join('\r\n');
+const [firstPlan, secondPlan] = parseSessionMarkdown(template);
+assert.deepEqual([firstPlan.number,secondPlan.number],[1,2]);
+assert.equal(firstPlan.plan.steps.length,2);
+assert.ok(firstPlan.plan.steps[0].text.includes('# SESSION 90'));
+assert.equal(firstPlan.title,'');
+assert.equal(firstPlan.recap,'');
+assert.deepEqual(secondPlan.plan.steps,[{title:'The crossroads',text:'Private crossroads marker',done:false}]);
+assert.throws(()=>parseSessionMarkdown(template+'\n# Session 2: Duplicate'),{code:'invalid_session_guide'});
+
+await api(sessionPath, player.user, {
+  method:'PATCH', body:{action:'plan-save',revision:draftSession.revision,plan:firstPlan.plan}, status:403,
+});
+const {session: planned} = await api(sessionPath, linked.user, {
+  method:'PATCH', body:{action:'plan-save',revision:draftSession.revision,plan:firstPlan.plan},
+});
+assert.deepEqual(planned.draft.plan,firstPlan.plan);
+assert.equal(planned.draft.recap,draftSession.draft.recap);
+assert.deepEqual(planned.draft.cards,draftSession.draft.cards);
+assert.equal(planned.published,null);
+await api(sessionPath, player.user, {status:404});
+assert.deepEqual((await api(sessionsPath,player.user)).sessions,[]);
+assert.equal((await api(sessionsPath,linked.user)).sessions[0].plan_title,firstPlan.plan.title);
+const progress = structuredClone(firstPlan.plan);
+progress.steps[0].done = true;
+const {session: checked} = await api(sessionPath, linked.user, {
+  method:'PATCH', body:{action:'plan-save',revision:planned.revision,plan:progress},
+});
+await api(sessionPath, linked.user, {
+  method:'PATCH', body:{action:'plan-save',revision:planned.revision,plan:firstPlan.plan}, status:409,
+});
+await api(sessionPath, linked.user, {
+  method:'PATCH', body:{action:'plan-save',revision:checked.revision}, status:400,
+});
+const {session: reimported} = await api(sessionPath, linked.user, {
+  method:'PATCH', body:{action:'import',revision:checked.revision,document:firstPlan},
+});
+assert.deepEqual(reimported.draft.plan,progress);
+const {session: anotherPlan} = await api(sessionsPath, linked.user, {
+  method:'POST', body:secondPlan, status:201,
+});
+assert.deepEqual(anotherPlan.draft.plan,secondPlan.plan);
+assert.equal(anotherPlan.draft.title,'');
+await api(sessionsPath+'/2', player.user, {status:404});
+await api(publicTable+'/sessions/2', null, {status:404});
+
 const { session: revealed } = await api(sessionPath, linked.user, {
-  method: 'PATCH', body: { action: 'reveal', revision: draftSession.revision, card_id: draftSession.draft.cards[0].id },
+  method: 'PATCH', body: { action: 'reveal', revision: reimported.revision, card_id: draftSession.draft.cards[0].id },
 });
 await api(publicSessionPath, null, { status: 404 });
 const dmPlayerSession = await api(sessionPath + '?view=player', linked.user);
@@ -235,6 +291,12 @@ assert.deepEqual(publicSession.session.cards.map(card => card.title), ['Revealed
 assert.equal(Object.hasOwn(publicSession.session.cards[0], 'image_id'), false);
 assert.equal(Object.hasOwn(publicSession.session.cards[0], 'preparation'), false);
 assert.equal(Object.hasOwn(publicSession.session, 'draft'), false);
+assert.deepEqual((await api(sessionPath,linked.user)).session.draft.plan,progress);
+for (const endpoint of [sessionsPath,sessionsPath+'/1',table+'/export']) {
+  assert.doesNotMatch(JSON.stringify(await api(endpoint,player.user)), /Private (?:first|clue|overview|crossroads)|The sealed library/);
+}
+assert.doesNotMatch(JSON.stringify(publicSession), /Private (?:first|clue|overview|crossroads)|The sealed library/);
+assert.deepEqual((await api(table+'/export',linked.user)).sessions.find(s=>s.number===1).draft.plan,progress);
 
 const companyStanding = table + '/standing';
 const firstStanding = {faction_id: 'hunters', level: 15, reason: 'Saved the charter', expected_id: 0};
@@ -282,4 +344,4 @@ assert.equal((await auth.handle(device('/auth/signout', player.cookie, {
   method: 'POST', headers: { Origin: origin },
 }))).status, 303);
 assert.equal(await auth.user(device('/api/session', player.cookie)), null);
-console.log('Google sign-in with a simulated provider, session revocation, DM linking, audience previews, DM privacy, invitations, and faction standing passed.');
+console.log('Google sign-in with a simulated provider, session revocation, DM linking, audience previews, private session plans, invitations, and faction standing passed.');

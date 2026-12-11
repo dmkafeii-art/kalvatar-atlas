@@ -1,7 +1,7 @@
 import {publicAtlasEntry} from './campaign-adventure-data.mjs?v=2';
 
 export const sessionFormat = 'kalvatar-session';
-export const sessionLimits = {number: 9999, title: 150, recap: 16000, notes: 12000, detail: 4000, cards: 80, document: 130000};
+export const sessionLimits = {number: 9999, title: 150, recap: 16000, notes: 12000, detail: 4000, cards: 80, steps: 40, document: 130000};
 export const cardKinds = ['clue', 'npc', 'place', 'map'];
 
 export function invalidSession(code = 'invalid_session') {
@@ -38,6 +38,29 @@ export function normalizeSessionDetails(input) {
   };
 }
 
+export function normalizeSessionPlan(input = {}) {
+  const value = object(input);
+  const steps = value.steps ?? [];
+  if (!Array.isArray(steps) || steps.length > sessionLimits.steps) invalidSession('session_too_large');
+  return {
+    title: text(value.title ?? '', sessionLimits.title),
+    intro: text(value.intro ?? '', sessionLimits.notes),
+    steps: steps.map(step => {
+      const item = object(step);
+      if (item.done !== undefined && typeof item.done !== 'boolean') invalidSession();
+      return {
+        title: text(item.title, sessionLimits.title, true),
+        text: text(item.text ?? '', sessionLimits.detail),
+        done: item.done ?? false,
+      };
+    }),
+  };
+}
+
+export function hasSessionPlan(plan) {
+  return Boolean(plan?.title || plan?.intro || plan?.steps?.length);
+}
+
 export function normalizeSessionCard(input) {
   const value = object(input);
   const {kind} = value;
@@ -72,6 +95,8 @@ export function normalizeSessionPackage(input) {
     ...normalizeSessionDetails(value),
     cards: cards.map(normalizeSessionCard),
   };
+  const plan = normalizeSessionPlan(value.plan);
+  if (hasSessionPlan(plan)) result.plan = plan;
   checkSessionSize(result);
   return result;
 }

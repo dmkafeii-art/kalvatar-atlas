@@ -231,9 +231,12 @@ export function resolveDoorRoll(key) {
  return text ? {door, label: doorRollLabels[field], text} : null;
 }
 
-export function rollDoor(door, field, previous) {
+export function doorRollKeys(door, field) {
  const table = rollTable(door, field);
- if (!table) return null;
- const choices = table.map((_, index) => door+'/'+field+'/'+(index+1)).filter(key => key !== previous);
- return choices[Math.floor(Math.random()*choices.length)];
+ return table ? table.map((_, index) => door+'/'+field+'/'+(index+1)) : [];
+}
+
+export function rollDoor(door, field, previous) {
+ const choices = doorRollKeys(door, field).filter(key => key !== previous);
+ return choices[Math.floor(Math.random()*choices.length)] ?? null;
 }

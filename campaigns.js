@@ -23,7 +23,8 @@ window.Campaigns=(()=>{
   duplicate_session:['Use each session number only once in the recap list.','Usa cada número de sesión una sola vez en la lista de resúmenes.'],
   public_campaign_not_found:['This campaign has no public journal yet.','Esta campaña aún no tiene bitácora pública.'],
   private_guide_only:['Campaign guides belong in the private DM room.','Las guías de campaña se guardan en la sala privada del DM.'],
-  invalid_session:['Check the session number, date and card fields.','Revisa el número, la fecha y los campos de la sesión.'],
+  invalid_session:['Check the session number, date, plan and cards.','Revisa el número, la fecha, el plan y las tarjetas.'],
+  invalid_session_guide:['Use unique numbered Session headings and include a plan under each heading.','Usa encabezados de sesión con números únicos y añade el plan debajo de cada uno.'],
   invalid_session_atlas_url:['Use an entry link from the public Kalvatar Atlas.','Usa un enlace a una ficha del Atlas público de Kalvatar.'],
   invalid_session_image:['Choose an image attached to this session.','Elige una imagen adjunta a esta sesión.'],
   session_exists:['That session is already prepared. Open it from Session drafts.','Esa sesión ya está preparada. Ábrela desde Borradores de sesión.'],
@@ -31,7 +32,7 @@ window.Campaigns=(()=>{
   session_card_not_found:['That card is unavailable.','Esa tarjeta no está disponible.'],
   session_needs_recap:['Write a recap before publishing.','Escribe el resumen antes de publicarlo.'],
   session_number_mismatch:['This file belongs to a different session number.','El archivo corresponde a otro número de sesión.'],
-  session_too_large:['Shorten the session or split its cards across sessions.','Acorta la sesión o reparte las tarjetas entre sesiones.'],
+  session_too_large:['Shorten the document or split it into smaller files.','Acorta el documento o divídelo en archivos más pequeños.'],
   session_busy:['Wait for the current save to finish.','Espera a que termine el guardado en curso.'],
   save_session_first:['Save the edits in the form before loading the JSON.','Guarda los cambios del formulario antes de cargar el JSON.'],
   adventure_too_large:['This adventure exceeds the allowed size. Shorten the recaps and notes.','La aventura supera el tamaño permitido. Acorta los resúmenes y apuntes.'],
@@ -758,7 +759,7 @@ window.Campaigns=(()=>{
   }
   if(!isDm()&&(privateTabs.has(tab)||tab==='new-dm'))throw Object.assign(Error(),{code:'dm_only'});
   if(tab==='sessions'||tab==='session-workshop'){
-   const mod=await import('./campaign-sessions.mjs?v=3');
+   const mod=await import('./campaign-sessions.mjs?v=4');
    if(ticket!==serial)return;
    return mod.mountSessions({api,base:readingBase,table,page:tablePage,L,H,rich,makeLink,field,formStatus,status,errorText,
     mentionEditor,mentions,findReferences,download,canUpload:session.files_ready,

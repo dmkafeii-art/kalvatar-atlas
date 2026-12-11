@@ -1,5 +1,6 @@
 import {
-  checkSessionSize, invalidSession, normalizeSessionCard, normalizeSessionDetails, normalizeSessionPackage,
+  checkSessionSize, hasSessionPlan, invalidSession, normalizeSessionCard, normalizeSessionDetails,
+  normalizeSessionPackage, normalizeSessionPlan,
   publicSessionDetails, revealedSessionCard, sessionCardKey, sessionNumber,
 } from '../../campaign-session-data.mjs';
 
@@ -37,7 +38,8 @@ export function createCampaignSessions({one,all,readAdventure,readBody,dm,fail,j
     const earlier = await earlierRecaps(campaign);
     const conditions = privateView ? '' : ' AND (published IS NOT NULL OR json_array_length(revealed)>0)';
     const extra = privateView ? ", json_extract(draft,'$.title') AS private_title, "+
-      "json_extract(draft,'$.date') AS private_date, draft IS NOT NULL AS prepared" : '';
+      "json_extract(draft,'$.date') AS private_date, draft IS NOT NULL AS prepared, "+
+      "json_extract(draft,'$.plan.title') AS plan_title, json_type(draft,'$.plan')='object' AS planned" : '';
     const rows = await all("SELECT number, published IS NOT NULL AS has_recap," +
       " json_extract(published,'$.title') AS public_title, json_extract(published,'$.date') AS public_date," +
       " substr(json_extract(published,'$.recap'),1,190) AS excerpt, json_array_length(revealed) AS revealed_count" +
@@ -56,7 +58,7 @@ export function createCampaignSessions({one,all,readAdventure,readBody,dm,fail,j
         date:privateView ? row.private_date : visibleDate,
         excerpt:row.has_recap ? row.excerpt : fallback?.excerpt ?? '',
         published:Boolean(row.has_recap || fallback),revealed_count:row.revealed_count,
-        ...(privateView?{legacy:false,prepared:Boolean(row.prepared)}:{}),
+        ...(privateView?{legacy:false,prepared:Boolean(row.prepared),plan_title:row.plan_title,planned:Boolean(row.planned)}:{}),
       });
     }
     return [...combined.values()].sort((a,b)=>b.number-a.number);
@@ -108,6 +110,7 @@ export function createCampaignSessions({one,all,readAdventure,readBody,dm,fail,j
     const pkg = normalizeSessionPackage(body);
     const {number} = pkg;
     const draft = {...normalizeSessionDetails(pkg),cards:await addImportedCards(campaign,number,[],pkg.cards)};
+    if (pkg.plan) draft.plan = pkg.plan;
     checkSessionSize(draft);
     const row = await one('INSERT INTO campaign_sessions (campaign_id,number,draft) '+
       'SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM campaigns WHERE id=? AND archived=0) '+
@@ -132,12 +135,17 @@ export function createCampaignSessions({one,all,readAdventure,readBody,dm,fail,j
         if (!draft.recap) invalidSession('session_needs_recap');
         published = publicSessionDetails(draft,now());
       }
+    } else if (action==='plan-save') {
+      const plan = normalizeSessionPlan(body.plan ?? null);
+      if (hasSessionPlan(plan)) draft.plan = plan;
+      else delete draft.plan;
     } else if (action==='import') {
       const imported = normalizeSessionPackage(body.document);
       if (imported.number!==number) invalidSession('session_number_mismatch');
       const values = normalizeSessionDetails(imported);
       const updated = Object.fromEntries(Object.entries(values).filter(([,value])=>value));
       draft = {...draft,...updated,cards:await addImportedCards(campaign,number,draft.cards,imported.cards)};
+      if (imported.plan && !hasSessionPlan(draft.plan)) draft.plan = imported.plan;
     } else if (action==='card-save' && !body.card_id) {
       const card = normalizeSessionCard(body.card);
       await validateCard(campaign,number,card);
