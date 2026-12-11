@@ -15708,6 +15708,90 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The beautiful man in the cheap hut? He’ll split a fallen beam for four Bits and then argue with you if you try to give him five.",
+      "es": "¿El hombre hermoso de la choza barata? Te parte una viga caída por cuatro Olas y luego discute si intentas darle cinco."
+     },
+     "teller": {
+      "en": "a Goldwind carter",
+      "es": "un carretero de Ventoro"
+     },
+     "entry": "hellion-veyr",
+     "category": "folk",
+     "ref": "hellion-veyr#/sections/6/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Vaelmont charged him for a University door he broke. He has not forgiven the door.",
+      "es": "Vaelmont le cobró una puerta de la Universidad que rompió. No ha perdonado a la puerta."
+     },
+     "teller": {
+      "en": "a scholar of Wards and Thresholds",
+      "es": "un erudito de Guardas y Umbrales"
+     },
+     "entry": "hellion-veyr",
+     "category": "folk",
+     "ref": "hellion-veyr#/sections/6/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "He says he is not mortal. Fine. I have seen him fall asleep over a bowl of chowder.",
+      "es": "Dice que no es mortal. Bien. Yo lo he visto quedarse dormido sobre un tazón de sopa de pescado."
+     },
+     "teller": {
+      "en": "a scholar-quarter tavern-keeper",
+      "es": "un tabernero del barrio de los estudiosos"
+     },
+     "entry": "hellion-veyr",
+     "category": "folk",
+     "ref": "hellion-veyr#/sections/6/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Magister Vaelmont has two ledgers on her desk: University business and Veyr’s debt. He checks the second before he says good morning.",
+      "es": "La magíster Vaelmont tiene dos libros en su escritorio: asuntos de la Universidad y la deuda de Veyr. Él revisa el segundo antes de decir buenos días."
+     },
+     "teller": {
+      "en": "a first-year of the Institute",
+      "es": "un estudiante de primer año del Instituto"
+     },
+     "entry": "evelyne-vaelmont",
+     "category": "folk",
+     "ref": "evelyne-vaelmont#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She spent seven years building a trap for him and fifteen years studying him. If you think she stopped studying after he was caught, you have never met a scholar.",
+      "es": "Pasó siete años construyendo una trampa para él y quince estudiándolo. Si crees que dejó de estudiar después de capturarlo, nunca has conocido a un erudito."
+     },
+     "teller": {
+      "en": "a Circle magister",
+      "es": "un magíster del Círculo"
+     },
+     "entry": "evelyne-vaelmont",
+     "category": "folk",
+     "ref": "evelyne-vaelmont#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Seventy-three Anchors for a door. Veyr called it extortion. Vaelmont called it warded mahogany.",
+      "es": "Setenta y tres Anclas por una puerta. Veyr lo llamó extorsión. Vaelmont lo llamó caoba guardada."
+     },
+     "teller": {
+      "en": "a University carpenter",
+      "es": "un carpintero de la Universidad"
+     },
+     "entry": "evelyne-vaelmont",
+     "category": "folk",
+     "ref": "evelyne-vaelmont#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Tana Sukuun has sold a Dreadmaw to the Heartland. The buyer is a Vol Kaern agent, and the saurian is named after the Vol Kaern tower.",
       "es": "Tana Sukuun le vendió una Mandíbula Terrible al Corazón. El comprador es un agente de los Vol Kaern, y el saurio lleva el nombre de la torre de los Vol Kaern."
      },
@@ -26117,7 +26201,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 294,
+   "rumors": 300,
    "hooks": 135,
    "sea": 1,
    "contracts": 5,
