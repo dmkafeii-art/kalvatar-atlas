@@ -156,7 +156,15 @@ const table = 'campaigns/' + campaign.id;
 await api(table + '/adventure', linked.user, {
   method: 'PATCH', body: { revision: 0, publish: true, adventure: blankAdventure('Public journal') },
 });
-assert.equal((await api('public-campaigns/' + campaign.id + '/adventure')).adventure.title, 'Public journal');
+const publicTable = 'public-campaigns/' + campaign.id;
+assert.equal((await api(publicTable + '/adventure')).adventure.title, 'Public journal');
+await api(table + '/adventure', linked.user, {
+  method: 'PATCH', body: { revision: 1, publish: false, adventure: blankAdventure('DM adventure draft') },
+});
+const dmPlayerAdventure = await api(table + '/adventure?view=player', linked.user);
+assert.deepEqual(dmPlayerAdventure, await api(publicTable + '/adventure'));
+assert.equal(dmPlayerAdventure.adventure.title, 'Public journal');
+assert.equal(Object.hasOwn(dmPlayerAdventure, 'draft'), false);
 await api(table, uninvited.user, { status: 404 });
 const invite = await api(table + '/invitations', linked.user, {
   method: 'POST', body: { days: 7, max_uses: 1, recipient_email: 'player@example.test' }, status: 201,
@@ -168,6 +176,50 @@ await api('invitations/' + invite.token, player.user, { method: 'POST', body: {}
 assert.equal((await api(table, player.user)).campaign.role, 'player');
 await api(table + '/invitations', player.user, { status: 403 });
 
+const privateTopic = await api(table + '/topics', linked.user, {
+  method: 'POST', status: 201, body: {title: 'DM notebook marker', kind: 'note', visibility: 'dm', body: 'Private preparation'},
+});
+assert.equal((await api(table + '/topics/' + privateTopic.id, linked.user)).topic.visibility, 'dm');
+await api(table + '/topics/' + privateTopic.id, player.user, { status: 404 });
+await api(publicTable + '/topics/' + privateTopic.id, null, { status: 404 });
+
+const sessionsPath = table + '/sessions';
+const sessionPath = sessionsPath + '/1';
+const publicSessionPath = publicTable + '/sessions/1';
+const { session: draftSession } = await api(sessionsPath, linked.user, {
+  method: 'POST', status: 201, body: {
+    format: 'kalvatar-session', version: 1, number: 1,
+    title: 'Session recap', recap: 'Text for readers', preparation: 'DM preparation marker',
+    cards: [
+      {kind: 'clue', title: 'Revealed clue', preparation: 'DM card notes marker'},
+      {kind: 'clue', title: 'Unrevealed clue'},
+    ],
+  },
+});
+await api(sessionPath + '?view=player', linked.user, { status: 404 });
+const { session: revealed } = await api(sessionPath, linked.user, {
+  method: 'PATCH', body: { action: 'reveal', revision: draftSession.revision, card_id: draftSession.draft.cards[0].id },
+});
+await api(publicSessionPath, null, { status: 404 });
+const dmPlayerSession = await api(sessionPath + '?view=player', linked.user);
+assert.deepEqual(dmPlayerSession, await api(sessionPath, player.user));
+assert.deepEqual(dmPlayerSession.session.cards.map(card => card.title), ['Revealed clue']);
+assert.equal(Object.hasOwn(dmPlayerSession.session, 'draft'), false);
+assert.equal(Object.hasOwn(dmPlayerSession.session.cards[0], 'preparation'), false);
+
+await api(sessionPath, linked.user, {
+  method: 'PATCH', body: { action: 'publish', revision: revealed.revision, details: draftSession.draft },
+});
+const publicSession = await api(publicSessionPath);
+const sharedSession = await api(sessionPath + '?view=player', linked.user);
+assert.deepEqual(sharedSession, await api(sessionPath, player.user));
+assert.equal(publicSession.session.published.recap, 'Text for readers');
+assert.deepEqual(publicSession.session.published, sharedSession.session.published);
+assert.deepEqual(publicSession.session.cards.map(card => card.title), ['Revealed clue']);
+assert.equal(Object.hasOwn(publicSession.session.cards[0], 'image_id'), false);
+assert.equal(Object.hasOwn(publicSession.session.cards[0], 'preparation'), false);
+assert.equal(Object.hasOwn(publicSession.session, 'draft'), false);
+
 assert.equal((await auth.handle(device('/auth/signout', player.cookie))).status, 405);
 assert.equal((await auth.handle(device('/auth/signout', player.cookie, {
   method: 'POST', headers: { Origin: 'https://other.test' },
@@ -176,4 +228,4 @@ assert.equal((await auth.handle(device('/auth/signout', player.cookie, {
   method: 'POST', headers: { Origin: origin },
 }))).status, 303);
 assert.equal(await auth.user(device('/api/session', player.cookie)), null);
-console.log('Google sign-in with a simulated provider, session revocation, DM linking, public reads, and invited player access passed.');
+console.log('Google sign-in with a simulated provider, session revocation, DM linking, audience previews, DM privacy, and invited player access passed.');

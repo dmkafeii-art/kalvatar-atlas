@@ -1,20 +1,20 @@
 import {
-  cardKinds, normalizeSessionCard, normalizeSessionDetails, parseSessionPackage, publicSessionDetails, revealedSessionCard,
+  cardKinds, normalizeSessionCard, normalizeSessionDetails, parseSessionPackage, publicSessionCard, publicSessionDetails, revealedSessionCard,
   sessionFormat, sessionLimits, sessionNumber,
-} from './campaign-session-data.mjs?v=1';
+} from './campaign-session-data.mjs?v=2';
 
 export async function mountSessions(ctx,{studio=false,target}={}) {
   const {api,base,table,page,L,H,rich,makeLink,field,formStatus,status,errorText,
     mentionEditor,mentions,findReferences,download,canUpload,active,onCleanup}=ctx;
   const isDm=table.role==='dm';
   const spectator=table.role==='spectator';
-  const editable=isDm&&!table.archived;
+  const editable=isDm&&!table.archived&&!table.preview;
   const root='#table/'+table.id;
   const publicRoute=root+'/sessions';
   const studioRoute=root+'/session-workshop';
   const endpoint=base(table.id)+'/sessions';
   const sharedQuery='?view=player';
-  const readLink=number=>publicRoute+(number?'/'+number:'')+(table.publicPreview?'?view=public':'');
+  const readLink=number=>publicRoute+(number?'/'+number:'')+(table.preview?'?view='+table.preview:'');
   const $=selector=>document.querySelector(selector);
   const sessionTitle=number=>L('Session ','Sesión ')+number;
   const day=value=>value ? new Intl.DateTimeFormat(L('en','es-PA'),{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z')) : '';
@@ -294,7 +294,7 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
     page(L('Prepare ','Preparar ')+sessionTitle(number).toLowerCase(),'',
       `<div class="campaign-actions session-bar">
         <a class="text-link" href="${studioRoute}">${label('Session drafts','Borradores de sesión')}</a>
-        <a class="text-link" href="${publicRoute}/${number}">${label('View shared session','Ver sesión de la mesa')}</a>
+        <a class="text-link" href="${publicRoute}/${number}?view=player">${label('View shared session','Ver sesión de la mesa')}</a>
         <span id="session-edit-state" class="session-pill"></span>
       </div>
       <div class="session-editor-grid">
@@ -320,13 +320,26 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
               <textarea name="preparation" maxlength="${sessionLimits.notes}" rows="6">${H(preparation)}</textarea>
             </label>
             ${editable?`${formStatus()}<div class="campaign-actions">
+              <button type="button" class="text-link" id="session-preview-open">${label('Preview recap','Vista previa del resumen')}</button>
               <button type="submit" class="text-link" value="save">${label('Save draft','Guardar borrador')}</button>
               <button type="submit" class="button" value="publish">${label('Publish recap','Publicar resumen')}</button>
             </div>`:''}
           </form>
           ${editable?importPane():''}
         </section>
-      </div>`,'session-workshop');
+      </div>
+      ${editable?`<dialog class="session-preview-dialog" id="session-preview" aria-labelledby="session-preview-title">
+        <header class="session-panel-heading">
+          <h2 id="session-preview-title">${label('Preview before publishing','Vista previa antes de publicar')}</h2>
+          <form method="dialog"><button class="text-link">${label('Close preview','Cerrar vista previa')}</button></form>
+        </header>
+        <div class="campaign-actions" role="group" aria-label="${label('Journal audience','Audiencia de la bitácora')}">
+          <button type="button" class="button" data-preview-audience="player" aria-pressed="true">${label('Players','Jugadores')}</button>
+          <button type="button" class="button" data-preview-audience="public" aria-pressed="false">${label('Public readers','Público')}</button>
+        </div>
+        <p class="campaign-fine">${label('Preview of the current recap and the cards you have already revealed.','Vista del resumen actual y las tarjetas que ya revelaste.')}</p>
+        <div id="session-preview-reading"></div>
+      </dialog>`:''}`,'session-workshop');
 
     const details=$('#session-details');
     const summary=details.querySelector('[data-form-status]');
@@ -473,6 +486,25 @@ export async function mountSessions(ctx,{studio=false,target}={}) {
       return;
     }
     mentions(details);
+    const previewDialog=$('#session-preview');
+    const previewButtons=previewDialog.querySelectorAll('[data-preview-audience]');
+    let previewRecap;
+    function paintPreview(audience){
+      const cards=audience==='public'?view.cards.map(publicSessionCard):view.cards;
+      $('#session-preview-reading').innerHTML=sessionReading({published:previewRecap,cards});
+      previewButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.previewAudience===audience)));
+    }
+    $('#session-preview-open').onclick=()=>{
+      try{
+        previewRecap=publicSessionDetails(prepared());
+        if(!previewRecap.recap)throw err('session_needs_recap');
+        paintPreview('player');
+        previewDialog.showModal();
+      }catch(error){
+        status(summary,errorText(error),true);
+      }
+    };
+    previewButtons.forEach(button=>button.onclick=()=>paintPreview(button.dataset.previewAudience));
     add.onclick=()=>{if(!busy)cardEditor();};
     list.onclick=event=>{
       const button=event.target.closest('[data-session-action]');

@@ -187,11 +187,13 @@ window.Campaigns=(()=>{
    });
   };
  }
- async function openTable(c,{canReadPublicly=false,publicPreview=false}={}){
-  if(session.user&&!publicPreview){
+ async function openTable(c,{canReadPublicly,view,ticket}){
+  const preview=session.can_manage_campaigns===true?view:null;
+  if(session.user&&view!=='public'){
    try{
     const result=await api(base(c));
-    table={...result.campaign,featured_music:result.featured_music};
+    if(ticket!==serial)return;
+    table={...result.campaign,featured_music:result.featured_music,preview};
     members=result.members;
     Pack2.activateServer({...table,user_id:session.user.id});
     return;
@@ -199,8 +201,16 @@ window.Campaigns=(()=>{
     if(!canReadPublicly||error.code!=='campaign_not_found')throw error;
    }
   }
-  const {campaign}=await api(publicBase(c));
-  table={...campaign,role:'spectator',publicPreview:publicPreview&&session.can_manage_campaigns===true};
+  let campaign;
+  try{
+   ({campaign}=await api(publicBase(c)));
+  }catch(error){
+   if(preview!=='public'||error.code!=='public_campaign_not_found')throw error;
+   const {campaign:privateCampaign}=await api(base(c));
+   campaign={id:privateCampaign.id,archived:privateCampaign.archived,unpublished:true};
+  }
+  if(ticket!==serial)return;
+  table={...campaign,role:'spectator',preview};
   members=[];
   Pack2.clearServer();
  }
@@ -252,10 +262,32 @@ window.Campaigns=(()=>{
   personal:L('Only you','Solo tú'),
   'player-dm':L('Author and DM','Autor y DM'),
  })[scope];
- function tableNav(tab,{scope,mode,preview}){
+ function previewNav(tab){
   const root='#table/'+table.id;
-  const suffix=table.publicPreview?'?view=public':'';
-  const tabLink=([id,en,es])=>`<a href="${root}/${id}${suffix}" ${id===tab?'aria-current="page"':''}>${L(en,es)}</a>`;
+  const audience=L('Journal audience','Audiencia de la bitácora');
+  const target=location.hash.split('?')[0].split('/')[3];
+  const path=tab==='sessions'&&/^[1-9]\d{0,3}$/.test(target||'')?'sessions/'+target:tab;
+  const editor=tab==='sessions'?path.replace('sessions','session-workshop'):table.archived?'guide':'adventure/edit';
+  const link=(view,label)=>`<a href="${root}/${path}?view=${view}" ${table.preview===view?'aria-current="page"':''}>${label}</a>`;
+  return `<div class="campaign-room-chrome no-print">
+   <div class="campaign-room-preview">
+    <strong>${L('Journal preview','Vista previa de la bitácora')}</strong>
+    <a class="text-link" href="${root}/${editor}">${L('Back to the DM room','Volver a la Sala del DM')}</a>
+   </div>
+   <nav class="campaign-tabs" aria-label="${audience}">
+    ${link('player',L('Players','Jugadores'))}
+    ${link('public',L('Public readers','Público'))}
+   </nav>
+   <nav class="campaign-tabs" aria-label="${L('Journal sections','Secciones de la bitácora')}">
+    ${sharedTabs.slice(0,2).map(([id,en,es])=>`<a href="${root}/${id}?view=${table.preview}" ${tab===id?'aria-current="page"':''}>${L(en,es)}</a>`).join('')}
+   </nav>
+  </div>`;
+ }
+ function tableNav(tab,{scope,mode}){
+  if(table.preview)return previewNav(tab);
+  const root='#table/'+table.id;
+
+  const tabLink=([id,en,es])=>`<a href="${root}/${id}" ${id===tab?'aria-current="page"':''}>${L(en,es)}</a>`;
   const modeLink=(id,path,label,mark)=>`<a class="campaign-room-switch" data-room="${id}" href="${root}/${path}" ${id===mode?'aria-current="true"':''}>${mark}${label}</a>`;
   const title=L('Who can read this page','Quién puede leer esta página');
   if(!canPlay())return `<div class="campaign-room-chrome campaign-public-chrome no-print">
@@ -266,8 +298,7 @@ window.Campaigns=(()=>{
    </div>
    <nav class="campaign-tabs" aria-label="${L('Public journal sections','Secciones de la bitácora pública')}">
     ${sharedTabs.slice(0,2).map(tabLink).join('')}
-    ${table.publicPreview?`<a class="campaign-public-join" href="${root}/${tab}">${L('Back to my table','Volver a mi mesa')}</a>`:
-      !table.archived?`<a class="campaign-public-join" href="#use-invitation">${L('I have an invitation','Tengo una invitación')}</a>`:''}
+    ${!table.archived?`<a class="campaign-public-join" href="#use-invitation">${L('I have an invitation','Tengo una invitación')}</a>`:''}
    </nav>
   </div>`;
   return `<div class="campaign-room-chrome no-print">
@@ -278,7 +309,8 @@ window.Campaigns=(()=>{
      <span class="campaign-audience" title="${title}" aria-label="${title}: ${audience(scope)}">
       ${scope==='table'?tableMark:lockMark}<span data-campaign-audience-label>${audience(scope)}</span>
      </span>
-     ${isDm()&&!preview&&!table.archived&&tab!=='members'?`<a class="campaign-invite-action" href="${root}/members?invite=1">${L('Invite to the table','Invitar a la partida')}</a>`:''}
+     ${isDm()&&mode==='dm'?`<a class="text-link" href="${root}/${tab==='session-workshop'?'sessions':'adventure'}?view=player">${L('Preview journal','Vista previa de la bitácora')}</a>`:''}
+     ${isDm()&&!table.archived&&tab!=='members'?`<a class="campaign-invite-action" href="${root}/members?invite=1">${L('Invite to the table','Invitar a la partida')}</a>`:''}
      ${isDm()&&!table.archived? `<details class="campaign-presence" data-campaign-presence>
       <summary>${tableMark}<span>${L('Players online','Jugadores en línea')}</span><b data-viewer-count hidden></b></summary>
       <div class="campaign-presence-pop"><strong>${L('Viewing the shared table','Viendo la mesa compartida')}</strong>
@@ -288,30 +320,27 @@ window.Campaigns=(()=>{
      </details>`:''}
     </div>
    </div>
-   ${preview?`<div class="campaign-room-preview"><strong>${L('Player preview','Vista de jugador')}</strong>
-    <a class="text-link" href="${root}/${table.archived?'guide':'adventure/edit'}">${L('Back to the DM room','Volver a la Sala del DM')}</a></div>`
-    :`<nav class="campaign-room-switches" aria-label="${L('Campaign spaces','Espacios de campaña')}">
+   <nav class="campaign-room-switches" aria-label="${L('Campaign spaces','Espacios de campaña')}">
      ${modeLink('table','adventure',L('Shared table','Mesa compartida'),tableMark)}
      ${modeLink('personal','notes',L('My notes','Mis notas'),lockMark)}
      ${isDm()?modeLink('dm','guide',L('DM room','Sala del DM'),lockMark):''}
      <button class="text-link campaign-full-atlas" type="button" data-leave-reading>${L('Full atlas','Atlas completo')}</button>
     </nav>
-    ${mode==='personal'?'':`<nav class="campaign-tabs" aria-label="${L('Campaign sections','Secciones de campaña')}">${(mode==='dm'?dmTabs:sharedTabs).filter(([id])=>!table.archived||id!=='adventure/edit').map(tabLink).join('')}</nav>`}`}
+    ${mode==='personal'?'':`<nav class="campaign-tabs" aria-label="${L('Campaign sections','Secciones de campaña')}">${(mode==='dm'?dmTabs:sharedTabs).filter(([id])=>!table.archived||id!=='adventure/edit').map(tabLink).join('')}</nav>`}
    ${!isDm()&&!table.archived&&tab==='adventure'?`<p class="campaign-presence-disclosure">${L('Your DM can see when you have the shared table open.','El DM puede ver cuándo tienes abierta la mesa compartida.')}</p>`:''}
    ${table.archived?`<p class="campaign-archive-notice">${L('Archived campaign','Campaña archivada')}</p>`:''}
   </div>
-  ${!preview&&scope==='table'&&table.featured_music?`<div class="campaign-score"><span aria-hidden="true">♫</span><div>
+  ${scope==='table'&&table.featured_music?`<div class="campaign-score"><span aria-hidden="true">♫</span><div>
    <span class="eyebrow">${L('FEATURED BY THE DM','DESTACADA POR EL DM')}</span>
    <a target="_blank" rel="noopener noreferrer" href="${H(table.featured_music.url)}">${H(table.featured_music.title)}</a>
    <small>${H(table.featured_music.provider)}${table.featured_music.scene?' · '+H(table.featured_music.scene):''}</small>
   </div></div>`:''}`;
  }
- function watchPresence(scope,preview){
+ function watchPresence(scope){
   stopPresence();
-  if(!canPlay()||table.archived||(!isDm()&&scope!=='table'))return;
+  if(table.preview||!canPlay()||table.archived||(!isDm()&&scope!=='table'))return;
   const region=$('[data-campaign-presence]'),root=base(table.id)+'/presence';
   const canRead=Boolean(region);
-  if(!canRead&&preview)return;
   let alive=true,pending=false;
   const tick=async()=>{
    if(!alive||pending||document.visibilityState!=='visible')return;
@@ -346,8 +375,8 @@ window.Campaigns=(()=>{
  function tablePage(title,intro,body,tab,immersive=false,options={}){
   const mode=options.mode||(privateTabs.has(tab)?'dm':tab==='notes'?'personal':'table');
   const scope=options.scope||mode;
-  page(title,intro,body,{immersive,scope,chrome:tableNav(tab,{scope,mode,preview:options.preview})});
-  watchPresence(scope,options.preview);
+  page(title,intro,body,{immersive,scope,chrome:tableNav(tab,{scope,mode})});
+  watchPresence(scope);
  }
  const topicCard=t=>`<a class="forum-topic ${t.archived?'archived':''}" href="#thread/${table.id}/${t.id}"><div><span class="eyebrow">${t.pinned?'✦ '+L('PINNED','FIJADO')+' · ':''}${H(tag(t.visibility))}${t.session?' · '+H(t.session):''}</span><h3>${H(t.title)}</h3><p>${H(t.body.replace(/\[\[(?:entry:)?([^|\]]+)(?:\|([^\]]+))?\]\]/g,(_,id,label)=>label||byId[id]?.title||id).slice(0,190))}${t.body.length>190?'…':''}</p><span class="forum-topic-by">${H(t.author_name)} · ${date(t.updated_at)}</span></div><span class="forum-topic-replies">${t.reply_count||0}<small>${Number(t.reply_count)===1?L('reply','respuesta'):L('replies','respuestas')}</small></span></a>`;
  async function topicList(tab){topics=(await api(base(table.id)+'/topics')).topics;const title=tab==='board'?L('The table’s notes & forum','Apuntes y foro de la mesa'):tab==='dm'?L('The DM notebook','El cuaderno del DM'):L('My notes','Mis notas');const intro=tab==='board'?L('Share session notes, clues and files. Everyone at the table can read and reply.','Comparte apuntes de sesión, pistas y archivos. Toda la mesa puede leer y responder.'):tab==='dm'?L('Your DM notes and the notes players chose to share with you.','Tus notas de DM y las notas que los jugadores eligieron compartir contigo.'):(isDm()?L('Your personal notes are visible only to your account.','Solo tu cuenta puede leer tus notas personales.'):L('Keep notes for yourself or share a specific note privately with the DM.','Guarda notas para ti o comparte una nota concreta en privado con el DM.'));tablePage(title,intro,`<div class="campaign-toolbar"><label class="campaign-search-label">${L('Find a note or topic','Busca una nota o un tema')}<input id="forum-search" type="search"></label><button class="text-link" id="refresh-forum">${L('Refresh','Actualizar')} ↻</button><a class="button" href="#table/${table.id}/${tab==='board'?'new-thread':tab==='dm'?'new-dm':'new-note'}">${tab==='board'?L('New topic','Nuevo tema'):L('New note','Nueva nota')} +</a></div><label class="campaign-check-small"><input id="show-archived" type="checkbox">${L('Show archived','Mostrar archivados')}</label><div id="forum-topics"></div>`,tab);const draw=()=>{const q=fold($('#forum-search').value);const filtered=topics.filter(t=>!t.is_guide&&(tab==='board'?t.kind==='thread':tab==='dm'?t.visibility==='dm'||(t.visibility==='player-dm'&&t.author_id!==session.user.id):t.kind==='note'&&t.author_id===session.user.id&&t.visibility!=='dm')&&($('#show-archived').checked||!t.archived)&&fold(t.title+' '+t.body+' '+t.author_name+' '+t.session).includes(q));$('#forum-topics').innerHTML=filtered.map(topicCard).join('')||`<div class="campaign-empty"><p>${L('No pages here yet. Start with a first note.','Todavía no hay páginas aquí. Empieza con una primera nota.')}</p></div>`};$('#forum-search').oninput=draw;$('#show-archived').onchange=draw;$('#refresh-forum').onclick=()=>refresh();draw()}
@@ -657,26 +686,31 @@ window.Campaigns=(()=>{
   if(parts[0]==='join')return joinPage(parts[1]);
   if(parts[0]==='use-invitation')return useInvitation();
   const tab=parts[2]||'adventure';
-  const canReadPublicly=parts[0]==='table'&&(tab==='sessions'||(tab==='adventure'&&!parts[3]));
+  const legacyPreview=tab==='adventure'&&parts[3]==='player';
+  const canReadPublicly=parts[0]==='table'&&(tab==='sessions'||(tab==='adventure'&&(!parts[3]||legacyPreview)));
   const query=new URLSearchParams(location.hash.split('?')[1]||'');
   if(canReadPublicly)await getSession();
   else if(!await signed())return;
   if(ticket!==serial)return;
-  await openTable(parts[1],{canReadPublicly,publicPreview:canReadPublicly&&query.get('view')==='public'});
+  const audience=query.get('view')||(legacyPreview?'player':null);
+  const view=canReadPublicly&&['player','public'].includes(audience)?audience:null;
+  await openTable(parts[1],{canReadPublicly,view,ticket});
   if(ticket!==serial)return;
   if(parts[0]==='thread')return threadPage(parts[2],parts[3]==='edit',parts[3]==='raw');
   if(parts[0]==='character-sheet')return characterPage(parts[2],parts[3]==='edit');
+  if(table.unpublished)return tablePage(L('Public journal','Bitácora pública'),'',
+   `<div class="campaign-empty"><p>${L(...errors.public_campaign_not_found)}</p></div>`,tab);
   const readingBase=canPlay()?base:publicBase;
   if(tab==='adventure'){
-   const mod=await import('./campaign-adventure.mjs?v=5');
+   const mod=await import('./campaign-adventure.mjs?v=6');
    if(ticket!==serial)return;
    const action=parts[3];
    return mod.mount({api,base:readingBase,table,stormEdition:isStormCampaign(table),page:tablePage,L,H,date,rich,makeLink,field,formStatus,submit,status,errorText,mentionEditor,mentions,findReferences,download},
-    action==='edit',action==='player'&&isDm());
+    action==='edit');
   }
   if(!isDm()&&(privateTabs.has(tab)||tab==='new-dm'))throw Object.assign(Error(),{code:'dm_only'});
   if(tab==='sessions'||tab==='session-workshop'){
-   const mod=await import('./campaign-sessions.mjs?v=2');
+   const mod=await import('./campaign-sessions.mjs?v=3');
    if(ticket!==serial)return;
    return mod.mountSessions({api,base:readingBase,table,page:tablePage,L,H,rich,makeLink,field,formStatus,status,errorText,
     mentionEditor,mentions,findReferences,download,canUpload:session.files_ready,

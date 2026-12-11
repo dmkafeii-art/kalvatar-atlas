@@ -1,3 +1,5 @@
+import {publicSessionCard} from '../../campaign-session-data.mjs';
+
 // Public reading uses a separate projection from the members' campaign API.
 export function createPublicCampaigns({all,one,readAdventure,sessions,json,fail}) {
   const readingView = `SELECT c.id, c.archived,
@@ -32,9 +34,7 @@ export function createPublicCampaigns({all,one,readAdventure,sessions,json,fail}
     if (!/^[1-9]\d{0,3}$/.test(target)) fail(404,'session_not_found');
     const view = await sessions.getView(id,Number(target),false);
     if (!view?.published) fail(404,'session_not_found');
-    const cards = view.cards.map(({id,kind,title,text,entry_id,atlas_url,revealed_at})=>({
-      id,kind,title,text,entry_id,atlas_url,revealed_at,
-    }));
+    const cards = view.cards.map(publicSessionCard);
     return json({session:{number:view.number,published:view.published,cards}});
   }
 

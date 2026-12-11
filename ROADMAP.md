@@ -57,7 +57,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 29 | Prepare the independent Campaigns release and verify the deployment configuration | **Done — Nova** | Production config and domain cutover supported. See `server/README.md`. |
 
-| 30 | Preview the campaign journal for players and public readers from the DM room | **In progress — Nova** |
+| 30 | Preview the campaign journal for players and public readers from the DM room | **Implemented — Nova** | Journal audience views and a recap preview before publication. |
 
 ## Decisions for Kafeii
 

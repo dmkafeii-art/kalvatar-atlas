@@ -5,20 +5,20 @@ const numberAttrs = `min="1" max="${limits.session}" step="1" required`;
 const titleAttrs = `maxlength="${limits.title}"`;
 const requiredTitle = `${titleAttrs} required`;
 
-export async function mount(ctx, editing, preview = false) {
+export async function mount(ctx, editing) {
   const {
     api, base, table, page, L, H, rich, makeLink, field,
     formStatus, submit, status, errorText, mentionEditor, mentions, findReferences, download,
   } = ctx;
-  const isDm = table.role === 'dm' && !preview;
+  const isDm = table.role === 'dm' && !table.preview;
   const root = '#table/' + table.id;
-  const publicSuffix = table.publicPreview ? '?view=public' : '';
+  const previewSuffix = table.preview ? '?view=' + table.preview : '';
   const route = root + '/adventure';
   const endpoint = base(table.id) + '/adventure';
   if (editing && !isDm) throw Object.assign(Error(), {code: 'dm_only'});
   if (editing && table.archived) throw Object.assign(Error(), {code: 'campaign_archived'});
   let [state,sessionIndex] = await Promise.all([
-    api(endpoint + (preview ? '?view=player' : '')),
+    api(endpoint + (table.preview === 'player' ? '?view=player' : '')),
     editing ? null : api(base(table.id)+'/sessions?view=player').then(data=>data.sessions).catch(()=>null),
   ]);
 
@@ -61,8 +61,7 @@ export async function mount(ctx, editing, preview = false) {
     const actions = `<div class="adventure-actions">
       ${isDm && !table.archived ? `<a class="button" href="${route}/edit">${state.draft
         ? L('Edit adventure', 'Editar aventura') : L('Create or import adventure', 'Crear o cargar aventura')}</a>
-        <a class="text-link" href="${route}/player">${L('View as a player', 'Ver como jugador')}</a>
-        ${hasPublicStory?`<a class="text-link" href="${route}?view=public">${L('View public journal','Ver lectura pública')}</a>`:''}` : ''}
+        <a class="text-link" href="${route}?view=player">${L('Preview journal', 'Vista previa de la bitácora')}</a>` : ''}
       <button type="button" class="text-link" id="copy-adventure-link">${hasPublicStory?L('Copy public link','Copiar enlace público'):L('Copy campaign link','Copiar enlace de campaña')}</button>
       ${isDm && adventure && JSON.stringify(state.draft) !== JSON.stringify(adventure)
         ? `<span class="campaign-fine">${H(updateLabel())}</span>` : ''}
@@ -73,8 +72,8 @@ export async function mount(ctx, editing, preview = false) {
       <h2>${heading}</h2>${content}
     </section>`;
     const pending = message => `<p class="adventure-empty-state">${message}</p>`;
-    const sessionsLink = `<a class="text-link adventure-session-index-link" href="${root}/sessions${publicSuffix}">${L('Open the session journal','Abrir la bitácora de sesiones')}</a>`;
-    const latestSessions = sessionIndex?.slice(0,4).map(item=>`<a class="adventure-session-brief" href="${root}/sessions/${item.number}${publicSuffix}">
+    const sessionsLink = `<a class="text-link adventure-session-index-link" href="${root}/sessions${previewSuffix}">${L('Open the session journal','Abrir la bitácora de sesiones')}</a>`;
+    const latestSessions = sessionIndex?.slice(0,4).map(item=>`<a class="adventure-session-brief" href="${root}/sessions/${item.number}${previewSuffix}">
       <span>${L('Session','Sesión')} ${item.number}</span>
       <strong>${H(item.title || (item.published ? L('Read recap','Leer resumen') : L('Revelations open','Revelaciones abiertas')))}</strong>
     </a>`).join('');
@@ -119,7 +118,7 @@ export async function mount(ctx, editing, preview = false) {
       : latestSessions ? sessionSection :
         `<div class="campaign-empty"><p>${L('The adventure is awaiting publication by the DM.', 'La aventura está pendiente de publicación por el DM.')}</p>
           ${sessionsLink}</div>`;
-    page(adventure?.title || table.name, '', hero + actions + body, 'adventure', true, {preview});
+    page(adventure?.title || table.name, '', hero + actions + body, 'adventure', true);
 
     document.querySelectorAll('[data-adventure-jump]').forEach(button => {
       button.onclick = () => {
@@ -181,7 +180,6 @@ export async function mount(ctx, editing, preview = false) {
       L('Save a draft until the session, recap and clues are ready for the table.',
         'Guarda un borrador hasta que la sesión, el resumen y las pistas estén listos para la mesa.'), `
       <div class="adventure-actions">
-        <a class="text-link" href="${route}/player">${L('View as a player', 'Ver como jugador')}</a>
         <span class="visibility-badge" id="adventure-publish-state">${H(updateLabel())}</span>
       </div>
       ${notice ? `<p class="campaign-status" role="status">${H(notice)}</p>` : ''}
