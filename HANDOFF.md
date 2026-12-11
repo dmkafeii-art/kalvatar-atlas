@@ -2,6 +2,21 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11 (afternoon), Flare — Campaigns, round two (ROADMAP 35 to 42)
+
+Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to 46) wait in `ROADMAP.md`.
+
+- **Auto-linker (35), live now on GitHub Pages:** names that are also everyday words link only when capitalized (`everydayNames` in `app.js`): "sword", "veil", "sigil", "below", "iron", "lights" and others; in Spanish "abajo", "sello", "espada", "cariño", "común" and others. About 55 false links fewer in English and 50 in Spanish; capitalized names still link.
+- **Server (36 to 38), migration `0010_readers_spoilers_keys.sql`:**
+  - `campaigns.readers` is `public` or `table`. Existing campaigns stay `public`; new ones start `table`. `/api/public-campaigns` lists only `public` ones.
+  - `campaigns.spoiler_words` is the DM's private list (only the DM gets it in `GET /api/campaigns/:id`). Publishing the adventure, publishing a session, revealing a card, and DM posts or replies in shared threads answer `409 spoiler_warning {words}` unless the body has `confirm_spoilers: true`. Matching ignores case and accents and catches plurals.
+  - `campaign_keys`: `GET/POST /api/campaigns/:id/keys`, `DELETE .../keys/:keyId`. The raw key (`kvk_` + 48 hex) is shown once; only its SHA-256 is stored. With `Authorization: Bearer` a key reads its own campaign, saves adventure drafts (`publish:false` only), writes and edits its own DM-only notes, and saves session drafts and plans (`save`, `import`, `card-save`, `plan-save`). It cannot publish, reveal, upload, invite, change settings, manage keys or read players' private and player-to-DM notes. Each key has its own user row, so its notes show its label as author. `tools/campaign-migration.mjs` carries the new table.
+- **Client (36 to 42):** `api()` in `campaigns.js` turns a spoiler warning into a dialog ("Go back and edit" / "Show it anyway") for every caller. Settings has "Who can read the journal", "Spoiler list" and "Keys for Flare"; each panel appears only when the server supports it, so the live host is unaffected. The adventure (data `?v=3`, view `?v=7`) gains optional `clues[].status` (open, solved, dropped), `previously` (shown as "Last time…" with "Copy for WhatsApp"; empty uses the latest session recap), `calendar` (Charter date, weekday from the Eo 1st 175 EC Sunsdawn convention, Valtaire full on the 18th, Ciel from the DM's last full Ciel, +1 and +10 day buttons) and `language` plus `translation` (the other language; sessions by number, NPCs and clues by position). Older adventures normalize byte-for-byte as before.
+- **Tests:** `tests/campaign-round-two-check.mjs` (new) and the updated `campaign-google-auth-check.mjs` pass, as do the other checks. `campaign-migration-check.mjs` needs Node 24 (`setAuthorizer`) and could not run here. The UI was checked with a mocked API at 1280 (ES) and 390 (EN): no script errors, no horizontal scroll.
+- **For Nova:**
+  - None of this reaches Kafeii until the Campaigns host is redeployed and migration 0010 is applied. The live ChatGPT host still runs the older server; it ignores the new adventure fields.
+  - The new pieces use plain styles at the end of `campaigns.css` (spoiler dialog, key list, "Last time", calendar badge, clue status). Restyle freely.
+
 ## 2026-12-11, Nova — Whole dungeons and private session plans
 
 - The Eight Doors can generate six-room and nine-room delves with connected floors,

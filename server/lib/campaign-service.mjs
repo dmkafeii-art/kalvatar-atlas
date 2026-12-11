@@ -410,7 +410,7 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
    if(method==='PATCH'){const body=await boundedJson(request);if(body.publish!==false)fail(403,'key_cannot_publish');return saveAdventure(c,m,body)}
   }
   if(section==='sessions'&&sub!=='image'){
-   if(method==='PATCH'){const b=await request.clone().json().catch(()=>({}));if(!['save','import','card-save'].includes(b.action))fail(403,'key_cannot_publish')}
+   if(method==='PATCH'){const b=await request.clone().json().catch(()=>({}));if(!['save','import','card-save','plan-save'].includes(b.action))fail(403,'key_cannot_publish')}
    if(['GET','POST','PATCH'].includes(method))return sessions.route(request,parts.slice(3),m,()=>fail(403,'key_scope'));
   }
   if(section==='topics'&&!sub){
