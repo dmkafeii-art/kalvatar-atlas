@@ -1,4 +1,4 @@
-import {adventureLimits as limits, blankAdventure, importAdventureText, normalizeAdventure, publicAtlasEntry} from './campaign-adventure-data.mjs?v=2';
+import {adventureLimits as limits, blankAdventure, charterDay, charterIndex, charterMonths, clueStatuses, fromCharterIndex, importAdventureText, localizedAdventure, normalizeAdventure, publicAtlasEntry} from './campaign-adventure-data.mjs?v=3';
 
 const rowKinds = ['sessions', 'npcs', 'clues'];
 const numberAttrs = `min="1" max="${limits.session}" step="1" required`;
@@ -40,8 +40,47 @@ export async function mount(ctx, editing) {
     return L('Published in the journal', 'Publicada en la bitácora');
   };
 
+  function calendarText(calendar) {
+    const day = charterDay(calendar, L('en', 'es'));
+    if (!day) return '';
+    return `${day.weekday}, ${day.date} · Valtaire ${day.valtaire}` + (day.ciel ? ` · Ciel ${day.ciel}` : '');
+  }
+  function calendarLine(calendar) {
+    const text = calendarText(calendar);
+    return text ? `<p class="adventure-calendar"><span>${L('In the islands', 'En las islas')}</span> <strong>${H(text)}</strong></p>` : '';
+  }
+  function dateFields(prefix, date, label) {
+    const months = charterMonths.map((name, i) => `<option value="${i + 1}" ${date?.month === i + 1 ? 'selected' : ''}>${H(name)}</option>`).join('')
+      + `<option value="11" ${date?.month === 11 ? 'selected' : ''}>${L('Still Days', 'Días Quietos')}</option>`;
+    return `<div class="character-basic-grid adventure-calendar-row">
+      <label>${label} · ${L('day', 'día')}<input type="number" name="${prefix}day" min="1" max="36" step="1" value="${date?.day ?? ''}"></label>
+      <label>${L('Month', 'Mes')}<select name="${prefix}month"><option value="">·</option>${months}</select></label>
+      <label>${L('Year (EC)', 'Año (EC)')}<input type="number" name="${prefix}year" min="1" max="9999" step="1" value="${date?.year ?? ''}"></label>
+    </div>`;
+  }
+  function calendarFields(calendar) {
+    return `<fieldset class="adventure-editor-item" id="adventure-calendar">
+      <legend>${L('Calendar and moons (optional)', 'Calendario y lunas (opcional)')}</legend>
+      ${dateFields('cal_', calendar, L('The table’s day in the islands', 'El día de la mesa en las islas'))}
+      ${dateFields('ciel_', calendar?.ciel_full, L('Ciel was last full on', 'Ciel estuvo llena por última vez el'))}
+      <p class="campaign-fine">${L('Valtaire comes full on the 18th of every month. Ciel turns in 57 days, counted from the date above.', 'Valtaire se llena el 18 de cada mes. Ciel gira en 57 días, contados desde la fecha de arriba.')}</p>
+      <div class="campaign-actions"><button type="button" class="text-link" data-calendar-step="1">+1 ${L('day', 'día')}</button>
+      <button type="button" class="text-link" data-calendar-step="10">+10 ${L('days', 'días')}</button>
+      <span class="campaign-fine" data-calendar-preview>${H(calendarText(calendar))}</span></div>
+    </fieldset>`;
+  }
+  function readCalendar(box) {
+    const read = prefix => {
+      const values = ['year', 'month', 'day'].map(key => box.querySelector(`[name="${prefix}${key}"]`).value);
+      return values.every(Boolean) ? {year: Number(values[0]), month: Number(values[1]), day: Number(values[2])} : null;
+    };
+    const date = read('cal_');
+    return date ? {...date, ciel_full: read('ciel_')} : null;
+  }
+
   function view() {
-    const adventure = state.adventure;
+    const language = L('en', 'es');
+    const adventure = localizedAdventure(state.adventure, language);
     const currentSession = adventure?.session ?? sessionIndex?.[0]?.number;
     const hasPublicStory = adventure || sessionIndex?.some(item=>item.published);
     const premise = adventure?.premise || table.description;
@@ -56,13 +95,23 @@ export async function mount(ctx, editing) {
         ${premise ? `<p class="adventure-premise">${rich(premise)}</p>` : ''}
         ${adventure || currentSession ? `<p class="adventure-now"><span>${L('Current session', 'Sesión actual')}</span>
           <strong>${currentSession ?? L('To be confirmed', 'Por confirmar')}</strong></p>` : ''}
+        ${calendarLine(adventure?.calendar, language)}
       </div>
     </header>`;
+    const lastTime = adventure?.previously || adventure?.sessions?.[0]?.recap || '';
+    const lastTimeBox = lastTime ? `<section class="adventure-last-time" aria-labelledby="adventure-last-time-title">
+      <h2 id="adventure-last-time-title">${L('Last time…', 'La vez anterior…')}</h2>
+      <p>${rich(lastTime)}</p>
+      <button type="button" class="text-link" id="copy-last-time">${L('Copy for WhatsApp', 'Copiar para WhatsApp')}</button>
+      <span id="last-time-status" class="campaign-fine" role="status"></span>
+    </section>` : '';
+    const clueOrder = clue => clueStatuses.indexOf(clue.status || 'open');
+    const statusLabel = {open: L('Open', 'Abierta'), solved: L('Solved', 'Resuelta'), dropped: L('Dropped', 'Descartada')};
     const actions = `<div class="adventure-actions">
       ${isDm && !table.archived ? `<a class="button" href="${route}/edit">${state.draft
         ? L('Edit adventure', 'Editar aventura') : L('Create or import adventure', 'Crear o cargar aventura')}</a>
         <a class="text-link" href="${route}?view=player">${L('Preview journal', 'Vista previa de la bitácora')}</a>` : ''}
-      <button type="button" class="text-link" id="copy-adventure-link">${hasPublicStory?L('Copy public link','Copiar enlace público'):L('Copy campaign link','Copiar enlace de campaña')}</button>
+      <button type="button" class="text-link" id="copy-adventure-link">${hasPublicStory&&table.readers!=='table'?L('Copy public link','Copiar enlace público'):L('Copy campaign link','Copiar enlace de campaña')}</button>
       ${isDm && adventure && JSON.stringify(state.draft) !== JSON.stringify(adventure)
         ? `<span class="campaign-fine">${H(updateLabel())}</span>` : ''}
       <input type="text" id="adventure-link" aria-label="${L('Campaign link', 'Enlace de campaña')}" readonly hidden>
@@ -109,8 +158,8 @@ export async function mount(ctx, editing) {
           <div class="adventure-resources">
             ${section('npcs', labels.npcs, npcCards || pending(L('No NPCs published yet.', 'Todavía no hay PNJ publicados.')))}
             ${section('clues', labels.clues, adventure.clues.length
-              ? adventure.clues.map(clue => `<article class="adventure-record adventure-clue">
-                  <h3>${H(clue.title)}</h3><p>${rich(clue.text)}</p>
+              ? [...adventure.clues].sort((a, b) => clueOrder(a) - clueOrder(b)).map(clue => `<article class="adventure-record adventure-clue adventure-clue-${clue.status || 'open'}">
+                  <h3>${H(clue.title)} <span class="adventure-clue-status">${statusLabel[clue.status || 'open']}</span></h3><p>${rich(clue.text)}</p>
                 </article>`).join('')
               : pending(L('No clues published yet.', 'Todavía no hay pistas publicadas.')))}
           </div>
@@ -118,7 +167,16 @@ export async function mount(ctx, editing) {
       : latestSessions ? sessionSection :
         `<div class="campaign-empty"><p>${L('The adventure is awaiting publication by the DM.', 'La aventura está pendiente de publicación por el DM.')}</p>
           ${sessionsLink}</div>`;
-    page(adventure?.title || table.name, '', hero + actions + body, 'adventure', true);
+    page(adventure?.title || table.name, '', hero + actions + lastTimeBox + body, 'adventure', true);
+    const copyLast = document.getElementById('copy-last-time');
+    if (copyLast) copyLast.onclick = async () => {
+      const plain = value => value.replace(/\[\[(?:entry:)?([^|\]]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) => label || id);
+      const heading = '*' + (adventure.title || table.name) + '*' + (currentSession ? ' · ' + L('Session', 'Sesión') + ' ' + currentSession : '');
+      const message = heading + '\n\n' + L('Last time: ', 'La vez anterior: ') + plain(lastTime) + '\n\n' + location.origin + location.pathname + route;
+      const notice = document.getElementById('last-time-status');
+      try { await navigator.clipboard.writeText(message); status(notice, L('Copied. Paste it in the group.', 'Copiado. Pégalo en el grupo.')); }
+      catch { window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener'); }
+    };
 
     document.querySelectorAll('[data-adventure-jump]').forEach(button => {
       button.onclick = () => {
@@ -169,7 +227,8 @@ export async function mount(ctx, editing) {
         ${mentionEditor('notes', item.notes, limits.detail, L('What the table knows', 'Lo que sabe la mesa'), 3)}`;
       } else {
         fields = field('title', L('Clue title', 'Título de la pista'), item.title, 'text', requiredTitle)
-          + mentionEditor('text', item.text, limits.detail, L('Clue', 'Pista'), 3);
+          + mentionEditor('text', item.text, limits.detail, L('Clue', 'Pista'), 3)
+          + `<label>${L('Status', 'Estado')}<select name="status">${clueStatuses.map(value => `<option value="${value}" ${(item.status || 'open') === value ? 'selected' : ''}>${{open: L('Open', 'Abierta'), solved: L('Solved', 'Resuelta'), dropped: L('Dropped', 'Descartada')}[value]}</option>`).join('')}</select></label>`;
       }
       return `<fieldset class="adventure-editor-item" data-adventure-row="${kind}">${fields}
         <button type="button" class="text-link" data-remove-row>${L('Remove this item', 'Quitar esta entrada')}</button>
@@ -200,6 +259,15 @@ export async function mount(ctx, editing) {
         </div>
         <div id="adventure-premise">${mentionEditor('premise', adventure.premise, limits.premise, L('Campaign premise', 'Premisa de la campaña'), 3)}</div>
         <div id="adventure-recap">${mentionEditor('recap', adventure.recap, limits.recap, L('The story so far', 'Lo que ha pasado'), 6)}</div>
+        <div id="adventure-previously">${mentionEditor('previously', adventure.previously ?? '', limits.previously, L('Last time (a short read-aloud; empty uses the latest session recap)', 'La vez anterior (para leer en voz alta; si queda vacío, se usa el resumen de la última sesión)'), 3)}</div>
+        ${calendarFields(adventure.calendar)}
+        <fieldset class="adventure-editor-item" id="adventure-language">
+          <label>${L('Language of this text', 'Idioma de este texto')}<select name="language">
+            <option value="en" ${(adventure.language || 'en') === 'en' ? 'selected' : ''}>English</option>
+            <option value="es" ${adventure.language === 'es' ? 'selected' : ''}>Español</option></select></label>
+          ${adventure.translation ? `<p class="campaign-fine">${L('This adventure also carries a version in the other language (from Flare), shown to readers who use that language.', 'Esta aventura trae también una versión en el otro idioma (de Flare), que ven quienes leen en ese idioma.')}</p>
+          <label class="campaign-check-small"><input type="checkbox" name="drop_translation"> ${L('Remove that version', 'Quitar esa versión')}</label>` : ''}
+        </fieldset>
         ${rowKinds.map(kind => `<section class="adventure-editor-section">
           <h2>${labels[kind]}</h2>
           <div data-adventure-items="${kind}">${adventure[kind].map(item => row(kind, item)).join('')}</div>
@@ -208,7 +276,7 @@ export async function mount(ctx, editing) {
         ${formStatus()}
         <div class="campaign-actions">
           <button type="submit" class="button" value="draft">${L('Save draft', 'Guardar borrador')}</button>
-          <button type="submit" class="button" value="publish">${L('Publish in the public journal', 'Publicar en la bitácora pública')}</button>
+          <button type="submit" class="button" value="publish">${table.readers === 'table' ? L('Publish for the table', 'Publicar para la mesa') : L('Publish in the public journal', 'Publicar en la bitácora pública')}</button>
           <a class="text-link" href="${route}">${L('View adventure', 'Ver aventura')} →</a>
         </div>
       </form>`, 'adventure/edit');
@@ -234,9 +302,21 @@ export async function mount(ctx, editing) {
         npcs: rows('npcs', item => ({
           name: input(item, 'name'), notes: input(item, 'notes'), entry_id: input(item, 'entry_id'), atlas_url: input(item, 'atlas_url'),
         })),
-        clues: rows('clues', item => ({title: input(item, 'title'), text: input(item, 'text')})),
+        clues: rows('clues', item => ({title: input(item, 'title'), text: input(item, 'text'), status: input(item, 'status')})),
+        previously: input(form.querySelector('#adventure-previously'), 'previously'),
+        calendar: readCalendar(form.querySelector('#adventure-calendar')),
+        language: input(form.querySelector('#adventure-language'), 'language'),
+        translation: form.querySelector('[name="drop_translation"]')?.checked ? null : adventure.translation ?? null,
       };
     }
+    form.querySelectorAll('[data-calendar-step]').forEach(button => button.onclick = () => {
+      const box = form.querySelector('#adventure-calendar');
+      const current = readCalendar(box);
+      if (!current) return;
+      const next = fromCharterIndex(charterIndex(current) + Number(button.dataset.calendarStep));
+      for (const key of ['year', 'month', 'day']) box.querySelector(`[name="cal_${key}"]`).value = next[key];
+      box.querySelector('[data-calendar-preview]').textContent = calendarText(readCalendar(box));
+    });
     form.addEventListener('click', event => {
       const remove = event.target.closest('[data-remove-row]');
       if (remove) {

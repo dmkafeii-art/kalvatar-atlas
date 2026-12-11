@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createCampaignService, spoilerHits } from '../server/lib/campaign-service.mjs';
-import { blankAdventure } from '../campaign-adventure-data.mjs';
+import { blankAdventure, charterDay, charterIndex, fromCharterIndex, localizedAdventure, normalizeAdventure } from '../campaign-adventure-data.mjs';
 
 const sql = new DatabaseSync(':memory:');
 sql.exec('PRAGMA foreign_keys = ON');
@@ -131,4 +131,21 @@ await api(table + '/keys/' + created.id, dm, { method: 'DELETE' });
 await api(table, null, { key, status: 401 });
 assert.ok((await api(table + '/keys', dm)).keys[0].revoked_at);
 
-console.log('Campaign readers, spoiler guard and draft-only keys passed.');
+// 4. Adventure extras: clue status, last time, calendar and moons, a version in the other language.
+const extras = normalizeAdventure({ ...blankAdventure('La Mesa'), language: 'es', previously: 'La vez anterior',
+  clues: [{ title: 'A', text: 'a' }, { title: 'B', text: 'b', status: 'solved' }],
+  calendar: { year: 175, month: 4, day: 18, ciel_full: { year: 175, month: 4, day: 18 } },
+  translation: { title: 'The Table', clues: [{ title: 'A en', text: '' }] } });
+assert.equal(Object.hasOwn(extras.clues[0], 'status'), false);
+assert.equal(extras.clues[1].status, 'solved');
+assert.deepEqual(charterDay(extras.calendar), { weekday: 'Greenday', date: 'Liora 18th, 175 EC', valtaire: 'full', ciel: 'full' });
+assert.equal(charterDay({ year: 175, month: 1, day: 1 }, 'es').weekday, 'Albasol');
+assert.deepEqual(fromCharterIndex(charterIndex({ year: 176, month: 11, day: 3 })), { year: 176, month: 11, day: 3 });
+assert.equal(localizedAdventure(extras, 'en').title, 'The Table');
+assert.equal(localizedAdventure(extras, 'en').clues[0].text, 'a');
+assert.equal(localizedAdventure(extras, 'es').title, 'La Mesa');
+assert.deepEqual(normalizeAdventure(blankAdventure('Old')), blankAdventure('Old'));
+assert.throws(() => normalizeAdventure({ ...blankAdventure('X'), calendar: { year: 175, month: 11, day: 6 } }));
+assert.throws(() => normalizeAdventure({ ...blankAdventure('X'), clues: [{ title: 'c', text: 't', status: 'maybe' }] }));
+
+console.log('Campaign readers, spoiler guard, draft-only keys and adventure extras passed.');

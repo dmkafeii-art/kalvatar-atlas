@@ -1057,3 +1057,27 @@ html[data-theme="lantern"] .campaign-room-switch[data-room="personal"]:not([aria
   border: 1px solid var(--room-border);
 }
 .session-plan fieldset legend { padding-inline: 6px; }
+/* Spoiler warning and Flare keys (Flare, round two; Nova may restyle) */
+.campaign-spoiler-dialog{border:none;padding:0;background:transparent;max-width:min(32rem,calc(100vw - 2rem))}
+.campaign-spoiler-dialog::backdrop{background:rgb(0 0 0 / .45)}
+.campaign-spoiler-dialog .campaign-panel{margin:0}
+.campaign-spoiler-dialog ul{margin:.5rem 0 1rem;padding-left:1.2rem}
+.campaign-key-list{list-style:none;padding:0;margin:0 0 1rem}
+.campaign-key-list li{padding:.35rem 0;border-bottom:1px solid var(--line)}
+#campaign-key-value{width:min(100%,34rem);font-family:var(--mono)}
+#campaign-readers label{display:block;margin:.3rem 0}
+/* Last time, calendar and clue status (Flare, round two; Nova may restyle) */
+.adventure-calendar{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:8px 14px;border:1px solid #d1b27c65;border-radius:3px;background:#102029c7;margin:12px 0 0}
+.adventure-calendar span{color:#d5dfe0;font:13px/1.5 var(--sans)}
+.adventure-calendar strong{color:#f4d69a;font:17px/1.35 var(--serif);font-weight:400}
+.adventure-last-time{margin:24px 0;padding:22px 26px;border-left:3px solid var(--gold);background:var(--white);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.adventure-last-time h2{margin:0 0 8px;font-size:22px}
+.adventure-last-time p{margin:0 0 10px}
+.adventure-clue-status{display:inline-block;margin-left:.5rem;padding:1px 9px;border:1px solid var(--line);border-radius:20px;font:11px/1.7 var(--sans);color:var(--gold);vertical-align:middle}
+.adventure-clue-solved,.adventure-clue-dropped{opacity:.68}
+.adventure-clue-dropped h3{text-decoration:line-through;text-decoration-thickness:1px}
+.adventure-calendar-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+#adventure-calendar legend{font:12px/1.6 var(--sans);color:var(--muted)}
+@media (max-width:600px){.adventure-calendar-row{grid-template-columns:1fr}}
+.campaign-spoiler-dialog h2{font:normal 26px/1.3 var(--serif);margin:0 0 12px}
+.campaign-spoiler-dialog p,.campaign-spoiler-dialog li{font:17px/1.7 var(--serif)}
