@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-11, Nova — Year of the Storm public NPC set
+
+- Added 15 spoiler-light public Atlas entries in EN/ES for Renna Quill, Elara, Tavi, Nell Merrow, Edrin Ashkar, Pip, Captain Ottilie Brask, Old Harl, Sergeant Dace, Tamsin Reyle, Orla Dane, Mara Venn, Sabine Holt, Ser Lucan Pomfrey and the Greyhook goat. Rovan Ashkar keeps his existing public entry.
+- Generated the matching English and Spanish share pages and bumped the entries cache query to v95.
+- Public copy deliberately omits campaign secrets: Tamsin's Council role, Orla's conspiracy involvement, the twins' bloodline/parentage, and Harl's private tragedy are not exposed.
+- Kafeii approved/generated portraits for this set. The conversation image files cannot currently be passed as binary bytes into the connected GitHub API, so no nonexistent asset paths are referenced on main. The portrait files are prepared locally for `assets/folk/`; task 45 stays in progress until the binary handoff is available.
+- Work branch: `nova/yots-npc-portraits`; PR #19.
+
 Update this file when you stop working. Newest first.
 
 ## 2026-12-11 (afternoon), Flare — Campaigns, round two (ROADMAP 35 to 42)
