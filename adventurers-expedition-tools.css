@@ -60,3 +60,64 @@
  .exp-plan-picker .button { justify-self: start; }
  .exp-plan-actions .adv-copy, .exp-plan-reference .adv-copy, .exp-plan-pins .adv-copy { min-height: 44px; }
 }
+
+.door-workbench {
+ display: grid;
+ grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.25fr);
+ align-items: start;
+ gap: 1rem;
+}
+.door-workbench .adv-panel { padding: clamp(1rem, 2vw, 1.5rem); }
+.door-workbench h2 { margin: 0; font: 1.65rem/1.15 var(--serif); }
+.door-reference .pack-label { margin: 0 0 1.1rem; }
+.door-reference select { width: 100%; }
+.door-summary { margin: .7rem 0 1rem; }
+.door-facts { margin: 0 0 1rem; }
+.door-facts > div {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+ gap: .5rem;
+ padding: .5rem 0;
+ border-block-end: 1px solid var(--line);
+}
+.door-facts dt { font: 600 .85rem/1.4 var(--sans); }
+.door-facts dd { margin: 0; }
+.door-links, .door-toolbar, .door-card-actions {
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: .5rem .9rem;
+}
+.door-toolbar { justify-content: space-between; }
+.door-handoff { justify-content: flex-start; }
+.door-roll-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+ gap: .75rem;
+ padding: 0;
+ list-style: none;
+ margin: .85rem 0 1rem;
+}
+.door-roll-card {
+ display: flex;
+ flex-direction: column;
+ min-width: 0;
+ padding: .9rem;
+ background: var(--paper);
+ border: 1px solid var(--line);
+ border-radius: 4px;
+}
+.door-roll-card h3 { margin: 0; font: 1.28rem/1.2 var(--serif); }
+.door-roll-card p { flex: 1; margin: .55rem 0 .9rem; }
+.door-card-actions { gap: .2rem .75rem; }
+.door-include { display: inline-flex; align-items: center; gap: .4rem; font: .82rem/1.4 var(--sans); }
+.door-include input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); }
+.door-status { margin-block: .75rem 0; }
+.door-status:empty { margin: 0; }
+.exp-door-group h4 { margin: .5rem 0; }
+.exp-door-group li p { margin: .25rem 0 .35rem; }
+@media (max-width: 850px) {
+ .door-workbench { grid-template-columns: minmax(0, 1fr); }
+ .door-workbench .adv-panel { margin: 0; }
+ .door-include, .door-card-actions button { min-height: 44px; }
+}

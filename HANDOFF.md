@@ -2,6 +2,13 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11, Nova — The Eight Doors in Adventurers
+
+- `#adventurers/eight-doors` shows the allowed door entries in Atlas order and reads their public names, summaries and facts. The eight doors each have four bilingual prompts for floors, rooms, chest finds and turn events.
+- `eight-doors-rolls.mjs` holds the table suggestions. Expeditions stores selected result identifiers in this browser, so editing tables should preserve existing result numbers. A handout can include the selected text and the link to its door.
+- The handout controls let readers remove individual suggestions. The source links follow the same discovery rules as the rest of the Atlas.
+- The repository check verifies the eight references, bilingual prompts and absence of GM secret text in the tables.
+
 ## 2026-12-11, Nova — Campaign invitations and faction standing
 
 - On mobile, the DM can copy a new invitation or use the device share menu

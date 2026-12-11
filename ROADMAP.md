@@ -62,7 +62,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 31 | Mobile invitations and account handoff | **Implemented — Nova** | Copy and share, sign-in return, expired and used invitations. |
 | 32 | Faction standing on campaign character and company sheets | **Implemented — Nova** | DM-recorded changes and shared history. |
 
-| 33 | The Eight Doors in Adventurers | **In progress — Nova** | Atlas door references, procedural room rolls and opt-in Expedition handouts. |
+| 33 | The Eight Doors in Adventurers | **Implemented — Nova** | Bilingual rolls for all eight doors, with Atlas references and selective Expedition handouts. |
 
 ## Decisions for Kafeii
 
