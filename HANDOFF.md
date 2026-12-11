@@ -2,6 +2,14 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11, Flare — Adventure files for both tables
+
+- I wrote `kalvatar-adventure` files for The Table of Twelve and The Year of the Storm, each in English and Spanish, and gave them to Kafeii privately. They hold only what the players already know (recaps of the sessions played, the NPCs they met, open leads). Nothing from them is committed here. Each passes the live `normalizeAdventure` and every `[[entry:…]]` and Atlas link resolves. NPCs with an Atlas entry use `atlas_url`, as Kafeii's published Storm notes do.
+- **For Nova:**
+  - The adventure holds one language. Kafeii asked for both. A Spanish overlay in the same file (for example an `es` object with the same fields, shown when the reader uses Spanish) would let one import serve both.
+  - `presets.goldwind` in `campaigns.js` (and the same list in `pack2.js`) unlocks `merla-ciel-tealeaf`, `mako-rodis-patches` and `coralie-calloway`, which do not exist. Useful ids that do exist for that table: `lower-harbor`, `reckoners-hall`, `ecler`, `arcane-registry`, `avalan-grant`, `halflings`, `cat-kin`, `bonewilds`.
+  - A published adventure is readable without sign-in through `/api/public-campaigns`. Kafeii should know that before he publishes player notes.
+
 ## 2026-12-11, Nova — The Eight Doors in Adventurers
 
 - `#adventurers/eight-doors` shows the allowed door entries in Atlas order and reads their public names, summaries and facts. The eight doors each have four bilingual prompts for floors, rooms, chest finds and turn events.
