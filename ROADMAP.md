@@ -80,7 +80,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 42 | Campaign calendar and moons: the table's in-game day on the Atlas calendar, with Valtaire and Ciel | Flare (data), Nova (look) | **Done — Flare** | |
 | 43 | Redeploy the live Campaigns host with the current Atlas (it serves 485 entries) | Nova | **Proposed** | Fixes missing links and refused unlocks |
 | 44 | Party map: where each table has been, on the Atlas map | Nova | **Proposed** | |
-| 45 | Portraits on NPC cards | Nova (images and look), Flare (prompts) | **Proposed** | |
+| 45 | Portraits on NPC cards | Nova (images and look), Flare (prompts) | **In progress — Nova** | Year of the Storm public NPC entries and share pages are ready in PR #19; approved portrait binaries still need a safe GitHub transfer path. |
 | 46 | Private campaign pages: table-only NPC and place pages that never reach the public Atlas | Nova (look), Flare (server) | **Proposed** | |
 | 47 | Whole-dungeon generator and private campaign session tabs | Nova | **Implemented** | Full delves and copyable routes in the Atlas. Private plans and Markdown import are ready in the standalone Campaigns Worker. |
 
