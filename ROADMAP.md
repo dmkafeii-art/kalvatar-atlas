@@ -53,7 +53,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 27 | Campaigns entry below Adventurers in the public Atlas navigation | **Done — Nova** |
 
-| 28 | Campaigns and Google sign-in in the shared GitHub repository | **Implemented in review — Nova** | The standalone server uses the current Atlas. Production deployment and campaign data migration are pending. |
+| 28 | Campaigns and Google sign-in in the shared GitHub repository | **Source and tests ready — Nova** | The standalone server uses the current Atlas. Production deployment and campaign data migration are pending. |
 
 ## Decisions for Kafeii
 

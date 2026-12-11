@@ -1,0 +1,52 @@
+name: Atlas checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Check the Atlas and campaign permissions
+        run: |
+          for check in tests/*-check.mjs; do
+            node "$check"
+          done
+      - name: Build the campaign Worker
+        run: |
+          node tools/prepare-campaign-site.mjs
+          npx --yes wrangler@4.92.0 deploy --dry-run --config server/wrangler.jsonc --outdir "$RUNNER_TEMP/kalvatar-worker-build"
+      - name: Verify the local campaign server
+        run: |
+          config=server/wrangler.jsonc
+          data="$RUNNER_TEMP/kalvatar-campaign-data"
+          log="$RUNNER_TEMP/kalvatar-campaign-worker.log"
+          npx --yes wrangler@4.92.0 d1 migrations apply DB --local --config "$config" --persist-to "$data"
+          npx --yes wrangler@4.92.0 dev --local --config "$config" --persist-to "$data" \
+            --ip 127.0.0.1 --port 8787 --inspector-port 0 \
+            --var GOOGLE_CLIENT_ID:atlas-test.apps.googleusercontent.com \
+            --var GOOGLE_CLIENT_SECRET:fixture-only >"$log" 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 1 http://127.0.0.1:8787/api/session >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          node tests/campaign-worker-smoke.mjs || { cat "$log"; exit 1; }

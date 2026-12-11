@@ -31,6 +31,10 @@ The auth test uses SQLite fixtures and a simulated Google response. It covers
 public reading, registration, session revocation, DM account linking and
 invitation-based player access.
 
+The GitHub Actions check also builds the site, applies the migrations to a
+temporary local database and starts the Worker. It checks which routes are
+public and verifies that the Google flow returns players to their invitation.
+
 ## Activate the independent site
 
 1. Set `ATLAS_ORIGIN` to the final HTTPS origin and attach that domain to the

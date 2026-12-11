@@ -11,6 +11,11 @@ Update this file when you stop working. Newest first.
 - The public journal, invitation flow, DM workspace, character tools and
   shared ledger can be developed together. See `server/README.md` for a local
   test environment and deployment.
+- Tested the standalone Worker in Chromium at 1280×800 in English and 390×844
+  in Spanish. The public adventure, invitation acceptance and access to a
+  DM-only note were verified with local fixture accounts.
+- The Atlas checks workflow runs the repository tests, packages the Worker and
+  checks the Google redirect and protected routes with local storage.
 - Production activation needs the public origin, a Google OAuth web client,
   and a private migration of the existing campaign data and uploads.
 
