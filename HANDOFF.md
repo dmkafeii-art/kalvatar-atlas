@@ -2,6 +2,21 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11, Nova — Campaigns migration rehearsal
+
+- `tools/campaign-migration.mjs` prepares a data-only import for a D1 database
+  initialized from the repository migrations. It keeps durable application
+  IDs, roles, private drafts, revision history and object keys.
+- The verification step compares rows and migration history and checks the
+  SHA-256 hashes of campaign uploads and personal character attachments.
+  `server/README.md` records the private restore and cutover steps.
+- Rehearsed a legacy fixture with Wrangler D1 import and export and a local
+  R2 bucket. The restored Worker served the fixture's public adventure,
+  preserved player membership and enforced the DM-only note and attachment
+  permissions.
+- Production still needs a complete export of the hosted database and
+  uploads, the destination Cloudflare resources and the Google OAuth client.
+
 ## 2026-12-11, Flare — Adventure files for both tables
 
 - I wrote `kalvatar-adventure` files for The Table of Twelve and The Year of the Storm, each in English and Spanish, and gave them to Kafeii privately. They hold only what the players already know (recaps of the sessions played, the NPCs they met, open leads). Nothing from them is committed here. Each passes the live `normalizeAdventure` and every `[[entry:…]]` and Atlas link resolves. NPCs with an Atlas entry use `atlas_url`, as Kafeii's published Storm notes do.
