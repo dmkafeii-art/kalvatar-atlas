@@ -35,11 +35,15 @@ window.Campaigns=(()=>{
   session_busy:['Wait for the current save to finish.','Espera a que termine el guardado en curso.'],
   save_session_first:['Save the edits in the form before loading the JSON.','Guarda los cambios del formulario antes de cargar el JSON.'],
   adventure_too_large:['This adventure exceeds the allowed size. Shorten the recaps and notes.','La aventura supera el tamaño permitido. Acorta los resúmenes y apuntes.'],
+  invitation_closed:['This invitation has been closed. Ask the DM for a new link.','Esta invitación se cerró. Pide un enlace nuevo al DM.'],
+  invitation_expired:['This invitation expired. Ask the DM for a new link.','Esta invitación venció. Pide un enlace nuevo al DM.'],
+  standing_conflict:['Standing changed. Review the current rank and submit again.','La reputación cambió. Revisa el rango actual y vuelve a guardar.'],
+  standing_unchanged:['Choose a different rank to record a change.','Elige otro rango para registrar un cambio.'],
   invalid_email:['Enter the email the player uses to sign in.','Escribe el correo con el que inicia sesión el jugador.'],
   invitation_account_mismatch:['This invitation belongs to another account. Sign in with the invited email.','Esta invitación pertenece a otra cuenta. Entra con el correo invitado.']
  });
  Object.assign(errors,{invalid_music_url:['Use an HTTPS link from Spotify, YouTube, Apple Music, SoundCloud or Bandcamp.','Usa un enlace HTTPS de Spotify, YouTube, Apple Music, SoundCloud o Bandcamp.'],music_limit:['This campaign reached its music-link limit.','Esta campaña llegó al límite de enlaces de música.']});
- function signInLink(viewer, fallback=L('Sign in with ChatGPT','Iniciar sesión con ChatGPT'), fallbackClass='button'){
+ function signInLink(viewer, fallback=L('Sign in with ChatGPT','Iniciar sesión con ChatGPT'), fallbackClass='button',changeAccount=false){
   if(viewer.auth_provider!=='google')return `<a class="${fallbackClass}" target="_top" href="${H(viewer.sign_in)}">${H(fallback)}</a>`;
   const messages={
    unavailable:L('Google sign-in is temporarily unavailable.','El acceso con Google no está disponible por ahora.'),
@@ -56,7 +60,7 @@ window.Campaigns=(()=>{
   return `<div class="google-sign-in">
    <a href="${H(viewer.sign_in)}" class="google-sign-in-button">
     <img src="https://developers.google.com/static/identity/images/g-logo.png" alt="" width="18" height="18" referrerpolicy="no-referrer">
-    ${L('Continue with Google','Continuar con Google')}
+    ${changeAccount?L('Choose another Google account','Elegir otra cuenta de Google'):L('Continue with Google','Continuar con Google')}
    </a>${feedback?`<p class="campaign-status" role="status">${H(feedback)}</p>`:''}
   </div>`;
  }
@@ -86,7 +90,8 @@ window.Campaigns=(()=>{
    restricted?L('The DM’s invitation gives you access to the game.','La invitación del DM te da acceso a la partida.'):errorText(e),
    `<div class="campaign-directory-actions">
      ${restricted?`<a class="button" href="#use-invitation">${L('I have an invitation','Tengo una invitación')}</a>`:''}
-     ${e.code==='invitation_account_mismatch'&&session?signInLink(session):''}
+     ${e.code==='invitation_account_mismatch'&&session?signInLink(session,L('Use another account','Usar otra cuenta'),'button',true):''}
+     ${['invitation_invalid','invitation_closed','invitation_expired'].includes(e.code)?`<a class="button" href="#use-invitation">${L('Open another invitation','Abrir otra invitación')}</a>`:''}
      <a class="text-link" href="#campaigns">${L('Back to campaigns','Volver a Campañas')}</a>
     </div>`);
  }
@@ -245,7 +250,7 @@ window.Campaigns=(()=>{
  const sharedTabs=[
   ['adventure','Adventure','Aventura'],['sessions','Sessions','Sesiones'],['board','Forum & notes','Foro y apuntes'],
   ['ledger','Shared ledger','Registro compartido'],
-  ['characters','Characters','Personajes'],['music','Soundtrack','Banda sonora'],
+  ['characters','Characters','Personajes'],['company','Company','Compañía'],['music','Soundtrack','Banda sonora'],
   ['discoveries','Atlas references','Referencias del Atlas'],
  ];
  const dmTabs=[
@@ -590,7 +595,20 @@ window.Campaigns=(()=>{
   }});
  }
  async function characterEditor(ch=null){const s=ch?.sheet||{};tablePage(ch?L('Edit character','Editar personaje'):L('A new traveler','Un nuevo viajero'),L('Fill the sheet in your own words. These fields are editable; they do not calculate game rules.','Completa la ficha con tus palabras. Los campos son editables y no calculan reglas.'),`<form id="character-editor" class="campaign-panel">${s.builder?`<div class="builder-notice"><p>${L('Saving converts this campaign copy into a manual sheet for level advancement. Its guided version remains in history.','Guardar convierte esta copia de campaña en una ficha manual para subir de nivel. Su versión guiada queda en el historial.')}</p><label class="campaign-check-small"><input type="checkbox" required>${L('Use a manual sheet','Usar una ficha manual')}</label></div>`:''}${field('name',L('Character name','Nombre del personaje'),ch?.name||'','text','required maxlength="100"')}<div class="character-basic-grid"><label>${L('People','Pueblo')}<select name="people"><option value="">${L('Choose','Elige')}</option>${s.people&&!byId[s.people]?`<option value="${H(s.people)}" selected>${H(s.ancestry_name||s.people)}</option>`:''}${Pack2.data.tours.make_a_character.paths.map(p=>byId[p.people]).filter(Boolean).map(e=>`<option value="${e.id}" ${s.people===e.id?'selected':''}>${H(e.title)}</option>`).join('')}</select></label>${field('level',L('Level','Nivel'),s.level||1,'number','min="1" max="30" required')}</div><div class="character-fields">${sheetFields.map(([name,label],i)=>i<4?field(name,label(),s[name]||'','text','maxlength="10000"'):`<label>${label()}<textarea name="${name}" rows="${['story','equipment','features'].includes(name)?5:3}" maxlength="10000">${H(s[name]||'')}</textarea></label>`).join('')}</div>${formStatus()}<div class="campaign-actions"><button type="submit" class="button">${L('Save character online','Guardar personaje en línea')} →</button><a class="text-link" href="${ch?'#character-sheet/'+table.id+'/'+ch.id:'#table/'+table.id+'/characters'}">${L('Back','Volver')}</a></div></form>`,'characters');const form=$('#character-editor'),key=draftKey('character',ch?.id||'new');drafts(form,key,ch?.version||0);form.onsubmit=e=>{e.preventDefault();submit(form,async()=>{const f=new FormData(form),sheet={ruleset:s.ruleset||s.builder?.ruleset||'2014',people:f.get('people'),level:Number(f.get('level')),...Object.fromEntries(sheetFields.map(([k])=>[k,f.get(k)||'']))};const result=await api(base(table.id)+'/characters'+(ch?'/'+ch.id:''),ch?'PATCH':'POST',{name:f.get('name'),sheet,...(ch?{version:ch.version}:{})});try{localStorage.removeItem(key)}catch{}location.hash='character-sheet/'+table.id+'/'+(ch?.id||result.id)})}}
- async function characterPage(id,edit){const response=await api(base(table.id)+'/characters/'+id),ch=response.character,s=ch.sheet;if(edit){if(!ch.can_edit){const e=Error();e.code='author_only';throw e}location.hash='manual-character/campaign/'+table.id+'/'+id;return}tablePage(ch.name,L('A character of this company.','Un personaje de esta compañía.'),`<article id="print-character" class="campaign-paper character-sheet"><header class="character-sheet-header">${ch.portrait_id?`<img class="character-portrait" src="${base(table.id)+'/files/'+ch.portrait_id}" alt="${H(ch.name)}">`:''}<div><p class="eyebrow">${H(table.name)}</p><h2>${H(ch.name)}</h2><p>${(byId[s.people]?makeLink(s.people):H(s.ancestry_name||s.people))} · ${s.ruleset==='2024'?'2024':'Legacy (2014)'} · ${L('Level','Nivel')} ${s.level||1}</p><p>${H(s.class||'')}</p><p class="campaign-byline">${H(ch.owner_name)} · ${L('version','versión')} ${ch.version}</p></div></header><div class="campaign-actions no-print">${ch.can_edit&&!table.archived?`${s.builder?`<a class="button" href="#advance-character/${table.id}/${id}">${L('Level up / guided choices','Subir de nivel / elecciones guiadas')} ↗</a>`:''}<a class="text-link" href="#manual-character/campaign/${table.id}/${id}">${L('Edit sheet','Editar ficha')} ✎</a><button class="text-link" id="archive-character">${ch.archived?L('Restore character','Restaurar personaje'):L('Archive character','Archivar personaje')}</button>`:''}${ch.owner_id===session.user.id?`<button class="text-link" id="character-to-library">${L('Copy to my character library','Copiar a mis personajes')}</button>`:''}<button class="text-link" id="character-export">${L('Export JSON','Exportar JSON')}</button><button class="text-link" id="character-print">${L('Print / PDF','Imprimir / PDF')}</button><button class="text-link" id="character-history">${L('History','Historial')}</button></div>${s.builderReview&&s.builderReview!=='ready'?`<p class="builder-notice">${s.builderReview==='manual-review'?L('Manual racial rules: review their effects with the DM.','Reglas raciales manuales: revisa sus efectos con el DM.'):L('Draft: some creator choices remain pending.','Borrador: quedan elecciones pendientes en el creador.')}</p>`:''}<div id="campaign-character-play" class="no-print"></div><dl class="character-details">${sheetFields.filter(([key])=>key!=='class'&&s[key]).map(([key,label])=>`<div><dt>${label()}</dt><dd>${rich(s[key])}</dd></div>`).join('')}</dl></article>${ch.can_edit&&!table.archived?`<section class="campaign-panel attachment-upload no-print"><h3>${L('Character portrait','Retrato del personaje')}</h3>${uploadControl('character',id)}</section>`:''}<div id="character-history-panel" class="campaign-history"></div>`,'characters');if($('#character-to-library'))$('#character-to-library').onclick=async()=>{try{const result=await api('/api/my-characters/from-campaign','POST',{campaign_id:table.id,character_id:id});location.hash='my-character/'+result.id}catch(e){toast(errorText(e))}};import('./character-play.mjs?v=22').then(m=>m.mountPlay({target:'#campaign-character-play',sheet:s,editable:ch.can_edit&&!table.archived&&!ch.archived,language:Pack2.language,onSave:async play=>{const r=await api(base(table.id)+'/characters/'+id,'PATCH',{version:ch.version,sheet:{...s,play}});ch.version=r.character.version;Object.assign(s,r.character.sheet)}}));$('#character-export').onclick=()=>download('kalvatar-character.json',{format:'kalvatar-character',version:1,exported_at:new Date().toISOString(),character:{name:ch.name,sheet:s}});$('#character-print').onclick=()=>{document.body.classList.add('printing-character');window.print()};window.addEventListener('afterprint',()=>document.body.classList.remove('printing-character'),{once:true});$('#character-history').onclick=async()=>{try{await revisionPanel('character',ch,$('#character-history-panel'),refresh)}catch(e){toast(errorText(e))}};if($('#archive-character'))$('#archive-character').onclick=async()=>{try{await api(base(table.id)+'/characters/'+id,'PATCH',{version:ch.version,archived:ch.archived?0:1});refresh()}catch(e){toast(errorText(e))}};bindUploads(async file=>{await api(base(table.id)+'/characters/'+id,'PATCH',{version:ch.version,portrait_id:file.id});refresh()})}
+ async function characterPage(id,edit){const response=await api(base(table.id)+'/characters/'+id),ch=response.character,s=ch.sheet;if(edit){if(!ch.can_edit){const e=Error();e.code='author_only';throw e}location.hash='manual-character/campaign/'+table.id+'/'+id;return}tablePage(ch.name,L('A character of this company.','Un personaje de esta compañía.'),`<article id="print-character" class="campaign-paper character-sheet"><header class="character-sheet-header">${ch.portrait_id?`<img class="character-portrait" src="${base(table.id)+'/files/'+ch.portrait_id}" alt="${H(ch.name)}">`:''}<div><p class="eyebrow">${H(table.name)}</p><h2>${H(ch.name)}</h2><p>${(byId[s.people]?makeLink(s.people):H(s.ancestry_name||s.people))} · ${s.ruleset==='2024'?'2024':'Legacy (2014)'} · ${L('Level','Nivel')} ${s.level||1}</p><p>${H(s.class||'')}</p><p class="campaign-byline">${H(ch.owner_name)} · ${L('version','versión')} ${ch.version}</p></div></header><div class="campaign-actions no-print">${ch.can_edit&&!table.archived?`${s.builder?`<a class="button" href="#advance-character/${table.id}/${id}">${L('Level up / guided choices','Subir de nivel / elecciones guiadas')} ↗</a>`:''}<a class="text-link" href="#manual-character/campaign/${table.id}/${id}">${L('Edit sheet','Editar ficha')} ✎</a><button class="text-link" id="archive-character">${ch.archived?L('Restore character','Restaurar personaje'):L('Archive character','Archivar personaje')}</button>`:''}${ch.owner_id===session.user.id?`<button class="text-link" id="character-to-library">${L('Copy to my character library','Copiar a mis personajes')}</button>`:''}<button class="text-link" id="character-export">${L('Export JSON','Exportar JSON')}</button><button class="text-link" id="character-print">${L('Print / PDF','Imprimir / PDF')}</button><button class="text-link" id="character-history">${L('History','Historial')}</button></div>${s.builderReview&&s.builderReview!=='ready'?`<p class="builder-notice">${s.builderReview==='manual-review'?L('Manual racial rules: review their effects with the DM.','Reglas raciales manuales: revisa sus efectos con el DM.'):L('Draft: some creator choices remain pending.','Borrador: quedan elecciones pendientes en el creador.')}</p>`:''}<div id="campaign-character-play" class="no-print"></div><dl class="character-details">${sheetFields.filter(([key])=>key!=='class'&&s[key]).map(([key,label])=>`<div><dt>${label()}</dt><dd>${rich(s[key])}</dd></div>`).join('')}</dl><section class="standing-panel" id="campaign-standing"></section></article>${ch.can_edit&&!table.archived?`<section class="campaign-panel attachment-upload no-print"><h3>${L('Character portrait','Retrato del personaje')}</h3>${uploadControl('character',id)}</section>`:''}<div id="character-history-panel" class="campaign-history"></div>`,'characters');if($('#character-to-library'))$('#character-to-library').onclick=async()=>{try{const result=await api('/api/my-characters/from-campaign','POST',{campaign_id:table.id,character_id:id});location.hash='my-character/'+result.id}catch(e){toast(errorText(e))}};import('./character-play.mjs?v=22').then(m=>m.mountPlay({target:'#campaign-character-play',sheet:s,editable:ch.can_edit&&!table.archived&&!ch.archived,language:Pack2.language,onSave:async play=>{const r=await api(base(table.id)+'/characters/'+id,'PATCH',{version:ch.version,sheet:{...s,play}});ch.version=r.character.version;Object.assign(s,r.character.sheet)}}));$('#character-export').onclick=()=>download('kalvatar-character.json',{format:'kalvatar-character',version:1,exported_at:new Date().toISOString(),character:{name:ch.name,sheet:s}});$('#character-print').onclick=()=>{document.body.classList.add('printing-character');window.print()};window.addEventListener('afterprint',()=>document.body.classList.remove('printing-character'),{once:true});$('#character-history').onclick=async()=>{try{await revisionPanel('character',ch,$('#character-history-panel'),refresh)}catch(e){toast(errorText(e))}};if($('#archive-character'))$('#archive-character').onclick=async()=>{try{await api(base(table.id)+'/characters/'+id,'PATCH',{version:ch.version,archived:ch.archived?0:1});refresh()}catch(e){toast(errorText(e))}};bindUploads(async file=>{await api(base(table.id)+'/characters/'+id,'PATCH',{version:ch.version,portrait_id:file.id});refresh()});return showStanding(ch)}
+ async function showStanding(character=null){
+  const target=$('#campaign-standing');
+  const endpoint=base(table.id)+'/standing'+(character?'/'+character.id:'');
+  const editable=isDm()&&!table.archived&&!character?.archived;
+  const mod=await import('./campaign-standing.mjs?v=1');
+  if(target?.isConnected)return mod.mount({target,endpoint,company:!character,editable,api,L,H,date,status,errorText,makeLink,
+   name:id=>byId[id]?.title||id});
+ }
+ function companyPage(){
+  tablePage(table.name,L('The company’s standing with the factions of Kalvatar.','La reputación de la compañía ante las facciones de Kalvatar.'),
+   '<section class="campaign-panel standing-panel" id="campaign-standing"></section>','company');
+  return showStanding();
+ }
  async function memberPage(focusInvite=false){
   if(!isDm())throw Object.assign(Error(),{code:'dm_only'});
   const {invitations}=await api(base(table.id)+'/invitations');
@@ -609,7 +627,14 @@ window.Campaigns=(()=>{
    </section><section><h2>${L('Issued invitations','Invitaciones creadas')}</h2><div class="issued-invites" id="issued-invitations">
    </div></section>`,'members');
   const drawInvitations=()=>{
-   $('#issued-invitations').innerHTML=invitations.map(i=>`<div><span>${i.recipient_email?`<strong>${H(i.recipient_email)}</strong><br>`:''}${i.uses} / ${i.max_uses} ${L('joined','se unieron')} · ${L('until','hasta')} ${date(i.expires_at)}${i.revoked?' · '+L('Revoked','Revocada'):''}</span>${!i.revoked?`<button type="button" class="text-link" data-revoke="${H(i.id)}">${L('Revoke','Revocar')}</button>`:''}</div>`).join('')||`<p class="campaign-fine">${L('No invitations yet.','Todavía no has creado invitaciones.')}</p>`;
+   const state=i=>i.revoked?L('Revoked','Revocada'):
+    Date.parse(i.expires_at)<=Date.now()?L('Expired','Vencida'):
+    i.uses>=i.max_uses?L('Full','Sin cupos'):L('Open','Abierta');
+   $('#issued-invitations').innerHTML=invitations.map(i=>`<div>
+    <span>${i.recipient_email?`<strong>${H(i.recipient_email)}</strong><br>`:''}
+     ${state(i)} · ${i.uses} / ${i.max_uses} ${L('joined','se unieron')} · ${L('until','hasta')} ${date(i.expires_at)}</span>
+    ${!i.revoked&&Date.parse(i.expires_at)>Date.now()?`<button type="button" class="text-link" data-revoke="${H(i.id)}">${L('Revoke','Revocar')}</button>`:''}
+   </div>`).join('')||`<p class="campaign-fine">${L('No invitations yet.','Todavía no hay invitaciones.')}</p>`;
   };
   drawInvitations();
   const form=$('#invite-form'),email=form.elements.recipient_email,cups=form.elements.max_uses;
@@ -621,10 +646,28 @@ window.Campaigns=(()=>{
      recipient_email:f.get('recipient_email'),days:Number(f.get('days')),max_uses:Number(f.get('max_uses')??1)
     });
     const url=location.origin+location.pathname+'#join/'+i.token;
-    $('#invite-result').innerHTML=`<label>${L('Copy this link and send it to your players','Copia este enlace y compártelo con tus jugadores')}
-      <textarea id="invite-url" readonly rows="2">${H(url)}</textarea></label>
-     <button type="button" class="button" id="copy-invite">${L('Copy invitation','Copiar invitación')}</button>`;
-    $('#copy-invite').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast(L('Invitation copied.','Invitación copiada.'))}catch{$('#invite-url').select()}};
+    $('#invite-result').innerHTML=`<label>${L('Invitation link','Enlace de invitación')}
+      <textarea id="invite-url" readonly rows="2" spellcheck="false">${H(url)}</textarea></label>
+     <div class="campaign-actions">
+      <button type="button" class="button" id="copy-invite">${L('Copy invitation','Copiar invitación')}</button>
+      ${navigator.canShare?.({url})?`<button type="button" class="text-link" id="share-invite">${L('Share link','Compartir enlace')}</button>`:''}
+     </div><p class="campaign-status" id="invite-link-status" role="status"></p>`;
+    const copy=$('#copy-invite'),share=$('#share-invite'),output=$('#invite-url'),notice=$('#invite-link-status');
+    copy.onclick=async()=>{
+     try{
+      await navigator.clipboard.writeText(url);
+      status(notice,L('Invitation copied.','Invitación copiada.'));
+     }catch{
+      output.focus();output.select();
+      status(notice,L('Copy the selected link.','Copia el enlace seleccionado.'));
+     }
+    };
+    if(share)share.onclick=async()=>{
+     try{await navigator.share({url})}catch(error){
+      if(error.name!=='AbortError')status(notice,L('Use Copy invitation to share the link.','Usa Copiar invitación para compartir el enlace.'),true);
+     }
+    };
+    copy.focus();
     form.reset();email.oninput();invitations.unshift(i);drawInvitations();
    });
   };
@@ -637,15 +680,19 @@ window.Campaigns=(()=>{
  async function joinPage(raw){
   await getSession();const info=await api('/api/invitations/'+raw);
   const closed=!info.available&&!info.joined;
-  const intro=L('Join with your account to see the table’s notes and discoveries.','Entra con tu cuenta para ver los apuntes y descubrimientos de la mesa.');
-  page(L('Campaign invitation','Invitación de campaña'),intro,`<section class="campaign-welcome">
+  const title=L('Campaign invitation','Invitación de campaña');
+  const intro=info.joined?L('You are already part of this table.','Ya formas parte de esta mesa.'):
+   L('Accept your invitation to open the adventure.','Acepta la invitación para abrir la aventura.');
+  page(title,intro,`<section class="campaign-welcome">
    <div class="campaign-welcome-mark" aria-hidden="true">${icon('compass')}</div><div>
     ${info.restricted?`<h2>${L('Sign in with the invited account','Inicia sesión con la cuenta invitada')}</h2>`:`<p class="eyebrow">DM · ${H(info.dm_name)}</p><h2>${H(info.name)}</h2><p>${H(info.description)}</p>`}
     <p class="campaign-fine">${L('Invitation valid until','Invitación válida hasta')} ${date(info.expires_at)}</p>
-    ${!session.user?signInLink(session):
-     closed?`<p>${L(...errors.invitation_full)}</p><a href="#campaigns" class="text-link">${L('Campaigns','Campañas')} →</a>`:
-     `<form id="join-table"><p>${L('Join as','Entrar como')} <strong>${H(session.user.name)}</strong></p>${formStatus()}
-     <button class="button" type="submit">${info.joined?L('Open campaign','Abrir campaña'):L('Accept invitation','Aceptar invitación')} →</button></form>`}
+    ${info.joined?`<a class="button" href="#table/${H(info.campaign_id)}/adventure">${L('Open adventure','Abrir aventura')}</a>`:
+     `${closed?`<p>${L(...errors.invitation_full)}</p>`:''}
+      ${!session.user?`${closed?`<p>${L('Already a member? Sign in to open the adventure.','¿Ya eres miembro? Inicia sesión para abrir la aventura.')}</p>`:''}${signInLink(session)}`:
+       closed?'':`<form id="join-table"><p>${L('Join as','Entrar como')} <strong>${H(session.user.name)}</strong></p>${formStatus()}
+        <button class="button" type="submit">${L('Accept invitation','Aceptar invitación')} →</button></form>`}`}
+    ${closed?`<a class="text-link" href="#use-invitation">${L('Open another invitation','Abrir otra invitación')}</a>`:''}
    </div></section>`);
   const form=$('#join-table');if(form)form.onsubmit=e=>{
    e.preventDefault();submit(form,async()=>{
@@ -653,6 +700,7 @@ window.Campaigns=(()=>{
    });
   };
  }
+
  function discoveries(){
   tablePage(L('Atlas references','Referencias del Atlas'),L('Find the NPCs, places and regions your table has discovered.','Busca los PNJ, lugares y regiones que tu mesa ha descubierto.'),`<div class="campaign-toolbar campaign-reference-bar">
    ${referenceFilters()}${isDm()?`<a class="button" href="#table/${table.id}/chart">${L('Update discoveries','Actualizar descubrimientos')} →</a>`:''}
@@ -730,6 +778,7 @@ window.Campaigns=(()=>{
   }
   if(tab==='music')return soundtrack();
   if(tab==='characters')return characterList();
+  if(tab==='company')return companyPage();
   if(tab==='import-character-pdf')return campaignPdfImport(ticket);
   if(tab==='new-character')return characterEditor();
   if(tab==='members')return memberPage(query.get('invite')==='1');

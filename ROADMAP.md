@@ -59,6 +59,9 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 30 | Preview the campaign journal for players and public readers from the DM room | **Implemented — Nova** | Journal audience views and a recap preview before publication. |
 
+| 31 | Mobile invitations and account handoff | **Implemented — Nova** | Copy and share, sign-in return, expired and used invitations. |
+| 32 | Faction standing on campaign character and company sheets | **Implemented — Nova** | DM-recorded changes and shared history. |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
