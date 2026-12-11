@@ -121,3 +121,24 @@
  .door-workbench .adv-panel { margin: 0; }
  .door-include, .door-card-actions button { min-height: 44px; }
 }
+
+.door-build {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: end;
+ gap: .6rem .85rem;
+ margin-block: .85rem 1rem;
+}
+.door-build .pack-label { margin: 0; }
+.door-build .button { min-height: 44px; }
+[data-dungeon-results] { padding-top: 1rem; border-top: 1px solid var(--line); }
+.door-session [data-dungeon-text][hidden] { display: none; }
+.door-session [data-dungeon-text] { min-height: 9rem; margin-block: .75rem; }
+.door-session h3, .door-floor h4, .door-floor h5 { margin: 0; font-family: var(--serif); }
+.door-floor h4 { font-size: 1.3rem; }
+.door-floor h5 { font-size: 1.15rem; }
+.door-floor { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.door-floor p { margin: .45rem 0; }
+.door-floor small { display: block; margin-top: auto; padding-top: .5rem; }
+.door-floor .door-roll-grid { margin-bottom: 0; }
+.door-dungeon-route { display: flex; flex-wrap: wrap; gap: .15rem .65rem; }

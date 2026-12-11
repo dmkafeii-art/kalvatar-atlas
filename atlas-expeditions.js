@@ -84,7 +84,7 @@ window.AtlasExpeditions = (() => {
   frame('expeditions', `<div id="atlas-expedition" class="exp-tools"><p role="status">${t('Loading the expedition records…','Cargando los registros de expedición…')}</p></div>`);
   const root = document.querySelector('#atlas-expedition');
   const doorRolls = readDoorRolls();
-  const doorTables = doorRolls.length ? import('./eight-doors-rolls.mjs?v=1').catch(() => null) : null;
+  const doorTables = doorRolls.length ? import('./eight-doors-rolls.mjs?v=2').catch(() => null) : null;
   Promise.all([load(),doorTables]).then(([data,tables]) => {
    if (root.isConnected && location.hash === url) mount(root,api,data,url,doorRolls,tables?.resolveDoorRoll);
   }).catch(() => {

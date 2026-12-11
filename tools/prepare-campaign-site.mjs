@@ -27,7 +27,7 @@ const campaignScripts = `
 <meta name="campaigns-url" content="#campaigns">
 <link rel="stylesheet" href="campaign-guide.css?v=1">
 <script src="character-book.js?v=25" defer></script>
-<script src="campaigns.js?v=32" defer></script>`.trim();
+<script src="campaigns.js?v=33" defer></script>`.trim();
 writeFileSync(join(assets, 'index.html'), html.replace(campaignLinks[0], campaignScripts));
 
 const entries = JSON.parse(readFileSync(join(root, 'entries.json'), 'utf8'));

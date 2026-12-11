@@ -1,4 +1,5 @@
-import {doorIds, doorRollLabels, resolveDoorRoll, rollDoor} from './eight-doors-rolls.mjs?v=1';
+import {doorIds, doorRollLabels, resolveDoorRoll, rollDoor} from './eight-doors-rolls.mjs?v=2';
+import {dungeonConnections, dungeonHandout, generateDoorDungeon} from './eight-doors-dungeon.mjs?v=1';
 
 const drafts = new Map();
 const fields = Object.keys(doorRollLabels);
@@ -29,11 +30,16 @@ export function render({frame, h, t, sel, entryOf}) {
    </div>
   </section>
   <section class="adv-panel door-session" aria-labelledby="door-roll-title">
-   <div class="door-toolbar">
-    <h2 id="door-roll-title">${t('Delve generator','Generador de incursiones')}</h2>
-    <button class="button" type="button" data-door-roll-all>${t('Roll the delve','Generar incursión')}</button>
-   </div>
+   <h2 id="door-roll-title">${t('Delve generator','Generador de incursiones')}</h2>
    <p class="adv-hint">${t('Table suggestions','Sugerencias de mesa')}</p>
+   <div class="door-build">
+    <button class="button" type="button" data-door-roll-all>${t('Roll ideas','Tirar ideas')}</button>
+    <label class="pack-label">${t('Dungeon depth','Profundidad de la mazmorra')}${sel('door-depth',[
+      ['2',t('2 floors · 6 rooms','2 pisos · 6 salas')],
+      ['3',t('3 floors · 9 rooms','3 pisos · 9 salas')],
+    ],'2')}</label>
+    <button class="button" type="button" data-door-dungeon>${t('Generate full dungeon','Generar mazmorra completa')}</button>
+   </div>
    <div data-door-results hidden>
     <ul class="door-roll-grid">${fields.map(field => `<li class="door-roll-card" data-door-field="${field}">
      <h3>${label(field)}</h3>
@@ -48,6 +54,14 @@ export function render({frame, h, t, sel, entryOf}) {
      <a href="#adventurers/expeditions">${t('Open Expeditions','Abrir Expediciones')}</a>
     </div>
    </div>
+   <section data-dungeon-results aria-labelledby="door-dungeon-title" hidden>
+    <div class="door-toolbar">
+     <h3 id="door-dungeon-title">${t('Full dungeon','Mazmorra completa')}</h3>
+     <button class="adv-copy" type="button" data-dungeon-copy>${t('Copy dungeon','Copiar mazmorra')}</button>
+    </div>
+    <textarea data-dungeon-text aria-label="${t('Dungeon text','Texto de la mazmorra')}" readonly hidden></textarea>
+    <div data-dungeon-outline></div>
+   </section>
    <p class="adv-hint door-status" role="status"></p>
   </section>
  </div>`);
@@ -58,6 +72,9 @@ export function render({frame, h, t, sel, entryOf}) {
  const status = value => { find('.door-status').textContent = value; };
  const save = find('[data-door-save]');
  const all = find('[data-door-roll-all]');
+ const depth = find('#door-depth');
+ const full = find('[data-door-dungeon]');
+ const copyText = find('[data-dungeon-text]');
  let door, draft;
 
  function showDoor() {
@@ -71,13 +88,14 @@ export function render({frame, h, t, sel, entryOf}) {
    .filter(([name]) => factLabels.includes(name))
    .map(([name,value]) => `<div><dt>${h(name)}</dt><dd>${h(plain(value))}</dd></div>`).join('');
   find('[data-door-entry]').href = '#entry/'+door;
+  depth.value = draft.dungeon?.floors.length ?? 2;
   showRolls();
+  showDungeon();
  }
 
  function showRolls() {
-  const rolled = Boolean(draft.rolls.floor);
+  const rolled = draft.mode === 'rolls';
   find('[data-door-results]').hidden = !rolled;
-  all.textContent = rolled ? t('Reroll the delve','Volver a tirar todo') : t('Roll the delve','Generar incursión');
   save.disabled = !draft.selected.size;
   if (!rolled) return;
   for (const field of fields) {
@@ -86,16 +104,67 @@ export function render({frame, h, t, sel, entryOf}) {
   }
  }
 
+ function showDungeon() {
+  const result = find('[data-dungeon-results]');
+  const dungeon = draft.mode === 'dungeon' ? draft.dungeon : null;
+  result.hidden = !dungeon;
+  copyText.hidden = true;
+  if (!dungeon) return;
+  const path = rooms => rooms.join(' → ');
+  find('[data-dungeon-outline]').innerHTML = `
+   <p class="door-dungeon-route"><strong>${t('Route in','Ruta de entrada')}</strong> ${path(dungeon.route)}</p>
+   ${dungeon.floors.map(({level,description,rooms}) => `<section class="door-floor">
+    <h4>${t('Floor','Piso')} ${level}</h4>
+    <p>${h(t(...description))}</p>
+    <ol class="door-roll-grid" start="${rooms[0].id}">
+     ${rooms.map(room => `<li class="door-roll-card">
+      <h5>${room.id} · ${t(...room.title)}</h5>
+      ${room.text ? `<p>${h(t(...room.text))}</p>` : ''}
+      <small>${t('Connections','Conexiones')} · ${dungeonConnections(dungeon,room.id).join(', ')}</small>
+     </li>`).join('')}
+    </ol>
+   </section>`).join('')}
+   <section class="door-floor door-retreat">
+    <h4>${t('Turn and retreat','Giro y regreso')}</h4>
+    <p>${h(t(...dungeon.turn))}</p>
+    <p class="door-dungeon-route"><strong>${t('Return shortcut','Atajo de regreso')}</strong> ${path(dungeon.quickRetreat)}</p>
+    <p class="door-dungeon-route"><strong>${t('Original route','Ruta original')}</strong> ${path(dungeon.retreat)}</p>
+    <p>${h(t(...dungeon.retreatNote))}</p>
+   </section>`;
+ }
+
  select.onchange = () => {
   history.replaceState(history.state,'','#adventurers/eight-doors?door='+select.value);
   status('');
   showDoor();
  };
  all.onclick = () => {
+  draft.mode = 'rolls';
   for (const field of fields) draft.rolls[field] = rollDoor(door,field,draft.rolls[field]);
   draft.selected.clear();
   showRolls();
+  showDungeon();
   status(t('Delve rolled.','Tirada de incursión lista.'));
+ };
+ full.onclick = () => {
+  draft.mode = 'dungeon';
+  draft.dungeon = generateDoorDungeon(door, Number(depth.value));
+  showRolls();
+  showDungeon();
+  status(t('Full dungeon generated.','Mazmorra completa generada.'));
+ };
+ find('[data-dungeon-copy]').onclick = async () => {
+  const url = new URL('#entry/'+door,location.href).href;
+  const text = dungeonHandout(draft.dungeon,entryOf(door).title,url,t);
+  try {
+   await navigator.clipboard.writeText(text);
+   status(t('Dungeon copied.','Mazmorra copiada.'));
+  } catch {
+   copyText.value = text;
+   copyText.hidden = false;
+   copyText.focus();
+   copyText.select();
+  }
  };
  root.querySelectorAll('[data-door-reroll]').forEach(button => {
   const field = button.dataset.doorReroll;
