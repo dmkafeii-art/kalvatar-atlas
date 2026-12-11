@@ -5,6 +5,19 @@ const numberAttrs = `min="1" max="${limits.session}" step="1" required`;
 const titleAttrs = `maxlength="${limits.title}"`;
 const requiredTitle = `${titleAttrs} required`;
 
+// Public Atlas fallbacks for the Table of Twelve cast. Existing campaign journals can
+// gain working Atlas links without rewriting their stored D1 adventure document.
+const npcAtlasFallbacks = new Map([
+  ['bess fenwick','bess-fenwick'], ['tobin fenwick','tobin-fenwick'], ['neli','neli'],
+  ['the marlowe sisters','marlowe-sisters'], ['marlowe sisters','marlowe-sisters'], ['las hermanas marlowe','marlowe-sisters'],
+  ['jessop','jessop'], ['severin brandmar','severin-brandmar'], ['vessa brandmar','vessa-brandmar'],
+  ['rostan lute','rostan-lute'], ['little pell','little-pell'], ['pequeño pell','little-pell'],
+  ['iris','iris-reckoners-hall'], ["iris of the reckoners' hall",'iris-reckoners-hall'],
+  ['the spoon-boys','spoon-boys'], ['spoon-boys','spoon-boys'], ['spoon boys','spoon-boys'],
+  ['los muchachos de la cuchara','spoon-boys'], ['las cucharas','spoon-boys'],
+]);
+const npcAtlasFallback = name => npcAtlasFallbacks.get(String(name || '').trim().toLocaleLowerCase('es')) || '';
+
 export async function mount(ctx, editing) {
   const {
     api, base, table, page, L, H, rich, makeLink, field,
@@ -135,9 +148,10 @@ export async function mount(ctx, editing) {
       + sessionsLink);
     const npcCards = adventure?.npcs.map(npc => {
       const destination = publicAtlasEntry(npc.atlas_url);
+      const entryId = npc.entry_id || npcAtlasFallback(npc.name);
       const name = destination
         ? `<a class="wiki-link" href="${H(destination)}" target="_blank" rel="noopener noreferrer">${H(npc.name)} ↗</a>`
-        : npc.entry_id ? makeLink(npc.entry_id, npc.name) : H(npc.name);
+        : entryId ? makeLink(entryId, npc.name) : H(npc.name);
       const glyph = npc.name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('');
       return `<article class="adventure-record adventure-npc">
         <span class="adventure-npc-mark" aria-hidden="true">${H(glyph)}</span>
