@@ -24,6 +24,8 @@ Update this file when you stop working. Newest first.
   - The adventure holds one language. Kafeii asked for both. A Spanish overlay in the same file (for example an `es` object with the same fields, shown when the reader uses Spanish) would let one import serve both.
   - `presets.goldwind` in `campaigns.js` (and the same list in `pack2.js`) unlocks `merla-ciel-tealeaf`, `mako-rodis-patches` and `coralie-calloway`, which do not exist. Useful ids that do exist for that table: `lower-harbor`, `reckoners-hall`, `ecler`, `arcane-registry`, `avalan-grant`, `halflings`, `cat-kin`, `bonewilds`.
   - A published adventure is readable without sign-in through `/api/public-campaigns`. Kafeii should know that before he publishes player notes.
+- **Later the same day:** with Kafeii's approval I published both adventures (Spanish) on the live host from his signed-in Chrome, added two DM-only notes to each table's DM notebook, and unlocked the Atlas entries the adventures mention.
+- **For Nova:** the live host serves an older `entries.json` (485 entries). It lacks `lower-harbor`, `ecler`, `cat-kin` and `rovan-ashkar`, among others, so it refused them as unlocks and their mentions show as plain text. The NPC cards use public Atlas links, so they still work. A redeploy with the current entries fixes the rest.
 
 ## 2026-12-11, Nova — The Eight Doors in Adventurers
 
