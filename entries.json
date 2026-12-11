@@ -58617,7 +58617,20 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
-  }
+  },
+  "gallery": [
+   {
+    "src": "assets/folk/rovan-ashkar-approved-v1.webp",
+    "thumb": "assets/folk/rovan-ashkar-approved-v1.webp",
+    "full": "assets/folk/rovan-ashkar-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Rovan Ashkar in the War Hall beneath a gathering storm.",
+    "caption": "The Tempest of the South",
+    "label": "The Tempest of the South",
+    "presentation": "gallery"
+   }
+  ]
  },
  {
   "id": "therroc-vol-kohrhal",
@@ -69434,5 +69447,870 @@
   "translations": {
    "es": "complete"
   }
+ },
+ {
+  "id": "renna-quill",
+  "title": "Renna Quill",
+  "subtitle": "Seneschal of Stormwatch",
+  "summary": "Stormwatch Keep's copper-haired seneschal: quick-eyed, amused, and usually carrying a notebook and far too many keys.",
+  "facts": [
+   [
+    "Office",
+    "Seneschal of Stormwatch Keep"
+   ],
+   [
+    "Known for",
+    "a foxlike smile, a notebook and an alarming number of keys"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At Stormwatch",
+    "paragraphs": [
+     "Renna Quill is the person who explains the rules Rovan does not. She handles schedules, keys, uniforms, rooms and the hundred practical details that keep a fortress from becoming chaos.",
+     "Her manner is cheerful, precise and faintly mischievous. She can make an administrative correction sound like a private joke."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/renna-quill-approved-v1.webp",
+    "thumb": "assets/folk/renna-quill-approved-v1.webp",
+    "full": "assets/folk/renna-quill-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Renna Quill in fine cobalt-and-storm-grey administrative dress at her desk.",
+    "caption": "Renna Quill",
+    "label": "Renna Quill",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "elara-vaelor-ashkar",
+  "title": "Elara",
+  "subtitle": "The quiet child at Stormwatch",
+  "summary": "A shy five-year-old girl with dark hair, storm-grey eyes, a worn blue blanket and a habit of collecting pretty stones.",
+  "facts": [
+   [
+    "Age",
+    "5"
+   ],
+   [
+    "Home",
+    "Stormwatch Keep"
+   ],
+   [
+    "Known for",
+    "pretty pebbles, a worn blue blanket and watching storms"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "A quiet presence",
+    "paragraphs": [
+     "Elara watches before she speaks. Unfamiliar people can overwhelm her, but she notices small things other people miss.",
+     "Storms do not frighten her. She will sit at a high window and watch the sea flash blue for as long as anyone lets her."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/elara-vaelor-ashkar-approved-v1.webp",
+    "thumb": "assets/folk/elara-vaelor-ashkar-approved-v1.webp",
+    "full": "assets/folk/elara-vaelor-ashkar-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Elara watching a storm from a tower window.",
+    "caption": "Elara",
+    "label": "Elara",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "tavi-vaelor-ashkar",
+  "title": "Tavian “Tavi” Vaelor-Ashkar",
+  "subtitle": "A very small defender",
+  "summary": "Five years old, loud, stubborn, dramatic, and always ready to put himself between his sister and trouble.",
+  "facts": [
+   [
+    "Age",
+    "5"
+   ],
+   [
+    "Home",
+    "Stormwatch Keep"
+   ],
+   [
+    "Equipment",
+    "one wooden sword and far too much confidence"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Protector",
+    "paragraphs": [
+     "Tavi is noisy where Elara is quiet. He argues, escapes, challenges instructions and takes protecting his sister with absolute seriousness.",
+     "His courage is real. So is his talent for turning an ordinary afternoon into an incident report."
+    ]
+   }
+  ],
+  "aliases": [
+   "Tavi",
+   "Tavian Vaelor-Ashkar"
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/tavi-vaelor-ashkar-approved-v1.webp",
+    "thumb": "assets/folk/tavi-vaelor-ashkar-approved-v1.webp",
+    "full": "assets/folk/tavi-vaelor-ashkar-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Tavi shouting with his wooden sword while Elara keeps safely behind him.",
+    "caption": "Tavian “Tavi” Vaelor-Ashkar",
+    "label": "Tavian “Tavi” Vaelor-Ashkar",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "nell-merrow",
+  "title": "Nell Merrow",
+  "subtitle": "Four coppers",
+  "summary": "Greyhook's eleven-year-old aasimar runner, guide, tally-keeper and mercantile prodigy; unnervingly competent and prepared to charge for absolutely everything.",
+  "facts": [
+   [
+    "Age",
+    "11"
+   ],
+   [
+    "Ancestry",
+    "Aasimar"
+   ],
+   [
+    "Works in",
+    "Greyhook"
+   ],
+   [
+    "First price",
+    "Four coppers for directions"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Everything has a price",
+    "paragraphs": [
+     "Nell can read manifests, count inventory and spot a bad total faster than many adult merchants. She carries a worn ledger and treats every agreement as something that should be written down.",
+     "Her aasimar traits are subtle: slightly pearlescent skin, dark hair touched with silver and pale grey eyes flecked with gold."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/nell-merrow-approved-v1.webp",
+    "thumb": "assets/folk/nell-merrow-approved-v1.webp",
+    "full": "assets/folk/nell-merrow-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Nell Merrow on Greyhook's docks, holding four copper coins.",
+    "caption": "Nell Merrow",
+    "label": "Nell Merrow",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "edrin-ashkar",
+  "title": "Edrin Ashkar",
+  "subtitle": "Old Ed of the Crooked Gull",
+  "summary": "The weathered sixty-seven-year-old innkeeper behind Greyhook's best meal and warmest hearth.",
+  "facts": [
+   [
+    "Age",
+    "67"
+   ],
+   [
+    "Keeps",
+    "The Crooked Gull"
+   ],
+   [
+    "Known as",
+    "Old Ed"
+   ],
+   [
+    "Rule",
+    "Food first. Misery after."
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Crooked Gull",
+    "paragraphs": [
+     "Edrin cooks, fishes, repairs, listens and seems to know every road and current around Greyhook. His inn is modest, warm and considerably better than a port this poor has any right to possess.",
+     "He looks like a man who once solved problems with a sword and has since discovered that stew is usually more useful."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/edrin-ashkar-approved-v1.webp",
+    "thumb": "assets/folk/edrin-ashkar-approved-v1.webp",
+    "full": "assets/folk/edrin-ashkar-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Edrin Ashkar drying a mug behind the bar of The Crooked Gull.",
+    "caption": "Edrin Ashkar",
+    "label": "Edrin Ashkar",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "pip",
+  "title": "Pip",
+  "subtitle": "Ship's boy of the Fair Ledger",
+  "summary": "A skinny twelve-year-old ship's boy: freckled, cheerful, barefoot whenever possible, and usually somewhere high in the rigging.",
+  "facts": [
+   [
+    "Age",
+    "12"
+   ],
+   [
+    "Ship",
+    "Fair Ledger"
+   ],
+   [
+    "Role",
+    "ship's boy"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "In the rigging",
+    "paragraphs": [
+     "Pip wears patched sailor's clothes and an oversized knitted cap that regularly falls over one eye. He has the energy of a gull stealing breakfast and roughly the same respect for personal safety.",
+     "He works hard, laughs easily and knows the Fair Ledger's rigging better than most adults aboard."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/pip-approved-v1.webp",
+    "thumb": "assets/folk/pip-approved-v1.webp",
+    "full": "assets/folk/pip-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Pip clinging cheerfully to the Fair Ledger's rigging.",
+    "caption": "Pip",
+    "label": "Pip",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "ottilie-brask",
+  "title": "Captain Ottilie Brask",
+  "subtitle": "Captain of the Fair Ledger",
+  "summary": "A weathered merchant captain in her fifties with salt-and-pepper hair, a clay pipe and little patience for theatrics.",
+  "facts": [
+   [
+    "Ship",
+    "Fair Ledger"
+   ],
+   [
+    "Trade",
+    "House Merrow grain runs"
+   ],
+   [
+    "Known for",
+    "an unimpressed stare and a clay pipe"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At the tiller",
+    "paragraphs": [
+     "Brask has spent enough years at sea to distrust dramatic explanations. She cares about weather, cargo, crew and whether the ship arrives where the manifest says it should.",
+     "Her heavy wool coat smells of salt, smoke and rain."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/ottilie-brask-approved-v1.webp",
+    "thumb": "assets/folk/ottilie-brask-approved-v1.webp",
+    "full": "assets/folk/ottilie-brask-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Captain Ottilie Brask at the tiller of the Fair Ledger.",
+    "caption": "Captain Ottilie Brask",
+    "label": "Captain Ottilie Brask",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "old-harl",
+  "title": "Captain Harlan “Old Harl” Ostrow",
+  "subtitle": "The Anchor",
+  "summary": "Once a celebrated sea captain; now Greyhook's loudest dockside storyteller, usually seated on a barrel with a bottle in hand.",
+  "facts": [
+   [
+    "Known as",
+    "Old Harl; the Anchor"
+   ],
+   [
+    "Age",
+    "about 70"
+   ],
+   [
+    "Found in",
+    "Greyhook's docks and the Drowned Rat"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The dockside legend",
+    "paragraphs": [
+     "Harl wears a naval coat old enough to have its own history and carries a short sailor's sword that looks much too small for him. He can make half the dock laugh before breakfast.",
+     "Some nights the laughter disappears. Greyhook has learned not to ask."
+    ]
+   }
+  ],
+  "aliases": [
+   "Old Harl",
+   "Harlan Ostrow",
+   "the Anchor"
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/old-harl-approved-v1.webp",
+    "thumb": "assets/folk/old-harl-approved-v1.webp",
+    "full": "assets/folk/old-harl-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Old Harl laughing through another impossible dockside tale.",
+    "caption": "Captain Harlan “Old Harl” Ostrow",
+    "label": "Captain Harlan “Old Harl” Ostrow",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "sergeant-dace",
+  "title": "Sergeant Dace",
+  "subtitle": "Stormwatch's patient escort",
+  "summary": "A quiet, stern Stormwatch soldier in his forties, known for patience, discretion and a lantern after dark.",
+  "facts": [
+   [
+    "Rank",
+    "Sergeant"
+   ],
+   [
+    "Post",
+    "Stormwatch"
+   ],
+   [
+    "Known for",
+    "patience, discretion and a lantern after dark"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "After dark",
+    "paragraphs": [
+     "Dace is one of the soldiers Greyhook recognizes on sight. His manner is formal without cruelty and dry without being unkind.",
+     "When someone needs to be brought home rather than arrested, Dace is often the man sent to do it."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/sergeant-dace-approved-v1.webp",
+    "thumb": "assets/folk/sergeant-dace-approved-v1.webp",
+    "full": "assets/folk/sergeant-dace-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Sergeant Dace on Greyhook's night docks with a lantern.",
+    "caption": "Sergeant Dace",
+    "label": "Sergeant Dace",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "tamsin-reyle",
+  "title": "Tamsin Reyle",
+  "subtitle": "Surveyor of the southern coast",
+  "summary": "A precise traveling surveyor with charts, brass instruments, many pockets and very careful questions.",
+  "facts": [
+   [
+    "Age",
+    "38"
+   ],
+   [
+    "Profession",
+    "surveyor"
+   ],
+   [
+    "Travels",
+    "the southern coast"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Measured words",
+    "paragraphs": [
+     "Tamsin is polite, patient and observant. She asks exact questions, writes exact answers and rarely wastes a sentence.",
+     "Her smile is friendly enough. Her attention is harder to ignore."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/tamsin-reyle-approved-v1.webp",
+    "thumb": "assets/folk/tamsin-reyle-approved-v1.webp",
+    "full": "assets/folk/tamsin-reyle-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Tamsin Reyle with charts and surveying instruments above the southern coast.",
+    "caption": "Tamsin Reyle",
+    "label": "Tamsin Reyle",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "orla-dane",
+  "title": "Orla Dane",
+  "subtitle": "Assistant quartermaster of Stormwatch",
+  "summary": "An easy-to-overlook administrator with ink-stained fingers, a ledger and the keys to a great many storerooms.",
+  "facts": [
+   [
+    "Post",
+    "Assistant quartermaster"
+   ],
+   [
+    "Works at",
+    "Stormwatch Keep"
+   ],
+   [
+    "Known for",
+    "ledgers, storerooms and ink-stained fingers"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "In the stores",
+    "paragraphs": [
+     "Orla is kind, nervous and extremely good at being overlooked. She keeps her uniform simple and her records neat.",
+     "If a crate entered Stormwatch through the proper door, there is a fair chance Orla can tell you where it went."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/orla-dane-approved-v1.webp",
+    "thumb": "assets/folk/orla-dane-approved-v1.webp",
+    "full": "assets/folk/orla-dane-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Orla Dane among Stormwatch's ledgers, keys and grain stores.",
+    "caption": "Orla Dane",
+    "label": "Orla Dane",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "mara-venn",
+  "title": "Mara Venn",
+  "subtitle": "Security commander of Stormwatch",
+  "summary": "Stormwatch's hard-eyed security commander: cropped dark hair, a scar across her chin and practical dark armour trimmed in cobalt.",
+  "facts": [
+   [
+    "Post",
+    "Security commander"
+   ],
+   [
+    "Station",
+    "Stormwatch Keep"
+   ],
+   [
+    "Known for",
+    "an inspection that misses very little"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At the gate",
+    "paragraphs": [
+     "Mara's job is simple to describe and difficult to perform: nothing unknown reaches the heart of Stormwatch without passing through her people first.",
+     "She is competent, dry and not easily charmed. Visitors tend to remember her stare."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/mara-venn-approved-v1.webp",
+    "thumb": "assets/folk/mara-venn-approved-v1.webp",
+    "full": "assets/folk/mara-venn-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Mara Venn at Stormwatch's gate with the guard behind her.",
+    "caption": "Mara Venn",
+    "label": "Mara Venn",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "sabine-holt",
+  "title": "Sabine Holt",
+  "subtitle": "Governess of Stormwatch",
+  "summary": "Sixty-one years old, iron-grey hair, a severe dress, sharp kind eyes and more authority than most fortifications.",
+  "facts": [
+   [
+    "Age",
+    "61"
+   ],
+   [
+    "Role",
+    "Governess"
+   ],
+   [
+    "Station",
+    "Stormwatch Keep"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Absolute authority",
+    "paragraphs": [
+     "Sabine is strict without being cruel. She keeps the children's rooms, lessons and routines running with military efficiency and does not appear particularly impressed by rank.",
+     "A small crossbow hangs discreetly within reach in her rooms. No one seems inclined to ask why."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/sabine-holt-approved-v1.webp",
+    "thumb": "assets/folk/sabine-holt-approved-v1.webp",
+    "full": "assets/folk/sabine-holt-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Sabine Holt in the nursery, armed with a folded towel and absolute authority.",
+    "caption": "Sabine Holt",
+    "label": "Sabine Holt",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "ser-lucan-pomfrey",
+  "title": "Ser Lucan Pomfrey",
+  "subtitle": "Fencing master and connoisseur of himself",
+  "summary": "An immaculate thirty-six-year-old nobleman whose lacquered pompadour may be the most disciplined thing in the training yard.",
+  "facts": [
+   [
+    "Age",
+    "36"
+   ],
+   [
+    "Profession",
+    "Fencing master"
+   ],
+   [
+    "Equipment",
+    "jeweled rapier, silver mirror, pocket comb"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Perfect form",
+    "paragraphs": [
+     "Lucan dresses in sky-blue and gold, wears white gloves in places where white gloves should not survive, and can inspect his own reflection while other people are speaking to him.",
+     "His jeweled rapier is immaculate. So far, the mirror sees considerably more use."
+    ]
+   }
+  ],
+  "category": "folk",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds",
+   "rovan-ashkar"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/ser-lucan-pomfrey-approved-v1.webp",
+    "thumb": "assets/folk/ser-lucan-pomfrey-approved-v1.webp",
+    "full": "assets/folk/ser-lucan-pomfrey-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Ser Lucan Pomfrey admiring himself in the fortress training yard.",
+    "caption": "Ser Lucan Pomfrey",
+    "label": "Ser Lucan Pomfrey",
+    "presentation": "gallery"
+   }
+  ]
+ },
+ {
+  "id": "greyhook-goat",
+  "title": "The Greyhook Goat",
+  "subtitle": "Enemy of paperwork",
+  "summary": "A white-and-brown dock goat with no respect for manifests, crates or consequences.",
+  "facts": [
+   [
+    "Species",
+    "Goat"
+   ],
+   [
+    "Habitat",
+    "Greyhook docks"
+   ],
+   [
+    "Diet",
+    "grass, rope, shipping papers when available"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Unrepentant",
+    "paragraphs": [
+     "Greyhook has many goats. This one has achieved local distinction by treating shipping paperwork as a dietary category and reacting to complaints with complete moral certainty.",
+     "No one appears to own it when damages are being discussed."
+    ]
+   }
+  ],
+  "category": "creature",
+  "region": "Southern Wilds",
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "southern-wilds"
+  ],
+  "gallery": [
+   {
+    "src": "assets/folk/greyhook-goat-approved-v1.webp",
+    "thumb": "assets/folk/greyhook-goat-approved-v1.webp",
+    "full": "assets/folk/greyhook-goat-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Greyhook's remorseless dock goat destroying a crate of shipping papers.",
+    "caption": "The Greyhook Goat",
+    "label": "The Greyhook Goat",
+    "presentation": "gallery"
+   }
+  ]
  }
 ]
