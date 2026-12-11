@@ -3,6 +3,7 @@
 window.KalvatarExpeditionTools=(()=>{
  const tools=[
  ['expeditions','#adventurers/expeditions','Expeditions','Expediciones'],
+ ['eight-doors','#adventurers/eight-doors','The Eight Doors','Las Ocho Puertas'],
  ['dungeon','#adventurers/dungeon','Dungeon mapper','Generador de mazmorras'],
  ['party','#adventurers/party','Party ledger','Registro del grupo']];
  const P=(en,es)=>[en,es],themes={
@@ -124,5 +125,19 @@ window.KalvatarExpeditionTools=(()=>{
   root().addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.removeMember!==undefined)s.members.splice(+b.dataset.removeMember,1);else if(b.dataset.removeItem!==undefined)s.items.splice(+b.dataset.removeItem,1);else if(b.hasAttribute('data-reset')){if(!confirm(t('Clear this local party ledger?','¿Vaciar este registro local del grupo?')))return;Object.assign(s,{name:'',members:[],items:[],bits:0,notes:''});save();renderParty(api);return}else if(b.hasAttribute('data-copy')){const text=[s.name,t('Members','Integrantes'),...s.members.map(r=>r.name+' · '+r.role+' · '+r.level),t('Treasury','Tesorería')+': '+money(s.bits),t('Supplies','Suministros'),...s.items.map(r=>r.qty+' × '+r.name+(r.holder?' ('+r.holder+')':'')),s.notes].join('\n');try{await navigator.clipboard.writeText(text);status(t('Copied.','Copiado.'))}catch{const area=document.createElement('textarea');area.value=text;root().append(area);area.select();status(t('Select and copy the text.','Selecciona y copia el texto.'))}return}else return;draw();save()});
   draw()
  }
- return {tools,render:(id,api)=>id==='expeditions'?window.AtlasExpeditions.render(api):id==='dungeon'?renderDungeon(api):renderParty(api),generate,split,mapSvg};
+ function render(id,api){
+  if(id==='expeditions')return window.AtlasExpeditions.render(api);
+  if(id==='dungeon')return renderDungeon(api);
+  if(id==='party')return renderParty(api);
+  const {frame,t}=api;
+  const hash=location.hash;
+  frame(id,`<p data-door-loading role="status">${t('Loading the delve generator…','Cargando el generador de incursiones…')}</p>`);
+  const pending=document.querySelector('[data-door-loading]');
+  import('./atlas-eight-doors.mjs?v=1').then(module=>{
+   if(pending.isConnected&&location.hash===hash)module.render(api);
+  }).catch(()=>{
+   if(pending.isConnected&&location.hash===hash)pending.textContent=t('The delve generator could not load. Try reloading the page.','No se pudo cargar el generador de incursiones. Recarga la página para reintentar.');
+  });
+ }
+ return {tools,render,generate,split,mapSvg};
 })();

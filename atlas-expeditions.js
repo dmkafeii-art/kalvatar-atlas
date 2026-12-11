@@ -2,11 +2,12 @@
 'use strict';
 window.AtlasExpeditions = (() => {
  const key = 'kalvatar-expedition-plan-v1';
+ const doorRollKey = 'kalvatar-expedition-door-rolls-v1';
  const specialRegions = {
   'The Sea': 'the-sea', 'Below': 'below', 'Beyond the Veil': 'beyond-the-veil', 'All regions': 'anywhere'
  };
  const datasetPaths = ['places', 'bestiary', 'adventure-tables'];
- let datasets, draft;
+ let datasets, draft, unsavedDoorRolls;
  function load() {
   datasets ??= Promise.all(datasetPaths.map(async name => {
    const response = await fetch('data/'+name+'.json?v=1');
@@ -31,6 +32,30 @@ window.AtlasExpeditions = (() => {
    creatures: list(saved?.creatures),
    rumors: list(saved?.rumors)
   };
+ }
+ function readDoorRolls() {
+  if (unsavedDoorRolls) return unsavedDoorRolls;
+  try {
+   const saved = JSON.parse(localStorage.getItem(doorRollKey));
+   if (Array.isArray(saved)) return [...new Set(saved.filter(key => typeof key === 'string'))];
+  } catch {}
+  return [];
+ }
+ function saveDoorRolls(rolls) {
+  try {
+   localStorage.setItem(doorRollKey,JSON.stringify(rolls));
+   unsavedDoorRolls = null;
+   return true;
+  } catch {
+   unsavedDoorRolls = rolls;
+   return false;
+  }
+ }
+ function addDoorRolls(keys) {
+  const current = readDoorRolls();
+  const rolls = [...new Set([...current,...keys])];
+  const added = rolls.length - current.length;
+  return {added,saved:added ? saveDoorRolls(rolls) : !unsavedDoorRolls};
  }
  const placeRegion = place => place.region.id || specialRegions[place.region.en];
  const rumorKey = row => row.ref+'|'+(row.entry || '');
@@ -58,15 +83,17 @@ window.AtlasExpeditions = (() => {
   const url = location.hash;
   frame('expeditions', `<div id="atlas-expedition" class="exp-tools"><p role="status">${t('Loading the expedition records…','Cargando los registros de expedición…')}</p></div>`);
   const root = document.querySelector('#atlas-expedition');
-  load().then(data => {
-   if (root.isConnected && location.hash === url) mount(root,api,data,url);
+  const doorRolls = readDoorRolls();
+  const doorTables = doorRolls.length ? import('./eight-doors-rolls.mjs?v=1').catch(() => null) : null;
+  Promise.all([load(),doorTables]).then(([data,tables]) => {
+   if (root.isConnected && location.hash === url) mount(root,api,data,url,doorRolls,tables?.resolveDoorRoll);
   }).catch(() => {
    if (!root.isConnected || location.hash !== url) return;
    root.innerHTML = `<p role="alert">${t('The expedition records could not load.','No se pudieron cargar los registros de expedición.')}</p><button class="button" type="button">${t('Retry','Reintentar')}</button>`;
    root.querySelector('button').addEventListener('click',()=>render(api));
   });
  }
- function mount(root,{h,t,sel,canSee,titleOf},[world,bestiary,adventures],url) {
+ function mount(root,{h,t,sel,canSee,titleOf},[world,bestiary,adventures],url,doorRolls,resolveDoorRoll) {
   const state = readDraft();
   const lang = value => t(value.en,value.es);
   const places = world.places.filter(place => canSee(place.id));
@@ -103,7 +130,8 @@ window.AtlasExpeditions = (() => {
   const missing = t('Duration unrecorded for this leg.','Duración sin registrar para este tramo.');
   const sections = {
    itinerary:t('Itinerary','Itinerario'), creatures:t('Creatures & mounts','Criaturas y monturas'),
-   rumors:t('Rumors for the session','Rumores para la sesión'), notes:t('Session notes','Notas de sesión')
+   rumors:t('Rumors for the session','Rumores para la sesión'), notes:t('Session notes','Notas de sesión'),
+   doorRolls:t('The Eight Doors · Table suggestions','Las Ocho Puertas · Sugerencias de mesa')
   };
   let creatureLimit = 8, rumorLimit = 6;
   root.innerHTML = `
@@ -115,7 +143,7 @@ window.AtlasExpeditions = (() => {
      <label class="pack-label">${t('Place','Lugar')}<select id="exp-plan-place"></select></label>
      <button class="button" type="submit">${t('Add stop','Añadir parada')}</button>
     </form>
-    <p class="exp-plan-links"><span data-exp-map></span><a href="#adventurers/travel">${t('Passage calculator','Calculadora de travesías')}</a><a href="#adventurers/expedition-ideas">${t('Generate expedition ideas','Generar ideas de expedición')}</a></p>
+    <p class="exp-plan-links"><span data-exp-map></span><a href="#adventurers/travel">${t('Passage calculator','Calculadora de travesías')}</a><a href="#adventurers/expedition-ideas">${t('Generate expedition ideas','Generar ideas de expedición')}</a><a href="#adventurers/eight-doors">${t('The Eight Doors','Las Ocho Puertas')}</a></p>
    </section>
    <div class="exp-plan-layout">
     <section class="adv-panel exp-plan-itinerary">
@@ -123,6 +151,7 @@ window.AtlasExpeditions = (() => {
      <div data-exp-stops></div>
      <label class="pack-label">${sections.notes}<textarea id="exp-plan-notes" rows="5" maxlength="6000">${h(state.notes)}</textarea></label>
      <div data-exp-pins></div>
+     <div data-exp-door-rolls></div>
      <button type="button" class="button" data-copy-plan>${t('Copy session handout','Copiar ficha de sesión')}</button>
      <p role="status" class="adv-hint" data-exp-status></p>
      <textarea data-exp-copy hidden readonly aria-label="${t('Expedition handout','Ficha de expedición')}"></textarea>
@@ -173,6 +202,31 @@ window.AtlasExpeditions = (() => {
    find('[data-exp-pins]').innerHTML = (selectedCreatures.length ? `<h3>${sections.creatures}</h3><ul class="exp-plan-pins">${selectedCreatures.map(c => `<li>${entry(c.id,lang(c.name))} ${remove('creature',c.id,lang(c.name))}</li>`).join('')}</ul>` : '')+
    (selectedRumors.length ? `<h3>${sections.rumors}</h3><ul class="exp-plan-pins">${selectedRumors.map(row => `<li>${h(lang(row.text))} <small>${h(lang(row.teller))} · ${rumorSource(row)}</small> ${remove('rumor',rumorKey(row),lang(row.text))}</li>`).join('')}</ul>` : '');
   }
+  function doorGroups() {
+   const groups = new Map();
+   for (const key of doorRolls) {
+    const roll = resolveDoorRoll?.(key);
+    if (!roll || !canSee(roll.door)) continue;
+    if (!groups.has(roll.door)) groups.set(roll.door,[]);
+    groups.get(roll.door).push({key,label:t(...roll.label),text:t(...roll.text)});
+   }
+   return groups;
+  }
+  function drawDoorRolls() {
+   const target = find('[data-exp-door-rolls]');
+   if (doorRolls.length && !resolveDoorRoll) {
+    target.innerHTML = `<p role="status">${t('The saved door suggestions could not load.','No se pudieron cargar las sugerencias de las puertas guardadas.')}</p>`;
+    return;
+   }
+   const groups = doorGroups();
+   target.innerHTML = groups.size ? `<h3>${sections.doorRolls}</h3>` + [...groups].map(([door,rolls]) =>
+    `<section class="exp-door-group"><h4>${entry(door)}</h4><ul class="exp-plan-pins">${rolls.map(({key,label,text}) =>
+     `<li><strong>${h(label)}</strong><p>${h(text)}</p>
+      <button type="button" class="adv-copy" data-remove-door-roll="${h(key)}"
+       aria-label="${h(t('Remove','Quitar')+' · '+label+' · '+text)}">${t('Remove','Quitar')}</button></li>`
+    ).join('')}</ul></section>`
+   ).join('') : '';
+  }
   function drawContext() {
    const stops = new Set(itinerary().map(stop => stop.place.id));
    const localCreature = creature => creature.habitat.regions.includes(region) ||
@@ -219,6 +273,11 @@ window.AtlasExpeditions = (() => {
    if (selectedRumors.length) lines.push('',sections.rumors,...selectedRumors.map(row =>
     '• '+lang(row.text)+' ('+lang(row.teller)+') · '+absolute(rumorHref(row))
    ));
+   const doors = doorGroups();
+   if (doors.size) lines.push('',sections.doorRolls);
+   for (const [door,rolls] of doors) {
+    lines.push(titleOf(door)+' · '+absolute('#entry/'+door),...rolls.map(roll => '• '+roll.label+' — '+roll.text));
+   }
    if (state.notes.trim()) lines.push('',sections.notes,state.notes.trim());
    const text = lines.join('\n');
    const fallback = find('[data-exp-copy]');
@@ -259,6 +318,16 @@ window.AtlasExpeditions = (() => {
    const button = event.target.closest('button');
    if (!button) return;
    if (button.hasAttribute('data-copy-plan')) { copy(); return; }
+   const removeRoll = button.dataset.removeDoorRoll;
+   if (removeRoll) {
+    doorRolls = readDoorRolls().filter(key => key !== removeRoll);
+    const saved = saveDoorRolls(doorRolls);
+    status(saved ? t('Removed from handout.','Quitado de la ficha.') :
+     t('Removed for this visit. The browser could not save it.','Quitado para esta visita. El navegador no pudo guardar el cambio.'));
+    drawDoorRolls();
+    (find('[data-remove-door-roll]') || find('[data-copy-plan]')).focus();
+    return;
+   }
    const {action,stop,creature,rumor,more} = button.dataset;
    if (action) {
     const index = Number(stop);
@@ -292,7 +361,7 @@ window.AtlasExpeditions = (() => {
     find(`[data-exp-${more}] li:nth-child(${oldLimit+1}) button`)?.focus();
    }
   });
-  drawPicker(); refresh();
+  drawPicker(); refresh(); drawDoorRolls();
  }
- return {render};
+ return {render,addDoorRolls};
 })();
