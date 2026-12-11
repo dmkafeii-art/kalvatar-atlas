@@ -5,7 +5,7 @@ import {
 } from '../../campaign-session-data.mjs';
 
 // Called after the campaign API has authenticated the viewer and checked membership.
-export function createCampaignSessions({one,all,readAdventure,readBody,dm,fail,json,parse,id,now,byId}) {
+export function createCampaignSessions({one,all,readAdventure,readBody,dm,fail,json,parse,id,now,byId,guard=async()=>{}}) {
   async function earlierRecaps(campaign) {
     const {adventure,published_at} = await readAdventure(campaign,'player');
     return new Map((adventure?.sessions ?? []).map(({number,title,recap}) =>
@@ -133,6 +133,7 @@ export function createCampaignSessions({one,all,readAdventure,readBody,dm,fail,j
       draft = {...draft,...normalizeSessionDetails(body.details)};
       if (action==='publish') {
         if (!draft.recap) invalidSession('session_needs_recap');
+        await guard(campaign,[draft.title,draft.recap],body.confirm_spoilers);
         published = publicSessionDetails(draft,now());
       }
     } else if (action==='plan-save') {
@@ -160,6 +161,7 @@ export function createCampaignSessions({one,all,readAdventure,readBody,dm,fail,j
         draft.cards[position] = {...card,id:previous.id};
       }
       if (action==='reveal') {
+        await guard(campaign,[previous.title,previous.text],body.confirm_spoilers);
         revealed = [revealedSessionCard(previous,now()),...revealed.filter(card=>card.id!==previous.id)];
       }
       if (action==='withdraw') revealed = revealed.filter(card=>card.id!==previous.id);

@@ -10,7 +10,7 @@ export function createPublicCampaigns({all,one,readAdventure,sessions,json,fail}
       COALESCE((SELECT max(json_extract(j.value,'$.number')) FROM json_each(a.published,'$.sessions') j),0)
     ),0) AS latest_session
     FROM campaigns c LEFT JOIN campaign_adventures a ON a.campaign_id=c.id
-    WHERE (a.published IS NOT NULL OR EXISTS(
+    WHERE c.readers='public' AND (a.published IS NOT NULL OR EXISTS(
       SELECT 1 FROM campaign_sessions s WHERE s.campaign_id=c.id AND s.published IS NOT NULL))`;
 
   async function route(method,[id,section,target,...rest]) {

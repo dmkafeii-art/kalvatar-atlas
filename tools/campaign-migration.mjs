@@ -12,7 +12,7 @@ const legacyTables = [
   'invitations', 'invitation_claims', 'campaign_music', 'campaign_adventures',
   'campaign_dm', 'campaign_sessions',
 ];
-const laterTables = ['atlas_google_links', 'campaign_standing'];
+const laterTables = ['atlas_google_links', 'campaign_standing', 'campaign_keys'];
 const transientTables = ['campaign_presence', 'atlas_oauth_attempts', 'atlas_sessions'];
 const bookkeeping = new Set(['_cf_KV', '__drizzle_migrations', 'd1_migrations']);
 const migrations = new URL('../server/migrations/', import.meta.url);

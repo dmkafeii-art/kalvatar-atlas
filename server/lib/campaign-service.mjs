@@ -29,6 +29,15 @@ const hash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(24))).map(x=>x.toString(16).padStart(2,'0')).join('');
 const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^the /,'').trim();
 const presenceLifetime=75000;
+const plain=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// Words from the DM's private list that appear in text meant for the players (accent- and case-blind; a word also catches its plurals).
+export function spoilerHits(words,texts){
+ const hay=' '+texts.filter(t=>typeof t==='string').map(plain).join(' \n ')+' ';
+ return words.filter(word=>{const needle=plain(word).trim();if(!needle)return false;
+  return new RegExp('(?<![\\p{L}\\p{N}])'+needle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+'),'u').test(hay)});
+}
+const allText=value=>typeof value==='string'?[value]:Array.isArray(value)?value.flatMap(allText):value&&typeof value==='object'?Object.values(value).flatMap(allText):[];
+const keyPattern=/^kvk_[a-f0-9]{48}$/;
 function canSee(row,userId,role){
  if(row.visibility==='dm')return role==='dm';
  if(parseGuide(row.body)&&role!=='dm')return false;
@@ -81,6 +90,32 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
   WHERE d.slot=1
   ORDER BY role,name`,[c,c]);
  const dm=m=>{if(m.role!=='dm')fail(403,'dm_only')};
+ const spoilerList=value=>{if(!Array.isArray(value)||value.length>200)fail(400,'invalid_fields');return JSON.stringify([...new Set(value.map(w=>str(w,80)).filter(Boolean))])};
+ async function saveAdventure(c,m,body){
+   if(typeof body.publish!=='boolean')fail(400,'invalid_fields');
+   const expected=num(body.revision,0,100000000);
+   let adventure;
+   try{adventure=normalizeAdventure(body.adventure)}catch(e){fail(400,e.code||'invalid_adventure')}
+   if(adventure.npcs.some(npc=>npc.entry_id&&!byId.has(npc.entry_id)))fail(400,'invalid_entries');
+    if(body.publish)await guardSpoilers(c,allText(adventure),body.confirm_spoilers);
+   const content=JSON.stringify(adventure),published=body.publish?content:null,publishedAt=body.publish?now():null;
+   const row=expected===0
+    ?await one(`INSERT INTO campaign_adventures (campaign_id,draft,published,published_at)
+      SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM campaigns WHERE id=? AND archived=0)
+      ON CONFLICT(campaign_id) DO NOTHING RETURNING *`,[c,content,published,publishedAt,c])
+    :await one(`UPDATE campaign_adventures SET draft=?,published=COALESCE(?,published),
+      published_at=COALESCE(?,published_at),revision=revision+1
+      WHERE campaign_id=? AND revision=? AND EXISTS(SELECT 1 FROM campaigns WHERE id=? AND archived=0)
+      RETURNING *`,[content,published,publishedAt,c,expected,c]);
+   if(!row)fail(409,'edit_conflict');
+   return json(adventureView(row,m.role));
+ }
+ async function guardSpoilers(c,texts,confirmed){
+  if(confirmed===true)return;
+  const row=await one('SELECT spoiler_words FROM campaigns WHERE id=?',[c]);
+  const hits=spoilerHits(parse(row?.spoiler_words,[]),texts);
+  if(hits.length)fail(409,'spoiler_warning',{words:hits});
+ }
  const adventureView=(row,role)=>{
   const view={adventure:parse(row?.published,null),published_at:row?.published_at??null};
   return role==='dm'?{...view,draft:parse(row?.draft,null),revision:row?.revision??0}:view;
@@ -96,7 +131,7 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
  const rowCharacter=c=>({...c,sheet:withoutPdfSource(parse(c.sheet,{}))});
  const fileMeta=f=>({id:f.id,name:f.name,content_type:f.content_type,size:f.size,owner_id:f.owner_id,created_at:f.created_at,url:'/api/campaigns/'+f.campaign_id+'/files/'+f.id});
  async function boundedJson(req){const body=new TextDecoder().decode(await readLimited(req,400000));try{const obj=JSON.parse(body);if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();return obj}catch{fail(400,'invalid_json')}}
- const sessions=createCampaignSessions({one,all,readAdventure,readBody:boundedJson,dm,fail,json,parse,id,now,byId});
+ const sessions=createCampaignSessions({one,all,readAdventure,readBody:boundedJson,dm,fail,json,parse,id,now,byId,guard:guardSpoilers});
  const publicCampaigns=createPublicCampaigns({all,one,readAdventure,sessions,json,fail});
  const standing=createCampaignStanding({one,all,dm,fail,json,readBody:boundedJson,str,num,now});
  const sheet=value=>{
@@ -188,6 +223,13 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
    if(await isMember())return json({campaign_id:inv.campaign_id});
    fail(409,'invitation_full');
   }
+  const bearer=/^Bearer[ \t]+(\S+)$/i.exec(request.headers.get('authorization')||'')?.[1];
+  if(bearer&&!user){
+   if(!keyPattern.test(bearer))fail(401,'key_invalid');
+   const key=await one('SELECT * FROM campaign_keys WHERE token_hash=? AND revoked_at IS NULL',[await hash(bearer)]);
+   if(!key)fail(401,'key_invalid');
+   return keyRoute(request,url,parts,method,key);
+  }
   if(!user)fail(401,'sign_in_required');
   const uid=user.userId;
   const pollingCampaign=parts[0]==='campaigns'&&(parts[2]==='presence'||(parts[2]==='sessions'&&method==='GET'));
@@ -211,37 +253,40 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
    const body=await boundedJson(request),c=id('table'),t=now();
    const count=await one('SELECT count(*) AS n FROM campaigns WHERE owner_id=?',[uid]);if(count.n>=50)fail(400,'campaign_limit');
    const initial=body.unlocked||['kalvatar','goldwind','heartland','humans','travel','calendar','coinage','hunters','companions','hospitality'].filter(x=>byId.has(x));
-   await db.batch([stmt('INSERT INTO campaigns (id,name,description,owner_id,unlocked,created_at,updated_at) VALUES (?,?,?,?,?,?,?)',[c,str(body.name,100,true),str(body.description??'',3000),uid,unlocks(initial),t,t]),stmt("INSERT INTO members (campaign_id,user_id,role,active,joined_at) VALUES (?,?,'dm',1,?)",[c,uid,t])]);return json({id:c},201);
+   await db.batch([stmt("INSERT INTO campaigns (id,name,description,owner_id,unlocked,readers,created_at,updated_at) VALUES (?,?,?,?,?,'table',?,?)",[c,str(body.name,100,true),str(body.description??'',3000),uid,unlocks(initial),t,t]),stmt("INSERT INTO members (campaign_id,user_id,role,active,joined_at) VALUES (?,?,'dm',1,?)",[c,uid,t])]);return json({id:c},201);
   }
   const c=parts[1],m=await membership(c,uid,isManager),section=parts[2],target=parts[3];
   if(m.archived&&method!=='GET'&&!(parts.length===2&&method==='PATCH')&&!(section==='members'&&target===uid))fail(409,'campaign_archived');
   if(section==='standing'&&parts.length<=4)return standing.route(request,{...m,user_id:uid},target??null);
   if(section==='sessions')return sessions.route(request,parts.slice(3),m,number=>upload(request,user,m,'session',{id:String(number)}));
   if(!section){
-   if(method==='GET')return json({campaign:{id:c,name:m.name,description:m.description,owner_id:m.owner_id,unlocked:parse(m.unlocked),version:m.version,archived:m.archived,role:m.role,created_at:m.created_at,updated_at:m.updated_at},featured_music:await one('SELECT id,title,url,provider,scene FROM campaign_music WHERE campaign_id=? AND featured=1 AND archived=0 ORDER BY updated_at DESC LIMIT 1',[c]),members:await campaignMembers(c)});
-   if(method==='PATCH'){dm(m);const body=await boundedJson(request);const changes={name:body.name===undefined?m.name:str(body.name,100,true),description:body.description===undefined?m.description:str(body.description,3000),unlocked:body.unlocked===undefined?m.unlocked:unlocks(body.unlocked),archived:body.archived===undefined?m.archived:num(body.archived,0,1)};const t=now();const result=await stmt('UPDATE campaigns SET name=?,description=?,unlocked=?,archived=?,version=version+1,updated_at=? WHERE id=? AND version=? RETURNING version',[changes.name,changes.description,changes.unlocked,changes.archived,t,c,num(body.version,1,100000000)]).all();if(!result.results?.length)fail(409,'edit_conflict');return json({ok:true,version:result.results[0].version})}
+   if(method==='GET')return json({campaign:{id:c,name:m.name,description:m.description,owner_id:m.owner_id,unlocked:parse(m.unlocked),version:m.version,archived:m.archived,role:m.role,readers:m.readers,...(m.role==='dm'?{spoiler_words:parse(m.spoiler_words)}:{}),created_at:m.created_at,updated_at:m.updated_at},featured_music:await one('SELECT id,title,url,provider,scene FROM campaign_music WHERE campaign_id=? AND featured=1 AND archived=0 ORDER BY updated_at DESC LIMIT 1',[c]),members:await campaignMembers(c)});
+   if(method==='PATCH'){dm(m);const body=await boundedJson(request);const changes={name:body.name===undefined?m.name:str(body.name,100,true),description:body.description===undefined?m.description:str(body.description,3000),unlocked:body.unlocked===undefined?m.unlocked:unlocks(body.unlocked),archived:body.archived===undefined?m.archived:num(body.archived,0,1),readers:body.readers===undefined?m.readers:(['public','table'].includes(body.readers)?body.readers:fail(400,'invalid_fields')),spoiler_words:body.spoiler_words===undefined?m.spoiler_words:spoilerList(body.spoiler_words)};const t=now();const result=await stmt('UPDATE campaigns SET name=?,description=?,unlocked=?,archived=?,readers=?,spoiler_words=?,version=version+1,updated_at=? WHERE id=? AND version=? RETURNING version',[changes.name,changes.description,changes.unlocked,changes.archived,changes.readers,changes.spoiler_words,t,c,num(body.version,1,100000000)]).all();if(!result.results?.length)fail(409,'edit_conflict');return json({ok:true,version:result.results[0].version})}
   }
   if(section==='adventure'&&!target){
    if(method==='GET')return json(await readAdventure(c,url.searchParams.get('view')==='player'?'player':m.role));
    if(method!=='PATCH')fail(405,'method_not_allowed');
    dm(m);
-   const body=await boundedJson(request);
-   if(typeof body.publish!=='boolean')fail(400,'invalid_fields');
-   const expected=num(body.revision,0,100000000);
-   let adventure;
-   try{adventure=normalizeAdventure(body.adventure)}catch(e){fail(400,e.code||'invalid_adventure')}
-   if(adventure.npcs.some(npc=>npc.entry_id&&!byId.has(npc.entry_id)))fail(400,'invalid_entries');
-   const content=JSON.stringify(adventure),published=body.publish?content:null,publishedAt=body.publish?now():null;
-   const row=expected===0
-    ?await one(`INSERT INTO campaign_adventures (campaign_id,draft,published,published_at)
-      SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM campaigns WHERE id=? AND archived=0)
-      ON CONFLICT(campaign_id) DO NOTHING RETURNING *`,[c,content,published,publishedAt,c])
-    :await one(`UPDATE campaign_adventures SET draft=?,published=COALESCE(?,published),
-      published_at=COALESCE(?,published_at),revision=revision+1
-      WHERE campaign_id=? AND revision=? AND EXISTS(SELECT 1 FROM campaigns WHERE id=? AND archived=0)
-      RETURNING *`,[content,published,publishedAt,c,expected,c]);
-   if(!row)fail(409,'edit_conflict');
-   return json(adventureView(row,m.role));
+   return saveAdventure(c,m,await boundedJson(request));
+  }
+  if(section==='keys'){
+   dm(m);
+   if(!target&&method==='GET')return json({keys:await all('SELECT id,label,created_at,last_used_at,revoked_at FROM campaign_keys WHERE campaign_id=? ORDER BY created_at DESC',[c])});
+   if(!target&&method==='POST'){
+    const b=await boundedJson(request),label=str(b.label??'Flare',60,true);
+    const active=await one('SELECT count(*) AS n FROM campaign_keys WHERE campaign_id=? AND revoked_at IS NULL',[c]);if(active.n>=10)fail(400,'key_limit');
+    const kid=id('key'),keyUser='agent_'+kid.slice(4),raw='kvk_'+token(),t=now();
+    await db.batch([
+     stmt('INSERT INTO users (id,name,email,created_at,updated_at) VALUES (?,?,?,?,?)',[keyUser,label,'',t,t]),
+     stmt('INSERT INTO campaign_keys (id,campaign_id,user_id,label,token_hash,created_by,created_at) VALUES (?,?,?,?,?,?,?)',[kid,c,keyUser,label,await hash(raw),uid,t]),
+    ]);
+    return json({id:kid,label,token:raw},201);
+   }
+   if(target&&!parts[4]&&method==='DELETE'){
+    const r=await run('UPDATE campaign_keys SET revoked_at=? WHERE id=? AND campaign_id=? AND revoked_at IS NULL',[now(),target,c]);
+    if(!r.meta.changes)fail(404,'not_found');return json({ok:true});
+   }
+   fail(405,'method_not_allowed');
   }
   if(section==='presence'&&!target){
    const time=Date.now(),cutoff=time-presenceLifetime;
@@ -298,16 +343,16 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
   if(section==='topics'){
    if(!target){
     if(method==='GET'){const rows=await all('SELECT t.*,u.name AS author_name,(SELECT count(*) FROM replies p WHERE p.topic_id=t.id AND p.archived=0) AS reply_count FROM topics t JOIN users u ON u.id=t.author_id WHERE t.campaign_id=? ORDER BY t.pinned DESC,t.updated_at DESC LIMIT 2000',[c]);return json({topics:rows.filter(t=>canSee(t,uid,m.role)).map(rowTopic)})}
-    if(method==='POST'){const b=await boundedJson(request),k=b.kind==='thread'?'thread':'note',v=visibility(b.visibility,k,m),body=str(b.body??'',50000),t=now(),tid=id('topic');requirePrivateGuide(body,null,k,v,m);await run('INSERT INTO topics (id,campaign_id,author_id,kind,visibility,title,body,entry_refs,session,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)',[tid,c,uid,k,v,str(b.title,160,true),body,JSON.stringify(refs(body)),str(b.session??'',80),t,t]);return json({id:tid},201)}
+    if(method==='POST'){const b=await boundedJson(request),k=b.kind==='thread'?'thread':'note',v=visibility(b.visibility,k,m),body=str(b.body??'',50000),t=now(),tid=id('topic');if(v==='shared'&&m.role==='dm')await guardSpoilers(c,[b.title,body],b.confirm_spoilers);requirePrivateGuide(body,null,k,v,m);await run('INSERT INTO topics (id,campaign_id,author_id,kind,visibility,title,body,entry_refs,session,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)',[tid,c,uid,k,v,str(b.title,160,true),body,JSON.stringify(refs(body)),str(b.session??'',80),t,t]);return json({id:tid},201)}
    }
    const t=await topic(c,target,uid,m);
    if(parts[4]==='history'&&method==='GET')return json({revisions:await history('topic',t,uid,m)});
    if(parts[4]==='replies'&&method==='POST'){
-    if(t.archived)fail(409,'topic_archived');const b=await boundedJson(request),body=str(b.body,20000,true),rid=id('reply'),ts=now();await db.batch([stmt('INSERT INTO replies (id,topic_id,campaign_id,author_id,body,entry_refs,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)',[rid,t.id,c,uid,body,JSON.stringify(refs(body)),ts,ts]),stmt('UPDATE topics SET updated_at=? WHERE id=?',[ts,t.id])]);return json({id:rid},201);
+    if(t.archived)fail(409,'topic_archived');const b=await boundedJson(request),body=str(b.body,20000,true),rid=id('reply'),ts=now();if(t.visibility==='shared'&&m.role==='dm')await guardSpoilers(c,[body],b.confirm_spoilers);await db.batch([stmt('INSERT INTO replies (id,topic_id,campaign_id,author_id,body,entry_refs,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)',[rid,t.id,c,uid,body,JSON.stringify(refs(body)),ts,ts]),stmt('UPDATE topics SET updated_at=? WHERE id=?',[ts,t.id])]);return json({id:rid},201);
    }
    if(parts[4]==='files')return upload(request,user,m,'topic',t);
    if(parts.length===4&&method==='GET'){const posts=await all('SELECT p.*,u.name AS author_name FROM replies p JOIN users u ON u.id=p.author_id WHERE p.topic_id=? ORDER BY p.created_at LIMIT 2000',[t.id]);const attachments=await all("SELECT * FROM files WHERE campaign_id=? AND (parent_type='topic' AND parent_id=? OR parent_type='reply' AND parent_id IN (SELECT id FROM replies WHERE topic_id=?))",[c,t.id,t.id]);return json({topic:{...rowTopic(t),can_edit:t.author_id===uid||(m.role==='dm'&&t.visibility!=='private')},replies:posts.map(p=>({...p,entry_refs:parse(p.entry_refs),can_edit:p.author_id===uid||m.role==='dm',files:attachments.filter(f=>f.parent_type==='reply'&&f.parent_id===p.id).map(fileMeta)})),files:attachments.filter(f=>f.parent_type==='topic').map(fileMeta)})}
-   if(parts.length===4&&method==='PATCH'){editTopic(t,uid,m);const b=await boundedJson(request);const vis=b.visibility===undefined?t.visibility:visibility(b.visibility,t.kind,m);if(t.author_id!==uid&&vis!==t.visibility)fail(403,'author_only');const body=b.body===undefined?t.body:str(b.body,50000);requirePrivateGuide(body,t.body,t.kind,vis,m);if(b.pinned!==undefined)dm(m);const updated=await mutate('topics','topic',t,uid,b.version,{title:b.title===undefined?t.title:str(b.title,160,true),body,entry_refs:JSON.stringify(refs(body)),session:b.session===undefined?t.session:str(b.session,80),visibility:vis,pinned:b.pinned===undefined?t.pinned:num(b.pinned,0,1),archived:b.archived===undefined?t.archived:num(b.archived,0,1)},t.visibility,t.author_id);return json({topic:rowTopic(updated)})}
+   if(parts.length===4&&method==='PATCH'){editTopic(t,uid,m);const b=await boundedJson(request);const vis=b.visibility===undefined?t.visibility:visibility(b.visibility,t.kind,m);if(t.author_id!==uid&&vis!==t.visibility)fail(403,'author_only');const body=b.body===undefined?t.body:str(b.body,50000);requirePrivateGuide(body,t.body,t.kind,vis,m);if(vis==='shared'&&m.role==='dm')await guardSpoilers(c,[b.title??t.title,body],b.confirm_spoilers);if(b.pinned!==undefined)dm(m);const updated=await mutate('topics','topic',t,uid,b.version,{title:b.title===undefined?t.title:str(b.title,160,true),body,entry_refs:JSON.stringify(refs(body)),session:b.session===undefined?t.session:str(b.session,80),visibility:vis,pinned:b.pinned===undefined?t.pinned:num(b.pinned,0,1),archived:b.archived===undefined?t.archived:num(b.archived,0,1)},t.visibility,t.author_id);return json({topic:rowTopic(updated)})}
   }
   if(section==='replies'&&target){const p=await one('SELECT * FROM replies WHERE id=? AND campaign_id=?',[target,c]);if(!p)fail(404,'not_found');const t=await topic(c,p.topic_id,uid,m);if(parts[4]==='files')return upload(request,user,m,'reply',p);if(parts[4]==='history'&&method==='GET'){const records=await history('reply',{...p,author_id:p.author_id},uid,m);return json({revisions:records})}if(method==='PATCH'){if(p.author_id!==uid&&m.role!=='dm')fail(403,'author_only');const b=await boundedJson(request),body=b.body===undefined?p.body:str(b.body,20000,true);const updated=await mutate('replies','reply',p,uid,b.version,{body,entry_refs:JSON.stringify(refs(body)),archived:b.archived===undefined?p.archived:num(b.archived,0,1)},t.visibility,t.author_id);return json({reply:updated})}}
   if(section==='characters'){
@@ -348,6 +393,49 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
    return json({format:'kalvatar-campaign',version:1,exported_at:now(),campaign:{name:m.name,description:m.description,unlocked:parse(m.unlocked)},members:(await campaignMembers(c)).map(({name,role})=>({name,role})),topics:ts.map(rowTopic),replies:replyRows,characters:chars,adventure:await readAdventure(c,m.role),sessions:sessionViews,standing:await standing.snapshot(c),music:await all('SELECT s.*,u.name AS author_name FROM campaign_music s JOIN users u ON u.id=s.author_id WHERE s.campaign_id=?',[c]),revisions,files:f})
   }
   fail(404,'not_found');
+ }
+ // A campaign key may read the campaign and write drafts and DM-only notes. It never publishes, reveals,
+ // invites, uploads or changes settings, and it sees no notes that players keep for themselves or send to the DM.
+ async function keyRoute(request,url,parts,method,key){
+  const [root,c,section,target,sub]=parts;
+  if(root!=='campaigns'||c!==key.campaign_id)fail(403,'key_scope');
+  const campaign=await one('SELECT * FROM campaigns WHERE id=?',[c]);
+  if(!campaign)fail(404,'campaign_not_found');
+  if(campaign.archived&&method!=='GET')fail(409,'campaign_archived');
+  await run('UPDATE campaign_keys SET last_used_at=? WHERE id=?',[now(),key.id]);
+  const m={...campaign,campaign_id:c,role:'dm'},uid=key.user_id;
+  if(!section&&method==='GET')return json({campaign:{id:c,name:m.name,description:m.description,unlocked:parse(m.unlocked),readers:m.readers,spoiler_words:parse(m.spoiler_words),version:m.version,archived:m.archived,role:'key'}});
+  if(section==='adventure'&&!target){
+   if(method==='GET')return json(await readAdventure(c,'dm'));
+   if(method==='PATCH'){const body=await boundedJson(request);if(body.publish!==false)fail(403,'key_cannot_publish');return saveAdventure(c,m,body)}
+  }
+  if(section==='sessions'&&sub!=='image'){
+   if(method==='PATCH'){const b=await request.clone().json().catch(()=>({}));if(!['save','import','card-save'].includes(b.action))fail(403,'key_cannot_publish')}
+   if(['GET','POST','PATCH'].includes(method))return sessions.route(request,parts.slice(3),m,()=>fail(403,'key_scope'));
+  }
+  if(section==='topics'&&!sub){
+   const readable=t=>t.visibility==='dm'||t.visibility==='shared';
+   if(!target&&method==='GET')return json({topics:(await all('SELECT t.*,u.name AS author_name FROM topics t JOIN users u ON u.id=t.author_id WHERE t.campaign_id=? ORDER BY t.updated_at DESC LIMIT 2000',[c])).filter(readable).map(rowTopic)});
+   if(!target&&method==='POST'){
+    const b=await boundedJson(request);if(b.kind==='thread'||b.visibility!=='dm')fail(403,'key_dm_notes_only');
+    const body=str(b.body??'',50000),t=now(),tid=id('topic');requirePrivateGuide(body,null,'note','dm',m);
+    await run('INSERT INTO topics (id,campaign_id,author_id,kind,visibility,title,body,entry_refs,session,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)',[tid,c,uid,'note','dm',str(b.title,160,true),body,JSON.stringify(refs(body)),str(b.session??'',80),t,t]);
+    return json({id:tid},201);
+   }
+   if(target){
+    const t=await one('SELECT t.*,u.name AS author_name FROM topics t JOIN users u ON u.id=t.author_id WHERE t.id=? AND t.campaign_id=?',[target,c]);
+    if(!t||!readable(t))fail(404,'topic_not_found');
+    if(method==='GET')return json({topic:rowTopic(t)});
+    if(method==='PATCH'){
+     if(t.author_id!==uid||t.visibility!=='dm')fail(403,'author_only');
+     const b=await boundedJson(request);if(b.visibility!==undefined&&b.visibility!=='dm')fail(403,'key_dm_notes_only');
+     const body=b.body===undefined?t.body:str(b.body,50000);
+     const updated=await mutate('topics','topic',t,uid,b.version,{title:b.title===undefined?t.title:str(b.title,160,true),body,entry_refs:JSON.stringify(refs(body)),session:b.session===undefined?t.session:str(b.session,80),archived:b.archived===undefined?t.archived:num(b.archived,0,1)},'dm',t.author_id);
+     return json({topic:rowTopic(updated)});
+    }
+   }
+  }
+  fail(403,'key_scope');
  }
  async function upload(request,user,m,type,entity){
   if(request.method!=='POST')fail(405,'method_not_allowed');if(!bucket)fail(503,'files_unavailable');

@@ -158,6 +158,11 @@ await api(table + '/adventure', linked.user, {
   method: 'PATCH', body: { revision: 0, publish: true, adventure: blankAdventure('Public journal') },
 });
 const publicTable = 'public-campaigns/' + campaign.id;
+// New campaigns are read by the table only until the DM opens them to the public.
+await api(publicTable + '/adventure', null, { status: 404 });
+const { campaign: details } = await api(table, linked.user);
+assert.equal(details.readers, 'table');
+await api(table, linked.user, { method: 'PATCH', body: { version: details.version, readers: 'public' } });
 assert.equal((await api(publicTable + '/adventure')).adventure.title, 'Public journal');
 await api(table + '/adventure', linked.user, {
   method: 'PATCH', body: { revision: 1, publish: false, adventure: blankAdventure('DM adventure draft') },
