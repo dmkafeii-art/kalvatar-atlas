@@ -33,7 +33,7 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 - **English and Spanish move together:** every change to `entries.json` has its twin in `entries_es.json` (same ids, same number of sections). The same goes for `glossary`, `rumors`, `timeline`, `tours` and `calendar`.
 - **Approved illustrations are not regenerated or replaced** without Kafeii's approval. Image conventions are in `ASSETS.md`.
 - **Bump the `?v=` query** on any CSS, JS or JSON file you change, so phones don't keep the old copy.
-- **No frameworks, no build step, no new dependencies** without Kafeii's approval.
+- **No frameworks, no build step for GitHub Pages, no new dependencies** without Kafeii's approval. The standalone campaign deployment packages the same static Atlas and its Worker.
 
 ## Where things live
 
@@ -47,6 +47,7 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 | `backup.js` | Save and restore every `kalvatar-…` key in this browser (reading list page) |
 | `sw.js`, `offline.js` | Offline reading (service worker, network first). Never cache-first anything but images and fonts. Audio is never cached. Signed-in routes (`/api/`, sign-in and sign-out, `/callback`, `/_next/`) and `private` or `no-store` responses are never answered or kept. |
 | `CAMPAIGN-LEDGER.md` | Shared campaign ledger: review, test plan for the signed-in server (https://kalvatar-atlas.dmkafeii.chatgpt.site/), server-side ledger plan |
+| `server/`, `tools/prepare-campaign-site.mjs` | Google sign-in, campaign API, database migrations, and packaging the current Atlas for standalone hosting. See `server/README.md`. |
 | `soundtrack.js`, `soundtrack-data.js`, `assets/soundtrack/` | Original soundtrack: one audio element, a playlist per region (`world` when a region has none), mute and volume saved in `kalvatar-soundtrack-v1`. To add a track, put the MP3 in `assets/soundtrack/` unchanged and add its line (with `sha256`) to `soundtrack-data.js`. |
 | `data/`, `tools/world-data/` | Structured world data built from the published entries: `data/houses.json`, `data/bestiary.json`, `data/places.json`, `data/economy.json`, `data/adventure-tables.json` (schema in `data/README.md`, open questions in `data/REVIEW.md`). Rebuild with `node tools/world-data/build.mjs` after changing entries or stat blocks; people, kinship and creature uses read by hand are in `tools/world-data/houses-people.mjs` and `bestiary-uses.mjs`. Procedural table rows are in `tables-procedural.mjs`. Checks: `houses-check`, `bestiary-check`, `places-check`, `economy-check`, `tables-check` in `tests/`. |
 | `e/`, `es/`, `tools/share-pages.mjs` | Share pages, one per entry and language, for link previews. **After adding or renaming entries, or changing a title, summary or illustration, run `node tools/share-pages.mjs`** (the data check fails until you do). |

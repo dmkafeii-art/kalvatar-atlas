@@ -11,4 +11,5 @@ campaign app's private storage.
 - [Open the active campaigns](https://kalvatar-atlas.dmkafeii.chatgpt.site/#campaigns)
 
 Start with [AGENTS.md](AGENTS.md), [CANON.md](CANON.md), and [HANDOFF.md](HANDOFF.md).
-The independent campaign app and Google sign-in are tracked in [ROADMAP.md](ROADMAP.md).
+The [campaign server guide](server/README.md) covers local development, Google
+sign-in and deployment from this repository.
