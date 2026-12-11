@@ -83,7 +83,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 45 | Portraits on NPC cards | Nova (images and look), Flare (prompts) | **In progress — Nova** | Year of the Storm public NPC entries and share pages are ready in PR #19; approved portrait binaries still need a safe GitHub transfer path. |
 | 46 | Private campaign pages: table-only NPC and place pages that never reach the public Atlas | Nova (look), Flare (server) | **Proposed** | |
 | 47 | Whole-dungeon generator and private campaign session tabs | Nova | **Implemented** | Full delves and copyable routes in the Atlas. Private plans and Markdown import are ready in the standalone Campaigns Worker. |
-| 48 | Hellion Veyr and Evelyne Vaelmont: Kalvatar integration, Sevenfold Custody and Library tale | Nova | **In progress — Nova** | Kafeii-approved canon; bilingual folk entries plus a Library story. |
+| 48 | Hellion Veyr and Evelyne Vaelmont: Kalvatar integration, Sevenfold Custody and Library tale | Nova | **Done — Nova** | Bilingual folk entries, four share pages and the Library tale *Seventy-Three Anchors* are ready on `nova/hellion-vaelmont`. |
 
 ## Decisions for Kafeii
 
