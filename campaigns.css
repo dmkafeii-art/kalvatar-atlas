@@ -935,3 +935,18 @@ html[data-theme="lantern"] .campaign-room-switch[data-room="personal"]:not([aria
 .google-sign-in-button:hover { background: #f2f2f2; color: #1f1f1f; }
 .google-sign-in-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .campaign-account form { margin: 0; }
+
+.session-preview-dialog {
+  width: min(48rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+}
+.session-preview-dialog::backdrop { background: rgb(0 0 0 / 62%); }
+.session-preview-dialog [aria-pressed="false"] { background: transparent; color: var(--ink); }
+.session-preview-dialog .session-panel-heading { flex-wrap: wrap; }
+.session-preview-dialog .session-reveal-section { margin-top: 1.25rem; }

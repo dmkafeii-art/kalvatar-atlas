@@ -2,6 +2,19 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11, Nova — Campaign journal previews
+
+- The DM room opens a read-only journal preview with player and public
+  views. Both use the existing audience-specific endpoints, and switching
+  views preserves the current session. An unpublished campaign shows the
+  public empty state.
+- Session preparation previews the text in the current form and already
+  revealed cards before publication. The preview uses the session reader
+  and the same public card fields as the server. Preparation notes and
+  unrevealed cards stay in the DM workshop. Closing the preview keeps edits.
+- The standalone Worker has the changes. The live campaign host still
+  awaits the production migration.
+
 ## 2026-12-11, Nova — Campaign production configuration
 
 - The release tool builds a separate Wrangler config from the final HTTPS

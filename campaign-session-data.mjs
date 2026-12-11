@@ -97,6 +97,10 @@ export function revealedSessionCard(card, stamp) {
   return {id,kind,title,text,entry_id,atlas_url,image_id,revealed_at:stamp};
 }
 
+export function publicSessionCard({id,kind,title,text,entry_id,atlas_url,revealed_at}) {
+  return {id,kind,title,text,entry_id,atlas_url,revealed_at};
+}
+
 export function sessionCardKey(card) {
   return card.kind+'|'+card.title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 }
