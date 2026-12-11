@@ -53499,7 +53499,20 @@
     ]
    }
   ],
-  "title": "Rovan Ashkar"
+  "title": "Rovan Ashkar",
+  "gallery": [
+   {
+    "src": "assets/folk/rovan-ashkar-approved-v1.webp",
+    "thumb": "assets/folk/rovan-ashkar-approved-v1.webp",
+    "full": "assets/folk/rovan-ashkar-approved-v1.webp",
+    "width": 640,
+    "height": 800,
+    "alt": "Rovan Ashkar en el Salón de Guerra bajo una tormenta creciente.",
+    "caption": "La Tempestad del Sur",
+    "label": "La Tempestad del Sur",
+    "presentation": "gallery"
+   }
+  ]
  },
  "therroc-vol-kohrhal": {
   "gloss": "Emperor Therroc Vol Kohr’Hal",
@@ -56823,5 +56836,429 @@
    }
   ],
   "title": "El Piso de la Aguja"
+ },
+ "renna-quill": {
+  "title": "Renna Quill",
+  "subtitle": "Senescal de Stormwatch",
+  "summary": "La senescal pelirroja de Stormwatch Keep: mirada rápida, sonrisa de zorro, libreta en mano y demasiadas llaves.",
+  "facts": [
+   [
+    "Cargo",
+    "Senescal de Stormwatch Keep"
+   ],
+   [
+    "Conocida por",
+    "una sonrisa de zorro, una libreta y demasiadas llaves"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En Stormwatch",
+    "paragraphs": [
+     "Renna explica las reglas que Rovan no explica. Se ocupa de horarios, llaves, uniformes, habitaciones y de los cien detalles que impiden que una fortaleza se convierta en caos.",
+     "Su trato es alegre, preciso y ligeramente travieso; puede hacer que una corrección administrativa suene como una broma privada."
+    ]
+   }
+  ]
+ },
+ "elara-vaelor-ashkar": {
+  "title": "Elara",
+  "subtitle": "La niña silenciosa de Stormwatch",
+  "summary": "Una niña tímida de cinco años, cabello oscuro, ojos gris tormenta, una manta azul gastada y afición por coleccionar piedras bonitas.",
+  "facts": [
+   [
+    "Edad",
+    "5"
+   ],
+   [
+    "Hogar",
+    "Stormwatch Keep"
+   ],
+   [
+    "Conocida por",
+    "piedritas bonitas, una manta azul gastada y mirar las tormentas"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Una presencia tranquila",
+    "paragraphs": [
+     "Elara observa antes de hablar. Los desconocidos pueden abrumarla, pero nota detalles que otras personas pasan por alto.",
+     "Las tormentas no le dan miedo. Puede pasar horas frente a una ventana alta viendo el mar iluminarse de azul."
+    ]
+   }
+  ]
+ },
+ "tavi-vaelor-ashkar": {
+  "title": "Tavian “Tavi” Vaelor-Ashkar",
+  "subtitle": "Un defensor muy pequeño",
+  "summary": "Cinco años, ruidoso, terco, dramático y siempre dispuesto a ponerse entre su hermana y los problemas.",
+  "facts": [
+   [
+    "Edad",
+    "5"
+   ],
+   [
+    "Hogar",
+    "Stormwatch Keep"
+   ],
+   [
+    "Equipo",
+    "una espada de madera y demasiada confianza"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Protector",
+    "paragraphs": [
+     "Tavi es ruidoso donde Elara es silenciosa. Discute, se escapa, desafía instrucciones y se toma absolutamente en serio proteger a su hermana.",
+     "Su valentía es real. También lo es su talento para convertir una tarde normal en un informe de incidente."
+    ]
+   }
+  ]
+ },
+ "nell-merrow": {
+  "title": "Nell Merrow",
+  "subtitle": "Cuatro cobres",
+  "summary": "La aasimar de once años que trabaja como recadera, guía, contable y prodigio mercantil de Greyhook; inquietantemente competente y dispuesta a cobrar por absolutamente todo.",
+  "facts": [
+   [
+    "Edad",
+    "11"
+   ],
+   [
+    "Linaje",
+    "Aasimar"
+   ],
+   [
+    "Trabaja en",
+    "Greyhook"
+   ],
+   [
+    "Primer precio",
+    "Cuatro cobres por indicaciones"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Todo tiene precio",
+    "paragraphs": [
+     "Nell lee manifiestos, cuenta inventario y detecta una suma incorrecta más rápido que muchos comerciantes adultos. Lleva un ledger gastado y trata cada acuerdo como algo que debería quedar escrito.",
+     "Sus rasgos aasimar son discretos: piel ligeramente nacarada, cabello oscuro con mechones plateados y ojos gris claro con pequeñas vetas doradas."
+    ]
+   }
+  ]
+ },
+ "edrin-ashkar": {
+  "title": "Edrin Ashkar",
+  "subtitle": "Old Ed del Crooked Gull",
+  "summary": "El curtido posadero de sesenta y siete años detrás de la mejor comida y el hogar más cálido de Greyhook.",
+  "facts": [
+   [
+    "Edad",
+    "67"
+   ],
+   [
+    "Regenta",
+    "The Crooked Gull"
+   ],
+   [
+    "Conocido como",
+    "Old Ed"
+   ],
+   [
+    "Regla",
+    "Comida primero. Miseria después."
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Crooked Gull",
+    "paragraphs": [
+     "Edrin cocina, pesca, repara, escucha y parece conocer cada camino y corriente alrededor de Greyhook. Su posada es modesta, cálida y demasiado buena para un puerto tan pobre.",
+     "Parece un hombre que antes resolvía problemas con una espada y descubrió que el estofado suele ser más útil."
+    ]
+   }
+  ]
+ },
+ "pip": {
+  "title": "Pip",
+  "subtitle": "Grumete del Fair Ledger",
+  "summary": "Un flaco grumete de doce años: pecoso, alegre, descalzo siempre que puede y normalmente en algún lugar alto del aparejo.",
+  "facts": [
+   [
+    "Edad",
+    "12"
+   ],
+   [
+    "Barco",
+    "Fair Ledger"
+   ],
+   [
+    "Rol",
+    "grumete"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En el aparejo",
+    "paragraphs": [
+     "Pip lleva ropa de marinero remendada y un gorro tejido demasiado grande que suele caerle sobre un ojo. Tiene la energía de una gaviota robando desayuno y más o menos el mismo respeto por su seguridad personal.",
+     "Trabaja duro, ríe con facilidad y conoce el aparejo del Fair Ledger mejor que muchos adultos a bordo."
+    ]
+   }
+  ]
+ },
+ "ottilie-brask": {
+  "title": "Capitana Ottilie Brask",
+  "subtitle": "Capitana del Fair Ledger",
+  "summary": "Una curtida capitana mercante en sus cincuenta, con cabello entrecano, pipa de arcilla y poca paciencia para el teatro.",
+  "facts": [
+   [
+    "Barco",
+    "Fair Ledger"
+   ],
+   [
+    "Comercio",
+    "rutas de grano de House Merrow"
+   ],
+   [
+    "Conocida por",
+    "una mirada nada impresionada y una pipa de arcilla"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Al timón",
+    "paragraphs": [
+     "Brask lleva suficientes años en el mar como para desconfiar de explicaciones dramáticas. Le importan el clima, la carga, la tripulación y que el barco llegue donde dice el manifiesto.",
+     "Su pesado abrigo de lana huele a sal, humo y lluvia."
+    ]
+   }
+  ]
+ },
+ "old-harl": {
+  "title": "Capitán Harlan “Old Harl” Ostrow",
+  "subtitle": "The Anchor",
+  "summary": "Antiguo capitán célebre; ahora el narrador más ruidoso del muelle de Greyhook, normalmente sentado en un barril con una botella en la mano.",
+  "facts": [
+   [
+    "Conocido como",
+    "Old Harl; The Anchor"
+   ],
+   [
+    "Edad",
+    "alrededor de 70"
+   ],
+   [
+    "Se le encuentra en",
+    "los muelles de Greyhook y The Drowned Rat"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La leyenda del muelle",
+    "paragraphs": [
+     "Harl lleva un abrigo naval tan viejo que parece tener historia propia y una espada corta de marinero que le queda demasiado pequeña. Puede hacer reír a medio muelle antes del desayuno.",
+     "Algunas noches la risa desaparece. Greyhook aprendió a no preguntar."
+    ]
+   }
+  ]
+ },
+ "sergeant-dace": {
+  "title": "Sargento Dace",
+  "subtitle": "La paciente escolta de Stormwatch",
+  "summary": "Un soldado silencioso y severo de Stormwatch, conocido por su paciencia, discreción y una linterna después del anochecer.",
+  "facts": [
+   [
+    "Rango",
+    "Sargento"
+   ],
+   [
+    "Puesto",
+    "Stormwatch"
+   ],
+   [
+    "Conocido por",
+    "paciencia, discreción y una linterna después del anochecer"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Después del anochecer",
+    "paragraphs": [
+     "Dace es uno de los soldados que Greyhook reconoce a simple vista. Su trato es formal sin crueldad y seco sin ser desagradable.",
+     "Cuando alguien necesita que lo lleven a casa en vez de arrestarlo, Dace suele ser el hombre enviado."
+    ]
+   }
+  ]
+ },
+ "tamsin-reyle": {
+  "title": "Tamsin Reyle",
+  "subtitle": "Surveyor de la costa sur",
+  "summary": "Una surveyor precisa que viaja con mapas, instrumentos de latón, muchos bolsillos y preguntas muy cuidadosas.",
+  "facts": [
+   [
+    "Edad",
+    "38"
+   ],
+   [
+    "Profesión",
+    "surveyor"
+   ],
+   [
+    "Viaja por",
+    "la costa sur"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Palabras medidas",
+    "paragraphs": [
+     "Tamsin es amable, paciente y observadora. Hace preguntas exactas, anota respuestas exactas y rara vez desperdicia una frase.",
+     "Su sonrisa es suficientemente amistosa. Su atención es más difícil de ignorar."
+    ]
+   }
+  ]
+ },
+ "orla-dane": {
+  "title": "Orla Dane",
+  "subtitle": "Assistant quartermaster de Stormwatch",
+  "summary": "Una administradora fácil de pasar por alto, con dedos manchados de tinta, un ledger y las llaves de demasiados almacenes.",
+  "facts": [
+   [
+    "Puesto",
+    "Assistant quartermaster"
+   ],
+   [
+    "Trabaja en",
+    "Stormwatch Keep"
+   ],
+   [
+    "Conocida por",
+    "ledgers, almacenes y dedos manchados de tinta"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En los almacenes",
+    "paragraphs": [
+     "Orla es amable, nerviosa y extraordinariamente fácil de pasar por alto. Mantiene el uniforme sencillo y los registros ordenados.",
+     "Si una caja entró a Stormwatch por la puerta correcta, hay bastantes posibilidades de que Orla sepa dónde terminó."
+    ]
+   }
+  ]
+ },
+ "mara-venn": {
+  "title": "Mara Venn",
+  "subtitle": "Comandante de seguridad de Stormwatch",
+  "summary": "La comandante de seguridad de Stormwatch: cabello oscuro corto, cicatriz en la barbilla y armadura práctica gris oscuro con detalles cobalto.",
+  "facts": [
+   [
+    "Puesto",
+    "Comandante de seguridad"
+   ],
+   [
+    "Destino",
+    "Stormwatch Keep"
+   ],
+   [
+    "Conocida por",
+    "una inspección que deja escapar muy poco"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En la puerta",
+    "paragraphs": [
+     "El trabajo de Mara es sencillo de describir y difícil de hacer: nada desconocido llega al corazón de Stormwatch sin pasar primero por su gente.",
+     "Es competente, seca y difícil de encantar. Los visitantes suelen recordar su mirada."
+    ]
+   }
+  ]
+ },
+ "sabine-holt": {
+  "title": "Sabine Holt",
+  "subtitle": "Gobernanta de Stormwatch",
+  "summary": "Sesenta y un años, cabello gris hierro, vestido severo, ojos agudos pero amables y más autoridad que la mayoría de las fortificaciones.",
+  "facts": [
+   [
+    "Edad",
+    "61"
+   ],
+   [
+    "Rol",
+    "Gobernanta"
+   ],
+   [
+    "Destino",
+    "Stormwatch Keep"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Autoridad absoluta",
+    "paragraphs": [
+     "Sabine es estricta sin ser cruel. Mantiene las habitaciones, lecciones y rutinas de los niños funcionando con eficiencia militar y no parece particularmente impresionada por el rango.",
+     "Una pequeña ballesta cuelga discretamente al alcance de la mano en sus habitaciones. Nadie parece muy dispuesto a preguntar por qué."
+    ]
+   }
+  ]
+ },
+ "ser-lucan-pomfrey": {
+  "title": "Ser Lucan Pomfrey",
+  "subtitle": "Maestro de esgrima y conocedor de sí mismo",
+  "summary": "Un noble impecable de treinta y seis años cuyo pompadour lacado quizá sea lo más disciplinado del patio de entrenamiento.",
+  "facts": [
+   [
+    "Edad",
+    "36"
+   ],
+   [
+    "Profesión",
+    "Maestro de esgrima"
+   ],
+   [
+    "Equipo",
+    "rapier enjoyado, espejo de plata, peine de bolsillo"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Forma perfecta",
+    "paragraphs": [
+     "Lucan viste azul cielo y oro, usa guantes blancos en lugares donde los guantes blancos no deberían sobrevivir y puede inspeccionar su reflejo mientras otra persona le habla.",
+     "Su rapier enjoyado está impecable. Hasta ahora, el espejo recibe bastante más uso."
+    ]
+   }
+  ]
+ },
+ "greyhook-goat": {
+  "title": "La cabra de Greyhook",
+  "subtitle": "Enemiga del papeleo",
+  "summary": "Una cabra blanca y marrón del muelle sin respeto por manifiestos, cajas ni consecuencias.",
+  "facts": [
+   [
+    "Especie",
+    "Cabra"
+   ],
+   [
+    "Hábitat",
+    "muelles de Greyhook"
+   ],
+   [
+    "Dieta",
+    "hierba, cuerda y documentos de embarque cuando hay"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Sin remordimientos",
+    "paragraphs": [
+     "Greyhook tiene muchas cabras. Esta alcanzó cierta distinción local al considerar los documentos de embarque una categoría alimenticia y responder a las quejas con completa certeza moral.",
+     "Nadie parece ser su dueño cuando se discuten daños."
+    ]
+   }
+  ]
  }
 }
