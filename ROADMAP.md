@@ -55,7 +55,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 28 | Campaigns and Google sign-in in the shared GitHub repository | **Source and tests ready — Nova** | The standalone server uses the current Atlas. Production deployment and campaign data migration are pending. |
 
-| 29 | Prepare the independent Campaigns release and verify the deployment configuration | **In progress — Nova** |
+| 29 | Prepare the independent Campaigns release and verify the deployment configuration | **Done — Nova** | Production config and domain cutover supported. See `server/README.md`. |
 
 ## Decisions for Kafeii
 

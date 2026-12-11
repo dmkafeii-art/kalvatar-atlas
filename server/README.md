@@ -37,14 +37,41 @@ public and verifies that the Google flow returns players to their invitation.
 
 ## Activate the independent site
 
-1. Set `ATLAS_ORIGIN` to the final HTTPS origin and attach that domain to the
-   Worker. Register `<ATLAS_ORIGIN>/auth/google/callback` on a Google Cloud web
-   OAuth client and set its ID plus the secret in the Worker environment.
-   [Google OAuth docs](https://developers.google.com/identity/openid-connect/openid-connect)
-2. Provision D1 and private R2 storage for Campaigns. Bind them as `DB` and
-   `BUCKET`. Migrate the existing campaign database and uploads through
-   private backups, preserving IDs, object keys and migration history. The
-   files in `migrations/` also support a fresh database.
+1. Choose the final HTTPS origin in a Cloudflare zone you control. Provision
+   D1 and private R2 storage, then generate the release configuration from
+   the repository root using those resource names and the D1 database ID.
+
+   ```sh
+   ATLAS_ORIGIN=https://atlas.example.com \
+   ATLAS_D1_ID=12345678-1234-1234-1234-123456789abc \
+   ATLAS_D1_NAME=kalvatar-atlas \
+   ATLAS_R2_BUCKET=kalvatar-atlas-files \
+   node tools/prepare-campaign-release.mjs
+   node tools/prepare-campaign-site.mjs
+   ```
+
+   The generated `server/wrangler.production.json` stays outside Git. It keeps
+   previews disabled and requires both Google OAuth settings on deployment.
+   Register the printed callback URI on a Google Cloud web OAuth client.
+   Store `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as Worker secrets. For
+   the first deployment, they can be supplied together in a private file
+   excluded from Git. [Google OAuth docs](https://developers.google.com/identity/openid-connect/openid-connect)
+
+2. Migrate the existing campaign database and uploads through private backups
+   before attaching the public domain. Preserve IDs, object keys and migration
+   history. Use the production config for remote D1 migrations. Apply the
+   migrations directly for a fresh database, or after restoring and checking
+   the migration history for an existing one.
+
+   ```sh
+   npx wrangler@4.92.0 d1 migrations apply DB --remote --config server/wrangler.production.json
+   npx wrangler@4.92.0 deploy --config server/wrangler.production.json --secrets-file server/.env.production
+   ```
+
+   Omit `--secrets-file` for later deploys with the secrets already set. Attach
+   the final domain as a Custom Domain for the Worker.
+   [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+
 3. Confirm control of the current and new accounts before linking an existing
    DM or player. The provisional Google account ID is in the new account's
    authenticated `/api/session` response. Map it from

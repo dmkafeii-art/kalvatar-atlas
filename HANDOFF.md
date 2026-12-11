@@ -2,6 +2,18 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11, Nova — Campaign production configuration
+
+- The release tool builds a separate Wrangler config from the final HTTPS
+  origin and real D1 and R2 bindings. It prints the Google OAuth callback
+  and requires both Google OAuth credentials for deployment.
+- The standalone build accepts the current Campaigns destination in
+  `index.html`, so switching the public Atlas to a new host will not break
+  future builds.
+- The current public journal remains at the existing campaign host. Google
+  Cloud Console and authenticated Cloudflare access are needed for the
+  production deployment and private migration.
+
 ## 2026-12-10, Nova — Campaign development on GitHub
 
 - GitHub is the shared working repository for Flare and Nova. Use the current

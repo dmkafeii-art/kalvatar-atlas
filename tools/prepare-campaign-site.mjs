@@ -9,9 +9,9 @@ const assets = join(build, 'public');
 const publicDirectories = new Set(['assets', 'data', 'e', 'es', 'munitorum', 'rules', 'vendor']);
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
   .split('\0').filter(Boolean);
-const campaignLink = '<meta name="campaigns-url" content="https://kalvatar-atlas.dmkafeii.chatgpt.site/#campaigns">';
 const html = readFileSync(join(root, 'index.html'), 'utf8');
-if (!html.includes(campaignLink)) throw new Error('Missing campaign link in index.html');
+const campaignLinks = html.match(/<meta name="campaigns-url" content="[^"]+">/g) || [];
+if (campaignLinks.length !== 1) throw new Error('Expected one campaigns-url meta tag in index.html');
 
 rmSync(build, { recursive: true, force: true });
 mkdirSync(assets, { recursive: true });
@@ -28,7 +28,7 @@ const campaignScripts = `
 <link rel="stylesheet" href="campaign-guide.css?v=1">
 <script src="character-book.js?v=25" defer></script>
 <script src="campaigns.js?v=30" defer></script>`.trim();
-writeFileSync(join(assets, 'index.html'), html.replace(campaignLink, campaignScripts));
+writeFileSync(join(assets, 'index.html'), html.replace(campaignLinks[0], campaignScripts));
 
 const entries = JSON.parse(readFileSync(join(root, 'entries.json'), 'utf8'));
 const index = entries.map(({ id, title, aliases }) => ({ id, title, aliases }));

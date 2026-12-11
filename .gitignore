@@ -3,3 +3,4 @@
 /server/.dev.vars*
 /server/.env*
 /.wrangler/
+/server/wrangler.production.json
