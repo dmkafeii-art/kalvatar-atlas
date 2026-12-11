@@ -1049,11 +1049,14 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const response=await fetch('entries.json?v=97');if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=97'),fetch('data/table-of-twelve-public.json?v=1').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ let tableTwelve=null;
+ if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{
   try{const r=await fetch('assets/scenes/'+filename+'-480.webp',{method:'HEAD'});return r.ok?filename:null}catch{return null}
  }))).filter(Boolean));
  await Pack2.ready;
+ if(tableTwelve?.entries_es&&Pack2.data?.entries_es)Object.assign(Pack2.data.entries_es,tableTwelve.entries_es);
  addFishbreadEntry(input, Pack2.data.entries_es);
  applyEntryIllustrations(input);entries=await Pack2.prepare(input);await window.AtlasLibrary?.ready;byId=Object.fromEntries(entries.map(e=>[e.id,e]));
  const optional=async name=>{try{const r=await fetch(name+'?v=93');const data=r.ok?await r.json():[];return Array.isArray(data)?data:[]}catch{return []}};
