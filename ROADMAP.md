@@ -66,6 +66,23 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 34 | Rehearse the private Campaigns migration | **Rehearsed locally — Nova** | Wrangler D1 and R2 restore and privacy checks passed. Production export and cutover are pending. |
 
+## Campaigns, round two (Kafeii approved all of it, 11 December)
+
+| # | Task | Owner | Status | Notes |
+| --- | --- | --- | --- | --- |
+| 35 | Auto-linker stoplist: no more "sword", "veil", "sigil", "below", "lights" (EN) or "cariño", "los nueve", "la guerra", "cambiado", "El Hierro" (ES) turning into entries | Flare | **In progress** | Atlas-wide, `app.js` |
+| 36 | Spoiler guard: a DM-only list of forbidden words per campaign; publishing text that contains one asks first | Flare | **In progress** | Server check on publish, list in Settings |
+| 37 | Who can read: each campaign chooses "the table only" or "public" for its adventure and journal | Flare | **In progress** | `/api/public-campaigns` lists only public campaigns |
+| 38 | Flare key: a revocable, draft-only key per campaign, so Flare can write drafts and DM notes without Kafeii's browser | Flare | **In progress** | Never publishes; Kafeii publishes |
+| 39 | Clue status: open, solved or dropped | Flare (data), Nova (look) | **In progress** | |
+| 40 | Adventure in both languages: an optional Spanish version inside the same adventure | Flare (data), Nova (look) | **In progress** | Readers see their language |
+| 41 | "Last time": a short read-aloud recap of the latest session, with a copy button for WhatsApp | Flare (data), Nova (look) | **In progress** | |
+| 42 | Campaign calendar and moons: the table's in-game day on the Atlas calendar, with Valtaire and Ciel | Flare (data), Nova (look) | **In progress** | |
+| 43 | Redeploy the live Campaigns host with the current Atlas (it serves 485 entries) | Nova | **Proposed** | Fixes missing links and refused unlocks |
+| 44 | Party map: where each table has been, on the Atlas map | Nova | **Proposed** | |
+| 45 | Portraits on NPC cards | Nova (images and look), Flare (prompts) | **Proposed** | |
+| 46 | Private campaign pages: table-only NPC and place pages that never reach the public Atlas | Nova (look), Flare (server) | **Proposed** | |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
