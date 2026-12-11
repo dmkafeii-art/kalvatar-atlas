@@ -174,6 +174,22 @@ const player = await signIn({ sub: 'google-player', email: 'player@example.test'
 await api(table, player.user, { status: 404 });
 await api('invitations/' + invite.token, player.user, { method: 'POST', body: {}, status: 201 });
 assert.equal((await api(table, player.user)).campaign.role, 'player');
+const used = await api('invitations/' + invite.token, player.user);
+assert.equal(used.joined, true);
+assert.equal(used.available, false);
+assert.equal(used.campaign_id, campaign.id);
+await api('invitations/' + invite.token, player.user, {method: 'POST', body: {}});
+await api('invitations/' + invite.token, uninvited.user, {status: 403});
+const openInvite = await api(table + '/invitations', linked.user, {
+  method: 'POST', body: {days: 7, max_uses: 1}, status: 201,
+});
+await api('invitations/' + openInvite.token, uninvited.user, {method: 'POST', body: {}, status: 201});
+assert.equal((await api('invitations/' + openInvite.token)).available, false);
+sql.prepare('UPDATE invitations SET expires_at=? WHERE id=?').run('2000-01-01T00:00:00.000Z', openInvite.id);
+assert.equal((await api('invitations/' + openInvite.token, null, {status: 410})).error, 'invitation_expired');
+await api(table + '/invitations/' + invite.id, linked.user, {method: 'PATCH', body: {}});
+assert.equal((await api('invitations/' + invite.token, null, {status: 410})).error, 'invitation_closed');
+
 await api(table + '/invitations', player.user, { status: 403 });
 
 const privateTopic = await api(table + '/topics', linked.user, {
@@ -220,6 +236,44 @@ assert.equal(Object.hasOwn(publicSession.session.cards[0], 'image_id'), false);
 assert.equal(Object.hasOwn(publicSession.session.cards[0], 'preparation'), false);
 assert.equal(Object.hasOwn(publicSession.session, 'draft'), false);
 
+const companyStanding = table + '/standing';
+const firstStanding = {faction_id: 'hunters', level: 15, reason: 'Saved the charter', expected_id: 0};
+const {event: firstChange} = await api(companyStanding, linked.user, {
+  method: 'POST', body: firstStanding, status: 201,
+});
+assert.equal(firstChange.previous_level, 0);
+assert.deepEqual((await api(companyStanding, player.user)).current, [
+  {id: firstChange.id, faction_id: 'hunters', level: 15},
+]);
+await api(companyStanding, null, {status: 401});
+await api(publicTable + '/standing', null, {status: 404});
+await api(companyStanding, player.user, {method: 'POST', body: firstStanding, status: 403});
+assert.equal((await api(companyStanding, linked.user, {
+  method: 'POST', body: firstStanding, status: 409,
+})).error, 'standing_conflict');
+
+const {id: character} = await api(table + '/characters', player.user, {
+  method: 'POST', body: {name: 'Player fixture', sheet: {}}, status: 201,
+});
+const personalStanding = companyStanding + '/' + character;
+await api(personalStanding, player.user, {method: 'POST', body: firstStanding, status: 403});
+await api(personalStanding, linked.user, {method: 'POST', body: firstStanding, status: 400});
+const {event: characterChange} = await api(personalStanding, linked.user, {
+  method: 'POST', body: {...firstStanding, level: 4}, status: 201,
+});
+assert.equal(characterChange.character_id, character);
+assert.equal((await api(personalStanding, player.user)).current[0].level, 4);
+assert.equal((await api(companyStanding, player.user)).current[0].level, 15);
+const secondCampaign = await api('campaigns', linked.user, {
+  method: 'POST', body: {name: 'Other campaign'}, status: 201,
+});
+await api('campaigns/' + secondCampaign.id + '/standing/' + character, linked.user, {status: 404});
+const next = await api(companyStanding, linked.user, {
+  method: 'POST', body: {...firstStanding, level: -2, expected_id: firstChange.id}, status: 201,
+});
+assert.equal(next.event.previous_level, 15);
+assert.equal((await api(companyStanding + '?before=' + next.event.id, player.user)).events[0].id, firstChange.id);
+
 assert.equal((await auth.handle(device('/auth/signout', player.cookie))).status, 405);
 assert.equal((await auth.handle(device('/auth/signout', player.cookie, {
   method: 'POST', headers: { Origin: 'https://other.test' },
@@ -228,4 +282,4 @@ assert.equal((await auth.handle(device('/auth/signout', player.cookie, {
   method: 'POST', headers: { Origin: origin },
 }))).status, 303);
 assert.equal(await auth.user(device('/api/session', player.cookie)), null);
-console.log('Google sign-in with a simulated provider, session revocation, DM linking, audience previews, DM privacy, and invited player access passed.');
+console.log('Google sign-in with a simulated provider, session revocation, DM linking, audience previews, DM privacy, invitations, and faction standing passed.');

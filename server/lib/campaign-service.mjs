@@ -4,6 +4,7 @@ import rulesData from '../../rules/srd2014.json' with {type:'json'};
 import { personalCharacters } from './personal-characters.mjs';
 import { createCampaignSessions } from './campaign-sessions.mjs';
 import { createPublicCampaigns } from './public-campaigns.mjs';
+import { createCampaignStanding } from './campaign-standing.mjs';
 import modernRulesData from '../../rules/srd2024.json' with {type:'json'};
 import dndOptions from '../../rules/dnd-options.json' with {type:'json'};
 import fullLegacy from '../../rules/full2014.json' with {type:'json'};
@@ -97,6 +98,7 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
  async function boundedJson(req){const body=new TextDecoder().decode(await readLimited(req,400000));try{const obj=JSON.parse(body);if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();return obj}catch{fail(400,'invalid_json')}}
  const sessions=createCampaignSessions({one,all,readAdventure,readBody:boundedJson,dm,fail,json,parse,id,now,byId});
  const publicCampaigns=createPublicCampaigns({all,one,readAdventure,sessions,json,fail});
+ const standing=createCampaignStanding({one,all,dm,fail,json,readBody:boundedJson,str,num,now});
  const sheet=value=>{
   if(!value||Array.isArray(value)||typeof value!=='object')fail(400,'invalid_character');
   if(value.ruleset&&!['2014','2024'].includes(value.ruleset))fail(400,'invalid_character');
@@ -156,7 +158,9 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
   if(parts[0]==='invitations'&&parts[1]){
    const raw=parts[1];if(!/^[a-f0-9]{48}$/.test(raw))fail(404,'invitation_invalid');
    const inv=await one('SELECT i.*,c.name,c.description,c.archived,u.name AS dm_name FROM invitations i JOIN campaigns c ON c.id=i.campaign_id JOIN users u ON u.id=c.owner_id WHERE i.token_hash=?',[await hash(raw)]);
-   if(!inv||inv.revoked||inv.archived||inv.expires_at<=now())fail(404,'invitation_invalid');
+   if(!inv)fail(404,'invitation_invalid');
+   if(inv.revoked||inv.archived)fail(410,'invitation_closed');
+   if(inv.expires_at<=now())fail(410,'invitation_expired');
    if(!['GET','POST'].includes(method))fail(405,'method_not_allowed');
    if(method==='POST'&&!user)fail(401,'sign_in_required');
    const email=user?normalizeEmail(user.email):null;
@@ -168,7 +172,7 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
    const isMember=async()=>!!(await one('SELECT active FROM members WHERE campaign_id=? AND user_id=? AND active=1',[inv.campaign_id,user.userId]));
    const manager=await resolveDm(user);
    const joined=!!user&&(manager?.user_id===user.userId||await isMember());
-   if(method==='GET')return json({...details,name:inv.name,description:inv.description,dm_name:manager?.name??inv.dm_name,joined});
+   if(method==='GET')return json({...details,name:inv.name,description:inv.description,dm_name:manager?.name??inv.dm_name,joined,...(joined?{campaign_id:inv.campaign_id}:{})});
    if(joined)return json({campaign_id:inv.campaign_id});
    await ensureUser(user);
    const claim=id('claim'),t=now();const r=await db.batch([
@@ -211,6 +215,7 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
   }
   const c=parts[1],m=await membership(c,uid,isManager),section=parts[2],target=parts[3];
   if(m.archived&&method!=='GET'&&!(parts.length===2&&method==='PATCH')&&!(section==='members'&&target===uid))fail(409,'campaign_archived');
+  if(section==='standing'&&parts.length<=4)return standing.route(request,{...m,user_id:uid},target??null);
   if(section==='sessions')return sessions.route(request,parts.slice(3),m,number=>upload(request,user,m,'session',{id:String(number)}));
   if(!section){
    if(method==='GET')return json({campaign:{id:c,name:m.name,description:m.description,owner_id:m.owner_id,unlocked:parse(m.unlocked),version:m.version,archived:m.archived,role:m.role,created_at:m.created_at,updated_at:m.updated_at},featured_music:await one('SELECT id,title,url,provider,scene FROM campaign_music WHERE campaign_id=? AND featured=1 AND archived=0 ORDER BY updated_at DESC LIMIT 1',[c]),members:await campaignMembers(c)});
@@ -340,7 +345,7 @@ export function createCampaignService({db,bucket,index=[],dmEmail=''}){
    const sessionFiles=new Set(sessionViews.flatMap(view=>[...view.cards,...(view.draft?.cards??[])].map(card=>card.image_id).filter(Boolean)));
    const f=(await all('SELECT * FROM files WHERE campaign_id=?',[c])).filter(f=>
     f.parent_type==='session'?sessionFiles.has(f.id):f.parent_type==='character'||topicIds.has(f.parent_id)||replyRows.some(r=>r.id===f.parent_id)).map(fileMeta);
-   return json({format:'kalvatar-campaign',version:1,exported_at:now(),campaign:{name:m.name,description:m.description,unlocked:parse(m.unlocked)},members:(await campaignMembers(c)).map(({name,role})=>({name,role})),topics:ts.map(rowTopic),replies:replyRows,characters:chars,adventure:await readAdventure(c,m.role),sessions:sessionViews,music:await all('SELECT s.*,u.name AS author_name FROM campaign_music s JOIN users u ON u.id=s.author_id WHERE s.campaign_id=?',[c]),revisions,files:f})
+   return json({format:'kalvatar-campaign',version:1,exported_at:now(),campaign:{name:m.name,description:m.description,unlocked:parse(m.unlocked)},members:(await campaignMembers(c)).map(({name,role})=>({name,role})),topics:ts.map(rowTopic),replies:replyRows,characters:chars,adventure:await readAdventure(c,m.role),sessions:sessionViews,standing:await standing.snapshot(c),music:await all('SELECT s.*,u.name AS author_name FROM campaign_music s JOIN users u ON u.id=s.author_id WHERE s.campaign_id=?',[c]),revisions,files:f})
   }
   fail(404,'not_found');
  }

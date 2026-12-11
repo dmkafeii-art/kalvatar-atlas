@@ -950,3 +950,23 @@ html[data-theme="lantern"] .campaign-room-switch[data-room="personal"]:not([aria
 .session-preview-dialog [aria-pressed="false"] { background: transparent; color: var(--ink); }
 .session-preview-dialog .session-panel-heading { flex-wrap: wrap; }
 .session-preview-dialog .session-reveal-section { margin-top: 1.25rem; }
+
+.standing-panel { margin-block: 1.75rem; }
+.standing-ranks { margin-block: 1rem; }
+.standing-ranks > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .5rem 1rem;
+  padding: .65rem 0;
+  border-block-end: 1px solid var(--line);
+}
+.standing-ranks dt { font-weight: 600; }
+.standing-ranks dd { margin: 0; }
+.standing-panel details { padding-block: .65rem; }
+.standing-panel summary { cursor: pointer; }
+.standing-form { max-width: 40rem; margin-block: 1rem; }
+.standing-history ol { padding-inline-start: 1.35rem; }
+.standing-history li { margin-block: 1rem; overflow-wrap: anywhere; }
+.standing-history li p { margin: .2rem 0; }
+.standing-history time { color: var(--muted); font: .75rem var(--sans); }
+#invite-result textarea { overflow-wrap: anywhere; }

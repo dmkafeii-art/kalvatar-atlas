@@ -2,6 +2,19 @@
 
 Update this file when you stop working. Newest first.
 
+## 2026-12-11, Nova — Campaign invitations and faction standing
+
+- On mobile, the DM can copy a new invitation or use the device share menu
+  where available. Players return to the same link after sign-in and enter
+  the adventure after acceptance. Used links open the adventure for existing
+  members. Expired, closed and full links have their own messages.
+- The shared Company tab and campaign character sheets show faction standing
+  and change history. This includes personal Hunter ranks and the company's
+  bells from the Atlas. The DM records changes with a reason visible to
+  campaign members. Campaign exports include the history.
+- The standalone Worker requires migration 0009 for faction standing. The
+  live campaign still awaits the independent deployment and private migration.
+
 ## 2026-12-11, Nova — Campaign journal previews
 
 - The DM room opens a read-only journal preview with player and public
