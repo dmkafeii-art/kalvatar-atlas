@@ -58617,20 +58617,7 @@
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
-  },
-  "gallery": [
-   {
-    "src": "assets/folk/rovan-ashkar-approved-v1.webp",
-    "thumb": "assets/folk/rovan-ashkar-approved-v1.webp",
-    "full": "assets/folk/rovan-ashkar-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Rovan Ashkar in the War Hall beneath a gathering storm.",
-    "caption": "The Tempest of the South",
-    "label": "The Tempest of the South",
-    "presentation": "gallery"
-   }
-  ]
+  }
  },
  {
   "id": "therroc-vol-kohrhal",
@@ -69486,19 +69473,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/renna-quill-approved-v1.webp",
-    "thumb": "assets/folk/renna-quill-approved-v1.webp",
-    "full": "assets/folk/renna-quill-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Renna Quill in fine cobalt-and-storm-grey administrative dress at her desk.",
-    "caption": "Renna Quill",
-    "label": "Renna Quill",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -69543,19 +69517,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/elara-vaelor-ashkar-approved-v1.webp",
-    "thumb": "assets/folk/elara-vaelor-ashkar-approved-v1.webp",
-    "full": "assets/folk/elara-vaelor-ashkar-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Elara watching a storm from a tower window.",
-    "caption": "Elara",
-    "label": "Elara",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -69603,19 +69564,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/tavi-vaelor-ashkar-approved-v1.webp",
-    "thumb": "assets/folk/tavi-vaelor-ashkar-approved-v1.webp",
-    "full": "assets/folk/tavi-vaelor-ashkar-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Tavi shouting with his wooden sword while Elara keeps safely behind him.",
-    "caption": "Tavian “Tavi” Vaelor-Ashkar",
-    "label": "Tavian “Tavi” Vaelor-Ashkar",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -69664,19 +69612,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/nell-merrow-approved-v1.webp",
-    "thumb": "assets/folk/nell-merrow-approved-v1.webp",
-    "full": "assets/folk/nell-merrow-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Nell Merrow on Greyhook's docks, holding four copper coins.",
-    "caption": "Nell Merrow",
-    "label": "Nell Merrow",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -69725,19 +69660,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/edrin-ashkar-approved-v1.webp",
-    "thumb": "assets/folk/edrin-ashkar-approved-v1.webp",
-    "full": "assets/folk/edrin-ashkar-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Edrin Ashkar drying a mug behind the bar of The Crooked Gull.",
-    "caption": "Edrin Ashkar",
-    "label": "Edrin Ashkar",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -69782,19 +69704,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/pip-approved-v1.webp",
-    "thumb": "assets/folk/pip-approved-v1.webp",
-    "full": "assets/folk/pip-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Pip clinging cheerfully to the Fair Ledger's rigging.",
-    "caption": "Pip",
-    "label": "Pip",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -69839,19 +69748,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/ottilie-brask-approved-v1.webp",
-    "thumb": "assets/folk/ottilie-brask-approved-v1.webp",
-    "full": "assets/folk/ottilie-brask-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Captain Ottilie Brask at the tiller of the Fair Ledger.",
-    "caption": "Captain Ottilie Brask",
-    "label": "Captain Ottilie Brask",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -69900,19 +69796,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/old-harl-approved-v1.webp",
-    "thumb": "assets/folk/old-harl-approved-v1.webp",
-    "full": "assets/folk/old-harl-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Old Harl laughing through another impossible dockside tale.",
-    "caption": "Captain Harlan “Old Harl” Ostrow",
-    "label": "Captain Harlan “Old Harl” Ostrow",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -69957,19 +69840,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/sergeant-dace-approved-v1.webp",
-    "thumb": "assets/folk/sergeant-dace-approved-v1.webp",
-    "full": "assets/folk/sergeant-dace-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Sergeant Dace on Greyhook's night docks with a lantern.",
-    "caption": "Sergeant Dace",
-    "label": "Sergeant Dace",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -70014,19 +69884,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/tamsin-reyle-approved-v1.webp",
-    "thumb": "assets/folk/tamsin-reyle-approved-v1.webp",
-    "full": "assets/folk/tamsin-reyle-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Tamsin Reyle with charts and surveying instruments above the southern coast.",
-    "caption": "Tamsin Reyle",
-    "label": "Tamsin Reyle",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -70071,19 +69928,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/orla-dane-approved-v1.webp",
-    "thumb": "assets/folk/orla-dane-approved-v1.webp",
-    "full": "assets/folk/orla-dane-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Orla Dane among Stormwatch's ledgers, keys and grain stores.",
-    "caption": "Orla Dane",
-    "label": "Orla Dane",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -70128,19 +69972,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/mara-venn-approved-v1.webp",
-    "thumb": "assets/folk/mara-venn-approved-v1.webp",
-    "full": "assets/folk/mara-venn-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Mara Venn at Stormwatch's gate with the guard behind her.",
-    "caption": "Mara Venn",
-    "label": "Mara Venn",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -70185,19 +70016,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/sabine-holt-approved-v1.webp",
-    "thumb": "assets/folk/sabine-holt-approved-v1.webp",
-    "full": "assets/folk/sabine-holt-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Sabine Holt in the nursery, armed with a folded towel and absolute authority.",
-    "caption": "Sabine Holt",
-    "label": "Sabine Holt",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -70242,19 +70060,6 @@
   "related": [
    "southern-wilds",
    "rovan-ashkar"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/ser-lucan-pomfrey-approved-v1.webp",
-    "thumb": "assets/folk/ser-lucan-pomfrey-approved-v1.webp",
-    "full": "assets/folk/ser-lucan-pomfrey-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Ser Lucan Pomfrey admiring himself in the fortress training yard.",
-    "caption": "Ser Lucan Pomfrey",
-    "label": "Ser Lucan Pomfrey",
-    "presentation": "gallery"
-   }
   ]
  },
  {
@@ -70298,19 +70103,6 @@
   },
   "related": [
    "southern-wilds"
-  ],
-  "gallery": [
-   {
-    "src": "assets/folk/greyhook-goat-approved-v1.webp",
-    "thumb": "assets/folk/greyhook-goat-approved-v1.webp",
-    "full": "assets/folk/greyhook-goat-approved-v1.webp",
-    "width": 640,
-    "height": 800,
-    "alt": "Greyhook's remorseless dock goat destroying a crate of shipping papers.",
-    "caption": "The Greyhook Goat",
-    "label": "The Greyhook Goat",
-    "presentation": "gallery"
-   }
   ]
  }
 ]
