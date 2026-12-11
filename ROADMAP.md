@@ -64,7 +64,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 33 | The Eight Doors in Adventurers | **Implemented — Nova** | Bilingual rolls for all eight doors, with Atlas references and selective Expedition handouts. |
 
-| 34 | Rehearse the private Campaigns migration | **In progress — Nova** | Restore legacy D1 records and verify private attachments before the domain changes. |
+| 34 | Rehearse the private Campaigns migration | **Rehearsed locally — Nova** | Wrangler D1 and R2 restore and privacy checks passed. Production export and cutover are pending. |
 
 ## Decisions for Kafeii
 

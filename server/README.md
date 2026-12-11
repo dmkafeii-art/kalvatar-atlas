@@ -24,6 +24,7 @@ development OAuth client and set `GOOGLE_CLIENT_ID` and
 
 ```sh
 node tests/campaign-google-auth-check.mjs
+node tests/campaign-migration-check.mjs
 node tests/ledger-check.mjs
 ```
 
@@ -57,19 +58,51 @@ public and verifies that the Google flow returns players to their invitation.
    the first deployment, they can be supplied together in a private file
    excluded from Git. [Google OAuth docs](https://developers.google.com/identity/openid-connect/openid-connect)
 
-2. Migrate the existing campaign database and uploads through private backups
-   before attaching the public domain. Preserve IDs, object keys and migration
-   history. Use the production config for remote D1 migrations. Apply the
-   migrations directly for a fresh database, or after restoring and checking
-   the migration history for an existing one.
+2. Restore the campaign into a fresh D1 database and private R2 bucket.
+   Take a complete SQLite snapshot or D1 SQL export and a private copy of
+   the uploaded objects. Keep the relative paths of the objects equal to
+   their R2 object keys. Use a consistent source snapshot when the table
+   is between sessions. Store the backups outside the repository.
 
    ```sh
+   node tools/campaign-migration.mjs prepare \
+     /private/transfer/source.sql /private/transfer/source-uploads /private/transfer/restore.sql
+
    npx wrangler@4.92.0 d1 migrations apply DB --remote --config server/wrangler.production.json
+   npx wrangler@4.92.0 d1 execute DB --remote --config server/wrangler.production.json --file /private/transfer/restore.sql
+   ```
+
+   The import retains record IDs, ownership, revisions, permissions and
+   object keys. The fresh database records the applied Wrangler migrations.
+   Presence and active sessions start fresh. For a new campaign installation,
+   apply the migrations to the empty target.
+
+   Copy the objects to the private bucket with an authenticated R2
+   client. Export the restored D1 database and download a private mirror
+   of the target bucket before anyone signs in or makes changes. Verify
+   both sides before the cutover.
+
+   ```sh
+   npx wrangler@4.92.0 d1 export DB --remote --config server/wrangler.production.json --output /private/transfer/restored.sql
+   node tools/campaign-migration.mjs verify \
+     /private/transfer/source.sql /private/transfer/source-uploads \
+     /private/transfer/restored.sql /private/transfer/restored-uploads
+   ```
+
+   The check compares rows, migration history and SHA-256 hashes and
+   reports counts or affected tables. A difference indicates a restore
+   or attachment to review before switching the public link.
+   [D1 exports](https://developers.cloudflare.com/d1/best-practices/import-export-data/) ·
+   [R2 storage](https://developers.cloudflare.com/r2/get-started/s3/)
+
+   Deploy with the production config and attach the final domain as a
+   Cloudflare Custom Domain.
+
+   ```sh
    npx wrangler@4.92.0 deploy --config server/wrangler.production.json --secrets-file server/.env.production
    ```
 
-   Omit `--secrets-file` for later deploys with the secrets already set. Attach
-   the final domain as a Custom Domain for the Worker.
+   Omit `--secrets-file` for later deploys with the secrets already set.
    [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 
 3. Confirm control of the current and new accounts before linking an existing
