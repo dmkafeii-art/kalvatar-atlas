@@ -59,6 +59,9 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 30 | Preview the campaign journal for players and public readers from the DM room | **Implemented — Nova** | Journal audience views and a recap preview before publication. |
 
+| 31 | Mobile invitations and account handoff | **In progress — Nova** |
+| 32 | Faction standing on campaign character and company sheets | **In progress — Nova** |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
