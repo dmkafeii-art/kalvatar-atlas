@@ -533,3 +533,17 @@ None. Everything is on `main`.
 **Nova should know**
 - If you change the harbour hero, the link preview (`assets/og/kalvatar.jpg`) still shows the old crop: replace it if you want.
 - The seven shared names in `CANON.md` affect what the auto-linker opens; Flare will not change them until Kafeii decides.
+
+
+## 2026-12-11, Nova — Table of Twelve art + public Atlas pack
+
+- Published a public-safe **Table of Twelve / Lower Harbor** pack without touching Ecler. Ecler already had a canonical entry and portrait and was deliberately left unchanged.
+- New bilingual public entries are loaded from `data/table-of-twelve-public.json` and merged by `app.js` after `entries.json`. The merge is duplicate-safe by id, so these records can later be folded into the main datasets without double-rendering.
+- New NPC/group ids: `bess-fenwick`, `tobin-fenwick`, `neli`, `marlowe-sisters`, `jessop`, `severin-brandmar`, `vessa-brandmar`, `spoon-boys`, `rostan-lute`, `little-pell`, `iris-reckoners-hall`.
+- New place ids: `brass-kettle`, `moonsalt-cove`.
+- New creature ids: `devilcrab`, `lamp-thief`, `old-mouth`, `crowned-hermit`, `old-silver`. Public text intentionally avoids the GM-only Moonsalt/Old Silver reveal.
+- 18 approved images are now real GitHub assets under `assets/folk/`, `assets/places/`, and `assets/creatures/`. They are lightweight web thumbnails copied from the approved conversation masters; do not treat the small WebPs as the archival originals if a later 960/1536 pass is done.
+- `campaign-adventure.mjs` now has a display-only fallback map from the canonical Table of Twelve NPC names (EN + common ES names) to these Atlas ids. Existing D1 adventure journals therefore gain working Atlas links even when their stored NPC rows predate `entry_id`. This does **not** rewrite D1.
+- Campaigns currently lives at `https://kalvatar-atlas.dmkafeii.chatgpt.site/#campaigns`, while the canonical source is GitHub. The source change is ready on `main`; **the Campaigns host needs its normal redeploy/sync before the fallback links are live there**. No authenticated D1 mutation is required for the fallback behavior.
+- Cache bumps: `app.js?v=224`; `campaign-adventure.mjs?v=8` from `campaigns.js`.
+- Syntax parse checked for `app.js`, `campaigns.js`, and `campaign-adventure.mjs`. Full browser/Pages deploy verification was not available from Nova's web runner, so verify the GitHub Pages deploy after propagation.
