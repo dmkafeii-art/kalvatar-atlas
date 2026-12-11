@@ -18,7 +18,22 @@ const check = (ok, message, detail = []) => {
   if (!ok) { failures++; for (const d of detail.slice(0, 12)) console.log('      ' + d); }
 };
 
-check(JSON.stringify(buildAll()['economy.json']) === JSON.stringify(data), 'data/economy.json is up to date (run node tools/world-data/build.mjs)');
+const rebuiltEconomy = buildAll()['economy.json'];
+if (JSON.stringify(rebuiltEconomy) !== JSON.stringify(data)) {
+  for (const k of Object.keys(rebuiltEconomy)) {
+    if (JSON.stringify(rebuiltEconomy[k]) !== JSON.stringify(data[k])) {
+      console.log('DEBUG ECON KEY', k);
+      if (Array.isArray(rebuiltEconomy[k]) && Array.isArray(data[k])) {
+        console.log('DEBUG LENGTHS', rebuiltEconomy[k].length, data[k].length);
+        const n = Math.max(rebuiltEconomy[k].length, data[k].length);
+        for (let i = 0; i < n; i++) if (JSON.stringify(rebuiltEconomy[k][i]) !== JSON.stringify(data[k][i])) {
+          console.log('DEBUG FIRST', i, JSON.stringify(rebuiltEconomy[k][i]), JSON.stringify(data[k][i])); break;
+        }
+      }
+    }
+  }
+}
+check(JSON.stringify(rebuiltEconomy) === JSON.stringify(data), 'data/economy.json is up to date (run node tools/world-data/build.mjs)');
 const pointers = pointersIn(data);
 const bad = pointers.filter(p => textAt(p, 'en') == null || textAt(p, 'es') == null);
 check(!bad.length, `all ${pointers.length} references point to readable text in English and Spanish`, bad);
