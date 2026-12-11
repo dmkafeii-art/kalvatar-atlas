@@ -13323,7 +13323,7 @@
     ],
     [
      "Initiative",
-     "+9 (19)"
+     "+7 (17)"
     ],
     [
      "Hit Points",
@@ -13342,8 +13342,8 @@
     ],
     [
      "DEX",
-     "20",
-     "+5"
+     "16",
+     "+3"
     ],
     [
      "CON",
@@ -13352,13 +13352,13 @@
     ],
     [
      "INT",
-     "20",
-     "+5"
+     "16",
+     "+3"
     ],
     [
      "WIS",
-     "20",
-     "+5"
+     "15",
+     "+2"
     ],
     [
      "CHA",
@@ -13369,11 +13369,11 @@
    "mid": [
     [
      "Saving Throws",
-     "Str +9, Con +9, Wis +9, Cha +9"
+     "Str +9, Con +9, Wis +6, Cha +9"
     ],
     [
      "Skills",
-     "Arcana +9, Athletics +13, Insight +9, Perception +9"
+     "Arcana +7, Athletics +13, Insight +6, Perception +6"
     ],
     [
      "Resistances",
@@ -13389,7 +13389,7 @@
     ],
     [
      "Senses",
-     "Darkvision 60 ft., Truesight 30 ft.; Passive Perception 19"
+     "Darkvision 60 ft., Truesight 30 ft.; Passive Perception 16"
     ],
     [
      "Languages",
@@ -13434,7 +13434,7 @@
     }
    ],
    "notes": [
-    "Under the Aegis he stands at twelfth level, with every ability at its peak. The University's word for him is Angelus-equivalent; the rules' nearest word is Celestial. He fights to end a fight, not to win one, and he will not take a Bit he has not earned."
+    "Under the Aegis he stands at twelfth level. His strength, his endurance and his presence are still the greatest a body can hold; the seals took the rest of the measure down to merely remarkable. The University's word for him is Angelus-equivalent; the rules' nearest word is Celestial. He fights to end a fight, not to win one, and he will not take a Bit he has not earned."
    ]
   }
  ],

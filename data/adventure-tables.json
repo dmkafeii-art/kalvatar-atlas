@@ -15778,6 +15778,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Magister moved every one of Veyr’s University jobs down to the Lower Archive. No windows. No gallery. Nobody knows why. Everybody knows why.",
+      "es": "La magíster mandó todos los trabajos de Veyr en la Universidad al Archivo Inferior. Sin ventanas. Sin galería. Nadie sabe por qué. Todo el mundo sabe por qué."
+     },
+     "teller": {
+      "en": "a third-year of Wards and Thresholds",
+      "es": "una estudiante de tercer año de Guardas y Umbrales"
+     },
+     "entry": "evelyne-vaelmont",
+     "category": "folk",
+     "ref": "evelyne-vaelmont#/sections/5/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Last midwinter Halden Lume counted the lanterns on the Council ring and came to one more than the guild has ever made. He has been counting again every night since.",
       "es": "El pleno invierno pasado, Halden Lume contó los faroles del anillo del Consejo y le salió uno más de los que el gremio ha hecho nunca. Desde entonces vuelve a contarlos cada noche."
      },
@@ -26271,7 +26285,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 305,
+   "rumors": 306,
    "hooks": 135,
    "sea": 1,
    "contracts": 5,

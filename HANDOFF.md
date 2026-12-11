@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-11 (night), Flare — A Minor Inconvenience; Hellion only distracted; his final numbers
+
+- **Kafeii's canon:** for now Hellion is only distracted by Vaelmont ("you... distract me. It must be part of the punishment"); she is the one falling. His entry (Aegis and Vaelmont sections), Evelyne's "An inconvenient variable" (EN and ES, plus one rumor) and *Seventy-Three Anchors* now say so.
+- **Second tale, *A Minor Inconvenience*** (2,804 words, six chapters, EN; Spanish pending): Hellion carries the archive's lead-lined chart chests out of the flooded sea vault; four third-year scholars of Wards and Thresholds watch from the gallery instead of attending Vaelmont's seminar; she comes to fetch them and finds out she is jealous. New and only in this tale: the students (Imogen Wrenn, Wilhelmina Dunmore, Celandine Larkspur, Bettany Quennell), Chart Court, the sea vault, the Lantern Room, the Lower Archive.
+- **Stat block, Kafeii's numbers:** STR 20, DEX 16, CON 20, INT 16, WIS 15, CHA 20, still CR 12.
+- Cache: `entries.json?v=99`, Spanish data `'102'`, `library.json?v=3`, `statblocks.json?v=9`, expedition data `?v=3`; `app.js?v=226`, `pack2.js?v=109`, `library.js?v=9`, `statblocks.js?v=9`, `atlas-field-guides.js?v=5`, `atlas-expeditions.js?v=5`. All twelve checks pass; checked at 390 and 1280, EN and ES.
+
 ## 2026-12-11 (evening), Flare — Hellion revised, and his stat block
 
 - **Kafeii approved the revision** of Hellion Veyr and *Seventy-Three Anchors*, and set his canon: even restrained, Hellion keeps a majestic aura; his strength and endurance are colossal, but his beauty and majesty are what people notice most. Under the Aegis he is equivalent to level 12, with every ability at 20.
