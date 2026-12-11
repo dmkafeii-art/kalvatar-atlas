@@ -240,6 +240,10 @@ function isAliasInContext(match,id,text){
 }
 // Inside an article section, a name is linked the first time it appears; later mentions stay plain text.
 let linkScope=null;
+// Names that are also everyday words link only when the text capitalizes them ("the Sword", not "a sword").
+const everydayNames=new Set(['iron','below','light','lights','keeping','writ','sword','sigil','veil','knot','marked','hunted','grandfather','smokes','bosun','glint','velvet','mending','sill','bastion','lull','squint','unbound','chaos','council','armada','hunters','admiral','breakwater','long table','roll','dome','doors','rising','closing','nine','sixth','anvil','first word',
+ 'abajo','comun','registrar','bastion','carino','cambiado','consejo','abuelo','destello','contramaestre','caos','terciopelo','arbitro','sello','luces','puertas','hierro','lista','espada','cupula','alfeizar','mesa larga','nueve','guarda','almirante','asamblea','circulo','asentamiento','yunque','rompeolas','perseguido','toma','remiendo','velo','nudo','cierre','marana','ahumaderos','agua quieta','cazadores','primera palabra'].map(fold));
+const isEverydayWord=name=>{const core=name.replace(/^(?:the|el|la|los|las)[ \t]+/iu,'');return /^\p{Ll}/u.test(core)&&everydayNames.has(fold(core))};
 function linkify(text,current){
  // Alternations are tried in order, so try the longest registered name first.
  const names=aliases.map(([name])=>name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
@@ -253,6 +257,7 @@ function linkify(text,current){
    ? (word.includes('(')||word===word.toLowerCase()||current==='food-of-the-islands'?'fishbread-food':'fishbread')
    : aliases.find(([name])=>fold(name)===fold(m[0]))?.[1];
   if(!id)continue;
+  if(!word&&isEverydayWord(m[0]))continue;
   if(!word&&!isAliasInContext(m,id,text)){
    // A rejected article-prefixed match may overlap the start of a longer name.
    if(/^the[ \t]+/i.test(m[0]))re.lastIndex=m.index+1;
