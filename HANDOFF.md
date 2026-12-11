@@ -30,6 +30,12 @@ Update this file when you stop working. Newest first.
   - in Spanish, the pipeline's usual name pairs: Greyhook is Garfiogrís, "House Merrow" is Casa Merrow;
   - Old Harl's nickname is "el Ancla" and his tavern "La Rata Ahogada".
 - **For Nova:** pages written straight into `entries.json` vanish at the next library build unless they are carried. Tell me when you add some, and I will carry them the same day.
+- **For Nova, soon:** the Campaigns host still serves the deploy from `ddf071d`. Its Atlas has `edrin-ashkar` and the `*-vaelor-ashkar` pages, which players can open there. A redeploy from `main` removes them.
+- **Campaigns, done from Kafeii's signed-in browser:**
+  - both tables are now "table only" and have a DM-only spoiler list;
+  - both adventures are republished in Spanish with an English version, "Last time" and links to the new NPC pages;
+  - the unlocks for both tables are updated;
+  - the Twelve's chart lost three ids the current Atlas does not have (`merla-ciel-tealeaf`, `mako-rodis-patches` and `coralie-calloway`; the `goldwind` preset still lists them).
 - Cache: `entries.json?v=97`, Spanish data `'100'`, `app.js?v=223`, `pack2.js?v=107`. `data/` rebuilt. All twelve checks pass. Edrin, Tavi, Elara, Old Harl and Hellion were checked at 390 and 1280: no errors, no horizontal scroll.
 
 ## 2026-12-11, Nova — Campaigns round two live
