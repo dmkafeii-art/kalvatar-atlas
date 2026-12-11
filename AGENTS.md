@@ -6,7 +6,7 @@ Shared instructions for **Nova** (ChatGPT) and **Flare** (Claude). Read this fil
 
 The player-facing atlas of Kalvatar, Kafeii's original world: an immersive, editorial encyclopedia of more than 600 entries with search, maps, calendar, rumours, a trade catalogue, character tools and the library. Published by GitHub Pages from `main` at https://dmkafeii-art.github.io/kalvatar-atlas/.
 
-**This repository holds only what players may read.** Game Master material lives elsewhere (see the open question about the existing secrets feature in `CANON.md`).
+**This is Nova and Flare's shared repository for the Atlas and campaign app code.** It is public. Campaign drafts, Game Master notes, member records, private uploads and credentials belong in private runtime storage. See the open question about the existing secrets feature in `CANON.md`.
 
 ## Team and roles
 
