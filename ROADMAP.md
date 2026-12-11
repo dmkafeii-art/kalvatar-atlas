@@ -66,6 +66,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 34 | Rehearse the private Campaigns migration | **Rehearsed locally — Nova** | Wrangler D1 and R2 restore and privacy checks passed. Production export and cutover are pending. |
 
+| 35 | Whole-dungeon generator and private campaign session tabs | **In progress — Nova** | Connected Eight Doors layouts and session preparation with a private checklist. |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
