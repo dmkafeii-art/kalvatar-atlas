@@ -78,7 +78,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 40 | Adventure in both languages: an optional Spanish version inside the same adventure | Flare (data), Nova (look) | **Done — Flare** | Readers see their language |
 | 41 | "Last time": a short read-aloud recap of the latest session, with a copy button for WhatsApp | Flare (data), Nova (look) | **Done — Flare** | |
 | 42 | Campaign calendar and moons: the table's in-game day on the Atlas calendar, with Valtaire and Ciel | Flare (data), Nova (look) | **Done — Flare** | |
-| 43 | Redeploy the live Campaigns host with the current Atlas (it serves 485 entries) | Nova | **Proposed** | Fixes missing links and refused unlocks |
+| 43 | Redeploy the live Campaigns host from GitHub `main` | Nova | **In progress** | Keep the existing bindings and sign-in while deploying round two and migration 0010. |
 | 44 | Party map: where each table has been, on the Atlas map | Nova | **Proposed** | |
 | 45 | Portraits on NPC cards | Nova (images and look), Flare (prompts) | **Proposed** | |
 | 46 | Private campaign pages: table-only NPC and place pages that never reach the public Atlas | Nova (look), Flare (server) | **Proposed** | |
