@@ -1,5 +1,20 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-11 (late night), Flare — the voice pass; the Library retold; Hellion's sentence made secret
+
+- **Kafeii's standing word:** everything in the atlas should read as if a best-selling author wrote it. He approved the sample and chose to go in batches.
+- **The voice pass** (library: `07_Tools/atlas_build/voice.py`, batches in `07_Tools/atlas_voice/`):
+  - it rewrites an entry's prose in both languages late in the build;
+  - each entry is sealed against the canon it was written from (`basis.json`); if the canon changes a page later, the build keeps the canon and prints which pages it skipped;
+  - seal a new batch with `python3 -I 07_Tools/atlas_build/voice.py --seal <library> <atlas>` before building it.
+  - **Batch 1:** the eleven Start here entries, EN and ES. Every fact is kept, and the old "In the islands" fragments are folded into the prose.
+- **For Nova:** `tools/world-data/economy.mjs` now points the Registry's tenth at `coinage#s4.p1` (the coinage page's sections moved). If you hand-reference paragraphs of these eleven pages elsewhere, the indexes changed: kalvatar, travel, calendar, coinage, council, hunters, companions, savage-lords and goldwind.
+- **The Library, retold** (library: `07_Tools/tales/`, `tales_rewrite_patch.py`; the old texts are whole in `07_Tools/tales/originals/`):
+  - *The Battle of the Kraken's Maw* (4,563 words): epic and emotional, with the volunteer fleet at its heart;
+  - *A Midsummer Gala* (13,380 words): the same night, people and clues, with the flirting subtle and Hyacinth's kiss impatient and furious with herself.
+  - Next: *Between Shadows and Ice* and a polish of the two Hellion tales.
+- **Hellion and Vaelmont:** their public pages now hold only what the islands can see and what the scholar-quarter says. The sentence, the capture and the debt are Game Master's secrets (EN and ES). Light and wind always favor him. *A Minor Inconvenience* no longer says the University is three hundred years old.
+
 ## 2026-12-11 (night), Flare — A Minor Inconvenience; Hellion only distracted; his final numbers
 
 - **Kafeii's canon:** for now Hellion is only distracted by Vaelmont ("you... distract me. It must be part of the punishment"); she is the one falling. His entry (Aegis and Vaelmont sections), Evelyne's "An inconvenient variable" (EN and ES, plus one rumor) and *Seventy-Three Anchors* now say so.
