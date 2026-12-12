@@ -34529,21 +34529,22 @@
    {
     "title": "What the Lidless left him",
     "paragraphs": [
-     "A scar runs from his left cheek over the bridge of the nose and up toward the patched eye. He got it at the Kraken’s Maw in 165 EC, on the quarterdeck of the Gaze of Abyss, from her captain: Silas Sarrow, the Lidless, a man who took sailors’ eyes for the pleasure of being the last thing they saw.",
+     "A scar runs from his left cheek over the bridge of the nose and up under the patch. He got it at the Kraken’s Maw in 165 EC, on the quarterdeck of the Gaze of Abyss, from her captain: Silas Sarrow, the Lidless, a man with eyes of purple Krysta who took sailors’ eyes for the pleasure of being the last thing they saw. The knife took Albion’s left eye with it.",
      "Half the Coalition watched that duel through their glasses, between broadsides. They saw the little knife go in, and the Frost Elf go down on one knee with his face in his hand. Then they saw him come up again. Sarrow never left the quarterdeck.",
-     "Albion has never told the story. The Maw told it for him."
+     "Albion has never told the story. The Maw told it for him. He has worn the patch ever since."
     ]
    },
    {
     "title": "Rumors",
     "paragraphs": [
-     "“A giant of a Frost Elf walks the ice with a hooded priest who never eats. The Hunters posted a contract on him, and Albion Tempest took it.” (a Frosthold Lodge clerk)"
+     "“A giant of a Frost Elf walks the ice with a hooded priest who never eats. The Hunters posted a contract on him, and Albion Tempest took it.” (a Frosthold Lodge clerk)",
+     "“He lifts that patch sometimes. I’ve seen it, more than once, at the rail after dark when he thinks the deck’s empty. Whatever he’s looking at, it isn’t anything I could see.” (a Crimson Tide deck-hand)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRlbXBlc3QgaXMgYSB0aXRsZSwgbm90IGEgc3VybmFtZS4qKiBBbGJpb24gd2FzIG5vdCBib3JuIGEgVGVtcGVzdC4gV2hvZXZlciBiZWFycyB0aGUgbmFtZSBjYW4gdGFrZSBhbiBhcHByZW50aWNlIGFuZCB0cmFpbiB0aGVtIHRvIHRoZSB2ZXJ5IGJlc3Qgb2YgdGhlaXIgb3duIHNraWxsLCBhbmQgdGhlIGFwcHJlbnRpY2Ugd2hvIGNvbWVzIHRocm91Z2ggaXQgY2FycmllcyB0aGUgbmFtZSBhZnRlciB0aGVtLiBUaGUgd29ybGQgdGFrZXMgdGhlIFRlbXBlc3RzIGZvciBhIGZhbWlseS4gVGhleSBhcmUgYSBsaW5lIG9mIG1hc3RlcnMgYW5kIHB1cGlscy4iLCAiKipBbGJpb27igJlzIG1hc3RlciB3YXMgS2lkZCBUZW1wZXN0LioqIEtpZGQgaXMgcHJlc3VtZWQgZGVhZC4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRlbXBlc3QgaXMgYSB0aXRsZSwgbm90IGEgc3VybmFtZS4qKiBBbGJpb24gd2FzIG5vdCBib3JuIGEgVGVtcGVzdC4gV2hvZXZlciBiZWFycyB0aGUgbmFtZSBjYW4gdGFrZSBhbiBhcHByZW50aWNlIGFuZCB0cmFpbiB0aGVtIHRvIHRoZSB2ZXJ5IGJlc3Qgb2YgdGhlaXIgb3duIHNraWxsLCBhbmQgdGhlIGFwcHJlbnRpY2Ugd2hvIGNvbWVzIHRocm91Z2ggaXQgY2FycmllcyB0aGUgbmFtZSBhZnRlciB0aGVtLiBUaGUgd29ybGQgdGFrZXMgdGhlIFRlbXBlc3RzIGZvciBhIGZhbWlseS4gVGhleSBhcmUgYSBsaW5lIG9mIG1hc3RlcnMgYW5kIHB1cGlscy4iLCAiKipBbGJpb27igJlzIG1hc3RlciB3YXMgS2lkZCBUZW1wZXN0LioqIEtpZGQgaXMgcHJlc3VtZWQgZGVhZC4iLCAiKipUaGUgZXllIHVuZGVyIHRoZSBwYXRjaCBpcyBTYXJyb3figJlzLioqIEF0IHRoZSBLcmFrZW7igJlzIE1hdywgU2lsYXMgU2Fycm934oCZcyBrbmlmZSB0b29rIEFsYmlvbuKAmXMgbGVmdCBleWUuIEFsYmlvbiBrZXB0IG9uZSBvZiBTYXJyb3figJlzIGV5ZXMsIGEgc3RvbmUgb2YgcHVycGxlIEtyeXN0YSwgYW5kIGl0IHNpdHMgaW4gdGhlIHNvY2tldCBTYXJyb3cgZW1wdGllZC4iLCAiKipJdCBnaXZlcyB0cnVlc2lnaHQsIGFsd2F5cy4qKiBUaGUgcGF0Y2ggZG9lcyBub3QgYmxpbmQgaXQuIFVuZGVyIHRoZSBwYXRjaCwgQWxiaW9uIGlzIGFsd2F5cyBzZWVpbmcgZXZlcnl0aGluZy4iLCAiKipUaGUgcGF0Y2ggaG9sZHMgZG93biB0aGUgcmVzdC4qKiBVbmNvdmVyZWQsIHRoZSBleWUgY2FuIGFsc28gY2FzdCAqZGV0ZWN0IHRob3VnaHRzKiBhbmQgKmNvbW1hbmQqLiBUaGUgcGF0Y2ggaXMgdGhlcmUgdG8gc3VwcHJlc3MgdGhhdCBwYXJ0IG9mIGl0LiBUaGUgcnVtb3JzIGFyZSByaWdodCB0aGF0IGhlIGhhcyBiZWVuIHNlZW4gbGlmdGluZyBpdCwgbW9yZSB0aGFuIG9uY2UuIiwgIioqU29tZXRoaW5nIGlzIGJlaGluZCBpdC4qKiBBbGJpb24gY2FuIGZlZWwgYSBwcmVzZW5jZSBiZWhpbmQgdGhlIGV5ZS4gVGhhdCBpcyB0aGUgcmVhbCByZWFzb24gZm9yIHRoZSBwYXRjaC4iXX0="
    }
   ],
   "facts": [
@@ -68845,7 +68846,7 @@
   "category": "outlaws",
   "region": "The Sea",
   "subtitle": "The eyes the Gaze was named for",
-  "summary": "Silas Sarrow commanded the Gaze of Abyss, the colossus of Blackheart’s armada, and the south said the ship was named for the way he looked at people. He had no eyelids. From every ship he took he sent one sailor home alive, in an open boat, without eyes. At the Kraken’s Maw in 165 EC, Albion Tempest of the Crimson Tide killed him on his own quarterdeck.",
+  "summary": "Silas Sarrow commanded the Gaze of Abyss, the colossus of Blackheart’s armada, and the south said the ship was named for the way he looked at people: with two lidless eyes of purple Krysta. From every ship he took he sent one sailor home alive, in an open boat, without eyes. At the Kraken’s Maw in 165 EC, Albion Tempest of the Crimson Tide killed him on his own quarterdeck.",
   "epigraph": {
    "quote": "He was gentle about it. I keep telling people that, and they keep thinking I mean it kindly.",
    "by": "A blind ropemaker, sent home from the Gaze of Abyss"
@@ -68858,6 +68859,10 @@
    [
     "Known as",
     "the Lidless"
+   ],
+   [
+    "Eyes",
+    "Krysta, the purple of a dark diamond; no lids"
    ],
    [
     "Served",
@@ -68902,8 +68907,9 @@
    {
     "title": "The Lidless",
     "paragraphs": [
-     "Nobody knew how Silas Sarrow had lost his eyelids. Some said he had cut them away himself, young, so that he would never again miss anything. Some said somebody else had done it, long ago, and that he had spent the rest of his life making the sea pay for it. He never said. He was not a man people asked.",
-     "His eyes sat in his face wet and red-rimmed and much too large, and they did not close, and they did not blink, and when they found you, they stayed. A boy went everywhere behind him with a cup of water and a clean cloth. The boy’s whole work aboard the Gaze of Abyss was to keep his captain’s eyes from drying out.",
+     "Silas Sarrow had no eyelids, and no eyes either, not as other men have them. Where his eyes should have been sat two stones of Krysta, the deep purple of a dark diamond, with nothing to close over them. Like any worked Krysta, they had something moving in their depths, slowly, all the time.",
+     "Nobody knew how he had come by them. Some said he had been born that way. Some said he had put out his own eyes, young, and set the stones in their place, and cut away the lids because the stones had no use for them and he wanted nothing between himself and what he saw. He never said. He was not a man people asked.",
+     "The stones did not blink, and when they found you, they stayed. Men who fought him said he seemed to know where they would be a breath before they knew it themselves.",
      "He spoke softly and seldom, and his crew took after him. The Gaze was the quietest ship in Blackheart’s armada. Sailors who fought her said that was the worst of it: every other pirate in the south came over the rail howling, and the Gaze’s people came over it without a sound.",
      "His crew said the ship was named for the way he looked at people. Nobody who had been looked at ever argued."
     ]
@@ -68921,18 +68927,23 @@
     "paragraphs": [
      "At the Kraken’s Maw, the Gaze of Abyss came through the jaws of the reef in the middle of the afternoon, and the Crimson Tide went in under her guns and lashed herself to the colossus’s side. The Gaze’s quarterdeck was open to the sky, and half the Coalition had a glass on it between broadsides.",
      "They watched three of the Tide’s crew go up the ladder at Sarrow, one after another, and die at the top of it. Then they watched a Frost Elf with a courtblade, Albion Tempest, go up after them and look the Lidless in the face.",
-     "The little knife opened Albion’s face from the left cheek, over the nose, and up across the eye, and put him on one knee on the sanded deck. Albion threw a fistful of that sand, red and wet, into eyes that could not close. Then he came up with the courtblade, and put it through him.",
+     "The little knife opened Albion’s face from the left cheek, over the nose, and up into the left eye, and took it, and put him on one knee on the sanded deck. Albion threw a fistful of that sand, red and wet, into stones that had no lids to close and nothing to clear them but Sarrow’s own hand. The hand came up. Albion came up with it, and put the courtblade through him.",
      "Silas Sarrow died with his eyes open. He had never had any choice about that.",
-     "The boy with the cup was never found. Within the hour the Gaze of Abyss was going down into the deep water of the passage, and the Crimson Tide had paid for her at a cost it still does not talk about."
+     "Within the hour the Gaze of Abyss was going down into the deep water of the passage with her captain still on his quarterdeck, and the Crimson Tide had paid for her at a cost it still does not talk about."
     ]
    },
    {
     "title": "Rumors",
     "paragraphs": [
      "“Some of the blind ones still meet on Maw-night, in the back room of a chandler’s. They say they all felt it, wherever they were, the moment he died. They say they felt him stop looking.” (a chandler’s boy of the southern lanes)",
-     "“Divers will bring up anything out of the Gaze that sells. Nobody brings up anything off her quarterdeck. Ask the ones who’ve been down there why, and they change the subject.” (a Maw salvager)",
-     "“The boy with the cup? Grown by now, if he lived. Nobody ever knew his name. That’s the part that keeps me up.” (a Hunter of the Crimson Tide)"
+     "“Every diver on the Maw has gone down after Sarrow’s eyes. Two stones like that would buy a house its own island. Nobody has ever brought them up, and nobody brings up anything at all off her quarterdeck.” (a Maw salvager)",
+     "“He never raised his voice. Never had to. My uncle sailed against him, and swore Sarrow could look at a man and know what he was going to do before the man did.” (a gunner of the Last Psalm)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk9uZSBvZiBoaXMgZXllcyBpcyB1bmRlciBBbGJpb24gVGVtcGVzdOKAmXMgcGF0Y2guKiogQWxiaW9uIGtlcHQgaXQgZnJvbSB0aGUgYm9keSBvbiB0aGUgcXVhcnRlcmRlY2ssIGFuZCBpdCBzaXRzIHdoZXJlIGhpcyBvd24gbGVmdCBleWUgd2FzLiBXaGF0IGl0IGRvZXMsIGFuZCB3aGF0IEFsYmlvbiBmZWVscyBiZWhpbmQgaXQsIGlzIG9uIEFsYmlvbuKAmXMgcGFnZS4iXX0="
    }
   ],
   "source": "Kalvatar Library · 175 EC",

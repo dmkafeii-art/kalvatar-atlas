@@ -3394,6 +3394,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "He lifts that patch sometimes. I’ve seen it, more than once, at the rail after dark when he thinks the deck’s empty. Whatever he’s looking at, it isn’t anything I could see.",
+      "es": "A veces se levanta el parche. Lo he visto, más de una vez, en la borda, de noche, cuando cree que la cubierta está vacía. Lo que sea que mira, no es nada que yo pudiera ver."
+     },
+     "teller": {
+      "en": "a Crimson Tide deck-hand",
+      "es": "un marinero de cubierta de la Marea Carmesí"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/4/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Johann Faust has been seen in a Greyhaven tavern with a man who wears the Last Psalm's badge. Nobody knows which side he means to take.",
       "es": "A Johann Faust lo vieron en una taberna de Puerto Gris con un hombre que lleva la insignia del Último Salmo. Nadie sabe de qué lado piensa ponerse."
      },
@@ -24536,8 +24550,8 @@
     {
      "kind": "atlas",
      "text": {
-      "en": "Divers will bring up anything out of the Gaze that sells. Nobody brings up anything off her quarterdeck. Ask the ones who’ve been down there why, and they change the subject.",
-      "es": "Los buzos te suben de la Mirada cualquier cosa que se venda. Del alcázar nadie sube nada. Pregúntales por qué a los que han bajado, y te cambian de tema."
+      "en": "Every diver on the Maw has gone down after Sarrow’s eyes. Two stones like that would buy a house its own island. Nobody has ever brought them up, and nobody brings up anything at all off her quarterdeck.",
+      "es": "Todos los buzos de las Fauces han bajado a buscar los ojos de Sarrow. Dos piedras así le comprarían a una casa su propia isla. Nadie los ha subido nunca, y del alcázar nadie sube nada de nada."
      },
      "teller": {
       "en": "a Maw salvager",
@@ -24550,12 +24564,12 @@
     {
      "kind": "atlas",
      "text": {
-      "en": "The boy with the cup? Grown by now, if he lived. Nobody ever knew his name. That’s the part that keeps me up.",
-      "es": "¿El muchacho de la taza? Ya estará grande, si vivió. Nadie supo nunca cómo se llamaba. Eso es lo que no me deja dormir."
+      "en": "He never raised his voice. Never had to. My uncle sailed against him, and swore Sarrow could look at a man and know what he was going to do before the man did.",
+      "es": "Nunca levantaba la voz. No le hacía falta. Mi tío peleó contra él, y juraba que Sarrow podía mirar a un hombre y saber lo que iba a hacer antes que el hombre mismo."
      },
      "teller": {
-      "en": "a Hunter of the Crimson Tide",
-      "es": "un Cazador de la Marea Carmesí"
+      "en": "a gunner of the Last Psalm",
+      "es": "un artillero del Último Salmo"
      },
      "entry": "silas-sarrow",
      "category": "outlaws",
@@ -26314,7 +26328,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 607,
+   "rumors": 608,
    "hooks": 180
   },
   "northern-frontier": {

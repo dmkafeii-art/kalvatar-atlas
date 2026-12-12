@@ -27373,21 +27373,22 @@
    {
     "title": "Lo que le dejó el Sinpárpados",
     "paragraphs": [
-     "Una cicatriz le corre desde la mejilla izquierda, por encima del puente de la nariz, hasta el ojo tapado. Se la hicieron en las Fauces del Kraken, en el 165 EC, en el alcázar de la Mirada del Abismo, y se la hizo su capitán: Silas Sarrow, el Sinpárpados, un hombre que les quitaba los ojos a los marineros por el gusto de ser lo último que vieran.",
+     "Una cicatriz le corre desde la mejilla izquierda, por encima del puente de la nariz, hasta debajo del parche. Se la hicieron en las Fauces del Kraken, en el 165 EC, en el alcázar de la Mirada del Abismo, y se la hizo su capitán: Silas Sarrow, el Sinpárpados, un hombre con ojos de Krysta púrpura que les quitaba los ojos a los marineros por el gusto de ser lo último que vieran. El cuchillo se llevó con ella el ojo izquierdo de Albion.",
      "Media Coalición vio ese duelo con catalejo, entre andanada y andanada. Vieron entrar el cuchillito, y al Elfo de la Escarcha caer sobre una rodilla con la cara en la mano. Después lo vieron levantarse. Sarrow no salió nunca de aquel alcázar.",
-     "Albion nunca ha contado la historia. Las Fauces la contaron por él."
+     "Albion nunca ha contado la historia. Las Fauces la contaron por él. Desde entonces lleva el parche."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Un gigante de Elfo de la Escarcha recorre el hielo con un sacerdote encapuchado que nunca come. Los Cazadores publicaron un contrato por él, y Albion Tempestad lo tomó.” (un escribiente de la Logia de Bastión de Escarcha)"
+     "“Un gigante de Elfo de la Escarcha recorre el hielo con un sacerdote encapuchado que nunca come. Los Cazadores publicaron un contrato por él, y Albion Tempestad lo tomó.” (un escribiente de la Logia de Bastión de Escarcha)",
+     "“A veces se levanta el parche. Lo he visto, más de una vez, en la borda, de noche, cuando cree que la cubierta está vacía. Lo que sea que mira, no es nada que yo pudiera ver.” (un marinero de cubierta de la Marea Carmesí)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbVGVtcGVzdGFkfFRlbXBlc3RdXSBlcyB1biB0w610dWxvLCBubyB1biBhcGVsbGlkby4qKiBBbGJpb24gbm8gbmFjacOzIFRlbXBlc3RhZC4gUXVpZW4gbGxldmEgZWwgbm9tYnJlIHB1ZWRlIHRvbWFyIHVuIGFwcmVuZGl6IHkgZW50cmVuYXJsbyBoYXN0YSBsbyBtZWpvciBkZSBzdSBwcm9waWEgZGVzdHJlemEsIHkgZWwgYXByZW5kaXogcXVlIHNhbGUgZGUgZXNvIGxsZXZhIGVsIG5vbWJyZSBkZXNwdcOpcyBkZSDDqWwuIEVsIG11bmRvIGNyZWUgcXVlIGxvcyBUZW1wZXN0YWQgc29uIHVuYSBmYW1pbGlhLiBTb24gdW5hIGzDrW5lYSBkZSBtYWVzdHJvcyB5IGFsdW1ub3MuIiwgIioqRWwgbWFlc3RybyBkZSBBbGJpb24gZnVlIEtpZGQgVGVtcGVzdGFkLioqIFNlIGxlIGRhIHBvciBtdWVydG8uIl19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbVGVtcGVzdGFkfFRlbXBlc3RdXSBlcyB1biB0w610dWxvLCBubyB1biBhcGVsbGlkby4qKiBBbGJpb24gbm8gbmFjacOzIFRlbXBlc3RhZC4gUXVpZW4gbGxldmEgZWwgbm9tYnJlIHB1ZWRlIHRvbWFyIHVuIGFwcmVuZGl6IHkgZW50cmVuYXJsbyBoYXN0YSBsbyBtZWpvciBkZSBzdSBwcm9waWEgZGVzdHJlemEsIHkgZWwgYXByZW5kaXogcXVlIHNhbGUgZGUgZXNvIGxsZXZhIGVsIG5vbWJyZSBkZXNwdcOpcyBkZSDDqWwuIEVsIG11bmRvIGNyZWUgcXVlIGxvcyBUZW1wZXN0YWQgc29uIHVuYSBmYW1pbGlhLiBTb24gdW5hIGzDrW5lYSBkZSBtYWVzdHJvcyB5IGFsdW1ub3MuIiwgIioqRWwgbWFlc3RybyBkZSBBbGJpb24gZnVlIEtpZGQgVGVtcGVzdGFkLioqIFNlIGxlIGRhIHBvciBtdWVydG8uIiwgIioqRWwgb2pvIGJham8gZWwgcGFyY2hlIGVzIGRlIFNhcnJvdy4qKiBFbiBsYXMgW1tGYXVjZXMgZGVsIEtyYWtlbnxLcmFrZW7igJlzIE1hd11dLCBlbCBjdWNoaWxsbyBkZSBTaWxhcyBTYXJyb3cgbGUgcXVpdMOzIGEgQWxiaW9uIGVsIG9qbyBpenF1aWVyZG8uIEFsYmlvbiBzZSBxdWVkw7MgY29uIHVubyBkZSBsb3Mgb2pvcyBkZSBTYXJyb3csIHVuYSBwaWVkcmEgZGUgS3J5c3RhIHDDunJwdXJhLCB5IGxhIGxsZXZhIGVuIGxhIGN1ZW5jYSBxdWUgU2Fycm93IGxlIHZhY2nDsy4iLCAiKipEYSB2aXNpw7NuIHZlcmRhZGVyYSwgc2llbXByZS4qKiBFbCBwYXJjaGUgbm8gbGEgY2llZ2EuIERlYmFqbyBkZWwgcGFyY2hlLCBBbGJpb24gc2llbXByZSBsbyBlc3TDoSB2aWVuZG8gdG9kby4iLCAiKipFbCBwYXJjaGUgY29udGllbmUgZWwgcmVzdG8uKiogRGVzY3ViaWVydG8sIGVsIG9qbyB0YW1iacOpbiBwdWVkZSBsYW56YXIgKmRldGVjdGFyIHBlbnNhbWllbnRvcyogeSAqb3JkZW4gaW1wZXJpb3NhKi4gRWwgcGFyY2hlIGVzdMOhIGFow60gcGFyYSBzdXByaW1pciBlc2EgcGFydGUuIExvcyBydW1vcmVzIHRpZW5lbiByYXrDs24gZW4gcXVlIGxvIGhhbiB2aXN0byBsZXZhbnTDoXJzZWxvIG3DoXMgZGUgdW5hIHZlei4iLCAiKipIYXkgYWxnbyBkZXRyw6FzLioqIEFsYmlvbiBzaWVudGUgdW5hIHByZXNlbmNpYSBkZXRyw6FzIGRlbCBvam8uIEVzYSBlcyBsYSB2ZXJkYWRlcmEgcmF6w7NuIGRlbCBwYXJjaGUuIl19"
    }
   ],
   "title": "Albion Tempestad",
@@ -49344,7 +49345,7 @@
  "silas-sarrow": {
   "gloss": "Silas Sarrow, the Lidless",
   "subtitle": "Los ojos que le dieron nombre a la Mirada",
-  "summary": "Silas Sarrow mandaba la Mirada del Abismo, el coloso de la armada de Corazón Negro, y en el sur decían que el barco se llamaba así por la manera en que él miraba a la gente. No tenía párpados. De cada barco que tomaba mandaba a casa a un marinero vivo, en un bote abierto, sin ojos. En las Fauces del Kraken, en el 165 EC, Albion Tempestad, de la Marea Carmesí, lo mató en su propio alcázar.",
+  "summary": "Silas Sarrow mandaba la Mirada del Abismo, el coloso de la armada de Corazón Negro, y en el sur decían que el barco se llamaba así por la manera en que él miraba a la gente: con dos ojos de Krysta púrpura, sin párpados. De cada barco que tomaba mandaba a casa a un marinero vivo, en un bote abierto, sin ojos. En las Fauces del Kraken, en el 165 EC, Albion Tempestad, de la Marea Carmesí, lo mató en su propio alcázar.",
   "epigraph": {
    "quote": "Fue delicado. Se lo sigo diciendo a la gente, y la gente sigue creyendo que lo digo como algo bueno.",
    "by": "Un cordelero ciego, devuelto a casa por la Mirada del Abismo"
@@ -49357,6 +49358,10 @@
    [
     "Conocido como",
     "el Sinpárpados"
+   ],
+   [
+    "Ojos",
+    "de Krysta, del púrpura de un diamante oscuro; sin párpados"
    ],
    [
     "Sirvió a",
@@ -49383,8 +49388,9 @@
    {
     "title": "El Sinpárpados",
     "paragraphs": [
-     "Nadie sabía cómo había perdido Silas Sarrow los párpados. Unos decían que se los había cortado él mismo, de joven, para no volver a perderse nada nunca. Otros decían que se los había cortado alguien, hacía mucho, y que él se había pasado el resto de la vida haciéndoselo pagar al mar. Él nunca lo dijo. No era un hombre al que la gente le preguntara cosas.",
-     "Los ojos se le asentaban en la cara húmedos, con el borde enrojecido y demasiado grandes, y no se cerraban, y no parpadeaban, y cuando te encontraban, se quedaban. Un muchacho iba a todas partes detrás de él con una taza de agua y un paño limpio. Todo su trabajo a bordo de la Mirada del Abismo era que a su capitán no se le secaran los ojos.",
+     "Silas Sarrow no tenía párpados, y tampoco tenía ojos, no como los tienen los demás hombres. Donde deberían haber estado los ojos había dos piedras de Krysta, del púrpura hondo de un diamante oscuro, sin nada que se cerrara sobre ellas. Como toda Krysta trabajada, tenían algo que se movía en el fondo, despacio, todo el tiempo.",
+     "Nadie sabía cómo las había conseguido. Unos decían que había nacido así. Otros decían que se había sacado los ojos él mismo, de joven, y había puesto las piedras en su lugar, y se había cortado los párpados porque a las piedras no les servían y él no quería nada entre él y lo que veía. Él nunca lo dijo. No era un hombre al que la gente le preguntara cosas.",
+     "Las piedras no parpadeaban, y cuando te encontraban, se quedaban. Los que pelearon contra él decían que parecía saber dónde iban a estar un respiro antes de que lo supieran ellos.",
      "Hablaba bajo y poco, y su tripulación había salido a él. La Mirada era el barco más callado de la armada de Corazón Negro. Los marineros que pelearon contra ella decían que eso era lo peor: todos los demás piratas del sur saltaban la borda aullando, y la gente de la Mirada la saltaba sin hacer un solo ruido.",
      "Su tripulación decía que el barco se llamaba así por la manera en que él miraba a la gente. Nadie a quien él hubiera mirado lo discutió nunca."
     ]
@@ -49402,18 +49408,23 @@
     "paragraphs": [
      "En las Fauces del Kraken, la Mirada del Abismo entró por entre los arrecifes a media tarde, y la Marea Carmesí se le metió debajo de los cañones y se amarró al costado del coloso. El alcázar de la Mirada estaba abierto al cielo, y media Coalición lo tenía en el catalejo entre andanada y andanada.",
      "Vieron a tres de la tripulación de la [[Marea|Tide]] subir la escala hacia Sarrow, uno detrás de otro, y morir arriba. Después vieron a un [[Elfo de la Escarcha|Frost Elf]] con una espada cortesana, Albion Tempestad, subir tras ellos y mirar al Sinpárpados a la cara.",
-     "El cuchillito le abrió la cara a Albion desde la mejilla izquierda, por encima de la nariz, y hacia arriba cruzándole el ojo, y lo dejó con una rodilla en la cubierta enarenada. Albion le tiró un puñado de esa arena, roja y mojada, a unos ojos que no se podían cerrar. Después se levantó con la espada cortesana, y se la clavó.",
+     "El cuchillito le abrió la cara a Albion desde la mejilla izquierda, por encima de la nariz, y hacia arriba hasta el ojo izquierdo, y se lo llevó, y lo dejó con una rodilla en la cubierta enarenada. Albion le tiró un puñado de esa arena, roja y mojada, a unas piedras que no tenían párpados que cerrar ni nada que las limpiara más que la propia mano de Sarrow. La mano subió. Albion subió con ella, y le clavó la espada cortesana.",
      "Silas Sarrow murió con los ojos abiertos. Nunca había tenido elección en eso.",
-     "Al muchacho de la taza no lo encontraron nunca. Antes de una hora la Mirada del Abismo se hundía en el agua honda del paso, y la Marea Carmesí la había pagado a un precio del que todavía no habla."
+     "Antes de una hora la Mirada del Abismo se hundía en el agua honda del paso, con su capitán todavía en el alcázar, y la Marea Carmesí la había pagado a un precio del que todavía no habla."
     ]
    },
    {
     "title": "Rumores",
     "paragraphs": [
      "“Algunos de los ciegos todavía se juntan la noche de las Fauces, en la trastienda de un almacén de puerto. Dicen que todos lo sintieron, estuvieran donde estuvieran, en el momento en que murió. Dicen que lo sintieron dejar de mirar.” (el muchacho de un almacén de puerto de las rutas del sur)",
-     "“Los buzos te suben de la Mirada cualquier cosa que se venda. Del alcázar nadie sube nada. Pregúntales por qué a los que han bajado, y te cambian de tema.” (un rescatador de las Fauces)",
-     "“¿El muchacho de la taza? Ya estará grande, si vivió. Nadie supo nunca cómo se llamaba. Eso es lo que no me deja dormir.” (un Cazador de la Marea Carmesí)"
+     "“Todos los buzos de las Fauces han bajado a buscar los ojos de Sarrow. Dos piedras así le comprarían a una casa su propia isla. Nadie los ha subido nunca, y del alcázar nadie sube nada de nada.” (un rescatador de las Fauces)",
+     "“Nunca levantaba la voz. No le hacía falta. Mi tío peleó contra él, y juraba que Sarrow podía mirar a un hombre y saber lo que iba a hacer antes que el hombre mismo.” (un artillero del Último Salmo)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlVubyBkZSBzdXMgb2pvcyBlc3TDoSBiYWpvIGVsIHBhcmNoZSBkZSBbW0FsYmlvbiBUZW1wZXN0YWR8QWxiaW9uIFRlbXBlc3RdXS4qKiBBbGJpb24gc2UgbG8gcXVlZMOzIGRlbCBjdWVycG8sIGVuIGVsIGFsY8OhemFyLCB5IGxvIGxsZXZhIGRvbmRlIGVzdGFiYSBzdSBwcm9waW8gb2pvIGl6cXVpZXJkby4gTG8gcXVlIGhhY2UsIHkgbG8gcXVlIEFsYmlvbiBzaWVudGUgZGV0csOhcywgZXN0w6EgZW4gbGEgcMOhZ2luYSBkZSBBbGJpb24uIl19"
    }
   ],
   "title": "Silas Sarrow, el Sinpárpados"
