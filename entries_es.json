@@ -58,7 +58,7 @@
  "northern-frontier": {
   "gloss": "Northern Frontier",
   "subtitle": "Resistir o ahogarse.",
-  "summary": "La fría puerta del norte: hierro, niebla, hospitalidad y el estrecho que separa las islas de Assios.",
+  "summary": "La fría puerta norte de las islas: bruma, hierro, una hospitalidad dura y el estrecho que es lo único que hay entre Kalvatar y la guerra de Assios.",
   "epigraph": {
    "quote": "No preguntamos qué eres. Preguntamos si vas a estar en la muralla cuando entre la niebla.",
    "by": "Un sargento de la guarnición de Bastión"
@@ -81,28 +81,23 @@
    {
     "title": "La puerta del norte",
     "paragraphs": [
-     "La [[Frontera|Frontier]] está entre el archipiélago y la larga guerra del continente. Sus puertos se construyeron alrededor del mal tiempo, el trabajo duro y el deber de mantener abierta una puerta para la gente que viene detrás."
+     "La Frontera está entre el archipiélago y la larga guerra del continente, y nunca la han dejado olvidarlo. Sus puertos están hechos para el mal tiempo, el trabajo duro y el deber de mantener una puerta abierta para la gente que viene detrás, y cerrada para todos los demás.",
+     "Fuerte de Hierro es donde se firmó la Carta. Bastión es la sede de la Casa Faust y de sus torneos. Puerto Gris vive dentro de la Bruma, una niebla tan espesa que los barcos se encuentran por sus campanas. Confín de Tormentas guarda la vigilia de la tormenta, y la tormenta guarda a Confín de Tormentas.",
+     "A un forastero en una puerta de la Frontera se le da un tazón antes que una pregunta. Aquí eso no es buena educación. Es la razón por la que todavía queda alguien vivo."
     ]
    },
    {
-    "title": "Puertos y costumbres",
+    "title": "Quién guarda la puerta",
     "paragraphs": [
-     "[[Fuerte de Hierro|Ironfort]] es donde se firmó la Carta. [[Bastión|Bastion]] es la sede de la Casa Faust y de sus torneos. [[Puerto Gris|Greyhaven]] vive con la [[Bruma|Murk]], una niebla tan espesa que los barcos se encuentran por las campanas. [[Confín de Tormentas|Stormreach]] guarda la Vigilia de la Tormenta.",
-     "A un desconocido en una puerta de la Frontera se le da un plato antes que una pregunta. Aquí la hospitalidad es una ley de supervivencia, no una cuestión de buenos modales."
-    ]
-   },
-   {
-    "title": "En las islas",
-    "paragraphs": [
-     "La [[Frontera del Norte|Northern Frontier]] es la puerta del archipiélago, y todo el que vive aquí lo sabe. Cada gran casa de Kalvatar tiene, en algún lugar de su familia, un antepasado que desembarcó en la niebla de la Frontera y decidió quedarse. Esa historia le da a la región su orgullo y su paciencia. Aquí se mide a una persona por lo que puede hacer en una crisis, y se espera que el resto del archipiélago recuerde quién guarda la puerta.",
-     "La Frontera no es rica como lo es el [[Corazón|Heartland]]. Vende fuerza en lugar de lujo: caballos, hierro, sal, madera y el trabajo de sus guarniciones. Su riqueza viene sobre todo del [[Diezmo de la Puerta|Gate-Tithe]], la décima parte del valor en [[Anclas|Anchors]] de cada mercancía que pasa por la puerta entre Kalvatar y Assios, y de saber que la Frontera está entre las islas y el Imperio Kohr. Las dos cosas hacen que la lealtad de la Frontera al Consejo sea condicional y su desconfianza hacia el Corazón, casi constante.",
-     "La sociabilidad de la región es cosa del hogar y del puerto más que del salón. La hospitalidad se da sin aspavientos: un plato caliente, un lugar junto al fuego y ninguna pregunta hasta la mañana. Echar a un desconocido al frío es lo único imperdonable, y en los viejos pueblos de niebla han ahorcado a hombres por eso."
+     "La Frontera del Norte es la puerta del archipiélago, y todo el que vive aquí lo sabe. Cada gran casa de Kalvatar tiene, en algún lugar de la familia, un antepasado que llegó a tierra en la bruma de la Frontera y decidió quedarse. Esa historia le da a la región su orgullo y su paciencia. El norte mide a una persona por lo que es capaz de hacer en una crisis, y espera que el resto de las islas recuerde quién guarda la puerta.",
+     "La Frontera no es rica como es rico el Corazón. Vende fuerza en lugar de lujo: caballos, hierro, sal, madera y el trabajo de sus guarniciones. Su riqueza viene sobre todo del Diezmo de la Puerta, la décima parte de lo que vale en Anclas toda mercancía que cruza la puerta entre Kalvatar y Assios, y de saber que la Frontera es lo único que hay entre las islas y el Imperio Kohr. Las dos cosas vuelven condicional su lealtad al Consejo, y casi permanente su desconfianza del Corazón.",
+     "En el norte la vida social está en el fogón y el puerto, no en el salón. La hospitalidad se da sin aspavientos: un tazón caliente, un lugar junto al fuego y ninguna pregunta hasta la mañana. Echar a un forastero al frío es lo único imperdonable, y los viejos pueblos de la bruma han ahorcado hombres por eso."
     ]
    },
    {
     "title": "Geografía",
     "paragraphs": [
-     "La Frontera es un reguero de islas y cabos a lo largo de las aguas frías del norte, con el estrecho de Assios en su borde norte. La costa está cortada en ensenadas hondas, farallones y bajíos, y la niebla entra desde el agua durante días seguidos, sobre todo en la Bruma, la temporada de niebla del otoño a la que respondió la Vigilia de la Tormenta.",
+     "La [[Frontera|Frontier]] es un reguero de islas y cabos a lo largo de las aguas frías del norte, con el estrecho de Assios en su borde norte. La costa está cortada en ensenadas hondas, farallones y bajíos, y la niebla entra desde el agua durante días seguidos, sobre todo en la [[Bruma|Murk]], la temporada de niebla del otoño a la que respondió la Vigilia de la Tormenta.",
      "Las islas principales se dividen en tres grupos. El [[Confín de Fuerte de Hierro|Ironfort Reach]] tiene el puerto capital y sus puertos satélite, con el fondeadero más amplio y seguro del norte. Las [[Fortalezas de Bastión|Bastion Holds]] son una cadena de islas fortaleza a lo largo del camino de mar del este, unidas por calzadas y puentes que los ingenieros de los Faust construyeron y reconstruyeron durante cuatro generaciones. La [[Espiral de Confín de Tormentas|Stormreach Coil]] es el estrecho que controla la casa Vanris, donde las corrientes tiran con fuerza entre las islas y el viento rodea los cabos con un chillido que los marineros aprenden a oír antes de ver el tiempo.",
      "Tierra adentro, los páramos de [[Confín del Norte|Northreach]] suben entre aulagas y brezo hacia el alto país tarvan. La tierra es pobre para los cultivos pero excelente para caballos y ovejas, y es el hogar de los clanes cornudos tarvan, que guardan sus propias costumbres y sus propias asambleas en el brezal abierto. Las salinas de [[Confín de Sal|Saltreach]] están en la costa llana del oeste, donde el mar entra por esclusas y se deja secar al viento, y donde las casas de sal Hallorn se han hecho tan ricas que en un mal año pueden comprar la influencia de un asiento del Consejo."
     ]
@@ -110,9 +105,9 @@
    {
     "title": "Vida y sociedad",
     "paragraphs": [
-     "La Frontera es un crisol de recién llegados, soldados, marineros, comerciantes y refugiados de la Ruta de la Corona, a los que el mal tiempo ha hecho prácticos y poco sentimentales. La jornada empieza con una campana de puerto. La ropa es pesada y funcional: lana, cuero, tela encerada y hierro, en grises, pardos y azul marino, porque el glasto de Fuerte de Hierro es el tinte más barato del norte y en él no se notan las manchas de sal ni el hollín. Las capuchas forradas de piel vienen de las pieles de Confín del Norte, y los colores de las casas aparecen en sobrevestes, fajas y broches de capa.",
+     "La Frontera es un crisol de recién llegados, soldados, marineros, comerciantes y refugiados de la Ruta de la Corona, a los que el mal tiempo ha hecho prácticos y poco sentimentales. La jornada empieza con una campana de puerto. La ropa es pesada y funcional: lana, cuero, tela encerada y hierro, en grises, pardos y azul marino, porque el glasto de [[Fuerte de Hierro|Ironfort]] es el tinte más barato del norte y en él no se notan las manchas de sal ni el hollín. Las capuchas forradas de piel vienen de las pieles de Confín del Norte, y los colores de las casas aparecen en sobrevestes, fajas y broches de capa.",
      "El pescado salado y el pan negro, el guiso de raíces y cebada, las carnes ahumadas, el queso duro y la cerveza negra de Fuerte de Hierro sostienen a una casa durante la Bruma. La comida de la calle es el [[arenquillo|picket]], un palito de arenque ahumado que se vende en los carritos del muelle. El entierro en el mar es el rito más solemne de la Frontera. A los muertos se los entrega al agua diciendo su nombre una vez y nunca más, y su suéter tejido de la familia, un patrón familiar trabajado en cada prenda, le dice al mar y al puerto quiénes fueron.",
-     "Los juegos comunes de la región reflejan su trabajo. El [[Arrastre|Haul]] es la competencia de tirar de la cuerda de los estibadores, que resuelve las disputas entre tripulaciones, y el [[Fortín de la Puerta|Gatehold]] es un juego de tablero de la Frontera, de murallas, guarniciones y asedios. Los jóvenes de la Frontera se prueban en los grandes torneos marciales de Bastión, y la Vigilia de la Tormenta enciende cada farol de puerto del norte antes de que llegue la Bruma.",
+     "Los juegos comunes de la región reflejan su trabajo. El [[Arrastre|Haul]] es la competencia de tirar de la cuerda de los estibadores, que resuelve las disputas entre tripulaciones, y el [[Fortín de la Puerta|Gatehold]] es un juego de tablero de la Frontera, de murallas, guarniciones y asedios. Los jóvenes de la Frontera se prueban en los grandes torneos marciales de [[Bastión|Bastion]], y la Vigilia de la Tormenta enciende cada farol de puerto del norte antes de que llegue la Bruma.",
      "Los tribunales de las casas ven los casos graves, la ley de hierro de los Faust y los códigos de aduana de los Holst gobiernan el comercio, y los castigos van de la multa al látigo, el trabajo forzado, el destierro o la soga. En la Frontera el destierro es una condena más lenta, porque el mar no perdona a un hombre que no tiene puerto al que volver."
     ]
    },
@@ -136,7 +131,7 @@
  "heartland": {
   "gloss": "Central Heartland",
   "subtitle": "La moneda recuerda.",
-  "summary": "El centro rico y templado de la Kalvatar cartografiada: cámaras del Consejo, observatorios, gremios, porcelana y poder.",
+  "summary": "El corazón rico y templado de las islas cartografiadas, donde cada deuda se recuerda, cada favor se cuenta, y el Consejo, los bancos, la Universidad y las grandes casas se sientan lo bastante cerca como para oírse respirar.",
   "epigraph": {
    "quote": "En Ventoro cada deuda se recuerda, cada favor se cuenta, y cada sonrisa tiene un libro de cuentas detrás.",
    "by": "Un factor del Corazón, explicándole la ciudad a un primo"
@@ -159,21 +154,16 @@
    {
     "title": "El centro cartografiado",
     "paragraphs": [
-     "Ventoro es la capital, sede del [[Consejo|Council]], de la [[Universidad|University]] y de la [[Casa de los Tesoreros|Reckoners’ Hall]]. Más allá, [[Bastión del Sol|Sunhold]] es la isla más grande y una rival orgullosa, mientras [[Aguja Alta|Highspire]] mira las estrellas y [[Caída Eterna|Everfall]] brilla bajo su volcán."
+     "Ventoro es la capital, y el Consejo, la Universidad y la Casa de los Tesoreros tienen ahí su casa. Más allá están sus rivales y sus joyas: Bastión del Sol, la isla más grande y la más orgullosa; Aguja Alta, que vigila las estrellas; y Caída Eterna, que brilla bajo su volcán.",
+     "En el Corazón la riqueza no viaja tanto en barco como en contratos, favores y nombres que importan. Su política no se puede separar de sus gremios y sus casas, y sus deudas tienen la costumbre de sobrevivir a la gente que las contrajo."
     ]
    },
    {
-    "title": "Una región de obligaciones",
+    "title": "Una sonrisa de dos caras",
     "paragraphs": [
-     "Aquí la riqueza viaja por contratos, favores y nombres que importan. La vida política del [[Corazón|Heartland]] no se puede separar de sus gremios y sus casas, y las deudas tienen la costumbre de sobrevivir a la gente que las contrajo primero."
-    ]
-   },
-   {
-    "title": "En las islas",
-    "paragraphs": [
-     "El Corazón es el núcleo controlado del archipiélago, el centro próspero y templado donde se sienta el Consejo, enseña la Universidad y las grandes casas compiten por cada asiento que importa. Es cosmopolita de una manera en que la [[Frontera|Frontier]] no lo es. Eruditos, cortesanos, banqueros, maestros artesanos y los sirvientes de cien intereses en competencia viven aquí, y todos aprendieron de jóvenes que una sonrisa y una hoja son la misma herramienta sostenida en ángulos distintos. El Corazón es la región más civilizada de las islas y la más peligrosa de subestimar.",
-     "Los cinco asientos del Consejo se llenan desde el Corazón, y el Congreso y la Casa de los Tesoreros deciden quién puede pedir prestado, construir y comprar. La región tiene los grandes bancos, el [[Registro Arcano|Arcane Registry]] de la Universidad, el templo más grandioso de la [[Concordia|Concord]] y las alturas fortificadas de la Casa Vol Kaern, cuya sombra cae sobre el Consejo que todavía no gobierna. Cada familia ambiciosa del archipiélago tiene un primo que quiere un asiento en Ventoro, y cada asiento en Ventoro es una deuda esperando a que la cobren.",
-     "La política del Corazón está trenzada con su vida social. La temporada social, con sus bailes y sus partidos, es un parlamento por otros medios. Las convocatorias de la Universidad son tan políticas como académicas. Las bendiciones de sol y marea de la Concordia, los [[Juegos del Merrin|Merrin Games]] en los puertos y las bodas nobles de la red Veldane son ocasiones para prometer un asiento o recordar una deuda. “Una sonrisa en Ventoro tiene dos caras”, dice el dicho, y es lo primero que aprende un visitante."
+     "El Corazón es el núcleo gobernado del archipiélago, el centro próspero y templado donde se reúne el Consejo, enseña la Universidad y las grandes casas compiten por cada asiento que importa. Es cosmopolita de una manera que la Frontera no es. Eruditos, cortesanos, banqueros, maestros artesanos y los sirvientes de cien intereses rivales viven aquí, y todos aprendieron de jóvenes que una sonrisa y una espada son la misma herramienta sostenida en ángulos distintos. Es la región más civilizada de las islas, y la más peligrosa de subestimar.",
+     "Los cinco asientos del Consejo están aquí, y el Congreso y la Casa de los Tesoreros deciden quién puede pedir prestado, construir y comprar. La región tiene los grandes bancos, el Registro Arcano de la Universidad, el templo más grande de la Concordia y las alturas del castillo de la Casa Vol Kaern, cuya sombra cae sobre un Consejo que todavía no gobierna. Toda familia ambiciosa del archipiélago tiene un primo que quiere un asiento en Ventoro, y cada asiento de Ventoro es una deuda esperando a que la cobren.",
+     "Su política está trenzada con sus placeres. La temporada social, con sus bailes y sus partidos, es un parlamento por otros medios. Las convocatorias de la Universidad son tan políticas como sabias. Las bendiciones del sol y la marea de la Concordia, los Juegos del Merrin en los puertos y las bodas nobles de la red Veldane son ocasiones para prometer un asiento o recordar una deuda. *Una sonrisa en Ventoro tiene dos caras*, dice el refrán, y es lo primero que aprende un visitante, casi siempre por las malas."
     ]
    },
    {
@@ -218,7 +208,7 @@
  "southern-wilds": {
   "gloss": "Southern Wilds",
   "subtitle": "La selva cuida de los suyos.",
-  "summary": "La región más grande es un mosaico de selvas, pueblos del río, Confederaciones, colonos y comunidades libres.",
+  "summary": "La región más grande de las islas y la menos gobernada: un mosaico de selvas, ríos, pueblos y Confederaciones, colonos y comunidades libres, todos bajo el mismo calor y ninguno bajo la misma ley.",
   "epigraph": {
    "quote": "A la selva no le importa lo que diga tu Carta. Pregúntale a la selva.",
    "by": "Un guía de río de las Nueve Bocas"
@@ -241,29 +231,24 @@
    {
     "title": "Muchos pueblos, dos leyes",
     "paragraphs": [
-     "Los guardianes de los cantos nativos y los tribunales coloniales no se ponen de acuerdo sobre la tierra, la autoridad y qué relato del pasado va a quedar en pie. El sur es hogar de muchos pueblos y Confederaciones distintos, no de una sola cultura."
+     "El sur no es una sola cultura. Son muchos pueblos y muchas Confederaciones, y se ponen de acuerdo en muy poco, salvo en que la selva estaba aquí primero. Los guardianes del canto nativos y los tribunales coloniales discuten sobre la tierra, la autoridad y qué versión del pasado va a quedar en pie, y los dos llevan discutiendo más tiempo del que cualquiera admite.",
+     "Jakupur es la ciudad estado de los saurios de la Llama Blanca. Puerto Sur es un puerto colonial que huele a café y a hoja del sur. Golgarma guarda las ruinas orka, y las Tierras de Huesos son un país de huesos inmensos, blanqueados por un sol que ha tenido mucho tiempo para trabajar en ellos."
     ]
    },
    {
-    "title": "Adonde llevan los ríos",
+    "title": "Una constelación, no un país",
     "paragraphs": [
-     "Jakupur es la ciudad-estado sauriana de la Llama Blanca. [[Puerto Sur|Southhaven]] es un puerto colonial de café y hoja del sur. Golgarma guarda ruinas orka, y las [[Tierras de Huesos|Bonewilds]] son un país de huesos inmensos, blanqueados por el sol."
-    ]
-   },
-   {
-    "title": "En las islas",
-    "paragraphs": [
-     "Las [[Tierras Salvajes del Sur|Southern Wilds]] son la región más grande del archipiélago y la menos gobernada. Son un mosaico, no un país: orgullosas tribus y Confederaciones nativas, colonos y siervos liberados, domadores de saurianos, rebeldes, piratas y mercaderes, todos viviendo bajo el mismo calor y la misma presión. El sur es la cultura más rica y variada de Kalvatar, y su gente te lo va a decir, a menudo y riéndose. Si el [[Corazón|Heartland]] es una sola mezcla cosmopolita, el sur es una constelación de culturas distintas que comparten una tierra. Esa es su gloria, y es la palanca que usan contra él quienes lo explotan.",
-     "Dos leyes pelean por las [[Tierras Salvajes|Wilds]]. Una es la ley nativa de los guardianes de los cantos, los códigos de guerra y el juicio reparador que busca sanar a la tribu. La otra es la ley colonial del Consejo, los contratos de servidumbre de la [[Compañía Casacarta|Charterhouse Company]] y el orden brutal de las casas tiranas. Qué ley alcanza a una persona depende por completo de quién es. En la brecha entre las dos nacen los rebeldes del sur, y allí encuentran a sus reclutas las carreras de saurianos, las redes de esclavistas y la Legión Carmesí.",
-     "Aquí el mandato del Consejo es más delgado que en ningún otro lugar. La [[Ira Esmeralda|Emerald Wrath]] de la Armada patrulla los ríos en cañoneras, la Compañía Casacarta vende la sal del sur y los contratos de servidumbre, y las grandes casas mandan a sus mayordomos a Puerto Sur a contar el café. Las Tierras Salvajes se manejan solas, y los poderes de afuera han aprendido a negociar con ellas en lugar de gobernarlas."
+     "Las Tierras Salvajes del Sur son la región más grande del archipiélago y la menos gobernada. Son un mosaico, no un país: tribus nativas orgullosas y Confederaciones, colonos y esclavos liberados, domadores de saurios, rebeldes, piratas y mercaderes, todos viviendo bajo el mismo calor y la misma presión. El sur es la cultura más rica y variada de Kalvatar, y su gente te lo dirá, a menudo y riéndose. Donde el Corazón es una sola mezcla cosmopolita, el sur es una constelación de culturas distintas que comparten una tierra. Esa es su gloria. También es la palanca que usan contra él quienes lo explotan.",
+     "Dos leyes pelean en las Tierras Salvajes. Una es nativa: la ley de los guardianes del canto, los códigos de guerra y el juicio que busca reparar a la tribu en lugar de castigarla. La otra es colonial: la ley del Consejo, los contratos de servidumbre de la Compañía Casacarta y el orden brutal de las casas tiranas. Qué ley alcanza a una persona depende por completo de quién es esa persona. En la grieta entre las dos nacen los rebeldes del sur, y ahí encuentran sus reclutas las carreras de saurios, las redes de esclavistas y la Legión Carmesí.",
+     "El mandato del Consejo es más delgado aquí que en ninguna parte. La Ira Esmeralda de la Armada patrulla los ríos en cañoneras, la Compañía Casacarta vende la sal del sur y las servidumbres, y las grandes casas mandan a sus mayordomos a Puerto Sur a contar el café. Las Tierras Salvajes se gobiernan solas, y los poderes de afuera han aprendido, despacio y a un precio alto, a negociar con ellas en lugar de mandarlas."
     ]
    },
    {
     "title": "Geografía",
     "paragraphs": [
-     "Las Tierras Salvajes del Sur son un país cálido, húmedo y ancho de selva, río y montaña. La tierra va desde la gran masa del oeste, con sus bosques y cuencas de río, hasta una larga media luna de islas que se curva hacia el este y encierra a medias un mar interior.",
-     "La masa del oeste es la tierra más grande del archipiélago y el corazón del mundo nativo. Sus ríos, entre ellos las Nueve Bocas y la Crecida que Ríe, llevan el agua de lo verde profundo hasta el mar. La [[Sierra del Yunque|Anvil Reach]] es una cordillera fría que sube desde el corazón de la selva, donde los árboles se ralean en piedra y nieve, el único lugar del sur cálido donde el invierno vive todo el año. La [[Catedral Verde|Cathedral Green]] es un bosque de árboles titánicos cuyas bóvedas de raíces forman naves naturales, y las Tierras de Huesos son una llanura blanca de huesos de titanes medio enterrados bajo el sol del sur. El mar interior es cálido y poco profundo, cercado por las islas, y en sus orillas están Jakupur, Puerto Sur y las viejas escalinatas orka.",
-     "A lo largo del borde suroeste de la masa de tierra, la selva se vuelve espesa y sin sonido hacia las Aguas Selladas, y los mapas del Consejo se detienen en Zal'Kareth. Más allá de esa línea, dicen los marineros, la costa se tuerce. La selva del sur y del este es el país más viejo de las Tierras Salvajes, y es el que el Pacto Verdante defiende con la vida."
+     "Las [[Tierras Salvajes del Sur|Southern Wilds]] son un país cálido, húmedo y ancho de selva, río y montaña. La tierra va desde la gran masa del oeste, con sus bosques y cuencas de río, hasta una larga media luna de islas que se curva hacia el este y encierra a medias un mar interior.",
+     "La masa del oeste es la tierra más grande del archipiélago y el corazón del mundo nativo. Sus ríos, entre ellos las Nueve Bocas y la Crecida que Ríe, llevan el agua de lo verde profundo hasta el mar. La [[Sierra del Yunque|Anvil Reach]] es una cordillera fría que sube desde el corazón de la selva, donde los árboles se ralean en piedra y nieve, el único lugar del sur cálido donde el invierno vive todo el año. La [[Catedral Verde|Cathedral Green]] es un bosque de árboles titánicos cuyas bóvedas de raíces forman naves naturales, y las [[Tierras de Huesos|Bonewilds]] son una llanura blanca de huesos de titanes medio enterrados bajo el sol del sur. El mar interior es cálido y poco profundo, cercado por las islas, y en sus orillas están Jakupur, [[Puerto Sur|Southhaven]] y las viejas escalinatas orka.",
+     "A lo largo del borde suroeste de la masa de tierra, la selva se vuelve espesa y sin sonido hacia las Aguas Selladas, y los mapas del Consejo se detienen en Zal'Kareth. Más allá de esa línea, dicen los marineros, la costa se tuerce. La selva del sur y del este es el país más viejo de las [[Tierras Salvajes|Wilds]], y es el que el Pacto Verdante defiende con la vida."
     ]
    },
    {
@@ -295,7 +280,7 @@
  "icy-expanse": {
   "gloss": "Icy Expanse",
   "subtitle": "El hielo no perdona nada.",
-  "summary": "El sur helado: balleneros, loberos, elfos de la escarcha, la Larga Noche y las obligaciones sin concesiones de la ley del bastión.",
+  "summary": "El sur helado del mar cartografiado: balleneros, loberos, elfos de la escarcha, la Larga Noche y la ley de los refugios, que dice que un fuego negado es un asesinato cometido.",
   "epigraph": {
    "quote": "Compartes tu fuego con un desconocido porque el próximo invierno el desconocido serás tú.",
    "by": "Un ballenero de Bastión de Escarcha"
@@ -318,28 +303,23 @@
    {
     "title": "La vida en el borde",
     "paragraphs": [
-     "[[Bastión de Escarcha|Frosthold]] es un pueblo ballenero honrado. [[Puerto Varan|Varan Port]], al que llaman [[Buentiempo|Fairweather]], es el mayor mercado negro de las islas. [[Kaldmarca|Kaldmark]] es la sede de su casa; [[Refugio de Cristal|Crystalhaven]] se alza entre el hielo azul, y Snowvah es el último asentamiento con nombre."
+     "Bastión de Escarcha es un pueblo ballenero honrado, que en la Extensión es una descripción y no un cumplido. Puerto Varan, al que todo el mundo llama Buentiempo, es el mercado negro más grande de las islas. Kaldmarca es la sede de su casa; Refugio de Cristal se levanta entre el hielo azul; y Snowvah es el último asentamiento con nombre. Después de Snowvah, los mapas dejan de fingir.",
+     "En el hielo, negarle calor y comida a un viajero es un asesinato, y se castiga como un asesinato. La ley de los refugios, la venganza de sangre y el destierro mantienen unidas a comunidades donde la distancia entre un refugio y el siguiente puede matarte antes de que la recorras."
     ]
    },
    {
-    "title": "Comida, fuego y ley",
+    "title": "Una tierra pobre que vende sus huesos",
     "paragraphs": [
-     "En el hielo, negarle calor y comida a un viajero es asesinato, y se castiga como asesinato. La ley del bastión, la venganza de sangre y el destierro atan a comunidades donde la distancia entre un refugio y el siguiente puede ser mortal."
-    ]
-   },
-   {
-    "title": "En las islas",
-    "paragraphs": [
-     "La [[Extensión Helada|Icy Expanse]] es el continente helado del extremo sur del mar cartografiado, y el último lugar donde se siente el mandato del Consejo antes de que se congele. La gente que vive aquí es poca y dura como cuero viejo: balleneros, pescadores de hielo, cazadores, contrabandistas y los elfos de la escarcha, que comparten con ellos la oscuridad. Es gente supersticiosa, y con razón. Vive junto al hambre de Vukharr, y un pueblo que vive tan cerca de un hambre aprende a tomarse en serio los presagios. Con ese frío, el destierro es una condena a muerte más lenta.",
-     "La [[Extensión|Expanse]] produce las cosas sin las que el resto del archipiélago no puede vivir. El aceite de ballena arde en cada lámpara de [[Ventoro|Goldwind]]. El ámbar gris fija cada perfume del [[Corazón|Heartland]]. Las pieles forran las capuchas de la [[Frontera|Frontier]], y el ardehielo, destilado por congelación y ahumado, es el licor favorito del sur al empezar la Larga Noche. A cambio, la Extensión importa madera y grano, que el hielo no puede dar, y hierro, que el hielo no puede hacer. Es una tierra pobre que le vende sus huesos al resto del mundo, y ha aprendido a venderlos caro.",
-     "La Extensión es también el país del [[Consorcio de Buentiempo|Fairweather Combine]]. La Casa Kaldmarca pelea contra el [[Consorcio|Combine]] en la frontera y no puede ganar, y los barcos del Consorcio entran y salen en las narices del propio Consejo con la bendición del corrupto [[Logia|Lodge]] de Varan. El [[Voto Helado|Frozen Vow]], la Octava Flota de la Armada, está estirado al límite a lo largo de la costa, medio comprado y sin romperse. El Voto no se deshiela."
+     "La Extensión Helada es el continente congelado del extremo sur del mar cartografiado, y el último lugar donde todavía se siente el mandato del Consejo antes de que se congele del todo. La gente que vive aquí es poca, y dura como cuero viejo: balleneros, pescadores de hielo, cazadores, contrabandistas y los elfos de la escarcha que comparten la oscuridad con ellos. Son supersticiosos, y con razón. Viven junto al hambre de Vukharr, y un pueblo que vive tan cerca de un hambre aprende a tomarse en serio los presagios. Con ese frío, el destierro es apenas una sentencia de muerte más lenta.",
+     "La Extensión produce lo que el resto del archipiélago no puede dejar de tener. El aceite de ballena arde en cada lámpara de Ventoro. El ámbar gris fija cada perfume del Corazón. Sus pieles forran las capuchas de la Frontera, y el aguardiente de hielo, destilado al frío y ahumado, es el licor favorito del sur cuando empieza la Larga Noche. A cambio, la Extensión importa madera y grano, que el hielo no puede cultivar, y hierro, que el hielo no puede hacer. Es una tierra pobre que le vende sus huesos al resto del mundo, y ha aprendido a cobrarlos muy caros.",
+     "También es el país del Consorcio de Buentiempo. La Casa Kaldmarca pelea con el Consorcio en la frontera y no puede ganar, y los barcos del Consorcio van y vienen bajo las narices del mismo Consejo con la bendición de una Logia de Varan corrupta. El Voto Helado, la Octava Flota de la Armada, está estirado a lo largo de la costa, medio comprado y todavía sin quebrarse. El Voto no se deshiela."
     ]
    },
    {
     "title": "Geografía",
     "paragraphs": [
-     "La Extensión es un país de hielo y mar. Su costa norte está rodeada de fiordos, ríos glaciares y bahías balleneras, y su interior es una meseta de hielo cortada por cañones que el viento talla en formas extrañas. El hielo marino cierra las bahías del otoño a la primavera, y debajo se abren los [[Caminos de Escarcha|Rime Ways]], una red de canales que usan tanto los enanos como los contrabandistas. El sol se pone durante semanas en la Larga Noche, y la aurora ilumina el cielo en franjas verdes y blancas durante casi toda la oscuridad.",
-     "En la costa están los pueblos. Bastión de Escarcha se alza en una península rocosa sobre la bahía de las flotas balleneras, con sus grandes murallas de fortaleza y sus casas de aceite. Kaldmarca es un bastión fortificado en las colinas más allá de Bastión de Escarcha, que vigila la frontera con el Consorcio. Puerto Varan está en un puerto abrigado de la costa este, detrás de una línea de naufragios que los rescatadores del Consorcio nunca terminaron de despejar. Refugio de Cristal es un pueblo de saqueadores de naufragios en la costa de hielo azul, donde las [[Luces Falsas|False Lights]] cuelgan sus faroles. El interior está vacío, salvo por las bandas de guerra de los elfos de la escarcha, los cañones de la [[Bóveda Auroral|Auroral Vault]] y los [[Jardines de las Ballenas Caídas|Whalefall Gardens]], una bahía poco profunda donde las caídas de los leviatanes siembran jardines de vida pálida. Snowvah, en el borde norte del hielo habitado, es el último pueblo antes de las aguas en cuarentena."
+     "La [[Extensión|Expanse]] es un país de hielo y mar. Su costa norte está rodeada de fiordos, ríos glaciares y bahías balleneras, y su interior es una meseta de hielo cortada por cañones que el viento talla en formas extrañas. El hielo marino cierra las bahías del otoño a la primavera, y debajo se abren los [[Caminos de Escarcha|Rime Ways]], una red de canales que usan tanto los enanos como los contrabandistas. El sol se pone durante semanas en la Larga Noche, y la aurora ilumina el cielo en franjas verdes y blancas durante casi toda la oscuridad.",
+     "En la costa están los pueblos. [[Bastión de Escarcha|Frosthold]] se alza en una península rocosa sobre la bahía de las flotas balleneras, con sus grandes murallas de fortaleza y sus casas de aceite. [[Kaldmarca|Kaldmark]] es un bastión fortificado en las colinas más allá de Bastión de Escarcha, que vigila la frontera con el [[Consorcio|Combine]]. [[Puerto Varan|Varan Port]] está en un puerto abrigado de la costa este, detrás de una línea de naufragios que los rescatadores del Consorcio nunca terminaron de despejar. [[Refugio de Cristal|Crystalhaven]] es un pueblo de saqueadores de naufragios en la costa de hielo azul, donde las [[Luces Falsas|False Lights]] cuelgan sus faroles. El interior está vacío, salvo por las bandas de guerra de los elfos de la escarcha, los cañones de la [[Bóveda Auroral|Auroral Vault]] y los [[Jardines de las Ballenas Caídas|Whalefall Gardens]], una bahía poco profunda donde las caídas de los leviatanes siembran jardines de vida pálida. Snowvah, en el borde norte del hielo habitado, es el último pueblo antes de las aguas en cuarentena."
     ]
    },
    {
@@ -349,7 +329,7 @@
      "La comida es carne y grasa. La ballena, la foca, el pescado de hielo y el sebo se conservan, se secan y se fermentan contra la Larga Noche. A un huésped se le da grasa y fuego sin preguntar, porque echar a alguien al frío es asesinato, y la Extensión nunca ha tolerado ese asesinato con ninguna paciencia. Los licores fuertes calientan la sangre, y el preferido es el ardehielo, destilado por congelación y ahumado sobre lámparas de aceite de ballena.",
      "Las fiestas de la Extensión son a ratos sombrías y a ratos alegres. La Larga Noche es la vigilia del hambre, cuando la Extensión profundo teme que Vukharr se esté moviendo y las lámparas se mantienen encendidas en cada salón. La Vuelta del Sol es la alegría de la primera luz del día, y los banquetes de los balleneros siguen a cada gran presa. La Vigilia de la Luz Fantasma se guarda la noche de la aurora más fuerte sobre la Bóveda Auroral, cuando la gente de la costa sale al hielo a ver cómo las luces se encharcan bajo el borde del cañón, y los elfos de la escarcha no asaltan bajo ellas.",
      "El [[Cuento Largo|Long Tell]] es el concurso de cuentos de los salones de invierno, donde cada narrador debe contar una historia que sea verdad para quienes escuchan, y los que escuchan deciden si la historia es verdad. En un salón de la escarcha la lámpara nunca se apaga. La juntura entre dos placas de hielo es la medida de la posición de una familia, y a una familia con una juntura ancha se la compadece y se la envidia a partes iguales.",
-     "Los consejos balleneros de la Hermandad de la Salmuera gobiernan la costa. En Puerto Varan, la justicia es moneda, cuchillo y el libro corrupto de la Logia. Entre la gente independiente, la venganza de sangre y el destierro mantienen la paz, y una venganza puede durar tres generaciones."
+     "Los consejos balleneros de la Hermandad de la Salmuera gobiernan la costa. En Puerto Varan, la justicia es moneda, cuchillo y el libro corrupto de la [[Logia|Lodge]]. Entre la gente independiente, la venganza de sangre y el destierro mantienen la paz, y una venganza puede durar tres generaciones."
     ]
    },
    {
@@ -371,7 +351,7 @@
  "coral-kingdoms": {
   "gloss": "The Coral Kingdoms",
   "subtitle": "Sé amable con el agua.",
-  "summary": "Bajo las rutas comerciales hay cortes con sus propios soberanos, costumbres y derechos sobre los ahogados.",
+  "summary": "Bajo las rutas del comercio hay cortes más viejas que cualquiera en la superficie, con sus propios soberanos, sus propias costumbres y sus propios derechos sobre los ahogados. Sé amable con el agua.",
   "epigraph": {
    "quote": "Canta al llegar, lleva una campana y nunca metas hierro desnudo en su agua. Así vivirás para contármelo.",
    "by": "Una buzo de perlas del Surco de Perlas"
@@ -394,21 +374,16 @@
    {
     "title": "Los reinos de abajo",
     "paragraphs": [
-     "Las sirenas y muchos otros pueblos del mar tienen cortes bajo el mundo seco. Las comunidades de la costa mantienen pactos de mar con ellas, y la presencia de una familia del coral en un puerto es un recordatorio de que lo hondo está prestando atención."
+     "Los sirénidos y muchos otros pueblos del mar tienen sus cortes bajo el mundo seco, y ya las tenían mucho antes de que el primer barco proyectara una sombra sobre su techo. Las comunidades de la costa mantienen pactos del mar con ellos, y que una familia del coral viva en un puerto es un recordatorio silencioso de que lo hondo está prestando atención.",
+     "Si te los encuentras, salúdalos cantando. Cualquier canción sirve; lo que cuenta es el esfuerzo. Los regalos de sonido, campanas y cajas de música sobre todo, valen para ellos más que las perlas. El hierro frío y desnudo en su agua es un insulto, y se acordarán de tu cara."
     ]
    },
    {
-    "title": "La cortesía del visitante",
+    "title": "Dos mares",
     "paragraphs": [
-     "Saluda a la gente del mar cantando. Cualquier canción sirve; cuenta el esfuerzo. Los regalos de sonido, como campanas y cajas de música, se aprecian mucho. El hierro frío desnudo es un insulto."
-    ]
-   },
-   {
-    "title": "En las islas",
-    "paragraphs": [
-     "Los Reinos de Coral son el reino de los pueblos del mar, y son más antiguos que los Primeros Nacidos. Las cortes que viven en ellos no son un solo estado, sino un conjunto de reinos divididos por la profundidad, el temperamento y la historia. Como los feéricos, los pueblos del mar se dividen en dos naturalezas: las [[Cortes Soleadas|Cortes Sunlit]], el mar luminoso, que son bellas, cálidas y, casi siempre, amables; y las [[Cortes Hundidas|Cortes Sunken]], el mar oscuro, que son antiguas, ajenas, depredadoras y pacientes. La superficie ha aprendido con los siglos que la gente del mar cumple su palabra, y que más le vale a la superficie cumplir la suya.",
-     "Los Reinos de Coral no son hostiles a la superficie en su conjunto. Comercian con ella a través de los [[Llamamareas|Tidecallers]], que han negociado los pactos de mar durante generaciones, y han guiado barcos, rescatado marineros y vendido maravillas a los coleccionistas del [[Corazón|Heartland]]. Las sirenas [[soleadas|Sunlit]] son las amigas de la superficie, y Emri, la célebre [[Cazador|Hunter]], es su cara más famosa. Pero los pactos son una cerca además de una amistad. Con las cortes oscuras, los pactos son simplemente una línea que mantiene a la superficie fuera de lo hondo, y todo el que los guarda sabe exactamente para qué es la línea.",
-     "El mar abierto es la otra mitad de la región. Es el ochenta y cuatro por ciento del mundo que el Consejo no controla y que los [[Cartógrafos|Chartwrights]] no cartografían. Sus arrecifes, sus círculos de calma chicha, sus columnatas ahogadas y sus arrecifes de coral veteados de Krysta son los lugares donde terminan las rutas y empieza la exploración. La [[Marea Rey|King Tide]] es del mar abierto, y entonces las cortes oscuras suben lo más cerca de la superficie."
+     "Los Reinos de Coral son el dominio de los pueblos del mar, y son más viejos que los Primogénitos. Sus cortes no son un solo estado sino un conjunto de reinos divididos por la profundidad, el temperamento y la historia. Como los feéricos, los pueblos del mar son de dos naturalezas. Las Cortes Soleadas, el mar claro, son hermosas, cálidas y, casi siempre, amables. Las Cortes Hundidas, el mar oscuro, son antiguas, ajenas, depredadoras y pacientes. La superficie ha aprendido, a lo largo de siglos, que la gente del mar cumple su palabra, y que más le vale a la superficie cumplir la suya.",
+     "Los Reinos no son hostiles a la superficie en general. Comercian con ella a través de los Llamamareas, que han negociado los pactos del mar por generaciones, y han guiado barcos, rescatado marineros y vendido maravillas a los coleccionistas del Corazón. Las sirenas soleadas son amigas de la superficie, y Emri, la célebre Cazadora, es su cara más famosa. Pero un pacto es una cerca además de una amistad. Con las cortes oscuras, los pactos son simplemente una línea que mantiene a la superficie lejos de lo hondo, y todo el que los guarda sabe exactamente para qué sirve esa línea.",
+     "El mar abierto es la otra mitad de la región: las ochenta y cuatro partes de cada cien del mundo que el Consejo no gobierna y los Cartógrafos no han cartografiado. Sus arrecifes, sus círculos de calma, sus columnatas ahogadas y su coral veteado de Krysta son los lugares donde terminan las rutas y empieza la exploración. La Marea Rey le pertenece al mar abierto, y es entonces cuando las cortes oscuras suben más cerca de la superficie."
     ]
    },
    {
@@ -422,7 +397,7 @@
     "title": "Vida y sociedad",
     "paragraphs": [
      "La vida de la superficie en los Reinos de Coral es la vida de los puertos de pacto. La gente del [[Surco de Perlas|Pearl Groove]] bucea por perlas y limpia los lechos de múrice para el púrpura de arrecife, bajo la mirada de la casa Belmaris y de los clanes perleros. La casa Pelagar guarda el más secreto de los pactos, y su isla es la única casa de la superficie que trata directamente con los [[Jardines de Vidrio|Glass Gardens]] y la [[Corriente que Susurra|Whispering Current]].",
-     "Los pactos de mar son la ley de la superficie en el agua. Un puerto da la primera pesca de cada temporada, los nombres verdaderos de sus barcos y los derechos de entierro sobre sus ahogados. Una corte da aguas seguras, avisos de tormenta y el regreso de los ahogados. Rompe el pacto y la suerte del puerto se ahoga con él. Los pactos se cantan en la superficie cada año, en la primera pesca, y los marineros que mejor los cantan son los primeros a los que bendicen los Llamamareas.",
+     "Los pactos de mar son la ley de la superficie en el agua. Un puerto da la primera pesca de cada temporada, los nombres verdaderos de sus barcos y los derechos de entierro sobre sus ahogados. Una corte da aguas seguras, avisos de tormenta y el regreso de los ahogados. Rompe el pacto y la suerte del puerto se ahoga con él. Los pactos se cantan en la superficie cada año, en la primera pesca, y los marineros que mejor los cantan son los primeros a los que bendicen los [[Llamamareas|Tidecallers]].",
      "Las perlas de memoria son el regalo de recuerdo de las cortes, y quien sostiene una puede volver a vivir un momento de los muertos. La Corriente que Susurra lleva cada palabra dicha sobre el agua, y sus guardianes comercian con esas palabras. Las [[Brazas Grises|Grey Fathoms]] guardan a los ahogados y se los devuelven a sus familias por un precio en perlas y canciones. El [[Coro Rojo|Red Choir]] canta cuando hay sangre en el agua, y sus himnos son los sonidos más hermosos y más terribles del mar. Los [[Viejos Caparazones|Old Shells]], las tortugas leviatán sabias, contestan tres preguntas por generación, y nadie ha logrado todavía predecir cuáles tres.",
      "Los refranes de la costa son cortos y sabios."
     ]

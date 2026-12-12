@@ -10596,7 +10596,7 @@
      },
      "entry": "northern-frontier",
      "category": "place",
-     "ref": "northern-frontier#/sections/5/paragraphs/0"
+     "ref": "northern-frontier#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -10610,7 +10610,7 @@
      },
      "entry": "northern-frontier",
      "category": "place",
-     "ref": "northern-frontier#/sections/5/paragraphs/1"
+     "ref": "northern-frontier#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -10624,7 +10624,7 @@
      },
      "entry": "northern-frontier",
      "category": "place",
-     "ref": "northern-frontier#/sections/5/paragraphs/2"
+     "ref": "northern-frontier#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -10638,7 +10638,7 @@
      },
      "entry": "northern-frontier",
      "category": "place",
-     "ref": "northern-frontier#/sections/5/paragraphs/3"
+     "ref": "northern-frontier#/sections/4/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -12637,7 +12637,7 @@
      },
      "entry": "heartland",
      "category": "place",
-     "ref": "heartland#/sections/6/paragraphs/0"
+     "ref": "heartland#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -12651,7 +12651,7 @@
      },
      "entry": "heartland",
      "category": "place",
-     "ref": "heartland#/sections/6/paragraphs/1"
+     "ref": "heartland#/sections/5/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -12665,7 +12665,7 @@
      },
      "entry": "heartland",
      "category": "place",
-     "ref": "heartland#/sections/6/paragraphs/2"
+     "ref": "heartland#/sections/5/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -12679,7 +12679,7 @@
      },
      "entry": "heartland",
      "category": "place",
-     "ref": "heartland#/sections/6/paragraphs/3"
+     "ref": "heartland#/sections/5/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -18703,7 +18703,7 @@
      },
      "entry": "southern-wilds",
      "category": "place",
-     "ref": "southern-wilds#/sections/5/paragraphs/0"
+     "ref": "southern-wilds#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -18717,7 +18717,7 @@
      },
      "entry": "southern-wilds",
      "category": "place",
-     "ref": "southern-wilds#/sections/5/paragraphs/1"
+     "ref": "southern-wilds#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -18731,7 +18731,7 @@
      },
      "entry": "southern-wilds",
      "category": "place",
-     "ref": "southern-wilds#/sections/5/paragraphs/2"
+     "ref": "southern-wilds#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -18745,7 +18745,7 @@
      },
      "entry": "southern-wilds",
      "category": "place",
-     "ref": "southern-wilds#/sections/5/paragraphs/3"
+     "ref": "southern-wilds#/sections/4/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -22145,7 +22145,7 @@
      },
      "entry": "icy-expanse",
      "category": "place",
-     "ref": "icy-expanse#/sections/5/paragraphs/0"
+     "ref": "icy-expanse#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -22159,7 +22159,7 @@
      },
      "entry": "icy-expanse",
      "category": "place",
-     "ref": "icy-expanse#/sections/5/paragraphs/1"
+     "ref": "icy-expanse#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -22173,7 +22173,7 @@
      },
      "entry": "icy-expanse",
      "category": "place",
-     "ref": "icy-expanse#/sections/5/paragraphs/2"
+     "ref": "icy-expanse#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -23425,7 +23425,7 @@
      },
      "entry": "coral-kingdoms",
      "category": "place",
-     "ref": "coral-kingdoms#/sections/5/paragraphs/0"
+     "ref": "coral-kingdoms#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -23439,7 +23439,7 @@
      },
      "entry": "coral-kingdoms",
      "category": "place",
-     "ref": "coral-kingdoms#/sections/5/paragraphs/1"
+     "ref": "coral-kingdoms#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -23453,7 +23453,7 @@
      },
      "entry": "coral-kingdoms",
      "category": "place",
-     "ref": "coral-kingdoms#/sections/5/paragraphs/2"
+     "ref": "coral-kingdoms#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -23467,7 +23467,7 @@
      },
      "entry": "coral-kingdoms",
      "category": "place",
-     "ref": "coral-kingdoms#/sections/5/paragraphs/3"
+     "ref": "coral-kingdoms#/sections/4/paragraphs/3"
     },
     {
      "kind": "atlas",

@@ -72,27 +72,22 @@
   "category": "place",
   "region": "Northern Frontier",
   "subtitle": "Hold or drown.",
-  "summary": "The cold northern gateway: iron, fog, hospitality, and the strait that separates the islands from Assios.",
+  "summary": "The cold northern door of the islands: fog, iron, hard hospitality, and the strait that is all that stands between Kalvatar and the war on Assios.",
   "sections": [
    {
     "title": "The northern door",
     "paragraphs": [
-     "The Frontier stands between the archipelago and the mainland’s long war. Its ports are built around hard weather, hard work, and the duty of keeping a door open for the people behind you."
+     "The Frontier stands between the archipelago and the mainland’s long war, and it has never once been allowed to forget it. Its ports are built for hard weather, hard work, and the duty of keeping a door open for the people behind you, and shut against everyone else.",
+     "Ironfort is where the Charter was signed. Bastion is the seat of House Faust and its tourneys. Greyhaven lives inside the Murk, a fog so thick that ships find one another by their bells. Stormreach keeps the storm-watch, and the storm keeps Stormreach.",
+     "A stranger at a Frontier door is given a bowl before a question. Here that is not good manners. It is how anyone is still alive."
     ]
    },
    {
-    "title": "Ports and customs",
+    "title": "Who holds the gate",
     "paragraphs": [
-     "Ironfort is where the Charter was signed. Bastion is the seat of House Faust and its tourneys. Greyhaven lives with the Murk, a fog thick enough that ships find one another by bells. Stormreach keeps the storm-watch.",
-     "A stranger at a Frontier door is given a bowl before a question. Hospitality here is a law of survival, not a matter of good manners."
-    ]
-   },
-   {
-    "title": "In the islands",
-    "paragraphs": [
-     "The Northern Frontier is the door of the archipelago, and everyone who lives here knows it. Every great house in Kalvatar has, somewhere in its family, an ancestor who landed in the Frontier fog and decided to stay. That history gives the region its pride and its patience. The people here measure a person by what they can do in a crisis, and they expect the rest of the archipelago to remember who holds the gate.",
-     "The Frontier is not rich in the way the Heartland is rich. It sells strength instead of luxury: horses, iron, salt, timber, and the labor of its garrisons. Its wealth comes mostly from the Gate-Tithe, the tenth part of every Anchor's worth of goods that passes through the gate between Kalvatar and Assios, and from the knowledge that the Frontier stands between the islands and the Kohr Imperium. Both things make the Frontier's loyalty to the Council conditional and its suspicion of the Heartland almost constant.",
-     "The region's sociability is a matter of the hearth and the harbor rather than the salon. Hospitality is given without fuss: a hot bowl, a place by the fire, and no questions until morning. Turning a stranger out into the cold is the one unforgivable thing, and the old fog-towns have hanged men for it."
+     "The Northern Frontier is the door of the archipelago, and everyone who lives here knows it. Every great house in Kalvatar has, somewhere back in the family, an ancestor who came ashore in the Frontier fog and decided to stay. That history gives the region its pride and its patience. The north measures a person by what they can do in a crisis, and it expects the rest of the islands to remember who holds the gate.",
+     "The Frontier is not rich the way the Heartland is rich. It sells strength instead of luxury: horses, iron, salt, timber, and the labor of its garrisons. Its wealth comes mostly from the Gate-Tithe, the tenth part of every Anchor’s worth of goods that passes through the gate between Kalvatar and Assios, and from knowing that the Frontier is all that stands between the islands and the Kohr Imperium. Both things make its loyalty to the Council conditional, and its suspicion of the Heartland very nearly permanent.",
+     "Northern sociability lives at the hearth and the harbor, not in the salon. Hospitality is given without fuss: a hot bowl, a place by the fire, and no questions until morning. Turning a stranger out into the cold is the one unforgivable thing, and the old fog-towns have hanged men for it."
     ]
    },
    {
@@ -164,26 +159,21 @@
   "category": "place",
   "region": "Central Heartland",
   "subtitle": "Coin remembers.",
-  "summary": "The rich, temperate center of charted Kalvatar: Council chambers, observatories, guilds, porcelain, and power.",
+  "summary": "The rich, temperate heart of the charted islands, where every debt is remembered, every favor is counted, and the Council, the banks, the University and the great houses all sit close enough to hear each other breathe.",
   "sections": [
    {
     "title": "The charted center",
     "paragraphs": [
-     "Goldwind is the capital, home to the Council, the University, and the Reckoners’ Hall. Beyond it, Sunhold is the largest island and a proud rival, while Highspire watches the stars and Everfall glows beneath its volcano."
+     "Goldwind is the capital, and the Council, the University and the Reckoners’ Hall all keep house there. Beyond it lie its rivals and its jewels: Sunhold, the largest island and the proudest; Highspire, watching the stars; and Everfall, glowing under its volcano.",
+     "Wealth in the Heartland does not travel by ship so much as by contract, favor, and names that matter. Its politics cannot be pulled apart from its guilds and its houses, and its debts have a way of outliving the people who first ran them up."
     ]
    },
    {
-    "title": "A region of obligations",
+    "title": "A smile with two faces",
     "paragraphs": [
-     "Wealth travels here through contracts, favors, and names that matter. The Heartland’s political life is inseparable from its guilds and houses, and debts have a way of outliving the people who first incurred them."
-    ]
-   },
-   {
-    "title": "In the islands",
-    "paragraphs": [
-     "The Heartland is the controlled core of the archipelago, the prosperous and temperate middle where the Council sits, the University teaches, and the great houses compete for every seat that matters. It is cosmopolitan in a way the Frontier is not. Scholars, courtiers, bankers, master-artisans, and the servants of a hundred competing interests all live here, and all of them learned young that a smile and a blade are the same tool held at different angles. The Heartland is the most civilized region in the islands and the most dangerous to underestimate.",
-     "The Council's five seats are filled from the Heartland, and the Congress and the Reckoners' Hall decide who can borrow, build, and buy. The region holds the great banks, the University's Arcane Registry, the Concord's grandest temple, and the castle-heights of House Vol Kaern, whose shadow falls across the Council it does not yet rule. Every ambitious family in the archipelago has a cousin who wants a seat in Goldwind, and every seat in Goldwind is a debt waiting to be called.",
-     "The Heartland's politics are braided through its social life. The social season, with its balls and matches, is a parliament by other means. University convocations are as political as they are academic. The Concord blessings of sun and tide, the Merrin Games in the harbors, and the noble weddings of the Veldane web are all occasions for a seat to be promised or a debt to be remembered. \"A smile in Goldwind has two faces,\" the saying goes, and it is the first thing a visitor learns."
+     "The Heartland is the governed core of the archipelago, the prosperous and temperate middle where the Council sits, the University teaches, and the great houses compete for every seat that matters. It is cosmopolitan in a way the Frontier is not. Scholars, courtiers, bankers, master-artisans and the servants of a hundred competing interests all live here, and all of them learned young that a smile and a blade are the same tool held at different angles. It is the most civilized region in the islands, and the most dangerous one to underestimate.",
+     "The Council’s five seats sit here, and the Congress and the Reckoners’ Hall decide who may borrow, build, and buy. The region holds the great banks, the University’s Arcane Registry, the Concord’s grandest temple, and the castle-heights of House Vol Kaern, whose shadow falls across a Council it does not yet rule. Every ambitious family in the archipelago has a cousin who wants a seat in Goldwind, and every seat in Goldwind is a debt waiting to be called.",
+     "Its politics are braided through its pleasures. The social season, with its balls and matches, is a parliament by other means. University convocations are as political as they are learned. The Concord’s blessings of sun and tide, the Merrin Games in the harbors, and the noble weddings of the Veldane web are all occasions for a seat to be promised or a debt to be remembered. *A smile in Goldwind has two faces*, the saying goes, and it is the first thing a visitor learns, and usually the hard way."
     ]
    },
    {
@@ -263,26 +253,21 @@
   "category": "place",
   "region": "Southern Wilds",
   "subtitle": "The jungle keeps its own.",
-  "summary": "The largest region is a mosaic of jungles, river peoples, Confederacies, colonists, and freed communities.",
+  "summary": "The largest region of the islands and the least governed: a mosaic of jungles, rivers, peoples and Confederacies, colonists and freed communities, all under the same heat and none of them under the same law.",
   "sections": [
    {
     "title": "Many peoples, two laws",
     "paragraphs": [
-     "Native chant-keepers and colonial courts disagree over land, authority, and whose account of the past will stand. The south is home to many distinct peoples and Confederacies, not a single culture."
+     "The south is not one culture. It is many peoples and many Confederacies, and they agree on very little, except that the jungle was here first. Native chant-keepers and colonial courts argue over land, authority, and whose account of the past will stand, and both of them have been arguing for longer than either will admit.",
+     "Jakupur is the saurian city-state of the White Flame. Southhaven is a colonial port that smells of coffee and southleaf. Golgarma keeps the Orka ruins, and the Bonewilds are a country of immense bones, bleached white by a sun that has had a long time to work on them."
     ]
    },
    {
-    "title": "Where the rivers lead",
+    "title": "A constellation, not a country",
     "paragraphs": [
-     "Jakupur is the saurian city-state of the White Flame. Southhaven is a colonial port of coffee and southleaf. Golgarma holds Orka ruins, while the Bonewilds are a country of immense, sun-bleached bones."
-    ]
-   },
-   {
-    "title": "In the islands",
-    "paragraphs": [
-     "The Southern Wilds are the largest region in the archipelago and the least governed. They are a mosaic, not a country: proud native tribes and Confederacies, colonists and freed thralls, saurian-tamers, rebels, pirates, and merchants, all living under the same heat and the same pressure. The south is the richest and most varied culture in Kalvatar, and its people will tell you so, often and with a laugh. Where the Heartland is one cosmopolitan blend, the south is a constellation of distinct cultures sharing one land. That is its glory, and it is the lever its exploiters use against it.",
-     "Two laws fight across the Wilds. The native law of the chant-keepers, the war-codes, and the restorative judgment that seeks to mend the tribe is one. The colonial law of the Council, the Charterhouse Company's indenture contracts, and the tyrant-houses' brutal order is the other. Which law reaches a person depends entirely on who they are. The gap between the two is where the rebels of the south are born, and where the saurian racing, the slaver rings, and the Crimson Legion find their recruits.",
-     "The Council's writ is thinnest here. The Armada's Emerald Wrath patrols the rivers in gunboats, the Charterhouse Company sells the southern salt and the indentures, and the great houses send their stewards to Southhaven to count the coffee. The Wilds run themselves, and the outside powers have learned to bargain with them rather than rule them."
+     "The Southern Wilds are the largest region in the archipelago and the least governed. They are a mosaic, not a country: proud native tribes and Confederacies, colonists and freed thralls, saurian-tamers, rebels, pirates and merchants, all living under the same heat and the same pressure. The south is the richest and most varied culture in Kalvatar, and its people will tell you so, often, and with a laugh. Where the Heartland is one cosmopolitan blend, the south is a constellation of distinct cultures sharing one land. That is its glory. It is also the lever its exploiters use against it.",
+     "Two laws fight across the Wilds. One is native: the law of the chant-keepers, the war-codes, and the restorative judgment that seeks to mend the tribe rather than punish it. The other is colonial: the Council’s law, the Charterhouse Company’s indenture contracts, and the brutal order of the tyrant-houses. Which law reaches a person depends entirely on who that person is. The gap between the two is where the rebels of the south are born, and where the saurian racing, the slaver rings and the Crimson Legion find their recruits.",
+     "The Council’s writ is thinnest here. The Armada’s Emerald Wrath patrols the rivers in gunboats, the Charterhouse Company sells the southern salt and the indentures, and the great houses send their stewards to Southhaven to count the coffee. The Wilds run themselves, and the outside powers have learned, slowly and expensively, to bargain with them rather than rule them."
     ]
    },
    {
@@ -363,26 +348,21 @@
   "category": "place",
   "region": "Icy Expanse",
   "subtitle": "The ice forgives nothing.",
-  "summary": "The frozen far south: whalers, sealers, Frost Elves, the Long Night, and the uncompromising obligations of hold-law.",
+  "summary": "The frozen far south of the charted sea: whalers, sealers, Frost Elves, the Long Night, and the hold-law, which says that a fire refused is a murder done.",
   "sections": [
    {
     "title": "Life at the edge",
     "paragraphs": [
-     "Frosthold is an honest whaling town. Varan Port, called Fairweather, is the islands’ largest black market. Kaldmark is the seat of its house; Crystalhaven stands among blue ice, and Snowvah is the last named settlement."
+     "Frosthold is an honest whaling town, which in the Expanse is a description and not a compliment. Varan Port, which everyone calls Fairweather, is the largest black market in the islands. Kaldmark is the seat of its house; Crystalhaven stands among the blue ice; and Snowvah is the last settlement with a name. After Snowvah, the maps stop pretending.",
+     "On the ice, to refuse warmth and food to a traveler is murder, and it is punished as murder. Hold-law, blood-feud and exile bind together communities where the distance between one shelter and the next can kill you before you cover it."
     ]
    },
    {
-    "title": "Food, fire, and the law",
+    "title": "A poor land that sells its bones",
     "paragraphs": [
-     "On the ice, refusing warmth and food to a traveler is murder and is punished as murder. Hold-law, blood-feud, and exile bind communities where the distance between one shelter and the next can be fatal."
-    ]
-   },
-   {
-    "title": "In the islands",
-    "paragraphs": [
-     "The Icy Expanse is the frozen continent at the far south of the charted sea, and the last place where the Council's writ can be felt before it freezes. The people who live here are few and tough as old leather: whalers, ice-fishers, hunters, smugglers, and the Frost Elves who share the dark with them. They are a superstitious people, and with reason. They live beside Vukharr's hunger, and a people who live that close to a hunger learn to take omens seriously. In that cold, exile is a slower sentence of death.",
-     "The Expanse produces the things the rest of the archipelago cannot do without. Whale-oil burns in every lamp in Goldwind. Ambergris fixes every perfume in the Heartland. The furs line the Frontier's hoods, and the icebrand, freeze-distilled and smoked, is the south's favorite spirit at the start of the Long Night. In return, the Expanse imports timber and grain, which the ice cannot grow, and iron, which the ice cannot make. It is a poor land that sells its bones to the rest of the world, and it has learned to trade them hard.",
-     "The Expanse is also the country of the Fairweather Combine. House Kaldmark fights the Combine on the border and cannot win, and the Combine's ships come and go under the Council's own noses with the blessing of the corrupt Varan Lodge. The Frozen Vow, the Armada's Eighth Fleet, is stretched thin across the coast, half-bought and unbroken. The Vow does not thaw."
+     "The Icy Expanse is the frozen continent at the far south of the charted sea, and the last place where the Council’s writ can be felt before it freezes solid. The people who live here are few, and tough as old leather: whalers, ice-fishers, hunters, smugglers, and the Frost Elves who share the dark with them. They are superstitious, and with reason. They live beside Vukharr’s hunger, and a people who live that close to a hunger learn to take omens seriously. In that cold, exile is simply a slower sentence of death.",
+     "The Expanse produces the things the rest of the archipelago cannot do without. Whale-oil burns in every lamp in Goldwind. Ambergris fixes every perfume in the Heartland. Its furs line the Frontier’s hoods, and icebrand, freeze-distilled and smoked, is the south’s favorite spirit at the start of the Long Night. In return the Expanse imports timber and grain, which the ice cannot grow, and iron, which the ice cannot make. It is a poor land that sells its bones to the rest of the world, and it has learned to drive a very hard bargain for them.",
+     "It is also the country of the Fairweather Combine. House Kaldmark fights the Combine on the border and cannot win, and the Combine’s ships come and go under the Council’s own nose with the blessing of a corrupt Varan Lodge. The Frozen Vow, the Armada’s Eighth Fleet, is stretched thin along the coast, half-bought and still unbroken. The Vow does not thaw."
     ]
    },
    {
@@ -454,26 +434,21 @@
   "category": "place",
   "region": "The Sea",
   "subtitle": "Be kind to the water.",
-  "summary": "Beneath the trade lanes lie courts with their own sovereigns, customs, and claims upon the drowned.",
+  "summary": "Beneath the trade lanes lie courts older than anyone on the surface, with their own sovereigns, their own customs, and their own claims upon the drowned. Be kind to the water.",
   "sections": [
    {
     "title": "The realms beneath",
     "paragraphs": [
-     "Merfolk and many other sea peoples keep courts below the dry world. Shore communities maintain sea-pacts with them, and the presence of a coral family in a port is a reminder that the deep is paying attention."
+     "Merfolk and many other sea peoples keep their courts below the dry world, and they were keeping them long before the first ship cast a shadow on their ceiling. Shore communities hold sea-pacts with them, and the presence of a coral family in a port is a quiet reminder that the deep is paying attention.",
+     "If you meet them, greet them in song. Any song will do; the effort is what counts. Gifts of sound, bells and music boxes above all, are prized beyond pearls. Bare cold iron in their water is an insult, and they will remember your face."
     ]
    },
    {
-    "title": "A visitor’s courtesy",
+    "title": "Two seas",
     "paragraphs": [
-     "Greet the sea-folk in song. Any song will do; effort counts. Gifts of sound, such as bells and music boxes, are prized. Bare cold iron is an insult."
-    ]
-   },
-   {
-    "title": "In the islands",
-    "paragraphs": [
-     "The Coral Kingdoms are the realm of the sea-peoples, and they are older than the Firstborn. The courts that live in them are not a single state but a set of realms divided by depth, temperament, and history. Like the Fae, the sea-peoples are divided between two natures: the Sunlit Courts, the bright sea, which are beautiful, warm, and, more often than not, kind; and the Sunken Courts, the dark sea, which are ancient, alien, predatory, and patient. The surface has learned, over centuries, that the sea-folk keep their word, and that the surface had better keep its own.",
-     "The Coral Kingdoms are not hostile to the surface as a whole. They trade with it through the Tidecallers, who have brokered the sea-pacts over generations, and they have guided ships, rescued sailors, and sold wonders to the Heartland's collectors. The Sunlit mermaids are the surface's friends, and Emri, the celebrated Hunter, is their most famous face. But the pacts are a fence as well as a friendship. With the dark courts, the pacts are simply a line that keeps the surface out of the deep, and everyone who keeps them knows exactly what the line is for.",
-     "The open sea is the other half of the region. It is the eighty-four percent of the world that the Council does not control and the Chartwrights do not chart. Its reefs, its becalmed circles, its drowned colonnades, and its Krysta-veined coral reefs are the places where the lanes end and exploration begins. The King Tide belongs to the open sea, and the dark courts climb nearest the surface then."
+     "The Coral Kingdoms are the realm of the sea-peoples, and they are older than the Firstborn. Their courts are not a single state but a set of realms divided by depth, temperament and history. Like the fae, the sea-peoples are of two natures. The Sunlit Courts, the bright sea, are beautiful, warm, and more often than not kind. The Sunken Courts, the dark sea, are ancient, alien, predatory, and patient. The surface has learned, over centuries, that the sea-folk keep their word, and that the surface had better keep its own.",
+     "The Kingdoms are not hostile to the surface as a whole. They trade with it through the Tidecallers, who have brokered the sea-pacts for generations, and they have guided ships, rescued sailors, and sold wonders to the Heartland’s collectors. The Sunlit mermaids are the surface’s friends, and Emri, the celebrated Hunter, is their most famous face. But a pact is a fence as well as a friendship. With the dark courts, the pacts are simply a line that keeps the surface out of the deep, and everyone who keeps them knows exactly what the line is for.",
+     "The open sea is the other half of the region: the eighty-four parts in a hundred of the world that the Council does not govern and the Chartwrights have not charted. Its reefs, its becalmed circles, its drowned colonnades and its Krysta-veined coral are the places where the lanes end and exploration begins. The King Tide belongs to the open sea, and the dark courts climb nearest the surface then."
     ]
    },
    {

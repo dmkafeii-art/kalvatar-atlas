@@ -12,6 +12,8 @@
   NPC records and their Atlas links, with Storm name fallbacks for old records.
   The saved campaign notes and the list of characters revealed to readers
   stay under the DM's control.
+- GitHub Pages publishes the Atlas art. The standalone Campaigns client picks
+  up the NPC card update on its next deployment from `main`.
 
 
 ## 2026-12-11 (late night), Flare — the voice pass; the Library retold; Hellion's sentence made secret
