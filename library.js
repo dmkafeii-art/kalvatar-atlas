@@ -13,8 +13,21 @@ window.AtlasLibrary = (() => {
   'chapter-7': ['what-victory-left', 'Two survivors keep watch among the wrecks at dawn.']
  };
  let books = [], failed = false, query = '', kind = '', active = null, scrollHandler = null, jump = null;
+ const covers = {
+  "vanris-masquerade": "A mask and a handkerchief lie on the rail as the Floating Pavilion lights up off Goldwind.",
+  "between-shadows-and-ice": "A woman draws a child inside as a figure waits beyond the last lamp in Hadari.",
+  "seventy-three-anchors": "Hellion lays a broken brass hinge on Vaelmont’s ledger. The lamp flame bends toward him.",
+  "a-minor-inconvenience": "Vaelmont finds her students watching Hellion carry a chart chest across the flooded court."
+};
  const ready = fetch('library.json?v=7').then(r => {if(!r.ok) throw Error(); return r.json();})
-  .then(value => {books = value;}).catch(() => {failed = true;});
+  .then(value => {books = value;
+   for (const book of books) {
+    const alt = covers[book.id];
+    if (!alt || book.illustration) continue;
+    const base = `assets/tales/${book.id}`;
+    book.illustration = {src: base + '-960.webp', thumb: base + '-480.webp', alt};
+   }
+  }).catch(() => {failed = true;});
  const scope = () => window.Pack2?.campaign ? 'campaign:' + (Pack2.campaign.id || Pack2.campaign.name) : 'atlas';
  const allowed = book => book.requiredEntries.every(id => Pack2.canRead(id));
  const readProgress = () => {try {return JSON.parse(localStorage.getItem(progressKey) || '{}');} catch {return {};}};
