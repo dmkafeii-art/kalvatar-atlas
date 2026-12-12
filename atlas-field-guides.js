@@ -62,7 +62,7 @@ function load(kind){
  return cache.get(key)
 }
 let rawBlocks;
-function loadRawBlocks(){return rawBlocks??=fetch('statblocks.json?v=9').then(r=>{if(!r.ok)throw Error('Stat blocks');return r.json()}).catch(e=>{rawBlocks=null;throw e})}
+function loadRawBlocks(){return rawBlocks??=fetch('statblocks.json?v=11').then(r=>{if(!r.ok)throw Error('Stat blocks');return r.json()}).catch(e=>{rawBlocks=null;throw e})}
 function render(kind){
  const hash=location.hash;
  const requested=hash.split('/')[1];

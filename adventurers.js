@@ -8,7 +8,7 @@ window.Adventurers = (() => {
  let data = null, failed = false;
  const state = {people: '', region: '', home: '', form: '', canonOnly: false, results: []};
  let loading = null;
- const load = () => loading ||= fetch('adventurers.json?v=33').then(async r => {
+ const load = () => loading ||= fetch('adventurers.json?v=34').then(async r => {
   if(!r.ok) throw Error();
   return JSON.parse(await r.text(), (_, value) =>
    typeof value === 'string' ? value.replace(/\bpan de pescado\b/g, 'panpescado') : value);

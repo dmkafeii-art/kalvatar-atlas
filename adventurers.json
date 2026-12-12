@@ -10955,12 +10955,14 @@
        ],
        [
         "Weapons",
-        "unknown; ships that have fired on her have not said"
+        "no guns, and no powder aboard: a crew of living flame could not carry it. Her weapons spit fire."
        ]
       ],
       "traits": [
        "**No Sails.** Wind, calm, and gale do not affect its Speed or travel pace.",
        "**Burning Wake.** Water within 30 feet of its hull boils at full steam. A creature that starts its turn in that water takes 11 (2d10) Fire damage.",
+       "**Fire-throats.** The Iron Swan spits fire in a line 5 feet wide and 60 feet long. Each creature in the line makes a DC 18 Dexterity saving throw, taking 42 (12d6) Fire damage on a failure or half as much on a success. A ship in the line takes the full damage to its hull, and a wooden ship it hits catches fire.",
+       "**Blue Fire (Recharge 5-6).** The fire drawn down to a single line of blue, 5 feet wide and 30 feet long, hotter than anything else on the sea. As Fire-throats, but 84 (24d6) Fire damage.",
        "**Iron.** It is immune to Fire damage, and ramming it is a very poor idea."
       ],
       "notes": [

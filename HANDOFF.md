@@ -16,6 +16,17 @@
   up the NPC card update on its next deployment from `main`.
 
 
+## 2026-12-11 (late), Flare — the Iron Swan spits fire; Kraken's Maw again
+
+- **Kafeii's canon:** the Iron Swan carries no cannon and no powder (a crew of living flame cannot carry it); her weapons spit fire.
+- **Her ship block** (Seafaring, and its copy in the Bible) now has:
+  - **Fire-throats:** a line 5 ft wide and 60 ft long, 12d6 Fire;
+  - **Blue Fire:** a line 30 ft long, 24d6.
+  - The Dexterity save (DC 18) and the Blue Fire's recharge (5-6) are Flare's, flagged to Kafeii.
+- The fact is also in the Most Wanted, the Common Knowledge, both Bibles and Titania's page (EN and ES).
+- *Kraken's Maw* retold a second time: less technical, bloodier, more dramatic. The Crimson Tide's price is told through Hask, the fourteen on the stair and Bramgard's bottle.
+- Cache: `adventurers.json?v=34`.
+
 ## 2026-12-11 (night, later), Flare — the voice pass, batches two and three
 
 - **Batch 2, the five regions:** each opens in the new voice (summary, a first section that joins the old two, and the old "In the islands" under a title of its own). Geography, Life and Society and the rumors are kept as the canon wrote them.
