@@ -13,7 +13,7 @@ window.AtlasLibrary = (() => {
   'chapter-7': ['what-victory-left', 'Two survivors keep watch among the wrecks at dawn.']
  };
  let books = [], failed = false, query = '', kind = '', active = null, scrollHandler = null, jump = null;
- const ready = fetch('library.json?v=6').then(r => {if(!r.ok) throw Error(); return r.json();})
+ const ready = fetch('library.json?v=7').then(r => {if(!r.ok) throw Error(); return r.json();})
   .then(value => {books = value;}).catch(() => {failed = true;});
  const scope = () => window.Pack2?.campaign ? 'campaign:' + (Pack2.campaign.id || Pack2.campaign.name) : 'atlas';
  const allowed = book => book.requiredEntries.every(id => Pack2.canRead(id));
