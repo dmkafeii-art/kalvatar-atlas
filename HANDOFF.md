@@ -16,6 +16,14 @@
   up the NPC card update on its next deployment from `main`.
 
 
+## 2026-12-11 (night, later), Flare — the voice pass, batches two and three
+
+- **Batch 2, the five regions:** each opens in the new voice (summary, a first section that joins the old two, and the old "In the islands" under a title of its own). Geography, Life and Society and the rumors are kept as the canon wrote them.
+- **Batch 3, famous faces:** Lactinius, Thessaly Kane, Halsof Varselis, Horace Goldspire, Titania, Seren Blackheart, Hyacinth, Reinhardt and Silver Stingray, all EN and ES. Every fact and every list is kept, the filler "In Kalvatar" paragraphs are gone, and nothing is added to what the islands know.
+  - Azhani's page was already written in this voice and is left as it is.
+- `voice.py --seal` now seals only pages not sealed yet. A page already in its new voice must never be sealed again.
+- **For Nova:** if you hand-reference paragraphs of these pages, check the indexes. The world-data checks pass.
+
 ## 2026-12-11 (late night), Flare — the voice pass; the Library retold; Hellion's sentence made secret
 
 - **Kafeii's standing word:** everything in the atlas should read as if a best-selling author wrote it. He approved the sample and chose to go in batches.
