@@ -2,14 +2,14 @@
  {
   "id": "krakens-maw",
   "title": "The Battle of the Kraken’s Maw",
-  "subtitle": "Sixteen hours, a hundred and twelve sails, and the day the islands came",
+  "subtitle": "Three days, sixteen hours, sails past counting, and the day the islands came",
   "kind": "Chronicles",
   "region": "The Sea",
   "language": "en",
   "translations": {
    "es": "pending"
   },
-  "summary": "In 165 EC the Coalition held the passage of the Kraken’s Maw for sixteen hours against the largest pirate armada the islands have ever seen, and was dying there when the rest of Kalvatar arrived. The chronicle of the battle: the night before, the fall of Captain Magnus, what the Crimson Tide paid for the Gaze of Abyss and the man who captained her, the fleet nobody ordered, and Admiral Thulissa’s last charge.",
+  "summary": "In 165 EC the Coalition held the passage of the Kraken’s Maw for sixteen hours against the largest pirate armada the islands have ever seen, and was dying there when the rest of Kalvatar arrived. The chronicle of the battle: the Anchor’s three days, the night before, the fall of Captain Magnus, what the Crimson Tide paid for the Gaze of Abyss and the man who captained her, the fleet nobody ordered, and Admiral Thulissa’s last charge.",
   "cast": [
    "admiral-thulissa",
    "admiral-blackheart",
@@ -35,35 +35,56 @@
   "chapters": [
    {
     "id": "chapter-1",
-    "title": "The night before",
+    "title": "The Anchor",
     "paragraphs": [
      "There is a passage in the southern sea where two reefs lean toward each other like the jaws of something that died with its mouth open. Sailors called it the Kraken’s Maw long before anyone fought there.",
      "After 165 EC, nobody had to explain the name.",
-     "The fleets found each other at sunset. To the south, the sea filled with sails. They came up over the curve of the world in ranks, black and patched and painted, and they kept coming long after the lookout on the Trident had stopped counting out loud, because the men below had asked him to. A hundred and twelve ships, and more behind them in the haze: every crew in the southern waters that had ever robbed a merchantman or burned a village, bound together for the first time in the history of the islands under one man. His face was painted on their sails. You met it before you met him.",
+     "The first man to stand in it was not an admiral.",
+     "Captain Harlan Ostrow had sailed the southern lanes since before most of his crew were born, and the south said, when it was being honest, that he was the best captain it had. He was past sixty that year, broad and grey and slow to raise his voice. His first mate was his daughter. Her name was Annik, and she could be heard laughing from the far end of the ship in any weather; the crew swore the weather had learned to leave her alone.",
+     "When word came up the coast that Blackheart’s armada was moving north, the Navy and the Hunters were still gathering, days away. Ostrow did not wait for them. He took his ship south to the Maw, and six other captains took theirs with him, because he asked them to and because he was going anyway.",
+     "Seven ships. He anchored them across the narrowest part of the jaws, where the reefs left room for only a few hulls to come at him at once, and waited.",
+     "The armada did not come all at once. A fleet that size never does. It came up the passage the way the sea comes up a beach, in waves, the fastest ships first and the hungriest crews with them, each wave certain it would be enough.",
+     "None of them was. By the first dusk, three pirate hulls were burning on the reef. Two of his seven were gone.",
+     "The second day was worse. The waves came closer together, and bigger, and in the middle of the afternoon a brig got alongside Ostrow’s own ship and put its boarders over the rail. Annik met them in the waist with a cutlass and a laugh, the way she met weather.",
+     "Nobody aboard ever agreed on how it happened. One moment she was at the rail. The next she was not, and the water between the reefs, which runs fast there and does not give things back, had her.",
+     "Ostrow went to the rail. He looked at the water for one breath. He did not let himself have a second. Then he turned around, because the brig was still alongside, and finished it.",
+     "On the morning of the third day, his was the only ship left. He did not withdraw. He swung her broadside across the narrows, and held.",
+     "He held the third day without her.",
+     "When the sun went down on it there were nine pirate ships on the bottom of the Maw, and the next wave was gathering to the south, and what was left of his crew was loading the guns again by lantern light. Then the lookout shouted, and pointed north.",
+     "The Coalition had come.",
+     "His ship came back up the passage through their line in the last of the light, low in the water, her sails in rags, her sides black. On the Trident, Admiral Thulissa had her bosun pipe the side for him, the call a navy gives an admiral, and her whole crew stood at the rail as he passed. Ostrow did not look at any of them. He was looking at the water.",
+     "That is why the south calls him the Anchor. He held the Maw for three days with seven ships, and he did not move."
+    ]
+   },
+   {
+    "id": "chapter-2",
+    "title": "The night before",
+    "paragraphs": [
+     "Behind the vanguard came the armada. To the south, the sea filled with sails. They came up over the curve of the world in ranks, black and patched and painted, and they kept coming long after the lookout on the Trident had stopped counting out loud, because the men below had asked him to. He had stopped at a hundred and fifty. There were more behind them in the haze: every crew in the southern waters that had ever robbed a merchantman or burned a village, bound together for the first time in the history of the islands under one man. His face was painted on their sails. You met it before you met him.",
      "Admiral Blackheart had spent years teaching the south’s reavers that they could be a navy. Now he had brought his navy north, and between it and every harbor in Kalvatar lay the Maw, and in the Maw lay the Coalition: some fifty-six ships of the Navy and the Hunters, anchored across the passage from one reef to the other like a chain across a door.",
-     "Fifty-six against a hundred and twelve. Everybody on both sides could do that arithmetic, and did, all night.",
+     "Fifty-six against more than a hundred and fifty. Everybody on both sides tried to do that arithmetic all night, and nobody could finish it.",
      "Nobody had ordered the Coalition there. The Council had not made the Charter Call; a coalition is not a declared war, and the houses were not obliged to send so much as a rowboat. The Navy came because Admiral Thulissa of the Trident had looked at the charts and said, quietly, *here, or nowhere*. The Hunters came because their Code says they stand between the dark and the hearth, and do not ask whose hearth it is.",
      "Thulissa walked her deck that night the way some people pray. She was not a tall woman, or a loud one. She had a habit of touching the rail of the Trident as she passed it, lightly, the way you touch the shoulder of a friend who is asleep. Her crew would remember it for the rest of their lives.",
      "Across the water, on the Falkoner’s quarterdeck, Captain Falken Brightsight kept the same watch by the same kind of lamp, and for most of the night neither of them called a word to the other. They did not need to.",
      "On the Jubilant, Captain Johann Faust had the chart of the Maw spread over his table, weighted at the corners with pistols, and he was fighting the battle on it with little wooden ships. He lost it before the first moon set. He set the ships up again and lost it again. By midnight he had lost it eleven times, and his steward, bringing coffee, saw him sweep the little black hulls off the chart with the side of his hand, sit for a long moment with his face in his palms, and then pick them up off the floor one at a time, and set them up a twelfth.",
      "Out on the left of the line, something glowed. The Iron Swan carried no sails at all. She was the only ship of her kind in the world, all metal, crewed by living flame, and at night she sat on the water like a forge that had decided to go to sea. Her captain, Titania, did not sleep. Titania was not known for sleeping before a fight. She was known for what happened after.",
-     "On the Crimson Tide, Captain Bramgard went from hammock to hammock with a bottle of black Ironfort rum and poured every soul aboard exactly one swallow. Sixty-one swallows. To each of them he told the same joke, which was too filthy for any chronicle, and every one of them laughed as if they had never heard it. Old Hask, his boatswain, who had heard it for twenty years, laughed loudest, and then told the cabin boys to stop laughing and go to sleep.",
-     "One of them did not. Long after the lamps were out, he asked Hask in a whisper whether it was true about the Gaze of Abyss. Whether she was out there, somewhere among all those sails. Whether her captain really sent one sailor home from every ship he took, alive, in an open boat, without his eyes.",
-     "Hask was quiet for so long that the boy thought he had fallen asleep.",
+     "On the Crimson Tide, Captain Bramgard went from hammock to hammock with a bottle of black Ironfort rum and poured every soul aboard exactly one swallow. Sixty-one swallows. To each of them he told the same joke, which was too filthy for any chronicle, and every one of them laughed as if they had never heard it. Old Teague, his boatswain, who had heard it for twenty years, laughed loudest, and then told the cabin boys to stop laughing and go to sleep.",
+     "One of them did not. Long after the lamps were out, he asked Teague in a whisper whether it was true about the Gaze of Abyss. Whether she was out there, somewhere among all those sails. Whether her captain really sent one sailor home from every ship he took, alive, in an open boat, without his eyes.",
+     "Teague was quiet for so long that the boy thought he had fallen asleep.",
      "“If you see him,” the boatswain said at last, “don’t look at his face.”",
      "A few yards off, Albion Tempest sat with his back against a gun carriage and his courtblade across his knees, and heard every word. He had grown up on the ice among raiders who painted skulls on their faces so that other people would be afraid of them. He had never worn the paint. He had learned young that the men truly worth fearing never needed it.",
      "And on the Sledgehammer, which every child in Kalvatar could name, Captain Magnus sat on an upturned bucket with his son.",
      "Leoric was young that year, and Magnus was a legend, and both of them knew it, and neither of them knew what to do about it. They talked about nothing. Rope. The weather. A dog they had owned once, who used to steal the cook’s boots. At some point Magnus took off his old sea-coat, the famous one with the burn on the sleeve, and put it around his son’s shoulders against the cold. Leoric let him. Neither of them said anything about it.",
-     "The moons went down. The reefs breathed white in the dark. On a hundred and sixty-eight ships, people wrote letters they hoped would never be delivered.",
+     "The moons went down. The reefs breathed white in the dark. On more than two hundred ships, people wrote letters they hoped would never be delivered.",
      "Most of them were."
     ]
    },
    {
-    "id": "chapter-2",
+    "id": "chapter-3",
     "title": "The first gun",
     "paragraphs": [
      "An hour before dawn, Blackheart came.",
-     "The first man to die at the Kraken’s Maw was a cook’s mate on a Navy brig named the *Tern*, who was carrying a kettle of tea to the gun crews because it was cold and it was going to be a long day. He was halfway across the deck when the first broadside came out of the dark. Nobody found the kettle.",
+     "The first man of the Coalition to die at the Kraken’s Maw was a cook’s mate on a Navy brig named the *Tern*, who was carrying a kettle of tea to the gun crews because it was cold and it was going to be a long day. He was halfway across the deck when the first broadside came out of the dark. Nobody found the kettle.",
      "Nobody who was there agrees on which ship fired first. Everyone agrees on the sound. It rolled across the Maw, hit the reefs, and came back doubled, and then the whole southern sea caught fire at once, the long orange flicker of broadsides running down the pirate line like flame along a fuse, and the dark filled with iron.",
      "A cannonball does not need to hit a man to kill him. It hits the ship, and the ship does the rest. Oak bursts into splinters the length of a man’s arm and as sharp as a surgeon’s blade, and they go through the air in sheets, and through anything standing in it. In the first minute of the Maw, the decks of the Coalition learned what that meant. By the end of the first hour they had stopped screaming about it, because there was no breath to spare.",
      "The Coalition answered. Fifty-six ships fired as one, and the Maw became a room full of thunder with no door.",
@@ -79,7 +100,7 @@
     ]
    },
    {
-    "id": "chapter-3",
+    "id": "chapter-4",
     "title": "The Sledgehammer",
     "paragraphs": [
      "By noon, the Maw was a wall of smoke with ships inside it, and the sun was a copper coin somebody had dropped into it.",
@@ -99,13 +120,13 @@
     ]
    },
    {
-    "id": "chapter-4",
+    "id": "chapter-5",
     "title": "The Gaze of Abyss",
     "paragraphs": [
      "In the middle of the afternoon, the smoke to the south went dark, as if a cloud had come down onto the water. Then the cloud had gunports.",
      "The Gaze of Abyss was the largest ship anyone in the Coalition had ever seen. She came through the jaws of the Maw like a cliff that had learned to float, three decks of guns on either side, and her first broadside went into a Navy frigate on the right of the line, and when the smoke cleared, the frigate was not there anymore. There was only a widening ring of water, and things in it.",
      "She did not mean to fight through the Coalition. She meant to grind through it, the way a millstone grinds grain.",
-     "Her captain’s name went down the Coalition line ahead of her, from ship to ship, in the low voice sailors keep for drowned men and bad weather. Silas Sarrow. The armada called him the Lidless. Nobody who had seen him ever asked why. On the Crimson Tide, the boy who had whispered to Hask the night before heard it and went white to the lips, and Hask put a hand on the back of his neck and left it there.",
+     "Her captain’s name went down the Coalition line ahead of her, from ship to ship, in the low voice sailors keep for drowned men and bad weather. Silas Sarrow. The armada called him the Lidless. Nobody who had seen him ever asked why. On the Crimson Tide, the boy who had whispered to Teague the night before heard it and went white to the lips, and Teague put a hand on the back of his neck and left it there.",
      "On the Jubilant, Johann Faust watched her come and understood, at once and completely, that if she reached the middle of the line the battle was over, and every island behind it with it. He looked for something to send. There was only one ship close enough, and mad enough.",
      "Captain Bramgard of the Crimson Tide did not wait to be asked.",
      "The Crimson Tide was a galleon, a big ship by any measure but this one, and going in against the Gaze she looked like a dog going for a bull. Bramgard took her straight in under those three decks of guns, so close that the Gaze could not bring her cannon down far enough to hit him, and lashed his ship to the enemy’s side, and took his crew up her flank with axes and boarding pikes, climbing the colossus like a cliff.",
@@ -117,23 +138,24 @@
      "Sarrow had no eyelids. He had no eyes either, not as other men have them. Where his eyes should have been sat two stones of Krysta, the deep purple of a dark diamond, and something moved in the depths of them, slowly, the way a spell moves inside worked crystal. Nothing closed over them. Nothing ever had. They did not blink, and when they found you, they stayed.",
      "Three of the Tide’s crew went up that ladder at him, one after another. He killed them with movements so small that the watching ships saw only the bodies, and each time it looked as if he had known where the man would be a breath before the man did.",
      "Then a Frost Elf came up the ladder with a courtblade in his hand, stopped at the top, and looked Silas Sarrow in the face.",
-     "Hask had told the boy not to. Albion Tempest had heard him. He looked anyway.",
+     "Teague had told the boy not to. Albion Tempest had heard him. He looked anyway.",
      "They fought the width of the quarterdeck and back. Every swordsman alive blinks, and every good one has learned how much can happen in a blink; Sarrow had none to give away. He only watched, and moved, and the watching never stopped. Albion was fast. Sarrow was faster. Every cut the Frost Elf made found the place where Sarrow had just been, as if the Lidless could see the thought before it reached the arm. He was in no hurry at all, and what frightened the men at the glasses most was that neither of them ever opened his mouth.",
      "Then the little knife came for the eyes. It always did. That was what it was for.",
      "Albion turned his head. There was time for nothing else, and it was not enough. The hook opened his face from the left cheek, over the nose, and up into the left eye, and took it. The left side of the world went red, and then it went out, and he went down on one knee on the sanded deck with his face in his hand.",
      "Sarrow stood over him and looked down, and did not blink, and lifted the knife for the other one.",
      "Albion’s free hand was flat on the deck. Under it lay the sand the Gaze had spread that morning so that her crew would not slip in other people’s blood, and it was soaked through, dark and heavy and wet. He did not decide to do what he did next. There was no time to decide anything, and perhaps that was why it worked. His fist closed on the sand, and threw it into those eyes.",
      "Silas Sarrow had no eyelids to close.",
-     "The wet red sand struck the two purple stones and stayed there, and there was nothing in the world to clear them but his own hand. For the first time in anyone’s memory, Silas Sarrow could not see. For the first time in anyone’s memory, he hurried: the knife hand came up to his face.",
-     "It was the only opening anyone had ever had against him, and Albion took it. He came up off his knee with the courtblade and put it through Silas Sarrow to the hilt.",
-     "Sarrow made a sound then. It was the first voice anyone had heard out of the Gaze of Abyss all day, and it carried across the water, and men at the glasses who heard it lowered them. Albion held the blade where it was until it was finished.",
+     "The wet red sand struck the two purple stones and stayed. They were Krysta. He should not have felt it.",
+     "He felt it. Whatever had been done to set those stones in his face, he saw through them as a man sees and felt through them as a man feels, and the sand went into them the way sand goes into any eye, and there was nothing in the world to clear it but his own hand.",
+     "He screamed. It was the first voice anyone had heard out of the Gaze of Abyss all day, and it carried across the water, and men at the glasses who heard it lowered them. For the first time in anyone’s memory, Silas Sarrow could not see. For the first time in anyone’s memory, he hurried: the knife hand came up to his face.",
+     "It was the only opening anyone had ever had against him, and Albion took it. He came up off his knee with the courtblade and put it through Silas Sarrow to the hilt, and held it there until it was finished.",
      "He died with his eyes open. He had never had any choice about that.",
      "Albion knelt by the body for a moment before he went below. Nobody at the glasses could see what he did there, and he has never said.",
      "Then he got up, wiped the blood out of the eye he had left with the back of his wrist, and went down the hatch after his captain, into the dark.",
      "The Gaze’s guns stopped firing one deck at a time, from the top down, as the Tide’s crew fought their way into her. The upper deck went quiet first. Then the middle. Then, for a long while, nothing changed at all, and the watching ships understood that the fight had gone down into the dark, to the lowest deck, where the powder was.",
      "Then the Tide’s survivors came pouring back over the Gaze’s rail, fewer, far fewer, black with smoke and red to the elbows, and dropped onto their own deck, and Bramgard was not with them.",
-     "He came last. He came because his boatswain brought him. Old Hask had him by the collar and the belt, the way you carry a drunk out of a tavern, and Bramgard was fighting him every step, roaring to go back down, and Hask threw his captain over the rail onto the deck of the Crimson Tide as if he weighed nothing at all.",
-     "Then Hask stood at the Gaze’s rail and looked down at him.",
+     "He came last. He came because his boatswain brought him. Old Teague had him by the collar and the belt, the way you carry a drunk out of a tavern, and Bramgard was fighting him every step, roaring to go back down, and Teague threw his captain over the rail onto the deck of the Crimson Tide as if he weighed nothing at all.",
+     "Then Teague stood at the Gaze’s rail and looked down at him.",
      "“Somebody’s got to pour the rum,” he said.",
      "He turned and went back down into the Gaze, to the lowest deck, where fourteen of the Tide’s crew were holding a narrow stair in the dark against everything the colossus had left, so that the rest could get home. Nobody on the Tide ever learned which of them lit the powder. All fourteen of them had volunteered for it.",
      "The Tide’s axes went into the lashings. She fell away from the Gaze’s side, a yard, ten yards, thirty.",
@@ -141,12 +163,12 @@
      "Every ship in the Maw felt it through the hull, like a blow to the keel. The sound was too big to be a sound. Wreckage fell out of the sky for a full minute, burning, and the sea where the colossus had been stood up in a white wall and came down again, and when the smoke drew back, the largest ship in the world was going down by the stern into the deep water of the passage, and there was nobody on her at all.",
      "The Crimson Tide limped away from her, rigging in rags, sides black, decks covered, end to end, in her own dead.",
      "Across the Maw, men had begun to cheer. They saw the Tide’s deck, and stopped, one ship at a time, and took off their hats.",
-     "That night, when the battle was over, Bramgard went from hammock to hammock with the same bottle of black Ironfort rum, and poured every soul aboard exactly one swallow, and told each of them the same joke. Nobody laughed. Then one of the cabin boys did, because Hask would have wanted it, and then they all did, with their faces in their hands.",
+     "That night, when the battle was over, Bramgard went from hammock to hammock with the same bottle of black Ironfort rum, and poured every soul aboard exactly one swallow, and told each of them the same joke. Nobody laughed. Then one of the cabin boys did, because Teague would have wanted it, and then they all did, with their faces in their hands.",
      "When he had poured the last swallow, the bottle was still more than half full."
     ]
    },
    {
-    "id": "chapter-5",
+    "id": "chapter-6",
     "title": "The darkest hour",
     "paragraphs": [
      "And still they came.",
@@ -165,13 +187,13 @@
     ]
    },
    {
-    "id": "chapter-6",
+    "id": "chapter-7",
     "title": "The islands answered",
     "paragraphs": [
      "It was one sail at first. A small one, to the north, behind the Coalition’s line. A fishing smack, of all things, with a patched brown mainsail, coming down on the Maw as fast as the wind would carry her.",
      "Then there were three. Then there were ten.",
      "Then the whole northern sea was full of them.",
-     "They came from every harbor within a week’s sail of the Maw, and from some that were farther. Word of the armada had gone up the islands days before, from mouth to mouth and port to port, the way news travels in Kalvatar, which is slowly, and then all at once. Nobody had sent for them. There had been no Charter Call, no order, no bounty, no promise of anything at all. They had simply heard that the Navy and the Hunters had gone south to stand in the Maw, and that it was a hundred and twelve against fifty-six. And they had done that arithmetic too.",
+     "They came from every harbor within a week’s sail of the Maw, and from some that were farther. Word of the armada had gone up the islands days before, from mouth to mouth and port to port, the way news travels in Kalvatar, which is slowly, and then all at once. Nobody had sent for them. There had been no Charter Call, no order, no bounty, no promise of anything at all. They had simply heard that the Navy and the Hunters had gone south to stand in the Maw, and that it was fifty-six against more ships than anyone could count. They had not needed to count them either.",
      "And they had come.",
      "Fishing boats, with swivel guns lashed to their bows and their nets still drying on the booms. Merchantmen that had put their cargo over the side to make room for volunteers, so that for a hundred miles behind them the sea was full of floating wine casks and bolts of cloth. Ferries. Whalers. Coastal traders with their owners’ families aboard. A Heartland lord’s pleasure yacht with silk sails, crewed by his grooms and his cooks and his two grown daughters, who had painted gunports on her sides because she had none, and then mounted two little brass signal cannon behind the paint. A wedding barge, still hung with ribbons. Everything that could float, carry a gun, and be pointed south.",
      "Their crews were not sailors of war. They were fishermen and fishwives, dockhands, ropemakers, clerks, cooks, schoolmasters, old men who had never fought anything bigger than a gull, and young ones who had never fought at all. They had hammered together gun carriages on the way down. Some of them had muskets. Some had harpoons. One boat from a village nobody in the Coalition had ever heard of came in with forty people aboard and a single cannon, which they had taken from the village square, where it had stood since the Landing with flowers growing out of the barrel. They had not had time to take the flowers out.",
@@ -188,7 +210,7 @@
     ]
    },
    {
-    "id": "chapter-7",
+    "id": "chapter-8",
     "title": "Thulissa’s last charge",
     "paragraphs": [
      "She did not stay to watch it carried out. She went to end it.",
@@ -212,7 +234,7 @@
     ]
    },
    {
-    "id": "chapter-8",
+    "id": "chapter-9",
     "title": "The broken armada",
     "paragraphs": [
      "Without Blackheart, there was no armada. There were only a great many pirates who had suddenly remembered that they had never liked one another.",
@@ -223,15 +245,15 @@
     ]
    },
    {
-    "id": "chapter-9",
+    "id": "chapter-10",
     "title": "What the victory left behind",
     "paragraphs": [
      "Morning showed them what they had done.",
      "The passage between the reefs was a graveyard. Wreckage lay on the water so thick in places that a man could have walked from one hull to the next. The masts of sunken ships stood up out of the shallows like a drowned forest. Seabirds wheeled over all of it, crying, and for a long time that was the only sound.",
      "The crews of the Coalition and the small boats spent that day doing the hardest work of the battle. They pulled the living out of the water, and then the dead. They found the people who belonged to each other, and the people who no longer belonged to anyone. The fishing boats that had come south to fight became hospital ships and then funeral barges, and their crews, who had never seen war and had now seen all of it, did that work too, without being asked, as they had done everything else.",
-     "Leoric gave up command of the Sledgehammer when the battle was won, as he had always said he would, and took his father home. Bramgard brought the Crimson Tide into port with less than half the crew she had sailed with, and had their names carved into the mainmast, every one, so that the ship would carry them as long as she sailed. Hask’s is at the top. Below it are fourteen more, carved closer together than the rest, as if they were still holding a stair. Falken Brightsight carried Thulissa home on the Trident. The Falkoner sailed beside her all the way, a length off her quarter, as she had all through the battle.",
+     "Leoric gave up command of the Sledgehammer when the battle was won, as he had always said he would, and took his father home. Bramgard brought the Crimson Tide into port with less than half the crew she had sailed with, and had their names carved into the mainmast, every one, so that the ship would carry them as long as she sailed. Teague’s is at the top. Below it are fourteen more, carved closer together than the rest, as if they were still holding a stair. Falken Brightsight carried Thulissa home on the Trident. The Falkoner sailed beside her all the way, a length off her quarter, as she had all through the battle.",
      "In every port the small boats came home to, the harbor bells rang them in. Nobody had ordered that either.",
-     "Ten years later, the Maw is still a graveyard. Salvagers work the wrecks by day, register their claims at the Reckoners’ Hall for a tenth, and leave the passage before dark, every one of them, and none of them will tell you why. Every year on the night of the battle, someone leaves a red-bladed knife on the reef where Blackheart fell. Nobody has ever seen who.",
+     "Ten years later, the Maw is still a graveyard. Salvagers work the wrecks by day, register their claims at the Reckoners’ Hall for a tenth, and leave the passage before dark, every one of them, and none of them will tell you why. Sooner or later, every one of them goes down into the Gaze after Sarrow’s eyes. Every year on the night of the battle, someone leaves a red-bladed knife on the reef where Blackheart fell. Nobody has ever seen who.",
      "Albion Tempest is First Mate of the Crimson Tide now. He wears the Maw on his face, from the left cheek over the nose and up under the patch. Ask him about the scar and he will tell you, with perfect courtesy, about the weather. Ask him twice and he will tell you about the weather again, more slowly. Some of the Tide’s crew will tell you, quietly, that they have seen him alone at the rail after dark, more than once, lifting the patch to look at something none of them could see. None of them has asked him about that at all.",
      "Falken Brightsight is a Fleetlord now, and still commands from the Falkoner, and still, when he passes the Maw, has his crew stand at the rail in silence until the reefs are out of sight. The names of Thulissa and Magnus are on the lips of every child in the islands who has ever played at ships. The names of the fishermen and ropemakers and ferry captains who came south that day are mostly not written anywhere. Their villages remember them. That has always been enough for villages.",
      "The Navy and the Hunters went back to quarreling within the year, as they always have and always will. They are rivals by nature and by habit, and each of them thinks the other takes far too much credit for the Maw. But ask an old sailor of either service what would happen if a fleet like Blackheart’s ever came north again, and watch the argument go out of their face.",
@@ -242,8 +264,8 @@
     ]
    }
   ],
-  "wordCount": 6811,
-  "readingMinutes": 34,
+  "wordCount": 7439,
+  "readingMinutes": 37,
   "illustration": {
    "src": "assets/history/maw-broadsides-painterly-v1-960.webp",
    "thumb": "assets/history/maw-broadsides-painterly-v1-480.webp",

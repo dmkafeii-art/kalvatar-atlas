@@ -12344,7 +12344,7 @@
     "title": "El lugar",
     "paragraphs": [
      "Las [[Fauces del Kraken|Kraken’s Maw]] son un paso estrecho entre dos arrecifes en aguas traicioneras del sur. En el 165 EC más de ciento sesenta barcos pelearon ahí durante dieciséis horas, y muchísimos nunca salieron.",
-     "El almirante [[Corazón Negro|Blackheart]] metió más de ciento doce barcos en el paso contra la Coalición de la Armada, los [[Cazadores|Hunters]] y las tripulaciones voluntarias. La almirante Thulissa del [[Tridente|Trident]] atravesó su línea hasta el *[[Soberano del Pavor|Dread Sovereign]]* y lo mató en su propia cubierta, la [[Marea Carmesí|Crimson Tide]] abrió y hundió la colosal *[[Mirada del Abismo|Gaze of Abyss]]*, y la armada se rompió. El día tiene su propia página; las Fauces son lo que ese día dejó.",
+     "El almirante [[Corazón Negro|Blackheart]] metió más de ciento cincuenta barcos en el paso (de ahí en adelante, nadie terminó la cuenta) contra la Coalición de la Armada, los [[Cazadores|Hunters]] y las tripulaciones voluntarias. La almirante Thulissa del [[Tridente|Trident]] atravesó su línea hasta el *[[Soberano del Pavor|Dread Sovereign]]* y lo mató en su propia cubierta, la [[Marea Carmesí|Crimson Tide]] abrió y hundió la colosal *[[Mirada del Abismo|Gaze of Abyss]]*, y la armada se rompió. El día tiene su propia página; las Fauces son lo que ese día dejó.",
      "Los restos de la Armada y de la flota de Corazón Negro están juntos en el fondo, y diez años después las Fauces no se han asentado. El agua dentro del paso está quieta y oscura aunque afuera el mar esté picado, y las gaviotas que siguen a cada bote del sur se dan la vuelta en los arrecifes. En los naufragios no crece nada: ni alga, ni coral, ni un solo percebe, como si el mismo mar no quisiera tocarlos."
     ]
    },
@@ -26949,7 +26949,7 @@
    ],
    [
     "Piratas",
-    "Más de 112 barcos bajo el Almirante [[Corazón Negro|Blackheart]]"
+    "Más de 150 barcos bajo el Almirante [[Corazón Negro|Blackheart]]"
    ],
    [
     "Coalición",
@@ -26964,8 +26964,16 @@
    {
     "title": "Más de dos contra uno",
     "paragraphs": [
-     "El almirante Corazón Negro había unido bajo su mando a las tripulaciones piratas dispersas del sur. Llevó más de ciento doce barcos a las traicioneras aguas meridionales de las [[Fauces del Kraken|Kraken’s Maw]]. La Coalición de Kalvatar, Marina y [[Cazadores|Hunters]] juntos, reunió unos cincuenta y seis.",
+     "El almirante Corazón Negro había unido bajo su mando a las tripulaciones piratas dispersas del sur. Llevó más de ciento cincuenta barcos (ahí la Coalición dejó de contar) a las traicioneras aguas meridionales de las [[Fauces del Kraken|Kraken’s Maw]]. La Coalición de Kalvatar, Marina y [[Cazadores|Hunters]] juntos, reunió unos cincuenta y seis.",
      "La batalla duró dieciséis horas. Su relato pasa de los grandes buques a los duelos individuales y a las embarcaciones menores que terminaron por sumarse. Las islas sobrevivieron gracias al trabajo de todos."
+    ]
+   },
+   {
+    "title": "Los tres días del Ancla",
+    "paragraphs": [
+     "La Coalición no fue la primera en sostener las Fauces. Fue el capitán Harlan Ostrow. El sur decía que era el mejor capitán que tenía, y cuando la armada de Corazón Negro empezó a moverse hacia el norte, él era lo más parecido a una marina que tenía el paso: siete barcos, y el estrecho entre los arrecifes.",
+     "La armada no llegó toda de una vez. Subió por el paso en oleadas, primero la vanguardia, los barcos más rápidos y las tripulaciones con más hambre, y Ostrow recibió cada oleada donde los arrecifes solo dejaban pasar a unos pocos a la vez. Aguantó tres días. Les hundió nueve barcos.",
+     "Le costó todo menos su propio casco. De los siete barcos, el suyo fue el único que salió, y su hija Annik, su primera oficial, no iba a bordo: las Fauces se la llevaron el segundo día. Aguantó el tercero sin ella. Cuando por fin asomaron por el norte las velas de la Coalición, se retiró a través de su línea, y desde entonces el sur lo llama el Ancla, porque no se movió."
     ]
    },
    {
@@ -31743,7 +31751,7 @@
    {
     "title": "Dieciséis horas contra la línea pirata",
     "paragraphs": [
-     "En el 165 EC, Thulissa del *Tridente* dirigió a la Coalición de Kalvatar en las Fauces del Kraken. La Marina y los [[Cazadores|Hunters]] llevaron unos cincuenta y seis barcos contra más de ciento doce bajo el almirante [[Corazón Negro|Blackheart]]. La batalla duró dieciséis horas.",
+     "En el 165 EC, Thulissa del *Tridente* dirigió a la Coalición de Kalvatar en las Fauces del Kraken. La Marina y los [[Cazadores|Hunters]] llevaron unos cincuenta y seis barcos contra más de ciento cincuenta, y ahí dejaron de contar, bajo el almirante [[Corazón Negro|Blackheart]]. La batalla duró dieciséis horas.",
      "Falken [[Vistaclara|Brightsight]] peleó a su lado desde el *Falkoner*. En toda la Coalición, el *[[Jubiloso|Jubilant]]* sostuvo la defensa, el *[[Cisne de Hierro|Iron Swan]]* rompió la línea una y otra vez y la *[[Marea Carmesí|Crimson Tide]]* se enfrentó a la *[[Mirada del Abismo|Gaze of Abyss]]*. El mando de Thulissa pertenecía a ese esfuerzo compartido y costoso."
     ]
    },
@@ -31854,12 +31862,12 @@
  "admiral-blackheart": {
   "title": "Almirante Corazón Negro",
   "subtitle": "El puño de hierro que se quebró en las Fauces",
-  "summary": "Corazón Negro unió a las tripulaciones piratas del sur en una fuerza de más de ciento doce barcos. En las Fauces del Kraken, Thulissa llegó a su buque insignia y terminó con su mando.",
+  "summary": "Corazón Negro unió a las tripulaciones piratas del sur en una fuerza de más de ciento cincuenta barcos. En las Fauces del Kraken, Thulissa llegó a su buque insignia y terminó con su mando.",
   "sections": [
    {
     "title": "Un mando sobre tripulaciones dispersas",
     "paragraphs": [
-     "El almirante [[Corazón Negro|Blackheart]] fue el señor pirata que sometió a las tripulaciones dispersas del sur a un solo mando de hierro. Su buque insignia era el Soberano del Pavor. En 165 EC podía lanzar más de ciento doce barcos contra el archipiélago.",
+     "El almirante [[Corazón Negro|Blackheart]] fue el señor pirata que sometió a las tripulaciones dispersas del sur a un solo mando de hierro. Su buque insignia era el Soberano del Pavor. En 165 EC podía lanzar más de ciento cincuenta barcos contra el archipiélago, más de los que nadie en las Fauces terminó de contar.",
      "En las Fauces del Kraken, la Coalición de Marina y [[Cazadores|Hunters]] se enfrentó a esa fuerza con unos cincuenta y seis barcos. La amenaza estaba en las tripulaciones que Corazón Negro había reunido: la piratería convertida en una flota capaz de desafiar al conjunto de las islas."
     ]
    },
@@ -31887,7 +31895,7 @@
   "facts": [
    [
     "Flota",
-    "Más de 112 barcos"
+    "Más de 150 barcos"
    ],
    [
     "Buque insignia",
@@ -48942,6 +48950,13 @@
      "Harl lleva un abrigo naval tan viejo que parece tener historia propia y una espada corta de marinero que le queda demasiado pequeña. Puede hacer reír a medio muelle antes del desayuno.",
      "Algunas noches la risa desaparece. Garfiogrís aprendió a no preguntar."
     ]
+   },
+   {
+    "title": "Tres días en las Fauces",
+    "paragraphs": [
+     "Hace diez años, antes de que la Coalición llegara a las Fauces del Kraken, Harlan Ostrow sostuvo el paso tres días con siete barcos contra la vanguardia de la armada de Corazón Negro. Les hundió nueve antes de poder retirarse. De ahí viene el nombre: el Ancla no se movió.",
+     "De los siete barcos, solo el suyo volvió a casa. No todos los que iban en él volvieron."
+    ]
    }
   ],
   "title": "Capitán Harlan “Old Harl” Ostrow"
@@ -49389,7 +49404,7 @@
     "title": "El Sinpárpados",
     "paragraphs": [
      "Silas Sarrow no tenía párpados, y tampoco tenía ojos, no como los tienen los demás hombres. Donde deberían haber estado los ojos había dos piedras de Krysta, del púrpura hondo de un diamante oscuro, sin nada que se cerrara sobre ellas. Como toda Krysta trabajada, tenían algo que se movía en el fondo, despacio, todo el tiempo.",
-     "Nadie sabía cómo las había conseguido. Unos decían que había nacido así. Otros decían que se había sacado los ojos él mismo, de joven, y había puesto las piedras en su lugar, y se había cortado los párpados porque a las piedras no les servían y él no quería nada entre él y lo que veía. Él nunca lo dijo. No era un hombre al que la gente le preguntara cosas.",
+     "Nadie sabía cómo las había conseguido. En los puertos del sur decían que había sido un ritual, y no decían más, porque nadie que supiera más se había ofrecido nunca a contarlo. Él nunca lo dijo. No era un hombre al que la gente le preguntara cosas.",
      "Las piedras no parpadeaban, y cuando te encontraban, se quedaban. Los que pelearon contra él decían que parecía saber dónde iban a estar un respiro antes de que lo supieran ellos.",
      "Hablaba bajo y poco, y su tripulación había salido a él. La Mirada era el barco más callado de la armada de Corazón Negro. Los marineros que pelearon contra ella decían que eso era lo peor: todos los demás piratas del sur saltaban la borda aullando, y la gente de la Mirada la saltaba sin hacer un solo ruido.",
      "Su tripulación decía que el barco se llamaba así por la manera en que él miraba a la gente. Nadie a quien él hubiera mirado lo discutió nunca."
@@ -49408,7 +49423,7 @@
     "paragraphs": [
      "En las Fauces del Kraken, la Mirada del Abismo entró por entre los arrecifes a media tarde, y la Marea Carmesí se le metió debajo de los cañones y se amarró al costado del coloso. El alcázar de la Mirada estaba abierto al cielo, y media Coalición lo tenía en el catalejo entre andanada y andanada.",
      "Vieron a tres de la tripulación de la [[Marea|Tide]] subir la escala hacia Sarrow, uno detrás de otro, y morir arriba. Después vieron a un [[Elfo de la Escarcha|Frost Elf]] con una espada cortesana, Albion Tempestad, subir tras ellos y mirar al Sinpárpados a la cara.",
-     "El cuchillito le abrió la cara a Albion desde la mejilla izquierda, por encima de la nariz, y hacia arriba hasta el ojo izquierdo, y se lo llevó, y lo dejó con una rodilla en la cubierta enarenada. Albion le tiró un puñado de esa arena, roja y mojada, a unas piedras que no tenían párpados que cerrar ni nada que las limpiara más que la propia mano de Sarrow. La mano subió. Albion subió con ella, y le clavó la espada cortesana.",
+     "El cuchillito le abrió la cara a Albion desde la mejilla izquierda, por encima de la nariz, y hacia arriba hasta el ojo izquierdo, y se lo llevó, y lo dejó con una rodilla en la cubierta enarenada. Albion le tiró un puñado de esa arena, roja y mojada, a unas piedras que no tenían párpados que cerrar. La Krysta no debería haberlo sentido. Sarrow lo sintió, como siente la arena cualquier ojo, y gritó, y la mano le subió a la cara. Albion subió con ella, y le clavó la espada cortesana.",
      "Silas Sarrow murió con los ojos abiertos. Nunca había tenido elección en eso.",
      "Antes de una hora la Mirada del Abismo se hundía en el agua honda del paso, con su capitán todavía en el alcázar, y la Marea Carmesí la había pagado a un precio del que todavía no habla."
     ]
@@ -49424,7 +49439,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlVubyBkZSBzdXMgb2pvcyBlc3TDoSBiYWpvIGVsIHBhcmNoZSBkZSBbW0FsYmlvbiBUZW1wZXN0YWR8QWxiaW9uIFRlbXBlc3RdXS4qKiBBbGJpb24gc2UgbG8gcXVlZMOzIGRlbCBjdWVycG8sIGVuIGVsIGFsY8OhemFyLCB5IGxvIGxsZXZhIGRvbmRlIGVzdGFiYSBzdSBwcm9waW8gb2pvIGl6cXVpZXJkby4gTG8gcXVlIGhhY2UsIHkgbG8gcXVlIEFsYmlvbiBzaWVudGUgZGV0csOhcywgZXN0w6EgZW4gbGEgcMOhZ2luYSBkZSBBbGJpb24uIl19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlN1cyBvam9zIGZ1ZXJvbiB1biByaXR1YWwuKiogTGFzIHBpZWRyYXMgc29uIGRlIEtyeXN0YSwgcGVybyDDqWwgdmXDrWEgeSBzZW50w61hIGEgdHJhdsOpcyBkZSBlbGxhcyBjb21vIHNpIGZ1ZXJhbiBzdXMgcHJvcGlvcyBvam9zLiBQb3IgZXNvIGZ1bmNpb27DsyBsYSBhcmVuYS4iLCAiKipVbm8gZXN0w6EgYmFqbyBlbCBwYXJjaGUgZGUgW1tBbGJpb24gVGVtcGVzdGFkfEFsYmlvbiBUZW1wZXN0XV0uKiogQWxiaW9uIHNlIGxvIHF1ZWTDsyBkZWwgY3VlcnBvLCBlbiBlbCBhbGPDoXphciwgeSBsbyBsbGV2YSBkb25kZSBlc3RhYmEgc3UgcHJvcGlvIG9qbyBpenF1aWVyZG8uIExvIHF1ZSBoYWNlLCB5IGxvIHF1ZSBBbGJpb24gc2llbnRlIGRldHLDoXMsIGVzdMOhIGVuIGxhIHDDoWdpbmEgZGUgQWxiaW9uLiIsICIqKkVsIG90cm8gZXN0w6EgZW4gdW5hIGNvbGVjY2nDs24gcHJpdmFkYS4qKiBTZSBodW5kacOzIGNvbiBsYSBNaXJhZGEsIHkgeWEgbm8gZXN0w6EgYWjDrS4gTG9zIGJ1em9zIGRlIGxhcyBGYXVjZXMgc2lndWVuIGJ1c2NhbmRvIGxvcyBkb3MsIHkgbm8gc2FiZW4gcXVlIHVubyBlc3TDoSBiYWpvIHVuIHBhcmNoZSB5IGVsIG90cm8geWEgdGllbmUgZHVlw7FvLiJdfQ=="
    }
   ],
   "title": "Silas Sarrow, el Sinpárpados"

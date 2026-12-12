@@ -1,21 +1,27 @@
 # HANDOFF.md: who is doing what right now
 
-## 2026-12-11 (latest), Flare: the Gaze of Abyss gets a captain
+## 2026-12-11 (latest), Flare: the Anchor's three days; the Maw's numbers
+
+- **Kafeii's word:** the armada was more than 150 ships, and the Coalition stopped counting there (112 was exactly twice the Coalition's 56). The Coalition stays at 56.
+  - Corrected on the Kraken's Maw, the battle, Thulissa and Blackheart (EN and ES), in the Library tale, and in the library's canon.
+  - In the library build the correction is one late step (`atlas_build/maw_numbers.py`, after the voice pass), because the old number lives in several layers.
+- **The Anchor:** Captain Harlan Ostrow (Old Harl) held the Maw for three days with seven ships before the Coalition came. The armada came in waves, the vanguard first. He sank nine before he could withdraw, and only his own ship came out.
+  - New section "The Anchor's three days" on the battle page, and "Three days at the Maw" on Old Harl's page. Links both ways.
+  - *Kraken's Maw* opens with a new chapter, "The Anchor".
+- The Tide's boatswain in the tale is **Teague** now (Hask is the god of fury).
+- **Secrets:** the GM sections of Albion and Silas Sarrow were updated in the library. This file is public: GM secrets are never described here.
+- Cache: `library.js?v=21`, `pack2.js?v=121`, `app.js?v=240`.
+
+## 2026-12-11 (late night), Flare: the Gaze of Abyss gets a captain
 
 - **Kafeii's word:** the Gaze of Abyss had no captain. Invent one who frightens; Albion beats him on the Gaze's deck, and that captain gave Albion his scar.
 - **New page `silas-sarrow`** (EN and ES): Silas Sarrow, the Lidless. Outlaws, The Sea, no illustration yet (Nova, if Kafeii wants one).
-  - No eyelids, and eyes of purple Krysta like dark diamonds (Kafeii's canon; there is no boy).
+  - No eyelids, and eyes of purple Krysta like dark diamonds.
   - From every ship he took, one sailor sent home alive and blind.
   - Killed by Albion on the Gaze's quarterdeck at the Maw, in sight of half the Coalition.
-  - The page is what half the Coalition saw. Its one GM secret: one of his eyes is under Albion's patch.
-- **Pages that now carry him** (voice batch `the_maw.py` in the library): Albion Tempest (new section "What the Lidless left him"), the Battle of the Kraken's Maw ("The ships that held") and Captain Bramgard ("The Gaze of Abyss"). Blackheart links to him.
-- **Albion's eye (Kafeii's canon):** Sarrow's knife took Albion's left eye, and Albion keeps one of Sarrow's Krysta eyes under the patch.
-  - Public: the scar, the lost eye, and a rumor that he has been seen lifting the patch.
-  - GM secret (EN and ES): truesight, always; uncovered it also casts detect thoughts and command; he feels a presence behind it, which is why the patch.
-  - Nothing public may say what is under the patch.
+- **Pages that now carry him** (voice batch `the_maw.py` in the library): Albion Tempest (new section "What the Lidless left him", and a rumor that he lifts his patch), the Battle of the Kraken's Maw ("The ships that held") and Captain Bramgard ("The Gaze of Abyss"). Blackheart links to him.
 - *Kraken's Maw* (the Library): Sarrow is seeded the night before, named when the Gaze arrives, and killed in a duel on the quarterdeck.
 - **Spanish fix:** "la Maw" is now "las Fauces" on the battle page and on Blackheart's page (and in the adventure tables built from them).
-- Cache: `library.js?v=19`, `pack2.js?v=119`, `app.js?v=238`.
 
 ## 2026-12-11, Nova — Year of the Storm portraits
 

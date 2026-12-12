@@ -16369,7 +16369,7 @@
     "title": "The place",
     "paragraphs": [
      "The Kraken’s Maw is a narrow passage between two reefs in treacherous southern water. In 165 EC more than a hundred and sixty ships fought there for sixteen hours, and a great many of them never left.",
-     "Admiral Blackheart brought more than a hundred and twelve ships into the passage against the Coalition of the Armada, the Hunters, and the volunteer crews. Admiral Thulissa of the Trident drove through his line to the *Dread Sovereign* and killed him on his own deck, the Crimson Tide breached and sank the colossal *Gaze of Abyss*, and the armada broke. The day itself has its own page; the Maw is what the day left behind.",
+     "Admiral Blackheart brought more than a hundred and fifty ships into the passage (past that, nobody finished the count) against the Coalition of the Armada, the Hunters, and the volunteer crews. Admiral Thulissa of the Trident drove through his line to the *Dread Sovereign* and killed him on his own deck, the Crimson Tide breached and sank the colossal *Gaze of Abyss*, and the armada broke. The day itself has its own page; the Maw is what the day left behind.",
      "The wrecks of the Armada and of Blackheart’s fleet lie together on the bottom, and ten years on the Maw has not settled. The water inside the passage lies flat and dark even when the sea outside is running, and the gulls that follow every boat in the south turn back at the reefs. Nothing grows on the wrecks: no weed, no coral, not one barnacle, as if the sea itself will not touch them."
     ]
    },
@@ -16476,7 +16476,8 @@
    "varan-port",
    "vice-and-the-black-market",
    "hollowkey",
-   "concord"
+   "concord",
+   "old-harl"
   ],
   "illustration": {
    "src": "assets/history/maw-wrecks-painterly-v1-960.webp",
@@ -33925,8 +33926,16 @@
    {
     "title": "More than two to one",
     "paragraphs": [
-     "Admiral Blackheart had bound the scattered pirate crews of the south under his command. He brought more than a hundred and twelve ships into the treacherous southern waters of the Kraken’s Maw. The Kalvatar Coalition, Navy and Hunters together, mustered some fifty-six.",
+     "Admiral Blackheart had bound the scattered pirate crews of the south under his command. He brought more than a hundred and fifty ships (the Coalition stopped counting there) into the treacherous southern waters of the Kraken’s Maw. The Kalvatar Coalition, Navy and Hunters together, mustered some fifty-six.",
      "The battle lasted sixteen hours. Its remembered story moves between great ships, individual duels and the smaller vessels that eventually joined them. The islands survived through the work of all three."
+    ]
+   },
+   {
+    "title": "The Anchor’s three days",
+    "paragraphs": [
+     "The Coalition did not hold the Maw first. Captain Harlan Ostrow did. The south called him the best captain it had, and when Blackheart’s armada began to move north, he was the nearest thing to a navy the passage had: seven ships, and the narrows between the reefs.",
+     "The armada did not arrive all at once. It came up the passage in waves, the vanguard first, the fastest ships and the hungriest crews, and Ostrow met every wave where the reefs left room for only a few at a time. He held for three days. He sank nine of them.",
+     "It cost him everything but his own hull. Of the seven ships, his was the only one that came out, and his daughter Annik, his first mate, was not aboard it: the Maw took her on the second day. He held the third without her. When the Coalition’s sails came up from the north at last, he withdrew through their line, and the south has called him the Anchor ever since, because he did not move."
     ]
    },
    {
@@ -33975,7 +33984,7 @@
    ],
    [
     "Pirates",
-    "112+ ships under Admiral Blackheart"
+    "more than 150 ships under Admiral Blackheart"
    ],
    [
     "Coalition",
@@ -34005,7 +34014,8 @@
    "captain-magnus-and-leoric",
    "falken-brightsight",
    "captain-bramgard",
-   "silas-sarrow"
+   "silas-sarrow",
+   "old-harl"
   ],
   "illustration": {
    "src": "assets/history/maw-broadsides-painterly-v1-960.webp",
@@ -40189,7 +40199,7 @@
    {
     "title": "Sixteen hours against the pirate line",
     "paragraphs": [
-     "In 165 EC, Thulissa of the Trident led the Kalvatar Coalition at the Kraken’s Maw. Navy and Hunters brought some fifty-six ships against more than a hundred and twelve under Admiral Blackheart. The battle lasted sixteen hours.",
+     "In 165 EC, Thulissa of the Trident led the Kalvatar Coalition at the Kraken’s Maw. Navy and Hunters brought some fifty-six ships against more than a hundred and fifty under Admiral Blackheart, and stopped counting there. The battle lasted sixteen hours.",
      "Falken Brightsight fought beside her from the Falkoner. Across the Coalition, the Jubilant held the defense, the Iron Swan broke through the line repeatedly and the Crimson Tide took on the Gaze of Abyss. Thulissa’s command belonged to that shared, costly effort."
     ]
    },
@@ -40364,12 +40374,12 @@
   "category": "outlaws",
   "region": "The Sea",
   "subtitle": "The iron fist that broke at the Maw",
-  "summary": "Blackheart bound the southern pirate crews into a force of more than a hundred and twelve ships. At the Kraken’s Maw, Thulissa reached his flagship and ended his command.",
+  "summary": "Blackheart bound the southern pirate crews into a force of more than a hundred and fifty ships. At the Kraken’s Maw, Thulissa reached his flagship and ended his command.",
   "sections": [
    {
     "title": "One command over scattered crews",
     "paragraphs": [
-     "Admiral Blackheart was the pirate-lord who forced the scattered crews of the south beneath a single iron-fisted command. His flagship was the Dread Sovereign. By 165 EC he could bring more than a hundred and twelve ships against the archipelago.",
+     "Admiral Blackheart was the pirate-lord who forced the scattered crews of the south beneath a single iron-fisted command. His flagship was the Dread Sovereign. By 165 EC he could bring more than a hundred and fifty ships against the archipelago, more than anyone at the Maw finished counting.",
      "At the Kraken’s Maw, the Coalition of Navy and Hunters met that force with some fifty-six ships. The scale of the threat lay in the crews Blackheart had brought together: piracy gathered into a fleet capable of challenging the islands collectively."
     ]
    },
@@ -40397,7 +40407,7 @@
   "facts": [
    [
     "Fleet",
-    "More than 112 ships"
+    "More than 150 ships"
    ],
    [
     "Flagship",
@@ -68269,6 +68279,13 @@
      "Harl wears a naval coat old enough to have its own history and carries a short sailor's sword that looks much too small for him. He can make half the dock laugh before breakfast.",
      "Some nights the laughter disappears. Greyhook has learned not to ask."
     ]
+   },
+   {
+    "title": "Three days at the Maw",
+    "paragraphs": [
+     "Ten years ago, before the Coalition reached the Kraken’s Maw, Harlan Ostrow held the passage for three days with seven ships against the vanguard of Blackheart’s armada. He sank nine of them before he could withdraw. That is where the name comes from: the Anchor did not move.",
+     "Of the seven ships, only his came home. Not everyone aboard it did."
+    ]
    }
   ],
   "aliases": [
@@ -68285,7 +68302,9 @@
   },
   "related": [
    "southern-wilds",
-   "rovan-ashkar"
+   "rovan-ashkar",
+   "battle-of-the-krakens-maw",
+   "krakens-maw"
   ],
   "translations": {
    "es": "complete"
@@ -68908,7 +68927,7 @@
     "title": "The Lidless",
     "paragraphs": [
      "Silas Sarrow had no eyelids, and no eyes either, not as other men have them. Where his eyes should have been sat two stones of Krysta, the deep purple of a dark diamond, with nothing to close over them. Like any worked Krysta, they had something moving in their depths, slowly, all the time.",
-     "Nobody knew how he had come by them. Some said he had been born that way. Some said he had put out his own eyes, young, and set the stones in their place, and cut away the lids because the stones had no use for them and he wanted nothing between himself and what he saw. He never said. He was not a man people asked.",
+     "Nobody knew how he had come by them. In the ports of the south they said it was a ritual, and said no more than that, because nobody who knew more had ever offered to tell it. He never said. He was not a man people asked.",
      "The stones did not blink, and when they found you, they stayed. Men who fought him said he seemed to know where they would be a breath before they knew it themselves.",
      "He spoke softly and seldom, and his crew took after him. The Gaze was the quietest ship in Blackheart’s armada. Sailors who fought her said that was the worst of it: every other pirate in the south came over the rail howling, and the Gaze’s people came over it without a sound.",
      "His crew said the ship was named for the way he looked at people. Nobody who had been looked at ever argued."
@@ -68927,7 +68946,7 @@
     "paragraphs": [
      "At the Kraken’s Maw, the Gaze of Abyss came through the jaws of the reef in the middle of the afternoon, and the Crimson Tide went in under her guns and lashed herself to the colossus’s side. The Gaze’s quarterdeck was open to the sky, and half the Coalition had a glass on it between broadsides.",
      "They watched three of the Tide’s crew go up the ladder at Sarrow, one after another, and die at the top of it. Then they watched a Frost Elf with a courtblade, Albion Tempest, go up after them and look the Lidless in the face.",
-     "The little knife opened Albion’s face from the left cheek, over the nose, and up into the left eye, and took it, and put him on one knee on the sanded deck. Albion threw a fistful of that sand, red and wet, into stones that had no lids to close and nothing to clear them but Sarrow’s own hand. The hand came up. Albion came up with it, and put the courtblade through him.",
+     "The little knife opened Albion’s face from the left cheek, over the nose, and up into the left eye, and took it, and put him on one knee on the sanded deck. Albion threw a fistful of that sand, red and wet, into stones that had no lids to close. Krysta should not have felt it. Sarrow did, the way any eye feels sand, and he screamed, and his hand came up to his face. Albion came up with it, and put the courtblade through him.",
      "Silas Sarrow died with his eyes open. He had never had any choice about that.",
      "Within the hour the Gaze of Abyss was going down into the deep water of the passage with her captain still on his quarterdeck, and the Crimson Tide had paid for her at a cost it still does not talk about."
     ]
@@ -68943,7 +68962,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk9uZSBvZiBoaXMgZXllcyBpcyB1bmRlciBBbGJpb24gVGVtcGVzdOKAmXMgcGF0Y2guKiogQWxiaW9uIGtlcHQgaXQgZnJvbSB0aGUgYm9keSBvbiB0aGUgcXVhcnRlcmRlY2ssIGFuZCBpdCBzaXRzIHdoZXJlIGhpcyBvd24gbGVmdCBleWUgd2FzLiBXaGF0IGl0IGRvZXMsIGFuZCB3aGF0IEFsYmlvbiBmZWVscyBiZWhpbmQgaXQsIGlzIG9uIEFsYmlvbuKAmXMgcGFnZS4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkhpcyBleWVzIHdlcmUgYSByaXR1YWwuKiogVGhlIHN0b25lcyBhcmUgS3J5c3RhLCBidXQgaGUgc2F3IHRocm91Z2ggdGhlbSBhbmQgZmVsdCB0aHJvdWdoIHRoZW0gYXMgaWYgdGhleSB3ZXJlIGhpcyBvd24gZXllcy4gVGhhdCBpcyB3aHkgdGhlIHNhbmQgd29ya2VkLiIsICIqKk9uZSBvZiB0aGVtIGlzIHVuZGVyIEFsYmlvbiBUZW1wZXN04oCZcyBwYXRjaC4qKiBBbGJpb24ga2VwdCBpdCBmcm9tIHRoZSBib2R5IG9uIHRoZSBxdWFydGVyZGVjaywgYW5kIGl0IHNpdHMgd2hlcmUgaGlzIG93biBsZWZ0IGV5ZSB3YXMuIFdoYXQgaXQgZG9lcywgYW5kIHdoYXQgQWxiaW9uIGZlZWxzIGJlaGluZCBpdCwgaXMgb24gQWxiaW9u4oCZcyBwYWdlLiIsICIqKlRoZSBvdGhlciBpcyBpbiBhIHByaXZhdGUgY29sbGVjdGlvbi4qKiBJdCB3ZW50IGRvd24gd2l0aCB0aGUgR2F6ZSwgYW5kIGl0IGlzIG5vdCB0aGVyZSBhbnltb3JlLiBUaGUgZGl2ZXJzIG9mIHRoZSBNYXcgc3RpbGwgc2VhcmNoIGZvciBib3RoLCBhbmQgZG8gbm90IGtub3cgdGhhdCBvbmUgaXMgdW5kZXIgYSBwYXRjaCBhbmQgdGhlIG90aGVyIGFscmVhZHkgYmVsb25ncyB0byBzb21lb25lLiJdfQ=="
    }
   ],
   "source": "Kalvatar Library · 175 EC",
