@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-12, Flare: Hellion and Eve's portraits
+
+- Kafeii's approved images (`Kalvatar_Hellion_Eve_Approved.zip`), published byte-identical in `assets/folk/` (see ASSETS.md):
+  - Hellion Veyr's and Evelyne Vaelmont's main illustrations (`*-portrait-v2-*`);
+  - the scene "An unexpected variable" / "Una variable imprevista" in both galleries.
+- Captions EN and ES in `app.js` (`entryIllustrations`, `galleryScenes`). Note: `tools/share-pages.mjs` reads those tables with a simple quote scanner, so no straight apostrophe in comments there.
+- Cache: `app.js?v=243`.
+
 ## 2026-12-12, Flare: Reinhardt Holst and Rovan Ashkar
 
 - **Kafeii's word:** Rein and Rovan know each other, and Rovan trusts him.

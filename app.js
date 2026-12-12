@@ -881,9 +881,18 @@ const entryIllustrations = {
  "house-holst": ["powers", "The gauntlet and scroll of House Holst.", "El guantelete y el pergamino de la Casa Holst.", "house-holst-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
  "house-kaldmark": ["powers", "The bear skull of House Kaldmark.", "El cráneo de oso de la Casa Kaldmarca.", "house-kaldmark-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
  // House Ostrel: recovered approved banner, published with its new entry (Kafeii, 7 Dec)
- "house-ostrel": ["powers", "The gate-arch and gold coin of House Ostrel.", "El arco de puerta y la moneda de oro de la Casa Ostrel.", "ostrel-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
+ "house-ostrel": ["powers", "The gate-arch and gold coin of House Ostrel.", "El arco de puerta y la moneda de oro de la Casa Ostrel.", "ostrel-heraldry-recovered-v1", {"width": 1536, "height": 1024}],
+ // Hellion Veyr and Evelyne Vaelmont: approved portraits from Kafeii, published unchanged (12 Dec)
+ "hellion-veyr": ['folk', "Hellion Veyr in pale engraved armor and a white mantle, great wings behind him and a ring of golden light above his head, one gauntleted hand held out.", "Hellion Veyr con armadura clara grabada y un manto blanco, grandes alas a su espalda y un anillo de luz dorada sobre la cabeza, con una mano enguantada extendida.", "hellion-veyr-portrait-v2", {width:1024, height:1536}],
+ "evelyne-vaelmont": ['folk', "Magister Evelyne Vaelmont in a violet scholar’s robe, her chin resting on her hand, in a candlelit study beside an armillary sphere.", "La magíster Evelyne Vaelmont con una túnica violeta de erudita, la barbilla apoyada en la mano, en un estudio iluminado por velas junto a una esfera armilar.", "evelyne-vaelmont-portrait-v2", {width:1024, height:1536}]
 };
 const galleryScenes = {
+ "hellion-veyr": [
+  ["hellion-eve-unexpected-variable-v1", "An unexpected variable", "Una variable imprevista", "Hellion stands beside Evelyne Vaelmont’s desk with one hand in his pocket, while she looks up at him from her notes, quill in hand.", "Hellion, con una mano en el bolsillo, de pie junto al escritorio de Evelyne Vaelmont, que levanta la vista de sus notas con la pluma en la mano.", {directory:'folk', presentation:'gallery', width:1122, height:1402}]
+ ],
+ "evelyne-vaelmont": [
+  ["hellion-eve-unexpected-variable-v1", "An unexpected variable", "Una variable imprevista", "Hellion stands beside Evelyne Vaelmont’s desk with one hand in his pocket, while she looks up at him from her notes, quill in hand.", "Hellion, con una mano en el bolsillo, de pie junto al escritorio de Evelyne Vaelmont, que levanta la vista de sus notas con la pluma en la mano.", {directory:'folk', presentation:'gallery', width:1122, height:1402}]
+ ],
  "renna-quill": [
   ["renna-quill-at-dawn-v1", "Dawn at Stormwatch", "Amanecer en Stormwatch", "Renna Quill carries a notebook and a ring of keys in the morning light.", "Renna Quill lleva un cuaderno y un manojo de llaves a la luz de la mañana.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
   ["renna-quill-at-the-tavern-v1", "A corner of the tavern", "Un rincón de la taberna", "Renna Quill sits in a plain cloak beside a rain-streaked tavern window.", "Renna Quill se sienta envuelta en una capa sencilla junto a una ventana de la taberna mojada por la lluvia.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
