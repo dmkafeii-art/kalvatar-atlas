@@ -3492,6 +3492,34 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Before Holst calls the lightning down, he says something. Everybody on deck hears it. Ask any of them what it was and watch their faces go empty, like a word they have only just forgotten.",
+      "es": "Antes de llamar al rayo, Holst dice algo. Todos en cubierta lo oyen. Pregúntale a cualquiera qué fue, y mira cómo se le vacía la cara, como una palabra que se le acaba de olvidar."
+     },
+     "teller": {
+      "en": "a gunner of the Retribution’s Wrath",
+      "es": "un artillero de la Ira de la Retribución"
+     },
+     "entry": "reinhardt-holst",
+     "category": "folk",
+     "ref": "reinhardt-holst#/sections/8/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Nobody climbs from Bronze to Gold that fast on a sword and a grudge. Whatever Holst learned, he learned it somewhere south of the Maw.",
+      "es": "Nadie sube de Bronce a Oro tan rápido con una espada y un rencor. Lo que sea que aprendió Holst, lo aprendió en algún lugar al sur de las Fauces."
+     },
+     "teller": {
+      "en": "a Goldwind Lodge clerk",
+      "es": "un escribiente de la Logia de Ventoro"
+     },
+     "entry": "reinhardt-holst",
+     "category": "folk",
+     "ref": "reinhardt-holst#/sections/8/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Nobody has ever seen the Iron Swan take on coal.",
       "es": "Nadie ha visto nunca al Cisne de Hierro cargar carbón."
      },
@@ -20178,6 +20206,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Ashkar won't let a Hunter's writ past his reefs. Then Reinhardt Holst comes rowing in, and the gate is open before he knocks.",
+      "es": "Ashkar no deja pasar el mandato de un Cazador más allá de sus arrecifes. Después llega Reinhardt Holst remando, y el portón está abierto antes de que toque."
+     },
+     "teller": {
+      "en": "a Greyhook boatman",
+      "es": "un botero de Garfiogrís"
+     },
+     "entry": "rovan-ashkar",
+     "category": "folk",
+     "ref": "rovan-ashkar#/sections/2/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "They burned the ledgers at a Company store, and the workers paid their debts in ash. The Company wrote them all back in by morning.",
       "es": "Quemaron los libros de una tienda de la Compañía, y los trabajadores pagaron sus deudas en ceniza. La Compañía volvió a anotarlas todas antes del amanecer."
      },
@@ -26328,7 +26370,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 608,
+   "rumors": 610,
    "hooks": 180
   },
   "northern-frontier": {
@@ -26350,7 +26392,7 @@
    "travel": 2
   },
   "southern-wilds": {
-   "rumors": 168,
+   "rumors": 169,
    "hooks": 73,
    "sea": 2,
    "contracts": 5,

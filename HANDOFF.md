@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-12, Flare: Reinhardt Holst and Rovan Ashkar
+
+- **Kafeii's word:** Rein and Rovan know each other, and Rovan trusts him.
+- Public layer only: Rein's "In Kalvatar" says his contracts take him south more than anywhere and Stormwatch's gate opens for him; two new rumors on his page (the word he says before the lightning; how fast he climbed). One new rumor on Rovan's page. Links both ways.
+- The why of it is GM-only and lives in the library's Bible, never here and never behind the Atlas's wall.
+- *Kraken's Maw*: one line about the current between the reefs changed.
+- Cache: `library.js?v=22`, `pack2.js?v=122`, `app.js?v=241`.
+
 ## 2026-12-11 (latest), Flare: the Anchor's three days; the Maw's numbers
 
 - **Kafeii's word:** the armada was more than 150 ships, and the Coalition stopped counting there (112 was exactly twice the Coalition's 56). The Coalition stays at 56.

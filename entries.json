@@ -35026,7 +35026,8 @@
     "title": "In Kalvatar",
     "paragraphs": [
      "Reinhardt is the youngest Gold in the Hunters’ history; Silver Stingray is the former pirate who climbed to Gold in record time. They are very different claims, and a difficult pair of reputations for one order to carry, especially when they are in the same room.",
-     "Corina died in 170 EC, five years after the Kraken’s Maw. Reinhardt was nine at the battle, joined the Armada at ten in 166 EC, and was fourteen when he lost her. He has been fighting the same war ever since, and has not yet found out how it ends."
+     "Corina died in 170 EC, five years after the Kraken’s Maw. Reinhardt was nine at the battle, joined the Armada at ten in 166 EC, and was fourteen when he lost her. He has been fighting the same war ever since, and has not yet found out how it ends.",
+     "More of his contracts have taken him south than anywhere else in the islands, and the gate of Stormwatch opens for him. Lord Rovan Ashkar does not let the Hunters’ writ into his waters. He lets Reinhardt Holst in, and the south has noticed that it is not the badge he trusts."
     ]
    },
    {
@@ -35042,7 +35043,9 @@
     "paragraphs": [
      "“Reinhardt Holst buys a drink for every old pirate in Hollowkey and asks each of them the same question: whose colors sank the Sea Seraph?” (a Hollowkey barkeep)",
      "Some whisper that he is only using the Hunters for his personal vendetta.",
-     "“Hyacinth Alastor and Reinhardt Holst were seen together at Lord Vanris’s Midsummer Gala. A chance conversation, they say. Of course. The drawing rooms are already wondering whether there is something more between the Rose House’s heir and the disinherited Holst.” (whispered behind a silk fan)"
+     "“Hyacinth Alastor and Reinhardt Holst were seen together at Lord Vanris’s Midsummer Gala. A chance conversation, they say. Of course. The drawing rooms are already wondering whether there is something more between the Rose House’s heir and the disinherited Holst.” (whispered behind a silk fan)",
+     "“Before Holst calls the lightning down, he says something. Everybody on deck hears it. Ask any of them what it was and watch their faces go empty, like a word they have only just forgotten.” (a gunner of the Retribution’s Wrath)",
+     "“Nobody climbs from Bronze to Gold that fast on a sword and a grudge. Whatever Holst learned, he learned it somewhere south of the Maw.” (a Goldwind Lodge clerk)"
     ]
    }
   ],
@@ -35101,7 +35104,8 @@
    "elizabeth-ravenwolf",
    "hyacinth-alastor",
    "house-vanris",
-   "goldwind"
+   "goldwind",
+   "rovan-ashkar"
   ],
   "illustration": {
    "src": "assets/folk/reinhardt-holst-discord-v1-960.webp",
@@ -58506,7 +58510,8 @@
     "title": "Rumors",
     "paragraphs": [
      "“Blackheart wanted him at the Kraken's Maw. He said no, and Blackheart let it go. Blackheart let nothing go.” (an old Maw sailor)",
-     "“The Hunters' writ ends where his waters begin. Nobody ever wrote that down. Everybody knows it.” (a Southhaven Lodge clerk)"
+     "“The Hunters' writ ends where his waters begin. Nobody ever wrote that down. Everybody knows it.” (a Southhaven Lodge clerk)",
+     "“Ashkar won't let a Hunter's writ past his reefs. Then Reinhardt Holst comes rowing in, and the gate is open before he knocks.” (a Greyhook boatman)"
     ]
    }
   ],
@@ -58514,7 +58519,8 @@
    "krakens-maw",
    "southern-wilds",
    "armada",
-   "hunters"
+   "hunters",
+   "reinhardt-holst"
   ],
   "aliases": [
    "the Tempest of the South"
