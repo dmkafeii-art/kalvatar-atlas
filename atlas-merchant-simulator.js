@@ -25,7 +25,7 @@ window.AtlasMerchantSimulator = (() => {
  const sourceId = ref => ref.split('#')[0];
  let audit;
  function load() {
-  audit ??= fetch('data/economy.json?v=4').then(async response => {
+  audit ??= fetch('data/economy.json?v=5').then(async response => {
    if (!response.ok) throw Error('Economy data unavailable');
    const data = await response.json();
    if (data.schema !== 1 || !Array.isArray(data.pay) || !Array.isArray(data.fees) || !Array.isArray(data.priceList)) {
