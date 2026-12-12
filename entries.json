@@ -5,28 +5,26 @@
   "category": "culture",
   "region": "All regions",
   "subtitle": "A world between salt and stars",
-  "summary": "On Argentus, a vast archipelago stretches south from Assios to the polar ice. Most of it lies beyond the Council’s charts.",
+  "summary": "On the world of Argentus, an archipelago of thousands of islands runs south from the continent of Assios to the polar ice. Most of it lies beyond the Council’s charts, and most of what lies beyond them has never heard of the Council.",
   "sections": [
    {
     "title": "An ocean of islands",
     "paragraphs": [
-     "The last census counted more than 5,800 islands. Nobody knows the true number. Islands rise, islands drown, and some appear only at the King Tide.",
-     "The Council of the Charted Isles governs about one island in six. Beyond its reach lie independent communities, wild water, old powers, and stories that have never reached Goldwind."
+     "The last census counted more than 5,800 islands. Nobody knows the true number, and the Chartwrights stopped pretending to. Islands rise. Islands drown. Some appear only at the King Tide, stay for three nights, and go back under as if they had never been.",
+     "The Council of the Charted Isles governs about one island in six. Beyond its reach lie independent communities, wild water, old powers, and stories that have never reached Goldwind and never will."
     ]
    },
    {
     "title": "A shared language, many worlds",
     "paragraphs": [
-     "The Island tongue carries trade between peoples who keep their own languages, customs, and histories. A voyage from the far Frontier to the ice takes five or six months without misadventure. News is often months old by the time it arrives."
+     "Trade moves on the Island tongue, the common speech of docks and ledgers. Most people also keep the tongue of their own people or their own region: for home, for prayer, and for insults. A voyage from the far Frontier to the ice takes five or six months without misadventure, so every island is, in practice, a small country of its own, and news is often months old by the time it arrives."
     ]
    },
    {
-    "title": "In the islands",
+    "title": "Where everyone came from",
     "paragraphs": [
-     "How many islands?",
-     "How much is governed? The rest, most of the map, is uncharted: frontier, wild water, and rumor.",
-     "Everyone speaks the Island tongue for trade; most people also speak the tongue of their own people or region.",
-     "Your ancestors, or your neighbors' ancestors, came here as refugees. About 190 years ago, the great houses of Assios lost their war against the Kohr Imperium and fled south across the sea in a slow, desperate Exodus: the Landing. Everything the Council is, it built from that defeat. The Imperium still rules half of Assios, still fights the long Thousand-Year War against the Baronies and the Free Cities, and still looks south."
+     "Your ancestors, or your neighbors’, came here as refugees. About 190 years ago the great houses of Assios lost their war against the Kohr Imperium and fled south across the sea, in a slow and desperate Exodus that ended at the Landing. Everything the Council is, it built out of that defeat.",
+     "The Imperium still rules half of Assios. It still fights the long Thousand-Year War against the Baronies and the Free Cities. And it still looks south."
     ]
    },
    {
@@ -638,55 +636,43 @@
   "category": "place",
   "region": "Central Heartland",
   "subtitle": "The city where the islands argue",
-  "summary": "The capital of the charted isles, with some 92,000 souls and more than one kind of power.",
+  "summary": "The capital of the charted isles: some 92,000 souls, three harbors, five seats on the Council, and more kinds of power than any of them would admit to.",
   "sections": [
-   {
-    "title": "A city of five seats",
-    "paragraphs": [
-     "Founded around 30 EC by Archmage Eamos on a gulf of excellent winds, Goldwind became the Council’s seat around 50–55 EC. It houses the University, the Arcane Registry, and the Reckoners’ Hall."
-    ]
-   },
-   {
-    "title": "Coin and consequence",
-    "paragraphs": [
-     "The Goldspire Exchange holds the Spire Floor, where the Twelve Flags call commodity prices on Coinsday. The city’s laws make casting of the Third Circle or higher without a Writ a serious offense. In Goldwind, a copper ring can matter as much as a fine coat."
-    ]
-   },
    {
     "title": "Arriving",
     "paragraphs": [
-     "Ships come in on the steady gulf wind that gave the city its name. The first thing a newcomer sees is the city climbing in rings from the harbor: wharves and warehouses at the water, the banking quarter above them, the University of Kalvatar's copper-ringed spires and the Council's white halls higher still, and the castle-heights of House Vol Kaern over everything. Every street corner speaks three languages."
+     "Ships come in on the steady gulf wind that gave the city its name, and the first thing a newcomer sees is the city climbing to meet them. Goldwind rises in rings from the harbor: the wharves and warehouses and the clamor of the docks at the water, the banking quarter above them, the University’s copper-ringed spires and the Council’s white halls higher still, and over everything, the castle-heights of House Vol Kaern. Every street corner speaks three languages."
+    ]
+   },
+   {
+    "title": "A city of five seats",
+    "paragraphs": [
+     "Archmage Eamos founded Goldwind around 30 EC, on a gulf of excellent winds. Around 50 to 55 EC it became the Council’s seat, and it has behaved like a capital ever since. It houses the University, the Arcane Registry, and the Reckoners’ Hall, which between them keep the islands’ learning, their magic, and their debts."
     ]
    },
    {
     "title": "Who rules",
     "paragraphs": [
-     "The Council of the Charted Isles sits in its five-seat chamber, and its rivalries are the city's weather. Day to day, the Lord Mayor's offices and the city watch keep order, the Concord lends the law its moral weight, and House Holst's customs-codes run the harbor.",
-     "Inside the walls the Arcane Registry is enforced strictly. Casting without rings in the capital is a serious matter, and justice, even-handed in principle, leans quietly toward standing."
+     "The Council of the Charted Isles sits in its five-seat chamber, and its rivalries are the city’s weather. Day to day, the Lord Mayor’s offices and the city watch keep order, the Concord lends the law its moral weight, and House Holst’s customs-codes run the harbor.",
+     "Inside the walls the Arcane Registry is enforced strictly. Casting of the Third Circle or higher without a Writ is a serious offense, and justice, even-handed in principle, leans quietly toward standing. In Goldwind, a copper ring can matter as much as a fine coat."
+    ]
+   },
+   {
+    "title": "Coin and consequence",
+    "paragraphs": [
+     "On Coinsday the Twelve Flags call the price of everything on the Spire Floor of the Goldspire Exchange. Goldwind Harbor is the busiest market in the islands, and the Great Heartland Bazaar sells food and goods from every corner of them. Up the rings, in the marble Reckoners’ Hall, First Reckoner Maera Blackstrand keeps the debts of the Mercantile Congress."
     ]
    },
    {
     "title": "What people do here",
     "paragraphs": [
-     "They trade, borrow, argue, and study. The Great Heartland Bazaar sells food and goods from every corner of the islands. The Naval Recruitment Quarters sign on every would-be Hand of the Armada. The University's two great schools, the Goldwind Academy and the Sylariel Institute of Arcane Studies, fill the upper rings with students. On Coinsday the Twelve Flags call the prices of everything on the Spire Floor."
+     "They trade, borrow, argue, and study. The Naval Recruitment Quarters sign on every would-be Hand of the Armada. The University’s two great schools, the Goldwind Academy and the Sylariel Institute of Arcane Studies, fill the upper rings with students, and the University’s archives hold more of the old charts than the Chartwrights’ own."
     ]
    },
    {
-    "title": "Weather and water",
+    "title": "What everyone points out",
     "paragraphs": [
-     "Goldwind has a mild sea climate: warm summers, cool winters, moderate rain, and the breeze that never quite stops. Fish, turtles, and dolphins crowd the bay, whales breach offshore on their migrations, and old forests stand on the hills behind the city."
-    ]
-   },
-   {
-    "title": "In the islands",
-    "paragraphs": [
-     "It rises in rings from the great harbor. The wharves, the warehouses, and the clamor of the docks are at the bottom. The University of Kalvatar is the archipelago's oldest and largest school of the arcane, and its archives hold more of the old charts than the Chartwrights' own. The Reckoners' Hall is the marble seat of First Reckoner Maera Blackstrand, where the Mercantile Congress's debts are kept. The Grand Temple of the Concord rises over the city's heart, its great sun-and-tide window catching the morning. The Goldwind Harbor is the busiest market in the islands. The Cistern Door, a dwarven wall under the oldest cistern, is the city's favorite ghost story: they say its mortar was worked from the far side."
-    ]
-   },
-   {
-    "title": "Vellune’s window",
-    "paragraphs": [
-     "On the rising streets above the harbor promenade, Vellune: Finery & Enchantments keeps one outfit in its shaded window and a fitting book full of appointments. Its owner, Amarise Vellune, is also one of the city’s newly chosen Arbiters; Tessa Bellfold manages the shop while she serves."
+     "The Grand Temple of the Concord rises over the city’s heart, and its great sun-and-tide window catches the morning. Under the oldest cistern there is a dwarven wall called the Cistern Door, and it is the city’s favorite ghost story: they say its mortar was worked from the far side."
     ]
    },
    {
@@ -754,6 +740,18 @@
       ]
      ]
     }
+   },
+   {
+    "title": "Vellune’s window",
+    "paragraphs": [
+     "On the rising streets above the harbor promenade, Vellune: Finery & Enchantments keeps a single outfit in its shaded window and a fitting book full of appointments. Its owner, Amarise Vellune, is also one of the city’s newly chosen Arbiters, so Tessa Bellfold runs the shop while she serves."
+    ]
+   },
+   {
+    "title": "Weather and water",
+    "paragraphs": [
+     "Goldwind has a mild sea climate: warm summers, cool winters, moderate rain, and a breeze that never quite stops. Fish, turtles, and dolphins crowd the bay, whales breach offshore on their migrations, and old forests stand on the hills behind the city."
+    ]
    },
    {
     "title": "Rumors",
@@ -3675,52 +3673,38 @@
   "category": "culture",
   "region": "All regions",
   "subtitle": "Everyone has someone small.",
-  "summary": "Across the islands, companions make difficult lives a little easier. A good captain counts a crew in hands and whiskers.",
+  "summary": "Across the islands, nearly everyone has someone small: an ordinary creature with one useful gift, which chose its person and stays. A good captain counts a crew in hands and whiskers.",
   "sections": [
    {
     "title": "Someone small",
     "paragraphs": [
-     "A companion is an ordinary living creature with one small useful gift. It chooses a life beside a person: keeping a coal alive, a letter dry, or a watch through the dark. A crew is counted in hands and whiskers."
+     "A companion is an ordinary living creature with one small, useful gift, and it has chosen a life beside a person. It keeps a coal alive through the night, or a letter dry through a storm, or a watch through the dark. It is not a pet kept for show, and it is not a familiar called up by a spell. Most islanders have one. Many adventurers have more.",
+     "Ask a captain how many are aboard, and a good one will give you both numbers: so many hands, so many whiskers."
     ]
    },
    {
     "title": "The five everywhere",
     "paragraphs": [
-     "Lampet, Lantern Mouse, Pocket Rainfrog, Button Badger, and Teacup Moth are known in every port. Each has a particular way of choosing a keeper."
+     "Five companions are known in every port: the Lampet, the Lantern Mouse, the Pocket Rainfrog, the Button Badger, and the Teacup Moth. Each has its own particular way of choosing a keeper."
     ]
    },
    {
     "title": "A bond, not merchandise",
     "paragraphs": [
-     "Most companions are won or given. Selling one that chose you is an insult to the bond. A few species, including counting jackdaws, are bred and sold; gifts such as promise doves follow their own customs."
+     "Most companions are won, or given. To sell one that chose you is an insult to the bond. To offer to buy someone else’s is an insult to them, and to accept is worse. A few kinds are bred and sold, and dearly, like the counting jackdaw and the aurocs. Some can only be given, and gifts such as promise doves keep customs of their own."
     ]
    },
    {
     "title": "At the family table",
     "paragraphs": [
-     "Companions are fed before the guests. A child’s first companion is named on the back of the Naming Spoon. When one dies, it is buried beneath the doorstep so it still knows the way home."
+     "Companions are fed before the guests. A child’s first companion is named on the back of the Naming Spoon. When one dies, it is buried beneath the doorstep, so that it still knows the way home.",
+     "And harming a lampet is the fastest way to be beaten senseless in any tavern in Kalvatar."
     ]
    },
    {
     "title": "A working animal has its own life",
     "paragraphs": [
-     "A Lodge Hound is assigned by a Lodge, a chartback passes through its trade, and a grommoth belongs to a caravan. Many useful beasts cannot simply be bought or carried away."
-    ]
-   },
-   {
-    "title": "What a companion is",
-    "paragraphs": [
-     "A companion is not a pet kept for show, and not a familiar called up by a spell.",
-     "Most islanders have one, and many adventurers have at least one.",
-     "Some can only be given. A few, like the counting jackdaw and the aurocs, are sold, and dearly.",
-     "Ask a captain how many aboard, and a good one tells you both."
-    ]
-   },
-   {
-    "title": "Customs",
-    "paragraphs": [
-     "A companion that chose you is never sold. To offer to buy someone's companion is an insult, and to accept is worse.",
-     "Harming a lampet is the fastest way to be beaten senseless in any tavern in Kalvatar."
+     "Not every useful beast is anyone’s to keep. A Lodge Hound is assigned by its Lodge, a chartback passes through its trade, and a grommoth belongs to a caravan. Many working animals cannot simply be bought, or carried off by someone who likes the look of them."
     ]
    },
    {
@@ -3765,12 +3749,12 @@
   "category": "culture",
   "region": "All regions",
   "subtitle": "A year read as a voyage",
-  "summary": "Ten months, five Still Days, two moons, and seasons named for the sea.",
+  "summary": "Ten months named for ten gods, five Still Days that belong to none of them, two moons, and seasons named for the sea.",
   "sections": [
    {
     "title": "The shape of a year",
     "paragraphs": [
-     "A Charter year has ten months of 36 days, followed by five Still Days that belong to no month. The present year is 175 EC. Dates take a god’s name, as in Liora 18th, 175 EC."
+     "A Charter year has ten months of thirty-six days, and then five Still Days that belong to no month. The present year is 175 EC. Each month is kept by one of ten gods and named for them, so you write a date with a god in it: Liora 18th, 175 EC."
     ]
    },
    {
@@ -3851,28 +3835,19 @@
    {
     "title": "The four waters",
     "paragraphs": [
-     "Closed Water is winter, Open Water spring, Fair Water summer, and Storm Water autumn. The Wilds follow rains and dry seasons, while the ice reverses the seasonal pattern."
+     "The islands name their seasons for the sea, because the sea decides everything else. Closed Water is winter. Open Water is spring. Fair Water is summer. Storm Water is autumn, and earns its name. In the Wilds there are only the rains and the dry, and on the ice everything runs the other way round."
     ]
    },
    {
     "title": "The Still Days",
     "paragraphs": [
-     "During the five days between Okram and Eo, debts pause and courts close. Fae bargains fall due. The ten-day Cycle continues through them without resetting."
+     "Between Okram and Eo come the five Still Days, which are festival days. Debts pause. The courts close. And every fae bargain in the islands falls due at once, which gives the festival its particular mood: everyone merry, and everyone watching the door."
     ]
    },
    {
     "title": "The ten-day Cycle",
     "paragraphs": [
-     "The Cycle continues across month boundaries and through the Still Days. Tideturn is a day for sailing, Graveday is not; Coinsday brings markets and Restday rest."
-    ]
-   },
-   {
-    "title": "In the islands",
-    "paragraphs": [
-     "The months are named for ten gods and the part of life each keeps. You write the date with the god's name: Liora 18th, 175 EC.",
-     "The islands name their seasons for the sea:",
-     "In the Wilds there are only the rains and the dry, and on the ice everything runs the other way round.",
-     "The Still Days are festival days when debts pause, the courts close, and every fae bargain in the islands comes due."
+     "The Cycle is ten days long and pays no attention to months. It runs straight across their edges and through the Still Days without resetting. Tideturn is a day for sailing; Graveday is not. Coinsday brings the markets, and Restday brings rest, or at least the right to it."
     ]
    },
    {
@@ -3940,7 +3915,7 @@
    {
     "title": "Reading the moons",
     "paragraphs": [
-     "Island children learn the moons from the water. Every morning of a high tide they chalk the high-water line on the harbor steps, the Chalk Tide, and watch their marks climb and fall, and climb higher toward the King Tide.",
+     "Island children learn the moons from the water. On every morning of a high tide they chalk the high-water line on the harbor steps (the Chalk Tide) and watch their marks climb and fall, and climb higher, toward the King Tide.",
      "The Tidecallers read it properly, and agree on the year. They do not agree on the week, and this time they are quarreling about it in public, from harbor walls and in printed sheets, which the Concord finds embarrassing and the Reckoners find expensive.",
      "Once in a generation the moons, Ors, and something under the sea come into a greater line, and the King Tide becomes the Deep King, which redraws coastlines. The Tidecallers reckon the next for 180 EC, and do not like to talk about it."
     ]
@@ -4042,11 +4017,14 @@
   "category": "culture",
   "region": "All regions",
   "subtitle": "What the islands call money",
-  "summary": "Bits, Tides, Anchors, and the heavy gold Orsal keep trade moving between regions that give common coins their own names.",
+  "summary": "Copper Bits, silver Tides, gold Anchors, and the heavy gold Orsal keep trade moving across the islands, even where every region insists on its own names for them.",
   "sections": [
    {
     "title": "The four coins",
-    "paragraphs": [],
+    "paragraphs": [
+     "The Bit is copper, with a hole through the middle for stringing. Thirty on a cord make a string, a laborer’s pay for a Cycle, and you can hear a payday coming down a dock by the sound of it. A Bit buys a fishbread, a mug of ale, or a cup of brightleaf.",
+     "The Orsal is another matter. It pays for ships, dowries, land, and ransoms, and most people go their whole lives without holding one. Old folk still call it a sun. A counterfeit, of any coin, is a drowned Anchor."
+    ],
     "table": {
      "headers": [
       "Coin",
@@ -4080,7 +4058,9 @@
    },
    {
     "title": "The same money, different shores",
-    "paragraphs": [],
+    "paragraphs": [
+     "Every region gives the common coins names of its own, and every region’s coins are worth exactly the same."
+    ],
     "table": {
      "headers": [
       "Region",
@@ -4120,30 +4100,30 @@
    {
     "title": "A measure of a living",
     "paragraphs": [
-     "Everywhere, the Orsal remains the Orsal. Familiar yardsticks put a laborer’s day at three Bits, a month around an Anchor, and a year around an Orsal. A journeyman earns about two Anchors monthly; a clerk three; a master craftsman four to six."
+     "Everywhere, the Orsal remains the Orsal. A laborer’s day is three Bits; a month, about an Anchor; a year, about an Orsal. A journeyman earns about two Anchors a month, a clerk three, a master craftsman four to six. A merchant captain earns 15 to 30 Anchors, and a fleetlord 100."
     ]
    },
    {
     "title": "Credit and the Still Days",
     "paragraphs": [
-     "A reckoning is a letter of credit issued through the Reckoners. The Still Days freeze every debt. An unpaid obligation can follow its owner through the Ledger just as surely as a ship follows a chart."
+     "A reckoning is a letter of credit, issued through the Reckoners. The Still Days freeze every debt in the islands, for five days and not one more. An unpaid obligation follows its owner through the Ledger as surely as a ship follows a chart. Coinsday is settling day everywhere."
     ]
    },
    {
-    "title": "In the islands",
+    "title": "Two makes, and magic",
     "paragraphs": [
-     "Bit: copper, with a hole in the middle for stringing. Thirty on a cord make a string, a laborer's Cycle.",
-     "A counterfeit is a drowned Anchor.",
-     "It pays for ships, dowries, land, and ransoms, and most people never hold one. Old folk still call it a sun.",
-     "A Bit buys a fishbread, a mug of ale, or a cup of brightleaf.",
-     "Merchant captain: 15 to 30 Anchors.",
-     "Fleetlord: 100 Anchors.",
-     "Magic is never a catalog. A market town has one or two worked pieces for sale, if any. Goldwind has dozens. Every legal sale pays the Registry's tenth.",
-     "Two makes: everything ordinary comes in harbor make, local and cheap, and proof make, guild-stamped and about ten times the price.",
-     "Coinsday is settling day everywhere.",
-     "Off the coin-roads, people barter:",
+     "Everything ordinary comes in two makes: harbor make, local and cheap, and proof make, guild-stamped and about ten times the price.",
+     "Magic is never a catalog. A market town has one or two worked pieces for sale, if any. Goldwind has dozens. Every legal sale pays the Registry’s tenth."
+    ]
+   },
+   {
+    "title": "Off the coin-roads",
+    "paragraphs": [
+     "Away from the coin-roads, people barter, and every shore has its own idea of money:"
+    ],
+    "list": [
      "Salt and iron nails on the outer Frontier.",
-     "University scrip among Goldwind's scholars.",
+     "University scrip among Goldwind’s scholars.",
      "Cacao beans, jade beads, saurian teeth, and worked feathers in the deep Wilds.",
      "Whale-oil, dried fish, and furs on the ice.",
      "Pressed leaf-bricks of brightleaf aboard ship."
@@ -4190,7 +4170,7 @@
   "category": "culture",
   "region": "The Sea",
   "subtitle": "The map is measured in weeks",
-  "summary": "Voyages and news move slowly across the enormous archipelago.",
+  "summary": "In Kalvatar the map is measured in weeks, and news travels at the speed of the slowest ship that carries it.",
   "sections": [
    {
     "title": "Fair passages",
@@ -4228,19 +4208,19 @@
    {
     "title": "What changes the journey",
     "paragraphs": [
-     "A fast hull cuts a third from the passage. A convoy adds a third. The King Tide closes ports. These are fair passages, not guarantees against weather, damaged rigging, or the unexpected."
+     "A fast hull cuts a third from the passage. A convoy adds a third, and buys the safety it costs. The King Tide closes the ports. And every one of these is a fair passage: a promise the sea has not signed, against weather, sprung rigging, and the thing nobody planned for."
     ]
    },
    {
     "title": "A distant government",
     "paragraphs": [
-     "A journey from the Frontier’s tip to the far ice takes five to six months. News travels in months too, and the regions largely govern their own daily lives."
+     "From the Frontier’s tip to the far ice is five or six months by sea. News travels in months too, and the Council’s writ travels slower than its ships, so the regions largely run their own daily lives and tell Goldwind about it afterward."
     ]
    },
    {
     "title": "Hulls with a purpose",
     "paragraphs": [
-     "A ship’s class tells an islander what it has come to do. The Armada’s vessels range from courier cutters to the great ships of the battle line."
+     "In the islands, a ship’s class tells you what it has come to do before anyone aboard opens their mouth. The Armada’s vessels run from courier cutters to the great ships of the battle line."
     ],
     "table": {
      "caption": "The Armada’s ship classes",
@@ -4299,10 +4279,9 @@
     }
    },
    {
-    "title": "In the islands",
+    "title": "A sailor’s rule",
     "paragraphs": [
-     "News travels in months; the Council's writ travels slower; the regions largely run themselves.",
-     "Never set sail on a Graveday."
+     "Never set sail on a Graveday. Every captain in the islands knows it, and the ones who did not are not captains anymore."
     ]
    },
    {
@@ -5023,24 +5002,32 @@
   "category": "power",
   "region": "All regions",
   "subtitle": "Their progeny, never the Lord",
-  "summary": "Colossal beast-gods whose territories and moods shape the lives of the communities around them.",
+  "summary": "Colossal beast-gods whose countries and moods decide how the people around them live. The first rule of the wild is about them: fight the progeny, never the Lord.",
   "sections": [
    {
     "title": "Living powers",
     "paragraphs": [
+     "The Savage Lords are not monsters, in the way a Hunter means the word. They are colossal beasts, each the ruler of a country of its own, and the people who live near them arrange their lives around a Lord’s moods the way a fishing village arranges its life around the weather. The educated of the University call them Apex Primordials. The native peoples call them the Old Beasts. Sailors call them the Jungle Lords.",
      "Villages leave tribute at the borders of a Lord’s territory to buy another season of peace. The first rule of the wild is simple: fight a Lord’s progeny, never the Lord itself."
     ]
    },
    {
     "title": "Names the islands know",
     "paragraphs": [
-     "Momumba is Lord of Apes; Badron the Queen of Feathers; Kayuntu the Violent Monarch of the Five Skies. KakanKal is the Emperor of Flames below Everfall. Malim is the Laughing Flood; Ssvayuk the Mud That Breathes; Vukharr the White Hunger."
+     "Their names are known everywhere. Momumba is Lord of Apes; Badron, the Queen of Feathers; Kayuntu, the Violent Monarch of the Five Skies. KakanKal is the Emperor of Flames below Everfall. Malim is the Laughing Flood; Ssvayuk, the Mud That Breathes; Vukharr, the White Hunger."
     ]
    },
    {
     "title": "The older warnings",
     "paragraphs": [
-     "Shakarr belongs to the Bonewilds. Thalgorath is the Tide-Tyrant of the deep. Ulgrenn is the Hollow Song: if you hear it, do not follow. Tyrak’Zhul is called the World-Eater, the First Jaw."
+     "Some names come with a warning attached. Shakarr belongs to the Bonewilds. Thalgorath is the Tide-Tyrant of the deep. Ulgrenn is the Hollow Song: if you hear it, do not follow. And Tyrak’Zhul is called the World-Eater, the First Jaw."
+    ]
+   },
+   {
+    "title": "Progeny, the half, and the eleventh",
+    "paragraphs": [
+     "Progeny are the lesser beasts that share a Lord’s nature and its territory, and Hunters track them for glory and for materials. The King Tide makes the Lords themselves stir.",
+     "There are ten and a half known Lords, and the eleventh. The half is the Hunted: a young apex that all the others unite to kill."
     ]
    },
    {
@@ -5118,16 +5105,6 @@
     }
    },
    {
-    "title": "In the islands",
-    "paragraphs": [
-     "The educated of the University call them Apex Primordials; the natives, the Old Beasts; sailors, the Jungle Lords.",
-     "Progeny are the lesser beasts that share a Lord's nature and territory, and Hunters track them for glory and materials.",
-     "The King Tide makes them stir.",
-     "There are ten and a half known Lords, and the eleventh. The half is the Hunted, a young apex that the others unite to kill.",
-     "Their names are known everywhere."
-    ]
-   },
-   {
     "title": "Rumors",
     "paragraphs": [
      "“Progeny of three different Lords were seen hunting side by side in the Southern Wilds, all chasing the same pale animal.” (heard at the Jakupur Lodge)"
@@ -5181,14 +5158,15 @@
   "category": "power",
   "region": "Central Heartland",
   "subtitle": "Five seats, a charted sixth",
-  "summary": "The Council of the Charted Isles governs from Goldwind under a Charter first signed at Ironfort in 1 EC: five seats, a charted sixth of the sea, and a writ that travels slower than its ships.",
+  "summary": "Five seats in a white hall in Goldwind, a Charter signed at Ironfort in 1 EC, and a writ that governs a charted sixth of the sea and travels slower than the ships that carry it.",
   "sections": [
    {
     "title": "The Charter",
     "paragraphs": [
-     "The Council of the Charted Isles was founded in 1 EC, when the great compact called the Charter was signed at Ironfort, where the Exodus had made its landfall, and the calendar still counts its years from that day as the Era of the Charter. The Council sat first at Ironfort. Around 50 to 55 EC its seat moved south to Goldwind, and the Heartland houses went with it.",
-     "Its name is its jurisdiction. The Council governs the charted sea, about one island in six, and in the Island tongue the word means both the chart and the charter, so that *beyond the charts* means, in plain speech, beyond the law. Distance, old custom, and months-long passages make the regions more independent in practice than a Goldwind writ may suggest. The docks call the Council, unkindly, *the Chart*.",
-     "The Chartwrights’ Guild, the Council’s licensed surveyors, pays hard coin for verified charts of new islands, passages, and hazards, so that every voyage of exploration has a paymaster. A Chartwright’s stamp on a survey is money; a forged one is a hanging."
+     "The Council of the Charted Isles was founded in 1 EC, when the great compact called the Charter was signed at Ironfort, where the Exodus had made its landfall. The calendar still counts its years from that day, as the Era of the Charter. The Council sat first at Ironfort. Around 50 to 55 EC its seat moved south to Goldwind, and the Heartland houses went with it.",
+     "Its name is its jurisdiction. The Council governs the charted sea, about one island in six, and in the Island tongue a single word means both the chart and the charter, so that *beyond the charts* means, in plain speech, beyond the law. The docks call the Council, unkindly, *the Chart*.",
+     "The Chartwrights’ Guild, the Council’s licensed surveyors, pays hard coin for verified charts of new islands, passages, and hazards, so every voyage of exploration has a paymaster. A Chartwright’s stamp on a survey is money. A forged one is a hanging.",
+     "Distance, old custom, and months-long passages make the regions more independent than any Goldwind writ admits. The writ is thinnest in the south, and in the Icy Expanse it is the last thing that can be felt before everything freezes."
     ]
    },
    {
@@ -5207,8 +5185,8 @@
    {
     "title": "The white halls",
     "paragraphs": [
-     "The Council sits in the white halls of Goldwind’s Council ring, above the banking quarter and the University’s copper-ringed spires, and below the castle-heights of House Vol Kaern, whose shadow falls on a Council it does not rule. The halls were raised about 55 EC, of Whitecut stone, on ground that Vol Kaern still owns. The Lord Mayor’s offices share the ring.",
-     "The chamber is where the islands’ arguments end up. The best speaker in it, by common consent, is Lord Ignatius Emberheart, who does not hold a seat there. Reefpurple, the rarest dye in the islands, is worn by custom only by the Council’s seats and the Concord’s high clergy, and anyone else who wears it into the chamber is making a claim."
+     "The Council sits in the white halls of Goldwind’s Council ring: above the banking quarter and the University’s copper-ringed spires, and below the castle-heights of House Vol Kaern, whose shadow falls on a Council it does not rule. The halls were raised about 55 EC, of Whitecut stone, on ground that Vol Kaern still owns. The Lord Mayor’s offices share the ring.",
+     "The chamber is where the islands’ arguments end up. The best speaker in it, by common consent, is Lord Ignatius Emberheart, who does not hold a seat there. Reefpurple, the rarest dye in the islands, is worn by custom only by the Council’s seats and the Concord’s high clergy. Anyone else who wears it into the chamber is making a claim."
     ]
    },
    {
@@ -5229,13 +5207,6 @@
     "paragraphs": [
      "The Concord has no seat and needs none. The Reckoners’ Hall, the guilds, and the noble houses exercise influence through duties and obligations that are not confined to a Council vote, and the First Reckoner needs no seat to rule the Congress.",
      "Nor is the Council the war. North of the strait the Kohr Imperium and the Alliance have been fighting for most of a thousand years; the Council is not part of it, the noble houses are, and the Moot votes every year how many to send. The Council gave the imperial Southern Survey its safe-conduct in 171 EC, and the peerage has protested it at every Moot since."
-    ]
-   },
-   {
-    "title": "In the islands",
-    "paragraphs": [
-     "In the Island tongue, the word means both the chart and the charter.",
-     "News travels in months, and the Council’s writ travels slower than its ships, so the regions largely run themselves. The writ is thinnest in the south, and in the Icy Expanse it is the last thing that can be felt before everything freezes."
     ]
    },
    {
@@ -5320,36 +5291,43 @@
   "category": "power",
   "region": "All regions",
   "subtitle": "The Ledger of Deeds follows you",
-  "summary": "Escorts, explorers, and monster-slayers whose origins lie in guarding the Exodus convoys.",
+  "summary": "Escorts, explorers, and monster-slayers, sworn at Ironfort in the first year of the Charter and descended from the guards who kept the dark off the Exodus convoys. Most adventurers in the islands carry their badge, and the Ledger of Deeds follows every one of them.",
   "sections": [
+   {
+    "title": "Between the dark and the hearth",
+    "paragraphs": [
+     "When something is too dangerous for a town watch, the town sends for the Hunters. The Hunter’s Guild is the islands’ guild of escorts, explorers, and monster-slayers. It was founded at Ironfort in the first year of the Charter, and its tradition is older than its name: it goes back to the guards who fought for the Exodus convoys, on decks with nothing behind them but the dark.",
+     "The Goldwind Lodge is the principal house. The only Platinum anyone can name is Lactinius Windcaller, who sits for the Hunters on the Council and is their face at every public act."
+    ]
+   },
    {
     "title": "A Lodge in every chapter",
     "paragraphs": [
-     "A Lodge is led by its Lodgemaster and a Board. The Contract-Master posts work, the Quartermaster equips it, and the Chronicler keeps the Ledger of Deeds that follows a Hunter between houses."
+     "Every Lodge is led by its Lodgemaster and a Board. The Contract-Master posts the work, the Quartermaster equips it, and the Chronicler keeps the Ledger of Deeds, which follows a Hunter from house to house: the glory and the shame on the same page."
     ]
    },
    {
     "title": "Bronze to Platinum",
     "paragraphs": [
-     "Bronze marks initiation after the Trials of Ascension and the Oath. Silver Hunters are proven and vote at Lodge moots. Gold Hunters are masters. Platinum are the Ten, whose identities are secret; Lactinius is the only publicly known Platinum."
+     "Bronze is the first metal, pinned on after the Trials of Ascension and the Oath. Silver Hunters are proven, and vote at Lodge moots. Gold Hunters are masters. Platinum are the Ten, and their identities are secret; Lactinius is the only publicly known Platinum."
     ]
    },
    {
     "title": "An iron is not a rank",
     "paragraphs": [
-     "Only 300 iron endorsement coins are struck in a year. A candidate needs a current iron to sit the annual Trials. The coin gives a chance to attempt them; it is not a Hunter rank. The founding house and mint is the Crucible in Ironfort."
+     "Only 300 iron endorsement coins are struck in a year, at the Crucible in Ironfort, the guild’s founding house and mint. A candidate needs a current iron to sit the annual Trials. The coin buys the chance to try. It is not a Hunter rank, and nobody who has sat the Trials ever mistakes it for one."
     ]
    },
    {
     "title": "Titania and the Iron Swan",
     "paragraphs": [
-     "Titania, captain of the Iron Swan, is a Gold Hunter, eleventh in the Ranking. She has been the top Gold for eight years."
+     "Titania, captain of the Iron Swan, is a Gold Hunter, eleventh in the Ranking. She has been the top Gold for eight years running."
     ]
    },
    {
     "title": "The price of a contract",
     "paragraphs": [
-     "The Lodge takes a tithe of one Anchor in ten. Platinum contracts are never posted."
+     "The Lodge takes its tithe: one Anchor in every ten. Contracts posted on the Board are legal and modestly paid. Unposted Grey Market work pays double, and costs a Hunter standing if it ever surfaces. Platinum contracts are never posted at all."
     ],
     "table": {
      "caption": "Posted Hunter contracts",
@@ -5378,30 +5356,16 @@
     }
    },
    {
-    "title": "In the islands",
+    "title": "Companies, sponsors, and the Ranking",
     "paragraphs": [
-     "The Hunters, or the Hunter's Guild, are the guild of escorts, explorers, and monster-slayers. They were founded at Ironfort in the first year of the Charter, and their tradition goes back to the guards who fought for the Exodus convoys.",
-     "Its chapter-houses are Lodges, each run by a Lodgemaster and a Board:",
-     "The Goldwind Lodge is the principal house.",
-     "Work: contracts on the Board are legal and modestly paid; unposted Grey Market work pays double and costs standing if it surfaces.",
-     "Sponsors: houses and firms sponsor crews like racing stables.",
-     "The Ranking: a public popularity ranking of Hunters is followed like a sport.",
-     "The only known Platinum is Lactinius Windcaller, who sits for the Hunters on the Council and is their face at every public act.",
-     "The Armada is their friendly rival: see the Breakwater and the Charter Match.",
-     "The Code is spoken at the Vow and at every Hunter’s burial.",
-     "It is given in full below, with the rest of the Ironfort Articles."
-    ]
-   },
-   {
-    "title": "Companies",
-    "paragraphs": [
-     "Hunters who work together sign one line in a Lodge’s Ledger, under a name, and become a company. The great companies have a ship and are known by its name. Every company wears its own colors."
+     "Hunters who work together sign one line in a Lodge’s Ledger, under one name, and become a company. The great companies have a ship and are known by its name, and every company wears its own colors.",
+     "Houses and firms sponsor crews the way the rich sponsor racing stables, and the public Ranking of Hunters is followed like a sport. The Armada is their friendly rival: see the Breakwater, and the Charter Match."
     ]
    },
    {
     "title": "The Ironfort Articles",
     "paragraphs": [
-     "The Hunters have a founding document, written at Ironfort in the first year of the Charter. Every Lodge keeps a copy on the wall, and every candidate copies it out by hand before the Trials. It opens like this:",
+     "The Hunters have a founding document, written at Ironfort in the first year of the Charter. Every Lodge keeps a copy on the wall, and every candidate copies it out by hand before the Trials. Its Code is spoken at every Vow and at every Hunter’s burial. It opens like this:",
      "“We were guards before we were Hunters. We stood on the decks of the Exodus and kept the dark off people who had nothing left to pay us with. We are still doing it. Everything below is what we learned.”",
      "After that come the four tenets, the Code, three contracts no Hunter signs, seven duties, and what happens to a Hunter who breaks them."
     ],
@@ -49189,7 +49153,7 @@
   "category": "culture",
   "region": "All regions",
   "subtitle": "Everything a new player needs before the first session",
-  "summary": "A sea of more than five thousand islands, south of an empire nobody wants to go back to. Monsters own the wild places, magic is rare and watched, and the people who hunt the monsters carry a badge. This page is the short version; every part of it has a longer entry.",
+  "summary": "More than five thousand islands, south of an empire nobody wants to go back to. The wild places have owners with teeth, magic is rare and watched, and the people paid to deal with both carry a badge. This is the short version. Every line of it opens onto a longer entry.",
   "epigraph": {
    "quote": "You don’t need the whole chart to leave harbor. You need the next three days of it.",
    "by": "a Goldwind pilot"
@@ -49220,13 +49184,13 @@
    {
     "title": "1. Where you are",
     "paragraphs": [
-     "Kalvatar is an archipelago on the world of Argentus, running south from the continent of Assios to the polar ice. The last census counted more than 5,800 islands, and nobody believes the count. The Council of the Charted Isles governs about one island in six. The rest is frontier, wild water, and rumor."
+     "Kalvatar is an archipelago on the world of Argentus. It runs south from the continent of Assios all the way to the polar ice, and it does not run in a straight line. The last census counted more than 5,800 islands; nobody believes the number, least of all the people who counted. The Council of the Charted Isles governs about one island in six. The rest is frontier, wild water, and rumor, and rumor covers a great deal of the map."
     ]
    },
    {
     "title": "2. Why people came",
     "paragraphs": [
-     "About 190 years ago the houses that would not bow to the Imperium fled the continent and crossed south. The islands count their years from that Landing: this is 175 EC. The war on the continent has never ended, and the Imperium has never forgotten the islands."
+     "About 190 years ago, the houses that would not kneel to the Imperium put to sea and crossed south with whatever they could carry. The islands count their years from the Charter they signed where they landed: this is 175 EC. The war they fled has never ended, and the Imperium has never forgotten where they went."
     ]
    },
    {
@@ -49243,49 +49207,49 @@
    {
     "title": "4. The sea is big",
     "paragraphs": [
-     "Everything takes weeks. A voyage from the far Frontier to the ice takes five or six months without misadventure, and news is months old when it lands. A promise to be somewhere by a date is a serious promise."
+     "Everything here takes weeks. A voyage from the far Frontier to the ice takes five or six months if nothing goes wrong, and something always does. News is months old by the time it lands. When an islander promises to be somewhere by a certain date, it is a serious promise, and people remember who kept theirs."
     ]
    },
    {
     "title": "5. The wild has owners",
     "paragraphs": [
-     "The great beasts of the islands are called the Savage Lords, and each rules a country of its own. People do not kill them. People learn their moods, stay off their ground, and pay for the mistake when they forget."
+     "The great beasts of the islands are called the Savage Lords, and each of them rules a country of its own. Nobody kills them. People learn their moods, keep off their ground, leave tribute at the border, and pay for it when they forget."
     ]
    },
    {
     "title": "6. The Hunters",
     "paragraphs": [
-     "The Hunters are the guild that takes contracts on monsters, lost ships, and anything else too dangerous for a town watch. Most adventurers carry their badge. They rank by metal, Bronze to Platinum, and their Lodges stand in the great ports."
+     "When something is too dangerous for a town watch (a monster, a lost ship, a thing nobody can name), the town sends for the Hunters. They are the guild that takes the contract, and most adventurers carry their badge. They rank by metal, Bronze to Platinum, and their Lodges stand in the great ports."
     ]
    },
    {
     "title": "7. Magic is rare",
     "paragraphs": [
-     "Most islanders never see a true spell. Small magic, the Small Ways, is everywhere in daily life. Anything of the Third Circle or above is watched: in Council lands a caster is registered, ringed, and needs a Writ. Krysta, the crystal that holds magic, is the most wanted thing in the islands."
+     "Most islanders will live and die without seeing a true spell. Small magic is another matter: the Small Ways turn up everywhere in daily life. Anything of the Third Circle or above is watched. In Council lands a caster is registered, ringed, and needs a Writ. And Krysta, the crystal that holds magic, is the most wanted thing in the islands."
     ]
    },
    {
     "title": "8. Money and time",
     "paragraphs": [
-     "Ten Bits make a Tide, ten Tides an Anchor, ten Anchors an Orsal. A laborer earns three Bits a day, about an Anchor a month. The year has ten months of thirty-six days, and five Still Days that belong to no month."
+     "Ten Bits make a Tide, ten Tides an Anchor, ten Anchors an Orsal. A laborer earns three Bits a day, which comes to about an Anchor a month. The year has ten months of thirty-six days, and then five Still Days that belong to no month at all, when debts pause and the fae come to collect."
     ]
    },
    {
     "title": "9. The King Tide",
     "paragraphs": [
-     "Every three years the sea rises for Three Nights, and things come up with it. The last King Tide was in 174 EC. The next is due in 177 EC, and every islander knows how far off it is."
+     "Every three years the sea rises for Three Nights, and things come up with it. The last King Tide was in 174 EC. The next is due in 177, and every islander can tell you how far off it is."
     ]
    },
    {
     "title": "10. Who you can be",
     "paragraphs": [
-     "Humans are the most numerous people, and far from the only one: the winged Aethyn, the Cindren, the Galven, the Tarvan, the Pocchin, the Sporrn, the coral peoples, and many more share the ports. Nearly everyone keeps a companion, a small animal with a job. Pick a people, pick a trade, and decide what you left behind to go to sea."
+     "Humans are the most numerous people in the islands, and far from the only ones. The winged Aethyn, the Cindren, the Galven, the Tarvan, the Pocchin, the Sporrn, the coral peoples, and many more share the ports, the ships, and the arguments. Nearly everyone keeps a companion, a small animal with a job. Pick a people, pick a trade, and decide what you left behind when you went to sea. It will come looking for you."
     ]
    },
    {
     "title": "Where to go next",
     "paragraphs": [
-     "The Start here tour reads the ten longer entries behind this page, in order. After that, read your own region and your own people."
+     "The Start here tour reads the ten longer entries behind this page, in order. After that, read your own region and your own people, and then whatever the dice make necessary."
     ]
    }
   ],

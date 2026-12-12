@@ -5649,7 +5649,7 @@
      1000
     ]
    ],
-   "ref": "hunters#/sections/4/table/rows/0"
+   "ref": "hunters#/sections/5/table/rows/0"
   },
   {
    "entry": "hunters",
@@ -5683,7 +5683,7 @@
      6000
     ]
    ],
-   "ref": "hunters#/sections/4/table/rows/1"
+   "ref": "hunters#/sections/5/table/rows/1"
   },
   {
    "entry": "hunters",
@@ -5717,7 +5717,7 @@
      40000
     ]
    ],
-   "ref": "hunters#/sections/4/table/rows/2"
+   "ref": "hunters#/sections/5/table/rows/2"
   },
   {
    "entry": "coins-and-prices",
@@ -9012,8 +9012,24 @@
    "entry": "coinage",
    "kind": "documented",
    "text": {
-    "en": "Familiar yardsticks put a laborer’s day at three Bits, a month around an Anchor, and a year around an Orsal.",
-    "es": "En todas partes, el Orsal sigue siendo el Orsal. Las medidas de siempre ponen el jornal de un trabajador en tres Olas, un mes en alrededor de una Ancla y un año en alrededor de un Orsal. Un oficial gana unos dos Anclas al mes; un escribiente, tres; un maestro artesano, de cuatro a seis."
+    "en": "A Bit buys a fishbread, a mug of ale, or a cup of brightleaf.",
+    "es": "La Ola es de cobre, con un agujero en el medio para ensartarla. Treinta en un cordel hacen una sarta, la paga de un jornalero por un Ciclo, y un día de pago se oye venir por el muelle. Una Ola compra un panpescado, una jarra de cerveza o una taza de hoja clara."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "coinage#/sections/0/paragraphs/0"
+  },
+  {
+   "entry": "coinage",
+   "kind": "documented",
+   "text": {
+    "en": "A laborer’s day is three Bits; a month, about an Anchor; a year, about an Orsal.",
+    "es": "En todas partes, el Orsal sigue siendo el Orsal. El día de un jornalero vale tres Olas; un mes, más o menos un Ancla; un año, más o menos un Orsal. Un oficial gana unas dos Anclas al mes, un escribiente tres, un maestro artesano de cuatro a seis. Un capitán mercante gana de 15 a 30 Anclas, y un Señor de Flota 100."
    },
    "esScope": "passage",
    "bits": [
@@ -9036,8 +9052,8 @@
    "entry": "coinage",
    "kind": "documented",
    "text": {
-    "en": "A journeyman earns about two Anchors monthly; a clerk three; a master craftsman four to six.",
-    "es": "En todas partes, el Orsal sigue siendo el Orsal. Las medidas de siempre ponen el jornal de un trabajador en tres Olas, un mes en alrededor de una Ancla y un año en alrededor de un Orsal. Un oficial gana unos dos Anclas al mes; un escribiente, tres; un maestro artesano, de cuatro a seis."
+    "en": "A journeyman earns about two Anchors a month, a clerk three, a master craftsman four to six.",
+    "es": "En todas partes, el Orsal sigue siendo el Orsal. El día de un jornalero vale tres Olas; un mes, más o menos un Ancla; un año, más o menos un Orsal. Un oficial gana unas dos Anclas al mes, un escribiente tres, un maestro artesano de cuatro a seis. Un capitán mercante gana de 15 a 30 Anclas, y un Señor de Flota 100."
    },
    "esScope": "passage",
    "bits": [
@@ -9052,46 +9068,17 @@
    "entry": "coinage",
    "kind": "documented",
    "text": {
-    "en": "A Bit buys a fishbread, a mug of ale, or a cup of brightleaf.",
-    "es": "Una Ola compra un panpescado, una jarra de cerveza o una taza de hoja clara."
+    "en": "A merchant captain earns 15 to 30 Anchors, and a fleetlord 100.",
+    "es": "En todas partes, el Orsal sigue siendo el Orsal. El día de un jornalero vale tres Olas; un mes, más o menos un Ancla; un año, más o menos un Orsal. Un oficial gana unas dos Anclas al mes, un escribiente tres, un maestro artesano de cuatro a seis. Un capitán mercante gana de 15 a 30 Anclas, y un Señor de Flota 100."
    },
-   "bits": [
-    [
-     1,
-     1
-    ]
-   ],
-   "ref": "coinage#/sections/4/paragraphs/3"
-  },
-  {
-   "entry": "coinage",
-   "kind": "documented",
-   "text": {
-    "en": "Merchant captain: 15 to 30 Anchors.",
-    "es": "Capitán mercante: de 15 a 30 Anclas."
-   },
+   "esScope": "passage",
    "bits": [
     [
      1500,
      3000
     ]
    ],
-   "ref": "coinage#/sections/4/paragraphs/4"
-  },
-  {
-   "entry": "coinage",
-   "kind": "documented",
-   "text": {
-    "en": "Fleetlord: 100 Anchors.",
-    "es": "Señor de Flota: 100 Anclas."
-   },
-   "bits": [
-    [
-     10000,
-     10000
-    ]
-   ],
-   "ref": "coinage#/sections/4/paragraphs/5"
+   "ref": "coinage#/sections/2/paragraphs/0"
   },
   {
    "entry": "hospitality",
@@ -9112,8 +9099,8 @@
    "entry": "hunters",
    "kind": "documented",
    "text": {
-    "en": "The Lodge takes a tithe of one Anchor in ten.",
-    "es": "La Logia cobra un diezmo de un Ancla de cada diez."
+    "en": "The Lodge takes its tithe: one Anchor in every ten.",
+    "es": "La Logia cobra su diezmo: un Ancla de cada diez."
    },
    "bits": [
     [
@@ -9121,7 +9108,7 @@
      100
     ]
    ],
-   "ref": "hunters#/sections/4/paragraphs/0"
+   "ref": "hunters#/sections/5/paragraphs/0"
   },
   {
    "entry": "mercantile-congress",
@@ -19732,8 +19719,8 @@
    "entry": "kalvatar-in-ten-minutes",
    "kind": "documented",
    "text": {
-    "en": "A laborer earns three Bits a day, about an Anchor a month.",
-    "es": "Un jornalero gana tres Olas al día, más o menos un Ancla al mes."
+    "en": "A laborer earns three Bits a day, which comes to about an Anchor a month.",
+    "es": "Un jornalero gana tres Olas al día, que viene a ser más o menos un Ancla al mes."
    },
    "bits": [
     [
@@ -20920,8 +20907,8 @@
    "entry": "coinage",
    "kind": "documented",
    "text": {
-    "en": "Familiar yardsticks put a laborer’s day at three Bits, a month around an Anchor, and a year around an Orsal.",
-    "es": "En todas partes, el Orsal sigue siendo el Orsal. Las medidas de siempre ponen el jornal de un trabajador en tres Olas, un mes en alrededor de una Ancla y un año en alrededor de un Orsal. Un oficial gana unos dos Anclas al mes; un escribiente, tres; un maestro artesano, de cuatro a seis."
+    "en": "A laborer’s day is three Bits; a month, about an Anchor; a year, about an Orsal.",
+    "es": "En todas partes, el Orsal sigue siendo el Orsal. El día de un jornalero vale tres Olas; un mes, más o menos un Ancla; un año, más o menos un Orsal. Un oficial gana unas dos Anclas al mes, un escribiente tres, un maestro artesano de cuatro a seis. Un capitán mercante gana de 15 a 30 Anclas, y un Señor de Flota 100."
    },
    "esScope": "passage",
    "bits": [
@@ -20945,8 +20932,8 @@
    "entry": "coinage",
    "kind": "documented",
    "text": {
-    "en": "A journeyman earns about two Anchors monthly; a clerk three; a master craftsman four to six.",
-    "es": "En todas partes, el Orsal sigue siendo el Orsal. Las medidas de siempre ponen el jornal de un trabajador en tres Olas, un mes en alrededor de una Ancla y un año en alrededor de un Orsal. Un oficial gana unos dos Anclas al mes; un escribiente, tres; un maestro artesano, de cuatro a seis."
+    "en": "A journeyman earns about two Anchors a month, a clerk three, a master craftsman four to six.",
+    "es": "En todas partes, el Orsal sigue siendo el Orsal. El día de un jornalero vale tres Olas; un mes, más o menos un Ancla; un año, más o menos un Orsal. Un oficial gana unas dos Anclas al mes, un escribiente tres, un maestro artesano de cuatro a seis. Un capitán mercante gana de 15 a 30 Anclas, y un Señor de Flota 100."
    },
    "esScope": "passage",
    "bits": [
@@ -20957,6 +20944,23 @@
    ],
    "ref": "coinage#/sections/2/paragraphs/0",
    "period": "month"
+  },
+  {
+   "entry": "coinage",
+   "kind": "documented",
+   "text": {
+    "en": "A merchant captain earns 15 to 30 Anchors, and a fleetlord 100.",
+    "es": "En todas partes, el Orsal sigue siendo el Orsal. El día de un jornalero vale tres Olas; un mes, más o menos un Ancla; un año, más o menos un Orsal. Un oficial gana unas dos Anclas al mes, un escribiente tres, un maestro artesano de cuatro a seis. Un capitán mercante gana de 15 a 30 Anclas, y un Señor de Flota 100."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     1500,
+     3000
+    ]
+   ],
+   "ref": "coinage#/sections/2/paragraphs/0",
+   "period": null
   },
   {
    "entry": "mercantile-congress",
@@ -24121,8 +24125,8 @@
    "entry": "kalvatar-in-ten-minutes",
    "kind": "documented",
    "text": {
-    "en": "A laborer earns three Bits a day, about an Anchor a month.",
-    "es": "Un jornalero gana tres Olas al día, más o menos un Ancla al mes."
+    "en": "A laborer earns three Bits a day, which comes to about an Anchor a month.",
+    "es": "Un jornalero gana tres Olas al día, que viene a ser más o menos un Ancla al mes."
    },
    "bits": [
     [
@@ -24429,7 +24433,7 @@
    },
    "refs": [
     "coins-and-prices#/sections/2/paragraphs/0",
-    "coinage#/sections/4/paragraphs/6"
+    "coinage#/sections/4/paragraphs/1"
    ]
   },
   {

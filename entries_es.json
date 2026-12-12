@@ -2,7 +2,7 @@
  "kalvatar": {
   "gloss": "The Kalvatar Archipelago",
   "subtitle": "Un mundo entre la sal y las estrellas",
-  "summary": "En Argentus, un vasto archipiélago se extiende hacia el sur, desde Assios hasta el hielo polar. Casi todo queda fuera de las cartas del Consejo.",
+  "summary": "En el mundo de Argentus, un archipiélago de miles de islas corre hacia el sur desde el continente de Assios hasta el hielo polar. Casi todo queda fuera de las cartas del Consejo, y casi todo lo que queda fuera nunca ha oído hablar del Consejo.",
   "epigraph": {
    "quote": "Cinco mil ochocientas islas, dicen. Pregúntale a una cartógrafa y te dirá que el número está mal, y que ayer también estaba mal.",
    "by": "Un barquero de Ventoro a un pasajero"
@@ -29,23 +29,21 @@
    {
     "title": "Un océano de islas",
     "paragraphs": [
-     "El último censo contó más de 5,800 islas. Nadie sabe el número verdadero. Hay islas que suben, islas que se ahogan, y algunas que solo aparecen con la [[Marea Rey|King Tide]].",
-     "El Consejo de las Islas Cartografiadas gobierna más o menos una isla de cada seis. Más allá de su alcance hay comunidades independientes, aguas salvajes, poderes antiguos e historias que nunca han llegado a [[Ventoro|Goldwind]]."
+     "El último censo contó más de 5,800 islas. Nadie sabe el número verdadero, y los Cartógrafos dejaron de fingir que lo saben. Hay islas que suben. Hay islas que se ahogan. Algunas solo aparecen en la Marea Rey, se quedan tres noches y vuelven a hundirse como si nunca hubieran estado.",
+     "El Consejo de las Islas Cartografiadas gobierna más o menos una isla de cada seis. Más allá de su alcance hay comunidades independientes, aguas salvajes, poderes viejos e historias que nunca han llegado a Ventoro y nunca llegarán."
     ]
    },
    {
     "title": "Una lengua compartida, muchos mundos",
     "paragraphs": [
-     "La lengua de las islas lleva el comercio entre pueblos que conservan sus propios idiomas, costumbres e historias. Un viaje del extremo de la [[Frontera|Frontier]] hasta el hielo dura cinco o seis meses si no hay contratiempos. Las noticias muchas veces tienen meses cuando llegan."
+     "El comercio se mueve en la lengua de las islas, el habla común de los muelles y los libros de cuentas. Casi todo el mundo guarda además la lengua de su pueblo o de su región: para la casa, para rezar y para insultar. Un viaje desde el extremo de la Frontera hasta el hielo tarda cinco o seis meses sin contratiempos, así que cada isla es, en la práctica, un pequeño país propio, y las noticias suelen llevar meses de viejas cuando llegan."
     ]
    },
    {
-    "title": "En las islas",
+    "title": "De dónde vino todo el mundo",
     "paragraphs": [
-     "¿Cuántas islas?",
-     "¿Cuánto está gobernado? El resto, casi todo el mapa, está sin cartografiar: frontera, aguas salvajes y rumor.",
-     "Todo el mundo habla la lengua de las islas para comerciar; casi todos hablan también la lengua de su propio pueblo o región.",
-     "Tus antepasados, o los de tus vecinos, llegaron aquí como refugiados. Hace unos 190 años, las grandes casas de Assios perdieron su guerra contra el Imperio Kohr y huyeron al sur por el mar en un Éxodo lento y desesperado: el Desembarco. Todo lo que es el Consejo lo construyó a partir de esa derrota. El Imperio todavía gobierna la mitad de Assios, todavía pelea la larga Guerra de los Mil Años contra las Baronías y las Ciudades Libres, y todavía mira hacia el sur."
+     "Tus antepasados, o los de tus vecinos, llegaron aquí como refugiados. Hace unos 190 años, las grandes casas de Assios perdieron su guerra contra el Imperio Kohr y huyeron al sur por el mar, en un Éxodo lento y desesperado que terminó en el Desembarco. Todo lo que es el Consejo lo construyó a partir de esa derrota.",
+     "El Imperio todavía gobierna la mitad de Assios. Todavía pelea la larga Guerra de los Mil Años contra las Baronías y las Ciudades Libres. Y todavía mira hacia el sur."
     ]
    },
    {
@@ -521,7 +519,7 @@
    "Ventoro"
   ],
   "subtitle": "La ciudad donde discuten las islas",
-  "summary": "La capital de las islas cartografiadas, con unas 92,000 almas y más de una clase de poder.",
+  "summary": "La capital de las islas cartografiadas: unas 92,000 almas, tres puertos, cinco asientos en el Consejo y más clases de poder de las que cualquiera de ellos admitiría.",
   "epigraph": {
    "quote": "Tres idiomas en cada esquina, y en todos te están vendiendo algo.",
    "by": "Un marinero en su primer día en Ventoro"
@@ -550,52 +548,40 @@
   ],
   "sections": [
    {
-    "title": "Una ciudad de cinco asientos",
-    "paragraphs": [
-     "Fundada hacia 30 EC por el Archimago Eamos en un golfo de vientos excelentes, [[Ventoro|Goldwind]] se convirtió en la sede del Consejo hacia 50 o 55 EC. Alberga la Universidad, el [[Registro Arcano|Arcane Registry]] y la [[Casa de los Tesoreros|Reckoners' Hall]]."
-    ]
-   },
-   {
-    "title": "Moneda y consecuencia",
-    "paragraphs": [
-     "La Bolsa [[Doraguja|Goldspire]] tiene el [[Piso de la Aguja|Spire Floor]], donde las Doce Banderas cantan los precios de las mercancías cada [[Monedía|Coinsday]]. Las leyes de la ciudad hacen un delito grave lanzar conjuros del Tercer Círculo o más sin un [[Mandato|Writ]]. En Ventoro, un anillo de cobre puede importar tanto como un buen abrigo."
-    ]
-   },
-   {
     "title": "La llegada",
     "paragraphs": [
-     "Los barcos entran con el viento constante del golfo que le dio nombre a la ciudad. Lo primero que ve un recién llegado es la ciudad subiendo en anillos desde el puerto: muelles y almacenes junto al agua, el barrio de la banca encima, las agujas con anillos de cobre de la Universidad de Kalvatar y las salas blancas del Consejo más arriba, y las alturas del castillo de la Casa Vol Kaern por encima de todo. En cada esquina se hablan tres idiomas."
+     "Los barcos entran con el viento constante del golfo que le dio nombre a la ciudad, y lo primero que ve un recién llegado es la ciudad subiendo a su encuentro. Ventoro se alza en anillos desde el puerto: los muelles, los almacenes y el bullicio de los muelles junto al agua, el barrio de la banca encima, las agujas anilladas de cobre de la Universidad y los salones blancos del Consejo más arriba todavía, y sobre todo eso, las alturas del castillo de la Casa Vol Kaern. En cada esquina se hablan tres idiomas."
+    ]
+   },
+   {
+    "title": "Una ciudad de cinco asientos",
+    "paragraphs": [
+     "El Archimago Eamos fundó Ventoro hacia 30 EC, en un golfo de vientos excelentes. Hacia 50 o 55 EC se convirtió en la sede del Consejo, y desde entonces se comporta como una capital. Aquí están la Universidad, el Registro Arcano y la Casa de los Tesoreros, que entre los tres guardan el saber de las islas, su magia y sus deudas."
     ]
    },
    {
     "title": "Quién gobierna",
     "paragraphs": [
-     "El Consejo de las Islas Cartografiadas se reúne en su sala de cinco asientos, y sus rivalidades son el clima de la ciudad. En el día a día, las oficinas del [[Alcalde Mayor|Lord Mayor]] y la guardia de la ciudad mantienen el orden, la [[Concordia|Concord]] le presta a la ley su peso moral y los códigos de aduana de la Casa Holst manejan el puerto.",
-     "Dentro de las murallas, el Registro Arcano se aplica con rigor. Lanzar sin anillos en la capital es un asunto serio, y la justicia, imparcial en principio, se inclina en silencio hacia la posición social."
+     "El Consejo de las Islas Cartografiadas se reúne en su sala de cinco asientos, y sus rivalidades son el clima de la ciudad. En el día a día, las oficinas del Alcalde Mayor y la guardia de la ciudad mantienen el orden, la Concordia le presta a la ley su peso moral y los códigos de aduana de la Casa Holst manejan el puerto.",
+     "Dentro de las murallas el Registro Arcano se aplica con rigor. Lanzar del Tercer Círculo o más alto sin un Mandato es un delito grave, y la justicia, pareja en principio, se inclina en silencio hacia la posición de cada quien. En Ventoro, un anillo de cobre puede importar tanto como un buen abrigo."
+    ]
+   },
+   {
+    "title": "Moneda y consecuencia",
+    "paragraphs": [
+     "Cada Monedía, las Doce Banderas cantan el precio de todo en el Piso de la Aguja de la Bolsa Doraguja. El puerto de Ventoro es el mercado más concurrido de las islas, y el Gran Bazar del Corazón vende comida y mercancías de todos sus rincones. Más arriba en los anillos, en la Casa de los Tesoreros de mármol, la Primera Tesorera Maera Hebranegra guarda las deudas del Congreso Mercantil."
     ]
    },
    {
     "title": "Lo que hace la gente aquí",
     "paragraphs": [
-     "Comercian, piden prestado, discuten y estudian. El Gran Bazar del [[Corazón|Heartland]] vende comida y mercancías de cada rincón de las islas. Los Cuarteles de Reclutamiento Naval anotan a cada aspirante a [[Mano|Hand]] de la Armada. Las dos grandes escuelas de la Universidad, la Academia de Ventoro y el Instituto Sylariel de Estudios Arcanos, llenan de estudiantes los anillos altos. Cada Monedía, las Doce Banderas cantan en el Piso de la Aguja el precio de todo."
+     "Comercian, piden prestado, discuten y estudian. Los Cuarteles de Reclutamiento Naval anotan a cada aspirante a Mano de la Armada. Las dos grandes escuelas de la Universidad, la Academia de Ventoro y el Instituto Sylariel de Estudios Arcanos, llenan de estudiantes los anillos altos, y los archivos de la Universidad guardan más cartas viejas que los de los propios Cartógrafos."
     ]
    },
    {
-    "title": "Clima y agua",
+    "title": "Lo que todo el mundo señala",
     "paragraphs": [
-     "Ventoro tiene un clima marino templado: veranos cálidos, inviernos frescos, lluvia moderada y la brisa que nunca termina de irse. Peces, tortugas y delfines llenan la bahía, las ballenas saltan mar afuera en sus migraciones y en las colinas detrás de la ciudad se alzan bosques viejos."
-    ]
-   },
-   {
-    "title": "En las islas",
-    "paragraphs": [
-     "Sube en anillos desde el gran puerto. Abajo están los muelles, los almacenes y el bullicio del puerto. La Universidad de Kalvatar es la escuela de lo arcano más antigua y más grande del archipiélago, y sus archivos guardan más cartas viejas que los de los propios [[Cartógrafos|Chartwrights]]. La Casa de los Tesoreros es la sede de mármol de la Primera Tesorera Maera [[Hebranegra|Blackstrand]], donde se llevan las deudas del [[Congreso Mercantil|Mercantile Congress]]. El Gran Templo de la Concordia se alza sobre el corazón de la ciudad, y su gran vitral del sol y la marea atrapa la mañana. El puerto de Ventoro es el mercado más concurrido de las islas. La [[Puerta de la Cisterna|Cistern Door]], un muro enano bajo la cisterna más antigua, es la historia de fantasmas favorita de la ciudad: dicen que su argamasa se trabajó desde el otro lado."
-    ]
-   },
-   {
-    "title": "La vitrina de Vellune",
-    "paragraphs": [
-     "En las calles que suben por encima del paseo del puerto, Vellune: Galas y Encantamientos tiene un solo traje en su vitrina a la sombra y un libro de pruebas lleno de citas. Su dueña, Amarise Vellune, es además una de los [[Árbitros|Arbiters]] recién elegidos de la ciudad; Tessa Bellfold lleva la tienda mientras ella sirve."
+     "El Gran Templo de la Concordia se alza sobre el corazón de la ciudad, y su gran vitral del sol y la marea atrapa la mañana. Bajo la cisterna más antigua hay un muro enano llamado la Puerta de la Cisterna, y es la historia de fantasmas favorita de la ciudad: dicen que su argamasa se trabajó desde el otro lado."
     ]
    },
    {
@@ -663,6 +649,18 @@
       ]
      ]
     }
+   },
+   {
+    "title": "La vitrina de Vellune",
+    "paragraphs": [
+     "En las calles que suben por encima del paseo del puerto, Vellune: Galas y Encantamientos tiene un solo traje en su vitrina a la sombra y un libro de pruebas lleno de citas. Su dueña, Amarise Vellune, es además una de los [[Árbitros|Arbiters]] recién elegidos de la ciudad; Tessa Bellfold lleva la tienda mientras ella sirve."
+    ]
+   },
+   {
+    "title": "Clima y agua",
+    "paragraphs": [
+     "Ventoro tiene un clima marino templado: veranos cálidos, inviernos frescos, lluvia moderada y una brisa que nunca termina de parar. Peces, tortugas y delfines llenan la bahía, las ballenas saltan mar afuera en sus migraciones y los bosques viejos se levantan en las colinas detrás de la ciudad."
+    ]
    },
    {
     "title": "Rumores",
@@ -2776,7 +2774,7 @@
  "companions": {
   "gloss": "Hands and Whiskers",
   "subtitle": "Todo el mundo tiene a alguien pequeño.",
-  "summary": "En todas las islas, los compañeros hacen un poco más fáciles las vidas difíciles. Un buen capitán cuenta a su tripulación en manos y bigotes.",
+  "summary": "En todas las islas, casi todo el mundo tiene a alguien pequeño: una criatura corriente con un don útil, que eligió a su persona y se queda. Un buen capitán cuenta a su tripulación en manos y bigotes.",
   "epigraph": {
    "quote": "¿Cuántos a bordo? Sesenta manos y once bigotes.",
    "by": "Un capitán respondiéndole al capitán de puerto"
@@ -2799,47 +2797,33 @@
    {
     "title": "Alguien pequeño",
     "paragraphs": [
-     "Un compañero es una criatura viva corriente con un pequeño don útil. Elige una vida junto a una persona: mantener viva una brasa, seca una carta o la guardia en la oscuridad. Una tripulación se cuenta en manos y bigotes."
+     "Un compañero es una criatura viva corriente con un don pequeño y útil, que eligió una vida junto a una persona. Mantiene una brasa viva toda la noche, o una carta seca durante una tormenta, o una guardia en la oscuridad. No es una mascota de adorno, ni un familiar llamado con un conjuro. Casi todos los isleños tienen uno. Muchos aventureros tienen más.",
+     "Pregúntale a un capitán cuántos van a bordo, y uno bueno te dará los dos números: tantas manos, tantos bigotes."
     ]
    },
    {
     "title": "Los cinco de todas partes",
     "paragraphs": [
-     "El lampet, el ratón farol, la ranita de lluvia de bolsillo, el tejón de los botones y la polilla de taza de té se conocen en todos los puertos. Cada uno tiene su manera de elegir a quien lo cuida."
+     "Cinco compañeros se conocen en todos los puertos: el lampet, el ratón farol, la ranita de lluvia de bolsillo, el tejón de los botones y la polilla de taza de té. Cada uno tiene su manera muy particular de elegir a quien lo cuida."
     ]
    },
    {
     "title": "Un lazo, no una mercancía",
     "paragraphs": [
-     "Casi todos los compañeros se ganan o se regalan. Vender uno que te eligió es un insulto al lazo. Algunas especies, como las grajillas contadoras, se crían y se venden; los regalos como las palomas de la promesa siguen sus propias costumbres."
+     "Casi todos los compañeros se ganan, o se regalan. Vender uno que te eligió es un insulto al lazo. Ofrecerse a comprar el de otro es un insulto a esa persona, y aceptar es peor. Unas pocas clases se crían y se venden, y caras, como la grajilla contadora y los uros. Algunos solo se pueden regalar, y regalos como las palomas de promesa tienen sus propias costumbres."
     ]
    },
    {
     "title": "En la mesa familiar",
     "paragraphs": [
-     "A los compañeros se les da de comer antes que a los invitados. El nombre del primer compañero de un niño se escribe en el reverso de la Cuchara del Nombre. Cuando uno muere, se le entierra bajo el umbral, para que siga sabiendo el camino a casa."
+     "A los compañeros se les da de comer antes que a los invitados. El nombre del primer compañero de un niño se escribe en el reverso de la Cuchara del Nombre. Cuando uno muere, se le entierra bajo el umbral, para que siga sabiendo el camino a casa.",
+     "Y hacerle daño a un lampet es la forma más rápida de que te den una paliza en cualquier taberna de Kalvatar."
     ]
    },
    {
     "title": "Un animal de trabajo tiene su propia vida",
     "paragraphs": [
-     "Un sabueso de la [[Logia|Lodge]] lo asigna una Logia, una chartback pasa de mano en mano dentro de su oficio y un grommoth pertenece a una caravana. Muchas bestias útiles no se pueden simplemente comprar ni llevar."
-    ]
-   },
-   {
-    "title": "Qué es un compañero",
-    "paragraphs": [
-     "Un compañero no es una mascota de adorno, ni un familiar llamado con un conjuro.",
-     "Casi todos los isleños tienen uno, y muchos aventureros tienen por lo menos uno.",
-     "Algunos solo se pueden regalar. Unos pocos, como la grajilla contadora y los [[uros|aurocs]], se venden, y caros.",
-     "Pregúntale a un capitán cuántos van a bordo, y uno bueno te dice las dos cosas."
-    ]
-   },
-   {
-    "title": "Costumbres",
-    "paragraphs": [
-     "Un compañero que te eligió nunca se vende. Ofrecerse a comprar el compañero de alguien es un insulto, y aceptar es peor.",
-     "Hacerle daño a un lampet es la forma más rápida de que te den una paliza en cualquier taberna de Kalvatar."
+     "No toda bestia útil es de alguien. Un sabueso de la Logia lo asigna su Logia, una chartback pasa de mano en mano dentro de su oficio y un grommoth pertenece a una caravana. A muchos animales de trabajo no se les puede simplemente comprar, ni llevárselos porque a alguien le gustó cómo se ven."
     ]
    },
    {
@@ -2854,7 +2838,7 @@
  "calendar": {
   "gloss": "The Charter Calendar",
   "subtitle": "Un año que se lee como una travesía",
-  "summary": "Diez meses, cinco Días Quietos, dos lunas y estaciones con nombres del mar.",
+  "summary": "Diez meses con nombre de diez dioses, cinco Días Quietos que no son de ninguno, dos lunas y estaciones con nombres del mar.",
   "epigraph": {
    "quote": "Diez meses para trabajar, cinco Días Quietos para perdonar.",
    "by": "Un almanaque del Corazón"
@@ -2881,7 +2865,7 @@
    {
     "title": "La forma de un año",
     "paragraphs": [
-     "Un año de la Carta tiene diez meses de 36 días, seguidos de cinco [[Días Quietos|Still Days]] que no pertenecen a ningún mes. El año presente es 175 EC. Las fechas llevan el nombre de un dios, como en 18 de Liora, 175 EC."
+     "Un año de la Carta tiene diez meses de treinta y seis días, y después cinco Días Quietos que no pertenecen a ningún mes. El año presente es el 175 EC. Cada mes lo guarda uno de diez dioses y lleva su nombre, así que una fecha se escribe con un dios adentro: Liora 18, 175 EC."
     ]
    },
    {
@@ -2962,28 +2946,19 @@
    {
     "title": "Las cuatro aguas",
     "paragraphs": [
-     "Agua Cerrada es el invierno, Agua Abierta la primavera, Agua Buena el verano y Agua de Tormenta el otoño. Las [[Tierras Salvajes|Wilds]] siguen las lluvias y las estaciones secas, y en el hielo las estaciones van al revés."
+     "Las islas nombran sus estaciones por el mar, porque el mar decide todo lo demás. Agua Cerrada es el invierno. Agua Abierta, la primavera. Agua Buena, el verano. Agua de Tormenta es el otoño, y se gana el nombre. En las Tierras Salvajes solo están las lluvias y la seca, y en el hielo todo va al revés."
     ]
    },
    {
     "title": "Los Días Quietos",
     "paragraphs": [
-     "Durante los cinco días entre Okram y Eo, las deudas se detienen y los tribunales cierran. Vencen los tratos feéricos. El Ciclo de diez días sigue corriendo durante ellos, sin volver a empezar."
+     "Entre Okram y Eo vienen los cinco Días Quietos, que son días de fiesta. Las deudas se detienen. Los tribunales cierran. Y vencen a la vez todos los tratos feéricos de las islas, lo que le da a la fiesta su humor tan particular: todo el mundo alegre, y todo el mundo mirando la puerta."
     ]
    },
    {
     "title": "El Ciclo de diez días",
     "paragraphs": [
-     "El Ciclo sigue de un mes al otro y a través de los Días Quietos. [[Vuelvemarea|Tideturn]] es día de zarpar, [[Tumbadía|Graveday]] no; [[Monedía|Coinsday]] trae los mercados y [[Reposadía|Restday]] el descanso."
-    ]
-   },
-   {
-    "title": "En las islas",
-    "paragraphs": [
-     "Los meses llevan el nombre de diez dioses y de la parte de la vida que guarda cada uno. La fecha se escribe con el nombre del dios: 18 de Liora, 175 EC.",
-     "Las islas nombran sus estaciones por el mar:",
-     "En las Tierras Salvajes solo están las lluvias y la seca, y en el hielo todo va al revés.",
-     "Los Días Quietos son días de fiesta en que las deudas se detienen, los tribunales cierran y vence cada trato feérico de las islas."
+     "El Ciclo dura diez días y no les hace caso a los meses. Pasa derecho por sus bordes y a través de los Días Quietos sin empezar de nuevo. Vuelvemarea es día de zarpar; Tumbadía no. Monedía trae los mercados, y Reposadía el descanso, o al menos el derecho a descansar."
     ]
    },
    {
@@ -3043,7 +3018,7 @@
    {
     "title": "Leer las lunas",
     "paragraphs": [
-     "Los niños de las islas aprenden las lunas en el agua. Cada mañana de marea alta marcan con tiza la línea del agua en las escaleras del puerto, la [[Marea de Tiza|Chalk Tide]], y ven sus marcas subir y bajar, y subir más alto hacia la Marea Rey.",
+     "Los niños de las islas aprenden las lunas en el agua. Cada mañana de marea alta marcan con tiza la línea del agua en las escaleras del puerto (la Marea de Tiza) y ven sus marcas subir y bajar, y subir más alto, hacia la Marea Rey.",
      "Los [[Llamamareas|Tidecallers]] la leen como se debe, y están de acuerdo en el año. En la semana no, y esta vez se están peleando en público, desde los muros del puerto y en hojas impresas, cosa que a la [[Concordia|Concord]] le da vergüenza y a los Tesoreros les sale cara.",
      "Una vez por generación las lunas, Ors y algo bajo el mar se ponen en una línea mayor, y la Marea Rey se vuelve el Rey Hondo, que redibuja las costas. Los Llamamareas calculan el próximo para 180 EC, y no les gusta hablar de eso."
     ]
@@ -3093,7 +3068,7 @@
  "coinage": {
   "gloss": "Orsals and Anchors",
   "subtitle": "Lo que las islas llaman dinero",
-  "summary": "Olas, Mareas, Anclas y el pesado Orsal de oro mantienen el comercio entre regiones que les dan a las monedas comunes sus propios nombres.",
+  "summary": "Olas de cobre, Mareas de plata, Anclas de oro y el pesado Orsal de oro mantienen el comercio entre las islas, aunque cada región insista en darles sus propios nombres.",
   "epigraph": {
    "quote": "Una Ola por el pan, una Marea por el vino, una Ancla por un mes de trabajo. ¿Un Orsal? Nadie que yo conozca ha visto uno.",
    "by": "Una remendadora de redes de Puerto Gris"
@@ -3115,7 +3090,10 @@
   "sections": [
    {
     "title": "Las cuatro monedas",
-    "paragraphs": [],
+    "paragraphs": [
+     "La Ola es de cobre, con un agujero en el medio para ensartarla. Treinta en un cordel hacen una sarta, la paga de un jornalero por un Ciclo, y un día de pago se oye venir por el muelle. Una Ola compra un panpescado, una jarra de cerveza o una taza de hoja clara.",
+     "El Orsal es otra cosa. Paga barcos, dotes, tierras y rescates, y casi todo el mundo pasa la vida entera sin tener uno en la mano. Los viejos todavía lo llaman un sol. Una moneda falsa, de cualquier clase, es una Ancla ahogada."
+    ],
     "table": {
      "caption": "La moneda común de las islas",
      "headers": [
@@ -3149,7 +3127,9 @@
    },
    {
     "title": "El mismo dinero, otras costas",
-    "paragraphs": [],
+    "paragraphs": [
+     "Cada región les da a las monedas comunes sus propios nombres, y las monedas de cada región valen exactamente lo mismo."
+    ],
     "table": {
      "caption": "Nombres regionales, mismos valores",
      "headers": [
@@ -3189,31 +3169,31 @@
    {
     "title": "La medida de una vida",
     "paragraphs": [
-     "En todas partes, el Orsal sigue siendo el Orsal. Las medidas de siempre ponen el jornal de un trabajador en tres Olas, un mes en alrededor de una Ancla y un año en alrededor de un Orsal. Un oficial gana unos dos Anclas al mes; un escribiente, tres; un maestro artesano, de cuatro a seis."
+     "En todas partes, el Orsal sigue siendo el Orsal. El día de un jornalero vale tres Olas; un mes, más o menos un Ancla; un año, más o menos un Orsal. Un oficial gana unas dos Anclas al mes, un escribiente tres, un maestro artesano de cuatro a seis. Un capitán mercante gana de 15 a 30 Anclas, y un Señor de Flota 100."
     ]
    },
    {
     "title": "El crédito y los Días Quietos",
     "paragraphs": [
-     "Una [[libranza|reckoning]] es una carta de crédito que se emite a través de los Tesoreros. Los [[Días Quietos|Still Days]] congelan toda deuda. Una obligación sin pagar puede seguir a su dueño por el Libro Mayor con la misma seguridad con que un barco sigue una carta."
+     "Una libranza es una carta de crédito que se emite a través de los Tesoreros. Los Días Quietos congelan todas las deudas de las islas, durante cinco días y ni uno más. Una obligación sin pagar sigue a su dueño por el Libro Mayor tan seguro como un barco sigue una carta. Monedía es el día de saldar cuentas en todas partes."
     ]
    },
    {
-    "title": "En las islas",
+    "title": "Dos hechuras, y la magia",
     "paragraphs": [
-     "Ola: de cobre, con un agujero en el medio para ensartarlo. Treinta en un cordel hacen una sarta, el Ciclo de un trabajador.",
-     "Una moneda falsa es una Ancla ahogado.",
-     "Paga barcos, dotes, tierras y rescates, y la mayoría de la gente nunca tiene uno en la mano. Los viejos todavía lo llaman un sol.",
-     "Una Ola compra un [[panpescado|fishbread]], una jarra de cerveza o una taza de hoja clara.",
-     "Capitán mercante: de 15 a 30 Anclas.",
-     "[[Señor de Flota|Fleetlord]]: 100 Anclas.",
-     "La magia nunca es un catálogo. Un pueblo con mercado tiene una o dos piezas trabajadas en venta, si acaso. [[Ventoro|Goldwind]] tiene docenas. Cada venta legal le paga su décimo al Registro.",
-     "Dos hechuras: todo lo corriente viene en hechura de puerto, local y barata, y en hechura de prueba, con sello de gremio y unas diez veces más cara.",
-     "[[Monedía|Coinsday]] es el día de saldar cuentas en todas partes.",
-     "Lejos de los caminos de la moneda, la gente hace trueque:",
-     "Sal y clavos de hierro en la [[Frontera|Frontier]] más lejana.",
+     "Todo lo corriente viene en dos hechuras: hechura de puerto, local y barata, y hechura de prueba, con sello de gremio y unas diez veces más cara.",
+     "La magia nunca es un catálogo. Un pueblo con mercado tiene una o dos piezas trabajadas en venta, si acaso. Ventoro tiene docenas. Cada venta legal le paga su décimo al Registro."
+    ]
+   },
+   {
+    "title": "Lejos de los caminos de la moneda",
+    "paragraphs": [
+     "Lejos de los caminos de la moneda, la gente hace trueque, y cada costa tiene su propia idea del dinero:"
+    ],
+    "list": [
+     "Sal y clavos de hierro en la Frontera más lejana.",
      "Vales de la Universidad entre los eruditos de Ventoro.",
-     "Granos de cacao, cuentas de jade, dientes de sauriano y plumas trabajadas en lo hondo de las [[Tierras Salvajes|Wilds]].",
+     "Granos de cacao, cuentas de jade, dientes de sauriano y plumas trabajadas en lo hondo de las Tierras Salvajes.",
      "Aceite de ballena, pescado seco y pieles en el hielo.",
      "Ladrillos prensados de hoja clara a bordo."
     ]
@@ -3230,7 +3210,7 @@
  "travel": {
   "gloss": "Passage Between Islands",
   "subtitle": "El mapa se mide en semanas",
-  "summary": "Los viajes y las noticias se mueven despacio por el enorme archipiélago.",
+  "summary": "En Kalvatar el mapa se mide en semanas, y las noticias viajan a la velocidad del barco más lento que las lleve.",
   "epigraph": {
    "quote": "Seis meses de punta a punta, si el mar es amable. El mar nunca es amable.",
    "by": "Un capitán mercante"
@@ -3286,19 +3266,19 @@
    {
     "title": "Lo que cambia el viaje",
     "paragraphs": [
-     "Un casco rápido le quita un tercio a la travesía. Un convoy le suma un tercio. La [[Marea Rey|King Tide]] cierra los puertos. Son travesías con buen tiempo, no garantías contra el clima, el aparejo dañado o lo inesperado."
+     "Un casco rápido le quita un tercio a la travesía. Un convoy le suma un tercio, y compra la seguridad que cuesta. La Marea Rey cierra los puertos. Y cada una de estas es una travesía con buen tiempo: una promesa que el mar no ha firmado, contra el clima, el aparejo roto y lo que nadie planeó."
     ]
    },
    {
     "title": "Un gobierno lejano",
     "paragraphs": [
-     "Un viaje de la punta de la [[Frontera|Frontier]] al hielo lejano dura de cinco a seis meses. Las noticias también viajan en meses, y las regiones manejan casi solas su vida diaria."
+     "De la punta de la Frontera al hielo lejano hay cinco o seis meses de mar. Las noticias también viajan en meses, y el mandato del Consejo viaja más lento que sus barcos, así que las regiones manejan casi solas su vida de todos los días y se lo cuentan a Ventoro después."
     ]
    },
    {
     "title": "Cascos con un propósito",
     "paragraphs": [
-     "La clase de un barco le dice a un isleño a qué vino. Los barcos de la Armada van de los cúteres de correo a los grandes navíos de la línea de batalla."
+     "En las islas, la clase de un barco te dice a qué vino antes de que nadie a bordo abra la boca. Los barcos de la Armada van de los cúteres de correo a los grandes navíos de la línea de batalla."
     ],
     "table": {
      "caption": "Las clases de barco de la Armada",
@@ -3357,10 +3337,9 @@
     }
    },
    {
-    "title": "En las islas",
+    "title": "Una regla de marinero",
     "paragraphs": [
-     "Las noticias viajan en meses; el mandato del Consejo viaja más despacio; las regiones se manejan casi solas.",
-     "Nunca zarpes en [[Tumbadía|Graveday]]."
+     "Nunca zarpes en Tumbadía. Todos los capitanes de las islas lo saben, y los que no lo sabían ya no son capitanes."
     ]
    },
    {
@@ -3911,7 +3890,7 @@
  },
  "savage-lords": {
   "subtitle": "Su progenie, nunca el Señor",
-  "summary": "Dioses bestia colosales cuyos territorios y humores moldean la vida de las comunidades que los rodean.",
+  "summary": "Dioses bestia colosales cuyos países y humores deciden cómo vive la gente que los rodea. La primera regla de lo salvaje habla de ellos: pelea con la progenie, nunca con el Señor.",
   "epigraph": {
    "quote": "Pelea con la progenie. Nunca con el Señor.",
    "by": "La primera regla de lo salvaje"
@@ -3934,19 +3913,27 @@
    {
     "title": "Poderes vivos",
     "paragraphs": [
+     "Los Señores Salvajes no son monstruos, no en el sentido en que un Cazador usa la palabra. Son bestias colosales, cada una dueña de un país propio, y la gente que vive cerca acomoda su vida a los humores de un Señor como una aldea de pescadores acomoda la suya al clima. Los letrados de la Universidad los llaman Primordiales Supremos. Los pueblos nativos, las Bestias Viejas. Los marineros, los Señores de la Selva.",
      "Las aldeas dejan tributo en el borde del territorio de un Señor para comprar otra temporada de paz. La primera regla de lo salvaje es simple: pelea con la progenie de un Señor, nunca con el Señor."
     ]
    },
    {
     "title": "Nombres que las islas conocen",
     "paragraphs": [
-     "Momumba es el Señor de los Simios; Badron, la Reina de las Plumas; Kayuntu, el Monarca Violento de los Cinco Cielos. KakanKal es el Emperador de las Llamas, bajo [[Caída Eterna|Everfall]]. Malim es la Crecida que Ríe; Ssvayuk, el Lodo que Respira; Vukharr, el Hambre Blanca."
+     "Sus nombres se conocen en todas partes. Momumba es el Señor de los Simios; Badron, la Reina de las Plumas; Kayuntu, el Monarca Violento de los Cinco Cielos. KakanKal es el Emperador de las Llamas, bajo Caída Eterna. Malim es la Crecida que Ríe; Ssvayuk, el Lodo que Respira; Vukharr, el Hambre Blanca."
     ]
    },
    {
     "title": "Las advertencias más viejas",
     "paragraphs": [
-     "Shakarr es de las [[Tierras de Huesos|Bonewilds]]. Thalgorath es el Tirano de la Marea de lo hondo. Ulgrenn es la Canción Hueca: si la oyes, no la sigas. A Tyrak'Zhul lo llaman el Devorador de Mundos, la Primera Mandíbula."
+     "Algunos nombres vienen con una advertencia. Shakarr es de las Tierras de Huesos. Thalgorath es el Tirano de la Marea de lo hondo. Ulgrenn es la Canción Hueca: si la oyes, no la sigas. Y a Tyrak’Zhul lo llaman el Devorador de Mundos, la Primera Mandíbula."
+    ]
+   },
+   {
+    "title": "La progenie, el medio y el undécimo",
+    "paragraphs": [
+     "La progenie son las bestias menores que comparten la naturaleza y el territorio de un Señor, y los Cazadores las rastrean por gloria y por materiales. La Marea Rey agita a los propios Señores.",
+     "Se conocen diez Señores y medio, y el undécimo. El medio es el Perseguido: un depredador supremo todavía joven al que todos los demás se unen para matar."
     ]
    },
    {
@@ -3973,7 +3960,7 @@
       [
        "Shakarr, la Sombra de la Muerte",
        "Un dientes de sable de sombra viva",
-       "Las Tierras de Huesos"
+       "Las [[Tierras de Huesos|Bonewilds]]"
       ],
       [
        "Kayuntu, el Monarca Violento de los Cinco Cielos",
@@ -3983,7 +3970,7 @@
       [
        "KakanKal, Emperador de las Llamas",
        "Una salamandra de fuego dormida en el magma",
-       "Caída Eterna y el sur volcánico"
+       "[[Caída Eterna|Everfall]] y el sur volcánico"
       ],
       [
        "Malim, la Crecida que Ríe",
@@ -4024,16 +4011,6 @@
     }
    },
    {
-    "title": "En las islas",
-    "paragraphs": [
-     "Los letrados de la Universidad los llaman Primordiales Supremos; los nativos, las Bestias Viejas; los marineros, los Señores de la Selva.",
-     "La progenie son las bestias menores que comparten la naturaleza y el territorio de un Señor, y los [[Cazadores|Hunters]] las rastrean por gloria y por materiales.",
-     "La [[Marea Rey|King Tide]] los agita.",
-     "Se conocen diez Señores y medio, y el undécimo. El medio es el Perseguido, un depredador supremo todavía joven al que los demás se unen para matar.",
-     "Sus nombres se conocen en todas partes."
-    ]
-   },
-   {
     "title": "Rumores",
     "paragraphs": [
      "“Vieron progenie de tres Señores distintos cazando lado a lado en las Tierras Salvajes del Sur, todos detrás del mismo animal pálido.” (se oye en la Logia de Jakupur)"
@@ -4051,7 +4028,7 @@
  "council": {
   "gloss": "Council of the Charted Isles",
   "subtitle": "Cinco asientos, una sexta parte cartografiada",
-  "summary": "El Consejo de las Islas Cartografiadas gobierna desde Ventoro bajo una Carta firmada por primera vez en Fuerte de Hierro en 1 EC: cinco asientos, una sexta parte cartografiada del mar y un mandato que viaja más lento que sus barcos.",
+  "summary": "Cinco asientos en un salón blanco de Ventoro, una Carta firmada en Fuerte de Hierro en 1 EC y un mandato que gobierna una sexta parte cartografiada del mar y viaja más lento que los barcos que lo llevan.",
   "epigraph": {
    "quote": "Cinco asientos, y cada uno está seguro de que es el importante.",
    "by": "Un escribiente de Ventoro"
@@ -4082,9 +4059,10 @@
    {
     "title": "La Carta",
     "paragraphs": [
-     "El Consejo de las [[Islas Cartografiadas|Charted Isles]] se fundó en 1 EC, cuando se firmó en [[Fuerte de Hierro|Ironfort]], donde el [[Éxodo|Exodus]] había tocado tierra, el gran pacto llamado la Carta, y el calendario todavía cuenta sus años desde ese día como la Era de la Carta. El Consejo sesionó primero en Fuerte de Hierro. Hacia 50 a 55 EC su sede se mudó al sur, a Ventoro, y las casas del [[Corazón|Heartland]] se fueron con ella.",
-     "Su nombre es su jurisdicción. El Consejo gobierna el mar cartografiado, más o menos una isla de cada seis, y en la [[lengua de las islas|Island tongue]] la palabra quiere decir a la vez la carta de navegar y la carta fundacional, de modo que *más allá de las cartas* quiere decir, en lenguaje llano, fuera de la ley. La distancia, la costumbre vieja y las travesías de meses hacen a las regiones más independientes en la práctica de lo que un mandato de Ventoro podría sugerir. En los muelles al Consejo le dicen, sin cariño, *la Carta*.",
-     "El [[Gremio de Cartógrafos|Chartwrights’ Guild]], los agrimensores con licencia del Consejo, paga en moneda contante por cartas verificadas de islas nuevas, pasos y peligros, así que cada viaje de exploración tiene quien lo pague. El sello de un [[Cartógrafo|Chartwright]] en un levantamiento es dinero; uno falso es la horca."
+     "El Consejo de las Islas Cartografiadas se fundó en 1 EC, cuando se firmó el gran pacto llamado la Carta en Fuerte de Hierro, donde el Éxodo había tocado tierra. El calendario todavía cuenta sus años desde ese día, como la Era de la Carta. El Consejo se reunió primero en Fuerte de Hierro. Hacia 50 o 55 EC su sede se mudó al sur, a Ventoro, y las casas del Corazón se fueron con ella.",
+     "Su nombre es su jurisdicción. El Consejo gobierna el mar cartografiado, más o menos una isla de cada seis, y en la lengua de las islas una misma palabra quiere decir la carta de navegar y la carta fundacional, de modo que *más allá de las cartas* quiere decir, en lenguaje llano, fuera de la ley. Los muelles le dicen al Consejo, sin cariño, *la Carta*.",
+     "El Gremio de Cartógrafos, los agrimensores con licencia del Consejo, paga en moneda contante por cartas verificadas de islas nuevas, pasos y peligros, así que todo viaje de exploración tiene quien lo pague. El sello de un Cartógrafo en un levantamiento es dinero. Uno falsificado es una horca.",
+     "La distancia, la costumbre vieja y las travesías de meses hacen a las regiones más independientes de lo que admite cualquier mandato de Ventoro. El mandato es más delgado en el sur, y en la Extensión Helada es lo último que se siente antes de que todo se congele."
     ]
    },
    {
@@ -4103,8 +4081,8 @@
    {
     "title": "Los salones blancos",
     "paragraphs": [
-     "El Consejo sesiona en los salones blancos del anillo del Consejo de Ventoro, por encima del barrio de la banca y de las agujas anilladas de cobre de la Universidad, y por debajo de las alturas del castillo de la Casa Vol Kaern, cuya sombra cae sobre un Consejo que no gobierna. Los salones se levantaron hacia 55 EC, de piedra de [[Cortablanca|Whitecut]], en un terreno que todavía es de Vol Kaern. Las oficinas del [[Alcalde Mayor|Lord Mayor]] comparten el anillo.",
-     "La sala es donde terminan las discusiones de las islas. El mejor orador que hay en ella, según todo el mundo, es [[Señor|Lord]] Ignatius [[Corascua|Emberheart]], que no tiene asiento ahí. El púrpura de arrecife, el tinte más raro de las islas, por costumbre solo lo visten los asientos del Consejo y el alto clero de la [[Concordia|Concord]], y cualquier otro que entre a la sala vestido de él está haciendo una afirmación."
+     "El Consejo sesiona en los salones blancos del anillo del Consejo de Ventoro: por encima del barrio de la banca y de las agujas anilladas de cobre de la Universidad, y por debajo de las alturas del castillo de la Casa Vol Kaern, cuya sombra cae sobre un Consejo que no gobierna. Los salones se levantaron hacia 55 EC, de piedra de Cortablanca, en un terreno que todavía es de Vol Kaern. Las oficinas del Alcalde Mayor comparten el anillo.",
+     "La sala es donde terminan las discusiones de las islas. El mejor orador que hay en ella, según todo el mundo, es el señor Ignatius Corascua, que no tiene asiento ahí. El púrpura de arrecife, el tinte más raro de las islas, por costumbre solo lo visten los asientos del Consejo y el alto clero de la Concordia. Cualquier otro que entre a la sala vestido de él está haciendo una afirmación."
     ]
    },
    {
@@ -4128,13 +4106,6 @@
     ]
    },
    {
-    "title": "En las islas",
-    "paragraphs": [
-     "En la lengua de las islas, la palabra quiere decir a la vez la carta de navegar y la carta fundacional.",
-     "Las noticias viajan en meses, y el mandato del Consejo viaja más lento que sus barcos, así que las regiones casi se gobiernan solas. El mandato es más delgado en el sur, y en la [[Extensión Helada|Icy Expanse]] es lo último que se alcanza a sentir antes de que todo se congele."
-    ]
-   },
-   {
     "title": "Rumores",
     "paragraphs": [
      "“La semana pasada alguien le quitó el polvo a la silla vacía del Alto Mando del Almirantazgo. Nadie admite haberlo ordenado.” (se oye entre los escribientes de Ventoro)",
@@ -4147,7 +4118,7 @@
  "hunters": {
   "gloss": "The Hunters",
   "subtitle": "El Libro de Hazañas te sigue",
-  "summary": "Escoltas, exploradores y matadores de monstruos cuyo origen está en la custodia de los convoyes del Éxodo.",
+  "summary": "Escoltas, exploradores y matadores de monstruos, jurados en Fuerte de Hierro en el primer año de la Carta y herederos de los guardias que mantuvieron la oscuridad lejos de los convoyes del Éxodo. Casi todos los aventureros de las islas llevan su insignia, y el Libro de Hazañas los sigue a todos.",
   "epigraph": {
    "quote": "No damos la vuelta. No huimos. Del hierro al platino, peleamos como uno.",
    "by": "Del Código de los Cazadores"
@@ -4176,33 +4147,40 @@
   ],
   "sections": [
    {
+    "title": "Entre la oscuridad y el hogar",
+    "paragraphs": [
+     "Cuando algo es demasiado peligroso para la guardia de un pueblo, el pueblo manda a llamar a los Cazadores. El Gremio de Cazadores es el gremio de los escoltas, los exploradores y los matadores de monstruos de las islas. Se fundó en Fuerte de Hierro en el primer año de la Carta, y su tradición es más vieja que su nombre: viene de los guardias que pelearon por los convoyes del Éxodo, en cubiertas que no tenían a sus espaldas más que la oscuridad.",
+     "La Logia de Ventoro es la casa principal. El único Platino que cualquiera puede nombrar es Lactinius Llamavientos, que se sienta por los Cazadores en el Consejo y es su cara en cada acto público."
+    ]
+   },
+   {
     "title": "Una Logia en cada capítulo",
     "paragraphs": [
-     "Una [[Logia|Lodge]] la dirigen su [[Maestro de Logia|Lodgemaster]] y una Junta. El [[Maestro de Contratos|Contract-Master]] publica el trabajo, el [[Intendente|Quartermaster]] lo equipa y el [[Cronista|Chronicler]] lleva el [[Libro de Hazañas|Ledger of Deeds]] que sigue a un [[Cazador|Hunter]] de una casa a otra."
+     "A cada Logia la dirigen su Maestro de Logia y una Junta. El Maestro de Contratos publica el trabajo, el Intendente lo equipa y el Cronista lleva el Libro de Hazañas, que sigue a un Cazador de casa en casa: la gloria y la vergüenza en la misma página."
     ]
    },
    {
     "title": "Del Bronce al Platino",
     "paragraphs": [
-     "El Bronce marca la iniciación después de las [[Pruebas de Ascensión|Trials of Ascension]] y el [[Juramento|Oath]]. Los Cazadores de Plata ya probaron lo que valen y votan en las asambleas de la Logia. Los Cazadores de Oro son maestros. Los de Platino son los Diez, cuyas identidades son secretas; Lactinius es el único Platino que se conoce públicamente."
+     "El Bronce es el primer metal, y se prende después de las Pruebas de Ascensión y el Juramento. Los Cazadores de Plata ya probaron lo que valen, y votan en las asambleas de la Logia. Los Cazadores de Oro son maestros. Los de Platino son los Diez, y sus identidades son secretas; Lactinius es el único Platino conocido públicamente."
     ]
    },
    {
     "title": "Un hierro no es un rango",
     "paragraphs": [
-     "Al año solo se acuñan 300 monedas de aval de hierro. Un candidato necesita un hierro vigente para presentarse a las [[Pruebas|Trials]] anuales. La moneda da la oportunidad de intentarlas; no es un rango de Cazador. La casa fundadora y ceca es el Crisol, en [[Fuerte de Hierro|Ironfort]]."
+     "Al año solo se acuñan 300 monedas de aval de hierro, en el Crisol de Fuerte de Hierro, la casa fundadora y ceca del gremio. Un candidato necesita un hierro vigente para presentarse a las Pruebas del año. La moneda compra la oportunidad de intentarlo. No es un rango de Cazador, y nadie que haya pasado por las Pruebas lo confunde nunca con uno."
     ]
    },
    {
     "title": "Titania y el Cisne de Hierro",
     "paragraphs": [
-     "Titania, capitana del [[Cisne de Hierro|Iron Swan]], es una Cazadora de Oro, undécima en el Ranking. Es la Oro más alta desde hace ocho años."
+     "Titania, capitana del Cisne de Hierro, es una Cazadora de Oro, undécima en el Escalafón. Lleva ocho años seguidos siendo la Oro más alta."
     ]
    },
    {
     "title": "El precio de un contrato",
     "paragraphs": [
-     "La Logia cobra un diezmo de un [[Ancla|Anchor]] de cada diez. Los contratos de Platino nunca se publican."
+     "La Logia cobra su diezmo: un Ancla de cada diez. Los contratos publicados en la Junta son legales y se pagan con modestia. El trabajo del Mercado Gris, sin publicar, paga el doble, y le cuesta reputación a un Cazador si alguna vez sale a la luz. Los contratos de Platino no se publican nunca."
     ],
     "table": {
      "headers": [
@@ -4231,32 +4209,18 @@
     }
    },
    {
-    "title": "En las islas",
+    "title": "Compañías, patrocinadores y el Escalafón",
     "paragraphs": [
-     "Los Cazadores, o el Gremio de Cazadores, son el gremio de los escoltas, los exploradores y los matadores de monstruos. Se fundaron en Fuerte de Hierro en el primer año de la Carta, y su tradición viene de los guardias que pelearon por los convoyes del [[Éxodo|Exodus]].",
-     "Sus casas de capítulo son las Logias, y cada una la dirigen un Maestro de Logia y una Junta:",
-     "La [[Logia de Ventoro|Goldwind Lodge]] es la casa principal.",
-     "Trabajo: los contratos de la Junta son legales y se pagan con modestia; el trabajo del [[Mercado Gris|Grey Market]], sin publicar, paga el doble y cuesta reputación si sale a la luz.",
-     "Patrocinadores: las casas y las firmas patrocinan tripulaciones como si fueran establos de carreras.",
-     "El Ranking: una clasificación pública de popularidad de los Cazadores que se sigue como un deporte.",
-     "El único Platino conocido es Lactinius [[Llamavientos|Windcaller]], que se sienta por los Cazadores en el [[Consejo|Council]] y es su cara en cada acto público.",
-     "La Armada es su rival amistosa: ver el [[Rompeolas|Breakwater]] y el [[Partido de la Carta|Charter Match]].",
-     "El [[Código|Code]] se dice en el [[Voto|Vow]] y en el entierro de cada Cazador.",
-     "Está completo más abajo, con el resto de los Artículos de Fuerte de Hierro."
-    ]
-   },
-   {
-    "title": "Compañías",
-    "paragraphs": [
-     "Los Cazadores que trabajan juntos firman una línea en el Libro de una Logia, bajo un nombre, y se vuelven una compañía. Las grandes compañías tienen un barco y se las conoce por su nombre. Cada compañía lleva sus propios colores."
+     "Los Cazadores que trabajan juntos firman una sola línea en el Libro de una Logia, bajo un solo nombre, y se vuelven una compañía. Las grandes compañías tienen barco y se las conoce por su nombre, y cada compañía lleva sus propios colores.",
+     "Las casas y las firmas patrocinan tripulaciones como los ricos patrocinan establos de carreras, y el Escalafón público de los Cazadores se sigue como un deporte. La Armada es su rival amistosa: ver el Rompeolas y el Partido de la Carta."
     ]
    },
    {
     "title": "Los Artículos de Fuerte de Hierro",
     "paragraphs": [
-     "Los Cazadores tienen un documento fundador, escrito en Fuerte de Hierro en el primer año de la Carta. Cada Logia tiene una copia en la pared, y cada candidato la copia a mano antes de las Pruebas. Empieza así:",
-     "“Fuimos guardias antes de ser Cazadores. Estuvimos en las cubiertas del Éxodo y mantuvimos la oscuridad lejos de gente que ya no tenía con qué pagarnos. Todavía lo hacemos. Todo lo que sigue es lo que aprendimos.”",
-     "Después vienen los cuatro principios, el Código, tres contratos que ningún Cazador firma, siete deberes, y lo que le pasa a un Cazador que los rompe."
+     "Los Cazadores tienen un documento fundador, escrito en Fuerte de Hierro en el primer año de la Carta. Cada Logia guarda una copia en la pared, y cada candidato lo copia a mano antes de las Pruebas. Su Código se dice en cada Voto y en el entierro de cada Cazador. Empieza así:",
+     "“Fuimos guardias antes de ser Cazadores. Estuvimos en las cubiertas del Éxodo y mantuvimos la oscuridad lejos de gente que ya no tenía con qué pagarnos. Lo seguimos haciendo. Todo lo que sigue es lo que aprendimos.”",
+     "Después vienen los cuatro principios, el Código, tres contratos que ningún Cazador firma, siete deberes y lo que le pasa a un Cazador que los rompe."
     ],
     "list": [
      "Protege al vulnerable, sea cual sea su rango o su riqueza.",
@@ -37664,7 +37628,7 @@
    "Kalvatar en 10 minutos"
   ],
   "subtitle": "Todo lo que un jugador nuevo necesita antes de la primera sesión",
-  "summary": "Un mar de más de cinco mil islas, al sur de un imperio al que nadie quiere volver. Los monstruos son dueños de los lugares salvajes, la magia es rara y está vigilada, y la gente que caza a los monstruos lleva una insignia. Esta página es la versión corta; cada parte tiene una entrada más larga.",
+  "summary": "Más de cinco mil islas, al sur de un imperio al que nadie quiere volver. Los lugares salvajes tienen dueños con dientes, la magia es rara y está vigilada, y la gente a la que le pagan por lidiar con ambas cosas lleva una insignia. Esta es la versión corta. Cada línea abre una entrada más larga.",
   "epigraph": {
    "quote": "No necesitas la carta entera para salir del puerto. Necesitas los próximos tres días.",
    "by": "un piloto de Ventoro"
@@ -37695,13 +37659,13 @@
    {
     "title": "1. Dónde estás",
     "paragraphs": [
-     "Kalvatar es un archipiélago del mundo de Argentus que corre hacia el sur desde el continente de Assios hasta el hielo del polo. El último censo contó más de 5,800 islas, y nadie se cree la cuenta. El [[Consejo|Council]] de las [[Islas Cartografiadas|Charted Isles]] gobierna más o menos una isla de cada seis. El resto es frontera, agua salvaje y rumores."
+     "Kalvatar es un archipiélago del mundo de Argentus. Corre hacia el sur desde el continente de Assios hasta el hielo polar, y no corre en línea recta. El último censo contó más de 5,800 islas; nadie se cree el número, y menos que nadie los que contaron. El Consejo de las Islas Cartografiadas gobierna más o menos una isla de cada seis. El resto es frontera, aguas salvajes y rumor, y el rumor cubre buena parte del mapa."
     ]
    },
    {
     "title": "2. Por qué vino la gente",
     "paragraphs": [
-     "Hace unos 190 años, las casas que no quisieron inclinarse ante el [[Imperio|Imperium]] huyeron del continente y cruzaron hacia el sur. Las islas cuentan sus años desde aquel [[Desembarco|Landing]]: este es el 175 EC. La guerra del continente nunca terminó, y el Imperio nunca se ha olvidado de las islas."
+     "Hace unos 190 años, las casas que no quisieron arrodillarse ante el Imperio se hicieron a la mar y cruzaron hacia el sur con lo que pudieron cargar. Las islas cuentan sus años desde la Carta que firmaron donde desembarcaron: este es el 175 EC. La guerra de la que huyeron nunca terminó, y el Imperio nunca ha olvidado adónde se fueron."
     ]
    },
    {
@@ -37718,49 +37682,49 @@
    {
     "title": "4. El mar es grande",
     "paragraphs": [
-     "Todo tarda semanas. Un viaje desde el extremo de la [[Frontera|Frontier]] hasta el hielo tarda cinco o seis meses sin contratiempos, y las noticias tienen meses cuando llegan. Prometer estar en un lugar para una fecha es una promesa seria."
+     "Aquí todo tarda semanas. Un viaje desde el extremo de la Frontera hasta el hielo tarda cinco o seis meses si nada sale mal, y siempre sale algo mal. Las noticias llevan meses de viejas cuando tocan puerto. Cuando un isleño promete estar en algún lugar para cierta fecha, es una promesa seria, y la gente se acuerda de quién cumplió la suya."
     ]
    },
    {
     "title": "5. Lo salvaje tiene dueños",
     "paragraphs": [
-     "A las grandes bestias de las islas se les llama los Señores Salvajes, y cada una gobierna un país propio. La gente no las mata. La gente aprende sus humores, no pisa su terreno y paga el error cuando se le olvida."
+     "A las grandes bestias de las islas se les llama los Señores Salvajes, y cada una gobierna un país propio. Nadie las mata. La gente aprende sus humores, no pisa su tierra, deja tributo en la frontera y lo paga caro cuando se le olvida."
     ]
    },
    {
     "title": "6. Los Cazadores",
     "paragraphs": [
-     "Los [[Cazadores|Hunters]] son el gremio que acepta contratos sobre monstruos, barcos perdidos y cualquier otra cosa demasiado peligrosa para la guardia de un pueblo. Casi todos los aventureros llevan su insignia. Tienen rangos por metal, de Bronce a Platino, y sus [[Logias|Lodges]] se levantan en los grandes puertos."
+     "Cuando algo es demasiado peligroso para la guardia de un pueblo (un monstruo, un barco perdido, una cosa que nadie sabe nombrar), el pueblo manda a llamar a los Cazadores. Son el gremio que acepta el contrato, y casi todos los aventureros llevan su insignia. Se ordenan por metal, del Bronce al Platino, y sus Logias se levantan en los grandes puertos."
     ]
    },
    {
     "title": "7. La magia es rara",
     "paragraphs": [
-     "La mayoría de los isleños nunca ven un hechizo de verdad. La magia pequeña, las [[Pequeñas Artes|Small Ways]], está por todas partes en la vida diaria. Todo lo que sea del [[Tercer Círculo|Third Circle]] o más alto está vigilado: en las tierras del Consejo, un lanzador está registrado, lleva un anillo y necesita un [[Mandato|Writ]]. La Krysta, el cristal que guarda la magia, es lo más codiciado de las islas."
+     "Casi todos los isleños vivirán y morirán sin ver un hechizo de verdad. La magia pequeña es otra cosa: las Pequeñas Artes aparecen por todas partes en la vida diaria. Todo lo que sea del Tercer Círculo o más alto está vigilado. En las tierras del Consejo, un lanzador está registrado, lleva anillo y necesita un Mandato. Y la Krysta, el cristal que guarda la magia, es lo más codiciado de las islas."
     ]
    },
    {
     "title": "8. Dinero y tiempo",
     "paragraphs": [
-     "Diez [[Olas|Bits]] hacen una Marea, diez [[Mareas|Tides]] un Ancla, diez Anclas un Orsal. Un jornalero gana tres Olas al día, más o menos un Ancla al mes. El año tiene diez meses de treinta y seis días, y cinco [[Días Quietos|Still Days]] que no pertenecen a ningún mes."
+     "Diez Olas hacen una Marea, diez Mareas un Ancla, diez Anclas un Orsal. Un jornalero gana tres Olas al día, que viene a ser más o menos un Ancla al mes. El año tiene diez meses de treinta y seis días, y después cinco Días Quietos que no pertenecen a ningún mes, cuando las deudas se detienen y los feéricos vienen a cobrar."
     ]
    },
    {
     "title": "9. La Marea Rey",
     "paragraphs": [
-     "Cada tres años el mar sube durante [[Tres Noches|Three Nights]], y con él suben cosas. La última Marea Rey fue en el 174 EC. La próxima toca en el 177 EC, y todo isleño sabe cuánto falta."
+     "Cada tres años el mar sube durante Tres Noches, y con él suben cosas. La última Marea Rey fue en el 174 EC. La próxima toca en el 177, y cualquier isleño te puede decir cuánto falta."
     ]
    },
    {
     "title": "10. Quién puedes ser",
     "paragraphs": [
-     "Los humanos son el pueblo más numeroso, y ni de lejos el único: los aethyn alados, los cindren, los galven, los tarvan, los pocchin, los sporrn, los pueblos del coral y muchos más comparten los puertos. Casi todo el mundo tiene un compañero, un animalito con un oficio. Elige un pueblo, elige un oficio, y decide qué dejaste atrás para irte al mar."
+     "Los humanos son el pueblo más numeroso de las islas, y ni de lejos el único. Los aethyn alados, los cindren, los galven, los tarvan, los pocchin, los sporrn, los pueblos del coral y muchos más comparten los puertos, los barcos y las discusiones. Casi todo el mundo tiene un compañero, un animalito con un oficio. Elige un pueblo, elige un oficio, y decide qué dejaste atrás cuando te fuiste al mar. Va a venir a buscarte."
     ]
    },
    {
     "title": "Adónde ir después",
     "paragraphs": [
-     "El recorrido [[Empieza aquí|Start here]] lee, en orden, las diez entradas más largas que hay detrás de esta página. Después, lee tu propia región y tu propio pueblo."
+     "El recorrido Empieza aquí lee, en orden, las diez entradas más largas que hay detrás de esta página. Después, lee tu propia región y tu propio pueblo, y luego lo que los dados vuelvan necesario."
     ]
    }
   ],

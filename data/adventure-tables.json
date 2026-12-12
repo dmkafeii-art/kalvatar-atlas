@@ -211,7 +211,7 @@
      },
      "entry": "companions",
      "category": "culture",
-     "ref": "companions#/sections/7/paragraphs/0"
+     "ref": "companions#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -225,7 +225,7 @@
      },
      "entry": "calendar",
      "category": "culture",
-     "ref": "calendar#/sections/6/paragraphs/0"
+     "ref": "calendar#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -281,7 +281,7 @@
      },
      "entry": "coinage",
      "category": "culture",
-     "ref": "coinage#/sections/5/paragraphs/0"
+     "ref": "coinage#/sections/6/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -12861,7 +12861,7 @@
      },
      "entry": "council",
      "category": "power",
-     "ref": "council#/sections/6/paragraphs/0"
+     "ref": "council#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -12875,7 +12875,7 @@
      },
      "entry": "council",
      "category": "power",
-     "ref": "council#/sections/6/paragraphs/1"
+     "ref": "council#/sections/5/paragraphs/1"
     },
     {
      "kind": "atlas",

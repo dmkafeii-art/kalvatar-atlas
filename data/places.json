@@ -4538,8 +4538,8 @@
   {
    "id": "king-tide",
    "text": {
-    "en": "A fast hull cuts a third from the passage. A convoy adds a third. The King Tide closes ports. These are fair passages, not guarantees against weather, damaged rigging, or the unexpected.",
-    "es": "Un casco rápido le quita un tercio a la travesía. Un convoy le suma un tercio. La Marea Rey cierra los puertos. Son travesías con buen tiempo, no garantías contra el clima, el aparejo dañado o lo inesperado."
+    "en": "A fast hull cuts a third from the passage. A convoy adds a third, and buys the safety it costs. The King Tide closes the ports. And every one of these is a fair passage: a promise the sea has not signed, against weather, sprung rigging, and the thing nobody planned for.",
+    "es": "Un casco rápido le quita un tercio a la travesía. Un convoy le suma un tercio, y compra la seguridad que cuesta. La Marea Rey cierra los puertos. Y cada una de estas es una travesía con buen tiempo: una promesa que el mar no ha firmado, contra el clima, el aparejo roto y lo que nadie planeó."
    },
    "refs": [
     "travel#/sections/1/paragraphs/0",

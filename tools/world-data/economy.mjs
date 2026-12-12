@@ -30,7 +30,7 @@ const FEES = [
   { id: 'tollmen', rate: { bits: 10, per: 'perMast' }, where: 'northern-frontier', refs: ['returned-crown-and-the-tollmen#f:The toll'] },
   { id: 'rose-surety', rate: { percent: 2 }, where: 'house-alastor', refs: ['house-alastor#s3.p1'] },
   { id: 'fairweather-dues', where: 'varan-port', refs: ['trade-of-the-icy-expanse#f:Dues'] },
-  { id: 'registry-tenth', rate: { percent: 10 }, where: null, refs: ['coins-and-prices#s2.p0', 'coinage#s4.p6'] },
+  { id: 'registry-tenth', rate: { percent: 10 }, where: null, refs: ['coins-and-prices#s2.p0', 'coinage#s4.p1'] },
 ];
 const TOOL_FEES = [
   { id: 'widows-teeth-pilot', note: 'greyhaven', bits: 100 },
