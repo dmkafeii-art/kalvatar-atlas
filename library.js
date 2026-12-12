@@ -19,7 +19,7 @@ window.AtlasLibrary = (() => {
   "seventy-three-anchors": "Hellion lays a broken brass hinge on Vaelmont’s ledger. The lamp flame bends toward him.",
   "a-minor-inconvenience": "Vaelmont finds her students watching Hellion carry a chart chest across the flooded court."
 };
- const ready = fetch('library.json?v=15').then(r => {if(!r.ok) throw Error(); return r.json();})
+ const ready = fetch('library.json?v=16').then(r => {if(!r.ok) throw Error(); return r.json();})
   .then(value => {books = value;
    for (const book of books) {
     const alt = covers[book.id];
