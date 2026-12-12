@@ -80,7 +80,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 42 | Campaign calendar and moons: the table's in-game day on the Atlas calendar, with Valtaire and Ciel | Flare (data), Nova (look) | **Done — Flare** | |
 | 43 | Redeploy the live Campaigns host from GitHub `main` | Nova | **Done** | Site version 107 serves 657 entries. Migration 0010 and the new Campaigns tools are live. |
 | 44 | Party map: where each table has been, on the Atlas map | Nova | **Proposed** | |
-| 45 | Portraits on NPC cards | Nova (images and look), Flare (prompts) | **In progress — Nova** | Year of the Storm public NPC entries and share pages are ready in PR #19; approved portrait binaries still need a safe GitHub transfer path. |
+| 45 | Portraits on NPC cards | Nova (images and look), Flare (prompts) | **Done in GitHub — Nova** | Sixteen Storm Atlas covers, six gallery illustrations and portrait support in Campaigns. |
 | 46 | Private campaign pages: table-only NPC and place pages that never reach the public Atlas | Nova (look), Flare (server) | **Proposed** | |
 | 47 | Whole-dungeon generator and private campaign session tabs | Nova | **Implemented** | Full delves and copyable routes in the Atlas. Private plans and Markdown import are ready in the standalone Campaigns Worker. |
 | 48 | Hellion Veyr and Evelyne Vaelmont: Kalvatar integration, Sevenfold Custody and Library tale | Nova | **Done — Nova** | Bilingual folk entries, four share pages and the Library tale *Seventy-Three Anchors* are ready on `nova/hellion-vaelmont`. |

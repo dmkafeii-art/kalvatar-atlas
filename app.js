@@ -576,6 +576,22 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "rovan-ashkar": ['folk', "Rovan Ashkar leans over a war map at Stormwatch Keep.", "Rovan Ashkar se inclina sobre un mapa de guerra en Stormwatch Keep.", "rovan-ashkar-storm-portrait-v1", {width:1536, height:1919}],
+ "renna-quill": ['folk', "Renna Quill at her desk in a finely embroidered cobalt uniform.", "Renna Quill en su escritorio, con un uniforme cobalto finamente bordado.", "renna-quill-storm-portrait-v1", {width:1536, height:2304}],
+ "elara": ['folk', "Elara clutches her blue blanket beside a rain-streaked castle window.", "Elara abraza su manta azul junto a una ventana del castillo surcada por la lluvia.", "elara-storm-portrait-v1", {width:1536, height:1919}],
+ "tavi": ['folk', "Tavi grips his wooden sword with both hands while Elara shelters behind him.", "Tavi sujeta su espada de madera con ambas manos mientras Elara se refugia detrás de él.", "tavi-storm-portrait-v1", {width:1536, height:1919}],
+ "nell-merrow": ['folk', "Nell Merrow turns a coin between her fingers on the docks.", "Nell Merrow sostiene una moneda entre los dedos en el muelle.", "nell-merrow-storm-portrait-v1", {width:1536, height:1919}],
+ "edrin": ['folk', "Edrin polishes a mug behind the tavern counter.", "Edrin limpia una jarra detrás de la barra de la taberna.", "edrin-storm-portrait-v1", {width:1536, height:1919}],
+ "pip": ['folk', "Pip grins from the rigging of a ship.", "Pip sonríe entre los cabos de un barco.", "pip-storm-portrait-v1", {width:1536, height:1919}],
+ "ottilie-brask": ['folk', "Captain Ottilie Brask keeps her pipe between her lips at the helm.", "La capitana Ottilie Brask sostiene su pipa entre los labios mientras lleva el timón.", "ottilie-brask-storm-portrait-v1", {width:1536, height:1919}],
+ "old-harl": ['folk', "Old Harl raises a bottle as the dockside crowd listens to his tale.", "El viejo Harl alza una botella mientras la gente del muelle escucha su relato.", "old-harl-storm-portrait-v1", {width:1536, height:1843}],
+ "sergeant-dace": ['folk', "Sergeant Dace stands on the docks with a lantern.", "El sargento Dace está en el muelle con un farol.", "sergeant-dace-storm-portrait-v1", {width:1536, height:1834}],
+ "tamsin-reyle": ['folk', "Tamsin Reyle carries charts and brass instruments above the coast.", "Tamsin Reyle lleva cartas e instrumentos de latón por lo alto de la costa.", "tamsin-reyle-storm-portrait-v1", {width:1536, height:1919}],
+ "orla-dane": ['folk', "Orla Dane holds a ledger and a ring of keys in a candlelit storeroom.", "Orla Dane sostiene un libro de cuentas y un manojo de llaves en un almacén iluminado por velas.", "orla-dane-storm-portrait-v1", {width:1536, height:1919}],
+ "mara-venn": ['folk', "Mara Venn folds her arms over dark armor trimmed in cobalt.", "Mara Venn cruza los brazos sobre una armadura oscura con detalles en cobalto.", "mara-venn-storm-portrait-v1", {width:1536, height:1919}],
+ "sabine-holt": ['folk', "Sabine Holt holds folded linens by the hearth.", "Sabine Holt sostiene ropa de cama doblada junto al hogar.", "sabine-holt-storm-portrait-v1", {width:1536, height:1919}],
+ "ser-lucan-pomfrey": ['folk', "Ser Lucan Pomfrey in his embroidered blue doublet, admiring himself in a hand mirror.", "Ser Lucan Pomfrey, con su jubón azul bordado, se admira en un espejo de mano.", "ser-lucan-pomfrey-storm-portrait-v1", {width:1536, height:2304}],
+ "greyhook-goat": ['folk', "A hornless white-and-brown goat dislodges papers from a dockside crate.", "Una cabra blanca y marrón, sin cuernos, desparrama los papeles de una caja en el muelle.", "greyhook-goat-storm-portrait-v1", {width:1536, height:1024}],
  "hyacinth-alastor": ["folk", "Hyacinth raises her hand to a lavender butterfly among the roses of the Rose House.", "Hyacinth levanta la mano hacia una mariposa lila entre los rosales de la Casa Rosa.", "hyacinth-butterfly-official-v1", {replaceGallery: true}],
  "ilis": ["scenes", "A family plants a tree to celebrate a birth in honor of Ilis.", "Una familia planta un árbol en honor a Ilis para celebrar un nacimiento.", "ilis-birth-tree"],
  "sevrin-the-chainbreaker": ["scenes", "A freed man hangs his broken iron collar by the door.", "Un hombre libre cuelga su antiguo collar de hierro, ya roto, junto a la puerta.", "sevrin-broken-collar"],
@@ -868,6 +884,26 @@ const entryIllustrations = {
  "house-ostrel": ["powers", "The gate-arch and gold coin of House Ostrel.", "El arco de puerta y la moneda de oro de la Casa Ostrel.", "ostrel-heraldry-recovered-v1", {"width": 1536, "height": 1024}]
 };
 const galleryScenes = {
+ "renna-quill": [
+  ["renna-quill-at-dawn-v1", "Dawn at Stormwatch", "Amanecer en Stormwatch", "Renna Quill carries a notebook and a ring of keys in the morning light.", "Renna Quill lleva un cuaderno y un manojo de llaves a la luz de la mañana.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
+  ["renna-quill-at-the-tavern-v1", "A corner of the tavern", "Un rincón de la taberna", "Renna Quill sits in a plain cloak beside a rain-streaked tavern window.", "Renna Quill se sienta envuelta en una capa sencilla junto a una ventana de la taberna mojada por la lluvia.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
+ ],
+ "elara": [
+  ["elara-and-tavi-at-stormwatch-v1", "At the fortress", "En la fortaleza", "Tavi raises his wooden sword, with Elara wrapped in her blue blanket beside him.", "Tavi levanta su espada de madera con Elara a su lado, envuelta en su manta azul.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
+ ],
+ "tavi": [
+  ["elara-and-tavi-at-stormwatch-v1", "At the fortress", "En la fortaleza", "Tavi raises his wooden sword, with Elara wrapped in her blue blanket beside him.", "Tavi levanta su espada de madera con Elara a su lado, envuelta en su manta azul.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
+ ],
+ "old-harl": [
+  ["old-harl-after-dark-v1", "After dark", "Después del anochecer", "Old Harl sits alone with a bottle by the moonlit harbor.", "El viejo Harl se sienta solo con una botella en el puerto iluminado por la luna.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
+  ["old-harl-and-dace-at-the-docks-v1", "Lanterns at the docks", "Faroles en el muelle", "Old Harl and Sergeant Dace stand side by side at the docks after dark.", "El viejo Harl y el sargento Dace están juntos en el muelle después del anochecer.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
+ ],
+ "sergeant-dace": [
+  ["old-harl-and-dace-at-the-docks-v1", "Lanterns at the docks", "Faroles en el muelle", "Old Harl and Sergeant Dace stand side by side at the docks after dark.", "El viejo Harl y el sargento Dace están juntos en el muelle después del anochecer.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
+ ],
+ "ser-lucan-pomfrey": [
+  ["ser-lucan-pomfrey-with-his-mirror-v1", "The silver mirror", "El espejo de plata", "Ser Lucan adjusts his hair while looking into a silver mirror.", "Ser Lucan se arregla el cabello mirándose en un espejo de plata.", {directory:'folk', presentation:'gallery', width:1536, height:1919}],
+ ],
  "hyacinth-alastor": [
   ["hyacinth-agari-rose-garden-v1", "With Agari", "Con Agari", "Hyacinth and Agari share a smile in the gardens of the Rose House.", "Hyacinth y Agari se sonríen en los jardines de la Casa Rosa.", {directory: "folk"}],
   ["hyacinth-shadow-fencing-v1", "Shadow fencing", "Esgrima de sombras", "A thin veil of shadow follows Hyacinth’s blade as she practices in the courtyard.", "Un fino velo de sombra sigue la hoja de Hyacinth mientras practica en el patio.", {directory: "folk"}],
