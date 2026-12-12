@@ -266,6 +266,17 @@ html[data-theme] .campaign-table-card.campaign-table-storm {
   align-items: start;
   gap: 12px;
 }
+.adventure-npc:has(.adventure-npc-portrait) {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+.adventure-npc-portrait {
+  width: 64px;
+  height: 76px;
+  display: block;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center 30%;
+}
 .adventure-npc-mark {
   width: 42px;
   aspect-ratio: 1;

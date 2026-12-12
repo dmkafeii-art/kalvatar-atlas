@@ -16,11 +16,27 @@ const npcAtlasFallbacks = new Map([
   ['the spoon-boys','spoon-boys'], ['spoon-boys','spoon-boys'], ['spoon boys','spoon-boys'],
   ['los muchachos de la cuchara','spoon-boys'], ['las cucharas','spoon-boys'],
 ]);
-const npcAtlasFallback = name => npcAtlasFallbacks.get(String(name || '').trim().toLocaleLowerCase('es')) || '';
+const stormAtlasFallbacks = new Map([
+  ['rovan ashkar', 'rovan-ashkar'], ['renna quill', 'renna-quill'],
+  ['elara', 'elara'], ['tavi', 'tavi'], ['tavian', 'tavi'],
+  ['nell', 'nell-merrow'], ['nell merrow', 'nell-merrow'], ['edrin', 'edrin'], ['old ed', 'edrin'],
+  ['pip', 'pip'], ['captain ottilie brask', 'ottilie-brask'], ['capitana ottilie brask', 'ottilie-brask'],
+  ['old harl', 'old-harl'], ['viejo harl', 'old-harl'],
+  ['sergeant dace', 'sergeant-dace'], ['sargento dace', 'sergeant-dace'],
+  ['tamsin reyle', 'tamsin-reyle'], ['orla dane', 'orla-dane'], ['sabine holt', 'sabine-holt'],
+  ['mara venn', 'mara-venn'], ['capitana mara venn', 'mara-venn'], ['captain mara venn', 'mara-venn'],
+  ['ser lucan pomfrey', 'ser-lucan-pomfrey'], ['greyhook goat', 'greyhook-goat'],
+  ['cabra de greyhook', 'greyhook-goat'],
+]);
+function npcAtlasFallback(name, stormEdition) {
+  const key = String(name || '').trim().toLocaleLowerCase('es');
+  if (!stormEdition) return npcAtlasFallbacks.get(key) || '';
+  return stormAtlasFallbacks.get(key.replace(/^(?:the|el|la)\s+/, '')) || '';
+}
 
 export async function mount(ctx, editing) {
   const {
-    api, base, table, page, L, H, rich, makeLink, field,
+    api, base, table, page, L, H, rich, makeLink, field, atlasPortrait = () => null, stormEdition,
     formStatus, submit, status, errorText, mentionEditor, mentions, findReferences, download,
   } = ctx;
   const isDm = table.role === 'dm' && !table.preview;
@@ -148,13 +164,17 @@ export async function mount(ctx, editing) {
       + sessionsLink);
     const npcCards = adventure?.npcs.map(npc => {
       const destination = publicAtlasEntry(npc.atlas_url);
-      const entryId = npc.entry_id || npcAtlasFallback(npc.name);
+      const entryId = npc.entry_id || npcAtlasFallback(npc.name, stormEdition);
       const name = destination
         ? `<a class="wiki-link" href="${H(destination)}" target="_blank" rel="noopener noreferrer">${H(npc.name)} ↗</a>`
         : entryId ? makeLink(entryId, npc.name) : H(npc.name);
+      const imageId = destination ? destination.slice(destination.lastIndexOf('/') + 1) : entryId;
+      const art = atlasPortrait(imageId, Boolean(destination));
+      const src = art?.thumb || art?.src;
       const glyph = npc.name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('');
       return `<article class="adventure-record adventure-npc">
-        <span class="adventure-npc-mark" aria-hidden="true">${H(glyph)}</span>
+        ${src ? `<img class="adventure-npc-portrait" src="${H(src)}" alt="" width="64" height="76" loading="lazy" decoding="async">`
+          : `<span class="adventure-npc-mark" aria-hidden="true">${H(glyph)}</span>`}
         <div><h3>${name}</h3>${npc.notes ? `<p>${rich(npc.notes)}</p>` : ''}</div>
       </article>`;
     }).join('');

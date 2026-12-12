@@ -770,10 +770,11 @@ window.Campaigns=(()=>{
    `<div class="campaign-empty"><p>${L(...errors.public_campaign_not_found)}</p></div>`,tab);
   const readingBase=canPlay()?base:publicBase;
   if(tab==='adventure'){
-   const mod=await import('./campaign-adventure.mjs?v=8');
+   const mod=await import('./campaign-adventure.mjs?v=9');
    if(ticket!==serial)return;
    const action=parts[3];
-   return mod.mount({api,base:readingBase,table,stormEdition:isStormCampaign(table),page:tablePage,L,H,date,rich,makeLink,field,formStatus,submit,status,errorText,mentionEditor,mentions,findReferences,download},
+   const atlasPortrait=(id,publicLink)=>(publicLink||Pack2.canRead(id))?byId[id]?.illustration:null;
+   return mod.mount({api,base:readingBase,table,stormEdition:isStormCampaign(table),page:tablePage,L,H,date,rich,makeLink,field,formStatus,submit,status,errorText,mentionEditor,mentions,findReferences,download,atlasPortrait},
     action==='edit');
   }
   if(!isDm()&&(privateTabs.has(tab)||tab==='new-dm'))throw Object.assign(Error(),{code:'dm_only'});

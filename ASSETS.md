@@ -13,6 +13,7 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 
 | Date | File | Where | Note |
 | --- | --- | --- | --- |
+| 2026-12-11 | `assets/folk/*-storm-portrait-v1-*.webp` and six gallery sets | The Year of the Storm NPC entries and Campaigns cards | Approved originals for the public roster and Rovan Ashkar. The Atlas uses responsive 480, 960 and 1536 pixel variants and bilingual captions. |
 | 2026-12-07 | `assets/folk/amarise-vellune-terrace-{480,960,1536}.webp` | Amarise Vellune's gallery ("Under the Goldwind awning") | Approved illustration from the November branch `codex/amarise-terrace-art` (PR #2), brought over unchanged by Flare. |
 | 2026-12-07 | `assets/powers/house-alastor-heraldry-recovered-v1-{480,960,1536}.webp` | House Alastor's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Twin Tear-Rose Gonfalons at Rose House.png”). Matches the entry's Sigil fact. |
 | 2026-12-07 | `assets/powers/house-vanris-heraldry-recovered-v1-{480,960,1536}.webp` | House Vanris's main illustration | Recovered approved heraldry, from Nova's `Kalvatar_Heraldry_Recovery.zip` (original: “Stormguard Hold’s Coiled Serpent Banner.png”). Matches the entry's Sigil fact. |

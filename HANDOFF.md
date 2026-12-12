@@ -1,5 +1,19 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-11, Nova — Year of the Storm portraits
+
+- The 15 public Storm NPC entries and Rovan Ashkar now have their approved
+  cover art in `assets/folk/`. Six gallery illustrations retain the selected
+  variants for Renna, the twins, Old Harl and Dace, and Ser Lucan Pomfrey.
+- The portrait placements and EN/ES captions are in `app.js`, using the
+  current public IDs `elara`, `tavi` and `edrin`. The EN/ES share pages use
+  the same artwork. The entry prose and facts come from the Atlas.
+- The Campaigns client resolves the portraits through the existing published
+  NPC records and their Atlas links, with Storm name fallbacks for old records.
+  The saved campaign notes and the list of characters revealed to readers
+  stay under the DM's control.
+
+
 ## 2026-12-11 (late night), Flare — the voice pass; the Library retold; Hellion's sentence made secret
 
 - **Kafeii's standing word:** everything in the atlas should read as if a best-selling author wrote it. He approved the sample and chose to go in batches.
