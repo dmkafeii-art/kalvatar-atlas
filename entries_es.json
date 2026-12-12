@@ -27668,21 +27668,22 @@
  },
  "reinhardt-holst": {
   "subtitle": "Las armas de Corina, su propio rumbo",
-  "summary": "El Cazador de Rango Oro más joven de la historia, que juró ahogar a todos los piratas del archipiélago.",
+  "summary": "El Cazador de Oro más joven de la historia, desheredado a los catorce años, con la espada de su hermana muerta y una chaqueta de la Armada teñida de negro por ella, y jurado a ahogar a cada pirata del archipiélago. Es más frío de lo que le gusta a la mayoría, y más gracioso de lo que casi nadie espera.",
   "sections": [
    {
     "title": "Aspecto",
     "paragraphs": [
-     "Un joven de una belleza llamativa, alto e imponente, con el pelo negro desordenado hasta los hombros enmarcando unos rasgos afilados y cincelados, y la piel pálida. Sus ojos azul eléctrico tienen una mirada fría y despiadada. Casi nunca se lo ve sin su chaqueta reforzada de oficial naval: antes del azul profundo de la Armada, ahora teñida de negro en luto por su hermana, llevada con el cuello alto levantado. La espada de su hermana le cuelga de la cadera y la pistola de ella va en su cinturón."
+     "Un joven de una belleza llamativa, alto e imponente, con el pelo negro hasta los hombros y despeinado enmarcando unas facciones afiladas y una piel pálida. Sus ojos son de un azul eléctrico, y la mirada que sale de ellos es tan fría que se sabe de gente que se ha revisado los bolsillos.",
+     "Casi nunca se le ve sin su chaqueta reforzada de oficial naval. Fue del azul hondo de la Armada. La tiñó de negro de luto por su hermana, y lleva el cuello alto levantado, como contra un viento que solo él siente. La espada de ella cuelga de su cadera y la pistola de ella va en su cinturón, y él las lleva como otros hombres llevan un apellido."
     ]
    },
    {
     "title": "Antecedentes",
     "paragraphs": [
-     "Reinhardt nació en la antigua y prestigiosa Casa Holst, y creció cargando sobre los hombros el peso de su larga tradición militar en la Armada. Los Holst mantienen lazos cercanos con su rama del continente de Assios, y comparten noticias y recursos a través del estrecho. Niño prodigio, Reinhardt entró a la Armada a los diez años, el año después de las [[Fauces del Kraken|Kraken's Maw]], y mostró una aptitud asombrosa para el combate marítimo y la organización. También estudió las artes arcanas con un mago de renombre, y esa mezcla de destreza marcial y mágica lo volvió una fuerza formidable.",
-     "Su hermana, Corina Holst, era una capitana respetada de la Armada y mandaba el *[[Serafín del Mar|Sea Seraph]]*. Se la conocía por su entrega a su tripulación y por su brillantez táctica, que muchas veces llevaba a su barco a la victoria contra probabilidades imposibles, y era la inspiración de Reinhardt. En el 170 EC, Corina y su tripulación enfrentaron a una enorme flota pirata que perseguía un convoy de cruceros de refugiados. Superados en número por mucho, sostuvieron la línea el tiempo suficiente para que los refugiados escaparan, a costa de sus propias vidas. La leyenda de su última resistencia se ha extendido desde entonces por todo el archipiélago.",
-     "A los catorce años, el mundo de Reinhardt se hizo pedazos. Decidido a vengar a su hermana, exigió un rango y un barco para cazar a los piratas responsables, pero sus superiores se negaron, alegando su edad y su falta de confianza en él. Entonces recurrió a su familia, pero esta consideró la venganza una causa perdida y se negó a apoyarlo. Movido por la frustración, Reinhardt juntó a sus camaradas más leales y persiguió a los piratas por su cuenta. Ese acto de desafío llevó a que la Casa Holst lo desheredara por insubordinación.",
-     "Sintiéndose abandonado y traicionado, Reinhardt encontró refugio entre los Cazadores, una organización que antes había desaprobado. Subió de rango con una velocidad que asusta, y a los diecinueve es el Cazador de Rango Oro más joven de la historia de la organización, ahora el 17.º en popularidad. Hoy es una figura temida, con un empeño implacable por erradicar a todos los piratas del Archipiélago de Kalvatar."
+     "Reinhardt nació en la antigua y prestigiosa Casa Holst, y creció con el peso de su larga tradición en la Armada sobre los hombros; los Holst mantienen lazos estrechos con su rama de Assios, y comparten noticias y recursos a través del estrecho. Fue un prodigio. Entró a la Armada a los diez años, el año después de las Fauces del Kraken, y mostró un talento asombroso para el combate marítimo y la organización. Además estudió las artes arcanas con un mago renombrado, y la mezcla de acero y hechizo lo volvió formidable muy joven.",
+     "Su hermana, Corina Holst, era una respetada capitana de la Armada que comandaba el Serafín del Mar, conocida por su entrega a su tripulación y por una brillantez táctica que ganaba contra probabilidades imposibles. Era su inspiración. En el 170 EC, Corina y su tripulación enfrentaron una enorme flota pirata que perseguía un convoy de cruceros de refugiados. Muy superados en número, sostuvieron la línea el tiempo suficiente para que los refugiados escaparan, y lo pagaron con la vida. La leyenda de su última resistencia ha recorrido el archipiélago de punta a punta desde entonces.",
+     "A los catorce años, su mundo se rompió. Exigió un rango y un barco para cazar a los piratas responsables, y sus superiores se lo negaron, alegando su edad y su falta de confianza en él. Fue con su familia, y su familia le dijo que la venganza era una causa perdida. Así que reunió a sus compañeros más leales y salió tras los piratas por su cuenta, y la Casa Holst lo desheredó por insubordinación.",
+     "Abandonado y traicionado, encontró refugio entre los Cazadores, una orden a la que alguna vez había mirado por encima del hombro. Subió por sus rangos con una velocidad que asustaba. A los diecinueve años es el Cazador de Oro más joven de su historia, decimoséptimo en popularidad, un nombre temido, y un hombre con un solo propósito implacable: librar al archipiélago de Kalvatar de cada pirata que haya en él."
     ]
    },
    {
@@ -27710,8 +27711,8 @@
    {
     "title": "Personalidad",
     "paragraphs": [
-     "Reinhardt es frío y calculador, con poca empatía por sus enemigos. Es implacable y despiadado contra piratas y saqueadores, movido por su deseo de venganza, y no tiene paciencia con la debilidad ni con la traición. Debajo de su exterior endurecido es leal y protector con sus camaradas, y espera de ellos la misma entrega. Su resentimiento hacia su familia alimenta su persecución, y lo vuelve a la vez temido y respetado entre los Cazadores.",
-     "El relato de *Una [[Gala de Pleno Verano|Midsummer Gala]]* muestra el ingenio que hay debajo de esa fama fría. Reinhardt le contesta la condescendencia a un anfitrión con una reverencia que dura demasiado, hace chistes macabros con Hyacinth, y se da cuenta cuando la multitud se le ha vuelto demasiado a ella. Puede ser paciente y cuidadoso con alguien angustiado sin dejar de estar muy atento a la sala a su alrededor."
+     "Reinhardt es frío y calculador, y tiene muy poca empatía por sus enemigos. Contra piratas y saqueadores es implacable hasta la crueldad, movido por su necesidad de venganza, y no tiene ninguna paciencia con la debilidad ni con la traición. Bajo la superficie endurecida es leal y ferozmente protector con sus compañeros, y espera la misma entrega de vuelta. El resentimiento contra su familia arde sin parar debajo de todo, como una brasa en un fuego cubierto, y eso lo vuelve temido y respetado entre los Cazadores.",
+     "El relato de la gala de pleno verano muestra lo que vive bajo esa fama fría: un ingenio seco y rápido. Respondió a la condescendencia de un anfitrión con una reverencia sostenida un latido de más, intercambió chistes de patíbulo con Hyacinth Alastor y notó, desde el otro lado de un salón lleno, el momento exacto en que la multitud se volvió demasiado para ella. Puede ser paciente y cuidadoso con alguien angustiado sin dejar de tener presente cada puerta de la sala."
     ]
    },
    {
@@ -27725,16 +27726,16 @@
    {
     "title": "En Kalvatar",
     "paragraphs": [
-     "Reinhardt es el [[Cazador de Oro|Gold Hunter]] más joven; [[Raya de Plata|Silver Stingray]] es la ex pirata que subió a Oro en tiempo récord. Son méritos distintos, y un par de reputaciones difícil de llevar dentro de una sola orden.",
-     "Corina murió en el 170 EC, cinco años después de las Fauces del Kraken. Reinhardt tenía nueve años en la batalla, entró a la Armada a los diez, en el 166 EC, y tenía catorce cuando la perdió."
+     "Reinhardt es el Oro más joven de la historia de los Cazadores; Raya de Plata es el ex pirata que llegó a Oro en tiempo récord. Son títulos muy distintos, y un par de reputaciones difícil de cargar para una sola orden, sobre todo cuando están en la misma sala.",
+     "Corina murió en el 170 EC, cinco años después de las Fauces del Kraken. Reinhardt tenía nueve años en la batalla, entró a la Armada a los diez en el 166 EC, y tenía catorce cuando la perdió. Desde entonces pelea la misma guerra, y todavía no ha descubierto cómo termina."
     ]
    },
    {
     "title": "Una Gala de Pleno Verano",
     "paragraphs": [
-     "En la mascarada de pleno verano del señor Mortimer Vanris, Reinhardt trabaja como seguridad pagada a bordo del [[Pabellón Flotante|Floating Pavilion]], frente a [[Ventoro|Goldwind]], contratado tanto para que lo vean en una puerta de los Vanris como para cuidarla. El relato lo sigue a través de un desaire público, una presentación improvisada a Hyacinth Alastor y una conversación más tranquila en el jardín. Las armas de su hermana y su chaqueta de la Armada teñida de negro siguen con él incluso en el salón de baile.",
-     "Antes de la medianoche, el capitán Renzo Marwe, de los Rayos Azules, una compañía de mercenarios del sur, se le presenta y le aconseja que siga cazando en el norte. Durante el brindis desaparece del estudio del señor Mortimer un registro del comercio de los Vanris en el sur. Reinhardt acepta el contrato para encontrarlo, y le corrige el nombre a la dama Cassandra: él es Reinhardt, y los Holst tacharon el resto.",
-     "Su barco, la Ira de la Retribución, está en el astillero dos semanas después de su pelea con el barco negro. Al amanecer, Hyacinth se lo pide. Él tiene una oficina en el puerto de Ventoro."
+     "En la mascarada de pleno verano del señor Mortimer Vanris, Reinhardt trabajó como seguridad pagada a bordo del Pabellón Flotante, frente a Ventoro, contratado tanto para que lo vieran en una puerta de los Vanris como para cuidarla. El relato lo sigue a través de un desaire público, una presentación improvisada con Hyacinth Alastor y una conversación más tranquila en el jardín. Las armas de su hermana y su chaqueta de la Armada teñida de negro fueron con él hasta el salón de baile.",
+     "Antes de la medianoche, el capitán Renzo Marwe, de los Rayos Azules, una compañía de mercenarios del sur, se le presentó y le aconsejó, con toda amabilidad, que siguiera cazando en el norte. Durante el brindis desapareció del estudio del señor Mortimer un registro del comercio de los Vanris en el sur. Reinhardt aceptó el contrato para encontrarlo, y corrigió a la Dama Cassandra sobre su nombre: es Reinhardt, y los Holst tacharon el resto.",
+     "Su barco, la Ira de la Retribución, está dos semanas en el astillero después de su pelea con el barco negro. Al amanecer, Hyacinth se lo pidió. Él tiene una oficina en el puerto de Ventoro, y casi todo el mundo escupe antes de indicarte dónde queda."
     ]
    },
    {
@@ -47551,7 +47552,7 @@
    "Dama Rosa"
   ],
   "subtitle": "No se arrodillan ante ella, todavía",
-  "summary": "Heredera de la Casa de la Rosa, duelista ocultista y la invitada más difícil de conseguir en cualquier fiesta del Corazón: una joven que sabe que el mundo todavía no se arrodilla ante ella.",
+  "summary": "Heredera de la Casa de la Rosa, duelista ocultista y la invitada más rara de cualquier fiesta del Corazón: una joven que sabe exactamente cuánta de la deferencia del mundo le pertenece a su apellido, y piensa ganarse el resto. No se arrodillan ante ella. Todavía.",
   "epigraph": {
    "quote": "No se arrodillan ante mí... todavía.",
    "by": "Hyacinth Alastor"
@@ -47622,17 +47623,18 @@
    {
     "title": "Aspecto",
     "paragraphs": [
-     "Una tiflin excepcionalmente hermosa, alta y delgada, de complexión atlética y piel suave color rosa bebé. Tiene las orejas puntiagudas. Unos cuernitos color lavanda le salen de la frente, y su largo pelo rosa va peinado en una cola de caballo elaborada, con broches y trenzas. Sus ojos hacen juego con sus cuernos, enmarcados por puntitos rojos y pestañas claras y espesas. Su mirada suele ser severa o un poco fastidiada, y solo se suaviza cuando algo la cautiva de verdad. Viste túnicas ajustadas en el rosa y el carmesí hondo de su casa, bordadas con símbolos arcanos, bajo su posesión más preciada: una capa tejida de encantamiento cubierta de cien mariposas que aletean a cada paso. Su espada delgada arrastra un velo fino de sombra.",
-     "Mide cerca de 1.80 m, y su delgada cola rosa dice lo que su cara calla: se mece cuando algo le gusta y se queda inmóvil cuando escucha con atención. En los eventos de sociedad lleva una máscara de mariposa que no oculta nada, ni pretende hacerlo. Se supone que todos sepan exactamente quién está detrás."
+     "Es excepcionalmente hermosa, lo sabe y no pierde el tiempo fingiendo lo contrario. Es una tiflin alta y esbelta, de cuerpo de atleta y piel del rosa suave de la cara interna de una concha; mide cerca de 1.80 m y nunca en su vida se ha encorvado para que otro se sienta más alto. Tiene las orejas puntiagudas. Dos pequeños cuernos lavanda se alzan de su frente, y su largo cabello rosa va en una cola elaborada de trenzas y broches que le lleva una tarde a dos personas y que, de algún modo, sobrevive a cualquier cosa.",
+     "Sus ojos son del color de sus cuernos, enmarcados por puntitos rojos y pestañas claras y espesas. Su expresión de siempre es severa, o un poco fastidiada, como si la sala la hubiera decepcionado levemente; solo se ablanda cuando algo la cautiva de verdad, y quienes la han visto ablandarse suelen pasar un buen rato después intentando que vuelva a pasar. Viste túnicas ajustadas en el rosa y el carmesí hondo de su casa, bordadas con símbolos arcanos, bajo su posesión más querida: una capa tejida de hechizo cubierta de cien mariposas que abren y cierran las alas a cada paso. Su espada delgada deja un velo fino de sombra, como el humo de una vela recién apagada.",
+     "Su delgada cola rosa dice todo lo que su cara se calla. Se mece cuando está contenta, y se queda perfectamente quieta cuando escucha con atención. En los eventos sociales usa una máscara de mariposa, que no esconde nada y no pretende hacerlo. Todo el mundo en la sala debe saber exactamente quién está detrás."
     ]
    },
    {
     "title": "Antecedentes",
     "paragraphs": [
-     "Hyacinth se crió como la heredera adorada de la Casa Alastor, atendida por una docena de sirvientes y educada por su propia familia, Valthor y Nemeia Alastor. Después de su nacimiento, su madre, la Dama Xanthea, plantó miles de flores rosas cuidadas con esmero alrededor de la finca, y los jardines de la Casa de la Rosa se volvieron un punto de referencia del [[Corazón|Heartland]].",
-     "Aprendió los términos del pacto de la casa como ningún Alastor en generaciones. Como todo niño Alastor, empezó a estudiarlos con Valthor a los diez años, y su abuelo, el señor Zephyros, la nombró su heredera por encima de su propia madre. Nemeia, la alquimista de la casa, camina con ella por los pasillos de la [[Universidad|University]], cosa que no es ningún secreto, piense lo que piense el señor Vanris.",
-     "Su educación juntó el saber, lo oculto y la esgrima. Su padre, Ser Merrick, un renombrado Caballero de la Rosa Pálida que entró a la casa por matrimonio, estaba encantado con su interés por la espada, y su orgullo se volvió inquietud cuando las sombras empezaron a juntarse alrededor de la espada de ella. Sus cuernos color lavanda son los de él. De niña le robó uno de sus saurianos preferidos y anduvo tres días montada en él con tal de no sentarse a oír una sola charla sobre Vanris y Holst.",
-     "Ha recibido deferencia toda la vida, y sabe cuánta de ella se le debe a su nacimiento y no a sus logros. Fuera de la finca quiere hacer suyo ese respeto heredado. Agari, la sirvienta y emisaria tiflin de la casa y su amiga más cercana, es la persona ante la que no tiene que actuar."
+     "Hyacinth creció como la heredera consentida de la Casa Alastor, atendida por una docena de sirvientes y educada por su propia familia, Valthor y Nemeia Alastor. Cuando nació, su madre, la Dama Xanthea, plantó miles de flores rosas cuidadas con esmero alrededor de la finca, y los jardines de la Casa de la Rosa se volvieron un emblema del Corazón. Es mucho crecer dentro de un jardín plantado para ti. Nunca ha estado del todo segura de si agradecerlo o salir corriendo.",
+     "Como todo niño Alastor, empezó a aprender los términos del pacto de la casa con Valthor a los diez años, y los tomó como ningún Alastor en generaciones. Su abuelo, el señor Zephyros, la nombró su heredera por encima de su propia madre. Nemeia, la alquimista de la casa, camina con ella por los pasillos de la Universidad, cosa que no es secreto para nadie, piense lo que piense el señor Vanris.",
+     "Su educación unió el saber, lo oculto y la espada. Su padre, Ser Merrick, un renombrado Caballero de la Rosa Pálida que entró a la casa por matrimonio, se deleitaba con su amor por la espada, y vio ese deleite volverse inquietud cuando las sombras empezaron a juntarse alrededor de su hoja. Sus cuernos lavanda son de él. De niña le robó uno de sus saurios preferidos y lo montó tres días seguidos antes que sentarse a escuchar una sola charla sobre los Vanris y los Holst, y él nunca ha decidido del todo si estuvo más enojado o más orgulloso.",
+     "Ha recibido deferencia toda la vida, y sabe con exactitud cuánta le corresponde a su nacimiento y qué poca a cualquier cosa que ella haya hecho. Fuera de la finca piensa volver suyo ese respeto heredado. Solo con Agari, la sirvienta y emisaria tiflin de la casa y su mejor amiga, deja la actuación a un lado, como quien se quita una capa pesada al final de una noche larga."
     ]
    },
    {
@@ -47661,9 +47663,9 @@
    {
     "title": "Personalidad",
     "paragraphs": [
-     "Hyacinth creció atendida por una docena de sirvientes y tiene poca práctica en ceder. Sabe exactamente cuánto de su influencia viene de su apellido, incluso cuando lo usa para salirse con la suya. En compañía, puede coquetear mientras le toma la medida a alguien, y va a desafiar a su familia si sus planes se cruzan con los de ella. Con Agari, que sirve a la casa, puede dejar de actuar.",
-     "La buena comida, la música y un jardín sin público pueden llamarle la atención tanto como la intriga de la corte. En la gala de pleno verano escucha con atención a las mujeres que los otros invitados descartan como chismosas, le molesta que la acorralen pretendientes que no quiere, y encuentra lugar para las bromas y la curiosidad cuando puede elegir su propia compañía. Su impaciencia con la ceremonia no le impide saber exactamente cómo usarla.",
-     "Tiene un ingenio rápido y seco, y casi nunca perdona un desaire. Tampoco suele castigarlo en público: el pretendiente que insiste demasiado descubre que la suerte se le vuelve chica y agria por unas semanas, y nadie puede probar nada. Lo único que no puede hacer es mentirle a su familia. Conocen demasiado bien sus mentiras, y ella sabe lo que la casa hace con los traidores."
+     "Hyacinth creció con una docena de sirvientes y ha tenido muy poca práctica en ceder. Sabe exactamente cuánto de su influencia viene de su apellido, incluso mientras lo usa para salirse con la suya, y no está por encima de usarlo. Puede coquetear con alguien y medirlo en el mismo respiro, y desafía a su propia familia sin parpadear si sus planes se cruzan con los de ella.",
+     "Lo que sorprende a la gente es lo poco grandioso que tiene lo que ama. La buena comida, la música, un jardín sin nadie más: esas cosas pueden capturar su atención tan del todo como cualquier intriga de la corte. En la gala de pleno verano escuchó, con atención y con interés verdadero, a las mujeres que los demás invitados despreciaban por chismosas, y tuvo razón en hacerlo. Le molesta que la rodeen pretendientes que no eligió. Con la compañía que sí elige es curiosa, burlona y mucho más cálida que su fama. Su impaciencia con la ceremonia nunca le ha impedido saber exactamente cómo usarla.",
+     "Su ingenio es rápido y seco, y casi nunca perdona un desaire. Casi nunca lo castiga en público. Un pretendiente que insiste de más simplemente descubre que su suerte se vuelve pequeña y agria durante unas semanas, y nadie puede probar nada, y nadie se atrevería a intentarlo. Lo único que no puede hacer es mentirle a su familia. Conocen demasiado bien sus mentiras, y ella sabe lo que hace la casa con los traidores."
     ]
    },
    {
@@ -47679,31 +47681,30 @@
    {
     "title": "En Kalvatar",
     "paragraphs": [
-     "La Casa de la Rosa es una de los [[Cinco|the Five]]. Sus colores, el rosa y el carmesí hondo, y su emblema de la rosa negra hacen que la lealtad de Hyacinth se lea de inmediato.",
-     "El lema de la familia es “[[Todo poder tiene un precio|All Power Has a Price]]”. Su ambición propia es ganarse el respeto que siempre recibió por nacimiento. Su tensión con Reinhardt Holst ya es parte de lo que las islas cuentan de las casas.",
-     "Como heredera es una pieza en dos juegos, le guste o no: la Casa de la Rosa sostiene el equilibrio frente al señor Kastan Vol Kaern, que quiere unir las islas bajo su mando, y libra una guerra fría de secretos con la Casa [[Espinaplata|Silverthorn]]."
+     "La Casa de la Rosa es una de los Cinco. Sus colores, el rosa y el carmesí hondo, y su emblema de la rosa negra hacen que la lealtad de Hyacinth se lea desde el otro lado de cualquier salón de baile, y su lema, *Todo poder tiene un precio*, es uno que lleva leyendo en los márgenes de su propia vida desde niña. Su ambición es ganarse el respeto que siempre le han dado. Su tensión con Reinhardt Holst ya es parte de lo que las islas dicen de las casas, les guste o no a los dos.",
+     "Como heredera es una pieza en dos juegos, y lo sabe. La Casa de la Rosa sostiene el equilibrio frente al señor Kastan Vol Kaern, que quiere unir las islas bajo su mando, y libra una guerra fría de secretos con la Casa Espinaplata. En los dos juegos, ella piensa ser la jugadora y no la pieza."
     ]
    },
    {
     "title": "Una Gala de Pleno Verano",
     "paragraphs": [
-     "En la mascarada de pleno verano del señor Mortimer Vanris, a bordo del [[Pabellón Flotante|Floating Pavilion]], Hyacinth llega sin anunciarse, con una máscara de mariposa entre pétalos rosas que flotan, a comer, beber y escuchar. Los anfitriones aprecian mucho que aparezca la Dama Rosa, porque lo hace muy pocas veces. Obliga al señor Mortimer a presentarle como se debe al [[Cazador|Hunter]] Reinhardt Holst, maldice a los pretendientes que la acorralan y se escabulle descalza al jardín, donde la conversación se vuelve algo que ninguno de los dos había planeado.",
-     "A lo largo de la noche oye al señor Mortimer presumir del comercio de los Vanris con la Krysta del sur, y decide verlo por sí misma. El capitán Renzo Marwe, de los Rayos Azules, una compañía de mercenarios del sur, se le presenta y le aconseja quedarse en casa. Durante el brindis desaparece del estudio del señor Mortimer un registro del comercio de los Vanris, y nadie sabe decirle si su propia casa aparece en él.",
-     "Al amanecer le pide a Reinhardt su barco, pone sus términos a la manera de los Alastor, leídos en voz alta de principio a fin, y llega a su casa antes de que salga el sol."
+     "En la mascarada de pleno verano del señor Mortimer Vanris, a bordo del Pabellón Flotante, Hyacinth llegó sin anunciarse, con una máscara de mariposa, entre pétalos rosas que flotaban, a comer, beber y escuchar. Los anfitriones aprecian que aparezca la Dama Rosa justamente porque lo hace muy pocas veces. Obligó al señor Mortimer a presentarle como se debe al Cazador Reinhardt Holst, maldijo a los pretendientes que la rodeaban y se escapó descalza al jardín, donde la conversación se volvió algo que ninguno de los dos había planeado.",
+     "A lo largo de la noche oyó al señor Mortimer presumir del comercio de los Vanris con la Krysta del sur, y decidió verlo por sí misma. El capitán Renzo Marwe, de los Rayos Azules, una compañía de mercenarios del sur, se le presentó y le aconsejó, con mucha amabilidad, quedarse en casa. Durante el brindis desapareció del estudio del señor Mortimer un registro del comercio de los Vanris, y nadie supo decirle si su propia casa estaba en él.",
+     "Al amanecer le pidió a Reinhardt su barco, puso sus términos a la manera de los Alastor, leídos en voz alta de principio a fin, y llegó a su casa antes de que saliera el sol, con el peinado perfecto. Por supuesto."
     ]
    },
    {
     "title": "Los dientespadas rosados",
     "paragraphs": [
-     "La Casa de la Rosa tiene la colección de saurianos más decadente del archipiélago, y Hyacinth la tiene en sus colores. Una jauría pareja de dientespadas de escamas rosadas, una variedad rara acentuada con alquimia y obscenamente cara, camina a su lado como joyería viva. Son el credo de los Alastor hecho carne: cosas letales vueltas hermosas. La sociedad de Ventoro las envidia, y se mantiene bien lejos de ellas.",
+     "La Casa de la Rosa tiene la colección de saurios más decadente del archipiélago, y Hyacinth tiene su parte en sus colores. Una jauría pareja de dientespadas de escamas rosadas, una variedad rara acentuada con alquimia y obscenamente cara, camina a su lado como joyería viva. Son el credo de los Alastor hecho carne: cosas letales vueltas hermosas. La sociedad de Ventoro los envidia, y se mantiene bien lejos de su camino.",
      "Los dientespadas son el mensaje que le manda al mundo. Dalia, la gran lomogreda rosa, es la que guarda para sí misma."
     ]
    },
    {
     "title": "Vesna, su cantocresta preferida",
     "paragraphs": [
-     "Vesna, la apreciada cantocresta rosa y blanca de Hyacinth, fue un regalo de cumpleaños. Hyacinth le dice con cariño “Wunwun”, el nombre de niña que usaba para las cantocrestas imitando sus llamados. El nombre se le quedó, una pequeña huella de la niña que hay debajo de la heredera de la Casa de la Rosa. Montar a Vesna le saca un placer más callado, y la expresión se le suaviza cuando la montura se asienta en su paso de carrera.",
-     "Dalia, la gran lomogreda rosa de su colección de animales, sigue siendo la que más adora. Vesna es la montura con la que sale a cabalgar."
+     "Vesna, su cantocresta rosa y blanca, fue un regalo de cumpleaños. Hyacinth la llama “Wunwun”, el nombre que les decía a las cantocrestas cuando era muy pequeña, imitando su llamado, y se le quedó: una pequeña huella de la niña que hay bajo la heredera de la Casa de la Rosa, y que nunca ha aceptado del todo irse. Sobre el lomo de Vesna, cuando la cantocresta encuentra su trote largo, algo en la cara de Hyacinth se vuelve quieto y suave, y los mozos de cuadra han aprendido a no comentarlo.",
+     "Dalia, la gran lomogreda rosa de su colección, sigue siendo la que más adora. Vesna es la que monta para salir."
     ]
    },
    {
@@ -54974,7 +54975,7 @@
    "Raya de Plata"
   ],
   "subtitle": "Saber cuándo hablar, actuar y huir",
-  "summary": "Ex pirata, charlatán y falsificador, y Cazador de Rango Oro en tiempo récord.",
+  "summary": "Ex pirata, charlatán, falsificador, cocinero, navegante y Cazador de Oro en tiempo récord: un alto elfo que se mete en problemas hablando, sale de ellos hablando y se guarda su verdadero nombre. Para las islas, es simplemente Plata.",
   "epigraph": {
    "quote": "Uno tiene que saber cuándo hablar, cuándo actuar... y cuándo huir.",
    "by": "Raya de Plata"
@@ -55001,14 +55002,15 @@
    {
     "title": "Aspecto",
     "paragraphs": [
-     "Un alto elfo de pelo largo y plateado, de aspecto demacrado y a la vez regio. Tiene cicatrices a lo largo del cuello, los brazos y el cuerpo. Sus brazos y piernas largos son ágiles y diestros, aunque es más bajo de lo que debería ser un elfo de su clase. Varios aretes y perforaciones le recorren las largas orejas. Sus ojos son de un violeta hondo y penetrante que se vuelve ámbar cuando canaliza magia. Lleva un tricornio, una levita, y una capa y unas botas de corte élfico, con un estoque bañado en plata a la cadera."
+     "Un alto elfo de largo cabello plateado, de algún modo demacrado y regio a la vez, como una corona que han empeñado y recuperado varias veces. Tiene cicatrices en el cuello, los brazos y el cuerpo. Sus miembros largos son ágiles y diestros, aunque es más bajo de lo que debería ser un elfo de su clase, cosa que te discutirá largamente si cometes la tontería de mencionarla. Aretes y perforaciones le recorren las orejas largas.",
+     "Sus ojos son de un violeta hondo y penetrante que se vuelve ámbar cuando canaliza magia. Lleva tricornio, levita, y capa y botas de corte élfico, y una ropera recubierta de plata a la cadera, con el aire de un hombre que nunca en su vida se ha sorprendido de nada, y quiere que lo sepas."
     ]
    },
    {
     "title": "Antecedentes",
     "paragraphs": [
-     "Venido de más allá del Archipiélago de Kalvatar, Plata cruzó el estrecho y se abrió camino por la Frontera, uniéndose a mercaderes ambulantes y yendo de puerto en puerto. Ahí aprendió su primera lección: la moneda más valiosa es que la gente te deba favores. Pero eso es un arma de doble filo, porque ponerse del lado equivocado de alguien puede ser un desastre, y así aprendió su segunda lección: los rencores pueden durar más de lo que te imaginas.",
-     "Le tendieron una trampa y lo mandaron a prisión, y solo por suerte escapó, con la ayuda de una tripulación pirata. Durante su tiempo entre ellos se ganó el sustento como cocinero y navegante, oficios que nunca perdió. Estando prófugo, le ofrecieron una salida que los Cazadores casi nunca conceden: unirse a sus filas y enmendar sus faltas, o colgar si fallaba la admisión. Después de pruebas que demostraron lo que valía, subió a Rango Oro en tiempo récord. Su verdadero nombre sigue siendo solo suyo; para el archipiélago, es simplemente Plata."
+     "Llegó de más allá del archipiélago, cruzando el estrecho y atravesando la Frontera, viajando con mercaderes de puerto en puerto. Ahí aprendió su primera lección: la moneda más valiosa del mundo es la gente que te debe favores. Es una moneda de doble filo, porque ponerte del lado equivocado de alguien puede arruinarte, y así aprendió poco después su segunda lección: un rencor puede durar más de lo que creerías.",
+     "Lo incriminaron y lo mandaron a prisión, y escapó solo por suerte, con la ayuda de una tripulación pirata. Entre ellos se ganó el pan como cocinero y navegante, y nunca perdió ninguno de los dos oficios. Mientras huía, los Cazadores le ofrecieron algo que casi nunca le ofrecen a nadie: unirse, y reparar lo que había hecho mal, o colgar si fallaba la admisión. Superó pruebas que demostraron lo que valía, y llegó a Oro en tiempo récord. Su verdadero nombre sigue siendo suyo. Para el archipiélago es simplemente Plata."
     ]
    },
    {
@@ -55041,7 +55043,7 @@
    {
     "title": "Personalidad",
     "paragraphs": [
-     "Plata siempre está hablando para meterse y salirse de los problemas, para conseguir lo que quiere y cumplir la ambición de su vida; en sus manos, las palabras cortan más hondo que las espadas. Es de lo más egoísta y narcisista que hay, y si las cosas se ponen feas no lo va a pensar dos veces antes de saltar del barco y dejarte a tu suerte. Pero si le caes bien, va a intentar arreglar las cosas... algún día."
+     "Plata vive metiéndose en problemas y sacándose de ellos a pura palabra para conseguir lo que quiere, y en sus manos las palabras cortan más hondo que cualquier espada. Es tan egoísta y narcisista como el que más, y si las cosas se ponen feas no lo pensará dos veces antes de saltar del barco y dejarte a tu suerte, quizá con un saludo alegre. Pero si le caes bien, intentará arreglar las cosas. Eventualmente. Por ahí cerca del final."
     ]
    },
    {
@@ -55062,8 +55064,7 @@
    {
     "title": "En Kalvatar",
     "paragraphs": [
-     "La admisión de Plata en los Cazadores fue un caso excepcional. Se ganó el paso en sus pruebas y llegó a Oro en tiempo récord.",
-     "Cocinero, navegante y conseguidor de documentos además de esgrimista, trae a una misma cubierta las costumbres de varias vidas. Su verdadero nombre no es parte de su presentación pública."
+     "La admisión de Plata en los Cazadores fue un caso excepcional, y se la ganó por las malas, pasando por sus pruebas, antes de llegar a Oro en tiempo récord. Cocinero, navegante y conseguidor de documentos además de duelista, lleva los hábitos de varias vidas a la misma cubierta, y nadie está nunca del todo seguro de cuál de ellas está hablando. Su verdadero nombre no forma parte de la presentación."
     ]
    }
   ],
