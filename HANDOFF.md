@@ -12,7 +12,8 @@
 - **The Library, retold** (library: `07_Tools/tales/`, `tales_rewrite_patch.py`; the old texts are whole in `07_Tools/tales/originals/`):
   - *The Battle of the Kraken's Maw* (4,563 words): epic and emotional, with the volunteer fleet at its heart;
   - *A Midsummer Gala* (13,380 words): the same night, people and clues, with the flirting subtle and Hyacinth's kiss impatient and furious with herself.
-  - Next: *Between Shadows and Ice* and a polish of the two Hellion tales.
+  - *Between Shadows and Ice* (17,432 words): Kafeii's five chapters polished line by line, with the same events, dialogue and order.
+  - The two Hellion tales were written this week in the same voice and are left as they are.
 - **Hellion and Vaelmont:** their public pages now hold only what the islands can see and what the scholar-quarter says. The sentence, the capture and the debt are Game Master's secrets (EN and ES). Light and wind always favor him. *A Minor Inconvenience* no longer says the University is three hundred years old.
 
 ## 2026-12-11 (night), Flare — A Minor Inconvenience; Hellion only distracted; his final numbers
