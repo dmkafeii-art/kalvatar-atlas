@@ -49251,7 +49251,7 @@
  },
  "hellion-veyr": {
   "subtitle": "Una corrección bajo sentencia",
-  "summary": "Un ser extraplanar que alguna vez cruzaba entre realidades corrigiendo lo que juzgaba roto. La Égida de las Siete Sentencias selló casi todo su poder y nada de su majestad, y ahora el hombre más hermoso de Ventoro parte leña y carga baúles para pagar una deuda calculada contra mundos enteros. Los eruditos de la Universidad clasifican su antiguo poder como equivalente a un Angelus, no porque sea uno de los Angelus de Kalvatar, sino porque necesitaban una escala.",
+  "summary": "El hombre más hermoso de Ventoro parte leña por cuatro Olas, y discute si intentas pagarle cinco. Lleva siete sellos de metal oscuro en la garganta, la Universidad lo tiene en sus libros y el barrio de los estudiosos nunca se ha puesto de acuerdo sobre qué es. La palabra de los eruditos es equivalente a un Angelus: no porque sea uno de los Angelus de Kalvatar, sino porque necesitaban una escala.",
   "epigraph": {
    "quote": "No soy mortal. La Égida simplemente insiste en que practique.",
    "by": "Hellion Veyr"
@@ -49259,11 +49259,11 @@
   "facts": [
    [
     "Naturaleza",
-    "extraplanar; origen desconocido en Kalvatar"
+    "desconocida; la [[Universidad|University]] no lo dice"
    ],
    [
-    "Designación universitaria",
-    "equivalente a un Angelus (medida de poder, no especie)"
+    "La palabra de los eruditos",
+    "equivalente a un Angelus (una medida, insisten, no una especie)"
    ],
    [
     "Aparenta",
@@ -49274,20 +49274,16 @@
     "dorados, y sin prisa"
    ],
    [
-    "Atado por",
-    "la Égida de las Siete Sentencias, siete sellos de metal oscuro en la garganta"
+    "En la garganta",
+    "siete sellos de metal oscuro"
    ],
    [
-    "Capturado tras",
-    "un plan de contención de siete años"
+    "Bajo la custodia de",
+    "el Colegio de Guardas y Umbrales; la magíster Evelyne Vaelmont"
    ],
    [
-    "Custodia principal",
-    "la magíster Evelyne Vaelmont"
-   ],
-   [
-    "Sentencia",
-    "restitución y servicio supervisado"
+    "Trabaja en",
+    "escoltas, cargas y recuperaciones; encargos de la Universidad"
    ],
    [
     "Vive",
@@ -49302,9 +49298,10 @@
    {
     "title": "Lo que hace la sala",
     "paragraphs": [
-     "La Égida encerró casi todo lo que Hellion era detrás de siete sellos. No pudo encerrar la majestad.",
+     "Lo que sea que contengan los sellos de su garganta, no contienen la majestad.",
      "Cuando entra en una sala, la sala se da cuenta primero. Las llamas de las lámparas se inclinan hacia él y luego se enderezan, como si se hubieran olvidado de sí mismas. Los perros se echan. Las conversaciones bajan medio tono sin que nadie decida bajarlas. En un rayo de luz de la tarde, el polvo deja de girar durante lo que dura un respiro.",
      "Después la gente lo ve, y por un rato no ve nada más. Es hermoso como es hermosa una tormenta en el horizonte, o una espada colgada en la pared: del todo, y desde una distancia que nunca se siente del todo segura. El filo se nota después.",
+     "La luz se porta bien con él. Entra por una ventana exactamente con el ángulo que habría pedido un pintor, y lo encuentra a él antes que a cualquier otra cosa de la sala. El viento, que en Ventoro nunca termina de parar, parece tener opiniones sobre su pelo, y siempre son buenas: en el camino del acantilado se lo levanta y se lo acomoda como si alguien lo estuviera preparando para un retrato, mientras al carretero de al lado le llena la cara de polvo.",
      "Se mueve como algo a lo que nunca le han pedido que espere. La camisa remendada no cambia eso, ni el abrigo de segunda mano, ni la leña. En el mercado, los desconocidos se apartan de su camino sin saber por qué, y luego se quedan ahí, un poco avergonzados, sosteniendo el espacio abierto cuando él ya pasó.",
      "Su voz es baja. Llega igual, como llega el mar a todos los cuartos de una casa en la costa. Sus ojos son dorados y no tienen prisa, y la mayoría de la gente descubre que prefiere mirarle las manos.",
      "Con luz fuerte, a veces su sombra es demasiado ancha de hombros, como si algo plegado siguiera ahí. Los eruditos de Guardas y Umbrales la han medido. Hellion les ha pedido que dejen de hacerlo.",
@@ -49314,67 +49311,36 @@
    {
     "title": "Lo que dejaron los sellos",
     "paragraphs": [
-     "La Égida le quitó la luz, el vuelo y los caminos entre los mundos. Le dejó el cuerpo, y ese cuerpo fue hecho para un trabajo de otra escala.",
+     "Lo que sea que le quitaron los sellos, le dejaron el cuerpo, y ese cuerpo fue hecho para un trabajo de otra escala.",
      "Hellion ha subido un mástil caído por el camino del acantilado sobre un solo hombro, y después preguntó dónde lo quería el dueño. Ha sostenido con la espalda el techo de un sótano hasta que salió el último niño de abajo. Ha trabajado una semana de turnos nocturnos de invierno en los muelles con una sola camisa, quejándose del frío cada hora, sin bajar el ritmo ni una vez.",
-     "Bajo los sellos sigue siendo más fuerte, y más difícil de cansar, que cualquier cosa en Ventoro que camine en dos patas. Lo que cambió es que ahora siente el cansancio. Los estibadores dejaron de apostar en su contra el primer mes. El Colegio dejó de preguntarle cuánto puede levantar y empezó a pedirle que no lo haga.",
+     "Es más fuerte, y más difícil de cansar, que cualquier cosa en Ventoro que camine en dos patas. Los estibadores dejaron de apostar en su contra el primer mes. El Colegio dejó de preguntarle cuánto puede levantar y empezó a pedirle que no lo haga.",
      "Aun así, nadie cuenta primero lo de la fuerza. Pregúntale a cualquiera en Ventoro por Hellion Veyr y empezará por su cara."
     ]
    },
    {
-    "title": "Una clasificación prestada",
+    "title": "Lo que cualquiera puede ver",
     "paragraphs": [
-     "Hellion Veyr no es un Angelus de Kalvatar. No se sabe que pertenezca a ninguna orden celestial, dios, corte o plano registrado en los catálogos de la [[Universidad|University]]. El Colegio de Guardas y Umbrales lo llama **equivalente a un Angelus** porque, cuando los eruditos necesitaron una escala para medir lo que una vez fue capaz de hacer, Angelus era la palabra útil más cercana.",
-     "La distinción le importa. Corrige a cualquiera que lo llame Angelus con la paciencia que reserva para una cuenta mal hecha: una vez con cortesía, dos con precisión y una tercera con decepción visible."
+     "Trabaja. Acepta escoltas, recuperaciones peligrosas, trabajos de carga, ganado perdido y cualquier contrato honrado cuyo pago no resulte insultante, y la Universidad lo manda a encargos que no explica. Lleva cada pago hasta la última [[Ola|Bit]], disputa cada descuento y se niega a tratar una suma pequeña como insignificante, como si en alguna parte lo esperara una suma mucho mayor.",
+     "Vive barato, en una choza alquilada y castigada por el clima al alcance de Ventoro. Describe el arreglo como temporal. El techo no ha opinado.",
+     "Lleva una hoja larga, recta y de un solo filo envuelta en lona vieja de vela, y la llama Solbrand. En Ventoro no arde con nada. Corta, y para disgusto permanente del Colegio su uso más registrado es partir leña."
     ]
    },
    {
-    "title": "La corrección",
+    "title": "Lo que dice el barrio de los estudiosos",
     "paragraphs": [
-     "Antes de Kalvatar, Hellion se movía entre realidades allí donde fallaban sus fronteras. Cerraba brechas, terminaba incursiones y eliminaba aquello que juzgaba incompatible con el equilibrio mayor.",
-     "Los pocos relatos que sobreviven coinciden en tres cosas. Primero, el silencio. Luego, una luz que no proyectaba sombras. Luego, la ausencia donde había estado la brecha. Algunos agregan una cuarta: la aldea que había crecido demasiado cerca, desaparecida con la brecha.",
-     "A veces su llegada salvaba a miles. A veces los supervivientes deseaban que nunca hubiera llegado.",
-     "No buscaba trono ni reunía seguidores. El peligro era más simple que la ambición. Hellion creía que, si algo amenazaba la estructura de un mundo, tenía tanto el poder como el derecho de decidir qué quedaba cuando terminara."
-    ]
-   },
-   {
-    "title": "Quince años, luego siete",
-    "paragraphs": [
-     "La magíster Evelyne Vaelmont empezó a estudiar los rastros de las intervenciones de Hellion quince años antes de su captura. Ocho años después ya tenía suficiente patrón para hacer una predicción, y suficientes pruebas para convencer a gente de más de una realidad de que escuchara.",
-     "El [[Velo|Veil]] hizo posible la conferencia imposible. Desde su limbo interior existe un camino, peligroso y poco conocido, hacia cada plano y realidad. Eruditos, guardianes de umbrales y testigos que jamás habrían podido encontrarse por viajes ordinarios aportaron fragmentos del mismo problema. El plan de contención tomó siete años.",
-     "Kalvatar no fue elegido porque Hellion perteneciera aquí. Fue elegido porque los cálculos dijeron que, durante un breve intervalo, estaría aquí. La coalición no podía invocarlo. Solo podía construir la jaula donde él iba a pararse.",
-     "Él la vio al llegar. Entró de todos modos."
-    ]
-   },
-   {
-    "title": "La Égida de las Siete Sentencias",
-    "paragraphs": [
-     "La restricción creada para Hellion se llama la **Égida de las Siete Sentencias**. Limita su poder mayor, impide que simplemente abandone Kalvatar por los medios que usaba antes y divide buena parte de su antigua manifestación celestial detrás de siete sellos.",
-     "La Égida **no** vuelve mortal a Hellion. Hace que la mortalidad le resulte imposible de ignorar. Siente hambre. Se cansa. Debe dormir. El frío es desagradable, el dolor permanece, las heridas exigen tiempo y los sentimientos que antes atravesaban una existencia medida en planos ahora duran lo suficiente para convertirse en problemas.",
-     "La culpa es nueva. También la soledad. El apego ha resultado inconveniente. Últimamente también está la distracción, que no ha logrado clasificar de ningún modo."
-    ]
-   },
-   {
-    "title": "Solbrand",
-    "paragraphs": [
-     "Solbrand es una hoja larga, recta y de un solo filo que atravesó con él el entramado de contención. Antes de la Égida, dicen los testigos, ardía con la misma luz sin sombras que su portador. Bajo los sellos no arde en absoluto. Todavía corta.",
-     "La lleva envuelta en lona vieja de vela. Para disgusto permanente del Colegio, su uso más registrado en Kalvatar es partir leña."
-    ]
-   },
-   {
-    "title": "Restitución",
-    "paragraphs": [
-     "Destruir a Hellion después de la captura se consideró inseguro, y contenerlo para siempre no reparaba nada para los mundos que había dañado. Los firmantes supervivientes impusieron en cambio restitución bajo lo que los registros universitarios llaman la **Custodia Séptuple**: un pacto de obligaciones, no un nuevo poder permanente. En Kalvatar, su administración diaria recae en gran medida sobre Vaelmont y el Colegio de Guardas y Umbrales.",
-     "Hellion aceptó la sentencia. Eso importa. Una deuda reconocida se ha convertido para él en un imperativo casi tan severo como el equilibrio que una vez impuso a otros. Lleva la cifra hasta la última [[Ola|Bit]], disputa cada descuento y se niega a tratar un pago pequeño como insignificante solo porque el total sea enorme.",
-     "Los encargos de la Universidad reducen la deuda más rápido. El trabajo privado paga comida, alquiler, reparaciones y todo lo que pueda soportar enviar al principal. Así es como un ser que una vez cruzaba realidades a voluntad terminó aceptando escoltas, recuperaciones peligrosas, trabajos de carga, ganado perdido y cualquier otro contrato honrado cuyo pago no resulte insultante.",
-     "Vive barato, en una choza alquilada y castigada por el clima al alcance de Ventoro. Describe el arreglo como temporal. El techo no ha opinado."
+     "La Universidad dice muy poco sobre Hellion Veyr. El barrio de los estudiosos dice muchísimo, y casi todo empieza con *dicen que*.",
+     "Dicen que no es de Kalvatar, ni de ningún lugar de los catálogos de la Universidad, y que antes cruzaba entre mundos allí donde fallaban sus muros: primero un silencio, luego una luz que no proyectaba sombras, luego nada donde había estado la brecha. Dicen que los eruditos de Guardas y Umbrales lo llaman **equivalente a un Angelus** porque necesitaban una escala para lo que fue, y que corrige a cualquiera que lo llame Angelus: una vez con cortesía, dos con precisión y una tercera con decepción visible.",
+     "Dicen que los sellos se llaman la **Égida de las Siete Sentencias**, y que una sentencia es exactamente lo que son. Dicen que le debe a más de un mundo, y que lleva la cifra en la cabeza. Dicen que la magíster Vaelmont pasó quince años aprendiendo dónde iba a pararse, y que él vio la trampa esperándolo y entró de todos modos.",
+     "Dicen que los sellos no lo vuelven mortal, solo lo obligan a practicar: que ahora le da hambre, y frío, y cansancio, y duerme, y no está acostumbrado a nada de eso. Y dicen que Solbrand ardía, una vez, con la misma luz sin sombras que su portador.",
+     "La Universidad no ha confirmado nada de esto. Tampoco lo ha negado, que en el barrio de los estudiosos viene a ser lo mismo."
     ]
    },
    {
     "title": "Vaelmont",
     "paragraphs": [
-     "Vaelmont es su carcelera solo en el sentido más amplio. Diseñó el patrón que lo atrapó, entiende la Égida mejor que nadie en Kalvatar y tiene autoridad para argumentar a favor o en contra de cambios a sus restricciones. Por eso Hellion la considera profesionalmente intolerable.",
+     "La magíster Evelyne Vaelmont, de Guardas y Umbrales, firma por él en el Colegio, aprueba sus encargos y le descuenta los daños. Por eso Hellion la considera profesionalmente intolerable.",
      "También la observa cuando cree que ella no se da cuenta.",
-     "Últimamente tiene un problema que no logra explicar. Cuando ella está en la sala, pierde el hilo de sus propias cuentas, y Hellion Veyr no pierde el hilo de sus cuentas. Lo ha clasificado, en distintos momentos, como un defecto, como un efecto secundario no documentado de la contención y, por último, como parte del castigo. Vaelmont le ha asegurado, con una calma sospechosa, que ella no diseñó nada parecido."
+     "Últimamente, dicen los porteros del Colegio, tiene un problema que no logra explicar. Cuando ella está en la sala pierde el hilo de sus propias cuentas, y Hellion Veyr no pierde el hilo de sus cuentas. Ha decidido que debe ser parte del castigo. Vaelmont le ha asegurado, con una calma sospechosa, que no lo es."
     ]
    },
    {
@@ -49389,13 +49355,18 @@
      "“Los niños le dejan flores silvestres en la puerta. Él anota cada una como un regalo y la paga con un pajarito tallado.” (una vecina)",
      "“Estuve a su lado bajo la lluvia en el mercado. Te juro que donde él estaba caía más despacio.” (una pescadera; nadie más en el mercado lo confirma)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxvIHF1ZSBlcy4qKiBFeHRyYXBsYW5hciwgZGUgbmluZ8O6biBwbGFubyBkZSBsb3MgY2F0w6Fsb2dvcyBkZSBsYSBbW1VuaXZlcnNpZGFkfFVuaXZlcnNpdHldXS4gQW50ZXMgZGUgS2FsdmF0YXIgc2UgbW92w61hIGVudHJlIHJlYWxpZGFkZXMgYWxsw60gZG9uZGUgZmFsbGFiYW4gc3VzIGZyb250ZXJhczogY2VycmFiYSBicmVjaGFzLCB0ZXJtaW5hYmEgaW5jdXJzaW9uZXMgeSBlbGltaW5hYmEgbG8gcXVlIGp1emdhYmEgaW5jb21wYXRpYmxlIGNvbiBlbCBlcXVpbGlicmlvIG1heW9yLiBBIHZlY2VzIHN1IGxsZWdhZGEgc2FsdmFiYSBhIG1pbGVzLiBBIHZlY2VzIGxhIGFsZGVhIHF1ZSBoYWLDrWEgY3JlY2lkbyBkZW1hc2lhZG8gY2VyY2EgZGUgbGEgYnJlY2hhIGRlc2FwYXJlY8OtYSBjb24gZWxsYS4gTm8gYnVzY2FiYSB0cm9ubyBuaSBzZWd1aWRvcmVzOyBlbCBwZWxpZ3JvIGVyYSBxdWUgY3Jlw61hIHRlbmVyIHRhbnRvIGVsIHBvZGVyIGNvbW8gZWwgZGVyZWNobyBkZSBkZWNpZGlyIHF1w6kgcXVlZGFiYSBjdWFuZG8gdGVybWluYXJhLiIsICIqKkxhIGNhcHR1cmEuKiogVmFlbG1vbnQgZXN0dWRpw7MgbG9zIHJhc3Ryb3MgZGUgc3VzIGNvcnJlY2Npb25lcyBkdXJhbnRlIHF1aW5jZSBhw7FvczsgYSBsb3Mgb2NobyB5YSBwb2TDrWEgcHJlZGVjaXIgZWwgY3J1Y2UuIFBvciBsb3MgY2FtaW5vcyBpbnRlcmlvcmVzIGRlbCBbW1ZlbG98VmVpbF1dLCB1bmEgY29hbGljacOzbiBkZSBlcnVkaXRvcywgZ3VhcmRpYW5lcyBkZSB1bWJyYWxlcyB5IHRlc3RpZ29zIGRlIG3DoXMgZGUgdW5hIHJlYWxpZGFkIGNvbnN0cnV5w7MgbGEgY29udGVuY2nDs24gZW4gc2lldGUgYcOxb3MuIEthbHZhdGFyIGZ1ZSBlbGVnaWRvIHNvbG8gcG9ycXVlIGxvcyBjw6FsY3Vsb3MgbG8gcG9uw61hbiBhcXXDrSBkdXJhbnRlIHVuIGJyZXZlIGludGVydmFsby4gTm8gcG9kw61hbiBpbnZvY2FybG8sIHNvbG8gY29uc3RydWlyIGxhIGphdWxhIGRvbmRlIGliYSBhIHBhcmFyc2UuIMOJbCBsYSB2aW8sIHkgZW50csOzLiIsICIqKkxhIMOJZ2lkYSBkZSBsYXMgU2lldGUgU2VudGVuY2lhcy4qKiBMaW1pdGEgc3UgcG9kZXIgbWF5b3IsIGxlIGltcGlkZSBzYWxpciBkZSBLYWx2YXRhciBwb3IgbG9zIG1lZGlvcyBxdWUgdXNhYmEgYW50ZXMgeSBkaXZpZGUgYnVlbmEgcGFydGUgZGUgc3UgYW50aWd1YSBtYW5pZmVzdGFjacOzbiBjZWxlc3RpYWwgZGV0csOhcyBkZSBzaWV0ZSBzZWxsb3MuIE5vIGxvIHZ1ZWx2ZSBtb3J0YWwuIEhhY2UgcXVlIGxhIG1vcnRhbGlkYWQgbGUgcmVzdWx0ZSBpbXBvc2libGUgZGUgaWdub3JhcjogaGFtYnJlLCBjYW5zYW5jaW8sIHN1ZcOxbywgZnLDrW8sIGRvbG9yIHF1ZSBwZXJtYW5lY2UsIGhlcmlkYXMgcXVlIHRvbWFuIHRpZW1wbyB5IHNlbnRpbWllbnRvcyBxdWUgYWhvcmEgZHVyYW4gbG8gc3VmaWNpZW50ZSBwYXJhIGNvbnZlcnRpcnNlIGVuIHByb2JsZW1hcy4gTGEgY3VscGEgZXMgbnVldmEuIFRhbWJpw6luIGxhIHNvbGVkYWQuIiwgIioqTGEgc2VudGVuY2lhLioqIERlc3RydWlybG8gc2UganV6Z8OzIGluc2VndXJvLCB5IGNvbnRlbmVybG8gcGFyYSBzaWVtcHJlIG5vIHJlcGFyYWJhIG5hZGEgcGFyYSBsb3MgbXVuZG9zIHF1ZSBoYWLDrWEgZGHDsWFkby4gTG9zIGZpcm1hbnRlcyBzdXBlcnZpdmllbnRlcyBpbXB1c2llcm9uIGxhIHJlc3RpdHVjacOzbiBiYWpvIGxhICoqQ3VzdG9kaWEgU8OpcHR1cGxlKiosIHVuIHBhY3RvIGRlIG9ibGlnYWNpb25lcyB5IG5vIHVuIHBvZGVyIHBlcm1hbmVudGU7IGVuIEthbHZhdGFyIGxhIGFkbWluaXN0cmFuIFZhZWxtb250IHkgZWwgQ29sZWdpbyBkZSBHdWFyZGFzIHkgVW1icmFsZXMuIMOJbCBhY2VwdMOzIGxhIHNlbnRlbmNpYSwgeSB1bmEgZGV1ZGEgYWNlcHRhZGEgbG8gYXRhIGFob3JhIGNhc2kgdGFuIGZ1ZXJ0ZSBjb21vIGVsIGVxdWlsaWJyaW8gcXVlIGFudGVzIGltcG9uw61hIGEgb3Ryb3MuIEVsIHNhbGRvIGVzIGRlIDIsMTQ3IFtbT3JzYWxlc3xPcnNhbHNdXSwgOCBbW0FuY2xhc3xBbmNob3JzXV0sIDMgW1tNYXJlYXN8VGlkZXNdXSB5IDYgW1tPbGFzfEJpdHNdXSAoKlNldmVudHktVGhyZWUgQW5jbGFzKikuIExvcyBlbmNhcmdvcyBkZSBsYSBVbml2ZXJzaWRhZCBsYSByZWR1Y2VuIG3DoXMgcsOhcGlkby4iXX0="
    }
   ],
   "title": "Hellion Veyr"
  },
  "evelyne-vaelmont": {
   "subtitle": "Quince años para saber dónde estaría de pie",
-  "summary": "Magíster de treinta y cinco años del Colegio de Guardas y Umbrales de la Universidad de Kalvatar. Vaelmont estudió a Hellion Veyr durante quince años, pasó siete convirtiendo una predicción en una prisión y ahora administra la parte más difícil de su sentencia: dejarlo vivir.",
+  "summary": "Magíster de treinta y cinco años del Colegio de Guardas y Umbrales de la Universidad de Kalvatar: exacta, paciente e inquietante en la cátedra, y la mujer que firma por Hellion Veyr. El barrio de los estudiosos dice que pasó quince años aprendiendo dónde iba a pararse él. Ella nunca lo ha dicho.",
   "epigraph": {
    "quote": "No necesitaba saber si podía vencerlo por fuerza. Necesitaba saber dónde estaría de pie.",
    "by": "Evelyne Vaelmont"
@@ -49422,16 +49393,8 @@
     "gris pizarra, con violeta en los puños"
    ],
    [
-    "Estudió a Hellion",
-    "quince años"
-   ],
-   [
-    "Plan de contención",
-    "siete años"
-   ],
-   [
-    "Encargo actual",
-    "la Égida y la custodia de Hellion en Kalvatar"
+    "Conocida por",
+    "la custodia de Hellion Veyr"
    ]
   ],
   "sections": [
@@ -49443,27 +49406,18 @@
     ]
    },
    {
-    "title": "Quince años",
+    "title": "Lo que dice el barrio de los estudiosos",
     "paragraphs": [
-     "Vaelmont tenía veinte años cuando encontró por primera vez un registro superviviente de una de las correcciones de Hellion Veyr. El relato le interesó porque no parecía obra de un conquistador, un dios ni un monstruo. Parecía clima con una opinión.",
-     "Empezó a reunir otros rastros: pasajes sellados en crónicas extranjeras, descripciones celestiales contradictorias, testimonios traídos a través del [[Velo|Veil]] y patrones en disturbios planares que parecían inconexos hasta que Hellion aparecía al final. Quince años después, conoce sus hábitos mejor de lo que a él le resulta cómodo."
+     "Pregunta en el barrio de los estudiosos cómo llegó Hellion Veyr a [[Ventoro|Goldwind]], y alguien que no estuvo ahí te dirá que Evelyne Vaelmont lo atrapó.",
+     "Dicen que tenía veinte años cuando leyó el primer relato sobre él, y que no parecía obra de un conquistador, ni de un dios, ni de un monstruo. Parecía clima con una opinión. Dicen que pasó quince años reuniendo el resto: pasajes sellados en crónicas extranjeras, descripciones que se contradecían, testimonios traídos a través del [[Velo|Veil]]. Dicen que a los ocho años ya sabía por dónde iba a cruzar él hacia Kalvatar, y que pasó los siete siguientes construyendo una jaula en ese lugar y esperando.",
+     "Dicen que él la vio, y entró de todos modos.",
+     "Ella nunca ha confirmado una palabra. Cuando los estudiantes preguntan, les pone la mirada que llaman el Umbral, y dejan de preguntar."
     ]
    },
    {
-    "title": "Siete años de espera",
+    "title": "Lo que hace",
     "paragraphs": [
-     "Tras ocho años de estudio, Vaelmont creyó poder predecir no solo qué haría Hellion, sino dónde acabaría cruzando su camino con Kalvatar. Pasó los siete años siguientes demostrándolo.",
-     "El plan reunió a la [[Universidad|University]], guardianes de umbrales de Kalvatar y eruditos y testigos de realidades alcanzables por los peligrosos caminos del interior del Velo. No podían elegir el destino de Hellion. Solo calcularlo, preparar de antemano la red de contención y esperar a un ser que nunca había aprendido a apartarse.",
-     "Hellion reconoció la trampa cuando llegó.",
-     "Entró de todos modos.",
-     "Vaelmont siempre ha sostenido que aquello no fue solo arrogancia. Fue consistencia. Hellion había pasado demasiado tiempo comportándose como una ley de la naturaleza para imaginar que una ley de la naturaleza pudiera ser llamada a responder por sí misma."
-    ]
-   },
-   {
-    "title": "Custodia, no victoria",
-    "paragraphs": [
-     "Vaelmont argumentó en contra de destruir a Hellion después de la captura. Nadie sabía qué haría liberar de golpe el poder contenido en él, y ella consideraba la ejecución un sustituto pobre del entendimiento. La Égida de las Siete Sentencias se convirtió a la vez en restricción y experimento: suficiente limitación para mantener a Kalvatar a salvo, suficiente libertad para descubrir si Hellion podía convertirse en algo distinto de una corrección.",
-     "Ahora supervisa el lado kalvatariano de la Custodia Séptuple, audita cambios a la Égida, aprueba encargos peligrosos y recibe una cantidad poco razonable de quejas sobre su libro de restitución.",
+     "Sea cual sea la verdad de la captura, la custodia está a la vista. Vaelmont firma por Hellion en el Colegio, aprueba sus encargos, audita los sellos de su garganta y recibe una cantidad poco razonable de quejas sobre su libro de cuentas.",
      "También descuenta daños."
     ]
    },
@@ -49484,6 +49438,11 @@
      "“73 Anclas por una puerta. Veyr lo llamó extorsión. Vaelmont lo llamó caoba guardada.” (un carpintero de la Universidad)",
      "“La magíster mandó todos los trabajos de Veyr en la Universidad al Archivo Inferior. Sin ventanas. Sin galería. Nadie sabe por qué. Todo el mundo sabe por qué.” (una estudiante de tercer año de Guardas y Umbrales)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIGNhcHR1cmEsIGNvbW8gZnVlLioqIFRvZG8gbG8gcXVlIGRpY2UgZWwgYmFycmlvIGRlIGxvcyBlc3R1ZGlvc29zIGVzIGNpZXJ0bywgeSBzZSBxdWVkYSBjb3J0by4gVmFlbG1vbnQgdGVuw61hIHZlaW50ZSBhw7FvcyBjdWFuZG8gZW5jb250csOzIGVsIHByaW1lciByZWdpc3RybzsgYSBsb3Mgb2NobyBhw7FvcyB5YSBwb2TDrWEgcHJlZGVjaXIgZWwgY3J1Y2U7IGVsIHBsYW4gcmV1bmnDsyBhIGxhIFtbVW5pdmVyc2lkYWR8VW5pdmVyc2l0eV1dLCBhIGxvcyBndWFyZGlhbmVzIGRlIHVtYnJhbGVzIGRlIEthbHZhdGFyIHkgYSBlcnVkaXRvcyB5IHRlc3RpZ29zIGRlIHJlYWxpZGFkZXMgYWxjYW56YWJsZXMgcG9yIGxvcyBjYW1pbm9zIGRlbCBpbnRlcmlvciBkZWwgW1tWZWxvfFZlaWxdXSwgeSB0b23DsyBzaWV0ZSBhw7Fvcy4gSGVsbGlvbiByZWNvbm9jacOzIGxhIHRyYW1wYSBhbCBsbGVnYXIsIHkgZW50csOzLiBFbGxhIHNpZW1wcmUgaGEgc29zdGVuaWRvIHF1ZSBubyBmdWUgc29sbyBhcnJvZ2FuY2lhIHNpbm8gY29uc2lzdGVuY2lhOiBzZSBoYWLDrWEgY29tcG9ydGFkbyBjb21vIHVuYSBsZXkgZGUgbGEgbmF0dXJhbGV6YSBkZW1hc2lhZG8gdGllbXBvIHBhcmEgaW1hZ2luYXIgcXVlIGEgdW5hIGxleSBkZSBsYSBuYXR1cmFsZXphIHB1ZGllcmFuIHBlZGlybGUgY3VlbnRhcy4iLCAiKipDdXN0b2RpYSwgbm8gdmljdG9yaWEuKiogQXJndW1lbnTDsyBlbiBjb250cmEgZGUgZGVzdHJ1aXJsbyBkZXNwdcOpcyBkZSBsYSBjYXB0dXJhLiBOYWRpZSBzYWLDrWEgcXXDqSBoYXLDrWEgbGliZXJhciBlbCBwb2RlciBjb250ZW5pZG8gZW4gw6lsLCB5IGVsbGEgY29uc2lkZXJhYmEgbGEgZWplY3VjacOzbiB1biBzdXN0aXR1dG8gcG9icmUgZGVsIGVudGVuZGltaWVudG8uIExhIMOJZ2lkYSBkZSBsYXMgU2lldGUgU2VudGVuY2lhcyBzZSB2b2x2acOzIGEgbGEgdmV6IHJlc3RyaWNjacOzbiB5IGV4cGVyaW1lbnRvOiBzdWZpY2llbnRlIGzDrW1pdGUgcGFyYSBtYW50ZW5lciBhIEthbHZhdGFyIGEgc2Fsdm8sIHN1ZmljaWVudGUgbGliZXJ0YWQgcGFyYSBzYWJlciBzaSDDqWwgcG9kw61hIGNvbnZlcnRpcnNlIGVuIGFsZ28gZGlzdGludG8gZGUgdW5hIGNvcnJlY2Npw7NuLiBTdXBlcnZpc2EgZWwgbGFkbyBrYWx2YXRhcmlhbm8gZGUgbGEgQ3VzdG9kaWEgU8OpcHR1cGxlIHkgYXVkaXRhIGNhZGEgY2FtYmlvIGEgbGEgw4lnaWRhLiIsICIqKkxhIGxpYnJldGEgcHJpdmFkYS4qKiBMbGV2YSB1bmEgcGFyYSBsYSDDiWdpZGEgcXVlIGVsIENvbGVnaW8gbnVuY2EgaGEgdmlzdG8uIMOabHRpbWFtZW50ZSBzdXMgZW50cmFkYXMgaGFibGFuIHRhbnRvIGRlbCBvYnNlcnZhZG9yIGNvbW8gZGVsIHN1amV0by4iXX0="
    }
   ],
   "title": "Evelyne Vaelmont"

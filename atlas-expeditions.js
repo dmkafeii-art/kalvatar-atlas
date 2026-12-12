@@ -10,7 +10,7 @@ window.AtlasExpeditions = (() => {
  let datasets, draft, unsavedDoorRolls;
  function load() {
   datasets ??= Promise.all(datasetPaths.map(async name => {
-   const response = await fetch('data/'+name+'.json?v=3');
+   const response = await fetch('data/'+name+'.json?v=4');
    if (!response.ok) throw Error('Expedition data unavailable');
    const data = await response.json();
    if (data.schema !== 1) throw Error('Unsupported expedition data');
