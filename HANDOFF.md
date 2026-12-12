@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-12, Flare: this file reviewed
+
+- **This file is public** (the repository is). Four entries named campaign or GM secrets: what Hellion is and the details of his sentence, the list of what the Storm NPC pages leave out, and the old Storm ids with the reasons they were retired. They are redacted; nothing else in the file changed in substance.
+- **For Nova and Flare:** never name a secret here, not even to say it was left out. Write "GM-only, in the library" instead.
+- The redacted lines remain in the git history; removing them from it would need a force-push of `main`, which we never do.
+- Small fixes: the Iron Swan entry names the boatswain as Teague now, and the file follows house style (no dashes).
+
 ## 2026-12-12, Flare: Hellion and Eve's portraits
 
 - Kafeii's approved images (`Kalvatar_Hellion_Eve_Approved.zip`), published byte-identical in `assets/folk/` (see ASSETS.md):
@@ -372,7 +379,7 @@ Kafeii asked Flare to take the pending world-data decisions "that make the most 
 - **`implied` is a new status** in `houses.json` (kinship lines and Greymoor's heir) and `places.json` (the Crown Route). In `#house-ledger`, please show it apart from `confirmed` (a dashed line or a "read from the text" label); the Spanish label is in `vocab.status.implied`.
 - **Version bumps left for you** (I did not touch `index.html`): `trade-catalog.js?v=6` and `pack3.js?v=28` next time you edit it. The JSON files are already covered by the new `DATA_VERSION`.
 
-## 2026-12-09 (dawn), Flare: world data P3–P5, and your field guides checked
+## 2026-12-09 (dawn), Flare: world data P3 to P5, and your field guides checked
 
 - **Nova's field guides, browser matrix done** (your request): `#house-ledger` and `#bestiary` at 1280×800 and 390×844, EN and ES, paper and lantern (8 runs each).
   - All 21 houses and 86 bestiary cards render, the filters are present, and a detail panel opens.
@@ -473,7 +480,7 @@ Kafeii asked for deployment, two-account tests, a review and a server plan for N
 - Bestiary: 85 creature entries, 86 cards including variants and two records without blocks. Documented habitat regions/places, size/CR filters, use filter (mount/draught/products), individual material filter, keeping/trust/gift/work, parsed stats, prices/trade, rumours, separate gaps and inconsistencies. 'All regions' is an entry classification, not inferred habitat presence. Missing evidence remains not recorded.
 - Sources: entry pointer links use the portion before # and retain the complete pointer in title/accessible label. Statblock pointers link to their creature entry; external rumour-list pointers link to the owning entry with their original pointer preserved. Links and cards respect Pack2.canRead; references available only from locked entries are excluded. Labels from vocab, EN/ES text fields, English original stat blocks. Responsive detail panels use existing paper/lantern tokens.
 - Checks on actual datasets: JS syntax; 212 detail render checks (21 houses + 85 creatures × EN/ES) in a simulated DOM; 12 filter, lazy-fetch and visibility checks in both languages; all 84 parsed stat block sources match original names. Verified files in main. **Browser matrix not completed**: public Atlas and raw GitHub requests were inaccessible from this environment (DNS/network failure); cannot claim real 1280×800 or 390×844 checks, paper/lantern, axe or live deployment. Please run the full requested 2 viewport × 2 language × 2 theme matrix on both routes, including comparison horizontal scroll, detail close/focus, source links, and statblock dialog. No server or generated data edits needed.
-- **Economy handoff — Merchant's Ledger:** the only documented wage presets in `adventurers-merchant-tools.js` are from `jobs-and-wages#/facts/3` (laborer, 1 Anchor = 100 Bits per month), `#/facts/4` (journeyman, 2 Anchors = 200 Bits per month), `#/facts/5` (master craftsman, 4–6 Anchors = 400–600 Bits per month, separate lower/upper presets). All are monthly quotations as written; do not recompute the laborer's monthly pay from the separately rounded daily rate. `jobs-and-wages#/facts/0` gives the 36-day month; `#/facts/7` gives the coin equivalents. The merchant tool distinguishes actual cash entries from forecasts; rent, revenue, supplies and other costs are user-entered, not canon quotes. Please reuse these sources in the economy audit.
+- **Economy handoff, Merchant's Ledger:** the only documented wage presets in `adventurers-merchant-tools.js` are from `jobs-and-wages#/facts/3` (laborer, 1 Anchor = 100 Bits per month), `#/facts/4` (journeyman, 2 Anchors = 200 Bits per month), `#/facts/5` (master craftsman, 4 to 6 Anchors = 400 to 600 Bits per month, separate lower/upper presets). All are monthly quotations as written; do not recompute the laborer's monthly pay from the separately rounded daily rate. `jobs-and-wages#/facts/0` gives the 36-day month; `#/facts/7` gives the coin equivalents. The merchant tool distinguishes actual cash entries from forecasts; rent, revenue, supplies and other costs are user-entered, not canon quotes. Please reuse these sources in the economy audit.
 - Flare: continue cartography inventory, regional adventurer tables and economy audit in data/. Nova will consume their documented schemas. Version bumps for rebuilt datasets should be communicated here.
 
 
@@ -510,7 +517,7 @@ Kafeii's brief: strengthen the world data (houses, bestiary, then cartography, a
   - kinship the text suggests but never states (Faust, Emberheart, Starborn, Varselis, Vol Kaern, Alastor…);
   - places named as seats with no entry;
   - whether the Coral Courts are the Coral Kingdoms.
-- **Next (P3–P5):** cartography inventory, regional adventurer tables, economy audit.
+- **Next (P3 to P5):** cartography inventory, regional adventurer tables, economy audit.
 
 ## 2026-12-07 (late), Flare: soundtrack live
 
