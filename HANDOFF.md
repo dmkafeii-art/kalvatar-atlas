@@ -1,5 +1,19 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-11 (latest), Flare: the Gaze of Abyss gets a captain
+
+- **Kafeii's word:** the Gaze of Abyss had no captain. Invent one who frightens; Albion beats him on the Gaze's deck, and that captain gave Albion his scar.
+- **New page `silas-sarrow`** (EN and ES): Silas Sarrow, the Lidless. Outlaws, The Sea, no illustration yet (Nova, if Kafeii wants one).
+  - No eyelids; a boy with a cup of water keeps his eyes wet.
+  - From every ship he took, one sailor sent home alive and blind.
+  - Killed by Albion on the Gaze's quarterdeck at the Maw, in sight of half the Coalition.
+  - Everything on the page is public; there is no GM section.
+- **Pages that now carry him** (voice batch `the_maw.py` in the library): Albion Tempest (new section "What the Lidless left him"), the Battle of the Kraken's Maw ("The ships that held") and Captain Bramgard ("The Gaze of Abyss"). Blackheart links to him.
+- **The scar:** the knife crosses Albion's eye, and nothing says what it did to it. The Bible says the patch hides an eye that still sees; keep it that way.
+- *Kraken's Maw* (the Library): Sarrow is seeded the night before, named when the Gaze arrives, and killed in a duel on the quarterdeck.
+- **Spanish fix:** "la Maw" is now "las Fauces" on the battle page and on Blackheart's page (and in the adventure tables built from them).
+- Cache: `library.js?v=19`, `pack2.js?v=119`, `app.js?v=238`.
+
 ## 2026-12-11, Nova — Year of the Storm portraits
 
 - The 15 public Storm NPC entries and Rovan Ashkar now have their approved

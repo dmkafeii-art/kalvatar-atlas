@@ -3241,11 +3241,11 @@
      "kind": "atlas",
      "text": {
       "en": "Every year on the night of the Maw, someone leaves a red-bladed knife on the reef where Blackheart fell.",
-      "es": "Cada año, en la noche de la Maw, alguien deja un cuchillo de hoja roja en el arrecife donde cayó Corazón Negro."
+      "es": "Cada año, en la noche de las Fauces, alguien deja un cuchillo de hoja roja en el arrecife donde cayó Corazón Negro."
      },
      "teller": {
       "en": "a Maw salvager",
-      "es": "un recuperador de la Maw"
+      "es": "un recuperador de las Fauces"
      },
      "entry": "battle-of-the-krakens-maw",
      "category": "history",
@@ -3389,7 +3389,7 @@
      },
      "entry": "albion-tempest",
      "category": "folk",
-     "ref": "albion-tempest#/sections/3/paragraphs/0"
+     "ref": "albion-tempest#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -24103,7 +24103,7 @@
      "kind": "atlas",
      "text": {
       "en": "The Last Smile's flagship is the Dread Sovereign, raised from the Maw. Impossible, of course.",
-      "es": "El buque insignia de la Última Sonrisa es el Soberano del Pavor, sacado del Maw. Imposible, claro."
+      "es": "El buque insignia de la Última Sonrisa es el Soberano del Pavor, sacado de las Fauces. Imposible, claro."
      },
      "teller": {
       "en": "every old sailor in the south, who keeps swearing it anyway",
@@ -24518,6 +24518,48 @@
      "entry": "drowned-parish",
      "category": "place",
      "ref": "drowned-parish#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Some of the blind ones still meet on Maw-night, in the back room of a chandler’s. They say they all felt it, wherever they were, the moment he died. They say they felt him stop looking.",
+      "es": "Algunos de los ciegos todavía se juntan la noche de las Fauces, en la trastienda de un almacén de puerto. Dicen que todos lo sintieron, estuvieran donde estuvieran, en el momento en que murió. Dicen que lo sintieron dejar de mirar."
+     },
+     "teller": {
+      "en": "a chandler’s boy of the southern lanes",
+      "es": "el muchacho de un almacén de puerto de las rutas del sur"
+     },
+     "entry": "silas-sarrow",
+     "category": "outlaws",
+     "ref": "silas-sarrow#/sections/3/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Divers will bring up anything out of the Gaze that sells. Nobody brings up anything off her quarterdeck. Ask the ones who’ve been down there why, and they change the subject.",
+      "es": "Los buzos te suben de la Mirada cualquier cosa que se venda. Del alcázar nadie sube nada. Pregúntales por qué a los que han bajado, y te cambian de tema."
+     },
+     "teller": {
+      "en": "a Maw salvager",
+      "es": "un rescatador de las Fauces"
+     },
+     "entry": "silas-sarrow",
+     "category": "outlaws",
+     "ref": "silas-sarrow#/sections/3/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The boy with the cup? Grown by now, if he lived. Nobody ever knew his name. That’s the part that keeps me up.",
+      "es": "¿El muchacho de la taza? Ya estará grande, si vivió. Nadie supo nunca cómo se llamaba. Eso es lo que no me deja dormir."
+     },
+     "teller": {
+      "en": "a Hunter of the Crimson Tide",
+      "es": "un Cazador de la Marea Carmesí"
+     },
+     "entry": "silas-sarrow",
+     "category": "outlaws",
+     "ref": "silas-sarrow#/sections/3/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -26312,7 +26354,7 @@
    "travel": 1
   },
   "the-sea": {
-   "rumors": 104,
+   "rumors": 107,
    "hooks": 18,
    "sea": 10
   },

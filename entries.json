@@ -33932,7 +33932,7 @@
    {
     "title": "The ships that held",
     "paragraphs": [
-     "Johann Faust’s Jubilant held the Coalition’s defense together. Titania’s Iron Swan struck through the pirate line again and again. The Crimson Tide and its crew breached and sank the colossal Gaze of Abyss, at terrible cost.",
+     "Johann Faust’s Jubilant held the Coalition’s defense together. Titania’s Iron Swan struck through the pirate line again and again. The Crimson Tide and its crew breached and sank the colossal Gaze of Abyss, at terrible cost, and on the Gaze’s own quarterdeck, in sight of half the Coalition, Albion Tempest killed her captain, Silas Sarrow, the Lidless.",
      "Captain Magnus of the Sledgehammer fell in a duel against Shade Serpentfang, Blackheart’s venom-bladed lieutenant. Magnus’s son Leoric took command mid-battle and fought on. Captain Falken Brightsight fought beside Admiral Thulissa from the Falkoner."
     ]
    },
@@ -34004,7 +34004,8 @@
    "admiral-blackheart",
    "captain-magnus-and-leoric",
    "falken-brightsight",
-   "captain-bramgard"
+   "captain-bramgard",
+   "silas-sarrow"
   ],
   "illustration": {
    "src": "assets/history/maw-broadsides-painterly-v1-960.webp",
@@ -34521,8 +34522,16 @@
    {
     "title": "Mithril on a working deck",
     "paragraphs": [
-     "He wears one of the islands’ rare suits of mithril full plate and keeps regal attire for the Lodge and the deck. His straight black hair, broad Frost Elf build, amber eye and left eyepatch make a distinct figure above that armor. A scar crosses his left cheek and nose toward the patched eye.",
-     "The Crimson Tide is itself one of the names remembered from the Kraken’s Maw. Its crew breached and sank the colossal Gaze of Abyss at terrible cost. Albion’s present office belongs to a company carrying that shared history, alongside Kirith, Gorman, Hangman and Shadow."
+     "He wears one of the islands’ rare suits of mithril full plate, and keeps regal attire for the Lodge and the deck. Straight black hair, the broad build of the Frost Elves, an amber eye and a patch over the left: above that armor, he is not a figure a crowd has to look for twice.",
+     "The Crimson Tide is itself one of the names remembered from the Kraken’s Maw. Its crew breached and sank the colossal Gaze of Abyss at terrible cost, and Albion’s office belongs to a company that carries that history still, alongside Kirith, Gorman, Hangman and Shadow."
+    ]
+   },
+   {
+    "title": "What the Lidless left him",
+    "paragraphs": [
+     "A scar runs from his left cheek over the bridge of the nose and up toward the patched eye. He got it at the Kraken’s Maw in 165 EC, on the quarterdeck of the Gaze of Abyss, from her captain: Silas Sarrow, the Lidless, a man who took sailors’ eyes for the pleasure of being the last thing they saw.",
+     "Half the Coalition watched that duel through their glasses, between broadsides. They saw the little knife go in, and the Frost Elf go down on one knee with his face in his hand. Then they saw him come up again. Sarrow never left the quarterdeck.",
+     "Albion has never told the story. The Maw told it for him."
     ]
    },
    {
@@ -34581,7 +34590,8 @@
    "sigil",
    "captain-bramgard",
    "battle-of-the-krakens-maw",
-   "frost-elves"
+   "frost-elves",
+   "silas-sarrow"
   ],
   "illustration": {
    "src": "assets/folk/albion-tempest-painterly-v2-960.webp",
@@ -40411,7 +40421,8 @@
    "admiral-thulissa",
    "captain-magnus-and-leoric",
    "sharin-bloodblade",
-   "shade-serpentfang"
+   "shade-serpentfang",
+   "silas-sarrow"
   ],
   "illustration": {
    "src": "assets/history/thulissa-blackheart-duel-painterly-v1-960.webp",
@@ -40615,6 +40626,7 @@
     "title": "The Gaze of Abyss",
     "paragraphs": [
      "At the Kraken’s Maw in 165 EC, Blackheart’s armada had a ship the Coalition could not sink: the colossal *Gaze of Abyss*. Bramgard and his crew breached her and sent her down, at terrible cost. The Maw remembers the Crimson Tide for that, and the Crimson Tide remembers what it paid. Bramgard does not tell the story, and his crew does not tell it for him.",
+     "The rest of the Coalition saw one piece of it, through their glasses, between broadsides: the Gaze’s captain, Silas Sarrow, the Lidless, dying on his own quarterdeck on the courtblade of Albion Tempest, who is Bramgard’s first mate now. Albion does not tell that part either. He does not need to. He wears it on his face.",
      "Her wreck lies in the Maw with the rest, and salvagers pick at it; pieces of the *Gaze of Abyss* turn up in the wet-goods trade, sold by the piece."
     ]
    },
@@ -40679,7 +40691,8 @@
    "great-hunter-crews",
    "albion-tempest",
    "battle-of-the-krakens-maw",
-   "hunters"
+   "hunters",
+   "silas-sarrow"
   ],
   "epigraph": {
    "quote": "We sank her. That’s the whole story, and it’s the only part I’ll tell.",
@@ -68822,6 +68835,107 @@
    "quote": "I did not need to know whether I could overpower him. I needed to know where he would stand.",
    "by": "Evelyne Vaelmont"
   },
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "silas-sarrow",
+  "title": "Silas Sarrow, the Lidless",
+  "category": "outlaws",
+  "region": "The Sea",
+  "subtitle": "The eyes the Gaze was named for",
+  "summary": "Silas Sarrow commanded the Gaze of Abyss, the colossus of Blackheart’s armada, and the south said the ship was named for the way he looked at people. He had no eyelids. From every ship he took he sent one sailor home alive, in an open boat, without eyes. At the Kraken’s Maw in 165 EC, Albion Tempest of the Crimson Tide killed him on his own quarterdeck.",
+  "epigraph": {
+   "quote": "He was gentle about it. I keep telling people that, and they keep thinking I mean it kindly.",
+   "by": "A blind ropemaker, sent home from the Gaze of Abyss"
+  },
+  "facts": [
+   [
+    "Ship",
+    "Gaze of Abyss, the colossus of Blackheart’s armada"
+   ],
+   [
+    "Known as",
+    "the Lidless"
+   ],
+   [
+    "Served",
+    "Admiral Blackheart"
+   ],
+   [
+    "His mark",
+    "one sailor from every ship he took, sent home alive and blind"
+   ],
+   [
+    "Weapons",
+    "a sword, and a little hooked knife"
+   ],
+   [
+    "Fell",
+    "on his own quarterdeck, at the Kraken’s Maw, 165 EC"
+   ],
+   [
+    "Killed by",
+    "Albion Tempest of the Crimson Tide"
+   ]
+  ],
+  "aliases": [
+   "the Lidless",
+   "Lidless",
+   "Captain Sarrow",
+   "Sarrow",
+   "el Sinpárpados",
+   "Sinpárpados"
+  ],
+  "related": [
+   "battle-of-the-krakens-maw",
+   "krakens-maw",
+   "albion-tempest",
+   "captain-bramgard",
+   "admiral-blackheart",
+   "great-hunter-crews",
+   "sharin-bloodblade",
+   "shade-serpentfang"
+  ],
+  "sections": [
+   {
+    "title": "The Lidless",
+    "paragraphs": [
+     "Nobody knew how Silas Sarrow had lost his eyelids. Some said he had cut them away himself, young, so that he would never again miss anything. Some said somebody else had done it, long ago, and that he had spent the rest of his life making the sea pay for it. He never said. He was not a man people asked.",
+     "His eyes sat in his face wet and red-rimmed and much too large, and they did not close, and they did not blink, and when they found you, they stayed. A boy went everywhere behind him with a cup of water and a clean cloth. The boy’s whole work aboard the Gaze of Abyss was to keep his captain’s eyes from drying out.",
+     "He spoke softly and seldom, and his crew took after him. The Gaze was the quietest ship in Blackheart’s armada. Sailors who fought her said that was the worst of it: every other pirate in the south came over the rail howling, and the Gaze’s people came over it without a sound.",
+     "His crew said the ship was named for the way he looked at people. Nobody who had been looked at ever argued."
+    ]
+   },
+   {
+    "title": "The ones he sent home",
+    "paragraphs": [
+     "From every ship he took, Sarrow chose one sailor to live. He held that sailor’s chin, gently, so that they would see him properly. Then he took their eyes with the little hooked knife, and put them in an open boat with water and a sail, and sent them home.",
+     "He wanted the last thing they ever saw to be him, and he wanted them to say so. They did, in every port of the south. Some of them are still alive. You can know them on any quay by the way they turn their faces toward the sea when the wind changes, as if they were still waiting for a sail.",
+     "In the harbors where those boats came in, mothers never needed any other story to keep a child off the docks after dark."
+    ]
+   },
+   {
+    "title": "The quarterdeck",
+    "paragraphs": [
+     "At the Kraken’s Maw, the Gaze of Abyss came through the jaws of the reef in the middle of the afternoon, and the Crimson Tide went in under her guns and lashed herself to the colossus’s side. The Gaze’s quarterdeck was open to the sky, and half the Coalition had a glass on it between broadsides.",
+     "They watched three of the Tide’s crew go up the ladder at Sarrow, one after another, and die at the top of it. Then they watched a Frost Elf with a courtblade, Albion Tempest, go up after them and look the Lidless in the face.",
+     "The little knife opened Albion’s face from the left cheek, over the nose, and up across the eye, and put him on one knee on the sanded deck. Albion threw a fistful of that sand, red and wet, into eyes that could not close. Then he came up with the courtblade, and put it through him.",
+     "Silas Sarrow died with his eyes open. He had never had any choice about that.",
+     "The boy with the cup was never found. Within the hour the Gaze of Abyss was going down into the deep water of the passage, and the Crimson Tide had paid for her at a cost it still does not talk about."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Some of the blind ones still meet on Maw-night, in the back room of a chandler’s. They say they all felt it, wherever they were, the moment he died. They say they felt him stop looking.” (a chandler’s boy of the southern lanes)",
+     "“Divers will bring up anything out of the Gaze that sells. Nobody brings up anything off her quarterdeck. Ask the ones who’ve been down there why, and they change the subject.” (a Maw salvager)",
+     "“The boy with the cup? Grown by now, if he lived. Nobody ever knew his name. That’s the part that keeps me up.” (a Hunter of the Crimson Tide)"
+    ]
+   }
+  ],
+  "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
   }
