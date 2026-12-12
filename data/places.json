@@ -4629,8 +4629,8 @@
    "id": "the-murk",
    "place": "greyhaven",
    "text": {
-    "en": "Ironfort is where the Charter was signed. Bastion is the seat of House Faust and its tourneys. Greyhaven lives with the Murk, a fog thick enough that ships find one another by bells. Stormreach keeps the storm-watch.",
-    "es": "Fuerte de Hierro es donde se firmó la Carta. Bastión es la sede de la Casa Faust y de sus torneos. Puerto Gris vive con la Bruma, una niebla tan espesa que los barcos se encuentran por las campanas. Confín de Tormentas guarda la Vigilia de la Tormenta."
+    "en": "The Northern Frontier is the door of the archipelago, and everyone who lives here knows it. Every great house in Kalvatar has, somewhere back in the family, an ancestor who came ashore in the Frontier fog and decided to stay. That history gives the region its pride and its patience. The north measures a person by what they can do in a crisis, and it expects the rest of the islands to remember who holds the gate.",
+    "es": "La Frontera del Norte es la puerta del archipiélago, y todo el que vive aquí lo sabe. Cada gran casa de Kalvatar tiene, en algún lugar de la familia, un antepasado que llegó a tierra en la bruma de la Frontera y decidió quedarse. Esa historia le da a la región su orgullo y su paciencia. El norte mide a una persona por lo que es capaz de hacer en una crisis, y espera que el resto de las islas recuerde quién guarda la puerta."
    },
    "sources": [
     "northern-frontier#/sections/1/paragraphs/0"
