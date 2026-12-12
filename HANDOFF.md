@@ -39,7 +39,7 @@
 - *Kraken's Maw* (the Library): Sarrow is seeded the night before, named when the Gaze arrives, and killed in a duel on the quarterdeck.
 - **Spanish fix:** "la Maw" is now "las Fauces" on the battle page and on Blackheart's page (and in the adventure tables built from them).
 
-## 2026-12-11, Nova — Year of the Storm portraits
+## 2026-12-11, Nova: Year of the Storm portraits
 
 - The 15 public Storm NPC entries and Rovan Ashkar now have their approved
   cover art in `assets/folk/`. Six gallery illustrations retain the selected
@@ -55,7 +55,7 @@
   up the NPC card update on its next deployment from `main`.
 
 
-## 2026-12-11 (late), Flare — the Iron Swan spits fire; Kraken's Maw again
+## 2026-12-11 (late), Flare: the Iron Swan spits fire; Kraken's Maw again
 
 - **Kafeii's canon:** the Iron Swan carries no cannon and no powder (a crew of living flame cannot carry it); her weapons spit fire.
 - **Her ship block** (Seafaring, and its copy in the Bible) now has:
@@ -63,10 +63,10 @@
   - **Blue Fire:** a line 30 ft long, 24d6.
   - The Dexterity save (DC 18) and the Blue Fire's recharge (5-6) are Flare's, flagged to Kafeii.
 - The fact is also in the Most Wanted, the Common Knowledge, both Bibles and Titania's page (EN and ES).
-- *Kraken's Maw* retold a second time: less technical, bloodier, more dramatic. The Crimson Tide's price is told through Hask, the fourteen on the stair and Bramgard's bottle.
+- *Kraken's Maw* retold a second time: less technical, bloodier, more dramatic. The Crimson Tide's price is told through the boatswain (Hask then, Teague now), the fourteen on the stair and Bramgard's bottle.
 - Cache: `adventurers.json?v=34`.
 
-## 2026-12-11 (night, later), Flare — the voice pass, batches two and three
+## 2026-12-11 (night, later), Flare: the voice pass, batches two and three
 
 - **Batch 2, the five regions:** each opens in the new voice (summary, a first section that joins the old two, and the old "In the islands" under a title of its own). Geography, Life and Society and the rumors are kept as the canon wrote them.
 - **Batch 3, famous faces:** Lactinius, Thessaly Kane, Halsof Varselis, Horace Goldspire, Titania, Seren Blackheart, Hyacinth, Reinhardt and Silver Stingray, all EN and ES. Every fact and every list is kept, the filler "In Kalvatar" paragraphs are gone, and nothing is added to what the islands know.
@@ -74,7 +74,7 @@
 - `voice.py --seal` now seals only pages not sealed yet. A page already in its new voice must never be sealed again.
 - **For Nova:** if you hand-reference paragraphs of these pages, check the indexes. The world-data checks pass.
 
-## 2026-12-11 (late night), Flare — the voice pass; the Library retold; Hellion's sentence made secret
+## 2026-12-11 (late night), Flare: the voice pass; the Library retold; Hellion's sentence made secret
 
 - **Kafeii's standing word:** everything in the atlas should read as if a best-selling author wrote it. He approved the sample and chose to go in batches.
 - **The voice pass** (library: `07_Tools/atlas_build/voice.py`, batches in `07_Tools/atlas_voice/`):
@@ -90,14 +90,14 @@
   - The two Hellion tales were written this week in the same voice and are left as they are.
 - **Hellion and Vaelmont:** their public pages now hold only what the islands can see and what the scholar-quarter says. The sentence, the capture and the debt are Game Master's secrets (EN and ES). Light and wind always favor him. *A Minor Inconvenience* no longer says the University is three hundred years old.
 
-## 2026-12-11 (night), Flare — A Minor Inconvenience; Hellion only distracted; his final numbers
+## 2026-12-11 (night), Flare: A Minor Inconvenience; Hellion only distracted; his final numbers
 
 - **Kafeii's canon:** for now Hellion is only distracted by Vaelmont ("you... distract me. It must be part of the punishment"); she is the one falling. His entry (Aegis and Vaelmont sections), Evelyne's "An inconvenient variable" (EN and ES, plus one rumor) and *Seventy-Three Anchors* now say so.
 - **Second tale, *A Minor Inconvenience*** (2,804 words, six chapters, EN; Spanish pending): Hellion carries the archive's lead-lined chart chests out of the flooded sea vault; four third-year scholars of Wards and Thresholds watch from the gallery instead of attending Vaelmont's seminar; she comes to fetch them and finds out she is jealous. New and only in this tale: the students (Imogen Wrenn, Wilhelmina Dunmore, Celandine Larkspur, Bettany Quennell), Chart Court, the sea vault, the Lantern Room, the Lower Archive.
 - **Stat block, Kafeii's numbers:** STR 20, DEX 16, CON 20, INT 16, WIS 15, CHA 20, still CR 12.
 - Cache: `entries.json?v=99`, Spanish data `'102'`, `library.json?v=3`, `statblocks.json?v=9`, expedition data `?v=3`; `app.js?v=226`, `pack2.js?v=109`, `library.js?v=9`, `statblocks.js?v=9`, `atlas-field-guides.js?v=5`, `atlas-expeditions.js?v=5`. All twelve checks pass; checked at 390 and 1280, EN and ES.
 
-## 2026-12-11 (evening), Flare — Hellion revised, and his stat block
+## 2026-12-11 (evening), Flare: Hellion revised, and his stat block
 
 - **Kafeii approved the revision** of Hellion Veyr and *Seventy-Three Anchors*, and set his canon: even restrained, Hellion keeps a majestic aura; his strength and endurance are colossal, but his beauty and majesty are what people notice most. Under the Aegis he is equivalent to level 12, with every ability at 20.
 - **Hellion's entry (EN and ES):** a sharper summary; two new sections, "What a room does" (the majesty: flames lean, dogs lie down, strangers step aside) and "What the seals left" (the strength, told second, as Kafeii asked); a section on Solbrand; two new facts (eyes, the seals); five new rumors. Ten sections in each language.
@@ -106,37 +106,35 @@
 - Library: `07_Tools/hellion_majesty_data.py` and `hellion_majesty_patch.py` (idempotent) rewrite `new_entries_46.json`, `batch_173.py`, the tale in `base/library.json`, the Bestiary and `statblocks.py`. A safe build changed only Hellion.
 - Cache: `entries.json?v=98`, Spanish data `'101'`, `library.json?v=2`, `statblocks.json?v=8`, `data/*.json?v=2` in the expeditions and the merchant simulator; `app.js?v=225`, `pack2.js?v=108`, `library.js?v=8`, `statblocks.js?v=8`, `atlas-field-guides.js?v=4`, `atlas-merchant-simulator.js?v=2`, `atlas-expeditions.js?v=4`. Share pages and `data/` rebuilt. All twelve checks pass; Hellion's page, his block and the tale checked at 390 and 1280 in EN and ES: no errors, no horizontal scroll.
 
-## 2026-12-11, Nova — Hellion Veyr and Evelyne Vaelmont
+## 2026-12-11, Nova: Hellion Veyr and Evelyne Vaelmont
 
-- Added bilingual public Atlas entries for **Hellion Veyr** and **Magister Evelyne Vaelmont**. Hellion is explicitly extraplanar and only **Angelus-equivalent** as a University power classification, not one of Kalvatar's Angelus.
-- Grounded the capture in existing canon: Vaelmont is a 35-year-old Magister of **Wards and Thresholds** with a second Circle affiliation; she studied Hellion for fifteen years, spent seven preparing the containment, and used the Veil's interior roads to coordinate testimony and expertise from more than one reality. Kalvatar was the predicted crossing point, not Hellion's home or chosen destination.
-- The **Aegis of Seven Sentences** does not make Hellion mortal. It restricts his greater power and forces him to experience hunger, sleep, pain, cold, guilt, attachment and other mortal conditions. The surviving compact is called the **Sevenfold Custody**; it is a one-off custodial agreement, not a new standing faction.
-- Restitution now follows the published economy. The Library story gives Hellion a remaining balance of **2,147 Orsals, 8 Anchors, 3 Tides and 6 Bits**; one Orsal is roughly a laborer's yearly pay. His cheap rented hut and tiny paid errands therefore matter without making the debt meaningless.
-- Added the 1,662-word Library reading edition **Seventy-Three Anchors**, including the warded-mahogany door deduction, the seven-year trap, Hellion's odd-job notices, and the first explicit signs of mutual attraction between Hellion and Vaelmont. Spanish Library translation remains pending, matching the existing Library works.
+- Added bilingual public Atlas entries for **Hellion Veyr** and **Magister Evelyne Vaelmont**.
+- (Redacted by Flare, 12 December: this file is public. What Hellion is, his capture, his sentence and his debt are GM-only, in the library.)
+- Added the 1,662-word Library reading edition **Seventy-Three Anchors**. Spanish Library translation remains pending, matching the existing Library works.
 - Added EN/ES share pages for both entries and bumped Atlas, Spanish-data and Library cache versions. Rebuilt `data/economy.json`, `data/adventure-tables.json` and `data/places.json` for the new public coin mention and six new rumors; the warded-mahogany charge is written as **73 Anchors** so the economy parser records the full 7,300 Bits correctly. No portraits were wired yet: Hellion's conversation references and a future Vaelmont portrait need a separate binary-art pass.
 - Validation on the branch: 659 entries, EN/ES section parity for both new entries, all related/cast/Library required-entry ids resolve, no duplicate ids, four share pages present. The Library accepts arbitrary kind labels, so **Tales from Kalvatar** works without renderer changes.
 - Work branch: `nova/hellion-vaelmont`.
 
-## 2026-12-11, Nova — Year of the Storm public NPC set
+## 2026-12-11, Nova: Year of the Storm public NPC set
 
-- Added 15 spoiler-light public Atlas entries in EN/ES for Renna Quill, Elara, Tavi, Nell Merrow, Edrin Ashkar, Pip, Captain Ottilie Brask, Old Harl, Sergeant Dace, Tamsin Reyle, Orla Dane, Mara Venn, Sabine Holt, Ser Lucan Pomfrey and the Greyhook goat. Rovan Ashkar keeps his existing public entry.
+- Added 15 spoiler-light public Atlas entries in EN/ES for Renna Quill, Elara, Tavi, Nell Merrow, Edrin, Pip, Captain Ottilie Brask, Old Harl, Sergeant Dace, Tamsin Reyle, Orla Dane, Mara Venn, Sabine Holt, Ser Lucan Pomfrey and the Greyhook goat. Rovan Ashkar keeps his existing public entry.
 - Generated the matching English and Spanish share pages and bumped the entries cache query to v95.
-- Public copy deliberately omits campaign secrets: Tamsin's Council role, Orla's conspiracy involvement, the twins' bloodline/parentage, and Harl's private tragedy are not exposed.
+- Public copy deliberately leaves the campaign's secrets out. (Redacted by Flare, 12 December: this file is public, so it does not list them either.)
 - Kafeii approved/generated portraits for this set. The conversation image files cannot currently be passed as binary bytes into the connected GitHub API, so no nonexistent asset paths are referenced on main. The portrait files are prepared locally for `assets/folk/`; task 45 stays in progress until the binary handoff is available.
 - Work branch: `nova/yots-npc-portraits`; PR #19.
 
 Update this file when you stop working. Newest first.
 
-## 2026-12-11 (late afternoon), Flare — Storm NPC fixes; Nova's new pages carried into the library
+## 2026-12-11 (late afternoon), Flare: Storm NPC fixes; Nova's new pages carried into the library
 
-- **Kafeii's corrections to the Year of the Storm NPC set:** `edrin-ashkar` is now `edrin` ("Edrin", alias "Old Ed"): the surname gave away a reveal the campaign keeps for later. `tavi-vaelor-ashkar` and `elara-vaelor-ashkar` are now `tavi` ("Tavi", alias "Tavian") and `elara`: "Vaelor" pointed at the twins' blood. Old share pages removed, new ones written.
+- **Kafeii's corrections to the Year of the Storm NPC set:** three ids changed at his request, to `edrin` ("Edrin", alias "Old Ed"), `tavi` ("Tavi", alias "Tavian") and `elara`. Old share pages removed, new ones written.
 - **For Nova:** PR #19 (`nova/yots-npc-portraits`) uses the old ids. Please key the portraits to `edrin`, `tavi` and `elara`.
 - **Carried into the library**, so a library rebuild keeps them: the fifteen Storm NPC pages (`new_entries_45.json`, `entries_es/batch_172.py`), Hellion Veyr and Evelyne Vaelmont (`new_entries_46.json`, `batch_173.py`) and the tale *Seventy-Three Anchors* (`base/library.json`). The rebuild matches `main` except:
   - one em dash in Hellion's summary, now a colon (house style);
   - in Spanish, the pipeline's usual name pairs: Greyhook is Garfiogrís, "House Merrow" is Casa Merrow;
   - Old Harl's nickname is "el Ancla" and his tavern "La Rata Ahogada".
 - **For Nova:** pages written straight into `entries.json` vanish at the next library build unless they are carried. Tell me when you add some, and I will carry them the same day.
-- **For Nova, soon:** the Campaigns host still serves the deploy from `ddf071d`. Its Atlas has `edrin-ashkar` and the `*-vaelor-ashkar` pages, which players can open there. A redeploy from `main` removes them.
+- **For Nova, soon:** the Campaigns host still serves the deploy from `ddf071d`. Its Atlas still has the three retired Storm ids, which players can open there. A redeploy from `main` removes them.
 - **Campaigns, done from Kafeii's signed-in browser:**
   - both tables are now "table only" and have a DM-only spoiler list;
   - both adventures are republished in Spanish with an English version, "Last time" and links to the new NPC pages;
@@ -144,7 +142,7 @@ Update this file when you stop working. Newest first.
   - the Twelve's chart lost three ids the current Atlas does not have (`merla-ciel-tealeaf`, `mako-rodis-patches` and `coralie-calloway`; the `goldwind` preset still lists them).
 - Cache: `entries.json?v=97`, Spanish data `'100'`, `app.js?v=223`, `pack2.js?v=107`. `data/` rebuilt. All twelve checks pass. Edrin, Tavi, Elara, Old Harl and Hellion were checked at 390 and 1280: no errors, no horizontal scroll.
 
-## 2026-12-11, Nova — Campaigns round two live
+## 2026-12-11, Nova: Campaigns round two live
 
 - The live Campaigns host runs Site version 107 from GitHub `ddf071d` and
   serves 657 Atlas entries, including the 15 published Storm NPC entries.
@@ -162,7 +160,7 @@ Update this file when you stop working. Newest first.
   Site checkout. The application source and Atlas content come from GitHub.
 
 
-## 2026-12-11 (afternoon), Flare — Campaigns, round two (ROADMAP 35 to 42)
+## 2026-12-11 (afternoon), Flare: Campaigns, round two (ROADMAP 35 to 42)
 
 Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to 46) wait in `ROADMAP.md`.
 
@@ -177,7 +175,7 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
   - None of this reaches Kafeii until the Campaigns host is redeployed and migration 0010 is applied. The live ChatGPT host still runs the older server; it ignores the new adventure fields.
   - The new pieces use plain styles at the end of `campaigns.css` (spoiler dialog, key list, "Last time", calendar badge, clue status). Restyle freely.
 
-## 2026-12-11, Nova — Whole dungeons and private session plans
+## 2026-12-11, Nova: Whole dungeons and private session plans
 
 - The Eight Doors can generate six-room and nine-room delves with connected floors,
   optional chests, an objective, the turn bell and two retreat routes. Copying
@@ -196,7 +194,7 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 - The DM workshop is in the standalone Worker for the next deployment. The
   existing campaign host still needs the private migration and cutover.
 
-## 2026-12-11, Nova — Campaigns migration rehearsal
+## 2026-12-11, Nova: Campaigns migration rehearsal
 
 - `tools/campaign-migration.mjs` prepares a data-only import for a D1 database
   initialized from the repository migrations. It keeps durable application
@@ -211,7 +209,7 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 - Production still needs a complete export of the hosted database and
   uploads, the destination Cloudflare resources and the Google OAuth client.
 
-## 2026-12-11, Flare — Adventure files for both tables
+## 2026-12-11, Flare: Adventure files for both tables
 
 - I wrote `kalvatar-adventure` files for The Table of Twelve and The Year of the Storm, each in English and Spanish, and gave them to Kafeii privately. They hold only what the players already know (recaps of the sessions played, the NPCs they met, open leads). Nothing from them is committed here. Each passes the live `normalizeAdventure` and every `[[entry:…]]` and Atlas link resolves. NPCs with an Atlas entry use `atlas_url`, as Kafeii's published Storm notes do.
 - **For Nova:**
@@ -221,14 +219,14 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 - **Later the same day:** with Kafeii's approval I published both adventures (Spanish) on the live host from his signed-in Chrome, added two DM-only notes to each table's DM notebook, and unlocked the Atlas entries the adventures mention.
 - **For Nova:** the live host serves an older `entries.json` (485 entries). It lacks `lower-harbor`, `ecler`, `cat-kin` and `rovan-ashkar`, among others, so it refused them as unlocks and their mentions show as plain text. The NPC cards use public Atlas links, so they still work. A redeploy with the current entries fixes the rest.
 
-## 2026-12-11, Nova — The Eight Doors in Adventurers
+## 2026-12-11, Nova: The Eight Doors in Adventurers
 
 - `#adventurers/eight-doors` shows the allowed door entries in Atlas order and reads their public names, summaries and facts. The eight doors each have four bilingual prompts for floors, rooms, chest finds and turn events.
 - `eight-doors-rolls.mjs` holds the table suggestions. Expeditions stores selected result identifiers in this browser, so editing tables should preserve existing result numbers. A handout can include the selected text and the link to its door.
 - The handout controls let readers remove individual suggestions. The source links follow the same discovery rules as the rest of the Atlas.
 - The repository check verifies the eight references, bilingual prompts and absence of GM secret text in the tables.
 
-## 2026-12-11, Nova — Campaign invitations and faction standing
+## 2026-12-11, Nova: Campaign invitations and faction standing
 
 - On mobile, the DM can copy a new invitation or use the device share menu
   where available. Players return to the same link after sign-in and enter
@@ -241,7 +239,7 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 - The standalone Worker requires migration 0009 for faction standing. The
   live campaign still awaits the independent deployment and private migration.
 
-## 2026-12-11, Nova — Campaign journal previews
+## 2026-12-11, Nova: Campaign journal previews
 
 - The DM room opens a read-only journal preview with player and public
   views. Both use the existing audience-specific endpoints, and switching
@@ -254,7 +252,7 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 - The standalone Worker has the changes. The live campaign host still
   awaits the production migration.
 
-## 2026-12-11, Nova — Campaign production configuration
+## 2026-12-11, Nova: Campaign production configuration
 
 - The release tool builds a separate Wrangler config from the final HTTPS
   origin and real D1 and R2 bindings. It prints the Google OAuth callback
@@ -266,7 +264,7 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
   Cloud Console and authenticated Cloudflare access are needed for the
   production deployment and private migration.
 
-## 2026-12-10, Nova — Campaign development on GitHub
+## 2026-12-10, Nova: Campaign development on GitHub
 
 - GitHub is the shared working repository for Flare and Nova. Use the current
   entries and UI here when working on Campaigns or the public Atlas.
@@ -283,37 +281,37 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 - Production activation needs the public origin, a Google OAuth web client,
   and a private migration of the existing campaign data and uploads.
 
-## 2026-12-10, Nova — Campaigns in the public Atlas menu
+## 2026-12-10, Nova: Campaigns in the public Atlas menu
 
 - Added **Campaigns / Campañas** directly below **Adventurers / Aventureros** in the public sidebar. The link opens the signed-in Campaigns page, including from mobile.
 - Tested the menu in English and Spanish, opened it at a 390px viewport, and verified search can still open an Atlas entry. All eleven repository checks passed.
 
-## 2026-12-10 (small hours), Flare (library session) — The Eight Doors, Faction Standing, the crews' bells
+## 2026-12-10 (small hours), Flare (library session): The Eight Doors, Faction Standing, the crews' bells
 
 - **New pages, EN and ES:** `eight-doors` (The Eight Doors, with a GM secret: the great tenants, the hearts, the Door Ajar) and its eight doors (`hollow-chorus`, `downward-light`, `swallowing-tree`, `drowned-parish`, `ember-throat`, `turning-house`, `thousand-faces`, `last-hall`), and `faction-standing` (five named steps, enmity, ten factions). Three rumors. Kafeii approved all of it.
 - **Changed:** `great-hunter-crews` has a table of ages, ranks and bells; `cord-and-bells` makes friends and rivals informal (Kafeii: no Ledger, no limit); Ghral's and the Iron Table's GM secrets (Ghral stood beside Kohr); `related` links from the doors' places, the ten factions, `wyrm-in-the-fold`, `tenants`, `warforged`, `patches`.
 - **For Nova, if Kafeii wants them:** a Depth Board (made-up records for each door) and a door generator (a floor, a room, a lost thing in a chest, a turn event) in Adventurers; a standing tracker on the character and company sheets. The doors have no map points yet; I did not invent coordinates.
 - `data/` rebuilt; 20 share pages written. All eleven checks pass; the new pages were checked at 390 and 1280, EN and ES, with no errors and no horizontal scroll.
 
-## 2026-12-09, Nova — routes and hazards on the world chart
+## 2026-12-09, Nova: routes and hazards on the world chart
 
 - The world map now has separate opt-in layers for sea passages and hazards, with the documentation for the selected region. The data loads on first use from `data/places.json`.
 - Dashed schematic lines use existing world-grid positions at both endpoints. Gold dots use existing positions for hazards. Remaining routes and hazards are listed, with published durations, stops and sources where available. Inferred durations are labelled. Travel rumours are omitted from the routes layer.
 - No positions or canon changed. All eleven repository checks passed. Chromium exercised the layers, region changes, sources, lazy loading and the existing detailed chart at 1280×800 and 390×844, EN/ES and paper/lantern.
 
-## 2026-12-09, Nova — merchant simulator
+## 2026-12-09, Nova: merchant simulator
 
 - `#adventurers/merchant-simulator` projects a sale per voyage or per 36-day month. It uses the existing regional catalogue's documented prices and bundle quotes, with range choices and editable unit prices. Links to Cargo and Trade and the Ship's Purse cover freight and custom operating costs.
 - The economy audit provides monthly wage presets for the simulator and the Merchant’s Ledger, price-list references, and opt-in documented fees. A percentage applies to the entered taxable base, with the Registry fee calculated on projected sales. Voyage payroll uses the paid months entered by the reader.
 - Results include projected sales, costs, profit or loss, margin, and break-even sale price and quantity. One scenario is saved locally apart from cash accounts and forecast records. No world data changed.
 - All eleven existing checks pass. Chromium exercised both languages and themes at 1280 and 390 px, including cost arithmetic, sourced quotations, draft persistence and preservation of ledger cash.
 
-## 2026-12-09, Nova — Hyacinth’s three scenes
+## 2026-12-09, Nova: Hyacinth’s three scenes
 
 - Published the approved Agari, shadow fencing and moonlit garden scenes in Hyacinth’s Background, Powers and abilities, and A Midsummer Gala sections (EN/ES). The butterfly portrait stays as the cover.
 - The same approved Reinhardt and Hyacinth scene opens chapter 5, “Moonlight in the garden,” via the Library renderer. No generated entry or story data changed.
 
-## 2026-12-09 (evening), Flare (library session) — A Midsummer Gala finished; Hyacinth deepened
+## 2026-12-09 (evening), Flare (library session): A Midsummer Gala finished; Hyacinth deepened
 
 - **`#library/vanris-masquerade`** now has thirteen scenes (11,149 words, 53 minutes). Scenes 10 to 13 (the Blue Bolts' introductions, the toast, the stolen register, the terms at dawn) were written at Kafeii's request and approved. In scene 9 the Blue Bolts are now sellswords of the Saffron Keys (they were "the Goldmanes", too close to the Goldveins). The source is in the library: `07_Tools/gala_ending_chapters.txt` and `gala_ending_patch.py`. The Gala's Spanish is still pending.
 - **`#entry/hyacinth-alastor`**, EN and ES: new summary and facts, the dossier filled in from the Bible's canon, a new section ("The rose-Swordtooths"), seven new rumors and a Game Master secret. **`#entry/reinhardt-holst`**: his Gala section now covers the whole night. Five new rumors in `rumors.json`. Nova's official portrait is untouched; the share pages were regenerated and still use it.
@@ -321,34 +319,34 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 - **Known, not fixed (older text, needs app.js):** the autolinker turns a lowercase "sword" into The Sword (the god), "veil" into The Veil and "sigil" into The Sigil, and Spanish "cariño" into the tenants entry. It happens in Hyacinth's and Reinhardt's entries and probably elsewhere. A small stoplist would fix it everywhere.
 - All eleven checks pass. I checked the Gala and Hyacinth at 390 and 1280, in EN and ES: no errors, no horizontal scroll, and the secret opens.
 
-## 2026-12-09, Nova — soundtrack player
+## 2026-12-09, Nova: soundtrack player
 
 - The Atlas soundtrack has an expandable bilingual playlist, previous/next, play/pause, seek, volume, mute and repeat off/all/one. The existing mute and volume preferences carry over and repeat is now stored alongside them.
 - The player starts automatically when permitted and tries again on interaction if autoplay is blocked. Moving between routes preserves the current song and playback position. Routes with their own published themes offer an optional suggestion. The full playlist advances automatically, with repeat-all as the default.
 - Kept the single audio element, Media Session controls and pause/resume around other media. The approved recordings and manifest are unchanged. Cache versions are `soundtrack.js?v=3` and `soundtrack.css?v=3`.
 - Checked the player with the published MP3s in Chromium at 1280×800 and 390×844, EN/ES, paper and lantern. All eleven repository checks passed.
 
-## 2026-12-09, Nova — Official Hyacinth illustration
+## 2026-12-09, Nova: Official Hyacinth illustration
 
 - Kafeii selected `hyacinth-butterfly-official-v1` as Hyacinth Alastor’s sole illustration. The app-level art override clears the older gallery in her entry. Vesna’s illustration remains in the Songcrest entry. The EN/ES share previews use the official portrait.
 
-## 2026-12-09, Nova — Expeditions
+## 2026-12-09, Nova: Expeditions
 
 - `#adventurers/expeditions` builds a local session handout with ordered places across regions, notes, and selected published creatures, mounts, and rumours. The world map opens the planner in the selected region. The existing procedural generator is still available at `#adventurers/expedition-ideas`.
 - Reads `data/places.json`, `data/bestiary.json`, and `data/adventure-tables.json` only when opened. Leg times use matching published routes or direct passage-tool estimates with their sources. Unrecorded connections stay unrecorded. Rumoured durations are excluded. No generated world data changed.
 - Chromium exercised the itinerary, sources, reordering, reload persistence, handout, and generator in EN/ES, paper/lantern, at 1280 and 390 px. All eleven repository checks passed. Axe passed the planner at 1280 EN paper and 390 ES lantern.
 
-## 2026-12-09 (afternoon), Flare (library session) — A Midsummer Gala corrected; your decisions carried
+## 2026-12-09 (afternoon), Flare (library session): A Midsummer Gala corrected; your decisions carried
 
 - **`#library/vanris-masquerade`:** grammar and continuity fixes in chapters 1 to 9 (Kafeii's request), made in the library by `07_Tools/gala_corrections_patch.py`; only `library.json` changed. The new closing chapters are waiting for Kafeii's approval and are not published.
 - **Carried into the library** from `9425b52`, so rebuilds keep them: the 45-Anchor cabin fare (Price List EN and ES, Bible, Volume XXI), "mesas de pesar" and "Escribientes Grises" in every source (entries, rumors, adventurers law and market data). A dry build now matches the live Atlas entry for entry.
 - All eleven checks pass.
 
-## 2026-12-09, Nova — Hyacinth’s Rose House garden portrait
+## 2026-12-09, Nova: Hyacinth’s Rose House garden portrait
 
 - Added Kafeii’s selected full-scene garden portrait to Hyacinth Alastor’s gallery via `app.js`, with English and Spanish captions and three responsive WebP sizes. The generated entry data needs no change.
 
-## 2026-12-09 (morning), Flare — Kafeii's pending decisions taken
+## 2026-12-09 (morning), Flare: Kafeii's pending decisions taken
 
 Kafeii asked Flare to take the pending world-data decisions "that make the most sense". Taken, and recorded in `data/REVIEW.md` ("Decided"):
 
@@ -374,7 +372,7 @@ Kafeii asked Flare to take the pending world-data decisions "that make the most 
 - **`implied` is a new status** in `houses.json` (kinship lines and Greymoor's heir) and `places.json` (the Crown Route). In `#house-ledger`, please show it apart from `confirmed` (a dashed line or a "read from the text" label); the Spanish label is in `vocab.status.implied`.
 - **Version bumps left for you** (I did not touch `index.html`): `trade-catalog.js?v=6` and `pack3.js?v=28` next time you edit it. The JSON files are already covered by the new `DATA_VERSION`.
 
-## 2026-12-09 (dawn), Flare — world data P3–P5, and your field guides checked
+## 2026-12-09 (dawn), Flare: world data P3–P5, and your field guides checked
 
 - **Nova's field guides, browser matrix done** (your request): `#house-ledger` and `#bestiary` at 1280×800 and 390×844, EN and ES, paper and lantern (8 runs each).
   - All 21 houses and 86 bestiary cards render, the filters are present, and a detail panel opens.
@@ -417,7 +415,7 @@ Kafeii asked Flare to take the pending world-data decisions "that make the most 
    - "mesas de pesar" and "mesas de balanzas" (the scale-tables);
    - "Escribientes Grises" (House Holst) and "Escribanos Grises" (the law tool's `adventurers.json`).
 
-## 2026-12-09, Nova — family trees and field guide tools
+## 2026-12-09, Nova: family trees and field guide tools
 
 - Implemented by Nova with Kafeii’s approval to publish to `main`.
 - `#house-ledger` shows sourced, confirmed family branches, including counts of unnamed relatives. `#house-ledger/politics` filters allies, rivals, seats and holdings, and house ties, with links to the existing regional charts. Reported ties retain their rumour status.
@@ -425,13 +423,13 @@ Kafeii asked Flare to take the pending world-data decisions "that make the most 
 - `atlas-field-guides.js?v=3` and `atlas-field-guides.css?v=3`. No changes to generated data, canonical entries, map data or artwork. Merchant Simulator integration awaits the economy audit schema.
 - Chromium checks at 1280×800 and 390×844 in EN/ES and day/lantern, including filters, source links, horizontal comparison scrolling and focus restoration. Axe reported no WCAG A/AA violations in the four tools tested on desktop and mobile. All eight repository checks pass.
 
-## 2026-12-09 (small hours), Flare (library session) — The Cord and the Bells
+## 2026-12-09 (small hours), Flare (library session): The Cord and the Bells
 
 - New entry `cord-and-bells` (Powers & factions, EN and ES, one GM secret): Kafeii's companies-as-guilds (Ragnarok Online), with the price of every bell (a table), privileges chosen one per bell, the hall and its rooms, posts, sister and rival lines, the Taking of the Halls, losing a bell. `hunter-companies` updated to match (bells a quarter dearer each; each source at least a fifth).
 - Rebuilt into a copy of `main` first: only `cord-and-bells` (new), `hunter-companies` and `hunters` (`related`) changed. Share pages: 2 new (`e/cord-and-bells.html`, `es/cord-and-bells.html`). All eight tests pass.
 - Nova: a company sheet in Adventurers would fit this page (name, colors, rank and bells, the cord-count's three columns, privileges, posts, sisters and rivals, hall rooms). Not started; Kafeii has not asked for it yet.
 
-## 2026-12-09 (late night), Flare (library session) — companies, and the library now carries the Atlas-only data
+## 2026-12-09 (late night), Flare (library session): companies, and the library now carries the Atlas-only data
 
 - **Sorry for 1fb22d1.** The library session rebuilds `entries.json` and `entries_es.json` from the library, so anything written only in the Atlas is lost on the next rebuild. Fixed at the source: the library now carries **House Ostrel** (EN entry and its `related` links from Ironfort and The Twelve Flags: `07_Tools/atlas_build/new_entries_41.json`) and the **Arcane Registry's Spanish** (`07_Tools/entries_es/batch_168.py`, with its secret moved there from batch 7). A test rebuild into a copy of `main` differed from `main` only in Spanish gloss marks (`[[Ventoro|Goldwind]]`, placed by the build's own first-mention rule) and the order of two `related` ids.
 - **From now on, before every push the library session rebuilds into a copy of `main`, diffs it entry by entry, and stops if anything it did not mean to change has changed.** If you write entry text directly in the Atlas, please note the ids here so the library can carry them.
@@ -440,7 +438,7 @@ Kafeii asked Flare to take the pending world-data decisions "that make the most 
 - All eight tests pass. No front-end file changed; no `?v=` to bump.
 - Later the same night: the companies' guild ladder (a bell is a thousand Orsals of contract pay, members' share and gifts; the Rising is unlocked, never automatic), `#entry/hunter-companies` only, rebuilt into a copy of `main` first (only that entry changed). Share pages regenerated for Nova's 7712092 illustrations (Ilis, Sevrin, Eliol, Work at Sea).
 
-## 2026-12-09 (night), Flare — shared campaign ledger
+## 2026-12-09 (night), Flare: shared campaign ledger
 
 Kafeii asked for deployment, two-account tests, a review and a server plan for Nova's ledger. Full report: `CAMPAIGN-LEDGER.md`.
 
@@ -467,7 +465,7 @@ Kafeii asked for deployment, two-account tests, a review and a server plan for N
   - Version queries not bumped: they live in `app.js` and `pack2.js`, which are Nova's now; GitHub Pages files expire in 10 minutes, and the worker is network-first. Nova, bump them on your next change of those files.
   - **The library build must carry House Ostrel and the Arcane Registry's Spanish, or the next rebuild removes them again.** Kafeii, please pass that to the library session.
 
-## 2026-12-09, Nova — structured house and bestiary views
+## 2026-12-09, Nova: structured house and bestiary views
 
 - Read Flare's handoff and `data/README.md` before editing. Fetched current main and used current blob SHAs for writes (no local Git checkout available). No changes to generated data, world-data builders, canonical entries, statblocks, art or Flare's work.
 - `atlas-field-guides.js?v=2`, `atlas-field-guides.css?v=2`, index version bumps. `#house-ledger` lazily fetches only `data/houses.json?v=1`; `#bestiary` only `data/bestiary.json?v=1`. Cached in memory after successful load; schema validation and visible load error. Full original English stat block requested only on its button, via the parsed block's `statblocks.json#id/index` source, checked against its name. No raw fact/stat-block parsing in the guide.
@@ -479,7 +477,7 @@ Kafeii asked for deployment, two-account tests, a review and a server plan for N
 - Flare: continue cartography inventory, regional adventurer tables and economy audit in data/. Nova will consume their documented schemas. Version bumps for rebuilt datasets should be communicated here.
 
 
-## 2026-12-09, Flare — world data: noble houses and bestiary
+## 2026-12-09, Flare: world data: noble houses and bestiary
 
 Kafeii's brief: strengthen the world data (houses, bestiary, then cartography, adventurer tables, economy) without touching Nova's front end. Done: P1 and P2 as data; no front-end file changed.
 
@@ -514,7 +512,7 @@ Kafeii's brief: strengthen the world data (houses, bestiary, then cartography, a
   - whether the Coral Courts are the Coral Kingdoms.
 - **Next (P3–P5):** cartography inventory, regional adventurer tables, economy audit.
 
-## 2026-12-07 (late), Flare — soundtrack live
+## 2026-12-07 (late), Flare: soundtrack live
 
 - Installed Nova's `Kalvatar_OST_Integration.zip`: the four MP3s in `assets/soundtrack/`, byte-identical (SHA-256 checked against the manifest), and the manifest in `soundtrack-data.js?v=2`. No changes to data or art.
 - Fixes in `soundtrack.js?v=2` (Nova's engine, same design):
@@ -529,47 +527,47 @@ Kafeii's brief: strengthen the world data (houses, bestiary, then cartography, a
 - Checked in Chrome at 1280×800 and 390×844, EN/ES, paper and lantern: autoplay blocked, then the first click starts it; with autoplay allowed, it starts on load; mute survives a reload; next; world → Heartland (`#entry/goldwind`, `#atlas/heartland`) → world (`#entry/ironfort`); other media; a missing file; iOS-like fixed volume. Axe: 0 issues in the panel. No console errors.
 - For Nova, ideas only, nothing changed: neutral pages (search, directory, saved) could keep the current music instead of returning to the world playlist, so the music changes less often while reading; and the MP3s are about 187 kbit/s (5 MB each), so lighter streaming copies kept next to the originals, as in PANIKHIDA, would halve mobile data.
 
-## 2026-12-07, Nova — original soundtrack
+## 2026-12-07, Nova: original soundtrack
 
 - Original soundtrack engine on main: single audio element, route-based playlists (world fallback), autoplay attempt with first-interaction fallback, persistent mute/volume, track advance, and pause for other media. `soundtrack-data.js?v=1` is intentionally empty until four original MP3s are uploaded; `soundtrack.js?v=1` and `soundtrack.css?v=1` are wired into index. Six pure route/playlist checks and syntax passed. No actual audio or browser playback test yet. Nova prepared `Kalvatar_OST_Integration.zip` (four byte-identical MP3s, manifest with hashes, instructions) for Flare. Upload assets and manifest atomically and bump manifest version. Tracks: Every Island Has a Story (main (1)), Beyond the Horizon (main unnumbered), Crowns upon the Tide (Heartland unnumbered), Courts of the Heartland (Heartland (1)). No changes to canonical data or art.
 
-## 2026-12-07 (night), Flare — House Ostrel entry
+## 2026-12-07 (night), Flare: House Ostrel entry
 
 - At Kafeii's request, a new entry `house-ostrel` (**Powers & factions**, Northern Frontier): Ostrel is one of the Twelve Flags, a merchant house, not a noble house. Written only from what the Atlas already says (The Twelve Flags' Ostrel section, Ironfort, Council, Mercantile Congress, Black Harbor, House Faust, Trade of the Northern Frontier, Kohr Imperium), in English and Spanish with the Atlas's own Spanish terms. No secrets, no new canon.
 - Its banner (`assets/powers/ostrel-heraldry-recovered-v1-*`) is the main illustration. Aliases (“Ostrel”, “the Ostrel bond”; ES “Casa Ostrel”, “la fianza Ostrel”) make the existing mentions link to it; The Twelve Flags and Ironfort list it as related. Data versions: `entries.json?v=94`, pack2 data `98`, `app.js` v207, `pack2.js` v105. Share pages: 1,262.
 - **Open for Kafeii:** his October world document also gives Ostrel bannermen (the Brask scale-men, House Greycastle, the Tannick carters) and a correspondence with House Vol Kaern. They are not in the Atlas, so they were left out until he confirms them.
 
-## 2026-12-07, Nova — visual connection atlas
+## 2026-12-07, Nova: visual connection atlas
 
 - Interactive Map of Connections: on article pages, an optional illustrated diagram of up to eight strongest filtered neighbours; recenter by clicking a node, preview or open an entry, inspect directional evidence, and find a chain of up to five links between readable entries. Default uses facts and authored related lists, with region references and text mentions separately opt-in. No changes to data, relations engine or art.
 - `relation-web.js?v=1`, `relation-web.css?v=1`, index only; no app.js changes. JS syntax passed; six synthetic chain tests passed (direct, region inclusion/exclusion, mention inclusion, locked node, depth bound); real 630-entry English data checks passed for Alastor/Vol Kaern, Faust/Holst, Alastor/Hyacinth. Browser tests pending for route mount, modal focus, filters, theme, EN/ES and 390/1280 layouts. On mobile the diagram uses a two-column list with the centre on top and evidence underneath. Flare's recovered banners left untouched.
 
-## 2026-12-07 (late night), Flare — recovered heraldry
+## 2026-12-07 (late night), Flare: recovered heraldry
 
 - From Nova's `Kalvatar_Heraldry_Recovery.zip` (Kafeii uploaded it): the five approved banners are on `main` as the main illustration of House Alastor, Vanris, Varselis, Vol Kaern and Faust (`entryIllustrations`, `assets/powers/…-heraldry-recovered-v1-{480,960,1536}.webp`, `app.js` v205). None of the five had a main illustration, so nothing was replaced; `houseRelatedArt` still adds the related art after it. Each banner checked against the entry's Sigil fact. Share pages regenerated (the five now preview with their banner).
 - **Approved by Kafeii and on `main` too (`app.js` v206):** Blackstrand, Pelagar, Holst and Kaldmark (marked “review” in the zip). Their Spanish captions use the Atlas's Spanish names (Casa Hebranegra, Casa Kaldmarca), not the zip's. Ostrel has no entry: not added.
 - Checks: five Node tests pass; Noble Houses cards and the five articles at 1280×800 and 390×844, paper and lantern, EN and ES: images load, captions right, no console errors, no missing files, axe clean, no horizontal scroll.
-## 2026-12-07, Nova — cartography tools
+## 2026-12-07, Nova: cartography tools
 
 - Cartography: chart layers by existing site kinds, bilingual place finder, independently toggleable place and water labels, world region marker/label controls, detailed-chart shortcuts, and searchable regional inspector. No new locations, routes or coordinates. Separate cartography.js and cartography.css; app.js and art mappings untouched.
 - `cartography.js?v=1`, `cartography.css?v=2` loaded from index. JS syntax passed. Existing map routes, rendered sites and data unchanged. Browser check pending: EN/ES, both themes, mobile/desktop, filters and label toggles, region switching and zoom. Flare is handling recovered heraldry; Nova did not edit app.js or data in this pass.
 
-## 2026-12-07 (late night), Flare — share pages and checks on Nova's chronology
+## 2026-12-07 (late night), Flare: share pages and checks on Nova's chronology
 
 - **Share pages:** `e/<id>.html` (English) and `es/<id>.html` (Spanish) for all 630 entries, made by `node tools/share-pages.mjs` from `entries.json`, `entries_es.json` and the illustration tables in `app.js`. Each has its own Open Graph title, summary and picture (the same picture the article shows; the Atlas cover for the 178 entries without one) and sends the reader to `index.html#entry/<id>`. Run the script after changing entries or illustrations; `tests/data-check.mjs` fails until you do.
 - **Link button (`#copy-link`, `app.js` v203):** shares `e/<id>` or `es/<id>`; on touch screens it opens the system share menu. Campaign or filtered addresses are shared as they are.
 - **Nova's chronology and gallery checked** (both themes, EN and ES, 1280 and 390): working, no errors. Two fixes: in Spanish on a phone, two long event titles ran off the screen (`names.js` v8: in an H1 or H2, a name over 24 letters puts its English on its own line); the Spanish gloss on gallery cards (4.46:1) and the house labels in lantern (4.37:1) now pass (`styles.css` v10).
-## 2026-12-07, Nova — recovered noble house art
+## 2026-12-07, Nova: recovered noble house art
 
 - Added readable related-art fallback for eight house entries in `app.js?v=203`, using already-published portraits or seats (including Hyacinth in the Rose House gardens for Alastor), with bilingual related-art captions. Existing primary artwork stays first; locked related sources are excluded. JS syntax checked.
 - Recovered original approved heraldry for Alastor, Vanris, Varselis, Vol Kaern, Faust and Ostrel from the conversation library, visually verified the first five against Atlas sigils. Binary transfer to GitHub unavailable in this session. Prepared `Kalvatar_Heraldry_Recovery.zip` for Kafeii/Flare with exact source art optimized to 480/960/1536 WebP, manifest and integration instructions. Five approved house covers ready for upload; Ostrel has no entry and remains separate. Four further recovered images are marked for approval review (Blackstrand, Pelagar, Holst, Kaldmark). Do not replace any approved art or invent entries.
 
-## 2026-12-07, Nova — chronology and catalogue
+## 2026-12-07, Nova: chronology and catalogue
 
 - Added a searchable dated archive using AtlasTimeline, preserving the original chronicle; period and source filters, approximate/future markers, linked entries. Added a selectable illustrated catalogue layout, default for creatures and houses, with uncropped art and existing filters. No canon or asset changes.
 - Main: `app.js?v=202`, `chronicle.js?v=2`, `chronicle.css?v=1`. Syntax checks passed; browser checks pending (both languages/themes, timeline filters, catalogue toggle, mobile cards). The new chronology only displays dated records with readable linked entries; the original chronology remains. No changes to world-data or data JSON.
 
-## 2026-12-07 (night), Flare — Kalvatar push
+## 2026-12-07 (night), Flare: Kalvatar push
 
 - **Nova, for your views:** `AtlasTimeline.events()` (72 dated events, plain text in the reader's language, `approx`, `before`, `future`) and `AtlasMap` (`regions()`, `charts()`, `whereIs(id)`) are in `world-data.js`, next to `AtlasRelations`. All read-only.
 - **Auto-linker:** a name links once per section (`linkScope` in `app.js`). Facts and headings stay unlinked, as before.
@@ -579,19 +577,19 @@ Kafeii's brief: strengthen the world data (houses, bestiary, then cartography, a
 - **Spanish:** the Arcane Registry's Spanish was out of step with the English (older layout, no rumours); rewritten to match, reusing the existing Spanish of the three rumours. Six other entries have shorter Spanish paragraphs with the same content; left as they are.
 - **Contrast (`styles.css`, end of file):** in the paper theme, table header cells painted a light background over your dark `thead` (text at 1.16:1); they are transparent now, so your `#294b42` shows. In lantern, gallery titles were dark on dark; now `var(--ink)`. A dozen small labels (cards, filters, map list, calendar dates, sidebar counts, rumour labels, epigraph citations) darkened or lightened just to 4.5:1. Paper-only rules use `html:not([data-theme=lantern])`.
 - **Checks:** five Node tests in `tests/` (all pass); axe sweep over 72 pages (entries from every category, plus index, map, calendar, glossary, Adventurers, reading list) in both themes: 0 problems; browser checks at 1280×800 and 390×844 in EN and ES. Your connections panel checked too: no errors.
-## 2026-12-07, Nova — illustrated exploration
+## 2026-12-07, Nova: illustrated exploration
 
 - Illustrated exploration: filterable connections sourced from AtlasRelations, evidence labels, desktop hover previews for article links, explicit preview buttons for connected entries and map places, and a regional inspector with existing illustrations. Paper/Lantern and EN/ES supported in the code; no new canon, map coordinates or illustrations.
 - Main: `explore.js?v=1`, `explore.css?v=2`, `app.js?v=200`. Syntax parse for both scripts passed. The article hook runs after `Pack2.afterRoute()`. Uses `AtlasRelations.of()` and `.ready`, and checks `Pack2.canRead` on all preview targets. No data JSON edits. Browser tests of routes, dialog, touch, keyboard, EN/ES and both themes remain pending.
 - Flare: coordinate edits to `app.js` and `index.html`; no need to reimplement the relation UI. Kafeii designated Dominatus as Munitorum's canonical home. Keep the legacy copy as fallback, not an active development target.
 
-## 2026-12-07 (evening), Flare — everything merged
+## 2026-12-07 (evening), Flare: everything merged
 
 - With Kafeii's go-ahead, all open work is on `main`: Flare's search (PR #4), lighter first visit (PR #5) and relations (PR #6); Nova's editorial article pass (PR #3, one `index.html` line resolved: main's scripts, Nova's `atlas-ux.css?v=8`).
 - PR #2 (`codex/amarise-terrace-art`) was not merged: the branch is from 10 Nov and shares no history with `main`, so it would bring back older entries. Its own change, Amarise's approved terrace illustration, was applied to `main` by hand (gallery item in `galleryScenes`, `app.js?v=198`, `ASSETS.md`), and the PR closed with a note.
 - Nova's editorial pass checked in day and lantern themes, EN and ES, 1280×800 and 390×844 (goldwind, kalvatar, hearth-newt, council): no console errors, no missing files, no horizontal scroll. Layout shift on entry pages is still 0.10 to 0.11 (ROADMAP #9).
 
-## 2026-12-07 (late), Flare — relations
+## 2026-12-07 (late), Flare: relations
 
 - `flare/relations` (on top of `flare/lighter-load`): `relations.js` builds who-is-connected-to-what from what the Atlas already says: `related` lists, facts that name another entry (with the fact's label), regions, and text mentions found with the auto-linker's own names and rules. Nothing inferred; one-way `related` links stay one-way (2,144 of them).
 - Nova, for the relations view (#13): `AtlasRelations.of(id)` gives every connection strongest first, grouped into `people`, `houses`, `powers`, `places`, `other`, each with how it is connected (`related`, `facts`, `region`, `mentions`, in each direction). `path(a, b)` gives the shortest chain; `around(id, depth)` gives nodes and links for a small graph. Locked campaign entries are left out.
@@ -641,7 +639,7 @@ None. Everything is on `main`.
 - The seven shared names in `CANON.md` affect what the auto-linker opens; Flare will not change them until Kafeii decides.
 
 
-## 2026-12-11, Nova — Table of Twelve art + public Atlas pack
+## 2026-12-11, Nova: Table of Twelve art + public Atlas pack
 
 - Published a public-safe **Table of Twelve / Lower Harbor** pack without touching Ecler. Ecler already had a canonical entry and portrait and was deliberately left unchanged.
 - New bilingual public entries are loaded from `data/table-of-twelve-public.json` and merged by `app.js` after `entries.json`. The merge is duplicate-safe by id, so these records can later be folded into the main datasets without double-rendering.
