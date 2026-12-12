@@ -275,3 +275,28 @@
  .article-wrap .article-toc button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.article-wrap .article-related .related-link{transition:none}.article-wrap .article-related .related-link:hover{transform:none}}
+
+
+/* Entry covers preserve the complete illustration, regardless of viewport shape.
+   Keep the shared title overlay; never crop a portrait to fill a landscape frame. */
+.article-wrap .article-cover--illustrated {
+ background:radial-gradient(ellipse at 50% 35%,#253e42 0%,#0c2228 78%);
+}
+.article-wrap .article-cover--illustrated .article-cover-art img {
+ object-fit:contain;
+ object-position:center center;
+}
+.article-wrap .article-cover--illustrated.portrait-cover {
+ min-height:clamp(500px,65vw,720px);
+}
+.article-wrap .article-cover--illustrated.portrait-cover .article-cover-art img {
+ object-position:center top;
+}
+.article-wrap .article-cover--illustrated .article-cover-art::after {
+ background:linear-gradient(0deg,#0c2228f2 0%,#102c33a8 13%,#102c3320 30%,transparent 48%);
+}
+@media(max-width:720px){
+ .article-wrap .article-cover--illustrated.portrait-cover {
+  min-height:clamp(360px,125vw,620px);
+ }
+}
