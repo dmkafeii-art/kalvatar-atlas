@@ -119,3 +119,21 @@ public and verifies that the Google flow returns players to their invitation.
 Keep campaign records, DM material, uploaded character files, OAuth secrets
 and backup exports in private runtime storage. The GitHub repository contains
 the code, the database schema and material already approved for public reading.
+
+## Replace the private Atlas notes
+
+Use the production setup above. Confirm that the private R2 bucket has no public
+domain or public development URL and that your signed-in account owns the
+single DM slot in D1. Keep the previous export in your private library for rollback.
+
+From the root of the clean Atlas checkout, signed into Wrangler, run this once
+per update. Replace the path with your private export outside this repository.
+
+    node tools/replace-gm.mjs "/path/to/private/library/gm-secrets.json"
+
+The command checks the bilingual file and public checkout before replacing
+the whole object in the bucket named in server/wrangler.production.json.
+Reload an article on Campaigns after signing in. To roll back, run the same
+command with the previous file. For a check without uploading, run
+`GM_SECRETS_FILE=/path/to/gm-secrets.json node tests/public-export-check.mjs`.
+Never upload the file as a campaign attachment or commit it to GitHub.

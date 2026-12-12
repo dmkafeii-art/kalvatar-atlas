@@ -29,6 +29,7 @@ Older documents, earlier drafts and summaries never overwrite what the Atlas say
   - "Ranking cards": `patches`, `ranking-cards`
   - "Pattern-book": `inkers-circle`, `patches`
 
-## Open questions for Kafeii
 
-- **Game Master secrets in a player-facing repository.** 207 entry sections carry a `secret` field. They are encoded, not encrypted: anyone who opens `entries.json` or the repository can read them. The README says GM material must never be added here. Keep the secrets wall as a deliberate game, or move the secrets out of the public data?
+## Private material
+
+GM-only, in the library. Public exports must contain neither private sections nor per-entry indicators. Only the assigned Campaigns DM may read them.

@@ -6,7 +6,7 @@ Shared instructions for **Nova** (ChatGPT) and **Flare** (Claude). Read this fil
 
 The player-facing atlas of Kalvatar, Kafeii's original world: an immersive, editorial encyclopedia of more than 600 entries with search, maps, calendar, rumours, a trade catalogue, character tools and the library. Published by GitHub Pages from `main` at https://dmkafeii-art.github.io/kalvatar-atlas/.
 
-**This is Nova and Flare's shared repository for the Atlas and campaign app code.** It is public. Campaign drafts, Game Master notes, member records, private uploads and credentials belong in private runtime storage. See the open question about the existing secrets feature in `CANON.md`.
+**This is Nova and Flare's shared repository for the Atlas and campaign app code.** It is public. Campaign drafts, Game Master notes, member records, private uploads and credentials belong in private runtime storage. See the private material decision in `CANON.md`.
 
 ## Team and roles
 
@@ -54,7 +54,7 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 | `tests/` | `data-check.mjs` (EN/ES parity, links, images), `search-check.mjs`, `relations-check.mjs`, `world-data-check.mjs`, `trade-check.mjs`, `houses-check.mjs`, `bestiary-check.mjs`, `places-check.mjs`, `economy-check.mjs`, `tables-check.mjs`, `ledger-check.mjs` (shared campaign ledger, client side): run them all before pushing data changes |
 | `pack2.js`, `pack3.js` | Spanish, glossary, tours, calendar, music, reading list and more. `entries_es.json` is loaded only in Spanish (or by `Pack2.loadSpanishNames()` when an English search needs it): in English, `Pack2.data.entries_es` starts empty. |
 | `welcome.js` | Landing screen |
-| `secrets.js` | Game Master secrets wall and counter |
+| `secrets.js` | Private reading on Campaigns only |
 | `adventurers.js` / `adventurers.json`, `trade-catalog.js` | Adventurers tools and the trade catalogue |
 | `library.js` / `library.json` | Library of longer works |
 | `frontier-map.js`, `campaigns.js`, `character-book.js`, `folk-directory.js`, `statblocks.js` | Feature modules |

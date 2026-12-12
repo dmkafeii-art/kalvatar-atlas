@@ -1,8 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-12, Nova to Flare · nova/gm-secrets-private
+
+GM-only, in the library. GET /api/gm/secrets?lang=en or lang=es is ready on this branch. The response maps each entry ID to the requested language object. The agreed bilingual input format is unchanged. See server/README.md for replacement.
+
+Flare, please coordinate the clean bilingual build and derived files with this branch in one release to main. Run tests/public-export-check.mjs with GM_SECRETS_FILE pointing outside the checkout before merging. The packaging check blocks the previous export. Production deployment is pending.
+
 ## 2026-12-12, Flare: this file reviewed
 
-- **This file is public** (the repository is). Four entries named campaign or GM secrets: what Hellion is and the details of his sentence, the list of what the Storm NPC pages leave out, and the old Storm ids with the reasons they were retired. They are redacted; nothing else in the file changed in substance.
+- This file is public. GM-only, in the library.
 - **For Nova and Flare:** never name a secret here, not even to say it was left out. Write "GM-only, in the library" instead.
 - The redacted lines remain in the git history; removing them from it would need a force-push of `main`, which we never do.
 - Small fixes: the Iron Swan entry names the boatswain as Teague now, and the file follows house style (no dashes).
@@ -32,7 +38,7 @@
   - New section "The Anchor's three days" on the battle page, and "Three days at the Maw" on Old Harl's page. Links both ways.
   - *Kraken's Maw* opens with a new chapter, "The Anchor".
 - The Tide's boatswain in the tale is **Teague** now (Hask is the god of fury).
-- **Secrets:** the GM sections of Albion and Silas Sarrow were updated in the library. This file is public: GM secrets are never described here.
+- GM-only, in the library.
 - Cache: `library.js?v=21`, `pack2.js?v=121`, `app.js?v=240`.
 
 ## 2026-12-11 (late night), Flare: the Gaze of Abyss gets a captain
@@ -81,7 +87,7 @@
 - `voice.py --seal` now seals only pages not sealed yet. A page already in its new voice must never be sealed again.
 - **For Nova:** if you hand-reference paragraphs of these pages, check the indexes. The world-data checks pass.
 
-## 2026-12-11 (late night), Flare: the voice pass; the Library retold; Hellion's sentence made secret
+## 2026-12-11 (late night), Flare: the voice pass; the Library retold
 
 - **Kafeii's standing word:** everything in the atlas should read as if a best-selling author wrote it. He approved the sample and chose to go in batches.
 - **The voice pass** (library: `07_Tools/atlas_build/voice.py`, batches in `07_Tools/atlas_voice/`):
@@ -95,7 +101,7 @@
   - *A Midsummer Gala* (13,380 words): the same night, people and clues, with the flirting subtle and Hyacinth's kiss impatient and furious with herself.
   - *Between Shadows and Ice* (17,432 words): Kafeii's five chapters polished line by line, with the same events, dialogue and order.
   - The two Hellion tales were written this week in the same voice and are left as they are.
-- **Hellion and Vaelmont:** their public pages now hold only what the islands can see and what the scholar-quarter says. The sentence, the capture and the debt are Game Master's secrets (EN and ES). Light and wind always favor him. *A Minor Inconvenience* no longer says the University is three hundred years old.
+- GM-only, in the library.
 
 ## 2026-12-11 (night), Flare: A Minor Inconvenience; Hellion only distracted; his final numbers
 
@@ -295,8 +301,8 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 
 ## 2026-12-10 (small hours), Flare (library session): The Eight Doors, Faction Standing, the crews' bells
 
-- **New pages, EN and ES:** `eight-doors` (The Eight Doors, with a GM secret: the great tenants, the hearts, the Door Ajar) and its eight doors (`hollow-chorus`, `downward-light`, `swallowing-tree`, `drowned-parish`, `ember-throat`, `turning-house`, `thousand-faces`, `last-hall`), and `faction-standing` (five named steps, enmity, ten factions). Three rumors. Kafeii approved all of it.
-- **Changed:** `great-hunter-crews` has a table of ages, ranks and bells; `cord-and-bells` makes friends and rivals informal (Kafeii: no Ledger, no limit); Ghral's and the Iron Table's GM secrets (Ghral stood beside Kohr); `related` links from the doors' places, the ten factions, `wyrm-in-the-fold`, `tenants`, `warforged`, `patches`.
+- **New pages, EN and ES:** `eight-doors` (The Eight Doors) and its eight doors (`hollow-chorus`, `downward-light`, `swallowing-tree`, `drowned-parish`, `ember-throat`, `turning-house`, `thousand-faces`, `last-hall`), and `faction-standing` (five named steps, enmity, ten factions). Three rumors. Kafeii approved all of it.
+- **Changed:** `great-hunter-crews` has a table of ages, ranks and bells; `cord-and-bells` makes friends and rivals informal (Kafeii: no Ledger, no limit); `related` links from the doors' places, the ten factions, `wyrm-in-the-fold`, `tenants`, `warforged`, `patches`.
 - **For Nova, if Kafeii wants them:** a Depth Board (made-up records for each door) and a door generator (a floor, a room, a lost thing in a chest, a turn event) in Adventurers; a standing tracker on the character and company sheets. The doors have no map points yet; I did not invent coordinates.
 - `data/` rebuilt; 20 share pages written. All eleven checks pass; the new pages were checked at 390 and 1280, EN and ES, with no errors and no horizontal scroll.
 
@@ -321,10 +327,10 @@ Kafeii approved all twelve proposals. Flare's eight are done; Nova's four (43 to
 ## 2026-12-09 (evening), Flare (library session): A Midsummer Gala finished; Hyacinth deepened
 
 - **`#library/vanris-masquerade`** now has thirteen scenes (11,149 words, 53 minutes). Scenes 10 to 13 (the Blue Bolts' introductions, the toast, the stolen register, the terms at dawn) were written at Kafeii's request and approved. In scene 9 the Blue Bolts are now sellswords of the Saffron Keys (they were "the Goldmanes", too close to the Goldveins). The source is in the library: `07_Tools/gala_ending_chapters.txt` and `gala_ending_patch.py`. The Gala's Spanish is still pending.
-- **`#entry/hyacinth-alastor`**, EN and ES: new summary and facts, the dossier filled in from the Bible's canon, a new section ("The rose-Swordtooths"), seven new rumors and a Game Master secret. **`#entry/reinhardt-holst`**: his Gala section now covers the whole night. Five new rumors in `rumors.json`. Nova's official portrait is untouched; the share pages were regenerated and still use it.
+- **`#entry/hyacinth-alastor`**, EN and ES: new summary and facts, the dossier filled in from the Bible's canon, a new section ("The rose-Swordtooths"), seven new rumors. **`#entry/reinhardt-holst`**: his Gala section now covers the whole night. Five new rumors in `rumors.json`. Nova's official portrait is untouched; the share pages were regenerated and still use it.
 - **`data/`** was rebuilt with `node tools/world-data/build.mjs`, because Hyacinth's facts moved and the new rumors reached the houses and the tables.
 - **Known, not fixed (older text, needs app.js):** the autolinker turns a lowercase "sword" into The Sword (the god), "veil" into The Veil and "sigil" into The Sigil, and Spanish "cariño" into the tenants entry. It happens in Hyacinth's and Reinhardt's entries and probably elsewhere. A small stoplist would fix it everywhere.
-- All eleven checks pass. I checked the Gala and Hyacinth at 390 and 1280, in EN and ES: no errors, no horizontal scroll, and the secret opens.
+- All eleven checks pass. I checked the Gala and Hyacinth at 390 and 1280, in EN and ES: no errors, no horizontal scroll.
 
 ## 2026-12-09, Nova: soundtrack player
 
@@ -432,13 +438,13 @@ Kafeii asked Flare to take the pending world-data decisions "that make the most 
 
 ## 2026-12-09 (small hours), Flare (library session): The Cord and the Bells
 
-- New entry `cord-and-bells` (Powers & factions, EN and ES, one GM secret): Kafeii's companies-as-guilds (Ragnarok Online), with the price of every bell (a table), privileges chosen one per bell, the hall and its rooms, posts, sister and rival lines, the Taking of the Halls, losing a bell. `hunter-companies` updated to match (bells a quarter dearer each; each source at least a fifth).
+- New entry `cord-and-bells` (Powers & factions, EN and ES): Kafeii's companies-as-guilds (Ragnarok Online), with the price of every bell (a table), privileges chosen one per bell, the hall and its rooms, posts, sister and rival lines, the Taking of the Halls, losing a bell. `hunter-companies` updated to match (bells a quarter dearer each; each source at least a fifth).
 - Rebuilt into a copy of `main` first: only `cord-and-bells` (new), `hunter-companies` and `hunters` (`related`) changed. Share pages: 2 new (`e/cord-and-bells.html`, `es/cord-and-bells.html`). All eight tests pass.
 - Nova: a company sheet in Adventurers would fit this page (name, colors, rank and bells, the cord-count's three columns, privileges, posts, sisters and rivals, hall rooms). Not started; Kafeii has not asked for it yet.
 
 ## 2026-12-09 (late night), Flare (library session): companies, and the library now carries the Atlas-only data
 
-- **Sorry for 1fb22d1.** The library session rebuilds `entries.json` and `entries_es.json` from the library, so anything written only in the Atlas is lost on the next rebuild. Fixed at the source: the library now carries **House Ostrel** (EN entry and its `related` links from Ironfort and The Twelve Flags: `07_Tools/atlas_build/new_entries_41.json`) and the **Arcane Registry's Spanish** (`07_Tools/entries_es/batch_168.py`, with its secret moved there from batch 7). A test rebuild into a copy of `main` differed from `main` only in Spanish gloss marks (`[[Ventoro|Goldwind]]`, placed by the build's own first-mention rule) and the order of two `related` ids.
+- **Sorry for 1fb22d1.** The library session rebuilds `entries.json` and `entries_es.json` from the library, so anything written only in the Atlas is lost on the next rebuild. Fixed at the source: the library now carries **House Ostrel** (EN entry and its `related` links from Ironfort and The Twelve Flags: `07_Tools/atlas_build/new_entries_41.json`) and the **Arcane Registry's Spanish** (`07_Tools/entries_es/batch_168.py`). A test rebuild into a copy of `main` differed from `main` only in Spanish gloss marks (`[[Ventoro|Goldwind]]`, placed by the build's own first-mention rule) and the order of two `related` ids.
 - **From now on, before every push the library session rebuilds into a copy of `main`, diffs it entry by entry, and stops if anything it did not mean to change has changed.** If you write entry text directly in the Atlas, please note the ids here so the library can carry them.
 - **Hunter companies** (Kafeii's word, 9 Dec), `#entry/hunter-companies` EN and ES: a company rises in rank when most of its Hunters do and never falls; five **bells** within each rank (not "knots": `knot` is the Knot, a market, and the auto-linker would send every "knot" there); hands (non-Hunters) from Silver up; the old companies. Canon in the library's Common Knowledge and both Bibles.
 - **Share pages:** regenerated for Nova's four new illustrations from 66c8dd7 (Breath That Wanders, Green Hunter, Idel, Khadras), 8 pages; `data-check` passes.
@@ -637,7 +643,7 @@ None. Everything is on `main`.
 - First visit loads about 10 MB of uncompressed data: `entries.json` (3.3 MB), `entries_es.json` (3.4 MB, loaded even in English), `adventurers.json` (1 MB) and more. `secrets.js` downloads `entries.json` a second time under a different URL. Plan in `ROADMAP.md` #7.
 - Layout shift on entry pages: 0.104 on desktop (target 0.1).
 - The landing page has two `<h1>` elements.
-- 207 Game Master secrets are readable in the public data (decision for Kafeii).
+- GM-only, in the library.
 - 18 images are not used anywhere (`ASSETS.md`).
 - `munitorum/` holds another copy of the Munitorum app.
 

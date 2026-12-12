@@ -15,7 +15,7 @@
  * marked private or no-store is ever kept. Copies an older version of this file may have kept
  * of such responses are deleted when this version starts.
  */
-const CACHE = 'kalvatar-atlas-v1';
+const CACHE = 'kalvatar-atlas-v2';
 const MAX_IMAGES = 400;
 const scope = new URL('./', self.location).pathname;
 // Server routes that carry an account: never answered by this worker, never kept.
@@ -25,7 +25,7 @@ const isPrivateResponse = response => /\b(?:no-store|private)\b/i.test(response.
 
 self.addEventListener('install', event => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE).then(cache => cache.add(scope)).catch(() => {}));
+  event.waitUntil(caches.open(CACHE).then(async cache => { const page = await fetch(scope); if (page.ok && !isPrivateResponse(page)) await cache.put(scope, page); }).catch(() => {}));
 });
 
 self.addEventListener('activate', event => {

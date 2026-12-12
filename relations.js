@@ -86,7 +86,7 @@ window.AtlasRelations = (() => {
     if (typeof aliases === 'undefined' || !aliases.length || typeof isAliasInContext !== 'function') { resolveReady(); return ready; }
     const byName = new Map(aliases.map(([name, id]) => [fold(name), id]));
     const re = new RegExp('(?<![\\p{L}\\p{M}\\p{N}_])(?:' + aliases.map(([n]) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\p{M}\\p{N}_])', 'giu');
-    const texts = e => [...(e.sections || []).flatMap(s => s.secret ? [] : [...(s.paragraphs || []), ...(s.list || []), ...(s.table ? s.table.rows.flat() : [])])];
+    const texts = e => [...(e.sections || []).flatMap(s => [...(s.paragraphs || []), ...(s.list || []), ...(s.table ? s.table.rows.flat() : [])])];
     const queue = [...g.list];
     const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 16));
     scanning = new Promise(done => {

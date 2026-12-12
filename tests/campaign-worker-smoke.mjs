@@ -50,3 +50,8 @@ const cancelled = await read('/auth/google/callback?' + new URLSearchParams({
 assert.equal(cancelled.status, 303);
 assert.equal(cancelled.headers.get('Location'), '/?atlas_auth=cancelled#join/local-test');
 console.log('The local Worker serves the current Atlas and protects campaign routes. The Google flow returns to the invitation.');
+
+const denied = await read('/api/gm/secrets?lang=en');
+assert.equal(denied.status,403);
+assert.equal(denied.headers.get('Cache-Control'),'private, no-store');
+assert.deepEqual(await denied.json(),{});

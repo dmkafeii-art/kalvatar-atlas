@@ -1190,7 +1190,7 @@ window.Adventurers = (() => {
    build: pick(N.build[info.size] || N.build.medium), looks: someOf(looks, looks.length > 1 && chance(.5) ? 2 : 1), feature: chance(.65) ? pick(N.features) : null,
    dress: pick(dressPool), tierLook: pick(N.tier_look[tier]), drink, pastime: pastimes.length ? pick(pastimes) : null,
    traits: someOf(N.traits, 2), ideal: pick(N.ideals), bond: pick(N.bonds), flaw: pick(N.flaws), want: pick(N.wants), fear: pick(N.fears),
-   manner: pick(N.manners), voice: pick(N.voices), secret: pick(N.secrets), hook: pick(N.hooks), attitude: Math.floor(Math.random() * 6),
+   manner: pick(N.manners), voice: pick(N.voices), plotTwist: pick(N.secrets), hook: pick(N.hooks), attitude: Math.floor(Math.random() * 6),
    family: fams.length ? pick(fams) : null, pockets: someOf(N.pockets, chance(.5) ? 2 : 1), haunt: pick(N.haunts),
    companion: chance(.7) && comps.length ? pick(comps) : null, coin: coinBits,
   };
@@ -1255,7 +1255,7 @@ window.Adventurers = (() => {
    dd(t('In their pockets', 'En los bolsillos'), h(coin(n.coin / 100)) + '; ' + h(n.pockets.map(L).join('; '))),
    dd(t('If it comes to a fight', 'Si hay pelea'), `${h(fight[0])} (${t('CR', 'VD')} ${h(fight[1])}), ${t('the nearest stat block in the 2024 rules', 'el stat block más cercano de las reglas de 2024')}`)])}
   </div></div>
-  <details class="adv-gm"><summary>${t('For the Game Master', 'Para el Máster')}</summary><dl>${dd(t('Secret', 'Secreto'), h(cap1(L(n.secret))))}
+  <details class="adv-gm"><summary>${t('For the Game Master', 'Para el Máster')}</summary><dl>${dd(t('Secret', 'Secreto'), h(cap1(L(n.plotTwist))))}
   ${dd(t('A tie they do not mention', 'Un lazo del que no habla'), n.hidden ? linkTo(n.hidden.link, cap1(LO(n.hidden))) : t('none', 'ninguno'))}</dl></details></article>`;
  }
  const npcLine = n => `<strong>${h(npcName(n))}</strong> <span class="adv-meta">${npcPeople(n)} · ${npcJob(n)} · ${h(L(n.manner))}</span>`;
@@ -1340,7 +1340,7 @@ window.Adventurers = (() => {
    tonight: pick((T.tonight[key] || []).concat(T.tonight[''])), crowd: someOf((T.crowd[key] || []).concat(T.crowd['']), 2),
    rule: pick(T.rules.concat(T.rules_region[key] || [], T.rules_region[key] || [])),
    senses: (T.senses[key] || T.senses['central-heartland']).map(x => pick(x)), stabling: T.stabling[key] || null,
-   trouble: pick(T.trouble.concat(T.trouble_region[key] || [], T.trouble_region[key] || [])), secret: pick(T.secrets),
+   trouble: pick(T.trouble.concat(T.trouble_region[key] || [], T.trouble_region[key] || [])), plotTwist: pick(T.secrets),
    rumor: regionRumor(raft ? 'raft' : region), dear: region === 'central-heartland' && tv.place === 'city'};
  }
  function tavernSheet(o) {
@@ -1360,8 +1360,8 @@ window.Adventurers = (() => {
   ${dd(t('Tonight', 'Esta noche'), h(cap1(L(o.tonight))))}${dd(t('The crowd', 'La gente'), h(cap1(o.crowd.map(L).join(t(', and ', ', y ')))))}
   ${dd(t('A regular', 'Un habitual'), npcLine(o.regular))}${dd(t('Over the bar', 'Sobre la barra'), `<em>${h(L(o.rule))}</em>`)}
   ${dd(t('Trouble', 'Problema'), h(L(o.trouble)))}${dd(t('Heard at the bar', 'Se oye en la barra'), rumor)}</dl>
-  <details class="adv-gm"><summary>${t('For the Game Master', 'Para el Máster')}</summary><dl>${dd(t("The house's secret", 'El secreto de la casa'), h(L(o.secret)))}
-  ${dd(t("The keeper's secret", 'El secreto del dueño'), h(cap1(L(o.keeper.secret))))}</dl></details></article>`;
+  <details class="adv-gm"><summary>${t('For the Game Master', 'Para el Máster')}</summary><dl>${dd(t("The house's secret", 'El secreto de la casa'), h(L(o.plotTwist)))}
+  ${dd(t("The keeper's secret", 'El secreto del dueño'), h(cap1(L(o.keeper.plotTwist))))}</dl></details></article>`;
  }
  function renderTavern() {
   const T = data.folk.tavern;

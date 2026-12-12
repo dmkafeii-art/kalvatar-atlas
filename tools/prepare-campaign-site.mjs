@@ -1,3 +1,4 @@
+import {checkPublic} from './public-export.mjs';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -14,6 +15,7 @@ const campaignLinks = html.match(/<meta name="campaigns-url" content="[^"]+">/g)
 if (campaignLinks.length !== 1) throw new Error('Expected one campaigns-url meta tag in index.html');
 
 rmSync(build, { recursive: true, force: true });
+checkPublic(root, tracked);
 mkdirSync(assets, { recursive: true });
 for (const path of tracked) {
   const [folder] = path.split('/');
@@ -27,10 +29,12 @@ const campaignScripts = `
 <meta name="campaigns-url" content="#campaigns">
 <link rel="stylesheet" href="campaign-guide.css?v=1">
 <script src="character-book.js?v=25" defer></script>
+<script src="secrets.js?v=7" defer></script>
 <script src="campaigns.js?v=35" defer></script>`.trim();
 writeFileSync(join(assets, 'index.html'), html.replace(campaignLinks[0], campaignScripts));
 
 const entries = JSON.parse(readFileSync(join(root, 'entries.json'), 'utf8'));
 const index = entries.map(({ id, title, aliases }) => ({ id, title, aliases }));
 writeFileSync(join(build, 'atlas-index.json'), JSON.stringify(index) + '\n');
+checkPublic(build, ["atlas-index.json", "public/index.html"]);
 console.log(`Prepared the campaign site from the GitHub Atlas (${index.length} entries).`);

@@ -272,7 +272,7 @@ function linkify(text,current){
 }
 function emphasis(html){return html.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g,'$1<em>$2</em>')}
 function articleSectionTitle(title){
- return title==='Game Master’s secrets'?Pack2.text('Game Master’s secrets','Secretos del Máster'):title;
+ return title;
 }
 function renderArticleSection(s,i,current,art=''){
  if(s.title==='Rumors'||s.title==='Rumores')return Pack2.rumorSection(s,i,current);
@@ -284,7 +284,7 @@ function renderArticleSection(s,i,current,art=''){
   body+='<div class="article-table-wrap" role="region" aria-label="'+esc(t.caption)+'" tabindex="0"><table class="article-table'+(t.headers.length>3?' article-table-wide':'')+'" role="table"><caption>'+esc(t.caption)+'</caption><thead role="rowgroup"><tr role="row">'+t.headers.map(h=>'<th scope="col" role="columnheader">'+esc(h)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+t.rows.map(row=>'<tr role="row">'+row.map((cell,j)=>j===0?'<th scope="row" role="rowheader">'+linkify(cell,current)+'</th>':'<td role="cell" data-column="'+esc(t.headers[j]||'')+'">'+linkify(cell,current)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
  linkScope=null;
- const box={'Game Master’s secrets':'secret','The Code':'verse','Adventure hooks':'hooks','Tips':'tips','Did you know?':'curio','Ganchos de aventura':'hooks','Consejos':'tips','¿Sabías que?':'curio'}[s.title];
+ const box={'The Code':'verse','Adventure hooks':'hooks','Tips':'tips','Did you know?':'curio','Ganchos de aventura':'hooks','Consejos':'tips','¿Sabías que?':'curio'}[s.title];
  return '<section id="article-section-'+i+'"'+(box?' class="article-box article-box-'+box+'"':'')+'><h2>'+esc(articleSectionTitle(s.title))+'</h2>'+art+body+'</section>';
 }
 function mapRegionFor(entry){
@@ -323,13 +323,11 @@ function quickReference(entry){
  }):'';
  const publicRumors=entry.sections.find(s=>['Rumors','Rumores'].includes(s.title));
  const rumors=more(publicRumors?.paragraphs||[],line=>`<li><span>${linkify(line,entry.id)}</span></li>`);
- const secretIndex=entry.sections.findIndex(s=>s.secret||s.title==='Game Master’s secrets');
  const region=mapRegionFor(entry);
  const nameRegion=region?.id==='heartland'?'central-heartland':region?.surface!==false?region?.id:null;
  const actions=`<nav class="quick-actions" aria-label="${t('Tools for this place','Herramientas para este lugar')}">
   ${nameRegion?`<a class="quick-action" href="#adventurers/names?region=${nameRegion}">${t('Generate regional names','Generar nombres de la región')}</a>`:''}
   <span data-quick-passage hidden></span>
-  ${secretIndex>=0?`<button class="quick-action quick-secret" type="button" data-scroll-to="article-section-${secretIndex}">${t('Game Master’s secrets','Secretos del Máster')}</button>`:''}
  </nav>`;
  return `<details class="quick-reference" id="quick-reference"><summary>${t('Quick reference','Consulta rápida')}</summary>
  <div class="quick-reference-inner">
@@ -347,6 +345,7 @@ function renderArticle(id){
  const coverArt=art.cover?`<button class="article-cover-art" type="button" data-open-art="${e.id}" data-art-index="${art.cover.index}" aria-label="${Pack2.text('Enlarge illustration of','Ampliar ilustración de')} ${esc(e.title)}"><img ${articleArtSources(art.cover.a)} alt="" decoding="async" fetchpriority="high"></button>`:'';
  const titleBlock=`<div class="article-cover${art.cover?' article-cover--illustrated':''}${art.cover?.a.full.endsWith('-hires.webp')?' table-twelve-cover':''}${art.cover?.a.height>art.cover?.a.width?' portrait-cover':''}">${coverArt}${titleContent}</div>`;
  $('#content').innerHTML=`<article class="content-wrap article-wrap"><header class="article-header">${titleBlock}<div class="article-intro">${Pack2.header(e)}<p class="article-subtitle">${esc(e.subtitle)}</p><p class="article-lead">${esc(e.summary)}</p></div><div class="article-actions"><button id="save-article" data-save="${e.id}" class="${saved.has(e.id)?'saved':''}" aria-pressed="${saved.has(e.id)}"><span aria-hidden="true">${saved.has(e.id)?'◆':'◇'}</span>${saved.has(e.id)?'Saved to reading list':'Save for later'}</button><button id="copy-link"><span aria-hidden="true">⧉</span> Copy article link</button>${e.category==='place'?`<button id="open-quick-reference" aria-expanded="false" aria-controls="quick-reference">${Pack2.text('Quick reference','Consulta rápida')}</button>`:''}${entryMapAction(e)}<span class="mono">THE CHARTED ISLES / 175 EC</span></div></header>${quickReference(e)}${window.NotableFolk?.articleLinks(e)||''}${Pack2.music(e)}${articleCollection(e)}<div class="article-layout"><div class="article-prose">${e.sections.map((s,i)=>renderArticleSection(s,i,e.id,art.sections.get(i))).join(atlasOrnament())}<div class="article-source"><strong>FROM THE WORLD REFERENCE</strong>${esc(e.source)}<br>An explorer’s account of Kalvatar, set in 175 EC.</div></div><aside class="article-side" aria-label="Article reference"><div class="article-facts"><span class="mono">AT A GLANCE</span><dl>${e.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div><nav class="article-toc" aria-label="On this page"><span class="mono">ON THIS PAGE</span>${e.sections.map((s,i)=>`<button data-scroll-to="article-section-${i}">${esc(articleSectionTitle(s.title))}</button>`).join('')}${art.gallery.length?`<button data-scroll-to="article-gallery">${Pack2.text('Gallery','Galería')}</button>`:''}${art.plates.length?`<button data-scroll-to="article-plates">${Pack2.text('Field guide','Guía de campo')}</button>`:''}</nav></aside></div>${articleFieldPlates(e,art.plates)}${articleGallery(e,art.gallery)}${Pack2.notePanel(e)}<section class="article-related"><div class="section-title"><div><p class="eyebrow">ANOTHER THREAD TO FOLLOW</p><h2>Connected to this story.</h2></div></div><div class="related-links">${e.related.map(id=>{const r=byId[id];if(!Pack2.canRead(id))return '<span class="related-link">'+Pack2.text('Uncharted','Sin cartografiar')+'</span>';return `<a class="related-link" href="#entry/${id}"><span><small>${categories[r.category].short} / ${esc(r.region)}</small>${esc(r.title)}</span><span aria-hidden="true">↗</span></a>`}).join('')}</div></section><div class="article-back"><a href="${esc(categoryHref)}">← Back to ${e.foeParent?esc(byId[e.foeParent].title):categories[e.category].name.toLowerCase()}</a><button class="text-link" data-random>Another discovery ⤨</button></div></article>`;
+ window.readPrivateSection?.(id,document.querySelector('.article-prose .article-source'));
  const quick=$('#quick-reference'),quickButton=$('#open-quick-reference');
  if(quick&&quickButton){
   quickButton.addEventListener('click',()=>{
@@ -1051,11 +1050,6 @@ function addFishbreadEntry(input, spanish) {
  const catEs = spanish[cat.id];
  if (!catEs) return;
  catEs.title = 'Panpescado';
- // Keep any untranslated GM sections reachable through the same secret controls.
- if (cat.translations?.es === 'pending') {
-  catEs.sections.push(...cat.sections.filter(section => section.secret));
-  cat.translations.es = 'complete';
- }
 }
 function applyEntryIllustrations(entries) {
  for (const entry of entries) {
@@ -1094,7 +1088,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=112'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=113'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  let tableTwelve=null;
  if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{
