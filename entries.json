@@ -70489,8 +70489,8 @@
   "title": "Emma Lindholm",
   "category": "folk",
   "region": "Central Heartland",
-  "subtitle": "The front desk of the Goldwind Lodge",
-  "summary": "Silver Hunter, thirtieth among the Silvers, who has kept the front desk of the Goldwind Lodge for five years: the first face every Hunter in the capital sees, and the one most of them remember.",
+  "subtitle": "The Hunters' Desk of the Goldwind Lodge",
+  "summary": "Silver Hunter, thirtieth on the Ranking, who runs the Hunters' Desk at the Goldwind Lodge: ten years a Hunter, five of them aboard the Karnivool, and by common agreement the best-informed woman in the capital.",
   "facts": [
    [
     "People",
@@ -70498,45 +70498,74 @@
    ],
    [
     "Rank",
-    "Silver, thirtieth among the Silvers"
+    "Silver, for five years"
+   ],
+   [
+    "The Ranking",
+    "thirtieth"
+   ],
+   [
+    "A Hunter for",
+    "ten years"
+   ],
+   [
+    "Before the desk",
+    "five years aboard the Karnivool"
    ],
    [
     "Post",
-    "Front desk, Goldwind Lodge, for five years"
+    "the Hunters' Desk, Goldwind Lodge, for five years"
    ],
    [
     "Works contracts",
-    "Four months of the year, mostly in Goldwind"
+    "four months of the year, mostly in Goldwind"
    ],
    [
     "Looks",
-    "Fair hair, blue eyes"
+    "fair hair, blue eyes"
    ]
   ],
   "sections": [
    {
-    "title": "At the desk",
+    "title": "The front hall",
     "paragraphs": [
-     "Emma Lindholm keeps the front desk of the Goldwind Lodge, the principal house of the Hunters. She knows every Hunter in port by name, what each of them owes the Lodge, and which of them are lying about it.",
-     "She is a half-elf, fair-haired and blue-eyed, and beautiful enough that new Bronzes forget what they came to ask. She has never once had to raise her voice at the desk."
+     "The front hall of the Goldwind Lodge has two great desks and the Board between them. On the left is the Contract Desk, where merchants, captains, worried parents and the occasional lord come to post a contract or hire a Hunter by name. On the right is the Hunters' Desk, where the Hunters themselves come: to take a contract off the Board, sign a company's line in the Ledger, pay the tithe, report a death, or argue about all of it. Between the two hangs the Board, where every contract in the capital is pinned, and where there is always a crowd.",
+     "Five people keep the hall on every shift: two at each desk, and the head of the hall between them. Emma Lindholm runs the Hunters' Desk. She knows every Hunter in port by name, what each of them owes the Lodge, and which of them are lying about it. She has never once had to raise her voice."
     ]
    },
    {
     "title": "A Hunter in her own right",
     "paragraphs": [
-     "Emma is a Silver Hunter, thirtieth among the Silvers. Four months of the year she leaves the desk to someone else and takes contracts, most of them inside Goldwind, and comes back to the desk afterward as if she had never left it."
+     "Emma has been a Hunter for ten years. She spent the first five aboard the Karnivool, under Avalan Grant, sailing with the show and working its contracts, and she made Silver there. Then she came ashore, took the desk, and has kept it for five years since.",
+     "Four months of the year she leaves the desk to someone else and takes contracts, most of them inside Goldwind, and comes back to the desk afterward as if she had never left it. She stands thirtieth on the Ranking, which is higher than a Silver who spends eight months a year behind a desk has any right to be, and which says a great deal about how many people in Goldwind know her name."
     ]
    },
    {
-    "title": "Friends",
+    "title": "What she knows",
     "paragraphs": [
-     "She is a close friend of Lucy Grant, of the Karnivool, and the desk has learned to expect the two of them to leave together."
+     "Hunters come to the Hunters' Desk for business, and stay for Emma. Who is in port, who has left without paying, which company is recruiting and why, which contract on the Board is not what it says: she knows, or she knows who does. New Bronzes are told that the fastest way to learn the Lodge is to be polite to Emma Lindholm. Old Golds are told the same thing, and listen."
+    ]
+   },
+   {
+    "title": "Hearts at the desk",
+    "paragraphs": [
+     "She is half-elf, fair-haired and blue-eyed, and beautiful enough that new Bronzes forget what they came to ask. More than one Hunter has declared himself across her desk, and so have a few people who had no business at the Lodge at all except her. She has turned every one of them down, kindly, and so far nobody has been able to say why."
+    ]
+   },
+   {
+    "title": "Friends and family",
+    "paragraphs": [
+     "She is a close friend of Lucy Grant, of the Karnivool, and the desk has learned to expect the two of them to leave together. She has an older brother and a younger sister. She speaks of them warmly, often, and never by name."
     ]
    },
    {
     "title": "Rumors",
-    "paragraphs": [
-     "“Emma at the Lodge desk knows what you owe before you do. She also knows when to forget it.” (a Goldwind Silver)"
+    "paragraphs": [],
+    "list": [
+     "“Emma at the Lodge desk knows what you owe before you do. She also knows when to forget it.” (a Goldwind Silver)",
+     "“She had a crush on Avalan Grant the whole five years she sailed with him. Ask anyone on the Karnivool. Don't ask Emma.” (a Karnivool rigger)",
+     "“A Gold asked her to dinner with a ring in his pocket. She sent him back to the Board with a contract and he took it, and thanked her.” (a clerk at the Contract Desk)",
+     "“Thirtieth on the Ranking, and she won't sign with a company. Three of them have asked.” (a Lodge Chronicler)"
     ]
    }
   ],
@@ -70544,11 +70573,14 @@
    "hunters",
    "goldwind",
    "lucy-grant",
-   "andy-lodge-clerk"
+   "andy-lodge-clerk",
+   "karnivool",
+   "avalan-grant",
+   "hunters-citadel"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",
-   "by": "Emma Lindholm, at the desk"
+   "by": "Emma Lindholm, at the Hunters' Desk"
   },
   "source": "Our Way to the Top! · 175 EC",
   "aliases": [],

@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- Emma Lindholm, expanded: the Lodge's front hall (the Contract Desk, the Hunters' Desk she runs, and the Board between them), her ten years as a Hunter, five of them aboard the Karnivool, thirtieth on the Ranking, the suitors she has turned down, and new rumors. (Flare, at Kafeii's request)
 - The Drowned Parish now lies in the Coral Kingdoms, where the Sunlit Courts' reef drops to the Twilight Reaches, and its camp is the Lash, with Bellreef below. (Flare, at Kafeii's request)
 - Nine door towns of the Eight Doors, each with its trades, armory, inn, faces and trouble: Stillnote (the Hollow Chorus), the Wick (the Downward Light), Highbough (the Swallowing Tree), the Lash and Bellreef (the Drowned Parish), Breathcount (the Ember Throat), Namesake (the Turning House), Truce (the Thousand Faces) and Firegate (the Last Hall). Every door links to its town. (Flare, at Kafeii's request)
 - Three creatures of the Skystair's Breathing Forest: the hill-beetle, the blade-mantis and the spore-wasp. (Flare, at Kafeii's request)

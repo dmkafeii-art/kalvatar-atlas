@@ -16039,7 +16039,49 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/3/paragraphs/0"
+     "ref": "emma-lindholm#/sections/5/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She had a crush on Avalan Grant the whole five years she sailed with him. Ask anyone on the Karnivool. Don't ask Emma.",
+      "es": "Estuvo enamorada de Avalan Grant los cinco años que navegó con él. Pregúntale a cualquiera del Karnivool. No le preguntes a Emma."
+     },
+     "teller": {
+      "en": "a Karnivool rigger",
+      "es": "un aparejador del Karnivool"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/5/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A Gold asked her to dinner with a ring in his pocket. She sent him back to the Board with a contract and he took it, and thanked her.",
+      "es": "Un Oro la invitó a cenar con un anillo en el bolsillo. Ella lo mandó de vuelta al Tablero con un contrato, y él lo tomó, y le dio las gracias."
+     },
+     "teller": {
+      "en": "a clerk at the Contract Desk",
+      "es": "un escribiente del Mostrador de Contratos"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/5/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Thirtieth on the Ranking, and she won't sign with a company. Three of them have asked.",
+      "es": "Trigésima en el Escalafón, y no quiere firmar con ninguna compañía. Tres se lo han pedido."
+     },
+     "teller": {
+      "en": "a Lodge Chronicler",
+      "es": "un Cronista de la Logia"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/5/list/3"
     },
     {
      "kind": "atlas",
@@ -26817,7 +26859,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 319,
+   "rumors": 322,
    "hooks": 135,
    "sea": 1,
    "contracts": 5,

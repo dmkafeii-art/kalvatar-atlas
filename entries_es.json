@@ -57510,8 +57510,8 @@
  },
  "emma-lindholm": {
   "title": "Emma Lindholm",
-  "subtitle": "El mostrador de la Logia de Ventoro",
-  "summary": "Cazadora de Plata, trigésima entre los Plata, que lleva cinco años en el mostrador de la Logia de Ventoro: la primera cara que ve cada Cazador en la capital, y la que la mayoría recuerda.",
+  "subtitle": "El Mostrador de los Cazadores de la Logia de Ventoro",
+  "summary": "Cazadora de Plata, trigésima en el Escalafón, que lleva el Mostrador de los Cazadores en la Logia de Ventoro: diez años de Cazadora, cinco de ellos a bordo del Karnivool, y según todos la mujer mejor informada de la capital.",
   "facts": [
    [
     "Pueblo",
@@ -57519,51 +57519,80 @@
    ],
    [
     "Rango",
-    "Plata, trigésima entre los Plata"
+    "Plata, desde hace cinco años"
+   ],
+   [
+    "El Escalafón",
+    "trigésima"
+   ],
+   [
+    "Cazadora desde hace",
+    "diez años"
+   ],
+   [
+    "Antes del mostrador",
+    "cinco años a bordo del Karnivool"
    ],
    [
     "Puesto",
-    "Mostrador de la Logia de Ventoro, desde hace cinco años"
+    "el Mostrador de los Cazadores, Logia de Ventoro, desde hace cinco años"
    ],
    [
     "Contratos",
-    "Cuatro meses al año, casi siempre en Ventoro"
+    "cuatro meses al año, casi siempre en Ventoro"
    ],
    [
     "Aspecto",
-    "Rubia, de ojos azules"
+    "rubia, de ojos azules"
    ]
   ],
   "sections": [
    {
-    "title": "En el mostrador",
+    "title": "El vestíbulo",
     "paragraphs": [
-     "Emma Lindholm atiende el mostrador de la Logia de Ventoro, la casa principal de los Cazadores. Conoce por su nombre a cada Cazador que está en el puerto, lo que cada uno le debe a la Logia y cuáles mienten al respecto.",
-     "Es semielfa, rubia y de ojos azules, y tan hermosa que los Bronce nuevos se olvidan de lo que venían a preguntar. Nunca ha tenido que levantar la voz en el mostrador."
+     "El vestíbulo de la Logia de Ventoro tiene dos grandes mostradores y el Tablero entre ellos. A la izquierda está el Mostrador de Contratos, adonde llegan mercaderes, capitanes, padres preocupados y algún que otro señor a publicar un contrato o a contratar a un Cazador por su nombre. A la derecha está el Mostrador de los Cazadores, adonde llegan los Cazadores mismos: a tomar un contrato del Tablero, firmar la línea de una compañía en el Libro, pagar el diezmo, reportar una muerte, o discutir todo lo anterior. Entre los dos cuelga el Tablero, donde se clava cada contrato de la capital, y donde siempre hay gente.",
+     "Cinco personas atienden el vestíbulo en cada turno: dos en cada mostrador, y el encargado del vestíbulo entre ellos. Emma Lindholm lleva el Mostrador de los Cazadores. Conoce por su nombre a cada Cazador que está en el puerto, lo que cada uno le debe a la Logia y cuáles mienten al respecto. Nunca ha tenido que levantar la voz."
     ]
    },
    {
     "title": "Cazadora por derecho propio",
     "paragraphs": [
-     "Emma es Cazadora de Plata, trigésima entre los Plata. Cuatro meses al año le deja el mostrador a otro y toma contratos, casi todos dentro de Ventoro, y luego vuelve al mostrador como si nunca se hubiera ido."
+     "Emma lleva diez años de Cazadora. Pasó los primeros cinco a bordo del Karnivool, bajo Avalan Grant, navegando con el espectáculo y trabajando sus contratos, y allí llegó a Plata. Después bajó a tierra, tomó el mostrador, y lo ha llevado cinco años desde entonces.",
+     "Cuatro meses al año le deja el mostrador a otro y toma contratos, casi todos dentro de Ventoro, y luego vuelve al mostrador como si nunca se hubiera ido. Está trigésima en el Escalafón, más alto de lo que tiene derecho a estar una Plata que pasa ocho meses al año detrás de un mostrador, y eso dice mucho de cuánta gente en Ventoro sabe su nombre."
     ]
    },
    {
-    "title": "Amigas",
+    "title": "Lo que sabe",
     "paragraphs": [
-     "Es muy amiga de Lucy Grant, del Karnivool, y en el mostrador ya saben que cuando llegan juntas, se van juntas."
+     "Los Cazadores llegan al Mostrador de los Cazadores por negocios, y se quedan por Emma. Quién está en el puerto, quién se fue sin pagar, qué compañía está reclutando y por qué, qué contrato del Tablero no es lo que dice: ella lo sabe, o sabe quién lo sabe. A los Bronce nuevos les dicen que la manera más rápida de aprenderse la Logia es ser amable con Emma Lindholm. A los Oro viejos les dicen lo mismo, y hacen caso."
+    ]
+   },
+   {
+    "title": "Corazones en el mostrador",
+    "paragraphs": [
+     "Es semielfa, rubia y de ojos azules, y tan hermosa que los Bronce nuevos se olvidan de lo que venían a preguntar. Más de un Cazador se le ha declarado por encima del mostrador, y también algunas personas que no tenían nada que hacer en la Logia salvo ella. Los ha rechazado a todos, con amabilidad, y hasta ahora nadie ha sabido decir por qué."
+    ]
+   },
+   {
+    "title": "Amigos y familia",
+    "paragraphs": [
+     "Es muy amiga de Lucy Grant, del Karnivool, y en el mostrador ya saben que cuando llegan juntas, se van juntas. Tiene un hermano mayor y una hermana menor. Habla de ellos con cariño, a menudo, y nunca por su nombre."
     ]
    },
    {
     "title": "Rumores",
-    "paragraphs": [
-     "“Emma, la del mostrador de la Logia, sabe lo que debes antes que tú. También sabe cuándo olvidarlo.” (un Plata de Ventoro)"
+    "paragraphs": [],
+    "list": [
+     "“Emma, la del mostrador de la Logia, sabe lo que debes antes que tú. También sabe cuándo olvidarlo.” (un Plata de Ventoro)",
+     "“Estuvo enamorada de Avalan Grant los cinco años que navegó con él. Pregúntale a cualquiera del Karnivool. No le preguntes a Emma.” (un aparejador del Karnivool)",
+     "“Un Oro la invitó a cenar con un anillo en el bolsillo. Ella lo mandó de vuelta al Tablero con un contrato, y él lo tomó, y le dio las gracias.” (un escribiente del Mostrador de Contratos)",
+     "“Trigésima en el Escalafón, y no quiere firmar con ninguna compañía. Tres se lo han pedido.” (un Cronista de la Logia)"
     ]
    }
   ],
   "epigraph": {
    "quote": "Nombre, rango y qué rompiste. En ese orden.",
-   "by": "Emma Lindholm, en el mostrador"
+   "by": "Emma Lindholm, en el Mostrador de los Cazadores"
   }
  },
  "andy-lodge-clerk": {
