@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Nova: Possum publication prepared
+
+- Kafeii explicitly requests public publication. No existing Possum entry in the current 663 EN/ES entries. The source-limited bilingual draft uses only the approved appearance description, no invented history, class, region or affiliations (All regions is the neutral directory category).
+- Approved portrait package: `Possum_Atlas_Approved_Art.zip` in Kafeii's chat files. The GitHub connector cannot transfer the local binary files directly. Do not substitute the reference drawing or regenerate.
+- On branch `nova/possum-publication`, run `python3 tools/publish-possum.py /path/to/Possum_Atlas_Approved_Art.zip` in a clean checkout after rebasing; review tests and actual desktop/mobile framing, then commit and publish. The script stages the entries, responsive images, cache bumps and generated pages. It has not run against a full repository checkout yet. No public entry has changed.
+
 ## 2026-12-13, Nova: cinematic art skill
 
 - Kafeii approved the semi-realistic Possum portrait as a visual style reference and requested a reusable photography/cinematography workflow with double checks for anatomy, lighting, framing and perspective.
