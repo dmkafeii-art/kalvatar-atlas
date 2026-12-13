@@ -403,7 +403,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 3
+   "linkedFrom": 6
   },
   {
    "id": "highspire",
@@ -2790,7 +2790,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 3
+   "linkedFrom": 4
   },
   {
    "id": "the-canals",

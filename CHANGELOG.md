@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- New: Bells and Watches, how the islands tell the time (seven day bells two hours apart, three night watches of four glasses, the deep stroke at midnight). New: Cassius, the galven Night Master of the Goldwind Lodge. Hunter's Citadel now lists the front hall's day and night shifts and who works them; Andy is fifteen. (Flare, at Kafeii's request)
 - New in the Library: Name, Rank, and What You Broke, an ordinary day in Emma Lindholm's life at the Hunters' Desk, in English and Spanish. (Flare, at Kafeii's request)
 - New entry: The Ranking, the public Ranking of Hunters. Unofficial and pinned beside every Board, reckoned by the Inkers' Circle, the Scrollwrights' Guild and the patch-stitchers from prints, stories, requests by name, finished contracts and patches. (Flare, at Kafeii's request)
 - The Fables of Sir Lachlan now read in Spanish when the Atlas is in Spanish: Las fábulas de Sir Lachlan, all fifteen fables and the preface. The library can now carry a Spanish edition for any book. (Flare, at Kafeii's request)

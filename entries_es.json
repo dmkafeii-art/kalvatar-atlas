@@ -50323,6 +50323,19 @@
     "paragraphs": [
      "El nivel más alto les pertenece a los Cazadores de Platino. Su recinto está sobre el borde de la catarata. Desde abajo, sus muros son lo último de la Ciudadela que se ve antes de que la roca le deje lugar al cielo."
     ]
+   },
+   {
+    "title": "El vestíbulo, de día y de noche",
+    "paragraphs": [
+     "El vestíbulo de la Logia nunca cierra. Tiene dos turnos al día: el vestíbulo de día y el vestíbulo de noche, con la hora del farol entre los dos."
+    ],
+    "list": [
+     "**El vestíbulo de día,** de la segunda campana a la media después de la sexta. Cinco en turno: la maestra Juniper Corliss, encargada del vestíbulo; Ferrand y Wilma Rusk en el Mostrador de Contratos; Emma Lindholm y Andy en el Mostrador de los Cazadores. Cuando Emma sale a un contrato, Ferrand cruza el vestíbulo para sentarse junto a Andy y un escribiente de relevo toma su lugar.",
+     "**La hora del farol,** de la media después de la sexta a la campana de la tarde. Se encienden las lámparas del Tablero, los escribientes de día cierran sus libros y, con la campana de la tarde, la maestra Corliss le entrega las llaves al Maestro de la Noche.",
+     "**El vestíbulo de noche,** de la campana de la tarde a la segunda campana. Cassius, el Maestro de la Noche, toda la noche. En el Mostrador de los Cazadores, Mags Fennimore durante la guardia del farol y la guardia honda, y Abel Crane durante la guardia gris. El Mostrador de Contratos está cerrado, con una campanilla encima para la ayuda que no puede esperar.",
+     "**Monedía.** El día más ocupado de los diez: se pagan deudas y se liquidan contratos, y el vestíbulo de día abre con la primera campana.",
+     "**Reposadía.** El vestíbulo de día trabaja con medio personal y cierra con la campana del mediodía. El vestíbulo de noche también descansa, y sus llaves pasan a la suplente, Brannagh Coyle, que también cubre las noches cuando Cassius está fuera."
+    ]
    }
   ],
   "title": "La Ciudadela de los Cazadores"
@@ -57547,6 +57560,10 @@
     "el Mostrador de los Cazadores, Logia de Ventoro, desde hace cinco años"
    ],
    [
+    "Horario",
+    "el vestíbulo de día, de la segunda campana a la media después de la sexta"
+   ],
+   [
     "Contratos",
     "cuatro meses al año, casi siempre en Ventoro"
    ],
@@ -57635,11 +57652,19 @@
  "andy-lodge-clerk": {
   "title": "Andy",
   "subtitle": "El escribiente nuevo del mostrador de la Logia",
-  "summary": "El escribiente más nuevo de la Logia de Ventoro, que atiende el mostrador cuando Emma Lindholm sale a un contrato, y que quiere ser Cazador más que nada en el mundo.",
+  "summary": "El escribiente más nuevo de la Logia de Ventoro, de quince años, que trabaja en el Mostrador de los Cazadores junto a Emma Lindholm en el vestíbulo de día, lo atiende cuando ella sale a un contrato, y quiere ser Cazador más que nada en el mundo.",
   "facts": [
+   [
+    "Edad",
+    "quince años"
+   ],
    [
     "Puesto",
     "Mostrador, Logia de Ventoro"
+   ],
+   [
+    "Horario",
+    "el vestíbulo de día, de la segunda campana a la media después de la sexta"
    ],
    [
     "Desde",
@@ -59748,6 +59773,176 @@
   "epigraph": {
    "quote": "No es oficial. Eres el trigésimo primero.",
    "by": "un escribiente de la Logia, a un Oro que preguntó"
+  }
+ },
+ "bells-and-watches": {
+  "title": "Campanas y guardias",
+  "gloss": "Bells and Watches",
+  "subtitle": "Cómo dicen la hora las islas",
+  "summary": "Las islas cuentan el día en campanas y la noche en guardias. Siete campanas, cada dos horas, llevan a un pueblo desde la primera campana antes del amanecer hasta la campana de la tarde, cuando se detienen las carretas; tres guardias lo llevan desde la campana de la tarde de vuelta a la primera, contadas en ampolletas.",
+  "facts": [
+   [
+    "De día",
+    "siete campanas, cada dos horas"
+   ],
+   [
+    "La primera campana",
+    "al dar la vuelta la mañana, a oscuras en invierno"
+   ],
+   [
+    "La campana del mediodía",
+    "la cuarta"
+   ],
+   [
+    "La campana de la tarde",
+    "la séptima, cuando se detienen las carretas"
+   ],
+   [
+    "De noche",
+    "tres guardias: la guardia del farol, la guardia honda, la guardia gris"
+   ],
+   [
+    "Dentro de una guardia",
+    "ampolletas, un reloj de arena cada una, cuatro por guardia"
+   ],
+   [
+    "Medianoche",
+    "la campanada honda, una sola nota de cada templo"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El día en campanas",
+    "paragraphs": [
+     "Cada templo, puerto y casa gremial de las islas toca las mismas siete campanas, cada dos horas, y el día de un pueblo va de la primera a la séptima."
+    ],
+    "list": [
+     "**La primera campana,** al dar la vuelta la mañana. En invierno suena a oscuras, y los panaderos y los sapos fuelle ya están trabajando cuando suena. En un puerto es la campana del alba, y la flota pesquera sale con ella.",
+     "**La segunda campana.** Abren las tiendas, los escribientes se sientan y las Logias abren sus puertas.",
+     "**La tercera campana.** Clases, tribunales y las primeras peleas del día.",
+     "**La campana del mediodía,** la cuarta, y la única que nunca se llama por su número. En Ventoro se toca cuando lo dice el cronómetro de oro junto a la puerta del Primer Tesorero, y todas las demás campanas de la ciudad lo siguen.",
+     "**La quinta campana.** Terminó la comida larga, y el trabajo sigue.",
+     "**La sexta campana.** La luz empieza a irse. Se cierran los libros de cuentas.",
+     "**La campana de la tarde,** la séptima. Se detienen las carretas, se encienden los faroles y empieza la noche."
+    ]
+   },
+   {
+    "title": "Medias",
+    "paragraphs": [
+     "Entre dos campanas hay una media. \"La media después de la tercera\" es la mitad del camino entre la tercera campana y la del mediodía, y así lo dice todo el mundo en las islas, salvo los marineros, que dicen \"tercera y media\" y nadie los corrige."
+    ]
+   },
+   {
+    "title": "La noche en guardias",
+    "paragraphs": [
+     "Después de la campana de la tarde las campanas callan, y la noche se cuenta en guardias, tres, de cuatro ampolletas cada una. Una ampolleta es un reloj de arena volteado una vez, más o menos lo que dura una comida."
+    ],
+    "list": [
+     "**La guardia del farol,** desde la campana de la tarde. Las tabernas están llenas y las calles encendidas.",
+     "**La guardia honda,** el centro de la noche. En su tercera ampolleta cada templo toca una sola nota, la campanada honda, y esa es la medianoche.",
+     "**La guardia gris,** la última, que termina cuando suena la primera campana y el día vuelve a empezar."
+    ]
+   },
+   {
+    "title": "Cómo se dice la hora",
+    "paragraphs": [],
+    "list": [
+     "\"A la segunda campana\": a primera hora del día de trabajo.",
+     "\"Antes de la campana del mediodía\": esta mañana, y vas tarde.",
+     "\"A la media después de la sexta\": el final del día de un escribiente.",
+     "\"En la segunda ampolleta de la guardia honda\": muy tarde, y en algo raro.",
+     "\"Para la campanada honda\": a medianoche, una promesa o una amenaza."
+    ]
+   },
+   {
+    "title": "A bordo",
+    "paragraphs": [
+     "Los barcos llevan las mismas guardias y voltean las mismas ampolletas, pero la guardia de un barco es de una tripulación, no de un pueblo. Un marinero que dice \"mi guardia\" se refiere a las horas que pasa en cubierta, y las campanas que oye las toca el oficial de guardia, no un templo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [],
+    "list": [
+     "“El cronómetro de oro de los Tesoreros nunca se ha equivocado. Las campanas de Ventoro se han equivocado dos veces, y las dos veces sonaron para darle la razón.” (un portero de la Casa de los Tesoreros)",
+     "“En la Extensión Helada la guardia gris dura medio invierno, y nadie voltea la ampolleta.” (un marinero de vuelta del hielo)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Segunda campana, media después de la sexta, y no llegues tarde a ninguna.",
+   "by": "el contrato de trabajo completo de un escribiente de la Logia"
+  }
+ },
+ "cassius": {
+  "title": "Cassius",
+  "subtitle": "El Maestro de la Noche de la Logia de Ventoro",
+  "summary": "Un galven de piel tan oscura que parece un cielo nocturno despejado, que atiende el vestíbulo de la Logia de Ventoro desde la campana de la tarde hasta la segunda campana, y al que le quedan doscientos años de servicio a los Cazadores.",
+  "facts": [
+   [
+    "Pueblo",
+    "Galven, de los de agua quieta"
+   ],
+   [
+    "Puesto",
+    "Maestro de la Noche del vestíbulo, Logia de Ventoro"
+   ],
+   [
+    "Horario",
+    "de la campana de la tarde a la segunda campana; nunca de día"
+   ],
+   [
+    "Sirve",
+    "doscientos años a los Cazadores, para pagar una deuda"
+   ],
+   [
+    "Lo trajo",
+    "Albion Tempest, dicen"
+   ],
+   [
+    "Okram del 175 EC",
+    "fuera de Ventoro por asuntos de la Logia, todo el mes"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El Maestro de la Noche",
+    "paragraphs": [
+     "Cuando suena la campana de la tarde en la Logia de Ventoro, la encargada del vestíbulo de día le pasa un manojo de llaves por encima del Tablero a un galven alto de abrigo oscuro, y la noche es suya. Cassius atiende el vestíbulo desde la campana de la tarde hasta la segunda campana, todas las noches salvo Reposadía. Nadie en la Logia lo ha visto nunca allí con luz de día, y los escribientes más nuevos han empezado a preguntarse, en privado, si puede."
+    ]
+   },
+   {
+    "title": "Una noche despejada",
+    "paragraphs": [
+     "La piel de los galven va del azul cielo al gris tormenta. La de Cassius es más oscura que todo eso: un azul tan hondo que casi es negro, y que toma la luz de las lámparas como la toma el mar de noche. Sus marcas no se ramifican como las de otros galven. Se le han roto en puntos de luz pálida, esparcidos por la cara y los antebrazos, así que en el vestíbulo en penumbra parece una noche despejada sobre mar abierto.",
+     "Es un galven de agua quieta, uno de los raros cuya luz se queda callada sienta lo que sienta. En todos sus años en la Logia sus estrellas nunca se han encendido más. Algunos escribientes de la noche tienen una apuesta privada al respecto."
+    ]
+   },
+   {
+    "title": "La deuda",
+    "paragraphs": [
+     "Todos en la Logia saben que Cassius está pagando una deuda con los Cazadores, y que la va a estar pagando durante doscientos años. Los galven viven más o menos lo que los humanos, así que doscientos años es una manera cortés de decir siempre. Nadie en la Logia dice qué hizo. La historia que cuentan los escribientes de la noche es que hizo falta Albion Tempest para traerlo. Cassius nunca lo ha confirmado, ni negado, ni ha mencionado a Albion jamás."
+    ]
+   },
+   {
+    "title": "El vestíbulo de noche",
+    "paragraphs": [
+     "De noche el vestíbulo es otro lugar. El Mostrador de Contratos está cerrado, con una campanilla de bronce encima que cualquiera puede tocar si necesita una ayuda que no puede esperar a la mañana, y cuando suena es Cassius quien responde. Un escribiente de noche atiende el Mostrador de los Cazadores para los que vuelven de contratos a cualquier hora. El Tablero sigue iluminado. Los sabuesos de la Logia duermen debajo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [],
+    "list": [
+     "“Nunca le ha preguntado el nombre a nadie en el mostrador de noche. Ya lo sabe.” (una Plata que llegó tarde)",
+     "“Yo he visto moverse sus estrellas. No encenderse. Moverse.” (un escribiente de noche)",
+     "“Los galven toman el nombre de la primera tormenta que sobreviven. Cassius nunca le ha dicho a nadie el suyo.” (un marinero galven de Confín de Tormentas)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "La Logia está abierta. Siéntate. Cuéntame qué pasó.",
+   "by": "Cassius, en el mostrador de noche"
   }
  }
 }

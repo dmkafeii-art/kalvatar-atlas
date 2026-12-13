@@ -6460,6 +6460,34 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Reckoners' gold chronometer has never been wrong. The bells of Goldwind have been wrong twice, and both times they rang to agree with it.",
+      "es": "El cronómetro de oro de los Tesoreros nunca se ha equivocado. Las campanas de Ventoro se han equivocado dos veces, y las dos veces sonaron para darle la razón."
+     },
+     "teller": {
+      "en": "a Reckoners' Hall porter",
+      "es": "un portero de la Casa de los Tesoreros"
+     },
+     "entry": "bells-and-watches",
+     "category": "culture",
+     "ref": "bells-and-watches#/sections/5/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "In the Icy Expanse the grey watch lasts half the winter, and nobody turns the glass at all.",
+      "es": "En la Extensión Helada la guardia gris dura medio invierno, y nadie voltea la ampolleta."
+     },
+     "teller": {
+      "en": "a sailor back from the ice",
+      "es": "un marinero de vuelta del hielo"
+     },
+     "entry": "bells-and-watches",
+     "category": "culture",
+     "ref": "bells-and-watches#/sections/5/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "A whaler swears he counted an island off the southern lanes that was there on the way out and gone on the way home. The Chartwrights have filed it anyway.",
       "es": "Un ballenero jura que contó una isla en las rutas del sur que estaba a la ida y ya no estaba a la vuelta. Los Cartógrafos la registraron igual."
      },
@@ -16358,6 +16386,48 @@
      "entry": "house-aldermere",
      "category": "houses",
      "ref": "house-aldermere#/sections/6/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "He has never asked anybody's name at the night desk. He already knows it.",
+      "es": "Nunca le ha preguntado el nombre a nadie en el mostrador de noche. Ya lo sabe."
+     },
+     "teller": {
+      "en": "a Silver who came in late",
+      "es": "una Plata que llegó tarde"
+     },
+     "entry": "cassius",
+     "category": "folk",
+     "ref": "cassius#/sections/4/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I've seen his stars move. Not brighten. Move.",
+      "es": "Yo he visto moverse sus estrellas. No encenderse. Moverse."
+     },
+     "teller": {
+      "en": "a night clerk",
+      "es": "un escribiente de noche"
+     },
+     "entry": "cassius",
+     "category": "folk",
+     "ref": "cassius#/sections/4/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Galven take the name of the first storm they survive. Cassius has never told anyone his.",
+      "es": "Los galven toman el nombre de la primera tormenta que sobreviven. Cassius nunca le ha dicho a nadie el suyo."
+     },
+     "teller": {
+      "en": "a galven sailor of Stormreach",
+      "es": "un marinero galven de Confín de Tormentas"
+     },
+     "entry": "cassius",
+     "category": "folk",
+     "ref": "cassius#/sections/4/list/2"
     },
     {
      "kind": "atlas",
@@ -26978,7 +27048,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 621,
+   "rumors": 623,
    "hooks": 181
   },
   "northern-frontier": {
@@ -26991,7 +27061,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 326,
+   "rumors": 329,
    "hooks": 136,
    "sea": 1,
    "contracts": 5,

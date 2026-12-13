@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Flare: telling the time; the Lodge's shifts
+
+- New `bells-and-watches`: the islands' time system. Day: first bell (6), second (8), third (10), noon bell (12, the fourth), fifth (14), sixth (16), evening bell (18); halves between ("the half after the third" = 11). Night: lamp watch (18-22), deep watch (22-2, the deep stroke at midnight in its third glass), grey watch (2-6), each four glasses of one hour. Use these words for times in any text; no am/pm.
+- New `cassius` (Night Master); `hunters-citadel` has a new last section with the front hall's shifts.
 ## 2026-12-13, Nova: Sir Lachlan library cover
 
 - Added Kafeii-approved illuminated cover to `fables-of-sir-lachlan` with responsive assets and EN/ES alt text. Portrait covers use contain framing on shelf and reader; existing landscape art is unchanged. Original backed up in Drive. Browser and deployment QA pending. Emma’s new story art is a draft until approved.

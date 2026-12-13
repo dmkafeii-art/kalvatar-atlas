@@ -830,6 +830,19 @@
     "paragraphs": [
      "The highest level belongs to the Platinum Hunters. Their precinct sits above the lip of the cataract. From below, its walls are the last part of the Citadel you see before the rock gives way to sky."
     ]
+   },
+   {
+    "title": "The front hall, by day and by night",
+    "paragraphs": [
+     "The Lodge's front hall never closes. It keeps two halls a day: the day hall and the night hall, with the lamp hour between them."
+    ],
+    "list": [
+     "**The day hall,** from the second bell to the half after the sixth. Five on shift: Master Juniper Corliss, head of the hall; Ferrand and Wilma Rusk at the Contract Desk; Emma Lindholm and Andy at the Hunters' Desk. When Emma is out on a contract, Ferrand crosses the hall to sit beside Andy and a relief clerk takes his place.",
+     "**The lamp hour,** from the half after the sixth to the evening bell. The Board's lamps are lit, the day clerks finish their books, and at the evening bell Master Corliss hands the keys to the Night Master.",
+     "**The night hall,** from the evening bell to the second bell. Cassius, the Night Master, all night. At the Hunters' Desk, Mags Fennimore through the lamp and deep watches and Abel Crane through the grey watch. The Contract Desk is closed, with a hand-bell on it for help that cannot wait.",
+     "**Coinsday.** The busiest day of the ten: debts are paid and contracts settled, and the day hall opens at the first bell.",
+     "**Restday.** The day hall keeps half a staff and closes at the noon bell. The night hall rests too, and its keys go to the deputy, Brannagh Coyle, who also keeps the nights whenever Cassius is away."
+    ]
    }
   ],
   "facts": [
@@ -857,7 +870,11 @@
   ],
   "related": [
    "goldwind",
-   "hunters"
+   "hunters",
+   "cassius",
+   "bells-and-watches",
+   "emma-lindholm",
+   "andy-lodge-clerk"
   ],
   "illustration": {
    "src": "assets/scenes/hunters-citadel-960.webp",
@@ -70535,6 +70552,10 @@
     "the Hunters' Desk, Goldwind Lodge, for five years"
    ],
    [
+    "Hours",
+    "the day hall, second bell to the half after the sixth"
+   ],
+   [
     "Works contracts",
     "four months of the year, mostly in Goldwind"
    ],
@@ -70628,7 +70649,8 @@
    "battle-of-the-krakens-maw",
    "krakens-maw",
    "house-aldermere",
-   "the-ranking"
+   "the-ranking",
+   "cassius"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",
@@ -70649,11 +70671,19 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The new clerk at the Lodge's front desk",
-  "summary": "The Goldwind Lodge's newest clerk, who sits at the front desk when Emma Lindholm is out on a contract, and who wants to be a Hunter more than anything in the world.",
+  "summary": "The Goldwind Lodge's newest clerk, fifteen years old, who works the Hunters' Desk beside Emma Lindholm in the day hall, keeps it when she is out on a contract, and wants to be a Hunter more than anything in the world.",
   "facts": [
+   [
+    "Age",
+    "fifteen"
+   ],
    [
     "Post",
     "Front desk, Goldwind Lodge"
+   ],
+   [
+    "Hours",
+    "the day hall, second bell to the half after the sixth"
    ],
    [
     "Since",
@@ -70686,7 +70716,8 @@
   "related": [
    "hunters",
    "emma-lindholm",
-   "goldwind"
+   "goldwind",
+   "hunters-citadel"
   ],
   "epigraph": {
    "quote": "Is that a real Sigil? Can I hold it? I won't hold it.",
@@ -73148,6 +73179,204 @@
    "titania-and-the-iron-swan",
    "emma-lindholm",
    "reinhardt-holst"
+  ]
+ },
+ {
+  "id": "bells-and-watches",
+  "category": "culture",
+  "region": "All regions",
+  "title": "Bells and Watches",
+  "subtitle": "How the islands tell the time",
+  "summary": "The islands tell the day in bells and the night in watches. Seven bells, two hours apart, carry a town from the first bell before sunrise to the evening bell when the carts stop; three watches carry it from the evening bell back to the first, counted in glasses.",
+  "facts": [
+   [
+    "By day",
+    "seven bells, two hours apart"
+   ],
+   [
+    "The first bell",
+    "at the turn of the morning, in the dark in winter"
+   ],
+   [
+    "The noon bell",
+    "the fourth"
+   ],
+   [
+    "The evening bell",
+    "the seventh, when the carts stop"
+   ],
+   [
+    "By night",
+    "three watches: the lamp watch, the deep watch, the grey watch"
+   ],
+   [
+    "Within a watch",
+    "glasses, one sandglass each, four to a watch"
+   ],
+   [
+    "Midnight",
+    "the deep stroke, one note from every temple"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The day in bells",
+    "paragraphs": [
+     "Every temple, harbor and guild-house in the islands rings the same seven bells, two hours apart, and a town's day runs from the first to the seventh."
+    ],
+    "list": [
+     "**The first bell,** at the turn of the morning. In winter it rings in the dark, and the bakers and the bellows toads are already at work when it does. In a harbor it is the dawn bell, and the fishing fleet goes out on it.",
+     "**The second bell.** Shops open, clerks sit down, and the Lodges unlock their doors.",
+     "**The third bell.** Lectures, courts and the first quarrels of the day.",
+     "**The noon bell,** the fourth, and the only one that is never called by its number. In Goldwind it is rung when the gold chronometer by the First Reckoner's door says so, and every other bell in the city follows it.",
+     "**The fifth bell.** The long meal is over, and work goes on.",
+     "**The sixth bell.** The light starts to go. Ledgers close.",
+     "**The evening bell,** the seventh. The carts stop, the lamps are lit, and the night begins."
+    ]
+   },
+   {
+    "title": "Halves",
+    "paragraphs": [
+     "Between two bells is a half. \"The half after the third\" is halfway from the third bell to the noon bell, and everyone in the islands says it that way, except sailors, who say \"third and a half\" and are corrected by nobody."
+    ]
+   },
+   {
+    "title": "The night in watches",
+    "paragraphs": [
+     "After the evening bell the bells fall silent, and the night is kept in watches, three of them, of four glasses each. A glass is one sandglass turned once, about as long as a meal."
+    ],
+    "list": [
+     "**The lamp watch,** from the evening bell. The taverns are full and the streets are lit.",
+     "**The deep watch,** the middle of the night. At its third glass every temple strikes a single note, the deep stroke, and that is midnight.",
+     "**The grey watch,** the last, which ends when the first bell rings and the day begins again."
+    ]
+   },
+   {
+    "title": "Saying the time",
+    "paragraphs": [],
+    "list": [
+     "\"At the second bell\": first thing in the working day.",
+     "\"Before the noon bell\": this morning, and you are late.",
+     "\"At the half after the sixth\": the end of a clerk's day.",
+     "\"In the second glass of the deep watch\": very late, and up to something.",
+     "\"By the deep stroke\": midnight, a promise or a threat."
+    ]
+   },
+   {
+    "title": "Aboard ship",
+    "paragraphs": [
+     "Ships keep the same watches and turn the same glasses, but a ship's watch is a crew's, not a town's. A sailor who says \"my watch\" means the hours he stands on deck, and the bells he hears are struck by the officer of the watch, not by any temple."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "“The Reckoners' gold chronometer has never been wrong. The bells of Goldwind have been wrong twice, and both times they rang to agree with it.” (a Reckoners' Hall porter)",
+     "“In the Icy Expanse the grey watch lasts half the winter, and nobody turns the glass at all.” (a sailor back from the ice)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Second bell, half after the sixth, and don't be late for either.",
+   "by": "a Lodge clerk's whole contract of employment"
+  },
+  "source": "Calendar · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "calendar",
+   "lower-harbor",
+   "hunters-citadel"
+  ]
+ },
+ {
+  "id": "cassius",
+  "category": "folk",
+  "region": "Central Heartland",
+  "title": "Cassius",
+  "subtitle": "Night Master of the Goldwind Lodge",
+  "summary": "A galven so dark-skinned he looks like a clear night sky, who keeps the Goldwind Lodge's front hall from the evening bell to the second bell, and has two hundred years left to serve the Hunters.",
+  "facts": [
+   [
+    "People",
+    "Galven, of the still-water kind"
+   ],
+   [
+    "Post",
+    "Night Master of the front hall, Goldwind Lodge"
+   ],
+   [
+    "Hours",
+    "the evening bell to the second bell; never by day"
+   ],
+   [
+    "Serving",
+    "two hundred years to the Hunters, to pay a debt"
+   ],
+   [
+    "Brought in by",
+    "Albion Tempest, they say"
+   ],
+   [
+    "Okram 175 EC",
+    "away from Goldwind on Lodge business, all month"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Night Master",
+    "paragraphs": [
+     "When the evening bell rings at the Goldwind Lodge, the head of the day hall hands a ring of keys across the Board to a tall galven in a dark coat, and the night belongs to him. Cassius keeps the front hall from the evening bell to the second bell, every night but Restday. Nobody at the Lodge has ever seen him there by daylight, and the newer clerks have begun to wonder, privately, whether he can be."
+    ]
+   },
+   {
+    "title": "A clear night",
+    "paragraphs": [
+     "Galven skin runs from sky-blue to storm-grey. Cassius's is darker than any of it: a deep blue so close to black that it takes the lamplight the way a night sea does. His marks do not branch like other galven's. They have broken up into points of pale light, scattered across his face and forearms, so that he looks, in the dim front hall, like a clear night over open water.",
+     "He is a still-water galven, one of the rare ones whose light stays quiet whatever they feel. In all his years at the Lodge his stars have never once brightened. Some of the night clerks keep a private wager on it."
+    ]
+   },
+   {
+    "title": "The debt",
+    "paragraphs": [
+     "Everyone at the Lodge knows that Cassius is paying off a debt to the Hunters, and that he will be paying it for two hundred years. Galven live about as long as humans, so two hundred years is a polite way of saying always. Nobody at the Lodge says what he did. The story the night clerks tell is that it took Albion Tempest to bring him in. Cassius has never confirmed it, or denied it, or mentioned Albion at all."
+    ]
+   },
+   {
+    "title": "The night hall",
+    "paragraphs": [
+     "At night the front hall is a different place. The Contract Desk is closed, with a brass hand-bell on it that anyone may ring for help that cannot wait for morning, and when it rings it is Cassius who answers. One night clerk keeps the Hunters' Desk for the Hunters who come in from contracts at all hours. The Board stays lit. The lodge hounds sleep under it."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "“He has never asked anybody's name at the night desk. He already knows it.” (a Silver who came in late)",
+     "“I've seen his stars move. Not brighten. Move.” (a night clerk)",
+     "“Galven take the name of the first storm they survive. Cassius has never told anyone his.” (a galven sailor of Stormreach)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "The Lodge is open. Sit down. Tell me what happened.",
+   "by": "Cassius, at the night desk"
+  },
+  "source": "Hunters · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "hunters-citadel",
+   "galven",
+   "albion-tempest",
+   "emma-lindholm",
+   "andy-lodge-clerk",
+   "hunters"
   ]
  }
 ]
