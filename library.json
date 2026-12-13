@@ -1967,7 +1967,7 @@
   "region": "All regions",
   "language": "en",
   "translations": {
-   "es": "pending"
+   "es": "complete"
   },
   "summary": "Nobody knows who Sir Lachlan was, and every child in the islands knows his fables: a lantern mouse afraid of the dark, a snail that takes nine years to learn whose it is, a cormorant that pays its wage backward, a finch that keeps a mother's voice, and a knight who never won anything. Some end happily. Some end the way the sea ends things. The last is the only one he ever signed.",
   "cast": [],
@@ -2287,6 +2287,314 @@
    }
   ],
   "wordCount": 5851,
-  "readingMinutes": 29
+  "readingMinutes": 29,
+  "es": {
+   "title": "Las fábulas de Sir Lachlan",
+   "subtitle": "Quince historias pequeñas sobre cosas pequeñas, que se leen en voz alta a la hora de dormir en cada puerto de las islas",
+   "summary": "Nadie sabe quién fue Sir Lachlan, y todos los niños de las islas se saben sus fábulas: una ratona farol que le tenía miedo a la oscuridad, un caracol que tardó nueve años en aprender de quién era, un cormorán que pagaba su sueldo al revés, un pinzón que guardaba la voz de una madre, y un caballero que nunca ganó nada. Algunas terminan bien. Otras terminan como el mar termina las cosas. La última es la única que él firmó.",
+   "castNotes": [
+    "Sir Lachlan, quienquiera que haya sido, y los pequeños compañeros de las islas."
+   ],
+   "sourceNote": "Escritas a pedido de Kafeii el 13 de diciembre de 2026: quince fábulas, tiernas, melancólicas, algo tristes y algunas llenas de esperanza, construidas sobre las costumbres y los compañeros del Atlas publicado. Sir Lachlan es nuevo; quién fue se deja abierto a propósito. Traducción al español del 13 de diciembre de 2026.",
+   "chapters": [
+    {
+     "title": "¿Quién fue Sir Lachlan?",
+     "paragraphs": [
+      "Cada puerto de las islas tiene un ejemplar de Sir Lachlan, y no hay dos ejemplares que coincidan. Las fábulas se imprimieron por primera vez en Ventoro, en cuadernillos delgados y cosidos a mano, sin fecha y sin marca de impresor, y desde entonces se han reimpreso, copiado a mano, leído en voz alta a la hora de dormir y discutido en las tabernas.",
+      "Nadie sabe quién fue Sir Lachlan. El Corazón dice que fue un caballero del continente que cruzó sin nada más que su espada y la vendió su primer invierno. La Frontera dice que cuidaba un faro. Las Tierras Salvajes dicen que nunca existió tal hombre, y que las fábulas las escribió una abuela que quería que la escucharan.",
+      "A los niños no les importa. Lo conocen como se conoce una voz en la oscuridad al final del día.",
+      "Las fábulas son cortas, y casi todas tratan de animales pequeños, porque, como escribió Sir Lachlan en la única línea que escribió jamás sobre sí mismo, *las cosas pequeñas son más fáciles de llevar a casa.* Algunas terminan bien. Otras no. Unas cuantas terminan como el mar termina las cosas: simplemente se detienen, y te dejan parado en la orilla.",
+      "Aquí se imprimen en el orden del cuadernillo más antiguo, que termina con la única fábula que Sir Lachlan firmó."
+     ],
+     "id": "chapter-1"
+    },
+    {
+     "title": "La ratona farol que le tenía miedo a la oscuridad",
+     "paragraphs": [
+      "Había una vez una ratona farol, en el desván de un faro, que le tenía miedo a la oscuridad.",
+      "Esto era una gran vergüenza para su familia. Una ratona farol lleva una luz en la punta de la cola, suave y tibia, como una brasa vista a través de un biombo de papel, y una ratona farol con miedo a la oscuridad es como un pez con miedo al agua. Sus hermanos se reían de ella. Su abuela suspiraba.",
+      "Así que vivía en el rincón más iluminado del desván, justo debajo de la gran lámpara, donde nunca estaba oscuro. Su lucecita era la menor de todas las luces de allí, y nadie la necesitaba.",
+      "Una noche de invierno, la gran lámpara se apagó.",
+      "El guardián era viejo. Se había quedado dormido en su silla, el aceite se había acabado y el viento había entrado por debajo de la puerta. El desván quedó negro. Mar adentro venía un bote, y el guardián no despertaba.",
+      "Los demás ratones corrieron hacia las paredes, porque eso hacen los ratones en la oscuridad. La ratona farol no pudo correr. Estaba demasiado asustada para moverse. Se quedó donde estaba, bajo la lámpara fría, con el corazón como lluvia sobre un tejado, y la cola se le encendió sola, como una cara asustada se pone pálida, y no pudo hacer que se apagara.",
+      "Era la única luz de la torre.",
+      "Era muy pequeña. Pero el perro del guardián la vio y ladró, y el guardián despertó, y encontró sus fósforos gracias a ella, y encendió la lámpara, y el bote llegó a puerto.",
+      "En la mañana el guardián le puso al lado un dedal de leche, que es el honor más alto que un guardián puede darle a un ratón.",
+      "Después de eso, siguió teniéndole miedo a la oscuridad. Siempre se lo tendría. Pero ya no se quedó en el rincón iluminado. Cada noche bajaba las escaleras, muy despacio, hacia los lugares oscuros de la torre, porque había aprendido algo que sus hermanos nunca tuvieron que aprender.",
+      "Una luz no es para los lugares que ya están iluminados.",
+      "*Los que tienen miedo saben dónde está la oscuridad. Por eso los necesitamos.*"
+     ],
+     "id": "chapter-2"
+    },
+    {
+     "title": "La rana que desaprobaba el clima",
+     "paragraphs": [
+      "Las ranitas de lluvia de bolsillo nacen decepcionadas. La boca se les curva hacia abajo en las comisuras, a todas, como si alguna vez les hubieran explicado el clima y no les hubiera gustado. Nada en el mundo les levanta esa boca.",
+      "Una ranita de lluvia siempre escoge a la persona más mojada de la habitación, y esta escogió a un niño pescador que se había caído del muelle en su primera mañana y había salido escupiendo agua, con todo el puerto riéndose de él. La rana se le subió al hombro, miró el puerto con una enorme desaprobación, y se quedó.",
+      "Desde ese día el niño anduvo seco. La lluvia le resbalaba. La espuma le resbalaba. Se cayó del muelle dos veces más ese año, por costumbre, y salió seco como una galleta.",
+      "Y todo el pueblo sintió muchísima lástima por la rana.",
+      "El panadero le daba migas. Las pescaderas le guardaban moscas. El viejo remendador de redes le cantaba tres canciones cada tarde para animarla. Los niños le contaban chistes. El sacerdote le echó una bendición, por si acaso.",
+      "“Es feliz”, decía el niño. “Es la rana más feliz de las islas.”",
+      "Nadie le creía. Bastaba con mirar a la rana.",
+      "Ese año engordó mucho, y fue muy cantada, y muy bendecida, y se sentaba en el hombro del niño a desaprobarlo todo.",
+      "Entonces llegó la noche de la gran tormenta, cuando el padre del niño no volvió con los botes. El niño se quedó al final del muelle hasta mucho después de oscurecer, con la lluvia de costado, y todos los adultos del pueblo salieron a llevárselo a casa, y cada uno de ellos quedó empapado hasta los huesos en un minuto.",
+      "El niño estaba seco. La rana iba en su hombro con la cara vuelta hacia abajo contra la tormenta, y no dejó que una sola gota lo tocara, en toda la noche, hasta que el bote de su padre dobló la punta al amanecer.",
+      "Después de eso el pueblo siguió dándole a la rana migas y moscas y canciones, porque para entonces ya era costumbre. Pero nadie volvió a sentir lástima por ella.",
+      "*Una cara es solo la casa donde vive un sentimiento. Toca la puerta antes de decidir quién está adentro.*"
+     ],
+     "id": "chapter-3"
+    },
+    {
+     "title": "El caracol de regreso",
+     "paragraphs": [
+      "Una mujer de un pueblo de pescadores le regaló a su esposo un caracol de regreso la mañana en que zarpó hacia el sur, porque eso se le regala a alguien a quien vas a esperar. Su concha se vuelve hacia el hogar, dondequiera que esté su persona: el último lugar donde durmió tres noches seguidas.",
+      "“Para que siempre sepas el camino”, le dijo.",
+      "Durante un año él le escribió, y cada carta decía lo mismo al final. *El caracol todavía apunta hacia ti.*",
+      "El segundo año le escribió menos. El tercero, nada.",
+      "Una primavera llegó a su puerta un muchacho con una cajita de madera y una carta. Ella no abrió la carta. Abrió la caja.",
+      "El caracol de adentro no apuntaba hacia ella. Apuntaba al sur, hacia un puerto que ella nunca había visto.",
+      "Los marineros dicen que un caracol nunca miente. Solo apunta al lugar donde has estado durmiendo, que no siempre es el lugar al que llamas hogar. Y todo el mundo en las islas sabe que devolver un caracol termina un noviazgo.",
+      "Ella se lo quedó de todos modos.",
+      "Cada tarde lo ponía en el alféizar, y cada tarde apuntaba al sur, y ella se alegraba, de una manera pequeña y dura, de que dondequiera que él durmiera, fuera un lugar donde dormía tres noches seguidas. No quería que tuviera frío.",
+      "Así pasaron nueve años.",
+      "Una tarde de otoño puso el caracol en el alféizar, y estaba girando. Giraba como los caracoles lo hacen todo, despacio, dando toda la vuelta, hasta que apuntó al suelo. A su propio suelo. A su propia casa.",
+      "Había sido el caracol de él, así que había apuntado hacia él. Había tardado nueve años en aprender que ahora era de ella.",
+      "Ella se quedó con él en la ventana hasta que se fue la luz. Después encendió la lámpara, puso la tetera, y por primera vez en nueve años no miró hacia el sur.",
+      "*Al caracol le tomó nueve años aprender de quién era. A ella le tomó más o menos lo mismo.*"
+     ],
+     "id": "chapter-4"
+    },
+    {
+     "title": "El sueldo del cormorán",
+     "paragraphs": [
+      "Un cormorán de red pesca para su persona, y lleva un anillo flojo en la garganta, para tragarse los peces pequeños y llevar los grandes al bote. Al final de cada día su persona le quita el anillo. Ese es el sueldo del cormorán, y nunca ha pedido otro.",
+      "Había un pescador viejo que llevaba treinta años pescando con el mismo cormorán. Un día las manos se le pusieron demasiado tiesas para las redes, y los ojos demasiado débiles para el agua, y una tarde se sentó en el muelle con el pájaro al lado y le quitó el anillo de la garganta por última vez.",
+      "“Ese es el sueldo del último día”, le dijo. “No va a haber otro. Ve a buscarte un bote que esté saliendo.”",
+      "El cormorán no se fue.",
+      "En la mañana, cuando el viejo abrió la puerta, había un pez en el escalón. Uno bueno. El primer pez del día.",
+      "El primer pez del día nunca se vende. Todos los niños de las islas lo saben, aunque pocos saben por qué. El viejo no lo vendió. Lo cocinó, se comió la mitad y puso la otra mitad en el escalón.",
+      "Así siguieron tres años. Un pez en el escalón cada mañana, y la mitad de vuelta en el escalón cada tarde, y el viejo y el pájaro sentados en el muelle entre una cosa y otra, viendo salir los botes sin ellos.",
+      "Una mañana el viejo no abrió la puerta.",
+      "El pueblo encontró el pez en el escalón a mediodía, y entendió.",
+      "El cormorán siguió llevando un pez a ese escalón cada mañana durante un mes después del entierro. Nadie tuvo corazón para espantarlo. Entonces bajó de las colinas el nieto del viejo para quedarse con la casa, un muchacho flaco que no sabía nada del mar, y en su primera mañana abrió la puerta y encontró un pez en el escalón.",
+      "No sabía qué significaba. Le preguntó al pueblo.",
+      "Después se compró un bote.",
+      "*Hay sueldos que se pagan en la otra dirección.*"
+     ],
+     "id": "chapter-5"
+    },
+    {
+     "title": "La polilla de taza de té que quería ser hermosa",
+     "paragraphs": [
+      "Una polilla de taza de té vivía en el alféizar de la cocina de una anciana. Era suave y gordita, con las alas estampadas como un buen juego de té, crema y óxido y azul desteñido, y cada tarde plegaba esas alas sobre la taza de la anciana y le mantenía el té justo lo bastante tibio, por el tiempo que la anciana quisiera.",
+      "Un verano llegó al jardín una mariposa del velo. Era grande y ámbar, y sus alas eran como el vidrio de la ventana de un templo, y cuando el sol las atravesaba lanzaban colores sobre la pared.",
+      "La polilla de taza de té miró sus propias alas, que no lanzaban nada sobre nada, y sintió vergüenza.",
+      "Salió volando al jardín para estar cerca de la mariposa. Se posaba en las flores donde se posaba la mariposa. Sostenía las alas como la mariposa sostenía las suyas. Trató de volar como ella volaba, lenta y flotando, y se cayó en un estanque.",
+      "La mariposa ni la notó. Las mariposas casi nunca notan nada.",
+      "Se quedó en el jardín todo el verano, intentándolo. Adelgazó. Las tardes se pusieron frías, y la mariposa se fue adondequiera que se vayan las mariposas, y la polilla de taza de té se quedó sobre una flor muerta en la primera helada, sin nada sobre qué lanzar colores.",
+      "Volvió volando a la cocina porque era el único lugar tibio que conocía.",
+      "La anciana estaba en la mesa con la taza entre las dos manos. El té se había enfriado. Se le había estado enfriando cada tarde todo el verano, porque ahora lo tomaba despacio, más despacio que antes, y no había habido nadie que se lo mantuviera tibio.",
+      "Cuando vio a la polilla en el alféizar no dijo nada por un momento.",
+      "Después dijo: “Ahí estás”, y le acercó la taza.",
+      "La polilla plegó las alas sobre ella, y en un minuto el té estaba justo lo bastante tibio, y la anciana se lo tomó, muy despacio, hasta el fondo.",
+      "*Nadie ha escrito nunca una canción sobre quien mantenía tibio el té. Pregúntale a quien se lo tomó.*"
+     ],
+     "id": "chapter-6"
+    },
+    {
+     "title": "La tortuga del notario",
+     "paragraphs": [
+      "En las islas se puede saber a qué se dedica una persona por la tortuga que camina a su lado. La tortuga de un agrimensor lleva sombrero para el sol. La de una curandera lleva hierbas. La tortuga de un notario lleva sobre el caparazón una torrecita de madera llena de pergaminos, y usa gorro de erudito, y camina al paso de la ley, es decir, muy despacio y sin detenerse.",
+      "Esta es la fábula de la tortuga de un notario, y de los tres notarios que cargó.",
+      "El primero fue un hombre joven, rápido y agudo, que redactaba contratos en la mitad del tiempo que cualquier otro y nunca leyó uno dos veces. La tortuga cargó sus pergaminos cuarenta años. Cuando él murió, su gorro fue a parar a la cabeza de la tortuga, encima del suyo.",
+      "La segunda fue su hija. Era lenta y cuidadosa, leía cada contrato tres veces, perdió la mitad de sus clientes con notarios más rápidos y conservó la otra mitad de por vida. La tortuga cargó sus pergaminos cincuenta años. Cuando ella murió, su gorro fue a parar encima del de su padre.",
+      "La tercera no era hija de nadie. Era una niña de la Maraña que un día siguió a la tortuga calle abajo porque nunca había visto un gorro sobre un gorro sobre un gorro sobre una tortuga, y siguió siguiéndola hasta que barría el piso de la notaria, y después leía los libros de la notaria, y después escribía las cartas de la notaria.",
+      "Cuando murió la segunda notaria, el pueblo dio por hecho que la tortuga pasaría al Gremio de Notarios, que la vendería, porque una tortuga vale muchísimo y una niña de la Maraña no vale nada.",
+      "El Gremio vino por ella en la mañana.",
+      "La tortuga no se movió.",
+      "Se quedó sentada en la puerta de la oficina vacía con su torre de pergaminos a la espalda y tres gorros en la cabeza, y no se movió por el Gremio, ni por los cargadores del Gremio, ni por la mula de los cargadores del Gremio. No se movió en tres días.",
+      "Al cuarto día la niña de la Maraña presentó el examen del Gremio, porque no había otra cosa que hacer. Lo aprobó.",
+      "La tortuga se levantó y la acompañó a ver a su primer cliente, muy despacio y sin detenerse.",
+      "*La ley es lenta. El amor también. Ninguno de los dos ha tenido nunca prisa por equivocarse.*"
+     ],
+     "id": "chapter-7"
+    },
+    {
+     "title": "El tejón de los botones",
+     "paragraphs": [
+      "Un tejón de los botones cree que los botones son las cosas más valiosas del mundo, y carga uno, casi siempre doblado, y lo cambia por uno mejor. También puede encontrar cualquier cosa pequeña que se haya perdido, y por eso a los soldados les gusta tener uno.",
+      "Hubo un tejón de los botones que se fue a la guerra con un soldado del Corazón, y volvió a casa sin él.",
+      "Nadie supo cómo. Una primavera entró al patio de la madre del soldado, flaco y con las patas lastimadas, se sentó en su escalón y no quiso irse. Traía un botón.",
+      "Era un botón de bronce, doblado casi por la mitad, con el ancla de la Armada, y todavía tenía un hilito azul enredado en el ojal.",
+      "La madre conocía ese hilo. Ella lo había cosido. Había cosido cada botón de esa casaca junto al fuego el invierno antes de que él se fuera, quejándose todo el tiempo de lo caro que estaba el hilo, y él se había reído de ella.",
+      "Todo el mundo en las islas sabe cómo negociar con un tejón de los botones. Le ofreces un botón mejor que el que carga.",
+      "Ella entró a la casa y abrió su costurero. Tenía buenos botones, de hueso y de cuerno y uno de plata de verdad, de su propio vestido de novia. Los sacó todos y los puso en el escalón.",
+      "El tejón los miró uno por uno con mucho cuidado. Después dejó el botón de bronce en el escalón, tomó el de plata y entró a su casa como si siempre hubiera vivido allí.",
+      "Ella guardó el botón de bronce en el bolsillo del delantal el resto de su vida. Nunca lo mandó a enderezar.",
+      "Y cada vez que el tejón salía y volvía, le traía un botón distinto, como hacen los tejones de los botones. De hueso, de cuerno, de concha, de vidrio. Ella los cosió todos en una casaca que nunca terminó, junto al fuego, invierno tras invierno, y cuando alguien le preguntaba de quién era la casaca, decía que ya casi estaba lista.",
+      "*Un tejón de los botones encuentra lo que se perdió. Nunca prometió encontrarlo todo.*"
+     ],
+     "id": "chapter-8"
+    },
+    {
+     "title": "El chorlito espejo",
+     "paragraphs": [
+      "Un chorlito espejo escoge a una persona en una playa y la sigue hasta su casa, y se queda pegado a sus talones el resto de su vida. Durante un año entero no dice nada. Después habla exactamente como ella: su voz, sus chistes, sus opiniones, la manera en que carraspea antes de dar una mala noticia.",
+      "Hubo un chorlito que escogió a un pescador, y después de su año hablaba como él. Rezongaba por el precio de la sal. Contaba los mismos tres chistes. Decía *vaya, vaya, vaya* cuando algo lo sorprendía, y la esposa se reía cada vez, porque era él, idéntico.",
+      "Después él se perdió en una tormenta en Memnara, y al chorlito le quedó su voz y ningún lugar donde ponerla.",
+      "Al principio la viuda no lo soportaba. Entraba a la cocina y oía *vaya, vaya, vaya* desde el alféizar, y tenía que volver a salir. Después pudo soportarlo. Después lo necesitó. Se sentaba con el chorlito por las tardes y le hablaba, y él le contestaba con la voz de su esposo, sobre el precio de la sal, y ella le respondía como si fuera él, porque durante una hora casi lo era.",
+      "Ese año casi no salió. No vio a sus amigas. Se quedó en la cocina con un pájaro que sonaba como su esposo, y dejó que el año pasara.",
+      "El chorlito estuvo a su lado cada minuto.",
+      "Y un chorlito espejo, después de un año entero con una persona, habla como ella.",
+      "Una tarde, un año exacto después de la tormenta, la viuda dijo algo sobre el tiempo, y el chorlito le contestó. No con la voz de él. Con la de ella. Dijo las cosas que ella había estado diciendo todo el año, exactamente como ella las había estado diciendo: bajito, a nadie, como cruje una puerta en una casa vacía.",
+      "Se oyó a sí misma.",
+      "Se quedó muy quieta un largo rato. Después se puso el abrigo y se fue a casa de su hermana, y el chorlito corrió pegado a sus talones todo el camino, sin decir nada.",
+      "*No oímos cómo sonamos hasta que alguien que nos quiere nos lo repite.*"
+     ],
+     "id": "chapter-9"
+    },
+    {
+     "title": "El perezoso que era demasiado lento",
+     "paragraphs": [
+      "El perezoso de musgo es la criatura más lenta de las islas, y la más paciente, y el musgo que le crece en el pelaje, apretado contra una herida, mantiene con vida a un moribundo hasta que llega la ayuda. Los hospicios tienen uno en cada sala.",
+      "Hubo un perezoso de musgo joven que no quería vivir en un hospicio. Quería ser rápido. Miraba a las gaviotas y a los perros y a los niños que corrían por el pueblo, y quería, más que nada en el mundo, tener prisa.",
+      "Así que dejó el hospicio y se fue al mercado el día más concurrido del año, que era el día de la fiesta, y trató de seguirle el paso.",
+      "No pudo. La fiesta le pasaba por al lado como un río junto a una piedra. Carretas y bailarines y tamborileros y Cazadores que iban a algún lugar importante, y niños persiguiendo cometas, y una dama elegante en un carruaje elegante, y un sacerdote que llegaba tarde a algo, todos yendo a alguna parte, rápido.",
+      "Al caer la tarde el perezoso había cruzado media plaza del mercado y estaba muy cansado y muy avergonzado.",
+      "Fue entonces cuando vio al anciano.",
+      "Se había caído en el borde de la plaza, detrás de un puesto, donde la fiesta pasaba sin mirar hacia abajo. Se había golpeado la cabeza contra los adoquines. Todos tenían tanta prisa por llegar al baile, o a los Cazadores, o a las cometas, que nadie lo había visto.",
+      "El perezoso lo había visto, porque el perezoso era lo único en la plaza que se movía lo bastante despacio para ver algo.",
+      "Le tomó mucho tiempo llegar hasta él. Le tomó más subírsele al pecho. Pero lo hizo, y se acostó allí con el musgo del pelaje contra la herida de la cabeza, y se quedó, muy quieto, mientras la fiesta pasaba, hasta que una niña que perseguía una cometa se tropezó con las botas del anciano, miró hacia abajo y gritó pidiendo ayuda.",
+      "Esa noche el hospicio se llevó a los dos a casa.",
+      "El perezoso no volvió a intentar ser rápido. Había descubierto para qué servía ser lento.",
+      "*El mundo está lleno de gente con muchísima prisa por que otro ayude.*"
+     ],
+     "id": "chapter-10"
+    },
+    {
+     "title": "Quién encendió el fuego",
+     "paragraphs": [
+      "En las islas hay una costumbre que se llama la Guarda. Una mañana fría, alguien se levanta solo en la oscuridad y enciende el fuego antes de que nadie más despierte, y empieza la comida para los que vienen después, y nunca nadie dice quién fue. Quien la cumple con fidelidad encuentra un tritón del hogar dormido sobre la primera brasa, una salamandra del largo de un dedo, negra con manchas de ascua, que mantiene viva esa brasa hasta el amanecer.",
+      "En una casa sobre una colina fría vivía una familia grande, y en esa casa, durante cincuenta años, el fuego siempre estaba encendido cuando bajaban.",
+      "Nadie preguntaba quién lo encendía. Esa es la costumbre. Los niños crecieron creyendo que el fuego simplemente sucedía en las mañanas, como la luz. Cada uno de los adultos suponía que era algún otro.",
+      "Era el abuelo.",
+      "Lo hacía desde que era niño, cuando su propio padre cayó enfermo, y lo siguió haciendo cada mañana de su vida, durante su boda y las bodas de sus hijos y la larga enfermedad de su esposa y su entierro, y nadie le dio nunca las gracias, porque nadie lo supo nunca.",
+      "No le importaba. No lo hacía por eso. Cada mañana había un tritón dormido sobre la primera brasa, y el tritón lo sabía, y eso bastaba.",
+      "Murió en invierno, dormido, un anciano en una casa tibia.",
+      "A la mañana siguiente bajó la familia, todos, los hijos y las hijas y los nietos, y se quedaron en la puerta de la cocina mirando, porque por primera vez que cualquiera de ellos recordara, el hogar estaba frío y negro.",
+      "Y entonces entendieron quién había sido, todos esos años.",
+      "Se quedaron allí mucho tiempo, en el frío.",
+      "A la mañana siguiente el fuego estaba encendido cuando bajaron.",
+      "Nadie preguntó quién lo había encendido. Esa es la costumbre. Pero sobre la primera brasa, enroscado y profundamente dormido, había un tritón muy pequeño, y la nieta menor, que tenía nueve años, bajó a desayunar esa mañana con hollín en las manos y una cara como de haber subido algo muy pesado por una escalera muy larga, y haber decidido que no le importaba.",
+      "*El fuego no sucede en las mañanas, como la luz. Alguien se levanta.*"
+     ],
+     "id": "chapter-11"
+    },
+    {
+     "title": "Buenas noches, pececito",
+     "paragraphs": [
+      "Un pinzón del eco tiene un canto común, dulce y pardo, hasta que decide cantar otra cosa. Aprende una frase corta con la voz de quien se la enseñó, y la repite, cuando se le pide, el resto de su vida. Las madres les enseñan canciones de cuna. Las viudas de los pescadores guardan los que aprendieron la voz de alguien que no volvió.",
+      "Había una pescadora que tenía una hija pequeña y una temporada larga por delante, y la noche antes de zarpar se quedó despierta hasta tarde con el pinzón, enseñándole.",
+      "“Buenas noches, pececito”, decía, una y otra vez, como se lo decía a su hija cada noche. “Buenas noches, pececito.”",
+      "Para la mañana el pinzón ya lo sabía.",
+      "Ella no volvió esa temporada. El mar hace eso, a veces, sin dar explicaciones.",
+      "El padre no sabía qué hacer con una niña que no quería dormir. Era un hombre grande y callado, que reparaba botes, y nunca en su vida había cantado nada. Así que cada noche llevaba la jaula del pinzón junto a la cama de la niña y se lo pedía, y el pinzón cantaba, con la voz de su madre: *Buenas noches, pececito.*",
+      "La niña dormía.",
+      "Lo hizo cada noche durante años. Lo hizo cuando ella ya era demasiado grande para eso y fingía estar dormida. Lo hizo la noche antes de que ella zarpara en su propia primera temporada, cuando ya era más alta que él, y ella fingió poner los ojos en blanco, y no lo hizo.",
+      "El pinzón envejeció. Los pinzones envejecen.",
+      "La niña creció, y se casó, y tuvo una hija propia, una bebé pequeña y furiosa que no quería dormir. Y una noche, al límite de su paciencia, fue a casa de su padre y le pidió prestado el viejo pinzón en su vieja jaula, y lo llevó junto a la cuna, y se lo pidió.",
+      "Para entonces el pinzón estaba muy viejo. Tenía la voz delgada. Pero cantó.",
+      "*Buenas noches, pececito.*",
+      "La bebé se durmió.",
+      "La joven madre se quedó junto a la cuna en la oscuridad mucho tiempo después, escuchando la voz de su madre en la habitación, y la respiración de su hija, y nada más.",
+      "*Hay voces que se heredan como las cucharas.*"
+     ],
+     "id": "chapter-12"
+    },
+    {
+     "title": "La hilera de monedas",
+     "paragraphs": [
+      "Cuando una familia se muda a una calle nueva, cada visitante deja una sola Ola de cobre sobre el dintel de la puerta. Cuando la hilera de monedas llega de un lado al otro, la casa queda bien pagada: asentada, con suerte, y parte de la calle como se debe. Entonces la familia ofrece una cena para todos los que tienen una moneda allá arriba.",
+      "Un medio orco viejo se mudó un otoño a la casa del final de una calle angosta del Común. No tenía familia que nadie viera ni amigos que nadie conociera. Era muy grande y muy callado, y tenía una cicatriz en la cara que hacía que los niños se cruzaran de acera.",
+      "Nadie lo visitó. Nadie puso una moneda en su dintel.",
+      "Él no se quejó. Barría su escalón. Arreglaba su tejado. Cultivaba una hilera de frijoles en una caja en el alféizar. Por las tardes se sentaba en la puerta a mirar la calle, y la calle, casi siempre, no le devolvía la mirada.",
+      "Su dintel se quedó vacío todo el invierno.",
+      "En las islas, a una familia cuya hilera sigue corta al final del año no se la avergüenza. La calle se da cuenta, y la visita más. Pero esta calle no se había dado cuenta. Había estado ocupada, y él daba miedo, y el invierno fue largo.",
+      "Una tarde de primavera, una niña de enfrente perdió su pelota al otro lado de su muro.",
+      "Se quedó mucho rato en su reja antes de tocar. Cuando él abrió la puerta, casi sale corriendo. Pero él solo le dio la pelota, y un frijol de su caja, y le dijo, muy serio, que era una buena pelota y que debía agarrarla mejor.",
+      "Al salir, se paró de puntillas y empujó una Ola sobre su dintel. Era la única Ola que tenía.",
+      "Él no la vio hacerlo. La encontró en la mañana.",
+      "Se quedó en la puerta mirando esa única moneda mucho tiempo.",
+      "Para fin de mes había nueve. La niña se lo había contado a sus hermanos, y sus hermanos se lo habían contado a la calle. Para mitad del verano la hilera llegaba de un lado al otro, y el viejo medio orco dio la cena, y cocinó para toda la calle con las mangas arremangadas, y los niños descubrieron que una cicatriz es solo una cicatriz.",
+      "La primera moneda sigue allá arriba. Es la del medio, gastada y lisa. Él la clavó.",
+      "*Basta una moneda para empezar una hilera. Alguien tiene que ser lo bastante pequeño para alcanzar.*"
+     ],
+     "id": "chapter-13"
+    },
+    {
+     "title": "La casa que siempre respondía",
+     "paragraphs": [
+      "Cuando el farol de un barco pasa de noche frente a una casa de la costa, la casa baja su propia lámpara y la vuelve a subir una vez, en respuesta. Dice: *te vemos, y aquí estamos.* Eso es todo lo que dice, y basta. Los barcos llevan la cuenta de las luces que les responden.",
+      "Había un grumete en un barco de cabotaje que llevaba esa cuenta cada noche, acostado en su hamaca junto a la escotilla abierta, porque extrañaba su casa y eso le ayudaba. En cada viaje por esa costa, en el mismo cabo, a la misma hora, una casa respondía. Siempre. Una sola lámpara en una sola ventana, bajando una vez.",
+      "Llegó a querer esa luz. En las tormentas, en las nieblas, la noche en que murió su primer capitán, la buscaba, y allí estaba.",
+      "Creció. Llegó a piloto, y después a patrón, y después a capitán de su propio barco, y en todos esos años esa única ventana en ese único cabo no dejó de responderle ni una vez.",
+      "Cuando ya era viejo, y había navegado su último viaje, fue a buscar la casa.",
+      "Era una casita al final de un camino largo, con una lámpara en la ventana, y una anciana que vivía sola. Él le dijo quién era. Le habló del grumete, y de la hamaca, y de la luz, y de cómo en cincuenta años no había dejado de responderle ni una vez.",
+      "Ella lo escuchó todo. Después negó con la cabeza.",
+      "“Lo siento”, le dijo. “No me acuerdo de usted.”",
+      "Él se quedó callado.",
+      "“Respondí a todas las luces”, dijo ella. “A cada barco que pasó frente a esta ventana, durante cincuenta años. Nunca supe cuál era usted.”",
+      "Él se quedó pensando en eso un rato, en la cocina de ella, con la lámpara entre los dos. Y entonces, despacio, empezó a sonreír, porque entendió que así era mejor. Ella no le había respondido porque él fuera especial. Le había respondido porque estaba ahí.",
+      "Esa noche se quedaron despiertos juntos, dos viejos en la ventana, y cuando pasó a lo lejos el farol de un barco sobre el agua oscura, ella lo dejó bajar la lámpara.",
+      "*Una costa amable no pregunta quién eres. Eso es lo que la hace amable.*"
+     ],
+     "id": "chapter-14"
+    },
+    {
+     "title": "El erizo que no quería dormir",
+     "paragraphs": [
+      "Un erizo enroscasueños se enrosca de noche sobre el pecho de su persona y ronca muy bajito, y mientras duerme allí, su persona no tiene pesadillas, ni siquiera de las que alguien manda. A los niños asustados les regalan uno. Y todo el mundo sabe que un erizo que no quiere dormir sobre alguien quiere decir que ese alguien carga un mal sueño que no le ha contado a nadie.",
+      "Una niña tenía un erizo enroscasueños, y dormía sobre ella cada noche, y ella no tenía ningún mal sueño.",
+      "Entonces su padre volvió de la guerra.",
+      "Era el mismo, casi siempre. Se reía de las mismas cosas. Hacía la misma avena, demasiado espesa, y los mismos chistes sobre ella. Pero una noche la niña se despertó y fue a buscarlo, y él estaba sentado en la cocina a oscuras, y no se había acostado en absoluto.",
+      "Así que la noche siguiente ella llevó su erizo al cuarto de él y se lo puso en el pecho.",
+      "No se quedó. Se bajó, caminó hasta el pie de la cama, y se sentó allí dándole la espalda.",
+      "Ella lo intentó la noche siguiente, y la otra. Cada vez, el erizo se bajaba.",
+      "“No le caigo bien”, dijo su padre, tratando de hacer un chiste.",
+      "“Sí le caes bien”, dijo la niña. “Está esperando que se lo cuentes a alguien.”",
+      "Él no dijo nada por mucho tiempo.",
+      "Después se lo contó. No todo. Una niña no es la persona indicada para cargarlo todo. Pero le contó una cosa, de una noche, y un amigo, y un bote que no volvió por ellos, y lloró mientras lo contaba, cosa que ella nunca había visto, y ella le sostuvo la mano grande entre las dos suyas todo el tiempo, como él le había sostenido la suya cuando era pequeña.",
+      "Cuando terminó, el erizo se levantó del pie de la cama, subió muy despacio por la cobija y se enroscó sobre su pecho.",
+      "Él durmió hasta la mañana.",
+      "Después de eso todavía tenía el sueño, a veces. Pero nunca volvió a tenerlo solo.",
+      "*Un mal sueño es algo pesado. Nadie nació para cargar uno solo.*"
+     ],
+     "id": "chapter-15"
+    },
+    {
+     "title": "El caballero que nunca ganó",
+     "paragraphs": [
+      "Esta es la última fábula, y la única que he firmado, porque es la única que es mía.",
+      "Había una vez un caballero que nunca ganó nada.",
+      "Perdió su primer torneo contra un muchacho de la mitad de su tamaño. Perdió el segundo contra un hombre que estaba borracho. Perdió cada batalla a la que lo mandaron, aunque eso no fue del todo culpa suya, porque los señores que lo mandaban casi siempre lo mandaban a perder.",
+      "Era un caballero pobre en todos los sentidos de la palabra. No era listo, ni fuerte, ni afortunado. Solo era terco, y tenía una costumbre que nunca pudo quitarse, por más que sus capitanes le gritaran por ella.",
+      "Al final de cada batalla que perdía, volvía.",
+      "Volvía al campo cuando la lucha había terminado, cuando los vencedores celebraban y los vencidos huían, y buscaba a cualquiera que no pudiera caminar. Y lo levantaba, y lo llevaba a casa.",
+      "A veces era uno de los suyos. A veces era uno del enemigo. No se fijaba mucho en los colores. Un hombre que no puede caminar es un hombre que no puede caminar.",
+      "Llevó a muchísima gente a casa de esa manera, durante muchísimos años. Casi nunca se lo agradecieron. Es difícil agradecerle a un hombre que te saque cargado de un campo que los dos acaban de perder.",
+      "Cuando fue viejo, y dejó la espada porque las manos ya no podían sostenerla, se sentó a tratar de contarlos. No pudo. Habían sido demasiados. Descubrió que recordaba su peso mejor que sus caras.",
+      "En cambio, escribió algunas historias. Pequeñas, sobre cosas pequeñas, porque las cosas pequeñas son más fáciles de llevar a casa.",
+      "Yo nunca gané nada. He pensado mucho en eso, ya viejo, junto al fuego, con un tritón sobre la brasa y un pinzón que sabe la voz de mi madre. He llegado a creer que ganar y llevar a la gente a casa son la misma cosa, hecha a distintas velocidades, y que yo simplemente era de los lentos.",
+      "Si tú también eres de los lentos, espero que me perdones por decírtelo. Es lo único que sé con certeza.",
+      "Vuelve por ellos.",
+      "*L.*"
+     ],
+     "id": "chapter-16"
+    }
+   ],
+   "wordCount": 5788,
+   "readingMinutes": 29,
+   "edition": "Edición de lectura"
+  }
  }
 ]

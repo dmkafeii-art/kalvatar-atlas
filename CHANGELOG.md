@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- The Fables of Sir Lachlan now read in Spanish when the Atlas is in Spanish: Las fábulas de Sir Lachlan, all fifteen fables and the preface. The library can now carry a Spanish edition for any book. (Flare, at Kafeii's request)
 - New house: House Aldermere, the Patient House, richest of the minor houses: its elven founder Lord Aelric, its petitions to be the twenty-first Major House, its trade in insuring Hunter companies, its family, customs, rumours and hooks. The noble-houses field guide now marks minor houses. (Flare, at Kafeii's request)
 - Emma Lindholm was fourteen when Jasper died, and became a Hunter that same year; her eldest brother Ithrel, away at Elyria when Jasper sailed, disapproves of the Hunters but stands by her. The Karnivool and Avalan Grant now record their part at the Kraken's Maw: arriving with the rest of the islands after the main battle, and running down five fleeing pirate ships. (Flare, at Kafeii's request)
 - Emma Lindholm: why she became a Hunter. Her brother Jasper, a half-elf five years older, became a Hunter in 165 EC and died at the Kraken's Maw days later; Emma, until then a noble who looked down on Hunters, took up his dream. (Flare, at Kafeii's request)

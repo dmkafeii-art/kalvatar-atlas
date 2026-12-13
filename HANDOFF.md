@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Flare: Spanish editions in the library
+
+- `library.json`: a book may carry `es` (title, subtitle, summary, castNotes, sourceNote, edition, wordCount, readingMinutes, chapters with the same ids). `library.js` (v=26, data `?v=18`) shows it on the shelf, in search and in the reader when `Pack2.language` is `es`, and drops the "translation pending" note. First one: The Fables of Sir Lachlan.
+- Nova: the library's own interface text (shelf intro, "chapters", "Back to the library") is still English in Spanish mode, as before. Yours if you want to translate it.
 ## 2026-12-13, Nova: Emma Lindholm balcony gallery
 
 - Added Kafeii-approved book and balcony artwork to Emma’s existing bilingual gallery; retained the cover and previously approved fountain scene. Original and responsive WebP versions backed up in Drive. The requested more realistic fountain variant is a draft until approved. Browser and Pages deployment QA pending.

@@ -19,7 +19,7 @@ window.AtlasLibrary = (() => {
   "seventy-three-anchors": "Hellion lays a broken brass hinge on Vaelmont’s ledger. The lamp flame bends toward him.",
   "a-minor-inconvenience": "Vaelmont finds her students watching Hellion carry a chart chest across the flooded court."
 };
- const ready = fetch('library.json?v=17').then(r => {if(!r.ok) throw Error(); return r.json();})
+ const ready = fetch('library.json?v=18').then(r => {if(!r.ok) throw Error(); return r.json();})
   .then(value => {books = value;
    for (const book of books) {
     const alt = covers[book.id];
@@ -30,6 +30,9 @@ window.AtlasLibrary = (() => {
   }).catch(() => {failed = true;});
  const scope = () => window.Pack2?.campaign ? 'campaign:' + (Pack2.campaign.id || Pack2.campaign.name) : 'atlas';
  const allowed = book => book.requiredEntries.every(id => Pack2.canRead(id));
+ // A book may carry a Spanish edition in `es` (same chapter ids); it is read when the Atlas is in Spanish.
+ const spanish = () => window.Pack2?.language === 'es';
+ const edition = book => book && spanish() && book.es ? {...book, ...book.es} : book;
  const readProgress = () => {try {return JSON.parse(localStorage.getItem(progressKey) || '{}');} catch {return {};}};
  function place(book) {
   const value = readProgress()[scope() + ':' + book.id];
@@ -48,6 +51,7 @@ window.AtlasLibrary = (() => {
  }
  function card(book, compact = false) {
   if(!allowed(book)) return Pack2.lockedCard();
+  book = edition(book);
   const chapter = place(book);
   return `<a class="library-card${compact ? ' compact' : ''}" href="#library/${h(book.id)}${chapter ? '/' + (chapter + 1) : ''}"><div class="library-card-art">${art(book)}</div><div class="library-card-copy"><p class="eyebrow">${h(book.kind)} · ${book.readingMinutes} min read</p><h2>${h(book.title)}</h2><p>${h(book.summary)}</p><span class="library-edition">${h(book.edition)} · ${book.chapters.length} chapters</span><span class="library-card-open">${chapter ? 'Continue at chapter ' + (chapter + 1) : 'Open the book'} <span aria-hidden="true">↗</span></span></div></a>`;
  }
@@ -65,7 +69,7 @@ window.AtlasLibrary = (() => {
  }
  function drawShelf() {
   const term = query.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-  const matches = books.filter(b => (!kind || b.kind === kind) && (!term || allowed(b) &&
+  const matches = books.map(edition).filter(b => (!kind || b.kind === kind) && (!term || allowed(b) &&
    [b.title, b.subtitle, b.summary, b.region, ...b.cast.map(id => byId[id]?.title || ''), ...b.chapters.flatMap(c => [c.title,...c.paragraphs])].join(' ').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(term)));
   document.querySelector('#library-result-count').textContent = failed ? 'The shelf could not be loaded. Please try again.' : `${matches.length} ${matches.length === 1 ? 'book' : 'books'}`;
   document.querySelector('#library-books').innerHTML = matches.length ? matches.map(b => card(b)).join('') : '<p class="empty-state">No book on this shelf matches that search.</p>';
@@ -108,7 +112,7 @@ window.AtlasLibrary = (() => {
  }
  function renderBook(id, requestedChapter) {
   cleanup(); selectNavigation();
-  const book = books.find(b => b.id === id);
+  const book = edition(books.find(b => b.id === id));
   if(!book) {
    document.querySelector('#content').innerHTML = '<div class="content-wrap library-shelf"><h1>This shelf is still uncharted.</h1><p>The book could not be found.</p><a class="button" href="#library">Return to the library →</a></div>';
    document.title = 'Uncharted shelf | Kalvatar'; return;
@@ -120,7 +124,7 @@ window.AtlasLibrary = (() => {
   document.title = book.title + ' | Kalvatar Library';
   const prose = book.chapters.map((s, i) => `<section id="book-chapter-${i}" class="library-chapter" data-book-chapter="${i}"><p class="library-chapter-number">${String(i + 1).padStart(2, '0')}</p><h2>${h(s.title)}</h2>${chapterBody(book, s)}${i < book.chapters.length - 1 ? `<button class="text-link book-next" data-book-jump="${i + 1}">Next: ${h(book.chapters[i + 1].title)} ↓</button>` : '<p class="library-colophon" aria-label="End of this account">✦ ✦ ✦</p>'}</section>`).join('');
   const resumed = place(book);
-  document.querySelector('#content').innerHTML = `<article class="content-wrap library-reader" data-content-lang lang="en"><header class="library-book-header"><a class="library-return" href="#library">← Back to the library</a><p class="eyebrow">${h(book.kind)} · ${h(book.region)} · ${book.readingMinutes} MIN READ</p><h1>${h(book.title)}</h1><p class="article-subtitle">${h(book.subtitle)}</p><div class="library-book-meta"><span>${h(book.edition)}</span><span>${book.chapters.length} chapters</span><span>English edition</span>${book.sourceStatus === 'opening-missing' ? '<span class="library-fragment-label">Preserved fragment</span>' : ''}</div>${resumed && !requestedChapter ? `<button class="button book-resume" data-book-jump="${resumed}">Resume chapter ${resumed + 1}: ${h(book.chapters[resumed].title)} ↓</button>` : ''}</header>${book.illustration ? `<figure class="library-frontispiece">${art(book, true)}<figcaption>${h(book.illustration.caption || '')}</figcaption></figure>` : ''}<div class="library-reading-layout"><aside class="library-contents"><p class="eyebrow">IN THIS BOOK</p><nav aria-label="Book chapters">${book.chapters.map((s, i) => `<button data-book-jump="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${h(s.title)}</button>`).join('')}</nav><p class="library-place" id="library-reading-place" aria-live="polite">Your place is kept on this device.</p><div class="library-progress-track" aria-hidden="true"><span id="library-reading-progress"></span></div></aside><div class="library-prose">${prose}<aside class="library-edition-note"><p class="eyebrow">ABOUT THIS EDITION</p><p>${h(book.sourceNote)}</p><p>Spanish translation pending.</p></aside><section class="library-cast"><p class="eyebrow">PEOPLE IN THESE PAGES</p><div>${entryLinks(book.cast)}</div>${book.castNotes.map(p => `<p>${h(p)}</p>`).join('')}</section><section class="library-related"><p class="eyebrow">BACK TO THE ATLAS</p><div>${entryLinks(book.related)}</div></section><a class="library-return" href="#library">← Return to the shelves</a></div></div></article>`;
+  document.querySelector('#content').innerHTML = `<article class="content-wrap library-reader" data-content-lang lang="${book.language === 'en' && !(spanish() && book.es) ? 'en' : 'es'}"><header class="library-book-header"><a class="library-return" href="#library">← Back to the library</a><p class="eyebrow">${h(book.kind)} · ${h(book.region)} · ${book.readingMinutes} MIN READ</p><h1>${h(book.title)}</h1><p class="article-subtitle">${h(book.subtitle)}</p><div class="library-book-meta"><span>${h(book.edition)}</span><span>${book.chapters.length} chapters</span><span>${spanish() && book.es ? 'Edición en español' : 'English edition'}</span>${book.sourceStatus === 'opening-missing' ? '<span class="library-fragment-label">Preserved fragment</span>' : ''}</div>${resumed && !requestedChapter ? `<button class="button book-resume" data-book-jump="${resumed}">Resume chapter ${resumed + 1}: ${h(book.chapters[resumed].title)} ↓</button>` : ''}</header>${book.illustration ? `<figure class="library-frontispiece">${art(book, true)}<figcaption>${h(book.illustration.caption || '')}</figcaption></figure>` : ''}<div class="library-reading-layout"><aside class="library-contents"><p class="eyebrow">IN THIS BOOK</p><nav aria-label="Book chapters">${book.chapters.map((s, i) => `<button data-book-jump="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${h(s.title)}</button>`).join('')}</nav><p class="library-place" id="library-reading-place" aria-live="polite">Your place is kept on this device.</p><div class="library-progress-track" aria-hidden="true"><span id="library-reading-progress"></span></div></aside><div class="library-prose">${prose}<aside class="library-edition-note"><p class="eyebrow">ABOUT THIS EDITION</p><p>${h(book.sourceNote)}</p>${book.es ? '' : '<p>Spanish translation pending.</p>'}</aside><section class="library-cast"><p class="eyebrow">PEOPLE IN THESE PAGES</p><div>${entryLinks(book.cast)}</div>${book.castNotes.map(p => `<p>${h(p)}</p>`).join('')}</section><section class="library-related"><p class="eyebrow">BACK TO THE ATLAS</p><div>${entryLinks(book.related)}</div></section><a class="library-return" href="#library">← Return to the shelves</a></div></div></article>`;
   document.querySelectorAll('[data-book-jump]').forEach(button => button.addEventListener('click', () => jumpTo(Number(button.dataset.bookJump))));
  }
  function jumpTo(index) {
@@ -188,7 +192,7 @@ window.AtlasLibrary = (() => {
  function searchResults(query) {
   const term = query.trim().toLocaleLowerCase();
   if(!term) return '';
-  return books.filter(b => allowed(b) && [b.title, b.summary, ...b.cast.map(id => byId[id]?.title || ''), ...b.chapters.flatMap(c => [c.title,...c.paragraphs])].join(' ').toLocaleLowerCase().includes(term)).slice(0,3).map(b => `<a class="search-result library-search-result" href="#library/${h(b.id)}"><span><strong>${h(b.title)}</strong><small>LIBRARY / ${h(b.kind)} · ${b.readingMinutes} MIN READ</small><p>${h(b.summary)}</p></span><span aria-hidden="true">↗</span></a>`).join('');
+  return books.map(edition).filter(b => allowed(b) && [b.title, b.summary, ...b.cast.map(id => byId[id]?.title || ''), ...b.chapters.flatMap(c => [c.title,...c.paragraphs])].join(' ').toLocaleLowerCase().includes(term)).slice(0,3).map(b => `<a class="search-result library-search-result" href="#library/${h(b.id)}"><span><strong>${h(b.title)}</strong><small>LIBRARY / ${h(b.kind)} · ${b.readingMinutes} MIN READ</small><p>${h(b.summary)}</p></span><span aria-hidden="true">↗</span></a>`).join('');
  }
  return {ready, route, afterRoute, searchResults, get count(){return books.length;}};
 })();
