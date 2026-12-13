@@ -6,7 +6,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Active art task (Nova)
 
-- **In progress** — Emma Lindholm: add Kafeii-approved songbird garden illustration to her existing gallery, EN/ES; retain her portrait.
+- **Done (branch)** — Emma Lindholm: added Kafeii-approved songbird garden illustration to her existing gallery, EN/ES; retained her portrait. Browser and deployment QA pending.
 
 ## Data and engine (Flare)
 

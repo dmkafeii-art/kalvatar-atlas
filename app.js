@@ -890,6 +890,9 @@ const entryIllustrations = {
  "evelyne-vaelmont": ['folk', "Magister Evelyne Vaelmont in a violet scholar’s robe, her chin resting on her hand, in a candlelit study beside an armillary sphere.", "La magíster Evelyne Vaelmont con una túnica violeta de erudita, la barbilla apoyada en la mano, en un estudio iluminado por velas junto a una esfera armilar.", "evelyne-vaelmont-portrait-v2", {width:1024, height:1536}]
 };
 const galleryScenes = {
+ "emma-lindholm": [
+  ["emma-lindholm-songbird-approved-v1", "A song by the fountain", "Un canto junto a la fuente", "Emma Lindholm smiles at a songbird beside a garden fountain in Goldwind, wearing comfortable Roman-style sandals.", "Emma Lindholm sonríe a un pájaro junto a una fuente en un jardín de Ventoro, con cómodas sandalias de estilo romano.", {directory:'folk', presentation:'gallery', width:1024, height:1536}]
+ ],
  "hellion-veyr": [
   ["hellion-eve-unexpected-variable-v1", "An unexpected variable", "Una variable imprevista", "Hellion stands beside Evelyne Vaelmont’s desk with one hand in his pocket, while she looks up at him from her notes, quill in hand.", "Hellion, con una mano en el bolsillo, de pie junto al escritorio de Evelyne Vaelmont, que levanta la vista de sus notas con la pluma en la mano.", {directory:'folk', presentation:'gallery', width:1122, height:1402}]
  ],

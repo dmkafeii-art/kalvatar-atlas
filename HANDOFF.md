@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Nova: Emma Lindholm songbird gallery
+
+- Kafeii approved the final fountain scene with Roman-style sandals. Added as a bilingual gallery scene without replacing the portrait or changing lore. Original backed up in Drive; the three WebP blobs match the locally prepared files. Browser QA and deployment verification pending.
+
 ## 2026-12-13, Nova: Emma Lindholm approved portrait
 
 - Kafeii approved the smiling Goldwind terrace portrait as Emma's definitive artwork. Registered under the existing `emma-lindholm` ID with bilingual captions, three WebP assets, and matching EN/ES share previews. No lore changed. Original PNG backed up in Drive. Native 1086 × 1448; no crop or upscale. Browser QA and actual Pages deployment verification pending.
