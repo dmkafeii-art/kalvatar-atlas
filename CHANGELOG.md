@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- Lucy Grant's old crew no longer has a name anywhere in the Atlas: "Golden Wings" was a placeholder. Lucy Grant, Avalan Grant, House Wingate and Hunter Companies are updated (Hunter Companies now gives the Gilded Wake and the Blue Bolts as examples), and the Adventurers company-name generator no longer offers it. (Flare, at Kafeii's request)
 - Possum and Emma Lindholm no longer call Lucy's old crew the Golden Wings: that name was a placeholder, and the crew was never a company. (Flare, at Kafeii's request)
 - Possum has his portrait, approved by Kafeii, and an Appearance section with his amber eyes and wooden antlers. (Nova, published by Flare)
 - New entry: Possum, the goblin druid of the Golden Wings, his wooden arm and the tenant Natu who lives in it. Lucy Grant and Albion Tempest link to him. (Flare, at Kafeii's request)
