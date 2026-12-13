@@ -44,7 +44,7 @@ The checks fail when a file is out of date, when a source does not exist in both
 
 | Field | |
 | --- | --- |
-| `id`, `name {en,es}`, `type` | Entry id; `type` is `noble` or `family` (Wingate) |
+| `id`, `name {en,es}`, `type` | Entry id; `type` is `noble` (the Twenty), `minor` (a minor house whose Rank fact starts "minor house", such as Aldermere) or `family` (Wingate) |
 | `region {en,es,id}` | The entry's region and its region entry |
 | `rankGroup {group, ref}` | `five`, `highlords`, `marchlords` or `warden`, from The Noble Houses overview |
 | `facts.<key>` | `{ label {en,es}, value {en,es}, ref }` for `knownAs`, `rank`, `region`, `sigil`, `motto`, `head`, `heir`, `heirPresumptive`, `seat`, `holding`, `dominion`, `trades`, `income`, `bannermen`, `household`, `fullMuster`, `warships`, `merchantHulls`, `frontLevy`, `allies`, `rivals`, `bloodline`, `houseGod`, `notableKin`, `formerlyStyled`, `rulerOfTheCentury`, `office`, `familyMemory`. `allies` and `rivals` add `houses` and `entries` named in them; `seat`, `holding` and `dominion` add `places`. |

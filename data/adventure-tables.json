@@ -16240,6 +16240,62 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Lord Aelric has petitioned the Council three times, and he will do it a fourth. He has been told no by men who are now dead. He can wait for the ones who are alive.",
+      "es": "Lord Aelric le ha pedido al Consejo tres veces, y lo va a hacer una cuarta. Le han dicho que no hombres que ya están muertos. Puede esperar a los que siguen vivos."
+     },
+     "teller": {
+      "en": "a Council clerk",
+      "es": "un escribiente del Consejo"
+     },
+     "entry": "house-aldermere",
+     "category": "houses",
+     "ref": "house-aldermere#/sections/6/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Every Hunter company in Goldwind is one bad season from belonging to Aldermere. They know it. Aldermere knows they know it.",
+      "es": "Cada compañía de Cazadores de Ventoro está a una mala temporada de pertenecerle a Aldermere. Lo saben. Aldermere sabe que lo saben."
+     },
+     "teller": {
+      "en": "a Reckoner's apprentice",
+      "es": "un aprendiz de Tesorero"
+     },
+     "entry": "house-aldermere",
+     "category": "houses",
+     "ref": "house-aldermere#/sections/6/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Lysandria's two lines about Aelric are the shortest grudge in the Caelvaron archive. The Rhodaine copyists say the second line was added later.",
+      "es": "Las dos líneas de Lysandria sobre Aelric son el rencor más corto del archivo de Caelvaron. Los copistas de Rhodaine dicen que la segunda línea se agregó después."
+     },
+     "teller": {
+      "en": "a Rhodaine copyist",
+      "es": "un copista de Rhodaine"
+     },
+     "entry": "house-aldermere",
+     "category": "houses",
+     "ref": "house-aldermere#/sections/6/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Lady Ingrid keeps Jasper Aldermere's Bronze badge on her desk, and the curse on it never touched her.",
+      "es": "Lady Ingrid guarda la insignia de Bronce de Jasper Aldermere en su escritorio, y la maldición nunca la ha tocado."
+     },
+     "teller": {
+      "en": "a maid at Aldermere House",
+      "es": "una criada de la Casa Aldermere"
+     },
+     "entry": "house-aldermere",
+     "category": "houses",
+     "ref": "house-aldermere#/sections/6/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Tana Sukuun has sold a Dreadmaw to the Heartland. The buyer is a Vol Kaern agent, and the saurian is named after the Vol Kaern tower.",
       "es": "Tana Sukuun le vendió una Mandíbula Terrible al Corazón. El comprador es un agente de los Vol Kaern, y el saurio lleva el nombre de la torre de los Vol Kaern."
      },
@@ -18752,6 +18808,16 @@
      "entry": "azhani",
      "category": "folk",
      "ref": "azhani#/sections/6/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Aldermere wants a sunken hull's contract settled, and the company that sank it wants the house to find out what really happened first. A place on the Caelvaron waiting list has been stolen, and its buyer will pay anyone who can prove it was his. Isolde Aldermere has slipped her chaperone at the Gullmarket, and someone must find her before the salons do. A Hunter in Aldermere's debt asks the party to sail a contract in his name, so that the house never learns he could not.",
+      "es": "Aldermere quiere que se liquide el contrato de un casco hundido, y la compañía que lo hundió quiere que la casa averigüe primero qué pasó de verdad. Alguien robó un puesto en la lista de espera de Caelvaron, y su comprador le pagará a quien pueda probar que era suyo. Isolde Aldermere se le escapó a su chaperona en el Mercado de las Gaviotas, y alguien tiene que encontrarla antes que los salones. Un Cazador endeudado con Aldermere le pide al grupo que navegue un contrato en su nombre, para que la casa nunca se entere de que él no pudo."
+     },
+     "entry": "house-aldermere",
+     "category": "houses",
+     "ref": "house-aldermere#/sections/7/paragraphs/0"
     }
    ],
    "sea": [
@@ -26859,8 +26925,8 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 322,
-   "hooks": 135,
+   "rumors": 326,
+   "hooks": 136,
    "sea": 1,
    "contracts": 5,
    "notices": 4,

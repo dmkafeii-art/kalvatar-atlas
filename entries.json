@@ -20826,7 +20826,8 @@
    "heartland",
    "sigil",
    "elves",
-   "noble-houses"
+   "noble-houses",
+   "house-aldermere"
   ],
   "translations": {
    "es": "complete"
@@ -24708,7 +24709,8 @@
    "house-vanris",
    "stormreach",
    "house-alastor",
-   "house-wingate"
+   "house-wingate",
+   "house-aldermere"
   ]
  },
  {
@@ -70618,7 +70620,8 @@
    "house-caelvaron",
    "elyria",
    "battle-of-the-krakens-maw",
-   "krakens-maw"
+   "krakens-maw",
+   "house-aldermere"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",
@@ -72842,6 +72845,156 @@
    "augustin-fell",
    "hill-beetle",
    "blade-mantis"
+  ]
+ },
+ {
+  "id": "house-aldermere",
+  "category": "houses",
+  "region": "Central Heartland",
+  "title": "House Aldermere",
+  "subtitle": "The Patient House",
+  "summary": "The richest of the minor houses, founded in Goldwind seventy years ago by an elf who walked away from Caelvaron's long table, and petitioning ever since to be raised as the twenty-first Major House.",
+  "facts": [
+   [
+    "Known as",
+    "the Patient House"
+   ],
+   [
+    "Rank",
+    "minor house, petitioning to be raised among the Major Houses"
+   ],
+   [
+    "Seat",
+    "Aldermere House, on the upper rings of Goldwind"
+   ],
+   [
+    "Sigil",
+    "a silver alder leaf over a gold anchor, on sea-green"
+   ],
+   [
+    "Motto",
+    "\"In good time.\""
+   ],
+   [
+    "Head",
+    "Lord Aelric Aldermere"
+   ],
+   [
+    "Founded",
+    "105 EC, by Lord Aelric"
+   ],
+   [
+    "Trades",
+    "underwriting ships and Hunter contracts; lending against bounties; the Goldwind agency for Caelvaron living-wood"
+   ],
+   [
+    "Income",
+    "about 9,000 Orsals a year (the Reckoners' guess), more than several of the Twenty"
+   ],
+   [
+    "Allies",
+    "the Hunter companies it insures, most of them in its debt"
+   ],
+   [
+    "Rivals",
+    "House Quillane, whose bannerets it has refused to buy; House Caelvaron, in verse"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The house",
+    "paragraphs": [
+     "Aldermere is the richest of the two hundred minor houses of the islands, and the strangest. Its palace on the upper rings of Goldwind is larger than the seats of some of the Twenty. Its sigil is a silver alder leaf over a gold anchor, on sea-green, and its motto is *\"In good time.\"* Its founder is still its lord. He is an elf, and he has all the time in the world."
+    ]
+   },
+   {
+    "title": "History",
+    "paragraphs": [],
+    "list": [
+     "**Elyria.** Aelric was born at Elyria, a younger son of House Rhodaine, the archivists sworn to Caelvaron, and sat for three centuries near the far end of the long table, copying the house's verse-histories in all three of its old hands.",
+     "**The leaving (105 EC).** In the year of the Ascendant's War, Aelric did what no elf of the Hundred-Year Throne does: he rose from the long table, left his chair empty and not for the Faewild, and came down to Goldwind to found a house of his own among humans. Lysandria Caelvaron set it down in verse. The verse is two lines long, and it is not kind.",
+     "**The petitions.** Aldermere first petitioned the Council to be raised among the Major Houses in 112 EC, again in 140 EC, and again in 168 EC: once for each generation of the human lords who sat in judgment on it. The petitioner has always been the same man. Each time the answer has been that the Twenty are twenty. Each time Aelric has thanked the Council, and gone home, and waited.",
+     "**The Maw (165 EC).** Jasper Aldermere, the house's second son, became a Hunter and died at the Kraken's Maw within the week. The house wore black for a year, which for an elf's house is a very short time, and for Lady Ingrid was not long enough."
+    ]
+   },
+   {
+    "title": "Wealth",
+    "paragraphs": [
+     "The Reckoners' Hall puts Aldermere's income at about 9,000 Orsals a year, more than several of the Twenty take. It has no lands worth the name. It has ledgers."
+    ],
+    "list": [
+     "**Underwriting.** Aldermere insures ships, and above all the ships and contracts of Hunter companies. A company that loses its hull to a contract gone wrong can be at sea again within the season, if it signed with Aldermere.",
+     "**Lending against bounties.** It lends against bounties not yet collected, at a rate the Reckoners call fair and the Hunters call Aldermere's. Half the companies in Goldwind owe it something.",
+     "**Living-wood.** It holds the Goldwind agency for Caelvaron's living-wood, the one thread Aelric kept to Elyria. A place on the waiting list for a Caelvaron chair is bought and sold on the upper rings for more than most chairs.",
+     "**Renown.** A house rises on renown, and Aldermere buys renown the way great houses buy racing stables: it sponsors Hunters, and keeps their stories."
+    ]
+   },
+   {
+    "title": "The family",
+    "paragraphs": [],
+    "list": [
+     "**Lord Aelric Aldermere,** the founder and head of the house, a high elf more than four hundred years old: unhurried, courteous, impossible to anger, and never once wrong about how long anything would take.",
+     "**Lady Ingrid Aldermere,** his wife, human, a shipping heiress whose fortune and whose head for ledgers built the house. The salons say Aelric supplies the patience and Ingrid supplies everything else.",
+     "**Ithrel Aldermere,** the eldest son, a full elf, born of Aelric's first wife, a lady of Rhodaine who never left Elyria. He was raised at the long table and sits there still, the house's voice in the court of Caelvaron.",
+     "**Jasper Aldermere** (died 165 EC), the second son, a half-elf, who dreamed of being a famous Hunter, became one, and died at the Kraken's Maw days later.",
+     "**Emmeline Aldermere,** the elder daughter, a half-elf, who took up her brother's dream at fourteen. She is a Silver Hunter at the Goldwind Lodge, where she goes by Emma Lindholm, her mother's mother's name.",
+     "**Isolde Aldermere,** the younger daughter, a half-elf of nineteen, and now the daughter the salons watch."
+    ]
+   },
+   {
+    "title": "Customs of the house",
+    "paragraphs": [],
+    "list": [
+     "**The long view.** Aldermere signs nothing that pays out in less than ten years if it can help it. Its clerks call a five-year loan \"a short one\".",
+     "**No bought titles.** House Quillane has offered to sell Aldermere a banneret's title more than once. Aelric has refused every time, and said that a house which buys its name will be sold with it.",
+     "**The empty chair, reversed.** At Aldermere House a chair is set at every supper for Ithrel, who is at Elyria. Since 165 EC a second chair has been set beside it.",
+     "**Hunters at table.** Any Hunter whose company is insured by Aldermere may dine at the house once a year, on the night of their choosing. Few dare. Those who do say the wine is Elyrian and the questions are very good."
+    ]
+   },
+   {
+    "title": "Friends and rivals",
+    "paragraphs": [
+     "Aldermere is cordial with everyone and owed money by most of them. The Hunter companies it insures are its friends, in the way debtors are. House Quillane, the Coin-Made Lords, regard it as the customer that got away. House Caelvaron has never spoken of it at the Council, only in verse, and the Caelvaron archive lends Aldermere nothing. House Veldane arranges its marriages, or tries to."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "“Lord Aelric has petitioned the Council three times, and he will do it a fourth. He has been told no by men who are now dead. He can wait for the ones who are alive.” (a Council clerk)",
+     "“Every Hunter company in Goldwind is one bad season from belonging to Aldermere. They know it. Aldermere knows they know it.” (a Reckoner's apprentice)",
+     "“Lysandria's two lines about Aelric are the shortest grudge in the Caelvaron archive. The Rhodaine copyists say the second line was added later.” (a Rhodaine copyist)",
+     "“Lady Ingrid keeps Jasper Aldermere's Bronze badge on her desk, and the curse on it never touched her.” (a maid at Aldermere House)"
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "Aldermere wants a sunken hull's contract settled, and the company that sank it wants the house to find out what really happened first. A place on the Caelvaron waiting list has been stolen, and its buyer will pay anyone who can prove it was his. Isolde Aldermere has slipped her chaperone at the Gullmarket, and someone must find her before the salons do. A Hunter in Aldermere's debt asks the party to sail a contract in his name, so that the house never learns he could not."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "In good time.",
+   "by": "the motto of House Aldermere"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [
+   "Aldermere",
+   "the Patient House"
+  ],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "emma-lindholm",
+   "house-caelvaron",
+   "house-quillane",
+   "house-veldane",
+   "goldwind",
+   "hunter-companies",
+   "noble-houses",
+   "battle-of-the-krakens-maw"
   ]
  }
 ]

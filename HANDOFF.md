@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Flare: House Aldermere, first minor house
+
+- New `house-aldermere` (category houses, Rank fact begins "minor house"). `tools/world-data/houses.mjs` now gives such houses `type: 'minor'` and skips the rank-group audit for them; `tests/houses-check.mjs` counts 20 noble houses plus families and minor houses. People and kinship in `houses-people.mjs`.
+- Nova: `atlas-field-guides.js` shows a "Minor house" tag and filter (v=8), and its world-data fetch is now `?v=2`. Adjust the look if you like.
+- Versions: `entries.json?v=125`, data 128, `app.js?v=257`, `pack2.js?v=135`.
 ## 2026-12-13, Nova: Emma Lindholm songbird gallery
 
 - Kafeii approved the final fountain scene with Roman-style sandals. Added as a bilingual gallery scene without replacing the portrait or changing lore. Original backed up in Drive; the three WebP blobs match the locally prepared files. Browser QA and deployment verification pending.

@@ -21269,6 +21269,36 @@
     ]
    ],
    "ref": "firegate#/sections/3/list/2"
+  },
+  {
+   "entry": "house-aldermere",
+   "kind": "documented",
+   "text": {
+    "en": "Income: about 9,000 Orsals a year (the Reckoners' guess), more than several of the Twenty",
+    "es": "Renta: unos 9.000 Orsales al año (según los Tesoreros), más que varias de las Veinte"
+   },
+   "bits": [
+    [
+     9000000,
+     9000000
+    ]
+   ],
+   "ref": "house-aldermere#/facts/8"
+  },
+  {
+   "entry": "house-aldermere",
+   "kind": "documented",
+   "text": {
+    "en": "The Reckoners' Hall puts Aldermere's income at about 9,000 Orsals a year, more than several of the Twenty take.",
+    "es": "La Casa de los Tesoreros calcula la renta de Aldermere en unos 9.000 Orsales al año, más de lo que reciben varias de las Veinte."
+   },
+   "bits": [
+    [
+     9000000,
+     9000000
+    ]
+   ],
+   "ref": "house-aldermere#/sections/2/paragraphs/0"
   }
  ],
  "pay": [
@@ -24761,6 +24791,38 @@
    ],
    "ref": "truce#/sections/1/paragraphs/0",
    "period": null
+  },
+  {
+   "entry": "house-aldermere",
+   "kind": "documented",
+   "text": {
+    "en": "Income: about 9,000 Orsals a year (the Reckoners' guess), more than several of the Twenty",
+    "es": "Renta: unos 9.000 Orsales al año (según los Tesoreros), más que varias de las Veinte"
+   },
+   "bits": [
+    [
+     9000000,
+     9000000
+    ]
+   ],
+   "ref": "house-aldermere#/facts/8",
+   "period": "year"
+  },
+  {
+   "entry": "house-aldermere",
+   "kind": "documented",
+   "text": {
+    "en": "The Reckoners' Hall puts Aldermere's income at about 9,000 Orsals a year, more than several of the Twenty take.",
+    "es": "La Casa de los Tesoreros calcula la renta de Aldermere en unos 9.000 Orsales al año, más de lo que reciben varias de las Veinte."
+   },
+   "bits": [
+    [
+     9000000,
+     9000000
+    ]
+   ],
+   "ref": "house-aldermere#/sections/2/paragraphs/0",
+   "period": "year"
   }
  ],
  "fees": [

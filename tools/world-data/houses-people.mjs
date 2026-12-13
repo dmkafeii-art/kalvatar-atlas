@@ -21,6 +21,23 @@
 // Nothing here is inferred from a shared surname: people listed together are only "family".
 
 export default {
+  'house-aldermere': {
+    members: [
+      { key: 'aelric', name: 'Aelric Aldermere', title: ['Lord', 'Lord'], roles: ['head', 'founder'], refs: ['f:Head', 's3.l0', 's1.l1'] },
+      { key: 'ingrid', name: 'Ingrid Aldermere', title: ['Lady', 'Lady'], roles: ['married-in'], refs: ['s3.l1'] },
+      { key: 'ithrel', name: 'Ithrel Aldermere', roles: ['family'], refs: ['s3.l2'] },
+      { key: 'jasper', name: 'Jasper Aldermere', roles: ['family', 'historical'], refs: ['s3.l3', 's1.l3'] },
+      { key: 'emmeline', name: 'Emmeline Aldermere', also: ['Emma Lindholm'], entry: 'emma-lindholm', roles: ['family'], refs: ['s3.l4', 'emma-lindholm#f:Born'] },
+      { key: 'isolde', name: 'Isolde Aldermere', roles: ['family'], refs: ['s3.l5'] },
+    ],
+    kin: [
+      ['aelric', 'spouse', 'ingrid', 's3.l1'],
+      ['aelric', 'parent', 'ithrel', 's3.l2'],
+      ['jasper', 'sibling', 'emmeline', 'emma-lindholm#s6.l3'],
+      ['ithrel', 'sibling', 'emmeline', 'emma-lindholm#s6.l2'],
+      ['isolde', 'sibling', 'emmeline', 'emma-lindholm#s6.l4'],
+    ],
+  },
   'house-alastor': {
     members: [
       { key: 'zephyros', name: 'Zephyros Alastor', roles: ['head'], refs: ['f:Head', 's7.p0', 's1.l7'] },

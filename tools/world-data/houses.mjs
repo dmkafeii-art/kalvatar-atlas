@@ -204,7 +204,7 @@ export function buildHouses(audit) {
 
     houses.push({
       id, name: { en: e.title, es: es[id].title },
-      type: id === 'house-wingate' ? 'family' : 'noble',
+      type: id === 'house-wingate' ? 'family' : /^minor house/.test(field.rank?.value.en || '') ? 'minor' : 'noble',
       region: { en: e.region, es: regionIds[e.region] ? plain(es[regionIds[e.region]].title) : null, id: regionIds[e.region] || null },
       rankGroup: groups[id] || null,
       facts: field, otherFacts: other,
@@ -221,7 +221,7 @@ export function buildHouses(audit) {
       const head = field.head?.value.en || '';
       if (under && !head.includes(under.trim())) audit.push({ house: id, kind: 'inconsistency', note: `${h.place} says "${h.value.en}", but the house's Head is "${head}".`, refs: [h.ref, field.head?.ref].filter(Boolean) });
     }
-    if (!groups[id] && id !== 'house-wingate') audit.push({ house: id, kind: 'inconsistency', note: 'Not named in the rank groups of The Noble Houses overview.' });
+    if (!groups[id] && id !== 'house-wingate' && !/^minor house/.test(field.rank?.value.en || '')) audit.push({ house: id, kind: 'inconsistency', note: 'Not named in the rank groups of The Noble Houses overview.' });
     if (!regionName.startsWith(e.region)) audit.push({ house: id, kind: 'inconsistency', note: `Region fact "${regionName}" differs from the entry region "${e.region}".` });
   }
   return houses;

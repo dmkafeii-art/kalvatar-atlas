@@ -23,7 +23,8 @@ const bad = pointers.filter(p => text(p, 'en') == null || text(p, 'es') == null)
 check(!bad.length, `all ${pointers.length} references point to readable text in English and Spanish`, bad);
 
 const houses = data.houses;
-check(houses.length === 21, `21 houses (20 noble houses and the Wingate family): ${houses.length}`);
+check(houses.filter(h => h.type === 'noble').length === 20, `20 noble houses: ${houses.filter(h => h.type === 'noble').length}`);
+check(houses.length === 20 + houses.filter(h => h.type !== 'noble').length, `the rest are families or minor houses: ${houses.length}`);
 check(houses.filter(h => h.type === 'noble').every(h => h.rankGroup), 'every noble house has its rank group from The Noble Houses overview');
 
 const has = (t, n) => fold(t).includes(fold(n));

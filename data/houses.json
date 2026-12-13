@@ -11325,6 +11325,405 @@
     "rivals",
     "heir"
    ]
+  },
+  {
+   "id": "house-aldermere",
+   "name": {
+    "en": "House Aldermere",
+    "es": "Casa Aldermere"
+   },
+   "type": "minor",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "rankGroup": null,
+   "facts": {
+    "knownAs": {
+     "label": {
+      "en": "Known as",
+      "es": "Conocida como"
+     },
+     "value": {
+      "en": "the Patient House",
+      "es": "la Casa Paciente"
+     },
+     "ref": "house-aldermere#/facts/0"
+    },
+    "rank": {
+     "label": {
+      "en": "Rank",
+      "es": "Rango"
+     },
+     "value": {
+      "en": "minor house, petitioning to be raised among the Major Houses",
+      "es": "casa menor, que pide ser elevada entre las Casas Mayores"
+     },
+     "ref": "house-aldermere#/facts/1"
+    },
+    "seat": {
+     "label": {
+      "en": "Seat",
+      "es": "Sede"
+     },
+     "value": {
+      "en": "Aldermere House, on the upper rings of Goldwind",
+      "es": "la Casa Aldermere, en los anillos altos de Ventoro"
+     },
+     "ref": "house-aldermere#/facts/2",
+     "places": [
+      "goldwind"
+     ]
+    },
+    "sigil": {
+     "label": {
+      "en": "Sigil",
+      "es": "Emblema"
+     },
+     "value": {
+      "en": "a silver alder leaf over a gold anchor, on sea-green",
+      "es": "una hoja de aliso de plata sobre un ancla de oro, en verde mar"
+     },
+     "ref": "house-aldermere#/facts/3"
+    },
+    "motto": {
+     "label": {
+      "en": "Motto",
+      "es": "Lema"
+     },
+     "value": {
+      "en": "\"In good time.\"",
+      "es": "«A su debido tiempo.»"
+     },
+     "ref": "house-aldermere#/facts/4"
+    },
+    "head": {
+     "label": {
+      "en": "Head",
+      "es": "Cabeza"
+     },
+     "value": {
+      "en": "Lord Aelric Aldermere",
+      "es": "Lord Aelric Aldermere"
+     },
+     "ref": "house-aldermere#/facts/5"
+    },
+    "trades": {
+     "label": {
+      "en": "Trades",
+      "es": "Oficios"
+     },
+     "value": {
+      "en": "underwriting ships and Hunter contracts; lending against bounties; the Goldwind agency for Caelvaron living-wood",
+      "es": "asegurar barcos y contratos de Cazadores; prestar contra recompensas; la agencia en Ventoro de la madera viva de Caelvaron"
+     },
+     "ref": "house-aldermere#/facts/7"
+    },
+    "income": {
+     "label": {
+      "en": "Income",
+      "es": "Renta"
+     },
+     "value": {
+      "en": "about 9,000 Orsals a year (the Reckoners' guess), more than several of the Twenty",
+      "es": "unos 9.000 Orsales al año (según los Tesoreros), más que varias de las Veinte"
+     },
+     "ref": "house-aldermere#/facts/8"
+    },
+    "allies": {
+     "label": {
+      "en": "Allies",
+      "es": "Aliados"
+     },
+     "value": {
+      "en": "the Hunter companies it insures, most of them in its debt",
+      "es": "las compañías de Cazadores que asegura, casi todas endeudadas con ella"
+     },
+     "ref": "house-aldermere#/facts/9",
+     "houses": [],
+     "entries": []
+    },
+    "rivals": {
+     "label": {
+      "en": "Rivals",
+      "es": "Rivales"
+     },
+     "value": {
+      "en": "House Quillane, whose bannerets it has refused to buy; House Caelvaron, in verse",
+      "es": "la Casa Quillane, cuyos títulos se ha negado a comprar; la Casa Caelvaron, en verso"
+     },
+     "ref": "house-aldermere#/facts/10",
+     "houses": [
+      "house-caelvaron",
+      "house-quillane"
+     ],
+     "entries": []
+    }
+   },
+   "otherFacts": [
+    {
+     "label": {
+      "en": "Founded",
+      "es": "Fundada"
+     },
+     "value": {
+      "en": "105 EC, by Lord Aelric",
+      "es": "105 EC, por Lord Aelric"
+     },
+     "ref": "house-aldermere#/facts/6"
+    }
+   ],
+   "heir": {
+    "status": "unknown"
+   },
+   "holdings": [
+    "house-aldermere#/facts/2"
+   ],
+   "heldBy": [],
+   "members": [
+    {
+     "key": "aelric",
+     "id": "house-aldermere/aelric",
+     "name": {
+      "en": "Aelric Aldermere",
+      "es": "Aelric Aldermere"
+     },
+     "title": {
+      "en": "Lord",
+      "es": "Lord"
+     },
+     "entry": null,
+     "roles": [
+      "head",
+      "founder"
+     ],
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/facts/5",
+      "house-aldermere#/sections/3/list/0",
+      "house-aldermere#/sections/1/list/1"
+     ],
+     "text": {
+      "en": "Lord Aelric Aldermere, the founder and head of the house, a high elf more than four hundred years old: unhurried, courteous, impossible to anger, and never once wrong about how long anything would take.",
+      "es": "Lord Aelric Aldermere, fundador y cabeza de la casa, un alto elfo de más de cuatrocientos años: sin prisa, cortés, imposible de enojar, y nunca equivocado sobre cuánto iba a tardar algo."
+     }
+    },
+    {
+     "key": "ingrid",
+     "id": "house-aldermere/ingrid",
+     "name": {
+      "en": "Ingrid Aldermere",
+      "es": "Ingrid Aldermere"
+     },
+     "title": {
+      "en": "Lady",
+      "es": "Lady"
+     },
+     "entry": null,
+     "roles": [
+      "married-in"
+     ],
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/1"
+     ],
+     "text": {
+      "en": "Lady Ingrid Aldermere, his wife, human, a shipping heiress whose fortune and whose head for ledgers built the house. The salons say Aelric supplies the patience and Ingrid supplies everything else.",
+      "es": "Lady Ingrid Aldermere, su esposa, humana, una heredera naviera cuya fortuna y cuya cabeza para los libros hicieron la casa. Los salones dicen que Aelric pone la paciencia e Ingrid pone todo lo demás."
+     }
+    },
+    {
+     "key": "ithrel",
+     "id": "house-aldermere/ithrel",
+     "name": {
+      "en": "Ithrel Aldermere",
+      "es": "Ithrel Aldermere"
+     },
+     "entry": null,
+     "roles": [
+      "family"
+     ],
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/2"
+     ],
+     "text": {
+      "en": "Ithrel Aldermere, the eldest son, a full elf, born of Aelric's first wife, a lady of Rhodaine who never left Elyria. He was raised at the long table and sits there still, the house's voice in the court of Caelvaron.",
+      "es": "Ithrel Aldermere, el hijo mayor, elfo completo, nacido de la primera esposa de Aelric, una dama de Rhodaine que nunca dejó Elyria. Se crió en la mesa larga y todavía se sienta en ella, como la voz de la casa en la corte de Caelvaron."
+     }
+    },
+    {
+     "key": "jasper",
+     "id": "house-aldermere/jasper",
+     "name": {
+      "en": "Jasper Aldermere",
+      "es": "Jasper Aldermere"
+     },
+     "entry": null,
+     "roles": [
+      "family",
+      "historical"
+     ],
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/3",
+      "house-aldermere#/sections/1/list/3"
+     ],
+     "text": {
+      "en": "Jasper Aldermere (died 165 EC), the second son, a half-elf, who dreamed of being a famous Hunter, became one, and died at the Kraken's Maw days later.",
+      "es": "Jasper Aldermere (murió en el 165 EC), el segundo hijo, semielfo, que soñaba con ser un Cazador famoso, lo fue, y murió en las Fauces del Kraken días después."
+     }
+    },
+    {
+     "key": "emmeline",
+     "id": "house-aldermere/emmeline",
+     "name": {
+      "en": "Emmeline Aldermere",
+      "es": "Emmeline Aldermere"
+     },
+     "also": [
+      "Emma Lindholm"
+     ],
+     "entry": "emma-lindholm",
+     "roles": [
+      "family"
+     ],
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/4",
+      "emma-lindholm#/facts/1"
+     ],
+     "text": {
+      "en": "Emmeline Aldermere, the elder daughter, a half-elf, who took up her brother's dream at fourteen. She is a Silver Hunter at the Goldwind Lodge, where she goes by Emma Lindholm, her mother's mother's name.",
+      "es": "Emmeline Aldermere, la hija mayor, semielfa, que tomó el sueño de su hermano a los catorce. Es Cazadora de Plata en la Logia de Ventoro, donde se hace llamar Emma Lindholm, el apellido de la madre de su madre."
+     }
+    },
+    {
+     "key": "isolde",
+     "id": "house-aldermere/isolde",
+     "name": {
+      "en": "Isolde Aldermere",
+      "es": "Isolde Aldermere"
+     },
+     "entry": null,
+     "roles": [
+      "family"
+     ],
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/5"
+     ],
+     "text": {
+      "en": "Isolde Aldermere, the younger daughter, a half-elf of nineteen, and now the daughter the salons watch.",
+      "es": "Isolde Aldermere, la hija menor, semielfa de diecinueve años, y ahora la hija que miran los salones."
+     }
+    }
+   ],
+   "kinship": [
+    {
+     "a": "house-aldermere/aelric",
+     "rel": "spouse",
+     "b": "house-aldermere/ingrid",
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/1"
+     ]
+    },
+    {
+     "a": "house-aldermere/aelric",
+     "rel": "parent",
+     "b": "house-aldermere/ithrel",
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/2"
+     ]
+    },
+    {
+     "a": "house-aldermere/emmeline",
+     "rel": "sibling",
+     "b": "house-aldermere/jasper",
+     "status": "confirmed",
+     "refs": [
+      "emma-lindholm#/sections/6/list/3"
+     ]
+    },
+    {
+     "a": "house-aldermere/emmeline",
+     "rel": "sibling",
+     "b": "house-aldermere/ithrel",
+     "status": "confirmed",
+     "refs": [
+      "emma-lindholm#/sections/6/list/2"
+     ]
+    },
+    {
+     "a": "house-aldermere/emmeline",
+     "rel": "sibling",
+     "b": "house-aldermere/isolde",
+     "status": "confirmed",
+     "refs": [
+      "emma-lindholm#/sections/6/list/4"
+     ]
+    }
+   ],
+   "unnamedKin": [],
+   "ties": [],
+   "bannermen": [],
+   "rumors": [
+    {
+     "text": {
+      "en": "Lord Aelric has petitioned the Council three times, and he will do it a fourth. He has been told no by men who are now dead. He can wait for the ones who are alive.",
+      "es": "Lord Aelric le ha pedido al Consejo tres veces, y lo va a hacer una cuarta. Le han dicho que no hombres que ya están muertos. Puede esperar a los que siguen vivos."
+     },
+     "teller": {
+      "en": "a Council clerk",
+      "es": "un escribiente del Consejo"
+     },
+     "status": "rumor",
+     "ref": "house-aldermere#/sections/6/list/0"
+    },
+    {
+     "text": {
+      "en": "Every Hunter company in Goldwind is one bad season from belonging to Aldermere. They know it. Aldermere knows they know it.",
+      "es": "Cada compañía de Cazadores de Ventoro está a una mala temporada de pertenecerle a Aldermere. Lo saben. Aldermere sabe que lo saben."
+     },
+     "teller": {
+      "en": "a Reckoner's apprentice",
+      "es": "un aprendiz de Tesorero"
+     },
+     "status": "rumor",
+     "ref": "house-aldermere#/sections/6/list/1"
+    },
+    {
+     "text": {
+      "en": "Lysandria's two lines about Aelric are the shortest grudge in the Caelvaron archive. The Rhodaine copyists say the second line was added later.",
+      "es": "Las dos líneas de Lysandria sobre Aelric son el rencor más corto del archivo de Caelvaron. Los copistas de Rhodaine dicen que la segunda línea se agregó después."
+     },
+     "teller": {
+      "en": "a Rhodaine copyist",
+      "es": "un copista de Rhodaine"
+     },
+     "status": "rumor",
+     "ref": "house-aldermere#/sections/6/list/2"
+    },
+    {
+     "text": {
+      "en": "Lady Ingrid keeps Jasper Aldermere's Bronze badge on her desk, and the curse on it never touched her.",
+      "es": "Lady Ingrid guarda la insignia de Bronce de Jasper Aldermere en su escritorio, y la maldición nunca la ha tocado."
+     },
+     "teller": {
+      "en": "a maid at Aldermere House",
+      "es": "una criada de la Casa Aldermere"
+     },
+     "status": "rumor",
+     "ref": "house-aldermere#/sections/6/list/3"
+    }
+   ],
+   "friendsAndRivals": "house-aldermere#/sections/5",
+   "unknown": [
+    "heir"
+   ]
   }
  ],
  "audit": []
