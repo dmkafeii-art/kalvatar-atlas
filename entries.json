@@ -41009,7 +41009,8 @@
    {
     "title": "Silver",
     "paragraphs": [
-     "Avalan is a Silver-rank Hunter. The Lodge has come to him more than once to tell him he is eligible for Gold, and every time he has thanked them, poured them a drink, and stayed Silver. Gold comes with responsibilities, and Avalan will not be tied to them. He would rather keep traveling, keep helping where he can, and keep doing things his own way, on his own terms. The Lodge keeps asking anyway, and he keeps the bottle handy for when they do."
+     "Avalan is a Silver-rank Hunter. The Lodge has come to him more than once to tell him he is eligible for Gold, and every time he has thanked them, poured them a drink, and stayed Silver. Gold comes with responsibilities, and Avalan will not be tied to them. He would rather keep traveling, keep helping where he can, and keep doing things his own way, on his own terms. The Lodge keeps asking anyway, and he keeps the bottle handy for when they do.",
+     "At the Kraken's Maw in 165 EC the Karnivool arrived with the rest of the islands, after the main battle was over. Avalan spent the days after it hunting the pirates who fled, and the Karnivool took five of their ships."
     ]
    },
    {
@@ -41074,7 +41075,8 @@
    "victoria-wingate",
    "lucy-grant",
    "brag",
-   "karnivool"
+   "karnivool",
+   "battle-of-the-krakens-maw"
   ],
   "epigraph": {
    "quote": "The show must go on.",
@@ -70551,9 +70553,9 @@
    {
     "title": "Jasper's dream",
     "paragraphs": [
-     "Until she was seventeen, Emma was every inch an Aldermere daughter, and she thought about Hunters the way the upper rings do: useful, loud, a little common, and a little too pleased with themselves. Her brother Jasper, five years older and half-elf like her, thought otherwise. He wanted to be a Hunter, a famous one, and to spend his fame helping people who could not pay for help. He talked about it at every supper until their father stopped answering.",
-     "Jasper sat the Trials in 165 EC and passed. Days later he sailed with the Coalition to the Kraken's Maw, and did not come back. He had been a Hunter for less than a week.",
-     "Emma broke the engagement her family had arranged for her, sat the Trials the next season, and signed aboard the Karnivool, the least noble ship in Goldwind. She has never pretended the dream was hers first. She says she is keeping it for him, and that she means to keep it well. On the night of the Maw, when the names of the dead are said over the water, she says his."
+     "At fourteen Emma was every inch an Aldermere daughter, and she thought about Hunters the way the upper rings do: useful, loud, a little common, and a little too pleased with themselves. Her brother Jasper, five years older and half-elf like her, thought otherwise. He wanted to be a Hunter, a famous one, and to spend his fame helping people who could not pay for help. He talked about it at every supper until their father stopped answering.",
+     "Jasper sat the Trials in 165 EC and passed. Days later he sailed with the Coalition to the Kraken's Maw, and did not come back. He had been a Hunter for less than a week. Their eldest brother, Ithrel, was away at Elyria when Jasper sailed, and has never forgiven himself for not being there to stop him.",
+     "Emma sat the Trials herself that same year, at fourteen, and signed aboard the Karnivool, the ship that had come late to the Maw with the rest of the islands and spent the night after the battle running down the pirates who fled it. She has never pretended the dream was hers first. She says she is keeping it for him, and that she means to keep it well. On the night of the Maw, when the names of the dead are said over the water, she says his."
     ]
    },
    {
@@ -70589,7 +70591,7 @@
     "list": [
      "**Lord Aelric Aldermere,** her father, a high elf more than four hundred years old: unhurried, courteous, and never once wrong about how long anything would take.",
      "**Lady Ingrid Aldermere,** her mother, human, the shipping heiress whose fortune built the house's ledgers.",
-     "**Ithrel Aldermere,** her eldest brother, a full elf, son of Aelric's first wife, a lady of Rhodaine. He was raised at Elyria and sits at the long table still, his father's voice in the court of Caelvaron. He is the one of her family Emma writes to.",
+     "**Ithrel Aldermere,** her eldest brother, a full elf, son of Aelric's first wife, a lady of Rhodaine. He was raised at Elyria and sits at the long table still, his father's voice in the court of Caelvaron. He disapproves of the Hunters, who took one of his siblings, and he loves the other one too much to say so. He is the one of her family Emma writes to, and he answers every letter.",
      "**Jasper Aldermere,** her brother, five years older than she, a half-elf, who became a Hunter in 165 EC and died at the Kraken's Maw days later.",
      "**Isolde Aldermere,** her younger sister, a half-elf of nineteen, now the daughter the salons watch."
     ]
@@ -71216,7 +71218,9 @@
    },
    {
     "title": "The company",
-    "paragraphs": [],
+    "paragraphs": [
+     "The Karnivool reached the Kraken's Maw in 165 EC with the rest of the islands, too late for the main battle. It did not go home. While the Coalition counted its dead, Avalan Grant took the Karnivool out after the pirates fleeing the Maw and ran down five of their ships before the week was out."
+    ],
     "list": [
      "**Avalan Grant,** captain and ringmaster, a Silver Hunter who keeps turning down Gold.",
      "**Henry Friend,** first mate and the show's director.",
@@ -71241,7 +71245,8 @@
    "lucy-grant",
    "brag",
    "hollow-chorus",
-   "great-hunter-crews"
+   "great-hunter-crews",
+   "battle-of-the-krakens-maw"
   ],
   "epigraph": {
    "quote": "The show must go on.",

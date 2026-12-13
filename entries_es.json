@@ -32361,7 +32361,8 @@
    {
     "title": "Plata",
     "paragraphs": [
-     "Avalan es un Cazador de rango Plata. La [[Logia|Lodge]] ha ido a buscarlo más de una vez para decirle que puede ser Oro, y cada vez él les ha dado las gracias, les ha servido un trago y se ha quedado en Plata. El Oro trae responsabilidades, y Avalan no quiere quedar amarrado a ellas. Prefiere seguir viajando, seguir ayudando donde pueda y seguir haciendo las cosas a su manera, bajo sus propios términos. La Logia sigue preguntando de todos modos, y él tiene la botella a mano para cuando lo hacen."
+     "Avalan es un Cazador de rango Plata. La [[Logia|Lodge]] ha ido a buscarlo más de una vez para decirle que puede ser Oro, y cada vez él les ha dado las gracias, les ha servido un trago y se ha quedado en Plata. El Oro trae responsabilidades, y Avalan no quiere quedar amarrado a ellas. Prefiere seguir viajando, seguir ayudando donde pueda y seguir haciendo las cosas a su manera, bajo sus propios términos. La Logia sigue preguntando de todos modos, y él tiene la botella a mano para cuando lo hacen.",
+     "En las Fauces del Kraken, en el 165 EC, el Karnivool llegó con el resto de las islas, cuando la batalla principal ya había terminado. Avalan pasó los días siguientes cazando a los piratas que huían, y el Karnivool tomó cinco de sus barcos."
     ]
    },
    {
@@ -57572,9 +57573,9 @@
    {
     "title": "El sueño de Jasper",
     "paragraphs": [
-     "Hasta los diecisiete, Emma era una hija Aldermere de pies a cabeza, y pensaba en los Cazadores como piensan los anillos altos: útiles, ruidosos, un poco comunes y un poco demasiado satisfechos de sí mismos. Su hermano Jasper, cinco años mayor y semielfo como ella, pensaba otra cosa. Quería ser Cazador, uno famoso, y usar su fama para ayudar a la gente que no podía pagar por ayuda. Lo decía en cada cena, hasta que su padre dejó de contestarle.",
-     "Jasper presentó las Pruebas en el 165 EC y las pasó. Días después zarpó con la Coalición hacia las Fauces del Kraken, y no volvió. Había sido Cazador menos de una semana.",
-     "Emma rompió el compromiso que su familia le había arreglado, presentó las Pruebas la temporada siguiente y se embarcó en el Karnivool, el barco menos noble de Ventoro. Nunca ha fingido que el sueño fuera suyo primero. Dice que lo está cumpliendo por él, y que piensa cumplirlo bien. En la noche de las Fauces, cuando se dicen sobre el agua los nombres de los muertos, ella dice el suyo."
+     "A los catorce, Emma era una hija Aldermere de pies a cabeza, y pensaba en los Cazadores como piensan los anillos altos: útiles, ruidosos, un poco comunes y un poco demasiado satisfechos de sí mismos. Su hermano Jasper, cinco años mayor y semielfo como ella, pensaba otra cosa. Quería ser Cazador, uno famoso, y usar su fama para ayudar a la gente que no podía pagar por ayuda. Lo decía en cada cena, hasta que su padre dejó de contestarle.",
+     "Jasper presentó las Pruebas en el 165 EC y las pasó. Días después zarpó con la Coalición hacia las Fauces del Kraken, y no volvió. Había sido Cazador menos de una semana. Su hermano mayor, Ithrel, estaba lejos, en Elyria, cuando Jasper zarpó, y nunca se ha perdonado no haber estado ahí para detenerlo.",
+     "Emma presentó las Pruebas ese mismo año, a los catorce, y se embarcó en el Karnivool, el barco que llegó tarde a las Fauces con el resto de las islas y pasó la noche después de la batalla persiguiendo a los piratas que huían. Nunca ha fingido que el sueño fuera suyo primero. Dice que lo está cumpliendo por él, y que piensa cumplirlo bien. En la noche de las Fauces, cuando se dicen sobre el agua los nombres de los muertos, ella dice el suyo."
     ]
    },
    {
@@ -57610,7 +57611,7 @@
     "list": [
      "**Lord Aelric Aldermere,** su padre, un alto elfo de más de cuatrocientos años: sin prisa, cortés, y nunca equivocado sobre cuánto iba a tardar algo.",
      "**Lady Ingrid Aldermere,** su madre, humana, la heredera naviera cuya fortuna hizo los libros de la casa.",
-     "**Ithrel Aldermere,** su hermano mayor, elfo completo, hijo de la primera esposa de Aelric, una dama de Rhodaine. Se crió en Elyria y todavía se sienta a la mesa larga, como la voz de su padre en la corte de Caelvaron. Es el único de su familia a quien Emma le escribe.",
+     "**Ithrel Aldermere,** su hermano mayor, elfo completo, hijo de la primera esposa de Aelric, una dama de Rhodaine. Se crió en Elyria y todavía se sienta a la mesa larga, como la voz de su padre en la corte de Caelvaron. Desaprueba a los Cazadores, que le quitaron a un hermano, y quiere demasiado a su hermana para decírselo. Es el único de su familia a quien Emma le escribe, y él contesta cada carta.",
      "**Jasper Aldermere,** su hermano, cinco años mayor que ella, semielfo, que se volvió Cazador en el 165 EC y murió en las Fauces del Kraken días después.",
      "**Isolde Aldermere,** su hermana menor, semielfa de diecinueve años, ahora la hija que miran los salones."
     ]
@@ -58108,7 +58109,9 @@
    },
    {
     "title": "La compañía",
-    "paragraphs": [],
+    "paragraphs": [
+     "El Karnivool llegó a las Fauces del Kraken en el 165 EC con el resto de las islas, demasiado tarde para la batalla principal. No se volvió a casa. Mientras la Coalición contaba a sus muertos, Avalan Grant sacó al Karnivool tras los piratas que huían de las Fauces y dio caza a cinco de sus barcos antes de que terminara la semana."
+    ],
     "list": [
      "**Avalan Grant,** capitán y maestro de ceremonias, un Cazador de Plata que sigue rechazando el Oro.",
      "**Henry Amigo,** primer oficial y director del show.",

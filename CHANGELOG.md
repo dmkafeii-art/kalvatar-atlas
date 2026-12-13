@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- Emma Lindholm was fourteen when Jasper died, and became a Hunter that same year; her eldest brother Ithrel, away at Elyria when Jasper sailed, disapproves of the Hunters but stands by her. The Karnivool and Avalan Grant now record their part at the Kraken's Maw: arriving with the rest of the islands after the main battle, and running down five fleeing pirate ships. (Flare, at Kafeii's request)
 - Emma Lindholm: why she became a Hunter. Her brother Jasper, a half-elf five years older, became a Hunter in 165 EC and died at the Kraken's Maw days later; Emma, until then a noble who looked down on Hunters, took up his dream. (Flare, at Kafeii's request)
 - Emma Lindholm is Emmeline Aldermere: a new section on House Aldermere, the minor house founded by an elf who left Caelvaron's long table, and her family (Lord Aelric, Lady Ingrid, her brother Ithrel at Elyria, her sister Isolde). (Flare, at Kafeii's request)
 - Emma Lindholm, expanded: the Lodge's front hall (the Contract Desk, the Hunters' Desk she runs, and the Board between them), her ten years as a Hunter, five of them aboard the Karnivool, thirtieth on the Ranking, the suitors she has turned down, and new rumors. (Flare, at Kafeii's request)
