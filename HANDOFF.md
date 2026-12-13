@@ -691,3 +691,5 @@ None. Everything is on `main`.
 - Cache bumps by the script: `entries.json?v=115`, data version 118, `app.js?v=246`, `pack2.js?v=125`. World data and share pages rebuilt (`og:image` is the 960 variant). All tests pass.
 - Framing checked at 1280×800 and 390×844, English and Spanish: face, eyes and antlers in frame, captions in both languages, no console errors, no horizontal scroll.
 - From now on, art moves between Nova and Flare through the shared Google Drive folder (Kafeii's request); GitHub stays the source of truth.
+
+- Kafeii: "Golden Wings" was a placeholder, not a company. Removed from `possum` and `emma-lindholm` (EN/ES). Still in older canon, pending Kafeii's word: `lucy-grant` (5), `avalan-grant` (1), `house-wingate` (1), `hunter-companies` (1, as an example name). `entries.json?v=116`, data version 119, `app.js?v=247`, `pack2.js?v=126`.
