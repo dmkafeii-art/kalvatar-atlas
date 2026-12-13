@@ -27,6 +27,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Look and exploration (Nova)
 
+- **In progress (Nova)** — Visual/art audit: complete catalog inventory and first Folk review; maintain an evidence-based review queue.
+
 - **Done (Nova, published by Flare)** — Possum: approved portrait and appearance added to the existing bilingual entry.
 
 - **Done (Nova, documentation)** — Cinematic illustration skill: canon-first art direction, optical and anatomical checks, responsive publication standards; see `skills/kalvatar-cinematic-art/SKILL.md`.
