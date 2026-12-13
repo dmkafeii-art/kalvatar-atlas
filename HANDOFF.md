@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Nova: Emma Lindholm official art confirmed
+
+- Kafeii confirmed that the existing approved portrait, book/balcony scene and songbird/fountain scene remain Emma’s official artwork. Retain `emma-lindholm-portrait-approved-v1`, `emma-lindholm-balcony-approved-v1` and `emma-lindholm-songbird-approved-v1` unchanged.
+- The newer photorealistic portrait and fountain variants did not receive approval. Keep them unpublished and do not replace the official art with them. The existing approved artwork remains Emma’s visual reference; this decision is specific to Emma, not a global change of art direction.
+
 ## 2026-12-13, Flare: Spanish editions in the library
 
 - `library.json`: a book may carry `es` (title, subtitle, summary, castNotes, sourceNote, edition, wordCount, readingMinutes, chapters with the same ids). `library.js` (v=26, data `?v=18`) shows it on the shelf, in search and in the reader when `Pack2.language` is `es`, and drops the "translation pending" note. First one: The Fables of Sir Lachlan.
