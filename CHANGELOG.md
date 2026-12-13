@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- New in the Library: The Fables of Sir Lachlan, fifteen short fables about the small companions and customs of the islands, some happy, some sad, and one signed. A new shelf, Fables. Spanish pending. (Flare, at Kafeii's request)
 - Three new people from Our Way to the Top!, the Lucy Grant and Possum table: Brag, the Karnivool's cook (Bravata in Spanish); Emma Lindholm, Silver Hunter and the front desk of the Goldwind Lodge; and Andy, the desk's new clerk. Lucy Grant now links to Emma, and Avalan Grant to Brag. Only what the players already know is in them. (Flare, at Kafeii's request)
 
 ## 2026-12-09

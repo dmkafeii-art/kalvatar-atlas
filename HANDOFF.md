@@ -674,3 +674,5 @@ None. Everything is on `main`.
 - Cache bumps: `entries.json?v=113` in `app.js`; data `version` 116 in `pack2.js`; `app.js?v=244` and `pack2.js?v=123` in `index.html`.
 - Checks: all tests in `tests/` pass. Browser: the three entries at 1280×800 and 390×844, English and Spanish, no console errors, no horizontal scroll.
 - A `kalvatar-adventure` file for the table (Spanish, session 0) was given to Kafeii privately. Nothing from it is committed here.
+
+- Library: added `fables-of-sir-lachlan` (kind `Fables`, a preface and fifteen fables, about 5,900 words, `translations.es` pending). `library.json?v=17` in `library.js`, `library.js?v=25` in `index.html`. Checked `#library` and the work at 1280×800 and 390×844, English and Spanish: no console errors, no horizontal scroll.

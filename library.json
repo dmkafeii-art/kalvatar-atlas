@@ -1958,5 +1958,335 @@
   ],
   "wordCount": 2839,
   "readingMinutes": 14
+ },
+ {
+  "id": "fables-of-sir-lachlan",
+  "title": "The Fables of Sir Lachlan",
+  "subtitle": "Fifteen small stories about small things, read aloud at bedtime in every port of the islands",
+  "kind": "Fables",
+  "region": "All regions",
+  "language": "en",
+  "translations": {
+   "es": "pending"
+  },
+  "summary": "Nobody knows who Sir Lachlan was, and every child in the islands knows his fables: a lantern mouse afraid of the dark, a snail that takes nine years to learn whose it is, a cormorant that pays its wage backward, a finch that keeps a mother's voice, and a knight who never won anything. Some end happily. Some end the way the sea ends things. The last is the only one he ever signed.",
+  "cast": [],
+  "castNotes": [
+   "Sir Lachlan, whoever he was, and the small companions of the islands."
+  ],
+  "related": [
+   "companions",
+   "lantern-mouse",
+   "homeward-snail",
+   "net-cormorant",
+   "the-keeping",
+   "echo-finch",
+   "mirror-plover",
+   "dreamcurl-hedgehog"
+  ],
+  "requiredEntries": [
+   "companions"
+  ],
+  "edition": "Reading edition",
+  "sourceStatus": "commissioned-canon",
+  "sourceNote": "Written at Kafeii’s request on 13 December 2026: fifteen fables, wholesome, melancholy, a little sad and some full of hope, built on the customs and companions of the published Atlas. Sir Lachlan is new; who he was is left open on purpose.",
+  "chapters": [
+   {
+    "id": "chapter-1",
+    "title": "Who Was Sir Lachlan",
+    "paragraphs": [
+     "Every port in the islands has a copy of Sir Lachlan, and no two copies agree. The fables were first printed in Goldwind, in thin stitched chapbooks with no date and no printer’s mark, and they have been reprinted, copied out by hand, read aloud at bedtime and argued over in taverns ever since.",
+     "Nobody knows who Sir Lachlan was. The Heartland says he was a knight from the continent who crossed with nothing but his sword and sold it his first winter. The Frontier says he kept a light. The Wilds say there was never any such man, and that the fables were written by a grandmother who wanted to be listened to.",
+     "The children do not care. They know him the way they know a voice in the dark at the end of the day.",
+     "The fables are short, and most of them are about small animals, because, as Sir Lachlan wrote in the only line he ever wrote about himself, *small things are easier to carry home.* Some of them end happily. Some of them do not. A few end the way the sea ends things: they simply stop, and leave you standing on the shore.",
+     "They are printed here in the order of the oldest chapbook, which ends with the only fable Sir Lachlan ever signed."
+    ]
+   },
+   {
+    "id": "chapter-2",
+    "title": "The Lantern Mouse Who Was Afraid of the Dark",
+    "paragraphs": [
+     "There was once a lantern mouse in the loft of a lighthouse who was afraid of the dark.",
+     "This was a great embarrassment to her family. A lantern mouse carries a light at the end of her tail, soft and warm, like a coal seen through a paper screen, and a lantern mouse who is afraid of the dark is like a fish who is afraid of water. Her brothers laughed at her. Her grandmother sighed.",
+     "So she lived in the brightest corner of the loft, right under the great lamp, where it was never dark at all. Her little light was the least of all the lights there, and nobody needed it.",
+     "One winter night the great lamp went out.",
+     "The keeper was old. He had fallen asleep in his chair, the oil had run low, and the wind had come in under the door. The loft went black. Out at sea a boat was coming in, and the keeper did not wake.",
+     "The other mice ran for the walls, because that is what mice do in the dark. The lantern mouse could not run. She was too frightened to move. She sat where she was, under the cold lamp, with her heart going like rain on a roof, and her tail lit itself the way a frightened face goes pale, and she could not make it stop.",
+     "It was the only light in the tower.",
+     "It was very small. But the keeper’s dog saw it and barked, and the keeper woke, and found his matches by it, and lit the lamp, and the boat came in.",
+     "In the morning the keeper set a thimble of milk beside her, which is the highest honor a keeper can give a mouse.",
+     "She was still afraid of the dark after that. She always would be. But she did not stay in the bright corner any more. Every night she went down the stairs, very slowly, into the dark places of the tower, because she had learned something her brothers never had to learn.",
+     "A light is not for the places that are already bright.",
+     "*The frightened ones know where the dark is. That is why we need them.*"
+    ]
+   },
+   {
+    "id": "chapter-3",
+    "title": "The Frog Who Disapproved of the Weather",
+    "paragraphs": [
+     "Pocket rainfrogs are born disappointed. Their mouths turn down at the corners, every one of them, as if the weather had been explained to them once and they had not liked it. Nothing in the world turns those mouths up.",
+     "A rainfrog always chooses the wettest person in the room, and this one chose a fisher boy who had fallen off the quay on his first morning and come up spluttering, with the whole harbor laughing at him. The frog climbed onto his shoulder, looked at the harbor with enormous disapproval, and stayed.",
+     "From that day the boy was dry. Rain ran off him. Spray ran off him. He fell off the quay twice more that year, out of habit, and climbed out dry as a biscuit.",
+     "And the whole village felt terribly sorry for the frog.",
+     "The baker gave it crumbs. The fishwives saved it flies. The old net-mender sang it three songs every evening to cheer it up. The children told it jokes. The priest said a blessing over it, just in case.",
+     "“He’s happy,” said the boy. “He’s the happiest frog in the islands.”",
+     "Nobody believed him. You only had to look at the frog.",
+     "It grew very fat that year, and very well sung to, and very blessed, and it sat on the boy’s shoulder and disapproved of all of it.",
+     "Then came the night of the great storm, when the boy’s father did not come in with the boats. The boy stood at the end of the quay until long after dark with the rain coming sideways, and every grown-up in the village came out to fetch him home, and every one of them was soaked to the skin in a minute.",
+     "The boy was dry. The frog sat on his shoulder with its face turned down at the storm, and did not let one drop of it touch him, all night, until his father’s boat came round the point at dawn.",
+     "After that the village went on giving the frog crumbs and flies and songs, because by then it had become a habit. But nobody felt sorry for it again.",
+     "*A face is only the house a feeling lives in. Knock before you decide who is home.*"
+    ]
+   },
+   {
+    "id": "chapter-4",
+    "title": "The Homeward Snail",
+    "paragraphs": [
+     "A woman in a fishing town gave her husband a homeward snail on the morning he sailed for the south, because that is what you give to someone you will be waiting for. Its shell turns to face home, wherever its person is: the last place they slept three nights running.",
+     "“So you’ll always know the way,” she said.",
+     "For a year he wrote to her, and every letter said the same thing at the end. *The snail still points to you.*",
+     "For a second year he wrote less often. For a third, not at all.",
+     "Then one spring a boy came to her door with a small wooden box and a letter. She did not open the letter. She opened the box.",
+     "The snail inside it did not point at her. It pointed south, toward a port she had never seen.",
+     "Sailors say a snail never lies. It only points at the place you have been sleeping, which is not always the place you call home. And everyone in the islands knows that giving back a snail ends a courtship.",
+     "She kept it anyway.",
+     "Every evening she set it on the windowsill, and every evening it pointed south, and she was glad, in a small, hard way, that wherever he was sleeping, it was somewhere he slept three nights running. She did not want him cold.",
+     "Nine years went by like that.",
+     "Then one autumn evening she set the snail on the sill, and it was turning. It turned the way snails do everything, slowly, all the way round, until it pointed at the floor. At her own floor. At her own house.",
+     "It had been his snail, so it had pointed to him. It had taken nine years to learn that it was hers now.",
+     "She sat with it in the window until the light went. Then she lit the lamp, and put the kettle on, and for the first time in nine years she did not look south.",
+     "*It took the snail nine years to learn whose it was. It took her about the same.*"
+    ]
+   },
+   {
+    "id": "chapter-5",
+    "title": "The Cormorant's Wage",
+    "paragraphs": [
+     "A net cormorant fishes for its person, and wears a loose ring at its throat so that it swallows the small fish and brings the big ones to the boat. At the end of every day its person takes the ring off. That is the cormorant’s wage, and it has never asked for any other.",
+     "There was an old fisherman who had fished with the same cormorant for thirty years. Then his hands grew too stiff for the nets, and his eyes too dim for the water, and one evening he sat on the quay with the bird beside him and took the ring off its throat for the last time.",
+     "“That’s the last day’s wage,” he said. “There won’t be another. Go and find a boat that’s going out.”",
+     "The cormorant did not go.",
+     "In the morning, when the old man opened his door, there was a fish on his step. A good one. The first fish of the day.",
+     "The first fish of the day is never sold. Every child in the islands knows that, though few of them know why. The old man did not sell it. He cooked it, and ate half, and put the other half on the step.",
+     "It went on like that for three years. A fish on the step every morning, and half of it back on the step every evening, and the old man and the bird sitting on the quay between, watching the boats go out without them.",
+     "One morning the old man did not open his door.",
+     "The village found the fish on the step at noon, and understood.",
+     "The cormorant brought a fish to that step every morning for a month after the funeral. Nobody had the heart to send it away. Then the old man’s grandson came down from the hills to take the house, a thin young man who knew nothing about the sea, and on his first morning he opened the door and found a fish on his step.",
+     "He did not know what it meant. He asked the village.",
+     "Then he bought a boat.",
+     "*Some wages are paid in the other direction.*"
+    ]
+   },
+   {
+    "id": "chapter-6",
+    "title": "The Teacup Moth Who Wanted to Be Beautiful",
+    "paragraphs": [
+     "A teacup moth lived on the sill of an old woman’s kitchen. She was soft and fat, with wings patterned like a good tea-service, cream and rust and faded blue, and every afternoon she folded those wings over the old woman’s cup and kept her tea just warm enough, for as long as the old woman wanted it.",
+     "One summer a veil butterfly came to the garden. It was large and amber and its wings were like the glass in a temple window, and when the sun went through them they threw colors on the wall.",
+     "The teacup moth looked at her own wings, which threw nothing on anything, and was ashamed.",
+     "She flew out to the garden to be near the butterfly. She sat on the flowers it sat on. She held her wings the way it held its wings. She tried to fly the way it flew, slow and floating, and fell into a pond.",
+     "The butterfly did not notice her at all. Butterflies mostly don’t.",
+     "She stayed in the garden all summer, trying. She grew thin. The evenings grew cold, and the butterfly went wherever butterflies go, and the teacup moth was left on a dead flower in the first frost, with nothing to throw colors on.",
+     "She flew back to the kitchen because it was the only warm place she knew.",
+     "The old woman was at the table with her cup in both hands. The tea had gone cold. It had been going cold every afternoon all summer, because she drank it slowly now, slower than she used to, and there had been nobody to keep it warm.",
+     "When she saw the moth on the sill she did not say anything for a moment.",
+     "Then she said, “There you are,” and held out the cup.",
+     "The moth folded her wings over it, and in a minute the tea was just warm enough, and the old woman drank it, very slowly, all the way to the bottom.",
+     "*Nobody ever wrote a song about the one who kept the tea warm. Ask whoever drank it.*"
+    ]
+   },
+   {
+    "id": "chapter-7",
+    "title": "The Notary's Tortoise",
+    "paragraphs": [
+     "In the islands you can tell what a person does by the tortoise walking beside them. A surveyor’s tortoise wears a sun hat. A healer’s carries herbs. A notary’s tortoise carries a little wooden tower of scrolls on its shell, and wears a scholar’s cap, and walks at the pace of the law, which is to say very slowly and without stopping.",
+     "This is the fable of a notary’s tortoise, and of the three notaries it carried.",
+     "The first was a young man, quick and sharp, who drew up contracts in half the time of anyone else and never once read one twice. The tortoise carried his scrolls for forty years. When he died, his cap went onto the tortoise’s head, under its own.",
+     "The second was his daughter. She was slow and careful, and read every contract three times, and lost half her clients to quicker notaries, and kept the other half for life. The tortoise carried her scrolls for fifty years. When she died, her cap went on top of her father’s.",
+     "The third was nobody’s daughter. She was a girl from the Tangle who had followed the tortoise down the street one day because she had never seen a hat on a hat on a hat on a tortoise, and had kept following it until she was sweeping the notary’s floor, and then reading the notary’s books, and then writing the notary’s letters.",
+     "When the second notary died, the town assumed the tortoise would go to the Guild of Notaries, which would sell it, because a tortoise is worth a great deal and a girl from the Tangle is worth nothing at all.",
+     "The Guild came for it in the morning.",
+     "The tortoise would not move.",
+     "It sat in the doorway of the empty office with its tower of scrolls on its back and three caps on its head, and it did not move for the Guild, or for the Guild’s porters, or for the Guild’s porters’ mule. It did not move for three days.",
+     "On the fourth day the girl from the Tangle sat the Guild’s examination, because there was nothing else to do. She passed it.",
+     "The tortoise got up and walked her to her first client, very slowly and without stopping.",
+     "*The law is slow. So is love. Neither of them has ever been in a hurry to be wrong.*"
+    ]
+   },
+   {
+    "id": "chapter-8",
+    "title": "The Button Badger",
+    "paragraphs": [
+     "A button badger believes buttons are the most valuable things in the world, and carries one, usually bent, and will trade it for a better one. It can also find anything small that has been lost, which is why soldiers like to keep them.",
+     "There was a button badger that went to the war with a soldier from the Heartland, and came home without him.",
+     "Nobody knew how. It walked into his mother’s yard one spring, thin and footsore, and sat down on her doorstep, and would not leave. It was carrying a button.",
+     "It was a brass button, bent nearly double, with the anchor of the Armada on it, and a scrap of blue thread still caught in the shank.",
+     "The mother knew that thread. She had sewn it. She had sewn every button on that coat by the fire the winter before he left, and complained about the cost of the thread the whole time, and he had laughed at her.",
+     "Everyone in the islands knows how to trade with a button badger. You offer it a better button than the one it carries.",
+     "She went inside and opened her sewing box. She had good buttons, bone and horn and one of real silver, from her own wedding dress. She brought them all out and laid them on the step.",
+     "The badger looked at each of them very carefully. Then it put the brass button down on the step, picked up the silver one, and went into her house as if it had always lived there.",
+     "She kept the brass button in her apron pocket for the rest of her life. She never had it straightened.",
+     "And every time the badger went out and came back, it brought her a different button, the way button badgers do. Bone, horn, shell, glass. She sewed every one of them onto a coat she never finished, by the fire, through the winters, and when anyone asked whose coat it was, she said it was nearly done.",
+     "*A button badger finds what is lost. It never promised to find all of it.*"
+    ]
+   },
+   {
+    "id": "chapter-9",
+    "title": "The Mirror Plover",
+    "paragraphs": [
+     "A mirror plover chooses one person on a beach and follows them home, and stays at their heel for the rest of its life. For one full year it says nothing. After that it talks exactly like them: their voice, their jokes, their opinions, the way they clear their throat before bad news.",
+     "There was a plover that chose a fisherman, and after its year it talked like him. It grumbled about the price of salt. It told the same three jokes. It said *well, well, well* when something surprised it, and his wife laughed every time, because it was exactly him.",
+     "Then he was lost in a storm in Memnara, and the plover was left with his voice and nowhere to put it.",
+     "His widow could not bear it at first. She would come into the kitchen and hear *well, well, well* from the windowsill, and have to go out again. Then she could bear it. Then she needed it. She sat with the plover in the evenings and talked to it, and it talked back in his voice, about the price of salt, and she answered as if it were him, because for an hour it nearly was.",
+     "She did not go out much, that year. She did not see her friends. She sat in the kitchen with a bird that sounded like her husband, and let the year go by.",
+     "The plover was beside her every minute of it.",
+     "And a mirror plover, after a full year with a person, talks like them.",
+     "One evening, a year to the day after the storm, the widow said something about the weather, and the plover answered her. Not in his voice. In hers. It said the things she had been saying all year, in exactly the way she had been saying them: quietly, to nobody, the way a door creaks in an empty house.",
+     "She heard herself.",
+     "She sat very still for a long time. Then she put on her coat and went out to her sister’s, and the plover ran at her heel the whole way, saying nothing at all.",
+     "*We do not hear how we sound until someone who loves us says it back.*"
+    ]
+   },
+   {
+    "id": "chapter-10",
+    "title": "The Sloth Who Was Too Slow",
+    "paragraphs": [
+     "The moss sloth is the slowest creature in the islands, and the most patient, and the moss that grows in its fur, pressed to a wound, keeps a dying person alive until help comes. The hospices keep one in every ward.",
+     "There was a young moss sloth who did not want to live in a hospice. It wanted to be quick. It watched the gulls and the dogs and the running children of the town and it wanted, more than anything, to be in a hurry.",
+     "So it left the hospice and went to the market on the busiest day of the year, which was the day of the festival, and it tried to keep up.",
+     "It could not. The festival went past it like a river past a stone. Carts and dancers and drummers and Hunters on their way somewhere important, and children chasing kites, and a fine lady in a fine carriage, and a priest late for something, all of them going somewhere, quickly.",
+     "By evening the sloth had crossed half the market square and was very tired and very ashamed.",
+     "That was when it noticed the old man.",
+     "He had fallen at the edge of the square, behind a stall, where the festival went past him without looking down. He had hit his head on the cobbles. Everyone was in such a hurry to get to the dancing, or the Hunters, or the kites, that nobody had seen him at all.",
+     "The sloth had seen him, because the sloth was the only thing in the square moving slowly enough to see anything.",
+     "It took the sloth a long time to reach him. It took it longer to climb onto his chest. But it did, and it lay down there with the moss of its fur against the cut on his head, and stayed, very still, while the festival went past, until a girl chasing a kite tripped over the old man’s boots, looked down, and screamed for help.",
+     "The hospice took them both home that night.",
+     "The sloth did not try to be quick again. It had found out what slow was for.",
+     "*The world is full of people in a great hurry to help somebody else.*"
+    ]
+   },
+   {
+    "id": "chapter-11",
+    "title": "Who Lit the Fire",
+    "paragraphs": [
+     "In the islands there is a custom called the Keeping. On a cold morning, someone gets up alone in the dark and lights the fire before anyone else is awake, and begins the food for those who come after, and nobody ever says who did it. Whoever keeps it faithfully finds a hearth-newt sleeping on the first coal, a finger-long salamander, black with ember spots, which keeps that coal alive until dawn.",
+     "In a house on a cold hill lived a big family, and in that house, for fifty years, the fire was always lit when they came down.",
+     "Nobody asked who lit it. That is the custom. The children grew up thinking that fire simply happened in the mornings, like light. The grown-ups each supposed it was somebody else.",
+     "It was the grandfather.",
+     "He had done it since he was a boy, when his own father fell ill, and he had kept on doing it every morning of his life, through his wedding and his children’s weddings and his wife’s long sickness and her funeral, and nobody had ever thanked him for it, because nobody had ever known.",
+     "He did not mind. That was not why he did it. Every morning there was a newt asleep on the first coal, and the newt knew, and that was enough.",
+     "He died in the winter, in his sleep, an old man in a warm house.",
+     "The family came down the next morning, all of them, the sons and the daughters and the grandchildren, and stood in the kitchen doorway and stared, because for the first time any of them could remember, the hearth was cold and black.",
+     "And then they understood who it had been, all those years.",
+     "They stood there a long time in the cold.",
+     "The next morning the fire was lit when they came down.",
+     "Nobody asked who had lit it. That is the custom. But on the first coal, curled up and fast asleep, was a very small newt, and the youngest granddaughter, who was nine, came down to breakfast that morning with soot on her hands and a look on her face as if she had been carrying something very heavy up a very long stair, and had decided she did not mind.",
+     "*Fire does not happen in the mornings, like light. Somebody gets up.*"
+    ]
+   },
+   {
+    "id": "chapter-12",
+    "title": "Goodnight, Little Fish",
+    "paragraphs": [
+     "An echo finch has an ordinary song, sweet and brown, until it chooses to sing something else. It learns one short phrase in the voice of whoever taught it, and it will repeat that phrase, when asked, for the rest of its life. Mothers teach them lullabies. Fishermen’s widows keep the ones that learned the voice of somebody who did not come back.",
+     "There was a fisherwoman who had a little daughter and a long season ahead of her, and the night before she sailed she sat up late with the finch, teaching it.",
+     "“Goodnight, little fish,” she said, over and over, the way she said it to her daughter every night. “Goodnight, little fish.”",
+     "By morning the finch had it.",
+     "She did not come back that season. The sea does that, sometimes, without explaining.",
+     "The father did not know what to do with a little girl who would not sleep. He was a big, quiet man, who mended boats, and had never once in his life sung anything. So every night he carried the finch’s cage to the side of her bed and asked it, and the finch sang, in her mother’s voice: *Goodnight, little fish.*",
+     "The girl slept.",
+     "He did this every night for years. He did it when she was too old for it and pretended to be asleep already. He did it the night before she sailed on her own first season, when she was taller than he was, and she pretended to roll her eyes, and did not.",
+     "The finch grew old. Finches do.",
+     "The girl grew up, and married, and had a daughter of her own, a small, furious baby who would not sleep. And one night, at the end of her patience, she went to her father’s house and borrowed the old finch in its old cage, and carried it to the side of the cradle, and asked it.",
+     "The finch was very old by then. Its voice was thin. But it sang.",
+     "*Goodnight, little fish.*",
+     "The baby slept.",
+     "The young mother sat by the cradle in the dark for a long time after, listening to her mother’s voice in the room, and to her daughter breathing, and to nothing else at all.",
+     "*Some voices are passed down like spoons.*"
+    ]
+   },
+   {
+    "id": "chapter-13",
+    "title": "The Row of Coins",
+    "paragraphs": [
+     "When a household moves into a new street, every visitor leaves a single copper Bit on the lintel over the door. When the row of coins reaches from one side to the other, the house is paid true: settled, lucky, and properly part of the street. Then the household throws a supper for everyone whose coin is up there.",
+     "An old half-orc moved into the end house on a narrow street in the Commons one autumn. He had no family that anyone saw and no friends that anyone knew. He was very large and very quiet, and he had a scar across his face that made the children cross the road.",
+     "Nobody visited. Nobody put a coin on his lintel.",
+     "He did not complain. He swept his step. He mended his roof. He grew one row of beans in a box on the sill. In the evenings he sat in his doorway and watched the street, and the street, mostly, did not look back.",
+     "His lintel stayed bare all winter.",
+     "In the islands a household whose row is still short at the year’s end is not shamed for it. The street notices, and visits more. But this street had not noticed. It had been busy, and he was frightening, and the winter was long.",
+     "One spring evening a little girl from across the road lost her ball over his wall.",
+     "She stood at his gate for a long time before she knocked. When he opened the door she nearly ran. But he only gave her the ball, and a bean from his box, and said, very gravely, that it was a good ball and she should keep better hold of it.",
+     "On her way out she reached up on her toes and pushed a Bit onto his lintel. It was the only Bit she had.",
+     "He did not see her do it. He found it in the morning.",
+     "He stood in his doorway looking up at that one coin for a long time.",
+     "By the end of the month there were nine. The girl had told her brothers, and her brothers had told the street. By midsummer the row reached from one side to the other, and the old half-orc threw the supper, and cooked for the whole street with his sleeves rolled up, and the children found out that a scar is only a scar.",
+     "The first coin is still up there. It is the one in the middle, worn smooth. He nailed it down.",
+     "*It only takes one coin to start a row. Somebody has to be small enough to reach.*"
+    ]
+   },
+   {
+    "id": "chapter-14",
+    "title": "The House That Always Answered",
+    "paragraphs": [
+     "When a ship’s lantern passes a coastal house at night, the house lowers its own lamp and raises it once in reply. It says: *we see you, and we are here.* That is all it says, and it is enough. Ships keep count of the lights that answer them.",
+     "There was a cabin boy on a coasting ship who kept that count every night, lying in his hammock by the open hatch, because he was homesick and it helped. On every voyage up that coast, at the same headland, at the same hour, one house answered. Always. A single lamp in a single window, dipping once.",
+     "He grew to love that light. In storms, in fogs, on the night his first captain died, he looked for it, and it was there.",
+     "He grew up. He became a mate, and then a master, and then the captain of his own ship, and in all those years that one window on that one headland never once failed to answer him.",
+     "When he was an old man, and had sailed his last voyage, he went to find the house.",
+     "It was a small cottage at the end of a long track, with a lamp in the window, and an old woman living in it alone. He told her who he was. He told her about the cabin boy, and the hammock, and the light, and how in fifty years it had never once failed to answer.",
+     "She listened to all of it. Then she shook her head.",
+     "“I’m sorry,” she said. “I don’t remember you.”",
+     "He was quiet.",
+     "“I answered every light,” she said. “Every ship that ever went past this window, for fifty years. I never knew which one was you.”",
+     "He sat with that for a while, in her kitchen, with the lamp between them. And then, slowly, he began to smile, because he understood that this was better. She had not answered him because he was special. She had answered him because he was there.",
+     "They sat up together that night, two old people at the window, and when a ship’s lantern passed far out on the dark water, she let him lower the lamp.",
+     "*A kind coast does not ask who you are. That is what makes it kind.*"
+    ]
+   },
+   {
+    "id": "chapter-15",
+    "title": "The Hedgehog Who Would Not Sleep",
+    "paragraphs": [
+     "A dreamcurl hedgehog curls up on its person’s chest at night and snores very quietly, and while it sleeps there, its person has no nightmares, not even the kind somebody sends. Frightened children are given one. And everyone knows that a hedgehog which will not sleep on someone means that someone is carrying a bad dream they have not told anyone about.",
+     "A little girl had a dreamcurl hedgehog, and it slept on her every night, and she had no bad dreams at all.",
+     "Then her father came home from the war.",
+     "He was the same, mostly. He laughed at the same things. He made the same porridge, too thick, and the same jokes about it. But one night the girl woke and went to find him, and he was sitting up in the kitchen in the dark, and he had not been to bed at all.",
+     "So the next night she carried her hedgehog to his room and put it on his chest.",
+     "It would not stay. It climbed down, and walked to the end of the bed, and sat there with its back to him.",
+     "She tried the next night, and the next. Every time, the hedgehog climbed down.",
+     "“It doesn’t like me,” said her father, trying to make a joke of it.",
+     "“It likes you,” said the girl. “It’s waiting for you to tell somebody.”",
+     "He did not say anything for a long time.",
+     "Then he told her. Not all of it. A little girl is not the right person to carry all of it. But he told her one thing, about one night, and one friend, and a boat that did not come back for them, and he cried while he told it, which she had never seen, and she held his big hand in both of hers the whole time, the way he had held hers when she was small.",
+     "When he had finished, the hedgehog got up from the end of the bed, walked very slowly up the blanket, and curled up on his chest.",
+     "He slept until morning.",
+     "He still had the dream, sometimes, after that. But he never had it alone again.",
+     "*A bad dream is a heavy thing. Nobody was ever meant to carry one by themselves.*"
+    ]
+   },
+   {
+    "id": "chapter-16",
+    "title": "The Knight Who Never Won",
+    "paragraphs": [
+     "This is the last fable, and the only one I have signed, because it is the only one that is mine.",
+     "There was once a knight who never won anything.",
+     "He lost his first tournament to a boy half his size. He lost his second to a man who was drunk. He lost every battle he was ever sent to, though that was not entirely his fault, because the lords who sent him were mostly sending him to lose.",
+     "He was a poor knight in every sense of the word. He was not clever, and not strong, and not lucky. He was only stubborn, and he had one habit that he could never break, though his captains shouted at him for it often enough.",
+     "At the end of every battle he lost, he went back.",
+     "He went back into the field when the fighting was done, when the winners were cheering and the losers were running, and he looked for anyone who could not walk. And he picked them up, and carried them home.",
+     "Sometimes it was one of his own. Sometimes it was one of the enemy. He did not look very hard at the colors. A man who cannot walk is a man who cannot walk.",
+     "He carried a great many people home that way, over a great many years. He was never thanked for it, much. It is hard to thank a man for carrying you off a field you have both just lost.",
+     "When he was old, and had given up the sword because his hands would no longer hold it, he sat down and tried to count them. He could not. There had been too many. He found he remembered their weight better than their faces.",
+     "He wrote some stories instead. Small ones, about small things, because small things are easier to carry home.",
+     "I never won anything. I have thought about that a good deal, in my old age, by the fire, with a newt on the coal and a finch that knows my mother’s voice. I have come to believe that winning and carrying people home are the same thing, done at different speeds, and that I was simply the slow kind.",
+     "If you are the slow kind too, I hope you will forgive me for telling you so. It is the only thing I know for certain.",
+     "Go back for them.",
+     "*L.*"
+    ]
+   }
+  ],
+  "wordCount": 5851,
+  "readingMinutes": 29
  }
 ]
