@@ -1961,6 +1961,7 @@
  },
  {
   "id": "fables-of-sir-lachlan",
+    "illustration": {"src":"assets/tales/fables-of-sir-lachlan-cover-approved-v1-960.webp","thumb":"assets/tales/fables-of-sir-lachlan-cover-approved-v1-480.webp","full":"assets/tales/fables-of-sir-lachlan-cover-approved-v1-1536.webp","width":1024,"height":1536,"alt":"Illuminated medieval storybook cover for The Fables of Sir Lachlan, with a storyteller and woodland animals framed in gold.","altEs":"Portada de cuento medieval iluminado de Las fábulas de Sir Lachlan, con un narrador y animales del bosque enmarcados en oro."},
   "title": "The Fables of Sir Lachlan",
   "subtitle": "Fifteen small stories about small things, read aloud at bedtime in every port of the islands",
   "kind": "Fables",

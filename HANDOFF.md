@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Nova: Sir Lachlan library cover
+
+- Added Kafeii-approved illuminated cover to `fables-of-sir-lachlan` with responsive assets and EN/ES alt text. Portrait covers use contain framing on shelf and reader; existing landscape art is unchanged. Original backed up in Drive. Browser and deployment QA pending. Emma’s new story art is a draft until approved.
+
 ## 2026-12-13, Flare: The Ranking
 
 - New `the-ranking` (culture, EN/ES). Introduces the Scrollwrights' Guild (ES: Gremio de Escribas de Gestas), the writers of the Hunters' scrolls and chronicles, as a lesser guild without its own entry yet.

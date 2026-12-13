@@ -6,7 +6,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Active art task (Nova)
 
-- **In progress** — Sir Lachlan approved library cover; preserve its portrait framing.
+- **Done (branch)** — Sir Lachlan approved library cover with portrait framing; browser and deployment QA pending.
 
 - **Done (branch)** — Emma Lindholm: added approved balcony illustration, keeping the primary portrait and fountain scene. Browser and deployment QA pending.
 

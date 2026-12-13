@@ -92,3 +92,7 @@ html.kv-lantern .library-frontispiece img{filter:brightness(.83)}
 
 .library-scene-break{display:flex;align-items:center;justify-content:center;gap:12px;margin:2.5em auto;color:#a4854c;font-size:16px;letter-spacing:5px;break-inside:avoid}
 .library-scene-break:before,.library-scene-break:after{content:"";width:50px;max-width:15%;height:1px;background:currentColor;opacity:.35}
+
+/* Illustrated portrait book covers: preserve the complete title and border. */
+.library-card-art img.library-portrait-cover{object-fit:contain}
+.library-frontispiece img.library-portrait-cover{width:auto;max-width:100%;max-height:680px;height:auto;object-fit:contain;margin-inline:auto}

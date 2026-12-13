@@ -19,7 +19,7 @@ window.AtlasLibrary = (() => {
   "seventy-three-anchors": "Hellion lays a broken brass hinge on Vaelmont’s ledger. The lamp flame bends toward him.",
   "a-minor-inconvenience": "Vaelmont finds her students watching Hellion carry a chart chest across the flooded court."
 };
- const ready = fetch('library.json?v=19').then(r => {if(!r.ok) throw Error(); return r.json();})
+ const ready = fetch('library.json?v=20').then(r => {if(!r.ok) throw Error(); return r.json();})
   .then(value => {books = value;
    for (const book of books) {
     const alt = covers[book.id];
@@ -47,7 +47,7 @@ window.AtlasLibrary = (() => {
  }
  function art(book, large = false) {
   const a = book.illustration;
-  return a ? `<img src="${h(large ? a.src : a.thumb)}" alt="${large ? h(a.alt) : ''}" width="${large ? 960 : 480}" height="${large ? 640 : 320}" loading="${large ? 'eager' : 'lazy'}">` : `<div class="library-book-cover" aria-hidden="true"><span>KALVATAR TALES</span><i>✦</i><strong>${h(book.title)}</strong><small>FROM THE TABLE’S ARCHIVE</small></div>`;
+  return a ? `<img src="${h(large ? a.src : a.thumb)}" alt="${large ? h(spanish() && a.altEs ? a.altEs : a.alt) : ''}" class="${a.height > a.width ? 'library-portrait-cover' : ''}" width="${large ? 960 : 480}" height="${Math.round((large ? 960 : 480) * (a.height || 1024) / (a.width || 1536))}" loading="${large ? 'eager' : 'lazy'}">` : `<div class="library-book-cover" aria-hidden="true"><span>KALVATAR TALES</span><i>✦</i><strong>${h(book.title)}</strong><small>FROM THE TABLE’S ARCHIVE</small></div>`;
  }
  function card(book, compact = false) {
   if(!allowed(book)) return Pack2.lockedCard();
