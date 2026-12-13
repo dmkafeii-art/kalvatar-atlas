@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Nova: Emma Lindholm balcony gallery
+
+- Added Kafeii-approved book and balcony artwork to Emma’s existing bilingual gallery; retained the cover and previously approved fountain scene. Original and responsive WebP versions backed up in Drive. The requested more realistic fountain variant is a draft until approved. Browser and Pages deployment QA pending.
+
 ## 2026-12-13, Flare: House Aldermere, first minor house
 
 - New `house-aldermere` (category houses, Rank fact begins "minor house"). `tools/world-data/houses.mjs` now gives such houses `type: 'minor'` and skips the rank-group audit for them; `tests/houses-check.mjs` counts 20 noble houses plus families and minor houses. People and kinship in `houses-people.mjs`.

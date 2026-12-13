@@ -13,6 +13,7 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 
 | Date | File | Where | Note |
 | --- | --- | --- | --- |
+| 2026-12-13 | `assets/folk/emma-lindholm-balcony-approved-v1-{480,960,1536}.webp` | Emma Lindholm, gallery | Kafeii-approved book and balcony scene; native full image 1024 × 1536, uncropped. |
 | 2026-12-13 | `assets/folk/emma-lindholm-songbird-approved-v1-{480,960,1536}.webp` | Emma Lindholm, gallery | Kafeii-approved garden scene; 480 and 960 responsive widths, 1024 × 1536 native full image. No crop or upscale. |
 | 2026-12-13 | `assets/folk/emma-lindholm-portrait-approved-v1-{480,960,1536}.webp` | Emma Lindholm, main portrait | Kafeii-approved portrait; 480 and 960 wide responsive versions, full native 1086 × 1448 without cropping or upscaling. |
 | 2026-12-12 | `assets/folk/hellion-veyr-portrait-v2-{480,960,1536}.webp`, `evelyne-vaelmont-portrait-v2-{480,960,1536}.webp`, `hellion-eve-unexpected-variable-v1-{480,960,1536}.webp` | Hellion Veyr's and Evelyne Vaelmont's main illustrations; the scene ("An unexpected variable") in both galleries | Kafeii's approved originals from `Kalvatar_Hellion_Eve_Approved.zip`, byte-identical; the zip's `-full` files are the `-1536` set (1024 and 1122 pixels wide, declared as such). |
