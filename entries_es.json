@@ -57511,11 +57511,15 @@
  "emma-lindholm": {
   "title": "Emma Lindholm",
   "subtitle": "El Mostrador de los Cazadores de la Logia de Ventoro",
-  "summary": "Cazadora de Plata, trigésima en el Escalafón, que lleva el Mostrador de los Cazadores en la Logia de Ventoro: diez años de Cazadora, cinco de ellos a bordo del Karnivool, y según todos la mujer mejor informada de la capital.",
+  "summary": "Emmeline Aldermere, de la Casa Aldermere, que se hace llamar Emma Lindholm: Cazadora de Plata, trigésima en el Escalafón, y quien lleva el Mostrador de los Cazadores en la Logia de Ventoro. Diez años de Cazadora, cinco de ellos a bordo del Karnivool, y según todos la mujer mejor informada de la capital.",
   "facts": [
    [
     "Pueblo",
     "Semielfa"
+   ],
+   [
+    "Nacida",
+    "Emmeline Aldermere, de la Casa Aldermere"
    ],
    [
     "Rango",
@@ -57574,9 +57578,28 @@
     ]
    },
    {
+    "title": "La Casa Aldermere",
+    "paragraphs": [
+     "Emma nació Emmeline Aldermere, segunda hija de Lord Aelric Aldermere, y Lindholm era el apellido de la madre de su madre. Casi toda la Logia lo sabe. Ella no lo esconde; simplemente no lo usa, y en el mostrador nadie más tiene permiso de usarlo.",
+     "Aldermere es la más rica de las casas menores, con un palacio en los anillos altos más grande que los de algunas de las Veinte, y la más extraña. Su fundador y señor es un elfo. Aelric Aldermere nació en Elyria, hijo menor de la Casa Rhodaine, los archivistas jurados a Caelvaron, y hace setenta años hizo lo que ningún elfo del Trono de los Cien Años hace: dejó la mesa larga, bajó a Ventoro y fundó una casa propia entre humanos. Lysandria Caelvaron lo dejó escrito en verso, de dos líneas, y el verso no es amable."
+    ],
+    "list": [
+     "**La Casa Paciente.** Durante tres generaciones humanas Aldermere le ha pedido al Consejo que la eleve entre las Casas Mayores, la primera casa nueva en un siglo. El que hace la petición siempre ha sido el mismo hombre, y puede darse el lujo de esperar.",
+     "**De qué vive.** Aldermere asegura barcos. Asegura los cascos y contratos de las compañías de Cazadores y presta contra recompensas que todavía no se han cobrado, y la mitad de las compañías de Ventoro le deben algo. También lleva la agencia en Ventoro de la madera viva de Caelvaron, el único hilo que Aelric conservó con Elyria.",
+     "**Renombre.** Una casa sube por su renombre, y Aldermere lo compra como las grandes casas compran caballerizas de carreras: patrocina Cazadores, y guarda sus historias.",
+     "**Por qué el mostrador.** A los diecisiete Emma se levantó de su propia cena de compromiso, un matrimonio que según los salones arregló la Gran Dama Ottilie Veldane, presentó las Pruebas y se embarcó en el Karnivool. Su familia la dejó ir. Los salones dicen que la dejan quedarse porque una hija en el Mostrador de los Cazadores se entera de todo. Emma dice que los salones deberían ocuparse de sus propios mostradores."
+    ]
+   },
+   {
     "title": "Amigos y familia",
     "paragraphs": [
-     "Es muy amiga de Lucy Grant, del Karnivool, y en el mostrador ya saben que cuando llegan juntas, se van juntas. Tiene un hermano mayor y una hermana menor. Habla de ellos con cariño, a menudo, y nunca por su nombre."
+     "Es muy amiga de Lucy Grant, del Karnivool, y en el mostrador ya saben que cuando llegan juntas, se van juntas."
+    ],
+    "list": [
+     "**Lord Aelric Aldermere,** su padre, un alto elfo de más de cuatrocientos años: sin prisa, cortés, y nunca equivocado sobre cuánto iba a tardar algo.",
+     "**Lady Ingrid Aldermere,** su madre, humana, la heredera naviera cuya fortuna hizo los libros de la casa.",
+     "**Ithrel Aldermere,** su hermano mayor, elfo completo, hijo de la primera esposa de Aelric, una dama de Rhodaine. Se crió en Elyria y todavía se sienta a la mesa larga, como la voz de su padre en la corte de Caelvaron. Es el único de su familia a quien Emma le escribe.",
+     "**Isolde Aldermere,** su hermana menor, semielfa de diecinueve años, ahora la hija que miran los salones."
     ]
    },
    {

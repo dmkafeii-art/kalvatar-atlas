@@ -9,7 +9,7 @@
 - Added nine door-town entries (`stillnote`, `the-wick`, `highbough`, `the-lash`, `bellreef`, `breathcount`, `namesake`, `truce`, `firegate`) and three creatures (`hill-beetle`, `blade-mantis`, `spore-wasp`), EN/ES, lore only. Each door and `eight-doors` now list their towns in `related`.
 - Names changed from the campaign doc to avoid collisions: Ewan Gallow, Odo Brennick, Nerys of Bellreef, Sister Aveline. The Lash and Bellreef sit where the Sunlit Courts' reef drops to the Twilight Reaches; `drowned-parish` now says the same (Kafeii approved).
 - No illustrations yet for any of the twelve. Nova: they are free to brief.
-- Versions: `entries.json?v=119`, data version 123, `app.js?v=251`, `pack2.js?v=130` (then `entries.json?v=121`, data 124, `app.js?v=252`, `pack2.js?v=131` after Emma Lindholm's expansion).
+- Versions: `entries.json?v=119`, data version 123, `app.js?v=251`, `pack2.js?v=130` (then `entries.json?v=121`, data 124, `app.js?v=252`, `pack2.js?v=131` after Emma Lindholm's expansion; then `entries.json?v=122`, data 125, `app.js?v=253`, `pack2.js?v=132` for House Aldermere).
 
 ## 2026-12-13, Nova: visual and artistic audit, round one
 

@@ -70490,11 +70490,15 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The Hunters' Desk of the Goldwind Lodge",
-  "summary": "Silver Hunter, thirtieth on the Ranking, who runs the Hunters' Desk at the Goldwind Lodge: ten years a Hunter, five of them aboard the Karnivool, and by common agreement the best-informed woman in the capital.",
+  "summary": "Emmeline Aldermere of House Aldermere, who goes by Emma Lindholm: Silver Hunter, thirtieth on the Ranking, and keeper of the Hunters' Desk at the Goldwind Lodge. Ten years a Hunter, five of them aboard the Karnivool, and by common agreement the best-informed woman in the capital.",
   "facts": [
    [
     "People",
     "Half-elf"
+   ],
+   [
+    "Born",
+    "Emmeline Aldermere, of House Aldermere"
    ],
    [
     "Rank",
@@ -70553,9 +70557,28 @@
     ]
    },
    {
+    "title": "House Aldermere",
+    "paragraphs": [
+     "Emma was born Emmeline Aldermere, second child of Lord Aelric Aldermere, and Lindholm was her mother's mother's name. Most of the Lodge knows it. She does not hide it; she simply does not use it, and at the desk nobody is allowed to either.",
+     "Aldermere is the richest of the minor houses, with a palace on the upper rings larger than some of the Twenty's, and the strangest. Its founder and lord is an elf. Aelric Aldermere was born at Elyria, a younger son of House Rhodaine, the archivists sworn to Caelvaron, and seventy years ago he did what no elf of the Hundred-Year Throne does: he left the long table, came down to Goldwind, and founded a house of his own among humans. Lysandria Caelvaron set it down in verse, two lines long, and the verse is not kind."
+    ],
+    "list": [
+     "**The Patient House.** For three human generations Aldermere has petitioned the Council to be raised among the Major Houses, the first new house in a century. The petitioner has always been the same man, and he can afford to wait.",
+     "**What it does.** Aldermere underwrites ships. It insures the hulls and contracts of Hunter companies and lends against bounties not yet collected, and half the companies in Goldwind owe it something. It also holds the Goldwind agency for Caelvaron's living-wood, the one thread Aelric kept to Elyria.",
+     "**Renown.** A house rises on renown, and Aldermere buys it the way great houses buy racing stables: it sponsors Hunters, and keeps their stories.",
+     "**Why the desk.** At seventeen Emma walked out of her own engagement supper, a match the salons say Grand Dame Ottilie Veldane arranged, sat the Trials, and signed aboard the Karnivool. Her family let her go. The salons say they let her stay because a daughter at the Hunters' Desk hears everything. Emma says the salons should mind their own desks."
+    ]
+   },
+   {
     "title": "Friends and family",
     "paragraphs": [
-     "She is a close friend of Lucy Grant, of the Karnivool, and the desk has learned to expect the two of them to leave together. She has an older brother and a younger sister. She speaks of them warmly, often, and never by name."
+     "She is a close friend of Lucy Grant, of the Karnivool, and the desk has learned to expect the two of them to leave together."
+    ],
+    "list": [
+     "**Lord Aelric Aldermere,** her father, a high elf more than four hundred years old: unhurried, courteous, and never once wrong about how long anything would take.",
+     "**Lady Ingrid Aldermere,** her mother, human, the shipping heiress whose fortune built the house's ledgers.",
+     "**Ithrel Aldermere,** her older brother, a full elf, son of Aelric's first wife, a lady of Rhodaine. He was raised at Elyria and sits at the long table still, his father's voice in the court of Caelvaron. He is the one of her family Emma writes to.",
+     "**Isolde Aldermere,** her younger sister, a half-elf of nineteen, now the daughter the salons watch."
     ]
    },
    {
@@ -70576,14 +70599,19 @@
    "andy-lodge-clerk",
    "karnivool",
    "avalan-grant",
-   "hunters-citadel"
+   "hunters-citadel",
+   "house-caelvaron",
+   "elyria"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",
    "by": "Emma Lindholm, at the Hunters' Desk"
   },
   "source": "Our Way to the Top! · 175 EC",
-  "aliases": [],
+  "aliases": [
+   "Emma Aldermere",
+   "Emmeline Aldermere"
+  ],
   "translations": {
    "es": "complete"
   }

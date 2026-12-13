@@ -1322,7 +1322,7 @@
    },
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 2
+   "linkedFrom": 3
   },
   {
    "id": "frosthold",
@@ -5428,6 +5428,18 @@
     "legs": 1
    },
    {
+    "id": "elyria",
+    "name": {
+     "en": "Elyria",
+     "es": "Elyria"
+    },
+    "region": "heartland",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 3,
+    "legs": 1
+   },
+   {
     "id": "kaldmark",
     "name": {
      "en": "Kaldmark",
@@ -5449,18 +5461,6 @@
     "port": "legal",
     "cityChart": false,
     "linkedFrom": 3,
-    "legs": 1
-   },
-   {
-    "id": "elyria",
-    "name": {
-     "en": "Elyria",
-     "es": "Elyria"
-    },
-    "region": "heartland",
-    "port": "legal",
-    "cityChart": false,
-    "linkedFrom": 2,
     "legs": 1
    },
    {
