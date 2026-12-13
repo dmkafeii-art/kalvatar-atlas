@@ -2596,5 +2596,310 @@
    "readingMinutes": 29,
    "edition": "Edición de lectura"
   }
+ },
+ {
+  "id": "name-rank-and-what-you-broke",
+  "title": "Name, Rank, and What You Broke",
+  "subtitle": "An ordinary day at the Hunters' Desk of the Goldwind Lodge, from the first bun to the first star",
+  "kind": "Tales from Kalvatar",
+  "region": "Central Heartland",
+  "language": "en",
+  "translations": {
+   "es": "complete"
+  },
+  "summary": "Emma Lindholm keeps the Hunters' Desk at the Goldwind Lodge. Today that means a Bronze who did not break a mill wheel, a Gold who wants his number, a hound who wants a sausage, a Silver with flowers, a new Bronze with a cat to find, and, at dusk on the cliff road, somebody with wings.",
+  "cast": [
+   "emma-lindholm",
+   "lucy-grant"
+  ],
+  "castNotes": [
+   "Hesketh the baker, Ferrand and Master Juniper Corliss of the front hall, Tamm Rook, Ser Dace, Teodor Bell, Hettie Moss and Bell the lodge hound are new to this tale."
+  ],
+  "related": [
+   "hunters-citadel",
+   "the-ranking",
+   "lodge-hound",
+   "goldwind-kites",
+   "house-aldermere",
+   "karnivool"
+  ],
+  "requiredEntries": [
+   "emma-lindholm"
+  ],
+  "edition": "Reading edition",
+  "sourceStatus": "commissioned-canon",
+  "sourceNote": "Written at Kafeii's request on 13 December 2026: a light, funny, wholesome ordinary day in Emma's life, ending with her meeting Lucy at dusk and smiling for real. It is set some months before Our Way to the Top!, while Lucy is sailing with the Karnivool.",
+  "chapters": [
+   {
+    "id": "chapter-1",
+    "title": "Above the Bakery",
+    "paragraphs": [
+     "Emma Lindholm woke, as she did every working morning, to the smell of somebody else’s bread.",
+     "Her rooms sat above Hesketh’s bakery at the foot of Kitehill, two of them, with a window that looked straight up the hill at the lofts. At this hour the first kites were already out, small practice kites tugging on short lines while their fliers yawned, and the sky over the Commons was full of them, red and saffron and green, like washing that had decided to leave.",
+     "She dressed in the dark. Hunter’s coat, plain and blue, brushed the night before. Silver badge, pinned exactly over the heart. Hair up, one pin, no mirror. She had done it so many times that her hands no longer asked her opinion.",
+     "Downstairs, old Hesketh had the ovens open and his sleeves rolled to the shoulder. He did not look round.",
+     "“Day-old bun’s on the sill.”",
+     "“You say that every morning,” said Emma, “and every morning it’s warm.”",
+     "“Then it’s a very fast day.”",
+     "She left a Bit on the sill where the bun had been. He pretended not to see it. He had been pretending not to see it for five years, and every Coinsday he gave her back the week’s Bits in a twist of paper, and every Coinsday she put them on the sill again, and neither of them had ever said a word about it.",
+     "The bakery cat walked her to the corner, as it always did, and sat down at the exact edge of the street as if the rest of Goldwind were beneath it.",
+     "Then it was the long climb to the cliffs, and the sound of the cataract growing until it filled the whole morning, and the Lodge standing on its terrace above the falls with every window lit."
+    ]
+   },
+   {
+    "id": "chapter-2",
+    "title": "Name, Rank, and What You Broke",
+    "paragraphs": [
+     "Five people kept the front hall of the Goldwind Lodge on the morning shift: two at the Contract Desk, two at the Hunters’ Desk, and Master Juniper Corliss between them, who was the head of the hall and had a voice like a gate closing.",
+     "Emma’s partner at the Hunters’ Desk was Ferrand, who was sixty-one, had been a clerk since before she was born, and believed that every problem in the world could be solved with the correct form. He was usually right. It drove the Hunters mad.",
+     "“Good morning,” said Ferrand, laying out his pens in order of length.",
+     "“Good morning,” said Emma, and unlocked the desk, and the doors opened, and the islands came in.",
+     "The first was a Bronze with mud to the knees and a look of enormous innocence.",
+     "“Name, rank, and what you broke,” said Emma. “In that order.”",
+     "“Tamm Rook, Bronze, and I didn’t break anything.”",
+     "Emma looked at the contract he had laid on the desk. It said, in a farmer’s careful capitals, CLEAR THE RATS FROM THE MILL. Underneath, in a different hand, the farmer had added: AND WHO IS PAYING FOR THE WHEEL.",
+     "“The wheel was already loose,” said Tamm.",
+     "“I’m sure it was.”",
+     "“It was a very large rat.”",
+     "“I’m sure that too.” She stamped the contract finished, wrote *one mill wheel, disputed* in the margin, and slid it to Ferrand, who reached for the correct form without being asked. “The Lodge will talk to the farmer. You’ll pay a third. Next time, Tamm, when the rat is very large, come back and tell us before you fight it in a mill.”",
+     "Tamm went away looking like a man who had been forgiven by his mother.",
+     "The second was a Gold.",
+     "He did not need to say so. Golds came through the doors as if the doors had been expecting them, and this one wore a coat that had cost more than Hesketh’s bakery and a face that had been on the front of a Ranking card three seasons running. He did not join the line. The line, which knew him, made room.",
+     "“Lindholm,” he said.",
+     "“Ser Dace,” said Emma. “Name, rank, and what you broke.”",
+     "“Nothing. I want to know my number.”",
+     "Behind her, Ferrand made a very small sound, like a man suppressing a sneeze in a temple.",
+     "“The Ranking isn’t official,” said Emma. “The Lodge doesn’t keep it.”",
+     "“I know it isn’t official.”",
+     "“Then you’ll understand that I can’t possibly tell you,” said Emma kindly, “that you’re thirty-first.”",
+     "Ser Dace looked at her for a long moment. Then he looked at the copy of the Ranking pinned beside the Board, where the whole hall could see it, and where, two lines above his own name, there was hers.",
+     "He left without another word. The line closed behind him like water.",
+     "“That,” said Ferrand, without looking up from his form, “was unkind.”",
+     "“He asked.”",
+     "“He asks every month.”",
+     "“Then every month he finds out,” said Emma, “and one day he’ll stop asking and go and do something about it, and I’ll be very proud of him.”"
+    ]
+   },
+   {
+    "id": "chapter-3",
+    "title": "Declarations",
+    "paragraphs": [
+     "At the third bell a lodge hound got into the hall.",
+     "Nobody knew how. The hounds lived in the kennels below the training yard and were not allowed above the stairs, and this one, a young bitch with ears like wet sails and a face of deep tragedy, came through the doors in the middle of a crowd of Silvers, crossed the hall at a dignified trot, and went straight under the Hunters’ Desk, where Ferrand kept his lunch.",
+     "There was a short silence, and then the sound of a sausage being taken by someone who did not intend to give it back.",
+     "“Emma,” said Ferrand.",
+     "“I see her.”",
+     "“That was my sausage.”",
+     "“I heard.” Emma did not look down. She stamped a Silver’s contract, signed a death in the Ledger with the care it deserved, and said, to the space under the desk, “Bell.”",
+     "The hound looked up. Every hound in the Lodge was called something with a bell in it, because of the voice, and Emma knew all of them by name, which was more than the kennel master did.",
+     "“Bell, go home.”",
+     "The hound came out, licked Ferrand’s hand by way of apology, and went home. Ferrand looked at his hand for a long time.",
+     "The fourth declaration of the season came just before noon.",
+     "Emma knew it was a declaration before he reached the desk, because he was carrying flowers in one hand and his badge in the other, as if he could not decide which of them was going to help. He was a Silver she had sent out on his first Silver contract two years ago, a tall, earnest young man called Teodor Bell, no relation to the hound, and he had clearly rehearsed.",
+     "“Miss Lindholm,” he said. “Emma. I have been thinking, for some time, that if you would consider…”",
+     "Across the hall, at the Contract Desk, both clerks had stopped working. So had the line. Master Corliss had turned, very slowly, to look at the ceiling.",
+     "Emma let him finish. She always let them finish. It seemed the least she could do, for somebody who had come all the way up the cliff with flowers.",
+     "Then she said, “Teodor, that is a lovely thing to say, and the answer is no, and I am very sorry. And since you’re here,” she drew a contract from the drawer, “a widow on the Canals has a goat that keeps getting onto the roof of the chapel, and the chapel would like it to stop, and so would the goat. It pays four Tides and supper. I thought of you at once.”",
+     "Teodor Bell looked at the flowers. He looked at the contract.",
+     "He took the contract.",
+     "He left the flowers, because he did not know what else to do with them, and Emma put them in Ferrand’s water jug, and Ferrand allowed this without comment, which was the nearest thing to sympathy his face could make.",
+     "“That’s four this season,” said Ferrand, at last.",
+     "“Five. You missed the harbor-master.”",
+     "“The harbor-master is married.”",
+     "“That,” said Emma, “was his first problem.”"
+    ]
+   },
+   {
+    "id": "chapter-4",
+    "title": "The New Iron",
+    "paragraphs": [
+     "In the slow hour after lunch, when the sun came through the high windows and lay across the floor in long gold bars, and half the hall was eating on the steps outside with their feet over the drop, a girl came in with a new Bronze badge on her coat.",
+     "Emma could always tell. A new badge sat too high, pinned by somebody who had looked in a mirror. A new Bronze held her shoulders as if the badge were heavier than it was. This one had passed the Trials that season and had a farm-girl’s freckles and a sword that was far too good for her, which meant somebody at home had sold something.",
+     "“Name, rank, and…” Emma stopped. “No. You haven’t broken anything yet. Name and rank.”",
+     "“Hettie Moss. Bronze.” The girl swallowed. “I’d like my first contract, please.”",
+     "Ferrand reached for the Board ledger. Emma put a hand on his arm, very lightly, and he took his hand back and went on with his forms as if he had meant to all along.",
+     "Emma looked at Hettie Moss for a while. The girl bore it well.",
+     "Then she went to the Board, and took down not one contract but two. The first was a good one: a merchant’s escort along the Aurelion road, three days, twelve Anchors, the kind of first contract that made a Bronze feel like a Hunter. The second was a scrap of paper pinned low in a corner, where it had been for a month. It said, in a child’s handwriting, that somebody’s grandmother had lost her cat in the Tangle and there was no money but there would be cake.",
+     "She laid them side by side on the desk.",
+     "“Take the escort,” said Emma. “You’ll do well. But before you leave the city, find the cat.”",
+     "Hettie looked at the second paper. “It doesn’t pay.”",
+     "“No.”",
+     "“Then why…”",
+     "“Because you’re a Hunter now,” said Emma, “and some day soon you are going to have to decide what kind. Take one contract for somebody who can’t pay. Just one. Then decide.”",
+     "She said it the way she said everything at the desk, quickly, with a pen already moving. Ferrand did not look up. He had heard her say it to every new Bronze who had come to the Hunters’ Desk in five years, and had never once asked her where she had got it.",
+     "Hettie Moss took both papers.",
+     "She came back two days later with a scratch across her cheek, a cat in a basket and a slice of cake wrapped in a handkerchief, which she left on the desk without a word. But that was two days later. That afternoon Emma only watched her go, too high a badge on too straight a coat, out into the light."
+    ]
+   },
+   {
+    "id": "chapter-5",
+    "title": "Dusk",
+    "paragraphs": [
+     "The hall emptied the way a tide goes out: slowly, and then all at once.",
+     "Master Corliss locked the Contract Desk. Ferrand put his pens away in order of length and took Teodor Bell’s flowers home to his wife, explaining that it would be a pity to waste them. Bell, the hound, was found asleep on the Board ledger and carried down to the kennels by two Bronzes, one at each end.",
+     "Emma signed the day closed in the Hunters’ Desk book. Thirty-one contracts out. Twenty-six back. One death, written in properly. One mill wheel, disputed. One sausage, lost in the line of duty.",
+     "She put on her coat and went out onto the terrace, and the noise of the falls closed over her like a door.",
+     "It was the best hour on the cliffs. The sun had gone down behind the Commons, and the whole of Goldwind lay below her filling up with lamps, the rings first and then the wards and then the harbor, one light at a time, as if somebody were walking through the city lighting them by hand. The kites were coming down on Kitehill. The ships in the bay had their riding lights on. Somewhere a bell was ringing for supper.",
+     "She was tired in the good way, the way that meant the day had been used for something.",
+     "She started down the cliff road. She had got as far as the first bend, where there was a low stone parapet and a long view of the bay, when the air above her moved.",
+     "It was not the wind. The wind off the falls came up the cliff, cold and wet. This came down, warm, and with it a sound like a sail filling, and a shadow went over the parapet and landed on it, on the very edge, with the whole of Goldwind lit up behind.",
+     "Red wings folded. A gold bracelet hung with tiny charms caught the last of the light.",
+     "“You look terrible,” said Lucy Grant.",
+     "Emma stopped in the road.",
+     "She had been smiling all day. She had smiled at Tamm Rook and at Ser Dace and at poor Teodor Bell, at Hettie Moss and at the hound, at Ferrand and at Hesketh and at the bakery cat. She was good at it. It was most of the job.",
+     "This was not that.",
+     "It came up from somewhere she did not keep for the desk, and she did not decide to do it, and it took her whole face.",
+     "“I look wonderful,” said Emma. “When did you get in?”",
+     "“An hour ago. Brag says you’re thin. Papa says you’re working too hard. I said you’d say you weren’t.” Lucy hopped down off the parapet and hooked her arm through Emma’s as if they had last walked this road yesterday, and not half a year ago. “So. Supper. You’re buying.”",
+     "“I bought last time.”",
+     "“Last time was the Karnivool’s, so it doesn’t count.”",
+     "“That isn’t a rule.”",
+     "“It is now,” said Lucy, and they went down the cliff road together, arguing, into the lit city, and behind them the falls went on roaring, and nobody at all was looking at the Ranking."
+    ]
+   }
+  ],
+  "wordCount": 2334,
+  "readingMinutes": 12,
+  "es": {
+   "title": "Nombre, rango y qué rompiste",
+   "subtitle": "Un día cualquiera en el Mostrador de los Cazadores de la Logia de Ventoro, del primer bollo a la primera estrella",
+   "summary": "Emma Lindholm lleva el Mostrador de los Cazadores en la Logia de Ventoro. Hoy eso significa un Bronce que no rompió una rueda de molino, un Oro que quiere saber su número, una sabueso que quiere una salchicha, un Plata con flores, una Bronce nueva con un gato por encontrar y, al anochecer en el camino del acantilado, alguien con alas.",
+   "castNotes": [
+    "Hesketh el panadero, Ferrand y la maestra Juniper Corliss del vestíbulo, Tamm Rook, Ser Dace, Teodor Bell, Hettie Moss y Campana, la sabueso de la Logia, son nuevos en este relato."
+   ],
+   "sourceNote": "Escrito a pedido de Kafeii el 13 de diciembre de 2026: un día cualquiera en la vida de Emma, ligero, gracioso y tierno, que termina con ella encontrándose con Lucy al anochecer y sonriendo de verdad. Ocurre unos meses antes de Our Way to the Top!, mientras Lucy navega con el Karnivool.",
+   "edition": "Edición de lectura",
+   "chapters": [
+    {
+     "id": "chapter-1",
+     "title": "Sobre la panadería",
+     "paragraphs": [
+      "Emma Lindholm despertó, como cada mañana de trabajo, con el olor del pan de otra persona.",
+      "Sus cuartos estaban sobre la panadería de Hesketh, al pie de la Colina de las Cometas, dos cuartos con una ventana que miraba colina arriba hacia los palomares de cometas. A esa hora ya habían salido las primeras, cometas pequeñas de práctica que tironeaban de sus hilos cortos mientras sus voladores bostezaban, y el cielo sobre el Común estaba lleno de ellas, rojas y azafrán y verdes, como ropa tendida que hubiera decidido irse.",
+      "Se vistió a oscuras. Abrigo de Cazadora, azul y sencillo, cepillado la noche anterior. Insignia de Plata, prendida justo sobre el corazón. El pelo recogido, una sola horquilla, sin espejo. Lo había hecho tantas veces que las manos ya no le pedían su opinión.",
+      "Abajo, el viejo Hesketh tenía los hornos abiertos y las mangas arremangadas hasta el hombro. No se dio la vuelta.",
+      "“El bollo de ayer está en el alféizar.”",
+      "“Dices eso cada mañana”, dijo Emma, “y cada mañana está caliente.”",
+      "“Entonces es un día muy rápido.”",
+      "Dejó una Ola en el alféizar donde había estado el bollo. Él fingió no verla. Llevaba cinco años fingiendo no verla, y cada Monedía le devolvía las Olas de la semana en un cucurucho de papel, y cada Monedía ella las volvía a poner en el alféizar, y ninguno de los dos había dicho nunca una palabra al respecto.",
+      "El gato de la panadería la acompañó hasta la esquina, como siempre, y se sentó justo en el borde de la calle, como si el resto de Ventoro estuviera por debajo de él.",
+      "Después venía la larga subida a los acantilados, y el sonido de la catarata creciendo hasta llenar toda la mañana, y la Logia en su terraza sobre las cascadas con todas las ventanas encendidas."
+     ]
+    },
+    {
+     "id": "chapter-2",
+     "title": "Nombre, rango y qué rompiste",
+     "paragraphs": [
+      "Cinco personas atendían el vestíbulo de la Logia de Ventoro en el turno de la mañana: dos en el Mostrador de Contratos, dos en el Mostrador de los Cazadores, y la maestra Juniper Corliss entre ellos, que era la encargada del vestíbulo y tenía una voz como una reja que se cierra.",
+      "El compañero de Emma en el Mostrador de los Cazadores era Ferrand, que tenía sesenta y un años, era escribiente desde antes de que ella naciera y creía que todo problema del mundo se resolvía con el formulario correcto. Casi siempre tenía razón. A los Cazadores los volvía locos.",
+      "“Buenos días”, dijo Ferrand, acomodando sus plumas por orden de largo.",
+      "“Buenos días”, dijo Emma, y abrió el mostrador, y se abrieron las puertas, y entraron las islas.",
+      "El primero fue un Bronce con barro hasta las rodillas y una cara de inocencia enorme.",
+      "“Nombre, rango y qué rompiste”, dijo Emma. “En ese orden.”",
+      "“Tamm Rook, Bronce, y no rompí nada.”",
+      "Emma miró el contrato que él había dejado sobre el mostrador. Decía, en las mayúsculas cuidadosas de un granjero, LIMPIAR LAS RATAS DEL MOLINO. Debajo, con otra letra, el granjero había agregado: ¿Y QUIÉN PAGA LA RUEDA?",
+      "“La rueda ya estaba floja”, dijo Tamm.",
+      "“Seguro que sí.”",
+      "“Era una rata muy grande.”",
+      "“De eso también estoy segura.” Selló el contrato como terminado, escribió *una rueda de molino, en disputa* en el margen y se lo pasó a Ferrand, que buscó el formulario correcto sin que nadie se lo pidiera. “La Logia hablará con el granjero. Tú pagas un tercio. La próxima vez, Tamm, cuando la rata sea muy grande, vuelve y avísanos antes de pelearte con ella dentro de un molino.”",
+      "Tamm se fue con cara de hombre al que su madre acaba de perdonar.",
+      "El segundo fue un Oro.",
+      "No hacía falta que lo dijera. Los Oro cruzaban las puertas como si las puertas los estuvieran esperando, y este llevaba un abrigo que había costado más que la panadería de Hesketh y una cara que había salido en una carta del Escalafón tres temporadas seguidas. No se puso en la fila. La fila, que lo conocía, le hizo lugar.",
+      "“Lindholm”, dijo.",
+      "“Ser Dace”, dijo Emma. “Nombre, rango y qué rompiste.”",
+      "“Nada. Quiero saber mi número.”",
+      "Detrás de ella, Ferrand hizo un ruidito muy pequeño, como un hombre aguantándose un estornudo en un templo.",
+      "“El Escalafón no es oficial”, dijo Emma. “La Logia no lo lleva.”",
+      "“Ya sé que no es oficial.”",
+      "“Entonces entenderás que de ninguna manera puedo decirte”, dijo Emma con amabilidad, “que eres el trigésimo primero.”",
+      "Ser Dace la miró un largo momento. Después miró la copia del Escalafón clavada junto al Tablero, donde todo el vestíbulo podía verla, y donde, dos líneas por encima de su propio nombre, estaba el de ella.",
+      "Se fue sin decir otra palabra. La fila se cerró detrás de él como el agua.",
+      "“Eso”, dijo Ferrand, sin levantar la vista de su formulario, “fue cruel.”",
+      "“Él preguntó.”",
+      "“Pregunta todos los meses.”",
+      "“Entonces todos los meses se entera”, dijo Emma, “y un día va a dejar de preguntar e irá a hacer algo al respecto, y yo voy a estar muy orgullosa de él.”"
+     ]
+    },
+    {
+     "id": "chapter-3",
+     "title": "Declaraciones",
+     "paragraphs": [
+      "A la tercera campanada se metió una sabueso de la Logia en el vestíbulo.",
+      "Nadie supo cómo. Los sabuesos vivían en las perreras bajo el patio de entrenamiento y no tenían permitido subir las escaleras, y esta, una perra joven con orejas como velas mojadas y una cara de tragedia profunda, entró por las puertas en medio de un grupo de Platas, cruzó el vestíbulo a un trote digno y se metió directo debajo del Mostrador de los Cazadores, donde Ferrand guardaba su almuerzo.",
+      "Hubo un silencio corto, y después el sonido de una salchicha tomada por alguien que no tenía intención de devolverla.",
+      "“Emma”, dijo Ferrand.",
+      "“La estoy viendo.”",
+      "“Esa era mi salchicha.”",
+      "“Lo oí.” Emma no miró hacia abajo. Selló el contrato de una Plata, anotó una muerte en el Libro con el cuidado que merecía y le dijo al espacio debajo del mostrador: “Campana.”",
+      "La sabueso levantó la vista. Todos los sabuesos de la Logia se llamaban algo con campana, por la voz, y Emma se sabía los nombres de todos, que era más de lo que sabía el maestro de perreras.",
+      "“Campana, a casa.”",
+      "La sabueso salió, le lamió la mano a Ferrand a modo de disculpa y se fue a casa. Ferrand se quedó mirándose la mano un buen rato.",
+      "La cuarta declaración de la temporada llegó justo antes del mediodía.",
+      "Emma supo que era una declaración antes de que llegara al mostrador, porque traía flores en una mano y su insignia en la otra, como si no pudiera decidir cuál de las dos lo iba a ayudar. Era un Plata al que ella había mandado a su primer contrato de Plata hacía dos años, un joven alto y serio llamado Teodor Bell, nada que ver con la sabueso, y era evidente que lo había ensayado.",
+      "“Señorita Lindholm”, dijo. “Emma. He estado pensando, desde hace un tiempo, que si usted considerara…”",
+      "Al otro lado del vestíbulo, en el Mostrador de Contratos, los dos escribientes habían dejado de trabajar. La fila también. La maestra Corliss se había vuelto, muy despacio, a mirar el techo.",
+      "Emma lo dejó terminar. Siempre los dejaba terminar. Le parecía lo mínimo, para alguien que había subido todo el acantilado con flores.",
+      "Después dijo: “Teodor, eso es algo precioso de decir, y la respuesta es no, y lo siento mucho. Y ya que estás aquí”, sacó un contrato del cajón, “una viuda de los Canales tiene una cabra que no deja de subirse al techo de la capilla, y a la capilla le gustaría que dejara de hacerlo, y a la cabra también. Paga cuatro Mareas y la cena. Pensé en ti enseguida.”",
+      "Teodor Bell miró las flores. Miró el contrato.",
+      "Tomó el contrato.",
+      "Dejó las flores, porque no supo qué más hacer con ellas, y Emma las puso en la jarra de agua de Ferrand, y Ferrand lo permitió sin comentarios, que era lo más parecido a la compasión que su cara sabía hacer.",
+      "“Van cuatro esta temporada”, dijo Ferrand por fin.",
+      "“Cinco. Te olvidaste del capitán de puerto.”",
+      "“El capitán de puerto está casado.”",
+      "“Ese”, dijo Emma, “fue su primer problema.”"
+     ]
+    },
+    {
+     "id": "chapter-4",
+     "title": "El hierro nuevo",
+     "paragraphs": [
+      "En la hora lenta después del almuerzo, cuando el sol entraba por las ventanas altas y se tendía en el piso en largas barras doradas, y medio vestíbulo comía en las escaleras de afuera con los pies colgando sobre el vacío, entró una muchacha con una insignia de Bronce nueva en el abrigo.",
+      "Emma siempre se daba cuenta. Una insignia nueva iba demasiado alta, prendida por alguien que se había mirado en un espejo. Una Bronce nueva llevaba los hombros como si la insignia pesara más de lo que pesaba. Esta había pasado las Pruebas esa temporada, tenía pecas de granjera y una espada demasiado buena para ella, lo que quería decir que alguien en casa había vendido algo.",
+      "“Nombre, rango y…” Emma se detuvo. “No. Todavía no has roto nada. Nombre y rango.”",
+      "“Hettie Moss. Bronce.” La muchacha tragó saliva. “Quisiera mi primer contrato, por favor.”",
+      "Ferrand estiró la mano hacia el libro del Tablero. Emma le puso una mano en el brazo, muy suave, y él retiró la suya y siguió con sus formularios como si esa hubiera sido su intención desde el principio.",
+      "Emma miró a Hettie Moss un rato. La muchacha lo aguantó bien.",
+      "Después fue al Tablero y bajó no uno sino dos contratos. El primero era bueno: escoltar a un mercader por el camino de Aurelion, tres días, doce Anclas, el tipo de primer contrato que hace sentir a una Bronce como una Cazadora. El segundo era un papelito clavado abajo en una esquina, donde llevaba un mes. Decía, con letra de niño, que la abuela de alguien había perdido a su gato en la Maraña y que no había dinero pero que habría pastel.",
+      "Los puso uno al lado del otro sobre el mostrador.",
+      "“Toma la escolta”, dijo Emma. “Te va a ir bien. Pero antes de salir de la ciudad, encuentra al gato.”",
+      "Hettie miró el segundo papel. “No paga.”",
+      "“No.”",
+      "“Entonces por qué…”",
+      "“Porque ahora eres Cazadora”, dijo Emma, “y muy pronto vas a tener que decidir de qué clase. Toma un contrato para alguien que no pueda pagar. Solo uno. Después decide.”",
+      "Lo dijo como decía todo en el mostrador, rápido, con la pluma ya moviéndose. Ferrand no levantó la vista. Se lo había oído decir a cada Bronce nueva y a cada Bronce nuevo que había llegado al Mostrador de los Cazadores en cinco años, y nunca le había preguntado de dónde lo había sacado.",
+      "Hettie Moss se llevó los dos papeles.",
+      "Volvió dos días después con un rasguño en la mejilla, un gato en una canasta y una tajada de pastel envuelta en un pañuelo, que dejó sobre el mostrador sin decir palabra. Pero eso fue dos días después. Esa tarde Emma solo la miró irse, con la insignia demasiado alta en un abrigo demasiado derecho, hacia la luz."
+     ]
+    },
+    {
+     "id": "chapter-5",
+     "title": "Al anochecer",
+     "paragraphs": [
+      "El vestíbulo se vació como se va la marea: despacio, y después de golpe.",
+      "La maestra Corliss cerró el Mostrador de Contratos. Ferrand guardó sus plumas por orden de largo y se llevó las flores de Teodor Bell a su esposa, explicando que sería una lástima desperdiciarlas. A Campana, la sabueso, la encontraron dormida sobre el libro del Tablero, y dos Bronces la bajaron a las perreras, uno de cada lado.",
+      "Emma cerró el día en el libro del Mostrador de los Cazadores. Treinta y un contratos afuera. Veintiséis de vuelta. Una muerte, anotada como se debe. Una rueda de molino, en disputa. Una salchicha, perdida en cumplimiento del deber.",
+      "Se puso el abrigo y salió a la terraza, y el ruido de las cascadas se cerró sobre ella como una puerta.",
+      "Era la mejor hora en los acantilados. El sol se había puesto detrás del Común, y todo Ventoro estaba allá abajo llenándose de lámparas, primero los anillos, después los barrios, después el puerto, una luz a la vez, como si alguien recorriera la ciudad encendiéndolas a mano. Las cometas bajaban en la Colina de las Cometas. Los barcos de la bahía tenían encendidas las luces de fondeo. En algún lugar sonaba una campana llamando a cenar.",
+      "Estaba cansada de la buena manera, la que quiere decir que el día sirvió para algo.",
+      "Empezó a bajar por el camino del acantilado. Había llegado a la primera curva, donde hay un parapeto bajo de piedra y una vista larga de la bahía, cuando el aire se movió encima de ella.",
+      "No era el viento. El viento de las cascadas subía por el acantilado, frío y mojado. Esto bajaba, tibio, y con él un sonido como de vela que se llena, y una sombra pasó sobre el parapeto y se posó en él, justo en el borde, con todo Ventoro encendido detrás.",
+      "Unas alas rojas se plegaron. Una pulsera de oro con dijes diminutos atrapó lo último de la luz.",
+      "“Te ves horrible”, dijo Lucy Grant.",
+      "Emma se detuvo en el camino.",
+      "Había sonreído todo el día. Le había sonreído a Tamm Rook y a Ser Dace y al pobre Teodor Bell, a Hettie Moss y a la sabueso, a Ferrand y a Hesketh y al gato de la panadería. Era buena en eso. Era casi todo el trabajo.",
+      "Esto no era eso.",
+      "Le subió desde un lugar que no guardaba para el mostrador, y no decidió hacerlo, y le tomó la cara entera.",
+      "“Me veo maravillosa”, dijo Emma. “¿Cuándo llegaste?”",
+      "“Hace una hora. Brag dice que estás flaca. Papá dice que trabajas demasiado. Yo dije que tú ibas a decir que no.” Lucy bajó de un salto del parapeto y enganchó su brazo con el de Emma como si hubieran caminado ese camino ayer, y no hacía medio año. “Así que. Cena. Invitas tú.”",
+      "“Invité yo la última vez.”",
+      "“La última vez fue en el Karnivool, así que no cuenta.”",
+      "“Esa no es una regla.”",
+      "“Ahora sí”, dijo Lucy, y bajaron juntas por el camino del acantilado, discutiendo, hacia la ciudad encendida, y detrás de ellas las cascadas seguían rugiendo, y nadie en absoluto estaba mirando el Escalafón."
+     ]
+    }
+   ],
+   "wordCount": 2359,
+   "readingMinutes": 12
+  }
  }
 ]

@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- New in the Library: Name, Rank, and What You Broke, an ordinary day in Emma Lindholm's life at the Hunters' Desk, in English and Spanish. (Flare, at Kafeii's request)
 - New entry: The Ranking, the public Ranking of Hunters. Unofficial and pinned beside every Board, reckoned by the Inkers' Circle, the Scrollwrights' Guild and the patch-stitchers from prints, stories, requests by name, finished contracts and patches. (Flare, at Kafeii's request)
 - The Fables of Sir Lachlan now read in Spanish when the Atlas is in Spanish: Las fábulas de Sir Lachlan, all fifteen fables and the preface. The library can now carry a Spanish edition for any book. (Flare, at Kafeii's request)
 - New house: House Aldermere, the Patient House, richest of the minor houses: its elven founder Lord Aelric, its petitions to be the twenty-first Major House, its trade in insuring Hunter companies, its family, customs, rumours and hooks. The noble-houses field guide now marks minor houses. (Flare, at Kafeii's request)
