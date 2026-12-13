@@ -1961,7 +1961,15 @@
  },
  {
   "id": "fables-of-sir-lachlan",
-    "illustration": {"src":"assets/tales/fables-of-sir-lachlan-cover-approved-v1-960.webp","thumb":"assets/tales/fables-of-sir-lachlan-cover-approved-v1-480.webp","full":"assets/tales/fables-of-sir-lachlan-cover-approved-v1-1536.webp","width":1024,"height":1536,"alt":"Illuminated medieval storybook cover for The Fables of Sir Lachlan, with a storyteller and woodland animals framed in gold.","altEs":"Portada de cuento medieval iluminado de Las fábulas de Sir Lachlan, con un narrador y animales del bosque enmarcados en oro."},
+  "illustration": {
+   "src": "assets/tales/fables-of-sir-lachlan-cover-approved-v1-960.webp",
+   "thumb": "assets/tales/fables-of-sir-lachlan-cover-approved-v1-480.webp",
+   "full": "assets/tales/fables-of-sir-lachlan-cover-approved-v1-1536.webp",
+   "width": 1024,
+   "height": 1536,
+   "alt": "Illuminated medieval storybook cover for The Fables of Sir Lachlan, with a storyteller and woodland animals framed in gold.",
+   "altEs": "Portada de cuento medieval iluminado de Las fábulas de Sir Lachlan, con un narrador y animales del bosque enmarcados en oro."
+  },
   "title": "The Fables of Sir Lachlan",
   "subtitle": "Fifteen small stories about small things, read aloud at bedtime in every port of the islands",
   "kind": "Fables",
@@ -2608,13 +2616,13 @@
   "translations": {
    "es": "complete"
   },
-  "summary": "Emma Lindholm keeps the Hunters' Desk at the Goldwind Lodge. Today that means a Bronze who did not break a mill wheel, a Gold who wants his number, a hound who wants a sausage, a Silver with flowers, a new Bronze with a cat to find, and, at dusk on the cliff road, somebody with wings.",
+  "summary": "Emma Lindholm keeps the Hunters' Desk at the Goldwind Lodge. Today that means a walk down through a city that loves her, a Bronze who did not break a mill wheel, a Gold who wants his number, a hound who wants a sausage, a Silver with flowers, a new Bronze with a cat to find, and, at dusk on the cliff road, somebody with wings.",
   "cast": [
    "emma-lindholm",
    "lucy-grant"
   ],
   "castNotes": [
-   "Hesketh the baker, Ferrand and Master Juniper Corliss of the front hall, Tamm Rook, Ser Dace, Teodor Bell, Hettie Moss and Bell the lodge hound are new to this tale."
+   "Sparrow, Hesketh the baker, Roddy the cooper's son, Ferrand and Master Juniper Corliss of the front hall, Tamm Rook, Ser Dace, Teodor Bell, Hettie Moss and Bell the lodge hound are new to this tale."
   ],
   "related": [
    "hunters-citadel",
@@ -2633,17 +2641,29 @@
   "chapters": [
    {
     "id": "chapter-1",
-    "title": "Above the Bakery",
+    "title": "The Walk Down",
     "paragraphs": [
-     "Emma Lindholm woke, as she did every working morning, to the smell of somebody else’s bread.",
-     "Her rooms sat above Hesketh’s bakery at the foot of Kitehill, two of them, with a window that looked straight up the hill at the lofts. At this hour the first kites were already out, small practice kites tugging on short lines while their fliers yawned, and the sky over the Commons was full of them, red and saffron and green, like washing that had decided to leave.",
-     "She dressed in the dark. Hunter’s coat, plain and blue, brushed the night before. Silver badge, pinned exactly over the heart. Hair up, one pin, no mirror. She had done it so many times that her hands no longer asked her opinion.",
-     "Downstairs, old Hesketh had the ovens open and his sleeves rolled to the shoulder. He did not look round.",
-     "“Day-old bun’s on the sill.”",
-     "“You say that every morning,” said Emma, “and every morning it’s warm.”",
-     "“Then it’s a very fast day.”",
-     "She left a Bit on the sill where the bun had been. He pretended not to see it. He had been pretending not to see it for five years, and every Coinsday he gave her back the week’s Bits in a twist of paper, and every Coinsday she put them on the sill again, and neither of them had ever said a word about it.",
-     "The bakery cat walked her to the corner, as it always did, and sat down at the exact edge of the street as if the rest of Goldwind were beneath it.",
+     "Emma Lindholm left Aldermere House every working morning before the first bell, by the side gate, in a plain blue Hunter’s coat with a Silver badge pinned exactly over the heart.",
+     "“Good morning, Lady Emmeline,” said Sparrow, opening the gate.",
+     "“Emma, Sparrow.”",
+     "“Good morning, Lady Emma.”",
+     "They had been having this conversation for ten years. Neither of them had ever given an inch.",
+     "The upper rings were still asleep. The lamps along the terraces were going out one by one as the lamplighter walked them, and he lifted his pole to her as she passed, like a man saluting with a pike. Below the rings Goldwind was waking up, and the higher she was, the quieter it was, and every street she went down was a little louder than the one before, until by the middle ring she was walking into a wall of noise and bread.",
+     "Hesketh the baker had his door open and his arm out before she reached it. There was a bun in his hand. She took it without stopping and put a Bit in his palm, and he closed his fingers on it and went back inside without a word. On Coinsdays he gave her the week’s Bits back in a twist of paper, and she put them back in his hand on the next working day, and neither of them had ever said anything about it, and neither of them was going to.",
+     "The bakery cat fell in at her heel. It walked her the length of its street every morning and turned back at the corner, as if the rest of Goldwind were outside its jurisdiction.",
+     "“Morning, Emma!” called the fishwife at the corner, and held out a skewer of grilled sprats. “You’re thin.”",
+     "“I’m exactly the same as yesterday.”",
+     "“You were thin yesterday.”",
+     "Emma took the sprats.",
+     "The flower-seller on the chapel steps pinned a winter rose to her coat without asking, the way she did every morning. Two streets later, as she did every morning, Emma unpinned it and gave it to a small girl sitting on a doorstep with a cold, and the small girl, who knew the arrangement, had her hand out already. The flower-seller had known for years. Lately she had started pinning two.",
+     "Above the cooperage, a window banged open.",
+     "“Emma!” The cooper’s son, Roddy, leaned out with a hammer in one hand and his heart, as usual, in the other. “Marry me!”",
+     "“Not today, Roddy.”",
+     "“Tomorrow, then!”",
+     "“Ask me tomorrow,” said Emma, and the whole street, which had been listening, went back to work satisfied.",
+     "Old Mister Penn caught her at the fountain to ask whether his grandson’s company was home from the Rime Ways yet, and she told him it had docked last night at the Long Mole, and that his grandson had paid his tithe in full and on time, which Mister Penn would not have believed from anybody else. Two children with a twist of Ranking cards stopped her on the long stair down to the Commons because one of the cards was hers, and would she sign it. She signed it *Emma*, nothing else, the way she always did, and the children ran off shrieking with the most valuable thing in the Commons.",
+     "At the foot of Kitehill a flier with a tangled line shouted that she was needed, and she untangled it, because it was faster than explaining that she wasn’t.",
+     "By the time the first bell rang she had been given a bun, a skewer of sprats, a rose, a proposal, a sticky card to sign and a thank-you from a man who did not usually thank anyone, and she had given most of it away again.",
      "Then it was the long climb to the cliffs, and the sound of the cataract growing until it filled the whole morning, and the Lodge standing on its terrace above the falls with every window lit."
     ]
    },
@@ -2759,31 +2779,43 @@
     ]
    }
   ],
-  "wordCount": 2334,
-  "readingMinutes": 12,
+  "wordCount": 2687,
+  "readingMinutes": 13,
   "es": {
    "title": "Nombre, rango y qué rompiste",
    "subtitle": "Un día cualquiera en el Mostrador de los Cazadores de la Logia de Ventoro, del primer bollo a la primera estrella",
-   "summary": "Emma Lindholm lleva el Mostrador de los Cazadores en la Logia de Ventoro. Hoy eso significa un Bronce que no rompió una rueda de molino, un Oro que quiere saber su número, una sabueso que quiere una salchicha, un Plata con flores, una Bronce nueva con un gato por encontrar y, al anochecer en el camino del acantilado, alguien con alas.",
+   "summary": "Emma Lindholm lleva el Mostrador de los Cazadores en la Logia de Ventoro. Hoy eso significa una bajada por una ciudad que la quiere, un Bronce que no rompió una rueda de molino, un Oro que quiere saber su número, una sabueso que quiere una salchicha, un Plata con flores, una Bronce nueva con un gato por encontrar y, al anochecer en el camino del acantilado, alguien con alas.",
    "castNotes": [
-    "Hesketh el panadero, Ferrand y la maestra Juniper Corliss del vestíbulo, Tamm Rook, Ser Dace, Teodor Bell, Hettie Moss y Campana, la sabueso de la Logia, son nuevos en este relato."
+    "Sparrow, Hesketh el panadero, Roddy el hijo del tonelero, Ferrand y la maestra Juniper Corliss del vestíbulo, Tamm Rook, Ser Dace, Teodor Bell, Hettie Moss y Campana, la sabueso de la Logia, son nuevos en este relato."
    ],
    "sourceNote": "Escrito a pedido de Kafeii el 13 de diciembre de 2026: un día cualquiera en la vida de Emma, ligero, gracioso y tierno, que termina con ella encontrándose con Lucy al anochecer y sonriendo de verdad. Ocurre unos meses antes de Our Way to the Top!, mientras Lucy navega con el Karnivool.",
    "edition": "Edición de lectura",
    "chapters": [
     {
      "id": "chapter-1",
-     "title": "Sobre la panadería",
+     "title": "La bajada",
      "paragraphs": [
-      "Emma Lindholm despertó, como cada mañana de trabajo, con el olor del pan de otra persona.",
-      "Sus cuartos estaban sobre la panadería de Hesketh, al pie de la Colina de las Cometas, dos cuartos con una ventana que miraba colina arriba hacia los palomares de cometas. A esa hora ya habían salido las primeras, cometas pequeñas de práctica que tironeaban de sus hilos cortos mientras sus voladores bostezaban, y el cielo sobre el Común estaba lleno de ellas, rojas y azafrán y verdes, como ropa tendida que hubiera decidido irse.",
-      "Se vistió a oscuras. Abrigo de Cazadora, azul y sencillo, cepillado la noche anterior. Insignia de Plata, prendida justo sobre el corazón. El pelo recogido, una sola horquilla, sin espejo. Lo había hecho tantas veces que las manos ya no le pedían su opinión.",
-      "Abajo, el viejo Hesketh tenía los hornos abiertos y las mangas arremangadas hasta el hombro. No se dio la vuelta.",
-      "“El bollo de ayer está en el alféizar.”",
-      "“Dices eso cada mañana”, dijo Emma, “y cada mañana está caliente.”",
-      "“Entonces es un día muy rápido.”",
-      "Dejó una Ola en el alféizar donde había estado el bollo. Él fingió no verla. Llevaba cinco años fingiendo no verla, y cada Monedía le devolvía las Olas de la semana en un cucurucho de papel, y cada Monedía ella las volvía a poner en el alféizar, y ninguno de los dos había dicho nunca una palabra al respecto.",
-      "El gato de la panadería la acompañó hasta la esquina, como siempre, y se sentó justo en el borde de la calle, como si el resto de Ventoro estuviera por debajo de él.",
+      "Emma Lindholm salía de la Casa Aldermere cada mañana de trabajo antes de la primera campana, por la puerta lateral, con un abrigo de Cazadora azul y sencillo y una insignia de Plata prendida justo sobre el corazón.",
+      "“Buenos días, Lady Emmeline”, dijo Sparrow, abriendo la reja.",
+      "“Emma, Sparrow.”",
+      "“Buenos días, Lady Emma.”",
+      "Llevaban diez años teniendo esa conversación. Ninguno de los dos había cedido un centímetro.",
+      "Los anillos altos todavía dormían. Los faroles de las terrazas se apagaban uno a uno a medida que el farolero los recorría, y él levantó su pértiga al verla pasar, como un hombre que saluda con una pica. Debajo de los anillos Ventoro despertaba, y mientras más arriba estaba ella, más silencio había, y cada calle que bajaba era un poco más ruidosa que la anterior, hasta que en el anillo medio entraba en una pared de ruido y de pan.",
+      "Hesketh el panadero tenía la puerta abierta y el brazo estirado antes de que ella llegara. Tenía un bollo en la mano. Ella lo tomó sin detenerse y le puso una Ola en la palma, y él cerró los dedos sobre ella y volvió a entrar sin decir palabra. Los Monedías le devolvía las Olas de la semana en un cucurucho de papel, y ella se las volvía a poner en la mano el siguiente día de trabajo, y ninguno de los dos había dicho nunca nada al respecto, ni pensaba decirlo.",
+      "El gato de la panadería se le pegó a los talones. La acompañaba todo el largo de su calle cada mañana y se volvía en la esquina, como si el resto de Ventoro estuviera fuera de su jurisdicción.",
+      "“¡Buenos días, Emma!”, gritó la pescadera de la esquina, y le tendió una brocheta de sardinitas asadas. “Estás flaca.”",
+      "“Estoy exactamente igual que ayer.”",
+      "“Ayer estabas flaca.”",
+      "Emma tomó las sardinitas.",
+      "La florista de las escaleras de la capilla le prendió una rosa de invierno en el abrigo sin preguntar, como todas las mañanas. Dos calles más abajo, como todas las mañanas, Emma se la quitó y se la dio a una niña pequeña sentada en un escalón con un resfriado, y la niña, que conocía el arreglo, ya tenía la mano estirada. La florista lo sabía desde hacía años. Últimamente había empezado a prenderle dos.",
+      "Encima de la tonelería, una ventana se abrió de golpe.",
+      "“¡Emma!” El hijo del tonelero, Roddy, se asomó con un martillo en una mano y el corazón, como de costumbre, en la otra. “¡Cásate conmigo!”",
+      "“Hoy no, Roddy.”",
+      "“¡Mañana, entonces!”",
+      "“Pregúntame mañana”, dijo Emma, y toda la calle, que estaba escuchando, volvió al trabajo satisfecha.",
+      "El viejo señor Penn la atajó en la fuente para preguntarle si la compañía de su nieto ya había vuelto de los Caminos de Escarcha, y ella le dijo que había atracado anoche en el Malecón Largo, y que su nieto había pagado su diezmo completo y a tiempo, cosa que el señor Penn no le habría creído a nadie más. Dos niños con un cucurucho de cartas del Escalafón la pararon en la escalera larga que baja al Común porque una de las cartas era la suya, y si podía firmarla. La firmó *Emma*, nada más, como siempre, y los niños salieron corriendo y chillando con lo más valioso del Común.",
+      "Al pie de la Colina de las Cometas un volador con el hilo enredado gritó que la necesitaban, y ella lo desenredó, porque era más rápido que explicar que no.",
+      "Para cuando sonó la primera campana le habían dado un bollo, una brocheta de sardinitas, una rosa, una propuesta de matrimonio, una carta pegajosa para firmar y las gracias de un hombre que no solía agradecerle nada a nadie, y ella había regalado casi todo otra vez.",
       "Después venía la larga subida a los acantilados, y el sonido de la catarata creciendo hasta llenar toda la mañana, y la Logia en su terraza sobre las cascadas con todas las ventanas encendidas."
      ]
     },
@@ -2899,8 +2931,8 @@
      ]
     }
    ],
-   "wordCount": 2359,
-   "readingMinutes": 12
+   "wordCount": 2716,
+   "readingMinutes": 14
   }
  }
 ]
