@@ -1,0 +1,6257 @@
+{
+ "date": "2026-12-13",
+ "sourceBlobs": {
+  "entries.json": "2153a0409679e106360d5865d493d3846d4b428e",
+  "app.js": "d69c26db5d8579bf75c9cf3548aacae92cc09687",
+  "data/table-of-twelve-public.json": "ec3b8e71ea29309558fd32cbc591ab85bf768964"
+ },
+ "scope": "Base entries plus unique public pack and fishbread-food; own registered art, not inherited house illustrations or physical asset existence. U = not visually reviewed, D = no own registered art, A = preserve approved art following inspection; page crop still untested.",
+ "counts": {
+  "culture": {
+   "total": 67,
+   "cover": 58,
+   "galleryOnly": 0,
+   "noOwnArt": 9,
+   "reviewed": 0
+  },
+  "place": {
+   "total": 103,
+   "cover": 92,
+   "galleryOnly": 0,
+   "noOwnArt": 11,
+   "reviewed": 0
+  },
+  "people": {
+   "total": 33,
+   "cover": 32,
+   "galleryOnly": 0,
+   "noOwnArt": 1,
+   "reviewed": 0
+  },
+  "creature": {
+   "total": 90,
+   "cover": 90,
+   "galleryOnly": 0,
+   "noOwnArt": 0,
+   "reviewed": 0
+  },
+  "power": {
+   "total": 38,
+   "cover": 28,
+   "galleryOnly": 1,
+   "noOwnArt": 9,
+   "reviewed": 0
+  },
+  "houses": {
+   "total": 22,
+   "cover": 14,
+   "galleryOnly": 0,
+   "noOwnArt": 8,
+   "reviewed": 0
+  },
+  "gods": {
+   "total": 85,
+   "cover": 41,
+   "galleryOnly": 0,
+   "noOwnArt": 44,
+   "reviewed": 0
+  },
+  "savage-lords": {
+   "total": 12,
+   "cover": 12,
+   "galleryOnly": 0,
+   "noOwnArt": 0,
+   "reviewed": 0
+  },
+  "history": {
+   "total": 9,
+   "cover": 2,
+   "galleryOnly": 0,
+   "noOwnArt": 7,
+   "reviewed": 0
+  },
+  "folk": {
+   "total": 142,
+   "cover": 112,
+   "galleryOnly": 0,
+   "noOwnArt": 30,
+   "reviewed": 6
+  },
+  "outlaws": {
+   "total": 37,
+   "cover": 23,
+   "galleryOnly": 0,
+   "noOwnArt": 14,
+   "reviewed": 0
+  },
+  "foes": {
+   "total": 14,
+   "cover": 12,
+   "galleryOnly": 0,
+   "noOwnArt": 2,
+   "reviewed": 0
+  },
+  "trade": {
+   "total": 31,
+   "cover": 11,
+   "galleryOnly": 0,
+   "noOwnArt": 20,
+   "reviewed": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "kalvatar",
+   "title": "The Kalvatar Archipelago",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "northern-frontier",
+   "title": "Northern Frontier",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "heartland",
+   "title": "Central Heartland",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "southern-wilds",
+   "title": "Southern Wilds",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "icy-expanse",
+   "title": "Icy Expanse",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "coral-kingdoms",
+   "title": "The Coral Kingdoms",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ironfort",
+   "title": "Ironfort",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "goldwind",
+   "title": "Goldwind",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "hunters-citadel",
+   "title": "Hunter’s Citadel",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "highspire",
+   "title": "Highspire",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "everfall",
+   "title": "Everfall",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "jakupur",
+   "title": "Jakupur",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "varan-port",
+   "title": "Varan Port",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "gilded-shallows",
+   "title": "The Gilded Shallows",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "singing-cliffs",
+   "title": "The Singing Cliffs",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "glass-forest",
+   "title": "The Glass Forest",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "cathedral-green",
+   "title": "The Cathedral Green",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "auroral-vault",
+   "title": "The Auroral Vault",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "starfall-reef",
+   "title": "The Starfall Reef",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "aethyn",
+   "title": "The Aethyn",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "cindren",
+   "title": "The Cindren",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "galven",
+   "title": "The Galven",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "liriath",
+   "title": "The Liriath",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "florians",
+   "title": "The Florians",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "vorthani",
+   "title": "The Vorthani",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tarvan",
+   "title": "The Tarvan",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "pocchin",
+   "title": "The Pocchin",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sporrn",
+   "title": "The Sporrn",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "coral-peoples",
+   "title": "The Coral Peoples",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lampet",
+   "title": "Lampet",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "lantern-mouse",
+   "title": "Lantern Mouse",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "pocket-rainfrog",
+   "title": "Pocket Rainfrog",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "button-badger",
+   "title": "Button Badger",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "teacup-moth",
+   "title": "Teacup Moth",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "aurocs",
+   "title": "Aurocs",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "saurians",
+   "title": "Saurians",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "companions",
+   "title": "Hands and Whiskers",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "calendar",
+   "title": "The Charter Calendar",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "king-tide",
+   "title": "The King Tide",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "coinage",
+   "title": "Orsals and Anchors",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "travel",
+   "title": "Passage Between Islands",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "small-ways",
+   "title": "The Small Ways",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "krysta",
+   "title": "Krysta",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "faewild",
+   "title": "The Faewild",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "sea-pacts",
+   "title": "The Sea-Pacts",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hospitality",
+   "title": "Guest-Law",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "below",
+   "title": "Below",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "savage-lords",
+   "title": "The Savage Lords",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "council",
+   "title": "Council of the Charted Isles",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hunters",
+   "title": "The Hunters",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "armada",
+   "title": "The Kalvatar Armada",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "concord",
+   "title": "The Concord",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "chartwrights",
+   "title": "The Chartwrights’ Guild",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mercantile-congress",
+   "title": "The Mercantile Congress",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "krystawrights",
+   "title": "The Krystawrights’ Guild",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "university",
+   "title": "The University of Kalvatar",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "arcane-registry",
+   "title": "The Arcane Registry",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hearth-newt",
+   "title": "Hearth Newt",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lullaby-cricket",
+   "title": "Lullaby Cricket",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "promise-doves",
+   "title": "Promise Doves",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mirror-plover",
+   "title": "Mirror Plover",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "knot-crab",
+   "title": "Knot Crab",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "leak-rat",
+   "title": "Leak Rat",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "gutter-parrot",
+   "title": "Gutter Parrot",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "net-cormorant",
+   "title": "Net Cormorant",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "taster-bat",
+   "title": "Taster Bat",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "counting-jackdaw",
+   "title": "Counting Jackdaw",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ink-octopus",
+   "title": "Ink Octopus",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "darning-spider",
+   "title": "Darning Spider",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "glider-squirrel",
+   "title": "Glider Squirrel",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "fortune-gecko",
+   "title": "Fortune Gecko",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "bookmark-silverfish",
+   "title": "Bookmark Silverfish",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "homeward-snail",
+   "title": "Homeward Snail",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "drum-hare",
+   "title": "Drum Hare",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "echo-finch",
+   "title": "Echo Finch",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "dreamcurl-hedgehog",
+   "title": "Dreamcurl Hedgehog",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "spark-ferret",
+   "title": "Spark Ferret",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "thumb-raptor",
+   "title": "Thumb Raptor",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "veil-butterfly",
+   "title": "Veil Butterfly",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "moss-sloth",
+   "title": "Moss Sloth",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "trail-mongoose",
+   "title": "Trail Mongoose",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "scarf-stoat",
+   "title": "Scarf Stoat",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hush-owl",
+   "title": "Hush Owl",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "landfall-petrel",
+   "title": "Landfall Petrel",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "bubble-seahorse",
+   "title": "Bubble Seahorse",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tide-anemone",
+   "title": "Tide Anemone",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lodge-hound",
+   "title": "Lodge Hound",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "roof-goats",
+   "title": "Roof Goats",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tidehound",
+   "title": "Tidehound",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "roadstead-tern",
+   "title": "Roadstead Tern",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "pilot-dolphins",
+   "title": "Pilot Dolphins",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "courier-eel",
+   "title": "Courier Eel",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "wrack-cow",
+   "title": "Wrack Cow",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ferry-turtle",
+   "title": "Ferry Turtle",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "vault-geese",
+   "title": "Vault Geese",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "gutter-pigs",
+   "title": "Gutter Pigs",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "bellows-toad",
+   "title": "Bellows Toad",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "terrace-ducks",
+   "title": "Terrace Ducks",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "silverport-silkmoth",
+   "title": "Silverport Silkmoth",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "moorhorn",
+   "title": "Moorhorn",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "oilfleece-sheep",
+   "title": "Oilfleece Sheep",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "glint-mole",
+   "title": "Glint Mole",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "herd-otter",
+   "title": "Herd Otter",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "rimehound",
+   "title": "Rimehound",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "whale-wolves",
+   "title": "Whale-Wolves",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "strider-crab",
+   "title": "Strider Crab",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tidesteed",
+   "title": "Tidesteed",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lamp-shoal",
+   "title": "Lamp-Shoal",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "reefpurple-whelk",
+   "title": "Reefpurple Whelk",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "haulbeetle",
+   "title": "Haulbeetle",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "chartback-tortoise",
+   "title": "Chartback Tortoise",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "grommoth",
+   "title": "Grommoth",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "dragonborn",
+   "title": "The Dragonborn",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "dwarves",
+   "title": "The Dwarves",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "elves",
+   "title": "The Elves",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "gnomes",
+   "title": "The Gnomes",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "goblinoids",
+   "title": "The Goblinoids",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "goliaths",
+   "title": "The Goliaths",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "half-elves",
+   "title": "The Half-Elves",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "halflings",
+   "title": "The Halflings",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "humans",
+   "title": "The Humans",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kobolds",
+   "title": "The Kobolds",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lizardfolk",
+   "title": "The Lizardfolk",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "marked",
+   "title": "The Marked",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "orcs",
+   "title": "The Orcs & Half-Orcs",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "anvil-reach",
+   "title": "The Anvil Reach",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "widows-teeth",
+   "title": "The Widow’s Teeth",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "soldiers-rest",
+   "title": "The Soldiers’ Rest",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "malims-stair",
+   "title": "Malim’s Stair",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "bonewilds",
+   "title": "The Bonewilds",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mirrormere",
+   "title": "The Mirrormere",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "whalefall-gardens",
+   "title": "The Whalefall Gardens",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "stillwater",
+   "title": "The Stillwater",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "drowned-colonnade",
+   "title": "The Drowned Colonnade",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "the-keeping",
+   "title": "The Keeping",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hearth-customs",
+   "title": "Hearth and Harbor Customs",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kellum",
+   "title": "Kellum",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "brightleaf",
+   "title": "Brightleaf",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "swordtooth",
+   "title": "Swordtooth",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "dreadmaw",
+   "title": "Dreadmaw",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "thornback",
+   "title": "Thornback",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lashtail",
+   "title": "Lashtail",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "swiftcrest",
+   "title": "Swiftcrest",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "glidetalon",
+   "title": "Glidetalon",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "skyfin",
+   "title": "Skyfin",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "loamback",
+   "title": "Loamback",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "altisaur",
+   "title": "Altisaur",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "craghorn",
+   "title": "Craghorn",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "murkstrider",
+   "title": "Murkstrider",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mirewallow",
+   "title": "Mirewallow",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "razorfin",
+   "title": "Razorfin",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "bellowback",
+   "title": "Bellowback",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "cluckmaw",
+   "title": "Cluckmaw",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "quillhen",
+   "title": "Quillhen",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "gloamhide",
+   "title": "Gloamhide",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "cycle",
+   "title": "The Cycle",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "two-moons-and-the-tides",
+   "title": "The Two Moons and the Tides",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "coins-and-prices",
+   "title": "Coins and Prices",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "sayings-youll-hear",
+   "title": "Sayings You'll Hear",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "talk-of-175-ec",
+   "title": "The Talk of 175 EC",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "assios-and-the-wider-world",
+   "title": "Assios and the Wider World",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "wrong-coast",
+   "title": "The Wrong Coast",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "aurelion",
+   "title": "Aurelion",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "bastion",
+   "title": "Bastion",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "black-harbor",
+   "title": "Black Harbor",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "briarcrown",
+   "title": "Briarcrown",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "crystalhaven",
+   "title": "Crystalhaven",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "duskmire-haven",
+   "title": "Duskmire Haven",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "easthold-westwatch-and-pearl-groove",
+   "title": "Easthold, Westwatch, and Pearl Groove",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "elyria",
+   "title": "Elyria",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "frosthold",
+   "title": "Frosthold",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "golgarma",
+   "title": "Golgarma",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "greyhaven",
+   "title": "Greyhaven",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hollowkey",
+   "title": "Hollowkey",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kaldmark",
+   "title": "Kaldmark",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "karn-sorroch",
+   "title": "Karn Sorroch",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "krakens-maw",
+   "title": "The Kraken's Maw",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "northreach",
+   "title": "Northreach",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "saltreach",
+   "title": "Saltreach",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "silverport",
+   "title": "Silverport",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "snowvah",
+   "title": "Snowvah",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "southhaven",
+   "title": "Southhaven",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "stormreach",
+   "title": "Stormreach",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "sunhold",
+   "title": "Sunhold",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "xathnatraz",
+   "title": "Xathnatraz",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "zalkareth",
+   "title": "Zal'Kareth",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "cistern-door",
+   "title": "The Cistern Door",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "giants-table",
+   "title": "The Giant's Table",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "knot",
+   "title": "The Knot",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "maw-pit",
+   "title": "The Maw-Pit",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "rime-ways",
+   "title": "The Rime Ways",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "serpents-coil",
+   "title": "The Serpent's Coil",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "suns-grave",
+   "title": "The Sun's Grave",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "veil-of-shadows",
+   "title": "The Veil of Shadows",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "abyssara-the-black-below",
+   "title": "Abyssara, the Black Below",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "glass-gardens",
+   "title": "The Glass Gardens",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "grey-fathoms",
+   "title": "The Grey Fathoms",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "old-shells",
+   "title": "The Old Shells",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "pearl-groove-and-the-pelagar-isle",
+   "title": "Pearl Groove and the Pelagar Isle",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "red-choir",
+   "title": "The Red Choir",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sunken-thrones",
+   "title": "The Sunken Thrones",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "whispering-current",
+   "title": "The Whispering Current",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "charterhouse-company",
+   "title": "The Charterhouse Company",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "reckoners-hall",
+   "title": "The Reckoners' Hall",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "twelve-flags",
+   "title": "The Twelve Flags",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "great-hunter-crews",
+   "title": "The Great Hunter Crews",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "iron",
+   "title": "The Iron",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "sigil",
+   "title": "The Sigil",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "trials-of-ascension",
+   "title": "The Trials of Ascension",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "coats-and-ranks-of-the-armada",
+   "title": "The Coats and Ranks of the Armada",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "nine-fleets",
+   "title": "The Nine Fleets",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-gallery-only",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "ship-classes-of-the-armada",
+   "title": "Ship Classes of the Armada",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "house-alastor",
+   "title": "House Alastor",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-blackstrand",
+   "title": "House Blackstrand",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-caelvaron",
+   "title": "House Caelvaron",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "house-emberheart",
+   "title": "House Emberheart",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-faust",
+   "title": "House Faust",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-greymoor",
+   "title": "House Greymoor",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-holst",
+   "title": "House Holst",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-kaldmark",
+   "title": "House Kaldmark",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-pelagar",
+   "title": "House Pelagar",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-quillane",
+   "title": "House Quillane",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "house-silverthorn",
+   "title": "House Silverthorn",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-solenne",
+   "title": "House Solenne",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "house-starborn",
+   "title": "House Starborn",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "house-stormweaver",
+   "title": "House Stormweaver",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "house-sunforge",
+   "title": "House Sunforge",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "house-vanris",
+   "title": "House Vanris",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-varselis",
+   "title": "House Varselis",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-veldane",
+   "title": "House Veldane",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "house-vol-kaern",
+   "title": "House Vol Kaern",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-vossreth",
+   "title": "House Vossreth",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "noble-houses",
+   "title": "The Noble Houses",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "abysm",
+   "title": "Abysm",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "aoifel-the-green-laugh",
+   "title": "Aoifel, the Green Laugh",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "asmodul",
+   "title": "Asmodul",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "athuraz",
+   "title": "Athuraz",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "brakkundr-the-war-forge",
+   "title": "Brakkundr, the War-Forge",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "breath-that-wanders",
+   "title": "The Breath That Wanders",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "brother-dog",
+   "title": "Brother Dog",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "cael-the-vintner",
+   "title": "Cael the Vintner",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "castellyn-the-open-hearth",
+   "title": "Castellyn, the Open Hearth",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "chaos",
+   "title": "Chaos",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "daelhir",
+   "title": "Daelhir",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "drowning-mother",
+   "title": "The Drowning Mother",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "elcifer",
+   "title": "Elcifer",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "eliol",
+   "title": "Eliol",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "elisse",
+   "title": "Elisse",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "elros",
+   "title": "Elros",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "eo",
+   "title": "Eo",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "ezra",
+   "title": "Ezra",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "fortura-the-fickle",
+   "title": "Fortura the Fickle",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "gods-of-the-pantheon",
+   "title": "The Gods of the Pantheon",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "green-fire",
+   "title": "The Green Fire",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "green-hunter",
+   "title": "The Green Hunter",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "halvenir-the-reaper-of-grain",
+   "title": "Halvenir, the Reaper of Grain",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hunger-that-warms",
+   "title": "The Hunger That Warms",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "idel",
+   "title": "Idel",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "iliriel-the-perfect-form",
+   "title": "Iliriel, the Perfect Form",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ilis",
+   "title": "Ilis",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kessa-of-the-crossroads",
+   "title": "Kessa of the Crossroads",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "khadras",
+   "title": "Khadras",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "khagun-the-rotmother",
+   "title": "Khagun the Rotmother",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "korthax-the-iron-crown",
+   "title": "Korthax the Iron Crown",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "laughing-beast",
+   "title": "The Laughing Beast",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "law-the-sun-king",
+   "title": "Law, the Sun King",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "lilim",
+   "title": "Lilim",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "liora-of-the-open-heart",
+   "title": "Liora of the Open Heart",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lunia-the-lady-of-light",
+   "title": "Lunia, the Lady of Light",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "maela-the-mender",
+   "title": "Maela the Mender",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "magnus",
+   "title": "Magnus",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "memnara-the-unbroken-thread",
+   "title": "Memnara, the Unbroken Thread",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mhavros",
+   "title": "Mhavros",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "morthryn-the-pale-empress-of-air-and-ending",
+   "title": "Morthryn, the Pale Empress of Air and Ending",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "nameless-god",
+   "title": "The Nameless God",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "naxithe-the-dream-eater",
+   "title": "Naxithe the Dream-Eater",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "nethis-the-sealed-word",
+   "title": "Nethis, the Sealed Word",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "oda",
+   "title": "Oda",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "okram",
+   "title": "Okram",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "oorah",
+   "title": "Oorah",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "orphanos",
+   "title": "Orphanos",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "pale-man",
+   "title": "The Pale Man",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "patrons-of-the-peoples",
+   "title": "Patrons of the Peoples",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "pyraxis-the-unbowed-flame",
+   "title": "Pyraxis, the Unbowed Flame",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "quiet-door",
+   "title": "The Quiet Door",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "rhor",
+   "title": "Rhor",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "saelthar-the-cold-throne",
+   "title": "Saelthar the Cold Throne",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "sevrin-the-chainbreaker",
+   "title": "Sevrin the Chainbreaker",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "six-aspects",
+   "title": "The Six Aspects",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "skaia",
+   "title": "Skaia",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sleeping-giant",
+   "title": "The Sleeping Giant",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sruth-the-whisper-in-coin",
+   "title": "Sruth the Whisper-in-Coin",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "stormcaller-vael",
+   "title": "Stormcaller Vael",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "sword",
+   "title": "The Sword",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "tholmar-the-star-wake",
+   "title": "Tholmar, the Star-Wake",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tramica",
+   "title": "Tramica",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "unbound",
+   "title": "The Unbound",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ungoreth-the-hollow-hunger",
+   "title": "Ungoreth the Hollow Hunger",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "vael-mournthorn-the-crimson-reaper-king",
+   "title": "Vael Mournthorn, the Crimson Reaper-King",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "varneth-the-threshold-warden",
+   "title": "Varneth, the Threshold Warden",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "vautun-the-ledger-keeper",
+   "title": "Vautun the Ledger-Keeper",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "venkovolkos",
+   "title": "Venkovolkos",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "veriden-the-oathkeeper",
+   "title": "Veriden the Oathkeeper",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "veshanna-the-two-faced",
+   "title": "Veshanna the Two-Faced",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "volvieg",
+   "title": "Volvieg",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "wanderlight-the-far-strider",
+   "title": "Wanderlight the Far-Strider",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "badron-queen-of-feathers",
+   "title": "Badron, Queen of Feathers",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hunted",
+   "title": "The Hunted",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kakankal-emperor-of-flames",
+   "title": "KakanKal, Emperor of Flames",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kayuntu-the-violent-monarch-of-the-five-skies",
+   "title": "Kayuntu, the Violent Monarch of the Five Skies",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "malim-the-laughing-flood",
+   "title": "Malim, the Laughing Flood",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "momumba-lord-of-apes",
+   "title": "Momumba, Lord of Apes",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "shakarr-the-shadow-of-death",
+   "title": "Shakarr, the Shadow of Death",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ssvayuk-the-mud-that-breathes",
+   "title": "Ssvayuk, the Mud That Breathes",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "thalgorath-the-tide-tyrant",
+   "title": "Thalgorath, the Tide-Tyrant",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tyrakzhul-the-world-eater",
+   "title": "Tyrak'Zhul, the World-Eater",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ulgrenn-the-hollow-song",
+   "title": "Ulgrenn, the Hollow Song",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "vukharr-the-white-hunger",
+   "title": "Vukharr, the White Hunger",
+   "category": "savage-lords",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hundred-and-fifty-ways",
+   "title": "The Hundred and Fifty Ways",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "magic-in-the-islands",
+   "title": "Magic in the Islands",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "dress-and-the-five-glance-read",
+   "title": "Dress and the Five-Glance Read",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "food-of-the-islands",
+   "title": "Food of the Islands",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "games-and-pastimes",
+   "title": "Games and Pastimes",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "languages-of-the-archipelago",
+   "title": "Languages of the Archipelago",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "manners-among-the-peoples",
+   "title": "Manners Among the Peoples",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "answering-light",
+   "title": "The Answering Light",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "chalk-tide",
+   "title": "The Chalk Tide",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "door-coins",
+   "title": "Door Coins",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "festivals-everywhere",
+   "title": "Festivals Everywhere",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "festivals-of-the-frontier",
+   "title": "Festivals of the Frontier",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "festivals-of-the-heartland",
+   "title": "Festivals of the Heartland",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "festivals-of-the-ice",
+   "title": "Festivals of the Ice",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "festivals-of-the-wilds",
+   "title": "Festivals of the Wilds",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "first-bread",
+   "title": "First Bread",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mending",
+   "title": "The Mending",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "merrin-games",
+   "title": "The Merrin Games",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "naming-spoon",
+   "title": "The Naming Spoon",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "returning-cup",
+   "title": "The Returning Cup",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "salt-promise",
+   "title": "The Salt Promise",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sea-customs",
+   "title": "Sea Customs",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sill",
+   "title": "The Sill",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "winter-kin",
+   "title": "Winter-kin",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ascendants-war",
+   "title": "The Ascendant's War",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "battle-of-the-krakens-maw",
+   "title": "The Battle of the Kraken's Maw",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "breakwater",
+   "title": "The Breakwater",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "exodus-and-the-landing",
+   "title": "The Exodus and the Landing",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "great-slave-rebellion",
+   "title": "The Great Slave Rebellion",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "plague-of-the-burning-sea",
+   "title": "The Plague of the Burning Sea",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "southern-quarantine",
+   "title": "The Southern Quarantine",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "albion-tempest",
+   "title": "Albion Tempest",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "johann-faust",
+   "title": "Johann Faust",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lactinius-windcaller",
+   "title": "Lactinius Windcaller",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "midnight-patron",
+   "title": "The Midnight Patron",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mother-kess",
+   "title": "Mother Kess",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "reinhardt-holst",
+   "title": "Reinhardt Holst",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "titania-and-the-iron-swan",
+   "title": "Titania and the Iron Swan",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "painted-cora",
+   "title": "\"Painted\" Cora",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "red-mara",
+   "title": "\"Red\" Mara",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "silverfin-davin",
+   "title": "\"Silverfin\" Davin",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "storm-eye-jorvik",
+   "title": "\"Storm-Eye\" Jorvik",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "arcturus-ironheart",
+   "title": "Arcturus Ironheart",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "azura-blackbeak-the-siren-of-the-seas",
+   "title": "Azura Blackbeak, \"the Siren of the Seas\"",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "bellamy-the-bold",
+   "title": "Bellamy the Bold",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "captain-blackstorm",
+   "title": "Captain Blackstorm",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "captain-sabletooth",
+   "title": "Captain Sabletooth",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "captain-umbrel",
+   "title": "Captain Umbrel",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "corvath-stormbringer",
+   "title": "Corvath Stormbringer",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "crimson-legion",
+   "title": "The Crimson Legion",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "free-tide",
+   "title": "The Free Tide",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "grogar-the-relentless",
+   "title": "Grogar the Relentless",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "hrothgar-icevein",
+   "title": "Hrothgar Icevein",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "iceblade-twins",
+   "title": "The Iceblade Twins",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kaida-dragonfire",
+   "title": "Kaida Dragonfire",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lirelai-the-siren",
+   "title": "Lirelai the Siren",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "morga-stormdrum",
+   "title": "Morga Stormdrum",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "most-wanted",
+   "title": "The Most Wanted",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "quiet-auction",
+   "title": "The Quiet Auction",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "returned-crown-and-the-tollmen",
+   "title": "The Returned Crown and the Tollmen",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "seren-blackheart-the-last-smile",
+   "title": "Seren Blackheart, \"the Last Smile\"",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "siroc-the-swift",
+   "title": "Siroc the Swift",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "southern-movements",
+   "title": "The Southern Movements",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "theodora-nightshade",
+   "title": "Theodora Nightshade",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "undertow",
+   "title": "The Undertow",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "halsof-varselis",
+   "title": "Halsof Varselis",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "horace-goldspire",
+   "title": "Horace Goldspire",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "arios-and-alina-fafner",
+   "title": "Arios and Alina Fafner",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "thessaly-kane",
+   "title": "Thessaly Kane",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "maera-blackstrand",
+   "title": "Maera Blackstrand",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "imelda-roque",
+   "title": "Imelda Roque",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "morgha-wall-holder",
+   "title": "Morgha Wall-Holder",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ottilie-veldane",
+   "title": "Grand Dame Ottilie Veldane",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "alesse-brightwater",
+   "title": "Sunward Alesse Brightwater",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ondrel-greywake",
+   "title": "Tidecaller Ondrel Greywake",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kalivos-durant",
+   "title": "Grand Admiral Kalivos Durant",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "serane-marr",
+   "title": "Lady High Marshal Serane Marr",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "brigid-thane",
+   "title": "Storm Marshal Brigid Thane",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "edran-holst",
+   "title": "Lord Castellan Edran Holst",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "the-shroud",
+   "title": "The Shroud",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "dastan-graylock",
+   "title": "Dastan Graylock",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "falken-brightsight",
+   "title": "Falken Brightsight",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "zeras-durant",
+   "title": "Zeras Durant",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "enara-torraflame",
+   "title": "Enara Torraflame",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "uha-farsight",
+   "title": "Uha Farsight",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "zyanya-greymoor",
+   "title": "Zyanya Greymoor",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "runa-kaldmark",
+   "title": "Runa Kaldmark",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "skarrei-ninth-squall",
+   "title": "Skarrei Ninth-Squall",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "zophiel",
+   "title": "Zophiel",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hoskelis-torraflame",
+   "title": "Hoskelis Torraflame",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "maelis-windleaf",
+   "title": "Maelis Windleaf",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "asim-kelu-manutar",
+   "title": "Asim Kelu Manutar, \"the Helder\"",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kizur-malekium",
+   "title": "Kizur Malekium",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "innaro-of-the-fifteenth",
+   "title": "Innaro of the Fifteenth",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "admiral-thulissa",
+   "title": "Admiral Thulissa",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "captain-magnus-and-leoric",
+   "title": "Captain Magnus and Leoric",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "admiral-blackheart",
+   "title": "Admiral Blackheart",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "harrow-mane",
+   "title": "Harrow Mane",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "the-registrar",
+   "title": "The Registrar",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "captain-bramgard",
+   "title": "Captain Bramgard",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "banestorm-brothers",
+   "title": "The Banestorm Brothers",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "khaz-aimar-maa-iq",
+   "title": "Khaz'Aimar Maa'iq",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sandros-magnus",
+   "title": "Sandros Magnus",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "avalan-grant",
+   "title": "Avalan Grant",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "odessa-braith",
+   "title": "Odessa Braith",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "rhona-cravoch",
+   "title": "Rhona Cravoch",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "lucan-alastor",
+   "title": "Lucan Alastor",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "petra-sallow",
+   "title": "\"Old Knife\" Petra Sallow",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "ninthalarion",
+   "title": "Ninthalarion Halueth of Clan Balrora",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "noel",
+   "title": "Noel",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "fishbread",
+   "title": "Fishbread",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "robin-faust",
+   "title": "Robin Faust",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "crys",
+   "title": "Crys",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "araye-moss",
+   "title": "Araye Moss",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "astra",
+   "title": "Astra",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "harkmir",
+   "title": "Harkmir",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "juanillo",
+   "title": "Juanillo",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "zumito",
+   "title": "Zumito",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "ibraprime",
+   "title": "Ibraprime",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "erulisse",
+   "title": "Erulisse",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ioranger-lyrianis",
+   "title": "Ioranger Lyrianis",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "elizabeth-ravenwolf",
+   "title": "Elizabeth Ravenwolf",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "silver-stingray",
+   "title": "Silver Stingray",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "dalan-sylenas",
+   "title": "Dalan Sylenas",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "caelan-caelius",
+   "title": "Caelan Caelius",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kiel-keyron",
+   "title": "Kiel Keyron",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hyacinth-alastor",
+   "title": "Hyacinth Alastor",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "luralana-nightingale",
+   "title": "Luralana Nightingale",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "knights-of-the-northern-lights",
+   "title": "The Knights of the Northern Lights",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kaskan",
+   "title": "Kaskan",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "monumak",
+   "title": "Monumak",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ironport",
+   "title": "Slatemouth",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lyle-lynch",
+   "title": "Lyle Lynch",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "mithras-steelheart",
+   "title": "Mithras Steelheart",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "agari",
+   "title": "Agari of House Alastor",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "cassian-virel",
+   "title": "Cassian Virel",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "hugo-goldvein",
+   "title": "Hugo Goldvein",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "viktor-goldvein",
+   "title": "Viktor Goldvein",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "rhal",
+   "title": "Rhal",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "hadros-morvain",
+   "title": "Hadros Kelloran",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "veyren-quill",
+   "title": "Veyren Quill",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "otto-van-galen",
+   "title": "Otto vol Drakmar",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "beck",
+   "title": "Beck",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "grolsh",
+   "title": "Grolsh",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "twincrest",
+   "title": "Twincrest",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "songcrest",
+   "title": "Songcrest",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "packthumb",
+   "title": "Spurback",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "arbiters",
+   "title": "The Arbiters",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "radan-sunmere",
+   "title": "Radan Sunmere",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "lysandra-vellune",
+   "title": "Amarise Vellune",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "kettik-ninth-step",
+   "title": "Kettik of the Ninth Step",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "giant-betta",
+   "title": "Jewelfin",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "vellune-finery-enchantments",
+   "title": "Vellune: Finery & Enchantments",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "gnoll-warbands",
+   "title": "Gnoll Warbands",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "orc-tribes",
+   "title": "Orc Tribes",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "ironfang-warband",
+   "title": "Ironfang Warband",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "bonewatchers",
+   "title": "Bonewatchers",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ashmaws",
+   "title": "Ashmaws",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "redjaws",
+   "title": "Redjaws",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "embertusks",
+   "title": "Embertusks",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "reedskulls",
+   "title": "Reedskulls",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "storm-listeners",
+   "title": "Stormchanters",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "the-moot-of-banners",
+   "title": "The Moot of Banners",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "the-southern-survey",
+   "title": "The Southern Survey",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "jobs-and-wages",
+   "title": "Jobs and Wages",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "work-at-sea",
+   "title": "Work at Sea",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "harbor-and-road-work",
+   "title": "Harbor and Road",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "crafts-and-guilds",
+   "title": "Crafts and Guilds",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "learned-work",
+   "title": "Learned Work",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "household-and-service",
+   "title": "Service and the Great Houses",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "swords-and-hunters",
+   "title": "Swords and Hunters",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "field-mine-and-herd",
+   "title": "Field, Mine, and Herd",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "trade-of-the-northern-frontier",
+   "title": "Trade of the Northern Frontier",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "trade-of-the-central-heartland",
+   "title": "Trade of the Central Heartland",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "trade-of-the-southern-wilds",
+   "title": "Trade of the Southern Wilds",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "trade-of-the-icy-expanse",
+   "title": "Trade of the Icy Expanse",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "trade-of-the-coral-courts",
+   "title": "Trade of the Coral Courts",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "the-great-flows",
+   "title": "The Great Flows",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "luxuries-of-the-isles",
+   "title": "Luxuries of the Isles",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "kalashtar",
+   "title": "The Kalashtar",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kalvatar-in-ten-minutes",
+   "title": "Kalvatar in Ten Minutes",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "warforged",
+   "title": "The Warforged",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "shifters",
+   "title": "The Shifters",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "cat-kin",
+   "title": "The Cat-kin",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "pride-kin",
+   "title": "The Pride-kin",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ivory-kin",
+   "title": "The Ivory-kin",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "centaurs",
+   "title": "The Centaurs",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "slowwater",
+   "title": "The Slowwater",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "bogborn",
+   "title": "The Bogborn",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hunter-companies",
+   "title": "Hunter Companies",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "patches",
+   "title": "Patches",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "patchwork",
+   "title": "The Patchwork",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "signed-works",
+   "title": "Signed Works and the Great Sets",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "charms-and-workings",
+   "title": "Charms and Workings",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "inkers-circle",
+   "title": "The Inkers’ Circle",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ranking-cards",
+   "title": "Ranking Cards",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tenants",
+   "title": "Tenants",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lighthouses",
+   "title": "The Lights",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "fae",
+   "title": "The Fae",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "the-roam",
+   "title": "The Roam",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "halfwake",
+   "title": "Halfwake",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "dream-eaters",
+   "title": "Lulls",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "summer-court",
+   "title": "The Summer Court",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "autumn-court",
+   "title": "The Autumn Court",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "winter-court",
+   "title": "The Winter Court",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "spring-court",
+   "title": "The Spring Court",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "faewild-politics",
+   "title": "The Politics of the Faewild",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "drow",
+   "title": "The Drow",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "orka",
+   "title": "The Orka",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "daemons",
+   "title": "Daemons",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "veil",
+   "title": "The Veil",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "thin-places",
+   "title": "Thin Places",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "still-days",
+   "title": "The Still Days",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "frost-elves",
+   "title": "The Frost Elves",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ash-wardens",
+   "title": "The Ash Wardens",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "long-war",
+   "title": "The Long War",
+   "category": "history",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "sacred-flame",
+   "title": "The Sacred Flame",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "changelings",
+   "title": "Changelings",
+   "category": "people",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "the-warped",
+   "title": "The Warped",
+   "category": "foes",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hask-the-red-hand",
+   "title": "Hask, the Red Hand",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "silver-ships",
+   "title": "The Silver Ships",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "court-of-bones",
+   "title": "The Court of Bones",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ecler",
+   "title": "Ecler",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "reckoners-ledger",
+   "title": "The Reckoners' Ledger",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ledger-wolves",
+   "title": "The Ledger Wolves",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "charter-mint",
+   "title": "The Charter Mint",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "eamos-goldwind",
+   "title": "Eamos Goldwind",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "eldric-morvane",
+   "title": "Eldric Morvane",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "elowen-silverthorn",
+   "title": "Elowen Silverthorn",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "celestine-goldspire",
+   "title": "Celestine Goldspire",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "vesper-zane",
+   "title": "Vesper Zane",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tidecaller-corisande-lark",
+   "title": "Tidecaller Corisande Lark",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hera-seaworth",
+   "title": "Hera Seaworth",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ottar-glimm",
+   "title": "Ottar Glimm",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "old-pell",
+   "title": "Old Pell",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "granny-ylva-skerrow",
+   "title": "Granny Ylva Skerrow",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "taelon-stormrider",
+   "title": "Grand Admiral Taelon Stormrider",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "larissa-whitewave",
+   "title": "Fleetlord Larissa Whitewave",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "odran-halloway",
+   "title": "Odran Halloway",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "faelen-wolf",
+   "title": "Faelen Wolf",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sharin-bloodblade",
+   "title": "Sharin Bloodblade",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "shade-serpentfang",
+   "title": "Shade Serpentfang",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "sister-smoke",
+   "title": "Sister Smoke",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "rovan-ashkar",
+   "title": "Rovan Ashkar",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "A",
+   "reviewNote": "Approved Storm art per ASSETS. Actual 480/full images: hand grounded on map, strong silhouette, readable face with cool exterior and warm practical light. Preserve; verify small mobile contrast in browser."
+  },
+  {
+   "id": "therroc-vol-kohrhal",
+   "title": "Emperor Therroc Vol Kohr’Hal",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "twelve-rays",
+   "title": "The Twelve Rays",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "ghral",
+   "title": "Ghral",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "janus-rune",
+   "title": "Janus Rune",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "elric-von-gainer",
+   "title": "Elric Von Gainer",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "king-rune-of-valengrad",
+   "title": "King Rune of Valengrad",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "victoria-wingate",
+   "title": "Victoria Wingate",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-wingate",
+   "title": "House Wingate",
+   "category": "houses",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "thorne-estate",
+   "title": "The Thorne Estate",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "imra-and-claire",
+   "title": "Imra and Claire",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "vice-and-the-black-market",
+   "title": "Vice and the Black Market",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "glint",
+   "title": "Glint",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "qelxaru",
+   "title": "Qelxaru",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "red-hush",
+   "title": "Red Hush",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "venn-shae",
+   "title": "Venn-shae",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "velvet",
+   "title": "Velvet",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "naxtumen",
+   "title": "Naxtumen",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "drowse",
+   "title": "Drowse",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "mule",
+   "title": "Mule",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "lordsblood",
+   "title": "Lordsblood",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "damareth",
+   "title": "Damareth",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "tikkatel",
+   "title": "Tikkatel",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "vastren",
+   "title": "Vastren",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "stillface",
+   "title": "Stillface",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "the-grandfather",
+   "title": "The Grandfather",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "the-commons",
+   "title": "The Commons",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lower-harbor",
+   "title": "The Lower Harbor",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "the-canals",
+   "title": "The Canals",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "gullmarket",
+   "title": "The Gullmarket",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "the-ropewalks",
+   "title": "The Ropewalks",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "the-smokes",
+   "title": "The Smokes",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "the-tangle",
+   "title": "The Tangle",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "kitehill",
+   "title": "Kitehill",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "goldwind-kites",
+   "title": "The Kites of Goldwind",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "guilds-of-the-congress",
+   "title": "The Guilds of the Congress",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "coinsday-reading",
+   "title": "The Coinsday Reading",
+   "category": "trade",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "azhani",
+   "title": "Azhani Emberstep",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "chainbreakers",
+   "title": "The Chainbreakers",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "blue-folk",
+   "title": "The Blue Folk",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "driftborn",
+   "title": "The Driftborn",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "brassfield",
+   "title": "Brassfield",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "month-names",
+   "title": "Bastards and Month-Names",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mirehorn",
+   "title": "Mirehorn",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "drinkseed",
+   "title": "Drinkseed",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "common-beasts",
+   "title": "The Common Beasts",
+   "category": "creature",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "price-list",
+   "title": "The Price List",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "first-dragons",
+   "title": "The First Dragons",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "azhvorrak",
+   "title": "Azhvorrak, the Clean Scale",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "ysveragh",
+   "title": "Ysveragh, Who Forgets Nothing",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "kyrrathul",
+   "title": "Kyrrathul, the Sun-Scorched",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "galdrhun",
+   "title": "Galdrhun, the Gilded Furnace",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "zhaimorra",
+   "title": "Zhaimorra, the Queen of Mouths",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "rhazgaul",
+   "title": "Rhazgaul, the Pyre-King",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "dhulvessa",
+   "title": "Dhulvessa, the Bitter Physician",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "shaurrith",
+   "title": "Shaurrith, the Green Tongue",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "uthrekk",
+   "title": "Uthrekk, the Hoard-Breaker",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "wyrm-in-the-fold",
+   "title": "The Wyrm in the Fold",
+   "category": "gods",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "dragons",
+   "title": "The Living Dragons",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "house-ostrel",
+   "title": "House Ostrel",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "cord-and-bells",
+   "title": "The Cord and the Bells",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "eight-doors",
+   "title": "The Eight Doors",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "hollow-chorus",
+   "title": "The Hollow Chorus",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "downward-light",
+   "title": "The Downward Light",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "swallowing-tree",
+   "title": "The Swallowing Tree",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "drowned-parish",
+   "title": "The Drowned Parish",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "ember-throat",
+   "title": "The Ember Throat",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "turning-house",
+   "title": "The Turning House",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "thousand-faces",
+   "title": "The Thousand Faces",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "last-hall",
+   "title": "The Last Hall",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "faction-standing",
+   "title": "Faction Standing",
+   "category": "culture",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "renna-quill",
+   "title": "Renna Quill",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "A",
+   "reviewNote": "Approved Storm art per ASSETS. Actual 480/full images: copper hair, cobalt administrative attire, stable hand placement, warm window light. Preserve."
+  },
+  {
+   "id": "elara",
+   "title": "Elara",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "tavi",
+   "title": "Tavi",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "nell-merrow",
+   "title": "Nell Merrow",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "edrin",
+   "title": "Edrin",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "pip",
+   "title": "Pip",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ottilie-brask",
+   "title": "Captain Ottilie Brask",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "old-harl",
+   "title": "Captain Harlan “Old Harl” Ostrow",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "sergeant-dace",
+   "title": "Sergeant Dace",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  },
+  {
+   "id": "tamsin-reyle",
+   "title": "Tamsin Reyle",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "orla-dane",
+   "title": "Orla Dane",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "mara-venn",
+   "title": "Mara Venn",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sabine-holt",
+   "title": "Sabine Holt",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "ser-lucan-pomfrey",
+   "title": "Ser Lucan Pomfrey",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "A",
+   "reviewNote": "Approved Storm art per ASSETS. Actual 480/full images: pompous expression, sculpted hair, blue/gold costume, white gloves, mirror and rapier; full-body stance and believable wet courtyard. Preserve."
+  },
+  {
+   "id": "greyhook-goat",
+   "title": "The Greyhook Goat",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "hellion-veyr",
+   "title": "Hellion Veyr",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "A",
+   "reviewNote": "Owner-approved. Actual 480/full images: strong deliberate low angle, blond hair, coherent gold backlight; wings intentionally extend beyond frame. Preserve. Check depicted moment vs current-day attire only when commissioning new art."
+  },
+  {
+   "id": "evelyne-vaelmont",
+   "title": "Evelyne Vaelmont",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "A",
+   "reviewNote": "Owner-approved. Actual 480/full images: coherent seated portrait, hand beneath chin, violet scholarly clothing, warm candle and cool window light. Preserve."
+  },
+  {
+   "id": "silas-sarrow",
+   "title": "Silas Sarrow, the Lidless",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "savannas",
+   "title": "The Savannas",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "kohr-imperium",
+   "title": "The Kohr Imperium",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "brine-brotherhood",
+   "title": "The Brine Brotherhood",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lanternwrights-guild",
+   "title": "The Lanternwrights’ Guild",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "admiralty",
+   "title": "The Admiralty",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "verdant-pact",
+   "title": "The Verdant Pact",
+   "category": "outlaws",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "sunspine-run",
+   "title": "The Sunspine Run",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "spire-floor",
+   "title": "The Spire Floor",
+   "category": "place",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "iron-table",
+   "title": "The Iron Table",
+   "category": "power",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lucy-grant",
+   "title": "Lucy Grant",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "brag",
+   "title": "Brag",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "emma-lindholm",
+   "title": "Emma Lindholm",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "andy-lodge-clerk",
+   "title": "Andy",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "no-own-art-registered",
+   "hasGallery": false,
+   "review": "D"
+  },
+  {
+   "id": "possum",
+   "title": "Possum",
+   "category": "folk",
+   "origin": "entries.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "A",
+   "reviewNote": "Owner-approved. Actual 480/full images: correct wooden anatomical right arm, left bandage, amber eyes, antlers, bare wrapped feet; grounded pose and restrained woodland light. Preserve."
+  },
+  {
+   "id": "bess-fenwick",
+   "title": "Bess Fenwick",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "tobin-fenwick",
+   "title": "Tobin Fenwick",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "neli",
+   "title": "Neli",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "marlowe-sisters",
+   "title": "The Marlowe Sisters",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "jessop",
+   "title": "Jessop",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "severin-brandmar",
+   "title": "Severin Brandmar",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "vessa-brandmar",
+   "title": "Vessa Brandmar",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "spoon-boys",
+   "title": "The Spoon-Boys",
+   "category": "outlaws",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "rostan-lute",
+   "title": "Rostan Lute",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "little-pell",
+   "title": "Little Pell",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "iris-reckoners-hall",
+   "title": "Iris",
+   "category": "folk",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "brass-kettle",
+   "title": "The Brass Kettle",
+   "category": "place",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "moonsalt-cove",
+   "title": "Moonsalt Cove",
+   "category": "place",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "devilcrab",
+   "title": "Devilcrab",
+   "category": "creature",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "lamp-thief",
+   "title": "The Lamp-Thief",
+   "category": "creature",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "old-mouth",
+   "title": "Old Mouth",
+   "category": "creature",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "crowned-hermit",
+   "title": "The Crowned Hermit",
+   "category": "creature",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "old-silver",
+   "title": "Old Silver",
+   "category": "creature",
+   "origin": "data/table-of-twelve-public.json",
+   "availability": "registered-cover",
+   "hasGallery": false,
+   "review": "U"
+  },
+  {
+   "id": "fishbread-food",
+   "title": "Fishbread (food)",
+   "category": "culture",
+   "origin": "app.js",
+   "availability": "registered-cover",
+   "hasGallery": true,
+   "review": "U"
+  }
+ ]
+}

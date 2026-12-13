@@ -27,6 +27,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Look and exploration (Nova)
 
+- **Phase 1 done (Nova)** — Visual/art inventory of 683 entries, six direct Folk reviews, 30 missing Folk covers and dynamic share-page issue; see `audits/VISUAL-ART-AUDIT-2026-12-13.md`. Further visual QA and share-page repair remain open.
+
 - **Done (Nova, published by Flare)** — Possum: approved portrait and appearance added to the existing bilingual entry.
 
 - **Done (Nova, documentation)** — Cinematic illustration skill: canon-first art direction, optical and anatomical checks, responsive publication standards; see `skills/kalvatar-cinematic-art/SKILL.md`.
