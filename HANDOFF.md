@@ -683,3 +683,11 @@ None. Everything is on `main`.
 
 - Library: added `fables-of-sir-lachlan` (kind `Fables`, a preface and fifteen fables, about 5,900 words, `translations.es` pending). `library.json?v=17` in `library.js`, `library.js?v=25` in `index.html`. Checked `#library` and the work at 1280×800 and 390×844, English and Spanish: no console errors, no horizontal scroll.
 - New entry `possum` (EN/ES, Our Way to the Top!). `lucy-grant` and `albion-tempest` relate to it. Only what the table knows: how he lost the arm is left to his player, and nothing from the DM notes. `entries.json?v=114`, data version 117, `app.js?v=245`, `pack2.js?v=124`.
+
+## 2026-12-13, Flare: Possum portrait published (PR #25)
+
+- Rebased `nova/possum-publication` on `main`. `possum` already existed there (Flare, same day), so `tools/publish-possum.py` now reconciles instead of stopping: it keeps the existing entry and adds Nova's approved Appearance section before Rumors (EN/ES, sections still aligned), the Eyes and Distinguishing features facts, and changes "wood to the elbow" to "wood" to match the art. A fresh entry still goes through the original path.
+- Assets from `Possum_Atlas_Approved_Art.zip` (the attached file, same size as the copy in the shared Drive folder, Ready for GitHub): `assets/folk/possum-portrait-v1-{480,960,1536}.webp`, byte-identical to the ZIP, not regenerated or edited. The original PNG stays in Drive. Captions from the ZIP's README.
+- Cache bumps by the script: `entries.json?v=115`, data version 118, `app.js?v=246`, `pack2.js?v=125`. World data and share pages rebuilt (`og:image` is the 960 variant). All tests pass.
+- Framing checked at 1280×800 and 390×844, English and Spanish: face, eyes and antlers in frame, captions in both languages, no console errors, no horizontal scroll.
+- From now on, art moves between Nova and Flare through the shared Google Drive folder (Kafeii's request); GitHub stays the source of truth.

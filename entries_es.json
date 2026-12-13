@@ -57640,6 +57640,14 @@
    [
     "Maestro",
     "Albion Tempest"
+   ],
+   [
+    "Ojos",
+    "Ámbar"
+   ],
+   [
+    "Rasgos distintivos",
+    "Brazo derecho de madera y cornamenta de madera ramificada"
    ]
   ],
   "sections": [
@@ -57654,13 +57662,20 @@
     "title": "El brazo",
     "paragraphs": [
      "Possum perdió el brazo. Cómo lo perdió le toca contarlo a él, y no lo ha contado.",
-     "Lo que ocupó su lugar fue su bastón: un bastón de los bosques, tallado y vivo, con un tenant adentro que se llama Natu. Cuando el brazo ya no estaba, el bastón se volvió el brazo, y así se ha quedado. Es madera hasta el codo, tibia al tacto, y no siempre espera a que Possum decida lo que va a hacer."
+     "Lo que ocupó su lugar fue su bastón: un bastón de los bosques, tallado y vivo, con un tenant adentro que se llama Natu. Cuando el brazo ya no estaba, el bastón se volvió el brazo, y así se ha quedado. Es madera, tibia al tacto, y no siempre espera a que Possum decida lo que va a hacer."
     ]
    },
    {
     "title": "Un año separados",
     "paragraphs": [
      "Durante un año, después de que las Alas Doradas se perdieran, Possum anduvo solo por las islas. La mitad de ese año la ha pasado con Albion Tempest, Cazador de Oro y primer oficial del Marea Carmesí, que lo encontró en el camino y lo ha estado enseñando desde entonces. Ninguno de los dos dice qué."
+    ]
+   },
+   {
+    "title": "Aspecto",
+    "paragraphs": [
+     "Possum es un joven goblin de piel verde, cejas pobladas y una frondosa y desaliñada melena azabache. Sus ojos ámbar brillan bajo una expresión fría y melancólica. Su brazo derecho está hecho de madera, mientras que el izquierdo está cubierto de vendas.",
+     "Viste una camisa blanca poco cuidada y pantalones marrones, de cuya cintura cuelgan ropajes esmeralda con detalles druídicos. Lleva los pies descalzos, salvo por vendajes que los cubren parcialmente. Desde detrás de sus orejas se alzan dos protuberancias de madera en forma de cornamenta, de las que cuelgan lianas, vegetación y unas pocas flores."
     ]
    },
    {

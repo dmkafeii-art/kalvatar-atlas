@@ -576,6 +576,8 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "possum": ['folk', "Possum, a young goblin druid, stands in a misty woodland with his wooden right arm and bandaged left arm.", "Possum, un joven druida goblin, se encuentra en un bosque neblinoso con su brazo derecho de madera y el izquierdo vendado.", "possum-portrait-v1", {width:1024, height:1536}],
+
  "rovan-ashkar": ['folk', "Rovan Ashkar leans over a war map at Stormwatch Keep.", "Rovan Ashkar se inclina sobre un mapa de guerra en Stormwatch Keep.", "rovan-ashkar-storm-portrait-v1", {width:1536, height:1919}],
  "renna-quill": ['folk', "Renna Quill at her desk in a finely embroidered cobalt uniform.", "Renna Quill en su escritorio, con un uniforme cobalto finamente bordado.", "renna-quill-storm-portrait-v1", {width:1536, height:2304}],
  "elara": ['folk', "Elara clutches her blue blanket beside a rain-streaked castle window.", "Elara abraza su manta azul junto a una ventana del castillo surcada por la lluvia.", "elara-storm-portrait-v1", {width:1536, height:1919}],
@@ -1094,7 +1096,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=114'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=115'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  let tableTwelve=null;
  if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{

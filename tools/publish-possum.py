@@ -66,8 +66,12 @@ def json_append(text, obj, end):
 
 raw_en, raw_es, app, index, pack = map(read, ['entries.json','entries_es.json','app.js','index.html','pack2.js'])
 a, b = json.loads(raw_en), json.loads(raw_es)
-if any(x['id'] == 'possum' for x in a) or 'possum' in b or re.search(r'["\x27]possum["\x27]\s*:',app):
-    raise SystemExit('Possum already exists; reconcile the existing entry rather than replacing it.')
+if re.search(r'["\x27]possum["\x27]\s*:',app):
+    raise SystemExit('Possum already has an illustration; inspect manually.')
+existing = next((x for x in a if x['id'] == 'possum'), None)
+if (existing is None) != ('possum' not in b):
+    raise SystemExit('Possum exists in only one language; inspect manually.')
+reconcile = existing is not None
 if not any(x['id'] == 'goblinoids' for x in a):
     raise SystemExit('Missing goblinoids link; verify current canon.')
 if any((ROOT / n).exists() for n in names):
@@ -77,16 +81,38 @@ with ZipFile(archive) as z:
 for n, data in images.items():
     if len(data) < 1000 or data[:4] != b'RIFF' or data[8:12] != b'WEBP':
         raise SystemExit(f'Invalid WebP: {n}')
-new_en = json_append(raw_en, en, ']')
-new_es = json_append(raw_es, {'possum': es}, '}')
-assert json.loads(new_en) == a + [en]
-assert json.loads(new_es) == {**b, 'possum': es}
+if reconcile:
+    # Flare published a fuller entry on 13 December 2026. Keep it, and add the
+    # approved appearance and its facts, before Rumors, in both languages.
+    cur_es = b['possum']
+    if any(sec['title'] == 'Appearance' for sec in existing['sections']):
+        raise SystemExit('Possum already has an Appearance section; inspect manually.')
+    def place(sections, section, rumors):
+        at = next((i for i, sec in enumerate(sections) if sec['title'] == rumors), len(sections))
+        sections.insert(at, section)
+    place(existing['sections'], en['sections'][0], 'Rumors')
+    place(cur_es['sections'], es['sections'][0], 'Rumores')
+    for entry, facts in ((existing, en['facts']), (cur_es, es['facts'])):
+        have = {f[0] for f in entry['facts']}
+        entry['facts'] += [f for f in facts if f[0] not in have]
+    for entry, old, new in ((existing, 'It is wood to the elbow, warm to the touch', 'It is wood, warm to the touch'),
+                            (cur_es, 'Es madera hasta el codo, tibia al tacto', 'Es madera, tibia al tacto')):
+        for sec in entry['sections']:
+            sec['paragraphs'] = [q.replace(old, new) for q in sec.get('paragraphs', [])]
+    assert len(existing['sections']) == len(cur_es['sections'])
+    new_en = json.dumps(a, ensure_ascii=False, indent=1) + '\n'
+    new_es = json.dumps(b, ensure_ascii=False, indent=1) + '\n'
+else:
+    new_en = json_append(raw_en, en, ']')
+    new_es = json_append(raw_es, {'possum': es}, '}')
+    assert json.loads(new_en) == a + [en]
+    assert json.loads(new_es) == {**b, 'possum': es}
 
 marker = 'const entryIllustrations = {'
 if app.count(marker) != 1:
     raise SystemExit('Illustration table changed; inspect manually.')
 art = """
- "possum": ['folk', "Possum stands in the woodland with his wooden right arm and amber eyes.", "Possum está en el bosque, con su brazo derecho de madera y sus ojos ámbar.", "possum-portrait-v1", {width:1024, height:1536}],
+ "possum": ['folk', "Possum, a young goblin druid, stands in a misty woodland with his wooden right arm and bandaged left arm.", "Possum, un joven druida goblin, se encuentra en un bosque neblinoso con su brazo derecho de madera y el izquierdo vendado.", "possum-portrait-v1", {width:1024, height:1536}],
 """
 app = app.replace(marker, marker + art, 1)
 app = bump(app, r"(entries\.json\?v=)(\d+)")
