@@ -27,7 +27,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Look and exploration (Nova)
 
-- **In progress (Nova)** — Visual/art audit: complete catalog inventory and first Folk review; maintain an evidence-based review queue.
+- **Phase 1 done (Nova)** — Visual/art inventory of 683 entries, six direct Folk reviews, 30 missing Folk covers and dynamic share-page issue; see `audits/VISUAL-ART-AUDIT-2026-12-13.md`. Further visual QA and share-page repair remain open.
 
 - **Done (Nova, published by Flare)** — Possum: approved portrait and appearance added to the existing bilingual entry.
 
