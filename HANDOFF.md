@@ -25,7 +25,7 @@
 - Versions: `entries.json?v=125`, data 128, `app.js?v=257`, `pack2.js?v=135`.
 ## 2026-12-13, Nova: Emma Lindholm songbird gallery
 
-- Kafeii approved the final fountain scene with Roman-style sandals. Added as a bilingual gallery scene without replacing the portrait or changing lore. Original backed up in Drive; the three WebP blobs match the locally prepared files. Browser QA and deployment verification pending.
+- Kafeii approved the final fountain scene. Its caption mentions no sandals (Kafeii, 13 Dec: no sandals, and no real-world references like "Roman"). Added as a bilingual gallery scene without replacing the portrait or changing lore. Original backed up in Drive; the three WebP blobs match the locally prepared files. Browser QA and deployment verification pending.
 
 ## 2026-12-13, Nova: Emma Lindholm approved portrait
 

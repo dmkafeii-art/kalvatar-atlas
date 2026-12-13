@@ -892,7 +892,7 @@ const entryIllustrations = {
 const galleryScenes = {
  "emma-lindholm": [
   ["emma-lindholm-balcony-approved-v1", "Overlooking Goldwind", "Con vistas a Ventoro", "Emma Lindholm leans against a stone balustrade holding a book in the late afternoon light.", "Emma Lindholm se apoya en una balaustrada de piedra con un libro, a la luz de la tarde.", {directory:'folk', presentation:'gallery', width:1024, height:1536}],
-  ["emma-lindholm-songbird-approved-v1", "A song by the fountain", "Un canto junto a la fuente", "Emma Lindholm smiles at a songbird beside a garden fountain in Goldwind, wearing comfortable Roman-style sandals.", "Emma Lindholm sonríe a un pájaro junto a una fuente en un jardín de Ventoro, con cómodas sandalias de estilo romano.", {directory:'folk', presentation:'gallery', width:1024, height:1536}]
+  ["emma-lindholm-songbird-approved-v1", "A song by the fountain", "Un canto junto a la fuente", "Emma Lindholm smiles at a songbird beside a garden fountain in Goldwind.", "Emma Lindholm sonríe a un pájaro junto a una fuente en un jardín de Ventoro.", {directory:'folk', presentation:'gallery', width:1024, height:1536}]
  ],
  "hellion-veyr": [
   ["hellion-eve-unexpected-variable-v1", "An unexpected variable", "Una variable imprevista", "Hellion stands beside Evelyne Vaelmont’s desk with one hand in his pocket, while she looks up at him from her notes, quill in hand.", "Hellion, con una mano en el bolsillo, de pie junto al escritorio de Evelyne Vaelmont, que levanta la vista de sus notas con la pluma en la mano.", {directory:'folk', presentation:'gallery', width:1122, height:1402}]
