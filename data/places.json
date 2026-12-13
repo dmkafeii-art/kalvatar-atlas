@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 89
+   "linkedFrom": 91
   },
   {
    "id": "hunters-citadel",
@@ -2878,7 +2878,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 5
+   "linkedFrom": 6
   },
   {
    "id": "the-ropewalks",
@@ -5057,7 +5057,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 89,
+    "linkedFrom": 91,
     "legs": 8
    }
   ]

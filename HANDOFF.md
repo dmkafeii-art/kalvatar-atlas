@@ -664,3 +664,13 @@ None. Everything is on `main`.
 - Campaigns currently lives at `https://kalvatar-atlas.dmkafeii.chatgpt.site/#campaigns`, while the canonical source is GitHub. The source change is ready on `main`; **the Campaigns host needs its normal redeploy/sync before the fallback links are live there**. No authenticated D1 mutation is required for the fallback behavior.
 - Cache bumps: `app.js?v=224`; `campaign-adventure.mjs?v=8` from `campaigns.js`.
 - Syntax parse checked for `app.js`, `campaigns.js`, and `campaign-adventure.mjs`. Full browser/Pages deploy verification was not available from Nova's web runner, so verify the GitHub Pages deploy after propagation.
+
+
+## 2026-12-13, Flare: Our Way to the Top! NPCs
+
+- New public entries, English and Spanish: `brag`, `emma-lindholm`, `andy-lodge-clerk` (folk, Central Heartland, source `Our Way to the Top! · 175 EC`). Added to `entries.json` and `entries_es.json` directly, not to a separate pack. `lucy-grant` now relates to `emma-lindholm`, and `avalan-grant` to `brag`.
+- Public-safe on purpose: Brag's secret, Emma's family, and everything else from the table's DM notes stay out (active-campaign secrets stay out of the Atlas).
+- Share pages written; `data/places.json` and `data/adventure-tables.json` rebuilt with `tools/world-data/build.mjs`.
+- Cache bumps: `entries.json?v=113` in `app.js`; data `version` 116 in `pack2.js`; `app.js?v=244` and `pack2.js?v=123` in `index.html`.
+- Checks: all tests in `tests/` pass. Browser: the three entries at 1280×800 and 390×844, English and Spanish, no console errors, no horizontal scroll.
+- A `kalvatar-adventure` file for the table (Spanish, session 0) was given to Kafeii privately. Nothing from it is committed here.

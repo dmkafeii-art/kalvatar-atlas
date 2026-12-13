@@ -41071,7 +41071,8 @@
    "captain-magnus-and-leoric",
    "house-wingate",
    "victoria-wingate",
-   "lucy-grant"
+   "lucy-grant",
+   "brag"
   ],
   "epigraph": {
    "quote": "The show must go on.",
@@ -70376,9 +70377,207 @@
    "okram",
    "hunters",
    "great-hunter-crews",
-   "king-tide"
+   "king-tide",
+   "emma-lindholm"
   ],
   "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "brag",
+  "title": "Brag",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The Karnivool's cook",
+  "summary": "The dwarf who cooks for the Karnivool: short, broad, older than he admits, and the reason half the crew have never once thought of leaving.",
+  "facts": [
+   [
+    "People",
+    "Dwarf"
+   ],
+   [
+    "Ship",
+    "Karnivool"
+   ],
+   [
+    "Post",
+    "Cook"
+   ],
+   [
+    "Admits to",
+    "a hundred years"
+   ],
+   [
+    "Known for",
+    "Stew, bad singing in Dwarvish, and never boasting"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "In the galley",
+    "paragraphs": [
+     "Brag cooks for the Karnivool, the Hunters' ship and traveling show of Avalan Grant. He is short and broad, he tucks his beard into his apron so it stays out of the soup, and he sings in Dwarvish while he works, badly and all day.",
+     "The crew call him Brag because he never does. He feeds everyone first and asks questions afterward, if he asks them at all."
+    ]
+   },
+   {
+    "title": "As the crew tell it",
+    "list": [
+     "His forearms are burned smooth on the insides. He says it was the stove.",
+     "There is a little stone bowl of white salt on the galley shelf that nobody is allowed to cook with.",
+     "On Coinsday he buys his salt at the Gullmarket himself, three sacks of Saltreach white, and haggles as if his life depended on it.",
+     "He has never once let a Karnivool hand go to bed hungry, including the ones who were in the brig."
+    ],
+    "paragraphs": []
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Ask Brag how old he is and he says a hundred. Ask him again next year and he says a hundred.” (a Karnivool rigger)"
+    ]
+   }
+  ],
+  "related": [
+   "avalan-grant",
+   "lucy-grant",
+   "gullmarket",
+   "dwarves"
+  ],
+  "epigraph": {
+   "quote": "Eat first. Nobody tells a dwarf a secret on an empty stomach.",
+   "by": "Brag"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "emma-lindholm",
+  "title": "Emma Lindholm",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The front desk of the Goldwind Lodge",
+  "summary": "Silver Hunter, thirtieth among the Silvers, who has kept the front desk of the Goldwind Lodge for five years: the first face every Hunter in the capital sees, and the one most of them remember.",
+  "facts": [
+   [
+    "People",
+    "Half-elf"
+   ],
+   [
+    "Rank",
+    "Silver, thirtieth among the Silvers"
+   ],
+   [
+    "Post",
+    "Front desk, Goldwind Lodge, for five years"
+   ],
+   [
+    "Works contracts",
+    "Four months of the year, mostly in Goldwind"
+   ],
+   [
+    "Looks",
+    "Fair hair, blue eyes"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At the desk",
+    "paragraphs": [
+     "Emma Lindholm keeps the front desk of the Goldwind Lodge, the principal house of the Hunters. She knows every Hunter in port by name, what each of them owes the Lodge, and which of them are lying about it.",
+     "She is a half-elf, fair-haired and blue-eyed, and beautiful enough that new Bronzes forget what they came to ask. She has never once had to raise her voice at the desk."
+    ]
+   },
+   {
+    "title": "A Hunter in her own right",
+    "paragraphs": [
+     "Emma is a Silver Hunter, thirtieth among the Silvers. Four months of the year she leaves the desk to someone else and takes contracts, most of them inside Goldwind, and comes back to the desk afterward as if she had never left it."
+    ]
+   },
+   {
+    "title": "Friends",
+    "paragraphs": [
+     "She is a close friend of Lucy Grant, of the Golden Wings and the Karnivool, and the desk has learned to expect the two of them to leave together."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Emma at the Lodge desk knows what you owe before you do. She also knows when to forget it.” (a Goldwind Silver)"
+    ]
+   }
+  ],
+  "related": [
+   "hunters",
+   "goldwind",
+   "lucy-grant",
+   "andy-lodge-clerk"
+  ],
+  "epigraph": {
+   "quote": "Name, rank, and what you broke. In that order.",
+   "by": "Emma Lindholm, at the desk"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "andy-lodge-clerk",
+  "title": "Andy",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The new clerk at the Lodge's front desk",
+  "summary": "The Goldwind Lodge's newest clerk, who sits at the front desk when Emma Lindholm is out on a contract, and who wants to be a Hunter more than anything in the world.",
+  "facts": [
+   [
+    "Post",
+    "Front desk, Goldwind Lodge"
+   ],
+   [
+    "Since",
+    "Okram 175 EC"
+   ],
+   [
+    "A Hunter?",
+    "Not yet"
+   ],
+   [
+    "Wants",
+    "An iron"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At the desk",
+    "paragraphs": [
+     "Andy is young, eager, and always slightly out of breath. He took the front desk of the Goldwind Lodge in Okram of 175 EC, and Emma Lindholm is teaching him the work.",
+     "He has read every broadsheet ever printed about the Hunters, and asks famous ones to sign them."
+    ]
+   },
+   {
+    "title": "Not yet",
+    "paragraphs": [
+     "Andy is not a Hunter. He wants to be one more than anything, and he cannot afford an iron, the endorsement coin a candidate needs to sit the Trials. Everyone at the Lodge knows it, and so far nobody has given him one."
+    ]
+   }
+  ],
+  "related": [
+   "hunters",
+   "emma-lindholm",
+   "goldwind"
+  ],
+  "epigraph": {
+   "quote": "Is that a real Sigil? Can I hold it? I won't hold it.",
+   "by": "Andy, at the desk"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
   "translations": {
    "es": "complete"
   }

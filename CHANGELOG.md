@@ -2,6 +2,10 @@
 
 Changes players would notice, newest first. Started 2026-12-07; earlier history is in the commit log.
 
+## 2026-12-13
+
+- Three new people from Our Way to the Top!, the Lucy Grant and Possum table: Brag, the Karnivool's cook (Bravata in Spanish); Emma Lindholm, Silver Hunter and the front desk of the Goldwind Lodge; and Andy, the desk's new clerk. Lucy Grant now links to Emma, and Avalan Grant to Brag. Only what the players already know is in them. (Flare, at Kafeii's request)
+
 ## 2026-12-09
 
 - The Price List's passage tip to tip now costs 45 Anchors in a cabin (it said 40), as the passage tool's daily rates give; the trade catalogue's note follows. (Flare, decided at Kafeii's request)

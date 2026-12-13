@@ -15918,6 +15918,34 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Ask Brag how old he is and he says a hundred. Ask him again next year and he says a hundred.",
+      "es": "Pregúntale a Bravata cuántos años tiene y te dice que cien. Pregúntale otra vez el año que viene y te dice que cien."
+     },
+     "teller": {
+      "en": "a Karnivool rigger",
+      "es": "un aparejador del Karnivool"
+     },
+     "entry": "brag",
+     "category": "folk",
+     "ref": "brag#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Emma at the Lodge desk knows what you owe before you do. She also knows when to forget it.",
+      "es": "Emma, la del mostrador de la Logia, sabe lo que debes antes que tú. También sabe cuándo olvidarlo."
+     },
+     "teller": {
+      "en": "a Goldwind Silver",
+      "es": "un Plata de Ventoro"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/3/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Tana Sukuun has sold a Dreadmaw to the Heartland. The buyer is a Vol Kaern agent, and the saurian is named after the Vol Kaern tower.",
       "es": "Tana Sukuun le vendió una Mandíbula Terrible al Corazón. El comprador es un agente de los Vol Kaern, y el saurio lleva el nombre de la torre de los Vol Kaern."
      },
@@ -26383,7 +26411,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 306,
+   "rumors": 308,
    "hooks": 135,
    "sea": 1,
    "contracts": 5,

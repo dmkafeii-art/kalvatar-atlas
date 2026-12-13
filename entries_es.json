@@ -57450,5 +57450,162 @@
    }
   ],
   "title": "El Piso de la Aguja"
+ },
+ "brag": {
+  "title": "Bravata",
+  "gloss": "Brag",
+  "subtitle": "El cocinero del Karnivool",
+  "summary": "El enano que cocina para el Karnivool: bajo, ancho, más viejo de lo que admite, y la razón por la que a media tripulación nunca se le ha ocurrido irse.",
+  "facts": [
+   [
+    "Pueblo",
+    "Enano"
+   ],
+   [
+    "Barco",
+    "Karnivool"
+   ],
+   [
+    "Puesto",
+    "Cocinero"
+   ],
+   [
+    "Admite",
+    "cien años"
+   ],
+   [
+    "Conocido por",
+    "El guiso, cantar mal en enano y no presumir nunca"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En la cocina",
+    "paragraphs": [
+     "Bravata cocina para el Karnivool, el barco de Cazadores y espectáculo ambulante de Avalan Grant. Es bajo y ancho, se mete la barba en el delantal para que no caiga en la sopa, y canta en enano mientras trabaja, mal y todo el día.",
+     "La tripulación le dice Bravata porque nunca presume. Le da de comer a todo el mundo primero y pregunta después, si es que pregunta."
+    ]
+   },
+   {
+    "title": "Como lo cuenta la tripulación",
+    "list": [
+     "Tiene los antebrazos quemados y lisos por la parte de adentro. Dice que fue la estufa.",
+     "En el estante de la cocina hay un tazoncito de piedra con sal blanca con el que nadie tiene permiso de cocinar.",
+     "Los Monedía compra él mismo la sal en el Mercado de las Gaviotas, tres sacos de sal blanca de Saltreach, y regatea como si le fuera la vida.",
+     "Nunca ha dejado que un marinero del Karnivool se acueste con hambre, ni siquiera los que estaban en el calabozo."
+    ],
+    "paragraphs": []
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Pregúntale a Bravata cuántos años tiene y te dice que cien. Pregúntale otra vez el año que viene y te dice que cien.” (un aparejador del Karnivool)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Primero se come. Nadie le cuenta un secreto a un enano con el estómago vacío.",
+   "by": "Bravata"
+  }
+ },
+ "emma-lindholm": {
+  "title": "Emma Lindholm",
+  "subtitle": "El mostrador de la Logia de Ventoro",
+  "summary": "Cazadora de Plata, trigésima entre los Plata, que lleva cinco años en el mostrador de la Logia de Ventoro: la primera cara que ve cada Cazador en la capital, y la que la mayoría recuerda.",
+  "facts": [
+   [
+    "Pueblo",
+    "Semielfa"
+   ],
+   [
+    "Rango",
+    "Plata, trigésima entre los Plata"
+   ],
+   [
+    "Puesto",
+    "Mostrador de la Logia de Ventoro, desde hace cinco años"
+   ],
+   [
+    "Contratos",
+    "Cuatro meses al año, casi siempre en Ventoro"
+   ],
+   [
+    "Aspecto",
+    "Rubia, de ojos azules"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En el mostrador",
+    "paragraphs": [
+     "Emma Lindholm atiende el mostrador de la Logia de Ventoro, la casa principal de los Cazadores. Conoce por su nombre a cada Cazador que está en el puerto, lo que cada uno le debe a la Logia y cuáles mienten al respecto.",
+     "Es semielfa, rubia y de ojos azules, y tan hermosa que los Bronce nuevos se olvidan de lo que venían a preguntar. Nunca ha tenido que levantar la voz en el mostrador."
+    ]
+   },
+   {
+    "title": "Cazadora por derecho propio",
+    "paragraphs": [
+     "Emma es Cazadora de Plata, trigésima entre los Plata. Cuatro meses al año le deja el mostrador a otro y toma contratos, casi todos dentro de Ventoro, y luego vuelve al mostrador como si nunca se hubiera ido."
+    ]
+   },
+   {
+    "title": "Amigas",
+    "paragraphs": [
+     "Es muy amiga de Lucy Grant, de las Alas Doradas y del Karnivool, y en el mostrador ya saben que cuando llegan juntas, se van juntas."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Emma, la del mostrador de la Logia, sabe lo que debes antes que tú. También sabe cuándo olvidarlo.” (un Plata de Ventoro)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Nombre, rango y qué rompiste. En ese orden.",
+   "by": "Emma Lindholm, en el mostrador"
+  }
+ },
+ "andy-lodge-clerk": {
+  "title": "Andy",
+  "subtitle": "El escribiente nuevo del mostrador de la Logia",
+  "summary": "El escribiente más nuevo de la Logia de Ventoro, que atiende el mostrador cuando Emma Lindholm sale a un contrato, y que quiere ser Cazador más que nada en el mundo.",
+  "facts": [
+   [
+    "Puesto",
+    "Mostrador, Logia de Ventoro"
+   ],
+   [
+    "Desde",
+    "Okram del 175 EC"
+   ],
+   [
+    "¿Cazador?",
+    "Todavía no"
+   ],
+   [
+    "Quiere",
+    "Un hierro"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En el mostrador",
+    "paragraphs": [
+     "Andy es joven, entusiasta y siempre anda un poco sin aliento. Tomó el mostrador de la Logia de Ventoro en Okram del 175 EC, y Emma Lindholm le está enseñando el oficio.",
+     "Ha leído todas las hojas volantes que se han impreso sobre los Cazadores, y les pide a los famosos que se las firmen."
+    ]
+   },
+   {
+    "title": "Todavía no",
+    "paragraphs": [
+     "Andy no es Cazador. Quiere serlo más que nada, y no le alcanza para un hierro, la moneda de aval que un candidato necesita para presentarse a las Pruebas. En la Logia todos lo saben, y hasta ahora nadie le ha dado uno."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "¿Ese es un Sigilo de verdad? ¿Puedo sostenerlo? No lo voy a sostener.",
+   "by": "Andy, en el mostrador"
+  }
  }
 }
