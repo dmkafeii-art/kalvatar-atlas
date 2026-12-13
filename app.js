@@ -576,6 +576,7 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "emma-lindholm": ['folk', "Emma Lindholm smiles at a sunlit terrace in Goldwind, wearing blue and cream with delicate jewelry.", "Emma Lindholm sonríe en una terraza soleada de Ventoro, vestida de azul y crema con delicadas joyas.", "emma-lindholm-portrait-approved-v1", {width:1086, height:1448}],
  "possum": ['folk', "Possum, a young goblin druid, stands in a misty woodland with his wooden right arm and bandaged left arm.", "Possum, un joven druida goblin, se encuentra en un bosque neblinoso con su brazo derecho de madera y el izquierdo vendado.", "possum-portrait-v1", {width:1024, height:1536}],
 
  "rovan-ashkar": ['folk', "Rovan Ashkar leans over a war map at Stormwatch Keep.", "Rovan Ashkar se inclina sobre un mapa de guerra en Stormwatch Keep.", "rovan-ashkar-storm-portrait-v1", {width:1536, height:1919}],

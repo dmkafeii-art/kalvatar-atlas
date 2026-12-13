@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Nova: Emma Lindholm approved portrait
+
+- Kafeii approved the smiling Goldwind terrace portrait as Emma's definitive artwork. Registered under the existing `emma-lindholm` ID with bilingual captions, three WebP assets, and matching EN/ES share previews. No lore changed. Original PNG backed up in Drive. Native 1086 × 1448; no crop or upscale. Browser QA and actual Pages deployment verification pending.
+
 ## 2026-12-13, Flare: door towns and Skystair creatures
 
 - Added nine door-town entries (`stillnote`, `the-wick`, `highbough`, `the-lash`, `bellreef`, `breathcount`, `namesake`, `truce`, `firegate`) and three creatures (`hill-beetle`, `blade-mantis`, `spore-wasp`), EN/ES, lore only. Each door and `eight-doors` now list their towns in `related`.
