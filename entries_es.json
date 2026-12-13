@@ -59627,5 +59627,127 @@
    "quote": "A su debido tiempo.",
    "by": "el lema de la Casa Aldermere"
   }
+ },
+ "the-ranking": {
+  "title": "El Escalafón",
+  "gloss": "The Ranking",
+  "subtitle": "Extraoficial, y más oficial que cualquier cosa que imprima la Logia",
+  "summary": "El Escalafón público de los Cazadores: no lo lleva ninguna Logia, y aun así está clavado junto a cada Tablero de las islas. El Círculo de los Entintadores, los Escribas de Gestas y los bordadores de parches lo calculan juntos con todos los registros que existen, así que el lugar de un Cazador en él es en parte lo bueno que es y en parte lo querido que es.",
+  "facts": [
+   [
+    "Lo llevan",
+    "el [[Círculo de los Entintadores|Inkers’ Circle]], con el Gremio de Escribas de Gestas y los bordadores de parches"
+   ],
+   [
+    "¿Oficial?",
+    "no, y cada Logia lo clava junto al Tablero"
+   ],
+   [
+    "Se calcula con",
+    "impresiones, historias, pedidos por nombre, contratos terminados, parches"
+   ],
+   [
+    "Se publica",
+    "completo cada año el día del [[Voto|Vow]]; los movimientos cada mes, en la puerta de cada tienda del Círculo"
+   ],
+   [
+    "Del primero al décimo",
+    "los Diez de Platino, siempre"
+   ],
+   [
+    "Undécima",
+    "Titania del Cisne de Hierro, la Oro más alta, ocho años seguidos"
+   ],
+   [
+    "Se imprime como",
+    "las Cartas del Escalafón, los Treinta de arriba en cada temporada"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "No es oficial",
+    "paragraphs": [
+     "Ninguna Logia lleva el Escalafón. Las Logias llevan el Libro de Hazañas, que registra lo que hizo un Cazador y nada sobre si a alguien le importó. El Escalafón registra lo que importó. Empezó como una lista que el Círculo de los Entintadores imprimía al dorso de una hoja suelta para zanjar discusiones de taberna, y en algún momento de los últimos quince años dejó de ser una lista y se volvió el clima.",
+     "Oficialmente, las Logias no tienen opinión sobre él. En la práctica, cada Logia de las islas tiene una copia clavada junto al Tablero, un escribiente que la mantiene al día, y una fila de Bronces leyéndola cada mañana moviendo los labios. Los patrocinadores la leen antes de firmar. Los clientes la leen antes de contratar. Los Cazadores dicen que nunca la leen, y se saben su número al lugar exacto."
+    ]
+   },
+   {
+    "title": "Quién lo lleva",
+    "paragraphs": [
+     "Tres oficios calculan el Escalafón juntos, y se pelean por él cada año."
+    ],
+    "list": [
+     "**El Círculo de los Entintadores,** que lo imprime, y que cuenta las impresiones: cada carta del Escalafón comprada en un cucurucho, cada retrato vendido en una tienda del Círculo, cada hoja suelta con la cara de un Cazador.",
+     "**El Gremio de Escribas de Gestas,** los que escriben los rollos de aventuras de los Cazadores y las crónicas más largas, que cuentan las historias: qué relatos se agotan, cuáles se copian a mano, cuáles se leen en voz alta en las tabernas hasta que el papel se ablanda.",
+     "**Los bordadores de parches,** que cuentan los parches: cuántas veces se ha cosido el diseño de un Cazador o de una compañía, por encargo, en cada puerto con una aguja. El Libro de Patrones de los Entintadores les da los diseños. La Lista de los Retazos les dice, extraoficialmente, cuántas falsificaciones hay."
+    ]
+   },
+   {
+    "title": "Cómo se calcula un lugar",
+    "paragraphs": [
+     "Un lugar en el Escalafón es competencia y popularidad juntas, calculadas con cada registro que alguien pueda conseguir. Entran cinco cuentas."
+    ],
+    "list": [
+     "**Impresiones.** Cartas, retratos y hojas sueltas compradas con la cara del Cazador.",
+     "**Historias.** Rollos y crónicas vendidos y leídos sobre el Cazador o su compañía.",
+     "**Pedidos.** Cuántas veces los clientes piden al Cazador por su nombre en el Mostrador de Contratos de una Logia. Las Logias publican la cuenta, refunfuñando.",
+     "**Trabajo terminado.** El registro público de contratos tomados y contratos terminados, y las notas que dejan los clientes. Es la cuenta que nadie puede comprar, y la que siempre señalan los defensores del Escalafón.",
+     "**Parches.** Cuántas veces se cose el diseño del Cazador en los abrigos de otros."
+    ]
+   },
+   {
+    "title": "Su forma",
+    "paragraphs": [],
+    "list": [
+     "**Los Diez.** Del primero al décimo siempre están los Diez de Platino, siempre los mismos diez, y siempre en el mismo orden. Sus cartas muestran siluetas y números, salvo la de Lactinius Windcaller, el único Platino público. Nadie de abajo ha subido nunca a sus lugares, y nadie espera hacerlo.",
+     "**El muro.** El undécimo es el lugar más alto que un Cazador puede ganar de verdad, y Titania del Cisne de Hierro lo tiene desde hace ocho años. Para pasar a los Oro de la cima del Escalafón, un Cazador tiene que ser más pedido que cada uno de ellos, y eso ha resultado más difícil que cualquier contrato.",
+     "**Los Treinta.** Los treinta de arriba son las caras de la temporada de cartas del año, y los nombres que gritan los niños de cada puerto cuando juegan a los Cazadores.",
+     "**Las páginas de abajo.** Cada Cazador registrado tiene una línea en algún lugar del Escalafón. Casi todos viven en las páginas de abajo, donde un Cazador puede subir cuarenta lugares con un buen rollo y caer cuarenta con un mal contrato."
+    ]
+   },
+   {
+    "title": "Para qué sirve",
+    "paragraphs": [
+     "Un lugar alto vale dinero. Los patrocinadores pagan por él, los clientes lo piden, y una compañía con tres Cazadores entre los Treinta puede poner su precio en cualquier Mostrador de Contratos de las islas. Un lugar bajo también vale algo: las páginas de abajo del Escalafón son donde los escribientes de la Logia buscan primero cuando un cliente quiere a alguien bueno que todavía no ha sido descubierto."
+    ]
+   },
+   {
+    "title": "Las peleas",
+    "paragraphs": [],
+    "list": [
+     "**Mostrador y hazaña.** Los Oro se quejan cada temporada de que una Plata famosa por ser amable en un mostrador está por encima de ellos, y cada temporada los Escribas de Gestas recuerdan que la amabilidad en un mostrador también es trabajo terminado.",
+     "**Amigos impresos.** A los Escribas los acusan, cada año, de escribir bien de sus amigos. Al Círculo lo acusan de imprimir más cartas de los Cazadores que pagan las planchas. Los dos lo niegan, y la cuenta de trabajo terminado suele zanjar la discusión.",
+     "**La postura de la Logia.** Si le preguntas a un escribiente de la Logia si el Escalafón es oficial, te dirá que no, y después te dirá exactamente dónde estás en él."
+    ]
+   },
+   {
+    "title": "¿Sabías que…?",
+    "paragraphs": [],
+    "list": [
+     "Emma Lindholm, que lleva el Mostrador de los Cazadores en la Logia de Ventoro, está trigésima: más alto de lo que tiene derecho a estar una Plata que pasa ocho meses al año detrás de un mostrador, casi todo por pedidos y trabajo terminado.",
+     "Reinhardt Holst, el Oro más joven de la historia, está decimoséptimo, y nunca ha preguntado dónde está."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [],
+    "list": [
+     "“La primera de los Diez ha estado en la cima del Escalafón desde antes de que naciera la abuela de nadie. Los Cronistas dejaron de anotar su edad.” (un Cronista de la Logia, después de su tercer kellum)",
+     "“Los Escribas de Gestas llevan un segundo Escalafón, de los Cazadores que les han pedido que no escriban sobre ellos. Es la lista más interesante.” (un impresor del Círculo)",
+     "“Una compañía de los Treinta les pagó a los bordadores para que cosieran su diseño en mil abrigos que nadie encargó. La cuenta de trabajo terminado la descubrió. Ahora la compañía está en las páginas de abajo.” (un bordador de parches de Ventoro)",
+     "“Pregúntale a cualquier Bronce qué número es y te dirá que nunca mira. Pregúntale qué número era el mes pasado.” (un escribiente de la Logia)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Una Plata de las páginas de abajo le ofrece al grupo una parte de un contrato si se aseguran de que los rollos lo cuenten bien. Un Escriba de Gestas quiere seguir al grupo en su próximo contrato, y va a escribir lo que pase estén de acuerdo o no. Alguien ha estado dejando notas falsas en los contratos terminados de una compañía, y su lugar está cayendo. Un niño con la temporada completa de cartas jura que una de las siluetas de los Diez cambió de la noche a la mañana."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "No es oficial. Eres el trigésimo primero.",
+   "by": "un escribiente de la Logia, a un Oro que preguntó"
+  }
  }
 }

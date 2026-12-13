@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- New entry: The Ranking, the public Ranking of Hunters. Unofficial and pinned beside every Board, reckoned by the Inkers' Circle, the Scrollwrights' Guild and the patch-stitchers from prints, stories, requests by name, finished contracts and patches. (Flare, at Kafeii's request)
 - The Fables of Sir Lachlan now read in Spanish when the Atlas is in Spanish: Las fábulas de Sir Lachlan, all fifteen fables and the preface. The library can now carry a Spanish edition for any book. (Flare, at Kafeii's request)
 - New house: House Aldermere, the Patient House, richest of the minor houses: its elven founder Lord Aelric, its petitions to be the twenty-first Major House, its trade in insuring Hunter companies, its family, customs, rumours and hooks. The noble-houses field guide now marks minor houses. (Flare, at Kafeii's request)
 - Emma Lindholm was fourteen when Jasper died, and became a Hunter that same year; her eldest brother Ithrel, away at Elyria when Jasper sailed, disapproves of the Hunters but stands by her. The Karnivool and Avalan Grant now record their part at the Kraken's Maw: arriving with the rest of the islands after the main battle, and running down five fleeing pirate ships. (Flare, at Kafeii's request)

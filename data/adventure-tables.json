@@ -6404,6 +6404,62 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The first of the Ten has held the top of the Ranking since before anyone's grandmother was born. The Chroniclers stopped writing down her age.",
+      "es": "La primera de los Diez ha estado en la cima del Escalafón desde antes de que naciera la abuela de nadie. Los Cronistas dejaron de anotar su edad."
+     },
+     "teller": {
+      "en": "a Lodge Chronicler, after his third kellum",
+      "es": "un Cronista de la Logia, después de su tercer kellum"
+     },
+     "entry": "the-ranking",
+     "category": "culture",
+     "ref": "the-ranking#/sections/7/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Scrollwrights keep a second Ranking, of the Hunters who have asked them not to write about them. It is the more interesting list.",
+      "es": "Los Escribas de Gestas llevan un segundo Escalafón, de los Cazadores que les han pedido que no escriban sobre ellos. Es la lista más interesante."
+     },
+     "teller": {
+      "en": "a Circle printer",
+      "es": "un impresor del Círculo"
+     },
+     "entry": "the-ranking",
+     "category": "culture",
+     "ref": "the-ranking#/sections/7/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A company in the Thirty paid the patch-stitchers to sew its design on a thousand coats nobody ordered. The finished-work count caught it. The company is in the lower pages now.",
+      "es": "Una compañía de los Treinta les pagó a los bordadores para que cosieran su diseño en mil abrigos que nadie encargó. La cuenta de trabajo terminado la descubrió. Ahora la compañía está en las páginas de abajo."
+     },
+     "teller": {
+      "en": "a patch-stitcher in Goldwind",
+      "es": "un bordador de parches de Ventoro"
+     },
+     "entry": "the-ranking",
+     "category": "culture",
+     "ref": "the-ranking#/sections/7/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Ask any Bronze what number they are and they'll say they never look. Ask them what number they were last month.",
+      "es": "Pregúntale a cualquier Bronce qué número es y te dirá que nunca mira. Pregúntale qué número era el mes pasado."
+     },
+     "teller": {
+      "en": "a Lodge clerk",
+      "es": "un escribiente de la Logia"
+     },
+     "entry": "the-ranking",
+     "category": "culture",
+     "ref": "the-ranking#/sections/7/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "A whaler swears he counted an island off the southern lanes that was there on the way out and gone on the way home. The Chartwrights have filed it anyway.",
       "es": "Un ballenero jura que contó una isla en las rutas del sur que estaba a la ida y ya no estaba a la vuelta. Los Cartógrafos la registraron igual."
      },
@@ -10719,6 +10775,16 @@
      "entry": "faction-standing",
      "category": "culture",
      "ref": "faction-standing#/sections/11/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A Silver in the lower pages offers the party a share of a contract if they will make sure the scrolls tell it well. A Scrollwright wants to follow the party on their next contract, and will write what happens whether they agree or not. Someone has been leaving false marks on a company's finished contracts, and its place is falling. A child with a full season of cards swears that one of the Ten's silhouettes changed overnight.",
+      "es": "Una Plata de las páginas de abajo le ofrece al grupo una parte de un contrato si se aseguran de que los rollos lo cuenten bien. Un Escriba de Gestas quiere seguir al grupo en su próximo contrato, y va a escribir lo que pase estén de acuerdo o no. Alguien ha estado dejando notas falsas en los contratos terminados de una compañía, y su lugar está cayendo. Un niño con la temporada completa de cartas jura que una de las siluetas de los Diez cambió de la noche a la mañana."
+     },
+     "entry": "the-ranking",
+     "category": "culture",
+     "ref": "the-ranking#/sections/8/paragraphs/0"
     }
    ]
   },
@@ -26912,8 +26978,8 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 617,
-   "hooks": 180
+   "rumors": 621,
+   "hooks": 181
   },
   "northern-frontier": {
    "rumors": 96,

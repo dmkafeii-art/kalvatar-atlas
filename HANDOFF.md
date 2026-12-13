@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Flare: The Ranking
+
+- New `the-ranking` (culture, EN/ES). Introduces the Scrollwrights' Guild (ES: Gremio de Escribas de Gestas), the writers of the Hunters' scrolls and chronicles, as a lesser guild without its own entry yet.
+- Versions: `entries.json?v=126`, data 129, `app.js?v=259`, `pack2.js?v=136`.
+
 ## 2026-12-13, Nova: Emma Lindholm official art confirmed
 
 - Kafeii confirmed that the existing approved portrait, book/balcony scene and songbird/fountain scene remain Emma’s official artwork. Retain `emma-lindholm-portrait-approved-v1`, `emma-lindholm-balcony-approved-v1` and `emma-lindholm-songbird-approved-v1` unchanged.

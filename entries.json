@@ -5509,7 +5509,8 @@
    "inkers-circle",
    "cord-and-bells",
    "eight-doors",
-   "faction-standing"
+   "faction-standing",
+   "the-ranking"
   ],
   "illustration": {
    "src": "assets/powers/hunters-painterly-v1-960.webp",
@@ -35197,7 +35198,8 @@
    "battle-of-the-krakens-maw",
    "great-hunter-crews",
    "most-wanted",
-   "sigil"
+   "sigil",
+   "the-ranking"
   ],
   "illustration": {
    "src": "assets/folk/titania-smoking-shoes-960.webp",
@@ -50198,7 +50200,8 @@
    "ranking-cards",
    "inkers-circle",
    "house-wingate",
-   "cord-and-bells"
+   "cord-and-bells",
+   "the-ranking"
   ],
   "aliases": [
    "company",
@@ -50454,7 +50457,8 @@
    "arbiters",
    "lighthouses",
    "eight-doors",
-   "faction-standing"
+   "faction-standing",
+   "the-ranking"
   ],
   "aliases": [
    "patch",
@@ -51376,7 +51380,8 @@
    "mercantile-congress",
    "crafts-and-guilds",
    "hunter-companies",
-   "faction-standing"
+   "faction-standing",
+   "the-ranking"
   ],
   "aliases": [
    "Inkers",
@@ -51545,7 +51550,8 @@
    "trials-of-ascension",
    "games-and-pastimes",
    "titania-and-the-iron-swan",
-   "banestorm-brothers"
+   "banestorm-brothers",
+   "the-ranking"
   ],
   "aliases": [
    "Ranking card",
@@ -70621,7 +70627,8 @@
    "elyria",
    "battle-of-the-krakens-maw",
    "krakens-maw",
-   "house-aldermere"
+   "house-aldermere",
+   "the-ranking"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",
@@ -72995,6 +73002,152 @@
    "hunter-companies",
    "noble-houses",
    "battle-of-the-krakens-maw"
+  ]
+ },
+ {
+  "id": "the-ranking",
+  "category": "culture",
+  "region": "All regions",
+  "title": "The Ranking",
+  "subtitle": "Unofficial, and more official than anything the Lodge prints",
+  "summary": "The public Ranking of Hunters: not kept by the Lodges, and pinned beside every Board in the islands anyway. The Inkers' Circle, the Scrollwrights and the patch-stitchers reckon it together from every record there is, so that a Hunter's place on it is part how good they are and part how loved.",
+  "facts": [
+   [
+    "Kept by",
+    "the Inkers' Circle, with the Scrollwrights' Guild and the patch-stitchers"
+   ],
+   [
+    "Official?",
+    "no, and every Lodge pins it beside the Board"
+   ],
+   [
+    "Reckoned from",
+    "prints, stories, requests by name, finished contracts, patches"
+   ],
+   [
+    "Posted",
+    "in full each year on the day of the Vow; the moves monthly, on every Circle shop door"
+   ],
+   [
+    "First to tenth",
+    "the Platinum Ten, always"
+   ],
+   [
+    "Eleventh",
+    "Titania of the Iron Swan, the highest Gold, for eight years running"
+   ],
+   [
+    "Printed as",
+    "Ranking cards, the Thirty at the top of every season"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Not official",
+    "paragraphs": [
+     "No Lodge keeps the Ranking. The Lodges keep the Ledger of Deeds, which records what a Hunter did and nothing about whether anybody cared. The Ranking records the caring. It began as a list the Inkers' Circle printed on the back of a broadsheet to settle tavern arguments, and somewhere in the last fifteen years it stopped being a list and became the weather.",
+     "Officially, the Lodges have no opinion of it. In practice every Lodge in the islands has a copy pinned beside the Board, a clerk who keeps it up to date, and a line of Bronzes reading it every morning with their lips moving. Sponsors read it before they sign. Clients read it before they hire. Hunters say they never read it, and know their own number to the place."
+    ]
+   },
+   {
+    "title": "Who keeps it",
+    "paragraphs": [
+     "Three trades reckon the Ranking together, and quarrel over it every year."
+    ],
+    "list": [
+     "**The Inkers' Circle,** who print it, and who count the prints: every Ranking card bought in a twist, every portrait sold in a Circle shop, every broadsheet with a Hunter's face on it.",
+     "**The Scrollwrights' Guild,** the writers of the Hunters' adventure-scrolls and longer chronicles, who count the stories: which tales sell out, which are copied by hand, which are read aloud in taverns until the paper goes soft.",
+     "**The patch-stitchers,** who count the patches: how many times a Hunter's or a company's design has been sewn, by order, in every port with a needle. The Inkers' Pattern-Book gives them the designs. The Patchwork's Roll tells them, unofficially, how many fakes there are."
+    ]
+   },
+   {
+    "title": "How a place is reckoned",
+    "paragraphs": [
+     "A place on the Ranking is competence and popularity together, reckoned from every record anyone can get their hands on. Five counts go into it."
+    ],
+    "list": [
+     "**Prints.** Cards, portraits and broadsheets bought with the Hunter's face on them.",
+     "**Stories.** Scrolls and chronicles sold and read about the Hunter or their company.",
+     "**Requests.** How often clients at a Lodge's Contract Desk ask for the Hunter by name. The Lodges publish the count, grumbling.",
+     "**Finished work.** The public record of contracts taken and contracts finished, and the marks clients leave on them. This is the count nobody can buy, and the one the Ranking's defenders always point to.",
+     "**Patches.** How often the Hunter's design is sewn onto other people's coats."
+    ]
+   },
+   {
+    "title": "The shape of it",
+    "paragraphs": [],
+    "list": [
+     "**The Ten.** First to tenth is always the Platinum Ten, always the same ten, and always in the same order. Their cards show silhouettes and numbers, except for Lactinius Windcaller, the only public Platinum. Nobody below them has ever climbed into their places, and nobody expects to.",
+     "**The wall.** Eleventh is the highest place a Hunter can actually win, and Titania of the Iron Swan has held it for eight years. To climb past the Golds at the top of the Ranking, a Hunter has to be more wanted than every one of them, and that has proved harder than any contract.",
+     "**The Thirty.** The top thirty are the faces of the year's card season, and the names children in every port shout when they play at Hunters.",
+     "**The lower pages.** Every registered Hunter has a line somewhere in the Ranking. Most of them live in the lower pages, where a Hunter can rise forty places on one good scroll and fall forty on one bad contract."
+    ]
+   },
+   {
+    "title": "What it is good for",
+    "paragraphs": [
+     "A high place is worth money. Sponsors pay for it, clients ask for it, and a company with three Hunters in the Thirty can name its price at any Contract Desk in the islands. A low place is worth something too: the Ranking's lower pages are where Lodge clerks look first when a client wants someone good who has not been found yet."
+    ]
+   },
+   {
+    "title": "The quarrels",
+    "paragraphs": [],
+    "list": [
+     "**Desk and deed.** Golds complain every season that a Silver who is famous for being kind at a desk outranks them, and every season the Scrollwrights point out that kindness at a desk is also finished work.",
+     "**Friends in print.** The Scrollwrights are accused, every year, of writing up their friends. The Circle is accused of printing more cards of Hunters who pay for the plates. Both deny it, and the finished-work count usually settles the argument.",
+     "**The Lodge's position.** Asked whether the Ranking is official, a Lodge clerk will say no, and then tell you exactly where you stand on it."
+    ]
+   },
+   {
+    "title": "Did you know?",
+    "paragraphs": [],
+    "list": [
+     "Emma Lindholm, who keeps the Hunters' Desk at the Goldwind Lodge, stands thirtieth: higher than any Silver who spends eight months a year behind a desk has a right to be, almost entirely on requests and finished work.",
+     "Reinhardt Holst, the youngest Gold in history, stands seventeenth, and has never once asked where."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "“The first of the Ten has held the top of the Ranking since before anyone's grandmother was born. The Chroniclers stopped writing down her age.” (a Lodge Chronicler, after his third kellum)",
+     "“The Scrollwrights keep a second Ranking, of the Hunters who have asked them not to write about them. It is the more interesting list.” (a Circle printer)",
+     "“A company in the Thirty paid the patch-stitchers to sew its design on a thousand coats nobody ordered. The finished-work count caught it. The company is in the lower pages now.” (a patch-stitcher in Goldwind)",
+     "“Ask any Bronze what number they are and they'll say they never look. Ask them what number they were last month.” (a Lodge clerk)"
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A Silver in the lower pages offers the party a share of a contract if they will make sure the scrolls tell it well. A Scrollwright wants to follow the party on their next contract, and will write what happens whether they agree or not. Someone has been leaving false marks on a company's finished contracts, and its place is falling. A child with a full season of cards swears that one of the Ten's silhouettes changed overnight."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "It isn't official. You're thirty-first.",
+   "by": "a Lodge clerk, to a Gold who asked"
+  },
+  "source": "Hunters · 175 EC",
+  "aliases": [
+   "Ranking",
+   "Hunter Ranking",
+   "the public Ranking",
+   "Scrollwrights",
+   "Scrollwrights' Guild"
+  ],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "hunters",
+   "ranking-cards",
+   "inkers-circle",
+   "patches",
+   "patchwork",
+   "hunter-companies",
+   "titania-and-the-iron-swan",
+   "emma-lindholm",
+   "reinhardt-holst"
   ]
  }
 ]
