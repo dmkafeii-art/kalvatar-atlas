@@ -20864,6 +20864,21 @@
     ]
    ],
    "ref": "spire-floor#/sections/2/list/1"
+  },
+  {
+   "entry": "skitt-two-bits",
+   "kind": "documented",
+   "text": {
+    "en": "She got her name the way the Tangle gives them out: she will do anything for two Bits, and she has never once done it badly.",
+    "es": "Se ganó el nombre como la Maraña los reparte: hace cualquier cosa por dos Olas, y nunca la ha hecho mal."
+   },
+   "bits": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ref": "skitt-two-bits#/sections/0/paragraphs/1"
   }
  ],
  "pay": [

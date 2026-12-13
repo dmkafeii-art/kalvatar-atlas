@@ -57691,5 +57691,702 @@
    "quote": "Sigue siendo mi brazo.",
    "by": "Possum"
   }
+ },
+ "the-skystair": {
+  "title": "La Escalera del Cielo",
+  "gloss": "The Skystair",
+  "subtitle": "Una escalera de islas que sube del mar, y vuelve a bajar",
+  "summary": "Una vez cada unos veinte años, durante nueve días, una columna de islas flotantes se alza del mar abierto, cada una más alta que la anterior, y luego vuelve a hundirse tan suavemente como llegó. Un solo hombre la ha subido hasta la cima y ha vuelto.",
+  "facts": [
+   [
+    "Qué",
+    "una columna de islas flotantes"
+   ],
+   [
+    "Cada cuánto",
+    "una vez cada unos veinte años"
+   ],
+   [
+    "Cuánto dura",
+    "nueve días, y luego se hunde"
+   ],
+   [
+    "Dónde",
+    "donde le parece, casi siempre más allá de la última carta"
+   ],
+   [
+    "Escalada",
+    "una vez, en el 155 EC, por Augustin Fell"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Lluvia de un cielo despejado",
+    "paragraphs": [
+     "Los marineros que la han visto dicen que al principio la tomaron por mal tiempo: una columna gris de pie sobre el agua, a lo lejos. Luego el sol se pone detrás de ella y la ilumina por dentro, y las islas salen del gris una encima de otra encima de otra, verdes por arriba y oscuras por debajo, cada una arrastrando un velo de agua que cae y nunca llega al mar. Allá arriba llueve de un cielo despejado. La isla más alta sigue dorada mucho después de que el mar de abajo se haya puesto oscuro.",
+     "Y la novena noche vuelve a bajar, sin prisa, y el mar se cierra sobre ella, y no queda nada que diga dónde estuvo."
+    ]
+   },
+   {
+    "title": "Lo que vio el único que subió",
+    "paragraphs": [
+     "Todo lo que las islas saben de las alturas de la Escalera viene de Augustin Fell, que la subió en el 155 EC, y de su libro, *El hombre que subió al cielo*, que ha leído cada niño de las islas."
+    ],
+    "list": [
+     "**Las raíces.** Las raíces de la isla más baja cuelgan hasta el mar, cada una tan gruesa como un mástil, y de ella caen cascadas que se vuelven bruma antes de tocar el agua.",
+     "**El Bosque que Respira,** en las islas bajas: hongos tan altos como faros, una neblina de esporas a la deriva, y cosas del tamaño de colinas moviéndose entre los tallos.",
+     "**Una ciudad blanca** a media escalera: terrazas de jardines, fuentes vacías, agua corriendo por canales a lo largo de cada muro. Nadie vivo la construyó.",
+     "**Las Derivas,** más arriba, donde grandes piedras cuelgan en el aire abierto y giran despacio en la punta de sus cadenas.",
+     "**La Corona,** en lo más alto: una sola isla de hierba y viento, y en ella un único árbol enorme, con las raíces colgando por los bordes como una mano que sostiene una pelota."
+    ]
+   },
+   {
+    "title": "La esquirla",
+    "paragraphs": [
+     "Fell bajó con una sola cosa de la cima: una esquirla de Krysta tan clara como el agua, del tamaño de un puño. Corona su bastón. Le hizo el nombre y la fortuna, y ningún krystalero ha visto jamás otra piedra igual."
+    ]
+   },
+   {
+    "title": "Esperándola",
+    "paragraphs": [
+     "La [[Liga de Exploradores|League of Explorers]] vigila el mar del sur esperando la Escalera, y lleva sus cuentas de cuándo le toca volver a subir. A todas las grandes casas les gustaría saber dónde sale. También a los krystaleros, a la [[Resaca|Undertow]] y a cualquiera que haya leído el libro."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Mi abuelo la vio subir en su tiempo, y juraba que había una luz en lo más alto, al pie del árbol, más clara que el agua.” (una remendadora de redes de Puerto Sur)",
+     "“Un hombre de un bote de la Hermandad le puso el catalejo a la ciudad blanca en el 155, y jura que algo alto caminaba por los jardines.” (una taberna de Puerto Sur)",
+     "“Fell subió con una mujer. Bajó solo. Nunca ha dicho qué pasó, y nunca ha mentido, así que nadie le ha preguntado.” (un escribiente de la Liga)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Alguien en cubierta empieza a vitorear, y se detiene, como si fuera de mala educación.",
+   "by": "el diario de un barco, 155 EC"
+  }
+ },
+ "augustin-fell": {
+  "title": "Augustin Fell",
+  "subtitle": "El hombre que subió al cielo",
+  "summary": "Lord Explorador de la Liga de Exploradores de la Universidad, y el único hombre que ha subido la Escalera del Cielo hasta la cima y ha vuelto a casa. Un niño minero que se volvió leyenda, con una risa famosa, una esquirla de Krysta clara en el bastón y fama de no haber dicho nunca una mentira.",
+  "facts": [
+   [
+    "Cargo",
+    "Lord Explorador de la Liga de Exploradores"
+   ],
+   [
+    "Edad",
+    "cuarenta y ocho"
+   ],
+   [
+    "Conocido por",
+    "subir la Escalera del Cielo, 155 EC"
+   ],
+   [
+    "Su libro",
+    "El hombre que subió al cielo"
+   ],
+   [
+    "Su bastón",
+    "coronado con una esquirla de Krysta clara"
+   ],
+   [
+    "Barco",
+    "la Pregunta Lejana"
+   ],
+   [
+    "Pupilo",
+    "Julian Fell"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El niño minero",
+    "paragraphs": [
+     "A Augustin Fell lo mandaron a una mina a los nueve años, y nunca lo ha escondido. Salió de la oscuridad con las manos marcadas de un niño minero, que todavía no se cubre, y con un hambre de ver el cielo que lo llevó a la [[Universidad|University]], a la Liga de Exploradores y, a los veintiocho años, a la cima de la Escalera del Cielo."
+    ]
+   },
+   {
+    "title": "La subida",
+    "paragraphs": [
+     "En el 155 EC la Escalera subió, y Fell la escaló con su prometida, la cartógrafa de la Liga Iselda Corran. Llegó a la Corona, la isla en la cima del mundo, y bajó solo, con una esquirla de Krysta clara en la mano. Ha contado la historia de la subida mil veces, y la de Iselda nunca. Si le preguntan, solo dice: “No volvió conmigo.”",
+     "*El hombre que subió al cielo* lo volvió el explorador más famoso de las islas. Todos los niños lo han leído."
+    ]
+   },
+   {
+    "title": "El hombre",
+    "paragraphs": [
+     "Ahora está tostado por el sol, con canas en las sienes, una risa que llena un salón y la costumbre de preguntarle su nombre a todo el mundo y recordarlo. La esquirla de Krysta clara está en la cabeza de su bastón, y brilla, apenas, cuando algo lo conmueve.",
+     "Da buena parte de lo que le dejó la esquirla a las familias de los mineros. Crió como pupilo al hijo de Iselda, Julian."
+    ]
+   },
+   {
+    "title": "Ni una mentira",
+    "paragraphs": [
+     "Lo que todo el mundo en las islas sabe de Augustin Fell, además de la Escalera, es que nunca lo han pillado en una mentira. Los tribunales lo han puesto a prueba con magia y han encontrado verdad cada palabra. No dice mucho que no le pregunten."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hazle una pregunta a Fell y te da la respuesta. Hazle la pregunta equivocada y te da la respuesta a esa.” (un erudito de la Liga)",
+     "“Todos los krystaleros de Ventoro le han hecho una oferta por la esquirla del bastón. Él se ríe de todos.” (un aprendiz de krystalero)",
+     "“Todavía sueña con la mina. Los sirvientes de su casa dicen que duerme con una lámpara encendida, todas las noches, a su edad.” (una lavandera de Ventoro)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Yo también lo quise alguna vez. Es lo mejor que tienes.",
+   "by": "Augustin Fell, a una joven Cazadora"
+  }
+ },
+ "julian-fell": {
+  "title": "Julian Fell",
+  "subtitle": "El pupilo del Lord Explorador, que lo mapea todo",
+  "summary": "Veintiún años, cartógrafo de la Liga de Exploradores y pupilo de Augustin Fell, con tinta en todos los dedos y la costumbre de mapear cosas que no hace falta mapear. Su madre fue Iselda Corran, que subió la Escalera del Cielo y no volvió.",
+  "facts": [
+   [
+    "Edad",
+    "veintiuno"
+   ],
+   [
+    "Oficio",
+    "cartógrafo, Liga de Exploradores"
+   ],
+   [
+    "Tutor",
+    "Augustin Fell"
+   ],
+   [
+    "Madre",
+    "Iselda Corran"
+   ],
+   [
+    "Conocido por",
+    "tinta en todos los dedos"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Tinta hasta la muñeca",
+    "paragraphs": [
+     "Julian Fell lo mapea todo. Costas, salones de baile, el camino que hace un mesero entre las mesas, el orden en que se calla un salón. Tiene tinta en todos los dedos y casi siempre una mancha en la mandíbula, y pide perdón, por regla, tres veces.",
+     "No sabe volar y apenas pelea. Solo es valiente cuando hace falta, y hasta ahora siempre ha hecho falta."
+    ]
+   },
+   {
+    "title": "El pupilo",
+    "paragraphs": [
+     "Su madre, la cartógrafa Iselda Corran, subió la Escalera del Cielo con Augustin Fell en el 155 EC, cuando Julian era un bebé en casa de su tía en Ventoro, y no volvió. Fell lo tomó como pupilo y lo crió bien. Julian lo adora."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El muchacho de Fell dibujó un mapa de mi tienda mientras esperaba el cambio, y era mejor que el que tiene el casero.” (un cordelero de Ventoro)",
+     "“Tiene la cara de su madre. Todos en la Liga lo dicen, y luego se callan.” (un escribiente de la Liga)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Perdón. Perdón. De verdad, perdón. ¿Se puede quedar quieta? Estoy dibujando la puerta.",
+   "by": "Julian Fell"
+  }
+ },
+ "iselda-corran": {
+  "title": "Iselda Corran",
+  "subtitle": "La cartógrafa que subió la Escalera del Cielo",
+  "summary": "Cartógrafa de la Liga de Exploradores, prometida de Augustin Fell y madre de Julian Fell. Subió la Escalera del Cielo con Fell en el 155 EC. No volvió con él.",
+  "facts": [
+   [
+    "Oficio",
+    "cartógrafa, Liga de Exploradores"
+   ],
+   [
+    "Prometido",
+    "Augustin Fell"
+   ],
+   [
+    "Hijo",
+    "Julian Fell"
+   ],
+   [
+    "Perdida",
+    "en la Escalera del Cielo, 155 EC"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Graciosa, precisa y valiente",
+    "paragraphs": [
+     "En la Liga todavía hablan de Iselda Corran como se habla de un clima que se extraña. Era graciosa, precisa hasta el ancho de un trazo de pluma, y lo bastante valiente para subir una montaña que nadie había escalado nunca, con un bebé en casa de su hermana en Ventoro y la promesa de volver antes de que aprendiera a caminar."
+    ]
+   },
+   {
+    "title": "Sus mapas",
+    "paragraphs": [
+     "Las cartas de Iselda de las islas más bajas de la Escalera, dibujadas en la subida, son los únicos mapas de la Escalera que alguien ha hecho, aparte de los de Fell. La Liga los guarda bajo vidrio. La última página está sin terminar."
+    ]
+   },
+   {
+    "title": "Lo que se sabe",
+    "paragraphs": [
+     "Subió con Augustin Fell en el 155 EC. Él bajó solo. Nunca ha dicho más que cuatro palabras al respecto: “No volvió conmigo.”"
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Su hermana tuvo una lámpara en la ventana seis años. Luego un invierno la apagó, y nunca dijo por qué.” (una vecina de Ventoro)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Vuelvo antes de que camine. Trázame una línea recta, Gus, y la sigo hasta casa.",
+   "by": "Iselda Corran, en el muelle, 155 EC"
+  }
+ },
+ "skitt-two-bits": {
+  "title": "Skitt Dos-Olas",
+  "gloss": "Skitt Two-Bits",
+  "subtitle": "La Cuadrilla de Dos Olas, rescatistas goblin de la Maraña",
+  "summary": "Una joven goblin rescatista de una madriguera de la Maraña, con un abrigo de Cazador tres tallas más grande, que dirige la Cuadrilla de Dos Olas: cuatro chicos de la madriguera en garraplanas prestadas. No son Cazadores, no tienen patrocinador, no tienen chance, y no piensan rendirse.",
+  "facts": [
+   [
+    "Pueblo",
+    "Goblin"
+   ],
+   [
+    "Hogar",
+    "una madriguera de la Maraña, Ventoro"
+   ],
+   [
+    "Dirige",
+    "la Cuadrilla de Dos Olas"
+   ],
+   [
+    "Monta",
+    "garraplanas prestadas"
+   ],
+   [
+    "Quiere",
+    "un hierro"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Prima",
+    "paragraphs": [
+     "Skitt Dos-Olas le dice primo a cada goblin que conoce, y a casi todo el mundo también. Es joven, ruidosa, segura de todo, y lleva un abrigo de Cazador tres tallas más grande, que encontró y que no piensa explicar.",
+     "Se ganó el nombre como la [[Maraña|Tangle]] los reparte: hace cualquier cosa por dos Olas, y nunca la ha hecho mal."
+    ]
+   },
+   {
+    "title": "La Cuadrilla de Dos Olas",
+    "paragraphs": [
+     "Skitt y cuatro chicos de la madriguera rescatan lo que se puede en los muelles de Ventoro y en cualquier lugar donde se hunda un barco: lo que el mar devuelva, en [[garraplanas|glidetalon]] que piden prestadas y siempre devuelven. No son Cazadores. No tienen patrocinador. Sacan gente del agua tan a menudo como sacan carga, y nunca les han pagado por la gente.",
+     "Lo que Skitt quiere más que el rescate es un hierro, y un lugar en las Pruebas, para ella y para cada chico de la madriguera que venga después."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Cuadrilla de Dos Olas sacó a mi muchacho del Espigón Largo en plena tormenta y luego trató de venderme su sombrero.” (una pescadera del Puerto Bajo)",
+     "“Alguien en la Maraña le hace las apuestas a la Ráfaga. Pregúntale a Skitt quién. Te va a decir que un primo.” (un apostador del Muro de Tiza)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "¡Primo!",
+   "by": "Skitt Dos-Olas, a casi todo el mundo"
+  }
+ },
+ "karnivool": {
+  "title": "El Karnivool",
+  "gloss": "The Karnivool",
+  "subtitle": "Un barco de Cazadores y un espectáculo ambulante",
+  "summary": "El barco de Avalan Grant: una compañía de Cazadores que vende boletos, un espectáculo ambulante que toma contratos y la llegada más ruidosa de cualquier puerto de la costa. Su campana quiere decir que llegó el show.",
+  "facts": [
+   [
+    "Capitán y maestro de ceremonias",
+    "Avalan Grant"
+   ],
+   [
+    "Primer oficial y director",
+    "[[Henry Amigo|Henry Friend]]"
+   ],
+   [
+    "Intendente",
+    "[[Alabuena|Goodwing]]"
+   ],
+   [
+    "La estrella",
+    "Lucy Grant"
+   ],
+   [
+    "Rango",
+    "una compañía de Plata"
+   ],
+   [
+    "Conocido por",
+    "un show en la arena, y su campana"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Dos cosas a la vez",
+    "paragraphs": [
+     "Un boleto para el Karnivool te da un espectáculo. Un contrato te da una tripulación de Cazadores. La compañía ha sido las dos cosas desde antes de lo que nadie a bordo recuerda, y Avalan Grant lleva las dos desde la misma cubierta, como capitán del barco y maestro de ceremonias del show.",
+     "Cuando entra a un puerto toca su campana, y al mediodía todo el muelle lo sabe. Los niños corren por los muelles con los carteles. La tripulación levanta una carpa en la arena, o tiende una lona sobre la cubierta, y esa noche medio pueblo está adentro."
+    ]
+   },
+   {
+    "title": "La compañía",
+    "paragraphs": [],
+    "list": [
+     "**Avalan Grant,** capitán y maestro de ceremonias, un Cazador de Plata que sigue rechazando el Oro.",
+     "**Henry Amigo,** primer oficial y director del show.",
+     "**Alabuena,** el intendente, que mantiene el barco abastecido.",
+     "**Lucy Grant,** la estrella, que al final del show baja del aparejo con unas grandes alas rojas.",
+     "**Traspié,** un malabarista semiorco, y **Bengala,** una tragafuegos semielfa tan famosa por su belleza como por su número.",
+     "**Gibits Binclarg,** un erudito gnomo.",
+     "**Bravata,** el cocinero.",
+     "**Hum,** el diapasón de piedra de acantilado del director de la banda, la reliquia del Coro Hueco, que suena solo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Karnivool vende boletos para sus propios contratos. La primera fila cuesta más, y la primera fila se moja.” (un cartel de Puerto Plata)",
+     "“Hay una hamaca en el castillo de proa del Karnivool donde nadie duerme, y que nadie quita. La tripulación no dice de quién es.” (un aparejador del Karnivool)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "El show debe continuar.",
+   "by": "Avalan Grant, cada noche"
+  }
+ },
+ "hesper-quarrie": {
+  "title": "Hesper Quarrie",
+  "subtitle": "Cronista de la Logia de Ventoro",
+  "summary": "Guardiana del Libro de Hazañas de la Logia de Ventoro desde hace veintidós años: una mujer pequeña y exacta, con tinta hasta el segundo nudillo, que nunca ha escrito mal un nombre y lo considera un logro moral.",
+  "facts": [
+   [
+    "Cargo",
+    "Cronista de la Logia de Ventoro"
+   ],
+   [
+    "Desde hace",
+    "veintidós años"
+   ],
+   [
+    "Guarda",
+    "el Libro de Hazañas, y los cordones de las compañías"
+   ],
+   [
+    "Conocida por",
+    "no escribir nunca mal un nombre"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El Libro",
+    "paragraphs": [
+     "Cada compañía de Ventoro es una línea en el libro de Hesper Quarrie. Ella escribe su nombre, su capitán y sus artículos cuando firma, y cada hazaña que hace después, y le amarra las campanas al cordón en la sala de los colores cuando se las gana, y se las corta cuando asciende.",
+     "En Monedía la fila para su escritorio sale de la sala del Libro y baja por las escaleras. Ella no levanta la vista hasta que llegas."
+    ]
+   },
+   {
+    "title": "La mujer",
+    "paragraphs": [
+     "Es pequeña, exacta y sin prisa, con tinta hasta el segundo nudillo y unos anteojos que se quita para mirar a la gente. Lee todas las hojas volantes de las islas, para saber qué historias son ciertas antes de que lleguen a su escritorio, y cuáles son solo historias."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Quarrie hizo que un capitán de Oro le deletreara su propio nombre tres veces, porque llevaba veinte años escribiéndolo mal.” (un Plata de Ventoro)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Historias preciosas. Ninguna está en mi Libro.",
+   "by": "Hesper Quarrie, Cronista"
+  }
+ },
+ "the-steward": {
+  "title": "El Mayordomo",
+  "gloss": "The Steward",
+  "subtitle": "Lord Ambrose Kettering, que compra historias",
+  "summary": "Lord Ambrose Kettering, al que llaman el Mayordomo: el caballero de gris que administra las compañías de Cazadores de una gran casa, la Estela Dorada antes que ninguna, y que dice que no compra Cazadores, solo sus historias.",
+  "facts": [
+   [
+    "Nombre",
+    "Lord Ambrose Kettering"
+   ],
+   [
+    "Le dicen",
+    "el Mayordomo"
+   ],
+   [
+    "Administra",
+    "el contrato de la Estela Dorada, entre otros"
+   ],
+   [
+    "Sirve a",
+    "una gran casa que no nombra"
+   ],
+   [
+    "Colecciona",
+    "la carta de los Entintadores de cada Cazador que ha patrocinado"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El caballero de gris",
+    "paragraphs": [
+     "Lord Ambrose Kettering viste de gris, pide disculpas de maravilla y nadie lo ha oído nunca levantar la voz. Administra las compañías de Cazadores que patrocina una gran casa: sus colores, sus criados, sus barcos y sus contratos. La [[Estela Dorada|Gilded Wake]] es suya. Y también, dicen, varias otras, con otros nombres.",
+     "A qué casa sirve no lo dice, y nadie que lo sepa lo dice por él. En Ventoro eso ya es respuesta."
+    ]
+   },
+   {
+    "title": "La colección",
+    "paragraphs": [
+     "Guarda la carta de los Entintadores de cada Cazador que ha patrocinado, en cajas de palisandro, en orden. Los que le han ido bien están en la primera caja. Quienes han visto la colección dicen que hay una segunda caja, y que no la abre delante de nadie."
+    ]
+   },
+   {
+    "title": "Lo que compra",
+    "paragraphs": [
+     "“Yo no compro Cazadores”, dice, cuando le preguntan. “Compro sus historias.” Una compañía patrocinada recibe sus colores, un barco y una fortuna. Él recibe el nombre de su casa en cada historia que la compañía trae a casa. Nunca ha roto un contrato. Los escribe."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El Mayordomo llegó a la puerta de una compañía de Bronce la mañana después de su primera gran hazaña, antes de que las hojas volantes la imprimieran. Nadie sabe cómo se enteró.” (un Plata de Ventoro)",
+     "“Los colores de Odessa Braith cuestan más que mi barco. Ella no los pagó.” (un capitán de Cazadores en el muelle de la Logia)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Yo no compro Cazadores. Compro sus historias.",
+   "by": "Lord Ambrose Kettering"
+  }
+ },
+ "hooks-end": {
+  "title": "Punta del Anzuelo",
+  "gloss": "Hook's End",
+  "subtitle": "Un pueblo de pescadores en la punta de un anzuelo",
+  "summary": "Un pueblo de la Hermandad de la Salmuera, de cuarenta casas, en la punta de un cabo con forma de anzuelo, a una hora de vela más allá de la boca del golfo de Ventoro, con el puerto dentro de la curva y una espina de roca negra llamada la Púa por fuera.",
+  "facts": [
+   [
+    "Dónde",
+    "la costa del Corazón, más allá de la boca del golfo"
+   ],
+   [
+    "Casas",
+    "unas cuarenta, una capilla, una luz de puerto"
+   ],
+   [
+    "Gremio",
+    "la Hermandad de la Salmuera"
+   ],
+   [
+    "Guardarredes",
+    "Jonah Haws"
+   ],
+   [
+    "Guardiana de la luz",
+    "Bettany Quayle"
+   ],
+   [
+    "Fuera del puerto",
+    "la Púa"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El pueblo",
+    "paragraphs": [
+     "Punta del Anzuelo está en la mismísima punta de un cabo que se enrosca como un anzuelo, así que su puerto queda a salvo dentro de la curva y el mar abierto golpea por fuera. Tiene cuarenta casas, una capilla, un espigón de piedra negra y una luz de puerto en la punta que la familia Quayle ha cuidado durante cuatro generaciones.",
+     "En Punta del Anzuelo todo el mundo pesca, o remienda lo que la pesca rompe, o espera a alguien que pesca. El Guardarredes de la [[Hermandad de la Salmuera|Brine Brotherhood]], Jonah Haws, ha enterrado a once hombres de ese puerto y se sabe todos sus nombres."
+    ]
+   },
+   {
+    "title": "La Púa",
+    "paragraphs": [
+     "Fuera del anzuelo, una espina de roca negra sale de los acantilados como la púa de un anzuelo, y el mar rompe blanco sobre su punta con cualquier tiempo. Cada niño de Punta del Anzuelo aprende a leer la luz de la punta antes que las letras, porque la luz es la manera de no chocar con la Púa."
+    ]
+   },
+   {
+    "title": "Las Linternas",
+    "paragraphs": [
+     "Punta del Anzuelo celebra las Linternas de la Unidad la última noche de Okram con todo el pueblo en el espigón, y una taza boca abajo en la ventana de cada casa con un bote todavía en el mar. Es un puerto chico, y enciende muchísimas linternas para su tamaño."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Dicen que Punta del Anzuelo enciende más linternas que Ventoro, por cada bote que ha perdido. Camina el espigón la noche de las Linternas y cuéntalas.” (un pescador del Puerto Bajo)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Sal en los escalones, luz en la punta, y el bote en casa.",
+   "by": "un dicho de Punta del Anzuelo"
+  }
+ },
+ "the-sentinel": {
+  "title": "El Centinela",
+  "gloss": "The Sentinel",
+  "subtitle": "La luz menor de la boca del golfo de Ventoro",
+  "summary": "La menor de las dos luces de la boca del golfo de Ventoro, de la mitad de alto que la de Tholmar: una torre gris sobre una roca, encima de los Muelles del Centinela, que cuida un viejo sordo que no la ha dejado apagarse en sesenta años.",
+  "facts": [
+   [
+    "Dónde",
+    "la boca del golfo de Ventoro, sobre los Muelles del Centinela"
+   ],
+   [
+    "Altura",
+    "la mitad de la luz de Tholmar"
+   ],
+   [
+    "Guardián",
+    "Amos Tarr"
+   ],
+   [
+    "Apagado",
+    "nunca, en su tiempo"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La luz menor",
+    "paragraphs": [
+     "En la boca del golfo hay dos luces, y el Centinela es la pequeña: una torre de piedra gris sobre una roca, de la mitad de alto que la luz de Tholmar al otro lado del agua, con los astilleros y las casas de correo de los Muelles del Centinela apretados debajo. Los capitanes que entran navegan entre las dos."
+    ]
+   },
+   {
+    "title": "Amos Tarr",
+    "paragraphs": [
+     "Su guardián es Amos Tarr, que tiene ochenta años por lo menos, es sordo de un oído y es el hombre más terco de la costa. Lleva sesenta años cuidando el Centinela, y en todo ese tiempo no se ha apagado ni una vez: ni en las tormentas, ni en los inviernos de la Plaga de los que le hablaba su padre, ni la noche en que a la torre le cayó un rayo dos veces.",
+     "Cuando otra luz de la costa se apaga, solo se vuelve a encender con fuego traído de una luz que no se apagó. En esta costa, casi siempre ese fuego sale del Centinela, y Amos Tarr lo entrega él mismo, bajo el juramento del guardián."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El viejo Tarr abre la puerta de la galería antes de que toques. Dice que siente los botes.” (un carpintero de ribera de los Muelles del Centinela)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Repite conmigo. La llama no se apaga.",
+   "by": "Amos Tarr, guardián del Centinela"
+  }
+ },
+ "sable-wren": {
+  "title": "Sable Wren",
+  "subtitle": "La Invicta, del Carrete Rojo",
+  "summary": "La cometista de pelea más famosa de la Colina de las Cometas: la voladora del Carrete Rojo, la escuadra más vieja de la colina, que nunca ha perdido un hilo.",
+  "facts": [
+   [
+    "Le dicen",
+    "la Invicta"
+   ],
+   [
+    "Escuadra",
+    "el Carrete Rojo, Colina de las Cometas"
+   ],
+   [
+    "Su cometa",
+    "Gorranegra, negra con una gorra blanca"
+   ],
+   [
+    "Récord",
+    "nunca ha perdido un hilo"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La Invicta",
+    "paragraphs": [
+     "Sable Wren vuela para el Carrete Rojo, la escuadra más vieja de la [[Colina de las Cometas|Kitehill]], y nunca ha perdido un hilo. Es alta y callada, tostada por cada verano en la colina, y tiene las manos cuadriculadas por los cortes viejos de los hilos vidriados. No sonríe antes de una pelea. Después de una, le da la mano a quien perdió, siempre.",
+     "Su cometa es *Gorranegra*: pequeña, negra, con una gorra blanca, y equilibrada para su propio hilo con tanta finura que nadie más la puede volar bien."
+    ]
+   },
+   {
+    "title": "Cómo lo hace",
+    "paragraphs": [
+     "Medio Ventoro pagaría buenas Mareas por saber cómo Sable Wren nunca ha perdido un hilo. Ella dice que es práctica. La Colina dice que es el hilo. El Carrete Rojo no dice nada."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Sable Wren una vez voló una pelea entera con los ojos cerrados, por una apuesta, y la ganó.” (un corredor del Carrete Rojo)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "No es la cometa. Nunca fue la cometa.",
+   "by": "Sable Wren"
+  }
+ },
+ "ivo-stillwind": {
+  "title": "Ivo Calmaviento",
+  "gloss": "Ivo Stillwind",
+  "subtitle": "La Ráfaga, abucheado cada vez que gana",
+  "summary": "Un cometista de pelea de diecisiete años, de la Maraña, que vuela para una escuadra noble de los anillos, y por eso la Colina de las Cometas lo abuchea cada vez que gana.",
+  "facts": [
+   [
+    "Le dicen",
+    "la Ráfaga"
+   ],
+   [
+    "Edad",
+    "diecisiete"
+   ],
+   [
+    "De",
+    "la Maraña"
+   ],
+   [
+    "Vuela para",
+    "los Cernícalos Altos, una escuadra noble"
+   ],
+   [
+    "Su cometa",
+    "amarilla, con una cola como de cometa"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La Ráfaga",
+    "paragraphs": [
+     "Ivo Calmaviento creció en la [[Maraña|Tangle]], corrió detrás de cometas cortadas en la Colina antes de saber leer, y se volvió el mejor voladador joven que la colina había visto en una generación. Luego una escuadra noble de los anillos, los Cernícalos Altos, le compró los colores, y él tomó el dinero, porque la Maraña es la Maraña.",
+     "Desde entonces la Colina lo abuchea cada vez que gana. Gana muchísimo."
+    ]
+   },
+   {
+    "title": "Su cometa",
+    "paragraphs": [
+     "Vuela una cometa de pelea amarilla y rápida, con una cola como de cometa, y la vuela como la Maraña construye escaleras: por donde haya espacio."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Ráfaga apuesta por sí mismo a través de un primo de la Maraña, en cada pelea. Nadie se lo ha dicho a su escuadra.” (un corredor del Carrete Rojo)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Abucheen todo lo que quieran. Desde allá arriba no los oigo.",
+   "by": "Ivo Calmaviento, a la Colina"
+  }
  }
 }

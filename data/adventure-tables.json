@@ -6348,6 +6348,62 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Ask Fell a question and you get the answer. Ask him the wrong question and you get the answer to that.",
+      "es": "Hazle una pregunta a Fell y te da la respuesta. Hazle la pregunta equivocada y te da la respuesta a esa."
+     },
+     "teller": {
+      "en": "a League scholar",
+      "es": "un erudito de la Liga"
+     },
+     "entry": "augustin-fell",
+     "category": "folk",
+     "ref": "augustin-fell#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Every Krystawright in Goldwind has offered for the shard on his staff. He laughs at all of them.",
+      "es": "Todos los krystaleros de Ventoro le han hecho una oferta por la esquirla del bastón. Él se ríe de todos."
+     },
+     "teller": {
+      "en": "a Krystawright's apprentice",
+      "es": "un aprendiz de krystalero"
+     },
+     "entry": "augustin-fell",
+     "category": "folk",
+     "ref": "augustin-fell#/sections/4/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "He still dreams about the mine. His house servants say he sleeps with a lamp lit, every night, at his age.",
+      "es": "Todavía sueña con la mina. Los sirvientes de su casa dicen que duerme con una lámpara encendida, todas las noches, a su edad."
+     },
+     "teller": {
+      "en": "a Goldwind laundress",
+      "es": "una lavandera de Ventoro"
+     },
+     "entry": "augustin-fell",
+     "category": "folk",
+     "ref": "augustin-fell#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Her sister kept a lamp in the window for six years. Then one winter she put it out, and never said why.",
+      "es": "Su hermana tuvo una lámpara en la ventana seis años. Luego un invierno la apagó, y nunca dijo por qué."
+     },
+     "teller": {
+      "en": "a Goldwind neighbor",
+      "es": "una vecina de Ventoro"
+     },
+     "entry": "iselda-corran",
+     "category": "folk",
+     "ref": "iselda-corran#/sections/3/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "A whaler swears he counted an island off the southern lanes that was there on the way out and gone on the way home. The Chartwrights have filed it anyway.",
       "es": "Un ballenero jura que contó una isla en las rutas del sur que estaba a la ida y ya no estaba a la vuelta. Los Cartógrafos la registraron igual."
      },
@@ -15988,6 +16044,160 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Fell boy drew a map of my shop while he was waiting for his change, and it was better than the one the landlord has.",
+      "es": "El muchacho de Fell dibujó un mapa de mi tienda mientras esperaba el cambio, y era mejor que el que tiene el casero."
+     },
+     "teller": {
+      "en": "a Goldwind chandler",
+      "es": "un cordelero de Ventoro"
+     },
+     "entry": "julian-fell",
+     "category": "folk",
+     "ref": "julian-fell#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "He has his mother's face. Everyone at the League says so, and then they stop talking.",
+      "es": "Tiene la cara de su madre. Todos en la Liga lo dicen, y luego se callan."
+     },
+     "teller": {
+      "en": "a League clerk",
+      "es": "un escribiente de la Liga"
+     },
+     "entry": "julian-fell",
+     "category": "folk",
+     "ref": "julian-fell#/sections/2/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Two-Bit Crew pulled my boy out of the Long Mole in a storm and then tried to sell me his hat.",
+      "es": "La Cuadrilla de Dos Olas sacó a mi muchacho del Espigón Largo en plena tormenta y luego trató de venderme su sombrero."
+     },
+     "teller": {
+      "en": "a Lower Harbor fishwife",
+      "es": "una pescadera del Puerto Bajo"
+     },
+     "entry": "skitt-two-bits",
+     "category": "folk",
+     "ref": "skitt-two-bits#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody in the Tangle places the Gust's bets for him. Ask Skitt who. She'll tell you it's a cousin.",
+      "es": "Alguien en la Maraña le hace las apuestas a la Ráfaga. Pregúntale a Skitt quién. Te va a decir que un primo."
+     },
+     "teller": {
+      "en": "a kite-gambler at the Chalk Wall",
+      "es": "un apostador del Muro de Tiza"
+     },
+     "entry": "skitt-two-bits",
+     "category": "folk",
+     "ref": "skitt-two-bits#/sections/2/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Quarrie made a Gold captain spell his own name for her three times, because he'd been spelling it wrong for twenty years.",
+      "es": "La Quarrie hizo que un capitán de Oro le deletreara su propio nombre tres veces, porque llevaba veinte años escribiéndolo mal."
+     },
+     "teller": {
+      "en": "a Goldwind Silver",
+      "es": "un Plata de Ventoro"
+     },
+     "entry": "hesper-quarrie",
+     "category": "folk",
+     "ref": "hesper-quarrie#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Steward came to a Bronze company's door the morning after their first big deed, before the broadsheets had printed it. Nobody knows how he knew.",
+      "es": "El Mayordomo llegó a la puerta de una compañía de Bronce la mañana después de su primera gran hazaña, antes de que las hojas volantes la imprimieran. Nadie sabe cómo se enteró."
+     },
+     "teller": {
+      "en": "a Goldwind Silver",
+      "es": "un Plata de Ventoro"
+     },
+     "entry": "the-steward",
+     "category": "folk",
+     "ref": "the-steward#/sections/3/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Odessa Braith's colors cost more than my ship. She didn't pay for them.",
+      "es": "Los colores de Odessa Braith cuestan más que mi barco. Ella no los pagó."
+     },
+     "teller": {
+      "en": "a Hunter captain at the Lodge quay",
+      "es": "un capitán de Cazadores en el muelle de la Logia"
+     },
+     "entry": "the-steward",
+     "category": "folk",
+     "ref": "the-steward#/sections/3/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "They say Hook's End lights more lanterns than Goldwind, for every boat it ever lost. Walk the mole on Lanterns night and count them.",
+      "es": "Dicen que Punta del Anzuelo enciende más linternas que Ventoro, por cada bote que ha perdido. Camina el espigón la noche de las Linternas y cuéntalas."
+     },
+     "teller": {
+      "en": "a Lower Harbor fisherman",
+      "es": "un pescador del Puerto Bajo"
+     },
+     "entry": "hooks-end",
+     "category": "place",
+     "ref": "hooks-end#/sections/3/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Old Tarr opens the gallery door before you knock. He says he can feel boats.",
+      "es": "El viejo Tarr abre la puerta de la galería antes de que toques. Dice que siente los botes."
+     },
+     "teller": {
+      "en": "a Sentinel Docks shipwright",
+      "es": "un carpintero de ribera de los Muelles del Centinela"
+     },
+     "entry": "the-sentinel",
+     "category": "place",
+     "ref": "the-sentinel#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Sable Wren once flew a whole fight with her eyes shut, for a bet, and won it.",
+      "es": "Sable Wren una vez voló una pelea entera con los ojos cerrados, por una apuesta, y la ganó."
+     },
+     "teller": {
+      "en": "a runner of the Red Spool",
+      "es": "un corredor del Carrete Rojo"
+     },
+     "entry": "sable-wren",
+     "category": "folk",
+     "ref": "sable-wren#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Gust bets on himself through a cousin in the Tangle, every fight. Nobody's told his loft.",
+      "es": "La Ráfaga apuesta por sí mismo a través de un primo de la Maraña, en cada pelea. Nadie se lo ha dicho a su escuadra."
+     },
+     "teller": {
+      "en": "a runner of the Red Spool",
+      "es": "un corredor del Carrete Rojo"
+     },
+     "entry": "ivo-stillwind",
+     "category": "folk",
+     "ref": "ivo-stillwind#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Tana Sukuun has sold a Dreadmaw to the Heartland. The buyer is a Vol Kaern agent, and the saurian is named after the Vol Kaern tower.",
       "es": "Tana Sukuun le vendió una Mandíbula Terrible al Corazón. El comprador es un agente de los Vol Kaern, y el saurio lleva el nombre de la torre de los Vol Kaern."
      },
@@ -24690,6 +24900,76 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "My grandfather saw it come up in his day, and he swore there was a light at the very top, at the foot of the tree, clearer than water.",
+      "es": "Mi abuelo la vio subir en su tiempo, y juraba que había una luz en lo más alto, al pie del árbol, más clara que el agua."
+     },
+     "teller": {
+      "en": "a Southhaven net-mender",
+      "es": "una remendadora de redes de Puerto Sur"
+     },
+     "entry": "the-skystair",
+     "category": "place",
+     "ref": "the-skystair#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A man on a Brotherhood boat put his glass on the white city in 155, and swears something tall was walking in the gardens.",
+      "es": "Un hombre de un bote de la Hermandad le puso el catalejo a la ciudad blanca en el 155, y jura que algo alto caminaba por los jardines."
+     },
+     "teller": {
+      "en": "a Southhaven tavern",
+      "es": "una taberna de Puerto Sur"
+     },
+     "entry": "the-skystair",
+     "category": "place",
+     "ref": "the-skystair#/sections/4/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Fell went up with a woman. He came down alone. He has never said what happened, and he has never lied, so nobody has asked.",
+      "es": "Fell subió con una mujer. Bajó solo. Nunca ha dicho qué pasó, y nunca ha mentido, así que nadie le ha preguntado."
+     },
+     "teller": {
+      "en": "a League clerk",
+      "es": "un escribiente de la Liga"
+     },
+     "entry": "the-skystair",
+     "category": "place",
+     "ref": "the-skystair#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Karnivool sells tickets to its own contracts. Front row costs extra, and the front row gets wet.",
+      "es": "El Karnivool vende boletos para sus propios contratos. La primera fila cuesta más, y la primera fila se moja."
+     },
+     "teller": {
+      "en": "a Silverport playbill",
+      "es": "un cartel de Puerto Plata"
+     },
+     "entry": "karnivool",
+     "category": "folk",
+     "ref": "karnivool#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There's a hammock in the Karnivool's forecastle nobody sleeps in, and nobody takes down. The crew won't say whose.",
+      "es": "Hay una hamaca en el castillo de proa del Karnivool donde nadie duerme, y que nadie quita. La tripulación no dice de quién es."
+     },
+     "teller": {
+      "en": "a Karnivool rigger",
+      "es": "un aparejador del Karnivool"
+     },
+     "entry": "karnivool",
+     "category": "folk",
+     "ref": "karnivool#/sections/2/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Emri has been seen swimming past the Drowned Colonnade with a bundle of silver on her back. Nobody has asked her what she is carrying.",
       "es": "Vieron a Emri nadando junto a la Columnata Ahogada con un bulto de plata a la espalda. Nadie le ha preguntado qué lleva."
      },
@@ -26440,7 +26720,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 613,
+   "rumors": 617,
    "hooks": 180
   },
   "northern-frontier": {
@@ -26453,7 +26733,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 308,
+   "rumors": 319,
    "hooks": 135,
    "sea": 1,
    "contracts": 5,
@@ -26480,7 +26760,7 @@
    "travel": 1
   },
   "the-sea": {
-   "rumors": 107,
+   "rumors": 112,
    "hooks": 18,
    "sea": 10
   },

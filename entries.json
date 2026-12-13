@@ -41073,7 +41073,8 @@
    "house-wingate",
    "victoria-wingate",
    "lucy-grant",
-   "brag"
+   "brag",
+   "karnivool"
   ],
   "epigraph": {
    "quote": "The show must go on.",
@@ -41147,7 +41148,8 @@
    "great-hunter-crews",
    "hunters",
    "ranking-cards",
-   "inkers-circle"
+   "inkers-circle",
+   "the-steward"
   ],
   "epigraph": {
    "quote": "The beast is dead. The question now is who killed it, and that, my friends, is a question for the printers.",
@@ -52087,7 +52089,9 @@
    "stormcaller-vael",
    "two-moons-and-the-tides",
    "festivals-of-the-frontier",
-   "lanternwrights-guild"
+   "lanternwrights-guild",
+   "the-sentinel",
+   "hooks-end"
   ],
   "aliases": [
    "lighthouse",
@@ -61975,7 +61979,9 @@
    "the-commons",
    "goldwind",
    "inkers-circle",
-   "patches"
+   "patches",
+   "sable-wren",
+   "ivo-stillwind"
   ],
   "aliases": [
    "kite-duels",
@@ -70380,7 +70386,8 @@
    "great-hunter-crews",
    "king-tide",
    "emma-lindholm",
-   "possum"
+   "possum",
+   "karnivool"
   ],
   "source": "Kalvatar Library · 175 EC",
   "translations": {
@@ -70445,7 +70452,8 @@
    "avalan-grant",
    "lucy-grant",
    "gullmarket",
-   "dwarves"
+   "dwarves",
+   "karnivool"
   ],
   "epigraph": {
    "quote": "Eat first. Nobody tells a dwarf a secret on an empty stomach.",
@@ -70684,6 +70692,870 @@
   "epigraph": {
    "quote": "It's still my arm.",
    "by": "Possum"
+  }
+ },
+ {
+  "id": "the-skystair",
+  "title": "The Skystair",
+  "category": "place",
+  "region": "The Sea",
+  "subtitle": "A staircase of islands that climbs out of the sea, and goes back",
+  "summary": "Once in about twenty years, for nine days, a column of floating islands rises out of the open sea, each higher than the last, and then sinks again as gently as it came. One man has climbed it to the top and come home.",
+  "facts": [
+   [
+    "What",
+    "a column of floating islands"
+   ],
+   [
+    "How often",
+    "about once in twenty years"
+   ],
+   [
+    "How long",
+    "nine days, then it sinks"
+   ],
+   [
+    "Where",
+    "wherever it pleases, usually past the last chart"
+   ],
+   [
+    "Climbed",
+    "once, in 155 EC, by Augustin Fell"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Rain out of a clear sky",
+    "paragraphs": [
+     "Sailors who have seen it say they took it for weather at first: a grey column standing on the water, far off. Then the sun goes down behind it and lights it from inside, and the islands come out of the grey one above another above another, green on top and dark beneath, each trailing a veil of falling water that never reaches the sea. It rains up there out of a clear sky. The highest island stays lit gold long after the sea below has gone dark.",
+     "Then, on the ninth night, it goes down again, without hurry, and the sea closes over it, and there is nothing to show where it was."
+    ]
+   },
+   {
+    "title": "What the one climber saw",
+    "paragraphs": [
+     "Everything the islands know about the Skystair's heights comes from Augustin Fell, who climbed it in 155 EC, and from his book, *The Man Who Climbed the Sky*, which every child in the islands has read."
+    ],
+    "list": [
+     "**The roots.** The lowest island's roots hang down to the sea, each as thick as a mast, and waterfalls pour off it that turn to mist before they land.",
+     "**The Breathing Forest,** on the lower islands: mushrooms as tall as lighthouses, a haze of drifting spores, and things moving between the stalks that are the size of hills.",
+     "**A white city** in the middle of the stair: terraces of gardens, empty fountains, water running in channels along every wall. Nobody living built it.",
+     "**The Drifts,** higher up, where great stones hang in the open air and turn slowly at the ends of chains.",
+     "**The Crown,** at the very top: one island of grass and wind, and on it a single enormous tree, its roots hanging over the edges like a hand holding a ball."
+    ]
+   },
+   {
+    "title": "The shard",
+    "paragraphs": [
+     "Fell came down with one thing from the top: a shard of Krysta as clear as water, the size of a fist. It crowns his walking staff. It made his name and his fortune, and no Krystawright has ever seen another stone like it."
+    ]
+   },
+   {
+    "title": "Watching for it",
+    "paragraphs": [
+     "The League of Explorers keeps a watch on the southern sea for the stair, and keeps its sums of when the next rising is due. Every great house would like to know where it comes up. So would the Krystawrights, the Undertow, and anyone who has read the book."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“My grandfather saw it come up in his day, and he swore there was a light at the very top, at the foot of the tree, clearer than water.” (a Southhaven net-mender)",
+     "“A man on a Brotherhood boat put his glass on the white city in 155, and swears something tall was walking in the gardens.” (a Southhaven tavern)",
+     "“Fell went up with a woman. He came down alone. He has never said what happened, and he has never lied, so nobody has asked.” (a League clerk)"
+    ]
+   }
+  ],
+  "related": [
+   "augustin-fell",
+   "iselda-corran",
+   "julian-fell",
+   "krysta",
+   "university",
+   "southhaven"
+  ],
+  "epigraph": {
+   "quote": "Somebody on deck starts to cheer, and stops, as if it would be rude.",
+   "by": "a ship's log, 155 EC"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "augustin-fell",
+  "title": "Augustin Fell",
+  "category": "folk",
+  "region": "All regions",
+  "subtitle": "The Man Who Climbed the Sky",
+  "summary": "Lord-Explorer of the University's League of Explorers, and the only man who has ever climbed the Skystair to the top and come home. A mine-boy who became a legend, with a famous laugh, a shard of clear Krysta on his staff, and a reputation for never having told a lie.",
+  "facts": [
+   [
+    "Office",
+    "Lord-Explorer of the League of Explorers"
+   ],
+   [
+    "Age",
+    "forty-eight"
+   ],
+   [
+    "Known for",
+    "climbing the Skystair, 155 EC"
+   ],
+   [
+    "His book",
+    "The Man Who Climbed the Sky"
+   ],
+   [
+    "His staff",
+    "crowned with a shard of clear Krysta"
+   ],
+   [
+    "Ship",
+    "the Far Question"
+   ],
+   [
+    "Ward",
+    "Julian Fell"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The mine-boy",
+    "paragraphs": [
+     "Augustin Fell was sent down a mine at nine years old, and he has never hidden it. He came up out of the dark with a mine-boy's scarred hands, which he still does not cover, and a hunger to see the sky that took him into the University, the League of Explorers, and at twenty-eight to the top of the Skystair."
+    ]
+   },
+   {
+    "title": "The climb",
+    "paragraphs": [
+     "In 155 EC the Skystair rose, and Fell climbed it with his betrothed, the League cartographer Iselda Corran. He reached the Crown, the island at the top of the world, and came down alone, with a shard of clear Krysta in his hand. He has told the story of the climb a thousand times, and the story of Iselda never. Asked, he says only: “She did not come back with me.”",
+     "*The Man Who Climbed the Sky* made him the most famous explorer in the islands. Every child has read it."
+    ]
+   },
+   {
+    "title": "The man",
+    "paragraphs": [
+     "He is sun-browned now, silver at the temples, with a laugh that fills a room and a way of asking everyone's name and remembering it. The shard of clear Krysta sits in the head of his walking staff, and it glows, faintly, when something moves him.",
+     "He gives a great deal of what the shard earned him to the families of miners. He raised Iselda's son, Julian, as his ward."
+    ]
+   },
+   {
+    "title": "Never a lie",
+    "paragraphs": [
+     "The thing everyone in the islands knows about Augustin Fell, besides the stair, is that he has never been caught in a lie. Courts have tested him with magic and found every word true. He does not say much that he is not asked."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Ask Fell a question and you get the answer. Ask him the wrong question and you get the answer to that.” (a League scholar)",
+     "“Every Krystawright in Goldwind has offered for the shard on his staff. He laughs at all of them.” (a Krystawright's apprentice)",
+     "“He still dreams about the mine. His house servants say he sleeps with a lamp lit, every night, at his age.” (a Goldwind laundress)"
+    ]
+   }
+  ],
+  "related": [
+   "the-skystair",
+   "julian-fell",
+   "iselda-corran",
+   "krysta",
+   "university"
+  ],
+  "epigraph": {
+   "quote": "I wanted it once. It's the best thing about you.",
+   "by": "Augustin Fell, to a young Hunter"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "julian-fell",
+  "title": "Julian Fell",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The Lord-Explorer's ward, who maps everything",
+  "summary": "Twenty-one, a cartographer of the League of Explorers and Augustin Fell's ward, with ink on every finger and a habit of mapping things that do not need mapping. His mother was Iselda Corran, who went up the Skystair and did not come back.",
+  "facts": [
+   [
+    "Age",
+    "twenty-one"
+   ],
+   [
+    "Work",
+    "cartographer, League of Explorers"
+   ],
+   [
+    "Guardian",
+    "Augustin Fell"
+   ],
+   [
+    "Mother",
+    "Iselda Corran"
+   ],
+   [
+    "Known for",
+    "ink on every finger"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Ink to the wrist",
+    "paragraphs": [
+     "Julian Fell maps everything. Coastlines, ballrooms, the route a waiter takes between tables, the order a room goes quiet in. He has ink on every finger and usually a smudge of it on his jaw, and he apologizes, as a rule, three times.",
+     "He cannot fly and barely fights. He is brave only when it counts, and so far it has always counted."
+    ]
+   },
+   {
+    "title": "The ward",
+    "paragraphs": [
+     "His mother, the cartographer Iselda Corran, climbed the Skystair with Augustin Fell in 155 EC, when Julian was a baby in her sister's house in Goldwind, and she did not come back. Fell took him in as his ward and raised him well. Julian adores him."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Fell boy drew a map of my shop while he was waiting for his change, and it was better than the one the landlord has.” (a Goldwind chandler)",
+     "“He has his mother's face. Everyone at the League says so, and then they stop talking.” (a League clerk)"
+    ]
+   }
+  ],
+  "related": [
+   "augustin-fell",
+   "iselda-corran",
+   "the-skystair",
+   "university"
+  ],
+  "epigraph": {
+   "quote": "Sorry. Sorry. I'm so sorry. Could you hold still? I'm drawing the door.",
+   "by": "Julian Fell"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "iselda-corran",
+  "title": "Iselda Corran",
+  "category": "folk",
+  "region": "All regions",
+  "subtitle": "The cartographer who went up the Skystair",
+  "summary": "A cartographer of the League of Explorers, Augustin Fell's betrothed, and the mother of Julian Fell. She climbed the Skystair with Fell in 155 EC. She did not come back with him.",
+  "facts": [
+   [
+    "Work",
+    "cartographer, League of Explorers"
+   ],
+   [
+    "Betrothed",
+    "Augustin Fell"
+   ],
+   [
+    "Son",
+    "Julian Fell"
+   ],
+   [
+    "Lost",
+    "on the Skystair, 155 EC"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Funny, precise and brave",
+    "paragraphs": [
+     "The League still talks about Iselda Corran the way people talk about weather they miss. She was funny, precise to the width of a pen-stroke, and brave enough to go up a mountain nobody had ever climbed, with a baby left in her sister's house in Goldwind and a promise to be back before he could walk."
+    ]
+   },
+   {
+    "title": "Her maps",
+    "paragraphs": [
+     "Iselda's charts of the lowest islands of the Skystair, drawn on the way up, are the only maps of the stair that anyone has ever made, apart from Fell's own. The League keeps them under glass. The last page is unfinished."
+    ]
+   },
+   {
+    "title": "What is known",
+    "paragraphs": [
+     "She climbed with Augustin Fell in 155 EC. He came down alone. He has never said more than five words about it: “She did not come back with me.”"
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Her sister kept a lamp in the window for six years. Then one winter she put it out, and never said why.” (a Goldwind neighbor)"
+    ]
+   }
+  ],
+  "related": [
+   "augustin-fell",
+   "julian-fell",
+   "the-skystair",
+   "university"
+  ],
+  "epigraph": {
+   "quote": "Back before he walks. Draw me a straight line, Gus, and I'll follow it home.",
+   "by": "Iselda Corran, on the quay, 155 EC"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "skitt-two-bits",
+  "title": "Skitt Two-Bits",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The Two-Bit Crew, goblin salvagers of the Tangle",
+  "summary": "A young goblin salvager from a warren in the Tangle, in a Hunter's coat three sizes too big, who leads the Two-Bit Crew: four warren kids on borrowed glidetalons. Not Hunters, no sponsor, no chance, and no intention of quitting.",
+  "facts": [
+   [
+    "People",
+    "Goblin"
+   ],
+   [
+    "Home",
+    "a warren in the Tangle, Goldwind"
+   ],
+   [
+    "Leads",
+    "the Two-Bit Crew"
+   ],
+   [
+    "Rides",
+    "borrowed glidetalons"
+   ],
+   [
+    "Wants",
+    "an iron"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Cousin",
+    "paragraphs": [
+     "Skitt Two-Bits calls every goblin she meets cousin, and most people too. She is young, loud, certain of everything, and wears a Hunter's coat three sizes too big, which she found and will not explain.",
+     "She got her name the way the Tangle gives them out: she will do anything for two Bits, and she has never once done it badly."
+    ]
+   },
+   {
+    "title": "The Two-Bit Crew",
+    "paragraphs": [
+     "Skitt and four warren kids work salvage on the Goldwind waterfront and anywhere else a wreck goes down: whatever the sea gives back, on glidetalons they borrow and always return. They are not Hunters. They have no sponsor. They pull people out of the water as often as they pull cargo, and they have never once been paid for the people.",
+     "What Skitt wants more than salvage is an iron, and a place at the Trials, for herself and every kid in the warren after her."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Two-Bit Crew pulled my boy out of the Long Mole in a storm and then tried to sell me his hat.” (a Lower Harbor fishwife)",
+     "“Somebody in the Tangle places the Gust's bets for him. Ask Skitt who. She'll tell you it's a cousin.” (a kite-gambler at the Chalk Wall)"
+    ]
+   }
+  ],
+  "related": [
+   "goblinoids",
+   "the-tangle",
+   "glidetalon",
+   "trials-of-ascension",
+   "possum"
+  ],
+  "epigraph": {
+   "quote": "Cousin!",
+   "by": "Skitt Two-Bits, to almost everyone"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "karnivool",
+  "title": "The Karnivool",
+  "category": "folk",
+  "region": "The Sea",
+  "subtitle": "A Hunters' ship and a traveling show",
+  "summary": "Avalan Grant's ship: a company of Hunters that sells tickets, a traveling show that takes contracts, and the loudest arrival in any harbor on the coast. Its bell means the show has come.",
+  "facts": [
+   [
+    "Captain and ringmaster",
+    "Avalan Grant"
+   ],
+   [
+    "First mate and director",
+    "Henry Friend"
+   ],
+   [
+    "Quartermaster",
+    "Goodwing"
+   ],
+   [
+    "The star",
+    "Lucy Grant"
+   ],
+   [
+    "Rank",
+    "a Silver company"
+   ],
+   [
+    "Known for",
+    "a show on the sand, and its bell"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Two things at once",
+    "paragraphs": [
+     "A ticket to the Karnivool gets you a show. A contract gets you a Hunters' crew. The company has been both for longer than anyone aboard can remember, and Avalan Grant runs both from the same deck, as captain of the ship and ringmaster of the show.",
+     "When it comes into a harbor it rings its bell, and by noon the whole waterfront knows. Children run the quays with playbills. The crew raises a tent on the sand, or rigs a canvas over the deck, and that night half the town is inside it."
+    ]
+   },
+   {
+    "title": "The company",
+    "paragraphs": [],
+    "list": [
+     "**Avalan Grant,** captain and ringmaster, a Silver Hunter who keeps turning down Gold.",
+     "**Henry Friend,** first mate and the show's director.",
+     "**Goodwing,** the quartermaster, who keeps the ship supplied.",
+     "**Lucy Grant,** the star, who comes down out of the rigging at the end of the show on great red wings.",
+     "**Trip,** a half-orc juggler, and **Flare,** a half-elf fire-breather as famous for her beauty as for her act.",
+     "**Gibits Binclarg,** a gnome scholar.",
+     "**Brag,** the cook.",
+     "**Hum,** the bandmaster's tuning fork of cliff-stone, the relic of the Hollow Chorus, which rings on its own."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Karnivool sells tickets to its own contracts. Front row costs extra, and the front row gets wet.” (a Silverport playbill)",
+     "“There's a hammock in the Karnivool's forecastle nobody sleeps in, and nobody takes down. The crew won't say whose.” (a Karnivool rigger)"
+    ]
+   }
+  ],
+  "related": [
+   "avalan-grant",
+   "lucy-grant",
+   "brag",
+   "hollow-chorus",
+   "great-hunter-crews"
+  ],
+  "epigraph": {
+   "quote": "The show must go on.",
+   "by": "Avalan Grant, every night"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "hesper-quarrie",
+  "title": "Hesper Quarrie",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "Chronicler of the Goldwind Lodge",
+  "summary": "Keeper of the Ledger of Deeds at the Goldwind Lodge for twenty-two years: a small, exact woman with ink to the second knuckle, who has never once spelled a name wrong and considers it a moral achievement.",
+  "facts": [
+   [
+    "Office",
+    "Chronicler of the Goldwind Lodge"
+   ],
+   [
+    "For",
+    "twenty-two years"
+   ],
+   [
+    "Keeps",
+    "the Ledger of Deeds, and the cords of the companies"
+   ],
+   [
+    "Known for",
+    "never misspelling a name"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Ledger",
+    "paragraphs": [
+     "Every company in Goldwind is a line in Hesper Quarrie's book. She writes its name, its captain and its articles when it signs, and every deed it does after, and she ties the bells on its cord in the hall of colors when it earns them, and cuts them off when it rises.",
+     "On Coinsday the line for her desk runs out of the Ledger room and down the stairs. She does not look up until you reach it."
+    ]
+   },
+   {
+    "title": "The woman",
+    "paragraphs": [
+     "She is small, exact and unhurried, with ink to the second knuckle and spectacles she takes off to look at people. She reads every broadsheet in the islands, so that she knows which stories are true before they reach her desk, and which are only stories."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Quarrie made a Gold captain spell his own name for her three times, because he'd been spelling it wrong for twenty years.” (a Goldwind Silver)"
+    ]
+   }
+  ],
+  "related": [
+   "hunters",
+   "hunter-companies",
+   "goldwind",
+   "emma-lindholm"
+  ],
+  "epigraph": {
+   "quote": "Lovely stories. Not one of them is in my Ledger.",
+   "by": "Hesper Quarrie, Chronicler"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "the-steward",
+  "title": "The Steward",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "Lord Ambrose Kettering, who buys stories",
+  "summary": "Lord Ambrose Kettering, called the Steward: the gentleman in grey who manages a great house's Hunter companies, the Gilded Wake first among them, and who says he does not buy Hunters, only their stories.",
+  "facts": [
+   [
+    "Name",
+    "Lord Ambrose Kettering"
+   ],
+   [
+    "Called",
+    "the Steward"
+   ],
+   [
+    "Manages",
+    "the Gilded Wake's contract, among others"
+   ],
+   [
+    "Serves",
+    "a great house he does not name"
+   ],
+   [
+    "Collects",
+    "the Inkers' card of every Hunter he has sponsored"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The gentleman in grey",
+    "paragraphs": [
+     "Lord Ambrose Kettering dresses in grey, apologizes beautifully, and has never been heard to raise his voice. He manages the Hunter companies a great house sponsors: their colors, their retainers, their ships and their contracts. The Gilded Wake is his. So, people say, are several others, under other names.",
+     "Which house he serves he does not say, and nobody who knows will say it for him. In Goldwind that is answer enough."
+    ]
+   },
+   {
+    "title": "The collection",
+    "paragraphs": [
+     "He keeps the Inkers' card of every Hunter he has ever sponsored, in boxes of rosewood, in order. The ones who have done well for him are in the first box. People who have seen the collection say there is a second box, and that he does not open it in company."
+    ]
+   },
+   {
+    "title": "What he buys",
+    "paragraphs": [
+     "“I don't buy Hunters,” he says, when asked. “I buy their stories.” A sponsored company gets its colors, a ship, and a fortune. He gets his house's name in every story it brings home. He has never once broken a contract. He writes them."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Steward came to a Bronze company's door the morning after their first big deed, before the broadsheets had printed it. Nobody knows how he knew.” (a Goldwind Silver)",
+     "“Odessa Braith's colors cost more than my ship. She didn't pay for them.” (a Hunter captain at the Lodge quay)"
+    ]
+   }
+  ],
+  "related": [
+   "odessa-braith",
+   "inkers-circle",
+   "ranking-cards",
+   "goldwind",
+   "hunter-companies"
+  ],
+  "epigraph": {
+   "quote": "I don't buy Hunters. I buy their stories.",
+   "by": "Lord Ambrose Kettering"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "hooks-end",
+  "title": "Hook's End",
+  "category": "place",
+  "region": "Central Heartland",
+  "subtitle": "A fishing village at the tip of a hook",
+  "summary": "A Brine Brotherhood village of forty houses at the tip of a headland shaped like a fishhook, an hour's sail beyond the mouth of Goldwind's gulf, with its harbor inside the curve and a spur of black rock called the Barb outside it.",
+  "facts": [
+   [
+    "Where",
+    "the Heartland coast, beyond the mouth of the gulf"
+   ],
+   [
+    "Houses",
+    "about forty, one chapel, one harbor-light"
+   ],
+   [
+    "Guild",
+    "the Brine Brotherhood"
+   ],
+   [
+    "Net-Warden",
+    "Jonah Haws"
+   ],
+   [
+    "Keeper of the light",
+    "Bettany Quayle"
+   ],
+   [
+    "Outside the harbor",
+    "the Barb"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The village",
+    "paragraphs": [
+     "Hook's End sits at the very tip of a headland that curls round like a fishhook, so that its harbor lies safe inside the curve and the open sea beats on the outside of it. It has forty houses, one chapel, a mole of black stone, and a harbor-light on the point that has been kept by the Quayle family for four generations.",
+     "Everyone in Hook's End fishes, or mends what the fishing breaks, or waits for someone who fishes. The Brotherhood's Net-Warden there, Jonah Haws, has buried eleven men from that harbor and knows all their names."
+    ]
+   },
+   {
+    "title": "The Barb",
+    "paragraphs": [
+     "Outside the hook, a black spur of rock runs out from the cliffs like the barb of a hook, and the sea breaks white over the end of it in any weather. Every child in Hook's End learns to read the light on the point before their letters, because the light is how you keep off the Barb."
+    ]
+   },
+   {
+    "title": "The Lanterns",
+    "paragraphs": [
+     "Hook's End keeps the Lanterns of Unity on the last night of Okram with the whole village on the mole, and a cup turned down in the window of every house with a boat still out. It is a small harbor, and it lights a great many lanterns for its size."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“They say Hook's End lights more lanterns than Goldwind, for every boat it ever lost. Walk the mole on Lanterns night and count them.” (a Lower Harbor fisherman)"
+    ]
+   }
+  ],
+  "related": [
+   "brine-brotherhood",
+   "lighthouses",
+   "okram",
+   "answering-light",
+   "goldwind"
+  ],
+  "epigraph": {
+   "quote": "Salt on the steps, light on the point, and the boat home.",
+   "by": "a Hook's End saying"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "the-sentinel",
+  "title": "The Sentinel",
+  "category": "place",
+  "region": "Central Heartland",
+  "subtitle": "The lesser light at the mouth of Goldwind's gulf",
+  "summary": "The lesser of the two lights at the mouth of Goldwind's gulf, half the height of Tholmar's: a grey tower on a rock above the Sentinel Docks, kept by a deaf old man who has not let it go out in sixty years.",
+  "facts": [
+   [
+    "Where",
+    "the mouth of Goldwind's gulf, above the Sentinel Docks"
+   ],
+   [
+    "Height",
+    "half that of Tholmar's light"
+   ],
+   [
+    "Keeper",
+    "Amos Tarr"
+   ],
+   [
+    "Gone dark",
+    "never, in his time"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The lesser light",
+    "paragraphs": [
+     "Two lights stand at the mouth of the gulf, and the Sentinel is the smaller: a grey stone tower on a rock, half the height of Tholmar's light across the water, with the shipwrights' yards and the post-houses of the Sentinel Docks crowded under it. Captains coming in steer between the two."
+    ]
+   },
+   {
+    "title": "Amos Tarr",
+    "paragraphs": [
+     "Its keeper is Amos Tarr, who is eighty if he is a day, deaf in one ear, and the most stubborn man on the coast. He has kept the Sentinel for sixty years and it has not gone dark once in that time, through storms, through the Plague winters his father told him about, and through one night when the tower was struck by lightning twice.",
+     "When another light on the coast goes out, it is relit only with fire carried from a light that did not. More often than not on this coast, that fire comes from the Sentinel, and Amos Tarr hands it over himself, on the keeper's oath."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Old Tarr opens the gallery door before you knock. He says he can feel boats.” (a Sentinel Docks shipwright)"
+    ]
+   }
+  ],
+  "related": [
+   "goldwind",
+   "lighthouses",
+   "tholmar-the-star-wake",
+   "hooks-end"
+  ],
+  "epigraph": {
+   "quote": "Say it after me. The flame does not go out.",
+   "by": "Amos Tarr, keeper of the Sentinel"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "sable-wren",
+  "title": "Sable Wren",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The Unbeaten, of the Red Spool",
+  "summary": "Kitehill's most famous kite-fighter: the flier of the Red Spool, the oldest loft on the hill, who has never lost a line.",
+  "facts": [
+   [
+    "Called",
+    "the Unbeaten"
+   ],
+   [
+    "Loft",
+    "the Red Spool, Kitehill"
+   ],
+   [
+    "Her kite",
+    "Blackcap, black with a white cap"
+   ],
+   [
+    "Record",
+    "never lost a line"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Unbeaten",
+    "paragraphs": [
+     "Sable Wren flies for the Red Spool, the oldest loft on Kitehill, and she has never lost a line. She is tall and quiet, browned by every summer on the hill, and her hands are crosshatched with the old cuts of glassed lines. She does not smile before a fight. After one, she shakes the loser's hand, every time.",
+     "Her kite is *Blackcap*: small, black, with a white cap, and balanced to her own line so finely that nobody else can fly it well."
+    ]
+   },
+   {
+    "title": "How she does it",
+    "paragraphs": [
+     "Half of Goldwind would pay good Tides to know how Sable Wren has never lost a line. She says it is practice. Kitehill says it is the line. The Red Spool says nothing at all."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Sable Wren once flew a whole fight with her eyes shut, for a bet, and won it.” (a runner of the Red Spool)"
+    ]
+   }
+  ],
+  "related": [
+   "goldwind-kites",
+   "kitehill",
+   "ivo-stillwind"
+  ],
+  "epigraph": {
+   "quote": "It isn't the kite. It was never the kite.",
+   "by": "Sable Wren"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "ivo-stillwind",
+  "title": "Ivo Stillwind",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The Gust, booed every time he wins",
+  "summary": "A seventeen-year-old kite-fighter from the Tangle who flies for a noble loft from the rings, which is why Kitehill boos him every time he wins.",
+  "facts": [
+   [
+    "Called",
+    "the Gust"
+   ],
+   [
+    "Age",
+    "seventeen"
+   ],
+   [
+    "From",
+    "the Tangle"
+   ],
+   [
+    "Flies for",
+    "the High Kestrels, a noble loft"
+   ],
+   [
+    "His kite",
+    "yellow, with a tail like a comet"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Gust",
+    "paragraphs": [
+     "Ivo Stillwind grew up in the Tangle, ran cut kites on Kitehill before he could read, and became the best young flier the hill had seen in a generation. Then a noble loft from the rings, the High Kestrels, bought his colors, and he took the money, because the Tangle is the Tangle.",
+     "Kitehill has booed him every time he has won since. He wins a great deal."
+    ]
+   },
+   {
+    "title": "His kite",
+    "paragraphs": [
+     "He flies a quick yellow fighting kite with a tail like a comet, and he flies it the way the Tangle builds stairs: wherever there is room."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Gust bets on himself through a cousin in the Tangle, every fight. Nobody's told his loft.” (a runner of the Red Spool)"
+    ]
+   }
+  ],
+  "related": [
+   "goldwind-kites",
+   "kitehill",
+   "the-tangle",
+   "sable-wren"
+  ],
+  "epigraph": {
+   "quote": "Boo all you like. I can't hear you from up there.",
+   "by": "Ivo Stillwind, to Kitehill"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
   }
  }
 ]
