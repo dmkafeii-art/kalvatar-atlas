@@ -70505,6 +70505,10 @@
     "Silver, for five years"
    ],
    [
+    "Why a Hunter",
+    "for her brother Jasper, who died at the Kraken's Maw"
+   ],
+   [
     "The Ranking",
     "thirtieth"
    ],
@@ -70545,6 +70549,14 @@
     ]
    },
    {
+    "title": "Jasper's dream",
+    "paragraphs": [
+     "Until she was seventeen, Emma was every inch an Aldermere daughter, and she thought about Hunters the way the upper rings do: useful, loud, a little common, and a little too pleased with themselves. Her brother Jasper, five years older and half-elf like her, thought otherwise. He wanted to be a Hunter, a famous one, and to spend his fame helping people who could not pay for help. He talked about it at every supper until their father stopped answering.",
+     "Jasper sat the Trials in 165 EC and passed. Days later he sailed with the Coalition to the Kraken's Maw, and did not come back. He had been a Hunter for less than a week.",
+     "Emma broke the engagement her family had arranged for her, sat the Trials the next season, and signed aboard the Karnivool, the least noble ship in Goldwind. She has never pretended the dream was hers first. She says she is keeping it for him, and that she means to keep it well. On the night of the Maw, when the names of the dead are said over the water, she says his."
+    ]
+   },
+   {
     "title": "What she knows",
     "paragraphs": [
      "Hunters come to the Hunters' Desk for business, and stay for Emma. Who is in port, who has left without paying, which company is recruiting and why, which contract on the Board is not what it says: she knows, or she knows who does. New Bronzes are told that the fastest way to learn the Lodge is to be polite to Emma Lindholm. Old Golds are told the same thing, and listen."
@@ -70566,7 +70578,7 @@
      "**The Patient House.** For three human generations Aldermere has petitioned the Council to be raised among the Major Houses, the first new house in a century. The petitioner has always been the same man, and he can afford to wait.",
      "**What it does.** Aldermere underwrites ships. It insures the hulls and contracts of Hunter companies and lends against bounties not yet collected, and half the companies in Goldwind owe it something. It also holds the Goldwind agency for Caelvaron's living-wood, the one thread Aelric kept to Elyria.",
      "**Renown.** A house rises on renown, and Aldermere buys it the way great houses buy racing stables: it sponsors Hunters, and keeps their stories.",
-     "**Why the desk.** At seventeen Emma walked out of her own engagement supper, a match the salons say Grand Dame Ottilie Veldane arranged, sat the Trials, and signed aboard the Karnivool. Her family let her go. The salons say they let her stay because a daughter at the Hunters' Desk hears everything. Emma says the salons should mind their own desks."
+     "**Why the desk.** The salons say the house let Emma go because a daughter at the Hunters' Desk hears everything. Emma says the salons should mind their own desks, and that the reason she is a Hunter is buried at the Kraken's Maw."
     ]
    },
    {
@@ -70577,7 +70589,8 @@
     "list": [
      "**Lord Aelric Aldermere,** her father, a high elf more than four hundred years old: unhurried, courteous, and never once wrong about how long anything would take.",
      "**Lady Ingrid Aldermere,** her mother, human, the shipping heiress whose fortune built the house's ledgers.",
-     "**Ithrel Aldermere,** her older brother, a full elf, son of Aelric's first wife, a lady of Rhodaine. He was raised at Elyria and sits at the long table still, his father's voice in the court of Caelvaron. He is the one of her family Emma writes to.",
+     "**Ithrel Aldermere,** her eldest brother, a full elf, son of Aelric's first wife, a lady of Rhodaine. He was raised at Elyria and sits at the long table still, his father's voice in the court of Caelvaron. He is the one of her family Emma writes to.",
+     "**Jasper Aldermere,** her brother, five years older than she, a half-elf, who became a Hunter in 165 EC and died at the Kraken's Maw days later.",
      "**Isolde Aldermere,** her younger sister, a half-elf of nineteen, now the daughter the salons watch."
     ]
    },
@@ -70601,7 +70614,9 @@
    "avalan-grant",
    "hunters-citadel",
    "house-caelvaron",
-   "elyria"
+   "elyria",
+   "battle-of-the-krakens-maw",
+   "krakens-maw"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",

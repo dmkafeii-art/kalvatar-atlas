@@ -57526,6 +57526,10 @@
     "Plata, desde hace cinco años"
    ],
    [
+    "Por qué Cazadora",
+    "por su hermano Jasper, que murió en las Fauces del Kraken"
+   ],
+   [
     "El Escalafón",
     "trigésima"
    ],
@@ -57566,6 +57570,14 @@
     ]
    },
    {
+    "title": "El sueño de Jasper",
+    "paragraphs": [
+     "Hasta los diecisiete, Emma era una hija Aldermere de pies a cabeza, y pensaba en los Cazadores como piensan los anillos altos: útiles, ruidosos, un poco comunes y un poco demasiado satisfechos de sí mismos. Su hermano Jasper, cinco años mayor y semielfo como ella, pensaba otra cosa. Quería ser Cazador, uno famoso, y usar su fama para ayudar a la gente que no podía pagar por ayuda. Lo decía en cada cena, hasta que su padre dejó de contestarle.",
+     "Jasper presentó las Pruebas en el 165 EC y las pasó. Días después zarpó con la Coalición hacia las Fauces del Kraken, y no volvió. Había sido Cazador menos de una semana.",
+     "Emma rompió el compromiso que su familia le había arreglado, presentó las Pruebas la temporada siguiente y se embarcó en el Karnivool, el barco menos noble de Ventoro. Nunca ha fingido que el sueño fuera suyo primero. Dice que lo está cumpliendo por él, y que piensa cumplirlo bien. En la noche de las Fauces, cuando se dicen sobre el agua los nombres de los muertos, ella dice el suyo."
+    ]
+   },
+   {
     "title": "Lo que sabe",
     "paragraphs": [
      "Los Cazadores llegan al Mostrador de los Cazadores por negocios, y se quedan por Emma. Quién está en el puerto, quién se fue sin pagar, qué compañía está reclutando y por qué, qué contrato del Tablero no es lo que dice: ella lo sabe, o sabe quién lo sabe. A los Bronce nuevos les dicen que la manera más rápida de aprenderse la Logia es ser amable con Emma Lindholm. A los Oro viejos les dicen lo mismo, y hacen caso."
@@ -57587,7 +57599,7 @@
      "**La Casa Paciente.** Durante tres generaciones humanas Aldermere le ha pedido al Consejo que la eleve entre las Casas Mayores, la primera casa nueva en un siglo. El que hace la petición siempre ha sido el mismo hombre, y puede darse el lujo de esperar.",
      "**De qué vive.** Aldermere asegura barcos. Asegura los cascos y contratos de las compañías de Cazadores y presta contra recompensas que todavía no se han cobrado, y la mitad de las compañías de Ventoro le deben algo. También lleva la agencia en Ventoro de la madera viva de Caelvaron, el único hilo que Aelric conservó con Elyria.",
      "**Renombre.** Una casa sube por su renombre, y Aldermere lo compra como las grandes casas compran caballerizas de carreras: patrocina Cazadores, y guarda sus historias.",
-     "**Por qué el mostrador.** A los diecisiete Emma se levantó de su propia cena de compromiso, un matrimonio que según los salones arregló la Gran Dama Ottilie Veldane, presentó las Pruebas y se embarcó en el Karnivool. Su familia la dejó ir. Los salones dicen que la dejan quedarse porque una hija en el Mostrador de los Cazadores se entera de todo. Emma dice que los salones deberían ocuparse de sus propios mostradores."
+     "**Por qué el mostrador.** Los salones dicen que la casa dejó ir a Emma porque una hija en el Mostrador de los Cazadores se entera de todo. Emma dice que los salones deberían ocuparse de sus propios mostradores, y que la razón por la que es Cazadora está enterrada en las Fauces del Kraken."
     ]
    },
    {
@@ -57599,6 +57611,7 @@
      "**Lord Aelric Aldermere,** su padre, un alto elfo de más de cuatrocientos años: sin prisa, cortés, y nunca equivocado sobre cuánto iba a tardar algo.",
      "**Lady Ingrid Aldermere,** su madre, humana, la heredera naviera cuya fortuna hizo los libros de la casa.",
      "**Ithrel Aldermere,** su hermano mayor, elfo completo, hijo de la primera esposa de Aelric, una dama de Rhodaine. Se crió en Elyria y todavía se sienta a la mesa larga, como la voz de su padre en la corte de Caelvaron. Es el único de su familia a quien Emma le escribe.",
+     "**Jasper Aldermere,** su hermano, cinco años mayor que ella, semielfo, que se volvió Cazador en el 165 EC y murió en las Fauces del Kraken días después.",
      "**Isolde Aldermere,** su hermana menor, semielfa de diecinueve años, ahora la hija que miran los salones."
     ]
    },
