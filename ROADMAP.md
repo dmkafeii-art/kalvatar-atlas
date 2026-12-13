@@ -27,7 +27,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Look and exploration (Nova)
 
-- **In progress (Nova)** — Cinematic illustration skill: canon-first art direction, optical and anatomical checks, responsive publication standards.
+- **Done (Nova, documentation)** — Cinematic illustration skill: canon-first art direction, optical and anatomical checks, responsive publication standards; see `skills/kalvatar-cinematic-art/SKILL.md`.
 
 - **Done (Nova)** — Published Hyacinth’s three scenes and illustrated the garden chapter of A Midsummer Gala.
 
