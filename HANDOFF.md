@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Nova: visual and artistic audit, round one
+
+- Full registration inventory of 683 public catalog entries in `audits/visual-art-inventory.json`: 527 registered primary illustrations, one gallery-only entry, 155 with no registered own art. Folk: 112 of 142 have primary art; 30 do not. Six portraits inspected at thumbnail/full size and retained; all uninspected art explicitly marked U, not approved.
+- `audits/VISUAL-ART-AUDIT-2026-12-13.md` documents the results and a four-character production queue. Confirmed missing bilingual share pages for Bess Fenwick and Fishbread (food); recommend separate generator/test repair. Existing contain/portrait CSS stays intact. No artwork, canon or application code changed; actual browser and broader binary checks pending.
+
 ## 2026-12-13, Nova: Possum publication prepared
 
 - Kafeii explicitly requests public publication. No existing Possum entry in the current 663 EN/ES entries. The source-limited bilingual draft uses only the approved appearance description, no invented history, class, region or affiliations (All regions is the neutral directory category).
