@@ -209,7 +209,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 32
+   "linkedFrom": 33
   },
   {
    "id": "ironfort",
@@ -3150,8 +3150,8 @@
       "es": "Dónde"
      },
      "value": {
-      "en": "the open sea",
-      "es": "mar abierto"
+      "en": "the [[Coral Kingdoms]], where the Sunlit Courts' reef drops to the Twilight Reaches",
+      "es": "los Reinos de Coral, donde el arrecife de las Cortes Soleadas cae hacia las Profundidades del Ocaso"
      },
      "ref": "drowned-parish#/facts/0"
     }

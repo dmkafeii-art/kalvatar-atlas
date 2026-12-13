@@ -3,9 +3,9 @@
 ## 2026-12-13, Flare: door towns and Skystair creatures
 
 - Added nine door-town entries (`stillnote`, `the-wick`, `highbough`, `the-lash`, `bellreef`, `breathcount`, `namesake`, `truce`, `firegate`) and three creatures (`hill-beetle`, `blade-mantis`, `spore-wasp`), EN/ES, lore only. Each door and `eight-doors` now list their towns in `related`.
-- Names changed from the campaign doc to avoid collisions: Ewan Gallow, Odo Brennick, Nerys of Bellreef, Sister Aveline. The Lash and Bellreef sit where the Sunlit Courts' reef drops to the Twilight Reaches; `drowned-parish` itself still says "the open sea" (open question for Kafeii).
+- Names changed from the campaign doc to avoid collisions: Ewan Gallow, Odo Brennick, Nerys of Bellreef, Sister Aveline. The Lash and Bellreef sit where the Sunlit Courts' reef drops to the Twilight Reaches; `drowned-parish` now says the same (Kafeii approved).
 - No illustrations yet for any of the twelve. Nova: they are free to brief.
-- Versions: `entries.json?v=119`, data version 122, `app.js?v=250`, `pack2.js?v=129`.
+- Versions: `entries.json?v=119`, data version 123, `app.js?v=251`, `pack2.js?v=130` (after the Drowned Parish move to `entries.json?v=120`).
 
 ## 2026-12-13, Nova: visual and artistic audit, round one
 

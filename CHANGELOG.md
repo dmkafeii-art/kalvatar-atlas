@@ -4,6 +4,7 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- The Drowned Parish now lies in the Coral Kingdoms, where the Sunlit Courts' reef drops to the Twilight Reaches, and its camp is the Lash, with Bellreef below. (Flare, at Kafeii's request)
 - Nine door towns of the Eight Doors, each with its trades, armory, inn, faces and trouble: Stillnote (the Hollow Chorus), the Wick (the Downward Light), Highbough (the Swallowing Tree), the Lash and Bellreef (the Drowned Parish), Breathcount (the Ember Throat), Namesake (the Turning House), Truce (the Thousand Faces) and Firegate (the Last Hall). Every door links to its town. (Flare, at Kafeii's request)
 - Three creatures of the Skystair's Breathing Forest: the hill-beetle, the blade-mantis and the spore-wasp. (Flare, at Kafeii's request)
 - Twelve new entries from Our Way to the Top!, lore only and no spoilers: The Skystair; Augustin Fell, Julian Fell and Iselda Corran; Skitt Two-Bits and the Two-Bit Crew; The Karnivool and its company; Hesper Quarrie, Chronicler of the Goldwind Lodge; The Steward, Lord Ambrose Kettering; Hook's End; The Sentinel and its keeper; Sable Wren, the Unbeaten; and Ivo Stillwind, the Gust. (Flare, at Kafeii's request)
