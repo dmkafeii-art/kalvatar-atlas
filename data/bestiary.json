@@ -14600,6 +14600,345 @@
     "no-kind",
     "no-keeping"
    ]
+  },
+  {
+   "id": "hill-beetle",
+   "name": {
+    "en": "Hill-beetle",
+    "es": "Escarabajo-colina"
+   },
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "kind": {
+    "label": {
+     "en": "Wild giant",
+     "es": "Gigante salvaje"
+    },
+    "ref": "hill-beetle#/facts/0"
+   },
+   "facts": {
+    "Found in": {
+     "label": {
+      "en": "Found in",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the Breathing Forest, on the lower islands of the Skystair",
+      "es": "el Bosque que Respira, en las islas bajas de la Escalera"
+     },
+     "ref": "hill-beetle#/facts/1"
+    },
+    "Size": {
+     "label": {
+      "en": "Size",
+      "es": "Tamaño"
+     },
+     "value": {
+      "en": "a hill, give or take a hill",
+      "es": "una colina, más o menos una colina"
+     },
+     "ref": "hill-beetle#/facts/2"
+    },
+    "Temper": {
+     "label": {
+      "en": "Temper",
+      "es": "Carácter"
+     },
+     "value": {
+      "en": "gentle, until it is not",
+      "es": "manso, hasta que deja de serlo"
+     },
+     "ref": "hill-beetle#/facts/3"
+    }
+   },
+   "habitat": {
+    "facts": [
+     {
+      "label": {
+       "en": "Found in",
+       "es": "Dónde"
+      },
+      "value": {
+       "en": "the Breathing Forest, on the lower islands of the Skystair",
+       "es": "el Bosque que Respira, en las islas bajas de la Escalera"
+      },
+      "ref": "hill-beetle#/facts/1"
+     }
+    ],
+    "places": [
+     "the-skystair"
+    ],
+    "regions": []
+   },
+   "sizes": [],
+   "types": [],
+   "cr": [],
+   "statBlocks": [],
+   "sections": {},
+   "mount": [],
+   "draught": [],
+   "products": [],
+   "tradeGoods": [],
+   "prices": [],
+   "pricesInText": [],
+   "priceNotes": [],
+   "rumors": [
+    {
+     "text": {
+      "en": "A shard of hill-beetle shell is said to be harder than any steel, and lighter. Collectors who have read Fell have been offering money for one since 155 EC.",
+      "es": "Dicen que una astilla de caparazón de escarabajo-colina es más dura que cualquier acero, y más liviana. Los coleccionistas que leyeron a Fell ofrecen dinero por una desde el 155 EC."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "ref": "hill-beetle#/sections/4/list/0"
+    },
+    {
+     "text": {
+      "en": "Some druids hold that the hill-beetles are older than the stair, and that the stair was built around them.",
+      "es": "Algunos druidas sostienen que los escarabajos-colina son más viejos que la escalera, y que la escalera se construyó alrededor de ellos."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "ref": "hill-beetle#/sections/4/list/1"
+    }
+   ],
+   "gaps": [
+    "no-stat-block",
+    "no-keeping"
+   ]
+  },
+  {
+   "id": "blade-mantis",
+   "name": {
+    "en": "Blade-mantis",
+    "es": "Mantis-cuchilla"
+   },
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "kind": {
+    "label": {
+     "en": "Wild hunter",
+     "es": "Cazador salvaje"
+    },
+    "ref": "blade-mantis#/facts/0"
+   },
+   "facts": {
+    "Found in": {
+     "label": {
+      "en": "Found in",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the Breathing Forest, on the lower islands of the Skystair",
+      "es": "el Bosque que Respira, en las islas bajas de la Escalera"
+     },
+     "ref": "blade-mantis#/facts/1"
+    },
+    "Size": {
+     "label": {
+      "en": "Size",
+      "es": "Tamaño"
+     },
+     "value": {
+      "en": "a horse",
+      "es": "un caballo"
+     },
+     "ref": "blade-mantis#/facts/2"
+    },
+    "Hunts": {
+     "label": {
+      "en": "Hunts",
+      "es": "Caza"
+     },
+     "value": {
+      "en": "in pairs",
+      "es": "en parejas"
+     },
+     "ref": "blade-mantis#/facts/3"
+    }
+   },
+   "habitat": {
+    "facts": [
+     {
+      "label": {
+       "en": "Found in",
+       "es": "Dónde"
+      },
+      "value": {
+       "en": "the Breathing Forest, on the lower islands of the Skystair",
+       "es": "el Bosque que Respira, en las islas bajas de la Escalera"
+      },
+      "ref": "blade-mantis#/facts/1"
+     }
+    ],
+    "places": [
+     "the-skystair"
+    ],
+    "regions": []
+   },
+   "sizes": [],
+   "types": [],
+   "cr": [],
+   "statBlocks": [],
+   "sections": {},
+   "mount": [],
+   "draught": [],
+   "products": [],
+   "tradeGoods": [],
+   "prices": [],
+   "pricesInText": [],
+   "priceNotes": [],
+   "rumors": [
+    {
+     "text": {
+      "en": "Blade-mantis forelimbs, if anyone ever brought one down, would make the finest reaping hooks in the world. The Flensers say so, at least.",
+      "es": "Las patas delanteras de una mantis-cuchilla, si alguien llegara a derribar una, harían las mejores hoces de segar del mundo. Al menos eso dicen los Desolladores."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "ref": "blade-mantis#/sections/3/list/0"
+    },
+    {
+     "text": {
+      "en": "The spore-wasps are said to follow blade-mantises, and to feed on what they leave.",
+      "es": "Dicen que las avispas de espora siguen a las mantis-cuchilla, y se alimentan de lo que dejan."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "ref": "blade-mantis#/sections/3/list/1"
+    }
+   ],
+   "gaps": [
+    "no-stat-block",
+    "no-keeping"
+   ]
+  },
+  {
+   "id": "spore-wasp",
+   "name": {
+    "en": "Spore-wasp",
+    "es": "Avispa de espora"
+   },
+   "region": {
+    "en": "The Sea",
+    "es": "El mar",
+    "id": null
+   },
+   "kind": {
+    "label": {
+     "en": "Wild swarm",
+     "es": "Enjambre salvaje"
+    },
+    "ref": "spore-wasp#/facts/0"
+   },
+   "facts": {
+    "Found in": {
+     "label": {
+      "en": "Found in",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the Breathing Forest, on the lower islands of the Skystair",
+      "es": "el Bosque que Respira, en las islas bajas de la Escalera"
+     },
+     "ref": "spore-wasp#/facts/1"
+    },
+    "Size": {
+     "label": {
+      "en": "Size",
+      "es": "Tamaño"
+     },
+     "value": {
+      "en": "a thumb; a swarm, a room",
+      "es": "un pulgar; un enjambre, un cuarto"
+     },
+     "ref": "spore-wasp#/facts/2"
+    },
+    "Danger": {
+     "label": {
+      "en": "Danger",
+      "es": "Peligro"
+     },
+     "value": {
+      "en": "the sting, and the cloud",
+      "es": "la picadura, y la nube"
+     },
+     "ref": "spore-wasp#/facts/3"
+    }
+   },
+   "habitat": {
+    "facts": [
+     {
+      "label": {
+       "en": "Found in",
+       "es": "Dónde"
+      },
+      "value": {
+       "en": "the Breathing Forest, on the lower islands of the Skystair",
+       "es": "el Bosque que Respira, en las islas bajas de la Escalera"
+      },
+      "ref": "spore-wasp#/facts/1"
+     }
+    ],
+    "places": [
+     "the-skystair"
+    ],
+    "regions": []
+   },
+   "sizes": [],
+   "types": [],
+   "cr": [],
+   "statBlocks": [],
+   "sections": {},
+   "mount": [],
+   "draught": [],
+   "products": [],
+   "tradeGoods": [],
+   "prices": [],
+   "pricesInText": [],
+   "priceNotes": [],
+   "rumors": [
+    {
+     "text": {
+      "en": "Spore-wasp honey, if they make any, is said to taste like a summer evening and to let you sleep without dreams.",
+      "es": "Dicen que la miel de avispa de espora, si es que la hacen, sabe a una tarde de verano y deja dormir sin sueños."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "ref": "spore-wasp#/sections/3/list/0"
+    },
+    {
+     "text": {
+      "en": "The Gullmarket sells jars of 'Skystair gold dust' every twenty years. None of it has ever been to the Skystair.",
+      "es": "El Mercado de las Gaviotas vende frascos de «polvo de oro de la Escalera» cada veinte años. Nada de eso ha estado nunca en la Escalera."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "ref": "spore-wasp#/sections/3/list/1"
+    }
+   ],
+   "gaps": [
+    "no-stat-block",
+    "no-keeping"
+   ]
   }
  ],
  "audit": {
@@ -14850,6 +15189,30 @@
    },
    {
     "creature": "common-beasts",
+    "gap": "no-keeping"
+   },
+   {
+    "creature": "hill-beetle",
+    "gap": "no-stat-block"
+   },
+   {
+    "creature": "hill-beetle",
+    "gap": "no-keeping"
+   },
+   {
+    "creature": "blade-mantis",
+    "gap": "no-stat-block"
+   },
+   {
+    "creature": "blade-mantis",
+    "gap": "no-keeping"
+   },
+   {
+    "creature": "spore-wasp",
+    "gap": "no-stat-block"
+   },
+   {
+    "creature": "spore-wasp",
     "gap": "no-keeping"
    }
   ],

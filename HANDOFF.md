@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Flare: door towns and Skystair creatures
+
+- Added nine door-town entries (`stillnote`, `the-wick`, `highbough`, `the-lash`, `bellreef`, `breathcount`, `namesake`, `truce`, `firegate`) and three creatures (`hill-beetle`, `blade-mantis`, `spore-wasp`), EN/ES, lore only. Each door and `eight-doors` now list their towns in `related`.
+- Names changed from the campaign doc to avoid collisions: Ewan Gallow, Odo Brennick, Nerys of Bellreef, Sister Aveline. The Lash and Bellreef sit where the Sunlit Courts' reef drops to the Twilight Reaches; `drowned-parish` itself still says "the open sea" (open question for Kafeii).
+- No illustrations yet for any of the twelve. Nova: they are free to brief.
+- Versions: `entries.json?v=119`, data version 122, `app.js?v=250`, `pack2.js?v=129`.
+
 ## 2026-12-13, Nova: visual and artistic audit, round one
 
 - Full registration inventory of 683 public catalog entries in `audits/visual-art-inventory.json`: 527 registered primary illustrations, one gallery-only entry, 155 with no registered own art. Folk: 112 of 142 have primary art; 30 do not. Six portraits inspected at thumbnail/full size and retained; all uninspected art explicitly marked U, not approved.

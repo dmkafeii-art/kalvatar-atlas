@@ -24970,6 +24970,90 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "A shard of hill-beetle shell is said to be harder than any steel, and lighter. Collectors who have read Fell have been offering money for one since 155 EC.",
+      "es": "Dicen que una astilla de caparazón de escarabajo-colina es más dura que cualquier acero, y más liviana. Los coleccionistas que leyeron a Fell ofrecen dinero por una desde el 155 EC."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "entry": "hill-beetle",
+     "category": "creature",
+     "ref": "hill-beetle#/sections/4/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Some druids hold that the hill-beetles are older than the stair, and that the stair was built around them.",
+      "es": "Algunos druidas sostienen que los escarabajos-colina son más viejos que la escalera, y que la escalera se construyó alrededor de ellos."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "entry": "hill-beetle",
+     "category": "creature",
+     "ref": "hill-beetle#/sections/4/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Blade-mantis forelimbs, if anyone ever brought one down, would make the finest reaping hooks in the world. The Flensers say so, at least.",
+      "es": "Las patas delanteras de una mantis-cuchilla, si alguien llegara a derribar una, harían las mejores hoces de segar del mundo. Al menos eso dicen los Desolladores."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "entry": "blade-mantis",
+     "category": "creature",
+     "ref": "blade-mantis#/sections/3/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The spore-wasps are said to follow blade-mantises, and to feed on what they leave.",
+      "es": "Dicen que las avispas de espora siguen a las mantis-cuchilla, y se alimentan de lo que dejan."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "entry": "blade-mantis",
+     "category": "creature",
+     "ref": "blade-mantis#/sections/3/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Spore-wasp honey, if they make any, is said to taste like a summer evening and to let you sleep without dreams.",
+      "es": "Dicen que la miel de avispa de espora, si es que la hacen, sabe a una tarde de verano y deja dormir sin sueños."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "entry": "spore-wasp",
+     "category": "creature",
+     "ref": "spore-wasp#/sections/3/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Gullmarket sells jars of 'Skystair gold dust' every twenty years. None of it has ever been to the Skystair.",
+      "es": "El Mercado de las Gaviotas vende frascos de «polvo de oro de la Escalera» cada veinte años. Nada de eso ha estado nunca en la Escalera."
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "entry": "spore-wasp",
+     "category": "creature",
+     "ref": "spore-wasp#/sections/3/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Emri has been seen swimming past the Drowned Colonnade with a bundle of silver on her back. Nobody has asked her what she is carrying.",
       "es": "Vieron a Emri nadando junto a la Columnata Ahogada con un bulto de plata a la espalda. Nadie le ha preguntado qué lleva."
      },
@@ -26760,7 +26844,7 @@
    "travel": 1
   },
   "the-sea": {
-   "rumors": 112,
+   "rumors": 118,
    "hooks": 18,
    "sea": 10
   },

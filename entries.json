@@ -67034,7 +67034,16 @@
    "great-hunter-crews",
    "inkers-circle",
    "ranking-cards",
-   "council"
+   "council",
+   "stillnote",
+   "the-wick",
+   "highbough",
+   "the-lash",
+   "bellreef",
+   "breathcount",
+   "namesake",
+   "truce",
+   "firegate"
   ],
   "aliases": [
    "Eight Doors",
@@ -67123,7 +67132,8 @@
    "singing-cliffs",
    "highspire",
    "badron-queen-of-feathers",
-   "great-hunter-crews"
+   "great-hunter-crews",
+   "stillnote"
   ],
   "translations": {
    "es": "complete"
@@ -67205,7 +67215,8 @@
   ],
   "related": [
    "eight-doors",
-   "greyhaven"
+   "greyhaven",
+   "the-wick"
   ],
   "translations": {
    "es": "complete"
@@ -67289,7 +67300,8 @@
    "eight-doors",
    "southern-wilds",
    "momumba-lord-of-apes",
-   "orka"
+   "orka",
+   "highbough"
   ],
   "translations": {
    "es": "complete"
@@ -67371,7 +67383,9 @@
   ],
   "related": [
    "eight-doors",
-   "exodus-and-the-landing"
+   "exodus-and-the-landing",
+   "the-lash",
+   "bellreef"
   ],
   "translations": {
    "es": "complete"
@@ -67455,7 +67469,8 @@
    "eight-doors",
    "everfall",
    "kakankal-emperor-of-flames",
-   "ash-wardens"
+   "ash-wardens",
+   "breathcount"
   ],
   "translations": {
    "es": "complete"
@@ -67534,7 +67549,8 @@
   "related": [
    "eight-doors",
    "northern-frontier",
-   "warforged"
+   "warforged",
+   "namesake"
   ],
   "translations": {
    "es": "complete"
@@ -67618,7 +67634,8 @@
    "eight-doors",
    "zalkareth",
    "orka",
-   "sacred-flame"
+   "sacred-flame",
+   "truce"
   ],
   "translations": {
    "es": "complete"
@@ -67702,7 +67719,8 @@
    "eight-doors",
    "icy-expanse",
    "rime-ways",
-   "orka"
+   "orka",
+   "firegate"
   ],
   "translations": {
    "es": "complete"
@@ -70771,7 +70789,10 @@
    "julian-fell",
    "krysta",
    "university",
-   "southhaven"
+   "southhaven",
+   "hill-beetle",
+   "blade-mantis",
+   "spore-wasp"
   ],
   "epigraph": {
    "quote": "Somebody on deck starts to cheer, and stops, as if it would be rude.",
@@ -71557,5 +71578,1189 @@
   "translations": {
    "es": "complete"
   }
+ },
+ {
+  "id": "stillnote",
+  "category": "place",
+  "region": "Central Heartland",
+  "title": "Stillnote",
+  "subtitle": "The quiet town under the Singing Cliffs",
+  "summary": "The door town of the Hollow Chorus: the one quiet place on a coast that never stops singing, and the busiest first-timers' town in the islands.",
+  "facts": [
+   [
+    "Door",
+    "the Hollow Chorus"
+   ],
+   [
+    "Where",
+    "under Highspire, in the lee of the Singing Cliffs"
+   ],
+   [
+    "People",
+    "about 1,200; five thousand at a Great Turn"
+   ],
+   [
+    "Land",
+    "House Starborn's"
+   ],
+   [
+    "Armory",
+    "the Weathervane"
+   ],
+   [
+    "Inn",
+    "the Held Breath"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "Round the last headland the wind stops, as if a door had closed. Stillnote sits in the lee of the cliffs: whitewashed houses, a square full of delvers practicing scales, washing hung out without a single sheet moving. Above it all the Singing Cliffs hum, and the whole town hums back without noticing.",
+     "The land is House Starborn's, and so is the rent. The Peg Rats run the first floors, and the Lodge keeps a post by the square."
+    ]
+   },
+   {
+    "title": "What it lives on",
+    "paragraphs": [],
+    "list": [
+     "**First-timers.** Most of the town's money comes from first-timers, and most of its stories from second-timers.",
+     "**Songs.** After every turn the Chorus changes its chords, and Stillnote sells the new songbooks to every musician in Goldwind.",
+     "**Windglass,** humming scraps of glass from the Organ Loft, bought by chime-makers and instrument-makers across the Heartland.",
+     "**Storm-feathers** from the chick's nest. Arrows fletched with them do not drift in the wind, and fletchers pay in gold."
+    ]
+   },
+   {
+    "title": "The trades",
+    "paragraphs": [],
+    "list": [
+     "The Peg Rats: children who grew up on the first floors and will sing you through them for a copper.",
+     "The blind singer, who tunes your voice before you go in, for a copper.",
+     "Three voice-schools, bitter rivals, each teaching delvers to hold a chord while hanging from a cliff by one hand.",
+     "The chord-sellers, with a fresh songbook every turn, and fakes.",
+     "Windglass grinders and chime-makers."
+    ]
+   },
+   {
+    "title": "The Weathervane",
+    "paragraphs": [
+     "Stillnote's armory makes gear for the Chorus and no other door."
+    ],
+    "list": [
+     "**Glide-cloaks** that ride the Organ Loft's updrafts: 15 Anchors.",
+     "**Pipe-hooks,** grapnels shaped to bite inside a wind-pipe: 2 Tides.",
+     "**Ear-wax** in three grades. The best lets you hear a friend's voice but not the gusts: 1 Tide."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The Held Breath, an inn with walls packed with wool so nobody can hear the cliffs at night. First-timers celebrate their first door here, and second-timers tell them what went wrong."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Kit Sparrow,** eleven, boss of the Peg Rats. Knows every shortcut, charges double if you are rude, and has never lost a client.",
+     "**The blind singer,** who never gives a name and never gets a note wrong."
+    ]
+   },
+   {
+    "title": "Trouble in town",
+    "paragraphs": [
+     "The Chorus sang a new note last turn, and nobody has found the door it opens. The chord-sellers have started selling fakes, and a company went down on a fake chord three days ago and has not come up."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Hold the note. Not like that. Again.",
+   "by": "a voice-school mistress of Stillnote"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "hollow-chorus",
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "the-wick",
+  "category": "place",
+  "region": "Northern Frontier",
+  "title": "The Wick",
+  "subtitle": "A ring of boats around a wrong-colored light",
+  "summary": "The door town of the Downward Light: a ring of some 140 boats moored around a lighthouse rock in the fogs off Greyhaven, lashed so close you can walk the whole town without wetting a boot.",
+  "facts": [
+   [
+    "Door",
+    "the Downward Light"
+   ],
+   [
+    "Where",
+    "the fogs off Greyhaven"
+   ],
+   [
+    "People",
+    "about 600, on 140 boats"
+   ],
+   [
+    "Toll",
+    "House Stormweaver's"
+   ],
+   [
+    "Armory",
+    "Lamp and Line"
+   ],
+   [
+    "Inn",
+    "the Turned Beam"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "The Wick comes out of the fog all at once: a ring of boats around a black rock, a lantern on every mast, so that the whole town glows on the water like a wreath. In the middle the lighthouse burns its wrong-colored light down into the sea. Every lantern in the Wick is turned outward, away from it.",
+     "House Stormweaver keeps the rock and takes a toll at the stair, as it does at every light it keeps. Every boat in the ring pays mooring to the Stormweaver harbor-warden."
+    ]
+   },
+   {
+    "title": "What it lives on",
+    "paragraphs": [],
+    "list": [
+     "**Light.** Delvers burn oil like water, and the Wick buys whale-oil by the shipload from the Brine Brotherhood.",
+     "**Moth-silk,** spun from the cocoons of the moths that drink light: a cloth so black it swallows a lamp. Thieves, spies and the Armada pay fortunes for it.",
+     "**Window-glass** from the Window Floors, each pane showing a different sea. Goldwind collectors hang them in dark rooms.",
+     "**Lightskins,** the heart's shed, which glow for a month and sell for a year's wages."
+    ]
+   },
+   {
+    "title": "The trades",
+    "paragraphs": [],
+    "list": [
+     "Lamp-trimmers and oil-sellers, on every third boat.",
+     "The Ropes, the best on the north coast, because they have to be.",
+     "Moth-catchers, who go down with nets and no light at all.",
+     "Fog-pilots, who bring boats in by sound."
+    ]
+   },
+   {
+    "title": "Lamp and Line",
+    "paragraphs": [
+     "The Wick's armory sells light, and ways to keep it."
+    ],
+    "list": [
+     "**Moth-proof lanterns,** shuttered and caged: 8 Anchors.",
+     "**Mirror-bucklers** that throw your light where you point them: 3 Anchors.",
+     "**Glow-chalk** for marking the floors you have lit: 2 Bits a stick."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The Turned Beam, an old whaler run aground on the rock and lit by a hundred candles. The chair nearest the fire is the keeper's, and nobody sits in it."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Ewan Gallow,** chief of the Ropes, who has gone down after more lost companies than anyone alive, and will not talk about the voices.",
+     "**Cass Ombry,** the Stormweaver harbor-warden, who counts every lamp in and every lamp out."
+    ]
+   },
+   {
+    "title": "Trouble in town",
+    "paragraphs": [
+     "Last week the keeper climbed the stair and asked what year it was. When they told him, he wept, and went back down, and the light has burned brighter since. Meanwhile someone is buying moth-silk by the bolt, in coin nobody can trace."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Lamps out. Face the fog. Never face the light.",
+   "by": "the first rule of the Wick"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "downward-light",
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "highbough",
+  "category": "place",
+  "region": "Southern Wilds",
+  "title": "Highbough",
+  "subtitle": "A town in the branches of the Swallowing Tree",
+  "summary": "The door town of the Swallowing Tree: about 1,500 people living three hundred feet up the tree, joined by rope bridges, where the delvers sleep above their door and nobody drops anything twice.",
+  "facts": [
+   [
+    "Door",
+    "the Swallowing Tree"
+   ],
+   [
+    "Where",
+    "three hundred feet up the tree"
+   ],
+   [
+    "People",
+    "about 1,500"
+   ],
+   [
+    "Held by",
+    "the Sap Council"
+   ],
+   [
+    "Armory",
+    "the Grafting Shed"
+   ],
+   [
+    "Inn",
+    "the Long Drop"
+   ],
+   [
+    "Hanging law",
+    "the law of the fruit"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "The lift is a basket on a rope, hauled by a saurian walking a great wheel. It carries you up through the green dark and out into light: a town in the branches, houses built along limbs as wide as streets, rope bridges strung between them like washing lines, glidetalons asleep on the rooftops. Somewhere below, a waterfall pours off the trunk, and its spray rises past you as mist.",
+     "The Sap Council, the guild of the sap-tappers, holds the town, because whoever holds the sap holds the way home. The Flensers keep the door's relic, the Grafting Knife, and drink openly in one tavern nobody else enters."
+    ]
+   },
+   {
+    "title": "What it lives on",
+    "paragraphs": [],
+    "list": [
+     "**Sap.** Smeared on a wall it grows roots until morning. Builders across the Wilds buy it by the jar to raise a bridge overnight, and delvers buy it by the vial to get home.",
+     "**Amber** from the Heartwood, with things caught inside it. Collectors pay by the creature.",
+     "**Graftwood,** the tree's wood, as hard as stone and grown into shape instead of cut.",
+     "**Husks,** the heart's shed, which sprout in any soil. A farmer on dead land will sell his house for one."
+    ]
+   },
+   {
+    "title": "The law of the fruit",
+    "paragraphs": [
+     "Momumba's son lets nothing leave with the tree's fruit, so in Highbough the fruit is never sold, never eaten and never carried. It is the town's one hanging law."
+    ]
+   },
+   {
+    "title": "The Grafting Shed",
+    "paragraphs": [
+     "Highbough's armory grows its weapons rather than forging them."
+    ],
+    "list": [
+     "**Graftwood spears and bows,** grown to the buyer's hand: 10 Anchors, and a month's wait.",
+     "**Sap-belts** of six vials: 5 Tides a vial, the price of the way home.",
+     "**Root-axes,** for cutting a path the tree will close by morning: 2 Anchors."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The Long Drop, an inn on the highest limb in town, with no railings. They say you only fall once."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Nana Orrick,** the oldest sap-tapper, who can tell by the taste of the sap how long until nightfall closes a passage.",
+     "**Jessamy Ruel,** treasurer of the Sap Council, who would sell the tree if anyone could carry it."
+    ]
+   },
+   {
+    "title": "Trouble in town",
+    "paragraphs": [
+     "Last spring the leaves on one side of the tree came out in the colors of the company it swallowed. Their families have come to Highbough and want them cut out of the amber. The Sap Council says the tree keeps what it takes."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Nobody drops anything twice in Highbough.",
+   "by": "a lift-hauler"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "swallowing-tree",
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "the-lash",
+  "category": "place",
+  "region": "The Sea",
+  "title": "The Lash",
+  "subtitle": "The raft-town above the Drowned Parish",
+  "summary": "The surface half of the Drowned Parish's door town: about 800 people on boats lashed together over the drowned town, keepers of the longest lost-and-found ledger in the islands.",
+  "facts": [
+   [
+    "Door",
+    "the Drowned Parish"
+   ],
+   [
+    "Where",
+    "where the Sunlit Courts' reef drops to the Twilight Reaches"
+   ],
+   [
+    "People",
+    "about 800, on lashed boats"
+   ],
+   [
+    "Held by",
+    "the raft-captains, voting by boat"
+   ],
+   [
+    "Below it",
+    "Bellreef"
+   ],
+   [
+    "Inn",
+    "the Steeple Light"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "Boats lashed together into a floating town ride above the Parish and move with the weather. The raft-captains vote by boat. Below them lies Bellreef, the coral town, and the Lash keeps a sea-pact with it: safe water, storm-warning and the right to read the ledger, in return for the first catch of every season and the names of the drowned."
+    ]
+   },
+   {
+    "title": "The ledger",
+    "paragraphs": [
+     "The Lash keeps the longest lost-and-found ledger in the islands, because the sea gives back more than any other door. Families sail from the far islands to read it. The Lash charges nothing to read it, and everything to stay."
+    ]
+   },
+   {
+    "title": "What it lives on",
+    "paragraphs": [],
+    "list": [
+     "**The ledger,** and the families who come to read it.",
+     "**Nacre and pearls,** from the heart's always-wet scales and the Parish's own pearl-beds.",
+     "**Drowned goods:** whatever the town held on the night it sank.",
+     "**The Low Market,** shared with Bellreef at every low tide."
+    ]
+   },
+   {
+    "title": "The trades",
+    "paragraphs": [],
+    "list": [
+     "Divers and salvage-buyers.",
+     "Ledger-clerks.",
+     "The tide-watchers, who ring the warning.",
+     "The chime-changers, who turn Anchors into bells for Bellreef, at a rate that would shame a moneylender."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The Steeple Light, a hulk on the Lash with a window in its floor, looking straight down at the steeple."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Agnes Merriwether,** keeper of the Lash's ledger, who has read every line in it and remembers which families never came."
+    ]
+   },
+   {
+    "title": "Trouble in town",
+    "paragraphs": [
+     "Last month the Parish's bell rang at high tide. Nobody went down. Something came up, and since then Bellreef has stopped ringing its own bells at night."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Read the ledger for nothing. Stay at your own price.",
+   "by": "a sign on the Lash"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "drowned-parish",
+   "eight-doors",
+   "bellreef"
+  ]
+ },
+ {
+  "id": "bellreef",
+  "category": "place",
+  "region": "The Sea",
+  "title": "Bellreef",
+  "subtitle": "The coral town beside the Drowned Parish",
+  "summary": "The only door town under the water: a town of the sea-folk grown from living coral on the sea floor beside the Drowned Parish, where bells hang from every arch and nobody trades in coin.",
+  "facts": [
+   [
+    "Door",
+    "the Drowned Parish"
+   ],
+   [
+    "Where",
+    "forty feet down, beside the Parish"
+   ],
+   [
+    "People",
+    "about 2,000 sea-folk, and a few hundred surface guests"
+   ],
+   [
+    "Speaker",
+    "Nerys of Bellreef"
+   ],
+   [
+    "Money",
+    "sound: bells, music boxes, songs"
+   ],
+   [
+    "Armory",
+    "the Wrap-Smith"
+   ],
+   [
+    "Guests sleep",
+    "in the air-bells"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "Forty feet down, the light turns green and gold, and Bellreef rises out of the reef to meet you: towers of living coral grown into spirals, streets lit by shoals of glowing fish, and bells everywhere, hung from every arch and doorway, ringing softly in the current. Someone swims out to greet you, and she is singing. Beyond the last tower, dark against the brighter water, stand the roofs and steeple of the drowned town, waiting for the tide."
+    ]
+   },
+   {
+    "title": "The rules of the water",
+    "paragraphs": [],
+    "list": [
+     "Greet in song. Any song.",
+     "Bring a gift of sound.",
+     "Show no bare cold iron.",
+     "Keep your word, to the letter."
+    ]
+   },
+   {
+    "title": "The Low Market",
+    "paragraphs": [
+     "At every low tide, when the Parish stands in the air between walls of sea, the merchants of both towns meet at the foot of the standing water. Surface goods are passed in through the wall and sea-goods passed out, hand to hand through the face of the sea itself. The market lasts as long as the tide, and nobody haggles once the bell is ringing."
+    ]
+   },
+   {
+    "title": "Money below",
+    "paragraphs": [
+     "Surface coin means nothing in Bellreef. The town trades in sound: bells, music boxes, a song nobody there has heard. Memory-pearls are its finest goods, and are never sold cheaply. The Grey Fathoms keep an embassy here: a drowned delver can be ransomed back for one day, for a pearl and a song."
+    ]
+   },
+   {
+    "title": "The Wrap-Smith",
+    "paragraphs": [
+     "Iron is an insult in the water, so every blade in Bellreef is wrapped in sharkskin and shell, or made of bronze grown hard in coral."
+    ],
+    "list": [
+     "**Shell-wrapped tridents:** 4 Anchors.",
+     "**Tide-bells,** which ring ten minutes before the tide turns: 3 Anchors, and the most important thing a delver here owns.",
+     "**Sheathing** for your own iron, so you can carry it below without insult: 5 Tides a blade."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The air-bells, glass domes the coral-growers raise on the reef for surface guests: 1 Tide a night, and a song at the door."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Nerys of Bellreef,** the coral town's speaker, who has never forgotten a broken pact, or a kindness.",
+     "The song-traders, the coral-growers who will grow you a house to order, and the air-keepers."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Sing at the door. Any song. We will know if you mean it.",
+   "by": "a Bellreef greeter"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "drowned-parish",
+   "eight-doors",
+   "the-lash",
+   "coral-kingdoms",
+   "grey-fathoms"
+  ]
+ },
+ {
+  "id": "breathcount",
+  "category": "place",
+  "region": "Central Heartland",
+  "title": "Breathcount",
+  "subtitle": "The town that stops when the Emperor breathes in",
+  "summary": "The door town of the Ember Throat: about 2,500 people on the crater rim of Everfall, where every few minutes a bell rings and the whole town goes still while KakanKal breathes in.",
+  "facts": [
+   [
+    "Door",
+    "the Ember Throat"
+   ],
+   [
+    "Where",
+    "the crater rim of Everfall"
+   ],
+   [
+    "People",
+    "about 2,500"
+   ],
+   [
+    "The count",
+    "the Ash Wardens'"
+   ],
+   [
+    "Island",
+    "House Emberheart's"
+   ],
+   [
+    "Forges",
+    "the dwarves of Emberdelf"
+   ],
+   [
+    "Inn",
+    "the In-Breath"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "In Breathcount the bells ring the count. Every few minutes a bell sounds from the Wardens' tower, and the whole town goes still: a smith with his hammer in the air, a woman halfway through a word, a child with one foot off the ground. Under your boots the mountain glows, deep orange in the cracks of the street, and dims. The bell rings again, and the town moves on as if nothing had happened.",
+     "The Ash Wardens keep the stair and say the count. They charge nothing for it, and will not count for anyone they think might wake him. The island is House Emberheart's, and so are the cannon on the rim. The forges belong to the dwarves of Emberdelf, one of the two holds that never fell."
+    ]
+   },
+   {
+    "title": "What it lives on",
+    "paragraphs": [],
+    "list": [
+     "**Forge-work.** Breathcount's smiths work at heats no other forge can reach, and the Heartland's best blades are finished here.",
+     "**Ember-glass,** black glass from the Hanging Forges' floors that holds its heat for days: bed-warmers for the rich, and shields against fire for everyone else.",
+     "**Dwarven marks.** Fittings come up from the fallen forge-hall bearing the marks of its smiths. Emberdelf pays to bring each one home, and the Eternal Tally records it.",
+     "**Ever-cinders,** the heart's shed: cold to the touch, never going out, the warmest gift in the north."
+    ]
+   },
+   {
+    "title": "The trades",
+    "paragraphs": [],
+    "list": [
+     "Count-ringers, the town's bell-ringers, in shifts that never end.",
+     "Heat-runners, porters who carry gear across the hot halls on the out-breath, paid by the breath.",
+     "Cindren glassblowers, working ember-glass on the rim.",
+     "Emberdelf smiths, at the Gate Forge."
+    ]
+   },
+   {
+    "title": "The Gate Forge",
+    "paragraphs": [
+     "Breathcount's armory belongs to Emberdelf."
+    ],
+    "list": [
+     "**Breath-coats,** rated by how many in-breaths a delver can survive inside one. A three-breath coat: 40 Anchors.",
+     "**Ash-masks:** 1 Tide.",
+     "**Cinder-boots,** for walking on floors that were lava an hour ago: 2 Anchors."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The In-Breath, a tavern where every conversation stops at each bell, so the regulars have learned to finish one another's sentences afterward."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Warden Odo Brennick,** who has said the count aloud for thirty years and dreams in numbers.",
+     "**Durna Emberdelf,** master of the Gate Forge, who will not sell a breath-coat to anyone who has not watched one fail."
+    ]
+   },
+   {
+    "title": "Trouble in town",
+    "paragraphs": [
+     "Last winter the Emperor breathed out twice in a row. The Wardens have not said a word about it since, and their families have quietly moved to the far side of the island."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "In. Hold. Out. Go.",
+   "by": "the count, as the Wardens say it"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "ember-throat",
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "namesake",
+  "category": "place",
+  "region": "Northern Frontier",
+  "title": "Namesake",
+  "subtitle": "Where the warforged read the benches for their names",
+  "summary": "The door town of the Turning House: about 1,000 people in the hills of the Frontier, half of them warforged, in a town of tents, wagons and workshops where every clock strikes with the ticking under the hill.",
+  "facts": [
+   [
+    "Door",
+    "the Turning House"
+   ],
+   [
+    "Where",
+    "the hills of the Northern Frontier"
+   ],
+   [
+    "People",
+    "about 1,000, half of them warforged"
+   ],
+   [
+    "Held by",
+    "nobody; a moot of wagon-captains"
+   ],
+   [
+    "Armory",
+    "Twelve Hands"
+   ],
+   [
+    "Inn",
+    "the Unfinished"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "Namesake keeps time. Every clock in town, from the tower over the square to the cheapest pocket-watch, is set by the ticking that comes up through the ground from the hill, and they all strike together. In the street a warforged with moss in its joints sits on a crate reading a list of names, one finger moving slowly down the page, the way people read the lists after a battle.",
+     "Nobody holds it. The wagon-captains meet in a moot when they must, and the Frontier's law is thin up here. The door's relic, the Foreman's Key, belongs to the Iron Swan."
+    ]
+   },
+   {
+    "title": "What it lives on",
+    "paragraphs": [],
+    "list": [
+     "**Bench-salvage:** gears, plates and fittings from the Waking Benches. To a delver it is salvage. To the warforged of Namesake it is the unborn, and the town has fought over that word for forty years.",
+     "**Brass teeth,** the heart's shed, warm and ticking. Clockmakers across the islands build their finest movements around one.",
+     "**Hour-sand** from the Hour Room, which falls at its own speed. Alchemists and the University pay well for it.",
+     "**Gears that never wear,** sold to mills and ships' winches across the Frontier."
+    ]
+   },
+   {
+    "title": "The trades",
+    "paragraphs": [],
+    "list": [
+     "Name-readers, scholars of the old bench-carvings: free for warforged, a fee for everyone else.",
+     "Tinkers and clock-menders, on every corner.",
+     "Gear-salvagers, who go down with crowbars and come up with carts.",
+     "Wagon-builders, for everything that leaves."
+    ]
+   },
+   {
+    "title": "Twelve Hands",
+    "paragraphs": [
+     "Namesake's armory is a smithy run by warforged smiths."
+    ],
+    "list": [
+     "**Jump-gaffs,** spring-loaded grapnels for leaping between turning rooms: 6 Anchors.",
+     "**Turn-watches,** pocket clocks that tick faster before a room swings: 12 Anchors, and every delver in town wears one.",
+     "**Lodestone boots,** for walking the walls of a room that has turned on its side: 8 Anchors."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The Unfinished, an inn built inside the shell of a giant half-made warforged that somebody hauled out of the House a century ago. You sleep in its ribs."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Sexton,** a warforged name-reader who found its own name on a bench and gave it to a newly woken warforged who had none. It reads names for everyone else now.",
+     "**Prue Gantry,** a human tinker who buys bench-parts by the cart, and is not sorry."
+    ]
+   },
+   {
+    "title": "Trouble in town",
+    "paragraphs": [
+     "Last turn a warforged walked out of the House and asked for its maker by name. The name was carved on the bench it woke on, and it belongs to someone alive in Namesake today."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Read slowly. Somebody's name is on every line.",
+   "by": "Sexton, name-reader"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "turning-house",
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "truce",
+  "category": "place",
+  "region": "Southern Wilds",
+  "title": "Truce",
+  "subtitle": "A white line across every street",
+  "summary": "The door town of the Thousand Faces: a river landing of about 1,800 people below the carved face upriver from Zal'Kareth, where the Ninth Shovel buys masks, the Sacred Flame wants them burned, and both have agreed, mostly, not to kill each other inside the town line.",
+  "facts": [
+   [
+    "Door",
+    "the Thousand Faces"
+   ],
+   [
+    "Where",
+    "the river landing below the carved face, upriver from Zal'Kareth"
+   ],
+   [
+    "People",
+    "about 1,800"
+   ],
+   [
+    "Held by",
+    "the Truce itself, a written peace"
+   ],
+   [
+    "Armory",
+    "the Bare Face"
+   ],
+   [
+    "Inn",
+    "the Two Fires"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "A line of white paint runs across every street in Truce: over cobbles, through puddles, up one side of a well and down the other. Inside the line, nobody draws a blade. Outside it, anything goes. On the landing, in the shadow of the great carved face, a Ninth Shovel buyer and a Sacred Flame sister are bidding against each other for the same mask, and the mask, in its seller's hands, is watching them both.",
+     "The town is held by the Truce itself: a written peace nailed to a post at the landing, signed by both sides and by every captain who has ever tied up there. The town line is repainted after every turn."
+    ]
+   },
+   {
+    "title": "A town built on a bidding war",
+    "paragraphs": [
+     "The Ninth Shovel buys masks to sell downriver. The Sacred Flame pays a bounty for every mask brought to its fire. Delvers sell to whoever pays more today, and the price of a mask rises and falls like a tide, posted on two boards that face each other across the square."
+    ]
+   },
+   {
+    "title": "What it lives on",
+    "paragraphs": [],
+    "list": [
+     "**Masks,** the richest and most dangerous trade in the south. The ones that go downriver end up at the Quiet Auction.",
+     "**Black glass,** the heart's shed, each sliver with a face in it, never the same face twice.",
+     "**Remembered maps** of the living orka city, drawn by delvers who wore a mask long enough to walk its streets. Scholars pay for them, and the Sacred Flame burns them."
+    ]
+   },
+   {
+    "title": "The Bare Face",
+    "paragraphs": [
+     "Truce's armory sells ways to get a mask off, and keep one from seeing you."
+    ],
+    "list": [
+     "**Pull-straps,** which tear a mask off your face with one tug: 3 Tides. Most delvers buy three.",
+     "**Mirror-hoods,** lined with polished silver, so the Faceless sees only itself: 6 Anchors.",
+     "**Blind-goggles,** for crossing rooms where the masks are watching: 1 Anchor."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The Two Fires, the only tavern in town built exactly on the line: one hearth for the Shovel, one for the Flame, and a bar between them where nobody sits."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Gideon Mott,** chief buyer for the Ninth Shovel: cheerful, generous, never wears a mask, and owns three hundred.",
+     "**Sister Aveline of the Flame,** who has burned more masks than anyone living and has never once looked into one."
+    ]
+   },
+   {
+    "title": "Trouble in town",
+    "paragraphs": [
+     "Every mask in that temple wants to stay on, and Grin is the one that lets you go. Lately the masks on the cliff have begun turning to face the town at night."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Inside the line, put it away. Outside the line, I can't help you.",
+   "by": "a Truce boatman"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "thousand-faces",
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "firegate",
+  "category": "place",
+  "region": "Icy Expanse",
+  "title": "Firegate",
+  "subtitle": "The last town before the glacier, where fire is the trade",
+  "summary": "The door town of the Last Hall: about 700 people at the foot of the glacier by the Rime Ways, the only town in the islands whose whole trade is fire, because fire opens the Last Hall and every flame that goes in is bought here.",
+  "facts": [
+   [
+    "Door",
+    "the Last Hall"
+   ],
+   [
+    "Where",
+    "the foot of the glacier, by the Rime Ways"
+   ],
+   [
+    "People",
+    "about 700"
+   ],
+   [
+    "Held by",
+    "the hold-scribes"
+   ],
+   [
+    "Armory",
+    "Hearthguard"
+   ],
+   [
+    "Inn",
+    "the Frozen Torch"
+   ],
+   [
+    "Law",
+    "the scribes' law"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The town",
+    "paragraphs": [
+     "Firegate burns. Every window has a lamp in it and every doorway a brazier, and the smoke of a hundred chimneys hangs over the snow in a low grey roof. Wood here costs what wine costs in Goldwind, and people stand close to strangers' fires without asking. At the top of the street, where the town ends and the glacier begins, the hold-scribes sit at a long table in the cold with their books open, waiting for whoever comes up.",
+     "The hold-scribes keep the gate and the books. The dwarven holds of the Expanse claim the hall's dead. The Rime Ways smugglers keep everyone's prices honest by undercutting them."
+    ]
+   },
+   {
+    "title": "The law of the scribes",
+    "paragraphs": [
+     "Nothing that comes out of the Last Hall may be sold until the scribes have written it down: whose it was, and where it was found. A dwarf's arms go home to her hold, and her name goes into the tally. Selling a dead dwarf's axe without a scribe's mark is the fastest way to be hated everywhere on the ice."
+    ]
+   },
+   {
+    "title": "What it lives on",
+    "paragraphs": [],
+    "list": [
+     "**Fire.** Oil, pitch, fire-salts, slow-match and firewood at ice prices, sold to every company that goes in.",
+     "**Ever-ice** from the Great Hall, which never melts. The richest houses in the islands line their cold-rooms with it.",
+     "**Orka arms.** No scribe claims those, and they sell for a fortune.",
+     "**Snowflakes that never melt,** the heart's shed, rarest of all.",
+     "**The last words.** The scribes ask everyone who comes up for the last thing the hall said, and sell them, copied fair, to keep the holds fed."
+    ]
+   },
+   {
+    "title": "Hearthguard",
+    "paragraphs": [
+     "Firegate's armory sells fire you can carry."
+    ],
+    "list": [
+     "**Fire-lances,** long-burning torch-spears that thaw the way ahead and fight what wakes: 6 Anchors.",
+     "**Carry-braziers,** iron baskets on poles, for keeping the path open behind you: 3 Anchors.",
+     "**Cold-plate,** armor lined with fleece and fire-salts: 30 Anchors.",
+     "Under the counter, for the right buyer, brands that claim not to wake anything."
+    ]
+   },
+   {
+    "title": "Where to stay",
+    "paragraphs": [
+     "The Frozen Torch, whose sign is a real torch from the hall, still burning inside a block of ice that will not melt."
+    ]
+   },
+   {
+    "title": "Faces",
+    "paragraphs": [],
+    "list": [
+     "**Head Scribe Hulda Ironquill,** a dwarf of Ironquill's blood. She writes down every face you saw in the ice, and asks, every time, for the last thing the hall said.",
+     "**Mother Teel,** one-armed, with seven patches on her coat, going down the Last Hall for the eighth for the third time."
+    ]
+   },
+   {
+    "title": "Trouble in town",
+    "paragraphs": [
+     "Somebody has been going down with a brand that doesn't wake them. The scribes want to know who, and they are not asking nicely."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Whose was it. Where was it. Then you may sell it.",
+   "by": "the scribes' law"
+  },
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "last-hall",
+   "eight-doors"
+  ]
+ },
+ {
+  "id": "hill-beetle",
+  "category": "creature",
+  "region": "The Sea",
+  "title": "Hill-beetle",
+  "subtitle": "The gentle giants of the Breathing Forest",
+  "summary": "A beetle the size of a hill, with a garden of moss and flowers on its shell and birds living in the garden: the grazing giant Augustin Fell saw moving between the mushrooms of the Skystair.",
+  "facts": [
+   [
+    "Kind",
+    "Wild giant"
+   ],
+   [
+    "Found in",
+    "the Breathing Forest, on the lower islands of the Skystair"
+   ],
+   [
+    "Size",
+    "a hill, give or take a hill"
+   ],
+   [
+    "Temper",
+    "gentle, until it is not"
+   ]
+  ],
+  "epigraph": {
+   "quote": "I took it for a hill until the hill looked at me.",
+   "by": "Augustin Fell, The Man Who Climbed the Sky"
+  },
+  "sections": [
+   {
+    "title": "Appearance",
+    "paragraphs": [
+     "From a distance it is a green hill, rounded and quiet, with flowers on it and birds wheeling over it. Then the hill takes a step. The shell is old enough to have grown its own country: moss thick as turf, low flowering shrubs, nests in the hollows, rainwater standing in pools where small things drink. Beneath the rim of that garden are legs like the trunks of old trees, and a head as broad as a barn, and many eyes.",
+     "The eyes are the thing every account remembers. They are blue when the beetle is calm, a soft sea-blue, and gold when it is not."
+    ]
+   },
+   {
+    "title": "Habits",
+    "paragraphs": [
+     "Hill-beetles move in slow herds between the mushroom stalks, grazing the fungus, and wherever they go the spores go with them, caught in the moss of their shells and shaken loose on the next island. Fell believed the forest could not spread without them, and that the herds knew it. They are not hunters, and nothing in the forest hunts them. They are simply too large to be anyone's prey."
+    ]
+   },
+   {
+    "title": "What it tells you",
+    "paragraphs": [],
+    "list": [
+     "**Blue eyes:** the herd is at peace. You may walk among them, carefully, and they will step around you.",
+     "**Gold eyes:** something has frightened or hurt one of them, and the herd will move. A moving herd does not step around anything.",
+     "**A sighing canopy:** the forest breathes out with them. When the whole canopy sighs at once, a herd is close."
+    ]
+   },
+   {
+    "title": "In island life",
+    "paragraphs": [
+     "No one in the islands has seen a living hill-beetle except in Fell's book, where the engraving of one standing over a man the size of an ant has frightened and delighted children for twenty years. Shell-gardens, little moss gardens grown on a turtle shell or a bowl, became a fashion in Goldwind after the book came out, and are still sold at the Gullmarket as hill-gardens."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "A shard of hill-beetle shell is said to be harder than any steel, and lighter. Collectors who have read Fell have been offering money for one since 155 EC.",
+     "Some druids hold that the hill-beetles are older than the stair, and that the stair was built around them."
+    ]
+   }
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "the-skystair",
+   "augustin-fell",
+   "blade-mantis",
+   "spore-wasp"
+  ]
+ },
+ {
+  "id": "blade-mantis",
+  "category": "creature",
+  "region": "The Sea",
+  "title": "Blade-mantis",
+  "subtitle": "The forest's patient hunter",
+  "summary": "A winged mantis the size of a horse, pale as a mushroom stalk, that waits motionless in the Breathing Forest of the Skystair and strikes with forelimbs edged like sickles.",
+  "facts": [
+   [
+    "Kind",
+    "Wild hunter"
+   ],
+   [
+    "Found in",
+    "the Breathing Forest, on the lower islands of the Skystair"
+   ],
+   [
+    "Size",
+    "a horse"
+   ],
+   [
+    "Hunts",
+    "in pairs"
+   ]
+  ],
+  "epigraph": {
+   "quote": "The stalk beside me had arms. I counted that a lesson.",
+   "by": "Augustin Fell, The Man Who Climbed the Sky"
+  },
+  "sections": [
+   {
+    "title": "Appearance",
+    "paragraphs": [
+     "A blade-mantis is the color of the forest it hunts in: the pale grey-white of a mushroom stalk, freckled with the same gold as the drifting spores, so that it can stand among the stalks in plain sight and be one of them. It is the size of a horse. Its forelimbs fold against its chest like a priest's hands, and their inner edges are hard and fine as a sickle. Under the folded wing-cases lie wings, clear and veined, that carry it in short, silent glides from stalk to stalk."
+    ]
+   },
+   {
+    "title": "Habits",
+    "paragraphs": [
+     "They hunt in pairs. One waits, the other drives, and whatever runs from the first runs into the second. They do not chase far. A blade-mantis will stand without moving from dawn until the light goes, and then strike so fast that Fell, who watched one take a bird out of the air, wrote that he saw the bird and then saw the mantis eating it, and nothing between."
+    ]
+   },
+   {
+    "title": "What it tells you",
+    "paragraphs": [],
+    "list": [
+     "**A stalk with no spores settling on it:** something on it is breathing.",
+     "**Silence among the small things:** the birds and insects have seen what you have not.",
+     "**A pair of anything:** where you see one, look for the second."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "Blade-mantis forelimbs, if anyone ever brought one down, would make the finest reaping hooks in the world. The Flensers say so, at least.",
+     "The spore-wasps are said to follow blade-mantises, and to feed on what they leave."
+    ]
+   }
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "the-skystair",
+   "augustin-fell",
+   "hill-beetle",
+   "spore-wasp"
+  ]
+ },
+ {
+  "id": "spore-wasp",
+  "category": "creature",
+  "region": "The Sea",
+  "title": "Spore-wasp",
+  "subtitle": "The gold cloud that stings",
+  "summary": "Small wasps of the Breathing Forest on the Skystair that move in clouds, dusted gold with spores until a swarm is hard to tell from the haze it flies through.",
+  "facts": [
+   [
+    "Kind",
+    "Wild swarm"
+   ],
+   [
+    "Found in",
+    "the Breathing Forest, on the lower islands of the Skystair"
+   ],
+   [
+    "Size",
+    "a thumb; a swarm, a room"
+   ],
+   [
+    "Danger",
+    "the sting, and the cloud"
+   ]
+  ],
+  "epigraph": {
+   "quote": "The haze came toward me against the wind. Haze does not do that.",
+   "by": "Augustin Fell, The Man Who Climbed the Sky"
+  },
+  "sections": [
+   {
+    "title": "Appearance",
+    "paragraphs": [
+     "Alone, a spore-wasp is a thumb-length wasp with a slender waist and amber wings. It is never alone. Spore-wasps nest in the gills of the great mushrooms and come out in clouds, and every wasp in the cloud is furred with spores, so that a swarm drifting between the stalks looks like nothing more than a patch of the gold haze the forest is always breathing out. The only difference is the sound, a low, rising hum, and the fact that the haze is coming toward you."
+    ]
+   },
+   {
+    "title": "Habits",
+    "paragraphs": [
+     "They feed on carrion and on the sap of wounded mushrooms, and they follow the larger hunters of the forest for both. A swarm will defend its nest fiercely and anything that comes too near it, and its stings swell and burn for a day."
+    ]
+   },
+   {
+    "title": "What it tells you",
+    "paragraphs": [],
+    "list": [
+     "**Haze moving against the wind:** it is not haze.",
+     "**A hum in the gills of a mushroom:** a nest. Go around.",
+     "**Smoke:** it drives them off, and the forest does not thank you for it."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "Spore-wasp honey, if they make any, is said to taste like a summer evening and to let you sleep without dreams.",
+     "The Gullmarket sells jars of 'Skystair gold dust' every twenty years. None of it has ever been to the Skystair."
+    ]
+   }
+  ],
+  "source": "Kalvatar Library · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "the-skystair",
+   "augustin-fell",
+   "hill-beetle",
+   "blade-mantis"
+  ]
  }
 ]

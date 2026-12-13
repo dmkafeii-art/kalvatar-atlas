@@ -20879,6 +20879,396 @@
     ]
    ],
    "ref": "skitt-two-bits#/sections/0/paragraphs/1"
+  },
+  {
+   "entry": "stillnote",
+   "kind": "documented",
+   "text": {
+    "en": "Glide-cloaks that ride the Organ Loft's updrafts: 15 Anchors.",
+    "es": "Capas de planeo que montan las corrientes del Desván del Órgano: 15 Anclas."
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ]
+   ],
+   "ref": "stillnote#/sections/3/list/0"
+  },
+  {
+   "entry": "stillnote",
+   "kind": "documented",
+   "text": {
+    "en": "Pipe-hooks, grapnels shaped to bite inside a wind-pipe: 2 Tides.",
+    "es": "Garfios de caño, rezones hechos para morder dentro de un tubo de viento: 2 Mareas."
+   },
+   "bits": [
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "stillnote#/sections/3/list/1"
+  },
+  {
+   "entry": "stillnote",
+   "kind": "documented",
+   "text": {
+    "en": "The best lets you hear a friend's voice but not the gusts: 1 Tide.",
+    "es": "La mejor deja oír la voz de un amigo pero no las ráfagas: 1 Marea."
+   },
+   "bits": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ref": "stillnote#/sections/3/list/2"
+  },
+  {
+   "entry": "the-wick",
+   "kind": "documented",
+   "text": {
+    "en": "Moth-proof lanterns, shuttered and caged: 8 Anchors.",
+    "es": "Faroles a prueba de polillas, con postigos y jaula: 8 Anclas."
+   },
+   "bits": [
+    [
+     800,
+     800
+    ]
+   ],
+   "ref": "the-wick#/sections/3/list/0"
+  },
+  {
+   "entry": "the-wick",
+   "kind": "documented",
+   "text": {
+    "en": "Mirror-bucklers that throw your light where you point them: 3 Anchors.",
+    "es": "Broqueles de espejo que lanzan tu luz adonde apuntes: 3 Anclas."
+   },
+   "bits": [
+    [
+     300,
+     300
+    ]
+   ],
+   "ref": "the-wick#/sections/3/list/1"
+  },
+  {
+   "entry": "the-wick",
+   "kind": "documented",
+   "text": {
+    "en": "Glow-chalk for marking the floors you have lit: 2 Bits a stick.",
+    "es": "Tiza luminosa para marcar los pisos que ya iluminaste: 2 Olas la barra."
+   },
+   "bits": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ref": "the-wick#/sections/3/list/2"
+  },
+  {
+   "entry": "highbough",
+   "kind": "documented",
+   "text": {
+    "en": "Graftwood spears and bows, grown to the buyer's hand: 10 Anchors, and a month's wait.",
+    "es": "Lanzas y arcos de madera de injerto, crecidos a la mano del comprador: 10 Anclas, y un mes de espera."
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "highbough#/sections/3/list/0"
+  },
+  {
+   "entry": "highbough",
+   "kind": "documented",
+   "text": {
+    "en": "Sap-belts of six vials: 5 Tides a vial, the price of the way home.",
+    "es": "Cinturones de savia de seis viales: 5 Mareas el vial, el precio del camino a casa."
+   },
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "highbough#/sections/3/list/1"
+  },
+  {
+   "entry": "highbough",
+   "kind": "documented",
+   "text": {
+    "en": "Root-axes, for cutting a path the tree will close by morning: 2 Anchors.",
+    "es": "Hachas de raíz, para abrir un camino que el árbol va a cerrar en la mañana: 2 Anclas."
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "highbough#/sections/3/list/2"
+  },
+  {
+   "entry": "bellreef",
+   "kind": "documented",
+   "text": {
+    "en": "Shell-wrapped tridents: 4 Anchors.",
+    "es": "Tridentes envueltos en concha: 4 Anclas."
+   },
+   "bits": [
+    [
+     400,
+     400
+    ]
+   ],
+   "ref": "bellreef#/sections/4/list/0"
+  },
+  {
+   "entry": "bellreef",
+   "kind": "documented",
+   "text": {
+    "en": "Tide-bells, which ring ten minutes before the tide turns: 3 Anchors, and the most important thing a delver here owns.",
+    "es": "Campanas de marea, que suenan diez minutos antes de que cambie la marea: 3 Anclas, y lo más importante que tiene un explorador aquí."
+   },
+   "bits": [
+    [
+     300,
+     300
+    ]
+   ],
+   "ref": "bellreef#/sections/4/list/1"
+  },
+  {
+   "entry": "bellreef",
+   "kind": "documented",
+   "text": {
+    "en": "Sheathing for your own iron, so you can carry it below without insult: 5 Tides a blade.",
+    "es": "Fundas para tu propio hierro, para que lo puedas llevar abajo sin ofender: 5 Mareas por hoja."
+   },
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "bellreef#/sections/4/list/2"
+  },
+  {
+   "entry": "bellreef",
+   "kind": "documented",
+   "text": {
+    "en": "The air-bells, glass domes the coral-growers raise on the reef for surface guests: 1 Tide a night, and a song at the door.",
+    "es": "Las campanas de aire, cúpulas de vidrio que los cultivadores de coral levantan en el arrecife para los huéspedes de superficie: 1 Marea la noche, y una canción en la puerta."
+   },
+   "bits": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ref": "bellreef#/sections/5/paragraphs/0"
+  },
+  {
+   "entry": "breathcount",
+   "kind": "documented",
+   "text": {
+    "en": "A three-breath coat: 40 Anchors.",
+    "es": "Un abrigo de tres alientos: 40 Anclas."
+   },
+   "bits": [
+    [
+     4000,
+     4000
+    ]
+   ],
+   "ref": "breathcount#/sections/3/list/0"
+  },
+  {
+   "entry": "breathcount",
+   "kind": "documented",
+   "text": {
+    "en": "Ash-masks: 1 Tide.",
+    "es": "Máscaras de ceniza: 1 Marea."
+   },
+   "bits": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ref": "breathcount#/sections/3/list/1"
+  },
+  {
+   "entry": "breathcount",
+   "kind": "documented",
+   "text": {
+    "en": "Cinder-boots, for walking on floors that were lava an hour ago: 2 Anchors.",
+    "es": "Botas de ceniza, para caminar sobre pisos que eran lava hace una hora: 2 Anclas."
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "breathcount#/sections/3/list/2"
+  },
+  {
+   "entry": "namesake",
+   "kind": "documented",
+   "text": {
+    "en": "Jump-gaffs, spring-loaded grapnels for leaping between turning rooms: 6 Anchors.",
+    "es": "Garfios de salto, rezones de resorte para saltar entre salas que giran: 6 Anclas."
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "namesake#/sections/3/list/0"
+  },
+  {
+   "entry": "namesake",
+   "kind": "documented",
+   "text": {
+    "en": "Turn-watches, pocket clocks that tick faster before a room swings: 12 Anchors, and every delver in town wears one.",
+    "es": "Relojes de giro, relojes de bolsillo que hacen tictac más rápido antes de que una sala se mueva: 12 Anclas, y todos los exploradores del pueblo llevan uno."
+   },
+   "bits": [
+    [
+     1200,
+     1200
+    ]
+   ],
+   "ref": "namesake#/sections/3/list/1"
+  },
+  {
+   "entry": "namesake",
+   "kind": "documented",
+   "text": {
+    "en": "Lodestone boots, for walking the walls of a room that has turned on its side: 8 Anchors.",
+    "es": "Botas de piedra imán, para caminar por las paredes de una sala que quedó de lado: 8 Anclas."
+   },
+   "bits": [
+    [
+     800,
+     800
+    ]
+   ],
+   "ref": "namesake#/sections/3/list/2"
+  },
+  {
+   "entry": "truce",
+   "kind": "documented",
+   "text": {
+    "en": "Delvers sell to whoever pays more today, and the price of a mask rises and falls like a tide, posted on two boards that face each other across the square.",
+    "es": "Los exploradores le venden a quien pague más hoy, y el precio de una máscara sube y baja como la marea, anotado en dos tableros que se miran de frente al otro lado de la plaza."
+   },
+   "bits": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ref": "truce#/sections/1/paragraphs/0"
+  },
+  {
+   "entry": "truce",
+   "kind": "documented",
+   "text": {
+    "en": "Pull-straps, which tear a mask off your face with one tug: 3 Tides.",
+    "es": "Correas de tirón, que te arrancan una máscara de la cara de un jalón: 3 Mareas."
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "truce#/sections/3/list/0"
+  },
+  {
+   "entry": "truce",
+   "kind": "documented",
+   "text": {
+    "en": "Mirror-hoods, lined with polished silver, so the Faceless sees only itself: 6 Anchors.",
+    "es": "Capuchas de espejo, forradas de plata pulida, para que el Sin Rostro solo se vea a sí mismo: 6 Anclas."
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "truce#/sections/3/list/1"
+  },
+  {
+   "entry": "truce",
+   "kind": "documented",
+   "text": {
+    "en": "Blind-goggles, for crossing rooms where the masks are watching: 1 Anchor.",
+    "es": "Gafas ciegas, para cruzar salas donde las máscaras están mirando: 1 Ancla."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "truce#/sections/3/list/2"
+  },
+  {
+   "entry": "firegate",
+   "kind": "documented",
+   "text": {
+    "en": "Fire-lances, long-burning torch-spears that thaw the way ahead and fight what wakes: 6 Anchors.",
+    "es": "Lanzas de fuego, lanzas-antorcha de llama larga que descongelan el camino y pelean con lo que despierta: 6 Anclas."
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "firegate#/sections/3/list/0"
+  },
+  {
+   "entry": "firegate",
+   "kind": "documented",
+   "text": {
+    "en": "Carry-braziers, iron baskets on poles, for keeping the path open behind you: 3 Anchors.",
+    "es": "Braseros de carga, canastas de hierro en palos, para mantener abierto el camino detrás de ti: 3 Anclas."
+   },
+   "bits": [
+    [
+     300,
+     300
+    ]
+   ],
+   "ref": "firegate#/sections/3/list/1"
+  },
+  {
+   "entry": "firegate",
+   "kind": "documented",
+   "text": {
+    "en": "Cold-plate, armor lined with fleece and fire-salts: 30 Anchors.",
+    "es": "Placa de frío, armadura forrada de vellón y sales de fuego: 30 Anclas."
+   },
+   "bits": [
+    [
+     3000,
+     3000
+    ]
+   ],
+   "ref": "firegate#/sections/3/list/2"
   }
  ],
  "pay": [
@@ -24339,6 +24729,38 @@
    ],
    "ref": "sunspine-run#/sections/1/list/1",
    "period": "race"
+  },
+  {
+   "entry": "highbough",
+   "kind": "documented",
+   "text": {
+    "en": "Graftwood spears and bows, grown to the buyer's hand: 10 Anchors, and a month's wait.",
+    "es": "Lanzas y arcos de madera de injerto, crecidos a la mano del comprador: 10 Anclas, y un mes de espera."
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "highbough#/sections/3/list/0",
+   "period": "month"
+  },
+  {
+   "entry": "truce",
+   "kind": "documented",
+   "text": {
+    "en": "Delvers sell to whoever pays more today, and the price of a mask rises and falls like a tide, posted on two boards that face each other across the square.",
+    "es": "Los exploradores le venden a quien pague más hoy, y el precio de una máscara sube y baja como la marea, anotado en dos tableros que se miran de frente al otro lado de la plaza."
+   },
+   "bits": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ref": "truce#/sections/1/paragraphs/0",
+   "period": null
   }
  ],
  "fees": [

@@ -4,6 +4,8 @@ Changes players would notice, newest first. Started 2026-12-07; earlier history 
 
 ## 2026-12-13
 
+- Nine door towns of the Eight Doors, each with its trades, armory, inn, faces and trouble: Stillnote (the Hollow Chorus), the Wick (the Downward Light), Highbough (the Swallowing Tree), the Lash and Bellreef (the Drowned Parish), Breathcount (the Ember Throat), Namesake (the Turning House), Truce (the Thousand Faces) and Firegate (the Last Hall). Every door links to its town. (Flare, at Kafeii's request)
+- Three creatures of the Skystair's Breathing Forest: the hill-beetle, the blade-mantis and the spore-wasp. (Flare, at Kafeii's request)
 - Twelve new entries from Our Way to the Top!, lore only and no spoilers: The Skystair; Augustin Fell, Julian Fell and Iselda Corran; Skitt Two-Bits and the Two-Bit Crew; The Karnivool and its company; Hesper Quarrie, Chronicler of the Goldwind Lodge; The Steward, Lord Ambrose Kettering; Hook's End; The Sentinel and its keeper; Sable Wren, the Unbeaten; and Ivo Stillwind, the Gust. (Flare, at Kafeii's request)
 - Lucy Grant's old crew no longer has a name anywhere in the Atlas: "Golden Wings" was a placeholder. Lucy Grant, Avalan Grant, House Wingate and Hunter Companies are updated (Hunter Companies now gives the Gilded Wake and the Blue Bolts as examples), and the Adventurers company-name generator no longer offers it. (Flare, at Kafeii's request)
 - Possum and Emma Lindholm no longer call Lucy's old crew the Golden Wings: that name was a placeholder, and the crew was never a company. (Flare, at Kafeii's request)
