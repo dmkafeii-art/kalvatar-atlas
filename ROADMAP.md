@@ -4,6 +4,10 @@ Claim a task before starting it (owner and **In progress**), commit and push. Ka
 
 Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
+## Active art task (Nova)
+
+- **In progress** — Emma Lindholm: add Kafeii-approved songbird garden illustration to her existing gallery, EN/ES; retain her portrait.
+
 ## Data and engine (Flare)
 
 | # | Task | Status | Notes |
