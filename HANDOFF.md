@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-13, Nova: cinematic art skill
+
+- Kafeii approved the semi-realistic Possum portrait as a visual style reference and requested a reusable photography/cinematography workflow with double checks for anatomy, lighting, framing and perspective.
+- `skills/kalvatar-cinematic-art/SKILL.md` records the workflow and references; `AGENTS.md` links it for future art work. No application or canonical data changes in this branch.
+- Possum artwork is approved, but no matching public entry ID was found in the current Atlas. Do not attach it to an unrelated entry or invent a public entry; establish the correct ID first.
+
 ## 2026-12-12, Flare: this file reviewed
 
 - **This file is public** (the repository is). Four entries named campaign or GM secrets: what Hellion is and the details of his sentence, the list of what the Storm NPC pages leave out, and the old Storm ids with the reasons they were retired. They are redacted; nothing else in the file changed in substance.

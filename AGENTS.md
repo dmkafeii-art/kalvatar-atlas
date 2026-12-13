@@ -31,7 +31,7 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 - **Never force-push `main`.** Small commits, clear messages.
 - **The Atlas is the canonical source.** Never overwrite current entries with older sources. Do not invent coordinates, borders, relationships, dates or story. See `CANON.md`.
 - **English and Spanish move together:** every change to `entries.json` has its twin in `entries_es.json` (same ids, same number of sections). The same goes for `glossary`, `rumors`, `timeline`, `tours` and `calendar`.
-- **Approved illustrations are not regenerated or replaced** without Kafeii's approval. Image conventions are in `ASSETS.md`.
+- **Approved illustrations are not regenerated or replaced** without Kafeii's approval. Image conventions are in `ASSETS.md`. Before generating, editing, reviewing or publishing artwork, follow [`skills/kalvatar-cinematic-art/SKILL.md`](skills/kalvatar-cinematic-art/SKILL.md): canon first, semi-realistic cinematic art, two visual QA passes, and verified responsive framing.
 - **Bump the `?v=` query** on any CSS, JS or JSON file you change, so phones don't keep the old copy.
 - **No frameworks, no build step for GitHub Pages, no new dependencies** without Kafeii's approval. The standalone campaign deployment packages the same static Atlas and its Worker.
 
