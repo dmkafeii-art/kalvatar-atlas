@@ -6306,6 +6306,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "There's a goblin on the waterfront with a wooden arm, and the arm waves at people before he does.",
+      "es": "Hay un goblin en el muelle con un brazo de madera, y el brazo saluda a la gente antes que él."
+     },
+     "teller": {
+      "en": "a Goldwind chandler",
+      "es": "un cordelero de Ventoro"
+     },
+     "entry": "possum",
+     "category": "folk",
+     "ref": "possum#/sections/3/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Albion Tempest has taken a student. A goblin. Nobody at the Lodge is brave enough to ask him why.",
+      "es": "Albion Tempest tomó un alumno. Un goblin. En la Logia nadie es lo bastante valiente para preguntarle por qué."
+     },
+     "teller": {
+      "en": "a Goldwind Silver",
+      "es": "un Plata de Ventoro"
+     },
+     "entry": "possum",
+     "category": "folk",
+     "ref": "possum#/sections/3/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Inkers printed his card last year with whereabouts unknown. I've got it. I'm keeping it.",
+      "es": "Los Entintadores imprimieron su carta el año pasado con paradero desconocido. Yo la tengo. Me la voy a quedar."
+     },
+     "teller": {
+      "en": "a Commons child",
+      "es": "un niño del Común"
+     },
+     "entry": "possum",
+     "category": "folk",
+     "ref": "possum#/sections/3/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "A whaler swears he counted an island off the southern lanes that was there on the way out and gone on the way home. The Chartwrights have filed it anyway.",
       "es": "Un ballenero jura que contó una isla en las rutas del sur que estaba a la ida y ya no estaba a la vuelta. Los Cartógrafos la registraron igual."
      },
@@ -26398,7 +26440,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 610,
+   "rumors": 613,
    "hooks": 180
   },
   "northern-frontier": {

@@ -57607,5 +57607,74 @@
    "quote": "¿Ese es un Sigilo de verdad? ¿Puedo sostenerlo? No lo voy a sostener.",
    "by": "Andy, en el mostrador"
   }
+ },
+ "possum": {
+  "title": "Possum",
+  "subtitle": "El goblin de las Alas Doradas, y su brazo",
+  "summary": "Goblin, druida del Círculo de las Esporas y uno de las Alas Doradas, Possum Vrutsnab volvió de un año perdido con un brazo de madera donde antes estaba el suyo, un tenant llamado Natu viviendo en él y Albion Tempest caminando a su lado.",
+  "facts": [
+   [
+    "Nombre completo",
+    "Possum Vrutsnab"
+   ],
+   [
+    "Pueblo",
+    "Goblin"
+   ],
+   [
+    "Camino",
+    "Druida del Círculo de las Esporas"
+   ],
+   [
+    "Tripulación",
+    "las Alas Doradas"
+   ],
+   [
+    "Su brazo",
+    "Madera viva, antes su bastón"
+   ],
+   [
+    "Tenant",
+    "Natu"
+   ],
+   [
+    "Maestro",
+    "Albion Tempest"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "El goblin de las Alas Doradas",
+    "paragraphs": [
+     "Possum Vrutsnab es goblin y druida del Círculo de las Esporas, y uno de las Alas Doradas, la tripulación con la que volaba Lucy Grant antes del Karnivool. Tomaron ese nombre porque todos podían volar, de una manera u otra. Possum vuela como vuelan los druidas: convirtiéndose en algo con alas.",
+     "Sus esporas son doradas, y tibias. Donde otros druidas de su círculo levantan podredumbre, las de Possum se alzan alrededor de sus amigos como polen en un campo de verano, y a quienes les caen encima suelen volver a levantarse."
+    ]
+   },
+   {
+    "title": "El brazo",
+    "paragraphs": [
+     "Possum perdió el brazo. Cómo lo perdió le toca contarlo a él, y no lo ha contado.",
+     "Lo que ocupó su lugar fue su bastón: un bastón de los bosques, tallado y vivo, con un tenant adentro que se llama Natu. Cuando el brazo ya no estaba, el bastón se volvió el brazo, y así se ha quedado. Es madera hasta el codo, tibia al tacto, y no siempre espera a que Possum decida lo que va a hacer."
+    ]
+   },
+   {
+    "title": "Un año separados",
+    "paragraphs": [
+     "Durante un año, después de que las Alas Doradas se perdieran, Possum anduvo solo por las islas. La mitad de ese año la ha pasado con Albion Tempest, Cazador de Oro y primer oficial del Marea Carmesí, que lo encontró en el camino y lo ha estado enseñando desde entonces. Ninguno de los dos dice qué."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Hay un goblin en el muelle con un brazo de madera, y el brazo saluda a la gente antes que él.” (un cordelero de Ventoro)",
+     "“Albion Tempest tomó un alumno. Un goblin. En la Logia nadie es lo bastante valiente para preguntarle por qué.” (un Plata de Ventoro)",
+     "“Los Entintadores imprimieron su carta el año pasado con paradero desconocido. Yo la tengo. Me la voy a quedar.” (un niño del Común)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Sigue siendo mi brazo.",
+   "by": "Possum"
+  }
  }
 }

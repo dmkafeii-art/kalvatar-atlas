@@ -676,3 +676,4 @@ None. Everything is on `main`.
 - A `kalvatar-adventure` file for the table (Spanish, session 0) was given to Kafeii privately. Nothing from it is committed here.
 
 - Library: added `fables-of-sir-lachlan` (kind `Fables`, a preface and fifteen fables, about 5,900 words, `translations.es` pending). `library.json?v=17` in `library.js`, `library.js?v=25` in `index.html`. Checked `#library` and the work at 1280×800 and 390×844, English and Spanish: no console errors, no horizontal scroll.
+- New entry `possum` (EN/ES, Our Way to the Top!). `lucy-grant` and `albion-tempest` relate to it. Only what the table knows: how he lost the arm is left to his player, and nothing from the DM notes. `entries.json?v=114`, data version 117, `app.js?v=245`, `pack2.js?v=124`.

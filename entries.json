@@ -34602,7 +34602,8 @@
    "captain-bramgard",
    "battle-of-the-krakens-maw",
    "frost-elves",
-   "silas-sarrow"
+   "silas-sarrow",
+   "possum"
   ],
   "illustration": {
    "src": "assets/folk/albion-tempest-painterly-v2-960.webp",
@@ -70378,7 +70379,8 @@
    "hunters",
    "great-hunter-crews",
    "king-tide",
-   "emma-lindholm"
+   "emma-lindholm",
+   "possum"
   ],
   "source": "Kalvatar Library · 175 EC",
   "translations": {
@@ -70580,6 +70582,93 @@
   "aliases": [],
   "translations": {
    "es": "complete"
+  }
+ },
+ {
+  "id": "possum",
+  "title": "Possum",
+  "category": "folk",
+  "region": "All regions",
+  "subtitle": "The goblin of the Golden Wings, and his arm",
+  "summary": "A goblin druid of the Circle of Spores and one of the Golden Wings, Possum Vrutsnab came back from a lost year with a wooden arm where his own used to be, a tenant named Natu living in it, and Albion Tempest walking beside him.",
+  "facts": [
+   [
+    "Full name",
+    "Possum Vrutsnab"
+   ],
+   [
+    "People",
+    "Goblin"
+   ],
+   [
+    "Path",
+    "Druid of the Circle of Spores"
+   ],
+   [
+    "Crew",
+    "the Golden Wings"
+   ],
+   [
+    "His arm",
+    "Living wood, once his staff"
+   ],
+   [
+    "Tenant",
+    "Natu"
+   ],
+   [
+    "Teacher",
+    "Albion Tempest"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The goblin of the Golden Wings",
+    "paragraphs": [
+     "Possum Vrutsnab is a goblin and a druid of the Circle of Spores, and one of the Golden Wings, the crew Lucy Grant flew with before the Karnivool. They took the name because every one of them could fly, one way or another. Possum flies the way druids do: by becoming something with wings.",
+     "His spores are gold, and warm. Where other druids of his circle raise rot, Possum's rise around his friends like pollen in a summer field, and the people they settle on tend to get up again."
+    ]
+   },
+   {
+    "title": "The arm",
+    "paragraphs": [
+     "Possum lost his arm. How is his to tell, and he has not told it.",
+     "What took its place was his staff: a staff of the woodlands, carved and living, with a tenant in it named Natu. When the arm was gone, the staff became the arm, and has stayed one. It is wood to the elbow, warm to the touch, and it does not always wait for Possum to decide what it is going to do."
+    ]
+   },
+   {
+    "title": "A year apart",
+    "paragraphs": [
+     "For a year after the Golden Wings lost each other, Possum wandered the islands alone. Half of that year he has spent with Albion Tempest, Gold Hunter and first mate of the Crimson Tide, who found him on the road and has been teaching him ever since. Neither of them will say what."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“There's a goblin on the waterfront with a wooden arm, and the arm waves at people before he does.” (a Goldwind chandler)",
+     "“Albion Tempest has taken a student. A goblin. Nobody at the Lodge is brave enough to ask him why.” (a Goldwind Silver)",
+     "“The Inkers printed his card last year with whereabouts unknown. I've got it. I'm keeping it.” (a Commons child)"
+    ]
+   }
+  ],
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [
+   "Possum Vrutsnab"
+  ],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "lucy-grant",
+   "albion-tempest",
+   "tenants",
+   "goblinoids",
+   "emma-lindholm",
+   "brag"
+  ],
+  "epigraph": {
+   "quote": "It's still my arm.",
+   "by": "Possum"
   }
  }
 ]
