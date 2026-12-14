@@ -6488,6 +6488,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Scrollwrights keep a second Ranking, of the Hunters who have asked them not to write about them. It is the more interesting list.",
+      "es": "Los Escribas de Gestas llevan un segundo Escalafón, de los Cazadores que les han pedido que no escriban sobre ellos. Es la lista más interesante."
+     },
+     "teller": {
+      "en": "a Circle printer",
+      "es": "un impresor del Círculo"
+     },
+     "entry": "scrollwrights-guild",
+     "category": "power",
+     "ref": "scrollwrights-guild#/sections/4/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The most famous scroll of the last ten years was written by a Scrollwright who never left the Loft. Every word of it is true. Nobody has ever found out who told her.",
+      "es": "El rollo más famoso de los últimos diez años lo escribió una Escriba que nunca salió del Desván. Cada palabra es verdad. Nadie ha averiguado nunca quién se lo contó."
+     },
+     "teller": {
+      "en": "a Lodge tavern-keeper",
+      "es": "un tabernero de la Logia"
+     },
+     "entry": "scrollwrights-guild",
+     "category": "power",
+     "ref": "scrollwrights-guild#/sections/4/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A company once paid a Scrollwright to make it look brave, and paid a second one to make its rival look foolish. The same woman took both jobs.",
+      "es": "Una compañía le pagó una vez a un Escriba para que la hiciera ver valiente, y le pagó a otro para que hiciera ver tonta a su rival. La misma mujer aceptó los dos trabajos."
+     },
+     "teller": {
+      "en": "a Goldwind Silver",
+      "es": "una Plata de Ventoro"
+     },
+     "entry": "scrollwrights-guild",
+     "category": "power",
+     "ref": "scrollwrights-guild#/sections/4/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "A whaler swears he counted an island off the southern lanes that was there on the way out and gone on the way home. The Chartwrights have filed it anyway.",
       "es": "Un ballenero jura que contó una isla en las rutas del sur que estaba a la ida y ya no estaba a la vuelta. Los Cartógrafos la registraron igual."
      },
@@ -10813,6 +10855,16 @@
      "entry": "the-ranking",
      "category": "culture",
      "ref": "the-ranking#/sections/8/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A Scrollwright wants to follow the party on their next contract and will write what happens whether they agree or not. A scroll about the party is selling very well, and none of it happened. A dying Hunter asks the party to carry his own account to the Scroll Loft, because the version the Lodge has is wrong.",
+      "es": "Un Escriba de Gestas quiere seguir al grupo en su próximo contrato y va a escribir lo que pase estén de acuerdo o no. Un rollo sobre el grupo se está vendiendo muy bien, y nada de lo que cuenta pasó. Un Cazador moribundo le pide al grupo que lleve su propio relato al Desván de los Rollos, porque la versión que tiene la Logia está mal."
+     },
+     "entry": "scrollwrights-guild",
+     "category": "power",
+     "ref": "scrollwrights-guild#/sections/5/paragraphs/0"
     }
    ]
   },
@@ -16428,6 +16480,90 @@
      "entry": "cassius",
      "category": "folk",
      "ref": "cassius#/sections/4/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Ithrel Aldermere has never missed a week. Not in ten years. The Rhodaine couriers say he has letters already written, sealed and dated, in case he is ever called away.",
+      "es": "Ithrel Aldermere no ha faltado ni una semana. En diez años. Los correos de Rhodaine dicen que tiene cartas ya escritas, selladas y fechadas, por si alguna vez tiene que irse."
+     },
+     "teller": {
+      "en": "a courier at Elyria",
+      "es": "un correo de Elyria"
+     },
+     "entry": "ithrel-aldermere",
+     "category": "folk",
+     "ref": "ithrel-aldermere#/sections/4/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Lysandria Caelvaron's two lines about his father are read aloud at the long table every hundred years. Ithrel has heard them once. He applauded.",
+      "es": "Las dos líneas de Lysandria Caelvaron sobre su padre se leen en voz alta en la mesa larga cada cien años. Ithrel las oyó una vez. Aplaudió."
+     },
+     "teller": {
+      "en": "a Caelvaron page",
+      "es": "un paje de Caelvaron"
+     },
+     "entry": "ithrel-aldermere",
+     "category": "folk",
+     "ref": "ithrel-aldermere#/sections/4/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "He keeps a Hunter's iron in his desk. Nobody knows whose.",
+      "es": "Guarda el hierro de un Cazador en su escritorio. Nadie sabe de quién es."
+     },
+     "teller": {
+      "en": "a Rhodaine copyist",
+      "es": "un copista de Rhodaine"
+     },
+     "entry": "ithrel-aldermere",
+     "category": "folk",
+     "ref": "ithrel-aldermere#/sections/4/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Lady Isolde asked my master which companies are recruiting. For a friend, she said.",
+      "es": "Lady Isolde le preguntó a mi señor qué compañías están reclutando. Para una amiga, dijo."
+     },
+     "teller": {
+      "en": "a clerk at Aldermere House",
+      "es": "un escribiente de la Casa Aldermere"
+     },
+     "entry": "isolde-aldermere",
+     "category": "folk",
+     "ref": "isolde-aldermere#/sections/3/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Grand Dame Ottilie has her down for a Pelagar. The Pelagars have not been told.",
+      "es": "La Gran Dama Ottilie la tiene apuntada para un Pelagar. A los Pelagar no les han dicho nada."
+     },
+     "teller": {
+      "en": "a salon wit",
+      "es": "un ingenioso de salón"
+     },
+     "entry": "isolde-aldermere",
+     "category": "folk",
+     "ref": "isolde-aldermere#/sections/3/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She paid eleven Anchors for one misprint card. Her father paid it back to the dealer, and then bought the plate.",
+      "es": "Pagó once Anclas por una sola carta con error de impresión. Su padre le devolvió el dinero al vendedor, y después compró la plancha."
+     },
+     "teller": {
+      "en": "an Inkers' Circle dealer",
+      "es": "un vendedor del Círculo de los Entintadores"
+     },
+     "entry": "isolde-aldermere",
+     "category": "folk",
+     "ref": "isolde-aldermere#/sections/3/list/2"
     },
     {
      "kind": "atlas",
@@ -27048,8 +27184,8 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 623,
-   "hooks": 181
+   "rumors": 626,
+   "hooks": 182
   },
   "northern-frontier": {
    "rumors": 96,
@@ -27061,7 +27197,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 329,
+   "rumors": 335,
    "hooks": 136,
    "sea": 1,
    "contracts": 5,

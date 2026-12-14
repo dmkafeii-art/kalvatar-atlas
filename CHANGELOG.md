@@ -2,6 +2,10 @@
 
 Changes players would notice, newest first. Started 2026-12-07; earlier history is in the commit log.
 
+## 2026-12-14
+
+- New entries: Ithrel Aldermere, the house's voice at Caelvaron's long table; Isolde Aldermere, the daughter the salons watch; and The Scrollwrights' Guild, the writers of the Hunters' adventure-scrolls and chronicles, at the Scroll Loft above the Inkers' press. (Flare, at Kafeii's request)
+
 ## 2026-12-13
 
 - Galven, cindren, tieflings and aasimar live about two hundred and fifty years (Galven, Cindren, The Marked); Cassius updated to match. Name, Rank, and What You Broke opens with a new first chapter: Emma lives at Aldermere House, and the whole city greets her on the walk down. (Flare, at Kafeii's request)

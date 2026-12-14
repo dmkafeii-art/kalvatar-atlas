@@ -59944,5 +59944,227 @@
    "quote": "La Logia está abierta. Siéntate. Cuéntame qué pasó.",
    "by": "Cassius, en el mostrador de noche"
   }
+ },
+ "ithrel-aldermere": {
+  "title": "Ithrel Aldermere",
+  "subtitle": "La voz de la Casa Aldermere en la mesa larga",
+  "summary": "El hijo mayor de la Casa Aldermere, un elfo completo criado en Elyria, que se sienta en el extremo de la mesa larga de Caelvaron como la voz de su padre en esa corte. Desaprueba a los Cazadores, que le quitaron a un hermano, y le escribe a la otra cada semana.",
+  "facts": [
+   [
+    "Pueblo",
+    "Elfo"
+   ],
+   [
+    "Casa",
+    "Aldermere, por su padre; Rhodaine, por su madre"
+   ],
+   [
+    "Asiento",
+    "el extremo de la mesa larga, en Elyria"
+   ],
+   [
+    "Cargo",
+    "la voz de la Casa Aldermere en la corte de Caelvaron"
+   ],
+   [
+    "Familia",
+    "Lord Aelric Aldermere (padre); una dama de Rhodaine (madre); Jasper (hermano, murió en el 165 EC); Emmeline e Isolde (medias hermanas)"
+   ],
+   [
+    "Sobre los Cazadores",
+    "en contra"
+   ],
+   [
+    "Escribe",
+    "a Emma, cada semana"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "En la mesa larga",
+    "paragraphs": [
+     "Cuando Aelric Aldermere se levantó de la mesa larga hace setenta años y se fue a Ventoro, su primera esposa se quedó en Elyria, y también su hijo. Ithrel creció en las torres blancas entre los que no mueren, aprendió la caligrafía en verso de Rhodaine antes de saber leer la lengua común, y ocupó su asiento en la mesa larga el día que llegó a la mayoría de edad: la última silla del extremo, la más cercana a los árboles, donde se le permite sentarse a la casa de un elfo que se fue y donde nunca nadie la llama por su nombre.",
+     "Se ha sentado allí desde entonces. Habla por la Casa Aldermere cuando la corte de Caelvaron tiene asuntos con Ventoro, que es a menudo, porque Aldermere vende la madera viva de Caelvaron. Es cortés, exacto y muy difícil de avergonzar, y la corte lleva setenta años intentándolo."
+    ]
+   },
+   {
+    "title": "Dos casas",
+    "paragraphs": [
+     "Ithrel no pertenece del todo a ninguna. En Elyria es el hijo del elfo que se fue. En Ventoro es el hermano que se quedó. Las dos cortes lo tratan con modales perfectos, y ninguna le ha preguntado nunca de qué lado de la puerta preferiría estar. Él nunca ha ofrecido la respuesta."
+    ]
+   },
+   {
+    "title": "El hermano que zarpó",
+    "paragraphs": [
+     "Ithrel estaba en Elyria en el 165 EC cuando su medio hermano Jasper, Cazador desde hacía cinco días, zarpó con la Coalición hacia las Fauces del Kraken. Nadie le escribió hasta que todo había terminado. Cree, y nunca ha dejado de creer, que si hubiera estado en Ventoro esa semana habría podido bajar a Jasper del barco. Nunca se lo ha perdonado. Tampoco les ha perdonado nada a los Cazadores, aunque es lo bastante justo para saber cuál de los dos rencores es el más difícil de sostener."
+    ]
+   },
+   {
+    "title": "Las cartas",
+    "paragraphs": [
+     "Le escribe a Emma cada semana, en papel crema grueso sellado con cera verde pálido y la marca de un archivista de Rhodaine, y ella las lee en el desayuno y se ríe al menos una vez. Desaprueba todo lo que ella hace. Nunca le ha pedido que deje de hacerlo. Cada carta termina igual, más o menos, y ella las ha guardado todas."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [],
+    "list": [
+     "“Ithrel Aldermere no ha faltado ni una semana. En diez años. Los correos de Rhodaine dicen que tiene cartas ya escritas, selladas y fechadas, por si alguna vez tiene que irse.” (un correo de Elyria)",
+     "“Las dos líneas de Lysandria Caelvaron sobre su padre se leen en voz alta en la mesa larga cada cien años. Ithrel las oyó una vez. Aplaudió.” (un paje de Caelvaron)",
+     "“Guarda el hierro de un Cazador en su escritorio. Nadie sabe de quién es.” (un copista de Rhodaine)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Te quiero más de lo que te desapruebo, y eso es muchísimo.",
+   "by": "Ithrel Aldermere, a su hermana"
+  }
+ },
+ "isolde-aldermere": {
+  "title": "Isolde Aldermere",
+  "subtitle": "La hija que miran los salones",
+  "summary": "La menor de la Casa Aldermere, semielfa de diecinueve años, de pelo oscuro donde su hermana es rubia, a quien están criando para el tipo de matrimonio que su hermana rompió. Tiene todas las cartas de los Entintadores que se han impreso de Lucy Grant.",
+  "facts": [
+   [
+    "Pueblo",
+    "Semielfa"
+   ],
+   [
+    "Edad",
+    "diecinueve años"
+   ],
+   [
+    "Casa",
+    "Aldermere"
+   ],
+   [
+    "Aspecto",
+    "pelo oscuro, los ojos grises de su madre"
+   ],
+   [
+    "Colecciona",
+    "todas las cartas de los Entintadores de Lucy Grant, en una caja lacada"
+   ],
+   [
+    "Los salones dicen",
+    "que la Gran Dama Ottilie Veldane ya tiene un nombre para ella"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La otra hija",
+    "paragraphs": [
+     "Cuando Emmeline Aldermere se levantó de su propio compromiso a los catorce y se volvió Cazadora, los salones de los anillos altos se dieron vuelta, como uno solo, a mirar a su hermana pequeña. No han dejado de mirarla. Isolde tenía nueve años. Ahora tiene diecinueve, y ha crecido siendo la hija que lo va a hacer como se debe: las lecciones correctas, los vestidos correctos, las cenas correctas, los jóvenes señores correctos a la distancia correcta.",
+     "Lo hace muy bien. Baila bien, tiene una letra preciosa, guarda la calma en compañía y la pierde en las escaleras, y sabe, desde el otro lado de un salón de baile, cuál de los jóvenes señores le debe dinero a su padre."
+    ]
+   },
+   {
+    "title": "La caja lacada",
+    "paragraphs": [
+     "Debajo de su cama hay una caja lacada, y en la caja están todas las cartas de los Entintadores que se han impreso de Lucy Grant, en orden, en fundas, incluidas dos con errores de impresión por las que pagó demasiado. Ha leído cada hoja suelta sobre Lucy al menos dos veces. Se sabe los rangos de los Cazadores, las campanas de las compañías, los hierros, y el nombre de cada compañía que asegura su padre. Nadie en la casa le ha preguntado nunca por qué."
+    ]
+   },
+   {
+    "title": "La hermana de su hermana",
+    "paragraphs": [
+     "Isolde adora a Emma y la envidia en partes exactamente iguales, y nunca ha podido saber cuál de las dos mitades va ganando. Es la única persona de la Casa Aldermere que puede hacer que Emma pierda una discusión. También es la que espera en la ventana las noches que Emma llega tarde."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [],
+    "list": [
+     "“Lady Isolde le preguntó a mi señor qué compañías están reclutando. Para una amiga, dijo.” (un escribiente de la Casa Aldermere)",
+     "“La Gran Dama Ottilie la tiene apuntada para un Pelagar. A los Pelagar no les han dicho nada.” (un ingenioso de salón)",
+     "“Pagó once Anclas por una sola carta con error de impresión. Su padre le devolvió el dinero al vendedor, y después compró la plancha.” (un vendedor del Círculo de los Entintadores)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "¿Es verdad lo de las alas? ¿Duele? ¿Puedo verlas?",
+   "by": "Isolde Aldermere, al conocer a Lucy Grant"
+  }
+ },
+ "scrollwrights-guild": {
+  "title": "El Gremio de Escribas de Gestas",
+  "gloss": "The Scrollwrights' Guild",
+  "subtitle": "Escriben lo que hicieron los Cazadores, y lo que las islas van a recordar",
+  "summary": "El gremio de los escritores que convierten los contratos de los Cazadores en rollos de aventuras y crónicas más largas. El Círculo de los Entintadores imprime lo que escriben; los Cronistas de la Logia llevan el registro oficial; los Escribas de Gestas deciden a cuál de los dos le creen las islas.",
+  "facts": [
+   [
+    "Qué es",
+    "un gremio menor, jurado al Congreso Mercantil a través del [[Círculo de los Entintadores|Inkers’ Circle]]"
+   ],
+   [
+    "Escribe",
+    "rollos de aventuras, crónicas, y alguna canción de vez en cuando"
+   ],
+   [
+    "Sede",
+    "el Desván de los Rollos, sobre la gran prensa del Círculo de los Entintadores en Ventoro"
+   ],
+   [
+    "Miembros",
+    "unos doscientos escritores en las islas, y otros tantos que dicen serlo"
+   ],
+   [
+    "Cuenta",
+    "las historias, para el Escalafón"
+   ],
+   [
+    "Un buen rollo paga",
+    "2 Anclas del Círculo, y más de la compañía"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Qué hacen",
+    "paragraphs": [
+     "Un Cronista de la Logia anota que una compañía tomó un contrato, lo terminó y perdió a un hombre. Un Escriba de Gestas anota lo que dijo ese hombre antes de morir, cómo estaba el mar y quién lloró. El Cronista tiene razón. Al Escriba lo leen.",
+     "El Gremio de Escribas de Gestas es el gremio de los que convierten el trabajo de los Cazadores en historias. Sus miembros escriben los rollos de aventuras baratos que el Círculo de los Entintadores vende cada temporada, las crónicas encuadernadas más largas de las compañías famosas y, de vez en cuando, una canción que todas las tabernas de las islas se saben antes de que termine el mes. El Círculo la imprime. El Gremio la escribe. Los dos llevan discutiendo cuál importa más desde que existen."
+    ]
+   },
+   {
+    "title": "Cómo se hace un rollo",
+    "paragraphs": [],
+    "list": [
+     "**Seguir.** Un Escriba se pega a una compañía durante un contrato, con o sin su permiso. Casi todas aceptan, porque una compañía a la que quieren los rollos consigue patrocinadores.",
+     "**Preguntar.** Los que no siguen a nadie se sientan en las tabernas de la Logia y les pagan los tragos a los que volvieron.",
+     "**Comprobar.** Desde que el Escalafón empezó a contar las historias, el Gremio coteja cada rollo con el registro público de contratos terminados de la Logia antes de que el Círculo acepte imprimirlo. Un rollo que no coincide con el registro sale marcado *según se cuenta*, y todo el mundo sabe lo que eso quiere decir.",
+     "**Imprimir.** El Círculo paga el manuscrito, imprime el rollo y le paga al escritor una parte de cada copia vendida."
+    ]
+   },
+   {
+    "title": "El Escalafón",
+    "paragraphs": [
+     "Los Escribas de Gestas son uno de los tres oficios que calculan el Escalafón, junto a los Entintadores y los bordadores de parches. Cuentan las historias: qué rollos se agotan, cuáles se copian a mano, cuáles se leen en voz alta hasta que el papel se ablanda. Cada año los acusan de escribir bien de sus amigos, y cada año la cuenta de trabajo terminado casi siempre los absuelve."
+    ]
+   },
+   {
+    "title": "El Desván de los Rollos",
+    "paragraphs": [
+     "La sede del Gremio en Ventoro es el largo desván sobre la gran prensa del Círculo, tibio todo el año por las máquinas de abajo y con olor a tinta y papel mojado. Cualquiera puede subir la escalera y ofrecer un relato. La regla del Gremio es que a un relato ofrecido en el Desván nunca se le niega una lectura, y nunca se le promete una impresión."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [],
+    "list": [
+     "“Los Escribas de Gestas llevan un segundo Escalafón, de los Cazadores que les han pedido que no escriban sobre ellos. Es la lista más interesante.” (un impresor del Círculo)",
+     "“El rollo más famoso de los últimos diez años lo escribió una Escriba que nunca salió del Desván. Cada palabra es verdad. Nadie ha averiguado nunca quién se lo contó.” (un tabernero de la Logia)",
+     "“Una compañía le pagó una vez a un Escriba para que la hiciera ver valiente, y le pagó a otro para que hiciera ver tonta a su rival. La misma mujer aceptó los dos trabajos.” (una Plata de Ventoro)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [
+     "Un Escriba de Gestas quiere seguir al grupo en su próximo contrato y va a escribir lo que pase estén de acuerdo o no. Un rollo sobre el grupo se está vendiendo muy bien, y nada de lo que cuenta pasó. Un Cazador moribundo le pide al grupo que lleve su propio relato al Desván de los Rollos, porque la versión que tiene la Logia está mal."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "El Cronista tiene razón. Al Escriba lo leen.",
+   "by": "un dicho del Desván de los Rollos"
+  }
  }
 }

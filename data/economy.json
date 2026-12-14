@@ -21299,6 +21299,36 @@
     ]
    ],
    "ref": "house-aldermere#/sections/2/paragraphs/0"
+  },
+  {
+   "entry": "isolde-aldermere",
+   "kind": "rumor",
+   "text": {
+    "en": "“She paid eleven Anchors for one misprint card.",
+    "es": "“Pagó once Anclas por una sola carta con error de impresión."
+   },
+   "bits": [
+    [
+     1100,
+     1100
+    ]
+   ],
+   "ref": "isolde-aldermere#/sections/3/list/2"
+  },
+  {
+   "entry": "scrollwrights-guild",
+   "kind": "documented",
+   "text": {
+    "en": "A good scroll earns: 2 Anchors from the Circle, and more from the company",
+    "es": "Un buen rollo paga: 2 Anclas del Círculo, y más de la compañía"
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "scrollwrights-guild#/facts/5"
   }
  ],
  "pay": [
@@ -24823,6 +24853,22 @@
    ],
    "ref": "house-aldermere#/sections/2/paragraphs/0",
    "period": "year"
+  },
+  {
+   "entry": "scrollwrights-guild",
+   "kind": "documented",
+   "text": {
+    "en": "A good scroll earns: 2 Anchors from the Circle, and more from the company",
+    "es": "Un buen rollo paga: 2 Anclas del Círculo, y más de la compañía"
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "scrollwrights-guild#/facts/5",
+   "period": null
   }
  ],
  "fees": [

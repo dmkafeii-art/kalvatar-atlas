@@ -25,10 +25,10 @@ export default {
     members: [
       { key: 'aelric', name: 'Aelric Aldermere', title: ['Lord', 'Lord'], roles: ['head', 'founder'], refs: ['f:Head', 's3.l0', 's1.l1'] },
       { key: 'ingrid', name: 'Ingrid Aldermere', title: ['Lady', 'Lady'], roles: ['married-in'], refs: ['s3.l1'] },
-      { key: 'ithrel', name: 'Ithrel Aldermere', roles: ['family'], refs: ['s3.l2'] },
+      { key: 'ithrel', name: 'Ithrel Aldermere', entry: 'ithrel-aldermere', roles: ['family'], refs: ['s3.l2'] },
       { key: 'jasper', name: 'Jasper Aldermere', roles: ['family', 'historical'], refs: ['s3.l3', 's1.l3'] },
       { key: 'emmeline', name: 'Emmeline Aldermere', also: ['Emma Lindholm'], entry: 'emma-lindholm', roles: ['family'], refs: ['s3.l4', 'emma-lindholm#f:Born'] },
-      { key: 'isolde', name: 'Isolde Aldermere', roles: ['family'], refs: ['s3.l5'] },
+      { key: 'isolde', name: 'Isolde Aldermere', entry: 'isolde-aldermere', roles: ['family'], refs: ['s3.l5'] },
     ],
     kin: [
       ['aelric', 'spouse', 'ingrid', 's3.l1'],

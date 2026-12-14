@@ -1322,7 +1322,7 @@
    },
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 3
+   "linkedFrom": 4
   },
   {
    "id": "frosthold",
@@ -5416,24 +5416,24 @@
     "legs": 2
    },
    {
-    "id": "crystalhaven",
-    "name": {
-     "en": "Crystalhaven",
-     "es": "Refugio de Cristal"
-    },
-    "region": "icy-expanse",
-    "port": "legal",
-    "cityChart": false,
-    "linkedFrom": 3,
-    "legs": 1
-   },
-   {
     "id": "elyria",
     "name": {
      "en": "Elyria",
      "es": "Elyria"
     },
     "region": "heartland",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 4,
+    "legs": 1
+   },
+   {
+    "id": "crystalhaven",
+    "name": {
+     "en": "Crystalhaven",
+     "es": "Refugio de Cristal"
+    },
+    "region": "icy-expanse",
     "port": "legal",
     "cityChart": false,
     "linkedFrom": 3,

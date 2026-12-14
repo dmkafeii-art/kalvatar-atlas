@@ -51398,7 +51398,8 @@
    "crafts-and-guilds",
    "hunter-companies",
    "faction-standing",
-   "the-ranking"
+   "the-ranking",
+   "scrollwrights-guild"
   ],
   "aliases": [
    "Inkers",
@@ -70650,7 +70651,9 @@
    "krakens-maw",
    "house-aldermere",
    "the-ranking",
-   "cassius"
+   "cassius",
+   "ithrel-aldermere",
+   "isolde-aldermere"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",
@@ -73032,7 +73035,9 @@
    "goldwind",
    "hunter-companies",
    "noble-houses",
-   "battle-of-the-krakens-maw"
+   "battle-of-the-krakens-maw",
+   "ithrel-aldermere",
+   "isolde-aldermere"
   ]
  },
  {
@@ -73162,9 +73167,7 @@
   "aliases": [
    "Ranking",
    "Hunter Ranking",
-   "the public Ranking",
-   "Scrollwrights",
-   "Scrollwrights' Guild"
+   "the public Ranking"
   ],
   "translations": {
    "es": "complete"
@@ -73178,7 +73181,8 @@
    "hunter-companies",
    "titania-and-the-iron-swan",
    "emma-lindholm",
-   "reinhardt-holst"
+   "reinhardt-holst",
+   "scrollwrights-guild"
   ]
  },
  {
@@ -73377,6 +73381,278 @@
    "emma-lindholm",
    "andy-lodge-clerk",
    "hunters"
+  ]
+ },
+ {
+  "id": "ithrel-aldermere",
+  "category": "folk",
+  "region": "Central Heartland",
+  "title": "Ithrel Aldermere",
+  "subtitle": "House Aldermere's voice at the long table",
+  "summary": "The eldest son of House Aldermere, a full elf raised at Elyria, who sits far down Caelvaron's long table as his father's voice in that court. He disapproves of the Hunters, who took one of his siblings, and writes to the other one every week.",
+  "facts": [
+   [
+    "People",
+    "Elf"
+   ],
+   [
+    "House",
+    "Aldermere, by his father; Rhodaine, by his mother"
+   ],
+   [
+    "Seat",
+    "the far end of the long table at Elyria"
+   ],
+   [
+    "Office",
+    "House Aldermere's voice in the court of Caelvaron"
+   ],
+   [
+    "Family",
+    "Lord Aelric Aldermere (father); a lady of Rhodaine (mother); Jasper (brother, died 165 EC); Emmeline and Isolde (half-sisters)"
+   ],
+   [
+    "On the Hunters",
+    "against them"
+   ],
+   [
+    "Writes",
+    "to Emma, every week"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "At the long table",
+    "paragraphs": [
+     "When Aelric Aldermere rose from the long table seventy years ago and left for Goldwind, his first wife stayed at Elyria, and so did their son. Ithrel grew up in the white towers among the deathless, learned Rhodaine verse-script before he could read Common, and took his seat at the long table on the day he came of age: the last chair at the far end, nearest the trees, where the house of an elf who left is allowed to sit and is never once addressed by name.",
+     "He has sat there ever since. He speaks for House Aldermere when the court of Caelvaron has business with Goldwind, which is often, because Aldermere sells Caelvaron's living-wood. He is courteous, exact and very hard to embarrass, and the court has been trying for seventy years."
+    ]
+   },
+   {
+    "title": "Two houses",
+    "paragraphs": [
+     "Ithrel belongs entirely to neither. At Elyria he is the son of the elf who left. In Goldwind he is the brother who stayed. Both courts treat him with perfect manners, and neither has ever asked him which side of the door he would rather be on. He has never volunteered the answer."
+    ]
+   },
+   {
+    "title": "The brother who sailed",
+    "paragraphs": [
+     "Ithrel was at Elyria in 165 EC when his half-brother Jasper, five days a Hunter, sailed with the Coalition for the Kraken's Maw. Nobody wrote to tell him until it was over. He believes, and has never stopped believing, that if he had been in Goldwind that week he could have talked Jasper off the ship. He has never forgiven himself. He has never forgiven the Hunters either, though he is fair enough to know which of the two is the harder grudge to keep."
+    ]
+   },
+   {
+    "title": "The letters",
+    "paragraphs": [
+     "He writes to Emma every week, thick cream paper sealed in pale green wax with a Rhodaine archivist's mark, and she reads them at breakfast and laughs at least once. He disapproves of everything she does. He has never once asked her to stop. Every letter ends the same way, more or less, and she has kept every one."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "“Ithrel Aldermere has never missed a week. Not in ten years. The Rhodaine couriers say he has letters already written, sealed and dated, in case he is ever called away.” (a courier at Elyria)",
+     "“Lysandria Caelvaron's two lines about his father are read aloud at the long table every hundred years. Ithrel has heard them once. He applauded.” (a Caelvaron page)",
+     "“He keeps a Hunter's iron in his desk. Nobody knows whose.” (a Rhodaine copyist)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "I love you more than I disapprove of you, and that is a great deal.",
+   "by": "Ithrel Aldermere, to his sister"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "house-aldermere",
+   "house-caelvaron",
+   "elyria",
+   "emma-lindholm",
+   "isolde-aldermere",
+   "battle-of-the-krakens-maw"
+  ]
+ },
+ {
+  "id": "isolde-aldermere",
+  "category": "folk",
+  "region": "Central Heartland",
+  "title": "Isolde Aldermere",
+  "subtitle": "The daughter the salons watch",
+  "summary": "The youngest of House Aldermere, a half-elf of nineteen, dark-haired where her sister is fair, being raised for the kind of marriage her sister broke. She owns every Inkers' card ever printed of Lucy Grant.",
+  "facts": [
+   [
+    "People",
+    "Half-elf"
+   ],
+   [
+    "Age",
+    "nineteen"
+   ],
+   [
+    "House",
+    "Aldermere"
+   ],
+   [
+    "Looks",
+    "dark hair, her mother's grey eyes"
+   ],
+   [
+    "Collects",
+    "every Inkers' card of Lucy Grant, in a lacquered box"
+   ],
+   [
+    "The salons say",
+    "Grand Dame Ottilie Veldane already has a name for her"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The other daughter",
+    "paragraphs": [
+     "When Emmeline Aldermere walked out of her own betrothal at fourteen and became a Hunter, the salons of the upper rings turned, as one, to look at her little sister. They have been looking ever since. Isolde was nine. She is nineteen now, and she has grown up being the daughter who will do it properly: the right lessons, the right gowns, the right suppers, the right young lords at the right distance.",
+     "She is very good at it. She dances well, writes a beautiful hand, keeps her temper in company and loses it on the stairs, and can tell, from across a ballroom, which of the young lords has a debt with her father."
+    ]
+   },
+   {
+    "title": "The lacquered box",
+    "paragraphs": [
+     "Under her bed is a lacquered box, and in the box is every Inkers' card ever printed of Lucy Grant, in order, in sleeves, including two misprints she paid far too much for. She has read every broadsheet about Lucy at least twice. She knows the Hunter ranks, the bells, the irons, and the name of every company her father insures. Nobody in the house has ever asked her why."
+    ]
+   },
+   {
+    "title": "Her sister's sister",
+    "paragraphs": [
+     "Isolde adores Emma and is jealous of her in exactly equal parts, and has never been able to tell which half is winning. She is the one person in House Aldermere who can make Emma lose an argument. She is also the one who waits at the window on the nights Emma is late."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "“Lady Isolde asked my master which companies are recruiting. For a friend, she said.” (a clerk at Aldermere House)",
+     "“Grand Dame Ottilie has her down for a Pelagar. The Pelagars have not been told.” (a salon wit)",
+     "“She paid eleven Anchors for one misprint card. Her father paid it back to the dealer, and then bought the plate.” (an Inkers' Circle dealer)"
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "Is it true about the wings? Does it hurt? Can I see?",
+   "by": "Isolde Aldermere, meeting Lucy Grant"
+  },
+  "source": "Our Way to the Top! · 175 EC",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "house-aldermere",
+   "emma-lindholm",
+   "ithrel-aldermere",
+   "lucy-grant",
+   "ranking-cards",
+   "house-veldane"
+  ]
+ },
+ {
+  "id": "scrollwrights-guild",
+  "category": "power",
+  "region": "All regions",
+  "title": "The Scrollwrights' Guild",
+  "subtitle": "They write down what the Hunters did, and what the islands will remember",
+  "summary": "The guild of writers who turn the Hunters' contracts into adventure-scrolls and longer chronicles. The Inkers' Circle prints what they write; the Lodge Chroniclers keep the official record; the Scrollwrights decide which of the two the islands believe.",
+  "facts": [
+   [
+    "What it is",
+    "a lesser guild, sworn to the Mercantile Congress through the Inkers' Circle"
+   ],
+   [
+    "Writes",
+    "adventure-scrolls, chronicles, and the occasional song"
+   ],
+   [
+    "Seat",
+    "the Scroll Loft, above the Inkers' Circle's great press in Goldwind"
+   ],
+   [
+    "Members",
+    "about two hundred writers in the islands, and as many who say they are"
+   ],
+   [
+    "Counts",
+    "the stories, for the Ranking"
+   ],
+   [
+    "A good scroll earns",
+    "2 Anchors from the Circle, and more from the company"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "What they do",
+    "paragraphs": [
+     "A Lodge Chronicler writes down that a company took a contract, finished it, and lost one man. A Scrollwright writes down what the man said before he died, what the sea looked like, and who cried. The Chronicler is right. The Scrollwright is read.",
+     "The Scrollwrights' Guild is the guild of the people who turn the Hunters' work into stories. Its members write the cheap adventure-scrolls the Inkers' Circle sells every season, the longer bound chronicles of famous companies, and, now and then, a song that every tavern in the islands knows by the end of the month. The Circle prints it. The Guild writes it. The two have been arguing about which of them matters more for as long as either has existed."
+    ]
+   },
+   {
+    "title": "How a scroll is made",
+    "paragraphs": [],
+    "list": [
+     "**Following.** A Scrollwright attaches to a company for a contract, with or without its blessing. Most companies agree, because a company the scrolls love gets sponsors.",
+     "**Asking.** The ones who do not follow sit in Lodge taverns and buy drinks for whoever came home.",
+     "**Checking.** Since the Ranking began to count stories, the Guild checks every scroll against the Lodge's public record of finished contracts before the Circle will print it. A scroll that cannot be matched to the record goes out marked *as told*, and everybody knows what that means.",
+     "**Printing.** The Circle pays for the manuscript, prints the scroll, and pays the writer a share of every copy sold."
+    ]
+   },
+   {
+    "title": "The Ranking",
+    "paragraphs": [
+     "The Scrollwrights are one of the three trades that reckon the Ranking, alongside the Inkers and the patch-stitchers. They count the stories: which scrolls sell out, which are copied by hand, which are read aloud until the paper goes soft. They are accused, every year, of writing up their friends, and every year the finished-work count mostly clears them."
+    ]
+   },
+   {
+    "title": "The Scroll Loft",
+    "paragraphs": [
+     "The Guild's hall in Goldwind is the long loft above the Circle's great press, warm all year from the machines below and smelling of ink and wet paper. Anyone may climb the stair and offer a tale. The Guild's rule is that a tale offered at the Loft is never refused a reading, and never promised a printing."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [],
+    "list": [
+     "“The Scrollwrights keep a second Ranking, of the Hunters who have asked them not to write about them. It is the more interesting list.” (a Circle printer)",
+     "“The most famous scroll of the last ten years was written by a Scrollwright who never left the Loft. Every word of it is true. Nobody has ever found out who told her.” (a Lodge tavern-keeper)",
+     "“A company once paid a Scrollwright to make it look brave, and paid a second one to make its rival look foolish. The same woman took both jobs.” (a Goldwind Silver)"
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [
+     "A Scrollwright wants to follow the party on their next contract and will write what happens whether they agree or not. A scroll about the party is selling very well, and none of it happened. A dying Hunter asks the party to carry his own account to the Scroll Loft, because the version the Lodge has is wrong."
+    ]
+   }
+  ],
+  "epigraph": {
+   "quote": "The Chronicler is right. The Scrollwright is read.",
+   "by": "a saying at the Scroll Loft"
+  },
+  "source": "Hunters · 175 EC",
+  "aliases": [
+   "Scrollwrights",
+   "Scroll Loft"
+  ],
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "inkers-circle",
+   "the-ranking",
+   "hunters",
+   "hunter-companies",
+   "hesper-quarrie",
+   "guilds-of-the-congress"
   ]
  }
 ]
