@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: playable local edition for Kafeii
+
+- Latest integrated CI run #130 passed. Cloudflare/Google staging still not configured; no connector access to those accounts. To unblock play, `solo/playtest-local.html` is a self-contained Spanish test artifact delivered directly to Kafeii, matching the tested Goldwind fixture loop (not the connected Worker implementation). Uses existing public scene art URLs with a fallback, no API, no private data, separate local save/import/export. Not added to main or published via Pages. Character rules and content are a small adapted local subset; no full combat, defeat restore, live AI, or online saves. No charges.
+- Chromium test exercised character creation, typed action, dice, satchel quest, Nell recruitment, purchase, voyage, save rehydration, 390/1280px layouts, export/import, no JS exceptions, external requests blocked. Browser policy prevented direct file:// or loopback navigation, so tested HTML via set_content with stubbed localStorage; actual file opening/storage depends on user browser. The hosted alpha remains the target; Flare should proceed with authorized staging configuration rather than expanding this temporary local edition.
+
+
 ## 2026-12-14, Nova: staging integration and owner playtest
 
 - Merged Flare PR #29 into `nova/solo-rpg` (`5e5bd6e`); its CI run #121 passed. `solo/ui/alpha.mjs?v=3` and `alpha.css?v=2` now describe actual death modes, show last checkpoint and restored/defeated/ended notices, prioritize restore, hide free actions when defeated/ended, show character goal/bio/appearance and last five NPC memories. Existing backend unchanged. Source syntax and all 71 literal DOM references checked. Added six browser assertions for checkpoint and memories; latest browser run not verified yet.
