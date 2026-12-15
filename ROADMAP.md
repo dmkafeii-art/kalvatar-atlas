@@ -123,3 +123,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: Alpha 01.4 Faces of Goldwind: Eryndor, optional folio quest, branching personal dialogue, four relationship measures, companion-specific solutions, two-person banter and companion profile UI. 55 regression assertions pass in JS isolate; production browser verification pending.
 
 - **Implemented — Nova**: Alpha 01.5.1 two-tap choice confirmation with gold pulse, cancel/switch, automatic scroll to page top, EN/ES and reduced motion. 100 simulated client regression assertions passed; live browser QA pending.
+
+- **In progress — Nova**: Alpha 01.5.2 contextual random encounters during district movement and optional Duskmire marsh walks; low frequency, noncombat social/environmental choices, saved pending encounters and EN/ES. No new Atlas canon or hosted alpha changes.
