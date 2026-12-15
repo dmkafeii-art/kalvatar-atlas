@@ -115,3 +115,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: Alpha 01.2 Stories of the Ports: three optional encounters, 24 new action identifiers, local reputation, companions, economy, two-way passage, v1 save migration. 27 client simulation checks passed; real browser/deployment QA pending.
 
 - **Implemented — Nova**: Alpha 01.3 The Adventurer: two encounters, nonlethal practice, negotiation/retreat, companion assistance, three defeat modes, milestone XP and five talents, equipment and oilskin protection. 30 persistent regression assertions plus DOM validation; production browser QA pending.
+
+- **In progress — Nova**: Alpha 01.4 Faces of Goldwind, second recruitable companion, personal dialogue branches, relationship profiles, multi-district story and companion-specific solutions. Public local saves only; no new canon or live AI.
