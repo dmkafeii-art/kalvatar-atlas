@@ -1,0 +1,77 @@
+// The narrator contract. Any narrator (the mock, or a model behind the provider adapter) returns plain JSON
+// that this module checks before the engine reads it. A proposal is advice: the engine decides.
+//
+// interpret(ctx) → { "affordance": "<an id from ctx.affordances>" | null,
+//                    "intent": "<what the player is trying to do, one line>",
+//                    "check": null | { "skill", "dc", "mode", "stakes", "reason" } }
+// narrate(ctx)   → { "narration": "<text in ctx.language>",
+//                    "speaker": "<id of an NPC in ctx.npcs>" | null,
+//                    "choices": [ { "id": "<an id from ctx.affordances>", "label": "<short>" } ],
+//                    "proposals": [ soft effects, see engine.mjs SOFT_EFFECTS ],
+//                    "summary": "<one line for the turn history>" }
+export const LIMITS = Object.freeze({ intent: 200, reason: 160, narration: 2400, label: 90, summary: 200, choices: 6, proposals: 8 });
+
+// Control characters out (newlines and tabs stay); the interface still renders everything as text.
+export const cleanText = (s, max) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F‪-‮⁦-⁩]/g, '').trim().slice(0, max);
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+
+export function validateInterpretation(obj, ctx) {
+  const errors = [];
+  if (!isObj(obj)) return { ok: false, value: null, errors: ['not an object'] };
+  for (const k of Object.keys(obj)) if (!['affordance', 'intent', 'check'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
+  const value = { affordance: null, intent: '', check: null };
+  if (obj.affordance != null) {
+    if (typeof obj.affordance === 'string' && ctx.affordances.some(a => a.id === obj.affordance)) value.affordance = obj.affordance;
+    else errors.push('affordance not offered');
+  }
+  if (obj.intent != null) value.intent = typeof obj.intent === 'string' ? cleanText(obj.intent, LIMITS.intent) : '';
+  if (obj.check != null) {
+    const c = obj.check, a = ctx.allowed;
+    const mode = c?.mode ?? 'normal', stakes = c?.stakes ?? 'none';
+    if (isObj(c) && a.skills.includes(c.skill) && a.dcs.includes(c.dc) && a.modes.includes(mode) && a.stakes.includes(stakes)) {
+      value.check = { skill: c.skill, dc: c.dc, mode, stakes, reason: typeof c.reason === 'string' ? cleanText(c.reason, LIMITS.reason) : '' };
+    } else errors.push('check outside the rules');
+  }
+  return { ok: true, value, errors };
+}
+
+export function validateNarration(obj, ctx) {
+  const errors = [];
+  if (!isObj(obj)) return { ok: false, value: null, errors: ['not an object'] };
+  if (typeof obj.narration !== 'string' || !obj.narration.trim()) return { ok: false, value: null, errors: ['missing narration'] };
+  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
+  const value = { narration: cleanText(obj.narration, LIMITS.narration), speaker: null, choices: [], proposals: [], summary: '' };
+  if (obj.narration.length > LIMITS.narration) errors.push('narration truncated');
+  if (obj.speaker != null) {
+    if (typeof obj.speaker === 'string' && ctx.npcs.some(n => n.id === obj.speaker)) value.speaker = obj.speaker;
+    else errors.push('speaker not present');
+  }
+  if (Array.isArray(obj.choices)) {
+    for (const c of obj.choices.slice(0, LIMITS.choices)) {
+      if (isObj(c) && typeof c.id === 'string' && typeof c.label === 'string' && c.label.trim()) value.choices.push({ id: c.id.slice(0, 120), label: cleanText(c.label, LIMITS.label) });
+      else errors.push('invalid choice');
+    }
+  } else if (obj.choices != null) errors.push('choices is not a list');
+  if (Array.isArray(obj.proposals)) {
+    if (obj.proposals.length > LIMITS.proposals) errors.push('too many proposals');
+    value.proposals = obj.proposals.slice(0, LIMITS.proposals).filter(isObj);
+  } else if (obj.proposals != null) errors.push('proposals is not a list');
+  if (typeof obj.summary === 'string') value.summary = cleanText(obj.summary, LIMITS.summary);
+  return { ok: true, value, errors };
+}
+
+// Models sometimes wrap JSON in prose or code fences: take the first balanced object, nothing else.
+export function extractJSON(text) {
+  if (typeof text !== 'string') return null;
+  const start = text.indexOf('{');
+  if (start < 0) return null;
+  let depth = 0, inString = false, escaped = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) { if (escaped) escaped = false; else if (ch === '\\') escaped = true; else if (ch === '"') inString = false; continue; }
+    if (ch === '"') inString = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) { try { return JSON.parse(text.slice(start, i + 1)); } catch { return null; } }
+  }
+  return null;
+}

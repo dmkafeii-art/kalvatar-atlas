@@ -1,0 +1,285 @@
+// HTTP API of the solo Worker. Every route is private, no-store and JSON. Saves belong to one signed-in,
+// invited account; any other account gets 404, never a hint that the save exists.
+//
+//   GET    /api/solo/session                 who is signed in, alpha access, narrator mode, quotas
+//   GET    /api/solo/starts                  public start list (no sign-in needed, no AI)
+//   GET    /api/solo/saves                   my saves
+//   POST   /api/solo/saves                   { requestId, character, origin?, startId, language }   idempotent
+//   GET    /api/solo/saves/:id               one save (player view)
+//   DELETE /api/solo/saves/:id               delete a save and its turns
+//   GET    /api/solo/saves/:id/turns         journal of committed turns (?before=<version>&limit=<n>)
+//   GET    /api/solo/saves/:id/export        everything the player may see, as a download
+//   POST   /api/solo/saves/:id/turns         { turnId, expectedVersion, action: { type: 'choice', choiceId } | { type: 'free', text } }
+import { TurnError } from './engine.mjs';
+import { epochAt } from './calendar.mjs';
+import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
+import { validateState, migrateState, newSecret } from './state.mjs';
+import { worstCaseTurn } from './narrator/index.mjs';
+
+const MAX_BODY = 16 * 1024;
+const LEASE_SECONDS = 90;
+const MAX_ACTION_TEXT = 500;
+const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export)?$/;
+const HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Cache-Control': 'private, no-store',
+  'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+};
+
+const json = (status, body, extra = {}) => new Response(body === null ? null : JSON.stringify(body), { status, headers: { ...HEADERS, ...extra } });
+const error = (status, code, extra = {}, headers = {}) => json(status, { error: code, ...extra }, headers);
+const isUniqueViolation = e => /UNIQUE constraint failed|SQLITE_CONSTRAINT/i.test(String(e?.message || e));
+
+export function createSoloService({ db, engine, auth, origin, narrator, pricing = null, limits, budget, now = () => Date.now() }) {
+  const stmt = (sql, ...args) => db.prepare(sql).bind(...args);
+  const iso = () => new Date(now()).toISOString();
+  const secs = () => Math.floor(now() / 1000);
+
+  async function invited(user) {
+    if (!user?.email) return false;
+    return Boolean(await stmt('SELECT 1 AS ok FROM solo_invites WHERE email = ? AND revoked_at IS NULL', user.email.toLowerCase()).first());
+  }
+
+  async function readBody(request) {
+    if (!(request.headers.get('Content-Type') || '').toLowerCase().startsWith('application/json')) throw new TurnError('unsupported_media_type', null, 415);
+    const declared = Number(request.headers.get('Content-Length') || 0);
+    if (declared > MAX_BODY) throw new TurnError('body_too_large', null, 413);
+    const text = await request.text();
+    if (text.length > MAX_BODY) throw new TurnError('body_too_large', null, 413);
+    try { return JSON.parse(text); } catch { throw new TurnError('invalid_json', null, 400); }
+  }
+
+  async function loadSave(id, userId) {
+    const row = await stmt('SELECT * FROM solo_saves WHERE id = ? AND owner_id = ?', id, userId).first();
+    if (!row) return null;
+    const state = validateState(migrateState(JSON.parse(row.state)), engine.world);
+    return { row, state, secret: JSON.parse(row.secret) };
+  }
+
+  const meta = row => ({ id: row.id, title: row.title, startId: row.start_id, status: row.status, version: row.version, worldVersion: row.world_version, createdAt: row.created_at, updatedAt: row.updated_at });
+
+  // ---------------------------------------------------------------- saves
+
+  async function listSaves(user) {
+    const rows = (await stmt('SELECT id, title, start_id, status, version, world_version, created_at, updated_at FROM solo_saves WHERE owner_id = ? ORDER BY updated_at DESC LIMIT 50', user.userId).all()).results || [];
+    return json(200, { saves: rows.map(meta) });
+  }
+
+  async function createSave(request, user) {
+    const body = await readBody(request);
+    if (!REQUEST_ID.test(body?.requestId || '')) return error(400, 'invalid_request_id');
+    const existing = await stmt('SELECT * FROM solo_saves WHERE owner_id = ? AND create_request_id = ?', user.userId, body.requestId).first();
+    if (existing) return json(200, { save: meta(existing), view: engine.playerView(JSON.parse(existing.state)), replayed: true });
+    let state;
+    try {
+      state = engine.createState({ characterInput: body.character, origin: body.origin || {}, startId: body.startId, language: body.language, epoch: epochAt(new Date(now())) });
+    } catch (e) {
+      if (e instanceof TurnError) return error(e.status, e.code);
+      return error(422, 'invalid_character', { detail: String(e.message).slice(0, 160) });
+    }
+    const id = 's_' + newId();
+    const stamp = iso();
+    try {
+      const res = await stmt(
+        `INSERT INTO solo_saves (id, owner_id, create_request_id, title, start_id, schema_version, world_version, rules_version, status, version, state, secret, created_at, updated_at)
+         SELECT ?, ?, ?, ?, ?, ?, ?, ?, 'active', 1, ?, ?, ?, ?
+         WHERE (SELECT COUNT(*) FROM solo_saves WHERE owner_id = ?) < ?`,
+        id, user.userId, body.requestId, state.character.name, state.start.id, state.schemaVersion, state.worldVersion, state.rulesVersion,
+        JSON.stringify(state), JSON.stringify(newSecret(newSeed())), stamp, stamp, user.userId, limits.savesPerUser,
+      ).run();
+      if (!res.meta.changes) return error(409, 'save_limit', { limit: limits.savesPerUser });
+    } catch (e) {
+      if (!isUniqueViolation(e)) throw e;
+      const row = await stmt('SELECT * FROM solo_saves WHERE owner_id = ? AND create_request_id = ?', user.userId, body.requestId).first();
+      return json(200, { save: meta(row), view: engine.playerView(JSON.parse(row.state)), replayed: true });
+    }
+    const row = await stmt('SELECT * FROM solo_saves WHERE id = ?', id).first();
+    return json(201, { save: meta(row), view: engine.playerView(state) });
+  }
+
+  async function getSave(id, user) {
+    const s = await loadSave(id, user.userId);
+    if (!s) return error(404, 'not_found');
+    return json(200, { save: meta(s.row), view: engine.playerView(s.state) });
+  }
+
+  async function deleteSave(request, id, user) {
+    const [, gone] = await db.batch([
+      stmt('DELETE FROM solo_turns WHERE save_id IN (SELECT id FROM solo_saves WHERE id = ? AND owner_id = ?)', id, user.userId),
+      stmt('DELETE FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId),
+    ]);
+    return gone.meta.changes ? json(204, null) : error(404, 'not_found');
+  }
+
+  async function listTurns(url, id, user) {
+    const own = await stmt('SELECT version FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
+    if (!own) return error(404, 'not_found');
+    const before = Math.max(1, Math.min(Number(url.searchParams.get('before')) || own.version, own.version));
+    const limit = Math.max(1, Math.min(Number(url.searchParams.get('limit')) || 20, 50));
+    const rows = (await stmt('SELECT base_version, response FROM solo_turns WHERE save_id = ? AND base_version < ? ORDER BY base_version DESC LIMIT ?', id, before, limit).all()).results || [];
+    return json(200, { turns: rows.map(r => JSON.parse(r.response)), next: rows.length === limit ? rows.at(-1).base_version : null });
+  }
+
+  async function exportSave(id, user) {
+    const s = await loadSave(id, user.userId);
+    if (!s) return error(404, 'not_found');
+    const rows = (await stmt('SELECT response FROM solo_turns WHERE save_id = ? ORDER BY base_version', id).all()).results || [];
+    return json(200, { format: 'kalvatar-solo-export/1', exportedAt: iso(), save: meta(s.row), state: s.state, turns: rows.map(r => JSON.parse(r.response)) },
+      { 'Content-Disposition': `attachment; filename="kalvatar-${id}.json"` });
+  }
+
+  // ---------------------------------------------------------------- turns
+
+  function readAction(a) {
+    if (!a || typeof a !== 'object') return null;
+    if (a.type === 'choice' && typeof a.choiceId === 'string' && a.choiceId.length <= 120) return { type: 'choice', choiceId: a.choiceId };
+    if (a.type === 'free' && typeof a.text === 'string' && a.text.trim() && a.text.length <= MAX_ACTION_TEXT) return { type: 'free', text: a.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim() };
+    return null;
+  }
+
+  async function playTurn(request, id, user) {
+    const body = await readBody(request);
+    if (!REQUEST_ID.test(body?.turnId || '')) return error(400, 'invalid_turn_id');
+    if (!Number.isInteger(body.expectedVersion) || body.expectedVersion < 1) return error(400, 'invalid_expected_version');
+    const action = readAction(body.action);
+    if (!action) return error(400, 'invalid_action', { maxText: MAX_ACTION_TEXT });
+    const requestHash = await sha256Hex(canonical({ expectedVersion: body.expectedVersion, action }));
+
+    const save = await loadSave(id, user.userId);
+    if (!save) return error(404, 'not_found');
+
+    // A retried request gets the answer it already got. A different request under the same id is refused.
+    const prior = await stmt('SELECT request_hash, response FROM solo_turns WHERE save_id = ? AND turn_id = ?', id, body.turnId).first();
+    if (prior) {
+      if (prior.request_hash !== requestHash) return error(409, 'turn_id_reused');
+      return json(200, { ...JSON.parse(prior.response), replayed: true, view: engine.playerView(save.state), currentVersion: save.row.version });
+    }
+    if (save.row.version !== body.expectedVersion) return error(409, 'stale_version', { currentVersion: save.row.version });
+    if (save.state.status === 'ended') return error(409, 'save_ended');
+
+    const admitted = await budget.admitTurn(user.userId);
+    if (!admitted.ok) return error(429, admitted.code, { retryAfter: admitted.retryAfter }, { 'Retry-After': String(admitted.retryAfter) });
+
+    // Lease the save for this turn so two requests never spend on the same version at once.
+    const lease = newId('l_');
+    const leased = await stmt(
+      `UPDATE solo_saves SET lease_token = ?, lease_until = ? WHERE id = ? AND owner_id = ? AND version = ?
+       AND status IN ('active', 'defeated') AND (lease_token IS NULL OR lease_until < ?)`,
+      lease, secs() + LEASE_SECONDS, id, user.userId, body.expectedVersion, secs(),
+    ).run();
+    if (!leased.meta.changes) {
+      const cur = await stmt('SELECT version FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
+      if (!cur) return error(404, 'not_found');
+      if (cur.version !== body.expectedVersion) return error(409, 'stale_version', { currentVersion: cur.version });
+      return error(409, 'turn_in_progress', { retryAfter: LEASE_SECONDS }, { 'Retry-After': String(LEASE_SECONDS) });
+    }
+    const release = () => stmt('UPDATE solo_saves SET lease_token = NULL, lease_until = NULL WHERE id = ? AND lease_token = ?', id, lease).run();
+
+    // Money first: a live narrator needs a reservation for the worst case of this turn.
+    let reservation = null;
+    if (narrator.live) {
+      const amount = worstCaseTurn(pricing, action.type).micro;
+      reservation = await budget.reserve({ userId: user.userId, saveId: id, turnId: body.turnId, amountMicro: Math.max(1, amount) });
+      if (!reservation.ok) { await release(); return error(reservation.code === 'ai_disabled' ? 503 : 429, reservation.code); }
+    }
+
+    const usages = [];
+    const tracked = {
+      id: narrator.id, live: narrator.live,
+      interpret: async ctx => { try { const r = await narrator.interpret(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      narrate: async ctx => { try { const r = await narrator.narrate(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+    };
+    const finish = async outcome => {
+      const actual = usages.reduce((t, u) => t + (u.costMicro || 0), 0);
+      if (reservation?.ok) await budget.settle(reservation.id, actual);
+      await budget.recordUsage(usages.map(u => ({ ...u, userId: user.userId, saveId: id, turnId: body.turnId, outcome })));
+    };
+
+    let result;
+    try {
+      const dice = diceRoller(await turnDice(save.secret.seed, id, body.expectedVersion));
+      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice });
+    } catch (e) {
+      await release();
+      await finish(e.code || 'error');
+      if (e instanceof TurnError) return error(e.status, e.code);
+      if (e?.code?.startsWith?.('narrator_')) return error(503, e.code);
+      throw e;
+    }
+
+    const version = body.expectedVersion + 1;
+    const stored = { saveId: id, version, turn: result.response };
+    const record = JSON.stringify({ ...result.record, usage: usages }).slice(0, 16_000);
+    let committed;
+    try {
+      const [, update] = await db.batch([
+        stmt(`INSERT INTO solo_turns (save_id, turn_id, base_version, request_hash, response, record, created_at)
+              SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM solo_saves WHERE id = ? AND owner_id = ? AND version = ? AND lease_token = ?)`,
+        id, body.turnId, body.expectedVersion, requestHash, JSON.stringify(stored), record, iso(), id, user.userId, body.expectedVersion, lease),
+        stmt(`UPDATE solo_saves SET state = ?, status = ?, version = version + 1, lease_token = NULL, lease_until = NULL, updated_at = ?
+              WHERE id = ? AND owner_id = ? AND version = ? AND lease_token = ?
+              AND EXISTS (SELECT 1 FROM solo_turns WHERE save_id = ? AND turn_id = ? AND base_version = ?)`,
+        JSON.stringify(result.state), result.state.status, iso(), id, user.userId, body.expectedVersion, lease, id, body.turnId, body.expectedVersion),
+      ]);
+      committed = update.meta.changes === 1;
+    } catch (e) {
+      if (!isUniqueViolation(e)) { await release(); await finish('commit_error'); throw e; }
+      committed = false;
+    }
+    await finish(committed ? 'ok' : 'not_committed');
+    if (!committed) {
+      await release();
+      const cur = await stmt('SELECT version FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
+      return error(409, 'stale_version', { currentVersion: cur?.version ?? null });
+    }
+    return json(200, { ...stored, replayed: false, view: engine.playerView(result.state) });
+  }
+
+  // ---------------------------------------------------------------- routing
+
+  return {
+    async handle(request) {
+      const url = new URL(request.url);
+      const path = url.pathname, method = request.method;
+      try {
+        if (path === '/api/solo/starts' && method === 'GET') {
+          return json(200, { worldVersion: engine.world.worldVersion, starts: engine.startable().map(s => ({ id: s.id, name: s.name, region: s.region, status: s.status, note: s.note, port: s.port, image: s.image, sites: s.sites, scenario: s.scenario, ...(s.verified ? { verified: s.verified, missing: s.missing } : {}) })), blocked: engine.world.lore.starts.filter(s => s.status === 'blocked') });
+        }
+        const user = await auth.user(request);
+        if (path === '/api/solo/session' && method === 'GET') {
+          const alpha = await invited(user);
+          return json(200, {
+            signedIn: Boolean(user), alpha, user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
+            narrator: { mode: narrator.live ? 'live' : 'mock' }, quotas: user && alpha ? await budget.status(user.userId) : null,
+          });
+        }
+        if (!path.startsWith('/api/solo/')) return error(404, 'not_found');
+        if (!user) return error(401, 'sign_in_required');
+        if (!(await invited(user))) return error(403, 'alpha_invite_required');
+        if (method !== 'GET' && request.headers.get('Origin') !== origin) return error(403, 'bad_origin');
+
+        if (path === '/api/solo/saves') {
+          if (method === 'GET') return await listSaves(user);
+          if (method === 'POST') return await createSave(request, user);
+          return error(405, 'method_not_allowed', {}, { Allow: 'GET, POST' });
+        }
+        const m = path.match(SAVE_PATH);
+        if (!m) return error(404, 'not_found');
+        const [, id, sub] = m;
+        if (!sub && method === 'GET') return await getSave(id, user);
+        if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
+        if (sub === '/turns' && method === 'POST') return await playTurn(request, id, user);
+        if (sub === '/turns' && method === 'GET') return await listTurns(url, id, user);
+        if (sub === '/export' && method === 'GET') return await exportSave(id, user);
+        return error(405, 'method_not_allowed');
+      } catch (e) {
+        if (e instanceof TurnError) return error(e.status, e.code);
+        console.error('solo api error', e?.message);
+        return error(500, 'internal_error');
+      }
+    },
+  };
+}

@@ -1,0 +1,147 @@
+// Versioned save state for Kalvatar: Tales of the Isles.
+// A save is two JSON documents: `state` (everything the player may see) and `secret` (server only: the dice seed
+// and the hidden truths of save-local scenes). Nothing in either is ever written back to the Atlas.
+import { createCharacter } from '../../character.mjs';
+import { RULES_VERSION, ATTRIBUTES } from '../../rules.mjs';
+
+export const STATE_SCHEMA_VERSION = 1;
+
+export const LIMITS = Object.freeze({
+  bits: 1_000_000_000,
+  inventory: 200,
+  stack: 9999,
+  npcs: 200,
+  npcMemory: 20,
+  memoryText: 240,
+  companions: 3,
+  quests: 100,
+  questLog: 30,
+  discovered: 600,
+  events: 200,
+  eventText: 240,
+  recentTurns: 12,
+  summary: 4000,
+  flags: 300,
+  factionStanding: 10,
+  relationship: 10,
+  conditions: 12,
+  elapsedMinutes: 60 * 24 * 365 * 50,
+});
+
+// Draft mechanics pending Nova (rules owner). Kept here so there is one place to change them.
+export const DRAFT = Object.freeze({
+  maxHealth: attributes => 10 + 2 * attributes.endurance,
+  startingPurseBits: 60,
+  conditions: ['bruised', 'exhausted', 'soaked', 'shaken', 'seasick', 'wounded'],
+  recruitTrust: 2,
+});
+
+export const ID = /^[a-z0-9][a-z0-9:._-]{0,95}$/;
+const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+const isText = (v, max) => typeof v === 'string' && v.length <= max;
+const isBilingual = (v, max) => v && typeof v === 'object' && isText(v.en, max) && isText(v.es, max);
+const fail = message => { throw new TypeError('Invalid state: ' + message); };
+
+export function newState({ characterInput, origin = {}, start, language, epoch, worldVersion, world }) {
+  const character = createCharacter(characterInput);
+  const homeland = origin.homeland ?? null, faith = origin.faith ?? null, people = origin.people ?? null;
+  if (homeland !== null && !world.lore.homelands.some(h => h.id === homeland)) fail('unknown homeland');
+  if (faith !== null && world.entry(faith)?.category !== 'gods') fail('unknown faith');
+  if (people !== null && !world.lore.peoples.some(p => p.id === people && p.playable)) fail('unknown people');
+  const max = DRAFT.maxHealth(character.attributes);
+  return {
+    schemaVersion: STATE_SCHEMA_VERSION,
+    worldVersion,
+    rulesVersion: RULES_VERSION,
+    language: language === 'es' ? 'es' : 'en',
+    status: 'active',
+    character: { ...character, origin: { people, homeland, faith } },
+    health: { current: max, max, conditions: [] },
+    purse: { bits: DRAFT.startingPurseBits },
+    inventory: [],
+    location: { placeId: start.placeId, siteId: start.siteId ?? null },
+    start: { id: start.id, scenario: start.scenario ?? null },
+    time: { epoch, elapsedMinutes: 0 },
+    party: { companions: [] },
+    npcs: {},
+    factions: {},
+    quests: {},
+    discovered: [],
+    events: [],
+    flags: {},
+    history: { turns: 0, recent: [], summary: '' },
+  };
+}
+
+export function validateState(state, world) {
+  if (!state || typeof state !== 'object') fail('not an object');
+  if (state.schemaVersion !== STATE_SCHEMA_VERSION) fail('schema version');
+  if (!['en', 'es'].includes(state.language)) fail('language');
+  if (!['active', 'defeated', 'ended'].includes(state.status)) fail('status');
+  const derived = createCharacter(state.character); // re-validates every character field
+  if (JSON.stringify(derived.trained) !== JSON.stringify(state.character.trained)) fail('training does not match the profession');
+  if (!ATTRIBUTES.every(a => Number.isInteger(state.character.attributes[a]))) fail('attributes');
+  const h = state.health;
+  if (!isInt(h?.max, 1, 999) || !isInt(h.current, 0, h.max) || !Array.isArray(h.conditions) || h.conditions.length > LIMITS.conditions || !h.conditions.every(c => DRAFT.conditions.includes(c))) fail('health');
+  if (!isInt(state.purse?.bits, 0, LIMITS.bits)) fail('purse');
+  if (!Array.isArray(state.inventory) || state.inventory.length > LIMITS.inventory) fail('inventory');
+  for (const it of state.inventory) {
+    if (!ID.test(it.id) || !isInt(it.qty, 1, LIMITS.stack) || !isBilingual(it.name, 200) || typeof it.source !== 'string') fail('inventory item');
+    if (it.itemId && !world.item(it.itemId)) fail('unknown item ' + it.itemId);
+  }
+  if (!world.isPlace(state.location?.placeId)) fail('location');
+  if (state.location.siteId !== null && !world.siteOf(state.location.placeId, state.location.siteId)) fail('site');
+  if (!isInt(state.time?.elapsedMinutes, 0, LIMITS.elapsedMinutes) || !isInt(state.time.epoch?.ordinal, 1, 365)) fail('time');
+  const npcs = Object.values(state.npcs || {});
+  if (npcs.length > LIMITS.npcs) fail('npcs');
+  for (const n of npcs) {
+    if (!ID.test(n.id) || state.npcs[n.id] !== n || !isBilingual(n.name, 120) || typeof n.saveLocal !== 'boolean') fail('npc');
+    if (!n.saveLocal && !world.entry(n.entry)) fail('canon npc without entry');
+    if (!['present', 'away', 'companion', 'gone'].includes(n.status) || typeof n.met !== 'boolean') fail('npc status');
+    if (!world.isPlace(n.placeId) || (n.siteId != null && !world.siteOf(n.placeId, n.siteId))) fail('npc place');
+    for (const k of ['trust', 'respect', 'affection']) if (!isInt(n.relationship?.[k], -LIMITS.relationship, LIMITS.relationship)) fail('relationship');
+    if (!Array.isArray(n.relationship.grievances) || n.relationship.grievances.length > 10) fail('grievances');
+    if (!Array.isArray(n.memory) || n.memory.length > LIMITS.npcMemory || !n.memory.every(m => isInt(m.turn, 0, 1e7) && isText(m.text, LIMITS.memoryText))) fail('npc memory');
+  }
+  const companions = state.party?.companions;
+  if (!Array.isArray(companions) || companions.length > LIMITS.companions || !companions.every(id => state.npcs[id]?.status === 'companion')) fail('party');
+  for (const [id, f] of Object.entries(state.factions || {})) if (!world.factions.has(id) || !isInt(f.standing, -LIMITS.factionStanding, LIMITS.factionStanding)) fail('faction');
+  const quests = Object.values(state.quests || {});
+  if (quests.length > LIMITS.quests) fail('quests');
+  for (const q of quests) if (!ID.test(q.id) || !['offered', 'active', 'completed', 'failed'].includes(q.status) || typeof q.rewarded !== 'boolean' || !Array.isArray(q.log) || q.log.length > LIMITS.questLog) fail('quest');
+  if (!Array.isArray(state.discovered) || state.discovered.length > LIMITS.discovered) fail('discovered');
+  for (const d of state.discovered) if (!['atlas', 'rumor', 'local'].includes(d.kind) || typeof d.ref !== 'string' || (d.kind !== 'local' && !refExists(world, d.ref))) fail('discovered ref');
+  if (!Array.isArray(state.events) || state.events.length > LIMITS.events || !state.events.every(e => e.saveLocal === true && isText(e.text, LIMITS.eventText))) fail('events');
+  if (Object.keys(state.flags || {}).length > LIMITS.flags) fail('flags');
+  const hist = state.history;
+  if (!isInt(hist?.turns, 0, 1e7) || !Array.isArray(hist.recent) || hist.recent.length > LIMITS.recentTurns || !isText(hist.summary, LIMITS.summary)) fail('history');
+  return state;
+}
+
+export function refExists(world, ref) {
+  if (/^rumors\.json#rumor-\d+$/.test(ref)) return world.lore.rumors.some(r => r.ref === ref);
+  const m = String(ref).match(/^([a-z0-9-]+)#\/(summary|facts\/(\d+)|sections\/(\d+))$/);
+  if (!m) return false;
+  const e = world.entry(m[1]);
+  if (!e) return false;
+  if (m[2] === 'summary') return true;
+  if (m[3] != null) return Boolean(e.facts[+m[3]]);
+  return e.sections.some(s => s.ref === ref);
+}
+
+// Upgrades older saves to the current schema. Each step is pure and tested; v1 is the first schema.
+const MIGRATIONS = Object.freeze({});
+export function migrateState(state) {
+  let s = state;
+  while (s.schemaVersion < STATE_SCHEMA_VERSION) {
+    const step = MIGRATIONS[s.schemaVersion];
+    if (!step) throw new TypeError(`No migration from schema ${s.schemaVersion}`);
+    s = step(s);
+  }
+  if (s.schemaVersion > STATE_SCHEMA_VERSION) throw new TypeError('Save is newer than this server');
+  return s;
+}
+
+export function newSecret(seed) {
+  return { schemaVersion: STATE_SCHEMA_VERSION, seed, scene: {} };
+}
