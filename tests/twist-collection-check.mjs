@@ -50,3 +50,13 @@ let calls=0;
 assert.equal(identity.twistGeneratedName(()=>++calls===1?'Elowen Silverthorn':'Elowen Lindholm',new Set(['elowen silverthorn'])),'Elowen Lindholm');
 assert.equal(identity.twistGeneratedName(()=>'Elowen Silverthorn',new Set(['elowen silverthorn'])),'Elowen Silverthorn');
 console.log('Twist identity: legacy cards, official name variants, and generated identity checks passed.');
+
+// Deterministically select the last famous-card candidate without changing the rarity thresholds.
+const drawSource=src.slice(src.indexOf(' const twistNameKey'),src.indexOf(' const TWIST_KEY'));
+const draw=new Function('visible','language',
+  "const Math={random:()=>.01}; const stat=(lo,hi)=>lo; const t=(en,es)=>language==='es'?es:en; const canSee=()=>visible; const pick=a=>a.at(-1); const chance=()=>false; const data={sidequests:{cards:{famous:[['Titania','Captain']],bios:{Titania:'Bio'}}}};"+drawSource+'return card();');
+assert.equal(draw(true,'en').entryId,'elowen-lindholm');
+assert.equal(draw(true,'en').border,'silver');
+assert.equal(draw(true,'es').line,'Cazadora de gran renombre.');
+assert.equal(draw(false,'en').name,'Titania');
+console.log('Elowen Lindholm: bilingual famous-card draw and visibility passed.');
