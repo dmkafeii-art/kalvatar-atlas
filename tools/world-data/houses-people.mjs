@@ -29,6 +29,7 @@ export default {
       { key: 'jasper', name: 'Jasper Aldermere', roles: ['family', 'historical'], refs: ['s3.l3', 's1.l3'] },
       { key: 'emmeline', name: 'Emmeline Aldermere', also: ['Emma Lindholm'], entry: 'emma-lindholm', roles: ['family'], refs: ['s3.l4', 'emma-lindholm#f:Born'] },
       { key: 'isolde', name: 'Isolde Aldermere', entry: 'isolde-aldermere', roles: ['family'], refs: ['s3.l5'] },
+      { key: 'elowen', name: 'Elowen Lindholm', entry: 'elowen-lindholm', roles: ['kin', 'external'], refs: ['s3.l6'] },
     ],
     kin: [
       ['aelric', 'spouse', 'ingrid', 's3.l1'],
@@ -36,6 +37,8 @@ export default {
       ['jasper', 'sibling', 'emmeline', 'emma-lindholm#s6.l3'],
       ['ithrel', 'sibling', 'emmeline', 'emma-lindholm#s6.l2'],
       ['isolde', 'sibling', 'emmeline', 'emma-lindholm#s6.l4'],
+      ['elowen', 'parent', 'ingrid', 's3.l6'],
+      ['elowen', 'grandparent', 'emmeline', 's3.l6'],
     ],
   },
   'house-alastor': {
