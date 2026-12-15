@@ -3,7 +3,7 @@ name: Atlas checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, nova/solo-rpg]
 
 permissions:
   contents: read
@@ -33,10 +33,32 @@ jobs:
           node solo/character-check.mjs
           node solo/data/build.mjs --check
           node solo/data/build.mjs
+          node solo/prepare-client.mjs
           for check in solo/tests/server-*-check.mjs; do
             node "$check"
           done
           npx --yes wrangler@4.92.0 deploy --dry-run --config solo/server/wrangler.jsonc --outdir "$RUNNER_TEMP/kalvatar-solo-build"
+      - name: Verify the connected solo client in Chromium
+        run: |
+          config=solo/server/wrangler.jsonc
+          data="$RUNNER_TEMP/kalvatar-solo-data"
+          log="$RUNNER_TEMP/kalvatar-solo-worker.log"
+          npx --yes wrangler@4.92.0 d1 migrations apply SOLO_DB --local --config "$config" --persist-to "$data"
+          npx --yes wrangler@4.92.0 d1 execute SOLO_DB --local --config "$config" --persist-to "$data" --command "INSERT INTO solo_invites (email, invited_at) VALUES ('dev@example.test', 'now')"
+          npx --yes wrangler@4.92.0 dev --local --config "$config" --persist-to "$data" \
+            --ip 127.0.0.1 --port 8788 --inspector-port 0 \
+            --var SOLO_DEV_USER:dev@example.test \
+            --var SOLO_USER_TURNS_PER_MINUTE:1000 \
+            --var SOLO_USER_DAILY_TURNS:1000 >"$log" 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..45}; do
+            if curl --fail --silent --max-time 1 http://127.0.0.1:8788/api/solo/session >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          node solo/tests/ui-browser-check.mjs || { cat "$log"; exit 1; }
       - name: Build the campaign Worker
         run: |
           node tools/prepare-campaign-site.mjs
