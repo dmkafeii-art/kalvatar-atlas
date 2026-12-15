@@ -136,4 +136,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (2026-12-15): connected alpha player experience; full CI and live verification pending.** Owner successfully signed in and received a contextual AI-style reply. Bring identity choices, starting gear, inventory access, double-tap confirmation, turn transition and faster client rendering to the connected Worker UI. Preserve old saves and staging budget; no changes to main or credentials.
 
-- **In progress — Nova (2026-12-15): Session Zero and narrator personality.** Owner approves editable narrative preferences, adult-only non-explicit romantic transitions and bilingual playful interludes. Extend PR #42 before merge; fix stale OAuth redirect assertion. No canon, credentials, model or budget changes.
+- **Implemented — Nova (2026-12-15): Session Zero and narrator personality; integrated CI and staging release pending.** Owner approves editable narrative preferences, adult-only non-explicit romantic transitions and bilingual playful interludes. Extend PR #42 before merge; fix stale OAuth redirect assertion. No canon, credentials, model or budget changes.
