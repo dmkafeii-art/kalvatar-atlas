@@ -19,7 +19,7 @@ const lodgeHours=c=>minute(c)>=480&&minute(c)<1020; // canonical second bell to 
 const emmaOnDuty=c=>((c.dayOfStory-1)%12)<8;
 const CANON_CREW=['avalan-grant','lucy-grant','brag'];
 const NPCS={
- 'emma-lindholm':{role:pair("Silver Hunter · Hunters' Desk · Rank 30","Cazadora de Plata · Mostrador de los Cazadores · Puesto 30"),romanceAllowed:false,age:24},
+ 'emma-lindholm':{role:pair("Silver Hunter · Hunters' Desk · Rank 30","Cazadora de Plata · Mostrador de los Cazadores · Puesto 30"),romanceAllowed:false},
  'andy-lodge-clerk':{role:pair('Lodge clerk · aspiring Hunter','Escribiente de la Logia · aspirante a Cazador'),romanceAllowed:false,age:15},
  'avalan-grant':{role:pair('Captain and ringmaster of the Karnivool','Capitán y maestro de ceremonias del Karnivool'),romanceAllowed:false},
  'lucy-grant':{role:pair('Star of the Karnivool · priestess of Okram','Estrella del Karnivool · sacerdotisa de Okram'),romanceAllowed:false},
@@ -63,7 +63,7 @@ export function syncLiving(world,state,clock){
   state.npcs[id]={id,entry,saveLocal:false,name:e.title,role:meta.role,placeId:state.location.placeId,siteId:state.location.siteId,status:'present',met:false,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
  }
  const today='karnivool-show-'+clock.year+'-'+clock.ordinal;
- for(const k of Object.keys(state.flags))if(k.startsWith('karnivool-show-')&&k!==today)delete state.flags[k];
+ for(const k of Object.keys(state.flags))if((k.startsWith('karnivool-show-')&&k!==today)||(k.startsWith('veil-show-')&&k!=='veil-show-'+clock.year+'-'+clock.ordinal))delete state.flags[k];
  return state;
 }
 export const npcIdentity=n=>NPCS[n?.entry]?{entry:n.entry,romanceAllowed:false,...(NPCS[n.entry].age!=null?{age:NPCS[n.entry].age}:{})}:null;
@@ -76,7 +76,7 @@ export function livingScene(world,state,clock){
 }
 export function sceneLoreIds(world,state,clock,selected=null){
  const venue=venueFor(state.location.placeId,state.location.siteId),scene=livingScene(world,state,clock);
- const ids=[selected?.npc&&state.npcs[selected.npc]?.entry,...(venue?.lore||[]).slice(0,1),...scene.present,...(venue?.lore||[]),...(scene.karnivool?.atVenue?['karnivool','avalan-grant','lucy-grant']:[])];
+ const ids=[selected?.npc&&state.npcs[selected.npc]?.entry,...(venue?.lore||[]).slice(0,1),...(scene.karnivool?.atVenue?['karnivool']:[]),...scene.present,...(venue?.lore||[])];
  return [...new Set(ids.filter(id=>id&&world.entry(id)))].slice(0,8);
 }
 export function livingActions(world,state,clock){
@@ -89,6 +89,11 @@ export function livingActions(world,state,clock){
  }
  if(scene.venue&&scene.venue!=='hunters-citadel'){
   const e=world.entry(scene.venue);if(e)out.push(mk('venue:explore','activity',pair('Explore '+e.title.en,'Explora '+e.title.es),e.summary,20,[{type:'discover',ref:e.id+'#/summary',kind:'atlas'}]));
+ }
+ if(scene.venue==='veil-of-shadows'){
+  const m=minute(clock),key='veil-show-'+clock.year+'-'+clock.ordinal;
+  if(m<1080)out.push(mk('veil:wait','wait',pair('Wait for the theater lamps','Espera a que enciendan las lámparas del teatro'),pair('You wait in the old quarter until evening bell.','Esperas en el barrio viejo hasta la campana del atardecer.'),1080-m));
+  if(m>=1080&&m<1260&&!state.flags[key])out.push(mk('veil:show','activity',pair('Watch the Veil of Shadows (5 Bits)','Ve la función del Velo de Sombras (5 Olas)'),pair('Behind the white silk, masked shadows enact the powers of the islands: houses, fleets, faiths and debts. The actors remain unseen, and the Founder’s box stands empty.','Tras la seda blanca, las sombras enmascaradas representan los poderes de las islas: casas, flotas, fes y deudas. Los actores siguen sin verse, y el palco del Fundador permanece vacío.'),90,[{type:'bits',delta:-SHOW_PRICE,why:'theater-ticket'},{type:'flag',flag:key,value:true},{type:'discover',ref:'veil-of-shadows#/summary',kind:'atlas'}],{price:SHOW_PRICE,available:state.purse.bits>=SHOW_PRICE,reason:state.purse.bits>=SHOW_PRICE?null:'purse'}));
  }
  if(visit&&visit.placeId===loc.placeId){
   if(!atShowPort(loc,visit)&&visit.siteId)out.push(mk('karnivool:find','move',pair('Follow the Karnivool playbills to the Lower Harbor','Sigue los carteles del Karnivool hasta el Puerto Bajo'),pair('The company’s playbills lead you toward the waterfront.','Los carteles de la compañía te conducen al muelle.'),30,[{type:'move',placeId:loc.placeId,siteId:visit.siteId}]));
