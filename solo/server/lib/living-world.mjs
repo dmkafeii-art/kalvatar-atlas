@@ -76,7 +76,7 @@ export function livingScene(world,state,clock){
 }
 export function sceneLoreIds(world,state,clock,selected=null){
  const venue=venueFor(state.location.placeId,state.location.siteId),scene=livingScene(world,state,clock);
- const ids=[selected?.npc&&state.npcs[selected.npc]?.entry,...scene.present,...(venue?.lore||[]),...(scene.karnivool?['karnivool','avalan-grant','lucy-grant']:[])];
+ const ids=[selected?.npc&&state.npcs[selected.npc]?.entry,...(venue?.lore||[]).slice(0,1),...scene.present,...(venue?.lore||[]),...(scene.karnivool?.atVenue?['karnivool','avalan-grant','lucy-grant']:[])];
  return [...new Set(ids.filter(id=>id&&world.entry(id)))].slice(0,8);
 }
 export function livingActions(world,state,clock){
