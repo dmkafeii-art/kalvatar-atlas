@@ -44,6 +44,7 @@ try{
  await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');check(await ev("document.querySelector('#checkpointText').textContent.includes('Quest completed')"),'quest checkpoint visible');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
  check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
  check(await ev("!!document.querySelector('#party details')"),'companion memories visible');
+ await action('drop:gear:dagger');check(await ev("!document.querySelector('#inventory').textContent.includes('Plain dagger')"),'discard confirmed and applied');
  await action('buy:pl-6-1');check(await ev("document.querySelector('#inventory').textContent.includes('oilskin')"),'inventory shown');
  // Travel availability may vary with the canonical calendar; test travel when allowed.
  if(await ev("!!document.querySelector('[data-action-id=\"travel:duskmire-haven:deck\"]:not(:disabled)')")){await action('travel:duskmire-haven:deck');check(await ev("document.querySelector('#place').textContent.includes('Duskmire')"),'travel rendered')}
