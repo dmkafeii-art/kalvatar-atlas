@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova:** Alpha 01.5 bilingual local RPG and pre-action dice disclosure; 86 regression checks passed; live browser QA pending.
+
 Claim a task before starting it (owner and **In progress**), commit and push. Kafeii approves anything that touches canon; Nova leads anything visual.
 
 Status: **Proposed**, **Approved**, **In progress**, **Done**.
