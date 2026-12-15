@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: RPG interface polish
+
+- Owner confirmed live admin and requested a more beautiful resource display and visibly distinct NPC speech. Hosted player meter now shows remaining percentages (daily/monthly money and turns, including reservations), healthy/caution/low colors, effective available dollars and collapsible exact figures/reset timestamps (browser timezone). Admin shows global progress, per-player cards, collapsible limit forms and usage by save. Existing authorizations, limits, APIs and saved data unchanged.
+- Narrative keeps all characters and order, styles complete straight/curly/guillemet quoted phrases as speech blocks, skips pure OOC and isolated labels. Known speaker portrait/name retained, no fabricated per-quote attribution; this is a heuristic, not structured multi-speaker dialogue. Unquoted/ambiguous speech remains prose. CSS/JS revisions 8/11, strict CSP retained; no added paid calls or dependencies. 29 isolated presentation checks passed against actual functions and simulated DOM, including admin edit conversion and safe text. Full CI/mobile/deployment validation pending. Branch nova/solo-polished-ui based on nova/solo-rpg.
+
+
 ## 2026-12-15, Nova: private RPG administration and individual AI budgets
 
 - Owner requested a dashboard and $0.50/day for players. Added bilingual hosted admin screen, invite/revoke, per-email daily/monthly limits and reset to default, internal quota indicator after turns and budget refusal, monthly usage grouped by save, global held/spent/available. Owner defaults $2/day, $10/month; player defaults $0.50/day, $3/month. Existing global cap and kill switch unchanged. Global budget is shared, not actual provider balance; staging pilot generated cap remains $1/month. Runtime vars need update if already set, and private Worker secret SOLO_OWNER_EMAIL must be configured to the existing invited Google owner account (no address in Git). Owner-only server checks and existing same-origin writes; no privilege if setting absent. No Google OAuth test-user API; still add test users in Google Cloud. Settings reuse solo_settings, no migration.
