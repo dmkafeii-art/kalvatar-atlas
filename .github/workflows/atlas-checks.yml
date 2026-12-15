@@ -37,6 +37,10 @@ jobs:
             node "$check"
           done
           npx --yes wrangler@4.92.0 deploy --dry-run --config solo/server/wrangler.jsonc --outdir "$RUNNER_TEMP/kalvatar-solo-build"
+          SOLO_STAGING_ORIGIN=https://solo-staging.example.com \
+          SOLO_STAGING_D1_ID=12345678-1234-4234-8234-123456789abc \
+            node solo/server/prepare-staging.mjs
+          npx --yes wrangler@4.92.0 deploy --dry-run --config solo/server/wrangler.staging.json --outdir "$RUNNER_TEMP/kalvatar-solo-staging-build"
       - name: Verify the connected solo client in Chromium
         run: |
           config=solo/server/wrangler.jsonc

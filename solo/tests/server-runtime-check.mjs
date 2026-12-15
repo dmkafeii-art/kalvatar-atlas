@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { buildRuntime } from '../data/build.mjs';
 import { createWorld } from '../server/lib/world.mjs';
-import { lore, makeCounter, secretLeaks, createD1, CHARACTER, rid } from './server-helpers.mjs';
+import { lore, makeCounter, secretLeaks, createD1, CHARACTER, rid, signIn } from './server-helpers.mjs';
 
 const counter = makeCounter(), ok = counter.assert;
 const root = new URL('../../', import.meta.url);
@@ -83,5 +83,18 @@ ok((await (await call(https, '/api/solo/session')).json()).signedIn === false, '
 ok((await call(https, '/api/solo/saves')).status === 401, 'https requires a real session');
 const wrongOrigin = await worker.fetch(new Request('http://localhost:9999/api/solo/session'), local);
 ok((await wrongOrigin.json()).signedIn === false, 'SOLO_DEV_USER ignored from another origin');
+
+// Staging-like: Google sessions only, and only invited emails play.
+const gdb = createD1();
+const staging = { SOLO_DB: gdb, ASSETS, SOLO_ORIGIN: 'https://solo.example.test', GOOGLE_CLIENT_ID: 'x.apps.googleusercontent.com', GOOGLE_CLIENT_SECRET: 'test-only', SOLO_AI_MODE: 'mock' };
+const invitedUser = signIn(gdb, { email: 'invited@example.test' }), stranger = signIn(gdb, { email: 'stranger@example.test', invite: false });
+const asUser = (u, path, init = {}) => worker.fetch(new Request(staging.SOLO_ORIGIN + path, { ...init, headers: { Cookie: u.cookie, ...(init.headers || {}) } }), staging);
+ok((await asUser(invitedUser, '/api/solo/saves')).status === 200, 'an invited Google account plays');
+ok((await asUser(stranger, '/api/solo/saves')).status === 403, 'a signed-in stranger is refused');
+const strangerSession = await (await asUser(stranger, '/api/solo/session')).json();
+ok(strangerSession.signedIn && !strangerSession.alpha && strangerSession.quotas === null, 'the stranger learns only that they are not invited');
+const strangerCreate = await asUser(stranger, '/api/solo/saves', { method: 'POST', headers: { Origin: staging.SOLO_ORIGIN, 'Content-Type': 'application/json' }, body: JSON.stringify({ requestId: rid(), character: CHARACTER, startId: 'goldwind', language: 'en' }) });
+ok(strangerCreate.status === 403 && gdb.sql.prepare('SELECT COUNT(*) AS n FROM solo_saves').get().n === 0, 'a stranger cannot create a save');
+ok(secretLeaks(turn).leaks.length === 0, 'no GM secret in a turn built from passages');
 
 console.log(`${counter.count} runtime assertions passed (Worker lore index ${Math.round(indexGzip / 1024)} KB gzipped, ${passages.length} private passages)`);
