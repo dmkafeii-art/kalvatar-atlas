@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: Alpha 01.5.2 — encounters along the way
+
+- Owner requested occasional sensible random encounters while moving through districts and wilderness. Standalone RPG now has seven initial ambient events (lost traveler, fruit basket, runaway barrel, street music, dark stairs, unidentified small animal, muddy terrain) plus a branching spill follow-up. District/day-night/terrain filters; base 25% city and 35% fen chance only on eligible confirmed movement, at least one quiet movement between events, no repeat of an event within the current saved timeline. A failed awareness check can cause a spill and apology/help/payment/leave choice; lantern unlocks an alternative at night; oilskin protects against soaked condition. Encounters are saved and resolved before ordinary actions resume. Existing dice disclosures and double-tap confirmation retained; EN/ES text, v1 optional wander state and checkpoint migration. New optional short walk around Duskmire's fen, returns to port; not a mapped wilderness region or canon creature identification. No new Atlas entries, live AI, paid calls, server changes or sea encounters.
+- 128 persistent assertions in tests/tales-playtest-check.mjs passed against actual client script with simulated DOM, storage and fixed dice, including previous 100, location/time gating, failed roll, follow-up, no repeats, cooldown, inventory, save/load, translation and migration. Browser/live deployment QA pending. Atlas/landing cache revision 0152. Same standalone HTML synced to solo development if source unchanged.
+
+
 ## 2026-12-15, Flare: the Ranking's Tally and Thirty; the Roll of Companies
 
 - `the-ranking` (EN and ES): four new sections.
