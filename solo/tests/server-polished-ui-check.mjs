@@ -33,7 +33,26 @@ ui.renderStory(text,false);
 ok(get('story').children.filter(x=>x.tag==='blockquote').length===3,'semantic quote blocks');
 ui.renderStory(text,true);ok(get('story').children.length===1&&get('story').children[0].tag==='text','OOC remains text');
 ui.renderStory('“<img src=x onerror=alert(1)>”',false);
-ok(get('story').children[0].textContent==='“<img src=x onerror=alert(1)>”','markup remains inert text');
+ok(get('story').children[0].children[0].textContent==='“<img src=x onerror=alert(1)>”','markup remains inert text');
+const emma={id:'canon:emma-lindholm',name:{en:'Emma Lindholm',es:'Emma Lindholm'}},andy={id:'canon:andy-lodge-clerk',name:{en:'Andy',es:'Andy'}};
+ui.renderStory('Emma smiles. “Hello there.” Andy waves. «¿Sí?»',false,{speech:[{index:0,...emma},{index:1,...andy}]});
+let blocks=get('story').children.filter(x=>x.tag==='blockquote');
+ok(blocks.length===2&&blocks[0].className.includes('dialogue-teal')&&blocks[1].className.includes('dialogue-amber'),'distinct explicit speaker colors');
+ok(blocks[0].children[0].textContent==='Emma Lindholm'&&blocks[1].children[0].textContent==='Andy','known name per quote');
+ui.renderStory('A sign reads "Lodge". Andy says, "Yes".',false,{speech:[{index:1,...andy}]});
+blocks=get('story').children.filter(x=>x.tag==='blockquote');
+ok(blocks.length===1&&blocks[0].className.includes('dialogue-amber'),'short attributed dialogue and skipped label maintain quote indexes');
+ui.renderStory('“Hello there.” “Good morning.”',false,{speaker:emma});
+ok(get('story').children.every(x=>x.tag!=='blockquote'||x.className.includes('dialogue-neutral')),'ambiguous historical multi-speaker turn stays neutral');
+ui.renderStory('“Hello there.”',false,{speaker:emma});
+ok(get('story').children[0].className.includes('dialogue-teal'),'single historical primary speaker uses stable accent');
+ui.renderStory('“Hello there.”',false,{speaker:emma,speech:[]});
+ok(get('story').children[0].className.includes('dialogue-neutral'),'explicit empty attribution remains neutral');
+ui.renderStory('“Hello there.”',true,{speech:[{index:0,...emma}]});
+ok(get('story').children.every(x=>x.tag==='text'),'OOC never styled as dialogue');
+const other={id:'local:someone',name:'A known stranger'};
+ui.renderStory('“Welcome.”',false,{speech:[{index:0,...other}]});const color=get('story').children[0].className;
+ui.renderStory('“Goodbye.”',false,{speech:[{index:0,...other}]});ok(get('story').children[0].className===color,'procedural speaker has stable signature');
 for(const [cap,spent,held,pct,tone] of [[2000000,181000,0,'90%','healthy'],[10000000,181000,0,'98%','healthy'],[150,31,0,'79%','healthy'],[100,40,0,'60%','caution'],[100,70,0,'30%','caution'],[100,71,0,'29%','low'],[100,99.9,0,'<1%','low'],[100,90,15,'0%','low'],[0,0,0,'0%','low']]){
  const q=ui.remainingQuota(cap,spent,held);ok(q.pct===pct&&q.tone===tone,'remaining percentage and state');
 }
