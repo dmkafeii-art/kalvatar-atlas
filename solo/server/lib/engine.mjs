@@ -601,6 +601,7 @@ export function createEngine({ world, scenarios = [] }) {
       narration: nv.value.narration,
       ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
+      ...(!oocOnly && Array.isArray(nv.value.speech) ? { speech: nv.value.speech.map(({index,npc}) => ({index,id:npc,name:next.npcs[npc]?.name||null})) } : {}),
       action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: oocOnly ? 'ooc' : 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
       delta: summarizeDelta(state, next),
