@@ -101,7 +101,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 47 | Whole-dungeon generator and private campaign session tabs | Nova | **Implemented** | Full delves and copyable routes in the Atlas. Private plans and Markdown import are ready in the standalone Campaigns Worker. |
 | 48 | Hellion Veyr and Evelyne Vaelmont: Kalvatar integration, Sevenfold Custody and Library tale | Nova | **Done — Nova** | Bilingual folk entries, four share pages and the Library tale *Seventy-Three Anchors* are ready on `nova/hellion-vaelmont`. |
 
-| 18 | Twist collection | **In progress — Nova: persistent singles and bulk twists** |
+| 18 | Twist collection | **Implemented in main — persistent 20 singles and 5 bulks, manual registration; browser QA pending** |
 
 ## Decisions for Kafeii
 
