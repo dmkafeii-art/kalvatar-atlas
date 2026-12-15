@@ -212,7 +212,9 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if (!Number.isInteger(body.expectedVersion) || body.expectedVersion < 1) return error(400, 'invalid_expected_version');
     const action = readAction(body.action);
     if (!action) return error(400, 'invalid_action', { maxText: MAX_ACTION_TEXT });
-    const requestHash = await sha256Hex(canonical({ expectedVersion: body.expectedVersion, action }));
+    if(body.diagnostics!==undefined&&typeof body.diagnostics!=='boolean')return error(400,'invalid_diagnostics');
+    const diagnostics=body.diagnostics===true;
+    const requestHash = await sha256Hex(canonical({ expectedVersion: body.expectedVersion, action, ...(diagnostics?{diagnostics:true}:{}) }));
 
     const save = await loadSave(id, user.userId);
     if (!save) return error(404, 'not_found');
@@ -278,7 +280,13 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }
 
     const version = body.expectedVersion + 1;
-    const stored = { saveId: id, version, turn: result.response };
+    // Opt-in, owner-only transcript. Never expose the raw internal record or credentials.
+    const stored = { saveId: id, version, turn: result.response, ...(diagnostics?{playtest:{
+      input: action, interpretation: result.record.interpretation || null,
+      resolvedAction: result.record.affordance || null,
+      usage: usages.filter(Boolean).map(u=>({purpose:u.purpose,inputTokens:u.inputTokens,outputTokens:u.outputTokens,cachedInputTokens:u.cachedInputTokens,costMicro:u.costMicro,latencyMs:u.latencyMs})),
+      rejectedCount:result.record.rejected.length
+    }}:{}) };
     const record = JSON.stringify({ ...result.record, usage: usages }).slice(0, 16_000);
     const stateJson = JSON.stringify(result.state), cp = result.checkpoint ? 1 : 0;
     let committed;
