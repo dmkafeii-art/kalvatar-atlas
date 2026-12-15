@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** hosted solo scene continuity, OOC input separation and persistent conversational focus; isolated branch, no deployment or new canon.
+
 Claim a task before starting it (owner and **In progress**), commit and push. Kafeii approves anything that touches canon; Nova leads anything visual.
 
 Status: **Proposed**, **Approved**, **In progress**, **Done**.
