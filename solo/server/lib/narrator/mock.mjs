@@ -76,8 +76,15 @@ export function createMockNarrator() {
     async interpret(ctx) {
       const text = fold(ctx.input?.inCharacter ?? ctx.action.text);
       if (!text.trim()) return { proposal: { affordance: null, intent: '', check: null }, usage: usageFor('interpret', ctx) };
+      // Only explicit work acceptance, never a question about wages or an offer to help.
+      if (/^(?:i accept|i take|i work|i join|acepto|tomo|trabajo|me uno)\b/.test(text) && /\b(?:work|job|shift|labor|porter|trabajo|jornada|estibador|peon)\b/.test(text) && !text.includes('?')) {
+        const id = /porter|dockside|estibador/.test(text) ? 'work:porter' : 'work:labor';
+        const job = ctx.affordances.find(a => a.id === id);
+        if (job) return { proposal: { affordance: job.id, intent: job.label, check: null }, usage: usageFor('interpret', ctx) };
+      }
       let best = null, bestScore = 0;
       for (const a of ctx.affordances) {
+        if (a.kind === 'work') continue;
         const verb = (VERBS[a.kind] || []).some(v => text.includes(v)) ? 2 : 0;
         const words = fold(a.label).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !['your', 'with', 'tuya', 'para', 'days', 'dias', 'bits', 'olas'].includes(w));
         const hits = words.filter(w => text.includes(w)).length;
