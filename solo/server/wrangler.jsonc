@@ -9,9 +9,9 @@
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
-    "directory": "../../.solo-build/client",
+    "directory": "../../.solo-build/site",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/auth/*"]
+    "run_worker_first": ["/api/*", "/auth/*", "/_lore/*"]
   },
   "vars": {
     "SOLO_ORIGIN": "http://127.0.0.1:8788",

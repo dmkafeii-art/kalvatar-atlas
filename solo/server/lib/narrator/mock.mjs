@@ -41,6 +41,7 @@ const T = {
     recruit: n => `${n} shoulders a bag and falls in beside you.`,
     dismiss: n => `You and ${n} part ways, for now.`,
     recover: 'You come to, aching and slow, but alive.',
+    restore: 'Darkness, then the memory of firmer ground: you are back where your story last stood safe.',
     success: i => `You try${i ? ` to ${i}` : ''}, and it works.`,
     failure: i => `You try${i ? ` to ${i}` : ''}, and it does not go your way.`,
   },
@@ -56,6 +57,7 @@ const T = {
     recruit: n => `${n} se echa una bolsa al hombro y camina a tu lado.`,
     dismiss: n => `Tú y ${n} se separan, por ahora.`,
     recover: 'Recobras el sentido. Todo duele y te cuesta moverte, pero sigues con vida.',
+    restore: 'Oscuridad, y luego el recuerdo de un suelo más firme: vuelves al último lugar donde tu historia estuvo a salvo.',
     success: () => 'Lo intentas y te sale bien.',
     failure: () => 'Lo intentas y no sale como esperabas.',
   },
@@ -104,6 +106,7 @@ export function createMockNarrator() {
         else if (a.kind === 'recruit') narration = t.recruit(npcName(npcId));
         else if (a.kind === 'dismiss') narration = t.dismiss(npcName(npcId));
         else if (a.kind === 'recover') narration = t.recover;
+        else if (a.kind === 'restore') narration = t.restore;
         else narration = t.wait;
       }
       if (a?.kind === 'look' && ctx.lore[0]) proposals.push({ type: 'discover', ref: ctx.lore[0].ref });

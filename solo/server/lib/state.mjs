@@ -70,8 +70,11 @@ export function newState({ characterInput, origin = {}, start, language, epoch, 
     events: [],
     flags: {},
     history: { turns: 0, recent: [], summary: '' },
+    checkpoint: { turn: 0, reason: 'start', placeId: start.placeId },
   };
 }
+
+export const CHECKPOINT_REASONS = Object.freeze(['start', 'arrival', 'rest', 'quest']);
 
 export function validateState(state, world) {
   if (!state || typeof state !== 'object') fail('not an object');
@@ -115,6 +118,9 @@ export function validateState(state, world) {
   if (Object.keys(state.flags || {}).length > LIMITS.flags) fail('flags');
   const hist = state.history;
   if (!isInt(hist?.turns, 0, 1e7) || !Array.isArray(hist.recent) || hist.recent.length > LIMITS.recentTurns || !isText(hist.summary, LIMITS.summary)) fail('history');
+  if (hist.restores != null && !isInt(hist.restores, 0, 1e7)) fail('history restores');
+  const cp = state.checkpoint;
+  if (cp != null && (!isInt(cp.turn, 0, hist.turns) || !CHECKPOINT_REASONS.includes(cp.reason) || !world.isPlace(cp.placeId))) fail('checkpoint');
   return state;
 }
 

@@ -1,7 +1,7 @@
 // Kalvatar: Tales of the Isles, the solo RPG Worker. Isolated from the Atlas and from Campaigns:
 // its own Worker name, its own D1 database (binding SOLO_DB), its own origin and cookies.
-// Build the lore first: node solo/data/build.mjs (writes .solo-build/lore.public.json).
-import lore from '../../.solo-build/lore.public.json' with { type: 'json' };
+// Build first: node solo/server/prepare-site.mjs (lore index, private passages, Nova's client).
+import index from '../../.solo-build/lore.index.json' with { type: 'json' };
 import scenario from './fixtures/goldwind-alpha.mjs';
 import { createGoogleAuth } from '../../server/google-auth.mjs';
 import { createWorld } from './lib/world.mjs';
@@ -10,8 +10,17 @@ import { createBudget, limitsFrom } from './lib/budget.mjs';
 import { createNarrator, narratorConfig } from './lib/narrator/index.mjs';
 import { createSoloService } from './lib/service.mjs';
 
-let engine; // built once per isolate
-const engineFor = () => (engine ||= createEngine({ world: createWorld(lore), scenarios: [scenario] }));
+// Section text lives in the Worker's static assets under /_lore/<worldVersion>/<id>.json. Outside requests for
+// /_lore/* are refused below; the Worker reads them only through its own ASSETS binding.
+let assets = null;
+async function loadPassage(id) {
+  if (!assets || !/^[a-z0-9-]+$/.test(id)) throw new Error('passage unavailable');
+  const res = await assets.fetch(new Request(`https://solo.assets/_lore/${index.worldVersion}/${id}.json`));
+  if (!res.ok) throw new Error('passage unavailable');
+  return res.json();
+}
+// Built once, at startup, so the index work never counts against a request's CPU time.
+const engine = createEngine({ world: createWorld(index, { passages: loadPassage }), scenarios: [scenario] });
 
 // Local development only: a fixed user when the origin is plain-http loopback. Never active on https.
 export function devAuth(env) {
@@ -33,7 +42,9 @@ export function devAuth(env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/_lore/')) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
     if (!env.SOLO_DB) return new Response('{"error":"not_configured"}', { status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    assets = env.ASSETS || null;
     const authEnv = { ...env, DB: env.SOLO_DB, ATLAS_ORIGIN: env.SOLO_ORIGIN };
     const auth = devAuth(env) || createGoogleAuth(authEnv);
     if (url.pathname.startsWith('/auth/')) return auth.handle ? auth.handle(request) : new Response(null, { status: 404 });
@@ -43,7 +54,7 @@ export default {
     const cfg = narratorConfig(env);
     const limits = limitsFrom(env);
     const service = createSoloService({
-      db: env.SOLO_DB, engine: engineFor(), auth, origin: env.SOLO_ORIGIN,
+      db: env.SOLO_DB, engine, auth, origin: env.SOLO_ORIGIN,
       narrator: createNarrator(env), pricing: cfg.live ? cfg.pricing : null,
       limits, budget: createBudget({ db: env.SOLO_DB, limits }),
     });

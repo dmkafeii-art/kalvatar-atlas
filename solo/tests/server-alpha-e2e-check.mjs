@@ -1,7 +1,7 @@
 // Alpha 01, end to end on the mock narrator: create a character, start in Goldwind, finish the optional errand,
 // meet and recruit a companion, buy an item, sail an Atlas route, save, reload on a fresh server and carry on.
 // Runs in English (mixing typed actions and choices) and in Spanish. Nothing here touches a network.
-import { makeService, signIn, client, CHARACTER, rid, makeCounter } from './server-helpers.mjs';
+import { makeService, signIn, client, CHARACTER, rid, makeCounter, secretLeaks } from './server-helpers.mjs';
 
 const counter = makeCounter(), ok = counter.assert;
 const at = Date.parse('2026-12-14T15:00:00Z');
@@ -92,5 +92,11 @@ ok(es.log[2].narration.startsWith('Te diriges a los Muelles del Centinela'), 'Sp
 ok(es.log[6].narration.includes('Marea'), 'Spanish errand text');
 ok(es.view.location.placeId === 'duskmire-haven' && es.view.party.companions.includes('local:nell'), 'Spanish run reaches Duskmire Haven with Nell');
 ok(es.view.inventory.some(i => i.itemId === 'pl-6-1'), 'Spanish run bought the coat');
+
+// Nothing the player's browser received in either playthrough carries GM material.
+const everything = [en.log, en.view, es.log, es.view, exported.body, reloaded.body, more.body];
+const leaks = secretLeaks(everything);
+ok(leaks.compared > 150 && leaks.leaks.length === 0, 'no GM secret in any response of either playthrough');
+ok(!/Game Master’s secrets|"secret"|"seed"/.test(JSON.stringify(everything)), 'no GM section, secret field or dice seed in any response');
 
 console.log(`${counter.count} alpha end-to-end assertions passed (EN ${EN.length + 1} turns, ES ${ES.length} turns)`);

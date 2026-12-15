@@ -59,12 +59,13 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     return { row, state, secret: JSON.parse(row.secret) };
   }
 
-  const meta = row => ({ id: row.id, title: row.title, startId: row.start_id, status: row.status, version: row.version, worldVersion: row.world_version, createdAt: row.created_at, updatedAt: row.updated_at });
+  const meta = row => ({ id: row.id, title: row.title, startId: row.start_id, status: row.status, version: row.version, worldVersion: row.world_version, createdAt: row.created_at, updatedAt: row.updated_at,
+    checkpoint: row.checkpoint_version ? { version: row.checkpoint_version, reason: row.checkpoint_reason, at: row.checkpoint_at } : null });
 
   // ---------------------------------------------------------------- saves
 
   async function listSaves(user) {
-    const rows = (await stmt('SELECT id, title, start_id, status, version, world_version, created_at, updated_at FROM solo_saves WHERE owner_id = ? ORDER BY updated_at DESC LIMIT 50', user.userId).all()).results || [];
+    const rows = (await stmt('SELECT id, title, start_id, status, version, world_version, created_at, updated_at, checkpoint_version, checkpoint_reason, checkpoint_at FROM solo_saves WHERE owner_id = ? ORDER BY updated_at DESC LIMIT 50', user.userId).all()).results || [];
     return json(200, { saves: rows.map(meta) });
   }
 
@@ -84,11 +85,12 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const stamp = iso();
     try {
       const res = await stmt(
-        `INSERT INTO solo_saves (id, owner_id, create_request_id, title, start_id, schema_version, world_version, rules_version, status, version, state, secret, created_at, updated_at)
-         SELECT ?, ?, ?, ?, ?, ?, ?, ?, 'active', 1, ?, ?, ?, ?
+        `INSERT INTO solo_saves (id, owner_id, create_request_id, title, start_id, schema_version, world_version, rules_version, status, version, state, secret, created_at, updated_at,
+           checkpoint_state, checkpoint_version, checkpoint_reason, checkpoint_at)
+         SELECT ?, ?, ?, ?, ?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?, 1, 'start', ?
          WHERE (SELECT COUNT(*) FROM solo_saves WHERE owner_id = ?) < ?`,
         id, user.userId, body.requestId, state.character.name, state.start.id, state.schemaVersion, state.worldVersion, state.rulesVersion,
-        JSON.stringify(state), JSON.stringify(newSecret(newSeed())), stamp, stamp, user.userId, limits.savesPerUser,
+        JSON.stringify(state), JSON.stringify(newSecret(newSeed())), stamp, stamp, JSON.stringify(state), stamp, user.userId, limits.savesPerUser,
       ).run();
       if (!res.meta.changes) return error(409, 'save_limit', { limit: limits.savesPerUser });
     } catch (e) {
@@ -201,7 +203,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     let result;
     try {
       const dice = diceRoller(await turnDice(save.secret.seed, id, body.expectedVersion));
-      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice });
+      const checkpoint = save.state.status === 'defeated' && save.row.checkpoint_state ? JSON.parse(save.row.checkpoint_state) : null;
+      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice, checkpoint });
     } catch (e) {
       await release();
       await finish(e.code || 'error');
@@ -213,16 +216,23 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const version = body.expectedVersion + 1;
     const stored = { saveId: id, version, turn: result.response };
     const record = JSON.stringify({ ...result.record, usage: usages }).slice(0, 16_000);
+    const stateJson = JSON.stringify(result.state), cp = result.checkpoint ? 1 : 0;
     let committed;
     try {
       const [, update] = await db.batch([
         stmt(`INSERT INTO solo_turns (save_id, turn_id, base_version, request_hash, response, record, created_at)
               SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM solo_saves WHERE id = ? AND owner_id = ? AND version = ? AND lease_token = ?)`,
         id, body.turnId, body.expectedVersion, requestHash, JSON.stringify(stored), record, iso(), id, user.userId, body.expectedVersion, lease),
-        stmt(`UPDATE solo_saves SET state = ?, status = ?, version = version + 1, lease_token = NULL, lease_until = NULL, updated_at = ?
+        // The new checkpoint, if this turn made one, is written by the same statement as the turn.
+        stmt(`UPDATE solo_saves SET state = ?, status = ?, version = version + 1, lease_token = NULL, lease_until = NULL, updated_at = ?,
+                checkpoint_state = CASE WHEN ? = 1 THEN ? ELSE checkpoint_state END,
+                checkpoint_version = CASE WHEN ? = 1 THEN version + 1 ELSE checkpoint_version END,
+                checkpoint_reason = CASE WHEN ? = 1 THEN ? ELSE checkpoint_reason END,
+                checkpoint_at = CASE WHEN ? = 1 THEN ? ELSE checkpoint_at END
               WHERE id = ? AND owner_id = ? AND version = ? AND lease_token = ?
               AND EXISTS (SELECT 1 FROM solo_turns WHERE save_id = ? AND turn_id = ? AND base_version = ?)`,
-        JSON.stringify(result.state), result.state.status, iso(), id, user.userId, body.expectedVersion, lease, id, body.turnId, body.expectedVersion),
+        stateJson, result.state.status, iso(), cp, cp ? stateJson : null, cp, cp, result.checkpoint?.reason ?? null, cp, iso(),
+        id, user.userId, body.expectedVersion, lease, id, body.turnId, body.expectedVersion),
       ]);
       committed = update.meta.changes === 1;
     } catch (e) {

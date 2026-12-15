@@ -118,4 +118,6 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Done (branch; browser QA pending) — Nova**: approved title and alpha policy; local character creator v2 with custom ancestry/background/profession, 6 allocated attributes, training and configurable death preference; shared rules drive scripted checks. 1,269 assertions passed in JS isolate from fetched source. Exact calendar day, combat/death mechanics, authenticated alpha and full backend pending.
 
+- **Done (branch, PR against `nova/solo-rpg`) — Flare** (`flare/solo-staging`): Alpha staging readiness. Browser CI failure found and fixed (New game crash, Nova to review); the connected client passes in Chromium against a local Worker and D1. Worker fits the Free plan (452 KB gzipped, private lore passages via ASSETS). Real checkpoint restore. Private staging config generator and owner admin commands (own D1, own Google OAuth, mock only, budget 0). Invites, ownership, spending and privacy verified. No deployment. Next: Kafeii's staging steps in `solo/server/README.md`.
+
 - **Implemented — Nova (browser CI pending)**: Alpha 01 connected client, same-origin allowlisted asset packaging and Chromium regression test. PR #28 merged into solo branch; no deployment or paid calls. Next: verify browser CI, staging authorization, authored scenes and actual checkpoint restore.

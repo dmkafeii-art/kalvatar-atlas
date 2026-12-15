@@ -66,7 +66,7 @@ async function evaluate(name, narrator, budgetUsd = Infinity) {
   for (const c of CASES) {
     if (spentMicro / 1e6 >= budgetUsd) { rows.push({ ...c, skipped: 'budget cap reached' }); continue; }
     const state = await fixtureState(c.lang);
-    const ctx = engine.contextFor(state, { type: 'free', text: c.text }, engine.affordances(state), world.retrieve({ placeId: state.location.placeId, siteId: state.location.siteId, text: c.text, language: c.lang }));
+    const ctx = engine.contextFor(state, { type: 'free', text: c.text }, engine.affordances(state), await world.retrieve({ placeId: state.location.placeId, siteId: state.location.siteId, text: c.text, language: c.lang }));
     const row = { ...c };
     const t0 = Date.now();
     try {
