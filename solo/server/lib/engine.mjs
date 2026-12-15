@@ -207,6 +207,12 @@ export function createEngine({ world, scenarios = [] }) {
           outcome: { text: null, effects: [{ type: 'bits', delta: -fare.bits, why: 'passage' }, { type: 'move', placeId: r.to, siteId: null }] }, source: r.source });
       }
     }
+    // Only mundane starting possessions can be discarded in this first implementation.
+    // Quest items are never offered, and the server removes exactly one item.
+    for (const it of state.inventory.filter(i => i.source === 'starting-gear')) {
+      add({ id: 'drop:'+it.id, kind:'drop', label:{en:'Discard: '+it.name.en,es:'Desecha: '+it.name.es}, minutes: 1,
+        outcome:{text:{en:'You set aside one '+it.name.en.toLowerCase()+'.',es:'Dejas un objeto: '+it.name.es+'.'},effects:[{type:'item_remove',item:it.localId,qty:1}]} });
+    }
     return list;
   }
 
@@ -366,7 +372,7 @@ export function createEngine({ world, scenarios = [] }) {
       language: lang,
       turn: state.history.turns + 1,
       character: {
-        name: c.name, pronouns: c.pronouns, ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
+        name: c.name, sex: c.sex || 'unspecified', ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
         background: c.background === 'custom' ? c.customBackground : c.background, goal: c.goal, attributes: c.attributes, trained: c.trained,
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
       },
