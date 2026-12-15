@@ -4,7 +4,7 @@
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
 import { DIFFICULTIES } from '../../rules.mjs';
-import { SKILLS, skillCheck } from '../../character.mjs';
+import { SKILLS, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -96,12 +96,12 @@ export function createEngine({ world, scenarios = [] }) {
     return world.lore.starts.filter(s => s.status !== 'blocked').map(s => ({ ...s, scenario: byStart.get(s.id)?.id || null }));
   }
 
-  function createState({ characterInput, origin, startId, language, epoch }) {
+  function createState({ characterInput, preferences, origin, startId, language, epoch }) {
     const start = world.start(startId);
     if (!start || start.status === 'blocked') throw new TurnError('start_unavailable', 'This start is not available', 422);
     const scenario = byStart.get(start.id) || null;
     const state = newState({
-      characterInput, origin, language, epoch, worldVersion: world.worldVersion, world,
+      characterInput, preferences, origin, language, epoch, worldVersion: world.worldVersion, world,
       start: { id: start.id, scenario: scenario?.id || null, placeId: start.id, siteId: scenario?.start.siteId ?? start.sites?.[0]?.id ?? null },
     });
     for (const n of scenario?.npcs || []) {
@@ -370,6 +370,7 @@ export function createEngine({ world, scenarios = [] }) {
     const c = state.character;
     return {
       language: lang,
+      preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
       character: {
         name: c.name, sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
@@ -488,6 +489,7 @@ export function createEngine({ world, scenarios = [] }) {
       if (!checkpoint || checkpoint.checkpoint?.turn !== state.checkpoint?.turn || checkpoint.checkpoint?.reason !== state.checkpoint?.reason) throw new TurnError('checkpoint_invalid', 'The checkpoint does not match this save', 409);
       next = validateState(migrateState(structuredClone(checkpoint)), world);
       if (next.status !== 'active' || next.health.current < 1 || JSON.stringify(next.character) !== JSON.stringify(state.character)) throw new TurnError('checkpoint_invalid', 'The checkpoint is not a playable state', 409);
+      next.preferences = normalizeNarrative(state.preferences);
       next.history = { ...structuredClone(state.history), restores: (state.history.restores || 0) + 1 };
     } else {
       next = structuredClone(state);
@@ -554,6 +556,7 @@ export function createEngine({ world, scenarios = [] }) {
     const response = {
       turn,
       narration: nv.value.narration,
+      ...(nv.value.interlude === 'privacy' && !restoring && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null } : null,
       action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
@@ -575,6 +578,7 @@ export function createEngine({ world, scenarios = [] }) {
     const offered = affordances(state);
     return {
       ...state,
+      preferences: normalizeNarrative(state.preferences),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met)),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
