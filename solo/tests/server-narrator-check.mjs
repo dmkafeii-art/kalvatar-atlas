@@ -197,6 +197,11 @@ ok(err instanceof NarratorError && err.code === 'narrator_invalid' && err.usages
 const failing = createProviderNarrator({ format: 'anthropic', model: 'm', apiKey: 'k', pricing, fetchImpl: fakeFetch(() => new Response('{"error":"overloaded"}', { status: 529 })) });
 err = null; try { await failing.narrate({ ...ctx, resolution: {} }); } catch (e) { err = e; }
 ok(err?.code === 'narrator_failed', 'provider errors surface as narrator errors');
+// A redirect must fail without ever making a second request or forwarding the API key.
+calls.length = 0;
+const redirecting = createProviderNarrator({ format: 'openai', model: 'm', apiKey: 'k', pricing, fetchImpl: fakeFetch(() => new Response(null, { status: 307, headers: { Location: 'https://example.invalid/' } })) });
+err = null; try { await redirecting.interpret(ctx); } catch (e) { err = e; }
+ok(err?.code === 'narrator_failed' && calls.length === 1 && calls[0].init.redirect === 'manual', 'redirects fail closed without forwarding credentials');
 let threw = false; try { createProviderNarrator({ format: 'anthropic', model: 'm', apiKey: 'k' }); } catch { threw = true; }
 ok(threw, 'no prices, no provider');
 
