@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** hosted solo scene continuity, OOC input separation and persistent conversational focus; isolated branch, no deployment or new canon.
+- **Implemented in review branch — Nova:** hosted solo scene continuity, OOC input separation and present interlocutor focus; seven parser/prompt checks passed, full server and browser QA pending. No deployment or new canon.
 
 Claim a task before starting it (owner and **In progress**), commit and push. Kafeii approves anything that touches canon; Nova leads anything visual.
 
