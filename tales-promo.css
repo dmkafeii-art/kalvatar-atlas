@@ -27,3 +27,9 @@
 html:not([lang="es"]) .tales-promo[data-tales-lang="es"],html[lang="es"] .tales-promo[data-tales-lang="en"]{display:none}
 @media(max-width:720px){.sidebar .tales-promo{margin-top:14px;padding:13px 12px 11px}.tales-promo-title{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.sidebar .tales-promo{transition:none}}
+
+/* Local playtest CTA and secondary information link. */
+.sidebar .tales-promo-cta{background:#e6c38a;color:#10272d;border:1px solid #e6c38a;border-radius:3px;padding:8px 9px;text-shadow:none;font-size:12px}
+.sidebar .tales-info{display:block;flex:none;text-align:center;color:#d7bf8b;font:11px/1.4 var(--sans,Arial,sans-serif);padding:7px 4px;text-decoration:underline;text-underline-offset:3px}
+.sidebar .tales-info:focus-visible{outline:2px solid #ffe1a1;outline-offset:2px}
+html:not([lang="es"]) .tales-info[data-tales-lang="es"],html[lang="es"] .tales-info[data-tales-lang="en"]{display:none}
