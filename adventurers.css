@@ -389,3 +389,24 @@ html.sb-open{overflow:hidden}
 .fk-init-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fk-init-fields label,.fk-init-note{display:block;min-width:0;font:12px/1.5 var(--sans);color:var(--muted)}.fk-init-note{margin-top:12px}
 #fk-initiative button,#fieldkit .adv-copy{min-height:40px}#fk-initiative button:focus-visible,#fieldkit button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:480px){.fk-init-fields{gap:6px}.fk-init-row{padding:10px}.fk-init-row header strong{font-size:19px}#fk-initiative input{padding:9px 6px}.fk-init-round{flex-wrap:wrap}}
+
+
+/* Twist collection: local collectible album */
+.twist-collection-button{margin:4px 0 12px;min-height:44px;border:2px solid #b99a57!important;background:#294b42!important;color:#fff5dc!important;font-weight:700}
+.twist-collection-button[aria-expanded=true]{background:#785b32!important}
+.twist-collection[hidden]{display:none!important}
+.twist-collection{border-top:2px solid var(--line);margin:20px 0 0;padding:18px 0 4px}
+.twist-capacity{display:flex;flex-wrap:wrap;gap:8px}
+.twist-capacity strong{padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);font:600 14px/1.4 var(--sans)}
+.twist-save-card{min-height:44px;margin-top:7px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;font-size:12px;font-weight:650;cursor:pointer;padding:8px}
+.adv-card .twist-save-card{color:var(--ink);margin-top:auto}
+.adv-card-gilt .twist-save-card{color:#2b2414}
+.adv-card-silhouette .twist-save-card{color:#f0efdf}
+.twist-save-card:disabled{opacity:.68;cursor:default}
+.twist-source{font:11px/1.5 var(--mono);color:inherit}
+.twist-bulk{border:1px solid var(--line);padding:10px 12px;margin:10px 0;border-radius:4px}
+.twist-bulk>summary{cursor:pointer;min-height:44px;font-weight:700;display:list-item;padding:10px 0;color:var(--ink)}
+.twist-manual input,.twist-manual select{min-height:44px;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--white)}
+.twist-collection :focus-visible,.twist-save-card:focus-visible,.twist-collection-button:focus-visible{outline:2px solid #b99a57;outline-offset:3px}
+#sq-save-status:not(:empty){padding:8px 0;font-weight:650}
+@media(max-width:480px){.twist-collection-button{width:100%;justify-content:center}.twist-capacity strong{flex:1 1 140px}.twist-bulk{padding:8px}}
