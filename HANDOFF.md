@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: regional religious presence in Gods & Powers
+
+- All 85 gods-category entries currently use `All regions`. The old source predicate already accepted that value for all regions, so the reported live empty result could not be reproduced from source alone. New gods-only directory filter uses an explicit 34-ID index of public article-supported cults, rites or religious associations; the remaining 51 are not regionally recorded (including overview entries). No changes to divine geography, entries, GM data, or other category filtering. Below is the subterranean region, not the deep sea: Quiet Door (Sporrn) vs Mhavros (sea). Volvieg is historical worship/warding rather than asserted popularity. EN/ES labels and stable English option values; all entries remain available without filtering; explicit unknown option. `app.js` cache bumped. 299 assertions against actual extracted source and current entries plus JS syntax passed using the connector runtime; persistent `tests/pantheon-regions-check.mjs` added. Full browser, native Node test suite and live deployment not verified. Remaining classifications require canon evidence or owner approval. Do not infer that a deity is absent from an unrecorded region.
+
 ## 2026-12-15, Nova: AI RPG entry from the public Atlas
 
 - Owner approved linking the existing invited online alpha from the public Atlas. The illustrated sidebar banner now opens `https://kalvatar-solo-staging.dm-kafeii.workers.dev/`, with a clearly separate free offline shortcut and bilingual information/download page. Landing offers both modes, explains Google login/invitation and independent saves. Existing approved artwork retained; CSS revision 3; offline playtest revision 016 unchanged. No secrets, auth, D1, model settings or server code changed on main.
