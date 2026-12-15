@@ -29,3 +29,14 @@
 .sacred-guide dd{margin:.15rem 0 .5rem;font-size:.92rem;line-height:1.5}
 .divine-group .entry-card-copy{height:auto;flex:1}
 .divine-group{display:flex;flex-direction:column}
+
+/* Sacred Orders field guide */
+.sacred-orders{margin:1rem 0 2rem;overflow-wrap:anywhere}
+.sacred-orders-root,.sacred-orders-category{border:1px solid currentColor;border-radius:5px;padding:.8rem;margin:.65rem 0;min-width:0}
+.sacred-orders-root>summary,.sacred-orders-category>summary{cursor:pointer;font-weight:600}
+.sacred-orders .entry-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));margin-top:.8rem}
+.sacred-record .entry-card-copy{height:auto;min-width:0}
+.sacred-record dl{margin:.5rem 0}
+.sacred-record dt{font-weight:600;font-size:.9rem;margin-top:.55rem}
+.sacred-record dd{margin:.2rem 0 .6rem;font-size:.9rem;line-height:1.55}
+.sacred-record .sacred-source{font-size:.82rem;line-height:1.5}
