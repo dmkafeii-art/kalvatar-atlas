@@ -118,4 +118,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Done (branch; browser QA pending) — Nova**: approved title and alpha policy; local character creator v2 with custom ancestry/background/profession, 6 allocated attributes, training and configurable death preference; shared rules drive scripted checks. 1,269 assertions passed in JS isolate from fetched source. Exact calendar day, combat/death mechanics, authenticated alpha and full backend pending.
 
-- **In progress — Nova**: Alpha 01 connected client, same-origin local asset packaging, and integration checks. PR #28 merged into solo branch; no deployment or paid calls.
+- **Implemented — Nova (browser CI pending)**: Alpha 01 connected client, same-origin allowlisted asset packaging and Chromium regression test. PR #28 merged into solo branch; no deployment or paid calls. Next: verify browser CI, staging authorization, authored scenes and actual checkpoint restore.
