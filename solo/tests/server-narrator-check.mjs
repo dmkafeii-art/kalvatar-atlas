@@ -121,6 +121,9 @@ const oocResult = await E.playTurn({ state: fs, action: { type: 'free', text: '(
 ok(!interpretCalled && oocResult.response.check === null && oocResult.response.speaker === null && oocResult.response.action.kind === 'ooc', 'pure OOC bypasses action interpretation and NPC speaker');
 ok(oocResult.response.delta.minutes === 0 && oocResult.response.delta.relationships.length === 0 && oocResult.response.delta.location === null && JSON.stringify(oocResult.state.npcs) === JSON.stringify(fs.npcs), 'pure OOC has no game effects, time or NPC memories even from hostile model');
 ok(oocResult.state.history.focus === 'local:nell' && oocResult.state.history.recent.at(-1).action === 'ooc', 'OOC preserves focus and is marked in history');
+ok(Boolean(fs.history.lastExchange?.reply) && JSON.stringify(oocResult.state.history.lastExchange) === JSON.stringify(fs.history.lastExchange), 'OOC preserves last actual exchange');
+const resumeCtx = await ctxOf(oocResult.state, { type: 'free', text: 'And then?' });
+ok(resumeCtx.conversation.lastExchange?.reply === fs.history.lastExchange.reply && resumeCtx.recent.every(t => t.action !== 'ooc'), 'resuming dialogue receives real exchange, not table talk');
 const correctedState = structuredClone(oocResult.state); correctedState.history.focus = null;
 const corrected = await E.playTurn({ state: correctedState, action: { type: 'free', text: '(No, me refería a Nell)' }, narrator: createMockNarrator(), dice: diceRoller([10]) });
 ok(corrected.state.history.focus === 'local:nell' && corrected.response.delta.minutes === 0, 'explicit OOC correction can select a present known interlocutor');
