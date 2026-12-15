@@ -5,3 +5,7 @@
 /.wrangler/
 /server/wrangler.production.json
 /.solo-build/
+/solo/server/.wrangler/
+/solo/server/.dev.vars*
+/solo/server/.env*
+/solo/server/wrangler.staging.json*

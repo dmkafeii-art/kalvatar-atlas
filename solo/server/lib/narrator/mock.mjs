@@ -20,7 +20,7 @@ const VERBS = {
   quest: [],
 };
 const RISKS = [
-  [/\b(climb|jump|swim|lift|force|break|trepa|salt|nad|levant|forz|romp)/, { skill: 'athletics', dc: 13, stakes: 'harm' }],
+  [/\b(climb|jump|swim|lift|force|break|trep|salt|nad|levant|forz|romp)/, { skill: 'athletics', dc: 13, stakes: 'harm' }],
   [/\b(sneak|hide|steal|pickpocket|escond|sigil|rob|hurt)/, { skill: 'stealth', dc: 13, stakes: 'opportunity' }],
   [/\b(lie|bluff|deceive|mient|engan|enga)/, { skill: 'deception', dc: 13, stakes: 'trust' }],
   [/\b(persuade|convince|haggle|bargain|convenc|persuad|regate)/, { skill: 'persuasion', dc: 13, stakes: 'trust' }],

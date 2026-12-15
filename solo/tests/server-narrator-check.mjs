@@ -73,6 +73,15 @@ const risky = { ...hostile, async interpret() { return { proposal: { affordance:
 const hr = await E.playTurn({ state: baseState(), action: { type: 'free', text: 'climb the mast' }, narrator: risky, dice: diceRoller([1, 1]) });
 ok(hr.state.health.current === hr.state.health.max - 2 && !hr.state.health.conditions.includes('wounded'), 'one harm of at most 2, no serious condition');
 
+// Talk cannot farm trust: one narrated nudge per person per day of the story.
+const flatterer = { id: 'flatterer', live: false, async interpret() { return { proposal: { affordance: null }, usage: {} }; },
+  async narrate() { return { proposal: { narration: 'Nell warms to you.', proposals: [{ type: 'relationship', npc: 'local:nell', trust: 1 }, { type: 'relationship', npc: 'local:nell', trust: 1 }] }, usage: {} }; } };
+let fs = baseState();
+Object.assign(fs.npcs['local:nell'], { met: true });
+fs.location.siteId = 'sentinel-docks';
+for (let i = 0; i < 5; i++) fs = (await E.playTurn({ state: fs, action: { type: 'choice', choiceId: 'talk:local:nell' }, narrator: flatterer, dice: diceRoller([10]) })).state;
+ok(fs.npcs['local:nell'].relationship.trust === 1, 'five chats in one day add one trust at most');
+
 // A broken narrator: nothing changes and the save stays playable.
 const broken = { id: 'broken', live: false, async interpret() { return { proposal: 'I am not JSON', usage: {} }; }, async narrate() { return { proposal: { story: 'no narration field' }, usage: {} }; } };
 const svc = makeService({ env: ENV, narrator: broken });

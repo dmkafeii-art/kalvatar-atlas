@@ -105,6 +105,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
 - Which entry each of the seven shared names should link to.
+- Solo RPG: publish Castia (and its coastal settlement facing Kalvatar) to open that start; staging host and plan; which narrator models to evaluate, with a test cap (see `HANDOFF.md`, 14 December, Flare).
 - Munitorum's canonical home is now Dominatus, by Kafeii's instruction. Keep this old copy as a fallback until the migration is verified; do not develop it here.
 
 ## Solo RPG (Nova)
@@ -113,6 +114,6 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Done (branch) — Nova**: first draft pure attribute/check rules and alpha coordination; 827 assertions run in JS isolate, Node import and browser integration pending. Flare owns lore adapter and server integration. See `solo/ALPHA-01.md`.
 
-- **In progress — Flare** (`flare/solo-backend`, PR against `nova/solo-rpg`): Alpha 01 technical foundation. Public-only lore projection, versioned save state, isolated Worker and D1 (no deploy), provider-independent narrator with a mock, cost controls, server tests.
+- **Done (branch, PR against `nova/solo-rpg`) — Flare** (`flare/solo-backend`): Alpha 01 technical foundation. Public-only lore projection with verified starts (Castia blocked: no Atlas entry), versioned save state, isolated Worker and D1 (not deployed), idempotent version-checked turns, provider-independent narrator with an offline mock (paid calls off), reservations, quotas and a global cutoff, 6,217 server assertions including the Goldwind end-to-end loop. Next: Nova's interface on the turn API, authored openings, Kafeii's decisions in `HANDOFF.md`.
 
 - **Done (branch; browser QA pending) — Nova**: approved title and alpha policy; local character creator v2 with custom ancestry/background/profession, 6 allocated attributes, training and configurable death preference; shared rules drive scripted checks. 1,269 assertions passed in JS isolate from fetched source. Exact calendar day, combat/death mechanics, authenticated alpha and full backend pending.

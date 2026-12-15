@@ -22,7 +22,9 @@ export function devAuth(env) {
   return {
     async user(request) {
       if (new URL(request.url).origin !== origin) return null;
-      return { userId: 'dev_' + email.replace(/[^a-z0-9]/g, '-'), email, displayName: 'Local tester' };
+      const userId = 'dev_' + email.replace(/[^a-z0-9]/g, '-'), stamp = new Date().toISOString();
+      await env.SOLO_DB.prepare('INSERT INTO users (id, name, email, created_at, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING').bind(userId, 'Local tester', email, stamp, stamp).run();
+      return { userId, email, displayName: 'Local tester' };
     },
     links: () => ({ provider: 'dev', signIn: null, signOut: null }),
   };

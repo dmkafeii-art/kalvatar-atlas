@@ -278,6 +278,7 @@ export function createEngine({ world, scenarios = [] }) {
         case 'relationship': {
           const r = s.npcs[e.npc].relationship;
           for (const k of ['trust', 'respect', 'affection']) if (e[k]) r[k] = clamp(r[k] + e[k], -LIMITS.relationship, LIMITS.relationship);
+          if (e.soft) s.npcs[e.npc].softDay = clockOf(s).dayOfStory;
           break;
         }
         case 'npc_memory': {
@@ -325,7 +326,9 @@ export function createEngine({ world, scenarios = [] }) {
         case 'relationship': {
           const deltas = ['trust', 'respect', 'affection'].filter(k => p[k] != null);
           if (!present.has(p.npc) || deltas.length === 0 || deltas.some(k => ![-1, 0, 1].includes(p[k]))) { reject('relationship out of bounds'); continue; }
-          out.push({ type: 'relationship', npc: p.npc, ...Object.fromEntries(deltas.map(k => [k, p[k]])) }); break;
+          // One narrated nudge per person per day of the story, so talk alone cannot farm trust.
+          if (state.npcs[p.npc].softDay === clockOf(state).dayOfStory || out.some(e => e.type === 'relationship' && e.npc === p.npc)) { reject('already nudged today'); continue; }
+          out.push({ type: 'relationship', npc: p.npc, soft: true, ...Object.fromEntries(deltas.map(k => [k, p[k]])) }); break;
         }
         case 'discover':
           if (!ctx.lore.some(l => l.ref === p.ref)) { reject('reference was not in the context'); continue; }
