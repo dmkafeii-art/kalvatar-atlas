@@ -102,6 +102,11 @@ Object.assign(fs.npcs['local:nell'], { met: true });
 fs.location.siteId = 'sentinel-docks';
 for (let i = 0; i < 5; i++) fs = (await E.playTurn({ state: fs, action: { type: 'choice', choiceId: 'talk:local:nell' }, narrator: flatterer, dice: diceRoller([10]) })).state;
 ok(fs.npcs['local:nell'].relationship.trust === 1, 'five chats in one day add one trust at most');
+const namedSpeaker={...flatterer,async narrate(){return {proposal:{narration:'Nell nods. “Of course.”',speaker:'local:nell',speech:[{index:0,npc:'local:nell'},{index:1,npc:'absent'}],proposals:[]},usage:{}}}};
+const speechTurn=await E.playTurn({state:fs,action:{type:'choice',choiceId:'talk:local:nell'},narrator:namedSpeaker,dice:diceRoller([10])});
+ok(speechTurn.response.speech.length===1&&speechTurn.response.speech[0].id==='local:nell'&&speechTurn.response.speech[0].name.en===fs.npcs['local:nell'].name.en,'validated speech carries known name into turn response without changing narration');
+ok(speechTurn.response.narration==='Nell nods. “Of course.”','presentation leaves narration intact');
+
 
 // A broken narrator: nothing changes and the save stays playable.
 const broken = { id: 'broken', live: false, async interpret() { return { proposal: 'I am not JSON', usage: {} }; }, async narrate() { return { proposal: { story: 'no narration field' }, usage: {} }; } };
