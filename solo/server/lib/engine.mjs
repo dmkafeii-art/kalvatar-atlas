@@ -391,6 +391,7 @@ export function createEngine({ world, scenarios = [] }) {
           if (typeof p.text !== 'string' || !p.text.trim() || p.text.length > LIMITS.eventText) { reject('event text invalid'); continue; }
           out.push({ type: 'event', text: p.text.trim() }); break;
         case 'time':
+          if(ctx.resolution?.affordance?.kind==='work'){reject('work duration already resolved');continue;}
           if (!Number.isInteger(p.minutes) || p.minutes < 0 || p.minutes > SOFT_LIMITS.maxMinutes) { reject('time out of bounds'); continue; }
           out.push({ type: 'time', minutes: p.minutes }); break;
         case 'harm':
