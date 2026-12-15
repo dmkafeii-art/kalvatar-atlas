@@ -1,7 +1,7 @@
 // Save state schema, calendar and dice: validation rejects tampering, saves round-trip, time follows the Atlas's
 // bells and watches, and the same seed and version always give the same dice.
 import { world, engine, CHARACTER, makeCounter } from './server-helpers.mjs';
-import { validateState, migrateState, STATE_SCHEMA_VERSION, LIMITS, DRAFT } from '../server/lib/state.mjs';
+import { validateState, migrateState, STATE_SCHEMA_VERSION, LIMITS, DRAFT, starterInventory } from '../server/lib/state.mjs';
 import { clockAt, timeOfDay, epochAt, OPENING_MINUTE } from '../server/lib/calendar.mjs';
 import { turnDice, newSeed, canonical } from '../server/lib/rng.mjs';
 
@@ -21,6 +21,12 @@ ok(Object.values(s.npcs).every(n => n.saveLocal && !n.met && n.entry === null), 
 ok(s.time.epoch.year === 175 && s.time.epoch.ordinal === 348, 'epoch is the Atlas date at creation');
 ok(JSON.stringify(validateState(JSON.parse(JSON.stringify(s)), W)) === JSON.stringify(s), 'JSON round trip');
 for (const k of ['character', 'health', 'purse', 'inventory', 'location', 'time', 'party', 'npcs', 'factions', 'quests', 'discovered', 'events', 'history']) ok(k in s, `state has ${k}`);
+
+const low=starterInventory(()=>0), high=starterInventory(()=>0.999);
+ok(low.some(i=>i.id==='gear:boots') && high.some(i=>i.id==='gear:sandals'), 'varied footwear');
+ok(low.some(i=>i.id==='gear:spoon') && high.some(i=>i.id==='gear:button'), 'varied trinkets');
+ok(E.affordances(s).some(a=>a.id==='drop:gear:dagger'&&a.outcome.effects[0].qty===1), 'discard removes one starting item');
+const legacy=structuredClone(s);delete legacy.character.sex;delete legacy.character.orientation;legacy.inventory=[];ok(validateState(legacy,W)===legacy,'legacy save remains valid without starter grant');
 
 // Origins come from the public catalog.
 ok(fresh({ origin: { people: 'dwarves', homeland: 'anvil-reach', faith: W.lore.religions[0].id } }).character.origin.people === 'dwarves', 'valid origin');
