@@ -7,13 +7,13 @@ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));
 const refs=[...script.matchAll(/\$\('([^']+)'\)|set\('([^']+)'/g)].map(x=>x[1]||x[2]);
 assert.ok(refs.every(id=>ids.has(id)),'missing DOM ID');
-function harness(death='consequences'){
+function harness(death='consequences',language='es'){
  class Node{constructor(){this.children=[];this.value='';this.textContent='';this.hidden=false;this.disabled=false;this.dataset={};this.classList={toggle(){}}}append(...v){this.children.push(...v)}replaceChildren(...v){this.children=v}setAttribute(){}reset(){}}
  const nodes=new Map([...ids].map(id=>[id,new Node()]));
  const doc={getElementById:id=>nodes.get(id),createElement:()=>new Node()};
  const data={};const storage={getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v};
  let queue=[];const rng={getRandomValues:a=>{a[0]=(queue.length?queue.shift():20)-1;return a}};
- const api=new Function('document','localStorage','window','crypto','confirm',script+`\nreturn {state:()=>state,actions:()=>available().map(a=>a.id),act:id=>{const a=available().find(x=>x.id===id);if(!a)throw Error('missing '+id);runAction(a)},setState:v=>{state=checkSave(JSON.parse(JSON.stringify(v)));render()},load,checkSave,roll};`)(doc,storage,{scrollTo(){}},rng,()=>true);
+ const api=new Function('document','localStorage','window','crypto','confirm','location',script+`\nreturn {state:()=>state,actions:()=>available().map(a=>a.id),details:()=>available().map(({id,label,dice})=>({id,label,dice})),act:id=>{const a=available().find(x=>x.id===id);if(!a)throw Error('missing '+id);runAction(a)},setState:v=>{state=checkSave(JSON.parse(JSON.stringify(v)));render()},load,checkSave,roll};`)(doc,storage,{scrollTo(){}},rng,()=>true,{search:'?lang='+language});
  for(const [id,value] of Object.entries({name:'Tester',ancestry:'Humano',profession:'artisan',background:'Viajero',death}))nodes.get(id).value=value;
  nodes.get('form').onsubmit({preventDefault(){}});
  return {...api,nodes,dice:v=>queue=v.slice()};
@@ -82,5 +82,28 @@ for(const [method,skill] of [['ask','persuasion'],['trade','trade']]){const f=ha
 const prior=JSON.parse(JSON.stringify(a.state()));delete prior.faces;
 ok(a.checkSave(prior).faces.nell.respect===1&&a.checkSave(prior).faces.nell.affection===1,'01.3 migration');
 let rejected=false;try{faces.checkSave({...faces.state(),faces:{...faces.state().faces,ery:{...faces.state().faces.ery,trust:99}}})}catch{rejected=true}ok(rejected,'invalid relationship rejected');
+
+
+const diceTest=harness();
+ok(diceTest.details().every(a=>!a.dice),'initial non-random actions unmarked');
+diceTest.act('ask');diceTest.act('move:docks');
+ok(diceTest.details().find(a=>a.id==='search').dice.skill==='investigation','search check shown');
+ok(diceTest.details().find(a=>a.id==='help').dice.skill==='athletics','Nell check shown');
+ok(diceTest.details().find(a=>a.id==='work').dice.skill==='athletics','job check shown');
+diceTest.act('encounter:spar');
+ok(diceTest.details().find(a=>a.id==='fight:attack').dice.dc===10,'sparring DC shown');
+ok(diceTest.details().find(a=>a.id==='fight:defend').dice.enemy===true,'defending enemy roll shown');
+ok(!diceTest.details().find(a=>a.id==='fight:flee').dice,'retreat is not a check');
+const en=harness('consequences','en'),es=harness('consequences','es');
+ok(en.nodes.get('story').textContent.startsWith('The second bell'),'English opening');
+ok(es.nodes.get('story').textContent.startsWith('La segunda campana'),'Spanish opening unchanged');
+for(const id of ['ask','move:docks','search','help','nell:story','nell:plans','recruit','move:harbor','return','gear:knife','move:docks','encounter:spar','fight:help','fight:attack','fight:attack','fight:attack']){
+ en.act(id);es.act(id);ok(JSON.stringify(en.state())===JSON.stringify(es.state()),'same mechanics and save '+id);
+}
+ok(en.nodes.get('story').textContent.includes('instructor raises a hand'),'English combat result');
+ok(en.nodes.get('dice').textContent.includes('SUCCESS'),'English dice result');
+ok(en.nodes.get('saveStatus').textContent==='Saved in this browser.','English save status');
+const en2=harness('consequences','en');en2.act('move:bank');en2.act('ery:meet');en2.act('move:old');en2.act('folio:read');ok(en2.nodes.get('story').textContent.includes('copyist'),'English folio quest');
+en2.act('move:bank');en2.act('folio:return');en2.act('ery:recruit');en2.act('move:harbor');en2.act('travel');en2.act('boat:ask');ok(!en2.details().find(a=>a.id==='boat:scholar').dice,'scholar bypass has no roll');en2.act('boat:scholar');ok(en2.nodes.get('story').textContent.includes('His knowledge avoided a risky roll'),'English scholar outcome');
 
 console.log(count+' local RPG regression checks passed');
