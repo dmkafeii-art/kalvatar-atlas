@@ -97,7 +97,8 @@ export function playerSocialContext(world,state) {
  const c=state.character, lang=state.language==='es'?'es':'en';
  const region=world.regionOf(state.location.placeId);
  const people=world.lore.peoples.find(p=>p.id===c.origin?.people);
- const weight=people?world.lore.demographics?.[region]?.[people.id]:null;
+ const demographicRegion=region==='heartland'?'central-heartland':region;
+ const weight=people?world.lore.demographics?.[demographicRegion]?.[people.id]:null;
  const familiarity=typeof weight==='number'&&Number.isFinite(weight)&&weight>0?(weight>=5?'common':weight>=1?'familiar':weight>=0.3?'uncommon':'rare'):'unknown';
  const homeland=world.lore.homelands.find(h=>h.id===c.origin?.homeland);
  return { people:people?{id:people.id,name:people.name[lang],summary:(world.entry(people.id)?.summary?.[lang]||'').slice(0,240)}:null,
