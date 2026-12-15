@@ -11540,8 +11540,8 @@
       "house-aldermere#/sections/3/list/1"
      ],
      "text": {
-      "en": "Lady Ingrid Aldermere, his wife, human, a shipping heiress whose fortune and whose head for ledgers built the house. The salons say Aelric supplies the patience and Ingrid supplies everything else.",
-      "es": "Lady Ingrid Aldermere, su esposa, humana, una heredera naviera cuya fortuna y cuya cabeza para los libros hicieron la casa. Los salones dicen que Aelric pone la paciencia e Ingrid pone todo lo demás."
+      "en": "Lady Ingrid Aldermere, his wife, human, a shipping heiress whose fortune and whose head for ledgers built the house. The salons say Aelric supplies the patience and Ingrid supplies everything else. Her mother was Elowen Lindholm, a celebrated human Hunter.",
+      "es": "Lady Ingrid Aldermere, su esposa, humana, una heredera naviera cuya fortuna y cuya cabeza para los libros hicieron la casa. Los salones dicen que Aelric pone la paciencia e Ingrid pone todo lo demás. Su madre fue Elowen Lindholm, una célebre Cazadora humana."
      }
     },
     {
@@ -11606,8 +11606,8 @@
       "emma-lindholm#/facts/1"
      ],
      "text": {
-      "en": "Emmeline Aldermere, the elder daughter, a half-elf, who took up her brother's dream at fourteen. She is a Silver Hunter at the Goldwind Lodge, where she goes by Emma Lindholm, her mother's mother's name.",
-      "es": "Emmeline Aldermere, la hija mayor, semielfa, que tomó el sueño de su hermano a los catorce. Es Cazadora de Plata en la Logia de Ventoro, donde se hace llamar Emma Lindholm, el apellido de la madre de su madre."
+      "en": "Emmeline Aldermere, the elder daughter, a half-elf, who took up her brother's dream at fourteen. She is a Silver Hunter at the Goldwind Lodge, where she goes by Emma Lindholm, the name of her maternal grandmother, Elowen Lindholm.",
+      "es": "Emmeline Aldermere, la hija mayor, semielfa, que tomó el sueño de su hermano a los catorce. Es Cazadora de Plata en la Logia de Ventoro, donde se hace llamar Emma Lindholm, el apellido de su abuela materna, Elowen Lindholm."
      }
     },
     {
@@ -11628,6 +11628,27 @@
      "text": {
       "en": "Isolde Aldermere, the younger daughter, a half-elf of nineteen, and now the daughter the salons watch.",
       "es": "Isolde Aldermere, la hija menor, semielfa de diecinueve años, y ahora la hija que miran los salones."
+     }
+    },
+    {
+     "key": "elowen",
+     "id": "house-aldermere/elowen",
+     "name": {
+      "en": "Elowen Lindholm",
+      "es": "Elowen Lindholm"
+     },
+     "entry": "elowen-lindholm",
+     "roles": [
+      "kin",
+      "external"
+     ],
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/6"
+     ],
+     "text": {
+      "en": "Elowen Lindholm, mother of Lady Ingrid Aldermere and maternal grandmother of Emma Lindholm, a renowned human Hunter.",
+      "es": "Elowen Lindholm, madre de Lady Ingrid Aldermere y abuela materna de Emma Lindholm, una Cazadora humana de gran renombre."
      }
     }
    ],
@@ -11675,6 +11696,33 @@
      "status": "confirmed",
      "refs": [
       "emma-lindholm#/sections/6/list/4"
+     ]
+    },
+    {
+     "a": "house-aldermere/ingrid",
+     "rel": "parent",
+     "b": "house-aldermere/emmeline",
+     "status": "confirmed",
+     "refs": [
+      "emma-lindholm#/sections/6/list/1"
+     ]
+    },
+    {
+     "a": "house-aldermere/elowen",
+     "rel": "parent",
+     "b": "house-aldermere/ingrid",
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/6"
+     ]
+    },
+    {
+     "a": "house-aldermere/elowen",
+     "rel": "grandparent",
+     "b": "house-aldermere/emmeline",
+     "status": "confirmed",
+     "refs": [
+      "house-aldermere#/sections/3/list/6"
      ]
     }
    ],

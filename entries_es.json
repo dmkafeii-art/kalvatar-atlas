@@ -57610,7 +57610,7 @@
    {
     "title": "La Casa Aldermere",
     "paragraphs": [
-     "Emma nació Emmeline Aldermere, segunda hija de Lord Aelric Aldermere, y Lindholm era el apellido de la madre de su madre. Casi toda la Logia lo sabe. Ella no lo esconde; simplemente no lo usa, y en el mostrador nadie más tiene permiso de usarlo.",
+     "Emma nació Emmeline Aldermere, segunda hija de Lord Aelric Aldermere, y Lindholm era el apellido de su abuela materna, Elowen Lindholm, una Cazadora de gran renombre. Casi toda la Logia lo sabe. Ella no lo esconde; simplemente no lo usa, y en el mostrador nadie más tiene permiso de usarlo.",
      "Aldermere es la más rica de las casas menores, con un palacio en los anillos altos más grande que los de algunas de las Veinte, y la más extraña. Su fundador y señor es un elfo. Aelric Aldermere nació en Elyria, hijo menor de la Casa Rhodaine, los archivistas jurados a Caelvaron, y hace setenta años hizo lo que ningún elfo del Trono de los Cien Años hace: dejó la mesa larga, bajó a Ventoro y fundó una casa propia entre humanos. Lysandria Caelvaron lo dejó escrito en verso, de dos líneas, y el verso no es amable."
     ],
     "list": [
@@ -57630,7 +57630,8 @@
      "**Lady Ingrid Aldermere,** su madre, humana, la heredera naviera cuya fortuna hizo los libros de la casa.",
      "**Ithrel Aldermere,** su hermano mayor, elfo completo, hijo de la primera esposa de Aelric, una dama de Rhodaine. Se crió en Elyria y todavía se sienta a la mesa larga, como la voz de su padre en la corte de Caelvaron. Desaprueba a los Cazadores, que le quitaron a un hermano, y quiere demasiado a su hermana para decírselo. Es el único de su familia a quien Emma le escribe, y él contesta cada carta.",
      "**Jasper Aldermere,** su hermano, cinco años mayor que ella, semielfo, que se volvió Cazador en el 165 EC y murió en las Fauces del Kraken días después.",
-     "**Isolde Aldermere,** su hermana menor, semielfa de diecinueve años, ahora la hija que miran los salones."
+     "**Isolde Aldermere,** su hermana menor, semielfa de diecinueve años, ahora la hija que miran los salones.",
+     "**Elowen Lindholm,** su abuela materna, humana y Cazadora de gran renombre, madre de Lady Ingrid Aldermere."
     ]
    },
    {
@@ -59612,11 +59613,12 @@
     "paragraphs": [],
     "list": [
      "**Lord Aelric Aldermere,** fundador y cabeza de la casa, un alto elfo de más de cuatrocientos años: sin prisa, cortés, imposible de enojar, y nunca equivocado sobre cuánto iba a tardar algo.",
-     "**Lady Ingrid Aldermere,** su esposa, humana, una heredera naviera cuya fortuna y cuya cabeza para los libros hicieron la casa. Los salones dicen que Aelric pone la paciencia e Ingrid pone todo lo demás.",
+     "**Lady Ingrid Aldermere,** su esposa, humana, una heredera naviera cuya fortuna y cuya cabeza para los libros hicieron la casa. Los salones dicen que Aelric pone la paciencia e Ingrid pone todo lo demás. Su madre fue Elowen Lindholm, una célebre Cazadora humana.",
      "**Ithrel Aldermere,** el hijo mayor, elfo completo, nacido de la primera esposa de Aelric, una dama de Rhodaine que nunca dejó Elyria. Se crió en la mesa larga y todavía se sienta en ella, como la voz de la casa en la corte de Caelvaron.",
      "**Jasper Aldermere** (murió en el 165 EC), el segundo hijo, semielfo, que soñaba con ser un Cazador famoso, lo fue, y murió en las Fauces del Kraken días después.",
-     "**Emmeline Aldermere,** la hija mayor, semielfa, que tomó el sueño de su hermano a los catorce. Es Cazadora de Plata en la Logia de Ventoro, donde se hace llamar Emma Lindholm, el apellido de la madre de su madre.",
-     "**Isolde Aldermere,** la hija menor, semielfa de diecinueve años, y ahora la hija que miran los salones."
+     "**Emmeline Aldermere,** la hija mayor, semielfa, que tomó el sueño de su hermano a los catorce. Es Cazadora de Plata en la Logia de Ventoro, donde se hace llamar Emma Lindholm, el apellido de su abuela materna, Elowen Lindholm.",
+     "**Isolde Aldermere,** la hija menor, semielfa de diecinueve años, y ahora la hija que miran los salones.",
+     "**Elowen Lindholm,** madre de Lady Ingrid Aldermere y abuela materna de Emma Lindholm, una Cazadora humana de gran renombre."
     ]
    },
    {
@@ -60164,5 +60166,46 @@
    "quote": "El Cronista tiene razón. Al Escriba lo leen.",
    "by": "un dicho del Desván de los Rollos"
   }
+ },
+ "elowen-lindholm": {
+  "title": "Elowen Lindholm",
+  "subtitle": "Una célebre Cazadora de una generación anterior",
+  "summary": "Una Cazadora humana de gran renombre, madre de Lady Ingrid Aldermere y abuela materna de Emma Lindholm, quien lleva su apellido en la Logia de Ventoro.",
+  "facts": [
+   [
+    "Pueblo",
+    "Humana"
+   ],
+   [
+    "Conocida como",
+    "una célebre Cazadora"
+   ],
+   [
+    "Hija",
+    "Lady Ingrid Aldermere"
+   ],
+   [
+    "Nieta",
+    "Emma Lindholm"
+   ],
+   [
+    "Cartas del Escalafón",
+    "Figura en los sobres de cartas del Escalafón"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Un nombre en las cartas",
+    "paragraphs": [
+     "Elowen Lindholm se hizo un nombre entre los Cazadores de una generación anterior. Tal fue su renombre que tiene su propia carta entre las cartas del Escalafón que se venden en sobres."
+    ]
+   },
+   {
+    "title": "El apellido Lindholm",
+    "paragraphs": [
+     "Elowen es la madre de Lady Ingrid Aldermere y la abuela materna de Emma Lindholm. En la Logia de Ventoro, la Cazadora nacida Emmeline Aldermere utiliza el apellido de su abuela. La decisión de Emma de convertirse en Cazadora sigue ligada al recuerdo de su hermano Jasper."
+    ]
+   }
+  ]
  }
 }
