@@ -94,7 +94,14 @@ function projectEntry(en, es, review) {
     const textEs = [...(t?.paragraphs || []), ...(t?.list || []).map(x => '- ' + x)].map(plain).join('\n');
     const out = { ref: `${en.id}#/sections/${i}`, title: pair(s.title, t?.title), text: { en: textEn, es: textEs || textEn } };
     const table = projectTable(s.table, t?.table);
-    if (table) out.table = table;
+    if (table) {
+      out.table = table;
+      // Give the narrator public table facts as well as prose, without exposing raw entries.
+      for(const lang of ['en','es']){
+        const rows=table.rows.map(row=>row.map((cell,i)=>[table.headers[i]?.[lang],cell[lang]].filter(Boolean).join(': ')).join(' · '));
+        out.text[lang]=[out.text[lang],table.caption[lang],...rows].filter(Boolean).join('\n');
+      }
+    }
     sections.push(out);
   });
   const images = [projectImage(en.illustration, review), ...(en.gallery || []).map(g => projectImage(g, review))].filter(Boolean);

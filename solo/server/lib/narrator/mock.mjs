@@ -8,6 +8,7 @@ import { suggest } from '../engine.mjs';
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 const VERBS = {
+  activity: ['attend','watch','show','performance','asiste','espectaculo','funcion','observa'],
   buy: ['buy', 'purchase', 'pay for', 'compr', 'pagar'],
   travel: ['sail', 'travel', 'passage', 'voyage', 'ship to', 'navega', 'viaj', 'zarp', 'pasaje'],
   rest: ['rest', 'sleep', 'bed', 'inn', 'descans', 'dorm', 'cama', 'posada'],
@@ -92,7 +93,7 @@ export function createMockNarrator() {
     async narrate(ctx) {
       const t = T[ctx.language] || T.en, r = ctx.resolution, a = r.affordance;
       const npcName = id => ctx.npcs.find(n => n.id === id)?.name || '';
-      const npcId = a && /^(talk|recruit|dismiss):/.test(a.id) ? a.id.split(':').slice(1).join(':') : null;
+      const npcId = a && /^(talk|meet|recruit|dismiss):/.test(a.id) ? a.id.split(':').slice(1).join(':') : null;
       let narration = r.authored || '';
       const proposals = [];
       if (!narration) {

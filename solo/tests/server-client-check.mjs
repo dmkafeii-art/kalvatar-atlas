@@ -3,6 +3,7 @@
 // credentials, no GM secret, a strict Content-Security-Policy, and the private /_lore passages kept apart.
 // Needs the build outputs: node solo/server/prepare-site.mjs
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { LIVING_ASSETS } from '../server/lib/living-world.mjs';
 import { makeCounter, secretLeaks, catalog } from './server-helpers.mjs';
 
 const counter = makeCounter(), ok = counter.assert;
@@ -10,12 +11,13 @@ const root = new URL('../../', import.meta.url);
 const walk = dir => readdirSync(dir).flatMap(n => { const p = new URL(n, dir); return statSync(p).isDirectory() ? walk(new URL(n + '/', dir)).map(x => n + '/' + x) : [n]; });
 const client = walk(new URL('.solo-build/client/', root));
 const ALLOWED = [/^index\.html$/, /^_headers$/, /^ui\/alpha\.(css|mjs)$/, /^rules\.mjs$/, /^character\.mjs$/, /^data\/catalog\.public\.json$/, /^assets\/fonts\/[a-z0-9-]+\.woff2?$/, /^assets\/scenes\/[a-z0-9-]+-(480|960)\.webp$/];
-const strays = client.filter(f => !ALLOWED.some(re => re.test(f)));
+const strays = client.filter(f => !ALLOWED.some(re => re.test(f))&&!LIVING_ASSETS.includes(f));
 ok(strays.length === 0, `only allowlisted files in the client (${strays.join(', ')})`);
 ok(client.length < 60, `small client (${client.length} files)`);
 const starts = new Set(catalog().starts.flatMap(s => [s.image?.src, s.image?.thumb]).filter(Boolean));
-ok(client.filter(f => f.startsWith('assets/scenes/')).every(f => starts.has(f)), 'scene art is published start art only');
+ok(client.filter(f => f.startsWith('assets/scenes/')).every(f => starts.has(f)||LIVING_ASSETS.includes(f)), 'scene art is published start or allowlisted venue art');
 
+ok(LIVING_ASSETS.every(f=>client.includes(f)), 'approved venue art and portrait packaged');
 const texts = client.filter(f => /\.(html|mjs|css|json|_headers)$|^_headers$/.test(f)).map(f => [f, readFileSync(new URL('.solo-build/client/' + f, root), 'utf8')]);
 const all = texts.map(([, t]) => t).join('\n');
 ok(secretLeaks(texts.map(([, t]) => t)).leaks.length === 0, 'no GM secret anywhere in the client');

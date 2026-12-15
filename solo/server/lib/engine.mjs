@@ -3,6 +3,7 @@
 // within fixed bounds, and (2) narrates a result the engine has already decided, with a few small, bounded
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
+import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART } from './living-world.mjs';
 import { DIFFICULTIES } from '../../rules.mjs';
 import { SKILLS, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
@@ -70,7 +71,7 @@ export function loadScenario(scenario, world) {
 
 // ---------------------------------------------------------------- engine
 
-const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
   const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
@@ -110,7 +111,7 @@ export function createEngine({ world, scenarios = [] }) {
         status: 'present', met: false, relationship: { trust: 0, respect: 0, affection: 0, grievances: [] }, memory: [],
       };
     }
-    return validateState(state, world);
+    return validateState(syncLiving(world,state,clockOf(state)), world);
   }
 
   const npcsHere = state => Object.values(state.npcs).filter(n => n.status === 'companion'
@@ -163,10 +164,12 @@ export function createEngine({ world, scenarios = [] }) {
 
     for (const site of world.place(loc.placeId)?.sites || []) {
       if (site.id === loc.siteId) continue;
-      add({ id: `move:${site.id}`, kind: 'move', label: site.name ? { en: goTo.en(site.name.en), es: goTo.es(site.name.es) } : site.label, minutes: LOCAL_MOVE_MINUTES, keywords: [site.id.replace(/-/g, ' ')],
+      add({ id: `move:${site.id}`, kind: 'move', ...(site.kind==='venue'?{venue:site.entry}:{}), label: site.name ? { en: goTo.en(site.name.en), es: goTo.es(site.name.es) } : site.label, minutes: LOCAL_MOVE_MINUTES, keywords: [site.id.replace(/-/g, ' ')],
         outcome: { text: null, effects: [{ type: 'move', placeId: loc.placeId, siteId: site.id }] } });
     }
+    for(const a of livingActions(world,state,clockOf(state)))add(a);
     for (const n of npcsHere(state)) {
+      if(!n.saveLocal&&!n.met)add({id:'meet:'+n.id,kind:'talk',npc:n.id,label:{en:'Introduce yourself to '+n.name.en,es:'Preséntate a '+n.name.es},minutes:5,outcome:{text:{en:'You introduce yourself to '+n.name.en+'. '+n.role.en+'.',es:'Te presentas a '+n.name.es+'. '+n.role.es+'.'},effects:[{type:'meet',npc:n.id},{type:'discover',ref:n.entry+'#/summary',kind:'atlas'}]}});
       if (n.status !== 'companion' && n.met) add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 10, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
       const def = scenario?.npcIndex.get(n.id);
       if (def?.recruitable && n.met && n.status === 'present') {
@@ -339,6 +342,8 @@ export function createEngine({ world, scenarios = [] }) {
         case 'relationship': {
           const deltas = ['trust', 'respect', 'affection'].filter(k => p[k] != null);
           if (!present.has(p.npc) || deltas.length === 0 || deltas.some(k => ![-1, 0, 1].includes(p[k]))) { reject('relationship out of bounds'); continue; }
+          // Canon NPC relationships are professional/social; do not convert canon to romance.
+          if(npcIdentity(state.npcs[p.npc])&&p.affection!=null){reject('canon affection locked');continue;}
           // One narrated nudge per person per day of the story, so talk alone cannot farm trust.
           if (state.npcs[p.npc].softDay === clockOf(state).dayOfStory || out.some(e => e.type === 'relationship' && e.npc === p.npc)) { reject('already nudged today'); continue; }
           out.push({ type: 'relationship', npc: p.npc, soft: true, ...Object.fromEntries(deltas.map(k => [k, p[k]])) }); break;
@@ -370,6 +375,7 @@ export function createEngine({ world, scenarios = [] }) {
     const c = state.character;
     return {
       language: lang,
+      localScene: livingScene(world,state,clockOf(state)),
       preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
       character: {
@@ -379,8 +385,8 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
-      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ role: textOf(n.role, lang) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:npcIdentity(n), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang),identity:npcIdentity(n)}:{}) })),
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
@@ -429,6 +435,7 @@ export function createEngine({ world, scenarios = [] }) {
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   async function playTurn({ state, action, narrator, dice, checkpoint = null }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
+    state=syncLiving(world,structuredClone(state),clockOf(state));
     const lang = state.language;
     const offered = affordances(state);
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
@@ -436,7 +443,7 @@ export function createEngine({ world, scenarios = [] }) {
     const scenario = scenarioOf(state);
 
     let selected = null, narratorCheck = null;
-    const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, entryIds: [] });
+    const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,state,clockOf(state)), entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
 
     if (action.type === 'choice') {
@@ -498,9 +505,10 @@ export function createEngine({ world, scenarios = [] }) {
     applyEffects(next, effects, turn, scenario, notes);
     if (!restoring) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
+    syncLiving(world,next,clockOf(next));
     // Narrate the decided result.
     const after = affordances(next);
-    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, entryIds: selected?.kind === 'travel' ? [selected.to] : [] });
+    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [] });
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {
@@ -519,6 +527,7 @@ export function createEngine({ world, scenarios = [] }) {
     const soft = restoring ? [] : softEffects(next, nv.value.proposals, narrateCtx, check, record.rejected);
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
+    syncLiving(world,next,clockOf(next));
 
     if (next.health.current === 0 && next.status === 'active') {
       next.status = next.character.deathMode === 'permanent' ? 'ended' : 'defeated';
@@ -557,7 +566,7 @@ export function createEngine({ world, scenarios = [] }) {
       turn,
       narration: nv.value.narration,
       ...(nv.value.interlude === 'privacy' && !restoring && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
-      speaker: nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null } : null,
+      speaker: nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
       action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
       delta: summarizeDelta(state, next),
@@ -574,16 +583,19 @@ export function createEngine({ world, scenarios = [] }) {
   // What the player's screen may show: no unmet strangers, the clock worked out, the suggested choices and the
   // full list of actions (markets, passages) the engine accepts right now.
   function playerView(state) {
+    state=syncLiving(world,structuredClone(state),clockOf(state));
     const lang = state.language;
     const offered = affordances(state);
     return {
       ...state,
       preferences: normalizeNarrative(state.preferences),
-      npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met)),
+      localScene: livingScene(world,state,clockOf(state)),
+      localPeople:npcsHere(state).filter(n=>!n.saveLocal).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
+      npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggest(offered.filter(a => a.available), 5).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
-      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
+      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
     };
   }
 

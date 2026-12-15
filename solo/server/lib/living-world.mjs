@@ -1,0 +1,107 @@
+// Living World 01: canonical anchors, with explicitly save-local scheduling.
+// This registry references only published Atlas entries. It is not a new geographic chart or timeline.
+const pair=(en,es)=>({en,es});
+export const VENUES=Object.freeze([
+ {id:'hunters-lodge',placeId:'goldwind',entry:'hunters-citadel',name:pair("Hunters' Lodge","Logia de los Cazadores"),label:pair('Middle terrace beside the cataract; the front hall and training grounds.','Terraza intermedia junto a la catarata; vestíbulo y patios de entrenamiento.'),image:'assets/scenes/hunters-citadel-960.webp',lore:['hunters-citadel','hunters','emma-lindholm','andy-lodge-clerk']},
+ {id:'commons-harbor',placeId:'goldwind',entry:'the-commons',name:pair('The Commons · Lower Harbor','El Común · Puerto Bajo'),label:pair('Seven working wards and the Gullmarket.','Siete barrios trabajadores y el Mercado de las Gaviotas.'),lore:['the-commons']},
+ {id:'veil-of-shadows',placeId:'goldwind',entry:'veil-of-shadows',name:pair('The Veil of Shadows','El Velo de Sombras'),label:pair('The theater in the old quarter.','El teatro del barrio viejo.'),image:'assets/scenes/veil-of-shadows-painterly-v1-960.webp',lore:['veil-of-shadows']},
+ {id:'vellune-boutique',placeId:'goldwind',entry:'vellune-finery-enchantments',name:pair('Vellune: Finery & Enchantments','Vellune: Galas y Encantamientos'),label:pair('Fine clothes and commissioned enchantments above the harbor promenade.','Galas y encargos encantados encima del paseo del puerto.'),image:'assets/scenes/vellune-boutique-v1-960.webp',lore:['vellune-finery-enchantments']},
+ {id:'reckoners-hall',placeId:'goldwind',entry:'reckoners-hall',name:pair("Reckoners' Hall","Casa de los Tesoreros"),label:pair('The marble hall in the banking quarter.','La sala de mármol del barrio de la banca.'),lore:['reckoners-hall']}
+]);
+export const NPC_ART=Object.freeze({'emma-lindholm':'assets/folk/emma-lindholm-portrait-approved-v1-960.webp'});
+export const LIVING_ASSETS=Object.freeze([...VENUES.map(v=>v.image).filter(Boolean),...Object.values(NPC_ART)]);
+export const SHOW_PRICE=5; // draft Bits, not an Atlas price.
+export const venueFor=(placeId,siteId)=>VENUES.find(v=>v.placeId===placeId&&v.id===siteId)||null;
+const minute=c=>c.time.hour*60+c.time.minute;
+const lodgeHours=c=>minute(c)>=480&&minute(c)<1020; // canonical second bell to half after sixth
+// No canonical dates for Emma's four months of contracts. A save-local 8/12-day desk rota
+// approximates her published split; it does not claim a particular date in the Atlas.
+const emmaOnDuty=c=>((c.dayOfStory-1)%12)<8;
+const CANON_CREW=['avalan-grant','lucy-grant','brag'];
+const NPCS={
+ 'emma-lindholm':{role:pair("Silver Hunter · Hunters' Desk · Rank 30","Cazadora de Plata · Mostrador de los Cazadores · Puesto 30"),romanceAllowed:false},
+ 'andy-lodge-clerk':{role:pair('Lodge clerk · aspiring Hunter','Escribiente de la Logia · aspirante a Cazador'),romanceAllowed:false,age:15},
+ 'avalan-grant':{role:pair('Captain and ringmaster of the Karnivool','Capitán y maestro de ceremonias del Karnivool'),romanceAllowed:false},
+ 'lucy-grant':{role:pair('Star of the Karnivool · priestess of Okram','Estrella del Karnivool · sacerdotisa de Okram'),romanceAllowed:false},
+ 'brag':{role:pair('Cook of the Karnivool','Cocinero del Karnivool'),romanceAllowed:false}
+};
+export function shipVisit(world,clock){
+ if(!world.entry('karnivool')||!world.entry('goldwind'))return null;
+ // A single coherent repeating circuit in the save: two port days, passage, two port days, passage.
+ // Only use Duskmire when the Atlas confirms a one-day route in both directions.
+ const route=world.routesFrom('goldwind').find(r=>r.to==='duskmire-haven'&&r.days===1);
+ const other=route&&world.isPlace('duskmire-haven')?'duskmire-haven':null;
+ const phase=(clock.dayOfStory-1)%6;
+ const placeId=phase<2?'goldwind':phase>=3&&phase<5?other:null;
+ if(!placeId)return null;
+ return {placeId,siteId:placeId==='goldwind'?'commons-harbor':null,key:'karnivool-show-'+clock.year+'-'+clock.ordinal,
+   source:'karnivool#/summary',saveLocal:true,startMinute:1080,endMinute:1260,price:SHOW_PRICE};
+}
+export const atShowPort=(loc,visit)=>Boolean(visit&&loc.placeId===visit.placeId&&(visit.siteId===null||loc.siteId===visit.siteId));
+function currentRoster(world,loc,clock){
+ const present=[];
+ if(loc.placeId==='goldwind'&&loc.siteId==='hunters-lodge'&&lodgeHours(clock)){
+  // Andy's canonical employment begins Okram 175 EC (month index 9).
+  if(emmaOnDuty(clock))present.push('emma-lindholm');
+  if(clock.year>175||(clock.year===175&&clock.month===9)||clock.stillDay)present.push('andy-lodge-clerk');
+ }
+ const visit=shipVisit(world,clock);
+ if(atShowPort(loc,visit)&&minute(clock)>=720&&minute(clock)<1320)present.push(...CANON_CREW);
+ return present.filter(id=>world.entry(id)?.category==='folk');
+}
+// Add people only where the player can actually meet them. Existing relationships survive departures.
+export function syncLiving(world,state,clock){
+ const present=new Set(currentRoster(world,state.location,clock));
+ for(const n of Object.values(state.npcs)){
+  if(!NPCS[n.entry]||n.saveLocal)continue;
+  n.status=present.has(n.entry)?'present':'away';
+  if(present.has(n.entry)){n.placeId=state.location.placeId;n.siteId=state.location.siteId;}
+ }
+ for(const entry of present){
+  const id='canon:'+entry;if(state.npcs[id])continue;
+  const e=world.entry(entry),meta=NPCS[entry];
+  state.npcs[id]={id,entry,saveLocal:false,name:e.title,role:meta.role,placeId:state.location.placeId,siteId:state.location.siteId,status:'present',met:false,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
+ }
+ const today='karnivool-show-'+clock.year+'-'+clock.ordinal;
+ for(const k of Object.keys(state.flags))if((k.startsWith('karnivool-show-')&&k!==today)||(k.startsWith('veil-show-')&&k!=='veil-show-'+clock.year+'-'+clock.ordinal))delete state.flags[k];
+ return state;
+}
+export const npcIdentity=n=>NPCS[n?.entry]?{entry:n.entry,romanceAllowed:false,...(NPCS[n.entry].age!=null?{age:NPCS[n.entry].age}:{})}:null;
+export function livingScene(world,state,clock){
+ const loc=state.location,venue=venueFor(loc.placeId,loc.siteId),visit=shipVisit(world,clock);
+ const at=atShowPort(loc,visit),inPort=visit?.placeId===loc.placeId;
+ const roster=currentRoster(world,loc,clock);
+ return {venue:venue?.entry||null,present:roster,emmaShift:venue?.id==='hunters-lodge'?(lodgeHours(clock)?(emmaOnDuty(clock)?'day':'contract'):'night'):null,
+   karnivool:inPort?{atVenue:at,saveLocal:true,show:minute(clock)<1080?'announced':minute(clock)<1260?'performing':'finished',attended:!!state.flags[visit.key],siteId:visit.siteId}:null};
+}
+export function sceneLoreIds(world,state,clock,selected=null){
+ const venue=venueFor(state.location.placeId,state.location.siteId),scene=livingScene(world,state,clock);
+ const ids=[selected?.npc&&state.npcs[selected.npc]?.entry,...(venue?.lore||[]).slice(0,1),...(scene.karnivool?.atVenue?['karnivool']:[]),...scene.present,...(venue?.lore||[])];
+ return [...new Set(ids.filter(id=>id&&world.entry(id)))].slice(0,8);
+}
+export function livingActions(world,state,clock){
+ const loc=state.location,visit=shipVisit(world,clock),scene=livingScene(world,state,clock),out=[];
+ const mk=(id,kind,label,text,minutes,effects=[],extra={})=>({id,kind,label,minutes,outcome:{text,effects},...extra});
+ if(scene.venue==='hunters-citadel'){
+  out.push(mk('lodge:board','activity',pair('Read the Hunters’ contract board','Lee el Tablero de contratos'),pair('Between the two desks hangs the Board. Legal contracts are posted there; Hunters must meet the Lodge requirements to accept them. The Lodge keeps a Ledger of Deeds.','Entre los dos mostradores cuelga el Tablero. Allí se publican contratos legales; los Cazadores deben cumplir los requisitos de la Logia para aceptarlos. La Logia lleva el Libro de Hazañas.'),10,[{type:'discover',ref:'hunters#/summary',kind:'atlas'}]));
+  out.push(mk('lodge:training','activity',pair('Watch training in the practice yard','Observa el entrenamiento en el patio'),pair('From the middle terrace you watch Hunters practice, with the sea beyond the cliff and the falls sounding behind you.','Desde la terraza intermedia observas a los Cazadores practicar, con el mar más allá del acantilado y el estruendo de la catarata a tus espaldas.'),30));
+  if(scene.emmaShift==='night')out.push(mk('lodge:wait-day','wait',pair('Wait for the day hall to open','Espera al turno de día'),pair('The front hall stays open through the watches. The day staff will take their places at second bell.','El vestíbulo permanece abierto durante las guardias. El personal diurno tomará sus puestos a segunda campana.'),(480-minute(clock)+1440)%1440||1440));
+ }
+ if(scene.venue&&scene.venue!=='hunters-citadel'){
+  const e=world.entry(scene.venue);if(e)out.push(mk('venue:explore','activity',pair('Explore '+e.title.en,'Explora '+e.title.es),e.summary,20,[{type:'discover',ref:e.id+'#/summary',kind:'atlas'}]));
+ }
+ if(scene.venue==='veil-of-shadows'){
+  const m=minute(clock),key='veil-show-'+clock.year+'-'+clock.ordinal;
+  if(m<1080)out.push(mk('veil:wait','wait',pair('Wait for the theater lamps','Espera a que enciendan las lámparas del teatro'),pair('You wait in the old quarter until evening bell.','Esperas en el barrio viejo hasta la campana del atardecer.'),1080-m));
+  if(m>=1080&&m<1260&&!state.flags[key])out.push(mk('veil:show','activity',pair('Watch the Veil of Shadows (5 Bits)','Ve la función del Velo de Sombras (5 Olas)'),pair('Behind the white silk, masked shadows enact the powers of the islands: houses, fleets, faiths and debts. The actors remain unseen, and the Founder’s box stands empty.','Tras la seda blanca, las sombras enmascaradas representan los poderes de las islas: casas, flotas, fes y deudas. Los actores siguen sin verse, y el palco del Fundador permanece vacío.'),90,[{type:'bits',delta:-SHOW_PRICE,why:'theater-ticket'},{type:'flag',flag:key,value:true},{type:'discover',ref:'veil-of-shadows#/summary',kind:'atlas'}],{price:SHOW_PRICE,available:state.purse.bits>=SHOW_PRICE,reason:state.purse.bits>=SHOW_PRICE?null:'purse'}));
+ }
+ if(visit&&visit.placeId===loc.placeId){
+  if(!atShowPort(loc,visit)&&visit.siteId)out.push(mk('karnivool:find','move',pair('Follow the Karnivool playbills to the Lower Harbor','Sigue los carteles del Karnivool hasta el Puerto Bajo'),pair('The company’s playbills lead you toward the waterfront.','Los carteles de la compañía te conducen al muelle.'),30,[{type:'move',placeId:loc.placeId,siteId:visit.siteId}]));
+  if(atShowPort(loc,visit)&&!state.flags[visit.key]){
+   const m=minute(clock);
+   if(m<visit.startMinute)out.push(mk('karnivool:wait-show','wait',pair('Stay until the evening performance','Quédate hasta el espectáculo nocturno'),pair('The crew prepares its canvas and playbills. You spend the time nearby until evening bell.','La tripulación prepara su lona y sus carteles. Pasas el tiempo cerca hasta la campana del atardecer.'),visit.startMinute-m));
+   if(m>=visit.startMinute&&m<visit.endMinute)out.push(mk('karnivool:show','activity',pair('Attend the Karnivool show ('+visit.price+' Bits)','Asiste al show del Karnivool ('+visit.price+' Olas)'),pair('You pay for a ticket. Avalan Grant presides over the show; Lucy Grant is its star. The bill includes Trip’s juggling and Flare’s fire-breathing.','Pagas un boleto. Avalan Grant dirige el show; Lucy Grant es su estrella. El cartel incluye los malabares de Traspié y el número de fuego de Bengala.'),Math.min(90,1320-m),[{type:'bits',delta:-visit.price,why:'show-ticket'},{type:'flag',flag:visit.key,value:true},{type:'discover',ref:'karnivool#/summary',kind:'atlas'}],{price:visit.price,available:state.purse.bits>=visit.price,reason:state.purse.bits>=visit.price?null:'purse'}));
+  }
+ }
+ return out;
+}
