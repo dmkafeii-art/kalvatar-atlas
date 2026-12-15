@@ -5,7 +5,7 @@
 // proposes is dropped and recorded.
 import { DIFFICULTIES } from '../../rules.mjs';
 import { SKILLS, skillCheck } from '../../character.mjs';
-import { DRAFT, LIMITS, ID, newState, validateState, refExists } from './state.mjs';
+import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
@@ -70,7 +70,7 @@ export function loadScenario(scenario, world) {
 
 // ---------------------------------------------------------------- engine
 
-const PRIORITY = { recover: 0, quest: 0, talk: 1, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
   const sorted = [...list].sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
@@ -142,8 +142,15 @@ export function createEngine({ world, scenarios = [] }) {
     const lang = state.language, loc = here(state), list = [];
     const add = a => list.push({ available: true, reason: null, ...a });
     if (state.status === 'defeated') {
-      add({ id: 'recover', kind: 'recover', label: { en: 'Come to', es: 'Recobra el sentido' }, minutes: 8 * 60,
-        outcome: { text: null, effects: [{ type: 'health', set: 1 }, { type: 'condition_add', condition: 'exhausted' }] } });
+      // Defeat: "checkpoint" returns to the last safe snapshot; "consequences" (or a save without a snapshot) comes to.
+      const cp = state.checkpoint;
+      if (state.character.deathMode === 'checkpoint' && cp) {
+        const where = world.entry(cp.placeId)?.title || { en: cp.placeId, es: cp.placeId };
+        add({ id: 'restore', kind: 'restore', checkpoint: cp, minutes: 0, label: { en: `Return to your last checkpoint (${where.en}, turn ${cp.turn})`, es: `Vuelve a tu último punto de control (${where.es}, turno ${cp.turn})` }, outcome: { text: null, effects: [] } });
+      } else {
+        add({ id: 'recover', kind: 'recover', label: { en: 'Come to', es: 'Recobra el sentido' }, minutes: 8 * 60,
+          outcome: { text: null, effects: [{ type: 'health', set: 1 }, { type: 'condition_add', condition: 'exhausted' }] } });
+      }
       return list;
     }
     if (state.status !== 'active') return list;
@@ -412,7 +419,8 @@ export function createEngine({ world, scenarios = [] }) {
 
   // ------------------------------------------------------------ a turn
 
-  async function playTurn({ state, action, narrator, dice }) {
+  // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
+  async function playTurn({ state, action, narrator, dice, checkpoint = null }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     const lang = state.language;
     const offered = affordances(state);
@@ -467,10 +475,20 @@ export function createEngine({ world, scenarios = [] }) {
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }
-    const next = structuredClone(state);
+    const restoring = selected?.kind === 'restore';
+    let next;
+    if (restoring) {
+      // The world returns to the snapshot; the story's turn count and journal go on.
+      if (!checkpoint || checkpoint.checkpoint?.turn !== state.checkpoint?.turn || checkpoint.checkpoint?.reason !== state.checkpoint?.reason) throw new TurnError('checkpoint_invalid', 'The checkpoint does not match this save', 409);
+      next = validateState(migrateState(structuredClone(checkpoint)), world);
+      if (next.status !== 'active' || next.health.current < 1 || JSON.stringify(next.character) !== JSON.stringify(state.character)) throw new TurnError('checkpoint_invalid', 'The checkpoint is not a playable state', 409);
+      next.history = { ...structuredClone(state.history), restores: (state.history.restores || 0) + 1 };
+    } else {
+      next = structuredClone(state);
+    }
     const notes = [];
     applyEffects(next, effects, turn, scenario, notes);
-    applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
+    if (!restoring) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
     // Narrate the decided result.
     const after = affordances(next);
@@ -490,7 +508,8 @@ export function createEngine({ world, scenarios = [] }) {
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
-    const soft = softEffects(next, nv.value.proposals, narrateCtx, check, record.rejected);
+    const soft = restoring ? [] : softEffects(next, nv.value.proposals, narrateCtx, check, record.rejected);
+    if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
 
     if (next.health.current === 0 && next.status === 'active') {
@@ -498,6 +517,12 @@ export function createEngine({ world, scenarios = [] }) {
     } else if (next.status === 'defeated' && selected?.kind === 'recover') {
       next.status = 'active';
     }
+
+    // A new checkpoint after arriving by passage, a night at an inn or a finished quest, if all is well.
+    const questDone = Object.values(next.quests).some(q => q.status === 'completed' && state.quests[q.id]?.status !== 'completed');
+    const reason = selected?.kind === 'travel' ? 'arrival' : selected?.kind === 'rest' ? 'rest' : questDone ? 'quest' : null;
+    const takeCheckpoint = Boolean(reason) && !restoring && next.status === 'active' && next.health.current > 0;
+    if (takeCheckpoint) next.checkpoint = { turn, reason, placeId: next.location.placeId };
 
     const summaryLine = nv.value.summary || (selected ? textOf(selected.label, lang) : (action.text || '').slice(0, 120));
     next.history.turns = turn;
@@ -531,8 +556,10 @@ export function createEngine({ world, scenarios = [] }) {
       lore: lore.map(l => ({ ref: l.ref, title: l.title, kind: l.kind })),
       clock: clockOf(next),
       status: next.status,
+      checkpoint: next.checkpoint || null,
+      ...(restoring ? { restored: { turn: state.checkpoint.turn, reason: state.checkpoint.reason, placeId: state.checkpoint.placeId } } : {}),
     };
-    return { state: next, response, record };
+    return { state: next, response, record, checkpoint: takeCheckpoint ? next.checkpoint : null };
   }
 
   // What the player's screen may show: no unmet strangers, the clock worked out, the suggested choices and the
