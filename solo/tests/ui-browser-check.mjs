@@ -1,0 +1,51 @@
+// Dependency-free Chromium CDP smoke test against the local solo Worker.
+// No real credentials, external calls or paid narrator. The worker must be running.
+import assert from 'node:assert/strict';
+import {spawn,execFileSync} from 'node:child_process';
+import {mkdtempSync,existsSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+const base=process.env.SOLO_TEST_ORIGIN||'http://127.0.0.1:8788';
+assert.match(base,/^http:\/\/(127\.0\.0\.1|localhost):\d+$/);
+const profile=mkdtempSync(join(tmpdir(),'solo-ui-'));
+let chrome,ws,seq=0,assertions=0;
+const outstanding=new Map(),errors=[];
+function check(x,msg){assert.ok(x,msg);assertions++}
+async function until(fn,msg,ms=25000){const end=Date.now()+ms;do{try{const r=await fn();if(r)return r}catch{}await delay(150)}while(Date.now()<end);throw Error('Timeout: '+msg)}
+async function rpc(method,params={}){const id=++seq;return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{outstanding.delete(id);reject(Error('CDP timeout: '+method))},15000);outstanding.set(id,{resolve:v=>{clearTimeout(timeout);resolve(v)},reject:e=>{clearTimeout(timeout);reject(e)}});ws.send(JSON.stringify({id,method,params}))})}
+async function ev(expression){const r=await rpc('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
+async function click(sel){await ev(`(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b||b.disabled)throw Error('Missing/disabled '+${JSON.stringify(sel)});b.click();return true})()`)}
+async function waitVisible(id){await until(()=>ev(`!!document.getElementById('${id}')&&!document.getElementById('${id}').hidden`),id)}
+async function waitIdle(){await until(()=>ev("!document.querySelector('#home').disabled && document.querySelector('#pending').hidden"),'turn committed')}
+async function action(id){const selector='[data-action-id="'+id+'"]:not(:disabled)';await until(()=>ev('!!document.querySelector('+JSON.stringify(selector)+')'),id);await click(selector);await waitIdle();check(await ev("document.querySelector('#error').hidden"),'turn error '+id)}
+try{
+ const exe=process.env.CHROME_BIN||execFileSync('which',['google-chrome'],{encoding:'utf8'}).trim();
+ chrome=spawn(exe,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+ const portFile=join(profile,'DevToolsActivePort');await until(()=>existsSync(portFile),'chrome port');
+ const port=readFileSync(portFile,'utf8').split('\n')[0];
+ const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
+ await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&outstanding.has(m.id)){const p=outstanding.get(m.id);outstanding.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text)});
+ await rpc('Runtime.enable');await rpc('Page.enable');await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await rpc('Page.navigate',{url:base+'/'});
+ await waitVisible('library');check(await ev("document.querySelector('#notice').textContent.includes('Mock')||document.querySelector('#notice').textContent.includes('simulado')"),'mock only');
+ if(await ev("document.documentElement.lang==='es'"))await click('#lang');await click('#newGame');await waitVisible('creation');
+ await ev("document.querySelector('#name').value='UI Smoke';const p=document.querySelector('#people');p.value='humans';p.dispatchEvent(new Event('change'));true");
+ await click('#create');await waitVisible('game');await waitIdle();
+ check(await ev("document.querySelector('#hero').textContent==='UI Smoke'"),'character rendered');
+ check(await ev("document.querySelector('#bits').textContent.includes('60')"),'starting purse');
+ await action('beat:oswin-ask');await action('move:sentinel-docks');await action('beat:satchel-search');
+ check(await ev("!document.querySelector('#check').hidden"),'dice visible');
+ await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
+ check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
+ await action('buy:pl-6-1');check(await ev("document.querySelector('#inventory').textContent.includes('oilskin')"),'inventory shown');
+ // Travel availability may vary with the canonical calendar; test travel when allowed.
+ if(await ev("!!document.querySelector('[data-action-id=\"travel:duskmire-haven:deck\"]:not(:disabled)')")){await action('travel:duskmire-haven:deck');check(await ev("document.querySelector('#place').textContent.includes('Duskmire')"),'travel rendered')}
+ const savedPlace=await ev("document.querySelector('#place').textContent"),savedBits=await ev("document.querySelector('#bits').textContent");
+ await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();
+ check(await ev("document.querySelector('#place').textContent")===savedPlace,'location persists');check(await ev("document.querySelector('#bits').textContent")===savedBits,'purse persists');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'mobile width');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
+ check(errors.length===0,'no JS exceptions: '+errors.join('; '));console.log(assertions+' browser assertions passed');
+}finally{if(ws)ws.close();if(chrome){chrome.kill();await delay(300)}try{rmSync(profile,{recursive:true,force:true})}catch{}}
