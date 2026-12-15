@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: Elowen Lindholm canon and collectible Twist
+
+- Kafeii confirmed Elowen Lindholm is human, mother of Lady Ingrid Aldermere and maternal grandmother of Emma Lindholm, a renowned Hunter with a Ranking card in twists. Added distinct EN/ES folk entry, family links, Aldermere ledger, share pages, cache revisions. Emma's motivation remains Jasper's dream. No historical rank, dates, deeds, death, or portrait invented. Central Heartland is the entry's family association, not a birthplace claim.
+- Famous-card pool gains Elowen when her entry is visible; existing famous-tier odds (5% per card) and 8% gilt chance within that tier retained. Stats use the existing randomized 5–9 card mechanic, not historical attributes. Official identity and link distinguish her from Silverthorn and generated legacy cards; manual addition supported. No saved card stats rewritten.
+- Source and derived ledger updated with documented kinship; share pages generated with default cover. Seven targeted data/identity assertions and deterministic bilingual draw/visibility checks passed using actual source. Full repository build/tests and browser QA not run in this connector environment; verify `node tools/world-data/build.mjs`, `node tools/share-pages.mjs` and all tests before merging. Branch `nova/elowen-lindholm`.
+
 ## 2026-12-15, Nova: Twist identity disambiguation
 
 - Twist identity disambiguation (EN/ES): Atlas documents Elowen Silverthorn / Elowen Espinaplata (necromancer of Briarcrown), not Elowen Lindholm. Random Hunter cards now explicitly marked generated; legacy generated card shapes recognized without altering storage, stats or names. New random draws retry exact readable folk title collisions, including both Elowen title spellings; bounded fallback is still labeled generated. Manual registration of the exact official Elowen title links to her public entry and identifies her role, without asserting a Ranking or inventing stats. Older ambiguous Elowen cards with no reliable origin say unverified. No new canon or art, odds tiers unchanged. Syntax and collection/identity regression checks passed; live browser QA pending.
