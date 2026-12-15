@@ -7,14 +7,14 @@ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));
 const refs=[...script.matchAll(/\$\('([^']+)'\)|set\('([^']+)'/g)].map(x=>x[1]||x[2]);
 assert.ok(refs.every(id=>ids.has(id)),'missing DOM ID');
-function harness(death='consequences',language='es',reducedMotion=false){
+function harness(death='consequences',language='es',reducedMotion=false,starterDice=[],sex='unspecified',profession='artisan'){
  class Node{constructor(){this.children=[];this.value='';this.textContent='';this.hidden=false;this.disabled=false;this.dataset={};this.attributes={};this.classList={toggle(){}}}append(...v){this.children.push(...v)}replaceChildren(...v){this.children=v}setAttribute(k,v){this.attributes[k]=v}focus(options){this.focusOptions=options}reset(){}}
  const nodes=new Map([...ids].map(id=>[id,new Node()]));
  const events={},scrolls=[];const doc={getElementById:id=>nodes.get(id),createElement:()=>new Node(),addEventListener:(name,fn)=>{events[name]=fn}};
  const data={};const storage={getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v};
- let queue=[];const rng={getRandomValues:a=>{a[0]=(queue.length?queue.shift():20)-1;return a}};
+ let queue=starterDice.slice();const rng={getRandomValues:a=>{a[0]=(queue.length?queue.shift():20)-1;return a}};
  const api=new Function('document','localStorage','window','crypto','confirm','location',script+`\nreturn {state:()=>state,actions:()=>available().map(a=>a.id),details:()=>available().map(({id,label,dice})=>({id,label,dice})),act:id=>{const a=available().find(x=>x.id===id);if(!a)throw Error('missing '+id);runAction(a)},setState:v=>{state=checkSave(JSON.parse(JSON.stringify(v)));render()},load,checkSave,roll};`)(doc,storage,{scrollTo:(...args)=>scrolls.push(args),matchMedia:()=>({matches:reducedMotion})},rng,()=>true,{search:'?lang='+language});
- for(const [id,value] of Object.entries({name:'Tester',ancestry:'Humano',profession:'artisan',background:'Viajero',death}))nodes.get(id).value=value;
+ for(const [id,value] of Object.entries({name:'Tester',ancestry:'Humano',profession,sex,background:'Viajero',death}))nodes.get(id).value=value;
  nodes.get('form').onsubmit({preventDefault(){}});
  return {...api,nodes,scrolls,events,dice:v=>queue=v.slice(),choice:id=>nodes.get('choices').children.flatMap(group=>group.children).find(b=>b.dataset.action===id)};
 }
@@ -154,5 +154,43 @@ ok(JSON.stringify(esEvent.state())===JSON.stringify(enEvent.state()),'same ambie
 ok(enEvent.nodes.get('story').textContent.includes('You recognize a landmark')&&enEvent.nodes.get('story').textContent.includes('After the encounter'),'English encounter resolution');
 const oldSave=JSON.parse(JSON.stringify(esEvent.state()));delete oldSave.wander;ok(esEvent.checkSave(oldSave).wander.seen.length===0,'legacy migration');
 let badWander=false;try{esEvent.checkSave({...esEvent.state(),wander:{moves:2,last:1,seen:['animal'],pending:'animal'}})}catch{badWander=true}ok(badWander,'reject wrong terrain pending');
+
+
+const life=harness('consequences','es',false,[1,1],'female','sailor');
+ok(life.state().character.sex==='female'&&life.state().inventory.includes('Botas de puerto')&&life.state().inventory.includes('Trozo de cabo'),'sex and contextual starter pack');
+ok(life.state().inventory.includes('Daga')&&life.state().inventory.includes('Cuchara de madera')&&life.state().life.rations===2,'starter dagger and two rations');
+ok(life.state().adventure.weapon==='dagger','starter dagger equipped');
+const other=harness('consequences','en',false,[20,20],'male','scholar');
+ok(other.state().inventory.includes('Sandalias resistentes')&&other.state().inventory.includes('Ficha de madera')&&other.state().inventory.includes('Cuaderno de notas'),'different random starter objects');
+ok(other.nodes.get('info').textContent.includes('Male'),'English sex label');
+ok(JSON.stringify(life.load())===JSON.stringify(life.state()),'starter gear not rerolled');
+const drop=(g,part)=>g.nodes.get('inventory').children.find(r=>r.children[0].textContent.includes(part)).children[1];
+const dagger=drop(life,'Daga'),start=JSON.stringify(life.state());dagger.onclick();
+ok(JSON.stringify(life.state())===start&&dagger.dataset.selected==='true','discard first tap safe');
+dagger.onclick();ok(!life.state().inventory.includes('Daga')&&life.state().adventure.weapon==='unarmed'&&life.state().minutes===0,'discard unequips and costs no time');
+dagger.onclick();ok(life.state().journal.length===1,'discard stale button rejected');
+life.act('life:eat');ok(life.state().life.rations===1&&life.state().life.lastMeal===20,'eat ration');
+life.act('life:buy');ok(life.state().life.rations===2&&life.state().bits===58,'buy ration at canon price');
+const ration=drop(life,'Raciones');ration.onclick();ration.onclick();ok(life.state().life.rations===1,'discard one ration');
+for(let i=0;i<8;i++)life.act('life:wait');
+ok(life.nodes.get('foodState').textContent==='Con hambre','hunger based on elapsed time');
+ok(life.nodes.get('clock').textContent.includes('16:30'),'clock advances in minutes');
+life.act('life:eat');ok(life.nodes.get('foodState').textContent==='Satisfecho'&&life.state().life.rations===0,'food restores satiety');
+const beforeRest=life.state().minutes;life.act('rest');ok(life.state().minutes===beforeRest+480&&life.state().life.lastSleep===life.state().minutes,'eight hour sleep');
+ok(life.nodes.get('sleepState').textContent==='Descansado','rested');
+ok(life.state().life.day===1&&life.state().life.actions===1,'new day counter reset');
+const daily=harness();for(let i=0;i<30;i++)daily.act('life:pause');
+ok(daily.state().minutes===900&&daily.state().life.actions===30&&daily.nodes.get('clock').textContent.includes('23:00'),'thirty half-hour actions span fifteen hours');
+daily.act('life:wait');ok(daily.state().life.day===1&&daily.state().life.actions===1,'midnight rollover');
+const dateSave=JSON.parse(JSON.stringify(daily.state()));dateSave.minutes=13*1440;daily.setState(dateSave);ok(daily.nodes.get('clock').textContent.includes('Día quieto 1'),'still days');
+dateSave.minutes=18*1440;daily.setState(dateSave);ok(daily.nodes.get('clock').textContent.includes('1 de Eo · 176 EC'),'new year');
+const oldLife=JSON.parse(JSON.stringify(life.state()));delete oldLife.life;delete oldLife.character.sex;
+const migratedLife=life.checkSave(oldLife);ok(migratedLife.life.rations===0&&migratedLife.character.sex==='unspecified'&&JSON.stringify(migratedLife.inventory)===JSON.stringify(oldLife.inventory),'legacy gear unchanged');
+const questGear=harness();questGear.act('ask');questGear.act('move:docks');questGear.act('search');
+const questRow=questGear.nodes.get('inventory').children.find(r=>r.children[0].textContent.includes('Cartera de cuentas'));
+ok(questRow.children.length===1,'active quest item protected');
+const unsafe=harness();unsafe.act('move:docks');unsafe.act('encounter:spar');ok(unsafe.nodes.get('inventory').children.every(r=>r.children.length===1),'no discard during combat');
+const dry=harness();dry.act('ask');dry.act('move:docks');dry.dice([1]);dry.act('search');ok(dry.state().conditions.includes('Empapado'),'wet before drying');dry.act('life:dry');ok(!dry.state().conditions.includes('Empapado'),'drying removes wet condition');
+let invalidLife=false;try{life.checkSave({...life.state(),life:{...life.state().life,rations:-1}})}catch{invalidLife=true}ok(invalidLife,'invalid ration count refused');
 
 console.log(count+' local RPG regression checks passed');
