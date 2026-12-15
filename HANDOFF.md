@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: private RPG administration and individual AI budgets
+
+- Owner requested a dashboard and $0.50/day for players. Added bilingual hosted admin screen, invite/revoke, per-email daily/monthly limits and reset to default, internal quota indicator after turns and budget refusal, monthly usage grouped by save, global held/spent/available. Owner defaults $2/day, $10/month; player defaults $0.50/day, $3/month. Existing global cap and kill switch unchanged. Global budget is shared, not actual provider balance; staging pilot generated cap remains $1/month. Runtime vars need update if already set, and private Worker secret SOLO_OWNER_EMAIL must be configured to the existing invited Google owner account (no address in Git). Owner-only server checks and existing same-origin writes; no privilege if setting absent. No Google OAuth test-user API; still add test users in Google Cloud. Settings reuse solo_settings, no migration.
+- 8 isolated budget checks (including bindings and authorization helper) and 9 SQLite checks of the actual reservation SQL on a minimal schema passed; service/worker/UI/test/config syntax checked after correcting UI currency formatting. Added full server integration regressions for non-owner access, cross-origin writes, invite/revoke, override enforcement and global cap. Full repo checkout blocked by DNS; integration/browser/Worker deployment not verified. Same review branch and PR #44. No actual Cloudflare configuration, provider balance, existing saves or users changed; no extra paid model calls. No owner identity guessed.
+
+
 ## 2026-12-15, Nova: backstory-aware DM
 
 - Existing validated character.bio (up to 1,600 characters) is now passed to the narrator alongside background and goal on each turn. Treat as private GM context, not NPC knowledge or instructions. Allow occasional personal opportunities without forced arcs, unauthorized mechanical benefits, invented canon ties or exposure of concealed identities. No new storage/migration or model calls. Increased prompt budgets (system 5800/7900, turn 7400/8600); token reservation follows these constants, actual input costs can rise.
