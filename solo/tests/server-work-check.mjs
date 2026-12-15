@@ -31,6 +31,25 @@ const ooc=await E.playTurn({state:es,action:{type:'free',text:'(Can I get paid?)
 ok(ooc.response.delta.bits===0&&ooc.state.time.elapsedMinutes===es.time.elapsedMinutes,'OOC no pay or elapsed time');
 const tired=structuredClone(es);tired.health.conditions.push('exhausted');ok(action(tired,'work:porter').reason==='too_exhausted','exhaustion blocks shift');
 const late=structuredClone(es);late.time.elapsedMinutes+=180;ok(action(late,'work:porter').reason==='work_hours','late shift unavailable');
+// Flexible work and bonus jobs.
+let short=structuredClone(es);
+const hourly=await E.playTurn({state:short,action:{type:'free',text:'Trabajo una hora cargando mercancía'},narrator,dice:diceRoller([10])});
+ok(hourly.response.action.id==='work:hour'&&hourly.response.delta.bits===1&&hourly.response.delta.minutes===60,'Spanish hourly labor earns one Bit and takes one hour');
+ok(action(hourly.state,'work:two-hours').available,'another short job remains available');
+const two=await take(hourly.state,'work:two-hours');
+ok(two.response.delta.bits===2&&two.response.delta.minutes===120,'two-hour task pays two Bits');
+ok(!action(two.state,'work:half-day').available,'remaining daily base wage limit enforced');
+const half=await take(es,'work:half-day');
+ok(half.response.delta.bits===3&&half.response.delta.minutes===240,'half day earns three Bits');
+const task=async(id,roll,state=es)=>E.playTurn({state,action:{type:'choice',choiceId:id},narrator,dice:diceRoller([roll])});
+const heavy=await task('work:heavy',20),failed=await task('work:heavy',1);
+ok(heavy.response.check.success&&heavy.response.delta.bits===2&&heavy.response.delta.minutes===60,'successful performance check pays two');
+ok(!failed.response.check.success&&failed.response.delta.bits===1,'failed bonus still pays base');
+const negotiated=await task('work:negotiate',20,heavy.state);
+ok(negotiated.response.delta.bits===2&&negotiated.response.delta.minutes===70,'successful negotiation earns bonus plus negotiation time');
+ok(action(negotiated.state,'work:heavy').reason==='bonus_limit','two daily bonus Bits maximum');
+const meal=await take(es,'work:meal');ok(meal.response.delta.bits===0&&meal.response.delta.minutes===30&&meal.response.narration.includes('comida'),'meal task consumes thirty minutes and no minted coins');
+const legacy=structuredClone(es);legacy.lastWorkDay=1;ok(!action(legacy,'work:hour').available,'old completed day cannot be paid again');
 const svc=makeService({env:{SOLO_USER_TURNS_PER_MINUTE:'1000'}}),u=signIn(svc.db,{email:'work@example.test'}),U=client(svc.service,u.cookie);
 const made=(await U.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'en'})).body;
 const path='/api/solo/saves/'+made.save.id+'/turns';
