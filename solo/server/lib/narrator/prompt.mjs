@@ -75,7 +75,7 @@ Optional soft proposals only:
 {"type":"event","text":string} small save-local event
 {"type":"time","minutes":0-60}
 {"type":"harm","amount":1-2,"condition":optional} only after failed harm check
-Schema: {"narration":string,"speaker":id|null,"choices":[{"id":string,"label":string}],"proposals":[],"summary":string,"interlude"?:"privacy","aftermath"?:string}`;
+Schema: {"narration":string,"speaker":id|null,"speech"?:[{"index":number,"npc":id}],"choices":[{"id":string,"label":string}],"proposals":[],"summary":string,"interlude"?:"privacy","aftermath"?:string}`;
 
 const SYSTEM = { interpret: INTERPRET, narrate: NARRATE };
 
