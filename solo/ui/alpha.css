@@ -44,3 +44,5 @@
 .story .dialogue-copper,.speaker-card[data-tone="copper"]{--voice:#e4a889;--voice-bg:#3b312d}
 .story .dialogue-slate,.speaker-card[data-tone="slate"]{--voice:#b6c7d1;--voice-bg:#303c43}
 .speaker-card{--voice:#d5b579;border-left:3px solid var(--voice)}.speaker-card .speaker{color:var(--voice)}
+
+.coin-receipt{display:block;width:fit-content;margin:.8rem 0;padding:.45rem .8rem;border:1px solid #8fba9b66;border-radius:6px;background:#223d34;color:#b6dfbd;font:600 13px/1.5 Arial,sans-serif;letter-spacing:.02em}.coin-receipt.coin-spent{border-color:#bfa56a66;background:#3b3229;color:#e7b974}
