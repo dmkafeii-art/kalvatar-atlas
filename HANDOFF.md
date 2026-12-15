@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: backstory-aware DM
+
+- Existing validated character.bio (up to 1,600 characters) is now passed to the narrator alongside background and goal on each turn. Treat as private GM context, not NPC knowledge or instructions. Allow occasional personal opportunities without forced arcs, unauthorized mechanical benefits, invented canon ties or exposure of concealed identities. No new storage/migration or model calls. Increased prompt budgets (system 5800/7900, turn 7400/8600); token reservation follows these constants, actual input costs can rise.
+- Eight isolated prompt tests passed, including retention of a 1,600-character bio in both calls and presence of privacy instructions. Added engine regression tests, not run in full here. Same PR #44, no merge or deployment. Narrative privacy is a model instruction, not a deterministic NPC knowledge ledger; such a ledger and dedicated backstory quest mechanics are future work.
+
+
 ## 2026-12-15, Nova: player identity and contextual social reactions
 
 - Found appearance and pronouns were saved but absent from narrator context. Both now passed, plus validated Atlas ancestry/homeland, public ancestry summary, presence and regional familiarity based on existing Adventurers NPC-generator weights. Runtime light index now includes these public weights. Draft thresholds: >=5 common, >=1 familiar, >=0.3 uncommon, positive below 0.3 rare; absent/zero/custom unknown. These are encounter weights, not census shares. No universal racial or sex modifiers, no invented cultural prejudice, and no forced attraction.
