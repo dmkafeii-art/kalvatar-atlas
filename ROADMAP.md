@@ -107,3 +107,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - Which entry each of the seven shared names should link to.
 - Munitorum's canonical home is now Dominatus, by Kafeii's instruction. Keep this old copy as a fallback until the migration is verified; do not develop it here.
 - **Implemented — Nova**: Tales of the Isles public sidebar teaser beneath search, bilingual, using existing Atlas art; standalone preview page, no private alpha access or game code. 14 static checks passed; full browser/deployment QA pending.
+
+- **Implemented — Nova**: standalone Spanish RPG playtest published as `tales-playtest.html`, direct bilingual Atlas sidebar CTA and landing download. 13 source checks passed; live Pages verification pending. No server, paid API or private alpha publication.
