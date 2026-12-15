@@ -4,7 +4,7 @@
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
 import { DIFFICULTIES } from '../../rules.mjs';
-import { SKILLS, skillCheck } from '../../character.mjs';
+import { SKILLS, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -73,7 +73,7 @@ export function loadScenario(scenario, world) {
 const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
-  const sorted = [...list].sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
+  const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
   const out = [], perKind = {};
   for (const cap of [1, 2, Infinity]) for (const a of sorted) {
     if (out.length >= n) return out;
@@ -96,12 +96,12 @@ export function createEngine({ world, scenarios = [] }) {
     return world.lore.starts.filter(s => s.status !== 'blocked').map(s => ({ ...s, scenario: byStart.get(s.id)?.id || null }));
   }
 
-  function createState({ characterInput, origin, startId, language, epoch }) {
+  function createState({ characterInput, preferences, origin, startId, language, epoch }) {
     const start = world.start(startId);
     if (!start || start.status === 'blocked') throw new TurnError('start_unavailable', 'This start is not available', 422);
     const scenario = byStart.get(start.id) || null;
     const state = newState({
-      characterInput, origin, language, epoch, worldVersion: world.worldVersion, world,
+      characterInput, preferences, origin, language, epoch, worldVersion: world.worldVersion, world,
       start: { id: start.id, scenario: scenario?.id || null, placeId: start.id, siteId: scenario?.start.siteId ?? start.sites?.[0]?.id ?? null },
     });
     for (const n of scenario?.npcs || []) {
@@ -206,6 +206,12 @@ export function createEngine({ world, scenarios = [] }) {
           available: afford && !graveday, reason: graveday ? 'graveday' : afford ? null : 'purse',
           outcome: { text: null, effects: [{ type: 'bits', delta: -fare.bits, why: 'passage' }, { type: 'move', placeId: r.to, siteId: null }] }, source: r.source });
       }
+    }
+    // Only mundane starting possessions can be discarded in this first implementation.
+    // Quest items are never offered, and the server removes exactly one item.
+    for (const it of state.inventory.filter(i => i.source === 'starting-gear')) {
+      add({ id: 'drop:'+it.id, kind:'drop', label:{en:'Discard: '+it.name.en,es:'Desecha: '+it.name.es}, minutes: 1,
+        outcome:{text:{en:'You set aside one '+it.name.en.toLowerCase()+'.',es:'Dejas un objeto: '+it.name.es+'.'},effects:[{type:'item_remove',item:it.localId,qty:1}]} });
     }
     return list;
   }
@@ -364,9 +370,10 @@ export function createEngine({ world, scenarios = [] }) {
     const c = state.character;
     return {
       language: lang,
+      preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
       character: {
-        name: c.name, pronouns: c.pronouns, ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
+        name: c.name, sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
         background: c.background === 'custom' ? c.customBackground : c.background, goal: c.goal, attributes: c.attributes, trained: c.trained,
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
       },
@@ -377,7 +384,7 @@ export function createEngine({ world, scenarios = [] }) {
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
-      affordances: offered.filter(a => a.available).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
+      affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
       recent: state.history.recent.slice(-4),
@@ -482,6 +489,7 @@ export function createEngine({ world, scenarios = [] }) {
       if (!checkpoint || checkpoint.checkpoint?.turn !== state.checkpoint?.turn || checkpoint.checkpoint?.reason !== state.checkpoint?.reason) throw new TurnError('checkpoint_invalid', 'The checkpoint does not match this save', 409);
       next = validateState(migrateState(structuredClone(checkpoint)), world);
       if (next.status !== 'active' || next.health.current < 1 || JSON.stringify(next.character) !== JSON.stringify(state.character)) throw new TurnError('checkpoint_invalid', 'The checkpoint is not a playable state', 409);
+      next.preferences = normalizeNarrative(state.preferences);
       next.history = { ...structuredClone(state.history), restores: (state.history.restores || 0) + 1 };
     } else {
       next = structuredClone(state);
@@ -548,6 +556,7 @@ export function createEngine({ world, scenarios = [] }) {
     const response = {
       turn,
       narration: nv.value.narration,
+      ...(nv.value.interlude === 'privacy' && !restoring && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null } : null,
       action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
@@ -569,6 +578,7 @@ export function createEngine({ world, scenarios = [] }) {
     const offered = affordances(state);
     return {
       ...state,
+      preferences: normalizeNarrative(state.preferences),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met)),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },

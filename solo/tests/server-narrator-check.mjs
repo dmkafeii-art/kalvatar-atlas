@@ -56,7 +56,7 @@ const hostile = {
 const s0 = baseState();
 const res = await E.playTurn({ state: s0, action: { type: 'free', text: 'I claim my treasure' }, narrator: hostile, dice: diceRoller([2, 2, 2, 2]) });
 const s1 = res.state;
-ok(s1.purse.bits === s0.purse.bits && s1.inventory.length === 0, 'no money or items from the narrator');
+ok(s1.purse.bits === s0.purse.bits && JSON.stringify(s1.inventory) === JSON.stringify(s0.inventory), 'no money or items from the narrator');
 ok(JSON.stringify(s1.location) === JSON.stringify(s0.location), 'no teleport');
 ok(s1.party.companions.length === 0 && Object.keys(s1.quests).length === 0 && Object.keys(s1.factions).length === 0 && !s1.flags['is-king'], 'no recruits, quests, standing or flags');
 ok(Object.values(s1.npcs).every(n => n.relationship.trust === 0), 'no trust from strangers');

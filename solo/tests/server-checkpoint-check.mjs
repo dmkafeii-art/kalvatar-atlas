@@ -47,7 +47,7 @@ await c.play('buy:pl-6-1');
 await c.play('move:sentinel-docks');
 ok(c.row().checkpoint_version === 2, 'ordinary turns leave the checkpoint alone');
 const progressed = (await c.api.get(`/api/solo/saves/${c.id}`)).body.view;
-ok(progressed.purse.bits === snapshot.purse.bits - 30 && progressed.inventory.length === 1 && progressed.quests['local:satchel'], 'progress after the checkpoint');
+ok(progressed.purse.bits === snapshot.purse.bits - 30 && progressed.inventory.length === snapshot.inventory.length + 1 && progressed.inventory.some(i=>i.itemId==='pl-6-1') && progressed.quests['local:satchel'], 'progress after the checkpoint');
 
 const down = await c.fall();
 ok(down.body.view.status === 'defeated' && down.body.view.health.current === 0, 'reckless leaps end in defeat');

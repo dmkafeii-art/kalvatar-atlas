@@ -5,6 +5,10 @@ function runCharacterChecks(){
  const base={name:'  Test  ',ancestry:'Human',pronouns:'',appearance:'',profession:'scholar',customProfession:'',background:'commoner',customBackground:'',bio:'Test story',goal:'Explore',deathMode:'consequences',attributes:DEFAULT_ATTRIBUTES};
  const c=createCharacter(base);
  assert(c.name==='Test','trim name');
+ assert(c.sex==='unspecified'&&c.orientation==='unspecified','legacy identity defaults');
+ assert(createCharacter({...base,sex:'female',orientation:'bi'}).orientation==='bi','optional identity retained');
+ reject(()=>createCharacter({...base,sex:'invalid'}),'invalid sex');
+ reject(()=>createCharacter({...base,orientation:'invalid'}),'invalid orientation');
  assert(c.trained.includes('investigation'),'training');
  assert(skillCheck(c,'investigation',{rollD20:()=>9}).success,'trained success');
  assert(!skillCheck(c,'persuasion',{rollD20:()=>13}).success,'presence failure');

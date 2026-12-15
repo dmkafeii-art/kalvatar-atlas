@@ -133,3 +133,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **In progress — Nova (2026-12-15): detailed OAuth callback diagnosis.** Owner confirms live narrator configuration and callback failed. Distinguish safe token exchange, identity verification and D1 session failures only in solo staging; retain existing security checks and default Campaigns behavior. No credential changes or budget increase.
 
 - **Implemented — Nova (2026-12-15): staging outbound fetch compatibility; live verification pending.** `google_exchange` reported; Cloudflare documentation confirms redirect:error rejects before sending on our compatibility date without opt-in flag. Use manual redirect handling with fail-closed non-2xx handling for OAuth and narrator. Preserve all access controls and budgets.
+
+- **Implemented — Nova (2026-12-15): connected alpha player experience; full CI and live verification pending.** Owner successfully signed in and received a contextual AI-style reply. Bring identity choices, starting gear, inventory access, double-tap confirmation, turn transition and faster client rendering to the connected Worker UI. Preserve old saves and staging budget; no changes to main or credentials.
+
+- **Implemented — Nova (2026-12-15): Session Zero and narrator personality; integrated CI and staging release pending.** Owner approves editable narrative preferences, adult-only non-explicit romantic transitions and bilingual playful interludes. Extend PR #42 before merge; fix stale OAuth redirect assertion. No canon, credentials, model or budget changes.

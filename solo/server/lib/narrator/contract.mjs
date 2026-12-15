@@ -39,7 +39,7 @@ export function validateNarration(obj, ctx) {
   const errors = [];
   if (!isObj(obj)) return { ok: false, value: null, errors: ['not an object'] };
   if (typeof obj.narration !== 'string' || !obj.narration.trim()) return { ok: false, value: null, errors: ['missing narration'] };
-  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
+  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
   const value = { narration: cleanText(obj.narration, LIMITS.narration), speaker: null, choices: [], proposals: [], summary: '' };
   if (obj.narration.length > LIMITS.narration) errors.push('narration truncated');
   if (obj.speaker != null) {
@@ -56,6 +56,12 @@ export function validateNarration(obj, ctx) {
     if (obj.proposals.length > LIMITS.proposals) errors.push('too many proposals');
     value.proposals = obj.proposals.slice(0, LIMITS.proposals).filter(isObj);
   } else if (obj.proposals != null) errors.push('proposals is not a list');
+  // A presentation cue, not a game effect. Only permitted by the active Session Zero settings.
+  if(obj.interlude === 'privacy' && ctx.preferences?.romance === 'private' &&
+     ctx.preferences?.adultPlayer === true && ctx.preferences?.adultCharacter === true &&
+     typeof obj.aftermath === 'string' && obj.aftermath.trim()){
+    value.interlude='privacy';value.aftermath=cleanText(obj.aftermath,800);
+  } else if(obj.interlude != null) errors.push('private interlude not allowed');
   if (typeof obj.summary === 'string') value.summary = cleanText(obj.summary, LIMITS.summary);
   return { ok: true, value, errors };
 }
