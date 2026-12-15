@@ -8,7 +8,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Active art task (Nova)
 
-- **In progress — Nova:** Elowen Lindholm, Ingrid's mother and Emma's maternal grandmother; bilingual canon, family ledger and collectible Twist.
+- **Done (branch) — Nova:** Elowen Lindholm, Ingrid's mother and Emma's maternal grandmother; bilingual canon, family ledger and collectible Twist. Full CI/browser QA pending.
 
 - **Done (branch)** — Sir Lachlan approved library cover with portrait framing; browser and deployment QA pending.
 
