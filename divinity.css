@@ -15,3 +15,17 @@
 .divine-profile{margin:1.5rem 0 2rem;overflow-wrap:anywhere}
 .divine-profile .article-facts{position:static;margin:1rem 0}
 .divine-profile .section-title{flex-wrap:wrap}
+
+/* Sacred iconography: fixed dark field makes the original marks legible in either theme. */
+.sacred-mark{display:grid;place-items:center;min-height:116px;background:#20252d;border-bottom:1px solid #a98a50;padding:12px;color:#d5b779}
+.sacred-mark svg{width:100px;height:100px;display:block}
+.divine-catalogue details.sacred-guide,.divine-profile details.sacred-guide{border:1px solid currentColor;border-radius:4px;padding:.65rem;margin:.55rem 0 1rem;min-width:0;overflow-wrap:anywhere}
+.sacred-guide summary{cursor:pointer;font-size:.95rem;font-weight:600}
+.sacred-guide .sacred-note{font-size:.82rem;opacity:.85;margin:.5rem 0}
+.sacred-palette{display:flex;width:100%;height:26px;overflow:hidden;border:1px solid currentColor;border-radius:3px;margin:.7rem 0}
+.sacred-palette span{flex:1}
+.sacred-guide dl{margin:.65rem 0 0}
+.sacred-guide dt{font-weight:600;font-size:.85rem;margin-top:.65rem}
+.sacred-guide dd{margin:.15rem 0 .5rem;font-size:.92rem;line-height:1.5}
+.divine-group .entry-card-copy{height:auto;flex:1}
+.divine-group{display:flex;flex-direction:column}
