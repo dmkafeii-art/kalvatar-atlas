@@ -53,4 +53,34 @@ ok(a.checkSave(legacy).adventure.xp===24,'legacy migration');
 const z=harness();z.act('travel');z.act('encounter:road');z.dice([20]);z.act('fight:defend');ok(z.state().hp===8,'guard');
 z.dice([20,1]);z.act('fight:feint');ok(z.state().adventure.combat.feint,'feint');z.dice([20,1]);z.act('fight:attack');ok(z.state().check.mod===3&&!z.state().adventure.combat.feint,'feint consumed');
 const coat=harness();coat.act('buy');coat.act('ask');coat.act('move:docks');coat.dice([1]);coat.act('search');ok(!coat.state().conditions.includes('Empapado'),'oilskin protects');
+
+const faces=harness();
+faces.act('move:bank');faces.act('ery:meet');ok(faces.state().faces.folio==='active','scholar encounter');
+faces.act('folio:decline');ok(faces.state().faces.folio==='declined','decline optional');
+faces.act('folio:accept');faces.act('move:old');faces.act('folio:read');
+ok(faces.state().faces.method==='read'&&faces.state().faces.ery.respect===1,'scholar clue');
+faces.act('move:bank');faces.act('folio:return');
+ok(faces.state().bits===68&&faces.state().adventure.xp===14&&faces.state().faces.ery.trust===2,'folio reward');
+ok(!faces.actions().includes('folio:return'),'no duplicate reward');
+faces.act('ery:curiosity');ok(faces.state().faces.ery.affection===1&&!faces.actions().includes('ery:profit'),'exclusive answer');
+faces.act('ery:recruit');ok(faces.state().faces.ery.joined&&faces.state().adventure.xp===20,'recruit');
+faces.act('ery:dismiss');ok(!faces.state().faces.ery.joined,'dismiss');
+faces.act('ery:recruit');ok(faces.state().adventure.xp===20,'recruit XP once');
+for(const id of ['move:docks','help','nell:story','nell:freedom','recruit','nell:bond'])faces.act(id);
+ok(faces.state().companion&&faces.state().faces.ery.joined,'two companions');
+ok(faces.state().faces.nell.affection===3&&faces.state().faces.nell.respect===1,'Nell bond');
+ok(!faces.actions().includes('nell:home')&&!faces.actions().includes('nell:bond'),'exclusive Nell answer');
+faces.act('party:talk');ok(!faces.actions().includes('party:talk'),'group scene once');
+faces.act('move:bank');faces.act('purse:find');faces.act('purse:keep');ok(faces.state().faces.nell.tension===2,'Nell disapproval');
+faces.act('move:harbor');faces.act('travel');faces.act('boat:ask');
+ok(faces.actions().includes('boat:scholar')&&!faces.actions().includes('boat:rope'),'scholar unlocks alternative');
+faces.act('boat:scholar');ok(faces.state().extra.boat==='done'&&faces.state().check===null&&faces.state().faces.ery.respect===2,'scholar solution');
+faces.act('encounter:road');faces.dice([1]);faces.act('fight:counsel');ok(!faces.actions().includes('fight:counsel')&&faces.state().adventure.combat.counsel,'once per encounter counsel');
+faces.dice([12]);faces.act('fight:talk');ok(faces.state().adventure.road==='peace','counsel bonus resolves negotiation');
+ok(JSON.stringify(faces.load())===JSON.stringify(faces.state()),'faces save reload');
+for(const [method,skill] of [['ask','persuasion'],['trade','trade']]){const f=harness();f.act('move:bank');f.act('ery:meet');f.act('move:old');f.dice([1]);f.act('folio:'+method);ok(f.state().faces.folio==='clue'&&f.state().check.skill===skill&&!f.state().check.ok,'alternative failed roll still finds folio');f.act('move:bank');f.act('folio:return');ok(f.state().bits===68,'alternate reward')}
+const prior=JSON.parse(JSON.stringify(a.state()));delete prior.faces;
+ok(a.checkSave(prior).faces.nell.respect===1&&a.checkSave(prior).faces.nell.affection===1,'01.3 migration');
+let rejected=false;try{faces.checkSave({...faces.state(),faces:{...faces.state().faces,ery:{...faces.state().faces.ery,trust:99}}})}catch{rejected=true}ok(rejected,'invalid relationship rejected');
+
 console.log(count+' local RPG regression checks passed');
