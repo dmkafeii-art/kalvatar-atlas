@@ -124,4 +124,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (latest CI pending)**: PR #29 merged, checkpoint/defeat UX and character notes, companion memory, expanded browser checks, `solo/PLAYTEST.md`. Staging hostname/account/OAuth/D1 remain unconfigured. No live deployment or spending.
 
-- **In progress — Nova**: standalone local playtest to unblock owner while private Worker setup remains pending; not published on Pages, separate save format.
+- **Done (local playtest) — Nova**: `solo/playtest-local.html` is an independent Spanish downloadable test of the Goldwind quest/recruit/purchase/travel loop. Chromium interaction checks pass with external network blocked and storage stubbed. Not deployed; hosted alpha still awaits owner Cloudflare/OAuth access.
