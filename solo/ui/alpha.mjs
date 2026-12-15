@@ -100,25 +100,44 @@ function choiceButton(label,id,disabled,cls=''){
 }
 // Preserve all narrator text and its order. Only clearly delimited speech is styled;
 // do not guess which NPC uttered each quote in a multi-speaker scene.
-function storyParts(value, ooc=false){
+function storyParts(value,ooc=false,speech=[]){
  const text=String(value??'');
  if(ooc)return [{kind:'narration',text}];
- const parts=[];let cursor=0;
+ const parts=[];let cursor=0,index=-1;
  const pattern=/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu;
  for(const match of text.matchAll(pattern)){
-  const content=match[0].slice(1,-1).trim();
-  if(!content||(!/\s/u.test(content)&&!/[.!?…¡¿]/u.test(content)))continue;
+  index++;
+  const content=match[0].slice(1,-1).trim(),named=speech.some(x=>x.index===index);
+  if(!content||(!named&&!/\s/u.test(content)&&!/[.!?…¡¿]/u.test(content)))continue;
   if(match.index>cursor)parts.push({kind:'narration',text:text.slice(cursor,match.index)});
-  parts.push({kind:'dialogue',text:match[0]});cursor=match.index+match[0].length;
+  parts.push({kind:'dialogue',text:match[0],index});cursor=match.index+match[0].length;
  }
  if(cursor<text.length||!parts.length)parts.push({kind:'narration',text:text.slice(cursor)});
  return parts;
 }
-function renderStory(text,ooc){
+// A color is a visual signature, not an alignment, emotional state or relationship rating.
+const DIALOGUE_PALETTE=Object.freeze(['teal','amber','blue','wine','violet','copper','slate']);
+const KNOWN_DIALOGUE=Object.freeze({'canon:emma-lindholm':'teal','canon:andy-lodge-clerk':'amber','canon:avalan-grant':'wine','canon:lucy-grant':'violet','canon:brag':'copper','local:oswin':'blue','local:nell':'slate'});
+function dialogueTone(id){
+ if(typeof id!=='string'||!id)return 'neutral';
+ if(Object.hasOwn(KNOWN_DIALOGUE,id))return KNOWN_DIALOGUE[id];
+ let hash=2166136261;for(const ch of id)hash=Math.imul(hash^ch.charCodeAt(0),16777619);
+ return DIALOGUE_PALETTE[(hash>>>0)%DIALOGUE_PALETTE.length];
+}
+function dialogueName(speaker){const name=speaker?.name;return typeof name==='string'?name:name?.[lang]||name?.en||name?.es||''}
+function renderStory(text,ooc,turn){
  const root=$('story');root.replaceChildren();
- for(const part of storyParts(text,ooc)){
-  if(part.kind==='dialogue')root.append(el('blockquote',part.text,'npc-dialogue'));
-  else root.append(document.createTextNode(part.text));
+ const tagged=Array.isArray(turn?.speech),speech=tagged?turn.speech:[];
+ const parts=storyParts(text,ooc,speech),count=parts.filter(p=>p.kind==='dialogue').length;
+ for(const part of parts){
+  if(part.kind==='dialogue'){
+   // Old turns have only a primary speaker; never assume it spoke multiple quotes.
+   const speaker=tagged?speech.find(x=>x.index===part.index):count===1?turn?.speaker:null;
+   const tone=dialogueTone(speaker?.id),name=dialogueName(speaker);
+   const block=el('blockquote',null,'npc-dialogue dialogue-'+tone);
+   if(name)block.append(el('span',name,'dialogue-name'));
+   block.append(document.createTextNode(part.text));root.append(block);
+  }else root.append(document.createTextNode(part.text));
  }
 }
 function renderGame(){if(!view||!save)return;const v=view,c=v.character,locked=busy||!!pending||v.status==='ended';
@@ -128,9 +147,9 @@ function renderGame(){if(!view||!save)return;const v=view,c=v.character,locked=b
  $('checkpointCard').hidden=!cp;set('checkpointTitle',tr('Último punto seguro','Last safe point'));set('checkpointText',checkpointText(cp));set('deathModeLabel',loc(DEATH_MODES[c.deathMode]||c.deathMode));set('characterGoal',c.goal||tr('Sin ambición definida.','No ambition defined.'));set('characterBio',c.bio||tr('Sin historia registrada.','No backstory recorded.'));set('characterAppearance',c.appearance||tr('Sin descripción.','No description.'));
  set('characterDetailTitle',tr('Identidad y motivaciones','Identity and motivations'));set('goalLabel',tr('Ambición','Ambition'));set('bioLabel',tr('Historia personal','Backstory'));set('appearanceLabel',tr('Apariencia','Appearance'));
  set('notice',session?.narrator?.mode==='live'?tr('Narrador IA · Alpha','AI narrator · Alpha'):tr('Narrador simulado · Sin consumo de IA','Mock narrator · No AI usage'));
- const p=starts.find(s=>s.id===v.place?.id);const url=asset(v.place?.site?.image?.src)||asset(p?.image?.src);$('sceneArt').hidden=!url;if(url)$('sceneArt').src=url;else $('sceneArt').removeAttribute('src');$('sceneArt').alt=v.place?.site?.image?loc(v.place.site.name):p?.image?.alt||'';set('place',loc(v.place?.name));set('district',loc(v.place?.site?.name||v.place?.site?.label));set('clock',clockText(v.clock));set('hero',c.name);set('heroDetails',c.ancestry+' · '+loc(SEXES[c.sex||'unspecified'])+' · '+(c.profession==='custom'?c.customProfession:loc(PROFESSIONS[c.profession]?.name)));set('hp',v.health.current+' / '+v.health.max);$('hpBar').max=v.health.max;$('hpBar').value=v.health.current;set('bits',v.purse.bits+' '+tr('Olas','Bits'));set('conditions',v.health.conditions.map(x=>loc(conditionNames[x]||x)).join(' · '));set('speaker',loc(lastTurn?.speaker?.name));$('speakerCard').hidden=!lastTurn?.speaker?.name;const portrait=asset(lastTurn?.speaker?.image);$('speakerPortrait').hidden=!portrait;if(portrait)$('speakerPortrait').src=portrait;else $('speakerPortrait').removeAttribute('src');
+ const p=starts.find(s=>s.id===v.place?.id);const url=asset(v.place?.site?.image?.src)||asset(p?.image?.src);$('sceneArt').hidden=!url;if(url)$('sceneArt').src=url;else $('sceneArt').removeAttribute('src');$('sceneArt').alt=v.place?.site?.image?loc(v.place.site.name):p?.image?.alt||'';set('place',loc(v.place?.name));set('district',loc(v.place?.site?.name||v.place?.site?.label));set('clock',clockText(v.clock));set('hero',c.name);set('heroDetails',c.ancestry+' · '+loc(SEXES[c.sex||'unspecified'])+' · '+(c.profession==='custom'?c.customProfession:loc(PROFESSIONS[c.profession]?.name)));set('hp',v.health.current+' / '+v.health.max);$('hpBar').max=v.health.max;$('hpBar').value=v.health.current;set('bits',v.purse.bits+' '+tr('Olas','Bits'));set('conditions',v.health.conditions.map(x=>loc(conditionNames[x]||x)).join(' · '));set('speaker',loc(lastTurn?.speaker?.name));$('speakerCard').setAttribute('data-tone',dialogueTone(lastTurn?.speaker?.id));$('speakerCard').hidden=!lastTurn?.speaker?.name;const portrait=asset(lastTurn?.speaker?.image);$('speakerPortrait').hidden=!portrait;if(portrait)$('speakerPortrait').src=portrait;else $('speakerPortrait').removeAttribute('src');
  const focus=v.conversationFocus?v.npcs?.[v.conversationFocus]:null;$('conversationFocus').hidden=!focus;set('conversationFocus',focus?tr('Conversando con ','Talking with ')+loc(focus.name):'');const ooc=lastTurn?.action?.kind==='ooc';$('oocLabel').hidden=!ooc;set('oocLabel',tr('Fuera de personaje · DM','Out of character · GM'));$('story').classList.toggle('ooc-story',Boolean(ooc));set('roleplayHint',tr('Escribe naturalmente. (Paréntesis) para hablar con el DM; *acciones* y diálogo libre.','Write naturally. (Parentheses) to speak to the GM; *actions* and free dialogue.'));$('freeText').placeholder=tr('¿Qué haces o dices?','What do you do or say?');
- const first=tr('El puerto despierta. Las velas se despliegan sobre la bahía y, entre el ruido de las carretas y las voces de los mercaderes, comienza tu historia.','The harbor stirs. Sails unfurl over the bay, and amid the clatter of carts and the calls of merchants, your story begins.');renderStory(lastTurn?.narration||v.history?.recent?.at(-1)?.summary||(v.history?.turns?tr('Continúas tu aventura.','Your adventure continues.'):first),Boolean(ooc)||!lastTurn?.narration);const privateMoment=Boolean(lastTurn?.interlude)&&view.preferences?.romance==='private';$('privateInterlude').hidden=!privateMoment;set('privateRemark',privateMoment?lastTurn.interlude:'');set('aftermath',privateMoment?lastTurn.aftermath:'');$('aftermath').hidden=!privateMoment;$('check').hidden=!lastTurn?.check;if(lastTurn?.check){const a=lastTurn.check;const n=$('check');n.replaceChildren(el('strong',loc(SKILLS[a.skill]?.label||a.skill)+' · '+(a.success?tr('Éxito','Success'):tr('Fallo','Failure'))),el('p','d20 '+a.dice.join(' / ')+' '+signed(a.modifier)+' = '+a.total+' / DC '+a.dc))}
+ const first=tr('El puerto despierta. Las velas se despliegan sobre la bahía y, entre el ruido de las carretas y las voces de los mercaderes, comienza tu historia.','The harbor stirs. Sails unfurl over the bay, and amid the clatter of carts and the calls of merchants, your story begins.');renderStory(lastTurn?.narration||v.history?.recent?.at(-1)?.summary||(v.history?.turns?tr('Continúas tu aventura.','Your adventure continues.'):first),Boolean(ooc)||!lastTurn?.narration,lastTurn);const privateMoment=Boolean(lastTurn?.interlude)&&view.preferences?.romance==='private';$('privateInterlude').hidden=!privateMoment;set('privateRemark',privateMoment?lastTurn.interlude:'');set('aftermath',privateMoment?lastTurn.aftermath:'');$('aftermath').hidden=!privateMoment;$('check').hidden=!lastTurn?.check;if(lastTurn?.check){const a=lastTurn.check;const n=$('check');n.replaceChildren(el('strong',loc(SKILLS[a.skill]?.label||a.skill)+' · '+(a.success?tr('Éxito','Success'):tr('Fallo','Failure'))),el('p','d20 '+a.dice.join(' / ')+' '+signed(a.modifier)+' = '+a.total+' / DC '+a.dc))}
  const scene=v.localScene||{},localActions=(v.actions||[]).filter(a=>a.kind==='activity'||a.id.startsWith('karnivool:')||a.id==='lodge:wait-day'||a.id==='veil:wait'),localPeople=v.localPeople||[];
  const nearby=(v.actions||[]).filter(a=>a.venue);$('localLife').hidden=!scene.venue&&!scene.karnivool&&!localPeople.length&&!nearby.length;
  const notices=[];
