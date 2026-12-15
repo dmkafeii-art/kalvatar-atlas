@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: staging integration and owner playtest
+
+- Merged Flare PR #29 into `nova/solo-rpg` (`5e5bd6e`); its CI run #121 passed. `solo/ui/alpha.mjs?v=3` and `alpha.css?v=2` now describe actual death modes, show last checkpoint and restored/defeated/ended notices, prioritize restore, hide free actions when defeated/ended, show character goal/bio/appearance and last five NPC memories. Existing backend unchanged. Source syntax and all 71 literal DOM references checked. Added six browser assertions for checkpoint and memories; latest browser run not verified yet.
+- `solo/PLAYTEST.md`: owner staging prerequisites, safe deployment gates and first phone playtest. Keep mock narrator and global AI spend zero. Flare: verify latest CI, then handle isolated staging setup when Kafeii authorizes access to a controlled hostname, Cloudflare account and dedicated Google OAuth client. Check actual invite/ownership/CPU/AI-off before sharing URL. No domain purchase or paid upgrade without approval. No further backend feature is a prerequisite for mock playtest.
+- No production deployment, no charge, no Atlas main change. The public teaser remains a preview. Castia and full AI/expanded stories remain separate milestones.
+
+
 ## 2026-12-14, Flare: alpha staging readiness
 
 Branch `flare/solo-staging` from `nova/solo-rpg` at `ac6161f`; PR against `nova/solo-rpg`. Nothing deployed, nothing bought, no paid call; the mock narrator stays the only narrator. Details: `solo/server/README.md` (new sections "Defeat and checkpoints", "Performance and the Free plan", "Private staging: what Kafeii does").
