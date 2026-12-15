@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: owner-authorized mock staging install
+
+- Kafeii created the dedicated Cloudflare Worker and D1, bound SOLO_DB, connected this branch with preview builds off, and reported saving the deploy command `npx wrangler@4.92.0 d1 migrations apply SOLO_DB --remote --config wrangler.staging.json && npx wrangler@4.92.0 deploy --config wrangler.staging.json`. Initial dry-run showed Ready in owner's dashboard; GitHub Atlas checks for 03fb6fe passed. Cloudflare build log not independently reviewed. This commit triggers the staging installation only. The generated staging config stays separate from the dev config. No live AI, no spending, no Campaigns changes. OAuth credential rotation and secret entry deferred; authentication remains required and no bypass is authorized. Verify actual migration/deployment status, public shell, unauthenticated session and save denial before inviting anyone. Owner must rotate the partially exposed OAuth secret before using it.
+
+
+
 ## 2026-12-14, Nova: playable local edition for Kafeii
 
 - Latest integrated CI run #130 passed. Cloudflare/Google staging still not configured; no connector access to those accounts. To unblock play, `solo/playtest-local.html` is a self-contained Spanish test artifact delivered directly to Kafeii, matching the tested Goldwind fixture loop (not the connected Worker implementation). Uses existing public scene art URLs with a fallback, no API, no private data, separate local save/import/export. Not added to main or published via Pages. Character rules and content are a small adapted local subset; no full combat, defeat restore, live AI, or online saves. No charges.
