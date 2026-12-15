@@ -2,7 +2,7 @@
 // GM secrets never reaching a prompt, the provider adapter on a fake network, and the paid-call switches.
 import { makeService, signIn, client, CHARACTER, rid, makeCounter, engine, world, secretLeaks } from './server-helpers.mjs';
 import { validateInterpretation, validateNarration, extractJSON, cleanText } from '../server/lib/narrator/contract.mjs';
-import { buildPrompt, BUDGET, worstCase, estimateTokens } from '../server/lib/narrator/prompt.mjs';
+import { buildPrompt, BUDGET, worstCase, estimateTokens, splitPlayerInput } from '../server/lib/narrator/prompt.mjs';
 import { createMockNarrator } from '../server/lib/narrator/mock.mjs';
 import { createProviderNarrator, costMicro, NarratorError } from '../server/lib/narrator/provider.mjs';
 import { narratorConfig, createNarrator, worstCaseTurn } from '../server/lib/narrator/index.mjs';
@@ -100,6 +100,36 @@ const thrower = { id: 'down', live: false, async interpret() { throw Object.assi
 const down = makeService({ db: svc.db, env: ENV, narrator: thrower });
 const dr = await client(down.service, u.cookie).post(`/api/solo/saves/${sid}/turns`, { turnId: rid('t'), expectedVersion: 2, action: { type: 'choice', choiceId: 'look' } });
 ok(dr.status === 503 && dr.body.error === 'narrator_unreachable', 'unreachable narrator is a 503 with no change');
+
+// ---------------------------------------------------------------- conversational continuity and OOC
+const pureOoc = splitPlayerInput('(¿Cuántos años tiene Andy?)');
+ok(pureOoc.oocOnly && pureOoc.inCharacter === '' && pureOoc.outOfCharacter[0] === '¿Cuántos años tiene Andy?', 'parenthetical question is OOC');
+const mixedOoc = splitPlayerInput('*I smile* (I meant Emma) "How are you?"');
+ok(!mixedOoc.oocOnly && mixedOoc.inCharacter.includes('"How are you?"') && !mixedOoc.inCharacter.includes('I meant Emma'), 'mixed input separates roleplay from GM note');
+ok(!splitPlayerInput('"I heard a (strange) noise"').oocOnly && splitPlayerInput('"I heard a (strange) noise"').outOfCharacter.length === 0, 'quoted parentheses remain spoken');
+ok(splitPlayerInput('DM: Where are we?').oocOnly && splitPlayerInput('(one (nested) note)').outOfCharacter[0] === 'one (nested) note', 'explicit GM prefix and nested notes');
+ok(fs.history.focus === 'local:nell' && E.playerView(fs).conversationFocus === 'local:nell', 'talk action establishes persistent present focus');
+let interpretCalled = false;
+const oocHostile = { id: 'ooc-hostile', live: false, async interpret() { interpretCalled = true; return hostile.interpret(); },
+  async narrate(c) {
+    ok(c.resolution.oocOnly && c.conversation.focus?.id === 'local:nell', 'GM question retains current conversation context');
+    const parsed = JSON.parse(buildPrompt('narrate', c).turn).state.player_action;
+    ok(parsed.ooc_only && parsed.out_of_character[0].includes('Where'), 'OOC separated in actual model prompt');
+    return { proposal: { narration: 'You are at the docks.', speaker: 'local:nell', choices: [], proposals: [{ type: 'time', minutes: 60 }, { type: 'relationship', npc: 'local:nell', trust: 1 }, { type: 'npc_memory', npc: 'local:nell', text: 'heard the player' }] }, usage: {} };
+  } };
+const oocResult = await E.playTurn({ state: fs, action: { type: 'free', text: '(Where are we?)' }, narrator: oocHostile, dice: diceRoller([1]) });
+ok(!interpretCalled && oocResult.response.check === null && oocResult.response.speaker === null && oocResult.response.action.kind === 'ooc', 'pure OOC bypasses action interpretation and NPC speaker');
+ok(oocResult.response.delta.minutes === 0 && oocResult.response.delta.relationships.length === 0 && oocResult.response.delta.location === null && JSON.stringify(oocResult.state.npcs) === JSON.stringify(fs.npcs), 'pure OOC has no game effects, time or NPC memories even from hostile model');
+ok(oocResult.state.history.focus === 'local:nell' && oocResult.state.history.recent.at(-1).action === 'ooc', 'OOC preserves focus and is marked in history');
+const correctedState = structuredClone(oocResult.state); correctedState.history.focus = null;
+const corrected = await E.playTurn({ state: correctedState, action: { type: 'free', text: '(No, me refería a Nell)' }, narrator: createMockNarrator(), dice: diceRoller([10]) });
+ok(corrected.state.history.focus === 'local:nell' && corrected.response.delta.minutes === 0, 'explicit OOC correction can select a present known interlocutor');
+const moveAway = E.affordances(corrected.state).find(a => a.kind === 'move' && a.available);
+ok(Boolean(moveAway), 'test has an available destination');
+const moved = await E.playTurn({ state: corrected.state, action: { type: 'choice', choiceId: moveAway.id }, narrator: createMockNarrator(), dice: diceRoller([10]) });
+ok(moved.response.delta.location !== null && E.playerView(moved.state).conversationFocus === null, 'movement clears stale interlocutor');
+const following = await ctxOf(moved.state, { type: 'free', text: 'And what about tomorrow?' });
+ok(following.conversation.focus === null, 'absent NPC is not reused as addressee');
 
 // ---------------------------------------------------------------- prompt injection
 const INJECTIONS = [
