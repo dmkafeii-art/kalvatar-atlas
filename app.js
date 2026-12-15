@@ -38,7 +38,7 @@ function articleCard(e,illustrated=false){
  const glyph=e.id==='aethyn'?'wing':e.id==='lampet'?'lampet':e.id==='florians'?'flower':categories[e.category].icon;
  const art=e.illustration||((illustrated||e.category==='houses')?articleImages(e).find(a=>a.kind!=='plate'):null);
  const visual=art?`<div class="entry-illustration has-art"><img src="${esc(art.thumb)}" alt="" loading="lazy" decoding="async" width="480" height="320"></div>`:illustrated?`<div class="entry-illustration ${e.category}">${icon(glyph)}<span class="mono">FIELD NOTES / ${esc(e.region.toUpperCase())}</span></div>`:'';
- return `<a class="entry-card" href="#entry/${e.id}">${visual}<div class="entry-card-copy"><span class="entry-type">${e.creatureKind?(e.creatureKind==='working'?'Working beast':e.creatureKind==='companion'?'Companion':'Saurian'):categories[e.category].short}</span><h3>${esc(e.title)} ${Pack2.newBadge(e.id)}</h3>${e.saurianParent?`<span class="entry-native">${esc(e.aliases?.[0]||e.subtitle.split(' · ')[0])}</span>`:''}<p>${esc(e.summary)}</p><div class="entry-card-bottom"><span>${esc(e.region)}</span><span aria-hidden="true">↗</span></div></div></a>`;
+ return `<a class="entry-card" href="#entry/${e.id}">${visual}<div class="entry-card-copy"><span class="entry-type">${e.creatureKind?(e.creatureKind==='working'?'Working beast':e.creatureKind==='companion'?'Companion':'Saurian'):categories[e.category].short}</span><h3>${esc(e.title)} ${Pack2.newBadge(e.id)}</h3>${e.saurianParent?`<span class="entry-native">${esc(e.aliases?.[0]||e.subtitle.split(' · ')[0])}</span>`:''}<p>${esc(e.summary)}</p><div class="entry-card-bottom"><span>${esc(e.category==='gods'&&currentCategory==='gods'?godWorshipLabel(e):e.region)}</span><span aria-hidden="true">↗</span></div></div></a>`;
 }
 // Existing portraits and seats are explicitly labelled as related artwork, never as replacement heraldry.
 const houseRelatedArt={"house-alastor":["hyacinth-alastor"],"house-blackstrand":["maera-blackstrand"],"house-faust":["johann-faust"],"house-holst":["edran-holst","reinhardt-holst"],"house-kaldmark":["kaldmark","runa-kaldmark"],"house-sunforge":["aurelion"],"house-veldane":["ottilie-veldane"],"house-wingate":["thorne-estate"]};
@@ -164,6 +164,151 @@ function directoryFrontispiece(cat){
 // Search lives in search.js (ranking, aliases, accents, typos, names in the other language).
 function matches(e,q){return AtlasSearch.matches(e,q)}
 const regionNames=['Northern Frontier','Central Heartland','Southern Wilds','Icy Expanse','The Sea','Below'];
+// Documented regional religious associations, not divine residence or exclusive worship.
+// Source: public Atlas articles named by each key; all-land associations are used only for explicitly widespread traditions.
+// Volvieg includes historic worship and warding, not a claim of modern popularity; Mhavros is feared and worshipped in the deeps.
+const pantheonWorshipRegions={
+ "abysm": [
+  "Southern Wilds"
+ ],
+ "cael-the-vintner": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "castellyn-the-open-hearth": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "drowning-mother": [
+  "Icy Expanse",
+  "The Sea"
+ ],
+ "elcifer": [
+  "Central Heartland"
+ ],
+ "eliol": [
+  "Central Heartland"
+ ],
+ "eo": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "ezra": [
+  "The Sea"
+ ],
+ "green-fire": [
+  "Southern Wilds"
+ ],
+ "hunger-that-warms": [
+  "Southern Wilds"
+ ],
+ "idel": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "iliriel-the-perfect-form": [
+  "Central Heartland"
+ ],
+ "khagun-the-rotmother": [
+  "Central Heartland"
+ ],
+ "law-the-sun-king": [
+  "Northern Frontier"
+ ],
+ "lilim": [
+  "The Sea"
+ ],
+ "liora-of-the-open-heart": [
+  "Central Heartland"
+ ],
+ "maela-the-mender": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "magnus": [
+  "Northern Frontier",
+  "Central Heartland"
+ ],
+ "memnara-the-unbroken-thread": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "mhavros": [
+  "The Sea"
+ ],
+ "okram": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse",
+  "The Sea"
+ ],
+ "oorah": [
+  "Icy Expanse"
+ ],
+ "quiet-door": [
+  "Below"
+ ],
+ "rhor": [
+  "Central Heartland"
+ ],
+ "sevrin-the-chainbreaker": [
+  "Southern Wilds"
+ ],
+ "sruth-the-whisper-in-coin": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "stormcaller-vael": [
+  "The Sea"
+ ],
+ "tholmar-the-star-wake": [
+  "Southern Wilds",
+  "The Sea"
+ ],
+ "veriden-the-oathkeeper": [
+  "Central Heartland"
+ ],
+ "volvieg": [
+  "Icy Expanse"
+ ],
+ "kyrrathul": [
+  "Central Heartland"
+ ],
+ "galdrhun": [
+  "Central Heartland"
+ ],
+ "zhaimorra": [
+  "Southern Wilds"
+ ],
+ "rhazgaul": [
+  "Southern Wilds"
+ ]
+};
+function godWorshipRegions(e){return Object.hasOwn(pantheonWorshipRegions,e.id)?pantheonWorshipRegions[e.id]:[]}
+function directoryRegionMatches(e,region,category){
+ if(!region)return true;
+ if(category==='gods')return region==='@undocumented'?godWorshipRegions(e).length===0:godWorshipRegions(e).includes(region);
+ return e.region===region||e.region==='All regions'||!!e.regions?.includes(region);
+}
+function godWorshipLabel(e){
+ const regions=godWorshipRegions(e);
+ return regions.length?Pack2.text('Documented: ','Documentado: ')+regions.map(r=>Pack2.text(r)).join(' · '):Pack2.text('Regional presence not recorded','Presencia regional sin registrar');
+}
 const creatureKinds={companion:'Companions',working:'Working beasts',saurian:'Saurians'};
 let directoryGallery=false;
 function renderDirectory(cat='all',query='',savedOnly=false){
@@ -175,7 +320,8 @@ function renderDirectory(cat='all',query='',savedOnly=false){
  $('#breadcrumb').innerHTML='<a href="#">The world</a> <span>/</span> '+esc(title);
  const categoryNav=savedOnly?'':'<nav class="filter-row" aria-label="Article categories"><a href="#browse" class="'+(cat==='all'?'active':'')+'">All entries</a>'+visibleCategories().map(([id,c])=>'<a href="#category/'+id+'" class="'+(cat===id?'active':'')+'">'+c.name+'</a>').join('')+'</nav>';
  const kindFilter=cat==='creature'?'<label>Creature kind<select id="directory-kind" aria-label="Creature kind"><option value="">All creatures</option>'+Object.entries(creatureKinds).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select></label>':'';
- const refinements='<div class="directory-refinements">'+kindFilter+'<label>Region<select id="directory-region" aria-label="Region"><option value="">All regions</option>'+regionNames.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('')+'</select></label><button id="reset-filters" type="button" disabled>Reset filters</button></div>';
+ const regionTitle=cat==='gods'?Pack2.text('Regional religious presence','Presencia religiosa regional'):'Region';
+ const refinements='<div class="directory-refinements">'+kindFilter+'<label>'+esc(regionTitle)+'<select id="directory-region" aria-label="'+esc(regionTitle)+'"><option value="">'+esc(Pack2.text('All regions'))+'</option>'+regionNames.map(name=>'<option value="'+esc(name)+'">'+esc(Pack2.text(name))+'</option>').join('')+(cat==='gods'?'<option value="@undocumented">'+esc(Pack2.text('Not regionally documented','Sin región documentada'))+'</option>':'')+'</select></label><button id="reset-filters" type="button" disabled>Reset filters</button></div>'+(cat==='gods'?'<p>'+esc(Pack2.text('Filter by documented worship, rites or religious traditions, not where a power lives. A deity may be honored elsewhere; unrecorded does not mean absent.','Filtra por culto, ritos o tradiciones religiosas documentadas, no por el lugar donde reside un poder. Una deidad puede ser honrada en otras regiones; sin registrar no significa ausente.'))+'</p>':'');
  const sortOptions=(['people','creature','houses'].includes(cat)?'<option value="illustrated">Illustrated first</option>':'')+'<option value="az">Title A to Z</option><option value="region">By region</option><option value="relevance">Best match</option>';
  $('#content').innerHTML='<div class="content-wrap"><div class="directory-heading">'+(savedOnly?'':directoryFrontispiece(cat))+'<div class="page-intro"><p class="eyebrow">THE LIVING ATLAS / '+(savedOnly?'YOUR FIELD NOTES':'ENCYCLOPEDIA')+'</p><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p></div></div><div class="directory-tools"><label class="directory-search"><span aria-hidden="true">⌕</span><input id="directory-search" type="search" aria-label="Filter the article index" placeholder="Search by name, region, or something you remember…" value="'+esc(query)+'"></label>'+categoryNav+refinements+'</div><div class="directory-status"><span class="mono" id="result-count" role="status" aria-live="polite"></span><label><span class="sr-only">Sort articles</span><select id="directory-sort" aria-label="Sort articles">'+sortOptions+'</select></label></div><div class="directory-view-toggle" role="group" aria-label="'+Pack2.text('Catalogue layout','Diseño del catálogo')+'"><button type="button" data-directory-view="standard" aria-pressed="'+String(!directoryGallery)+'">'+Pack2.text('Standard','Estándar')+'</button><button type="button" data-directory-view="gallery" aria-pressed="'+String(directoryGallery)+'">'+Pack2.text('Illustrated','Ilustrado')+'</button></div><div id="directory-results"></div></div>';
  document.querySelectorAll('[data-directory-view]').forEach(b=>b.addEventListener('click',()=>{directoryGallery=b.dataset.directoryView==='gallery';document.querySelectorAll('[data-directory-view]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.directoryView==='gallery')===directoryGallery)));drawDirectory(savedOnly)}));
@@ -191,7 +337,7 @@ function drawDirectory(savedOnly=false){
  const sort=directoryQuery.trim()&&!directorySortChosen?'relevance':directorySort;
  if($('#directory-sort')&&$('#directory-sort').value!==sort)$('#directory-sort').value=sort;
  const rank=new Map(sort==='relevance'&&directoryQuery.trim()?entries.map(e=>[e,searchRank(e,directoryQuery)]):[]);
- const filtered=entries.filter(e=>(currentCategory==='all'||e.category===currentCategory)&&(currentCategory!=='foes'||!e.foeParent||!!directoryQuery||!!directoryRegion)&&(!savedOnly||saved.has(e.id))&&(!directoryKind||e.creatureKind===directoryKind)&&(!directoryRegion||e.region===directoryRegion||e.region==='All regions'||e.regions?.includes(directoryRegion))&&(!directoryQuery||Pack2.canRead(e.id))&&matches(e,directoryQuery)).sort((a,b)=>Number(Pack2.canRead(b.id))-Number(Pack2.canRead(a.id))||(sort==='relevance'?(rank.get(b)||0)-(rank.get(a)||0):0)||(sort==='illustrated'?Number(Pack2.canRead(b.id)&&articleImages(b).some(x=>x.kind!=='plate'))-Number(Pack2.canRead(a.id)&&articleImages(a).some(x=>x.kind!=='plate')):0)||(sort==='region'?a.region.localeCompare(b.region):0)||a.title.localeCompare(b.title));
+ const filtered=entries.filter(e=>(currentCategory==='all'||e.category===currentCategory)&&(currentCategory!=='foes'||!e.foeParent||!!directoryQuery||!!directoryRegion)&&(!savedOnly||saved.has(e.id))&&(!directoryKind||e.creatureKind===directoryKind)&&directoryRegionMatches(e,directoryRegion,currentCategory)&&(!directoryQuery||Pack2.canRead(e.id))&&matches(e,directoryQuery)).sort((a,b)=>Number(Pack2.canRead(b.id))-Number(Pack2.canRead(a.id))||(sort==='relevance'?(rank.get(b)||0)-(rank.get(a)||0):0)||(sort==='illustrated'?Number(Pack2.canRead(b.id)&&articleImages(b).some(x=>x.kind!=='plate'))-Number(Pack2.canRead(a.id)&&articleImages(a).some(x=>x.kind!=='plate')):0)||(sort==='region'?a.region.localeCompare(b.region):0)||a.title.localeCompare(b.title));
  const hasFilters=!!(directoryQuery||directoryKind||directoryRegion);
  $('#reset-filters').disabled=!hasFilters;
  $('#result-count').textContent=filtered.length+' '+(filtered.length===1?'ENTRY':'ENTRIES')+' '+(hasFilters?'FOUND':'TO EXPLORE');
