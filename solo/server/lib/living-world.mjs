@@ -92,6 +92,18 @@ export function syncLiving(world,state,clock){
  return state;
 }
 export const npcIdentity=(n,lang='en')=>NPCS[n?.entry]?{entry:n.entry,romanceAllowed:false,...(NPCS[n.entry].age!=null?{age:NPCS[n.entry].age}:{}),...(NPC_PORTRAYAL[n.entry]?{portrayal:NPC_PORTRAYAL[n.entry][lang]||NPC_PORTRAYAL[n.entry].en}:{})}:null;
+// Regional NPC-generator weights are a familiarity proxy, not census figures.
+export function playerSocialContext(world,state) {
+ const c=state.character, lang=state.language==='es'?'es':'en';
+ const region=world.regionOf(state.location.placeId);
+ const people=world.lore.peoples.find(p=>p.id===c.origin?.people);
+ const weight=people?world.lore.demographics?.[region]?.[people.id]:null;
+ const familiarity=typeof weight==='number'&&Number.isFinite(weight)&&weight>0?(weight>=5?'common':weight>=1?'familiar':weight>=0.3?'uncommon':'rare'):'unknown';
+ const homeland=world.lore.homelands.find(h=>h.id===c.origin?.homeland);
+ return { people:people?{id:people.id,name:people.name[lang],summary:(world.entry(people.id)?.summary?.[lang]||'').slice(0,240)}:null,
+  homeland:homeland?{name:homeland.name[lang],region:homeland.region}:null,
+  familiarity,region,source:familiarity==='unknown'?null:'adventurers.json#folk.npc.weights',presence:c.attributes.presence };
+}
 export function livingScene(world,state,clock){
  const loc=state.location,venue=venueFor(loc.placeId,loc.siteId),visit=shipVisit(world,clock);
  const at=atShowPort(loc,visit),inPort=visit?.placeId===loc.placeId;
