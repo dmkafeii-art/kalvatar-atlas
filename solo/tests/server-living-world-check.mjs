@@ -1,7 +1,7 @@
 // Canonical place access, scheduled NPCs, save-local ship visits and performances.
 import { engine,world,CHARACTER,makeCounter,makeService,signIn,client,rid,secretLeaks } from './server-helpers.mjs';
 import { epochAt,clockAt } from '../server/lib/calendar.mjs';
-import { shipVisit, syncLiving, sceneLoreIds, SHOW_PRICE, VENUES } from '../server/lib/living-world.mjs';
+import { shipVisit, syncLiving, sceneLoreIds, livingScene, npcIdentity, SHOW_PRICE, VENUES } from '../server/lib/living-world.mjs';
 import { buildPrompt } from '../server/lib/narrator/prompt.mjs';
 const counter=makeCounter(),ok=counter.assert,W=world(),E=engine();
 const epoch=epochAt(new Date('2026-12-15T15:00:00Z'));
@@ -41,6 +41,14 @@ const ctx=E.contextFor(row,{type:'free',text:'Ask about the Board'},E.affordance
 const prompt=buildPrompt('interpret',ctx);
 ok(prompt.scene.includes('emma-lindholm')&&prompt.scene.includes('localScene'),'prompt includes current canonical roster');
 ok(secretLeaks(prompt).leaks.length===0,'no GM passages in local scene');
+ok(ctx.localScene.spatialFacts[0].includes('muffles the cataract') && prompt.scene.includes('barely audible'),'reception acoustics survive prompt construction');
+ok(ctx.npcs.find(n=>n.id==='canon:emma-lindholm')?.identity.portrayal.includes('without raising her voice'),'Emma public portrayal available');
+ok(npcIdentity({entry:'andy-lodge-clerk'},'es').portrayal.includes('Quince años'),'Andy portrayal in Spanish');
+const spanish=structuredClone(row); spanish.language='es';
+ok(livingScene(W,spanish,clockAt(epoch,spanish.time.elapsedMinutes)).spatialFacts[0].includes('amortigua'),'Spanish reception acoustic rule');
+const otherScene=structuredClone(row);otherScene.location.siteId='reckoners-hall';
+ok(livingScene(W,otherScene,clockAt(epoch,otherScene.time.elapsedMinutes)).spatialFacts[0].includes('no ground-floor windows'),'bank spatial facts independent of Lodge');
+ok(!livingScene(W,otherScene,clockAt(epoch,otherScene.time.elapsedMinutes)).spatialFacts.join(' ').includes('cataract'),'Lodge acoustics do not leak to bank');
 await play('lodge:board');
 await play('karnivool:find');
 const evening=await play('karnivool:wait-show');
