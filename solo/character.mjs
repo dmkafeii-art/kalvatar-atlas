@@ -22,6 +22,8 @@ export const BACKGROUNDS=Object.freeze({
   orphan:['Huérfano','Orphan'],
   custom:['Personalizado','Custom']
 });
+export const SEXES=Object.freeze({unspecified:['Sin especificar','Unspecified'],female:['Mujer','Woman'],male:['Hombre','Man']});
+export const ORIENTATIONS=Object.freeze({unspecified:['Sin especificar','Unspecified'],hetero:['Heterosexual','Heterosexual'],bi:['Bisexual','Bisexual'],homo:['Homosexual','Homosexual']});
 export const DEATH_MODES=Object.freeze({
   checkpoint:['Último punto de guardado','Last checkpoint'],
   consequences:['Derrota con consecuencias','Defeat with consequences'],
@@ -48,8 +50,10 @@ function clean(value,max,required=false){
 }
 export function createCharacter(input){
   if(!input||!Object.hasOwn(PROFESSIONS,input.profession)||!Object.hasOwn(BACKGROUNDS,input.background)||!Object.hasOwn(DEATH_MODES,input.deathMode))throw new TypeError('Invalid character selection');
+  const sex=input.sex??'unspecified',orientation=input.orientation??'unspecified';
+  if(!Object.hasOwn(SEXES,sex)||!Object.hasOwn(ORIENTATIONS,orientation))throw new TypeError('Invalid identity selection');
   const attributes=validateAttributes(input.attributes);
-  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),pronouns:clean(input.pronouns,60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,trained:[...PROFESSIONS[input.profession].trained]};
+  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,trained:[...PROFESSIONS[input.profession].trained]};
 }
 export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD20}={}){
   if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
