@@ -112,3 +112,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Done (branch; browser QA pending)** — Isolated single-player RPG design and scripted vertical slice in `solo/`; no changes to canon, Atlas navigation or Campaigns. Flare: review server contracts and safe public lore projection before connecting an AI narrator.
 
 - **Done (branch) — Nova**: first draft pure attribute/check rules and alpha coordination; 827 assertions run in JS isolate, Node import and browser integration pending. Flare owns lore adapter and server integration. See `solo/ALPHA-01.md`.
+
+- **In progress — Nova**: approved title and alpha policy; integrate full attribute allocation, background, profession and configurable death preference in local character creator; use shared rules for checks.
