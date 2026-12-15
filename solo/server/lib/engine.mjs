@@ -376,9 +376,11 @@ export function createEngine({ world, scenarios = [] }) {
     const c = state.character;
     const focus = npcsHere(state).find(n => n.id === state.history.focus && (n.met || n.status === 'companion'));
     const input = splitPlayerInput(action.text || '');
+    const last = state.history.lastExchange;
+    const lastExchange = last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
     return {
       input,
-      conversation: { focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
+      conversation: { focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
       localScene: livingScene(world,state,clockOf(state)),
       preferences: normalizeNarrative(state.preferences),
@@ -390,15 +392,15 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:npcIdentity(n), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
-      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang),identity:npcIdentity(n)}:{}) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:npcIdentity(n,lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang),identity:npcIdentity(n,lang)}:{}) })),
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
       affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
-      recent: state.history.recent.slice(-4),
+      recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
       summary: state.history.summary,
       action,
       allowed: { skills: Object.keys(SKILLS), dcs: [...DIFFICULTIES], modes: [...MODES], stakes: [...STAKES], soft: [...SOFT_EFFECTS], conditions: DRAFT.conditions.filter(c => c !== 'wounded') },
@@ -571,12 +573,14 @@ export function createEngine({ world, scenarios = [] }) {
       const addressed = selected?.kind === 'talk' ? selected.npc : null;
       next.history.focus = canFocus(spoken) ? spoken : canFocus(addressed) ? addressed : !moved && canFocus(previous) ? previous : null;
     }
+    if (restoring) next.history.lastExchange = null;
+    else if (!oocOnly) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: (selected ? textOf(selected.label, lang) : ctx.input.inCharacter).slice(0, 220), reply: nv.value.narration.slice(0, 360) };
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120));
     next.history.turns = turn;
     next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
-      next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
+      if (old.action !== 'ooc') next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
     }
     validateState(next, world);
 
