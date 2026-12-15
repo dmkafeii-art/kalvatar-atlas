@@ -70603,7 +70603,7 @@
    {
     "title": "House Aldermere",
     "paragraphs": [
-     "Emma was born Emmeline Aldermere, second child of Lord Aelric Aldermere, and Lindholm was her mother's mother's name. Most of the Lodge knows it. She does not hide it; she simply does not use it, and at the desk nobody is allowed to either.",
+     "Emma was born Emmeline Aldermere, second child of Lord Aelric Aldermere, and Lindholm was the name of her maternal grandmother, Elowen Lindholm, a celebrated Hunter. Most of the Lodge knows it. She does not hide it; she simply does not use it, and at the desk nobody is allowed to either.",
      "Aldermere is the richest of the minor houses, with a palace on the upper rings larger than some of the Twenty's, and the strangest. Its founder and lord is an elf. Aelric Aldermere was born at Elyria, a younger son of House Rhodaine, the archivists sworn to Caelvaron, and seventy years ago he did what no elf of the Hundred-Year Throne does: he left the long table, came down to Goldwind, and founded a house of his own among humans. Lysandria Caelvaron set it down in verse, two lines long, and the verse is not kind."
     ],
     "list": [
@@ -70623,7 +70623,8 @@
      "**Lady Ingrid Aldermere,** her mother, human, the shipping heiress whose fortune built the house's ledgers.",
      "**Ithrel Aldermere,** her eldest brother, a full elf, son of Aelric's first wife, a lady of Rhodaine. He was raised at Elyria and sits at the long table still, his father's voice in the court of Caelvaron. He disapproves of the Hunters, who took one of his siblings, and he loves the other one too much to say so. He is the one of her family Emma writes to, and he answers every letter.",
      "**Jasper Aldermere,** her brother, five years older than she, a half-elf, who became a Hunter in 165 EC and died at the Kraken's Maw days later.",
-     "**Isolde Aldermere,** her younger sister, a half-elf of nineteen, now the daughter the salons watch."
+     "**Isolde Aldermere,** her younger sister, a half-elf of nineteen, now the daughter the salons watch.",
+     "**Elowen Lindholm,** her maternal grandmother, a human and a celebrated Hunter, the mother of Lady Ingrid Aldermere."
     ]
    },
    {
@@ -70656,7 +70657,8 @@
    "the-ranking",
    "cassius",
    "ithrel-aldermere",
-   "isolde-aldermere"
+   "isolde-aldermere",
+   "elowen-lindholm"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",
@@ -72979,11 +72981,12 @@
     "paragraphs": [],
     "list": [
      "**Lord Aelric Aldermere,** the founder and head of the house, a high elf more than four hundred years old: unhurried, courteous, impossible to anger, and never once wrong about how long anything would take.",
-     "**Lady Ingrid Aldermere,** his wife, human, a shipping heiress whose fortune and whose head for ledgers built the house. The salons say Aelric supplies the patience and Ingrid supplies everything else.",
+     "**Lady Ingrid Aldermere,** his wife, human, a shipping heiress whose fortune and whose head for ledgers built the house. The salons say Aelric supplies the patience and Ingrid supplies everything else. Her mother was Elowen Lindholm, a celebrated human Hunter.",
      "**Ithrel Aldermere,** the eldest son, a full elf, born of Aelric's first wife, a lady of Rhodaine who never left Elyria. He was raised at the long table and sits there still, the house's voice in the court of Caelvaron.",
      "**Jasper Aldermere** (died 165 EC), the second son, a half-elf, who dreamed of being a famous Hunter, became one, and died at the Kraken's Maw days later.",
-     "**Emmeline Aldermere,** the elder daughter, a half-elf, who took up her brother's dream at fourteen. She is a Silver Hunter at the Goldwind Lodge, where she goes by Emma Lindholm, her mother's mother's name.",
-     "**Isolde Aldermere,** the younger daughter, a half-elf of nineteen, and now the daughter the salons watch."
+     "**Emmeline Aldermere,** the elder daughter, a half-elf, who took up her brother's dream at fourteen. She is a Silver Hunter at the Goldwind Lodge, where she goes by Emma Lindholm, the name of her maternal grandmother, Elowen Lindholm.",
+     "**Isolde Aldermere,** the younger daughter, a half-elf of nineteen, and now the daughter the salons watch.",
+     "**Elowen Lindholm,** mother of Lady Ingrid Aldermere and maternal grandmother of Emma Lindholm, a renowned human Hunter."
     ]
    },
    {
@@ -73041,7 +73044,8 @@
    "noble-houses",
    "battle-of-the-krakens-maw",
    "ithrel-aldermere",
-   "isolde-aldermere"
+   "isolde-aldermere",
+   "elowen-lindholm"
   ]
  },
  {
@@ -73652,5 +73656,61 @@
    "hesper-quarrie",
    "guilds-of-the-congress"
   ]
+ },
+ {
+  "id": "elowen-lindholm",
+  "title": "Elowen Lindholm",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "A celebrated Hunter of an earlier generation",
+  "summary": "A renowned human Hunter, mother of Lady Ingrid Aldermere and maternal grandmother of Emma Lindholm, whose family name she carries at the Goldwind Lodge.",
+  "facts": [
+   [
+    "People",
+    "Human"
+   ],
+   [
+    "Known as",
+    "a celebrated Hunter"
+   ],
+   [
+    "Daughter",
+    "Lady Ingrid Aldermere"
+   ],
+   [
+    "Granddaughter",
+    "Emma Lindholm"
+   ],
+   [
+    "Ranking cards",
+    "Featured in Ranking card twists"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "A name on the cards",
+    "paragraphs": [
+     "Elowen Lindholm earned a name among the Hunters of an earlier generation. Her standing was such that she has a card of her own among the Ranking cards sold in twists."
+    ]
+   },
+   {
+    "title": "The Lindholm name",
+    "paragraphs": [
+     "Elowen is the mother of Lady Ingrid Aldermere and the maternal grandmother of Emma Lindholm. At the Goldwind Lodge, the Hunter born Emmeline Aldermere uses her grandmother's family name. Emma's decision to become a Hunter remains bound to the memory of her brother Jasper."
+    ]
+   }
+  ],
+  "related": [
+   "emma-lindholm",
+   "house-aldermere",
+   "hunters",
+   "ranking-cards",
+   "goldwind"
+  ],
+  "aliases": [],
+  "source": "Kafeii · canon update, 2026-12-15",
+  "translations": {
+   "es": "complete"
+  }
  }
 ]
