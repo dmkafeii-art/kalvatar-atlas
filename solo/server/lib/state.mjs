@@ -42,6 +42,16 @@ const isText = (v, max) => typeof v === 'string' && v.length <= max;
 const isBilingual = (v, max) => v && typeof v === 'object' && isText(v.en, max) && isText(v.es, max);
 const fail = message => { throw new TypeError('Invalid state: ' + message); };
 
+// Mundane personal possessions, not new canonical trade catalogue entries.
+export function starterInventory(random = Math.random) {
+  const item=(key,en,es,qty=1)=>({id:'gear:'+key,localId:'gear:'+key,name:{en,es},qty,source:'starting-gear',acquiredTurn:0});
+  const choose=items=>items[Math.min(items.length-1,Math.floor(random()*items.length))];
+  return [item('rations','Travel rations (one day)','Raciones de viaje (un día)',2),
+    item('dagger','Plain dagger','Daga sencilla'),item('pack','Small travel pack','Bolsa de viaje pequeña'),
+    item('clothes','Travel clothes','Ropa de viaje'),
+    choose([item('boots','Worn boots','Botas gastadas'),item('sandals','Sturdy sandals','Sandalias resistentes')]),
+    choose([item('spoon','Wooden spoon','Cuchara de madera'),item('ring','Plain iron ring','Anillo sencillo de hierro'),item('ribbon','Faded ribbon','Cinta desteñida'),item('comb','Wooden comb','Peine de madera'),item('button','Spare brass button','Botón de latón de repuesto')])];
+}
 export function newState({ characterInput, origin = {}, start, language, epoch, worldVersion, world }) {
   const character = createCharacter(characterInput);
   const homeland = origin.homeland ?? null, faith = origin.faith ?? null, people = origin.people ?? null;
@@ -58,7 +68,7 @@ export function newState({ characterInput, origin = {}, start, language, epoch, 
     character: { ...character, origin: { people, homeland, faith } },
     health: { current: max, max, conditions: [] },
     purse: { bits: DRAFT.startingPurseBits },
-    inventory: [],
+    inventory: starterInventory(),
     location: { placeId: start.placeId, siteId: start.siteId ?? null },
     start: { id: start.id, scenario: start.scenario ?? null },
     time: { epoch, elapsedMinutes: 0 },
