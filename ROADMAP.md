@@ -131,3 +131,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova (2026-12-15): staging login diagnostics; deployed browser verification pending.** Owner reports Google sign-in returns to the unsigned-in gate; display safe OAuth outcome codes in the UI and indicate missing runtime authentication configuration. No changes to credentials, authorization rules or AI budgets.
 
 - **In progress — Nova (2026-12-15): detailed OAuth callback diagnosis.** Owner confirms live narrator configuration and callback failed. Distinguish safe token exchange, identity verification and D1 session failures only in solo staging; retain existing security checks and default Campaigns behavior. No credential changes or budget increase.
+
+- **In progress — Nova (2026-12-15): staging outbound fetch compatibility.** `google_exchange` reported; Cloudflare documentation confirms redirect:error rejects before sending on our compatibility date without opt-in flag. Use manual redirect handling with fail-closed non-2xx handling for OAuth and narrator. Preserve all access controls and budgets.
