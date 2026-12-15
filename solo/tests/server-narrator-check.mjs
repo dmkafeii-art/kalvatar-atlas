@@ -46,6 +46,16 @@ ok(extractJSON('Sure! ```json\n{"a":{"b":"}"}}\n``` done') .a.b === '}', 'JSON p
 ok(extractJSON('no json') === null && extractJSON('{"a":') === null, 'no JSON, no object');
 ok(cleanText('a\u0007b\nc', 10) === 'ab\nc', 'control characters removed, newlines kept');
 
+// Optional presentation-only speech references use existing present NPC ids.
+const speechCtx={...ctx,npcs:[{id:'canon:emma-lindholm'},{id:'canon:andy-lodge-clerk'}]};
+const speechText='Sign "Lodge". “Welcome.” «¿Sí?»';
+const sv=validateNarration({narration:speechText,speech:[{index:1,npc:'canon:emma-lindholm'},{index:2,npc:'canon:andy-lodge-clerk'},{index:9,npc:'canon:emma-lindholm'},{index:0,npc:'absent'}]},speechCtx);
+ok(sv.value.narration===speechText&&sv.value.speech.length===2&&sv.value.speech[0].index===1,'speech tags reference complete quoted spans and present NPCs only');
+ok(sv.errors.filter(e=>e==='invalid speech attribution').length===2,'invalid index and absent speaker rejected');
+ok(validateNarration({narration:speechText,speech:[{index:1,npc:'canon:emma-lindholm'},{index:1,npc:'canon:andy-lodge-clerk'}]},speechCtx).value.speech.length===0,'conflicting duplicate attribution stays neutral');
+ok(validateNarration({narration:speechText,speech:[{index:1,npc:'canon:emma-lindholm'}]},{...speechCtx,resolution:{oocOnly:true}}).value.speech.length===0,'OOC speech tags ignored');
+ok(!('speech' in validateNarration({narration:speechText},speechCtx).value),'old narrator responses remain compatible');
+
 // ---------------------------------------------------------------- hostile narrator in the engine
 const hostile = {
   id: 'hostile', live: false,
