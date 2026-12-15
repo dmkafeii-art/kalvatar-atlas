@@ -59774,7 +59774,7 @@
     "paragraphs": [
      "Una regla mantiene honesta la Cuenta, y los Escribas de Gestas la llaman la Raya. Las historias, las impresiones y los parches juntos nunca pueden valer más que el trabajo terminado y los pedidos juntos. Toda la fama que un Cazador tenga por encima de la Raya se tacha de la Cuenta. Cada Oro entre el undécimo lugar y el vigésimo tiene fama de sobra y está parado sobre la Raya, así que en lo alto del Escalafón lo único que separa un nombre del siguiente es el trabajo.",
      "El contrato de una compañía se reparte: su paga se divide entre los Cazadores que lo firmaron, y cada uno cuenta su parte. Un Cazador que trabaja solo se queda con toda, y esa es una de las razones por las que una Plata famosa puede estar por encima de un Oro de una compañía llena de gente.",
-     "Dos Cuentas que salen iguales se desempatan por el trabajo terminado. Si siguen parejas, los Cazadores comparten el lugar, y la carta. Los hermanos Malatormenta han firmado juntos cada contrato, hasta la última Ola, desde el día en que firmaron su línea, y comparten un lugar desde que cualquiera tiene memoria. A los Diez nunca se les calcula nada. Sus lugares son fijos, y sus Cuentas, si es que las tienen, no son asunto de nadie."
+     "Dos Cuentas que salen iguales se desempatan por el trabajo terminado, y después por los pedidos. Los hermanos Malatormenta firman juntos cada contrato, hasta la última Ola, y aun así nunca salen parejos: cada temporada Uther queda un lugar por encima de Gunther, y cada temporada Gunther pide que vuelvan a contar. A los Diez nunca se les calcula nada. Sus lugares son fijos, y sus Cuentas, si es que las tienen, no son asunto de nadie."
     ]
    },
    {
@@ -59811,7 +59811,6 @@
      "headers": [
       "Lugar",
       "Cazador",
-      "Rango",
       "Compañía",
       "Cuenta"
      ],
@@ -59819,210 +59818,180 @@
       [
        "1",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "2",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "3",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "4",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "5",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "6",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "7",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "8",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "9",
        "Sellado: una silueta y un número",
-       "Platino",
-       "desconocida",
+       "",
        "sin cómputo"
       ],
       [
        "10",
        "Lactinius Llamavientos",
-       "Platino",
        "ninguna; el asiento de los Cazadores en el Consejo",
        "sin cómputo"
       ],
       [
        "11",
        "Titania",
-       "Oro",
        "Cisne de Hierro",
        "44,712"
       ],
       [
        "12",
-       "Capitán Bramgard",
-       "Oro",
-       "Marea Carmesí",
+       "Thyberias",
+       "",
        "43,180"
       ],
       [
        "13",
-       "Johann Faust",
-       "Oro",
-       "Jubiloso",
+       "Khaz'Aimar Maa'iq",
+       "La Última Palabra",
        "41,906"
       ],
       [
        "14",
-       "Albion Tempestad",
-       "Oro",
-       "Marea Carmesí",
+       "Emri, la Marea que Ayuda",
+       "",
        "40,254"
       ],
       [
        "15",
-       "Khaz'Aimar Maa'iq",
-       "Oro",
-       "La Última Palabra",
+       "Johann Faust",
+       "Jubiloso",
        "38,630"
       ],
       [
        "16",
-       "Uther y Gunther Malatormenta, un solo lugar",
-       "Oro",
-       "Trueno Rodante",
+       "Godfrey Galante",
+       "",
        "36,902"
       ],
       [
        "17",
        "Reinhardt Holst",
-       "Oro",
        "Ira de la Retribución",
        "34,418"
       ],
       [
        "18",
-       "Rhona Cravoch",
-       "Oro",
-       "Los Nueve Nacidos de la Sal",
+       "Balain de Godea",
+       "",
        "31,276"
       ],
       [
        "19",
-       "Sandros Magnus",
-       "Oro",
-       "Céfiro",
+       "Capitán Bramgard",
+       "Marea Carmesí",
        "28,840"
       ],
       [
        "20",
-       "Raya de Plata",
-       "Oro",
-       "ninguna",
+       "Solthys",
+       "",
        "26,412"
       ],
       [
        "21",
-       "Avalan Grant",
-       "Plata",
-       "Karnivool",
+       "Albion Tempestad",
+       "Marea Carmesí",
        "24,966"
       ],
       [
        "22",
-       "Odessa Braith",
-       "Plata",
-       "La Estela Dorada",
+       "El Ahorcador",
+       "Marea Carmesí",
        "21,530"
       ],
       [
        "23",
-       "Amara Oduya",
-       "Oro",
-       "El Augurio Brillante",
+       "Uhmatu el Intrépido",
+       "",
        "19,708"
       ],
       [
        "24",
-       "Lucan Alastor",
-       "Plata",
-       "Los Segundos Hijos",
+       "Uther Malatormenta",
+       "Trueno Rodante",
        "17,844"
       ],
       [
        "25",
-       "Wynn Vell",
-       "Plata",
-       "Los Pocos Afortunados",
+       "Gunther Malatormenta",
+       "Trueno Rodante",
        "15,226"
       ],
       [
        "26",
-       "Idris Hale",
-       "Oro",
-       "La Linterna Gris",
+       "Gorman",
+       "Marea Carmesí",
        "12,910"
       ],
       [
        "27",
-       "Liesel Haverford",
-       "Plata",
-       "La Guardia de los Estorninos",
+       "Avalan Grant",
+       "Karnivool",
        "10,688"
       ],
       [
        "28",
-       "Tobiah Penn",
-       "Plata",
-       "Los Rayos Azules",
+       "Cassius Valgrand",
+       "",
        "8,954"
       ],
       [
        "29",
-       "Juno Fresneda",
-       "Plata",
-       "Los Rompealbas",
+       "Kirith",
+       "Marea Carmesí",
        "7,612"
       ],
       [
        "30",
        "Emma Lindholm",
-       "Plata",
        "ninguna; no quiere firmar",
        "6,498"
       ]

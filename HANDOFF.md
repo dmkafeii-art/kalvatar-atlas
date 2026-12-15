@@ -19,7 +19,7 @@
   - "The Tally": how a place is scored, over a rolling twelve months, from the five counts (a table).
   - "The Line": fame can never count for more than work. Company pay is split among the Hunters who signed, and ties are shared.
   - "One Tally, reckoned": Emma's 6,498, worked out step by step.
-  - "This season's Thirty": places 1 to 9 sealed as silhouettes, 10 Lactinius, 11 Titania, 17 Rein, 30 Emma, as the canon already had them.
+  - "This season's Thirty": places 1 to 9 sealed as silhouettes, then places 10 to 30 exactly as in Kafeii's own Ranking (given in October; corrected the same day after a first version invented 12 to 29). Companies only where the canon has them.
 - New `the-roll-of-companies` (power, EN and ES): the yearly Roll printed from the Ledgers. Three tables: 13 Gold, 24 Silver and 22 Bronze companies, each with rank and bell, Hunters and hands, captain, ship, Lodge and age. The eleven famous crews keep their canon age, rank and bells; the rest are new and flagged to Kafeii.
 - **Auto-linker:** "the Roll" is the Patchwork's alias, so the new page says "the Company Roll" and does not take that alias.
 - Both pages exist only in the Atlas, like the 35 listed below: carry them into the library before any library build.

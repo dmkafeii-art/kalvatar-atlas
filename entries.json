@@ -73869,7 +73869,7 @@
     "paragraphs": [
      "One rule keeps the Tally honest, and the Scrollwrights call it the Line. Stories, prints and patches together can never be worth more than finished work and requests together. Whatever fame a Hunter has above the Line is struck from the Tally. Every Gold from the eleventh place to the twentieth has fame to spare and stands on the Line, so at the top of the Ranking the only thing that separates one name from the next is the work.",
      "A company's contract is shared out: its pay is divided among the Hunters who signed for it, and each counts their own share. A Hunter who works alone keeps all of it, which is one reason a famous Silver can stand above a Gold in a crowded company.",
-     "Two Tallies that come out the same are parted by finished work. If they are still level, the Hunters share the place, and the card. The Banestorm brothers have signed every contract together, to the last Bit, since the day they signed their line, and have shared one place for as long as anyone can remember. The Ten are never reckoned. Their places are fixed, and their Tallies, if they have any, are nobody's business."
+     "Two Tallies that come out the same are parted by finished work, and then by requests. The Banestorm brothers sign every contract together, to the last Bit, and still never come out level: every season Uther stands one place above Gunther, and every season Gunther asks for a recount. The Ten are never reckoned. Their places are fixed, and their Tallies, if they have any, are nobody's business."
     ]
    },
    {
@@ -73906,7 +73906,6 @@
      "headers": [
       "Place",
       "Hunter",
-      "Rank",
       "Company",
       "Tally"
      ],
@@ -73914,210 +73913,180 @@
       [
        "1",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "2",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "3",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "4",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "5",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "6",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "7",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "8",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "9",
        "Sealed: a silhouette and a number",
-       "Platinum",
-       "unknown",
+       "",
        "not reckoned"
       ],
       [
        "10",
        "Lactinius Windcaller",
-       "Platinum",
        "none; the Hunters' seat on the Council",
        "not reckoned"
       ],
       [
        "11",
        "Titania",
-       "Gold",
        "Iron Swan",
        "44,712"
       ],
       [
        "12",
-       "Captain Bramgard",
-       "Gold",
-       "Crimson Tide",
+       "Thyberias",
+       "",
        "43,180"
       ],
       [
        "13",
-       "Johann Faust",
-       "Gold",
-       "Jubilant",
+       "Khaz'Aimar Maa'iq",
+       "The Last Word",
        "41,906"
       ],
       [
        "14",
-       "Albion Tempest",
-       "Gold",
-       "Crimson Tide",
+       "Emri, the Helping Tide",
+       "",
        "40,254"
       ],
       [
        "15",
-       "Khaz'Aimar Maa'iq",
-       "Gold",
-       "The Last Word",
+       "Johann Faust",
+       "Jubilant",
        "38,630"
       ],
       [
        "16",
-       "Uther and Gunther Banestorm, one place",
-       "Gold",
-       "Rolling Thunder",
+       "Godfrey Galant",
+       "",
        "36,902"
       ],
       [
        "17",
        "Reinhardt Holst",
-       "Gold",
        "Retribution's Wrath",
        "34,418"
       ],
       [
        "18",
-       "Rhona Cravoch",
-       "Gold",
-       "The Saltborn Nine",
+       "Balain of Godea",
+       "",
        "31,276"
       ],
       [
        "19",
-       "Sandros Magnus",
-       "Gold",
-       "Zephyr",
+       "Captain Bramgard",
+       "Crimson Tide",
        "28,840"
       ],
       [
        "20",
-       "Silver Stingray",
-       "Gold",
-       "none",
+       "Solthys",
+       "",
        "26,412"
       ],
       [
        "21",
-       "Avalan Grant",
-       "Silver",
-       "Karnivool",
+       "Albion Tempest",
+       "Crimson Tide",
        "24,966"
       ],
       [
        "22",
-       "Odessa Braith",
-       "Silver",
-       "The Gilded Wake",
+       "The Hangman",
+       "Crimson Tide",
        "21,530"
       ],
       [
        "23",
-       "Amara Oduya",
-       "Gold",
-       "The Bright Augury",
+       "Uhmatu the Fearless",
+       "",
        "19,708"
       ],
       [
        "24",
-       "Lucan Alastor",
-       "Silver",
-       "The Second Sons",
+       "Uther Banestorm",
+       "Rolling Thunder",
        "17,844"
       ],
       [
        "25",
-       "Wynn Vell",
-       "Silver",
-       "The Lucky Few",
+       "Gunther Banestorm",
+       "Rolling Thunder",
        "15,226"
       ],
       [
        "26",
-       "Idris Hale",
-       "Gold",
-       "The Grey Lantern",
+       "Gorman",
+       "Crimson Tide",
        "12,910"
       ],
       [
        "27",
-       "Liesel Haverford",
-       "Silver",
-       "The Starling Watch",
+       "Avalan Grant",
+       "Karnivool",
        "10,688"
       ],
       [
        "28",
-       "Tobiah Penn",
-       "Silver",
-       "The Blue Bolts",
+       "Cassius Valgrand",
+       "",
        "8,954"
       ],
       [
        "29",
-       "Juno Ashgrove",
-       "Silver",
-       "The Daybreakers",
+       "Kirith",
+       "Crimson Tide",
        "7,612"
       ],
       [
        "30",
        "Emma Lindholm",
-       "Silver",
        "none; she will not sign",
        "6,498"
       ]
