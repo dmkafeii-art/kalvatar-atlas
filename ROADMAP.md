@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** player appearance and regional ancestry familiarity in connected narrator, existing social check system, no global stereotype or new canon.
+
 - **Implemented in review branch — Nova:** connected narrator scene grounding for five venues, Emma/Andy portrayal, last exchange retention and pacing; 23 isolated checks passed, full integration and deployment pending (PR #44).
 
 - **Implemented in review branch — Nova:** hosted solo scene continuity, OOC input separation and present interlocutor focus; seven parser/prompt checks passed, full server and browser QA pending. No deployment or new canon.
