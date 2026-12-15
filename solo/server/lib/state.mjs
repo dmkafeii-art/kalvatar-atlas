@@ -130,6 +130,7 @@ export function validateState(state, world) {
   if (Object.keys(state.flags || {}).length > LIMITS.flags) fail('flags');
   const hist = state.history;
   if (!isInt(hist?.turns, 0, 1e7) || !Array.isArray(hist.recent) || hist.recent.length > LIMITS.recentTurns || !isText(hist.summary, LIMITS.summary)) fail('history');
+  if (hist.focus != null && (typeof hist.focus !== 'string' || !ID.test(hist.focus))) fail('history focus');
   if (hist.restores != null && !isInt(hist.restores, 0, 1e7)) fail('history restores');
   const cp = state.checkpoint;
   if (cp != null && (!isInt(cp.turn, 0, hist.turns) || !CHECKPOINT_REASONS.includes(cp.reason) || !world.isPlace(cp.placeId))) fail('checkpoint');
