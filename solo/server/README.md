@@ -35,6 +35,7 @@ Node 22 or later. From the repository root:
 
 ```sh
 node solo/data/build.mjs
+node solo/prepare-client.mjs
 cd solo/server
 npx wrangler@4.92.0 d1 migrations apply SOLO_DB --local --persist-to ../../.wrangler/solo
 npx wrangler@4.92.0 d1 execute SOLO_DB --local --persist-to ../../.wrangler/solo \
@@ -43,7 +44,7 @@ npx wrangler@4.92.0 dev --local --persist-to ../../.wrangler/solo --ip 127.0.0.1
   --var SOLO_DEV_USER:dev@example.test
 ```
 
-`SOLO_DEV_USER` signs every request in as that email, and only when `SOLO_ORIGIN` is plain-http loopback; it can never act on an https origin. Then, for example: `curl http://127.0.0.1:8788/api/solo/session`. Writes need `Origin: http://127.0.0.1:8788` and `Content-Type: application/json`.
+`SOLO_DEV_USER` signs every request in as that email, and only when `SOLO_ORIGIN` is plain-http loopback; it can never act on an https origin. Open `http://127.0.0.1:8788/` for the connected Alpha 01 interface. Then, for example: `curl http://127.0.0.1:8788/api/solo/session`. Writes need `Origin: http://127.0.0.1:8788` and `Content-Type: application/json`.
 
 This was run on 14 December 2026 against workerd and a local D1: create, four turns, a replayed turn, a stale turn refused, delete.
 
@@ -199,4 +200,4 @@ Cloudflare's published limits (checked 14 December 2026, [Workers limits](https:
 2. Create a D1 database for solo staging, write `wrangler.staging.json` outside Git (ignored), apply `migrations/`, insert invites.
 3. Register the staging callback on a Google OAuth client; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as Worker secrets.
 4. Keep `SOLO_AI_MODE=mock` until a provider, model, prices and budget are authorized; then set the key as a secret, the prices and `SOLO_GLOBAL_MONTHLY_MICROUSD`, and turn `ai_enabled` on.
-5. Serve Nova's `solo/` interface from the same origin (assets binding) so cookies and `Origin` match.
+5. Build the allowlisted UI with `node solo/prepare-client.mjs`; keep the `ASSETS` binding to `.solo-build/client` and serve it from the same origin so cookies and `Origin` match. Verify invite-only access before staging.
