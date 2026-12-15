@@ -33,3 +33,7 @@ html:not([lang="es"]) .tales-promo[data-tales-lang="es"],html[lang="es"] .tales-
 .sidebar .tales-info{display:block;flex:none;text-align:center;color:#d7bf8b;font:11px/1.4 var(--sans,Arial,sans-serif);padding:7px 4px;text-decoration:underline;text-underline-offset:3px}
 .sidebar .tales-info:focus-visible{outline:2px solid #ffe1a1;outline-offset:2px}
 html:not([lang="es"]) .tales-info[data-tales-lang="es"],html[lang="es"] .tales-info[data-tales-lang="en"]{display:none}
+
+/* Secondary offline mode, visually distinct from the invited online alpha. */
+.sidebar .tales-offline{margin-top:6px;border:1px solid #b89c6a88;border-radius:3px;padding:7px 5px;text-decoration:none;background:#10272d;color:#f1d8a7}
+.sidebar .tales-offline:hover{border-color:#f1d8a7;color:#fff1d3}
