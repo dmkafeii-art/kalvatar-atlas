@@ -1,5 +1,5 @@
 # Alpha 01 — The first hour
-Status: approved direction, draft implementation plan; no spending or production deployment authorized by this file.
+Status: Kafeii approved Kalvatar: Tales of the Isles, current Atlas epoch, custom D&D-inspired rules, configurable death, private alpha and a future USD 10–20 API budget on 2026-12-14. No spending or production deployment authorized by this file.
 Owner: Kafeii; Nova leads product, UI, rules and art; Flare leads lore adapter, server/auth, persistence and model integration.
 Base: nova/solo-rpg. Flare should branch flare/solo-backend from the current tip, coordinate any overlapping file, open a PR against nova/solo-rpg rather than main, and update HANDOFF.md on his branch.
 
