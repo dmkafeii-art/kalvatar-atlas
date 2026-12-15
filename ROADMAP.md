@@ -114,4 +114,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova**: Alpha 01.2 Stories of the Ports: three optional encounters, 24 new action identifiers, local reputation, companions, economy, two-way passage, v1 save migration. 27 client simulation checks passed; real browser/deployment QA pending.
 
-- **In progress — Nova**: standalone Alpha 01.3 The Adventurer: turn-based encounters, nonviolent options, defeat preferences, progression/talents and useful equipment. Preserve v1 save key; isolated from hosted alpha.
+- **Implemented — Nova**: Alpha 01.3 The Adventurer: two encounters, nonlethal practice, negotiation/retreat, companion assistance, three defeat modes, milestone XP and five talents, equipment and oilskin protection. 30 persistent regression assertions plus DOM validation; production browser QA pending.
