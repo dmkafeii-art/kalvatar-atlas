@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: Alpha 01.2 Stories of the Ports
+
+- Owner requested more gameplay/options. `tales-playtest.html` adds three save-local optional stories (lost purse in banking quarter with moral branch and Nell reaction, broken theatre scenery with craft/athletics/refusal, Duskmire boat with navigation/athletics/rope/refusal), two Nell conversations independent of Oswin's quest, Oswin follow-up, local standing, daily temporary work (district skills), meals/rest, rope/lantern/bedroll, deck/rations/cabin return voyages and grouped choices. Existing prose retained. Canonical one-day bidirectional Goldwind–Duskmire leg and retail/passages from public structured data; named incidental NPCs, job/quest rewards, standing, healing are draft save-local game mechanics, not new Atlas canon. Lantern/bedroll have no special action yet; rope unlocks a boat solution. No combat, live AI or private deployment.
+- Same v1 key and old state fields; validated optional `extra` object defaults for old saves, trust and currency bounded. 27 actual client JS checks in simulated DOM/storage with fixed dice, including success/failure, one-time rewards, moral branch, refusal, daily work, healing, equipment gate, return, legacy migration, invalid extra and typed action. Syntax and 38 literal DOM refs passed. No real browser/live deployment QA yet. Updated bilingual landing and sidebar URL revision; exact HTML synchronized into `nova/solo-rpg:solo/playtest-local.html`. Flare: connected backend/fixture unchanged, consider porting these mechanics and stories after private staging setup; avoid merging public standalone code into the protected client.
+
+
 ## 2026-12-14, Nova: immersive local RPG narrative 01.1
 
 - Kafeii requested richer, longer and more immersive adventure prose. Updated `tales-playtest.html` with a 218-word opening, distinct arrival and observation for six canonical Goldwind districts, quest/companion contextual details, expanded Oswin and Nell dialogue, distinct roll success/failure, merchant and voyage scenes, readable paragraphs and collapsible journal. Public Atlas summaries and allowlisted catalog grounded the locations; NPCs and incidental events remain save-local fiction. No new canon or artwork.
