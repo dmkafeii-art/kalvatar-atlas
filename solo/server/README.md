@@ -1,13 +1,17 @@
-# Tales of the Isles: solo backend (Alpha 01 foundation)
+# Tales of the Isles: solo backend (Alpha 01)
 
-An isolated Cloudflare Worker and D1 database for the single-player game. Nothing here is deployed, and no paid model is called. The narrator is a free, offline mock until Kafeii authorizes a provider.
+An isolated Cloudflare Worker and D1 database for the single-player game, serving Nova's connected client from the same origin. Nothing here is deployed, and no paid model is called. The narrator is a free, offline mock until Kafeii authorizes a provider. The private staging steps for Kafeii are at the end of this file.
 
 ```
 solo/
-  data/build.mjs            public lore projection (see data/README.md)
-  server/worker.mjs         Worker entry: /api/solo/*, /auth/*
+  data/build.mjs            public lore projection, the Worker's light index and the passage files (see data/README.md)
+  prepare-client.mjs        Nova: the allowlisted browser client (.solo-build/client)
+  server/prepare-site.mjs   builds everything the Worker serves (.solo-build/site = client + private /_lore passages)
+  server/worker.mjs         Worker entry: /api/solo/*, /auth/*, static client; refuses outside /_lore/*
   server/wrangler.jsonc     local and dry-run config only (kalvatar-solo, D1 kalvatar-solo-dev)
-  server/migrations/        D1 schema of the solo database
+  server/prepare-staging.mjs   writes the private staging config (ignored by Git), refusing unsafe settings
+  server/tools/staging-admin.mjs  owner commands for staging: invite, revoke, usage, kill switch
+  server/migrations/        D1 schema of the solo database (0000 initial, 0001 checkpoints)
   server/lib/
     world.mjs               read-only lore access, passages and fares, market, bounded retrieval
     state.mjs               versioned save schema, validation, migrations
@@ -34,8 +38,7 @@ solo/
 Node 22 or later. From the repository root:
 
 ```sh
-node solo/data/build.mjs
-node solo/prepare-client.mjs
+node solo/server/prepare-site.mjs
 cd solo/server
 npx wrangler@4.92.0 d1 migrations apply SOLO_DB --local --persist-to ../../.wrangler/solo
 npx wrangler@4.92.0 d1 execute SOLO_DB --local --persist-to ../../.wrangler/solo \
@@ -46,13 +49,14 @@ npx wrangler@4.92.0 dev --local --persist-to ../../.wrangler/solo --ip 127.0.0.1
 
 `SOLO_DEV_USER` signs every request in as that email, and only when `SOLO_ORIGIN` is plain-http loopback; it can never act on an https origin. Open `http://127.0.0.1:8788/` for the connected Alpha 01 interface. Then, for example: `curl http://127.0.0.1:8788/api/solo/session`. Writes need `Origin: http://127.0.0.1:8788` and `Content-Type: application/json`.
 
-This was run on 14 December 2026 against workerd and a local D1: create, four turns, a replayed turn, a stale turn refused, delete.
+This was run on 14 December 2026 against workerd and a fresh local D1 (both migrations): the full Chromium smoke test (`node solo/tests/ui-browser-check.mjs`, 23 checks), create, turns, replay, stale turn, checkpoint on rest, outside `/_lore/*` refused, delete.
 
 ## Tests
 
 ```sh
-node solo/data/build.mjs
+node solo/server/prepare-site.mjs
 for f in solo/tests/server-*-check.mjs; do node "$f"; done
+node solo/tests/ui-browser-check.mjs           # Nova's Chromium smoke test, with the local Worker running
 node solo/server/tools/eval-narrators.mjs      # mock baseline, offline
 ```
 
@@ -63,9 +67,13 @@ node solo/server/tools/eval-narrators.mjs      # mock baseline, offline
 | `server-api-check` | sign-in, invites, origin and body limits, idempotent creation, cross-user access, stale writes, replay, reused turn ids, concurrent turns, single reward, journal, export, reload on a fresh server, save limits, rate limit and daily quota |
 | `server-narrator-check` | contract, a hostile model, a broken model, an unreachable model, prompt injection (EN/ES), prompt budgets, no GM secret in any prompt, the provider adapter on a fake network, the paid-call switches |
 | `server-budget-check` | kill switch, global and per-player ceilings, concurrent reservations, settle once, expired holds, a live-mode turn on a fake provider refused before any call when money is gone, telemetry, no key leaks |
-| `server-alpha-e2e-check` | the Alpha 01 loop in English and Spanish, typed and chosen actions, save and reload |
+| `server-alpha-e2e-check` | the Alpha 01 loop in English and Spanish, typed and chosen actions, save and reload, no GM material in any response |
+| `server-checkpoint-check` | checkpoints at start, arrival, rest and quest; restore on defeat (exact state back, turns and versions go on, replay safe); tampered snapshots refused; consequences and permanent modes; saves without a snapshot |
+| `server-runtime-check` | the light index plus passages retrieves exactly what the full projection does; size; the real `worker.mjs`: `/_lore/*` refused from outside, passages read through ASSETS, development sign-in only on loopback, Google sessions and invites enforced |
+| `server-client-check` | the browser package: allowlisted files only, no lore files, server code, credentials or GM secret, strict CSP, same-origin fetches, no HTML injection paths |
+| `server-staging-check` | the staging config and all its refusals; a fresh database with paid calls off and no invites; admin commands validated |
 
-The same checks and a `wrangler deploy --dry-run` of this Worker run in GitHub Actions.
+The same checks, dry-run builds of the development and staging configs, and Nova's Chromium smoke test against a local Worker and D1 run in GitHub Actions.
 
 ## API
 
@@ -131,12 +139,25 @@ Response `200`:
 | `party`, `npcs` | Up to three companions; NPCs with `saveLocal`, `met`, place, `relationship { trust, respect, affection, grievances }` and up to 20 memories |
 | `factions`, `quests` | Standing −10…10 by public faction id; save-local quests with status, stage, log and `rewarded` |
 | `discovered`, `events`, `flags` | Public refs learned (atlas or rumour); save-local happenings; scenario flags |
-| `history` | Turn count, the last 12 turns, and a rolling summary (4,000 characters at most) |
-| `start`, `worldVersion`, `rulesVersion`, `schemaVersion`, `status` | |
+| `history` | Turn count, the last 12 turns, a rolling summary (4,000 characters at most), and `restores` (checkpoint returns) |
+| `checkpoint` | `{ turn, reason, placeId }` of the last safe snapshot; reason `start`, `arrival`, `rest` or `quest` |
+| `start`, `worldVersion`, `rulesVersion`, `schemaVersion`, `status` | `status` is `active`, `defeated` or `ended` |
 
 Every list has a hard limit (`LIMITS` in `state.mjs`). `migrateState` upgrades older schemas step by step; a newer save is refused.
 
-**Draft mechanics pending Nova** (all in `DRAFT`, `state.mjs`): maximum health `10 + 2 × endurance`; a starting purse of 60 Bits (6 Tides); conditions `bruised, exhausted, soaked, shaken, seasick, wounded`; recruitment at trust 2. In `engine.mjs`: 30 minutes between districts; rest until the first bell; defeat at 0 health (`permanent` ends the save, the other two modes come to at 1 health and exhausted; a real checkpoint restore is still to do). In `world.mjs`: which Price List sections a port of each kind sells (single fixed prices only).
+**Draft mechanics pending Nova** (all in `DRAFT`, `state.mjs`): maximum health `10 + 2 × endurance`; a starting purse of 60 Bits (6 Tides); conditions `bruised, exhausted, soaked, shaken, seasick, wounded`; recruitment at trust 2. In `engine.mjs`: 30 minutes between districts; rest until the first bell; defeat at 0 health; which moments make a checkpoint. In `world.mjs`: which Price List sections a port of each kind sells (single fixed prices only).
+
+## Defeat and checkpoints
+
+The character's defeat mode decides what happens at 0 health:
+
+| Mode | At defeat | Way on |
+| --- | --- | --- |
+| `checkpoint` | `status: defeated` | The only action is `restore`: the world returns exactly to the last checkpoint (place, time, purse, pack, health, quests, people and what they remember, standing, discoveries). The journal keeps the defeat; turn numbers and save versions keep counting. |
+| `consequences` | `status: defeated` | The only action is `recover`: 1 health, exhausted, eight hours later. |
+| `permanent` | `status: ended` | The save takes no more turns; it can still be read and exported. |
+
+A checkpoint is a full snapshot taken at the start, on arriving by passage, after a night at an inn and when a quest is completed, only while the character is up. It is written to `solo_saves.checkpoint_state` by the same statement that commits that turn, so it can never be half-written. A restore checks that the snapshot belongs to this save and character (anything else is `409 checkpoint_invalid`), takes no narrator proposals, and replays safely. A save without a snapshot falls back to `recover`. The save meta carries `checkpoint { version, reason, at }`; the turn response carries `checkpoint` and, on a restore, `restored { turn, reason, placeId }`.
 
 ## The engine and the narrator
 
@@ -188,16 +209,45 @@ The rules segment (about 580 tokens for interpret, 740 for narrate) is identical
 
 Model comparison: `MODEL-EVALUATION.md`.
 
-## Performance
+## Performance and the Free plan
 
-The bundled Worker is 7.1 MB (2.1 MB gzipped), almost all of it the public lore (5.3 MB of section text in two languages). In Node: parsing the lore about 27 ms, building the world index about 9 ms, retrieval under 1 ms per call. Under `wrangler dev` the first request took about 0.9 s and later turns 10 to 25 ms with the mock.
+The Worker bundle carries a light lore index (titles, summaries, facts, section titles and refs, places, passages and fares, prices, rumours, starts): **1.9 MB, 452 KB gzipped** (it was 7.1 MB and 2.1 MB). The section text of each entry is a separate file under `/_lore/<worldVersion>/` in the Worker's static assets; the Worker refuses outside requests for it and reads a file through its `ASSETS` binding only when a scene needs it, keeping up to 300 entries per isolate. Retrieval with the index and passages is checked to give exactly the same lore as the full projection.
 
-Cloudflare's published limits (checked 14 December 2026, [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)): Free allows a 3 MB Worker and 10 ms of CPU per request; Paid allows 10 MB and 30 seconds by default; startup is limited to 1 second on both. The bundle fits Free's size limit with little room, but the first request on a new isolate (index build plus a turn) can exceed 10 ms of CPU, so staging should run on Workers Paid. To stay on Free instead, keep the index in the bundle and serve passages from static assets or R2. Either way, it is Kafeii's decision; nothing has been bought.
+- **Startup:** the index is parsed and the world built at module load (about 30 to 40 ms in Node), which counts against the 1 second startup limit, not against a request.
+- **Per turn, warm:** about 1 to 3 ms of engine CPU in Node for a chosen or typed action (state load and validation, actions, retrieval, mock narration, new state and view). Name matching now uses a word n-gram index and section text is folded once and cached; the Panama date formatter is built once.
+- **Locally under `wrangler dev`:** first request about 0.6 s (a cold local start), later requests 10 to 25 ms of wall time with the mock.
 
-## Before any deployment (not authorized)
+Cloudflare's published limits (checked 14 December 2026, [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)): the Free plan allows a 3 MB Worker, 10 ms of CPU per request and 100,000 requests a day; startup is limited to 1 second. The solo Worker now fits the Free plan with room to spare. If Workers Logs ever show CPU-limit errors (error 1102), Workers Paid is the fallback, and that is Kafeii's decision.
 
-1. Kafeii approves the staging account, plan and origin.
-2. Create a D1 database for solo staging, write `wrangler.staging.json` outside Git (ignored), apply `migrations/`, insert invites.
-3. Register the staging callback on a Google OAuth client; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as Worker secrets.
-4. Keep `SOLO_AI_MODE=mock` until a provider, model, prices and budget are authorized; then set the key as a secret, the prices and `SOLO_GLOBAL_MONTHLY_MICROUSD`, and turn `ai_enabled` on.
-5. Build the allowlisted UI with `node solo/prepare-client.mjs`; keep the `ASSETS` binding to `.solo-build/client` and serve it from the same origin so cookies and `Origin` match. Verify invite-only access before staging.
+## Private staging: what Kafeii does
+
+Everything below is free on Cloudflare's and Google's free tiers, and nothing is deployed until step 6. The staging site plays only the mock narrator, with an AI budget of zero; only invited Google accounts can play.
+
+1. **Choose the staging address.** Use a subdomain of a domain whose DNS is on Cloudflare, attached as a Worker Custom Domain (for example `solo-staging.<your-domain>`). A `*.workers.dev` address also works for the Worker, but developers report that Google refuses `workers.dev` as an OAuth redirect domain, so plan on a custom domain.
+2. **Create the staging database** (signed in with `npx wrangler@4.92.0 login`):
+   `npx wrangler@4.92.0 d1 create kalvatar-solo-staging` and keep the `database_id` it prints.
+3. **Create a Google OAuth client just for staging** (not the Campaigns one). In Google Cloud's Google Auth Platform: audience External with publishing status **Testing**, and add each alpha player's Gmail as a test user (Google then lets only those accounts sign in, a second lock besides our invites). Create a client of type *Web application* with:
+   - Authorized JavaScript origin: `https://<staging address>`
+   - Authorized redirect URI: `https://<staging address>/auth/google/callback`
+4. **Write the config and build** from the repository root:
+   ```sh
+   SOLO_STAGING_ORIGIN=https://<staging address> SOLO_STAGING_D1_ID=<database_id> node solo/server/prepare-staging.mjs
+   node solo/server/prepare-site.mjs
+   ```
+   `prepare-staging.mjs` writes `solo/server/wrangler.staging.json` (ignored by Git) and refuses anything unsafe: http, a shared database, the development sign-in, a live narrator or an AI key.
+5. **Set up the database and secrets:**
+   ```sh
+   cd solo/server
+   npx wrangler@4.92.0 d1 migrations apply SOLO_DB --remote --config wrangler.staging.json
+   printf 'GOOGLE_CLIENT_ID=%s\nGOOGLE_CLIENT_SECRET=%s\n' '<client id>' '<client secret>' > .env.staging   # ignored by Git
+   ```
+6. **Deploy staging (Kafeii's go-ahead):**
+   `npx wrangler@4.92.0 deploy --config wrangler.staging.json --secrets-file .env.staging`
+   then delete `.env.staging`, or keep it outside the repository. Later deploys do not need the secrets file.
+7. **Invite players**, one email at a time (same emails as the Google test users):
+   `node solo/server/tools/staging-admin.mjs invite player@example.com` (also `revoke`, `invites`, `saves`, `usage`, `ai-status`, `ai-off`; add `--print` to see the command first).
+8. **Check before sharing the link:** an invited account reaches the save library; a non-invited Google account sees the invite notice; `staging-admin.mjs ai-status` shows `0`; the page says "Mock narrator".
+
+Optional extra lock: Cloudflare Access (Zero Trust, free for small teams) in front of the whole staging address, allowing only the alpha emails.
+
+Paid narration stays off: the staging config forces `SOLO_AI_MODE=mock` and `SOLO_GLOBAL_MONTHLY_MICROUSD=0`, the database starts with `ai_enabled = '0'`, and `staging-admin.mjs` has no command to turn it on. Turning it on later needs Kafeii's decision on provider, model, prices and budget (see Cost and `MODEL-EVALUATION.md`).

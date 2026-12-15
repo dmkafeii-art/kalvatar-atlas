@@ -3,11 +3,17 @@
 The solo game never reads `entries.json` or any other Atlas file directly. `build.mjs` copies an explicit allowlist of public fields into one projection, and the engine, the narrator and the player interface read only that.
 
 ```
-node solo/data/build.mjs          # writes .solo-build/lore.public.json (build output, not in Git)
+node solo/data/build.mjs          # writes, under .solo-build/ (not in Git):
+                                  #   lore.public.json   the full projection (tests and tools)
+                                  #   lore.index.json    the light index bundled into the Worker
+                                  #   passages/<worldVersion>/<id>.json   each entry's public section text
                                   # and solo/data/catalog.public.json (committed, small)
 node solo/data/build.mjs --check  # fails if the committed catalog is out of date
+node solo/server/prepare-site.mjs # also packages the client and the private passages for the Worker
 node solo/tests/server-lore-check.mjs
 ```
+
+The index and the passages hold the same public data as the full projection, split so the Worker stays small (`buildRuntime` in `build.mjs`; `server-runtime-check.mjs` proves retrieval is identical). The passages are served from the Worker's static assets under `/_lore/`, which the Worker refuses to outside requests.
 
 Rebuild after any change to entries, rumours, the calendar, `adventurers.json`, `frontier-map.js` or `data/*.json`.
 
