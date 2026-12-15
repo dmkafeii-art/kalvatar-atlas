@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** flexible short dock jobs, task bonuses and negotiated wages; bounded daily work ledger.
+
 - **Implemented in review branch — Nova:** engine-owned day labor and visible coin receipts; syntax/prompt checks passed, integration CI pending. Draft Commons shift availability; no arbitrary AI-created money.
 
 - **Implemented in review branch — Nova:** stable dialogue palette, optional validated per-quote speaker labels; 42 isolated checks passed, full CI pending.
