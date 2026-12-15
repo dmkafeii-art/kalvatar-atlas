@@ -25,10 +25,22 @@ function clearError(){$('error').hidden=true}
 function show(which){screen=which;$('lang').disabled=which==='game';for(const id of ['gate','library','creation','game'])$(id).hidden=id!==which;$('home').hidden=which==='gate'||which==='library';set('home',tr('Mis partidas','My saves'));window.scrollTo({top:0,behavior:'instant'})}
 function translate(){document.documentElement.lang=lang;for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=t(node.dataset.i18n);set('lang',lang==='es'?'EN':'ES');set('login',tr('Entrar con Google','Sign in with Google'));set('logout',tr('Cerrar sesión','Sign out'));set('home',tr('Mis partidas','My saves'))}
 function gate(message){show('gate');set('gateMessage',message)}
+function loginMessage(session, status){
+ if(session.signedIn)return tr('Tu cuenta no tiene acceso a la alpha.','Your account has not been invited.');
+ const messages={
+  failed:tr('Google no pudo completar la sesión (failed). No vuelvas a crear credenciales todavía.','Google could not complete sign-in (failed). Do not recreate credentials yet.'),
+  expired:tr('La sesión de inicio de Google expiró o no conservó la cookie (expired). Abre el RPG en Chrome y vuelve a intentarlo.','The Google sign-in session expired or lost its cookie (expired). Open the RPG in Chrome and try again.'),
+  unavailable:tr('El inicio de sesión no está disponible (unavailable). Revisa la configuración del servidor.','Sign-in is unavailable (unavailable). Check the server configuration.'),
+  cancelled:tr('Cancelaste el inicio de sesión (cancelled).','Sign-in was cancelled (cancelled).')
+ };
+ if(session.links?.configured===false)return tr('Google Login no está configurado en este despliegue. Revisa las variables secretas del Worker.','Google Login is not configured in this deployment. Check the Worker runtime secrets.');
+ if(Object.hasOwn(messages,status))return messages[status];
+ return tr('Inicia sesión para comprobar tu invitación.','Sign in to check your invitation.');
+}
 async function boot(){clearError();set('notice',tr('Conectando…','Connecting…'));show('gate');try{
  session=await api('session');const login=safeAuth(session.links?.signIn),logout=safeAuth(session.links?.signOut);$('login').hidden=!login;if(login)$('login').href=login;$('logout').hidden=!session.signedIn||!logout;if(logout)$('logout').href=logout;
  set('notice',session.narrator?.mode==='live'?tr('Narrador IA · Alpha','AI narrator · Alpha'):tr('Narrador simulado · Sin consumo de IA','Mock narrator · No AI usage'));
- if(!session.signedIn||!session.alpha){gate(!session.signedIn?tr('Inicia sesión para comprobar tu invitación.','Sign in to check your invitation.'):tr('Tu cuenta no tiene acceso a la alpha.','Your account has not been invited.'));return}
+ if(!session.signedIn||!session.alpha){gate(loginMessage(session,new URLSearchParams(location.search).get('atlas_auth')));return}
  const [c,s]=await Promise.all([fetch('/data/catalog.public.json?v=1',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('catalog');return r.json()}),api('starts')]);if(c.worldVersion!==s.worldVersion)throw new Error('world_version_mismatch');catalog=c;starts=s.starts||[];await library();
  }catch(e){set('notice','');gate(tr('El servidor de pruebas no está disponible.','The test server is unavailable.'));error(e)}}
 async function library(){clearError();if(busy)return;busy=true;try{const result=await api('saves');saves=result.saves||[];pending=null;reloadRequired=false;creationRequest=null;save=null;view=null;lastTurn=null;turns=[];show('library');renderLibrary()}catch(e){error(e)}finally{busy=false}}
