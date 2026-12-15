@@ -309,7 +309,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       const cur = await stmt('SELECT version FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
       return error(409, 'stale_version', { currentVersion: cur?.version ?? null });
     }
-    return json(200, { ...stored, replayed: false, view: engine.playerView(result.state) });
+    return json(200, { ...stored, replayed: false, view: engine.playerView(result.state), quotas: await budget.status(user.userId) });
   }
 
   // ---------------------------------------------------------------- routing
