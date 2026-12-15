@@ -745,6 +745,213 @@ window.AtlasDivinityData={
         "en": "Freedom versus legal bondage",
         "es": "Libertad frente a servidumbre legal"
       }
+    },
+    {
+      "a": "brakkundr-the-war-forge",
+      "b": "rhazgaul",
+      "status": "proposed",
+      "reason": {
+        "en": "War as forged discipline versus destruction without quarter",
+        "es": "Guerra como disciplina forjada frente a destrucción sin cuartel"
+      }
+    },
+    {
+      "a": "breath-that-wanders",
+      "b": "sleeping-giant",
+      "status": "proposed",
+      "reason": {
+        "en": "The moving sky and the enduring earth; complementary Aspects",
+        "es": "El cielo móvil y la tierra perdurable; Aspectos complementarios"
+      }
+    },
+    {
+      "a": "drowning-mother",
+      "b": "hunger-that-warms",
+      "status": "proposed",
+      "reason": {
+        "en": "Water and fire; complementary, not enemies",
+        "es": "Agua y fuego; complementarios, no enemigos"
+      }
+    },
+    {
+      "a": "green-fire",
+      "b": "quiet-door",
+      "status": "proposed",
+      "reason": {
+        "en": "Life and death in a shared cycle",
+        "es": "Vida y muerte en un ciclo compartido"
+      }
+    },
+    {
+      "a": "cael-the-vintner",
+      "b": "orphanos",
+      "status": "proposed",
+      "reason": {
+        "en": "Feasting shared versus appetite that cannot be satisfied",
+        "es": "Banquete compartido frente al apetito insaciable"
+      }
+    },
+    {
+      "a": "elcifer",
+      "b": "veriden-the-oathkeeper",
+      "status": "proposed",
+      "reason": {
+        "en": "Illusion and the honest oath",
+        "es": "Ilusión y juramento honesto"
+      }
+    },
+    {
+      "a": "eliol",
+      "b": "naxithe-the-dream-eater",
+      "status": "proposed",
+      "reason": {
+        "en": "Patient knowledge versus madness and weaponized fear",
+        "es": "Conocimiento paciente frente a locura y miedo usado como arma"
+      }
+    },
+    {
+      "a": "green-hunter",
+      "b": "abysm",
+      "status": "proposed",
+      "reason": {
+        "en": "The free hunt versus captivity and domination",
+        "es": "La caza libre frente al cautiverio y la dominación"
+      }
+    },
+    {
+      "a": "iliriel-the-perfect-form",
+      "b": "khadras",
+      "status": "proposed",
+      "reason": {
+        "en": "Perfection of art versus the joy and courage art inspires; not hostility",
+        "es": "Perfección artística frente a la alegría y el valor que inspira el arte; no hostilidad"
+      }
+    },
+    {
+      "a": "kessa-of-the-crossroads",
+      "b": "daelhir",
+      "status": "proposed",
+      "reason": {
+        "en": "The undecided road versus measured destiny",
+        "es": "El camino aún no elegido frente al destino medido"
+      }
+    },
+    {
+      "a": "lunia-the-lady-of-light",
+      "b": "asmodul",
+      "status": "proposed",
+      "reason": {
+        "en": "Cleansing corruption versus corruption inflicted deliberately",
+        "es": "Purificar la corrupción frente a infligirla deliberadamente"
+      }
+    },
+    {
+      "a": "pyraxis-the-unbowed-flame",
+      "b": "morthryn-the-pale-empress-of-air-and-ending",
+      "status": "proposed",
+      "reason": {
+        "en": "Summer fire versus winter silence; thematic seasonal contrast",
+        "es": "Fuego estival frente a silencio invernal; contraste estacional temático"
+      }
+    },
+    {
+      "a": "saelthar-the-cold-throne",
+      "b": "sevrin-the-chainbreaker",
+      "status": "proposed",
+      "reason": {
+        "en": "Inherited domination versus liberation",
+        "es": "Dominación heredada frente a liberación"
+      }
+    },
+    {
+      "a": "sword",
+      "b": "athuraz",
+      "status": "proposed",
+      "reason": {
+        "en": "War as a discipline versus ruin as a purpose",
+        "es": "Guerra como disciplina frente a ruina como propósito"
+      }
+    },
+    {
+      "a": "tholmar-the-star-wake",
+      "b": "mhavros",
+      "status": "proposed",
+      "reason": {
+        "en": "Safe return and the care of the drowned versus the hungry deep",
+        "es": "Regreso seguro y cuidado de los ahogados frente a las profundidades voraces"
+      }
+    },
+    {
+      "a": "vael-mournthorn-the-crimson-reaper-king",
+      "b": "aoifel-the-green-laugh",
+      "status": "proposed",
+      "reason": {
+        "en": "Autumn decline versus spring renewal; seasonal contrast",
+        "es": "Declive otoñal frente a renovación primaveral; contraste estacional"
+      }
+    },
+    {
+      "a": "veshanna-the-two-faced",
+      "b": "saelthar-the-cold-throne",
+      "status": "proposed",
+      "reason": {
+        "en": "Transformation versus immutable inherited station",
+        "es": "Transformación frente a rango heredado inmutable"
+      }
+    },
+    {
+      "a": "wanderlight-the-far-strider",
+      "b": "vautun-the-ledger-keeper",
+      "status": "proposed",
+      "reason": {
+        "en": "Discovery and open horizons versus bondage",
+        "es": "Descubrimiento y horizontes abiertos frente a servidumbre"
+      }
+    },
+    {
+      "a": "hask-the-red-hand",
+      "b": "abysm",
+      "status": "proposed",
+      "reason": {
+        "en": "Violent reprisal for the cornered versus domination; no worship of Hask",
+        "es": "Represalia violenta por los acorralados frente a dominación; Hask no tiene culto"
+      }
+    },
+    {
+      "a": "ysveragh",
+      "b": "ungoreth-the-hollow-hunger",
+      "status": "proposed",
+      "reason": {
+        "en": "Remembrance versus oblivion",
+        "es": "Memoria frente a olvido"
+      }
+    },
+    {
+      "a": "kyrrathul",
+      "b": "oorah",
+      "status": "proposed",
+      "reason": {
+        "en": "Individual daring versus collective survival; not enemies",
+        "es": "Osadía individual frente a supervivencia colectiva; no enemigos"
+      }
+    },
+    {
+      "a": "shaurrith",
+      "b": "azhvorrak",
+      "status": "proposed",
+      "reason": {
+        "en": "Diplomatic deceit versus uncompromising judgment",
+        "es": "Engaño diplomático frente a juicio inflexible"
+      }
+    },
+    {
+      "a": "wyrm-in-the-fold",
+      "b": "ungoreth-the-hollow-hunger",
+      "status": "proposed",
+      "reason": {
+        "en": "Recovery of the lost versus annihilation",
+        "es": "Recuperación de lo perdido frente a aniquilación"
+      }
     }
   ],
   "types": {
