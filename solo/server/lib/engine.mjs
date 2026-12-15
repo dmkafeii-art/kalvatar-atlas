@@ -510,6 +510,16 @@ export function createEngine({ world, scenarios = [] }) {
       next = structuredClone(state);
     }
     const notes = [];
+    // Explicit table-talk corrections can redirect the conversation, never move or meet anyone.
+    if (oocOnly) {
+      const fold = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const correction = fold(ctx.input.outOfCharacter.join(' ')).match(/(?:me referia a|me refiero a|hablaba con|le hablaba a|i meant|i was talking to|i am talking to|i'm talking to)\s+([^.!?,;]+)/);
+      if (correction) {
+        const words = correction[1].trim().split(/\s+/);
+        const candidates = npcsHere(next).filter(n => (n.met || n.status === 'companion') && [fold(textOf(n.name,lang)), fold(textOf(n.name,lang)).split(/\s+/)[0]].some(name => name && (correction[1].trim() === name || words[0] === name)));
+        if (candidates.length === 1) next.history.focus = candidates[0].id;
+      }
+    }
     applyEffects(next, effects, turn, scenario, notes);
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
