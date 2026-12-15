@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: Solo RPG alpha kickoff
+
+- `solo/ALPHA-01.md` defines a first-hour playable slice and parallel workstreams. Flare: branch from current `nova/solo-rpg` into `flare/solo-backend`, own safe public lore adapter and isolated mock/server work; Nova owns interface, authored content and pure rules. No billing or deployment authorized.
+- `solo/rules.mjs` exports draft attribute allocation, d20 checks with training/advantage/disadvantage and secure random roll helper. `solo/rules-check.mjs` is a dependency-free test. 827 assertions passed against same function bodies in JS isolate (all normal rolls and ordered two-die combinations); repository Node import, secure RNG environment and UI integration not run yet. No changes to production Atlas or Campaigns.
+
+
 ## 2026-12-14, Nova: solo RPG concept and vertical slice
 
 - Branch `nova/solo-rpg`: `solo/DESIGN.md` proposes the single-player rules, start selection, reactive companions, public-only lore adapter, private saves and secure AI narrator. All mechanics and save-local scenarios are proposals, not canon.
