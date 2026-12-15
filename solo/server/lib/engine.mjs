@@ -10,6 +10,7 @@ import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } f
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
+import { splitPlayerInput } from './narrator/prompt.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
@@ -373,7 +374,11 @@ export function createEngine({ world, scenarios = [] }) {
   function contextFor(state, action, offered, lore) {
     const lang = state.language, loc = here(state), place = world.entry(loc.placeId), site = loc.siteId ? world.siteOf(loc.placeId, loc.siteId) : null;
     const c = state.character;
+    const focus = npcsHere(state).find(n => n.id === state.history.focus && (n.met || n.status === 'companion'));
+    const input = splitPlayerInput(action.text || '');
     return {
+      input,
+      conversation: { focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
       localScene: livingScene(world,state,clockOf(state)),
       preferences: normalizeNarrative(state.preferences),
@@ -445,8 +450,11 @@ export function createEngine({ world, scenarios = [] }) {
     let selected = null, narratorCheck = null;
     const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,state,clockOf(state)), entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
+    const oocOnly = action.type === 'free' && ctx.input.oocOnly;
 
-    if (action.type === 'choice') {
+    if (oocOnly) {
+      // A player question is not an in-world action, even if a model proposes one.
+    } else if (action.type === 'choice') {
       selected = offered.find(a => a.id === action.choiceId) || null;
       if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
@@ -485,7 +493,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
 
     const effects = [...branch.effects];
-    const minutes = selected?.minutes ?? (narratorCheck ? 20 : 5);
+    const minutes = oocOnly ? 0 : (selected?.minutes ?? (narratorCheck ? 20 : 5));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }
@@ -503,7 +511,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const notes = [];
     applyEffects(next, effects, turn, scenario, notes);
-    if (!restoring) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
+    if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
     syncLiving(world,next,clockOf(next));
     // Narrate the decided result.
@@ -512,6 +520,7 @@ export function createEngine({ world, scenarios = [] }) {
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {
+        oocOnly, intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
         authored: branch.text ? textOf(branch.text, lang) : null,
@@ -524,7 +533,8 @@ export function createEngine({ world, scenarios = [] }) {
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
-    const soft = restoring ? [] : softEffects(next, nv.value.proposals, narrateCtx, check, record.rejected);
+    const soft = restoring || oocOnly ? [] : softEffects(next, nv.value.proposals, narrateCtx, check, record.rejected);
+    if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
     syncLiving(world,next,clockOf(next));
@@ -541,9 +551,19 @@ export function createEngine({ world, scenarios = [] }) {
     const takeCheckpoint = Boolean(reason) && !restoring && next.status === 'active' && next.health.current > 0;
     if (takeCheckpoint) next.checkpoint = { turn, reason, placeId: next.location.placeId };
 
-    const summaryLine = nv.value.summary || (selected ? textOf(selected.label, lang) : (action.text || '').slice(0, 120));
+    const present = npcsHere(next).filter(n => n.met || n.status === 'companion');
+    const canFocus = id => present.some(n => n.id === id);
+    if (restoring) next.history.focus = null;
+    else if (!oocOnly) {
+      const moved = JSON.stringify(state.location) !== JSON.stringify(next.location);
+      const previous = next.history.focus;
+      const spoken = nv.value.speaker;
+      const addressed = selected?.kind === 'talk' ? selected.npc : null;
+      next.history.focus = canFocus(spoken) ? spoken : canFocus(addressed) ? addressed : !moved && canFocus(previous) ? previous : null;
+    }
+    const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120));
     next.history.turns = turn;
-    next.history.recent.push({ turn, action: action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
+    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
       next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
@@ -565,9 +585,9 @@ export function createEngine({ world, scenarios = [] }) {
     const response = {
       turn,
       narration: nv.value.narration,
-      ...(nv.value.interlude === 'privacy' && !restoring && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
-      speaker: nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
-      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: 'free' },
+      ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
+      speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
+      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: oocOnly ? 'ooc' : 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
       delta: summarizeDelta(state, next),
       choices,
