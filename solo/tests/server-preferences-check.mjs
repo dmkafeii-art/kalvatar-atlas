@@ -20,7 +20,7 @@ const prop={narration:'The door closes.',interlude:'privacy',aftermath:'You meet
 ok(validateNarration(prop,{npcs:[],preferences:p}).value.interlude==='privacy','valid cue');
 ok(!validateNarration(prop,{npcs:[],preferences:{...p,romance:'off'}}).value.interlude,'off rejects cue');
 ok(!validateNarration(prop,{npcs:[],preferences:{...p,adultCharacter:false}}).value.interlude,'age gate rejects cue');
-const created=await A.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'en'});
+const created=await A.post('/api/solo/saves',{requestId:rid(),character:{...CHARACTER,deathMode:'checkpoint'},startId:'goldwind',language:'en'});
 ok(created.status===201&&created.body.view.preferences.rating==='pg13','default preferences');
 const id=created.body.save.id,path='/api/solo/saves/'+id;
 const settings=(c,expectedVersion,preferences,headers)=>c.post(path+'/preferences',{expectedVersion,preferences},headers);
@@ -43,4 +43,11 @@ const changed=await settings(A,2,{...p,romance:'off',narrator:'grim'});
 ok(changed.body.view.preferences.romance==='off','turn romance off midgame');
 const played=await A.post(path+'/turns',{turnId:rid('t'),expectedVersion:3,action:{type:'choice',choiceId:'look'}});
 ok(played.status===200&&played.body.view.history.turns===1&&played.body.view.preferences.narrator==='grim','next real turn retains preference');
+// Simulate defeat without spending extra turns; the existing start snapshot predates the settings changes.
+const row=db.sql.prepare('SELECT state FROM solo_saves WHERE id=?').get(id);
+const defeated=JSON.parse(row.state);defeated.status='defeated';defeated.health.current=0;
+db.sql.prepare("UPDATE solo_saves SET state=?,status='defeated' WHERE id=?").run(JSON.stringify(defeated),id);
+const restored=await A.post(path+'/turns',{turnId:rid('t'),expectedVersion:4,action:{type:'choice',choiceId:'restore'}});
+ok(restored.status===200&&restored.body.view.status==='active','restore remains playable');
+ok(restored.body.view.preferences.narrator==='grim'&&restored.body.view.preferences.romance==='off','checkpoint never restores outdated boundaries');
 console.log(counter.count+' Session Zero assertions passed');
