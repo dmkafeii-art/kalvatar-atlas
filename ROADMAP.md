@@ -1,5 +1,9 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova:** stable dialogue palette, optional validated per-quote speaker labels; 42 isolated checks passed, full CI pending.
+
+- **Implemented in review branch — Nova:** compact resource bars, admin cards, and quoted speech styling; 29 isolated UI checks passed, full CI and deploy pending.
+
 - **Implemented in review branch — Nova:** owner-only dashboard, player $0.50/$3 and owner $2/$10, individual caps and quota display; 17 isolated/SQL checks passed; full integration and Cloudflare activation pending.
 
 - **Implemented in review branch — Nova:** private backstory context and personal hooks; eight isolated prompt checks passed; full server/model QA and deployment pending.

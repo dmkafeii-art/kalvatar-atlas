@@ -46,6 +46,16 @@ ok(extractJSON('Sure! ```json\n{"a":{"b":"}"}}\n``` done') .a.b === '}', 'JSON p
 ok(extractJSON('no json') === null && extractJSON('{"a":') === null, 'no JSON, no object');
 ok(cleanText('a\u0007b\nc', 10) === 'ab\nc', 'control characters removed, newlines kept');
 
+// Optional presentation-only speech references use existing present NPC ids.
+const speechCtx={...ctx,npcs:[{id:'canon:emma-lindholm'},{id:'canon:andy-lodge-clerk'}]};
+const speechText='Sign "Lodge". “Welcome.” «¿Sí?»';
+const sv=validateNarration({narration:speechText,speech:[{index:1,npc:'canon:emma-lindholm'},{index:2,npc:'canon:andy-lodge-clerk'},{index:9,npc:'canon:emma-lindholm'},{index:0,npc:'absent'}]},speechCtx);
+ok(sv.value.narration===speechText&&sv.value.speech.length===2&&sv.value.speech[0].index===1,'speech tags reference complete quoted spans and present NPCs only');
+ok(sv.errors.filter(e=>e==='invalid speech attribution').length===2,'invalid index and absent speaker rejected');
+ok(validateNarration({narration:speechText,speech:[{index:1,npc:'canon:emma-lindholm'},{index:1,npc:'canon:andy-lodge-clerk'}]},speechCtx).value.speech.length===0,'conflicting duplicate attribution stays neutral');
+ok(validateNarration({narration:speechText,speech:[{index:1,npc:'canon:emma-lindholm'}]},{...speechCtx,resolution:{oocOnly:true}}).value.speech.length===0,'OOC speech tags ignored');
+ok(!('speech' in validateNarration({narration:speechText},speechCtx).value),'old narrator responses remain compatible');
+
 // ---------------------------------------------------------------- hostile narrator in the engine
 const hostile = {
   id: 'hostile', live: false,
@@ -92,6 +102,11 @@ Object.assign(fs.npcs['local:nell'], { met: true });
 fs.location.siteId = 'sentinel-docks';
 for (let i = 0; i < 5; i++) fs = (await E.playTurn({ state: fs, action: { type: 'choice', choiceId: 'talk:local:nell' }, narrator: flatterer, dice: diceRoller([10]) })).state;
 ok(fs.npcs['local:nell'].relationship.trust === 1, 'five chats in one day add one trust at most');
+const namedSpeaker={...flatterer,async narrate(){return {proposal:{narration:'Nell nods. “Of course.”',speaker:'local:nell',speech:[{index:0,npc:'local:nell'},{index:1,npc:'absent'}],proposals:[]},usage:{}}}};
+const speechTurn=await E.playTurn({state:fs,action:{type:'choice',choiceId:'talk:local:nell'},narrator:namedSpeaker,dice:diceRoller([10])});
+ok(speechTurn.response.speech.length===1&&speechTurn.response.speech[0].id==='local:nell'&&speechTurn.response.speech[0].name.en===fs.npcs['local:nell'].name.en,'validated speech carries known name into turn response without changing narration');
+ok(speechTurn.response.narration==='Nell nods. “Of course.”','presentation leaves narration intact');
+
 
 // A broken narrator: nothing changes and the save stays playable.
 const broken = { id: 'broken', live: false, async interpret() { return { proposal: 'I am not JSON', usage: {} }; }, async narrate() { return { proposal: { story: 'no narration field' }, usage: {} }; } };
