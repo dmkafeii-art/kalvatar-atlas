@@ -113,4 +113,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Done (branch) — Nova**: first draft pure attribute/check rules and alpha coordination; 827 assertions run in JS isolate, Node import and browser integration pending. Flare owns lore adapter and server integration. See `solo/ALPHA-01.md`.
 
-- **In progress — Nova**: approved title and alpha policy; integrate full attribute allocation, background, profession and configurable death preference in local character creator; use shared rules for checks.
+- **Done (branch; browser QA pending) — Nova**: approved title and alpha policy; local character creator v2 with custom ancestry/background/profession, 6 allocated attributes, training and configurable death preference; shared rules drive scripted checks. 1,269 assertions passed in JS isolate from fetched source. Exact calendar day, combat/death mechanics, authenticated alpha and full backend pending.
