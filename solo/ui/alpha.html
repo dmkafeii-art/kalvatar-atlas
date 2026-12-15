@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10272c"><title>Kalvatar: Tales of the Isles</title>
-<link rel="stylesheet" href="/ui/alpha.css?v=6">
-<script type="module" src="/ui/alpha.mjs?v=9"></script></head>
+<link rel="stylesheet" href="/ui/alpha.css?v=7">
+<script type="module" src="/ui/alpha.mjs?v=10"></script></head>
 <body>
-<header class="mast"><a class="brand" href="/"><span>KALVATAR</span><strong>Tales of the Isles</strong></a><div class="top-actions"><button id="lang" type="button">EN</button><button id="home" type="button" hidden></button><a id="logout" hidden></a></div></header>
+<header class="mast"><a class="brand" href="/"><span>KALVATAR</span><strong>Tales of the Isles</strong></a><div class="top-actions"><button id="lang" type="button">EN</button><button id="adminOpen" type="button" hidden></button><button id="home" type="button" hidden></button><a id="logout" hidden></a></div></header>
 <main id="main">
-<div id="notice" role="status"></div><div id="error" class="error" role="alert" hidden></div>
+<div id="notice" role="status"></div><div id="budgetMeter" class="budget-meter" hidden></div><section id="admin" class="panel" hidden><h1 id="adminTitle"></h1><div id="adminSummary"></div><form id="inviteForm"><label for="inviteEmail" id="inviteLabel"></label><input id="inviteEmail" type="email" maxlength="254" required><button id="inviteSubmit" type="submit" class="primary"></button></form><p id="inviteHint" class="muted"></p><div id="adminPlayers"></div><h2 id="adminGamesTitle"></h2><div id="adminGames"></div></section><div id="error" class="error" role="alert" hidden></div>
 <section id="gate" class="gate" hidden><div class="gate-copy"><p class="kicker" data-i18n="privateAlpha"></p><h1 data-i18n="welcome"></h1><p id="gateMessage"></p><a id="login" class="primary" hidden></a><button id="reconnect" data-i18n="retry"></button></div></section>
 <section id="library" hidden><div class="intro"><p class="kicker" data-i18n="privateAlpha"></p><h1 data-i18n="chronicles"></h1><p id="welcomeUser"></p><button class="primary" id="newGame" data-i18n="newGame"></button></div><h2 data-i18n="saves"></h2><div id="saveList" class="save-list"></div></section>
 <section id="creation" hidden><p class="kicker" data-i18n="origins"></p><h1 data-i18n="who"></h1><form id="createForm" class="creation-grid">
