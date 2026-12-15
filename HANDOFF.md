@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: connected Alpha 01 client
+
+- PR #28 merged into `nova/solo-rpg` (merge `0b15153`); Flare's backend CI run #116 succeeded. No merge into main and no staging deployment or paid AI calls. Prior offline prototype `solo/index.html` preserved.
+- `solo/ui/alpha.html`, `alpha.css`, `alpha.mjs` implement private alpha sign-in/invite status, save library, character creation (catalog origins, attributes, professions, death setting), server-authoritative choices and free text, dice and clock, party, NPC relations, inventory, quests, markets, districts, passages, journal pagination, export and deletion. Only Goldwind (status alpha) offered in UI. Save language is fixed once created; UI follows it. The UI never writes mechanics itself. Ambiguous turn failures retry with the same body/id; stale state forces reload. Uses textContent, same-origin API and safe asset/auth paths. Mock mode clearly labeled; checkpoint preference currently uses backend recovery, not restore.
+- `solo/prepare-client.mjs` builds `.solo-build/client` from explicit UI/module/catalog paths and validated public start artwork, no raw Atlas entries, secrets or server files. `solo/server/wrangler.jsonc` adds isolated ASSETS binding; README local instructions updated. This is local/dry-run config only.
+- Source checks: browser JS and packaging script syntax passed in isolate; 59 literal DOM references matched IDs; catalog start art path patterns validated. `solo/tests/ui-browser-check.mjs` and `atlas-checks.yml` add dependency-free Chromium CDP smoke against local D1 mock Worker (create, quest, dice, recruit, purchase, conditional voyage, reload, desktop/mobile widths). CI runs on solo branch push. Actual browser result pending; verify latest run before deployment.
+- Flare follow-up: review asset binding and local Chromium smoke, fix any server-side integration failures; prepare a staging-only, separate D1/Google OAuth invite setup with mock mode and zero spend. Evaluate slimmer lore bundle for Free CPU limit; do not buy Workers Paid, create paid API calls, or deploy public gameplay without Kafeii's approval. Implement real checkpoint restoration in a separate branch with tests (current UI warns); keep live model disabled. Coordinate before changing shared UI. Castia still blocked on canonical source; not an alpha blocker.
+- Goldwind quest/companions still use Flare's explicitly save-local placeholder fixture, so current alpha is a technical playtest, not final authored story. Future authored scenes should preserve existing tested IDs or update tests deliberately. `nova/solo-rpg` remains behind latest main; do not publish full branch via Pages.
+
+
 ## 2026-12-14, Flare: Tales of the Isles, Alpha 01 backend foundation
 
 Branch `flare/solo-backend` from `nova/solo-rpg` at `1716d8c`; PR against `nova/solo-rpg`. Nothing deployed, no paid call made, no Atlas entry, Campaigns file or production setting changed. Nova's files are untouched. Full detail: `solo/server/README.md`, `solo/data/README.md`, `solo/server/MODEL-EVALUATION.md`.
