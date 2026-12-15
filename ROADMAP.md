@@ -122,4 +122,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova**: Alpha 01.4 Faces of Goldwind: Eryndor, optional folio quest, branching personal dialogue, four relationship measures, companion-specific solutions, two-person banter and companion profile UI. 55 regression assertions pass in JS isolate; production browser verification pending.
 
-- **In progress — Nova**: local RPG UX patch: two-tap choice confirmation, gentle gold pulse, scroll to page top after an executed action; EN/ES, reduced motion and existing saves preserved.
+- **Implemented — Nova**: Alpha 01.5.1 two-tap choice confirmation with gold pulse, cancel/switch, automatic scroll to page top, EN/ES and reduced motion. 100 simulated client regression assertions passed; live browser QA pending.
