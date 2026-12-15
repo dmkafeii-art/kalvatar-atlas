@@ -1,0 +1,17 @@
+/* Divine catalogue: uses existing Atlas typography, cards and theme colors. */
+.divine-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:.65rem;margin-top:.75rem}
+.divine-filters label{min-width:0;display:grid;gap:.3rem}
+.divine-filters input,.divine-filters select{width:100%;min-width:0;box-sizing:border-box}
+.divine-catalogue{margin:1rem 0 2rem}
+.divine-catalogue details{border:1px solid currentColor;border-radius:6px;padding:1rem;margin:.65rem 0}
+.divine-catalogue summary{cursor:pointer;font-weight:600}
+.divine-catalogue h2{margin-top:1.6rem;font-size:1.35rem}
+.divine-catalogue .entry-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.divine-group .entry-card-copy{display:flex;flex-direction:column;height:100%;box-sizing:border-box;gap:.4rem}
+.divine-group .divine-members{line-height:1.7;overflow-wrap:anywhere}
+.divine-group button{margin-top:auto;align-self:flex-start}
+.divine-rivals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.6rem 1.5rem}
+.divine-rivals p{border-bottom:1px solid currentColor;padding:.5rem 0;overflow-wrap:anywhere}
+.divine-profile{margin:1.5rem 0 2rem;overflow-wrap:anywhere}
+.divine-profile .article-facts{position:static;margin:1rem 0}
+.divine-profile .section-title{flex-wrap:wrap}
