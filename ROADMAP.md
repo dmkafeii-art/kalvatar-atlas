@@ -109,3 +109,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: Tales of the Isles public sidebar teaser beneath search, bilingual, using existing Atlas art; standalone preview page, no private alpha access or game code. 14 static checks passed; full browser/deployment QA pending.
 
 - **Implemented — Nova**: standalone Spanish RPG playtest published as `tales-playtest.html`, direct bilingual Atlas sidebar CTA and landing download. 13 source checks passed; live Pages verification pending. No server, paid API or private alpha publication.
+
+- **Implemented — Nova**: narrative playtest 01.1, expanded opening, six district arrival/observation scenes with quest/companion context, fuller dialogue, success/failure, voyage, collapsible journal. 1,191 simulated before/after action comparisons preserve mechanics. Browser/deployment QA pending.
