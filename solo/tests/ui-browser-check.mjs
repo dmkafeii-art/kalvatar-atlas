@@ -34,16 +34,21 @@ try{
  await click('#create');await waitVisible('game');await waitIdle();
  check(await ev("document.querySelector('#hero').textContent==='UI Smoke'"),'character rendered');
  check(await ev("document.querySelector('#bits').textContent.includes('60')"),'starting purse');
+ check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.includes('Adventure begins')"),'initial checkpoint visible');
+ check(await ev("document.querySelector('#deathModeLabel').textContent.length>0"),'death preference visible');
+ check(await ev("document.querySelector('#lifeNotice').hidden && !document.querySelector('#freeForm').hidden"),'active adventure controls');
  await action('beat:oswin-ask');await action('move:sentinel-docks');await action('beat:satchel-search');
  check(await ev("!document.querySelector('#check').hidden"),'dice visible');
- await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
+ await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');check(await ev("document.querySelector('#checkpointText').textContent.includes('Quest completed')"),'quest checkpoint visible');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
  check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
+ check(await ev("!!document.querySelector('#party details')"),'companion memories visible');
  await action('buy:pl-6-1');check(await ev("document.querySelector('#inventory').textContent.includes('oilskin')"),'inventory shown');
  // Travel availability may vary with the canonical calendar; test travel when allowed.
  if(await ev("!!document.querySelector('[data-action-id=\"travel:duskmire-haven:deck\"]:not(:disabled)')")){await action('travel:duskmire-haven:deck');check(await ev("document.querySelector('#place').textContent.includes('Duskmire')"),'travel rendered')}
  const savedPlace=await ev("document.querySelector('#place').textContent"),savedBits=await ev("document.querySelector('#bits').textContent");
  await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();
  check(await ev("document.querySelector('#place').textContent")===savedPlace,'location persists');check(await ev("document.querySelector('#bits').textContent")===savedBits,'purse persists');
+ check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.length>0"),'checkpoint persists');
  await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'mobile width');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
