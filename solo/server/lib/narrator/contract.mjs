@@ -39,12 +39,27 @@ export function validateNarration(obj, ctx) {
   const errors = [];
   if (!isObj(obj)) return { ok: false, value: null, errors: ['not an object'] };
   if (typeof obj.narration !== 'string' || !obj.narration.trim()) return { ok: false, value: null, errors: ['missing narration'] };
-  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
+  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath', 'speech'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
   const value = { narration: cleanText(obj.narration, LIMITS.narration), speaker: null, choices: [], proposals: [], summary: '' };
   if (obj.narration.length > LIMITS.narration) errors.push('narration truncated');
   if (obj.speaker != null) {
     if (typeof obj.speaker === 'string' && ctx.npcs.some(n => n.id === obj.speaker)) value.speaker = obj.speaker;
     else errors.push('speaker not present');
+  }
+  // Optional attribution: index into complete quoted spans, in reading order (including labels).
+  // Never expose strangers' identities or attribute table talk to an NPC.
+  if (obj.speech != null) {
+    const quotes = [...value.narration.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)];
+    value.speech = [];
+    if (Array.isArray(obj.speech) && !ctx.resolution?.oocOnly && !ctx.input?.oocOnly) {
+      const seen = new Set(), duplicates = new Set();
+      for (const item of obj.speech.slice(0, 12)) {
+        if (!isObj(item) || !Number.isInteger(item.index) || item.index < 0 || item.index >= quotes.length || typeof item.npc !== 'string' || !ctx.npcs.some(n => n.id === item.npc)) { errors.push('invalid speech attribution'); continue; }
+        if (seen.has(item.index)) { duplicates.add(item.index); errors.push('duplicate speech attribution'); continue; }
+        seen.add(item.index); value.speech.push({ index: item.index, npc: item.npc });
+      }
+      value.speech = value.speech.filter(item => !duplicates.has(item.index));
+    } else if (!Array.isArray(obj.speech)) errors.push('speech is not a list');
   }
   if (Array.isArray(obj.choices)) {
     for (const c of obj.choices.slice(0, LIMITS.choices)) {
