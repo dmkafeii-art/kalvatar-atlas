@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: AI RPG entry from the public Atlas
+
+- Owner approved linking the existing invited online alpha from the public Atlas. The illustrated sidebar banner now opens `https://kalvatar-solo-staging.dm-kafeii.workers.dev/`, with a clearly separate free offline shortcut and bilingual information/download page. Landing offers both modes, explains Google login/invitation and independent saves. Existing approved artwork retained; CSS revision 3; offline playtest revision 016 unchanged. No secrets, auth, D1, model settings or server code changed on main.
+- 18 source checks passed (bilingual targets, language visibility, navigation placement, cache, separate saves, download, invite notice, markup and inline script syntax). Hosted endpoint was not accessible through the assistant's web tool; URL is the existing link used in conversation. Live Pages deployment and browser/OAuth verification pending. PR #44 DM improvements remain separate and not deployed; no claim of new Worker release. No Flare action needed for public links.
+
+
 ## 2026-12-15, Nova: Alpha 01.6 — A Living World, daily-life pass
 
 - Owner asked for mundane random starting gear, trinkets, sex selection, discard, ordinary daily activity and roughly 30 decisions per day. New local characters choose sex (male/female/intersex/unspecified, cosmetic), start with dagger equipped, oilskin pack, travel clothes, flask, randomized boots/sandals and one of six trinkets, one profession-specific mundane item, two daily rations. Existing characters retain their belongings and unspecified sex; no retroactive reroll or gift. Food is a quantity, bought at Atlas 2 Bits/day; eat, wash, dry wet clothing, sit, wait an hour, sleep eight hours. Food/rest are descriptive statuses, not damage or combat penalties. Normal narrative decisions have 25-minute minimum, movement 30, work 180, short combat and ambient actions keep their own times. Clock shows exact time, named watches, calendar rollover including Still Days; starting date unchanged. Daily decision counter resets at midnight. Thirty half-hour decisions represent 15 hours; not a hard turn limit.
