@@ -106,4 +106,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - Game Master secrets inside the public data (`CANON.md`, open questions).
 - Which entry each of the seven shared names should link to.
 - Munitorum's canonical home is now Dominatus, by Kafeii's instruction. Keep this old copy as a fallback until the migration is verified; do not develop it here.
-- **In progress — Nova**: Tales of the Isles public sidebar teaser beneath search, bilingual, using existing Atlas art; no private alpha access or game code published.
+- **Implemented — Nova**: Tales of the Isles public sidebar teaser beneath search, bilingual, using existing Atlas art; standalone preview page, no private alpha access or game code. 14 static checks passed; full browser/deployment QA pending.
