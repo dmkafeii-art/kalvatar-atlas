@@ -16,7 +16,7 @@ const s = fresh();
 ok(s.schemaVersion === STATE_SCHEMA_VERSION && s.worldVersion === W.worldVersion, 'versions recorded');
 ok(s.location.placeId === 'goldwind' && s.location.siteId === 'sovereign-harbor', 'Goldwind start at the Sovereign Harbor');
 ok(s.health.max === DRAFT.maxHealth(CHARACTER.attributes) && s.health.current === s.health.max, 'draft health from endurance');
-ok(s.purse.bits === DRAFT.startingPurseBits && s.inventory.length === 0, 'draft purse, empty pack');
+ok(s.purse.bits === DRAFT.startingPurseBits && s.inventory.length === 6 && s.inventory.find(i=>i.id==='gear:rations')?.qty===2, 'draft purse and six starting gear stacks');
 ok(Object.values(s.npcs).every(n => n.saveLocal && !n.met && n.entry === null), 'scenario people are save-local and unmet');
 ok(s.time.epoch.year === 175 && s.time.epoch.ordinal === 348, 'epoch is the Atlas date at creation');
 ok(JSON.stringify(validateState(JSON.parse(JSON.stringify(s)), W)) === JSON.stringify(s), 'JSON round trip');
