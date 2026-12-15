@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: paid day labor and purse receipts
+
+- Owner reports two roleplayed jobs without pay. Engine previously only credited predefined quest rewards; narrator cannot create money. Public jobs-and-wages and harbor-and-road-work establish 3–4 Bits/day unskilled and 5 Bits plus meal for day-hire porter. First draft save-local job slots at Goldwind Commons/Lower Harbor: labor 3, porter 5, 8 hours, start 06:00–10:00, one shift per story day, not exhausted. Scheduling and job availability are draft mechanics, not canon. Meal is narrative (no hunger mechanic). Wage credited in authoritative engine before narration, validated against day and purse cap. Optional lastWorkDay preserves legacy saves; checkpoint restores its snapshot normally. No retroactive payment or generic AI-generated money. Explicit work actions shown in bilingual UI, narrator guided to select only actual work acceptance and never claim unsupported payment. Receipts show net confirmed purse changes and journal entries, excluding checkpoint restoration. No new paid calls or dependencies.
+- PR #47 dialogue/resource polish passed full CI and merged into nova/solo-rpg (def08f80d4de85e5962f21e85ce5610f90454175); live Worker rollout unverified. This separate branch nova/solo-paid-work adds full regression test for wage, location, schedule, natural text, OOC, arbitrary model money and API replay. Changed modules syntax-checked, both system prompts within existing budgets; new integration tests not yet run. CSS/JS versions 10/13. Future: skilled jobs and negotiated save-local contracts, task-based payments, deferred pay/debt ledger. No arbitrary prior save adjustment.
+
+
 ## 2026-12-15, Nova: NPC dialogue signatures
 
 - Owner approved identity-based color accents. Added seven muted, contrast-preserving tones and explicit UI-only signatures: Emma teal, Andy amber, Avalan wine, Lucy violet, Brag copper, Oswin blue, Nell slate. Other identified IDs use a deterministic hash; unknown speakers stay gold/neutral. Colors are visual identity, not alignment, sex, emotions, faction revelations or hidden relationships. Same signature on speaker card and attributed quote; labels provide non-color identification.
