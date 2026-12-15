@@ -10,6 +10,7 @@
 //   GET    /api/solo/saves/:id/turns         journal of committed turns (?before=<version>&limit=<n>)
 //   GET    /api/solo/saves/:id/export        everything the player may see, as a download
 //   POST   /api/solo/saves/:id/turns         { turnId, expectedVersion, action: { type: 'choice', choiceId } | { type: 'free', text } }
+import { normalizeNarrative } from '../../character.mjs';
 import { TurnError } from './engine.mjs';
 import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
@@ -20,7 +21,7 @@ const MAX_BODY = 16 * 1024;
 const LEASE_SECONDS = 90;
 const MAX_ACTION_TEXT = 500;
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -76,7 +77,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if (existing) return json(200, { save: meta(existing), view: engine.playerView(JSON.parse(existing.state)), replayed: true });
     let state;
     try {
-      state = engine.createState({ characterInput: body.character, origin: body.origin || {}, startId: body.startId, language: body.language, epoch: epochAt(new Date(now())) });
+      state = engine.createState({ characterInput: body.character, preferences: body.preferences, origin: body.origin || {}, startId: body.startId, language: body.language, epoch: epochAt(new Date(now())) });
     } catch (e) {
       if (e instanceof TurnError) return error(e.status, e.code);
       return error(422, 'invalid_character', { detail: String(e.message).slice(0, 160) });
@@ -106,6 +107,22 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const s = await loadSave(id, user.userId);
     if (!s) return error(404, 'not_found');
     return json(200, { save: meta(s.row), view: engine.playerView(s.state) });
+  }
+
+  // Preferences are an owner-only, versioned write: no turn, no narrator call, no charge.
+  async function updatePreferences(request,id,user) {
+    const body=await readBody(request);
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!body.preferences)return error(400,'invalid_preferences');
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    try{s.state.preferences=normalizeNarrative(body.preferences)}catch{return error(422,'invalid_preferences')}
+    const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
+       WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
+      JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
+    if(!changed.meta.changes)return error(409,'stale_version');
+    const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
   }
 
   async function deleteSave(request, id, user) {
@@ -281,6 +298,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         const [, id, sub] = m;
         if (!sub && method === 'GET') return await getSave(id, user);
         if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
+        if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);
         if (sub === '/turns' && method === 'POST') return await playTurn(request, id, user);
         if (sub === '/turns' && method === 'GET') return await listTurns(url, id, user);
         if (sub === '/export' && method === 'GET') return await exportSave(id, user);
