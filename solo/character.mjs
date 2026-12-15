@@ -72,7 +72,7 @@ export const NARRATIVE_OPTIONS=Object.freeze({
 });
 export const NARRATIVE_TOPICS=Object.freeze({language:['Lenguaje vulgar','Strong language'],alcohol:['Alcohol y tabernas','Alcohol and taverns'],horror:['Horror psicológico','Psychological horror'],tragedy:['Muerte y tragedia','Death and tragedy'],complexity:['Dilemas morales','Moral dilemmas'],npcRomance:['Iniciativa romántica de NPC adultos','Romantic initiative from adult NPCs']});
 export function narrativePreset(rating='pg13'){
- if(!Object.hasOwn(NARRATIVE_OPTIONS.rating,rating))throw new TypeError('Invalid rating');
+ if(typeof rating!=='string'||!Object.hasOwn(NARRATIVE_OPTIONS.rating,rating))throw new TypeError('Invalid rating');
  return {rating,romance:rating==='pg'?'off':rating==='mature'?'private':'light',violence:rating==='pg'?'light':rating==='mature'?'intense':'standard',narrator:'classic',interlude:'auto',adultPlayer:false,adultCharacter:false,topics:{language:rating==='mature',alcohol:rating!=='pg',horror:rating==='mature',tragedy:rating!=='pg',complexity:rating!=='pg',npcRomance:false}};
 }
 export function normalizeNarrative(input){
@@ -80,7 +80,7 @@ export function normalizeNarrative(input){
  if(!input||typeof input!=='object'||Array.isArray(input))throw new TypeError('Invalid narrative preferences');
  const p=narrativePreset(input.rating??'pg13');
  for(const [key,options] of Object.entries(NARRATIVE_OPTIONS)){
-  const value=input[key]??p[key];if(!Object.hasOwn(options,value))throw new TypeError('Invalid narrative '+key);p[key]=value;
+  const value=input[key]??p[key];if(typeof value!=='string'||!Object.hasOwn(options,value))throw new TypeError('Invalid narrative '+key);p[key]=value;
  }
  for(const key of ['adultPlayer','adultCharacter']){if(input[key]!==undefined&&typeof input[key]!=='boolean')throw new TypeError('Invalid adult confirmation');p[key]=input[key]===true}
  if(input.topics!==undefined&&(!input.topics||typeof input.topics!=='object'||Array.isArray(input.topics)))throw new TypeError('Invalid topics');
