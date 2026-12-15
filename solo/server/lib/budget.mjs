@@ -12,8 +12,8 @@ export const HOLD_TTL = 10 * 60;
 
 export const DEFAULT_LIMITS = Object.freeze({
   globalMonthlyMicro: 0,          // no paid traffic until the owner sets a budget
-  userDailyMicro: 200_000,        // USD 0.20 per player per day
-  userMonthlyMicro: 2_000_000,    // USD 2 per player per month
+  userDailyMicro: 500_000,        // USD 0.50 per player per day
+  userMonthlyMicro: 3_000_000,    // USD 3 per player per month
   userDailyTurns: 150,
   userTurnsPerMinute: 8,
   savesPerUser: 10,
@@ -32,12 +32,25 @@ export function limitsFrom(env = {}) {
   };
 }
 
-export function createBudget({ db, limits, now = () => Date.now() }) {
+export const OWNER_LIMITS = Object.freeze({dailyMicro: 2_000_000, monthlyMicro: 10_000_000});
+export const normalizeEmail = value => typeof value === 'string' && value.trim().length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? value.trim().toLowerCase() : '';
+export const isOwner = (user, ownerEmail) => Boolean(normalizeEmail(ownerEmail) && normalizeEmail(user?.email) === normalizeEmail(ownerEmail));
+export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now() }) {
+  ownerEmail = normalizeEmail(ownerEmail);
   const stmt = (sql, ...args) => db.prepare(sql).bind(...args);
   const seconds = () => Math.floor(now() / 1000);
   const day = () => new Date(now()).toISOString().slice(0, 10);
   const month = () => new Date(now()).toISOString().slice(0, 7);
   const scopes = userId => ({ global: `global:${month()}`, userDay: `user:${userId}:${day()}`, userMonth: `user:${userId}:${month()}` });
+
+  // Read budget overrides inside the reservation SQL transaction, not from the browser.
+  const personalCeiling = period => `COALESCE(
+    (SELECT CAST(value AS INTEGER) FROM solo_settings WHERE key = 'budget.${period}:' || (SELECT lower(email) FROM users WHERE id = ?)),
+    CASE WHEN ? != '' AND (SELECT lower(email) FROM users WHERE id = ?) = ? THEN ? ELSE ? END)`;
+  const ceilingArgs = (userId, period) => [userId, ownerEmail, userId, ownerEmail, period === 'daily' ? OWNER_LIMITS.dailyMicro : OWNER_LIMITS.monthlyMicro, period === 'daily' ? limits.userDailyMicro : limits.userMonthlyMicro];
+  async function personalLimits(userId) {
+    return await stmt(`SELECT ${personalCeiling('daily')} AS dailyMicro, ${personalCeiling('monthly')} AS monthlyMicro`, ...ceilingArgs(userId,'daily'), ...ceilingArgs(userId,'monthly')).first();
+  }
 
   // Counts one turn against the per-minute window, then the daily quota. A refused quota gives the minute back.
   async function admitTurn(userId) {
@@ -64,7 +77,7 @@ export function createBudget({ db, limits, now = () => Date.now() }) {
     if (!Number.isInteger(amountMicro) || amountMicro <= 0) throw new TypeError('Invalid reservation amount');
     await expireHolds();
     const s = scopes(userId), id = crypto.randomUUID(), t = seconds();
-    const headroom = '(SELECT COALESCE((SELECT held + spent FROM solo_budget WHERE scope = ?), 0)) + ? <= ?';
+    const headroom = '(SELECT COALESCE((SELECT held + spent FROM solo_budget WHERE scope = ?), 0)) + ? <= '
     const [, , , inserted] = await db.batch([
       stmt('INSERT INTO solo_budget (scope, held, spent) VALUES (?, 0, 0) ON CONFLICT(scope) DO NOTHING', s.global),
       stmt('INSERT INTO solo_budget (scope, held, spent) VALUES (?, 0, 0) ON CONFLICT(scope) DO NOTHING', s.userDay),
@@ -72,9 +85,9 @@ export function createBudget({ db, limits, now = () => Date.now() }) {
       stmt(`INSERT INTO solo_reservations (id, user_id, save_id, turn_id, scopes, amount, actual, status, created_at)
             SELECT ?, ?, ?, ?, ?, ?, NULL, 'held', ?
             WHERE (SELECT value FROM solo_settings WHERE key = 'ai_enabled') = '1'
-              AND ${headroom} AND ${headroom} AND ${headroom}`,
+              AND ${headroom}? AND ${headroom}${personalCeiling('daily')} AND ${headroom}${personalCeiling('monthly')}`,
       id, userId, saveId, turnId, JSON.stringify([s.global, s.userDay, s.userMonth]), amountMicro, t,
-      s.global, amountMicro, limits.globalMonthlyMicro, s.userDay, amountMicro, limits.userDailyMicro, s.userMonth, amountMicro, limits.userMonthlyMicro),
+      s.global, amountMicro, limits.globalMonthlyMicro, s.userDay, amountMicro, ...ceilingArgs(userId,'daily'), s.userMonth, amountMicro, ...ceilingArgs(userId,'monthly')),
       stmt(`UPDATE solo_budget SET held = held + ? WHERE scope IN (?, ?, ?)
             AND EXISTS (SELECT 1 FROM solo_reservations WHERE id = ? AND status = 'held')`, amountMicro, s.global, s.userDay, s.userMonth, id),
     ]);
@@ -83,7 +96,9 @@ export function createBudget({ db, limits, now = () => Date.now() }) {
     if (!enabled) return { ok: false, code: 'ai_disabled' };
     const g = await stmt('SELECT held + spent AS used FROM solo_budget WHERE scope = ?', s.global).first();
     if ((g?.used || 0) + amountMicro > limits.globalMonthlyMicro) return { ok: false, code: 'global_budget_exhausted' };
-    return { ok: false, code: 'user_budget_exhausted' };
+    const caps = await personalLimits(userId);
+    const daily = await stmt('SELECT held + spent AS used FROM solo_budget WHERE scope = ?', s.userDay).first();
+    return { ok: false, code: 'user_budget_exhausted', period: (daily?.used || 0) + amountMicro > caps.dailyMicro ? 'daily' : 'monthly' };
   }
 
   // Exactly once: the budget rows move only while the reservation is still held.
@@ -115,10 +130,14 @@ export function createBudget({ db, limits, now = () => Date.now() }) {
     const rows = (await stmt('SELECT scope, held, spent FROM solo_budget WHERE scope IN (?, ?, ?)', s.global, s.userDay, s.userMonth).all()).results || [];
     const get = k => rows.find(r => r.scope === s[k]) || { held: 0, spent: 0 };
     const turns = await stmt('SELECT count FROM solo_rate WHERE key = ?', `turn-day:${userId}:${day()}`).first();
+    const caps = await personalLimits(userId);
     return {
+      heldTodayMicro: get('userDay').held, heldMonthMicro: get('userMonth').held,
+      globalRemainingMicro: Math.max(0, limits.globalMonthlyMicro - get('global').held - get('global').spent),
+      dayResetsAt: new Date(Date.parse(day()+'T00:00:00Z')+86400000).toISOString(),
       turnsToday: turns?.count || 0, dailyTurns: limits.userDailyTurns,
-      spentTodayMicro: get('userDay').spent, dailyMicro: limits.userDailyMicro,
-      spentMonthMicro: get('userMonth').spent, monthlyMicro: limits.userMonthlyMicro,
+      spentTodayMicro: get('userDay').spent, dailyMicro: caps.dailyMicro,
+      spentMonthMicro: get('userMonth').spent, monthlyMicro: caps.monthlyMicro,
     };
   }
 
