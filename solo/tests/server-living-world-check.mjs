@@ -53,4 +53,7 @@ ok(show.view.localScene.karnivool.attended&&!show.view.actions.some(a=>a.id==='k
 ok(show.view.npcs['canon:emma-lindholm'].status==='away','known NPC remains in journal, not current scene');
 const reload=await A.get(path);
 ok(reload.body.view.localScene.karnivool.attended&&reload.body.view.npcs['canon:emma-lindholm'].met,'attendance and meeting survive reload');
+const theater=fresh();theater.location.siteId='veil-of-shadows';theater.time.elapsedMinutes=600;syncLiving(W,theater,clockAt(epoch,600));
+ok(E.affordances(theater).some(a=>a.id==='veil:show'),'the Veil performs after evening bell');
+const gold=await W.sectionsOf('goldwind');ok(gold.some(section=>section.text.en.includes('the cliffs beside the cataract')&&section.text.es.includes('acantilados')),'public table rows available as bilingual lore');
 console.log(counter.count+' Living World assertions passed');
