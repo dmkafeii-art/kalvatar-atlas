@@ -63,7 +63,7 @@ let googleClaims;
 const auth = createGoogleAuth(env, async (endpoint, { body, method, redirect }) => {
   assert.equal(endpoint, 'https://oauth2.googleapis.com/token');
   assert.equal(method, 'POST');
-  assert.equal(redirect, 'error');
+  assert.equal(redirect, 'manual'); // fail closed on non-2xx; never follow redirects
   assert.equal(body.get('client_id'), env.GOOGLE_CLIENT_ID);
   assert.equal(body.get('redirect_uri'), authorize.searchParams.get('redirect_uri'));
   const pkce = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body.get('code_verifier')));
