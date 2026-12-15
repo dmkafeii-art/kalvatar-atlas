@@ -61,3 +61,50 @@ export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD2
   const attribute=SKILLS[skill].attribute;
   return {...resolveCheck({attribute:c.attributes[attribute],trained:c.trained.includes(skill),dc,mode,rollD20}),skill,attribute};
 }
+
+
+export const NARRATIVE_OPTIONS=Object.freeze({
+ rating:{pg:['PG · Ligero','PG · Light'],pg13:['PG-13 · Aventura','PG-13 · Adventure'],mature:['Adulto · Fantasía oscura (18+)','Mature · Dark fantasy (18+)']},
+ romance:{off:['Desactivado','Off'],light:['Romance ligero','Light romance'],private:['Romance adulto discreto','Adult romance, off-screen']},
+ violence:{off:['Evitar combate narrado','Avoid narrated combat'],light:['Ligera','Light'],standard:['Fantasía tradicional','Standard fantasy'],intense:['Intensa, no gráfica','Intense, non-graphic']},
+ narrator:{classic:['El Cronista','The Chronicler'],cinematic:['El Cinematógrafo','The Cinematographer'],witty:['El Bardo','The Bard'],grim:['El Testigo Sombrío','The Grim Witness'],poetic:['El Poeta','The Poet']},
+ interlude:{auto:['Según el narrador','Match narrator'],serious:['Discreto y romántico','Discreet and romantic'],witty:['Pícaro y gracioso','Playful and witty']}
+});
+export const NARRATIVE_TOPICS=Object.freeze({language:['Lenguaje vulgar','Strong language'],alcohol:['Alcohol y tabernas','Alcohol and taverns'],horror:['Horror psicológico','Psychological horror'],tragedy:['Muerte y tragedia','Death and tragedy'],complexity:['Dilemas morales','Moral dilemmas'],npcRomance:['Iniciativa romántica de NPC adultos','Romantic initiative from adult NPCs']});
+export function narrativePreset(rating='pg13'){
+ if(!Object.hasOwn(NARRATIVE_OPTIONS.rating,rating))throw new TypeError('Invalid rating');
+ return {rating,romance:rating==='pg'?'off':rating==='mature'?'private':'light',violence:rating==='pg'?'light':rating==='mature'?'intense':'standard',narrator:'classic',interlude:'auto',adultPlayer:false,adultCharacter:false,topics:{language:rating==='mature',alcohol:rating!=='pg',horror:rating==='mature',tragedy:rating!=='pg',complexity:rating!=='pg',npcRomance:false}};
+}
+export function normalizeNarrative(input){
+ if(input===undefined)return narrativePreset();
+ if(!input||typeof input!=='object'||Array.isArray(input))throw new TypeError('Invalid narrative preferences');
+ const p=narrativePreset(input.rating??'pg13');
+ for(const [key,options] of Object.entries(NARRATIVE_OPTIONS)){
+  const value=input[key]??p[key];if(!Object.hasOwn(options,value))throw new TypeError('Invalid narrative '+key);p[key]=value;
+ }
+ for(const key of ['adultPlayer','adultCharacter']){if(input[key]!==undefined&&typeof input[key]!=='boolean')throw new TypeError('Invalid adult confirmation');p[key]=input[key]===true}
+ if(input.topics!==undefined&&(!input.topics||typeof input.topics!=='object'||Array.isArray(input.topics)))throw new TypeError('Invalid topics');
+ for(const key of Object.keys(NARRATIVE_TOPICS)){const value=input.topics?.[key];if(value!==undefined&&typeof value!=='boolean')throw new TypeError('Invalid topic');if(value!==undefined)p.topics[key]=value}
+ if(p.rating==='mature'&&!p.adultPlayer)p.rating='pg13';
+ if(p.romance==='private'&&!(p.rating==='mature'&&p.adultPlayer&&p.adultCharacter))p.romance='light';
+ if(p.rating!=='mature'&&p.violence==='intense')p.violence='standard';
+ if(p.rating==='pg'){if(p.romance==='private')p.romance='light';if(p.violence==='standard')p.violence='light';p.topics.language=false;p.topics.horror=false;}
+ if(p.romance==='off')p.topics.npcRomance=false;
+ return p;
+}
+export function privacyInterlude(p,turn,lang='en'){
+ p=normalizeNarrative(p);if(p.romance!=='private')return null;
+ const witty=p.interlude==='witty'||(p.interlude==='auto'&&p.narrator==='witty');
+ const pool=witty?[
+ ['Hay cosas que no pertenecen al Atlas.','Some things are not meant for the Atlas.'],
+ ['Hasta los dioses saben cuándo mirar hacia otro lado.','Even the gods know when to look away.'],
+ ['El bardo tendrá que improvisar esta parte.','The bards will have to improvise this part.'],
+ ['El narrador encuentra el techo fascinante.','The narrator suddenly finds the ceiling fascinating.'],
+ ['Por una vez, el mundo puede esperar.','For once, the world can wait.']
+ ]:[
+ ['Por un momento, el mundo les pertenece.','For a moment, the world belongs to them.'],
+ ['El resto de esta historia les pertenece.','The rest of this story is theirs.'],
+ ['La noche guarda sus propios secretos.','The night keeps its own secrets.']
+ ];
+ return pool[Math.abs(Math.trunc(turn)||0)%pool.length][lang==='es'?0:1];
+}
