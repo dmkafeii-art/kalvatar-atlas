@@ -125,3 +125,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: Alpha 01.5.1 two-tap choice confirmation with gold pulse, cancel/switch, automatic scroll to page top, EN/ES and reduced motion. 100 simulated client regression assertions passed; live browser QA pending.
 
 - **Implemented — Nova**: Alpha 01.5.2 contextual movement encounters; seven initial events plus basket spill follow-up, day/night/terrain filters, cooldown, no repeats per timeline, skill/equipment options, saved pending encounter. 128 simulated regression assertions passed; browser QA pending.
+
+- **Implemented — Nova**: Alpha 01.6 A Living World (first daily-life pass): randomized starting possessions, sex selection, two-tap discard, food/rest status, rations, everyday actions, elapsed time and calendar. 156 simulated regression assertions pass; browser QA pending.
