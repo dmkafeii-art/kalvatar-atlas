@@ -17,6 +17,13 @@ const ctxOf = async (state, action) => E.contextFor(state, action, E.affordances
 
 // ---------------------------------------------------------------- contract
 const ctx = await ctxOf(baseState(), { type: 'free', text: 'look' });
+ok(ctx.character.appearance === CHARACTER.appearance && ctx.character.pronouns === CHARACTER.pronouns, 'visible appearance and pronouns are carried into narrator');
+const socialState = E.createState({characterInput:{...CHARACTER,ancestry:'Warforged'},origin:{people:'warforged'},startId:'goldwind',language:'en',epoch:epochAt(new Date('2026-12-14T15:00:00Z'))});
+const socialCtx = await ctxOf(socialState,{type:'free',text:'look'});
+ok(socialCtx.character.socialContext.familiarity === 'rare' && socialCtx.character.socialContext.people.id === 'warforged','regional familiarity uses published generator weights');
+ok(ctx.character.socialContext.familiarity === 'unknown','unmapped ancestry is not assigned a rarity');
+const socialPrompt = JSON.parse(buildPrompt('interpret',socialCtx).turn).state;
+ok(socialPrompt.character.appearance === CHARACTER.appearance && socialPrompt.character.socialContext.familiarity === 'rare','appearance and familiarity survive prompt construction');
 ok(!validateInterpretation(null, ctx).ok && !validateInterpretation([1], ctx).ok && !validateInterpretation('x', ctx).ok, 'interpretation must be an object');
 let v = validateInterpretation({ affordance: 'travel:castia:deck', intent: 'go', check: null }, ctx);
 ok(v.ok && v.value.affordance === null && v.errors.includes('affordance not offered'), 'unoffered action dropped');
