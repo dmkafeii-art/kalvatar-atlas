@@ -106,5 +106,12 @@ export function privacyInterlude(p,turn,lang='en'){
  ['El resto de esta historia les pertenece.','The rest of this story is theirs.'],
  ['La noche guarda sus propios secretos.','The night keeps its own secrets.']
  ];
- return pool[Math.abs(Math.trunc(turn)||0)%pool.length][lang==='es'?0:1];
+ const variants={
+ classic:[['El resto queda entre ustedes.','The rest stays between you.'],['Algunas páginas se escriben en privado.','Some pages are written in private.']],
+ cinematic:[['La luz de las velas se desvanece.','The candlelight fades.'],['La ciudad sigue respirando al otro lado de la ventana.','Beyond the window, the city breathes on.']],
+ grim:[['Incluso un mundo cruel concede momentos de paz.','Even a cruel world grants moments of peace.'],['Esta noche, el silencio es bondadoso.','Tonight, silence is kind.']],
+ poetic:[['La noche guarda aquello que las palabras no alcanzan.','The night keeps what words cannot hold.'],['Hasta las estrellas saben guardar secretos.','Even the stars know how to keep a secret.']]
+ };
+ const choices=p.interlude==='auto'&&!witty?[...pool,...(variants[p.narrator]||[])]:pool;
+ return choices[Math.abs(Math.trunc(turn)||0)%choices.length][lang==='es'?0:1];
 }
