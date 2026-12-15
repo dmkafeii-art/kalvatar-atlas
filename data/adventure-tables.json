@@ -16589,7 +16589,7 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/paragraphs/0"
+     "ref": "cassius#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16603,7 +16603,7 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/paragraphs/1"
+     "ref": "cassius#/sections/5/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16617,7 +16617,21 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/paragraphs/2"
+     "ref": "cassius#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I asked him for a contract and he told me to go home. I have never felt so looked after in my life.",
+      "es": "Le pedí un contrato y me dijo que me fuera a mi casa. Nunca en la vida me había sentido tan cuidada."
+     },
+     "teller": {
+      "en": "a Bronze, in her first week",
+      "es": "una Bronce, en su primera semana"
+     },
+     "entry": "cassius",
+     "category": "folk",
+     "ref": "cassius#/sections/5/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -27335,7 +27349,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 339,
+   "rumors": 340,
    "hooks": 136,
    "sea": 1,
    "contracts": 5,

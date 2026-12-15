@@ -32091,6 +32091,14 @@
   ],
   "facts": [
    [
+    "Nombre completo",
+    "Bramgard Yunquesal"
+   ],
+   [
+    "Pueblo",
+    "enano"
+   ],
+   [
     "Barco",
     "[[Marea Carmesí|Crimson Tide]] (galeón)"
    ],
@@ -59884,7 +59892,7 @@
       [
        "12",
        "Thyberias",
-       "",
+       "La Larga Paciencia",
        "43,180"
       ],
       [
@@ -59896,7 +59904,7 @@
       [
        "14",
        "Emri, la Marea que Ayuda",
-       "",
+       "ninguna; nada a su propio rumbo",
        "40,254"
       ],
       [
@@ -59908,7 +59916,7 @@
       [
        "16",
        "Godfrey Galante",
-       "",
+       "La Línea Intacta",
        "36,902"
       ],
       [
@@ -59920,19 +59928,19 @@
       [
        "18",
        "Balain de Godea",
-       "",
+       "Los Alcatraces de Confín de Sal",
        "31,276"
       ],
       [
        "19",
-       "Capitán Bramgard",
+       "Bramgard Yunquesal",
        "Marea Carmesí",
        "28,840"
       ],
       [
        "20",
        "Solthys",
-       "",
+       "El Augurio Brillante",
        "26,412"
       ],
       [
@@ -59950,7 +59958,7 @@
       [
        "23",
        "Uhmatu el Intrépido",
-       "",
+       "El Coro de Ceniza",
        "19,708"
       ],
       [
@@ -59980,7 +59988,7 @@
       [
        "28",
        "Cassius Valgrand",
-       "",
+       "ninguna; el mostrador de noche de la Logia de Ventoro",
        "8,954"
       ],
       [
@@ -60150,6 +60158,18 @@
     "Galven, de los de agua quieta"
    ],
    [
+    "En el Libro",
+    "Cassius Valgrand"
+   ],
+   [
+    "Rango",
+    "Plata"
+   ],
+   [
+    "En el Escalafón",
+    "vigésimo octavo, por pedidos, para su propia confusión"
+   ],
+   [
     "Puesto",
     "Maestro de la Noche del vestíbulo, Logia de Ventoro"
    ],
@@ -60159,11 +60179,11 @@
    ],
    [
     "Sirve",
-    "doscientos años a los Cazadores, para pagar una deuda"
+    "doscientos años de una condena, a los Cazadores"
    ],
    [
     "Lo trajo",
-    "Albion Tempest, dicen"
+    "Albion Tempestad, dicen"
    ],
    [
     "Okram del 175 EC",
@@ -60185,9 +60205,9 @@
     ]
    },
    {
-    "title": "La deuda",
+    "title": "La condena",
     "paragraphs": [
-     "Todos en la Logia saben que Cassius está pagando una deuda con los Cazadores, y que la va a estar pagando durante doscientos años. Los galven viven unos doscientos cincuenta años, así que doscientos son casi una vida entera, y los escribientes jóvenes hacen la cuenta y se quedan callados. Nadie en la Logia dice qué hizo. La historia que cuentan los escribientes de la noche es que hizo falta Albion Tempest para traerlo. Cassius nunca lo ha confirmado, ni negado, ni ha mencionado a Albion jamás."
+     "Todos en la Logia saben que Cassius está cumpliendo una condena con los Cazadores, y que la va a estar cumpliendo durante doscientos años. Los galven viven unos doscientos cincuenta años, así que doscientos son casi una vida entera, y los escribientes jóvenes hacen la cuenta y se quedan callados. Nadie en la Logia dice qué hizo. La historia que cuentan los escribientes de la noche es que hizo falta Albion Tempestad para traerlo. Cassius nunca lo ha confirmado, ni negado, ni ha mencionado a Albion jamás."
     ]
    },
    {
@@ -60197,11 +60217,20 @@
     ]
    },
    {
+    "title": "Querido, sin que él sepa por qué",
+    "paragraphs": [
+     "Cassius es el hombre más amargado de la Logia de Ventoro, y el más querido, y le gustaría que alguien le explicara lo segundo. Contesta cada pregunta con las menos palabras que la pregunta permite. Nunca, ni una vez, ha preguntado cómo salió un contrato. Suspira ante la campanilla antes de contestarla.",
+     "Los Cazadores lo adoran. Las Platas entran con la marea de la noche y lo piden por su nombre en un mostrador donde no hay nadie más. Los Bronces le llevan pasteles que no se come e historias que no pidió, y cada Pleno Verano alguien deja una corona de flores en el mostrador de noche, que él baja al suelo sin decir nada. Su carta del Escalafón se agota en todas las tiendas de Ventoro. Está en el vigésimo octavo lugar, casi solo por los pedidos, y le ha pedido al Círculo de los Entintadores, por escrito, que pare.",
+     "Nadie ha podido decirle nunca por qué. Él mismo lo ha investigado, con cuidado, como mira un sello falsificado, y no encontró nada. Es la única pregunta de la Logia que lo ha mantenido despierto después de la segunda campana."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Nunca le ha preguntado el nombre a nadie en el mostrador de noche. Ya lo sabe.” (una Plata que llegó tarde)",
      "“Yo he visto moverse sus estrellas. No encenderse. Moverse.” (un escribiente de noche)",
-     "“Los galven toman el nombre de la primera tormenta que sobreviven. Cassius nunca le ha dicho a nadie el suyo.” (un marinero galven de Confín de Tormentas)"
+     "“Los galven toman el nombre de la primera tormenta que sobreviven. Cassius nunca le ha dicho a nadie el suyo.” (un marinero galven de Confín de Tormentas)",
+     "“Le pedí un contrato y me dijo que me fuera a mi casa. Nunca en la vida me había sentido tan cuidada.” (una Bronce, en su primera semana)"
     ]
    }
   ],
@@ -60499,7 +60528,7 @@
        "Marea Carmesí",
        "Oro, cuarta campana",
        "38 y 196",
-       "El capitán Bramgard",
+       "El capitán Bramgard Yunquesal",
        "galeón",
        "Puerto Sur",
        "130 años"
@@ -60508,7 +60537,7 @@
        "Los Alcatraces de Confín de Sal",
        "Oro, tercera campana",
        "24 y 10",
-       "El capitán Bertil Oakes",
+       "Balain de Godea",
        "seca",
        "Confín de Sal",
        "55 años"
@@ -60544,7 +60573,7 @@
        "La Línea Intacta",
        "Oro, segunda campana",
        "31 y 12",
-       "La capitana Ysmay Thorpe",
+       "El capitán Godfrey Galante",
        "seca",
        "Ventoro",
        "112 años"
@@ -60562,7 +60591,7 @@
        "La Larga Paciencia",
        "Oro, segunda campana",
        "18 y 19",
-       "La capitana Hedda Rask",
+       "El capitán Thyberias",
        "ballenero",
        "Bastión de Escarcha",
        "90 años"
@@ -60571,7 +60600,7 @@
        "El Coro de Ceniza",
        "Oro, primera campana",
        "14 y 6",
-       "El capitán Oruno Teke",
+       "Uhmatu el Intrépido",
        "seca",
        "Jakupur",
        "120 años"
@@ -60589,7 +60618,7 @@
        "El Augurio Brillante",
        "Oro, primera campana",
        "16 y 40",
-       "La capitana Amara Oduya",
+       "Solthys",
        "balandra",
        "Puerto Sur",
        "45 años"
@@ -61079,6 +61108,7 @@
     "title": "¿Sabías que?",
     "paragraphs": [],
     "list": [
+     "Cinco de los Treinta de esta temporada navegan en la Marea Carmesí: Bramgard, Albion Tempestad, el Ahorcador, Gorman y Kirith. Ninguna otra compañía tiene más de dos.",
      "La línea del Cisne de Hierro tiene seis Cazadores y ni un solo brazo. Lo que sea que la navega no está firmado en ningún Libro, y el Cronista dejó de preguntar hace años.",
      "Los Nueve Nacidos de la Sal han firmado exactamente nueve Cazadores durante ciento sesenta años. Cuando uno muere, la silla se gana en una prueba, y el Registro imprime el mismo número cada año.",
      "La Línea Intacta es la compañía más vieja firmada en Ventoro, ciento doce años, y nunca ha tenido barco.",

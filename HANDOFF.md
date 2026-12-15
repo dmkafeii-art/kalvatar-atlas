@@ -23,6 +23,8 @@
 - New `the-roll-of-companies` (power, EN and ES): the yearly Roll printed from the Ledgers. Three tables: 13 Gold, 24 Silver and 22 Bronze companies, each with rank and bell, Hunters and hands, captain, ship, Lodge and age. The eleven famous crews keep their canon age, rank and bells; the rest are new and flagged to Kafeii.
 - **Auto-linker:** "the Roll" is the Patchwork's alias, so the new page says "the Company Roll" and does not take that alias.
 - Both pages exist only in the Atlas, like the 35 listed below: carry them into the library before any library build.
+- **Later the same day (Kafeii's word):** Bramgard's surname is Saltanvil (ES Yunquesal), a dwarf. Cassius is Cassius Valgrand, a Silver serving a sentence at the night desk: bitter, apathetic, inexplicably loved, and confused by it (new section and rumor on `cassius`). The Thirty's open companies are filled, and Kafeii's Hunters now captain five of the Roll's companies.
+  - `captain-bramgard` is built by the library, but its new facts and aliases were set straight in the Atlas: carry them too.
 - Cache: `entries.json?v=None`, `app.js?v=268`, `pack2.js?v=143`.
 
 ## 2026-12-15, Nova: Alpha 01.5.1 — mobile reading and choice confirmation

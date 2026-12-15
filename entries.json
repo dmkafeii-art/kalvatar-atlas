@@ -40690,6 +40690,14 @@
   ],
   "facts": [
    [
+    "Full name",
+    "Bramgard Saltanvil"
+   ],
+   [
+    "People",
+    "dwarf"
+   ],
+   [
     "Ship",
     "Crimson Tide (galleon)"
    ],
@@ -40716,7 +40724,11 @@
    "Crimson Tide",
    "The Crimson Tide",
    "Brangard",
-   "Captain Brangard"
+   "Captain Brangard",
+   "Bramgard Saltanvil",
+   "Saltanvil",
+   "Bramgard Yunquesal",
+   "Yunquesal"
   ],
   "dossier": {
    "format": "character-v1",
@@ -50329,7 +50341,7 @@
        "Crimson Tide",
        "Gold, fourth bell",
        "38 and 196",
-       "Captain Bramgard",
+       "Captain Bramgard Saltanvil",
        "galleon",
        "Southhaven",
        "130 years"
@@ -50338,7 +50350,7 @@
        "The Saltreach Gannets",
        "Gold, third bell",
        "24 and 10",
-       "Captain Bertil Oakes",
+       "Balain of Godea",
        "dry",
        "Saltreach",
        "55 years"
@@ -50374,7 +50386,7 @@
        "The Unbroken Line",
        "Gold, second bell",
        "31 and 12",
-       "Captain Ysmay Thorpe",
+       "Captain Godfrey Galant",
        "dry",
        "Goldwind",
        "112 years"
@@ -50392,7 +50404,7 @@
        "The Long Patience",
        "Gold, second bell",
        "18 and 19",
-       "Captain Hedda Rask",
+       "Captain Thyberias",
        "whaler",
        "Frosthold",
        "90 years"
@@ -50401,7 +50413,7 @@
        "The Ashen Choir",
        "Gold, first bell",
        "14 and 6",
-       "Captain Oruno Teke",
+       "Uhmatu the Fearless",
        "dry",
        "Jakupur",
        "120 years"
@@ -50419,7 +50431,7 @@
        "The Bright Augury",
        "Gold, first bell",
        "16 and 40",
-       "Captain Amara Oduya",
+       "Captain Solthys",
        "sloop",
        "Southhaven",
        "45 years"
@@ -50909,6 +50921,7 @@
     "title": "Did you know?",
     "paragraphs": [],
     "list": [
+     "Five of this season's Thirty sail on the Crimson Tide: Bramgard, Albion Tempest, the Hangman, Gorman and Kirith. No other company has more than two.",
      "The Iron Swan's line has six Hunters and not one hand. Whatever sails her is signed on no Ledger, and the Chronicler stopped asking years ago.",
      "The Saltborn Nine have signed exactly nine Hunters for a hundred and sixty years. When one dies the chair is won in a trial, and the Company Roll prints the same number every year.",
      "The Unbroken Line is the oldest company signed at Goldwind, a hundred and twelve years, and it has never owned a ship.",
@@ -73979,7 +73992,7 @@
       [
        "12",
        "Thyberias",
-       "",
+       "The Long Patience",
        "43,180"
       ],
       [
@@ -73991,7 +74004,7 @@
       [
        "14",
        "Emri, the Helping Tide",
-       "",
+       "none; she swims her own course",
        "40,254"
       ],
       [
@@ -74003,7 +74016,7 @@
       [
        "16",
        "Godfrey Galant",
-       "",
+       "The Unbroken Line",
        "36,902"
       ],
       [
@@ -74015,19 +74028,19 @@
       [
        "18",
        "Balain of Godea",
-       "",
+       "The Saltreach Gannets",
        "31,276"
       ],
       [
        "19",
-       "Captain Bramgard",
+       "Bramgard Saltanvil",
        "Crimson Tide",
        "28,840"
       ],
       [
        "20",
        "Solthys",
-       "",
+       "The Bright Augury",
        "26,412"
       ],
       [
@@ -74045,7 +74058,7 @@
       [
        "23",
        "Uhmatu the Fearless",
-       "",
+       "The Ashen Choir",
        "19,708"
       ],
       [
@@ -74075,7 +74088,7 @@
       [
        "28",
        "Cassius Valgrand",
-       "",
+       "none; the night desk of the Goldwind Lodge",
        "8,954"
       ],
       [
@@ -74282,6 +74295,18 @@
     "Galven, of the still-water kind"
    ],
    [
+    "On the Ledger",
+    "Cassius Valgrand"
+   ],
+   [
+    "Rank",
+    "Silver"
+   ],
+   [
+    "On the Ranking",
+    "twenty-eighth, on requests, to his own confusion"
+   ],
+   [
     "Post",
     "Night Master of the front hall, Goldwind Lodge"
    ],
@@ -74291,7 +74316,7 @@
    ],
    [
     "Serving",
-    "two hundred years to the Hunters, to pay a debt"
+    "two hundred years of a sentence, owed to the Hunters"
    ],
    [
     "Brought in by",
@@ -74317,9 +74342,9 @@
     ]
    },
    {
-    "title": "The debt",
+    "title": "The sentence",
     "paragraphs": [
-     "Everyone at the Lodge knows that Cassius is paying off a debt to the Hunters, and that he will be paying it for two hundred years. Galven live about two hundred and fifty years, so two hundred of them is most of a life, and the young clerks do the sum and go quiet. Nobody at the Lodge says what he did. The story the night clerks tell is that it took Albion Tempest to bring him in. Cassius has never confirmed it, or denied it, or mentioned Albion at all."
+     "Everyone at the Lodge knows that Cassius is serving a sentence to the Hunters, and that he will be serving it for two hundred years. Galven live about two hundred and fifty years, so two hundred of them is most of a life, and the young clerks do the sum and go quiet. Nobody at the Lodge says what he did. The story the night clerks tell is that it took Albion Tempest to bring him in. Cassius has never confirmed it, or denied it, or mentioned Albion at all."
     ]
    },
    {
@@ -74329,11 +74354,20 @@
     ]
    },
    {
+    "title": "Loved, for no reason he can find",
+    "paragraphs": [
+     "Cassius is the most bitter man in the Goldwind Lodge, and the most loved, and he would like someone to explain the second part. He answers every question in as few words as the question allows. He has never once asked how a contract went. He sighs at the hand-bell before he answers it.",
+     "The Hunters adore him. Silvers come in off the night tide and ask for him by name at a desk where nobody else is sitting. Bronzes bring him pastries he does not eat and stories he did not ask for, and every Midsummer somebody leaves a wreath on the night desk, which he moves, without comment, to the floor. His Ranking card sells out in every shop in Goldwind. He stands twenty-eighth, almost entirely on requests, and he has asked the Inkers' Circle, in writing, to stop.",
+     "Nobody has ever been able to tell him why. He has looked into it himself, carefully, the way he looks at a forged seal, and found nothing at all. It is the only question at the Lodge that has ever kept him awake past the second bell."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“He has never asked anybody's name at the night desk. He already knows it.” (a Silver who came in late)",
      "“I've seen his stars move. Not brighten. Move.” (a night clerk)",
-     "“Galven take the name of the first storm they survive. Cassius has never told anyone his.” (a galven sailor of Stormreach)"
+     "“Galven take the name of the first storm they survive. Cassius has never told anyone his.” (a galven sailor of Stormreach)",
+     "“I asked him for a contract and he told me to go home. I have never felt so looked after in my life.” (a Bronze, in her first week)"
     ]
    }
   ],
@@ -74342,7 +74376,10 @@
    "by": "Cassius, at the night desk"
   },
   "source": "Hunters · 175 EC",
-  "aliases": [],
+  "aliases": [
+   "Cassius Valgrand",
+   "Valgrand"
+  ],
   "translations": {
    "es": "complete"
   },
