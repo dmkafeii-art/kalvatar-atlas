@@ -99,6 +99,7 @@ export function validateState(state, world) {
   const h = state.health;
   if (!isInt(h?.max, 1, 999) || !isInt(h.current, 0, h.max) || !Array.isArray(h.conditions) || h.conditions.length > LIMITS.conditions || !h.conditions.every(c => DRAFT.conditions.includes(c))) fail('health');
   if (!isInt(state.purse?.bits, 0, LIMITS.bits)) fail('purse');
+  if (state.lastWorkDay != null && !isInt(state.lastWorkDay, 1, 1 + Math.ceil(LIMITS.elapsedMinutes / 1440))) fail('last work day');
   if (!Array.isArray(state.inventory) || state.inventory.length > LIMITS.inventory) fail('inventory');
   for (const it of state.inventory) {
     if (!ID.test(it.id) || !isInt(it.qty, 1, LIMITS.stack) || !isBilingual(it.name, 200) || typeof it.source !== 'string') fail('inventory item');
