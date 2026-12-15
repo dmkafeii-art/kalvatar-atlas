@@ -113,3 +113,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: narrative playtest 01.1, expanded opening, six district arrival/observation scenes with quest/companion context, fuller dialogue, success/failure, voyage, collapsible journal. 1,191 simulated before/after action comparisons preserve mechanics. Browser/deployment QA pending.
 
 - **Implemented — Nova**: Alpha 01.2 Stories of the Ports: three optional encounters, 24 new action identifiers, local reputation, companions, economy, two-way passage, v1 save migration. 27 client simulation checks passed; real browser/deployment QA pending.
+
+- **In progress — Nova**: standalone Alpha 01.3 The Adventurer: turn-based encounters, nonviolent options, defeat preferences, progression/talents and useful equipment. Preserve v1 save key; isolated from hosted alpha.
