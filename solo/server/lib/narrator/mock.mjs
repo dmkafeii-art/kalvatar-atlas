@@ -108,6 +108,9 @@ export function createMockNarrator() {
         return { proposal: { narration, speaker: null, choices: [], proposals: [], summary: '' }, usage: usageFor('narrate', ctx) };
       }
       let narration = r.authored || '';
+      if(a?.kind==='talk'&&/^(?:talk|meet):/.test(a.id)&&npcId&&/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(fold(ctx.input?.inCharacter).trim())){
+        narration=(r.authored?r.authored+' ':'')+(ctx.language==='es'?'«Hola. ¿En qué puedo ayudarte?»':'“Hello. What can I do for you?”');
+      }
       const proposals = [];
       if (!narration) {
         if (!a) narration = r.check ? (r.check.success ? t.success('') : t.failure('')) : ctx.action.text ? t.nothing : t.pause;
