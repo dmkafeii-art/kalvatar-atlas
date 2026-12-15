@@ -124,4 +124,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova**: Alpha 01.5.1 two-tap choice confirmation with gold pulse, cancel/switch, automatic scroll to page top, EN/ES and reduced motion. 100 simulated client regression assertions passed; live browser QA pending.
 
-- **In progress — Nova**: Alpha 01.5.2 contextual random encounters during district movement and optional Duskmire marsh walks; low frequency, noncombat social/environmental choices, saved pending encounters and EN/ES. No new Atlas canon or hosted alpha changes.
+- **Implemented — Nova**: Alpha 01.5.2 contextual movement encounters; seven initial events plus basket spill follow-up, day/night/terrain filters, cooldown, no repeats per timeline, skill/equipment options, saved pending encounter. 128 simulated regression assertions passed; browser QA pending.
