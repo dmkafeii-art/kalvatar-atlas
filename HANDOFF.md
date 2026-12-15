@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: Alpha 01.5.1 — mobile reading and choice confirmation
+
+- User requested scroll back to top after every action, and two taps with slow yellow pulse to prevent accidental choices. `tales-playtest.html`: first tap selects only, gold border and gentle 2.4-second pulse, explicit confirmation hint; second tap on the same button executes once. Switching choices or Escape clears previous selection, focusing typed input cancels it. Typed action's explicit Act button still executes directly. After any completed turn, focus narrative and scroll to page top. Reduced motion disables pulse and smooth scroll. Selection is transient, not saved; stale rendered buttons rejected by revision. EN/ES, same v1 saves, no rules changes. Atlas and landing links revision 0151; same file synchronized to solo branch. 100 regression assertions passed using actual JS with simulated DOM, storage, fixed dice and scroll-call recording; visual/browser production verification pending. No costs or hosted alpha changes.
+
+
 ## 2026-12-15, Nova: Twist identity disambiguation
 
 - Twist identity disambiguation (EN/ES): Atlas documents Elowen Silverthorn / Elowen Espinaplata (necromancer of Briarcrown), not Elowen Lindholm. Random Hunter cards now explicitly marked generated; legacy generated card shapes recognized without altering storage, stats or names. New random draws retry exact readable folk title collisions, including both Elowen title spellings; bounded fallback is still labeled generated. Manual registration of the exact official Elowen title links to her public entry and identifies her role, without asserting a Ranking or inventing stats. Older ambiguous Elowen cards with no reliable origin say unverified. No new canon or art, odds tiers unchanged. Syntax and collection/identity regression checks passed; live browser QA pending.
