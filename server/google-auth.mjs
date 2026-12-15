@@ -58,6 +58,9 @@ function readToken(request, name) {
   return tokenFormat.test(value || '') ? value : null;
 }
 
+class OAuthFailure extends Error {
+  constructor(status) { super('OAuth callback failed'); this.status = status; }
+}
 async function exchangeCode(fetchToken, code, attempt, clientId, clientSecret, redirectUri) {
   const response = await fetchToken('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -72,13 +75,18 @@ async function exchangeCode(fetchToken, code, attempt, clientId, clientSecret, r
     redirect: 'error',
     signal: AbortSignal.timeout(10000),
   });
-  if (!response.ok) throw new Error('Google rejected the code');
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    const status = body?.error === 'invalid_client' || body?.error === 'unauthorized_client'
+      ? 'google_client' : body?.error === 'invalid_grant' ? 'google_grant' : 'google_exchange';
+    throw new OAuthFailure(status);
+  }
 
   // Google supplies this token over the direct HTTPS code exchange. No
   // browser-supplied ID token is accepted by this app.
   const { id_token: idToken } = await response.json();
   const parts = typeof idToken === 'string' ? idToken.split('.') : [];
-  if (parts.length !== 3 || !parts.every(Boolean)) throw new Error('Missing Google identity');
+  if (parts.length !== 3 || !parts.every(Boolean)) throw new OAuthFailure('google_identity');
   const claims = JSON.parse(new TextDecoder().decode(
     Uint8Array.from(atob(parts[1].replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0)),
   ));
@@ -93,7 +101,7 @@ async function exchangeCode(fetchToken, code, attempt, clientId, clientSecret, r
     || typeof sub !== 'string' || !/^[!-~]{1,255}$/.test(sub)
     || emailVerified !== true || typeof email !== 'string' || email.length > 254
     || !/^[^@\s]+@[^@\s]+$/.test(email)) {
-    throw new Error('Invalid Google identity');
+    throw new OAuthFailure('google_identity');
   }
   return {
     googleUserId: 'google_' + await digest('accounts.google.com:' + sub),
@@ -102,7 +110,7 @@ async function exchangeCode(fetchToken, code, attempt, clientId, clientSecret, r
   };
 }
 
-export function createGoogleAuth(env, fetchToken = fetch) {
+export function createGoogleAuth(env, fetchToken = fetch, { detailedErrors = false } = {}) {
   const { DB: db, GOOGLE_CLIENT_ID: clientId, GOOGLE_CLIENT_SECRET: clientSecret } = env;
   const origin = siteOrigin(env.ATLAS_ORIGIN);
   const ready = Boolean(origin && clientId && clientSecret && db);
@@ -161,10 +169,12 @@ export function createGoogleAuth(env, fetchToken = fetch) {
     if (url.searchParams.get('error') === 'access_denied') return failSignIn('cancelled');
     if (url.searchParams.has('error') || !code || code.length > 2048) return failSignIn('failed');
 
+    let stage = 'google_exchange';
     try {
       const { googleUserId, email, name } = await exchangeCode(
         fetchToken, code, attempt, clientId, clientSecret, redirectUri,
       );
+      stage = 'session_store';
       const sessionToken = randomToken();
       const priorToken = readToken(request, sessionCookie);
       const timestamp = new Date().toISOString();
@@ -188,8 +198,9 @@ export function createGoogleAuth(env, fetchToken = fetch) {
         ),
       ]);
       return redirect(attempt.return_to, clearFlow, cookie(sessionCookie, sessionToken, sessionLifetime));
-    } catch {
-      return failSignIn('failed');
+    } catch (err) {
+      const status = err instanceof OAuthFailure ? err.status : stage;
+      return failSignIn(detailedErrors ? status : 'failed');
     }
   }
 
