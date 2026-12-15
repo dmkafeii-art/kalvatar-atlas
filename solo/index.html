@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalvatar · Chronicles of Argentus — Prototype</title>
+<style>
+:root{color-scheme:dark;--ink:#eee4cf;--muted:#b8b5a7;--gold:#c4a369;--panel:#172629;--edge:#435151}*{box-sizing:border-box}body{margin:0;background:#101a1b;color:var(--ink);font:16px/1.55 Georgia,serif}button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea{background:#1b2b2e;border:1px solid var(--edge);border-radius:7px;padding:11px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--gold);background:#2b3b3d}button:disabled{opacity:.45;cursor:default}button.primary{background:#a88950;color:#101a1b;font-weight:bold;border-color:#c6a569}a{color:var(--gold)}header{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(14px,4vw,36px);border-bottom:1px solid var(--edge);gap:12px}header strong{letter-spacing:.12em;font-size:.85rem}main{max-width:1100px;margin:auto;padding:20px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08}h2{font-size:1.4rem}small,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 system-ui;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:20px}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}.starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.start{padding:0;overflow:hidden;text-align:left}.start img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}.start span{display:block;padding:10px}.start[aria-pressed=true]{outline:2px solid var(--gold)}label{display:block;margin:12px 0 5px}input,textarea,select{width:100%}textarea{resize:vertical}#cover{width:100%;max-height:420px;object-fit:cover;border-radius:10px}.choices{display:grid;gap:8px}.choices button{text-align:left}.portrait{width:78px;aspect-ratio:3/4;object-fit:cover;border-radius:7px;float:left;margin:0 12px 8px 0}#roll{font:600 1.2rem system-ui;color:var(--gold);padding:12px 0}.record{max-height:220px;overflow:auto;padding-left:20px}.record li{margin:6px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row button{flex:1}.error{color:#efb8a6}hr{border:0;border-top:1px solid var(--edge);margin:18px 0}[hidden]{display:none!important}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}@media(max-width:720px){main{padding:12px}.grid{grid-template-columns:1fr}.panel{padding:14px}.starts{gap:8px}header{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header><strong>KALVATAR · CHRONICLES</strong><div class="row"><button id="language" type="button">EN</button><a href="../index.html">Atlas</a></div></header>
+<main>
+<p class="eyebrow" id="notice"></p>
+<section id="setup">
+<h1 id="heading"></h1><p id="intro" class="muted"></p>
+<div class="grid">
+<div class="panel"><h2 id="where"></h2><div id="starts" class="starts"></div><p id="future" class="muted"></p></div>
+<form class="panel" id="creation">
+<h2 id="who"></h2>
+<label for="name" id="nameLabel"></label><input id="name" required maxlength="60">
+<label for="profession" id="jobLabel"></label><select id="profession"></select>
+<label for="backstory" id="storyLabel"></label><textarea id="backstory" rows="5" maxlength="1600"></textarea>
+<p class="muted" id="jobHelp"></p>
+<div class="row"><button class="primary" type="submit" id="begin"></button><button type="button" id="resume" hidden></button></div>
+<p id="setupError" class="error" role="alert"></p>
+</form></div></section>
+<section id="game" hidden>
+<div class="grid"><article class="panel"><img id="cover" alt=""><p class="eyebrow" id="place"></p><h2 id="sceneTitle"></h2>
+<div id="speaker" hidden><img class="portrait" id="portrait" alt="Emma Lindholm"><p><strong>Emma Lindholm</strong></p></div>
+<p id="story" aria-live="polite"></p><div id="roll" aria-live="polite"></div>
+<div class="choices" id="choices"></div><hr>
+<form id="custom"><label for="action" id="customLabel"></label><textarea id="action" rows="2" maxlength="500" required></textarea><button type="submit" id="act"></button></form>
+<p id="feedback" class="muted" aria-live="polite"></p></article>
+<aside class="panel"><p class="eyebrow" id="sheetLabel"></p><h2 id="hero"></h2><p id="sheet"></p><p id="bio" class="muted"></p><hr><h2 id="journalLabel"></h2><ol class="record" id="journal"></ol><div class="row"><button id="save"></button><button id="exit"></button></div><p id="saved" class="muted" role="status"></p></aside>
+</div></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), tr=(es,en)=>lang==='es'?es:en, key='kalvatar-solo-prototype-v1';
+let lang='es', selected='goldwind', state=null;
+const places={
+goldwind:{name:'Goldwind',img:'scenes/goldwind-painterly-v2-960.webp',desc:['Capital de las islas','Capital of the isles'],opening:['El bullicio de los mercados sube desde el puerto. Una nota anónima ofrece trabajo a quien pueda leer sus instrucciones.','The noise of the markets rises from the harbor. An unsigned note offers work to anyone who can read its instructions.']},
+'duskmire-haven':{name:'Duskmire Haven',img:'scenes/duskmire-haven-960.webp',desc:['Casas sobre el pantano','Houses above the fen'],opening:['La niebla se enreda entre los pilotes. Alguien ha dejado una cesta cerrada junto al embarcadero.','Mist winds between the stilts. Someone has left a sealed basket by the landing.']},
+ironport:{name:'Slatemouth',img:'scenes/slatemouth-docks-approved-v1-960.webp',desc:['Puerto de Monumak','Monumak’s port'],opening:['Los marineros descargan las últimas cajas. Una persona del muelle busca a alguien de confianza para un encargo.','Sailors unload the last crates. Someone on the docks seeks a trustworthy person for an errand.']},
+kaskan:{name:'Kaskan',img:'scenes/kaskan-960.webp',desc:['Isla comercial independiente','Independent trading island'],opening:['Los comerciantes cierran sus cuentas mientras un desconocido revisa un manifiesto de carga. Parece necesitar ayuda.','Merchants close their accounts while a stranger studies a cargo manifest. They seem to need help.']}
+};
+const jobs={
+hunter:{name:['Aspirante a Hunter','Hunter aspirant'],bonus:{observe:2,help:1}},
+sailor:{name:['Marinero','Sailor'],bonus:{observe:1,help:2}},
+scholar:{name:['Aprendiz erudito','Scholar apprentice'],bonus:{observe:3,help:0}},
+merchant:{name:['Mercader','Merchant'],bonus:{observe:1,help:3}},
+smuggler:{name:['Contrabandista','Smuggler'],bonus:{observe:3,help:1}},
+custom:{name:['Sin especialización','Untrained / custom'],bonus:{observe:0,help:0}}
+};
+const messages={
+observe:{name:['Investigar con cautela','Investigate carefully'],win:['Encuentras un detalle que los demás pasaron por alto. Ahora tienes una pista para seguir.','You find a detail the others missed. You now have a clue to follow.'],lose:['Tu investigación no da resultado, pero una persona cercana nota tu interés y se acerca.','Your investigation fails, but someone nearby notices your interest and approaches.']},
+help:{name:['Ofrecer ayuda y negociar','Offer help and negotiate'],win:['Tu propuesta inspira confianza. Te ofrecen una conversación y una oportunidad.','Your offer inspires trust. You are offered a conversation and an opportunity.'],lose:['La oferta no convence. Tendrás que buscar otra oportunidad o ganarte su confianza.','Your offer fails to persuade. You will need another opportunity or earn their trust.']},
+leave:{name:['Marcharte y descansar','Leave and rest'],win:['Decides no involucrarte. El día continúa y la oportunidad queda atrás.','You decide not to get involved. The day continues and the opportunity passes.']}
+};
+function local(arr){return arr[lang==='es'?0:1]}
+function read(){try{const s=JSON.parse(localStorage.getItem(key));if(s&&s.v===1&&typeof s.name==='string'&&Object.hasOwn(places,s.place)&&Object.hasOwn(jobs,s.job)&&Array.isArray(s.log)&&Number.isInteger(s.turn)&&s.turn>=0&&s.turn<=3&&Number.isInteger(s.trust)&&typeof s.bio==='string'&&(!s.last||Object.hasOwn(messages,s.last.id)))return s}catch{}return null}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent=tr('Guardado en este navegador.','Saved in this browser.');$('resume').hidden=false}catch{$('saved').textContent=tr('No se pudo guardar.','Unable to save.')}}
+function drawSetup(){
+$('notice').textContent=tr('Prototipo · escenas de prueba, no canon · sin IA','Prototype · non-canon test scenes · no AI');
+$('heading').textContent=tr('Tu historia comienza.','Your story begins.');$('intro').textContent=tr('Elige un origen. El mundo no gira alrededor de ti.','Choose an origin. The world does not revolve around you.');
+$('where').textContent=tr('¿Dónde comienza?','Where does it begin?');$('who').textContent=tr('¿Quién eres?','Who are you?');
+$('future').textContent=tr('Frontera, Icy Expanse y costa de Castia: pendientes de selección de asentamientos.','Frontier, Icy Expanse and Castia coast: settlement selection pending.');
+$('nameLabel').textContent=tr('Nombre','Name');$('jobLabel').textContent=tr('Profesión','Profession');$('storyLabel').textContent=tr('Backstory (opcional)','Backstory (optional)');$('jobHelp').textContent=tr('La profesión cambia tus bonificadores en las tiradas de esta demo.','Your profession changes your roll modifiers in this demo.');$('begin').textContent=tr('Comenzar','Begin');$('resume').textContent=tr('Continuar partida','Resume save');
+$('starts').replaceChildren();for(const [id,p] of Object.entries(places)){const b=document.createElement('button');b.type='button';b.className='start';b.setAttribute('aria-pressed',String(id===selected));const img=document.createElement('img');img.src='../assets/'+p.img;img.alt=p.name;const label=document.createElement('span');label.textContent=p.name+' · '+local(p.desc);b.append(img,label);b.onclick=()=>{selected=id;drawSetup()};$('starts').append(b)}
+const prior=$('profession').value;$('profession').replaceChildren();for(const [id,j] of Object.entries(jobs)){const o=document.createElement('option');o.value=id;o.textContent=local(j.name);$('profession').append(o)}if(Object.hasOwn(jobs,prior))$('profession').value=prior;
+$('resume').hidden=!read();$('language').textContent=lang==='es'?'EN':'ES';document.documentElement.lang=lang;
+}
+function showGame(){
+$('setup').hidden=true;$('game').hidden=false;
+const p=places[state.place];$('cover').src='../assets/'+p.img;$('cover').alt=p.name;$('place').textContent=p.name+' · '+tr('Escena de prueba','Test scene');
+$('sceneTitle').textContent=state.turn===0?tr('Una oportunidad inesperada','An unexpected opportunity'):state.turn>=3?tr('Fin de la demostración','End of the demo'):tr('Las consecuencias','The consequences');
+$('speaker').hidden=!(state.place==='goldwind'&&state.turn>0&&state.last.id==='help'&&state.last.ok);
+$('portrait').src='../assets/folk/emma-lindholm-portrait-approved-v1-960.webp';
+$('story').textContent=state.last?local(messages[state.last.id][state.last.ok?'win':'lose']):local(p.opening);
+if(!$('speaker').hidden)$('story').textContent+=tr(' En esta escena de prueba, Emma te recibe en el mostrador de los Hunters.',' In this test scene, Emma receives you at the Hunters’ desk.');
+$('roll').textContent=state.last&&state.last.die!==null?('d20 '+state.last.die+' + '+state.last.mod+' = '+state.last.total+' / DC 13 · '+(state.last.ok?tr('Éxito','Success'):tr('Fallo','Failure'))):'';
+$('choices').replaceChildren();if(state.turn<3){for(const [id,m] of Object.entries(messages)){const b=document.createElement('button');b.textContent=local(m.name)+(id==='leave'?'':' · +'+jobs[state.job].bonus[id]+' / d20');b.onclick=()=>resolve(id);$('choices').append(b)}}else{const b=document.createElement('button');b.textContent=tr('Volver a crear un personaje','Create another character');b.onclick=exit;b.type='button';$('choices').append(b)}
+$('custom').hidden=state.turn>=3;$('customLabel').textContent=tr('Escribe otra acción (demo limitada)','Write another action (limited demo)');$('act').textContent=tr('Actuar','Act');$('feedback').textContent=tr('Esta versión reconoce investigar, ayudar o marcharse; las demás acciones requieren el futuro narrador.','This version recognizes investigate, help or leave; other actions require the future narrator.');
+$('sheetLabel').textContent=tr('Ficha de personaje','Character sheet');$('hero').textContent=state.name;$('sheet').textContent=local(jobs[state.job].name)+' · '+tr('Confianza','Trust')+' '+state.trust+' · '+tr('Turno','Turn')+' '+state.turn+'/3';$('bio').textContent=state.bio;$('journalLabel').textContent=tr('Diario','Journal');$('journal').replaceChildren();for(const e of state.log){if(!Object.hasOwn(messages,e.id))continue;const li=document.createElement('li');li.textContent=local(messages[e.id].name)+(e.die!==null?' · '+e.total+'/13':'');$('journal').append(li)}
+$('save').textContent=tr('Guardar','Save');$('exit').textContent=tr('Salir','Exit');$('language').textContent=lang==='es'?'EN':'ES';
+}
+function rollD20(){const buf=new Uint32Array(1);do{crypto.getRandomValues(buf)}while(buf[0]>=4294967280);return buf[0]%20+1}
+function resolve(id){
+if(!state||state.turn>=3||!Object.hasOwn(messages,id))return;
+const die=id==='leave'?null:rollD20(),mod=id==='leave'?0:jobs[state.job].bonus[id],total=die===null?null:die+mod,ok=die===null||total>=13;
+state.last={id,die,mod,total,ok};state.log.push(state.last);state.turn+=1;if(id==='help')state.trust+=ok?1:-1;if(id==='leave')state.turn=3;
+$('action').value='';showGame();persist();
+}
+function exit(){persist();$('game').hidden=true;$('setup').hidden=false;drawSetup()}
+$('creation').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();if(!name){$('setupError').textContent=tr('Escribe un nombre.','Enter a name.');return}if(read()&&!confirm(tr('¿Reemplazar la partida guardada?','Replace the saved game?')))return;state={v:1,name,job:$('profession').value,bio:$('backstory').value.trim(),place:selected,turn:0,trust:0,log:[],last:null};showGame();persist()};
+$('resume').onclick=()=>{const s=read();if(s){state=s;showGame()}};
+$('save').onclick=persist;$('exit').onclick=exit;
+$('custom').onsubmit=e=>{e.preventDefault();const text=$('action').value.trim().toLowerCase();const ids=[];if(/\b(investig\w*|observ\w*|mir\w*|look|inspect|search)\b/u.test(text))ids.push('observe');if(/\b(ayud\w*|negoci\w*|ofrec\w*|help|offer|negotiate)\b/u.test(text))ids.push('help');if(/\b(march\w*|descans\w*|salir|leave|rest)\b/u.test(text))ids.push('leave');if(ids.length===1&&!/\b(no|not|never|nunca|sin|without)\b/u.test(text))resolve(ids[0]);else $('feedback').textContent=tr('Esta acción no se puede interpretar con seguridad en la demo. Elige una de las opciones o escribe una acción simple. No se consume turno.','This action cannot be safely interpreted in the demo. Choose an option or write one simple action. No turn consumed.')};
+$('language').onclick=()=>{lang=lang==='es'?'en':'es';drawSetup();if(!$('game').hidden)showGame()};
+drawSetup();
+</script></body></html>
