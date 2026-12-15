@@ -123,3 +123,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova (browser CI pending)**: Alpha 01 connected client, same-origin allowlisted asset packaging and Chromium regression test. PR #28 merged into solo branch; no deployment or paid calls. Next: verify browser CI, staging authorization, authored scenes and actual checkpoint restore.
 
 - **Implemented — Nova (latest CI pending)**: PR #29 merged, checkpoint/defeat UX and character notes, companion memory, expanded browser checks, `solo/PLAYTEST.md`. Staging hostname/account/OAuth/D1 remain unconfigured. No live deployment or spending.
+
+- **In progress — Nova**: standalone local playtest to unblock owner while private Worker setup remains pending; not published on Pages, separate save format.
