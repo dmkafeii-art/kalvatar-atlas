@@ -173,7 +173,7 @@ export function createEngine({ world, scenarios = [] }) {
       if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 10, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
     }
     for (const it of world.marketAt(loc.placeId)) {
-      add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, label: { en: `Buy: ${it.name.en} (${it.price} Bits)`, es: `Compra: ${it.name.es} (${it.price} Olas)` }, minutes: 15,
+      add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, label: { en: `Buy: ${it.name.en} (${it.price} ${it.price === 1 ? 'Bit' : 'Bits'})`, es: `Compra: ${it.name.es} (${it.price} ${it.price === 1 ? 'Ola' : 'Olas'})` }, minutes: 15,
         keywords: ['buy', 'purchase', 'compra', ...it.name.en.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3)],
         available: state.purse.bits >= it.price, reason: state.purse.bits >= it.price ? null : 'purse',
         outcome: { text: null, effects: [{ type: 'bits', delta: -it.price, why: 'purchase' }, { type: 'item_add', item: it.id, qty: 1 }] } });
@@ -194,7 +194,7 @@ export function createEngine({ world, scenarios = [] }) {
         if (!fare) continue;
         const afford = state.purse.bits >= fare.bits;
         add({ id: `travel:${r.to}:${mode}`, kind: 'travel', to: r.to, mode, days: fare.days, price: fare.bits,
-          label: { en: `Sail to ${dest.title.en}: ${world.modes.get(mode).name.en}, ${fare.days} days, ${fare.bits} Bits`, es: `Navega a ${dest.title.es}: ${world.modes.get(mode).name.es}, ${fare.days} días, ${fare.bits} Olas` },
+          label: { en: `Sail to ${dest.title.en}: ${world.modes.get(mode).name.en}, ${fare.days} ${fare.days === 1 ? 'day' : 'days'}, ${fare.bits} ${fare.bits === 1 ? 'Bit' : 'Bits'}`, es: `Navega a ${dest.title.es}: ${world.modes.get(mode).name.es}, ${fare.days} ${fare.days === 1 ? 'día' : 'días'}, ${fare.bits} ${fare.bits === 1 ? 'Ola' : 'Olas'}` },
           minutes: fare.days * MINUTES_PER_DAY, keywords: ['sail', 'travel', 'passage', 'go to', 'navega', 'viaja', 'pasaje', dest.title.en.toLowerCase(), dest.title.es.toLowerCase(), mode],
           available: afford && !graveday, reason: graveday ? 'graveday' : afford ? null : 'purse',
           outcome: { text: null, effects: [{ type: 'bits', delta: -fare.bits, why: 'passage' }, { type: 'move', placeId: r.to, siteId: null }] }, source: r.source });
