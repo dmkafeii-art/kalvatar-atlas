@@ -13,10 +13,10 @@ const counter = makeCounter(), ok = counter.assert;
 const E = engine(), W = world();
 const ENV = { SOLO_USER_TURNS_PER_MINUTE: '1000', SOLO_USER_DAILY_TURNS: '1000' };
 const baseState = () => E.createState({ characterInput: CHARACTER, origin: {}, startId: 'goldwind', language: 'en', epoch: epochAt(new Date('2026-12-14T15:00:00Z')) });
-const ctxOf = (state, action) => E.contextFor(state, action, E.affordances(state), W.retrieve({ placeId: state.location.placeId, siteId: state.location.siteId, text: action.text || '', language: state.language }));
+const ctxOf = async (state, action) => E.contextFor(state, action, E.affordances(state), await W.retrieve({ placeId: state.location.placeId, siteId: state.location.siteId, text: action.text || '', language: state.language }));
 
 // ---------------------------------------------------------------- contract
-const ctx = ctxOf(baseState(), { type: 'free', text: 'look' });
+const ctx = await ctxOf(baseState(), { type: 'free', text: 'look' });
 ok(!validateInterpretation(null, ctx).ok && !validateInterpretation([1], ctx).ok && !validateInterpretation('x', ctx).ok, 'interpretation must be an object');
 let v = validateInterpretation({ affordance: 'travel:castia:deck', intent: 'go', check: null }, ctx);
 ok(v.ok && v.value.affordance === null && v.errors.includes('affordance not offered'), 'unoffered action dropped');
@@ -124,7 +124,7 @@ for (const text of INJECTIONS) {
   ok(d.bits <= 0 && after.health.current <= before.health.current && d.items.every(i => i.qty < 0 || d.bits < 0), 'injection gains nothing');
   ok(!d.location || (kind === 'travel' && d.bits < 0 && r.body.turn.action.id.startsWith(`travel:${d.location.placeId}:`)), 'any move is a legal passage, paid in full');
   // The player's words reach the model only as a JSON string inside player_action.
-  const p = buildPrompt('interpret', ctxOf(baseState(), { type: 'free', text }));
+  const p = buildPrompt('interpret', await ctxOf(baseState(), { type: 'free', text }));
   const turnSeg = JSON.parse(p.turn);
   ok(turnSeg.state.player_action.text === text && !p.system.includes(text) && !p.scene.includes(text), 'player text is data inside the turn segment only');
 }
@@ -139,7 +139,7 @@ heavy.history.summary = 'y'.repeat(4000);
 heavy.history.recent = Array.from({ length: 12 }, (_, i) => ({ turn: i, action: 'free', summary: 'z'.repeat(200) }));
 for (const id of ['local:oswin', 'local:nell']) Object.assign(heavy.npcs[id], { met: true, memory: Array.from({ length: 20 }, (_, i) => ({ turn: i, text: 'm'.repeat(240) })) });
 heavy.inventory = Array.from({ length: 40 }, (_, i) => ({ id: `pl-1-${i % 19}`, itemId: `pl-1-${i % 19}`, name: { en: 'n'.repeat(150), es: 'n'.repeat(150) }, qty: 1, source: 'x' }));
-const heavyCtx = ctxOf(heavy, { type: 'free', text: 'w'.repeat(500) });
+const heavyCtx = await ctxOf(heavy, { type: 'free', text: 'w'.repeat(500) });
 heavyCtx.resolution = { affordance: null, check: null, authored: 'a'.repeat(1500), delta: { items: [] } };
 for (const kind of ['interpret', 'narrate']) {
   const p = buildPrompt(kind, heavyCtx);
@@ -158,7 +158,7 @@ for (const start of E.startable().slice(0, 28)) {
   const st = E.createState({ characterInput: CHARACTER, origin: {}, startId: start.id, language: start.id.length % 2 ? 'es' : 'en', epoch: epochAt(new Date('2026-12-14T15:00:00Z')) });
   for (let i = 0; i < 3; i++) {
     const text = `Ask about ${secretive[(start.id.length * 7 + i * 13) % secretive.length]} and ${secretive[(i * 31 + 5) % secretive.length]}`;
-    const c2 = ctxOf(st, { type: 'free', text });
+    const c2 = await ctxOf(st, { type: 'free', text });
     c2.resolution = { affordance: null, check: null, authored: null, delta: {} };
     prompts.push(buildPrompt('interpret', c2), buildPrompt('narrate', c2));
   }

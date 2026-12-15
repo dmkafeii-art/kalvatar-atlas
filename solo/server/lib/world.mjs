@@ -1,6 +1,7 @@
 // Read-only access to the public lore projection: places, passages, prices and bounded retrieval.
-// Everything here comes from .solo-build/lore.public.json (built by solo/data/build.mjs). The engine and the
-// narrator never see the raw Atlas files.
+// It accepts either the full projection (.solo-build/lore.public.json, used by tests and tools) or the Worker's
+// light index (.solo-build/lore.index.json) with a `passages` loader that fetches one entry's section text on
+// demand. Both are built by solo/data/build.mjs; the engine and the narrator never see the raw Atlas files.
 
 export const PASSENGER_MODES = Object.freeze(['deck', 'rations', 'cabin']);
 
@@ -17,10 +18,36 @@ const HEALING_GOODS = /salve|draught/i;
 const LODGING_BED = /^A bed in a shared room/;
 
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const textOf = (v, lang) => (v && typeof v === 'object' ? v[lang] ?? v.en : v) ?? '';
 
-export function createWorld(lore) {
-  if (!lore || lore.schema !== 'kalvatar-solo-lore/1') throw new TypeError('Unknown lore projection');
+const PASSAGE_CACHE = 300; // entries' section text kept per isolate
+
+export function createWorld(lore, { passages = null } = {}) {
+  const full = lore?.schema === 'kalvatar-solo-lore/1', light = lore?.schema === 'kalvatar-solo-lore-index/1';
+  if (!full && !light) throw new TypeError('Unknown lore projection');
+  if (light && typeof passages !== 'function') throw new TypeError('The light index needs a passage loader');
   const entries = new Map(lore.entries.map(e => [e.id, e]));
+  // Section text by entry: from the full projection, or loaded once and kept (bounded) from the passage files.
+  const passageCache = new Map();
+  async function sectionsOf(id) {
+    const e = entries.get(id);
+    if (!e) return [];
+    if (full) return e.sections;
+    if (passageCache.has(id)) { const v = passageCache.get(id); passageCache.delete(id); passageCache.set(id, v); return v; }
+    let loaded;
+    try { loaded = await passages(id); } catch { return []; } // degrade to summaries; try again next time
+    const known = new Set(e.sections.map(x => x.ref));
+    const list = (loaded?.sections || []).filter(x => known.has(x.ref) && x.text && typeof x.text.en === 'string');
+    passageCache.set(id, list);
+    if (passageCache.size > PASSAGE_CACHE) passageCache.delete(passageCache.keys().next().value);
+    return list;
+  }
+  const folded = new WeakMap();
+  const foldedText = (section, lang) => {
+    let f = folded.get(section);
+    if (!f) folded.set(section, f = {});
+    return f[lang] ??= fold(section.text[lang]);
+  };
   const places = new Map(lore.places.map(p => [p.id, p]));
   const starts = new Map(lore.starts.map(s => [s.id, s]));
   const items = new Map(lore.economy.priceList.map(r => [r.id, r]));
@@ -51,16 +78,18 @@ export function createWorld(lore) {
     if (r.status === 'confirmed' && ['sea', 'river'].includes(r.mode) && r.days) addEdge(r.from, r.toEntry, r.days, r.refs[0], r.mode);
   }
 
-  // Names for retrieval: titles and aliases in both languages, longest first.
-  const names = [];
+  // Names for retrieval: titles and aliases in both languages, looked up by word n-grams (no scan of every name).
+  const nameIndex = new Map();
+  let longest = 1;
   for (const e of lore.entries) {
     for (const n of [e.title.en, e.title.es, ...e.aliases.en, ...e.aliases.es]) {
-      const k = fold(n).replace(/^the /, '');
-      if (k.length >= 4) names.push([k, e.id]);
+      const k = fold(n).replace(/['’]/g, '').replace(/^the /, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+      if (k.length < 4) continue;
+      const words = k.split(' ').length;
+      longest = Math.max(longest, words);
+      if (!nameIndex.has(k) || nameIndex.get(k).length > k.length) nameIndex.set(k, e.id);
     }
   }
-  names.sort((a, b) => b[0].length - a[0].length);
-
   const regionOfPlace = id => places.get(id)?.region || entries.get(id)?.region || 'anywhere';
 
   const world = {
@@ -101,20 +130,23 @@ export function createWorld(lore) {
       return bed ? { id: bed.id, name: bed.item, price: bed.bits[0][0], ref: bed.ref } : null;
     },
 
-    // Names of entries mentioned in a piece of text (titles and aliases, either language).
+    // Names of entries mentioned in a piece of text (titles and aliases, either language), longest match first.
     mentioned(text, limit = 6) {
-      const t = ' ' + fold(text).replace(/[^\p{L}\p{N}' ]/gu, ' ').replace(/\s+/g, ' ') + ' ';
+      const words = fold(text).replace(/['’]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 400);
       const found = [];
-      for (const [name, id] of names) {
-        if (found.includes(id)) continue;
-        if (t.includes(' ' + name + ' ')) found.push(id);
-        if (found.length >= limit) break;
+      for (let i = 0; i < words.length && found.length < limit; i++) {
+        for (let n = Math.min(longest, words.length - i); n >= 1; n--) {
+          const id = nameIndex.get(words.slice(i, i + n).join(' '));
+          if (id) { if (!found.includes(id)) found.push(id); i += n - 1; break; }
+        }
       }
       return found;
     },
 
+    sectionsOf,
+
     // Bounded retrieval: public passages only, each with its source pointer, never over budgetChars.
-    retrieve({ placeId, siteId = null, entryIds = [], text = '', language = 'en', budgetChars = 6000, rumorLimit = 2 }) {
+    async retrieve({ placeId, siteId = null, entryIds = [], text = '', language = 'en', budgetChars = 6000, rumorLimit = 2 }) {
       const lang = language === 'es' ? 'es' : 'en';
       const out = [];
       let used = 0;
@@ -132,21 +164,24 @@ export function createWorld(lore) {
       const sectionOf = (e, s) => ({ ref: s.ref, entry: e.id, kind: 'atlas', title: `${e.title[lang]}: ${s.title[lang]}`, text: s.text[lang] });
 
       const place = entries.get(placeId);
-      const words = new Set(fold(text).split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4));
-      const overlap = s => [...words].filter(w => fold(s.text[lang]).includes(w)).length;
+      const words = [...new Set(fold(text).split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4))].slice(0, 60);
+      const overlap = s => { const t = foldedText(s, lang); let n = 0; for (const w of words) if (t.includes(w)) n++; return n; };
+      const mentioned = text ? world.mentioned(text) : [];
+      const wanted = [...new Set([placeId, ...entryIds, ...mentioned])].filter(id => entries.has(id));
+      const loaded = new Map(await Promise.all(wanted.map(async id => [id, await sectionsOf(id)])));
       if (place) {
         take(summaryOf(place), 900);
         const site = siteId ? world.siteOf(placeId, siteId) : null;
-        const ranked = place.sections.map((s, i) => ({ s, score: overlap(s) * 10 + (site && fold(s.text[lang]).includes(fold(site.label[lang]).split(' ')[0]) ? 3 : 0) - i * 0.1 }))
+        const siteWord = site ? fold(textOf(site.name || site.label, lang)).replace(/^(the|el|la|los|las) /, '').split(' ')[0] : null;
+        const ranked = (loaded.get(placeId) || []).map((s, i) => ({ s, score: overlap(s) * 10 + (siteWord && foldedText(s, lang).includes(siteWord) ? 3 : 0) - i * 0.1 }))
           .sort((a, b) => b.score - a.score).slice(0, 3);
         for (const { s } of ranked) take(sectionOf(place, s), 900);
       }
-      const mentioned = text ? world.mentioned(text) : [];
       for (const id of [...entryIds, ...mentioned]) {
         const e = entries.get(id);
         if (!e) continue;
         take(summaryOf(e), 700);
-        const best = e.sections.map(s => ({ s, score: overlap(s) })).filter(x => x.score > 0).sort((a, b) => b.score - a.score)[0];
+        const best = (loaded.get(id) || []).map(s => ({ s, score: overlap(s) })).filter(x => x.score > 0).sort((a, b) => b.score - a.score)[0];
         if (best) take(sectionOf(e, best.s), 700);
       }
       if (place) {

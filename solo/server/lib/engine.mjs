@@ -421,7 +421,7 @@ export function createEngine({ world, scenarios = [] }) {
     const scenario = scenarioOf(state);
 
     let selected = null, narratorCheck = null;
-    const lore0 = world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, entryIds: [] });
+    const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
 
     if (action.type === 'choice') {
@@ -474,7 +474,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     // Narrate the decided result.
     const after = affordances(next);
-    const lore = world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, entryIds: selected?.kind === 'travel' ? [selected.to] : [] });
+    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, entryIds: selected?.kind === 'travel' ? [selected.to] : [] });
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {

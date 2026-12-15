@@ -16,10 +16,12 @@ export const MINUTES_PER_DAY = 1440;
 export const OPENING_MINUTE = 8 * 60;
 
 const TIME_ZONE = 'America/Panama';
+let formatter; // building an Intl formatter is the slow part; one per isolate
 
 // Same mapping as charterDate() in pack2.js, so the game and the Atlas show the same "today".
 export function charterDate(date = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, year: 'numeric', month: 'numeric', day: 'numeric' })
+  formatter ||= new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, year: 'numeric', month: 'numeric', day: 'numeric' });
+  const parts = Object.fromEntries(formatter
     .formatToParts(date).filter(x => x.type !== 'literal').map(x => [x.type, Number(x.value)]));
   const realDay = Math.floor((Date.UTC(parts.year, parts.month - 1, parts.day) - Date.UTC(parts.year, 0, 1)) / 86400000) + 1;
   const ordinal = Math.min(DAYS_IN_YEAR, realDay);

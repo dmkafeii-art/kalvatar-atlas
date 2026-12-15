@@ -12,7 +12,7 @@
 //   node solo/data/build.mjs            writes .solo-build/lore.public.json and solo/data/catalog.public.json
 //   node solo/data/build.mjs --check    fails if solo/data/catalog.public.json is out of date
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
@@ -286,18 +286,54 @@ export function buildProjection() {
 
 const stable = value => JSON.stringify(value, null, 1) + '\n';
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+export const INDEX_SCHEMA = 'kalvatar-solo-lore-index/1';
+
+// What the Worker carries. The bundle holds a light index (titles, summaries, facts, section titles and refs,
+// places, passages and fares, prices, rumours, starts); the section text of each entry is a separate passage file
+// served privately from the Worker's static assets and fetched only when a scene needs it. Same public data,
+// split so the Worker stays small and quick to start (Cloudflare Free plan: 3 MB, 10 ms of CPU per request).
+export function buildRuntime(lore) {
+  const index = {
+    schema: INDEX_SCHEMA, worldVersion: lore.worldVersion, regions: lore.regions,
+    entries: lore.entries.map(e => ({
+      id: e.id, category: e.category, region: e.region, title: e.title, subtitle: e.subtitle, summary: e.summary,
+      aliases: e.aliases, related: e.related, facts: e.facts, sections: e.sections.map(s => ({ ref: s.ref, title: s.title })),
+    })),
+    rumors: lore.rumors, places: lore.places, travel: lore.travel, economy: { priceList: lore.economy.priceList },
+    peoples: lore.peoples.map(p => ({ id: p.id, name: p.name, playable: p.playable, region: p.region })),
+    homelands: lore.homelands, factions: lore.factions.map(f => ({ id: f.id, name: f.name, category: f.category, region: f.region })),
+    starts: lore.starts,
+  };
+  const passages = lore.entries.map(e => ({ id: e.id, worldVersion: lore.worldVersion, sections: e.sections.map(s => ({ ref: s.ref, title: s.title, text: s.text })) }));
+  return { index, passages };
+}
+
+// Writes every build output under .solo-build/ and the committed catalog.
+export function writeBuild() {
   const { lore, catalog } = buildProjection();
+  const { index, passages } = buildRuntime(lore);
+  const dir = new URL('.solo-build/', ROOT);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(new URL('lore.public.json', dir), JSON.stringify(lore));
+  writeFileSync(new URL('lore.index.json', dir), JSON.stringify(index));
+  const passageDir = new URL(`passages/${lore.worldVersion}/`, dir);
+  rmSync(new URL('passages/', dir), { recursive: true, force: true });
+  mkdirSync(passageDir, { recursive: true });
+  for (const p of passages) writeFileSync(new URL(`${p.id}.json`, passageDir), JSON.stringify(p));
+  writeFileSync(new URL('solo/data/catalog.public.json', ROOT), stable(catalog));
+  return { lore, catalog, index, passages };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const catalogFile = new URL('solo/data/catalog.public.json', ROOT);
   if (process.argv.includes('--check')) {
+    const { catalog } = buildProjection();
     const current = (() => { try { return readFileSync(catalogFile, 'utf8'); } catch { return ''; } })();
     if (current !== stable(catalog)) { console.error('solo/data/catalog.public.json is out of date: run node solo/data/build.mjs'); process.exit(1); }
     console.log('catalog up to date', catalog.worldVersion);
   } else {
-    mkdirSync(new URL('.solo-build/', ROOT), { recursive: true });
-    writeFileSync(new URL('.solo-build/lore.public.json', ROOT), JSON.stringify(lore));
-    writeFileSync(catalogFile, stable(catalog));
-    const size = JSON.stringify(lore).length;
-    console.log(`lore ${lore.worldVersion}: ${lore.entries.length} entries, ${lore.rumors.length} rumours, ${lore.starts.length} starts, ${(size / 1e6).toFixed(2)} MB → .solo-build/lore.public.json`);
+    const { lore, index, passages } = writeBuild();
+    const mb = v => (JSON.stringify(v).length / 1e6).toFixed(2);
+    console.log(`lore ${lore.worldVersion}: ${lore.entries.length} entries, ${lore.rumors.length} rumours, ${lore.starts.length} starts; full ${mb(lore)} MB, Worker index ${mb(index)} MB, ${passages.length} passage files ${mb(passages)} MB → .solo-build/`);
   }
 }

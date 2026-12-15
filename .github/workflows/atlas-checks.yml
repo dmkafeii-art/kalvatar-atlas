@@ -32,8 +32,7 @@ jobs:
           node solo/rules-check.mjs
           node solo/character-check.mjs
           node solo/data/build.mjs --check
-          node solo/data/build.mjs
-          node solo/prepare-client.mjs
+          node solo/server/prepare-site.mjs
           for check in solo/tests/server-*-check.mjs; do
             node "$check"
           done
