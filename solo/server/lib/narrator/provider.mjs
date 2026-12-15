@@ -1,0 +1,102 @@
+// Provider-independent adapter for a model narrator. DISABLED unless every switch is on (see index.mjs):
+// no request leaves the Worker without an owner-configured mode, model, key, prices and budget.
+// Wire formats: Anthropic Messages and OpenAI-compatible Chat Completions. Verify both against the providers'
+// current documentation before the first authorized call; the request shape is isolated in toRequest().
+import { buildPrompt } from './prompt.mjs';
+import { extractJSON } from './contract.mjs';
+
+export class NarratorError extends Error {
+  constructor(code, message) { super(message || code); this.code = code; }
+}
+
+// Prices are US dollars per million tokens, configured by the owner at activation (never guessed here).
+// One dollar per million tokens is one micro-dollar per token, so costs stay in integers of micro-dollars.
+export function costMicro(pricing, usage) {
+  const uncached = Math.max(0, usage.inputTokens - usage.cachedInputTokens);
+  return Math.ceil(uncached * pricing.inputPerMTok + usage.cachedInputTokens * (pricing.cachedInputPerMTok ?? pricing.inputPerMTok) + usage.outputTokens * pricing.outputPerMTok);
+}
+
+const FORMATS = {
+  anthropic: {
+    endpoint: 'https://api.anthropic.com/v1/messages',
+    headers: key => ({ 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }),
+    toRequest: (model, p) => ({
+      model, max_tokens: p.maxOutputTokens, temperature: 0.7,
+      // The rules segment and the scene segment are marked as cacheable prefixes.
+      system: [{ type: 'text', text: p.system, cache_control: { type: 'ephemeral' } }],
+      messages: [{ role: 'user', content: [
+        { type: 'text', text: p.scene, cache_control: { type: 'ephemeral' } },
+        { type: 'text', text: p.turn },
+      ] }],
+    }),
+    fromResponse: body => ({
+      text: (body?.content || []).filter(c => c.type === 'text').map(c => c.text).join(''),
+      inputTokens: (body?.usage?.input_tokens || 0) + (body?.usage?.cache_read_input_tokens || 0) + (body?.usage?.cache_creation_input_tokens || 0),
+      cachedInputTokens: body?.usage?.cache_read_input_tokens || 0,
+      outputTokens: body?.usage?.output_tokens || 0,
+      stop: body?.stop_reason || null,
+    }),
+  },
+  openai: {
+    endpoint: 'https://api.openai.com/v1/chat/completions',
+    headers: key => ({ authorization: `Bearer ${key}`, 'content-type': 'application/json' }),
+    // Providers that cache prompt prefixes automatically reuse the identical system and scene messages.
+    toRequest: (model, p) => ({
+      model, max_completion_tokens: p.maxOutputTokens, response_format: { type: 'json_object' },
+      messages: [{ role: 'system', content: p.system }, { role: 'user', content: p.scene }, { role: 'user', content: p.turn }],
+    }),
+    fromResponse: body => ({
+      text: body?.choices?.[0]?.message?.content || '',
+      inputTokens: body?.usage?.prompt_tokens || 0,
+      cachedInputTokens: body?.usage?.prompt_tokens_details?.cached_tokens || 0,
+      outputTokens: body?.usage?.completion_tokens || 0,
+      stop: body?.choices?.[0]?.finish_reason || null,
+    }),
+  },
+};
+
+export const ATTEMPTS_PER_CALL = 2; // one repair retry when the reply is not valid JSON
+
+export function createProviderNarrator({ format, model, apiKey, endpoint, pricing, fetchImpl = fetch, timeoutMs = 20000 }) {
+  const f = FORMATS[format];
+  if (!f) throw new NarratorError('narrator_misconfigured', 'Unknown provider format');
+  if (!model || !apiKey) throw new NarratorError('narrator_misconfigured', 'Missing model or key');
+  if (!pricing || !(pricing.inputPerMTok >= 0) || !(pricing.outputPerMTok >= 0)) throw new NarratorError('narrator_misconfigured', 'Missing prices');
+
+  async function call(kind, ctx) {
+    const prompt = buildPrompt(kind, ctx);
+    const usages = [];
+    for (let attempt = 1; attempt <= ATTEMPTS_PER_CALL; attempt++) {
+      const started = Date.now();
+      const p = attempt === 1 ? prompt : { ...prompt, turn: prompt.turn + '\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.' };
+      let res;
+      try {
+        res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'error', signal: AbortSignal.timeout(timeoutMs) });
+      } catch {
+        throw Object.assign(new NarratorError('narrator_unreachable'), { usages });
+      }
+      const body = await res.json().catch(() => null);
+      if (!res.ok) throw Object.assign(new NarratorError(res.status === 429 ? 'narrator_rate_limited' : 'narrator_failed', `Provider status ${res.status}`), { usages });
+      const out = f.fromResponse(body);
+      const usage = { provider: format, model, purpose: kind, attempt, inputTokens: out.inputTokens, cachedInputTokens: out.cachedInputTokens, outputTokens: out.outputTokens, latencyMs: Date.now() - started };
+      usage.costMicro = costMicro(pricing, usage);
+      usages.push(usage);
+      const proposal = extractJSON(out.text);
+      if (proposal) return { proposal, usage: sumUsage(usages) };
+    }
+    throw Object.assign(new NarratorError('narrator_invalid'), { usages });
+  }
+
+  return {
+    id: `${format}:${model}`,
+    live: true,
+    interpret: ctx => call('interpret', ctx),
+    narrate: ctx => call('narrate', ctx),
+  };
+}
+
+export function sumUsage(list) {
+  const u = { provider: list[0]?.provider, model: list[0]?.model, purpose: list[0]?.purpose, attempts: list.length, inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, costMicro: 0, latencyMs: 0 };
+  for (const x of list) for (const k of ['inputTokens', 'cachedInputTokens', 'outputTokens', 'costMicro', 'latencyMs']) u[k] += x[k] || 0;
+  return u;
+}

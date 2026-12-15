@@ -1,0 +1,554 @@
+// The validated game engine. It owns every authoritative change: dice, money, items, health, place, quests,
+// party and standing. The narrator only (1) picks one of the actions the engine offers or asks for a check
+// within fixed bounds, and (2) narrates a result the engine has already decided, with a few small, bounded
+// "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
+// proposes is dropped and recorded.
+import { DIFFICULTIES } from '../../rules.mjs';
+import { SKILLS, skillCheck } from '../../character.mjs';
+import { DRAFT, LIMITS, ID, newState, validateState, refExists } from './state.mjs';
+import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
+import { PASSENGER_MODES } from './world.mjs';
+import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
+
+export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
+export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
+const TRUSTED_EFFECTS = new Set(['time', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction']);
+const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
+export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm']);
+const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
+const LOCAL_MOVE_MINUTES = 30; // draft: crossing between two districts of a city
+const GRAVEDAY = 6; // cycle index of Graveday: "never set sail on a Graveday" (calendar.json, cycle#/facts/3)
+const textOf = (v, lang) => (v && typeof v === 'object' ? v[lang] ?? v.en : v) ?? '';
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+// "Go to the Sentinel Docks" / "Ve a los Muelles del Centinela": articles after a preposition.
+export const goTo = { en: n => `Go to ${n.replace(/^The /, 'the ')}`, es: n => `Ve ${n.replace(/^El /, 'al ').replace(/^(La|Los|Las) /, (m, a) => 'a ' + a.toLowerCase() + ' ').replace(/^(?!al |a )/, 'a ')}` };
+
+export class TurnError extends Error {
+  constructor(code, message, status = 422) { super(message || code); this.code = code; this.status = status; }
+}
+
+// ---------------------------------------------------------------- scenarios
+
+export function loadScenario(scenario, world) {
+  const bad = m => { throw new TypeError(`Scenario ${scenario?.id}: ${m}`); };
+  if (!scenario || !ID.test(scenario.id) || scenario.saveLocal !== true) bad('must be save-local and have an id');
+  if (!world.isPlace(scenario.start.placeId) || (scenario.start.siteId && !world.siteOf(scenario.start.placeId, scenario.start.siteId))) bad('start place');
+  const npcIds = new Set();
+  for (const n of scenario.npcs) {
+    if (!/^local:[a-z0-9-]+$/.test(n.id) || npcIds.has(n.id)) bad('npc id ' + n.id);
+    if (!world.isPlace(n.placeId) || (n.siteId && !world.siteOf(n.placeId, n.siteId))) bad('npc place ' + n.id);
+    npcIds.add(n.id);
+  }
+  const items = scenario.items || {};
+  for (const id of Object.keys(items)) if (!/^local:[a-z0-9-]+$/.test(id)) bad('item id ' + id);
+  for (const [id, q] of Object.entries(scenario.quests || {})) {
+    if (!/^local:[a-z0-9-]+$/.test(id)) bad('quest id ' + id);
+    if (!Number.isInteger(q.reward?.bits) || q.reward.bits < 0 || q.reward.bits > 10_000) bad('quest reward ' + id);
+    for (const r of q.reward.relationships || []) if (!npcIds.has(r.npc)) bad('reward npc ' + r.npc);
+  }
+  const beatIds = new Set();
+  for (const b of scenario.beats) {
+    if (!/^beat:[a-z0-9-]+$/.test(b.id) || beatIds.has(b.id)) bad('beat id ' + b.id);
+    beatIds.add(b.id);
+    if (!world.isPlace(b.at.placeId) || (b.at.siteId && !world.siteOf(b.at.placeId, b.at.siteId))) bad('beat place ' + b.id);
+    if (b.check && (!Object.hasOwn(SKILLS, b.check.skill) || !DIFFICULTIES.includes(b.check.dc))) bad('beat check ' + b.id);
+    if (b.npc && !npcIds.has(b.npc)) bad('beat npc ' + b.id);
+    const branches = b.check ? [b.success, b.failure] : [b.outcome];
+    for (const br of branches) {
+      if (!br?.text?.en || !br.text.es) bad('beat text ' + b.id);
+      for (const e of br.effects) {
+        if (!SCENARIO_EFFECTS.has(e.type)) bad(`effect ${e.type} not allowed in ${b.id}`);
+        if (['item_add', 'item_remove'].includes(e.type) && !items[e.item] && !world.item(e.item)) bad('item ' + e.item);
+        if (['quest', 'reward'].includes(e.type) && !scenario.quests?.[e.quest]) bad('quest ' + e.quest);
+        if (e.npc && !npcIds.has(e.npc)) bad('effect npc ' + e.npc);
+        if (e.type === 'faction' && !world.factions.has(e.faction)) bad('faction ' + e.faction);
+      }
+    }
+  }
+  return Object.freeze({ ...scenario, npcIndex: new Map(scenario.npcs.map(n => [n.id, n])) });
+}
+
+// ---------------------------------------------------------------- engine
+
+const PRIORITY = { recover: 0, quest: 0, talk: 1, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+// Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
+export function suggest(list, n) {
+  const sorted = [...list].sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
+  const out = [], perKind = {};
+  for (const cap of [1, 2, Infinity]) for (const a of sorted) {
+    if (out.length >= n) return out;
+    if (out.includes(a) || (perKind[a.kind] || 0) >= cap) continue;
+    out.push(a); perKind[a.kind] = (perKind[a.kind] || 0) + 1;
+  }
+  return out;
+}
+
+export function createEngine({ world, scenarios = [] }) {
+  const byScenario = new Map(scenarios.map(s => { const x = loadScenario(s, world); return [x.id, x]; }));
+  const byStart = new Map([...byScenario.values()].map(s => [s.start.placeId, s]));
+
+  const scenarioOf = state => (state.start.scenario ? byScenario.get(state.start.scenario) : null);
+  const itemName = (state, id) => scenarioOf(state)?.items?.[id]?.name || world.item(id)?.item || null;
+  const clockOf = state => clockAt(state.time.epoch, state.time.elapsedMinutes);
+  const here = state => state.location;
+
+  function startable() {
+    return world.lore.starts.filter(s => s.status !== 'blocked').map(s => ({ ...s, scenario: byStart.get(s.id)?.id || null }));
+  }
+
+  function createState({ characterInput, origin, startId, language, epoch }) {
+    const start = world.start(startId);
+    if (!start || start.status === 'blocked') throw new TurnError('start_unavailable', 'This start is not available', 422);
+    const scenario = byStart.get(start.id) || null;
+    const state = newState({
+      characterInput, origin, language, epoch, worldVersion: world.worldVersion, world,
+      start: { id: start.id, scenario: scenario?.id || null, placeId: start.id, siteId: scenario?.start.siteId ?? start.sites?.[0]?.id ?? null },
+    });
+    for (const n of scenario?.npcs || []) {
+      state.npcs[n.id] = {
+        id: n.id, entry: null, saveLocal: true, name: n.name, role: n.role, placeId: n.placeId, siteId: n.siteId ?? null,
+        status: 'present', met: false, relationship: { trust: 0, respect: 0, affection: 0, grievances: [] }, memory: [],
+      };
+    }
+    return validateState(state, world);
+  }
+
+  const npcsHere = state => Object.values(state.npcs).filter(n => n.status === 'companion'
+    || (n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
+
+  function questStage(state, id) {
+    const q = state.quests[id];
+    return q ? `${q.status}:${q.stage}` : 'none';
+  }
+
+  function beatOpen(state, b) {
+    const w = b.when || {}, loc = here(state);
+    if (b.at.placeId !== loc.placeId || (b.at.siteId && b.at.siteId !== loc.siteId)) return false;
+    for (const [q, want] of Object.entries(w.quest || {})) {
+      const stage = questStage(state, q);
+      if (want === 'none' ? stage !== 'none' : !(stage === want || stage.startsWith(want + ':') || state.quests[q]?.status === want)) return false;
+    }
+    if (w.has && !state.inventory.some(i => (i.itemId || i.localId) === w.has)) return false;
+    if (w.met && !state.npcs[w.met]?.met) return false;
+    if (w.notMet && state.npcs[w.notMet]?.met) return false;
+    if (w.flag && !state.flags[w.flag]) return false;
+    if (w.notFlag && state.flags[w.notFlag]) return false;
+    if (b.npc && !npcsHere(state).some(n => n.id === b.npc)) return false;
+    return true;
+  }
+
+  // Every action the engine will accept this turn, with its mechanics already decided.
+  function affordances(state) {
+    const lang = state.language, loc = here(state), list = [];
+    const add = a => list.push({ available: true, reason: null, ...a });
+    if (state.status === 'defeated') {
+      add({ id: 'recover', kind: 'recover', label: { en: 'Come to', es: 'Recobra el sentido' }, minutes: 8 * 60,
+        outcome: { text: null, effects: [{ type: 'health', set: 1 }, { type: 'condition_add', condition: 'exhausted' }] } });
+      return list;
+    }
+    if (state.status !== 'active') return list;
+    const scenario = scenarioOf(state);
+    for (const b of scenario?.beats || []) if (beatOpen(state, b)) add({ ...b, source: 'scenario' });
+
+    add({ id: 'look', kind: 'look', label: { en: 'Take in your surroundings', es: 'Observa lo que te rodea' }, minutes: 10, keywords: ['look', 'around', 'observe', 'mira', 'observa', 'alrededor'],
+      outcome: { text: null, effects: [{ type: 'discover', ref: `${loc.placeId}#/summary`, kind: 'atlas' }] } });
+    add({ id: 'wait', kind: 'wait', label: { en: 'Wait a while', es: 'Espera un rato' }, minutes: 60, keywords: ['wait', 'espera'], outcome: { text: null, effects: [] } });
+
+    for (const site of world.place(loc.placeId)?.sites || []) {
+      if (site.id === loc.siteId) continue;
+      add({ id: `move:${site.id}`, kind: 'move', label: site.name ? { en: goTo.en(site.name.en), es: goTo.es(site.name.es) } : site.label, minutes: LOCAL_MOVE_MINUTES, keywords: [site.id.replace(/-/g, ' ')],
+        outcome: { text: null, effects: [{ type: 'move', placeId: loc.placeId, siteId: site.id }] } });
+    }
+    for (const n of npcsHere(state)) {
+      if (n.status !== 'companion' && n.met) add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 10, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
+      const def = scenario?.npcIndex.get(n.id);
+      if (def?.recruitable && n.met && n.status === 'present') {
+        const need = def.recruitTrust ?? DRAFT.recruitTrust;
+        const full = state.party.companions.length >= LIMITS.companions;
+        add({ id: `recruit:${n.id}`, kind: 'recruit', npc: n.id, label: { en: `Ask ${n.name.en} to travel with you`, es: `Pídele a ${n.name.es} que viaje contigo` }, minutes: 10,
+          keywords: ['join', 'travel with', 'recruit', 'come with', 'acompa', 'unete', 'viaja conmigo', n.name.en.toLowerCase().split(' ')[0]],
+          available: !full && n.relationship.trust >= need, reason: full ? 'party_full' : n.relationship.trust < need ? 'not_enough_trust' : null,
+          outcome: { text: null, effects: [{ type: 'recruit', npc: n.id }, { type: 'npc_memory', npc: n.id, text: 'Agreed to travel with the player.' }] } });
+      }
+      if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 10, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
+    }
+    for (const it of world.marketAt(loc.placeId)) {
+      add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, label: { en: `Buy: ${it.name.en} (${it.price} ${it.price === 1 ? 'Bit' : 'Bits'})`, es: `Compra: ${it.name.es} (${it.price} ${it.price === 1 ? 'Ola' : 'Olas'})` }, minutes: 15,
+        keywords: ['buy', 'purchase', 'compra', ...it.name.en.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3)],
+        available: state.purse.bits >= it.price, reason: state.purse.bits >= it.price ? null : 'purse',
+        outcome: { text: null, effects: [{ type: 'bits', delta: -it.price, why: 'purchase' }, { type: 'item_add', item: it.id, qty: 1 }] } });
+    }
+    const bed = world.lodgingAt(loc.placeId);
+    if (bed) {
+      const clock = clockOf(state), now = clock.time.hour * 60 + clock.time.minute;
+      const untilMorning = ((6 * 60 - now) + MINUTES_PER_DAY) % MINUTES_PER_DAY || MINUTES_PER_DAY;
+      add({ id: 'rest:inn', kind: 'rest', price: bed.price, label: { en: `Take a bed for the night (${bed.price} Bits)`, es: `Toma una cama para la noche (${bed.price} Olas)` }, minutes: Math.max(8 * 60, untilMorning),
+        keywords: ['rest', 'sleep', 'bed', 'inn', 'descans', 'dormir', 'cama', 'posada'], available: state.purse.bits >= bed.price, reason: state.purse.bits >= bed.price ? null : 'purse',
+        outcome: { text: null, effects: [{ type: 'bits', delta: -bed.price, why: 'lodging' }, { type: 'health', set: 'max' }, { type: 'condition_remove', condition: 'exhausted' }, { type: 'condition_remove', condition: 'soaked' }] } });
+    }
+    const graveday = clockOf(state).cycle === GRAVEDAY;
+    for (const r of world.routesFrom(loc.placeId)) {
+      const dest = world.entry(r.to);
+      for (const mode of PASSENGER_MODES) {
+        const fare = world.fare(mode, r.days, loc.placeId, r.to);
+        if (!fare) continue;
+        const afford = state.purse.bits >= fare.bits;
+        add({ id: `travel:${r.to}:${mode}`, kind: 'travel', to: r.to, mode, days: fare.days, price: fare.bits,
+          label: { en: `Sail to ${dest.title.en}: ${world.modes.get(mode).name.en}, ${fare.days} ${fare.days === 1 ? 'day' : 'days'}, ${fare.bits} ${fare.bits === 1 ? 'Bit' : 'Bits'}`, es: `Navega a ${dest.title.es}: ${world.modes.get(mode).name.es}, ${fare.days} ${fare.days === 1 ? 'día' : 'días'}, ${fare.bits} ${fare.bits === 1 ? 'Ola' : 'Olas'}` },
+          minutes: fare.days * MINUTES_PER_DAY, keywords: ['sail', 'travel', 'passage', 'go to', 'navega', 'viaja', 'pasaje', dest.title.en.toLowerCase(), dest.title.es.toLowerCase(), mode],
+          available: afford && !graveday, reason: graveday ? 'graveday' : afford ? null : 'purse',
+          outcome: { text: null, effects: [{ type: 'bits', delta: -fare.bits, why: 'passage' }, { type: 'move', placeId: r.to, siteId: null }] }, source: r.source });
+      }
+    }
+    return list;
+  }
+
+  // ------------------------------------------------------------ effects
+
+  function checkEffect(state, e, scenario) {
+    switch (e.type) {
+      case 'time': return Number.isInteger(e.minutes) && e.minutes >= 0 && e.minutes <= 90 * MINUTES_PER_DAY;
+      case 'bits': return Number.isInteger(e.delta) && (e.delta < 0 ? state.purse.bits + e.delta >= 0 : false);
+      case 'item_add': return Number.isInteger(e.qty) && e.qty > 0 && e.qty <= 100 && Boolean(itemName(state, e.item));
+      case 'item_remove': return Number.isInteger(e.qty) && e.qty > 0 && (state.inventory.find(i => (i.itemId || i.localId) === e.item)?.qty || 0) >= e.qty;
+      case 'move': return world.isPlace(e.placeId) && (e.siteId == null || Boolean(world.siteOf(e.placeId, e.siteId)));
+      case 'health': return e.set === 'max' || e.set === 1 || (Number.isInteger(e.delta) && Math.abs(e.delta) <= 10);
+      case 'condition_add': case 'condition_remove': return DRAFT.conditions.includes(e.condition);
+      case 'quest': return Boolean(scenario?.quests?.[e.quest]) && ['offered', 'active', 'completed', 'failed'].includes(e.status) && typeof e.stage === 'string';
+      case 'reward': return Boolean(scenario?.quests?.[e.quest]);
+      case 'relationship': return Boolean(state.npcs[e.npc]) && ['trust', 'respect', 'affection'].every(k => e[k] == null || (Number.isInteger(e[k]) && Math.abs(e[k]) <= 3));
+      case 'npc_memory': return Boolean(state.npcs[e.npc]) && typeof e.text === 'string' && e.text.length > 0 && e.text.length <= LIMITS.memoryText;
+      case 'meet': return Boolean(state.npcs[e.npc]);
+      case 'recruit': return state.npcs[e.npc]?.status === 'present' && state.party.companions.length < LIMITS.companions;
+      case 'dismiss': return state.npcs[e.npc]?.status === 'companion';
+      case 'flag': return /^[a-z0-9-]{1,40}$/.test(e.flag) && typeof e.value === 'boolean';
+      case 'discover': return ['atlas', 'rumor'].includes(e.kind) && refExists(world, e.ref);
+      case 'event': return typeof e.text === 'string' && e.text.length > 0 && e.text.length <= LIMITS.eventText;
+      case 'faction': return world.factions.has(e.faction) && Number.isInteger(e.delta) && Math.abs(e.delta) <= 1;
+      default: return false;
+    }
+  }
+
+  // Applies already-checked effects to a draft state. Returns a list of what changed, for the delta.
+  function applyEffects(s, effects, turn, scenario, notes) {
+    for (const e of effects) {
+      switch (e.type) {
+        case 'time': s.time.elapsedMinutes = Math.min(LIMITS.elapsedMinutes, s.time.elapsedMinutes + e.minutes); break;
+        case 'bits': s.purse.bits += e.delta; break;
+        case 'item_add': {
+          const have = s.inventory.find(i => (i.itemId || i.localId) === e.item);
+          if (have) have.qty = Math.min(LIMITS.stack, have.qty + e.qty);
+          else if (s.inventory.length < LIMITS.inventory) {
+            const local = scenario?.items?.[e.item];
+            s.inventory.push({ id: e.item.replace(/[^a-z0-9:._-]/g, '-'), itemId: local ? null : e.item, localId: local ? e.item : undefined, name: itemName(s, e.item), qty: e.qty, source: local ? `save-local:${scenario.id}` : world.item(e.item).ref, acquiredTurn: turn });
+          }
+          break;
+        }
+        case 'item_remove': {
+          const have = s.inventory.find(i => (i.itemId || i.localId) === e.item);
+          have.qty -= e.qty;
+          if (have.qty <= 0) s.inventory.splice(s.inventory.indexOf(have), 1);
+          break;
+        }
+        case 'move':
+          s.location = { placeId: e.placeId, siteId: e.siteId ?? null };
+          for (const id of s.party.companions) { s.npcs[id].placeId = e.placeId; s.npcs[id].siteId = e.siteId ?? null; }
+          break;
+        case 'health':
+          s.health.current = e.set === 'max' ? s.health.max : e.set === 1 ? 1 : clamp(s.health.current + e.delta, 0, s.health.max);
+          break;
+        case 'condition_add': if (!s.health.conditions.includes(e.condition)) s.health.conditions.push(e.condition); break;
+        case 'condition_remove': s.health.conditions = s.health.conditions.filter(c => c !== e.condition); break;
+        case 'quest': {
+          const q = s.quests[e.quest] || (s.quests[e.quest] = { id: e.quest, title: scenario.quests[e.quest].title, status: 'offered', stage: 'start', rewarded: false, saveLocal: true, log: [] });
+          q.status = e.status; q.stage = e.stage;
+          q.log.push({ turn, status: e.status, stage: e.stage });
+          if (q.log.length > LIMITS.questLog) q.log.shift();
+          break;
+        }
+        case 'reward': {
+          const q = s.quests[e.quest];
+          if (!q || q.status !== 'completed' || q.rewarded) { notes.push(`reward for ${e.quest} not paid again`); break; }
+          const r = scenario.quests[e.quest].reward;
+          s.purse.bits = Math.min(LIMITS.bits, s.purse.bits + r.bits);
+          for (const rel of r.relationships || []) applyEffects(s, [{ type: 'relationship', npc: rel.npc, trust: rel.trust || 0, respect: rel.respect || 0, affection: rel.affection || 0 }], turn, scenario, notes);
+          q.rewarded = true;
+          break;
+        }
+        case 'relationship': {
+          const r = s.npcs[e.npc].relationship;
+          for (const k of ['trust', 'respect', 'affection']) if (e[k]) r[k] = clamp(r[k] + e[k], -LIMITS.relationship, LIMITS.relationship);
+          if (e.soft) s.npcs[e.npc].softDay = clockOf(s).dayOfStory;
+          break;
+        }
+        case 'npc_memory': {
+          const m = s.npcs[e.npc].memory;
+          m.push({ turn, text: e.text });
+          if (m.length > LIMITS.npcMemory) m.shift();
+          break;
+        }
+        case 'meet': s.npcs[e.npc].met = true; break;
+        case 'recruit': s.npcs[e.npc].status = 'companion'; s.party.companions.push(e.npc); break;
+        case 'dismiss':
+          s.party.companions = s.party.companions.filter(id => id !== e.npc);
+          Object.assign(s.npcs[e.npc], { status: 'present', placeId: s.location.placeId, siteId: s.location.siteId });
+          break;
+        case 'flag': if (e.value) s.flags[e.flag] = true; else delete s.flags[e.flag]; break;
+        case 'discover':
+          if (!s.discovered.some(d => d.ref === e.ref)) { s.discovered.push({ ref: e.ref, kind: e.kind, turn }); if (s.discovered.length > LIMITS.discovered) s.discovered.shift(); }
+          break;
+        case 'event':
+          s.events.push({ id: `event-${turn}-${s.events.length}`, turn, placeId: s.location.placeId, text: e.text, saveLocal: true });
+          if (s.events.length > LIMITS.events) s.events.shift();
+          break;
+        case 'faction': {
+          const f = s.factions[e.faction] || (s.factions[e.faction] = { standing: 0 });
+          f.standing = clamp(f.standing + e.delta, -LIMITS.factionStanding, LIMITS.factionStanding);
+          break;
+        }
+      }
+    }
+  }
+
+  // Narrator proposals that may touch soft state, with tighter bounds than trusted effects.
+  function softEffects(state, proposals, ctx, check, rejected) {
+    const counts = {}, out = [];
+    const present = new Set(npcsHere(state).filter(n => n.met).map(n => n.id));
+    for (const p of proposals || []) {
+      const reject = why => rejected.push({ proposal: p, why });
+      if (!p || !SOFT_EFFECTS.includes(p.type)) { reject('not a soft effect'); continue; }
+      counts[p.type] = (counts[p.type] || 0) + 1;
+      if (counts[p.type] > SOFT_LIMITS[p.type]) { reject('too many of this kind'); continue; }
+      switch (p.type) {
+        case 'npc_memory':
+          if (!present.has(p.npc) || typeof p.text !== 'string' || !p.text.trim() || p.text.length > LIMITS.memoryText) { reject('npc not present or text invalid'); continue; }
+          out.push({ type: 'npc_memory', npc: p.npc, text: p.text.trim() }); break;
+        case 'relationship': {
+          const deltas = ['trust', 'respect', 'affection'].filter(k => p[k] != null);
+          if (!present.has(p.npc) || deltas.length === 0 || deltas.some(k => ![-1, 0, 1].includes(p[k]))) { reject('relationship out of bounds'); continue; }
+          // One narrated nudge per person per day of the story, so talk alone cannot farm trust.
+          if (state.npcs[p.npc].softDay === clockOf(state).dayOfStory || out.some(e => e.type === 'relationship' && e.npc === p.npc)) { reject('already nudged today'); continue; }
+          out.push({ type: 'relationship', npc: p.npc, soft: true, ...Object.fromEntries(deltas.map(k => [k, p[k]])) }); break;
+        }
+        case 'discover':
+          if (!ctx.lore.some(l => l.ref === p.ref)) { reject('reference was not in the context'); continue; }
+          out.push({ type: 'discover', ref: p.ref, kind: ctx.lore.find(l => l.ref === p.ref).kind === 'rumor' ? 'rumor' : 'atlas' }); break;
+        case 'event':
+          if (typeof p.text !== 'string' || !p.text.trim() || p.text.length > LIMITS.eventText) { reject('event text invalid'); continue; }
+          out.push({ type: 'event', text: p.text.trim() }); break;
+        case 'time':
+          if (!Number.isInteger(p.minutes) || p.minutes < 0 || p.minutes > SOFT_LIMITS.maxMinutes) { reject('time out of bounds'); continue; }
+          out.push({ type: 'time', minutes: p.minutes }); break;
+        case 'harm':
+          if (!check || check.success || check.stakes !== 'harm' || check.source !== 'narrator') { reject('harm needs a failed risky check'); continue; }
+          if (!Number.isInteger(p.amount) || p.amount < 1 || p.amount > SOFT_LIMITS.maxHarm) { reject('harm out of bounds'); continue; }
+          out.push({ type: 'health', delta: -p.amount });
+          if (p.condition && DRAFT.conditions.includes(p.condition) && p.condition !== 'wounded') out.push({ type: 'condition_add', condition: p.condition });
+          break;
+      }
+    }
+    return out.filter(e => checkEffect(state, e, null));
+  }
+
+  // ------------------------------------------------------------ context for the narrator
+
+  function contextFor(state, action, offered, lore) {
+    const lang = state.language, loc = here(state), place = world.entry(loc.placeId), site = loc.siteId ? world.siteOf(loc.placeId, loc.siteId) : null;
+    const c = state.character;
+    return {
+      language: lang,
+      turn: state.history.turns + 1,
+      character: {
+        name: c.name, pronouns: c.pronouns, ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
+        background: c.background === 'custom' ? c.customBackground : c.background, goal: c.goal, attributes: c.attributes, trained: c.trained,
+        health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
+      },
+      place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
+      clock: clockOf(state),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ role: textOf(n.role, lang) })),
+      quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
+      purse: state.purse.bits,
+      inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
+      affordances: offered.filter(a => a.available).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
+      unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
+      lore,
+      recent: state.history.recent.slice(-4),
+      summary: state.history.summary,
+      action,
+      allowed: { skills: Object.keys(SKILLS), dcs: [...DIFFICULTIES], modes: [...MODES], stakes: [...STAKES], soft: [...SOFT_EFFECTS], conditions: DRAFT.conditions.filter(c => c !== 'wounded') },
+    };
+  }
+
+  function summarizeDelta(before, after) {
+    const items = [];
+    const count = s => Object.fromEntries(s.inventory.map(i => [i.itemId || i.localId, i]));
+    const a = count(before), b = count(after);
+    for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const d = (b[id]?.qty || 0) - (a[id]?.qty || 0);
+      if (d) items.push({ id, name: (b[id] || a[id]).name, qty: d });
+    }
+    const rel = [];
+    for (const [id, n] of Object.entries(after.npcs)) {
+      const o = before.npcs[id];
+      for (const k of ['trust', 'respect', 'affection']) if (o && o.relationship[k] !== n.relationship[k]) rel.push({ npc: id, [k]: n.relationship[k] - o.relationship[k] });
+    }
+    const quests = Object.values(after.quests).filter(q => JSON.stringify(q) !== JSON.stringify(before.quests[q.id])).map(q => ({ id: q.id, title: q.title, status: q.status, stage: q.stage, rewarded: q.rewarded }));
+    return {
+      bits: after.purse.bits - before.purse.bits,
+      items,
+      health: after.health.current - before.health.current,
+      conditions: { added: after.health.conditions.filter(c => !before.health.conditions.includes(c)), removed: before.health.conditions.filter(c => !after.health.conditions.includes(c)) },
+      location: JSON.stringify(after.location) !== JSON.stringify(before.location) ? after.location : null,
+      minutes: after.time.elapsedMinutes - before.time.elapsedMinutes,
+      quests,
+      relationships: rel,
+      party: JSON.stringify(after.party.companions) !== JSON.stringify(before.party.companions) ? after.party.companions : null,
+      met: Object.values(after.npcs).filter(n => n.met && !before.npcs[n.id]?.met).map(n => ({ id: n.id, name: n.name })),
+      discovered: after.discovered.filter(d => !before.discovered.some(x => x.ref === d.ref)).map(d => d.ref),
+      status: after.status !== before.status ? after.status : null,
+    };
+  }
+
+  // ------------------------------------------------------------ a turn
+
+  async function playTurn({ state, action, narrator, dice }) {
+    if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
+    const lang = state.language;
+    const offered = affordances(state);
+    const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
+    const turn = state.history.turns + 1;
+    const scenario = scenarioOf(state);
+
+    let selected = null, narratorCheck = null;
+    const lore0 = world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, entryIds: [] });
+    const ctx = contextFor(state, action, offered, lore0);
+
+    if (action.type === 'choice') {
+      selected = offered.find(a => a.id === action.choiceId) || null;
+      if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
+      if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
+    } else {
+      if (state.status === 'defeated') { selected = offered[0]; }
+      else {
+        const res = await narrator.interpret(ctx);
+        record.calls.push(res.usage);
+        const v = validateInterpretation(res.proposal, ctx);
+        record.interpretation = v.value;
+        record.rejected.push(...v.errors.map(why => ({ stage: 'interpret', why })));
+        if (!v.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable interpretation', 502);
+        if (v.value.affordance) {
+          selected = offered.find(a => a.id === v.value.affordance && a.available) || null;
+          if (!selected) record.rejected.push({ stage: 'interpret', why: 'affordance not available: ' + v.value.affordance });
+        }
+        if (!selected && v.value.check) narratorCheck = v.value.check;
+      }
+    }
+
+    // Resolve with server dice.
+    let check = null, branch;
+    const rollDie = dice.roll;
+    if (selected?.check) {
+      const r = skillCheck(state.character, selected.check.skill, { dc: selected.check.dc, mode: selected.check.mode || 'normal', rollD20: rollDie });
+      check = { ...r, source: 'engine', stakes: null };
+      branch = r.success ? selected.success : selected.failure;
+    } else if (selected) {
+      branch = selected.outcome;
+    } else if (narratorCheck) {
+      const r = skillCheck(state.character, narratorCheck.skill, { dc: narratorCheck.dc, mode: narratorCheck.mode, rollD20: rollDie });
+      check = { ...r, source: 'narrator', stakes: narratorCheck.stakes, reason: narratorCheck.reason };
+      branch = { text: null, effects: [] };
+    } else {
+      branch = { text: null, effects: [] };
+    }
+
+    const effects = [...branch.effects];
+    const minutes = selected?.minutes ?? (narratorCheck ? 20 : 5);
+    for (const e of effects) {
+      if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
+    }
+    const next = structuredClone(state);
+    const notes = [];
+    applyEffects(next, effects, turn, scenario, notes);
+    applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
+
+    // Narrate the decided result.
+    const after = affordances(next);
+    const lore = world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, entryIds: selected?.kind === 'travel' ? [selected.to] : [] });
+    const narrateCtx = {
+      ...contextFor(next, action, after, lore),
+      resolution: {
+        affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang) } : null,
+        check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
+        authored: branch.text ? textOf(branch.text, lang) : null,
+        delta: summarizeDelta(state, next),
+      },
+    };
+    const told = await narrator.narrate(narrateCtx);
+    record.calls.push(told.usage);
+    const nv = validateNarration(told.proposal, narrateCtx);
+    record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
+    if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
+
+    const soft = softEffects(next, nv.value.proposals, narrateCtx, check, record.rejected);
+    applyEffects(next, soft, turn, scenario, notes);
+
+    if (next.health.current === 0 && next.status === 'active') {
+      next.status = next.character.deathMode === 'permanent' ? 'ended' : 'defeated';
+    } else if (next.status === 'defeated' && selected?.kind === 'recover') {
+      next.status = 'active';
+    }
+
+    const summaryLine = nv.value.summary || (selected ? textOf(selected.label, lang) : (action.text || '').slice(0, 120));
+    next.history.turns = turn;
+    next.history.recent.push({ turn, action: action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
+    if (next.history.recent.length > LIMITS.recentTurns) {
+      const old = next.history.recent.shift();
+      next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
+    }
+    validateState(next, world);
+
+    // Choices: the narrator's, if they point at real actions; the engine fills the rest.
+    const open = affordances(next).filter(a => a.available);
+    const choices = [];
+    for (const ch of nv.value.choices) if (open.some(a => a.id === ch.id) && !choices.some(x => x.id === ch.id)) choices.push({ id: ch.id, label: ch.label });
+    for (const a of suggest(open, 5)) {
+      if (choices.length >= 5) break;
+      if (!choices.some(c => c.id === a.id)) choices.push({ id: a.id, label: textOf(a.label, lang) });
+    }
+
+    record.dice = dice.used;
+    record.affordance = selected?.id || null;
+    record.notes = notes;
+    const response = {
+      turn,
+      narration: nv.value.narration,
+      speaker: nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null } : null,
+      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: 'free' },
+      check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
+      delta: summarizeDelta(state, next),
+      choices,
+      lore: lore.map(l => ({ ref: l.ref, title: l.title, kind: l.kind })),
+      clock: clockOf(next),
+      status: next.status,
+    };
+    return { state: next, response, record };
+  }
+
+  // What the player's screen may show: no unmet strangers, the clock worked out, the suggested choices and the
+  // full list of actions (markets, passages) the engine accepts right now.
+  function playerView(state) {
+    const lang = state.language;
+    const offered = affordances(state);
+    return {
+      ...state,
+      npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met)),
+      clock: clockOf(state),
+      place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
+      choices: suggest(offered.filter(a => a.available), 5).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
+      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
+    };
+  }
+
+  return { world, startable, createState, affordances, playTurn, playerView, contextFor, scenarioOf };
+}

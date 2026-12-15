@@ -1,0 +1,24 @@
+// Solo RPG Worker: LOCAL DEVELOPMENT AND DRY-RUN BUILDS ONLY. Not deployed, no routes, no workers.dev URL.
+// Separate name, database and origin from the Campaigns Worker (server/wrangler.jsonc). Never point this at the
+// Campaigns database. A staging config with a real D1 id is created only after Kafeii authorizes it, and stays
+// out of Git like server/wrangler.production.json.
+{
+  "name": "kalvatar-solo",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "SOLO_ORIGIN": "http://127.0.0.1:8788",
+    "SOLO_AI_MODE": "mock",
+    "SOLO_GLOBAL_MONTHLY_MICROUSD": "0"
+  },
+  "d1_databases": [
+    {
+      "binding": "SOLO_DB",
+      "database_name": "kalvatar-solo-dev",
+      "database_id": "00000000-0000-4000-8000-00000000501a",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

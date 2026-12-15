@@ -27,6 +27,16 @@ jobs:
           for check in tests/*-check.mjs; do
             node "$check"
           done
+      - name: Check the solo RPG rules and backend
+        run: |
+          node solo/rules-check.mjs
+          node solo/character-check.mjs
+          node solo/data/build.mjs --check
+          node solo/data/build.mjs
+          for check in solo/tests/server-*-check.mjs; do
+            node "$check"
+          done
+          npx --yes wrangler@4.92.0 deploy --dry-run --config solo/server/wrangler.jsonc --outdir "$RUNNER_TEMP/kalvatar-solo-build"
       - name: Build the campaign Worker
         run: |
           node tools/prepare-campaign-site.mjs

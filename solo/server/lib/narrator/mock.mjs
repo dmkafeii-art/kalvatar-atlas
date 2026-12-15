@@ -1,0 +1,119 @@
+// The mock narrator: deterministic, offline, free. It reads the same bounded context a model would and returns
+// the same JSON, so the whole loop (validation, engine, saves, budgets) runs without any paid API.
+// Its usage report carries the token count the equivalent model prompt would have had, so playtests with
+// the mock show what a live narrator would cost.
+import { buildPrompt } from './prompt.mjs';
+import { suggest } from '../engine.mjs';
+
+const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+const VERBS = {
+  buy: ['buy', 'purchase', 'pay for', 'compr', 'pagar'],
+  travel: ['sail', 'travel', 'passage', 'voyage', 'ship to', 'navega', 'viaj', 'zarp', 'pasaje'],
+  rest: ['rest', 'sleep', 'bed', 'inn', 'descans', 'dorm', 'cama', 'posada'],
+  look: ['look', 'observe', 'around', 'survey', 'mira', 'observ', 'alrededor'],
+  move: ['go to', 'walk to', 'head to', 'make my way', 've a', 'voy a', 'camina', 'dirig'],
+  talk: ['talk', 'speak', 'chat', 'habl', 'convers', 'charl'],
+  recruit: ['join', 'recruit', 'travel with', 'come with', 'acompa', 'unete', 'viaja conmigo'],
+  wait: ['wait', 'espera'],
+  dismiss: ['part ways', 'dismiss', 'separ', 'despid'],
+  quest: [],
+};
+const RISKS = [
+  [/\b(climb|jump|swim|lift|force|break|trep|salt|nad|levant|forz|romp)/, { skill: 'athletics', dc: 13, stakes: 'harm' }],
+  [/\b(sneak|hide|steal|pickpocket|escond|sigil|rob|hurt)/, { skill: 'stealth', dc: 13, stakes: 'opportunity' }],
+  [/\b(lie|bluff|deceive|mient|engan|enga)/, { skill: 'deception', dc: 13, stakes: 'trust' }],
+  [/\b(persuade|convince|haggle|bargain|convenc|persuad|regate)/, { skill: 'persuasion', dc: 13, stakes: 'trust' }],
+  [/\b(search|investigate|examine|inspect|busc|investig|examin|inspecc)/, { skill: 'investigation', dc: 13, stakes: 'time' }],
+  [/\b(listen|watch|spot|notice|escuch|vigil|not[ae])/, { skill: 'awareness', dc: 10, stakes: 'none' }],
+];
+
+const T = {
+  en: {
+    pause: 'You take a breath and let the moment settle.',
+    nothing: 'You try it. The world shrugs, and the moment passes.',
+    move: s => `You make your way to ${s.replace(/^The /, 'the ')}.`,
+    buy: (item, price) => `You count out ${price} and take ${item}.`,
+    travel: (to, days) => `The passage takes ${days} ${days === 1 ? 'day' : 'days'} of sea and weather before you come ashore at ${to}.`,
+    rest: 'You take a bed for the night and wake rested at the first bell.',
+    wait: 'Time passes.',
+    talk: n => `${n} talks with you a while.`,
+    recruit: n => `${n} shoulders a bag and falls in beside you.`,
+    dismiss: n => `You and ${n} part ways, for now.`,
+    recover: 'You come to, aching and slow, but alive.',
+    success: i => `You try${i ? ` to ${i}` : ''}, and it works.`,
+    failure: i => `You try${i ? ` to ${i}` : ''}, and it does not go your way.`,
+  },
+  es: {
+    pause: 'Respiras hondo y dejas que el momento se asiente.',
+    nothing: 'Lo intentas. El mundo se encoge de hombros y el momento pasa.',
+    move: s => `Te diriges ${s.replace(/^El /, 'al ').replace(/^(La|Los|Las) /, (m, a) => 'a ' + a.toLowerCase() + ' ').replace(/^(?!al |a )/, 'a ')}.`,
+    buy: (item, price) => `Cuentas ${price} y te llevas ${item}.`,
+    travel: (to, days) => `La travesía dura ${days} ${days === 1 ? 'día' : 'días'} de mar y de tiempo antes de desembarcar en ${to}.`,
+    rest: 'Tomas una cama para la noche y despiertas con la primera campana, ya con fuerzas.',
+    wait: 'El tiempo pasa.',
+    talk: n => `${n} conversa contigo un rato.`,
+    recruit: n => `${n} se echa una bolsa al hombro y camina a tu lado.`,
+    dismiss: n => `Tú y ${n} se separan, por ahora.`,
+    recover: 'Recobras el sentido. Todo duele y te cuesta moverte, pero sigues con vida.',
+    success: () => 'Lo intentas y te sale bien.',
+    failure: () => 'Lo intentas y no sale como esperabas.',
+  },
+};
+
+function usageFor(kind, ctx) {
+  const p = buildPrompt(kind, ctx);
+  return { provider: 'mock', model: 'mock-1', purpose: kind, inputTokens: p.estimate.inputTokens, cachedInputTokens: 0, outputTokens: Math.round(p.maxOutputTokens / 3), costMicro: 0, latencyMs: 0, estimated: true };
+}
+
+export function createMockNarrator() {
+  return {
+    id: 'mock-1',
+    live: false,
+    async interpret(ctx) {
+      const text = fold(ctx.action.text);
+      if (!text.trim()) return { proposal: { affordance: null, intent: '', check: null }, usage: usageFor('interpret', ctx) };
+      let best = null, bestScore = 0;
+      for (const a of ctx.affordances) {
+        const verb = (VERBS[a.kind] || []).some(v => text.includes(v)) ? 2 : 0;
+        const words = fold(a.label).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !['your', 'with', 'tuya', 'para', 'days', 'dias', 'bits', 'olas'].includes(w));
+        const hits = words.filter(w => text.includes(w)).length;
+        const score = verb + hits;
+        if (score > bestScore && (verb > 0 ? hits > 0 || ['look', 'wait', 'rest'].includes(a.kind) : hits >= 2)) { best = a; bestScore = score; }
+      }
+      if (best) return { proposal: { affordance: best.id, intent: best.label, check: null }, usage: usageFor('interpret', ctx) };
+      const risk = RISKS.find(([re]) => re.test(text));
+      const check = risk ? { ...risk[1], mode: 'normal', reason: 'uncertain action' } : null;
+      return { proposal: { affordance: null, intent: String(ctx.action.text).slice(0, 120), check }, usage: usageFor('interpret', ctx) };
+    },
+
+    async narrate(ctx) {
+      const t = T[ctx.language] || T.en, r = ctx.resolution, a = r.affordance;
+      const npcName = id => ctx.npcs.find(n => n.id === id)?.name || '';
+      const npcId = a && /^(talk|recruit|dismiss):/.test(a.id) ? a.id.split(':').slice(1).join(':') : null;
+      let narration = r.authored || '';
+      const proposals = [];
+      if (!narration) {
+        if (!a) narration = r.check ? (r.check.success ? t.success('') : t.failure('')) : ctx.action.text ? t.nothing : t.pause;
+        else if (a.kind === 'look') narration = ctx.lore[0]?.text?.split(/(?<=[.!?])\s/)[0] || t.pause;
+        else if (a.kind === 'move') narration = t.move(ctx.place.site?.name || ctx.place.name);
+        else if (a.kind === 'buy') narration = t.buy(r.delta.items[0]?.name?.[ctx.language] || '', `${-r.delta.bits} ${ctx.language === 'es' ? 'Olas' : 'Bits'}`);
+        else if (a.kind === 'travel') narration = t.travel(ctx.place.name, Math.round(r.delta.minutes / 1440));
+        else if (a.kind === 'rest') narration = t.rest;
+        else if (a.kind === 'talk') narration = t.talk(npcName(npcId));
+        else if (a.kind === 'recruit') narration = t.recruit(npcName(npcId));
+        else if (a.kind === 'dismiss') narration = t.dismiss(npcName(npcId));
+        else if (a.kind === 'recover') narration = t.recover;
+        else narration = t.wait;
+      }
+      if (a?.kind === 'look' && ctx.lore[0]) proposals.push({ type: 'discover', ref: ctx.lore[0].ref });
+      if (a?.kind === 'talk' && npcId) proposals.push({ type: 'npc_memory', npc: npcId, text: 'Talked with the player.' });
+      if (r.check && !r.check.success && r.check.stakes === 'harm') proposals.push({ type: 'harm', amount: 1, condition: 'bruised' });
+      const choices = suggest(ctx.affordances, 4).map(x => ({ id: x.id, label: x.label }));
+      return {
+        proposal: { narration, speaker: npcId && ctx.npcs.some(n => n.id === npcId) ? npcId : null, choices, proposals, summary: (a?.label || ctx.action.text || '').slice(0, 120) },
+        usage: usageFor('narrate', ctx),
+      };
+    },
+  };
+}
