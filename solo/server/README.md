@@ -200,7 +200,7 @@ The rules segment (about 580 tokens for interpret, 740 for narrate) is identical
 **Controls**
 
 - Per player per minute (8) and per day (150 turns), for the mock too.
-- Per player per day (USD 0.20) and per month (USD 2); global per month (USD 0 by default, so nothing paid can run).
+- Per player per day (USD 0.50) and per month (USD 3); global per month (USD 0 by default, so nothing paid can run).
 - Reservations are atomic in D1 (one statement checks all three ceilings and the kill switch); settlement happens once; a hold never settled expires after ten minutes and is charged in full.
 - A lease on the save stops two requests from spending on the same turn.
 - Telemetry: `solo_usage` has one row per call (tokens, cached tokens, cost, latency, outcome; no text). Mock rows carry the estimated tokens a live prompt would have had.
@@ -251,3 +251,7 @@ Everything below is free on Cloudflare's and Google's free tiers, and nothing is
 Optional extra lock: Cloudflare Access (Zero Trust, free for small teams) in front of the whole staging address, allowing only the alpha emails.
 
 Paid narration stays off: the staging config forces `SOLO_AI_MODE=mock` and `SOLO_GLOBAL_MONTHLY_MICROUSD=0`, the database starts with `ai_enabled = '0'`, and `staging-admin.mjs` has no command to turn it on. Turning it on later needs Kafeii's decision on provider, model, prices and budget (see Cost and `MODEL-EVALUATION.md`).
+
+## Owner administration and personal budgets
+
+Configure the Worker runtime secret `SOLO_OWNER_EMAIL` with the owner's exact invited, verified Google email. Never put the address in Git. Without this setting the admin screen and endpoint are inaccessible. The owner still needs an active game invitation and valid Google session. The hosted UI shows Administration only to that account; `GET /api/solo/admin` and same-origin `POST /api/solo/admin` also enforce the owner server-side. Invite/revoke, set daily/monthly amounts, restore defaults, see recorded usage by save and global held/spent/remaining. Invitation in Google OAuth Testing must still be added in Google Cloud separately. No read access to other players' narration or save contents is introduced. Existing `solo_settings` stores per-email overrides; no migration required. Default player $0.50/day and $3/month, owner $2/day and $10/month; explicit Worker player variables take precedence over defaults and should be updated to 500000/3000000 microdollars. Individual overrides supersede these personal ceilings. The global environment cap and D1 AI kill switch remain authoritative for everyone. The generated pilot still has $1 global/month unless the owner explicitly changes its runtime/build configuration. No API credit balance is fetched; the dashboard displays internal usage and limits only. Resets use UTC. All costs are integer microdollars and reservations count held money. No automatic purchases or budget resets.

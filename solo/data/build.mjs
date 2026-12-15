@@ -308,6 +308,7 @@ export function buildRuntime(lore) {
     })),
     rumors: lore.rumors, places: lore.places, travel: lore.travel, economy: { priceList: lore.economy.priceList },
     peoples: lore.peoples.map(p => ({ id: p.id, name: p.name, playable: p.playable, region: p.region })),
+    demographics: lore.demographics || {},
     homelands: lore.homelands, factions: lore.factions.map(f => ({ id: f.id, name: f.name, category: f.category, region: f.region })),
     starts: lore.starts,
   };

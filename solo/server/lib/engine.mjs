@@ -3,13 +3,14 @@
 // within fixed bounds, and (2) narrates a result the engine has already decided, with a few small, bounded
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
-import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART } from './living-world.mjs';
+import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext } from './living-world.mjs';
 import { DIFFICULTIES } from '../../rules.mjs';
 import { SKILLS, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
+import { splitPlayerInput } from './narrator/prompt.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
@@ -373,27 +374,33 @@ export function createEngine({ world, scenarios = [] }) {
   function contextFor(state, action, offered, lore) {
     const lang = state.language, loc = here(state), place = world.entry(loc.placeId), site = loc.siteId ? world.siteOf(loc.placeId, loc.siteId) : null;
     const c = state.character;
+    const focus = npcsHere(state).find(n => n.id === state.history.focus && (n.met || n.status === 'companion'));
+    const input = splitPlayerInput(action.text || '');
+    const last = state.history.lastExchange;
+    const lastExchange = last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
     return {
+      input,
+      conversation: { focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
       localScene: livingScene(world,state,clockOf(state)),
       preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
       character: {
-        name: c.name, sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
-        background: c.background === 'custom' ? c.customBackground : c.background, goal: c.goal, attributes: c.attributes, trained: c.trained,
+        name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: playerSocialContext(world,state), sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
+        background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: c.attributes, trained: c.trained,
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:npcIdentity(n), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
-      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang),identity:npcIdentity(n)}:{}) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:npcIdentity(n,lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang),identity:npcIdentity(n,lang)}:{}) })),
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
       affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
-      recent: state.history.recent.slice(-4),
+      recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
       summary: state.history.summary,
       action,
       allowed: { skills: Object.keys(SKILLS), dcs: [...DIFFICULTIES], modes: [...MODES], stakes: [...STAKES], soft: [...SOFT_EFFECTS], conditions: DRAFT.conditions.filter(c => c !== 'wounded') },
@@ -445,8 +452,11 @@ export function createEngine({ world, scenarios = [] }) {
     let selected = null, narratorCheck = null;
     const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,state,clockOf(state)), entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
+    const oocOnly = action.type === 'free' && ctx.input.oocOnly;
 
-    if (action.type === 'choice') {
+    if (oocOnly) {
+      // A player question is not an in-world action, even if a model proposes one.
+    } else if (action.type === 'choice') {
       selected = offered.find(a => a.id === action.choiceId) || null;
       if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
@@ -485,7 +495,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
 
     const effects = [...branch.effects];
-    const minutes = selected?.minutes ?? (narratorCheck ? 20 : 5);
+    const minutes = oocOnly ? 0 : (selected?.minutes ?? (narratorCheck ? 20 : 5));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }
@@ -502,8 +512,18 @@ export function createEngine({ world, scenarios = [] }) {
       next = structuredClone(state);
     }
     const notes = [];
+    // Explicit table-talk corrections can redirect the conversation, never move or meet anyone.
+    if (oocOnly) {
+      const fold = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const correction = fold(ctx.input.outOfCharacter.join(' ')).match(/(?:me referia a|me refiero a|hablaba con|le hablaba a|i meant|i was talking to|i am talking to|i'm talking to)\s+([^.!?,;]+)/);
+      if (correction) {
+        const words = correction[1].trim().split(/\s+/);
+        const candidates = npcsHere(next).filter(n => (n.met || n.status === 'companion') && [fold(textOf(n.name,lang)), fold(textOf(n.name,lang)).split(/\s+/)[0]].some(name => name && (correction[1].trim() === name || words[0] === name)));
+        if (candidates.length === 1) next.history.focus = candidates[0].id;
+      }
+    }
     applyEffects(next, effects, turn, scenario, notes);
-    if (!restoring) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
+    if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
     syncLiving(world,next,clockOf(next));
     // Narrate the decided result.
@@ -512,6 +532,7 @@ export function createEngine({ world, scenarios = [] }) {
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {
+        oocOnly, intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
         authored: branch.text ? textOf(branch.text, lang) : null,
@@ -524,7 +545,8 @@ export function createEngine({ world, scenarios = [] }) {
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
-    const soft = restoring ? [] : softEffects(next, nv.value.proposals, narrateCtx, check, record.rejected);
+    const soft = restoring || oocOnly ? [] : softEffects(next, nv.value.proposals, narrateCtx, check, record.rejected);
+    if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
     syncLiving(world,next,clockOf(next));
@@ -541,12 +563,24 @@ export function createEngine({ world, scenarios = [] }) {
     const takeCheckpoint = Boolean(reason) && !restoring && next.status === 'active' && next.health.current > 0;
     if (takeCheckpoint) next.checkpoint = { turn, reason, placeId: next.location.placeId };
 
-    const summaryLine = nv.value.summary || (selected ? textOf(selected.label, lang) : (action.text || '').slice(0, 120));
+    const present = npcsHere(next).filter(n => n.met || n.status === 'companion');
+    const canFocus = id => present.some(n => n.id === id);
+    if (restoring) next.history.focus = null;
+    else if (!oocOnly) {
+      const moved = JSON.stringify(state.location) !== JSON.stringify(next.location);
+      const previous = next.history.focus;
+      const spoken = nv.value.speaker;
+      const addressed = selected?.kind === 'talk' ? selected.npc : null;
+      next.history.focus = canFocus(spoken) ? spoken : canFocus(addressed) ? addressed : !moved && canFocus(previous) ? previous : null;
+    }
+    if (restoring) next.history.lastExchange = null;
+    else if (!oocOnly) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: (selected ? textOf(selected.label, lang) : ctx.input.inCharacter).slice(0, 220), reply: nv.value.narration.slice(0, 360) };
+    const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120));
     next.history.turns = turn;
-    next.history.recent.push({ turn, action: action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
+    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
-      next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
+      if (old.action !== 'ooc') next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
     }
     validateState(next, world);
 
@@ -565,9 +599,9 @@ export function createEngine({ world, scenarios = [] }) {
     const response = {
       turn,
       narration: nv.value.narration,
-      ...(nv.value.interlude === 'privacy' && !restoring && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
-      speaker: nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
-      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: 'free' },
+      ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
+      speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
+      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: oocOnly ? 'ooc' : 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
       delta: summarizeDelta(state, next),
       choices,
@@ -590,6 +624,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...state,
       preferences: normalizeNarrative(state.preferences),
       localScene: livingScene(world,state,clockOf(state)),
+      conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
       localPeople:npcsHere(state).filter(n=>!n.saveLocal).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),

@@ -1,5 +1,15 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova:** owner-only dashboard, player $0.50/$3 and owner $2/$10, individual caps and quota display; 17 isolated/SQL checks passed; full integration and Cloudflare activation pending.
+
+- **Implemented in review branch — Nova:** private backstory context and personal hooks; eight isolated prompt checks passed; full server/model QA and deployment pending.
+
+- **Implemented in review branch — Nova:** player appearance, pronouns and regional ancestry familiarity in narrator; 12 isolated checks passed, full runtime/model QA pending. No new canon or deployment.
+
+- **Implemented in review branch — Nova:** connected narrator scene grounding for five venues, Emma/Andy portrayal, last exchange retention and pacing; 23 isolated checks passed, full integration and deployment pending (PR #44).
+
+- **Implemented in review branch — Nova:** hosted solo scene continuity, OOC input separation and present interlocutor focus; seven parser/prompt checks passed, full server and browser QA pending. No deployment or new canon.
+
 Claim a task before starting it (owner and **In progress**), commit and push. Kafeii approves anything that touches canon; Nova leads anything visual.
 
 Status: **Proposed**, **Approved**, **In progress**, **Done**.

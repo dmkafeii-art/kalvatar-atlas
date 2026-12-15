@@ -74,7 +74,7 @@ export function createMockNarrator() {
     id: 'mock-1',
     live: false,
     async interpret(ctx) {
-      const text = fold(ctx.action.text);
+      const text = fold(ctx.input?.inCharacter ?? ctx.action.text);
       if (!text.trim()) return { proposal: { affordance: null, intent: '', check: null }, usage: usageFor('interpret', ctx) };
       let best = null, bestScore = 0;
       for (const a of ctx.affordances) {
@@ -94,6 +94,12 @@ export function createMockNarrator() {
       const t = T[ctx.language] || T.en, r = ctx.resolution, a = r.affordance;
       const npcName = id => ctx.npcs.find(n => n.id === id)?.name || '';
       const npcId = a && /^(talk|meet|recruit|dismiss):/.test(a.id) ? a.id.split(':').slice(1).join(':') : null;
+      if (r.oocOnly) {
+        const where = ctx.place.site?.name || ctx.place.name;
+        const names = ctx.npcs.map(n => n.name).join(', ');
+        const narration = ctx.language === 'es' ? `Fuera de personaje: estás en ${where}.${names ? ' Aquí están: ' + names + '.' : ''} El narrador de prueba no puede responder preguntas abiertas.` : `Out of character: you are at ${where}.${names ? ' Present: ' + names + '.' : ''} The offline mock cannot answer open-ended questions.`;
+        return { proposal: { narration, speaker: null, choices: [], proposals: [], summary: '' }, usage: usageFor('narrate', ctx) };
+      }
       let narration = r.authored || '';
       const proposals = [];
       if (!narration) {

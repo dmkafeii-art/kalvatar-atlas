@@ -61,7 +61,7 @@ export default {
     const service = createSoloService({
       db: env.SOLO_DB, engine, auth, origin: env.SOLO_ORIGIN,
       narrator: createNarrator(env), pricing: cfg.live ? cfg.pricing : null,
-      limits, budget: createBudget({ db: env.SOLO_DB, limits }),
+      limits, ownerEmail: env.SOLO_OWNER_EMAIL, budget: createBudget({ db: env.SOLO_DB, limits, ownerEmail: env.SOLO_OWNER_EMAIL }),
     });
     return service.handle(request);
   },

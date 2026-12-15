@@ -15,6 +15,7 @@ import { TurnError } from './engine.mjs';
 import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
 import { validateState, migrateState, newSecret } from './state.mjs';
+import { isOwner, normalizeEmail, OWNER_LIMITS } from './budget.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
 
 const MAX_BODY = 16 * 1024;
@@ -34,7 +35,7 @@ const json = (status, body, extra = {}) => new Response(body === null ? null : J
 const error = (status, code, extra = {}, headers = {}) => json(status, { error: code, ...extra }, headers);
 const isUniqueViolation = e => /UNIQUE constraint failed|SQLITE_CONSTRAINT/i.test(String(e?.message || e));
 
-export function createSoloService({ db, engine, auth, origin, narrator, pricing = null, limits, budget, now = () => Date.now() }) {
+export function createSoloService({ db, engine, auth, origin, narrator, pricing = null, limits, budget, ownerEmail = '', now = () => Date.now() }) {
   const stmt = (sql, ...args) => db.prepare(sql).bind(...args);
   const iso = () => new Date(now()).toISOString();
   const secs = () => Math.floor(now() / 1000);
@@ -62,6 +63,52 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
 
   const meta = row => ({ id: row.id, title: row.title, startId: row.start_id, status: row.status, version: row.version, worldVersion: row.world_version, createdAt: row.created_at, updatedAt: row.updated_at,
     checkpoint: row.checkpoint_version ? { version: row.checkpoint_version, reason: row.checkpoint_reason, at: row.checkpoint_at } : null });
+
+  // Owner-only administration. Emails and quotas are never public and never passed to the narrator.
+  async function adminOverview() {
+    const month = iso().slice(0,7), day = iso().slice(0,10);
+    const rows = (await stmt(`SELECT i.email, i.invited_at, i.revoked_at, u.id AS userId,
+      d.value AS daily, m.value AS monthly,
+      COALESCE(bd.spent,0) AS spentTodayMicro, COALESCE(bd.held,0) AS heldTodayMicro,
+      COALESCE(bm.spent,0) AS spentMonthMicro, COALESCE(bm.held,0) AS heldMonthMicro
+      FROM solo_invites i LEFT JOIN users u ON lower(u.email)=i.email
+      LEFT JOIN solo_settings d ON d.key='budget.daily:'||i.email
+      LEFT JOIN solo_settings m ON m.key='budget.monthly:'||i.email
+      LEFT JOIN solo_budget bd ON bd.scope='user:'||u.id||':'||?
+      LEFT JOIN solo_budget bm ON bm.scope='user:'||u.id||':'||?
+      ORDER BY i.revoked_at IS NOT NULL, i.email LIMIT 200`,day,month).all()).results || [];
+    const players = rows.map(({daily,monthly,userId,...row}) => {
+      const owner=isOwner(row,ownerEmail);
+      return {...row,owner,registered:!!userId,dailyMicro:daily==null?(owner?OWNER_LIMITS.dailyMicro:limits.userDailyMicro):Number(daily),monthlyMicro:monthly==null?(owner?OWNER_LIMITS.monthlyMicro:limits.userMonthlyMicro):Number(monthly)};
+    });
+    const global = await stmt('SELECT held, spent FROM solo_budget WHERE scope=?','global:'+month).first();
+    const games = (await stmt(`SELECT x.save_id AS saveId, u.email, SUM(x.cost_micro) AS costMicro, COUNT(*) AS calls,
+      COUNT(DISTINCT x.turn_id) AS turns FROM solo_usage x JOIN users u ON u.id=x.user_id
+      WHERE x.created_at>=? GROUP BY x.save_id,u.email ORDER BY costMicro DESC LIMIT 100`,
+      Math.floor(Date.parse(month+'-01T00:00:00Z')/1000)).all()).results || [];
+    return json(200,{players,games,month,global:{capMicro:limits.globalMonthlyMicro,spentMicro:global?.spent||0,heldMicro:global?.held||0},defaults:{dailyMicro:limits.userDailyMicro,monthlyMicro:limits.userMonthlyMicro},ownerDefaults:OWNER_LIMITS});
+  }
+  async function adminChange(request) {
+    const body=await readBody(request),email=normalizeEmail(body?.email);
+    if(!email)return error(422,'invalid_email');
+    if(body.action==='invite'){
+      await stmt('INSERT INTO solo_invites (email,invited_at) VALUES (?,?) ON CONFLICT(email) DO UPDATE SET revoked_at=NULL',email,iso()).run();
+    }else if(body.action==='revoke'){
+      if(isOwner({email},ownerEmail))return error(422,'cannot_revoke_owner');
+      await stmt('UPDATE solo_invites SET revoked_at=? WHERE email=?',iso(),email).run();
+    }else if(body.action==='budget'||body.action==='reset_budget'){
+      if(!(await stmt('SELECT 1 AS ok FROM solo_invites WHERE email=?',email).first()))return error(404,'not_found');
+      const daily='budget.daily:'+email,monthly='budget.monthly:'+email;
+      if(body.action==='reset_budget'){
+        await db.batch([stmt('DELETE FROM solo_settings WHERE key=?',daily),stmt('DELETE FROM solo_settings WHERE key=?',monthly)]);
+      }else{
+        if(![body.dailyMicro,body.monthlyMicro].every(v=>Number.isSafeInteger(v)&&v>=0&&v<=100_000_000)||body.dailyMicro>body.monthlyMicro)return error(422,'invalid_budget');
+        const sql='INSERT INTO solo_settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value';
+        await db.batch([stmt(sql,daily,String(body.dailyMicro)),stmt(sql,monthly,String(body.monthlyMicro))]);
+      }
+    }else return error(422,'invalid_admin_action');
+    return adminOverview();
+  }
 
   // ---------------------------------------------------------------- saves
 
@@ -202,7 +249,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if (narrator.live) {
       const amount = worstCaseTurn(pricing, action.type).micro;
       reservation = await budget.reserve({ userId: user.userId, saveId: id, turnId: body.turnId, amountMicro: Math.max(1, amount) });
-      if (!reservation.ok) { await release(); return error(reservation.code === 'ai_disabled' ? 503 : 429, reservation.code); }
+      if (!reservation.ok) { await release(); return error(reservation.code === 'ai_disabled' ? 503 : 429, reservation.code, { period: reservation.period, quotas: await budget.status(user.userId) }); }
     }
 
     const usages = [];
@@ -262,7 +309,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       const cur = await stmt('SELECT version FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
       return error(409, 'stale_version', { currentVersion: cur?.version ?? null });
     }
-    return json(200, { ...stored, replayed: false, view: engine.playerView(result.state) });
+    return json(200, { ...stored, replayed: false, view: engine.playerView(result.state), quotas: await budget.status(user.userId) });
   }
 
   // ---------------------------------------------------------------- routing
@@ -279,7 +326,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (path === '/api/solo/session' && method === 'GET') {
           const alpha = await invited(user);
           return json(200, {
-            signedIn: Boolean(user), alpha, user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
+            signedIn: Boolean(user), alpha, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
             narrator: { mode: narrator.live ? 'live' : 'mock' }, quotas: user && alpha ? await budget.status(user.userId) : null,
           });
         }
@@ -288,6 +335,12 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (!(await invited(user))) return error(403, 'alpha_invite_required');
         if (method !== 'GET' && request.headers.get('Origin') !== origin) return error(403, 'bad_origin');
 
+        if (path === '/api/solo/admin') {
+          if(!isOwner(user,ownerEmail))return error(403,'owner_required');
+          if(method==='GET')return await adminOverview();
+          if(method==='POST')return await adminChange(request);
+          return error(405,'method_not_allowed');
+        }
         if (path === '/api/solo/saves') {
           if (method === 'GET') return await listSaves(user);
           if (method === 'POST') return await createSave(request, user);

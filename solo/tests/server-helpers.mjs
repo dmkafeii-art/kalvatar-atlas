@@ -71,8 +71,8 @@ export function signIn(db, { email, name = 'Tester', invite = true }) {
 export function makeService({ db = createD1(), narrator = createMockNarrator(), env = {}, now, pricing = null, sharedEngine } = {}) {
   const limits = limitsFrom(env);
   const auth = createGoogleAuth({ DB: db, ATLAS_ORIGIN: ORIGIN, GOOGLE_CLIENT_ID: 'solo-test.apps.googleusercontent.com', GOOGLE_CLIENT_SECRET: 'test-only' });
-  const budget = createBudget({ db, limits, now });
-  const service = createSoloService({ db, engine: sharedEngine || engine(), auth, origin: ORIGIN, narrator, pricing, limits, budget, now });
+  const budget = createBudget({ db, limits, now, ownerEmail: env.SOLO_OWNER_EMAIL });
+  const service = createSoloService({ db, engine: sharedEngine || engine(), auth, origin: ORIGIN, narrator, pricing, limits, budget, now, ownerEmail: env.SOLO_OWNER_EMAIL });
   return { db, service, budget, limits };
 }
 

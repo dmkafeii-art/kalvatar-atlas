@@ -12,6 +12,7 @@ const counter = makeCounter(), ok = counter.assert;
 const root = new URL('../../', import.meta.url);
 const L = lore();
 const { index, passages } = buildRuntime(L);
+ok(JSON.stringify(index.demographics) === JSON.stringify(L.demographics || {}), 'runtime keeps public regional NPC weights');
 const byId = new Map(passages.map(p => [p.id, p]));
 
 // Shape and size.
@@ -21,7 +22,7 @@ ok(passages.length === L.entries.length && L.entries.every(e => JSON.stringify(b
 const indexGzip = gzipSync(JSON.stringify(index)).length;
 ok(indexGzip < 1_000_000, `index ${Math.round(indexGzip / 1024)} KB gzipped, well under the Free plan's 3 MB Worker limit`);
 ok(secretLeaks(index).leaks.length === 0 && secretLeaks(passages).leaks.length === 0, 'no GM secret in the index or the passages');
-for (const k of ['npcs', 'creatures', 'encounterTables', 'occupations', 'demographics', 'religions', 'policy']) ok(!(k in index), `${k} not carried by the Worker`);
+for (const k of ['npcs', 'creatures', 'encounterTables', 'occupations', 'religions', 'policy']) ok(!(k in index), `${k} not carried by the Worker`);
 
 // Same retrieval from the index with passages as from the full projection, in both languages.
 let loads = 0;
