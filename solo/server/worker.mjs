@@ -47,7 +47,7 @@ export default {
     assets = env.ASSETS || null;
     const authEnv = { ...env, DB: env.SOLO_DB, ATLAS_ORIGIN: env.SOLO_ORIGIN };
     const localAuth = devAuth(env);
-    const googleAuth = createGoogleAuth(authEnv);
+    const googleAuth = createGoogleAuth(authEnv, fetch, { detailedErrors: true });
     const auth = localAuth || { ...googleAuth, links: returnTo => ({
       ...googleAuth.links(returnTo),
       configured: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.SOLO_ORIGIN === url.origin),
