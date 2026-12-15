@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** stable NPC dialogue colors and optional per-quote attribution, neutral when unknown; no secret traits, permissions or game effects.
+- **Implemented in review branch — Nova:** stable dialogue palette, optional validated per-quote speaker labels; 42 isolated checks passed, full CI pending.
 
 - **Implemented in review branch — Nova:** compact resource bars, admin cards, and quoted speech styling; 29 isolated UI checks passed, full CI and deploy pending.
 
