@@ -192,8 +192,12 @@ function renderBudget(){
  const items=[[tr('Hoy','Today'),day],[tr('Mes','Month'),month],[tr('Turnos','Turns'),turns,String]];
  const top=el('div',null,'budget-top');top.append(el('span',tr('RECURSOS DEL NARRADOR','NARRATOR RESOURCES'),'kicker'),el('span',tr('Disponible: ','Available: ')+usd(effective),'budget-available'));
  const details=el('details',null,'budget-detail');details.open=wasOpen;details.append(el('summary',tr('Detalles de consumo','Usage details')),quotaDetails(items));
- if(q.dayResetsAt){const reset=new Date(q.dayResetsAt);if(Number.isFinite(reset.getTime()))details.append(el('p',tr('Reinicio diario: ','Daily reset: ')+reset.toLocaleString(lang==='es'?'es-PA':'en-US',{dateStyle:'medium',timeStyle:'short'}),'muted'))}
- details.append(el('p',tr('El disponible efectivo incluye el límite global compartido.','Effective availability includes the shared global cap.'),'muted'));
+ if(q.dayResetsAt){const reset=new Date(q.dayResetsAt);if(Number.isFinite(reset.getTime())){
+  const current=new Date(reset.getTime()-1),monthly=new Date(Date.UTC(current.getUTCFullYear(),current.getUTCMonth()+1,1));
+  const fmt=d=>d.toLocaleString(lang==='es'?'es-PA':'en-US',{dateStyle:'medium',timeStyle:'short'});
+  details.append(el('p',tr('Reinicio diario: ','Daily reset: ')+fmt(reset),'muted'),el('p',tr('Reinicio mensual: ','Monthly reset: ')+fmt(monthly),'muted'));
+ }}
+ details.append(el('p',q.globalRemainingMicro!=null&&q.globalRemainingMicro<Math.min(day.remaining,month.remaining)?tr('El límite global compartido restringe tu saldo disponible.','The shared global cap limits your available budget.'):tr('El disponible efectivo incluye el límite global compartido.','Effective availability includes the shared global cap.'),'muted'));
  box.replaceChildren(top,quotaGrid(items),details);
 }
 function amountInput(m,label){const i=el('input');i.type='number';i.min='0';i.max='100';i.step='0.01';i.required=true;i.value=(m/1e6).toFixed(2);i.setAttribute('aria-label',label);const wrap=el('label',label);wrap.append(i);return {i,wrap}}
