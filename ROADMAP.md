@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** preserve character backstory as private GM context and allow organic personal hooks without rewriting canon.
+- **Implemented in review branch — Nova:** private backstory context and personal hooks; eight isolated prompt checks passed; full server/model QA and deployment pending.
 
 - **Implemented in review branch — Nova:** player appearance, pronouns and regional ancestry familiarity in narrator; 12 isolated checks passed, full runtime/model QA pending. No new canon or deployment.
 
