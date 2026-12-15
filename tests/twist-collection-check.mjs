@@ -32,3 +32,17 @@ const unavailable={getItem(){return null},setItem(){throw Error('quota')}};
 assert.throws(()=>api.twistChange(unavailable,'single',{id:'x',card}),/quota/);
 for(const marker of ['sq-view-collection','sq-save-bulk','data-twist-save','data-twist-bulk-card','sq-manual','sq-save-status'])assert(src.includes(marker),marker);
 console.log('Twist collection: capacity, persistence, duplicates, invalid data, manual cards and storage failures passed.');
+
+const identitySource=src.slice(src.indexOf(' const twistNameKey'),src.indexOf(' function card()'));
+const identity=new Function(identitySource+'return {twistOfficialElowen,twistGeneratedName,twistIdentity};')();
+const oldElowen={name:'Elowen Silverthorn',border:'plain',line:'Bronze · Goldwind Lodge · Human',bio:'A deed. A quirk.',steel:2,wit:3,luck:4};
+assert.equal(identity.twistIdentity(oldElowen).kind,'generated');
+assert.equal(identity.twistIdentity({...oldElowen,name:'Elowen Lindholm',origin:'generated'}).kind,'generated');
+assert.equal(identity.twistIdentity({...oldElowen,origin:'official',entryId:'elowen-silverthorn'}).id,'elowen-silverthorn');
+assert.equal(identity.twistOfficialElowen('Elowen Espinaplata'),'elowen-silverthorn');
+assert.equal(identity.twistOfficialElowen('Elowen Lindholm'),null);
+assert.equal(identity.twistIdentity({name:'Elowen Silverthorn',border:'gilt'}).kind,'unverified');
+let calls=0;
+assert.equal(identity.twistGeneratedName(()=>++calls===1?'Elowen Silverthorn':'Elowen Lindholm',new Set(['elowen silverthorn'])),'Elowen Lindholm');
+assert.equal(identity.twistGeneratedName(()=>'Elowen Silverthorn',new Set(['elowen silverthorn'])),'Elowen Silverthorn');
+console.log('Twist identity: legacy cards, official name variants, and generated identity checks passed.');
