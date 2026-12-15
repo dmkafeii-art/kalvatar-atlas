@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** The Sacred Orders: bilingual religious institutions, rank proposals, ceremonies, sacred journeys, ritual objects and disputes.
+
 - **Implemented (branch) — Nova:** sacred identities for 8 pantheons (vector marks, palettes, clothing, materials, architecture, recognition), 13 triad symbol concepts and individual canonical symbols. Source checks passed; visual browser QA pending.
 
 - **Implemented (branch) — Nova:** divine covenants and religious catalogue, 8 pantheons, 13 triads, 1 seasonal circle, 55 counterpart pairs covering all 81 individual powers; proposed affiliations explicitly labeled. Source checks passed; browser and hosted RPG integration pending.
