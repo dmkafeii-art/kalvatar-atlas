@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: Alpha 01.5 — dice disclosure and English
+
+- Alpha 01.5 local playtest: actions show d20 skill and actual DC before selection, with possible enemy roll or enemy-only roll noted. No dice badge on deterministic actions. Added English presentation of interface, choices, skills, journal, companion information and all 70 long narrative strings/outcomes; English wording is adapted, not a literal line-by-line translation. Same action IDs, mechanics, Spanish internal save state and v1 key; EN/ES links and Atlas language-aware entry links, revision 015. English typed actions recognize translated labels/aliases. Dictionary embedded so downloaded HTML remains standalone. 86 regression assertions passed using actual JS with deterministic dice and simulated DOM, including cross-language save equality and roll labels. Real browser/deployment QA and copyediting pending. Hosted alpha unchanged; no new canon or paid AI.
+
+
 ## 2026-12-15, Nova: Twist collection
 
 - Twist collection in Adventurers > Side Quests: prominent collection button with independent 20 single-card and 5 full five-card bulk slots; save a selected card from a new opening or archived bulk, save whole twist, remove entries, manually enter named/custom cards with finish and optional exact stats. Preserves the generated name, description, border, biography and stats; source label distinguishes manual entries from opened cards. Browser-local storage `kalvatar-twist-collection-v1`, no account sync; existing odds and opening mechanic unchanged. Capacity never silently evicts cards. Interpreted bulk as a full five-card twist. `adventurers.js?v=60`, `adventurers.css?v=26`; syntax and storage regressions passed against actual code, persistent `tests/twist-collection-check.mjs` added. Real browser and live deployment checks pending.
