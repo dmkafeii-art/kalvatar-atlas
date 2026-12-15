@@ -102,7 +102,7 @@ export default {
     },
     {
       id: 'beat:nell-crate', kind: 'talk', npc: 'local:nell', minutes: 20,
-      at: { placeId: 'goldwind', siteId: 'sentinel-docks' }, when: { notMet: 'local:nell', notFlag: 'helped-nell-crate' },
+      at: { placeId: 'goldwind', siteId: 'sentinel-docks' }, when: { notMet: 'local:nell' },
       label: { en: 'Help the dockhand free a jammed crate', es: 'Ayuda a la estibadora a liberar una caja atascada' },
       keywords: ['help', 'dockhand', 'crate', 'nell', 'ayuda', 'estibadora', 'caja'],
       check: { skill: 'athletics', dc: 13 },
@@ -112,7 +112,7 @@ export default {
           es: 'Con un último tirón compartido, la caja se suelta. La estibadora sonríe, se limpia las manos y dice que se llama Nell Brackwater.',
         },
         effects: [
-          { type: 'meet', npc: 'local:nell' }, { type: 'flag', flag: 'helped-nell-crate', value: true },
+          { type: 'meet', npc: 'local:nell' },
           { type: 'relationship', npc: 'local:nell', trust: 2 },
           { type: 'npc_memory', npc: 'local:nell', text: 'Helped free a jammed crate without being asked.' },
         ],
@@ -123,7 +123,7 @@ export default {
           es: 'La caja se mueve y luego te muerde los nudillos al bajar. La estibadora se ríe, sin malicia, y te dice que se llama Nell Brackwater.',
         },
         effects: [
-          { type: 'meet', npc: 'local:nell' }, { type: 'flag', flag: 'helped-nell-crate', value: true },
+          { type: 'meet', npc: 'local:nell' },
           { type: 'health', delta: -1 },
           { type: 'condition_add', condition: 'bruised' },
           { type: 'relationship', npc: 'local:nell', trust: 1 },
