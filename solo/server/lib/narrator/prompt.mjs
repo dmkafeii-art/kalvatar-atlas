@@ -70,7 +70,7 @@ export function buildPrompt(kind, ctx) {
 
   const people = ctx.npcs.slice(0, 8).map(n => ({ id: n.id, name: n.name, role: n.role, companion: n.companion, identity:n.identity, relationship: n.relationship, memory: n.memory }));
   let sceneHead = JSON.stringify({ language: ctx.language, localScene:ctx.localScene, place: ctx.place, npcs: people, strangers: ctx.strangers.slice(0, 6) });
-  if (sceneHead.length > b.scene / 2) sceneHead = JSON.stringify({ language: ctx.language, place: ctx.place, npcs: people.map(({ memory, ...n }) => n), strangers: [] });
+  if (sceneHead.length > b.scene / 2) sceneHead = JSON.stringify({ language: ctx.language, localScene:ctx.localScene, place: ctx.place, npcs: people.map(({ memory, ...n }) => n), strangers: [] });
   const lore = fit(ctx.lore, Math.max(0, b.scene - sceneHead.length - 20), l => JSON.stringify({ ref: l.ref, kind: l.kind, title: l.title, text: l.text }));
   const scene = `{"scene":${sceneHead},"lore":[${lore.join(',')}]}`;
 
