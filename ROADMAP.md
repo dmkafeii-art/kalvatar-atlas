@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** canon-sourced regional worship filters for Gods & Powers, bilingual, without changing divine geography.
+
 - **Implemented on main — Nova:** bilingual hosted RPG banner, standalone offline fallback and landing page; source checks passed, Pages/browser and Worker verification pending.
 
 - **Implemented — Nova:** Alpha 01.5 bilingual local RPG and pre-action dice disclosure; 86 regression checks passed; live browser QA pending.
