@@ -64,6 +64,36 @@ ok(db.sql.prepare("SELECT COUNT(*) AS n FROM solo_reservations WHERE status = 'e
 clock = Date.parse('2027-01-01T15:00:00Z');
 ok((await budget.reserve({ userId: 'p0', saveId: 's', turnId: 't', amountMicro: 700 })).ok, 'a new month has a new global budget');
 
+// ---------------------------------------------------------------- owner panel, per-account ceilings and security
+const adminSvc = makeService({env:{SOLO_OWNER_EMAIL:'owner@example.test',SOLO_GLOBAL_MONTHLY_MICROUSD:'1000000'},now:()=>Date.parse('2026-12-15T15:00:00Z')});
+const owner=signIn(adminSvc.db,{email:'owner@example.test'}),player=signIn(adminSvc.db,{email:'player@example.test'});
+const O=client(adminSvc.service,owner.cookie), Q=client(adminSvc.service,player.cookie), nobody=client(adminSvc.service,null);
+const adminPath='/api/solo/admin';
+ok((await nobody.get(adminPath)).status===401,'anonymous admin denied');
+ok((await Q.get(adminPath)).status===403,'player admin denied');
+ok((await Q.post(adminPath,{action:'budget',email:'player@example.test',dailyMicro:100000000,monthlyMicro:100000000})).status===403,'player cannot self-increase budget');
+ok((await O.get('/api/solo/session')).body.admin===true && (await Q.get('/api/solo/session')).body.admin===false,'owner flag from server identity');
+ok((await O.get(adminPath)).body.players.some(p=>p.owner&&p.dailyMicro===2000000&&p.monthlyMicro===10000000),'owner default caps');
+ok((await Q.get('/api/solo/session')).body.quotas.dailyMicro===500000,'player 50 cents daily default');
+ok((await O.post(adminPath,{action:'budget',email:'player@example.test',dailyMicro:1000,monthlyMicro:2000},{Origin:'https://evil.example.test'})).status===403,'cross-origin write denied');
+ok((await O.post(adminPath,{action:'budget',email:'player@example.test',dailyMicro:3000,monthlyMicro:2000})).status===422,'daily cannot exceed monthly');
+ok((await O.post(adminPath,{action:'budget',email:'player@example.test',dailyMicro:1000,monthlyMicro:2000})).status===200,'owner sets override');
+ok((await Q.get('/api/solo/session')).body.quotas.dailyMicro===1000,'override appears in quota');
+adminSvc.db.sql.prepare("UPDATE solo_settings SET value='1' WHERE key='ai_enabled'").run();
+const denied=await adminSvc.budget.reserve({userId:player.userId,saveId:'s',turnId:'t',amountMicro:1001});
+ok(!denied.ok&&denied.code==='user_budget_exhausted'&&denied.period==='daily','override enforced at reservation');
+const ownHold=await adminSvc.budget.reserve({userId:owner.userId,saveId:'s',turnId:'t',amountMicro:900000});
+ok(ownHold.ok,'owner can exceed ordinary player cap');
+const globalDenied=await adminSvc.budget.reserve({userId:owner.userId,saveId:'s',turnId:'t2',amountMicro:100001});
+ok(!globalDenied.ok&&globalDenied.code==='global_budget_exhausted','owner cannot exceed global cap');
+await adminSvc.budget.settle(ownHold.id,500);
+ok((await O.post(adminPath,{action:'reset_budget',email:'player@example.test'})).status===200,'owner restores defaults');
+ok((await Q.get('/api/solo/session')).body.quotas.dailyMicro===500000,'default restored');
+ok((await O.post(adminPath,{action:'invite',email:'new@example.test'})).body.players.some(p=>p.email==='new@example.test'),'invite before sign-in');
+ok((await O.post(adminPath,{action:'revoke',email:'owner@example.test'})).status===422,'cannot revoke owner');
+ok((await O.post(adminPath,{action:'revoke',email:'player@example.test'})).status===200,'owner revokes player');
+ok((await Q.get('/api/solo/session')).body.alpha===false,'revoked player loses access');
+
 // ---------------------------------------------------------------- a live turn on a fake provider
 const pricing = { inputPerMTok: 1, outputPerMTok: 5 };
 let providerCalls = 0;
