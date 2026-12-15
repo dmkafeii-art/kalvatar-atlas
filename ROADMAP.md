@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** stable NPC dialogue colors and optional per-quote attribution, neutral when unknown; no secret traits, permissions or game effects.
+
 - **Implemented in review branch — Nova:** compact resource bars, admin cards, and quoted speech styling; 29 isolated UI checks passed, full CI and deploy pending.
 
 - **Implemented in review branch — Nova:** owner-only dashboard, player $0.50/$3 and owner $2/$10, individual caps and quota display; 17 isolated/SQL checks passed; full integration and Cloudflare activation pending.
