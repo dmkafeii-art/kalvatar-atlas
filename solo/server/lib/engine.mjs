@@ -164,7 +164,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     for (const site of world.place(loc.placeId)?.sites || []) {
       if (site.id === loc.siteId) continue;
-      add({ id: `move:${site.id}`, kind: 'move', label: site.name ? { en: goTo.en(site.name.en), es: goTo.es(site.name.es) } : site.label, minutes: LOCAL_MOVE_MINUTES, keywords: [site.id.replace(/-/g, ' ')],
+      add({ id: `move:${site.id}`, kind: 'move', ...(site.kind==='venue'?{venue:site.entry}:{}), label: site.name ? { en: goTo.en(site.name.en), es: goTo.es(site.name.es) } : site.label, minutes: LOCAL_MOVE_MINUTES, keywords: [site.id.replace(/-/g, ' ')],
         outcome: { text: null, effects: [{ type: 'move', placeId: loc.placeId, siteId: site.id }] } });
     }
     for(const a of livingActions(world,state,clockOf(state)))add(a);
@@ -595,7 +595,7 @@ export function createEngine({ world, scenarios = [] }) {
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggest(offered.filter(a => a.available), 5).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
-      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
+      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
     };
   }
 
