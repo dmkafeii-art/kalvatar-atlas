@@ -1,5 +1,17 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Flare: the Ranking's Tally and Thirty; the Roll of Companies
+
+- `the-ranking` (EN and ES): four new sections.
+  - "The Tally": how a place is scored, over a rolling twelve months, from the five counts (a table).
+  - "The Line": fame can never count for more than work. Company pay is split among the Hunters who signed, and ties are shared.
+  - "One Tally, reckoned": Emma's 6,498, worked out step by step.
+  - "This season's Thirty": places 1 to 9 sealed as silhouettes, 10 Lactinius, 11 Titania, 17 Rein, 30 Emma, as the canon already had them.
+- New `the-roll-of-companies` (power, EN and ES): the yearly Roll printed from the Ledgers. Three tables: 13 Gold, 24 Silver and 22 Bronze companies, each with rank and bell, Hunters and hands, captain, ship, Lodge and age. The eleven famous crews keep their canon age, rank and bells; the rest are new and flagged to Kafeii.
+- **Auto-linker:** "the Roll" is the Patchwork's alias, so the new page says "the Company Roll" and does not take that alias.
+- Both pages exist only in the Atlas, like the 35 listed below: carry them into the library before any library build.
+- Cache: `entries.json?v=None`, `app.js?v=268`, `pack2.js?v=143`.
+
 ## 2026-12-15, Nova: Alpha 01.5.1 — mobile reading and choice confirmation
 
 - User requested scroll back to top after every action, and two taps with slow yellow pulse to prevent accidental choices. `tales-playtest.html`: first tap selects only, gold border and gentle 2.4-second pulse, explicit confirmation hint; second tap on the same button executes once. Switching choices or Escape clears previous selection, focusing typed input cancels it. Typed action's explicit Act button still executes directly. After any completed turn, focus narrative and scroll to page top. Reduced motion disables pulse and smooth scroll. Selection is transient, not saved; stale rendered buttons rejected by revision. EN/ES, same v1 saves, no rules changes. Atlas and landing links revision 0151; same file synchronized to solo branch. 100 regression assertions passed using actual JS with simulated DOM, storage, fixed dice and scroll-call recording; visual/browser production verification pending. No costs or hosted alpha changes.

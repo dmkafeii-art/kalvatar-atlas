@@ -59676,6 +59676,10 @@
     "impresiones, historias, pedidos por nombre, contratos terminados, parches"
    ],
    [
+    "La Cuenta",
+    "doce meses de cinco cuentas, con la fama bajo la Raya"
+   ],
+   [
     "Se publica",
     "completo cada año el día del [[Voto|Vow]]; los movimientos cada mes, en la puerta de cada tienda del Círculo"
    ],
@@ -59725,6 +59729,69 @@
     ]
    },
    {
+    "title": "La Cuenta",
+    "paragraphs": [
+     "Cada lugar del Escalafón se reduce a un número, y el Círculo lo llama la Cuenta. Se calcula con los últimos doce meses y nada más: cada mes se cae el mes más viejo y entra el más nuevo, y por eso el Escalafón se mueve en la puerta de cada tienda una vez al mes, y por eso un Cazador que deja de trabajar baja, por mucho cariño que le tengan las islas."
+    ],
+    "table": {
+     "caption": "Cómo se calcula la Cuenta",
+     "headers": [
+      "Cuenta",
+      "Qué suma",
+      "Puntos"
+     ],
+     "rows": [
+      [
+       "Trabajo terminado",
+       "Cada contrato terminado en el año, según su paga y la marca del cliente, de uno a cinco",
+       "Una décima parte de la paga en Orsales, multiplicada por la marca. Un contrato abandonado resta una décima parte de su paga, multiplicada por tres"
+      ],
+      [
+       "Pedidos",
+       "Cada vez que un cliente pide al Cazador por su nombre en un Mostrador de Contratos",
+       "5 por pedido, y 10 más cuando el Cazador toma el contrato"
+      ],
+      [
+       "Historias",
+       "Rollos y crónicas sobre el Cazador, vendidos o leídos en voz alta",
+       "1 por cada copia vendida, y 1 por cada diez oyentes en una lectura con licencia"
+      ],
+      [
+       "Impresiones",
+       "Cartas, retratos y pliegos con la cara del Cazador",
+       "1 por cada diez vendidos"
+      ],
+      [
+       "Parches",
+       "El diseño propio del Cazador, cosido por encargo",
+       "1 por parche. El parche de una compañía le da a cada uno de sus Cazadores 1 por cada diez"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "La Raya",
+    "paragraphs": [
+     "Una regla mantiene honesta la Cuenta, y los Escribas de Gestas la llaman la Raya. Las historias, las impresiones y los parches juntos nunca pueden valer más que el trabajo terminado y los pedidos juntos. Toda la fama que un Cazador tenga por encima de la Raya se tacha de la Cuenta. Cada Oro entre el undécimo lugar y el vigésimo tiene fama de sobra y está parado sobre la Raya, así que en lo alto del Escalafón lo único que separa un nombre del siguiente es el trabajo.",
+     "El contrato de una compañía se reparte: su paga se divide entre los Cazadores que lo firmaron, y cada uno cuenta su parte. Un Cazador que trabaja solo se queda con toda, y esa es una de las razones por las que una Plata famosa puede estar por encima de un Oro de una compañía llena de gente.",
+     "Dos Cuentas que salen iguales se desempatan por el trabajo terminado. Si siguen parejas, los Cazadores comparten el lugar, y la carta. Los hermanos Malatormenta han firmado juntos cada contrato, hasta la última Ola, desde el día en que firmaron su línea, y comparten un lugar desde que cualquiera tiene memoria. A los Diez nunca se les calcula nada. Sus lugares son fijos, y sus Cuentas, si es que las tienen, no son asunto de nadie."
+    ]
+   },
+   {
+    "title": "Una Cuenta, paso a paso",
+    "paragraphs": [
+     "Esta temporada, la Cuenta de Emma Lindholm se calculó así:"
+    ],
+    "list": [
+     "**Trabajo terminado:** 21 contratos dentro de Ventoro, 2,100 Orsales entre todos, casi todas las marcas un cinco: 1,008.",
+     "**Pedidos:** 690 clientes en el Mostrador de Contratos pidiéndola por su nombre, y los 21 contratos que tomó: 3,660.",
+     "**Historias:** 420 rollos vendidos, y 300 oyentes en lecturas: 450.",
+     "**Impresiones:** 9,000 cartas y retratos: 900.",
+     "**Parches:** 480 cosidos: 480.",
+     "**La Raya:** su fama (1,830) queda muy por debajo de su trabajo (4,668), así que no se tacha nada. Su Cuenta es 6,498, y la pone trigésima."
+    ]
+   },
+   {
     "title": "Su forma",
     "paragraphs": [],
     "list": [
@@ -59733,6 +59800,234 @@
      "**Los Treinta.** Los treinta de arriba son las caras de la temporada de cartas del año, y los nombres que gritan los niños de cada puerto cuando juegan a los Cazadores.",
      "**Las páginas de abajo.** Cada Cazador registrado tiene una línea en algún lugar del Escalafón. Casi todos viven en las páginas de abajo, donde un Cazador puede subir cuarenta lugares con un buen rollo y caer cuarenta con un mal contrato."
     ]
+   },
+   {
+    "title": "Los Treinta de esta temporada",
+    "paragraphs": [
+     "El Círculo imprime a los Treinta al frente de las cartas de cada temporada, y cada Logia clava la misma lista junto a su Tablero. Los primeros nueve lugares se imprimen como las cartas de los Diez, con un número y una silueta negra. El décimo tiene cara. Del undécimo para abajo, cada lugar lleva su Cuenta."
+    ],
+    "table": {
+     "caption": "Los Treinta, temporada de 175 EC",
+     "headers": [
+      "Lugar",
+      "Cazador",
+      "Rango",
+      "Compañía",
+      "Cuenta"
+     ],
+     "rows": [
+      [
+       "1",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "2",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "3",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "4",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "5",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "6",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "7",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "8",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "9",
+       "Sellado: una silueta y un número",
+       "Platino",
+       "desconocida",
+       "sin cómputo"
+      ],
+      [
+       "10",
+       "Lactinius Llamavientos",
+       "Platino",
+       "ninguna; el asiento de los Cazadores en el Consejo",
+       "sin cómputo"
+      ],
+      [
+       "11",
+       "Titania",
+       "Oro",
+       "Cisne de Hierro",
+       "44,712"
+      ],
+      [
+       "12",
+       "Capitán Bramgard",
+       "Oro",
+       "Marea Carmesí",
+       "43,180"
+      ],
+      [
+       "13",
+       "Johann Faust",
+       "Oro",
+       "Jubiloso",
+       "41,906"
+      ],
+      [
+       "14",
+       "Albion Tempestad",
+       "Oro",
+       "Marea Carmesí",
+       "40,254"
+      ],
+      [
+       "15",
+       "Khaz'Aimar Maa'iq",
+       "Oro",
+       "La Última Palabra",
+       "38,630"
+      ],
+      [
+       "16",
+       "Uther y Gunther Malatormenta, un solo lugar",
+       "Oro",
+       "Trueno Rodante",
+       "36,902"
+      ],
+      [
+       "17",
+       "Reinhardt Holst",
+       "Oro",
+       "Ira de la Retribución",
+       "34,418"
+      ],
+      [
+       "18",
+       "Rhona Cravoch",
+       "Oro",
+       "Los Nueve Nacidos de la Sal",
+       "31,276"
+      ],
+      [
+       "19",
+       "Sandros Magnus",
+       "Oro",
+       "Céfiro",
+       "28,840"
+      ],
+      [
+       "20",
+       "Raya de Plata",
+       "Oro",
+       "ninguna",
+       "26,412"
+      ],
+      [
+       "21",
+       "Avalan Grant",
+       "Plata",
+       "Karnivool",
+       "24,966"
+      ],
+      [
+       "22",
+       "Odessa Braith",
+       "Plata",
+       "La Estela Dorada",
+       "21,530"
+      ],
+      [
+       "23",
+       "Amara Oduya",
+       "Oro",
+       "El Augurio Brillante",
+       "19,708"
+      ],
+      [
+       "24",
+       "Lucan Alastor",
+       "Plata",
+       "Los Segundos Hijos",
+       "17,844"
+      ],
+      [
+       "25",
+       "Wynn Vell",
+       "Plata",
+       "Los Pocos Afortunados",
+       "15,226"
+      ],
+      [
+       "26",
+       "Idris Hale",
+       "Oro",
+       "La Linterna Gris",
+       "12,910"
+      ],
+      [
+       "27",
+       "Liesel Haverford",
+       "Plata",
+       "La Guardia de los Estorninos",
+       "10,688"
+      ],
+      [
+       "28",
+       "Tobiah Penn",
+       "Plata",
+       "Los Rayos Azules",
+       "8,954"
+      ],
+      [
+       "29",
+       "Juno Fresneda",
+       "Plata",
+       "Los Rompealbas",
+       "7,612"
+      ],
+      [
+       "30",
+       "Emma Lindholm",
+       "Plata",
+       "ninguna; no quiere firmar",
+       "6,498"
+      ]
+     ]
+    }
    },
    {
     "title": "Para qué sirve",
@@ -60164,5 +60459,683 @@
    "quote": "El Cronista tiene razón. Al Escriba lo leen.",
    "by": "un dicho del Desván de los Rollos"
   }
+ },
+ "the-roll-of-companies": {
+  "title": "El Registro de Compañías",
+  "subtitle": "Cada línea viva de los Libros, una vez al año",
+  "summary": "Una vez al año, cuando termina la temporada de firmas, el Cronista de cada Logia copia las líneas vivas del Libro de Hazañas, y el Círculo de los Entintadores las imprime como el Registro: el nombre de cada compañía, su rango y su campana, sus Cazadores y sus brazos, su capitán, su barco y la Logia que la firmó. El Registro completo tiene cientos de líneas. Estas son las que comenta cada Tablero.",
+  "facts": [
+   [
+    "Lo copia",
+    "el Cronista de cada Logia, del Libro de Hazañas"
+   ],
+   [
+    "Lo imprime",
+    "el Círculo de los Entintadores"
+   ],
+   [
+    "Se publica",
+    "una vez al año, cuando termina la temporada de firmas"
+   ],
+   [
+    "Líneas vivas",
+    "846 este año"
+   ],
+   [
+    "La más vieja",
+    "los Nueve Nacidos de la Sal, 160 años"
+   ],
+   [
+    "Más brazos",
+    "la Última Palabra, en tres cascos"
+   ],
+   [
+    "Tachadas este año",
+    "53 líneas"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Cómo leer el Registro",
+    "paragraphs": [
+     "Cada línea del Registro está puesta de la misma manera, y cualquiera que se haya parado frente al Tablero de una Logia la lee de un vistazo."
+    ],
+    "list": [
+     "**Rango y campana.** El metal de la compañía, y cuántas campanas cuelgan de su cordón: \"Oro, cuarta campana\" es una compañía de Oro que va cuatro campanas arriba en su escala. Una compañía que acaba de ascender muestra la primera campana de su metal nuevo.",
+     "**Cazadores y brazos.** Los Cazadores firmados en la línea, y después los brazos. Una compañía de Bronce no tiene brazos, y si tiene barco su tripulación va a sueldo, y el Registro lo dice.",
+     "**Capitán.** Quien digan los artículos que habla por la compañía. Los hermanos Malatormenta son los únicos capitanes del Registro impresos como uno solo.",
+     "**Barco.** La clase de casco que le da nombre a la compañía, o \"seca\".",
+     "**Logia.** Donde se firmó la línea, que no siempre es donde vive la compañía.",
+     "**Edad.** La edad del nombre, nunca la de alguien que esté en él."
+    ]
+   },
+   {
+    "title": "Las compañías de Oro",
+    "paragraphs": [
+     "Las páginas de Oro son las más cortas del Registro y las más leídas. Cada compañía que aparece en ellas elige primero en el Tablero de cualquier Logia a la que entre."
+    ],
+    "table": {
+     "caption": "Compañías de Oro en el Registro de este año",
+     "headers": [
+      "Compañía",
+      "Rango y campana",
+      "Cazadores y brazos",
+      "Capitán",
+      "Barco",
+      "Logia",
+      "Edad"
+     ],
+     "rows": [
+      [
+       "Marea Carmesí",
+       "Oro, cuarta campana",
+       "38 y 196",
+       "El capitán Bramgard",
+       "galeón",
+       "Puerto Sur",
+       "130 años"
+      ],
+      [
+       "Los Alcatraces de Confín de Sal",
+       "Oro, tercera campana",
+       "24 y 10",
+       "El capitán Bertil Oakes",
+       "seca",
+       "Confín de Sal",
+       "55 años"
+      ],
+      [
+       "Cisne de Hierro",
+       "Oro, tercera campana",
+       "6, y ningún brazo firmado",
+       "Titania",
+       "el Cisne de Hierro",
+       "Ventoro",
+       "40 años"
+      ],
+      [
+       "La Última Palabra",
+       "Oro, tercera campana",
+       "27 y 584",
+       "Khaz'Aimar Maa'iq",
+       "galeón y dos fragatas",
+       "Puerto Sur",
+       "25 años"
+      ],
+      [
+       "Los Nueve Nacidos de la Sal",
+       "Oro, segunda campana",
+       "9 y ninguno",
+       "La guardiana Rhona Cravoch",
+       "seca",
+       "Confín de Sal",
+       "160 años"
+      ],
+      [
+       "La Línea Intacta",
+       "Oro, segunda campana",
+       "31 y 12",
+       "La capitana Ysmay Thorpe",
+       "seca",
+       "Ventoro",
+       "112 años"
+      ],
+      [
+       "Trueno Rodante",
+       "Oro, segunda campana",
+       "22 y 131",
+       "Uther y Gunther Malatormenta",
+       "fragata pesada",
+       "Ventoro",
+       "20 años"
+      ],
+      [
+       "La Larga Paciencia",
+       "Oro, segunda campana",
+       "18 y 19",
+       "La capitana Hedda Rask",
+       "ballenero",
+       "Bastión de Escarcha",
+       "90 años"
+      ],
+      [
+       "El Coro de Ceniza",
+       "Oro, primera campana",
+       "14 y 6",
+       "El capitán Oruno Teke",
+       "seca",
+       "Jakupur",
+       "120 años"
+      ],
+      [
+       "Jubiloso",
+       "Oro, primera campana",
+       "30 y 162",
+       "Johann Faust",
+       "fragata",
+       "Confín de Sal",
+       "100 años"
+      ],
+      [
+       "El Augurio Brillante",
+       "Oro, primera campana",
+       "16 y 40",
+       "La capitana Amara Oduya",
+       "balandra",
+       "Puerto Sur",
+       "45 años"
+      ],
+      [
+       "La Linterna Gris",
+       "Oro, primera campana",
+       "11 y 9",
+       "El capitán Idris Hale",
+       "seca",
+       "Ventoro",
+       "70 años"
+      ],
+      [
+       "Céfiro",
+       "Oro, primera campana",
+       "12 y 50",
+       "Sandros Magnus",
+       "balandra",
+       "Ventoro",
+       "15 años"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Las compañías de Plata",
+    "paragraphs": [
+     "Casi todo el trabajo de las islas lo hacen compañías de Plata, y casi todas las canciones de las islas son sobre ellas. Desde Plata una compañía puede firmar brazos, así que aquí el Registro empieza a contar cocineros, artilleros y cirujanos."
+    ],
+    "table": {
+     "caption": "Compañías de Plata en el Registro de este año",
+     "headers": [
+      "Compañía",
+      "Rango y campana",
+      "Cazadores y brazos",
+      "Capitán",
+      "Barco",
+      "Logia",
+      "Edad"
+     ],
+     "rows": [
+      [
+       "Karnivool",
+       "Plata, quinta campana",
+       "11 y 38",
+       "Avalan Grant",
+       "mercante de tres palos",
+       "Ventoro",
+       "110 años"
+      ],
+      [
+       "Las Viudas de la Salmuera",
+       "Plata, quinta campana",
+       "19 y 41",
+       "La capitana Agathe Dree",
+       "mercante de tres palos",
+       "Puerto Sur",
+       "80 años"
+      ],
+      [
+       "Los Rayos Azules",
+       "Plata, cuarta campana",
+       "13 y 2",
+       "El capitán Tobiah Penn",
+       "seca",
+       "Ventoro",
+       "35 años"
+      ],
+      [
+       "El Aviso Justo",
+       "Plata, cuarta campana",
+       "15 y 44",
+       "El capitán Colm Ardery",
+       "balandra",
+       "Ventoro",
+       "65 años"
+      ],
+      [
+       "La Estela Dorada",
+       "Plata, tercera campana",
+       "16 y 110",
+       "La capitana Odessa Braith",
+       "fragata",
+       "Ventoro",
+       "30 años"
+      ],
+      [
+       "La Horca Alegre",
+       "Plata, tercera campana",
+       "12 y 47",
+       "El capitán Bastien Loy",
+       "balandra",
+       "Puerto Sur",
+       "50 años"
+      ],
+      [
+       "El Cardo",
+       "Plata, tercera campana",
+       "9 y 22",
+       "La capitana Seyla Morn",
+       "cañonero fluvial",
+       "Jakupur",
+       "28 años"
+      ],
+      [
+       "Los Santos de Brasa",
+       "Plata, tercera campana",
+       "10 y 14",
+       "La capitana Ottavia Roe",
+       "seca",
+       "Jakupur",
+       "33 años"
+      ],
+      [
+       "Contra Todo Pronóstico",
+       "Plata, segunda campana",
+       "14 y 39",
+       "El capitán Ferris Gale",
+       "bergantín",
+       "Ventoro",
+       "41 años"
+      ],
+      [
+       "Los Segundos Hijos",
+       "Plata, segunda campana",
+       "14 y 3",
+       "El capitán Lucan Alastor",
+       "seca",
+       "Ventoro",
+       "60 años"
+      ],
+      [
+       "Ira de la Retribución",
+       "Plata, segunda campana",
+       "7 y 40",
+       "Reinhardt Holst",
+       "balandra",
+       "Ventoro",
+       "3 años"
+      ],
+      [
+       "El Remo Callado",
+       "Plata, segunda campana",
+       "8 y 19",
+       "El capitán Hollis Marten",
+       "cúter",
+       "Puerto Varan",
+       "47 años"
+      ],
+      [
+       "Los Rompepiedras",
+       "Plata, segunda campana",
+       "12 y 5",
+       "El capitán Durgan Ashfoot",
+       "seca",
+       "Bastión de Escarcha",
+       "85 años"
+      ],
+      [
+       "Los Pocos Afortunados",
+       "Plata, segunda campana",
+       "6 y ninguno",
+       "La capitana Wynn Vell",
+       "seca",
+       "Ventoro",
+       "9 años"
+      ],
+      [
+       "La Marca de Deriva",
+       "Plata, primera campana",
+       "10 y 16",
+       "La capitana Ilse Strand",
+       "cúter",
+       "Confín de Sal",
+       "22 años"
+      ],
+      [
+       "Los Sabuesos de Rescoldo",
+       "Plata, primera campana",
+       "9 y 4",
+       "El capitán Rurik Halvard",
+       "seca",
+       "Bastión de Escarcha",
+       "18 años"
+      ],
+      [
+       "La Resaca",
+       "Plata, primera campana",
+       "8 y 20",
+       "El capitán Jory Pell",
+       "cúter",
+       "Puerto Varan",
+       "14 años"
+      ],
+      [
+       "Alagaviota",
+       "Plata, primera campana",
+       "6 y 14",
+       "El capitán Pim Ottery",
+       "cúter",
+       "Ventoro",
+       "12 años"
+      ],
+      [
+       "Los Caballeros de Papel",
+       "Plata, primera campana",
+       "7 y 3",
+       "El capitán Aurelio Sand",
+       "seca",
+       "Ventoro",
+       "11 años"
+      ],
+      [
+       "Los Búhos de la Colina de las Cometas",
+       "Plata, primera campana",
+       "5 y 1",
+       "La capitana Sabine Cotter",
+       "seca",
+       "Ventoro",
+       "10 años"
+      ],
+      [
+       "Los Temporaleros",
+       "Plata, primera campana",
+       "6 y ninguno",
+       "La capitana Oda Brekke",
+       "seca",
+       "Confín de Sal",
+       "16 años"
+      ],
+      [
+       "La Alondra Temeraria",
+       "Plata, primera campana",
+       "7 y 8",
+       "El capitán Teodor Wilks",
+       "mercante costero",
+       "Puerto Sur",
+       "8 años"
+      ],
+      [
+       "La Guardia de los Estorninos",
+       "Plata, primera campana",
+       "6 y ninguno",
+       "La capitana Liesel Haverford",
+       "seca",
+       "Confín de Sal",
+       "7 años"
+      ],
+      [
+       "Los Rompealbas",
+       "Plata, primera campana",
+       "7 y 2",
+       "La capitana Juno Fresneda",
+       "seca",
+       "Puerto Sur",
+       "6 años"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Las compañías de Bronce",
+    "paragraphs": [
+     "Las páginas de Bronce son las más largas y las que más rápido cambian. Estas son las líneas que nombran los escribientes de la Logia cuando alguien pregunta quién es nuevo y vale la pena seguir."
+    ],
+    "table": {
+     "caption": "Compañías de Bronce que vale la pena seguir",
+     "headers": [
+      "Compañía",
+      "Rango y campana",
+      "Cazadores",
+      "Capitán",
+      "Barco",
+      "Logia",
+      "Edad"
+     ],
+     "rows": [
+      [
+       "El Nudo de Nueve Vueltas",
+       "Bronce, quinta campana",
+       "7",
+       "La capitana Hanne Lowe",
+       "seca",
+       "Ventoro",
+       "9 años"
+      ],
+      [
+       "Los Martillos Gentiles",
+       "Bronce, cuarta campana",
+       "5",
+       "El capitán Bodvar Emberly",
+       "seca",
+       "Bastión de Escarcha",
+       "6 años"
+      ],
+      [
+       "Los Cegados por la Nieve",
+       "Bronce, cuarta campana",
+       "5",
+       "La capitana Sigrun Holt",
+       "seca",
+       "Bastión de Escarcha",
+       "7 años"
+      ],
+      [
+       "Una Ola de Menos",
+       "Bronce, tercera campana",
+       "4",
+       "La capitana Wen Hobb",
+       "seca",
+       "Ventoro",
+       "3 años"
+      ],
+      [
+       "Los Cabreros",
+       "Bronce, tercera campana",
+       "5",
+       "El capitán Ansel Brook",
+       "seca",
+       "Confín de Sal",
+       "4 años"
+      ],
+      [
+       "La Deuda del Dado",
+       "Bronce, tercera campana",
+       "5, tripulación a sueldo",
+       "La capitana Morgan Tull",
+       "mercante costero",
+       "Puerto Sur",
+       "4 años"
+      ],
+      [
+       "Los Perros Callejeros",
+       "Bronce, tercera campana",
+       "6",
+       "La capitana Vesna Kroll",
+       "seca",
+       "Ventoro",
+       "5 años"
+      ],
+      [
+       "Linterna y Cucharón",
+       "Bronce, segunda campana",
+       "4",
+       "La capitana Mags Pottle",
+       "seca",
+       "Ventoro",
+       "2 años"
+      ],
+      [
+       "Los Rezagados",
+       "Bronce, segunda campana",
+       "6",
+       "El capitán Rafe Shay",
+       "seca",
+       "Puerto Sur",
+       "5 años"
+      ],
+      [
+       "Los Rebuscafango",
+       "Bronce, segunda campana",
+       "3",
+       "La capitana Tilly Breck",
+       "seca",
+       "Ventoro",
+       "1 año"
+      ],
+      [
+       "Los Santos de Cobre",
+       "Bronce, segunda campana",
+       "4",
+       "El capitán Abel Quaid",
+       "seca",
+       "Puerto Varan",
+       "2 años"
+      ],
+      [
+       "Los Sin Estrella",
+       "Bronce, segunda campana",
+       "4",
+       "El capitán Gideon Ash",
+       "seca",
+       "Puerto Varan",
+       "3 años"
+      ],
+      [
+       "La Banda de la Media Luna",
+       "Bronce, segunda campana",
+       "4",
+       "El capitán Lio Sarne",
+       "seca",
+       "Confín de Sal",
+       "2 años"
+      ],
+      [
+       "Traqueteo",
+       "Bronce, segunda campana",
+       "4, tripulación a sueldo",
+       "El capitán Viejo Benno",
+       "lancha de pesca",
+       "Puerto Sur",
+       "6 años"
+      ],
+      [
+       "La Balada Inconclusa",
+       "Bronce, primera campana",
+       "5",
+       "El capitán Perrin Dove",
+       "seca",
+       "Ventoro",
+       "1 año"
+      ],
+      [
+       "La Tetera Roja",
+       "Bronce, primera campana",
+       "3",
+       "La capitana Nadia Kell",
+       "seca",
+       "Jakupur",
+       "1 año"
+      ],
+      [
+       "Buen Viento Pendiente",
+       "Bronce, primera campana",
+       "4",
+       "El capitán Lew Tarrant",
+       "seca",
+       "Puerto Sur",
+       "2 años"
+      ],
+      [
+       "La Compañía del Matorral",
+       "Bronce, primera campana",
+       "6",
+       "El capitán Ras Abara",
+       "seca",
+       "Jakupur",
+       "3 años"
+      ],
+      [
+       "La Corona de Madera de Deriva",
+       "Bronce, primera campana",
+       "4",
+       "La capitana Kiri Atoa",
+       "seca",
+       "Jakupur",
+       "2 años"
+      ],
+      [
+       "Los Lomos de Pluma",
+       "Bronce, primera campana",
+       "3",
+       "La capitana Petronella Fitch",
+       "seca",
+       "Ventoro",
+       "1 año"
+      ],
+      [
+       "La Promesa de Hierro",
+       "Bronce, primera campana",
+       "5",
+       "La capitana Tamar Wright",
+       "seca",
+       "Ventoro",
+       "menos de un año"
+      ],
+      [
+       "Los Sin Parche",
+       "Bronce, primera campana",
+       "3",
+       "La capitana Oona Pike",
+       "seca",
+       "Ventoro",
+       "menos de un año"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Fuera del Registro",
+    "paragraphs": [
+     "El Registro imprime líneas vivas y nada más. Los Desolladores, los cazadores furtivos sin insignia de Petra Sauce, no están en ningún Libro y por eso en ningún Registro, aunque cada escribiente de Logia sabe dónde beben. Las líneas tachadas tampoco se imprimen. Sus colores cuelgan en la pared de la Logia donde firmaron, y ese es el único Registro que les queda."
+    ]
+   },
+   {
+    "title": "¿Sabías que?",
+    "paragraphs": [],
+    "list": [
+     "La línea del Cisne de Hierro tiene seis Cazadores y ni un solo brazo. Lo que sea que la navega no está firmado en ningún Libro, y el Cronista dejó de preguntar hace años.",
+     "Los Nueve Nacidos de la Sal han firmado exactamente nueve Cazadores durante ciento sesenta años. Cuando uno muere, la silla se gana en una prueba, y el Registro imprime el mismo número cada año.",
+     "La Línea Intacta es la compañía más vieja firmada en Ventoro, ciento doce años, y nunca ha tenido barco.",
+     "La Deuda del Dado la ganó a los dados una compañía seca de Puerto Sur, que se cambió el nombre por el del barco esa misma noche. El Registro no dice por qué la compañía anterior quería deshacerse de ella.",
+     "El Karnivool es la única compañía del Registro que vende boletos.",
+     "La Ira de la Retribución tiene tres años, y es la compañía más joven del Registro con un capitán de Oro."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Una compañía dos líneas por debajo de la del grupo en el Registro empezó a tomar los mismos contratos, siempre un día antes.",
+     "A Una Ola de Menos le ofrecieron un barco que no puede pagar y no puede rechazar.",
+     "Las Viudas de la Salmuera quieren que alguien lleve una carta sellada a cada viuda de su línea antes de que se imprima el Registro.",
+     "Un Cronista que copia el Registro encontró una compañía con más brazos de los que su barco podría cargar jamás."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La línea del Remo Callado está firmada en Puerto Varan. Igual que todo lo demás que la Logia de Varan prefiere no mirar.” (un escribiente de Confín de Sal)",
+     "“El Registro dice que el Cisne de Hierro tiene seis Cazadores. Yo nunca he visto bajar a tierra a más de uno.” (un estibador de Ventoro)",
+     "“Cada año la Línea Intacta firma a un Bronce que nadie más quería, y cada año ese Bronce resulta ser el mejor del año.” (un Cronista de la Logia)"
+    ]
+   }
+  ]
  }
 }

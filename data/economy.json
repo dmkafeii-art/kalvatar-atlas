@@ -21301,6 +21301,21 @@
    "ref": "house-aldermere#/sections/2/paragraphs/0"
   },
   {
+   "entry": "the-ranking",
+   "kind": "documented",
+   "text": {
+    "en": "Finished work: 21 contracts inside Goldwind, 2,100 Orsals between them, nearly every mark a five: 1,008.",
+    "es": "Trabajo terminado: 21 contratos dentro de Ventoro, 2,100 Orsales entre todos, casi todas las marcas un cinco: 1,008."
+   },
+   "bits": [
+    [
+     2100000,
+     2100000
+    ]
+   ],
+   "ref": "the-ranking#/sections/5/list/0"
+  },
+  {
    "entry": "isolde-aldermere",
    "kind": "rumor",
    "text": {

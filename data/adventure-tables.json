@@ -4612,6 +4612,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Quiet Oar's line is signed at Varan Port. So is everything else the Varan Lodge would rather not look at.",
+      "es": "La línea del Remo Callado está firmada en Puerto Varan. Igual que todo lo demás que la Logia de Varan prefiere no mirar."
+     },
+     "teller": {
+      "en": "a Saltreach clerk",
+      "es": "un escribiente de Confín de Sal"
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Company Roll says the Iron Swan has six Hunters. I've never seen more than one of them come ashore.",
+      "es": "El Registro dice que el Cisne de Hierro tiene seis Cazadores. Yo nunca he visto bajar a tierra a más de uno."
+     },
+     "teller": {
+      "en": "a Goldwind dockhand",
+      "es": "un estibador de Ventoro"
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/7/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Every year the Unbroken Line signs one Bronze nobody else wanted, and every year that Bronze turns out to be the best of the year.",
+      "es": "Cada año la Línea Intacta firma a un Bronce que nadie más quería, y cada año ese Bronce resulta ser el mejor del año."
+     },
+     "teller": {
+      "en": "a Lodge Chronicler",
+      "es": "un Cronista de la Logia"
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/7/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "There’s a cookshop in Greyhaven that has given its patch four times in thirty years. The bowl is not that big. Nobody will say what’s in it.",
       "es": "Hay una fonda en Puerto Gris que ha dado su parche cuatro veces en treinta años. El tazón no es tan grande. Nadie quiere decir qué tiene adentro."
      },
@@ -6413,7 +6455,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/paragraphs/0"
+     "ref": "the-ranking#/sections/11/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -6427,7 +6469,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/paragraphs/1"
+     "ref": "the-ranking#/sections/11/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -6441,7 +6483,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/paragraphs/2"
+     "ref": "the-ranking#/sections/11/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -6455,7 +6497,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/paragraphs/3"
+     "ref": "the-ranking#/sections/11/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -9929,6 +9971,46 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "A company two lines below the party's on the Company Roll has started taking the same contracts, always a day earlier.",
+      "es": "Una compañía dos líneas por debajo de la del grupo en el Registro empezó a tomar los mismos contratos, siempre un día antes."
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/6/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Bit Short have been offered a ship they cannot afford and cannot refuse.",
+      "es": "A Una Ola de Menos le ofrecieron un barco que no puede pagar y no puede rechazar."
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/6/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Brine Widows want a sealed letter carried to every widow on their line before the Company Roll is printed.",
+      "es": "Las Viudas de la Salmuera quieren que alguien lleve una carta sellada a cada viuda de su línea antes de que se imprima el Registro."
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/6/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A Chronicler copying out the Company Roll has found a company with more hands than its ship could ever carry.",
+      "es": "Un Cronista que copia el Registro encontró una compañía con más brazos de los que su barco podría cargar jamás."
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/6/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "A patch from a place earns its wearer the benefit of the doubt there. Once on each visit, the wearer has Advantage on one Charisma check made with the people of that place.",
       "es": "Un parche de un lugar le da a quien lo lleva el beneficio de la duda ahí. Una vez en cada visita, quien lo lleva tiene Ventaja en una prueba de Carisma con la gente de ese lugar."
      },
@@ -10854,7 +10936,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/8/paragraphs/0"
+     "ref": "the-ranking#/sections/12/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -27240,8 +27322,8 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 626,
-   "hooks": 182
+   "rumors": 629,
+   "hooks": 186
   },
   "northern-frontier": {
    "rumors": 96,

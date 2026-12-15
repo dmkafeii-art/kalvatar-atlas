@@ -19443,7 +19443,8 @@
    "hunters",
    "hunter-companies",
    "cord-and-bells",
-   "eight-doors"
+   "eight-doors",
+   "the-roll-of-companies"
   ],
   "translations": {
    "es": "complete"
@@ -50218,7 +50219,8 @@
    "inkers-circle",
    "house-wingate",
    "cord-and-bells",
-   "the-ranking"
+   "the-ranking",
+   "the-roll-of-companies"
   ],
   "aliases": [
    "company",
@@ -50230,6 +50232,710 @@
   "translations": {
    "es": "complete"
   }
+ },
+ {
+  "id": "the-roll-of-companies",
+  "title": "The Roll of Companies",
+  "category": "power",
+  "region": "All regions",
+  "subtitle": "Every living line in the Ledgers, once a year",
+  "summary": "Once a year, when signing season is over, every Lodge's Chronicler copies out the living lines of the Ledger of Deeds, and the Inkers' Circle prints them as the Company Roll: each company's name, rank and bell, its Hunters and hands, its captain, its ship and the Lodge that signed it. The full Roll runs to hundreds of lines. These are the ones every Board talks about.",
+  "facts": [
+   [
+    "Copied by",
+    "the Chronicler of every Lodge, from the Ledger of Deeds"
+   ],
+   [
+    "Printed by",
+    "the Inkers' Circle"
+   ],
+   [
+    "Posted",
+    "once a year, when signing season is over"
+   ],
+   [
+    "Living lines",
+    "846 this year"
+   ],
+   [
+    "Oldest",
+    "the Saltborn Nine, 160 years"
+   ],
+   [
+    "Most hands",
+    "the Last Word, on three hulls"
+   ],
+   [
+    "Struck this year",
+    "53 lines"
+   ]
+  ],
+  "aliases": [
+   "Company Roll",
+   "Roll of Companies",
+   "company register",
+   "Registro de Compañías",
+   "registro de compañías"
+  ],
+  "related": [
+   "hunter-companies",
+   "great-hunter-crews",
+   "the-ranking",
+   "hunters",
+   "ranking-cards",
+   "patches",
+   "inkers-circle",
+   "karnivool",
+   "titania-and-the-iron-swan",
+   "captain-bramgard",
+   "khaz-aimar-maa-iq",
+   "reinhardt-holst",
+   "avalan-grant",
+   "johann-faust"
+  ],
+  "sections": [
+   {
+    "title": "Reading the Company Roll",
+    "paragraphs": [
+     "Every line on the Company Roll is set out the same way, and anyone who has stood in front of a Lodge's Board can read one at a glance."
+    ],
+    "list": [
+     "**Rank and bell.** The company's metal, and how many bells hang on its cord: \"Gold, fourth bell\" is a Gold company four bells up its ladder. A company that has just risen shows the first bell of its new metal.",
+     "**Hunters and hands.** The Hunters signed on the line, then the hands. A Bronze company has no hands, and if it has a ship its crew is hired, and the Company Roll says so.",
+     "**Captain.** Whoever the articles say speaks for the company. The Banestorm brothers are the only captains on the Company Roll printed as one.",
+     "**Ship.** The kind of hull the company is named for, or \"dry\".",
+     "**Lodge.** Where the line was signed, which is not always where the company lives.",
+     "**Age.** The age of the name, never of anyone in it."
+    ]
+   },
+   {
+    "title": "The Gold companies",
+    "paragraphs": [
+     "The Gold pages are the shortest on the Company Roll and the most read. Every company on them has first pick of the Board in any Lodge it walks into."
+    ],
+    "table": {
+     "caption": "Gold companies on this year's Roll",
+     "headers": [
+      "Company",
+      "Rank and bell",
+      "Hunters and hands",
+      "Captain",
+      "Ship",
+      "Lodge",
+      "Age"
+     ],
+     "rows": [
+      [
+       "Crimson Tide",
+       "Gold, fourth bell",
+       "38 and 196",
+       "Captain Bramgard",
+       "galleon",
+       "Southhaven",
+       "130 years"
+      ],
+      [
+       "The Saltreach Gannets",
+       "Gold, third bell",
+       "24 and 10",
+       "Captain Bertil Oakes",
+       "dry",
+       "Saltreach",
+       "55 years"
+      ],
+      [
+       "Iron Swan",
+       "Gold, third bell",
+       "6, and no hands signed",
+       "Titania",
+       "the Iron Swan",
+       "Goldwind",
+       "40 years"
+      ],
+      [
+       "The Last Word",
+       "Gold, third bell",
+       "27 and 584",
+       "Khaz'Aimar Maa'iq",
+       "galleon and two frigates",
+       "Southhaven",
+       "25 years"
+      ],
+      [
+       "The Saltborn Nine",
+       "Gold, second bell",
+       "9 and none",
+       "Warden Rhona Cravoch",
+       "dry",
+       "Saltreach",
+       "160 years"
+      ],
+      [
+       "The Unbroken Line",
+       "Gold, second bell",
+       "31 and 12",
+       "Captain Ysmay Thorpe",
+       "dry",
+       "Goldwind",
+       "112 years"
+      ],
+      [
+       "Rolling Thunder",
+       "Gold, second bell",
+       "22 and 131",
+       "Uther and Gunther Banestorm",
+       "heavy frigate",
+       "Goldwind",
+       "20 years"
+      ],
+      [
+       "The Long Patience",
+       "Gold, second bell",
+       "18 and 19",
+       "Captain Hedda Rask",
+       "whaler",
+       "Frosthold",
+       "90 years"
+      ],
+      [
+       "The Ashen Choir",
+       "Gold, first bell",
+       "14 and 6",
+       "Captain Oruno Teke",
+       "dry",
+       "Jakupur",
+       "120 years"
+      ],
+      [
+       "Jubilant",
+       "Gold, first bell",
+       "30 and 162",
+       "Johann Faust",
+       "frigate",
+       "Saltreach",
+       "100 years"
+      ],
+      [
+       "The Bright Augury",
+       "Gold, first bell",
+       "16 and 40",
+       "Captain Amara Oduya",
+       "sloop",
+       "Southhaven",
+       "45 years"
+      ],
+      [
+       "The Grey Lantern",
+       "Gold, first bell",
+       "11 and 9",
+       "Captain Idris Hale",
+       "dry",
+       "Goldwind",
+       "70 years"
+      ],
+      [
+       "Zephyr",
+       "Gold, first bell",
+       "12 and 50",
+       "Sandros Magnus",
+       "sloop",
+       "Goldwind",
+       "15 years"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The Silver companies",
+    "paragraphs": [
+     "Most of the islands' work is done by Silver companies, and most of the islands' songs are about them. From Silver up a company can sign hands, so this is where the Company Roll starts counting cooks, gunners and surgeons."
+    ],
+    "table": {
+     "caption": "Silver companies on this year's Roll",
+     "headers": [
+      "Company",
+      "Rank and bell",
+      "Hunters and hands",
+      "Captain",
+      "Ship",
+      "Lodge",
+      "Age"
+     ],
+     "rows": [
+      [
+       "Karnivool",
+       "Silver, fifth bell",
+       "11 and 38",
+       "Avalan Grant",
+       "three-masted merchantman",
+       "Goldwind",
+       "110 years"
+      ],
+      [
+       "The Brine Widows",
+       "Silver, fifth bell",
+       "19 and 41",
+       "Captain Agathe Dree",
+       "three-masted merchantman",
+       "Southhaven",
+       "80 years"
+      ],
+      [
+       "The Blue Bolts",
+       "Silver, fourth bell",
+       "13 and 2",
+       "Captain Tobiah Penn",
+       "dry",
+       "Goldwind",
+       "35 years"
+      ],
+      [
+       "The Fair Warning",
+       "Silver, fourth bell",
+       "15 and 44",
+       "Captain Colm Ardery",
+       "sloop",
+       "Goldwind",
+       "65 years"
+      ],
+      [
+       "The Gilded Wake",
+       "Silver, third bell",
+       "16 and 110",
+       "Captain Odessa Braith",
+       "frigate",
+       "Goldwind",
+       "30 years"
+      ],
+      [
+       "The Merry Gallows",
+       "Silver, third bell",
+       "12 and 47",
+       "Captain Bastien Loy",
+       "sloop",
+       "Southhaven",
+       "50 years"
+      ],
+      [
+       "The Thistle",
+       "Silver, third bell",
+       "9 and 22",
+       "Captain Seyla Morn",
+       "river gunboat",
+       "Jakupur",
+       "28 years"
+      ],
+      [
+       "The Ember Saints",
+       "Silver, third bell",
+       "10 and 14",
+       "Captain Ottavia Roe",
+       "dry",
+       "Jakupur",
+       "33 years"
+      ],
+      [
+       "Long Odds",
+       "Silver, second bell",
+       "14 and 39",
+       "Captain Ferris Gale",
+       "brigantine",
+       "Goldwind",
+       "41 years"
+      ],
+      [
+       "The Second Sons",
+       "Silver, second bell",
+       "14 and 3",
+       "Captain Lucan Alastor",
+       "dry",
+       "Goldwind",
+       "60 years"
+      ],
+      [
+       "Retribution's Wrath",
+       "Silver, second bell",
+       "7 and 40",
+       "Reinhardt Holst",
+       "sloop",
+       "Goldwind",
+       "3 years"
+      ],
+      [
+       "The Quiet Oar",
+       "Silver, second bell",
+       "8 and 19",
+       "Captain Hollis Marten",
+       "cutter",
+       "Varan Port",
+       "47 years"
+      ],
+      [
+       "The Stonebreakers",
+       "Silver, second bell",
+       "12 and 5",
+       "Captain Durgan Ashfoot",
+       "dry",
+       "Frosthold",
+       "85 years"
+      ],
+      [
+       "The Lucky Few",
+       "Silver, second bell",
+       "6 and none",
+       "Captain Wynn Vell",
+       "dry",
+       "Goldwind",
+       "9 years"
+      ],
+      [
+       "The Driftmark",
+       "Silver, first bell",
+       "10 and 16",
+       "Captain Ilse Strand",
+       "cutter",
+       "Saltreach",
+       "22 years"
+      ],
+      [
+       "The Cinder Hounds",
+       "Silver, first bell",
+       "9 and 4",
+       "Captain Rurik Halvard",
+       "dry",
+       "Frosthold",
+       "18 years"
+      ],
+      [
+       "The Riptide",
+       "Silver, first bell",
+       "8 and 20",
+       "Captain Jory Pell",
+       "cutter",
+       "Varan Port",
+       "14 years"
+      ],
+      [
+       "Gullwing",
+       "Silver, first bell",
+       "6 and 14",
+       "Captain Pim Ottery",
+       "cutter",
+       "Goldwind",
+       "12 years"
+      ],
+      [
+       "The Paper Knights",
+       "Silver, first bell",
+       "7 and 3",
+       "Captain Aurelio Sand",
+       "dry",
+       "Goldwind",
+       "11 years"
+      ],
+      [
+       "The Kitehill Owls",
+       "Silver, first bell",
+       "5 and 1",
+       "Captain Sabine Cotter",
+       "dry",
+       "Goldwind",
+       "10 years"
+      ],
+      [
+       "The Weatherlings",
+       "Silver, first bell",
+       "6 and none",
+       "Captain Oda Brekke",
+       "dry",
+       "Saltreach",
+       "16 years"
+      ],
+      [
+       "The Reckless Lark",
+       "Silver, first bell",
+       "7 and 8",
+       "Captain Teodor Wilks",
+       "coastal trader",
+       "Southhaven",
+       "8 years"
+      ],
+      [
+       "The Starling Watch",
+       "Silver, first bell",
+       "6 and none",
+       "Captain Liesel Haverford",
+       "dry",
+       "Saltreach",
+       "7 years"
+      ],
+      [
+       "The Daybreakers",
+       "Silver, first bell",
+       "7 and 2",
+       "Captain Juno Ashgrove",
+       "dry",
+       "Southhaven",
+       "6 years"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The Bronze companies",
+    "paragraphs": [
+     "The Bronze pages are the longest and change the fastest. These are the lines the Lodge clerks name when someone asks who is new and worth watching."
+    ],
+    "table": {
+     "caption": "Bronze companies worth watching",
+     "headers": [
+      "Company",
+      "Rank and bell",
+      "Hunters",
+      "Captain",
+      "Ship",
+      "Lodge",
+      "Age"
+     ],
+     "rows": [
+      [
+       "The Ninefold Knot",
+       "Bronze, fifth bell",
+       "7",
+       "Captain Hanne Lowe",
+       "dry",
+       "Goldwind",
+       "9 years"
+      ],
+      [
+       "The Gentle Hammers",
+       "Bronze, fourth bell",
+       "5",
+       "Captain Bodvar Emberly",
+       "dry",
+       "Frosthold",
+       "6 years"
+      ],
+      [
+       "The Snowblind",
+       "Bronze, fourth bell",
+       "5",
+       "Captain Sigrun Holt",
+       "dry",
+       "Frosthold",
+       "7 years"
+      ],
+      [
+       "The Bit Short",
+       "Bronze, third bell",
+       "4",
+       "Captain Wen Hobb",
+       "dry",
+       "Goldwind",
+       "3 years"
+      ],
+      [
+       "The Goatherds",
+       "Bronze, third bell",
+       "5",
+       "Captain Ansel Brook",
+       "dry",
+       "Saltreach",
+       "4 years"
+      ],
+      [
+       "The Dicer's Due",
+       "Bronze, third bell",
+       "5, crew hired",
+       "Captain Morgan Tull",
+       "coastal trader",
+       "Southhaven",
+       "4 years"
+      ],
+      [
+       "The Stray Dogs",
+       "Bronze, third bell",
+       "6",
+       "Captain Vesna Kroll",
+       "dry",
+       "Goldwind",
+       "5 years"
+      ],
+      [
+       "Lantern and Ladle",
+       "Bronze, second bell",
+       "4",
+       "Captain Mags Pottle",
+       "dry",
+       "Goldwind",
+       "2 years"
+      ],
+      [
+       "The Late Arrivals",
+       "Bronze, second bell",
+       "6",
+       "Captain Rafe Shay",
+       "dry",
+       "Southhaven",
+       "5 years"
+      ],
+      [
+       "The Mudlarks",
+       "Bronze, second bell",
+       "3",
+       "Captain Tilly Breck",
+       "dry",
+       "Goldwind",
+       "1 year"
+      ],
+      [
+       "The Copper Saints",
+       "Bronze, second bell",
+       "4",
+       "Captain Abel Quaid",
+       "dry",
+       "Varan Port",
+       "2 years"
+      ],
+      [
+       "The Starless",
+       "Bronze, second bell",
+       "4",
+       "Captain Gideon Ash",
+       "dry",
+       "Varan Port",
+       "3 years"
+      ],
+      [
+       "The Half-Moon Band",
+       "Bronze, second bell",
+       "4",
+       "Captain Lio Sarne",
+       "dry",
+       "Saltreach",
+       "2 years"
+      ],
+      [
+       "Rattlecage",
+       "Bronze, second bell",
+       "4, crew hired",
+       "Captain Old Benno",
+       "fishing smack",
+       "Southhaven",
+       "6 years"
+      ],
+      [
+       "The Unfinished Ballad",
+       "Bronze, first bell",
+       "5",
+       "Captain Perrin Dove",
+       "dry",
+       "Goldwind",
+       "1 year"
+      ],
+      [
+       "The Red Kettle",
+       "Bronze, first bell",
+       "3",
+       "Captain Nadia Kell",
+       "dry",
+       "Jakupur",
+       "1 year"
+      ],
+      [
+       "Fair Winds Owing",
+       "Bronze, first bell",
+       "4",
+       "Captain Lew Tarrant",
+       "dry",
+       "Southhaven",
+       "2 years"
+      ],
+      [
+       "The Thicket Company",
+       "Bronze, first bell",
+       "6",
+       "Captain Ras Abara",
+       "dry",
+       "Jakupur",
+       "3 years"
+      ],
+      [
+       "The Driftwood Crown",
+       "Bronze, first bell",
+       "4",
+       "Captain Kiri Atoa",
+       "dry",
+       "Jakupur",
+       "2 years"
+      ],
+      [
+       "The Quillbacks",
+       "Bronze, first bell",
+       "3",
+       "Captain Petronella Fitch",
+       "dry",
+       "Goldwind",
+       "1 year"
+      ],
+      [
+       "The Iron Promise",
+       "Bronze, first bell",
+       "5",
+       "Captain Tamar Wright",
+       "dry",
+       "Goldwind",
+       "under a year"
+      ],
+      [
+       "The Patchless",
+       "Bronze, first bell",
+       "3",
+       "Captain Oona Pike",
+       "dry",
+       "Goldwind",
+       "under a year"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Not on the Company Roll",
+    "paragraphs": [
+     "The Company Roll prints living lines and nothing else. The Flensers, Petra Sallow's badge-stripped poachers, are on no Ledger and so on no Roll, though every Lodge clerk knows where they drink. Struck lines are not printed either. Their colors hang on the wall of the Lodge where they signed, and that is the only Roll they get."
+    ]
+   },
+   {
+    "title": "Did you know?",
+    "paragraphs": [],
+    "list": [
+     "The Iron Swan's line has six Hunters and not one hand. Whatever sails her is signed on no Ledger, and the Chronicler stopped asking years ago.",
+     "The Saltborn Nine have signed exactly nine Hunters for a hundred and sixty years. When one dies the chair is won in a trial, and the Company Roll prints the same number every year.",
+     "The Unbroken Line is the oldest company signed at Goldwind, a hundred and twelve years, and it has never owned a ship.",
+     "The Dicer's Due was won at dice by a dry company out of Southhaven, which renamed itself for the ship the same night. The Company Roll does not say why the last company wanted rid of her.",
+     "The Karnivool is the only company on the Company Roll that sells tickets.",
+     "Retribution's Wrath is three years old, and the youngest company on the Company Roll with a Gold captain."
+    ]
+   },
+   {
+    "title": "Adventure hooks",
+    "paragraphs": [],
+    "list": [
+     "A company two lines below the party's on the Company Roll has started taking the same contracts, always a day earlier.",
+     "The Bit Short have been offered a ship they cannot afford and cannot refuse.",
+     "The Brine Widows want a sealed letter carried to every widow on their line before the Company Roll is printed.",
+     "A Chronicler copying out the Company Roll has found a company with more hands than its ship could ever carry."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Quiet Oar's line is signed at Varan Port. So is everything else the Varan Lodge would rather not look at.” (a Saltreach clerk)",
+     "“The Company Roll says the Iron Swan has six Hunters. I've never seen more than one of them come ashore.” (a Goldwind dockhand)",
+     "“Every year the Unbroken Line signs one Bronze nobody else wanted, and every year that Bronze turns out to be the best of the year.” (a Lodge Chronicler)"
+    ]
+   }
+  ]
  },
  {
   "id": "patches",
@@ -73065,6 +73771,10 @@
     "prints, stories, requests by name, finished contracts, patches"
    ],
    [
+    "The Tally",
+    "twelve months of five counts, fame held under the Line"
+   ],
+   [
     "Posted",
     "in full each year on the day of the Vow; the moves monthly, on every Circle shop door"
    ],
@@ -73114,6 +73824,69 @@
     ]
    },
    {
+    "title": "The Tally",
+    "paragraphs": [
+     "Every place on the Ranking comes down to a number, and the Circle calls it the Tally. It is reckoned over the last twelve months and no further: each month the oldest month falls away and the newest is added, which is why the Ranking moves on every shop door once a month, and why a Hunter who stops working falls, however fondly the islands remember them."
+    ],
+    "table": {
+     "caption": "How the Tally is counted",
+     "headers": [
+      "Count",
+      "What scores",
+      "Points"
+     ],
+     "rows": [
+      [
+       "Finished work",
+       "Every contract finished in the year, by its pay and the client's mark, from one to five",
+       "A tenth of the pay in Orsals, times the mark. An abandoned contract takes off a tenth of its pay, times three"
+      ],
+      [
+       "Requests",
+       "Every time a client at a Contract Desk asks for the Hunter by name",
+       "5 a request, and 10 more when the Hunter takes the contract"
+      ],
+      [
+       "Stories",
+       "Scrolls and chronicles about the Hunter, sold or read aloud",
+       "1 for each copy sold, and 1 for every ten listeners at a licensed reading"
+      ],
+      [
+       "Prints",
+       "Cards, portraits and broadsheets with the Hunter's face",
+       "1 for every ten sold"
+      ],
+      [
+       "Patches",
+       "The Hunter's own design, sewn by order",
+       "1 a patch. A company's patch gives each of its Hunters 1 for every ten"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The Line",
+    "paragraphs": [
+     "One rule keeps the Tally honest, and the Scrollwrights call it the Line. Stories, prints and patches together can never be worth more than finished work and requests together. Whatever fame a Hunter has above the Line is struck from the Tally. Every Gold from the eleventh place to the twentieth has fame to spare and stands on the Line, so at the top of the Ranking the only thing that separates one name from the next is the work.",
+     "A company's contract is shared out: its pay is divided among the Hunters who signed for it, and each counts their own share. A Hunter who works alone keeps all of it, which is one reason a famous Silver can stand above a Gold in a crowded company.",
+     "Two Tallies that come out the same are parted by finished work. If they are still level, the Hunters share the place, and the card. The Banestorm brothers have signed every contract together, to the last Bit, since the day they signed their line, and have shared one place for as long as anyone can remember. The Ten are never reckoned. Their places are fixed, and their Tallies, if they have any, are nobody's business."
+    ]
+   },
+   {
+    "title": "One Tally, reckoned",
+    "paragraphs": [
+     "This season, Emma Lindholm's Tally was reckoned like this:"
+    ],
+    "list": [
+     "**Finished work:** 21 contracts inside Goldwind, 2,100 Orsals between them, nearly every mark a five: 1,008.",
+     "**Requests:** 690 clients at the Contract Desk asking for her by name, and the 21 contracts she took: 3,660.",
+     "**Stories:** 420 scrolls sold, and 300 listeners at readings: 450.",
+     "**Prints:** 9,000 cards and portraits: 900.",
+     "**Patches:** 480 sewn: 480.",
+     "**The Line:** her fame (1,830) sits well under her work (4,668), so nothing is struck. Her Tally is 6,498, and it puts her thirtieth."
+    ]
+   },
+   {
     "title": "The shape of it",
     "paragraphs": [],
     "list": [
@@ -73122,6 +73895,234 @@
      "**The Thirty.** The top thirty are the faces of the year's card season, and the names children in every port shout when they play at Hunters.",
      "**The lower pages.** Every registered Hunter has a line somewhere in the Ranking. Most of them live in the lower pages, where a Hunter can rise forty places on one good scroll and fall forty on one bad contract."
     ]
+   },
+   {
+    "title": "This season's Thirty",
+    "paragraphs": [
+     "The Circle prints the Thirty at the top of every season's cards, and every Lodge pins the same list beside its Board. The first nine places are printed the way the Ten's cards are, as a number and a black silhouette. The tenth has a face. From the eleventh down, every place carries its Tally."
+    ],
+    "table": {
+     "caption": "The Thirty, season of 175 EC",
+     "headers": [
+      "Place",
+      "Hunter",
+      "Rank",
+      "Company",
+      "Tally"
+     ],
+     "rows": [
+      [
+       "1",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "2",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "3",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "4",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "5",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "6",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "7",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "8",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "9",
+       "Sealed: a silhouette and a number",
+       "Platinum",
+       "unknown",
+       "not reckoned"
+      ],
+      [
+       "10",
+       "Lactinius Windcaller",
+       "Platinum",
+       "none; the Hunters' seat on the Council",
+       "not reckoned"
+      ],
+      [
+       "11",
+       "Titania",
+       "Gold",
+       "Iron Swan",
+       "44,712"
+      ],
+      [
+       "12",
+       "Captain Bramgard",
+       "Gold",
+       "Crimson Tide",
+       "43,180"
+      ],
+      [
+       "13",
+       "Johann Faust",
+       "Gold",
+       "Jubilant",
+       "41,906"
+      ],
+      [
+       "14",
+       "Albion Tempest",
+       "Gold",
+       "Crimson Tide",
+       "40,254"
+      ],
+      [
+       "15",
+       "Khaz'Aimar Maa'iq",
+       "Gold",
+       "The Last Word",
+       "38,630"
+      ],
+      [
+       "16",
+       "Uther and Gunther Banestorm, one place",
+       "Gold",
+       "Rolling Thunder",
+       "36,902"
+      ],
+      [
+       "17",
+       "Reinhardt Holst",
+       "Gold",
+       "Retribution's Wrath",
+       "34,418"
+      ],
+      [
+       "18",
+       "Rhona Cravoch",
+       "Gold",
+       "The Saltborn Nine",
+       "31,276"
+      ],
+      [
+       "19",
+       "Sandros Magnus",
+       "Gold",
+       "Zephyr",
+       "28,840"
+      ],
+      [
+       "20",
+       "Silver Stingray",
+       "Gold",
+       "none",
+       "26,412"
+      ],
+      [
+       "21",
+       "Avalan Grant",
+       "Silver",
+       "Karnivool",
+       "24,966"
+      ],
+      [
+       "22",
+       "Odessa Braith",
+       "Silver",
+       "The Gilded Wake",
+       "21,530"
+      ],
+      [
+       "23",
+       "Amara Oduya",
+       "Gold",
+       "The Bright Augury",
+       "19,708"
+      ],
+      [
+       "24",
+       "Lucan Alastor",
+       "Silver",
+       "The Second Sons",
+       "17,844"
+      ],
+      [
+       "25",
+       "Wynn Vell",
+       "Silver",
+       "The Lucky Few",
+       "15,226"
+      ],
+      [
+       "26",
+       "Idris Hale",
+       "Gold",
+       "The Grey Lantern",
+       "12,910"
+      ],
+      [
+       "27",
+       "Liesel Haverford",
+       "Silver",
+       "The Starling Watch",
+       "10,688"
+      ],
+      [
+       "28",
+       "Tobiah Penn",
+       "Silver",
+       "The Blue Bolts",
+       "8,954"
+      ],
+      [
+       "29",
+       "Juno Ashgrove",
+       "Silver",
+       "The Daybreakers",
+       "7,612"
+      ],
+      [
+       "30",
+       "Emma Lindholm",
+       "Silver",
+       "none; she will not sign",
+       "6,498"
+      ]
+     ]
+    }
    },
    {
     "title": "What it is good for",
@@ -73185,7 +74186,8 @@
    "titania-and-the-iron-swan",
    "emma-lindholm",
    "reinhardt-holst",
-   "scrollwrights-guild"
+   "scrollwrights-guild",
+   "the-roll-of-companies"
   ]
  },
  {
