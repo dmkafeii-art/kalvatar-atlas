@@ -8,6 +8,24 @@ export const VENUES=Object.freeze([
  {id:'vellune-boutique',placeId:'goldwind',entry:'vellune-finery-enchantments',name:pair('Vellune: Finery & Enchantments','Vellune: Galas y Encantamientos'),label:pair('Fine clothes and commissioned enchantments above the harbor promenade.','Galas y encargos encantados encima del paseo del puerto.'),image:'assets/scenes/vellune-boutique-v1-960.webp',lore:['vellune-finery-enchantments']},
  {id:'reckoners-hall',placeId:'goldwind',entry:'reckoners-hall',name:pair("Reckoners' Hall","Casa de los Tesoreros"),label:pair('The marble hall in the banking quarter.','La sala de mármol del barrio de la banca.'),lore:['reckoners-hall']}
 ]);
+// Owner correction (2026-12-15) + public Citadel and Emma entries.
+ // Rules are scoped to the relevant physical space, not the whole district.
+export const LODGE_SCENE_FACTS=Object.freeze({
+ en: [
+  'Reception / front hall: the architecture muffles the cataract; inside it is barely audible or a soft background sound. Normal conversation is easy. Do not describe a deafening roar, spray or shouting over the falls here.',
+  'The exterior approach near the plunge pool is loud enough to drown out conversation. The outdoor practice yard overlooks the sea. Neither describes the reception.',
+  "The middle-terrace Lodge has two desks: Contract Desk on the left, Hunters' Desk on the right, contract Board between them; five staff per shift. Desk conversations normally occur inside. Outdoor training is a separate activity."
+ ],
+ es: [
+  'Recepción / vestíbulo: su arquitectura amortigua la catarata; dentro apenas se oye o es un rumor suave de fondo. Se puede conversar normalmente. No describas un estruendo ensordecedor, salpicaduras ni gritos para hacerse oír aquí.',
+  'El camino exterior junto a la poza es tan ruidoso que ahoga una conversación. Desde el patio exterior de práctica se ve el mar. Ninguno de estos espacios describe la recepción.',
+  'La Logia de la terraza intermedia tiene dos mostradores: Contratos a la izquierda, Cazadores a la derecha, Tablero entre ambos; cinco empleados por turno. Las conversaciones de mostrador ocurren normalmente dentro. Entrenar afuera es una actividad distinta.'
+ ]
+});
+const NPC_PORTRAYAL=Object.freeze({
+ 'emma-lindholm':pair("Calm, socially adept and observant. Runs the Hunters' Desk without raising her voice; knowledgeable about Hunters, debts, companies and contracts. Silver Hunter, not merely a receptionist. Fair-haired, blue-eyed half-elf. Warmth is not romantic interest; public advances have been kindly declined. Use her own knowledge, not omniscient narrator knowledge.","Serena, sociable y observadora. Dirige el Mostrador de los Cazadores sin alzar la voz; conoce a los Cazadores, sus deudas, compañías y contratos. Cazadora de Plata, no solo recepcionista. Semielfa de cabello claro y ojos azules. La calidez no es interés romántico; ha rechazado amablemente las declaraciones públicas. Usa sus propios conocimientos, no los del narrador omnisciente."),
+ 'andy-lodge-clerk':pair("Fifteen, young, eager and slightly breathless. Emma is teaching him the desk work. Reads Hunter broadsheets and asks famous Hunters for autographs. Not a Hunter yet; wants an iron endorsement coin to sit the Trials. Enthusiasm does not mean every line must be stammered or childish.","Quince años, joven, entusiasta y algo agitado. Emma le enseña el trabajo del mostrador. Lee las hojas impresas sobre Cazadores y pide autógrafos a los famosos. Todavía no es Cazador; quiere una moneda de hierro de aval para presentarse a las Pruebas. Su entusiasmo no exige tartamudear ni hablar como un niño en cada frase.")
+});
 export const NPC_ART=Object.freeze({'emma-lindholm':'assets/folk/emma-lindholm-portrait-approved-v1-960.webp'});
 export const LIVING_ASSETS=Object.freeze([...VENUES.map(v=>v.image).filter(Boolean),...Object.values(NPC_ART)]);
 export const SHOW_PRICE=5; // draft Bits, not an Atlas price.
@@ -66,17 +84,18 @@ export function syncLiving(world,state,clock){
  for(const k of Object.keys(state.flags))if((k.startsWith('karnivool-show-')&&k!==today)||(k.startsWith('veil-show-')&&k!=='veil-show-'+clock.year+'-'+clock.ordinal))delete state.flags[k];
  return state;
 }
-export const npcIdentity=n=>NPCS[n?.entry]?{entry:n.entry,romanceAllowed:false,...(NPCS[n.entry].age!=null?{age:NPCS[n.entry].age}:{})}:null;
+export const npcIdentity=(n,lang='en')=>NPCS[n?.entry]?{entry:n.entry,romanceAllowed:false,...(NPCS[n.entry].age!=null?{age:NPCS[n.entry].age}:{}),...(NPC_PORTRAYAL[n.entry]?{portrayal:NPC_PORTRAYAL[n.entry][lang]||NPC_PORTRAYAL[n.entry].en}:{})}:null;
 export function livingScene(world,state,clock){
  const loc=state.location,venue=venueFor(loc.placeId,loc.siteId),visit=shipVisit(world,clock);
  const at=atShowPort(loc,visit),inPort=visit?.placeId===loc.placeId;
  const roster=currentRoster(world,loc,clock);
- return {venue:venue?.entry||null,present:roster,emmaShift:venue?.id==='hunters-lodge'?(lodgeHours(clock)?(emmaOnDuty(clock)?'day':'contract'):'night'):null,
+ return {venue:venue?.entry||null,present:roster,...(venue?.id==='hunters-lodge'?{spatialFacts:LODGE_SCENE_FACTS[state.language==='es'?'es':'en']}:{}),emmaShift:venue?.id==='hunters-lodge'?(lodgeHours(clock)?(emmaOnDuty(clock)?'day':'contract'):'night'):null,
    karnivool:inPort?{atVenue:at,saveLocal:true,show:minute(clock)<1080?'announced':minute(clock)<1260?'performing':'finished',attended:!!state.flags[visit.key],siteId:visit.siteId}:null};
 }
 export function sceneLoreIds(world,state,clock,selected=null){
  const venue=venueFor(state.location.placeId,state.location.siteId),scene=livingScene(world,state,clock);
- const ids=[selected?.npc&&state.npcs[selected.npc]?.entry,...(venue?.lore||[]).slice(0,1),...(scene.karnivool?.atVenue?['karnivool']:[]),...scene.present,...(venue?.lore||[])];
+ const focus=Object.values(state.npcs).find(n=>n.id===state.history?.focus&&(n.status==='companion'||(n.status==='present'&&n.placeId===state.location.placeId&&(!n.siteId||n.siteId===state.location.siteId))));
+ const ids=[...(venue?.lore||[]).slice(0,1),selected?.npc&&state.npcs[selected.npc]?.entry,focus?.entry,...(scene.karnivool?.atVenue?['karnivool']:[]),...scene.present,...(venue?.lore||[])];
  return [...new Set(ids.filter(id=>id&&world.entry(id)))].slice(0,8);
 }
 export function livingActions(world,state,clock){
