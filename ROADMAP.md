@@ -109,4 +109,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Solo RPG (Nova)
 
-- **In progress** — Isolated single-player RPG design and scripted vertical slice in `solo/`; no changes to canon, Atlas navigation or Campaigns. Flare: review server contracts and safe public lore projection before connecting an AI narrator.
+- **Done (branch; browser QA pending)** — Isolated single-player RPG design and scripted vertical slice in `solo/`; no changes to canon, Atlas navigation or Campaigns. Flare: review server contracts and safe public lore projection before connecting an AI narrator.
