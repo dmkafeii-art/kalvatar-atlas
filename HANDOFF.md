@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: Tales of the Isles — owner approval and Origins v2
+
+- Kafeii approved **Kalvatar: Tales of the Isles**, current Atlas date, custom D&D-inspired rules, configurable death, private alpha and future USD 10–20 API budget. No payment or live deployment. `main/calendar.json` reports 175 EC; no exact current day/month found there. Prototype pins year, full server must resolve public snapshot and date without inventing them.
+- `solo/character.mjs` validates name, custom ancestry, pronouns, appearance, profession/background (custom allowed), bio, goal, 6 allocated attributes and death-mode preference. Profession derives trained skills, never accepts client-supplied training. `solo/index.html` now uses the shared rules module for checks; v2 save stores character/epoch, old v1 key untouched and explicitly noted. Ten prototype professions, seven backgrounds, three death preferences; combat/death effects not implemented. Ancestry free text pending public lore adapter. No changes to Atlas entries or production.
+- `solo/character-check.mjs` adds 442 assertions; 827 existing rules assertions also pass using fetched code with imports/exports stripped in JS isolate. UI script syntax passed before final small epoch/notice patch; Node module import and real browser QA remain pending because local container cannot resolve GitHub. Run `node solo/rules-check.mjs` and `node solo/character-check.mjs`, serve branch checkout, verify 390x844 and 1280x800 in both languages. Branch based on earlier main; no rebase available via current connector. Reconcile with latest main before integration, do not overwrite Flare's changes. `flare/solo-backend` not observed in branch lookup; Flare should branch from latest solo tip and own public lore adapter and authenticated turn backend as per ALPHA-01.md.
+
+
 ## 2026-12-14, Nova: Solo RPG alpha kickoff
 
 - `solo/ALPHA-01.md` defines a first-hour playable slice and parallel workstreams. Flare: branch from current `nova/solo-rpg` into `flare/solo-backend`, own safe public lore adapter and isolated mock/server work; Nova owns interface, authored content and pure rules. No billing or deployment authorized.
