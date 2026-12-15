@@ -98,6 +98,29 @@ function choiceButton(label,id,disabled,cls=''){
  const b=btn(label,()=>{if(busy||pending)return;if(selectedChoice!==id){selectedChoice=id;for(const n of document.querySelectorAll('[data-action-id]')){const on=n.dataset.actionId===id;n.setAttribute('aria-pressed',String(on));n.classList.toggle('selected-choice',on)}set('choiceHint',tr('Toca la misma opción para confirmar.','Tap the same choice again to confirm.'));return}selectedChoice=null;act({type:'choice',choiceId:id})},disabled,cls);
  b.dataset.actionId=id;b.setAttribute('aria-pressed',String(selectedChoice===id));b.classList.toggle('selected-choice',selectedChoice===id);return b
 }
+// Preserve all narrator text and its order. Only clearly delimited speech is styled;
+// do not guess which NPC uttered each quote in a multi-speaker scene.
+function storyParts(value, ooc=false){
+ const text=String(value??'');
+ if(ooc)return [{kind:'narration',text}];
+ const parts=[];let cursor=0;
+ const pattern=/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu;
+ for(const match of text.matchAll(pattern)){
+  const content=match[0].slice(1,-1).trim();
+  if(!content||(!/\s/u.test(content)&&!/[.!?…¡¿]/u.test(content)))continue;
+  if(match.index>cursor)parts.push({kind:'narration',text:text.slice(cursor,match.index)});
+  parts.push({kind:'dialogue',text:match[0]});cursor=match.index+match[0].length;
+ }
+ if(cursor<text.length||!parts.length)parts.push({kind:'narration',text:text.slice(cursor)});
+ return parts;
+}
+function renderStory(text,ooc){
+ const root=$('story');root.replaceChildren();
+ for(const part of storyParts(text,ooc)){
+  if(part.kind==='dialogue')root.append(el('blockquote',part.text,'npc-dialogue'));
+  else root.append(document.createTextNode(part.text));
+ }
+}
 function renderGame(){if(!view||!save)return;const v=view,c=v.character,locked=busy||!!pending||v.status==='ended';
  const defeated=v.status==='defeated',ended=v.status==='ended',cp=v.checkpoint;
  $('turnStatus').hidden=!busy||!pending;set('turnStatus',tr('El mundo responde a tu acción…','The world responds to your action…'));$('pending').hidden=!pending||busy;set('choiceHint',tr('Toca una opción y vuelve a tocarla para confirmar.','Tap a choice, then tap again to confirm.'));
@@ -107,7 +130,7 @@ function renderGame(){if(!view||!save)return;const v=view,c=v.character,locked=b
  set('notice',session?.narrator?.mode==='live'?tr('Narrador IA · Alpha','AI narrator · Alpha'):tr('Narrador simulado · Sin consumo de IA','Mock narrator · No AI usage'));
  const p=starts.find(s=>s.id===v.place?.id);const url=asset(v.place?.site?.image?.src)||asset(p?.image?.src);$('sceneArt').hidden=!url;if(url)$('sceneArt').src=url;else $('sceneArt').removeAttribute('src');$('sceneArt').alt=v.place?.site?.image?loc(v.place.site.name):p?.image?.alt||'';set('place',loc(v.place?.name));set('district',loc(v.place?.site?.name||v.place?.site?.label));set('clock',clockText(v.clock));set('hero',c.name);set('heroDetails',c.ancestry+' · '+loc(SEXES[c.sex||'unspecified'])+' · '+(c.profession==='custom'?c.customProfession:loc(PROFESSIONS[c.profession]?.name)));set('hp',v.health.current+' / '+v.health.max);$('hpBar').max=v.health.max;$('hpBar').value=v.health.current;set('bits',v.purse.bits+' '+tr('Olas','Bits'));set('conditions',v.health.conditions.map(x=>loc(conditionNames[x]||x)).join(' · '));set('speaker',loc(lastTurn?.speaker?.name));$('speakerCard').hidden=!lastTurn?.speaker?.name;const portrait=asset(lastTurn?.speaker?.image);$('speakerPortrait').hidden=!portrait;if(portrait)$('speakerPortrait').src=portrait;else $('speakerPortrait').removeAttribute('src');
  const focus=v.conversationFocus?v.npcs?.[v.conversationFocus]:null;$('conversationFocus').hidden=!focus;set('conversationFocus',focus?tr('Conversando con ','Talking with ')+loc(focus.name):'');const ooc=lastTurn?.action?.kind==='ooc';$('oocLabel').hidden=!ooc;set('oocLabel',tr('Fuera de personaje · DM','Out of character · GM'));$('story').classList.toggle('ooc-story',Boolean(ooc));set('roleplayHint',tr('Escribe naturalmente. (Paréntesis) para hablar con el DM; *acciones* y diálogo libre.','Write naturally. (Parentheses) to speak to the GM; *actions* and free dialogue.'));$('freeText').placeholder=tr('¿Qué haces o dices?','What do you do or say?');
- const first=tr('El puerto despierta. Las velas se despliegan sobre la bahía y, entre el ruido de las carretas y las voces de los mercaderes, comienza tu historia.','The harbor stirs. Sails unfurl over the bay, and amid the clatter of carts and the calls of merchants, your story begins.');set('story',lastTurn?.narration||v.history?.recent?.at(-1)?.summary||(v.history?.turns?tr('Continúas tu aventura.','Your adventure continues.'):first));const privateMoment=Boolean(lastTurn?.interlude)&&view.preferences?.romance==='private';$('privateInterlude').hidden=!privateMoment;set('privateRemark',privateMoment?lastTurn.interlude:'');set('aftermath',privateMoment?lastTurn.aftermath:'');$('aftermath').hidden=!privateMoment;$('check').hidden=!lastTurn?.check;if(lastTurn?.check){const a=lastTurn.check;const n=$('check');n.replaceChildren(el('strong',loc(SKILLS[a.skill]?.label||a.skill)+' · '+(a.success?tr('Éxito','Success'):tr('Fallo','Failure'))),el('p','d20 '+a.dice.join(' / ')+' '+signed(a.modifier)+' = '+a.total+' / DC '+a.dc))}
+ const first=tr('El puerto despierta. Las velas se despliegan sobre la bahía y, entre el ruido de las carretas y las voces de los mercaderes, comienza tu historia.','The harbor stirs. Sails unfurl over the bay, and amid the clatter of carts and the calls of merchants, your story begins.');renderStory(lastTurn?.narration||v.history?.recent?.at(-1)?.summary||(v.history?.turns?tr('Continúas tu aventura.','Your adventure continues.'):first),Boolean(ooc)||!lastTurn?.narration);const privateMoment=Boolean(lastTurn?.interlude)&&view.preferences?.romance==='private';$('privateInterlude').hidden=!privateMoment;set('privateRemark',privateMoment?lastTurn.interlude:'');set('aftermath',privateMoment?lastTurn.aftermath:'');$('aftermath').hidden=!privateMoment;$('check').hidden=!lastTurn?.check;if(lastTurn?.check){const a=lastTurn.check;const n=$('check');n.replaceChildren(el('strong',loc(SKILLS[a.skill]?.label||a.skill)+' · '+(a.success?tr('Éxito','Success'):tr('Fallo','Failure'))),el('p','d20 '+a.dice.join(' / ')+' '+signed(a.modifier)+' = '+a.total+' / DC '+a.dc))}
  const scene=v.localScene||{},localActions=(v.actions||[]).filter(a=>a.kind==='activity'||a.id.startsWith('karnivool:')||a.id==='lodge:wait-day'||a.id==='veil:wait'),localPeople=v.localPeople||[];
  const nearby=(v.actions||[]).filter(a=>a.venue);$('localLife').hidden=!scene.venue&&!scene.karnivool&&!localPeople.length&&!nearby.length;
  const notices=[];
@@ -142,15 +165,45 @@ $('gamePreferencesPanel').ontoggle=()=>{if($('gamePreferencesPanel').open&&view&
 $('savePreferences').onclick=async()=>{if(busy||pending||!save||!$('gamePreferences').preferenceValue)return;const p=$('gamePreferences').preferenceValue();busy=true;clearError();$('savePreferences').disabled=true;$('preferencesShortcut').disabled=true;renderGame();try{const r=await api('saves/'+save.id+'/preferences','POST',{expectedVersion:save.version,preferences:p});save=r.save;view=r.view;buildPreferences('gamePreferences',view.preferences);set('preferencesStatus',tr('Preferencias guardadas. Se aplican al siguiente turno.','Preferences saved. They apply to your next turn.'));}catch(e){error(e)}finally{busy=false;renderGame()}};
 $('inventoryShortcut').onclick=()=>{ $('inventoryPanel').open=true;$('inventoryPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
 const usd=m=>String.fromCharCode(36)+(Number(m||0)/1e6).toFixed(3);
-function renderBudget(){const box=$('budgetMeter'),q=session?.quotas;box.hidden=!q||screen==='gate';if(box.hidden)return;const day=Math.max(0,q.dailyMicro-q.spentTodayMicro-(q.heldTodayMicro||0)),month=Math.max(0,q.monthlyMicro-q.spentMonthMicro-(q.heldMonthMicro||0));box.textContent=tr('IA disponible hoy: ','AI remaining today: ')+usd(day)+' / '+usd(q.dailyMicro)+' · '+tr('Mes: ','Month: ')+usd(month)+' / '+usd(q.monthlyMicro)+' · '+tr('Disponible efectivo: ','Effective remaining: ')+usd(Math.min(day,month,q.globalRemainingMicro??Infinity))+' · '+q.turnsToday+'/'+q.dailyTurns+' '+tr('turnos','turns');}
+// The visual direction is consistent: percentage remaining, never percentage spent.
+function remainingQuota(cap,spent=0,held=0){
+ const limit=Math.max(0,Number(cap)||0),used=Math.max(0,Number(spent)||0)+Math.max(0,Number(held)||0);
+ const remaining=Math.max(0,limit-used),ratio=limit?Math.min(1,remaining/limit):0;
+ const pct=ratio>0&&ratio<.01?'<1%':Math.floor(ratio*100+1e-8)+'%';
+ return {limit,used,remaining,ratio,pct,tone:ratio>.6?'healthy':ratio>=.3?'caution':'low'};
+}
+function quotaBar(label,q,format=usd){
+ const card=el('div',null,'quota-stat '+q.tone),top=el('div',null,'quota-top');
+ top.append(el('span',label),el('strong',q.pct));
+ const bar=el('progress',null,'quota-progress');bar.max=1;bar.value=q.ratio;bar.setAttribute('aria-label',label+' · '+tr('restante','remaining'));bar.setAttribute('aria-valuetext',q.pct+' · '+format(q.remaining)+' / '+format(q.limit));
+ card.append(top,bar);return card;
+}
+function quotaGrid(items,format=usd){
+ const root=el('div',null,'quota-grid');for(const [label,q,fmt] of items)root.append(quotaBar(label,q,fmt||format));return root;
+}
+function quotaDetails(items,format=usd){
+ const root=el('div',null,'quota-details');for(const [label,q,fmt] of items){const f=fmt||format;root.append(el('p',label+' · '+f(q.remaining)+' / '+f(q.limit)))}return root;
+}
+function renderBudget(){
+ const box=$('budgetMeter'),q=session?.quotas;box.hidden=!q||screen==='gate';if(box.hidden)return;
+ const wasOpen=box.querySelector('details')?.open||false;
+ const day=remainingQuota(q.dailyMicro,q.spentTodayMicro,q.heldTodayMicro),month=remainingQuota(q.monthlyMicro,q.spentMonthMicro,q.heldMonthMicro),turns=remainingQuota(q.dailyTurns,q.turnsToday);
+ const effective=Math.min(day.remaining,month.remaining,q.globalRemainingMicro??Infinity);
+ const items=[[tr('Hoy','Today'),day],[tr('Mes','Month'),month],[tr('Turnos','Turns'),turns,String]];
+ const top=el('div',null,'budget-top');top.append(el('span',tr('RECURSOS DEL NARRADOR','NARRATOR RESOURCES'),'kicker'),el('span',tr('Disponible: ','Available: ')+usd(effective),'budget-available'));
+ const details=el('details',null,'budget-detail');details.open=wasOpen;details.append(el('summary',tr('Detalles de consumo','Usage details')),quotaDetails(items));
+ if(q.dayResetsAt){const reset=new Date(q.dayResetsAt);if(Number.isFinite(reset.getTime()))details.append(el('p',tr('Reinicio diario: ','Daily reset: ')+reset.toLocaleString(lang==='es'?'es-PA':'en-US',{dateStyle:'medium',timeStyle:'short'}),'muted'))}
+ details.append(el('p',tr('El disponible efectivo incluye el límite global compartido.','Effective availability includes the shared global cap.'),'muted'));
+ box.replaceChildren(top,quotaGrid(items),details);
+}
 function amountInput(m,label){const i=el('input');i.type='number';i.min='0';i.max='100';i.step='0.01';i.required=true;i.value=(m/1e6).toFixed(2);i.setAttribute('aria-label',label);const wrap=el('label',label);wrap.append(i);return {i,wrap}}
 function drawAdmin(d){
  set('adminTitle',tr('Administración del RPG','RPG administration'));set('inviteLabel',tr('Correo de Google','Google email'));set('inviteSubmit',tr('Invitar','Invite'));set('inviteHint',tr('La invitación del juego no añade usuarios a Google OAuth Testing. Si está en modo Testing, añádelos también en Google Cloud.','Game invitations do not add Google OAuth test users. In Testing mode, add them in Google Cloud as well.'));set('adminGamesTitle',tr('Consumo por partida este mes','Usage by save this month'));
  const g=d.global,rem=Math.max(0,g.capMicro-g.spentMicro-g.heldMicro);
- set('adminSummary',tr('Límite global: ','Global cap: ')+usd(g.capMicro)+' · '+tr('Gastado: ','Spent: ')+usd(g.spentMicro)+' · '+tr('Reservado: ','Held: ')+usd(g.heldMicro)+' · '+tr('Disponible: ','Remaining: ')+usd(rem));
- const cards=d.players.map(p=>{const card=el('article',null,'admin-player');const daily=amountInput(p.dailyMicro,tr('Diario (USD)','Daily (USD)')),month=amountInput(p.monthlyMicro,tr('Mensual (USD)','Monthly (USD)'));const form=el('form');const saveButton=el('button',tr('Guardar límites','Save limits'),'primary');saveButton.type='submit';form.append(daily.wrap,month.wrap,saveButton);form.onsubmit=e=>{e.preventDefault();adminWrite({action:'budget',email:p.email,dailyMicro:Math.round(Number(daily.i.value)*1e6),monthlyMicro:Math.round(Number(month.i.value)*1e6)})};card.append(el('h3',p.email),el('p',(p.owner?'OWNER · ':'')+(p.revoked_at?tr('Revocado','Revoked'):p.registered?tr('Activo','Active'):tr('Invitado','Invited')),'muted'),el('p',tr('Hoy: ','Today: ')+usd(p.spentTodayMicro)+' / '+usd(p.dailyMicro)+' · '+tr('Mes: ','Month: ')+usd(p.spentMonthMicro)+' / '+usd(p.monthlyMicro)),form,btn(tr('Restaurar límites','Reset limits'),()=>adminWrite({action:'reset_budget',email:p.email})),btn(p.revoked_at?tr('Reactivar','Reinvite'):tr('Revocar','Revoke'),()=>{if(p.revoked_at||confirm(tr('¿Revocar acceso a esta cuenta?','Revoke access for this account?')))adminWrite({action:p.revoked_at?'invite':'revoke',email:p.email})},p.owner));return card});
+ const globalQuota=remainingQuota(g.capMicro,g.spentMicro,g.heldMicro),summary=$('adminSummary'),globalCard=el('div',null,'admin-global');const heading=el('div',null,'admin-global-heading');heading.append(el('span',tr('PRESUPUESTO GLOBAL','GLOBAL BUDGET'),'kicker'),el('strong',usd(rem)));globalCard.append(heading,quotaBar(tr('Disponible este mes','Available this month'),globalQuota),el('p',tr('Gastado: ','Spent: ')+usd(g.spentMicro)+' · '+tr('Reservado: ','Held: ')+usd(g.heldMicro)+' · '+tr('Límite: ','Cap: ')+usd(g.capMicro),'muted'));summary.replaceChildren(globalCard);
+ const cards=d.players.map(p=>{const card=el('article',null,'admin-player');const daily=amountInput(p.dailyMicro,tr('Diario (USD)','Daily (USD)')),month=amountInput(p.monthlyMicro,tr('Mensual (USD)','Monthly (USD)'));const form=el('form');const saveButton=el('button',tr('Guardar límites','Save limits'),'primary');saveButton.type='submit';form.append(daily.wrap,month.wrap,saveButton);form.onsubmit=e=>{e.preventDefault();adminWrite({action:'budget',email:p.email,dailyMicro:Math.round(Number(daily.i.value)*1e6),monthlyMicro:Math.round(Number(month.i.value)*1e6)})};const items=[[tr('Hoy','Today'),remainingQuota(p.dailyMicro,p.spentTodayMicro,p.heldTodayMicro)],[tr('Mes','Month'),remainingQuota(p.monthlyMicro,p.spentMonthMicro,p.heldMonthMicro)]],edit=el('details',null,'admin-edit');edit.append(el('summary',tr('Editar presupuesto','Edit budget')),quotaDetails(items),form,btn(tr('Restaurar límites','Reset limits'),()=>adminWrite({action:'reset_budget',email:p.email})));const head=el('div',null,'admin-player-head');head.append(el('h3',p.email),el('span',(p.owner?'OWNER · ':'')+(p.revoked_at?tr('Revocado','Revoked'):p.registered?tr('Activo','Active'):tr('Invitado','Invited')),'admin-status'));card.append(head,quotaGrid(items),edit,btn(p.revoked_at?tr('Reactivar','Reinvite'):tr('Revocar','Revoke'),()=>{if(p.revoked_at||confirm(tr('¿Revocar acceso a esta cuenta?','Revoke access for this account?')))adminWrite({action:p.revoked_at?'invite':'revoke',email:p.email})},p.owner));return card});
  textList('adminPlayers',cards,tr('Sin invitaciones.','No invitations.'));
- textList('adminGames',d.games.map(g=>el('p',g.email+' · '+g.saveId+' · '+usd(g.costMicro)+' · '+g.turns+' '+tr('turnos registrados','recorded turns'))),tr('Sin consumo registrado.','No recorded usage.'));
+ textList('adminGames',d.games.map(g=>{const row=el('article',null,'admin-game');const head=el('div',null,'admin-game-head');head.append(el('strong',g.email),el('strong',usd(g.costMicro)));const more=el('details');more.append(el('summary',g.turns+' '+tr('turnos registrados','recorded turns')),el('p',g.saveId,'muted'));row.append(head,more);return row}),tr('Sin consumo registrado.','No recorded usage.'));
 }
 async function loadAdmin(){if(!session?.admin||busy||pending)return;busy=true;clearError();try{const d=await api('admin');show('admin');drawAdmin(d)}catch(e){error(e)}finally{busy=false}}
 async function adminWrite(body){if(!session?.admin||busy)return;busy=true;clearError();try{const d=await api('admin','POST',body);drawAdmin(d);try{session=await api('session');renderBudget()}catch{} }catch(e){error(e)}finally{busy=false}}
