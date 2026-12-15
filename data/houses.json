@@ -11385,7 +11385,7 @@
       "en": "a silver alder leaf over a gold anchor, on sea-green",
       "es": "una hoja de aliso de plata sobre un ancla de oro, en verde mar"
      },
-     "ref": "house-aldermere#/facts/3"
+     "ref": "house-aldermere#/facts/4"
     },
     "motto": {
      "label": {
@@ -11396,7 +11396,7 @@
       "en": "\"In good time.\"",
       "es": "«A su debido tiempo.»"
      },
-     "ref": "house-aldermere#/facts/4"
+     "ref": "house-aldermere#/facts/5"
     },
     "head": {
      "label": {
@@ -11407,7 +11407,7 @@
       "en": "Lord Aelric Aldermere",
       "es": "Lord Aelric Aldermere"
      },
-     "ref": "house-aldermere#/facts/5"
+     "ref": "house-aldermere#/facts/6"
     },
     "trades": {
      "label": {
@@ -11418,7 +11418,7 @@
       "en": "underwriting ships and Hunter contracts; lending against bounties; the Goldwind agency for Caelvaron living-wood",
       "es": "asegurar barcos y contratos de Cazadores; prestar contra recompensas; la agencia en Ventoro de la madera viva de Caelvaron"
      },
-     "ref": "house-aldermere#/facts/7"
+     "ref": "house-aldermere#/facts/8"
     },
     "income": {
      "label": {
@@ -11429,7 +11429,7 @@
       "en": "about 9,000 Orsals a year (the Reckoners' guess), more than several of the Twenty",
       "es": "unos 9.000 Orsales al año (según los Tesoreros), más que varias de las Veinte"
      },
-     "ref": "house-aldermere#/facts/8"
+     "ref": "house-aldermere#/facts/9"
     },
     "allies": {
      "label": {
@@ -11440,7 +11440,7 @@
       "en": "the Hunter companies it insures, most of them in its debt",
       "es": "las compañías de Cazadores que asegura, casi todas endeudadas con ella"
      },
-     "ref": "house-aldermere#/facts/9",
+     "ref": "house-aldermere#/facts/10",
      "houses": [],
      "entries": []
     },
@@ -11453,7 +11453,7 @@
       "en": "House Quillane, whose bannerets it has refused to buy; House Caelvaron, in verse",
       "es": "la Casa Quillane, cuyos títulos se ha negado a comprar; la Casa Caelvaron, en verso"
      },
-     "ref": "house-aldermere#/facts/10",
+     "ref": "house-aldermere#/facts/11",
      "houses": [
       "house-caelvaron",
       "house-quillane"
@@ -11464,6 +11464,17 @@
    "otherFacts": [
     {
      "label": {
+      "en": "Grounds",
+      "es": "Terrenos"
+     },
+     "value": {
+      "en": "seven glasshouses, each holding the plants of a different climate of the islands, and half a hectare of vines that are not doing well",
+      "es": "siete invernaderos, cada uno con las plantas de un clima distinto de las islas, y media hectárea de viñas a las que no les va bien"
+     },
+     "ref": "house-aldermere#/facts/3"
+    },
+    {
+     "label": {
       "en": "Founded",
       "es": "Fundada"
      },
@@ -11471,7 +11482,7 @@
       "en": "105 EC, by Lord Aelric",
       "es": "105 EC, por Lord Aelric"
      },
-     "ref": "house-aldermere#/facts/6"
+     "ref": "house-aldermere#/facts/7"
     }
    ],
    "heir": {
@@ -11500,7 +11511,7 @@
      ],
      "status": "confirmed",
      "refs": [
-      "house-aldermere#/facts/5",
+      "house-aldermere#/facts/6",
       "house-aldermere#/sections/3/list/0",
       "house-aldermere#/sections/1/list/1"
      ],

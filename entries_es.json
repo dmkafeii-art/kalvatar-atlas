@@ -169,7 +169,7 @@
    {
     "title": "Geografía",
     "paragraphs": [
-     "El Corazón es un racimo de islas cerca del centro del mar cartografiado, con las ricas tierras de cultivo de las laderas del oeste, las terrazas luminosas de Bastión del Sol, las ciénagas del golfo de Ventoro y la costa este de [[Puerto Plata|Silverport]] y [[Bastión del Este|Easthold]], de cara al agua abierta. La tierra es templada, de inviernos suaves y veranos tibios, y los vientos del Corazón son famosos. El golfo de Ventoro tiene la brisa de navegar más constante del archipiélago, que es por lo que Eamos fundó su pueblo ahí, y por lo que las cometas de los grandes duelos de cometas del Corazón vuelan con hilos empolvados de vidrio sobre el puerto en las tardes de verano.",
+     "El Corazón es un racimo de islas cerca del centro del mar cartografiado, con las ricas tierras de cultivo de las laderas del oeste, las terrazas luminosas de Bastión del Sol, las ciénagas del golfo de Ventoro y la costa este de [[Puerto Plata|Silverport]] y [[Bastión del Este|Easthold]], de cara al agua abierta. La tierra es templada y verde, más fresca que fría: casi nunca nieva, los días son tibios, las noches frescas, el año gira entre una temporada de lluvias y una seca, y el lúpulo trepa por las laderas, y los vientos del Corazón son famosos. El golfo de Ventoro tiene la brisa de navegar más constante del archipiélago, que es por lo que Eamos fundó su pueblo ahí, y por lo que las cometas de los grandes duelos de cometas del Corazón vuelan con hilos empolvados de vidrio sobre el puerto en las tardes de verano.",
      "El golfo de Ventoro es el corazón de la región. El puerto, el barrio de los bancos, la Universidad y el [[Salón del Consejo|Council Hall]] se levantan en anillos que suben sobre él, y las alturas Vol Kaern coronan toda la ciudad. Las Terrazas de Bastión del Sol trepan las colinas del oeste en jardines de té tallados en escalones, de [[hoja clara|brightleaf]] y de viñas. Aguja Alta es una isla aguja de la casa [[Cunaestrella|Starborn]], con torres que suben por encima de las nubes y los [[Acantilados que Cantan|Singing Cliffs]] a lo largo de su orilla. Aurelion está en la costa norte, entre el humo de sus forjas. Caída Eterna es una isla volcánica del este, con cráteres y campos de vidrio sobre el [[Señor Salvaje|Savage Lord]] dormido KakanKal y las minas de Darlath. Puerto Plata y Bastión del Este miran al mar abierto por el este, y [[Atalaya del Oeste|Westwatch]] tiene la piedra y el carbón de las alturas del oeste. El [[Surco de Perlas|Pearl Groove]] es una laguna poco profunda de clanes perleros, la fuente del [[púrpura de arrecife|reefpurple]] que tiñe las túnicas del Consejo y del alto clero."
     ]
    },
@@ -634,7 +634,7 @@
    {
     "title": "Clima y agua",
     "paragraphs": [
-     "Ventoro tiene un clima marino templado: veranos cálidos, inviernos frescos, lluvia moderada y una brisa que nunca termina de parar. Peces, tortugas y delfines llenan la bahía, las ballenas saltan mar afuera en sus migraciones y los bosques viejos se levantan en las colinas detrás de la ciudad."
+     "Ventoro tiene un clima marino templado, más fresco que frío: días tibios, noches frescas, una temporada de lluvias y una seca, casi nunca nieve, y una brisa que nunca termina de parar. Peces, tortugas y delfines llenan la bahía, las ballenas saltan mar afuera en sus migraciones y los bosques viejos se levantan en las colinas detrás de la ciudad."
     ]
    },
    {
@@ -59542,6 +59542,10 @@
     "la Casa Aldermere, en los anillos altos de [[Ventoro|Goldwind]]"
    ],
    [
+    "Terrenos",
+    "siete invernaderos, cada uno con las plantas de un clima distinto de las islas, y media hectárea de viñas a las que no les va bien"
+   ],
+   [
     "Emblema",
     "una hoja de aliso de plata sobre un ancla de oro, en verde mar"
    ],
@@ -59622,7 +59626,8 @@
      "**La vista larga.** Aldermere no firma nada que pague en menos de diez años si puede evitarlo. Sus escribientes llaman a un préstamo a cinco años «uno corto».",
      "**Nada de títulos comprados.** La Casa Quillane le ha ofrecido a Aldermere venderle un título de abanderado más de una vez. Aelric lo ha rechazado siempre, y ha dicho que una casa que compra su nombre será vendida con él.",
      "**La silla vacía, al revés.** En la Casa Aldermere se pone una silla en cada cena para Ithrel, que está en Elyria. Desde el 165 EC se pone una segunda silla a su lado.",
-     "**Cazadores a la mesa.** Cualquier Cazador cuya compañía esté asegurada por Aldermere puede cenar en la casa una vez al año, la noche que elija. Pocos se atreven. Los que lo hacen dicen que el vino es de Elyria y que las preguntas son muy buenas."
+     "**Cazadores a la mesa.** Cualquier Cazador cuya compañía esté asegurada por Aldermere puede cenar en la casa una vez al año, la noche que elija. Pocos se atreven. Los que lo hacen dicen que el vino es de Elyria y que las preguntas son muy buenas.",
+     "**Los invernaderos y las viñas.** Detrás de la Casa Aldermere hay siete invernaderos, cada uno con el clima de una parte distinta de las islas, desde el hielo hasta la selva del sur, para que Aelric pueda caminar de la Extensión Helada a las Tierras de Huesos antes del desayuno. Debajo, en la ladera, hay media hectárea de viñas criadas de esquejes de Elyria. Nunca han dado una cosecha que valga la pena, y los salones se han dado cuenta."
     ]
    },
    {

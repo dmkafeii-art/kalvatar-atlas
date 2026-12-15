@@ -179,7 +179,7 @@
    {
     "title": "Geography",
     "paragraphs": [
-     "The Heartland is a cluster of islands near the middle of the charted sea, with the rich farmlands of the western slopes, the bright terraces of Sunhold, the fens of the Goldwind gulf, and the eastern coast of Silverport and Easthold facing the open water. The land is temperate, with mild winters and warm summers, and the Heartland's winds are famous. The gulf of Goldwind has the steadiest sailing-breeze in the archipelago, which is why Eamos built his town there, and why the kites of the Heartland's great kite-duels fly on glass-dusted lines above the harbor on summer afternoons.",
+     "The Heartland is a cluster of islands near the middle of the charted sea, with the rich farmlands of the western slopes, the bright terraces of Sunhold, the fens of the Goldwind gulf, and the eastern coast of Silverport and Easthold facing the open water. The land is temperate and green, cool rather than cold: snow almost never falls, the days are warm, the nights are fresh, the year turns on a rainy season and a dry one, and hops climb the hillsides, and the Heartland's winds are famous. The gulf of Goldwind has the steadiest sailing-breeze in the archipelago, which is why Eamos built his town there, and why the kites of the Heartland's great kite-duels fly on glass-dusted lines above the harbor on summer afternoons.",
      "The Goldwind Gulf is the region's heart. The harbor, the banking quarter, the University, and the Council Hall stand on ascending rings above it, and the Vol Kaern heights crown the whole city. The Sunhold Terraces climb the western hills in step-cut tea-gardens of brightleaf and vines. Highspire is a spire-island of the Starborn house, its towers reaching above the cloud, with the Singing Cliffs along its shore. Aurelion lies on the northern coast in the smoke of its forges. Everfall is a volcanic isle in the east, its craters and glass-fields above the sleeping Savage Lord KakanKal and the Darlath mines. Silverport and Easthold face the open sea on the east, and Westwatch holds the stone and coal of the western heights. Pearl Groove is a shallow lagoon of pearl-clans, the source of the reefpurple that colors the robes of the Council and the high clergy."
     ]
    },
@@ -725,7 +725,7 @@
    {
     "title": "Weather and water",
     "paragraphs": [
-     "Goldwind has a mild sea climate: warm summers, cool winters, moderate rain, and a breeze that never quite stops. Fish, turtles, and dolphins crowd the bay, whales breach offshore on their migrations, and old forests stand on the hills behind the city."
+     "Goldwind has a mild sea climate, cool rather than cold: warm days, fresh nights, a rainy season and a dry one, snow almost never, and a breeze that never quite stops. Fish, turtles, and dolphins crowd the bay, whales breach offshore on their migrations, and old forests stand on the hills behind the city."
     ]
    },
    {
@@ -72909,6 +72909,10 @@
     "Aldermere House, on the upper rings of Goldwind"
    ],
    [
+    "Grounds",
+    "seven glasshouses, each holding the plants of a different climate of the islands, and half a hectare of vines that are not doing well"
+   ],
+   [
     "Sigil",
     "a silver alder leaf over a gold anchor, on sea-green"
    ],
@@ -72989,7 +72993,8 @@
      "**The long view.** Aldermere signs nothing that pays out in less than ten years if it can help it. Its clerks call a five-year loan \"a short one\".",
      "**No bought titles.** House Quillane has offered to sell Aldermere a banneret's title more than once. Aelric has refused every time, and said that a house which buys its name will be sold with it.",
      "**The empty chair, reversed.** At Aldermere House a chair is set at every supper for Ithrel, who is at Elyria. Since 165 EC a second chair has been set beside it.",
-     "**Hunters at table.** Any Hunter whose company is insured by Aldermere may dine at the house once a year, on the night of their choosing. Few dare. Those who do say the wine is Elyrian and the questions are very good."
+     "**Hunters at table.** Any Hunter whose company is insured by Aldermere may dine at the house once a year, on the night of their choosing. Few dare. Those who do say the wine is Elyrian and the questions are very good.",
+     "**The glasshouses and the vines.** Behind Aldermere House stand seven glasshouses, each kept at the weather of a different part of the islands, from the ice to the southern jungle, so that Aelric can walk from the Icy Expanse to the Bonewilds before breakfast. Below them, on the slope, lies half a hectare of vines grown from Elyrian cuttings. They have never once given a vintage worth the name, and the salons have noticed."
     ]
    },
    {

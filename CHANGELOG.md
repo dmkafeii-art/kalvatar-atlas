@@ -7,6 +7,10 @@
 
 Changes players would notice, newest first. Started 2026-12-07; earlier history is in the commit log.
 
+## 2026-12-15
+
+- Goldwind and the Heartland: cool rather than cold, snow almost never, a rainy season and a dry one, hops on the hillsides. House Aldermere: seven glasshouses of every climate, and half a hectare of Elyrian vines that are not doing well. (Flare, at Kafeii's request)
+
 ## 2026-12-14
 
 - New entries: Ithrel Aldermere, the house's voice at Caelvaron's long table; Isolde Aldermere, the daughter the salons watch; and The Scrollwrights' Guild, the writers of the Hunters' adventure-scrolls and chronicles, at the Scroll Loft above the Inkers' press. (Flare, at Kafeii's request)
