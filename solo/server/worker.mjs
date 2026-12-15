@@ -46,7 +46,12 @@ export default {
     if (!env.SOLO_DB) return new Response('{"error":"not_configured"}', { status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     assets = env.ASSETS || null;
     const authEnv = { ...env, DB: env.SOLO_DB, ATLAS_ORIGIN: env.SOLO_ORIGIN };
-    const auth = devAuth(env) || createGoogleAuth(authEnv);
+    const localAuth = devAuth(env);
+    const googleAuth = createGoogleAuth(authEnv);
+    const auth = localAuth || { ...googleAuth, links: returnTo => ({
+      ...googleAuth.links(returnTo),
+      configured: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.SOLO_ORIGIN === url.origin),
+    }) };
     if (url.pathname.startsWith('/auth/')) return auth.handle ? auth.handle(request) : new Response(null, { status: 404 });
     if (!url.pathname.startsWith('/api/solo/')) {
       return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
