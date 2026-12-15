@@ -14,7 +14,7 @@ import { splitPlayerInput } from './narrator/prompt.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
-const TRUSTED_EFFECTS = new Set(['time', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction']);
+const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
@@ -72,7 +72,7 @@ export function loadScenario(scenario, world) {
 
 // ---------------------------------------------------------------- engine
 
-const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
   const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
@@ -93,6 +93,7 @@ export function createEngine({ world, scenarios = [] }) {
   const itemName = (state, id) => scenarioOf(state)?.items?.[id]?.name || world.item(id)?.item || null;
   const clockOf = state => clockAt(state.time.epoch, state.time.elapsedMinutes);
   const here = state => state.location;
+  const workLedger=(state,day)=>state.workDay?.day===day?state.workDay:state.lastWorkDay===day?{day,minutes:480,base:5,bonus:0}:{day,minutes:0,base:0,bonus:0};
 
   function startable() {
     return world.lore.starts.filter(s => s.status !== 'blocked').map(s => ({ ...s, scenario: byStart.get(s.id)?.id || null }));
@@ -169,6 +170,35 @@ export function createEngine({ world, scenarios = [] }) {
         outcome: { text: null, effects: [{ type: 'move', placeId: loc.placeId, siteId: site.id }] } });
     }
     for(const a of livingActions(world,state,clockOf(state)))add(a);
+    // Draft short jobs, in the public wage ranges. A local ledger prevents rounding
+    // one-Bit jobs into an unlimited hourly income. No named employer is invented.
+    if (loc.placeId === 'goldwind' && loc.siteId === 'commons-harbor' && world.entry('jobs-and-wages')) {
+      const clock=clockOf(state),minute=clock.time.hour*60+clock.time.minute,day=clock.dayOfStory;
+      const ledger=workLedger(state,day);
+      const jobs=[
+        {id:'meal',minutes:30,base:0,meal:true,en:'Help unload a small crate for a meal',es:'Ayuda a descargar una caja a cambio de una comida'},
+        {id:'hour',minutes:60,base:1,en:'Load or unload cargo',es:'Carga o descarga mercancía'},
+        {id:'two-hours',minutes:120,base:2,en:'Help with a cargo consignment',es:'Ayuda con una partida de mercancía'},
+        {id:'half-day',minutes:240,base:3,en:'Work a half-day at the docks',es:'Trabaja media jornada en los muelles'},
+        {id:'labor',minutes:480,base:3,en:'Take a day of general labor',es:'Acepta una jornada de trabajo general'},
+        {id:'porter',minutes:480,base:5,meal:true,en:'Join a paid dockside porter shift',es:'Acepta una jornada remunerada de estibador'},
+        {id:'heavy',minutes:60,base:1,bonus:1,skill:'athletics',en:'Unload a heavy cargo for a performance bonus',es:'Descarga una carga pesada con bonificación por rendimiento'},
+        {id:'negotiate',minutes:60,overhead:10,base:1,bonus:1,skill:'persuasion',en:'Negotiate a bonus and take an hour of cargo work',es:'Negocia una bonificación y trabaja una hora con la carga'}
+      ];
+      for(const job of jobs){
+        const duration=job.minutes+(job.overhead||0),bonus=job.bonus||0;
+        const reason=ledger.minutes+job.minutes>480||ledger.base+job.base>5?'worked_today':bonus&&ledger.bonus+bonus>2?'bonus_limit':state.health.conditions.includes('exhausted')?'too_exhausted':minute<360||minute+duration>1080?'work_hours':state.purse.bits+job.base+bonus>LIMITS.bits?'purse_full':null;
+        const outcome=(extra)=>({text:{
+          en:job.base?('You complete the agreed work and collect '+(job.base+extra)+' '+(job.base+extra===1?'Bit':'Bits')+'.'+(job.meal?' A meal is included.':'')):'You finish the small unloading task and receive the agreed meal.',
+          es:job.base?('Terminas el trabajo acordado y cobras '+(job.base+extra)+' '+(job.base+extra===1?'Ola':'Olas')+'.'+(job.meal?' Recibes una comida.':'')):'Terminas la pequeña descarga y recibes la comida acordada.'
+        },effects:[{type:'wage',base:job.base,bonus:extra,minutes:job.minutes,day}]});
+        const range=bonus?job.base+'–'+(job.base+bonus):String(job.base);
+        add({id:'work:'+job.id,kind:'work',wage:job.base,...(bonus?{maxWage:job.base+bonus}:{}),minutes:duration,workMinutes:job.minutes,
+          label:{en:job.en+' · '+(job.base?range+' Bits':'Meal')+' / '+duration+' min',es:job.es+' · '+(job.base?range+' Olas':'Comida')+' / '+duration+' min'},
+          available:!reason,reason,source:'jobs-and-wages#/summary',
+          ...(job.skill?{check:{skill:job.skill,dc:13},success:outcome(bonus),failure:outcome(0)}:{outcome:outcome(0)})});
+      }
+    }
     for (const n of npcsHere(state)) {
       if(!n.saveLocal&&!n.met)add({id:'meet:'+n.id,kind:'talk',npc:n.id,label:{en:'Introduce yourself to '+n.name.en,es:'Preséntate a '+n.name.es},minutes:5,outcome:{text:{en:'You introduce yourself to '+n.name.en+'. '+n.role.en+'.',es:'Te presentas a '+n.name.es+'. '+n.role.es+'.'},effects:[{type:'meet',npc:n.id},{type:'discover',ref:n.entry+'#/summary',kind:'atlas'}]}});
       if (n.status !== 'companion' && n.met) add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 10, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
@@ -225,6 +255,10 @@ export function createEngine({ world, scenarios = [] }) {
   function checkEffect(state, e, scenario) {
     switch (e.type) {
       case 'time': return Number.isInteger(e.minutes) && e.minutes >= 0 && e.minutes <= 90 * MINUTES_PER_DAY;
+      case 'wage': {
+        const day=clockOf(state).dayOfStory,w=workLedger(state,day);
+        return e.day===day && Number.isInteger(e.minutes) && e.minutes>0 && w.minutes+e.minutes<=480 && Number.isInteger(e.base) && e.base>=0 && w.base+e.base<=5 && Number.isInteger(e.bonus) && e.bonus>=0 && w.bonus+e.bonus<=2 && state.purse.bits+e.base+e.bonus<=LIMITS.bits;
+      }
       case 'bits': return Number.isInteger(e.delta) && (e.delta < 0 ? state.purse.bits + e.delta >= 0 : false);
       case 'item_add': return Number.isInteger(e.qty) && e.qty > 0 && e.qty <= 100 && Boolean(itemName(state, e.item));
       case 'item_remove': return Number.isInteger(e.qty) && e.qty > 0 && (state.inventory.find(i => (i.itemId || i.localId) === e.item)?.qty || 0) >= e.qty;
@@ -251,6 +285,7 @@ export function createEngine({ world, scenarios = [] }) {
     for (const e of effects) {
       switch (e.type) {
         case 'time': s.time.elapsedMinutes = Math.min(LIMITS.elapsedMinutes, s.time.elapsedMinutes + e.minutes); break;
+        case 'wage': { const w=workLedger(s,e.day); s.purse.bits+=e.base+e.bonus; s.workDay={day:e.day,minutes:w.minutes+e.minutes,base:w.base+e.base,bonus:w.bonus+e.bonus}; s.lastWorkDay=e.day; break; }
         case 'bits': s.purse.bits += e.delta; break;
         case 'item_add': {
           const have = s.inventory.find(i => (i.itemId || i.localId) === e.item);
@@ -356,6 +391,7 @@ export function createEngine({ world, scenarios = [] }) {
           if (typeof p.text !== 'string' || !p.text.trim() || p.text.length > LIMITS.eventText) { reject('event text invalid'); continue; }
           out.push({ type: 'event', text: p.text.trim() }); break;
         case 'time':
+          if(ctx.resolution?.affordance?.kind==='work'){reject('work duration already resolved');continue;}
           if (!Number.isInteger(p.minutes) || p.minutes < 0 || p.minutes > SOFT_LIMITS.maxMinutes) { reject('time out of bounds'); continue; }
           out.push({ type: 'time', minutes: p.minutes }); break;
         case 'harm':
@@ -397,7 +433,7 @@ export function createEngine({ world, scenarios = [] }) {
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
-      affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
+      affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
@@ -631,7 +667,7 @@ export function createEngine({ world, scenarios = [] }) {
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggest(offered.filter(a => a.available), 5).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
-      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
+      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
     };
   }
 

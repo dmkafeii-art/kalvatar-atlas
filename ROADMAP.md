@@ -1,5 +1,9 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova:** flexible short dock jobs and task/negotiation bonuses, 23 isolated source checks passed; latest full CI pending.
+
+- **Implemented in review branch — Nova:** engine-owned day labor and visible coin receipts; syntax/prompt checks passed, integration CI pending. Draft Commons shift availability; no arbitrary AI-created money.
+
 - **Implemented in review branch — Nova:** stable dialogue palette, optional validated per-quote speaker labels; 42 isolated checks passed, full CI pending.
 
 - **Implemented in review branch — Nova:** compact resource bars, admin cards, and quoted speech styling; 29 isolated UI checks passed, full CI and deploy pending.
