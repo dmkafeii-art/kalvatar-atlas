@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: player identity and contextual social reactions
+
+- Found appearance and pronouns were saved but absent from narrator context. Both now passed, plus validated Atlas ancestry/homeland, public ancestry summary, presence and regional familiarity based on existing Adventurers NPC-generator weights. Runtime light index now includes these public weights. Draft thresholds: >=5 common, >=1 familiar, >=0.3 uncommon, positive below 0.3 rare; absent/zero/custom unknown. These are encounter weights, not census shares. No universal racial or sex modifiers, no invented cultural prejudice, and no forced attraction.
+- Prompt allows context-sensitive first impressions, curiosity and existing presence checks/advantage for appropriate social situations; no new numeric beauty stat or deterministic attraction mechanic. Canon romance locks, age/consent and Session Zero settings remain. No extra model calls; increased stable system budget to 5100/7200 chars. 
+- Twelve isolated social-context and prompt checks passed against current Adventurers weights; engine syntax parsed. Full runtime/engine regression tests added but not run; module-only import.meta prevented the isolated script parser from checking runtime test. Same PR #44; no merge or deployment.
+
+
 ## 2026-12-15, Nova: DM fidelity review — local physical context and NPC portrayal
 
 - Kafeii confirmed the reception architecture muffles the cataract to a faint background sound or near silence. The public `hunters-citadel` entry says the exterior approach near the plunge pool is deafening; these are different spaces. `living-world.mjs` now provides explicit bilingual spatial constraints for the Lodge, Commons, Veil of Shadows, Vellune and Reckoners' Hall, checked against current main public entries. Public Emma and Andy entries inform compact portrayal cues, with focus-aware lore retrieval. The owner acoustic correction is recorded in runtime, not yet in public Atlas entries; carry into the Atlas at the next coordinated data update. The venue still represents multiple spaces rather than a separately simulated room map.
