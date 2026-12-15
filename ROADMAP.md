@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** natural NPC conversation, voluntary player-owned diagnostic transcripts; no owner access to private saves.
+
 - **Implemented in review branch — Nova:** flexible short dock jobs and task/negotiation bonuses, 23 isolated source checks passed; latest full CI pending.
 
 - **Implemented in review branch — Nova:** engine-owned day labor and visible coin receipts; syntax/prompt checks passed, integration CI pending. Draft Commons shift availability; no arbitrary AI-created money.
