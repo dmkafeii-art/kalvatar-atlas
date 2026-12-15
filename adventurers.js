@@ -478,9 +478,77 @@ window.Adventurers = (() => {
   const p = choosePeople(''), n = make(p, '', ''), silver = chance(.25);
   return {border: silver ? 'copper' : 'plain', label: silver ? t('Copper-edged', 'Borde de cobre') : t('Plain', 'Sencilla'), name: n.name, line: `${silver ? t('Silver', 'Plata') + ' · ' + pick(c.branches) : t('Bronze', 'Bronce')} · ${pick(c.lodges)} · ${isEs() ? (data.folk.npc.peoples[p.id]?.es || p.name) : p.name.replace(/ \(.*\)$/, '')}`, bio: `${pick(c.known)}. ${pick(c.quirk)}`, ...stats(1, silver ? 7 : 6)};
  }
+
+ /* Saved Twist collection: independent capacity for individual cards and complete five-card packs. */
+ const TWIST_KEY = 'kalvatar-twist-collection-v1', TWIST_MAX = 20, BULK_MAX = 5;
+ const twistBorders = ['plain','copper','silver','gilt','silhouette'];
+ const twistID = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+ function twistCardValid(x) {
+  return !!x && typeof x.name === 'string' && x.name.trim().length > 0 && x.name.length <= 180 &&
+    twistBorders.includes(x.border) && ['steel','wit','luck'].every(k => x[k] == null || (Number.isInteger(x[k]) && x[k]>=1 && x[k]<=9)) &&
+    ['line','bio'].every(k => x[k] == null || (typeof x[k]==='string' && x[k].length<=4000));
+ }
+ function twistLoad(storage=localStorage) {
+  const raw=storage.getItem(TWIST_KEY);
+  if(!raw)return {singles:[],bulks:[]};
+  const x=JSON.parse(raw);
+  if(!x||!Array.isArray(x.singles)||!Array.isArray(x.bulks))throw Error('Invalid collection');
+  if(x.singles.some(c=>typeof c.id!=='string'||!twistCardValid(c.card))||
+     x.bulks.some(b=>typeof b.id!=='string'||!Array.isArray(b.cards)||b.cards.length!==5||!b.cards.every(twistCardValid)))throw Error('Invalid collection');
+  return x;
+ }
+ function twistChange(storage,kind,item) {
+  const collection=twistLoad(storage),list=kind==='bulk'?collection.bulks:collection.singles,max=kind==='bulk'?BULK_MAX:TWIST_MAX;
+  if(list.some(x=>x.id===item.id))return 'duplicate';
+  if(list.length>=max)return 'full';
+  if(kind==='bulk'?!Array.isArray(item.cards)||item.cards.length!==5||!item.cards.every(twistCardValid):!twistCardValid(item.card))return 'invalid';
+  list.push(item);
+  storage.setItem(TWIST_KEY,JSON.stringify(collection));
+  return 'saved';
+ }
+ function twistRemove(storage,kind,id){
+  const collection=twistLoad(storage),key=kind==='bulk'?'bulks':'singles';
+  collection[key]=collection[key].filter(x=>x.id!==id);
+  storage.setItem(TWIST_KEY,JSON.stringify(collection));
+ }
+ const borderLabel=border=>({plain:t('Plain','Sencilla'),copper:t('Copper-edged','Borde de cobre'),silver:t('Silver-edged','Borde de plata'),gilt:t('Gilt','Dorada'),silhouette:t('A silhouette','Una silueta')})[border]||'';
+ function savedCardHtml(x,action=''){
+  const n=k=>x[k]==null?'—':h(x[k]);
+  return '<li class="adv-card adv-card-'+h(x.border)+'"><span class="adv-card-kind">'+h(borderLabel(x.border))+'</span><strong>'+h(x.name)+'</strong><span class="adv-card-line">'+h(x.line||'')+'</span>'+(x.bio?'<span class="adv-card-bio">'+h(x.bio)+'</span>':'')+'<span class="adv-card-stats">'+t('Steel','Acero')+' '+n('steel')+' · '+t('Wit','Ingenio')+' '+n('wit')+' · '+t('Luck','Suerte')+' '+n('luck')+'</span>'+action+'</li>';
+ }
+ let twistPackId='',twistCollectionOpen=false;
  function twistHtml() {
-  if(!side.twist.length) return '';
-  return `<ol class="adv-cards">${side.twist.map(x => `<li class="adv-card adv-card-${x.border}"><span class="adv-card-kind">${h(x.label)}</span><strong>${h(x.name)}</strong><span class="adv-card-line">${h(x.line)}</span>${x.bio ? `<span class="adv-card-bio">${h(x.bio)}</span>` : ''}<span class="adv-card-stats">${t('Steel', 'Acero')} ${x.steel} · ${t('Wit', 'Ingenio')} ${x.wit} · ${t('Luck', 'Suerte')} ${x.luck}</span></li>`).join('')}</ol><p class="adv-note">${t('Twists opened here', 'Sobres abiertos aquí')}: ${side.pulled}. ${t('Each costs a Bit.', 'Cada uno cuesta una Ola.')}</p>`;
+  if(!side.twist.length)return '';
+  let saved={singles:[],bulks:[]};try{saved=twistLoad()}catch{}
+  const bulkSaved=saved.bulks.some(b=>b.id===twistPackId);
+  const action=(x,i)=>{const yes=saved.singles.some(c=>c.id===twistPackId+':'+i);return '<button type="button" class="twist-save-card" data-twist-save="'+i+'"'+(yes?' disabled':'')+'>'+ (yes?t('Saved ✓','Guardada ✓'):t('Save card','Guardar carta'))+'</button>'};
+  return '<div class="pack-actions"><button type="button" class="button cream" id="sq-save-bulk"'+(bulkSaved?' disabled':'')+'>'+ (bulkSaved?t('Bulk saved ✓','Sobre guardado ✓'):t('Save complete bulk (5 cards)','Guardar bulk completo (5 cartas)'))+'</button></div><ol class="adv-cards">'+side.twist.map((x,i)=>savedCardHtml(x,action(x,i))).join('')+'</ol><p class="adv-note">'+t('Twists opened here','Sobres abiertos aquí')+': '+side.pulled+'. '+t('Each costs a Bit.','Cada uno cuesta una Ola.')+'</p>';
+ }
+ function twistCollectionHtml(){
+  let c;try{c=twistLoad()}catch{return '<p class="adv-note">'+t('Collection storage could not be read. Your saved data has not been overwritten.','No se pudo leer la colección. No se han sobrescrito tus datos.')+'</p>'}
+  const manual=t('Added manually','Añadida manualmente'),opened=t('Opened in a twist','Abierta en un sobre');
+  const remove=(kind,id)=>'<button type="button" class="twist-save-card" data-twist-remove="'+kind+'" data-twist-id="'+h(id)+'">'+t('Remove','Retirar')+'</button>';
+  const cdata=data.sidequests.cards,names=[cdata.face[0],...cdata.famous.map(x=>x[0]),...cdata.companies,...cdata.lodges,...cdata.deeds];
+  return '<div class="twist-capacity"><strong>'+c.singles.length+' / '+TWIST_MAX+' '+t('individual cards','cartas individuales')+'</strong><strong>'+c.bulks.length+' / '+BULK_MAX+' '+t('bulks','bulks')+'</strong></div><p class="adv-note">'+t('Saved on this browser. Individual cards and complete five-card twists have separate limits.','Guardadas en este navegador. Las cartas individuales y los sobres completos de cinco cartas tienen límites separados.')+'</p><h3>'+t('Individual cards','Cartas individuales')+'</h3>'+
+    (c.singles.length?'<ol class="adv-cards">'+c.singles.map(v=>savedCardHtml(v.card,'<small class="twist-source">'+(v.source==='manual'?manual:opened)+'</small>'+remove('single',v.id))).join('')+'</ol>':'<p class="adv-note">'+t('No individual cards saved yet.','Todavía no hay cartas individuales guardadas.')+'</p>')+
+    '<h3>'+t('Saved bulks','Bulks guardados')+'</h3>'+
+    (c.bulks.length?c.bulks.map((b,i)=>'<details class="twist-bulk"><summary>'+t('Bulk','Bulk')+' '+(i+1)+' · 5 '+t('cards','cartas')+'</summary><ol class="adv-cards">'+b.cards.map(x=>savedCardHtml(x)).join('')+'</ol>'+remove('bulk',b.id)+'</details>').join(''):'<p class="adv-note">'+t('No bulks saved yet.','Todavía no hay bulks guardados.')+'</p>')+
+    '<h3>'+t('Add a card manually','Añadir una carta manualmente')+'</h3><form id="sq-manual" class="twist-manual"><div class="adv-controls"><label class="pack-label">'+t('Card name','Nombre de la carta')+'<input name="name" list="sq-card-names" maxlength="180" required placeholder="Lactinius Windcaller"><datalist id="sq-card-names">'+names.map(n=>'<option value="'+h(n)+'"></option>').join('')+'</datalist></label><label class="pack-label">'+t('Finish','Acabado')+'<select name="border">'+twistBorders.map(b=>'<option value="'+b+'">'+h(borderLabel(b))+'</option>').join('')+'</select></label>'+[['steel',t('Steel','Acero')],['wit',t('Wit','Ingenio')],['luck',t('Luck','Suerte')]].map(([key,label])=>'<label class="pack-label">'+label+'<input name="'+key+'" type="number" min="1" max="9" step="1" placeholder="—"></label>').join('')+'</div><p class="adv-note">'+t('Stats are optional if you do not know the printed values.','Las estadísticas son opcionales si no conoces los valores impresos.')+'</p><button class="button" type="submit">'+t('Add to collection','Agregar a la colección')+'</button></form>';
+ }
+ function twistRefresh(message=''){
+  const cards=$('#sq-cards'),collection=$('#sq-collection-content'),status=$('#sq-save-status'),view=$('#sq-view-collection');
+  if(cards)cards.innerHTML=twistHtml();
+  if(collection)collection.innerHTML=twistCollectionHtml();
+  if(status)status.textContent=message;
+  if(view){let counts='';try{const c=twistLoad();counts=' ('+c.singles.length+'/'+TWIST_MAX+' · '+c.bulks.length+'/'+BULK_MAX+')'}catch{}view.textContent=t('My Twist Collection','Mi colección de Twists')+counts;view.setAttribute('aria-expanded',String(twistCollectionOpen))}
+  const panel=$('#sq-collection');if(panel)panel.hidden=!twistCollectionOpen;
+ }
+ function twistSave(kind,item){
+  try{
+   const result=twistChange(localStorage,kind,item);
+   const messages={saved:t('Saved to your collection.','Guardado en tu colección.'),duplicate:t('Already saved.','Ya está guardado.'),full:kind==='bulk'?t('Your 5 bulk slots are full. Remove a bulk first.','Tus 5 espacios de bulk están llenos. Retira uno primero.'):t('Your 20 individual slots are full. Remove a card first.','Tus 20 espacios individuales están llenos. Retira una carta primero.'),invalid:t('Invalid card or bulk.','Carta o bulk inválido.')};
+   twistRefresh(messages[result]);return result;
+  }catch{twistRefresh(t('Could not save. Check browser storage.','No se pudo guardar. Revisa el almacenamiento del navegador.'));return 'error'}
  }
  function patchHtml() {
   const p = side.patch;
@@ -490,12 +558,31 @@ window.Adventurers = (() => {
  function renderSide() {
   const q = data.sidequests;
   frame('side', `<p class="adv-lead">${t('Small things to chase in any port. None of them needs a villain.', 'Cosas pequeñas que perseguir en cualquier puerto. Ninguna necesita un villano.')}</p>
-  <section class="adv-panel adv-shop"><h2>${t('Open a twist', 'Abre un sobre')}</h2><p class="adv-hint">${t('Five Ranking cards for a Bit. Play Flip with what you pull: turn a card each, call a number, higher takes both.', 'Cinco cartas del Ranking por una Ola. Juega a la Volteada con lo que saques: cada uno voltea una carta, se canta un número, el mayor se lleva las dos.')} <a href="#entry/ranking-cards">${t('About the cards', 'Sobre las cartas')}</a></p><div class="pack-actions"><button type="button" class="button" id="sq-twist">${t('Open one', 'Abrir uno')} <span aria-hidden="true">✦</span></button></div><div id="sq-cards" aria-live="polite">${twistHtml()}</div></section>
+  <section class="adv-panel adv-shop"><h2>${t('Open a twist', 'Abre un sobre')}</h2><p class="adv-hint">${t('Five Ranking cards for a Bit. Play Flip with what you pull: turn a card each, call a number, higher takes both.', 'Cinco cartas del Ranking por una Ola. Juega a la Volteada con lo que saques: cada uno voltea una carta, se canta un número, el mayor se lleva las dos.')} <a href="#entry/ranking-cards">${t('About the cards', 'Sobre las cartas')}</a></p><div class="pack-actions"><button type="button" class="button" id="sq-twist">${t('Open one', 'Abrir uno')} <span aria-hidden="true">✦</span></button></div><button type="button" class="button twist-collection-button" id="sq-view-collection" aria-controls="sq-collection" aria-expanded="${twistCollectionOpen}">${t("My Twist Collection","Mi colección de Twists")}</button><p class="adv-note" id="sq-save-status" role="status"></p><div id="sq-cards" aria-live="polite">${twistHtml()}</div><section id="sq-collection" class="twist-collection" ${twistCollectionOpen?"":"hidden"}><h2>${t("My Twist Collection","Mi colección de Twists")}</h2><div id="sq-collection-content"></div></section></section>
   <section class="adv-panel adv-shop"><h2>${t('A patch to earn', 'Un parche por ganar')}</h2><p class="adv-hint">${t('Every port has one waiting.', 'Todo puerto tiene uno esperando.')} <a href="#entry/patches">${t('About patches', 'Sobre los parches')}</a></p><div class="pack-actions"><button type="button" class="button" id="sq-patch">${t('Find one', 'Encontrar uno')} <span aria-hidden="true">✦</span></button></div><div id="sq-patch-out" aria-live="polite">${patchHtml()}</div></section>
   <section class="adv-panel adv-shop"><h2>${t('Something is going on', 'Algo está pasando')}</h2><p class="adv-hint">${t('A hook for tonight.', 'Un gancho para esta noche.')}</p><div class="pack-actions"><button type="button" class="button" id="sq-hook">${t('What is the talk?', '¿Qué se dice?')} <span aria-hidden="true">✦</span></button></div><p class="adv-roll" id="sq-hook-out" aria-live="polite"${side.hook ? '' : ' hidden'}>${h(side.hook)}</p></section>
   <section class="adv-panel adv-shop"><h2>${t('Did you know?', '¿Sabías que?')}</h2><div class="pack-actions"><button type="button" class="button cream" id="sq-curio">${t('Tell me something', 'Cuéntame algo')} <span aria-hidden="true">✦</span></button></div><p class="adv-roll" id="sq-curio-out" aria-live="polite"${side.curio ? '' : ' hidden'}>${h(side.curio)}</p></section>
   `);
-  $('#sq-twist').addEventListener('click', () => {side.twist = [card(), card(), card(), card(), card()]; side.pulled++; $('#sq-cards').innerHTML = twistHtml();});
+  $('#sq-twist').addEventListener('click', () => {side.twist = [card(), card(), card(), card(), card()]; twistPackId=twistID(); side.pulled++; twistRefresh();});
+  $('#sq-view-collection').addEventListener('click',()=>{twistCollectionOpen=!twistCollectionOpen;twistRefresh()});
+  $('#sq-cards').addEventListener('click',e=>{
+   const b=e.target.closest('[data-twist-save]');
+   if(b){const i=Number(b.dataset.twistSave),x=side.twist[i];if(x)twistSave('single',{id:twistPackId+':'+i,source:'opened',card:x})}
+   else if(e.target.closest('#sq-save-bulk')&&side.twist.length===5)twistSave('bulk',{id:twistPackId,cards:side.twist});
+  });
+  $('#sq-collection-content').addEventListener('click',e=>{
+   const b=e.target.closest('[data-twist-remove]');if(!b)return;
+   try{twistRemove(localStorage,b.dataset.twistRemove,b.dataset.twistId);twistRefresh(t('Removed from collection.','Retirado de la colección.'))}catch{twistRefresh(t('Could not update collection.','No se pudo actualizar la colección.'))}
+  });
+  $('#sq-collection-content').addEventListener('submit',e=>{
+   if(e.target.id!=='sq-manual')return;e.preventDefault();
+   const form=new FormData(e.target),name=String(form.get('name')||'').trim(),border=String(form.get('border')),c=data.sidequests.cards;
+   const named=[c.face,...c.famous].find(x=>x[0].toLowerCase()===name.toLowerCase()||(x===c.face&&name.toLowerCase()==='lactinius'));
+   const values=Object.fromEntries(['steel','wit','luck'].map(k=>[k,form.get(k)===''?null:Number(form.get(k))]));
+   const x={name:named?.[0]||name,border,line:named?named[1]+'.':'',bio:named?c.bios[named[0]]||'':'',...values};
+   twistSave('single',{id:twistID(),source:'manual',card:x});
+  });
+  twistRefresh();
   $('#sq-patch').addEventListener('click', () => {
    const x = q.patch, a = pick(x.motif); let b = pick(x.motif); while(b === a) b = pick(x.motif);
    side.patch = {place: pick(x.place), design: `${a} ${t('and', 'y')} ${b}, ${t('on', 'sobre')} ${pick(x.color)}`, deed: pick(x.deed), giver: pick(x.giver), catch: pick(x.catch)};
