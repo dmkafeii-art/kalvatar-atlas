@@ -55,7 +55,7 @@ ok(turns[11].delta.location.placeId === 'duskmire-haven' && turns[11].delta.bits
 const v = en.view;
 ok(v.location.placeId === 'duskmire-haven' && v.npcs['local:nell'].placeId === 'duskmire-haven' && v.party.companions[0] === 'local:nell', 'the companion travels with you');
 ok(v.purse.bits === 60 + 10 - 30 - 3, 'purse adds up');
-ok(v.inventory.length === 1 && v.inventory[0].itemId === 'pl-6-1' && v.inventory[0].source.startsWith('price-list#'), 'the coat is in the pack with its source');
+ok(v.inventory.some(i => i.itemId === 'pl-6-1' && i.source.startsWith('price-list#')) && v.inventory.filter(i => i.source === 'starting-gear').length === 6, 'the coat is in the pack with its source');
 ok(v.quests['local:satchel'].saveLocal && v.events.every(e => e.saveLocal), 'everything that happened is save-local');
 ok(v.clock.dayOfStory === 2 && v.clock.saveLocal, 'the calendar moved on');
 ok(v.history.turns === EN.length && v.history.recent.length === Math.min(12, EN.length), 'history kept and bounded');
