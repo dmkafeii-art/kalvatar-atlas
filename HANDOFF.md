@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: playable RPG link on the Atlas
+
+- Kafeii explicitly requested the independent local playtest be accessible via the Atlas. `tales-playtest.html` copies the tested `nova/solo-rpg:solo/playtest-local.html` (source blob `da4edcbd57130cd3e90eb3b1bc92a94e49975fe0`) with a back link to the project page. The static Spanish prototype requires no account/API and uses a separate browser-local save key. No private alpha server, lore projection, keys, or other solo code added to main.
+- Banner under search now links directly to the playable page (English label notes Spanish gameplay); secondary information/download links lead to the bilingual landing page, which has both Play and Download HTML CTAs. `tales-promo.css?v=2`. Existing art retained. 13 source checks passed (links, placement, script syntax, download, local save, no API/private paths). Full live-browser validation pending. The hosted alpha remains invite-only and requires separate deployment.
+
+
 ## 2026-12-14, Nova: Tales of the Isles promotion in the Atlas sidebar
 
 - Kafeii requested a prominent illustrated link immediately under Search the atlas, before Find your way. `index.html` contains bilingual links outside `#main-nav` so nav rebuilding does not remove them; `tales-promo.css?v=1` uses existing Goldwind art, gold border and responsive type. Language follows document.lang via CSS.
