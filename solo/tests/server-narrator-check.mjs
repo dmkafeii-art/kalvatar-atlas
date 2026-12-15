@@ -23,6 +23,10 @@ const socialCtx = await ctxOf(socialState,{type:'free',text:'look'});
 ok(socialCtx.character.socialContext.familiarity === 'rare' && socialCtx.character.socialContext.people.id === 'warforged','regional familiarity uses published generator weights');
 ok(ctx.character.socialContext.familiarity === 'unknown','unmapped ancestry is not assigned a rarity');
 const socialPrompt = JSON.parse(buildPrompt('interpret',socialCtx).turn).state;
+const bioState = E.createState({characterInput:{...CHARACTER,bio:'A private family history. '.repeat(61)},origin:{},startId:'goldwind',language:'en',epoch:epochAt(new Date('2026-12-14T15:00:00Z'))});
+const bioCtx = await ctxOf(bioState,{type:'free',text:'Hello'});
+ok(bioCtx.character.bio === bioState.character.bio,'saved backstory is sent to the GM');
+for(const kind of ['interpret','narrate']) { const p = buildPrompt(kind,bioCtx); ok(JSON.parse(p.turn).state.character.bio === bioState.character.bio && p.system.includes('private GM context'),kind+' keeps biography private and intact'); }
 ok(socialPrompt.character.appearance === CHARACTER.appearance && socialPrompt.character.socialContext.familiarity === 'rare','appearance and familiarity survive prompt construction');
 ok(!validateInterpretation(null, ctx).ok && !validateInterpretation([1], ctx).ok && !validateInterpretation('x', ctx).ok, 'interpretation must be an object');
 let v = validateInterpretation({ affordance: 'travel:castia:deck', intent: 'go', check: null }, ctx);
