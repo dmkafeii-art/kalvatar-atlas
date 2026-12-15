@@ -64,6 +64,7 @@ class OAuthFailure extends Error {
 async function exchangeCode(fetchToken, code, attempt, clientId, clientSecret, redirectUri) {
   const response = await fetchToken('https://oauth2.googleapis.com/token', {
     method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       client_id: clientId,
       client_secret: clientSecret,
@@ -72,7 +73,9 @@ async function exchangeCode(fetchToken, code, attempt, clientId, clientSecret, r
       grant_type: 'authorization_code',
       redirect_uri: redirectUri,
     }),
-    redirect: 'error',
+    // Older Workers compatibility dates reject redirect:error before sending.
+    // Manual mode never follows redirects; the non-2xx guard below fails closed.
+    redirect: 'manual',
     signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) {
