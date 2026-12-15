@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: solo RPG concept and vertical slice
+
+- Branch `nova/solo-rpg`: `solo/DESIGN.md` proposes the single-player rules, start selection, reactive companions, public-only lore adapter, private saves and secure AI narrator. All mechanics and save-local scenarios are proposals, not canon.
+- `solo/index.html`: bilingual standalone scripted interface, four verified starts (Goldwind, Duskmire Haven, Slatemouth and Kaskan), approved existing art, five profession bonuses plus untrained, backstory, d20, three turns, limited keyword input and local save/resume. No AI, deployment, combat, travel or recruitment yet. No Atlas navigation or canonical entries changed. Browser QA pending; serve the branch checkout locally and open `/solo/`.
+- Flare: review the public-lore allowlist and authenticated turn protocol, then validate Castia coastal settlement IDs, rules/economy data contracts and EN/ES parity before wiring any model. Never use raw entry JSON or DM material in the narrator. Kafeii to approve title, world date, rules and scope; coordinate before merge.
+
+
 ## 2026-12-13, Flare: telling the time; the Lodge's shifts
 
 - New `bells-and-watches`: the islands' time system. Day: first bell (6), second (8), third (10), noon bell (12, the fourth), fifth (14), sixth (16), evening bell (18); halves between ("the half after the third" = 11). Night: lamp watch (18-22), deep watch (22-2, the deep stroke at midnight in its third glass), grey watch (2-6), each four glasses of one hour. Use these words for times in any text; no am/pm.
