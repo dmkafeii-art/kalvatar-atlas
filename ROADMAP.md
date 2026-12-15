@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** polish hosted solo budget/admin display and distinguish spoken NPC dialogue from narration; no changes to costs, save schema or canon.
+- **Implemented in review branch — Nova:** compact resource bars, admin cards, and quoted speech styling; 29 isolated UI checks passed, full CI and deploy pending.
 
 - **Implemented in review branch — Nova:** owner-only dashboard, player $0.50/$3 and owner $2/$10, individual caps and quota display; 17 isolated/SQL checks passed; full integration and Cloudflare activation pending.
 
