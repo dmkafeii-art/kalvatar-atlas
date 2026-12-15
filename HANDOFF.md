@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: Twist collection
+
+- Twist collection in Adventurers > Side Quests: prominent collection button with independent 20 single-card and 5 full five-card bulk slots; save a selected card from a new opening or archived bulk, save whole twist, remove entries, manually enter named/custom cards with finish and optional exact stats. Preserves the generated name, description, border, biography and stats; source label distinguishes manual entries from opened cards. Browser-local storage `kalvatar-twist-collection-v1`, no account sync; existing odds and opening mechanic unchanged. Capacity never silently evicts cards. Interpreted bulk as a full five-card twist. `adventurers.js?v=60`, `adventurers.css?v=26`; syntax and storage regressions passed against actual code, persistent `tests/twist-collection-check.mjs` added. Real browser and live deployment checks pending.
+
+
 ## 2026-12-15, Nova: Alpha 01.4 Faces of Goldwind
 
 - Public local Spanish RPG now has a second recruitable, save-local NPC, Eryndor, an elven scholar. His folio quest spans the banking and old quarters, has investigation/persuasion/trade routes with success/failure, optional refusal/reconsideration and a one-time reward. After completion he can join, leave at the banking quarter and rejoin without farming XP. Nell and Eryndor each have three exclusive personal dialogue responses, distinct relationship outcomes, and a one-time shared group conversation. Nell has a further bonding scene and reacts to keeping the lost purse. Both may travel together. Eryndor unlocks a no-roll boat solution in Duskmire and one +2 negotiation counsel per encounter. No romances or new art yet; companion cards use initials, role, trust/respect/affinity/tension meters and recent memories. All new characters/events and relationship/XP effects are provisional save-local fiction, not new Atlas entries.
