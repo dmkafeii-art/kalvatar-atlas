@@ -121,3 +121,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: Alpha 01.3 The Adventurer: two encounters, nonlethal practice, negotiation/retreat, companion assistance, three defeat modes, milestone XP and five talents, equipment and oilskin protection. 30 persistent regression assertions plus DOM validation; production browser QA pending.
 
 - **Implemented — Nova**: Alpha 01.4 Faces of Goldwind: Eryndor, optional folio quest, branching personal dialogue, four relationship measures, companion-specific solutions, two-person banter and companion profile UI. 55 regression assertions pass in JS isolate; production browser verification pending.
+
+- **Implemented — Nova**: Alpha 01.5.1 two-tap choice confirmation with gold pulse, cancel/switch, automatic scroll to page top, EN/ES and reduced motion. 100 simulated client regression assertions passed; live browser QA pending.

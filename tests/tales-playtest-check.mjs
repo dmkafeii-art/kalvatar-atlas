@@ -7,16 +7,16 @@ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));
 const refs=[...script.matchAll(/\$\('([^']+)'\)|set\('([^']+)'/g)].map(x=>x[1]||x[2]);
 assert.ok(refs.every(id=>ids.has(id)),'missing DOM ID');
-function harness(death='consequences',language='es'){
- class Node{constructor(){this.children=[];this.value='';this.textContent='';this.hidden=false;this.disabled=false;this.dataset={};this.classList={toggle(){}}}append(...v){this.children.push(...v)}replaceChildren(...v){this.children=v}setAttribute(){}reset(){}}
+function harness(death='consequences',language='es',reducedMotion=false){
+ class Node{constructor(){this.children=[];this.value='';this.textContent='';this.hidden=false;this.disabled=false;this.dataset={};this.attributes={};this.classList={toggle(){}}}append(...v){this.children.push(...v)}replaceChildren(...v){this.children=v}setAttribute(k,v){this.attributes[k]=v}focus(options){this.focusOptions=options}reset(){}}
  const nodes=new Map([...ids].map(id=>[id,new Node()]));
- const doc={getElementById:id=>nodes.get(id),createElement:()=>new Node()};
+ const events={},scrolls=[];const doc={getElementById:id=>nodes.get(id),createElement:()=>new Node(),addEventListener:(name,fn)=>{events[name]=fn}};
  const data={};const storage={getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v};
  let queue=[];const rng={getRandomValues:a=>{a[0]=(queue.length?queue.shift():20)-1;return a}};
- const api=new Function('document','localStorage','window','crypto','confirm','location',script+`\nreturn {state:()=>state,actions:()=>available().map(a=>a.id),details:()=>available().map(({id,label,dice})=>({id,label,dice})),act:id=>{const a=available().find(x=>x.id===id);if(!a)throw Error('missing '+id);runAction(a)},setState:v=>{state=checkSave(JSON.parse(JSON.stringify(v)));render()},load,checkSave,roll};`)(doc,storage,{scrollTo(){}},rng,()=>true,{search:'?lang='+language});
+ const api=new Function('document','localStorage','window','crypto','confirm','location',script+`\nreturn {state:()=>state,actions:()=>available().map(a=>a.id),details:()=>available().map(({id,label,dice})=>({id,label,dice})),act:id=>{const a=available().find(x=>x.id===id);if(!a)throw Error('missing '+id);runAction(a)},setState:v=>{state=checkSave(JSON.parse(JSON.stringify(v)));render()},load,checkSave,roll};`)(doc,storage,{scrollTo:(...args)=>scrolls.push(args),matchMedia:()=>({matches:reducedMotion})},rng,()=>true,{search:'?lang='+language});
  for(const [id,value] of Object.entries({name:'Tester',ancestry:'Humano',profession:'artisan',background:'Viajero',death}))nodes.get(id).value=value;
  nodes.get('form').onsubmit({preventDefault(){}});
- return {...api,nodes,dice:v=>queue=v.slice()};
+ return {...api,nodes,scrolls,events,dice:v=>queue=v.slice(),choice:id=>nodes.get('choices').children.flatMap(group=>group.children).find(b=>b.dataset.action===id)};
 }
 let count=0;function ok(x,message){assert.ok(x,message);count++}
 const a=harness();
@@ -105,5 +105,26 @@ ok(en.nodes.get('dice').textContent.includes('SUCCESS'),'English dice result');
 ok(en.nodes.get('saveStatus').textContent==='Saved in this browser.','English save status');
 const en2=harness('consequences','en');en2.act('move:bank');en2.act('ery:meet');en2.act('move:old');en2.act('folio:read');ok(en2.nodes.get('story').textContent.includes('copyist'),'English folio quest');
 en2.act('move:bank');en2.act('folio:return');en2.act('ery:recruit');en2.act('move:harbor');en2.act('travel');en2.act('boat:ask');ok(!en2.details().find(a=>a.id==='boat:scholar').dice,'scholar bypass has no roll');en2.act('boat:scholar');ok(en2.nodes.get('story').textContent.includes('His knowledge avoided a risky roll'),'English scholar outcome');
+
+
+const tap=harness(),beforeTap=JSON.stringify(tap.state()),beforeScroll=tap.scrolls.length;
+const askButton=tap.choice('ask'),lookButton=tap.choice('look');
+askButton.onclick();ok(JSON.stringify(tap.state())===beforeTap&&tap.scrolls.length===beforeScroll,'first tap does not act or scroll');
+ok(askButton.dataset.selected==='true'&&askButton.attributes['aria-pressed']==='true'&&!askButton.children.at(-1).hidden,'first tap marks choice and shows confirmation');
+lookButton.onclick();ok(askButton.dataset.selected==='false'&&lookButton.dataset.selected==='true'&&JSON.stringify(tap.state())===beforeTap,'different choice only changes selection');
+tap.events.keydown({key:'Escape',preventDefault(){}});
+ok(lookButton.dataset.selected==='false'&&JSON.stringify(tap.state())===beforeTap,'escape cancels');
+askButton.onclick();tap.nodes.get('free').onfocus();ok(askButton.dataset.selected==='false','typing cancels pending choice');
+askButton.onclick();askButton.onclick();
+ok(tap.state().quest==='search'&&tap.state().journal.length===1,'second tap executes exactly once');
+ok(tap.scrolls.length===beforeScroll+1&&tap.scrolls.at(-1)[0].top===0&&tap.scrolls.at(-1)[0].behavior==='smooth','confirmed turn scrolls to top');
+ok(tap.nodes.get('story').focusOptions.preventScroll===true,'new narrative receives focus');
+askButton.onclick();lookButton.onclick();ok(tap.state().journal.length===1,'stale buttons cannot execute another turn');
+const newLook=tap.choice('look');newLook.onclick();ok(tap.state().journal.length===1,'fresh turn requires confirmation again');newLook.onclick();ok(tap.state().journal.length===2,'fresh confirmation succeeds');
+const englishTap=harness('consequences','en',true);const englishAsk=englishTap.choice('ask');englishAsk.onclick();
+ok(englishAsk.children.at(-1).textContent==='Tap again to confirm'&&englishTap.nodes.get('choiceStatus').textContent.startsWith('Choice selected.'),'English confirmation');
+englishAsk.onclick();ok(englishTap.scrolls.at(-1)[0].behavior==='instant','reduced motion returns immediately');
+const typed=harness();typed.choice('ask').onclick();typed.nodes.get('free').value='observar';typed.nodes.get('freeForm').onsubmit({preventDefault(){}});
+ok(typed.state().quest==='none'&&typed.state().journal.length===1&&typed.scrolls.at(-1)[0].top===0,'explicit typed action executes and scrolls');
 
 console.log(count+' local RPG regression checks passed');
