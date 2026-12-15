@@ -176,11 +176,11 @@ export function createWorld(lore, { passages = null } = {}) {
       const wanted = [...new Set([placeId, ...priorityIds, ...entryIds, ...mentioned])].filter(id => entries.has(id));
       const loaded = new Map(await Promise.all(wanted.map(async id => [id, await sectionsOf(id)])));
       // A named person or venue in the scene must not lose its lore to generic city descriptions.
-      for(const id of [...new Set(priorityIds)].slice(0,6)){
+      for(const id of [...new Set(priorityIds)].slice(0,4)){
         const e=entries.get(id);if(!e)continue;
-        take(summaryOf(e),650);
+        take(summaryOf(e),500);
         const best=(loaded.get(id)||[]).filter(s=>!/^rumou?rs$|^rumores$/i.test(s.title[lang]||'')&&s.text[lang]).map((s,i)=>({s,score:overlap(s)*10-i*.1})).sort((a,b)=>b.score-a.score)[0];
-        if(best)take(sectionOf(e,best.s),450);
+        if(best)take(sectionOf(e,best.s),400);
       }
       if (place) {
         take(summaryOf(place), 900);
