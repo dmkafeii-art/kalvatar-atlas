@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## 2026-12-15 — Twist collection
+
+- Twist collection in Adventurers > Side Quests: prominent collection button with independent 20 single-card and 5 full five-card bulk slots; save a selected card from a new opening or archived bulk, save whole twist, remove entries, manually enter named/custom cards with finish and optional exact stats. Preserves the generated name, description, border, biography and stats; source label distinguishes manual entries from opened cards. Browser-local storage `kalvatar-twist-collection-v1`, no account sync; existing odds and opening mechanic unchanged. Capacity never silently evicts cards. Interpreted bulk as a full five-card twist. `adventurers.js?v=60`, `adventurers.css?v=26`; syntax and storage regressions passed against actual code, persistent `tests/twist-collection-check.mjs` added. Real browser and live deployment checks pending.
+
+
 Changes players would notice, newest first. Started 2026-12-07; earlier history is in the commit log.
 
 ## 2026-12-14
