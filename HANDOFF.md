@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Flare: rumors that never showed; Emma's new ones
+
+- **Bug:** eleven pages kept their rumors as a `list`, and the page and the rumors wall read a Rumors section's `paragraphs` only, so none of them showed: `emma-lindholm`, `house-aldermere`, `the-ranking`, `bells-and-watches`, `cassius`, `ithrel-aldermere`, `isolde-aldermere`, `scrollwrights-guild`, `hill-beetle`, `blade-mantis`, `spore-wasp` (EN and ES). Moved to `paragraphs`, text unchanged. `tests/data-check.mjs` now fails on a Rumors section that holds a list.
+- **Emma Lindholm:** four new rumors (EN and ES), at Kafeii's request: House Aldermere's closed door to Albion Tempest; Albion at the Hunters' Desk and a report filed under the wrong letter, twice; her little book behind the desk; the fourth company that might ask her to sign.
+- **Warning for whoever runs the library build next:** 35 pages exist only in the Atlas, not in the library, and a library build would drop them (and any edits made straight in the Atlas since 12 December): `andy-lodge-clerk`, `augustin-fell`, `bellreef`, `bells-and-watches`, `blade-mantis`, `brag`, `breathcount`, `cassius`, `emma-lindholm`, `firegate`, `hesper-quarrie`, `highbough`, `hill-beetle`, `hooks-end`, `house-aldermere`, `iselda-corran`, `isolde-aldermere`, `ithrel-aldermere`, `ivo-stillwind`, `julian-fell`, `karnivool`, `namesake`, `possum`, `sable-wren`, `scrollwrights-guild`, `skitt-two-bits`, `spore-wasp`, `stillnote`, `the-lash`, `the-ranking`, `the-sentinel`, `the-skystair`, `the-steward`, `the-wick`, `truce`. Carry them into the library before the next build.
+- Cache: `entries.json?v=None`, `app.js?v=265`, `pack2.js?v=140`.
+
 ## 2026-12-13, Flare: telling the time; the Lodge's shifts
 
 - New `bells-and-watches`: the islands' time system. Day: first bell (6), second (8), third (10), noon bell (12, the fourth), fifth (14), sixth (16), evening bell (18); halves between ("the half after the third" = 11). Night: lamp watch (18-22), deep watch (22-2, the deep stroke at midnight in its third glass), grey watch (2-6), each four glasses of one hour. Use these words for times in any text; no am/pm.

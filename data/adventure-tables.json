@@ -6413,7 +6413,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/list/0"
+     "ref": "the-ranking#/sections/7/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -6427,7 +6427,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/list/1"
+     "ref": "the-ranking#/sections/7/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -6441,7 +6441,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/list/2"
+     "ref": "the-ranking#/sections/7/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -6455,7 +6455,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/list/3"
+     "ref": "the-ranking#/sections/7/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -6469,7 +6469,7 @@
      },
      "entry": "bells-and-watches",
      "category": "culture",
-     "ref": "bells-and-watches#/sections/5/list/0"
+     "ref": "bells-and-watches#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -6483,7 +6483,7 @@
      },
      "entry": "bells-and-watches",
      "category": "culture",
-     "ref": "bells-and-watches#/sections/5/list/1"
+     "ref": "bells-and-watches#/sections/5/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -6497,7 +6497,7 @@
      },
      "entry": "scrollwrights-guild",
      "category": "power",
-     "ref": "scrollwrights-guild#/sections/4/list/0"
+     "ref": "scrollwrights-guild#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -6511,7 +6511,7 @@
      },
      "entry": "scrollwrights-guild",
      "category": "power",
-     "ref": "scrollwrights-guild#/sections/4/list/1"
+     "ref": "scrollwrights-guild#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -6525,7 +6525,7 @@
      },
      "entry": "scrollwrights-guild",
      "category": "power",
-     "ref": "scrollwrights-guild#/sections/4/list/2"
+     "ref": "scrollwrights-guild#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16185,7 +16185,7 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/7/list/0"
+     "ref": "emma-lindholm#/sections/7/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16199,7 +16199,7 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/7/list/1"
+     "ref": "emma-lindholm#/sections/7/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16213,7 +16213,7 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/7/list/2"
+     "ref": "emma-lindholm#/sections/7/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16227,7 +16227,63 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/7/list/3"
+     "ref": "emma-lindholm#/sections/7/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Lord Aldermere has never said a word against Albion Tempest in public. He has never needed to. Every footman in that palace knows the door is not to be opened to him.",
+      "es": "Lord Aldermere nunca ha dicho una palabra contra Albion Tempestad en público. Nunca le ha hecho falta. Todos los lacayos de ese palacio saben que a él no se le abre la puerta."
+     },
+     "teller": {
+      "en": "a footman of the upper rings",
+      "es": "un lacayo de los anillos altos"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/7/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Albion Tempest came to the Hunters' Desk to sign a report, and Emma Lindholm, who has turned down half of Goldwind, filed it under the wrong letter. Twice. Then she went and took a contract in the rain.",
+      "es": "Albion Tempestad vino al Mostrador de los Cazadores a firmar un informe, y Emma Lindholm, que ha rechazado a medio Ventoro, lo archivó en la letra equivocada. Dos veces. Después se fue a tomar un contrato bajo la lluvia."
+     },
+     "teller": {
+      "en": "a clerk of the Hunters' Desk",
+      "es": "un escribiente del Mostrador de los Cazadores"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/7/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She keeps a little book behind the desk, in her own hand. Nobody has ever seen inside it. Half the captains in Goldwind would pay a season's bounties to watch it burn.",
+      "es": "Guarda una libretita detrás del mostrador, escrita de su puño y letra. Nadie ha visto nunca lo que hay dentro. La mitad de los capitanes de Ventoro pagaría las recompensas de una temporada por verla arder."
+     },
+     "teller": {
+      "en": "a Silver of the Lower Harbor",
+      "es": "un Plata del Puerto Bajo"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/7/paragraphs/6"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Three companies have asked her to sign. If the fourth flies the Crimson Tide's colors, she will say yes, and her father will have to watch.",
+      "es": "Tres compañías le han pedido que firme. Si la cuarta lleva los colores de la Marea Carmesí, dirá que sí, y su padre tendrá que mirar."
+     },
+     "teller": {
+      "en": "a tavern-keeper of the Lower Harbor",
+      "es": "una tabernera del Puerto Bajo"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/7/paragraphs/7"
     },
     {
      "kind": "atlas",
@@ -16395,7 +16451,7 @@
      },
      "entry": "house-aldermere",
      "category": "houses",
-     "ref": "house-aldermere#/sections/6/list/0"
+     "ref": "house-aldermere#/sections/6/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16409,7 +16465,7 @@
      },
      "entry": "house-aldermere",
      "category": "houses",
-     "ref": "house-aldermere#/sections/6/list/1"
+     "ref": "house-aldermere#/sections/6/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16423,7 +16479,7 @@
      },
      "entry": "house-aldermere",
      "category": "houses",
-     "ref": "house-aldermere#/sections/6/list/2"
+     "ref": "house-aldermere#/sections/6/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16437,7 +16493,7 @@
      },
      "entry": "house-aldermere",
      "category": "houses",
-     "ref": "house-aldermere#/sections/6/list/3"
+     "ref": "house-aldermere#/sections/6/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -16451,7 +16507,7 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/list/0"
+     "ref": "cassius#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16465,7 +16521,7 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/list/1"
+     "ref": "cassius#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16479,7 +16535,7 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/list/2"
+     "ref": "cassius#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16493,7 +16549,7 @@
      },
      "entry": "ithrel-aldermere",
      "category": "folk",
-     "ref": "ithrel-aldermere#/sections/4/list/0"
+     "ref": "ithrel-aldermere#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16507,7 +16563,7 @@
      },
      "entry": "ithrel-aldermere",
      "category": "folk",
-     "ref": "ithrel-aldermere#/sections/4/list/1"
+     "ref": "ithrel-aldermere#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16521,7 +16577,7 @@
      },
      "entry": "ithrel-aldermere",
      "category": "folk",
-     "ref": "ithrel-aldermere#/sections/4/list/2"
+     "ref": "ithrel-aldermere#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16535,7 +16591,7 @@
      },
      "entry": "isolde-aldermere",
      "category": "folk",
-     "ref": "isolde-aldermere#/sections/3/list/0"
+     "ref": "isolde-aldermere#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16549,7 +16605,7 @@
      },
      "entry": "isolde-aldermere",
      "category": "folk",
-     "ref": "isolde-aldermere#/sections/3/list/1"
+     "ref": "isolde-aldermere#/sections/3/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16563,7 +16619,7 @@
      },
      "entry": "isolde-aldermere",
      "category": "folk",
-     "ref": "isolde-aldermere#/sections/3/list/2"
+     "ref": "isolde-aldermere#/sections/3/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -25359,7 +25415,7 @@
      },
      "entry": "hill-beetle",
      "category": "creature",
-     "ref": "hill-beetle#/sections/4/list/0"
+     "ref": "hill-beetle#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -25373,7 +25429,7 @@
      },
      "entry": "hill-beetle",
      "category": "creature",
-     "ref": "hill-beetle#/sections/4/list/1"
+     "ref": "hill-beetle#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -25387,7 +25443,7 @@
      },
      "entry": "blade-mantis",
      "category": "creature",
-     "ref": "blade-mantis#/sections/3/list/0"
+     "ref": "blade-mantis#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -25401,7 +25457,7 @@
      },
      "entry": "blade-mantis",
      "category": "creature",
-     "ref": "blade-mantis#/sections/3/list/1"
+     "ref": "blade-mantis#/sections/3/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -25415,7 +25471,7 @@
      },
      "entry": "spore-wasp",
      "category": "creature",
-     "ref": "spore-wasp#/sections/3/list/0"
+     "ref": "spore-wasp#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -25429,7 +25485,7 @@
      },
      "entry": "spore-wasp",
      "category": "creature",
-     "ref": "spore-wasp#/sections/3/list/1"
+     "ref": "spore-wasp#/sections/3/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -27197,7 +27253,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 335,
+   "rumors": 339,
    "hooks": 136,
    "sea": 1,
    "contracts": 5,

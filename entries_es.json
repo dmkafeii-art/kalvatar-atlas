@@ -57635,12 +57635,15 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Emma, la del mostrador de la Logia, sabe lo que debes antes que tú. También sabe cuándo olvidarlo.” (un Plata de Ventoro)",
      "“Estuvo enamorada de Avalan Grant los cinco años que navegó con él. Pregúntale a cualquiera del Karnivool. No le preguntes a Emma.” (un aparejador del Karnivool)",
      "“Un Oro la invitó a cenar con un anillo en el bolsillo. Ella lo mandó de vuelta al Tablero con un contrato, y él lo tomó, y le dio las gracias.” (un escribiente del Mostrador de Contratos)",
-     "“Trigésima en el Escalafón, y no quiere firmar con ninguna compañía. Tres se lo han pedido.” (un Cronista de la Logia)"
+     "“Trigésima en el Escalafón, y no quiere firmar con ninguna compañía. Tres se lo han pedido.” (un Cronista de la Logia)",
+     "“Lord Aldermere nunca ha dicho una palabra contra Albion Tempestad en público. Nunca le ha hecho falta. Todos los lacayos de ese palacio saben que a él no se le abre la puerta.” (un lacayo de los anillos altos)",
+     "“Albion Tempestad vino al Mostrador de los Cazadores a firmar un informe, y Emma Lindholm, que ha rechazado a medio Ventoro, lo archivó en la letra equivocada. Dos veces. Después se fue a tomar un contrato bajo la lluvia.” (un escribiente del Mostrador de los Cazadores)",
+     "“Guarda una libretita detrás del mostrador, escrita de su puño y letra. Nadie ha visto nunca lo que hay dentro. La mitad de los capitanes de Ventoro pagaría las recompensas de una temporada por verla arder.” (un Plata del Puerto Bajo)",
+     "“Tres compañías le han pedido que firme. Si la cuarta lleva los colores de la Marea Carmesí, dirá que sí, y su padre tendrá que mirar.” (una tabernera del Puerto Bajo)"
     ]
    }
   ],
@@ -59398,8 +59401,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "Dicen que una astilla de caparazón de escarabajo-colina es más dura que cualquier acero, y más liviana. Los coleccionistas que leyeron a Fell ofrecen dinero por una desde el 155 EC.",
      "Algunos druidas sostienen que los escarabajos-colina son más viejos que la escalera, y que la escalera se construyó alrededor de ellos."
     ]
@@ -59457,8 +59459,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "Las patas delanteras de una mantis-cuchilla, si alguien llegara a derribar una, harían las mejores hoces de segar del mundo. Al menos eso dicen los Desolladores.",
      "Dicen que las avispas de espora siguen a las mantis-cuchilla, y se alimentan de lo que dejan."
     ]
@@ -59516,8 +59517,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "Dicen que la miel de avispa de espora, si es que la hacen, sabe a una tarde de verano y deja dormir sin sueños.",
      "El Mercado de las Gaviotas vende frascos de «polvo de oro de la Escalera» cada veinte años. Nada de eso ha estado nunca en la Escalera."
     ]
@@ -59633,8 +59633,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Lord Aelric le ha pedido al Consejo tres veces, y lo va a hacer una cuarta. Le han dicho que no hombres que ya están muertos. Puede esperar a los que siguen vivos.” (un escribiente del Consejo)",
      "“Cada compañía de Cazadores de Ventoro está a una mala temporada de pertenecerle a Aldermere. Lo saben. Aldermere sabe que lo saben.” (un aprendiz de Tesorero)",
      "“Las dos líneas de Lysandria sobre Aelric son el rencor más corto del archivo de Caelvaron. Los copistas de Rhodaine dicen que la segunda línea se agregó después.” (un copista de Rhodaine)",
@@ -59755,8 +59754,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“La primera de los Diez ha estado en la cima del Escalafón desde antes de que naciera la abuela de nadie. Los Cronistas dejaron de anotar su edad.” (un Cronista de la Logia, después de su tercer kellum)",
      "“Los Escribas de Gestas llevan un segundo Escalafón, de los Cazadores que les han pedido que no escriban sobre ellos. Es la lista más interesante.” (un impresor del Círculo)",
      "“Una compañía de los Treinta les pagó a los bordadores para que cosieran su diseño en mil abrigos que nadie encargó. La cuenta de trabajo terminado la descubrió. Ahora la compañía está en las páginas de abajo.” (un bordador de parches de Ventoro)",
@@ -59862,8 +59860,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“El cronómetro de oro de los Tesoreros nunca se ha equivocado. Las campanas de Ventoro se han equivocado dos veces, y las dos veces sonaron para darle la razón.” (un portero de la Casa de los Tesoreros)",
      "“En la Extensión Helada la guardia gris dura medio invierno, y nadie voltea la ampolleta.” (un marinero de vuelta del hielo)"
     ]
@@ -59932,8 +59929,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Nunca le ha preguntado el nombre a nadie en el mostrador de noche. Ya lo sabe.” (una Plata que llegó tarde)",
      "“Yo he visto moverse sus estrellas. No encenderse. Moverse.” (un escribiente de noche)",
      "“Los galven toman el nombre de la primera tormenta que sobreviven. Cassius nunca le ha dicho a nadie el suyo.” (un marinero galven de Confín de Tormentas)"
@@ -60007,8 +60003,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Ithrel Aldermere no ha faltado ni una semana. En diez años. Los correos de Rhodaine dicen que tiene cartas ya escritas, selladas y fechadas, por si alguna vez tiene que irse.” (un correo de Elyria)",
      "“Las dos líneas de Lysandria Caelvaron sobre su padre se leen en voz alta en la mesa larga cada cien años. Ithrel las oyó una vez. Aplaudió.” (un paje de Caelvaron)",
      "“Guarda el hierro de un Cazador en su escritorio. Nadie sabe de quién es.” (un copista de Rhodaine)"
@@ -60072,8 +60067,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Lady Isolde le preguntó a mi señor qué compañías están reclutando. Para una amiga, dijo.” (un escribiente de la Casa Aldermere)",
      "“La Gran Dama Ottilie la tiene apuntada para un Pelagar. A los Pelagar no les han dicho nada.” (un ingenioso de salón)",
      "“Pagó once Anclas por una sola carta con error de impresión. Su padre le devolvió el dinero al vendedor, y después compró la plancha.” (un vendedor del Círculo de los Entintadores)"
@@ -60148,8 +60142,7 @@
    },
    {
     "title": "Rumores",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Los Escribas de Gestas llevan un segundo Escalafón, de los Cazadores que les han pedido que no escriban sobre ellos. Es la lista más interesante.” (un impresor del Círculo)",
      "“El rollo más famoso de los últimos diez años lo escribió una Escriba que nunca salió del Desván. Cada palabra es verdad. Nadie ha averiguado nunca quién se lo contó.” (un tabernero de la Logia)",
      "“Una compañía le pagó una vez a un Escriba para que la hiciera ver valiente, y le pagó a otro para que hiciera ver tonta a su rival. La misma mujer aceptó los dos trabajos.” (una Plata de Ventoro)"

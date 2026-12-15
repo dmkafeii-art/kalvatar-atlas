@@ -11681,7 +11681,7 @@
       "es": "un escribiente del Consejo"
      },
      "status": "rumor",
-     "ref": "house-aldermere#/sections/6/list/0"
+     "ref": "house-aldermere#/sections/6/paragraphs/0"
     },
     {
      "text": {
@@ -11693,7 +11693,7 @@
       "es": "un aprendiz de Tesorero"
      },
      "status": "rumor",
-     "ref": "house-aldermere#/sections/6/list/1"
+     "ref": "house-aldermere#/sections/6/paragraphs/1"
     },
     {
      "text": {
@@ -11705,7 +11705,7 @@
       "es": "un copista de Rhodaine"
      },
      "status": "rumor",
-     "ref": "house-aldermere#/sections/6/list/2"
+     "ref": "house-aldermere#/sections/6/paragraphs/2"
     },
     {
      "text": {
@@ -11717,7 +11717,7 @@
       "es": "una criada de la Casa Aldermere"
      },
      "status": "rumor",
-     "ref": "house-aldermere#/sections/6/list/3"
+     "ref": "house-aldermere#/sections/6/paragraphs/3"
     }
    ],
    "friendsAndRivals": "house-aldermere#/sections/5",

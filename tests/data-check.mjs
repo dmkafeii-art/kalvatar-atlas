@@ -31,6 +31,11 @@ for (const e of en) {
 }
 check(!shape.length, 'English and Spanish entries have the same shape (sections, facts, secrets, tables, rumours)', shape);
 
+// The page and the rumours wall read a Rumors section's paragraphs only: a list there is never shown.
+const listRumours = [...en.map(e => [e.id, e.sections]), ...Object.entries(es).map(([id, e]) => [id + ' (es)', e.sections || []])]
+  .flatMap(([id, secs]) => secs.filter(x => /^(Rumors|Rumores)$/.test(x.title || '') && (x.list || []).length && !(x.paragraphs || []).length).map(() => id));
+check(!listRumours.length, 'every Rumors section keeps its rumours as paragraphs, which the page shows', listRumours);
+
 const related = en.flatMap(e => (e.related || []).filter(r => !byId[r] || r === e.id).map(r => `${e.id} → ${r}`));
 check(!related.length, 'every related link points to another entry', related);
 

@@ -14695,7 +14695,7 @@
       "en": null,
       "es": null
      },
-     "ref": "hill-beetle#/sections/4/list/0"
+     "ref": "hill-beetle#/sections/4/paragraphs/0"
     },
     {
      "text": {
@@ -14706,7 +14706,7 @@
       "en": null,
       "es": null
      },
-     "ref": "hill-beetle#/sections/4/list/1"
+     "ref": "hill-beetle#/sections/4/paragraphs/1"
     }
    ],
    "gaps": [
@@ -14808,7 +14808,7 @@
       "en": null,
       "es": null
      },
-     "ref": "blade-mantis#/sections/3/list/0"
+     "ref": "blade-mantis#/sections/3/paragraphs/0"
     },
     {
      "text": {
@@ -14819,7 +14819,7 @@
       "en": null,
       "es": null
      },
-     "ref": "blade-mantis#/sections/3/list/1"
+     "ref": "blade-mantis#/sections/3/paragraphs/1"
     }
    ],
    "gaps": [
@@ -14921,7 +14921,7 @@
       "en": null,
       "es": null
      },
-     "ref": "spore-wasp#/sections/3/list/0"
+     "ref": "spore-wasp#/sections/3/paragraphs/0"
     },
     {
      "text": {
@@ -14932,7 +14932,7 @@
       "en": null,
       "es": null
      },
-     "ref": "spore-wasp#/sections/3/list/1"
+     "ref": "spore-wasp#/sections/3/paragraphs/1"
     }
    ],
    "gaps": [

@@ -70628,12 +70628,15 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Emma at the Lodge desk knows what you owe before you do. She also knows when to forget it.” (a Goldwind Silver)",
      "“She had a crush on Avalan Grant the whole five years she sailed with him. Ask anyone on the Karnivool. Don't ask Emma.” (a Karnivool rigger)",
      "“A Gold asked her to dinner with a ring in his pocket. She sent him back to the Board with a contract and he took it, and thanked her.” (a clerk at the Contract Desk)",
-     "“Thirtieth on the Ranking, and she won't sign with a company. Three of them have asked.” (a Lodge Chronicler)"
+     "“Thirtieth on the Ranking, and she won't sign with a company. Three of them have asked.” (a Lodge Chronicler)",
+     "“Lord Aldermere has never said a word against Albion Tempest in public. He has never needed to. Every footman in that palace knows the door is not to be opened to him.” (a footman of the upper rings)",
+     "“Albion Tempest came to the Hunters' Desk to sign a report, and Emma Lindholm, who has turned down half of Goldwind, filed it under the wrong letter. Twice. Then she went and took a contract in the rain.” (a clerk of the Hunters' Desk)",
+     "“She keeps a little book behind the desk, in her own hand. Nobody has ever seen inside it. Half the captains in Goldwind would pay a season's bounties to watch it burn.” (a Silver of the Lower Harbor)",
+     "“Three companies have asked her to sign. If the fourth flies the Crimson Tide's colors, she will say yes, and her father will have to watch.” (a tavern-keeper of the Lower Harbor)"
     ]
    }
   ],
@@ -72725,8 +72728,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "A shard of hill-beetle shell is said to be harder than any steel, and lighter. Collectors who have read Fell have been offering money for one since 155 EC.",
      "Some druids hold that the hill-beetles are older than the stair, and that the stair was built around them."
     ]
@@ -72797,8 +72799,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "Blade-mantis forelimbs, if anyone ever brought one down, would make the finest reaping hooks in the world. The Flensers say so, at least.",
      "The spore-wasps are said to follow blade-mantises, and to feed on what they leave."
     ]
@@ -72869,8 +72870,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "Spore-wasp honey, if they make any, is said to taste like a summer evening and to let you sleep without dreams.",
      "The Gullmarket sells jars of 'Skystair gold dust' every twenty years. None of it has ever been to the Skystair."
     ]
@@ -73000,8 +73000,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Lord Aelric has petitioned the Council three times, and he will do it a fourth. He has been told no by men who are now dead. He can wait for the ones who are alive.” (a Council clerk)",
      "“Every Hunter company in Goldwind is one bad season from belonging to Aldermere. They know it. Aldermere knows they know it.” (a Reckoner's apprentice)",
      "“Lysandria's two lines about Aelric are the shortest grudge in the Caelvaron archive. The Rhodaine copyists say the second line was added later.” (a Rhodaine copyist)",
@@ -73144,8 +73143,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“The first of the Ten has held the top of the Ranking since before anyone's grandmother was born. The Chroniclers stopped writing down her age.” (a Lodge Chronicler, after his third kellum)",
      "“The Scrollwrights keep a second Ranking, of the Hunters who have asked them not to write about them. It is the more interesting list.” (a Circle printer)",
      "“A company in the Thirty paid the patch-stitchers to sew its design on a thousand coats nobody ordered. The finished-work count caught it. The company is in the lower pages now.” (a patch-stitcher in Goldwind)",
@@ -73274,8 +73272,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“The Reckoners' gold chronometer has never been wrong. The bells of Goldwind have been wrong twice, and both times they rang to agree with it.” (a Reckoners' Hall porter)",
      "“In the Icy Expanse the grey watch lasts half the winter, and nobody turns the glass at all.” (a sailor back from the ice)"
     ]
@@ -73357,8 +73354,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“He has never asked anybody's name at the night desk. He already knows it.” (a Silver who came in late)",
      "“I've seen his stars move. Not brighten. Move.” (a night clerk)",
      "“Galven take the name of the first storm they survive. Cassius has never told anyone his.” (a galven sailor of Stormreach)"
@@ -73448,8 +73444,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Ithrel Aldermere has never missed a week. Not in ten years. The Rhodaine couriers say he has letters already written, sealed and dated, in case he is ever called away.” (a courier at Elyria)",
      "“Lysandria Caelvaron's two lines about his father are read aloud at the long table every hundred years. Ithrel has heard them once. He applauded.” (a Caelvaron page)",
      "“He keeps a Hunter's iron in his desk. Nobody knows whose.” (a Rhodaine copyist)"
@@ -73529,8 +73524,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“Lady Isolde asked my master which companies are recruiting. For a friend, she said.” (a clerk at Aldermere House)",
      "“Grand Dame Ottilie has her down for a Pelagar. The Pelagars have not been told.” (a salon wit)",
      "“She paid eleven Anchors for one misprint card. Her father paid it back to the dealer, and then bought the plate.” (an Inkers' Circle dealer)"
@@ -73620,8 +73614,7 @@
    },
    {
     "title": "Rumors",
-    "paragraphs": [],
-    "list": [
+    "paragraphs": [
      "“The Scrollwrights keep a second Ranking, of the Hunters who have asked them not to write about them. It is the more interesting list.” (a Circle printer)",
      "“The most famous scroll of the last ten years was written by a Scrollwright who never left the Loft. Every word of it is true. Nobody has ever found out who told her.” (a Lodge tavern-keeper)",
      "“A company once paid a Scrollwright to make it look brave, and paid a second one to make its rival look foolish. The same woman took both jobs.” (a Goldwind Silver)"
