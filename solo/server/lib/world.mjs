@@ -3,6 +3,8 @@
 // light index (.solo-build/lore.index.json) with a `passages` loader that fetches one entry's section text on
 // demand. Both are built by solo/data/build.mjs; the engine and the narrator never see the raw Atlas files.
 
+import { VENUES } from './living-world.mjs';
+
 export const PASSENGER_MODES = Object.freeze(['deck', 'rations', 'cabin']);
 
 // Draft availability rule (game design, not canon): what a market in a port of each kind sells from the
@@ -49,6 +51,10 @@ export function createWorld(lore, { passages = null } = {}) {
     return f[lang] ??= fold(section.text[lang]);
   };
   const places = new Map(lore.places.map(p => [p.id, p]));
+  for(const v of VENUES){
+    const p=places.get(v.placeId);if(!p||!entries.has(v.entry))continue;
+    if(!p.sites.some(s=>s.id===v.id))places.set(p.id,{...p,sites:[...p.sites,{id:v.id,kind:'venue',name:v.name,label:v.label,entry:v.entry,image:v.image?{src:v.image}:null}]});
+  }
   const starts = new Map(lore.starts.map(s => [s.id, s]));
   const items = new Map(lore.economy.priceList.map(r => [r.id, r]));
   const modes = new Map(lore.travel.modes.map(m => [m.id, m]));
@@ -146,7 +152,7 @@ export function createWorld(lore, { passages = null } = {}) {
     sectionsOf,
 
     // Bounded retrieval: public passages only, each with its source pointer, never over budgetChars.
-    async retrieve({ placeId, siteId = null, entryIds = [], text = '', language = 'en', budgetChars = 6000, rumorLimit = 2 }) {
+    async retrieve({ placeId, siteId = null, entryIds = [], priorityIds = [], text = '', language = 'en', budgetChars = 6000, rumorLimit = 2 }) {
       const lang = language === 'es' ? 'es' : 'en';
       const out = [];
       let used = 0;
@@ -167,8 +173,15 @@ export function createWorld(lore, { passages = null } = {}) {
       const words = [...new Set(fold(text).split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4))].slice(0, 60);
       const overlap = s => { const t = foldedText(s, lang); let n = 0; for (const w of words) if (t.includes(w)) n++; return n; };
       const mentioned = text ? world.mentioned(text) : [];
-      const wanted = [...new Set([placeId, ...entryIds, ...mentioned])].filter(id => entries.has(id));
+      const wanted = [...new Set([placeId, ...priorityIds, ...entryIds, ...mentioned])].filter(id => entries.has(id));
       const loaded = new Map(await Promise.all(wanted.map(async id => [id, await sectionsOf(id)])));
+      // A named person or venue in the scene must not lose its lore to generic city descriptions.
+      for(const id of [...new Set(priorityIds)].slice(0,6)){
+        const e=entries.get(id);if(!e)continue;
+        take(summaryOf(e),650);
+        const best=(loaded.get(id)||[]).filter(s=>!/^rumou?rs$|^rumores$/i.test(s.title[lang]||'')&&s.text[lang]).map((s,i)=>({s,score:overlap(s)*10-i*.1})).sort((a,b)=>b.score-a.score)[0];
+        if(best)take(sectionOf(e,best.s),450);
+      }
       if (place) {
         take(summaryOf(place), 900);
         const site = siteId ? world.siteOf(placeId, siteId) : null;
