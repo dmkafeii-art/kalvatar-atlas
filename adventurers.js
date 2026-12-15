@@ -532,7 +532,7 @@ window.Adventurers = (() => {
   return '<div class="twist-capacity"><strong>'+c.singles.length+' / '+TWIST_MAX+' '+t('individual cards','cartas individuales')+'</strong><strong>'+c.bulks.length+' / '+BULK_MAX+' '+t('bulks','bulks')+'</strong></div><p class="adv-note">'+t('Saved on this browser. Individual cards and complete five-card twists have separate limits.','Guardadas en este navegador. Las cartas individuales y los sobres completos de cinco cartas tienen límites separados.')+'</p><h3>'+t('Individual cards','Cartas individuales')+'</h3>'+
     (c.singles.length?'<ol class="adv-cards">'+c.singles.map(v=>savedCardHtml(v.card,'<small class="twist-source">'+(v.source==='manual'?manual:opened)+'</small>'+remove('single',v.id))).join('')+'</ol>':'<p class="adv-note">'+t('No individual cards saved yet.','Todavía no hay cartas individuales guardadas.')+'</p>')+
     '<h3>'+t('Saved bulks','Bulks guardados')+'</h3>'+
-    (c.bulks.length?c.bulks.map((b,i)=>'<details class="twist-bulk"><summary>'+t('Bulk','Bulk')+' '+(i+1)+' · 5 '+t('cards','cartas')+'</summary><ol class="adv-cards">'+b.cards.map(x=>savedCardHtml(x)).join('')+'</ol>'+remove('bulk',b.id)+'</details>').join(''):'<p class="adv-note">'+t('No bulks saved yet.','Todavía no hay bulks guardados.')+'</p>')+
+    (c.bulks.length?c.bulks.map((b,i)=>'<details class="twist-bulk"><summary>'+t('Bulk','Bulk')+' '+(i+1)+' · 5 '+t('cards','cartas')+'</summary><ol class="adv-cards">'+b.cards.map((x,j)=>{const yes=c.singles.some(v=>v.id===b.id+':'+j);return savedCardHtml(x,'<button type="button" class="twist-save-card" data-twist-bulk-card="'+j+'" data-twist-id="'+h(b.id)+'"'+(yes?' disabled':'')+'>'+ (yes?t('Saved ✓','Guardada ✓'):t('Save individually','Guardar individualmente'))+'</button>')}).join('')+'</ol>'+remove('bulk',b.id)+'</details>').join(''):'<p class="adv-note">'+t('No bulks saved yet.','Todavía no hay bulks guardados.')+'</p>')+
     '<h3>'+t('Add a card manually','Añadir una carta manualmente')+'</h3><form id="sq-manual" class="twist-manual"><div class="adv-controls"><label class="pack-label">'+t('Card name','Nombre de la carta')+'<input name="name" list="sq-card-names" maxlength="180" required placeholder="Lactinius Windcaller"><datalist id="sq-card-names">'+names.map(n=>'<option value="'+h(n)+'"></option>').join('')+'</datalist></label><label class="pack-label">'+t('Finish','Acabado')+'<select name="border">'+twistBorders.map(b=>'<option value="'+b+'">'+h(borderLabel(b))+'</option>').join('')+'</select></label>'+[['steel',t('Steel','Acero')],['wit',t('Wit','Ingenio')],['luck',t('Luck','Suerte')]].map(([key,label])=>'<label class="pack-label">'+label+'<input name="'+key+'" type="number" min="1" max="9" step="1" placeholder="—"></label>').join('')+'</div><p class="adv-note">'+t('Stats are optional if you do not know the printed values.','Las estadísticas son opcionales si no conoces los valores impresos.')+'</p><button class="button" type="submit">'+t('Add to collection','Agregar a la colección')+'</button></form>';
  }
  function twistRefresh(message=''){
@@ -571,6 +571,8 @@ window.Adventurers = (() => {
    else if(e.target.closest('#sq-save-bulk')&&side.twist.length===5)twistSave('bulk',{id:twistPackId,cards:side.twist});
   });
   $('#sq-collection-content').addEventListener('click',e=>{
+   const save=e.target.closest('[data-twist-bulk-card]');
+   if(save){try{const bulk=twistLoad().bulks.find(b=>b.id===save.dataset.twistId),i=Number(save.dataset.twistBulkCard);if(bulk?.cards[i])twistSave('single',{id:bulk.id+':'+i,source:'opened',card:bulk.cards[i]})}catch{twistRefresh(t('Could not read collection.','No se pudo leer la colección.'))}return}
    const b=e.target.closest('[data-twist-remove]');if(!b)return;
    try{twistRemove(localStorage,b.dataset.twistRemove,b.dataset.twistId);twistRefresh(t('Removed from collection.','Retirado de la colección.'))}catch{twistRefresh(t('Could not update collection.','No se pudo actualizar la colección.'))}
   });
@@ -580,7 +582,8 @@ window.Adventurers = (() => {
    const named=[c.face,...c.famous].find(x=>x[0].toLowerCase()===name.toLowerCase()||(x===c.face&&name.toLowerCase()==='lactinius'));
    const values=Object.fromEntries(['steel','wit','luck'].map(k=>[k,form.get(k)===''?null:Number(form.get(k))]));
    const x={name:named?.[0]||name,border,line:named?named[1]+'.':'',bio:named?c.bios[named[0]]||'':'',...values};
-   twistSave('single',{id:twistID(),source:'manual',card:x});
+   const result=twistSave('single',{id:twistID(),source:'manual',card:x});
+   if(result!=='saved'){const next=$('#sq-manual');if(next)for(const key of ['name','border','steel','wit','luck'])next.elements.namedItem(key).value=String(form.get(key)??'')}
   });
   twistRefresh();
   $('#sq-patch').addEventListener('click', () => {
