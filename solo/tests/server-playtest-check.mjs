@@ -16,7 +16,7 @@ ok(greeted.state.history.lastExchange.player==='Hello!','history preserves actua
 ok(greeted.response.delta.minutes===2,'brief greeting takes two minutes');
 ok(Object.keys(greeted.state.quests).length===0,'greeting does not silently accept quest');
 const question='What sort of work is available here?';
-const directed={...narrator,async interpret(){interpreted++;return {proposal:{affordance:'talk:local:oswin',intent:'ask about work',check:null},usage:{}}}}};
+const directed={...narrator,async interpret(){interpreted++;return {proposal:{affordance:'talk:local:oswin',intent:'ask about work',check:null},usage:{}}}};
 const asked=await E.playTurn({state:greeted.state,action:{type:'free',text:question},narrator:directed,dice:diceRoller([10])});
 ok(interpreted===1&&asked.state.history.lastExchange.player===question,'substantive questions still use interpretation and retain input');
 const ctx=E.contextFor(state,{type:'free',text:'Hello'},E.affordances(state),[]);
