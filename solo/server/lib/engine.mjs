@@ -14,7 +14,7 @@ import { splitPlayerInput } from './narrator/prompt.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
-const TRUSTED_EFFECTS = new Set(['time', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction']);
+const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
@@ -72,7 +72,7 @@ export function loadScenario(scenario, world) {
 
 // ---------------------------------------------------------------- engine
 
-const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
   const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
@@ -169,6 +169,22 @@ export function createEngine({ world, scenarios = [] }) {
         outcome: { text: null, effects: [{ type: 'move', placeId: loc.placeId, siteId: site.id }] } });
     }
     for(const a of livingActions(world,state,clockOf(state)))add(a);
+    // Save-local job slots, not a claim that a named Atlas NPC is hiring today.
+    // Public rates: jobs-and-wages, Hiring by the day; harbor-and-road-work, The Longshore.
+    if (loc.placeId === 'goldwind' && loc.siteId === 'commons-harbor' && world.entry('jobs-and-wages')) {
+      const clock = clockOf(state), minute = clock.time.hour*60+clock.time.minute;
+      const reason = state.lastWorkDay === clock.dayOfStory ? 'worked_today' : state.health.conditions.includes('exhausted') ? 'too_exhausted' : minute < 360 || minute > 600 ? 'work_hours' : null;
+      for (const job of [
+        {id:'labor',bits:3,label:{en:'Take a day of general labor',es:'Acepta una jornada de trabajo general'},done:{en:'You finish the agreed day of work and collect 3 Bits.',es:'Terminas la jornada acordada y cobras 3 Olas.'}},
+        {id:'porter',bits:5,label:{en:'Join a paid dockside porter shift',es:'Acepta una jornada remunerada de estibador'},done:{en:'You complete the hired porter shift, with a meal, and collect 5 Bits.',es:'Terminas la jornada de estibador, recibes una comida y cobras 5 Olas.'}}
+      ]) {
+        const unavailable = reason || (state.purse.bits+job.bits>LIMITS.bits?'purse_full':null);
+        add({id:'work:'+job.id,kind:'work',wage:job.bits,minutes:480,
+          label:{en:job.label.en+' · '+job.bits+' Bits / 8h',es:job.label.es+' · '+job.bits+' Olas / 8 h'},
+          available:!unavailable,reason:unavailable,source:'jobs-and-wages#/summary',
+          outcome:{text:job.done,effects:[{type:'wage',bits:job.bits,day:clock.dayOfStory}]}});
+      }
+    }
     for (const n of npcsHere(state)) {
       if(!n.saveLocal&&!n.met)add({id:'meet:'+n.id,kind:'talk',npc:n.id,label:{en:'Introduce yourself to '+n.name.en,es:'Preséntate a '+n.name.es},minutes:5,outcome:{text:{en:'You introduce yourself to '+n.name.en+'. '+n.role.en+'.',es:'Te presentas a '+n.name.es+'. '+n.role.es+'.'},effects:[{type:'meet',npc:n.id},{type:'discover',ref:n.entry+'#/summary',kind:'atlas'}]}});
       if (n.status !== 'companion' && n.met) add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 10, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
@@ -225,6 +241,7 @@ export function createEngine({ world, scenarios = [] }) {
   function checkEffect(state, e, scenario) {
     switch (e.type) {
       case 'time': return Number.isInteger(e.minutes) && e.minutes >= 0 && e.minutes <= 90 * MINUTES_PER_DAY;
+      case 'wage': return [3,5].includes(e.bits) && e.day === clockOf(state).dayOfStory && state.lastWorkDay !== e.day && state.purse.bits + e.bits <= LIMITS.bits;
       case 'bits': return Number.isInteger(e.delta) && (e.delta < 0 ? state.purse.bits + e.delta >= 0 : false);
       case 'item_add': return Number.isInteger(e.qty) && e.qty > 0 && e.qty <= 100 && Boolean(itemName(state, e.item));
       case 'item_remove': return Number.isInteger(e.qty) && e.qty > 0 && (state.inventory.find(i => (i.itemId || i.localId) === e.item)?.qty || 0) >= e.qty;
@@ -251,6 +268,7 @@ export function createEngine({ world, scenarios = [] }) {
     for (const e of effects) {
       switch (e.type) {
         case 'time': s.time.elapsedMinutes = Math.min(LIMITS.elapsedMinutes, s.time.elapsedMinutes + e.minutes); break;
+        case 'wage': s.purse.bits += e.bits; s.lastWorkDay = e.day; break;
         case 'bits': s.purse.bits += e.delta; break;
         case 'item_add': {
           const have = s.inventory.find(i => (i.itemId || i.localId) === e.item);
@@ -397,7 +415,7 @@ export function createEngine({ world, scenarios = [] }) {
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
-      affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
+      affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
@@ -631,7 +649,7 @@ export function createEngine({ world, scenarios = [] }) {
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggest(offered.filter(a => a.available), 5).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
-      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
+      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
     };
   }
 
