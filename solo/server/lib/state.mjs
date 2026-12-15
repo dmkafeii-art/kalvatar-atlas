@@ -1,7 +1,7 @@
 // Versioned save state for Kalvatar: Tales of the Isles.
 // A save is two JSON documents: `state` (everything the player may see) and `secret` (server only: the dice seed
 // and the hidden truths of save-local scenes). Nothing in either is ever written back to the Atlas.
-import { createCharacter } from '../../character.mjs';
+import { createCharacter, normalizeNarrative } from '../../character.mjs';
 import { RULES_VERSION, ATTRIBUTES } from '../../rules.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
@@ -52,7 +52,7 @@ export function starterInventory(random = Math.random) {
     choose([item('boots','Worn boots','Botas gastadas'),item('sandals','Sturdy sandals','Sandalias resistentes')]),
     choose([item('spoon','Wooden spoon','Cuchara de madera'),item('ring','Plain iron ring','Anillo sencillo de hierro'),item('ribbon','Faded ribbon','Cinta desteñida'),item('comb','Wooden comb','Peine de madera'),item('button','Spare brass button','Botón de latón de repuesto')])];
 }
-export function newState({ characterInput, origin = {}, start, language, epoch, worldVersion, world }) {
+export function newState({ characterInput, preferences, origin = {}, start, language, epoch, worldVersion, world }) {
   const character = createCharacter(characterInput);
   const homeland = origin.homeland ?? null, faith = origin.faith ?? null, people = origin.people ?? null;
   if (homeland !== null && !world.lore.homelands.some(h => h.id === homeland)) fail('unknown homeland');
@@ -66,6 +66,7 @@ export function newState({ characterInput, origin = {}, start, language, epoch, 
     language: language === 'es' ? 'es' : 'en',
     status: 'active',
     character: { ...character, origin: { people, homeland, faith } },
+    preferences: normalizeNarrative(preferences),
     health: { current: max, max, conditions: [] },
     purse: { bits: DRAFT.startingPurseBits },
     inventory: starterInventory(),
@@ -91,6 +92,7 @@ export function validateState(state, world) {
   if (state.schemaVersion !== STATE_SCHEMA_VERSION) fail('schema version');
   if (!['en', 'es'].includes(state.language)) fail('language');
   if (!['active', 'defeated', 'ended'].includes(state.status)) fail('status');
+  normalizeNarrative(state.preferences); // legacy saves default to PG-13
   const derived = createCharacter(state.character); // re-validates every character field
   if (JSON.stringify(derived.trained) !== JSON.stringify(state.character.trained)) fail('training does not match the profession');
   if (!ATTRIBUTES.every(a => Number.isInteger(state.character.attributes[a]))) fail('attributes');
