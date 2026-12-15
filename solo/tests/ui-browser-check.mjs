@@ -18,7 +18,7 @@ async function ev(expression){const r=await rpc('Runtime.evaluate',{expression,a
 async function click(sel){await ev(`(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b||b.disabled)throw Error('Missing/disabled '+${JSON.stringify(sel)});b.click();return true})()`)}
 async function waitVisible(id){await until(()=>ev(`!!document.getElementById('${id}')&&!document.getElementById('${id}').hidden`),id)}
 async function waitIdle(){await until(()=>ev("!document.querySelector('#home').disabled && document.querySelector('#pending').hidden"),'turn committed')}
-async function action(id){const selector='[data-action-id="'+id+'"]:not(:disabled)';await until(()=>ev('!!document.querySelector('+JSON.stringify(selector)+')'),id);await click(selector);await waitIdle();check(await ev("document.querySelector('#error').hidden"),'turn error '+id)}
+async function action(id){const selector='[data-action-id="'+id+'"]:not(:disabled)';await until(()=>ev('!!document.querySelector('+JSON.stringify(selector)+')'),id);await click(selector);check(await ev(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-pressed')==='true'`),'first tap selects '+id);await click(selector);await waitIdle();check(await ev("document.querySelector('#error').hidden"),'turn error '+id)}
 try{
  const exe=process.env.CHROME_BIN||execFileSync('which',['google-chrome'],{encoding:'utf8'}).trim();
  chrome=spawn(exe,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
@@ -33,6 +33,8 @@ try{
  await ev("document.querySelector('#name').value='UI Smoke';const p=document.querySelector('#people');p.value='humans';p.dispatchEvent(new Event('change'));true");
  await click('#create');await waitVisible('game');await waitIdle();
  check(await ev("document.querySelector('#hero').textContent==='UI Smoke'"),'character rendered');
+ check(await ev("document.querySelector('#inventoryPanel').open && document.querySelector('#inventory').textContent.includes('Plain dagger')"),'starting inventory visible');
+ check(await ev("!!document.querySelector('#inventoryShortcut') && !document.querySelector('#pronouns')"),'inventory shortcut and revised identity form');
  check(await ev("document.querySelector('#bits').textContent.includes('60')"),'starting purse');
  check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.includes('Adventure begins')"),'initial checkpoint visible');
  check(await ev("document.querySelector('#deathModeLabel').textContent.length>0"),'death preference visible');
