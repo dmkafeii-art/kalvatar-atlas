@@ -33,6 +33,13 @@ try{
  await ev("document.querySelector('#name').value='UI Smoke';const p=document.querySelector('#people');p.value='humans';p.dispatchEvent(new Event('change'));true");
  await click('#create');await waitVisible('game');await waitIdle();
  check(await ev("document.querySelector('#hero').textContent==='UI Smoke'"),'character rendered');
+ await click('#preferencesShortcut');
+ await until(()=>ev("!!document.querySelector('#gamePreferences-narrator')"),'Session Zero controls');
+ await ev("const n=document.querySelector('#gamePreferences-narrator');n.value='witty';n.dispatchEvent(new Event('change'));true");
+ await click('#savePreferences');await waitIdle();
+ check(await ev("document.querySelector('#preferencesStatus').textContent.includes('Preferences saved')"),'preferences update without turn');
+ check(await ev("document.querySelector('#gamePreferences-narrator').value==='witty'"),'narrator style visible');
+
  check(await ev("document.querySelector('#inventoryPanel').open && document.querySelector('#inventory').textContent.includes('Plain dagger')"),'starting inventory visible');
  check(await ev("!!document.querySelector('#inventoryShortcut') && !document.querySelector('#pronouns')"),'inventory shortcut and revised identity form');
  check(await ev("document.querySelector('#bits').textContent.includes('60')"),'starting purse');
