@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: The Sacred Orders — Faith in practice
+
+- `sacred-orders.js`: 49 bilingual public records, 33 documented bases and 16 proposals: 13 institutions/roles (8 existing, 5 proposed), 14 documented rites, 5 proposed pilgrimages to existing places, 8 ritual objects/relic concepts (4 documented, 4 proposed), 9 disputes (7 documented, 2 proposed). Proposed ranks and initiation within existing orders labeled; no new officeholders, magical powers, sites, official heresies or universal hierarchy. Verdant Pact is a coalition and Chainbreakers not clergy. Five expandable sections and patron-specific panels, linked references, discovery gating for sources and patrons; `AtlasDivinity.sacredRecords(id)` available for future RPG use. Hosted DM not wired. 551 source assertions and syntax passed in connector runtime; persistent test added. Native suite, browser/mobile and deployment unverified. No entry JSON or GM content changed. First pass, not exhaustive.
+
 ## 2026-12-15, Nova: Sacred visual identities
 
 - Owner approved developing religious iconography. `sacred-identity.js` supplies eight original scalable inline SVG pantheon marks, three-color palettes, bilingual symbol descriptions, vestments, material vocabulary, architectural concepts and recognition cues, plus thirteen textual triad motifs. New designs are explicitly proposed, separate from documented individual sacred symbols. No new sites, official clergy, worship or uniform claims established; native worship varies by people, dragons do not kneel, Chaos has no temples/priests and Mhavros no open surface temples. Concealed cult motifs and clothing alone are not proof of allegiance.
