@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** preserve character backstory as private GM context and allow organic personal hooks without rewriting canon.
+
 - **Implemented in review branch — Nova:** player appearance, pronouns and regional ancestry familiarity in narrator; 12 isolated checks passed, full runtime/model QA pending. No new canon or deployment.
 
 - **Implemented in review branch — Nova:** connected narrator scene grounding for five venues, Emma/Andy portrayal, last exchange retention and pacing; 23 isolated checks passed, full integration and deployment pending (PR #44).
