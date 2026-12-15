@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: detailed staging OAuth diagnosis
+
+- Owner screenshot confirms live narrator config and generic `failed` callback. Actual paid narration not verified. Added opt-in granular OAuth outcome codes for solo only, default Campaigns behavior unchanged: google_client, google_grant, google_exchange, google_identity, session_store. No provider response body or secret exposed; existing verified identity/nonce/PKCE/session checks unchanged. Five mocked provider outcome checks, five UI message checks and syntax passed. Full CI/live verification pending. Do not rotate new credentials unless evidence indicates client rejection; if so check matching client ID/secret copied without quotes. No changes to AI limits or access control.
+
+
 ## 2026-12-15, Nova: live staging sign-in diagnosis
 
 - Owner reports staging sign-in returns to signed-out gate and screenshot shows mock narrator. Owner reports Google and OpenAI runtime secrets saved, $10 prepaid, D1 ai_enabled set to 1; actual credentials, live profile deployment and sign-in not verified. Do not recreate or expose keys. The RPG UI now displays allowlisted OAuth outcome codes (failed/expired/unavailable/cancelled), distinguishes uninvited accounts, and indicates missing runtime Google configuration from a boolean in session links. No raw credential values or OAuth error payloads exposed; no changes to permission checks, cookie security, D1 data, model configuration or budget. Nine isolated message assertions and JS syntax passed; actual mobile sign-in still needs verification. Cache revision v4. Public endpoint could not be reached from assistant. Owner can retry in normal Chrome once deployed; if no outcome, check aggregate D1 sessions and Cloudflare active version. Mock label does not establish the reason (old build, missing config, or missing key). Keep AI pilot limits unchanged; verify the active build before paid tests.
