@@ -127,4 +127,32 @@ englishAsk.onclick();ok(englishTap.scrolls.at(-1)[0].behavior==='instant','reduc
 const typed=harness();typed.choice('ask').onclick();typed.nodes.get('free').value='observar';typed.nodes.get('freeForm').onsubmit({preventDefault(){}});
 ok(typed.state().quest==='none'&&typed.state().journal.length===1&&typed.scrolls.at(-1)[0].top===0,'explicit typed action executes and scrolls');
 
+
+const ambient=harness(),original=JSON.stringify(ambient.state()),move=ambient.choice('move:bazaar');
+ambient.dice([1,8]);move.onclick();ok(JSON.stringify(ambient.state())===original,'unconfirmed move does not trigger random encounter');
+move.onclick();ok(ambient.state().wander.pending==='basket'&&ambient.state().minutes===30,'contextual crowd encounter on confirmed move');
+ok(ambient.actions().every(id=>id.startsWith('ambient:')),'resolve encounter before other actions');
+ok(ambient.details().find(a=>a.id==='ambient:notice').dice.dc===12,'perception DC disclosed');
+ok(!ambient.nodes.get('ambientBanner').hidden,'ambient banner visible');
+ok(JSON.stringify(ambient.load())===JSON.stringify(ambient.state()),'pending encounter saved');
+ambient.dice([1]);ambient.act('ambient:notice');ok(ambient.state().wander.pending==='spill'&&!ambient.state().check.ok,'failed perception creates follow-up');
+ok(ambient.state().story.includes('frutas caen'),'failure prose');
+ambient.act('ambient:pick');ok(ambient.state().wander.pending===null&&ambient.state().extra.standing===1,'apology resolves scene');
+ok(ambient.actions().includes('move:old')&&ambient.nodes.get('ambientBanner').hidden,'normal exploration restored');
+ambient.dice([1]);ambient.act('move:docks');ok(ambient.state().wander.pending===null,'one uninterrupted movement after event');
+ambient.dice([1]);ambient.act('move:harbor');ok(ambient.state().wander.pending==='barrel','port event on next eligible movement');
+ambient.act('ambient:warn');ok(ambient.state().wander.pending===null,'safe option needs no check');
+ambient.dice([20]);ambient.act('move:old');ok(ambient.state().wander.pending===null,'ordinary movement can be uneventful');
+const night=harness();let nightSave=JSON.parse(JSON.stringify(night.state()));nightSave.minutes=720;night.setState(nightSave);night.dice([1]);night.act('move:bank');ok(night.state().wander.pending==='lantern','night selects night event');
+ok(!night.actions().includes('ambient:light'),'lantern solution gated');night.act('ambient:slow');ok(night.state().wander.pending===null,'safe night resolution');
+const lamp=harness();lamp.act('market:lantern');let lampSave=JSON.parse(JSON.stringify(lamp.state()));lampSave.minutes=720;lamp.setState(lampSave);lamp.dice([1]);lamp.act('move:bank');ok(lamp.actions().includes('ambient:light'),'equipment unlocks safe light choice');lamp.act('ambient:light');ok(lamp.state().check===null,'equipment avoids roll');
+const fen=harness();fen.act('travel');fen.dice([1,1]);fen.act('walk:fen');ok(fen.state().wander.pending==='animal','animal only on fen walk');fen.act('ambient:avoid');ok(fen.state().place==='duskmire'&&fen.state().wander.pending===null,'returns to port');fen.act('walk:fen');fen.dice([1]);fen.act('walk:fen');ok(fen.state().wander.pending==='mud','different fen event after cooldown');fen.dice([1]);fen.act('ambient:track');ok(fen.state().conditions.includes('Empapado'),'terrain failure condition');
+fen.dice([1,1]);fen.act('walk:fen');fen.act('walk:fen');ok(fen.state().wander.pending===null,'exhausted table never repeats');
+const esEvent=harness('consequences','es'),enEvent=harness('consequences','en');
+for(const g of [esEvent,enEvent]){g.dice([1,1]);g.act('move:bank');g.dice([20]);g.act('ambient:guide')}
+ok(JSON.stringify(esEvent.state())===JSON.stringify(enEvent.state()),'same ambient save across languages');
+ok(enEvent.nodes.get('story').textContent.includes('You recognize a landmark')&&enEvent.nodes.get('story').textContent.includes('After the encounter'),'English encounter resolution');
+const oldSave=JSON.parse(JSON.stringify(esEvent.state()));delete oldSave.wander;ok(esEvent.checkSave(oldSave).wander.seen.length===0,'legacy migration');
+let badWander=false;try{esEvent.checkSave({...esEvent.state(),wander:{moves:2,last:1,seen:['animal'],pending:'animal'}})}catch{badWander=true}ok(badWander,'reject wrong terrain pending');
+
 console.log(count+' local RPG regression checks passed');
