@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** sacred visual identities for eight pantheons and thirteen triads, bilingual visual field guide and individual sacred symbols.
+
 - **Implemented (branch) — Nova:** divine covenants and religious catalogue, 8 pantheons, 13 triads, 1 seasonal circle, 55 counterpart pairs covering all 81 individual powers; proposed affiliations explicitly labeled. Source checks passed; browser and hosted RPG integration pending.
 
 - **Implemented (branch) — Nova:** regional religious presence filters for Gods & Powers; 34 documented entries, unknowns kept explicit, EN/ES and regression assertions passed; browser/deployment pending.
