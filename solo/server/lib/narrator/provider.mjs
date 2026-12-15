@@ -71,12 +71,13 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
       const p = attempt === 1 ? prompt : { ...prompt, turn: prompt.turn + '\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.' };
       let res;
       try {
-        res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'error', signal: AbortSignal.timeout(timeoutMs) });
+        res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
       } catch {
         throw Object.assign(new NarratorError('narrator_unreachable'), { usages });
       }
-      const body = await res.json().catch(() => null);
+      // Manual redirect handling works on older Workers; never forward credentials.
       if (!res.ok) throw Object.assign(new NarratorError(res.status === 429 ? 'narrator_rate_limited' : 'narrator_failed', `Provider status ${res.status}`), { usages });
+      const body = await res.json().catch(() => null);
       const out = f.fromResponse(body);
       const usage = { provider: format, model, purpose: kind, attempt, inputTokens: out.inputTokens, cachedInputTokens: out.cachedInputTokens, outputTokens: out.outputTokens, latencyMs: Date.now() - started };
       usage.costMicro = costMicro(pricing, usage);

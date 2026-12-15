@@ -182,7 +182,7 @@ for (const format of ['anthropic', 'openai']) {
   ok(r.usage.inputTokens === 3000 && r.usage.cachedInputTokens === 2000 && r.usage.outputTokens === 150, `${format}: usage read`);
   ok(r.usage.costMicro === costMicro(pricing, { inputTokens: 3000, cachedInputTokens: 2000, outputTokens: 150 }) && r.usage.costMicro === 1000 + 200 + 750, `${format}: cost in micro-dollars`);
   ok(!calls[0].init.body.includes('sk-test-SECRET') && JSON.stringify(calls[0].init.headers).includes('sk-test-SECRET'), `${format}: key only in the header`);
-  ok(calls[0].init.redirect === 'error', `${format}: no redirects`);
+  ok(calls[0].init.redirect === 'manual', `${format}: never follow redirects on older Workers`);
   if (format === 'anthropic') ok(req.system[0].cache_control && req.messages[0].content[0].cache_control && !req.messages[0].content[1].cache_control, 'anthropic: rules and scene marked cacheable');
   else ok(req.response_format.type === 'json_object' && req.messages[0].role === 'system', 'openai: JSON mode, rules first');
 }
@@ -197,6 +197,11 @@ ok(err instanceof NarratorError && err.code === 'narrator_invalid' && err.usages
 const failing = createProviderNarrator({ format: 'anthropic', model: 'm', apiKey: 'k', pricing, fetchImpl: fakeFetch(() => new Response('{"error":"overloaded"}', { status: 529 })) });
 err = null; try { await failing.narrate({ ...ctx, resolution: {} }); } catch (e) { err = e; }
 ok(err?.code === 'narrator_failed', 'provider errors surface as narrator errors');
+// A redirect must fail without ever making a second request or forwarding the API key.
+calls.length = 0;
+const redirecting = createProviderNarrator({ format: 'openai', model: 'm', apiKey: 'k', pricing, fetchImpl: fakeFetch(() => new Response(null, { status: 307, headers: { Location: 'https://example.invalid/' } })) });
+err = null; try { await redirecting.interpret(ctx); } catch (e) { err = e; }
+ok(err?.code === 'narrator_failed' && calls.length === 1 && calls[0].init.redirect === 'manual', 'redirects fail closed without forwarding credentials');
 let threw = false; try { createProviderNarrator({ format: 'anthropic', model: 'm', apiKey: 'k' }); } catch { threw = true; }
 ok(threw, 'no prices, no provider');
 

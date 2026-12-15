@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: fix staging outbound fetch compatibility
+
+- Owner screenshot now confirms `google_exchange`. Cloudflare official docs (https://developers.cloudflare.com/workers/runtime-apis/request/) state redirect:error rejects before sending on compatibility dates before 2026-12-22 without fetch_redirect_error flag; staging uses 2026-05-15 without that flag. Replaced redirect:error with manual and existing fail-closed non-2xx guard in Google OAuth exchange and both model adapters; explicit form Content-Type for Google. No redirects followed, no access control or budget changes. Three isolated OAuth request/outcome checks passed. Narrator regression added for 307 response, CI and real login/model call remain unverified. This is a concrete compatibility defect, not proof of the only cause. No credentials need rotation for this change.
+
+
 ## 2026-12-15, Nova: detailed staging OAuth diagnosis
 
 - Owner screenshot confirms live narrator config and generic `failed` callback. Actual paid narration not verified. Added opt-in granular OAuth outcome codes for solo only, default Campaigns behavior unchanged: google_client, google_grant, google_exchange, google_identity, session_store. No provider response body or secret exposed; existing verified identity/nonce/PKCE/session checks unchanged. Five mocked provider outcome checks, five UI message checks and syntax passed. Full CI/live verification pending. Do not rotate new credentials unless evidence indicates client rejection; if so check matching client ID/secret copied without quotes. No changes to AI limits or access control.
