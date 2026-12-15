@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: Tales of the Isles promotion in the Atlas sidebar
+
+- Kafeii requested a prominent illustrated link immediately under Search the atlas, before Find your way. `index.html` contains bilingual links outside `#main-nav` so nav rebuilding does not remove them; `tales-promo.css?v=1` uses existing Goldwind art, gold border and responsive type. Language follows document.lang via CSS.
+- `tales-of-the-isles.html` is a public bilingual project preview, explicitly not a playable release. Absolute GitHub Pages links work from the static Atlas and the independent Campaigns host without changing its packaging. The alpha remains private and unlinked; no solo runtime, credentials or paid APIs added to main. Existing art unchanged. 14 source checks passed (placement, hrefs, language, styling, preview status, no private routes, script syntax); real browser/deployment QA pending due to local GitHub DNS failure. Future: switch CTA to authenticated solo host only after access control is verified.
+
+
 ## 2026-12-14, Flare: rumors that never showed; Emma's new ones
 
 - **Bug:** eleven pages kept their rumors as a `list`, and the page and the rumors wall read a Rumors section's `paragraphs` only, so none of them showed: `emma-lindholm`, `house-aldermere`, `the-ranking`, `bells-and-watches`, `cassius`, `ithrel-aldermere`, `isolde-aldermere`, `scrollwrights-guild`, `hill-beetle`, `blade-mantis`, `spore-wasp` (EN and ES). Moved to `paragraphs`, text unchanged. `tests/data-check.mjs` now fails on a Rumors section that holds a list.
