@@ -53,6 +53,9 @@ try{
  check(await ev("!!document.querySelector('#party details')"),'companion memories visible');
  await action('drop:gear:dagger');check(await ev("!document.querySelector('#inventory').textContent.includes('Plain dagger')"),'discard confirmed and applied');
  await action('buy:pl-6-1');check(await ev("document.querySelector('#inventory').textContent.includes('oilskin')"),'inventory shown');
+ await action('move:hunters-lodge');check(await ev("document.querySelector('#sceneArt').src.includes('hunters-citadel')"),'Lodge art');
+ if(await ev("!!document.querySelector('[data-action-id=\\\"meet:canon:emma-lindholm\\\"]:not(:disabled)')")){check(await ev("document.querySelector('#localPeople').textContent.includes('Emma Lindholm')"),'Emma local card');await action('meet:canon:emma-lindholm');check(await ev("document.querySelector('#speakerPortrait').src.includes('emma-lindholm')"),'Emma portrait')}
+ await action('move:sentinel-docks');
  // Travel availability may vary with the canonical calendar; test travel when allowed.
  if(await ev("!!document.querySelector('[data-action-id=\"travel:duskmire-haven:deck\"]:not(:disabled)')")){await action('travel:duskmire-haven:deck');check(await ev("document.querySelector('#place').textContent.includes('Duskmire')"),'travel rendered')}
  const savedPlace=await ev("document.querySelector('#place').textContent"),savedBits=await ev("document.querySelector('#bits').textContent");
