@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** connected narrator canon grounding by interior/exterior, public NPC portrayal and recent exchange retention; same isolated review branch as the continuity fix.
+
 - **Implemented in review branch — Nova:** hosted solo scene continuity, OOC input separation and present interlocutor focus; seven parser/prompt checks passed, full server and browser QA pending. No deployment or new canon.
 
 Claim a task before starting it (owner and **In progress**), commit and push. Kafeii approves anything that touches canon; Nova leads anything visual.
