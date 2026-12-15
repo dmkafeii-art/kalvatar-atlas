@@ -487,7 +487,7 @@ window.Adventurers = (() => {
   if(twistGenerated(x))return {kind:'generated'};
   if(x.origin==='official'&&x.entryId==='elowen-silverthorn')return {kind:'official',id:x.entryId};
   if(x.origin==='manual'&&twistOfficialElowen(x.name))return {kind:'official',id:'elowen-silverthorn'};
-  return {kind:'unknown'};
+  return {kind:twistNameKey(x.name).split(' ')[0]==='elowen'?'unverified':'unknown'};
  }
  function card() {
   const c = data.sidequests.cards, r = Math.random();
@@ -540,7 +540,7 @@ window.Adventurers = (() => {
  function savedCardHtml(x,action=''){
   const n=k=>x[k]==null?'—':h(x[k]);
   const identity=twistIdentity(x);
-  const identityHtml=identity.kind==='generated'?'<small class="twist-source">'+t('Generated Hunter · Not an Atlas character','Hunter generado · No es un personaje del Atlas')+'</small>':identity.kind==='official'&&canSee(identity.id)?'<small class="twist-source">'+t('Atlas character · Necromancer of Briarcrown','Personaje del Atlas · Nigromante de Corona de Zarzas')+'</small><a class="twist-source" href="#entry/'+h(identity.id)+'">'+t('Official entry','Entrada oficial')+'</a>':'';
+  const identityHtml=identity.kind==='generated'?'<small class="twist-source">'+t('Generated Hunter · Not an Atlas character','Hunter generado · No es un personaje del Atlas')+'</small>':identity.kind==='official'&&canSee(identity.id)?'<small class="twist-source">'+t('Atlas character · Necromancer of Briarcrown','Personaje del Atlas · Nigromante de Corona de Zarzas')+'</small><a class="twist-source" href="#entry/'+h(identity.id)+'">'+t('Official entry','Entrada oficial')+'</a>':identity.kind==='unverified'?'<small class="twist-source">'+t('Unverified identity','Identidad sin confirmar')+'</small>':'';
 
   return '<li class="adv-card adv-card-'+h(x.border)+'"><span class="adv-card-kind">'+h(borderLabel(x.border))+'</span><strong>'+h(x.name)+'</strong>'+identityHtml+'<span class="adv-card-line">'+h(x.line||'')+'</span>'+(x.bio?'<span class="adv-card-bio">'+h(x.bio)+'</span>':'')+'<span class="adv-card-stats">'+t('Steel','Acero')+' '+n('steel')+' · '+t('Wit','Ingenio')+' '+n('wit')+' · '+t('Luck','Suerte')+' '+n('luck')+'</span>'+action+'</li>';
  }
