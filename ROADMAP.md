@@ -126,4 +126,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova**: Alpha 01.5.2 contextual movement encounters; seven initial events plus basket spill follow-up, day/night/terrain filters, cooldown, no repeats per timeline, skill/equipment options, saved pending encounter. 128 simulated regression assertions passed; browser QA pending.
 
-- **In progress — Nova**: local RPG daily life patch, randomized starter pack, sex selection, discardable items, rations, clock and daily routines. Preserve old saves; no hosted AI activation.
+- **Implemented — Nova**: Alpha 01.6 A Living World (first daily-life pass): randomized starting possessions, sex selection, two-tap discard, food/rest status, rations, everyday actions, elapsed time and calendar. 156 simulated regression assertions pass; browser QA pending.
