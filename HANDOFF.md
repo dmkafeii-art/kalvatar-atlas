@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-14, Nova: immersive local RPG narrative 01.1
+
+- Kafeii requested richer, longer and more immersive adventure prose. Updated `tales-playtest.html` with a 218-word opening, distinct arrival and observation for six canonical Goldwind districts, quest/companion contextual details, expanded Oswin and Nell dialogue, distinct roll success/failure, merchant and voyage scenes, readable paragraphs and collapsible journal. Public Atlas summaries and allowlisted catalog grounded the locations; NPCs and incidental events remain save-local fiction. No new canon or artwork.
+- Existing rules, action identifiers, keywords, effects, currency, elapsed time, save key and v1 state untouched. 1,191 action simulations comparing old/new with fixed success/failure matched mechanics and options; new outcomes 78–203 words. Script syntax passes. Browser/deployment validation pending. Same revised HTML synchronized into `nova/solo-rpg:solo/playtest-local.html`; private server fixture not changed, use narrative pass as reference when authoring the connected alpha. No cost, no live AI.
+
+
 ## 2026-12-14, Nova: playable RPG link on the Atlas
 
 - Kafeii explicitly requested the independent local playtest be accessible via the Atlas. `tales-playtest.html` copies the tested `nova/solo-rpg:solo/playtest-local.html` (source blob `da4edcbd57130cd3e90eb3b1bc92a94e49975fe0`) with a back link to the project page. The static Spanish prototype requires no account/API and uses a separate browser-local save key. No private alpha server, lore projection, keys, or other solo code added to main.
