@@ -73,7 +73,7 @@ export function loadScenario(scenario, world) {
 const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
-  const sorted = [...list].sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
+  const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
   const out = [], perKind = {};
   for (const cap of [1, 2, Infinity]) for (const a of sorted) {
     if (out.length >= n) return out;
@@ -372,7 +372,7 @@ export function createEngine({ world, scenarios = [] }) {
       language: lang,
       turn: state.history.turns + 1,
       character: {
-        name: c.name, sex: c.sex || 'unspecified', ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
+        name: c.name, sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
         background: c.background === 'custom' ? c.customBackground : c.background, goal: c.goal, attributes: c.attributes, trained: c.trained,
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
       },
@@ -383,7 +383,7 @@ export function createEngine({ world, scenarios = [] }) {
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
-      affordances: offered.filter(a => a.available).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
+      affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
       recent: state.history.recent.slice(-4),
