@@ -28,6 +28,11 @@ function gate(message){show('gate');set('gateMessage',message)}
 function loginMessage(session, status){
  if(session.signedIn)return tr('Tu cuenta no tiene acceso a la alpha.','Your account has not been invited.');
  const messages={
+  google_client:tr('Google rechazó las credenciales del cliente (google_client). Comprueba que ambas pertenecen al mismo JSON nuevo y están copiadas completas, sin comillas.','Google rejected the client credentials (google_client). Check that both come from the same new JSON, copied in full without quotes.'),
+  google_grant:tr('Google rechazó el código de acceso (google_grant). Vuelve a iniciar sesión en una sola pestaña.','Google rejected the sign-in code (google_grant). Try signing in again in a single tab.'),
+  google_exchange:tr('No se pudo completar el intercambio con Google (google_exchange).','Could not complete the token exchange with Google (google_exchange).'),
+  google_identity:tr('No se pudo verificar la identidad de Google (google_identity).','Could not verify the Google identity (google_identity).'),
+  session_store:tr('Google confirmó tu identidad, pero no pudimos guardar la sesión (session_store).','Google verified your identity, but the session could not be saved (session_store).'),
   failed:tr('Google no pudo completar la sesión (failed). No vuelvas a crear credenciales todavía.','Google could not complete sign-in (failed). Do not recreate credentials yet.'),
   expired:tr('La sesión de inicio de Google expiró o no conservó la cookie (expired). Abre el RPG en Chrome y vuelve a intentarlo.','The Google sign-in session expired or lost its cookie (expired). Open the RPG in Chrome and try again.'),
   unavailable:tr('El inicio de sesión no está disponible (unavailable). Revisa la configuración del servidor.','Sign-in is unavailable (unavailable). Check the server configuration.'),
