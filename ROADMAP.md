@@ -111,3 +111,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: standalone Spanish RPG playtest published as `tales-playtest.html`, direct bilingual Atlas sidebar CTA and landing download. 13 source checks passed; live Pages verification pending. No server, paid API or private alpha publication.
 
 - **Implemented — Nova**: narrative playtest 01.1, expanded opening, six district arrival/observation scenes with quest/companion context, fuller dialogue, success/failure, voyage, collapsible journal. 1,191 simulated before/after action comparisons preserve mechanics. Browser/deployment QA pending.
+
+- **In progress — Nova**: local playable Alpha 01.2, branching district errands, companion conversation, work/rest/equipment, return travel and expanded Duskmire. Preserve existing saves and separate private backend.
