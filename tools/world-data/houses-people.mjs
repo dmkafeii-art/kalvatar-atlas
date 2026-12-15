@@ -37,6 +37,7 @@ export default {
       ['jasper', 'sibling', 'emmeline', 'emma-lindholm#s6.l3'],
       ['ithrel', 'sibling', 'emmeline', 'emma-lindholm#s6.l2'],
       ['isolde', 'sibling', 'emmeline', 'emma-lindholm#s6.l4'],
+      ['ingrid', 'parent', 'emmeline', 'emma-lindholm#s6.l1'],
       ['elowen', 'parent', 'ingrid', 's3.l6'],
       ['elowen', 'grandparent', 'emmeline', 's3.l6'],
     ],
