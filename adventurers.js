@@ -466,6 +466,29 @@ window.Adventurers = (() => {
  /* Side quests: a twist of Ranking cards, a patch to earn, a hook, and a curiosity. */
  const side = {twist: [], patch: null, hook: '', curio: '', pulled: 0};
  const stat = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+ // A generated Hunter is not an official Atlas character, even when the name resembles one.
+ const twistNameKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase();
+ function twistOfficialElowen(name){
+  return ['elowen silverthorn','elowen espinaplata'].includes(twistNameKey(name))?'elowen-silverthorn':null;
+ }
+ function twistGenerated(x){
+  if(x.origin==='generated')return true;
+  if(x.origin==='official'||x.origin==='manual')return false;
+  // Old saved cards have no origin field; only recognize the original generated-card shape.
+  return ['plain','copper'].includes(x.border)&&typeof x.bio==='string'&&!!x.bio&&/^(?:Bronze|Bronce|Silver|Plata)\s*·/i.test(x.line||'');
+ }
+ function twistGeneratedName(makeName,officialNames){
+  let name='';
+  for(let i=0;i<12;i++){name=makeName();if(!officialNames.has(twistNameKey(name)))return name}
+  return name; // bounded fallback remains explicitly marked as generated, never linked as canon
+ }
+ function twistIdentity(x){
+  if(twistGenerated(x))return {kind:'generated'};
+  if(x.origin==='official'&&x.entryId==='elowen-silverthorn')return {kind:'official',id:x.entryId};
+  if(x.origin==='manual'&&twistOfficialElowen(x.name))return {kind:'official',id:'elowen-silverthorn'};
+  return {kind:'unknown'};
+ }
  function card() {
   const c = data.sidequests.cards, r = Math.random();
   const stats = (lo, hi) => ({steel: stat(lo, hi), wit: stat(lo, hi), luck: stat(lo, hi)});
@@ -475,8 +498,10 @@ window.Adventurers = (() => {
   if(r < .17) return {border: 'copper', label: t('Copper-edged', 'Borde de cobre'), name: pick(c.companies), line: t('A company of the Ranking.', 'Una compañía del Ranking de Cazadores.'), ...stats(4, 8)};
   if(r < .23) return {border: 'copper', label: t('Copper-edged', 'Borde de cobre'), name: pick(c.deeds), line: t('A Great Deed.', 'Una Gran Hazaña.'), ...stats(3, 9)};
   if(r < .31) {const l = pick(c.lodges); return {border: 'plain', label: t('Plain', 'Sencilla'), name: l[0].toUpperCase() + l.slice(1), line: t('A Lodge card.', 'Carta de Logia.'), ...stats(2, 6)};}
-  const p = choosePeople(''), n = make(p, '', ''), silver = chance(.25);
-  return {border: silver ? 'copper' : 'plain', label: silver ? t('Copper-edged', 'Borde de cobre') : t('Plain', 'Sencilla'), name: n.name, line: `${silver ? t('Silver', 'Plata') + ' · ' + pick(c.branches) : t('Bronze', 'Bronce')} · ${pick(c.lodges)} · ${isEs() ? (data.folk.npc.peoples[p.id]?.es || p.name) : p.name.replace(/ \(.*\)$/, '')}`, bio: `${pick(c.known)}. ${pick(c.quirk)}`, ...stats(1, silver ? 7 : 6)};
+  const p = choosePeople(''), silver = chance(.25);
+  const officialNames=new Set(['elowen silverthorn','elowen espinaplata',...Object.values(atlasById()).filter(e=>e.category==='folk'&&canSee(e.id)).map(e=>twistNameKey(e.title))]);
+  const generatedName=twistGeneratedName(()=>make(p,'','').name,officialNames);
+  return {border: silver ? 'copper' : 'plain', label: silver ? t('Copper-edged', 'Borde de cobre') : t('Plain', 'Sencilla'), name: generatedName, origin:'generated', line: `${silver ? t('Silver', 'Plata') + ' · ' + pick(c.branches) : t('Bronze', 'Bronce')} · ${pick(c.lodges)} · ${isEs() ? (data.folk.npc.peoples[p.id]?.es || p.name) : p.name.replace(/ \(.*\)$/, '')}`, bio: `${pick(c.known)}. ${pick(c.quirk)}`, ...stats(1, silver ? 7 : 6)};
  }
 
  /* Saved Twist collection: independent capacity for individual cards and complete five-card packs. */
@@ -514,7 +539,10 @@ window.Adventurers = (() => {
  const borderLabel=border=>({plain:t('Plain','Sencilla'),copper:t('Copper-edged','Borde de cobre'),silver:t('Silver-edged','Borde de plata'),gilt:t('Gilt','Dorada'),silhouette:t('A silhouette','Una silueta')})[border]||'';
  function savedCardHtml(x,action=''){
   const n=k=>x[k]==null?'—':h(x[k]);
-  return '<li class="adv-card adv-card-'+h(x.border)+'"><span class="adv-card-kind">'+h(borderLabel(x.border))+'</span><strong>'+h(x.name)+'</strong><span class="adv-card-line">'+h(x.line||'')+'</span>'+(x.bio?'<span class="adv-card-bio">'+h(x.bio)+'</span>':'')+'<span class="adv-card-stats">'+t('Steel','Acero')+' '+n('steel')+' · '+t('Wit','Ingenio')+' '+n('wit')+' · '+t('Luck','Suerte')+' '+n('luck')+'</span>'+action+'</li>';
+  const identity=twistIdentity(x);
+  const identityHtml=identity.kind==='generated'?'<small class="twist-source">'+t('Generated Hunter · Not an Atlas character','Hunter generado · No es un personaje del Atlas')+'</small>':identity.kind==='official'&&canSee(identity.id)?'<small class="twist-source">'+t('Atlas character · Necromancer of Briarcrown','Personaje del Atlas · Nigromante de Corona de Zarzas')+'</small><a class="twist-source" href="#entry/'+h(identity.id)+'">'+t('Official entry','Entrada oficial')+'</a>':'';
+
+  return '<li class="adv-card adv-card-'+h(x.border)+'"><span class="adv-card-kind">'+h(borderLabel(x.border))+'</span><strong>'+h(x.name)+'</strong>'+identityHtml+'<span class="adv-card-line">'+h(x.line||'')+'</span>'+(x.bio?'<span class="adv-card-bio">'+h(x.bio)+'</span>':'')+'<span class="adv-card-stats">'+t('Steel','Acero')+' '+n('steel')+' · '+t('Wit','Ingenio')+' '+n('wit')+' · '+t('Luck','Suerte')+' '+n('luck')+'</span>'+action+'</li>';
  }
  let twistPackId='',twistCollectionOpen=false;
  function twistHtml() {
@@ -528,7 +556,7 @@ window.Adventurers = (() => {
   let c;try{c=twistLoad()}catch{return '<p class="adv-note">'+t('Collection storage could not be read. Your saved data has not been overwritten.','No se pudo leer la colección. No se han sobrescrito tus datos.')+'</p>'}
   const manual=t('Added manually','Añadida manualmente'),opened=t('Opened in a twist','Abierta en un sobre');
   const remove=(kind,id)=>'<button type="button" class="twist-save-card" data-twist-remove="'+kind+'" data-twist-id="'+h(id)+'">'+t('Remove','Retirar')+'</button>';
-  const cdata=data.sidequests.cards,names=[cdata.face[0],...cdata.famous.map(x=>x[0]),...cdata.companies,...cdata.lodges,...cdata.deeds];
+  const cdata=data.sidequests.cards,names=[cdata.face[0],...cdata.famous.map(x=>x[0]),...cdata.companies,...cdata.lodges,...cdata.deeds,...(canSee('elowen-silverthorn')?[t('Elowen Silverthorn','Elowen Espinaplata')]:[])];
   return '<div class="twist-capacity"><strong>'+c.singles.length+' / '+TWIST_MAX+' '+t('individual cards','cartas individuales')+'</strong><strong>'+c.bulks.length+' / '+BULK_MAX+' '+t('bulks','bulks')+'</strong></div><p class="adv-note">'+t('Saved on this browser. Individual cards and complete five-card twists have separate limits.','Guardadas en este navegador. Las cartas individuales y los sobres completos de cinco cartas tienen límites separados.')+'</p><h3>'+t('Individual cards','Cartas individuales')+'</h3>'+
     (c.singles.length?'<ol class="adv-cards">'+c.singles.map(v=>savedCardHtml(v.card,'<small class="twist-source">'+(v.source==='manual'?manual:opened)+'</small>'+remove('single',v.id))).join('')+'</ol>':'<p class="adv-note">'+t('No individual cards saved yet.','Todavía no hay cartas individuales guardadas.')+'</p>')+
     '<h3>'+t('Saved bulks','Bulks guardados')+'</h3>'+
@@ -581,7 +609,8 @@ window.Adventurers = (() => {
    const form=new FormData(e.target),name=String(form.get('name')||'').trim(),border=String(form.get('border')),c=data.sidequests.cards;
    const named=[c.face,...c.famous].find(x=>x[0].toLowerCase()===name.toLowerCase()||(x===c.face&&name.toLowerCase()==='lactinius'));
    const values=Object.fromEntries(['steel','wit','luck'].map(k=>[k,form.get(k)===''?null:Number(form.get(k))]));
-   const x={name:named?.[0]||name,border,line:named?named[1]+'.':'',bio:named?c.bios[named[0]]||'':'',...values};
+   const entryId=twistOfficialElowen(name);const official=entryId&&canSee(entryId);
+   const x={name:official?titleOf(entryId):named?.[0]||name,border,line:official?t('Necromancer of Briarcrown.','Nigromante de Corona de Zarzas.'):named?named[1]+'.':'',bio:named?c.bios[named[0]]||'':'',origin:official?'official':'manual',...(official?{entryId}:{}),...values};
    const result=twistSave('single',{id:twistID(),source:'manual',card:x});
    if(result!=='saved'){const next=$('#sq-manual');if(next)for(const key of ['name','border','steel','wit','luck'])next.elements.namedItem(key).value=String(form.get(key)??'')}
   });
