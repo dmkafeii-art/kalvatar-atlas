@@ -49709,8 +49709,8 @@
    "los Sin Pintar",
    "Aelthen de Escarcha"
   ],
-  "subtitle": "Los cazadores pintados del hielo, que copian lo que temen",
-  "summary": "Los Elfos de la Escarcha son los elfos del hielo del extremo sur: cazadores, pastores y saqueadores que se pintan la cara como la calavera del Hambre Blanca antes de una incursión. Guardan la ley del huésped más dura de las islas y no recuerdan nada de dónde vinieron.",
+  "subtitle": "El pueblo del hielo austral, que aprendió a vivir junto al Hambre",
+  "summary": "Los Elfos de la Escarcha son cazadores, pastores y pescadores del hielo austral. Algunos saquean la costa con la pintura de calavera del Hambre Blanca; comparten una tradición de hospitalidad rigurosa y relatos que comienzan en el hielo.",
   "epigraph": {
    "quote": "Nos pintamos el Hambre en la cara para que nos mire y se vea a sí misma, y se vaya a comer a otro.",
    "by": "Drasna, una jefa de guerra del interior"
@@ -49749,15 +49749,15 @@
    {
     "title": "Quiénes son",
     "paragraphs": [
-     "Los [[Elfos de la Escarcha|Frost Elves]] viven donde nadie más puede: en el hielo del interior de la Extensión, detrás de la costa ballenera, en salones de hueso, cuero y nieve apisonada. Cazan, pastorean y pescan durante la [[Larga Noche|Long Night]], y en un año flaco bajan a la costa pintados.",
-     "Son altos, de trenzas negras y tatuados con nudos severos. Visten pieles blancas y hueso tallado, llevan un hacha grande y una calavera de animal en la cadera. A otros elfos les cuesta mirarlos, y solo lo dicen cuando no hay ninguno presente."
+     "Los [[Elfos de la Escarcha|Frost Elves]] habitan el interior de la Extensión Helada, más allá de la costa ballenera, en salones construidos con huesos, pieles y nieve apisonada. La caza, el pastoreo y la pesca los sostienen durante la [[Larga Noche|Long Night]]. En años de escasez, algunas bandas de guerra bajan a la costa con la Pintura de Calavera.",
+     "Su indumentaria tradicional incluye pieles blancas, hueso tallado y trofeos hechos con cráneos de animales. La estatura elevada, las trenzas negras y los tatuajes de nudos angulosos son rasgos reconocibles, y la gran hacha se asocia con sus bandas de guerra. Esta imagen puede inquietar a otros elfos, aunque no todos los Elfos de la Escarcha son saqueadores ni visten para la batalla."
     ]
    },
    {
     "title": "El Hambre",
     "paragraphs": [
-     "Todo lo que vive en el hielo vive junto a Vukharr, el Hambre Blanca, el [[Señor Salvaje|Savage Lord]] que come y nunca se llena. Los Elfos de la Escarcha le temen más que nadie, y convirtieron ese miedo en una manera de vivir. Lo copian. Un pueblo al que dejaron en el hielo sin nada, dicen, aprende de lo único que hay ahí que nunca pasa hambre.",
-     "Algunas bandas fueron más lejos y casi lo adoran. La costa las llama el [[Hambre Pintada|Painted Hunger]]."
+     "Todo cuanto vive en el hielo lo hace a la sombra de Vukharr, el Hambre Blanca, el [[Señor Salvaje|Savage Lord]] que devora sin saciarse jamás. Muchas bandas de los Elfos de la Escarcha han convertido el temor que les inspira en una forma de sobrevivir: imitan a la criatura en vez de rendirse ante ella. Un pueblo abandonado en el hielo sin nada, dicen, aprende de lo único que allí nunca pasa hambre.",
+     "Algunas bandas han ido más lejos y rozan la adoración de Vukharr. En la costa las llaman el [[Hambre Pintada|Painted Hunger]]. Otras rechazan por completo la Pintura de Calavera."
     ]
    },
    {
@@ -49771,19 +49771,19 @@
      "rows": [
       [
        "Las bandas de guerra",
-       "Casi todos los Elfos de la Escarcha. [[Cazadores|Hunters]] y pastores del interior que saquean la costa en los años flacos y comercian con ella en los gordos. Cada una sigue a un jefe de guerra y tiene su propio salón."
+       "La mayoría pertenece a bandas de cazadores y pastores del interior, cada una con su propio salón y jefe de guerra. Pueden saquear la costa en años de escasez y comerciar con ella en tiempos de abundancia."
       ],
       [
        "El Hambre Pintada",
-       "Las bandas de guerra que llegaron más lejos hacia Vukharr. No comercian, saquean también en los años gordos y casi adoran al Hambre Blanca. Todos los pueblos de la costa conocen su pintura."
+       "Las bandas de guerra que más lejos han llevado la imitación de Vukharr. No comercian, saquean incluso en años de abundancia y rozan la adoración del Hambre Blanca. Todos los pueblos de la costa reconocen su pintura."
       ],
       [
        "Los [[Sin Pintar|Unpainted]]",
-       "Unas pocas bandas que rechazaron del todo la [[Pintura de Calavera|Skull-Paint]], guiadas por Khelvi [[Trenzaplata|Silverbraid]]. Se fueron al hielo del extremo sur, más allá de los últimos postes, y no explican qué hacen allá."
+       "Unas pocas bandas que rechazaron por completo la [[Pintura de Calavera|Skull-Paint]], guiadas por Khelvi [[Trenzaplata|Silverbraid]]. Se retiraron al hielo del extremo sur, más allá de los últimos puestos, y no explican qué hacen allí."
       ],
       [
        "Los sin salón",
-       "Desterrados y errantes, echados por una venganza de sangre o por elección. Algunos se contratan como guías y balleneros. Unos pocos se hacen Cazadores."
+       "Desterrados y errantes, alejados de sus salones por una venganza de sangre o por voluntad propia. Algunos se emplean como guías o balleneros. Unos pocos se incorporan a los [[Cazadores|Hunters]]."
       ]
      ],
      "caption": "Los Elfos de la Escarcha, como los clasifica la costa"
@@ -49793,21 +49793,21 @@
     "title": "Costumbres del hielo",
     "paragraphs": [],
     "list": [
-     "La Pintura de Calavera. Antes de una incursión, una banda de guerra se pinta la cara como la calavera del Hambre Blanca. Es a la vez una advertencia, una oración y ropa de batalla.",
+     "La Pintura de Calavera. Antes de una incursión, las bandas que conservan esta costumbre se pintan el rostro con la calavera del Hambre Blanca. Es a la vez una advertencia, una oración y un distintivo de guerra.",
      "La pintura solo sale en el mar. Un saqueador que todavía está pintado todavía está saqueando, y no puede entrar a un salón, comer en una mesa ni tocar a un niño.",
-     "La lámpara encendida. La lámpara nunca se apaga en un salón de la Escarcha. A un extraño que llega a ella se le dan grasa y fuego sin preguntas, aunque sea un enemigo, aunque haya una venganza de por medio. Echar a alguien al frío es un asesinato.",
-     "La parte del extraño. El primer corte de una presa se aparta para el que no tiene nada. Nadie pregunta quién se lo lleva.",
+     "La lámpara encendida. La lámpara nunca se apaga en un salón de la Escarcha. A quien llega hasta ella se le ofrece grasa y fuego sin preguntas, incluso a un enemigo de sangre. Arrojar a alguien al frío equivale a asesinarlo. Esta protección obliga al salón; un saqueador pintado debe quitarse la pintura antes de entrar.",
+     "La parte del extraño. El primer corte de una presa se reserva para quien no tiene nada. Nadie pregunta quién se lo lleva.",
      "La [[Bóveda Auroral|Auroral Vault]]. A sus luces las llaman el sueño de Vukharr, y ninguna banda saquea debajo de ellas.",
-     "El trofeo. Cada cazador lleva en la cadera la calavera de su primera presa. Quitársela a un elfo vivo es empezar una venganza que dura más que los dos.",
+     "El trofeo. Cada cazador lleva en la cadera el cráneo de su primera presa. Arrebatarle ese trofeo a un elfo vivo es iniciar una venganza de sangre que perdurará más allá de ambos.",
      "El destierro. Su justicia es la venganza de sangre y el destierro, y en el hielo el destierro es una muerte más lenta."
     ]
    },
    {
     "title": "De dónde vinieron",
     "paragraphs": [
-     "Los Elfos de la Escarcha no tienen ninguna historia de su propio comienzo. Sus relatos empiezan en el hielo, ya con frío, ya con hambre. No guardan ningún dios de los elfos y no parece que lo extrañen.",
-     "Los feéricos lo cuentan distinto. Dicen que los Elfos de la Escarcha fueron alguna vez del Invierno, y que el Invierno echó a sus antepasados del [[Feérico|Faewild]] después de la [[Guerra Orka|Orka War]]. Ningún feérico dice más que eso, y un [[Elfo de la Escarcha|Frost Elf]] al que se lo cuentan se encoge de hombros. Fue hace mucho, y no hizo más tibio el hielo.",
-     "Su canción más vieja habla de una gran lechuza blanca que puso un solo huevo y lo escondió. Ningún Elfo de la Escarcha sabe decir qué quiere decir. Todas las bandas la cantan igual."
+     "Los Elfos de la Escarcha no conservan un relato de sus propios orígenes. Sus historias comienzan en el hielo, ya con frío, ya con hambre. Sus tradiciones han dejado atrás el culto a un dios patrono de los elfos.",
+     "Los feéricos cuentan otra historia. Dicen que los antepasados de los Elfos de la Escarcha pertenecieron al Invierno y que su primer rey los expulsó del [[Feérico|Faewild]] después de la [[Guerra Orka|Orka War]]. Sus descendientes ya no recuerdan aquel origen. Fue hace mucho tiempo, y conocerlo no hace que el hielo sea menos frío.",
+     "Su canción más antigua habla de una gran lechuza blanca que puso un solo huevo y lo escondió. Su significado se ha perdido, pero todas las bandas la cantan del mismo modo."
     ]
    },
    {
@@ -49815,18 +49815,18 @@
     "paragraphs": [],
     "list": [
      "Los balleneros de [[Bastión de Escarcha|Frosthold]] comercian y pelean con ellos desde antes de la Carta, muchas veces en la misma temporada.",
-     "La Casa [[Kaldmarca|Kaldmark]] guarda la marca contra las bandas de guerra, y se ha casado con dos de ellas.",
+     "La Casa [[Kaldmarca|Kaldmark]] defiende la marca fronteriza de las bandas de guerra y ha establecido vínculos matrimoniales con dos de ellas.",
      "[[Albion Tempestad|Albion Tempest]], el [[Cazador de Oro|Gold Hunter]] y Primer Oficial de la *[[Marea Carmesí|Crimson Tide]]*, es un Elfo de la Escarcha de la Extensión. Sirve, dice, para cambiar cómo ven las islas a su pueblo.",
-     "Un guía Elfo de la Escarcha es el mejor que se puede contratar en el hielo, y te deja en el momento en que rompes la ley del huésped."
+     "Los guías de la Escarcha figuran entre los mejores que se pueden contratar en el hielo. Un guía puede abandonar a quien quebrante la ley del huésped."
     ]
    },
    {
     "title": "Jugar con un Elfo de la Escarcha",
     "paragraphs": [],
     "list": [
-     "Decide de qué banda vienes, y si la dejaste pintado, sin pintar o desterrado.",
-     "Nunca has tenido tanto calor como para dejar de notarlo. El resto de las islas se siente como un aliento contenido.",
-     "Le debes grasa y fuego a cualquiera que llegue a tu lámpara. Eso incluye a la gente que juraste matar.",
+     "Decide de qué banda procedes y si conservaste la Pintura de Calavera, la rechazaste o abandonaste tu salón como desterrado.",
+     "Piensa en cómo el frío de tu tierra natal ha moldeado tus hábitos y cómo experimentas el calor del resto de las islas.",
+     "La ley del huésped te exige ofrecer grasa y fuego a quien llegue a tu lámpara, incluso si es alguien a quien juraste matar. Decide qué significa para tu personaje ese deber.",
      "En el nivel 4 un Elfo de la Escarcha puede tomar la dote de linaje [[Cazador de la Escarcha|Rime-Hunter]]."
     ]
    },
@@ -49834,9 +49834,9 @@
     "title": "Ganchos de aventura",
     "paragraphs": [],
     "list": [
-     "Una banda de guerra bajó a un pueblo ballenero sin pintar y pidió refugio, con educación. No quieren decir de qué.",
+     "Una banda de guerra llega sin pintura a un pueblo ballenero y pide refugio con cortesía. Se niega a decir de qué huye.",
      "Un desterrado quiere volver a casa. El precio de terminar una venganza es una calavera que su familia perdió hace cuarenta años, y está colgada en una taberna de [[Puerto Varan|Varan Port]].",
-     "Un saqueador llegó a la lámpara de un salón antes que la gente que lo cazaba. El salón tiene que darle de comer, y los cazadores acampan afuera.",
+     "Un saqueador ha alcanzado la lámpara de un salón antes que sus perseguidores. El salón debe alimentarlo, mientras quienes lo persiguen acampan afuera.",
      "Tres bandas que nunca se han visto están cantando una estrofa nueva de la canción de la lechuza."
     ]
    },
@@ -49845,7 +49845,7 @@
     "paragraphs": [],
     "list": [
      "Ninguna banda de guerra de los Elfos de la Escarcha ha saqueado nunca bajo las luces de la Bóveda Auroral.",
-     "El Aelthen de Escarcha tiene once palabras para el hambre y una para estar lleno, y la de estar lleno es un insulto.",
+     "El Aelthen de Escarcha tiene once palabras para el hambre y una para estar saciado; esta última se usa como insulto.",
      "La pintura es ceniza, grasa y hueso molido. Ponérsela lleva una hora, y quitársela, una caminata hasta el mar."
     ]
    },
@@ -49854,7 +49854,7 @@
     "paragraphs": [
      "“El Hambre Pintada atacó la marca de Kaldmarca llevando el sello de una casa de aceite de Bastión de Escarcha. La Hermandad dice que es falso. Los Kaldmarca dicen que no.” (un jinete de la marca)",
      "“Hay un cazador viejo en uno de los salones hondos que nunca se ha pintado. Ya era viejo cuando sus abuelas eran niñas. A él le dan de comer primero.” (un guía Elfo de la Escarcha, después de la tercera copa)",
-     "“Dejaron de saquear cerca de la Bóveda del todo. Dicen que el Hambre está soñando con algo nuevo.” (un ballenero de Bastión de Escarcha)",
+     "“Han dejado de saquear incluso en las cercanías de la Bóveda. Dicen que el Hambre está soñando con algo nuevo.” (un ballenero de Bastión de Escarcha)",
      "“Los caballeros del Verano no quieren pelear con ellos. Con cualquier otro saqueador, encantados. Pregúntale a uno por qué y te cambia el tema a su espada.” (un kalashtar de Bastión del Sol)"
     ]
    },
