@@ -19,6 +19,17 @@ const ctxOf = async (state, action) => E.contextFor(state, action, E.affordances
 const ctx = await ctxOf(baseState(), { type: 'free', text: 'look' });
 const craftPrompt = buildPrompt('narrate', ctx);
 const craftInterpret = buildPrompt('interpret', ctx);
+for (const [language, text] of [['en', 'Hola, ¿cómo estás?'], ['es', 'Hello, how are you?'], ['en', 'OOC: ¿por qué?'], ['es', 'OOC: why?']]) {
+  const action = { type: 'free', text };
+  const cross = { ...ctx, language, action, input: splitPlayerInput(text) };
+  for (const kind of ['interpret', 'narrate']) {
+    const p = buildPrompt(kind, cross);
+    ok(JSON.parse(p.scene).scene.language === language && p.system.includes('follow scene.language (en/es), never input/history language'), kind+' uses configured language despite opposite-language input');
+    const input = JSON.parse(p.turn).state.player_action;
+    ok(cross.input.oocOnly ? input.out_of_character[0] === cross.input.outOfCharacter[0] : input.text === text, kind+' retains original player text');
+  }
+}
+
 ok(craftPrompt.system.length <= BUDGET.narrate.system, 'fiction craft stays inside existing narrator system budget');
 ok(craftPrompt.system.includes('subtext via gestures') && craftPrompt.system.includes('Heavy moments: simple lines, one detail') && craftPrompt.system.includes('Quiet endings allowed'), 'narrator has restraint and subtext guidance');
 ok(craftPrompt.system.includes('no invented clues or player words, feelings, decisions or acts') && craftPrompt.system.includes('NPCs have own motives/limits'), 'craft preserves agency and NPC autonomy');
