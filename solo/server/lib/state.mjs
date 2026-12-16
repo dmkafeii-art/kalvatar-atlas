@@ -1,7 +1,7 @@
 // Versioned save state for Kalvatar: Tales of the Isles.
 // A save is two JSON documents: `state` (everything the player may see) and `secret` (server only: the dice seed
 // and the hidden truths of save-local scenes). Nothing in either is ever written back to the Atlas.
-import { createCharacter, normalizeNarrative } from '../../character.mjs';
+import { createCharacter, normalizeNarrative, ancestryAptitudes, effectiveAttributes, homelandOptions } from '../../character.mjs';
 import { RULES_VERSION, ATTRIBUTES } from '../../rules.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
@@ -55,17 +55,20 @@ export function starterInventory(random = Math.random) {
 export function newState({ characterInput, preferences, origin = {}, start, language, epoch, worldVersion, world }) {
   const character = createCharacter(characterInput);
   const homeland = origin.homeland ?? null, faith = origin.faith ?? null, people = origin.people ?? null;
-  if (homeland !== null && !world.lore.homelands.some(h => h.id === homeland)) fail('unknown homeland');
+  if (homeland !== null && !homelandOptions(world.lore).some(h => h.id === homeland)) fail('unknown homeland');
   if (faith !== null && world.entry(faith)?.category !== 'gods') fail('unknown faith');
   if (people !== null && !world.lore.peoples.some(p => p.id === people && p.playable)) fail('unknown people');
-  const max = DRAFT.maxHealth(character.attributes);
+  const aptitude = origin.aptitude ?? ancestryAptitudes(people)[0];
+  if (!ancestryAptitudes(people).includes(aptitude)) fail('invalid lineage aptitude');
+  const withOrigin = { ...character, origin: { people, homeland, faith }, aptitude };
+  const max = DRAFT.maxHealth(effectiveAttributes(withOrigin));
   return {
     schemaVersion: STATE_SCHEMA_VERSION,
     worldVersion,
     rulesVersion: RULES_VERSION,
     language: language === 'es' ? 'es' : 'en',
     status: 'active',
-    character: { ...character, origin: { people, homeland, faith } },
+    character: withOrigin,
     preferences: normalizeNarrative(preferences),
     health: { current: max, max, conditions: [] },
     purse: { bits: DRAFT.startingPurseBits },
@@ -96,6 +99,12 @@ export function validateState(state, world) {
   const derived = createCharacter(state.character); // re-validates every character field
   if (JSON.stringify(derived.trained) !== JSON.stringify(state.character.trained)) fail('training does not match the profession');
   if (!ATTRIBUTES.every(a => Number.isInteger(state.character.attributes[a]))) fail('attributes');
+  if (state.character.aptitude != null) {
+    const origin = state.character.origin;
+    if (!origin || (origin.people != null && !world.lore.peoples.some(p => p.id === origin.people && p.playable))) fail('lineage aptitude origin');
+    if (origin.homeland != null && !homelandOptions(world.lore).some(h => h.id === origin.homeland)) fail('homeland');
+    effectiveAttributes(state.character);
+  }
   const h = state.health;
   if (!isInt(h?.max, 1, 999) || !isInt(h.current, 0, h.max) || !Array.isArray(h.conditions) || h.conditions.length > LIMITS.conditions || !h.conditions.every(c => DRAFT.conditions.includes(c))) fail('health');
   if (!isInt(state.purse?.bits, 0, LIMITS.bits)) fail('purse');
