@@ -10,10 +10,13 @@ const counter = makeCounter(), ok = counter.assert;
 const root = new URL('../../', import.meta.url);
 const walk = dir => readdirSync(dir).flatMap(n => { const p = new URL(n, dir); return statSync(p).isDirectory() ? walk(new URL(n + '/', dir)).map(x => n + '/' + x) : [n]; });
 const client = walk(new URL('.solo-build/client/', root));
-const ALLOWED = [/^index\.html$/, /^_headers$/, /^ui\/alpha\.(css|mjs)$/, /^rules\.mjs$/, /^character\.mjs$/, /^data\/catalog\.public\.json$/, /^assets\/fonts\/[a-z0-9-]+\.woff2?$/, /^assets\/scenes\/[a-z0-9-]+-(480|960)\.webp$/];
+const ALLOWED = [/^index\.html$/, /^_headers$/, /^ui\/alpha\.(css|mjs)$/, /^ui\/soundtrack\.mjs$/, /^soundtrack-data\.js$/, /^assets\/soundtrack\/[a-z0-9-]+\.mp3$/, /^rules\.mjs$/, /^character\.mjs$/, /^data\/catalog\.public\.json$/, /^assets\/fonts\/[a-z0-9-]+\.woff2?$/, /^assets\/scenes\/[a-z0-9-]+-(480|960)\.webp$/];
 const strays = client.filter(f => !ALLOWED.some(re => re.test(f))&&!LIVING_ASSETS.includes(f));
 ok(strays.length === 0, `only allowlisted files in the client (${strays.join(', ')})`);
-ok(client.length < 60, `small client (${client.length} files)`);
+ok(client.filter(f=>!f.startsWith('assets/soundtrack/')&&f!=='soundtrack-data.js'&&f!=='ui/soundtrack.mjs').length < 60, `small client (${client.length} files)`);
+const manifest=readFileSync(new URL('soundtrack-data.js',root),'utf8');
+const approved=JSON.parse(manifest.slice(manifest.indexOf('['),manifest.lastIndexOf(']')+1));
+ok(approved.every(t=>client.includes(t.src))&&client.filter(f=>f.startsWith('assets/soundtrack/')).every(f=>approved.some(t=>t.src===f)), 'only approved soundtrack recordings packaged');
 const starts = new Set(catalog().starts.flatMap(s => [s.image?.src, s.image?.thumb]).filter(Boolean));
 ok(client.filter(f => f.startsWith('assets/scenes/')).every(f => starts.has(f)||LIVING_ASSETS.includes(f)), 'scene art is published start or allowlisted venue art');
 
@@ -27,7 +30,7 @@ ok(!/\bsk-[A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN [A-Z ]*PRIVATE KEY/
 const catalogText = texts.find(([f]) => f === 'data/catalog.public.json')[1];
 ok(catalogText === readFileSync(new URL('solo/data/catalog.public.json', root), 'utf8'), 'the catalog served is the committed public catalog');
 const imports = [...texts.filter(([f]) => f.endsWith('.mjs')).map(([, t]) => t).join('\n').matchAll(/import[^'"]*['"]([^'"]+)['"]/g)].map(m => m[1]);
-ok(imports.every(p => /^\/(rules|character)\.mjs(\?v=\d+)?$|^\.\/rules\.mjs(\?v=\d+)?$/.test(p)), `browser modules import only the shared rules (${imports.join(', ')})`);
+ok(imports.every(p => /^\/ui\/soundtrack\.mjs(\?v=\d+)?$/.test(p)||/^\/(rules|character)\.mjs(\?v=\d+)?$|^\.\/rules\.mjs(\?v=\d+)?$/.test(p)), `browser modules import only the shared rules (${imports.join(', ')})`);
 const ui = texts.find(([f]) => f === 'ui/alpha.mjs')[1];
 ok(!/innerHTML\s*=|insertAdjacentHTML|outerHTML\s*=|document\.write|eval\(|new Function/.test(ui), 'the client never writes HTML from strings or evaluates code');
 const fetches = [...ui.matchAll(/fetch\(\s*([^,)]+)/g)].map(m => m[1].trim());
