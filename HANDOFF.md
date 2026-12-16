@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-16, Nova: official Kalvatar portal
+
+- Standalone `portal/index.html`, `portal/build.mjs`, `portal/README.md` added to main. English/Spanish gateway to the Atlas (`https://atlas.kalvatar.com/`), hosted RPG (`https://play.kalvatar.com/`, private alpha) and existing Campaigns host. Reuses approved harbor/Goldwind/departure/companions art, Cormorant and two unchanged original OST tracks; audio is opt-in. Build produces `portal-dist/` with ten allowlisted media/license files only, no Atlas data, API, auth or private records. Local full build, links, copy parity, media references and JS syntax passed; both MP3 hashes match the manifest. Desktop/mobile browser QA, hosted preview and apex attachment pending. Do not touch Atlas or RPG DNS/auth in the portal release. Cloudflare Pages deployment settings in `portal/README.md`.
+
 ## 2026-12-16, Nova: official RPG URL
 
 - Owner confirmed `https://play.kalvatar.com/` loads, Google login works and an existing character is present after Cloudflare deployment 249a1e0d. Two bilingual sidebar links and four bilingual landing CTAs updated to the verified custom domain. Offline links, invite notices, gameplay and server configuration unchanged. Six exact URL substitutions checked; browser/Pages rollout and additional tester accounts not verified from connector runtime. Campaigns hosting and Atlas HTTPS enforcement remain separate checks. Do not restore the old workers.dev links without coordinating a rollback.
