@@ -200,8 +200,8 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     for (const n of npcsHere(state)) {
-      if(!n.saveLocal&&!n.met)add({id:'meet:'+n.id,kind:'talk',npc:n.id,label:{en:'Introduce yourself to '+n.name.en,es:'Preséntate a '+n.name.es},minutes:5,outcome:{text:{en:'You introduce yourself to '+n.name.en+'. '+n.role.en+'.',es:'Te presentas a '+n.name.es+'. '+n.role.es+'.'},effects:[{type:'meet',npc:n.id},{type:'discover',ref:n.entry+'#/summary',kind:'atlas'}]}});
-      if (n.status !== 'companion' && n.met) add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 10, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
+      if(!n.met)add({id:'meet:'+n.id,kind:'talk',npc:n.id,label:{en:'Speak with '+(n.saveLocal?n.role.en:n.name.en),es:'Habla con '+(n.saveLocal?n.role.es:n.name.es)},minutes:2,outcome:{text:{en:n.name.en+' is '+n.role.en+' and is now known to you.',es:n.name.es+' es '+n.role.es+' y ahora le conoces.'},effects:[{type:'meet',npc:n.id},...(!n.saveLocal?[{type:'discover',ref:n.entry+'#/summary',kind:'atlas'}]:[])]}});
+      if (n.met || n.status === 'companion') add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 2, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
       const def = scenario?.npcIndex.get(n.id);
       if (def?.recruitable && n.met && n.status === 'present') {
         const need = def.recruitTrust ?? DRAFT.recruitTrust;
@@ -429,7 +429,7 @@ export function createEngine({ world, scenarios = [] }) {
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
       clock: clockOf(state),
       npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:npcIdentity(n,lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
-      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang),identity:npcIdentity(n,lang)}:{}) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang),identity:npcIdentity(n,lang)}:{}) })),
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
@@ -499,6 +499,15 @@ export function createEngine({ world, scenarios = [] }) {
     } else {
       if (state.status === 'defeated') { selected = offered[0]; }
       else {
+        // Conservative fast path for a pure greeting, never for an ambiguous or consequential request.
+        const plain=ctx.input.inCharacter.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+        const greeting=/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(plain);
+        const candidates=offered.filter(a=>a.available&&a.kind==='talk'&&/^(talk|meet):/.test(a.id));
+        const target=candidates.find(a=>a.npc===ctx.conversation.focus?.id)||(candidates.length===1?candidates[0]:null);
+        if(greeting&&target&&!ctx.input.outOfCharacter.length){
+          selected=target;
+          record.interpretation={affordance:target.id,intent:ctx.input.inCharacter,check:null,source:'local-greeting'};
+        }else{
         const res = await narrator.interpret(ctx);
         record.calls.push(res.usage);
         const v = validateInterpretation(res.proposal, ctx);
@@ -510,6 +519,7 @@ export function createEngine({ world, scenarios = [] }) {
           if (!selected) record.rejected.push({ stage: 'interpret', why: 'affordance not available: ' + v.value.affordance });
         }
         if (!selected && v.value.check) narratorCheck = v.value.check;
+        }
       }
     }
 
@@ -562,6 +572,7 @@ export function createEngine({ world, scenarios = [] }) {
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
     syncLiving(world,next,clockOf(next));
+    if(selected?.kind==='talk'&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     // Narrate the decided result.
     const after = affordances(next);
     const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [] });
@@ -610,7 +621,7 @@ export function createEngine({ world, scenarios = [] }) {
       next.history.focus = canFocus(spoken) ? spoken : canFocus(addressed) ? addressed : !moved && canFocus(previous) ? previous : null;
     }
     if (restoring) next.history.lastExchange = null;
-    else if (!oocOnly) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: (selected ? textOf(selected.label, lang) : ctx.input.inCharacter).slice(0, 220), reply: nv.value.narration.slice(0, 360) };
+    else if (!oocOnly) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: (action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'').slice(0,220), reply: nv.value.narration.slice(0, 360) };
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120));
     next.history.turns = turn;
     next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
