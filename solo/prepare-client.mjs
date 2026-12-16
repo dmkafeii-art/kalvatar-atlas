@@ -7,11 +7,15 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const out=join(root,'.solo-build','client');
 const catalog=JSON.parse(readFileSync(join(root,'solo/data/catalog.public.json'),'utf8'));
 const fixed=new Map([
+ ['solo/ui/soundtrack.mjs','ui/soundtrack.mjs'],['soundtrack-data.js','soundtrack-data.js'],
  ['solo/ui/alpha.html','index.html'],['solo/ui/alpha.css','ui/alpha.css'],['solo/ui/alpha.mjs','ui/alpha.mjs'],
  ['solo/rules.mjs','rules.mjs'],['solo/character.mjs','character.mjs'],['solo/data/catalog.public.json','data/catalog.public.json'],
  ['assets/fonts/atlas-serif.woff','assets/fonts/atlas-serif.woff'],
  ['assets/scenes/goldwind-painterly-v2-960.webp','assets/scenes/goldwind-painterly-v2-960.webp']
 ]);
+const soundtrackSource=readFileSync(join(root,'soundtrack-data.js'),'utf8');
+const soundtrack=JSON.parse(soundtrackSource.slice(soundtrackSource.indexOf('['),soundtrackSource.lastIndexOf(']')+1));
+for(const t of soundtrack){const value=t.src;if(!/^assets\/soundtrack\/[a-z0-9-]+\.mp3$/.test(value)||!existsSync(join(root,value)))throw Error('Missing or unsafe soundtrack asset');fixed.set(value,value)}
 for(const place of catalog.starts){for(const value of [place.image?.src,place.image?.thumb]){if(!value)continue;if(!/^assets\/[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png)$/i.test(value)||value.split('/').includes('..'))throw Error('Unsafe asset path');if(existsSync(join(root,value)))fixed.set(value,value);else console.warn('Optional start art absent:',value)}}
 for(const value of LIVING_ASSETS){if(!/^assets\/[a-z0-9/-]+\.(webp|png|jpg)$/i.test(value)||value.split('/').includes('..'))throw Error('Unsafe living-world asset');if(!existsSync(join(root,value)))throw Error('Missing approved living-world art: '+value);fixed.set(value,value)}
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
