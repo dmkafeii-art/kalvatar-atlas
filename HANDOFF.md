@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: Professional Origins first slice
+
+- P0 conversation/transcript PR #51 passed full CI and merged (aa1368ef09ca0e86324c3e5200d425c38d11d812). Live Worker rollout unverified.
+- Ten profession-specific bilingual local leads in Goldwind; Hunter, Sailor, Scholar, Merchant, Smuggler, Guard, Healer, Artisan, Clerk and custom. Leads use public Atlas references and discover those facts, not automatic contracts, ranks or faction membership. Smuggler can seek independent cargo work and accept a save-local sealed-letter commission; clerk/scholar can copy a page, artisan repair a mundane tool. Four explicit paid commissions use existing one-hour/1 Bit wage ledger and time/exhaustion/daily caps; prices for repairs are provisional gameplay, not canon. No named new contacts, criminal network, persistent job offers or actual smuggling quest implemented. UI local activity and profession group show the opportunities; JS revision 15. Existing prompt budgets maintained (3997/4200, 5442/5500). 23 isolated source and syntax checks passed; integration test added; full CI and live verification pending. No extra model calls, permissions or budget changes. Branch nova/solo-professional-origins.
+
+
 ## 2026-12-15, Nova: P0 playtest conversation and private diagnostics
 
 - Tester feedback: spoken roleplay ignored, smuggler origin lacks options, quota runs out, wants transcripts. First P0 slice: generic meet actions for present save-local and canon NPCs; no forced quest on greeting; companion talk; brief ordinary conversation (2 min); focused interlocutor enters narration context before model response; retain actual free-form words in lastExchange rather than generic action labels. Prompt explicitly prioritizes spoken replies, understandable refusals, no forced quest/movement/acceptance from questions; keeps focused NPC and reduced stranger roster under compression. Unambiguous bare greeting with one eligible contact or active focus routes locally, skipping interpretation; ambiguous/substantive actions still use model. Mock greetings get direct quoted reply. Worst-case paid reservation unchanged.
