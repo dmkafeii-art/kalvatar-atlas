@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** Professional origin opportunities with engine-owned tasks and canon-grounded rates.
+- **Implemented in review branch — Nova:** ten profession leads, four short paid commissions, local UI; 23 isolated checks passed, full CI pending.
 
 - **Implemented in review branch — Nova:** natural conversation foundations and opt-in private diagnostic export; full CI pending. Next: professional origins, broader free-form routing, memory and consensual report sharing.
 
