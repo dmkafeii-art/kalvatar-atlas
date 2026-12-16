@@ -17,6 +17,13 @@ const ctxOf = async (state, action) => E.contextFor(state, action, E.affordances
 
 // ---------------------------------------------------------------- contract
 const ctx = await ctxOf(baseState(), { type: 'free', text: 'look' });
+const craftPrompt = buildPrompt('narrate', ctx);
+const craftInterpret = buildPrompt('interpret', ctx);
+ok(craftPrompt.system.length <= BUDGET.narrate.system, 'fiction craft stays inside existing narrator system budget');
+ok(craftPrompt.system.includes('subtext via gestures') && craftPrompt.system.includes('Heavy moments: simple lines, one detail') && craftPrompt.system.includes('Quiet endings allowed'), 'narrator has restraint and subtext guidance');
+ok(craftPrompt.system.includes('no invented clues or player words, feelings, decisions or acts') && craftPrompt.system.includes('NPCs have own motives/limits'), 'craft preserves agency and NPC autonomy');
+ok(!craftInterpret.system.includes('subtext via gestures') && craftPrompt.maxOutputTokens === BUDGET.narrate.maxOutputTokens, 'craft only affects narration, not interpreter or output cap');
+
 ok(ctx.character.appearance === CHARACTER.appearance && ctx.character.pronouns === CHARACTER.pronouns, 'visible appearance and pronouns are carried into narrator');
 const socialState = E.createState({characterInput:{...CHARACTER,ancestry:'Warforged'},origin:{people:'warforged'},startId:'goldwind',language:'en',epoch:epochAt(new Date('2026-12-14T15:00:00Z'))});
 const socialCtx = await ctxOf(socialState,{type:'free',text:'look'});
