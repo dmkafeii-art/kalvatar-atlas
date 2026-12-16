@@ -11,6 +11,30 @@ export const PROFESSIONS = Object.freeze({
   healer:{name:['Sanador aprendiz','Apprentice healer'],trained:['medicine','insight']},
   artisan:{name:['Artesano','Artisan'],trained:['craft','investigation']},
   clerk:{name:['Escribiente','Clerk'],trained:['lore','investigation']},
+  fisherman:{name:['Pescador','Fisher'],trained:['survival','navigation']},
+  porter:{name:['Estibador','Dockworker'],trained:['athletics','craft']},
+  shipwright:{name:['Carpintero naval','Shipwright'],trained:['craft','investigation']},
+  smith:{name:['Herrero','Blacksmith'],trained:['craft','athletics']},
+  tailor:{name:['Sastre','Tailor'],trained:['craft','trade']},
+  cook:{name:['Cocinero','Cook'],trained:['craft','survival']},
+  innkeeper:{name:['Tabernero','Innkeeper'],trained:['insight','trade']},
+  farmer:{name:['Agricultor','Farmer'],trained:['survival','craft']},
+  miner:{name:['Minero','Miner'],trained:['athletics','awareness']},
+  scout:{name:['Explorador','Scout'],trained:['awareness','stealth']},
+  cartographer:{name:['Cartógrafo','Cartographer'],trained:['navigation','investigation']},
+  courier:{name:['Mensajero','Courier'],trained:['navigation','awareness']},
+  performer:{name:['Artista itinerante','Traveling performer'],trained:['persuasion','insight']},
+  diplomat:{name:['Diplomático aprendiz','Apprentice diplomat'],trained:['persuasion','lore']},
+  interpreter:{name:['Intérprete','Interpreter'],trained:['lore','insight']},
+  apothecary:{name:['Boticario','Apothecary'],trained:['medicine','craft']},
+  alchemist:{name:['Aprendiz de alquimista','Alchemist apprentice'],trained:['craft','lore']},
+  acolyte:{name:['Acólito','Acolyte'],trained:['lore','medicine']},
+  mercenary:{name:['Mercenario','Mercenary'],trained:['athletics','survival']},
+  investigator:{name:['Investigador','Investigator'],trained:['investigation','insight']},
+  pickpocket:{name:['Carterista','Pickpocket'],trained:['stealth','deception']},
+  beastkeeper:{name:['Cuidador de animales','Animal keeper'],trained:['survival','insight']},
+  jeweler:{name:['Joyero','Jeweler'],trained:['craft','trade']},
+  bookkeeper:{name:['Contable','Bookkeeper'],trained:['trade','investigation']},
   custom:{name:['Profesión personalizada','Custom profession'],trained:[]}
 });
 export const BACKGROUNDS=Object.freeze({
@@ -44,6 +68,40 @@ export const SKILLS=Object.freeze({
   insight:{attribute:'insight',label:['Intuición','Insight']},
   craft:{attribute:'finesse',label:['Artesanía','Craft']}
 });
+
+// Draft RPG aptitudes, not biological laws or official Atlas statistics.
+// Pick one +1 from a lineage's suggested pair; custom and human characters choose freely.
+// No aptitude is inferred from free-text ancestry. Existing saves without a recorded aptitude stay unchanged.
+const APTITUDES = Object.freeze({
+  aethyn:['finesse','insight'], cindren:['endurance','might'], galven:['endurance','finesse'],
+  liriath:['endurance','insight'], florians:['insight','finesse'], vorthani:['might','endurance'],
+  tarvan:['might','endurance'], pocchin:['finesse','presence'], sporrn:['endurance','insight'],
+  'coral-peoples':['endurance','finesse'], dragonborn:['might','endurance'], dwarves:['endurance','might'],
+  elves:['finesse','insight'], gnomes:['intellect','finesse'], goblinoids:['finesse','endurance'],
+  goliaths:['might','endurance'], 'half-elves':['presence','insight'], halflings:['finesse','insight'],
+  kobolds:['finesse','intellect'], lizardfolk:['endurance','insight'], marked:['presence','insight'],
+  orcs:['might','endurance'], kalashtar:['insight','intellect'], warforged:['endurance','might'],
+  shifters:['finesse','insight'], 'cat-kin':['finesse','insight'], 'pride-kin':['might','presence'],
+  'ivory-kin':['might','endurance'], centaurs:['might','endurance']
+});
+export function ancestryAptitudes(people){
+  return Object.hasOwn(APTITUDES,people) ? [...APTITUDES[people]] : [...ATTRIBUTES];
+}
+export function effectiveAttributes(character){
+  const base=validateAttributes(character.attributes);
+  const aptitude=character.aptitude;
+  if(aptitude==null)return {...base};
+  if(!ancestryAptitudes(character.origin?.people).includes(aptitude))throw new TypeError('Invalid lineage aptitude');
+  return {...base,[aptitude]:base[aptitude]+1};
+}
+// Public, verified origins only. A birthplace need not be an implemented starting scene.
+export function homelandOptions(data){
+  const known=new Map((data.homelands||[]).map(h=>[h.id,h]));
+  for(const s of data.starts||[])if(s.entry&&s.status!=='blocked'&&s.region&&!known.has(s.id))
+    known.set(s.id,{id:s.id,entry:s.entry,name:s.name,region:s.region});
+  return [...known.values()];
+}
+
 function clean(value,max,required=false){
   if(typeof value!=='string'||value.length>max)throw new TypeError('Invalid text');
   const s=value.trim();if(required&&!s)throw new TypeError('Required field');return s;
@@ -59,7 +117,7 @@ export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD2
   if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
   const c=createCharacter(character);
   const attribute=SKILLS[skill].attribute;
-  return {...resolveCheck({attribute:c.attributes[attribute],trained:c.trained.includes(skill),dc,mode,rollD20}),skill,attribute};
+  return {...resolveCheck({attribute:c.attributes[attribute],aptitudeBonus:effectiveAttributes(character)[attribute]-c.attributes[attribute],trained:c.trained.includes(skill),dc,mode,rollD20}),skill,attribute};
 }
 
 
