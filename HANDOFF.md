@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-16, Nova: Fiction craft for the solo narrator
+
+- Kafeii supplied his fiction-writing skill. Preserved the full Spanish source in `skills/kalvatar-fiction-craft/SKILL.md` with a separate RPG adaptation note. Compact narrative guidance adds concrete metaphors, meaningful sensory detail, gesture-based subtext, simple heavy moments, NPC motives and limits, quiet endings and player agency. No full skill injected per turn. Interpreter, mechanics, canon, preferences and output caps unchanged.
+- Actual prompt source evaluated in connector JS isolate: narrate 5,492/5,500 characters (previous 5,410), interpret 3,890/4,200 unchanged; reservation unchanged; four smoke assertions passed. Added matching persistent assertions to server-narrator-check. Eight manual bilingual scenarios and scoring rubric in MODEL-EVALUATION.md; these are not executed live model fixtures. Full integration CI, actual prose quality and deployment remain unverified; no paid calls, production changes or extra model calls. Actual input tokens may increase slightly. Narrow remaining prompt margin: compact further before adding new instructions.
+- Isolated branch nova/solo-fiction-craft based on nova/solo-rpg; coordinate with professional origins PR #53 before merge. Next: durable NPC knowledge/memory, broader world-state simulation, and test real conversation quality with authorized budget.
+
+
 ## 2026-12-15, Nova: P0 playtest conversation and private diagnostics
 
 - Tester feedback: spoken roleplay ignored, smuggler origin lacks options, quota runs out, wants transcripts. First P0 slice: generic meet actions for present save-local and canon NPCs; no forced quest on greeting; companion talk; brief ordinary conversation (2 min); focused interlocutor enters narration context before model response; retain actual free-form words in lastExchange rather than generic action labels. Prompt explicitly prioritizes spoken replies, understandable refusals, no forced quest/movement/acceptance from questions; keeps focused NPC and reduced stranger roster under compression. Unambiguous bare greeting with one eligible contact or active focus routes locally, skipping interpretation; ambiguous/substantive actions still use model. Mock greetings get direct quoted reply. Worst-case paid reservation unchanged.
