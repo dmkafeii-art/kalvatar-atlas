@@ -7,7 +7,7 @@ import { entries, es, byId, plain, resolve, factsOf, regionIds, read, readJSON, 
 const adv = readJSON('adventurers.json');
 const T = adv.travel, ES = adv.es || {};
 const charts = (() => { const ctx = { window: {}, console, document: {} }; vm.createContext(ctx); vm.runInContext(read('frontier-map.js'), ctx); return ctx.window.AtlasCharts.charts; })();
-const worldRegions = (() => { const s = read('app.js'), i = s.indexOf('const regions='); const j = s.indexOf(';\n', i); return vm.runInNewContext(s.slice(i + 'const regions='.length, j)); })();
+const worldRegions = (() => { const s = read('app.js'), i = s.indexOf('const regions=['); const j = s.indexOf(';\n', i); return vm.runInNewContext(s.slice(i + 'const regions='.length, j)); })();
 const es_ = s => ES[s] ?? null;
 // Regions that are not region entries, with the Atlas's own Spanish (i18n_es.json).
 const regionLabel = { 'The Sea': ['The Sea', 'El mar'], 'All regions': ['All regions', 'Todas las regiones'], Below: ['Below', 'Abajo'], 'Beyond the Veil': ['Beyond the Veil', 'Más allá del Velo'] };
