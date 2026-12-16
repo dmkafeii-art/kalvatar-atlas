@@ -58,9 +58,9 @@ export function newState({ characterInput, preferences, origin = {}, start, lang
   if (homeland !== null && !homelandOptions(world.lore).some(h => h.id === homeland)) fail('unknown homeland');
   if (faith !== null && world.entry(faith)?.category !== 'gods') fail('unknown faith');
   if (people !== null && !world.lore.peoples.some(p => p.id === people && p.playable)) fail('unknown people');
-  const aptitude = origin.aptitude ?? ancestryAptitudes(people)[0];
-  if (!ancestryAptitudes(people).includes(aptitude)) fail('invalid lineage aptitude');
-  const withOrigin = { ...character, origin: { people, homeland, faith }, aptitude };
+  const aptitude = origin.aptitude;
+  if (aptitude !== undefined && !ancestryAptitudes(people).includes(aptitude)) fail('invalid lineage aptitude');
+  const withOrigin = { ...character, origin: { people, homeland, faith }, ...(aptitude === undefined ? {} : { aptitude }) };
   const max = DRAFT.maxHealth(effectiveAttributes(withOrigin));
   return {
     schemaVersion: STATE_SCHEMA_VERSION,
