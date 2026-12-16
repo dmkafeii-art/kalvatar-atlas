@@ -48,3 +48,5 @@
 .coin-receipt{display:block;width:fit-content;margin:.8rem 0;padding:.45rem .8rem;border:1px solid #8fba9b66;border-radius:6px;background:#223d34;color:#b6dfbd;font:600 13px/1.5 Arial,sans-serif;letter-spacing:.02em}.coin-receipt.coin-spent{border-color:#bfa56a66;background:#3b3229;color:#e7b974}
 
 .playtest-options{margin:.75rem 0;color:#b6c4bd;font:13px/1.5 Arial,sans-serif}.playtest-options summary{cursor:pointer;color:#b6c4bd}.playtest-choice{display:flex;align-items:center;gap:.55rem;margin:.6rem 0}.playtest-choice input{width:auto;flex:none;accent-color:#86c8ba}.playtest-options p{font-size:12px;margin:.3rem 0}
+
+#soloMusic{margin-bottom:12px}#soloMusic audio{display:block;width:100%;max-width:420px;margin:8px 0}#soloMusic select{max-width:100%;margin:6px 0}#soloMusic button{margin:4px 0}#soloMusic summary{cursor:pointer}
