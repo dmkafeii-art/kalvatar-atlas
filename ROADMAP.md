@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** expand professions and verified homeland choices, add selectable lineage aptitude and effective stats for new hosted saves. Isolated branch `nova/solo-character-origins`; coordinate with professional origins PR #53. Draft game mechanics, no canon edits.
+
 - **Implemented in review branch — Nova:** natural conversation foundations and opt-in private diagnostic export; full CI pending. Next: professional origins, broader free-form routing, memory and consensual report sharing.
 
 - **Implemented in review branch — Nova:** flexible short dock jobs and task/negotiation bonuses, 23 isolated source checks passed; latest full CI pending.
