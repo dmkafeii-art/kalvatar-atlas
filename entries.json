@@ -55832,8 +55832,8 @@
   "title": "The Frost Elves",
   "category": "people",
   "region": "Icy Expanse",
-  "subtitle": "The painted hunters of the ice, who copy the thing they fear",
-  "summary": "The Frost Elves are the elves of the far southern ice: hunters, herders, and reavers who paint their faces as the skull of the White Hunger before a raid. They keep the hardest guest-law in the islands and remember nothing of where they came from.",
+  "subtitle": "The people of the southern ice, who learned to live beside the Hunger",
+  "summary": "The Frost Elves are hunters, herders and fishers of the far southern ice. Some raid the coast wearing the skull-paint of the White Hunger; all share a tradition of severe hospitality and stories that begin on the ice.",
   "epigraph": {
    "quote": "We paint the Hunger on our faces so that it looks at us and sees itself, and goes to eat someone else.",
    "by": "Drasna, a war-leader of the interior"
@@ -55872,15 +55872,15 @@
    {
     "title": "Who they are",
     "paragraphs": [
-     "The Frost Elves live where nobody else can: on the interior ice of the Expanse, behind the whaling coast, in halls of bone, hide, and packed snow. They hunt, herd, and fish through the Long Night, and in a lean year they come down to the coast painted.",
-     "They are tall, black-braided, and inked in stark knotwork. They wear white furs and carved bone, carry a great axe, and keep an animal skull at the hip. Other elves find them hard to look at, and say so only when none are present."
+     "The Frost Elves make their home in the interior of the Icy Expanse, beyond the whaling coast, in halls of bone, hide and packed snow. Hunting, herding and fishing sustain them through the Long Night. In lean years, some warbands descend on the coast wearing the Skull-Paint.",
+     "Traditional dress includes white furs, carved bone and animal-skull trophies. Tall stature, black braids and stark knotwork tattoos are familiar features, and the great axe is associated with their warbands. Such sights can unsettle other elves, though not every Frost Elf is a raider or dresses for battle."
     ]
    },
    {
     "title": "The Hunger",
     "paragraphs": [
-     "Everything on the ice lives beside Vukharr, the White Hunger, the Savage Lord that eats and is never full. The Frost Elves fear it more than anyone, and they have made that fear into a way of living. They copy it. A people left on the ice with nothing, they say, learns from the one thing there that never starves.",
-     "Some bands have gone further and all but worship it. The coast calls those the Painted Hunger."
+     "Everything on the ice lives in the shadow of Vukharr, the White Hunger, the Savage Lord that eats and is never full. Many Frost Elf bands have made their fear of it into a code of survival: they imitate the creature rather than surrender to it. A people left on the ice with nothing, they say, learns from the one thing there that never starves.",
+     "Some bands have gone further, approaching outright worship of Vukharr. The coast calls them the Painted Hunger. Other bands reject the Skull-Paint altogether."
     ]
    },
    {
@@ -55895,11 +55895,11 @@
      "rows": [
       [
        "The warbands",
-       "Most Frost Elves. Hunters and herders of the interior who raid the coast in lean years and trade with it in fat ones. Each follows a war-leader and keeps its own hall."
+       "Most Frost Elves belong to bands of hunters and herders, each with its own hall and war-leader. They may raid the coast in lean years and trade with it in times of plenty."
       ],
       [
        "The Painted Hunger",
-       "The warbands that have gone furthest toward Vukharr. They do not trade, they raid in fat years too, and they all but worship the White Hunger. Every coastal town knows their paint."
+       "Warbands that have gone furthest in emulating Vukharr. They do not trade, raid even in years of plenty, and all but worship the White Hunger. Every coastal town knows their paint."
       ],
       [
        "The Unpainted",
@@ -55916,9 +55916,9 @@
     "title": "Customs of the ice",
     "paragraphs": [],
     "list": [
-     "The Skull-Paint. Before a raid a warband paints its faces as the skull of the White Hunger. It is a warning, a prayer, and battle-dress at once.",
+     "The Skull-Paint. Before a raid, bands that keep the custom paint their faces as the skull of the White Hunger. It is a warning, a prayer and battle-dress at once.",
      "The paint comes off only in the sea. A raider who is still painted is still raiding, and may not enter a hall, eat at a table, or touch a child.",
-     "The lit lamp. The lamp never goes out in a Frost hall. A stranger who reaches it is given fat and fire without question, even an enemy, even in a feud. Turning someone out into the cold is murder.",
+     "The lit lamp. The lamp never goes out in a Frost hall. A stranger who reaches it is given fat and fire without question, even an enemy in a blood-feud. Turning someone out into the cold is murder. This protection binds the hall; a painted raider must remove the paint before entering.",
      "The stranger's share. The first cut of a kill is set aside for whoever has none. Nobody asks who takes it.",
      "The Auroral Vault. They call its lights Vukharr's dreaming, and no band raids beneath them.",
      "The trophy. Every hunter carries the skull of a first kill at the hip. To take it from a living elf is to start a feud that outlasts both of you.",
@@ -55928,9 +55928,9 @@
    {
     "title": "Where they came from",
     "paragraphs": [
-     "The Frost Elves have no story of their own beginning. Their tellings start on the ice, already cold, already hungry. They keep no god of the elves and do not seem to miss one.",
-     "The fae tell it differently. They say the Frost Elves were Winter’s once, and that Winter sent their forebears out of the Faewild after the Orka War. No fae will say more than that, and a Frost Elf who is told it shrugs. It was a long time ago, and it did not make the ice any warmer.",
-     "Their oldest song is about a great white owl that laid one egg and hid it. No Frost Elf can say what it means. Every band sings it the same way."
+     "The Frost Elves preserve no account of their own beginnings. Their stories open on the ice, already cold, already hungry. Their traditions no longer keep an elven patron god.",
+     "The fae tell a different story. They say the forebears of the Frost Elves once belonged to Winter and that Winter's first king drove them out of the Faewild after the Orka War. The descendants no longer remember that origin. It was a long time ago, and knowing it does not make the ice any warmer.",
+     "Their oldest song tells of a great white owl that laid a single egg and hid it. Its meaning is lost, yet every band sings it the same way."
     ]
    },
    {
@@ -55940,16 +55940,16 @@
      "The whalers of Frosthold have traded and fought with them since before the Charter, often in the same season.",
      "House Kaldmark holds the march against the warbands, and has married into two of them.",
      "Albion Tempest, the Gold Hunter and First Mate of the Crimson Tide, is a Frost Elf of the Expanse. He serves, he says, to change how the islands see his people.",
-     "A Frost Elf guide is the best that money can hire on the ice, and will leave you the moment you break guest-law."
+     "Frost Elf guides are among the best that money can hire on the ice. A guide may abandon a traveler who breaks guest-law."
     ]
    },
    {
     "title": "Playing a Frost Elf",
     "paragraphs": [],
     "list": [
-     "Decide which band you came from, and whether you left it painted, unpainted, or cast out.",
-     "You have never been warm enough to stop noticing it. The rest of the islands feel like a held breath.",
-     "You owe fat and fire to anyone who reaches your lamp. That includes people you have sworn to kill.",
+     "Decide which band you came from and whether you kept the Skull-Paint, rejected it or left your hall as an exile.",
+     "Consider how the cold of your homeland shaped your habits and how you experience the warmth of the other islands.",
+     "Guest-law asks you to give fat and fire to anyone who reaches your lamp, even someone you have sworn to kill. Decide what that duty means to your character.",
      "At level 4 a Frost Elf may take the Rime-Hunter lineage feat."
     ]
    },
@@ -55977,7 +55977,7 @@
     "paragraphs": [
      "“The Painted Hunger hit the Kaldmark march carrying a Frosthold oil-house’s seal. The Brotherhood says it’s forged. The Kaldmarks say it isn’t.” (a march rider)",
      "“There’s an old hunter in one of the deep halls who has never once painted. He was old when their grandmothers were girls. They feed him first.” (a Frost Elf guide, after the third cup)",
-     "“They’ve stopped raiding near the Vault altogether. They say the Hunger is dreaming of something new.” (a Frosthold whaler)",
+     "“They've stopped raiding even in the approaches to the Vault. They say the Hunger is dreaming of something new.” (a Frosthold whaler)",
      "“Summer’s knights won’t fight them. Any other raider, gladly. Ask one why and he’ll change the subject to his sword.” (a kalashtar of Sunhold)"
     ]
    },
