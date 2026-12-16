@@ -10,11 +10,11 @@ export function validateAttributes(scores){
   if(values.some((v,i)=>v!==MODIFIERS[i]))throw new RangeError("Invalid modifier allocation");
   return Object.freeze(Object.fromEntries(ATTRIBUTES.map(k=>[k,scores[k]])));
 }
-export function resolveCheck({attribute,trained=false,dc,mode="normal",rollD20}){
-  if(!MODIFIERS.includes(attribute)||typeof trained!=="boolean"||!DIFFICULTIES.includes(dc)||!["normal","advantage","disadvantage"].includes(mode)||typeof rollD20!=="function")throw new TypeError("Invalid check");
+export function resolveCheck({attribute,aptitudeBonus=0,trained=false,dc,mode="normal",rollD20}){
+  if(!MODIFIERS.includes(attribute)||![0,1].includes(aptitudeBonus)||typeof trained!=="boolean"||!DIFFICULTIES.includes(dc)||!["normal","advantage","disadvantage"].includes(mode)||typeof rollD20!=="function")throw new TypeError("Invalid check");
   const dice=Array.from({length:mode==="normal"?1:2},()=>{const n=rollD20();if(!Number.isInteger(n)||n<1||n>20)throw new RangeError("Invalid d20");return n});
   const die=mode==="advantage"?Math.max(...dice):Math.min(...dice);
-  const modifier=attribute+(trained?2:0),total=die+modifier;
+  const modifier=attribute+aptitudeBonus+(trained?2:0),total=die+modifier;
   return Object.freeze({dice:Object.freeze(dice),die,modifier,dc,mode,total,success:total>=dc,natural:die===1?"one":die===20?"twenty":null});
 }
 export function secureD20(){
