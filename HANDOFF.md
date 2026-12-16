@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-16, Nova: solo custom-domain rollout
+
+- Owner registered and verified `kalvatar.com`; Atlas DNS validation succeeded. For the existing solo Worker, owner reported adding the new Google OAuth origin and callback and saving the Workers Builds command with `SOLO_STAGING_ORIGIN=https://play.kalvatar.com`, retaining the `openai-pilot` profile, original staging D1 binding and existing deploy command. This documentation-only commit to the owner-confirmed production branch intentionally triggers a fresh Workers Build. No gameplay, migration, runtime secret, or database changes are introduced by this commit.
+- Existing generator derives the custom-domain route, canonical `SOLO_ORIGIN` and OAuth callback from the build origin; it disables `workers.dev` for custom domains. The old URL is not a simultaneous login fallback. Check Cloudflare build result, route and certificate, then Google sign-in with an existing invited account, saved games, invite enforcement, runtime secrets and effective AI limits before changing Atlas links or declaring the cutover complete. New host requires a new browser session. The owner retains the prior build command privately for rollback; no database identifier or credentials committed here. Do not create another Worker or D1 database. Public Atlas/campaigns links unchanged. Live rollout not yet verified.
+
+
 ## 2026-12-15, Nova: P0 playtest conversation and private diagnostics
 
 - Tester feedback: spoken roleplay ignored, smuggler origin lacks options, quota runs out, wants transcripts. First P0 slice: generic meet actions for present save-local and canon NPCs; no forced quest on greeting; companion talk; brief ordinary conversation (2 min); focused interlocutor enters narration context before model response; retain actual free-form words in lastExchange rather than generic action labels. Prompt explicitly prioritizes spoken replies, understandable refusals, no forced quest/movement/acceptance from questions; keeps focused NPC and reduced stranger roster under compression. Unambiguous bare greeting with one eligible contact or active focus routes locally, skipping interpretation; ambiguous/substantive actions still use model. Mock greetings get direct quoted reply. Worst-case paid reservation unchanged.
