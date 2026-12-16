@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-16, Nova: narrator language lock
+
+- Owner requires the configured save language to remain authoritative even when a player writes in another language. Shared model instruction now explicitly uses scene.language for generated prose, NPC speech, OOC and labels, not input/history language; original player text is preserved. No forced translation of player input, no save setting changes.
+- 16 isolated actual-prompt checks passed for EN/ES cross-language dialogue and OOC in both stages; matching tests added to server-narrator-check. System lengths interpret 3,968/4,200 and narrate 5,497/5,500; reservation and call count unchanged. Very little remaining system prompt headroom. Model compliance is prompt-based, not a deterministic output language validator. Full CI, hosted model and live deployment still pending. Included in existing PR #54; not deployed.
+
+
 ## 2026-12-16, Nova: Fiction craft for the solo narrator
 
 - Kafeii supplied his fiction-writing skill. Preserved the full Spanish source in `skills/kalvatar-fiction-craft/SKILL.md` with a separate RPG adaptation note. Compact narrative guidance adds concrete metaphors, meaningful sensory detail, gesture-based subtext, simple heavy moments, NPC motives and limits, quiet endings and player agency. No full skill injected per turn. Interpreter, mechanics, canon, preferences and output caps unchanged.
