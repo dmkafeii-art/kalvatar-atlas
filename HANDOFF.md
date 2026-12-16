@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-16, Nova: hosted solo soundtrack
+
+- Reuse the original Atlas soundtrack-data.js manifest and four unchanged approved MP3s (world/heartland) through the client build allowlist. Native playback/seek/volume, track picker, previous/next, repeat modes and local preferences; no autoplay on load. Region changes offer a suggestion, never force playback changes; absent regional tracks fall back to world. UI EN/ES. No model calls, gameplay effects, extra libraries, or external audio service. Four MP3s total about 18 MB of static assets, loaded on demand; no new recordings or duplicate source copies.
+- 12 isolated actual-module checks with simulated DOM/audio passed, modified client/build/test JS parsed; extended client package test verifies approved recordings. Full build, CI, real browser audio, mobile rendering, and live deployment pending. No combat/tavern/romance/Karnivool-specific tracks are assigned yet. Client CSS/JS 12/16; coordinate overlapping alpha UI changes in PRs #53 and character-origins branch. Branch nova/solo-soundtrack.
+
 ## 2026-12-15, Nova: P0 playtest conversation and private diagnostics
 
 - Tester feedback: spoken roleplay ignored, smuggler origin lacks options, quota runs out, wants transcripts. First P0 slice: generic meet actions for present save-local and canon NPCs; no forced quest on greeting; companion talk; brief ordinary conversation (2 min); focused interlocutor enters narration context before model response; retain actual free-form words in lastExchange rather than generic action labels. Prompt explicitly prioritizes spoken replies, understandable refusals, no forced quest/movement/acceptance from questions; keeps focused NPC and reduced stranger roster under compression. Unambiguous bare greeting with one eligible contact or active focus routes locally, skipping interpretation; ambiguous/substantive actions still use model. Mock greetings get direct quoted reply. Worst-case paid reservation unchanged.
