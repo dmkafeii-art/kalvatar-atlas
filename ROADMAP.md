@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **Implemented (source) — Nova:** official Kalvatar portal in `portal/`, EN/ES, three verified destination URLs, original approved artwork and opt-in soundtrack. Standalone build allowlist and static checks passed. Hosted preview, browser QA and apex Cloudflare Pages attachment pending.
+- **Implemented and preview live — Nova:** official Kalvatar portal at `https://atlas.kalvatar.com/portal/`, EN/ES, three destination URLs, original approved artwork and opt-in soundtrack. Standalone build, static checks, desktop browser QA and playback controls passed. Apex Cloudflare Pages attachment and mobile browser QA pending.
 
 - **Done (source) — Nova:** bilingual public RPG links now use owner-verified `https://play.kalvatar.com/`; offline mode and invitation gating unchanged. Pages/browser validation pending.
 
