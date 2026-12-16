@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-16, Nova: official RPG URL
+
+- Owner confirmed `https://play.kalvatar.com/` loads, Google login works and an existing character is present after Cloudflare deployment 249a1e0d. Two bilingual sidebar links and four bilingual landing CTAs updated to the verified custom domain. Offline links, invite notices, gameplay and server configuration unchanged. Six exact URL substitutions checked; browser/Pages rollout and additional tester accounts not verified from connector runtime. Campaigns hosting and Atlas HTTPS enforcement remain separate checks. Do not restore the old workers.dev links without coordinating a rollback.
+
+
 ## 2026-12-15, Nova: The Sacred Orders — Faith in practice
 
 - `sacred-orders.js`: 49 bilingual public records, 33 documented bases and 16 proposals: 13 institutions/roles (8 existing, 5 proposed), 14 documented rites, 5 proposed pilgrimages to existing places, 8 ritual objects/relic concepts (4 documented, 4 proposed), 9 disputes (7 documented, 2 proposed). Proposed ranks and initiation within existing orders labeled; no new officeholders, magical powers, sites, official heresies or universal hierarchy. Verdant Pact is a coalition and Chainbreakers not clergy. Five expandable sections and patron-specific panels, linked references, discovery gating for sources and patrons; `AtlasDivinity.sacredRecords(id)` available for future RPG use. Hosted DM not wired. 551 source assertions and syntax passed in connector runtime; persistent test added. Native suite, browser/mobile and deployment unverified. No entry JSON or GM content changed. First pass, not exhaustive.
