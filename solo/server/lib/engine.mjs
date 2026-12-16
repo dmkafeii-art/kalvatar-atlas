@@ -72,7 +72,7 @@ export function loadScenario(scenario, world) {
 
 // ---------------------------------------------------------------- engine
 
-const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, profession: 1, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
   const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
@@ -197,6 +197,43 @@ export function createEngine({ world, scenarios = [] }) {
           label:{en:job.en+' · '+(job.base?range+' Bits':'Meal')+' / '+duration+' min',es:job.es+' · '+(job.base?range+' Olas':'Comida')+' / '+duration+' min'},
           available:!reason,reason,source:'jobs-and-wages#/summary',
           ...(job.skill?{check:{skill:job.skill,dc:13},success:outcome(bonus),failure:outcome(0)}:{outcome:outcome(0)})});
+      }
+    }
+    // Professional Origins: local opportunities, not canonical contracts or automatic guild membership.
+    // Public references describe the trade. The particular lead/task is generated for this save.
+    if(loc.placeId==='goldwind'){
+      const professions={
+        smuggler:{sites:['sovereign-harbor','commons-harbor','sentinel-docks'],ref:'the-commons',en:'Ask discreetly about independent cargo work',es:'Pregunta con discreción por encargos de carga independientes',hintEn:'The Lower Harbor is home to dockworkers, independent traders and the Gilt Hands. You may ask about a contact or a job; no deal has been made.',hintEs:'En el Puerto Bajo hay estibadores, comerciantes independientes y Manos Doradas. Puedes preguntar por un contacto o un encargo; aún no hay trato.'},
+        hunter:{sites:['hunters-lodge'],ref:'hunters',en:'Learn how to qualify for Hunter contracts',es:'Averigua cómo optar a contratos de los Cazadores',hintEn:'The Lodge posts legal contracts and sets requirements for accepting them. Your profession alone grants neither rank nor membership.',hintEs:'La Logia publica contratos legales y exige requisitos para aceptarlos. Tu profesión no te concede rango ni membresía.'},
+        sailor:{sites:['sovereign-harbor','commons-harbor','sentinel-docks'],ref:'harbor-and-road-work',en:'Inquire about a berth or shore work',es:'Pregunta por una plaza a bordo o trabajo en tierra'},
+        scholar:{sites:['sovereign-harbor','reckoners-hall'],ref:'university',en:'Find out about the University archives and research work',es:'Averigua sobre los archivos y encargos de investigación de la Universidad'},
+        merchant:{sites:['sovereign-harbor','commons-harbor','reckoners-hall'],ref:'gullmarket',en:'Survey local trading opportunities',es:'Explora las oportunidades comerciales locales'},
+        guard:{sites:['sovereign-harbor','commons-harbor'],ref:'swords-and-hunters',en:'Ask about watch and escort employment',es:'Pregunta por empleo de guardia o escolta'},
+        healer:{sites:['commons-harbor','sovereign-harbor'],ref:'learned-work',en:'Ask where an apprentice healer can assist',es:'Pregunta dónde puede ayudar un aprendiz de sanador'},
+        artisan:{sites:['commons-harbor','sentinel-docks'],ref:'crafts-and-guilds',en:'Ask about repair commissions and guild workshops',es:'Pregunta por encargos de reparación y talleres gremiales'},
+        clerk:{sites:['commons-harbor','sovereign-harbor','reckoners-hall'],ref:'harbor-and-road-work',en:'Ask about copying letters and cargo documents',es:'Pregunta por encargos de copia de cartas y documentos de carga'},
+        custom:{sites:['sovereign-harbor','commons-harbor'],ref:'jobs-and-wages',en:'Ask about opportunities for your trade',es:'Pregunta por oportunidades para tu oficio'}
+      };
+      const prof=state.character.profession,def=professions[prof];
+      if(def&&def.sites.includes(loc.siteId)&&world.entry(def.ref)){
+        const ref=def.ref+'#/summary';
+        add({id:'profession:'+prof+':lead',kind:'profession',label:{en:def.en,es:def.es},minutes:10,source:ref,
+          outcome:{text:{en:def.hintEn||'You ask about work connected to your trade and learn where to inquire further. No employment or commission has been agreed yet.',es:def.hintEs||'Preguntas por trabajos relacionados con tu oficio y averiguas dónde seguir buscando. Todavía no has acordado un empleo ni un encargo.'},effects:[{type:'discover',ref,kind:'atlas'}]}});
+      }
+      // Small paid commissions are explicit one-hour jobs, not automatic professional income.
+      const tasks={
+        smuggler:{sites:['commons-harbor','sovereign-harbor'],ref:'harbor-and-road-work',en:'Carry a sealed letter for an independent client',es:'Entrega una carta sellada para un cliente particular'},
+        clerk:{sites:['commons-harbor','sovereign-harbor'],ref:'jobs-and-wages',en:'Copy one page for a client',es:'Copia una página para un cliente'},
+        scholar:{sites:['commons-harbor','sovereign-harbor'],ref:'jobs-and-wages',en:'Copy one page of notes for a client',es:'Copia una página de apuntes para un cliente'},
+        artisan:{sites:['commons-harbor','sentinel-docks'],ref:'crafts-and-guilds',en:'Repair a mundane tool for a client',es:'Repara una herramienta común para un cliente'}
+      };
+      const task=tasks[prof];
+      if(task&&task.sites.includes(loc.siteId)&&world.entry(task.ref)){
+        const clock=clockOf(state),minute=clock.time.hour*60+clock.time.minute,day=clock.dayOfStory,w=workLedger(state,day);
+        const reason=w.minutes+60>480||w.base+1>5?'worked_today':state.health.conditions.includes('exhausted')?'too_exhausted':minute<360||minute+60>1080?'work_hours':state.purse.bits+1>LIMITS.bits?'purse_full':null;
+        add({id:'work:profession-'+prof,kind:'work',wage:1,minutes:60,workMinutes:60,available:!reason,reason,source:task.ref+'#/summary',
+          label:{en:task.en+' · 1 Bit / 60 min',es:task.es+' · 1 Ola / 60 min'},
+          outcome:{text:{en:'You finish the agreed commission and receive one Bit. No further job has been promised.',es:'Terminas el encargo acordado y recibes una Ola. No se ha prometido otro trabajo.'},effects:[{type:'wage',base:1,bonus:0,minutes:60,day}]}});
       }
     }
     for (const n of npcsHere(state)) {
@@ -575,7 +612,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(selected?.kind==='talk'&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     // Narrate the decided result.
     const after = affordances(next);
-    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [] });
+    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : selected?.kind === 'profession' && selected.source ? [selected.source.split('#')[0]] : [] });
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {

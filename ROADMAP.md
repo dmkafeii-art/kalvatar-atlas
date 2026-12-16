@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova:** ten profession leads, four short paid commissions, local UI; 23 isolated checks passed, full CI pending.
+
 - **Implemented in review branch — Nova:** natural conversation foundations and opt-in private diagnostic export; full CI pending. Next: professional origins, broader free-form routing, memory and consensual report sharing.
 
 - **Implemented in review branch — Nova:** flexible short dock jobs and task/negotiation bonuses, 23 isolated source checks passed; latest full CI pending.
