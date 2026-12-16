@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** Kalvatar official world portal, standalone static `portal/`, bilingual gateway to Atlas, Tales of the Isles and Campaigns; apex deployment isolated from existing services.
+
 - **Done (source) — Nova:** bilingual public RPG links now use owner-verified `https://play.kalvatar.com/`; offline mode and invitation gating unchanged. Pages/browser validation pending.
 
 - **Implemented (branch) — Nova:** The Sacred Orders: 49 bilingual records, 551 source checks passed; browser/deployment pending.
