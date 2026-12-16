@@ -23536,8 +23536,8 @@
     {
      "kind": "atlas",
      "text": {
-      "en": "They’ve stopped raiding near the Vault altogether. They say the Hunger is dreaming of something new.",
-      "es": "Dejaron de saquear cerca de la Bóveda del todo. Dicen que el Hambre está soñando con algo nuevo."
+      "en": "They've stopped raiding even in the approaches to the Vault. They say the Hunger is dreaming of something new.",
+      "es": "Han dejado de saquear incluso en las cercanías de la Bóveda. Dicen que el Hambre está soñando con algo nuevo."
      },
      "teller": {
       "en": "a Frosthold whaler",
@@ -23996,7 +23996,7 @@
      "kind": "atlas",
      "text": {
       "en": "A warband has come down to a whaling town unpainted and asked, politely, for shelter. They will not say from what.",
-      "es": "Una banda de guerra bajó a un pueblo ballenero sin pintar y pidió refugio, con educación. No quieren decir de qué."
+      "es": "Una banda de guerra llega sin pintura a un pueblo ballenero y pide refugio con cortesía. Se niega a decir de qué huye."
      },
      "entry": "frost-elves",
      "category": "people",
@@ -24016,7 +24016,7 @@
      "kind": "atlas",
      "text": {
       "en": "A raider reached a hall’s lamp ahead of the people hunting him. The hall must feed him, and the hunters are camped outside.",
-      "es": "Un saqueador llegó a la lámpara de un salón antes que la gente que lo cazaba. El salón tiene que darle de comer, y los cazadores acampan afuera."
+      "es": "Un saqueador ha alcanzado la lámpara de un salón antes que sus perseguidores. El salón debe alimentarlo, mientras quienes lo persiguen acampan afuera."
      },
      "entry": "frost-elves",
      "category": "people",

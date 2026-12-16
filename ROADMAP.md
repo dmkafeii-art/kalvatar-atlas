@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova:** bilingual Frost Elves editorial review and derived share/hook sync; full CI pending.
+
 - **Implemented (branch) — Nova:** The Sacred Orders: 49 bilingual records, 551 source checks passed; browser/deployment pending.
 
 - **Implemented (branch) — Nova:** sacred identities for 8 pantheons (vector marks, palettes, clothing, materials, architecture, recognition), 13 triad symbol concepts and individual canonical symbols. Source checks passed; visual browser QA pending.

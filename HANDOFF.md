@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-15, Nova: Frost Elves editorial review
+
+- Owner requested prose and coherence pass. Revised only Frost Elves EN/ES entry, preserving ten sections, aliases, facts, named people, artwork, mystery of owl song and known dates. Distinguished subsistence hunters from the Hunters organization, bands from all individuals, Painted Hunger from Unpainted, guest-law from the paint threshold, and personal character hooks from mandatory behavior. Winter's first king attribution grounded in winter-court; no new ancestry or religion invented. Cross-checked Icy Expanse, Elves, Vukharr, Auroral Vault, Winter Court/Morthryn, Albion Tempest, Frosthold and Kaldmark. Existing marriages kept; no additional names or ties. Rumor distinguishes approaches from prohibited raids under auroral light. Share previews and derived hooks/rumor synchronized; data/reader cache revisions bumped. JSON parsed, all other entries unchanged, parity retained. Native build/CI/browser pending; no live deployment confirmed. Branch nova/frost-elves-editorial, separate from hosted RPG branch.
+
+
 ## 2026-12-15, Nova: The Sacred Orders — Faith in practice
 
 - `sacred-orders.js`: 49 bilingual public records, 33 documented bases and 16 proposals: 13 institutions/roles (8 existing, 5 proposed), 14 documented rites, 5 proposed pilgrimages to existing places, 8 ritual objects/relic concepts (4 documented, 4 proposed), 9 disputes (7 documented, 2 proposed). Proposed ranks and initiation within existing orders labeled; no new officeholders, magical powers, sites, official heresies or universal hierarchy. Verdant Pact is a coalition and Chainbreakers not clergy. Five expandable sections and patron-specific panels, linked references, discovery gating for sources and patrons; `AtlasDivinity.sacredRecords(id)` available for future RPG use. Hosted DM not wired. 551 source assertions and syntax passed in connector runtime; persistent test added. Native suite, browser/mobile and deployment unverified. No entry JSON or GM content changed. First pass, not exhaustive.
