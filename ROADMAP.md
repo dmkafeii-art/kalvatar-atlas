@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova:** Kafeii's full fiction craft reference, compact narrator guidance, four smoke assertions and eight manual evaluation scenarios; isolated branch `nova/solo-fiction-craft`, coordinate with professional origins PR #53. Full CI and live model QA pending. No mechanics or canon changes.
+
 - **Implemented in review branch — Nova:** natural conversation foundations and opt-in private diagnostic export; full CI pending. Next: professional origins, broader free-form routing, memory and consensual report sharing.
 
 - **Implemented in review branch — Nova:** flexible short dock jobs and task/negotiation bonuses, 23 isolated source checks passed; latest full CI pending.

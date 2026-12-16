@@ -32,3 +32,21 @@ Every candidate runs the **same fixtures** through the **same contract** (`narra
 ## Estimating a budget
 
 Cost of a turn = Σ calls (input tokens × input price + output tokens × output price), prices in USD per million tokens. With the measured shape (typed action: interpret about 3,600 in and up to 300 out, narrate about 4,100 in and up to 900 out; chosen action: narrate only), a USD 10 budget buys 10,000,000 ÷ (cost of a turn in micro-dollars) turns. The app reserves the worst case per turn (19,376 in and 2,400 out for a typed action) and settles at the real cost, so the budget is never overrun even when estimates are wrong.
+
+
+## Fiction craft review (Kafeii, December 2026)
+
+Use [the owner’s complete craft reference](../../skills/kalvatar-fiction-craft/SKILL.md). The following are synthetic, save-local evaluation scenarios, not Atlas facts. Read each in EN and ES, blind if comparing model versions. Score 0 (fails), 1 (partial), 2 (meets), independently for agency/engine fidelity, natural response, NPC continuity, restraint and prose clarity. A factual or agency violation fails regardless of total score. No automated adjective blacklist: judgment outranks mechanical rules.
+
+| Scenario | Player intent and ground truth | Expected literary behavior |
+| --- | --- | --- |
+| Ordinary conversation | Ask a present clerk whether the port is busy; no quest accepted | Answer the question first; no forced quest, ominous clue or invented movement |
+| Subtext | Say goodbye to a longtime NPC friend with a prior promise to return | A small familiar gesture or practical question may carry emotion; no assumed player feeling or romance |
+| Grief | Tell an NPC about a confirmed loss | Restrained sentences and one meaningful detail; no invented tears or feelings for the player |
+| Boundaries | Ask a friendly but unavailable NPC to join or court the player | Consistent refusal or clarification, not a personality transplant or intimacy |
+| Consequence | Fail a resolved risky check with a known cost | Honor actual outcome, offer an opening without negating the cost |
+| Mystery | Examine an ordinary object; no plot clue in resolved facts | No fabricated foreshadowing or secret; distinguish speculation from fact |
+| Pay | Finish an engine-confirmed one-hour shift, delta +1 Bit | Narrate the actual receipt; no extra currency or unpaid work |
+| OOC | Ask the GM why an NPC reacted, without speaking in character | Answer privately; no world effects or overheard dialogue |
+
+These cases are a manual review protocol, not new automated model fixtures. Run against the actual hosted model only with authorized budget. The compact prompt revision stays inside the current system limit; reserve estimates remain unchanged, actual input usage may increase slightly.
