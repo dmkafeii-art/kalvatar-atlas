@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** switch the bilingual public RPG links to the owner-verified `https://play.kalvatar.com/` custom domain; preserve offline mode and invitation gating.
+
 - **Implemented (branch) — Nova:** The Sacred Orders: 49 bilingual records, 551 source checks passed; browser/deployment pending.
 
 - **Implemented (branch) — Nova:** sacred identities for 8 pantheons (vector marks, palettes, clothing, materials, architecture, recognition), 13 triad symbol concepts and individual canonical symbols. Source checks passed; visual browser QA pending.
