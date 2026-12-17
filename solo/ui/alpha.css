@@ -54,3 +54,14 @@
 /* Reading flow: reply immediately after the story; local life and tools are optional. */
 .scene-body{scroll-margin-top:12px}.suggested-actions .choices{margin-bottom:4px}.suggested-actions summary,.local-life summary{margin-bottom:0}.suggested-actions[open] summary,.local-life[open] summary{margin-bottom:.75rem}.scene .local-life{padding:.7rem .85rem;margin:1rem 0 .75rem}.scene .local-life:not([open]){background:#10292a55}.language-status{font-size:.82rem;color:var(--gold);margin:.35rem 0 .6rem}.portrait-panel{border:1px solid #bfa56a55;padding:.7rem;border-radius:7px;margin:.8rem 0}.portrait-panel summary{font-size:.95rem}.portrait-panel p{font-size:.82rem;margin:.4rem 0}.portrait-panel input{font:12px/1.4 Arial,sans-serif;margin-bottom:.35rem}.portrait-buttons{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}.portrait-buttons button{font:600 12px/1.4 Arial,sans-serif;padding:.6rem .7rem}.character-portrait{width:min(100%,180px);aspect-ratio:4/5;object-fit:cover;object-position:center;border:1px solid #d0b57e88;border-radius:8px;margin:0 0 .8rem}.portrait-panel .character-portrait{width:116px}.portrait-panel textarea{font-size:.82rem}.portrait-panel label{font-size:.82rem}
 @media(max-width:780px){#freeForm{margin-top:1rem}.scene .local-life{margin-top:.8rem}.scene .suggested-actions{margin-top:1rem}.sheet .character-portrait{width:130px}#musicShortcut{min-width:34px}}
+
+
+/* A pending check is a player action, not server narration. The face has no fabricated outcome. */
+.roll-panel{display:flex;align-items:center;gap:1.05rem;margin:1rem 0;padding:1rem;border:1px solid #bca474;border-radius:12px;background:linear-gradient(130deg,rgba(196,164,109,.12),transparent);text-align:left}
+.roll-panel[hidden]{display:none}
+.roll-die{flex:0 0 92px;width:92px;height:96px;display:grid;place-items:center;clip-path:polygon(50% 0,97% 25%,97% 75%,50% 100%,3% 75%,3% 25%);background:conic-gradient(from 30deg,#c4a46d 0deg,#2a5269 62deg,#183b50 118deg,#3a6278 180deg,#172e3f 244deg,#b99b68 310deg,#c4a46d);color:#fff5d5;font:700 2.7rem/1 Georgia,serif;text-shadow:0 1px 5px #0a141c}
+.roll-copy{min-width:0;flex:1}.roll-copy h2{font-size:1.15rem;margin:0 0 .2rem}.roll-copy p{margin:.35rem 0}.roll-copy button{margin-top:.35rem}
+.roll-panel.is-rolling .roll-die{animation:roll-tumble .85s ease-in-out infinite}
+@keyframes roll-tumble{0%,100%{transform:rotate(-7deg) scale(.96)}50%{transform:rotate(17deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.roll-panel.is-rolling .roll-die{animation:none}}
+@media(max-width:430px){.roll-die{flex-basis:70px;width:70px;height:75px;font-size:2.1rem}.roll-panel{gap:.7rem;padding:.75rem}}

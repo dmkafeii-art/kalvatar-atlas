@@ -18,7 +18,7 @@ async function ev(expression){const r=await rpc('Runtime.evaluate',{expression,a
 async function click(sel){await ev(`(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b||b.disabled)throw Error('Missing/disabled '+${JSON.stringify(sel)});b.click();return true})()`)}
 async function waitVisible(id){await until(()=>ev(`!!document.getElementById('${id}')&&!document.getElementById('${id}').hidden`),id)}
 async function waitIdle(){await until(()=>ev("!document.querySelector('#home').disabled && document.querySelector('#pending').hidden"),'turn committed')}
-async function action(id){const selector='[data-action-id="'+id+'"]:not(:disabled)';await until(()=>ev('!!document.querySelector('+JSON.stringify(selector)+')'),id);await click(selector);check(await ev(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-pressed')==='true'`),'first tap selects '+id);await click(selector);await waitIdle();check(await ev("document.querySelector('#error').hidden"),'turn error '+id)}
+async function action(id,holdRoll=false){const selector='[data-action-id="'+id+'"]:not(:disabled)';await until(()=>ev('!!document.querySelector('+JSON.stringify(selector)+')'),id);await click(selector);check(await ev(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-pressed')==='true'`),'first tap selects '+id);await click(selector);await waitIdle();check(await ev("document.querySelector('#error').hidden"),'turn error '+id);if(!holdRoll&&await ev("!document.querySelector('#rollPanel').hidden")){await click('#rollButton');await waitIdle();check(await ev("document.querySelector('#error').hidden && !document.querySelector('#check').hidden"),'roll completed '+id)}}
 try{
  const exe=process.env.CHROME_BIN||execFileSync('which',['google-chrome'],{encoding:'utf8'}).trim();
  chrome=spawn(exe,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
@@ -59,8 +59,15 @@ try{
  check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.includes('Adventure begins')"),'initial checkpoint visible');
  check(await ev("document.querySelector('#deathModeLabel').textContent.length>0"),'death preference visible');
  check(await ev("document.querySelector('#lifeNotice').hidden && !document.querySelector('#freeForm').hidden"),'active adventure controls');
- await action('beat:oswin-ask');await action('move:sentinel-docks');await action('beat:satchel-search');
- check(await ev("!document.querySelector('#check').hidden"),'dice visible');
+ await action('beat:oswin-ask');await action('move:sentinel-docks');await action('beat:satchel-search',true);
+ check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden && document.querySelector('#freeForm').hidden"),'check waits for player, no result or second action');
+ check(await ev("document.querySelector('#rollButton').textContent==='Roll the dice' && !document.querySelector('#rollButton').disabled"),'roll button is ready');
+ const beforeRollStory=await ev("document.querySelector('#story').textContent"),beforeRollBits=await ev("document.querySelector('#bits').textContent");
+ await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();
+ check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden"),'pending check survives reload');
+ check(await ev("document.querySelector('#story').textContent")===beforeRollStory&&await ev("document.querySelector('#bits').textContent")===beforeRollBits,'no result or effects before Roll');
+ await click('#rollButton');await waitIdle();
+ check(await ev("!document.querySelector('#check').hidden && document.querySelector('#rollPanel').hidden && !document.querySelector('#freeForm').hidden"),'dice result visible only after Roll');
  await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');check(await ev("document.querySelector('#checkpointText').textContent.includes('Quest completed')"),'quest checkpoint visible');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
  check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
  check(await ev("!!document.querySelector('#party details')"),'companion memories visible');

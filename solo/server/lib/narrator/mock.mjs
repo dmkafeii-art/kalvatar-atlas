@@ -84,7 +84,7 @@ export function createMockNarrator() {
       }
       let best = null, bestScore = 0;
       for (const a of ctx.affordances) {
-        if (a.kind === 'work') continue;
+        if (a.kind === 'work' || a.id === 'look:meal') continue; // Food searches are routed authoritatively by the engine.
         const verb = (VERBS[a.kind] || []).some(v => text.includes(v)) ? 2 : 0;
         const words = fold(a.label).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !['your', 'with', 'tuya', 'para', 'days', 'dias', 'bits', 'olas'].includes(w));
         const hits = words.filter(w => text.includes(w)).length;
@@ -109,11 +109,16 @@ export function createMockNarrator() {
       }
       let narration = r.authored || '';
       if(a?.kind==='talk'&&/^(?:talk|meet):/.test(a.id)&&npcId&&/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(fold(ctx.input?.inCharacter).trim())){
-        narration=(r.authored?r.authored+' ':'')+(ctx.language==='es'?'«Hola. ¿En qué puedo ayudarte?»':'“Hello. What can I do for you?”');
+        const greet=npcId==='canon:emma-lindholm'?(ctx.language==='es'?'Emma levanta la vista y sonríe. «¡Bien! Una cara nueva. ¿Qué te trae por Goldwind?»':'Emma looks up with a smile. “Well! A new face. What brings you to Goldwind?”'):
+          npcId.startsWith('local:food:')?(ctx.language==='es'?'«¡Buenas! ¿Vienes con hambre o solo por conversación?»':'“Welcome! Hungry, or just here for a good chat?”'):
+          npcId==='local:oswin'?(ctx.language==='es'?'«¡Hola! Perdona las cuentas. ¿Qué necesitas?»':'“Hello! Excuse the tallies. What can I do for you?”'):
+          (ctx.language==='es'?'«Hola. ¿Qué te trae por aquí?»':'“Hello. What brings you here?”');
+        narration=(r.authored?r.authored+' ':'')+greet;
       }
       const proposals = [];
       if (!narration) {
-        if (!a) narration = r.check ? (r.check.success ? t.success('') : t.failure('')) : ctx.action.text ? t.nothing : t.pause;
+        if (!a&&r.information) narration=ctx.language==='es'?'Puedes preguntar por las opciones y decidir después; aún no has aceptado ni pagado nada.':'You can ask about the options and decide afterwards; you have not agreed to or paid for anything.';
+        else if (!a) narration = r.check ? (r.check.success ? t.success('') : t.failure('')) : ctx.action.text ? t.nothing : t.pause;
         else if (a.kind === 'look') narration = ctx.lore[0]?.text?.split(/(?<=[.!?])\s/)[0] || t.pause;
         else if (a.kind === 'move') narration = t.move(ctx.place.site?.name || ctx.place.name);
         else if (a.kind === 'buy') narration = t.buy(r.delta.items[0]?.name?.[ctx.language] || '', `${-r.delta.bits} ${ctx.language === 'es' ? 'Olas' : 'Bits'}`);

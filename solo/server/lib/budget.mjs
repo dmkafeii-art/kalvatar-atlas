@@ -53,12 +53,13 @@ export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now
   }
 
   // Counts one turn against the per-minute window, then the daily quota. A refused quota gives the minute back.
-  async function admitTurn(userId) {
+  async function admitTurn(userId,{continuation=false}={}) {
     const t = seconds(), minute = Math.floor(t / 60);
     const minuteKey = `turn-minute:${userId}:${minute}`, dayKey = `turn-day:${userId}:${day()}`;
     const upsert = 'INSERT INTO solo_rate (key, count, expires_at) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = count + 1 WHERE count < ?';
     const [, minuteRes] = await db.batch([stmt('DELETE FROM solo_rate WHERE expires_at <= ?', t), stmt(upsert, minuteKey, (minute + 2) * 60, limits.userTurnsPerMinute)]);
     if (!minuteRes.meta.changes) return { ok: false, code: 'rate_limited', retryAfter: (minute + 1) * 60 - t };
+    if(continuation)return {ok:true};
     const dayRes = await stmt(upsert, dayKey, t + 2 * 86400, limits.userDailyTurns).run();
     if (!dayRes.meta.changes) {
       await stmt('UPDATE solo_rate SET count = count - 1 WHERE key = ? AND count > 0', minuteKey).run();

@@ -1,8 +1,8 @@
 // Versioned save state for Kalvatar: Tales of the Isles.
 // A save is two JSON documents: `state` (everything the player may see) and `secret` (server only: the dice seed
 // and the hidden truths of save-local scenes). Nothing in either is ever written back to the Atlas.
-import { createCharacter, normalizeNarrative } from '../../character.mjs';
-import { RULES_VERSION, ATTRIBUTES } from '../../rules.mjs';
+import { createCharacter, normalizeNarrative, SKILLS } from '../../character.mjs';
+import { RULES_VERSION, ATTRIBUTES, DIFFICULTIES } from '../../rules.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
 
@@ -142,6 +142,14 @@ export function validateState(state, world) {
   }
   if (hist.focus != null && (typeof hist.focus !== 'string' || !ID.test(hist.focus))) fail('history focus');
   if (hist.restores != null && !isInt(hist.restores, 0, 1e7)) fail('history restores');
+  // Optional, backward-compatible server-staged check. No die is stored or exposed.
+  if(state.pendingCheck!=null){
+    const p=state.pendingCheck,c=p.check,a=p.action;
+    if(state.status!=='active'||!isInt(p.baseVersion,1,1e9)||!isText(p.requestId,64)||!isText(p.requestHash,64)||!(/^[a-f0-9]{64}$/).test(p.requestHash)||
+      typeof p.diagnostics!=='boolean'||!(a&&(a.type==='free'&&isText(a.text,500)&&a.text.trim()||a.type==='choice'&&isText(a.choiceId,120)))||
+      !(p.selected===null||isText(p.selected,120))||!c||!Object.hasOwn(SKILLS,c.skill)||!DIFFICULTIES.includes(c.dc)||!['normal','advantage','disadvantage'].includes(c.mode)||
+      !['harm','time','trust','opportunity','none'].includes(c.stakes)||!isText(c.reason,160)||!isInt(p.modifier,-1,5))fail('pending check');
+  }
   const cp = state.checkpoint;
   if (cp != null && (!isInt(cp.turn, 0, hist.turns) || !CHECKPOINT_REASONS.includes(cp.reason) || !world.isPlace(cp.placeId))) fail('checkpoint');
   return state;
