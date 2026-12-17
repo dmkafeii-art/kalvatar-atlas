@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-16, Nova: Dante, public Hunter profile
+
+- Owner approved Dante as an official Atlas character: Silver Hunter, elf, The Black Bulls, appearance, combat improvisation and public reputation. The exact homeland is unresolved; no surname, age, company rank, captain, ship, location, new event, intimate relationship or private adventure clue added. Bilingual source-limited folk entry with two aligned sections and four facts; no new art. New share pages use the Atlas cover; data and script cache revisions bumped. Existing entries preserved byte-for-byte apart from append separators. Public profile is not an automatic RPG encounter; private contacts handled separately. Full CI and browser/deployment pending.
+
 ## 2026-12-16, Nova: official Kalvatar portal
 
 - Standalone `portal/index.html`, `portal/build.mjs`, `portal/README.md` added to main. English/Spanish gateway to the Atlas (`https://atlas.kalvatar.com/`), hosted RPG (`https://play.kalvatar.com/`, private alpha) and existing Campaigns host. Reuses approved harbor/Goldwind/departure/companions art, Cormorant and two unchanged original OST tracks; audio is opt-in. Build produces `portal-dist/` with ten allowlisted media/license files only, no Atlas data, API, auth or private records. Local full build, links, copy parity, media references and JS syntax passed; both MP3 hashes match the manifest. Hosted preview `https://atlas.kalvatar.com/portal/` verified live. Desktop browser: hero and card art, fonts, EN/ES switch, music playback, pause and next track passed; no horizontal overflow. Mobile browser QA remains pending. Pages deployment succeeded; Atlas checks fail on the pre-existing `godWorshipRegions is not defined` issue. Cloudflare dashboard requires sign-in; apex attachment pending. Do not touch Atlas or RPG DNS/auth in the portal release. Cloudflare Pages deployment settings in `portal/README.md`.
