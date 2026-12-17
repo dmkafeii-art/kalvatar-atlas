@@ -109,6 +109,20 @@ export function informationIntent(text) {
   if(inquiry||seeking&&/\b(?:bed|room|passage|ticket|shop|market|work|job|cama|cuarto|habitacion|pasaje|boleto|tienda|mercado|trabajo|empleo)\b/.test(t))return 'inquiry';
   return null;
 }
+// Clear scene exits and new addressees; do not infer a separation from a mere name or suggestion.
+function separationTarget(text, people, focus, lang){
+  const t=folded(text).replace(/^[*\s]+|[.!*\s]+$/gu,'');
+  const m=t.match(/^(?:(?:i|we)\s+)?(?:part ways(?: with)?|split up(?: with)?|go our separate ways|say goodbye(?: to)?|walk away(?: from)?|leave (?:him|her|them) behind|nos separamos|cada uno sigue su camino|me separo(?: de)?|me despido(?: de)?|me alejo(?: de)?|ya nos separamos|we already parted ways)(?:\s+(.+))?$/u);
+  if(!m)return null;
+  if(!m[1]||/^(?:him|her|them|each other|el|ella|ellos|la|lo)$/u.test(m[1]))return people.some(n=>n.id===focus)?focus:null;
+  const hits=people.filter(n=>{const name=folded(textOf(n.name,lang));return [name,name.split(' ')[0]].includes(m[1]);});
+  return hits.length===1?hits[0].id:null;
+}
+function newAddressee(text){
+  const t=folded(text).replace(/^[*\s]+/u,'');
+  const m=t.match(/^(?:(?:i|then i)\s+)?(?:ask|approach|talk to|speak to|turn to|pregunto a|le pregunto a|me acerco a|hablo con|me dirijo a)\s+(?:(?:a|an|the|another|some|a different|un|una|al|el|la|otro|otra)\s+)([^.!?,;:*]+)/u);
+  return m?m[1].trim().split(/\s+(?:about|where|if|whether|for|how|what|who|por|sobre|si|donde|cuando|como|que)\b/u)[0].slice(0,80):null;
+}
 const isCommitment = a => a && (['buy','rest','travel','work','drop','recruit','dismiss','lodging'].includes(a.kind)||a.price!=null);
 const textOf = (v, lang) => (v && typeof v === 'object' ? v[lang] ?? v.en : v) ?? '';
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -162,7 +176,7 @@ export function loadScenario(scenario, world) {
 
 // ---------------------------------------------------------------- engine
 
-const PRIORITY = { restore: 0, recover: 0, quest: 0, lodging: 1, contact: 1, talk: 1, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+const PRIORITY = { restore: 0, recover: 0, quest: 0, lodging: 1, contact: 1, talk: 1, approach: 2, part: 9, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
   const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
@@ -208,16 +222,17 @@ export function createEngine({ world, scenarios = [] }) {
 
   const activeRoom = state => state.lodging && state.time.elapsedMinutes < state.lodging.expiresAt ? state.lodging : null;
   const privateScene = state => activeRoom(state)?.inside === true;
-  const npcsHere = state => Object.values(state.npcs).filter(n => privateScene(state)
+  const physicallyHere = state => Object.values(state.npcs).filter(n => privateScene(state)
     ? n.id===state.lodging.guestId && n.met && n.status==='present'
     : n.status === 'companion' || (n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
+  const npcsHere = state => physicallyHere(state).filter(n=>!(state.history.sceneApart||[]).includes(n.id));
   const roomView = state => {
     const r=activeRoom(state);if(!r)return null;
     const site=r.siteId?world.siteOf(r.placeId,r.siteId):null;
     return {...r,town:world.entry(r.placeId)?.title,district:site?.name||site?.label||null,minutesLeft:r.expiresAt-state.time.elapsedMinutes,
       guest:r.guestId?state.npcs[r.guestId]?.name:null,invited:r.invitedId?state.npcs[r.invitedId]?.name:null};
   };
-  const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Interior de tu cuarto privado en la posada. Solo las personas invitadas están presentes.':'Inside your rented private inn room. Only invited people are present.'}:livingScene(world,state,clockOf(state));
+  const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Interior de tu cuarto privado en la posada. Solo las personas invitadas están presentes.':'Inside your rented private inn room. Only invited people are present.'}:(()=>{const scene=livingScene(world,state,clockOf(state));return {...scene,present:scene.present.filter(entry=>npcsHere(state).some(n=>n.entry===entry))};})();
   function expireRoom(state){
     if(state.lodging&&!activeRoom(state))delete state.lodging;
   }
@@ -310,6 +325,13 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if (state.status !== 'active') return list;
     lodgingActions(state,add);
+    // Being in the same district is not the same as being in the same encounter.
+    for(const n of physicallyHere(state).filter(n=>n.met&&(state.history.sceneApart||[]).includes(n.id))){
+      add({id:'approach:'+n.id,kind:'approach',npc:n.id,label:{en:'Rejoin '+n.name.en,es:'Vuelve con '+n.name.es},minutes:2,outcome:{text:{en:'You approach '+n.name.en+' again.',es:'Vuelves a acercarte a '+n.name.es+'.'},effects:[]}});
+    }
+    for(const n of npcsHere(state).filter(n=>n.met&&n.status!=='companion')){
+      add({id:'part:'+n.id,kind:'part',npc:n.id,label:{en:'Part ways with '+n.name.en,es:'Despídete de '+n.name.es},minutes:2,outcome:{text:{en:'You part ways with '+n.name.en+'.',es:'Te despides de '+n.name.es+'.'},effects:[]}});
+    }
     if(privateScene(state)){
       add({id:'look',kind:'look',label:{en:'Look around your room',es:'Observa tu cuarto'},minutes:2,outcome:{text:null,effects:[]}});
       add({id:'wait',kind:'wait',label:{en:'Wait a while',es:'Espera un rato'},minutes:60,outcome:{text:null,effects:[]}});
@@ -532,7 +554,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Narrator proposals that may touch soft state, with tighter bounds than trusted effects.
   function softEffects(state, proposals, ctx, check, rejected) {
     const counts = {}, out = [];
-    const present = new Set(npcsHere(state).filter(n => n.met).map(n => n.id));
+    const present = new Set(npcsHere(state).filter(n => n.met&&ctx.npcs.some(visible=>visible.id===n.id)).map(n => n.id));
     for (const p of proposals || []) {
       const reject = why => rejected.push({ proposal: p, why });
       if (!p || !SOFT_EFFECTS.includes(p.type)) { reject('not a soft effect'); continue; }
@@ -579,17 +601,21 @@ export function createEngine({ world, scenarios = [] }) {
     const c = state.character;
     const known = npcsHere(state).filter(n => n.met || n.status === 'companion');
     const input = splitPlayerInput(action.text || '');
-    const addressed = action.type==='free'&&!input.oocOnly?resolveNamedAddress(input.inCharacter,known,lang):null;
+    const addressed = action.type==='free'&&!input.oocOnly?resolveNamedAddress(input.inCharacter,physicallyHere(state),lang):null;
+    const other = action.type==='free'&&!input.oocOnly&&!addressed?newAddressee(input.inCharacter):null;
+    const roleHits=other?npcsHere(state).filter(n=>{const role=folded(textOf(n.role,lang));return role===other||role.split(/\s+/u).includes(other);}):[];
+    const roleTarget=roleHits.length===1?roleHits[0].id:null;
     const quests=questContinuity(state);
     const namedVisit = action.type==='free'&&!input.outOfCharacter.length?resolveNamedVisit(input.inCharacter,Object.values(state.npcs),lang,quests):null;
     const visitNpc=namedVisit?state.npcs[namedVisit.id]:null;
     const visit=visitNpc?{...namedVisit,...knownLocation(state,visitNpc),present:known.some(n=>n.id===visitNpc.id),lastKnown:visitNpc.status!=='present'&&visitNpc.status!=='companion'}:null;
-    const focus = known.find(n => n.id === (addressed?.id || visit?.id || state.history.focus));
+    const focus = known.find(n => n.id === (addressed?.id || visit?.id || (other?roleTarget:state.history.focus)));
+    const apart=(state.history.sceneApart||[]).map(id=>state.npcs[id]).filter(Boolean).map(n=>({id:n.id,name:textOf(n.name,lang)}));
     const last = state.history.lastExchange;
-    const lastExchange = last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
+    const lastExchange = !other&&last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
     return {
       input,
-      conversation: { focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
+      conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
       personalContact: contactContext(state,action,focus?.id,world),
       localScene: roomScene(state),
@@ -701,7 +727,20 @@ export function createEngine({ world, scenarios = [] }) {
         const togetherId=together&&activeRoom(state)?.invitedId?'lodging:return:'+activeRoom(state).invitedId:together&&ctx.conversation.focus?'lodging:invite:'+ctx.conversation.focus.id:null;
         const directRoom=roomRent?'lodging:rent':roomReturn?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
         const mentionOnly=activeRoom(state)&&/^(?:(?:i (?:already )?(?:have|rented|have rented|booked)|i've rented)|(?:ya )?(?:tengo|alquile|he alquilado|reserve)) (?:a |my |un |una |mi )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText.replace(/^["“«]+|["”»]+$/gu,''));
-        if(directRoom&&!ctx.input.outOfCharacter.length){
+        const partId=separationTarget(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met||n.status==='companion'),state.history.focus,lang);
+        const partAction=partId?offered.find(a=>a.available&&a.npc===partId&&['part','dismiss'].includes(a.kind)):null;
+        const returnId=ctx.conversation.addressed?.id||ctx.conversation.visit?.id;
+        const approach=returnId?offered.find(a=>a.available&&a.id==='approach:'+returnId):null;
+        if(partAction&&!ctx.input.outOfCharacter.length){
+          selected=partAction;
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-separation'};
+        }else if(approach&&!ctx.input.outOfCharacter.length){
+          selected=approach;
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-rejoin'};
+        }else if(ctx.conversation.roleTarget&&!ctx.input.outOfCharacter.length){
+          selected=offered.find(a=>a.available&&a.kind==='talk'&&a.npc===ctx.conversation.roleTarget)||null;
+          record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-role-address'};
+        }else if(directRoom&&!ctx.input.outOfCharacter.length){
           selected=offered.find(a=>a.available&&a.id===directRoom)||null;
           record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-lodging'};
         }else if(mentionOnly&&!ctx.input.outOfCharacter.length){
@@ -741,6 +780,13 @@ export function createEngine({ world, scenarios = [] }) {
       selected=offered.find(a=>a.available&&a.id===`talk:${ctx.conversation.addressed.id}`)||null;
       narratorCheck=null;
       record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'explicit-address'};
+    }
+    // Asking a different person never falls back to the old interlocutor. A concrete
+    // role match can be used; otherwise the DM may describe an anonymous local's answer.
+    if(!resume&&!oocOnly&&ctx.conversation.newAddressee&&selected?.kind==='talk'&&selected.npc!==ctx.conversation.roleTarget){
+      record.rejected.push({stage:'interpret',why:'talk target differs from new addressee'});
+      selected=ctx.conversation.roleTarget?offered.find(a=>a.available&&a.npc===ctx.conversation.roleTarget&&a.kind==='talk')||null:null;
+      narratorCheck=null;
     }
     // A food search is its own free action: no charge or automatic entry, regardless of the model's pick.
     // Other unmistakable inquiries may prompt dialogue or a free look, but cannot accept a paid offer.
@@ -845,6 +891,21 @@ export function createEngine({ world, scenarios = [] }) {
         next.npcs[id]={id,entry:null,saveLocal:true,name:{en:names[style],es:names[style]},role:{en:'a local food seller',es:'alguien que vende comida'},placeId:loc.placeId,siteId:loc.siteId,status:'present',met:false,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
       }
     }
+    const sceneChanged=JSON.stringify(state.location)!==JSON.stringify(next.location)||privateScene(state)!==privateScene(next);
+    if(restoring||sceneChanged){next.history.sceneApart=[];next.history.focus=null;next.history.lastExchange=null;}
+    if(!oocOnly&&!restoring){
+      if(['part','dismiss'].includes(selected?.kind)){
+        next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),selected.npc])];
+        next.history.focus=null;next.history.lastExchange=null;
+        if(next.lodging?.guestId===selected.npc)next.lodging.guestId=null;
+        if(next.lodging?.invitedId===selected.npc)next.lodging.invitedId=null;
+      }else if(selected?.kind==='approach'){
+        next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>id!==selected.npc);
+        next.history.lastExchange=null;
+      }else if(ctx.conversation.newAddressee){
+        next.history.focus=null;next.history.lastExchange=null;
+      }
+    }
     const reunited=advanceContact(next,selected);
     syncLiving(world,next,clockOf(next));
     if(reunited)next.history.focus=reunited;
@@ -865,12 +926,34 @@ export function createEngine({ world, scenarios = [] }) {
         delta: summarizeDelta(state, next),
       },
     };
+    // A selected separation is final for this encounter; a new addressee is not the old focus.
+    if(ctx.conversation.newAddressee&&!oocOnly){
+      const target=ctx.conversation.roleTarget;
+      narrateCtx.npcs=narrateCtx.npcs.filter(n=>n.id===target);
+      narrateCtx.localScene={...narrateCtx.localScene,present:narrateCtx.localScene.present.filter(entry=>next.npcs[target]?.entry===entry)};
+      narrateCtx.conversation.focus=narrateCtx.npcs[0]?{id:narrateCtx.npcs[0].id,name:narrateCtx.npcs[0].name}:null;
+      narrateCtx.conversation.lastExchange=null;
+      delete narrateCtx.conversation.previousWithFocus;
+    }
     const told = await narrator.narrate(narrateCtx);
     record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
+    // Dropping a bad speaker label is not enough: that would leave impossible dialogue in prose.
+    const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id);
+    const apartIds=new Set((next.history.sceneApart||[]));
+    const wrongScene=id=>absentSpeaker(id)&&(apartIds.has(id)||Boolean(ctx.conversation.newAddressee)||Boolean(state.npcs[id]?.met));
+    if(!oocOnly&&(wrongScene(told.proposal?.speaker)||(Array.isArray(told.proposal?.speech)&&told.proposal.speech.some(x=>wrongScene(x?.npc))))){
+      record.rejected.push({stage:'narrate',why:'discarded prose attributed to an absent or unrelated NPC'});
+      const authored=narrateCtx.resolution.authored;
+      const fallback=selected&&['part','dismiss'].includes(selected.kind)
+        ? (lang==='es'?'Te despides y cada uno sigue su camino.':'You part company and each go your own way.')
+        : (lang==='es'?'Puedes dirigirte a la persona que buscas. El interlocutor anterior no responde en esta escena.':'You can approach the person you seek. Your previous interlocutor does not answer in this scene.');
+      Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
+      delete nv.value.interlude;delete nv.value.aftermath;
+    }
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest');
     const r=activeRoom(next);
@@ -904,10 +987,10 @@ export function createEngine({ world, scenarios = [] }) {
       const speakers = [...new Set((nv.value.speech||[]).map(s=>s.npc).filter(canFocus))];
       const spoken = canFocus(nv.value.speaker)?nv.value.speaker:speakers.length===1?speakers[0]:null;
       const addressed = reunited || selected?.npc || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
-      next.history.focus = canFocus(addressed) ? addressed : !moved && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
+      next.history.focus = ['part','dismiss'].includes(selected?.kind) ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : !moved && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if (restoring) next.history.lastExchange = null;
-    else if (!oocOnly) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.narration,360) };
+    else if (!oocOnly&&!['part','dismiss'].includes(selected?.kind)) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.narration,360) };
     // Keep an individual conversation's last beat through site changes, independent of the global recap.
     // Do not store a GM aside, movement, or unrelated actions as something the NPC heard.
     if(!restoring&&!oocOnly&&!ctx.input.outOfCharacter.length&&JSON.stringify(state.location)===JSON.stringify(next.location)){
@@ -927,6 +1010,8 @@ export function createEngine({ world, scenarios = [] }) {
     const open = affordances(next).filter(a => a.available);
     const choices = [];
     for (const ch of nv.value.choices) { const offeredAction=open.find(a=>a.id===ch.id); if(offeredAction&&!choices.some(x=>x.id===ch.id))choices.push({id:ch.id,label:textOf(offeredAction.label,lang)}); }
+    const focusExit=open.find(a=>a.npc===next.history.focus&&['part','dismiss'].includes(a.kind));
+    if(focusExit&&choices.length<5&&!choices.some(c=>c.id===focusExit.id))choices.push({id:focusExit.id,label:textOf(focusExit.label,lang)});
     for (const a of suggest(open, 5)) {
       if (choices.length >= 5) break;
       if (!choices.some(c => c.id === a.id)) choices.push({ id: a.id, label: textOf(a.label, lang) });
