@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (CI pending; owner request 17 Dec):** save-local scene separation, explicit new conversational targets and actionable dialogue pacing. Branch `nova/solo-scene-presence`.
+
 - **Implemented — Nova (owner approved 17 Dec; CI pending):** extend bilingual NPC portrayal registry from 12 to 20; Johann Faust is a jovial, gallant, roguish swashbuckler rather than a solemn knight. Branch `nova/solo-npc-personalities-2`; no new encounters or permissions.
 
 - **Merged — Nova (owner approved 17 Dec; CI passed; Worker rollout unverified):** first twelve bilingual NPC personality profiles, including approved Albion, Bramgard and Titania corrections. Present-scene portrayal and met Atlas-linked personal contact context; no new encounters, private records or authority. Branch `nova/solo-npc-personalities`.
