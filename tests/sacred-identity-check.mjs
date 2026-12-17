@@ -37,6 +37,6 @@ assert.ok(en.divineProfile(en.byId.eo).includes('Individual sacred symbol'));
 assert.ok(sp.divineProfile(sp.byId.eo).includes('Símbolo sagrado individual'));
 assert.ok(!limited.divineCatalogue().includes('A rising sun over three waves'));
 assert.ok(html.indexOf('sacred-identity.js?v=1')<html.indexOf('app.js?v='));
-assert.ok(html.includes('divinity.css?v=2'));
+assert.ok(Number(html.match(/divinity\.css\?v=(\d+)/)?.[1])>=2, 'divinity stylesheet includes sacred identity styles or a newer revision');
 new Function(app);
 console.log('Sacred identity: bilingual data, unique vector emblems, profile rendering, discovery gating, script order and syntax passed.');
