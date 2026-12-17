@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG: second approved NPC personality round (Nova)
+
+- Eight additional EN/ES public-character portrayals (Brag, Cassius, Hesper Quarrie, Azhani, Hellion Veyr, Evelyne Vaelmont, Johann Faust and Mother Kess). Kafeii approved all and clarified Faust is jovial, gallant, roguish, lightly theatrical and disciplined when duty demands. Total 20. Same existing presence and save-local contact rules; no spawn, quest, romance, private lore, budget, UI or save changes. Local Node regression passed using actual narrator/identity modules and current Atlas ID/category projection; CI/live model/rollout pending. First-round PR #69 passed full CI and merged into `nova/solo-rpg`; deployment not verified.
+
 ## 17 December 2026 — Solo RPG: first twelve owner-approved NPC personalities (Nova)
 
 - Server-only behavioral registry keyed by 12 public Atlas IDs, EN/ES; approved corrections for Albion, Bramgard and Titania. Existing scheduled NPCs use the registry; an already-met save-local contact with an exact Atlas reference gets the public-character portrayal separate from the player's notes. Unlinked contacts retain their own notes; no new NPC schedule, auto-summon, recruitment, romance permission, private campaign lore, save migration, billing or extra calls. The engine still owns presence and party. Crowd packing trims optional non-focus notes first; full focused portrayal retained within existing budgets. Local Node checks against current Atlas ID/category projection and actual narrator modules passed (12 IDs, both languages, absent-profile isolation, contact authority, prompt limits). Full CI/live model and deployment pending. Titania's spontaneous company is a portrayal cue only; actual participation needs an authorized encounter/party mechanic.

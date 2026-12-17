@@ -6,7 +6,7 @@ import {contactPortrayal} from '../server/lib/contacts.mjs';
 import {buildPrompt,BUDGET} from '../server/lib/narrator/prompt.mjs';
 import {readFileSync} from 'node:fs';
 const atlas=JSON.parse(readFileSync(new URL('../../entries.json',import.meta.url),'utf8'));
-assert.equal(NPC_PERSONALITY_IDS.length,12);
+assert.equal(NPC_PERSONALITY_IDS.length,20);
 for(const id of NPC_PERSONALITY_IDS){
  assert(atlas.some(e=>e.id===id&&e.category==='folk'),id+' references actual Atlas folk');
  const npc={id:'canon:'+id,entry:id,saveLocal:false};
@@ -20,6 +20,9 @@ for(const id of NPC_PERSONALITY_IDS){
 assert.match(npcPersonality('captain-bramgard'),/Drunk almost all the time since the Kraken's Maw/);
 assert.match(npcPersonality('albion-tempest'),/terrifying, exceptional sight/);
 assert.match(npcPersonality('titania-and-the-iron-swan'),/mundane city errands/);
+assert.match(npcPersonality('johann-faust'),/Jovial, gallant and roguish/);
+assert.match(npcPersonality('johann-faust','es'),/Jovial, galante y pícaro/);
+assert.match(npcPersonality('johann-faust'),/disciplined when duty calls/);
 assert.equal(npcPersonality('constructor'),null);
 assert.equal(npcIdentity({id:'local:other',entry:'dante',saveLocal:true}),null);
 assert.equal(npcIdentity({id:'canon:andy-lodge-clerk',entry:'andy-lodge-clerk',saveLocal:false}).age,15);
@@ -44,4 +47,4 @@ for(const language of ['en','es']){
   assert(p.system.length<=BUDGET[kind].system&&p.scene.length<=BUDGET[kind].scene&&p.turn.length<=BUDGET[kind].turn);
  }
 }
-console.log('12 bilingual NPC profiles, canonical references, scene prompt scope and save-local contact checks passed.');
+console.log('20 bilingual NPC profiles, canonical references, scene prompt scope and save-local contact checks passed.');
