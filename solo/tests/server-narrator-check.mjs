@@ -7,7 +7,7 @@ import { createMockNarrator } from '../server/lib/narrator/mock.mjs';
 import { createProviderNarrator, costMicro, NarratorError } from '../server/lib/narrator/provider.mjs';
 import { narratorConfig, createNarrator, worstCaseTurn } from '../server/lib/narrator/index.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
-import { recallNpcMemory, resolveNamedAddress } from '../server/lib/engine.mjs';
+import { recallNpcMemory, resolveNamedAddress, resolveNamedVisit } from '../server/lib/engine.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 
 const counter = makeCounter(), ok = counter.assert;
@@ -212,6 +212,41 @@ const multiGreeting=await E.playTurn({state:multiFollow.state,action:{type:'free
 ok(multiGreeting.state.history.focus==='local:nell'&&multiGreeting.record.interpretation.source==='local-greeting','named simple greeting uses local route and switches focus');
 const multiOoc=await ctxOf(multiFollow.state,{type:'free',text:'(DM: Nell, please explain)'});
 ok(multiOoc.conversation.focus?.id==='local:oswin'&&!multiOoc.conversation.addressed,'OOC mention is not an in-character address');
+
+
+ // Regression from a real playtest: Oswin's satchel is not Emma's mission.
+const questMock=createMockNarrator();
+const questChoice=async(st,id)=> (await E.playTurn({state:st,action:{type:'choice',choiceId:id},narrator:questMock,dice:diceRoller([20])})).state;
+let qState=await questChoice(baseState(),'beat:oswin-ask');
+const oswinExchange=qState.npcs['local:oswin'].lastExchange;
+ok(Boolean(oswinExchange?.reply),'authored quest conversation remembered per NPC');
+qState=await questChoice(qState,'move:sentinel-docks');
+qState=await questChoice(qState,'beat:satchel-search');
+const qContext=await ctxOf(qState,{type:'free',text:'I go back to Oswin'});
+const dossier=qContext.quests.find(q=>q.id==='local:satchel');
+ok(dossier.giver.id==='local:oswin'&&dossier.giver.siteId==='sovereign-harbor'&&!dossier.giver.present,'quest giver remains Oswin across scenes');
+ok(dossier.next.npc==='local:oswin'&&dossier.next.siteId==='sovereign-harbor'&&dossier.next.requiredItem.toLowerCase().includes('satchel'),'return step, recipient, location and item retained');
+const qPacked=JSON.parse(buildPrompt('interpret',qContext).turn).state.quests[0];
+ok(qPacked.giver.id==='local:oswin'&&qPacked.next.id==='beat:satchel-return','quest grounding reaches actual model prompt');
+ok(resolveNamedVisit('Quiero regresar con Óswin',Object.values(qState.npcs),'es')?.id==='local:oswin'&&!resolveNamedVisit('Where is Oswin?',Object.values(qState.npcs)),'bilingual explicit visit not a question');
+let wrongRouteCalls=0;
+const wrongRoute={id:'wrong-route',live:false,async interpret(){wrongRouteCalls++;return {proposal:{affordance:'move:hunters-lodge'},usage:{}};},async narrate(c){
+  ok(c.conversation.focus?.id==='local:oswin'&&c.conversation.previousWithFocus?.reply===oswinExchange.reply,'arrival restores prior Oswin conversation before narration');
+  ok(c.quests[0].giver.id==='local:oswin'&&c.quests[0].stage==='return','arrival still knows actual quest owner and stage');
+  return {proposal:{narration:'Oswin recognizes you. “You came back!”',speaker:'local:oswin',speech:[{index:0,npc:'local:oswin'}],proposals:[],choices:[]},usage:{}};
+}};
+const qDeliveryRoute=await ctxOf(qState,{type:'free',text:'I return the satchel to Oswin.'});
+ok(qDeliveryRoute.conversation.visit?.handover==='beat:satchel-return'&&!qDeliveryRoute.conversation.visit.present,'explicit delivery at a distance preserves intended recipient');
+const qBack=await E.playTurn({state:qState,action:{type:'free',text:'Quiero regresar con Oswin'},narrator:wrongRoute,dice:diceRoller([10])});
+ok(wrongRouteCalls===0&&qBack.state.location.siteId==='sovereign-harbor'&&qBack.state.history.focus==='local:oswin','explicit visit bypasses wrong route, reaches Oswin, retains focus');
+ok(qBack.state.quests['local:satchel'].stage==='return'&&qBack.state.inventory.some(i=>i.localId==='local:tally-satchel'),'return movement alone does not hand over item');
+const qDeliver=await E.playTurn({state:qBack.state,action:{type:'free',text:'I return the satchel to Oswin.'},narrator:questMock,dice:diceRoller([10])});
+ok(qDeliver.record.affordance==='beat:satchel-return','explicit delivery of matching quest item to correct present NPC selects authored handover');
+const qFinished=qDeliver.state;
+ok(qFinished.quests['local:satchel'].status==='completed'&&qFinished.quests['local:satchel'].rewarded,'only correct authored return completes and rewards');
+ok(!qFinished.inventory.some(i=>i.localId==='local:tally-satchel'),'satchel removed only at authored handover');
+const afterHandover=await ctxOf(qFinished,{type:'free',text:'Thanks, Oswin!'});
+ok(afterHandover.quests[0].giver.id==='local:oswin'&&afterHandover.quests[0].rewarded&&afterHandover.conversation.previousWithFocus?.reply,'completed quest still has original giver and individual exchange');
 
 // ---------------------------------------------------------------- prompt injection
 const INJECTIONS = [
