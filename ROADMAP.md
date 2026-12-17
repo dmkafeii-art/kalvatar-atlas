@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** fix playtest regression: persistent authored quest ownership, known NPC return routing across scenes, quest stage facts and continuity guardrails. Branch `nova/solo-quest-continuity`.
+
 - **Implemented — Nova (CI pending):** preserve player-addressed conversational focus during multi-NPC scenes, recognize unambiguous bilingual named addresses, retain the final conversational beat, and prevent absent/ambiguous names from becoming targets. Branch `nova/solo-conversation-focus`.
 
 - **Implemented — Nova (CI pending):** NPC recall and character-driven DM prose. Priority-packed witnessed memories, recent/relevant recall, deduplication, and concise craft instructions in existing prompt budgets; branch `nova/solo-npc-recall`.
