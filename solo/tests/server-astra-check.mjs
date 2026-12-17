@@ -54,7 +54,7 @@ console.log('Astra checks:',counter.count, 'conservative free-turn reserves:',tw
 
 
 // Production hybrid: actions use Sol, visible story uses Astra; prices and retries follow the phase.
-const hybridEnv={...env,SOLO_GLOBAL_MONTHLY_MICROUSD:'20000000',SOLO_USER_DAILY_MICROUSD:'1000000',SOLO_USER_MONTHLY_MICROUSD:'6000000',
+const hybridEnv={...env,SOLO_GLOBAL_MONTHLY_MICROUSD:'20000000',SOLO_USER_DAILY_MICROUSD:'3000000',SOLO_USER_MONTHLY_MICROUSD:'6000000',
   SOLO_INTERPRET_MODEL:'gpt-6.2-sol',SOLO_INTERPRET_PRICE_INPUT_PER_MTOK:'2',SOLO_INTERPRET_PRICE_OUTPUT_PER_MTOK:'10',
   SOLO_INTERPRET_PRICE_CACHED_INPUT_PER_MTOK:'0.10',SOLO_INTERPRET_PRICE_CACHE_WRITE_PER_MTOK:'2.50'};
 const hc=narratorConfig(hybridEnv);
