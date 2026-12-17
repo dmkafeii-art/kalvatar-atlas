@@ -124,7 +124,8 @@ function storyParts(value,ooc=false,speech=[]){
  return parts;
 }
 // A color is a visual signature, not an alignment, emotional state or relationship rating.
-const DIALOGUE_PALETTE=Object.freeze(['teal','amber','blue','wine','violet','copper','slate']);
+// Keep canonical signature colors; other identities are deterministically mapped from their persistent NPC id.
+const DIALOGUE_PALETTE=Object.freeze(['teal','amber','blue','wine','violet','copper','slate','moss','aqua','rose','indigo','coral','lime','sky','plum','ochre']);
 const KNOWN_DIALOGUE=Object.freeze({'canon:emma-lindholm':'teal','canon:andy-lodge-clerk':'amber','canon:avalan-grant':'wine','canon:lucy-grant':'violet','canon:brag':'copper','local:oswin':'blue','local:nell':'slate'});
 function dialogueTone(id){
  if(typeof id!=='string'||!id)return 'neutral';
@@ -143,8 +144,8 @@ function renderStory(text,ooc,turn){
    const speaker=tagged?speech.find(x=>x.index===part.index):count===1?turn?.speaker:null;
    const tone=dialogueTone(speaker?.id),name=dialogueName(speaker);
    const block=el('blockquote',null,'npc-dialogue dialogue-'+tone);
-   if(name)block.append(el('span',name,'dialogue-name'));
-   block.append(document.createTextNode(part.text));root.append(block);
+   if(name&&speaker?.id){block.setAttribute('data-speaker-id',speaker.id);block.append(el('span',name,'dialogue-name'))}
+   block.append(el('span',part.text,'dialogue-text'));root.append(block);
   }else root.append(document.createTextNode(part.text));
  }
 }

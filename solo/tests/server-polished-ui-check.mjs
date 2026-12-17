@@ -33,12 +33,18 @@ ui.renderStory(text,false);
 ok(get('story').children.filter(x=>x.tag==='blockquote').length===3,'semantic quote blocks');
 ui.renderStory(text,true);ok(get('story').children.length===1&&get('story').children[0].tag==='text','OOC remains text');
 ui.renderStory('“<img src=x onerror=alert(1)>”',false);
-ok(get('story').children[0].children[0].textContent==='“<img src=x onerror=alert(1)>”','markup remains inert text');
+ok(get('story').children[0].children[0].tag==='span'&&get('story').children[0].children[0].className==='dialogue-text'&&get('story').children[0].children[0].textContent==='“<img src=x onerror=alert(1)>”','markup remains inert text');
 const emma={id:'canon:emma-lindholm',name:{en:'Emma Lindholm',es:'Emma Lindholm'}},andy={id:'canon:andy-lodge-clerk',name:{en:'Andy',es:'Andy'}};
 ui.renderStory('Emma smiles. “Hello there.” Andy waves. «¿Sí?»',false,{speech:[{index:0,...emma},{index:1,...andy}]});
 let blocks=get('story').children.filter(x=>x.tag==='blockquote');
 ok(blocks.length===2&&blocks[0].className.includes('dialogue-teal')&&blocks[1].className.includes('dialogue-amber'),'distinct explicit speaker colors');
 ok(blocks[0].children[0].textContent==='Emma Lindholm'&&blocks[1].children[0].textContent==='Andy','known name per quote');
+ok(blocks[0].attrs['data-speaker-id']===emma.id&&blocks[1].attrs['data-speaker-id']===andy.id,'persistent id per dialogue card');
+const sentence='Emma smiles. “Hello there.” Andy waves. «¿Sí?»';
+ok(get('story').children.map(n=>n.tag==='blockquote'?n.children.at(-1).textContent:n.textContent).join('')===sentence,'labels do not change or reorder narration and quoted text');
+ui.renderStory('Andy answers. “Of course.” Emma grins. «¡Hola!» Andy laughs. “Again!”',false,{speech:[{index:0,...andy},{index:1,...emma},{index:2,...andy}]});
+blocks=get('story').children.filter(x=>x.tag==='blockquote');
+ok(blocks.map(b=>b.className).join('|')==='npc-dialogue dialogue-amber|npc-dialogue dialogue-teal|npc-dialogue dialogue-amber','alternating/repeated speakers retain their identity regardless of quote order or language');
 ui.renderStory('A sign reads "Lodge". Andy says, "Yes".',false,{speech:[{index:1,...andy}]});
 blocks=get('story').children.filter(x=>x.tag==='blockquote');
 ok(blocks.length===1&&blocks[0].className.includes('dialogue-amber'),'short attributed dialogue and skipped label maintain quote indexes');
@@ -47,12 +53,13 @@ ok(get('story').children.every(x=>x.tag!=='blockquote'||x.className.includes('di
 ui.renderStory('“Hello there.”',false,{speaker:emma});
 ok(get('story').children[0].className.includes('dialogue-teal'),'single historical primary speaker uses stable accent');
 ui.renderStory('“Hello there.”',false,{speaker:emma,speech:[]});
-ok(get('story').children[0].className.includes('dialogue-neutral'),'explicit empty attribution remains neutral');
+ok(get('story').children[0].className.includes('dialogue-neutral')&&!get('story').children[0].attrs['data-speaker-id']&&get('story').children[0].children.length===1,'explicitly unattributed dialogue has no invented name or color');
 ui.renderStory('“Hello there.”',true,{speech:[{index:0,...emma}]});
 ok(get('story').children.every(x=>x.tag==='text'),'OOC never styled as dialogue');
 const other={id:'local:someone',name:'A known stranger'};
 ui.renderStory('“Welcome.”',false,{speech:[{index:0,...other}]});const color=get('story').children[0].className;
 ui.renderStory('“Goodbye.”',false,{speech:[{index:0,...other}]});ok(get('story').children[0].className===color,'procedural speaker has stable signature');
+ui.renderStory('«Adiós.»',false,{speech:[{index:0,id:other.id,name:'Un desconocido'}]});ok(get('story').children[0].className===color,'identity not display name or language sets color');
 for(const [cap,spent,held,pct,tone] of [[2000000,181000,0,'90%','healthy'],[10000000,181000,0,'98%','healthy'],[150,31,0,'79%','healthy'],[100,40,0,'60%','caution'],[100,70,0,'30%','caution'],[100,71,0,'29%','low'],[100,99.9,0,'<1%','low'],[100,90,15,'0%','low'],[0,0,0,'0%','low']]){
  const q=ui.remainingQuota(cap,spent,held);ok(q.pct===pct&&q.tone===tone,'remaining percentage and state');
 }
