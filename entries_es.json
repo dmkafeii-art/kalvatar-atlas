@@ -60166,5 +60166,44 @@
    "quote": "El Cronista tiene razón. Al Escriba lo leen.",
    "by": "un dicho del Desván de los Rollos"
   }
+ },
+ "dante": {
+  "title": "Dante",
+  "subtitle": "Un Cazador de Plata de The Black Bulls",
+  "summary": "Cazador de Plata de The Black Bulls, Dante es un elfo intrépido cuya fuerza y rapidez de pensamiento lo vuelven valioso cuando una misión sale mal.",
+  "sections": [
+   {
+    "title": "Cuando el plan se desmorona",
+    "paragraphs": [
+     "Dante pertenece a The Black Bulls, y los contratos difíciles son donde mejor se aprecian sus dones. Combatiente intrépido y de considerable fuerza, resulta tan útil cuando el plan falla como cuando funciona.",
+     "Tiene talento para improvisar una estrategia en plena misión. La misma confianza que lo vuelve fiable bajo presión tiene un lado menos conveniente: una vez que Dante toma una decisión, cuesta mucho hacerlo cambiar de opinión."
+    ]
+   },
+   {
+    "title": "El rostro tras la insignia",
+    "paragraphs": [
+     "Se distingue por el cabello negro y corto, los ojos verdes, la piel tostada por el sol y una barba abundante y bien cuidada. Su oficio lo lleva de ciudad en ciudad, y su reputación no se limita a la profesión de Cazador.",
+     "Dante es encantador y coqueto. Se sabe que tiene amantes en más de una ciudad, pero su vida de viajero lo hace reacio a sentar cabeza."
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Pueblo",
+    "Elfo"
+   ],
+   [
+    "Rango",
+    "Cazador de Plata"
+   ],
+   [
+    "Compañía",
+    "The Black Bulls"
+   ],
+   [
+    "Conocido por",
+    "Fuerza, valentía y tácticas improvisadas"
+   ]
+  ]
  }
 }

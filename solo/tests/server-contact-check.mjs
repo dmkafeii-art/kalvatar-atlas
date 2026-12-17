@@ -55,4 +55,8 @@ const raw=JSON.parse(db.sql.prepare('SELECT state FROM solo_saves WHERE id=?').g
 raw.status='defeated';raw.health.current=0;db.sql.prepare("UPDATE solo_saves SET state=?,status='defeated' WHERE id=?").run(JSON.stringify(raw),id);
 const restore=await play(v,'restore');
 ok(restore.status===200&&restore.body.view.personalConnections[0].stage==='unsearched'&&restore.body.view.personalConnections[0].notes.endsWith('Likes bad jokes.')&&!restore.body.view.npcs[cid],'checkpoint rewinds encounter but retains owner-edited history');
+const fresh=await B.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'en'});
+ok(fresh.status===201&&fresh.body.view.personalConnections.length===0,'other save has no contacts');
+const official=await B.post('/api/solo/saves/'+fresh.body.save.id+'/contacts',{expectedVersion:1,contact:{name:'Dante',kind:'other',role:'Hunter',notes:'Synthetic regression fixture only; a professional acquaintance.',lead:''}});
+ok(official.status===200&&official.body.view.personalConnections[0].atlasId==='dante','public Atlas name resolves to lore, still no personal instance before search');
 console.log(counter.count+' private connection assertions passed');
