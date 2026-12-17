@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** Gaby's playtest feedback: stable narrator language, compact turn composer, collapsible local life, in-game soundtrack and optional character portrait workflow. Branch `nova/solo-gaby-feedback`.
+- **Implemented in review branch — Nova:** playtest feedback: persistent save language, reply before suggestions, collapsible Local Life, original soundtrack and optional private local portrait workflow. 25 isolated checks passed; full integration/browser and deployment pending.
 
 - **Implemented in review branch — Nova:** natural conversation foundations and opt-in private diagnostic export; full CI pending. Next: professional origins, broader free-form routing, memory and consensual report sharing.
 

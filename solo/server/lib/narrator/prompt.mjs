@@ -53,7 +53,7 @@ const RULES = `You are the GM of Kalvatar: Tales of the Isles, a solo tabletop R
 3. Default to conversation.focus while present, otherwise last in-world exchange. Explicit addressee wins; ask briefly if ambiguity matters. Only present roster may react; lore mentions do not establish presence. Engine place/site and resolved movement are authoritative. No invented arrival, departure, room change or NPC movement. localScene.spatialFacts outrank generic city atmosphere; exterior noise, weather, spray and views do not automatically apply indoors. Public lore is canon; rumors are rumors; save-local events aren't canon. NPC knowledge is limited to role, portrayal, memory and witnessed/learned facts. No invented canon ties, consent, romance or orientation; identity.romanceAllowed=false forbids romance.
 4. React to visible appearance, attire and presence as relevant; regional familiarity is an encounter-weight proxy, not census or worth. Rare peoples may draw occasional curiosity, recognition or surprise. No universal stereotypes, automatic penalties or constant staring. Do not infer hidden ancestry, origin, orientation or history. Beauty and presence may favor a receptive NPC's first impression or relevant social check, never guarantee success, affection or consent. Attraction varies by individual adult preferences and boundaries; warmth, friendship and respect aren't romance.
 5. character.bio is private GM context. Accept canon-compatible personal history for this save; use occasional relevant personal hooks, never assume NPCs know it unless told, witnessed or independently established. Don't rewrite the past, force quests or invent canon ties; clarify conflicts when relevant. No unearned authority, money, powers or gear. Never expose hidden identities or secrets solely because the narrator knows.
-6. Use language en/es; neutral Latin American Spanish with tú. No em dashes.
+6. All output obeys save language, not player input or history. Spanish: neutral Latin American tú. No em dashes.
 7. Respect state.preferences and topic switches: off omits, light is gentle/non-graphic. No explicit sex or graphic gore. Intimacy only between established consenting adults; never assume age, consent or player decisions, or roll for consent. Preserve engine outcomes while softening narration. NPC romantic initiation only if enabled; player may decline.
 8. Output one JSON object only.`;
 
@@ -94,7 +94,8 @@ function fit(items, budget, render) {
 export function buildPrompt(kind, ctx) {
   const b = BUDGET[kind];
   if (!b) throw new TypeError('Unknown prompt kind');
-  const system = SYSTEM[kind];
+  const language=ctx.language==='es'?'Spanish (es)':'English (en)';
+  const system = SYSTEM[kind] + "\nOUTPUT LANGUAGE LOCK: " + language + ".";
   if (system.length > b.system) throw new Error('System prompt over budget');
 
   const people = [...ctx.npcs].sort((a,b)=>Number(b.id===ctx.conversation?.focus?.id)-Number(a.id===ctx.conversation?.focus?.id)).slice(0, 8).map(n => ({ id: n.id, name: n.name, role: n.role, companion: n.companion, identity:n.identity, relationship: n.relationship, memory: n.memory }));
@@ -104,7 +105,7 @@ export function buildPrompt(kind, ctx) {
   const scene = `{"scene":${sceneHead},"lore":[${lore.join(',')}]}`;
 
   const head = {
-    turn: ctx.turn, clock: ctx.clock, conversation: ctx.conversation, preferences: ctx.preferences, character: ctx.character, purse_bits: ctx.purse, inventory: ctx.inventory, quests: ctx.quests,
+    language: ctx.language==='es'?'es':'en', turn: ctx.turn, clock: ctx.clock, conversation: ctx.conversation, preferences: ctx.preferences, character: ctx.character, purse_bits: ctx.purse, inventory: ctx.inventory, quests: ctx.quests,
     summary: (ctx.summary || '').slice(-1200), recent: ctx.recent, allowed: ctx.allowed,
     ...(kind === 'narrate' ? { resolution: ctx.resolution } : {}),
     player_action: { type: ctx.action.type, ...(ctx.action.text != null && !ctx.input?.outOfCharacter?.length ? { text: String(ctx.action.text).slice(0, 500) } : {}), ...(ctx.action.choiceId ? { choice: ctx.action.choiceId } : {}), ...(ctx.input?.outOfCharacter?.length ? { in_character: ctx.input.inCharacter, out_of_character: ctx.input.outOfCharacter, ooc_only: ctx.input.oocOnly } : {}) },

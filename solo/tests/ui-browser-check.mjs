@@ -31,7 +31,20 @@ try{
  await waitVisible('library');check(await ev("document.querySelector('#notice').textContent.includes('Mock')||document.querySelector('#notice').textContent.includes('simulado')"),'mock only');
  if(await ev("document.documentElement.lang==='es'"))await click('#lang');await click('#newGame');await waitVisible('creation');
  await ev("document.querySelector('#name').value='UI Smoke';const p=document.querySelector('#people');p.value='humans';p.dispatchEvent(new Event('change'));true");
+ check(await ev("document.querySelector('#createPortraitPanel').open"),'portrait explicitly offered at creation');
+ await click('#createPortraitPrompt');check(await ev("document.querySelector('#createPortraitText').value.includes('UI Smoke')"),'portrait prompt uses character');
+ await ev("(async()=>{const canvas=document.createElement('canvas');canvas.width=80;canvas.height=100;const ctx=canvas.getContext('2d');ctx.fillStyle='#335566';ctx.fillRect(0,0,80,100);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const dt=new DataTransfer();dt.items.add(new File([blob],'fixture.png',{type:'image/png'}));const input=document.querySelector('#createPortraitFile');input.files=dt.files;input.dispatchEvent(new Event('change'));return true})()");
+ await until(()=>ev("!document.querySelector('#createPortraitPreview').hidden"),'creation portrait processed');
  await click('#create');await waitVisible('game');await waitIdle();
+ check(await ev("!document.querySelector('#gamePortraitPreview').hidden && document.querySelector('#gamePortraitPreview').src.startsWith('data:image/jpeg;')"),'portrait carried into the save');
+ check(await ev("!!(document.querySelector('#freeForm').compareDocumentPosition(document.querySelector('#localLife')) & Node.DOCUMENT_POSITION_FOLLOWING) && !document.querySelector('#localLife').open"),'composer before collapsed local life');
+ check(await ev("document.querySelector('#soloMusicTrack').options.length===4 && document.querySelector('#soloMusicAudio').paused"),'four original tracks without autoplay');
+ await click('#musicShortcut');check(await ev("document.querySelector('#soloMusic').open"),'music inside game');
+ await click('#musicShortcut');
+ await click('#lang');await until(()=>ev("document.documentElement.lang==='es' && !document.querySelector('#lang').disabled"),'save language switches to Spanish');
+ check(await ev("document.querySelector('#languageStatus').textContent.includes('Idioma guardado') && document.querySelector('#freeText').placeholder.includes('Qué')"),'localized UI and status');
+ await click('#lang');await until(()=>ev("document.documentElement.lang==='en' && !document.querySelector('#lang').disabled"),'save language switches back');
+
  check(await ev("document.querySelector('#hero').textContent==='UI Smoke'"),'character rendered');
  await click('#preferencesShortcut');
  await until(()=>ev("!!document.querySelector('#gamePreferences-narrator')"),'Session Zero controls');
@@ -61,6 +74,8 @@ try{
  const savedPlace=await ev("document.querySelector('#place').textContent"),savedBits=await ev("document.querySelector('#bits').textContent");
  await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();
  check(await ev("document.querySelector('#place').textContent")===savedPlace,'location persists');check(await ev("document.querySelector('#bits').textContent")===savedBits,'purse persists');
+ check(await ev("!document.querySelector('#gamePortraitPreview').hidden && document.querySelector('#gamePortraitPreview').src.startsWith('data:image/jpeg;')"),'local portrait survives reload');
+ check(await ev("document.documentElement.lang==='en'"),'saved language survives reload');
  check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.length>0"),'checkpoint persists');
  await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'mobile width');
