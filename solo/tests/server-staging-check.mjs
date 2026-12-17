@@ -31,10 +31,13 @@ ok(/redirect URI: https:\/\/solo-staging\.example\.com\/auth\/google\/callback/.
 const pilot = prepare({ ...GOOD, SOLO_STAGING_AI_PROFILE: 'openai-pilot' });
 ok(pilot.status === 0 && pilot.config.vars.SOLO_AI_MODE === 'live', 'explicit pilot profile only');
 ok(pilot.config.vars.SOLO_AI_MODEL==='gpt-6.3-astra'&&pilot.config.vars.SOLO_PRICE_INPUT_PER_MTOK==='8'&&pilot.config.vars.SOLO_PRICE_OUTPUT_PER_MTOK==='40'&&pilot.config.vars.SOLO_PRICE_CACHED_INPUT_PER_MTOK==='0.40'&&pilot.config.vars.SOLO_PRICE_CACHE_WRITE_PER_MTOK==='10','production pilot uses verified Astra standard rates');
-const mini=prepare({...GOOD,SOLO_STAGING_AI_PROFILE:'openai-mini-pilot'});
-ok(mini.status===0&&mini.config.vars.SOLO_AI_MODEL==='gpt-5.4-mini'&&mini.config.vars.SOLO_GLOBAL_MONTHLY_MICROUSD==='5000000'&&!('SOLO_PRICE_CACHE_WRITE_PER_MTOK' in mini.config.vars),'explicit rollback retains prior model and same cap');
-ok(pilot.config.vars.SOLO_GLOBAL_MONTHLY_MICROUSD === '5000000', 'owner-approved five dollar monthly pilot ceiling');
-ok(pilot.config.vars.SOLO_USER_DAILY_MICROUSD === '500000' && pilot.config.vars.SOLO_USER_MONTHLY_MICROUSD === '3000000' && pilot.config.vars.SOLO_USER_DAILY_TURNS === '150', 'personal and daily-turn limits unchanged');
+ok(pilot.config.vars.SOLO_INTERPRET_MODEL==='gpt-6.2-sol'&&pilot.config.vars.SOLO_INTERPRET_PRICE_INPUT_PER_MTOK==='2'&&pilot.config.vars.SOLO_INTERPRET_PRICE_OUTPUT_PER_MTOK==='10'&&pilot.config.vars.SOLO_INTERPRET_PRICE_CACHED_INPUT_PER_MTOK==='0.10'&&pilot.config.vars.SOLO_INTERPRET_PRICE_CACHE_WRITE_PER_MTOK==='2.50','hybrid uses verified Sol standard rates for interpretation');
+const sol=prepare({...GOOD,SOLO_STAGING_AI_PROFILE:'openai-sol-pilot'});
+ok(sol.status===0&&sol.config.vars.SOLO_AI_MODEL==='gpt-6.2-sol'&&sol.config.vars.SOLO_GLOBAL_MONTHLY_MICROUSD==='20000000'&&sol.config.vars.SOLO_PRICE_CACHE_WRITE_PER_MTOK==='2.50'&&!('SOLO_INTERPRET_MODEL' in sol.config.vars),'manual Sol-only alternative keeps cap; no older mini fallback');
+const astra=prepare({...GOOD,SOLO_STAGING_AI_PROFILE:'openai-astra-pilot'});
+ok(astra.status===0&&astra.config.vars.SOLO_AI_MODEL==='gpt-6.3-astra'&&!('SOLO_INTERPRET_MODEL' in astra.config.vars),'manual Astra-only comparison remains available');
+ok(pilot.config.vars.SOLO_GLOBAL_MONTHLY_MICROUSD === '20000000', 'owner-approved twenty dollar monthly pilot ceiling');
+ok(pilot.config.vars.SOLO_USER_DAILY_MICROUSD === '1000000' && pilot.config.vars.SOLO_USER_MONTHLY_MICROUSD === '6000000' && pilot.config.vars.SOLO_USER_DAILY_TURNS === '150', 'expanded ordinary personal caps, same daily-turn limit');
 ok(pilot.config.d1_databases[0].database_id === c.d1_databases[0].database_id && !Object.keys(pilot.config.vars).some(k => /KEY|SECRET|CLIENT/.test(k)), 'existing database and no build-time credentials');
 const wd = prepare({ ...GOOD, SOLO_STAGING_ORIGIN: 'https://kalvatar-solo-staging.someone.workers.dev' });
 ok(wd.status === 0 && wd.config.workers_dev === true && !wd.config.routes, 'a workers.dev origin uses workers_dev');
@@ -55,6 +58,7 @@ const REFUSALS = [
   ['development sign-in', { SOLO_DEV_USER: 'me@example.com' }],
   ['live narrator', { SOLO_AI_MODE: 'live' }],
   ['an AI key', { SOLO_AI_KEY: 'sk-test' }],
+  ['retired mini pilot', { SOLO_STAGING_AI_PROFILE: 'openai-mini-pilot' }],
 ];
 for (const [label, vars] of REFUSALS) { const r = prepare({ ...GOOD, ...vars }); ok(r.status === 1 && !r.config && /Refused/.test(r.out), `refuses ${label}`); }
 
@@ -77,3 +81,4 @@ const usage = admin('usage').stdout;
 ok(!/prompt|narration|text/i.test(usage.split('--command')[1] || ''), 'usage reads counts and cost, never text');
 
 console.log(`${counter.count} staging assertions passed`);
+
