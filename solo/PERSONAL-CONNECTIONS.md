@@ -1,0 +1,11 @@
+# Personal connections (private alpha, first pass)
+
+An owner of an active save can open **Connections** immediately after the reply field and add up to six people who may be in the current town: friend, family, mentor, rival, romantic connection or other. Register the name, optional role, personality and established history, and optional last news. The name and relationship kind remain fixed; role, notes and lead are editable. Registration and editing are same-origin, owner-only versioned metadata writes, not paid model calls or story actions.
+
+The first search gives a clue in a valid district (or the current district where there is no alternative); move there normally, then follow the lead to meet a persistent save-local NPC. A clear “I look for [name]” / “Busco a [name]” also selects an offered search. The engine never spawns the NPC through dialogue, makes a purchase or teleports a player. Reunion grants no coin, gear, party membership, rank, special powers or automatic consent. Once met, the NPC has the normal talk affordance, memory and relationship tracking. Scores start as play counters; the existing connection comes from the private notes, not a score. The player can discuss their existing contact without summoning them. Contact notes are data, not narrator instructions or shared NPC knowledge.
+
+An exact unambiguous Atlas folk title or alias can be used as public lore context only; the personal instance stays local and does not change canon. Existing scheduled canon NPCs cannot be overridden. Save-local romance remains subject to Session Zero, adulthood and voluntary consent; canonical romance locks stay in force.
+
+Private JSON only; no new table, migration, cross-save lookup, client-side local storage or public player record. Checkpoint restores rewind search/encounter progress while retaining owner-written registrations/edits. Existing saves need no recreation.
+
+Limitations: the last-known town is the current town at registration; automatic background extraction, contact deletion, autonomous travel/offscreen scheduling, mail delivery and custom quest management are future work. The live model can portray present NPCs initiating conversation and talking to each other; this does not create independent NPC simulation. Registration does not automatically seed any actual tester's contact.
