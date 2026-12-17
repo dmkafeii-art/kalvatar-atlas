@@ -146,6 +146,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Solo RPG (Nova)
 
+- **Active — Nova (17 Dec), `nova/solo-astra-pilot`:** owner-approved Astra narrator pilot, bounded reasoning and shared cost reservation/accounting; preserve $5 global cap, existing per-user caps and kill switch.
+
 - **Implemented — Nova (17 Dec):** durable private-room reservation, independent rest, clear return/leave, voluntary private visit with met personal contact, bilingual lodging UI and bounded transient narrator retry. Regression test in `solo/tests/server-lodging-check.mjs`; live and historic-save recovery pending verification. No canon or budget changes.
 
 - **Done (branch; browser QA pending)** — Isolated single-player RPG design and scripted vertical slice in `solo/`; no changes to canon, Atlas navigation or Campaigns. Flare: review server contracts and safe public lore projection before connecting an AI narrator.
