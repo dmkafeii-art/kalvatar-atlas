@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG: $3 daily personal limit (Nova)
+
+- Kafeii explicitly approved USD 3 per user per day. Existing Workers Builds live profiles generate that daily default; owner daily default also becomes USD 3. Ordinary monthly USD 6, owner monthly USD 10, global monthly USD 20, explicit individual overrides, rate/turn counts, D1 usage, holds, kill switch and model routing stay unchanged. No new billing action, migration, secrets or save changes. Regression covers same-day redeploy retaining prior spend, owner and tester daily ceilings and the shared ledger; UI asset revision 25 for deploy verification. CI and rollout pending.
+
 ## 17 December 2026 — Solo RPG: Sol → Astra hybrid DM (Nova)
 
 - Kafeii approved using GPT-6.2 Sol for interpreting typed actions and GPT-6.3 Astra for all narration, with a USD 20 monthly global ceiling. Keep the existing Workers Builds `openai-pilot` profile and unchanged API secret, D1, kill switch, owner caps, explicit personal overrides and daily-turn limit. Ordinary player defaults adjusted to USD 1/day and USD 6/month so testers can play longer within the shared ceiling. No credit purchase or provider billing changes. No migration or private save changes.

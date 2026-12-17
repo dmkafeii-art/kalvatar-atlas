@@ -37,7 +37,7 @@ ok(sol.status===0&&sol.config.vars.SOLO_AI_MODEL==='gpt-6.2-sol'&&sol.config.var
 const astra=prepare({...GOOD,SOLO_STAGING_AI_PROFILE:'openai-astra-pilot'});
 ok(astra.status===0&&astra.config.vars.SOLO_AI_MODEL==='gpt-6.3-astra'&&!('SOLO_INTERPRET_MODEL' in astra.config.vars),'manual Astra-only comparison remains available');
 ok(pilot.config.vars.SOLO_GLOBAL_MONTHLY_MICROUSD === '20000000', 'owner-approved twenty dollar monthly pilot ceiling');
-ok(pilot.config.vars.SOLO_USER_DAILY_MICROUSD === '1000000' && pilot.config.vars.SOLO_USER_MONTHLY_MICROUSD === '6000000' && pilot.config.vars.SOLO_USER_DAILY_TURNS === '150', 'expanded ordinary personal caps, same daily-turn limit');
+ok(pilot.config.vars.SOLO_USER_DAILY_MICROUSD === '3000000' && pilot.config.vars.SOLO_USER_MONTHLY_MICROUSD === '6000000' && pilot.config.vars.SOLO_USER_DAILY_TURNS === '150', 'three-dollar daily cap, unchanged monthly personal and daily-turn limits');
 ok(pilot.config.d1_databases[0].database_id === c.d1_databases[0].database_id && !Object.keys(pilot.config.vars).some(k => /KEY|SECRET|CLIENT/.test(k)), 'existing database and no build-time credentials');
 const wd = prepare({ ...GOOD, SOLO_STAGING_ORIGIN: 'https://kalvatar-solo-staging.someone.workers.dev' });
 ok(wd.status === 0 && wd.config.workers_dev === true && !wd.config.routes, 'a workers.dev origin uses workers_dev');

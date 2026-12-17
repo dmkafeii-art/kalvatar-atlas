@@ -86,6 +86,28 @@ ok((await raisedPilot.status('tester')).globalRemainingMicro===4016000,'settleme
 pilotDb.sql.prepare("UPDATE solo_settings SET value='0' WHERE key='ai_enabled'").run();
 ok((await raisedPilot.reserve({...pilotRequest,turnId:'t2'})).code==='ai_disabled','kill switch remains authoritative');
 
+// Owner-approved three-dollar daily defaults; already-spent money and monthly limits remain intact.
+const dailyDb=createD1(), dailyNow=()=>Date.parse('2026-12-17T05:30:00Z');
+const dPlayer=signIn(dailyDb,{email:'daily-tester@example.test'}), dOwner=signIn(dailyDb,{email:'daily-owner@example.test'});
+dailyDb.sql.prepare("UPDATE solo_settings SET value='1' WHERE key='ai_enabled'").run();
+const dailyEnv={SOLO_GLOBAL_MONTHLY_MICROUSD:'20000000',SOLO_USER_MONTHLY_MICROUSD:'6000000'};
+const priorDaily=createBudget({db:dailyDb,limits:limitsFrom({...dailyEnv,SOLO_USER_DAILY_MICROUSD:'1000000'}),ownerEmail:'daily-owner@example.test',now:dailyNow});
+const beforeDaily=await priorDaily.reserve({userId:dPlayer.userId,saveId:'s',turnId:'before',amountMicro:800000});
+ok(beforeDaily.ok,'prior daily spend can be recorded');
+await priorDaily.settle(beforeDaily.id,800000);
+const nextDaily=createBudget({db:dailyDb,limits:limitsFrom({...dailyEnv,SOLO_USER_DAILY_MICROUSD:'3000000'}),ownerEmail:'daily-owner@example.test',now:dailyNow});
+const ds=await nextDaily.status(dPlayer.userId), os=await nextDaily.status(dOwner.userId);
+ok(ds.dailyMicro===3000000&&ds.monthlyMicro===6000000&&ds.spentTodayMicro===800000&&ds.spentMonthMicro===800000&&ds.globalRemainingMicro===19200000,'tester quota grows without resetting spending');
+ok(os.dailyMicro===3000000&&os.monthlyMicro===10000000,'owner daily default grows, owner monthly unchanged');
+const dailyHold=await nextDaily.reserve({userId:dPlayer.userId,saveId:'s',turnId:'at-limit',amountMicro:2200000});
+ok(dailyHold.ok,'remaining daily quota can be held');
+ok((await nextDaily.reserve({userId:dPlayer.userId,saveId:'s',turnId:'over-limit',amountMicro:1})).code==='user_budget_exhausted','new daily limit stops further reservations');
+const ownerDailyHold=await nextDaily.reserve({userId:dOwner.userId,saveId:'s',turnId:'owner-3',amountMicro:3000000});
+ok(ownerDailyHold.ok&&!(await nextDaily.reserve({userId:dOwner.userId,saveId:'s',turnId:'owner-over',amountMicro:1})).ok,'owner held daily ceiling is also three dollars');
+await nextDaily.settle(dailyHold.id,2200000);
+await nextDaily.settle(ownerDailyHold.id,3000000);
+ok((await nextDaily.status(dPlayer.userId)).globalRemainingMicro===14000000,'same shared twenty-dollar ceiling still applies');
+
 // ---------------------------------------------------------------- owner panel, per-account ceilings and security
 const adminSvc = makeService({env:{SOLO_OWNER_EMAIL:'owner@example.test',SOLO_GLOBAL_MONTHLY_MICROUSD:'1000000'},now:()=>Date.parse('2026-12-15T15:00:00Z')});
 const owner=signIn(adminSvc.db,{email:'owner@example.test'}),player=signIn(adminSvc.db,{email:'player@example.test'});
@@ -95,7 +117,7 @@ ok((await nobody.get(adminPath)).status===401,'anonymous admin denied');
 ok((await Q.get(adminPath)).status===403,'player admin denied');
 ok((await Q.post(adminPath,{action:'budget',email:'player@example.test',dailyMicro:100000000,monthlyMicro:100000000})).status===403,'player cannot self-increase budget');
 ok((await O.get('/api/solo/session')).body.admin===true && (await Q.get('/api/solo/session')).body.admin===false,'owner flag from server identity');
-ok((await O.get(adminPath)).body.players.some(p=>p.owner&&p.dailyMicro===2000000&&p.monthlyMicro===10000000),'owner default caps');
+ok((await O.get(adminPath)).body.players.some(p=>p.owner&&p.dailyMicro===3000000&&p.monthlyMicro===10000000),'owner default caps');
 ok((await Q.get('/api/solo/session')).body.quotas.dailyMicro===500000,'player 50 cents daily default');
 ok((await O.post(adminPath,{action:'budget',email:'player@example.test',dailyMicro:1000,monthlyMicro:2000},{Origin:'https://evil.example.test'})).status===403,'cross-origin write denied');
 ok((await O.post(adminPath,{action:'budget',email:'player@example.test',dailyMicro:3000,monthlyMicro:2000})).status===422,'daily cannot exceed monthly');
