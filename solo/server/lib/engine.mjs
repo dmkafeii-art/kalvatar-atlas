@@ -24,6 +24,41 @@ const GRAVEDAY = 6; // cycle index of Graveday: "never set sail on a Graveday" (
 // Clear information-seeking is never a transaction. Bilingual, conservative: explicit choice clicks
 // remain authoritative and ordinary ambiguous free text still goes through the interpreter.
 const folded = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+
+// Only explicit addresses to known, present NPCs may switch the interlocutor locally.
+// Mere mentions, group addresses and ambiguous aliases are left to interpretation.
+const GREETING_WORDS = /^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[,\s]+/u;
+const ADDRESS_WORDS = /^(?:i (?:ask|tell|say to|speak to|talk to|address|turn to)|le (?:pregunto|digo|hablo) a|pregunto a|digo a|hablo con|me dirijo a|me giro hacia|me vuelvo hacia)[,\s]+/u;
+export function resolveNamedAddress(text, people, lang='en') {
+  const plain=folded(text).replace(/^[\s*"'“«¡¿]+/u,'');
+  const greet=plain.match(GREETING_WORDS), directed=plain.match(ADDRESS_WORDS);
+  const rest=plain.slice((greet||directed)?.[0].length||0);
+  const hits=[];
+  for(const npc of people||[]){
+    if(!npc.met&&npc.status!=='companion')continue;
+    const names=typeof npc.name==='object'?Object.values(npc.name):[npc.name];
+    const aliases=new Set(names.flatMap(n=>{const full=folded(n),first=full.split(/\s+/u)[0];return [full,...(first.length>=3?[first]:[])];}).filter(Boolean));
+    for(const alias of aliases){
+      if(!rest.startsWith(alias))continue;
+      const tail=rest.slice(alias.length);
+      if(tail&&!/^[\s.,!?;:*"'”»¿¡]/u.test(tail))continue;
+      if(!greet&&!directed&&tail&&!/^\s*[,!:?¿¡]/u.test(tail))continue;
+      if(/^\s*,?\s*(?:and|y|e)\s+/u.test(tail))continue;
+      hits.push({npc,alias,tail});
+    }
+  }
+  hits.sort((a,b)=>b.alias.length-a.alias.length);
+  if(!hits.length||hits.some(h=>h.alias.length===hits[0].alias.length&&h.npc.id!==hits[0].npc.id))return null;
+  const {npc,tail}=hits[0];
+  return {id:npc.id,name:typeof npc.name==='object'?(npc.name[lang]||npc.name.en):npc.name,greeting:Boolean(greet&&/^[\s.,!?;:*"'”»¿¡]*$/u.test(tail))};
+}
+function conversationExcerpt(value,max){
+  const text=String(value||'');
+  if(text.length<=max)return text;
+  const start=Math.floor((max-3)*.42);
+  return text.slice(0,start)+' … '+text.slice(-(max-3-start));
+}
+
 const memoryKey = text => String(text||'').trim().toLowerCase().replace(/\s+/gu,' ');
 const MEMORY_STOP = new Set('that this there where when with from have had your you they them their want would could should does did what about tell talk remember player character the and not was were are for por para con que como cuando donde entonces este esta estos estas sus tus mis los las del una uno unos unas sobre quiero puedes podria deberia recuerdas recordar hablo habla dijo tiene tenia jugador personaje'.split(' '));
 const memoryWords = text => new Set((folded(text).match(/[\p{L}\p{N}]{3,}/gu)||[]).filter(w=>!MEMORY_STOP.has(w)));
@@ -448,13 +483,15 @@ export function createEngine({ world, scenarios = [] }) {
   function contextFor(state, action, offered, lore) {
     const lang = state.language, loc = here(state), place = world.entry(loc.placeId), site = loc.siteId ? world.siteOf(loc.placeId, loc.siteId) : null;
     const c = state.character;
-    const focus = npcsHere(state).find(n => n.id === state.history.focus && (n.met || n.status === 'companion'));
+    const known = npcsHere(state).filter(n => n.met || n.status === 'companion');
     const input = splitPlayerInput(action.text || '');
+    const addressed = action.type==='free'&&!input.oocOnly?resolveNamedAddress(input.inCharacter,known,lang):null;
+    const focus = known.find(n => n.id === (addressed?.id || state.history.focus));
     const last = state.history.lastExchange;
     const lastExchange = last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
     return {
       input,
-      conversation: { focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
+      conversation: { focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
       personalContact: contactContext(state,action,focus?.id,world),
       localScene: livingScene(world,state,clockOf(state)),
@@ -550,12 +587,12 @@ export function createEngine({ world, scenarios = [] }) {
         const plain=ctx.input.inCharacter.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
         const greeting=/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(plain);
         const candidates=offered.filter(a=>a.available&&a.kind==='talk'&&/^(talk|meet):/.test(a.id));
-        const target=candidates.find(a=>a.npc===ctx.conversation.focus?.id)||(candidates.length===1?candidates[0]:null);
+        const target=candidates.find(a=>a.npc===ctx.conversation.focus?.id)||(!ctx.conversation.addressed&&candidates.length===1?candidates[0]:null);
         const contactSearch=!ctx.input.outOfCharacter.length&&directContactSearch(ctx.input.inCharacter,offered);
         if(contactSearch){
           selected=contactSearch;
           record.interpretation={affordance:contactSearch.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-contact-search'};
-        }else if(greeting&&target&&!ctx.input.outOfCharacter.length){
+        }else if((greeting||ctx.conversation.addressed?.greeting)&&target&&!ctx.input.outOfCharacter.length){
           selected=target;
           record.interpretation={affordance:target.id,intent:ctx.input.inCharacter,check:null,source:'local-greeting'};
         }else{
@@ -574,6 +611,14 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
 
+    // Never let a generic chat selection contradict an explicit present addressee.
+    // Substantive non-dialogue actions and the inquiry safeguards remain authoritative.
+    if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&ctx.conversation.addressed&&selected?.kind==='talk'&&selected.npc!==ctx.conversation.addressed.id){
+      record.rejected.push({stage:'interpret',why:'talk target differs from explicit addressee'});
+      selected=offered.find(a=>a.available&&a.id===`talk:${ctx.conversation.addressed.id}`)||null;
+      narratorCheck=null;
+      record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'explicit-address'};
+    }
     // A food search is its own free action: no charge or automatic entry, regardless of the model's pick.
     // Other unmistakable inquiries may prompt dialogue or a free look, but cannot accept a paid offer.
     if(!resume && action.type==='free'&&!oocOnly&&state.status==='active'){
@@ -659,7 +704,8 @@ export function createEngine({ world, scenarios = [] }) {
     const reunited=advanceContact(next,selected);
     syncLiving(world,next,clockOf(next));
     if(reunited)next.history.focus=reunited;
-    if(selected?.kind==='talk'&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
+    else if(selected?.kind==='talk'&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
+    else if(ctx.conversation.addressed && !oocOnly && JSON.stringify(state.location)===JSON.stringify(next.location) && npcsHere(next).some(n=>n.id===ctx.conversation.addressed.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.addressed.id;
     // Narrate the decided result.
     const after = affordances(next);
     const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,action,next.history.focus,world)?.atlasId].filter(Boolean) });
@@ -704,12 +750,13 @@ export function createEngine({ world, scenarios = [] }) {
     else if (!oocOnly) {
       const moved = JSON.stringify(state.location) !== JSON.stringify(next.location);
       const previous = next.history.focus;
-      const spoken = nv.value.speaker;
-      const addressed = reunited || (selected?.kind === 'talk' ? selected.npc : null);
-      next.history.focus = canFocus(spoken) ? spoken : canFocus(addressed) ? addressed : !moved && canFocus(previous) ? previous : null;
+      const speakers = [...new Set((nv.value.speech||[]).map(s=>s.npc).filter(canFocus))];
+      const spoken = canFocus(nv.value.speaker)?nv.value.speaker:speakers.length===1?speakers[0]:null;
+      const addressed = reunited || (selected?.kind === 'talk' ? selected.npc : !moved ? ctx.conversation.addressed?.id : null);
+      next.history.focus = canFocus(addressed) ? addressed : !moved && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if (restoring) next.history.lastExchange = null;
-    else if (!oocOnly) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: (action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'').slice(0,220), reply: nv.value.narration.slice(0, 360) };
+    else if (!oocOnly) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.narration,360) };
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120));
     next.history.turns = turn;
     next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });

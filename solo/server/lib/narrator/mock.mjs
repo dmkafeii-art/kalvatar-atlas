@@ -108,7 +108,7 @@ export function createMockNarrator() {
         return { proposal: { narration, speaker: null, choices: [], proposals: [], summary: '' }, usage: usageFor('narrate', ctx) };
       }
       let narration = r.authored || '', speech;
-      if(a?.kind==='talk'&&/^(?:talk|meet):/.test(a.id)&&npcId&&/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(fold(ctx.input?.inCharacter).trim())){
+      if(a?.kind==='talk'&&/^(?:talk|meet):/.test(a.id)&&npcId&&(/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(fold(ctx.input?.inCharacter).trim())||ctx.conversation.addressed?.greeting===true)){
         const greet=npcId==='canon:emma-lindholm'?(ctx.language==='es'?'Emma levanta la vista y sonríe. «¡Bien! Una cara nueva. ¿Qué te trae por Goldwind?»':'Emma looks up with a smile. “Well! A new face. What brings you to Goldwind?”'):
           npcId.startsWith('local:food:')?(ctx.language==='es'?'«¡Buenas! ¿Vienes con hambre o solo por conversación?»':'“Welcome! Hungry, or just here for a good chat?”'):
           npcId==='local:oswin'?(ctx.language==='es'?'«¡Hola! Perdona las cuentas. ¿Qué necesitas?»':'“Hello! Excuse the tallies. What can I do for you?”'):

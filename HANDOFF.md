@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG: group conversation continuity (Nova)
+
+- Known present NPCs can be explicitly addressed in English or Spanish, including named greetings. Ambiguous/absent names are not automatically targeted. Conversation focus is independent of the displayed speaker; a secondary NPC's dialogue doesn't overwrite a player-selected interlocutor. The bounded last exchange keeps its opening and final beat. Existing saves, dialogue identity, OOC handling, action authority and budget remain unchanged. Regression coverage added; no paid model calls. Branch `nova/solo-conversation-focus` (CI pending).
+
 ## 2026-12-17, Nova: bounded NPC recall and narrative craft
 
 - Branch `nova/solo-npc-recall`, rebased on production after PR #61. Existing individual NPC memory remains capped at 20 records; exact normalized duplicates no longer append. Context chooses up to four distinct records, prioritizing newest plus older lexical matches to the current in-character words (accent-insensitive EN/ES, no OOC topic). Old saves and checkpoint handling unchanged. Recall is heuristic, not semantic or exhaustive; previously evicted memories cannot be recovered. The model only receives selected memories for present known NPCs, and is told knowledge is individual and memories should be lasting witnessed/learned facts, preferences or promises, not private/guessed facts or routine small talk.
