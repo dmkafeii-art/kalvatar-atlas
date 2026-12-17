@@ -356,7 +356,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const stored = { saveId: id, version, turn: result.response, ...((plan?plan.diagnostics:diagnostics)?{playtest:{
       input: plan?.action||action, interpretation: result.record.interpretation || null,
       resolvedAction: result.record.affordance || null,
-      usage: usages.filter(Boolean).map(u=>({purpose:u.purpose,inputTokens:u.inputTokens,outputTokens:u.outputTokens,cachedInputTokens:u.cachedInputTokens,costMicro:u.costMicro,latencyMs:u.latencyMs})),
+      usage: usages.filter(Boolean).map(u=>({purpose:u.purpose,model:u.model,inputTokens:u.inputTokens,outputTokens:u.outputTokens,cachedInputTokens:u.cachedInputTokens,costMicro:u.costMicro,latencyMs:u.latencyMs})),
       rejectedCount:result.record.rejected.length
     }}:{}) };
     const record = JSON.stringify({ ...result.record, usage: usages }).slice(0, 16_000);
@@ -407,7 +407,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
           const alpha = await invited(user);
           return json(200, {
             signedIn: Boolean(user), alpha, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
-            narrator: { mode: narrator.live ? 'live' : 'mock', ...(narrator.live&&narrator.model?{model:narrator.model}:{}) }, quotas: user && alpha ? await budget.status(user.userId) : null,
+            narrator: { mode: narrator.live ? 'live' : 'mock', ...(narrator.live&&narrator.model?{model:narrator.model,...(narrator.interpretModel?{interpretModel:narrator.interpretModel}:{})}:{}) }, quotas: user && alpha ? await budget.status(user.userId) : null,
           });
         }
         if (!path.startsWith('/api/solo/')) return error(404, 'not_found');
