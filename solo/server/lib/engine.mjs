@@ -24,6 +24,22 @@ const GRAVEDAY = 6; // cycle index of Graveday: "never set sail on a Graveday" (
 // Clear information-seeking is never a transaction. Bilingual, conservative: explicit choice clicks
 // remain authoritative and ordinary ambiguous free text still goes through the interpreter.
 const folded = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const memoryKey = text => String(text||'').trim().toLowerCase().replace(/\s+/gu,' ');
+const MEMORY_STOP = new Set('that this there where when with from have had your you they them their want would could should does did what about tell talk remember player character the and not was were are for por para con que como cuando donde entonces este esta estos estas sus tus mis los las del una uno unos unas sobre quiero puedes podria deberia recuerdas recordar hablo habla dijo tiene tenia jugador personaje'.split(' '));
+const memoryWords = text => new Set((folded(text).match(/[\p{L}\p{N}]{3,}/gu)||[]).filter(w=>!MEMORY_STOP.has(w)));
+// Prioritize fresh knowledge and older memories matching the actual in-character words.
+// Memory is still private to the NPC who originally learned it; no new world facts are inferred.
+export function recallNpcMemory(memories, inCharacter='') {
+  const unique=[],seen=new Set();
+  for(const m of [...(memories||[])].reverse()){
+    const k=memoryKey(m.text);if(!k||seen.has(k))continue;seen.add(k);unique.push(m.text);
+  }
+  if(!unique.length)return [];
+  const query=memoryWords(inCharacter);
+  const relevant=unique.slice(1).map((text,i)=>({text,i,score:[...memoryWords(text)].filter(w=>query.has(w)).length}))
+    .filter(m=>m.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2).map(m=>m.text);
+  return [...new Set([unique[0],...relevant,...unique])].slice(0,4);
+}
 export function informationIntent(text) {
   const t=folded(text);
   const seeking=/\b(?:look(?:ing)? (?:around|for)|search(?:ing)? for|find|where (?:can|could|is|are|do|would)|(?:see|check) (?:if|whether)|busc\w*|encontr\w*|observ\w*|mir\w* alrededor|(?:donde|adonde) (?:puedo|podria|hay|esta|est[a-z]+|se))\b/.test(t);
@@ -356,6 +372,7 @@ export function createEngine({ world, scenarios = [] }) {
         }
         case 'npc_memory': {
           const m = s.npcs[e.npc].memory;
+          if(m.some(old=>memoryKey(old.text)===memoryKey(e.text)))break;
           m.push({ turn, text: e.text });
           if (m.length > LIMITS.npcMemory) m.shift();
           break;
@@ -450,7 +467,7 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', relationship: n.relationship, memory: recallNpcMemory(n.memory,input.inCharacter) })),
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang) })),
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,

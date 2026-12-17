@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** NPC recall and character-driven DM prose. Priority-packed witnessed memories, recent/relevant recall, deduplication, and concise craft instructions in existing prompt budgets; branch `nova/solo-npc-recall`.
+- **Implemented — Nova (CI pending):** NPC recall and character-driven DM prose. Priority-packed witnessed memories, recent/relevant recall, deduplication, and concise craft instructions in existing prompt budgets; branch `nova/solo-npc-recall`.
 
 - **Implemented — Nova (owner approved 2026-12-17; CI pending):** raise only the existing solo OpenAI pilot global monthly cap from USD 1 to USD 5; retain personal limits, kill switch and monthly ledger. Branch `nova/solo-global-five`.
 
