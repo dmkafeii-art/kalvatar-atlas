@@ -146,6 +146,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Solo RPG (Nova)
 
+- **Nova — active, `nova/solo-persistent-lodging`:** durable private-room rental, return, narrator grounding and recovery, regression checks (17 Dec). No canon changes.
+
 - **Done (branch; browser QA pending)** — Isolated single-player RPG design and scripted vertical slice in `solo/`; no changes to canon, Atlas navigation or Campaigns. Flare: review server contracts and safe public lore projection before connecting an AI narrator.
 
 - **Done (branch) — Nova**: first draft pure attribute/check rules and alpha coordination; 827 assertions run in JS isolate, Node import and browser integration pending. Flare owns lore adapter and server integration. See `solo/ALPHA-01.md`.
