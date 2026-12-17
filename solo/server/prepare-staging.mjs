@@ -76,7 +76,7 @@ const config = {
         SOLO_INTERPRET_PRICE_CACHE_WRITE_PER_MTOK:'2.50',
       } : {}),
       SOLO_GLOBAL_MONTHLY_MICROUSD: '20000000',
-      SOLO_USER_DAILY_MICROUSD: '1000000',
+      SOLO_USER_DAILY_MICROUSD: '3000000',
       SOLO_USER_MONTHLY_MICROUSD: '6000000',
     } : {}),
     SOLO_USER_TURNS_PER_MINUTE: '8',
@@ -89,6 +89,6 @@ const config = {
 const out = env.SOLO_STAGING_OUT ? new URL(env.SOLO_STAGING_OUT, 'file://' + process.cwd() + '/') : new URL('wrangler.staging.json', here);
 writeFileSync(out, JSON.stringify(config, null, 2) + '\n');
 console.log(`Staging config written: ${out.pathname}`);
-console.log(`Worker ${worker}, D1 ${dbName}, origin ${origin}${workersDev ? ' (workers.dev)' : ' (custom domain)'}; ${pilot ? 'OpenAI '+(hybrid?'Sol → Astra':astra?'Astra':'Sol')+' pilot, $20 monthly / $1 user daily, D1 switch required' : 'mock narrator, AI budget 0'}.`);
+console.log(`Worker ${worker}, D1 ${dbName}, origin ${origin}${workersDev ? ' (workers.dev)' : ' (custom domain)'}; ${pilot ? 'OpenAI '+(hybrid?'Sol → Astra':astra?'Astra':'Sol')+' pilot, $20 monthly / $3 user daily, D1 switch required' : 'mock narrator, AI budget 0'}.`);
 console.log(`Google OAuth authorized JavaScript origin: ${origin}`);
 console.log(`Google OAuth authorized redirect URI: ${origin}/auth/google/callback`);
