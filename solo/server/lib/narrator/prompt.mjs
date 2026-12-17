@@ -138,7 +138,10 @@ export function buildPrompt(kind, ctx) {
   if (system.length > b.system) throw new Error('System prompt over budget');
 
   const sceneHead = packScene(ctx,b.scene);
-  const lore = fit(ctx.lore, Math.max(0, b.scene - sceneHead.length - 20), l => JSON.stringify({ ref: l.ref, kind: l.kind, title: l.title, text: l.text }));
+  // Give concrete quest continuity priority over optional general Atlas passages, not extra tokens.
+  const questDetails=(ctx.quests||[]).reduce((n,q)=>n+JSON.stringify({giver:q.giver,brief:q.brief,next:q.next,rewarded:q.rewarded}).length-2,0);
+  const continuity=Math.min(1400,questDetails+JSON.stringify(ctx.conversation?.previousWithFocus||{}).length-2+JSON.stringify(ctx.conversation?.visit||{}).length-2);
+  const lore = fit(ctx.lore, Math.max(0, b.scene - sceneHead.length - 20 - continuity), l => JSON.stringify({ ref: l.ref, kind: l.kind, title: l.title, text: l.text }));
   const scene = `{"scene":${sceneHead},"lore":[${lore.join(',')}]}`;
 
   const head = {
