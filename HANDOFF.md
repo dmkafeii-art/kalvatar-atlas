@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG scene presence and pacing (Nova)
+
+- Scene-local farewell/dismiss now persists independently of district, preserving NPC memory and allowing explicit reunion. New addressees cannot be substituted with a previous interlocutor. Attributed dialogue from absent or unrelated known actors is discarded rather than merely unlabeled. Narrator prompt requests direct answers and useful forward movement, preserving optional characterful conversations. Old saves remain compatible; past prose cannot establish a separation retrospectively, so players may explicitly part ways once if needed. No model, cap, canon, or private save changes. Regression checks added; CI and Worker rollout pending.
+
 ## 17 December 2026 — Solo RPG: second approved NPC personality round (Nova)
 
 - Eight additional EN/ES public-character portrayals (Brag, Cassius, Hesper Quarrie, Azhani, Hellion Veyr, Evelyne Vaelmont, Johann Faust and Mother Kess). Kafeii approved all and clarified Faust is jovial, gallant, roguish, lightly theatrical and disciplined when duty demands. Total 20. Same existing presence and save-local contact rules; no spawn, quest, romance, private lore, budget, UI or save changes. Local Node regression passed using actual narrator/identity modules and current Atlas ID/category projection; CI/live model/rollout pending. First-round PR #69 passed full CI and merged into `nova/solo-rpg`; deployment not verified.
