@@ -32,7 +32,7 @@ export function limitsFrom(env = {}) {
   };
 }
 
-export const OWNER_LIMITS = Object.freeze({dailyMicro: 2_000_000, monthlyMicro: 10_000_000});
+export const OWNER_LIMITS = Object.freeze({dailyMicro: 3_000_000, monthlyMicro: 10_000_000});
 export const normalizeEmail = value => typeof value === 'string' && value.trim().length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? value.trim().toLowerCase() : '';
 export const isOwner = (user, ownerEmail) => Boolean(normalizeEmail(ownerEmail) && normalizeEmail(user?.email) === normalizeEmail(ownerEmail));
 export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now() }) {
