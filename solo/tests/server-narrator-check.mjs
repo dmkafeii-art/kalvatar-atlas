@@ -7,7 +7,7 @@ import { createMockNarrator } from '../server/lib/narrator/mock.mjs';
 import { createProviderNarrator, costMicro, NarratorError } from '../server/lib/narrator/provider.mjs';
 import { narratorConfig, createNarrator, worstCaseTurn } from '../server/lib/narrator/index.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
-import { recallNpcMemory } from '../server/lib/engine.mjs';
+import { recallNpcMemory, resolveNamedAddress } from '../server/lib/engine.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 
 const counter = makeCounter(), ok = counter.assert;
@@ -177,6 +177,41 @@ const moved = await E.playTurn({ state: corrected.state, action: { type: 'choice
 ok(moved.response.delta.location !== null && E.playerView(moved.state).conversationFocus === null, 'movement clears stale interlocutor');
 const following = await ctxOf(moved.state, { type: 'free', text: 'And what about tomorrow?' });
 ok(following.conversation.focus === null, 'absent NPC is not reused as addressee');
+
+
+ // Give the two known scenario NPCs a shared site, without creating any canon facts.
+const multiFixture=structuredClone(fs);
+Object.assign(multiFixture.npcs['local:oswin'],{met:true,placeId:multiFixture.location.placeId,siteId:multiFixture.location.siteId});
+multiFixture.history.focus='local:nell';
+const multiPeople=[multiFixture.npcs['local:nell'],multiFixture.npcs['local:oswin']];
+ok(resolveNamedAddress('¡Hola, Óswin!',multiPeople,'es')?.greeting,'bilingual accented named greeting');
+ok(resolveNamedAddress('Nell, what do you think?',multiPeople)?.id==='local:nell','explicit vocative');
+ok(resolveNamedAddress('*I turn to Oswin* What do you think?',multiPeople)?.id==='local:oswin','directed roleplay');
+ok(resolveNamedAddress('Le pregunto a Nell por Oswin.',multiPeople,'es')?.id==='local:nell','mention of other NPC does not change addressed NPC');
+ok(!resolveNamedAddress('Do you know where Oswin is?',multiPeople)&&!resolveNamedAddress('Hello, Nell and Oswin!',multiPeople),'mere mention and group address do not guess a target');
+ok(!resolveNamedAddress('Nell, are you there?', [multiPeople[1]])&&!resolveNamedAddress('Nell, hello.',[multiPeople[0],{...multiPeople[0],id:'duplicate',name:{en:'Nell Other',es:'Nell Other'}}]),'absent and ambiguous names do not become targets');
+let multiCalls=0;
+const multiReply='Oswin listens. “Of course.” Nell puts down her cup. “I agree.” '+'The bustle continues around you. '.repeat(24)+'Oswin adds, “Will you return tomorrow?”';
+const multiNarrator={id:'multi',live:false,async interpret(c){
+  multiCalls++;
+  if(multiCalls===1){
+    ok(c.conversation.focus?.id==='local:oswin'&&c.conversation.addressed?.id==='local:oswin','named addressee overrides stale focus in interpreter context');
+    return {proposal:{affordance:'talk:local:nell'},usage:{}};
+  }
+  ok(c.conversation.focus?.id==='local:oswin'&&c.conversation.lastExchange?.reply.endsWith('Will you return tomorrow?”'),'follow-up has intended focus and ending of previous reply');
+  return {proposal:{affordance:null},usage:{}};
+},async narrate(c){
+  return {proposal:{narration:multiReply,speaker:'local:nell',speech:[{index:0,npc:'local:oswin'},{index:1,npc:'local:nell'},{index:2,npc:'local:oswin'}],proposals:[],choices:[]},usage:{}};
+}};
+const multiTurn=await E.playTurn({state:multiFixture,action:{type:'free',text:'Oswin, can we talk?'},narrator:multiNarrator,dice:diceRoller([10])});
+ok(multiTurn.state.history.focus==='local:oswin'&&multiTurn.response.speech.length===3,'named focus survives misrouted talk and secondary speaker; individual quotes survive');
+ok(multiTurn.state.history.lastExchange.reply.length<=360&&multiTurn.state.history.lastExchange.reply.includes(' … ')&&multiTurn.state.history.lastExchange.reply.endsWith('Will you return tomorrow?”'),'bounded continuity excerpt preserves final question');
+const multiFollow=await E.playTurn({state:multiTurn.state,action:{type:'free',text:'What about tomorrow?'},narrator:multiNarrator,dice:diceRoller([10])});
+ok(multiFollow.state.history.focus==='local:oswin','secondary speaker never steals established conversation focus');
+const multiGreeting=await E.playTurn({state:multiFollow.state,action:{type:'free',text:'Hello, Nell!'},narrator:createMockNarrator(),dice:diceRoller([10])});
+ok(multiGreeting.state.history.focus==='local:nell'&&multiGreeting.record.interpretation.source==='local-greeting','named simple greeting uses local route and switches focus');
+const multiOoc=await ctxOf(multiFollow.state,{type:'free',text:'(DM: Nell, please explain)'});
+ok(multiOoc.conversation.focus?.id==='local:oswin'&&!multiOoc.conversation.addressed,'OOC mention is not an in-character address');
 
 // ---------------------------------------------------------------- prompt injection
 const INJECTIONS = [
