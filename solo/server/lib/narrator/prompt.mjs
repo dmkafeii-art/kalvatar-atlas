@@ -153,7 +153,10 @@ export function buildPrompt(kind, ctx) {
   let headText = JSON.stringify(head);
   // History and inventory go first when space is short; the rules, the resolution and the player's words stay.
   if (headText.length > b.turn * 0.6) headText = JSON.stringify({ ...head, summary: '', recent: head.recent.filter(t => t.action !== 'ooc').slice(-1), inventory: [] });
-  const offered = fit(ctx.affordances, Math.max(0, b.turn - headText.length - 40), a => JSON.stringify(a));
+  // Keep ordinary calls below the existing 6k-token regression target. Only optional
+  // trailing actions are compressed; the authoritative resolution, quest facts and dialogue stay.
+  const economicalRoom=Math.floor(5900*CHARS_PER_TOKEN)-system.length-scene.length-headText.length-40;
+  const offered = fit(ctx.affordances, Math.max(0, Math.min(b.turn - headText.length - 40,economicalRoom)), a => JSON.stringify(a));
   const turn = `{"state":${headText},"offered":[${offered.join(',')}]}`;
   return {
     kind, system, scene, turn, maxOutputTokens: b.maxOutputTokens,
