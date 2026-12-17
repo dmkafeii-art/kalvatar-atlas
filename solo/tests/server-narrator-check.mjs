@@ -7,6 +7,7 @@ import { createMockNarrator } from '../server/lib/narrator/mock.mjs';
 import { createProviderNarrator, costMicro, NarratorError } from '../server/lib/narrator/provider.mjs';
 import { narratorConfig, createNarrator, worstCaseTurn } from '../server/lib/narrator/index.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
+import { recallNpcMemory } from '../server/lib/engine.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 
 const counter = makeCounter(), ok = counter.assert;
@@ -106,6 +107,23 @@ const namedSpeaker={...flatterer,async narrate(){return {proposal:{narration:'Ne
 const speechTurn=await E.playTurn({state:fs,action:{type:'choice',choiceId:'talk:local:nell'},narrator:namedSpeaker,dice:diceRoller([10])});
 ok(speechTurn.response.speech.length===1&&speechTurn.response.speech[0].id==='local:nell'&&speechTurn.response.speech[0].name.en===fs.npcs['local:nell'].name.en,'validated speech carries known name into turn response without changing narration');
 ok(speechTurn.response.narration==='Nell nods. “Of course.”','presentation leaves narration intact');
+
+// NPC knowledge is enduring, individual and bounded. Repeated mundane recollections cannot evict distinct facts.
+const memoryFact='The player promised to bring a blue lantern.';
+const rememberer={...flatterer,async narrate(){return {proposal:{narration:'Nell smiles. “I will remember.”',speaker:'local:nell',proposals:[{type:'npc_memory',npc:'local:nell',text:memoryFact},{type:'npc_memory',npc:'local:nell',text:'  '+memoryFact.toUpperCase()+'  '},{type:'npc_memory',npc:'local:oswin',text:'Not witnessed by Oswin.'}]},usage:{}}}};
+let remembered=structuredClone(fs);
+for(let i=0;i<2;i++)remembered=(await E.playTurn({state:remembered,action:{type:'choice',choiceId:'talk:local:nell'},narrator:rememberer,dice:diceRoller([10])})).state;
+ok(remembered.npcs['local:nell'].memory.filter(m=>m.text.toLowerCase()===memoryFact.toLowerCase()).length===1,'repeated identical learned fact stored once across turns');
+ok(!remembered.npcs['local:oswin'].memory.some(m=>m.text==='Not witnessed by Oswin.'),'absent NPC cannot receive memory');
+const oldMem=[{turn:1,text:memoryFact},...Array.from({length:7},(_,i)=>({turn:i+2,text:'Recent conversation '+i})),{turn:9,text:'Recent conversation 6'}];
+ok(recallNpcMemory(oldMem,'Do you remember the blue lantern?').includes(memoryFact),'older matching memory recalled');
+ok(recallNpcMemory(oldMem,'Hello there').length===4&&!recallNpcMemory(oldMem,'Hello there').includes(memoryFact),'recent recall bounded without a matching topic');
+ok(recallNpcMemory([{text:'Prometió traer una lámpara azul.'},...oldMem.slice(1)],'¿Y la lampara?').includes('Prometió traer una lámpara azul.'),'accent-insensitive Spanish topic recall');
+remembered.npcs['local:nell'].memory=oldMem;remembered.history.focus='local:nell';
+const focusedMemory=await ctxOf(remembered,{type:'free',text:'Do you remember the blue lantern?'});
+ok(focusedMemory.npcs.find(n=>n.id==='local:nell').memory.includes(memoryFact),'real engine context includes older relevant fact');
+const oocMemory=await ctxOf(remembered,{type:'free',text:'(DM: what about the blue lantern?)'});
+ok(!oocMemory.npcs.find(n=>n.id==='local:nell').memory.includes(memoryFact),'private OOC topic does not bias NPC recall');
 
 
 // A broken narrator: nothing changes and the save stays playable.
@@ -207,6 +225,19 @@ for (const kind of ['interpret', 'narrate']) {
   JSON.parse(p.scene); JSON.parse(p.turn);
   worst = Math.max(worst, p.estimate.inputTokens);
 }
+// Crowded scene previously discarded all memories. Keep focus facts and preserve a place/lore anchor.
+const crowd=Array.from({length:8},(_,i)=>({id:'fixture:person-'+i,name:'Person '+i,role:'A local traveler',companion:i===2,identity:{portrayal:'Distinct portrayal '.repeat(15),romanceAllowed:false},relationship:{trust:1,respect:1,affection:0,grievances:[]},memory:['Learned fact '+i+' '+('x'.repeat(125)),'Previous promise '+i]}));
+const packedContext={...ctx,conversation:{focus:{id:crowd[7].id,name:crowd[7].name}},npcs:crowd,strangers:Array.from({length:6},(_,i)=>({action:'meet:fixture:stranger-'+i,role:'A local merchant',name:'Merchant '+i,identity:{portrayal:'Other description '.repeat(18)}})),lore:[{ref:'fixture:place',kind:'atlas',title:'Known place',text:'Public place fact.'}]};
+for(const kind of ['interpret','narrate']){
+  const p=buildPrompt(kind,packedContext),scene=JSON.parse(p.scene);
+  ok(p.scene.length<=BUDGET[kind].scene&&p.system.length<=BUDGET[kind].system,kind+' crowded scene and system bounded');
+  ok(scene.scene.npcs[0].id===crowd[7].id&&scene.scene.npcs[0].memory.includes(crowd[7].memory[0]),kind+' focused NPC retains priority memory under compression');
+  ok(scene.scene.npcs.some(n=>n.id!==crowd[7].id&&n.memory.length>0),kind+' other NPC also retains memory');
+  ok(scene.scene.npcs.every(n=>n.identity.romanceAllowed===false)&&scene.lore.some(l=>l.ref==='fixture:place'),kind+' identity boundaries and public lore retained');
+}
+const craft=buildPrompt('narrate',ctx);
+ok(craft.system.includes('subtext via gestures')&&craft.system.includes('plain lines in heavy moments')&&craft.system.includes('no repetitive recaps or forced cliffhangers'),'concise craft guidance in narration');
+ok(craft.system.includes('lasting fact, promise or preference learned by this NPC')&&craft.system.includes('own memories'),'distinct learned facts, not omniscience');
 for (const kind of ['interpret', 'narrate']) {
   const en = buildPrompt(kind, { ...heavyCtx, language: 'en' }).system;
   const es = buildPrompt(kind, { ...heavyCtx, language: 'es' }).system;
