@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner approved 17 Dec):** hybrid DM: GPT-6.2 Sol for action interpretation, GPT-6.3 Astra for narration, phase-aware cost accounting and USD 20 global monthly cap. Branch `nova/solo-hybrid-dm`.
+
 - **Implemented — Nova (CI pending):** fix playtest regression: persistent authored quest ownership, known NPC return routing across scenes, quest stage facts and continuity guardrails. Branch `nova/solo-quest-continuity`.
 
 - **Implemented — Nova (CI pending):** preserve player-addressed conversational focus during multi-NPC scenes, recognize unambiguous bilingual named addresses, retain the final conversational beat, and prevent absent/ambiguous names from becoming targets. Branch `nova/solo-conversation-focus`.
