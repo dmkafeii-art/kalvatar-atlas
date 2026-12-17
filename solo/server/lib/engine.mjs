@@ -20,6 +20,19 @@ export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discov
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
 const LOCAL_MOVE_MINUTES = 30; // draft: crossing between two districts of a city
 const GRAVEDAY = 6; // cycle index of Graveday: "never set sail on a Graveday" (calendar.json, cycle#/facts/3)
+// Clear information-seeking is never a transaction. Bilingual, conservative: explicit choice clicks
+// remain authoritative and ordinary ambiguous free text still goes through the interpreter.
+const folded = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+export function informationIntent(text) {
+  const t=folded(text);
+  const seeking=/\b(?:look(?:ing)? (?:around|for)|search(?:ing)? for|find|where (?:can|could|is|are|do|would)|(?:see|check) (?:if|whether)|busc\w*|encontr\w*|observ\w*|mir\w* alrededor|(?:donde|adonde) (?:puedo|podria|hay|esta|est[a-z]+|se))\b/.test(t);
+  const food=/\b(?:eat|food|meal|tavern|inn|restaurant|hungry|comer|comida|alimento|taberna|posada|restaurante|hambre)\b/.test(t);
+  if(seeking&&food)return 'meal';
+  const inquiry=/\b(?:how much|what (?:does|is|are) .{0,45}(?:cost|price|fare|wage)|ask (?:about|how much)|(?:cuanto|cuesta)\b|pregunt\w* (?:por|sobre|cuanto)|(?:what|which) .{0,30}(?:price|menu|options))\b/.test(t);
+  if(inquiry||seeking&&/\b(?:bed|room|passage|ticket|shop|market|work|job|cama|habitacion|pasaje|boleto|tienda|mercado|trabajo|empleo)\b/.test(t))return 'inquiry';
+  return null;
+}
+const isCommitment = a => a && (['buy','rest','travel','work','drop','recruit','dismiss'].includes(a.kind)||a.price!=null);
 const textOf = (v, lang) => (v && typeof v === 'object' ? v[lang] ?? v.en : v) ?? '';
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 // "Go to the Sentinel Docks" / "Ve a los Muelles del Centinela": articles after a preposition.
@@ -162,6 +175,12 @@ export function createEngine({ world, scenarios = [] }) {
 
     add({ id: 'look', kind: 'look', label: { en: 'Take in your surroundings', es: 'Observa lo que te rodea' }, minutes: 10, keywords: ['look', 'around', 'observe', 'mira', 'observa', 'alrededor'],
       outcome: { text: null, effects: [{ type: 'discover', ref: `${loc.placeId}#/summary`, kind: 'atlas' }] } });
+    if((!loc.siteId||['commons-harbor','sovereign-harbor'].includes(loc.siteId))&&world.marketAt(loc.placeId).some(it=>it.section.en==='Food and drink')){
+      add({id:'look:meal',kind:'look',label:{en:'Look for somewhere to eat',es:'Busca un lugar donde comer'},minutes:5,outcome:{text:{
+        en:'There are food sellers within reach of this market. You have only looked: you have not entered a premises, ordered or paid. A seller nearby is available to speak with.',
+        es:'Hay vendedores de comida al alcance de este mercado. Solo has mirado: no has entrado a un local, pedido ni pagado. Puedes hablar con un vendedor cercano.'
+      },effects:[]}});
+    }
     add({ id: 'wait', kind: 'wait', label: { en: 'Wait a while', es: 'Espera un rato' }, minutes: 60, keywords: ['wait', 'espera'], outcome: { text: null, effects: [] } });
 
     for (const site of world.place(loc.placeId)?.sites || []) {
@@ -429,7 +448,7 @@ export function createEngine({ world, scenarios = [] }) {
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
       clock: clockOf(state),
       npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:npcIdentity(n,lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
-      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang),identity:npcIdentity(n,lang)}:{}) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang) })),
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
@@ -476,9 +495,11 @@ export function createEngine({ world, scenarios = [] }) {
   // ------------------------------------------------------------ a turn
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
-  async function playTurn({ state, action, narrator, dice, checkpoint = null }) {
+  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     state=syncLiving(world,structuredClone(state),clockOf(state));
+    // A pending plan is owned by the service, never provided by the player.
+    if(resume) {action=resume.action;delete state.pendingCheck;}
     const lang = state.language;
     const offered = affordances(state);
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
@@ -490,7 +511,13 @@ export function createEngine({ world, scenarios = [] }) {
     const ctx = contextFor(state, action, offered, lore0);
     const oocOnly = action.type === 'free' && ctx.input.oocOnly;
 
-    if (oocOnly) {
+    if(resume) {
+      record.interpretation=resume.interpretation || null;
+      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&a.available) : null;
+      narratorCheck=resume.selected?null:resume.check;
+      if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
+        throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
+    } else if (oocOnly) {
       // A player question is not an in-world action, even if a model proposes one.
     } else if (action.type === 'choice') {
       selected = offered.find(a => a.id === action.choiceId) || null;
@@ -521,6 +548,29 @@ export function createEngine({ world, scenarios = [] }) {
         if (!selected && v.value.check) narratorCheck = v.value.check;
         }
       }
+    }
+
+    // A food search is its own free action: no charge or automatic entry, regardless of the model's pick.
+    // Other unmistakable inquiries may prompt dialogue or a free look, but cannot accept a paid offer.
+    if(!resume && action.type==='free'&&!oocOnly&&state.status==='active'){
+      const inquiry=informationIntent(ctx.input.inCharacter);
+      if(inquiry==='meal'){
+        selected=offered.find(a=>a.id==='look:meal')||offered.find(a=>a.id==='look');
+        narratorCheck=null;
+        record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'information-seeking'};
+      }else if(inquiry&&isCommitment(selected)){
+        record.rejected.push({stage:'interpret',why:'inquiry does not authorize a transaction'});
+        selected=null;narratorCheck=null;
+        record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'information-seeking'};
+      }
+    }
+    // Freeze the approved check and the original action without consuming dice, time, items or story turns.
+    // The service persists this plan with its original dice basis and restores it on a player Roll.
+    if(deferChecks&&!resume&&(selected?.check||narratorCheck)){
+      const c=selected?.check||narratorCheck, skill=c.skill,attribute=SKILLS[skill].attribute;
+      return {pending:{action,selected:selected?.id||null,interpretation:record.interpretation,
+        check:{skill,dc:c.dc,mode:c.mode||'normal',stakes:c.stakes||'none',reason:c.reason||''},
+        modifier:state.character.attributes[attribute]+(state.character.trained.includes(skill)?2:0)},record};
     }
 
     // Resolve with server dice.
@@ -572,6 +622,15 @@ export function createEngine({ world, scenarios = [] }) {
     applyEffects(next, effects, turn, scenario, notes);
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
+    // A save-local food seller is an actual persistent, optional conversation partner, not new Atlas canon.
+    if(selected?.id==='look:meal'){
+      const loc=next.location, id=('local:food:'+loc.placeId+':'+(loc.siteId||'center')).slice(0,96);
+      if(!next.npcs[id]&&Object.keys(next.npcs).length<LIMITS.npcs){
+        const style=[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%4;
+        const names=['Mara Reed','Tobin Ash','Nessa Vale','Ivo Fen'];
+        next.npcs[id]={id,entry:null,saveLocal:true,name:{en:names[style],es:names[style]},role:{en:'a local food seller',es:'alguien que vende comida'},placeId:loc.placeId,siteId:loc.siteId,status:'present',met:false,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
+      }
+    }
     syncLiving(world,next,clockOf(next));
     if(selected?.kind==='talk'&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     // Narrate the decided result.
@@ -580,6 +639,7 @@ export function createEngine({ world, scenarios = [] }) {
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {
+        information: action.type==='free'&&!oocOnly?informationIntent(ctx.input.inCharacter):null,
         oocOnly, intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
@@ -670,8 +730,10 @@ export function createEngine({ world, scenarios = [] }) {
     state=syncLiving(world,structuredClone(state),clockOf(state));
     const lang = state.language;
     const offered = affordances(state);
+    const {pendingCheck,...publicState}=state;
     return {
-      ...state,
+      ...publicState,
+      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,modifier:pendingCheck.modifier}:null,
       preferences: normalizeNarrative(state.preferences),
       localScene: livingScene(world,state,clockOf(state)),
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,

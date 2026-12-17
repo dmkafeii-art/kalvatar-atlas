@@ -60,7 +60,14 @@ try{
  check(await ev("document.querySelector('#deathModeLabel').textContent.length>0"),'death preference visible');
  check(await ev("document.querySelector('#lifeNotice').hidden && !document.querySelector('#freeForm').hidden"),'active adventure controls');
  await action('beat:oswin-ask');await action('move:sentinel-docks');await action('beat:satchel-search');
- check(await ev("!document.querySelector('#check').hidden"),'dice visible');
+ check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden && document.querySelector('#freeForm').hidden"),'check waits for player, no result or second action');
+ check(await ev("document.querySelector('#rollButton').textContent==='Roll the dice' && !document.querySelector('#rollButton').disabled"),'roll button is ready');
+ const beforeRollStory=await ev("document.querySelector('#story').textContent"),beforeRollBits=await ev("document.querySelector('#bits').textContent");
+ await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();
+ check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden"),'pending check survives reload');
+ check(await ev("document.querySelector('#story').textContent")===beforeRollStory&&await ev("document.querySelector('#bits').textContent")===beforeRollBits,'no result or effects before Roll');
+ await click('#rollButton');await waitIdle();
+ check(await ev("!document.querySelector('#check').hidden && document.querySelector('#rollPanel').hidden && !document.querySelector('#freeForm').hidden"),'dice result visible only after Roll');
  await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');check(await ev("document.querySelector('#checkpointText').textContent.includes('Quest completed')"),'quest checkpoint visible');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
  check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
  check(await ev("!!document.querySelector('#party details')"),'companion memories visible');

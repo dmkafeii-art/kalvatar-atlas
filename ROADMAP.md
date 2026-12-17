@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** player agency (search/ask vs transaction), distinct NPC portrayals and visible first impressions, persistent player-triggered checks. Work isolated to `nova/solo-player-agency`; preserve existing saves, budget controls and bilingual parity.
+- **Implemented in review branch — Nova:** player agency (search/ask vs transaction), distinct NPC portrayals and visible first impressions, persistent player-triggered checks. Work isolated to `nova/solo-player-agency`; preserve existing saves, budget controls and bilingual parity.
 
 - **Implemented in review branch — Nova:** playtest feedback: persistent save language, reply before suggestions, collapsible Local Life, original soundtrack and optional private local portrait workflow. 25 isolated checks passed; full integration/browser and deployment pending.
 

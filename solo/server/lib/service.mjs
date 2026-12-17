@@ -164,6 +164,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const s=await loadSave(id,user.userId);
     if(!s)return error(404,'not_found');
     if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck)return error(409,'roll_required');
     try{s.state.preferences=normalizeNarrative(body.preferences)}catch{return error(422,'invalid_preferences')}
     const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
        WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
@@ -181,6 +182,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const s=await loadSave(id,user.userId);
     if(!s)return error(404,'not_found');
     if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck)return error(409,'roll_required');
     if(s.state.language===body.language)return json(200,{save:meta(s.row),view:engine.playerView(s.state)});
     s.state.language=body.language;
     const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
@@ -212,7 +214,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const s = await loadSave(id, user.userId);
     if (!s) return error(404, 'not_found');
     const rows = (await stmt('SELECT response FROM solo_turns WHERE save_id = ? ORDER BY base_version', id).all()).results || [];
-    return json(200, { format: 'kalvatar-solo-export/1', exportedAt: iso(), save: meta(s.row), state: s.state, turns: rows.map(r => JSON.parse(r.response)) },
+    return json(200, { format: 'kalvatar-solo-export/1', exportedAt: iso(), save: meta(s.row), state: s.state.pendingCheck?{...s.state,pendingCheck:engine.playerView(s.state).pendingCheck}:s.state, turns: rows.map(r => JSON.parse(r.response)) },
       { 'Content-Disposition': `attachment; filename="kalvatar-${id}.json"` });
   }
 
@@ -220,6 +222,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
 
   function readAction(a) {
     if (!a || typeof a !== 'object') return null;
+    if (a.type === 'roll') return {type:'roll'};
     if (a.type === 'choice' && typeof a.choiceId === 'string' && a.choiceId.length <= 120) return { type: 'choice', choiceId: a.choiceId };
     if (a.type === 'free' && typeof a.text === 'string' && a.text.trim() && a.text.length <= MAX_ACTION_TEXT) return { type: 'free', text: a.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim() };
     return null;
@@ -232,8 +235,9 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const action = readAction(body.action);
     if (!action) return error(400, 'invalid_action', { maxText: MAX_ACTION_TEXT });
     if(body.diagnostics!==undefined&&typeof body.diagnostics!=='boolean')return error(400,'invalid_diagnostics');
-    const diagnostics=body.diagnostics===true;
-    const requestHash = await sha256Hex(canonical({ expectedVersion: body.expectedVersion, action, ...(diagnostics?{diagnostics:true}:{}) }));
+    if(body.interactiveChecks!==undefined&&typeof body.interactiveChecks!=='boolean')return error(400,'invalid_interactive_checks');
+    const diagnostics=body.diagnostics===true,interactiveChecks=body.interactiveChecks===true;
+    const requestHash = await sha256Hex(canonical({ expectedVersion: body.expectedVersion, action, ...(diagnostics?{diagnostics:true}:{}), ...(interactiveChecks?{interactiveChecks:true}:{}) }));
 
     const save = await loadSave(id, user.userId);
     if (!save) return error(404, 'not_found');
@@ -244,10 +248,18 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       if (prior.request_hash !== requestHash) return error(409, 'turn_id_reused');
       return json(200, { ...JSON.parse(prior.response), replayed: true, view: engine.playerView(save.state), currentVersion: save.row.version });
     }
+    const plan=save.state.pendingCheck;
+    // Lost response to the initial check request: replay exactly the same pending stage.
+    if(plan?.requestId===body.turnId){
+      if(plan.requestHash!==requestHash)return error(409,'turn_id_reused');
+      return json(200,{saveId:id,version:save.row.version,pendingRoll:true,replayed:true,view:engine.playerView(save.state)});
+    }
     if (save.row.version !== body.expectedVersion) return error(409, 'stale_version', { currentVersion: save.row.version });
+    if(plan&&action.type!=='roll')return error(409,'roll_required');
+    if(!plan&&action.type==='roll')return error(409,'no_pending_roll');
     if (save.state.status === 'ended') return error(409, 'save_ended');
 
-    const admitted = await budget.admitTurn(user.userId);
+    const admitted = await budget.admitTurn(user.userId,{continuation:action.type==='roll'});
     if (!admitted.ok) return error(429, admitted.code, { retryAfter: admitted.retryAfter }, { 'Retry-After': String(admitted.retryAfter) });
 
     // Lease the save for this turn so two requests never spend on the same version at once.
@@ -268,7 +280,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null;
     if (narrator.live) {
-      const amount = worstCaseTurn(pricing, action.type).micro;
+      const amount = worstCaseTurn(pricing, action.type==='roll'?'choice':action.type).micro;
       reservation = await budget.reserve({ userId: user.userId, saveId: id, turnId: body.turnId, amountMicro: Math.max(1, amount) });
       if (!reservation.ok) { await release(); return error(reservation.code === 'ai_disabled' ? 503 : 429, reservation.code, { period: reservation.period, quotas: await budget.status(user.userId) }); }
     }
@@ -287,9 +299,9 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
 
     let result;
     try {
-      const dice = diceRoller(await turnDice(save.secret.seed, id, body.expectedVersion));
+      const dice = diceRoller(await turnDice(save.secret.seed, id, plan?.baseVersion??body.expectedVersion));
       const checkpoint = save.state.status === 'defeated' && save.row.checkpoint_state ? JSON.parse(save.row.checkpoint_state) : null;
-      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice, checkpoint });
+      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null });
     } catch (e) {
       await release();
       await finish(e.code || 'error');
@@ -299,9 +311,25 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }
 
     const version = body.expectedVersion + 1;
+    if(result.pending){
+      // Stage the approved check without a journal entry or effects. Exactly one versioned write
+      // persists the original action, the approved plan and the dice basis; retries do not re-interpret.
+      const pendingState={...save.state,pendingCheck:{...result.pending,baseVersion:body.expectedVersion,
+        requestId:body.turnId,requestHash,diagnostics}};
+      let changed;
+      try{
+        validateState(pendingState,engine.world);
+        changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
+          WHERE id=? AND owner_id=? AND version=? AND lease_token=?`,
+          JSON.stringify(pendingState),iso(),id,user.userId,body.expectedVersion,lease).run();
+      }catch(e){await release();await finish('commit_error');throw e}
+      await finish(changed.meta.changes?'pending_roll':'not_committed');
+      if(!changed.meta.changes){await release();return error(409,'stale_version')}
+      return json(200,{saveId:id,version,pendingRoll:true,replayed:false,view:engine.playerView(pendingState),quotas:await budget.status(user.userId)});
+    }
     // Opt-in, owner-only transcript. Never expose the raw internal record or credentials.
-    const stored = { saveId: id, version, turn: result.response, ...(diagnostics?{playtest:{
-      input: action, interpretation: result.record.interpretation || null,
+    const stored = { saveId: id, version, turn: result.response, ...((plan?plan.diagnostics:diagnostics)?{playtest:{
+      input: plan?.action||action, interpretation: result.record.interpretation || null,
       resolvedAction: result.record.affordance || null,
       usage: usages.filter(Boolean).map(u=>({purpose:u.purpose,inputTokens:u.inputTokens,outputTokens:u.outputTokens,cachedInputTokens:u.cachedInputTokens,costMicro:u.costMicro,latencyMs:u.latencyMs})),
       rejectedCount:result.record.rejected.length

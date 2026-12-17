@@ -30,7 +30,7 @@ const VENUE_SCENE_FACTS=Object.freeze({
  'reckoners-hall':{en:["Square white-marble bank on the middle ring, bronze doors, no ground-floor windows. Do not describe daylight streaming through ground-floor windows. The Charter Mint is adjacent; it is a separate institution."],es:["Banco cuadrado de mármol blanco del anillo medio, puertas de bronce, sin ventanas en la planta baja. No describas luz diurna entrando por ventanas de esa planta. La Casa de la Moneda es contigua, pero es otra institución."]}
 });
 const NPC_PORTRAYAL=Object.freeze({
- 'emma-lindholm':pair("Calm, socially adept and observant. Runs the Hunters' Desk without raising her voice; knowledgeable about Hunters, debts, companies and contracts. Silver Hunter, not merely a receptionist. Fair-haired, blue-eyed half-elf. Warmth is not romantic interest; public advances have been kindly declined. Use her own knowledge, not omniscient narrator knowledge.","Serena, sociable y observadora. Dirige el Mostrador de los Cazadores sin alzar la voz; conoce a los Cazadores, sus deudas, compañías y contratos. Cazadora de Plata, no solo recepcionista. Semielfa de cabello claro y ojos azules. La calidez no es interés romántico; ha rechazado amablemente las declaraciones públicas. Usa sus propios conocimientos, no los del narrador omnisciente."),
+ 'emma-lindholm':pair("Warm, joyful, exceptionally charismatic and attentive; smiles easily, is approachable, and enjoys a good-natured quip. Competent Silver Hunter, runs the desk without raising her voice, not a bored clerk. With a kind newcomer, greet warmly, ask what brings them to Goldwind, and notice distinctive visible traits without mockery. Knows Hunters, companies and contracts; warmth is not romance. Use her own knowledge.","Cálida, alegre, excepcionalmente carismática y atenta; sonríe con facilidad, es accesible y disfruta las bromas de buen humor. Cazadora de Plata competente, serena bajo presión, no una oficinista aburrida. Con recién llegados amables, saluda con calidez, pregunta qué los trae a Goldwind y nota rasgos visibles sin burlas. Conoce Cazadores, compañías y contratos; la calidez no es romance. Usa sus propios conocimientos."),
  'andy-lodge-clerk':pair("Fifteen, young, eager and slightly breathless. Emma is teaching him the desk work. Reads Hunter broadsheets and asks famous Hunters for autographs. Not a Hunter yet; wants an iron endorsement coin to sit the Trials. Enthusiasm does not mean every line must be stammered or childish.","Quince años, joven, entusiasta y algo agitado. Emma le enseña el trabajo del mostrador. Lee las hojas impresas sobre Cazadores y pide autógrafos a los famosos. Todavía no es Cazador; quiere una moneda de hierro de aval para presentarse a las Pruebas. Su entusiasmo no exige tartamudear ni hablar como un niño en cada frase.")
 });
 export const NPC_ART=Object.freeze({'emma-lindholm':'assets/folk/emma-lindholm-portrait-approved-v1-960.webp'});
@@ -91,7 +91,22 @@ export function syncLiving(world,state,clock){
  for(const k of Object.keys(state.flags))if((k.startsWith('karnivool-show-')&&k!==today)||(k.startsWith('veil-show-')&&k!=='veil-show-'+clock.year+'-'+clock.ordinal))delete state.flags[k];
  return state;
 }
-export const npcIdentity=(n,lang='en')=>NPCS[n?.entry]?{entry:n.entry,romanceAllowed:false,...(NPCS[n.entry].age!=null?{age:NPCS[n.entry].age}:{}),...(NPC_PORTRAYAL[n.entry]?{portrayal:NPC_PORTRAYAL[n.entry][lang]||NPC_PORTRAYAL[n.entry].en}:{})}:null;
+const LOCAL_PORTRAYAL=Object.freeze({
+ 'local:oswin':pair('Meticulous and earnest, prone to fussing over a tally; genuinely grateful for kindness. Dry little jokes about his work.','Meticuloso y sincero, tiende a preocuparse por sus cuentas; agradece la amabilidad. Humor seco sobre el trabajo.'),
+ 'local:nell':pair('Restless, candid and practical; curious about travelers and eager to exchange stories, but not gullible.','Inquieta, franca y práctica; siente curiosidad por los viajeros e intercambia historias, pero no es crédula.')
+});
+const FOOD_PORTRAYALS=[
+ pair('Genial and talkative; likes to tease gently about large appetites, remembers regulars, and asks where new faces come from.','Afable y conversador; bromea con suavidad sobre el apetito, recuerda a sus clientes y pregunta de dónde vienen las caras nuevas.'),
+ pair('Quick-witted and theatrical; treats the menu as a stage, notices unusual gear, loves small everyday anecdotes.','Ingenioso y teatral; convierte el menú en espectáculo, nota equipo inusual y disfruta las pequeñas anécdotas.'),
+ pair('Patient, observant and quietly kind; asks thoughtful questions, offers practical suggestions without pressure.','Paciente, observador y discretamente amable; hace preguntas atentas y ofrece sugerencias prácticas sin presión.'),
+ pair('Blunt but good-hearted; likes stories of travel, speaks plainly, offers a joke rather than mockery.','Directo pero de buen corazón; disfruta las historias de viaje, habla con franqueza y bromea sin burlarse.')
+];
+export const npcIdentity=(n,lang='en')=>{
+ if(NPCS[n?.entry])return {entry:n.entry,romanceAllowed:false,...(NPCS[n.entry].age!=null?{age:NPCS[n.entry].age}:{}),...(NPC_PORTRAYAL[n.entry]?{portrayal:NPC_PORTRAYAL[n.entry][lang]||NPC_PORTRAYAL[n.entry].en}:{})};
+ if(!n?.saveLocal)return null;
+ const portrayal=LOCAL_PORTRAYAL[n.id]||(n.id.startsWith('local:food:')?FOOD_PORTRAYALS[[...n.id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%FOOD_PORTRAYALS.length]:null);
+ return portrayal?{saveLocal:true,portrayal:portrayal[lang]||portrayal.en}:null;
+};
 // Regional NPC-generator weights are a familiarity proxy, not census figures.
 export function playerSocialContext(world,state) {
  const c=state.character, lang=state.language==='es'?'es':'en';
