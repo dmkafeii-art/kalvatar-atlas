@@ -154,6 +154,8 @@ export function validateState(state, world) {
       !isText(x.player, 220) || !isText(x.reply, 360)) fail('history exchange');
   }
   if (hist.focus != null && (typeof hist.focus !== 'string' || !ID.test(hist.focus))) fail('history focus');
+  if (hist.sceneApart != null && (!Array.isArray(hist.sceneApart) || hist.sceneApart.length > LIMITS.npcs ||
+    new Set(hist.sceneApart).size !== hist.sceneApart.length || hist.sceneApart.some(id=>typeof id!=='string'||!ID.test(id)||!state.npcs[id]))) fail('history scene separation');
   if (hist.restores != null && !isInt(hist.restores, 0, 1e7)) fail('history restores');
   // Optional, backward-compatible server-staged check. No die is stored or exposed.
   if(state.pendingCheck!=null){
