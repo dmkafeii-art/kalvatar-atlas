@@ -85,6 +85,8 @@ export const ATTEMPTS_PER_CALL = 2; // one repair retry for malformed JSON or cl
 // provider and reservation; never expand one without the other. Low effort is deliberate for live play.
 export const ASTRA_POLICY = Object.freeze({ reasoningEffort:'low', maxOutputTokens:Object.freeze({interpret:800,narrate:1800}), inputMargin:128, flexible:true });
 export const isAstra = (format, model) => format==='openai' && model==='gpt-6.3-astra';
+export const isSol = (format, model) => format==='openai' && model==='gpt-6.2-sol';
+export const isReasoningPilot = (format, model) => isAstra(format,model)||isSol(format,model);
 
 export function createProviderNarrator({ format, model, apiKey, endpoint, pricing, fetchImpl = fetch, timeoutMs = 20000, maxAttempts = ATTEMPTS_PER_CALL }) {
   const f = FORMATS[format];
@@ -92,9 +94,9 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
   if (!model || !apiKey) throw new NarratorError('narrator_misconfigured', 'Missing model or key');
   if (!pricing || !(pricing.inputPerMTok >= 0) || !(pricing.outputPerMTok >= 0)) throw new NarratorError('narrator_misconfigured', 'Missing prices');
 
-  if(isAstra(format,model)&&!(pricing.cacheWriteInputPerMTok>=pricing.inputPerMTok))throw new NarratorError('narrator_misconfigured','Missing Astra cache-write rate');
+  if(isReasoningPilot(format,model)&&!(pricing.cacheWriteInputPerMTok>=pricing.inputPerMTok))throw new NarratorError('narrator_misconfigured','Missing GPT-6 cache-write rate');
   if(!Number.isInteger(maxAttempts)||maxAttempts<1||maxAttempts>ATTEMPTS_PER_CALL)throw new NarratorError('narrator_misconfigured','Invalid attempt limit');
-  const plan = { ...(isAstra(format,model)?ASTRA_POLICY:{}), attempts:maxAttempts };
+  const plan = { ...(isReasoningPilot(format,model)?ASTRA_POLICY:{}), attempts:maxAttempts };
   async function call(kind, ctx) {
     const base=buildPrompt(kind, ctx);
     const prompt = plan.reasoningEffort ? {...base,reasoningEffort:plan.reasoningEffort,maxOutputTokens:plan.maxOutputTokens[kind]} : base;
@@ -156,3 +158,4 @@ export function sumUsage(list) {
   if(list.some(x=>x.estimated))u.estimated=true;
   return u;
 }
+

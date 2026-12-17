@@ -3,31 +3,58 @@
 // Worker secret, owner-confirmed prices, and a global monthly budget above zero. The database kill switch
 // (solo_settings.ai_enabled) and the budget reservation are checked again on every turn.
 import { createMockNarrator } from './mock.mjs';
-import { createProviderNarrator, ATTEMPTS_PER_CALL, isAstra } from './provider.mjs';
+import { createProviderNarrator, ATTEMPTS_PER_CALL, isReasoningPilot } from './provider.mjs';
 import { worstCase } from './prompt.mjs';
 
 const num = v => (v == null || v === '' ? NaN : Number(v));
 
-export function narratorConfig(env = {}) {
-  const pricing = { inputPerMTok: num(env.SOLO_PRICE_INPUT_PER_MTOK), outputPerMTok: num(env.SOLO_PRICE_OUTPUT_PER_MTOK), cachedInputPerMTok: num(env.SOLO_PRICE_CACHED_INPUT_PER_MTOK) };
+function readPricing(env, prefix) {
+  const pricing = { inputPerMTok: num(env[prefix+'INPUT_PER_MTOK']), outputPerMTok: num(env[prefix+'OUTPUT_PER_MTOK']), cachedInputPerMTok: num(env[prefix+'CACHED_INPUT_PER_MTOK']) };
   if (!Number.isFinite(pricing.cachedInputPerMTok)) delete pricing.cachedInputPerMTok;
-  const writeRate=num(env.SOLO_PRICE_CACHE_WRITE_PER_MTOK);
+  const writeRate=num(env[prefix+'CACHE_WRITE_PER_MTOK']);
   if(Number.isFinite(writeRate)&&writeRate>=0)pricing.cacheWriteInputPerMTok=writeRate;
+  return pricing;
+}
+const validRates=p=>Number.isFinite(p.inputPerMTok)&&p.inputPerMTok>=0&&Number.isFinite(p.outputPerMTok)&&p.outputPerMTok>=0&&(p.cachedInputPerMTok==null||p.cachedInputPerMTok>=0);
+export function narratorConfig(env = {}) {
+  const pricing=readPricing(env,'SOLO_PRICE_');
   const missing = [];
   if (env.SOLO_AI_MODE !== 'live') missing.push('SOLO_AI_MODE=live');
   if (!['anthropic', 'openai'].includes(env.SOLO_AI_FORMAT)) missing.push('SOLO_AI_FORMAT');
   if (!env.SOLO_AI_MODEL) missing.push('SOLO_AI_MODEL');
   if (!env.SOLO_AI_KEY) missing.push('SOLO_AI_KEY (Worker secret)');
-  if (!(pricing.inputPerMTok >= 0) || !(pricing.outputPerMTok >= 0)) missing.push('SOLO_PRICE_INPUT_PER_MTOK and SOLO_PRICE_OUTPUT_PER_MTOK');
-  if(isAstra(env.SOLO_AI_FORMAT,env.SOLO_AI_MODEL)&&!(pricing.cacheWriteInputPerMTok>=pricing.inputPerMTok))missing.push('SOLO_PRICE_CACHE_WRITE_PER_MTOK');
+  if (!validRates(pricing)) missing.push('SOLO_PRICE_INPUT_PER_MTOK and SOLO_PRICE_OUTPUT_PER_MTOK');
+  if(isReasoningPilot(env.SOLO_AI_FORMAT,env.SOLO_AI_MODEL)&&!(pricing.cacheWriteInputPerMTok>=pricing.inputPerMTok))missing.push('SOLO_PRICE_CACHE_WRITE_PER_MTOK');
   if (!(num(env.SOLO_GLOBAL_MONTHLY_MICROUSD) > 0)) missing.push('SOLO_GLOBAL_MONTHLY_MICROUSD');
-  return { live: missing.length === 0, missing, format: env.SOLO_AI_FORMAT, model: env.SOLO_AI_MODEL, endpoint: env.SOLO_AI_ENDPOINT || undefined, pricing };
+  // A phase-specific model is optional for legacy deployments, but an incomplete hybrid config
+  // never silently uses the other model or the wrong rates.
+  const splitConfigured=Object.keys(env).some(k=>k==='SOLO_INTERPRET_MODEL'||k.startsWith('SOLO_INTERPRET_PRICE_'));
+  const interpretModel=splitConfigured?env.SOLO_INTERPRET_MODEL:undefined;
+  const interpretPricing=splitConfigured?readPricing(env,'SOLO_INTERPRET_PRICE_'):undefined;
+  if(splitConfigured){
+    if(env.SOLO_AI_FORMAT!=='openai'||!isReasoningPilot(env.SOLO_AI_FORMAT,interpretModel))missing.push('SOLO_INTERPRET_MODEL');
+    if(!validRates(interpretPricing)||!(interpretPricing.cacheWriteInputPerMTok>=interpretPricing.inputPerMTok))missing.push('SOLO_INTERPRET_PRICE_*');
+  }
+  return { live: missing.length === 0, missing, format: env.SOLO_AI_FORMAT, model: env.SOLO_AI_MODEL, endpoint: env.SOLO_AI_ENDPOINT || undefined, pricing, ...(splitConfigured?{interpretModel,interpretPricing}:{}) };
 }
 
 export function createNarrator(env = {}, { fetchImpl } = {}) {
   const cfg = narratorConfig(env);
   if (!cfg.live) return createMockNarrator();
-  return createProviderNarrator({ format: cfg.format, model: cfg.model, apiKey: env.SOLO_AI_KEY, endpoint: cfg.endpoint, pricing: cfg.pricing, fetchImpl });
+  const shared={format:cfg.format,apiKey:env.SOLO_AI_KEY,endpoint:cfg.endpoint,fetchImpl};
+  const narrator=createProviderNarrator({...shared,model:cfg.model,pricing:cfg.pricing});
+  if(!cfg.interpretModel)return narrator;
+  const interpreter=createProviderNarrator({...shared,model:cfg.interpretModel,pricing:cfg.interpretPricing});
+  function combine(i,n){
+    return {
+      id: `${i.id}→${n.id}`, model:n.model, interpretModel:i.model, live:true,
+      plan:{attempts:n.plan.attempts,flexible:Boolean(i.plan.flexible&&n.plan.flexible),
+        phases:{interpret:{...i.plan,pricing:cfg.interpretPricing},narrate:{...n.plan,pricing:cfg.pricing}}},
+      withAttempts:count=>combine(i.withAttempts(count),n.withAttempts(count)),
+      interpret:ctx=>i.interpret(ctx),narrate:ctx=>n.narrate(ctx),
+    };
+  }
+  return combine(interpreter,narrator);
 }
 
 // The most a single turn can cost: an interpretation and a narration, each with one repair retry, every
@@ -35,10 +62,17 @@ export function createNarrator(env = {}, { fetchImpl } = {}) {
 // A chosen action skips the interpretation call.
 export function worstCaseTurn(pricing, actionType = 'free', plan = {}) {
   const kinds = actionType === 'choice' ? ['narrate'] : ['interpret', 'narrate'];
-  const attempts=plan.attempts??ATTEMPTS_PER_CALL;
-  const calls = kinds.map(kind=>{const c=worstCase(kind);return {inputTokens:c.inputTokens+(plan.inputMargin||0),outputTokens:plan.maxOutputTokens?.[kind]??c.outputTokens};});
-  const tokens = calls.reduce((t, c) => ({ inputTokens: t.inputTokens + c.inputTokens * attempts, outputTokens: t.outputTokens + c.outputTokens * attempts }), { inputTokens: 0, outputTokens: 0 });
-  const inputRate=pricing?Math.max(pricing.inputPerMTok,pricing.cacheWriteInputPerMTok??0,pricing.cachedInputPerMTok??0):0;
-  const micro = pricing ? Math.ceil(tokens.inputTokens * inputRate + tokens.outputTokens * pricing.outputPerMTok) : null;
-  return { calls: kinds.length * attempts, ...tokens, micro };
+  let calls=0,inputTokens=0,outputTokens=0,micro=0,priced=true;
+  for(const kind of kinds){
+    const phase=plan.phases?.[kind]??plan;
+    const rates=phase.pricing??pricing;
+    const attempts=phase.attempts??plan.attempts??ATTEMPTS_PER_CALL;
+    const c=worstCase(kind),input=c.inputTokens+(phase.inputMargin||0),output=phase.maxOutputTokens?.[kind]??c.outputTokens;
+    calls+=attempts;inputTokens+=input*attempts;outputTokens+=output*attempts;
+    if(!rates){priced=false;continue;}
+    const inputRate=Math.max(rates.inputPerMTok,rates.cacheWriteInputPerMTok??0,rates.cachedInputPerMTok??0);
+    // Each call is rounded up separately, as in the usage ledger.
+    micro+=attempts*Math.ceil(input*inputRate+output*rates.outputPerMTok);
+  }
+  return {calls,inputTokens,outputTokens,micro:priced?micro:null};
 }
