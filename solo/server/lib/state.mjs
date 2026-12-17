@@ -3,6 +3,7 @@
 // and the hidden truths of save-local scenes). Nothing in either is ever written back to the Atlas.
 import { createCharacter, normalizeNarrative, SKILLS } from '../../character.mjs';
 import { RULES_VERSION, ATTRIBUTES, DIFFICULTIES } from '../../rules.mjs';
+import { validateContacts } from './contacts.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
 
@@ -123,6 +124,7 @@ export function validateState(state, world) {
     if (!Array.isArray(n.relationship.grievances) || n.relationship.grievances.length > 10) fail('grievances');
     if (!Array.isArray(n.memory) || n.memory.length > LIMITS.npcMemory || !n.memory.every(m => isInt(m.turn, 0, 1e7) && isText(m.text, LIMITS.memoryText))) fail('npc memory');
   }
+  validateContacts(state,world);
   const companions = state.party?.companions;
   if (!Array.isArray(companions) || companions.length > LIMITS.companions || !companions.every(id => state.npcs[id]?.status === 'companion')) fail('party');
   for (const [id, f] of Object.entries(state.factions || {})) if (!world.factions.has(id) || !isInt(f.standing, -LIMITS.factionStanding, LIMITS.factionStanding)) fail('faction');

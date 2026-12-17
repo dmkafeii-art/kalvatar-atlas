@@ -11,6 +11,7 @@ import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
+import { contactsHere, advanceContact, contactContext, contactPortrayal, restoreContacts, directContactSearch } from './contacts.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
@@ -85,7 +86,7 @@ export function loadScenario(scenario, world) {
 
 // ---------------------------------------------------------------- engine
 
-const PRIORITY = { restore: 0, recover: 0, quest: 0, talk: 1, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+const PRIORITY = { restore: 0, recover: 0, quest: 0, contact: 1, talk: 1, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
   const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
@@ -189,6 +190,7 @@ export function createEngine({ world, scenarios = [] }) {
         outcome: { text: null, effects: [{ type: 'move', placeId: loc.placeId, siteId: site.id }] } });
     }
     for(const a of livingActions(world,state,clockOf(state)))add(a);
+    for(const a of contactsHere(state,world,LIMITS.npcs))add(a);
     // Draft short jobs, in the public wage ranges. A local ledger prevents rounding
     // one-Bit jobs into an unlimited hourly income. No named employer is invented.
     if (loc.placeId === 'goldwind' && loc.siteId === 'commons-harbor' && world.entry('jobs-and-wages')) {
@@ -398,7 +400,7 @@ export function createEngine({ world, scenarios = [] }) {
           const deltas = ['trust', 'respect', 'affection'].filter(k => p[k] != null);
           if (!present.has(p.npc) || deltas.length === 0 || deltas.some(k => ![-1, 0, 1].includes(p[k]))) { reject('relationship out of bounds'); continue; }
           // Canon NPC relationships are professional/social; do not convert canon to romance.
-          if(npcIdentity(state.npcs[p.npc])&&p.affection!=null){reject('canon affection locked');continue;}
+          if(!state.npcs[p.npc].saveLocal&&npcIdentity(state.npcs[p.npc])&&p.affection!=null){reject('canon affection locked');continue;}
           // One narrated nudge per person per day of the story, so talk alone cannot farm trust.
           if (state.npcs[p.npc].softDay === clockOf(state).dayOfStory || out.some(e => e.type === 'relationship' && e.npc === p.npc)) { reject('already nudged today'); continue; }
           out.push({ type: 'relationship', npc: p.npc, soft: true, ...Object.fromEntries(deltas.map(k => [k, p[k]])) }); break;
@@ -437,6 +439,7 @@ export function createEngine({ world, scenarios = [] }) {
       input,
       conversation: { focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
+      personalContact: contactContext(state,action,focus?.id,world),
       localScene: livingScene(world,state,clockOf(state)),
       preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
@@ -447,7 +450,7 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:npcIdentity(n,lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', relationship: n.relationship, memory: n.memory.slice(-3).map(m => m.text) })),
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang) })),
       quests: Object.values(state.quests).filter(q => q.status !== 'completed' || q.log.at(-1)?.turn >= state.history.turns - 2).map(q => ({ id: q.id, title: textOf(q.title, lang), status: q.status, stage: q.stage })),
       purse: state.purse.bits,
@@ -531,7 +534,11 @@ export function createEngine({ world, scenarios = [] }) {
         const greeting=/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(plain);
         const candidates=offered.filter(a=>a.available&&a.kind==='talk'&&/^(talk|meet):/.test(a.id));
         const target=candidates.find(a=>a.npc===ctx.conversation.focus?.id)||(candidates.length===1?candidates[0]:null);
-        if(greeting&&target&&!ctx.input.outOfCharacter.length){
+        const contactSearch=!ctx.input.outOfCharacter.length&&directContactSearch(ctx.input.inCharacter,offered);
+        if(contactSearch){
+          selected=contactSearch;
+          record.interpretation={affordance:contactSearch.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-contact-search'};
+        }else if(greeting&&target&&!ctx.input.outOfCharacter.length){
           selected=target;
           record.interpretation={affordance:target.id,intent:ctx.input.inCharacter,check:null,source:'local-greeting'};
         }else{
@@ -604,6 +611,7 @@ export function createEngine({ world, scenarios = [] }) {
       if (next.status !== 'active' || next.health.current < 1 || JSON.stringify(next.character) !== JSON.stringify(state.character)) throw new TurnError('checkpoint_invalid', 'The checkpoint is not a playable state', 409);
       next.preferences = normalizeNarrative(state.preferences);
       next.language = state.language;
+      restoreContacts(next,state);
       next.history = { ...structuredClone(state.history), restores: (state.history.restores || 0) + 1 };
     } else {
       next = structuredClone(state);
@@ -631,11 +639,13 @@ export function createEngine({ world, scenarios = [] }) {
         next.npcs[id]={id,entry:null,saveLocal:true,name:{en:names[style],es:names[style]},role:{en:'a local food seller',es:'alguien que vende comida'},placeId:loc.placeId,siteId:loc.siteId,status:'present',met:false,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
       }
     }
+    const reunited=advanceContact(next,selected);
     syncLiving(world,next,clockOf(next));
+    if(reunited)next.history.focus=reunited;
     if(selected?.kind==='talk'&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     // Narrate the decided result.
     const after = affordances(next);
-    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [] });
+    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,action,next.history.focus,world)?.atlasId].filter(Boolean) });
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {
@@ -678,7 +688,7 @@ export function createEngine({ world, scenarios = [] }) {
       const moved = JSON.stringify(state.location) !== JSON.stringify(next.location);
       const previous = next.history.focus;
       const spoken = nv.value.speaker;
-      const addressed = selected?.kind === 'talk' ? selected.npc : null;
+      const addressed = reunited || (selected?.kind === 'talk' ? selected.npc : null);
       next.history.focus = canFocus(spoken) ? spoken : canFocus(addressed) ? addressed : !moved && canFocus(previous) ? previous : null;
     }
     if (restoring) next.history.lastExchange = null;
@@ -736,6 +746,7 @@ export function createEngine({ world, scenarios = [] }) {
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,modifier:pendingCheck.modifier}:null,
       preferences: normalizeNarrative(state.preferences),
       localScene: livingScene(world,state,clockOf(state)),
+      personalConnections:(state.personalContacts||[]).map(c=>({...c,placeName:world.entry(c.placeId)?.title,siteName:c.stage==='unsearched'||!c.siteId?null:(world.siteOf(c.placeId,c.siteId)?.name||world.siteOf(c.placeId,c.siteId)?.label)})),
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
       localPeople:npcsHere(state).filter(n=>!n.saveLocal).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),

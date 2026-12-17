@@ -17,13 +17,14 @@ import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
 import { validateState, migrateState, newSecret } from './state.mjs';
 import { isOwner, normalizeEmail, OWNER_LIMITS } from './budget.mjs';
+import { editContact } from './contacts.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
 
 const MAX_BODY = 16 * 1024;
 const LEASE_SECONDS = 90;
 const MAX_ACTION_TEXT = 500;
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -185,6 +186,24 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(s.state.pendingCheck)return error(409,'roll_required');
     if(s.state.language===body.language)return json(200,{save:meta(s.row),view:engine.playerView(s.state)});
     s.state.language=body.language;
+    const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
+       WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
+      JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
+    if(!changed.meta.changes)return error(409,'stale_version');
+    const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+  }
+
+  // Owner-only connection registration/edit; no gameplay turn, model call or new database table.
+  async function updateContact(request,id,user) {
+    const body=await readBody(request);
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!body.contact)return error(400,'invalid_contact');
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck)return error(409,'roll_required');
+    if(s.state.status!=='active')return error(409,'save_ended');
+    try{editContact(s.state,engine.world,body.contact);validateState(s.state,engine.world)}catch{return error(422,'invalid_contact')}
     const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
        WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
@@ -408,6 +427,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
         if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);
         if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
+        if (sub === '/contacts' && method === 'POST') return await updateContact(request,id,user);
         if (sub === '/turns' && method === 'POST') return await playTurn(request, id, user);
         if (sub === '/turns' && method === 'GET') return await listTurns(url, id, user);
         if (sub === '/export' && method === 'GET') return await exportSave(id, user);
