@@ -136,6 +136,12 @@ export function createWorld(lore, { passages = null } = {}) {
       return bed ? { id: bed.id, name: bed.item, price: bed.bits[0][0], ref: bed.ref } : null;
     },
 
+    privateRoomAt(placeId) {
+      if (!places.get(placeId)?.port) return null;
+      const row = lore.economy.priceList.find(r => r.section.en === 'Lodging and rent' && /^A private room at a decent inn/i.test(r.item.en) && r.bits.length === 1);
+      return row ? {id:row.id, name:row.item, price:row.bits[0][0], ref:row.ref} : null;
+    },
+
     // Names of entries mentioned in a piece of text (titles and aliases, either language), longest match first.
     mentioned(text, limit = 6) {
       const words = fold(text).replace(/['’]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 400);

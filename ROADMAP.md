@@ -146,6 +146,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Solo RPG (Nova)
 
+- **Implemented — Nova (17 Dec):** durable private-room reservation, independent rest, clear return/leave, voluntary private visit with met personal contact, bilingual lodging UI and bounded transient narrator retry. Regression test in `solo/tests/server-lodging-check.mjs`; live and historic-save recovery pending verification. No canon or budget changes.
+
 - **Done (branch; browser QA pending)** — Isolated single-player RPG design and scripted vertical slice in `solo/`; no changes to canon, Atlas navigation or Campaigns. Flare: review server contracts and safe public lore projection before connecting an AI narrator.
 
 - **Done (branch) — Nova**: first draft pure attribute/check rules and alpha coordination; 827 assertions run in JS isolate, Node import and browser integration pending. Flare owns lore adapter and server integration. See `solo/ALPHA-01.md`.
