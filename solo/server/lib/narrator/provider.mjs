@@ -2,7 +2,7 @@
 // no request leaves the Worker without an owner-configured mode, model, key, prices and budget.
 // Wire formats: Anthropic Messages and OpenAI-compatible Chat Completions. Verify both against the providers'
 // current documentation before the first authorized call; the request shape is isolated in toRequest().
-import { buildPrompt } from './prompt.mjs';
+import { buildPrompt, worstCase } from './prompt.mjs';
 import { extractJSON } from './contract.mjs';
 
 export class NarratorError extends Error {
@@ -12,8 +12,13 @@ export class NarratorError extends Error {
 // Prices are US dollars per million tokens, configured by the owner at activation (never guessed here).
 // One dollar per million tokens is one micro-dollar per token, so costs stay in integers of micro-dollars.
 export function costMicro(pricing, usage) {
-  const uncached = Math.max(0, usage.inputTokens - usage.cachedInputTokens);
-  return Math.ceil(uncached * pricing.inputPerMTok + usage.cachedInputTokens * (pricing.cachedInputPerMTok ?? pricing.inputPerMTok) + usage.outputTokens * pricing.outputPerMTok);
+  const read = Math.min(usage.inputTokens, Math.max(0, usage.cachedInputTokens || 0));
+  const uncached = Math.max(0, usage.inputTokens - read);
+  // GPT-6 cache writes can cost 1.25x ordinary input. If write telemetry is absent,
+  // conservatively bill all non-cached input at the configured write rate.
+  const writePrice = pricing.cacheWriteInputPerMTok ?? pricing.inputPerMTok;
+  const written = Math.min(uncached, Math.max(0, usage.cacheWriteTokens ?? (pricing.cacheWriteInputPerMTok != null ? uncached : 0)));
+  return Math.ceil((uncached - written) * pricing.inputPerMTok + written * writePrice + read * (pricing.cachedInputPerMTok ?? pricing.inputPerMTok) + usage.outputTokens * pricing.outputPerMTok);
 }
 
 const FORMATS = {
@@ -43,12 +48,15 @@ const FORMATS = {
     // Providers that cache prompt prefixes automatically reuse the identical system and scene messages.
     toRequest: (model, p) => ({
       model, max_completion_tokens: p.maxOutputTokens, response_format: { type: 'json_object' },
+      ...(p.reasoningEffort ? { reasoning_effort: p.reasoningEffort, service_tier: 'default', store: false } : {}),
       messages: [{ role: 'system', content: p.system }, { role: 'user', content: p.scene }, { role: 'user', content: p.turn }],
     }),
     fromResponse: body => ({
       text: body?.choices?.[0]?.message?.content || '',
       inputTokens: body?.usage?.prompt_tokens || 0,
       cachedInputTokens: body?.usage?.prompt_tokens_details?.cached_tokens || 0,
+      ...(Number.isInteger(body?.usage?.prompt_tokens_details?.cache_write_tokens) ? { cacheWriteTokens: body.usage.prompt_tokens_details.cache_write_tokens } : {}),
+      measured: Number.isInteger(body?.usage?.prompt_tokens) && Number.isInteger(body?.usage?.completion_tokens),
       outputTokens: body?.usage?.completion_tokens || 0,
       stop: body?.choices?.[0]?.finish_reason || null,
     }),
@@ -73,33 +81,56 @@ export function clearlyWrongLanguage(proposal,language){
 }
 export const ATTEMPTS_PER_CALL = 2; // one repair retry for malformed JSON or clear language drift
 
-export function createProviderNarrator({ format, model, apiKey, endpoint, pricing, fetchImpl = fetch, timeoutMs = 20000 }) {
+// The flagship must have space for reasoning AND visible JSON. The same policy is used by the
+// provider and reservation; never expand one without the other. Low effort is deliberate for live play.
+export const ASTRA_POLICY = Object.freeze({ reasoningEffort:'low', maxOutputTokens:Object.freeze({interpret:800,narrate:1800}), inputMargin:128, flexible:true });
+export const isAstra = (format, model) => format==='openai' && model==='gpt-6.3-astra';
+
+export function createProviderNarrator({ format, model, apiKey, endpoint, pricing, fetchImpl = fetch, timeoutMs = 20000, maxAttempts = ATTEMPTS_PER_CALL }) {
   const f = FORMATS[format];
   if (!f) throw new NarratorError('narrator_misconfigured', 'Unknown provider format');
   if (!model || !apiKey) throw new NarratorError('narrator_misconfigured', 'Missing model or key');
   if (!pricing || !(pricing.inputPerMTok >= 0) || !(pricing.outputPerMTok >= 0)) throw new NarratorError('narrator_misconfigured', 'Missing prices');
 
+  if(isAstra(format,model)&&!(pricing.cacheWriteInputPerMTok>=pricing.inputPerMTok))throw new NarratorError('narrator_misconfigured','Missing Astra cache-write rate');
+  if(!Number.isInteger(maxAttempts)||maxAttempts<1||maxAttempts>ATTEMPTS_PER_CALL)throw new NarratorError('narrator_misconfigured','Invalid attempt limit');
+  const plan = { ...(isAstra(format,model)?ASTRA_POLICY:{}), attempts:maxAttempts };
   async function call(kind, ctx) {
-    const prompt = buildPrompt(kind, ctx);
+    const base=buildPrompt(kind, ctx);
+    const prompt = plan.reasoningEffort ? {...base,reasoningEffort:plan.reasoningEffort,maxOutputTokens:plan.maxOutputTokens[kind]} : base;
     const usages = [];
     let repair='json';
-    for (let attempt = 1; attempt <= ATTEMPTS_PER_CALL; attempt++) {
+    // No usage returned after an ambiguous remote failure: reserve conservatively rather than report zero.
+    const unknownUsage = (attempt,started) => {
+      if(!plan.reasoningEffort)return;
+      const usage={provider:format,model,purpose:kind,attempt,inputTokens:worstCase(kind).inputTokens+plan.inputMargin,cachedInputTokens:0,outputTokens:plan.maxOutputTokens[kind],latencyMs:Date.now()-started,estimated:true};
+      usage.costMicro=costMicro(pricing,usage);usages.push(usage);
+    };
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       const started = Date.now();
       const p = attempt === 1 || repair==='transport' ? prompt : { ...prompt, turn: prompt.turn + (repair==='language'?'\nWrong language. Rewrite in the locked output language. JSON only.':'\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.') };
       let res;
       try {
         res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
       } catch {
+        unknownUsage(attempt,started);
         throw Object.assign(new NarratorError('narrator_unreachable'), { usages });
       }
       // Manual redirect handling works on older Workers; never forward credentials.
-      if([500,502,503,504,529].includes(res.status)&&attempt<ATTEMPTS_PER_CALL){repair='transport';continue;}
+      if([500,502,503,504,529].includes(res.status)){
+        unknownUsage(attempt,started);
+        if(attempt<maxAttempts){repair='transport';continue;}
+      }
       if (!res.ok) throw Object.assign(new NarratorError(res.status === 429 ? 'narrator_rate_limited' : 'narrator_failed', `Provider status ${res.status}`), { usages });
       const body = await res.json().catch(() => null);
       const out = f.fromResponse(body);
-      const usage = { provider: format, model, purpose: kind, attempt, inputTokens: out.inputTokens, cachedInputTokens: out.cachedInputTokens, outputTokens: out.outputTokens, latencyMs: Date.now() - started };
-      usage.costMicro = costMicro(pricing, usage);
-      usages.push(usage);
+      if(plan.reasoningEffort&&!out.measured)unknownUsage(attempt,started);
+      else {
+        const usage = { provider: format, model, purpose: kind, attempt, inputTokens: out.inputTokens, cachedInputTokens: out.cachedInputTokens, ...(out.cacheWriteTokens!=null?{cacheWriteTokens:out.cacheWriteTokens}:{}), outputTokens: out.outputTokens, latencyMs: Date.now() - started };
+        usage.costMicro = costMicro(pricing, usage);
+        if(plan.reasoningEffort&&pricing.cacheWriteInputPerMTok!=null&&out.cacheWriteTokens==null)usage.estimated=true;
+        usages.push(usage);
+      }
       const proposal = extractJSON(out.text);
       if (proposal) {
         if(kind==='narrate'&&clearlyWrongLanguage(proposal,ctx.language)){repair='language';continue}
@@ -112,7 +143,8 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
 
   return {
     id: `${format}:${model}`,
-    live: true,
+    model, live: true, plan,
+    withAttempts: count=>createProviderNarrator({format,model,apiKey,endpoint,pricing,fetchImpl,timeoutMs,maxAttempts:count}),
     interpret: ctx => call('interpret', ctx),
     narrate: ctx => call('narrate', ctx),
   };
@@ -121,5 +153,6 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
 export function sumUsage(list) {
   const u = { provider: list[0]?.provider, model: list[0]?.model, purpose: list[0]?.purpose, attempts: list.length, inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, costMicro: 0, latencyMs: 0 };
   for (const x of list) for (const k of ['inputTokens', 'cachedInputTokens', 'outputTokens', 'costMicro', 'latencyMs']) u[k] += x[k] || 0;
+  if(list.some(x=>x.estimated))u.estimated=true;
   return u;
 }
