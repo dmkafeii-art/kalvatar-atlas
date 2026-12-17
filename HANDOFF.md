@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-17, Nova: owner-approved $5 monthly solo pilot ceiling
+
+- Kafeii explicitly approved raising only the existing OpenAI pilot monthly global limit from USD 1 to USD 5. The same `openai-pilot` Workers Builds profile generates 5,000,000 micro-USD; default mock remains zero. No D1 reset or migration, account/credential change, new model, personal-limit change, API purchase, or provider billing setting change. Existing spend, holds, personal overrides and kill switch remain authoritative. At the last owner screenshot ($0.979 spent, zero held), the new cap would leave $4.021; actual runtime usage may differ. Regression checks cover generated pilot config and simulated redeploy against the same ledger; CI and runtime deploy pending. Branch `nova/solo-global-five`.
+
 ## 2026-12-17, Nova: unified DM response and NPC voice cards
 
 - Branch `nova/solo-dialogue-cards` from production `nova/solo-rpg` after PR #59. One labeled DM response panel encloses speaker/focus, narrative, quoted NPC cards and private interludes; checks, status notices and direct reply stay outside the panel. Preserve the original narrative/quote order and text, prevent HTML injection, keep mobile wrapping and separate OOC. More prominent named dialogue badges and tinted cards; 16 deterministic tones based on persistent NPC IDs, retaining seven explicit existing signatures. Other IDs can change color once with this palette upgrade; colors may collide but names remain clear. No identity inferred from gender, age, relationship or mood. Unattributed speech stays neutral, with legacy single-speaker fallback only.

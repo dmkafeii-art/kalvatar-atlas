@@ -28,6 +28,11 @@ ok(c.vars.SOLO_ORIGIN === GOOD.SOLO_STAGING_ORIGIN && c.vars.SOLO_AI_MODE === 'm
 ok(!('SOLO_DEV_USER' in c.vars) && !Object.keys(c.vars).some(k => /KEY|SECRET|CLIENT/.test(k)), 'no development sign-in and no secret in the config');
 ok(c.assets.directory.endsWith('.solo-build/site') && c.assets.run_worker_first.includes('/_lore/*'), 'same assets and private passages as development');
 ok(/redirect URI: https:\/\/solo-staging\.example\.com\/auth\/google\/callback/.test(good.out), 'prints the Google redirect URI');
+const pilot = prepare({ ...GOOD, SOLO_STAGING_AI_PROFILE: 'openai-pilot' });
+ok(pilot.status === 0 && pilot.config.vars.SOLO_AI_MODE === 'live', 'explicit pilot profile only');
+ok(pilot.config.vars.SOLO_GLOBAL_MONTHLY_MICROUSD === '5000000', 'owner-approved five dollar monthly pilot ceiling');
+ok(pilot.config.vars.SOLO_USER_DAILY_MICROUSD === '500000' && pilot.config.vars.SOLO_USER_MONTHLY_MICROUSD === '3000000' && pilot.config.vars.SOLO_USER_DAILY_TURNS === '150', 'personal and daily-turn limits unchanged');
+ok(pilot.config.d1_databases[0].database_id === c.d1_databases[0].database_id && !Object.keys(pilot.config.vars).some(k => /KEY|SECRET|CLIENT/.test(k)), 'existing database and no build-time credentials');
 const wd = prepare({ ...GOOD, SOLO_STAGING_ORIGIN: 'https://kalvatar-solo-staging.someone.workers.dev' });
 ok(wd.status === 0 && wd.config.workers_dev === true && !wd.config.routes, 'a workers.dev origin uses workers_dev');
 
