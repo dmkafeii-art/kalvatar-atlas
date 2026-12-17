@@ -84,7 +84,7 @@ export function createMockNarrator() {
       }
       let best = null, bestScore = 0;
       for (const a of ctx.affordances) {
-        if (a.kind === 'work') continue;
+        if (a.kind === 'work' || a.id === 'look:meal') continue; // Food searches are routed authoritatively by the engine.
         const verb = (VERBS[a.kind] || []).some(v => text.includes(v)) ? 2 : 0;
         const words = fold(a.label).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !['your', 'with', 'tuya', 'para', 'days', 'dias', 'bits', 'olas'].includes(w));
         const hits = words.filter(w => text.includes(w)).length;
