@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **Implemented — Nova (owner approved 17 Dec; CI pending):** first twelve bilingual NPC personality profiles, including approved Albion, Bramgard and Titania corrections. Present-scene portrayal and met Atlas-linked personal contact context; no new encounters, private records or authority. Branch `nova/solo-npc-personalities`.
+- **Implemented — Nova (owner approved 17 Dec; CI pending):** extend bilingual NPC portrayal registry from 12 to 20; Johann Faust is a jovial, gallant, roguish swashbuckler rather than a solemn knight. Branch `nova/solo-npc-personalities-2`; no new encounters or permissions.
+
+- **Merged — Nova (owner approved 17 Dec; CI passed; Worker rollout unverified):** first twelve bilingual NPC personality profiles, including approved Albion, Bramgard and Titania corrections. Present-scene portrayal and met Atlas-linked personal contact context; no new encounters, private records or authority. Branch `nova/solo-npc-personalities`.
 
 - **In progress — Nova (owner approved 17 Dec):** set the daily default to USD 3 per user including owner, retain USD 20 global monthly cap, monthly personal caps and explicit individual overrides. Branch `nova/solo-daily-three`.
 
