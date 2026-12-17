@@ -2,7 +2,7 @@
 
 ## 2026-12-16, Nova: Dante, public Hunter profile
 
-- Owner approved Dante as an official Atlas character: Silver Hunter, elf, The Black Bulls, appearance, combat improvisation and public reputation. The exact homeland is unresolved; no surname, age, company rank, captain, ship, location, new event, intimate relationship or private adventure clue added. Bilingual source-limited folk entry with two aligned sections and four facts; no new art. New share pages use the Atlas cover; data and script cache revisions bumped. Existing entries preserved byte-for-byte apart from append separators. Public profile is not an automatic RPG encounter; private contacts handled separately. Full CI and browser/deployment pending.
+- Owner approved Dante as an official Atlas character: Silver Hunter, elf, The Black Bulls, appearance, combat improvisation and public reputation. The exact homeland is unresolved; no surname, age, company rank, captain, ship, location, new event, intimate relationship or private adventure clue added. Bilingual source-limited folk entry with two aligned sections and four facts; no new art. New share pages use the Atlas cover; data and script cache revisions bumped. Existing entries preserved byte-for-byte apart from append separators. Public profile is not an automatic RPG encounter; private contacts handled separately. Atlas CI initially failed on the pre-existing map builder extraction of a gods-local `regions` variable. Anchored that extraction to the actual map array and verified it parses; retry CI. Browser/deployment pending.
 
 ## 2026-12-16, Nova: official Kalvatar portal
 
