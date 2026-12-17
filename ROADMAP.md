@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (owner approved 17 Dec; CI pending):** first twelve bilingual NPC personality profiles, including approved Albion, Bramgard and Titania corrections. Present-scene portrayal and met Atlas-linked personal contact context; no new encounters, private records or authority. Branch `nova/solo-npc-personalities`.
+
 - **In progress — Nova (owner approved 17 Dec):** set the daily default to USD 3 per user including owner, retain USD 20 global monthly cap, monthly personal caps and explicit individual overrides. Branch `nova/solo-daily-three`.
 
 - **Done (published) — Nova (owner approved 17 Dec):** hybrid DM: GPT-6.2 Sol for action interpretation, GPT-6.3 Astra for narration, phase-aware cost accounting and USD 20 global monthly cap. Branch `nova/solo-hybrid-dm`.

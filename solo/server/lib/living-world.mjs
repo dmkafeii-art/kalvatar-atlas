@@ -1,5 +1,6 @@
 // Living World 01: canonical anchors, with explicitly save-local scheduling.
 // This registry references only published Atlas entries. It is not a new geographic chart or timeline.
+import { npcPersonality } from './npc-personalities.mjs';
 const pair=(en,es)=>({en,es});
 export const VENUES=Object.freeze([
  {id:'hunters-lodge',placeId:'goldwind',entry:'hunters-citadel',name:pair("Hunters' Lodge","Logia de los Cazadores"),label:pair('Middle terrace beside the cataract; the front hall and training grounds.','Terraza intermedia junto a la catarata; vestíbulo y patios de entrenamiento.'),image:'assets/scenes/hunters-citadel-960.webp',lore:['hunters-citadel','hunters','emma-lindholm','andy-lodge-clerk']},
@@ -28,10 +29,6 @@ const VENUE_SCENE_FACTS=Object.freeze({
  'veil-of-shadows':{en:["Old-quarter shadow theater. Actors perform behind white silk; their faces are never seen. One unending play, the Founder's box remains empty. Rumors are not established supernatural events."],es:["Teatro de sombras del barrio viejo. Los actores actúan tras seda blanca; nunca se ven sus rostros. Una obra interminable; el palco del Fundador permanece vacío. Los rumores no son hechos sobrenaturales comprobados."]},
  'vellune-boutique':{en:["Narrow shop above the harbor promenade; cream awning, blue door, one carefully chosen outfit in the window. In 175 EC Tessa manages daily business while Amarise serves as Arbiter. Oren works in the rear; do not assume anyone is present beyond the roster. Bespoke magical pieces are not unlimited stock."],es:["Tienda estrecha sobre el paseo del puerto; toldo crema, puerta azul y un atuendo cuidadosamente elegido en el escaparate. En 175 EC Tessa gestiona el negocio mientras Amarise sirve de Árbitra. Oren trabaja atrás; no supongas presencias fuera del elenco. Las piezas mágicas por encargo no tienen existencias ilimitadas."]},
  'reckoners-hall':{en:["Square white-marble bank on the middle ring, bronze doors, no ground-floor windows. Do not describe daylight streaming through ground-floor windows. The Charter Mint is adjacent; it is a separate institution."],es:["Banco cuadrado de mármol blanco del anillo medio, puertas de bronce, sin ventanas en la planta baja. No describas luz diurna entrando por ventanas de esa planta. La Casa de la Moneda es contigua, pero es otra institución."]}
-});
-const NPC_PORTRAYAL=Object.freeze({
- 'emma-lindholm':pair("Warm, joyful, exceptionally charismatic and attentive; smiles easily, is approachable, and enjoys a good-natured quip. Competent Silver Hunter, runs the desk without raising her voice, not a bored clerk. With a kind newcomer, greet warmly, ask what brings them to Goldwind, and notice distinctive visible traits without mockery. Knows Hunters, companies and contracts; warmth is not romance. Use her own knowledge.","Cálida, alegre, excepcionalmente carismática y atenta; sonríe con facilidad, es accesible y disfruta las bromas de buen humor. Cazadora de Plata competente, serena bajo presión, no una oficinista aburrida. Con recién llegados amables, saluda con calidez, pregunta qué los trae a Goldwind y nota rasgos visibles sin burlas. Conoce Cazadores, compañías y contratos; la calidez no es romance. Usa sus propios conocimientos."),
- 'andy-lodge-clerk':pair("Fifteen, young, eager and slightly breathless. Emma is teaching him the desk work. Reads Hunter broadsheets and asks famous Hunters for autographs. Not a Hunter yet; wants an iron endorsement coin to sit the Trials. Enthusiasm does not mean every line must be stammered or childish.","Quince años, joven, entusiasta y algo agitado. Emma le enseña el trabajo del mostrador. Lee las hojas impresas sobre Cazadores y pide autógrafos a los famosos. Todavía no es Cazador; quiere una moneda de hierro de aval para presentarse a las Pruebas. Su entusiasmo no exige tartamudear ni hablar como un niño en cada frase.")
 });
 export const NPC_ART=Object.freeze({'emma-lindholm':'assets/folk/emma-lindholm-portrait-approved-v1-960.webp'});
 export const LIVING_ASSETS=Object.freeze([...VENUES.map(v=>v.image).filter(Boolean),...Object.values(NPC_ART)]);
@@ -102,7 +99,8 @@ const FOOD_PORTRAYALS=[
  pair('Blunt but good-hearted; likes stories of travel, speaks plainly, offers a joke rather than mockery.','Directo pero de buen corazón; disfruta las historias de viaje, habla con franqueza y bromea sin burlarse.')
 ];
 export const npcIdentity=(n,lang='en')=>{
- if(NPCS[n?.entry])return {entry:n.entry,romanceAllowed:false,...(NPCS[n.entry].age!=null?{age:NPCS[n.entry].age}:{}),...(NPC_PORTRAYAL[n.entry]?{portrayal:NPC_PORTRAYAL[n.entry][lang]||NPC_PORTRAYAL[n.entry].en}:{})};
+ const approved=!n?.saveLocal?npcPersonality(n?.entry,lang):null;
+ if(!n?.saveLocal&&(Object.hasOwn(NPCS,n?.entry)||approved))return {entry:n.entry,romanceAllowed:false,...(NPCS[n.entry]?.age!=null?{age:NPCS[n.entry].age}:{}),...(approved?{portrayal:approved}:{})};
  if(!n?.saveLocal)return null;
  const portrayal=LOCAL_PORTRAYAL[n.id]||(n.id.startsWith('local:food:')?FOOD_PORTRAYALS[[...n.id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%FOOD_PORTRAYALS.length]:null);
  return portrayal?{saveLocal:true,portrayal:portrayal[lang]||portrayal.en}:null;

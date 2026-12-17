@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG: first twelve owner-approved NPC personalities (Nova)
+
+- Server-only behavioral registry keyed by 12 public Atlas IDs, EN/ES; approved corrections for Albion, Bramgard and Titania. Existing scheduled NPCs use the registry; an already-met save-local contact with an exact Atlas reference gets the public-character portrayal separate from the player's notes. Unlinked contacts retain their own notes; no new NPC schedule, auto-summon, recruitment, romance permission, private campaign lore, save migration, billing or extra calls. The engine still owns presence and party. Crowd packing trims optional non-focus notes first; full focused portrayal retained within existing budgets. Local Node checks against current Atlas ID/category projection and actual narrator modules passed (12 IDs, both languages, absent-profile isolation, contact authority, prompt limits). Full CI/live model and deployment pending. Titania's spontaneous company is a portrayal cue only; actual participation needs an authorized encounter/party mechanic.
+
 ## 17 December 2026 — Solo RPG: $3 daily personal limit (Nova)
 
 - Kafeii explicitly approved USD 3 per user per day. Existing Workers Builds live profiles generate that daily default; owner daily default also becomes USD 3. Ordinary monthly USD 6, owner monthly USD 10, global monthly USD 20, explicit individual overrides, rate/turn counts, D1 usage, holds, kill switch and model routing stay unchanged. No new billing action, migration, secrets or save changes. Regression covers same-day redeploy retaining prior spend, owner and tester daily ceilings and the shared ledger; UI asset revision 25 for deploy verification. CI and rollout pending.
