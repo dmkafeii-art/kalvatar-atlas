@@ -6,9 +6,9 @@ import {contactPortrayal} from '../server/lib/contacts.mjs';
 import {buildPrompt,BUDGET} from '../server/lib/narrator/prompt.mjs';
 import {readFileSync} from 'node:fs';
 const atlas=JSON.parse(readFileSync(new URL('../../entries.json',import.meta.url),'utf8'));
-assert.equal(NPC_PERSONALITY_IDS.length,20);
+assert.equal(NPC_PERSONALITY_IDS.length,30);
 for(const id of NPC_PERSONALITY_IDS){
- assert(atlas.some(e=>e.id===id&&e.category==='folk'),id+' references actual Atlas folk');
+ assert(atlas.some(e=>e.id===id&&['folk','outlaws'].includes(e.category)),id+' references actual Atlas named character');
  const npc={id:'canon:'+id,entry:id,saveLocal:false};
  for(const lang of ['en','es']){
    const profile=npcPersonality(id,lang);
@@ -23,6 +23,9 @@ assert.match(npcPersonality('titania-and-the-iron-swan'),/mundane city errands/)
 assert.match(npcPersonality('johann-faust'),/Jovial, gallant and roguish/);
 assert.match(npcPersonality('johann-faust','es'),/Jovial, galante y pícaro/);
 assert.match(npcPersonality('johann-faust'),/disciplined when duty calls/);
+assert.match(npcPersonality('radan-sunmere'),/Luck sometimes fails him/);
+assert.match(npcPersonality('lysandra-vellune'),/Do not announce feelings/);
+assert.match(npcPersonality('horace-goldspire'),/allow players to draw their own conclusions/);
 assert.equal(npcPersonality('constructor'),null);
 assert.equal(npcIdentity({id:'local:other',entry:'dante',saveLocal:true}),null);
 assert.equal(npcIdentity({id:'canon:andy-lodge-clerk',entry:'andy-lodge-clerk',saveLocal:false}).age,15);
@@ -47,4 +50,4 @@ for(const language of ['en','es']){
   assert(p.system.length<=BUDGET[kind].system&&p.scene.length<=BUDGET[kind].scene&&p.turn.length<=BUDGET[kind].turn);
  }
 }
-console.log('20 bilingual NPC profiles, canonical references, scene prompt scope and save-local contact checks passed.');
+console.log('30 bilingual NPC profiles, canonical references, scene prompt scope and save-local contact checks passed.');

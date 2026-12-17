@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG: third NPC portrayal round (Nova)
+
+- Ten further public-character EN/ES behavioral profiles, total 30. Keep portrayal to observable demeanor and interaction cues: no premature disclosures, no automatic emotion, romance, encounter, reward, dice success, or private lore. Existing reference-keyed presence/context and budget constraints unchanged. Registry test accepts named outlaw entries alongside folk (does not add a schedule or contact permission). Local Node regression passed against actual modules and current Atlas ID/category projection; CI/live model/rollout pending. PR #70 passed full CI and merged into `nova/solo-rpg`; deployment not verified.
+
 ## 17 December 2026 — Solo RPG: second approved NPC personality round (Nova)
 
 - Eight additional EN/ES public-character portrayals (Brag, Cassius, Hesper Quarrie, Azhani, Hellion Veyr, Evelyne Vaelmont, Johann Faust and Mother Kess). Kafeii approved all and clarified Faust is jovial, gallant, roguish, lightly theatrical and disciplined when duty demands. Total 20. Same existing presence and save-local contact rules; no spawn, quest, romance, private lore, budget, UI or save changes. Local Node regression passed using actual narrator/identity modules and current Atlas ID/category projection; CI/live model/rollout pending. First-round PR #69 passed full CI and merged into `nova/solo-rpg`; deployment not verified.

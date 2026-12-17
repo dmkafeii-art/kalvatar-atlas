@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **Implemented — Nova (owner approved 17 Dec; CI pending):** extend bilingual NPC portrayal registry from 12 to 20; Johann Faust is a jovial, gallant, roguish swashbuckler rather than a solemn knight. Branch `nova/solo-npc-personalities-2`; no new encounters or permissions.
+- **Implemented — Nova (owner review 17 Dec; CI pending):** expand the bilingual NPC portrayal registry from 20 to 30 using public-character behavioral cues. Preserve the owner's corrections, player discovery and engine authority. Branch `nova/solo-npc-personalities-3`; no new encounters or permissions.
+
+- **Merged — Nova (owner approved 17 Dec; CI passed; rollout unverified):** extend bilingual NPC portrayal registry from 12 to 20; Johann Faust is a jovial, gallant, roguish swashbuckler rather than a solemn knight. Branch `nova/solo-npc-personalities-2`; no new encounters or permissions.
 
 - **Merged — Nova (owner approved 17 Dec; CI passed; Worker rollout unverified):** first twelve bilingual NPC personality profiles, including approved Albion, Bramgard and Titania corrections. Present-scene portrayal and met Atlas-linked personal contact context; no new encounters, private records or authority. Branch `nova/solo-npc-personalities`.
 
