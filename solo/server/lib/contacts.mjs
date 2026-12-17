@@ -1,5 +1,6 @@
 // Private, bounded personal connections. Never write player-provided data to Atlas or canon.
 // A contact is registered by the save owner and is only materialized through an in-world search.
+import { npcPersonality } from './npc-personalities.mjs';
 export const CONTACT_LIMIT=6;
 export const CONTACT_KINDS=Object.freeze(['friend','family','mentor','rival','partner','other']);
 const types={friend:{en:'Friend',es:'Amistad'},family:{en:'Family',es:'Familiar'},mentor:{en:'Mentor',es:'Mentor'},rival:{en:'Rival',es:'Rival'},partner:{en:'Romantic connection',es:'Vínculo romántico'},other:{en:'Personal connection',es:'Vínculo personal'}};
@@ -82,7 +83,9 @@ export function contactContext(state,action,focus=null,world=null){
 }
 export function contactPortrayal(state,npcId){
  const c=(state.personalContacts||[]).find(x=>x.id===npcId&&x.stage==='met');
- return c?{saveLocal:true,personalConnection:true,kind:c.kind,portrayal:c.notes.slice(0,320),...(c.atlasId?{atlasRef:c.atlasId}:{} )}:null;
+ if(!c)return null;
+ const approved=npcPersonality(c.atlasId,state.language);
+ return {saveLocal:true,personalConnection:true,kind:c.kind,portrayal:approved||c.notes.slice(0,320),...(approved?{contactNotes:c.notes.slice(0,320)}:{}),...(c.atlasId?{atlasRef:c.atlasId}:{})};
 }
 // Preserve owner-authored registrations and edits on rewind, but rewind the actual encounter.
 export function restoreContacts(target,current){

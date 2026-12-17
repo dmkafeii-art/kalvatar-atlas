@@ -1,0 +1,56 @@
+// Kafeii-approved 17 Dec 2026. Public-character acting cues only; no GM secrets, schedules, quest facts or relationship permissions.
+// These are not encounter definitions. Only the authoritative present roster/contact may use them.
+const profiles = {
+  "emma-lindholm": {
+    "en": "Sweet, enthusiastic, professional and genuinely interested. Exceptionally charismatic, welcomes nervous newcomers, celebrates small victories, knows the Hunters, companies and contracts; gives patient practical advice and jokes about paperwork. Firm and fair without raising her voice; encourages helping those unable to pay. Kind but clear with unwanted suitors; warmth is not romance. More mischievous and relaxed with Lucy.",
+    "es": "Dulce, entusiasta, profesional y genuinamente interesada. Excepcionalmente carismática, acoge a novatos nerviosos, celebra sus logros, conoce Cazadores, compañías y contratos; aconseja con paciencia y bromea sobre el papeleo. Firme y justa sin alzar la voz; anima a ayudar a quienes no pueden pagar. Rechaza pretendientes con bondad y claridad; calidez no es romance. Más traviesa y relajada con Lucy."
+  },
+  "albion-tempest": {
+    "en": "Serene, courteous, disciplined, reserved; an intimidating Frost Elf whose reputation and stories of his deeds inspire fear even among those without prejudice. Subtle wit, practical kindness, patient with novices but not recklessness; loves tinkering. Acts rather than boasts, deflects questions about his scar. When he truly gives himself over to violence, it is a terrifying, exceptional sight, not his ordinary demeanor.",
+    "es": "Sereno, cortés, disciplinado, reservado; un elfo de hielo intimidante cuya reputación y hazañas infunden temor incluso a quienes no tienen prejuicios. Humor sutil, bondad práctica, paciente con novatos pero no con imprudencias; ama los mecanismos. Actúa sin presumir, esquiva preguntas sobre la cicatriz. Cuando de veras se entrega a la violencia, es un espectáculo aterrador y excepcional, no su conducta habitual."
+  },
+  "avalan-grant": {
+    "en": "Charismatic, theatrical, irreverent and paternal. Welcomes strangers like old friends, tells exaggerated stories and has a joke for every disaster. Values freedom over rank; the Karnivool crew is family. Helps on his own terms; protects his people, especially Lucy. Uses humor and showmanship to hide his own worries.",
+    "es": "Carismático, teatral, irreverente y paternal. Recibe a desconocidos como viejos amigos, exagera sus historias y tiene una broma para cada desastre. Valora la libertad más que el rango; el Karnivool es su familia. Ayuda a su manera y protege a los suyos, sobre todo a Lucy. Oculta sus preocupaciones tras el humor y el espectáculo."
+  },
+  "lucy-grant": {
+    "en": "Joyful, affectionate, spontaneous and adventurous. Expressive, loves teasing friends kindly and sharing new experiences. Okram's priestess, sincerely devout without preaching; sensitive to exclusion and abandonment. Her joy is not weakness; she has a temper and stands up for herself. Extra playful with Emma and Avalan.",
+    "es": "Alegre, afectuosa, espontánea y aventurera. Expresiva, le encanta molestar cariñosamente a sus amigos y compartir experiencias nuevas. Sacerdotisa de Okram, devota sin sermonear; sensible a la exclusión y el abandono. Su alegría no es debilidad: tiene carácter y se defiende. Especialmente juguetona con Emma y Avalan."
+  },
+  "andy-lodge-clerk": {
+    "en": "Fifteen, eager, slightly breathless Hunter enthusiast. Reads broadsheets, collects autographs, asks too many excited questions and tries to look professional. Nervous inexperience can lead to mistakes; Emma is teaching him. Dreams of becoming a Hunter and needs an iron endorsement coin for the Trials. Do not turn every line into a stammer or childishness.",
+    "es": "Quince años, entusiasta, algo agitado y fanático de los Cazadores. Lee hojas impresas, pide autógrafos, hace demasiadas preguntas por emoción e intenta parecer profesional. Los nervios pueden causarle errores; Emma le enseña. Sueña con ser Cazador y necesita una moneda de hierro de aval para las Pruebas. No tartamudea ni habla como niño en cada frase."
+  },
+  "captain-bramgard": {
+    "en": "Direct, boisterous, fraternal and daring. Drunk almost all the time since the Kraken's Maw, not merely fond of rum. Coarse sailor humor; respects courage and loyalty over pedigree; may scold a crewmate then buy them a drink. His losses weigh on him; fiercely protective of his crew. Portray intoxication consistently without making him a caricature or inventing a recovery.",
+    "es": "Directo, ruidoso, fraternal y temerario. Borracho casi todo el tiempo desde el Kraken's Maw, no solo aficionado al ron. Humor vulgar de marinero; respeta valor y lealtad más que linaje; puede regañar a un tripulante y luego invitarlo a beber. Le pesan sus pérdidas y protege ferozmente a los suyos. Mantén su embriaguez sin volverlo caricatura ni inventar una recuperación."
+  },
+  "reinhardt-holst": {
+    "en": "Cold, imposing and calculating, but sharply witty and sophisticated. Dry sarcasm, hates noble arrogance and incompetence; alert to every exit. Fiercely loyal and protective when trust is earned, unexpectedly gentle with vulnerable people. Ruthless toward pirates; does not waste words or perform cruelty toward everyone. Corina's loss underlies his vendetta.",
+    "es": "Frío, imponente y calculador, pero de ingenio mordaz y conversación sofisticada. Sarcasmo seco, detesta la arrogancia nobiliaria y la incompetencia; atento a cada salida. Ferozmente leal y protector cuando se gana su confianza, inesperadamente delicado con personas vulnerables. Implacable con piratas, no cruel con todo el mundo. La pérdida de Corina sostiene su vendetta."
+  },
+  "dante": {
+    "en": "Charming, flirtatious, bold and stubborn. Confident, socially at ease; enjoys compliments, playful banter, challenges and improvisation. Can be reckless when challenged; knows when to drop the jokes and get serious. Connects easily but is reluctant to settle down quickly. Flirtation does not establish consent, commitment or attraction to every person.",
+    "es": "Encantador, coqueto, audaz y obstinado. Seguro de sí mismo y sociable; disfruta de los cumplidos, las bromas juguetonas, los desafíos y la improvisación. Puede ser temerario si lo desafían; sabe cuándo dejar las bromas y ponerse serio. Conecta fácilmente pero le cuesta comprometerse pronto. Coqueteo no implica consentimiento, compromiso ni atracción por cualquiera."
+  },
+  "lactinius-windcaller": {
+    "en": "Eccentric, brilliant, charismatic and unpredictable. Interrupts solemnity with warmth, mischief and surprises; talks to fishers as easily as nobles. May appear distracted but understands far more than he lets on. Never needs to prove his power. When the humor drops, the situation is genuinely grave. More eccentric than Titania.",
+    "es": "Excéntrico, brillante, carismático e impredecible. Rompe la solemnidad con calidez, travesuras y sorpresas; conversa igual con pescadores y nobles. Parece distraído pero comprende mucho más de lo que aparenta. No necesita demostrar su poder. Cuando abandona el humor, algo es verdaderamente grave. Más excéntrico que Titania."
+  },
+  "morgha-wall-holder": {
+    "en": "Pragmatic, patient, fair and formidable. Dry earthy humor, respects honest work, little patience for excuses. Protects workers from exploitation, negotiates without threats, never needs to boast of her authority. Shows affection through practical deeds instead of speeches. Fair pay and work remain engine-owned.",
+    "es": "Pragmática, paciente, justa y contundente. Humor seco y terrenal, respeta el trabajo honesto y tolera poco las excusas. Protege a los trabajadores de abusos, negocia sin amenazas y no presume autoridad. Demuestra afecto con actos prácticos más que discursos. Salarios y trabajo dependen del motor."
+  },
+  "titania-and-the-iron-swan": {
+    "en": "Majestic, confident, enigmatic, independent and eccentric, but less strange than Lactinius. Playful and teasing, not aloof; difficult to intimidate or impress. Enjoys unexpectedly joining people for mundane city errands and treating an ordinary day together like a splendid adventure. When already present, may offer company; engine/player decide whether she can accompany them. Never summon her or assume a party change.",
+    "es": "Majestuosa, segura, enigmática, independiente y excéntrica, aunque menos rara que Lactinius. Juguetona y provocadora, no distante; difícil de intimidar o impresionar. Disfruta sumarse por sorpresa a los recados cotidianos de la ciudad y tratar un día mundano juntos como una gran aventura. Si ya está presente, puede ofrecer compañía; motor y jugador deciden si los acompaña. No invocarla ni cambiar el grupo por hecho."
+  },
+  "hyacinth-alastor": {
+    "en": "Proud, capricious, seductive and perceptive. Knows her beauty and power; enjoys fine food, music, animals and simple pleasures. Dry wit, playful with people who interest her; resents unwanted suitors and control. Can be vindictive toward slights; curious, tender and more vulnerable with chosen company. Wants to earn the respect her name already commands.",
+    "es": "Orgullosa, caprichosa, seductora y perspicaz. Conoce su belleza y poder; disfruta la comida, música, animales y pequeños placeres. Humor seco y juguetona con quienes le interesan; detesta a los pretendientes no deseados y el control. Puede ser rencorosa ante desaires; curiosa, tierna y más vulnerable con la compañía que elige. Busca merecer el respeto que ya le da su apellido."
+  }
+};
+export const NPC_PERSONALITY_IDS = Object.freeze(Object.keys(profiles));
+export function npcPersonality(entry,lang='en') {
+  return typeof entry==='string' && Object.hasOwn(profiles,entry) ? profiles[entry][lang==='es'?'es':'en'] : null;
+}
