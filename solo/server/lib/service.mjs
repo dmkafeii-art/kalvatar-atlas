@@ -297,18 +297,24 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const release = () => stmt('UPDATE solo_saves SET lease_token = NULL, lease_until = NULL WHERE id = ? AND lease_token = ?', id, lease).run();
 
     // Money first: a live narrator needs a reservation for the worst case of this turn.
-    let reservation = null;
+    let reservation = null, turnNarrator=narrator;
     if (narrator.live) {
-      const amount = worstCaseTurn(pricing, action.type==='roll'?'choice':action.type).micro;
-      reservation = await budget.reserve({ userId: user.userId, saveId: id, turnId: body.turnId, amountMicro: Math.max(1, amount) });
+      const reserveFor=n=>budget.reserve({userId:user.userId,saveId:id,turnId:body.turnId,amountMicro:Math.max(1,worstCaseTurn(pricing,action.type==='roll'?'choice':action.type,n.plan).micro)});
+      reservation = await reserveFor(turnNarrator);
+      // If an expensive model's retry allowance does not fit, a single-attempt turn can still run.
+      // The second reservation is independently atomic. The kill switch is never bypassed.
+      if(!reservation.ok&&['global_budget_exhausted','user_budget_exhausted'].includes(reservation.code)&&narrator.plan?.flexible&&narrator.plan.attempts>1&&typeof narrator.withAttempts==='function'){
+        turnNarrator=narrator.withAttempts(1);
+        reservation=await reserveFor(turnNarrator);
+      }
       if (!reservation.ok) { await release(); return error(reservation.code === 'ai_disabled' ? 503 : 429, reservation.code, { period: reservation.period, quotas: await budget.status(user.userId) }); }
     }
 
     const usages = [];
     const tracked = {
       id: narrator.id, live: narrator.live,
-      interpret: async ctx => { try { const r = await narrator.interpret(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
-      narrate: async ctx => { try { const r = await narrator.narrate(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      interpret: async ctx => { try { const r = await turnNarrator.interpret(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      narrate: async ctx => { try { const r = await turnNarrator.narrate(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
     };
     const finish = async outcome => {
       const actual = usages.reduce((t, u) => t + (u.costMicro || 0), 0);
@@ -401,7 +407,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
           const alpha = await invited(user);
           return json(200, {
             signedIn: Boolean(user), alpha, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
-            narrator: { mode: narrator.live ? 'live' : 'mock' }, quotas: user && alpha ? await budget.status(user.userId) : null,
+            narrator: { mode: narrator.live ? 'live' : 'mock', ...(narrator.live&&narrator.model?{model:narrator.model}:{}) }, quotas: user && alpha ? await budget.status(user.userId) : null,
           });
         }
         if (!path.startsWith('/api/solo/')) return error(404, 'not_found');

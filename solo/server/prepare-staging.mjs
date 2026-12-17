@@ -40,11 +40,12 @@ if (env.SOLO_DEV_USER) fail('unset SOLO_DEV_USER: staging signs in with Google o
 if ((env.SOLO_AI_MODE && env.SOLO_AI_MODE !== 'mock') || env.SOLO_AI_KEY) fail('staging runs the mock narrator; paid calls are not authorized.');
 
 // Owner-approved initial $10 prepaid balance; monthly pilot cap raised to $5 on 2026-12-17.
- // OpenAI standard GPT-5.4 mini pricing checked 2026-12-15:
- // https://developers.openai.com/api/docs/models/gpt-5.4-mini
+// OpenAI standard GPT-6.3 Astra pricing checked 2026-12-17; explicit mini profile is a rollback.
+// https://developers.openai.com/api/docs/models/gpt-6.3-astra
 const profile = env.SOLO_STAGING_AI_PROFILE || 'mock';
-if (!['mock', 'openai-pilot'].includes(profile)) fail('Unknown staging AI profile.');
-const pilot = profile === 'openai-pilot';
+if (!['mock', 'openai-pilot', 'openai-mini-pilot'].includes(profile)) fail('Unknown staging AI profile.');
+const pilot = profile !== 'mock';
+const astra = profile === 'openai-pilot';
 const config = {
   name: worker,
   main: base.main,
@@ -61,10 +62,11 @@ const config = {
     ...(pilot ? {
       SOLO_AI_MODE: 'live',
       SOLO_AI_FORMAT: 'openai',
-      SOLO_AI_MODEL: 'gpt-5.4-mini',
-      SOLO_PRICE_INPUT_PER_MTOK: '0.75',
-      SOLO_PRICE_OUTPUT_PER_MTOK: '4.50',
-      SOLO_PRICE_CACHED_INPUT_PER_MTOK: '0.075',
+      SOLO_AI_MODEL: astra ? 'gpt-6.3-astra' : 'gpt-5.4-mini',
+      SOLO_PRICE_INPUT_PER_MTOK: astra ? '8' : '0.75',
+      SOLO_PRICE_OUTPUT_PER_MTOK: astra ? '40' : '4.50',
+      SOLO_PRICE_CACHED_INPUT_PER_MTOK: astra ? '0.40' : '0.075',
+      ...(astra ? { SOLO_PRICE_CACHE_WRITE_PER_MTOK: '10' } : {}),
       SOLO_GLOBAL_MONTHLY_MICROUSD: '5000000',
       SOLO_USER_DAILY_MICROUSD: '500000',
       SOLO_USER_MONTHLY_MICROUSD: '3000000',
@@ -79,6 +81,6 @@ const config = {
 const out = env.SOLO_STAGING_OUT ? new URL(env.SOLO_STAGING_OUT, 'file://' + process.cwd() + '/') : new URL('wrangler.staging.json', here);
 writeFileSync(out, JSON.stringify(config, null, 2) + '\n');
 console.log(`Staging config written: ${out.pathname}`);
-console.log(`Worker ${worker}, D1 ${dbName}, origin ${origin}${workersDev ? ' (workers.dev)' : ' (custom domain)'}; ${pilot ? 'OpenAI pilot, $5 monthly / $0.50 user daily, D1 switch required' : 'mock narrator, AI budget 0'}.`);
+console.log(`Worker ${worker}, D1 ${dbName}, origin ${origin}${workersDev ? ' (workers.dev)' : ' (custom domain)'}; ${pilot ? 'OpenAI '+(astra?'Astra':'mini')+' pilot, $5 monthly / $0.50 user daily, D1 switch required' : 'mock narrator, AI budget 0'}.`);
 console.log(`Google OAuth authorized JavaScript origin: ${origin}`);
 console.log(`Google OAuth authorized redirect URI: ${origin}/auth/google/callback`);
