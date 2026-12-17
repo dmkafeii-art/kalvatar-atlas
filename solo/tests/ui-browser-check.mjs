@@ -37,6 +37,7 @@ try{
  await until(()=>ev("!document.querySelector('#createPortraitPreview').hidden"),'creation portrait processed');
  await click('#create');await waitVisible('game');await waitIdle();
  check(await ev("!document.querySelector('#gamePortraitPreview').hidden && document.querySelector('#gamePortraitPreview').src.startsWith('data:image/jpeg;')"),'portrait carried into the save');
+ check(await ev("document.querySelector('#dmResponse #story') && document.querySelector('#dmResponse #speakerCard') && document.querySelector('#dmResponse #aftermath') && document.querySelector('#dmResponseLabel').textContent==='DM' && !document.querySelector('#dmResponse').contains(document.querySelector('#freeForm'))"),'unified DM response card with separate composer');
  check(await ev("!!(document.querySelector('#freeForm').compareDocumentPosition(document.querySelector('#localLife')) & Node.DOCUMENT_POSITION_FOLLOWING) && !document.querySelector('#localLife').open"),'composer before collapsed local life');
  check(await ev("document.querySelector('#soloMusicTrack').options.length===4 && document.querySelector('#soloMusicAudio').paused"),'four original tracks without autoplay');
  await click('#musicShortcut');check(await ev("document.querySelector('#soloMusic').open"),'music inside game');
@@ -95,10 +96,17 @@ try{
  const moveContact=await ev("document.querySelector('#contactsList [data-action-id^=\"move:\"]')?.dataset.actionId||null");if(moveContact)await action(moveContact);
  await action('search:local:contact:1');check(await ev("document.querySelector('#contactsList').textContent.includes('Reunited') && document.querySelector('#npcs').textContent.includes('Iven Browser')"),'reunion creates persistent participant');
  await action('talk:local:contact:1');
+ await ev("document.querySelector('#freeText').value='Hello!';true");await click('#perform');await waitIdle();
+ check(await ev("document.querySelector('#dmResponse [data-speaker-id=\"local:contact:1\"] .dialogue-name')?.textContent==='Iven Browser'"),'identified NPC dialogue nested in DM response');
+ const contactTone=await ev("getComputedStyle(document.querySelector('#dmResponse [data-speaker-id=\"local:contact:1\"]')).borderInlineStartColor");
+ check(await ev("getComputedStyle(document.querySelector('#speakerCard')).borderLeftColor")===contactTone,'speaker header shares dialogue signature');
  await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();await click('#contactsShortcut');
  check(await ev("document.querySelector('#contactsList').textContent.includes('Iven Browser') && document.querySelector('#contactsList').textContent.includes('Reunited')"),'reunion survives browser reload');
+ check(await ev("getComputedStyle(document.querySelector('#dmResponse [data-speaker-id=\"local:contact:1\"]')).borderInlineStartColor")===contactTone,'same dialogue color after refresh');
+ check(await ev("document.querySelector('#dmResponse [data-speaker-id=\"local:contact:1\"] .dialogue-name')?.textContent==='Iven Browser'"),'speaker label after refresh');
  await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'mobile width');
+ check(await ev("(()=>{const r=document.querySelector('#dmResponse').getBoundingClientRect(),s=document.querySelector('#dmResponse .npc-dialogue').getBoundingClientRect();return s.left>=r.left&&s.right<=r.right&&s.width>0})()"),'nested dialogue fits mobile response card');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
  check(errors.length===0,'no JS exceptions: '+errors.join('; '));console.log(assertions+' browser assertions passed');
 }finally{if(ws)ws.close();if(chrome){chrome.kill();await delay(300)}try{rmSync(profile,{recursive:true,force:true})}catch{}}

@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** unified DM response card and durable, named NPC dialogue identities in the solo RPG, on `nova/solo-dialogue-cards`. Keep unconfirmed speech neutral and preserve story order and reply placement.
+- **Implemented — Nova (full CI pending):** unified DM response card and durable, named NPC dialogue identities in the solo RPG, on `nova/solo-dialogue-cards`. Keep unconfirmed speech neutral and preserve story order and reply placement.
 
 - **Implemented in review branch — Nova:** private save-local personal connections, search/encounter continuity, proactive present-NPC dialogue. No public player records; preserve existing save ownership and budgets.
 

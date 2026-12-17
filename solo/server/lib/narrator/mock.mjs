@@ -107,13 +107,15 @@ export function createMockNarrator() {
         const narration = ctx.language === 'es' ? `Fuera de personaje: estás en ${where}.${names ? ' Aquí están: ' + names + '.' : ''} El narrador de prueba no puede responder preguntas abiertas.` : `Out of character: you are at ${where}.${names ? ' Present: ' + names + '.' : ''} The offline mock cannot answer open-ended questions.`;
         return { proposal: { narration, speaker: null, choices: [], proposals: [], summary: '' }, usage: usageFor('narrate', ctx) };
       }
-      let narration = r.authored || '';
+      let narration = r.authored || '', speech;
       if(a?.kind==='talk'&&/^(?:talk|meet):/.test(a.id)&&npcId&&/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(fold(ctx.input?.inCharacter).trim())){
         const greet=npcId==='canon:emma-lindholm'?(ctx.language==='es'?'Emma levanta la vista y sonríe. «¡Bien! Una cara nueva. ¿Qué te trae por Goldwind?»':'Emma looks up with a smile. “Well! A new face. What brings you to Goldwind?”'):
           npcId.startsWith('local:food:')?(ctx.language==='es'?'«¡Buenas! ¿Vienes con hambre o solo por conversación?»':'“Welcome! Hungry, or just here for a good chat?”'):
           npcId==='local:oswin'?(ctx.language==='es'?'«¡Hola! Perdona las cuentas. ¿Qué necesitas?»':'“Hello! Excuse the tallies. What can I do for you?”'):
           (ctx.language==='es'?'«Hola. ¿Qué te trae por aquí?»':'“Hello. What brings you here?”');
         narration=(r.authored?r.authored+' ':'')+greet;
+        // The greeting is the final complete quote, and its speaker is known.
+        if(ctx.npcs.some(n=>n.id===npcId))speech=[{index:[...narration.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)].length-1,npc:npcId}];
       }
       const proposals = [];
       if (!narration) {
@@ -136,7 +138,7 @@ export function createMockNarrator() {
       if (r.check && !r.check.success && r.check.stakes === 'harm') proposals.push({ type: 'harm', amount: 1, condition: 'bruised' });
       const choices = suggest(ctx.affordances, 4).map(x => ({ id: x.id, label: x.label }));
       return {
-        proposal: { narration, speaker: npcId && ctx.npcs.some(n => n.id === npcId) ? npcId : null, choices, proposals, summary: (a?.label || ctx.action.text || '').slice(0, 120) },
+        proposal: { narration, speaker: npcId && ctx.npcs.some(n => n.id === npcId) ? npcId : null, ...(speech?{speech}:{}), choices, proposals, summary: (a?.label || ctx.action.text || '').slice(0, 120) },
         usage: usageFor('narrate', ctx),
       };
     },
