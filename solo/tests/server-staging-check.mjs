@@ -30,6 +30,9 @@ ok(c.assets.directory.endsWith('.solo-build/site') && c.assets.run_worker_first.
 ok(/redirect URI: https:\/\/solo-staging\.example\.com\/auth\/google\/callback/.test(good.out), 'prints the Google redirect URI');
 const pilot = prepare({ ...GOOD, SOLO_STAGING_AI_PROFILE: 'openai-pilot' });
 ok(pilot.status === 0 && pilot.config.vars.SOLO_AI_MODE === 'live', 'explicit pilot profile only');
+ok(pilot.config.vars.SOLO_AI_MODEL==='gpt-6.3-astra'&&pilot.config.vars.SOLO_PRICE_INPUT_PER_MTOK==='8'&&pilot.config.vars.SOLO_PRICE_OUTPUT_PER_MTOK==='40'&&pilot.config.vars.SOLO_PRICE_CACHED_INPUT_PER_MTOK==='0.40'&&pilot.config.vars.SOLO_PRICE_CACHE_WRITE_PER_MTOK==='10','production pilot uses verified Astra standard rates');
+const mini=prepare({...GOOD,SOLO_STAGING_AI_PROFILE:'openai-mini-pilot'});
+ok(mini.status===0&&mini.config.vars.SOLO_AI_MODEL==='gpt-5.4-mini'&&mini.config.vars.SOLO_GLOBAL_MONTHLY_MICROUSD==='5000000'&&!('SOLO_PRICE_CACHE_WRITE_PER_MTOK' in mini.config.vars),'explicit rollback retains prior model and same cap');
 ok(pilot.config.vars.SOLO_GLOBAL_MONTHLY_MICROUSD === '5000000', 'owner-approved five dollar monthly pilot ceiling');
 ok(pilot.config.vars.SOLO_USER_DAILY_MICROUSD === '500000' && pilot.config.vars.SOLO_USER_MONTHLY_MICROUSD === '3000000' && pilot.config.vars.SOLO_USER_DAILY_TURNS === '150', 'personal and daily-turn limits unchanged');
 ok(pilot.config.d1_databases[0].database_id === c.d1_databases[0].database_id && !Object.keys(pilot.config.vars).some(k => /KEY|SECRET|CLIENT/.test(k)), 'existing database and no build-time credentials');
