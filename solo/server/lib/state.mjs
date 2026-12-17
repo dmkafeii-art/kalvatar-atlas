@@ -113,6 +113,16 @@ export function validateState(state, world) {
   if (!world.isPlace(state.location?.placeId)) fail('location');
   if (state.location.siteId !== null && !world.siteOf(state.location.placeId, state.location.siteId)) fail('site');
   if (!isInt(state.time?.elapsedMinutes, 0, LIMITS.elapsedMinutes) || !isInt(state.time.epoch?.ordinal, 1, 365)) fail('time');
+  // Optional on legacy saves. A room is a paid, save-local reservation, not Atlas geography.
+  if(state.lodging!=null){
+    const r=state.lodging;
+    if(!world.isPlace(r.placeId)||(r.siteId!=null&&!world.siteOf(r.placeId,r.siteId))||
+      !isInt(r.paidBits,1,LIMITS.bits)||!isInt(r.startAt,0,LIMITS.elapsedMinutes)||
+      r.expiresAt!==r.startAt+1440||r.startAt>state.time.elapsedMinutes||typeof r.inside!=='boolean'||
+      (r.inside&&(state.location.placeId!==r.placeId||state.location.siteId!==r.siteId||state.time.elapsedMinutes>=r.expiresAt))||
+      (r.guestId!=null&&(!ID.test(r.guestId)||!state.npcs[r.guestId]?.met||!state.npcs[r.guestId]?.saveLocal||!r.inside))||
+      (r.invitedId!=null&&(!ID.test(r.invitedId)||!state.npcs[r.invitedId]?.met||!state.npcs[r.invitedId]?.saveLocal||r.inside)))fail('lodging');
+  }
   const npcs = Object.values(state.npcs || {});
   if (npcs.length > LIMITS.npcs) fail('npcs');
   for (const n of npcs) {

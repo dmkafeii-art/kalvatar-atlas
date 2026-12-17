@@ -85,7 +85,7 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
     let repair='json';
     for (let attempt = 1; attempt <= ATTEMPTS_PER_CALL; attempt++) {
       const started = Date.now();
-      const p = attempt === 1 ? prompt : { ...prompt, turn: prompt.turn + (repair==='language'?'\nWrong language. Rewrite in the locked output language. JSON only.':'\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.') };
+      const p = attempt === 1 || repair==='transport' ? prompt : { ...prompt, turn: prompt.turn + (repair==='language'?'\nWrong language. Rewrite in the locked output language. JSON only.':'\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.') };
       let res;
       try {
         res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
@@ -93,6 +93,7 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
         throw Object.assign(new NarratorError('narrator_unreachable'), { usages });
       }
       // Manual redirect handling works on older Workers; never forward credentials.
+      if([500,502,503,504,529].includes(res.status)&&attempt<ATTEMPTS_PER_CALL){repair='transport';continue;}
       if (!res.ok) throw Object.assign(new NarratorError(res.status === 429 ? 'narrator_rate_limited' : 'narrator_failed', `Provider status ${res.status}`), { usages });
       const body = await res.json().catch(() => null);
       const out = f.fromResponse(body);

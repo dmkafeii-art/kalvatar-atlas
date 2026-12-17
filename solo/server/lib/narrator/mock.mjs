@@ -118,6 +118,11 @@ export function createMockNarrator() {
         if(ctx.npcs.some(n=>n.id===npcId))speech=[{index:[...narration.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)].length-1,npc:npcId}];
       }
       const proposals = [];
+      if(a?.id.startsWith('lodging:invite:')&&a.npc){
+        narration=ctx.language==='es'?'«Sí, podemos conversar allí en privado.»':'“Yes, we can talk there in private.”';
+        proposals.push({type:'room_guest',npc:a.npc});
+        speech=[{index:0,npc:a.npc}];
+      }
       if (!narration) {
         if (!a&&r.information) narration=ctx.language==='es'?'Puedes preguntar por las opciones y decidir después; aún no has aceptado ni pagado nada.':'You can ask about the options and decide afterwards; you have not agreed to or paid for anything.';
         else if (!a) narration = r.check ? (r.check.success ? t.success('') : t.failure('')) : ctx.action.text ? t.nothing : t.pause;
