@@ -74660,5 +74660,62 @@
    "hesper-quarrie",
    "guilds-of-the-congress"
   ]
+ },
+ {
+  "id": "dante",
+  "title": "Dante",
+  "category": "folk",
+  "region": "All regions",
+  "subtitle": "A Silver Hunter of The Black Bulls",
+  "summary": "A Silver Hunter of The Black Bulls, Dante is a fearless elven fighter whose strength and quick thinking make him valuable when a mission goes awry.",
+  "sections": [
+   {
+    "title": "When a plan falls apart",
+    "paragraphs": [
+     "Dante belongs to The Black Bulls, and difficult contracts are where his particular gifts come to the fore. An intrepid fighter with considerable strength, he is as useful when the plan fails as he is when it holds.",
+     "He has a talent for improvising a strategy in the middle of a mission. The same confidence that makes him dependable under pressure has a less convenient side: once Dante has made up his mind, persuading him otherwise is hard work."
+    ]
+   },
+   {
+    "title": "The face behind the badge",
+    "paragraphs": [
+     "Short black hair, green eyes, a sun-browned complexion and a thick, carefully kept beard distinguish him. He travels between cities in the course of his work, and his reputation is not confined to the Hunter's profession.",
+     "Dante is charming and flirtatious. He is known to have lovers in more than one city, but his life on the road leaves him reluctant to settle down."
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "People",
+    "Elf"
+   ],
+   [
+    "Rank",
+    "Silver Hunter"
+   ],
+   [
+    "Company",
+    "The Black Bulls"
+   ],
+   [
+    "Known for",
+    "Strength, courage and improvisational tactics"
+   ]
+  ],
+  "source": "Kafeii · character canon",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "elves",
+   "hunters",
+   "hunter-companies",
+   "the-roll-of-companies"
+  ]
  }
 ]
