@@ -553,6 +553,7 @@ export function createEngine({ world, scenarios = [] }) {
       next = validateState(migrateState(structuredClone(checkpoint)), world);
       if (next.status !== 'active' || next.health.current < 1 || JSON.stringify(next.character) !== JSON.stringify(state.character)) throw new TurnError('checkpoint_invalid', 'The checkpoint is not a playable state', 409);
       next.preferences = normalizeNarrative(state.preferences);
+      next.language = state.language;
       next.history = { ...structuredClone(state.history), restores: (state.history.restores || 0) + 1 };
     } else {
       next = structuredClone(state);
@@ -634,7 +635,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
     const choices = [];
-    for (const ch of nv.value.choices) if (open.some(a => a.id === ch.id) && !choices.some(x => x.id === ch.id)) choices.push({ id: ch.id, label: ch.label });
+    for (const ch of nv.value.choices) { const offeredAction=open.find(a=>a.id===ch.id); if(offeredAction&&!choices.some(x=>x.id===ch.id))choices.push({id:ch.id,label:textOf(offeredAction.label,lang)}); }
     for (const a of suggest(open, 5)) {
       if (choices.length >= 5) break;
       if (!choices.some(c => c.id === a.id)) choices.push({ id: a.id, label: textOf(a.label, lang) });
@@ -645,6 +646,7 @@ export function createEngine({ world, scenarios = [] }) {
     record.notes = notes;
     const response = {
       turn,
+      language: lang,
       narration: nv.value.narration,
       ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
@@ -676,7 +678,7 @@ export function createEngine({ world, scenarios = [] }) {
       localPeople:npcsHere(state).filter(n=>!n.saveLocal).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
-      place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
+      place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggest(offered.filter(a => a.available), 5).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
       actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
     };

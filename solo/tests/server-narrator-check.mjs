@@ -207,8 +207,16 @@ for (const kind of ['interpret', 'narrate']) {
   JSON.parse(p.scene); JSON.parse(p.turn);
   worst = Math.max(worst, p.estimate.inputTokens);
 }
-const sameSystem = buildPrompt('narrate', { ...heavyCtx, language: 'es' }).system === buildPrompt('narrate', heavyCtx).system;
-ok(sameSystem, 'the rules segment is identical across saves (cacheable prefix)');
+for (const kind of ['interpret', 'narrate']) {
+  const en = buildPrompt(kind, { ...heavyCtx, language: 'en' }).system;
+  const es = buildPrompt(kind, { ...heavyCtx, language: 'es' }).system;
+  for (const [language,system] of [['en',en],['es',es]]) {
+    const other = buildPrompt(kind, { ...heavyCtx, language, turn: 99, recent: [], action: { type: 'free', text: 'Different player input' } }).system;
+    ok(system === other, `${kind}: same-language saves share a cacheable rules segment`);
+  }
+  ok(en.endsWith('OUTPUT LANGUAGE LOCK: English (en).') && es.endsWith('OUTPUT LANGUAGE LOCK: Spanish (es).'), `${kind}: selected save language is explicitly locked`);
+  ok(en.split('OUTPUT LANGUAGE LOCK:')[0] === es.split('OUTPUT LANGUAGE LOCK:')[0], `${kind}: only the language directive differs between language-specific cache prefixes`);
+}
 
 // No prompt ever carries GM secrets: every start, with actions naming entries that have secret sections.
 const secretive = W.lore.entries.filter(e => e.facts.length).slice(0, 400).map(e => e.title.en);

@@ -55,7 +55,23 @@ const FORMATS = {
   },
 };
 
-export const ATTEMPTS_PER_CALL = 2; // one repair retry when the reply is not valid JSON
+// High-confidence language drift check. Proper names and short/ambiguous replies are not classified.
+const MARKERS={
+ en:new Set('the you your yours they their them with from that this these those there into through while when what which were was have has been will would could should does her him his its to of at as and but are not'.split(' ')),
+ es:new Set('el la las los que del una uno pero para con sus se te tú usted como por esta este mientras hacia sobre está están dice mira puedes tienes al lo le han hay eres'.split(' '))
+};
+export function clearlyWrongLanguage(proposal,language){
+ if(!['en','es'].includes(language)||typeof proposal?.narration!=='string')return false;
+ const opposite=language==='en'?'es':'en';
+ const blocks=[proposal.narration,...proposal.narration.split(/\n+/u),proposal.summary,proposal.aftermath].filter(s=>typeof s==='string');
+ return blocks.some(block=>{
+  const words=block.toLowerCase().match(/[\p{L}]+/gu)||[];
+  if(words.length<12)return false;
+  const wrong=words.filter(w=>MARKERS[opposite].has(w)).length,expected=words.filter(w=>MARKERS[language].has(w)).length;
+  return wrong>=6&&wrong>=expected*3+2;
+ });
+}
+export const ATTEMPTS_PER_CALL = 2; // one repair retry for malformed JSON or clear language drift
 
 export function createProviderNarrator({ format, model, apiKey, endpoint, pricing, fetchImpl = fetch, timeoutMs = 20000 }) {
   const f = FORMATS[format];
@@ -66,9 +82,10 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
   async function call(kind, ctx) {
     const prompt = buildPrompt(kind, ctx);
     const usages = [];
+    let repair='json';
     for (let attempt = 1; attempt <= ATTEMPTS_PER_CALL; attempt++) {
       const started = Date.now();
-      const p = attempt === 1 ? prompt : { ...prompt, turn: prompt.turn + '\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.' };
+      const p = attempt === 1 ? prompt : { ...prompt, turn: prompt.turn + (repair==='language'?'\nWrong language. Rewrite in the locked output language. JSON only.':'\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.') };
       let res;
       try {
         res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
@@ -83,9 +100,13 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
       usage.costMicro = costMicro(pricing, usage);
       usages.push(usage);
       const proposal = extractJSON(out.text);
-      if (proposal) return { proposal, usage: sumUsage(usages) };
+      if (proposal) {
+        if(kind==='narrate'&&clearlyWrongLanguage(proposal,ctx.language)){repair='language';continue}
+        return { proposal, usage: sumUsage(usages) };
+      }
+      repair='json';
     }
-    throw Object.assign(new NarratorError('narrator_invalid'), { usages });
+    throw Object.assign(new NarratorError(repair==='language'?'narrator_language':'narrator_invalid'), { usages });
   }
 
   return {

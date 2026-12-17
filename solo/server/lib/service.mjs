@@ -8,6 +8,7 @@
 //   GET    /api/solo/saves/:id               one save (player view)
 //   DELETE /api/solo/saves/:id               delete a save and its turns
 //   GET    /api/solo/saves/:id/turns         journal of committed turns (?before=<version>&limit=<n>)
+//   POST   /api/solo/saves/:id/language      { expectedVersion, language: 'en'|'es' }
 //   GET    /api/solo/saves/:id/export        everything the player may see, as a download
 //   POST   /api/solo/saves/:id/turns         { turnId, expectedVersion, action: { type: 'choice', choiceId } | { type: 'free', text } }
 import { normalizeNarrative } from '../../character.mjs';
@@ -22,7 +23,7 @@ const MAX_BODY = 16 * 1024;
 const LEASE_SECONDS = 90;
 const MAX_ACTION_TEXT = 500;
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -164,6 +165,24 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!s)return error(404,'not_found');
     if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     try{s.state.preferences=normalizeNarrative(body.preferences)}catch{return error(422,'invalid_preferences')}
+    const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
+       WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
+      JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
+    if(!changed.meta.changes)return error(409,'stale_version');
+    const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+  }
+
+  // Narrator language is chosen by the owner of this save, never by the model or the browser locale.
+  // Changing it does not call the narrator, consume a turn, rewrite history or change the checkpoint.
+  async function updateLanguage(request,id,user) {
+    const body=await readBody(request);
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!['en','es'].includes(body.language))return error(400,'invalid_language');
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.language===body.language)return json(200,{save:meta(s.row),view:engine.playerView(s.state)});
+    s.state.language=body.language;
     const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
        WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
@@ -360,6 +379,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (!sub && method === 'GET') return await getSave(id, user);
         if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
         if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);
+        if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
         if (sub === '/turns' && method === 'POST') return await playTurn(request, id, user);
         if (sub === '/turns' && method === 'GET') return await listTurns(url, id, user);
         if (sub === '/export' && method === 'GET') return await exportSave(id, user);
