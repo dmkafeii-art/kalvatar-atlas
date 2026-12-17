@@ -214,7 +214,26 @@ const multiOoc=await ctxOf(multiFollow.state,{type:'free',text:'(DM: Nell, pleas
 ok(multiOoc.conversation.focus?.id==='local:oswin'&&!multiOoc.conversation.addressed,'OOC mention is not an in-character address');
 
 
- // Regression from a real playtest: Oswin's satchel is not Emma's mission.
+ // Regression: part company without crossing a district, then ask someone else.
+const separation=await E.playTurn({state:multiFixture,action:{type:'free',text:'We part ways.'},narrator:createMockNarrator(),dice:diceRoller([10])});
+ok(separation.record.affordance==='part:local:nell'&&separation.state.history.sceneApart.includes('local:nell'),'explicit farewell is an engine-owned scene change');
+ok(separation.state.history.focus===null&&JSON.stringify(separation.state.location)===JSON.stringify(multiFixture.location),'separation clears focus without teleporting');
+ok(!E.affordances(separation.state).some(a=>a.id==='talk:local:nell')&&E.affordances(separation.state).some(a=>a.id==='approach:local:nell'),'departed actor is not a dialogue target but can be reapproached');
+let sceneSeen;
+const ghostNarrator={id:'ghost-regression',live:false,async interpret(){return {proposal:{affordance:'talk:local:nell'},usage:{}};},async narrate(c){sceneSeen=c;return {proposal:{narration:'Nell says, “I know the foreman.”',speaker:'local:nell',speech:[{index:0,npc:'local:nell'}],proposals:[{type:'npc_memory',npc:'local:nell',text:'Heard the foreman question.'}]},usage:{}};}};
+const asking=await E.playTurn({state:JSON.parse(JSON.stringify(separation.state)),action:{type:'free',text:'I ask a dockworker where the foreman is.'},narrator:ghostNarrator,dice:diceRoller([10])});
+ok(!sceneSeen.npcs.some(n=>n.id==='local:nell')&&sceneSeen.conversation.apart.some(n=>n.id==='local:nell'),'separation persists through reload and into narrator context');
+ok(!asking.response.speaker&&!asking.response.narration.includes('Nell says')&&!asking.state.npcs['local:nell'].memory.some(m=>m.text==='Heard the foreman question.'),'invalid speaker prose and unwitnessed memory rejected');
+ok(asking.state.history.focus!== 'local:nell'&&asking.response.delta.bits===0,'new inquiry cannot restore old focus or charge money');
+const rejoined=await E.playTurn({state:asking.state,action:{type:'free',text:'I go back to Nell.'},narrator:createMockNarrator(),dice:diceRoller([10])});
+ok(rejoined.record.affordance==='approach:local:nell'&&rejoined.state.history.focus==='local:nell'&&!rejoined.state.history.sceneApart.includes('local:nell'),'explicit reunion restores the existing relationship');
+const spanish=structuredClone(multiFixture);spanish.language='es';
+const despedida=await E.playTurn({state:spanish,action:{type:'free',text:'Me despido de Nell.'},narrator:createMockNarrator(),dice:diceRoller([10])});
+ok(despedida.record.affordance==='part:local:nell'&&despedida.state.history.sceneApart.includes('local:nell'),'Spanish farewell follows the same scene boundary');
+const different=await E.playTurn({state:multiFixture,action:{type:'free',text:'I ask another person where the foreman is.'},narrator:ghostNarrator,dice:diceRoller([10])});
+ok(!different.response.speaker&&!different.response.narration.includes('Nell says')&&different.state.history.focus!== 'local:nell','another addressee cannot silently become the previous interlocutor');
+
+// Regression from a real playtest: Oswin's satchel is not Emma's mission.
 const questMock=createMockNarrator();
 const questChoice=async(st,id)=> (await E.playTurn({state:st,action:{type:'choice',choiceId:id},narrator:questMock,dice:diceRoller([20])})).state;
 let qState=await questChoice(baseState(),'beat:oswin-ask');
@@ -388,3 +407,4 @@ const mu = await createMockNarrator().interpret(ctx);
 ok(mu.usage.costMicro === 0 && mu.usage.estimated && mu.usage.inputTokens > 500, 'mock estimates tokens');
 
 console.log(`${counter.count} narrator assertions passed (largest prompt ${worst} tokens; worst case per free turn ${wc.inputTokens} in / ${wc.outputTokens} out over ${wc.calls} calls)`);
+
