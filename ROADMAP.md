@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner approved 2026-12-17):** raise only the existing solo OpenAI pilot global monthly cap from USD 1 to USD 5; retain personal limits, kill switch and monthly ledger. Branch `nova/solo-global-five`.
+- **Implemented — Nova (owner approved 2026-12-17; CI pending):** raise only the existing solo OpenAI pilot global monthly cap from USD 1 to USD 5; retain personal limits, kill switch and monthly ledger. Branch `nova/solo-global-five`.
 
 - **Implemented — Nova (full CI pending):** unified DM response card and durable, named NPC dialogue identities in the solo RPG, on `nova/solo-dialogue-cards`. Keep unconfirmed speech neutral and preserve story order and reply placement.
 

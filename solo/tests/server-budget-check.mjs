@@ -64,6 +64,28 @@ ok(db.sql.prepare("SELECT COUNT(*) AS n FROM solo_reservations WHERE status = 'e
 clock = Date.parse('2027-01-01T15:00:00Z');
 ok((await budget.reserve({ userId: 'p0', saveId: 's', turnId: 't', amountMicro: 700 })).ok, 'a new month has a new global budget');
 
+// Changing the deployed ceiling must retain the previous monthly spend and all personal limits.
+const pilotDb = createD1();
+pilotDb.sql.prepare("UPDATE solo_settings SET value='1' WHERE key='ai_enabled'").run();
+pilotDb.sql.prepare("INSERT INTO users (id,name,email,created_at,updated_at) VALUES ('tester','Tester','tester@example.test','x','x')").run();
+pilotDb.sql.prepare("INSERT INTO solo_budget(scope,held,spent) VALUES ('global:2026-12',0,979000)").run();
+const pilotNow=()=>Date.parse('2026-12-17T05:30:00Z');
+const pilotLimits=cap=>limitsFrom({SOLO_GLOBAL_MONTHLY_MICROUSD:String(cap),SOLO_USER_DAILY_MICROUSD:'500000',SOLO_USER_MONTHLY_MICROUSD:'3000000'});
+const oldPilot=createBudget({db:pilotDb,limits:pilotLimits(1000000),now:pilotNow});
+const pilotRequest={userId:'tester',saveId:'s',turnId:'t',amountMicro:30000};
+ok((await oldPilot.status('tester')).globalRemainingMicro===21000,'old ceiling has $0.021 remaining');
+ok((await oldPilot.reserve(pilotRequest)).code==='global_budget_exhausted','old ceiling denies larger hold');
+const raisedPilot=createBudget({db:pilotDb,limits:pilotLimits(5000000),now:pilotNow});
+const raisedStatus=await raisedPilot.status('tester');
+ok(raisedStatus.globalRemainingMicro===4021000,'new ceiling retains the $0.979 already spent');
+ok(raisedStatus.dailyMicro===500000&&raisedStatus.monthlyMicro===3000000,'personal limits unchanged after redeploy');
+const newHold=await raisedPilot.reserve(pilotRequest);
+ok(newHold.ok,'next eligible turn can reserve under raised ceiling');
+await raisedPilot.settle(newHold.id,5000);
+ok((await raisedPilot.status('tester')).globalRemainingMicro===4016000,'settlement still debits the same monthly ledger');
+pilotDb.sql.prepare("UPDATE solo_settings SET value='0' WHERE key='ai_enabled'").run();
+ok((await raisedPilot.reserve({...pilotRequest,turnId:'t2'})).code==='ai_disabled','kill switch remains authoritative');
+
 // ---------------------------------------------------------------- owner panel, per-account ceilings and security
 const adminSvc = makeService({env:{SOLO_OWNER_EMAIL:'owner@example.test',SOLO_GLOBAL_MONTHLY_MICROUSD:'1000000'},now:()=>Date.parse('2026-12-15T15:00:00Z')});
 const owner=signIn(adminSvc.db,{email:'owner@example.test'}),player=signIn(adminSvc.db,{email:'player@example.test'});

@@ -200,7 +200,7 @@ The rules segment (about 580 tokens for interpret, 740 for narrate) is identical
 **Controls**
 
 - Per player per minute (8) and per day (150 turns), for the mock too.
-- Per player per day (USD 0.50) and per month (USD 3); global per month (USD 0 by default, so nothing paid can run).
+- Per player per day (USD 0.50) and per month (USD 3); global per month (USD 0 by default, so nothing paid can run). The explicitly enabled `openai-pilot` deployment has the owner-approved USD 5 monthly global ceiling as of 17 December 2026. Redeploying with a different ceiling retains monthly spend and active reservations in the same D1 database.
 - Reservations are atomic in D1 (one statement checks all three ceilings and the kill switch); settlement happens once; a hold never settled expires after ten minutes and is charged in full.
 - A lease on the save stops two requests from spending on the same turn.
 - Telemetry: `solo_usage` has one row per call (tokens, cached tokens, cost, latency, outcome; no text). Mock rows carry the estimated tokens a live prompt would have had.

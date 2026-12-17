@@ -39,7 +39,7 @@ if (/atlas|campaign/i.test(dbName) || dbName === devDb.database_name || dbName =
 if (env.SOLO_DEV_USER) fail('unset SOLO_DEV_USER: staging signs in with Google only.');
 if ((env.SOLO_AI_MODE && env.SOLO_AI_MODE !== 'mock') || env.SOLO_AI_KEY) fail('staging runs the mock narrator; paid calls are not authorized.');
 
-// Owner-approved initial $10 prepaid balance; reserve at most $1 globally/month during the pilot.
+// Owner-approved initial $10 prepaid balance; monthly pilot cap raised to $5 on 2026-12-17.
  // OpenAI standard GPT-5.4 mini pricing checked 2026-12-15:
  // https://developers.openai.com/api/docs/models/gpt-5.4-mini
 const profile = env.SOLO_STAGING_AI_PROFILE || 'mock';
@@ -65,7 +65,7 @@ const config = {
       SOLO_PRICE_INPUT_PER_MTOK: '0.75',
       SOLO_PRICE_OUTPUT_PER_MTOK: '4.50',
       SOLO_PRICE_CACHED_INPUT_PER_MTOK: '0.075',
-      SOLO_GLOBAL_MONTHLY_MICROUSD: '1000000',
+      SOLO_GLOBAL_MONTHLY_MICROUSD: '5000000',
       SOLO_USER_DAILY_MICROUSD: '500000',
       SOLO_USER_MONTHLY_MICROUSD: '3000000',
     } : {}),
@@ -79,6 +79,6 @@ const config = {
 const out = env.SOLO_STAGING_OUT ? new URL(env.SOLO_STAGING_OUT, 'file://' + process.cwd() + '/') : new URL('wrangler.staging.json', here);
 writeFileSync(out, JSON.stringify(config, null, 2) + '\n');
 console.log(`Staging config written: ${out.pathname}`);
-console.log(`Worker ${worker}, D1 ${dbName}, origin ${origin}${workersDev ? ' (workers.dev)' : ' (custom domain)'}; ${pilot ? 'OpenAI pilot, $1 monthly / $0.50 user daily, D1 switch required' : 'mock narrator, AI budget 0'}.`);
+console.log(`Worker ${worker}, D1 ${dbName}, origin ${origin}${workersDev ? ' (workers.dev)' : ' (custom domain)'}; ${pilot ? 'OpenAI pilot, $5 monthly / $0.50 user daily, D1 switch required' : 'mock narrator, AI budget 0'}.`);
 console.log(`Google OAuth authorized JavaScript origin: ${origin}`);
 console.log(`Google OAuth authorized redirect URI: ${origin}/auth/google/callback`);
