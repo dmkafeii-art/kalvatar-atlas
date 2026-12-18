@@ -19,12 +19,13 @@ import { validateState, migrateState, newSecret } from './state.mjs';
 import { isOwner, normalizeEmail, OWNER_LIMITS } from './budget.mjs';
 import { editContact } from './contacts.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
+import { splitPlayerInput } from './narrator/prompt.mjs';
 
 const MAX_BODY = 16 * 1024;
 const LEASE_SECONDS = 90;
 const MAX_ACTION_TEXT = 500;
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/profile)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/profile|\/bookmarks)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -35,6 +36,11 @@ const HEADERS = {
 
 const json = (status, body, extra = {}) => new Response(body === null ? null : JSON.stringify(body), { status, headers: { ...HEADERS, ...extra } });
 const error = (status, code, extra = {}, headers = {}) => json(status, { error: code, ...extra }, headers);
+const foldJournal = text => String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const journalTerms = text => [...new Set((foldJournal(text).match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(w=>!new Set('about what when where could would should have this that with from want tell remember speak talk please again people your their there before after porque como cuando donde quiero puedes podria deberia recuerda recordar habla hablar quien sobre esto esta este esos esas antes despues gracias'.split(' ')).has(w)))].sort((a,b)=>b.length-a.length).slice(0,5);
+const actualInput = row => row.journal?.input||row.playtest?.input||null;
+const shown = (value, lang='en') => typeof value==='string'?value:value?.[lang]||value?.en||value?.es||'';
+const safeExcerpt = (value, limit) => String(value||'').slice(0,limit);
 const isUniqueViolation = e => /UNIQUE constraint failed|SQLITE_CONSTRAINT/i.test(String(e?.message || e));
 
 export function createSoloService({ db, engine, auth, origin, narrator, pricing = null, limits, budget, ownerEmail = '', now = () => Date.now() }) {
@@ -243,20 +249,124 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     return gone.meta.changes ? json(204, null) : error(404, 'not_found');
   }
 
-  async function listTurns(url, id, user) {
-    const own = await stmt('SELECT version FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
-    if (!own) return error(404, 'not_found');
-    const before = Math.max(1, Math.min(Number(url.searchParams.get('before')) || own.version, own.version));
-    const limit = Math.max(1, Math.min(Number(url.searchParams.get('limit')) || 20, 50));
-    const rows = (await stmt('SELECT base_version, response FROM solo_turns WHERE save_id = ? AND base_version < ? ORDER BY base_version DESC LIMIT ?', id, before, limit).all()).results || [];
-    return json(200, { turns: rows.map(r => JSON.parse(r.response)), next: rows.length === limit ? rows.at(-1).base_version : null });
+  // Journal data is distinct from optional internal-model diagnostics. New entries are
+  // private, committed once, and preserve the original action even when a roll was staged.
+  function journalEntry(before, result, action) {
+    const q=result.response,lang=q.language||before.language,after=result.state;
+    const location=loc=>{
+      const town=engine.world.entry(loc.placeId),site=loc.siteId?engine.world.siteOf(loc.placeId,loc.siteId):null;
+      return {placeId:loc.placeId,siteId:loc.siteId??null,place:town?.title||loc.placeId,site:site?.name||site?.label||null};
+    };
+    const start=location(before.location),end=location(after.location);
+    const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
+    const input=action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
+    const parsed=splitPlayerInput(input.type==='free'?input.text:'');
+    const summary=after.history.recent.at(-1)?.summary||'';
+    const names=[q.speaker?.name,...(q.speech||[]).map(x=>x.name)].flatMap(n=>[shown(n,'en'),shown(n,'es')]);
+    // Fold both languages for accent-insensitive search. No hidden audit data is indexed.
+    const search=foldJournal([input.text,input.label,q.narration,summary,...names,shown(start.place,'en'),shown(start.place,'es'),shown(start.site,'en'),shown(start.site,'es'),shown(end.place,'en'),shown(end.place,'es'),shown(end.site,'en'),shown(end.site,'es')].filter(Boolean).join(' '));
+    return {input,start,end,participants,summary,era:after.history.restores||0,hasOoc:parsed.outOfCharacter.length>0,search};
   }
 
-  async function exportSave(id, user) {
+  const journalSearchSql = `COALESCE(json_extract(response,'$.journal.search'),lower(
+    COALESCE(json_extract(response,'$.turn.narration'),'')||' '||
+    COALESCE(json_extract(response,'$.playtest.input.text'),'')||' '||
+    COALESCE(json_extract(response,'$.turn.speaker.name.en'),'')||' '||
+    COALESCE(json_extract(response,'$.turn.speaker.name.es'),'')||' '||
+    COALESCE(json_extract(response,'$.turn.action.label.en'),'')||' '||
+    COALESCE(json_extract(response,'$.turn.action.label.es'),'')||' '||
+    COALESCE(json_extract(response,'$.turn.speech'),'')||
+    COALESCE(json_extract(response,'$.turn.delta.location.placeId'),'')
+  ))`;
+  const participantSql = `(json_extract(response,'$.turn.speaker.id')=? OR EXISTS (SELECT 1 FROM json_each(response,'$.turn.speech') AS line WHERE json_extract(line.value,'$.id')=?))`;
+
+  async function listTurns(url, id, user) {
+    const own = await stmt('SELECT version,state FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
+    if (!own) return error(404, 'not_found');
+    const before = Math.max(1, Math.min(Math.trunc(Number(url.searchParams.get('before'))) || own.version, own.version));
+    const limit = Math.max(1, Math.min(Math.trunc(Number(url.searchParams.get('limit'))) || 20, 50));
+    const raw=(url.searchParams.get('search')||'').trim(),npc=url.searchParams.get('npc')||'',place=url.searchParams.get('place')||'';
+    if(raw.length>120||npc.length>96||place.length>96)return error(400,'invalid_journal_filter');
+    const where=['save_id = ?','base_version < ?'],args=[id,before];
+    if(raw){where.push(`(instr(${journalSearchSql},?)>0 OR instr(${journalSearchSql},?)>0)`);args.push(foldJournal(raw),raw.toLowerCase())}
+    if(npc){where.push(participantSql);args.push(npc,npc)}
+    if(place){where.push(`(json_extract(response,'$.journal.start.placeId')=? OR json_extract(response,'$.journal.end.placeId')=? OR json_extract(response,'$.turn.delta.location.placeId')=?)`);args.push(place,place,place)}
+    if(url.searchParams.get('marked')==='1'){where.push(`json_extract(response,'$.turn.turn') IN (SELECT value FROM json_each(?))`);args.push(JSON.stringify(JSON.parse(own.state).history.bookmarks||[]))}
+    // Stable cursor is the database version, not the story turn; profile edits and rolls can leave gaps.
+    const rows = (await stmt(`SELECT base_version, response FROM solo_turns WHERE ${where.join(' AND ')} ORDER BY base_version DESC LIMIT ?`,...args,limit+1).all()).results || [];
+    const page=rows.slice(0,limit);
+    return json(200, { turns: page.map(r => JSON.parse(r.response)), next: rows.length>limit ? page.at(-1).base_version : null });
+  }
+
+  async function bookmarkTurn(request,id,user){
+    const body=await readBody(request);
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!Number.isInteger(body.turn)||body.turn<1||typeof body.marked!=='boolean')return error(400,'invalid_bookmark');
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck)return error(409,'roll_required');
+    if(!await stmt(`SELECT 1 AS ok FROM solo_turns WHERE save_id=? AND json_extract(response,'$.turn.turn')=?`,id,body.turn).first())return error(404,'turn_not_found');
+    const marks=new Set(s.state.history.bookmarks||[]);
+    if(body.marked)marks.add(body.turn);else marks.delete(body.turn);
+    if(marks.size>200)return error(422,'bookmark_limit',{limit:200});
+    s.state.history.bookmarks=[...marks].sort((a,b)=>a-b);
+    validateState(s.state,engine.world);
+    const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
+      WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
+      JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
+    if(!changed.meta.changes)return error(409,'stale_version');
+    const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+  }
+
+  // Exact prior dialogue as private GM recall, not a new world fact. Only the same
+  // previously attributed speaker, same timeline, non-OOC, and older relevant exchanges.
+  async function recallJournal(id,state,ctx){
+    if(state.history.turns<5||ctx.input.oocOnly||ctx.input.outOfCharacter.length)return [];
+    const npc=ctx.conversation.addressed?.id||ctx.conversation.visit?.id||(!ctx.conversation.newAddressee?ctx.conversation.focus?.id:ctx.conversation.roleTarget);
+    if(!npc||!state.npcs[npc]?.met||!ctx.npcs.some(n=>n.id===npc))return [];
+    const speakerWords=new Set(journalTerms(ctx.npcs.find(n=>n.id===npc)?.name));
+    const terms=journalTerms(ctx.input.inCharacter).filter(t=>!speakerWords.has(t));
+    if(!terms.length)return [];
+    const rows=(await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND base_version>=?
+      AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
+      AND COALESCE(json_extract(response,'$.turn.action.kind'),'')!='ooc'
+      AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0
+      AND json_extract(response,'$.turn.interlude') IS NULL
+      AND ${participantSql}
+      AND (${terms.map(()=>`instr(${journalSearchSql},?)>0`).join(' OR ')}) ORDER BY base_version DESC LIMIT 12`,
+      id,Math.max(1,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-4),state.history.restores||0,npc,npc,...terms).all()).results||[];
+    return rows.map(r=>JSON.parse(r.response)).filter(r=>{
+      const input=actualInput(r);
+      return input?.type==='free'&&!splitPlayerInput(input.text).outOfCharacter.length;
+    }).map(r=>{
+      const q=r.turn,player=actualInput(r).text,search=r.journal?.search||foldJournal(player+' '+q.narration);
+      return {turn:q.turn,npc,player:safeExcerpt(player,140),reply:safeExcerpt(q.narration,240),score:terms.filter(t=>search.includes(t)).length};
+    }).sort((a,b)=>b.score-a.score||b.turn-a.turn).slice(0,2).map(({score,...x})=>x);
+  }
+
+  async function exportSave(id, user, url) {
     const s = await loadSave(id, user.userId);
     if (!s) return error(404, 'not_found');
     const rows = (await stmt('SELECT response FROM solo_turns WHERE save_id = ? ORDER BY base_version', id).all()).results || [];
-    return json(200, { format: 'kalvatar-solo-export/1', exportedAt: iso(), save: meta(s.row), state: s.state.pendingCheck?{...s.state,pendingCheck:engine.playerView(s.state).pendingCheck}:s.state, turns: rows.map(r => JSON.parse(r.response)) },
+    const entries=rows.map(r=>JSON.parse(r.response));
+    if(url?.searchParams.get('format')==='text'){
+      const lang=s.state.language,es=lang==='es',marks=new Set(s.state.history.bookmarks||[]);
+      const lines=[s.state.character.name+' — Kalvatar: Tales of the Isles',es?'Diario privado de campaña':'Private campaign journal',''];
+      for(const r of entries){
+        const q=r.turn,input=actualInput(r),j=r.journal,clock=q.clock;
+        lines.push((marks.has(q.turn)?'★ ':'')+(es?'Turno ':'Turn ')+q.turn+(clock?.dayOfStory?' · '+(es?'Día ':'Day ')+clock.dayOfStory:'')+(j?.start?' · '+[shown(j.start.place,q.language),shown(j.start.site,q.language)].filter(Boolean).join(' / '):'')); 
+        if(q.restored)lines.push((es?'Checkpoint restaurado: turno ':'Checkpoint restored: turn ')+q.restored.turn);
+        lines.push((es?'Tú: ':'You: ')+(input?.type==='free'?input.text:input?.label||shown(q.action?.label,q.language)||(es?'Texto original no registrado.':'Original input not recorded.')));
+        lines.push('DM: '+q.narration);
+        if(q.check)lines.push(q.check.skill+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?(es?'Éxito':'Success'):(es?'Fallo':'Failure')));
+        if(q.delta?.bits&&!q.restored)lines.push((es?'Bolsa: ':'Purse: ')+(q.delta.bits>0?'+':'')+q.delta.bits+' Bits');
+        if(q.interlude&&s.state.preferences?.romance==='private')lines.push(q.interlude,q.aftermath||'');
+        lines.push('');
+      }
+      return new Response(lines.join('\n'),{status:200,headers:{...HEADERS,'Content-Type':'text/plain; charset=utf-8','Content-Disposition':`attachment; filename="kalvatar-${id}.txt"`}});
+    }
+    return json(200, { format: 'kalvatar-solo-export/1', exportedAt: iso(), save: meta(s.row), state: s.state.pendingCheck?{...s.state,pendingCheck:engine.playerView(s.state).pendingCheck}:s.state, turns: entries },
       { 'Content-Disposition': `attachment; filename="kalvatar-${id}.json"` });
   }
 
@@ -349,7 +459,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     try {
       const dice = diceRoller(await turnDice(save.secret.seed, id, plan?.baseVersion??body.expectedVersion));
       const checkpoint = save.state.status === 'defeated' && save.row.checkpoint_state ? JSON.parse(save.row.checkpoint_state) : null;
-      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null });
+      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx) });
     } catch (e) {
       await release();
       await finish(e.code || 'error');
@@ -375,8 +485,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       if(!changed.meta.changes){await release();return error(409,'stale_version')}
       return json(200,{saveId:id,version,pendingRoll:true,replayed:false,view:engine.playerView(pendingState),quotas:await budget.status(user.userId)});
     }
-    // Opt-in, owner-only transcript. Never expose the raw internal record or credentials.
-    const stored = { saveId: id, version, turn: result.response, ...((plan?plan.diagnostics:diagnostics)?{playtest:{
+    // Private campaign transcript; optional playtest diagnostics remain a separate opt-in.
+    const stored = { saveId: id, version, turn: result.response, journal:journalEntry(save.state,result,plan?.action||action), ...((plan?plan.diagnostics:diagnostics)?{playtest:{
       input: plan?.action||action, interpretation: result.record.interpretation || null,
       resolvedAction: result.record.affordance || null,
       usage: usages.filter(Boolean).map(u=>({purpose:u.purpose,model:u.model,inputTokens:u.inputTokens,outputTokens:u.outputTokens,cachedInputTokens:u.cachedInputTokens,costMicro:u.costMicro,latencyMs:u.latencyMs})),
@@ -456,11 +566,12 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
         if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);
         if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
+        if (sub === '/bookmarks' && method === 'POST') return await bookmarkTurn(request,id,user);
         if (sub === '/profile' && method === 'POST') return await updateProfile(request,id,user);
         if (sub === '/contacts' && method === 'POST') return await updateContact(request,id,user);
         if (sub === '/turns' && method === 'POST') return await playTurn(request, id, user);
         if (sub === '/turns' && method === 'GET') return await listTurns(url, id, user);
-        if (sub === '/export' && method === 'GET') return await exportSave(id, user);
+        if (sub === '/export' && method === 'GET') return await exportSave(id, user, url);
         return error(405, 'method_not_allowed');
       } catch (e) {
         if (e instanceof TurnError) return error(e.status, e.code);
@@ -470,4 +581,5 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     },
   };
 }
+
 

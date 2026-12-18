@@ -811,7 +811,7 @@ export function createEngine({ world, scenarios = [] }) {
   // ------------------------------------------------------------ a turn
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
-  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null }) {
+  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     state=syncLiving(world,structuredClone(state),clockOf(state));
     expireRoom(state);
@@ -827,6 +827,10 @@ export function createEngine({ world, scenarios = [] }) {
     const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,state,clockOf(state)), entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
     const oocOnly = action.type === 'free' && ctx.input.oocOnly;
+    // Recall is opportunistic and bounded; a journal read failure must never block a turn.
+    if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
+      try{ctx.journalRecall=await recallJournal(ctx)}catch{ctx.journalRecall=[]}
+    }
 
     if(resume) {
       record.interpretation=resume.interpretation || null;
@@ -1084,6 +1088,9 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation.lastExchange=null;
       delete narrateCtx.conversation.previousWithFocus;
     }
+    if(!restoring&&!oocOnly&&ctx.journalRecall?.length&&narrateCtx.conversation.focus){
+      narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.npc===narrateCtx.conversation.focus.id);
+    }
     const told = await narrator.narrate(narrateCtx);
     record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
@@ -1209,6 +1216,7 @@ export function createEngine({ world, scenarios = [] }) {
     return {
       ...publicState,
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
+      questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,modifier:pendingCheck.modifier}:null,
       preferences: normalizeNarrative(state.preferences),
       localScene: roomScene(state),
@@ -1226,5 +1234,6 @@ export function createEngine({ world, scenarios = [] }) {
 
   return { world, startable, createState, affordances, playTurn, playerView, contextFor, scenarioOf };
 }
+
 
 
