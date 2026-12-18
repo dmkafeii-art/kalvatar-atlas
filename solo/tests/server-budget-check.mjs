@@ -164,7 +164,7 @@ ok(svc.db.sql.prepare('SELECT lease_token FROM solo_saves WHERE id = ?').get(sid
 svc.db.sql.prepare("UPDATE solo_settings SET value = '1' WHERE key = 'ai_enabled'").run();
 let v = 1, okTurns = 0, last;
 for (let i = 0; i < 40; i++) {
-  last = await P.post(`/api/solo/saves/${sid}/turns`, { turnId: rid('t'), expectedVersion: v, action: { type: 'free', text: 'look around the harbor' } });
+  last = await P.post(`/api/solo/saves/${sid}/turns`, { turnId: rid('t'), expectedVersion: v, action: { type: 'free', text: 'I study the harbor crowd' } });
   if (last.status !== 200) break;
   v = last.body.version; okTurns++;
 }
@@ -193,6 +193,7 @@ for (const action of [{ type: 'free', text: 'miro el puerto' }, { type: 'choice'
   mv = res.body.version;
 }
 const est = mock.db.sql.prepare('SELECT COUNT(*) AS n, SUM(cost_micro) AS cost, AVG(input_tokens) AS avgIn, MAX(input_tokens) AS maxIn, MIN(estimated) AS est FROM solo_usage').get();
-ok(est.n === 5 && est.cost === 0 && est.est === 1 && est.maxIn < 6000, `mock calls recorded with estimated tokens (avg ${Math.round(est.avgIn)}, max ${est.maxIn})`);
+// The walk to the docks resolves in the engine: no interpretation call (2 + 1 + 1).
+ok(est.n === 4 && est.cost === 0 && est.est === 1 && est.maxIn < 6000, `mock calls recorded with estimated tokens (avg ${Math.round(est.avgIn)}, max ${est.maxIn})`);
 
 console.log(`${counter.count} budget assertions passed (worst case per free turn ${perTurn} micro-USD at USD 1/5 per million tokens)`);

@@ -120,6 +120,26 @@ export function prioritizeActions(offered,{text='',lang='en',target=null,visit=n
     return {a,i,score:(a.id===choiceId?100:0)+(a.id===visit?.handover?90:0)+(directed?45:0)+(route?40:0)+match*5+(questSteps.includes(a.id)?3:0)};
   }).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.a);
 }
+// Talk is not action. Why a line of free text does not commit the player to anything (a question, a request
+// for information, a refusal, a maybe or a deferral, or dialogue in quotes with only a speech tag around it),
+// or null when it reads as something the player does now. Conservative: when in doubt it is not an act, and
+// the player can still say it plainly or press the button. Deterministic local routes never pass through here.
+export function notAnAct(raw){
+  const lower=String(raw||'').toLowerCase().replace(/[*_]/g,' ').replace(/\s+/g,' ').trim(), t=folded(lower);
+  if(!t)return 'empty';
+  const quoted=/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»/u;
+  if(quoted.test(lower)){const outside=folded(lower.replace(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»/gu,' ')).match(/[\p{L}\p{N}']+/gu)||[];if(outside.length<=4)return 'speech';}
+  if(/[?¿]/u.test(lower))return 'question';
+  if(/^(?:what|where|when|why|how|who|which|whose|is|are|was|were|do|does|did|can|could|would|should|will|shall|may|might|have|has)\b/u.test(t))return 'question';
+  if(/^[¡]?(?:qué|dónde|adónde|cuándo|por qué|cómo|quién|quiénes|cuál|cuáles|cuánto|cuánta|cuántos|cuántas)(?![\p{L}])/u.test(lower))return 'question';
+  if(/\b(?:tell me about|talk (?:to me )?about|describe|what about|i wonder|(?:hablame|hableme|cuentame|cuenteme|describeme|explicame|expliqueme) (?:de|del|sobre|acerca|como|que|lo|la|el)|cuentame|cuenteme|describeme|me pregunto)\b/u.test(t))return 'inquiry';
+  if(/\b(?:don'?t|do not|doesn'?t|won'?t|will not|wouldn'?t|never|not (?:going|yet|now|today|tonight)|i'?m not|i am not|no longer|nunca|jamas|todavia no|aun no|ya no|tampoco)\b/u.test(t)||/\bno (?:voy|vamos|quiero|queremos|pienso|puedo|debo|deberia|me|te|lo|la|le|nos|zarpo|zarpare|navego|trabajo|trabajare|duermo|dormire|descanso|alquilo|alquilare|compro|comprare|pago|subo|bajo|salgo|regreso|vuelvo|recluto|dejo|suelto|tiro|viajo)\b/u.test(t))return 'negation';
+  const plain=t.replace(/\b(?:would like|i'?d like|quisiera|quisieramos|me gustaria|nos gustaria)\b/gu,' ').replace(/\b(?:check|see|look|find out|ask|verify|test|wonder)(?: \w+)? (?:if|whether)\b/gu,' ').replace(/\b(?:veo|miro|reviso|compruebo|averiguo|pregunto|verifico)(?: \w+)? si\b/gu,' ').replace(/\b(?:la|esta|una|por la|de la) manana\b/gu,' ');
+  if(/\b(?:maybe|perhaps|might|if|would|could|should|someday|some day|one day|later|tomorrow|next week|eventually|quizas|quiza|tal vez|a lo mejor|podria|podriamos|deberia|deberiamos|algun dia|mas tarde|manana|la proxima)\b/u.test(plain))return 'hypothetical';
+  if(/(?:^|[^\p{L}])si (?!,)/u.test(lower.replace(/\b(?:veo|miro|reviso|compruebo|averiguo|pregunto|verifico)(?: \S+)? si\b/gu,' ')))return 'hypothetical';
+  return null;
+}
+
 export function informationIntent(text) {
   const t=folded(text);
   const seeking=/\b(?:look(?:ing)? (?:around|for)|search(?:ing)? for|find|where (?:can|could|is|are|do|would)|(?:see|check) (?:if|whether)|busc\w*|encontr\w*|observ\w*|mir\w* alrededor|(?:donde|adonde) (?:puedo|podria|hay|esta|est[a-z]+|se))\b/.test(t);
@@ -322,6 +342,8 @@ export function createEngine({ world, scenarios = [] }) {
     const accept= /^(?:yes[, ]+|si[, ]+)?(?:i'll take (?:it|them|that|those)|i (?:buy|take) (?:it|them|that|those)|lo compro|la compro|los compro|las compro|me lo llevo|me los llevo|compro eso|compro (?:ese|esa|esos|esas))$/u.test(t);
     const bareYes=Boolean(validQuote)&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho)$/.test(t);
     if(!buy&&!quote&&!change&&!accept&&!bareYes)return null;
+    // Passage is bought at the harbor, not at a market stall: leave it to the travel offers.
+    if((buy||quote)&&/\b(?:passage|ticket|fare|berth|voyage|pasaje|boleto|billete|pasaje|travesia|plaza a bordo)\b/u.test(t)&&offered.some(a=>a.kind==='travel'))return null;
     if(change&&!buy){
       const available=dryOutfits(state);
       const named=available.filter(i=>[productName(i.name.en),productName(i.name.es)].some(n=>n&&t.includes(n)));
@@ -504,6 +526,25 @@ export function createEngine({ world, scenarios = [] }) {
     if(owed.length!==1)return null;
     const q=owed[0];
     return {id:q.next.npc,placeId:q.next.placeId,siteId:q.next.siteId??null,moving};
+  }
+
+  // Whether a free action asks someone to come along, and who: a person here named in the text, or the
+  // current interlocutor. "Alone", "by myself", "solo", "sin nadie" are explicit, so they are never company.
+  function companyIntent(state,ctx){
+    const text=folded(ctx.input.inCharacter);
+    if(!text||/\b(?:alone|by myself|on my own|without (?:anyone|company)|solo|sola|a solas|por mi cuenta|sin compania|sin nadie)\b/u.test(text))return null;
+    const tokens=text.match(/[\p{L}\p{N}]+/gu)||[], words=new Set(tokens), joined=' '+tokens.join(' ')+' ';
+    const named=physicallyHere(state).filter(n=>(typeof n.name==='object'?Object.values(n.name):[n.name]).map(folded).some(full=>{
+      const t=full.match(/[\p{L}\p{N}]+/gu)||[];
+      return t.length>0&&(joined.includes(' '+t.join(' ')+' ')||(t[0].length>=3&&words.has(t[0])));
+    }));
+    const plural=/\b(?:together|with me|let'?s|let us|we (?:go|head|walk|climb|go up|head up)|come (?:up )?with me|follow me|juntos|juntas|conmigo|vamos|vamonos|subamos|subimos|vayamos|acompaname|acompaneme|sigueme|ven conmigo|venga conmigo)\b/u.test(text);
+    const pronoun=/\b(?:take|bring|lead|guide|escort|walk|accompany) (?:him|her|them)\b|\b(?:la|lo|le|los|las) (?:llevo|guio|acompano|traigo|subo|invito)\b/u.test(text);
+    const leading=named.length>0&&/\b(?:take|bring|lead|guide|escort|walk|accompany|with|llevo|guio|acompano|traigo|escolto|subo|con)\b/u.test(text);
+    if(!plural&&!pronoun&&!leading)return null;
+    if(named.length>1)return {target:null};
+    const focus=npcsHere(state).some(n=>n.id===state.history.focus)?state.history.focus:null;
+    return {target:named[0]?.id||focus};
   }
 
   // A social check is an optional approach toward the current interlocutor,
@@ -1003,15 +1044,15 @@ export function createEngine({ world, scenarios = [] }) {
     const t=routineNorm(text);
     if(/^(?:buy|purchase|compro|comprar|me llevo)\b/u.test(t))return 'buy';
     if(/^(?:rent|book|reserve|alquilo|alquilar|reservo|reservar|separo|separar)\b/u.test(t))return 'room';
-    if(/^(?:return to|go back to|head back to|go to|walk to|head to|voy (?:a|al)|ir a|regreso (?:a|al)|regresar a|vuelvo (?:a|al)|volver a)\b/u.test(t))return 'move';
+    if(/^(?:return to|go back to|head back to|go to|walk to|head to|voy (?:a|al)|ir a|ve (?:a|al)|camino (?:a|al|hasta)|regreso (?:a|al)|regresar a|vuelvo (?:a|al)|volver a)\b/u.test(t))return 'move';
     if(/^(?:leave|exit|salgo|salir|bajo|go downstairs|walk downstairs|head downstairs)\b/u.test(t))return 'leave';
     if(/^(?:change|put on|put (?:it|them) on|wear|me (?:lo|la|los|las) pongo|me cambio|me voy a cambiar|voy a cambiarme|me pongo|me visto|cambiarme|irme a cambiar|ir a cambiar)\b/u.test(t))return 'change';
     if(/^(?:eat|drink|consume|como|comer|bebo|beber|me como|me bebo|me (?:lo|la) (?:como|bebo))\b/u.test(t))return 'consume';
     if(/^(?:sleep|rest|duermo|dormir|descanso|descansar)\b/u.test(t))return 'rest';
     if(/^(?:work|unload|trabajo|trabajar|descargo|descargar)\b/u.test(t))return 'work';
-    if(/^(?:talk (?:to|with)|speak (?:to|with)|ask|hablo con|hablar con|pregunto a|preguntar a)\b/u.test(t))return 'talk';
+    if(/^(?:talk (?:to|with)|speak (?:to|with)|chat with|ask|hablo con|hablar con|converso con|charlo con|pregunto a|preguntar a)\b/u.test(t))return 'talk';
     if(/^(?:wait|espero|espera|esperar)\b/u.test(t))return 'wait';
-    if(/^(?:look around|observo|observar)\b/u.test(t))return 'look';
+    if(/^(?:look (?:around|about)|observo|observar|miro (?:a mi )?alrededor|echo un vistazo)\b/u.test(t))return 'look';
     if(/^(?:part ways|me despido|me separo)\b/u.test(t))return 'part';
     return null;
   }
@@ -1062,7 +1103,7 @@ export function createEngine({ world, scenarios = [] }) {
       return get('lodging:rent')||get('lodging:return');
     }
     if(family==='move'){
-      const match=t.match(/^(?:return to|go back to|head back to|go to|walk to|head to|voy (?:a|al)|ir a|regreso (?:a|al)|regresar a|vuelvo (?:a|al)|volver a)\s+(.+)$/u);
+      const match=t.match(/^(?:return to|go back to|head back to|go to|walk to|head to|voy (?:a|al)|ir a|ve (?:a|al)|camino (?:a|al|hasta)|regreso (?:a|al)|regresar a|vuelvo (?:a|al)|volver a)\s+(.+)$/u);
       if(!match)return null;
       if(/^(?:my (?:rented )?room|mi (?:cuarto|habitacion)(?: alquilad[oa])?)$/u.test(match[1]))return get('lodging:return');
       return exactSite(state,match[1],offered);
@@ -1082,7 +1123,7 @@ export function createEngine({ world, scenarios = [] }) {
       return /two|2|dos/.test(hours[1])?get('work:two-hours'):/four|4|cuatro|half|media/.test(hours[1])?get('work:half-day'):get('work:hour');
     }
     if(family==='talk'){
-      const m=t.match(/^(?:talk (?:to|with)|speak (?:to|with)|ask|hablo con|hablar con|pregunto a|preguntar a)\s+(.+?)(?:\s+(?:about|for|por|sobre|acerca de)\s+.+)?$/u);
+      const m=t.match(/^(?:talk (?:to|with)|speak (?:to|with)|chat with|ask|hablo con|hablar con|converso con|charlo con|pregunto a|preguntar a)\s+(.+?)(?:\s+(?:about|for|por|sobre|acerca de)\s+.+)?$/u);
       if(!m)return null;
       const wanted=normTarget(m[1]),people=npcsHere(state);
       const matches=people.filter(n=>[(!n.saveLocal||n.met)?n.name.en:null,(!n.saveLocal||n.met)?n.name.es:null,(!n.saveLocal||n.met)?n.name.en.split(' ')[0]:null,(!n.saveLocal||n.met)?n.name.es.split(' ')[0]:null,n.role.en,n.role.es].filter(Boolean).some(v=>normTarget(v)===wanted));
@@ -1090,12 +1131,25 @@ export function createEngine({ world, scenarios = [] }) {
       return get('talk:'+matches[0].id)||get('meet:'+matches[0].id);
     }
     if(family==='wait')return /^(?:wait(?: a while| an hour| for an hour| 1 hour)?|espero(?: un rato| una hora| 1 hora)?|espera un rato|esperar una hora)$/u.test(t)?get('wait'):null;
-    if(family==='look')return /^(?:look around|observo el lugar|observar el lugar|observo a mi alrededor|observar a mi alrededor)$/u.test(t)?get('look'):null;
+    if(family==='look')return /^(?:look (?:around|about)(?: (?:the|this) [\p{L}' ]{1,30})?|observo el lugar|observar el lugar|observo a mi alrededor|observar a mi alrededor|observo (?:el|la|los|las) [\p{L} ]{1,30}|miro (?:a mi )?alrededor|echo un vistazo(?: alrededor)?)$/u.test(t)&&!/\b(?:for|por|buscando|searching)\b/u.test(t)?get('look'):null;
     if(family==='part'){
       const id=separationTarget(clause,npcsHere(state).filter(n=>n.met),state.history.focus,state.language);
       return id?get('part:'+id):null;
     }
     return null;
+  }
+  // One plain everyday step (walk to a district of this town, talk to someone here by name, wait, look
+  // around, leave the room) needs no interpretation call: the engine already knows which offer it is.
+  function singleRoutine(state,offered,text){
+    const clauses=routineClauses(text).filter(c=>!routineFlavor(c));
+    if(clauses.length!==1||/["“”«»]/u.test(text)||notAnAct(text))return null;
+    const family=routineFamily(clauses[0]);
+    if(!['move','talk','wait','look','leave'].includes(family))return null;
+    // A topic ("ask Oswin about…") or a story beat with that person is the interpreter's call.
+    if(family==='talk'&&/\b(?:about|for|whether|if|what|why|how|where|sobre|acerca|por|si|que|como|donde)\b/u.test(routineNorm(clauses[0]).replace(/^\S+\s+\S+/u,'')))return null;
+    const step=resolveRoutineStep(state,offered,clauses[0]);
+    if(step?.npc&&offered.some(a=>a.available&&a.npc===step.npc&&/^beat:/.test(a.id)))return null;
+    return step&&step.available!==false&&!step.check&&['move','talk','wait','look','lodging'].includes(step.kind)?step:null;
   }
   function routinePlan(state,text,turn,scenario){
     const clauses=routineClauses(text),meaningful=clauses.filter(c=>!routineFlavor(c));
@@ -1254,9 +1308,14 @@ export function createEngine({ world, scenarios = [] }) {
         }else if((greeting||ctx.conversation.addressed?.greeting)&&target&&!ctx.input.outOfCharacter.length){
           selected=target;
           record.interpretation={affordance:target.id,intent:ctx.input.inCharacter,check:null,source:'local-greeting'};
+        }else if(!ctx.input.outOfCharacter.length&&singleRoutine(state,offered,ctx.input.inCharacter)){
+          selected=singleRoutine(state,offered,ctx.input.inCharacter);
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-step'};
         }else{
         // Social presets are deliberate button actions; typed requests retain their actual intent.
-        const interpretCtx={...ctx,affordances:ctx.affordances.filter(a=>a.kind!=='social')};
+        // Purchases, outfit changes and consumption are only ever committed by the engine's own parsers
+        // (an interpreted pick of them is refused below), so listing them would spend tokens on nothing.
+        const interpretCtx={...ctx,affordances:ctx.affordances.filter(a=>!['social','buy','change','consume'].includes(a.kind))};
         const res = await narrator.interpret(interpretCtx);
         record.calls.push(res.usage);
         const v = validateInterpretation(res.proposal, interpretCtx);
@@ -1298,6 +1357,33 @@ export function createEngine({ world, scenarios = [] }) {
         const route=absent.placeId===state.location.placeId&&absent.siteId&&absent.siteId!==state.location.siteId?offered.find(a=>a.available&&a.id==='move:'+absent.siteId):null;
         selected=route||null;narratorCheck=null;
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'absent-target'};
+      }
+    }
+    // Going up to the room with someone is never committed as going alone (owner playtest: the player
+    // ended up alone inside and the NPC "vanished"). With an accepted invitation the pair goes together;
+    // otherwise the invitation is asked, or the person answers here. No move, no charge, no assumed consent.
+    if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&selected?.id==='lodging:return'){
+      const company=companyIntent(state,ctx);
+      if(company){
+        const t=company.target,r=activeRoom(state);
+        const pick=t?(r?.invitedId===t&&offered.find(a=>a.available&&a.id==='lodging:return:'+t))||offered.find(a=>a.available&&a.id==='lodging:invite:'+t)||offered.find(a=>a.available&&a.kind==='talk'&&a.npc===t):null;
+        record.rejected.push({stage:'interpret',why:'room return alone while the player asked for company'});
+        selected=pick||null;narratorCheck=null;
+        record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'room-company'};
+      }
+    }
+    // The DM proposes, the player acts: an interpreted pick never turns a question, a refusal, a maybe or a
+    // quoted line into travel, work, sleep, payment, movement, recruitment, parting, dropping or a roll.
+    // The person being spoken to answers instead (or the narrator does). Engine-routed phrases are exempt.
+    if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&(!record.interpretation?.source||['absent-target','room-company'].includes(record.interpretation.source))&&((selected&&!['talk','look'].includes(selected.kind))||narratorCheck)){
+      const why=notAnAct(ctx.input.inCharacter), said=folded(ctx.input.inCharacter);
+      // Asking someone here to join you is the request itself; their trust still decides (recruit rules).
+      const askToJoin=why==='question'&&selected?.kind==='recruit'&&/\b(?:will you|would you|can you|could you|won'?t you|join me|come with me|travel with me|vienes|vendrias|quieres venir|me acompanas|me acompanarias|te unes|unete|viajas conmigo|viajarias conmigo)\b/u.test(said)&&!/\b(?:someday|some day|one day|later|tomorrow|maybe|perhaps|algun dia|mas tarde|manana|quizas|tal vez)\b/u.test(said);
+      if(why&&!askToJoin){
+        record.rejected.push({stage:'interpret',why:'not an act ('+why+'): '+(selected?.id||'check')});
+        const focus=npcsHere(state).some(n=>n.id===state.history.focus)?offered.find(a=>a.available&&a.id==='talk:'+state.history.focus):null;
+        selected=focus||null;narratorCheck=null;
+        record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'not-an-act'};
       }
     }
     // A food search is its own free action: no charge or automatic entry, regardless of the model's pick.
@@ -1418,8 +1504,13 @@ export function createEngine({ world, scenarios = [] }) {
     // Narrate the decided result.
     const after = affordances(next);
     const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: direction?'':action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
+    const narrateBase=contextFor(next, action, after, lore);
+    // The market list stays in the interface; the narrator sees it in full only when the turn is about
+    // buying, otherwise the four most relevant goods (ranked by the player's words) are enough for choices.
+    const marketTurn=['buy','change'].includes(selected?.kind)||/^look:(?:market|quote)/.test(selected?.id||'');
+    if(!marketTurn){let goods=0;narrateBase.affordances=narrateBase.affordances.filter(a=>a.kind!=='buy'||++goods<=4);}
     const narrateCtx = {
-      ...contextFor(next, action, after, lore),
+      ...narrateBase,
       resolution: {
         information: action.type==='free'&&!oocOnly&&record.interpretation?.source!=='local-sequence'?informationIntent(ctx.input.inCharacter):null,
         oocOnly, ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
