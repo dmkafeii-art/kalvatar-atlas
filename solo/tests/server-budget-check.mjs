@@ -28,6 +28,8 @@ for(let minute=0;minute<20;minute++){
   trafficClock+=60000;
 }
 ok(accepted===160,'160 turns in one UTC day are allowed without a daily ceiling');
+ok(db.sql.prepare("SELECT count FROM solo_rate WHERE key=?").get('turn-day:'+trafficUser+':'+day).count===160,'internal count is telemetry only, not admission');
+ok((await traffic.admitTurn(trafficUser,{continuation:true})).ok&&db.sql.prepare("SELECT count FROM solo_rate WHERE key=?").get('turn-day:'+trafficUser+':'+day).count===160,'roll continuation does not double count story turns');
 
 
 // Kill switch first: off by default from the migration.
