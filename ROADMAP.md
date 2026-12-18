@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner request 18 Dec):** bounded validated routine action sequences in free roleplay, with sequential state/affordance checks, one narration and no unauthorized effects. Branch `nova/solo-routine-action-sequences`.
+
 - **Implemented — Nova (CI pending, owner report 18 Dec):** resolve explicit typed changing of clothes in mixed dialogue and room rental/return/exit sequences; preserve owned outfit, room and economy authority. Branch `nova/solo-typed-outfit-continuity`.
 
 - **Implemented — Nova (CI pending, owner request 18 Dec):** separate private director suggestions from character actions, with scene pacing and agency safeguards. Branch `nova/solo-story-direction`.
