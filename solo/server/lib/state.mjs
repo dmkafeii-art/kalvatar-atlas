@@ -151,6 +151,7 @@ export function validateState(state, world) {
   if (Object.keys(state.flags || {}).length > LIMITS.flags) fail('flags');
   const hist = state.history;
   if (!isInt(hist?.turns, 0, 1e7) || !Array.isArray(hist.recent) || hist.recent.length > LIMITS.recentTurns || !isText(hist.summary, LIMITS.summary)) fail('history');
+  if(hist.bookmarks!=null&&(!Array.isArray(hist.bookmarks)||hist.bookmarks.length>200||new Set(hist.bookmarks).size!==hist.bookmarks.length||hist.bookmarks.some(n=>!isInt(n,1,hist.turns))))fail('journal bookmarks');
   if(hist.purchaseOffer!=null){
     const q=hist.purchaseOffer;
     if(!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits)))fail('market quote');
@@ -207,5 +208,6 @@ export function migrateState(state) {
 export function newSecret(seed) {
   return { schemaVersion: STATE_SCHEMA_VERSION, seed, scene: {} };
 }
+
 
 
