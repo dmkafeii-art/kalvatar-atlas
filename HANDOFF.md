@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG — typed room and outfit continuity (Nova, 18 Dec)
+
+- Branch `nova/solo-typed-outfit-continuity` targeting `nova/solo-rpg`. Bilingual explicit roleplay clauses can combine a validated paid-room rental or return with an owned dry outfit, or a room exit while explicitly wearing fresh clothes. Quoted dialogue, queries, negations, conditional plans, ambiguous/unavailable outfits and unauthorized purchases do not perform the change; unavailable complete room/change combinations clarify without charging. Only existing engine affordances are composed, no new items/rooms/canon or broad AI effect permissions. Worn outfit and dry condition committed before narration; actual outfit in continuity ledger. Dry already-worn follow-up does not re-equip or pay. No additional model calls, budget/schema/save edits. Synthetic EN/ES regression added, prompt bounds checked; CI/rollout pending. Alpha v32.
+
 ## Solo RPG — private GM direction and scene pacing (Nova, 18 Dec)
 
 - Branch `nova/solo-story-direction` targeting `nova/solo-rpg`. Optional bilingual collapsed GM suggestion composer with advance/complication/lead presets and free text. Separate idempotent `direction` turn, one narration phase only, 2 story minutes, no player interpretation, checks, money, inventory, location, relationships or NPC speech-memory changes. Event-only soft proposals, recent local scene events context, distinct private journal/export label; user note not recalled as speech. Normal narration cost and existing limits; no new model or canon/production save changes. Possible-stall heuristic uses three recent conversational/free turns without consequential outcome; narrator may retain intentional leisurely roleplay. No full NPC persistence created by suggestions. Prompt syntax and both language bounds checked, API/Chromium regressions added; CI/rollout pending. Alpha v31 CSS v19.
