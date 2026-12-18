@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG — typed transactions, dry outfits and editable adventure profile (Nova, 18 Dec)
+
+- Branch `nova/solo-shopping-character` targets `nova/solo-rpg`. Typed exact catalogue purchases/quotes are server-owned and atomic; confirmation applies the stored quote. Dry outfit changes remove soaked, whereas buying alone does not. Existing saves may change into an already-owned dry outfit.
+- Character identity/history panel supports versioned private biography, appearance, ambition and optional class/level/capabilities edits without advancing story time or calling AI. Profiles are narrative capability context, not a conversion to D&D mechanics, and survive checkpoint restoration.
+- No budget or model changes; no private save edits. Regression tests added; check CI before merging.
+
 ## 17 December 2026 — Solo RPG grounded DM memory (Nova)
 
 - Bounded bilingual save-local ledger (30 consequential turns), generated from committed engine effects, not AI summaries or user claims. Remembers check outcomes, actual money/item changes, quest progression, lodging, arrivals, encounters, and scene changes. Recent and relevant older facts are packed ahead of optional narrative recap; current state remains authoritative and NPCs do not gain omniscience. Checkpoint restore retains the checkpoint's ledger, with a restore marker; existing saves need no migration. Relevant legal actions rank before the 48-action context limit. Ordinary questions/favors no longer clear existing conversational focus. Existing model routing, API call count, budgets, canon and private player records unchanged. Regression tests added; syntax and prompt lengths checked, CI and rollout pending.
