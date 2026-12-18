@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova:** bilingual public Campaigns section on the official portal, connecting to the existing Campaigns host and the owner-approved `campaigns.kalvatar.com` hostname after verification. No private campaign data or storage changes.
+
 - **Implemented in review branch — Nova:** bilingual public Dante Hunter profile. No private campaign details; no inferred affiliations, dates or location beyond owner-provided public facts.
 
 - **Implemented and preview live — Nova:** official Kalvatar portal at `https://atlas.kalvatar.com/portal/`, EN/ES, three destination URLs, original approved artwork and opt-in soundtrack. Standalone build, static checks, desktop browser QA and playback controls passed. Apex Cloudflare Pages attachment and mobile browser QA pending.
