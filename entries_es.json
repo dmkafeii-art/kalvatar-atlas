@@ -51457,7 +51457,7 @@
     "title": "Firmar la línea",
     "paragraphs": [
      "Una compañía se hace en una Logia. Sus miembros firman una línea en el [[Libro de Hazañas|Ledger of Deeds]] del Cronista, bajo un nombre, y desde ese día el Libro registra sus hazañas juntas.",
-     "La compañía elige su propio nombre, y el Libro guarda uno solo de cada uno: la [[Estela Dorada|Gilded Wake]], los [[Rayos Azules|Blue Bolts]]. Un nombre no se puede tomar mientras su línea siga viva, y una línea sigue viva mientras haya un Cazador firmado en ella. Una compañía puede firmar [[Cazadores|Hunters]] nuevos en su línea, así que un nombre puede sobrevivir a todos los que lo fundaron."
+     "La compañía elige su propio nombre, y el Libro guarda uno solo de cada uno: la [[Estela Dorada|Gilded Wake]], las [[Viudas de la Salmuera|Brine Widows]]. Un nombre no se puede tomar mientras su línea siga viva, y una línea sigue viva mientras haya un Cazador firmado en ella. Una compañía puede firmar [[Cazadores|Hunters]] nuevos en su línea, así que un nombre puede sobrevivir a todos los que lo fundaron."
     ]
    },
    {
@@ -60680,15 +60680,6 @@
        "80 años"
       ],
       [
-       "Los Rayos Azules",
-       "Plata, cuarta campana",
-       "13 y 2",
-       "El capitán Tobiah Penn",
-       "seca",
-       "Ventoro",
-       "35 años"
-      ],
-      [
        "El Aviso Justo",
        "Plata, cuarta campana",
        "15 y 44",
@@ -61101,7 +61092,8 @@
    {
     "title": "Fuera del Registro",
     "paragraphs": [
-     "El Registro imprime líneas vivas y nada más. Los Desolladores, los cazadores furtivos sin insignia de Petra Sauce, no están en ningún Libro y por eso en ningún Registro, aunque cada escribiente de Logia sabe dónde beben. Las líneas tachadas tampoco se imprimen. Sus colores cuelgan en la pared de la Logia donde firmaron, y ese es el único Registro que les queda."
+     "El Registro imprime líneas vivas y nada más. Los Desolladores, los cazadores furtivos sin insignia de Petra Sauce, no están en ningún Libro y por eso en ningún Registro, aunque cada escribiente de Logia sabe dónde beben. Las líneas tachadas tampoco se imprimen. Sus colores cuelgan en la pared de la Logia donde firmaron, y ese es el único Registro que les queda.",
+     "Tampoco los Rayos Azules, aunque cada semana llega algún forastero a buscarlos en el Tablero. Son mercenarios de los Cayos del Azafrán: firman contratos, nunca el Libro, y ninguna Logia ha tocado jamás una campana por ellos."
     ]
    },
    {

@@ -57,12 +57,13 @@
   - "The Line": fame can never count for more than work. Company pay is split among the Hunters who signed, and ties are shared.
   - "One Tally, reckoned": Emma's 6,498, worked out step by step.
   - "This season's Thirty": places 1 to 9 sealed as silhouettes, then places 10 to 30 exactly as in Kafeii's own Ranking (given in October; corrected the same day after a first version invented 12 to 29). Companies only where the canon has them.
-- New `the-roll-of-companies` (power, EN and ES): the yearly Roll printed from the Ledgers. Three tables: 13 Gold, 24 Silver and 22 Bronze companies, each with rank and bell, Hunters and hands, captain, ship, Lodge and age. The eleven famous crews keep their canon age, rank and bells; the rest are new and flagged to Kafeii.
+- New `the-roll-of-companies` (power, EN and ES): the yearly Roll printed from the Ledgers. Three tables: 13 Gold, 23 Silver and 22 Bronze companies, each with rank and bell, Hunters and hands, captain, ship, Lodge and age. The eleven famous crews keep their canon age, rank and bells; the rest are new and flagged to Kafeii.
 - **Auto-linker:** "the Roll" is the Patchwork's alias, so the new page says "the Company Roll" and does not take that alias.
 - Both pages exist only in the Atlas, like the 35 listed below: carry them into the library before any library build.
 - **Later the same day (Kafeii's word):** Bramgard's surname is Saltanvil (ES Yunquesal), a dwarf. Cassius is Cassius Valgrand, a Silver serving a sentence at the night desk: bitter, apathetic, inexplicably loved, and confused by it (new section and rumor on `cassius`). The Thirty's open companies are filled, and Kafeii's Hunters now captain five of the Roll's companies.
   - `captain-bramgard` is built by the library, but its new facts and aliases were set straight in the Atlas: carry them too.
 - **Confirmed by Kafeii (18 December):** the Tally formula and its numbers, the company assignments in the Thirty, Bramgard as a dwarf, the 47 new companies and their captains, and the 846 living and 53 struck lines are all canon now. Thyberias, Godfrey, Balain and Uhmatu are men.
+- **The Blue Bolts are sellswords, not Hunters (Kafeii, 18 December).** Struck from the Roll's Silver table, and named under "Not on the Company Roll" instead. `hunter-companies` now gives the Gilded Wake and the Brine Widows as its example names (EN and ES), and the library sources match.
 - Cache: `entries.json?v=None`, `app.js?v=268`, `pack2.js?v=143`.
 
 ## 2026-12-15, Nova: Alpha 01.5.1 — mobile reading and choice confirmation
