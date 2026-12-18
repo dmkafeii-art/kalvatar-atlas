@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG — visible social checks and elective proficiencies (Nova, 18 Dec)
+
+- Branch `nova/solo-social-skills`, target `nova/solo-rpg`. Add two contextual social presets to suggestions when a known interlocutor is present (persuasion and deception); insight in other actions. Choices display the server-owned skill, modifier, proficiency and DC. Typed text remains unconstrained; presets are not available to the interpreter, which can request a suitable check only for meaningful uncertainty. Present actor, explicit Roll, no unauthorized reward/consent. Old saves may retain or edit skills with profession's fixed training plus electives up to four total; custom profession can select four. Fixed +2 training and six allocated attributes, unchanged DC scale, no class-level conversion or extra API calls. Pending checks block edits; checkpoint comparison preserves the edited profile. EN/ES, no schema migration, no spending/canon changes. Local rules, exact probabilities, syntax and system prompt bounds tested. API and Chromium regressions added; CI/live rollout pending. Client alpha v30 CSS v18 character v5.
+
 ## Solo RPG — private campaign journal and bounded recall (Nova, 18 Dec)
 
 - Branch `nova/solo-campaign-journal` targeting `nova/solo-rpg`. Committed new turns store original player action, before/after location, actual attributed speakers, recap and timeline era in the existing owner-only `solo_turns.response`. Diagnostics remain separate opt-in. Older incomplete entries are not reconstructed. No migration or public Atlas content changes.

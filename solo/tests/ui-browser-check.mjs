@@ -31,6 +31,8 @@ try{
  await waitVisible('library');check(await ev("document.querySelector('#notice').textContent.includes('Mock')||document.querySelector('#notice').textContent.includes('simulado')"),'mock only');
  if(await ev("document.documentElement.lang==='es'"))await click('#lang');await click('#newGame');await waitVisible('creation');
  await ev("document.querySelector('#name').value='UI Smoke';const p=document.querySelector('#people');p.value='humans';p.dispatchEvent(new Event('change'));true");
+ await ev("for(const skill of ['persuasion','deception']){const n=document.querySelector('#createSkills input[value='+skill+']');n.click()}true");
+ check(await ev("document.querySelectorAll('#createSkills input:checked').length===2 && document.querySelector('#createSkills input[value=insight]').disabled"),'training picker capped at four total');
  check(await ev("document.querySelector('#createPortraitPanel').open"),'portrait explicitly offered at creation');
  await click('#createPortraitPrompt');check(await ev("document.querySelector('#createPortraitText').value.includes('UI Smoke')"),'portrait prompt uses character');
  await ev("(async()=>{const canvas=document.createElement('canvas');canvas.width=80;canvas.height=100;const ctx=canvas.getContext('2d');ctx.fillStyle='#335566';ctx.fillRect(0,0,80,100);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const dt=new DataTransfer();dt.items.add(new File([blob],'fixture.png',{type:'image/png'}));const input=document.querySelector('#createPortraitFile');input.files=dt.files;input.dispatchEvent(new Event('change'));return true})()");
@@ -60,7 +62,10 @@ try{
  check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.includes('Adventure begins')"),'initial checkpoint visible');
  check(await ev("document.querySelector('#deathModeLabel').textContent.length>0"),'death preference visible');
  check(await ev("document.querySelector('#lifeNotice').hidden && !document.querySelector('#freeForm').hidden"),'active adventure controls');
- await action('beat:oswin-ask');await action('move:sentinel-docks');await action('beat:satchel-search',true);
+ await action('beat:oswin-ask');
+ check(await ev("Array.from(document.querySelectorAll('#choices .choice-check')).some(n=>n.textContent.includes('Persuasion')&&n.textContent.includes('DC')&&n.textContent.includes('Proficiency +2'))"),'suggested action shows applicable check and proficiency');
+ check(await ev("Array.from(document.querySelectorAll('#choices .choice-check')).some(n=>n.textContent.includes('Deception'))"),'deception suggested in conversation');
+ await action('move:sentinel-docks');await action('beat:satchel-search',true);
  check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden && document.querySelector('#freeForm').hidden"),'check waits for player, no result or second action');
  check(await ev("document.querySelector('#rollButton').textContent==='Roll the dice' && !document.querySelector('#rollButton').disabled"),'roll button is ready');
  const beforeRollStory=await ev("document.querySelector('#story').textContent"),beforeRollBits=await ev("document.querySelector('#bits').textContent");
