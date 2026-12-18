@@ -1,8 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **Implemented — Nova (owner approved 17 Dec; CI pending):** fifth personality round adds ten bilingual profiles, total 49 reference-keyed portrayals. Branch `nova/solo-npc-personalities-4`, PR #73; existing encounter, party and contact rules unchanged.
+- **Implemented — Nova (owner approved 17 Dec; CI pending):** integrate reviewed rounds three through five, 49 bilingual reference-keyed NPC portrayals. PR #73 reconciled with scene-presence and grounded DM memory changes; no new encounters or permissions.
 
-- **Implemented — Nova (owner approved 17 Dec; CI pending):** reconcile third and fourth bilingual NPC portrayal rounds with latest scene-presence work; 39 reference-keyed profiles. PR #71 passed its original CI but conflicted with concurrent docs. Branch `nova/solo-npc-personalities-4`; no new encounters or permissions.
+- **Implemented — Nova (CI pending; owner request 17 Dec):** authoritative save-local DM memory of consequential outcomes plus relevance-aware action context. Branch `nova/solo-grounded-memory`.
 
 - **Implemented — Nova (CI pending; owner request 17 Dec):** save-local scene separation, explicit new conversational targets and actionable dialogue pacing. Branch `nova/solo-scene-presence`.
 

@@ -99,6 +99,27 @@ export function recallNpcMemory(memories, inCharacter='') {
     .filter(m=>m.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2).map(m=>m.text);
   return [...new Set([unique[0],...relevant,...unique])].slice(0,4);
 }
+// The GM's ledger is separate from model-written recaps and private NPC memories.
+export function recallOutcomes(outcomes, inCharacter='', lang='en', placeId=null, siteId=null){
+  const newest=[...(outcomes||[])].reverse(), query=memoryWords(inCharacter);
+  if(!newest.length)return [];
+  const relevant=newest.slice(1).map((f,i)=>({f,i,score:[...memoryWords(textOf(f.text,lang))].filter(w=>query.has(w)).length*4
+    +(f.placeId===placeId?1:0)+(siteId&&f.siteId===siteId&&f.placeId===placeId?1:0)}))
+    .filter(x=>x.score>=4).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2).map(x=>x.f);
+  const selected=[...new Set([newest[0],...relevant,...newest])].slice(0,4);
+  return selected.map(f=>({turn:f.turn,placeId:f.placeId,siteId:f.siteId,text:textOf(f.text,lang)}));
+}
+// Relevance ordering happens before the bounded list/prompt pack, without creating new actions.
+export function prioritizeActions(offered,{text='',lang='en',target=null,visit=null,questSteps=[],choiceId=null}={}){
+  const query=memoryWords(text);
+  return offered.filter(a=>a.available&&a.kind!=='drop').map((a,i)=>{
+    const words=memoryWords([textOf(a.label,lang),a.id.replace(/[:_-]/g,' '),...(a.keywords||[])].join(' '));
+    const match=[...query].filter(w=>words.has(w)).length;
+    const directed=target&&a.npc===target&&['talk','approach','contact'].includes(a.kind);
+    const route=visit?.siteId&&a.id==='move:'+visit.siteId;
+    return {a,i,score:(a.id===choiceId?100:0)+(a.id===visit?.handover?90:0)+(directed?45:0)+(route?40:0)+match*5+(questSteps.includes(a.id)?3:0)};
+  }).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.a);
+}
 export function informationIntent(text) {
   const t=folded(text);
   const seeking=/\b(?:look(?:ing)? (?:around|for)|search(?:ing)? for|find|where (?:can|could|is|are|do|would)|(?:see|check) (?:if|whether)|busc\w*|encontr\w*|observ\w*|mir\w* alrededor|(?:donde|adonde) (?:puedo|podria|hay|esta|est[a-z]+|se))\b/.test(t);
@@ -121,7 +142,10 @@ function separationTarget(text, people, focus, lang){
 function newAddressee(text){
   const t=folded(text).replace(/^[*\s]+/u,'');
   const m=t.match(/^(?:(?:i|then i)\s+)?(?:ask|approach|talk to|speak to|turn to|pregunto a|le pregunto a|me acerco a|hablo con|me dirijo a)\s+(?:(?:a|an|the|another|some|a different|un|una|al|el|la|otro|otra)\s+)([^.!?,;:*]+)/u);
-  return m?m[1].trim().split(/\s+(?:about|where|if|whether|for|how|what|who|por|sobre|si|donde|cuando|como|que)\b/u)[0].slice(0,80):null;
+  const target=m?m[1].trim().split(/\s+(?:about|where|if|whether|for|how|what|who|por|sobre|si|donde|cuando|como|que)\b/u)[0].slice(0,80):null;
+  // Asking a question, a favor, a price or the same person does not address a new NPC.
+  if(!target||/^(?:(?:next|same|another|follow-up|siguiente|misma|mismo|otra|otro)\s+)*(?:question|favor|favour|price|cost|time|name|way|details|pregunta|precio|hora|nombre|camino|detalles|same person|misma persona|mismo personaje)$/u.test(target))return null;
+  return target;
 }
 const isCommitment = a => a && (['buy','rest','travel','work','drop','recruit','dismiss','lodging'].includes(a.kind)||a.price!=null);
 const textOf = (v, lang) => (v && typeof v === 'object' ? v[lang] ?? v.en : v) ?? '';
@@ -611,6 +635,7 @@ export function createEngine({ world, scenarios = [] }) {
     const visit=visitNpc?{...namedVisit,...knownLocation(state,visitNpc),present:known.some(n=>n.id===visitNpc.id),lastKnown:visitNpc.status!=='present'&&visitNpc.status!=='companion'}:null;
     const focus = known.find(n => n.id === (addressed?.id || visit?.id || (other?roleTarget:state.history.focus)));
     const apart=(state.history.sceneApart||[]).map(id=>state.npcs[id]).filter(Boolean).map(n=>({id:n.id,name:textOf(n.name,lang)}));
+    const prioritized=prioritizeActions(offered,{text:input.inCharacter,lang,target:addressed?.id||visit?.id||roleTarget,visit,questSteps:quests.map(q=>q.next?.id).filter(Boolean),choiceId:action.choiceId});
     const last = state.history.lastExchange;
     const lastExchange = !other&&last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
     return {
@@ -634,11 +659,12 @@ export function createEngine({ world, scenarios = [] }) {
       quests,
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
-      affordances: offered.filter(a => a.available && a.kind !== 'drop').slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
+      affordances: prioritized.slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
       summary: state.history.summary,
+      confirmedOutcomes: recallOutcomes(state.history.outcomes,input.inCharacter,lang,loc.placeId,loc.siteId),
       action,
       allowed: { skills: Object.keys(SKILLS), dcs: [...DIFFICULTIES], modes: [...MODES], stakes: [...STAKES], soft: [...SOFT_EFFECTS], conditions: DRAFT.conditions.filter(c => c !== 'wounded') },
     };
@@ -673,6 +699,39 @@ export function createEngine({ world, scenarios = [] }) {
       discovered: after.discovered.filter(d => !before.discovered.some(x => x.ref === d.ref)).map(d => d.ref),
       status: after.status !== before.status ? after.status : null,
     };
+  }
+
+  // The ledger records actual committed changes, never a narrator's intent, summary or proposals.
+  // It is historical evidence, not a grant of NPC knowledge or a replacement for current state.
+  function confirmedOutcome(before,after,selected,check,turn,restoring){
+    const d=summarizeDelta(before,after);
+    const important=restoring||check||d.bits!==0||d.items.length||d.location||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
+      d.quests.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||['work','part','dismiss','approach','rest','recruit'].includes(selected?.kind);
+    if(!important)return null;
+    const sign=n=>n>0?'+'+n:String(n);
+    const describe=lang=>{
+      const es=lang==='es', parts=[];
+      if(restoring)return es?'Regreso al punto de control del turno '+before.checkpoint.turn+'. Los sucesos de la rama descartada ya no cuentan.':'Returned to checkpoint turn '+before.checkpoint.turn+'. Discarded-branch outcomes no longer count.';
+      if(selected)parts.push((es?'Acción resuelta: ':'Resolved action: ')+textOf(selected.label,lang).slice(0,120));
+      if(check)parts.push((es?'Prueba: ':'Check: ')+check.skill+' · '+(check.success?(es?'éxito':'success'):(es?'fallo':'failure')));
+      if(d.bits||selected?.kind==='work')parts.push((es?'Cambio real de dinero: ':'Actual coin change: ')+sign(d.bits)+(es?' Olas':' Bits'));
+      if(Object.hasOwn(d,'lodging')){
+        if(!d.lodging)parts.push(es?'La habitación dejó de estar disponible.':'Rental ended.');
+        else if(selected?.id==='lodging:rent')parts.push(es?'Habitación alquilada y pagada.':'Room rented and paid.');
+        else parts.push(es?(d.lodging.inside?'Dentro de la habitación alquilada.':'Fuera de la habitación alquilada.'):(d.lodging.inside?'Inside the rented room.':'Outside the rented room.'));
+      }
+      if(d.quests.length)parts.push(...d.quests.slice(0,3).map(q=>(es?'Misión: ':'Quest: ')+textOf(q.title,lang)+' · '+q.status+'/'+q.stage+(q.rewarded?(es?' · recompensada':' · rewarded'):'')));
+      if(d.items.length)parts.push((es?'Objetos: ':'Items: ')+d.items.slice(0,5).map(it=>sign(it.qty)+' '+textOf(it.name,lang)).join(', '));
+      if(d.met.length)parts.push((es?'Conociste a: ':'Met: ')+d.met.slice(0,4).map(n=>textOf(n.name,lang)).join(', '));
+      if(d.location){const place=world.entry(d.location.placeId),site=d.location.siteId?world.siteOf(d.location.placeId,d.location.siteId):null;parts.push((es?'Llegada: ':'Arrival: ')+textOf(place?.title,lang)+(site?' / '+textOf(site.name||site.label,lang):''));}
+      if(d.party!==null)parts.push((es?'Compañía: ':'Party: ')+(d.party.map(id=>textOf(after.npcs[id]?.name,lang)).join(', ')||(es?'ninguna':'none')));
+      if(d.health)parts.push((es?'Salud: ':'Health: ')+sign(d.health));
+      if(d.conditions.added.length||d.conditions.removed.length)parts.push((es?'Estados: ':'Conditions: ')+[...d.conditions.added.map(x=>'+'+x),...d.conditions.removed.map(x=>'-'+x)].join(', '));
+      if(d.status)parts.push((es?'Estado: ':'Status: ')+d.status);
+      if(selected?.kind==='work')parts.push((es?'Duración: ':'Duration: ')+d.minutes+' min');
+      return parts.join('; ').slice(0,LIMITS.outcomeText);
+    };
+    return {turn,placeId:after.location.placeId,siteId:after.location.siteId??null,text:{en:describe('en'),es:describe('es')}};
   }
 
   // ------------------------------------------------------------ a turn
@@ -852,7 +911,8 @@ export function createEngine({ world, scenarios = [] }) {
       next.preferences = normalizeNarrative(state.preferences);
       next.language = state.language;
       restoreContacts(next,state);
-      next.history = { ...structuredClone(state.history), restores: (state.history.restores || 0) + 1 };
+      const checkpointOutcomes=structuredClone(next.history.outcomes||[]);
+      next.history = { ...structuredClone(state.history), outcomes:checkpointOutcomes, restores: (state.history.restores || 0) + 1 };
     } else {
       next = structuredClone(state);
     }
@@ -999,6 +1059,10 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120));
     next.history.turns = turn;
+    if(!oocOnly){
+      const outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
+      if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
+    }
     next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
@@ -1067,3 +1131,4 @@ export function createEngine({ world, scenarios = [] }) {
 
   return { world, startable, createState, affordances, playTurn, playerView, contextFor, scenarioOf };
 }
+

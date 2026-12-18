@@ -1,12 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
-## 17 December 2026 — Solo RPG: fifth approved NPC portrayal round (Nova)
+## 17 December 2026 — Solo RPG: approved NPC portrayal rounds three through five (Nova)
 
-- Ten further owner-approved EN/ES behavioral profiles (Noel, Kiel Keyron, Ninthalarion, Caelan Caelius, Augustin Fell, Celestine Goldspire, Skitt Two-Bits, Odessa Braith, Sister Smoke and Zophiel). Total 49 canonical reference-keyed profiles. Character cues are not new encounters, combat or reward guarantees, access, romance, recruitment or private lore. Local Node regression passed for canonical IDs, actual identity modules, bilingual text lengths and prompt scope. PR #73 expanded; full CI and Worker rollout not yet verified.
+- Twenty-nine further owner-approved public-character EN/ES behavioral profiles, total 49. Includes Noel, Kiel Keyron, Ninthalarion, Caelan Caelius, Augustin Fell, Celestine Goldspire, Skitt Two-Bits, Odessa Braith, Sister Smoke and Zophiel. Mortimer Vanris currently has no independent named-person Atlas ID; never equate House Vanris with his identity. Existing scoped narrator/contact behavior preserved, no new encounters, relationships, rewards, access, private lore, billing or saves. PR #71's CI passed before documentation conflict; PR #73 reconciled with latest grounded DM memory and scene-presence work. Local Node checks passed against actual current narrator/identity modules and Atlas ID/category projection; full CI and Worker rollout pending.
 
-## 17 December 2026 — Solo RPG: approved NPC portrayal rounds three and four (Nova)
+## 17 December 2026 — Solo RPG grounded DM memory (Nova)
 
-- Reconciled prior reviewed third round and nine additional public-character EN/ES profiles with latest scene-presence changes. Total 39 reference-keyed profiles. Mortimer Vanris has no independent named-person Atlas ID in this branch; do not misidentify the entire House Vanris as Mortimer. Existing scoped narrator/contact behavior preserved; no new schedules, encounters, relationship permissions, rewards, billing or saves. Local Node regression passed against actual current narrator modules and Atlas ID/category projection. Third-round PR #71 previously passed CI but conflicts with concurrent docs; replacement branch preserves scene-presence work. Full CI and live Worker rollout pending.
+- Bounded bilingual save-local ledger (30 consequential turns), generated from committed engine effects, not AI summaries or user claims. Remembers check outcomes, actual money/item changes, quest progression, lodging, arrivals, encounters, and scene changes. Recent and relevant older facts are packed ahead of optional narrative recap; current state remains authoritative and NPCs do not gain omniscience. Checkpoint restore retains the checkpoint's ledger, with a restore marker; existing saves need no migration. Relevant legal actions rank before the 48-action context limit. Ordinary questions/favors no longer clear existing conversational focus. Existing model routing, API call count, budgets, canon and private player records unchanged. Regression tests added; syntax and prompt lengths checked, CI and rollout pending.
 
 ## 17 December 2026 — Solo RPG scene presence and pacing (Nova)
 
