@@ -259,7 +259,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     };
     const start=location(before.location),end=location(after.location);
     const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
-    const input=action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
+    const input=action.type==='direction'?{type:'direction',text:action.text}:action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
     const parsed=splitPlayerInput(input.type==='free'?input.text:'');
     const summary=after.history.recent.at(-1)?.summary||'';
     const names=[q.speaker?.name,...(q.speech||[]).map(x=>x.name)].flatMap(n=>[shown(n,'en'),shown(n,'es')]);
@@ -330,7 +330,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!terms.length)return [];
     const rows=(await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND base_version>=?
       AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
-      AND COALESCE(json_extract(response,'$.turn.action.kind'),'')!='ooc'
+      AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction')
       AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0
       AND json_extract(response,'$.turn.interlude') IS NULL
       AND ${participantSql}
@@ -357,7 +357,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         const q=r.turn,input=actualInput(r),j=r.journal,clock=q.clock;
         lines.push((marks.has(q.turn)?'★ ':'')+(es?'Turno ':'Turn ')+q.turn+(clock?.dayOfStory?' · '+(es?'Día ':'Day ')+clock.dayOfStory:'')+(j?.start?' · '+[shown(j.start.place,q.language),shown(j.start.site,q.language)].filter(Boolean).join(' / '):'')); 
         if(q.restored)lines.push((es?'Checkpoint restaurado: turno ':'Checkpoint restored: turn ')+q.restored.turn);
-        lines.push((es?'Tú: ':'You: ')+(input?.type==='free'?input.text:input?.label||shown(q.action?.label,q.language)||(es?'Texto original no registrado.':'Original input not recorded.')));
+        lines.push((input?.type==='direction'?(es?'Sugerencia privada al DM: ':'Private GM suggestion: '):(es?'Tú: ':'You: '))+(['free','direction'].includes(input?.type)?input.text:input?.label||shown(q.action?.label,q.language)||(es?'Texto original no registrado.':'Original input not recorded.')));
         lines.push('DM: '+q.narration);
         if(q.check)lines.push(q.check.skill+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?(es?'Éxito':'Success'):(es?'Fallo':'Failure')));
         if(q.delta?.bits&&!q.restored)lines.push((es?'Bolsa: ':'Purse: ')+(q.delta.bits>0?'+':'')+q.delta.bits+' Bits');
@@ -376,6 +376,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if (!a || typeof a !== 'object') return null;
     if (a.type === 'roll') return {type:'roll'};
     if (a.type === 'choice' && typeof a.choiceId === 'string' && a.choiceId.length <= 120) return { type: 'choice', choiceId: a.choiceId };
+    if (a.type === 'direction' && typeof a.text === 'string' && a.text.length <= 500) {const text=a.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim();return text?{type:'direction',text}:null;}
     if (a.type === 'free' && typeof a.text === 'string' && a.text.trim() && a.text.length <= MAX_ACTION_TEXT) return { type: 'free', text: a.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim() };
     return null;
   }

@@ -117,3 +117,7 @@
 .skill-options label{display:flex;align-items:center;gap:7px;margin:0;font-size:.9rem;min-width:0}
 .skill-options input{width:auto;accent-color:#d9b77b;flex:none}
 .hero-skills{display:grid;gap:5px}.hero-skills .stat{font-size:.9rem}
+
+/* Private GM direction stays secondary to the character action composer. */
+.director-panel{margin:.8rem 0 1rem;padding:.65rem .8rem;border:1px solid rgba(207,178,116,.28);border-radius:8px;background:rgba(13,35,39,.35)}
+.director-panel>summary{cursor:pointer;color:#d5ba84;font-weight:600;padding:.35rem 0}.director-panel form{margin-top:.6rem}.director-panel .muted{font-size:.9rem;margin:.2rem 0 .65rem}.director-presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .8rem}.director-presets button{font-size:.85rem;min-height:38px;padding:.45rem .65rem;white-space:normal;max-width:100%}.director-panel textarea{width:100%;box-sizing:border-box}.director-panel #directorSend{margin-top:.5rem}
