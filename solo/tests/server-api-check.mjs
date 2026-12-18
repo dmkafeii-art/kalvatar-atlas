@@ -3,7 +3,7 @@
 import { makeService, signIn, client, CHARACTER, rid, makeCounter, ORIGIN, engine } from './server-helpers.mjs';
 
 const counter = makeCounter(), ok = counter.assert;
-const ENV = { SOLO_USER_TURNS_PER_MINUTE: '1000', SOLO_USER_DAILY_TURNS: '1000' };
+const ENV = { SOLO_USER_TURNS_PER_MINUTE: '1000' };
 const shared = engine();
 const { db, service } = makeService({ env: ENV, sharedEngine: shared });
 const alice = signIn(db, { email: 'alice@example.test', name: 'Alice' });
@@ -142,7 +142,7 @@ const Z = client(lim.service, z.cookie);
 ok((await newSave(Z)).status === 201 && (await newSave(Z)).status === 201, 'two saves');
 ok((await newSave(Z)).body.error === 'save_limit', 'third save refused');
 
-// Rate limit and daily quota.
+// Minute rate limit stays; the legacy daily quota is no longer enforced.
 let clock = Date.parse('2026-12-14T15:00:10Z');
 const rl = makeService({ env: { SOLO_USER_TURNS_PER_MINUTE: '3', SOLO_USER_DAILY_TURNS: '5' }, now: () => clock });
 const y = signIn(rl.db, { email: 'y@example.test' });
@@ -155,8 +155,8 @@ ok(burst.slice(0, 3).every(r => r.status === 200) && burst[3].status === 429 && 
 clock += 61_000;
 ok((await yturn()).status === 200 && (await yturn()).status === 200, 'next minute allowed');
 clock += 61_000;
-const capped = await yturn();
-ok(capped.status === 429 && capped.body.error === 'daily_turns_exhausted', 'daily quota');
-ok((await Y.get('/api/solo/session')).body.quotas.turnsToday === 5, 'quota visible to the player');
+ok((await yturn()).status === 200, 'sixth same-day turn allowed despite legacy daily setting');
+const quota=(await Y.get('/api/solo/session')).body.quotas;
+ok(!('dailyTurns' in quota)&&!('turnsToday' in quota)&&'dailyMicro' in quota&&'monthlyMicro' in quota, 'money quotas remain; no daily turn meter');
 
 console.log(`${counter.count} API assertions passed`);
