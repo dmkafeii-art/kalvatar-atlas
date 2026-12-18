@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner approved 17 Dec):** integrate the third and fourth rounds of bilingual NPC portrayals without losing the scene-presence changes. Branch `nova/solo-npc-personalities-4`; preserve existing encounter, contact and narrator authority.
+
 - **Implemented — Nova (CI pending; owner request 17 Dec):** save-local scene separation, explicit new conversational targets and actionable dialogue pacing. Branch `nova/solo-scene-presence`.
 
 - **Implemented — Nova (owner approved 17 Dec; CI pending):** extend bilingual NPC portrayal registry from 12 to 20; Johann Faust is a jovial, gallant, roguish swashbuckler rather than a solemn knight. Branch `nova/solo-npc-personalities-2`; no new encounters or permissions.
