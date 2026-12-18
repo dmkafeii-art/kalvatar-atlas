@@ -50,14 +50,15 @@ export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now
     return await stmt(`SELECT ${personalCeiling('daily')} AS dailyMicro, ${personalCeiling('monthly')} AS monthlyMicro`, ...ceilingArgs(userId,'daily'), ...ceilingArgs(userId,'monthly')).first();
   }
 
-  // Keep the abuse-protection minute window only, for new turns and roll continuations alike.
-  // A legacy SOLO_USER_DAILY_TURNS setting is intentionally ignored.
-  async function admitTurn(userId) {
+  // Only the minute window can refuse admission. Retain daily counts as internal telemetry
+  // (roll continuations are not separate story turns); legacy daily quota settings are ignored.
+  async function admitTurn(userId,{continuation=false}={}) {
     const t = seconds(), minute = Math.floor(t / 60);
     const minuteKey = `turn-minute:${userId}:${minute}`;
     const upsert = 'INSERT INTO solo_rate (key, count, expires_at) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = count + 1 WHERE count < ?';
     const [, minuteRes] = await db.batch([stmt('DELETE FROM solo_rate WHERE expires_at <= ?', t), stmt(upsert, minuteKey, (minute + 2) * 60, limits.userTurnsPerMinute)]);
     if (!minuteRes.meta.changes) return { ok: false, code: 'rate_limited', retryAfter: (minute + 1) * 60 - t };
+    if(!continuation) await stmt('INSERT INTO solo_rate (key, count, expires_at) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = count + 1', `turn-day:${userId}:${day()}`,t+2*86400).run();
     return { ok: true };
   }
 
