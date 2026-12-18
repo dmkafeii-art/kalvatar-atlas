@@ -62,6 +62,7 @@
 - Both pages exist only in the Atlas, like the 35 listed below: carry them into the library before any library build.
 - **Later the same day (Kafeii's word):** Bramgard's surname is Saltanvil (ES Yunquesal), a dwarf. Cassius is Cassius Valgrand, a Silver serving a sentence at the night desk: bitter, apathetic, inexplicably loved, and confused by it (new section and rumor on `cassius`). The Thirty's open companies are filled, and Kafeii's Hunters now captain five of the Roll's companies.
   - `captain-bramgard` is built by the library, but its new facts and aliases were set straight in the Atlas: carry them too.
+- **Confirmed by Kafeii (18 December):** the Tally formula and its numbers, the company assignments in the Thirty, Bramgard as a dwarf, the 47 new companies and their captains, and the 846 living and 53 struck lines are all canon now. Thyberias, Godfrey, Balain and Uhmatu are men.
 - Cache: `entries.json?v=None`, `app.js?v=268`, `pack2.js?v=143`.
 
 ## 2026-12-15, Nova: Alpha 01.5.1 — mobile reading and choice confirmation
