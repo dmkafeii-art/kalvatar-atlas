@@ -5,6 +5,8 @@ import {DEFAULT_ATTRIBUTES,PROFESSIONS,BACKGROUNDS,DEATH_MODES,SEXES,ORIENTATION
 
 const $=id=>document.getElementById(id);
 const words={
+campaignJournal:['Diario de campaña','Campaign journal'],journalTranscript:['Transcripción','Adventure journal'],journalChronicle:['Crónica','Chronicle'],journalQuests:['Misiones','Quest log'],journalCharacters:['Personajes','Character history'],journalSearch:['Buscar texto o acontecimiento','Search text or event'],journalNPC:['Interlocutor','Speaker'],journalPlace:['Lugar','Location'],journalBookmarks:['Solo marcados','Bookmarks only'],journalFind:['Buscar','Search'],journalClear:['Limpiar','Clear'],journalTextExport:['Descargar diario (.txt)','Download journal (.txt)'],journalSaveExport:['Exportar partida (.json)','Export save (.json)'],
+
 adventureClass:['Clase de aventura (opcional)','Adventure class (optional)'],adventureLevel:['Nivel (1–20)','Level (1–20)'],adventureCapabilities:['Capacidades y entrenamiento','Capabilities and training'],adventureHint:['El DM usa tu experiencia y capacidades como contexto; no cambia tus atributos ni te concede equipo o poderes automáticamente.','Your GM uses experience and capabilities as context; this does not change attributes or automatically grant equipment or powers.'],editProfile:['Editar ficha e historia','Edit profile and backstory'],saveProfile:['Guardar ficha','Save profile'],
 suggestions:['Acciones sugeridas','Suggested actions'],portraitTitle:['Retrato del personaje (opcional)','Character portrait (optional)'],portraitHint:['Sube una ilustración o crea un prompt a partir de tu apariencia. El retrato se guarda solo en este navegador; no se envía al servidor ni consume IA.','Upload an illustration or create a prompt from your appearance. Your portrait is saved only in this browser; it is not uploaded to the server or charged to AI.'],portraitUpload:['Elegir imagen (JPG, PNG o WebP)','Choose image (JPG, PNG or WebP)'],portraitPrompt:['Crear prompt de retrato','Create portrait prompt'],portraitRemove:['Quitar retrato','Remove portrait'],
 localLife:['VIDA LOCAL','LOCAL LIFE'],saveSettings:['Guardar preferencias','Save preferences'],privateAlpha:['ALPHA PRIVADA · LIVING WORLD 01','PRIVATE ALPHA · LIVING WORLD 01'],welcome:['Tu historia comienza aquí.','Your story begins here.'],retry:['Reintentar','Retry'],reload:['Recargar partida','Reload save'],chronicles:['Tus crónicas','Your chronicles'],newGame:['Nueva partida','New game'],saves:['Partidas guardadas','Saved games'],origins:['ORÍGENES','ORIGINS'],who:['¿Quién eres?','Who are you?'],start:['Dónde comienza tu viaje','Where your journey begins'],startHint:['Goldwind es la primera apertura completa. Las demás ubicaciones llegarán tras su revisión.','Goldwind is the first complete opening. Other locations will follow after review.'],identity:['Identidad','Identity'],name:['Nombre','Name'],people:['Linaje del Atlas','Atlas ancestry'],ancestry:['Linaje personalizado','Custom ancestry'],homeland:['Tierra natal (opcional)','Homeland (optional)'],faith:['Fe (opcional)','Faith (optional)'],profession:['Profesión','Profession'],customProfession:['Tu profesión','Your profession'],background:['Trasfondo','Background'],customBackground:['Tu trasfondo','Your background'],attributes:['Atributos','Attributes'],allocation:['Distribuye +3, +2, +1, +1, 0 y −1 exactamente una vez cada uno.','Allocate +3, +2, +1, +1, 0 and −1 exactly once each.'],reset:['Restaurar','Reset'],details:['Tu historia','Your story'],sex:['Sexo del personaje','Character sex'],orientation:['Orientación (opcional)','Orientation (optional)'],appearance:['Apariencia','Appearance'],backstory:['Historia personal','Backstory'],goal:['Ambición personal','Personal ambition'],death:['Modo de derrota','Defeat mode'],deathHint:['Checkpoint restaura tu último punto seguro; Consecuencias te devuelve con 1 HP y agotamiento; Permadeath termina la historia.','Checkpoint restores your last safe point; Consequences brings you back at 1 HP and exhausted; Permadeath ends the story.'],begin:['Comenzar aventura','Begin adventure'],cancel:['Volver','Back'],whatDo:['¿QUÉ HACES?','WHAT DO YOU DO?'],free:['Escribe tu propia acción','Write your own action'],perform:['Actuar','Act'],pending:['Hay una acción sin confirmar. Reintenta el mismo turno o recarga para comprobar el estado.','An action is unconfirmed. Retry the same turn or reload to check the state.'],explore:['Explorar y otras acciones','Explore and other actions'],sheet:['FICHA DE PERSONAJE','CHARACTER SHEET'],health:['Salud','Health'],purse:['Bolsa','Purse'],party:['Compañeros','Companions'],inventory:['Inventario','Inventory'],quests:['Misiones','Quests'],peopleMet:['Personas conocidas','People met'],journal:['Diario','Journal'],older:['Cargar entradas anteriores','Load older entries'],standing:['Reputación','Faction standing'],export:['Exportar partida','Export save'],autoSave:['Guardado automático en el servidor tras cada turno confirmado.','Automatically saved on the server after each confirmed turn.']};
@@ -18,6 +20,7 @@ function readLanguage(){try{const p=localStorage.getItem(languageKey);if(p==='en
 let interfaceLang=readLanguage();
 function rememberLanguage(value){interfaceLang=value;try{localStorage.setItem(languageKey,value)}catch{}}
 let draftPortrait=null,currentPortrait=null,portraitJob=0,editingContact=null;
+let journalMode='transcript',journalQuery=null,journalRows=[],journalNext=null,journalBusy=false;
 let lang=interfaceLang,session=null,catalog=null,starts=[],saves=[],startId='goldwind',attributes={...DEFAULT_ATTRIBUTES},save=null,view=null,turns=[],nextPage=null,busy=false,pending=null,creationRequest=null,screen='gate',lastTurn=null,reloadRequired=false,selectedChoice=null;
 const tr=(es,en)=>lang==='es'?es:en, loc=v=>Array.isArray(v)?v[lang==='es'?0:1]:(typeof v==='object'&&v!==null?v[lang]??v.en??v.es??'':String(v??'')), t=k=>loc(words[k]), signed=n=>n>=0?'+'+n:String(n);
 const set=(id,value)=>{$(id).textContent=value??''};
@@ -100,7 +103,7 @@ function newGame(){if(busy)return;clearError();creationRequest=null;portraitJob+
 function characterInput(){const people=$('people').value;const origin={people:people||null,homeland:$('homeland').value||null,faith:$('faith').value||null};const ancestry=people?loc(catalog.peoples.find(p=>p.id===people)?.name):$('ancestry').value;const character=createCharacter({name:$('name').value,ancestry,sex:$('sex').value,orientation:$('orientation').value,appearance:$('appearance').value,profession:$('profession').value,customProfession:$('customProfession').value,background:$('background').value,customBackground:$('customBackground').value,bio:$('bio').value,goal:$('goal').value,adventure:readAdventure('createAdventure'),deathMode:$('deathMode').value,attributes});return {character,origin,startId,language:lang,preferences:$('createPreferences').preferenceValue()}}
 async function createSave(e){e.preventDefault();if(busy||!allocationStatus())return;clearError();let input;try{input=characterInput()}catch(err){error(err);return}const fingerprint=JSON.stringify(input);if(creationRequest&&creationRequest.fingerprint!==fingerprint){error(new Error(tr('La creación anterior no está confirmada. Vuelve a Mis partidas antes de cambiar los datos.','Previous creation is unconfirmed. Return to My saves before changing details.')));return}
  if(!creationRequest)creationRequest={fingerprint,body:{requestId:crypto.randomUUID(),...input}};busy=true;allocationStatus();try{const result=await api('saves','POST',creationRequest.body);creationRequest=null;const image=draftPortrait,kept=!image||storePortrait(result.save.id,image);applySave(result);if(!kept){currentPortrait=image;set('gamePortraitStatus',tr('No hay espacio para guardar el retrato en este navegador.','No space to save the portrait in this browser.'))}draftPortrait=null;show('game');renderGame();}catch(err){if(err.status>=400&&err.status<500&&err.status!==429)creationRequest=null;error(err)}finally{busy=false;allocationStatus();if(screen==='game')renderGame()}}
-function applySave(result){$('profileEditor').hidden=true;set('profileStatus','');resetConnectionForm();$('connectionsPanel').open=false;set('contactStatus','');$('playtestConsent').checked=false;$('gamePreferencesPanel').open=false;$('gamePreferences').preferenceValue=null;set('preferencesStatus','');selectedChoice=null;save=result.save;view=result.view;lang=view.language==='es'?'es':'en';portraitJob++;currentPortrait=loadPortrait(save.id);$('gamePortraitPanel').open=false;$('gamePortraitFile').value='';$('gamePortraitText').hidden=true;set('gamePortraitStatus','');$('localLife').open=false;$('languageStatus').hidden=true;pending=null;reloadRequired=false;turns=[];nextPage=null;lastTurn=null;translate()}
+function applySave(result){resetJournal();$('journalPanel').open=false;$('profileEditor').hidden=true;set('profileStatus','');resetConnectionForm();$('connectionsPanel').open=false;set('contactStatus','');$('playtestConsent').checked=false;$('gamePreferencesPanel').open=false;$('gamePreferences').preferenceValue=null;set('preferencesStatus','');selectedChoice=null;save=result.save;view=result.view;lang=view.language==='es'?'es':'en';portraitJob++;currentPortrait=loadPortrait(save.id);$('gamePortraitPanel').open=false;$('gamePortraitFile').value='';$('gamePortraitText').hidden=true;set('gamePortraitStatus','');$('localLife').open=false;$('languageStatus').hidden=true;pending=null;reloadRequired=false;turns=[];nextPage=null;lastTurn=null;translate()}
 async function openSave(id){if(busy)return;busy=true;clearError();try{applySave(await api('saves/'+id));show('game');await loadHistory(true)}catch(e){error(e)}finally{busy=false;if(view&&screen==='game')renderGame()}}
 function clockText(c){if(!c)return '';const month=c.month===null?tr('Días Quietos','Still Days'):loc(catalog?.calendar.months?.[c.month]?.name);const ti=c.time||{};let time='';if(ti.phase==='day'){const bells=[null,tr('Primera campana','First bell'),tr('Segunda campana','Second bell'),tr('Tercera campana','Third bell'),tr('Campana del mediodía','Noon bell'),tr('Quinta campana','Fifth bell'),tr('Sexta campana','Sixth bell')];time=(ti.half?tr('Media después de ','Half after '):'')+(bells[ti.bell]||'')}else if(ti.phase==='night'){const w={lamp:['Guardia de la lámpara','Lamp watch'],deep:['Guardia profunda','Deep watch'],grey:['Guardia gris','Grey watch']};time=ti.hour===18&&ti.minute===0?tr('Campana del atardecer','Evening bell'):loc(w[ti.watch])+' · '+tr('Vaso ','Glass ')+ti.glass}return c.day+' '+month+' · '+c.year+' EC · '+time}
 function checkpointText(cp){if(!cp)return '';const where=loc(starts.find(x=>x.id===cp.placeId)?.name||cp.placeId||'');return [loc(checkpointReasons[cp.reason]||cp.reason),where,cp.turn!=null?tr('Turno ','Turn ')+cp.turn:''].filter(Boolean).join(' · ')}
@@ -182,13 +185,13 @@ function renderGame(){if(!view||!save)return;const v=view;const actual=v.languag
  $('localDestinations').replaceChildren();if(nearby.length){$('localDestinations').append(el('p',tr('Lugares de interés','Places of interest'),'muted'));const links=el('div',null,'local-activities');for(const a of nearby)links.append(choiceButton(loc(a.label),a.id,locked||!a.available,'local-action'));$('localDestinations').append(links)}
  $('localPeople').replaceChildren();for(const n of localPeople){const card=el('div',null,'local-person'),url=asset(n.image);if(url){const img=el('img');img.src=url;img.alt=loc(n.name);img.loading='lazy';card.append(img)}const info=el('div');info.append(el('strong',loc(n.name)),el('p',loc(n.role),'muted'));const a=(v.actions||[]).find(a=>a.id===(n.met?'talk:':'meet:')+n.id);if(a)info.append(choiceButton(tr(n.met?'Hablar':'Presentarte',n.met?'Talk':'Introduce yourself'),a.id,locked||!a.available,'local-action'));card.append(info);$('localPeople').append(card)}
  $('choices').replaceChildren();for(const a of (lastTurn?.choices||v.choices||[]).filter(a=>(v.actions||[]).some(x=>x.id===a.id&&x.available))){const canonical=v.actions.find(x=>x.id===a.id);const b=choiceButton(loc(canonical.label),a.id,locked,a.id==='restore'?'primary':'');$('choices').append(b)}
- set('playtestTitle',tr('Ayudar a mejorar el DM','Help improve the GM'));set('playtestConsentLabel',tr('Guardar diagnóstico de mis próximos turnos','Record diagnostics for my next turns'));set('playtestHint',tr('Opcional. Guarda tu texto, interpretación y consumo en tu partida privada. Exporta y comparte el archivo solo si quieres. Desmarcar detiene nuevos registros; los anteriores permanecen en la partida.','Optional. Saves your input, interpretation and usage in your private save. Export and share the file only if you choose. Unchecking stops new records; earlier records remain in the save.'));$('playtestConsent').disabled=busy||!!pending;
+ set('playtestTitle',tr('Ayudar a mejorar el DM','Help improve the GM'));set('playtestConsentLabel',tr('Guardar diagnóstico de mis próximos turnos','Record diagnostics for my next turns'));set('playtestHint',tr('El diario privado guarda tus acciones y las respuestas del DM. Activa esta opción solo si deseas guardar además la interpretación y el consumo de IA para diagnóstico.','Your private journal saves your actions and the GM’s replies. Enable this only to additionally record model interpretation and usage for diagnostics.'));$('playtestConsent').disabled=busy||!!pending;
  $('freeForm').hidden=defeated||ended||!!waitingRoll;$('freeText').disabled=locked||defeated;$('perform').disabled=locked||defeated;$('pending').hidden=!pending||busy;$('retryTurn').disabled=busy||reloadRequired;$('reloadTurn').disabled=busy;$('home').disabled=busy||!!pending;$('lang').disabled=busy||!!pending||!!waitingRoll;
  const groups=$('actionGroups');groups.replaceChildren();for(const [kind,label] of Object.entries(groupLabels)){const all=(v.actions||[]).filter(a=>a.kind===kind);if(!all.length)continue;const d=el('details');d.append(el('summary',loc(label)+' · '+all.length));for(const a of all){const b=choiceButton(loc(a.label),a.id,locked||!a.available,'action-row');if(a.reason){const reasons={bonus_limit:['Límite de bonificación diaria','Daily bonus limit'],worked_today:['Límite de trabajo o paga diaria','Daily work or wage limit'],work_hours:['La tarea debe terminar antes de las 18:00','Task must finish by 18:00'],too_exhausted:['Necesitas descansar','You need rest'],purse_full:['Bolsa llena','Purse full'],party_full:['Grupo completo','Party full'],not_enough_trust:['Falta confianza','Not enough trust'],purse:['Fondos insuficientes','Insufficient funds'],graveday:['No se zarpa en Graveday','No sailing on Graveday']};b.append(el('small',loc(reasons[a.reason]||a.reason)))}if(a.check)b.append(el('small',loc(SKILLS[a.check.skill]?.label||a.check.skill)+' · DC '+a.check.dc));d.append(b)}groups.append(d)}
  const stats=$('heroStats');stats.replaceChildren();for(const key of ATTRIBUTES){const item=el('div',null,'stat');item.append(el('span',loc(labels[key])),el('strong',signed(c.attributes[key])));stats.append(item)}
  const npc=n=>{const row=line(loc(n?.name),loc(n?.role)+' · '+tr('Confianza ','Trust ')+(n?.relationship?.trust??0)+' · '+tr('Respeto ','Respect ')+(n?.relationship?.respect??0)+' · '+tr('Afecto ','Affection ')+(n?.relationship?.affection??0));if(n?.memory?.length){const d=el('details');d.append(el('summary',tr('Recuerdos','Memories')));for(const m of n.memory.slice(-5).reverse())d.append(el('p',m.text,'muted'));row.append(d)}return row};
  textList('party',(v.party?.companions||[]).map(id=>npc(v.npcs[id])));textList('npcs',Object.values(v.npcs||{}).map(npc));set('preferencesShortcut',tr('Session Zero','Session Zero'));$('preferencesShortcut').disabled=busy||!!pending||!!waitingRoll;$('savePreferences').disabled=busy||!!pending||!!waitingRoll;set('inventoryShortcut',tr('Inventario','Inventory')+' · '+(v.inventory||[]).reduce((n,i)=>n+i.qty,0));textList('inventory',(v.inventory||[]).map(i=>{const row=line(loc(i.name),'×'+i.qty);const drop=(v.actions||[]).find(a=>a.id==='drop:'+i.id&&a.available);if(drop)row.append(choiceButton(tr('Desechar uno','Discard one'),drop.id,locked,'discard-button'));return row}),tr('Tu bolsa está vacía.','Your pack is empty.'));textList('quests',Object.values(v.quests||{}).map(q=>line(loc(q.title),loc(statusLabels[q.status]||q.status))));textList('factions',Object.entries(v.factions||{}).map(([id,f])=>line(loc(catalog.factions.find(x=>x.id===id)?.name||id),signed(f.standing))));
- renderConnections(locked||defeated);renderJournal();$('export').href='/api/solo/saves/'+save.id+'/export';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
+ renderConnections(locked||defeated);renderJournal();$('export').href='/api/solo/saves/'+save.id+'/export';$('journalExport').href=$('export').href;$('exportText').href=$('export').href+'?format=text';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
 }
 const connectionKinds={friend:['Amistad','Friend'],family:['Familiar','Family'],mentor:['Mentor','Mentor'],rival:['Rival','Rival'],partner:['Vínculo romántico','Romantic connection'],other:['Otro vínculo','Other connection']};
 function resetConnectionForm(){editingContact=null;$('contactForm').hidden=true;$('contactName').value='';$('contactKind').value='other';$('contactRole').value='';$('contactNotes').value='';$('contactLead').value=''}
@@ -225,8 +228,120 @@ $('contactForm').onsubmit=async e=>{
  busy=true;clearError();renderGame();
  try{const r=await api('saves/'+save.id+'/contacts','POST',{expectedVersion:save.version,contact});save=r.save;view=r.view;selectedChoice=null;resetConnectionForm();set('contactStatus',tr('Conexión guardada. Puedes buscarla cuando estés en su última población conocida.','Connection saved. You can search when in their last known town.'))}catch(err){set('contactStatus',err.code==='invalid_contact'?tr('Revisa los datos. No puedes duplicar personas ni sustituir un NPC oficial con horario propio.','Check the details. Duplicate contacts and already scheduled Atlas NPCs are not supported.'):tr('No se pudo guardar. Recarga tu partida si ha cambiado.','Could not save. Reload your save if it has changed.'));error(err)}finally{busy=false;renderGame()}
 };
-function renderJournal(){textList('journal',turns.map(x=>{const q=x.turn||x;return line((q.restored?tr('Retorno al checkpoint · ','Checkpoint restored · '):'')+(q.action?.kind==='ooc'?tr('Fuera de personaje · ','Out of character · ')+q.turn:loc(q.action?.label)||tr('Turno ','Turn ')+q.turn),[...(x.playtest?.input?.type==='free'?[tr('Tú: ','You: ')+x.playtest.input.text]:[]),q.narration||q.summary||'',...(!q.restored&&q.delta?.bits?[tr('Bolsa: ','Purse: ')+(q.delta.bits>0?'+':'−')+Math.abs(q.delta.bits)+' '+tr('Olas','Bits')]:[]),...(q.interlude&&view?.preferences?.romance==='private'?[q.interlude,q.aftermath]:[])].filter(Boolean).join('\n\n'))}));$('older').hidden=nextPage===null;$('older').disabled=busy}
-async function loadHistory(reset=false){if(reset){turns=[];nextPage=null}const q=reset?'':'&before='+encodeURIComponent(nextPage);const data=await api('saves/'+save.id+'/turns?limit=20'+q);turns.push(...(data.turns||[]));nextPage=data.next??null;if(reset&&turns.length)lastTurn=turns[0].turn}
+function resetJournal(){
+ journalMode='transcript';journalQuery=null;journalRows=[];journalNext=null;journalBusy=false;
+ $('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;
+}
+const journalModes={transcript:'journalTranscript',chronicle:'journalChronicle',quests:'journalQuests',characters:'journalCharacters'};
+function journalInput(r){return r.journal?.input||r.playtest?.input||null}
+function journalLocation(r){const j=r.journal?.start;return j?[loc(j.place),loc(j.site)].filter(Boolean).join(' / '):r.turn?.delta?.location?.placeId?loc(starts.find(x=>x.id===r.turn.delta.location.placeId)?.name||r.turn.delta.location.placeId):''}
+function journalDay(q){return q.clock?.dayOfStory!=null?tr('Día ','Day ')+q.clock.dayOfStory:'—'}
+function journalTextFor(r){
+ const q=r.turn||r,i=journalInput(r);
+ if(i?.type==='free')return i.text;
+ if(i?.type==='choice')return i.label||loc(q.action?.label)||i.choiceId;
+ if(q.action?.id&&q.action?.kind!=='free'&&q.action?.kind!=='ooc')return tr('Acción registrada: ','Recorded action: ')+(loc(q.action.label)||q.action.id)+'. '+tr('Texto original no guardado.','Original input not recorded.');
+ return tr('El mensaje original no se guardó.','Original input was not recorded.');
+}
+function journalFilterOptions(){
+ const people=new Map(Object.values(view?.npcs||{}).map(n=>[n.id,n.name]));
+ for(const r of [...turns,...journalRows])for(const n of [r.turn?.speaker,...(r.turn?.speech||[])])if(n?.id&&n.name)people.set(n.id,n.name);
+ const npcs=[...people].sort((a,b)=>loc(a[1]).localeCompare(loc(b[1])));
+ const places=new Map(starts.map(s=>[s.id,s.name]));
+ if(view?.place?.id)places.set(view.place.id,view.place.name);
+ for(const r of [...turns,...journalRows])for(const j of [r.journal?.start,r.journal?.end])if(j?.placeId)places.set(j.placeId,j.place);
+ const currentNpc=$('journalNpc').value,currentPlace=$('journalPlace').value;
+ fill('journalNpc',npcs,tr('Todos','All speakers'));fill('journalPlace',[...places],tr('Todos','All locations'));
+ if(currentNpc&&!npcs.some(n=>n[0]===currentNpc)){$('journalNpc').value=''}
+ if(currentPlace&&places.has(currentPlace))$('journalPlace').value=currentPlace;
+}
+function journalCard(r,chronicle){
+ const q=r.turn||r,marks=new Set(view?.history?.bookmarks||[]),marked=marks.has(q.turn);
+ const card=el('article',null,'journal-entry'),head=el('div',null,'journal-entry-head');
+ head.append(el('strong',tr('Turno ','Turn ')+q.turn+' · '+(q.clock?clockText(q.clock):journalDay(q))),btn(marked?'★':'☆',()=>toggleBookmark(q.turn,!marked),busy||journalBusy||!!pending||!!view.pendingCheck,'journal-star'));
+ head.lastChild.setAttribute('aria-label',marked?tr('Quitar marcador','Remove bookmark'):tr('Marcar escena','Bookmark scene'));head.lastChild.setAttribute('aria-pressed',String(marked));card.append(head);
+ const location=journalLocation(r);if(location)card.append(el('p',location,'journal-place'));
+ if(q.restored)card.append(el('p',tr('Checkpoint restaurado · turno ','Checkpoint restored · turn ')+q.restored.turn,'journal-note'));
+ if(q.action?.kind==='ooc')card.append(el('p',tr('Fuera de personaje','Out of character'),'journal-note'));
+ if(chronicle){
+   const summary=r.journal?.summary||q.summary||q.narration||'';
+   card.append(el('p',summary.length>320?summary.slice(0,317)+'…':summary,'journal-prose'));
+ }else{
+   const player=el('div',null,'journal-player');player.append(el('small',tr('Tú','You')),el('p',journalTextFor(r),'journal-prose'));card.append(player);
+   const dm=el('div',null,'journal-dm');dm.append(el('small',q.speaker?.name?'DM · '+loc(q.speaker.name):'DM'),el('p',q.narration||q.summary||'','journal-prose'));card.append(dm);
+   if(q.interlude&&view?.preferences?.romance==='private')card.append(el('p',[q.interlude,q.aftermath].filter(Boolean).join('\n'),'journal-prose'));
+ }
+ const events=[];if(q.check)events.push(loc(SKILLS[q.check.skill]?.label||q.check.skill)+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?tr('Éxito','Success'):tr('Fallo','Failure')));
+ if(q.delta?.bits&&!q.restored)events.push(tr('Bolsa: ','Purse: ')+signed(q.delta.bits)+' '+tr('Olas','Bits'));
+ for(const it of (q.delta?.items||[]))events.push(signed(it.qty)+' '+loc(it.name));
+ if(events.length)card.append(el('p',events.join(' · '),'journal-events'));
+ return card;
+}
+function renderJournal(){
+ if(!view||!save)return;
+ for(const [mode,id] of Object.entries(journalModes)){$(id).setAttribute('aria-pressed',String(mode===journalMode));$(id).disabled=journalBusy}
+ const reading=journalMode==='transcript'||journalMode==='chronicle';
+ $('journalFilters').hidden=!reading;
+ $('older').hidden=!reading||(journalQuery?journalNext:nextPage)===null;$('older').disabled=busy||journalBusy;
+ if(!reading){
+  if(journalMode==='quests'){
+   set('journalHint',tr('Estado actual y pasos registrados de cada misión.','Current status and recorded quest steps.'));
+   textList('journal',Object.values(view.quests||{}).map(q=>{
+     const card=el('article',null,'journal-entry');card.append(el('strong',loc(q.title)),el('p',loc(statusLabels[q.status]||q.status),'journal-place'));
+     const giver=view.questGivers?.[q.id];if(giver)card.append(el('p',tr('Encargo de: ','Given by: ')+loc(giver.name),'muted'));
+     for(const item of (q.log||[]).slice().reverse())card.append(el('p',tr('Turno ','Turn ')+item.turn+' · '+loc(statusLabels[item.status]||item.status)+(item.stage?' · '+item.stage.replace(/[-_]/g,' '):''),'journal-events'));
+     return card;
+   }));
+  }else{
+   set('journalHint',tr('Personas conocidas, vínculos y recuerdos que el juego conserva.','People you have met, relationships and remembered events.'));
+   textList('journal',Object.values(view.npcs||{}).map(n=>{
+     const card=el('article',null,'journal-entry');card.append(el('strong',loc(n.name)),el('p',loc(n.role),'journal-place'));
+     card.append(el('p',tr('Confianza ','Trust ')+(n.relationship?.trust||0)+' · '+tr('Respeto ','Respect ')+(n.relationship?.respect||0)+' · '+tr('Afecto ','Affection ')+(n.relationship?.affection||0),'journal-events'));
+     for(const m of (n.memory||[]).slice().reverse())card.append(el('p',m.text,'journal-prose'));
+     card.append(btn(tr('Ver conversaciones','Read conversations'),()=>{journalMode='transcript';journalFilterOptions();$('journalText').value='';$('journalPlace').value='';$('journalMarked').checked=false;$('journalNpc').value=n.id;searchJournal()},busy||journalBusy,'journal-conversations'));
+     return card;
+   }));
+  }
+  return;
+ }
+ const rows=journalQuery?journalRows:turns,chronicle=journalMode==='chronicle';
+ journalFilterOptions();
+ set('journalHint',chronicle?tr('Recapitulaciones guardadas del DM (o extractos de turnos antiguos), de lo más reciente a lo más antiguo.','Saved GM recaps (or excerpts from older turns), newest first.'):tr('Turnos confirmados, de lo más reciente a lo más antiguo. El diario es privado de esta partida.','Committed turns, newest first. This journal is private to your save.'));
+ const entries=[];let prev='';
+ for(const r of rows){
+   const q=r.turn||r,key=journalDay(q)+' · '+journalLocation(r);
+   if(key!==prev){entries.push(el('h3',key.replace(/ · $/,''),'journal-day'));prev=key}
+   entries.push(journalCard(r,chronicle));
+ }
+ textList('journal',entries,journalQuery?tr('No hay coincidencias.','No matching turns.'):tr('Tu aventura aún no tiene turnos guardados.','Your adventure has no saved turns yet.'));
+}
+async function loadHistory(reset=false){
+ if(reset){turns=[];nextPage=null}
+ const q=reset?'':'&before='+encodeURIComponent(nextPage),data=await api('saves/'+save.id+'/turns?limit=20'+q);
+ turns.push(...(data.turns||[]));nextPage=data.next??null;if(reset&&turns.length)lastTurn=turns[0].turn;
+}
+async function searchJournal(more=false){
+ if(journalBusy||busy||!save)return;
+ const id=save.id;
+ if(!more){
+   const query=new URLSearchParams();
+   if($('journalText').value.trim())query.set('search',$('journalText').value.trim());
+   if($('journalNpc').value)query.set('npc',$('journalNpc').value);
+   if($('journalPlace').value)query.set('place',$('journalPlace').value);
+   if($('journalMarked').checked)query.set('marked','1');
+   journalQuery=query.toString()||null;journalRows=[];journalNext=null;
+ }
+ if(!journalQuery){renderJournal();return}
+ journalBusy=true;$('older').disabled=true;
+ try{const data=await api('saves/'+id+'/turns?limit=20&'+journalQuery+(more&&journalNext!=null?'&before='+encodeURIComponent(journalNext):''));if(save?.id!==id)return;journalRows.push(...(data.turns||[]));journalNext=data.next??null}
+ catch(e){error(e)}finally{if(save?.id===id){journalBusy=false;renderJournal()}}
+}
+async function toggleBookmark(turn,marked){
+ if(busy||journalBusy||pending||!save||view?.pendingCheck)return;
+ busy=true;renderGame();
+ try{const r=await api('saves/'+save.id+'/bookmarks','POST',{expectedVersion:save.version,turn,marked});save=r.save;view=r.view;if(!marked&&journalQuery&&new URLSearchParams(journalQuery).get('marked')==='1')journalRows=journalRows.filter(x=>(x.turn||x).turn!==turn)}
+ catch(e){error(e)}finally{busy=false;renderGame()}
+}
 async function act(action){if(busy||pending||!save||Boolean(view?.pendingCheck)!==(action.type==='roll'))return;selectedChoice=null;reloadRequired=false;pending={turnId:crypto.randomUUID(),expectedVersion:save.version,action,interactiveChecks:true,...($('playtestConsent').checked?{diagnostics:true}:{})};await sendTurn()}
 async function sendTurn(){if(busy||!pending||!save||reloadRequired)return;busy=true;clearError();renderGame();let advanced=false;scrollStory();try{const rollRequest=pending.action.type==='roll';const r=await api('saves/'+save.id+'/turns','POST',pending);if(rollRequest&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,450));save.version=r.currentVersion??r.version;view=r.view;if(r.turn)lastTurn=r.turn;if(r.quotas){session.quotas=r.quotas;renderBudget()}pending=null;$('freeText').value='';$('localLife').open=false;advanced=true;
  // Pending checks do not advance the journal; the original scene remains until Roll.
@@ -234,6 +349,7 @@ async function sendTurn(){if(busy||!pending||!save||reloadRequired)return;busy=t
  // The committed response already contains the turn. Only reconcile history on a replay.
  if(r.replayed){try{await loadHistory(true)}catch(err){error(err);turns=[r,...turns.filter(t=>t.version!==r.version)]}}
  else{turns=[r,...turns.filter(t=>t.version!==r.version)];if(turns.length>50){turns=turns.slice(0,50);nextPage=turns.at(-1).version-1}}
+ if(journalQuery){journalQuery=null;journalRows=[];journalNext=null;$('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false}
  }catch(err){error(err);if(err.status===429&&['user_budget_exhausted','global_budget_exhausted'].includes(err.code)){pending=null}else if(err.status===409&&['stale_version','turn_id_reused','save_ended','checkpoint_invalid','roll_required','no_pending_roll','pending_check_invalid'].includes(err.code)){reloadRequired=true}else if(err.status>=400&&err.status<500&&err.status!==409&&err.status!==429){pending=null}}finally{busy=false;renderGame();if(advanced){const story=$('story');story.classList.remove('story-arrival');void story.offsetWidth;story.classList.add('story-arrival');scrollStory()}}}
 $('rollButton').onclick=()=>act({type:'roll'});
 async function reloadCurrent(){if(busy||!save)return;const id=save.id;await openSave(id)}
@@ -312,7 +428,12 @@ $('adminOpen').onclick=loadAdmin;$('inviteForm').onsubmit=e=>{e.preventDefault()
 $('reconnect').onclick=boot;$('newGame').onclick=newGame;$('home').onclick=()=>{if(!busy&&!pending){$('lang').disabled=false;library()}};$('cancel').onclick=library;$('createForm').onsubmit=createSave;$('reset').onclick=()=>{attributes={...DEFAULT_ATTRIBUTES};drawStats()};
 for(const id of ['people','profession','background'])$(id).onchange=professionChange;
 $('freeForm').onsubmit=e=>{e.preventDefault();const text=$('freeText').value.trim();if(text)act({type:'free',text})};$('retryTurn').onclick=sendTurn;$('reloadTurn').onclick=reloadCurrent;
-$('older').onclick=async()=>{if(busy||nextPage===null)return;busy=true;try{await loadHistory();renderJournal()}catch(e){error(e)}finally{busy=false;renderJournal()}};
+$('journalShortcut').onclick=()=>{$('journalPanel').open=true;renderJournal();$('journalPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
+for(const [mode,id] of Object.entries(journalModes))$(id).onclick=()=>{journalMode=mode;renderJournal()};
+$('journalFilters').onsubmit=e=>{e.preventDefault();searchJournal()};
+$('journalClear').onclick=()=>{$('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;searchJournal()};
+$('older').onclick=async()=>{if(journalQuery){if(journalNext!==null)await searchJournal(true);return}if(busy||nextPage===null)return;busy=true;try{await loadHistory();renderJournal()}catch(e){error(e)}finally{busy=false;renderJournal()}};
 $('logout').onclick=async e=>{e.preventDefault();if(busy||pending)return;const path=safeAuth(session?.links?.signOut);if(!path)return;try{await fetch(path,{method:'POST',credentials:'same-origin',cache:'no-store'});location.assign('/')}catch(err){error(err)}};
 translate();boot();
+
 
