@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (CI pending, owner report 18 Dec):** resolve explicit typed changing of clothes in mixed dialogue and room rental/return/exit sequences; preserve owned outfit, room and economy authority. Branch `nova/solo-typed-outfit-continuity`.
+
 - **Implemented — Nova (CI pending, owner request 18 Dec):** separate private director suggestions from character actions, with scene pacing and agency safeguards. Branch `nova/solo-story-direction`.
 
 - **Implemented — Nova (CI pending, owner request 18 Dec):** contextual optional social checks, visible skill/DC/bonus on suggested actions, editable elective skill training and difficulty guidance. Branch `nova/solo-social-skills`; preserve existing saves and engine-owned rolls.

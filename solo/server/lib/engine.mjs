@@ -236,6 +236,62 @@ export function createEngine({ world, scenarios = [] }) {
   }
   const dryOutfits=state=>{const o=outfitState(state);return state.inventory.filter(i=>fullOutfit(i)&&itemKey(i)!==o.worn&&!o.wet.includes(itemKey(i)))};
   const productName=name=>folded(name).replace(/\s*\([^)]*\)/g,'').replace(/^(?:a |an |the |un |una |el |la |los |las )/,'').trim();
+  // An explicit clothes change may coexist with dialogue and one room action. Keep this
+  // deterministic: only owned complete dry outfits, one existing rental action, no model effects.
+  // Quoted speech, questions, conditional plans and mere mentions do not authorize a change.
+  function typedOutfitSequence(state,offered,text){
+    const clauses=folded(text).replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu,' * ').split(/[*;!.\n]+/u)
+      .map(x=>x.trim().replace(/^¡/u,'')).filter(x=>x&&!/[?¿]/u.test(x));
+    const spanishChange=/^(?:(?:yo )?(?:me cambio|me voy a cambiar|voy a cambiarme|quiero cambiarme|quiero ir a cambiarme|me pongo|me visto)|(?:irme a cambiar(?:me)?|ir a cambiar(?:me)?|cambiarme))(?:\s+(?:de ropa|(?:con|la|mi|una|el|un|mis|los|las|en)\s+.+|ropa(?:\s+.+)?))?$/u;
+    const englishChange=/^(?:(?:i (?:want to |will |am going to |go to )?|i'll )?(?:change (?:clothes|(?:into|to) .+|my clothes)|put on .+|wear .+))$/u;
+    const roomRent=/^(?:(?:i (?:want to |would like to |will |go to |want to go (?:and|to) )?|i'll |quiero (?:ir a )?|quisiera |voy a )?)(?:rent|book|reserve|alquilo|alquilar|reservo|reservar|separo|separar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?\s+(?:and (?:then |go (?:and|to) )?|to |y |e |he |para )(.+)$/u;
+    const roomReturn=/^(?:(?:i (?:want to |will )?|i'll |quiero |voy a )?)(?:return to|go back to|go to|head back to|regreso a|regresar a|vuelvo a|volver a|voy a)\s+(?:my (?:rented )?room|mi cuarto(?: alquilado)?|mi habitacion(?: alquilada)?)\s+(?:and (?:then )?|to |y |e |para )(.+)$/u;
+    const exit=/^(?:i (?:come|go|walk|head) (?:back )?downstairs|i (?:leave|step out of) (?:my|the) room|bajo\b|desciendo\b|salgo (?:de (?:mi|el) cuarto|de (?:mi|la) habitacion))/u;
+    const wearing=/\b(?:(?:with|in|wearing|dressed in) (?:my |the )?(?:new|fresh|dry) (?:clothes|clothing|outfit)|(?:con|vestid[oa] con|llevando) (?:mi |la |un |una )?(?:ropa (?:nueva|seca|limpia)|conjunto (?:nuevo|seco|limpio)))\b/u;
+    const directWearing=/^(?:i (?:am (?:now )?wearing|put on)|i'm (?:now )?wearing|(?:ya )?(?:llevo|estoy vestid[oa] con|tengo puesta))\s+(?:my |the |mi |la )?(?:new clothes|fresh clothes|dry clothes|new outfit|dry outfit|ropa nueva|ropa seca|ropa limpia|conjunto nuevo|conjunto seco)$/u;
+    const allowedChange=x=>spanishChange.test(x)||englishChange.test(x)||/^(?:change|change into (?:my |the )?(?:new|fresh|dry) (?:clothes|outfit)|(?:me )?cambio(?: de ropa)?|irme a cambiar(?:me)?|cambiarme(?: de ropa)?)$/u.test(x);
+    let request=null;
+    for(const clause of clauses){
+      if(informationIntent(clause)||/\b(?:don't|do not|not going to|no me|sin cambiar|without changing|if i|si me|maybe|quizas|tal vez|perhaps|could|podria)\b/u.test(clause))continue;
+      const rent=clause.match(roomRent), back=clause.match(roomReturn);
+      if(rent&&allowedChange(rent[1]))request={mode:'rent',text:rent[1]};
+      else if(back&&allowedChange(back[1]))request={mode:'return',text:back[1]};
+      else if(exit.test(clause)&&wearing.test(clause))request={mode:'exit',text:clause,descriptive:true};
+      else if(directWearing.test(clause))request={mode:'change',text:clause,descriptive:true};
+      else if(allowedChange(clause))request={mode:'change',text:clause};
+      if(request)break;
+    }
+    if(!request)return null;
+    const clarify=(en,es)=>({id:'look:outfit',kind:'look',minutes:2,label:{en:'Clarify the outfit',es:'Aclara el conjunto'},outcome:{text:{en,es},effects:[]},marketResult:'unresolved'});
+    const owned=state.inventory.filter(fullOutfit),current=outfitState(state),available=dryOutfits(state);
+    const named=owned.filter(i=>[productName(i.name.en),productName(i.name.es)].some(n=>n&&request.text.includes(n)));
+    const generic=/\b(?:clothes|clothing|outfit|ropa|conjunto)\b/u.test(request.text)||/^(?:change|(?:me )?cambio|me voy a cambiar|voy a cambiarme|quiero cambiarme|quiero ir a cambiarme|irme a cambiar(?:me)?|ir a cambiar(?:me)?|cambiarme)$/u.test(request.text);
+    if(!named.length&&!generic)return null;
+    const worn=owned.find(i=>itemKey(i)===current.worn);
+    const alreadyDry=Boolean(worn&&!current.wet.includes(current.worn)&&!state.health.conditions.includes('soaked'));
+    // A follow-up describing the new outfit does not put on another set or repeat the change.
+    const alreadyWearing=alreadyDry&&(named.length===1&&itemKey(named[0])===current.worn||request.descriptive&&named.length===0&&worn.localId!=='gear:clothes');
+    const chosen=!alreadyWearing&&(named.length===1?available.find(i=>itemKey(i)===itemKey(named[0])):named.length===0&&generic&&available.length===1?available[0]:null);
+    const change=chosen?offered.find(a=>a.available&&a.id==='change:'+itemKey(chosen)):null;
+    if(!alreadyWearing&&!change)return clarify('You have not changed clothes. Choose an owned, dry complete outfit; nothing was charged.','No te has cambiado. Elige un conjunto completo y seco que ya poseas; no se descontó nada.');
+    const r=activeRoom(state);let room=null,roomId=null;
+    if(request.mode==='rent')roomId=r?(r.inside?null:'lodging:return'):'lodging:rent';
+    else if(request.mode==='return')roomId=r?.inside?null:'lodging:return';
+    else if(request.mode==='exit'&&r?.inside)roomId='lodging:leave';
+    if(roomId){
+      room=offered.find(a=>a.id===roomId&&a.available);
+      if(!room)return clarify('The requested room action is not available. No room payment or clothing change was made.','Esa acción de habitación no está disponible. No se realizó ningún pago ni cambio de ropa.');
+    }
+    if(!room){
+      if(change)return change;
+      // If the outfit is already worn, keep the fact without consuming another action on the wardrobe.
+      return {id:'look:outfit',kind:'look',minutes:2,label:{en:'Already wearing the outfit',es:'Ya llevas el conjunto'},outcome:{text:{en:'You are already wearing the dry outfit.',es:'Ya llevas el conjunto seco.'},effects:[]}};
+    }
+    if(!change)return room;
+    const leave=room.id==='lodging:leave';
+    const combined={en:leave?change.outcome.text.en+' '+room.outcome.text.en:room.outcome.text.en+' '+change.outcome.text.en,es:leave?change.outcome.text.es+' '+room.outcome.text.es:room.outcome.text.es+' '+change.outcome.text.es};
+    return {...room,wearItem:change.wearItem,minutes:room.minutes+change.minutes,label:{en:room.label.en+' · change clothes',es:room.label.es+' · cambiar de ropa'},outcome:{text:combined,effects:[...room.outcome.effects,...change.outcome.effects]}};
+  }
   function marketRequest(state,offered,text){
     const t=folded(text).replace(/^[*"“¿¡]+|[.!?*"”]+$/gu,'').trim();
     const buy=t.match(/^(?:yes[, ]+|si[, ]+)?(?:i (?:buy|purchase|will buy|would like to buy|want to buy|take|will take)|i'll (?:buy|take)|buy|compro|comprar|quiero comprar|voy a comprar|me llevo|lo compro|la compro|los compro|las compro)\s*(.*)$/u);
@@ -721,7 +777,7 @@ export function createEngine({ world, scenarios = [] }) {
           if (typeof p.text !== 'string' || !p.text.trim() || p.text.length > LIMITS.eventText) { reject('event text invalid'); continue; }
           out.push({ type: 'event', text: p.text.trim() }); break;
         case 'time':
-          if(ctx.resolution?.affordance?.kind==='work'){reject('work duration already resolved');continue;}
+          if(ctx.resolution?.affordance?.kind==='work'||ctx.resolution?.outfitChange){reject('action duration already resolved');continue;}
           if (!Number.isInteger(p.minutes) || p.minutes < 0 || p.minutes > SOFT_LIMITS.maxMinutes) { reject('time out of bounds'); continue; }
           out.push({ type: 'time', minutes: p.minutes }); break;
         case 'harm':
@@ -830,7 +886,7 @@ export function createEngine({ world, scenarios = [] }) {
   function confirmedOutcome(before,after,selected,check,turn,restoring){
     const d=summarizeDelta(before,after);
     const important=restoring||check||d.bits!==0||d.items.length||d.location||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
-      d.quests.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||['work','part','dismiss','approach','rest','recruit'].includes(selected?.kind);
+      d.quests.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit'].includes(selected?.kind);
     if(!important)return null;
     const sign=n=>n>0?'+'+n:String(n);
     const describe=lang=>{
@@ -846,6 +902,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
       if(d.quests.length)parts.push(...d.quests.slice(0,3).map(q=>(es?'Misión: ':'Quest: ')+textOf(q.title,lang)+' · '+q.status+'/'+q.stage+(q.rewarded?(es?' · recompensada':' · rewarded'):'')));
       if(d.items.length)parts.push((es?'Objetos: ':'Items: ')+d.items.slice(0,5).map(it=>sign(it.qty)+' '+textOf(it.name,lang)).join(', '));
+      if(d.outfit)parts.push((es?'Ropa puesta: ':'Worn outfit: ')+textOf(d.outfit,lang));
       if(d.met.length)parts.push((es?'Conociste a: ':'Met: ')+d.met.slice(0,4).map(n=>textOf(n.name,lang)).join(', '));
       if(d.location){const place=world.entry(d.location.placeId),site=d.location.siteId?world.siteOf(d.location.placeId,d.location.siteId):null;parts.push((es?'Llegada: ':'Arrival: ')+textOf(place?.title,lang)+(site?' / '+textOf(site.name||site.label,lang):''));}
       if(d.party!==null)parts.push((es?'Compañía: ':'Party: ')+(d.party.map(id=>textOf(after.npcs[id]?.name,lang)).join(', ')||(es?'ninguna':'none')));
@@ -921,7 +978,11 @@ export function createEngine({ world, scenarios = [] }) {
         const returnId=ctx.conversation.addressed?.id||ctx.conversation.visit?.id;
         const approach=returnId?offered.find(a=>a.available&&a.id==='approach:'+returnId):null;
         const directMarket=!ctx.input.outOfCharacter.length?marketRequest(state,offered,ctx.input.inCharacter):null;
-        if(directMarket){
+        const outfitSequence=!ctx.input.outOfCharacter.length&&(!directMarket||directMarket.kind==='change'||directMarket.id==='look:market')?typedOutfitSequence(state,offered,ctx.input.inCharacter):null;
+        if(outfitSequence){
+          selected=outfitSequence;
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-outfit'};
+        }else if(directMarket&&!(directMarket.kind==='change'&&/["“”«»?¿]/u.test(ctx.input.inCharacter))){
           selected=directMarket;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-market'};
         }else if(partAction&&!ctx.input.outOfCharacter.length){
@@ -988,7 +1049,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!resume && action.type==='free'&&!oocOnly&&state.status==='active'){
       const speech=folded(ctx.input.inCharacter);
       const bookedMention=/\b(?:i (?:already )?(?:have|rented|have rented|booked|paid for)|i've (?:rented|booked)|(?:ya )?(?:tengo|alquile|he alquilado|reserve|pague)) (?:a |my |the |un |una |mi |el |la )?(?:private room|room|cuarto|habitacion)\b/u.test(speech);
-      if(bookedMention && (selected?.price!=null||selected?.kind==='rest'||selected?.kind==='travel'||selected?.kind==='move'||selected?.id==='lodging:return'||selected?.id==='lodging:leave')){
+      if(bookedMention && record.interpretation?.source!=='local-outfit' && (selected?.price!=null||selected?.kind==='rest'||selected?.kind==='travel'||selected?.kind==='move'||selected?.id==='lodging:return'||selected?.id==='lodging:leave')){
         selected=offered.find(a=>a.available&&a.id==='talk:'+ctx.conversation.focus?.id)||null;narratorCheck=null;
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'room-mention'};
       }
@@ -996,7 +1057,7 @@ export function createEngine({ world, scenarios = [] }) {
         selected=null;narratorCheck=null;
       }
       const inquiry=informationIntent(ctx.input.inCharacter);
-      if(['buy','change'].includes(selected?.kind)&&record.interpretation?.source!=='local-market'){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'purchase requires an explicit confirmed market request'});}
+      if(['buy','change'].includes(selected?.kind)&&!['local-market','local-outfit'].includes(record.interpretation?.source)){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'purchase requires an explicit confirmed market request'});}
       if(inquiry==='meal'){
         selected=offered.find(a=>a.id==='look:meal')||offered.find(a=>a.id==='look');
         narratorCheck=null;
@@ -1130,6 +1191,7 @@ export function createEngine({ world, scenarios = [] }) {
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
         authored: branch.text ? textOf(branch.text, lang) : null,
         ...(selected?.marketResult?{marketResult:selected.marketResult}:{}),
+        ...(selected?.wearItem?{outfitChange:true}:{}),
         delta: summarizeDelta(state, next),
       },
     };
