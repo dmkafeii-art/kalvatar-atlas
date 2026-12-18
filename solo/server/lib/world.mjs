@@ -165,7 +165,7 @@ export function createWorld(lore, { passages = null } = {}) {
       const seen = new Set();
       const take = (snippet, cap) => {
         if (seen.has(snippet.ref) || !snippet.text) return;
-        const room = budgetChars - used;
+        const room = budgetChars - used - snippet.title.length - 8;
         if (room < 120) return;
         const body = snippet.text.length > Math.min(cap, room) ? snippet.text.slice(0, Math.min(cap, room) - 1).replace(/\s+\S*$/, '') + '…' : snippet.text;
         seen.add(snippet.ref);
@@ -179,14 +179,43 @@ export function createWorld(lore, { passages = null } = {}) {
       const words = [...new Set(fold(text).split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4))].slice(0, 60);
       const overlap = s => { const t = foldedText(s, lang); let n = 0; for (const w of words) if (t.includes(w)) n++; return n; };
       const mentioned = text ? world.mentioned(text) : [];
-      const wanted = [...new Set([placeId, ...priorityIds, ...entryIds, ...mentioned])].filter(id => entries.has(id));
+      // Treat explicit topic requests as retrieval anchors, not as world facts or new discoveries.
+      // Titles and aliases do not necessarily include every conversational synonym for an institution.
+      // All expansions are IDs in the existing public projection; missing/stale entries are skipped.
+      const query = fold(text);
+      const hunterMention = /\b(?:hunters?|cazador(?:es|a|as)?)\b/u.test(query)
+        || mentioned.some(id => ['hunters','the-ranking','hunter-companies','the-roll-of-companies','hunters-citadel'].includes(id));
+      const rankTopic = /\b(?:ranks?|ranking|tally|rango(?:s)?|clasificacion|puesto(?:s)?|bronze|silver|gold|platinum|bronce|plata|oro|platino)\b/u.test(query);
+      const companyTopic = /\b(?:compan(?:y|ies)|crew(?:s)?|compania(?:s)?|roll|registro|capitan(?:es)?|captain(?:s)?)\b/u.test(query);
+      const hunterIds = hunterMention ? [
+        ...(rankTopic ? (/\b(?:ranking|tally|clasificacion|leaderboard)\b/u.test(query) ? ['the-ranking','hunters'] : ['hunters','the-ranking']) : companyTopic ? ['hunter-companies','the-roll-of-companies','hunters'] : ['hunters']),
+        ...(companyTopic && rankTopic ? ['hunter-companies','the-roll-of-companies'] : []),
+      ] : [];
+      const requested = [...new Set([...hunterIds, ...mentioned])].filter(id => entries.has(id));
+      const wanted = [...new Set([...requested,placeId,...priorityIds,...entryIds])].filter(id => entries.has(id));
       const loaded = new Map(await Promise.all(wanted.map(async id => [id, await sectionsOf(id)])));
+      const bestPassage = id => (loaded.get(id)||[])
+        .filter(s=>!/^rumou?rs$|^rumores$/i.test(s.title[lang]||'')&&s.text[lang])
+        .map((s,i)=>({s,score:overlap(s)*10+words.reduce((n,w)=>n+Number(fold(s.title[lang]).includes(w))*16,0)-i*.1}))
+        .sort((a,b)=>b.score-a.score)[0];
+      // Put the two strongest explicit topics in front of ambient place lore. Keep a targeted
+      // passage first when it matches the question, and retain summaries as fallbacks.
+      for (const id of requested.slice(0,2)) {
+        const e=entries.get(id),best=bestPassage(id);
+        if(best&&best.score>0)take({...sectionOf(e,best.s),query:true},480);
+        take({...summaryOf(e),query:true},420);
+      }
       // A named person or venue in the scene must not lose its lore to generic city descriptions.
       for(const id of [...new Set(priorityIds)].slice(0,4)){
         const e=entries.get(id);if(!e)continue;
         take(summaryOf(e),500);
         const best=(loaded.get(id)||[]).filter(s=>!/^rumou?rs$|^rumores$/i.test(s.title[lang]||'')&&s.text[lang]).map((s,i)=>({s,score:overlap(s)*10-i*.1})).sort((a,b)=>b.score-a.score)[0];
         if(best)take(sectionOf(e,best.s),400);
+      }
+      for (const id of requested.slice(2,4)) {
+        const e=entries.get(id),best=bestPassage(id);
+        if(best&&best.score>0)take({...sectionOf(e,best.s),query:true},420);
+        take({...summaryOf(e),query:true},350);
       }
       if (place) {
         take(summaryOf(place), 900);
