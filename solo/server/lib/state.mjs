@@ -112,6 +112,7 @@ export function validateState(state, world) {
     if (!ID.test(it.id) || !isInt(it.qty, 1, LIMITS.stack) || !isBilingual(it.name, 200) || typeof it.source !== 'string') fail('inventory item');
     if (it.itemId && !world.item(it.itemId)) fail('unknown item ' + it.itemId);
   }
+  if(state.outfit!=null&&(!state.outfit||typeof state.outfit!=='object'||(state.outfit.worn!=null&&!ID.test(state.outfit.worn))||!Array.isArray(state.outfit.wet)||state.outfit.wet.length>LIMITS.inventory||state.outfit.wet.some(id=>typeof id!=='string'||!ID.test(id))))fail('outfit');
   if (!world.isPlace(state.location?.placeId)) fail('location');
   if (state.location.siteId !== null && !world.siteOf(state.location.placeId, state.location.siteId)) fail('site');
   if (!isInt(state.time?.elapsedMinutes, 0, LIMITS.elapsedMinutes) || !isInt(state.time.epoch?.ordinal, 1, 365)) fail('time');
@@ -150,6 +151,10 @@ export function validateState(state, world) {
   if (Object.keys(state.flags || {}).length > LIMITS.flags) fail('flags');
   const hist = state.history;
   if (!isInt(hist?.turns, 0, 1e7) || !Array.isArray(hist.recent) || hist.recent.length > LIMITS.recentTurns || !isText(hist.summary, LIMITS.summary)) fail('history');
+  if(hist.purchaseOffer!=null){
+    const q=hist.purchaseOffer;
+    if(!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits)))fail('market quote');
+  }
   if (hist.lastExchange != null) {
     const x = hist.lastExchange;
     if (!world.isPlace(x.placeId) || (x.siteId != null && !world.siteOf(x.placeId, x.siteId)) ||
@@ -202,4 +207,5 @@ export function migrateState(state) {
 export function newSecret(seed) {
   return { schemaVersion: STATE_SCHEMA_VERSION, seed, scene: {} };
 }
+
 
