@@ -98,6 +98,7 @@ export function createMockNarrator() {
     },
 
     async narrate(ctx) {
+      if(ctx.revision)return {proposal:{narration:ctx.revision.original,speaker:ctx.revision.speaker,speech:ctx.revision.speech,choices:[],proposals:[],summary:''},usage:usageFor('narrate',ctx)};
       const t = T[ctx.language] || T.en, r = ctx.resolution, a = r.affordance;
       const npcName = id => ctx.npcs.find(n => n.id === id)?.name || '';
       const npcId = a && /^(talk|meet|recruit|dismiss):/.test(a.id) ? a.id.split(':').slice(1).join(':') : null;

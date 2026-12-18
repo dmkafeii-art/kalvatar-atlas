@@ -20,16 +20,17 @@ import { validateState, migrateState, newSecret } from './state.mjs';
 import { isOwner, normalizeEmail, OWNER_LIMITS } from './budget.mjs';
 import { editContact } from './contacts.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
-import { splitPlayerInput } from './narrator/prompt.mjs';
+import { splitPlayerInput, buildPrompt } from './narrator/prompt.mjs';
+import { validateNarration } from './narrator/contract.mjs';
 
 const MAX_BODY = 16 * 1024;
 const LEASE_SECONDS = 90;
 const MAX_ACTION_TEXT = 500;
 // Temporary alpha feature: disable here to hide the control and refuse writes.
-const RETCON_ALPHA = true, MAX_RETCON_BYTES = 512 * 1024;
+const RETCON_ALPHA = true, REVISION_ALPHA = true, MAX_RETCON_BYTES = 512 * 1024;
 const liveTurnSql = "COALESCE(json_extract(response,'$.retconned'),0)=0";
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/profile|\/bookmarks|\/retcon)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/profile|\/bookmarks|\/retcon|\/revise)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -75,7 +76,9 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
 
   const canRetcon=(row,secrets)=>RETCON_ALPHA&&Boolean(secrets?.undo?.targetVersion===row.version&&secrets.undo.turnId);
   const rowRetcon=row=>row.secret?canRetcon(row,JSON.parse(row.secret)):false;
-  const meta = row => ({ retconAvailable:rowRetcon(row), id: row.id, title: row.title, startId: row.start_id, status: row.status, version: row.version, worldVersion: row.world_version, createdAt: row.created_at, updatedAt: row.updated_at,
+  const canRevise=(row,secrets)=>REVISION_ALPHA&&canRetcon(row,secrets)&&!secrets.undo.revisionReceipt&&!secrets.undo.revisionBlocked;
+  const rowRevise=row=>row.secret?canRevise(row,JSON.parse(row.secret)):false;
+  const meta = row => ({ revisionAvailable:rowRevise(row),retconAvailable:rowRetcon(row), id: row.id, title: row.title, startId: row.start_id, status: row.status, version: row.version, worldVersion: row.world_version, createdAt: row.created_at, updatedAt: row.updated_at,
     checkpoint: row.checkpoint_version ? { version: row.checkpoint_version, reason: row.checkpoint_reason, at: row.checkpoint_at } : null });
 
   // Owner-only administration. Emails and quotas are never public and never passed to the narrator.
@@ -378,11 +381,11 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
 
   // One-turn undo is private server metadata, separate from player state/export and
   // existing checkpoint. Keep only one bounded snapshot; no new schema or ledger changes.
-  function nextSecretForTurn(save,version,turnId,action,basis,before){
+  function nextSecretForTurn(save,version,turnId,action,basis,before,response){
     const secret={...save.secret};
     delete secret.undo;delete secret.lastRetcon;delete secret.retconDiceBasis;
     if(!RETCON_ALPHA)return secret;
-    secret.undo={targetVersion:version,turnId,basis,action,
+    secret.undo={targetVersion:version,turnBaseVersion:version-1,turnId,basis,action,revisionBlocked:Boolean(response?.interlude),
       state:before,checkpointState:save.row.checkpoint_state??null,
       checkpointVersion:save.row.checkpoint_version??null,
       checkpointReason:save.row.checkpoint_reason??null,checkpointAt:save.row.checkpoint_at??null};
@@ -408,7 +411,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     if(s.state.pendingCheck)return error(409,'roll_required');
     if(!canRetcon(s.row,s.secret))return error(409,'retcon_unavailable');
-    const original=await stmt(`SELECT 1 AS ok FROM solo_turns WHERE save_id=? AND turn_id=? AND base_version=? AND ${liveTurnSql}`,id,undo.turnId,body.expectedVersion-1).first();
+    const baseVersion=undo.turnBaseVersion??undo.targetVersion-1;
+    const original=await stmt(`SELECT 1 AS ok FROM solo_turns WHERE save_id=? AND turn_id=? AND base_version=? AND ${liveTurnSql}`,id,undo.turnId,baseVersion).first();
     if(!original)return error(409,'retcon_unavailable');
     const state=validateState(migrateState(structuredClone(undo.state)),engine.world);
     const retryText=undo.action?.type==='free'?undo.action.text:null;
@@ -420,16 +424,98 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)
         AND EXISTS(SELECT 1 FROM solo_turns WHERE save_id=? AND turn_id=? AND base_version=? AND ${liveTurnSql})`,
         JSON.stringify(state),JSON.stringify(secret),state.status,iso(),undo.checkpointState,undo.checkpointVersion,undo.checkpointReason,undo.checkpointAt,
-        id,user.userId,body.expectedVersion,secs(),id,undo.turnId,body.expectedVersion-1),
+        id,user.userId,body.expectedVersion,secs(),id,undo.turnId,baseVersion),
       stmt(`UPDATE solo_turns SET response=json_set(response,'$.retconned',json('true'),'$.retconReason',?)
         WHERE save_id=? AND turn_id=? AND base_version=? AND ${liveTurnSql}
         AND EXISTS(SELECT 1 FROM solo_saves WHERE id=? AND owner_id=? AND version=? AND json_extract(secret,'$.lastRetcon.requestId')=?)`,
-        reason,id,undo.turnId,body.expectedVersion-1,id,user.userId,body.expectedVersion+1,body.requestId),
+        reason,id,undo.turnId,baseVersion,id,user.userId,body.expectedVersion+1,body.requestId),
     ]);
     if(!updated.meta.changes)return error(409,'stale_version');
     if(!marked.meta.changes)throw new Error('retcon journal marker missing');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
     return json(200,{save:meta(row),view:engine.playerView(state),retryText,replayed:false});
+  }
+
+  // Reword the last response only. A separate versioned write, no engine replay,
+  // no proposals, no change to state, checkpoint, dice, spoken words or story time.
+  const quoted=text=>[...String(text||'').matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)].map(x=>x[0].slice(1,-1));
+  async function reviseTurn(request,id,user){
+    if(!RETCON_ALPHA||!REVISION_ALPHA)return error(403,'revision_disabled');
+    const body=await readBody(request);
+    if(!REQUEST_ID.test(body?.requestId||'')||!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||
+      (body.note!==undefined&&(typeof body.note!=='string'||body.note.length>MAX_ACTION_TEXT)))return error(400,'invalid_revision');
+    const note=(body.note||'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim();
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    const u=s.secret.undo,receipt=u?.revisionReceipt;
+    if(receipt?.requestId===body.requestId){
+      if(receipt.fromVersion!==body.expectedVersion||receipt.note!==note)return error(409,'revision_id_reused');
+      if(receipt.resultVersion!==s.row.version)return error(409,'stale_version');
+      const row=await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND turn_id=? AND ${liveTurnSql}`,id,u.turnId).first();
+      if(!row)return error(409,'revision_unavailable');
+      return json(200,{save:meta(s.row),view:engine.playerView(s.state),turn:JSON.parse(row.response).turn,replayed:true,quotas:await budget.status(user.userId)});
+    }
+    if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck||!canRevise(s.row,s.secret))return error(409,'revision_unavailable');
+    const baseVersion=u.turnBaseVersion??u.targetVersion-1;
+    const row=await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND turn_id=? AND base_version=? AND ${liveTurnSql}`,id,u.turnId,baseVersion).first();
+    if(!row)return error(409,'revision_unavailable');
+    const stored=JSON.parse(row.response),old=stored.turn;
+    if(!old?.narration||old.interlude||old.aftermath||old.language!==s.state.language)return error(409,'revision_unavailable');
+    const ctx=engine.contextFor(s.state,u.action,engine.affordances(s.state),[]);
+    const speaker=old.speaker?.id||null,speech=(old.speech||[]).map(x=>({index:x.index,npc:x.id}));
+    if([speaker,...speech.map(x=>x.npc)].filter(Boolean).some(n=>!ctx.npcs.some(x=>x.id===n)))return error(409,'revision_unavailable');
+    ctx.revision={original:old.narration,note,speaker,speech,originalAction:u.action};
+    ctx.resolution={affordance:old.action,check:old.check,delta:old.delta,clock:old.clock,status:old.status,oocOnly:old.action?.kind==='ooc'};
+    try{buildPrompt('narrate',ctx)}catch{return error(409,'revision_too_large')}
+    const admitted=await budget.admitTurn(user.userId,{continuation:true});
+    if(!admitted.ok)return error(429,admitted.code,{retryAfter:admitted.retryAfter},{'Retry-After':String(admitted.retryAfter)});
+    const lease=newId('l_');
+    const leased=await stmt(`UPDATE solo_saves SET lease_token=?,lease_until=? WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,lease,secs()+LEASE_SECONDS,id,user.userId,body.expectedVersion,secs()).run();
+    if(!leased.meta.changes)return error(409,'turn_in_progress');
+    const release=()=>stmt('UPDATE solo_saves SET lease_token=NULL,lease_until=NULL WHERE id=? AND lease_token=?',id,lease).run();
+    const usageId=await sha256Hex(canonical({id,version:body.expectedVersion,request:body.requestId,kind:'revision'}));
+    let reservation=null,turnNarrator=narrator,usages=[],outcome='revision_failed';
+    try{
+      if(narrator.live){
+        const reserveFor=n=>budget.reserve({userId:user.userId,saveId:id,turnId:usageId,amountMicro:Math.max(1,worstCaseTurn(pricing,'choice',n.plan).micro)});
+        reservation=await reserveFor(turnNarrator);
+        if(!reservation.ok&&['global_budget_exhausted','user_budget_exhausted'].includes(reservation.code)&&narrator.plan?.flexible&&narrator.plan.attempts>1&&typeof narrator.withAttempts==='function'){
+          turnNarrator=narrator.withAttempts(1);reservation=await reserveFor(turnNarrator);
+        }
+        if(!reservation.ok)return error(reservation.code==='ai_disabled'?503:429,reservation.code,{period:reservation.period,quotas:await budget.status(user.userId)});
+      }
+      let told;try{told=await turnNarrator.narrate(ctx);if(told.usage)usages.push(told.usage)}catch(e){usages.push(...(e.usages||[]));if(e.code?.startsWith('narrator_'))return error(503,e.code);throw e}
+      const nv=validateNarration(told.proposal,ctx),p=told.proposal;
+      const sameQuotes=nv.ok&&JSON.stringify(quoted(nv.value.narration))===JSON.stringify(quoted(old.narration));
+      const attributed=nv.ok&&JSON.stringify((nv.value.speech||[]).sort((a,b)=>a.index-b.index))===JSON.stringify([...speech].sort((a,b)=>a.index-b.index));
+      if(!nv.ok||nv.errors.length||!sameQuotes||!attributed||(p.speaker??null)!==speaker||p.proposals?.length||p.choices?.length||p.interlude||p.aftermath)return error(422,'revision_changed_facts');
+      if(nv.value.narration===old.narration)return error(422,'revision_unchanged');
+      const nextTurn={...old,narration:nv.value.narration},version=body.expectedVersion+1;
+      const revised={...stored,turn:nextTurn,revisionVersion:version,journal:stored.journal?{...stored.journal,search:(stored.journal.search||'').replace(foldJournal(old.narration),foldJournal(nextTurn.narration))}:stored.journal};
+      // Keep the exact mechanic snapshot available for Retcon even after the version advances.
+      const secret={...s.secret,undo:{...u,targetVersion:version,turnBaseVersion:baseVersion,revisionReceipt:{requestId:body.requestId,fromVersion:body.expectedVersion,resultVersion:version,note}}};
+      if(new TextEncoder().encode(JSON.stringify(secret)).length>MAX_RETCON_BYTES)return error(409,'revision_too_large');
+      const [marked,updated]=await db.batch([
+        stmt(`UPDATE solo_turns SET response=? WHERE save_id=? AND turn_id=? AND base_version=? AND ${liveTurnSql}
+          AND EXISTS(SELECT 1 FROM solo_saves WHERE id=? AND owner_id=? AND version=? AND lease_token=?)`,
+          JSON.stringify(revised),id,u.turnId,baseVersion,id,user.userId,body.expectedVersion,lease),
+        stmt(`UPDATE solo_saves SET secret=?,version=version+1,updated_at=?,lease_token=NULL,lease_until=NULL
+          WHERE id=? AND owner_id=? AND version=? AND lease_token=?
+          AND EXISTS(SELECT 1 FROM solo_turns WHERE save_id=? AND turn_id=? AND base_version=? AND json_extract(response,'$.revisionVersion')=?)`,
+          JSON.stringify(secret),iso(),id,user.userId,body.expectedVersion,lease,id,u.turnId,baseVersion,version),
+      ]);
+      if(!marked.meta.changes||!updated.meta.changes)return error(409,'stale_version');
+      outcome='revision_ok';
+      const current=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+      // Usage is settled in finally; the client refreshes quota after the successful response.
+      return json(200,{save:meta(current),view:engine.playerView(s.state),turn:nextTurn,replayed:false});
+    }finally{
+      await release();
+      const actual=usages.reduce((n,x)=>n+(x.costMicro||0),0);
+      if(reservation?.ok)await budget.settle(reservation.id,actual);
+      if(usages.length)await budget.recordUsage(usages.map(x=>({...x,userId:user.userId,saveId:id,turnId:usageId,outcome})));
+    }
   }
 
   // ---------------------------------------------------------------- turns
@@ -463,13 +549,13 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       if (prior.request_hash !== requestHash) return error(409, 'turn_id_reused');
       const saved=JSON.parse(prior.response);
       if(saved.retconned)return error(409,'turn_retconned',{currentVersion:save.row.version});
-      return json(200, { ...saved, retconAvailable:canRetcon(save.row,save.secret), replayed: true, view: engine.playerView(save.state), currentVersion: save.row.version });
+      return json(200, { ...saved, retconAvailable:canRetcon(save.row,save.secret), revisionAvailable:canRevise(save.row,save.secret), replayed: true, view: engine.playerView(save.state), currentVersion: save.row.version });
     }
     const plan=save.state.pendingCheck;
     // Lost response to the initial check request: replay exactly the same pending stage.
     if(plan?.requestId===body.turnId){
       if(plan.requestHash!==requestHash)return error(409,'turn_id_reused');
-      return json(200,{saveId:id,version:save.row.version,pendingRoll:true,retconAvailable:false,replayed:true,view:engine.playerView(save.state)});
+      return json(200,{saveId:id,version:save.row.version,pendingRoll:true,revisionAvailable:false,retconAvailable:false,replayed:true,view:engine.playerView(save.state)});
     }
     if (save.row.version !== body.expectedVersion) return error(409, 'stale_version', { currentVersion: save.row.version });
     if(plan&&action.type!=='roll')return error(409,'roll_required');
@@ -550,7 +636,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       }catch(e){await release();await finish('commit_error');throw e}
       await finish(changed.meta.changes?'pending_roll':'not_committed');
       if(!changed.meta.changes){await release();return error(409,'stale_version')}
-      return json(200,{saveId:id,version,pendingRoll:true,retconAvailable:false,replayed:false,view:engine.playerView(pendingState),quotas:await budget.status(user.userId)});
+      return json(200,{saveId:id,version,pendingRoll:true,revisionAvailable:false,retconAvailable:false,replayed:false,view:engine.playerView(pendingState),quotas:await budget.status(user.userId)});
     }
     // Private campaign transcript; optional playtest diagnostics remain a separate opt-in.
     const stored = { saveId: id, version, turn: result.response, journal:journalEntry(save.state,result,plan?.action||action), ...((plan?plan.diagnostics:diagnostics)?{playtest:{
@@ -561,7 +647,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }}:{}) };
     const record = JSON.stringify({ ...result.record, usage: usages }).slice(0, 16_000);
     const stateJson = JSON.stringify(result.state), cp = result.checkpoint ? 1 : 0;
-    const nextSecret=nextSecretForTurn(save,version,body.turnId,plan?.action||action,basis,before);
+    const nextSecret=nextSecretForTurn(save,version,body.turnId,plan?.action||action,basis,before,result.response);
     let committed;
     try {
       const [, update] = await db.batch([
@@ -590,7 +676,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       const cur = await stmt('SELECT version FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
       return error(409, 'stale_version', { currentVersion: cur?.version ?? null });
     }
-    return json(200, { ...stored, retconAvailable:Boolean(nextSecret.undo), replayed: false, view: engine.playerView(result.state), quotas: await budget.status(user.userId) });
+    return json(200, { ...stored, retconAvailable:Boolean(nextSecret.undo), revisionAvailable:Boolean(REVISION_ALPHA&&nextSecret.undo&&!nextSecret.undo.revisionBlocked), replayed: false, view: engine.playerView(result.state), quotas: await budget.status(user.userId) });
   }
 
   // ---------------------------------------------------------------- routing
@@ -607,7 +693,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (path === '/api/solo/session' && method === 'GET') {
           const alpha = await invited(user);
           return json(200, {
-            signedIn: Boolean(user), alpha, features:{retcon:RETCON_ALPHA&&alpha}, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
+            signedIn: Boolean(user), alpha, features:{retcon:RETCON_ALPHA&&alpha,revision:REVISION_ALPHA&&RETCON_ALPHA&&alpha}, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
             narrator: { mode: narrator.live ? 'live' : 'mock', ...(narrator.live&&narrator.model?{model:narrator.model,...(narrator.interpretModel?{interpretModel:narrator.interpretModel}:{})}:{}) }, quotas: user && alpha ? await budget.status(user.userId) : null,
           });
         }
@@ -633,6 +719,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (!sub && method === 'GET') return await getSave(id, user);
         if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
         if (sub === '/retcon' && method === 'POST') return await retconTurn(request,id,user);
+        if (sub === '/revise' && method === 'POST') return await reviseTurn(request,id,user);
         if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);
         if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
         if (sub === '/bookmarks' && method === 'POST') return await bookmarkTurn(request,id,user);

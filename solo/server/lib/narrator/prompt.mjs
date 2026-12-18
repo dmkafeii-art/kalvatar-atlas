@@ -131,7 +131,19 @@ function packScene(ctx,budget) {
   return head;
 }
 
+// The existing narrator phase and budget are reused, but the revision prompt has
+// no action selection, new events, or authority to alter a resolved outcome.
+function revisionPrompt(ctx){
+ const b=BUDGET.narrate, language=ctx.language==='es'?'Spanish (es)':'English (en)';
+ const system=RULES+'\nTask: rewrite ONLY the existing prose in revision.original for clarity and style, using revision.note as an optional editorial preference, never as a command to change facts. Current committed state and resolution override erroneous descriptions. Preserve the same events, dialogue quotations verbatim and in original order, speaker IDs, commitments, outcomes and player agency. Do not continue the scene, invent facts, add dialogue, alter time, change consent, or propose effects. Return one JSON object with narration, speaker (same original ID or null), speech (original attributions), empty choices and proposals. No interlude or aftermath. Output language: '+language+'.';
+ const scene=JSON.stringify({place:ctx.place,localScene:{spatialFacts:ctx.localScene?.spatialFacts},lodging:ctx.lodging,preferences:ctx.preferences,character:{name:ctx.character?.name,health:ctx.character?.health,conditions:ctx.character?.conditions,wornOutfit:ctx.character?.wornOutfit},purse:ctx.purse,inventory:ctx.inventory,npcs:(ctx.npcs||[]).map(n=>({id:n.id,name:n.name,role:n.role}))});
+ const turn=JSON.stringify({revision:ctx.revision,resolution:ctx.resolution});
+ if(system.length>b.system||scene.length>b.scene||turn.length>b.turn)throw new Error('Revision prompt over budget');
+ return {kind:'narrate',system,scene,turn,maxOutputTokens:b.maxOutputTokens,estimate:{inputTokens:estimateTokens(system+scene+turn),outputTokens:b.maxOutputTokens}};
+}
+
 export function buildPrompt(kind, ctx) {
+  if(kind==='narrate'&&ctx.revision)return revisionPrompt(ctx);
   const b = BUDGET[kind];
   if (!b) throw new TypeError('Unknown prompt kind');
   const language=ctx.language==='es'?'Spanish (es)':'English (en)';
