@@ -19,7 +19,7 @@ Exact chances from `solo/rules.mjs`, by enumerating every die (`node solo/tools/
 With advantage, DC 13 goes from 45% to 70% at +1, and from 65% to 88% at +5. With disadvantage, DC 13 at +1 falls to 20%.
 
 ## What the numbers say
-1. **DC 22 is impossible below +2.** At a total of −1 to +1 a character cannot succeed even on a 20. Every character has at least three of their six attributes in that range when untrained.
+1. **DC 22 is impossible below +2.** At a total of −1 to +1 a character cannot succeed even on a 20. Every character has four of their six attributes in that range when untrained (−1, 0, +1, +1).
 2. **Training is worth +10 points**, less than one DC step (3). A trained specialist (+5) beats an untrained average character (+1) by 20 points at every DC.
 3. **DC 13 is the authored default:** the satchel search, heavy cargo, negotiation, and social checks at neutral trust (10 at trust ≥2, 16 when trust is negative). An average untrained character fails it 55% of the time.
 4. **Advantage is the biggest lever:** +20 to +25 points at DC 13–16. Disadvantage halves most chances.
