@@ -982,7 +982,7 @@ export function createEngine({ world, scenarios = [] }) {
         if(outfitSequence){
           selected=outfitSequence;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-outfit'};
-        }else if(directMarket&&!(directMarket.kind==='change'&&/["“”«»]/u.test(ctx.input.inCharacter))){
+        }else if(directMarket&&!(directMarket.kind==='change'&&/["“”«»?¿]/u.test(ctx.input.inCharacter))){
           selected=directMarket;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-market'};
         }else if(partAction&&!ctx.input.outOfCharacter.length){
