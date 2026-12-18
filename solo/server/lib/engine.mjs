@@ -273,6 +273,7 @@ export function createEngine({ world, scenarios = [] }) {
         const hits=market.filter(a=>{
           const item=world.item(a.item).item;
           return [productName(item.en),productName(item.es)].includes(name)||
+            (/^(?:oilskin coat|waxed coat|waterproof coat|abrigo encerado|abrigo impermeable|abrigo de hule)$/.test(name)&&/oilskin coat/i.test(item.en))||
             (/^(?:working clothes|work clothes|new clothes|dry clothes|clothes|ropa de trabajo|ropa nueva|ropa seca|ropa)$/.test(name)&&/^working clothes\b/i.test(item.en));
         });
         if(hits.length!==1||qty<1||qty>20)return cannot();
