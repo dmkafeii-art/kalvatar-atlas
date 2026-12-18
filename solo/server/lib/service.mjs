@@ -29,7 +29,7 @@ const MAX_ACTION_TEXT = 500;
 const RETCON_ALPHA = true, MAX_RETCON_BYTES = 512 * 1024;
 const liveTurnSql = "COALESCE(json_extract(response,'$.retconned'),0)=0";
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/profile|\/bookmarks|\/retcon)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/profile|\/bookmarks|\/retcon|\/continuity)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -265,7 +265,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     };
     const start=location(before.location),end=location(after.location);
     const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
-    const input=action.type==='direction'?{type:'direction',text:action.text}:action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
+    const input=action.type==='correction'?{type:'correction',label:shown(q.action?.label,lang)}:action.type==='direction'?{type:'direction',text:action.text}:action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
     const parsed=splitPlayerInput(input.type==='free'?input.text:'');
     const summary=after.history.recent.at(-1)?.summary||'';
     const names=[q.speaker?.name,...(q.speech||[]).map(x=>x.name)].flatMap(n=>[shown(n,'en'),shown(n,'es')]);
@@ -362,6 +362,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       for(const r of entries){
         const q=r.turn,input=actualInput(r),j=r.journal,clock=q.clock;
         lines.push((marks.has(q.turn)?'★ ':'')+(es?'Turno ':'Turn ')+q.turn+(clock?.dayOfStory?' · '+(es?'Día ':'Day ')+clock.dayOfStory:'')+(j?.start?' · '+[shown(j.start.place,q.language),shown(j.start.site,q.language)].filter(Boolean).join(' / '):'')); 
+        if(q.action?.kind==='continuity')lines.push(es?'Corrección de continuidad (sin coste)':'Continuity correction (no cost)');
         if(q.restored)lines.push((es?'Checkpoint restaurado: turno ':'Checkpoint restored: turn ')+q.restored.turn);
         lines.push((input?.type==='direction'?(es?'Sugerencia privada al DM: ':'Private GM suggestion: '):(es?'Tú: ':'You: '))+(['free','direction'].includes(input?.type)?input.text:input?.label||shown(q.action?.label,q.language)||(es?'Texto original no registrado.':'Original input not recorded.')));
         lines.push('DM: '+q.narration);
@@ -430,6 +431,46 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!marked.meta.changes)throw new Error('retcon journal marker missing');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
     return json(200,{save:meta(row),view:engine.playerView(state),retryText,replayed:false});
+  }
+
+  // Versioned zero-cost repair for already-met room companions. The request cannot
+  // create an NPC or grant any other authority. Append an explicit correction to
+  // the private chronicle instead of pretending an old snapshot exists.
+  async function repairContinuity(request,id,user){
+    if(!RETCON_ALPHA)return error(403,'continuity_disabled');
+    const b=await readBody(request);
+    if(!REQUEST_ID.test(b?.requestId||'')||!Number.isInteger(b.expectedVersion)||b.expectedVersion<1||
+       typeof b.npcId!=='string'||b.npcId.length>120||b.confirmed!==true)return error(400,'invalid_continuity');
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    const action={type:'correction',npcId:b.npcId};
+    const requestHash=await sha256Hex(canonical({expectedVersion:b.expectedVersion,action}));
+    const prior=await stmt('SELECT request_hash,response FROM solo_turns WHERE save_id=? AND turn_id=?',id,b.requestId).first();
+    if(prior){
+      if(prior.request_hash!==requestHash)return error(409,'turn_id_reused');
+      const stored=JSON.parse(prior.response);
+      if(stored.retconned||stored.version!==s.row.version)return error(409,'stale_version',{currentVersion:s.row.version});
+      return json(200,{...stored,save:meta(s.row),view:engine.playerView(s.state),replayed:true});
+    }
+    if(s.row.version!==b.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck)return error(409,'roll_required');
+    const result=engine.repairRoomGuest(s.state,b.npcId);
+    const version=b.expectedVersion+1,stored={saveId:id,version,turn:result.response,journal:journalEntry(s.state,result,action)};
+    const secret=nextSecretForTurn(s,version,b.requestId,action,s.secret.retconDiceBasis??b.expectedVersion,s.state);
+    try{
+      const [inserted,updated]=await db.batch([
+        stmt(`INSERT INTO solo_turns (save_id,turn_id,base_version,request_hash,response,record,created_at)
+              SELECT ?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM solo_saves WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?))`,
+          id,b.requestId,b.expectedVersion,requestHash,JSON.stringify(stored),JSON.stringify(result.record),iso(),id,user.userId,b.expectedVersion,secs()),
+        stmt(`UPDATE solo_saves SET state=?,secret=?,version=version+1,updated_at=?,lease_token=NULL,lease_until=NULL
+              WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)
+              AND EXISTS (SELECT 1 FROM solo_turns WHERE save_id=? AND turn_id=? AND base_version=? AND request_hash=?)`,
+          JSON.stringify(result.state),JSON.stringify(secret),iso(),id,user.userId,b.expectedVersion,secs(),id,b.requestId,b.expectedVersion,requestHash),
+      ]);
+      if(inserted.meta.changes!==1||updated.meta.changes!==1)return error(409,'stale_version');
+    }catch(e){if(isUniqueViolation(e))return error(409,'stale_version');throw e}
+    const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+    return json(200,{...stored,save:meta(row),view:engine.playerView(result.state),replayed:false});
   }
 
   // ---------------------------------------------------------------- turns
@@ -607,7 +648,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (path === '/api/solo/session' && method === 'GET') {
           const alpha = await invited(user);
           return json(200, {
-            signedIn: Boolean(user), alpha, features:{retcon:RETCON_ALPHA&&alpha}, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
+            signedIn: Boolean(user), alpha, features:{retcon:RETCON_ALPHA&&alpha,continuityRepair:RETCON_ALPHA&&alpha}, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
             narrator: { mode: narrator.live ? 'live' : 'mock', ...(narrator.live&&narrator.model?{model:narrator.model,...(narrator.interpretModel?{interpretModel:narrator.interpretModel}:{})}:{}) }, quotas: user && alpha ? await budget.status(user.userId) : null,
           });
         }
@@ -632,6 +673,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         const [, id, sub] = m;
         if (!sub && method === 'GET') return await getSave(id, user);
         if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
+        if (sub === '/continuity' && method === 'POST') return await repairContinuity(request,id,user);
         if (sub === '/retcon' && method === 'POST') return await retconTurn(request,id,user);
         if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);
         if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
