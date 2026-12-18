@@ -2,7 +2,7 @@
 // batches (D1 runs a batch as one transaction), so two requests can never both pass the same last unit.
 //
 // - Rate limit: turns per user per minute (fixed windows).
-// - Quota: turns per user per day (mock and live alike).
+// - No daily turn ceiling: monetary budgets remain authoritative even across long sessions.
 // - Money: before any paid call the Worker reserves the worst-case cost of the turn against three ceilings at once
 //   (global per month, user per day, user per month) and only if the kill switch solo_settings.ai_enabled is '1'.
 //   After the call the reservation settles at the measured cost. Holds that are never settled (a crashed request)
@@ -14,7 +14,6 @@ export const DEFAULT_LIMITS = Object.freeze({
   globalMonthlyMicro: 0,          // no paid traffic until the owner sets a budget
   userDailyMicro: 500_000,        // USD 0.50 per player per day
   userMonthlyMicro: 3_000_000,    // USD 3 per player per month
-  userDailyTurns: 150,
   userTurnsPerMinute: 8,
   savesPerUser: 10,
 });
@@ -26,7 +25,6 @@ export function limitsFrom(env = {}) {
     globalMonthlyMicro: intEnv(env.SOLO_GLOBAL_MONTHLY_MICROUSD, DEFAULT_LIMITS.globalMonthlyMicro),
     userDailyMicro: intEnv(env.SOLO_USER_DAILY_MICROUSD, DEFAULT_LIMITS.userDailyMicro),
     userMonthlyMicro: intEnv(env.SOLO_USER_MONTHLY_MICROUSD, DEFAULT_LIMITS.userMonthlyMicro),
-    userDailyTurns: intEnv(env.SOLO_USER_DAILY_TURNS, DEFAULT_LIMITS.userDailyTurns),
     userTurnsPerMinute: intEnv(env.SOLO_USER_TURNS_PER_MINUTE, DEFAULT_LIMITS.userTurnsPerMinute),
     savesPerUser: intEnv(env.SOLO_SAVES_PER_USER, DEFAULT_LIMITS.savesPerUser),
   };
@@ -52,19 +50,14 @@ export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now
     return await stmt(`SELECT ${personalCeiling('daily')} AS dailyMicro, ${personalCeiling('monthly')} AS monthlyMicro`, ...ceilingArgs(userId,'daily'), ...ceilingArgs(userId,'monthly')).first();
   }
 
-  // Counts one turn against the per-minute window, then the daily quota. A refused quota gives the minute back.
-  async function admitTurn(userId,{continuation=false}={}) {
+  // Keep the abuse-protection minute window only, for new turns and roll continuations alike.
+  // A legacy SOLO_USER_DAILY_TURNS setting is intentionally ignored.
+  async function admitTurn(userId) {
     const t = seconds(), minute = Math.floor(t / 60);
-    const minuteKey = `turn-minute:${userId}:${minute}`, dayKey = `turn-day:${userId}:${day()}`;
+    const minuteKey = `turn-minute:${userId}:${minute}`;
     const upsert = 'INSERT INTO solo_rate (key, count, expires_at) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = count + 1 WHERE count < ?';
     const [, minuteRes] = await db.batch([stmt('DELETE FROM solo_rate WHERE expires_at <= ?', t), stmt(upsert, minuteKey, (minute + 2) * 60, limits.userTurnsPerMinute)]);
     if (!minuteRes.meta.changes) return { ok: false, code: 'rate_limited', retryAfter: (minute + 1) * 60 - t };
-    if(continuation)return {ok:true};
-    const dayRes = await stmt(upsert, dayKey, t + 2 * 86400, limits.userDailyTurns).run();
-    if (!dayRes.meta.changes) {
-      await stmt('UPDATE solo_rate SET count = count - 1 WHERE key = ? AND count > 0', minuteKey).run();
-      return { ok: false, code: 'daily_turns_exhausted', retryAfter: 86400 - (t % 86400) };
-    }
     return { ok: true };
   }
 
@@ -130,13 +123,11 @@ export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now
     const s = scopes(userId);
     const rows = (await stmt('SELECT scope, held, spent FROM solo_budget WHERE scope IN (?, ?, ?)', s.global, s.userDay, s.userMonth).all()).results || [];
     const get = k => rows.find(r => r.scope === s[k]) || { held: 0, spent: 0 };
-    const turns = await stmt('SELECT count FROM solo_rate WHERE key = ?', `turn-day:${userId}:${day()}`).first();
     const caps = await personalLimits(userId);
     return {
       heldTodayMicro: get('userDay').held, heldMonthMicro: get('userMonth').held,
       globalRemainingMicro: Math.max(0, limits.globalMonthlyMicro - get('global').held - get('global').spent),
       dayResetsAt: new Date(Date.parse(day()+'T00:00:00Z')+86400000).toISOString(),
-      turnsToday: turns?.count || 0, dailyTurns: limits.userDailyTurns,
       spentTodayMicro: get('userDay').spent, dailyMicro: caps.dailyMicro,
       spentMonthMicro: get('userMonth').spent, monthlyMicro: caps.monthlyMicro,
     };
