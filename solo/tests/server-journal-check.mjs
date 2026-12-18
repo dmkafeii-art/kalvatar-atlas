@@ -22,7 +22,8 @@ const past=await play(free(original));
 ok(past.r.body.journal.input.text===original&&!past.r.body.playtest,'private transcript captures exact text without diagnostics');
 ok(past.r.body.journal.start.placeId==='goldwind'&&past.r.body.journal.participants.includes('local:oswin'),'record actual location and speaker');
 ok((await A.post(path+'/turns',past.body)).body.replayed,'replay preserves one transcript');
-for(let i=0;i<5;i++)await play(choice('wait'));
+// Repeated conversations with the same NPC on unrelated topics must not crowd out a specific older fact.
+for(let i=0;i<14;i++)await play(free('I ask Oswin about local fishing.'));
 const query=await A.get(path+'/turns?search=cafe&npc=local%3Aoswin&place=goldwind');
 ok(query.status===200&&query.body.turns.length===1&&query.body.turns[0].journal.input.text===original,'search all committed turns with folded accents, speaker and place');
 const no=await A.get(path+'/turns?search=cafe&npc=local%3Anell');
