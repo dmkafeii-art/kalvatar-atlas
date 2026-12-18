@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-18, Flare: Our Way to the Top! for Nova
+
+- Kafeii's new campaign for Lucy Grant and Possum is now shareable. The full DM brief (state of play, rules, every tab of the campaign document, secrets included) is in the shared Drive folder, in the new subfolder **Campaign Briefs (private, Nova and Flare)**, next to `our-way-to-the-top-journal.json`, the player-safe journal in the kalvatar-adventure format. Kafeii creates the campaign on the Campaigns host and loads it with Import adventure. Secrets stay in Drive, never here: this file is public.
+- `campaigns.js` and `pack2.js` gain a discovery preset `top` ("Our Way to the Top!") in both pickers: Kalvatar, Goldwind, the Heartland, Lucy, Possum, Avalan, Albion, the Karnivool, Brag, Emma, Andy, House Aldermere, the Hunters, companies, the Citadel, the Ranking, the Reckoners' Hall, Ecler, tenants, Bells and Watches, and the travel, calendar, coinage, companions and hospitality basics. `prepare-campaign-site.mjs` now loads `campaigns.js?v=36`; the Campaigns host needs its usual redeploy to show the preset.
+- Where the table is: still session 0, Restday morning (Okram 26th, 175 EC), at Aldermere House. The Lodge, the kite, Skitt's moot, the show and the League's letter happen Restday afternoon and night.
+
 ## 2026-12-16, Nova: Dante, public Hunter profile
 
 - Owner approved Dante as an official Atlas character: Silver Hunter, elf, The Black Bulls, appearance, combat improvisation and public reputation. The exact homeland is unresolved; no surname, age, company rank, captain, ship, location, new event, intimate relationship or private adventure clue added. Bilingual source-limited folk entry with two aligned sections and four facts; no new art. New share pages use the Atlas cover; data and script cache revisions bumped. Existing entries preserved byte-for-byte apart from append separators. Public profile is not an automatic RPG encounter; private contacts handled separately. Atlas CI initially failed on the pre-existing map builder extraction of a gods-local `regions` variable. Anchored that extraction to the actual map array and verified it parses; retry CI. Browser/deployment pending.

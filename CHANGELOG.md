@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-18
+
+- Campaigns: a discovery preset for Our Way to the Top!, offered when charting a campaign. (Flare, at Kafeii's request)
+
 ## 2026-12-15, Nova: Twist identity disambiguation
 
 - Twist identity disambiguation (EN/ES): Atlas documents Elowen Silverthorn / Elowen Espinaplata (necromancer of Briarcrown), not Elowen Lindholm. Random Hunter cards now explicitly marked generated; legacy generated card shapes recognized without altering storage, stats or names. New random draws retry exact readable folk title collisions, including both Elowen title spellings; bounded fallback is still labeled generated. Manual registration of the exact official Elowen title links to her public entry and identifies her role, without asserting a Ranking or inventing stats. Older ambiguous Elowen cards with no reliable origin say unverified. No new canon or art, odds tiers unchanged. Syntax and collection/identity regression checks passed; live browser QA pending.
