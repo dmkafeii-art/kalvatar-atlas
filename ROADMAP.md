@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner-confirmed 18 Dec):** bounded alpha room-guest continuity repair for older saves without a Retcon snapshot. Explicit player-confirmed local NPC only, no AI spend, time, payment, romance or recruitment change. Branch `nova/solo-room-continuity-repair`; coordinate Flare #89 and narration revision #88.
+
 - **Implemented — Nova (owner approved 18 Dec; CI pending):** alpha-only one-turn Retcon, versioned rollback, private reason, no billing rollback; service/UI coordination with Flare (#80). Branch `nova/solo-retcon`.
 
 - **Implemented — Nova (CI pending, owner request 18 Dec):** bounded validated routine action sequences in free roleplay, with sequential state/affordance checks, one narration and no unauthorized effects. Branch `nova/solo-routine-action-sequences`.
