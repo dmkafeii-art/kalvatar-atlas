@@ -170,7 +170,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Solo RPG (Nova)
 
-- **In progress — Flare (18 Dec, issue #80):** P0 integration and regression audit of `nova/solo-rpg` (merged branches, stale PRs #53/#54/#55, full suites, owner playtest failures, soundtrack, staging/live differences), then P1 rules and Atlas data integration one slice at a time. Branch `flare/solo-p0-audit`; fixes in narrow `flare/solo-…` branches with PRs against `nova/solo-rpg`. No push to `nova/solo-rpg` (it builds the live Worker), no paid calls, caps or production changes.
+- **P0 audit done, P1 in progress — Flare (18 Dec, issue #80):** P0 report in #80; fixes in PR #82 (absent-person guard + owner-failure suite) and PR #84 (soundtrack Chromium check). Scope: P0 integration and regression audit of `nova/solo-rpg` (merged branches, stale PRs #53/#54/#55, full suites, owner playtest failures, soundtrack, staging/live differences), then P1 rules and Atlas data integration one slice at a time. Branch `flare/solo-p0-audit`; fixes in narrow `flare/solo-…` branches with PRs against `nova/solo-rpg`. No push to `nova/solo-rpg` (it builds the live Worker), no paid calls, caps or production changes.
 
 - **Implemented — Nova (17 Dec), `nova/solo-astra-pilot`:** Kafeii approved GPT-6.3 Astra; low effort interactive profile with model-aware output and cost reserve, conservative cache accounting and optional single-attempt under available headroom. Same existing caps and ledger; mini rollback profile. CI and live rollout pending.
 

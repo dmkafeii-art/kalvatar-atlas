@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG — P0 integration audit (Flare, 18 Dec, issue #80)
+
+- Baseline `nova/solo-rpg` @ `aae28db` (v33). play.kalvatar.com serves it byte for byte (8 client files, 4 MP3s). Live narrator `gpt-6.2-sol` / `gpt-6.3-astra` per the public session endpoint. **Every push to `nova/solo-rpg` deploys** through Workers Builds `kalvatar-solo-staging` (11/11 since 17 Dec), so "merged" means "live". Full report: issue #80.
+- Node 24: 44/44 suites, Chromium 103/103, dry-runs OK. `campaign-migration-check` fails only on Node 22 (SQLite warning on stderr).
+- Owner failures replayed with a deliberately wrong narrator, EN/ES, fresh and legacy saves. Only Oswin → Emma reproduced (11 of 13 phrasings from the Lodge). Fixed in PR #82 (`flare/solo-absent-target`), with `solo/tests/server-p0-audit-check.mjs` (158 assertions) and `solo/tests/fixtures/legacy-saves.json` (9 synthetic saves from the 14, 16 and 17 Dec builds). Pay-once, quotes, dry clothes, director notes, checks, isolation and legacy saves all hold.
+- Soundtrack: PR #84 (`flare/solo-soundtrack-check`, test + one CI line) checks it in Chromium under phone autoplay rules (21/21). The asset server ignores `Range` (HTTP 200 whole file): needs an iPhone check, then a Worker range handler if Safari fails.
+- PRs: close #55 (superseded) and #71 (by #73); #54 is superseded for runtime, and its craft notes and review protocol wait for Kafeii's publish decision; #53 and `nova/solo-character-origins` go to P1. #83 test-merged with #82 and #84, no blocking findings.
+- Next (Flare, P1): d20 probability tables and recommendations (no rule change before Kafeii approves), then the Atlas → RPG adapter audit.
+
 ## Solo RPG — routine action sequences (Nova, 18 Dec)
 
 - Branch `nova/solo-routine-action-sequences` targeting `nova/solo-rpg`. Bounded explicit bilingual sequences (up to four steps) compose existing locally validated travel within a city, purchase, owned-item consumption, clothing, room entry/exit, paid-room rest, mundane work and final interaction affordances on a draft; commit once or clarify without partial charges/moves. Per-step costs/time shown in game and journal, even with zero net inventory change. No new lore, no extra model calls, no save schema migrations. Risky checks/quests and undefined or ambiguous steps stay separate; no model authority over sequence effects. Bilingual synthetic checks added to existing outfit suite; CI pending. Alpha v33.
