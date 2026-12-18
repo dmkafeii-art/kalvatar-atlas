@@ -517,7 +517,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!plan&&action.type==='roll')return error(409,'no_pending_roll');
     if (save.state.status === 'ended') return error(409, 'save_ended');
 
-    const admitted = await budget.admitTurn(user.userId,{continuation:action.type==='roll'});
+    const admitted = await budget.admitTurn(user.userId);
     if (!admitted.ok) return error(429, admitted.code, { retryAfter: admitted.retryAfter }, { 'Retry-After': String(admitted.retryAfter) });
 
     // Lease the save for this turn so two requests never spend on the same version at once.
