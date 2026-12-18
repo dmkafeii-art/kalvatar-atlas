@@ -106,6 +106,18 @@ try{
  check(await ev("document.querySelector('#dmResponse [data-speaker-id=\"local:contact:1\"] .dialogue-name')?.textContent==='Iven Browser'"),'speaker label after refresh');
  await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'mobile width');
+ await click('#journalShortcut');
+ check(await ev("document.querySelector('#journalPanel').open && document.querySelector('#journal').textContent.includes('Hello!')"),'private transcript opens and retains exact player input');
+ await ev("document.querySelector('#journalText').value='Hello!';document.querySelector('#journalNpc').value='local:contact:1';true");
+ await click('#journalFilters button[type=submit]');
+ await until(()=>ev("document.querySelectorAll('#journal .journal-entry').length===1 && document.querySelector('#journal').textContent.includes('Hello!')"),'server-filtered conversation');
+ await click('#journal .journal-star');await waitIdle();
+ check(await ev("document.querySelector('#journal .journal-star').getAttribute('aria-pressed')==='true'"),'persistent bookmark from journal');
+ await click('#journalChronicle');check(await ev("document.querySelector('#journalChronicle').getAttribute('aria-pressed')==='true' && !document.querySelector('#journal .journal-player')"),'chronicle view');
+ await click('#journalQuests');check(await ev("document.querySelector('#journal').textContent.includes('Completed') && document.querySelector('#journal').textContent.includes('Oswin')"),'quest log includes known giver and status');
+ await click('#journalCharacters');check(await ev("document.querySelector('#journal').textContent.includes('Iven Browser') && document.querySelector('#journal .journal-conversations')"),'character history');
+ await click('#journalTranscript');check(await ev("document.querySelector('#exportText').href.endsWith('/export?format=text')"),'readable export link');
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'journal fits mobile viewport');
  check(await ev("(()=>{const r=document.querySelector('#dmResponse').getBoundingClientRect(),s=document.querySelector('#dmResponse .npc-dialogue').getBoundingClientRect();return s.left>=r.left&&s.right<=r.right&&s.width>0})()"),'nested dialogue fits mobile response card');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
  check(errors.length===0,'no JS exceptions: '+errors.join('; '));console.log(assertions+' browser assertions passed');
