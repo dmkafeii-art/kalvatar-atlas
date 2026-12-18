@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (owner approved 17 Dec; CI pending):** integrate reviewed rounds three through five, 49 bilingual reference-keyed NPC portrayals. PR #73 reconciled with scene-presence and grounded DM memory changes; no new encounters or permissions.
+
 - **Implemented — Nova (CI pending; owner request 17 Dec):** authoritative save-local DM memory of consequential outcomes plus relevance-aware action context. Branch `nova/solo-grounded-memory`.
 
 - **Implemented — Nova (CI pending; owner request 17 Dec):** save-local scene separation, explicit new conversational targets and actionable dialogue pacing. Branch `nova/solo-scene-presence`.
