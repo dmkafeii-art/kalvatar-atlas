@@ -21,6 +21,8 @@ export const LIMITS = Object.freeze({
   events: 200,
   eventText: 240,
   recentTurns: 12,
+  outcomes: 30,
+  outcomeText: 460,
   summary: 4000,
   flags: 300,
   factionStanding: 10,
@@ -156,6 +158,9 @@ export function validateState(state, world) {
   if (hist.focus != null && (typeof hist.focus !== 'string' || !ID.test(hist.focus))) fail('history focus');
   if (hist.sceneApart != null && (!Array.isArray(hist.sceneApart) || hist.sceneApart.length > LIMITS.npcs ||
     new Set(hist.sceneApart).size !== hist.sceneApart.length || hist.sceneApart.some(id=>typeof id!=='string'||!ID.test(id)||!state.npcs[id]))) fail('history scene separation');
+  if(hist.outcomes!=null&&(!Array.isArray(hist.outcomes)||hist.outcomes.length>LIMITS.outcomes||hist.outcomes.some((f,i)=>
+    !f||!isInt(f.turn,1,hist.turns)||(i>0&&f.turn<=hist.outcomes[i-1].turn)||!world.isPlace(f.placeId)||
+    (f.siteId!=null&&!world.siteOf(f.placeId,f.siteId))||!isBilingual(f.text,LIMITS.outcomeText)||!f.text.en.trim()||!f.text.es.trim())))fail('confirmed outcomes');
   if (hist.restores != null && !isInt(hist.restores, 0, 1e7)) fail('history restores');
   // Optional, backward-compatible server-staged check. No die is stored or exposed.
   if(state.pendingCheck!=null){
@@ -197,3 +202,4 @@ export function migrateState(state) {
 export function newSecret(seed) {
   return { schemaVersion: STATE_SCHEMA_VERSION, seed, scene: {} };
 }
+
