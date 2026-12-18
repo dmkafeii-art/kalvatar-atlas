@@ -56,7 +56,7 @@ export function resolveNamedAddress(text, people, lang='en') {
 export function resolveNamedVisit(text,people,lang='en',quests=[]){
   const plain=folded(text).replace(/^[\s*]+|[\s.!*]+$/gu,'');
   const m=plain.match(/^(?:(?:i (?:want|would like) to|i|quiero|quisiera|voy a)\s+)?(?:go back to|head back to|return to|walk back to|go (?:to see|see|to)|visit|regres(?:o|ar|a) (?:con|a ver a|donde|a donde esta|a)|vuelvo (?:con|a ver a|donde|a)|volver (?:con|a ver a|donde|a)|voy (?:con|a ver a|donde)|ir (?:con|a ver a|donde)|visito|visitar)\s+(.+)$/u);
-  const delivery=!m?plain.match(/^(?:(?:i (?:want|would like) to|i|quiero|quisiera|voy a)\s+)?(?:(?:return|give|hand|bring|deliver|take)\s+(.+?)\s+(?:back\s+)?to|(?:le\s+)?(?:devuelvo|devolver|entrego|entregar|llevo|llevar|doy|dar)\s+(.+?)\s+a)\s+(.+)$/u):null;
+  const delivery=!m?plain.match(/^(?:(?:i (?:want|would like) to|i|quiero|quisiera|voy a)\s+)?(?:(?:return|give|hand|bring|deliver|take)\s+(.+?)\s+(?:back\s+)?to|(?:le\s+|se\s+l[ao]s?\s+)?(?:devuelvo|devolver(?:le|sel[ao]s?)?|entrego|entregar(?:le|sel[ao]s?)?|llevo|llevar(?:le|sel[ao]s?)?|doy|dar(?:le|sel[ao]s?)?)\s+(.+?)\s+a)\s+(.+)$/u):null;
   if(!m&&!delivery)return null;
   const target=(m?m[1]:delivery[3]).trim();
   const hits=(people||[]).filter(n=>{
@@ -475,6 +475,35 @@ export function createEngine({ world, scenarios = [] }) {
           ...(next?{next:{id:next.id,label:textOf(next.label,lang),...knownLocation(state,next.at),...(stepNpc?.met?{npc:stepNpc.id}:{}),...(next.when?.has?{requiredItem:textOf(itemName(state,next.when.has),lang)}:{})}}:{}),
           ...(q.status==='completed'?{rewarded:q.rewarded}:{})};
       });
+  }
+
+  // The one known, absent person a free action points at: named outright, or implied by the quest item
+  // the player carries for them. Nobody when someone present is named or explicitly addressed, or when
+  // the text is ambiguous. Returns the last known place and district, and whether the text moves or hands over.
+  function absentTarget(state,ctx){
+    const text=folded(ctx.input.inCharacter);
+    if(!text||ctx.conversation.addressed||ctx.conversation.visit||ctx.conversation.newAddressee)return null;
+    const tokens=text.match(/[\p{L}\p{N}]+/gu)||[], words=new Set(tokens), joined=' '+tokens.join(' ')+' ';
+    const nameWords=n=>(typeof n.name==='object'?Object.values(n.name):[n.name]).map(folded).filter(Boolean);
+    const named=n=>nameWords(n).some(full=>{
+      const t=full.match(/[\p{L}\p{N}]+/gu)||[];
+      return t.length>0&&(joined.includes(' '+t.join(' ')+' ')||(t[0].length>=3&&words.has(t[0])));
+    });
+    const present=physicallyHere(state);
+    if(present.some(named))return null;
+    const ids=new Set(present.map(n=>n.id));
+    const known=Object.values(state.npcs).filter(n=>(n.met||n.status==='companion')&&!ids.has(n.id));
+    const moving=/\b(?:go|goes|going|head|heading|walk|run|hurry|return|returning|back|bring|take|deliver|give|hand|visit|find|seek|look for|voy|vamos|ir|vuelvo|volver|regres\w*|llev\w*|devuelv\w*|devolv\w*|entreg\w*|doy|dar\w*|visit\w*|busc\w*|camino|corro)\b/u.test(text);
+    const byName=known.filter(named);
+    if(byName.length>1)return null;
+    if(byName.length===1){const n=byName[0];return {id:n.id,placeId:n.placeId,siteId:n.siteId??null,moving};}
+    const owed=questContinuity(state).filter(q=>q.status==='active'&&q.next?.npc&&q.next.requiredItem&&!ids.has(q.next.npc)&&state.npcs[q.next.npc]).filter(q=>{
+      const own=new Set(nameWords(state.npcs[q.next.npc]).flatMap(n=>n.split(/\s+/u)));
+      return (folded(q.next.requiredItem).match(/[\p{L}\p{N}]{4,}/gu)||[]).some(w=>words.has(w)&&!own.has(w.replace(/s$/u,''))&&!own.has(w));
+    });
+    if(owed.length!==1)return null;
+    const q=owed[0];
+    return {id:q.next.npc,placeId:q.next.placeId,siteId:q.next.siteId??null,moving};
   }
 
   // A social check is an optional approach toward the current interlocutor,
@@ -1257,6 +1286,19 @@ export function createEngine({ world, scenarios = [] }) {
       record.rejected.push({stage:'interpret',why:'talk target differs from new addressee'});
       selected=ctx.conversation.roleTarget?offered.find(a=>a.available&&a.npc===ctx.conversation.roleTarget&&a.kind==='talk')||null:null;
       narratorCheck=null;
+    }
+    // A known person the player names, or the recipient of a quest item they carry, who is not here
+    // is never replaced by someone who is (owner playtest: Oswin's satchel went to Emma). The engine
+    // routes toward that person's last known district in this town, or selects nothing.
+    if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&selected?.npc){
+      const absent=absentTarget(state,ctx);
+      const focusSpeech=selected.npc===state.history.focus&&(!absent?.moving||/[?¿"“«]/u.test(ctx.input.inCharacter));
+      if(absent&&selected.npc!==absent.id&&!focusSpeech){
+        record.rejected.push({stage:'interpret',why:'absent named person replaced by '+selected.npc});
+        const route=absent.placeId===state.location.placeId&&absent.siteId&&absent.siteId!==state.location.siteId?offered.find(a=>a.available&&a.id==='move:'+absent.siteId):null;
+        selected=route||null;narratorCheck=null;
+        record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'absent-target'};
+      }
     }
     // A food search is its own free action: no charge or automatic entry, regardless of the model's pick.
     // Other unmistakable inquiries may prompt dialogue or a free look, but cannot accept a paid offer.
