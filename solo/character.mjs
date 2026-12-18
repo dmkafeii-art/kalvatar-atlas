@@ -54,18 +54,35 @@ export function normalizeAdventure(input){
   if(!Object.hasOwn(ADVENTURE_CLASSES,input.class)||!Number.isInteger(input.level)||input.level<1||input.level>20)throw new TypeError('Invalid adventure profile');
   return {class:input.class,level:input.level,capabilities:clean(input.capabilities??'',600)};
 }
+// Profession grants its fixed training; the player may choose enough additional
+// skills to make four total. No duplicated or client-supplied derived bonuses.
+export const MAX_TRAINED_SKILLS=4;
+export const TRAINING_BONUS=2;
+export function electiveTraining(profession,input=[]){
+  const base=PROFESSIONS[profession]?.trained;
+  if(!base||!Array.isArray(input)||input.length>MAX_TRAINED_SKILLS-base.length||
+     input.some(s=>typeof s!=='string'||!Object.hasOwn(SKILLS,s)||base.includes(s))||
+     new Set(input).size!==input.length)throw new TypeError('Invalid skill training');
+  return Object.keys(SKILLS).filter(s=>input.includes(s));
+}
+export function skillBonus(character,skill){
+  if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
+  const attribute=SKILLS[skill].attribute,attributeModifier=character.attributes[attribute];
+  const proficiency=character.trained.includes(skill)?TRAINING_BONUS:0;
+  return {attribute,attributeModifier,proficiency,modifier:attributeModifier+proficiency};
+}
 export function createCharacter(input){
   if(!input||!Object.hasOwn(PROFESSIONS,input.profession)||!Object.hasOwn(BACKGROUNDS,input.background)||!Object.hasOwn(DEATH_MODES,input.deathMode))throw new TypeError('Invalid character selection');
   const sex=input.sex??'unspecified',orientation=input.orientation??'unspecified';
   if(!Object.hasOwn(SEXES,sex)||!Object.hasOwn(ORIENTATIONS,orientation))throw new TypeError('Invalid identity selection');
-  const attributes=validateAttributes(input.attributes);
-  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(input.adventure!=null?{adventure:normalizeAdventure(input.adventure)}:{}),trained:[...PROFESSIONS[input.profession].trained]};
+  const attributes=validateAttributes(input.attributes),electiveSkills=electiveTraining(input.profession,input.electiveSkills??[]);
+  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(input.adventure!=null?{adventure:normalizeAdventure(input.adventure)}:{}),...(electiveSkills.length?{electiveSkills}:{}),trained:[...PROFESSIONS[input.profession].trained,...electiveSkills]};
 }
 export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD20}={}){
   if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
   const c=createCharacter(character);
-  const attribute=SKILLS[skill].attribute;
-  return {...resolveCheck({attribute:c.attributes[attribute],trained:c.trained.includes(skill),dc,mode,rollD20}),skill,attribute};
+  const bonus=skillBonus(c,skill);
+  return {...resolveCheck({attribute:bonus.attributeModifier,trained:bonus.proficiency>0,dc,mode,rollD20}),...bonus,skill};
 }
 
 

@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner request 18 Dec):** contextual optional social checks, visible skill/DC/bonus on suggested actions, editable elective skill training and difficulty guidance. Branch `nova/solo-social-skills`; preserve existing saves and engine-owned rolls.
+- **Implemented — Nova (CI pending, owner request 18 Dec):** contextual optional social checks, visible skill/DC/bonus on suggested actions, editable elective skill training and difficulty guidance. Branch `nova/solo-social-skills`; preserve existing saves and engine-owned rolls.
 
 - **In progress — Nova (owner approved 18 Dec):** private searchable campaign journal, chronicle, quest and character history, bookmarks and bounded relevance-based recall from committed turns. Branch `nova/solo-campaign-journal`.
 

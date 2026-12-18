@@ -5,7 +5,7 @@
 // proposes is dropped and recorded.
 import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext } from './living-world.mjs';
 import { DIFFICULTIES } from '../../rules.mjs';
-import { SKILLS, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
+import { SKILLS, skillBonus, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -226,7 +226,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Full outfits, not a coat, boots or an accessory. Other goods retain their normal effects.
   const fullOutfit = it => it.localId==='gear:clothes'||/^(?:working clothes|ropa de trabajo)\b/i.test(it.name?.en||'');
   const itemKey = it => it.itemId||it.localId;
-  const immutableCharacter=({bio,goal,appearance,adventure,...base})=>base;
+  const immutableCharacter=({bio,goal,appearance,adventure,electiveSkills,trained,...base})=>base;
   function outfitState(state){
     const owned=state.inventory.filter(fullOutfit);
     const worn=owned.find(i=>itemKey(i)===state.outfit?.worn)||owned.find(i=>i.localId==='gear:clothes')||null;
@@ -401,6 +401,51 @@ export function createEngine({ world, scenarios = [] }) {
       });
   }
 
+  // A social check is an optional approach toward the current interlocutor,
+  // never a substitute for normal dialogue, a guaranteed favor or consent.
+  function socialActions(state,add){
+    const known=npcsHere(state).filter(n=>n.met||n.status==='companion');
+    const n=known.find(n=>n.id===state.history.focus)||(known.length===1?known[0]:null);
+    if(!n)return;
+    const t=n.relationship.trust;
+    const approaches=[
+      {skill:'persuasion',dc:t>=2?10:t<0?16:13,
+       en:'Persuade '+n.name.en+' to offer a useful lead',es:'Intenta persuadir a '+n.name.es+' para que te dé una pista útil',
+       good:['Your appeal is convincing; the NPC can offer a useful lead within their own knowledge and limits.','Tu argumento resulta convincente; el PNJ puede ofrecer una pista útil dentro de lo que sabe y sus límites.'],
+       bad:['Your appeal is not convincing; the NPC may decline, explain why or suggest another approach.','Tu argumento no convence; el PNJ puede negarse, explicar por qué o sugerir otro enfoque.']},
+      {skill:'deception',dc:t<0?16:13,
+       en:'Bluff to '+n.name.en+' that you know more than you do',es:'Engaña a '+n.name.es+' fingiendo saber más de lo que sabes',
+       good:['Your bluff sounds credible, but does not create facts, evidence or permissions.','Tu engaño suena creíble, pero no crea hechos, pruebas ni permisos.'],
+       bad:['Your bluff fails to convince; the NPC may become wary or ask for clarification.','Tu engaño no convence; el PNJ puede desconfiar o pedir una aclaración.']},
+      {skill:'insight',dc:13,
+       en:'Read '+n.name.en+'’s reactions',es:'Interpreta las reacciones de '+n.name.es,
+       good:['You notice a meaningful observable cue, without reading thoughts or discovering hidden facts.','Notas una señal observable y relevante, sin leer pensamientos ni descubrir hechos ocultos.'],
+       bad:['Their reactions are inconclusive; do not invent a false fact.','Sus reacciones no son concluyentes; no inventes un hecho falso.']}
+    ];
+    for(const a of approaches)add({id:'social:'+a.skill+':'+n.id,kind:'social',npc:n.id,minutes:3,
+      label:{en:a.en,es:a.es},check:{skill:a.skill,dc:a.dc},
+      success:{text:{en:a.good[0],es:a.good[1]},effects:[]},failure:{text:{en:a.bad[0],es:a.bad[1]},effects:[]}});
+  }
+  // Reserve two approaches whenever a present, known interlocutor exists,
+  // without replacing quest beats, ordinary talk or the opportunity to leave.
+  function suggestedActions(open,preferred=[],focus=null){
+    const ordinary=open.filter(a=>a.kind!=='social'&&a.kind!=='drop');
+    const social=open.filter(a=>a.kind==='social');
+    const reserved=social.length?2:0, out=[];
+    const add=(a,cap)=>{if(a&&out.length<cap&&!out.some(x=>x.id===a.id))out.push(a)};
+    for(const ch of preferred)add(ordinary.find(a=>a.id===ch.id),5-reserved);
+    const focusExit=ordinary.find(a=>a.npc===focus&&['part','dismiss'].includes(a.kind));
+    add(focusExit,5-reserved);
+    // Preserve a normal conversation option even if the narrator suggested only movement.
+    const talk=ordinary.find(a=>a.kind==='talk'&&a.npc===focus)||ordinary.find(a=>a.kind==='talk');
+    if(talk&&!out.some(a=>a.kind==='talk')&&reserved&&out.length>=5-reserved)out.pop();
+    if(reserved)add(talk,5-reserved);
+    for(const a of suggest(ordinary,5))add(a,5-reserved);
+    for(const a of social.filter(a=>a.check.skill==='persuasion'||a.check.skill==='deception'))add(a,5);
+    for(const a of [...social,...ordinary])add(a,5);
+    return out;
+  }
+
   // Every action the engine will accept this turn, with its mechanics already decided.
   function affordances(state) {
     const lang = state.language, loc = here(state), list = [];
@@ -420,6 +465,7 @@ export function createEngine({ world, scenarios = [] }) {
     if (state.status !== 'active') return list;
     for(const it of dryOutfits(state))add({id:'change:'+itemKey(it),kind:'change',wearItem:itemKey(it),minutes:5,label:{en:'Change into '+it.name.en,es:'Ponte '+it.name.es},outcome:{text:{en:'You change into dry clothes.',es:'Te cambias a ropa seca.'},effects:[{type:'condition_remove',condition:'soaked'}]}});
     lodgingActions(state,add);
+    socialActions(state,add);
     // Being in the same district is not the same as being in the same encounter.
     for(const n of physicallyHere(state).filter(n=>n.met&&(state.history.sceneApart||[]).includes(n.id))){
       add({id:'approach:'+n.id,kind:'approach',npc:n.id,label:{en:'Rejoin '+n.name.en,es:'Vuelve con '+n.name.es},minutes:2,outcome:{text:{en:'You approach '+n.name.en+' again.',es:'Vuelves a acercarte a '+n.name.es+'.'},effects:[]}});
@@ -899,9 +945,11 @@ export function createEngine({ world, scenarios = [] }) {
           selected=target;
           record.interpretation={affordance:target.id,intent:ctx.input.inCharacter,check:null,source:'local-greeting'};
         }else{
-        const res = await narrator.interpret(ctx);
+        // Social presets are deliberate button actions; typed requests retain their actual intent.
+        const interpretCtx={...ctx,affordances:ctx.affordances.filter(a=>a.kind!=='social')};
+        const res = await narrator.interpret(interpretCtx);
         record.calls.push(res.usage);
-        const v = validateInterpretation(res.proposal, ctx);
+        const v = validateInterpretation(res.proposal, interpretCtx);
         record.interpretation = v.value;
         record.rejected.push(...v.errors.map(why => ({ stage: 'interpret', why })));
         if (!v.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable interpretation', 502);
@@ -916,7 +964,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     // Never let a generic chat selection contradict an explicit present addressee.
     // Substantive non-dialogue actions and the inquiry safeguards remain authoritative.
-    if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&ctx.conversation.addressed&&selected?.kind==='talk'&&selected.npc!==ctx.conversation.addressed.id){
+    if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&ctx.conversation.addressed&&['talk','social'].includes(selected?.kind)&&selected.npc!==ctx.conversation.addressed.id){
       record.rejected.push({stage:'interpret',why:'talk target differs from explicit addressee'});
       selected=offered.find(a=>a.available&&a.id===`talk:${ctx.conversation.addressed.id}`)||null;
       narratorCheck=null;
@@ -924,7 +972,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     // Asking a different person never falls back to the old interlocutor. A concrete
     // role match can be used; otherwise the DM may describe an anonymous local's answer.
-    if(!resume&&!oocOnly&&ctx.conversation.newAddressee&&selected?.kind==='talk'&&selected.npc!==ctx.conversation.roleTarget){
+    if(!resume&&!oocOnly&&ctx.conversation.newAddressee&&['talk','social'].includes(selected?.kind)&&selected.npc!==ctx.conversation.roleTarget){
       record.rejected.push({stage:'interpret',why:'talk target differs from new addressee'});
       selected=ctx.conversation.roleTarget?offered.find(a=>a.available&&a.npc===ctx.conversation.roleTarget&&a.kind==='talk')||null:null;
       narratorCheck=null;
@@ -956,10 +1004,10 @@ export function createEngine({ world, scenarios = [] }) {
     // Freeze the approved check and the original action without consuming dice, time, items or story turns.
     // The service persists this plan with its original dice basis and restores it on a player Roll.
     if(deferChecks&&!resume&&(selected?.check||narratorCheck)){
-      const c=selected?.check||narratorCheck, skill=c.skill,attribute=SKILLS[skill].attribute;
+      const c=selected?.check||narratorCheck, skill=c.skill;
       return {pending:{action,selected:selected?.id||null,interpretation:record.interpretation,
         check:{skill,dc:c.dc,mode:c.mode||'normal',stakes:c.stakes||'none',reason:c.reason||''},
-        modifier:state.character.attributes[attribute]+(state.character.trained.includes(skill)?2:0)},record};
+        modifier:skillBonus(state.character,skill).modifier},record};
     }
 
     // Resolve with server dice.
@@ -1155,7 +1203,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Keep an individual conversation's last beat through site changes, independent of the global recap.
     // Do not store a GM aside, movement, or unrelated actions as something the NPC heard.
     if(!restoring&&!oocOnly&&!ctx.input.outOfCharacter.length&&JSON.stringify(state.location)===JSON.stringify(next.location)){
-      const partner=selected?.npc&&['talk','quest'].includes(selected.kind)?selected.npc:!selected?(ctx.conversation.addressed?.id||nv.value.speaker):null;
+      const partner=selected?.npc&&(['talk','quest'].includes(selected.kind)||(selected.kind==='social'&&selected.check.skill!=='insight'))?selected.npc:!selected?(ctx.conversation.addressed?.id||nv.value.speaker):null;
       if(canFocus(partner))next.npcs[partner].lastExchange={player:conversationExcerpt(next.history.lastExchange.player,180),reply:conversationExcerpt(next.history.lastExchange.reply,280)};
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120));
@@ -1173,14 +1221,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
-    const choices = [];
-    for (const ch of nv.value.choices) { const offeredAction=open.find(a=>a.id===ch.id); if(offeredAction&&!choices.some(x=>x.id===ch.id))choices.push({id:ch.id,label:textOf(offeredAction.label,lang)}); }
-    const focusExit=open.find(a=>a.npc===next.history.focus&&['part','dismiss'].includes(a.kind));
-    if(focusExit&&choices.length<5&&!choices.some(c=>c.id===focusExit.id))choices.push({id:focusExit.id,label:textOf(focusExit.label,lang)});
-    for (const a of suggest(open, 5)) {
-      if (choices.length >= 5) break;
-      if (!choices.some(c => c.id === a.id)) choices.push({ id: a.id, label: textOf(a.label, lang) });
-    }
+    const choices = suggestedActions(open,nv.value.choices,next.history.focus).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     record.dice = dice.used;
     record.affordance = selected?.id || null;
@@ -1193,7 +1234,7 @@ export function createEngine({ world, scenarios = [] }) {
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
       ...(!oocOnly && Array.isArray(nv.value.speech) ? { speech: nv.value.speech.map(({index,npc}) => ({index,id:npc,name:next.npcs[npc]?.name||null})) } : {}),
       action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: oocOnly ? 'ooc' : 'free' },
-      check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
+      check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, attributeModifier:check.attributeModifier, proficiency:check.proficiency, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
       delta: summarizeDelta(state, next),
       choices,
       lore: lore.map(l => ({ ref: l.ref, title: l.title, kind: l.kind })),
@@ -1217,7 +1258,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...publicState,
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
-      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,modifier:pendingCheck.modifier}:null,
+      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier}:null,
       preferences: normalizeNarrative(state.preferences),
       localScene: roomScene(state),
       lodging: roomView(state),
@@ -1227,8 +1268,8 @@ export function createEngine({ world, scenarios = [] }) {
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
-      choices: suggest(offered.filter(a => a.available), 5).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
-      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: a.check } : {}) })),
+      choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
+      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: {...a.check,...skillBonus(state.character,a.check.skill)} } : {}) })),
     };
   }
 

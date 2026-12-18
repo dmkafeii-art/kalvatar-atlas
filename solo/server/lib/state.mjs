@@ -97,7 +97,7 @@ export function validateState(state, world) {
   if (!['active', 'defeated', 'ended'].includes(state.status)) fail('status');
   normalizeNarrative(state.preferences); // legacy saves default to PG-13
   const derived = createCharacter(state.character); // re-validates every character field
-  if (JSON.stringify(derived.trained) !== JSON.stringify(state.character.trained)) fail('training does not match the profession');
+  if (JSON.stringify(derived.trained) !== JSON.stringify(state.character.trained)) fail('training does not match profession and elected skills');
   if (!ATTRIBUTES.every(a => Number.isInteger(state.character.attributes[a]))) fail('attributes');
   const h = state.health;
   if (!isInt(h?.max, 1, 999) || !isInt(h.current, 0, h.max) || !Array.isArray(h.conditions) || h.conditions.length > LIMITS.conditions || !h.conditions.every(c => DRAFT.conditions.includes(c))) fail('health');
