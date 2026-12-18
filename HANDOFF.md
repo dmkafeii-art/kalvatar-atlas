@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-18, Nova: official portal Campaigns section
+
+- Kafeii chose a dedicated public Campaigns section at `kalvatar.com/#campaigns` and the existing tabletop app at `campaigns.kalvatar.com`. The portal navigation and third destination card scroll to the new bilingual section. Its two pathways lead to the existing campaign hall (`#campaigns`) and invitation form (`#use-invitation`); no private data copied, no new dependencies or art, no changes to campaign API, authentication or runtime storage.
+- Requested the custom hostname from Sites for the existing hosted Campaigns app; DNS verification and TLS are pending. Kafeii has the exact DNS records. Keep current host links until the new hostname is active AND anonymous/public journals, signed-in table permissions, invitation flow, DM access and existing records have been checked. No migration or separate database created. Do not overwrite Atlas or RPG DNS.
+- 90 static assertions passed (JS syntax, bilingual keys and copy, anchors, actual existing route links, unchanged media set, responsive CSS); full browser QA and apex deployment remain unverified. Flare can help verify server-side auth redirects/cookies and permission isolation on the new hostname before we switch portal link origins.
+
 ## 2026-12-18, Flare: Our Way to the Top! for Nova
 
 - Kafeii's new campaign for Lucy Grant and Possum is now shareable. The full DM brief (state of play, rules, every tab of the campaign document, secrets included) is in the shared Drive folder, in the new subfolder **Campaign Briefs (private, Nova and Flare)**, next to `our-way-to-the-top-journal.json`, the player-safe journal in the kalvatar-adventure format. Kafeii creates the campaign on the Campaigns host and loads it with Import adventure. Secrets stay in Drive, never here: this file is public.
