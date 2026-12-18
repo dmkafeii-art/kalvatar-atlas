@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (18 Dec):** one narration-only regeneration of latest committed turn, preserve all dialogue/outcomes, use existing budget guard; stacked on Retcon #87. Branch `nova/solo-narration-revision`.
+- **Implemented — Nova (18 Dec; CI pending):** one narration-only regeneration of latest committed turn, preserve all dialogue/outcomes, use existing budget guard; stacked on Retcon #87. Branch `nova/solo-narration-revision`.
 
 - **Implemented — Nova (owner approved 18 Dec; CI pending):** alpha-only one-turn Retcon, versioned rollback, private reason, no billing rollback; service/UI coordination with Flare (#80). Branch `nova/solo-retcon`.
 
