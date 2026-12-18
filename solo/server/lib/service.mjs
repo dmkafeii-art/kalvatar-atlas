@@ -11,7 +11,7 @@
 //   POST   /api/solo/saves/:id/language      { expectedVersion, language: 'en'|'es' }
 //   GET    /api/solo/saves/:id/export        everything the player may see, as a download
 //   POST   /api/solo/saves/:id/turns         { turnId, expectedVersion, action: { type: 'choice', choiceId } | { type: 'free', text } }
-import { normalizeNarrative } from '../../character.mjs';
+import { createCharacter, normalizeNarrative } from '../../character.mjs';
 import { TurnError } from './engine.mjs';
 import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
@@ -24,7 +24,7 @@ const MAX_BODY = 16 * 1024;
 const LEASE_SECONDS = 90;
 const MAX_ACTION_TEXT = 500;
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/profile)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -204,6 +204,29 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(s.state.pendingCheck)return error(409,'roll_required');
     if(s.state.status!=='active')return error(409,'save_ended');
     try{editContact(s.state,engine.world,body.contact);validateState(s.state,engine.world)}catch{return error(422,'invalid_contact')}
+    const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
+       WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
+      JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
+    if(!changed.meta.changes)return error(409,'stale_version');
+    const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+  }
+
+  async function updateProfile(request,id,user) {
+    const body=await readBody(request);
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!body.profile)return error(400,'invalid_profile');
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck)return error(409,'roll_required');
+    if(s.state.status!=='active')return error(409,'save_ended');
+    try{
+      const profile=body.profile;
+      if(typeof profile!=='object'||Array.isArray(profile)||Object.keys(profile).some(k=>!['bio','goal','appearance','adventure'].includes(k)))throw new TypeError('Invalid profile');
+      const current=s.state.character;
+      s.state.character={...createCharacter({...current,...profile}),origin:current.origin};
+      validateState(s.state,engine.world);
+    }catch{return error(422,'invalid_profile')}
     const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
        WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
@@ -433,6 +456,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
         if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);
         if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
+        if (sub === '/profile' && method === 'POST') return await updateProfile(request,id,user);
         if (sub === '/contacts' && method === 'POST') return await updateContact(request,id,user);
         if (sub === '/turns' && method === 'POST') return await playTurn(request, id, user);
         if (sub === '/turns' && method === 'GET') return await listTurns(url, id, user);
@@ -446,3 +470,4 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     },
   };
 }
+

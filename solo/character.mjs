@@ -48,12 +48,18 @@ function clean(value,max,required=false){
   if(typeof value!=='string'||value.length>max)throw new TypeError('Invalid text');
   const s=value.trim();if(required&&!s)throw new TypeError('Required field');return s;
 }
+export const ADVENTURE_CLASSES=Object.freeze({fighter:['Guerrero','Fighter'],barbarian:['Bárbaro','Barbarian'],bard:['Bardo','Bard'],cleric:['Clérigo','Cleric'],druid:['Druida','Druid'],monk:['Monje','Monk'],paladin:['Paladín','Paladin'],ranger:['Explorador','Ranger'],rogue:['Pícaro','Rogue'],sorcerer:['Hechicero','Sorcerer'],warlock:['Brujo','Warlock'],wizard:['Mago','Wizard'],artificer:['Artífice','Artificer']});
+export function normalizeAdventure(input){
+  if(input==null)return null;
+  if(!Object.hasOwn(ADVENTURE_CLASSES,input.class)||!Number.isInteger(input.level)||input.level<1||input.level>20)throw new TypeError('Invalid adventure profile');
+  return {class:input.class,level:input.level,capabilities:clean(input.capabilities??'',600)};
+}
 export function createCharacter(input){
   if(!input||!Object.hasOwn(PROFESSIONS,input.profession)||!Object.hasOwn(BACKGROUNDS,input.background)||!Object.hasOwn(DEATH_MODES,input.deathMode))throw new TypeError('Invalid character selection');
   const sex=input.sex??'unspecified',orientation=input.orientation??'unspecified';
   if(!Object.hasOwn(SEXES,sex)||!Object.hasOwn(ORIENTATIONS,orientation))throw new TypeError('Invalid identity selection');
   const attributes=validateAttributes(input.attributes);
-  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,trained:[...PROFESSIONS[input.profession].trained]};
+  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(input.adventure!=null?{adventure:normalizeAdventure(input.adventure)}:{}),trained:[...PROFESSIONS[input.profession].trained]};
 }
 export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD20}={}){
   if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
@@ -115,3 +121,4 @@ export function privacyInterlude(p,turn,lang='en'){
  const choices=p.interlude==='auto'&&!witty?[...pool,...(variants[p.narrator]||[])]:pool;
  return choices[Math.abs(Math.trunc(turn)||0)%choices.length][lang==='es'?0:1];
 }
+

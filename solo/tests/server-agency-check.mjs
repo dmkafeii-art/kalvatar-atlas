@@ -29,6 +29,29 @@ for(const language of ['en','es']){
 ok(npcIdentity({entry:'emma-lindholm'},'en').portrayal.includes('joyful')&&npcIdentity({entry:'emma-lindholm'},'es').portrayal.includes('alegre'),'Emma explicitly warm in both languages');
 ok(npcIdentity({id:'local:oswin',saveLocal:true},'en').portrayal!==npcIdentity({id:'local:nell',saveLocal:true},'en').portrayal,'distinct local NPC voices');
 
+// Shopping is committed by the engine, not by a narrator asserting that it happened.
+const clothes=E.world.marketAt('goldwind').find(i=>i.name.en.startsWith('Working clothes'));
+ok(Boolean(clothes),'Goldwind has a canonical complete outfit');
+const act=(s,text)=>E.playTurn({state:s,action:{type:'free',text},narrator:pushy,dice:diceRoller([13])});
+for(const language of ['en','es']){
+ const wet={...structuredClone(state),language};wet.health.conditions.push('soaked');
+ const bought=await act(wet,language==='en'?'I buy new clothes.':'Compro ropa nueva.');
+ ok(bought.state.purse.bits===wet.purse.bits-clothes.price&&bought.state.inventory.some(i=>i.itemId===clothes.id),'typed purchase debits and adds item '+language);
+ ok(bought.state.health.conditions.includes('soaked'),'buying clothes is not changing clothes '+language);
+ const changed=await act(bought.state,language==='en'?'I change into dry clothes.':'Me cambio de ropa.');
+ ok(!changed.state.health.conditions.includes('soaked')&&changed.state.outfit.worn===clothes.id&&seen.character.conditions.every(c=>c!=='soaked'),'change makes real condition dry '+language);
+ const combined=await act(wet,language==='en'?'I buy new clothes and change into them.':'Compro ropa nueva y me cambio.');
+ ok(combined.response.delta.bits===-clothes.price&&!combined.state.health.conditions.includes('soaked'),'combined purchase and change '+language);
+ const quote=await act(wet,language==='en'?'How much are new clothes?':'¿Cuánto cuesta la ropa nueva?');
+ ok(quote.state.purse.bits===wet.purse.bits&&quote.state.history.purchaseOffer?.items[0].id===clothes.id,'quote is free and records exact terms '+language);
+ const accepted=await act(quote.state,language==='en'?"Yes, I'll take them.":"Sí, compro eso.");
+ ok(accepted.response.delta.bits===-clothes.price&&accepted.state.inventory.some(i=>i.itemId===clothes.id),'acceptance commits quoted purchase '+language);
+ const poor=structuredClone(wet);poor.purse.bits=0;
+ const denied=await act(poor,language==='en'?'I buy new clothes.':'Compro ropa nueva.');
+ ok(denied.response.delta.bits===0&&denied.state.inventory.length===poor.inventory.length&&denied.state.health.conditions.includes('soaked'),'unaffordable sale changes nothing '+language);
+ const ambiguous=await act(wet,language==='en'?'I buy something.':'Compro algo.');
+ ok(ambiguous.response.delta.bits===0&&ambiguous.state.inventory.length===wet.inventory.length,'unknown goods do not create phantom transactions '+language);
+}
 const {db,service}=makeService({env:{SOLO_USER_TURNS_PER_MINUTE:'1000',SOLO_USER_DAILY_TURNS:'1000'}});
 const A=client(service,signIn(db,{email:'agency-a@example.test'}).cookie),B=client(service,signIn(db,{email:'agency-b@example.test'}).cookie);
 const created=await A.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'en'});
@@ -49,6 +72,7 @@ ok((await post(req)).body.replayed===true,'lost prepare response is idempotent')
 ok((await post({...req,action:{type:'choice',choiceId:'look'}})).body.error==='turn_id_reused','modified prepare request refused');
 ok((await post(request(4,{type:'choice',choiceId:'look'}))).body.error==='roll_required','no other game action while pending');
 ok((await A.post(path+'/language',{expectedVersion:4,language:'es'})).body.error==='roll_required','metadata cannot alter pending dice basis');
+ok((await A.post(path+'/profile',{expectedVersion:4,profile:{bio:'new'}})).body.error==='roll_required','profile cannot invalidate a pending roll');
 ok((await post(request(4,{type:'roll'}),B)).status===404,'other player cannot roll');
 const row=db.sql.prepare('SELECT secret FROM solo_saves WHERE id=?').get(id);
 const expected=(await turnDice(JSON.parse(row.secret).seed,id,3))[0];
@@ -61,6 +85,16 @@ ok((await post(roll)).body.replayed===true,'retry same roll returns original res
 ok((await post(request(5,{type:'roll'}))).body.error==='no_pending_roll','no reroll after commitment');
 const count=db.sql.prepare("SELECT count FROM solo_rate WHERE key LIKE 'turn-day:%'").get().count;
 ok(count===3,'roll continuation does not double count daily story turns');
+const profile={bio:'A veteran of many adventures.',goal:'Visit the Harbor',appearance:'A seasoned fighter',adventure:{class:'fighter',level:6,capabilities:'Halberd, trained martial combat'}};
+ok((await B.post(path+'/profile',{expectedVersion:5,profile})).status===404,'other account cannot edit profile');
+ok((await A.post(path+'/profile',{expectedVersion:4,profile})).body.error==='stale_version','stale profile refused');
+ok((await A.post(path+'/profile',{expectedVersion:5,profile:{attributes:{might:99}}})).status===422,'arbitrary stats not writable through profile');
+const edited=await A.post(path+'/profile',{expectedVersion:5,profile});
+ok(edited.status===200&&edited.body.view.character.adventure.level===6&&edited.body.view.character.bio===profile.bio,'profile editable for existing save');
+ok(edited.body.view.history.turns===result.body.view.history.turns&&edited.body.view.purse.bits===result.body.view.purse.bits&&JSON.stringify(edited.body.view.character.attributes)===JSON.stringify(result.body.view.character.attributes),'profile editing does not advance or change mechanics');
+const ec=E.contextFor(edited.body.view,{type:'free',text:'I lift the crate.'},E.affordances(edited.body.view),[]);
+ok(ec.character.adventure.class==='fighter'&&ec.character.adventure.level===6,'DM receives class and level');
+
 
 // A model-proposed check is also staged; no repeated interpretation on Roll.
 let interpretCalls=0,narrationCalls=0;
@@ -73,3 +107,4 @@ ok(prep.body.pendingRoll&&prep.body.view.pendingCheck.mode==='advantage'&&interp
 const confirmed=await C.post(cp,request(2,{type:'roll'}));
 ok(confirmed.body.turn.check.dice.length===2&&interpretCalls===1&&narrationCalls===1,'roll resumes exact plan and narrates once');
 console.log(counter.count+' player agency and interactive check assertions passed');
+
