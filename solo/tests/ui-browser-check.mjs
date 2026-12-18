@@ -73,7 +73,7 @@ try{
  check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden"),'pending check survives reload');
  check(await ev("document.querySelector('#story').textContent")===beforeRollStory&&await ev("document.querySelector('#bits').textContent")===beforeRollBits,'no result or effects before Roll');
  await click('#rollButton');await waitIdle();
- check(await ev("!document.querySelector('#check').hidden && document.querySelector('#rollPanel').hidden && !document.querySelector('#freeForm').hidden"),'dice result visible only after Roll');
+ check(await ev("!document.querySelector('#check').hidden && document.querySelector('#rollPanel').hidden && !document.querySelector('#freeForm').hidden && !document.querySelector('#directorPanel').hidden"),'dice result visible only after Roll');
  await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');check(await ev("document.querySelector('#checkpointText').textContent.includes('Quest completed')"),'quest checkpoint visible');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
  check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
  check(await ev("!!document.querySelector('#party details')"),'companion memories visible');
@@ -124,6 +124,12 @@ try{
  await click('#journalTranscript');check(await ev("document.querySelector('#exportText').href.endsWith('/export?format=text')"),'readable export link');
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'journal fits mobile viewport');
  check(await ev("(()=>{const r=document.querySelector('#dmResponse').getBoundingClientRect(),s=document.querySelector('#dmResponse .npc-dialogue').getBoundingClientRect();return s.left>=r.left&&s.right<=r.right&&s.width>0})()"),'nested dialogue fits mobile response card');
+ check(await ev("!document.querySelector('#directorPanel').hidden && !document.querySelector('#directorPanel').open && document.querySelector('#directorPanel summary').textContent==='Suggest to the GM'"),'private GM panel is optional and collapsed');
+ await click('#directorPanel summary');await click('#directorComplicate');
+ check(await ev("document.querySelector('#directorText').value.includes('natural complication') && document.querySelector('#freeText').value===''"),'director preset fills separate composer without player dialogue');
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'director fits mobile viewport');
+ await click('#directorSend');await waitIdle();
+ check(await ev("!document.querySelector('#directorPanel').open && document.querySelector('#story').textContent.includes('Footsteps pause nearby') && document.querySelector('#directorText').value===''"),'director advances scene and collapses after commit');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
  check(errors.length===0,'no JS exceptions: '+errors.join('; '));console.log(assertions+' browser assertions passed');
 }finally{if(ws)ws.close();if(chrome){chrome.kill();await delay(300)}try{rmSync(profile,{recursive:true,force:true})}catch{}}

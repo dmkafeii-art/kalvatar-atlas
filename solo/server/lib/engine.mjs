@@ -680,7 +680,7 @@ export function createEngine({ world, scenarios = [] }) {
           if (!s.discovered.some(d => d.ref === e.ref)) { s.discovered.push({ ref: e.ref, kind: e.kind, turn }); if (s.discovered.length > LIMITS.discovered) s.discovered.shift(); }
           break;
         case 'event':
-          s.events.push({ id: `event-${turn}-${s.events.length}`, turn, placeId: s.location.placeId, text: e.text, saveLocal: true });
+          s.events.push({ id: `event-${turn}-${s.events.length}`, turn, placeId: s.location.placeId, siteId:s.location.siteId??null, text: e.text, saveLocal: true });
           if (s.events.length > LIMITS.events) s.events.shift();
           break;
         case 'faction': {
@@ -741,7 +741,7 @@ export function createEngine({ world, scenarios = [] }) {
     const lang = state.language, loc = here(state), place = world.entry(loc.placeId), site = loc.siteId ? world.siteOf(loc.placeId, loc.siteId) : null;
     const c = state.character;
     const known = npcsHere(state).filter(n => n.met || n.status === 'companion');
-    const input = splitPlayerInput(action.text || '');
+    const input = splitPlayerInput(action.type==='direction'?'':action.text || '');
     const addressed = action.type==='free'&&!input.oocOnly?resolveNamedAddress(input.inCharacter,physicallyHere(state),lang):null;
     const other = action.type==='free'&&!input.oocOnly&&!addressed?newAddressee(input.inCharacter):null;
     const roleHits=other?npcsHere(state).filter(n=>{const role=folded(textOf(n.role,lang));return role===other||role.split(/\s+/u).includes(other);}):[];
@@ -755,11 +755,15 @@ export function createEngine({ world, scenarios = [] }) {
     const prioritized=prioritizeActions(offered,{text:input.inCharacter,lang,target:addressed?.id||visit?.id||roleTarget,visit,questSteps:quests.map(q=>q.next?.id).filter(Boolean),choiceId:action.choiceId});
     const last = state.history.lastExchange;
     const lastExchange = !other&&last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
+    const recentScene=state.history.recent.filter(t=>t.action!=='ooc').slice(-3);
+    const pacing=recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
     return {
       input,
+      ...(pacing?{pacing}:{}),
+      sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
       conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
-      personalContact: contactContext(state,action,focus?.id,world),
+      personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
       localScene: roomScene(state),
       lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:privateScene(state),minutesLeft:roomView(state).minutesLeft,guest:state.lodging.guestId,invited:state.lodging.invitedId}:null,
       preferences: normalizeNarrative(state.preferences),
@@ -859,6 +863,7 @@ export function createEngine({ world, scenarios = [] }) {
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
+    if(action.type==='direction'&&state.status!=='active')throw new TurnError('save_ended','Story direction requires an active character',409);
     state=syncLiving(world,structuredClone(state),clockOf(state));
     expireRoom(state);
     // A pending plan is owned by the service, never provided by the player.
@@ -870,7 +875,8 @@ export function createEngine({ world, scenarios = [] }) {
     const scenario = scenarioOf(state);
 
     let selected = null, narratorCheck = null;
-    const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,state,clockOf(state)), entryIds: [] });
+    const direction=action.type==='direction';
+    const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: direction?'':action.text || '', language: lang, priorityIds: sceneLoreIds(world,state,clockOf(state)), entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
     const oocOnly = action.type === 'free' && ctx.input.oocOnly;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
@@ -884,8 +890,8 @@ export function createEngine({ world, scenarios = [] }) {
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
-    } else if (oocOnly) {
-      // A player question is not an in-world action, even if a model proposes one.
+    } else if (oocOnly || direction) {
+      // Private table-talk and director suggestions never select a player action or roll.
     } else if (action.type === 'choice') {
       selected = offered.find(a => a.id === action.choiceId) || null;
       if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
@@ -1028,7 +1034,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
 
     const effects = [...branch.effects];
-    const minutes = oocOnly ? 0 : (selected?.minutes ?? (narratorCheck ? 20 : 5));
+    const minutes = oocOnly ? 0 : direction ? 2 : (selected?.minutes ?? (narratorCheck ? 20 : 5));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }
@@ -1061,7 +1067,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const priorOutfit=outfitState(next);
     applyEffects(next, effects, turn, scenario, notes);
-    if(!restoring&&!oocOnly){
+    if(!restoring&&!oocOnly&&!direction){
       delete next.history.purchaseOffer;
       if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote};
       if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
@@ -1114,12 +1120,12 @@ export function createEngine({ world, scenarios = [] }) {
     else if(ctx.conversation.addressed && !oocOnly && JSON.stringify(state.location)===JSON.stringify(next.location) && npcsHere(next).some(n=>n.id===ctx.conversation.addressed.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.addressed.id;
     // Narrate the decided result.
     const after = affordances(next);
-    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,action,next.history.focus,world)?.atlasId].filter(Boolean) });
+    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: direction?'':action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {
         information: action.type==='free'&&!oocOnly?informationIntent(ctx.input.inCharacter):null,
-        oocOnly, intent: record.interpretation?.intent || null,
+        oocOnly, ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
         authored: branch.text ? textOf(branch.text, lang) : null,
@@ -1168,7 +1174,9 @@ export function createEngine({ world, scenarios = [] }) {
     const r=activeRoom(next);
     if(!restoring&&!oocOnly&&r&&!r.inside&&selected?.id==='lodging:invite:'+selected?.npc&&guestRequests.length===1&&guestRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc&&n.met&&n.saveLocal&&n.status==='present'))r.invitedId=selected.npc;
     else if(guestRequests.length)record.rejected.push({stage:'narrate',why:'room guest requires explicit invitation and present known local NPC'});
-    const soft = restoring || oocOnly ? [] : softEffects(next, remaining, narrateCtx, check, record.rejected);
+    if(direction&&remaining.some(p=>p.type!=='event'))record.rejected.push({stage:'narrate',why:'director suggestions permit only save-local events'});
+    const soft = restoring || oocOnly ? [] : softEffects(next, direction?remaining.filter(p=>p.type==='event'):remaining, narrateCtx, check, record.rejected);
+    if(direction){delete nv.value.interlude;delete nv.value.aftermath;}
     if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
@@ -1198,21 +1206,21 @@ export function createEngine({ world, scenarios = [] }) {
       const addressed = reunited || selected?.npc || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
       next.history.focus = ['part','dismiss'].includes(selected?.kind) ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : !moved && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
-    if (restoring) next.history.lastExchange = null;
-    else if (!oocOnly&&!['part','dismiss'].includes(selected?.kind)) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.narration,360) };
+    if (restoring||direction) next.history.lastExchange = null;
+    else if (!oocOnly&&!direction&&!['part','dismiss'].includes(selected?.kind)) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.narration,360) };
     // Keep an individual conversation's last beat through site changes, independent of the global recap.
     // Do not store a GM aside, movement, or unrelated actions as something the NPC heard.
-    if(!restoring&&!oocOnly&&!ctx.input.outOfCharacter.length&&JSON.stringify(state.location)===JSON.stringify(next.location)){
+    if(!restoring&&!oocOnly&&!direction&&!ctx.input.outOfCharacter.length&&JSON.stringify(state.location)===JSON.stringify(next.location)){
       const partner=selected?.npc&&(['talk','quest'].includes(selected.kind)||(selected.kind==='social'&&selected.check.skill!=='insight'))?selected.npc:!selected?(ctx.conversation.addressed?.id||nv.value.speaker):null;
       if(canFocus(partner))next.npcs[partner].lastExchange={player:conversationExcerpt(next.history.lastExchange.player,180),reply:conversationExcerpt(next.history.lastExchange.reply,280)};
     }
-    const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120));
+    const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
     next.history.turns = turn;
     if(!oocOnly){
       const outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
       if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
     }
-    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : 'free', summary: summaryLine });
+    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
       if (old.action !== 'ooc') next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
@@ -1233,7 +1241,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
       ...(!oocOnly && Array.isArray(nv.value.speech) ? { speech: nv.value.speech.map(({index,npc}) => ({index,id:npc,name:next.npcs[npc]?.name||null})) } : {}),
-      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: oocOnly ? 'ooc' : 'free' },
+      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: oocOnly ? 'ooc' : direction ? 'direction' : 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, attributeModifier:check.attributeModifier, proficiency:check.proficiency, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
       delta: summarizeDelta(state, next),
       choices,

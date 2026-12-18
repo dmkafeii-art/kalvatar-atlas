@@ -61,7 +61,7 @@ export function createNarrator(env = {}, { fetchImpl } = {}) {
 // prompt at its full budget, every reply at its output cap, no cache discount. Budgets reserve this much.
 // A chosen action skips the interpretation call.
 export function worstCaseTurn(pricing, actionType = 'free', plan = {}) {
-  const kinds = actionType === 'choice' ? ['narrate'] : ['interpret', 'narrate'];
+  const kinds = ['choice','direction'].includes(actionType) ? ['narrate'] : ['interpret', 'narrate'];
   let calls=0,inputTokens=0,outputTokens=0,micro=0,priced=true;
   for(const kind of kinds){
     const phase=plan.phases?.[kind]??plan;
