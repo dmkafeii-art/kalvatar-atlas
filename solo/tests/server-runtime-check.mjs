@@ -39,6 +39,21 @@ for (const q of QUERIES) {
   const a = await full.retrieve(q), b = await light.retrieve(q);
   ok(JSON.stringify(a) === JSON.stringify(b) && a.length > 0, `same lore for ${q.placeId} ${q.language} "${q.text.slice(0, 24)}"`);
 }
+// Factual questions must survive crowded scenes and a deliberately small public lore budget.
+const crowdedIds=L.entries.filter(e=>e.id!=='hunters'&&e.id!=='the-ranking'&&e.id!=='goldwind').slice(0,4).map(e=>e.id);
+for(const [language,text,expected] of [
+  ['en','What are the Hunters and what are their ranks?','hunters'],
+  ['es','¿Qué son los Cazadores y cuáles son sus rangos?','hunters'],
+  ['en','Tell me about the Hunters Ranking','the-ranking'],
+  ['es','¿Cómo funcionan las compañías de Cazadores?','hunter-companies'],
+]){
+  const q={placeId:'goldwind',text,language,priorityIds:crowdedIds,budgetChars:1800};
+  const a=await full.retrieve(q),b=await light.retrieve(q);
+  ok(!!full.entry(expected),expected+' exists in published lore');
+  ok(a[0]?.entry===expected&&a[0]?.query===true,expected+' is grounded before crowded place lore ('+language+')');
+  ok(JSON.stringify(a)===JSON.stringify(b),expected+' same priority in Worker index');
+  ok(a.reduce((n,s)=>n+s.text.length+s.title.length+8,0)<=q.budgetChars,expected+' respects retrieval cap');
+}
 const before = loads;
 await light.retrieve(QUERIES[1]);
 ok(loads === before, 'passages are cached after the first load');
