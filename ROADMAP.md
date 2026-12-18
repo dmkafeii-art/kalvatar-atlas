@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner request 17 Dec):** authoritative save-local DM memory of consequential outcomes plus relevance-aware action context. Branch `nova/solo-grounded-memory`.
+- **Implemented — Nova (CI pending; owner request 17 Dec):** authoritative save-local DM memory of consequential outcomes plus relevance-aware action context. Branch `nova/solo-grounded-memory`.
 
 - **Implemented — Nova (CI pending; owner request 17 Dec):** save-local scene separation, explicit new conversational targets and actionable dialogue pacing. Branch `nova/solo-scene-presence`.
 
