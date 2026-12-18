@@ -7,7 +7,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const out=join(root,'.solo-build','client');
 const catalog=JSON.parse(readFileSync(join(root,'solo/data/catalog.public.json'),'utf8'));
 const fixed=new Map([
- ['solo/ui/soundtrack.mjs','ui/soundtrack.mjs'],['solo/ui/portrait.mjs','ui/portrait.mjs'],['soundtrack-data.js','soundtrack-data.js'],
+ ['solo/ui/soundtrack.mjs','ui/soundtrack.mjs'],['solo/ui/portrait.mjs','ui/portrait.mjs'],['solo/ui/cinematic.mjs','ui/cinematic.mjs'],['soundtrack-data.js','soundtrack-data.js'],
  ['solo/ui/alpha.html','index.html'],['solo/ui/alpha.css','ui/alpha.css'],['solo/ui/alpha.mjs','ui/alpha.mjs'],
  ['solo/rules.mjs','rules.mjs'],['solo/character.mjs','character.mjs'],['solo/data/catalog.public.json','data/catalog.public.json'],
  ['assets/fonts/atlas-serif.woff','assets/fonts/atlas-serif.woff'],

@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG — cinematic dice and scene changes (Nova, 18 Dec)
+
+- `nova/solo-cinematic` targets `nova/solo-rpg`. Client-only faceted d20 presentation: pending dice show question marks, one/two dice based on mode, result uses committed server dice and selected die, explicit success/failure, natural one/twenty without inventing automatic critical outcomes, actual modifier and DC. Removed fixed post-response roll delay. Confirmed town/site/private-room changes reveal location/time and animate the existing approved scene cover and arrival strip; ordinary dialogue, language changes, initial load and pending checks do not trigger location transitions. Motion effects can be disabled locally and system reduced-motion is respected. No new music, images, model calls, state/schema/rules/canon/budget changes. Client alpha v34 CSS v20, fixed allowlist and nine regression assertions in package check. Local Node syntax and nine logic assertions passed; Chromium binary unavailable in this runtime, so visual/full CI and deployment remain pending. Coordinate UI merge with Flare (#80); no production deploy requested by this branch.
+
 ## Solo RPG — routine action sequences (Nova, 18 Dec)
 
 - Branch `nova/solo-routine-action-sequences` targeting `nova/solo-rpg`. Bounded explicit bilingual sequences (up to four steps) compose existing locally validated travel within a city, purchase, owned-item consumption, clothing, room entry/exit, paid-room rest, mundane work and final interaction affordances on a draft; commit once or clarify without partial charges/moves. Per-step costs/time shown in game and journal, even with zero net inventory change. No new lore, no extra model calls, no save schema migrations. Risky checks/quests and undefined or ambiguous steps stay separate; no model authority over sequence effects. Bilingual synthetic checks added to existing outfit suite; CI pending. Alpha v33.
