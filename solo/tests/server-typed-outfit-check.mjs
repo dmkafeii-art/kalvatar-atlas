@@ -56,3 +56,37 @@ for(const language of ['en','es']){
  ok(notRented.state.health.conditions.includes('soaked')&&notRented.state.purse.bits===0&&!notRented.state.lodging,'unaffordable room cannot silently change outfit');
 }
 console.log(counter.count+' typed outfit and room continuity assertions passed');
+
+ // Explicit routine sequences are deterministic and atomic, including net-neutral item changes.
+ const bread=E.world.marketAt('goldwind').find(i=>/^a loaf of bread$/i.test(i.name.en));
+ ok(Boolean(bread),'canonical bread for sequence test');
+ for(const language of ['en','es']){
+   const initial=start(language),site=E.world.siteOf('goldwind','sentinel-docks');
+   const label=site.name||site.label;
+   const beforeInterpret=interpretations;
+   const result=await play(initial,language==='en'?'I go to '+label.en+', buy bread and eat it.':'Voy a '+label.es+', compro pan y me lo como.');
+   ok(!result.pending&&interpretations===beforeInterpret,'routine sequence uses no model interpretation '+language);
+   ok(result.response.action.kind==='sequence'&&result.response.action.steps.length===3,'three committed steps '+language);
+   ok(result.state.location.siteId==='sentinel-docks'&&result.state.purse.bits===initial.purse.bits-bread.price,'move and purchase committed '+language);
+   ok(!result.state.inventory.some(i=>i.itemId===bread.id)&&result.response.delta.items.every(i=>i.id!==bread.id),'bread consumed, no net inventory gain '+language);
+   ok(result.response.action.steps.map(s=>s.kind).join(',')==='move,buy,consume'&&result.response.action.steps[1].bits===-bread.price,'ordered itemized receipt '+language);
+   ok(result.response.delta.minutes===result.response.action.steps.reduce((n,s)=>n+s.minutes,0)&&result.state.history.turns===initial.history.turns+1,'one turn, exact duration '+language);
+   ok(seen.resolution.steps.length===3&&seen.resolution.delta.bits===-bread.price,'narrator sees committed steps '+language);
+   const built=buildPrompt('narrate',seen);ok(built.system.length<=BUDGET.narrate.system&&JSON.parse(built.turn).state.resolution.steps.length===3,'bounded prompt retains sequence');
+   const poor=start(language);poor.purse.bits=0;
+   const denied=await play(poor,'I go to '+label.en+', buy bread and eat it.');
+   ok(denied.state.location.siteId===poor.location.siteId&&denied.state.purse.bits===0&&!denied.state.inventory.some(i=>i.itemId===bread.id),'unaffordable intermediate step rolls back entire sequence');
+   const bought=await play(result.state,'I buy bread.');
+   const consumed=await play(bought.state,'I eat bread.');
+   ok(consumed.response.action.kind==='consume'&&!consumed.state.inventory.some(i=>i.itemId===bread.id)&&consumed.state.purse.bits===bought.state.purse.bits,'single consumption uses owned unit without new charge');
+   const dock=result.state,room=E.affordances(dock).find(a=>a.id==='lodging:rent');
+   const rest=await play(dock,'I rent a private room and sleep.');
+   ok(rest.state.lodging?.inside&&rest.state.purse.bits===dock.purse.bits-room.price&&rest.checkpoint?.reason==='rest','rent and rest pay once and checkpoint');
+   const out=await play(rest.state,'I leave my room and return to my room.');
+   ok(out.state.lodging?.inside&&out.state.purse.bits===rest.state.purse.bits&&out.response.action.steps.length===2,'leave and return without new payment');
+   const quoted=await play(dock,'"I buy bread and eat it."');
+   ok(quoted.state.purse.bits===dock.purse.bits&&!quoted.state.inventory.some(i=>i.itemId===bread.id),'quoted compound action is not executable');
+   const unknown=await play(dock,'I buy bread and attack the innkeeper.');
+   ok(unknown.state.purse.bits===dock.purse.bits&&!unknown.state.inventory.some(i=>i.itemId===bread.id),'risky step is not silently executed or partially charged');
+ }
+ console.log(counter.count+' total routine and outfit assertions passed');

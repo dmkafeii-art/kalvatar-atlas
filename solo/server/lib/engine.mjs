@@ -147,7 +147,7 @@ function newAddressee(text){
   if(!target||/^(?:(?:next|same|another|follow-up|siguiente|misma|mismo|otra|otro)\s+)*(?:question|favor|favour|price|cost|time|name|way|details|pregunta|precio|hora|nombre|camino|detalles|same person|misma persona|mismo personaje)$/u.test(target))return null;
   return target;
 }
-const isCommitment = a => a && (['buy','rest','travel','work','drop','recruit','dismiss','lodging'].includes(a.kind)||a.price!=null);
+const isCommitment = a => a && (['buy','rest','travel','work','drop','recruit','dismiss','lodging','consume'].includes(a.kind)||a.price!=null);
 const textOf = (v, lang) => (v && typeof v === 'object' ? v[lang] ?? v.en : v) ?? '';
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 // "Go to the Sentinel Docks" / "Ve a los Muelles del Centinela": articles after a preposition.
@@ -292,6 +292,23 @@ export function createEngine({ world, scenarios = [] }) {
     const combined={en:leave?change.outcome.text.en+' '+room.outcome.text.en:room.outcome.text.en+' '+change.outcome.text.en,es:leave?change.outcome.text.es+' '+room.outcome.text.es:room.outcome.text.es+' '+change.outcome.text.es};
     return {...room,wearItem:change.wearItem,minutes:room.minutes+change.minutes,label:{en:room.label.en+' · change clothes',es:room.label.es+' · cambiar de ropa'},outcome:{text:combined,effects:[...room.outcome.effects,...change.outcome.effects]}};
   }
+  // One owned unit; only single-serving foods/drinks and rations, not barrels, bottles or services.
+  function consumable(it){
+    if(it?.localId==='gear:rations')return 'eat';
+    const row=world.item(it?.itemId);
+    if(row?.section?.en!=='Food and drink')return null;
+    const name=row.item.en;
+    if(/^(?:mug of|cup of|tot of|ironfort black ale)/i.test(name))return 'drink';
+    if(/^(?:fishbread|three pickets|a loaf of bread|a bowl of chowder|a common-table meal|a good dinner|ship's rations)/i.test(name))return 'eat';
+    return null;
+  }
+  function consumeActions(state,add){
+    for(const it of state.inventory){
+      const mode=consumable(it);if(!mode||it.qty<1)continue;
+      const name=it.name,key=itemKey(it),en=mode==='eat'?'Eat':'Drink',es=mode==='eat'?'Come':'Bebe';
+      add({id:'consume:'+key,kind:'consume',consumeMode:mode,item:key,minutes:mode==='eat'?10:5,label:{en:en+': '+name.en,es:es+': '+name.es},outcome:{text:{en:'You '+mode+' one unit of '+name.en+'.',es:'Consumes una unidad de '+name.es+'.'},effects:[{type:'item_remove',item:key,qty:1}]}});
+    }
+  }
   function marketRequest(state,offered,text){
     const t=folded(text).replace(/^[*"“¿¡]+|[.!?*"”]+$/gu,'').trim();
     const buy=t.match(/^(?:yes[, ]+|si[, ]+)?(?:i (?:buy|purchase|will buy|would like to buy|want to buy|take|will take)|i'll (?:buy|take)|buy|compro|comprar|quiero comprar|voy a comprar|me llevo|lo compro|la compro|los compro|las compro)\s*(.*)$/u);
@@ -330,7 +347,10 @@ export function createEngine({ world, scenarios = [] }) {
           const item=world.item(a.item).item;
           return [productName(item.en),productName(item.es)].includes(name)||
             (/^(?:oilskin coat|waxed coat|waterproof coat|abrigo encerado|abrigo impermeable|abrigo de hule)$/.test(name)&&/oilskin coat/i.test(item.en))||
-            (/^(?:working clothes|work clothes|new clothes|dry clothes|clothes|ropa de trabajo|ropa nueva|ropa seca|ropa)$/.test(name)&&/^working clothes\b/i.test(item.en));
+            (/^(?:working clothes|work clothes|new clothes|dry clothes|clothes|ropa de trabajo|ropa nueva|ropa seca|ropa)$/.test(name)&&/^working clothes\b/i.test(item.en))||
+            (/^(?:bread|loaf of bread|pan|hogaza de pan)$/.test(name)&&/^a loaf of bread$/i.test(item.en))||
+            (/^(?:meal|comida)$/.test(name)&&/^a common-table meal/i.test(item.en))||
+            (/^(?:coffee|cafe)$/.test(name)&&/^cup of southhaven coffee/i.test(item.en));
         });
         if(hits.length!==1||qty<1||qty>20)return cannot();
         const existing=basket.find(x=>x.a.item===hits[0].item);
@@ -520,6 +540,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if (state.status !== 'active') return list;
     for(const it of dryOutfits(state))add({id:'change:'+itemKey(it),kind:'change',wearItem:itemKey(it),minutes:5,label:{en:'Change into '+it.name.en,es:'Ponte '+it.name.es},outcome:{text:{en:'You change into dry clothes.',es:'Te cambias a ropa seca.'},effects:[{type:'condition_remove',condition:'soaked'}]}});
+    consumeActions(state,add);
     lodgingActions(state,add);
     socialActions(state,add);
     // Being in the same district is not the same as being in the same encounter.
@@ -777,7 +798,7 @@ export function createEngine({ world, scenarios = [] }) {
           if (typeof p.text !== 'string' || !p.text.trim() || p.text.length > LIMITS.eventText) { reject('event text invalid'); continue; }
           out.push({ type: 'event', text: p.text.trim() }); break;
         case 'time':
-          if(ctx.resolution?.affordance?.kind==='work'||ctx.resolution?.outfitChange){reject('action duration already resolved');continue;}
+          if(ctx.resolution?.affordance?.kind==='work'||ctx.resolution?.affordance?.kind==='consume'||ctx.resolution?.steps||ctx.resolution?.outfitChange){reject('action duration already resolved');continue;}
           if (!Number.isInteger(p.minutes) || p.minutes < 0 || p.minutes > SOFT_LIMITS.maxMinutes) { reject('time out of bounds'); continue; }
           out.push({ type: 'time', minutes: p.minutes }); break;
         case 'harm':
@@ -886,7 +907,7 @@ export function createEngine({ world, scenarios = [] }) {
   function confirmedOutcome(before,after,selected,check,turn,restoring){
     const d=summarizeDelta(before,after);
     const important=restoring||check||d.bits!==0||d.items.length||d.location||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
-      d.quests.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit'].includes(selected?.kind);
+      d.quests.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
     if(!important)return null;
     const sign=n=>n>0?'+'+n:String(n);
     const describe=lang=>{
@@ -903,6 +924,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(d.quests.length)parts.push(...d.quests.slice(0,3).map(q=>(es?'Misión: ':'Quest: ')+textOf(q.title,lang)+' · '+q.status+'/'+q.stage+(q.rewarded?(es?' · recompensada':' · rewarded'):'')));
       if(d.items.length)parts.push((es?'Objetos: ':'Items: ')+d.items.slice(0,5).map(it=>sign(it.qty)+' '+textOf(it.name,lang)).join(', '));
       if(d.outfit)parts.push((es?'Ropa puesta: ':'Worn outfit: ')+textOf(d.outfit,lang));
+      if(selected?.routinePlan)parts.push((es?'Pasos: ':'Steps: ')+selected.routinePlan.steps.map(s=>textOf(s.label,lang).slice(0,60)+(s.bits?' ('+sign(s.bits)+')':'')).join(' → '));
       if(d.met.length)parts.push((es?'Conociste a: ':'Met: ')+d.met.slice(0,4).map(n=>textOf(n.name,lang)).join(', '));
       if(d.location){const place=world.entry(d.location.placeId),site=d.location.siteId?world.siteOf(d.location.placeId,d.location.siteId):null;parts.push((es?'Llegada: ':'Arrival: ')+textOf(place?.title,lang)+(site?' / '+textOf(site.name||site.label,lang):''));}
       if(d.party!==null)parts.push((es?'Compañía: ':'Party: ')+(d.party.map(id=>textOf(after.npcs[id]?.name,lang)).join(', ')||(es?'ninguna':'none')));
@@ -913,6 +935,188 @@ export function createEngine({ world, scenarios = [] }) {
       return parts.join('; ').slice(0,LIMITS.outcomeText);
     };
     return {turn,placeId:after.location.placeId,siteId:after.location.siteId??null,text:{en:describe('en'),es:describe('es')}};
+  }
+
+  // Shared state transition for one authoritative action, used by both normal turns and routine plans.
+  function applyResolvedStep(before,next,selected,effects,minutes,turn,scenario,notes,{restoring=false,oocOnly=false,direction=false}={}){
+    const priorOutfit=outfitState(next);
+    applyEffects(next, effects, turn, scenario, notes);
+    if(!restoring&&!oocOnly&&!direction){
+      delete next.history.purchaseOffer;
+      if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote};
+      if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
+      else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
+    }
+    if(restoring)delete next.history.purchaseOffer;
+    if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
+
+    // No room state can be created or moved by arbitrary narrator proposals.
+    if(!restoring&&!oocOnly){
+      expireRoom(next);
+      if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:null,invitedId:null};
+      const r=activeRoom(next);
+      if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;}
+      else if(r&&selected?.id.startsWith('lodging:return')){
+        r.inside=true;r.guestId=selected.npc||null;r.invitedId=null;
+        if(r.guestId){const n=next.npcs[r.guestId];n.placeId=r.placeId;n.siteId=r.siteId;const c=(next.personalContacts||[]).find(x=>x.id===r.guestId);if(c){c.placeId=r.placeId;c.siteId=r.siteId;}}
+      }else if(r&&JSON.stringify(before.location)!==JSON.stringify(next.location)){r.inside=false;r.guestId=null;r.invitedId=null;}
+    }
+
+  }
+
+  // Routine text is split only at explicit action boundaries. Conjunctions inside product
+  // names/baskets stay intact; quoted dialogue and OOC never become mechanical steps.
+  const routineVerb='(?:buy|purchase|compro|comprar|me llevo|rent|book|reserve|alquilo|alquilar|reservo|reservar|separo|separar|go|walk|head|return|leave|exit|voy|ir a|regreso|regresar|vuelvo|volver|salgo|salir|bajo|change|put on|put (?:it|them) on|wear|me lo pongo|me la pongo|me los pongo|me las pongo|me cambio|me pongo|me visto|cambiarme|irme a cambiar|eat|drink|consume|como|comer|bebo|beber|me como|me bebo|me (?:lo|la) (?:como|bebo)|sleep|rest|duermo|dormir|descanso|descansar|work|unload|trabajo|trabajar|descargo|descargar|talk|speak|ask|hablo|hablar|pregunto|preguntar|wait|esper[oa]|esperar|look|observo|observar|part ways|me despido|me separo|try|intento|ataco|attack|sneak|persuade|persuado)';
+  const stepLead='(?:(?:i(?: want to| would like to| will| am going to)?|i\\x27ll|yo|quiero(?: ir a)?|quisiera|voy a)\\s+)?';
+  const routineBoundary=new RegExp('(?:\\s+(?:and(?: then)?|then|y(?: luego)?|e|he|luego|despues|a continuacion)\\s+|,\\s*)(?='+stepLead+routineVerb+'\\b)','gu');
+  const routineNorm=text=>folded(text).replace(/^(?:(?:i(?: want to| would like to| will| am going to)?|i'll|yo|quiero(?: ir a)?|quisiera)\s+)/u,'').replace(/^voy a\s+(?=(?:comprar|alquilar|reservar|separar|cambiarme|comer|beber|dormir|descansar|trabajar|hablar|preguntar|esperar)\b)/u,'').trim();
+  function routineFamily(text){
+    const t=routineNorm(text);
+    if(/^(?:buy|purchase|compro|comprar|me llevo)\b/u.test(t))return 'buy';
+    if(/^(?:rent|book|reserve|alquilo|alquilar|reservo|reservar|separo|separar)\b/u.test(t))return 'room';
+    if(/^(?:return to|go back to|head back to|go to|walk to|head to|voy (?:a|al)|ir a|regreso (?:a|al)|regresar a|vuelvo (?:a|al)|volver a)\b/u.test(t))return 'move';
+    if(/^(?:leave|exit|salgo|salir|bajo|go downstairs|walk downstairs|head downstairs)\b/u.test(t))return 'leave';
+    if(/^(?:change|put on|put (?:it|them) on|wear|me (?:lo|la|los|las) pongo|me cambio|me voy a cambiar|voy a cambiarme|me pongo|me visto|cambiarme|irme a cambiar|ir a cambiar)\b/u.test(t))return 'change';
+    if(/^(?:eat|drink|consume|como|comer|bebo|beber|me como|me bebo|me (?:lo|la) (?:como|bebo))\b/u.test(t))return 'consume';
+    if(/^(?:sleep|rest|duermo|dormir|descanso|descansar)\b/u.test(t))return 'rest';
+    if(/^(?:work|unload|trabajo|trabajar|descargo|descargar)\b/u.test(t))return 'work';
+    if(/^(?:talk (?:to|with)|speak (?:to|with)|ask|hablo con|hablar con|pregunto a|preguntar a)\b/u.test(t))return 'talk';
+    if(/^(?:wait|espero|espera|esperar)\b/u.test(t))return 'wait';
+    if(/^(?:look around|observo|observar)\b/u.test(t))return 'look';
+    if(/^(?:part ways|me despido|me separo)\b/u.test(t))return 'part';
+    return null;
+  }
+  function routineClauses(text){
+    return folded(text).replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu,' ; ')
+      .replace(routineBoundary,' ; ').split(/[*;.\n]+|,\s*(?=(?:then|luego|despues)\b)/u)
+      .map(x=>x.trim().replace(/^(?:then|luego|despues|a continuacion)\s+/u,'')).filter(Boolean);
+  }
+  const routineFlavor=t=>/^(?:i (?:smile|laugh|nod|sigh|blush|grin)|(?:me )?(?:rio|sonrio|asiento|suspiro|sonrojo)|(?:i )?try not to (?:take too long|be long)|(?:trato de|intento) no (?:demorar|tardar)|no quiero tardar)\b/u.test(t);
+  const unsafeRoutine=t=>/[?¿]/u.test(t)||informationIntent(t)||/\b(?:don't|do not|if i|if we|unless|maybe|perhaps|could|would|no me|no voy|sin comprar|sin cambiar|si me|si puedo|quizas|tal vez|podria)\b/u.test(t);
+  const normTarget=t=>productName(t).replace(/^(?:my |mi |mis |al |a los |a las |del |de la )/u,'').trim();
+  function exactSite(state,noun,offered){
+    const requested=normTarget(noun);
+    const matches=(world.place(state.location.placeId)?.sites||[]).filter(s=>[s.id.replace(/-/g,' '),s.name?.en,s.name?.es,s.label?.en,s.label?.es].filter(Boolean).some(n=>normTarget(n)===requested));
+    return matches.length===1?offered.find(a=>a.id==='move:'+matches[0].id&&a.available):null;
+  }
+  function consumeRequest(state,offered,clause,lastBought=[]){
+    const t=routineNorm(clause).replace(/^me (lo|la) (como|bebo)$/u,'me $2 $1'),m=t.match(/^(eat|drink|consume|como|comer|bebo|beber|me como|me bebo)\s+(.+)$/u);
+    if(!m||unsafeRoutine(clause))return null;
+    const mode=/^(?:drink|bebo|beber|me bebo)$/.test(m[1])?'drink':m[1]==='consume'?null:'eat';
+    const noun=normTarget(m[2]),items=state.inventory.filter(it=>consumable(it)&&(!mode||consumable(it)===mode));
+    const aliases=it=>{
+      const n=it.name.en,base=[normTarget(it.name.en),normTarget(it.name.es)];
+      if(/^(?:a loaf of bread)/i.test(n))base.push('bread','pan','hogaza de pan');
+      if(/^(?:travel rations|ship's rations)/i.test(n))base.push('travel ration','ship ration','ration','rations','raciones','racion','raciones de viaje');
+      if(/^a common-table meal/i.test(n))base.push('meal','comida');
+      if(/^cup of southhaven coffee/i.test(n))base.push('coffee','cafe');
+      if(/^mug of small ale/i.test(n))base.push('ale','small ale','cerveza','cerveza floja');
+      return base;
+    };
+    const matches=/^(?:it|that|them|lo|la|eso|los|las)$/u.test(noun)?items.filter(it=>lastBought.includes(itemKey(it))):items.filter(it=>aliases(it).includes(noun));
+    return matches.length===1?offered.find(a=>a.available&&a.id==='consume:'+itemKey(matches[0])):null;
+  }
+  function resolveRoutineStep(state,offered,clause,lastBought=[]){
+    const t=routineNorm(clause),family=routineFamily(clause),get=id=>offered.find(a=>a.id===id&&a.available)||null;
+    if(!family||unsafeRoutine(clause))return null;
+    if(family==='buy')return marketRequest(state,offered,clause);
+    if(family==='consume')return consumeRequest(state,offered,clause,lastBought);
+    if(family==='change'){
+      if(/^(?:put (?:it|them) on|change into (?:it|them)|wear (?:it|them)|me lo pongo|me la pongo|me los pongo|me las pongo)$/u.test(t)){
+        const bought=state.inventory.filter(i=>fullOutfit(i)&&lastBought.includes(itemKey(i)));
+        return bought.length===1?get('change:'+itemKey(bought[0])):null;
+      }
+      return typedOutfitSequence(state,offered,clause)||marketRequest(state,offered,clause);
+    }
+    if(family==='room'){
+      if(!/^(?:rent|book|reserve|alquilo|alquilar|reservo|reservar|separo|separar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(t))return null;
+      return get('lodging:rent')||get('lodging:return');
+    }
+    if(family==='move'){
+      const match=t.match(/^(?:return to|go back to|head back to|go to|walk to|head to|voy (?:a|al)|ir a|regreso (?:a|al)|regresar a|vuelvo (?:a|al)|volver a)\s+(.+)$/u);
+      if(!match)return null;
+      if(/^(?:my (?:rented )?room|mi (?:cuarto|habitacion)(?: alquilad[oa])?)$/u.test(match[1]))return get('lodging:return');
+      return exactSite(state,match[1],offered);
+    }
+    if(family==='leave'){
+      const outfit=typedOutfitSequence(state,offered,clause);
+      if(outfit?.id==='lodging:leave')return outfit;
+      return /^(?:leave (?:my|the) room|exit (?:my|the) room|go downstairs|walk downstairs|head downstairs|bajo|salgo de (?:mi|el) cuarto|salir de (?:mi|el) cuarto|salgo de (?:mi|la) habitacion|salir de (?:mi|la) habitacion)$/u.test(t)?get('lodging:leave'):null;
+    }
+    if(family==='rest'){
+      if(!/^(?:sleep|rest|duermo|dormir|descanso|descansar)(?: (?:for the night|overnight|for 8 hours|8 horas|por la noche|en mi cuarto|in my room|at the inn|en la posada))?$/u.test(t))return null;
+      return get('lodging:rest')||(/\b(?:at the inn|en la posada)\b/u.test(t)?get('rest:inn'):null);
+    }
+    if(family==='work'){
+      const hours=t.match(/^(?:work|unload cargo|trabajo|trabajar|descargo mercancia|descargar mercancia)\s+(?:(?:for|durante|por) )?(an hour|one hour|1 hour|two hours|2 hours|four hours|4 hours|una hora|1 hora|dos horas|2 horas|cuatro horas|4 horas|half a day|a half.day|media jornada)$/u);
+      if(!hours)return null;
+      return /two|2|dos/.test(hours[1])?get('work:two-hours'):/four|4|cuatro|half|media/.test(hours[1])?get('work:half-day'):get('work:hour');
+    }
+    if(family==='talk'){
+      const m=t.match(/^(?:talk (?:to|with)|speak (?:to|with)|ask|hablo con|hablar con|pregunto a|preguntar a)\s+(.+?)(?:\s+(?:about|for|por|sobre|acerca de)\s+.+)?$/u);
+      if(!m)return null;
+      const wanted=normTarget(m[1]),people=npcsHere(state);
+      const matches=people.filter(n=>[(!n.saveLocal||n.met)?n.name.en:null,(!n.saveLocal||n.met)?n.name.es:null,(!n.saveLocal||n.met)?n.name.en.split(' ')[0]:null,(!n.saveLocal||n.met)?n.name.es.split(' ')[0]:null,n.role.en,n.role.es].filter(Boolean).some(v=>normTarget(v)===wanted));
+      if(matches.length!==1)return null;
+      return get('talk:'+matches[0].id)||get('meet:'+matches[0].id);
+    }
+    if(family==='wait')return /^(?:wait(?: a while| an hour| for an hour| 1 hour)?|espero(?: un rato| una hora| 1 hora)?|espera un rato|esperar una hora)$/u.test(t)?get('wait'):null;
+    if(family==='look')return /^(?:look around|observo el lugar|observar el lugar|observo a mi alrededor|observar a mi alrededor)$/u.test(t)?get('look'):null;
+    if(family==='part'){
+      const id=separationTarget(clause,npcsHere(state).filter(n=>n.met),state.history.focus,state.language);
+      return id?get('part:'+id):null;
+    }
+    return null;
+  }
+  function routinePlan(state,text,turn,scenario){
+    const clauses=routineClauses(text),meaningful=clauses.filter(c=>!routineFlavor(c));
+    const count=meaningful.filter(c=>routineFamily(c)).length;
+    const fail=(at,reason)=>({id:'look:sequence',kind:'look',minutes:2,label:{en:'Clarify the action sequence',es:'Aclara la secuencia de acciones'},marketResult:'unresolved',outcome:{text:{
+      en:'No steps were committed or charged. '+reason.en+' ('+at+'). Try that step separately or revise the sequence.',
+      es:'No se ejecutó ni cobró ningún paso. '+reason.es+' ('+at+'). Intenta ese paso por separado o revisa la secuencia.'
+    },effects:[]}});
+    if(count<2){if(count===1&&meaningful.some(c=>/^(?:try|intento|ataco|attack|sneak|persuade|persuado)\b/u.test(routineNorm(c))&&!routineFlavor(c)))return fail(2,{en:'A risky action needs its own turn',es:'Una acción arriesgada requiere su propio turno'});return null;}
+    if(meaningful.length>4)return fail(5,{en:'A routine sequence supports at most four steps',es:'Una secuencia admite hasta cuatro pasos de rutina'});
+    // Do not treat a question, hypothetical or unrecognized clause as permission to transact.
+    const draft=structuredClone(state),steps=[],notes=[];let lastBought=[],finalNpc=null,checkpointReason=null,wear=false;
+    for(let i=0;i<meaningful.length;i++){
+      const clause=meaningful[i],family=routineFamily(clause),offered=affordances(draft);
+      const chosen=resolveRoutineStep(draft,offered,clause,lastBought);
+      if(!family||!chosen||chosen.marketResult==='unresolved'||chosen.marketResult==='quote'||chosen.available===false)
+        return fail(i+1,{en:'This step is unclear or unavailable',es:'Este paso es ambiguo o no está disponible'});
+      const final=i===meaningful.length-1;
+      if(chosen.check||!chosen.outcome||!['buy','consume','change','lodging','move','work','rest','wait','look','talk','part'].includes(chosen.kind)||chosen.npc&&!['talk','part'].includes(chosen.kind)||['rest','talk','look'].includes(chosen.kind)&&!final)
+        return fail(i+1,{en:'This step needs its own turn or a final position in the sequence',es:'Este paso requiere su propio turno o estar al final de la secuencia'});
+      if(chosen.kind==='work'&&chosen.check)return fail(i+1,{en:'Roll this check in a separate turn',es:'Tira esta prueba en un turno separado'});
+      const effects=chosen.outcome.effects||[];
+      if(effects.some(x=>!TRUSTED_EFFECTS.has(x.type)||!checkEffect(draft,x,scenario)))return fail(i+1,{en:'The engine refused this step',es:'El motor rechazó este paso'});
+      const before=structuredClone(draft);
+      applyResolvedStep(before,draft,chosen,effects,chosen.minutes||0,turn,scenario,notes);
+      if(JSON.stringify(before.location)!==JSON.stringify(draft.location)||privateScene(before)!==privateScene(draft)){
+        draft.history.sceneApart=[];draft.history.focus=null;draft.history.lastExchange=null;
+      }
+      if(chosen.kind==='part'){
+        draft.history.sceneApart=[...new Set([...(draft.history.sceneApart||[]),chosen.npc])];
+        draft.history.focus=null;draft.history.lastExchange=null;
+        if(draft.lodging?.guestId===chosen.npc)draft.lodging.guestId=null;
+        if(draft.lodging?.invitedId===chosen.npc)draft.lodging.invitedId=null;
+      }
+      syncLiving(world,draft,clockOf(draft));
+      if(chosen.kind==='talk'){
+        if(!npcsHere(draft).some(n=>n.id===chosen.npc&&(n.met||n.status==='companion')))return fail(i+1,{en:'The conversation partner is not present',es:'El interlocutor no está presente'});
+        draft.history.focus=chosen.npc;finalNpc=chosen.npc;
+      }
+      if(chosen.kind==='rest')checkpointReason='rest';
+      if(chosen.wearItem)wear=true;
+      if(chosen.kind==='buy')lastBought=effects.filter(x=>x.type==='item_add').map(x=>x.item);
+      const delta=summarizeDelta(before,draft);
+      const label=chosen.label;
+      const fact=chosen.outcome.text||{en:chosen.kind==='move'?'You arrive at '+textOf(world.siteOf(draft.location.placeId,draft.location.siteId)?.name||world.siteOf(draft.location.placeId,draft.location.siteId)?.label,'en')+'.':label.en+'.',es:chosen.kind==='move'?'Llegas a '+textOf(world.siteOf(draft.location.placeId,draft.location.siteId)?.name||world.siteOf(draft.location.placeId,draft.location.siteId)?.label,'es')+'.':label.es+'.'};
+      steps.push({id:chosen.id,kind:chosen.kind,label,fact,bits:delta.bits,minutes:delta.minutes});
+    }
+    return {id:'routine:sequence',kind:'sequence',label:{en:'Routine sequence',es:'Secuencia de rutina'},minutes:draft.time.elapsedMinutes-state.time.elapsedMinutes,
+      ...(finalNpc?{npc:finalNpc}:{}),...(wear?{wearItem:outfitState(draft).worn}:{}),
+      routinePlan:{draft,steps,notes,checkpointReason,finalNpc},outcome:{text:{en:steps.map(s=>s.fact.en).join(' '),es:steps.map(s=>s.fact.es).join(' ')},effects:[]}};
   }
 
   // ------------------------------------------------------------ a turn
@@ -979,7 +1183,17 @@ export function createEngine({ world, scenarios = [] }) {
         const approach=returnId?offered.find(a=>a.available&&a.id==='approach:'+returnId):null;
         const directMarket=!ctx.input.outOfCharacter.length?marketRequest(state,offered,ctx.input.inCharacter):null;
         const outfitSequence=!ctx.input.outOfCharacter.length&&(!directMarket||directMarket.kind==='change'||directMarket.id==='look:market')?typedOutfitSequence(state,offered,ctx.input.inCharacter):null;
-        if(outfitSequence){
+        const sequence=!ctx.input.outOfCharacter.length?routinePlan(state,ctx.input.inCharacter,turn,scenario):null;
+        const consumptionText=ctx.input.inCharacter.replace(/^[*]+|[*.!]+$/gu,'').trim();
+        const consumptionIntent=!ctx.input.outOfCharacter.length&&!/["“”«»?¿]/u.test(consumptionText)&&routineFamily(consumptionText)==='consume'&&!unsafeRoutine(consumptionText);
+        const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'Nothing was consumed. Specify one owned food, drink or ration.',es:'No consumiste nada. Indica una comida, bebida o ración que poseas.'},effects:[]}}):null;
+        if(sequence){
+          selected=sequence;
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-sequence'};
+        }else if(consume){
+          selected=consume;
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-consume'};
+        }else if(outfitSequence){
           selected=outfitSequence;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-outfit'};
         }else if(directMarket&&!(directMarket.kind==='change'&&/["“”«»?¿]/u.test(ctx.input.inCharacter))){
@@ -1056,7 +1270,8 @@ export function createEngine({ world, scenarios = [] }) {
       if(selected?.id==='rest:inn'&&/\b(?:rent|book|alquil\w*|reserv\w*)\b/u.test(speech)&&/\b(?:room|cuarto|habitacion)\b/u.test(speech)){
         selected=null;narratorCheck=null;
       }
-      const inquiry=informationIntent(ctx.input.inCharacter);
+      const inquiry=record.interpretation?.source==='local-sequence'?null:informationIntent(ctx.input.inCharacter);
+      if(selected?.kind==='consume'&&record.interpretation?.source!=='local-consume'){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'consumption requires explicit owned item and consent'});}
       if(['buy','change'].includes(selected?.kind)&&!['local-market','local-outfit'].includes(record.interpretation?.source)){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'purchase requires an explicit confirmed market request'});}
       if(inquiry==='meal'){
         selected=offered.find(a=>a.id==='look:meal')||offered.find(a=>a.id==='look');
@@ -1113,9 +1328,9 @@ export function createEngine({ world, scenarios = [] }) {
       const checkpointOutcomes=structuredClone(next.history.outcomes||[]);
       next.history = { ...structuredClone(state.history), outcomes:checkpointOutcomes, restores: (state.history.restores || 0) + 1 };
     } else {
-      next = structuredClone(state);
+      next = selected?.routinePlan?.draft || structuredClone(state);
     }
-    const notes = [];
+    const notes = [...(selected?.routinePlan?.notes||[])];
     // Explicit table-talk corrections can redirect the conversation, never move or meet anyone.
     if (oocOnly) {
       const fold = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -1126,29 +1341,7 @@ export function createEngine({ world, scenarios = [] }) {
         if (candidates.length === 1) next.history.focus = candidates[0].id;
       }
     }
-    const priorOutfit=outfitState(next);
-    applyEffects(next, effects, turn, scenario, notes);
-    if(!restoring&&!oocOnly&&!direction){
-      delete next.history.purchaseOffer;
-      if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote};
-      if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
-      else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
-    }
-    if(restoring)delete next.history.purchaseOffer;
-    if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
-
-    // No room state can be created or moved by arbitrary narrator proposals.
-    if(!restoring&&!oocOnly){
-      expireRoom(next);
-      if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:null,invitedId:null};
-      const r=activeRoom(next);
-      if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;}
-      else if(r&&selected?.id.startsWith('lodging:return')){
-        r.inside=true;r.guestId=selected.npc||null;r.invitedId=null;
-        if(r.guestId){const n=next.npcs[r.guestId];n.placeId=r.placeId;n.siteId=r.siteId;const c=(next.personalContacts||[]).find(x=>x.id===r.guestId);if(c){c.placeId=r.placeId;c.siteId=r.siteId;}}
-      }else if(r&&JSON.stringify(state.location)!==JSON.stringify(next.location)){r.inside=false;r.guestId=null;r.invitedId=null;}
-    }
-
+    if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
     // A save-local food seller is an actual persistent, optional conversation partner, not new Atlas canon.
     if(selected?.id==='look:meal'){
       const loc=next.location, id=('local:food:'+loc.placeId+':'+(loc.siteId||'center')).slice(0,96);
@@ -1159,8 +1352,8 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     const sceneChanged=JSON.stringify(state.location)!==JSON.stringify(next.location)||privateScene(state)!==privateScene(next);
-    if(restoring||sceneChanged){next.history.sceneApart=[];next.history.focus=null;next.history.lastExchange=null;}
-    if(!oocOnly&&!restoring){
+    if(!selected?.routinePlan&&(restoring||sceneChanged)){next.history.sceneApart=[];next.history.focus=null;next.history.lastExchange=null;}
+    if(!selected?.routinePlan&&!oocOnly&&!restoring){
       if(['part','dismiss'].includes(selected?.kind)){
         next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),selected.npc])];
         next.history.focus=null;next.history.lastExchange=null;
@@ -1173,9 +1366,10 @@ export function createEngine({ world, scenarios = [] }) {
         next.history.focus=null;next.history.lastExchange=null;
       }
     }
-    const reunited=advanceContact(next,selected);
+    const reunited=selected?.routinePlan?null:advanceContact(next,selected);
     syncLiving(world,next,clockOf(next));
-    if(reunited)next.history.focus=reunited;
+    if(selected?.routinePlan){if(selected.routinePlan.finalNpc)next.history.focus=selected.routinePlan.finalNpc;}
+    else if(reunited)next.history.focus=reunited;
     else if(selected?.npc&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     else if(ctx.conversation.visit&&selected&&npcsHere(next).some(n=>n.id===ctx.conversation.visit.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.visit.id;
     else if(ctx.conversation.addressed && !oocOnly && JSON.stringify(state.location)===JSON.stringify(next.location) && npcsHere(next).some(n=>n.id===ctx.conversation.addressed.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.addressed.id;
@@ -1185,19 +1379,20 @@ export function createEngine({ world, scenarios = [] }) {
     const narrateCtx = {
       ...contextFor(next, action, after, lore),
       resolution: {
-        information: action.type==='free'&&!oocOnly?informationIntent(ctx.input.inCharacter):null,
+        information: action.type==='free'&&!oocOnly&&record.interpretation?.source!=='local-sequence'?informationIntent(ctx.input.inCharacter):null,
         oocOnly, ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
-        authored: branch.text ? textOf(branch.text, lang) : null,
+        authored: branch.text ? textOf(branch.text, lang).slice(0,1100) : null,
         ...(selected?.marketResult?{marketResult:selected.marketResult}:{}),
         ...(selected?.wearItem?{outfitChange:true}:{}),
+        ...(selected?.routinePlan?{steps:selected.routinePlan.steps.map(s=>({id:s.id,label:textOf(s.label,lang).slice(0,100),bits:s.bits,minutes:s.minutes}))}:{}),
         delta: summarizeDelta(state, next),
       },
     };
     // A selected separation is final for this encounter; a new addressee is not the old focus.
-    if(ctx.conversation.newAddressee&&!oocOnly){
-      const target=ctx.conversation.roleTarget;
+    if((selected?.routinePlan?.finalNpc||ctx.conversation.newAddressee&&!selected?.routinePlan)&&!oocOnly){
+      const target=selected?.routinePlan?.finalNpc||ctx.conversation.roleTarget;
       narrateCtx.npcs=narrateCtx.npcs.filter(n=>n.id===target);
       narrateCtx.localScene={...narrateCtx.localScene,present:narrateCtx.localScene.present.filter(entry=>next.npcs[target]?.entry===entry)};
       narrateCtx.conversation.focus=narrateCtx.npcs[0]?{id:narrateCtx.npcs[0].id,name:narrateCtx.npcs[0].name}:null;
@@ -1237,7 +1432,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&r&&!r.inside&&selected?.id==='lodging:invite:'+selected?.npc&&guestRequests.length===1&&guestRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc&&n.met&&n.saveLocal&&n.status==='present'))r.invitedId=selected.npc;
     else if(guestRequests.length)record.rejected.push({stage:'narrate',why:'room guest requires explicit invitation and present known local NPC'});
     if(direction&&remaining.some(p=>p.type!=='event'))record.rejected.push({stage:'narrate',why:'director suggestions permit only save-local events'});
-    const soft = restoring || oocOnly ? [] : softEffects(next, direction?remaining.filter(p=>p.type==='event'):remaining, narrateCtx, check, record.rejected);
+    const soft = restoring || oocOnly ? [] : softEffects(next, direction?remaining.filter(p=>p.type==='event'):selected?.routinePlan&&!selected.routinePlan.finalNpc?remaining.filter(p=>['event','discover'].includes(p.type)):remaining, narrateCtx, check, record.rejected);
     if(direction){delete nv.value.interlude;delete nv.value.aftermath;}
     if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
@@ -1253,7 +1448,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     // A new checkpoint after arriving by passage, a night at an inn or a finished quest, if all is well.
     const questDone = Object.values(next.quests).some(q => q.status === 'completed' && state.quests[q.id]?.status !== 'completed');
-    const reason = selected?.kind === 'travel' ? 'arrival' : selected?.kind === 'rest' ? 'rest' : questDone ? 'quest' : null;
+    const reason = selected?.routinePlan?.checkpointReason || (selected?.kind === 'travel' ? 'arrival' : selected?.kind === 'rest' ? 'rest' : questDone ? 'quest' : null);
     const takeCheckpoint = Boolean(reason) && !restoring && next.status === 'active' && next.health.current > 0;
     if (takeCheckpoint) next.checkpoint = { turn, reason, placeId: next.location.placeId };
 
@@ -1265,8 +1460,8 @@ export function createEngine({ world, scenarios = [] }) {
       const previous = next.history.focus;
       const speakers = [...new Set((nv.value.speech||[]).map(s=>s.npc).filter(canFocus))];
       const spoken = canFocus(nv.value.speaker)?nv.value.speaker:speakers.length===1?speakers[0]:null;
-      const addressed = reunited || selected?.npc || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
-      next.history.focus = ['part','dismiss'].includes(selected?.kind) ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : !moved && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
+      const addressed = selected?.routinePlan?selected.routinePlan.finalNpc:reunited || selected?.npc || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
+      next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : !moved && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if (restoring||direction) next.history.lastExchange = null;
     else if (!oocOnly&&!direction&&!['part','dismiss'].includes(selected?.kind)) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.narration,360) };
@@ -1303,7 +1498,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
       ...(!oocOnly && Array.isArray(nv.value.speech) ? { speech: nv.value.speech.map(({index,npc}) => ({index,id:npc,name:next.npcs[npc]?.name||null})) } : {}),
-      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label } : { id: null, kind: oocOnly ? 'ooc' : direction ? 'direction' : 'free' },
+      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label, ...(selected.routinePlan?{steps:selected.routinePlan.steps.map(({id,kind,label,bits,minutes})=>({id,kind,label,bits,minutes}))}:{}) } : { id: null, kind: oocOnly ? 'ooc' : direction ? 'direction' : 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, attributeModifier:check.attributeModifier, proficiency:check.proficiency, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
       delta: summarizeDelta(state, next),
       choices,
@@ -1345,6 +1540,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   return { world, startable, createState, affordances, playTurn, playerView, contextFor, scenarioOf };
 }
+
 
 
 
