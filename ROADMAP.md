@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner report):** prioritize the public lore explicitly mentioned by the player, especially Hunters, ranking and companies, ahead of generic location excerpts; preserve budget and canon isolation. Branch `nova/solo-lore-priority`.
+- **Ready for review — Nova (owner report):** prioritize the public lore explicitly mentioned by the player, especially Hunters, ranking and companies, ahead of generic location excerpts; preserve budget and canon isolation. Branch `nova/solo-lore-priority`.
 
 - **In progress — Nova (owner-confirmed 18 Dec):** bounded alpha room-guest continuity repair for older saves without a Retcon snapshot. Explicit player-confirmed local NPC only, no AI spend, time, payment, romance or recruitment change. Branch `nova/solo-room-continuity-repair`; coordinate Flare #89 and narration revision #88.
 
