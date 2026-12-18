@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner approved 18 Dec):** cinematic d20 feedback and committed location transitions, local motion preference; client only, no rules or save changes. Branch `nova/solo-cinematic` (Flare coordination #80).
+- **Implemented — Nova (owner approved 18 Dec; CI pending):** cinematic d20 feedback and committed location transitions, local motion preference; client only, no rules or save changes. Branch `nova/solo-cinematic` (Flare coordination #80).
 
 - **Implemented — Nova (CI pending, owner request 18 Dec):** bounded validated routine action sequences in free roleplay, with sequential state/affordance checks, one narration and no unauthorized effects. Branch `nova/solo-routine-action-sequences`.
 
