@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG — DM invariants (Flare, 18 Dec, PR #89)
+
+- PR #89 (`flare/solo-dm-invariants`, includes #82), server only. Changes:
+  - Room with company: accepted invitation → up together; no invitation → asked downstairs; non-contacts answer; "alone" stays alone.
+  - `notAnAct()`: questions, refusals, maybes and quoted lines never commit travel, work, sleep, payment, movement, recruitment, parting, dropping or rolls.
+  - Local everyday steps: 10/18 EN and 9/18 ES skip interpretation, up from 2/18.
+  - Lighter prompts: −650 tokens per interpretation, −400 per narration at a market.
+  - "Compro pasaje" is travel.
+- Checks: `server-dm-invariants-check.mjs` (123 assertions). Test-merged with `nova/solo-retcon` + #84: 47/47 Node, Chromium 103 + 21. `nova/solo-retcon` and #83 conflict in the alpha UI files (Nova).
+
 ## Solo RPG — P0 integration audit (Flare, 18 Dec, issue #80)
 
 - Baseline `nova/solo-rpg` @ `aae28db` (v33). play.kalvatar.com serves it byte for byte (8 client files, 4 MP3s). Live narrator `gpt-6.2-sol` / `gpt-6.3-astra` per the public session endpoint. **Every push to `nova/solo-rpg` deploys** through Workers Builds `kalvatar-solo-staging` (11/11 since 17 Dec), so "merged" means "live". Full report: issue #80.
