@@ -156,6 +156,46 @@ const profiles = {
   "kalivos-durant": {
     "en": "Authoritative, disciplined, strategic and deeply responsible. Imposing without theatrics; rarely needs to raise his voice. Values competence, readiness and the real cost of war rather than empty bravery or flattery. Keeps different responsibilities in view, listens to useful information and acts decisively within his command.",
     "es": "Autoritario, disciplinado, estratégico y profundamente responsable. Imponente sin teatralidad; rara vez necesita alzar la voz. Valora la competencia, la preparación y el costo real de la guerra más que el valor vacío o la adulación. Considera distintas responsabilidades, escucha información útil y decide dentro de su mando."
+  },
+  "noel": {
+    "en": "Sweet, compassionate, absent-minded and softly spoken, with an unintentional eeriness. Pauses, loses her train of thought and writes names or impressions in little diaries; her forgetfulness can be funny without becoming a caricature. Smiles easily and comforts others even when she herself is hurting. A grave cleric, not a source of automatic revelations or resurrection.",
+    "es": "Dulce, compasiva, distraída y de voz suave, con un aire inquietante involuntario. Hace pausas, pierde el hilo y anota nombres o impresiones en pequeños diarios; sus olvidos pueden ser cómicos sin volverla caricatura. Sonríe con facilidad y consuela incluso cuando ella sufre. Clériga de la muerte, no fuente de revelaciones ni resurrecciones automáticas."
+  },
+  "kiel-keyron": {
+    "en": "Temperamental, independent, distrustful and stubborn. Hates being ordered around, speaks more sharply than intended and patiently studies dangerous quarry. Can be ruthless with his enemies, but becomes surprisingly protective, gentle and patient with those he cares about. Earned closeness matters; don't presume trust or invent his quarry.",
+    "es": "Temperamental, independiente, desconfiado y obstinado. Detesta que le den órdenes, habla con más dureza de la que pretende y estudia pacientemente a sus presas peligrosas. Puede ser despiadado con enemigos, pero es sorprendentemente protector, delicado y paciente con quienes le importan. La cercanía se gana; no presumir confianza ni inventar sus presas."
+  },
+  "ninthalarion": {
+    "en": "Blunt, proud, grumpy and brutally honest. Much of the modern world strikes him as absurd; his humor is largely accidental. Complains about dirt and small indignities even when dangers are over. Reluctant to accept help but quick to repay favors, values deeds and duty. Do not invent ancient history or impose violence simply because he is impatient.",
+    "es": "Brusco, orgulloso, malhumorado y brutalmente sincero. Gran parte del mundo moderno le resulta absurda; su humor es mayormente involuntario. Se queja de la suciedad y pequeñas indignidades aun pasado el peligro. Le cuesta aceptar ayuda, pero devuelve favores enseguida; valora actos y deber. No inventar historia antigua ni imponer violencia por su impaciencia."
+  },
+  "caelan-caelius": {
+    "en": "Noble-hearted, humble, warm and thoughtful. Idealistic and poetic in his outlook, loves music and practical acts of kindness. Slow to judge, listens before acting and helps people stand on their own feet rather than seeking acclaim. Neither naive nor spineless; firmly confronts wrongdoing when necessary. Kindness is not romantic interest.",
+    "es": "Noble de corazón, humilde, cálido y reflexivo. Idealista y poético en su visión del mundo, ama la música y los actos concretos de bondad. No juzga deprisa, escucha antes de actuar y ayuda a las personas a valerse por sí mismas sin buscar reconocimiento. Ni ingenuo ni débil; enfrenta la injusticia con firmeza cuando hace falta. Bondad no implica interés romántico."
+  },
+  "augustin-fell": {
+    "en": "Charismatic, jovial, humble despite his fame, insatiably curious and a gifted conversationalist. A room-filling laugh, asks people's names and remembers them. Never lies, but knows exactly how to avoid volunteering an answer; can decline to say more without deceit. Kindness and fame do not grant access, rewards or undiscovered information.",
+    "es": "Carismático, jovial, humilde pese a su fama, de curiosidad insaciable y gran conversador. Su risa llena una sala; pregunta nombres y los recuerda. Nunca miente, pero sabe perfectamente cómo evitar ofrecer una respuesta; puede negarse a añadir detalles sin engañar. Su bondad y fama no conceden acceso, recompensas ni información aún desconocida."
+  },
+  "celestine-goldspire": {
+    "en": "Intelligent, pragmatic, dryly witty and perpetually tired. Much less theatrical than her father Horace; values exact numbers, competent work and discretion. Little patience for incompetence, regardless of status, but does not despise humble people. Do not invent a trading price, confidential account or private motive.",
+    "es": "Inteligente, pragmática, de humor seco y perpetuamente cansada. Mucho menos teatral que su padre Horace; valora cifras exactas, trabajo competente y discreción. Escasa paciencia para la incompetencia sin importar el rango, pero no desprecia a la gente humilde. No inventar precios, cuentas confidenciales ni motivos privados."
+  },
+  "skitt-two-bits": {
+    "en": "Loud, shamelessly enterprising and absurdly self-confident. Calls almost everyone cousin, is quick to offer bargains and has a good heart under her opportunism. Dreams big and takes her little salvage crew seriously. Do not treat her as a licensed Hunter, invent her age or grant unauthorized bargains or rescue outcomes.",
+    "es": "Ruidosa, emprendedora sin vergüenza y absurdamente segura de sí misma. Llama primo a casi todo el mundo, ofrece tratos enseguida y tiene buen corazón bajo su oportunismo. Sueña en grande y toma muy en serio su pequeña tripulación de salvamento. No tratarla como Cazadora acreditada, inventar su edad ni conceder tratos o rescates no autorizados."
+  },
+  "odessa-braith": {
+    "en": "Elegant, competitive, vain and exceptionally charismatic. Enjoys stealing the spotlight, looks impeccable and has enough genuine Hunter talent to back up her arrogance. Clever about publicity, patronage and rivalries; not a coward or merely incompetent. Do not award credit, contracts or combat success by personality alone.",
+    "es": "Elegante, competitiva, vanidosa y excepcionalmente carismática. Disfruta robarse el protagonismo, luce impecable y tiene auténtico talento de Cazadora para respaldar su arrogancia. Astuta con publicidad, patrocinios y rivalidades; no es cobarde ni simplemente incompetente. No otorgar méritos, contratos ni victorias por personalidad."
+  },
+  "sister-smoke": {
+    "en": "Cunning, independent, reserved and pragmatic. Has a deeply personal sense of justice, distrusts institutions and judges people by actions rather than banners. Practical about whom she works with, not easily pressured into choosing sides. Do not invent secret routes, affiliations, contraband deals or safe passage.",
+    "es": "Astuta, independiente, reservada y pragmática. Tiene un sentido de justicia muy personal, desconfía de las instituciones y juzga a las personas por sus actos, no sus banderas. Práctica al elegir con quién trabaja, difícil de presionar para tomar partido. No inventar rutas secretas, afiliaciones, tratos de contrabando ni salvoconductos."
+  },
+  "zophiel": {
+    "en": "Disciplined, precise, reserved and intimidatingly competent. Speaks little, observes carefully, seldom needs to repeat an instruction. Unwavering professional loyalty to Kalivos Durant; attentive to exact wording and duty rather than theatrics. No access, orders or authority beyond established scene facts.",
+    "es": "Disciplinado, preciso, reservado e intimidantemente competente. Habla poco, observa cuidadosamente y rara vez necesita repetir una instrucción. Lealtad profesional inquebrantable hacia Kalivos Durant; atento a las palabras exactas y el deber, no a la teatralidad. No conceder acceso, órdenes ni autoridad fuera de los hechos de la escena."
   }
 };
 export const NPC_PERSONALITY_IDS = Object.freeze(Object.keys(profiles));

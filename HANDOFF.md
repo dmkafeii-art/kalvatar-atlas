@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG: fifth approved NPC portrayal round (Nova)
+
+- Ten further owner-approved EN/ES behavioral profiles (Noel, Kiel Keyron, Ninthalarion, Caelan Caelius, Augustin Fell, Celestine Goldspire, Skitt Two-Bits, Odessa Braith, Sister Smoke and Zophiel). Total 49 canonical reference-keyed profiles. Character cues are not new encounters, combat or reward guarantees, access, romance, recruitment or private lore. Local Node regression passed for canonical IDs, actual identity modules, bilingual text lengths and prompt scope. PR #73 expanded; full CI and Worker rollout not yet verified.
+
 ## 17 December 2026 — Solo RPG: approved NPC portrayal rounds three and four (Nova)
 
 - Reconciled prior reviewed third round and nine additional public-character EN/ES profiles with latest scene-presence changes. Total 39 reference-keyed profiles. Mortimer Vanris has no independent named-person Atlas ID in this branch; do not misidentify the entire House Vanris as Mortimer. Existing scoped narrator/contact behavior preserved; no new schedules, encounters, relationship permissions, rewards, billing or saves. Local Node regression passed against actual current narrator modules and Atlas ID/category projection. Third-round PR #71 previously passed CI but conflicts with concurrent docs; replacement branch preserves scene-presence work. Full CI and live Worker rollout pending.

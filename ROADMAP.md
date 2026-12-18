@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner approved 17 Dec):** fifth bilingual NPC portrayal round, adding ten approved characters to the reference-keyed registry. Reuse the current NPC review branch and preserve scene-presence restrictions.
+- **Implemented — Nova (owner approved 17 Dec; CI pending):** fifth personality round adds ten bilingual profiles, total 49 reference-keyed portrayals. Branch `nova/solo-npc-personalities-4`, PR #73; existing encounter, party and contact rules unchanged.
 
 - **Implemented — Nova (owner approved 17 Dec; CI pending):** reconcile third and fourth bilingual NPC portrayal rounds with latest scene-presence work; 39 reference-keyed profiles. PR #71 passed its original CI but conflicted with concurrent docs. Branch `nova/solo-npc-personalities-4`; no new encounters or permissions.
 

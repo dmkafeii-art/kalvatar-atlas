@@ -6,7 +6,7 @@ import {contactPortrayal} from '../server/lib/contacts.mjs';
 import {buildPrompt,BUDGET} from '../server/lib/narrator/prompt.mjs';
 import {readFileSync} from 'node:fs';
 const atlas=JSON.parse(readFileSync(new URL('../../entries.json',import.meta.url),'utf8'));
-assert.equal(NPC_PERSONALITY_IDS.length,39);
+assert.equal(NPC_PERSONALITY_IDS.length,49);
 for(const id of NPC_PERSONALITY_IDS){
  assert(atlas.some(e=>e.id===id&&['folk','outlaws'].includes(e.category)),id+' references actual Atlas named character');
  const npc={id:'canon:'+id,entry:id,saveLocal:false};
@@ -31,6 +31,11 @@ assert.match(npcPersonality('renna-quill'),/private joke/);
 assert.match(npcPersonality('julian-fell'),/brave when it counts/);
 assert.match(npcPersonality('kalivos-durant'),/Imposing without theatrics/);
 assert.equal(npcPersonality('house-vanris'),null);
+assert.match(npcPersonality('noel'),/comforts others even when she herself is hurting/);
+assert.match(npcPersonality('ninthalarion'),/humor is largely accidental/);
+assert.match(npcPersonality('augustin-fell'),/Never lies/);
+assert.match(npcPersonality('odessa-braith'),/genuine Hunter talent/);
+assert.match(npcPersonality('zophiel'),/professional loyalty to Kalivos Durant/);
 assert.equal(npcPersonality('constructor'),null);
 assert.equal(npcIdentity({id:'local:other',entry:'dante',saveLocal:true}),null);
 assert.equal(npcIdentity({id:'canon:andy-lodge-clerk',entry:'andy-lodge-clerk',saveLocal:false}).age,15);
@@ -55,4 +60,4 @@ for(const language of ['en','es']){
   assert(p.system.length<=BUDGET[kind].system&&p.scene.length<=BUDGET[kind].scene&&p.turn.length<=BUDGET[kind].turn);
  }
 }
-console.log('39 bilingual NPC profiles, canonical references, scene prompt scope and save-local contact checks passed.');
+console.log('49 bilingual NPC profiles, canonical references, scene prompt scope and save-local contact checks passed.');
