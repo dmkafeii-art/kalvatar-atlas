@@ -223,6 +223,75 @@ export function createEngine({ world, scenarios = [] }) {
   const here = state => state.location;
   const workLedger=(state,day)=>state.workDay?.day===day?state.workDay:state.lastWorkDay===day?{day,minutes:480,base:5,bonus:0}:{day,minutes:0,base:0,bonus:0};
 
+  // Full outfits, not a coat, boots or an accessory. Other goods retain their normal effects.
+  const fullOutfit = it => it.localId==='gear:clothes'||/^(?:working clothes|ropa de trabajo)\b/i.test(it.name?.en||'');
+  const itemKey = it => it.itemId||it.localId;
+  const immutableCharacter=({bio,goal,appearance,adventure,...base})=>base;
+  function outfitState(state){
+    const owned=state.inventory.filter(fullOutfit);
+    const worn=owned.find(i=>itemKey(i)===state.outfit?.worn)||owned.find(i=>i.localId==='gear:clothes')||null;
+    const wet=(state.outfit?.wet||[]).filter(id=>owned.some(i=>itemKey(i)===id));
+    if(worn&&state.health.conditions.includes('soaked')&&!wet.includes(itemKey(worn)))wet.push(itemKey(worn));
+    return {worn:worn?itemKey(worn):null,wet};
+  }
+  const dryOutfits=state=>{const o=outfitState(state);return state.inventory.filter(i=>fullOutfit(i)&&itemKey(i)!==o.worn&&!o.wet.includes(itemKey(i)))};
+  const productName=name=>folded(name).replace(/\s*\([^)]*\)/g,'').replace(/^(?:a |an |the |un |una |el |la |los |las )/,'').trim();
+  function marketRequest(state,offered,text){
+    const t=folded(text).replace(/^[*"“¿¡]+|[.!?*"”]+$/gu,'').trim();
+    const buy=t.match(/^(?:yes[, ]+|si[, ]+)?(?:i (?:buy|purchase|will buy|would like to buy|want to buy|take|will take)|i'll (?:buy|take)|buy|compro|comprar|quiero comprar|voy a comprar|me llevo|lo compro|la compro|los compro|las compro)\s*(.*)$/u);
+    const quote=t.match(/^(?:how much (?:is|are|for)|how much (?:does|do)|what is the price of|cuanto (?:cuesta|cuestan|sale)|cual es el precio de)\s+(.+?)(?: cost)?$/u);
+    const change=t.match(/^(?:i (?:change|put on|wear)|i'll (?:change|put on)|change|me cambio|me pongo|me visto|cambio de ropa)\b(.*)$/u);
+    const tail=/\s*(?:and (?:i )?(?:change|put (?:it|them) on|put on|wear)|y (?:me )?(?:cambio|pongo|visto))\b.*$/u;
+    const fail=(en,es)=>({id:'look:market',kind:'look',minutes:2,label:{en:'Clarify the request',es:'Aclara la petición'},outcome:{text:{en,es},effects:[]},marketResult:'unresolved'});
+    const takeOnly=!!buy&&/^(?:yes[, ]+)?(?:i (?:take|will take)|i'll take)\b/.test(t);
+    const cannot=()=>takeOnly&&!validQuote?null:fail('No purchase was made. Specify the goods you want from the available market or ask their price first.','No se realizó ninguna compra. Indica qué artículos del mercado quieres o pregunta primero por su precio.');
+    const validQuote=state.history.purchaseOffer;
+    const accept= /^(?:yes[, ]+|si[, ]+)?(?:i'll take (?:it|them|that|those)|i (?:buy|take) (?:it|them|that|those)|lo compro|la compro|los compro|las compro|me lo llevo|me los llevo|compro eso|compro (?:ese|esa|esos|esas))$/u.test(t);
+    const bareYes=Boolean(validQuote)&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho)$/.test(t);
+    if(!buy&&!quote&&!change&&!accept&&!bareYes)return null;
+    if(change&&!buy){
+      const available=dryOutfits(state);
+      const named=available.filter(i=>[productName(i.name.en),productName(i.name.es)].some(n=>n&&t.includes(n)));
+      const generic=/\b(?:clothes|clothing|outfit|ropa|conjunto)\b/.test(t);
+      if(!named.length&&!generic)return null;
+      const chosen=named.length===1?named[0]:generic&&available.length===1?available[0]:null;
+      if(!chosen)return fail('You have not changed clothes: specify an owned dry outfit.','No te has cambiado: indica un conjunto seco que ya poseas.');
+      return offered.find(a=>a.id==='change:'+itemKey(chosen))||null;
+    }
+    if(buy&&informationIntent(text))return null;
+    const market=offered.filter(a=>a.kind==='buy');
+    let raw=buy?.[1]||quote?.[1]||'',wear=tail.test(raw);
+    raw=raw.replace(tail,'').trim();
+    const parts=raw.split(/\s+(?:and|y)\s+|\s*,\s*/).filter(Boolean);
+    let basket=[];
+    if(accept||bareYes||/^(?:it|them|that|those|eso|ese|esa|esos|esas)$/.test(raw)){
+      if(!validQuote||validQuote.turn!==state.history.turns||validQuote.placeId!==state.location.placeId||validQuote.siteId!==state.location.siteId)return cannot();
+      basket=validQuote.items.map(x=>({a:market.find(a=>a.item===x.id&&a.price===x.price),qty:x.qty}));
+    }else{
+      for(const part of parts){
+        const m=part.match(/^(\d{1,2})\s+(.+)$/u),qty=m?Number(m[1]):1,name=productName(m?m[2]:part);
+        const hits=market.filter(a=>{
+          const item=world.item(a.item).item;
+          return [productName(item.en),productName(item.es)].includes(name)||
+            (/^(?:working clothes|work clothes|new clothes|dry clothes|clothes|ropa de trabajo|ropa nueva|ropa seca|ropa)$/.test(name)&&/^working clothes\b/i.test(item.en));
+        });
+        if(hits.length!==1||qty<1||qty>20)return cannot();
+        const existing=basket.find(x=>x.a.item===hits[0].item);
+        if(existing)existing.qty+=qty;else basket.push({a:hits[0],qty});
+      }
+    }
+    if(!basket.length||basket.length>8||basket.some(x=>!x.a||x.qty>20))return cannot();
+    const total=basket.reduce((n,x)=>n+x.a.price*x.qty,0);
+    const names=lang=>basket.map(x=>x.qty+' × '+world.item(x.a.item).item[lang]).join(', ');
+    if(quote)return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},quote:basket.map(x=>({id:x.a.item,qty:x.qty,price:x.a.price})),marketResult:'quote',outcome:{text:{en:names('en')+' — '+total+' Bits. Nothing has been bought yet.',es:names('es')+' — '+total+' Olas. Aún no has comprado nada.'},effects:[]}};
+    if(total>state.purse.bits)return fail('You cannot afford this purchase ('+total+' Bits). Nothing was charged.','No puedes pagar esta compra ('+total+' Olas). No se descontó nada.');
+    if(state.inventory.length+basket.filter(x=>!state.inventory.some(i=>itemKey(i)===x.a.item)).length>LIMITS.inventory||basket.some(x=>(state.inventory.find(i=>itemKey(i)===x.a.item)?.qty||0)+x.qty>LIMITS.stack))return fail('There is no room for these goods. Nothing was charged.','No tienes espacio para esos artículos. No se descontó nada.');
+    const outfits=basket.filter(x=>fullOutfit({name:world.item(x.a.item).item}));
+    const wearItem=wear&&outfits.length===1?outfits[0].a.item:null;
+    return {id:basket.length===1?basket[0].a.id:'buy:bundle',kind:'buy',price:total,minutes:15*basket.length,wearItem,marketResult:'paid',label:{en:'Buy '+names('en'),es:'Compra '+names('es')},
+      outcome:{text:{en:'You purchase '+names('en')+' for '+total+' Bits.'+(wearItem?' You change into the fresh outfit.':''),es:'Compras '+names('es')+' por '+total+' Olas.'+(wearItem?' Te cambias al conjunto seco.':'')},effects:[{type:'bits',delta:-total,why:'purchase'},...basket.map(x=>({type:'item_add',item:x.a.item,qty:x.qty})),...(wearItem?[{type:'condition_remove',condition:'soaked'}]:[])]}};
+  }
+
   function startable() {
     return world.lore.starts.filter(s => s.status !== 'blocked').map(s => ({ ...s, scenario: byStart.get(s.id)?.id || null }));
   }
@@ -348,6 +417,7 @@ export function createEngine({ world, scenarios = [] }) {
       return list;
     }
     if (state.status !== 'active') return list;
+    for(const it of dryOutfits(state))add({id:'change:'+itemKey(it),kind:'change',wearItem:itemKey(it),minutes:5,label:{en:'Change into '+it.name.en,es:'Ponte '+it.name.es},outcome:{text:{en:'You change into dry clothes.',es:'Te cambias a ropa seca.'},effects:[{type:'condition_remove',condition:'soaked'}]}});
     lodgingActions(state,add);
     // Being in the same district is not the same as being in the same encounter.
     for(const n of physicallyHere(state).filter(n=>n.met&&(state.history.sceneApart||[]).includes(n.id))){
@@ -428,7 +498,7 @@ export function createEngine({ world, scenarios = [] }) {
     for (const it of world.marketAt(loc.placeId)) {
       add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, label: { en: `Buy: ${it.name.en} (${it.price} ${it.price === 1 ? 'Bit' : 'Bits'})`, es: `Compra: ${it.name.es} (${it.price} ${it.price === 1 ? 'Ola' : 'Olas'})` }, minutes: 15,
         keywords: ['buy', 'purchase', 'compra', ...it.name.en.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3)],
-        available: state.purse.bits >= it.price, reason: state.purse.bits >= it.price ? null : 'purse',
+        available: state.purse.bits >= it.price && (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty<LIMITS.stack:state.inventory.length<LIMITS.inventory), reason: state.purse.bits < it.price ? 'purse' : (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty>=LIMITS.stack:state.inventory.length>=LIMITS.inventory)?'inventory_full':null,
         outcome: { text: null, effects: [{ type: 'bits', delta: -it.price, why: 'purchase' }, { type: 'item_add', item: it.id, qty: 1 }] } });
     }
     const bed = world.lodgingAt(loc.placeId);
@@ -650,6 +720,8 @@ export function createEngine({ world, scenarios = [] }) {
       character: {
         name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: playerSocialContext(world,state), sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
         background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: c.attributes, trained: c.trained,
+        ...(c.adventure?{adventure:c.adventure}:{}),
+        wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
@@ -691,6 +763,7 @@ export function createEngine({ world, scenarios = [] }) {
       conditions: { added: after.health.conditions.filter(c => !before.health.conditions.includes(c)), removed: before.health.conditions.filter(c => !after.health.conditions.includes(c)) },
       location: JSON.stringify(after.location) !== JSON.stringify(before.location) ? after.location : null,
       minutes: after.time.elapsedMinutes - before.time.elapsedMinutes,
+      ...(outfitState(before).worn!==outfitState(after).worn?{outfit:after.inventory.find(i=>itemKey(i)===outfitState(after).worn)?.name||null}:{}),
       ...(JSON.stringify(before.lodging||null)!==JSON.stringify(after.lodging||null)?{lodging:roomView(after),...(before.lodging&&!after.lodging?{lodgingExpired:true}:{})}:{}),
       quests,
       relationships: rel,
@@ -790,7 +863,11 @@ export function createEngine({ world, scenarios = [] }) {
         const partAction=partId?offered.find(a=>a.available&&a.npc===partId&&['part','dismiss'].includes(a.kind)):null;
         const returnId=ctx.conversation.addressed?.id||ctx.conversation.visit?.id;
         const approach=returnId?offered.find(a=>a.available&&a.id==='approach:'+returnId):null;
-        if(partAction&&!ctx.input.outOfCharacter.length){
+        const directMarket=!ctx.input.outOfCharacter.length?marketRequest(state,offered,ctx.input.inCharacter):null;
+        if(directMarket){
+          selected=directMarket;
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-market'};
+        }else if(partAction&&!ctx.input.outOfCharacter.length){
           selected=partAction;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-separation'};
         }else if(approach&&!ctx.input.outOfCharacter.length){
@@ -860,6 +937,7 @@ export function createEngine({ world, scenarios = [] }) {
         selected=null;narratorCheck=null;
       }
       const inquiry=informationIntent(ctx.input.inCharacter);
+      if(['buy','change'].includes(selected?.kind)&&record.interpretation?.source!=='local-market'){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'purchase requires an explicit confirmed market request'});}
       if(inquiry==='meal'){
         selected=offered.find(a=>a.id==='look:meal')||offered.find(a=>a.id==='look');
         narratorCheck=null;
@@ -907,7 +985,8 @@ export function createEngine({ world, scenarios = [] }) {
       // The world returns to the snapshot; the story's turn count and journal go on.
       if (!checkpoint || checkpoint.checkpoint?.turn !== state.checkpoint?.turn || checkpoint.checkpoint?.reason !== state.checkpoint?.reason) throw new TurnError('checkpoint_invalid', 'The checkpoint does not match this save', 409);
       next = validateState(migrateState(structuredClone(checkpoint)), world);
-      if (next.status !== 'active' || next.health.current < 1 || JSON.stringify(next.character) !== JSON.stringify(state.character)) throw new TurnError('checkpoint_invalid', 'The checkpoint is not a playable state', 409);
+      if (next.status !== 'active' || next.health.current < 1 || JSON.stringify(immutableCharacter(next.character)) !== JSON.stringify(immutableCharacter(state.character))) throw new TurnError('checkpoint_invalid', 'The checkpoint is not a playable state', 409);
+      next.character=structuredClone(state.character);
       next.preferences = normalizeNarrative(state.preferences);
       next.language = state.language;
       restoreContacts(next,state);
@@ -927,7 +1006,15 @@ export function createEngine({ world, scenarios = [] }) {
         if (candidates.length === 1) next.history.focus = candidates[0].id;
       }
     }
+    const priorOutfit=outfitState(next);
     applyEffects(next, effects, turn, scenario, notes);
+    if(!restoring&&!oocOnly){
+      delete next.history.purchaseOffer;
+      if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote};
+      if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
+      else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
+    }
+    if(restoring)delete next.history.purchaseOffer;
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
     // No room state can be created or moved by arbitrary narrator proposals.
@@ -983,6 +1070,7 @@ export function createEngine({ world, scenarios = [] }) {
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
         authored: branch.text ? textOf(branch.text, lang) : null,
+        ...(selected?.marketResult?{marketResult:selected.marketResult}:{}),
         delta: summarizeDelta(state, next),
       },
     };
@@ -1012,6 +1100,11 @@ export function createEngine({ world, scenarios = [] }) {
         ? (lang==='es'?'Te despides y cada uno sigue su camino.':'You part company and each go your own way.')
         : (lang==='es'?'Puedes dirigirte a la persona que buscas. El interlocutor anterior no responde en esta escena.':'You can approach the person you seek. Your previous interlocutor does not answer in this scene.');
       Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
+      delete nv.value.interlude;delete nv.value.aftermath;
+    }
+    if(selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
+      const fact=narrateCtx.resolution.authored;
+      Object.assign(nv.value,{narration:fact,speaker:null,speech:[],proposals:[],summary:fact.slice(0,200)});
       delete nv.value.interlude;delete nv.value.aftermath;
     }
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
@@ -1114,6 +1207,7 @@ export function createEngine({ world, scenarios = [] }) {
     const {pendingCheck,...publicState}=state;
     return {
       ...publicState,
+      wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,modifier:pendingCheck.modifier}:null,
       preferences: normalizeNarrative(state.preferences),
       localScene: roomScene(state),
@@ -1131,4 +1225,5 @@ export function createEngine({ world, scenarios = [] }) {
 
   return { world, startable, createState, affordances, playTurn, playerView, contextFor, scenarioOf };
 }
+
 
