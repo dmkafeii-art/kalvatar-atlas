@@ -978,7 +978,11 @@ export function createEngine({ world, scenarios = [] }) {
         const returnId=ctx.conversation.addressed?.id||ctx.conversation.visit?.id;
         const approach=returnId?offered.find(a=>a.available&&a.id==='approach:'+returnId):null;
         const directMarket=!ctx.input.outOfCharacter.length?marketRequest(state,offered,ctx.input.inCharacter):null;
-        if(directMarket){
+        const outfitSequence=!ctx.input.outOfCharacter.length&&(!directMarket||directMarket.kind==='change'||directMarket.id==='look:market')?typedOutfitSequence(state,offered,ctx.input.inCharacter):null;
+        if(outfitSequence){
+          selected=outfitSequence;
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-outfit'};
+        }else if(directMarket&&!(directMarket.kind==='change'&&/["“”«»]/u.test(ctx.input.inCharacter))){
           selected=directMarket;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-market'};
         }else if(partAction&&!ctx.input.outOfCharacter.length){
