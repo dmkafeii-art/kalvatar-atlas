@@ -16,6 +16,20 @@ const budget = createBudget({ db, limits, now });
 const scope = s => db.sql.prepare('SELECT held, spent FROM solo_budget WHERE scope = ?').get(s) || { held: 0, spent: 0 };
 const month = '2026-12', day = '2026-12-14';
 
+// More than the former 150-turn ceiling in one UTC day, with the old env flag set deliberately.
+let trafficClock=clock;
+const traffic=createBudget({db,limits:limitsFrom({SOLO_USER_DAILY_TURNS:'150',SOLO_USER_TURNS_PER_MINUTE:'8'}),now:()=>trafficClock});
+const trafficUser=user('traffic');
+let accepted=0;
+for(let minute=0;minute<20;minute++){
+  for(let i=0;i<8;i++)if((await traffic.admitTurn(trafficUser)).ok)accepted++;
+  const blocked=await traffic.admitTurn(trafficUser);
+  ok(!blocked.ok&&blocked.code==='rate_limited'&&blocked.retryAfter>0,'ninth turn in minute is blocked even without a daily cap');
+  trafficClock+=60000;
+}
+ok(accepted===160,'160 turns in one UTC day are allowed without a daily ceiling');
+
+
 // Kill switch first: off by default from the migration.
 ok(db.sql.prepare("SELECT value FROM solo_settings WHERE key = 'ai_enabled'").get().value === '0', 'paid calls start disabled');
 let r = await budget.reserve({ userId: user('u1'), saveId: 's', turnId: 't', amountMicro: 100 });
