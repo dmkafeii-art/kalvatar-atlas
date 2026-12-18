@@ -121,3 +121,30 @@
 /* Private GM direction stays secondary to the character action composer. */
 .director-panel{margin:.8rem 0 1rem;padding:.65rem .8rem;border:1px solid rgba(207,178,116,.28);border-radius:8px;background:rgba(13,35,39,.35)}
 .director-panel>summary{cursor:pointer;color:#d5ba84;font-weight:600;padding:.35rem 0}.director-panel form{margin-top:.6rem}.director-panel .muted{font-size:.9rem;margin:.2rem 0 .65rem}.director-presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .8rem}.director-presets button{font-size:.85rem;min-height:38px;padding:.45rem .65rem;white-space:normal;max-width:100%}.director-panel textarea{width:100%;box-sizing:border-box}.director-panel #directorSend{margin-top:.5rem}
+
+/* Client-only cinematic feedback; no gameplay authority. */
+.roll-dice{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto}
+.roll-die{position:relative;isolation:isolate;width:80px;height:88px;flex:0 0 80px;clip-path:polygon(50% 0,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%);background:#bca477;color:#fff6db;font:700 2rem/1 var(--font);text-shadow:0 2px 4px #000;display:grid;place-items:center}
+.roll-die::before{content:"";position:absolute;inset:2px;z-index:-1;clip-path:inherit;background:conic-gradient(from 30deg,#4e696c 0 60deg,#1a3943 60deg 120deg,#35545f 120deg 180deg,#122b35 180deg 240deg,#284652 240deg 300deg,#557476 300deg)}
+.roll-die::after{content:"";position:absolute;inset:10px;z-index:-1;background:linear-gradient(145deg,#466b70,#142f39);clip-path:polygon(50% 3%,97% 83%,3% 83%)}
+.die-face{position:relative;top:4px;letter-spacing:-.04em}
+.roll-panel.is-rolling .roll-die{animation:cinematic-tumble .65s cubic-bezier(.4,0,.6,1) infinite}
+.roll-panel.is-rolling .roll-die:nth-child(2){animation-delay:-.23s;animation-direction:reverse}
+@keyframes cinematic-tumble{0%,100%{transform:rotate(-17deg) translateY(0) scale(.93)}35%{transform:rotate(31deg) translateY(-9px) scale(1.03)}70%{transform:rotate(-4deg) translateY(1px) scale(.98)}}
+#check{display:flex;align-items:center;gap:16px;padding:16px;border-radius:10px;border-color:#bfa56a88;background:radial-gradient(ellipse at 0 50%,#344d48,#0b2025 70%);overflow:hidden}
+#check[data-outcome=success]{border-color:#87b9a2;background:radial-gradient(ellipse at 0 50%,#294e44,#0b2025 70%)}
+#check[data-outcome=failure]{border-color:#bd8274;background:radial-gradient(ellipse at 0 50%,#513c36,#0b2025 70%)}
+#check .die-revealed:not(.die-selected){opacity:.65;scale:.86}
+#check .die-selected{background:#f4d68a}
+#check .die-selected::before{background:conic-gradient(from 30deg,#976c33 0 60deg,#463822 60deg 120deg,#8a6936 120deg 180deg,#473b27 180deg 240deg,#72572d 240deg 300deg,#b48a4a 300deg)}
+#check .die-selected::after{background:linear-gradient(135deg,#735a31,#3d301f)}
+.check-copy{min-width:0;flex:1;overflow-wrap:anywhere}.check-copy strong{font:700 1.2rem/1.35 var(--font);color:#f5dfb4}.check-copy p{margin:4px 0;font-size:.88rem}.check-total{font-weight:bold}.natural-roll{letter-spacing:.08em;color:#f2d691;font-weight:bold;text-transform:uppercase}
+.check-reveal .die-selected{animation:die-land .48s cubic-bezier(.2,.65,.25,1) both}
+@keyframes die-land{0%{transform:translateY(-9px) rotate(-22deg) scale(.72);opacity:.2}70%{transform:translateY(1px) rotate(5deg) scale(1.08);opacity:1}100%{transform:none;opacity:1}}
+.scene-arrival{border:1px solid #bfa56a88;border-left:3px solid var(--gold);background:linear-gradient(120deg,#263e40,#10272c);border-radius:6px;padding:12px 16px;margin:0 0 15px;overflow-wrap:anywhere}.scene-arrival p{margin:0 0 2px}.scene-arrival strong{display:block;font:700 1.13rem/1.4 var(--font);color:#e7d7b5}.scene-arrival small{display:block;margin-top:3px}
+.scene-cover.cinematic-arrival img{animation:scene-cover-arrive .65s ease-out both}.scene-cover.cinematic-arrival .scene-heading,.scene-arrival.arrival-reveal{animation:scene-heading-arrive .48s ease-out both}
+@keyframes scene-cover-arrive{from{opacity:.22;transform:scale(1.035)}to{opacity:1;transform:none}}@keyframes scene-heading-arrive{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:540px){.roll-panel,#check{gap:11px;padding:12px}.roll-dice{gap:4px}.roll-die{width:53px;height:59px;flex-basis:53px;font-size:1.5rem}.check-copy strong{font-size:1.06rem}.check-copy p{font-size:.8rem}}
+@media(max-width:345px){.roll-panel,#check{flex-wrap:wrap;justify-content:center}.roll-copy,.check-copy{flex-basis:100%}}
+html[data-cinematic-motion=off] .roll-die,html[data-cinematic-motion=off] .scene-cover img,html[data-cinematic-motion=off] .scene-heading,html[data-cinematic-motion=off] .scene-arrival,html[data-cinematic-motion=off] .story,html[data-cinematic-motion=off] .selected-choice,html[data-cinematic-motion=off] .private-interlude{animation:none!important}
+@media(prefers-reduced-motion:reduce){.roll-panel.is-rolling .roll-die,.check-reveal .die-selected,.scene-cover.cinematic-arrival img,.scene-cover.cinematic-arrival .scene-heading,.scene-arrival.arrival-reveal{animation:none!important}}
