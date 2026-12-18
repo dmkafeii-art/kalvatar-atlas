@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG: approved NPC portrayal rounds three and four (Nova)
+
+- Reconciled prior reviewed third round and nine additional public-character EN/ES profiles with latest scene-presence changes. Total 39 reference-keyed profiles. Mortimer Vanris has no independent named-person Atlas ID in this branch; do not misidentify the entire House Vanris as Mortimer. Existing scoped narrator/contact behavior preserved; no new schedules, encounters, relationship permissions, rewards, billing or saves. Local Node regression passed against actual current narrator modules and Atlas ID/category projection. Third-round PR #71 previously passed CI but conflicts with concurrent docs; replacement branch preserves scene-presence work. Full CI and live Worker rollout pending.
+
 ## 17 December 2026 — Solo RPG scene presence and pacing (Nova)
 
 - Scene-local farewell/dismiss now persists independently of district, preserving NPC memory and allowing explicit reunion. New addressees cannot be substituted with a previous interlocutor. Attributed dialogue from absent or unrelated known actors is discarded rather than merely unlabeled. Narrator prompt requests direct answers and useful forward movement, preserving optional characterful conversations. Old saves remain compatible; past prose cannot establish a separation retrospectively, so players may explicitly part ways once if needed. No model, cap, canon, or private save changes. Regression checks added; CI and Worker rollout pending.
