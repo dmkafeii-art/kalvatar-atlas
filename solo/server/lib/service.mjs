@@ -325,16 +325,17 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(state.history.turns<5||ctx.input.oocOnly||ctx.input.outOfCharacter.length)return [];
     const npc=ctx.conversation.addressed?.id||ctx.conversation.visit?.id||(!ctx.conversation.newAddressee?ctx.conversation.focus?.id:ctx.conversation.roleTarget);
     if(!npc||!state.npcs[npc]?.met||!ctx.npcs.some(n=>n.id===npc))return [];
-    const terms=journalTerms(ctx.input.inCharacter);
+    const speakerWords=new Set(journalTerms(ctx.npcs.find(n=>n.id===npc)?.name));
+    const terms=journalTerms(ctx.input.inCharacter).filter(t=>!speakerWords.has(t));
     if(!terms.length)return [];
     const rows=(await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND base_version>=?
-      AND json_extract(response,'$.turn.turn')<=? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
+      AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
       AND COALESCE(json_extract(response,'$.turn.action.kind'),'')!='ooc'
       AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0
       AND json_extract(response,'$.turn.interlude') IS NULL
       AND ${participantSql}
       AND (${terms.map(()=>`instr(${journalSearchSql},?)>0`).join(' OR ')}) ORDER BY base_version DESC LIMIT 12`,
-      id,Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-4),state.history.restores||0,npc,npc,...terms).all()).results||[];
+      id,Math.max(1,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-4),state.history.restores||0,npc,npc,...terms).all()).results||[];
     return rows.map(r=>JSON.parse(r.response)).filter(r=>{
       const input=actualInput(r);
       return input?.type==='free'&&!splitPlayerInput(input.text).outOfCharacter.length;
