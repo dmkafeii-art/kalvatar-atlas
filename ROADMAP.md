@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (owner approved 18 Dec; CI pending):** alpha-only one-turn Retcon, versioned rollback, private reason, no billing rollback; service/UI coordination with Flare (#80). Branch `nova/solo-retcon`.
+
 - **Implemented — Nova (CI pending, owner request 18 Dec):** bounded validated routine action sequences in free roleplay, with sequential state/affordance checks, one narration and no unauthorized effects. Branch `nova/solo-routine-action-sequences`.
 
 - **Implemented — Nova (CI pending, owner report 18 Dec):** resolve explicit typed changing of clothes in mixed dialogue and room rental/return/exit sequences; preserve owned outfit, room and economy authority. Branch `nova/solo-typed-outfit-continuity`.
