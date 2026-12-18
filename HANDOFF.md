@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 17 December 2026 — Solo RPG grounded DM memory (Nova)
+
+- Bounded bilingual save-local ledger (30 consequential turns), generated from committed engine effects, not AI summaries or user claims. Remembers check outcomes, actual money/item changes, quest progression, lodging, arrivals, encounters, and scene changes. Recent and relevant older facts are packed ahead of optional narrative recap; current state remains authoritative and NPCs do not gain omniscience. Checkpoint restore retains the checkpoint's ledger, with a restore marker; existing saves need no migration. Relevant legal actions rank before the 48-action context limit. Ordinary questions/favors no longer clear existing conversational focus. Existing model routing, API call count, budgets, canon and private player records unchanged. Regression tests added; syntax and prompt lengths checked, CI and rollout pending.
+
 ## 17 December 2026 — Solo RPG scene presence and pacing (Nova)
 
 - Scene-local farewell/dismiss now persists independently of district, preserving NPC memory and allowing explicit reunion. New addressees cannot be substituted with a previous interlocutor. Attributed dialogue from absent or unrelated known actors is discarded rather than merely unlabeled. Narrator prompt requests direct answers and useful forward movement, preserving optional characterful conversations. Old saves remain compatible; past prose cannot establish a separation retrospectively, so players may explicitly part ways once if needed. No model, cap, canon, or private save changes. Regression checks added; CI and Worker rollout pending.
