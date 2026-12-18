@@ -62,6 +62,7 @@ jobs:
             sleep 1
           done
           node solo/tests/ui-browser-check.mjs || { cat "$log"; exit 1; }
+          node solo/tests/ui-soundtrack-check.mjs || { cat "$log"; exit 1; }
       - name: Build the campaign Worker
         run: |
           node tools/prepare-campaign-site.mjs
