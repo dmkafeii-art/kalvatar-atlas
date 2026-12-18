@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG — private campaign journal and bounded recall (Nova, 18 Dec)
+
+- Branch `nova/solo-campaign-journal` targeting `nova/solo-rpg`. Committed new turns store original player action, before/after location, actual attributed speakers, recap and timeline era in the existing owner-only `solo_turns.response`. Diagnostics remain separate opt-in. Older incomplete entries are not reconstructed. No migration or public Atlas content changes.
+- Full-width bilingual Adventure Journal / Chronicle / Quest Log / Character History; server-side text, speaker, location and bookmark filters, paginated results, versioned private bookmark writes, TXT and existing JSON export. Chronicle uses existing recaps or excerpts, not extra AI calls. Existing saves stay compatible.
+- Relevance-based older dialogue recall only for a present known speaker, matching terms and current timeline, excluding OOC and private interludes. At most two excerpts in the existing prompt budget; no additional model calls, no budget or routing changes, no retroactive recall of abandoned timeline. Tests and live deployment verification pending.
+
 ## Solo RPG — typed transactions, dry outfits and editable adventure profile (Nova, 18 Dec)
 
 - Branch `nova/solo-shopping-character` targets `nova/solo-rpg`. Typed exact catalogue purchases/quotes are server-owned and atomic; confirmation applies the stored quote. Dry outfit changes remove soaked, whereas buying alone does not. Existing saves may change into an already-owned dry outfit.
