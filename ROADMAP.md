@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner report 19 Dec):** prevent persistent companions from disappearing across venue and room transitions; inspect typed travel and private-room presence, add regression tests. Branch `nova/solo-companion-continuity`.
+
 - **Implemented in review branch — Nova (owner approved 19 Dec; CI pending):** owner-only DM narrative QA lab with bounded fictional scenarios, model comparison under existing budgets and immersive, non-graphic transitions; no real character, quest, GM secret, or save effects. Branch `nova/solo-dm-lab`.
 
 - **Implemented in review branch — Nova (owner approved 19 Dec; CI pending):** private browser-first character PDF import, review and adaptation to Solo rules; existing profile import, bounded reviewed GM notes, no automatic grants or extra AI requests. Branch `nova/solo-pdf-character-import`.
