@@ -5,11 +5,11 @@ const pair=(en,es)=>({en,es});
 const PLACE='goldwind', DAY=1440;
 export const LOCAL_ROUTINES=Object.freeze({
   'local:nell':[
-    {start:480,end:1020,siteId:'sentinel-docks',activity:pair('Working on the docks','Trabajando en los muelles'),startLabel:pair('second bell','segunda campana')},
+    {start:360,end:1020,siteId:'sentinel-docks',activity:pair('Working on the docks','Trabajando en los muelles'),startLabel:pair('first bell','primera campana')},
     {start:1080,end:1260,siteId:'commons-harbor',activity:pair('Off duty in the Lower Harbor','Fuera de turno en el Puerto Bajo'),startLabel:pair('evening bell','campana del atardecer')},
   ],
   'local:oswin':[
-    {start:480,end:1080,siteId:'sovereign-harbor',activity:pair('Keeping the harbor tallies','Llevando las cuentas del puerto'),startLabel:pair('second bell','segunda campana')},
+    {start:360,end:1080,siteId:'sovereign-harbor',activity:pair('Keeping the harbor tallies','Llevando las cuentas del puerto'),startLabel:pair('first bell','primera campana')},
   ],
 });
 const minute=clock=>clock.time.hour*60+clock.time.minute;

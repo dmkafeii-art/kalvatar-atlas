@@ -27,9 +27,9 @@ ok(nell(s).siteId==='commons-harbor'&&nell(s).status==='present','Nell off shift
 ok(oswin(s).status==='away','Oswin off duty at evening bell');
 at(s,22,0,'sentinel-docks');
 ok(nell(s).status==='away'&&!actions(s,'meet:local:nell'),'no phantom NPC at night');
-at(s,8,0,'sentinel-docks',1);
+at(s,6,0,'sentinel-docks',1);
 ok(nell(s).status==='present'&&actions(s,'beat:nell-crate'),'next day original beat available');
-ok(oswin(s).status==='present','clerk returns to original workplace');
+ok(oswin(s).status==='present','clerk returns to original workplace when inns wake at first bell');
 
 s=fresh();at(s,16,59);const met=await play(s,'meet:local:nell');
 ok(nell(met.state).met&&nell(met.state).status==='present'&&met.state.history.focus==='local:nell','meeting crossing shift is a continuous encounter');
