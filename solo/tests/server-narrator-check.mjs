@@ -126,6 +126,28 @@ const oocMemory=await ctxOf(remembered,{type:'free',text:'(DM: what about the bl
 ok(!oocMemory.npcs.find(n=>n.id==='local:nell').memory.includes(memoryFact),'private OOC topic does not bias NPC recall');
 
 
+// Synthetic long conversation: a confirmed plan and a personal disclosure survive filler.
+let longTalk=structuredClone(fs), conversationSeen=null, serial=0;
+const livingConversation={...flatterer,async narrate(c){
+  conversationSeen=c;serial++;
+  const learned=serial===1?{text:'Both agreed to visit the bakery tomorrow.',kind:'plan'}:
+    serial===2?{text:'The traveler grew up far inland.',kind:'personal'}:
+    {text:'A distinct ordinary subject '+serial};
+  return {proposal:{narration:'The dockhand asks, “What do you think?”',speaker:'local:nell',
+    proposals:[{type:'npc_memory',npc:'local:nell',...learned}]},usage:{}};
+}};
+for(let i=0;i<25;i++)longTalk=(await E.playTurn({state:longTalk,action:{type:'choice',choiceId:'talk:local:nell'},narrator:livingConversation,dice:diceRoller([10])})).state;
+ok(conversationSeen.conversation.momentum?.questionRun>=2,'real engine recognizes repeated question pattern');
+ok(longTalk.npcs['local:nell'].memory.length<=20&&longTalk.npcs['local:nell'].memory.some(m=>m.kind==='plan')&&longTalk.npcs['local:nell'].memory.some(m=>m.kind==='personal'),'durable tags survive 25 committed conversational turns');
+const longCtx=await ctxOf(longTalk,{type:'free',text:'Good morning'});
+ok(longCtx.npcs.find(n=>n.id==='local:nell').memory.includes('Both agreed to visit the bakery tomorrow.'),'plan recalled even with no matching words');
+ok(longCtx.npcs.find(n=>n.id==='local:nell').memory.includes('The traveler grew up far inland.'),'personal disclosure recalled independent of generic greeting');
+ok(JSON.parse(buildPrompt('narrate',longCtx).turn).state.conversation.momentum.questionRun>=2,'actual prompt receives momentum');
+const noQuestion={...flatterer,async narrate(){return {proposal:{narration:'The dockhand sets down a cup.',speaker:'local:nell',proposals:[{type:'npc_memory',npc:'local:nell',text:'Invalid category',kind:'admin'}]},usage:{}}}};
+longTalk=(await E.playTurn({state:longTalk,action:{type:'choice',choiceId:'talk:local:nell'},narrator:noQuestion,dice:diceRoller([10])})).state;
+ok(!longTalk.npcs['local:nell'].memory.some(m=>m.text==='Invalid category'),'invalid memory kind refused');
+ok((await ctxOf(longTalk,{type:'free',text:'Hello'})).conversation.momentum?.questionRun===0,'a non-question reply resets streak');
+
 // A broken narrator: nothing changes and the save stays playable.
 const broken = { id: 'broken', live: false, async interpret() { return { proposal: 'I am not JSON', usage: {} }; }, async narrate() { return { proposal: { story: 'no narration field' }, usage: {} }; } };
 const svc = makeService({ env: ENV, narrator: broken });
