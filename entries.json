@@ -24854,24 +24854,83 @@
   "summary": "The twenty Major Houses, the Five among them, and the hundreds of lesser houses beneath them.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The Five",
     "paragraphs": [
-     "There are twenty Major Houses. Five are first among them:",
-     "Vol Kaern: the Crown That Isn't, whose castle looms over Goldwind.",
-     "Varselis: the Even Hand; holds the Nobles' seat on the Council.",
-     "Faust: the Gate of the North, at Bastion.",
-     "Vanris: Unyielding as the Storm, at Stormreach.",
-     "Alastor: the Rose House.",
-     "The Highlords: Caelvaron, the Hundred-Year Throne of the high elves; Emberheart, the Fire Beneath; Silverthorn, the Quiet Knife of Briarcrown; Sunforge, the Golden Hammer; Starborn, the Watchers of Heaven; Holst, Order Before Mercy, keepers of the customs-codes; Blackstrand, the Ledger's Lord; Pelagar, the Deep Trade; Veldane, the Marriage-Web; and Solenne, the Faithful Seat.",
-     "The Marchlords: Stormweaver, Kaldmark, Greymoor (the Fair Hand of the South), and Vossreth.",
-     "The Warden: Quillane, the Coin-Made Lords, who sell bannerets to anyone with coin.",
-     "The bannermen: beneath the Twenty swarm more than two hundred minor houses, each granted land or title by a greater lord.",
-     "Knightly orders: the Knights of the Pale Rose (sworn to Alastor), the Sapphire Guard, the Shieldmaidens, and the Knights of Dawn.",
+     "There are twenty Major Houses. Five are first among them."
+    ],
+    "list": [
+     "**Vol Kaern:** the Crown That Isn't, whose castle looms over Goldwind.",
+     "**Varselis:** the Even Hand; holds the Nobles' seat on the Council.",
+     "**Faust:** the Gate of the North, at Bastion.",
+     "**Vanris:** Unyielding as the Storm, at Stormreach.",
+     "**Alastor:** the Rose House."
+    ]
+   },
+   {
+    "title": "The Highlords",
+    "paragraphs": [
+     "Ten Highlords stand below the Five."
+    ],
+    "list": [
+     "**Caelvaron:** the Hundred-Year Throne of the high elves.",
+     "**Emberheart:** the Fire Beneath.",
+     "**Silverthorn:** the Quiet Knife of Briarcrown.",
+     "**Sunforge:** the Golden Hammer.",
+     "**Starborn:** the Watchers of Heaven.",
+     "**Holst:** Order Before Mercy, keepers of the customs-codes.",
+     "**Blackstrand:** the Ledger's Lord.",
+     "**Pelagar:** the Deep Trade.",
+     "**Veldane:** the Marriage-Web.",
+     "**Solenne:** the Faithful Seat."
+    ]
+   },
+   {
+    "title": "The Marchlords",
+    "paragraphs": [
+     "The Marchlords are Stormweaver, Kaldmark, Greymoor (the Fair Hand of the South), and Vossreth."
+    ]
+   },
+   {
+    "title": "The Warden",
+    "paragraphs": [
+     "The Warden is Quillane, the Coin-Made Lords, who sell bannerets to anyone with coin."
+    ]
+   },
+   {
+    "title": "Beneath the Twenty",
+    "paragraphs": [
+     "Beneath the Twenty swarm more than two hundred minor houses, the bannermen, each granted land or title by a greater lord.",
+     "The knightly orders are the Knights of the Pale Rose (sworn to Alastor), the Sapphire Guard, the Shieldmaidens, and the Knights of Dawn.",
      "Grand Dame Ottilie Veldane arranges half the weddings in the Heartland."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Major Houses",
+    "Twenty"
+   ],
+   [
+    "First among them",
+    "Vol Kaern, Varselis, Faust, Vanris, Alastor"
+   ],
+   [
+    "Highlords",
+    "Ten"
+   ],
+   [
+    "Marchlords",
+    "Four"
+   ],
+   [
+    "The Warden",
+    "Quillane"
+   ],
+   [
+    "Minor houses",
+    "More than two hundred"
+   ]
+  ],
   "source": "Noble Houses",
   "aliases": [],
   "related": [
