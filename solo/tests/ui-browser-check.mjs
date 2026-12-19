@@ -41,7 +41,13 @@ try{
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&outstanding.has(m.id)){const p=outstanding.get(m.id);outstanding.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text)});
  await rpc('Runtime.enable');await rpc('Page.enable');await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await rpc('Page.navigate',{url:base+'/'});
  await waitVisible('library');check(await ev("document.querySelector('#notice').textContent.includes('Mock')||document.querySelector('#notice').textContent.includes('simulado')"),'mock only');
- if(await ev("document.documentElement.lang==='es'"))await click('#lang');await click('#newGame');await waitVisible('creation');
+ if(await ev("document.documentElement.lang==='es'"))await click('#lang');
+ await click('#adminOpen');await waitVisible('admin');await click('#dmLab summary');await click('[data-lab-scenario=privacy]');await click('[data-lab-run=mock]');
+ await until(()=>ev("!!document.querySelector('#labBody .lab-narration')"),'offline lab result');
+ check(await ev("document.querySelector('#labBody').textContent.includes('Intimacy') && document.querySelector('#labBody').textContent.includes('not an AI response')"),'lab fixture and mock clearly labelled');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'DM lab fits mobile viewport');
+ await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='Laboratorio del DM'"),'Spanish lab');await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='DM Testing Lab'"),'English lab');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await click('#home');await waitVisible('library');await click('#newGame');await waitVisible('creation');
  await uploadSheet('create',['Character Name: UI Smoke','Backstory: An apprentice sailor','Equipment: Old silver dagger']);
  check(await ev("document.querySelector('#name').value==='' && !!document.querySelector('#createSheetResult input[value=name]')"),'local PDF extracts draft without changing character');
  await click('#createSheetResult button.primary');

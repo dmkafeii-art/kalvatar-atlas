@@ -21,6 +21,7 @@ import { isOwner, normalizeEmail, OWNER_LIMITS } from './budget.mjs';
 import { editContact } from './contacts.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
+import {labOptions,labCatalog,labContext,labResult} from './narrator/lab.mjs';
 
 const MAX_BODY = 16 * 1024;
 const LEASE_SECONDS = 90;
@@ -122,6 +123,43 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       }
     }else return error(422,'invalid_admin_action');
     return adminOverview();
+  }
+
+  // Owner-only, bounded fixture runs. Never call playTurn or read/write a real save.
+  async function runLab(request,user){
+    const body=await readBody(request);
+    if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['requestId','scenario','language','style','model','maxMicro'].includes(k))||!REQUEST_ID.test(body.requestId||''))return error(422,'invalid_lab_request');
+    let ctx;try{ctx=labContext(body.scenario,body.language,body.style)}catch{return error(422,'invalid_lab_request')}
+    const selected=labOptions(narrator,pricing).find(m=>m.id===body.model);
+    if(!selected||body.maxMicro!==selected.maxMicro)return error(409,'lab_quote_changed');
+    const t=secs(),minute=Math.floor(t/60),requestKey='lab-request:'+user.userId+':'+body.requestId;
+    const [,claim]=await db.batch([stmt('DELETE FROM solo_rate WHERE expires_at<=?',t),stmt('INSERT INTO solo_rate(key,count,expires_at) VALUES (?,1,?) ON CONFLICT(key) DO NOTHING',requestKey,t+86400)]);
+    if(!claim.meta.changes)return error(409,'lab_duplicate');
+    const rate=await stmt('INSERT INTO solo_rate(key,count,expires_at) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 WHERE count<4','lab-minute:'+user.userId+':'+minute,(minute+2)*60).run();
+    if(!rate.meta.changes)return error(429,'rate_limited');
+    const saveId='dm-lab',turnId='lab-'+body.requestId;
+    let reservation=null;
+    if(selected.live){
+      reservation=await budget.reserve({userId:user.userId,saveId,turnId,amountMicro:selected.maxMicro});
+      if(!reservation.ok)return error(reservation.code==='ai_disabled'?503:429,reservation.code,{period:reservation.period,quotas:await budget.status(user.userId)});
+    }
+    const started=now();let result,usages=[],outcome='ok';
+    try{
+      const reply=await selected.runner.narrate(ctx);
+      if(reply.usage)usages.push(reply.usage);
+      result=labResult(ctx,reply.proposal,body.scenario);
+      if(result.status!=='ok')outcome='lab_invalid';
+    }catch(e){
+      usages=Array.isArray(e?.usages)?e.usages:[];outcome=e?.code?.startsWith?.('narrator_')?e.code:'lab_error';
+      result={status:'unavailable',code:outcome,checks:{contract:false},warnings:[]};
+    }
+    // Unknown paid telemetry is pessimistically charged at the reserved ceiling;
+    // a crash leaves the ordinary hold to expire. No extra allowance or game turn.
+    if(selected.live&&!usages.length)usages.push({provider:'unknown',model:selected.model,attempts:1,costMicro:selected.maxMicro,estimated:true,latencyMs:Math.max(0,now()-started)});
+    const costMicro=usages.reduce((sum,u)=>sum+(u.costMicro||0),0);
+    if(reservation?.ok)await budget.settle(reservation.id,costMicro);
+    await budget.recordUsage(usages.map(u=>({...u,purpose:'lab_narrate',userId:user.userId,saveId,turnId,outcome})));
+    return json(200,{scenario:body.scenario,language:body.language,style:body.style,model:selected.model,mode:selected.live?'live':'mock',...result,costMicro,estimated:usages.some(u=>u.estimated),latencyMs:Math.max(0,now()-started),quotas:await budget.status(user.userId)});
   }
 
   // ---------------------------------------------------------------- saves
@@ -657,6 +695,12 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (!(await invited(user))) return error(403, 'alpha_invite_required');
         if (method !== 'GET' && request.headers.get('Origin') !== origin) return error(403, 'bad_origin');
 
+        if (path === '/api/solo/admin/lab') {
+          if(!isOwner(user,ownerEmail))return error(403,'owner_required');
+          if(method==='GET')return json(200,labCatalog(labOptions(narrator,pricing)));
+          if(method==='POST')return await runLab(request,user);
+          return error(405,'method_not_allowed');
+        }
         if (path === '/api/solo/admin') {
           if(!isOwner(user,ownerEmail))return error(403,'owner_required');
           if(method==='GET')return await adminOverview();
