@@ -1,4 +1,8 @@
 # HANDOFF.md: who is doing what right now
+## 2026-12-19, Nova: Nell Brackwater approved gallery
+
+- Added three owner-approved standalone images to `nell-brackwater`: apple break, mooring rope, and hazel-eye close-up. The sunset composition and all correction variants were excluded after the owner rejected the final version. Existing portrait and Flare’s newly revised bilingual entry remain intact.
+- Nine responsive uncropped WebPs (verified native dimensions and exact uploaded blob hashes), bilingual gallery captions. App cache v292. Share generator ran with no changed pages (the official portrait is unchanged). All 23 local test scripts and targeted gallery checks passed; deployed responsive browser verification pending.
 ## 2026-12-19, Flare: the Rose, Albion and Emma; Nell Brackwater
 
 - Kafeii's new canon, all merged (#110, #115 to #122): the Rose District, Seraphine Vasseur, Delphine Lockwood and the Bramble, all in EN and ES. Library tale `accident-in-the-bay` is now **Report 698: Accident in the Bay**, in seven chapters. Seraphine watches over Albion (rumors, plus a GM secret on her and on him). Emma Lindholm has a crush on Albion and now has her first GM secrets section. Emma and Seraphine *have* shared a room, which retires the old line that they never had. Invented and flagged to Kafeii: Sol Vessik (Kohr), the Kohr contract, Brannick, Emma going to galas as Emmeline Aldermere.
