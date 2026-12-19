@@ -4,6 +4,7 @@
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
 import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext } from './living-world.mjs';
+import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
 import { DIFFICULTIES } from '../../rules.mjs';
 import { SKILLS, skillBonus, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
@@ -396,6 +397,32 @@ export function createEngine({ world, scenarios = [] }) {
     ? n.id===state.lodging.guestId && n.met && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
     : n.status === 'companion' || (n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
   const npcsHere = state => physicallyHere(state).filter(n=>!(state.history.sceneApart||[]).includes(n.id));
+  function preserveRoutineEncounter(before,next,selected,addressed=null){
+    if(JSON.stringify(before.location)!==JSON.stringify(next.location)||privateScene(before)!==privateScene(next))return;
+    const target=selected?.npc&&['talk','quest','social','approach','lodging'].includes(selected.kind)?selected.npc:(!selected?addressed:null);
+    // A newly met actor or a rejoined acquaintance can finish the chosen conversation.
+    if(target&&hasLocalRoutine(next,next.npcs[target])&&next.npcs[target].met&&npcsHere(next).some(n=>n.id===target)){
+      next.history.focus=target;
+      return;
+    }
+    const old=next.history.focus;
+    if(old&&hasLocalRoutine(next,next.npcs[old])&&next.time.elapsedMinutes-before.time.elapsedMinutes>=60){
+      next.history.focus=null;
+      next.history.lastExchange=null;
+    }
+  }
+  function routineTransitions(before,next,selected,lang){
+    // Only witnesses in the same public scene get a transition; don't report travel,
+    // parting, room scenes, companions, unseen NPCs or private whereabouts.
+    if(JSON.stringify(before.location)!==JSON.stringify(next.location)||privateScene(before)||privateScene(next)||
+      before.time.elapsedMinutes===next.time.elapsedMinutes||['part','dismiss','approach'].includes(selected?.kind))return [];
+    const a=new Set(npcsHere(before).filter(n=>n.met&&hasLocalRoutine(before,n)).map(n=>n.id));
+    const b=new Set(npcsHere(next).filter(n=>n.met&&hasLocalRoutine(next,n)).map(n=>n.id));
+    const notes=[];
+    for(const id of a)if(!b.has(id)&&hasLocalRoutine(next,next.npcs[id]))notes.push(lang==='es'?textOf(next.npcs[id].name,lang)+' ya no está aquí.':textOf(next.npcs[id].name,lang)+' is no longer here.');
+    for(const id of b)if(!a.has(id)&&before.npcs[id]?.met&&hasLocalRoutine(before,before.npcs[id]))notes.push(lang==='es'?textOf(next.npcs[id].name,lang)+' llega al lugar.':textOf(next.npcs[id].name,lang)+' arrives in the area.');
+    return notes.slice(0,2);
+  }
   const roomView = state => {
     const r=activeRoom(state);if(!r)return null;
     const site=r.siteId?world.siteOf(r.placeId,r.siteId):null;
@@ -1107,6 +1134,7 @@ export function createEngine({ world, scenarios = [] }) {
         if(draft.lodging?.guestId===chosen.npc)draft.lodging.guestId=null;
         if(draft.lodging?.invitedId===chosen.npc)draft.lodging.invitedId=null;
       }
+      preserveRoutineEncounter(before,draft,chosen);
       syncLiving(world,draft,clockOf(draft));
       if(chosen.kind==='talk'){
         if(!npcsHere(draft).some(n=>n.id===chosen.npc&&(n.met||n.status==='companion')))return fail(i+1,{en:'The conversation partner is not present',es:'El interlocutor no está presente'});
@@ -1373,7 +1401,12 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     const reunited=selected?.routinePlan?null:advanceContact(next,selected);
+    if(!selected?.routinePlan&&!restoring&&!oocOnly){
+      preserveRoutineEncounter(state,next,selected,ctx.conversation.addressed?.id);
+      if(selected?.kind==='dismiss')holdRoutinePhase(world,next,next.npcs[selected.npc],clockOf(next));
+    }
     syncLiving(world,next,clockOf(next));
+    const routineNotes=restoring||oocOnly?[]:routineTransitions(state,next,selected,lang);
     if(selected?.routinePlan){if(selected.routinePlan.finalNpc)next.history.focus=selected.routinePlan.finalNpc;}
     else if(reunited)next.history.focus=reunited;
     else if(selected?.npc&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
@@ -1389,7 +1422,7 @@ export function createEngine({ world, scenarios = [] }) {
         oocOnly, ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
-        authored: branch.text ? textOf(branch.text, lang).slice(0,1100) : null,
+        authored: [branch.text?textOf(branch.text,lang).slice(0,routineNotes.length?850:1100):null,...routineNotes].filter(Boolean).join(' ')||null,
         ...(selected?.marketResult?{marketResult:selected.marketResult}:{}),
         ...(selected?.wearItem?{outfitChange:true}:{}),
         ...(selected?.routinePlan?{steps:selected.routinePlan.steps.map(s=>({id:s.id,label:textOf(s.label,lang).slice(0,100),bits:s.bits,minutes:s.minutes}))}:{}),
@@ -1569,7 +1602,7 @@ export function createEngine({ world, scenarios = [] }) {
       roomRepairCandidates:roomRepairCandidates(state),
       personalConnections:(state.personalContacts||[]).map(c=>({...c,placeName:world.entry(c.placeId)?.title,siteName:c.stage==='unsearched'||!c.siteId?null:(world.siteOf(c.placeId,c.siteId)?.name||world.siteOf(c.placeId,c.siteId)?.label)})),
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
-      localPeople:npcsHere(state).filter(n=>!n.saveLocal).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
+      localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&hasLocalRoutine(state,n))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
