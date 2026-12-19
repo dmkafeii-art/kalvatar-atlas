@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner approved 19 Dec):** private save-local persistent locations for established homes, rooms and refuges; bounded registration, entry/exit, guest presence, bilingual regressions. Branch `nova/solo-persistent-locations`.
+- **Implemented — Nova (19 Dec):** private save-local persistent locations for established homes, rooms and refuges; bounded owner registration, district-anchored entry/exit, explicit guest invitations, private journal location and bilingual UI (v42). Current-source CI and deployment pending.
 
 - **Implemented — Nova (owner report 19 Dec; CI pending):** persistent met personal companions, explicit accepted invitations, same-city attested legacy repair, room presence and travel/focus regressions. Branch `nova/solo-companion-continuity`.
 

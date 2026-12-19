@@ -157,6 +157,16 @@ try{
  check(await ev("!document.querySelector('#continuityOpen').hidden && !document.querySelector('#continuityOpen').disabled"),'companion correction available outside room');
  await click('#continuityOpen');await ev("document.querySelector('#continuityNpc').value='local:contact:1';true");await click('#continuityConfirm');await waitIdle();
  check(await ev("document.querySelector('#party').textContent.includes('Iven Browser') && document.querySelector('#party').textContent.includes('With you')"),'restored contact shown as persistent companion');
+ await click('#placesShortcut');check(await ev("document.querySelector('#placesPanel').open"),'personal locations panel opens on mobile');
+ await click('#addPlace');await ev("document.querySelector('#personalPlaceName').value='Willow Cottage';document.querySelector('#personalPlaceKind').value='home';document.querySelector('#personalPlaceTerms').value='Already have permission and a key.';document.querySelector('#personalPlaceGuests').checked=true;document.querySelector('#personalPlaceConfirmed').checked=true;true");
+ await click('#savePlace');await waitIdle();
+ check(await ev("document.querySelector('#placesList').textContent.includes('Willow Cottage') && document.querySelector('#placeStatus').textContent.includes('Location saved')"),'owner registers established location');
+ await action('home:invite:local:place:1:local:contact:1');await action('home:enter:local:place:1:local:contact:1');
+ check(await ev("document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you') && document.querySelector('#sceneArt').hidden"),'private location and guest rendered, no outdoor art');
+ await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();
+ check(await ev("document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you')"),'private interior survives reload');
+ await click('#placesShortcut');await action('home:leave:local:place:1');
+ check(await ev("!document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you') && document.documentElement.scrollWidth<=innerWidth+1"),'exit restores district and party; mobile fits');
  await click('#lang');await until(()=>ev("document.documentElement.lang==='es' && !document.querySelector('#lang').disabled"),'companion UI Spanish');
  check(await ev("document.querySelector('#party').textContent.includes('Contigo') && document.documentElement.scrollWidth<=innerWidth+1"),'companion status localized and fits mobile');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');

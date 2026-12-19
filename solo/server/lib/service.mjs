@@ -18,6 +18,7 @@ import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
 import { validateState, migrateState, newSecret } from './state.mjs';
 import { isOwner, normalizeEmail, OWNER_LIMITS } from './budget.mjs';
+import { editPersonalPlace, activePersonalPlace } from './personal-places.mjs';
 import { editContact } from './contacts.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
@@ -30,7 +31,7 @@ const MAX_ACTION_TEXT = 500;
 const RETCON_ALPHA = true, MAX_RETCON_BYTES = 512 * 1024;
 const liveTurnSql = "COALESCE(json_extract(response,'$.retconned'),0)=0";
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/profile|\/bookmarks|\/retcon|\/continuity)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/locations|\/profile|\/bookmarks|\/retcon|\/continuity)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -262,6 +263,23 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
   }
 
+  async function updatePersonalPlace(request,id,user) {
+    const body=await readBody(request);
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!body.location)return error(400,'invalid_location');
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck)return error(409,'roll_required');
+    if(s.state.status!=='active')return error(409,'save_ended');
+    try{editPersonalPlace(s.state,engine.world,body.location);validateState(s.state,engine.world)}catch{return error(422,'invalid_location')}
+    const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
+       WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
+      JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
+    if(!changed.meta.changes)return error(409,'stale_version');
+    const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+  }
+
   async function updateProfile(request,id,user) {
     const body=await readBody(request);
     if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!body.profile)return error(400,'invalid_profile');
@@ -297,11 +315,12 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
   // private, committed once, and preserve the original action even when a roll was staged.
   function journalEntry(before, result, action) {
     const q=result.response,lang=q.language||before.language,after=result.state;
-    const location=loc=>{
+    const location=state=>{
+      const loc=state.location,home=activePersonalPlace(state);
       const town=engine.world.entry(loc.placeId),site=loc.siteId?engine.world.siteOf(loc.placeId,loc.siteId):null;
-      return {placeId:loc.placeId,siteId:loc.siteId??null,place:town?.title||loc.placeId,site:site?.name||site?.label||null};
+      return {placeId:loc.placeId,siteId:loc.siteId??null,place:town?.title||loc.placeId,site:home?{en:home.name,es:home.name}:site?.name||site?.label||null};
     };
-    const start=location(before.location),end=location(after.location);
+    const start=location(before),end=location(after);
     const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
     const input=action.type==='correction'?{type:'correction',label:shown(q.action?.label,lang)}:action.type==='direction'?{type:'direction',text:action.text}:action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
     const parsed=splitPlayerInput(input.type==='free'?input.text:'');
@@ -723,6 +742,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
         if (sub === '/bookmarks' && method === 'POST') return await bookmarkTurn(request,id,user);
         if (sub === '/profile' && method === 'POST') return await updateProfile(request,id,user);
+        if (sub === '/locations' && method === 'POST') return await updatePersonalPlace(request,id,user);
         if (sub === '/contacts' && method === 'POST') return await updateContact(request,id,user);
         if (sub === '/turns' && method === 'POST') return await playTurn(request, id, user);
         if (sub === '/turns' && method === 'GET') return await listTurns(url, id, user);
