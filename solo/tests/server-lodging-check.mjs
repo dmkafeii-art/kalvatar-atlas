@@ -132,6 +132,34 @@ for(const lang of ['en','es']){
   const fullRoom=structuredClone(legacy);for(const other of full.party.companions){fullRoom.npcs[other]=structuredClone(full.npcs[other]);fullRoom.party.companions.push(other);}
   ok(!E.playerView(fullRoom).companionRepairCandidates.some(n=>n.id===id),'repair respects party capacity '+lang);
   validateState(JSON.parse(JSON.stringify(fixed)),E.world);
+
+  // A guest, whether a traveling companion or not, no longer makes the paid bed unusable.
+  const night=structuredClone(state);
+  night.time.elapsedMinutes=13*60; // 21:00, nine hours until first bell
+  night.health.current=Math.max(1,night.health.max-2);
+  night.health.conditions.push('exhausted');
+  const roomBefore=JSON.stringify(night.lodging),purseBefore=night.purse.bits;
+  ok(E.affordances(night).some(a=>a.id==='lodging:rest'&&a.available),'eight-hour sleep offered with registered guest '+lang);
+  ok(E.affordances(night).find(a=>a.id==='lodging:morning')?.minutes===540,'exact dawn option with guest '+lang);
+  const talkOnly=await play(night,free(lang==='es'?'OOC: Quiero que ya sea mañana':'OOC: I want to sleep until morning'));
+  ok(talkOnly.state.time.elapsedMinutes===night.time.elapsedMinutes,'OOC cannot skip time '+lang);
+  const morning=await play(night,free(lang==='es'?'Quiero que ya sea mañana':'We sleep until morning'));
+  ok(morning.response.action?.id==='lodging:morning'&&morning.response.delta.minutes===540&&morning.response.clock.time.hour===6&&morning.response.clock.time.minute===0,'typed dawn advances to exactly 06:00 next day '+lang);
+  ok(morning.state.health.current===night.health.max&&!morning.state.health.conditions.includes('exhausted')&&morning.checkpoint?.reason==='rest','nine-hour sleep grants full rest '+lang);
+  ok(JSON.stringify(morning.state.lodging)===roomBefore&&morning.state.purse.bits===purseBefore&&!morning.state.party.companions.includes(id),'guest remains, no double payment or unrequested recruitment '+lang);
+  const late=structuredClone(result.state);
+  late.time.elapsedMinutes=18*60; // 02:00, four hours until dawn
+  late.health.current=Math.max(1,late.health.max-2);
+  late.health.conditions.push('exhausted');
+  const short=await play(late,'lodging:morning');
+  ok(short.response.delta.minutes===240&&short.response.clock.time.hour===6&&short.response.clock.time.minute===0,'late-night sleep ends at dawn '+lang);
+  ok(short.state.health.current===late.health.current&&short.state.health.conditions.includes('exhausted')&&!short.checkpoint,'short sleep does not grant full recovery or checkpoint '+lang);
+  ok(short.state.lodging.guestId===id&&short.state.party.companions.includes(id)&&short.state.purse.bits===late.purse.bits,'companion stays through morning '+lang);
+  const eight=await play(night,free(lang==='es'?'Dormimos 8 horas':'We sleep for 8 hours'));
+  ok(eight.response.action.id==='lodging:rest'&&eight.response.delta.minutes===480&&eight.state.lodging.guestId===id,'explicit eight-hour shared sleep still works '+lang);
+  const nearExpiry=structuredClone(night);nearExpiry.time.elapsedMinutes=nearExpiry.lodging.expiresAt-30;
+  const blocked=await play(nearExpiry,free(lang==='es'?'Duermo hasta el amanecer':'Sleep until morning'));
+  ok(blocked.response.delta.minutes===0&&blocked.state.purse.bits===nearExpiry.purse.bits&&blocked.state.lodging.guestId===id,'insufficient room time does not wait or charge '+lang);
 }
 
 console.log('Lodging checks:',counter.count);

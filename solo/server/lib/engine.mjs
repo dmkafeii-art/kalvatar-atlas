@@ -495,6 +495,15 @@ export function createEngine({ world, scenarios = [] }) {
     (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))&&
     ((state.personalContacts||[]).some(c=>c.id===n.id&&c.stage==='met')||
       Boolean(scenarioOf(state)?.npcs?.find(x=>x.id===n.id)?.recruitable));
+  // Exact paid-room sleep commands. OOC and quoted dialogue remain informational.
+  function roomRestIntent(text){
+    const t=folded(text).replace(/^\*+|[.!*]+$/gu,'').trim();
+    if(/^(?:(?:i want to|i would like to|i|we|let's|quiero|quisiera|yo|vamos a|nos) )?(?:sleep|rest|duermo|dormimos|dormir|descanso|descansamos|descansar) (?:until (?:the )?(?:morning|tomorrow(?: morning)?|dawn|first bell)|through the night|hasta (?:la manana|manana(?: por la manana)?|el amanecer|la primera campana))$/u.test(t)||
+      /^(?:quiero que (?:ya )?sea manana|que (?:ya )?sea manana|(?:skip|advance|fast.forward) to (?:the )?(?:morning|tomorrow(?: morning)?|dawn)|(?:quiero )?(?:avanzar|saltar|pasar) (?:a |hasta )?(?:manana|el amanecer|la manana siguiente))$/u.test(t))return 'lodging:morning';
+    if(/^(?:(?:i want to|i would like to|i|we|let's|quiero|quisiera|yo|vamos a|nos) )?(?:sleep|rest|duermo|dormimos|dormir|descanso|descansamos|descansar)(?: (?:for the night|overnight|for 8 hours|8 hours|8 horas|por la noche|en mi cuarto|in my room))?$/u.test(t))return 'lodging:rest';
+    return null;
+  }
+
   function lodgingActions(state,add){
     if(activePersonalPlace(state))return;
     const r=activeRoom(state),loc=state.location,offer=world.privateRoomAt(loc.placeId);
@@ -505,7 +514,20 @@ export function createEngine({ world, scenarios = [] }) {
     if(!r||r.placeId!==loc.placeId)return;
     if(r.inside){
       row('leave',{en:'Leave your room',es:'Sal de tu cuarto'},{en:'You leave the private room; the reservation remains yours.',es:'Sales del cuarto privado; conservas la reserva.'},2);
-      if(!r.guestId&&r.expiresAt-state.time.elapsedMinutes>=480)row('rest',{en:'Sleep in your paid room (8 hours, free)',es:'Duerme en tu cuarto pagado (8 horas, gratis)'},{en:'You sleep in your already-paid room and awaken rested.',es:'Duermes en el cuarto ya pagado y despiertas con fuerzas.'},480,[{type:'health',set:'max'},{type:'condition_remove',condition:'exhausted'},{type:'condition_remove',condition:'soaked'}],{kind:'rest'});
+      // A registered guest does not invalidate the player's paid room or forbid sleep.
+      // Rest never creates an invitation, evicts the guest, changes the party, or pays again.
+      const remaining=r.expiresAt-state.time.elapsedMinutes;
+      const recovery=[{type:'health',set:'max'},{type:'condition_remove',condition:'exhausted'},{type:'condition_remove',condition:'soaked'}];
+      const c=clockOf(state),now=c.time.hour*60+c.time.minute;
+      const dawn=((6*60-now)+MINUTES_PER_DAY)%MINUTES_PER_DAY||MINUTES_PER_DAY;
+      if(remaining>=480)row('rest',{en:'Sleep in your paid room (8 hours, free)',es:'Duerme en tu cuarto pagado (8 horas, gratis)'},{en:'You sleep in your already-paid room and awaken rested.',es:'Duermes en el cuarto ya pagado y despiertas con fuerzas.'},480,recovery,{kind:'rest'});
+      if(remaining>=dawn){
+        const full=dawn>=480;
+        row('morning',{en:'Sleep until the first bell (6 am, '+(full?'free':'short rest, free')+')',es:'Duerme hasta la primera campana (6 a. m., '+(full?'gratis':'descanso breve, gratis')+')'},
+          full?{en:'You spend the rest of the night in your paid room and are rested when the first bell rings.',es:'Pasas el resto de la noche en tu cuarto pagado y estás descansado cuando suena la primera campana.'}:
+          {en:'You rest in your paid room until the first bell rings. The shorter sleep does not grant a full rest.',es:'Descansas en tu cuarto pagado hasta que suena la primera campana. El sueño más breve no concede un descanso completo.'},
+          dawn,full?recovery:[],{kind:'rest',fullRest:full});
+      }
       return;
     }
     const duration=loc.siteId===r.siteId?2:LOCAL_MOVE_MINUTES;
@@ -1361,7 +1383,7 @@ export function createEngine({ world, scenarios = [] }) {
         if(!npcsHere(draft).some(n=>n.id===chosen.npc&&(n.met||n.status==='companion')))return fail(i+1,{en:'The conversation partner is not present',es:'El interlocutor no está presente'});
         draft.history.focus=chosen.npc;finalNpc=chosen.npc;
       }
-      if(chosen.kind==='rest')checkpointReason='rest';
+      if(chosen.kind==='rest'&&chosen.fullRest!==false)checkpointReason='rest';
       if(chosen.wearItem)wear=true;
       if(chosen.kind==='buy')lastBought=effects.filter(x=>x.type==='item_add').map(x=>x.item);
       const delta=summarizeDelta(before,draft);
@@ -1450,7 +1472,11 @@ export function createEngine({ world, scenarios = [] }) {
         const consumptionIntent=!ctx.input.outOfCharacter.length&&!/["“”«»?¿]/u.test(consumptionText)&&routineFamily(consumptionText)==='consume'&&!unsafeRoutine(consumptionText);
         const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'Nothing was consumed. Specify one owned food, drink or ration.',es:'No consumiste nada. Indica una comida, bebida o ración que poseas.'},effects:[]}}):null;
         const homeAction=!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null;
-        if(homeAction){selected=homeAction;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-personal-place'};}else if(sequence){
+        const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
+        if(requestedRest){
+          selected=offered.find(a=>a.id===requestedRest&&a.available)||{id:'look:room-rest-unavailable',kind:'look',minutes:0,label:{en:'Check your room reservation',es:'Comprueba tu reserva'},outcome:{text:{en:'Your remaining paid room time is too short for that rest. You have not slept, paid, or advanced time.',es:'El tiempo que te queda de cuarto pagado no alcanza para ese descanso. No has dormido, pagado ni avanzado el tiempo.'},effects:[]}};
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-paid-room-rest'};
+        }else if(homeAction){selected=homeAction;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-personal-place'};}else if(sequence){
           selected=sequence;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-sequence'};
         }else if(consume){
@@ -1820,7 +1846,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     // A new checkpoint after arriving by passage, a night at an inn or a finished quest, if all is well.
     const questDone = Object.values(next.quests).some(q => q.status === 'completed' && state.quests[q.id]?.status !== 'completed');
-    const reason = selected?.routinePlan?.checkpointReason || (selected?.kind === 'travel' ? 'arrival' : selected?.kind === 'rest' ? 'rest' : questDone ? 'quest' : null);
+    const reason = selected?.routinePlan?.checkpointReason || (selected?.kind === 'travel' ? 'arrival' : selected?.kind === 'rest' && selected.fullRest!==false ? 'rest' : questDone ? 'quest' : null);
     const takeCheckpoint = Boolean(reason) && !restoring && next.status === 'active' && next.health.current > 0;
     if (takeCheckpoint) next.checkpoint = { turn, reason, placeId: next.location.placeId };
 

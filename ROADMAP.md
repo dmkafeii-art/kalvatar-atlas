@@ -228,4 +228,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (19 Dec):** alpha v45 explicit party repair for known registered guests with an already narrated agreement. Local regression passed; full CI pending. No automatic OOC mutation, no migration or budget change.
 
-- **In progress — Nova (19 Dec):** paid-room rest with registered guest and exact next first bell, free of repeat payment. Bilingual explicit actions; short sleep does not grant full recovery. Coordinate with Flare #109; no canon or budget changes.
+- **Implemented — Nova (19 Dec):** v46 allows paid-room sleep with registered guests and exact dawn skip. Short rest does not grant full recovery; no extra payment. Bilingual local tests pass, full CI pending; no canon or budget changes.
