@@ -3478,6 +3478,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Albion Tempest goes to perhaps one gala a year, when some lord won’t take no for an answer. Every time, Emma Lindholm turns up, and so does the Hostess. Neither of them was on the list.",
+      "es": "Albion Tempestad va a lo sumo a una gala al año, cuando algún señor no acepta un no por respuesta. Siempre aparece Emma Lindholm, y también la Anfitriona. Ninguna de las dos estaba en la lista."
+     },
+     "teller": {
+      "en": "a doorman of the upper rings",
+      "es": "un portero de los anillos altos"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/4/paragraphs/7"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Johann Faust has been seen in a Greyhaven tavern with a man who wears the Last Psalm's badge. Nobody knows which side he means to take.",
       "es": "A Johann Faust lo vieron en una taberna de Puerto Gris con un hombre que lleva la insignia del Último Salmo. Nadie sabe de qué lado piensa ponerse."
      },
@@ -16048,6 +16062,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "At a gala the trick is to keep them apart. Put the Hostess in the ballroom and Miss Lindholm on the terrace, and the Frost Elf spends the whole night carrying glasses from one to the other, and never once works out why.",
+      "es": "En una gala el truco es tenerlas separadas. La Anfitriona en el salón de baile, la señorita Lindholm en la terraza, y el elfo de la Escarcha se pasa la noche llevando copas de una a la otra sin entender nunca por qué."
+     },
+     "teller": {
+      "en": "a steward of a great house",
+      "es": "un mayordomo de una gran casa"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/9"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "She asked me one question at the door. I answered it, and I have been paying for the answer ever since.",
       "es": "Me hizo una sola pregunta en la puerta. Se la contesté, y desde entonces estoy pagando la respuesta."
      },
@@ -16688,6 +16716,20 @@
      "entry": "emma-lindholm",
      "category": "folk",
      "ref": "emma-lindholm#/sections/7/paragraphs/7"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Miss Lindholm orders a gown from me perhaps once a year, always in a hurry, always the same week some great house has managed to get Albion Tempest on its list. She signs for it as Emmeline Aldermere. It is the only thing she ever signs that way.",
+      "es": "La señorita Lindholm me encarga un vestido a lo sumo una vez al año, siempre con prisa, siempre la misma semana en que alguna gran casa logró poner a Albion Tempestad en su lista. Lo firma como Emmeline Aldermere. Es lo único que firma así."
+     },
+     "teller": {
+      "en": "a dressmaker of the upper rings",
+      "es": "una modista de los anillos altos"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/7/paragraphs/8"
     },
     {
      "kind": "atlas",
@@ -27698,7 +27740,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 634,
+   "rumors": 635,
    "hooks": 186
   },
   "northern-frontier": {
@@ -27711,7 +27753,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 358,
+   "rumors": 360,
    "hooks": 140,
    "sea": 1,
    "contracts": 5,
