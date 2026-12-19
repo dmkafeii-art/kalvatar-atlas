@@ -39,7 +39,7 @@ const at=Date.parse('2026-12-17T15:00:00Z');
 const svc=makeService({narrator:n,pricing,env:{SOLO_GLOBAL_MONTHLY_MICROUSD:String(one.micro+10000),SOLO_USER_DAILY_MICROUSD:'500000',SOLO_USER_MONTHLY_MICROUSD:'3000000'},now:()=>at});
 const user=signIn(svc.db,{email:'astra-fixture@example.test'}),api=client(svc.service,user.cookie);
 const id=(await api.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'en'})).body.save.id;
-const submit=version=>api.post('/api/solo/saves/'+id+'/turns',{turnId:rid('t'),expectedVersion:version,action:{type:'free',text:'I look around the harbor'}});
+const submit=version=>api.post('/api/solo/saves/'+id+'/turns',{turnId:rid('t'),expectedVersion:version,action:{type:'free',text:'I study the harbor crowd'}});
 let count=calls.length;
 ok((await submit(1)).body.error==='ai_disabled'&&calls.length===count,'existing kill switch prevents all paid calls');
 svc.db.sql.prepare("UPDATE solo_settings SET value='1' WHERE key='ai_enabled'").run();
@@ -80,7 +80,7 @@ ok(retries.join(',')==='gpt-6.2-sol,gpt-6.2-sol,gpt-6.3-astra,gpt-6.3-astra'&&hr
 const hs=makeService({narrator:h,pricing:hc.pricing,env:{...hybridEnv,SOLO_GLOBAL_MONTHLY_MICROUSD:String(hOne.micro+10000)},now:()=>at,sharedEngine:E});
 const hUser=signIn(hs.db,{email:'hybrid-fixture@example.test'}),ha=client(hs.service,hUser.cookie);
 const hId=(await ha.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'en'})).body.save.id;
-const hSubmit=version=>ha.post('/api/solo/saves/'+hId+'/turns',{turnId:rid('t'),expectedVersion:version,action:{type:'free',text:'I look around the harbor'}});
+const hSubmit=version=>ha.post('/api/solo/saves/'+hId+'/turns',{turnId:rid('t'),expectedVersion:version,action:{type:'free',text:'I study the harbor crowd'}});
 start=calls.length;
 ok((await hSubmit(1)).body.error==='ai_disabled'&&calls.length===start,'hybrid honors the same D1 kill switch');
 hs.db.sql.prepare("UPDATE solo_settings SET value='1' WHERE key='ai_enabled'").run();
