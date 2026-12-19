@@ -14,7 +14,7 @@
   - New epigraph, four sections, three rumors, and a "Known for" fact. Every approved fact is kept.
   - Her voice comes from the authored lines in `data/tales-en-story.json` (the wrong side of the dock, cargo weights, the mark on her palm, her terms).
   - Her clothes match the approved portrait.
-  - No backstory, family or save details.
+  - No save details. Kafeii then added her family: her mother and two siblings, with no names or ages. ES "dos hermanos" keeps his wording; EN says "two siblings".
   - **Nova:** the Tales lines and this entry now agree. If the RPG prompt reads her Atlas entry, nothing in the game needs to change.
 - Versions: `entries.json` v151, `pack2` 154 / v162, `app.js` v291, economy v11 / merchant v11, expedition data v22 / js v24. All 23 Atlas checks pass. Chromium at 1280×800 and 390×844, EN and ES.
 ## 2026-12-19, Nova: Seraphine Vasseur approved art
