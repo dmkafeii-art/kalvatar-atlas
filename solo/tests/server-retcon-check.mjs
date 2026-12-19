@@ -42,4 +42,27 @@ ok(again.body.turn.delta.bits===10&&again.body.view.purse.bits===paid.body.view.
 ok(JSON.parse(row().secret).undo.basis===payVersion,'same dice basis retained on immediate retry');
 const lang=await A.post(path+'/language',{expectedVersion:version,language:'es'});
 ok(lang.status===200&&!lang.body.save.retconAvailable,'later non-turn edit invalidates undo');
+
+// Repair a pre-fix save: accepted private guest, missing party registration.
+// Synthetic state only; the real service must require confirmation and enforce ownership/version.
+version=lang.body.save.version;
+const legacy=JSON.parse(row().state),nell=legacy.npcs['local:nell'];
+Object.assign(nell,{met:true,status:'present',placeId:legacy.location.placeId,siteId:legacy.location.siteId});
+nell.relationship.trust=0;
+legacy.history.sceneApart=[];
+legacy.lodging={placeId:legacy.location.placeId,siteId:legacy.location.siteId,paidBits:10,startAt:legacy.time.elapsedMinutes,expiresAt:legacy.time.elapsedMinutes+1440,inside:true,guestId:nell.id,invitedId:null};
+db.sql.prepare('UPDATE solo_saves SET state=? WHERE id=?').run(JSON.stringify(legacy),id);
+const fix={requestId:rid(),expectedVersion:version,npcId:nell.id,confirmed:true};
+ok((await A.get(path)).body.view.companionRepairCandidates.some(n=>n.id===nell.id),'legacy registered guest exposed as repairable');
+ok((await A.post(path+'/continuity',{...fix,confirmed:false})).body.error==='invalid_continuity','repair requires explicit attestation');
+ok((await B.post(path+'/continuity',fix)).status===404,'other account cannot repair guest');
+ok((await A.post(path+'/continuity',{...fix,expectedVersion:version-1})).body.error==='stale_version','repair rejects stale save version');
+const beforeQuota=(await A.get('/api/solo/session')).body.quotas;
+const fixed=await A.post(path+'/continuity',fix);
+ok(fixed.status===200&&fixed.body.view.party.companions.filter(n=>n===nell.id).length===1&&fixed.body.view.lodging.guestId===nell.id,'service registers existing guest as party, preserves room');
+ok(fixed.body.view.time.elapsedMinutes===legacy.time.elapsedMinutes&&fixed.body.view.purse.bits===legacy.purse.bits&&fixed.body.view.npcs[nell.id].relationship.trust===0,'service preserves time, money, trust');
+ok((await A.get('/api/solo/session')).body.quotas.turnsToday===beforeQuota.turnsToday,'repair does not use turn quota');
+ok((await A.post(path+'/continuity',fix)).body.replayed,'repair replays idempotently');
+ok((await A.post(path+'/continuity',{...fix,requestId:rid(),expectedVersion:fixed.body.save.version})).body.error==='continuity_unavailable','cannot repeat repair after joining');
+
 console.log(`${counter.count} Retcon assertions passed`);

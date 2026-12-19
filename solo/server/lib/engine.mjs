@@ -1895,9 +1895,18 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   function companionRepairCandidates(state){
-    if(state.status!=='active'||state.pendingCheck||state.party.companions.length>=LIMITS.companions||privateScene(state)&&(privateInterior(state).guestId||privateInterior(state).guestsAllowed===false))return [];
-    return Object.values(state.npcs).filter(n=>personalCompanion(state,n)&&!n.companionSeparated&&n.status==='present'&&n.placeId===state.location.placeId&&!(state.history.sceneApart||[]).includes(n.id)&&!state.party.companions.includes(n.id))
-      .map(({id,name})=>({id,name}));
+    const room=privateInterior(state);
+    if(state.status!=='active'||state.pendingCheck||state.party.companions.length>=LIMITS.companions||room?.guestsAllowed===false)return [];
+    return Object.values(state.npcs).filter(n=>{
+      if(n.companionSeparated||n.status!=='present'||n.placeId!==state.location.placeId||(state.history.sceneApart||[]).includes(n.id)||state.party.companions.includes(n.id))return false;
+      // A registered guest can already have agreed to travel in the fiction without
+      // the party effect being committed. The player's explicit alpha repair attests
+      // to that past agreement, not a new invitation. Do not evict another guest,
+      // reveal an absent NPC, reset trust, or turn an ordinary room visit into a join.
+      if(room?.guestId)return n.id===room.guestId&&eligibleRoomGuest(state,n)&&n.siteId===room.siteId;
+      // Preserve the existing missing-person repair for met personal contacts.
+      return personalCompanion(state,n);
+    }).map(({id,name})=>({id,name}));
   }
   function repairRoomGuest(state,npcId) {
     const joining=companionRepairCandidates(state).some(n=>n.id===npcId);

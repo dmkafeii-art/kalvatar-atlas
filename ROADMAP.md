@@ -226,4 +226,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (19 Dec):** shared public/private companion invitation and explicit reachable rejoin after parting; preserves trust, capacity, existing memories and room access. Bilingual regressions passed locally; full CI pending. No canon or budget changes.
 
-- **In progress — Nova (19 Dec):** alpha continuity recovery for already-accepted party invitations while the NPC remains a registered room guest. Preserve existing private guest and trust; require explicit attestation, no automatic OOC or narrative state mutation, no remote recruitment.
+- **Implemented — Nova (19 Dec):** alpha v45 explicit party repair for known registered guests with an already narrated agreement. Local regression passed; full CI pending. No automatic OOC mutation, no migration or budget change.
