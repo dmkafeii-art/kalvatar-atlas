@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 19 Dec — Solo shared monthly AI budget (Nova)
+
+- Kafeii approved raising the existing shared live OpenAI monthly ceiling from USD 20 to USD 30. Only the generated live-profile cap changes; mock stays zero. All prior D1 spend and holds, user/owner monetary limits, minute protection, model routing, API credentials, kill switch and saves stay unchanged. No credit purchase or auto-reload. Local staging configuration (49 assertions) and four targeted actual-budget/D1-compatible SQLite assertions passed using the existing migrations. Full CI and live Worker rollout pending. Branch `nova/solo-budget-thirty`.
+
 ## Solo RPG — consolidated Flare P0 + Nova v42 (Nova, 19 Dec)
 
 - Owner approved integration. Test-merged Flare #98 (includes #89 and #82) and #84 into `nova/solo-flare-integration`, starting from production v42. Purchases/meal quantities and consumption, sequential paid work, lead routing, named recipients, refusal/question/action guards and accepted company; added synthetic older-save tests and Chromium phone autoplay regression. Kept v42 personal places, invitations, party presence, Retcon, PDF import and DM lab; no canon, save migrations, credentials or budget changes. Local older Atlas projection: 20 personal places, 26 companion, 29 room, 123 DM invariants, 76 routine/outfit, 183 narrator, and 57 agency assertions passed. Older projection lacks some current canon NPCs; full current-source CI is required before merging this branch into live. #100 Atlas rewrite and #86 balance options are separate review decisions (no merge here). No live calls or real player saves used.

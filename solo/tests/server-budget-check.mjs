@@ -102,6 +102,23 @@ ok((await raisedPilot.status('tester')).globalRemainingMicro===4016000,'settleme
 pilotDb.sql.prepare("UPDATE solo_settings SET value='0' WHERE key='ai_enabled'").run();
 ok((await raisedPilot.reserve({...pilotRequest,turnId:'t2'})).code==='ai_disabled','kill switch remains authoritative');
 
+// The approved $20 -> $30 live ceiling retains spend and personal caps in the same database.
+const thirtyDb=createD1(), thirtyNow=()=>Date.parse('2026-12-19T22:00:00Z');
+const thirtyUser=signIn(thirtyDb,{email:'cap-tester@example.test'});
+thirtyDb.sql.prepare("UPDATE solo_settings SET value='1' WHERE key='ai_enabled'").run();
+thirtyDb.sql.prepare("INSERT INTO solo_budget(scope,held,spent) VALUES ('global:2026-12',0,19900000)").run();
+const thirtyEnv={SOLO_USER_DAILY_MICROUSD:'3000000',SOLO_USER_MONTHLY_MICROUSD:'6000000'};
+const twentyCap=createBudget({db:thirtyDb,limits:limitsFrom({...thirtyEnv,SOLO_GLOBAL_MONTHLY_MICROUSD:'20000000'}),now:thirtyNow});
+const thirtyRequest={userId:thirtyUser.userId,saveId:'s',turnId:'next',amountMicro:150000};
+ok((await twentyCap.reserve(thirtyRequest)).code==='global_budget_exhausted','twenty-dollar shared cap blocks a reservation above remaining headroom');
+const thirtyCap=createBudget({db:thirtyDb,limits:limitsFrom({...thirtyEnv,SOLO_GLOBAL_MONTHLY_MICROUSD:'30000000'}),now:thirtyNow});
+const thirtyStatus=await thirtyCap.status(thirtyUser.userId);
+ok(thirtyStatus.globalRemainingMicro===10100000&&thirtyStatus.dailyMicro===3000000&&thirtyStatus.monthlyMicro===6000000,'thirty-dollar cap retains past consumption and personal caps');
+const thirtyHold=await thirtyCap.reserve(thirtyRequest);
+ok(thirtyHold.ok,'an eligible turn may reserve under the increased cap');
+await thirtyCap.settle(thirtyHold.id,50000);
+ok((await thirtyCap.status(thirtyUser.userId)).globalRemainingMicro===10050000,'actual settlement uses the existing shared ledger');
+
 // Owner-approved three-dollar daily defaults; already-spent money and monthly limits remain intact.
 const dailyDb=createD1(), dailyNow=()=>Date.parse('2026-12-17T05:30:00Z');
 const dPlayer=signIn(dailyDb,{email:'daily-tester@example.test'}), dOwner=signIn(dailyDb,{email:'daily-owner@example.test'});
