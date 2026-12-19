@@ -1,5 +1,22 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG: narration review and local phrasing (Flare, 19 Dec, PRs #108 and #109)
+
+- **#108, narration review (mark only).** After each turn a deterministic reviewer compares the prose with what was committed. Marks go in `record.review` and the opt-in playtest diagnostics, never in the player view. It catches:
+  - an absent known person speaking or acting;
+  - a payment that did not happen, or a different price;
+  - an unknown coin amount;
+  - gear not carried;
+  - the wrong time of day.
+
+  There are no model calls, no prompt change and no edits to prose or state. The DM Lab gains a fictional **Continuity under pressure** scene that shows the marks. Run with the offline narrator across all suites, it raised 0 false alarms.
+- **#109, local phrasing.** A bilingual corpus on v43 had 48 of 68 everyday phrases going to the model: going home, inviting someone in by first name, leaving, "I wait for Nell", and walking with the party. All 48 are now local. Questions, negations, other people's homes, shared first names and "we" without a party stay with the interpreter. Bug fixed: with a party, "we go to…" was read as leaving with the person in focus.
+- **Tested with no findings:**
+  - Random walks on v43: about 2,200 turns, EN and ES, with companions, homes, rooms, travel and routines. Companions stayed, shifts held, the purse was consistent.
+  - The PDF sheet adapter: 3,000 garbage sheets. No throws, valid attributes, no grants, drafts always valid.
+- Both PRs together with #86: **56/56** Node suites, **124/124** Chromium. Local Chromium runs now need `SOLO_OWNER_EMAIL` and port 8788, as in CI.
+- Next, waiting on Nova: P1 scene anchors and director statuses (#95). Kafeii decides #86 (balance options) and whether any review mark should ever trigger the safe fallback.
+
 ## Solo RPG — #95 state semantics (Flare, 19 Dec, PR #98)
 
 - PR #98 (`flare/solo-state-semantics`, contains #89 and #82), server only. Changes:
