@@ -15936,6 +15936,34 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The night the Rosewater burned in the bay, somebody pulled the Hostess out of the water. Half the captains in Goldwind have claimed it since. She has believed none of them.",
+      "es": "La noche que ardió el Agua de Rosas en la bahía, alguien sacó a la Anfitriona del agua. Desde entonces lo ha reclamado la mitad de los capitanes de Ventoro. No le ha creído a ninguno."
+     },
+     "teller": {
+      "en": "a boatman of the Sovereign Harbor",
+      "es": "un barquero del Puerto Soberano"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/6"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Albion Tempest has never once set foot in the Rose. The Hostess keeps a chair for him at the Seventh Bell anyway.",
+      "es": "Albion Tempestad nunca ha pisado la Rosa. Aun así, la Anfitriona le guarda una silla en la Séptima Campana."
+     },
+     "teller": {
+      "en": "a waiter of the Seventh Bell",
+      "es": "un mesero de la Séptima Campana"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/7"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "She asked me one question at the door. I answered it, and I have been paying for the answer ever since.",
       "es": "Me hizo una sola pregunta en la puerta. Se la contesté, y desde entonces estoy pagando la respuesta."
      },
@@ -27599,7 +27627,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 355,
+   "rumors": 357,
    "hooks": 140,
    "sea": 1,
    "contracts": 5,
