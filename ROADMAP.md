@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner approved 18 Dec):** save-local daily routines and public availability for authored dockside NPCs; preserve existing conversations, rooms, companions and quest ownership. Branch `nova/solo-npc-routines`. No new canon or paid calls.
+- **Implemented in review branch — Nova (owner approved 18 Dec):** save-local daily routines and public availability for authored dockside NPCs; preserve existing conversations, rooms, companions and quest ownership. Branch `nova/solo-npc-routines`. No new canon or paid calls.
 
 - **Ready for review — Nova (owner approved 18 Dec):** remove the solo RPG daily turn ceiling and its player-facing meter; retain per-minute abuse protection and all monetary budgets. Branch `nova/solo-remove-daily-turn-cap`.
 

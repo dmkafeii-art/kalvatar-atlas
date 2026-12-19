@@ -1,0 +1,94 @@
+// Save-local public routines for the Goldwind alpha cast, not new Atlas canon.
+// Evaluate from the story clock, not wall time. No random spawn, persistence migration,
+// background timer, or narrator-authorized movement. Never reveal a private home.
+const pair=(en,es)=>({en,es});
+const PLACE='goldwind', DAY=1440;
+export const LOCAL_ROUTINES=Object.freeze({
+  'local:nell':[
+    {start:480,end:1020,siteId:'sentinel-docks',activity:pair('Working on the docks','Trabajando en los muelles'),startLabel:pair('second bell','segunda campana')},
+    {start:1080,end:1260,siteId:'commons-harbor',activity:pair('Off duty in the Lower Harbor','Fuera de turno en el Puerto Bajo'),startLabel:pair('evening bell','campana del atardecer')},
+  ],
+  'local:oswin':[
+    {start:480,end:1080,siteId:'sovereign-harbor',activity:pair('Keeping the harbor tallies','Llevando las cuentas del puerto'),startLabel:pair('second bell','segunda campana')},
+  ],
+});
+const minute=clock=>clock.time.hour*60+clock.time.minute;
+const slotAt=(slots,m)=>slots.find(s=>m>=s.start&&m<s.end)||null;
+const sameSite=(a,b)=>a.placeId===b.placeId&&(a.siteId??null)===(b.siteId??null);
+const apart=(state,id)=>(state.history?.sceneApart||[]).includes(id);
+const roomAt=state=>state.lodging&&state.time.elapsedMinutes<state.lodging.expiresAt?state.lodging:null;
+export function hasLocalRoutine(state,n){
+  return Boolean(state.start?.scenario==='goldwind-alpha'&&n?.saveLocal&&n.placeId===PLACE&&Object.hasOwn(LOCAL_ROUTINES,n.id)&&n.status!=='gone'&&n.status!=='companion'&&!state.party?.companions?.includes(n.id));
+}
+function slotsFor(world,n){return (LOCAL_ROUTINES[n.id]||[]).filter(s=>world.siteOf(PLACE,s.siteId))}
+function protectedEncounter(state,n){
+  if(!n.met||n.status!=='present'||apart(state,n.id))return false;
+  const room=roomAt(state);
+  // Respect an accepted invitation, an actual room guest, and a legacy repair
+  // candidate in the same paid room. Do not create or grant any invitation.
+  if(room?.inside&&sameSite(room,state.location)&&sameSite(room,n))return true;
+  if(!sameSite(state.location,n))return false;
+  return room?.invitedId===n.id||state.history?.focus===n.id;
+}
+export function syncLocalRoutines(world,state,clock){
+  for(const n of Object.values(state.npcs||{})){
+    if(!hasLocalRoutine(state,n)||protectedEncounter(state,n))continue;
+    const slots=slotsFor(world,n);
+    if(!slots.length)continue; // No new or missing Atlas location.
+    const slot=slotAt(slots,minute(clock));
+    const oldStatus=n.status,oldSite=n.siteId;
+    if(slot){n.status='present';n.siteId=slot.siteId}
+    else n.status='away'; // Retain last public site. Never invent a home or private whereabouts.
+    // A later return after an actual departure is a new encounter.
+    if((n.status!==oldStatus||n.siteId!==oldSite)&&apart(state,n.id)){
+      state.history.sceneApart=state.history.sceneApart.filter(id=>id!==n.id);
+    }
+  }
+  return state;
+}
+function nextSlot(slots,m,at=null){
+  return slots.filter(s=>!at||s.siteId===at).map(s=>({slot:s,minutes:(s.start-m+DAY)%DAY||DAY})).sort((a,b)=>a.minutes-b.minutes)[0]||null;
+}
+function siteName(world,id){
+  const s=world.siteOf(PLACE,id);
+  return s?.name||s?.label||pair(id,id);
+}
+function hint(world,slot,prefix){
+  const site=siteName(world,slot.siteId);
+  return prefix==='current'
+    ? pair('Usual public location: '+site.en+'.','Lugar público habitual: '+site.es+'.')
+    : pair('Usually returns to '+site.en+' at '+slot.startLabel.en+'.','Suele volver a '+site.es+' a la '+slot.startLabel.es+'.');
+}
+// Only known NPCs in this city receive public leads. No off-screen tracking,
+// secrets, names of unmet people, or routine hints from inside a private room.
+export function localRoutineView(world,state,clock){
+  if(state.location.placeId!==PLACE||roomAt(state)?.inside)return [];
+  const m=minute(clock);
+  return Object.values(state.npcs||{}).filter(n=>n.met&&hasLocalRoutine(state,n)).flatMap(n=>{
+    const slots=slotsFor(world,n);if(!slots.length)return [];
+    const slot=slotAt(slots,m);
+    const present=n.status==='present'&&sameSite(state.location,n)&&!apart(state,n.id);
+    if(present){
+      return [{id:n.id,name:n.name,present:true,activity:slot?.siteId===n.siteId?slot.activity:pair('Spending time here','Pasando el rato aquí')}];
+    }
+    // The player explicitly parted ways; do not invite them back implicitly.
+    if(n.status==='present'&&sameSite(state.location,n)&&apart(state,n.id))return [];
+    const upcoming=nextSlot(slots,m);
+    const availability=slot?hint(world,slot,'current'):upcoming?hint(world,upcoming.slot,'next'):null;
+    return availability?[{id:n.id,name:n.name,present:false,availability}]:[];
+  });
+}
+// When the known person is not here, waiting for their next public shift is a
+// voluntary time action. Never move the player, pay, meet or complete a quest.
+export function routineWaitActions(world,state,clock){
+  if(state.location.placeId!==PLACE||roomAt(state)?.inside)return [];
+  const m=minute(clock),out=[];
+  for(const n of Object.values(state.npcs||{})){
+    if(!n.met||!hasLocalRoutine(state,n)||n.status==='present'&&sameSite(state.location,n))continue;
+    const next=nextSlot(slotsFor(world,n),m,state.location.siteId);if(!next||!state.location.siteId)continue;
+    const label=pair('Wait for '+n.name.en+'’s next public shift','Espera el siguiente turno público de '+n.name.es);
+    out.push({id:'routine:wait:'+n.id,kind:'wait',minutes:next.minutes,label,
+      outcome:{text:pair('You wait until the next usual public shift. No meeting or conversation has taken place.','Esperas hasta el siguiente turno público habitual. Aún no has hablado ni te has encontrado con nadie.'),effects:[]}});
+  }
+  return out;
+}

@@ -1,6 +1,7 @@
 // Living World 01: canonical anchors, with explicitly save-local scheduling.
 // This registry references only published Atlas entries. It is not a new geographic chart or timeline.
 import { npcPersonality } from './npc-personalities.mjs';
+import { syncLocalRoutines, localRoutineView, routineWaitActions } from './npc-routines.mjs';
 const pair=(en,es)=>({en,es});
 export const VENUES=Object.freeze([
  {id:'hunters-lodge',placeId:'goldwind',entry:'hunters-citadel',name:pair("Hunters' Lodge","Logia de los Cazadores"),label:pair('Middle terrace beside the cataract; the front hall and training grounds.','Terraza intermedia junto a la catarata; vestíbulo y patios de entrenamiento.'),image:'assets/scenes/hunters-citadel-960.webp',lore:['hunters-citadel','hunters','emma-lindholm','andy-lodge-clerk']},
@@ -73,6 +74,7 @@ function currentRoster(world,loc,clock){
 }
 // Add people only where the player can actually meet them. Existing relationships survive departures.
 export function syncLiving(world,state,clock){
+ syncLocalRoutines(world,state,clock);
  const present=new Set(currentRoster(world,state.location,clock));
  for(const n of Object.values(state.npcs)){
   if(!NPCS[n.entry]||n.saveLocal)continue;
@@ -122,7 +124,7 @@ export function livingScene(world,state,clock){
  const loc=state.location,venue=venueFor(loc.placeId,loc.siteId),visit=shipVisit(world,clock);
  const at=atShowPort(loc,visit),inPort=visit?.placeId===loc.placeId;
  const roster=currentRoster(world,loc,clock);
- return {venue:venue?.entry||null,present:roster,...(VENUE_SCENE_FACTS[venue?.id]?{spatialFacts:VENUE_SCENE_FACTS[venue.id][state.language==='es'?'es':'en']}:{}),emmaShift:venue?.id==='hunters-lodge'?(lodgeHours(clock)?(emmaOnDuty(clock)?'day':'contract'):'night'):null,
+ return {venue:venue?.entry||null,present:roster,routines:localRoutineView(world,state,clock),...(VENUE_SCENE_FACTS[venue?.id]?{spatialFacts:VENUE_SCENE_FACTS[venue.id][state.language==='es'?'es':'en']}:{}),emmaShift:venue?.id==='hunters-lodge'?(lodgeHours(clock)?(emmaOnDuty(clock)?'day':'contract'):'night'):null,
    karnivool:inPort?{atVenue:at,saveLocal:true,show:minute(clock)<1080?'announced':minute(clock)<1260?'performing':'finished',attended:!!state.flags[visit.key],siteId:visit.siteId}:null};
 }
 export function sceneLoreIds(world,state,clock,selected=null){
@@ -155,5 +157,5 @@ export function livingActions(world,state,clock){
    if(m>=visit.startMinute&&m<visit.endMinute)out.push(mk('karnivool:show','activity',pair('Attend the Karnivool show ('+visit.price+' Bits)','Asiste al show del Karnivool ('+visit.price+' Olas)'),pair('You pay for a ticket. Avalan Grant presides over the show; Lucy Grant is its star. The bill includes Trip’s juggling and Flare’s fire-breathing.','Pagas un boleto. Avalan Grant dirige el show; Lucy Grant es su estrella. El cartel incluye los malabares de Traspié y el número de fuego de Bengala.'),Math.min(90,1320-m),[{type:'bits',delta:-visit.price,why:'show-ticket'},{type:'flag',flag:visit.key,value:true},{type:'discover',ref:'karnivool#/summary',kind:'atlas'}],{price:visit.price,available:state.purse.bits>=visit.price,reason:state.purse.bits>=visit.price?null:'purse'}));
   }
  }
- return out;
+ return [...out,...routineWaitActions(world,state,clock)];
 }
