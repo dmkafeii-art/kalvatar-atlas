@@ -14899,31 +14899,66 @@
   "summary": "Hold or drown. Coin remembers. The jungle keeps its own. The ice forgives nothing. Be kind to the water.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Where you’ll hear them",
+    "paragraphs": [],
+    "list": [
+     "“Hold or drown.” The Frontier.",
+     "“Coin remembers.” The Heartland.",
+     "“A smile in Goldwind has two faces.” The Heartland.",
+     "“The jungle keeps its own.” The south.",
+     "“Paper burns, skin remembers.” The south.",
+     "“The ice forgives nothing.” The ice.",
+     "“Be kind to the water.” Everywhere."
+    ]
+   },
+   {
+    "title": "What they mean",
+    "paragraphs": [],
+    "list": [
+     "“The tide calls it.” It’s settled.",
+     "“Playing last water.” The desperate end of anything.",
+     "“Tie your knot.” Get your affairs in order.",
+     "“Tide’s with you.” Good luck.",
+     "“Someone kept the fire on that one.” Quiet, unthanked work.",
+     "“We still have salt between us.” This isn’t over.",
+     "“Still carrying iron.” A rookie holding an iron who has not yet sat the Trials."
+    ]
+   },
+   {
+    "title": "Oaths and old words",
+    "paragraphs": [],
+    "list": [
+     "“By the Three Nights!” and “By Ors!”",
+     "“Drown me.”",
+     "“The sill provides.”",
+     "“The chant remembers what the page forgets.”"
+    ]
+   },
+   {
+    "title": "The toast",
     "paragraphs": [
-     "\"Hold or drown.\" The Frontier.",
-     "\"Coin remembers.\" The Heartland.",
-     "\"A smile in Goldwind has two faces.\" The Heartland.",
-     "\"The jungle keeps its own.\" The south.",
-     "\"Paper burns, skin remembers.\" The south.",
-     "\"The ice forgives nothing.\" The ice.",
-     "\"Be kind to the water.\" Everywhere.",
-     "\"The tide calls it.\" It's settled.",
-     "\"Playing last water.\" The desperate end of anything.",
-     "\"Tie your knot.\" Get your affairs in order.",
-     "\"By the Three Nights!\" and \"By Ors!\"",
-     "\"Drown me.\"",
-     "\"Tide's with you.\" Good luck.",
-     "\"Someone kept the fire on that one.\" Quiet, unthanked work.",
-     "\"The sill provides.\"",
-     "\"We still have salt between us.\" This isn't over.",
-     "\"Still carrying iron.\" A rookie holding an iron who has not yet sat the Trials.",
-     "\"The chant remembers what the page forgets.\"",
-     "\"Salt and kin!\" answered by \"Fair tide home!\" The toast."
+     "“Salt and kin!” answered by “Fair tide home!”"
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "The toast",
+    "“Salt and kin!” “Fair tide home!”"
+   ],
+   [
+    "Good luck",
+    "“Tide’s with you.”"
+   ],
+   [
+    "It’s settled",
+    "“The tide calls it.”"
+   ],
+   [
+    "Everywhere",
+    "“Be kind to the water.”"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -14949,27 +14984,49 @@
   "summary": "The King Tide is due in 177, the Charterhouse has won the salt monopoly, and the Legion is pushing north.",
   "sections": [
    {
-    "title": "Overview",
-    "paragraphs": [
-     "The headlines:",
+    "title": "The headlines",
+    "paragraphs": [],
+    "list": [
      "The King Tide is due in 177. Coastal land is quietly changing hands.",
-     "The Charterhouse Company won the southern salt monopoly. Two ports rioted; the brass-collars \"restored order.\"",
-     "Crimson Legion raids are pushing north of Golgarma. The Emerald Wrath has asked for another squadron; the Council is \"reviewing.\"",
+     "The Charterhouse Company won the southern salt monopoly. Two ports rioted; the brass-collars “restored order.”",
+     "Crimson Legion raids are pushing north of Golgarma. The Emerald Wrath has asked for another squadron; the Council is “reviewing.”",
      "A new island has surfaced off the southern lanes. Three claims are filed, and the first survey crew is a week overdue.",
-     "Returned Crown pamphlets, calling to invite the Imperium back \"on honorable terms,\" keep appearing in Ironfort. Nobody has found the printers.",
-     "Names on everyone's lips:",
+     "Returned Crown pamphlets, calling to invite the Imperium back “on honorable terms,” keep appearing in Ironfort. Nobody has found the printers."
+    ]
+   },
+   {
+    "title": "Names on everyone’s lips",
+    "paragraphs": [],
+    "list": [
      "The Last Smile, pirate queen of the Free Tide.",
      "Harrow Mane, the reaver-lord too brutal even for her.",
      "The Crimson Legion and the Scarlet Mother.",
      "The Midnight Patron of Karn Sorroch.",
-     "The Registrar, hunting unlicensed casters in Goldwind's fog.",
+     "The Registrar, hunting unlicensed casters in Goldwind’s fog.",
      "Mother Kess of Varan Port.",
      "The Returned Crown and the Tollmen, in the north.",
      "The Southern Rebels, the Reclaimers, and the Chainbreakers, in the south."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "The year",
+    "175 EC"
+   ],
+   [
+    "The King Tide",
+    "Due in 177"
+   ],
+   [
+    "Salt monopoly",
+    "The Charterhouse Company"
+   ],
+   [
+    "In Ironfort",
+    "Returned Crown pamphlets, printers unknown"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -32518,14 +32575,34 @@
   "summary": "A low-magic world: true spells are rare and closely watched, while the Small Ways are woven into daily life. Magic of the Third Circle and above rings the world's Krysta and requires a Registry Writ in Council lands.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "A low-magic world",
     "paragraphs": [
-     "Kalvatar is a low-magic world. Most people go their whole lives without seeing a true spell, yet small magic is everywhere in daily life. Greater workings carry a different weight: magic of the Third Circle and above rings the world's Krysta.",
-     "Four sources: arcane (the University's), divine, primal, and fae, which comes only by pact.",
+     "Kalvatar is a low-magic world. Most people go their whole lives without seeing a true spell, yet small magic is everywhere in daily life. Greater workings carry a different weight: magic of the Third Circle and above rings the world’s Krysta.",
+     "Four sources: arcane (the University’s), divine, primal, and fae, which comes only by pact."
+    ]
+   },
+   {
+    "title": "The law, and beneath it",
+    "paragraphs": [
      "The Arcane Registry requires a Writ for casting of the Third Circle and above in Council lands. Its Arbiters serve by annual lot. The Concord refuses to register its casters.",
-     "The Small Ways are the hearth-magic beneath the law.",
-     "Materials: every metal and material of the old stories exists in Kalvatar, mithril and adamantine among them, but the rare ones are very rare. A mithril piece is a house heirloom or a Gold Hunter's prize, not a market good.",
-     "Prices: a charm costs 50 to 100 Anchors, a lesser working 100 to 500, a greater working 500 to 5,000, and a masterwork 500 to 5,000 Orsals. A healing draught is 50 Anchors; a greater one, 250."
+     "The Small Ways are the hearth-magic beneath the law."
+    ]
+   },
+   {
+    "title": "Rare materials",
+    "paragraphs": [
+     "Every metal and material of the old stories exists in Kalvatar, mithril and adamantine among them, but the rare ones are very rare. A mithril piece is a house heirloom or a Gold Hunter’s prize, not a market good."
+    ]
+   },
+   {
+    "title": "What magic costs",
+    "paragraphs": [],
+    "list": [
+     "**A charm:** 50 to 100 Anchors.",
+     "**A lesser working:** 100 to 500 Anchors.",
+     "**A greater working:** 500 to 5,000 Anchors.",
+     "**A masterwork:** 500 to 5,000 Orsals.",
+     "**A healing draught:** 50 Anchors; a greater one, 250."
     ]
    }
   ],
@@ -32571,14 +32648,25 @@
   "summary": "Every islander reads a stranger's sash, metal, cloth, boots, and ink without thinking. Color is the luxury in the Heartland.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The five-glance read",
     "paragraphs": [
-     "The five-glance read. Every islander reads a stranger's sash, metal, cloth, boots, and ink without thinking. You should too.",
-     "The Frontier: heavy wool, leather, oiled cloth, and iron, in greys, browns, and Ironfort woad blue, because the dye is cheap and salt-stains and soot don't show. Every family knits its own pattern into the kin-knit sweaters, which is how the drowned are known.",
-     "The Heartland: silks, brocades, and fine wools. Color is the luxury: reefpurple is reserved by custom for Council seats and high clergy, and working folk wear oat-and-blue. University folk wear their copper rings.",
-     "The South: reds, oranges, golds, and earth-tones against black; light, flowing garments; abundant gold, worn as \"a vote of no confidence in Goldwind\"; and body-art that records lineage and deed.",
-     "The Ice: furs and hides layered deep, carved bone and ivory charms; the seam between two sheets of ice is the measure of a family's standing.",
-     "Mourning:",
+     "Every islander reads a stranger’s sash, metal, cloth, boots, and ink without thinking. You should too."
+    ]
+   },
+   {
+    "title": "Region by region",
+    "paragraphs": [],
+    "list": [
+     "**The Frontier.** Heavy wool, leather, oiled cloth, and iron, in greys, browns, and Ironfort woad blue, because the dye is cheap and salt-stains and soot don’t show. Every family knits its own pattern into the kin-knit sweaters, which is how the drowned are known.",
+     "**The Heartland.** Silks, brocades, and fine wools. Color is the luxury: reefpurple is reserved by custom for Council seats and high clergy, and working folk wear oat-and-blue. University folk wear their copper rings.",
+     "**The South.** Reds, oranges, golds, and earth-tones against black; light, flowing garments; abundant gold, worn as “a vote of no confidence in Goldwind”; and body-art that records lineage and deed.",
+     "**The Ice.** Furs and hides layered deep, carved bone and ivory charms; the seam between two sheets of ice is the measure of a family’s standing."
+    ]
+   },
+   {
+    "title": "Mourning",
+    "paragraphs": [],
+    "list": [
      "Undyed cloth on the Frontier.",
      "Grey in the Heartland.",
      "White face-paint in the south.",
@@ -32592,7 +32680,24 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "The read",
+    "Sash, metal, cloth, boots, ink"
+   ],
+   [
+    "Reserved color",
+    "Reefpurple, for Council seats and high clergy"
+   ],
+   [
+    "Working folk",
+    "Oat-and-blue, in the Heartland"
+   ],
+   [
+    "Mourning",
+    "Undyed, grey, white paint or soot, by region"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -32618,21 +32723,45 @@
   "summary": "Saltknots, wrackcandy, fishbread, pickets, chowder-loaves, Pibcha, and Bloodbroth: what the islands eat, port by port.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Everywhere",
     "paragraphs": [
-     "Everywhere:",
-     "Saltknots: seawater-boiled bread twisted into real sailors' knots. Children learn knots by eating them: rye in the north, honey in the Heartland, redknots in the south, fatknots on the ice.",
-     "Wrackcandy: candied honeywrack. The first cut of each season is owed to the sea-pact.",
-     "Fishbread: the quick street meal; a Bit buys one.",
-     "By region:",
-     "The Frontier: salt fish and black bread, root-and-barley stew, smoked meats, hard cheese, Ironfort black ale, the Frontier Pot, and pickets, smoked-herring sticks from the quayside barrows.",
-     "The Heartland: spiced dishes and delicate sauces, Sunhold wines, chowder-loaves, coffee-houses, and the Windborne Cake, sold on the Goldwind harbor wall at dawn.",
-     "The South: saurian meat at the center of the table, from Bellowback roasts to Cluckmaw eggs; jungle fruit, river fish, peppers, Pibcha, coal-eggs, and tsoka, the shared root-beer gourd that it is an insult to refuse. Mammal-dairy is a luxury, since saurians give no milk.",
-     "The Ice: whale, seal, ice-fish, and blubber, preserved against the Long Night; Bloodbroth and crackle. A guest is given fat and fire without question."
+     "Three things are eaten in every port of the islands, whatever else is on the table."
+    ],
+    "list": [
+     "**Saltknots.** Seawater-boiled bread twisted into real sailors’ knots. Children learn knots by eating them: rye in the north, honey in the Heartland, redknots in the south, fatknots on the ice.",
+     "**Wrackcandy.** Candied honeywrack. The first cut of each season is owed to the sea-pact.",
+     "**Fishbread.** The quick street meal; a Bit buys one."
+    ]
+   },
+   {
+    "title": "Port by port",
+    "paragraphs": [],
+    "list": [
+     "**The Frontier.** Salt fish and black bread, root-and-barley stew, smoked meats, hard cheese, Ironfort black ale, the Frontier Pot, and pickets, smoked-herring sticks from the quayside barrows.",
+     "**The Heartland.** Spiced dishes and delicate sauces, Sunhold wines, chowder-loaves, coffee-houses, and the Windborne Cake, sold on the Goldwind harbor wall at dawn.",
+     "**The South.** Saurian meat at the center of the table, from Bellowback roasts to Cluckmaw eggs; jungle fruit, river fish, peppers, Pibcha, coal-eggs, and tsoka, the shared root-beer gourd that it is an insult to refuse. Mammal-dairy is a luxury, since saurians give no milk.",
+     "**The Ice.** Whale, seal, ice-fish, and blubber, preserved against the Long Night; Bloodbroth and crackle. A guest is given fat and fire without question."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Eaten everywhere",
+    "Saltknots, wrackcandy, fishbread"
+   ],
+   [
+    "Street meal",
+    "Fishbread, a Bit"
+   ],
+   [
+    "Never refuse",
+    "The tsoka gourd, in the south"
+   ],
+   [
+    "On the ice",
+    "A guest is given fat and fire"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -32658,21 +32787,56 @@
   "summary": "Tidecall on every beach, the Long Pull regattas, Nine Ports in the taverns, kite-duels in Goldwind, ringstone in the south.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Tidecall",
     "paragraphs": [
-     "Tidecall: the game on every beach. Seven against seven at low water, a floating cork ball called the buoy, two posts called the marks, and no clock: it ends when the tide reaches the callstone. \"The tide calls it.\" The knee-deep finish is last water. The great match of the year is the Charter Match in Goldwind: Armada against Hunters.",
-     "The Long Pull: gig-racing regattas.",
-     "The Peg Leg Race: sailors race the deck with one leg tied up; every long voyage has one.",
-     "Nine Ports: the tavern game of cargo tiles and bluff. Pocchin cheat.",
-     "The Frontier: the Haul, the dockers' rope-pulling contest that settles disputes between crews, and Gatehold, a board game of walls and sieges.",
-     "The Heartland: the card game Council, taught to the children of the houses; kite-duels on glass-dusted lines; and the Turning, the sunset promenade on the Goldwind harbor wall.",
-     "The South: ringstone, a hip-ball game through a high stone ring that settles village quarrels, and Swiftcrest racing at the Sunspine Run.",
-     "The Ice: the Long Throw of harpoons and seal-bone darts, the Hold, a board game of walls and captured pieces, and the Long Tell, a storytelling contest where the listeners decide what is true.",
-     "Smoke and song: Southleaf pipeweed from Southhaven, and \"Bring Her Home,\" the shanty everyone knows."
+     "Tidecall is the game on every beach. Seven against seven at low water, a floating cork ball called the buoy, two posts called the marks, and no clock: it ends when the tide reaches the callstone. “The tide calls it.” The knee-deep finish is last water.",
+     "The great match of the year is the Charter Match in Goldwind: Armada against Hunters."
+    ]
+   },
+   {
+    "title": "Aboard and in the taverns",
+    "paragraphs": [],
+    "list": [
+     "**The Long Pull.** Gig-racing regattas.",
+     "**The Peg Leg Race.** Sailors race the deck with one leg tied up; every long voyage has one.",
+     "**Nine Ports.** The tavern game of cargo tiles and bluff. Pocchin cheat."
+    ]
+   },
+   {
+    "title": "Region by region",
+    "paragraphs": [],
+    "list": [
+     "**The Frontier.** The Haul, the dockers’ rope-pulling contest that settles disputes between crews, and Gatehold, a board game of walls and sieges.",
+     "**The Heartland.** The card game Council, taught to the children of the houses; kite-duels on glass-dusted lines; and the Turning, the sunset promenade on the Goldwind harbor wall.",
+     "**The South.** Ringstone, a hip-ball game through a high stone ring that settles village quarrels, and Swiftcrest racing at the Sunspine Run.",
+     "**The Ice.** The Long Throw of harpoons and seal-bone darts, the Hold, a board game of walls and captured pieces, and the Long Tell, a storytelling contest where the listeners decide what is true."
+    ]
+   },
+   {
+    "title": "Smoke and song",
+    "paragraphs": [
+     "Southleaf pipeweed from Southhaven, and “Bring Her Home,” the shanty everyone knows."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "On every beach",
+    "Tidecall, seven against seven"
+   ],
+   [
+    "Match of the year",
+    "The Charter Match: Armada against Hunters"
+   ],
+   [
+    "In the taverns",
+    "Nine Ports"
+   ],
+   [
+    "The shanty everyone knows",
+    "“Bring Her Home”"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -32888,21 +33052,45 @@
   "summary": "Laugh at a Pocchin's Fat Offer, never make a Vorthani repeat themselves, and never touch a Tarvan's horns.",
   "sections": [
    {
-    "title": "Overview",
-    "paragraphs": [
-     "A Pocchin opens every deal with an outrageous Fat Offer. Laugh, spit (it's polite), and haggle down. Once a Pocchin shakes on it, the deal is iron.",
-     "A Vorthani never says a thing twice; making one repeat themselves announces you're a fool.",
-     "Never touch a Tarvan's or a Vorthani's horns.",
-     "Never read a dwarf's tally-beads uninvited. Never insult the tally.",
-     "A Galven who covers their arms is hiding something.",
-     "A Cindren who covers their glow is in mourning.",
-     "Frost Elves who paint their faces as a skull are about to raid.",
+    "title": "Among the peoples",
+    "paragraphs": [],
+    "list": [
+     "**Pocchin.** A Pocchin opens every deal with an outrageous Fat Offer. Laugh, spit (it’s polite), and haggle down. Once a Pocchin shakes on it, the deal is iron.",
+     "**Vorthani.** A Vorthani never says a thing twice; making one repeat themselves announces you’re a fool.",
+     "**Horns.** Never touch a Tarvan’s or a Vorthani’s horns.",
+     "**Dwarves.** Never read a dwarf’s tally-beads uninvited. Never insult the tally.",
+     "**Galven.** A Galven who covers their arms is hiding something.",
+     "**Cindren.** A Cindren who covers their glow is in mourning.",
+     "**Frost Elves.** Frost Elves who paint their faces as a skull are about to raid."
+    ]
+   },
+   {
+    "title": "Doors and the sea",
+    "paragraphs": [],
+    "list": [
      "A Marked door is never closed to a Marked stranger.",
      "The sea-folk: greet them in song, give them gifts of sound, and never show them bare cold iron."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Pocchin",
+    "Laugh at the Fat Offer, then haggle"
+   ],
+   [
+    "Vorthani",
+    "Never make one repeat themselves"
+   ],
+   [
+    "Never touch",
+    "A Tarvan’s or a Vorthani’s horns"
+   ],
+   [
+    "The sea-folk",
+    "Greet them in song; never show bare cold iron"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -32939,7 +33127,24 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "When",
+    "A ship’s lantern passes at night"
+   ],
+   [
+    "The answer",
+    "The house lamp lowered and raised once"
+   ],
+   [
+    "It says",
+    "We see you, and we are here"
+   ],
+   [
+    "The warning",
+    "Not every kind coast is kind"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -33585,17 +33790,37 @@
   "summary": "All through Liora the harbors hold twelve trials on the water. On the Untying, under the full moon of Liora 18th, a girl unties the merrin of the sailor she chooses.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The merrin",
     "paragraphs": [
-     "All through Liora, the Heartland harbors hold twelve trials on the water and the quay, and each winner earns a merrin: a red kerchief stitched with the port's mark, named for Merrin Dawe, the netmender's daughter who tied the first in Goldwind's first harbor years.",
+     "All through Liora, the Heartland harbors hold twelve trials on the water and the quay, and each winner earns a merrin: a red kerchief stitched with the port’s mark, named for Merrin Dawe, the netmender’s daughter who tied the first in Goldwind’s first harbor years."
+    ]
+   },
+   {
+    "title": "The trials",
+    "paragraphs": [
      "Liora 1st: friends trade friend-knots.",
-     "The trials include the Long Pull and the Chowder Pot, a fish stew cooked on a boat's brazier and judged by the harbor's grandmothers, said to be the hardest trial in the Heartland.",
-     "One merrin per boat; spares go to friends.",
+     "The trials include the Long Pull and the Chowder Pot, a fish stew cooked on a boat’s brazier and judged by the harbor’s grandmothers, said to be the hardest trial in the Heartland.",
+     "One merrin per boat; spares go to friends."
+    ]
+   },
+   {
+    "title": "The Untying",
+    "paragraphs": [
      "The Untying, Liora 18th, under the full Valtaire: the winners stand silent in boats dressed like peacocks, and a young woman who wants an evening on the water with one of them unties his merrin and ties it on her wrist.",
-     "The row-out stays in sight of the harbor lights, or the aunts' boat comes.",
-     "It is not a betrothal, but untie the red, and soon you'll wed, say the harbor wives, and they claim it comes true eight times in ten. At the wedding, the merrin binds the couple's hands.",
-     "When nobody chooses: a merrin still on the bow-post at Valtaire-set is in the sea's keeping. At dawn the sailor's friends row out with bread, saltknots, and kellum for the Friends' Breakfast. Nobody sails home alone in Liora.",
-     "Where: every Heartland port, the Lower Harbor of Goldwind loudest of all; Greyhaven and Southhaven have taken it up, and the Oruma run their own on the Nine Mouths in river canoes. In Silverport, women sail for merrins too."
+     "The row-out stays in sight of the harbor lights, or the aunts’ boat comes.",
+     "It is not a betrothal, but untie the red, and soon you’ll wed, say the harbor wives, and they claim it comes true eight times in ten. At the wedding, the merrin binds the couple’s hands."
+    ]
+   },
+   {
+    "title": "When nobody chooses",
+    "paragraphs": [
+     "A merrin still on the bow-post at Valtaire-set is in the sea’s keeping. At dawn the sailor’s friends row out with bread, saltknots, and kellum for the Friends’ Breakfast. Nobody sails home alone in Liora."
+    ]
+   },
+   {
+    "title": "Where",
+    "paragraphs": [
+     "Every Heartland port, the Lower Harbor of Goldwind loudest of all; Greyhaven and Southhaven have taken it up, and the Oruma run their own on the Nine Mouths in river canoes. In Silverport, women sail for merrins too."
     ]
    }
   ],
@@ -33651,7 +33876,24 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "For",
+    "Every child born"
+   ],
+   [
+    "First use",
+    "The first mouthful of solid food"
+   ],
+   [
+    "Kept",
+    "On the kitchen wall"
+   ],
+   [
+    "Leaving home",
+    "You take your spoon with you"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -33689,7 +33931,24 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Where",
+    "In every island home"
+   ],
+   [
+    "At sea",
+    "The cup hangs upside down"
+   ],
+   [
+    "Due home",
+    "Turned up in the window"
+   ],
+   [
+    "First drink ashore",
+    "Always from that cup"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [],
@@ -33774,19 +34033,45 @@
   "summary": "The first drop over the rail, never whistle for wind, a Tide in your boot sailing south, and a silver Tide on the tongue of the dead.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Aboard",
     "paragraphs": [
+     "Every deck in the islands keeps the same few rules, whoever owns the ship."
+    ],
+    "list": [
      "The first drop of every bottle aboard ship goes over the rail to the sea.",
      "Never whistle for wind. It brings too much.",
-     "A Tide in your boot when you sail south, \"to pay the sea if it asks.\"",
-     "A silver Tide on the tongue is how the dead are buried in southern and ice-coast ports.",
+     "A Tide in your boot when you sail south, “to pay the sea if it asks.”",
      "Never set sail on a Graveday.",
-     "Greet the sea-folk in song, any song; effort counts.",
+     "Greet the sea-folk in song, any song; effort counts."
+    ]
+   },
+   {
+    "title": "The dead",
+    "paragraphs": [],
+    "list": [
+     "A silver Tide on the tongue is how the dead are buried in southern and ice-coast ports.",
      "The sea-burial: on the Frontier the dead are given to the water with their name spoken once and not again."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "First drop",
+    "Over the rail, to the sea"
+   ],
+   [
+    "Never",
+    "Whistle for wind, or sail on a Graveday"
+   ],
+   [
+    "Sailing south",
+    "A Tide in your boot"
+   ],
+   [
+    "The dead",
+    "A silver Tide on the tongue, or the name spoken once"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [

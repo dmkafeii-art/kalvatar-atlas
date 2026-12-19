@@ -32,7 +32,7 @@ Spanish: the same sections, facts and lists, in the terms the newer entries use 
 
 ## Next batches, by score
 
-- **Batch 2, everyday life (Library overviews):** food-of-the-islands, games-and-pastimes, dress-and-the-five-glance-read, magic-in-the-islands, merrin-games, sea-customs, manners-among-the-peoples, sayings-youll-hear, talk-of-175-ec, returning-cup, naming-spoon, answering-light.
+- **Batch 2, everyday life:** done on 19 December. See "Batch 2" below.
 - **Batch 3, powers and gods:** noble-houses, six-aspects, gods-of-the-pantheon, patrons-of-the-peoples (its body is only a table), coins-and-prices.
 - **Batch 4, outlaws:** undertow, free-tide, most-wanted, vice-and-the-black-market.
 - **Batch 5, folk stubs (29 to 66 words):** the Southern campaign folk (agari, beck, cassian-virel, grolsh, hadros-morvain, hugo-goldvein, lyle-lynch, mithras-steelheart, otto-van-galen, rhal, viktor-goldvein) and the Library folk (edrin, elara, greyhook-goat, mara-venn, nell-merrow, orla-dane, ottilie-brask, pip, renna-quill, sabine-holt, ser-lucan-pomfrey, sergeant-dace, tamsin-reyle, tavi). These can only gain a facts box and what other entries already say about them; anything more needs Kafeii's notes.
@@ -41,3 +41,23 @@ Spanish: the same sections, facts and lists, in the terms the newer entries use 
 ## Integration decisions (19 December)
 
 Owner approved the batch. The Trials and retained iron rulings stand. The Crucible price is 10 Anchors. Count company bells in Anchors at the existing threshold numbers; convert other coin to Anchor value. The example third bell is filled by repeated contracts across seasons, not a single inflated Bronze contract. Preserve the 20% minimum per source. Tablero denotes the contract board, while Junta denotes a governing board. Other privileges and room costs are not bell thresholds and remain as published.
+
+## Batch 2: everyday life (19 December, Flare)
+
+Kafeii asked Flare to choose the order and keep working. This batch is reorganization only. Every line of each old Overview is kept word for word, and so is every Spanish ruby name. Label lines became section titles or bold list labels. Run-together "Label:" paragraphs became real lists, and the facts boxes restate what the text already says. Nothing was added except a one-line lead in three sections ("Everywhere", "Aboard", Tidecall).
+
+| Entry | New shape |
+| --- | --- |
+| Food of the Islands | Everywhere (list of 3), Port by port (4 regions); facts |
+| Games and Pastimes | Tidecall, Aboard and in the taverns, Region by region, Smoke and song; facts |
+| Dress and the Five-Glance Read | The five-glance read, Region by region, Mourning (list); Rumors kept; facts |
+| Magic in the Islands | A low-magic world, The law and beneath it, Rare materials, What magic costs (list); facts kept |
+| The Merrin Games | The merrin, The trials, The Untying, When nobody chooses, Where; facts kept |
+| Sea Customs | Aboard (list), The dead (list); facts |
+| Manners Among the Peoples | Among the peoples (list by people), Doors and the sea; facts |
+| Sayings You'll Hear | Where you'll hear them, What they mean, Oaths and old words, The toast; facts |
+| The Talk of 175 EC | The headlines, Names on everyone's lips (lists); facts |
+| The Returning Cup, The Naming Spoon, The Answering Light | Text unchanged; facts boxes added |
+
+The economy data now reads each magic price as its own line (charm, lesser, greater, masterwork, draughts). The amounts are unchanged. The masterwork is still priced in Orsals (500 to 5,000, or 5,000 to 50,000 Anchors), as before.
+
