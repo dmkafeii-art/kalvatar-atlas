@@ -20282,6 +20282,66 @@
    "ref": "stillface#/facts/4"
   },
   {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A room at the Velvet Anchor: 2 Anchors a night",
+    "es": "Un cuarto en el Ancla de Terciopelo: 2 Anclas la noche"
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "rose-district#/facts/5"
+  },
+  {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A room at the Velvet Anchor costs 2 Anchors a night, more than an Able seaman earns in a month.",
+    "es": "Un cuarto en el Ancla de Terciopelo cuesta 2 Anclas la noche, más de lo que gana un marinero de primera en un mes."
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "rose-district#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A pot costs 3 Tides.",
+    "es": "Una tetera cuesta 3 Mareas."
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "rose-district#/sections/2/list/0"
+  },
+  {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A glass at the Seventh Bell costs 5 Tides.",
+    "es": "Una copa en la Séptima Campana cuesta 5 Mareas."
+   },
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "rose-district#/sections/3/list/0"
+  },
+  {
    "entry": "guilds-of-the-congress",
    "kind": "documented",
    "text": {
@@ -24762,6 +24822,22 @@
    ],
    "ref": "mule#/facts/4",
    "period": null
+  },
+  {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A room at the Velvet Anchor costs 2 Anchors a night, more than an Able seaman earns in a month.",
+    "es": "Un cuarto en el Ancla de Terciopelo cuesta 2 Anclas la noche, más de lo que gana un marinero de primera en un mes."
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "rose-district#/sections/1/paragraphs/1",
+   "period": "month"
   },
   {
    "entry": "guilds-of-the-congress",
