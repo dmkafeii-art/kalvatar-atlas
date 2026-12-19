@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 98
+   "linkedFrom": 99
   },
   {
    "id": "hunters-citadel",
@@ -2746,7 +2746,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 15
+   "linkedFrom": 16
   },
   {
    "id": "lower-harbor",
@@ -2834,7 +2834,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 3
+   "linkedFrom": 4
   },
   {
    "id": "rose-district",
@@ -2864,7 +2864,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 2
+   "linkedFrom": 4
   },
   {
    "id": "gullmarket",
@@ -5502,7 +5502,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 98,
+    "linkedFrom": 99,
     "legs": 8
    }
   ]

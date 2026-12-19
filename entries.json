@@ -62020,7 +62020,8 @@
    "morgha-wall-holder",
    "wrack-cow",
    "vice-and-the-black-market",
-   "rose-district"
+   "rose-district",
+   "seraphine-vasseur"
   ],
   "aliases": [],
   "source": "Kalvatar Library · 175 EC",
@@ -62190,8 +62191,8 @@
   "title": "The Rose District",
   "category": "place",
   "region": "Central Heartland",
-  "subtitle": "The best massages in Goldwind, and the finest attentions",
-  "summary": "Goldwind's rose district, directly above the Commons. It is not official, but everyone knows where it is and what it is for: the best massages in the city, and the finest attentions. Walk straight down its street and you come out at the Canals.",
+  "subtitle": "Lanterns, gin, and the finest attentions in Goldwind",
+  "summary": "Goldwind's unofficial pleasure street, directly above the Commons: a tea house, the capital's favorite inn, its finest tavern and a casino at the head of the street, with the best massages in the city and the finest attentions. It is not for sailors. Officers and captains come here to spend, and every door on the street pays rent to Seraphine Vasseur.",
   "facts": [
    [
     "City",
@@ -62206,33 +62207,120 @@
     "directly above the Commons"
    ],
    [
-    "Known for",
-    "the best massages, and the finest attentions"
-   ],
-   [
     "Its street",
     "runs straight down to the Canals"
+   ],
+   [
+    "Who goes",
+    "officers and captains, and anyone with Anchors to spend"
+   ],
+   [
+    "A room at the Velvet Anchor",
+    "2 Anchors a night"
+   ],
+   [
+    "Who runs it",
+    "Seraphine Vasseur, the Hostess"
    ]
   ],
   "sections": [
    {
-    "title": "Overview",
+    "title": "Above the Commons",
     "paragraphs": [
-     "Ask in any port and you will be told the same thing: the best massages in town, and the finest attentions, are found in its rose district.",
-     "Goldwind has one too. It is not official, and no list of the city's wards will tell you where it is. Everyone knows anyway: directly above the Commons."
+     "No map of Goldwind prints it, and no list of the city's wards will tell you where it is. Ask anyway, in any port worth the name, and you will be told the same thing: the best massages in town, and the finest attentions, are found in its rose district.",
+     "Goldwind's climbs the hill directly above the Commons: a single street of lanterns and closed doors. By day it sleeps behind its shutters. At the seventh bell the lanterns are lit, the doormen come out in grey, and the street opens like a fan.",
+     "It is not official. It is also, by a long way, the best-run street in the capital."
+    ]
+   },
+   {
+    "title": "Not for sailors",
+    "paragraphs": [
+     "A deckhand who wanders up from the Commons is turned around at the first lantern, politely, by a doorman who can price his coat to the Bit. The Rose is where officers and captains come ashore to spend: Sword-Lieutenants with a season of pay, merchant captains with a cargo just sold, Hunter captains with a bounty still warm in the purse.",
+     "A room at the Velvet Anchor costs 2 Anchors a night, more than an Able seaman earns in a month. Nobody up here has ever thought that was the point. Everybody down in the Commons knows it is."
+    ]
+   },
+   {
+    "title": "Where to go",
+    "list": [
+     "**The Lacquered Cup.** A tea house of black lacquer and paper screens, the quietest door on the street. The tea changes with every bell, and so does the company at the table. A pot costs 3 Tides. The price of the second pot is never written down.",
+     "**The Velvet Anchor.** The most popular inn in the Rose, and the first place every captain goes on a first night ashore. The common room is loud, the stage is louder, and the rooms upstairs have heavy doors that close without a sound.",
+     "**The Seventh Bell.** The finest tavern in Goldwind, named for the bell it opens at. Admirals take the corner tables, merchant princes the booths, and the private rooms at the back are booked under names nobody uses in daylight.",
+     "**The Turning Tide.** Seraphine Vasseur's casino at the head of the street, all mirrors and green felt. The wheel turns on a sandglass, the cards come from the Inkers' own presses, and the drinks are free for as long as you are losing."
+    ]
+   },
+   {
+    "title": "Food and drink",
+    "list": [
+     "**Vasseur Rose,** the street's own gin, pale pink like the inside of a shell, from Seraphine Vasseur's stills in the Heartland hills. A glass at the Seventh Bell costs 5 Tides.",
+     "**Sunhold wines** older than the waiters who pour them, and oysters on shaved ice, at the Seventh Bell.",
+     "**Honey saltknots** folded into roses at the Lacquered Cup, and wrackcandy by the box for the walk home.",
+     "**The Captain's Supper** at the Velvet Anchor: a chowder-loaf for two, spiced Heartland fish, and a jug of whatever the captain is paying for.",
+     "**Coffee** at any hour, black and sweet, for the officers who have to be on deck by the first bell."
+    ]
+   },
+   {
+    "title": "Shows",
+    "list": [
+     "**The Lantern Revue,** every night after the seventh bell on the Velvet Anchor's stage: dancers, singers, and a finale in which every lantern in the room goes out but one.",
+     "**The Mirror Room** at the Turning Tide, where an illusionist makes a guest's own reflection beat him at cards.",
+     "**Music on the Seventh Bell's roof** on the last night of every Cycle: strings and a harp, for those who can afford to be seen listening.",
+     "**The players between the doors:** fire-eaters, a woman who sings in four voices at once, and a boy who will draw your portrait in the time it takes to finish a glass."
+    ]
+   },
+   {
+    "title": "House rules",
+    "list": [
+     "Blades are left at the door, against a brass rose. Lose the rose and the blade belongs to the street.",
+     "Nobody gives a name upstairs, and nobody asks for one.",
+     "You pay downstairs. Nothing upstairs has a price, and everything upstairs has been paid for.",
+     "Quarrels go to the Hostess, never to the watch. The watch, for its part, has never asked.",
+     "What is said in the Rose stays in the Rose. Everybody believes this. It is the most expensive mistake in Goldwind."
+    ]
+   },
+   {
+    "title": "Who runs the street",
+    "paragraphs": [
+     "The Rose belongs, in every way that can be written down, to Seraphine Vasseur: half-elf, distiller, owner of the Turning Tide and of every lease on the street. Goldwind calls her the Hostess, and she has never once corrected anyone.",
+     "The capital has two women who are said to know everything. One keeps the Hunters' Desk at the Goldwind Lodge. The other keeps the Rose. Emma Lindholm and Seraphine Vasseur have never been seen in the same room, and neither of them has ever said why."
     ]
    },
    {
     "title": "Getting there",
     "paragraphs": [
-     "Its street runs straight through. Walk in, keep going straight, and the street lets you out at the Canals, among the bridges."
+     "The street runs straight through. Walk in under the first lantern, keep going straight, and it lets you out at the Canals, among the bridges. The boatmen who wait at the bottom are the only boatmen in Goldwind who never sing."
     ]
+   },
+   {
+    "title": "Adventure hooks",
+    "list": [
+     "A Sword-Lieutenant left his ship's signal book in a room at the Velvet Anchor, and his ship sails on the flood. He needs it back before anyone learns it was gone.",
+     "The Turning Tide's wheel has stopped on the same number three nights running, and the same quiet captain has won each time.",
+     "A hostess of the Lacquered Cup has not come down from the private rooms since the fourth bell, and the house says there is no such hostess.",
+     "Someone is paying Hunters to watch the boats at the bottom of the street, and the contract is not on the Board."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Everything said upstairs in the Rose is heard twice: once by the person in the room, and once by the Hostess.” (a retired Armada purser)",
+     "“The boats at the bottom of the street don't sing, and they don't take passengers.” (a boatman of the Canals)",
+     "“Emma Lindholm's little book has a page on Seraphine Vasseur. Seraphine Vasseur's ledger has a whole chapter on Emma.” (a clerk of the Hunters' Desk)",
+     "“Half the Sword-Lieutenants in port owe the Turning Tide money. The other half owe it worse.” (a doorman of the Seventh Bell)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBCcmFtYmxlLioqIFRoZSBSb3NlIGlzIHRoZSBmcm9udCBvZiB0aGUgQnJhbWJsZSwgdGhlIHF1aWV0ZXN0IGNyaW1pbmFsIHJpbmcgaW4gR29sZHdpbmQsIGFuZCBTZXJhcGhpbmUgVmFzc2V1ciBpcyBpdHMgaGVhZC4gSXRzIHBlb3BsZSBjYWxsIHRoZW1zZWx2ZXMgdGhvcm5zLCBhbmQgbW9zdCBvZiB0aGVtIGhhdmUgbmV2ZXIgc2VlbiBoZXIgZ2l2ZSBhbiBvcmRlci4iXSwgImxpc3QiOiBbIioqVGhlIHF1aWV0IHJvb21zLioqIEJlaGluZCB0aGUgcGFuZWxzIG9mIHRoZSByb29tcyB1cHN0YWlycyBhdCB0aGUgVmVsdmV0IEFuY2hvciBhbmQgdGhlIExhY3F1ZXJlZCBDdXAsIHNvbWVvbmUgaXMgYWx3YXlzIGxpc3RlbmluZy4gV2hhdCBhbiBvZmZpY2VyIHNheXMgaW4gdGhlIGRhcmsgaXMgaW4gdGhlIEhvc3Rlc3PigJlzIGxlZGdlciBieSBtb3JuaW5nOiBwYXRyb2wgdGltZXMsIGNvbnZveSBkYXRlcywgdGhlIG5hbWUgb2YgYSBsb3Jk4oCZcyBvdGhlciBmYW1pbHkuIiwgIioqRGVidHMuKiogVGhlIFR1cm5pbmcgVGlkZSBuZXZlciBjb2xsZWN0cyBhIGxvc3MgaW4gY29pbiBpZiBpdCBjYW4gY29sbGVjdCBpdCBpbiBmYXZvcnM6IGEgY2FyZ28gbGVmdCBvZmYgYSBtYW5pZmVzdCwgYSBwYXRyb2wgdGhhdCBydW5zIGxhdGUsIGEgc2lnbmF0dXJlIG9uIHRoZSB3cm9uZyBwYXBlci4iLCAiKipUaGUgc2lsZW50IGJvYXRzLioqIFRoZSBib2F0cyBhdCB0aGUgYm90dG9tIG9mIHRoZSBzdHJlZXQgYXJlIGhlcnMsIGxpY2Vuc2VkIGFuZCB0YXhlZC4gQXQgbmlnaHQgdGhleSBjYXJyeSB3aGF0IGNhbm5vdCB1c2UgdGhlIGZyb250IGRvb3IgZG93biB0aHJvdWdoIHRoZSBDYW5hbHMgYW5kIG91dCBhdCB0aGUgV2F0ZXItR2F0ZSBvbiB0aGUgZmxvb2QuIiwgIioqR3JleSB3b3JrLioqIFRoZSBiYWNrIHJvb21zIG9mIHRoZSBTZXZlbnRoIEJlbGwgYXJlIHdoZXJlIHRoZSBCcmFtYmxlIGhpcmVzIEh1bnRlcnMgZm9yIGNvbnRyYWN0cyB0aGF0IG5ldmVyIHJlYWNoIHRoZSBCb2FyZC4gVGhleSBwYXkgZG91YmxlLiBFbW1hIExpbmRob2xtIGtub3dzLCBhbmQgY2Fubm90IHByb3ZlIGl0LiJdfQ=="
    }
   ],
   "related": [
    "goldwind",
    "the-commons",
-   "the-canals"
+   "the-canals",
+   "seraphine-vasseur",
+   "emma-lindholm",
+   "vice-and-the-black-market"
   ],
   "aliases": [
    "Rose District",
@@ -62243,6 +62331,112 @@
   "source": "Kafeii · place canon",
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Down in the Commons you buy a drink. Up in the Rose, you buy the evening.",
+   "by": "a merchant captain of the Sovereign Harbor"
+  }
+ },
+ {
+  "id": "seraphine-vasseur",
+  "title": "Seraphine Vasseur",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The Hostess of the Rose",
+  "summary": "Half-elf, distiller and casino owner, and the woman half the captains in Goldwind owe something to. Seraphine Vasseur owns the Turning Tide, the Vasseur distilleries and every lease in the Rose District, and keeps all of it within the law. That is the part of her the city is allowed to see.",
+  "epigraph": {
+   "quote": "Everyone pays, Lieutenant. I only choose the currency.",
+   "by": "Seraphine Vasseur, at the Turning Tide"
+  },
+  "facts": [
+   [
+    "People",
+    "Half-elf"
+   ],
+   [
+    "Known as",
+    "the Hostess"
+   ],
+   [
+    "Owns",
+    "the Turning Tide, the Vasseur distilleries, every lease in the Rose District"
+   ],
+   [
+    "Public face",
+    "businesswoman, entirely within the law"
+   ],
+   [
+    "Rival",
+    "Emma Lindholm"
+   ],
+   [
+    "Looks",
+    "dark hair worn up, green eyes, a fresh rose at her collar every night"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Hostess",
+    "paragraphs": [
+     "Seraphine Vasseur greets every guest of the Turning Tide by name, including the ones she has never met. She is half-elf, dark-haired and green-eyed, and she wears a fresh rose at her collar every night, a different color each time. The doormen of the Rose bet on it.",
+     "She laughs easily, forgets nothing, and has never been seen to hurry. Captains who come up from the harbor to spend a season's pay go home convinced they had the best night of their lives. Most of them did."
+    ]
+   },
+   {
+    "title": "Business",
+    "paragraphs": [
+     "On paper she is the most respectable woman in the Commons. Her taxes are paid early, her licenses hang framed behind the bar, and her name is on the subscription list of every widows’ fund on the waterfront."
+    ],
+    "list": [
+     "**The Turning Tide,** her casino at the head of the Rose.",
+     "**The Vasseur distilleries** in the Heartland hills, makers of Vasseur Rose, the pale pink gin poured in every good house in the capital.",
+     "**The leases.** Every door on the street pays rent to her, and every one of them pays on time.",
+     "**The canal boats** at the bottom of the street: licensed, taxed, and keeping the cleanest books in the Canals."
+    ]
+   },
+   {
+    "title": "Emma Lindholm",
+    "paragraphs": [
+     "The capital says it has two women who know everything. Emma Lindholm hears it across the Hunters' Desk; Seraphine Vasseur hears it in the Rose, after the seventh bell. Both are half-elves, both have turned down more proposals than anyone can count, and both keep a book that half of Goldwind would pay to watch burn.",
+     "They have never been seen in the same room. Emma tells every new Bronze to stay out of the Rose's back rooms, and never says why. Every year, on the night of the Maw, a single rose arrives at the Hunters' Desk with no card. Emma gives it to the first Bronze through the door."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“She has never lost at her own tables. She has never played at them either.” (a croupier of the Turning Tide)",
+     "“The watch never comes up the Rose. Ask why, and every doorman on the street gives you the same answer: there is never any trouble.” (a sergeant of the city watch)",
+     "“She danced at the Velvet Anchor once, before she owned the street. Or she never did, and bought everyone who says so.” (a regular of the Seventh Bell)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBoZWFkIG9mIHRoZSBCcmFtYmxlLioqIFNlcmFwaGluZSBWYXNzZXVyIHJ1bnMgdGhlIEJyYW1ibGUsIHRoZSBjcmltaW5hbCByaW5nIGJlaGluZCB0aGUgUm9zZSBEaXN0cmljdC4gSGVyIGxlZ2FsIGJ1c2luZXNzZXMgYXJlIHJlYWwgYW5kIHRoZXkgbWFrZSBtb25leS4gVGhleSBhcmUgYWxzbyBpdHMgbGF1bmRyeSwgaXRzIHdhcmVob3VzZSBhbmQgaXRzIGFsaWJpLiJdLCAibGlzdCI6IFsiKipXaGF0IHNoZSBiZWxpZXZlcy4qKiBUaGF0IG9yZGVyIGlzIGNoZWFwZXIgdGhhbiB2aW9sZW5jZSwgYW5kIHRoYXQgR29sZHdpbmQgcnVucyBiZXR0ZXIgb24gd2hhdCBzaGUga25vd3MgdGhhbiBvbiB3aGF0IHRoZSBDb3VuY2lsIGRlY3JlZXMuIE5vYm9keSBpcyBodXJ0IGluIGhlciBob3VzZXMuIEFueWJvZHkgd2hvIGh1cnRzIHNvbWVvbmUgdGhlcmUgaXMgbmV2ZXIgc2VlbiBhZ2Fpbi4iLCAiKipUaGUgbGVkZ2VyLioqIFNoZSBrZWVwcyB0aGUgUm9zZeKAmXMgbGVkZ2VyIGluIGhlciBvd24gaGFuZCwgaW4gYSBjaXBoZXIgb25seSBzaGUgY2FuIHJlYWQuIEl0IGhvbGRzIG1vcmUgb2YgdGhlIEFybWFkYeKAmXMgc2VjcmV0cyB0aGFuIHRoZSBBcm1hZGEga2VlcHMgb24gcGFwZXIuIiwgIioqSGVyIGxpbmUuKiogU2hlIHdpbGwgbm90IHNlbGwgR29sZHdpbmQgdG8gdGhlIEtvaHIgSW1wZXJpdW0gYXQgYW55IHByaWNlLiBJdHMgYWdlbnRzIGhhdmUgY29tZSB0byB0aGUgUm9zZSB0aHJlZSB0aW1lcyB3aXRoIG1vcmUgZ29sZCB0aGFuIGFueW9uZSBpbiB0aGUgaXNsYW5kcyBjb3VsZCBvZmZlciwgYW5kIHRocmVlIHRpbWVzIHRoZXkgbGVmdCBieSB0aGUgc2lsZW50IGJvYXRzIGFuZCBuZXZlciBhcnJpdmVkIGFueXdoZXJlLiBFYWNoIHJlZnVzYWwgY29zdCBoZXIgYSBmb3J0dW5lLiIsICIqKkVtbWEuKiogU2hlIHdhbnRzIEVtbWEgTGluZGhvbG3igJlzIGxpdHRsZSBib29rIG1vcmUgdGhhbiBhbnl0aGluZyBzaGUgZG9lcyBub3QgYWxyZWFkeSBvd24uIFNoZSBoYXMgdHJpZWQgdGhyZWUgdGltZXMgdG8gYnV5IEVtbWEgaGVyc2VsZjogb25jZSB3aXRoIG1vbmV5LCBvbmNlIHdpdGggYSBzZWNyZXQgYWJvdXQgSG91c2UgQWxkZXJtZXJlLCBvbmNlIHdpdGggYSB3YXJuaW5nLiBFbW1hIHJlZnVzZWQgYWxsIHRocmVlLCBhbmQgd3JvdGUgZWFjaCBvbmUgZG93bi4iXX0="
+   }
+  ],
+  "related": [
+   "rose-district",
+   "emma-lindholm",
+   "goldwind",
+   "the-commons",
+   "the-canals",
+   "house-aldermere",
+   "vice-and-the-black-market",
+   "kohr-imperium"
+  ],
+  "aliases": [
+   "the Hostess",
+   "Madame Vasseur"
+  ],
+  "illustration": null,
+  "source": "Kafeii · character canon",
+  "translations": {
+   "es": "complete"
+  },
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
   }
  },
  {
@@ -71414,7 +71608,9 @@
    "the-ranking",
    "cassius",
    "ithrel-aldermere",
-   "isolde-aldermere"
+   "isolde-aldermere",
+   "seraphine-vasseur",
+   "rose-district"
   ],
   "epigraph": {
    "quote": "Name, rank, and what you broke. In that order.",

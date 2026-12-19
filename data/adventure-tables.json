@@ -15768,6 +15768,104 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Everything said upstairs in the Rose is heard twice: once by the person in the room, and once by the Hostess.",
+      "es": "Todo lo que se dice arriba en la Rosa se oye dos veces: una la persona que está en el cuarto, y otra la Anfitriona."
+     },
+     "teller": {
+      "en": "a retired Armada purser",
+      "es": "un sobrecargo retirado de la Armada"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The boats at the bottom of the street don't sing, and they don't take passengers.",
+      "es": "Los botes del fondo de la calle no cantan, y no llevan pasajeros."
+     },
+     "teller": {
+      "en": "a boatman of the Canals",
+      "es": "un barquero de los Canales"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Emma Lindholm's little book has a page on Seraphine Vasseur. Seraphine Vasseur's ledger has a whole chapter on Emma.",
+      "es": "La libretita de Emma Lindholm tiene una página sobre Seraphine Vasseur. El libro de cuentas de Seraphine Vasseur tiene un capítulo entero sobre Emma."
+     },
+     "teller": {
+      "en": "a clerk of the Hunters' Desk",
+      "es": "un escribiente del Mostrador de los Cazadores"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Half the Sword-Lieutenants in port owe the Turning Tide money. The other half owe it worse.",
+      "es": "La mitad de los Tenientes de Espada en el puerto le deben dinero a la Marea que Gira. La otra mitad le deben algo peor."
+     },
+     "teller": {
+      "en": "a doorman of the Seventh Bell",
+      "es": "un portero de la Séptima Campana"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She has never lost at her own tables. She has never played at them either.",
+      "es": "Nunca ha perdido en sus propias mesas. Tampoco ha jugado nunca en ellas."
+     },
+     "teller": {
+      "en": "a croupier of the Turning Tide",
+      "es": "un crupier de la Marea que Gira"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/3/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The watch never comes up the Rose. Ask why, and every doorman on the street gives you the same answer: there is never any trouble.",
+      "es": "La guardia nunca sube a la Rosa. Pregunta por qué, y cada portero de la calle te da la misma respuesta: allí nunca hay problemas."
+     },
+     "teller": {
+      "en": "a sergeant of the city watch",
+      "es": "un sargento de la guardia de la ciudad"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/3/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She danced at the Velvet Anchor once, before she owned the street. Or she never did, and bought everyone who says so.",
+      "es": "Bailó en el Ancla de Terciopelo, antes de ser dueña de la calle. O nunca bailó, y compró a todos los que dicen que sí."
+     },
+     "teller": {
+      "en": "a regular of the Seventh Bell",
+      "es": "un cliente de siempre de la Séptima Campana"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/3/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "The fishwife on the crate has never once called a price wrong. The Twelve Flags have, twice.",
       "es": "La pescadera del cajón nunca ha cantado mal un precio. Las Doce Banderas sí, dos veces."
      },
@@ -19032,6 +19130,46 @@
      "entry": "the-canals",
      "category": "place",
      "ref": "the-canals#/sections/3/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A Sword-Lieutenant left his ship's signal book in a room at the Velvet Anchor, and his ship sails on the flood. He needs it back before anyone learns it was gone.",
+      "es": "Un Teniente de Espada dejó el libro de señales de su barco en un cuarto del Ancla de Terciopelo, y su barco zarpa con la marea alta. Necesita recuperarlo antes de que alguien se entere de que lo perdió."
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Turning Tide's wheel has stopped on the same number three nights running, and the same quiet captain has won each time.",
+      "es": "La rueda de la Marea que Gira se ha detenido en el mismo número tres noches seguidas, y cada vez ha ganado el mismo capitán callado."
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A hostess of the Lacquered Cup has not come down from the private rooms since the fourth bell, and the house says there is no such hostess.",
+      "es": "Una anfitriona de la Taza Lacada no ha bajado de los salones privados desde la cuarta campana, y la casa dice que no existe tal anfitriona."
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Someone is paying Hunters to watch the boats at the bottom of the street, and the contract is not on the Board.",
+      "es": "Alguien les está pagando a unos Cazadores para que vigilen los botes del fondo de la calle, y el contrato no está en el Tablero."
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/8/list/3"
     },
     {
      "kind": "atlas",
@@ -27349,8 +27487,8 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 340,
-   "hooks": 136,
+   "rumors": 347,
+   "hooks": 140,
    "sea": 1,
    "contracts": 5,
    "notices": 4,

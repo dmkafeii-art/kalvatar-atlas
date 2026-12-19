@@ -35482,8 +35482,8 @@
  "rose-district": {
   "title": "El Distrito Rosa",
   "gloss": "The Rose District",
-  "subtitle": "Los mejores masajes de Ventoro, y las mejores atenciones",
-  "summary": "El distrito rosa de Ventoro, justo arriba del Común. No es oficial, pero todo el mundo sabe dónde está y para qué sirve: los mejores masajes de la ciudad y las mejores atenciones. Si caminas derecho por su calle, sales a los Canales.",
+  "subtitle": "Faroles, ginebra y las mejores atenciones de Ventoro",
+  "summary": "La calle del placer de Ventoro, no oficial, justo arriba del Común: una casa de té, la posada favorita de la capital, su mejor taberna y un casino a la cabeza de la calle, con los mejores masajes de la ciudad y las mejores atenciones. No es para marineros. Aquí vienen a gastar los oficiales y los capitanes, y cada puerta de la calle le paga renta a Seraphine Vasseur.",
   "facts": [
    [
     "Ciudad",
@@ -35498,27 +35498,191 @@
     "justo arriba del [[Común|Commons]]"
    ],
    [
-    "Conocido por",
-    "los mejores masajes, y las mejores atenciones"
-   ],
-   [
     "Su calle",
     "baja derecho hasta los [[Canales|Canals]]"
+   ],
+   [
+    "Quién va",
+    "oficiales y capitanes, y cualquiera con Anclas para gastar"
+   ],
+   [
+    "Un cuarto en el Ancla de Terciopelo",
+    "2 Anclas la noche"
+   ],
+   [
+    "Quién manda",
+    "Seraphine Vasseur, la [[Anfitriona|Hostess]]"
    ]
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Arriba del Común",
     "paragraphs": [
-     "Pregunta en cualquier puerto y te dirán lo mismo: los mejores masajes del lugar, y las mejores atenciones, están en su distrito rosa.",
-     "Ventoro también tiene uno. No es oficial, y ninguna lista de los barrios de la ciudad te dirá dónde queda. Igual todo el mundo lo sabe: justo arriba del Común."
+     "Ningún mapa de Ventoro lo imprime, y ninguna lista de los barrios de la ciudad te dirá dónde queda. Pregunta igual, en cualquier puerto que se precie, y te dirán lo mismo: los mejores masajes del lugar, y las mejores atenciones, están en su distrito rosa.",
+     "El de Ventoro sube la colina justo arriba del Común: una sola calle de faroles y puertas cerradas. De día duerme detrás de sus postigos. A la séptima campana se encienden los faroles, los porteros salen vestidos de gris y la calle se abre como un abanico.",
+     "No es oficial. También es, por mucho, la calle mejor administrada de la capital."
+    ]
+   },
+   {
+    "title": "No es para marineros",
+    "paragraphs": [
+     "Al marinero de cubierta que sube desde el Común lo hacen dar la vuelta en el primer farol, con toda cortesía, porteros capaces de tasarle la casaca hasta la última [[Ola|Bit]]. La Rosa es donde los oficiales y los capitanes bajan a tierra a gastar: [[Tenientes de Espada|Sword-Lieutenants]] con la paga de una temporada, capitanes mercantes con una carga recién vendida, capitanes de los Cazadores con una recompensa todavía tibia en la bolsa.",
+     "Un cuarto en el Ancla de Terciopelo cuesta 2 Anclas la noche, más de lo que gana un marinero de primera en un mes. Aquí arriba a nadie se le ha ocurrido nunca que eso sea lo importante. Abajo, en el Común, todos saben que lo es."
+    ]
+   },
+   {
+    "title": "Adónde ir",
+    "list": [
+     "**[[La Taza Lacada|The Lacquered Cup]].** Una casa de té de laca negra y biombos de papel, la puerta más callada de la calle. El té cambia con cada campana, y la compañía en la mesa también. Una tetera cuesta 3 Mareas. El precio de la segunda tetera nunca se anota.",
+     "**[[El Ancla de Terciopelo|The Velvet Anchor]].** La posada más popular de la Rosa, y el primer lugar al que va cada capitán en su primera noche en tierra. El salón es ruidoso, el escenario lo es todavía más, y los cuartos de arriba tienen puertas pesadas que se cierran sin hacer ruido.",
+     "**[[La Séptima Campana|The Seventh Bell]].** La mejor taberna de Ventoro, que se llama así por la campana a la que abre. Los almirantes se quedan con las mesas de las esquinas, los príncipes mercantes con los reservados, y los salones privados del fondo se reservan con nombres que nadie usa de día.",
+     "**[[La Marea que Gira|The Turning Tide]].** El casino de Seraphine Vasseur a la cabeza de la calle, todo espejos y paño verde. La rueda gira al ritmo de un reloj de arena, las cartas salen de las prensas de los mismos Entintadores, y los tragos son gratis mientras vayas perdiendo."
+    ]
+   },
+   {
+    "title": "Comida y bebida",
+    "list": [
+     "**[[Rosa Vasseur|Vasseur Rose]],** la ginebra de la calle, rosa pálido como el interior de una concha, de los alambiques de Seraphine Vasseur en las colinas del Corazón. Una copa en la Séptima Campana cuesta 5 Mareas.",
+     "**Vinos de [[Bastión del Sol|Sunhold]]** más viejos que los meseros que los sirven, y ostras sobre hielo raspado, en la Séptima Campana.",
+     "**Nudos de sal con miel** doblados en forma de rosa en la Taza Lacada, y dulce de alga por caja para el camino de vuelta.",
+     "**La Cena del Capitán** en el Ancla de Terciopelo: una hogaza de sopa para dos, pescado especiado del Corazón y una jarra de lo que el capitán esté pagando.",
+     "**Café** a cualquier hora, negro y dulce, para los oficiales que tienen que estar en cubierta a la primera campana."
+    ]
+   },
+   {
+    "title": "Espectáculos",
+    "list": [
+     "**[[La Revista de los Faroles|The Lantern Revue]],** todas las noches después de la séptima campana en el escenario del Ancla de Terciopelo: bailarinas, cantantes y un final en el que se apagan todos los faroles del salón menos uno.",
+     "**[[El Salón de los Espejos|The Mirror Room]]** en la Marea que Gira, donde un ilusionista hace que el propio reflejo de un invitado le gane a las cartas.",
+     "**Música en la azotea de la Séptima Campana** la última noche de cada Ciclo: cuerdas y un arpa, para quienes pueden darse el lujo de que los vean escuchando.",
+     "**Los artistas entre las puertas:** tragafuegos, una mujer que canta con cuatro voces a la vez y un muchacho que te dibuja el retrato en lo que tardas en terminarte una copa."
+    ]
+   },
+   {
+    "title": "Las reglas de la casa",
+    "list": [
+     "Las armas se dejan en la puerta, a cambio de una rosa de latón. Si pierdes la rosa, el arma es de la calle.",
+     "Arriba nadie da su nombre, y nadie lo pregunta.",
+     "Se paga abajo. Nada de lo de arriba tiene precio, y todo lo de arriba ya está pagado.",
+     "Los pleitos se llevan a la Anfitriona, nunca a la guardia. La guardia, por su parte, nunca ha preguntado.",
+     "Lo que se dice en la Rosa se queda en la Rosa. Todo el mundo lo cree. Es el error más caro de Ventoro."
+    ]
+   },
+   {
+    "title": "Quién manda en la calle",
+    "paragraphs": [
+     "La Rosa le pertenece, en todo lo que se puede poner por escrito, a Seraphine Vasseur: media elfa, destiladora, dueña de la Marea que Gira y de cada arriendo de la calle. Ventoro la llama la Anfitriona, y ella nunca ha corregido a nadie.",
+     "La capital tiene dos mujeres de las que se dice que lo saben todo. Una lleva el [[Mostrador de los Cazadores|Hunters’ Desk]] de la Logia de Ventoro. La otra lleva la Rosa. A Emma Lindholm y a Seraphine Vasseur nunca las han visto en el mismo salón, y ninguna de las dos ha dicho nunca por qué."
     ]
    },
    {
     "title": "Cómo llegar",
     "paragraphs": [
-     "Su calle lo atraviesa derecho. Entra, sigue caminando derecho, y la calle te deja en los Canales, entre los puentes."
+     "La calle lo atraviesa derecho. Entra bajo el primer farol, sigue caminando derecho, y te deja en los Canales, entre los puentes. Los barqueros que esperan abajo son los únicos barqueros de Ventoro que nunca cantan."
     ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "list": [
+     "Un Teniente de Espada dejó el libro de señales de su barco en un cuarto del Ancla de Terciopelo, y su barco zarpa con la marea alta. Necesita recuperarlo antes de que alguien se entere de que lo perdió.",
+     "La rueda de la Marea que Gira se ha detenido en el mismo número tres noches seguidas, y cada vez ha ganado el mismo capitán callado.",
+     "Una anfitriona de la Taza Lacada no ha bajado de los salones privados desde la cuarta campana, y la casa dice que no existe tal anfitriona.",
+     "Alguien les está pagando a unos Cazadores para que vigilen los botes del fondo de la calle, y el contrato no está en el Tablero."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Todo lo que se dice arriba en la Rosa se oye dos veces: una la persona que está en el cuarto, y otra la Anfitriona.” (un sobrecargo retirado de la Armada)",
+     "“Los botes del fondo de la calle no cantan, y no llevan pasajeros.” (un barquero de los Canales)",
+     "“La libretita de Emma Lindholm tiene una página sobre Seraphine Vasseur. El libro de cuentas de Seraphine Vasseur tiene un capítulo entero sobre Emma.” (un escribiente del Mostrador de los Cazadores)",
+     "“La mitad de los Tenientes de Espada en el puerto le deben dinero a la Marea que Gira. La otra mitad le deben algo peor.” (un portero de la Séptima Campana)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbRWwgWmFyemFsfFRoZSBCcmFtYmxlXV0uKiogTGEgUm9zYSBlcyBsYSBmYWNoYWRhIGRlbCBaYXJ6YWwsIGxhIHJlZCBjcmltaW5hbCBtw6FzIGNhbGxhZGEgZGUgVmVudG9ybywgeSBTZXJhcGhpbmUgVmFzc2V1ciBlcyBzdSBjYWJlemEuIFN1IGdlbnRlIHNlIGxsYW1hIGEgc8OtIG1pc21hIGxhcyBlc3BpbmFzLCB5IGxhIG1heW9yw61hIG51bmNhIGxhIGhhIHZpc3RvIGRhciB1bmEgb3JkZW4uIl0sICJsaXN0IjogWyIqKkxvcyBjdWFydG9zIGNhbGxhZG9zLioqIERldHLDoXMgZGUgbG9zIHBhbmVsZXMgZGUgbG9zIGN1YXJ0b3MgZGUgYXJyaWJhIGRlbCBBbmNsYSBkZSBUZXJjaW9wZWxvIHkgZGUgbGEgVGF6YSBMYWNhZGEgc2llbXByZSBoYXkgYWxndWllbiBlc2N1Y2hhbmRvLiBMbyBxdWUgdW4gb2ZpY2lhbCBkaWNlIGEgb3NjdXJhcyBlc3TDoSBlbiBlbCBsaWJybyBkZSBsYSBBbmZpdHJpb25hIHBvciBsYSBtYcOxYW5hOiBob3JhcmlvcyBkZSBwYXRydWxsYSwgZmVjaGFzIGRlIGNvbnZveSwgZWwgbm9tYnJlIGRlIGxhIG90cmEgZmFtaWxpYSBkZSB1biBzZcOxb3IuIiwgIioqRGV1ZGFzLioqIExhIE1hcmVhIHF1ZSBHaXJhIG51bmNhIGNvYnJhIHVuYSBww6lyZGlkYSBlbiBtb25lZGEgc2kgbGEgcHVlZGUgY29icmFyIGVuIGZhdm9yZXM6IHVuYSBjYXJnYSBxdWUgbm8gYXBhcmVjZSBlbiBlbCBtYW5pZmllc3RvLCB1bmEgcGF0cnVsbGEgcXVlIGxsZWdhIHRhcmRlLCB1bmEgZmlybWEgZW4gZWwgcGFwZWwgZXF1aXZvY2Fkby4iLCAiKipMb3MgYm90ZXMgY2FsbGFkb3MuKiogTG9zIGJvdGVzIGRlbCBmb25kbyBkZSBsYSBjYWxsZSBzb24gc3V5b3MsIGNvbiBsaWNlbmNpYSB5IGNvbiBpbXB1ZXN0b3MgcGFnYWRvcy4gRGUgbm9jaGUgbGxldmFuIGxvIHF1ZSBubyBwdWVkZSBlbnRyYXIgcG9yIGxhIHB1ZXJ0YSBwcmluY2lwYWwgcG9yIGxvcyBDYW5hbGVzIHkgbG8gc2FjYW4gcG9yIGxhIFtbUHVlcnRhIGRlbCBBZ3VhfFdhdGVyLUdhdGVdXSBjb24gbGEgbWFyZWEgYWx0YS4iLCAiKipUcmFiYWpvIGdyaXMuKiogRW4gbG9zIHNhbG9uZXMgZGVsIGZvbmRvIGRlIGxhIFPDqXB0aW1hIENhbXBhbmEgZWwgWmFyemFsIGNvbnRyYXRhIENhemFkb3JlcyBwYXJhIHRyYWJham9zIHF1ZSBudW5jYSBsbGVnYW4gYWwgVGFibGVyby4gUGFnYW4gZWwgZG9ibGUuIEVtbWEgTGluZGhvbG0gbG8gc2FiZSwgeSBubyBsbyBwdWVkZSBwcm9iYXIuIl19"
+   }
+  ],
+  "epigraph": {
+   "quote": "Abajo, en el Común, compras un trago. Arriba, en la Rosa, compras la noche.",
+   "by": "un capitán mercante del Puerto Soberano"
+  }
+ },
+ "seraphine-vasseur": {
+  "title": "Seraphine Vasseur",
+  "subtitle": "La Anfitriona de la Rosa",
+  "summary": "Media elfa, destiladora y dueña de casinos, y la mujer a la que la mitad de los capitanes de Ventoro le deben algo. Seraphine Vasseur es dueña de la Marea que Gira, de las destilerías Vasseur y de cada arriendo del Distrito Rosa, y lo mantiene todo dentro de la ley. Esa es la parte de ella que la ciudad tiene permitido ver.",
+  "epigraph": {
+   "quote": "Todos pagan, teniente. Yo solo elijo la moneda.",
+   "by": "Seraphine Vasseur, en la Marea que Gira"
+  },
+  "facts": [
+   [
+    "Pueblo",
+    "Media elfa"
+   ],
+   [
+    "Conocida como",
+    "la [[Anfitriona|Hostess]]"
+   ],
+   [
+    "Es dueña de",
+    "la Marea que Gira, las destilerías Vasseur, cada arriendo del [[Distrito Rosa|Rose District]]"
+   ],
+   [
+    "Cara pública",
+    "empresaria, completamente dentro de la ley"
+   ],
+   [
+    "Rival",
+    "Emma Lindholm"
+   ],
+   [
+    "Aspecto",
+    "cabello oscuro recogido, ojos verdes, una rosa fresca en el cuello cada noche"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "La Anfitriona",
+    "paragraphs": [
+     "Seraphine Vasseur saluda por su nombre a cada invitado de la Marea que Gira, incluso a los que nunca ha visto. Es media elfa, de cabello oscuro y ojos verdes, y lleva una rosa fresca en el cuello cada noche, de un color distinto cada vez. Los porteros de la Rosa apuestan por cuál será.",
+     "Se ríe con facilidad, no olvida nada y nadie la ha visto nunca apurarse. Los capitanes que suben del puerto a gastarse la paga de una temporada vuelven a casa convencidos de que pasaron la mejor noche de su vida. Casi todos tienen razón."
+    ]
+   },
+   {
+    "title": "Negocios",
+    "paragraphs": [
+     "En el papel es la mujer más respetable del Común. Paga sus impuestos antes de tiempo, sus licencias cuelgan enmarcadas detrás de la barra y su nombre aparece en la lista de donantes de cada fondo de viudas del muelle."
+    ],
+    "list": [
+     "**[[La Marea que Gira|The Turning Tide]],** su casino a la cabeza de la Rosa.",
+     "**Las destilerías Vasseur** en las colinas del Corazón, de donde sale la Rosa Vasseur, la ginebra rosa pálido que se sirve en cada buena casa de la capital.",
+     "**Los arriendos.** Cada puerta de la calle le paga renta, y todas pagan a tiempo.",
+     "**Los botes del canal** al fondo de la calle: con licencia, con impuestos pagados y con las cuentas más limpias de los Canales."
+    ]
+   },
+   {
+    "title": "Emma Lindholm",
+    "paragraphs": [
+     "La capital dice que tiene dos mujeres que lo saben todo. Emma Lindholm se entera al otro lado del Mostrador de los Cazadores; Seraphine Vasseur se entera en la Rosa, después de la séptima campana. Las dos son medio elfas, las dos han rechazado más propuestas de las que nadie puede contar, y las dos llevan un libro que media Ventoro pagaría por ver arder.",
+     "Nunca las han visto en el mismo salón. Emma les dice a todos los Bronces nuevos que no se acerquen a los salones del fondo de la Rosa, y nunca dice por qué. Cada año, la noche de las Fauces, llega al Mostrador de los Cazadores una sola rosa sin tarjeta. Emma se la da al primer Bronce que cruza la puerta."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Nunca ha perdido en sus propias mesas. Tampoco ha jugado nunca en ellas.” (un crupier de la Marea que Gira)",
+     "“La guardia nunca sube a la Rosa. Pregunta por qué, y cada portero de la calle te da la misma respuesta: allí nunca hay problemas.” (un sargento de la guardia de la ciudad)",
+     "“Bailó en el Ancla de Terciopelo, antes de ser dueña de la calle. O nunca bailó, y compró a todos los que dicen que sí.” (un cliente de siempre de la Séptima Campana)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkxhIGNhYmV6YSBkZWwgWmFyemFsLioqIFNlcmFwaGluZSBWYXNzZXVyIGRpcmlnZSBlbCBbW1phcnphbHxCcmFtYmxlXV0sIGxhIHJlZCBjcmltaW5hbCBkZXRyw6FzIGRlbCBEaXN0cml0byBSb3NhLiBTdXMgbmVnb2Npb3MgbGVnYWxlcyBzb24gZGUgdmVyZGFkIHkgZGFuIGRpbmVyby4gVGFtYmnDqW4gc29uIHN1IGxhdmFuZGVyw61hLCBzdSBib2RlZ2EgeSBzdSBjb2FydGFkYS4iXSwgImxpc3QiOiBbIioqTG8gcXVlIGNyZWUuKiogUXVlIGVsIG9yZGVuIHNhbGUgbcOhcyBiYXJhdG8gcXVlIGxhIHZpb2xlbmNpYSwgeSBxdWUgVmVudG9ybyBmdW5jaW9uYSBtZWpvciBjb24gbG8gcXVlIGVsbGEgc2FiZSBxdWUgY29uIGxvIHF1ZSBkZWNyZXRhIGVsIENvbnNlam8uIEVuIHN1cyBjYXNhcyBuYWRpZSBzYWxlIGxhc3RpbWFkby4gQSBxdWllbiBsYXN0aW1hIGEgYWxndWllbiBhaMOtIG5vIHNlIGxlIHZ1ZWx2ZSBhIHZlci4iLCAiKipFbCBsaWJyby4qKiBMbGV2YSBlbCBsaWJybyBkZSBjdWVudGFzIGRlIGxhIFJvc2EgZGUgc3UgcHXDsW8geSBsZXRyYSwgZW4gdW5hIGNpZnJhIHF1ZSBzb2xvIGVsbGEgc2FiZSBsZWVyLiBHdWFyZGEgbcOhcyBzZWNyZXRvcyBkZSBsYSBBcm1hZGEgcXVlIGxvcyBxdWUgbGEgQXJtYWRhIHBvbmUgZW4gcGFwZWwuIiwgIioqU3UgbMOtbmVhLioqIE5vIGxlIHZlbmRlcsOhIFZlbnRvcm8gYWwgW1tJbXBlcmlvIEtvaHJ8S29ociBJbXBlcml1bV1dIGEgbmluZ8O6biBwcmVjaW8uIFN1cyBhZ2VudGVzIGhhbiB2ZW5pZG8gYSBsYSBSb3NhIHRyZXMgdmVjZXMgY29uIG3DoXMgb3JvIGRlbCBxdWUgbmFkaWUgZW4gbGFzIGlzbGFzIHBvZHLDrWEgb2ZyZWNlciwgeSBsYXMgdHJlcyB2ZWNlcyBzZSBmdWVyb24gZW4gbG9zIGJvdGVzIGNhbGxhZG9zIHkgbnVuY2EgbGxlZ2Fyb24gYSBuaW5ndW5hIHBhcnRlLiBDYWRhIG5lZ2F0aXZhIGxlIGNvc3TDsyB1bmEgZm9ydHVuYS4iLCAiKipFbW1hLioqIFF1aWVyZSBsYSBsaWJyZXRpdGEgZGUgRW1tYSBMaW5kaG9sbSBtw6FzIHF1ZSBjdWFscXVpZXIgY29zYSBxdWUgbm8gdGVuZ2EgeWEuIEhhIGludGVudGFkbyBjb21wcmFyIGEgbGEgcHJvcGlhIEVtbWEgdHJlcyB2ZWNlczogdW5hIGNvbiBkaW5lcm8sIHVuYSBjb24gdW4gc2VjcmV0byBkZSBsYSBDYXNhIEFsZGVybWVyZSB5IHVuYSBjb24gdW5hIGFkdmVydGVuY2lhLiBFbW1hIHJlY2hhesOzIGxhcyB0cmVzLCB5IGxhcyBhbm90w7MgdG9kYXMuIl19"
    }
   ]
  },
