@@ -75181,19 +75181,44 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "A dockhand with her eyes on the horizon",
-  "summary": "A young dockworker at Goldwind's Sentinel Docks, Nell Brackwater is strong, quick-witted and eager to discover the islands beyond the harbor where she earns her living.",
+  "summary": "A young dockworker at the Sentinel Docks in Goldwind, strong, quick-witted and sharp-tongued, who can tell what a cargo weighs before its captain lies about it. Nell Brackwater has watched ships clear the Sentinel all her working life, and means to be aboard one.",
   "sections": [
    {
-    "title": "Beneath the Sentinel",
+    "title": "The wrong side of the dock",
     "paragraphs": [
-     "Nell Brackwater earns her living among the ropes, timber and cargo of the Sentinel Docks. She has the sturdy build of a woman accustomed to hard work and the easy confidence of someone who knows her trade.",
-     "Brown hair, freckles and a mischievous smile distinguish her in a crowd. Her clothes are practical, her sense of humor sharp, and her company rarely dull."
+     "Nell Brackwater has never left Goldwind.",
+     "She has spent her working life at the Sentinel Docks, under the lesser of the two lights at the mouth of the gulf, where the shipwrights’ yards and the post-houses crowd together beneath old Amos Tarr’s grey tower. From there she has watched more ships clear the Sentinel than most captains will ever command. Every one of them was going somewhere she has not been.",
+     "The docks pay a porter four or five Bits a day. It is honest money, and it goes exactly as far as the end of the pier."
+    ]
+   },
+   {
+    "title": "What the captain says it weighs",
+    "paragraphs": [
+     "The work is ropes, timber and cargo, and she is good at it. She has the sturdy, athletic build of a woman who has carried other people’s freight since she was old enough to be paid for it, and the easy confidence of someone who knows her trade. She can shoulder a crate two porters are still arguing over, free a cable that has beaten a pair of deckhands, and tell you, before the captain opens his mouth, that he is about to lie about what his cargo weighs.",
+     "She has watched people sail out past the Sentinel who could not tell bow from stern, while she stayed behind and carried their trunks aboard."
+    ]
+   },
+   {
+    "title": "Company",
+    "paragraphs": [
+     "Brown hair, freckles and a mischievous smile pick her out of any crowd on the quay. Her clothes are for working, not for being looked at: rolled sleeves, a scuffed leather apron, a coil of rope never far from her hand. Her humor is quick and sharp without being cruel. When a stranger stops to help her with a jammed crate and takes a knock for it, she laughs, not unkindly, thanks him, and tells him that next time he should try to keep the whole hand.",
+     "When she is really listening she sits on the nearest dry edge with her legs dangling and her chin on her fist, turning a length of rope through her fingers. When she is thinking, she rubs an old mark on the palm of her hand. Her company is rarely dull, and she likes nothing better than a conversation nobody is shouting at her to cut short so she can move a crate."
     ]
    },
    {
     "title": "Other shores",
     "paragraphs": [
-     "Ships come and go from the docks, bound for islands Nell has yet to see. She wants to know more than one harbor. For now, there is cargo to move beneath the Sentinel, but her curiosity reaches well beyond Goldwind."
+     "Nell does not mind hard work. What she minds is the thought of spending her whole life watching the world from the same dock. She wants to know more than one harbor, and under that wish there is a question she has not asked out loud very often: whether she is good at anything besides lifting heavy things.",
+     "Her plans are modest, and she laughs at how modest they sound. A nearby port first. Learning to travel without running out of money or a place to sleep. After that, she will see. She grew up thinking an adventure began with something grand, a sword, a storm, a map stolen from someone important. She has begun to suspect it begins when you find someone who does not walk away at the first sign of trouble.",
+     "She has terms, all the same. Nobody pays for dinner with good intentions, and she would rather be paid fairly than flattered. Everyone on the docks promises things, so she notices who keeps their word. She does not mean to ask permission every time she decides where to go, and she does not mean to become a figure in someone else’s accounts. If she sails with anyone, it will be because it suits them both."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Ask Nell what a crate weighs before you sign for it. She’ll tell you, and then she’ll tell you what the captain said it weighed.” (a factor of the Sentinel Docks)",
+     "“Every time a ship clears the Sentinel, Nell Brackwater stops work to watch her go. The foreman docks her pay for it. She watches anyway.” (a foreman of the Sentinel Docks)",
+     "“She knows every flag that comes past the light and the port it sails from. Ask her about any of those ports and she’ll ask you to tell her first.” (a clerk of the Sentinel post-houses)"
     ]
    }
   ],
@@ -75205,6 +75230,10 @@
    [
     "Works in",
     "The Sentinel Docks, Goldwind"
+   ],
+   [
+    "Known for",
+    "Telling what a cargo weighs before its captain lies about it"
    ],
    [
     "Ambition",
@@ -75227,6 +75256,10 @@
   "related": [
    "goldwind",
    "the-sentinel"
-  ]
+  ],
+  "epigraph": {
+   "quote": "I’ve spent too long watching ships leave from the wrong side of the dock.",
+   "by": "Nell Brackwater, at the Sentinel Docks"
+  }
  }
 ]

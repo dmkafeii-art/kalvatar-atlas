@@ -17084,6 +17084,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Ask Nell what a crate weighs before you sign for it. She’ll tell you, and then she’ll tell you what the captain said it weighed.",
+      "es": "Pregúntale a Nell cuánto pesa una caja antes de firmar por ella. Te lo dirá, y después te dirá cuánto dijo el capitán que pesaba."
+     },
+     "teller": {
+      "en": "a factor of the Sentinel Docks",
+      "es": "un factor de los Muelles del Centinela"
+     },
+     "entry": "nell-brackwater",
+     "category": "folk",
+     "ref": "nell-brackwater#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Every time a ship clears the Sentinel, Nell Brackwater stops work to watch her go. The foreman docks her pay for it. She watches anyway.",
+      "es": "Cada vez que un barco pasa el Centinela, Nell Brackwater deja el trabajo para verlo irse. El capataz le descuenta la paga por eso. Ella lo mira igual."
+     },
+     "teller": {
+      "en": "a foreman of the Sentinel Docks",
+      "es": "un capataz de los Muelles del Centinela"
+     },
+     "entry": "nell-brackwater",
+     "category": "folk",
+     "ref": "nell-brackwater#/sections/4/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She knows every flag that comes past the light and the port it sails from. Ask her about any of those ports and she’ll ask you to tell her first.",
+      "es": "Conoce cada bandera que pasa frente a la luz y el puerto del que viene. Pregúntale por cualquiera de esos puertos y te pedirá que se lo cuentes tú primero."
+     },
+     "teller": {
+      "en": "a clerk of the Sentinel post-houses",
+      "es": "un escribiente de las casas de correo del Centinela"
+     },
+     "entry": "nell-brackwater",
+     "category": "folk",
+     "ref": "nell-brackwater#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Tana Sukuun has sold a Dreadmaw to the Heartland. The buyer is a Vol Kaern agent, and the saurian is named after the Vol Kaern tower.",
       "es": "Tana Sukuun le vendió una Mandíbula Terrible al Corazón. El comprador es un agente de los Vol Kaern, y el saurio lleva el nombre de la torre de los Vol Kaern."
      },
@@ -27753,7 +27795,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 360,
+   "rumors": 363,
    "hooks": 140,
    "sea": 1,
    "contracts": 5,
