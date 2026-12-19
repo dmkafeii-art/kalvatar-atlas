@@ -59,7 +59,9 @@ ok(E.playerView(s).localScene.routines.find(n=>n.id==='local:nell').availability
 const ctx=E.contextFor(s,{type:'free',text:'¿Dónde está Nell?'},E.affordances(s),[]);
 const prompt=buildPrompt('interpret',ctx);
 ok(prompt.scene.includes('routine')&&prompt.scene.includes('habitual'),'grounded usual-location hint reaches the DM');
-ok(prompt.system.length<=BUDGET.interpret.system&&prompt.scene.length<=BUDGET.interpret.scene&&prompt.turn.length<=BUDGET.interpret.turn,'prompt within existing budget');
+ok(prompt.system.length<=BUDGET.interpret.system&&prompt.scene.length<=BUDGET.interpret.scene&&prompt.turn.length<=BUDGET.interpret.turn,'interpret prompt within existing budget');
+const narrationPrompt=buildPrompt('narrate',{...ctx,resolution:{authored:'Nell no está aquí.'}});
+ok(narrationPrompt.system.length<=BUDGET.narrate.system&&narrationPrompt.scene.length<=BUDGET.narrate.scene&&narrationPrompt.turn.length<=BUDGET.narrate.turn,'narration prompt within existing budget');
 
 s=fresh();nell(s).met=true;at(s,16,50);s.history.focus='local:nell';
 s.lodging={placeId:'goldwind',siteId:'sentinel-docks',paidBits:8,startAt:s.time.elapsedMinutes,expiresAt:s.time.elapsedMinutes+1440,inside:true,guestId:'local:nell',invitedId:null};
