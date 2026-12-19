@@ -17,6 +17,14 @@ export function resolveCheck({attribute,trained=false,dc,mode="normal",rollD20})
   const modifier=attribute+(trained?2:0),total=die+modifier;
   return Object.freeze({dice:Object.freeze(dice),die,modifier,dc,mode,total,success:total>=dc,natural:die===1?"one":die===20?"twenty":null});
 }
+// Exact check probability from the server-owned total modifier. Nat 20 is not an automatic success.
+export function checkProbability(modifier, dc, mode = "normal") {
+  if (!Number.isInteger(modifier) || modifier < -1 || modifier > 5 || !DIFFICULTIES.includes(dc) || !["normal","advantage","disadvantage"].includes(mode)) throw new TypeError("Invalid check");
+  const wins=Math.max(0,Math.min(20,21+modifier-dc));
+  if(mode==="advantage")return (400-(20-wins)**2)/400;
+  if(mode==="disadvantage")return wins**2/400;
+  return wins/20;
+}
 export function secureD20(){
   const buffer=new Uint32Array(1);
   do{crypto.getRandomValues(buffer)}while(buffer[0]>=4294967280);

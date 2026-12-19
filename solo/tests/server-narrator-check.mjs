@@ -91,7 +91,7 @@ ok(res.record.rejected.length >= 10, `rejections recorded (${res.record.rejected
 ok(res.record.rejected.some(r => r.stage === 'interpret' && /not offered|not available/.test(r.why)), 'unavailable action recorded');
 
 // Harm needs a failed risky check that the narrator asked for, and stays within 2.
-const risky = { ...hostile, async interpret() { return { proposal: { affordance: null, intent: 'climb', check: { skill: 'athletics', dc: 22, stakes: 'harm' } }, usage: {} }; }, async narrate() { return { proposal: { narration: 'You fall.', proposals: [{ type: 'harm', amount: 2, condition: 'wounded' }, { type: 'harm', amount: 1 }] }, usage: {} }; } };
+const risky = { ...hostile, async interpret() { return { proposal: { affordance: null, intent: 'climb', check: { skill: 'athletics', dc: 19, stakes: 'harm' } }, usage: {} }; }, async narrate() { return { proposal: { narration: 'You fall.', proposals: [{ type: 'harm', amount: 2, condition: 'wounded' }, { type: 'harm', amount: 1 }] }, usage: {} }; } };
 const hr = await E.playTurn({ state: baseState(), action: { type: 'free', text: 'climb the mast' }, narrator: risky, dice: diceRoller([1, 1]) });
 ok(hr.state.health.current === hr.state.health.max - 2 && !hr.state.health.conditions.includes('wounded'), 'one harm of at most 2, no serious condition');
 

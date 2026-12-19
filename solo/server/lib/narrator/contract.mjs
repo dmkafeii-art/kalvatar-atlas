@@ -29,7 +29,11 @@ export function validateInterpretation(obj, ctx) {
     const c = obj.check, a = ctx.allowed;
     const mode = c?.mode ?? 'normal', stakes = c?.stakes ?? 'none';
     if (isObj(c) && a.skills.includes(c.skill) && a.dcs.includes(c.dc) && a.modes.includes(mode) && a.stakes.includes(stakes)) {
-      value.check = { skill: c.skill, dc: c.dc, mode, stakes, reason: typeof c.reason === 'string' ? cleanText(c.reason, LIMITS.reason) : '' };
+      const reason=typeof c.reason==='string'?cleanText(c.reason,LIMITS.reason):'';
+      // Non-normal modes need an explained fictional circumstance. The narrator assesses the scene;
+      // an unexplained bonus or penalty cannot silently change the odds.
+      if(mode!=='normal'&&!reason)errors.push('check mode needs a concrete reason; using normal');
+      value.check = { skill: c.skill, dc: c.dc, mode:mode!=='normal'&&!reason?'normal':mode, stakes, reason };
     } else errors.push('check outside the rules');
   }
   return { ok: true, value, errors };

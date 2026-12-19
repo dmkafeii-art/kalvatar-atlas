@@ -9,7 +9,7 @@ const counter = makeCounter(), ok = counter.assert;
 const ENV = { SOLO_USER_TURNS_PER_MINUTE: '1000', SOLO_USER_DAILY_TURNS: '1000' };
 const at = Date.parse('2026-12-14T15:00:00Z');
 
-// The mock, except that "leap" is a reckless jump: an impossible athletics check with harm at stake.
+// The mock, except that "leap" is a reckless jump: a barely reachable athletics check with harm at stake.
 const mock = createMockNarrator();
 const reckless = {
   id: 'reckless', live: false,
@@ -21,7 +21,7 @@ async function setup(deathMode, email) {
   const { db, service } = makeService({ env: ENV, narrator: reckless, now: () => at });
   const me = signIn(db, { email });
   const api = client(service, me.cookie);
-  const created = await api.post('/api/solo/saves', { requestId: rid(), character: { ...CHARACTER, deathMode }, startId: 'goldwind', language: 'en' });
+  const created = await api.post('/api/solo/saves', { requestId: rid(), character: { ...CHARACTER, attributes:{...CHARACTER.attributes,might:2,insight:0}, deathMode }, startId: 'goldwind', language: 'en' });
   const id = created.body.save.id;
   let version = 1;
   const play = async (action, turnId = rid('t'), expectedVersion = version) => {
@@ -30,7 +30,7 @@ async function setup(deathMode, email) {
     return r;
   };
   const row = () => db.sql.prepare('SELECT * FROM solo_saves WHERE id = ?').get(id);
-  const fall = async () => { let r; for (let i = 0; i < 12; i++) { r = await play({ type: 'free', text: 'I leap from the crane to the mast' }); if (r.body.view.status !== 'active') break; } return r; };
+  const fall = async () => { let r; for (let i = 0; i < 24; i++) { r = await play({ type: 'free', text: 'I leap from the crane to the mast' }); if (r.body.view.status !== 'active') break; } return r; };
   return { db, api, id, created, play, row, fall, get version() { return version; } };
 }
 
