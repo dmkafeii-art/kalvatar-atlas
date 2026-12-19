@@ -15824,6 +15824,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Delphine Lockwood never writes an order down, and has never once brought the wrong tea. Think about what else she never forgets.",
+      "es": "Delphine Lockwood nunca anota un pedido, y nunca se ha equivocado de té. Piensa en qué más no se le olvida."
+     },
+     "teller": {
+      "en": "a hostess of the Lacquered Cup",
+      "es": "una anfitriona de la Taza Lacada"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "She has never lost at her own tables. She has never played at them either.",
       "es": "Nunca ha perdido en sus propias mesas. Tampoco ha jugado nunca en ellas."
      },
@@ -15833,7 +15847,7 @@
      },
      "entry": "seraphine-vasseur",
      "category": "folk",
-     "ref": "seraphine-vasseur#/sections/3/paragraphs/0"
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -15847,13 +15861,13 @@
      },
      "entry": "seraphine-vasseur",
      "category": "folk",
-     "ref": "seraphine-vasseur#/sections/3/paragraphs/1"
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
      "text": {
-      "en": "She danced at the Velvet Anchor once, before she owned the street. Or she never did, and bought everyone who says so.",
-      "es": "Bailó en el Ancla de Terciopelo, antes de ser dueña de la calle. O nunca bailó, y compró a todos los que dicen que sí."
+      "en": "She danced at the Velvet Anchor once, before she owned it. Or she never did, and bought everyone who says so.",
+      "es": "Bailó en el Ancla de Terciopelo una vez, antes de ser su dueña. O nunca bailó, y compró a todos los que dicen que sí."
      },
      "teller": {
       "en": "a regular of the Seventh Bell",
@@ -15861,7 +15875,49 @@
      },
      "entry": "seraphine-vasseur",
      "category": "folk",
-     "ref": "seraphine-vasseur#/sections/3/paragraphs/2"
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She asked me one question at the door. I answered it, and I have been paying for the answer ever since.",
+      "es": "Me hizo una sola pregunta en la puerta. Se la contesté, y desde entonces estoy pagando la respuesta."
+     },
+     "teller": {
+      "en": "a Ship-Lord of the Armada",
+      "es": "un Señor de Barco de la Armada"
+     },
+     "entry": "delphine-lockwood",
+     "category": "folk",
+     "ref": "delphine-lockwood#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Delphine and the Hostess? Lovers, for years. Not only each other’s, either, and nobody in the Rose is foolish enough to say it twice.",
+      "es": "¿Delphine y la Anfitriona? Amantes, desde hace años. Y no solo la una de la otra, y nadie en la Rosa es tan tonto como para decirlo dos veces."
+     },
+     "teller": {
+      "en": "a doorman of the Velvet Anchor",
+      "es": "un portero del Ancla de Terciopelo"
+     },
+     "entry": "delphine-lockwood",
+     "category": "folk",
+     "ref": "delphine-lockwood#/sections/2/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The second pot at the Cup is free if Delphine pours it. Nobody has ever wanted it free.",
+      "es": "La segunda tetera en la Taza es gratis si la sirve Delphine. Nadie la ha querido nunca gratis."
+     },
+     "teller": {
+      "en": "a merchant captain of the Sovereign Harbor",
+      "es": "un capitán mercante del Puerto Soberano"
+     },
+     "entry": "delphine-lockwood",
+     "category": "folk",
+     "ref": "delphine-lockwood#/sections/2/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -27487,7 +27543,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 347,
+   "rumors": 351,
    "hooks": 140,
    "sea": 1,
    "contracts": 5,

@@ -62355,8 +62355,8 @@
    {
     "title": "Where to go",
     "list": [
-     "**The Lacquered Cup.** A tea house of black lacquer and paper screens, the quietest door on the street. The tea changes with every bell, and so does the company at the table. A pot costs 3 Tides. The price of the second pot is never written down.",
-     "**The Velvet Anchor.** The most popular inn in the Rose, and the first place every captain goes on a first night ashore. The common room is loud, the stage is louder, and the rooms upstairs have heavy doors that close without a sound.",
+     "**The Lacquered Cup.** A tea house of black lacquer and paper screens, the quietest door on the street, and the only one Seraphine Vasseur does not own: it belongs to Delphine Lockwood, who pours the first pot for every new guest herself. The tea changes with every bell, and so does the company at the table. A pot costs 3 Tides. The price of the second pot is never written down.",
+     "**The Velvet Anchor.** Seraphine Vasseur's own inn, the most popular in the Rose, and the first place every captain goes on a first night ashore. The common room is loud, the stage is louder, and the rooms upstairs have heavy doors that close without a sound.",
      "**The Seventh Bell.** The finest tavern in Goldwind, named for the bell it opens at. Admirals take the corner tables, merchant princes the booths, and the private rooms at the back are booked under names nobody uses in daylight.",
      "**The Turning Tide.** Seraphine Vasseur's casino at the head of the street, all mirrors and green felt. The wheel turns on a sandglass, the cards come from the Inkers' own presses, and the drinks are free for as long as you are losing."
     ]
@@ -62393,7 +62393,7 @@
    {
     "title": "Who runs the street",
     "paragraphs": [
-     "The Rose belongs, in every way that can be written down, to Seraphine Vasseur: half-elf, distiller, owner of the Turning Tide and of every lease on the street. Goldwind calls her the Hostess, and she has never once corrected anyone.",
+     "The Rose belongs, in every way that can be written down, to Seraphine Vasseur: half-elf, distiller, owner of the Velvet Anchor, the Turning Tide and every lease on the street. The one door she does not own is the Lacquered Cup, and its mistress, Delphine Lockwood, is the only person in the Rose who walks into the Turning Tide without being announced. Goldwind calls Seraphine the Hostess, and she has never once corrected anyone.",
      "The capital has two women who are said to know everything. One keeps the Hunters' Desk at the Goldwind Lodge. The other keeps the Rose. Emma Lindholm and Seraphine Vasseur have never been seen in the same room, and neither of them has ever said why."
     ]
    },
@@ -62418,13 +62418,14 @@
      "“Everything said upstairs in the Rose is heard twice: once by the person in the room, and once by the Hostess.” (a retired Armada purser)",
      "“The boats at the bottom of the street don't sing, and they don't take passengers.” (a boatman of the Canals)",
      "“Emma Lindholm's little book has a page on Seraphine Vasseur. Seraphine Vasseur's ledger has a whole chapter on Emma.” (a clerk of the Hunters' Desk)",
-     "“Half the Sword-Lieutenants in port owe the Turning Tide money. The other half owe it worse.” (a doorman of the Seventh Bell)"
+     "“Half the Sword-Lieutenants in port owe the Turning Tide money. The other half owe it worse.” (a doorman of the Seventh Bell)",
+     "“Delphine Lockwood never writes an order down, and has never once brought the wrong tea. Think about what else she never forgets.” (a hostess of the Lacquered Cup)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBCcmFtYmxlLioqIFRoZSBSb3NlIGlzIHRoZSBmcm9udCBvZiB0aGUgQnJhbWJsZSwgdGhlIHF1aWV0ZXN0IGNyaW1pbmFsIHJpbmcgaW4gR29sZHdpbmQsIGFuZCBTZXJhcGhpbmUgVmFzc2V1ciBpcyBpdHMgaGVhZC4gSXRzIHBlb3BsZSBjYWxsIHRoZW1zZWx2ZXMgdGhvcm5zLCBhbmQgbW9zdCBvZiB0aGVtIGhhdmUgbmV2ZXIgc2VlbiBoZXIgZ2l2ZSBhbiBvcmRlci4iXSwgImxpc3QiOiBbIioqVGhlIHF1aWV0IHJvb21zLioqIEJlaGluZCB0aGUgcGFuZWxzIG9mIHRoZSByb29tcyB1cHN0YWlycyBhdCB0aGUgVmVsdmV0IEFuY2hvciBhbmQgdGhlIExhY3F1ZXJlZCBDdXAsIHNvbWVvbmUgaXMgYWx3YXlzIGxpc3RlbmluZy4gV2hhdCBhbiBvZmZpY2VyIHNheXMgaW4gdGhlIGRhcmsgaXMgaW4gdGhlIEhvc3Rlc3PigJlzIGxlZGdlciBieSBtb3JuaW5nOiBwYXRyb2wgdGltZXMsIGNvbnZveSBkYXRlcywgdGhlIG5hbWUgb2YgYSBsb3Jk4oCZcyBvdGhlciBmYW1pbHkuIiwgIioqRGVidHMuKiogVGhlIFR1cm5pbmcgVGlkZSBuZXZlciBjb2xsZWN0cyBhIGxvc3MgaW4gY29pbiBpZiBpdCBjYW4gY29sbGVjdCBpdCBpbiBmYXZvcnM6IGEgY2FyZ28gbGVmdCBvZmYgYSBtYW5pZmVzdCwgYSBwYXRyb2wgdGhhdCBydW5zIGxhdGUsIGEgc2lnbmF0dXJlIG9uIHRoZSB3cm9uZyBwYXBlci4iLCAiKipUaGUgc2lsZW50IGJvYXRzLioqIFRoZSBib2F0cyBhdCB0aGUgYm90dG9tIG9mIHRoZSBzdHJlZXQgYXJlIGhlcnMsIGxpY2Vuc2VkIGFuZCB0YXhlZC4gQXQgbmlnaHQgdGhleSBjYXJyeSB3aGF0IGNhbm5vdCB1c2UgdGhlIGZyb250IGRvb3IgZG93biB0aHJvdWdoIHRoZSBDYW5hbHMgYW5kIG91dCBhdCB0aGUgV2F0ZXItR2F0ZSBvbiB0aGUgZmxvb2QuIiwgIioqR3JleSB3b3JrLioqIFRoZSBiYWNrIHJvb21zIG9mIHRoZSBTZXZlbnRoIEJlbGwgYXJlIHdoZXJlIHRoZSBCcmFtYmxlIGhpcmVzIEh1bnRlcnMgZm9yIGNvbnRyYWN0cyB0aGF0IG5ldmVyIHJlYWNoIHRoZSBCb2FyZC4gVGhleSBwYXkgZG91YmxlLiBFbW1hIExpbmRob2xtIGtub3dzLCBhbmQgY2Fubm90IHByb3ZlIGl0LiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBCcmFtYmxlLioqIFRoZSBSb3NlIGlzIHRoZSBmcm9udCBvZiB0aGUgQnJhbWJsZSwgdGhlIHF1aWV0ZXN0IGNyaW1pbmFsIHJpbmcgaW4gR29sZHdpbmQsIGFuZCBTZXJhcGhpbmUgVmFzc2V1ciBpcyBpdHMgaGVhZC4gSXRzIHBlb3BsZSBjYWxsIHRoZW1zZWx2ZXMgdGhvcm5zLCBhbmQgbW9zdCBvZiB0aGVtIGhhdmUgbmV2ZXIgc2VlbiBoZXIgZ2l2ZSBhbiBvcmRlci4iXSwgImxpc3QiOiBbIioqVGhlIHF1aWV0IHJvb21zLioqIEJlaGluZCB0aGUgcGFuZWxzIG9mIHRoZSByb29tcyB1cHN0YWlycyBhdCB0aGUgVmVsdmV0IEFuY2hvciBhbmQgdGhlIExhY3F1ZXJlZCBDdXAsIHNvbWVvbmUgaXMgYWx3YXlzIGxpc3RlbmluZy4gV2hhdCBhbiBvZmZpY2VyIHNheXMgaW4gdGhlIGRhcmsgaXMgaW4gdGhlIEhvc3Rlc3PigJlzIGxlZGdlciBieSBtb3JuaW5nOiBwYXRyb2wgdGltZXMsIGNvbnZveSBkYXRlcywgdGhlIG5hbWUgb2YgYSBsb3Jk4oCZcyBvdGhlciBmYW1pbHkuIiwgIioqRGVidHMuKiogVGhlIFR1cm5pbmcgVGlkZSBuZXZlciBjb2xsZWN0cyBhIGxvc3MgaW4gY29pbiBpZiBpdCBjYW4gY29sbGVjdCBpdCBpbiBmYXZvcnM6IGEgY2FyZ28gbGVmdCBvZmYgYSBtYW5pZmVzdCwgYSBwYXRyb2wgdGhhdCBydW5zIGxhdGUsIGEgc2lnbmF0dXJlIG9uIHRoZSB3cm9uZyBwYXBlci4iLCAiKipUaGUgc2lsZW50IGJvYXRzLioqIFRoZSBib2F0cyBhdCB0aGUgYm90dG9tIG9mIHRoZSBzdHJlZXQgYXJlIGhlcnMsIGxpY2Vuc2VkIGFuZCB0YXhlZC4gQXQgbmlnaHQgdGhleSBjYXJyeSB3aGF0IGNhbm5vdCB1c2UgdGhlIGZyb250IGRvb3IgZG93biB0aHJvdWdoIHRoZSBDYW5hbHMgYW5kIG91dCBhdCB0aGUgV2F0ZXItR2F0ZSBvbiB0aGUgZmxvb2QuIiwgIioqR3JleSB3b3JrLioqIFRoZSBiYWNrIHJvb21zIG9mIHRoZSBTZXZlbnRoIEJlbGwgYXJlIHdoZXJlIHRoZSBCcmFtYmxlIGhpcmVzIEh1bnRlcnMgZm9yIGNvbnRyYWN0cyB0aGF0IG5ldmVyIHJlYWNoIHRoZSBCb2FyZC4gVGhleSBwYXkgZG91YmxlLiBFbW1hIExpbmRob2xtIGtub3dzLCBhbmQgY2Fubm90IHByb3ZlIGl0LiIsICIqKlRoZSBHYXJkZW5lci4qKiBUaGUgcXVpZXQgcm9vbXMgYW5zd2VyIHRvIERlbHBoaW5lIExvY2t3b29kLCB0aGUgQnJhbWJsZeKAmXMgc3B5bWFzdGVyLiBUaGUgbGlzdGVuZXJzIHJlcG9ydCB0byBoZXIsIHRoZSBsZWRnZXIgaXMgd3JpdHRlbiBmcm9tIHdoYXQgc2hlIGJyaW5ncywgYW5kIHNoZSBkZWNpZGVzIHdoaWNoIHRob3JucyBnZXQgcHJ1bmVkLiBTaGUgYW5kIFNlcmFwaGluZSBhcmUgbG92ZXJzLCBhbmQgbmVpdGhlciBoYXMgZXZlciBhc2tlZCB0aGUgb3RoZXIgdG8gYmUgdGhlIG9ubHkgb25lLiJdfQ=="
    }
   ],
   "related": [
@@ -62433,7 +62434,8 @@
    "the-canals",
    "seraphine-vasseur",
    "emma-lindholm",
-   "vice-and-the-black-market"
+   "vice-and-the-black-market",
+   "delphine-lockwood"
   ],
   "aliases": [
    "Rose District",
@@ -62456,7 +62458,7 @@
   "category": "folk",
   "region": "Central Heartland",
   "subtitle": "The Hostess of the Rose",
-  "summary": "Half-elf, distiller and casino owner, and the woman half the captains in Goldwind owe something to. Seraphine Vasseur owns the Turning Tide, the Vasseur distilleries and every lease in the Rose District, and keeps all of it within the law. That is the part of her the city is allowed to see.",
+  "summary": "Half-elf, distiller and casino owner, and the woman half the captains in Goldwind owe something to. Seraphine Vasseur owns the Velvet Anchor, the Turning Tide, the Vasseur distilleries and every lease in the Rose District, and keeps all of it within the law. That is the part of her the city is allowed to see.",
   "epigraph": {
    "quote": "Everyone pays, Lieutenant. I only choose the currency.",
    "by": "Seraphine Vasseur, at the Turning Tide"
@@ -62472,7 +62474,7 @@
    ],
    [
     "Owns",
-    "the Turning Tide, the Vasseur distilleries, every lease in the Rose District"
+    "the Velvet Anchor, the Turning Tide, the Vasseur distilleries, every lease in the Rose District"
    ],
    [
     "Public face",
@@ -62502,6 +62504,7 @@
     ],
     "list": [
      "**The Turning Tide,** her casino at the head of the Rose.",
+     "**The Velvet Anchor,** the most popular inn in the Rose, where she keeps a corner table and has never been seen to sit at it.",
      "**The Vasseur distilleries** in the Heartland hills, makers of Vasseur Rose, the pale pink gin poured in every good house in the capital.",
      "**The leases.** Every door on the street pays rent to her, and every one of them pays on time.",
      "**The canal boats** at the bottom of the street: licensed, taxed, and keeping the cleanest books in the Canals."
@@ -62515,21 +62518,29 @@
     ]
    },
    {
+    "title": "Delphine Lockwood",
+    "paragraphs": [
+     "The only door in the Rose that pays her no rent is the Lacquered Cup. It belongs to Delphine Lockwood, a human woman with a tea house, a long memory and the one standing invitation in Goldwind that Seraphine Vasseur has never revoked. Delphine walks into the Turning Tide unannounced, sits where she likes, and leaves when she likes.",
+     "What the two of them are to each other is the Rose’s favorite subject. Neither of them has ever given it a straight answer, and both of them seem to enjoy that."
+    ]
+   },
+   {
     "title": "Rumors",
     "paragraphs": [
      "“She has never lost at her own tables. She has never played at them either.” (a croupier of the Turning Tide)",
      "“The watch never comes up the Rose. Ask why, and every doorman on the street gives you the same answer: there is never any trouble.” (a sergeant of the city watch)",
-     "“She danced at the Velvet Anchor once, before she owned the street. Or she never did, and bought everyone who says so.” (a regular of the Seventh Bell)"
+     "“She danced at the Velvet Anchor once, before she owned it. Or she never did, and bought everyone who says so.” (a regular of the Seventh Bell)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBoZWFkIG9mIHRoZSBCcmFtYmxlLioqIFNlcmFwaGluZSBWYXNzZXVyIHJ1bnMgdGhlIEJyYW1ibGUsIHRoZSBjcmltaW5hbCByaW5nIGJlaGluZCB0aGUgUm9zZSBEaXN0cmljdC4gSGVyIGxlZ2FsIGJ1c2luZXNzZXMgYXJlIHJlYWwgYW5kIHRoZXkgbWFrZSBtb25leS4gVGhleSBhcmUgYWxzbyBpdHMgbGF1bmRyeSwgaXRzIHdhcmVob3VzZSBhbmQgaXRzIGFsaWJpLiJdLCAibGlzdCI6IFsiKipXaGF0IHNoZSBiZWxpZXZlcy4qKiBUaGF0IG9yZGVyIGlzIGNoZWFwZXIgdGhhbiB2aW9sZW5jZSwgYW5kIHRoYXQgR29sZHdpbmQgcnVucyBiZXR0ZXIgb24gd2hhdCBzaGUga25vd3MgdGhhbiBvbiB3aGF0IHRoZSBDb3VuY2lsIGRlY3JlZXMuIE5vYm9keSBpcyBodXJ0IGluIGhlciBob3VzZXMuIEFueWJvZHkgd2hvIGh1cnRzIHNvbWVvbmUgdGhlcmUgaXMgbmV2ZXIgc2VlbiBhZ2Fpbi4iLCAiKipUaGUgbGVkZ2VyLioqIFNoZSBrZWVwcyB0aGUgUm9zZeKAmXMgbGVkZ2VyIGluIGhlciBvd24gaGFuZCwgaW4gYSBjaXBoZXIgb25seSBzaGUgY2FuIHJlYWQuIEl0IGhvbGRzIG1vcmUgb2YgdGhlIEFybWFkYeKAmXMgc2VjcmV0cyB0aGFuIHRoZSBBcm1hZGEga2VlcHMgb24gcGFwZXIuIiwgIioqSGVyIGxpbmUuKiogU2hlIHdpbGwgbm90IHNlbGwgR29sZHdpbmQgdG8gdGhlIEtvaHIgSW1wZXJpdW0gYXQgYW55IHByaWNlLiBJdHMgYWdlbnRzIGhhdmUgY29tZSB0byB0aGUgUm9zZSB0aHJlZSB0aW1lcyB3aXRoIG1vcmUgZ29sZCB0aGFuIGFueW9uZSBpbiB0aGUgaXNsYW5kcyBjb3VsZCBvZmZlciwgYW5kIHRocmVlIHRpbWVzIHRoZXkgbGVmdCBieSB0aGUgc2lsZW50IGJvYXRzIGFuZCBuZXZlciBhcnJpdmVkIGFueXdoZXJlLiBFYWNoIHJlZnVzYWwgY29zdCBoZXIgYSBmb3J0dW5lLiIsICIqKkVtbWEuKiogU2hlIHdhbnRzIEVtbWEgTGluZGhvbG3igJlzIGxpdHRsZSBib29rIG1vcmUgdGhhbiBhbnl0aGluZyBzaGUgZG9lcyBub3QgYWxyZWFkeSBvd24uIFNoZSBoYXMgdHJpZWQgdGhyZWUgdGltZXMgdG8gYnV5IEVtbWEgaGVyc2VsZjogb25jZSB3aXRoIG1vbmV5LCBvbmNlIHdpdGggYSBzZWNyZXQgYWJvdXQgSG91c2UgQWxkZXJtZXJlLCBvbmNlIHdpdGggYSB3YXJuaW5nLiBFbW1hIHJlZnVzZWQgYWxsIHRocmVlLCBhbmQgd3JvdGUgZWFjaCBvbmUgZG93bi4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBoZWFkIG9mIHRoZSBCcmFtYmxlLioqIFNlcmFwaGluZSBWYXNzZXVyIHJ1bnMgdGhlIEJyYW1ibGUsIHRoZSBjcmltaW5hbCByaW5nIGJlaGluZCB0aGUgUm9zZSBEaXN0cmljdC4gSGVyIGxlZ2FsIGJ1c2luZXNzZXMgYXJlIHJlYWwgYW5kIHRoZXkgbWFrZSBtb25leS4gVGhleSBhcmUgYWxzbyBpdHMgbGF1bmRyeSwgaXRzIHdhcmVob3VzZSBhbmQgaXRzIGFsaWJpLiJdLCAibGlzdCI6IFsiKipXaGF0IHNoZSBiZWxpZXZlcy4qKiBUaGF0IG9yZGVyIGlzIGNoZWFwZXIgdGhhbiB2aW9sZW5jZSwgYW5kIHRoYXQgR29sZHdpbmQgcnVucyBiZXR0ZXIgb24gd2hhdCBzaGUga25vd3MgdGhhbiBvbiB3aGF0IHRoZSBDb3VuY2lsIGRlY3JlZXMuIE5vYm9keSBpcyBodXJ0IGluIGhlciBob3VzZXMuIEFueWJvZHkgd2hvIGh1cnRzIHNvbWVvbmUgdGhlcmUgaXMgbmV2ZXIgc2VlbiBhZ2Fpbi4iLCAiKipUaGUgbGVkZ2VyLioqIFNoZSBrZWVwcyB0aGUgUm9zZeKAmXMgbGVkZ2VyIGluIGhlciBvd24gaGFuZCwgaW4gYSBjaXBoZXIgb25seSBzaGUgY2FuIHJlYWQuIEl0IGhvbGRzIG1vcmUgb2YgdGhlIEFybWFkYeKAmXMgc2VjcmV0cyB0aGFuIHRoZSBBcm1hZGEga2VlcHMgb24gcGFwZXIuIiwgIioqSGVyIGxpbmUuKiogU2hlIHdpbGwgbm90IHNlbGwgR29sZHdpbmQgdG8gdGhlIEtvaHIgSW1wZXJpdW0gYXQgYW55IHByaWNlLiBJdHMgYWdlbnRzIGhhdmUgY29tZSB0byB0aGUgUm9zZSB0aHJlZSB0aW1lcyB3aXRoIG1vcmUgZ29sZCB0aGFuIGFueW9uZSBpbiB0aGUgaXNsYW5kcyBjb3VsZCBvZmZlciwgYW5kIHRocmVlIHRpbWVzIHRoZXkgbGVmdCBieSB0aGUgc2lsZW50IGJvYXRzIGFuZCBuZXZlciBhcnJpdmVkIGFueXdoZXJlLiBFYWNoIHJlZnVzYWwgY29zdCBoZXIgYSBmb3J0dW5lLiIsICIqKkVtbWEuKiogU2hlIHdhbnRzIEVtbWEgTGluZGhvbG3igJlzIGxpdHRsZSBib29rIG1vcmUgdGhhbiBhbnl0aGluZyBzaGUgZG9lcyBub3QgYWxyZWFkeSBvd24uIFNoZSBoYXMgdHJpZWQgdGhyZWUgdGltZXMgdG8gYnV5IEVtbWEgaGVyc2VsZjogb25jZSB3aXRoIG1vbmV5LCBvbmNlIHdpdGggYSBzZWNyZXQgYWJvdXQgSG91c2UgQWxkZXJtZXJlLCBvbmNlIHdpdGggYSB3YXJuaW5nLiBFbW1hIHJlZnVzZWQgYWxsIHRocmVlLCBhbmQgd3JvdGUgZWFjaCBvbmUgZG93bi4iLCAiKipEZWxwaGluZS4qKiBIZXIgc3B5bWFzdGVyLCBhbmQgaGVyIGxvdmVyIGZvciB5ZWFycywgdGhvdWdoIG5vdCBleGNsdXNpdmVseTogbmVpdGhlciBoYXMgZXZlciBhc2tlZCB0aGUgb3RoZXIgdG8gYmUgdGhlIG9ubHkgb25lLiBEZWxwaGluZSBpcyB0aGUgb25lIHBlcnNvbiB3aG9zZSBsb3lhbHR5IFNlcmFwaGluZSBoYXMgbmV2ZXIgdGVzdGVkLiBJbiBHb2xkd2luZCB0aGF0IGlzIGVpdGhlciB0aGUgZGVlcGVzdCB0cnVzdCB0aGVyZSBpcyBvciB0aGUgYmlnZ2VzdCBtaXN0YWtlLiJdfQ=="
    }
   ],
   "related": [
    "rose-district",
+   "delphine-lockwood",
    "emma-lindholm",
    "goldwind",
    "the-commons",
@@ -62542,6 +62553,84 @@
    "the Hostess",
    "Madame Vasseur"
   ],
+  "illustration": null,
+  "source": "Kafeii · character canon",
+  "translations": {
+   "es": "complete"
+  },
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  }
+ },
+ {
+  "id": "delphine-lockwood",
+  "title": "Delphine Lockwood",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The mistress of the Lacquered Cup",
+  "summary": "Human, owner of the Lacquered Cup, the quietest tea house in the Rose District, and the only person in the Rose who walks into the Turning Tide unannounced. She pours the first pot for every new guest herself, and she never forgets a face.",
+  "epigraph": {
+   "quote": "Sugar, Captain? No? Then tell me what is bitter.",
+   "by": "Delphine Lockwood, at the Lacquered Cup"
+  },
+  "facts": [
+   [
+    "People",
+    "Human"
+   ],
+   [
+    "Keeps",
+    "the Lacquered Cup, in the Rose District"
+   ],
+   [
+    "Known for",
+    "pouring the first pot herself, and never writing anything down"
+   ],
+   [
+    "Close to",
+    "Seraphine Vasseur"
+   ],
+   [
+    "Looks",
+    "black hair cut at the jaw, grey eyes, high collars of black silk"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "The Lacquered Cup",
+    "paragraphs": [
+     "Every new guest of the Lacquered Cup is met at the screen by Delphine Lockwood, who seats them, asks one question, and pours the first pot with her own hands. The question is never about tea. By the time the pot is empty she knows what ship they came in on, what they owe and to whom, and what they came up the hill to forget.",
+     "She never writes an order down, and has never once brought the wrong tea. The hostesses of the Cup are hers, chosen by her and taught by her, and they are the best-mannered company in Goldwind."
+    ]
+   },
+   {
+    "title": "Seraphine Vasseur",
+    "paragraphs": [
+     "The Lacquered Cup is the only door in the Rose that pays the Hostess no rent, and Delphine is the only person on the street who calls her Seraphine to her face. The Rose has opinions about what that means. Delphine pours them tea and lets them talk."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“She asked me one question at the door. I answered it, and I have been paying for the answer ever since.” (a Ship-Lord of the Armada)",
+     "“Delphine and the Hostess? Lovers, for years. Not only each other’s, either, and nobody in the Rose is foolish enough to say it twice.” (a doorman of the Velvet Anchor)",
+     "“The second pot at the Cup is free if Delphine pours it. Nobody has ever wanted it free.” (a merchant captain of the Sovereign Harbor)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSBHYXJkZW5lci4qKiBEZWxwaGluZSBMb2Nrd29vZCBpcyB0aGUgQnJhbWJsZeKAmXMgc3B5bWFzdGVyLiBUaGUgcXVpZXQgcm9vbXMgb2YgdGhlIFZlbHZldCBBbmNob3IgYW5kIHRoZSBMYWNxdWVyZWQgQ3VwIGFuc3dlciB0byBoZXIsIGFuZCBzbyBkbyB0aGUgaG9zdGVzc2VzIHdobyBsaXN0ZW4gaW4gdGhlbS4iXSwgImxpc3QiOiBbIioqTm90aGluZyBvbiBwYXBlci4qKiBTaGUga2VlcHMgZXZlcnl0aGluZyBpbiBoZXIgaGVhZCwgYW5kIHBhc3NlcyBpdCB0byBTZXJhcGhpbmUgYWxvbmUsIGJ5IG1vdXRoLiBUaGUgSG9zdGVzc+KAmXMgbGVkZ2VyIGlzIHdyaXR0ZW4gZnJvbSB3aGF0IERlbHBoaW5lIHRlbGxzIGhlcjsgRGVscGhpbmUgaGFzIG5ldmVyIHJlYWQgaXQsIGFuZCBoYXMgbmV2ZXIgbmVlZGVkIHRvLiIsICIqKlBydW5pbmcuKiogV2hlbiBhIHRob3JuIHRhbGtzLCBEZWxwaGluZSBkZWNpZGVzIHdoYXQgaGFwcGVucyBuZXh0LiBNb3N0IGFyZSBwdXQgb24gYSBtZXJjaGFudCBzaGlwIHdpdGggYSBmdWxsIHB1cnNlIGFuZCBhIG5ldyBuYW1lLiBTb21lIGFyZSBub3QuIiwgIioqU2VyYXBoaW5lLioqIFRoZXkgYXJlIGxvdmVycywgYW5kIGhhdmUgYmVlbiBmb3IgeWVhcnMsIHRob3VnaCBub3QgZXhjbHVzaXZlbHk6IG5laXRoZXIgaGFzIGV2ZXIgYXNrZWQgdGhlIG90aGVyIHRvIGJlIHRoZSBvbmx5IG9uZSwgYW5kIGJvdGggb2YgdGhlbSB0YWtlIG90aGVyIGNvbXBhbnkgd2hlbiB0aGV5IHBsZWFzZS4gV2hhdCBob2xkcyB0aGVtIGlzIG5vdCBhIHByb21pc2UuIEl0IGlzIHRoYXQgZWFjaCBpcyB0aGUgb25seSBwZXJzb24gdGhlIG90aGVyIGhhcyBuZXZlciBsaWVkIHRvLiJdfQ=="
+   }
+  ],
+  "related": [
+   "seraphine-vasseur",
+   "rose-district",
+   "goldwind",
+   "the-commons"
+  ],
+  "aliases": [],
   "illustration": null,
   "source": "Kafeii · character canon",
   "translations": {
