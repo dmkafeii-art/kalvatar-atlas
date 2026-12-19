@@ -59,6 +59,7 @@ const FORMATS = {
       measured: Number.isInteger(body?.usage?.prompt_tokens) && Number.isInteger(body?.usage?.completion_tokens),
       outputTokens: body?.usage?.completion_tokens || 0,
       stop: body?.choices?.[0]?.finish_reason || null,
+      refused: Boolean(body?.choices?.[0]?.message?.refusal),
     }),
   },
 };
@@ -133,6 +134,8 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
         if(plan.reasoningEffort&&pricing.cacheWriteInputPerMTok!=null&&out.cacheWriteTokens==null)usage.estimated=true;
         usages.push(usage);
       }
+      // A provider boundary is not malformed JSON. Do not send a repair/retry around a refusal.
+      if(out.refused||out.stop==='content_filter'||out.stop==='refusal')throw Object.assign(new NarratorError('narrator_boundary'),{usages});
       const proposal = extractJSON(out.text);
       if (proposal) {
         if(kind==='narrate'&&clearlyWrongLanguage(proposal,ctx.language)){repair='language';continue}

@@ -51,6 +51,7 @@ jobs:
           npx --yes wrangler@4.92.0 dev --local --config "$config" --persist-to "$data" \
             --ip 127.0.0.1 --port 8788 --inspector-port 0 \
             --var SOLO_DEV_USER:dev@example.test \
+            --var SOLO_OWNER_EMAIL:dev@example.test \
             --var SOLO_USER_TURNS_PER_MINUTE:1000 \
             --var SOLO_USER_DAILY_TURNS:1000 >"$log" 2>&1 &
           worker_pid=$!
