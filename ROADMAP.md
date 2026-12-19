@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (18 Dec, owner approved):** living conversation pass: bounded persistent witnessed memory, contextual pacing and NPC initiative; regression scenarios synthetic only. Branch `nova/solo-living-conversation`. Flare owns typed-action and state invariants; coordinate #82/#89/#92 before merge. No existing save or production change.
+- **Ready for review — Nova (18 Dec, 35 isolated checks passed; CI pending):** living conversation pass: bounded persistent witnessed memory, contextual pacing and NPC initiative; regression scenarios synthetic only. Branch `nova/solo-living-conversation`. Flare owns typed-action and state invariants; coordinate #82/#89/#92 before merge. No existing save or production change.
 
 - **Ready for review — Nova (owner approved 18 Dec):** remove the solo RPG daily turn ceiling and its player-facing meter; retain per-minute abuse protection and all monetary budgets. Branch `nova/solo-remove-daily-turn-cap`.
 
