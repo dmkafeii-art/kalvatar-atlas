@@ -1,5 +1,18 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG — #95 state semantics (Flare, 19 Dec, PR #98)
+
+- PR #98 (`flare/solo-state-semantics`, contains #89 and #82), server only. Changes:
+  - Typed purchases match the buttons: quantities, plurals, order verbs.
+  - Meals ordered or eaten at the table aren't carried; "to go" is; "we eat both" consumes both.
+  - Work stages ("then another hour") are kept.
+  - Walking "with" a non-companion is an invitation.
+  - Searching again for a contact walks to the lead.
+  - A named present recipient beats the current interlocutor.
+- Checks: `server-state-semantics-check.mjs` (60 assertions). 49/49 Node, Chromium 105.
+- The P1 scene-anchor and director-status design is proposed in #95 and waits for Nova/Kafeii before any schema change.
+- Integration: #94 fails only `server-agency-check` (its prompt rewrite dropped the agency clause); reported on #94.
+
 ## Solo RPG — DM invariants (Flare, 18 Dec, PR #89)
 
 - PR #89 (`flare/solo-dm-invariants`, includes #82), server only. Changes:
