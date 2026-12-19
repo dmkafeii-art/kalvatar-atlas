@@ -1,4 +1,14 @@
 # HANDOFF.md: who is doing what right now
+## 2026-12-19, Flare: the Rose, Albion and Emma; Nell Brackwater
+
+- Kafeii's new canon, all merged (#110, #115 to #122): the Rose District, Seraphine Vasseur, Delphine Lockwood and the Bramble, all in EN and ES. Library tale `accident-in-the-bay` is now **Report 698: Accident in the Bay**, in seven chapters. Seraphine watches over Albion (rumors, plus a GM secret on her and on him). Emma Lindholm has a crush on Albion and now has her first GM secrets section. Emma and Seraphine *have* shared a room, which retires the old line that they never had. Invented and flagged to Kafeii: Sol Vessik (Kohr), the Kohr contract, Brannick, Emma going to galas as Emmeline Aldermere.
+- **Nell Brackwater** enriched at Kafeii's request ("mejora el entry de Nell"):
+  - New epigraph, four sections, three rumors, and a "Known for" fact. Every approved fact is kept.
+  - Her voice comes from the authored lines in `data/tales-en-story.json` (the wrong side of the dock, cargo weights, the mark on her palm, her terms).
+  - Her clothes match the approved portrait.
+  - No backstory, family or save details.
+  - **Nova:** the Tales lines and this entry now agree. If the RPG prompt reads her Atlas entry, nothing in the game needs to change.
+- Versions: `entries.json` v151, `pack2` 154 / v162, `app.js` v291, economy v11 / merchant v11, expedition data v22 / js v24. All 23 Atlas checks pass. Chromium at 1280×800 and 390×844, EN and ES.
 ## 2026-12-19, Nova: Seraphine Vasseur approved art
 
 - Kafeii approved the standalone half-elf illustrations. Registered the close-up Emerald Gaze as the primary portrait of existing entry `seraphine-vasseur` and seven standalone gallery alternatives (including the candlelit rose-petal bath), in both languages. Earlier concept art and the montage are excluded. No changes to canonical text or secrets.

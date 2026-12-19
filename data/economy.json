@@ -21446,6 +21446,21 @@
     ]
    ],
    "ref": "scrollwrights-guild#/facts/5"
+  },
+  {
+   "entry": "nell-brackwater",
+   "kind": "documented",
+   "text": {
+    "en": "The docks pay a porter four or five Bits a day.",
+    "es": "Los muelles le pagan a un cargador cuatro o cinco Olas al día."
+   },
+   "bits": [
+    [
+     4,
+     5
+    ]
+   ],
+   "ref": "nell-brackwater#/sections/0/paragraphs/2"
   }
  ],
  "pay": [
@@ -25002,6 +25017,22 @@
    ],
    "ref": "scrollwrights-guild#/facts/5",
    "period": null
+  },
+  {
+   "entry": "nell-brackwater",
+   "kind": "documented",
+   "text": {
+    "en": "The docks pay a porter four or five Bits a day.",
+    "es": "Los muelles le pagan a un cargador cuatro o cinco Olas al día."
+   },
+   "bits": [
+    [
+     4,
+     5
+    ]
+   ],
+   "ref": "nell-brackwater#/sections/0/paragraphs/2",
+   "period": "day"
   }
  ],
  "fees": [

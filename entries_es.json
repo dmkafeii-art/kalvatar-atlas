@@ -61564,19 +61564,44 @@
  "nell-brackwater": {
   "title": "Nell Brackwater",
   "subtitle": "Una estibadora con la mirada puesta en el horizonte",
-  "summary": "Joven estibadora de los Muelles del Centinela de Ventoro, Nell Brackwater es fuerte, ingeniosa y ansía conocer las islas más allá del puerto donde se gana la vida.",
+  "summary": "Joven estibadora de los Muelles del Centinela de Ventoro, fuerte, ingeniosa y de lengua rápida, que sabe lo que pesa un cargamento antes de que su capitán mienta sobre él. Nell Brackwater lleva toda su vida de trabajo viendo barcos salir más allá del Centinela, y piensa subirse a uno.",
   "sections": [
    {
-    "title": "Bajo el Centinela",
+    "title": "El lado equivocado del muelle",
     "paragraphs": [
-     "Nell Brackwater se gana la vida entre los cabos, la madera y la mercancía de los Muelles del Centinela. Tiene la complexión robusta de una mujer habituada al trabajo duro y la confianza de quien conoce bien su oficio.",
-     "El cabello castaño, las pecas y una sonrisa traviesa la distinguen entre la multitud. Viste ropa práctica, tiene un humor agudo y rara vez resulta aburrida su compañía."
+     "Nell Brackwater nunca ha salido de Ventoro.",
+     "Ha pasado toda su vida de trabajo en los Muelles del Centinela, bajo la menor de las dos luces de la boca del golfo, donde los astilleros y las casas de correo se amontonan al pie de la torre gris del viejo Amos Tarr. Desde allí ha visto salir más allá del Centinela más barcos de los que la mayoría de los capitanes llegarán a mandar nunca. Cada uno iba a algún lugar donde ella no ha estado.",
+     "Los muelles le pagan a un cargador cuatro o cinco Olas al día. Es dinero honrado, y llega exactamente hasta el final del muelle."
+    ]
+   },
+   {
+    "title": "Lo que el capitán dice que pesa",
+    "paragraphs": [
+     "El trabajo es cabos, madera y mercancía, y lo hace bien. Tiene la complexión robusta y atlética de una mujer que carga la mercancía ajena desde que tuvo edad para que le pagaran por hacerlo, y la confianza tranquila de quien conoce su oficio. Puede echarse al hombro una caja por la que dos cargadores todavía discuten, soltar un cable que ha vencido a un par de marineros y decirte, antes de que el capitán abra la boca, que está a punto de mentir sobre lo que pesa su cargamento.",
+     "Ha visto zarpar más allá del Centinela a gente que no distinguía la proa de la popa, mientras ella se quedaba en tierra subiéndoles los baúles a bordo."
+    ]
+   },
+   {
+    "title": "Compañía",
+    "paragraphs": [
+     "El cabello castaño, las pecas y una sonrisa traviesa la distinguen entre cualquier multitud del muelle. Su ropa es para trabajar, no para que la miren: mangas arremangadas, un delantal de cuero gastado y un rollo de cuerda siempre al alcance de la mano. Su humor es rápido y agudo sin ser cruel. Cuando un desconocido se detiene a ayudarla con una caja atascada y se lleva un golpe, ella se ríe, sin malicia, le da las gracias y le dice que la próxima vez procure llevarse la mano entera.",
+     "Cuando de verdad escucha, se sienta en el primer borde seco que encuentra, con las piernas colgando y la barbilla apoyada en el puño, haciendo girar un trozo de cuerda entre los dedos. Cuando piensa, se frota una vieja marca en la palma de la mano. Rara vez resulta aburrida su compañía, y nada le gusta más que una conversación que nadie interrumpe a gritos para que vaya a mover una caja."
     ]
    },
    {
     "title": "Otras costas",
     "paragraphs": [
-     "Los barcos llegan a los muelles y parten rumbo a islas que Nell todavía no conoce. Quiere ver más de un puerto. Por ahora, hay mercancía que mover bajo el Centinela, pero su curiosidad va mucho más allá de Ventoro."
+     "A Nell no le molesta el trabajo duro. Lo que le molesta es la idea de pasarse la vida entera mirando el mundo desde el mismo muelle. Quiere conocer más de un puerto, y debajo de ese deseo hay una pregunta que no ha dicho en voz alta muchas veces: si sirve para algo además de levantar cosas pesadas.",
+     "Sus planes son modestos, y se ríe de lo modestos que suenan. Primero un puerto cercano. Aprender a viajar sin quedarse sin dinero ni sin un lugar donde dormir. Después, ya verá. Creció pensando que una aventura empezaba con algo grandioso, una espada, una tormenta, un mapa robado a alguien importante. Ha empezado a sospechar que empieza cuando encuentras a alguien que no se marcha al primer problema.",
+     "Aun así, tiene sus condiciones. Nadie paga una cena con buenas intenciones, y prefiere que le paguen lo justo a que la halaguen. En los muelles todo el mundo promete cosas, así que se fija en quién cumple su palabra. No piensa pedir permiso cada vez que decida adónde ir, y no piensa convertirse en una cifra en las cuentas de nadie. Si zarpa con alguien, será porque les conviene a los dos."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Pregúntale a Nell cuánto pesa una caja antes de firmar por ella. Te lo dirá, y después te dirá cuánto dijo el capitán que pesaba.” (un factor de los Muelles del Centinela)",
+     "“Cada vez que un barco pasa el Centinela, Nell Brackwater deja el trabajo para verlo irse. El capataz le descuenta la paga por eso. Ella lo mira igual.” (un capataz de los Muelles del Centinela)",
+     "“Conoce cada bandera que pasa frente a la luz y el puerto del que viene. Pregúntale por cualquiera de esos puertos y te pedirá que se lo cuentes tú primero.” (un escribiente de las casas de correo del Centinela)"
     ]
    }
   ],
@@ -61590,6 +61615,10 @@
     "Muelles del Centinela, Ventoro"
    ],
    [
+    "Conocida por",
+    "Saber lo que pesa un cargamento antes de que su capitán mienta sobre él"
+   ],
+   [
     "Aspiración",
     "Conocer más islas"
    ],
@@ -61597,6 +61626,10 @@
     "Aspecto",
     "Cabello castaño, pecas, complexión atlética"
    ]
-  ]
+  ],
+  "epigraph": {
+   "quote": "Llevo mucho tiempo viendo partir barcos desde el lado equivocado del muelle.",
+   "by": "Nell Brackwater, en los Muelles del Centinela"
+  }
  }
 }
