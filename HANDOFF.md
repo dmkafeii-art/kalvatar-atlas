@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-18, Flare: old entries, batch 1 (the Hunters)
+
+- Kafeii asked for the old entries to be audited and improved. Rewrote The Great Hunter Crews, The Sigil, The Trials of Ascension and The Iron, filled out the Lodge in Hunter's Citadel, and fixed three slips: "Scout branch" in Lodge Hound (now Pathfinder), the rank section of The Hunters, and "University of Goldwind" in Eliol. EN and ES move together; nothing new was invented except two rulings Kafeii recorded (Trials in several ports on the same days, the iron moving from Sigil to Sigil), flagged for his approval.
+- Four questions for Kafeii and the next four batches (about 45 entries) are in `audits/OLD-ENTRIES-AUDIT-2026-12-18.md`. The biggest: bells still count in Orsals while posted contracts pay in Anchors.
+- Share pages regenerated, world data rebuilt (only the lodge hound's branch name and two iron price references moved), cache bumps (`entries.json` v140, `pack2` 143, `app.js` 279, economy v8). All 22 Atlas checks pass; Chromium at 1280×800 and 390×844, EN and ES, on the changed entries plus Kalvatar and Goldwind: no console errors, missing images or horizontal scroll.
+
 ## 2026-12-18, Nova: Ranking recalibration
 
 - Kafeii approved rebalancing without changing the Thirty's positions or companies. A Hunter counts one quarter of their gross share in Anchors multiplied by the client's mark, with a deduction for abandoned contracts. Named requests earn 1, plus 5 for completion; all public recognition together is capped at net finished work. Emma: 21 contracts, 840 Anchors total, 40 average, weighted mark 4.8, finished work 1,008, public recognition 2,625 before the Line, Tally 2,016. All ranks fixed. Other published totals recalibrated monotonically from the old totals at 2,016/6,498 and rounded (even totals for those on the Line); no invented individual contract ledgers. Carry these revisions into any library rebuild.

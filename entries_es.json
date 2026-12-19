@@ -4132,7 +4132,7 @@
    {
     "title": "Del Bronce al Platino",
     "paragraphs": [
-     "El Bronce es el primer metal, y se prende después de las Pruebas de Ascensión y el Juramento. Los Cazadores de Plata ya probaron lo que valen, y votan en las asambleas de la Logia. Los Cazadores de Oro son maestros. Los de Platino son los Diez, y sus identidades son secretas; Lactinius es el único Platino conocido públicamente."
+     "El Bronce es el primer metal, y se prende después de las Pruebas de Ascensión y el Juramento; todos los Bronces llevan el mismo Sello sencillo. Los Cazadores de Plata ya probaron lo que valen: eligen una rama, diseñan su propio Sello y votan en las asambleas de la Logia. Los Cazadores de Oro son maestros. Los de Platino son los Diez, y sus identidades son secretas; Lactinius es el único Platino conocido públicamente."
     ]
    },
    {
@@ -6485,7 +6485,7 @@
    ],
    [
     "Dónde se encuentra",
-    "Las [[Logias|Lodges]] de los [[Cazadores|Hunters]], junto a sus Exploradores y cazadores de monstruos"
+    "Las [[Logias|Lodges]] de los [[Cazadores|Hunters]], junto a sus Rastreadores y cazadores de monstruos"
    ]
   ],
   "title": "Sabueso de Logia",
@@ -6505,7 +6505,7 @@
    {
     "title": "¿Puede tenerlo un aventurero?",
     "paragraphs": [
-     "Solo un Cazador de la rama de los Exploradores, o uno que acepta contratos de monstruo, y solo cuando la Logia le asigna uno."
+     "Solo un Cazador de la rama de los Rastreadores, o uno que acepta contratos de monstruo, y solo cuando la Logia le asigna uno."
     ]
    },
    {
@@ -14614,28 +14614,62 @@
  },
  "great-hunter-crews": {
   "gloss": "The Great Hunter Crews",
-  "subtitle": "Los nombres de la Junta",
-  "summary": "Las tripulaciones que cualquier isleño sabe nombrar, de la Marea Carmesí al Karnivool, y las tripulaciones rivales de la Junta.",
+  "subtitle": "Los nombres del Tablero",
+  "summary": "Las tripulaciones que cualquier isleño sabe nombrar, de la Marea Carmesí al Karnivool, y las cuatro tripulaciones rivales del Tablero: quién las navega, por qué son famosas y cuánto tiempo lleva su nombre en el Libro.",
   "title": "Las grandes tripulaciones de Cazadores",
-  "facts": [],
+  "facts": [
+   [
+    "El nombre más viejo",
+    "los [[Nueve Nacidos de la Sal|Saltborn Nine]], 160 años"
+   ],
+   [
+    "La más alta en el Escalafón",
+    "Titania del [[Cisne de Hierro|Iron Swan]], undécima"
+   ],
+   [
+    "Más de los Treinta",
+    "la [[Marea Carmesí|Crimson Tide]], cinco"
+   ],
+   [
+    "Más brazos",
+    "la [[Última Palabra|Last Word]], 584 en tres cascos"
+   ],
+   [
+    "Firmadas en",
+    "[[Ventoro|Goldwind]], Puertosur y Confín de Sal"
+   ],
+   [
+    "En ningún Registro",
+    "los [[Desolladores|Flensers]]"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Las tripulaciones que todos saben nombrar",
     "paragraphs": [
-     "Tripulaciones famosas:",
-     "[[Marea Carmesí|Crimson Tide]]: el capitán Bramgard, que abrió y hundió la *[[Mirada del Abismo|Gaze of Abyss]]* en las [[Fauces del Kraken|Kraken's Maw]], y su primer oficial [[Albion Tempestad|Albion Tempest]].",
-     "[[Trueno Rodante|Rolling Thunder]]: los cocapitanes Uther y Gunther [[Malatormenta|Banestorm]].",
-     "[[Jubiloso|Jubilant]]: el capitán Johann Faust de la Casa Faust.",
-     "La [[Última Palabra|Last Word]]: el capitán Khaz'Aimar Maa'iq, el [[Manonegra|Blackhand]], con tres cascos bajo una mano negra abierta.",
-     "[[Céfiro|Zephyr]]: Sandros Magnus.",
-     "Karnivool: un barco de [[Cazadores|Hunters]] y un espectáculo ambulante a la vez, bajo el capitán y maestro de pista Avalan Grant.",
-     "[[Ira de la Retribución|Retribution's Wrath]]: Reinhardt Holst, desheredado por la Casa Holst; el Oro más joven, decimoséptimo en el [[Escalafón|Ranking]].",
-     "[[Cisne de Hierro|Iron Swan]]: Titania, que atravesó la línea pirata una y otra vez en las Fauces.",
-     "Las tripulaciones rivales de las que todo el mundo ha oído hablar:",
-     "La [[Estela Dorada|Gilded Wake]]: los niños mimados patrocinados por una casa de la capitana Odessa Braith, que llegan segundos y se llevan el crédito primero.",
-     "Los [[Nueve Nacidos de la Sal|Saltborn Nine]]: los nueve profesionales fríos, exactamente nueve, de la guardiana Rhona Cravoch, todos de acero tarvan.",
-     "Los [[Segundos Hijos|Second Sons]]: los nobles caídos en desgracia del capitán Lucan Alastor, temerarios, queribles y sin un centavo.",
-     "Los [[Desolladores|Flensers]]: los cazadores furtivos sin insignia de Petra [[Sauce|Sallow]], \"[[Cuchillo Viejo|Old Knife]]\", a los que ninguna [[Logia|Lodge]] decente nombra."
+     "Una compañía con barco toma el nombre del barco, como manda la costumbre, y estos son los barcos que conoce cada puerto."
+    ],
+    "list": [
+     "**Marea Carmesí.** El galeón del capitán Bramgard [[Yunquesal|Saltanvil]], firmado en Puertosur hace ciento treinta años. En las [[Fauces del Kraken|Kraken's Maw]] su tripulación le abrió el casco a la colosal *[[Mirada del Abismo|Gaze of Abyss]]* y la hundió, a un precio terrible, y en el alcázar de la propia Mirada su primer oficial, [[Albion Tempestad|Albion Tempest]], mató a su capitán. Su gente viste de rojo y negro.",
+     "**Cisne de Hierro.** El barco de metal sin velas de Titania, tripulado por fuego vivo: el único barco de vapor del mundo. En las Fauces atravesó una y otra vez la línea pirata. Su línea en el Registro tiene seis Cazadores y ni un solo brazo.",
+     "**La Última Palabra.** Khaz'Aimar Maa'iq, el [[Manonegra|Blackhand]], con tres cascos bajo una mano negra abierta: el galeón La Última Palabra y las fragatas El [[Martín Pescador|Kingfisher]] y La [[Garza|Heron]]. Ninguna compañía del Registro ha firmado más brazos, y las [[Logias|Lodges]] han aprendido que un contrato que toma la Última Palabra es un contrato que el Tablero puede cerrar.",
+     "**[[Trueno Rodante|Rolling Thunder]].** Una fragata pesada con dos capitanes, los hermanos Uther y Gunther [[Malatormenta|Banestorm]]. Firman juntos cada contrato, hasta la última Ola, y aun así cada temporada Uther queda un lugar por encima de Gunther en el [[Escalafón|Ranking]].",
+     "**[[Jubiloso|Jubilant]].** La fragata de Johann Faust, cabeza de la Casa Faust, cuyo plan ganó las Fauces del Kraken. En la batalla, el Jubiloso sostuvo la defensa de la Coalición.",
+     "**[[Céfiro|Zephyr]].** La balandra chica y rápida de Sandros Magnus, que le llena las velas con hechizos. La contratan por la velocidad, y las Logias dicen que ningún contrato que haya tomado ha llegado tarde.",
+     "**Karnivool.** Un barco de [[Cazadores|Hunters]] y un espectáculo ambulante a la vez, y la única compañía del Registro que vende boletos. Avalan Grant es su capitán y maestro de pista, un Plata a quien le han dicho más de una vez que puede ser Oro, y que cada vez se ha quedado en Plata.",
+     "**[[Ira de la Retribución|Retribution's Wrath]].** La balandra de Reinhardt Holst, con tres años en el Registro. Su capitán fue desheredado por la Casa Holst, es el Oro más joven de la historia y está decimoséptimo en el Escalafón sin haber preguntado nunca dónde está."
+    ]
+   },
+   {
+    "title": "Los rivales del Tablero",
+    "paragraphs": [
+     "Cuatro tripulaciones salen en cuanto se habla del Tablero, y solo tres de ellas están en el Registro."
+    ],
+    "list": [
+     "**La [[Estela Dorada|Gilded Wake]].** Los consentidos patrocinados de la capitana Odessa Braith. Una gran casa les paga los colores, los criados y el barco. Llegan segundos, se llevan el mérito primero y pelean con titulares y abogados tan a gusto como con espadas.",
+     "**Los Nueve Nacidos de la Sal.** Los profesionales fríos de la guardiana Rhona Cravoch, todos de acero tarvan, que se quedan con contratos ajenos terminándolos más rápido que nadie. Han firmado exactamente nueve Cazadores durante ciento sesenta años, y la silla de un miembro muerto se gana en una prueba.",
+     "**Los [[Segundos Hijos|Second Sons]].** Los nobles repudiados y oficiales expulsados del capitán Lucan Alastor, en busca de redención en el mar: temerarios, generosos y siempre sin un cobre. Te roban un contrato y después reparten la bolsa con la tripulación a la que se lo robaron.",
+     "**Los Desolladores.** Los [[ex-Cazadores|ex-Hunters]] sin insignia de Petra [[Sauce|Sallow]], \"[[Cuchillo Viejo|Old Knife]]\", que despiezan bestias protegidas en las [[Tierras Salvajes|Wilds]] y las [[Tierras de Huesos|Bonewilds]] y venden las partes a través de la [[Resaca|Undertow]]. No están en ningún Libro y por eso en ningún Registro, y ninguna Logia decente los nombra, aunque cada escribiente de Logia sabe dónde beben."
     ]
    },
    {
@@ -14732,6 +14766,15 @@
      ],
      "caption": "Las tripulaciones famosas, 175 EC"
     }
+   },
+   {
+    "title": "¿Sabías que?",
+    "list": [
+     "Cinco de los Treinta de esta temporada navegan en la Marea Carmesí: Bramgard, Albion Tempestad, el [[Ahorcador|Hangman]], Gorman y Kirith. Ninguna otra compañía tiene más de dos.",
+     "Los hermanos Malatormenta son los únicos capitanes del Registro impresos como uno solo, y comparten una sola carta del Escalafón. Cada año piden dos y cada año se las niegan.",
+     "La Ira de la Retribución es la compañía más joven del Registro con un capitán de Oro.",
+     "Nadie ha visto nunca al Cisne de Hierro cargar carbón."
+    ]
    }
   ]
  },
@@ -14760,16 +14803,33 @@
   "title": "El Hierro",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "No es un rango",
     "paragraphs": [
-     "No hay un rango de Hierro. Para presentarte a las [[Pruebas de Ascensión|Trials of Ascension]] anuales necesitas el aval de un Cazador, que casi siempre es un hierro: una moneda de hierro acuñada con el escudo de los [[Cazadores|Hunters]].",
-     "Solo se acuñan 300 hierros por año.",
-     "Quien presenta un hierro se presenta a las Pruebas. Si pierdes el tuyo y otro lo usa, ese es tu problema.",
-     "A un candidato que lleva uno se le dice un hierro, y \"todavía lleva hierro\" quiere decir un novato que todavía no se ha presentado a las Pruebas.",
-     "Los Cazadores compran hierros en el [[Crisol|Crucible]] de [[Fuerte de Hierro|Ironfort]], hasta dos por año a 10 Orsales cada uno, o se los ganan en contratos importantes. Algunos contratos pagan con un hierro, y un Cazador puede pedir uno como parte de la paga.",
-     "La mayoría de los candidatos trabaja bajo el Cazador que les dio el hierro. Solo es un deber si el hierro se dio con esa condición; un hierro dado sin ataduras no obliga a nada.",
+     "No hay un rango de Hierro. Para presentarte a las [[Pruebas de Ascensión|Trials of Ascension]] anuales necesitas el aval de un Cazador, que casi siempre es un hierro: una moneda de hierro acuñada con el escudo de los [[Cazadores|Hunters]]. Solo se acuñan 300 por año.",
+     "A un candidato que lleva uno se le dice un hierro, y \"todavía lleva hierro\" quiere decir un novato que todavía no se ha presentado a las Pruebas."
+    ]
+   },
+   {
+    "title": "Cómo conseguir uno",
+    "list": [
+     "**Del Crisol.** Un Cazador puede comprar hasta dos por año en el [[Crisol|Crucible]] de [[Fuerte de Hierro|Ironfort]], a 10 [[Orsales|Orsals]] cada uno.",
+     "**De un contrato.** Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de la paga.",
+     "**En el mercado negro.** En la [[Resaca|Undertow]] un hierro vale de 150 a 300 [[Anclas|Anchors]] en la última temporada antes de las Pruebas.",
+     "**Quien lo presenta, se presenta.** Si pierdes el tuyo y otro lo usa, ese es tu problema."
+    ]
+   },
+   {
+    "title": "El Cazador que lo dio",
+    "paragraphs": [
+     "La mayoría de los candidatos trabaja bajo el Cazador que les dio el hierro. Solo es un deber si el hierro se dio con esa condición; un hierro dado sin ataduras no obliga a nada."
+    ]
+   },
+   {
+    "title": "El cuño de un año",
+    "paragraphs": [
      "Los hierros de cada año se acuñan con un cuño nuevo, así que el del año pasado no vale nada. Puedes presentarte a las Pruebas cuantas veces quieras, si sobrevives, pero cada intento necesita un hierro nuevo.",
-     "El mercado de hierros es de temporada. El Crisol acuña los hierros del año uno o dos meses después de las Pruebas, así que el mercado cierra durante esa ventana y vuelve a abrir el resto del año, con su punto más alto cuando se acercan las siguientes Pruebas. En la [[Resaca|Undertow]] un hierro vale de 150 a 300 Anclas en esa última temporada."
+     "El mercado de hierros es de temporada. El Crisol acuña los hierros del año uno o dos meses después de las Pruebas, así que el mercado cierra durante esa ventana y vuelve a abrir el resto del año, con su punto más alto cuando se acercan las siguientes Pruebas.",
+     "En el Voto el hierro se engasta en el reverso del [[Sello|Sigil]] de Bronce nuevo, y desde entonces se va con su Cazador, de Sello en Sello."
     ]
    }
   ]
@@ -14777,7 +14837,7 @@
  "sigil": {
   "gloss": "The Sigil",
   "subtitle": "La insignia que conoce a su portador",
-  "summary": "La insignia de rango de un Cazador, forjada en la Logia de Ventoro. Está atada a su portador: cualquier otro que la tenga sufre, y peor mientras más alto sea el rango.",
+  "summary": "La insignia de rango de un Cazador, hecha en un solo cuarto de la Logia de Ventoro y maldita contra cualquiera que no sea su portador. Todos los Bronces llevan el mismo disco sencillo; en Plata, el Cazador elige una rama y diseña el suyo.",
   "facts": [
    [
     "Forjado en",
@@ -14785,31 +14845,40 @@
    ],
    [
     "Ramas",
-    "Mago, Explorador, Diplomático, Guerrero"
+    "Matador, Canalizador, Rastreador, Heraldo, Guardián, Artífice, Explorador de profundidades"
+   ],
+   [
+    "Ramas por Cazador",
+    "dos como máximo"
+   ],
+   [
+    "La maldición",
+    "peor con cada rango, y nunca mortal"
+   ],
+   [
+    "En el reverso",
+    "un nombre, un año y el hierro"
    ]
   ],
   "title": "El Sello",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Un solo cuarto",
     "paragraphs": [
-     "Todos los Sellos de los Cazadores se hacen en un solo lugar: la Forja de Sellos de la Logia de Ventoro, a manos de los [[Forjasellos|Sigilwrights]] bajo el [[Maestro Forjasellos|Master Sigilwright]], uno de los títulos más prestigiosos del gremio.",
-     "La maldición se forja adentro. Un [[Sello|Sigil]] que lleva cualquiera que no sea su portador legítimo obra sobre él, y mientras más tiempo lo tenga, peor se pone. Nada de eso mata.",
-     "Bronce: un dolor de cabeza leve, y un adormecimiento en la mano que se extiende con el tiempo.",
-     "Plata: náuseas y vómitos, desmayos y una pérdida lenta de fuerza.",
-     "Oro: como un veneno mortal que se apodera del cuerpo: fiebre, debilidad y un dolor que crece hora tras hora.",
-     "El rango protege. Un [[Cazador de Plata|Silver Hunter]] es inmune a un Sello de Bronce, y un [[Cazador de Oro|Gold Hunter]] a los de Plata y Bronce.",
-     "Ramas. Cada [[Cazador|Hunter]] pertenece a una rama, y la rama se trabaja en el Sello:",
-     "Mago: motivos arcanos, cristales y glifos.",
-     "Explorador: plumas, flechas y depredadores.",
-     "Diplomático: pergaminos, ramas de olivo y símbolos de unión.",
-     "Guerrero: escudos, armas y líneas audaces.",
-     "Diseño por rango:",
-     "Bronce: una sola pieza simple de bronce, con el hierro del Cazador que respondió por él engastado en el reverso.",
-     "Plata: grabado, muchas veces con incrustaciones de gemas o detalles finos.",
-     "Oro: recargado y hecho de varios materiales, mostrando las hazañas del portador. Un Sello de Oro puede llevar dos ramas.",
-     "Platino: platino encantado de una hechura que nadie más puede igualar.",
-     "Sellos despiertos. Rara vez, un Sello despierta: se vuelve una cosa consciente con una personalidad propia y se une a su portador como un compañero."
+     "Todos los Sellos de las islas se hacen en un solo lugar: la Forja de Sellos de la Logia de Ventoro, a manos de los [[Forjasellos|Sigilwrights]] bajo el [[Maestro Forjasellos|Master Sigilwright]], uno de los títulos más prestigiosos del gremio. Un Cazador de la Logia de Frosthold y una Cazadora de la Logia de Jakupur llevan insignias salidas del mismo cuarto.",
+     "Un Sello es prestado, como dice el [[Código|Code]], y vuelve a la Logia cuando su Cazador cae."
+    ]
+   },
+   {
+    "title": "La maldición",
+    "paragraphs": [
+     "La maldición se forja adentro. Un [[Sello|Sigil]] que lleva cualquiera que no sea su portador legítimo obra sobre él, y mientras más tiempo lo tenga, peor se pone. Nada de eso mata."
+    ],
+    "list": [
+     "**Bronce:** un dolor de cabeza leve, y un adormecimiento en la mano que se extiende con el tiempo.",
+     "**Plata:** náuseas y vómitos, desmayos y una pérdida lenta de fuerza.",
+     "**Oro:** como un veneno mortal que se apodera del cuerpo: fiebre, debilidad y un dolor que crece hora tras hora.",
+     "**El rango protege.** Un [[Cazador de Plata|Silver Hunter]] es inmune a un Sello de Bronce, y un [[Cazador de Oro|Gold Hunter]] a los de Plata y Bronce."
     ]
    },
    {
@@ -14818,13 +14887,13 @@
      "Un Sello muestra para qué sirve su portador. Todos se hacen en la Forja de Sellos."
     ],
     "list": [
-     "**El Bronce es igual para todos.** Un [[Cazador de Bronce|Bronze Hunter]] todavía no tiene rama. Todos los Sellos de Bronce son el mismo disco sencillo con la marca común de la orden, la [[Estrella y la Ola|Star and Wave]], y el hierro del Cazador que respondió por el portador engastado en el reverso.",
+     "**El Bronce es igual para todos.** Un [[Cazador de Bronce|Bronze Hunter]] todavía no tiene rama. Todos los Sellos de Bronce son el mismo disco sencillo con la marca común de la orden, la [[Estrella y la Ola|Star and Wave]], y el hierro del Cazador que respondió por el portador engastado en el reverso. El hierro se queda con su Cazador: cada vez que sube y recibe un Sello nuevo, el mismo hierro se engasta en el reverso.",
      "**En Plata, eliges.** Un Plata nuevo declara una rama y diseña su propio Sello con un Forjasellos. El emblema de la rama tiene que estar en el centro. La forma, el campo, el adorno y la piedra son suyos.",
      "**Dos ramas:** un Cazador puede pertenecer a más de una rama, y dos es el límite. Los emblemas se cruzan, el primero ganado encima, como la hoja y la pluma de [[Albion Tempestad|Albion Tempest]].",
      "**Ramas honorarias:** un maestro de una rama puede apadrinar a un Cazador y nombrarlo miembro honorario, por un trabajo bien hecho por alguien que no puede dedicarle todo su tiempo. El maestro responde por ese trabajo. No lleva emblema. Se muestra con la piedra de esa rama, puesta pequeña al pie del Sello. Albion Tempestad es Artífice honorario.",
      "**Oro:** se vuelve a fundir en oro según el diseño del portador, con un clavo por cada gran hazaña del Libro, hasta ocho.",
      "**Platino:** pálido, y desnudo. Muestra su diseño a su portador y a nadie más.",
-     "**El pie y el reverso:** la marca de la [[Logia|Lodge]] al pie; en el reverso, un nombre y un año."
+     "**El pie y el reverso:** la marca de la [[Logia|Lodge]] al pie; en el reverso, un nombre, un año y el hierro."
     ]
    },
    {
@@ -14887,6 +14956,12 @@
     }
    },
    {
+    "title": "Sellos despiertos",
+    "paragraphs": [
+     "Muy rara vez, un Sello despierta. Se vuelve una cosa consciente con una personalidad propia, se une a su portador como un compañero y cambia con él a medida que sube de rango."
+    ]
+   },
+   {
     "title": "Dibuja el tuyo",
     "paragraphs": [
      "La sección de [[Aventureros|Adventurers]] tiene un banco de Sellos: elige un rango y una o dos ramas, y dibuja la insignia."
@@ -14897,7 +14972,7 @@
     "paragraphs": [],
     "list": [
      "Cada Sello de las islas se hace en un solo cuarto, la Forja de Sellos de la Logia de Ventoro.",
-     "El reverso de un Sello lleva un nombre y un año, y nada más.",
+     "El reverso de un Sello lleva un nombre, un año y el hierro que dejó a su portador presentarse a las Pruebas, donde todavía se ve el cuño de ese año.",
      "Nadie más que los Diez sabe lo que hay en un Sello de Platino.",
      "A un Bronce que dice que ya sabe cuál es su rama le piden, con cariño, que lo vuelva a decir dentro de tres años.",
      "Un Cazador con tres ramas es un chiste que cuentan los Cazadores sobre la gente que no sabe decir que no."
@@ -14908,40 +14983,64 @@
  "trials-of-ascension": {
   "gloss": "The Trials of Ascension",
   "subtitle": "La prueba de cada año",
-  "summary": "El examen anual de los Cazadores, que se hace en el mes de Ezra. Su último tramo es el Voto, donde el hierro del candidato se engasta en un Sello de Bronce nuevo.",
+  "summary": "El examen anual de los Cazadores, que se hace en el mes de Ezra en varios puertos con Logia, los mismos días. Necesitas un hierro para presentarte, y su último tramo es el Voto, donde el hierro del candidato se engasta en un Sello de Bronce nuevo.",
   "facts": [
    [
     "Cuándo",
     "una vez al año, en Ezra"
    ],
    [
+    "Dónde",
+    "varios puertos con [[Logia|Lodge]], los mismos días"
+   ],
+   [
     "Entrada",
-    "un hierro"
+    "un hierro con el cuño de ese año"
    ],
    [
     "Termina con",
     "el [[Voto|Vow]] y el [[Juramento|Oath]]"
+   ],
+   [
+    "Después",
+    "el Escalafón publicado completo, y la temporada de firmas"
    ]
   ],
   "title": "Las Pruebas de Ascensión",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Una vez al año, en Ezra",
     "paragraphs": [
-     "Las [[Pruebas de Ascensión|Trials of Ascension]] son el examen de los [[Cazadores|Hunters]], y se hacen una vez al año, en Ezra, el mes de [[Mástil y Vela|Mast and Sail]].",
-     "Necesitas un hierro para presentarte.",
-     "Los que aprueban hacen el Juramento y quedan hechos Bronce.",
-     "A un candidato que reprueba se le anima a presentarse otra vez; a unos pocos se les ofrecen en cambio puestos de apoyo: escribientes, intendentes, personal de la [[Logia|Lodge]] y las manos que mantienen en el mar los barcos de los Cazadores.",
-     "Soltar el hierro. El último tramo de las [[Pruebas|Trials]] es el Voto, donde el candidato hace el Juramento ante el salón. El hierro que llevaba se engasta en el reverso de su nuevo [[Sello|Sigil]] de Bronce mientras el salón mira.",
-     "Dale la vuelta al Sello de cualquier Cazador y se ve el cuño de ese año.",
-     "Por eso cada Sello de Bronce lleva el hierro del Cazador que respondió por él.",
-     "El hierro queda gastado en el Sello, así que no se puede vender, empeñar ni volver a presentar."
+     "Las [[Pruebas de Ascensión|Trials of Ascension]] son el examen de los [[Cazadores|Hunters]]. Se hacen una vez al año, en Ezra, el mes de [[Mástil y Vela|Mast and Sail]], bajo el escudo de Ezra, y en varios puertos con Logia los mismos días. Los que aprueban hacen el Juramento y quedan hechos Bronce.",
+     "Los sacerdotes de Ezra bendicen a cada candidato la mañana de la primera prueba. Para el mediodía, la mitad de los candidatos se pintó un ala negra en la cara interna de la muñeca, por Kyrrathul, a quien le rezan la noche antes los Cazadores que quieren subir de rango."
     ]
    },
    {
-    "title": "Copiar los Artículos",
+    "title": "La manera de entrar",
     "paragraphs": [
-     "Antes de las Pruebas cada candidato copia a mano los [[Artículos de Fuerte de Hierro|Ironfort Articles]] y entrega la copia. En el Voto, el candidato dice solo seis versos del [[Código|Code]], y el salón responde con el séptimo."
+     "Necesitas un hierro para presentarte a las Pruebas: el aval de un Cazador, una moneda de hierro que el [[Crisol|Crucible]] acuña con un cuño nuevo cada año. El hierro del año pasado no vale nada.",
+     "Antes de las Pruebas cada candidato copia a mano los [[Artículos de Fuerte de Hierro|Ironfort Articles]] y entrega la copia."
+    ]
+   },
+   {
+    "title": "Soltar el hierro",
+    "paragraphs": [
+     "El último tramo de las Pruebas es el Voto. Ante el salón, el candidato dice solo los primeros seis versos del [[Código|Code]], y el salón responde con el séptimo. Después hace el Juramento, y el hierro que llevaba se engasta en el reverso de su nuevo [[Sello|Sigil]] de Bronce mientras el salón mira.",
+     "Dale la vuelta al Sello de cualquier Cazador y se ve el cuño de ese año. Cada Sello de Bronce lleva el hierro del Cazador que respondió por él, y el hierro queda gastado: no se puede vender, empeñar ni volver a presentar. En cambio, se va con su Cazador, de Sello en Sello a medida que sube."
+    ]
+   },
+   {
+    "title": "Los que reprueban",
+    "paragraphs": [
+     "A un candidato que reprueba se le anima a presentarse otra vez a las Pruebas, cuantas veces quiera, si sobrevive, con un hierro nuevo cada vez. A unos pocos se les ofrecen en cambio puestos de apoyo: escribientes, intendentes, personal de la Logia y las manos que mantienen en el mar los barcos de los Cazadores."
+    ]
+   },
+   {
+    "title": "Después del Voto",
+    "list": [
+     "**El Escalafón.** El día del Voto se publica completo el [[Escalafón|Ranking]] del año, y el [[Círculo de los Entintadores|Inkers' Circle]] saca la nueva temporada de las Cartas del Escalafón.",
+     "**La temporada de firmas.** En las semanas después del Voto, las compañías viejas cortejan a los Bronces nuevos de cada puerto con Logia, con cenas, retos y ofertas. Un Bronce con tres invitaciones es la comidilla de la Logia. Uno sin ninguna firma una línea nueva, y algunos de los grandes nombres empezaron justo así.",
+     "**Los hierros nuevos.** El Crisol acuña los hierros del año siguiente uno o dos meses después de las Pruebas, y el mercado de hierros cierra hasta que están listos."
     ]
    }
   ]
@@ -20402,7 +20501,7 @@
    {
     "title": "Los fieles",
     "paragraphs": [
-     "En la práctica la [[Universidad|University]] de [[Ventoro|Goldwind]] es su casa, aunque nunca lo ha dicho en sus estatutos. Los gnomos se inclinan hacia él, junto a Rhor y a su propio Tik. Sus sacerdotes son más a menudo bibliotecarios y examinadores que predicadores."
+     "En la práctica la [[Universidad de Kalvatar|University of Kalvatar]] es su casa, aunque nunca lo ha dicho en sus estatutos. Los gnomos se inclinan hacia él, junto a Rhor y a su propio Tik. Sus sacerdotes son más a menudo bibliotecarios y examinadores que predicadores."
     ]
    },
    {
@@ -50283,7 +50382,7 @@
    "Logia de los Cazadores"
   ],
   "subtitle": "El cuartel de los Cazadores en Ventoro",
-  "summary": "Un salón, una logia y una fortaleza suben por los acantilados de Ventoro junto a una sola catarata que ruge.",
+  "summary": "Tres niveles suben por los acantilados de Ventoro junto a una sola catarata que ruge: el Salón de los Cazadores al pie, la Logia de Ventoro en la terraza del medio y el recinto de los Cazadores de Platino sobre la cascada. En la Logia se hace cada Sello de las islas.",
   "facts": [
    [
     "Ciudad",
@@ -50296,25 +50395,39 @@
    [
     "Niveles",
     "Salón, [[Logia|Lodge]] y campos de entrenamiento, recinto de los Cazadores de Platino"
+   ],
+   [
+    "Se hace aquí",
+    "cada [[Sello|Sigil]] de las islas, en la [[Forja de Sellos|Sigil-Forge]]"
+   ],
+   [
+    "Nunca cierra",
+    "el vestíbulo de la Logia"
    ]
   ],
   "sections": [
    {
     "title": "El Salón al pie de la cascada",
     "paragraphs": [
-     "La catarata hace tanto ruido que tapa una conversación en el camino hacia el [[Salón de los Cazadores|Hunters’ Hall]]. El Salón está junto a la poza donde cae el agua, donde empieza la subida. Desde sus escalones se puede seguir con la vista el camino que vuelve sobre sí mismo a través del acantilado."
+     "La catarata hace tanto ruido que tapa una conversación en el camino hacia el [[Salón de los Cazadores|Hunters’ Hall]]. El Salón está junto a la poza donde cae el agua, donde empieza la subida, y desde sus escalones se puede seguir con la vista el camino que va y vuelve por el acantilado."
     ]
    },
    {
     "title": "La Logia y los campos de entrenamiento",
     "paragraphs": [
-     "El camino sube hasta la Logia de los Cazadores, en la terraza del medio. Los Cazadores se quedan aquí, cerca de los cuarteles de entrenamiento y de su patio de práctica. Desde el patio se ve el mar más allá del acantilado. El camino sigue más allá de la Logia, subiendo hacia lo alto de la cascada."
+     "El camino sube hasta la [[Logia de Ventoro|Goldwind Lodge]], en la terraza del medio. Los Cazadores se quedan aquí, cerca de los cuarteles de entrenamiento y de su patio de práctica, y desde el patio se ve el mar más allá del acantilado. El camino sigue más allá de la Logia, subiendo hacia lo alto de la cascada.",
+     "Como a cada Logia, la dirigen su Maestro de Logia y una Junta. El Maestro de Contratos publica el trabajo, el [[Intendente|Quartermaster]] lo equipa y el [[Cronista|Chronicler]] lleva el [[Libro de Hazañas|Ledger of Deeds]]."
+    ],
+    "list": [
+     "**La Forja de Sellos.** Cada Sello de las islas se hace en un solo cuarto de esta Logia, a manos de los [[Forjasellos|Sigilwrights]] bajo el Maestro Forjasellos.",
+     "**La perrera.** Casi todas las Logias tienen dos o tres [[sabuesos de logia|lodge hounds]]. La Logia de Ventoro tiene una perrera del tamaño de una capilla.",
+     "**Los muros.** Cada compañía firmada aquí cuelga su cordón bajo sus colores en la Logia, y los colores de las compañías tachadas se quedan en la pared. Cuando un sabueso de logia muere en un contrato, su collar cuelga junto a los nombres de los Cazadores caídos."
     ]
    },
    {
     "title": "El recinto de los Cazadores de Platino",
     "paragraphs": [
-     "El nivel más alto les pertenece a los Cazadores de Platino. Su recinto está sobre el borde de la catarata. Desde abajo, sus muros son lo último de la Ciudadela que se ve antes de que la roca le deje lugar al cielo."
+     "El nivel más alto les pertenece a los Cazadores de Platino. Su recinto está sobre el borde de la catarata, y desde abajo sus muros son lo último de la Ciudadela que se ve antes de que la roca le deje lugar al cielo."
     ]
    },
    {
