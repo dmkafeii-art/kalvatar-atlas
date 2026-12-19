@@ -38,6 +38,7 @@ try{
  await ev("(async()=>{const canvas=document.createElement('canvas');canvas.width=80;canvas.height=100;const ctx=canvas.getContext('2d');ctx.fillStyle='#335566';ctx.fillRect(0,0,80,100);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const dt=new DataTransfer();dt.items.add(new File([blob],'fixture.png',{type:'image/png'}));const input=document.querySelector('#createPortraitFile');input.files=dt.files;input.dispatchEvent(new Event('change'));return true})()");
  await until(()=>ev("!document.querySelector('#createPortraitPreview').hidden"),'creation portrait processed');
  await click('#create');await waitVisible('game');await waitIdle();
+ check(await ev("document.querySelectorAll('#budgetMeter .quota-progress').length===2 && !document.querySelector('#budgetMeter').innerText.includes('Turns')"),'only daily and monthly money bars, no turn limit');
  check(await ev("!document.querySelector('#gamePortraitPreview').hidden && document.querySelector('#gamePortraitPreview').src.startsWith('data:image/jpeg;')"),'portrait carried into the save');
  check(await ev("document.querySelector('#dmResponse #story') && document.querySelector('#dmResponse #speakerCard') && document.querySelector('#dmResponse #aftermath') && document.querySelector('#dmResponseLabel').textContent==='DM' && !document.querySelector('#dmResponse').contains(document.querySelector('#freeForm'))"),'unified DM response card with separate composer');
  check(await ev("!!(document.querySelector('#freeForm').compareDocumentPosition(document.querySelector('#localLife')) & Node.DOCUMENT_POSITION_FOLLOWING) && !document.querySelector('#localLife').open"),'composer before collapsed local life');
@@ -46,6 +47,7 @@ try{
  await click('#musicShortcut');
  await click('#lang');await until(()=>ev("document.documentElement.lang==='es' && !document.querySelector('#lang').disabled"),'save language switches to Spanish');
  check(await ev("document.querySelector('#languageStatus').textContent.includes('Idioma guardado') && document.querySelector('#freeText').placeholder.includes('Qué')"),'localized UI and status');
+ check(await ev("document.querySelectorAll('#budgetMeter .quota-progress').length===2 && !document.querySelector('#budgetMeter').innerText.includes('Turnos')"),'Spanish money bars without daily turn limit');
  await click('#lang');await until(()=>ev("document.documentElement.lang==='en' && !document.querySelector('#lang').disabled"),'save language switches back');
 
  check(await ev("document.querySelector('#hero').textContent==='UI Smoke'"),'character rendered');
