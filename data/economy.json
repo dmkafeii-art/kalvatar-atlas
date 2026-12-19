@@ -21304,13 +21304,21 @@
    "entry": "the-ranking",
    "kind": "documented",
    "text": {
-    "en": "Finished work: 21 contracts inside Goldwind, 2,100 Orsals between them, nearly every mark a five: 1,008.",
-    "es": "Trabajo terminado: 21 contratos dentro de Ventoro, 2,100 Orsales entre todos, casi todas las marcas un cinco: 1,008."
+    "en": "Finished work: 21 contracts inside Goldwind, 840 Anchors between them (84 Orsals), averaging 40 Anchors per contract and a pay-weighted mark of 4.8: 1,008.",
+    "es": "Trabajo terminado: 21 contratos dentro de Ventoro, 840 Anclas entre todos (84 Orsales), con una paga media de 40 Anclas y una marca media ponderada de 4.8: 1,008."
    },
    "bits": [
     [
-     2100000,
-     2100000
+     84000,
+     84000
+    ],
+    [
+     84000,
+     84000
+    ],
+    [
+     4000,
+     4000
     ]
    ],
    "ref": "the-ranking#/sections/5/list/0"
