@@ -107,3 +107,22 @@ export function routineWaitActions(world,state,clock){
   }
   return out;
 }
+
+// "I wait for Nell" / "espero a Nell": the voluntary wait for a known person's next public shift, typed.
+// Only when that wait is offered here; a question ("when is Nell back?") stays a question.
+const foldText=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+export function directRoutineWait(text,state,offered){
+  if(/[?¿"“”«»]/u.test(text))return null;
+  const t=foldText(text).replace(/^\*+|[.!*]+$/gu,'').replace(/^(?:i want to |i will |i'll |i |quiero |yo |we |nos )/u,'').trim();
+  for(const a of offered.filter(a=>a.available&&a.id.startsWith('routine:wait:'))){
+    const n=state.npcs[a.id.slice('routine:wait:'.length)];if(!n?.met)continue;
+    const names=[...new Set([n.name.en,n.name.es].map(foldText).flatMap(f=>[f,f.split(/\s+/u)[0]]).filter(f=>f.length>=3))]
+      .filter(f=>!Object.values(state.npcs).some(o=>o.id!==n.id&&o.met&&[o.name.en,o.name.es].map(foldText).some(x=>x===f||x.split(/\s+/u)[0]===f)));
+    for(const name of names){
+      const w=name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      if(new RegExp('^wait(?: here)? (?:for '+w+'(?: here| to (?:come back|return|show up|arrive|get here))?|until '+w+' (?:comes back|returns|shows up|arrives|gets here|is back))$','u').test(t)||
+         new RegExp('^(?:espero|esperamos) (?:a '+w+'(?: aqui| aca)?|(?:aqui |aca )?(?:hasta )?(?:que|a que) (?:vuelva|llegue|regrese|aparezca) '+w+'|(?:aqui |aca )?(?:hasta )?(?:que|a que) '+w+' (?:vuelva|llegue|regrese|aparezca))$','u').test(t))return a;
+    }
+  }
+  return null;
+}
