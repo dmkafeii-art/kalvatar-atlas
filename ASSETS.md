@@ -14,7 +14,7 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 | Date | File | Where | Note |
 | --- | --- | --- | --- |
 | 2026-12-19 | `assets/folk/nell-brackwater-{apple,mooring,hazel-gaze}-approved-v1-{480,960,1536}.webp` | Nell Brackwater, gallery | Three approved standalone images; 480 and 960 responsive widths, uncropped 1086 × 1448 native full images. |
-| 2026-12-19 | `assets/folk/seraphine-vasseur-*-approved-v1-{480,960,1536}.webp` | Seraphine Vasseur, portrait and seven gallery scenes | Kafeii-approved standalone half-elf art; full variants retain native 1086 × 1448 or 1199 × 1312 dimensions. No crop, regeneration or upscaling. |
+| 2026-12-19 | `assets/folk/seraphine-vasseur-*-approved-v1-{480,960,1536}.webp` | Seraphine Vasseur, portrait and three curated gallery scenes | Kafeii-approved standalone half-elf art; four repetitive alternatives are now unlisted but kept as reusable assets. Full variants retain native 1086 × 1448 or 1199 × 1312 dimensions. No crop, regeneration or upscaling. |
 | 2026-12-18 | `assets/folk/nell-brackwater-portrait-approved-v1-{480,960,1536}.webp` | Nell Brackwater, main portrait | Kafeii-approved portrait; 480 and 960 responsive widths; full native 1086 × 1448, without cropping or upscaling. |
 | 2026-12-13 | `assets/tales/fables-of-sir-lachlan-cover-approved-v1-{480,960,1536}.webp` | The Fables of Sir Lachlan, library cover | Approved illuminated book cover; 1024 × 1536 native full image, uncropped. |
 | 2026-12-13 | `assets/folk/emma-lindholm-balcony-approved-v1-{480,960,1536}.webp` | Emma Lindholm, gallery | Kafeii-approved book and balcony scene; native full image 1024 × 1536, uncropped. |

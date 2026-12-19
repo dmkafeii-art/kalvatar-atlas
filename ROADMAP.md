@@ -30,7 +30,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Active art task (Nova)
 - **Done (branch) — Nova:** Nell Brackwater: three owner-approved new gallery illustrations, retaining her official portrait and Flare’s revised entry.
-- **Done (branch) — Nova:** Seraphine Vasseur: owner-approved primary portrait and seven standalone gallery illustrations, bilingual captions, responsive WebP variants and share previews.
+- **Done (branch) — Nova:** Seraphine Vasseur: curated owner-approved official portrait and three distinct gallery illustrations; repetitive variants kept as unlisted source assets.
 
 - **Done (branch)** — Sir Lachlan approved library cover with portrait framing; browser and deployment QA pending.
 
