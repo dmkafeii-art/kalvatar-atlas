@@ -1,4 +1,8 @@
 # HANDOFF.md: who is doing what right now
+## 2026-12-19, Nova: Seraphine gallery curation
+
+- At Kafeii’s request, removed four repetitive gallery records (opulence, burgundy, emerald, crimson rose), retaining the official Emerald Gaze close-up, over-the-shoulder Crimson Candlelight, wider Lanternlight and Rosewater bath. Unlisted art files remain in the repository for possible future use; nothing was regenerated or deleted.
+- No canonical or other gallery changes. App cache v293; share generator verified unchanged previews; all 23 local checks and targeted four-image gallery check passed. Live deploy verification pending.
 ## 2026-12-19, Nova: Nell Brackwater approved gallery
 
 - Added three owner-approved standalone images to `nell-brackwater`: apple break, mooring rope, and hazel-eye close-up. The sunset composition and all correction variants were excluded after the owner rejected the final version. Existing portrait and Flare’s newly revised bilingual entry remain intact.
