@@ -56,6 +56,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 19 | **World data expansion, P2: bestiary** (habitats, size, type, regions, keeping, uses, materials; gaps and inconsistencies apart) | **Done (data) — Flare** | `data/bestiary.json`: 85 creatures, 84 parsed stat blocks (all pass the arithmetic check), habitats and regions, keeping, 11 mounts, 14 draught beasts, 13 with products, prices; 70 gaps and 2 inconsistencies apart. `node tests/bestiary-check.mjs`. |
 | 20 | World data expansion, P3–P5: cartography inventory, regional adventurer tables, economy audit | **Done (data) — Flare** | `data/places.json` (places, existing coordinates, sea network, routes, hazards, map needs), `data/economy.json` (coins, Price List, 740 amounts, pay, fees, catalogue coverage, checks), `data/adventure-tables.json` (1,850 Atlas rows and 53 procedural rows by region). Checks: `places-check`, `economy-check`, `tables-check`. Questions in `data/REVIEW.md`. |
 | 21 | **Shared campaign ledger: offline safety, review and server plan** | **Review done — Flare; deployment and signed-in tests with Nova** | `sw.js` never keeps signed-in data; `tests/ledger-check.mjs`; findings, test plan and API plan in `CAMPAIGN-LEDGER.md`. |
+| 22 | **Old entries audit**: rewrite the entries imported from the Library (one Overview, label lines, no facts) from what the Atlas already says, EN/ES | **In progress — Flare** | Batch 1, the Hunters (crews, Sigil, Trials, iron, Citadel, lodge hound, Hunters, Eliol): PR `flare/atlas-entry-audit`. Next batches and questions for Kafeii in `audits/OLD-ENTRIES-AUDIT-2026-12-18.md`. |
 
 ## Look and exploration (Nova)
 
@@ -149,3 +150,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: Alpha 01.5.2 contextual movement encounters; seven initial events plus basket spill follow-up, day/night/terrain filters, cooldown, no repeats per timeline, skill/equipment options, saved pending encounter. 128 simulated regression assertions passed; browser QA pending.
 
 - **Implemented — Nova**: Alpha 01.6 A Living World (first daily-life pass): randomized starting possessions, sex selection, two-tap discard, food/rest status, rations, everyday actions, elapsed time and calendar. 156 simulated regression assertions pass; browser QA pending.
+
+- **Implemented — Nova (owner approval, 19 Dec):** test-merged Flare's Hunter-cluster audit (#100), synchronized the Iron price and bell counts in Anchors, Spanish contract Board terminology, rebuilt derived world data; full CI and publication pending.

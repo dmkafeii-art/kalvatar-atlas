@@ -811,24 +811,30 @@
   "category": "place",
   "region": "Central Heartland",
   "subtitle": "The Hunters’ headquarters in Goldwind",
-  "summary": "A hall, a lodge and a fortress climb the cliffs of Goldwind beside a single roaring cataract.",
+  "summary": "Three levels climb the cliffs of Goldwind beside a single roaring cataract: Hunters' Hall at the foot, the Goldwind Lodge on the middle terrace, and the Platinum Hunters' precinct above the falls. Every Sigil in the islands is made in the Lodge.",
   "sections": [
    {
     "title": "The Hall at the foot of the falls",
     "paragraphs": [
-     "The cataract is loud enough to drown out a conversation on the approach to Hunters’ Hall. The Hall stands beside the plunge pool, where the climb begins. From its steps, you can follow the road with your eyes as it doubles back across the cliff."
+     "The cataract is loud enough to drown out a conversation on the approach to Hunters’ Hall. The Hall stands beside the plunge pool, where the climb begins, and from its steps you can follow the road with your eyes as it doubles back and forth across the cliff."
     ]
    },
    {
     "title": "The Lodge and training grounds",
     "paragraphs": [
-     "The road climbs to the Hunters’ Lodge on the middle terrace. Hunters stay here, close to the training barracks and their practice yard. From the yard, the sea is visible beyond the cliff. The road goes on past the Lodge, climbing toward the top of the falls."
+     "The road climbs to the Goldwind Lodge on the middle terrace. Hunters stay here, close to the training barracks and their practice yard, and from the yard the sea is visible beyond the cliff. The road goes on past the Lodge, climbing toward the top of the falls.",
+     "Like every Lodge, it is led by its Lodgemaster and a Board. The Contract-Master posts the work, the Quartermaster equips it, and the Chronicler keeps the Ledger of Deeds."
+    ],
+    "list": [
+     "**The Sigil-Forge.** Every Sigil in the islands is made in one room of this Lodge, by the Sigilwrights under the Master Sigilwright.",
+     "**The kennel.** Most Lodges keep two or three lodge hounds. The Goldwind Lodge keeps a kennel the size of a chapel.",
+     "**The walls.** Every company signed here hangs its cord under its colors in the Lodge, and the colors of struck companies stay on the wall. When a lodge hound dies on a contract, its collar hangs beside the names of the Hunters who fell."
     ]
    },
    {
     "title": "The Platinum Hunters’ precinct",
     "paragraphs": [
-     "The highest level belongs to the Platinum Hunters. Their precinct sits above the lip of the cataract. From below, its walls are the last part of the Citadel you see before the rock gives way to sky."
+     "The highest level belongs to the Platinum Hunters. Their precinct sits above the lip of the cataract, and from below its walls are the last part of the Citadel you see before the rock gives way to sky."
     ]
    },
    {
@@ -857,6 +863,14 @@
    [
     "Levels",
     "Hall, Lodge and training grounds, Platinum Hunters’ precinct"
+   ],
+   [
+    "Made here",
+    "every Sigil in the islands, at the Sigil-Forge"
+   ],
+   [
+    "Never closes",
+    "the Lodge's front hall"
    ]
   ],
   "source": "Goldwind city notes and the creator’s description of the Citadel",
@@ -5296,7 +5310,7 @@
    {
     "title": "Bronze to Platinum",
     "paragraphs": [
-     "Bronze is the first metal, pinned on after the Trials of Ascension and the Oath. Silver Hunters are proven, and vote at Lodge moots. Gold Hunters are masters. Platinum are the Ten, and their identities are secret; Lactinius is the only publicly known Platinum."
+     "Bronze is the first metal, pinned on after the Trials of Ascension and the Oath, and every Bronze wears the same plain Sigil. Silver Hunters are proven: they choose a branch, design their own Sigil, and vote at Lodge moots. Gold Hunters are masters. Platinum are the Ten, and their identities are secret; Lactinius is the only publicly known Platinum."
     ]
    },
    {
@@ -8610,7 +8624,7 @@
    {
     "title": "Can an adventurer keep one?",
     "paragraphs": [
-     "Only for a Hunter of the Scout branch, or one who takes monster contracts, and only when the Lodge assigns one."
+     "Only for a Hunter of the Pathfinder branch, or one who takes monster contracts, and only when the Lodge assigns one."
     ]
    },
    {
@@ -8636,7 +8650,7 @@
    ],
    [
     "Found in",
-    "The Hunters' Lodges, beside their Scouts and monster hunters"
+    "The Hunters' Lodges, beside their Pathfinders and monster hunters"
    ]
   ],
   "source": "Beasts and Companions · p. 25",
@@ -19297,25 +19311,34 @@
   "category": "power",
   "region": "All regions",
   "subtitle": "The names on the Board",
-  "summary": "The crews every islander can name, from the Crimson Tide to the Karnivool, and the rival crews of the Board.",
+  "summary": "The crews every islander can name, from the Crimson Tide to the Karnivool, and the four rival crews of the Board: who sails them, what they are famous for, and how long their names have stood in the Ledger.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The crews everyone can name",
     "paragraphs": [
-     "Famous crews:",
-     "Crimson Tide: Captain Bramgard, who breached and sank the Gaze of Abyss at the Kraken's Maw, and his First Mate Albion Tempest.",
-     "Rolling Thunder: co-captains Uther and Gunther Banestorm.",
-     "Jubilant: Captain Johann Faust of House Faust.",
-     "The Last Word: Captain Khaz'Aimar Maa'iq, the Blackhand, with three hulls under an open black hand.",
-     "Zephyr: Sandros Magnus.",
-     "Karnivool: a Hunters' ship and a traveling show at once, under captain and ringmaster Avalan Grant.",
-     "Retribution's Wrath: Reinhardt Holst, disinherited by House Holst; the youngest Gold, seventeenth in the Ranking.",
-     "Iron Swan: Titania, who struck through the pirate line again and again at the Maw.",
-     "The rival crews everyone has heard of:",
-     "The Gilded Wake: Capt. Odessa Braith's house-sponsored darlings, who arrive second and claim credit first.",
-     "The Saltborn Nine: Warden Rhona Cravoch's exactly nine cold professionals, all Tarvan steel.",
-     "The Second Sons: Capt. Lucan Alastor's disgraced nobles, reckless, lovable, and broke.",
-     "The Flensers: \"Old Knife\" Petra Sallow's badge-stripped poachers no decent Lodge will name."
+     "A company with a ship takes the ship's name, as the custom goes, and these are the ships every harbor knows."
+    ],
+    "list": [
+     "**Crimson Tide.** Captain Bramgard Saltanvil's galleon, signed at Southhaven a hundred and thirty years ago. At the Kraken's Maw her crew breached and sank the colossal Gaze of Abyss, at terrible cost, and on the Gaze's own quarterdeck her First Mate, Albion Tempest, killed the Gaze's captain. Her people wear red and black.",
+     "**Iron Swan.** Titania's sailless metal ship, crewed by living flame: the only steamship in the world. At the Maw she went through the pirate line again and again. Her line on the Roll has six Hunters and not one hand.",
+     "**The Last Word.** Khaz'Aimar Maa'iq, the Blackhand, with three hulls under an open black hand: the galleon The Last Word and the frigates The Kingfisher and The Heron. No company on the Roll has signed more hands, and the Lodges have learned that a contract the Last Word takes is a contract the Board can close.",
+     "**Rolling Thunder.** A heavy frigate under two captains, the brothers Uther and Gunther Banestorm. They sign every contract together, to the last Bit, and every season Uther still stands one place above Gunther in the Ranking.",
+     "**Jubilant.** The frigate of Johann Faust, head of House Faust, whose plan won the Kraken's Maw. In the battle the Jubilant held the Coalition's defense together.",
+     "**Zephyr.** Sandros Magnus's small, fast sloop, whose sails he fills with spellwork. She is hired for speed, and the Lodges say no contract she has taken has ever arrived late.",
+     "**Karnivool.** A Hunters' ship and a traveling show at once, and the only company on the Roll that sells tickets. Avalan Grant is her captain and ringmaster, a Silver who has been told more than once that he is eligible for Gold, and has stayed Silver every time.",
+     "**Retribution's Wrath.** Reinhardt Holst's sloop, three years on the Roll. Her captain was disinherited by House Holst, is the youngest Gold in history, and stands seventeenth in the Ranking without ever once asking where."
+    ]
+   },
+   {
+    "title": "The rivals of the Board",
+    "paragraphs": [
+     "Four crews come up whenever the Board is talked about, and only three of them are on the Roll."
+    ],
+    "list": [
+     "**The Gilded Wake.** Captain Odessa Braith's house-sponsored darlings. A great house pays for their colors, their retainers and their ship. They arrive second, claim credit first, and fight with headlines and lawyers as readily as with blades.",
+     "**The Saltborn Nine.** Warden Rhona Cravoch's cold professionals, all Tarvan steel, who poach contracts by finishing them faster than anyone else. They have signed exactly nine Hunters for a hundred and sixty years, and a dead member's chair is won in a trial.",
+     "**The Second Sons.** Captain Lucan Alastor's disowned nobles and cashiered officers, chasing redemption at sea: reckless, generous and permanently broke. They will poach a contract and then share the purse with the crew they took it from.",
+     "**The Flensers.** \"Old Knife\" Petra Sallow's badge-stripped ex-Hunters, who butcher protected beasts in the Wilds and the Bonewilds and sell the parts through the Undertow. They are on no Ledger and so on no Roll, and no decent Lodge will name them, though every Lodge clerk knows where they drink."
     ]
    },
    {
@@ -19412,9 +19435,43 @@
       ]
      ]
     }
+   },
+   {
+    "title": "Did you know?",
+    "list": [
+     "Five of this season's Thirty sail on the Crimson Tide: Bramgard, Albion Tempest, the Hangman, Gorman and Kirith. No other company has more than two.",
+     "The Banestorm brothers are the only captains on the Company Roll printed as one, and they share a single Ranking card. They ask for two every year and are refused.",
+     "Retribution's Wrath is the youngest company on the Roll with a Gold captain.",
+     "Nobody has ever seen the Iron Swan take on coal."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Oldest name",
+    "the Saltborn Nine, 160 years"
+   ],
+   [
+    "Highest in the Ranking",
+    "Titania of the Iron Swan, eleventh"
+   ],
+   [
+    "Most of the Thirty",
+    "the Crimson Tide, five"
+   ],
+   [
+    "Most hands",
+    "the Last Word, 584 in three hulls"
+   ],
+   [
+    "Signed at",
+    "Goldwind, Southhaven and Saltreach"
+   ],
+   [
+    "On no Roll",
+    "the Flensers"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -19444,16 +19501,33 @@
   "summary": "Not a rank: the iron coin a candidate needs to sit the Trials of Ascension. Only 300 are struck each year.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Not a rank",
     "paragraphs": [
-     "There is no Iron rank. To sit the yearly Trials of Ascension you need a Hunter's endorsement, which is usually an iron: an iron coin struck with the Hunters' shield.",
-     "Only 300 irons are struck each year.",
-     "Whoever presents an iron sits the Trials. Lose yours, and someone else uses it, and that is your problem.",
-     "A candidate carrying one is called an iron, and \"still carrying iron\" means a rookie who has not yet sat the Trials.",
-     "Hunters buy irons at the Crucible in Ironfort, up to two a year at 10 Orsals each, or earn them on important contracts. Some contracts pay in an iron, and a Hunter may ask for one as part of the fee.",
-     "Most candidates work under the Hunter who gave them their iron. It is only a duty if the iron was given on that condition; an iron given without strings binds nothing.",
+     "There is no Iron rank. To sit the yearly Trials of Ascension you need a Hunter's endorsement, which is usually an iron: an iron coin struck with the Hunters' shield. Only 300 are struck each year.",
+     "A candidate carrying one is called an iron, and \"still carrying iron\" means a rookie who has not yet sat the Trials."
+    ]
+   },
+   {
+    "title": "Getting one",
+    "list": [
+     "**From the Crucible.** A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Anchors each.",
+     "**From a contract.** Some important contracts pay in an iron, and a Hunter may ask for one as part of the fee.",
+     "**On the black market.** In the Undertow an iron fetches 150 to 300 Anchors in the last season before the Trials.",
+     "**Whoever presents it sits.** Lose yours, and someone else uses it, and that is your problem."
+    ]
+   },
+   {
+    "title": "The Hunter who gave it",
+    "paragraphs": [
+     "Most candidates work under the Hunter who gave them their iron. It is only a duty if the iron was given on that condition; an iron given without strings binds nothing."
+    ]
+   },
+   {
+    "title": "One year's die",
+    "paragraphs": [
      "Every year's irons are struck to a new die, so last year's is worthless. You can sit the Trials as many times as you like, if you survive them, but each attempt needs a new iron.",
-     "The iron market is seasonal. The Crucible mints the year's irons one to two months after the Trials, so the market shuts for that window and reopens for the rest of the year, peaking as the next Trials approach. In the Undertow an iron fetches 150 to 300 Anchors in that last season."
+     "The iron market is seasonal. The Crucible mints the year's irons one to two months after the Trials, so the market shuts for that window and reopens for the rest of the year, peaking as the next Trials approach.",
+     "At the Vow the iron is set into the back of the new Bronze Sigil, and from then on it moves with its Hunter, from Sigil to Sigil."
     ]
    }
   ],
@@ -19464,7 +19538,7 @@
    ],
    [
     "Price at the Crucible",
-    "10 Orsals, two a year at most"
+    "10 Anchors, two a year at most"
    ],
    [
     "Black-market price",
@@ -19494,28 +19568,25 @@
   "category": "power",
   "region": "All regions",
   "subtitle": "The badge that knows its bearer",
-  "summary": "A Hunter's rank badge, forged at the Goldwind Lodge. It is bearer-bound: anyone else who holds it suffers, worse the higher the rank.",
+  "summary": "A Hunter's rank badge, made in one room at the Goldwind Lodge and cursed against anyone but its bearer. Every Bronze wears the same plain disc; at Silver a Hunter chooses a branch and designs their own.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "One room",
     "paragraphs": [
-     "Every Hunter's Sigil is made in one place: the Sigil-Forge of the Goldwind Lodge, by the Sigilwrights under the Master Sigilwright, one of the most prestigious titles in the guild.",
-     "The curse is forged in. A Sigil carried by anyone but its rightful bearer works on them, and the longer it is held, the worse it gets. None of it kills.",
-     "Bronze: a mild headache, and a numbness in the hand that spreads with time.",
-     "Silver: nausea and vomiting, fainting spells, and a slow drain of strength.",
-     "Gold: like a deadly poison taking hold: fever, weakness, and pain that build by the hour.",
-     "Rank protects. A Silver Hunter is immune to a Bronze Sigil, and a Gold Hunter to Silver and Bronze.",
-     "Branches. Every Hunter belongs to a branch, and the branch is worked into the Sigil:",
-     "Mage: arcane motifs, crystals, and glyphs.",
-     "Scout: feathers, arrows, and predators.",
-     "Diplomat: scrolls, olive branches, and symbols of union.",
-     "Warrior: shields, weapons, and bold lines.",
-     "Design by rank:",
-     "Bronze: a simple single piece of bronze, with the iron of the Hunter who vouched for it set into the back.",
-     "Silver: engraved, often inlaid with gems or fine detail.",
-     "Gold: ornate and made of several materials, showing the bearer's deeds. A Gold Sigil may carry two branches.",
-     "Platinum: enchanted platinum of a craft no one else can match.",
-     "Awakened Sigils. Rarely, a Sigil awakens: it becomes a sentient thing with a personality of its own and bonds with its bearer like a partner."
+     "Every Sigil in the islands is made in one place: the Sigil-Forge of the Goldwind Lodge, by the Sigilwrights under the Master Sigilwright, one of the most prestigious titles in the guild. A Hunter of the Frosthold Lodge and a Hunter of the Jakupur Lodge carry badges from the same room.",
+     "A Sigil is lent, as the Code says, and it goes back to the Lodge when its Hunter falls."
+    ]
+   },
+   {
+    "title": "The curse",
+    "paragraphs": [
+     "The curse is forged in. A Sigil carried by anyone but its rightful bearer works on them, and the longer it is held, the worse it gets. None of it kills."
+    ],
+    "list": [
+     "**Bronze:** a mild headache, and a numbness in the hand that spreads with time.",
+     "**Silver:** nausea and vomiting, fainting spells, and a slow drain of strength.",
+     "**Gold:** like a deadly poison taking hold: fever, weakness, and pain that build by the hour.",
+     "**Rank protects.** A Silver Hunter is immune to a Bronze Sigil, and a Gold Hunter to Silver and Bronze."
     ]
    },
    {
@@ -19524,13 +19595,13 @@
      "A Sigil shows what its bearer is for. Every one is made at the Sigil-Forge."
     ],
     "list": [
-     "**Bronze is the same for everyone.** A Bronze Hunter has no branch yet. Every Bronze Sigil is the same plain disc with the order’s common mark, the Star and Wave, and the iron of the Hunter who vouched for the bearer set into the back.",
+     "**Bronze is the same for everyone.** A Bronze Hunter has no branch yet. Every Bronze Sigil is the same plain disc with the order's common mark, the Star and Wave, and the iron of the Hunter who vouched for the bearer set into the back. The iron stays with its Hunter: every time they rise and are given a new Sigil, the same iron is set into the back of it.",
      "**At Silver, you choose.** A new Silver declares a branch and designs their own Sigil with a Sigilwright. The branch’s device must stand in the center. The shape, the field, the flourish, and the stone are theirs.",
      "**Two branches:** a Hunter may belong to more than one branch, and two is the limit. The devices are crossed, the first-earned on top, as Albion Tempest’s blade and quill are.",
      "**Honorary branches:** a master of a branch can stand sponsor for a Hunter and name them an honorary member, for work done well by someone who can’t give it their whole time. The master answers for that work. It carries no device. It is shown by that branch’s stone, set small at the foot of the Sigil. Albion Tempest is an honorary Craftwright.",
      "**Gold:** recast in gold to the bearer’s design, with a stud for each great deed in the Ledger, up to eight.",
      "**Platinum:** pale, and bare. It shows its design to its bearer and to no one else.",
-     "**The foot and the back:** the Lodge’s mark at the foot; on the back, a name and a year."
+     "**The foot and the back:** the Lodge's mark at the foot; on the back, a name, a year, and the iron."
     ]
    },
    {
@@ -19593,6 +19664,12 @@
     }
    },
    {
+    "title": "Awakened Sigils",
+    "paragraphs": [
+     "Very rarely, a Sigil awakens. It becomes a sentient thing with a personality of its own, bonds with its bearer like a partner, and changes with them as they rise in rank."
+    ]
+   },
+   {
     "title": "Draw yours",
     "paragraphs": [
      "The Adventurers section has a Sigil bench: choose a rank and a branch or two, and it draws the badge."
@@ -19603,7 +19680,7 @@
     "paragraphs": [],
     "list": [
      "Every Sigil in the islands is made in one room, the Sigil-Forge of the Goldwind Lodge.",
-     "The back of a Sigil carries a name and a year, and nothing else.",
+     "The back of a Sigil carries a name, a year, and the iron that let its bearer sit the Trials, with that year's die still showing.",
      "Nobody but the Ten knows what is on a Platinum Sigil.",
      "A Bronze who says they already know their branch is told, kindly, to say it again in three years.",
      "A Hunter with three branches is a joke Hunters tell about people who can’t say no."
@@ -19617,7 +19694,19 @@
    ],
    [
     "Branches",
-    "Mage, Scout, Diplomat, Warrior"
+    "Slayer, Channeler, Pathfinder, Herald, Keeper, Craftwright, Delver"
+   ],
+   [
+    "Branches per Hunter",
+    "two at most"
+   ],
+   [
+    "The curse",
+    "worse with every rank, and never deadly"
+   ],
+   [
+    "On the back",
+    "a name, a year, and the iron"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -19645,25 +19734,41 @@
   "category": "power",
   "region": "All regions",
   "subtitle": "The yearly proving",
-  "summary": "The Hunters' yearly exam, held in the month of Ezra. Its last leg is the Vow, where the candidate's iron is set into a new Bronze Sigil.",
+  "summary": "The Hunters' yearly exam, held in the month of Ezra in several Lodge ports on the same days. You need an iron to sit it, and its last leg is the Vow, where the candidate's iron is set into a new Bronze Sigil.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Once a year, in Ezra",
     "paragraphs": [
-     "The Trials of Ascension are the Hunters' exam, held once a year, in Ezra, the month of Mast and Sail.",
-     "You need an iron to sit them.",
-     "Those who pass swear the Oath and are made Bronze.",
-     "A candidate who fails is encouraged to sit them again; a few are offered support roles instead: clerks, quartermasters, Lodge staff, and the hands that keep the Hunters' ships at sea.",
-     "Shedding iron. The last leg of the Trials is the Vow, where the candidate swears the Oath before the hall. The iron they carried is set into the back of their new Bronze Sigil while the hall watches.",
-     "Turn any Hunter's Sigil over and that year's die shows.",
-     "Every Bronze Sigil therefore carries the iron of the Hunter who vouched for it.",
-     "The iron is spent in the Sigil, so it cannot be sold, pawned, or presented again."
+     "The Trials of Ascension are the Hunters' exam. They are held once a year, in Ezra, the month of Mast and Sail, under Ezra's shield, and in several Lodge ports on the same days. Those who pass swear the Oath and are made Bronze.",
+     "Ezra's priests bless every candidate on the morning of the first trial. By noon half the candidates have painted a black wing on the inside of the wrist, for Kyrrathul, to whom Hunters chasing rank pray the night before."
     ]
    },
    {
-    "title": "Copying the Articles",
+    "title": "The way in",
     "paragraphs": [
-     "Before the Trials every candidate copies the Ironfort Articles out by hand, and hands the copy in. At the Vow, the candidate speaks six verses of the Code alone, and the hall answers with the seventh."
+     "You need an iron to sit the Trials: a Hunter's endorsement, an iron coin the Crucible strikes to a new die every year. Last year's iron is worthless.",
+     "Before the Trials every candidate copies the Ironfort Articles out by hand, and hands the copy in."
+    ]
+   },
+   {
+    "title": "Shedding iron",
+    "paragraphs": [
+     "The last leg of the Trials is the Vow. Before the hall, the candidate speaks the first six verses of the Code alone, and the hall answers with the seventh. Then the candidate swears the Oath, and the iron they carried is set into the back of their new Bronze Sigil while the hall watches.",
+     "Turn any Hunter's Sigil over and that year's die shows. Every Bronze Sigil carries the iron of the Hunter who vouched for it, and the iron is spent: it cannot be sold, pawned, or presented again. It moves with its Hunter instead, from Sigil to Sigil as they rise."
+    ]
+   },
+   {
+    "title": "Those who fail",
+    "paragraphs": [
+     "A candidate who fails is encouraged to sit the Trials again, as many times as they like, if they survive them, with a new iron each time. A few are offered support roles instead: clerks, quartermasters, Lodge staff, and the hands that keep the Hunters' ships at sea."
+    ]
+   },
+   {
+    "title": "After the Vow",
+    "list": [
+     "**The Ranking.** On the day of the Vow the year's Ranking is posted in full, and the Inkers' Circle brings out the new season of Ranking cards.",
+     "**Signing season.** In the weeks after the Vow the old companies court the new Bronzes of every Lodge port with dinners, dares, and offers. A Bronze with three invitations is the talk of the Lodge. One with none signs a new line, and some of the great names began exactly that way.",
+     "**The new irons.** The Crucible mints the next year's irons one to two months after the Trials, and the iron market shuts until they are ready."
     ]
    }
   ],
@@ -19673,12 +19778,20 @@
     "once a year, in Ezra"
    ],
    [
+    "Where",
+    "several Lodge ports, on the same days"
+   ],
+   [
     "Entry",
-    "an iron"
+    "an iron of that year's die"
    ],
    [
     "Ends with",
     "the Vow and the Oath"
+   ],
+   [
+    "Afterwards",
+    "the Ranking posted in full, and signing season"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -25825,7 +25938,7 @@
    {
     "title": "The faithful",
     "paragraphs": [
-     "The University of Goldwind is his house in practice, though it has never said so in its statutes. Gnomes lean toward him beside Rhor and their own Tik. His priests are more often librarians and examiners than preachers."
+     "The University of Kalvatar is his house in practice, though it has never said so in its statutes. Gnomes lean toward him beside Rhor and their own Tik. His priests are more often librarians and examiners than preachers."
     ]
    },
    {
@@ -47387,7 +47500,7 @@
    ],
    [
     "An iron",
-    "10 Orsals at the Crucible, two a year at most"
+    "10 Anchors at the Crucible, two a year at most"
    ]
   ],
   "sections": [
@@ -47444,7 +47557,7 @@
      "There is no Iron rank. A candidate needs a Hunter's endorsement to sit the yearly **Trials of Ascension**, usually an **iron**: an iron coin struck with the Hunters' shield, only 300 a year."
     ],
     "list": [
-     "**The cost.** An iron costs a Hunter 10 Orsals at the Crucible, the Hunters' founding house at Ironfort, two a year at most. Some important contracts pay in an iron, and a Hunter may ask for one as part of the fee.",
+     "**The cost.** An iron costs a Hunter 10 Anchors at the Crucible, the Hunters' founding house at Ironfort, two a year at most. Some important contracts pay in an iron, and a Hunter may ask for one as part of the fee.",
      "**The candidate.** A candidate carrying an iron takes no contracts of their own. Most work under the Hunter who gave them the iron, for board and 2 to 5 Tides a job, until the Trials.",
      "**The die.** Every year's irons are struck to a new die, and last year's are worthless. Selling one to a hopeful who cannot tell the dies apart is the oldest swindle on the docks.",
      "**On the docks,** an iron sells for 150 to 300 Anchors in the season before the Trials, and nobody asks where it came from."
@@ -50006,7 +50119,7 @@
    ],
    [
     "Bells",
-    "five in each rank, from 1,000 to 23,000 Orsals"
+    "five in each rank, from 1,000 to 23,000 Anchors"
    ],
    [
     "A bell needs",
@@ -50053,10 +50166,10 @@
    {
     "title": "Filling the cord",
     "paragraphs": [
-     "Bells are counted in Orsals, in the company’s cord-count, the column the Chronicler keeps beside its line in the Ledger. The first bell is a thousand Orsals, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder). Three things fill a bell, and it rings only when all three have gone into it, each at least a fifth of it: no company can buy a bell, work one up alone, or tax its own members up the cord. Beyond the fifths, any mix will do."
+     "Bells are counted in Anchors, in the company’s cord-count, the column the Chronicler keeps beside its line in the Ledger. The first bell is a thousand Anchors, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder). Three things fill a bell, and it rings only when all three have gone into it, each at least a fifth of it: no company can buy a bell, work one up alone, or tax its own members up the cord. Beyond the fifths, any mix will do."
     ],
     "list": [
-     "**Deeds.** The pay of every contract the company keeps counts in full: a contract worth fifty Orsals puts fifty on the count. The company keeps the money; the count only measures the work. A Bronze company hunting goat-killers fills its cord slowly, and a Gold company that brings down a four-hundred-Orsal monster hears its bells come by the season.",
+     "**Deeds.** The pay of every contract the company keeps counts in full: a contract worth fifty Anchors puts fifty on the count. The company keeps the money; the count only measures the work. A Bronze company hunting goat-killers fills its cord slowly, and a Gold company that brings down a four-hundred-Anchor monster hears its bells come by the season.",
      "**The share of the cord.** What the members pay into the company’s chest from their own purses, at the rate the articles set for each post. It counts as it is paid in.",
      "**Gifts.** Donations to the company, in coin or in kind: a sponsor’s purse, a patron’s gift, a rare thing given to the hall. The Chronicler weighs each at its worth."
     ]
@@ -67360,11 +67473,11 @@
    ],
    [
     "The first bell",
-    "1,000 Orsals"
+    "1,000 Anchors"
    ],
    [
     "The last gold bell",
-    "23,000 Orsals"
+    "23,000 Anchors"
    ],
    [
     "Every bell",
@@ -67379,11 +67492,11 @@
    {
     "title": "The price of a bell",
     "paragraphs": [
-     "Every bell costs a quarter more than the one before it, rounded the way the Chroniclers like their sums. A new company rings its first bronze bell for a thousand Orsals. The first silver bell and the first gold bell are the bells of the Rising: a company fills them only when most of its Hunters hold that rank, and when one rings, the old bells come off the cord.",
-     "A company that has rung every bell on the ladder has filled 111,250 Orsals into its count. Fewer than a dozen companies in the islands ever have, and every one of them is older than its oldest member."
+     "Every bell costs a quarter more than the one before it, rounded the way the Chroniclers like their sums. A new company rings its first bronze bell for a thousand Anchors. The first silver bell and the first gold bell are the bells of the Rising: a company fills them only when most of its Hunters hold that rank, and when one rings, the old bells come off the cord.",
+     "A company that has rung every bell on the ladder has filled 111,250 Anchors into its count. Fewer than a dozen companies in the islands ever have, and every one of them is older than its oldest member."
     ],
     "table": {
-     "caption": "The price of each bell, in Orsals",
+     "caption": "The price of each bell, in Anchors",
      "headers": [
       "Rank",
       "1st",
@@ -67423,8 +67536,8 @@
    {
     "title": "Filling a bell",
     "paragraphs": [
-     "Three things fill a bell: deeds (the full pay of every contract the company keeps), the share of the cord (what its members pay into its chest), and gifts (donations in coin or in kind, sponsors’ purses among them). Each of the three must carry at least a fifth of every bell. Beyond that, the company fills it however it likes.",
-     "So a Bronze company with two bells needs fifteen hundred Orsals for its third, and at least three hundred of them from each source. It brings down a river-drake for nine hundred, its members pay three hundred into the chest over the season, and a chandler who wants his mark under their colors gives three hundred more. The Chronicler weighs it, and the bell rings."
+     "Three things fill a bell: deeds (the full pay of every contract the company keeps), the share of the cord (what its members pay into its chest), and gifts (donations in coin or in kind, sponsors’ purses among them). Each of the three must carry at least a fifth of every bell. Beyond that, the company fills it however it likes. Orsals and other coin are converted to their Anchor value before the Chronicler enters them in the count.",
+     "So a Bronze company with two bells needs 1,500 Anchors for its third, at least 300 from each source. Over several seasons, its contracts bring in 900 Anchors, including the hunt for a river-drake. Its members pay 300 Anchors into the chest, and a chandler who wants his mark under their colors gives another 300 Anchors. The Chronicler weighs it, and the bell rings."
     ]
    },
    {
