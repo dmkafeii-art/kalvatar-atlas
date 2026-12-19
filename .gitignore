@@ -4,3 +4,4 @@
 /server/.env*
 /.wrangler/
 /server/wrangler.production.json
+/.solo-build/
