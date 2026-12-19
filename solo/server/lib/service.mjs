@@ -497,10 +497,10 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!RETCON_ALPHA)return error(403,'continuity_disabled');
     const b=await readBody(request);
     if(!REQUEST_ID.test(b?.requestId||'')||!Number.isInteger(b.expectedVersion)||b.expectedVersion<1||
-       typeof b.npcId!=='string'||b.npcId.length>120||b.confirmed!==true)return error(400,'invalid_continuity');
+       typeof b.npcId!=='string'||b.npcId.length>120||b.confirmed!==true||(b.repairKind!==undefined&&!['party','presence'].includes(b.repairKind)))return error(400,'invalid_continuity');
     const s=await loadSave(id,user.userId);
     if(!s)return error(404,'not_found');
-    const action={type:'correction',npcId:b.npcId};
+    const action={type:'correction',npcId:b.npcId,...(b.repairKind?{repairKind:b.repairKind}:{})};
     const requestHash=await sha256Hex(canonical({expectedVersion:b.expectedVersion,action}));
     const prior=await stmt('SELECT request_hash,response FROM solo_turns WHERE save_id=? AND turn_id=?',id,b.requestId).first();
     if(prior){
@@ -511,7 +511,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }
     if(s.row.version!==b.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     if(s.state.pendingCheck)return error(409,'roll_required');
-    const result=engine.repairRoomGuest(s.state,b.npcId);
+    const result=engine.repairRoomGuest(s.state,b.npcId,b.repairKind);
     const version=b.expectedVersion+1,stored={saveId:id,version,turn:result.response,journal:journalEntry(s.state,result,action)};
     const secret=nextSecretForTurn(s,version,b.requestId,action,s.secret.retconDiceBasis??b.expectedVersion,s.state);
     try{

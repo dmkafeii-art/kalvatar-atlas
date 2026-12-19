@@ -119,7 +119,7 @@ for(const lang of ['en','es']){
   const beforeRepair=JSON.stringify({relationship:legacy.npcs[id].relationship,memory:legacy.npcs[id].memory,room:legacy.lodging,purse:legacy.purse,time:legacy.time});
   ok(E.playerView(legacy).companionRepairCandidates.some(n=>n.id===id),'registered Nell guest has explicit party repair '+lang);
   ok(E.affordances(legacy).find(a=>a.id===invite)?.reason==='not_enough_trust','ordinary recruitment still gated '+lang);
-  const repair=E.repairRoomGuest(JSON.parse(JSON.stringify(legacy)),id);
+  const repair=E.repairRoomGuest(JSON.parse(JSON.stringify(legacy)),id,'party');
   const fixed=repair.state;
   ok(fixed.party.companions.filter(n=>n===id).length===1&&fixed.npcs[id].status==='companion'&&repair.response.action.id==='continuity:companion:'+id,'repair registers party instead of merely presence '+lang);
   ok(JSON.stringify({relationship:fixed.npcs[id].relationship,memory:fixed.npcs[id].memory,room:fixed.lodging,purse:fixed.purse,time:fixed.time})===beforeRepair,'repair preserves relationship, room, money and clock '+lang);

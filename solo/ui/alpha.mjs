@@ -537,8 +537,9 @@ $('continuityCancel').onclick=()=>{$('continuityForm').hidden=true;continuityReq
 $('continuityForm').onsubmit=async e=>{
  e.preventDefault();const npcId=$('continuityNpc').value;
  if(busy||pending||!save||view?.pendingCheck||![...(view?.roomRepairCandidates||[]),...(view?.companionRepairCandidates||[])].some(n=>n.id===npcId))return;
- const fingerprint=save.id+':'+save.version+':'+npcId;
- if(continuityRequest?.fingerprint!==fingerprint)continuityRequest={fingerprint,body:{requestId:crypto.randomUUID(),expectedVersion:save.version,npcId,confirmed:true}};
+ const repairKind=(view.companionRepairCandidates||[]).some(n=>n.id===npcId)?'party':'presence';
+ const fingerprint=save.id+':'+save.version+':'+npcId+':'+repairKind;
+ if(continuityRequest?.fingerprint!==fingerprint)continuityRequest={fingerprint,body:{requestId:crypto.randomUUID(),expectedVersion:save.version,npcId,confirmed:true,repairKind}};
  busy=true;clearError();renderGame();
  try{
   const r=await api('saves/'+save.id+'/continuity','POST',continuityRequest.body);
