@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-18, Nova: Nell Brackwater
+
+- Kafeii approved Nell Brackwater's portrait and her public Atlas profile. Added the source-limited bilingual folk entry (Sentinel Docks, Goldwind, dockworker, appearance and desire to see other shores), linked to Goldwind and the Sentinel. Distinct from Nell Merrow; no shared first-name alias, private adventure details, or game-state changes.
+- Approved image stored as three uncropped WebP variants, registered with native 1086 × 1448 dimensions and bilingual alt text. Share pages generated using the repository script. Cache revisions bumped. Full repository CI and deployed browser verification still required.
+
 ## 2026-12-18, Nova: official portal Campaigns section
 
 - Kafeii chose a dedicated public Campaigns section at `kalvatar.com/#campaigns` and the existing tabletop app at `campaigns.kalvatar.com`. The portal navigation and third destination card scroll to the new bilingual section. Its two pathways lead to the existing campaign hall (`#campaigns`) and invitation form (`#use-invitation`); no private data copied, no new dependencies or art, no changes to campaign API, authentication or runtime storage.

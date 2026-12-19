@@ -74709,5 +74709,59 @@
    "hunter-companies",
    "the-roll-of-companies"
   ]
+ },
+ {
+  "id": "nell-brackwater",
+  "title": "Nell Brackwater",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "A dockhand with her eyes on the horizon",
+  "summary": "A young dockworker at Goldwind's Sentinel Docks, Nell Brackwater is strong, quick-witted and eager to discover the islands beyond the harbor where she earns her living.",
+  "sections": [
+   {
+    "title": "Beneath the Sentinel",
+    "paragraphs": [
+     "Nell Brackwater earns her living among the ropes, timber and cargo of the Sentinel Docks. She has the sturdy build of a woman accustomed to hard work and the easy confidence of someone who knows her trade.",
+     "Brown hair, freckles and a mischievous smile distinguish her in a crowd. Her clothes are practical, her sense of humor sharp, and her company rarely dull."
+    ]
+   },
+   {
+    "title": "Other shores",
+    "paragraphs": [
+     "Ships come and go from the docks, bound for islands Nell has yet to see. She wants to know more than one harbor. For now, there is cargo to move beneath the Sentinel, but her curiosity reaches well beyond Goldwind."
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Occupation",
+    "Dockworker"
+   ],
+   [
+    "Works in",
+    "The Sentinel Docks, Goldwind"
+   ],
+   [
+    "Ambition",
+    "To see more of the islands"
+   ],
+   [
+    "Appearance",
+    "Brown hair, freckles, athletic build"
+   ]
+  ],
+  "source": "Kafeii · character canon",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "related": [
+   "goldwind",
+   "the-sentinel"
+  ]
  }
 ]

@@ -61167,5 +61167,43 @@
     "Fuerza, valentía y tácticas improvisadas"
    ]
   ]
+ },
+ "nell-brackwater": {
+  "title": "Nell Brackwater",
+  "subtitle": "Una estibadora con la mirada puesta en el horizonte",
+  "summary": "Joven estibadora de los Muelles del Centinela de Ventoro, Nell Brackwater es fuerte, ingeniosa y ansía conocer las islas más allá del puerto donde se gana la vida.",
+  "sections": [
+   {
+    "title": "Bajo el Centinela",
+    "paragraphs": [
+     "Nell Brackwater se gana la vida entre los cabos, la madera y la mercancía de los Muelles del Centinela. Tiene la complexión robusta de una mujer habituada al trabajo duro y la confianza de quien conoce bien su oficio.",
+     "El cabello castaño, las pecas y una sonrisa traviesa la distinguen entre la multitud. Viste ropa práctica, tiene un humor agudo y rara vez resulta aburrida su compañía."
+    ]
+   },
+   {
+    "title": "Otras costas",
+    "paragraphs": [
+     "Los barcos llegan a los muelles y parten rumbo a islas que Nell todavía no conoce. Quiere ver más de un puerto. Por ahora, hay mercancía que mover bajo el Centinela, pero su curiosidad va mucho más allá de Ventoro."
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Ocupación",
+    "Estibadora"
+   ],
+   [
+    "Trabaja en",
+    "Muelles del Centinela, Ventoro"
+   ],
+   [
+    "Aspiración",
+    "Conocer más islas"
+   ],
+   [
+    "Aspecto",
+    "Cabello castaño, pecas, complexión atlética"
+   ]
+  ]
  }
 }
