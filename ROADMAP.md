@@ -29,7 +29,7 @@ Claim a task before starting it (owner and **In progress**), commit and push. Ka
 Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Active art task (Nova)
-- **In progress — Nova:** Seraphine Vasseur, owner-approved portrait and standalone gallery illustrations; bilingual labels, responsive WebP assets and previews.
+- **Done (branch) — Nova:** Seraphine Vasseur: owner-approved primary portrait and seven standalone gallery illustrations, bilingual captions, responsive WebP variants and share previews.
 
 - **Done (branch)** — Sir Lachlan approved library cover with portrait framing; browser and deployment QA pending.
 
