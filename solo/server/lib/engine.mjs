@@ -11,6 +11,7 @@ import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } f
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
+import { reviewNarration } from './narrator/review.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
 import { activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
 import { contactsHere, advanceContact, contactContext, contactPortrayal, restoreContacts, directContactSearch } from './contacts.mjs';
@@ -233,6 +234,28 @@ export function suggest(list, n) {
     out.push(a); perKind[a.kind] = (perKind[a.kind] || 0) + 1;
   }
   return out;
+}
+
+// What the narration review compares the prose against: only committed facts of this turn.
+function narrationFacts({ before, after, ctx, offered, selected, here, clockBefore, clockAfter }) {
+  const both = v => [...new Set([textOf(v, 'en'), textOf(v, 'es')].filter(Boolean))];
+  const hereIds = new Set(here.map(n => n.id));
+  const prices = [...offered].flatMap(a => [a.price, a.wage].filter(Number.isSafeInteger));
+  const steps = (selected?.routinePlan?.steps || []).map(s => s.bits).filter(Number.isSafeInteger);
+  return {
+    language: after.language,
+    hours: [clockBefore.time.hour, clockAfter.time.hour],
+    absent: Object.values(after.npcs).filter(n => !hereIds.has(n.id)).map(n => ({ id: n.id, names: both(n.name) })),
+    present: here.flatMap(n => both(n.name)),
+    amounts: [...prices.flatMap(p => [1, 2, 3, 4, 5, 6].map(q => p * q)), ...steps, steps.reduce((a, b) => a + Math.abs(b), 0),
+      before.purse.bits, after.purse.bits, Math.abs(after.purse.bits - before.purse.bits)],
+    amountTexts: [...offered.map(a => textOf(a.label, after.language)), ctx.resolution?.authored || '', ctx.input?.inCharacter || '',
+      ...(ctx.lore || []).map(l => l.text || ''), ...(ctx.sceneEvents || []), ...(ctx.recent || []).map(t => t.summary || '')],
+    spent: Math.max(0, before.purse.bits - after.purse.bits),
+    paidAmounts: [selected?.price, ...steps.map(Math.abs)].filter(Number.isSafeInteger),
+    carried: [...before.inventory, ...after.inventory].flatMap(i => both(i.name)),
+    sheet: [after.character.sheetReference, after.character.appearance, after.character.bio, after.character.profession].filter(x => typeof x === 'string').join(' '),
+  };
 }
 
 export function createEngine({ world, scenarios = [] }) {
@@ -1860,6 +1883,12 @@ export function createEngine({ world, scenarios = [] }) {
     const open = affordances(next).filter(a => a.available);
     const choices = suggestedActions(open,nv.value.choices,next.history.focus).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
+    // Mark, never mend: a private note of prose that disagrees with what the engine committed.
+    if (!restoring && !oocOnly) {
+      const review = reviewNarration(nv.value.narration, narrationFacts({ before: state, after: next, ctx: narrateCtx,
+        offered: [...offered, ...after], selected, here: npcsHere(next), clockBefore: clockOf(state), clockAfter: clockOf(next) }));
+      if (review.length) record.review = review;
+    }
     record.dice = dice.used;
     record.affordance = selected?.id || null;
     record.notes = notes;
