@@ -37,3 +37,7 @@ Spanish: the same sections, facts and lists, in the terms the newer entries use 
 - **Batch 4, outlaws:** undertow, free-tide, most-wanted, vice-and-the-black-market.
 - **Batch 5, folk stubs (29 to 66 words):** the Southern campaign folk (agari, beck, cassian-virel, grolsh, hadros-morvain, hugo-goldvein, lyle-lynch, mithras-steelheart, otto-van-galen, rhal, viktor-goldvein) and the Library folk (edrin, elara, greyhook-goat, mara-venn, nell-merrow, orla-dane, ottilie-brask, pip, renna-quill, sabine-holt, ser-lucan-pomfrey, sergeant-dace, tamsin-reyle, tavi). These can only gain a facts box and what other entries already say about them; anything more needs Kafeii's notes.
 - **Format only (long, but lists written as paragraphs):** hundred-and-fifty-ways, iron-table, jobs-and-wages, eight-doors.
+
+## Integration decisions (19 December)
+
+Owner approved the batch. The Trials and retained iron rulings stand. The Crucible price is 10 Anchors. Count company bells in Anchors at the existing threshold numbers; convert other coin to Anchor value. The example third bell is filled by repeated contracts across seasons, not a single inflated Bronze contract. Preserve the 20% minimum per source. Tablero denotes the contract board, while Junta denotes a governing board. Other privileges and room costs are not bell thresholds and remain as published.

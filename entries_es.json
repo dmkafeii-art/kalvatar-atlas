@@ -4150,7 +4150,7 @@
    {
     "title": "El precio de un contrato",
     "paragraphs": [
-     "La Logia cobra su diezmo: un Ancla de cada diez. Los contratos publicados en la Junta son legales y se pagan con modestia. El trabajo del Mercado Gris, sin publicar, paga el doble, y le cuesta reputación a un Cazador si alguna vez sale a la luz. Los contratos de Platino no se publican nunca."
+     "La Logia cobra su diezmo: un Ancla de cada diez. Los contratos publicados en el Tablero son legales y se pagan con modestia. El trabajo del Mercado Gris, sin publicar, paga el doble, y le cuesta reputación a un Cazador si alguna vez sale a la luz. Los contratos de Platino no se publican nunca."
     ],
     "table": {
      "headers": [
@@ -6520,7 +6520,7 @@
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que la Junta no ha publicado ningún contrato.” (se oye en la Logia de Jakupur)"
+     "“Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que el Tablero no ha publicado ningún contrato.” (se oye en la Logia de Jakupur)"
     ]
    }
   ]
@@ -14789,7 +14789,7 @@
    ],
    [
     "Precio en el Crisol",
-    "10 [[Orsales|Orsals]], dos por año como máximo"
+    "10 [[Anclas|Anchors]], dos por año como máximo"
    ],
    [
     "Precio en el mercado negro",
@@ -14812,7 +14812,7 @@
    {
     "title": "Cómo conseguir uno",
     "list": [
-     "**Del Crisol.** Un Cazador puede comprar hasta dos por año en el [[Crisol|Crucible]] de [[Fuerte de Hierro|Ironfort]], a 10 [[Orsales|Orsals]] cada uno.",
+     "**Del Crisol.** Un Cazador puede comprar hasta dos por año en el [[Crisol|Crucible]] de [[Fuerte de Hierro|Ironfort]], a 10 [[Anclas|Anchors]] cada uno.",
      "**De un contrato.** Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de la paga.",
      "**En el mercado negro.** En la [[Resaca|Undertow]] un hierro vale de 150 a 300 [[Anclas|Anchors]] en la última temporada antes de las Pruebas.",
      "**Quien lo presenta, se presenta.** Si pierdes el tuyo y otro lo usa, ese es tu problema."
@@ -21692,7 +21692,7 @@
     "title": "Rumores",
     "paragraphs": [
      "“La historia de Halvenir, la que los campesinos no cuentan, la tiene a ella adentro.” (un guardián del canto de las Tierras Salvajes)",
-     "“Los sporrn no le tienen nada de miedo. Dicen que ella es la mitad de algo, y que ellos guardan la otra mitad.” (un Cazador de la Junta del sur)"
+     "“Los sporrn no le tienen nada de miedo. Dicen que ella es la mitad de algo, y que ellos guardan la otra mitad.” (un Cazador del Tablero del sur)"
     ]
    }
   ]
@@ -32282,14 +32282,14 @@
  },
  "khaz-aimar-maa-iq": {
   "title": "Khaz'Aimar Maa'iq",
-  "subtitle": "El Manonegra: un contrato que la Junta puede cerrar",
+  "subtitle": "El Manonegra: un contrato que el Tablero puede cerrar",
   "summary": "Capitán de la compañía de Cazadores La Última Palabra: un antiguo corsario de las islas secas con un brazo de obsidiana negra, cuya palabra es lo único que no vende.",
   "sections": [
    {
     "title": "Historia",
     "paragraphs": [
      "Khaz'Aimar Maa'iq capitanea La Última Palabra, una de las grandes tripulaciones de Cazadores, y la compañía lleva el nombre de su nave insignia, como manda la costumbre. Toma los contratos de las Logias y no jura lealtad a ninguna casa, corona ni bandera; como todo Cazador, solo responde a los [[Artículos de Fuerte de Hierro|Ironfort Articles]]. Su primera oficial es su esposa, Imra; en su tripulación están Ashok y Tecton; y a todos los llama la familia que eligió.",
-     "Un contrato que toma La Última Palabra es un contrato que la Junta puede cerrar: eso significa el nombre, y las Logias han aprendido a creerlo.",
+     "Un contrato que toma La Última Palabra es un contrato que el Tablero puede cerrar: eso significa el nombre, y las Logias han aprendido a creerlo.",
      "Antes del sello navegó como corsario con patente de corso, desde las islas secas de las Tierras Salvajes del Sur. Todavía viste como uno: turbante ornamentado, prendas oscuras con detalles dorados, capa, faja verde, y los anillos y brazaletes de las islas secas subiéndole por el antebrazo, pero solo por el izquierdo."
     ]
    },
@@ -32313,7 +32313,7 @@
    {
     "title": "Su palabra",
     "paragraphs": [
-     "Miente, engaña, negocia y pelea sucio, y no finge lo contrario: es un corsario de oficio, no un caballero. Pero cuando da su palabra, la promesa deja de estar en venta, y ni un rey, ni un enemigo, ni una fortuna pueden comprarla de vuelta. Por eso la Junta confía en La Última Palabra: los Cazadores juran que los contratos atan, y él es de los pocos que lo cumple sin que nadie lo vigile.",
+     "Miente, engaña, negocia y pelea sucio, y no finge lo contrario: es un corsario de oficio, no un caballero. Pero cuando da su palabra, la promesa deja de estar en venta, y ni un rey, ni un enemigo, ni una fortuna pueden comprarla de vuelta. Por eso el Tablero confía en La Última Palabra: los Cazadores juran que los contratos atan, y él es de los pocos que lo cumple sin que nadie lo vigile.",
      "“[[Todo tiene precio hasta que Khaz'Aimar te da su palabra. Después de eso, no hay Orsales suficientes en todas las islas.|Everything has a price until Khaz'Aimar gives you his word. After that, there aren't enough Orsals in all the islands.]]”"
     ]
    },
@@ -32508,19 +32508,19 @@
  "odessa-braith": {
   "title": "Odessa Braith",
   "subtitle": "Segunda en llegar, primera en los pliegos",
-  "summary": "Capitana de la Estela Dorada, los consentidos patrocinados de la Junta, que llegan segundos, se llevan el mérito primero y pelean con titulares y abogados tan a gusto como con espadas.",
+  "summary": "Capitana de la Estela Dorada, los consentidos patrocinados del Tablero, que llegan segundos, se llevan el mérito primero y pelean con titulares y abogados tan a gusto como con espadas.",
   "sections": [
    {
     "title": "La Estela Dorada",
     "paragraphs": [
-     "La Estela Dorada es una de las tripulaciones rivales con nombre de la Junta, y la más famosa de todas en los pliegos de noticias. Su gente son consentidos patrocinados: una gran casa les paga los colores, los criados y el barco, y espera ver su nombre en cada historia que traen a casa. Llegan segundos y se llevan el mérito primero.",
+     "La Estela Dorada es una de las tripulaciones rivales con nombre del Tablero, y la más famosa de todas en los pliegos de noticias. Su gente son consentidos patrocinados: una gran casa les paga los colores, los criados y el barco, y espera ver su nombre en cada historia que traen a casa. Llegan segundos y se llevan el mérito primero.",
      "Pelean con titulares y abogados tan a gusto como con espadas, y ganan más contratos en los pliegos que en el agua. El [[Círculo de los Entintadores|Inkers’ Circle]] imprime sus cartas, y las cartas se venden."
     ]
    },
    {
     "title": "El patrocinio",
     "paragraphs": [
-     "Las grandes casas y las firmas del Congreso patrocinan tripulaciones de Cazadores como patrocinan cuadras de carreras: colores, criados y expectativas. La gloria sube; el escándalo baja. La Estela Dorada es el modelo del arreglo, y la razón por la que media Junta no comparte muelle con una tripulación patrocinada."
+     "Las grandes casas y las firmas del Congreso patrocinan tripulaciones de Cazadores como patrocinan cuadras de carreras: colores, criados y expectativas. La gloria sube; el escándalo baja. La Estela Dorada es el modelo del arreglo, y la razón por la que la mitad de las tripulaciones del Tablero no comparte muelle con una tripulación patrocinada."
     ]
    },
    {
@@ -32571,13 +32571,13 @@
    {
     "title": "Exactamente nueve",
     "paragraphs": [
-     "Los Nueve Nacidos de la Sal son una de las tripulaciones rivales con nombre de la Junta: profesionales fríos e impecables que se quedan con contratos ajenos simplemente terminándolos más rápido que nadie. Siempre son nueve. Nadie los ha visto reclutar, y nadie los ha visto enterrar a nadie."
+     "Los Nueve Nacidos de la Sal son una de las tripulaciones rivales con nombre del Tablero: profesionales fríos e impecables que se quedan con contratos ajenos simplemente terminándolos más rápido que nadie. Siempre son nueve. Nadie los ha visto reclutar, y nadie los ha visto enterrar a nadie."
     ]
    },
    {
     "title": "Cómo trabajan",
     "paragraphs": [
-     "Los Nueve leen la Junta antes de que nadie más en la Logia esté despierto, toman el contrato que nadie supo ponerle bien el precio, y están de vuelta antes de que la tripulación que pensaba tomarlo haya terminado de desayunar. Las otras tripulaciones lo llaman robar contratos. Las [[Logias|Lodges]] lo llaman un contrato cerrado, y pagan."
+     "Los Nueve leen el Tablero antes de que nadie más en la Logia esté despierto, toman el contrato que nadie supo ponerle bien el precio, y están de vuelta antes de que la tripulación que pensaba tomarlo haya terminado de desayunar. Las otras tripulaciones lo llaman robar contratos. Las [[Logias|Lodges]] lo llaman un contrato cerrado, y pagan."
     ]
    },
    {
@@ -32628,18 +32628,18 @@
  "lucan-alastor": {
   "title": "Lucan Alastor",
   "subtitle": "Repudiado, generoso, siempre sin un cobre",
-  "summary": "Capitán de los Segundos Hijos, una tripulación rival de la Junta hecha de nobles repudiados y oficiales expulsados en busca de redención: temerarios, generosos y siempre sin un cobre.",
+  "summary": "Capitán de los Segundos Hijos, una tripulación rival del Tablero hecha de nobles repudiados y oficiales expulsados en busca de redención: temerarios, generosos y siempre sin un cobre.",
   "sections": [
    {
     "title": "Los Segundos Hijos",
     "paragraphs": [
-     "Los Segundos Hijos son una de las tripulaciones rivales con nombre de la Junta: nobles repudiados y oficiales expulsados que buscan su redención en el mar. Son temerarios, generosos y están siempre sin un cobre. Cada tripulación de la Junta tiene una historia de los Segundos Hijos salvándola, y otra de los Segundos Hijos empeorando las cosas."
+     "Los Segundos Hijos son una de las tripulaciones rivales con nombre del Tablero: nobles repudiados y oficiales expulsados que buscan su redención en el mar. Son temerarios, generosos y están siempre sin un cobre. Cada tripulación del Tablero tiene una historia de los Segundos Hijos salvándola, y otra de los Segundos Hijos empeorando las cosas."
     ]
    },
    {
     "title": "Amigos-enemigos",
     "paragraphs": [
-     "Las otras tripulaciones de la Junta los llaman amigos-enemigos, y lo dicen por las dos mitades. Los Segundos Hijos te roban un contrato y después reparten la bolsa con la tripulación a la que se lo robaron; se quedan con un muelle y después invitan una ronda a todos los que están en él. Pierden más peleas contra los abogados de la [[Estela Dorada|Gilded Wake]] que contra cualquier bestia."
+     "Las otras tripulaciones del Tablero los llaman amigos-enemigos, y lo dicen por las dos mitades. Los Segundos Hijos te roban un contrato y después reparten la bolsa con la tripulación a la que se lo robaron; se quedan con un muelle y después invitan una ronda a todos los que están en él. Pierden más peleas contra los abogados de la [[Estela Dorada|Gilded Wake]] que contra cualquier bestia."
     ]
    },
    {
@@ -33109,7 +33109,7 @@
     "title": "Antecedentes",
     "paragraphs": [
      "Crys es un forjado y un paladín, que juró el juramento de los antiguos: el viejo juramento de las cosas verdes, de la luz y de la alegría que vale la pena defender.",
-     "Crys es un [[Cazador|Hunter]] con cierta fama en el sur. Nadie en la Junta sabe quién construyó a Crys, y Crys no lo dice."
+     "Crys es un [[Cazador|Hunter]] con cierta fama en el sur. Nadie en el Tablero sabe quién construyó a Crys, y Crys no lo dice."
     ]
    },
    {
@@ -41088,7 +41088,7 @@
    ],
    [
     "Un hierro",
-    "10 [[Orsales|Orsals]] en el [[Crisol|Crucible]], dos al año como máximo"
+    "10 [[Anclas|Anchors]] en el [[Crisol|Crucible]], dos al año como máximo"
    ]
   ],
   "sections": [
@@ -41145,7 +41145,7 @@
      "No existe el rango de Hierro. Para presentarse a las **[[Pruebas de Ascensión|Trials of Ascension]]** de cada año un candidato necesita el aval de un Cazador, casi siempre un **hierro**: una moneda de hierro acuñada con el escudo de los Cazadores, solo 300 al año."
     ],
     "list": [
-     "**El costo.** Un hierro le cuesta a un Cazador 10 Orsales en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo. Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de su paga.",
+     "**El costo.** Un hierro le cuesta a un Cazador 10 Anclas en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo. Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de su paga.",
      "**El candidato.** Un candidato que lleva un hierro no toma contratos propios. Casi todos trabajan bajo el Cazador que les dio el hierro, por la comida y de 2 a 5 Mareas el trabajo, hasta las [[Pruebas|Trials]].",
      "**El cuño.** Los hierros de cada año se acuñan con un cuño nuevo, y los del año pasado no valen nada. Vendérselo a un esperanzado que no sabe distinguir los cuños es la estafa más vieja de los muelles.",
      "**En los muelles,** un hierro se vende por 150 a 300 Anclas en la temporada antes de las Pruebas, y nadie pregunta de dónde salió."
@@ -47119,11 +47119,11 @@
    ],
    [
     "La primera campana",
-    "1,000 [[Orsales|Orsals]]"
+    "1,000 [[Anclas|Anchors]]"
    ],
    [
     "La última campana de oro",
-    "23,000 Orsales"
+    "23,000 Anclas"
    ],
    [
     "Cada campana",
@@ -47138,8 +47138,8 @@
    {
     "title": "El precio de una campana",
     "paragraphs": [
-     "Cada campana cuesta una cuarta parte más que la anterior, redondeada como les gustan las cuentas a los Cronistas. Una compañía nueva hace sonar su primera campana de bronce por mil Orsales. La primera campana de plata y la primera de oro son las campanas del Ascenso: una compañía solo las llena cuando la mayoría de sus [[Cazadores|Hunters]] tiene ese rango, y cuando una suena, las campanas viejas salen del cordón.",
-     "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Orsales en su cuenta. Menos de una docena de compañías de las islas lo ha logrado alguna vez, y todas son más viejas que su miembro más viejo."
+     "Cada campana cuesta una cuarta parte más que la anterior, redondeada como les gustan las cuentas a los Cronistas. Una compañía nueva hace sonar su primera campana de bronce por mil Anclas. La primera campana de plata y la primera de oro son las campanas del Ascenso: una compañía solo las llena cuando la mayoría de sus [[Cazadores|Hunters]] tiene ese rango, y cuando una suena, las campanas viejas salen del cordón.",
+     "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Anclas en su cuenta. Menos de una docena de compañías de las islas lo ha logrado alguna vez, y todas son más viejas que su miembro más viejo."
     ],
     "table": {
      "headers": [
@@ -47176,14 +47176,14 @@
        "23,000"
       ]
      ],
-     "caption": "El precio de cada campana, en Orsales"
+     "caption": "El precio de cada campana, en Anclas"
     }
    },
    {
     "title": "Llenar una campana",
     "paragraphs": [
-     "Tres cosas llenan una campana: las hazañas (la paga entera de cada contrato que la compañía cumple), la parte del cordón (lo que sus miembros pagan a su cofre) y los regalos (donaciones en moneda o en especie, entre ellas las bolsas de los patrocinadores). Cada una de las tres tiene que poner por lo menos una quinta parte de cada campana. De ahí en adelante, la compañía la llena como quiera.",
-     "Así, una compañía de Bronce con dos campanas necesita mil quinientos Orsales para la tercera, y por lo menos trescientos de cada fuente. Derriba un draco de río por novecientos, sus miembros meten trescientos al cofre durante la temporada, y un proveedor de barcos que quiere su marca bajo sus colores da otros trescientos. El [[Cronista|Chronicler]] lo pesa, y la campana suena."
+     "Tres cosas llenan una campana: las hazañas (la paga entera de cada contrato que la compañía cumple), la parte del cordón (lo que sus miembros pagan a su cofre) y los regalos (donaciones en moneda o en especie, entre ellas las bolsas de los patrocinadores). Cada una de las tres tiene que poner por lo menos una quinta parte de cada campana. De ahí en adelante, la compañía la llena como quiera. Los Orsales y las demás monedas se convierten a su valor en Anclas antes de que el Cronista las anote en la cuenta.",
+     "Así, una compañía de Bronce con dos campanas necesita 1,500 Anclas para la tercera, al menos 300 de cada fuente. A lo largo de varias temporadas, sus contratos suman 900 Anclas, incluida la caza de un draco de río. Sus miembros aportan 300 Anclas al cofre, y un proveedor de barcos que quiere su marca bajo sus colores dona otras 300 Anclas. El Cronista lo pesa, y la campana suena."
     ]
    },
    {
@@ -49617,7 +49617,7 @@
     "paragraphs": [
      "“Los que los hicieron ya no están, y la Universidad no quiere decir quiénes eran. Yo creo que la Universidad lo sabe.” (un encuadernador de Ventoro)",
      "“Hay más de ellos dormidos bajo lo Salvaje que despiertos arriba. Salones enteros, parados en filas.” (un guía de Jakupur)",
-     "“No todos se hicieron con forma de persona. Una tripulación que venía del sur jura que vio un dragón de metal dorado que estaba quieto como una estatua hasta que se movió.” (una Cazadora de la Junta del sur)"
+     "“No todos se hicieron con forma de persona. Una tripulación que venía del sur jura que vio un dragón de metal dorado que estaba quieto como una estatua hasta que se movió.” (una Cazadora del Tablero del sur)"
     ]
    },
    {
@@ -51535,7 +51535,7 @@
    ],
    [
     "Campanas",
-    "cinco en cada rango, de 1,000 a 23,000 [[Orsales|Orsals]]"
+    "cinco en cada rango, de 1,000 a 23,000 [[Anclas|Anchors]]"
    ],
    [
     "Una campana pide",
@@ -51582,10 +51582,10 @@
    {
     "title": "Llenar el cordón",
     "paragraphs": [
-     "Las campanas se cuentan en Orsales, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Orsales, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
+     "Las campanas se cuentan en Anclas, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Anclas, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
     ],
     "list": [
-     "**Hazañas.** La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Orsales pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Orsales oye llegar sus campanas por temporada.",
+     "**Hazañas.** La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Anclas pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Anclas oye llegar sus campanas por temporada.",
      "**La parte del cordón.** Lo que los miembros pagan al cofre de la compañía de su propia bolsa, según la tasa que los artículos fijan para cada puesto. Cuenta conforme entra.",
      "**Regalos.** Donaciones a la compañía, en moneda o en especie: la bolsa de un patrocinador, el regalo de un mecenas, una cosa rara dada al salón. El Cronista pesa cada una por lo que vale."
     ]

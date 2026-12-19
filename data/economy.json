@@ -10336,13 +10336,13 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "Price at the Crucible: 10 Orsals, two a year at most",
-    "es": "Precio en el Crisol: 10 Orsales, dos por año como máximo"
+    "en": "Price at the Crucible: 10 Anchors, two a year at most",
+    "es": "Precio en el Crisol: 10 Anclas, dos por año como máximo"
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "iron#/facts/1"
@@ -10366,13 +10366,13 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Orsals each.",
-    "es": "Un Cazador puede comprar hasta dos por año en el Crisol de Fuerte de Hierro, a 10 Orsales cada uno."
+    "en": "A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Anchors each.",
+    "es": "Un Cazador puede comprar hasta dos por año en el Crisol de Fuerte de Hierro, a 10 Anclas cada uno."
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "iron#/sections/1/list/0"
@@ -16246,13 +16246,13 @@
    "entry": "swords-and-hunters",
    "kind": "documented",
    "text": {
-    "en": "An iron: 10 Orsals at the Crucible, two a year at most",
-    "es": "Un hierro: 10 Orsales en el Crisol, dos al año como máximo"
+    "en": "An iron: 10 Anchors at the Crucible, two a year at most",
+    "es": "Un hierro: 10 Anclas en el Crisol, dos al año como máximo"
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "swords-and-hunters#/facts/7"
@@ -16486,13 +16486,13 @@
    "entry": "swords-and-hunters",
    "kind": "documented",
    "text": {
-    "en": "An iron costs a Hunter 10 Orsals at the Crucible, the Hunters' founding house at Ironfort, two a year at most.",
-    "es": "Un hierro le cuesta a un Cazador 10 Orsales en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo."
+    "en": "An iron costs a Hunter 10 Anchors at the Crucible, the Hunters' founding house at Ironfort, two a year at most.",
+    "es": "Un hierro le cuesta a un Cazador 10 Anclas en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo."
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "swords-and-hunters#/sections/4/list/0"
@@ -19738,13 +19738,13 @@
    "entry": "hunter-companies",
    "kind": "documented",
    "text": {
-    "en": "Bells: five in each rank, from 1,000 to 23,000 Orsals",
-    "es": "Campanas: cinco en cada rango, de 1,000 a 23,000 Orsales"
+    "en": "Bells: five in each rank, from 1,000 to 23,000 Anchors",
+    "es": "Campanas: cinco en cada rango, de 1,000 a 23,000 Anclas"
    },
    "bits": [
     [
-     1000000,
-     23000000
+     100000,
+     2300000
     ]
    ],
    "ref": "hunter-companies#/facts/6"
@@ -19753,14 +19753,14 @@
    "entry": "hunter-companies",
    "kind": "documented",
    "text": {
-    "en": "The first bell is a thousand Orsals, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder).",
-    "es": "Las campanas se cuentan en Orsales, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Orsales, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
+    "en": "The first bell is a thousand Anchors, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder).",
+    "es": "Las campanas se cuentan en Anclas, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Anclas, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
    },
    "esScope": "passage",
    "bits": [
     [
-     1000000,
-     1000000
+     100000,
+     100000
     ]
    ],
    "ref": "hunter-companies#/sections/4/paragraphs/0"
@@ -19769,14 +19769,14 @@
    "entry": "hunter-companies",
    "kind": "documented",
    "text": {
-    "en": "The pay of every contract the company keeps counts in full: a contract worth fifty Orsals puts fifty on the count.",
-    "es": "Hazañas. La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Orsales pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Orsales oye llegar sus campanas por temporada."
+    "en": "The pay of every contract the company keeps counts in full: a contract worth fifty Anchors puts fifty on the count.",
+    "es": "Hazañas. La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Anclas pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Anclas oye llegar sus campanas por temporada."
    },
    "esScope": "passage",
    "bits": [
     [
-     50000,
-     50000
+     5000,
+     5000
     ]
    ],
    "ref": "hunter-companies#/sections/4/list/0"
@@ -20535,13 +20535,13 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "The first bell: 1,000 Orsals",
-    "es": "La primera campana: 1,000 Orsales"
+    "en": "The first bell: 1,000 Anchors",
+    "es": "La primera campana: 1,000 Anclas"
    },
    "bits": [
     [
-     1000000,
-     1000000
+     100000,
+     100000
     ]
    ],
    "ref": "cord-and-bells#/facts/2"
@@ -20550,13 +20550,13 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "The last gold bell: 23,000 Orsals",
-    "es": "La última campana de oro: 23,000 Orsales"
+    "en": "The last gold bell: 23,000 Anchors",
+    "es": "La última campana de oro: 23,000 Anclas"
    },
    "bits": [
     [
-     23000000,
-     23000000
+     2300000,
+     2300000
     ]
    ],
    "ref": "cord-and-bells#/facts/3"
@@ -20565,13 +20565,13 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "A new company rings its first bronze bell for a thousand Orsals.",
-    "es": "Una compañía nueva hace sonar su primera campana de bronce por mil Orsales."
+    "en": "A new company rings its first bronze bell for a thousand Anchors.",
+    "es": "Una compañía nueva hace sonar su primera campana de bronce por mil Anclas."
    },
    "bits": [
     [
-     1000000,
-     1000000
+     100000,
+     100000
     ]
    ],
    "ref": "cord-and-bells#/sections/0/paragraphs/0"
@@ -20580,13 +20580,13 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "A company that has rung every bell on the ladder has filled 111,250 Orsals into its count.",
-    "es": "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Orsales en su cuenta."
+    "en": "A company that has rung every bell on the ladder has filled 111,250 Anchors into its count.",
+    "es": "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Anclas en su cuenta."
    },
    "bits": [
     [
-     111250000,
-     111250000
+     11125000,
+     11125000
     ]
    ],
    "ref": "cord-and-bells#/sections/0/paragraphs/1"
@@ -20595,13 +20595,47 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "So a Bronze company with two bells needs fifteen hundred Orsals for its third, and at least three hundred of them from each source.",
-    "es": "Así, una compañía de Bronce con dos campanas necesita mil quinientos Orsales para la tercera, y por lo menos trescientos de cada fuente."
+    "en": "So a Bronze company with two bells needs 1,500 Anchors for its third, at least 300 from each source.",
+    "es": "Así, una compañía de Bronce con dos campanas necesita 1,500 Anclas para la tercera, al menos 300 de cada fuente."
    },
    "bits": [
     [
-     100000,
-     100000
+     150000,
+     150000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "Over several seasons, its contracts bring in 900 Anchors, including the hunt for a river-drake.",
+    "es": "A lo largo de varias temporadas, sus contratos suman 900 Anclas, incluida la caza de un draco de río."
+   },
+   "bits": [
+    [
+     90000,
+     90000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "Its members pay 300 Anchors into the chest, and a chandler who wants his mark under their colors gives another 300 Anchors.",
+    "es": "Sus miembros aportan 300 Anclas al cofre, y un proveedor de barcos que quiere su marca bajo sus colores dona otras 300 Anclas."
+   },
+   "bits": [
+    [
+     30000,
+     30000
+    ],
+    [
+     30000,
+     30000
     ]
    ],
    "ref": "cord-and-bells#/sections/1/paragraphs/1"
@@ -21659,13 +21693,13 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "Price at the Crucible: 10 Orsals, two a year at most",
-    "es": "Precio en el Crisol: 10 Orsales, dos por año como máximo"
+    "en": "Price at the Crucible: 10 Anchors, two a year at most",
+    "es": "Precio en el Crisol: 10 Anclas, dos por año como máximo"
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "iron#/facts/1",
@@ -21675,13 +21709,13 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Orsals each.",
-    "es": "Un Cazador puede comprar hasta dos por año en el Crisol de Fuerte de Hierro, a 10 Orsales cada uno."
+    "en": "A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Anchors each.",
+    "es": "Un Cazador puede comprar hasta dos por año en el Crisol de Fuerte de Hierro, a 10 Anclas cada uno."
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "iron#/sections/1/list/0",
@@ -24089,13 +24123,13 @@
    "entry": "swords-and-hunters",
    "kind": "documented",
    "text": {
-    "en": "An iron: 10 Orsals at the Crucible, two a year at most",
-    "es": "Un hierro: 10 Orsales en el Crisol, dos al año como máximo"
+    "en": "An iron: 10 Anchors at the Crucible, two a year at most",
+    "es": "Un hierro: 10 Anclas en el Crisol, dos al año como máximo"
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "swords-and-hunters#/facts/7",
@@ -24249,13 +24283,13 @@
    "entry": "swords-and-hunters",
    "kind": "documented",
    "text": {
-    "en": "An iron costs a Hunter 10 Orsals at the Crucible, the Hunters' founding house at Ironfort, two a year at most.",
-    "es": "Un hierro le cuesta a un Cazador 10 Orsales en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo."
+    "en": "An iron costs a Hunter 10 Anchors at the Crucible, the Hunters' founding house at Ironfort, two a year at most.",
+    "es": "Un hierro le cuesta a un Cazador 10 Anclas en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo."
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "swords-and-hunters#/sections/4/list/0",

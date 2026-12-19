@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const en=Object.fromEntries(JSON.parse(readFileSync(new URL('../entries.json',import.meta.url),'utf8')).map(e=>[e.id,e]));
+const es=JSON.parse(readFileSync(new URL('../entries_es.json',import.meta.url),'utf8'));
+const econ=JSON.parse(readFileSync(new URL('../data/economy.json',import.meta.url),'utf8'));
+assert.match(en.iron.facts[1][1],/^10 Anchors/);assert.match(es.iron.facts[1][1],/^10 \\[\\[Anclas\\|Anchors\\]\\]/);
+const iron=econ.mentions.find(m=>m.entry==='iron'&&m.ref.endsWith('/facts/1'));assert.deepEqual(iron.bits[0],[1000,1000]);
+const bells=en['cord-and-bells'],spanish=es['cord-and-bells'];
+assert.equal(bells.facts[2][1],'1,000 Anchors');assert.equal(bells.facts[3][1],'23,000 Anchors');assert.match(spanish.facts[2][1],/1,000 .*Anclas/);
+const values=bells.sections[0].table.rows.flatMap(row=>row.slice(1)).map(x=>Number(x.replaceAll(',','')));assert.equal(values.reduce((a,b)=>a+b,0),111250);assert.deepEqual(bells.sections[0].table.rows.map(r=>r.slice(1)),spanish.sections[0].table.rows.map(r=>r.slice(1)));
+assert.match(en['hunter-companies'].sections[4].paragraphs[0],/counted in Anchors/);assert.match(es['hunter-companies'].sections[4].paragraphs[0],/cuentan en Anclas/);assert.match(bells.sections[1].paragraphs[1],/Over several seasons/);
+assert.match(es.hunters.sections[1].paragraphs[0],/una Junta/);assert.match(es.hunters.sections[5].paragraphs[0],/el Tablero/);
+console.log('Hunter currency, company bell ladder and bilingual Board terminology passed.');

@@ -19510,7 +19510,7 @@
    {
     "title": "Getting one",
     "list": [
-     "**From the Crucible.** A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Orsals each.",
+     "**From the Crucible.** A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Anchors each.",
      "**From a contract.** Some important contracts pay in an iron, and a Hunter may ask for one as part of the fee.",
      "**On the black market.** In the Undertow an iron fetches 150 to 300 Anchors in the last season before the Trials.",
      "**Whoever presents it sits.** Lose yours, and someone else uses it, and that is your problem."
@@ -19538,7 +19538,7 @@
    ],
    [
     "Price at the Crucible",
-    "10 Orsals, two a year at most"
+    "10 Anchors, two a year at most"
    ],
    [
     "Black-market price",
@@ -47500,7 +47500,7 @@
    ],
    [
     "An iron",
-    "10 Orsals at the Crucible, two a year at most"
+    "10 Anchors at the Crucible, two a year at most"
    ]
   ],
   "sections": [
@@ -47557,7 +47557,7 @@
      "There is no Iron rank. A candidate needs a Hunter's endorsement to sit the yearly **Trials of Ascension**, usually an **iron**: an iron coin struck with the Hunters' shield, only 300 a year."
     ],
     "list": [
-     "**The cost.** An iron costs a Hunter 10 Orsals at the Crucible, the Hunters' founding house at Ironfort, two a year at most. Some important contracts pay in an iron, and a Hunter may ask for one as part of the fee.",
+     "**The cost.** An iron costs a Hunter 10 Anchors at the Crucible, the Hunters' founding house at Ironfort, two a year at most. Some important contracts pay in an iron, and a Hunter may ask for one as part of the fee.",
      "**The candidate.** A candidate carrying an iron takes no contracts of their own. Most work under the Hunter who gave them the iron, for board and 2 to 5 Tides a job, until the Trials.",
      "**The die.** Every year's irons are struck to a new die, and last year's are worthless. Selling one to a hopeful who cannot tell the dies apart is the oldest swindle on the docks.",
      "**On the docks,** an iron sells for 150 to 300 Anchors in the season before the Trials, and nobody asks where it came from."
@@ -50119,7 +50119,7 @@
    ],
    [
     "Bells",
-    "five in each rank, from 1,000 to 23,000 Orsals"
+    "five in each rank, from 1,000 to 23,000 Anchors"
    ],
    [
     "A bell needs",
@@ -50166,10 +50166,10 @@
    {
     "title": "Filling the cord",
     "paragraphs": [
-     "Bells are counted in Orsals, in the company’s cord-count, the column the Chronicler keeps beside its line in the Ledger. The first bell is a thousand Orsals, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder). Three things fill a bell, and it rings only when all three have gone into it, each at least a fifth of it: no company can buy a bell, work one up alone, or tax its own members up the cord. Beyond the fifths, any mix will do."
+     "Bells are counted in Anchors, in the company’s cord-count, the column the Chronicler keeps beside its line in the Ledger. The first bell is a thousand Anchors, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder). Three things fill a bell, and it rings only when all three have gone into it, each at least a fifth of it: no company can buy a bell, work one up alone, or tax its own members up the cord. Beyond the fifths, any mix will do."
     ],
     "list": [
-     "**Deeds.** The pay of every contract the company keeps counts in full: a contract worth fifty Orsals puts fifty on the count. The company keeps the money; the count only measures the work. A Bronze company hunting goat-killers fills its cord slowly, and a Gold company that brings down a four-hundred-Orsal monster hears its bells come by the season.",
+     "**Deeds.** The pay of every contract the company keeps counts in full: a contract worth fifty Anchors puts fifty on the count. The company keeps the money; the count only measures the work. A Bronze company hunting goat-killers fills its cord slowly, and a Gold company that brings down a four-hundred-Anchor monster hears its bells come by the season.",
      "**The share of the cord.** What the members pay into the company’s chest from their own purses, at the rate the articles set for each post. It counts as it is paid in.",
      "**Gifts.** Donations to the company, in coin or in kind: a sponsor’s purse, a patron’s gift, a rare thing given to the hall. The Chronicler weighs each at its worth."
     ]
@@ -67473,11 +67473,11 @@
    ],
    [
     "The first bell",
-    "1,000 Orsals"
+    "1,000 Anchors"
    ],
    [
     "The last gold bell",
-    "23,000 Orsals"
+    "23,000 Anchors"
    ],
    [
     "Every bell",
@@ -67492,11 +67492,11 @@
    {
     "title": "The price of a bell",
     "paragraphs": [
-     "Every bell costs a quarter more than the one before it, rounded the way the Chroniclers like their sums. A new company rings its first bronze bell for a thousand Orsals. The first silver bell and the first gold bell are the bells of the Rising: a company fills them only when most of its Hunters hold that rank, and when one rings, the old bells come off the cord.",
-     "A company that has rung every bell on the ladder has filled 111,250 Orsals into its count. Fewer than a dozen companies in the islands ever have, and every one of them is older than its oldest member."
+     "Every bell costs a quarter more than the one before it, rounded the way the Chroniclers like their sums. A new company rings its first bronze bell for a thousand Anchors. The first silver bell and the first gold bell are the bells of the Rising: a company fills them only when most of its Hunters hold that rank, and when one rings, the old bells come off the cord.",
+     "A company that has rung every bell on the ladder has filled 111,250 Anchors into its count. Fewer than a dozen companies in the islands ever have, and every one of them is older than its oldest member."
     ],
     "table": {
-     "caption": "The price of each bell, in Orsals",
+     "caption": "The price of each bell, in Anchors",
      "headers": [
       "Rank",
       "1st",
@@ -67536,8 +67536,8 @@
    {
     "title": "Filling a bell",
     "paragraphs": [
-     "Three things fill a bell: deeds (the full pay of every contract the company keeps), the share of the cord (what its members pay into its chest), and gifts (donations in coin or in kind, sponsors’ purses among them). Each of the three must carry at least a fifth of every bell. Beyond that, the company fills it however it likes.",
-     "So a Bronze company with two bells needs fifteen hundred Orsals for its third, and at least three hundred of them from each source. It brings down a river-drake for nine hundred, its members pay three hundred into the chest over the season, and a chandler who wants his mark under their colors gives three hundred more. The Chronicler weighs it, and the bell rings."
+     "Three things fill a bell: deeds (the full pay of every contract the company keeps), the share of the cord (what its members pay into its chest), and gifts (donations in coin or in kind, sponsors’ purses among them). Each of the three must carry at least a fifth of every bell. Beyond that, the company fills it however it likes. Orsals and other coin are converted to their Anchor value before the Chronicler enters them in the count.",
+     "So a Bronze company with two bells needs 1,500 Anchors for its third, at least 300 from each source. Over several seasons, its contracts bring in 900 Anchors, including the hunt for a river-drake. Its members pay 300 Anchors into the chest, and a chandler who wants his mark under their colors gives another 300 Anchors. The Chronicler weighs it, and the bell rings."
     ]
    },
    {
