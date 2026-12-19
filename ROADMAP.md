@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova:** recalibrate the Ranking without changing the Thirty's order; align both languages and verify public data integrity.
+- **Done (source) — Nova:** recalibrated Ranking points while preserving all Thirty positions; updated EN/ES rules, example, ordered totals and regression check. Public-data integrity review and cache updates; live CI/deployment pending.
 
 - **Done (source) — Nova:** Nell Brackwater's approved portrait and bilingual public character entry, with responsive assets and share pages. Full CI and deployment validation pending.
 
