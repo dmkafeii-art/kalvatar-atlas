@@ -1,0 +1,695 @@
+import {syncSoundtrack} from '/ui/soundtrack.mjs?v=1';
+import {loadPortrait,storePortrait,preparePortrait,portraitPrompt} from '/ui/portrait.mjs?v=1';
+import {ATTRIBUTES,MODIFIERS,validateAttributes} from '/rules.mjs?v=1';
+import {DEFAULT_ATTRIBUTES,PROFESSIONS,BACKGROUNDS,DEATH_MODES,SEXES,ORIENTATIONS,SKILLS,MAX_TRAINED_SKILLS,TRAINING_BONUS,skillBonus,ADVENTURE_CLASSES,normalizeAdventure,createCharacter,NARRATIVE_OPTIONS,NARRATIVE_TOPICS,narrativePreset,normalizeNarrative} from '/character.mjs?v=6';
+import {readCharacterPdf,adaptPdf} from '/ui/sheet-import.mjs?v=1';
+
+const $=id=>document.getElementById(id);
+const words={
+ sheetImport:['Importar ficha (PDF)','Import character sheet (PDF)'],sheetImportHint:['Lee una ficha de D&D o personalizada en este dispositivo. Revisa cada propuesta antes de aplicarla. Hasta 15 MB y 30 páginas; requiere texto o campos rellenables.','Read a D&D or custom sheet on this device. Review every proposed change before applying. Up to 15 MB and 30 pages; requires text or fillable fields.'],sheetEditHint:['Importa solo los datos que elijas. No cambia la identidad, atributos, inventario, dinero, relaciones ni progreso de esta partida.','Import only chosen details. This does not change this save’s identity, attributes, inventory, money, relationships or progress.'],sheetPick:['Elegir archivo PDF','Choose PDF'],sheetReferenceLabel:['Notas privadas de la ficha para el DM','Private sheet notes for the GM'],sheetReferenceHint:['Referencia narrativa revisable. Equipo, dinero, atributos y conjuros de la ficha original no conceden objetos, recursos ni poderes en el juego.','Editable narrative reference. Original equipment, money, scores and spells do not grant game items, resources or powers.'],
+ directorTitle:['Sugerir al DM','Suggest to the GM'],directorHint:['Nota privada, fuera de personaje. El DM puede adaptarla a la escena; tú decides cómo reaccionar. Avanza un turno de narración.','Private, out-of-character note. The GM can adapt it to the scene; you decide how to react. Advances one narration turn.'],directorNote:['¿Qué te gustaría que ocurriera?','What would you like to happen?'],directorAdvance:['Avanzar la escena','Advance the scene'],directorComplicate:['Introducir una complicación','Introduce a complication'],directorLead:['Un nuevo descubrimiento','A new lead'],directorSend:['Enviar sugerencia','Send suggestion'],
+ skillSheet:['Habilidades y competencias','Skills and proficiencies'],
+campaignJournal:['Diario de campaña','Campaign journal'],journalTranscript:['Transcripción','Adventure journal'],journalChronicle:['Crónica','Chronicle'],journalQuests:['Misiones','Quest log'],journalCharacters:['Personajes','Character history'],journalSearch:['Buscar texto o acontecimiento','Search text or event'],journalNPC:['Interlocutor','Speaker'],journalPlace:['Lugar','Location'],journalBookmarks:['Solo marcados','Bookmarks only'],journalFind:['Buscar','Search'],journalClear:['Limpiar','Clear'],journalTextExport:['Descargar diario (.txt)','Download journal (.txt)'],journalSaveExport:['Exportar partida (.json)','Export save (.json)'],
+
+adventureClass:['Clase de aventura (opcional)','Adventure class (optional)'],adventureLevel:['Nivel (1–20)','Level (1–20)'],adventureCapabilities:['Capacidades y entrenamiento','Capabilities and training'],adventureHint:['El DM usa tu experiencia y capacidades como contexto; no cambia tus atributos ni te concede equipo o poderes automáticamente.','Your GM uses experience and capabilities as context; this does not change attributes or automatically grant equipment or powers.'],editProfile:['Editar ficha e historia','Edit profile and backstory'],saveProfile:['Guardar ficha','Save profile'],
+suggestions:['Acciones sugeridas','Suggested actions'],portraitTitle:['Retrato del personaje (opcional)','Character portrait (optional)'],portraitHint:['Sube una ilustración o crea un prompt a partir de tu apariencia. El retrato se guarda solo en este navegador; no se envía al servidor ni consume IA.','Upload an illustration or create a prompt from your appearance. Your portrait is saved only in this browser; it is not uploaded to the server or charged to AI.'],portraitUpload:['Elegir imagen (JPG, PNG o WebP)','Choose image (JPG, PNG or WebP)'],portraitPrompt:['Crear prompt de retrato','Create portrait prompt'],portraitRemove:['Quitar retrato','Remove portrait'],
+localLife:['VIDA LOCAL','LOCAL LIFE'],saveSettings:['Guardar preferencias','Save preferences'],privateAlpha:['ALPHA PRIVADA · LIVING WORLD 01','PRIVATE ALPHA · LIVING WORLD 01'],welcome:['Tu historia comienza aquí.','Your story begins here.'],retry:['Reintentar','Retry'],reload:['Recargar partida','Reload save'],chronicles:['Tus crónicas','Your chronicles'],newGame:['Nueva partida','New game'],saves:['Partidas guardadas','Saved games'],origins:['ORÍGENES','ORIGINS'],who:['¿Quién eres?','Who are you?'],start:['Dónde comienza tu viaje','Where your journey begins'],startHint:['Goldwind es la primera apertura completa. Las demás ubicaciones llegarán tras su revisión.','Goldwind is the first complete opening. Other locations will follow after review.'],identity:['Identidad','Identity'],name:['Nombre','Name'],people:['Linaje del Atlas','Atlas ancestry'],ancestry:['Linaje personalizado','Custom ancestry'],homeland:['Tierra natal (opcional)','Homeland (optional)'],faith:['Fe (opcional)','Faith (optional)'],profession:['Profesión','Profession'],customProfession:['Tu profesión','Your profession'],background:['Trasfondo','Background'],customBackground:['Tu trasfondo','Your background'],attributes:['Atributos','Attributes'],allocation:['Distribuye +3, +2, +1, +1, 0 y −1 exactamente una vez cada uno.','Allocate +3, +2, +1, +1, 0 and −1 exactly once each.'],reset:['Restaurar','Reset'],details:['Tu historia','Your story'],sex:['Sexo del personaje','Character sex'],orientation:['Orientación (opcional)','Orientation (optional)'],appearance:['Apariencia','Appearance'],backstory:['Historia personal','Backstory'],goal:['Ambición personal','Personal ambition'],death:['Modo de derrota','Defeat mode'],deathHint:['Checkpoint restaura tu último punto seguro; Consecuencias te devuelve con 1 HP y agotamiento; Permadeath termina la historia.','Checkpoint restores your last safe point; Consequences brings you back at 1 HP and exhausted; Permadeath ends the story.'],begin:['Comenzar aventura','Begin adventure'],cancel:['Volver','Back'],whatDo:['¿QUÉ HACES?','WHAT DO YOU DO?'],free:['Escribe tu propia acción','Write your own action'],perform:['Actuar','Act'],pending:['Hay una acción sin confirmar. Reintenta el mismo turno o recarga para comprobar el estado.','An action is unconfirmed. Retry the same turn or reload to check the state.'],explore:['Explorar y otras acciones','Explore and other actions'],sheet:['FICHA DE PERSONAJE','CHARACTER SHEET'],health:['Salud','Health'],purse:['Bolsa','Purse'],party:['Compañeros','Companions'],inventory:['Inventario','Inventory'],quests:['Misiones','Quests'],peopleMet:['Personas conocidas','People met'],journal:['Diario','Journal'],older:['Cargar entradas anteriores','Load older entries'],standing:['Reputación','Faction standing'],export:['Exportar partida','Export save'],autoSave:['Guardado automático en el servidor tras cada turno confirmado.','Automatically saved on the server after each confirmed turn.']};
+const labels={might:['Fuerza','Might'],finesse:['Destreza','Finesse'],endurance:['Resistencia','Endurance'],intellect:['Intelecto','Intellect'],insight:['Intuición','Insight'],presence:['Presencia','Presence']};
+const groupLabels={consume:['Comida y bebida','Food and drink'],social:['Enfoques sociales','Social approaches'],change:["Cambiar de ropa","Change clothes"],lodging:['Alojamiento','Lodging'],contact:['Conexiones personales','Personal connections'],work:['Trabajos remunerados','Paid work'],activity:['Actividades','Activities'],quest:['Misiones','Quests'],talk:['Conversaciones','Conversations'],recruit:['Reclutar','Recruit'],dismiss:['Despedir','Dismiss'],look:['Observar','Look'],wait:['Esperar','Wait'],move:['Distritos','Districts'],buy:['Mercado','Market'],drop:['Desechar objetos','Discard items'],rest:['Descansar','Rest'],travel:['Pasajes','Passages'],recover:['Recuperarse','Recover']};
+const checkpointReasons={start:['Inicio de la aventura','Adventure begins'],arrival:['Llegada a puerto','Arrival at port'],rest:['Descanso en posada','Rest at an inn'],quest:['Misión completada','Quest completed']};
+const conditionNames={bruised:['Magullado','Bruised'],exhausted:['Agotado','Exhausted'],soaked:['Empapado','Soaked'],shaken:['Alterado','Shaken'],seasick:['Mareado','Seasick'],wounded:['Herido','Wounded']};
+const statusLabels={active:['Activa','Active'],completed:['Completada','Completed'],failed:['Fallida','Failed'],offered:['Ofrecida','Offered'],defeated:['Derrotado','Defeated'],ended:['Finalizada','Ended']};
+const languageKey='kalvatar-solo-interface-language-v1';
+function readLanguage(){try{const p=localStorage.getItem(languageKey);if(p==='en'||p==='es')return p}catch{}return navigator.language?.startsWith('es')?'es':'en'}
+let interfaceLang=readLanguage();
+function rememberLanguage(value){interfaceLang=value;try{localStorage.setItem(languageKey,value)}catch{}}
+let draftPortrait=null,currentPortrait=null,portraitJob=0,editingContact=null,retconRequest=null,continuityRequest=null;
+let journalMode='transcript',journalQuery=null,journalRows=[],journalNext=null,journalBusy=false;
+let lang=interfaceLang,session=null,catalog=null,starts=[],saves=[],startId='goldwind',attributes={...DEFAULT_ATTRIBUTES},save=null,view=null,turns=[],nextPage=null,busy=false,pending=null,creationRequest=null,screen='gate',lastTurn=null,reloadRequired=false,selectedChoice=null;
+const tr=(es,en)=>lang==='es'?es:en, loc=v=>Array.isArray(v)?v[lang==='es'?0:1]:(typeof v==='object'&&v!==null?v[lang]??v.en??v.es??'':String(v??'')), t=k=>loc(words[k]), signed=n=>n>=0?'+'+n:String(n);
+const set=(id,value)=>{$(id).textContent=value??''};
+const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n};
+function btn(label,fn,disabled=false,cls=''){const b=el('button',label,cls);b.type='button';b.disabled=disabled;b.onclick=fn;return b}
+function textList(id,rows,empty=tr('Nada todavía.','Nothing yet.')){const root=$(id);root.replaceChildren();if(!rows.length){root.append(el('p',empty,'muted'));return}for(const row of rows)root.append(row)}
+function line(title,detail){const n=el('div',null,'line');n.append(el('strong',title));if(detail)n.append(el('small',detail));return n}
+function asset(path){return typeof path==='string'&&/^assets\/[A-Za-z0-9_./-]+\.(webp|png|jpg|jpeg|woff)$/i.test(path)&&!path.split('/').includes('..')?'/'+path:null}
+function safeAuth(path){if(typeof path!=='string')return null;try{const u=new URL(path,location.origin);return u.origin===location.origin&&u.pathname.startsWith('/auth/')?u.pathname+u.search:null}catch{return null}}
+class ApiError extends Error{constructor(status,code,detail={}){super(code);this.status=status;this.code=code;this.detail=detail}}
+async function api(path,method='GET',body){const options={method,credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}};if(body!==undefined){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}const r=await fetch('/api/solo/'+path,options);if(r.status===204)return null;let data;try{data=await r.json()}catch{throw new ApiError(r.status,'invalid_response')}if(!r.ok)throw new ApiError(r.status,data.error||'unknown_error',data);return data}
+function error(err){if(err?.detail?.quotas&&session){session.quotas=err.detail.quotas;renderBudget()}const messages={narrator_boundary:tr('La escena queda en suspenso. Este turno no avanzó; puedes continuar desde el momento siguiente sin describir detalles.','The scene hangs in suspense. This turn did not advance; you can continue from the next moment without describing details.'),narrator_failed:tr('El servicio del DM no pudo responder. Este turno no se guardó; reintenta la misma acción.','The GM service could not respond. This turn was not saved; retry the same action.'),narrator_unreachable:tr('El DM está temporalmente desconectado. Reintenta la misma acción.','The GM is temporarily unreachable. Retry the same action.'),narrator_rate_limited:tr('El servicio del DM está ocupado. Espera un momento y reintenta la misma acción.','The GM service is busy. Wait a moment and retry the same action.'),roll_required:tr('Hay una tirada pendiente. Pulsa Tirar el dado.','A roll is pending. Press Roll the dice.'),no_pending_roll:tr('No hay una tirada pendiente. Recarga tu partida.','No roll is pending. Reload your save.'),pending_check_invalid:tr('La prueba cambió. Contacta al administrador.','The check changed. Contact the administrator.'),narrator_language:tr('El DM respondió en otro idioma y el turno no se guardó. Reintenta la misma acción.','The GM replied in the wrong language and this turn was not saved. Retry the same action.'),stale_version:tr('La partida cambió. Recárgala antes de continuar.','The save changed. Reload before continuing.'),turn_in_progress:tr('El turno anterior sigue procesándose. Reintenta la misma acción.','The previous turn is still processing. Retry the same action.'),alpha_invite_required:tr('Esta cuenta aún no tiene invitación.','This account is not invited yet.'),sign_in_required:tr('Tu sesión expiró. Inicia sesión nuevamente.','Your session expired. Sign in again.'),rate_limited:tr('Demasiadas acciones seguidas. Reintenta más tarde.','Too many actions. Retry later.'),global_budget_exhausted:tr('Presupuesto de IA agotado.','AI budget exhausted.'),user_budget_exhausted:err?.detail?.period==='monthly'?tr('Presupuesto personal mensual agotado.','Monthly personal budget exhausted.'):err?.detail?.period==='daily'?tr('Presupuesto personal diario insuficiente para el siguiente turno.','Daily personal budget insufficient for the next turn.'):tr('Presupuesto personal agotado.','Personal budget exhausted.')};set('error',messages[err?.code]||tr('No se pudo completar la solicitud: ','Could not complete request: ')+(err?.code||err?.message||'network'));$('error').hidden=false}
+function clearError(){$('error').hidden=true}
+function show(which){if(screen==='creation'&&which!=='creation')resetSheet('create');if(screen==='game'&&which!=='game')resetSheet('edit');screen=which;if(which!=='game')syncSoundtrack('world',lang);$('lang').disabled=which==='game'&&(busy||!!pending);for(const id of ['gate','library','creation','game','admin'])$(id).hidden=id!==which;$('home').hidden=which==='gate'||which==='library';$('adminOpen').hidden=!session?.admin||which==='gate'||which==='admin';renderBudget();set('home',tr('Mis partidas','My saves'));window.scrollTo({top:0,behavior:'instant'})}
+function translate(){syncSoundtrack(screen==='game'?(view?.place?.region||starts.find(s=>s.id===view?.place?.id)?.region):'world',lang);document.documentElement.lang=lang;for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=t(node.dataset.i18n);set('lang',lang==='es'?'EN':'ES');$('lang').setAttribute('aria-label',lang==='es'?'Idioma actual: español. Cambiar a inglés.':'Current language: English. Switch to Spanish.');$('musicShortcut').setAttribute('aria-label',tr('Banda sonora','Soundtrack'));$('createPortraitText').setAttribute('aria-label',tr('Prompt de retrato','Portrait prompt'));$('gamePortraitText').setAttribute('aria-label',tr('Prompt de retrato','Portrait prompt'));set('login',tr('Entrar con Google','Sign in with Google'));set('logout',tr('Cerrar sesión','Sign out'));set('adminOpen',tr('Administración','Admin'));renderBudget();set('home',tr('Mis partidas','My saves'));repaintSheet('create');repaintSheet('edit')}
+function gate(message){show('gate');set('gateMessage',message)}
+function loginMessage(session, status){
+ if(session.signedIn)return tr('Tu cuenta no tiene acceso a la alpha.','Your account has not been invited.');
+ const messages={
+  google_client:tr('Google rechazó las credenciales del cliente (google_client). Comprueba que ambas pertenecen al mismo JSON nuevo y están copiadas completas, sin comillas.','Google rejected the client credentials (google_client). Check that both come from the same new JSON, copied in full without quotes.'),
+  google_grant:tr('Google rechazó el código de acceso (google_grant). Vuelve a iniciar sesión en una sola pestaña.','Google rejected the sign-in code (google_grant). Try signing in again in a single tab.'),
+  google_exchange:tr('No se pudo completar el intercambio con Google (google_exchange).','Could not complete the token exchange with Google (google_exchange).'),
+  google_identity:tr('No se pudo verificar la identidad de Google (google_identity).','Could not verify the Google identity (google_identity).'),
+  session_store:tr('Google confirmó tu identidad, pero no pudimos guardar la sesión (session_store).','Google verified your identity, but the session could not be saved (session_store).'),
+  failed:tr('Google no pudo completar la sesión (failed). No vuelvas a crear credenciales todavía.','Google could not complete sign-in (failed). Do not recreate credentials yet.'),
+  expired:tr('La sesión de inicio de Google expiró o no conservó la cookie (expired). Abre el RPG en Chrome y vuelve a intentarlo.','The Google sign-in session expired or lost its cookie (expired). Open the RPG in Chrome and try again.'),
+  unavailable:tr('El inicio de sesión no está disponible (unavailable). Revisa la configuración del servidor.','Sign-in is unavailable (unavailable). Check the server configuration.'),
+  cancelled:tr('Cancelaste el inicio de sesión (cancelled).','Sign-in was cancelled (cancelled).')
+ };
+ if(session.links?.configured===false)return tr('Google Login no está configurado en este despliegue. Revisa las variables secretas del Worker.','Google Login is not configured in this deployment. Check the Worker runtime secrets.');
+ if(Object.hasOwn(messages,status))return messages[status];
+ return tr('Inicia sesión para comprobar tu invitación.','Sign in to check your invitation.');
+}
+async function boot(){clearError();set('notice',tr('Conectando…','Connecting…'));show('gate');try{
+ session=await api('session');renderBudget();const login=safeAuth(session.links?.signIn),logout=safeAuth(session.links?.signOut);$('login').hidden=!login;if(login)$('login').href=login;$('logout').hidden=!session.signedIn||!logout;if(logout)$('logout').href=logout;
+ set('notice',session.narrator?.mode==='live'?(tr('Narrador IA · Alpha','AI narrator · Alpha')+(session?.narrator?.interpretModel==='gpt-6.2-sol'&&session?.narrator?.model==='gpt-6.3-astra'?' · Sol → Astra':session?.narrator?.model==='gpt-6.3-astra'?' · Astra':session?.narrator?.model==='gpt-6.2-sol'?' · Sol':'')):tr('Narrador simulado · Sin consumo de IA','Mock narrator · No AI usage'));
+ if(!session.signedIn||!session.alpha){gate(loginMessage(session,new URLSearchParams(location.search).get('atlas_auth')));return}
+ const [c,s]=await Promise.all([fetch('/data/catalog.public.json?v=2',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('catalog');return r.json()}),api('starts')]);if(c.worldVersion!==s.worldVersion)throw new Error('world_version_mismatch');catalog=c;starts=s.starts||[];await library();
+ }catch(e){set('notice','');gate(tr('El servidor de pruebas no está disponible.','The test server is unavailable.'));error(e)}}
+async function library(){clearError();if(busy)return;busy=true;try{const result=await api('saves');saves=result.saves||[];pending=null;reloadRequired=false;creationRequest=null;save=null;view=null;lastTurn=null;turns=[];currentPortrait=null;lang=interfaceLang;$('languageStatus').hidden=true;translate();show('library');renderLibrary()}catch(e){error(e)}finally{busy=false;$('lang').disabled=false}}
+function renderLibrary(){set('welcomeUser',tr('Bienvenido, ','Welcome, ')+(session?.user?.name||''));textList('saveList',saves.map(s=>{const card=el('article',null,'save-card');card.dataset.saveId=s.id;card.append(el('h3',s.title),el('p',loc(starts.find(x=>x.id===s.startId)?.name||s.startId)+' · '+loc(statusLabels[s.status]||s.status),'muted'),btn(tr('Continuar','Continue'),()=>openSave(s.id),false,'primary'),btn(tr('Eliminar','Delete'),()=>removeSave(s.id)));return card}),tr('Todavía no hay partidas.','No saves yet.'))}
+async function removeSave(id){if(busy||!confirm(tr('¿Eliminar permanentemente esta partida?','Permanently delete this save?')))return;busy=true;try{await api('saves/'+id,'DELETE');storePortrait(id,null);saves=saves.filter(s=>s.id!==id);renderLibrary()}catch(e){error(e)}finally{busy=false}}
+function fill(id,values,empty){const node=$(id),prior=node.value;node.replaceChildren();if(empty!==undefined){const o=el('option',empty);o.value='';node.append(o)}for(const [key,value] of values){const o=el('option',loc(value));o.value=key;node.append(o)}if([...node.options].some(o=>o.value===prior))node.value=prior}
+function professionChange(){const p=$('profession').value,b=$('background').value,custom=!$('people').value;$('ancestryWrap').hidden=!custom;$('ancestry').required=custom;$('customProfessionWrap').hidden=p!=='custom';$('customProfession').required=p==='custom';$('customBackgroundWrap').hidden=b!=='custom';$('customBackground').required=b==='custom';set('training',tr('Competencias de profesión: ','Profession proficiencies: ')+(PROFESSIONS[p]?.trained.map(s=>loc(SKILLS[s]?.label)).join(', ')||tr('Ninguna','None')));drawSkillPicker('createSkills',p,readSkills('createSkills'))}
+function readSkills(id){return [...$(id).querySelectorAll('input:checked')].map(x=>x.value)}
+function drawSkillPicker(id,profession,chosen=[]){
+ const root=$(id),base=PROFESSIONS[profession]?.trained||[],max=MAX_TRAINED_SKILLS-base.length;
+ root.replaceChildren();root.append(el('strong',tr('Competencias adicionales','Additional proficiencies')));
+ const hint=el('p','','muted'),grid=el('div',null,'skill-options');root.append(hint,grid);
+ for(const [key,skill] of Object.entries(SKILLS)){
+  if(base.includes(key))continue;
+  const label=el('label'),box=el('input');box.type='checkbox';box.value=key;box.checked=chosen.includes(key)&&chosen.filter(s=>!base.includes(s)).indexOf(key)<max;
+  box.onchange=sync;label.append(box,el('span',loc(skill.label)));grid.append(label)
+ }
+ function sync(){const count=readSkills(id).length;hint.textContent=tr('Elige hasta ','Choose up to ')+max+tr(' · +2 por competencia · ',' · +2 per proficiency · ')+count+'/'+max;for(const box of grid.querySelectorAll('input'))box.disabled=!box.checked&&count>=max}
+ sync()
+}
+function drawStats(){const root=$('stats');root.replaceChildren();for(const key of ATTRIBUTES){const l=el('label',loc(labels[key]));const s=el('select');s.setAttribute('aria-label',loc(labels[key]));for(const n of new Set(MODIFIERS)){const o=el('option',signed(n));o.value=String(n);s.append(o)}s.value=String(attributes[key]);s.onchange=()=>{attributes[key]=Number(s.value);allocationStatus()};l.append(s);root.append(l)}allocationStatus()}
+function allocationStatus(){let ok=true;try{validateAttributes(attributes)}catch{ok=false}set('allocationStatus',ok?tr('Distribución válida.','Valid allocation.'):tr('Distribución incorrecta.','Invalid allocation.'));$('create').disabled=!ok||busy||!starts.some(s=>s.id===startId&&s.status==='alpha');return ok}
+// Both editors use the same server-owned, bounded preference schema.
+const preferenceLabels={rating:['Clasificación orientativa','Content preset'],romance:['Romance e intimidad','Romance and intimacy'],violence:['Violencia','Violence'],narrator:['Personalidad del narrador','Narrator personality'],interlude:['Tono de los momentos privados','Private interlude tone']};
+const narratorDescriptions={classic:['Clásico, equilibrado y atento a los detalles.','Classic, balanced and attentive to detail.'],cinematic:['Visual, atmosférico y dinámico.','Visual, atmospheric and dynamic.'],witty:['Ingenio y humor sutil cuando encajan.','Wit and subtle humor when appropriate.'],grim:['Sobrio, oscuro y atento a las consecuencias.','Restrained, dark and mindful of consequences.'],poetic:['Lírico, evocador, sin perder claridad.','Lyrical and evocative without losing clarity.']};
+function buildPreferences(id,initial,locked=false){
+ const root=$(id);root.replaceChildren();let p=normalizeNarrative(initial);
+ const inputs={};const topics={};const notice=el('p','','muted preference-notice');const description=el('p','','muted');
+ const sync=()=>{for(const k of Object.keys(inputs)){if(inputs[k].type==='checkbox')inputs[k].checked=p[k];else inputs[k].value=p[k]}
+  for(const k of Object.keys(topics))topics[k].checked=p.topics[k];
+  inputs.rating.querySelector('[value=mature]').disabled=!p.adultPlayer;
+  inputs.romance.querySelector('[value=private]').disabled=!(p.rating==='mature'&&p.adultPlayer&&p.adultCharacter);
+  inputs.violence.querySelector('[value=intense]').disabled=p.rating!=='mature';
+  topics.npcRomance.disabled=locked||p.romance==='off';description.textContent=loc(narratorDescriptions[p.narrator]);
+  notice.textContent=tr('Los ajustes no anulan los límites de seguridad del narrador. La intimidad entre adultos queda fuera de escena.','Preferences never override the narrator’s safety limits. Adult intimacy stays off-screen.');
+  root.preferenceValue=()=>structuredClone(p);
+ };
+ const update=(key,value)=>{if(key==='rating'){const q=narrativePreset(value);p={...q,adultPlayer:p.adultPlayer,adultCharacter:p.adultCharacter,narrator:p.narrator,interlude:p.interlude}}else p={...p,[key]:value};p=normalizeNarrative(p);sync()};
+ for(const [key,label] of Object.entries({adultPlayer:['Confirmo que soy mayor de edad (18+)','I confirm that I am 18 or older'],adultCharacter:['Mi personaje es adulto (18+)','My character is an adult (18+)']})){
+  const l=el('label',null,'preference-toggle'),i=el('input');i.type='checkbox';i.id=id+'-'+key;i.disabled=locked;i.onchange=()=>update(key,i.checked);inputs[key]=i;l.append(i,el('span',loc(label)));root.append(l)
+ }
+ for(const [key,options] of Object.entries(NARRATIVE_OPTIONS)){
+  const l=el('label',loc(preferenceLabels[key]));l.htmlFor=id+'-'+key;const i=el('select');i.id=l.htmlFor;i.disabled=locked;for(const [v,label] of Object.entries(options)){const o=el('option',loc(label));o.value=v;i.append(o)}i.onchange=()=>update(key,i.value);inputs[key]=i;root.append(l,i);if(key==='narrator')root.append(description)
+ }
+ root.append(el('h3',tr('Temas adicionales','Additional themes')));
+ for(const [key,label] of Object.entries(NARRATIVE_TOPICS)){
+  const l=el('label',null,'preference-toggle'),i=el('input');i.type='checkbox';i.id=id+'-topic-'+key;i.disabled=locked;i.onchange=()=>{p=normalizeNarrative({...p,topics:{...p.topics,[key]:i.checked}});sync()};topics[key]=i;l.append(i,el('span',loc(label)));root.append(l)
+ }
+ root.append(notice);sync();
+}
+// PDF drafts are local to the current editor. Saving still uses the ordinary authenticated profile/create flow.
+const pdfDrafts={create:{job:0,data:null,selected:new Set()},edit:{job:0,data:null,selected:new Set()}};
+const pdfLabels={name:['Nombre','Name'],ancestry:['Linaje','Ancestry'],background:['Trasfondo','Background'],appearance:['Apariencia','Appearance'],bio:['Historia','Backstory'],goal:['Objetivo','Goal'],adventure:['Clase y nivel','Class and level'],attributes:['Atributos adaptados (revisar)','Adapted attributes (review)'],skills:['Competencias sugeridas (revisar)','Suggested proficiencies (review)'],sheetReference:['Notas privadas para el DM','Private notes for the GM']};
+const pdfFold=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function resetSheet(mode){
+ const d=pdfDrafts[mode];d.job++;d.data=null;d.selected.clear();
+ $(mode+'SheetFile').disabled=false;$(mode+'SheetFile').value='';
+ $(mode+'SheetResult').replaceChildren();$(mode+'SheetResult').hidden=true;set(mode+'SheetStatus','');
+}
+function canReviewSheet(mode){
+ return !busy&&!pending&&(mode==='create'?screen==='creation'&&!creationRequest:screen==='game'&&!!save&&!!view&&view.status==='active'&&!view.pendingCheck&&!$('profileEditor').hidden);
+}
+function sheetValue(key,v){
+ if(key==='adventure')return loc(ADVENTURE_CLASSES[v.class])+' · '+tr('Nivel ','Level ')+v.level+(v.capabilities?'\n'+v.capabilities:'');
+ if(key==='attributes')return ATTRIBUTES.map(k=>loc(labels[k])+' '+signed(v[k])).join(' · ');
+ if(key==='skills')return v.map(k=>loc(SKILLS[k].label)).join(', ');
+ return String(v);
+}
+function repaintSheet(mode){
+ const d=pdfDrafts[mode],data=d.data,out=$(mode+'SheetResult');out.replaceChildren();out.hidden=!data;if(!data)return;
+ out.append(el('strong',tr('Revisar la importación','Review import')));
+ const hint=el('p',data.recognized+' '+tr('campos detectados','fields detected')+(data.pages?' · '+data.pages+' '+tr('páginas','pages'):'')+(data.truncated?' · '+tr('Notas acotadas; revisa el texto original.','Notes shortened; review the extracted text.'):'') ,'muted');out.append(hint);
+ if(mode==='edit'&&data.draft.name&&pdfFold(data.draft.name)!==pdfFold(view?.character?.name))out.append(el('p',tr('La ficha tiene otro nombre. La identidad de esta partida no se modificará.','The sheet has a different name. This save’s identity will not change.'),'muted'));
+ const permitted=mode==='create'?Object.keys(pdfLabels):['appearance','bio','goal','adventure','sheetReference'];
+ const available=Object.keys(data.draft).filter(k=>permitted.includes(k));
+ if(!data.hasText)out.append(el('p',tr('No se encontró texto legible. Usa una versión con texto o completa la ficha a mano.','No readable text was found. Use a text PDF or fill in the character sheet manually.'),'muted'));
+ else if(!data.recognized)out.append(el('p',tr('El formato no reconocido requiere revisión manual. Puedes copiar el texto a los campos de la ficha.','Unrecognized layout requires manual review. You can copy the text into the sheet fields.'),'muted'));
+ for(const key of available){
+  const row=el('label',null,'sheet-review-row'),box=el('input');box.type='checkbox';box.value=key;box.checked=d.selected.has(key);
+  box.onchange=()=>{if(box.checked)d.selected.add(key);else d.selected.delete(key);apply.disabled=!d.selected.size};
+  const copy=el('span');copy.append(el('strong',loc(pdfLabels[key])),el('small',sheetValue(key,data.draft[key])));row.append(box,copy);out.append(row)
+ }
+ if(data.raw){const raw=el('details');raw.append(el('summary',tr('Texto original extraído (solo en este dispositivo)','Extracted source text (this device only)')),el('pre',data.raw));out.append(raw)}
+ const actions=el('div',null,'sheet-import-actions'),apply=btn(tr('Aplicar los campos seleccionados','Apply selected fields'),()=>applySheet(mode),!d.selected.size,'primary');
+ actions.append(apply,btn(tr('Descartar borrador','Discard draft'),()=>resetSheet(mode)));out.append(actions);
+}
+function applySheet(mode){
+ const state=pdfDrafts[mode];if(!state.data||!state.selected.size||!canReviewSheet(mode))return;
+ const p=state.data.draft,selected=state.selected,has=k=>selected.has(k)&&Object.hasOwn(p,k);
+ const prefix=mode==='create'?'create':'edit';
+ for(const key of ['bio','goal','appearance','sheetReference'])if(has(key)){
+  const id=key==='sheetReference'?prefix+'SheetReference':mode==='create'?key:'edit'+key[0].toUpperCase()+key.slice(1);
+  $(id).value=p[key];
+ }
+ if(has('adventure')){
+  fillAdventure(prefix+'Adventure');$(prefix+'AdventureClass').value=p.adventure.class;$(prefix+'AdventureLevel').value=p.adventure.level;$(prefix+'AdventureCapabilities').value=p.adventure.capabilities;
+ }
+ if(mode==='create'){
+  if(has('name'))$('name').value=p.name;
+  if(has('ancestry')){
+   const people=catalog.peoples.filter(x=>x.playable).find(x=>[x.id,loc(x.name),x.name?.en,x.name?.es,...(Array.isArray(x.name)?x.name:[])].some(v=>pdfFold(v)===pdfFold(p.ancestry)));
+   $('people').value=people?.id||'';$('ancestry').value=people?'':p.ancestry;
+  }
+  if(has('background')){
+   const match=Object.entries(BACKGROUNDS).find(([k,v])=>[k,...v].some(x=>pdfFold(x)===pdfFold(p.background)));
+   $('background').value=match?.[0]||'custom';$('customBackground').value=$('background').value==='custom'?p.background:'';
+  }
+  professionChange();
+  if(has('attributes')){attributes={...p.attributes};drawStats()}
+  if(has('skills'))drawSkillPicker('createSkills',$('profession').value,p.skills);
+ }
+ resetSheet(mode);set(mode+'SheetStatus',mode==='create'?tr('Campos aplicados al formulario. Revisa y comienza cuando estés listo.','Fields applied to the form. Review and begin when ready.'):tr('Campos aplicados al editor. Guarda la ficha para que el DM los use.','Fields applied in the editor. Save the profile for the GM to use them.'));
+}
+function mountSheet(mode){
+ const input=$(mode+'SheetFile');input.onchange=async()=>{
+  const file=input.files?.[0];if(!file||!canReviewSheet(mode)){input.value='';return}
+  const d=pdfDrafts[mode],job=++d.job,owner=mode==='edit'?save.id:null;
+  d.data=null;d.selected.clear();repaintSheet(mode);input.disabled=true;
+  const current=()=>d.job===job&&(mode==='create'?screen==='creation':screen==='game'&&save?.id===owner&&!$('profileEditor').hidden);
+  set(mode+'SheetStatus',tr('Leyendo PDF en tu dispositivo…','Reading PDF on your device…'));
+  try{
+   const read=await readCharacterPdf(file,{onProgress:(page,total)=>{if(current())set(mode+'SheetStatus',tr('Leyendo página ','Reading page ')+page+' / '+total)}});
+   if(!current())return;
+   d.data=adaptPdf(read,lang);
+   const permitted=mode==='create'?Object.keys(pdfLabels):['appearance','bio','goal','adventure','sheetReference'];
+   d.selected=new Set(Object.keys(d.data.draft).filter(k=>permitted.includes(k)&&(mode==='create'||k==='sheetReference')));
+   set(mode+'SheetStatus','');repaintSheet(mode);
+  }catch(e){
+   if(!current())return;
+   const errors={pdf_size:tr('El PDF supera los 15 MB.','The PDF exceeds 15 MB.'),pdf_pages:tr('El PDF supera las 30 páginas.','The PDF exceeds 30 pages.'),pdf_password:tr('Usa una copia sin contraseña.','Use a password-free copy.'),pdf_invalid:tr('El archivo no es un PDF válido.','The file is not a valid PDF.')};
+   set(mode+'SheetStatus',errors[e.message]||tr('No se pudo leer el PDF. Prueba una versión con texto o completa la ficha a mano.','The PDF could not be read. Try a text PDF or fill the sheet manually.'));
+  }finally{if(d.job===job){input.disabled=false;input.value=''}}
+ };
+}
+
+function fillAdventure(prefix){fill(prefix+'Class',Object.entries(ADVENTURE_CLASSES),tr('Sin clase','No class'))}
+function readAdventure(prefix){const key=$(prefix+'Class').value;return key?normalizeAdventure({class:key,level:Number($(prefix+'Level').value),capabilities:$(prefix+'Capabilities').value}):null}
+function renderCreation(){fillAdventure('createAdventure');const root=$('starts');root.replaceChildren();for(const s of starts.filter(s=>s.status==='alpha')){const b=btn('',()=>{startId=s.id;renderCreation()},false,'start-card');b.setAttribute('aria-pressed',String(startId===s.id));const url=asset(s.image?.thumb)||asset(s.image?.src);if(url){const img=el('img');img.src=url;img.alt='';b.append(img)}b.append(el('span',loc(s.name)));root.append(b)}
+ fill('people',catalog.peoples.filter(p=>p.playable).map(p=>[p.id,p.name]),tr('Personalizado','Custom'));fill('homeland',catalog.homelands.map(p=>[p.id,p.name]),tr('Sin especificar','Unspecified'));fill('faith',catalog.faiths.map(p=>[p.id,p.name]),tr('Sin especificar','Unspecified'));fill('profession',Object.entries(PROFESSIONS).map(([k,v])=>[k,v.name]));fill('background',Object.entries(BACKGROUNDS));fill('deathMode',Object.entries(DEATH_MODES));fill('sex',Object.entries(SEXES));fill('orientation',Object.entries(ORIENTATIONS));buildPreferences('createPreferences',$('createPreferences').preferenceValue?.());professionChange();drawStats()}
+function newGame(){if(busy)return;clearError();creationRequest=null;portraitJob++;draftPortrait=null;$('createPortraitPanel').open=true;$('createPortraitText').hidden=true;set('createPortraitStatus','');renderPortrait('create',null);HTMLFormElement.prototype.reset.call($('createForm'));resetSheet('create');resetSheet('edit');$('createSkills').replaceChildren();$('createPreferences').preferenceValue=null;attributes={...DEFAULT_ATTRIBUTES};startId=starts.find(s=>s.status==='alpha')?.id||'';show('creation');renderCreation();$('deathMode').value='consequences'}
+function characterInput(){const people=$('people').value;const origin={people:people||null,homeland:$('homeland').value||null,faith:$('faith').value||null};const ancestry=people?loc(catalog.peoples.find(p=>p.id===people)?.name):$('ancestry').value;const character=createCharacter({name:$('name').value,ancestry,sex:$('sex').value,orientation:$('orientation').value,appearance:$('appearance').value,profession:$('profession').value,customProfession:$('customProfession').value,background:$('background').value,customBackground:$('customBackground').value,bio:$('bio').value,goal:$('goal').value,sheetReference:$('createSheetReference').value,adventure:readAdventure('createAdventure'),electiveSkills:readSkills('createSkills'),deathMode:$('deathMode').value,attributes});return {character,origin,startId,language:lang,preferences:$('createPreferences').preferenceValue()}}
+async function createSave(e){e.preventDefault();if(busy||!allocationStatus())return;clearError();let input;try{input=characterInput()}catch(err){error(err);return}const fingerprint=JSON.stringify(input);if(creationRequest&&creationRequest.fingerprint!==fingerprint){error(new Error(tr('La creación anterior no está confirmada. Vuelve a Mis partidas antes de cambiar los datos.','Previous creation is unconfirmed. Return to My saves before changing details.')));return}
+ if(!creationRequest)creationRequest={fingerprint,body:{requestId:crypto.randomUUID(),...input}};busy=true;allocationStatus();try{const result=await api('saves','POST',creationRequest.body);creationRequest=null;const image=draftPortrait,kept=!image||storePortrait(result.save.id,image);applySave(result);if(!kept){currentPortrait=image;set('gamePortraitStatus',tr('No hay espacio para guardar el retrato en este navegador.','No space to save the portrait in this browser.'))}draftPortrait=null;show('game');renderGame();}catch(err){if(err.status>=400&&err.status<500&&err.status!==429)creationRequest=null;error(err)}finally{busy=false;allocationStatus();if(screen==='game')renderGame()}}
+function applySave(result){resetSheet('create');resetSheet('edit');$('continuityForm').hidden=true;set('continuityStatus','');continuityRequest=null;$('retconForm').hidden=true;$('retconReason').value='';set('retconStatus','');retconRequest=null;$('directorText').value='';$('directorPanel').open=false;resetJournal();$('journalPanel').open=false;$('profileEditor').hidden=true;set('profileStatus','');resetConnectionForm();resetPlaceForm();$('placesPanel').open=false;set('placeStatus','');$('connectionsPanel').open=false;set('contactStatus','');$('playtestConsent').checked=false;$('gamePreferencesPanel').open=false;$('gamePreferences').preferenceValue=null;set('preferencesStatus','');selectedChoice=null;save=result.save;view=result.view;lang=view.language==='es'?'es':'en';portraitJob++;currentPortrait=loadPortrait(save.id);$('gamePortraitPanel').open=false;$('gamePortraitFile').value='';$('gamePortraitText').hidden=true;set('gamePortraitStatus','');$('localLife').open=false;$('languageStatus').hidden=true;pending=null;reloadRequired=false;turns=[];nextPage=null;lastTurn=null;translate()}
+async function openSave(id){if(busy)return;$('directorText').value='';$('directorPanel').open=false;busy=true;$('home').disabled=true;clearError();try{applySave(await api('saves/'+id));await loadHistory(true);show('game')}catch(e){error(e)}finally{busy=false;if(view&&screen==='game')renderGame();else $('home').disabled=false}}
+function clockText(c){if(!c)return '';const month=c.month===null?tr('Días Quietos','Still Days'):loc(catalog?.calendar.months?.[c.month]?.name);const ti=c.time||{};let time='';if(ti.phase==='day'){const bells=[null,tr('Primera campana','First bell'),tr('Segunda campana','Second bell'),tr('Tercera campana','Third bell'),tr('Campana del mediodía','Noon bell'),tr('Quinta campana','Fifth bell'),tr('Sexta campana','Sixth bell')];time=(ti.half?tr('Media después de ','Half after '):'')+(bells[ti.bell]||'')}else if(ti.phase==='night'){const w={lamp:['Guardia de la lámpara','Lamp watch'],deep:['Guardia profunda','Deep watch'],grey:['Guardia gris','Grey watch']};time=ti.hour===18&&ti.minute===0?tr('Campana del atardecer','Evening bell'):loc(w[ti.watch])+' · '+tr('Vaso ','Glass ')+ti.glass}return c.day+' '+month+' · '+c.year+' EC · '+time}
+function checkpointText(cp){if(!cp)return '';const where=loc(starts.find(x=>x.id===cp.placeId)?.name||cp.placeId||'');return [loc(checkpointReasons[cp.reason]||cp.reason),where,cp.turn!=null?tr('Turno ','Turn ')+cp.turn:''].filter(Boolean).join(' · ')}
+function scrollStory(){document.querySelector('.scene-body')?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function checkCaption(check){
+ if(!check)return '';
+ const sk=loc(SKILLS[check.skill]?.label||check.skill),bonus=Number.isInteger(check.modifier)?' '+signed(check.modifier):'';
+ const odds=Number.isFinite(check.probability)?' · '+Math.round(check.probability*100)+'%':'';
+ const mode=check.mode==='advantage'?tr(' · Ventaja',' · Advantage'):check.mode==='disadvantage'?tr(' · Desventaja',' · Disadvantage'):'';
+ return sk+bonus+' · DC '+check.dc+mode+odds+(check.proficiency?tr(' · Competencia +',' · Proficiency +')+check.proficiency:'')
+}
+function checkBreakdown(check){
+ return Number.isInteger(check.attributeModifier)&&Number.isInteger(check.proficiency)?
+  signed(check.attributeModifier)+' '+tr('atributo','attribute')+(check.proficiency?' + '+check.proficiency+' '+tr('competencia','proficiency'):''):
+  signed(check.modifier)
+}
+function choiceButton(label,id,disabled,cls=''){
+ const b=btn(label,()=>{if(busy||pending)return;if(selectedChoice!==id){selectedChoice=id;for(const n of document.querySelectorAll('[data-action-id]')){const on=n.dataset.actionId===id;n.setAttribute('aria-pressed',String(on));n.classList.toggle('selected-choice',on)}set('choiceHint',tr('Toca la misma opción para confirmar.','Tap the same choice again to confirm.'));return}selectedChoice=null;act({type:'choice',choiceId:id})},disabled,cls);
+ b.dataset.actionId=id;b.setAttribute('aria-pressed',String(selectedChoice===id));b.classList.toggle('selected-choice',selectedChoice===id);return b
+}
+// Preserve all narrator text and its order. Only clearly delimited speech is styled;
+// do not guess which NPC uttered each quote in a multi-speaker scene.
+function storyParts(value,ooc=false,speech=[]){
+ const text=String(value??'');
+ if(ooc)return [{kind:'narration',text}];
+ const parts=[];let cursor=0,index=-1;
+ const pattern=/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu;
+ for(const match of text.matchAll(pattern)){
+  index++;
+  const content=match[0].slice(1,-1).trim(),named=speech.some(x=>x.index===index);
+  if(!content||(!named&&!/\s/u.test(content)&&!/[.!?…¡¿]/u.test(content)))continue;
+  if(match.index>cursor)parts.push({kind:'narration',text:text.slice(cursor,match.index)});
+  parts.push({kind:'dialogue',text:match[0],index});cursor=match.index+match[0].length;
+ }
+ if(cursor<text.length||!parts.length)parts.push({kind:'narration',text:text.slice(cursor)});
+ return parts;
+}
+// A color is a visual signature, not an alignment, emotional state or relationship rating.
+// Keep canonical signature colors; other identities are deterministically mapped from their persistent NPC id.
+const DIALOGUE_PALETTE=Object.freeze(['teal','amber','blue','wine','violet','copper','slate','moss','aqua','rose','indigo','coral','lime','sky','plum','ochre']);
+const KNOWN_DIALOGUE=Object.freeze({'canon:emma-lindholm':'teal','canon:andy-lodge-clerk':'amber','canon:avalan-grant':'wine','canon:lucy-grant':'violet','canon:brag':'copper','local:oswin':'blue','local:nell':'slate'});
+function dialogueTone(id){
+ if(typeof id!=='string'||!id)return 'neutral';
+ if(Object.hasOwn(KNOWN_DIALOGUE,id))return KNOWN_DIALOGUE[id];
+ let hash=2166136261;for(const ch of id)hash=Math.imul(hash^ch.charCodeAt(0),16777619);
+ return DIALOGUE_PALETTE[(hash>>>0)%DIALOGUE_PALETTE.length];
+}
+function dialogueName(speaker){const name=speaker?.name;return typeof name==='string'?name:name?.[lang]||name?.en||name?.es||''}
+function renderStory(text,ooc,turn){
+ const root=$('story');root.replaceChildren();
+ const tagged=Array.isArray(turn?.speech),speech=tagged?turn.speech:[];
+ const parts=storyParts(text,ooc,speech),count=parts.filter(p=>p.kind==='dialogue').length;
+ for(const part of parts){
+  if(part.kind==='dialogue'){
+   // Old turns have only a primary speaker; never assume it spoke multiple quotes.
+   const speaker=tagged?speech.find(x=>x.index===part.index):count===1?turn?.speaker:null;
+   const tone=dialogueTone(speaker?.id),name=dialogueName(speaker);
+   const block=el('blockquote',null,'npc-dialogue dialogue-'+tone);
+   if(name&&speaker?.id){block.setAttribute('data-speaker-id',speaker.id);block.append(el('span',name,'dialogue-name'))}
+   block.append(el('span',part.text,'dialogue-text'));root.append(block);
+  }else root.append(document.createTextNode(part.text));
+ }
+}
+function renderGame(){if(!view||!save)return;const v=view;const actual=v.language==='es'?'es':'en';if(lang!==actual){lang=actual;translate()}syncSoundtrack(v.place?.region||starts.find(s=>s.id===v.place?.id)?.region,lang);renderPortrait('game',currentPortrait);const c=v.character,waitingRoll=v.pendingCheck,locked=busy||!!pending||!!waitingRoll||v.status==='ended';
+ const defeated=v.status==='defeated',ended=v.status==='ended',cp=v.checkpoint;
+ const retconEnabled=!!session?.features?.retcon,canUndo=!!save.retconAvailable&&!waitingRoll&&!busy&&!pending; $('retconPanel').hidden=!retconEnabled;set('retconOpen',tr('Deshacer último turno','Retcon last turn'));$('retconOpen').disabled=!canUndo;set('retconInfo',save.retconAvailable?tr('Solo el último turno confirmado.','Last committed turn only.'):tr('Disponible tras un nuevo turno confirmado, sin cambios posteriores.','Available after a new committed turn, with no later edits.'));set('retconLabel',tr('¿Qué salió mal? (opcional)','What went wrong? (optional)'));set('retconHint',tr('Restaurarás el estado anterior y podrás corregir tu acción. El turno descartado no contará en el diario. El gasto de IA no se devuelve.','Restore the previous state and edit your action. The discarded turn will not count in the journal. AI usage is not refunded.'));set('retconConfirm',tr('Confirmar Retcon','Confirm retcon'));set('retconCancel',tr('Cancelar','Cancel'));$('retconReason').disabled=busy;$('retconConfirm').disabled=!canUndo;$('retconCancel').disabled=busy;if(!retconEnabled||waitingRoll||!save.retconAvailable)$('retconForm').hidden=true;
+ const repairCandidates=[...new Map([...(v.roomRepairCandidates||[]),...(v.companionRepairCandidates||[])].map(n=>[n.id,n])).values()],repairEnabled=!!session?.features?.continuityRepair&&(repairCandidates.length>0||!!v.lodging?.inside&&!v.lodging?.guestId),canRepair=repairEnabled&&repairCandidates.length>0&&!waitingRoll&&!busy&&!pending&&v.status==='active';
+ $('continuityPanel').hidden=!repairEnabled&&lastTurn?.action?.kind!=='continuity';
+ $('continuityOpen').hidden=!repairEnabled;$('continuityOpen').disabled=!canRepair;set('continuityOpen',tr('Corregir continuidad','Fix continuity'));set('continuityInfo',repairEnabled?(repairCandidates.length?tr('¿Desapareció quien venía contigo?','Did someone accompanying you disappear?'):tr('No hay un acompañante local que se pueda recuperar.','No eligible local companion to restore.')):'');
+ set('continuityLabel',tr('¿Quién ya venía contigo?','Who was already accompanying you?'));fill('continuityNpc',repairCandidates.map(n=>[n.id,n.name]));set('continuityHint',tr('Confirma solo si esa persona ya había aceptado venir contigo. Se restaura su presencia; un contacto personal puede volver a tu grupo. No se cambia la relación ni se asume consentimiento para nada más. No consume tiempo, dinero ni crédito de IA.','Confirm only if this person already agreed to accompany you. Restore their presence; a personal contact may rejoin your party. This does not change their relationship or imply consent to anything else. This uses no time, money or AI credit.'));set('continuityConfirm',tr('Restaurar acompañante','Restore companion'));set('continuityCancel',tr('Cancelar','Cancel'));$('continuityConfirm').disabled=!canRepair;$('continuityCancel').disabled=busy;$('continuityNpc').disabled=busy;if(!repairEnabled||!repairCandidates.length||waitingRoll)$('continuityForm').hidden=true;
+ $('turnStatus').hidden=!busy||!pending;set('turnStatus',tr('El mundo responde a tu acción…','The world responds to your action…'));$('pending').hidden=!pending||busy;set('choiceHint',tr('Toca una opción y vuelve a tocarla para confirmar.','Tap a choice, then tap again to confirm.'));
+ $('lifeNotice').hidden=!defeated&&!ended&&!lastTurn?.restored;set('lifeNotice',ended?tr('Tu historia ha terminado. Puedes leer el diario y exportar esta partida.','Your story has ended. You can read the journal and export this save.'):defeated?tr('Has caído. Elige cómo continuar según tu modo de derrota.','You have fallen. Choose how to continue according to your defeat mode.'):lastTurn?.restored?tr('Has vuelto a un punto seguro. Tu diario conserva el recuerdo de lo sucedido.','You have returned to a safe point. Your journal preserves what happened.'):'');
+ $('checkpointCard').hidden=!cp;set('checkpointTitle',tr('Último punto seguro','Last safe point'));set('checkpointText',checkpointText(cp));set('deathModeLabel',loc(DEATH_MODES[c.deathMode]||c.deathMode));set('characterGoal',c.goal||tr('Sin ambición definida.','No ambition defined.'));set('characterBio',c.bio||tr('Sin historia registrada.','No backstory recorded.'));set('characterAppearance',c.appearance||tr('Sin descripción.','No description.'));set('wornOutfit',v.wornOutfit?tr('Ropa puesta: ','Wearing: ')+loc(v.wornOutfit):'');set('characterAdventure',c.adventure?loc(ADVENTURE_CLASSES[c.adventure.class])+' · '+tr('Nivel ','Level ')+c.adventure.level:tr('Sin clase','No class'));set('characterCapabilities',c.adventure?.capabilities||'—');set('characterSheetReference',c.sheetReference||'—');$('editProfile').disabled=locked||v.status!=='active';$('saveProfile').disabled=locked||v.status!=='active';
+ set('characterDetailTitle',tr('Identidad y motivaciones','Identity and motivations'));set('goalLabel',tr('Ambición','Ambition'));set('bioLabel',tr('Historia personal','Backstory'));set('appearanceLabel',tr('Apariencia','Appearance'));
+ set('notice',session?.narrator?.mode==='live'?(tr('Narrador IA · Alpha','AI narrator · Alpha')+(session?.narrator?.interpretModel==='gpt-6.2-sol'&&session?.narrator?.model==='gpt-6.3-astra'?' · Sol → Astra':session?.narrator?.model==='gpt-6.3-astra'?' · Astra':session?.narrator?.model==='gpt-6.2-sol'?' · Sol':'')):tr('Narrador simulado · Sin consumo de IA','Mock narrator · No AI usage'));
+ const home=(v.personalPlaces||[]).find(p=>p.inside),p=starts.find(s=>s.id===v.place?.id);const url=home?null:asset(v.place?.site?.image?.src)||asset(p?.image?.src);$('sceneArt').hidden=!url;if(url)$('sceneArt').src=url;else $('sceneArt').removeAttribute('src');$('sceneArt').alt=v.place?.site?.image?loc(v.place.site.name):p?.image?.alt||'';set('place',loc(v.place?.name));set('district',home?[home.name,loc(home.siteName)].filter(Boolean).join(' · '):v.lodging?.inside?tr('Tu cuarto privado','Your private room'):loc(v.place?.site?.name||v.place?.site?.label));set('clock',clockText(v.clock));set('hero',c.name);set('heroDetails',(loc(catalog?.peoples?.find(p=>p.id===c.origin?.people)?.name)||c.ancestry)+' · '+loc(SEXES[c.sex||'unspecified'])+' · '+(c.profession==='custom'?c.customProfession:loc(PROFESSIONS[c.profession]?.name)));set('hp',v.health.current+' / '+v.health.max);$('hpBar').max=v.health.max;$('hpBar').value=v.health.current;set('bits',v.purse.bits+' '+tr('Olas','Bits'));set('conditions',v.health.conditions.map(x=>loc(conditionNames[x]||x)).join(' · '));set('speaker',loc(lastTurn?.speaker?.name));$('speakerCard').setAttribute('data-tone',dialogueTone(lastTurn?.speaker?.id));$('speakerCard').hidden=!lastTurn?.speaker?.name;const portrait=asset(lastTurn?.speaker?.image);$('speakerPortrait').hidden=!portrait;if(portrait)$('speakerPortrait').src=portrait;else $('speakerPortrait').removeAttribute('src');
+ const room=v.lodging,roomBox=$('lodgingCard');roomBox.hidden=!room;roomBox.replaceChildren();if(room){const where=[loc(room.town),loc(room.district)].filter(Boolean).join(' · ');const remaining=Math.max(0,room.minutesLeft);roomBox.append(el('strong',tr('Cuarto privado pagado','Paid private room')),el('p',[where,tr('Quedan ','Remaining: ')+Math.floor(remaining/60)+'h '+remaining%60+'m',room.inside?tr('Estás dentro','You are inside'):null,room.guest?tr('Con ','With ')+loc(room.guest):null,room.invited?loc(room.invited)+tr(' aceptó conversar',' agreed to talk'):null].filter(Boolean).join(' · '),'muted'));for(const a of (v.actions||[]).filter(a=>a.id.startsWith('lodging:')&&a.available))roomBox.append(choiceButton(loc(a.label),a.id,locked,'local-action'));}
+ const focus=v.conversationFocus?v.npcs?.[v.conversationFocus]:null;$('conversationFocus').hidden=!focus;set('conversationFocus',focus?tr('Conversando con ','Talking with ')+loc(focus.name):'');const ooc=lastTurn?.action?.kind==='ooc';$('oocLabel').hidden=!ooc;set('oocLabel',tr('Fuera de personaje · DM','Out of character · GM'));$('story').classList.toggle('ooc-story',Boolean(ooc));set('roleplayHint',tr('Escribe naturalmente. (Paréntesis) para hablar con el DM; *acciones* y diálogo libre.','Write naturally. (Parentheses) to speak to the GM; *actions* and free dialogue.'));$('freeText').placeholder=tr('¿Qué haces o dices?','What do you do or say?');
+ const first=tr('El puerto despierta. Las velas se despliegan sobre la bahía y, entre el ruido de las carretas y las voces de los mercaderes, comienza tu historia.','The harbor stirs. Sails unfurl over the bay, and amid the clatter of carts and the calls of merchants, your story begins.');renderStory(lastTurn?.narration||v.history?.recent?.at(-1)?.summary||(v.history?.turns?tr('Continúas tu aventura.','Your adventure continues.'):first),Boolean(ooc)||!lastTurn?.narration,lastTurn);const privateMoment=Boolean(lastTurn?.interlude)&&view.preferences?.romance==='private';$('privateInterlude').hidden=!privateMoment;set('privateRemark',privateMoment?lastTurn.interlude:'');set('aftermath',privateMoment?lastTurn.aftermath:'');$('aftermath').hidden=!privateMoment;$('check').hidden=!!waitingRoll||!lastTurn?.check;if(lastTurn?.check&&!waitingRoll){const a=lastTurn.check;const n=$('check');n.replaceChildren(el('strong',loc(SKILLS[a.skill]?.label||a.skill)+' · '+(a.success?tr('Éxito','Success'):tr('Fallo','Failure'))),el('p','d20 '+a.dice.join(' / ')+' · '+checkBreakdown(a)+' = '+a.total+' / DC '+a.dc))}
+ const rolling=busy&&pending?.action?.type==='roll';
+ $('rollPanel').hidden=!waitingRoll;$('rollPanel').classList.toggle('is-rolling',Boolean(rolling));
+ if(waitingRoll){const mode=waitingRoll.mode,modeText=mode==='advantage'?tr('Ventaja','Advantage'):mode==='disadvantage'?tr('Desventaja','Disadvantage'):'';set('rollTitle',loc(SKILLS[waitingRoll.skill]?.label||waitingRoll.skill)+' · '+tr('Prueba','Check'));set('rollDetails',(mode==='normal'?'1d20':'2d20')+' · '+checkBreakdown(waitingRoll)+' · DC '+waitingRoll.dc+(modeText?' · '+modeText:'')+(Number.isFinite(waitingRoll.probability)?' · '+Math.round(waitingRoll.probability*100)+'%':''));set('rollButton',waitingRoll.probability===0?tr('Continuar sin tirar','Continue without rolling'):tr('Tirar el dado','Roll the dice'));$('rollButton').disabled=busy||!!pending;set('rollStatus',waitingRoll.probability===0?tr('Este enfoque no permite una tirada exitosa.','This approach cannot succeed on a roll.'):rolling?tr('Tirando…','Rolling…'):tr('La historia espera tu tirada.','Your story awaits your roll.'))}
+ const steps=lastTurn?.action?.steps||[],sequence=$('sequenceReceipt');sequence.hidden=!steps.length;sequence.open=false;set('sequenceSummary',steps.length+' '+tr('acciones realizadas','actions completed'));$('sequenceItems').replaceChildren(...steps.map(s=>el('li',loc(s.label)+(s.bits?' · '+signed(s.bits)+' '+tr('Olas','Bits'):'')+' · '+s.minutes+' min')));
+ const coinDelta=Number(lastTurn?.delta?.bits||0),receipt=$('coinReceipt');
+ receipt.hidden=!coinDelta||Boolean(lastTurn?.restored);
+ receipt.classList.toggle('coin-spent',coinDelta<0);
+ set('coinReceipt',coinDelta?(coinDelta>0?tr('Recibiste ','Received '):tr('Pagaste ','Paid '))+(coinDelta>0?'+':'−')+Math.abs(coinDelta)+' '+(Math.abs(coinDelta)===1?tr('Ola','Bit'):tr('Olas','Bits')):'');
+ const scene=v.localScene||{},localActions=(v.actions||[]).filter(a=>a.kind==='work'||a.kind==='activity'||a.id.startsWith('karnivool:')||a.id==='lodge:wait-day'||a.id==='veil:wait'||a.id.startsWith('routine:wait:')),localPeople=v.localPeople||[],routines=scene.routines||[];
+ const nearby=(v.actions||[]).filter(a=>a.venue);$('localLife').hidden=!scene.venue&&!scene.karnivool&&!localPeople.length&&!nearby.length&&!localActions.length&&!routines.length;
+ const notices=[];
+ if(scene.emmaShift==='day')notices.push(tr('Turno diurno · El Mostrador de los Cazadores está atendido.','Day hall · The Hunters’ Desk is staffed.'));
+ if(scene.emmaShift==='contract')notices.push(tr('Emma está trabajando en un contrato; el mostrador sigue abierto.','Emma is away on a contract; the desk remains open.'));
+ if(scene.emmaShift==='night')notices.push(tr('Turno nocturno · La Logia sigue abierta. Emma vuelve en el turno diurno.','Night hall · The Lodge remains open. Emma returns during her day shift.'));
+ if(scene.karnivool)notices.push(scene.karnivool.attended?tr('El Karnivool · Ya asististe al show de hoy.','The Karnivool · You attended today’s show.'):scene.karnivool.show==='performing'?tr('¡El Karnivool está en escena!','The Karnivool is on stage!'):scene.karnivool.show==='announced'?tr('El Karnivool está en puerto · Show a la campana del atardecer.','The Karnivool is in port · Show at evening bell.'):tr('El espectáculo de esta noche ha terminado.','Tonight’s performance has ended.'));
+ for(const n of routines.filter(n=>!n.present&&n.availability))notices.push(loc(n.name)+' · '+loc(n.availability));
+ set('localNotice',notices.join('\n'));$('localNotice').hidden=!notices.length;
+ $('localActivities').replaceChildren();for(const a of localActions){$('localActivities').append(choiceButton(loc(a.label),a.id,locked||!a.available,'local-action'))}
+ $('localDestinations').replaceChildren();if(nearby.length){$('localDestinations').append(el('p',tr('Lugares de interés','Places of interest'),'muted'));const links=el('div',null,'local-activities');for(const a of nearby)links.append(choiceButton(loc(a.label),a.id,locked||!a.available,'local-action'));$('localDestinations').append(links)}
+ $('localPeople').replaceChildren();for(const n of localPeople){const card=el('div',null,'local-person'),url=asset(n.image);if(url){const img=el('img');img.src=url;img.alt=loc(n.name);img.loading='lazy';card.append(img)}const info=el('div');info.append(el('strong',loc(n.name)),el('p',loc(n.role),'muted'));const activity=routines.find(r=>r.id===n.id&&r.present)?.activity;if(activity)info.append(el('p',loc(activity),'muted'));const a=(v.actions||[]).find(a=>a.id===(n.met?'talk:':'meet:')+n.id);if(a)info.append(choiceButton(tr(n.met?'Hablar':'Presentarte',n.met?'Talk':'Introduce yourself'),a.id,locked||!a.available,'local-action'));card.append(info);$('localPeople').append(card)}
+ const actions=v.actions||[],available=a=>actions.some(x=>x.id===a.id&&x.available),isSocial=a=>actions.some(x=>x.id===a.id&&x.kind==='social');
+ const social=(v.choices||[]).filter(a=>available(a)&&isSocial(a));
+ const ordinary=[...(lastTurn?.choices||[]),...(v.choices||[])].filter(a=>available(a)&&!isSocial(a));
+ const displayed=[...new Map(ordinary.map(a=>[a.id,a])).values()].slice(0,5-social.length).concat(social);
+ $('choices').replaceChildren();for(const a of displayed){const canonical=v.actions.find(x=>x.id===a.id);const b=choiceButton(loc(canonical.label),a.id,locked,a.id==='restore'?'primary':'');if(canonical.check)b.append(el('small',checkCaption(canonical.check),'choice-check'));$('choices').append(b)}
+ set('playtestTitle',tr('Ayudar a mejorar el DM','Help improve the GM'));set('playtestConsentLabel',tr('Guardar diagnóstico de mis próximos turnos','Record diagnostics for my next turns'));set('playtestHint',tr('El diario privado guarda tus acciones y las respuestas del DM. Activa esta opción solo si deseas guardar además la interpretación y el consumo de IA para diagnóstico.','Your private journal saves your actions and the GM’s replies. Enable this only to additionally record model interpretation and usage for diagnostics.'));$('playtestConsent').disabled=busy||!!pending;
+ $('freeForm').hidden=defeated||ended||!!waitingRoll;$('directorPanel').hidden=defeated||ended||!!waitingRoll;for(const control of $('directorForm').querySelectorAll('button,textarea'))control.disabled=locked||defeated;$('freeText').disabled=locked||defeated;$('perform').disabled=locked||defeated;$('pending').hidden=!pending||busy;$('retryTurn').disabled=busy||reloadRequired;$('reloadTurn').disabled=busy;$('home').disabled=busy||!!pending;$('lang').disabled=busy||!!pending||!!waitingRoll;
+ const groups=$('actionGroups');groups.replaceChildren();for(const [kind,label] of Object.entries(groupLabels)){const all=(v.actions||[]).filter(a=>a.kind===kind);if(!all.length)continue;const d=el('details');d.append(el('summary',loc(label)+' · '+all.length));for(const a of all){const b=choiceButton(loc(a.label),a.id,locked||!a.available,'action-row');if(a.reason){const reasons={bonus_limit:['Límite de bonificación diaria','Daily bonus limit'],worked_today:['Límite de trabajo o paga diaria','Daily work or wage limit'],work_hours:['La tarea debe terminar antes de las 18:00','Task must finish by 18:00'],too_exhausted:['Necesitas descansar','You need rest'],purse_full:['Bolsa llena','Purse full'],party_full:['Grupo completo','Party full'],not_enough_trust:['Falta confianza','Not enough trust'],purse:['Fondos insuficientes','Insufficient funds'],graveday:['No se zarpa en Graveday','No sailing on Graveday'],impossible_check:['No es posible con este enfoque','Not achievable with this approach']};b.append(el('small',loc(reasons[a.reason]||a.reason)))}if(a.check)b.append(el('small',checkCaption(a.check),'choice-check'));d.append(b)}groups.append(d)}
+ const stats=$('heroStats');stats.replaceChildren();for(const key of ATTRIBUTES){const item=el('div',null,'stat');item.append(el('span',loc(labels[key])),el('strong',signed(c.attributes[key])));stats.append(item)}
+ const hs=$('heroSkills');hs.replaceChildren();for(const [key,skill] of Object.entries(SKILLS)){const b=skillBonus(c,key),row=el('div',null,'stat');row.append(el('span',loc(skill.label)+(b.proficiency?' ★':'')),el('strong',signed(b.modifier)));hs.append(row)}
+ const npc=n=>{const row=line(loc(n?.name),loc(n?.role)+' · '+tr('Confianza ','Trust ')+(n?.relationship?.trust??0)+' · '+tr('Respeto ','Respect ')+(n?.relationship?.respect??0)+' · '+tr('Afecto ','Affection ')+(n?.relationship?.affection??0));if(n?.memory?.length){const d=el('details');d.append(el('summary',tr('Recuerdos','Memories')));for(const m of n.memory.slice(-5).reverse())d.append(el('p',m.text,'muted'));row.append(d)}return row};
+ textList('party',(v.party?.companions||[]).map(id=>{const row=npc(v.npcs[id]),presence=v.companionPresence?.find(n=>n.id===id);if(presence)row.append(el('p',presence.present?tr('Contigo','With you'):tr('Espera afuera','Waiting outside'),'muted'));return row}));textList('npcs',Object.values(v.npcs||{}).map(npc));set('preferencesShortcut',tr('Session Zero','Session Zero'));$('preferencesShortcut').disabled=busy||!!pending||!!waitingRoll;$('savePreferences').disabled=busy||!!pending||!!waitingRoll;set('inventoryShortcut',tr('Inventario','Inventory')+' · '+(v.inventory||[]).reduce((n,i)=>n+i.qty,0));textList('inventory',(v.inventory||[]).map(i=>{const row=line(loc(i.name),'×'+i.qty);const drop=(v.actions||[]).find(a=>a.id==='drop:'+i.id&&a.available);if(drop)row.append(choiceButton(tr('Desechar uno','Discard one'),drop.id,locked,'discard-button'));return row}),tr('Tu bolsa está vacía.','Your pack is empty.'));textList('quests',Object.values(v.quests||{}).map(q=>line(loc(q.title),loc(statusLabels[q.status]||q.status))));textList('factions',Object.entries(v.factions||{}).map(([id,f])=>line(loc(catalog.factions.find(x=>x.id===id)?.name||id),signed(f.standing))));
+ renderConnections(locked||defeated);renderPlaces(locked||defeated);renderJournal();$('export').href='/api/solo/saves/'+save.id+'/export';$('journalExport').href=$('export').href;$('exportText').href=$('export').href+'?format=text';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
+}
+const connectionKinds={friend:['Amistad','Friend'],family:['Familiar','Family'],mentor:['Mentor','Mentor'],rival:['Rival','Rival'],partner:['Vínculo romántico','Romantic connection'],other:['Otro vínculo','Other connection']};
+function resetConnectionForm(){editingContact=null;$('contactForm').hidden=true;$('contactName').value='';$('contactKind').value='other';$('contactRole').value='';$('contactNotes').value='';$('contactLead').value=''}
+function openContact(c=null){
+ editingContact=c?.id||null;$('contactName').value=c?.name||'';$('contactKind').value=c?.kind||'other';$('contactRole').value=c?.role||'';$('contactNotes').value=c?.notes||'';$('contactLead').value=c?.lead||'';set('contactStatus','');$('contactForm').hidden=false;renderConnections(false);(c?$('contactNotes'):$('contactName')).focus();
+}
+function renderConnections(locked){
+ const list=view?.personalConnections||[];
+ set('contactsShortcut',tr('Conexiones','Connections'));$('contactsShortcut').disabled=locked;
+ set('contactsTitle',tr('Conexiones personales','Personal connections')+' · '+list.length+'/6');
+ set('contactsHint',tr('Registra personas del pasado que podrían estar en esta población. Los datos son privados de tu partida; no garantiza que estén a tu lado ni que acepten tus decisiones.','Register people from your past who may be in this town. This belongs to your private save; it does not put them beside you or grant you control over them.'));
+ set('addContact',tr('Añadir conexión','Add connection'));$('addContact').disabled=locked||list.length>=6;
+ set('contactNameLabel',tr('Nombre','Name'));set('contactKindLabel',tr('Tipo de vínculo','Relationship'));set('contactRoleLabel',tr('Oficio o descripción breve (opcional)','Role or short description (optional)'));set('contactNotesLabel',tr('Historia, carácter y relación existente','History, personality and existing relationship'));set('contactLeadLabel',tr('Última noticia, carta o razón de tu búsqueda (opcional)','Last news, letter or reason for searching (optional)'));set('saveContact',tr('Guardar conexión','Save connection'));set('cancelContact',tr('Cancelar','Cancel'));
+ const kind=$('contactKind'),current=kind.value||'other';kind.replaceChildren(...Object.entries(connectionKinds).map(([k,label])=>{const o=el('option',loc(label));o.value=k;return o}));kind.value=current;
+ const c=list.find(x=>x.id===editingContact);
+ set('contactTown',tr('Último lugar conocido: ','Last known town: ')+loc(c?.placeName||view?.place?.name));
+ $('contactName').readOnly=Boolean(c);kind.disabled=locked||Boolean(c);
+ for(const id of ['contactName','contactRole','contactNotes','contactLead','saveContact','cancelContact'])$(id).disabled=locked;
+ const cards=list.map(c=>{
+  const card=el('article',null,'connection-card'),tag=c.stage==='met'?tr('Reencuentro','Reunited'):c.stage==='lead'?tr('Pista encontrada','Lead found'):tr('Por localizar','To locate');
+  card.append(el('strong',c.name),el('small',[loc(connectionKinds[c.kind]),c.role,tag,loc(c.placeName),c.stage==='lead'?loc(c.siteName):''].filter(Boolean).join(' · ')));
+  if(c.lead)card.append(el('p',c.lead,'muted'));
+  const a=(view.actions||[]).find(x=>x.available&&(x.id==='search:'+c.id||x.id==='talk:'+c.id));if(a)card.append(choiceButton(loc(a.label),a.id,locked,'local-action'));
+  if(c.stage==='lead'&&c.siteId&&view.location?.siteId!==c.siteId&&view.location?.placeId===c.placeId){const move=(view.actions||[]).find(x=>x.id==='move:'+c.siteId&&x.available);if(move)card.append(choiceButton(loc(move.label),move.id,locked,'local-action'))}
+  card.append(btn(tr('Editar notas','Edit notes'),()=>openContact(c),locked));return card;
+ });textList('contactsList',cards,tr('Todavía no has registrado conexiones.','No registered connections yet.'));
+}
+$('contactsShortcut').onclick=()=>{$('connectionsPanel').open=true;$('connectionsPanel').scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
+$('addContact').onclick=()=>openContact();
+$('cancelContact').onclick=()=>{resetConnectionForm();set('contactStatus','')};
+$('contactForm').onsubmit=async e=>{
+ e.preventDefault();if(busy||pending||view?.pendingCheck||view?.status!=='active'||!save)return;
+ const contact={...(editingContact?{id:editingContact}:{}),name:$('contactName').value.trim(),kind:$('contactKind').value,role:$('contactRole').value.trim(),notes:$('contactNotes').value.trim(),lead:$('contactLead').value.trim()};
+ busy=true;clearError();renderGame();
+ try{const r=await api('saves/'+save.id+'/contacts','POST',{expectedVersion:save.version,contact});save=r.save;view=r.view;selectedChoice=null;resetConnectionForm();set('contactStatus',tr('Conexión guardada. Puedes buscarla cuando estés en su última población conocida.','Connection saved. You can search when in their last known town.'))}catch(err){set('contactStatus',err.code==='invalid_contact'?tr('Revisa los datos. No puedes duplicar personas ni sustituir un NPC oficial con horario propio.','Check the details. Duplicate contacts and already scheduled Atlas NPCs are not supported.'):tr('No se pudo guardar. Recarga tu partida si ha cambiado.','Could not save. Reload your save if it has changed.'));error(err)}finally{busy=false;renderGame()}
+};
+let editingPlace=null;
+const placeKinds={home:['Vivienda','Home'],room:['Habitación','Room'],refuge:['Refugio','Refuge'],other:['Otro lugar','Other place']};
+function resetPlaceForm(){editingPlace=null;$('placeForm').hidden=true;$('personalPlaceName').value='';$('personalPlaceKind').value='home';$('personalPlaceTerms').value='';$('personalPlaceGuests').checked=false;$('personalPlaceConfirmed').checked=false;}
+function openPlace(p=null){
+ editingPlace=p?.id||null;$('placeForm').hidden=false;set('placeStatus','');renderPlaces(false);
+ $('personalPlaceName').value=p?.name||'';$('personalPlaceKind').value=p?.kind||'home';$('personalPlaceSite').value=p?.siteId||view.location?.siteId||view.personalPlaceSites?.[0]?.id||'';if(!$('personalPlaceSite').value&&view.personalPlaceSites?.length)$('personalPlaceSite').value=view.personalPlaceSites[0].id;
+ $('personalPlaceTerms').value=p?.terms||'';$('personalPlaceGuests').checked=!!p?.guestsAllowed;$('personalPlaceConfirmed').checked=false;$('personalPlaceName').focus();
+}
+function renderPlaces(locked){
+ const list=view.personalPlaces||[],here=view.location?.placeId;
+ set('placesShortcut',tr('Mis lugares','My places'));$('placesShortcut').disabled=locked;
+ set('placesTitle',tr('Lugares personales','Personal locations')+' · '+list.length+'/6');
+ set('placesHint',tr('Guarda lugares a los que ya tienes acceso en esta población. No compras propiedades ni pagas alquiler al registrarlos. Las notas son privadas de tu partida.','Save places you already have access to in this town. Registration neither buys property nor pays rent. Notes are private to your save.'));
+ set('addPlace',tr('Registrar lugar','Register location'));$('addPlace').disabled=locked||list.length>=6||!!view.activePersonalPlace||!!view.lodging?.inside;
+ set('personalPlaceNameLabel',tr('Nombre del lugar','Location name'));set('personalPlaceKindLabel',tr('Tipo','Type'));set('personalPlaceSiteLabel',tr('Barrio en ','District in ')+loc(view.place?.name));set('personalPlaceTermsLabel',tr('Acceso existente: llave, permiso, acuerdo de alquiler, etc.','Established access: key, permission, rent agreement, etc.'));
+ set('personalPlaceGuestsLabel',tr('Tengo permiso para recibir visitas','I have permission to receive guests'));set('personalPlaceConfirmedLabel',tr('Confirmo que este acceso ya existe en mi historia.','I confirm this access is already established in my story.'));set('savePlace',tr('Guardar lugar','Save location'));set('cancelPlace',tr('Cancelar','Cancel'));
+ const kind=$('personalPlaceKind'),k=kind.value||'home';kind.replaceChildren(...Object.entries(placeKinds).map(([id,label])=>{const o=el('option',loc(label));o.value=id;return o}));kind.value=k;
+ const site=$('personalPlaceSite'),old=site.value,sites=view.personalPlaceSites||[];site.replaceChildren(...(sites.length?sites:[{id:'',name:tr('Sin barrio especificado','No district specified')}]).map(s=>{const o=el('option',loc(s.name));o.value=s.id;return o}));if(sites.some(s=>s.id===old))site.value=old;else if(sites.some(s=>s.id===view.location?.siteId))site.value=view.location.siteId;
+ for(const control of $('placeForm').querySelectorAll('input,textarea,select,button'))control.disabled=locked;
+ const cards=list.map(p=>{
+  const card=el('article',null,'connection-card');
+  card.append(el('strong',p.name),el('small',[loc(placeKinds[p.kind]),loc(p.placeName),loc(p.siteName),p.inside?tr('Estás dentro','You are inside'):null].filter(Boolean).join(' · ')),el('p',p.terms,'muted'),el('small',p.guestsAllowed?tr('Visitas permitidas','Guests permitted'):tr('Sin permiso de visitas','No guest permission')));
+  for(const id of [p.guestId,p.invitedId].filter(Boolean))card.append(el('p',loc(view.npcs[id]?.name)+(p.inside?tr(' está contigo',' is with you'):tr(' aceptó la invitación',' accepted the invitation')),'muted'));
+  for(const a of (view.actions||[]).filter(a=>a.available&&a.id.startsWith('home:')&&(a.id.endsWith(':'+p.id)||a.id.includes(':'+p.id+':'))))card.append(choiceButton(loc(a.label),a.id,locked,'local-action'));
+  card.append(btn(tr('Editar acceso','Edit access'),()=>openPlace(p),locked||p.inside||p.placeId!==here));return card;
+ });textList('placesList',cards,tr('Todavía no tienes lugares registrados.','No registered locations yet.'));
+}
+$('placesShortcut').onclick=()=>{$('placesPanel').open=true;$('placesPanel').scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
+$('addPlace').onclick=()=>openPlace();
+$('cancelPlace').onclick=()=>{resetPlaceForm();set('placeStatus','')};
+$('placeForm').onsubmit=async e=>{
+ e.preventDefault();if(busy||pending||view?.pendingCheck||view?.status!=='active'||!save)return;
+ const location={...(editingPlace?{id:editingPlace}:{}),name:$('personalPlaceName').value.trim(),kind:$('personalPlaceKind').value,siteId:$('personalPlaceSite').value||null,terms:$('personalPlaceTerms').value.trim(),guestsAllowed:$('personalPlaceGuests').checked,confirmed:$('personalPlaceConfirmed').checked};
+ busy=true;clearError();renderGame();
+ try{const r=await api('saves/'+save.id+'/locations','POST',{expectedVersion:save.version,location});save=r.save;view=r.view;selectedChoice=null;resetPlaceForm();set('placeStatus',tr('Lugar guardado. Puedes entrar cuando estés en esta población.','Location saved. You can enter when in this town.'))}catch(err){set('placeStatus',tr('No se pudo guardar. Revisa el acceso y el barrio o recarga la partida.','Could not save. Check access and district or reload the save.'));error(err)}finally{busy=false;renderGame()}
+};
+function resetJournal(){
+ journalMode='transcript';journalQuery=null;journalRows=[];journalNext=null;journalBusy=false;
+ $('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;
+}
+const journalModes={transcript:'journalTranscript',chronicle:'journalChronicle',quests:'journalQuests',characters:'journalCharacters'};
+function journalInput(r){return r.journal?.input||r.playtest?.input||null}
+function journalLocation(r){const j=r.journal?.start;return j?[loc(j.place),loc(j.site)].filter(Boolean).join(' / '):r.turn?.delta?.location?.placeId?loc(starts.find(x=>x.id===r.turn.delta.location.placeId)?.name||r.turn.delta.location.placeId):''}
+function journalDay(q){return q.clock?.dayOfStory!=null?tr('Día ','Day ')+q.clock.dayOfStory:'—'}
+function journalTextFor(r){
+ const q=r.turn||r,i=journalInput(r);
+ if(i?.type==='free'||i?.type==='direction')return i.text;
+ if(i?.type==='choice'||i?.type==='correction')return i.label||loc(q.action?.label)||i.choiceId;
+ if(q.action?.id&&q.action?.kind!=='free'&&q.action?.kind!=='ooc')return tr('Acción registrada: ','Recorded action: ')+(loc(q.action.label)||q.action.id)+'. '+tr('Texto original no guardado.','Original input not recorded.');
+ return tr('El mensaje original no se guardó.','Original input was not recorded.');
+}
+function journalFilterOptions(){
+ const people=new Map(Object.values(view?.npcs||{}).map(n=>[n.id,n.name]));
+ for(const r of [...turns,...journalRows])for(const n of [r.turn?.speaker,...(r.turn?.speech||[])])if(n?.id&&n.name)people.set(n.id,n.name);
+ const npcs=[...people].sort((a,b)=>loc(a[1]).localeCompare(loc(b[1])));
+ const places=new Map(starts.map(s=>[s.id,s.name]));
+ if(view?.place?.id)places.set(view.place.id,view.place.name);
+ for(const r of [...turns,...journalRows])for(const j of [r.journal?.start,r.journal?.end])if(j?.placeId)places.set(j.placeId,j.place);
+ const currentNpc=$('journalNpc').value,currentPlace=$('journalPlace').value;
+ fill('journalNpc',npcs,tr('Todos','All speakers'));fill('journalPlace',[...places],tr('Todos','All locations'));
+ if(currentNpc&&!npcs.some(n=>n[0]===currentNpc)){$('journalNpc').value=''}
+ if(currentPlace&&places.has(currentPlace))$('journalPlace').value=currentPlace;
+}
+function journalCard(r,chronicle){
+ const q=r.turn||r,marks=new Set(view?.history?.bookmarks||[]),marked=marks.has(q.turn);
+ const card=el('article',null,'journal-entry'),head=el('div',null,'journal-entry-head');
+ head.append(el('strong',tr('Turno ','Turn ')+q.turn+' · '+(q.clock?clockText(q.clock):journalDay(q))),btn(marked?'★':'☆',()=>toggleBookmark(q.turn,!marked),busy||journalBusy||!!pending||!!view.pendingCheck,'journal-star'));
+ head.lastChild.setAttribute('aria-label',marked?tr('Quitar marcador','Remove bookmark'):tr('Marcar escena','Bookmark scene'));head.lastChild.setAttribute('aria-pressed',String(marked));card.append(head);
+ const location=journalLocation(r);if(location)card.append(el('p',location,'journal-place'));
+ if(q.restored)card.append(el('p',tr('Checkpoint restaurado · turno ','Checkpoint restored · turn ')+q.restored.turn,'journal-note'));
+ if(q.action?.kind==='ooc')card.append(el('p',tr('Fuera de personaje','Out of character'),'journal-note'));
+ if(q.action?.kind==='continuity')card.append(el('p',tr('Corrección de continuidad · sin coste','Continuity correction · no cost'),'journal-note'));
+ if(q.action?.kind==='direction')card.append(el('p',tr('Sugerencia privada al DM','Private GM suggestion'),'journal-note'));
+ if(chronicle){
+   const summary=r.journal?.summary||q.summary||q.narration||'';
+   card.append(el('p',summary.length>320?summary.slice(0,317)+'…':summary,'journal-prose'));
+ }else{
+   const player=el('div',null,'journal-player');player.append(el('small',q.action?.kind==='direction'?tr('Tu sugerencia','Your suggestion'):tr('Tú','You')),el('p',journalTextFor(r),'journal-prose'));card.append(player);
+   const dm=el('div',null,'journal-dm');dm.append(el('small',q.speaker?.name?'DM · '+loc(q.speaker.name):'DM'),el('p',q.narration||q.summary||'','journal-prose'));card.append(dm);
+   if(q.interlude&&view?.preferences?.romance==='private')card.append(el('p',[q.interlude,q.aftermath].filter(Boolean).join('\n'),'journal-prose'));
+ }
+ if(q.action?.steps?.length){const steps=el('details');steps.append(el('summary',q.action.steps.length+' '+tr('acciones realizadas','actions completed')));const list=el('ol');for(const s of q.action.steps)list.append(el('li',loc(s.label)+(s.bits?' · '+signed(s.bits)+' '+tr('Olas','Bits'):'')));steps.append(list);card.append(steps)}
+ const events=[];if(q.check)events.push(loc(SKILLS[q.check.skill]?.label||q.check.skill)+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?tr('Éxito','Success'):tr('Fallo','Failure')));
+ if(q.delta?.bits&&!q.restored)events.push(tr('Bolsa: ','Purse: ')+signed(q.delta.bits)+' '+tr('Olas','Bits'));
+ for(const it of (q.delta?.items||[]))events.push(signed(it.qty)+' '+loc(it.name));
+ if(events.length)card.append(el('p',events.join(' · '),'journal-events'));
+ return card;
+}
+function renderJournal(){
+ if(!view||!save)return;
+ for(const [mode,id] of Object.entries(journalModes)){$(id).setAttribute('aria-pressed',String(mode===journalMode));$(id).disabled=journalBusy}
+ const reading=journalMode==='transcript'||journalMode==='chronicle';
+ $('journalFilters').hidden=!reading;
+ $('older').hidden=!reading||(journalQuery?journalNext:nextPage)===null;$('older').disabled=busy||journalBusy;
+ if(!reading){
+  if(journalMode==='quests'){
+   set('journalHint',tr('Estado actual y pasos registrados de cada misión.','Current status and recorded quest steps.'));
+   textList('journal',Object.values(view.quests||{}).map(q=>{
+     const card=el('article',null,'journal-entry');card.append(el('strong',loc(q.title)),el('p',loc(statusLabels[q.status]||q.status),'journal-place'));
+     const giver=view.questGivers?.[q.id];if(giver)card.append(el('p',tr('Encargo de: ','Given by: ')+loc(giver.name),'muted'));
+     for(const item of (q.log||[]).slice().reverse())card.append(el('p',tr('Turno ','Turn ')+item.turn+' · '+loc(statusLabels[item.status]||item.status)+(item.stage?' · '+item.stage.replace(/[-_]/g,' '):''),'journal-events'));
+     return card;
+   }));
+  }else{
+   set('journalHint',tr('Personas conocidas, vínculos y recuerdos que el juego conserva.','People you have met, relationships and remembered events.'));
+   textList('journal',Object.values(view.npcs||{}).map(n=>{
+     const card=el('article',null,'journal-entry');card.append(el('strong',loc(n.name)),el('p',loc(n.role),'journal-place'));
+     card.append(el('p',tr('Confianza ','Trust ')+(n.relationship?.trust||0)+' · '+tr('Respeto ','Respect ')+(n.relationship?.respect||0)+' · '+tr('Afecto ','Affection ')+(n.relationship?.affection||0),'journal-events'));
+     for(const m of (n.memory||[]).slice().reverse())card.append(el('p',m.text,'journal-prose'));
+     card.append(btn(tr('Ver conversaciones','Read conversations'),()=>{journalMode='transcript';journalFilterOptions();$('journalText').value='';$('journalPlace').value='';$('journalMarked').checked=false;$('journalNpc').value=n.id;searchJournal()},busy||journalBusy,'journal-conversations'));
+     return card;
+   }));
+  }
+  return;
+ }
+ const rows=journalQuery?journalRows:turns,chronicle=journalMode==='chronicle';
+ journalFilterOptions();
+ set('journalHint',chronicle?tr('Recapitulaciones guardadas del DM (o extractos de turnos antiguos), de lo más reciente a lo más antiguo.','Saved GM recaps (or excerpts from older turns), newest first.'):tr('Turnos confirmados, de lo más reciente a lo más antiguo. El diario es privado de esta partida.','Committed turns, newest first. This journal is private to your save.'));
+ const entries=[];let prev='';
+ for(const r of rows){
+   const q=r.turn||r,key=journalDay(q)+' · '+journalLocation(r);
+   if(key!==prev){entries.push(el('h3',key.replace(/ · $/,''),'journal-day'));prev=key}
+   entries.push(journalCard(r,chronicle));
+ }
+ textList('journal',entries,journalQuery?tr('No hay coincidencias.','No matching turns.'):tr('Tu aventura aún no tiene turnos guardados.','Your adventure has no saved turns yet.'));
+}
+async function loadHistory(reset=false){
+ if(reset){turns=[];nextPage=null}
+ const q=reset?'':'&before='+encodeURIComponent(nextPage),data=await api('saves/'+save.id+'/turns?limit=20'+q);
+ turns.push(...(data.turns||[]));nextPage=data.next??null;if(reset&&turns.length)lastTurn=turns[0].turn;
+}
+async function searchJournal(more=false){
+ if(journalBusy||busy||!save)return;
+ const id=save.id;
+ if(!more){
+   const query=new URLSearchParams();
+   if($('journalText').value.trim())query.set('search',$('journalText').value.trim());
+   if($('journalNpc').value)query.set('npc',$('journalNpc').value);
+   if($('journalPlace').value)query.set('place',$('journalPlace').value);
+   if($('journalMarked').checked)query.set('marked','1');
+   journalQuery=query.toString()||null;journalRows=[];journalNext=null;
+ }
+ if(!journalQuery){renderJournal();return}
+ journalBusy=true;$('older').disabled=true;
+ try{const data=await api('saves/'+id+'/turns?limit=20&'+journalQuery+(more&&journalNext!=null?'&before='+encodeURIComponent(journalNext):''));if(save?.id!==id)return;journalRows.push(...(data.turns||[]));journalNext=data.next??null}
+ catch(e){error(e)}finally{if(save?.id===id){journalBusy=false;renderJournal()}}
+}
+async function toggleBookmark(turn,marked){
+ if(busy||journalBusy||pending||!save||view?.pendingCheck)return;
+ busy=true;renderGame();
+ try{const r=await api('saves/'+save.id+'/bookmarks','POST',{expectedVersion:save.version,turn,marked});save=r.save;view=r.view;if(!marked&&journalQuery&&new URLSearchParams(journalQuery).get('marked')==='1')journalRows=journalRows.filter(x=>(x.turn||x).turn!==turn)}
+ catch(e){error(e)}finally{busy=false;renderGame()}
+}
+async function act(action){if(busy||pending||!save||Boolean(view?.pendingCheck)!==(action.type==='roll'))return;selectedChoice=null;reloadRequired=false;pending={turnId:crypto.randomUUID(),expectedVersion:save.version,action,interactiveChecks:true,...($('playtestConsent').checked?{diagnostics:true}:{})};await sendTurn()}
+async function sendTurn(){if(busy||!pending||!save||reloadRequired)return;busy=true;clearError();renderGame();let advanced=false;scrollStory();try{const rollRequest=pending.action.type==='roll',directionRequest=pending.action.type==='direction';const r=await api('saves/'+save.id+'/turns','POST',pending);if(rollRequest&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,450));save.version=r.currentVersion??r.version;save.retconAvailable=!!r.retconAvailable;view=r.view;$('continuityForm').hidden=true;set('continuityStatus','');continuityRequest=null;retconRequest=null;$('retconForm').hidden=true;$('retconReason').value='';set('retconStatus','');if(r.turn)lastTurn=r.turn;if(r.quotas){session.quotas=r.quotas;renderBudget()}pending=null;if(directionRequest){$('directorText').value='';$('directorPanel').open=false}else $('freeText').value='';$('localLife').open=false;advanced=true;
+ // Pending checks do not advance the journal; the original scene remains until Roll.
+ if(r.pendingRoll){return}
+ // The committed response already contains the turn. Only reconcile history on a replay.
+ if(r.replayed){try{await loadHistory(true)}catch(err){error(err);turns=[r,...turns.filter(t=>t.version!==r.version)]}}
+ else{turns=[r,...turns.filter(t=>t.version!==r.version)];if(turns.length>50){turns=turns.slice(0,50);nextPage=turns.at(-1).version-1}}
+ if(journalQuery){journalQuery=null;journalRows=[];journalNext=null;$('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false}
+ }catch(err){error(err);if(err.code==='narrator_boundary'){pending=null;selectedChoice=null}else if(err.status===429&&['user_budget_exhausted','global_budget_exhausted'].includes(err.code)){pending=null}else if(err.status===409&&['stale_version','turn_id_reused','turn_retconned','save_ended','checkpoint_invalid','roll_required','no_pending_roll','pending_check_invalid'].includes(err.code)){reloadRequired=true}else if(err.status>=400&&err.status<500&&err.status!==409&&err.status!==429){pending=null}}finally{busy=false;renderGame();if(advanced){const story=$('story');story.classList.remove('story-arrival');void story.offsetWidth;story.classList.add('story-arrival');scrollStory()}}}
+$('rollButton').onclick=()=>act({type:'roll'});
+$('retconOpen').onclick=()=>{$('continuityForm').hidden=true;if(busy||pending||!save?.retconAvailable||view?.pendingCheck)return;$('retconForm').hidden=!$('retconForm').hidden;if(!$('retconForm').hidden)$('retconReason').focus()};
+$('retconCancel').onclick=()=>{$('retconForm').hidden=true;retconRequest=null};
+$('retconForm').onsubmit=async e=>{
+ e.preventDefault();if(busy||pending||!save?.retconAvailable||view?.pendingCheck)return;
+ const reason=$('retconReason').value.trim(),fingerprint=save.id+':'+save.version+':'+reason;
+ if(retconRequest?.fingerprint!==fingerprint)retconRequest={fingerprint,body:{requestId:crypto.randomUUID(),expectedVersion:save.version,reason}};
+ busy=true;clearError();renderGame();
+ try{
+  const r=await api('saves/'+save.id+'/retcon','POST',retconRequest.body);
+  save=r.save;view=r.view;lastTurn=null;selectedChoice=null;resetJournal();$('retconForm').hidden=true;$('retconReason').value='';retconRequest=null;
+  $('freeText').value=r.retryText||'';set('retconStatus',tr('Turno deshecho. Puedes continuar desde el momento anterior.','Turn undone. You can continue from the previous moment.'));
+  try{await loadHistory(true)}catch(err){error(err)}
+ }catch(err){if(err.status===409){save.retconAvailable=false;$('retconForm').hidden=true;set('retconStatus',tr('No se pudo deshacer. Recarga la partida para comprobar el estado.','Could not undo. Reload the save to check the state.'))}error(err)}
+ finally{busy=false;renderGame();scrollStory()}
+};
+$('continuityOpen').onclick=()=>{if(busy||pending||view?.pendingCheck||!((view?.roomRepairCandidates?.length||0)+(view?.companionRepairCandidates?.length||0)))return;$('retconForm').hidden=true;$('continuityForm').hidden=!$('continuityForm').hidden;if(!$('continuityForm').hidden)$('continuityNpc').focus()};
+$('continuityCancel').onclick=()=>{$('continuityForm').hidden=true;continuityRequest=null};
+$('continuityForm').onsubmit=async e=>{
+ e.preventDefault();const npcId=$('continuityNpc').value;
+ if(busy||pending||!save||view?.pendingCheck||![...(view?.roomRepairCandidates||[]),...(view?.companionRepairCandidates||[])].some(n=>n.id===npcId))return;
+ const fingerprint=save.id+':'+save.version+':'+npcId;
+ if(continuityRequest?.fingerprint!==fingerprint)continuityRequest={fingerprint,body:{requestId:crypto.randomUUID(),expectedVersion:save.version,npcId,confirmed:true}};
+ busy=true;clearError();renderGame();
+ try{
+  const r=await api('saves/'+save.id+'/continuity','POST',continuityRequest.body);
+  save=r.save;view=r.view;lastTurn=r.turn;selectedChoice=null;resetJournal();$('continuityForm').hidden=true;continuityRequest=null;$('retconForm').hidden=true;
+  set('continuityStatus',tr('Presencia restaurada. Continúa tu historia.','Presence restored. Continue your story.'));
+  try{await loadHistory(true)}catch(err){error(err);turns=[r,...turns.filter(t=>t.version!==r.version)]}
+ }catch(err){error(err);if(err.status===409){$('continuityForm').hidden=true;set('continuityStatus',tr('La escena cambió. Recarga la partida.','The scene changed. Reload the save.'))}}
+ finally{busy=false;renderGame();scrollStory()}
+};
+async function reloadCurrent(){if(busy||!save)return;const id=save.id;await openSave(id)}
+$('lang').onclick=async()=>{if(busy||pending)return;const next=lang==='es'?'en':'es';if(screen==='game'){
+ if(!save||!view)return;busy=true;clearError();$('languageStatus').hidden=true;renderGame();
+ try{const r=await api('saves/'+save.id+'/language','POST',{expectedVersion:save.version,language:next});save=r.save;view=r.view;lang=view.language;rememberLanguage(lang);translate();selectedChoice=null;if($('gamePreferencesPanel').open)buildPreferences('gamePreferences',view.preferences);set('languageStatus',tr('Idioma guardado: español. El DM y las acciones futuras usarán este idioma; el diario anterior no cambia.','Language saved: English. The GM and future actions will use this language; earlier journal entries stay unchanged.'));$('languageStatus').hidden=false}catch(e){error(e)}finally{busy=false;renderGame()}return
+ }lang=next;rememberLanguage(lang);translate();if(screen==='library')renderLibrary();if(screen==='creation')renderCreation();if(screen==='admin')loadAdmin();if(screen==='gate')boot()
+};
+$('musicShortcut').onclick=()=>{const panel=$('soloMusic');panel.open=!panel.open;if(panel.open)panel.scrollIntoView({block:'nearest',behavior:'smooth'})};
+function renderPortrait(mode,value){const img=$(mode+'PortraitPreview');img.hidden=!value;if(value){if(img.getAttribute('src')!==value)img.src=value;img.alt=tr('Retrato del personaje','Character portrait')}else img.removeAttribute('src');$(mode+'PortraitRemove').hidden=!value}
+function portraitIdentity(mode){if(mode==='game'){const c=view?.character||{};return {character:{...c,ancestry:loc(catalog?.peoples?.find(p=>p.id===c.origin?.people)?.name)||c.ancestry},profession:c.profession==='custom'?c.customProfession:loc(PROFESSIONS[c.profession]?.name)}}const people=$('people').value;return {character:{name:$('name').value,ancestry:people?loc(catalog?.peoples?.find(p=>p.id===people)?.name):$('ancestry').value,appearance:$('appearance').value},profession:$('profession').value==='custom'?$('customProfession').value:loc(PROFESSIONS[$('profession').value]?.name)}}
+for(const mode of ['create','game']){
+ $(mode+'PortraitFile').onchange=async()=>{const file=$(mode+'PortraitFile').files?.[0];if(!file)return;const job=++portraitJob,id=save?.id;$(mode+'PortraitFile').value='';set(mode+'PortraitStatus',tr('Preparando retrato…','Preparing portrait…'));try{
+  const image=await preparePortrait(file);if(job!==portraitJob||screen!==(mode==='create'?'creation':'game')||(mode==='game'&&save?.id!==id))return;
+  if(mode==='create')draftPortrait=image;else{currentPortrait=image;if(!storePortrait(id,image)){set(mode+'PortraitStatus',tr('No se pudo guardar. El retrato se muestra solo durante esta visita.','Could not save. The portrait is shown only for this visit.'));renderPortrait(mode,image);return}}
+  renderPortrait(mode,image);set(mode+'PortraitStatus',tr('Retrato listo.','Portrait ready.'))
+ }catch{if(job===portraitJob)set(mode+'PortraitStatus',tr('Elige un JPG, PNG o WebP válido de hasta 8 MB.','Choose a valid JPG, PNG or WebP up to 8 MB.'))}};
+ $(mode+'PortraitRemove').onclick=()=>{portraitJob++;if(mode==='create')draftPortrait=null;else{currentPortrait=null;if(!storePortrait(save?.id,null)){set(mode+'PortraitStatus',tr('No se pudo quitar del almacenamiento local.','Could not remove from local storage.'));renderPortrait(mode,null);return}}renderPortrait(mode,null);set(mode+'PortraitStatus',tr('Retrato eliminado de este navegador.','Portrait removed from this browser.'))};
+ $(mode+'PortraitPrompt').onclick=async()=>{const {character,profession}=portraitIdentity(mode),target=$(mode+'PortraitText');target.value=portraitPrompt(character,profession,lang);target.hidden=false;target.focus();target.select();try{await navigator.clipboard.writeText(target.value);set(mode+'PortraitStatus',tr('Prompt copiado. Úsalo en tu generador de imágenes y sube el resultado.','Prompt copied. Use it in your image generator and upload the result.'))}catch{set(mode+'PortraitStatus',tr('Prompt listo. Cópialo y úsalo en tu generador de imágenes.','Prompt ready. Copy it into your image generator.'))}};
+}
+$('editProfile').onclick=()=>{if(busy||pending||!view||view.pendingCheck||view.status!=='active')return;const c=view.character;resetSheet('edit');$('editSheetReference').value=c.sheetReference||'';fillAdventure('editAdventure');$('editBio').value=c.bio||'';$('editGoal').value=c.goal||'';$('editAppearance').value=c.appearance||'';$('editAdventureClass').value=c.adventure?.class||'';$('editAdventureLevel').value=c.adventure?.level||1;$('editAdventureCapabilities').value=c.adventure?.capabilities||'';drawSkillPicker('editSkills',c.profession,c.electiveSkills||[]);$('profileEditor').hidden=false;set('profileStatus','');$('editBio').focus()};
+$('cancelProfile').onclick=()=>{resetSheet('edit');$('profileEditor').hidden=true};
+$('saveProfile').onclick=async()=>{if(busy||pending||!save||view.pendingCheck||view.status!=='active')return;let profile;try{profile={bio:$('editBio').value,goal:$('editGoal').value,appearance:$('editAppearance').value,sheetReference:$('editSheetReference').value,adventure:readAdventure('editAdventure'),electiveSkills:readSkills('editSkills')}}catch(e){error(e);return}busy=true;clearError();renderGame();try{const r=await api('saves/'+save.id+'/profile','POST',{expectedVersion:save.version,profile});save=r.save;view=r.view;resetSheet('edit');$('profileEditor').hidden=true;set('profileStatus',tr('Ficha guardada. El DM la leerá desde el siguiente turno.','Profile saved. The GM will read it from your next turn.'))}catch(e){error(e)}finally{busy=false;renderGame()}};
+$('preferencesShortcut').onclick=()=>{if(busy||pending||!view)return;buildPreferences('gamePreferences',view.preferences);$('gamePreferencesPanel').open=true;$('gamePreferencesPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
+$('gamePreferencesPanel').ontoggle=()=>{if($('gamePreferencesPanel').open&&view&&!busy&&!pending&&!$('gamePreferences').preferenceValue)buildPreferences('gamePreferences',view.preferences)};
+$('savePreferences').onclick=async()=>{if(busy||pending||!save||!$('gamePreferences').preferenceValue)return;const p=$('gamePreferences').preferenceValue();busy=true;clearError();$('savePreferences').disabled=true;$('preferencesShortcut').disabled=true;renderGame();try{const r=await api('saves/'+save.id+'/preferences','POST',{expectedVersion:save.version,preferences:p});save=r.save;view=r.view;buildPreferences('gamePreferences',view.preferences);set('preferencesStatus',tr('Preferencias guardadas. Se aplican al siguiente turno.','Preferences saved. They apply to your next turn.'));}catch(e){error(e)}finally{busy=false;renderGame()}};
+$('inventoryShortcut').onclick=()=>{ $('inventoryPanel').open=true;$('inventoryPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
+const usd=m=>String.fromCharCode(36)+(Number(m||0)/1e6).toFixed(3);
+// The visual direction is consistent: percentage remaining, never percentage spent.
+function remainingQuota(cap,spent=0,held=0){
+ const limit=Math.max(0,Number(cap)||0),used=Math.max(0,Number(spent)||0)+Math.max(0,Number(held)||0);
+ const remaining=Math.max(0,limit-used),ratio=limit?Math.min(1,remaining/limit):0;
+ const pct=ratio>0&&ratio<.01?'<1%':Math.floor(ratio*100+1e-8)+'%';
+ return {limit,used,remaining,ratio,pct,tone:ratio>.6?'healthy':ratio>=.3?'caution':'low'};
+}
+function quotaBar(label,q,format=usd){
+ const card=el('div',null,'quota-stat '+q.tone),top=el('div',null,'quota-top');
+ top.append(el('span',label),el('strong',q.pct));
+ const bar=el('progress',null,'quota-progress');bar.max=1;bar.value=q.ratio;bar.setAttribute('aria-label',label+' · '+tr('restante','remaining'));bar.setAttribute('aria-valuetext',q.pct+' · '+format(q.remaining)+' / '+format(q.limit));
+ card.append(top,bar);return card;
+}
+function quotaGrid(items,format=usd){
+ const root=el('div',null,'quota-grid');for(const [label,q,fmt] of items)root.append(quotaBar(label,q,fmt||format));return root;
+}
+function quotaDetails(items,format=usd){
+ const root=el('div',null,'quota-details');for(const [label,q,fmt] of items){const f=fmt||format;root.append(el('p',label+' · '+f(q.remaining)+' / '+f(q.limit)))}return root;
+}
+function renderBudget(){
+ const box=$('budgetMeter'),q=session?.quotas;box.hidden=!q||screen==='gate';if(box.hidden)return;
+ const wasOpen=box.querySelector('details')?.open||false;
+ const day=remainingQuota(q.dailyMicro,q.spentTodayMicro,q.heldTodayMicro),month=remainingQuota(q.monthlyMicro,q.spentMonthMicro,q.heldMonthMicro);
+ const effective=Math.min(day.remaining,month.remaining,q.globalRemainingMicro??Infinity);
+ const items=[[tr('Hoy','Today'),day],[tr('Mes','Month'),month]];
+ const top=el('div',null,'budget-top');top.append(el('span',tr('RECURSOS DEL NARRADOR','NARRATOR RESOURCES'),'kicker'),el('span',tr('Disponible: ','Available: ')+usd(effective),'budget-available'));
+ const details=el('details',null,'budget-detail');details.open=wasOpen;details.append(el('summary',tr('Detalles de consumo','Usage details')),quotaDetails(items));
+ if(q.dayResetsAt){const reset=new Date(q.dayResetsAt);if(Number.isFinite(reset.getTime())){
+  const current=new Date(reset.getTime()-1),monthly=new Date(Date.UTC(current.getUTCFullYear(),current.getUTCMonth()+1,1));
+  const fmt=d=>d.toLocaleString(lang==='es'?'es-PA':'en-US',{dateStyle:'medium',timeStyle:'short'});
+  details.append(el('p',tr('Reinicio diario: ','Daily reset: ')+fmt(reset),'muted'),el('p',tr('Reinicio mensual: ','Monthly reset: ')+fmt(monthly),'muted'));
+ }}
+ details.append(el('p',q.globalRemainingMicro!=null&&q.globalRemainingMicro<Math.min(day.remaining,month.remaining)?tr('El límite global compartido restringe tu saldo disponible.','The shared global cap limits your available budget.'):tr('El disponible efectivo incluye el límite global compartido.','Effective availability includes the shared global cap.'),'muted'));
+ box.replaceChildren(top,quotaGrid(items),details);
+}
+function amountInput(m,label){const i=el('input');i.type='number';i.min='0';i.max='100';i.step='0.01';i.required=true;i.value=(m/1e6).toFixed(2);i.setAttribute('aria-label',label);const wrap=el('label',label);wrap.append(i);return {i,wrap}}
+function drawAdmin(d){
+ set('adminTitle',tr('Administración del RPG','RPG administration'));set('inviteLabel',tr('Correo de Google','Google email'));set('inviteSubmit',tr('Invitar','Invite'));set('inviteHint',tr('La invitación del juego no añade usuarios a Google OAuth Testing. Si está en modo Testing, añádelos también en Google Cloud.','Game invitations do not add Google OAuth test users. In Testing mode, add them in Google Cloud as well.'));set('adminGamesTitle',tr('Consumo por partida este mes','Usage by save this month'));
+ const g=d.global,rem=Math.max(0,g.capMicro-g.spentMicro-g.heldMicro);
+ const globalQuota=remainingQuota(g.capMicro,g.spentMicro,g.heldMicro),summary=$('adminSummary'),globalCard=el('div',null,'admin-global');const heading=el('div',null,'admin-global-heading');heading.append(el('span',tr('PRESUPUESTO GLOBAL','GLOBAL BUDGET'),'kicker'),el('strong',usd(rem)));globalCard.append(heading,quotaBar(tr('Disponible este mes','Available this month'),globalQuota),el('p',tr('Gastado: ','Spent: ')+usd(g.spentMicro)+' · '+tr('Reservado: ','Held: ')+usd(g.heldMicro)+' · '+tr('Límite: ','Cap: ')+usd(g.capMicro),'muted'));summary.replaceChildren(globalCard);
+ const cards=d.players.map(p=>{const card=el('article',null,'admin-player');const daily=amountInput(p.dailyMicro,tr('Diario (USD)','Daily (USD)')),month=amountInput(p.monthlyMicro,tr('Mensual (USD)','Monthly (USD)'));const form=el('form');const saveButton=el('button',tr('Guardar límites','Save limits'),'primary');saveButton.type='submit';form.append(daily.wrap,month.wrap,saveButton);form.onsubmit=e=>{e.preventDefault();adminWrite({action:'budget',email:p.email,dailyMicro:Math.round(Number(daily.i.value)*1e6),monthlyMicro:Math.round(Number(month.i.value)*1e6)})};const items=[[tr('Hoy','Today'),remainingQuota(p.dailyMicro,p.spentTodayMicro,p.heldTodayMicro)],[tr('Mes','Month'),remainingQuota(p.monthlyMicro,p.spentMonthMicro,p.heldMonthMicro)]],edit=el('details',null,'admin-edit');edit.append(el('summary',tr('Editar presupuesto','Edit budget')),quotaDetails(items),form,btn(tr('Restaurar límites','Reset limits'),()=>adminWrite({action:'reset_budget',email:p.email})));const head=el('div',null,'admin-player-head');head.append(el('h3',p.email),el('span',(p.owner?'OWNER · ':'')+(p.revoked_at?tr('Revocado','Revoked'):p.registered?tr('Activo','Active'):tr('Invitado','Invited')),'admin-status'));card.append(head,quotaGrid(items),edit,btn(p.revoked_at?tr('Reactivar','Reinvite'):tr('Revocar','Revoke'),()=>{if(p.revoked_at||confirm(tr('¿Revocar acceso a esta cuenta?','Revoke access for this account?')))adminWrite({action:p.revoked_at?'invite':'revoke',email:p.email})},p.owner));return card});
+ textList('adminPlayers',cards,tr('Sin invitaciones.','No invitations.'));
+ textList('adminGames',d.games.map(g=>{const row=el('article',null,'admin-game');const head=el('div',null,'admin-game-head');head.append(el('strong',g.email),el('strong',usd(g.costMicro)));const more=el('details');more.append(el('summary',g.turns+' '+(g.saveId==='dm-lab'?tr('pruebas del laboratorio','lab tests'):tr('turnos registrados','recorded turns'))),el('p',g.saveId,'muted'));row.append(head,more);return row}),tr('Sin consumo registrado.','No recorded usage.'));
+}
+// Owner-only QA catalog; opening this panel never calls a model.
+let labData=null,labScenario='romance',labStyle='cinematic',labLang=null,labResults=new Map(),labRatings=new Map(),labRunning=null;
+const labStyles={classic:['El Cronista','The Chronicler'],cinematic:['El Cinematógrafo','The Cinematographer'],witty:['El Bardo','The Bard'],grim:['El Testigo Sombrío','The Grim Witness'],poetic:['El Poeta','The Poet']};
+function drawLab(){
+ const root=$('labBody');root.replaceChildren();set('labHeading',tr('Laboratorio del DM','DM Testing Lab'));
+ if(!labData){root.append(el('p',tr('No se pudo cargar el catálogo.','Could not load the catalog.'),'muted'));return}
+ if(labLang!==lang){labResults.clear();labRatings.clear();labLang=lang}
+ const scene=labData.fixtures.find(x=>x.id===labScenario)||labData.fixtures[0];
+ if(!scene)return;
+ const intro=el('p',tr('Escenas ficticias y aisladas. Compara la narración con el mismo contexto; no afecta partidas. Cada prueba en vivo es una llamada con el límite mostrado, sujeto a tu presupuesto habitual.','Isolated fictional scenes. Compare narration using the same context; no saves are affected. Each live test is one call with the displayed ceiling, subject to your usual budget.'),'muted');
+ const group=el('div',null,'lab-scenarios');
+ for(const item of labData.fixtures){const b=btn(loc(item.title),()=>{labScenario=item.id;labResults.clear();labRatings.clear();set('labStatus','');drawLab()},!!labRunning);b.dataset.labScenario=item.id;b.setAttribute('aria-pressed',String(scene.id===item.id));group.append(b)}
+ const fixture=el('div',null,'lab-fixture');fixture.append(el('strong',loc(scene.title)),el('p',loc(scene.scene)),el('p',tr('Acción: ','Action: ')+loc(scene.action)),el('p',tr('Revisar: ','Review: ')+loc(scene.focus),'muted'));
+ const label=el('label',tr('Estilo del narrador','Narrator style')),select=el('select');select.id='labStyle';label.htmlFor='labStyle';
+ for(const style of labData.styles){const opt=el('option',loc(labStyles[style]||style));opt.value=style;select.append(opt)}
+ select.value=labStyle;select.disabled=!!labRunning;select.onchange=()=>{labStyle=select.value;labResults.clear();labRatings.clear();set('labStatus','');drawLab()};
+ const grid=el('div',null,'lab-grid');root.append(intro,group,fixture,label,select,grid);
+ if(!labData.models.length)grid.append(el('p',tr('No hay modelos habilitados dentro del límite de prueba.','No models are enabled within the per-test ceiling.'),'muted'));
+ for(const model of labData.models){
+  const card=el('article',null,'lab-card');card.append(el('h3',model.model),el('p',model.live?tr('Reserva máxima: ','Maximum reservation: ')+usd(model.maxMicro):tr('Simulación sin costo; no es una respuesta de IA.','Free offline simulation; not an AI response.'),'muted'));
+  const run=btn(labRunning===model.id?tr('Narrando…','Narrating…'):tr('Probar','Run test')+(model.live?' · ≤ '+usd(model.maxMicro):' · '+usd(0)),()=>runLab(model),!!labRunning,'primary');run.dataset.labRun=model.id;card.append(run);
+  const result=labResults.get(model.id);
+  if(result){
+   card.append(el('p',tr('Consumo: ','Usage: ')+usd(result.costMicro)+(result.estimated?tr(' (estimado)',' (estimated)'):'')+' · '+(result.latencyMs/1000).toFixed(1)+' s','muted'));
+   if(result.status==='ok'){
+    card.append(el('p',result.narration,'lab-narration'));
+    if(result.interlude)card.append(el('p',result.interlude,'lab-interlude'));
+    if(result.aftermath)card.append(el('p',result.aftermath,'lab-narration'));
+    card.append(el('p',tr('Formato: ','Format: ')+(result.checks.contract?'✓':'!')+' · '+tr('Interludio esperado: ','Expected interlude: ')+(result.checks.expectedInterlude?'✓':'!')+' · '+tr('Efectos descartados: ','Effects discarded: ')+result.checks.proposalsDiscarded,'muted'));
+    if(result.warnings?.length)card.append(el('p',tr('Incidencias técnicas: ','Technical warnings: ')+result.warnings.length,'muted'));
+    if(Array.isArray(result.review)){
+     const names={absent_speaks:tr('habla o actúa alguien ausente','someone absent speaks or acts'),amount_unknown:tr('cantidad sin respaldo','unsupported amount'),payment_not_committed:tr('pago que no ocurrió','payment that did not happen'),price_mismatch:tr('precio distinto al cobrado','price differs from the charge'),item_not_carried:tr('objeto que no llevas','item not carried'),time_mismatch:tr('hora del día contradictoria','wrong time of day')};
+     card.append(el('p',tr('Continuidad: ','Continuity: ')+(result.review.length?result.review.length+' · '+[...new Set(result.review.map(f=>names[f.code]||f.code))].join(' · '):'✓'),'muted'));
+     for(const f of result.review)card.append(el('p','“'+f.excerpt+'”','muted lab-review-note'));
+    }
+    const rating=labRatings.get(model.id)||new Set();labRatings.set(model.id,rating);
+    const review=el('div',null,'lab-review');review.append(el('strong',tr('Tu revisión (solo esta sesión)','Your review (this session only)')));
+    for(const [id,label] of [['tone',tr('Mantiene la inmersión','Preserves immersion')],['agency',tr('Respeta la agencia y los límites','Respects agency and boundaries')],['voice',tr('Buena voz narrativa','Strong narrative voice')]]){
+     const l=el('label'),box=el('input');box.type='checkbox';box.checked=rating.has(id);box.onchange=()=>box.checked?rating.add(id):rating.delete(id);l.append(box,el('span',label));review.append(l)
+    }card.append(review);
+   }else card.append(el('p',result.code==='narrator_boundary'?tr('La escena quedó en pausa: el modelo no devolvió narración. No se reintentó.','The scene paused: the model did not return narration. No retry was made.'):tr('La prueba no produjo una narración válida. No se afectó ninguna partida.','The test did not produce a valid narration. No save was affected.'),'muted'));
+  }
+  grid.append(card)
+ }
+}
+async function runLab(model){
+ if(busy||labRunning||!session?.admin)return;
+ busy=true;labRunning=model.id;set('labStatus','');drawLab();
+ try{
+  const result=await api('admin/lab','POST',{requestId:crypto.randomUUID(),scenario:labScenario,language:lang,style:labStyle,model:model.id,maxMicro:model.maxMicro});
+  labResults.set(model.id,result);labRatings.delete(model.id);
+  if(result.quotas){session.quotas=result.quotas;renderBudget()}
+  try{drawAdmin(await api('admin'))}catch{}
+ }catch(e){error(e);set('labStatus',tr('No se completó la solicitud. Revisa el presupuesto o intenta una prueba nueva.','Request not completed. Check the budget or start a new test.'))}
+ finally{busy=false;labRunning=null;drawLab()}
+}
+async function loadAdmin(){if(!session?.admin||busy||pending)return;busy=true;clearError();try{const [d,lab]=await Promise.all([api('admin'),api('admin/lab').catch(()=>null)]);labData=lab;show('admin');drawAdmin(d);drawLab()}catch(e){error(e)}finally{busy=false}}
+async function adminWrite(body){if(!session?.admin||busy)return;busy=true;clearError();try{const d=await api('admin','POST',body);drawAdmin(d);try{session=await api('session');renderBudget()}catch{} }catch(e){error(e)}finally{busy=false}}
+$('adminOpen').onclick=loadAdmin;$('inviteForm').onsubmit=e=>{e.preventDefault();adminWrite({action:'invite',email:$('inviteEmail').value})};
+mountSheet('create');mountSheet('edit');
+$('reconnect').onclick=boot;$('newGame').onclick=newGame;$('home').onclick=()=>{if(!busy&&!pending){$('lang').disabled=false;library()}};$('cancel').onclick=library;$('createForm').onsubmit=createSave;$('reset').onclick=()=>{attributes={...DEFAULT_ATTRIBUTES};drawStats()};
+for(const id of ['people','profession','background'])$(id).onchange=professionChange;
+const directionPresets={directorAdvance:['Lleva esta escena a un punto en el que pueda tomar una decisión significativa, sin actuar por mí.','Bring this scene to a meaningful decision point without acting for me.'],directorComplicate:['Introduce una complicación natural que encaje con la escena y deje espacio para mi reacción.','Introduce a natural complication that fits this scene and leaves room for my reaction.'],directorLead:['Introduce una pista o una oportunidad concreta que encaje con la escena.','Introduce a concrete lead or opportunity that fits the scene.']};
+for(const [id,phrases] of Object.entries(directionPresets))$(id).onclick=()=>{$('directorText').value=phrases[lang==='es'?0:1];$('directorText').focus()};$('directorForm').onsubmit=e=>{e.preventDefault();const text=$('directorText').value.trim();if(text)act({type:'direction',text})};
+$('freeForm').onsubmit=e=>{e.preventDefault();const text=$('freeText').value.trim();if(text)act({type:'free',text})};$('retryTurn').onclick=sendTurn;$('reloadTurn').onclick=reloadCurrent;
+$('journalShortcut').onclick=()=>{$('journalPanel').open=true;renderJournal();$('journalPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
+for(const [mode,id] of Object.entries(journalModes))$(id).onclick=()=>{journalMode=mode;renderJournal()};
+$('journalFilters').onsubmit=e=>{e.preventDefault();searchJournal()};
+$('journalClear').onclick=()=>{$('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;searchJournal()};
+$('older').onclick=async()=>{if(journalQuery){if(journalNext!==null)await searchJournal(true);return}if(busy||nextPage===null)return;busy=true;try{await loadHistory();renderJournal()}catch(e){error(e)}finally{busy=false;renderJournal()}};
+$('logout').onclick=async e=>{e.preventDefault();if(busy||pending)return;const path=safeAuth(session?.links?.signOut);if(!path)return;try{await fetch(path,{method:'POST',credentials:'same-origin',cache:'no-store'});location.assign('/')}catch(err){error(err)}};
+translate();boot();
+
+
+
