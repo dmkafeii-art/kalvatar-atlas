@@ -393,7 +393,7 @@ export function createEngine({ world, scenarios = [] }) {
   const activeRoom = state => state.lodging && state.time.elapsedMinutes < state.lodging.expiresAt ? state.lodging : null;
   const privateScene = state => activeRoom(state)?.inside === true;
   const physicallyHere = state => Object.values(state.npcs).filter(n => privateScene(state)
-    ? n.id===state.lodging.guestId && n.met && n.status==='present'
+    ? n.id===state.lodging.guestId && n.met && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
     : n.status === 'companion' || (n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
   const npcsHere = state => physicallyHere(state).filter(n=>!(state.history.sceneApart||[]).includes(n.id));
   const roomView = state => {
@@ -406,6 +406,12 @@ export function createEngine({ world, scenarios = [] }) {
   function expireRoom(state){
     if(state.lodging&&!activeRoom(state))delete state.lodging;
   }
+  // Scenario companions (e.g. Nell) have the same invitation workflow as met
+  // personal connections; authored non-companion quest givers remain excluded.
+  const eligibleRoomGuest=(state,n)=>n.met&&n.saveLocal&&
+    (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))&&
+    ((state.personalContacts||[]).some(c=>c.id===n.id&&c.stage==='met')||
+      Boolean(scenarioOf(state)?.npcs?.find(x=>x.id===n.id)?.recruitable));
   function lodgingActions(state,add){
     const r=activeRoom(state),loc=state.location,offer=world.privateRoomAt(loc.placeId);
     const row=(id,label,text,minutes,effects=[],extra={})=>add({id:'lodging:'+id,kind:'lodging',label,text,minutes,outcome:{text,effects},...extra});
@@ -422,7 +428,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(r.expiresAt-state.time.elapsedMinutes<=duration)return;
     const move=loc.siteId===r.siteId?[]:[{type:'move',placeId:r.placeId,siteId:r.siteId}];
     row('return',{en:'Return to your paid room (free)',es:'Regresa a tu cuarto pagado (gratis)'},{en:'You return to the same room you already paid for. No further payment is due.',es:'Regresas al mismo cuarto que ya pagaste. No hay que pagar otra vez.'},duration,move);
-    for(const n of npcsHere(state).filter(n=>n.saveLocal&&n.met&&n.status==='present'&&(state.personalContacts||[]).some(c=>c.id===n.id&&c.stage==='met'))){
+    for(const n of npcsHere(state).filter(n=>eligibleRoomGuest(state,n))){
       if(r.invitedId===n.id)row('return:'+n.id,{en:'Go to your room with '+n.name.en,es:'Ve a tu cuarto con '+n.name.es},{en:n.name.en+' agreed to talk in private and accompanies you to your paid room.',es:n.name.es+' aceptó conversar en privado y te acompaña a tu cuarto pagado.'},duration,move,{npc:n.id});
       else row('invite:'+n.id,{en:'Invite '+n.name.en+' to talk in your room',es:'Invita a '+n.name.es+' a conversar en tu cuarto'},null,2,[],{npc:n.id});
     }
@@ -1429,7 +1435,7 @@ export function createEngine({ world, scenarios = [] }) {
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest');
     const r=activeRoom(next);
-    if(!restoring&&!oocOnly&&r&&!r.inside&&selected?.id==='lodging:invite:'+selected?.npc&&guestRequests.length===1&&guestRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc&&n.met&&n.saveLocal&&n.status==='present'))r.invitedId=selected.npc;
+    if(!restoring&&!oocOnly&&r&&!r.inside&&selected?.id==='lodging:invite:'+selected?.npc&&guestRequests.length===1&&guestRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc&&eligibleRoomGuest(next,n)))r.invitedId=selected.npc;
     else if(guestRequests.length)record.rejected.push({stage:'narrate',why:'room guest requires explicit invitation and present known local NPC'});
     if(direction&&remaining.some(p=>p.type!=='event'))record.rejected.push({stage:'narrate',why:'director suggestions permit only save-local events'});
     const soft = restoring || oocOnly ? [] : softEffects(next, direction?remaining.filter(p=>p.type==='event'):selected?.routinePlan&&!selected.routinePlan.finalNpc?remaining.filter(p=>['event','discover'].includes(p.type)):remaining, narrateCtx, check, record.rejected);
@@ -1511,6 +1517,39 @@ export function createEngine({ world, scenarios = [] }) {
     return { state: next, response, record, checkpoint: takeCheckpoint ? next.checkpoint : null };
   }
 
+  // Temporary alpha repair: the player attests that a known local actor was already
+  // accompanying them. No new invitations, relationship changes, travel, or payment.
+  function roomRepairCandidates(state) {
+    const r=activeRoom(state);
+    if(state.status!=='active'||state.pendingCheck||!r?.inside||r.guestId||state.location.placeId!==r.placeId||state.location.siteId!==r.siteId)return [];
+    return Object.values(state.npcs).filter(n=>eligibleRoomGuest(state,n)&&!(state.history.sceneApart||[]).includes(n.id)&&
+      ((n.status==='present'&&n.placeId===r.placeId&&n.siteId===r.siteId)||
+       (n.status==='companion'&&state.party.companions.includes(n.id))))
+      .map(({id,name})=>({id,name}));
+  }
+
+  function repairRoomGuest(state,npcId) {
+    if(!roomRepairCandidates(state).some(n=>n.id===npcId))throw new TurnError('continuity_unavailable','No eligible room guest',409);
+    const next=structuredClone(state), n=next.npcs[npcId],r=next.lodging,turn=next.history.turns+1,lang=next.language;
+    r.guestId=npcId;
+    r.invitedId=null;
+    next.history.focus=npcId;
+    next.history.lastExchange=null;
+    const label={en:'Fix room continuity: '+n.name.en,es:'Corrige la continuidad del cuarto: '+n.name.es};
+    const fact={en:'Continuity corrected: '+n.name.en+' was already accompanying you and is here in your paid room. The earlier absence was an error. No time passes and no payment is made.',
+      es:'Continuidad corregida: '+n.name.es+' ya te acompañaba y está aquí en tu cuarto pagado. La ausencia anterior fue un error. No pasa tiempo ni se realiza ningún pago.'};
+    next.history.turns=turn;
+    next.history.outcomes=[...(next.history.outcomes||[]),{turn,placeId:r.placeId,siteId:r.siteId,text:fact}].slice(-LIMITS.outcomes);
+    next.history.recent.push({turn,action:'continuity',summary:fact[lang].slice(0,200)});
+    if(next.history.recent.length>LIMITS.recentTurns){
+      const old=next.history.recent.shift();
+      if(old.action!=='ooc')next.history.summary=(next.history.summary+(next.history.summary?' ':'')+'['+old.turn+'] '+old.summary).slice(-LIMITS.summary);
+    }
+    validateState(next,world);
+    const choices=suggestedActions(affordances(next).filter(a=>a.available),[],npcId).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    return {state:next,response:{turn,language:lang,narration:fact[lang],speaker:null,speech:[],action:{id:'continuity:room-guest:'+npcId,kind:'continuity',label},check:null,delta:summarizeDelta(state,next),choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:'alpha-continuity-repair',rejected:[],calls:[],dice:[]},checkpoint:null};
+  }
+
   // What the player's screen may show: no unmet strangers, the clock worked out, the suggested choices and the
   // full list of actions (markets, passages) the engine accepts right now.
   function playerView(state) {
@@ -1527,6 +1566,7 @@ export function createEngine({ world, scenarios = [] }) {
       preferences: normalizeNarrative(state.preferences),
       localScene: roomScene(state),
       lodging: roomView(state),
+      roomRepairCandidates:roomRepairCandidates(state),
       personalConnections:(state.personalContacts||[]).map(c=>({...c,placeName:world.entry(c.placeId)?.title,siteName:c.stage==='unsearched'||!c.siteId?null:(world.siteOf(c.placeId,c.siteId)?.name||world.siteOf(c.placeId,c.siteId)?.label)})),
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
       localPeople:npcsHere(state).filter(n=>!n.saveLocal).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
@@ -1538,7 +1578,7 @@ export function createEngine({ world, scenarios = [] }) {
     };
   }
 
-  return { world, startable, createState, affordances, playTurn, playerView, contextFor, scenarioOf };
+  return { world, startable, createState, affordances, playTurn, playerView, repairRoomGuest, contextFor, scenarioOf };
 }
 
 
