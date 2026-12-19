@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova/Flare (owner approved 19 Dec):** test-merged Flare #98 (includes #89/#82) and #84 into v42, with private locations/companion regressions preserved; current-source combined CI pending before live integration. `nova/solo-flare-integration`.
+
 - **Implemented — Nova (19 Dec):** private save-local persistent locations for established homes, rooms and refuges; bounded owner registration, district-anchored entry/exit, explicit guest invitations, private journal location and bilingual UI (v42). Current-source CI and deployment pending.
 
 - **Implemented — Nova (owner report 19 Dec; CI pending):** persistent met personal companions, explicit accepted invitations, same-city attested legacy repair, room presence and travel/focus regressions. Branch `nova/solo-companion-continuity`.
