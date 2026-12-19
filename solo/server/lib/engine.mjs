@@ -6,7 +6,7 @@
 import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext } from './living-world.mjs';
 import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
 import { DIFFICULTIES } from '../../rules.mjs';
-import { SKILLS, skillBonus, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
+import { sheetRecall, SKILLS, skillBonus, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -227,7 +227,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Full outfits, not a coat, boots or an accessory. Other goods retain their normal effects.
   const fullOutfit = it => it.localId==='gear:clothes'||/^(?:working clothes|ropa de trabajo)\b/i.test(it.name?.en||'');
   const itemKey = it => it.itemId||it.localId;
-  const immutableCharacter=({bio,goal,appearance,adventure,electiveSkills,trained,...base})=>base;
+  const immutableCharacter=({bio,goal,appearance,adventure,sheetReference,electiveSkills,trained,...base})=>base;
   function outfitState(state){
     const owned=state.inventory.filter(fullOutfit);
     const worn=owned.find(i=>itemKey(i)===state.outfit?.worn)||owned.find(i=>i.localId==='gear:clothes')||null;
@@ -882,6 +882,7 @@ export function createEngine({ world, scenarios = [] }) {
         name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: playerSocialContext(world,state), sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
         background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: c.attributes, trained: c.trained,
         ...(c.adventure?{adventure:c.adventure}:{}),
+        ...(c.sheetReference?{sheetReference:sheetRecall(c.sheetReference,input.inCharacter||action.text||'')}:{}),
         wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
       },

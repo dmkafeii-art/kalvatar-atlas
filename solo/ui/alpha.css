@@ -123,3 +123,16 @@
 .director-panel>summary{cursor:pointer;color:#d5ba84;font-weight:600;padding:.35rem 0}.director-panel form{margin-top:.6rem}.director-panel .muted{font-size:.9rem;margin:.2rem 0 .65rem}.director-presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .8rem}.director-presets button{font-size:.85rem;min-height:38px;padding:.45rem .65rem;white-space:normal;max-width:100%}.director-panel textarea{width:100%;box-sizing:border-box}.director-panel #directorSend{margin-top:.5rem}
 
 .retcon-panel{border-top:1px solid #bfa56a38;padding:10px 0;margin:0 0 12px}.retcon-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.retcon-row button{font:600 12px/1.5 Arial,sans-serif;color:#e9caa0;padding:7px 12px}.retcon-row small,.retcon-panel p{font-size:12px;margin:4px 0}.retcon-panel form{padding:12px;border:1px solid #bfa56a55;border-radius:6px;margin-top:10px;background:#10292a}.retcon-panel label{font-size:14px;margin:0 0 6px}.retcon-panel form button{font-size:14px;margin-top:6px}.retcon-panel textarea{min-height:70px}.retcon-panel #retconStatus:empty{display:none}
+
+/* Private PDF import: compact, readable at mobile widths, no raw HTML from documents. */
+.sheet-import-panel{margin:14px 0;border:1px solid var(--line,#496264);border-radius:10px;padding:12px;background:rgba(103,142,133,.08)}
+.sheet-import-panel summary{cursor:pointer;font-weight:600}
+.sheet-import-panel input[type=file]{width:100%;max-width:100%;box-sizing:border-box}
+.sheet-import-result{margin-top:12px;min-width:0}
+.sheet-import-result .sheet-review-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:8px;padding:9px 0;border-top:1px solid var(--line,#496264);overflow-wrap:anywhere}
+.sheet-review-row input[type=checkbox]{width:auto;margin:4px 0 0}
+.sheet-review-row strong,.sheet-review-row small{display:block;white-space:pre-wrap}
+.sheet-review-row small{max-height:12rem;overflow:auto}
+.sheet-import-result pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:15rem;overflow:auto;font:inherit;font-size:.85rem;margin:8px 0}
+.sheet-import-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sheet-reference{white-space:pre-wrap;overflow-wrap:anywhere;max-height:17rem;overflow:auto}

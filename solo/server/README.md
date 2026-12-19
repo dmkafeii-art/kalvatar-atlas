@@ -149,6 +149,8 @@ Every list has a hard limit (`LIMITS` in `state.mjs`). `migrateState` upgrades o
 
 ## Defeat and checkpoints
 
+Character PDF import is a browser-local review flow, not a file upload API. Creation and the versioned owner-only `POST /api/solo/saves/:id/profile` support an optional `sheetReference` string of at most 2,400 characters (empty clears it). Only confirmed text is stored, not the PDF or filename. Original equipment, spells, currency and scores are narrative reference, never mechanical grants; optional relevant excerpts fit the existing model prompt budget. Text/fillable PDFs only; scanned images require manual entry.
+
 The character's defeat mode decides what happens at 0 health:
 
 | Mode | At defeat | Way on |

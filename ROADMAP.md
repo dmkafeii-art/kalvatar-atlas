@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova (owner approved 19 Dec; CI pending):** private browser-first character PDF import, review and adaptation to Solo rules; existing profile import, bounded reviewed GM notes, no automatic grants or extra AI requests. Branch `nova/solo-pdf-character-import`.
+
 - **Implemented in review branch — Nova (owner approved 18 Dec):** save-local daily routines and public availability for authored dockside NPCs; preserve existing conversations, rooms, companions and quest ownership. Branch `nova/solo-npc-routines`. No new canon or paid calls.
 
 - **Ready for review — Nova (owner approved 18 Dec):** remove the solo RPG daily turn ceiling and its player-facing meter; retain per-minute abuse protection and all monetary budgets. Branch `nova/solo-remove-daily-turn-cap`.

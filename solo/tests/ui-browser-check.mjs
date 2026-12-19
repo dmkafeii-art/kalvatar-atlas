@@ -15,6 +15,18 @@ function check(x,msg){assert.ok(x,msg);assertions++}
 async function until(fn,msg,ms=25000){const end=Date.now()+ms;do{try{const r=await fn();if(r)return r}catch{}await delay(150)}while(Date.now()<end);throw Error('Timeout: '+msg)}
 async function rpc(method,params={}){const id=++seq;return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{outstanding.delete(id);reject(Error('CDP timeout: '+method))},15000);outstanding.set(id,{resolve:v=>{clearTimeout(timeout);resolve(v)},reject:e=>{clearTimeout(timeout);reject(e)}});ws.send(JSON.stringify({id,method,params}))})}
 async function ev(expression){const r=await rpc('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
+// Actual text PDF (no network, no fixture file or external dependency).
+function sheetFixture(lines){
+ const stream='BT /F1 12 Tf 15 TL 50 740 Td '+lines.map((line,i)=>(i?'T* ':'')+'('+line+') Tj').join(' ')+' ET';
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream'];
+ let pdf='%PDF-1.4\n',offsets=[0];for(let i=0;i<objects.length;i++){offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+objects[i]+'\nendobj\n'}
+ const xref=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return pdf;
+}
+async function uploadSheet(mode,lines){
+ const pdf=sheetFixture(lines);
+ await ev(`(()=>{const dt=new DataTransfer();dt.items.add(new File([${JSON.stringify(pdf)}],'fixture.pdf',{type:'application/pdf'}));const input=document.getElementById('${mode}SheetFile');input.files=dt.files;input.dispatchEvent(new Event('change'));return true})()`);
+ await waitVisible(mode+'SheetResult');
+}
 async function click(sel){await ev(`(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b||b.disabled)throw Error('Missing/disabled '+${JSON.stringify(sel)});b.click();return true})()`)}
 async function waitVisible(id){await until(()=>ev(`!!document.getElementById('${id}')&&!document.getElementById('${id}').hidden`),id)}
 async function waitIdle(){await until(()=>ev("!document.querySelector('#home').disabled && document.querySelector('#pending').hidden"),'turn committed')}
@@ -30,6 +42,10 @@ try{
  await rpc('Runtime.enable');await rpc('Page.enable');await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await rpc('Page.navigate',{url:base+'/'});
  await waitVisible('library');check(await ev("document.querySelector('#notice').textContent.includes('Mock')||document.querySelector('#notice').textContent.includes('simulado')"),'mock only');
  if(await ev("document.documentElement.lang==='es'"))await click('#lang');await click('#newGame');await waitVisible('creation');
+ await uploadSheet('create',['Character Name: UI Smoke','Backstory: An apprentice sailor','Equipment: Old silver dagger']);
+ check(await ev("document.querySelector('#name').value==='' && !!document.querySelector('#createSheetResult input[value=name]')"),'local PDF extracts draft without changing character');
+ await click('#createSheetResult button.primary');
+ check(await ev("document.querySelector('#name').value==='UI Smoke' && document.querySelector('#bio').value==='An apprentice sailor' && document.querySelector('#createSheetReference').value.includes('Old silver dagger')"),'reviewed PDF fields applied');
  await ev("document.querySelector('#name').value='UI Smoke';const p=document.querySelector('#people');p.value='humans';p.dispatchEvent(new Event('change'));true");
  await ev("for(const skill of ['persuasion','deception']){const n=document.querySelector('#createSkills input[value='+skill+']');n.click()}true");
  check(await ev("document.querySelectorAll('#createSkills input:checked').length===2 && document.querySelector('#createSkills input[value=insight]').disabled"),'training picker capped at four total');

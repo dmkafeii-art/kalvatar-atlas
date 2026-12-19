@@ -234,7 +234,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(s.state.status!=='active')return error(409,'save_ended');
     try{
       const profile=body.profile;
-      if(typeof profile!=='object'||Array.isArray(profile)||Object.keys(profile).some(k=>!['bio','goal','appearance','adventure','electiveSkills'].includes(k)))throw new TypeError('Invalid profile');
+      if(typeof profile!=='object'||Array.isArray(profile)||Object.keys(profile).some(k=>!['bio','goal','appearance','adventure','electiveSkills','sheetReference'].includes(k)))throw new TypeError('Invalid profile');
       const current=s.state.character;
       s.state.character={...createCharacter({...current,...profile}),origin:current.origin};
       validateState(s.state,engine.world);
