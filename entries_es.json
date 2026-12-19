@@ -11195,30 +11195,65 @@
   "subtitle": "Las islas tienen una palabra para eso.",
   "summary": "Resistir o ahogarse. La moneda recuerda. La selva cuida de los suyos. El hielo no perdona nada. Sé amable con el agua.",
   "title": "Dichos que vas a oír",
-  "facts": [],
+  "facts": [
+   [
+    "El brindis",
+    "“¡Sal y parientes!” “¡Buena marea a casa!”"
+   ],
+   [
+    "Buena suerte",
+    "“La marea está contigo.”"
+   ],
+   [
+    "Está decidido",
+    "“La marea lo dice.”"
+   ],
+   [
+    "En todas partes",
+    "“Sé amable con el agua.”"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
-    "paragraphs": [
+    "title": "Dónde los vas a oír",
+    "paragraphs": [],
+    "list": [
      "“Resistir o ahogarse.” La [[Frontera|Frontier]].",
      "“La moneda recuerda.” El [[Corazón|Heartland]].",
      "“Una sonrisa en [[Ventoro|Goldwind]] tiene dos caras.” El Corazón.",
      "“La selva cuida de los suyos.” El sur.",
      "“El papel se quema, la piel recuerda.” El sur.",
      "“El hielo no perdona nada.” El hielo.",
-     "“Sé amable con el agua.” En todas partes.",
+     "“Sé amable con el agua.” En todas partes."
+    ]
+   },
+   {
+    "title": "Lo que quieren decir",
+    "paragraphs": [],
+    "list": [
      "“La marea lo dice.” Está decidido.",
      "“Jugando la última agua.” El final desesperado de cualquier cosa.",
      "“Ata tu nudo.” Pon tus asuntos en orden.",
-     "“¡Por las [[Tres Noches|Three Nights]]!” y “¡Por Ors!”",
-     "“Ahógame.”",
      "“La marea está contigo.” Buena suerte.",
      "“Alguien mantuvo el fuego en esa.” Un trabajo callado que nadie agradece.",
-     "“El alféizar provee.”",
      "“Todavía tenemos sal entre nosotros.” Esto no se acabó.",
-     "“Todavía con el hierro.” Un novato que tiene un hierro y todavía no se presentó a las [[Pruebas|Trials]].",
-     "“El canto recuerda lo que la página olvida.”",
-     "“¡Sal y parientes!”, contestado con “¡Buena marea a casa!”. El brindis."
+     "“Todavía con el hierro.” Un novato que tiene un hierro y todavía no se presentó a las [[Pruebas|Trials]]."
+    ]
+   },
+   {
+    "title": "Juramentos y palabras viejas",
+    "paragraphs": [],
+    "list": [
+     "“¡Por las [[Tres Noches|Three Nights]]!” y “¡Por Ors!”",
+     "“Ahógame.”",
+     "“El alféizar provee.”",
+     "“El canto recuerda lo que la página olvida.”"
+    ]
+   },
+   {
+    "title": "El brindis",
+    "paragraphs": [
+     "“¡Sal y parientes!”, contestado con “¡Buena marea a casa!”."
     ]
    }
   ]
@@ -11228,18 +11263,40 @@
   "subtitle": "Lo que dicen los puertos.",
   "summary": "La Marea Rey llega en el 177, la Casacarta ganó el monopolio de la sal y la Legión avanza hacia el norte.",
   "title": "Lo que se habla en el 175 EC",
-  "facts": [],
+  "facts": [
+   [
+    "El año",
+    "175 EC"
+   ],
+   [
+    "La Marea Rey",
+    "Llega en el 177"
+   ],
+   [
+    "Monopolio de la sal",
+    "La Compañía Casacarta"
+   ],
+   [
+    "En Fuerte de Hierro",
+    "Panfletos de la Corona Devuelta, impresores desconocidos"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
-    "paragraphs": [
-     "Los titulares:",
+    "title": "Los titulares",
+    "paragraphs": [],
+    "list": [
      "La [[Marea Rey|King Tide]] llega en el 177. La tierra de la costa está cambiando de manos en silencio.",
      "La [[Compañía Casacarta|Charterhouse Company]] ganó el monopolio de la sal del sur. Dos puertos se amotinaron; los [[collares de latón|brass-collars]] “restablecieron el orden”.",
      "Los saqueos de la [[Legión Carmesí|Crimson Legion]] avanzan al norte de Golgarma. La [[Ira Esmeralda|Emerald Wrath]] pidió otra escuadra; el [[Consejo|Council]] lo está “revisando”.",
      "Una isla nueva salió a la superficie frente a las rutas del sur. Hay tres reclamos presentados, y la primera tripulación de exploración lleva una semana de retraso.",
-     "Siguen apareciendo en [[Fuerte de Hierro|Ironfort]] panfletos de la [[Corona Devuelta|Returned Crown]] que llaman a invitar al [[Imperio|Imperium]] a volver “en términos honorables”. Nadie ha encontrado a los impresores.",
-     "Los nombres en boca de todos:",
+     "Siguen apareciendo en [[Fuerte de Hierro|Ironfort]] panfletos de la [[Corona Devuelta|Returned Crown]] que llaman a invitar al [[Imperio|Imperium]] a volver “en términos honorables”. Nadie ha encontrado a los impresores."
+    ]
+   },
+   {
+    "title": "Los nombres en boca de todos",
+    "paragraphs": [],
+    "list": [
      "La [[Última Sonrisa|Last Smile]], reina pirata de la [[Marea Libre|Free Tide]].",
      "[[Harrow Melena|Harrow Mane]], el señor saqueador demasiado brutal incluso para ella.",
      "La Legión Carmesí y la [[Madre Escarlata|Scarlet Mother]].",
@@ -25873,14 +25930,34 @@
   "title": "La magia en las islas",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Un mundo de poca magia",
     "paragraphs": [
      "Kalvatar es un mundo de poca magia. La mayoría de la gente pasa la vida entera sin ver un conjuro verdadero, y sin embargo la magia pequeña está en todas partes de la vida diaria. Las obras mayores tienen otro peso: la magia del Tercer Círculo para arriba hace resonar el Krysta del mundo.",
-     "Cuatro fuentes: la arcana (la de la [[Universidad|University]]), la divina, la primal y la feérica, que solo llega por pacto.",
+     "Cuatro fuentes: la arcana (la de la [[Universidad|University]]), la divina, la primal y la feérica, que solo llega por pacto."
+    ]
+   },
+   {
+    "title": "La ley, y lo que hay debajo",
+    "paragraphs": [
      "El [[Registro Arcano|Arcane Registry]] exige un [[Mandato|Writ]] para lanzar conjuros del Tercer Círculo para arriba en las tierras del [[Consejo|Council]]. Sus [[Árbitros|Arbiters]] sirven por sorteo anual. La [[Concordia|Concord]] se niega a registrar a sus lanzadores.",
-     "Las Pequeñas Artes son la magia del hogar que está por debajo de la ley.",
-     "Materiales: todos los metales y materiales de las historias viejas existen en Kalvatar, el mithril y el adamantino entre ellos, pero los raros son muy raros. Una pieza de mithril es una reliquia de casa o el premio de un [[Cazador de Oro|Gold Hunter]], no una mercancía del mercado.",
-     "Precios: un encanto cuesta de 50 a 100 [[Anclas|Anchors]], una obra menor de 100 a 500, una obra mayor de 500 a 5,000, y una obra maestra de 500 a 5,000 [[Orsales|Orsals]]. Una poción curativa cuesta 50 Anclas; una mayor, 250."
+     "Las Pequeñas Artes son la magia del hogar que está por debajo de la ley."
+    ]
+   },
+   {
+    "title": "Materiales raros",
+    "paragraphs": [
+     "Todos los metales y materiales de las historias viejas existen en Kalvatar, el mithril y el adamantino entre ellos, pero los raros son muy raros. Una pieza de mithril es una reliquia de casa o el premio de un [[Cazador de Oro|Gold Hunter]], no una mercancía del mercado."
+    ]
+   },
+   {
+    "title": "Lo que cuesta la magia",
+    "paragraphs": [],
+    "list": [
+     "**Un encanto:** de 50 a 100 [[Anclas|Anchors]].",
+     "**Una obra menor:** de 100 a 500 Anclas.",
+     "**Una obra mayor:** de 500 a 5,000 Anclas.",
+     "**Una obra maestra:** de 500 a 5,000 [[Orsales|Orsals]].",
+     "**Una poción curativa:** 50 Anclas; una mayor, 250."
     ]
    }
   ]
@@ -25890,17 +25967,45 @@
   "subtitle": "Leer a un desconocido de un vistazo",
   "summary": "Todo isleño lee sin pensarlo la faja, el metal, la tela, las botas y la tinta de un desconocido. En el Corazón, el lujo es el color.",
   "title": "La ropa y la lectura de cinco miradas",
-  "facts": [],
+  "facts": [
+   [
+    "La lectura",
+    "Faja, metal, tela, botas, tinta"
+   ],
+   [
+    "Color reservado",
+    "El púrpura de arrecife, para los asientos del Consejo y el alto clero"
+   ],
+   [
+    "La gente trabajadora",
+    "Avena y azul, en el Corazón"
+   ],
+   [
+    "El luto",
+    "Sin teñir, gris, pintura blanca u hollín, según la región"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La lectura de cinco miradas",
     "paragraphs": [
-     "La lectura de cinco miradas. Todo isleño lee sin pensarlo la faja, el metal, la tela, las botas y la tinta de un desconocido. Tú también deberías.",
-     "La [[Frontera|Frontier]]: lana gruesa, cuero, tela aceitada y hierro, en grises, pardos y el azul glasto de [[Fuerte de Hierro|Ironfort]], porque el tinte es barato y no se notan las manchas de sal ni el hollín. Cada familia teje su propio patrón en los suéteres del [[tejido de la familia|kin-knit]], y así se reconoce a los ahogados.",
-     "El [[Corazón|Heartland]]: sedas, brocados y lanas finas. El lujo es el color: por costumbre, el [[púrpura de arrecife|reefpurple]] está reservado para los asientos del [[Consejo|Council]] y el alto clero, y la gente trabajadora viste avena y azul. La gente de la [[Universidad|University]] lleva sus anillos de cobre.",
-     "El Sur: rojos, naranjas, dorados y colores de tierra contra el negro; ropa ligera y suelta; oro en abundancia, que se lleva como “un voto de desconfianza en [[Ventoro|Goldwind]]”; y arte en el cuerpo que registra el linaje y las hazañas.",
-     "El Hielo: pieles y cueros en muchas capas, amuletos de hueso y marfil tallados; la costura entre dos piezas de hielo es la medida de la posición de una familia.",
-     "El luto:",
+     "Todo isleño lee sin pensarlo la faja, el metal, la tela, las botas y la tinta de un desconocido. Tú también deberías."
+    ]
+   },
+   {
+    "title": "Región por región",
+    "paragraphs": [],
+    "list": [
+     "**La [[Frontera|Frontier]].** Lana gruesa, cuero, tela aceitada y hierro, en grises, pardos y el azul glasto de [[Fuerte de Hierro|Ironfort]], porque el tinte es barato y no se notan las manchas de sal ni el hollín. Cada familia teje su propio patrón en los suéteres del [[tejido de la familia|kin-knit]], y así se reconoce a los ahogados.",
+     "**El [[Corazón|Heartland]].** Sedas, brocados y lanas finas. El lujo es el color: por costumbre, el [[púrpura de arrecife|reefpurple]] está reservado para los asientos del [[Consejo|Council]] y el alto clero, y la gente trabajadora viste avena y azul. La gente de la [[Universidad|University]] lleva sus anillos de cobre.",
+     "**El Sur.** Rojos, naranjas, dorados y colores de tierra contra el negro; ropa ligera y suelta; oro en abundancia, que se lleva como “un voto de desconfianza en [[Ventoro|Goldwind]]”; y arte en el cuerpo que registra el linaje y las hazañas.",
+     "**El Hielo.** Pieles y cueros en muchas capas, amuletos de hueso y marfil tallados; la costura entre dos piezas de hielo es la medida de la posición de una familia."
+    ]
+   },
+   {
+    "title": "El luto",
+    "paragraphs": [],
+    "list": [
      "Tela sin teñir en la Frontera.",
      "Gris en el Corazón.",
      "Pintura blanca en la cara en el sur.",
@@ -25920,20 +26025,44 @@
   "subtitle": "Lo que comen las islas, puerto por puerto",
   "summary": "Nudos de sal, dulce de alga, panpescado, arenquillos, hogazas de sopa, pibcha y caldo de sangre: lo que comen las islas, puerto por puerto.",
   "title": "La comida de las islas",
-  "facts": [],
+  "facts": [
+   [
+    "Se come en todas partes",
+    "Nudos de sal, dulce de alga, panpescado"
+   ],
+   [
+    "Comida de la calle",
+    "Panpescado, una Ola"
+   ],
+   [
+    "Nunca rechaces",
+    "La calabaza de tsoka, en el sur"
+   ],
+   [
+    "En el hielo",
+    "Al huésped se le da grasa y fuego"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "En todas partes",
     "paragraphs": [
-     "En todas partes:",
-     "[[Nudos de sal|Saltknots]]: pan hervido en agua de mar y retorcido en verdaderos nudos marineros. Los niños aprenden los nudos comiéndoselos: de centeno en el norte, de miel en el [[Corazón|Heartland]], nudos rojos en el sur, nudos de grasa en el hielo.",
-     "Dulce de alga: [[algamiel|honeywrack]] confitada. El primer corte de cada temporada se le debe al pacto del mar.",
-     "[[Panpescado|Fishbread]]: la comida rápida de la calle; con una [[Ola|Bit]] se compra uno.",
-     "Por región:",
-     "La [[Frontera|Frontier]]: pescado salado y pan negro, guiso de raíces y cebada, carnes ahumadas, queso duro, la cerveza negra de [[Fuerte de Hierro|Ironfort]], la [[olla de la Frontera|Frontier Pot]], y los [[arenquillos|pickets]], palitos de arenque ahumado de las carretillas del muelle.",
-     "El Corazón: platos especiados y salsas delicadas, los vinos de [[Bastión del Sol|Sunhold]], las [[hogazas de sopa|chowder-loaves]], los cafés, y el [[Pastel Alavento|Windborne Cake]], que se vende en la muralla del puerto de [[Ventoro|Goldwind]] al alba.",
-     "El Sur: la carne de sauriano en el centro de la mesa, de los asados de lomobramo a los huevos de faucecloca; fruta de la selva, pescado de río, ajíes, pibcha, huevos de brasa, y tsoka, la calabaza compartida de cerveza de raíz que es un insulto rechazar. Los lácteos de mamífero son un lujo, porque los saurianos no dan leche.",
-     "El Hielo: ballena, foca, pescado de hielo y grasa, conservados contra la [[Larga Noche|Long Night]]; [[caldo de sangre|Bloodbroth]] y chicharrón de grasa de ballena. Al huésped se le da grasa y fuego sin preguntar."
+     "Tres cosas se comen en todos los puertos de las islas, haya lo que haya en la mesa."
+    ],
+    "list": [
+     "**[[Nudos de sal|Saltknots]].** Pan hervido en agua de mar y retorcido en verdaderos nudos marineros. Los niños aprenden los nudos comiéndoselos: de centeno en el norte, de miel en el [[Corazón|Heartland]], nudos rojos en el sur, nudos de grasa en el hielo.",
+     "**Dulce de alga.** [[Algamiel|honeywrack]] confitada. El primer corte de cada temporada se le debe al pacto del mar.",
+     "**[[Panpescado|Fishbread]].** La comida rápida de la calle; con una [[Ola|Bit]] se compra uno."
+    ]
+   },
+   {
+    "title": "Puerto por puerto",
+    "paragraphs": [],
+    "list": [
+     "**La [[Frontera|Frontier]].** Pescado salado y pan negro, guiso de raíces y cebada, carnes ahumadas, queso duro, la cerveza negra de [[Fuerte de Hierro|Ironfort]], la [[olla de la Frontera|Frontier Pot]], y los [[arenquillos|pickets]], palitos de arenque ahumado de las carretillas del muelle.",
+     "**El Corazón.** Platos especiados y salsas delicadas, los vinos de [[Bastión del Sol|Sunhold]], las [[hogazas de sopa|chowder-loaves]], los cafés, y el [[Pastel Alavento|Windborne Cake]], que se vende en la muralla del puerto de [[Ventoro|Goldwind]] al alba.",
+     "**El Sur.** La carne de sauriano en el centro de la mesa, de los asados de lomobramo a los huevos de faucecloca; fruta de la selva, pescado de río, ajíes, pibcha, huevos de brasa, y tsoka, la calabaza compartida de cerveza de raíz que es un insulto rechazar. Los lácteos de mamífero son un lujo, porque los saurianos no dan leche.",
+     "**El Hielo.** Ballena, foca, pescado de hielo y grasa, conservados contra la [[Larga Noche|Long Night]]; [[caldo de sangre|Bloodbroth]] y chicharrón de grasa de ballena. Al huésped se le da grasa y fuego sin preguntar."
     ]
    }
   ]
@@ -25943,20 +26072,55 @@
   "subtitle": "Cómo juegan las islas",
   "summary": "La Llamada de la Marea en cada playa, las regatas del Tirón Largo, Nueve Puertos en las tabernas, los duelos de cometas en Ventoro, la piedra del aro en el sur.",
   "title": "Juegos y pasatiempos",
-  "facts": [],
+  "facts": [
+   [
+    "En cada playa",
+    "La Llamada de la Marea, siete contra siete"
+   ],
+   [
+    "El partido del año",
+    "El Partido de la Carta: la Armada contra los Cazadores"
+   ],
+   [
+    "En las tabernas",
+    "Nueve Puertos"
+   ],
+   [
+    "La saloma que todos saben",
+    "“Tráela a Casa”"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La Llamada de la Marea",
     "paragraphs": [
-     "La [[Llamada de la Marea|Tidecall]]: el juego de cada playa. Siete contra siete con la marea baja, una pelota de corcho que flota llamada la boya, dos postes llamados las marcas, y ningún reloj: termina cuando la marea llega a la piedra de la llamada. “La marea lo dice.” El final con el agua a la rodilla es la última agua. El gran partido del año es el [[Partido de la Carta|Charter Match]] en [[Ventoro|Goldwind]]: la Armada contra los [[Cazadores|Hunters]].",
-     "El [[Tirón Largo|Long Pull]]: regatas de botes de remo.",
-     "La [[Carrera de la Pata de Palo|Peg Leg Race]]: los marineros corren por la cubierta con una pierna atada; cada viaje largo tiene una.",
-     "[[Nueve Puertos|Nine Ports]]: el juego de taberna de fichas de carga y faroleo. Los pocchin hacen trampa.",
-     "La [[Frontera|Frontier]]: el Halado, el concurso de tirar de la cuerda de los estibadores que arregla las disputas entre tripulaciones, y el [[Fortín de la Puerta|Gatehold]], un juego de tablero de murallas y asedios.",
-     "El [[Corazón|Heartland]]: el juego de cartas [[Consejo|Council]], que se les enseña a los hijos de las casas; los duelos de cometas con cuerdas espolvoreadas de vidrio; y la [[Vuelta|Turning]], el paseo del atardecer por la muralla del puerto de Ventoro.",
-     "El Sur: la piedra del aro, un juego de pelota con la cadera a través de un aro alto de piedra que arregla las peleas de las aldeas, y las carreras de crestaveloces en la [[Carrera del Espinazo del Sol|Sunspine Run]].",
-     "El Hielo: el [[Lanzamiento Largo|Long Throw]] de arpones y dardos de hueso de foca, la Fortaleza, un juego de tablero de murallas y piezas capturadas, y el [[Cuento Largo|Long Tell]], un concurso de relatos donde los que escuchan deciden qué es verdad.",
-     "Humo y canción: la hoja del sur para pipa de [[Puerto Sur|Southhaven]], y “[[Tráela a Casa|Bring Her Home]]”, la saloma que todo el mundo sabe."
+     "La [[Llamada de la Marea|Tidecall]] es el juego de cada playa. Siete contra siete con la marea baja, una pelota de corcho que flota llamada la boya, dos postes llamados las marcas, y ningún reloj: termina cuando la marea llega a la piedra de la llamada. “La marea lo dice.” El final con el agua a la rodilla es la última agua.",
+     "El gran partido del año es el [[Partido de la Carta|Charter Match]] en [[Ventoro|Goldwind]]: la Armada contra los [[Cazadores|Hunters]]."
+    ]
+   },
+   {
+    "title": "A bordo y en las tabernas",
+    "paragraphs": [],
+    "list": [
+     "**El [[Tirón Largo|Long Pull]].** Regatas de botes de remo.",
+     "**La [[Carrera de la Pata de Palo|Peg Leg Race]].** Los marineros corren por la cubierta con una pierna atada; cada viaje largo tiene una.",
+     "**[[Nueve Puertos|Nine Ports]].** El juego de taberna de fichas de carga y faroleo. Los pocchin hacen trampa."
+    ]
+   },
+   {
+    "title": "Región por región",
+    "paragraphs": [],
+    "list": [
+     "**La [[Frontera|Frontier]].** El Halado, el concurso de tirar de la cuerda de los estibadores que arregla las disputas entre tripulaciones, y el [[Fortín de la Puerta|Gatehold]], un juego de tablero de murallas y asedios.",
+     "**El [[Corazón|Heartland]].** El juego de cartas [[Consejo|Council]], que se les enseña a los hijos de las casas; los duelos de cometas con cuerdas espolvoreadas de vidrio; y la [[Vuelta|Turning]], el paseo del atardecer por la muralla del puerto de Ventoro.",
+     "**El Sur.** La piedra del aro, un juego de pelota con la cadera a través de un aro alto de piedra que arregla las peleas de las aldeas, y las carreras de crestaveloces en la [[Carrera del Espinazo del Sol|Sunspine Run]].",
+     "**El Hielo.** El [[Lanzamiento Largo|Long Throw]] de arpones y dardos de hueso de foca, la Fortaleza, un juego de tablero de murallas y piezas capturadas, y el [[Cuento Largo|Long Tell]], un concurso de relatos donde los que escuchan deciden qué es verdad."
+    ]
+   },
+   {
+    "title": "Humo y canción",
+    "paragraphs": [
+     "La hoja del sur para pipa de [[Puerto Sur|Southhaven]], y “[[Tráela a Casa|Bring Her Home]]”, la saloma que todo el mundo sabe."
     ]
    }
   ]
@@ -26138,18 +26302,42 @@
   "subtitle": "Cómo no ofender",
   "summary": "Ríete de la Oferta Gorda de un pocchin, nunca hagas que un vorthani se repita y nunca toques los cuernos de un tarvan.",
   "title": "Modales entre los pueblos",
-  "facts": [],
+  "facts": [
+   [
+    "Pocchin",
+    "Ríete de la Oferta Gorda, y después regatea"
+   ],
+   [
+    "Vorthani",
+    "Nunca hagas que uno se repita"
+   ],
+   [
+    "Nunca toques",
+    "Los cuernos de un tarvan ni de un vorthani"
+   ],
+   [
+    "La gente del mar",
+    "Salúdala cantando; nunca le muestres hierro frío desnudo"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
-    "paragraphs": [
-     "Un pocchin abre cada trato con una [[Oferta Gorda|Fat Offer]] escandalosa. Ríete, escupe (es de buena educación) y regatea hacia abajo. Una vez que un pocchin da la mano, el trato es de hierro.",
-     "Un vorthani nunca dice una cosa dos veces; hacer que uno se repita anuncia que eres un tonto.",
-     "Nunca toques los cuernos de un tarvan ni de un vorthani.",
-     "Nunca leas las cuentas de un enano sin que te inviten. Nunca insultes la cuenta.",
-     "Un galven que se tapa los brazos está escondiendo algo.",
-     "Un cindren que tapa su brillo está de luto.",
-     "Los [[Elfos de la Escarcha|Frost Elves]] que se pintan la cara como una calavera están por salir de saqueo.",
+    "title": "Entre los pueblos",
+    "paragraphs": [],
+    "list": [
+     "**Pocchin.** Un pocchin abre cada trato con una [[Oferta Gorda|Fat Offer]] escandalosa. Ríete, escupe (es de buena educación) y regatea hacia abajo. Una vez que un pocchin da la mano, el trato es de hierro.",
+     "**Vorthani.** Un vorthani nunca dice una cosa dos veces; hacer que uno se repita anuncia que eres un tonto.",
+     "**Cuernos.** Nunca toques los cuernos de un tarvan ni de un vorthani.",
+     "**Enanos.** Nunca leas las cuentas de un enano sin que te inviten. Nunca insultes la cuenta.",
+     "**Galven.** Un galven que se tapa los brazos está escondiendo algo.",
+     "**Cindren.** Un cindren que tapa su brillo está de luto.",
+     "**Elfos de la Escarcha.** Los [[Elfos de la Escarcha|Frost Elves]] que se pintan la cara como una calavera están por salir de saqueo."
+    ]
+   },
+   {
+    "title": "Las puertas y el mar",
+    "paragraphs": [],
+    "list": [
      "La puerta de un Marcado nunca se le cierra a un desconocido Marcado.",
      "La gente del mar: salúdala cantando, hazle regalos de sonido, y nunca le muestres hierro frío desnudo."
     ]
@@ -26161,7 +26349,24 @@
   "subtitle": "Una bajada de lámpara a un barco que pasa",
   "summary": "Cuando de noche pasa el farol de un barco, las casas de la costa bajan una vez su lámpara para contestar. Una costa que contesta es una costa amable.",
   "title": "La Luz que Responde",
-  "facts": [],
+  "facts": [
+   [
+    "Cuándo",
+    "Cuando de noche pasa el farol de un barco"
+   ],
+   [
+    "La respuesta",
+    "La lámpara de la casa baja y sube una vez"
+   ],
+   [
+    "Dice",
+    "Te vemos, y aquí estamos"
+   ],
+   [
+    "La advertencia",
+    "No toda costa amable es amable"
+   ]
+  ],
   "sections": [
    {
     "title": "La costumbre",
@@ -26689,17 +26894,37 @@
   "title": "Los Juegos del Merrin",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El merrin",
     "paragraphs": [
-     "Durante todo Liora, los puertos del [[Corazón|Heartland]] celebran doce pruebas en el agua y en el muelle, y cada ganador se lleva un merrin: un pañuelo rojo bordado con la marca del puerto, que se llama así por Merrin Dawe, la hija del remendador de redes que ató el primero en los primeros años del puerto de [[Ventoro|Goldwind]].",
+     "Durante todo Liora, los puertos del [[Corazón|Heartland]] celebran doce pruebas en el agua y en el muelle, y cada ganador se lleva un merrin: un pañuelo rojo bordado con la marca del puerto, que se llama así por Merrin Dawe, la hija del remendador de redes que ató el primero en los primeros años del puerto de [[Ventoro|Goldwind]]."
+    ]
+   },
+   {
+    "title": "Las pruebas",
+    "paragraphs": [
      "1 de Liora: los amigos se intercambian nudos de amistad.",
      "Entre las pruebas están el [[Tirón Largo|Long Pull]] y la Olla del Guiso, un guiso de pescado cocinado en el brasero de un bote y juzgado por las abuelas del puerto, que dicen que es la prueba más difícil del Corazón.",
-     "Un merrin por bote; los que sobran van para los amigos.",
+     "Un merrin por bote; los que sobran van para los amigos."
+    ]
+   },
+   {
+    "title": "El Desate",
+    "paragraphs": [
      "El [[Desate|Untying]], el 18 de Liora, bajo Valtaire llena: los ganadores esperan callados en botes engalanados como pavos reales, y una joven que quiere una velada en el agua con uno de ellos le desata el merrin y se lo ata en la muñeca.",
      "El paseo en bote se queda a la vista de las luces del puerto, o viene el bote de las tías.",
-     "No es un compromiso, pero desata el rojo y pronto te casas, dicen las esposas del puerto, y aseguran que se cumple ocho veces de cada diez. En la boda, el merrin ata las manos de la pareja.",
-     "Cuando nadie elige: un merrin que sigue en el poste de proa cuando se pone Valtaire queda al cuidado del mar. Al alba los amigos del marinero salen remando con pan, [[nudos de sal|saltknots]] y kellum para el [[Desayuno de los Amigos|Friends' Breakfast]]. En Liora nadie vuelve solo a casa.",
-     "Dónde: en cada puerto del Corazón, y en ninguno tan ruidoso como en el [[Puerto Bajo|Lower Harbor]] de Ventoro; [[Puerto Gris|Greyhaven]] y [[Puerto Sur|Southhaven]] lo adoptaron, y los oruma hacen el suyo en las [[Nueve Bocas|Nine Mouths]] en canoas de río. En [[Puerto Plata|Silverport]], las mujeres también navegan por merrines."
+     "No es un compromiso, pero desata el rojo y pronto te casas, dicen las esposas del puerto, y aseguran que se cumple ocho veces de cada diez. En la boda, el merrin ata las manos de la pareja."
+    ]
+   },
+   {
+    "title": "Cuando nadie elige",
+    "paragraphs": [
+     "Un merrin que sigue en el poste de proa cuando se pone Valtaire queda al cuidado del mar. Al alba los amigos del marinero salen remando con pan, [[nudos de sal|saltknots]] y kellum para el [[Desayuno de los Amigos|Friends' Breakfast]]. En Liora nadie vuelve solo a casa."
+    ]
+   },
+   {
+    "title": "Dónde",
+    "paragraphs": [
+     "En cada puerto del Corazón, y en ninguno tan ruidoso como en el [[Puerto Bajo|Lower Harbor]] de Ventoro; [[Puerto Gris|Greyhaven]] y [[Puerto Sur|Southhaven]] lo adoptaron, y los oruma hacen el suyo en las [[Nueve Bocas|Nine Mouths]] en canoas de río. En [[Puerto Plata|Silverport]], las mujeres también navegan por merrines."
     ]
    }
   ]
@@ -26724,14 +26949,48 @@
     ]
    }
   ],
-  "facts": []
+  "facts": [
+   [
+    "Para",
+    "Cada niño que nace"
+   ],
+   [
+    "Primer uso",
+    "El primer bocado de comida sólida"
+   ],
+   [
+    "Dónde se guarda",
+    "En la pared de la cocina"
+   ],
+   [
+    "Al irse de casa",
+    "Te llevas tu cuchara"
+   ]
+  ]
  },
  "returning-cup": {
   "gloss": "The Returning Cup",
   "subtitle": "La taza de quien está en el mar",
   "summary": "La taza de un marinero cuelga boca abajo mientras está en el mar, y se pone boca arriba en la ventana el día en que le toca volver.",
   "title": "La Taza del Regreso",
-  "facts": [],
+  "facts": [
+   [
+    "Dónde",
+    "En cada casa de las islas"
+   ],
+   [
+    "En el mar",
+    "La taza cuelga boca abajo"
+   ],
+   [
+    "Cuando vuelve",
+    "Se pone boca arriba en la ventana"
+   ],
+   [
+    "Primer trago en tierra",
+    "Siempre de esa taza"
+   ]
+  ],
   "sections": [
    {
     "title": "La costumbre",
@@ -26816,17 +27075,43 @@
   "subtitle": "Lo que guarda cada cubierta",
   "summary": "La primera gota por la borda, nunca silbarle al viento, una Marea en la bota al navegar al sur y una Marea de plata en la lengua de los muertos.",
   "title": "Costumbres del mar",
-  "facts": [],
+  "facts": [
+   [
+    "La primera gota",
+    "Por la borda, al mar"
+   ],
+   [
+    "Nunca",
+    "Silbarle al viento ni zarpar en Tumbadía"
+   ],
+   [
+    "Navegando al sur",
+    "Una Marea en la bota"
+   ],
+   [
+    "Los muertos",
+    "Una Marea de plata en la lengua, o el nombre dicho una vez"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "A bordo",
     "paragraphs": [
+     "Todas las cubiertas de las islas guardan las mismas pocas reglas, sea de quien sea el barco."
+    ],
+    "list": [
      "La primera gota de cada botella a bordo va por la borda, al mar.",
      "Nunca le silbes al viento. Trae demasiado.",
      "Una [[Marea|Tide]] en la bota cuando navegas al sur, “para pagarle al mar si la pide”.",
-     "Una Marea de plata en la lengua es como se entierra a los muertos en los puertos del sur y de la costa del hielo.",
      "Nunca zarpes en [[Tumbadía|Graveday]].",
-     "Saluda a la gente del mar cantando, cualquier canción; lo que cuenta es el esfuerzo.",
+     "Saluda a la gente del mar cantando, cualquier canción; lo que cuenta es el esfuerzo."
+    ]
+   },
+   {
+    "title": "Los muertos",
+    "paragraphs": [],
+    "list": [
+     "Una Marea de plata en la lengua es como se entierra a los muertos en los puertos del sur y de la costa del hielo.",
      "El entierro en el mar: en la [[Frontera|Frontier]] a los muertos se los entrega al agua diciendo su nombre una vez y nunca más."
     ]
    }

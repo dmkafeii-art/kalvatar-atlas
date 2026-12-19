@@ -11534,27 +11534,68 @@
    "entry": "magic-in-the-islands",
    "kind": "documented",
    "text": {
-    "en": "Prices: a charm costs 50 to 100 Anchors, a lesser working 100 to 500, a greater working 500 to 5,000, and a masterwork 500 to 5,000 Orsals.",
-    "es": "Precios: un encanto cuesta de 50 a 100 Anclas, una obra menor de 100 a 500, una obra mayor de 500 a 5,000, y una obra maestra de 500 a 5,000 Orsales."
+    "en": "A charm: 50 to 100 Anchors.",
+    "es": "Un encanto: de 50 a 100 Anclas."
    },
    "bits": [
     [
      5000,
      10000
-    ],
-    [
-     500000,
-     5000000
     ]
    ],
-   "ref": "magic-in-the-islands#/sections/0/paragraphs/5"
+   "ref": "magic-in-the-islands#/sections/3/list/0"
   },
   {
    "entry": "magic-in-the-islands",
    "kind": "documented",
    "text": {
-    "en": "A healing draught is 50 Anchors; a greater one, 250.",
-    "es": "Una poción curativa cuesta 50 Anclas; una mayor, 250."
+    "en": "A lesser working: 100 to 500 Anchors.",
+    "es": "Una obra menor: de 100 a 500 Anclas."
+   },
+   "bits": [
+    [
+     10000,
+     50000
+    ]
+   ],
+   "ref": "magic-in-the-islands#/sections/3/list/1"
+  },
+  {
+   "entry": "magic-in-the-islands",
+   "kind": "documented",
+   "text": {
+    "en": "A greater working: 500 to 5,000 Anchors.",
+    "es": "Una obra mayor: de 500 a 5,000 Anclas."
+   },
+   "bits": [
+    [
+     50000,
+     500000
+    ]
+   ],
+   "ref": "magic-in-the-islands#/sections/3/list/2"
+  },
+  {
+   "entry": "magic-in-the-islands",
+   "kind": "documented",
+   "text": {
+    "en": "A masterwork: 500 to 5,000 Orsals.",
+    "es": "Una obra maestra: de 500 a 5,000 Orsales."
+   },
+   "bits": [
+    [
+     500000,
+     5000000
+    ]
+   ],
+   "ref": "magic-in-the-islands#/sections/3/list/3"
+  },
+  {
+   "entry": "magic-in-the-islands",
+   "kind": "documented",
+   "text": {
+    "en": "A healing draught: 50 Anchors; a greater one, 250.",
+    "es": "Una poción curativa: 50 Anclas; una mayor, 250."
    },
    "bits": [
     [
@@ -11562,14 +11603,14 @@
      5000
     ]
    ],
-   "ref": "magic-in-the-islands#/sections/0/paragraphs/5"
+   "ref": "magic-in-the-islands#/sections/3/list/4"
   },
   {
    "entry": "food-of-the-islands",
    "kind": "documented",
    "text": {
-    "en": "Fishbread: the quick street meal; a Bit buys one.",
-    "es": "Panpescado: la comida rápida de la calle; con una Ola se compra uno."
+    "en": "Street meal: Fishbread, a Bit",
+    "es": "Comida de la calle: Panpescado, una Ola"
    },
    "bits": [
     [
@@ -11577,7 +11618,22 @@
      1
     ]
    ],
-   "ref": "food-of-the-islands#/sections/0/paragraphs/3"
+   "ref": "food-of-the-islands#/facts/1"
+  },
+  {
+   "entry": "food-of-the-islands",
+   "kind": "documented",
+   "text": {
+    "en": "The quick street meal; a Bit buys one.",
+    "es": "La comida rápida de la calle; con una Ola se compra uno."
+   },
+   "bits": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "food-of-the-islands#/sections/0/list/2"
   },
   {
    "entry": "languages-of-the-archipelago",
@@ -11628,7 +11684,22 @@
    "entry": "sea-customs",
    "kind": "documented",
    "text": {
-    "en": "A Tide in your boot when you sail south, \"to pay the sea if it asks.\"",
+    "en": "Sailing south: A Tide in your boot",
+    "es": "Navegando al sur: Una Marea en la bota"
+   },
+   "bits": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ref": "sea-customs#/facts/2"
+  },
+  {
+   "entry": "sea-customs",
+   "kind": "documented",
+   "text": {
+    "en": "A Tide in your boot when you sail south, “to pay the sea if it asks.”",
     "es": "Una Marea en la bota cuando navegas al sur, “para pagarle al mar si la pide”."
    },
    "bits": [
@@ -11637,7 +11708,7 @@
      10
     ]
    ],
-   "ref": "sea-customs#/sections/0/paragraphs/2"
+   "ref": "sea-customs#/sections/0/list/2"
   },
   {
    "entry": "painted-cora",
