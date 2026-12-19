@@ -74,5 +74,5 @@ The rule is the same as for batch 2: every line and every Spanish ruby name is k
 | The Undertow | A current not a gang, The Code (list), The cant (list), The outfits everyone has heard of (list), What it costs; Rumors kept. Facts. |
 | The Free Tide | A creed, The Last Smile, The rest of the Tide (list). Facts. |
 
-**Left as it is: The Noble Houses.** `tools/world-data/houses.mjs` builds the rank groups in `data/houses.json` by reading the entry's "The Highlords:" and "The Marchlords:" lines. Restructuring the entry needs that reader changed in the same PR. That is a job for a separate, tested pass.
+**The Noble Houses** (done later the same day): it now has The Five and The Highlords as lists (one house per item), The Marchlords, The Warden and Beneath the Twenty, and a facts box. `tools/world-data/houses.mjs` reads it one section per rank group. `data/houses.json` comes out the same except for its source refs, which are now more precise: every house keeps its group, and the vocab and audit are unchanged.
 

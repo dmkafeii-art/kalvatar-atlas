@@ -19639,24 +19639,84 @@
   "summary": "Las Casas Nobles: las grandes familias de las islas.",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Las Cinco",
     "paragraphs": [
-     "Hay veinte Casas Mayores. Cinco son las primeras entre ellas:",
-     "Vol Kaern: la Corona que No Es, cuyo castillo se alza sobre [[Ventoro|Goldwind]].",
-     "Varselis: la Mano Justa; ocupa el asiento de los Nobles en el Consejo.",
-     "Faust: la Puerta del Norte, en [[Bastión|Bastion]].",
-     "Vanris: Inquebrantable como la Tormenta, en [[Confín de Tormentas|Stormreach]].",
-     "Alastor: la Casa de la Rosa.",
-     "Los [[Grandes Señores|Highlords]]: Caelvaron, el Trono de los Cien Años de los altos elfos; [[Corascua|Emberheart]], el Fuego de Abajo; [[Espinaplata|Silverthorn]], el Cuchillo Callado de [[Corona de Zarzas|Briarcrown]]; [[Forjasol|Sunforge]], el Martillo de Oro; [[Cunaestrella|Starborn]], los Vigías del Cielo; Holst, el Orden antes que la Piedad, guardianes de los códigos de aduana; [[Hebranegra|Blackstrand]], el Señor del Libro Mayor; Pelagar, el Comercio Hondo; Veldane, la Red de Bodas; y Solenne, la Sede Fiel.",
-     "Los [[Señores de la Marca|Marchlords]]: [[Tejetormentas|Stormweaver]], [[Kaldmarca|Kaldmark]], [[Paramogrís|Greymoor]] (la Mano Justa del Sur) y Vossreth.",
-     "El [[Guardián|Warden]]: Quillane, los Señores Hechos de Monedas, que le venden estandartes a cualquiera que tenga dinero.",
-     "Los vasallos: bajo las Veinte pululan más de doscientas casas menores, cada una con tierras o títulos otorgados por un señor mayor.",
-     "Las órdenes de caballería: los Caballeros de la Rosa Pálida (juramentados a Alastor), la Guardia de Zafiro, las Doncellas Escuderas y los Caballeros del Alba.",
+     "Hay veinte Casas Mayores. Cinco son las primeras entre ellas."
+    ],
+    "list": [
+     "**Vol Kaern:** la Corona que No Es, cuyo castillo se alza sobre [[Ventoro|Goldwind]].",
+     "**Varselis:** la Mano Justa; ocupa el asiento de los Nobles en el Consejo.",
+     "**Faust:** la Puerta del Norte, en [[Bastión|Bastion]].",
+     "**Vanris:** Inquebrantable como la Tormenta, en [[Confín de Tormentas|Stormreach]].",
+     "**Alastor:** la Casa de la Rosa."
+    ]
+   },
+   {
+    "title": "Los Grandes Señores",
+    "paragraphs": [
+     "Diez [[Grandes Señores|Highlords]] están por debajo de las Cinco."
+    ],
+    "list": [
+     "**Caelvaron:** el Trono de los Cien Años de los altos elfos.",
+     "**[[Corascua|Emberheart]]:** el Fuego de Abajo.",
+     "**[[Espinaplata|Silverthorn]]:** el Cuchillo Callado de [[Corona de Zarzas|Briarcrown]].",
+     "**[[Forjasol|Sunforge]]:** el Martillo de Oro.",
+     "**[[Cunaestrella|Starborn]]:** los Vigías del Cielo.",
+     "**Holst:** el Orden antes que la Piedad, guardianes de los códigos de aduana.",
+     "**[[Hebranegra|Blackstrand]]:** el Señor del Libro Mayor.",
+     "**Pelagar:** el Comercio Hondo.",
+     "**Veldane:** la Red de Bodas.",
+     "**Solenne:** la Sede Fiel."
+    ]
+   },
+   {
+    "title": "Los Señores de la Marca",
+    "paragraphs": [
+     "Los [[Señores de la Marca|Marchlords]] son [[Tejetormentas|Stormweaver]], [[Kaldmarca|Kaldmark]], [[Paramogrís|Greymoor]] (la Mano Justa del Sur) y Vossreth."
+    ]
+   },
+   {
+    "title": "El Guardián",
+    "paragraphs": [
+     "El [[Guardián|Warden]] es Quillane, los Señores Hechos de Monedas, que le venden estandartes a cualquiera que tenga dinero."
+    ]
+   },
+   {
+    "title": "Bajo las Veinte",
+    "paragraphs": [
+     "Bajo las Veinte pululan más de doscientas casas menores, los vasallos, cada una con tierras o títulos otorgados por un señor mayor.",
+     "Las órdenes de caballería son los Caballeros de la Rosa Pálida (juramentados a Alastor), la Guardia de Zafiro, las Doncellas Escuderas y los Caballeros del Alba.",
      "La Gran Dama Ottilie Veldane arregla la mitad de las bodas del [[Corazón|Heartland]]."
     ]
    }
   ],
-  "title": "Las Casas Nobles"
+  "title": "Las Casas Nobles",
+  "facts": [
+   [
+    "Casas Mayores",
+    "Veinte"
+   ],
+   [
+    "Las primeras entre ellas",
+    "Vol Kaern, Varselis, Faust, Vanris, Alastor"
+   ],
+   [
+    "Grandes Señores",
+    "Diez"
+   ],
+   [
+    "Señores de la Marca",
+    "Cuatro"
+   ],
+   [
+    "El Guardián",
+    "Quillane"
+   ],
+   [
+    "Casas menores",
+    "Más de doscientas"
+   ]
+  ]
  },
  "abysm": {
   "title": "Abysm",
