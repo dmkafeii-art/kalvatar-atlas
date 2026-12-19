@@ -80,7 +80,6 @@ const config = {
       SOLO_USER_MONTHLY_MICROUSD: '6000000',
     } : {}),
     SOLO_USER_TURNS_PER_MINUTE: '8',
-    SOLO_USER_DAILY_TURNS: '150',
     SOLO_SAVES_PER_USER: '5',
   },
   d1_databases: [{ binding: 'SOLO_DB', database_name: dbName, database_id: dbId, migrations_dir: devDb.migrations_dir }],

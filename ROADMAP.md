@@ -1,5 +1,11 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Ready for review — Nova (owner approved 18 Dec):** remove the solo RPG daily turn ceiling and its player-facing meter; retain per-minute abuse protection and all monetary budgets. Branch `nova/solo-remove-daily-turn-cap`.
+
+- **In progress — Nova (owner-confirmed 18 Dec):** bounded alpha room-guest continuity repair for older saves without a Retcon snapshot. Explicit player-confirmed local NPC only, no AI spend, time, payment, romance or recruitment change. Branch `nova/solo-room-continuity-repair`; coordinate Flare #89 and narration revision #88.
+
+- **Implemented — Nova (owner approved 18 Dec; CI pending):** alpha-only one-turn Retcon, versioned rollback, private reason, no billing rollback; service/UI coordination with Flare (#80). Branch `nova/solo-retcon`.
+
 - **Implemented — Nova (CI pending, owner request 18 Dec):** bounded validated routine action sequences in free roleplay, with sequential state/affordance checks, one narration and no unauthorized effects. Branch `nova/solo-routine-action-sequences`.
 
 - **Implemented — Nova (CI pending, owner report 18 Dec):** resolve explicit typed changing of clothes in mixed dialogue and room rental/return/exit sequences; preserve owned outfit, room and economy authority. Branch `nova/solo-typed-outfit-continuity`.
