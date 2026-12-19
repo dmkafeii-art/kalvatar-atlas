@@ -65,7 +65,7 @@ for(const [cap,spent,held,pct,tone] of [[2000000,181000,0,'90%','healthy'],[1000
 }
 ui.renderBudget();const meterNode=get('budgetMeter');
 ok(meterNode.children[0].children[1].textContent.includes('0.791'),'effective global balance');
-ok(meterNode.children[1].children.length===3,'three resource bars');
+ok(meterNode.children[1].children.length===2&&meterNode.children[1].children.map(x=>x.children[0].children[0].textContent).join('|')==='Today|Month','only two money bars even with legacy daily-turn fields');
 ok(meterNode.children[2].open===false,'details initially collapsed');
 meterNode.children[2].open=true;ui.renderBudget();ok(meterNode.children[2].open===true,'details state survives refresh');
 ok(meterNode.children[2].children.some(x=>x.textContent.includes('Monthly reset')),'monthly reset');
