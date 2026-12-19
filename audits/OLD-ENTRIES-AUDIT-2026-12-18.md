@@ -33,8 +33,8 @@ Spanish: the same sections, facts and lists, in the terms the newer entries use 
 ## Next batches, by score
 
 - **Batch 2, everyday life:** done on 19 December. See "Batch 2" below.
-- **Batch 3, powers and gods:** noble-houses, six-aspects, gods-of-the-pantheon, patrons-of-the-peoples (its body is only a table), coins-and-prices.
-- **Batch 4, outlaws:** undertow, free-tide, most-wanted, vice-and-the-black-market.
+- **Batch 3, powers and gods:** done on 19 December, apart from noble-houses (see "Batches 3 and 4" below). Was: noble-houses, six-aspects, gods-of-the-pantheon, patrons-of-the-peoples (its body is only a table), coins-and-prices.
+- **Batch 4, outlaws:** undertow and free-tide done on 19 December; most-wanted and vice-and-the-black-market already had real sections. Was: undertow, free-tide, most-wanted, vice-and-the-black-market.
 - **Batch 5, folk stubs (29 to 66 words):** the Southern campaign folk (agari, beck, cassian-virel, grolsh, hadros-morvain, hugo-goldvein, lyle-lynch, mithras-steelheart, otto-van-galen, rhal, viktor-goldvein) and the Library folk (edrin, elara, greyhook-goat, mara-venn, nell-merrow, orla-dane, ottilie-brask, pip, renna-quill, sabine-holt, ser-lucan-pomfrey, sergeant-dace, tamsin-reyle, tavi). These can only gain a facts box and what other entries already say about them; anything more needs Kafeii's notes.
 - **Format only (long, but lists written as paragraphs):** hundred-and-fifty-ways, iron-table, jobs-and-wages, eight-doors.
 
@@ -60,4 +60,19 @@ Kafeii asked Flare to choose the order and keep working. This batch is reorganiz
 | The Returning Cup, The Naming Spoon, The Answering Light | Text unchanged; facts boxes added |
 
 The economy data now reads each magic price as its own line (charm, lesser, greater, masterwork, draughts). The amounts are unchanged. The masterwork is still priced in Orsals (500 to 5,000, or 5,000 to 50,000 Anchors), as before.
+
+## Batches 3 and 4: powers, gods and outlaws (19 December, Flare)
+
+The rule is the same as for batch 2: every line and every Spanish ruby name is kept, and a word-level diff confirms it.
+
+| Entry | New shape |
+| --- | --- |
+| The Six Aspects | Prayed to directly, The six (the table), The derivative Aspects (list). The southern elder's line is now the epigraph. Facts. |
+| The Gods of the Pantheon | Practical polytheists, The Greater Gods (list), the months table and the secrets unchanged. Facts. |
+| Patrons of the Peoples | The table now has a line of body: its own summary. |
+| Coins and Prices | Titles only: The coins of the Council, What money means, Prices and barter (two sections were both "At a glance"). `tools/world-data/economy.mjs` points at its sections by position, so nothing moved. |
+| The Undertow | A current not a gang, The Code (list), The cant (list), The outfits everyone has heard of (list), What it costs; Rumors kept. Facts. |
+| The Free Tide | A creed, The Last Smile, The rest of the Tide (list). Facts. |
+
+**Left as it is: The Noble Houses.** `tools/world-data/houses.mjs` builds the rank groups in `data/houses.json` by reading the entry's "The Highlords:" and "The Marchlords:" lines. Restructuring the entry needs that reader changed in the same PR. That is a job for a separate, tested pass.
 

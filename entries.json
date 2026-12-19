@@ -14663,7 +14663,7 @@
   "summary": "Bit, Tide, Anchor, Orsal: each worth ten of the one before. Three Bits are a laborer's day; an Anchor a month; an Orsal a year.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The coins of the Council",
     "paragraphs": [
      "The coins of the Council:",
      "Bit: copper, with a hole in the middle for stringing. Thirty on a cord make a string, a laborer's Cycle.",
@@ -14674,7 +14674,7 @@
     ]
    },
    {
-    "title": "At a glance",
+    "title": "What money means",
     "paragraphs": [
      "What money means:",
      "A Bit buys a fishbread, a mug of ale, or a cup of brightleaf.",
@@ -14726,7 +14726,7 @@
     }
    },
    {
-    "title": "At a glance",
+    "title": "Prices and barter",
     "paragraphs": [
      "Magic is never a catalog. A market town has one or two worked pieces for sale, if any. Goldwind has dozens. Every legal sale pays the Registry's tenth.",
      "Two makes: everything ordinary comes in harbor make, local and cheap, and proof make, guild-stamped and about ten times the price.",
@@ -26503,19 +26503,20 @@
   "summary": "The pantheon of the imperials and the Council's peoples: five Greater Gods over the Named Gods, by alignment, and the ten gods of the months.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Practical polytheists",
     "paragraphs": [
      "The pantheon of the imperials and the Council’s peoples, by alignment. Most islanders are practical polytheists: a fisherman thanks Okram, fears Mhavros, respects Lilim, and pours a cup for Cael at festival, and sees no contradiction. Ten of the gods are also the patrons of the Charter calendar’s months, below."
     ]
    },
    {
     "title": "The Greater Gods",
-    "paragraphs": [
-     "Eo: family, earth, healing, community. The year opens in her month.",
-     "Law the Sun King: law, sun, fire, purification. The First Namer, as the faithful know him.",
-     "Skaia: dreams, fate, sky, stars. She touches the oldest sorrow of all, for every star is a dead god.",
-     "Chaos: destruction and madness. The caged first being, prayed to only by the mad and the desperate.",
-     "Mhavros: the ocean depths, hatred, suffering, the abyss. Lord of the things in Abyssara."
+    "paragraphs": [],
+    "list": [
+     "**Eo.** Family, earth, healing, community. The year opens in her month.",
+     "**Law the Sun King.** Law, sun, fire, purification. The First Namer, as the faithful know him.",
+     "**Skaia.** Dreams, fate, sky, stars. She touches the oldest sorrow of all, for every star is a dead god.",
+     "**Chaos.** Destruction and madness. The caged first being, prayed to only by the mad and the desperate.",
+     "**Mhavros.** The ocean depths, hatred, suffering, the abyss. Lord of the things in Abyssara."
     ]
    },
    {
@@ -26607,7 +26608,20 @@
     "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRoZSB0aHJlZSBNZXJrYWJhcyBhbmQgdGhlIEZpcnN0Ym9ybioqIiwgIkludG8gdGhlIG5ldyBhbmQgZW1wdHkgd29ybGQgY2FtZSB0aGUgbmV4dCBnZW5lcmF0aW9uIG9mIGJlaW5nOiB0aGUgKipBbmdlbHVzKiosIHRob3VzYW5kcyB1cG9uIHRob3VzYW5kcyBvZiBjZWxlc3RpYWwgYmVpbmdzLCB0aGUgcmFkaWFudCBjaGlsZHJlbiBvZiB0aGUgUHJpbW9yZGlhbHMnIGFnZSwgdGhlIGhvc3Qgb2YgaGVhdmVuLiAqKFRoZSBnb2RzIHRoZSB3b3JsZCB3b3JzaGlwcyB0b2RheSBhcmUgb2YgdGhlIEFuZ2VsdXMsIHRob3VnaCwgYXMgd2lsbCBiZSBzZWVuLCBvbmx5IGEgcmVtbmFudCBvZiB0aGVtLikqIiwgIlRoZSBBbmdlbHVzIGRpZCBub3Qgd2FsayB0aGUgeW91bmcgQXJnZW50dXM7IHRoZXkgKipzYWlsZWQgaXRzIHNraWVzKiosIGR3ZWxsaW5nIGluICoqdGhyZWUgTWVya2FiYXMqKiwgdmFzdCAqKmZseWluZyBjaXRpZXMqKiwgY2VsZXN0aWFsIHZlc3NlbHMgb2YgaW1wb3NzaWJsZSBiZWF1dHksIGVhY2ggYSBoZWF2ZW4gdW50byBpdHNlbGYsIGRyaWZ0aW5nIG92ZXIgdGhlIHVuZmluaXNoZWQgd29ybGQ6ICoqQXJ0aGVzaWEqKiwgKipLYW5vaWkqKiwgYW5kICoqTHVtaW5hKiouIEFuZCBmcm9tIHRoZSBNZXJrYWJhcyB0aGUgQW5nZWx1cyBkaWQgdGhlIGdyZWF0IHdvcmsgb2YgdGhlICoqU2Vjb25kIEVvbiwgdGhlIEVubGlnaHRlbmluZyoqOiB0aGV5ICoqdGVycmFmb3JtZWQgQXJnZW50dXMqKiwgc2hhcGluZyBpdHMgY29udGluZW50cywgcXVpY2tlbmluZyBpdHMgc2VhcywgZ3JlZW5pbmcgaXRzIGxhbmRzLCBhbmQgdGhleSAqKnNlZWRlZCBpdCB3aXRoIGxpZmUuKiogRnJvbSB0aGF0IGZpcnN0IHNlZWRpbmcgY2FtZSB0aGUgKipGaXJzdGJvcm4qKjogdGhlIGVsZGVyIHBlb3BsZXMgb2YgdGhlIHdvcmxkLCB0aGUgZ2lhbnRzIGNoaWVmIGFtb25nIHRoZW0sIHRoZSBmaXJzdCBsaWZlIHNoYXBlZCBhcyB0aGUgd29ybGQgaXRzZWxmIHdhcyBzaGFwZWQuIiwgIkZvciBhIGxvbmcgYWdlIHRoZSB0aHJlZSBNZXJrYWJhcyBzYWlsZWQgaW4gZ2xvcnksIGFuZCB0aGUgd29ybGQgYmxvb21lZCBiZW5lYXRoIHRoZW0uIiwgIioqVGhlIHdhciBvZiB0aGUgQW5nZWx1cyoqIiwgIkJ1dCB0aHJlZSBoZWF2ZW5zIGNhbm5vdCBzaGFyZSBvbmUgc2t5IGZvcmV2ZXIuIiwgIkVhY2ggTWVya2FiYSwgYWNyb3NzIHRoZSBsb25nIGFnZXMsIGJlY2FtZSBhIHdvcmxkIHVudG8gaXRzZWxmLCBhbmQgZWFjaCBncmV3IGl0cyBvd24gKip2aXNpb24sIGl0cyBvd24gaWRlb2xvZ3kqKiwgaXRzIG93biBjb252aWN0aW9uIGFib3V0IHdoYXQgQXJnZW50dXMgYW5kIGl0cyBsaWZlICpzaG91bGQgYmUqLiBEaWZmZXJlbmNlIGhhcmRlbmVkIGludG8gZGl2aXNpb247IGRpdmlzaW9uIGN1cmRsZWQgaW50byByaXZhbHJ5OyBhbmQgcml2YWxyeSwgYXQgbGFzdCwgYnJva2UgaW50byB0aGUgZmlyc3QgYW5kIGdyZWF0ZXN0IHdhciB0aGUgd29ybGQgaGFzIGV2ZXIga25vd246IHRoZSAqKldhciBvZiB0aGUgQW5nZWx1cy4qKiIsICJJdCB3YXMgYSB3YXIgb2YgKmdvZHMqLCBmb3VnaHQgaW4gdGhlIGhpZ2ggaGVhdmVucyB3aXRoIHBvd2VycyB0aGF0IHNjYXJyZWQgY3JlYXRpb24gaXRzZWxmLiBJdCB3YXMgc28gdmFzdCBhbmQgc28gdGVycmlibGUgdGhhdCB0aGUgYnJpZ2h0IGhvc3Qgb2YgdGhlIEFuZ2VsdXMsIHRob3VzYW5kcyBzdHJvbmcsIHdhcyBhbGwgYnV0IGNvbnN1bWVkLiAqKlRoZSBnb2RzIHRoZSB3b3JsZCBwcmF5cyB0byB0b2RheSBhcmUgYmFyZWx5IHRoZSBzdXJ2aXZvcnMgb2YgaXQqKjogYSByZW1uYW50LCBhIGhhbmRmdWwgb2YgdmljdG9ycyBhbmQgcmVmdWdlZXMsIHdhbGtpbmcgb3V0IG9mIGEgd2FyIHRoYXQga2lsbGVkIG5lYXJseSBhbGwgdGhlaXIga2luZC4iLCAiQW5kIHRoZSBkZWFkIHdlcmUgbm90IHNpbXBseSBnb25lLiAqKkV2ZXJ5IEFuZ2VsdXMgdGhhdCBmZWxsIGluIHRoZSB3YXIgYmVjYW1lIGEgc3Rhci4qKiBUaGlzIGlzIHdoeSB0aGUgbmlnaHQgc2t5IG9mIEFyZ2VudHVzIGJsYXplcyB3aXRoIHNvIG1hbnk6IGVhY2ggY29sZCBsaWdodCBvdmVyaGVhZCBpcyBhIGZhbGxlbiBnb2QsIGEgY2VsZXN0aWFsIHRoYXQgZGlkIG5vdCBzdXJ2aXZlIHRoZSBXYXIgb2YgdGhlIEFuZ2VsdXMsIGJ1cm5pbmcgb24gaW4gdGhlIGRhcmsgbG9uZyBhZnRlciBpdHMgZGVhdGguIFRvIGxvb2sgdXAgYXQgdGhlIHN0YXJzIGlzIHRvIGxvb2sgdXAgYXQgYSBncmF2ZXlhcmQgb2YgZ29kcywgYW5kIHRoZSBzdXJ2aXZpbmcgZ29kcywgd2hvIHJlbWVtYmVyLCBuZXZlciBxdWl0ZSBmb3JnZXQgaXQuICooVGhpcyBpcyBhbHNvIHdoeSB0aGUgZmFpdGhmdWwgb2YgdGhlIHN0YXJzIGFuZCB0aGUgZGFyaywgU2thaWEgYW5kIGhlciBraW4sIHRvdWNoIHNvbWV0aGluZyBzbyBvbGQgYW5kIHNvIHNvcnJvd2Z1bC4pKiIsICIqKlRoZSBmYWxsIG9mIEFydGhlc2lhLCBhbmQgdGhlIFN1cmdlKioiLCAiVGhlIHdhciBlbmRlZCB0aGUgd2F5IHN1Y2ggd2FycyBlbmQ6IHdpdGggYSBmYWxsIHRvbyBncmVhdCB0byBzdXJ2aXZlLiIsICJUaGUgKipncmVhdGVzdCBvZiB0aGUgdGhyZWUgTWVya2FiYXMgd2FzIEFydGhlc2lhKiosIHRoZSBsYXJnZXN0IGFuZCBtb3N0IGdsb3Jpb3VzIG9mIHRoZSBmbHlpbmcgY2l0aWVzLCBhIGhlYXZlbiBhYm92ZSBoZWF2ZW5zLiBBbmQgaW4gdGhlIHdhcidzIGZpbmFsIGNhdGFjbHlzbSwgKipBcnRoZXNpYSBmZWxsLioqIEFzIGl0IGZlbGwsIGl0cyAqKmNvcmUqKiwgdGhlIGNlbGVzdGlhbCBoZWFydCBvZiB0aGUgbWlnaHRpZXN0IGNpdHkgaW4gdGhlIHNreSwgKipkZXRvbmF0ZWQqKiwgaW4gYSBibGFzdCB0aGF0IHRoZSB3b3JsZCBoYWQgbm8gbmFtZSBmb3IgYmVjYXVzZSBub3RoaW5nIGxpa2UgaXQgaGFkIGV2ZXIgaGFwcGVuZWQuIiwgIlRoYXQgZGV0b25hdGlvbiB3YXMgdGhlICoqU3VyZ2UuKioiLCAiVGhlIFN1cmdlIHdhcyBhIHdhdmUgb2YgcmF3LCB1bmJvdW5kIGNyZWF0aXZlIHBvd2VyIHRoYXQgd2FzaGVkIG91dHdhcmQgb3ZlciB0aGUgd2hvbGUgb2YgQXJnZW50dXMgYW5kICoqd29rZSBtYWdpYyBpbiBldmVyeXRoaW5nKiosIGluIHRoZSBzdG9uZSBhbmQgdGhlIHNlYSwgaW4gdGhlIGJlYXN0cyBhbmQgdGhlIHBlb3BsZXMsIGluIHRoZSBhaXIgYW5kIHRoZSBibG9vZCBhbmQgdGhlIGJvbmVzIG9mIHRoZSB3b3JsZC4gQXJnZW50dXMsIHdoaWNoIGhhZCBtZXJlbHkgYmVlbiAqbWFkZSosIHdhcyBub3cgKmNoYXJnZWQqOiBhIHdvcmxkIHdoZXJlIG1hZ2ljIHJhbiB0aHJvdWdoIGFsbCB0aGluZ3MsIGJlY2F1c2UgdGhlIGhlYXJ0IG9mIGEgZGVhZCBoZWF2ZW4gaGFkIGJ1cnN0IG92ZXIgaXQgbGlrZSBhIHNlY29uZCwgc3RyYW5nZXIgZGF3bi4iLCAiVGh1cyBiZWdhbiB0aGUgKipGb3VydGggRW9uLCB0aGUgR3JlYXQgU3VyZ2UsIHRoZSBBZ2Ugb2YgTWFnZXMqKjogYW4gYWdlIG9mIHN0YWdnZXJpbmcgbWFnaWNhbCBwb3dlciBhbmQgc3RhZ2dlcmluZyBjYXRhc3Ryb3BoZSwgd2hlbiB0aGUgd29ybGQgcmVlbGVkIHdpdGggdGhlIG5ldyBmb3JjZSBsb29zZSBpbiBpdHMgdmVpbnMuIEFuZCB0aGF0IGFnZSB3b3VsZCBlbmQsIGluIGl0cyB0dXJuLCB3aGVuIGEga2luZyBvZiB0aGUgaXNsYW5kIG9mIEF0aGFzIHByaWVkIG9wZW4gYSBjcmFjayB0b3dhcmQgdGhlIGNhZ2VkIHJvb3Qgb2YgYWxsIHRoaW5ncywgYW5kIHRoZSAqKkVvbiBvZiBEYXJrbmVzcyoqIGJlZ2FuIChWb2x1bWUgVklJKS4iLCAiQXJ0aGVzaWEgd2FzIG5vdCB0aGUgb25seSBjaXR5IHRvIGZhbGwuICoqS2Fub2lpKiosIHRoZSBzZWNvbmQgTWVya2FiYSwgY2FtZSBkb3duIGluIHRoZSBzYW1lIGFnZSB1cG9uIGEgZmFyIGxhbmQsIGJ1dCB3aGVyZSBBcnRoZXNpYSdzIHdyZWNrIHdvdWxkIG9uZSBkYXkgY3JhZGxlIGEgY2l2aWxpemF0aW9uIChpbiB0aGUgbm9ydGggb2YgdGhlIGNvbnRpbmVudCBvZiAqKkthZGV1cyoqKSwgaXRzIGdyZWF0IHN0cnVjdHVyZXMgcmFpc2VkIGFnYWluIGludG8gbGl2aW5nIGhhbGxzLCBLYW5vaWkncyBmYWxsIG9ubHkgKipjb3JydXB0ZWQqKiBldmVyeXRoaW5nIGl0IHRvdWNoZWQsIHJvdHRpbmcgaXRzIHdob2xlIHJlZ2lvbiBpbnRvIHRoZSBkYXJrIGFuZCBkcmVhZGVkIGNvbnRpbmVudCBvZiAqKktvdGhtdXVyKiosIHdoaWNoIHRoZSB3b3JsZCBub3cgc2h1bnMuIEFuZCAqKkx1bWluYSoqLCB0aGUgdGhpcmQsICoqZGlkIG5vdCBmYWxsIGF0IGFsbCoqOiBpdCBmbG9hdHMgc3RpbGwsIGhpZ2ggYW5kIGhpZGRlbiwgd3JhcHBlZCBpbiBjbG91ZCBhbmQgc3Rvcm0gYW5kIGEgc3RlYWx0aC1hcnQgb2xkZXIgdGhhbiBhbnkgY3JhZnQgbm93IGtub3duLCBzY3JlZW5lZCBzbyB3aG9sbHkgdGhhdCBpdHMgb3duIHBlb3BsZSBoYXZlIG5ldmVyIGxlYXJuZWQgYSB3b3JsZCBleGlzdHMgb3V0c2lkZSB0aGVpciBmbHlpbmcgaG9tZSwgYW5kIGxpdmUgYXMgb3JkaW5hcnkgZm9sayB3aG8gYmVsaWV2ZSB0aGVpciBNZXJrYWJhIGlzIHRoZSB3aG9sZSBvZiBjcmVhdGlvbi4gKihGb3IgdGhlIGxhbmRzIHRoZXNlIHRocmVlIGJlY2FtZSwgYW5kIHRoZSBvbmUgdGhhdCBzdGlsbCBzYWlscyB0aGUgc2t5LCBzZWUgVm9sdW1lIFZJSSwgdGhlIENvbnRpbmVudHMgb2YgQXJnZW50dXMuKSoiXX0="
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Greater Gods",
+    "Eo, Law the Sun King, Skaia, Chaos, Mhavros"
+   ],
+   [
+    "Gods of the months",
+    "Ten, one for each month of the Charter calendar"
+   ],
+   [
+    "Most islanders",
+    "Practical polytheists"
+   ]
+  ],
   "source": "The Pantheon",
   "aliases": [],
   "related": [
@@ -29074,8 +29088,10 @@
   "summary": "Every people honors a patron of its own, or shares one, alongside the wider pantheon and the Concord.",
   "sections": [
    {
-    "title": "At a glance",
-    "paragraphs": [],
+    "title": "A patron for every people",
+    "paragraphs": [
+     "Every people honors a patron of its own, or shares one, alongside the wider pantheon and the Concord."
+    ],
     "table": {
      "headers": [
       "People",
@@ -29675,23 +29691,14 @@
   "summary": "Older and stranger than the Concord: Water, Fire, Earth, Sky, Life, and Death, prayed to directly by the native peoples.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Prayed to directly",
     "paragraphs": [
      "The natives of Kalvatar never bothered with the gods' masks. They pray to the Primordials directly, as Aspects, by their primal names in the deep places and their mundane names at the hearth."
     ]
    },
    {
-    "title": "At a glance",
-    "paragraphs": [
-     "The derivative Aspects, lesser children of the six, invoked by shamans for particular work:",
-     "Storm: Water and Sky.",
-     "Ash: Fire and Death.",
-     "Marsh: Water and Earth.",
-     "Spirit: Sky and Life.",
-     "Ice: Water and Death.",
-     "Magma: Fire and Earth.",
-     "\"You imperials pray to a man with a sword and call him War. We do not pray to War. War is just Fire that learned to walk.\" A southern elder."
-    ],
+    "title": "The six",
+    "paragraphs": [],
     "table": {
      "headers": [
       "Aspect",
@@ -29746,9 +29753,40 @@
      ],
      "caption": ""
     }
+   },
+   {
+    "title": "The derivative Aspects",
+    "paragraphs": [
+     "The lesser children of the six, invoked by shamans for particular work."
+    ],
+    "list": [
+     "**Storm:** Water and Sky.",
+     "**Ash:** Fire and Death.",
+     "**Marsh:** Water and Earth.",
+     "**Spirit:** Sky and Life.",
+     "**Ice:** Water and Death.",
+     "**Magma:** Fire and Earth."
+    ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "The six",
+    "Water, Fire, Earth, Sky, Life, Death"
+   ],
+   [
+    "Most revered",
+    "Water, the Drowning Mother"
+   ],
+   [
+    "Prayed to",
+    "Directly, by the native peoples"
+   ],
+   [
+    "Derivative Aspects",
+    "Storm, Ash, Marsh, Spirit, Ice, Magma"
+   ]
+  ],
   "source": "The Pantheon",
   "aliases": [],
   "related": [
@@ -29763,6 +29801,10 @@
   ],
   "translations": {
    "es": "complete"
+  },
+  "epigraph": {
+   "quote": "You imperials pray to a man with a sword and call him War. We do not pray to War. War is just Fire that learned to walk.",
+   "by": "A southern elder"
   }
  },
  {
@@ -36805,18 +36847,46 @@
   "summary": "Piracy with a creed: the sea belongs to no one. The Last Smile is gathering the remnants of Blackheart's armada into something like a pirate nation.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "A creed",
     "paragraphs": [
-     "The Free Tide is piracy with a creed: the sea belongs to no one.",
+     "The Free Tide is piracy with a creed: the sea belongs to no one."
+    ]
+   },
+   {
+    "title": "The Last Smile",
+    "paragraphs": [
      "The Last Smile, its pirate queen, whose flag is a pale grinning crescent on black, is gathering the remnants of Blackheart's armada into something like a pirate nation, and people follow her gladly.",
-     "Her flagship is said to be a Krysta-forged monster carrying a weapon called the Drowning Star that can erase a port. Some old sailors swear it is Blackheart's own Dread Sovereign, raised from the Maw, which is impossible, they admit, and keep swearing anyway.",
+     "Her flagship is said to be a Krysta-forged monster carrying a weapon called the Drowning Star that can erase a port. Some old sailors swear it is Blackheart's own Dread Sovereign, raised from the Maw, which is impossible, they admit, and keep swearing anyway."
+    ]
+   },
+   {
+    "title": "The rest of the Tide",
+    "paragraphs": [],
+    "list": [
      "Harrow Mane leads the wolf-pack crews too brutal even for the Last Smile.",
      "The Remnants of Blackheart are the crews who survived the Maw.",
      "Hollowkey is the greatest of the Pirate Freeholds, a drift-market where no Council flag flies."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Creed",
+    "The sea belongs to no one"
+   ],
+   [
+    "Queen",
+    "The Last Smile"
+   ],
+   [
+    "Flag",
+    "A pale grinning crescent on black"
+   ],
+   [
+    "Greatest Freehold",
+    "Hollowkey"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
@@ -38143,27 +38213,44 @@
   "summary": "Not a gang but a current: the smugglers' web that moves what the harbors won't. Find it by the turned hook and ask for Aunt Brine.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "A current, not a gang",
     "paragraphs": [
      "The Undertow is not a gang. It is a current: the smugglers' web that moves what the harbors won't. Everyone has a cousin who knows someone.",
-     "How to find it: look for the turned hook, a fishhook carved point-up, and ask for \"Aunt Brine.\"",
-     "The Code. Break it and you are cut loose:",
+     "How to find it: look for the turned hook, a fishhook carved point-up, and ask for \"Aunt Brine.\""
+    ]
+   },
+   {
+    "title": "The Code",
+    "paragraphs": [
+     "Break the Code and you are cut loose."
+    ],
+    "list": [
      "No business at a dawn fire.",
      "No paper.",
      "A struck deal holds.",
      "Nothing to the Inquisition.",
-     "Don't drown the harbor.",
-     "The cant:",
-     "Dark glass: unregistered Krysta.",
-     "Wet goods: cargo that came out of the sea.",
-     "The Bell: the law.",
-     "A long tide: prison.",
-     "Stone, ink, and brass rings: forged stamps, marques, and licenses.",
-     "Drowned Anchors: counterfeit coin.",
-     "Bright work: casting of the Third Circle or higher without a Writ.",
-     "Paying salt: a bribe.",
-     "Ghost-cargo: goods that were never aboard.",
-     "The outfits everyone has heard of:",
+     "Don't drown the harbor."
+    ]
+   },
+   {
+    "title": "The cant",
+    "paragraphs": [],
+    "list": [
+     "**Dark glass:** unregistered Krysta.",
+     "**Wet goods:** cargo that came out of the sea.",
+     "**The Bell:** the law.",
+     "**A long tide:** prison.",
+     "**Stone, ink, and brass rings:** forged stamps, marques, and licenses.",
+     "**Drowned Anchors:** counterfeit coin.",
+     "**Bright work:** casting of the Third Circle or higher without a Writ.",
+     "**Paying salt:** a bribe.",
+     "**Ghost-cargo:** goods that were never aboard."
+    ]
+   },
+   {
+    "title": "The outfits everyone has heard of",
+    "paragraphs": [],
+    "list": [
      "The Fogrunners of Black Harbor, under Wenna Hollis, \"the Bellmistress,\" who talk in bell-codes through the Murk.",
      "The Tollmen on the sea-road, under Brann Fessick, \"the Tollmaster.\"",
      "The Skein, the brokers of secrets.",
@@ -38176,7 +38263,12 @@
      "The Blackleaf Runners, under Lumai Okonja, \"Sister Smoke.\"",
      "The Fairweather Combine of Varan Port, under Mother Kess.",
      "The False Lights, the Crystalhaven wreckers, under Granny Ylva Skerrow. \"Not every kind coast is kind.\"",
-     "The Quiet Auction, the floating black market of the sea.",
+     "The Quiet Auction, the floating black market of the sea."
+    ]
+   },
+   {
+    "title": "What it costs",
+    "paragraphs": [
      "Glint, Krysta-dust snuff, costs 2 Tides a pinch. A forged stamp costs 50 Anchors, and a forged marque 300."
     ]
    },
@@ -38187,7 +38279,24 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "How to find it",
+    "The turned hook; ask for “Aunt Brine”"
+   ],
+   [
+    "The Code",
+    "No paper; a struck deal holds; nothing to the Inquisition"
+   ],
+   [
+    "Glint",
+    "2 Tides a pinch"
+   ],
+   [
+    "A forged marque",
+    "300 Anchors"
+   ]
+  ],
   "source": "Kalvatar Library · 175 EC",
   "aliases": [],
   "related": [
