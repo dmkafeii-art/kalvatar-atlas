@@ -64,7 +64,7 @@ node solo/server/tools/eval-narrators.mjs      # mock baseline, offline
 | --- | --- |
 | `server-lore-check` | allowlist, no GM material or sign of it, GM-secret runs against every decoded secret, EN/ES, starts, Castia, the catalog, calendar parity with `pack2.js` over two years |
 | `server-state-check` | schema, tampering (money, items, places, training, party, memory, refs), migrations, bells and watches, deterministic and even dice |
-| `server-api-check` | sign-in, invites, origin and body limits, idempotent creation, cross-user access, stale writes, replay, reused turn ids, concurrent turns, single reward, journal, export, reload on a fresh server, save limits, rate limit and daily quota |
+| `server-api-check` | sign-in, invites, origin and body limits, idempotent creation, cross-user access, stale writes, replay, reused turn ids, concurrent turns, single reward, journal, export, reload on a fresh server, save limits, minute rate limit and absence of a daily turn ceiling |
 | `server-narrator-check` | contract, a hostile model, a broken model, an unreachable model, prompt injection (EN/ES), prompt budgets, no GM secret in any prompt, the provider adapter on a fake network, the paid-call switches |
 | `server-budget-check` | kill switch, global and per-player ceilings, concurrent reservations, settle once, expired holds, a live-mode turn on a fake provider refused before any call when money is gone, telemetry, no key leaks |
 | `server-alpha-e2e-check` | the Alpha 01 loop in English and Spanish, typed and chosen actions, save and reload, no GM material in any response |
@@ -121,7 +121,7 @@ Response `200`:
 
 - Make a new `turnId` per player action and resend the same body to retry. A retry returns the stored answer with `replayed: true`; the same `turnId` with another body is `409 turn_id_reused`.
 - `409 stale_version` carries `currentVersion`; reload the save. `409 turn_in_progress` means another request holds the turn.
-- `429 rate_limited | daily_turns_exhausted | user_budget_exhausted | global_budget_exhausted`, `503 ai_disabled | narrator_*`, `502 narrator_invalid`: nothing changed, the dice for that version stay the same.
+- `429 rate_limited | user_budget_exhausted | global_budget_exhausted`, `503 ai_disabled | narrator_*`, `502 narrator_invalid`: nothing changed, the dice for that version stay the same.
 - `view.choices` holds up to five suggestions; `view.actions` lists every action the engine accepts now (`kind`: quest, talk, recruit, dismiss, look, wait, move, buy, rest, travel, recover), with `available`, `reason`, `price`, `days` and `check`. Build markets and the passage menu from it.
 - `view.npcs` lists only people the player has met. Render every string as text, never as HTML.
 - `clock.time` is codes, not words: use the Atlas's bells-and-watches terms in each language.
@@ -199,7 +199,7 @@ The rules segment (about 580 tokens for interpret, 740 for narrate) is identical
 
 **Controls**
 
-- Per player per minute (8) and per day (150 turns), for the mock too.
+- Per player per minute (8), for the mock too. No daily turn ceiling; daily, monthly and global monetary ceilings still apply. Existing `SOLO_USER_DAILY_TURNS` settings are ignored.
 - Explicit production profile `openai-pilot`: GPT-6.2 Sol interprets typed actions (USD 2 input / 10 output / 0.10 cached read / 2.50 cache write per million tokens); GPT-6.3 Astra narrates resolved actions (USD 8 / 40 / 0.40 / 10). Both use standard tier, low reasoning effort and combined caps of 800 interpretation / 1800 narration tokens. Choice and resolved-roll actions skip the interpreter. The server reserves each phase at its own price, including combined reasoning and retry allowance; if only one attempt fits, it reserves that without switching models. Missing cache-write telemetry and uncertain failures are estimated conservatively; D1 separately records model, phase and cost. The owner-approved global monthly cap is USD 20, ordinary per-player USD 3/day and USD 6/month; owner USD 3/day and USD 10/month; existing explicit individual overrides are unchanged. Mock default is still USD 0; no new secret, payment, migration or balance reset. Manual alternatives `openai-sol-pilot` (both phases Sol) and `openai-astra-pilot` (both phases Astra) are not automatic; retired mini is no longer a staging profile. Redeploying retains monthly spending and holds in the same D1 database. The app's estimated reservation is not a guarantee of the provider's invoice or prepaid balance; measure real latency and actual billed costs during playtesting.
 - Reservations are atomic in D1 (one statement checks all three ceilings and the kill switch); settlement happens once; a hold never settled expires after ten minutes and is charged in full.
 - A lease on the save stops two requests from spending on the same turn.
