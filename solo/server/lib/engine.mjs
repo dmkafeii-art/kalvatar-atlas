@@ -18,7 +18,7 @@ export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
 const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
-export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest']);
+export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
 const LOCAL_MOVE_MINUTES = 30; // draft: crossing between two districts of a city
 const GRAVEDAY = 6; // cycle index of Graveday: "never set sail on a Graveday" (calendar.json, cycle#/facts/3)
@@ -397,6 +397,16 @@ export function createEngine({ world, scenarios = [] }) {
     ? n.id===state.lodging.guestId && n.met && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
     : n.status === 'companion' || (n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
   const npcsHere = state => physicallyHere(state).filter(n=>!(state.history.sceneApart||[]).includes(n.id));
+  const personalCompanion = (state,n) => n?.met&&n.saveLocal&&(state.personalContacts||[]).some(c=>c.id===n.id&&c.stage==='met');
+  const partyPresence = state => state.party.companions.map(id=>({
+    id,name:state.npcs[id].name,present:npcsHere(state).some(n=>n.id===id),
+  }));
+  // Contacts have a second authoritative location record, which must move with their NPC.
+  function placeNpc(state,id,placeId,siteId){
+    Object.assign(state.npcs[id],{placeId,siteId:siteId??null});
+    const c=(state.personalContacts||[]).find(x=>x.id===id);
+    if(c)Object.assign(c,{placeId,siteId:siteId??null});
+  }
   function preserveRoutineEncounter(before,next,selected,addressed=null){
     if(JSON.stringify(before.location)!==JSON.stringify(next.location)||privateScene(before)!==privateScene(next))return;
     const target=selected?.npc&&['talk','quest','social','approach','lodging'].includes(selected.kind)?selected.npc:(!selected?addressed:null);
@@ -429,7 +439,7 @@ export function createEngine({ world, scenarios = [] }) {
     return {...r,town:world.entry(r.placeId)?.title,district:site?.name||site?.label||null,minutesLeft:r.expiresAt-state.time.elapsedMinutes,
       guest:r.guestId?state.npcs[r.guestId]?.name:null,invited:r.invitedId?state.npcs[r.invitedId]?.name:null};
   };
-  const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Interior de tu cuarto privado en la posada. Solo las personas invitadas están presentes.':'Inside your rented private inn room. Only invited people are present.'}:(()=>{const scene=livingScene(world,state,clockOf(state));return {...scene,present:scene.present.filter(entry=>npcsHere(state).some(n=>n.entry===entry))};})();
+  const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Interior de tu cuarto privado en la posada. Solo las personas invitadas están dentro. Los compañeros no invitados esperan afuera, sin abandonar el grupo.':'Inside your rented private inn room. Only invited people are inside. Uninvited companions wait outside, without leaving the party.'}:(()=>{const scene=livingScene(world,state,clockOf(state));return {...scene,present:scene.present.filter(entry=>npcsHere(state).some(n=>n.entry===entry))};})();
   function expireRoom(state){
     if(state.lodging&&!activeRoom(state))delete state.lodging;
   }
@@ -586,7 +596,14 @@ export function createEngine({ world, scenarios = [] }) {
     if(privateScene(state)){
       add({id:'look',kind:'look',label:{en:'Look around your room',es:'Observa tu cuarto'},minutes:2,outcome:{text:null,effects:[]}});
       add({id:'wait',kind:'wait',label:{en:'Wait a while',es:'Espera un rato'},minutes:60,outcome:{text:null,effects:[]}});
-      for(const n of npcsHere(state))add({id:'talk:'+n.id,kind:'talk',npc:n.id,label:{en:'Talk with '+n.name.en,es:'Habla con '+n.name.es},minutes:2,outcome:{text:null,effects:[]}});
+      for(const n of npcsHere(state)){
+        add({id:'talk:'+n.id,kind:'talk',npc:n.id,label:{en:'Talk with '+n.name.en,es:'Habla con '+n.name.es},minutes:2,outcome:{text:null,effects:[]}});
+        if(personalCompanion(state,n)&&n.status==='present'){
+          const full=state.party.companions.length>=LIMITS.companions;
+          add({id:'recruit:'+n.id,kind:'recruit',npc:n.id,minutes:2,label:{en:'Ask '+n.name.en+' to accompany you',es:'Pídele a '+n.name.es+' que te acompañe'},available:!full,reason:full?'party_full':null,outcome:{text:null,effects:[]}});
+        }
+        if(n.status==='companion')add({id:'dismiss:'+n.id,kind:'dismiss',npc:n.id,minutes:2,label:{en:'Part ways with '+n.name.en,es:'Sepárate de '+n.name.es},outcome:{text:null,effects:[{type:'dismiss',npc:n.id}]}});
+      }
       return list;
     }
     const scenario = scenarioOf(state);
@@ -649,6 +666,13 @@ export function createEngine({ world, scenarios = [] }) {
           keywords: ['join', 'travel with', 'recruit', 'come with', 'acompa', 'unete', 'viaja conmigo', n.name.en.toLowerCase().split(' ')[0]],
           available: !full && n.relationship.trust >= need, reason: full ? 'party_full' : n.relationship.trust < need ? 'not_enough_trust' : null,
           outcome: { text: null, effects: [{ type: 'recruit', npc: n.id }, { type: 'npc_memory', npc: n.id, text: 'Agreed to travel with the player.' }] } });
+      }
+      if(personalCompanion(state,n)&&n.status==='present'){
+        const full=state.party.companions.length>=LIMITS.companions;
+        add({id:'recruit:'+n.id,kind:'recruit',npc:n.id,minutes:2,
+          label:{en:'Ask '+n.name.en+' to accompany you',es:'Pídele a '+n.name.es+' que te acompañe'},
+          keywords:['join','come with','accompany','acompaña','acompañe',n.name.en.toLowerCase()],
+          available:!full,reason:full?'party_full':null,outcome:{text:null,effects:[]}});
       }
       if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 10, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
     }
@@ -743,7 +767,7 @@ export function createEngine({ world, scenarios = [] }) {
         }
         case 'move':
           s.location = { placeId: e.placeId, siteId: e.siteId ?? null };
-          for (const id of s.party.companions) { s.npcs[id].placeId = e.placeId; s.npcs[id].siteId = e.siteId ?? null; }
+          for (const id of s.party.companions) placeNpc(s,id,e.placeId,e.siteId);
           break;
         case 'health':
           s.health.current = e.set === 'max' ? s.health.max : e.set === 1 ? 1 : clamp(s.health.current + e.delta, 0, s.health.max);
@@ -780,10 +804,10 @@ export function createEngine({ world, scenarios = [] }) {
           break;
         }
         case 'meet': s.npcs[e.npc].met = true; break;
-        case 'recruit': s.npcs[e.npc].status = 'companion'; s.party.companions.push(e.npc); break;
+        case 'recruit': s.npcs[e.npc].status = 'companion'; delete s.npcs[e.npc].companionSeparated; s.party.companions.push(e.npc); placeNpc(s,e.npc,s.location.placeId,s.location.siteId); break;
         case 'dismiss':
           s.party.companions = s.party.companions.filter(id => id !== e.npc);
-          Object.assign(s.npcs[e.npc], { status: 'present', placeId: s.location.placeId, siteId: s.location.siteId });
+          s.npcs[e.npc].status='present'; placeNpc(s,e.npc,s.location.placeId,s.location.siteId);
           break;
         case 'flag': if (e.value) s.flags[e.flag] = true; else delete s.flags[e.flag]; break;
         case 'discover':
@@ -875,6 +899,7 @@ export function createEngine({ world, scenarios = [] }) {
       language: lang,
       personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
       localScene: roomScene(state),
+      companions:partyPresence(state).map(n=>({...n,name:textOf(n.name,lang)})),
       lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:privateScene(state),minutesLeft:roomView(state).minutesLeft,guest:state.lodging.guestId,invited:state.lodging.invitedId}:null,
       preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
@@ -992,7 +1017,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;}
       else if(r&&selected?.id.startsWith('lodging:return')){
         r.inside=true;r.guestId=selected.npc||null;r.invitedId=null;
-        if(r.guestId){const n=next.npcs[r.guestId];n.placeId=r.placeId;n.siteId=r.siteId;const c=(next.personalContacts||[]).find(x=>x.id===r.guestId);if(c){c.placeId=r.placeId;c.siteId=r.siteId;}}
+        if(r.guestId)placeNpc(next,r.guestId,r.placeId,r.siteId);
       }else if(r&&JSON.stringify(before.location)!==JSON.stringify(next.location)){r.inside=false;r.guestId=null;r.invitedId=null;}
     }
 
@@ -1130,6 +1155,7 @@ export function createEngine({ world, scenarios = [] }) {
         draft.history.sceneApart=[];draft.history.focus=null;draft.history.lastExchange=null;
       }
       if(chosen.kind==='part'){
+        if(personalCompanion(draft,draft.npcs[chosen.npc]))draft.npcs[chosen.npc].companionSeparated=true;
         draft.history.sceneApart=[...new Set([...(draft.history.sceneApart||[]),chosen.npc])];
         draft.history.focus=null;draft.history.lastExchange=null;
         if(draft.lodging?.guestId===chosen.npc)draft.lodging.guestId=null;
@@ -1212,6 +1238,11 @@ export function createEngine({ world, scenarios = [] }) {
         const togetherId=together&&activeRoom(state)?.invitedId?'lodging:return:'+activeRoom(state).invitedId:together&&ctx.conversation.focus?'lodging:invite:'+ctx.conversation.focus.id:null;
         const directRoom=roomRent?'lodging:rent':roomReturn?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
         const mentionOnly=activeRoom(state)&&/^(?:(?:i (?:already )?(?:have|rented|have rented|booked)|i've rented)|(?:ya )?(?:tengo|alquile|he alquilado|reserve)) (?:a |my |un |una |mi )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText.replace(/^["“«]+|["”»]+$/gu,''));
+        const companionText=roomText.match(/^(?:(?:i|i want to|quiero|yo)\s+)?(?:ask|invite|le pido a|invito a|pido a) (.+?) (?:to (?:come with me|accompany me|travel with me|join me)|que (?:me acompañe|me acompane|venga conmigo|viaje conmigo)|a acompañarme|a acompanarme)$/u);
+        const spokenInvite=roomText.match(/^(?:(.+?)[,!:]\s*)?(?:please |por favor,? )?(?:come with me|accompany me|travel with me|join me|let's go together|ven conmigo|acompaname|viaja conmigo|vamos juntos|vamos juntas)(?:,? por favor|,? please)?$/u);
+        const companionName=companionText?.[1]||spokenInvite?.[1]||(spokenInvite?folded(textOf(state.npcs[ctx.conversation.focus?.id]?.name,lang)):null);
+        const companionHits=companionName?npcsHere(state).filter(n=>[n.name.en,n.name.es,n.name.en.split(' ')[0],n.name.es.split(' ')[0]].some(n=>folded(n)===companionName)):[];
+        const companionChoice=companionHits.length===1?offered.find(a=>a.id==='recruit:'+companionHits[0].id&&a.available):null;
         const partId=separationTarget(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met||n.status==='companion'),state.history.focus,lang);
         const partAction=partId?offered.find(a=>a.available&&a.npc===partId&&['part','dismiss'].includes(a.kind)):null;
         const returnId=ctx.conversation.addressed?.id||ctx.conversation.visit?.id;
@@ -1234,6 +1265,9 @@ export function createEngine({ world, scenarios = [] }) {
         }else if(directMarket&&!(directMarket.kind==='change'&&/["“”«»?¿]/u.test(ctx.input.inCharacter))){
           selected=directMarket;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-market'};
+        }else if((companionText||spokenInvite)&&!ctx.input.outOfCharacter.length){
+          selected=companionChoice||null;
+          record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-companion-invite'};
         }else if(partAction&&!ctx.input.outOfCharacter.length){
           selected=partAction;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-separation'};
@@ -1278,6 +1312,13 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
 
+    // A contact invitation is a commitment; ordinary chat may not recruit by model guess.
+    if(!resume&&action.type==='free'&&selected?.kind==='recruit'&&personalCompanion(state,state.npcs[selected.npc])&&record.interpretation?.source!=='local-companion-invite'){
+      const name=selected.npc;
+      record.rejected.push({stage:'interpret',why:'personal companion requires explicit invitation'});
+      selected=offered.find(a=>a.available&&a.id==='talk:'+name)||null;
+      narratorCheck=null;
+    }
     // Never let a generic chat selection contradict an explicit present addressee.
     // Substantive non-dialogue actions and the inquiry safeguards remain authoritative.
     if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&ctx.conversation.addressed&&['talk','social'].includes(selected?.kind)&&selected.npc!==ctx.conversation.addressed.id){
@@ -1390,6 +1431,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!selected?.routinePlan&&(restoring||sceneChanged)){next.history.sceneApart=[];next.history.focus=null;next.history.lastExchange=null;}
     if(!selected?.routinePlan&&!oocOnly&&!restoring){
       if(['part','dismiss'].includes(selected?.kind)){
+        if(personalCompanion(next,next.npcs[selected.npc]))next.npcs[selected.npc].companionSeparated=true;
         next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),selected.npc])];
         next.history.focus=null;next.history.lastExchange=null;
         if(next.lodging?.guestId===selected.npc)next.lodging.guestId=null;
@@ -1410,6 +1452,7 @@ export function createEngine({ world, scenarios = [] }) {
     const routineNotes=restoring||oocOnly?[]:routineTransitions(state,next,selected,lang);
     if(selected?.routinePlan){if(selected.routinePlan.finalNpc)next.history.focus=selected.routinePlan.finalNpc;}
     else if(reunited)next.history.focus=reunited;
+    else if(sceneChanged&&next.party.companions.includes(state.history.focus)&&npcsHere(next).some(n=>n.id===state.history.focus)&&!selected?.npc&&!ctx.conversation.newAddressee)next.history.focus=state.history.focus;
     else if(selected?.npc&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     else if(ctx.conversation.visit&&selected&&npcsHere(next).some(n=>n.id===ctx.conversation.visit.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.visit.id;
     else if(ctx.conversation.addressed && !oocOnly && JSON.stringify(state.location)===JSON.stringify(next.location) && npcsHere(next).some(n=>n.id===ctx.conversation.addressed.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.addressed.id;
@@ -1433,9 +1476,10 @@ export function createEngine({ world, scenarios = [] }) {
     // A selected separation is final for this encounter; a new addressee is not the old focus.
     if((selected?.routinePlan?.finalNpc||ctx.conversation.newAddressee&&!selected?.routinePlan)&&!oocOnly){
       const target=selected?.routinePlan?.finalNpc||ctx.conversation.roleTarget;
-      narrateCtx.npcs=narrateCtx.npcs.filter(n=>n.id===target);
+      narrateCtx.npcs=narrateCtx.npcs.filter(n=>n.id===target||n.companion);
       narrateCtx.localScene={...narrateCtx.localScene,present:narrateCtx.localScene.present.filter(entry=>next.npcs[target]?.entry===entry)};
-      narrateCtx.conversation.focus=narrateCtx.npcs[0]?{id:narrateCtx.npcs[0].id,name:narrateCtx.npcs[0].name}:null;
+      const targetNpc=narrateCtx.npcs.find(n=>n.id===target);
+      narrateCtx.conversation.focus=targetNpc?{id:targetNpc.id,name:targetNpc.name}:null;
       narrateCtx.conversation.lastExchange=null;
       delete narrateCtx.conversation.previousWithFocus;
     }
@@ -1467,7 +1511,16 @@ export function createEngine({ world, scenarios = [] }) {
       delete nv.value.interlude;delete nv.value.aftermath;
     }
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
-    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest');
+    const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
+    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join');
+    const invitedContact=selected?.kind==='recruit'&&personalCompanion(next,next.npcs[selected.npc]);
+    if(!restoring&&!oocOnly&&!direction&&invitedContact&&next.npcs[selected.npc].status==='present'){
+      const accepted=joinRequests.length===1&&joinRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&checkEffect(next,{type:'recruit',npc:selected.npc},scenario);
+      if(accepted)applyEffects(next,[{type:'recruit',npc:selected.npc},{type:'npc_memory',npc:selected.npc,text:'Agreed to accompany the player.'}],turn,scenario,notes);
+      const name=textOf(next.npcs[selected.npc].name,lang);
+      const notice=accepted?(lang==='es'?name+' ahora te acompaña.':name+' is now accompanying you.'):(lang==='es'?name+' todavía no se ha unido a tu grupo.':name+' has not joined your party.');
+      nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
+    }else if(joinRequests.length)record.rejected.push({stage:'narrate',why:'companion join requires selected invitation and present met personal contact'});
     const r=activeRoom(next);
     if(!restoring&&!oocOnly&&r&&!r.inside&&selected?.id==='lodging:invite:'+selected?.npc&&guestRequests.length===1&&guestRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc&&eligibleRoomGuest(next,n)))r.invitedId=selected.npc;
     else if(guestRequests.length)record.rejected.push({stage:'narrate',why:'room guest requires explicit invitation and present known local NPC'});
@@ -1501,7 +1554,7 @@ export function createEngine({ world, scenarios = [] }) {
       const speakers = [...new Set((nv.value.speech||[]).map(s=>s.npc).filter(canFocus))];
       const spoken = canFocus(nv.value.speaker)?nv.value.speaker:speakers.length===1?speakers[0]:null;
       const addressed = selected?.routinePlan?selected.routinePlan.finalNpc:reunited || selected?.npc || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
-      next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : !moved && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
+      next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : (!moved||next.party.companions.includes(previous)) && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if (restoring||direction) next.history.lastExchange = null;
     else if (!oocOnly&&!direction&&!['part','dismiss'].includes(selected?.kind)) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.narration,360) };
@@ -1556,24 +1609,33 @@ export function createEngine({ world, scenarios = [] }) {
   function roomRepairCandidates(state) {
     const r=activeRoom(state);
     if(state.status!=='active'||state.pendingCheck||!r?.inside||r.guestId||state.location.placeId!==r.placeId||state.location.siteId!==r.siteId)return [];
-    return Object.values(state.npcs).filter(n=>eligibleRoomGuest(state,n)&&!(state.history.sceneApart||[]).includes(n.id)&&
+    return Object.values(state.npcs).filter(n=>eligibleRoomGuest(state,n)&&!n.companionSeparated&&!(state.history.sceneApart||[]).includes(n.id)&&
       ((n.status==='present'&&n.placeId===r.placeId&&n.siteId===r.siteId)||
        (n.status==='companion'&&state.party.companions.includes(n.id))))
       .map(({id,name})=>({id,name}));
   }
 
+  function companionRepairCandidates(state){
+    if(state.status!=='active'||state.pendingCheck||state.party.companions.length>=LIMITS.companions||privateScene(state)&&state.lodging.guestId)return [];
+    return Object.values(state.npcs).filter(n=>personalCompanion(state,n)&&!n.companionSeparated&&n.status==='present'&&n.placeId===state.location.placeId&&!(state.history.sceneApart||[]).includes(n.id)&&!state.party.companions.includes(n.id))
+      .map(({id,name})=>({id,name}));
+  }
   function repairRoomGuest(state,npcId) {
-    if(!roomRepairCandidates(state).some(n=>n.id===npcId))throw new TurnError('continuity_unavailable','No eligible room guest',409);
+    const joining=companionRepairCandidates(state).some(n=>n.id===npcId);
+    if(!joining&&!roomRepairCandidates(state).some(n=>n.id===npcId))throw new TurnError('continuity_unavailable','No eligible companion or room guest',409);
     const next=structuredClone(state), n=next.npcs[npcId],r=next.lodging,turn=next.history.turns+1,lang=next.language;
-    r.guestId=npcId;
-    r.invitedId=null;
+    if(joining){
+      n.status='companion';next.party.companions.push(npcId);
+      placeNpc(next,npcId,next.location.placeId,next.location.siteId);
+    }
+    if(privateScene(next)){r.guestId=npcId;r.invitedId=null;}
     next.history.focus=npcId;
     next.history.lastExchange=null;
-    const label={en:'Fix room continuity: '+n.name.en,es:'Corrige la continuidad del cuarto: '+n.name.es};
-    const fact={en:'Continuity corrected: '+n.name.en+' was already accompanying you and is here in your paid room. The earlier absence was an error. No time passes and no payment is made.',
+    const label=joining?{en:'Fix companion continuity: '+n.name.en,es:'Corrige la continuidad del acompañante: '+n.name.es}:{en:'Fix room continuity: '+n.name.en,es:'Corrige la continuidad del cuarto: '+n.name.es};
+    const fact=joining?{en:'Continuity corrected: '+n.name.en+' was already accompanying you and remains in your party. No time passes and no payment is made.',es:'Continuidad corregida: '+n.name.es+' ya te acompañaba y permanece en tu grupo. No pasa tiempo ni se realiza ningún pago.'}:{en:'Continuity corrected: '+n.name.en+' was already accompanying you and is here in your paid room. The earlier absence was an error. No time passes and no payment is made.',
       es:'Continuidad corregida: '+n.name.es+' ya te acompañaba y está aquí en tu cuarto pagado. La ausencia anterior fue un error. No pasa tiempo ni se realiza ningún pago.'};
     next.history.turns=turn;
-    next.history.outcomes=[...(next.history.outcomes||[]),{turn,placeId:r.placeId,siteId:r.siteId,text:fact}].slice(-LIMITS.outcomes);
+    next.history.outcomes=[...(next.history.outcomes||[]),{turn,placeId:next.location.placeId,siteId:next.location.siteId,text:fact}].slice(-LIMITS.outcomes);
     next.history.recent.push({turn,action:'continuity',summary:fact[lang].slice(0,200)});
     if(next.history.recent.length>LIMITS.recentTurns){
       const old=next.history.recent.shift();
@@ -1581,7 +1643,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     validateState(next,world);
     const choices=suggestedActions(affordances(next).filter(a=>a.available),[],npcId).map(a=>({id:a.id,label:textOf(a.label,lang)}));
-    return {state:next,response:{turn,language:lang,narration:fact[lang],speaker:null,speech:[],action:{id:'continuity:room-guest:'+npcId,kind:'continuity',label},check:null,delta:summarizeDelta(state,next),choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:'alpha-continuity-repair',rejected:[],calls:[],dice:[]},checkpoint:null};
+    return {state:next,response:{turn,language:lang,narration:fact[lang],speaker:null,speech:[],action:{id:'continuity:'+(joining?'companion:':'room-guest:')+npcId,kind:'continuity',label},check:null,delta:summarizeDelta(state,next),choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:'alpha-continuity-repair',rejected:[],calls:[],dice:[]},checkpoint:null};
   }
 
   // What the player's screen may show: no unmet strangers, the clock worked out, the suggested choices and the
@@ -1601,6 +1663,8 @@ export function createEngine({ world, scenarios = [] }) {
       localScene: roomScene(state),
       lodging: roomView(state),
       roomRepairCandidates:roomRepairCandidates(state),
+      companionRepairCandidates:companionRepairCandidates(state),
+      companionPresence:partyPresence(state),
       personalConnections:(state.personalContacts||[]).map(c=>({...c,placeName:world.entry(c.placeId)?.title,siteName:c.stage==='unsearched'||!c.siteId?null:(world.siteOf(c.placeId,c.siteId)?.name||world.siteOf(c.placeId,c.siteId)?.label)})),
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
       localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&hasLocalRoutine(state,n))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
@@ -1614,6 +1678,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   return { world, startable, createState, affordances, playTurn, playerView, repairRoomGuest, contextFor, scenarioOf };
 }
+
 
 
 

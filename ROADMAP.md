@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (owner report 19 Dec; CI pending):** persistent met personal companions, explicit accepted invitations, same-city attested legacy repair, room presence and travel/focus regressions. Branch `nova/solo-companion-continuity`.
+
 - **Implemented in review branch — Nova (owner approved 19 Dec; CI pending):** owner-only DM narrative QA lab with bounded fictional scenarios, model comparison under existing budgets and immersive, non-graphic transitions; no real character, quest, GM secret, or save effects. Branch `nova/solo-dm-lab`.
 
 - **Implemented in review branch — Nova (owner approved 19 Dec; CI pending):** private browser-first character PDF import, review and adaptation to Solo rules; existing profile import, bounded reviewed GM notes, no automatic grants or extra AI requests. Branch `nova/solo-pdf-character-import`.
