@@ -3408,6 +3408,76 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Three years now, and I’ve never seen Albion Tempest wait in a line in Goldwind. The line moves for him, and nobody in it can tell you why.",
+      "es": "Ya van tres años y nunca he visto a Albion Tempestad hacer fila en Ventoro. La fila se mueve para él, y nadie en ella sabe decir por qué."
+     },
+     "teller": {
+      "en": "a clerk of the customs house",
+      "es": "un escribiente de la aduana"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Whatever the First Mate comes in for, it’s in stock, and somebody has already paid for it. He leaves the price on the counter anyway.",
+      "es": "Lo que sea que venga a buscar el primer oficial, hay en existencia, y alguien ya lo pagó. Él deja el precio sobre el mostrador de todos modos."
+     },
+     "teller": {
+      "en": "a chandler of the Lower Harbor",
+      "es": "un vendedor de pertrechos del Puerto Bajo"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/4/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Contracts come into the Lodge with his name already written on them: easy work in Goldwind itself, paid like a bounty from the Maw. The Desk sends them on and says nothing.",
+      "es": "A la Logia le llegan contratos con su nombre ya escrito: trabajo fácil en el mismo Ventoro, pagado como una recompensa de las Fauces. El Mostrador se los pasa y no dice nada."
+     },
+     "teller": {
+      "en": "a clerk of the Hunters’ Desk",
+      "es": "un escribiente del Mostrador de los Cazadores"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/4/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Galas, gifts, a case of wine nobody ordered: Albion Tempest gets more sent to him than the Admiralty does. He answers none of it, and it keeps coming.",
+      "es": "Galas, regalos, una caja de vino que nadie pidió: a Albion Tempestad le mandan más cosas que al Almirantazgo. No contesta nada, y sigue llegando."
+     },
+     "teller": {
+      "en": "a footman of a great house",
+      "es": "un lacayo de una gran casa"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/4/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Any time the Crimson Tide is out more than three months, there are roses waiting at her berth when she comes in. Nobody has ever seen who brings them.",
+      "es": "Cada vez que la Marea Carmesí pasa más de tres meses en altamar, la esperan rosas en su muelle cuando vuelve. Nadie ha visto nunca quién las trae."
+     },
+     "teller": {
+      "en": "a Crimson Tide deck-hand",
+      "es": "un marinero de cubierta de la Marea Carmesí"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/4/paragraphs/6"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Johann Faust has been seen in a Greyhaven tavern with a man who wears the Last Psalm's badge. Nobody knows which side he means to take.",
       "es": "A Johann Faust lo vieron en una taberna de Puerto Gris con un hombre que lleva la insignia del Último Salmo. Nadie sabe de qué lado piensa ponerse."
      },
@@ -15964,6 +16034,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Hostess knows when the Crimson Tide is due in before the harbormaster does. She owns no share in her.",
+      "es": "La Anfitriona sabe cuándo llega la Marea Carmesí antes que el capitán del puerto. No tiene ni una parte en ese barco."
+     },
+     "teller": {
+      "en": "a boatman of the Sovereign Harbor",
+      "es": "un barquero del Puerto Soberano"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/8"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "She asked me one question at the door. I answered it, and I have been paying for the answer ever since.",
       "es": "Me hizo una sola pregunta en la puerta. Se la contesté, y desde entonces estoy pagando la respuesta."
      },
@@ -27614,7 +27698,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 629,
+   "rumors": 634,
    "hooks": 186
   },
   "northern-frontier": {
@@ -27627,7 +27711,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 357,
+   "rumors": 358,
    "hooks": 140,
    "sea": 1,
    "contracts": 5,
