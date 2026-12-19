@@ -10366,8 +10366,8 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "Hunters buy irons at the Crucible in Ironfort, up to two a year at 10 Orsals each, or earn them on important contracts.",
-    "es": "Los Cazadores compran hierros en el Crisol de Fuerte de Hierro, hasta dos por año a 10 Orsales cada uno, o se los ganan en contratos importantes."
+    "en": "A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Orsals each.",
+    "es": "Un Cazador puede comprar hasta dos por año en el Crisol de Fuerte de Hierro, a 10 Orsales cada uno."
    },
    "bits": [
     [
@@ -10375,14 +10375,14 @@
      10000
     ]
    ],
-   "ref": "iron#/sections/0/paragraphs/4"
+   "ref": "iron#/sections/1/list/0"
   },
   {
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "In the Undertow an iron fetches 150 to 300 Anchors in that last season.",
-    "es": "En la Resaca un hierro vale de 150 a 300 Anclas en esa última temporada."
+    "en": "In the Undertow an iron fetches 150 to 300 Anchors in the last season before the Trials.",
+    "es": "En la Resaca un hierro vale de 150 a 300 Anclas en la última temporada antes de las Pruebas."
    },
    "bits": [
     [
@@ -10390,7 +10390,7 @@
      30000
     ]
    ],
-   "ref": "iron#/sections/0/paragraphs/7"
+   "ref": "iron#/sections/1/list/2"
   },
   {
    "entry": "house-alastor",
@@ -21675,8 +21675,8 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "Hunters buy irons at the Crucible in Ironfort, up to two a year at 10 Orsals each, or earn them on important contracts.",
-    "es": "Los Cazadores compran hierros en el Crisol de Fuerte de Hierro, hasta dos por año a 10 Orsales cada uno, o se los ganan en contratos importantes."
+    "en": "A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Orsals each.",
+    "es": "Un Cazador puede comprar hasta dos por año en el Crisol de Fuerte de Hierro, a 10 Orsales cada uno."
    },
    "bits": [
     [
@@ -21684,7 +21684,7 @@
      10000
     ]
    ],
-   "ref": "iron#/sections/0/paragraphs/4",
+   "ref": "iron#/sections/1/list/0",
    "period": "year"
   },
   {
