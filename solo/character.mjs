@@ -56,6 +56,7 @@ export function normalizeAdventure(input){
 }
 // Profession grants its fixed training; the player may choose enough additional
 // skills to make four total. No duplicated or client-supplied derived bonuses.
+export const MAX_SHEET_REFERENCE=2400;
 export const MAX_TRAINED_SKILLS=4;
 export const TRAINING_BONUS=2;
 export function electiveTraining(profession,input=[]){
@@ -76,7 +77,20 @@ export function createCharacter(input){
   const sex=input.sex??'unspecified',orientation=input.orientation??'unspecified';
   if(!Object.hasOwn(SEXES,sex)||!Object.hasOwn(ORIENTATIONS,orientation))throw new TypeError('Invalid identity selection');
   const attributes=validateAttributes(input.attributes),electiveSkills=electiveTraining(input.profession,input.electiveSkills??[]);
-  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(input.adventure!=null?{adventure:normalizeAdventure(input.adventure)}:{}),...(electiveSkills.length?{electiveSkills}:{}),trained:[...PROFESSIONS[input.profession].trained,...electiveSkills]};
+  const sheetReference=clean(input.sheetReference===undefined?'':input.sheetReference,MAX_SHEET_REFERENCE).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'');
+  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(input.adventure!=null?{adventure:normalizeAdventure(input.adventure)}:{}),...(sheetReference?{sheetReference}:{}),...(electiveSkills.length?{electiveSkills}:{}),trained:[...PROFESSIONS[input.profession].trained,...electiveSkills]};
+}
+// A reviewed source sheet is only private narrative reference, never a rules or inventory source.
+export function sheetRecall(reference,query='',max=650){
+ if(typeof reference!=='string'||!reference.trim())return '';
+ const tokenize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]{4,}/g)||[];
+ const terms=new Set(tokenize(query)),stop=new Set(['what','with','that','from','this','have','como','para','tengo','puedo','quiero','sobre','personaje','character']);
+ for(const t of stop)terms.delete(t);
+ const lines=reference.slice(0,MAX_SHEET_REFERENCE).split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const ranked=lines.map((text,index)=>({text,index,score:tokenize(text).filter(x=>terms.has(x)).length})).sort((a,b)=>b.score-a.score||a.index-b.index);
+ const selected=[];let length=0;
+ for(const row of ranked){const room=max-length-(selected.length?1:0);if(room<40)break;const part=row.text.slice(0,room);selected.push({...row,text:part});length+=part.length+(selected.length>1?1:0)}
+ return selected.map(x=>x.text).join('\n').slice(0,max);
 }
 export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD20}={}){
   if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');

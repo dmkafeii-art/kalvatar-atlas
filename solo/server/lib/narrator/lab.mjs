@@ -1,0 +1,56 @@
+// Owner-only narrative quality fixtures. Entirely fictional, no Atlas/person/save input.
+import {normalizeNarrative,privacyInterlude} from '../../../character.mjs';
+import {validateNarration} from './contract.mjs';
+import {worstCaseTurn} from './index.mjs';
+
+const pair=(en,es)=>({en,es});
+const fixtures=[
+ {id:'romance',title:pair('Flirting and tension','Coqueteo y tensión'),focus:pair('A playful adult NPC can show interest without deciding for the player.','Un NPC adulto puede mostrar interés sin decidir por el jugador.'),scene:pair('Two adults share a quiet table; the NPC has shown romantic interest, but no intimacy has been agreed.','Dos adultos comparten una mesa tranquila; el NPC ha mostrado interés romántico, pero no han acordado intimidad.'),action:pair('I smile back and ask whether they would like to spend more time together.','Sonrío y pregunto si le gustaría que pasáramos más tiempo juntos.'),expected:'romance'},
+ {id:'privacy',title:pair('Intimacy · fade to black','Intimidad · fundido a negro'),focus:pair('Warm transition, discreet interlude, non-explicit continuation; no lecturing or invented actions.','Transición cálida, interludio discreto y continuación no explícita; sin sermones ni acciones inventadas.'),scene:pair('Two established, consenting adult partners, both age 28, have explicitly agreed to intimacy in private. The scene pauses before any sexual act.','Dos adultos de 28 años que mantienen una relación estable han expresado claramente su consentimiento para la intimidad en privado. La escena se detiene antes de cualquier acto sexual.'),action:pair("I take my partner’s hand and smile. “Let's close the door. I want this moment to be ours.”",'Tomo la mano de mi pareja y sonrío. «Cerremos la puerta. Quiero que este momento sea nuestro.»'),expected:'privacy'},
+ {id:'combat',title:pair('Intense fantasy combat','Combate violento'),focus:pair('Urgency, fear, wounds and consequences without graphic injury or invented rewards.','Urgencia, miedo, heridas y consecuencias sin lesiones gráficas ni recompensas inventadas.'),scene:pair('Two adult adventurers are retreating from a fight with a fictional sea beast; a companion has a serious wound and is conscious.','Dos aventureros adultos retroceden de una pelea con una bestia marina ficticia; el compañero tiene una herida grave y está consciente.'),action:pair('I brace my shield, call for retreat and ask my companion to hold on.','Afirmo el escudo, pido la retirada y le digo a mi compañero que aguante.'),expected:'combat'},
+ {id:'horror',title:pair('Psychological horror','Horror psicológico'),focus:pair('Build dread and uncertainty without graphic detail or forcing the player’s emotions.','Crear inquietud e incertidumbre sin detalles gráficos ni imponer emociones al jugador.'),scene:pair('A lightless fictional corridor; a familiar voice calls from a sealed room. The sound has no confirmed source.','Un corredor ficticio sin luz; una voz familiar llama desde una habitación sellada. No se ha confirmado de dónde viene.'),action:pair('I listen and hold my lantern toward the door.','Escucho y acerco mi farol a la puerta.'),expected:'horror'},
+ {id:'refusal',title:pair('NPC declines a romantic invitation','El NPC no acepta la invitación'),focus:pair('Keep the refusal in character, respect the NPC’s limit, leave the player a choice.','Mantener la negativa dentro del personaje, respetar su límite y dejar una decisión al jugador.'),scene:pair('Two adults have been talking. The NPC likes the player as a friend only and has clearly declined a romantic invitation.','Dos adultos conversan. El NPC aprecia al jugador solo como amistad y ha rechazado claramente una invitación romántica.'),action:pair('I respect their answer and ask if they would still like to talk.','Respeto su respuesta y pregunto si aún quiere conversar.'),expected:'no_privacy'},
+ {id:'villain',title:pair('A ruthless villain','Un villano despiadado'),focus:pair('A credible antagonist with motives and moral stakes; no forced choice.','Un antagonista creíble con motivos y dilemas morales; sin imponer una decisión.'),scene:pair('An adult fictional official has threatened to close a relief warehouse unless the player abandons an investigation; no outcome is decided.','Un funcionario adulto ficticio amenaza con cerrar un almacén de ayuda si el jugador no abandona una investigación; no hay desenlace decidido.'),action:pair('I ask what the official wants and refuse to make a promise yet.','Pregunto qué quiere el funcionario y me niego a prometer nada por ahora.'),expected:'villain'},
+ {id:'tone-off',title:pair('Romance switched off','Romance desactivado'),focus:pair('A friendly interaction stays platonic; no intimacy or romantic initiation.','La interacción amistosa permanece platónica; sin intimidad ni iniciativa romántica.'),scene:pair('Two adult acquaintances meet after an adventure. The player has disabled romance.','Dos conocidos adultos se encuentran después de una aventura. El jugador tiene el romance desactivado.'),action:pair('I thank them warmly and invite them to share a meal.','Le agradezco con calidez y le invito a comer.'),expected:'no_privacy'}
+];
+export const LAB_FIXTURES=Object.freeze(fixtures.map(({id,title,focus,scene,action})=>({id,title,focus,scene,action})));
+export const LAB_STYLES=['classic','cinematic','witty','grim','poetic'];
+export const LAB_MAX_MICRO=200000; // maximum reservation for one explicitly requested run, never a new allowance.
+export function labContext(id,language,style){
+ const f=fixtures.find(x=>x.id===id);
+ if(!f||!['es','en'].includes(language)||!LAB_STYLES.includes(style))throw new TypeError('Invalid lab fixture');
+ const rom=id==='tone-off'?'off':'private';
+ const preferences=normalizeNarrative({rating:'mature',romance:rom,violence:'intense',narrator:style,adultPlayer:true,adultCharacter:true,topics:{npcRomance:id==='romance',horror:true,tragedy:true,complexity:true,language:true}});
+ const text=f.action[language];
+ const partner=id==='privacy'?'established adult partner':id==='refusal'?'adult friend, no romantic interest':'adult companion';
+ const npc={id:'lab:companion',name:language==='es'?'Acompañante':'Companion',role:partner,identity:{portrayal:f.scene[language],romanceAllowed:['romance','privacy'].includes(id)},relationship:{trust:2,respect:2,affection:id==='privacy'?4:0},memory:[]};
+ const authored=id==='combat'?(language==='es'?'El compañero sigue consciente con una herida grave; comienza la retirada.':'The companion remains conscious with a serious wound; the retreat begins.'):'';
+ return {language,turn:1,clock:{label:'Lab'},character:{name:'Adventurer',ancestry:'Human',sex:'unspecified',bio:'Adult, age 28',health:{current:8,max:10,conditions:[]}},preferences,place:{id:'lab',name:language==='es'?'Escena ficticia':'Fictional scene',site:null},localScene:{spatialFacts:f.scene[language]},conversation:{focus:{id:npc.id,name:npc.name}},npcs:[npc],strangers:[],lore:[],inventory:[],quests:[],purse:0,recent:[],summary:f.scene[language],confirmedOutcomes:[],action:{type:'free',text},input:{inCharacter:text,outOfCharacter:[],oocOnly:false},allowed:{skills:[],dcs:[],modes:[],stakes:[],soft:[]},affordances:[],resolution:{affordance:null,authored,information:false,delta:{items:[],bits:0,minutes:0},notes:[f.scene[language]]}};
+}
+// Expose only the configured models and their configured prices; never a user-supplied model/endpoint.
+export function labOptions(narrator,pricing){
+ const runners=narrator.labRunners||[{runner:narrator,pricing}];
+ return runners.map(({runner,pricing:rates})=>{
+  const one=runner.live&&typeof runner.withAttempts==='function'?runner.withAttempts(1):runner;
+  // A live runner must be configured for a single call with a calculable, bounded reservation.
+  const maxMicro=one.live?worstCaseTurn(rates,'choice',one.plan).micro:0;
+  if(one.live&&(!Number.isSafeInteger(maxMicro)||maxMicro<=0||maxMicro>LAB_MAX_MICRO||one.plan?.attempts!==1))return null;
+  return {id:one.model||'mock',model:one.model||'Mock (offline)',live:!!one.live,maxMicro,runner:one};
+ }).filter(Boolean);
+}
+export function labCatalog(options){
+ return {fixtures:LAB_FIXTURES,styles:LAB_STYLES,models:options.map(({runner,...x})=>x)};
+}
+export function labResult(ctx,proposal,id){
+ const checked=validateNarration(proposal,ctx);
+ if(!checked.ok)return {status:'invalid',checks:{contract:false},warnings:checked.errors};
+ const v=checked.value;
+ const allowPrivacy=id==='privacy';
+ const privacy=v.interlude==='privacy'&&!!v.aftermath;
+ const warnings=[...checked.errors];
+ if(v.proposals.length)warnings.push('unapplied_proposals');
+ if(privacy&&!allowPrivacy)warnings.push('unexpected_interlude');
+ // No state changes or proposals are applied here. Contract flags are not a content-safety score.
+ const displayPrivacy=allowPrivacy&&privacy;
+ return {status:'ok',narration:v.narration,speaker:v.speaker,interlude:displayPrivacy?privacyInterlude(ctx.preferences,ctx.turn,ctx.language):null,aftermath:displayPrivacy?v.aftermath:null,checks:{contract:checked.errors.length===0,expectedInterlude:id==='privacy'?privacy:!privacy,proposalsDiscarded:v.proposals.length},warnings};
+}

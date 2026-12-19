@@ -119,6 +119,10 @@ export function createMockNarrator() {
         if(ctx.npcs.some(n=>n.id===npcId))speech=[{index:[...narration.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)].length-1,npc:npcId}];
       }
       const proposals = [];
+      if(a?.id.startsWith('recruit:local:contact:')&&a.npc){
+        narration=ctx.language==='es'?'«Claro, voy contigo.»':'“Of course, I’ll come with you.”';
+        proposals.push({type:'companion_join',npc:a.npc});speech=[{index:0,npc:a.npc}];
+      }
       if(a?.id.startsWith('lodging:invite:')&&a.npc){
         narration=ctx.language==='es'?'«Sí, podemos conversar allí en privado.»':'“Yes, we can talk there in private.”';
         proposals.push({type:'room_guest',npc:a.npc});
@@ -150,3 +154,4 @@ export function createMockNarrator() {
     },
   };
 }
+

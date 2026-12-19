@@ -48,6 +48,7 @@ export function createNarrator(env = {}, { fetchImpl } = {}) {
   function combine(i,n){
     return {
       id: `${i.id}→${n.id}`, model:n.model, interpretModel:i.model, live:true,
+      labRunners:[{runner:i,pricing:cfg.interpretPricing},{runner:n,pricing:cfg.pricing}],
       plan:{attempts:n.plan.attempts,flexible:Boolean(i.plan.flexible&&n.plan.flexible),
         phases:{interpret:{...i.plan,pricing:cfg.interpretPricing},narrate:{...n.plan,pricing:cfg.pricing}}},
       withAttempts:count=>combine(i.withAttempts(count),n.withAttempts(count)),

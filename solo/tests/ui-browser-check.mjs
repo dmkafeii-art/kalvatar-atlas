@@ -15,6 +15,18 @@ function check(x,msg){assert.ok(x,msg);assertions++}
 async function until(fn,msg,ms=25000){const end=Date.now()+ms;do{try{const r=await fn();if(r)return r}catch{}await delay(150)}while(Date.now()<end);throw Error('Timeout: '+msg)}
 async function rpc(method,params={}){const id=++seq;return new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{outstanding.delete(id);reject(Error('CDP timeout: '+method))},15000);outstanding.set(id,{resolve:v=>{clearTimeout(timeout);resolve(v)},reject:e=>{clearTimeout(timeout);reject(e)}});ws.send(JSON.stringify({id,method,params}))})}
 async function ev(expression){const r=await rpc('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
+// Actual text PDF (no network, no fixture file or external dependency).
+function sheetFixture(lines){
+ const stream='BT /F1 12 Tf 15 TL 50 740 Td '+lines.map((line,i)=>(i?'T* ':'')+'('+line+') Tj').join(' ')+' ET';
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream'];
+ let pdf='%PDF-1.4\n',offsets=[0];for(let i=0;i<objects.length;i++){offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+objects[i]+'\nendobj\n'}
+ const xref=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return pdf;
+}
+async function uploadSheet(mode,lines){
+ const pdf=sheetFixture(lines);
+ await ev(`(()=>{const dt=new DataTransfer();dt.items.add(new File([${JSON.stringify(pdf)}],'fixture.pdf',{type:'application/pdf'}));const input=document.getElementById('${mode}SheetFile');input.files=dt.files;input.dispatchEvent(new Event('change'));return true})()`);
+ await waitVisible(mode+'SheetResult');
+}
 async function click(sel){await ev(`(()=>{const b=document.querySelector(${JSON.stringify(sel)});if(!b||b.disabled)throw Error('Missing/disabled '+${JSON.stringify(sel)});b.click();return true})()`)}
 async function waitVisible(id){await until(()=>ev(`!!document.getElementById('${id}')&&!document.getElementById('${id}').hidden`),id)}
 async function waitIdle(){await until(()=>ev("!document.querySelector('#home').disabled && document.querySelector('#pending').hidden"),'turn committed')}
@@ -29,7 +41,17 @@ try{
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&outstanding.has(m.id)){const p=outstanding.get(m.id);outstanding.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text)});
  await rpc('Runtime.enable');await rpc('Page.enable');await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await rpc('Page.navigate',{url:base+'/'});
  await waitVisible('library');check(await ev("document.querySelector('#notice').textContent.includes('Mock')||document.querySelector('#notice').textContent.includes('simulado')"),'mock only');
- if(await ev("document.documentElement.lang==='es'"))await click('#lang');await click('#newGame');await waitVisible('creation');
+ if(await ev("document.documentElement.lang==='es'"))await click('#lang');
+ await click('#adminOpen');await waitVisible('admin');await click('#dmLab summary');await click('[data-lab-scenario=privacy]');await click('[data-lab-run=mock]');
+ await until(()=>ev("!!document.querySelector('#labBody .lab-narration')"),'offline lab result');
+ check(await ev("document.querySelector('#labBody').textContent.includes('Intimacy') && document.querySelector('#labBody').textContent.includes('not an AI response')"),'lab fixture and mock clearly labelled');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'DM lab fits mobile viewport');
+ await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='Laboratorio del DM'"),'Spanish lab');await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='DM Testing Lab'"),'English lab');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await click('#home');await waitVisible('library');await click('#newGame');await waitVisible('creation');
+ await uploadSheet('create',['Character Name: UI Smoke','Backstory: An apprentice sailor','Equipment: Old silver dagger']);
+ check(await ev("document.querySelector('#name').value==='' && !!document.querySelector('#createSheetResult input[value=name]')"),'local PDF extracts draft without changing character');
+ await click('#createSheetResult button.primary');
+ check(await ev("document.querySelector('#name').value==='UI Smoke' && document.querySelector('#bio').value==='An apprentice sailor' && document.querySelector('#createSheetReference').value.includes('Old silver dagger')"),'reviewed PDF fields applied');
  await ev("document.querySelector('#name').value='UI Smoke';const p=document.querySelector('#people');p.value='humans';p.dispatchEvent(new Event('change'));true");
  await ev("for(const skill of ['persuasion','deception']){const n=document.querySelector('#createSkills input[value='+skill+']');n.click()}true");
  check(await ev("document.querySelectorAll('#createSkills input:checked').length===2 && document.querySelector('#createSkills input[value=insight]').disabled"),'training picker capped at four total');
@@ -132,6 +154,12 @@ try{
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'director fits mobile viewport');
  await click('#directorSend');await waitIdle();
  check(await ev("!document.querySelector('#directorPanel').open && document.querySelector('#story').textContent.includes('Footsteps pause nearby') && document.querySelector('#directorText').value===''"),'director advances scene and collapses after commit');
+ check(await ev("!document.querySelector('#continuityOpen').hidden && !document.querySelector('#continuityOpen').disabled"),'companion correction available outside room');
+ await click('#continuityOpen');await ev("document.querySelector('#continuityNpc').value='local:contact:1';true");await click('#continuityConfirm');await waitIdle();
+ check(await ev("document.querySelector('#party').textContent.includes('Iven Browser') && document.querySelector('#party').textContent.includes('With you')"),'restored contact shown as persistent companion');
+ await click('#lang');await until(()=>ev("document.documentElement.lang==='es' && !document.querySelector('#lang').disabled"),'companion UI Spanish');
+ check(await ev("document.querySelector('#party').textContent.includes('Contigo') && document.documentElement.scrollWidth<=innerWidth+1"),'companion status localized and fits mobile');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
  check(errors.length===0,'no JS exceptions: '+errors.join('; '));console.log(assertions+' browser assertions passed');
 }finally{if(ws)ws.close();if(chrome){chrome.kill();await delay(300)}try{rmSync(profile,{recursive:true,force:true})}catch{}}
+

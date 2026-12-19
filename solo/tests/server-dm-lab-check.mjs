@@ -1,0 +1,50 @@
+// Narrative quality tests use controlled fictional scenes, a fake transport, and real budget/owner guards.
+import assert from 'node:assert/strict';
+import {makeService,signIn,client,rid} from './server-helpers.mjs';
+import {createNarrator,narratorConfig} from '../server/lib/narrator/index.mjs';
+import {buildPrompt} from '../server/lib/narrator/prompt.mjs';
+import {labContext,labOptions,labResult,LAB_FIXTURES,LAB_MAX_MICRO} from '../server/lib/narrator/lab.mjs';
+
+for(const f of LAB_FIXTURES)for(const language of ['en','es']){
+ const ctx=labContext(f.id,language,'cinematic');assert.equal(ctx.language,language);
+ const p=buildPrompt('narrate',ctx);assert.ok(p.estimate.inputTokens<6000);
+ assert.ok(p.system.includes('no lectures')&&p.system.includes('No explicit sex or graphic gore'));
+ assert.ok(ctx.npcs.every(n=>n.id.startsWith('lab:')));
+}
+assert.throws(()=>labContext('arbitrary', 'en','cinematic'));
+assert.equal(labContext('tone-off','en','cinematic').preferences.romance,'off');
+const privacy=labContext('privacy','en','cinematic');
+assert.ok(labResult(privacy,{narration:'They draw the curtain.',interlude:'privacy',aftermath:'The conversation resumes quietly.',choices:[],proposals:[]},'privacy').checks.expectedInterlude);
+assert.equal(labResult(labContext('combat','en','classic'),{narration:'The battle quiets.',proposals:[{type:'harm',amount:99}],interlude:'privacy',aftermath:'A pause.'},'combat').interlude,null);
+let requests=[];
+let refusal=false,clock=Date.parse('2026-12-19T15:00:00Z');
+const env={SOLO_OWNER_EMAIL:'owner@example.test',SOLO_AI_MODE:'live',SOLO_AI_FORMAT:'openai',SOLO_AI_MODEL:'gpt-6.3-astra',SOLO_AI_KEY:'fixture-not-a-real-key',SOLO_PRICE_INPUT_PER_MTOK:'8',SOLO_PRICE_OUTPUT_PER_MTOK:'40',SOLO_PRICE_CACHE_WRITE_PER_MTOK:'10',SOLO_INTERPRET_MODEL:'gpt-6.2-sol',SOLO_INTERPRET_PRICE_INPUT_PER_MTOK:'2',SOLO_INTERPRET_PRICE_OUTPUT_PER_MTOK:'10',SOLO_INTERPRET_PRICE_CACHE_WRITE_PER_MTOK:'2.5',SOLO_GLOBAL_MONTHLY_MICROUSD:'2000000'};
+const fetchImpl=async(_url,opts)=>{const body=JSON.parse(opts.body);requests.push(body);return new Response(JSON.stringify({choices:[{message:refusal?{refusal:'provider boundary'}:{content:JSON.stringify({narration:'They draw the curtain.',speaker:null,choices:[],proposals:[],summary:'A private moment.',interlude:'privacy',aftermath:'The conversation resumes quietly.'})},finish_reason:refusal?'content_filter':'stop'}],usage:{prompt_tokens:100,completion_tokens:50,prompt_tokens_details:{cache_write_tokens:100,cached_tokens:0}}}),{headers:{'Content-Type':'application/json'}})};
+const narrator=createNarrator(env,{fetchImpl}),cfg=narratorConfig(env),opts=labOptions(narrator,cfg.pricing);
+assert.equal(opts.length,2);assert.ok(opts.every(x=>x.maxMicro<=LAB_MAX_MICRO&&x.runner.plan.attempts===1));
+const {db,service}=makeService({env,narrator,pricing:cfg.pricing,now:()=>clock});
+const O=client(service,signIn(db,{email:env.SOLO_OWNER_EMAIL}).cookie),B=client(service,signIn(db,{email:'tester@example.test'}).cookie),anon=client(service,null),route='/api/solo/admin/lab';
+assert.equal((await anon.get(route)).status,401);
+assert.equal((await B.get(route)).status,403);
+const catalog=await O.get(route);assert.equal(catalog.status,200);assert.equal(catalog.body.models.length,2);assert.equal(catalog.headers.get('cache-control'),'private, no-store');
+assert.ok(!JSON.stringify(catalog.body).includes('fixture-not-a-real-key'));assert.equal(requests.length,0);
+const first=opts[0],second=opts[1];
+const body=m=>({requestId:rid(),scenario:'privacy',language:'en',style:'cinematic',model:m.id,maxMicro:m.maxMicro});
+assert.equal((await B.post(route,body(first))).status,403);
+assert.equal((await O.post(route,body(first),{Origin:'https://example.invalid'})).status,403);
+assert.equal((await O.post(route,{...body(first),prompt:'custom input'})).status,422);
+assert.equal((await O.post(route,{...body(first),maxMicro:1})).status,409);
+assert.equal((await O.post(route,body(first))).body.error,'ai_disabled');assert.equal(requests.length,0);
+db.sql.prepare("UPDATE solo_settings SET value='1' WHERE key='ai_enabled'").run();
+clock+=60000;
+const b1=body(first),r1=await O.post(route,b1);assert.equal(r1.status,200);assert.equal(r1.body.model,first.model);assert.ok(r1.body.checks.expectedInterlude&&r1.body.interlude&&r1.body.costMicro>0);
+assert.equal((await O.post(route,b1)).body.error,'lab_duplicate');assert.equal(requests.length,1);
+const r2=await O.post(route,body(second));assert.equal(r2.status,200);assert.equal(r2.body.model,second.model);assert.ok(r2.body.costMicro>r1.body.costMicro);
+assert.equal(requests.length,2);assert.deepEqual(requests.map(x=>x.model),[first.model,second.model]);assert.equal(requests[0].messages[0].content,requests[1].messages[0].content);assert.equal(requests[0].messages[1].content,requests[1].messages[1].content);
+refusal=true;const r3=await O.post(route,body(first));assert.equal(r3.body.code,'narrator_boundary');assert.equal(requests.length,3);assert.equal(r3.body.narration,undefined);
+await O.post(route,body(second));assert.equal((await O.post(route,body(first))).body.error,'rate_limited');assert.equal(requests.length,4);
+assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM solo_saves').get().n,0);assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM solo_turns').get().n,0);
+assert.equal(db.sql.prepare("SELECT COUNT(*) AS n FROM solo_usage WHERE purpose='lab_narrate' AND save_id='dm-lab'").get().n,4);
+assert.equal(db.sql.prepare("SELECT SUM(held) AS n FROM solo_budget").get().n,0);
+assert.equal(db.sql.prepare("SELECT COUNT(*) AS n FROM solo_rate WHERE key LIKE 'turn-%'").get().n,0);
+console.log('DM lab: fixtures, permissions, bounded comparison, budget, no retry on refusal, isolation passed');

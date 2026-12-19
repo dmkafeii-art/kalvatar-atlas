@@ -92,8 +92,9 @@ export function restoreContacts(target,current){
  if(!current.personalContacts)return;
  const previous=new Map((target.personalContacts||[]).map(c=>[c.id,c]));
  target.personalContacts=current.personalContacts.map(c=>{
-  const old=previous.get(c.id),next={...c,stage:old?.stage||'unsearched',siteId:old?.siteId??null};
+  const old=previous.get(c.id),next={...c,stage:old?.stage||'unsearched',placeId:old?.placeId||c.placeId,siteId:old?.siteId??null};
   if(next.stage==='met'&&target.npcs[c.id])target.npcs[c.id].role=roleFor(next);
   return next;
  });
 }
+
