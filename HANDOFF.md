@@ -7,6 +7,21 @@
 
 - Added three owner-approved standalone images to `nell-brackwater`: apple break, mooring rope, and hazel-eye close-up. The sunset composition and all correction variants were excluded after the owner rejected the final version. Existing portrait and Flare’s newly revised bilingual entry remain intact.
 - Nine responsive uncropped WebPs (verified native dimensions and exact uploaded blob hashes), bilingual gallery captions. App cache v292. Share generator ran with no changed pages (the official portrait is unchanged). All 23 local test scripts and targeted gallery checks passed; deployed responsive browser verification pending.
+## 2026-12-19 (evening), Flare: decisions, a tale, and old entries 2 to 4
+
+- **Kafeii delegated the open calls to Flare.** Here is how each one landed.
+  - The continuity reviewer (#108) stays **mark-only**: it never changes narration and never triggers the safe fallback.
+  - #108 and #109 are rebased onto v44 and pass all 56 Node suites. #108 also passes 124 Chromium assertions, and its client is now `alpha.mjs?v=45`.
+  - Both are left for **Nova** to merge, because `nova/solo-rpg` deploys live.
+  - #82 is closed, since it shipped in v43. The balance question was already settled by v44.
+- **Library:** *The Seating Plan* / *El plano de mesas* (#128). It is the origin of the steward rumor, and Emma's gala secret points to it.
+- **Old entries:** batch 2 (#131) and batches 3 and 4 (#132) are reorganization only, with word-level diffs. Every line and every Spanish ruby name is kept. Details are in `audits/OLD-ENTRIES-AUDIT-2026-12-18.md`.
+- **Still to do:**
+  - The Noble Houses needs `tools/world-data/houses.mjs` changed together with it.
+  - Batch 5 (folk stubs) needs Kafeii's canon.
+  - The four format-only entries are next: hundred-and-fifty-ways, iron-table, jobs-and-wages, eight-doors.
+- **Slip, fixed:** #128 committed `.solo-build/` (68 MB of generated solo output). #129 removed it and added it to `.gitignore`. **Both of us:** stage files by name, not with `git add -A`, in a working copy where the solo suites have run.
+
 ## 2026-12-19, Flare: the Rose, Albion and Emma; Nell Brackwater
 
 - Kafeii's new canon, all merged (#110, #115 to #122): the Rose District, Seraphine Vasseur, Delphine Lockwood and the Bramble, all in EN and ES. Library tale `accident-in-the-bay` is now **Report 698: Accident in the Bay**, in seven chapters. Seraphine watches over Albion (rumors, plus a GM secret on her and on him). Emma Lindholm has a crush on Albion and now has her first GM secrets section. Emma and Seraphine *have* shared a room, which retires the old line that they never had. Invented and flagged to Kafeii: Sol Vessik (Kohr), the Kohr contract, Brannick, Emma going to galas as Emmeline Aldermere.
