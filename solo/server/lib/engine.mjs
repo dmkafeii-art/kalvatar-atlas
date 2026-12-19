@@ -5,7 +5,7 @@
 // proposes is dropped and recorded.
 import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext } from './living-world.mjs';
 import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
-import { DIFFICULTIES } from '../../rules.mjs';
+import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
@@ -708,9 +708,20 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // Every action the engine will accept this turn, with its mechanics already decided.
+  function previewCheck(state,c) {
+    const bonus=skillBonus(state.character,c.skill);
+    const probability=checkProbability(bonus.modifier,c.dc,c.mode||'normal');
+    return {...c,...bonus,probability};
+  }
   function affordances(state) {
     const lang = state.language, loc = here(state), list = [];
-    const add = a => list.push({ available: true, reason: null, ...a });
+    const add = a => {
+      const entry={available:true,reason:null,...a};
+      if(entry.available&&entry.check&&previewCheck(state,entry.check).probability===0){
+        entry.available=false;entry.reason='impossible_check';
+      }
+      list.push(entry);
+    };
     if (state.status === 'defeated') {
       // Defeat: "checkpoint" returns to the last safe snapshot; "consequences" (or a save without a snapshot) comes to.
       const cp = state.checkpoint;
@@ -1069,7 +1080,7 @@ export function createEngine({ world, scenarios = [] }) {
       summary: state.history.summary,
       confirmedOutcomes: recallOutcomes(state.history.outcomes,input.inCharacter,lang,loc.placeId,loc.siteId),
       action,
-      allowed: { skills: Object.keys(SKILLS), dcs: [...DIFFICULTIES], modes: [...MODES], stakes: [...STAKES], soft: [...SOFT_EFFECTS], conditions: DRAFT.conditions.filter(c => c !== 'wounded') },
+      allowed: { skills: Object.keys(SKILLS), dcs: [...DIFFICULTIES], maxDCBySkill:Object.fromEntries(Object.keys(SKILLS).map(skill=>[skill,DIFFICULTIES.filter(dc=>previewCheck(state,{skill,dc}).probability>0).at(-1)])), modes: [...MODES], stakes: [...STAKES], soft: [...SOFT_EFFECTS], conditions: DRAFT.conditions.filter(c => c !== 'wounded') },
     };
   }
 
@@ -1393,7 +1404,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     if(resume) {
       record.interpretation=resume.interpretation || null;
-      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&a.available) : null;
+      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) : null;
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
@@ -1612,6 +1623,16 @@ export function createEngine({ world, scenarios = [] }) {
         record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'information-seeking'};
       }
     }
+    // Never stage or resolve a mathematically impossible check. Do not quietly reduce the DC:
+    // the character can try another approach or obtain real preparation, rather than auto-succeed.
+    // Pending plans from the old version are also resolved without dice or in-world effects.
+    let blockedCheck=null;
+    const requestedCheck=selected?.check||narratorCheck;
+    if(requestedCheck&&previewCheck(state,requestedCheck).probability===0){
+      blockedCheck=requestedCheck;
+      selected=null;narratorCheck=null;
+      record.rejected.push({stage:'interpret',why:'check beyond character’s maximum total; no dice rolled'});
+    }
     // Freeze the approved check and the original action without consuming dice, time, items or story turns.
     // The service persists this plan with its original dice basis and restores it on a player Roll.
     if(deferChecks&&!resume&&(selected?.check||narratorCheck)){
@@ -1635,11 +1656,11 @@ export function createEngine({ world, scenarios = [] }) {
       check = { ...r, source: 'narrator', stakes: narratorCheck.stakes, reason: narratorCheck.reason };
       branch = { text: null, effects: [] };
     } else {
-      branch = { text: null, effects: [] };
+      branch = { text: blockedCheck?{en:'This approach is beyond what you can accomplish with the means at hand. A different approach, the right tools or someone’s help may open a way forward.',es:'Con los medios que tienes a mano, este enfoque está fuera de tu alcance. Quizá puedas buscar otra manera, las herramientas adecuadas o la ayuda de alguien.'}:null, effects: [] };
     }
 
     const effects = [...branch.effects];
-    const minutes = oocOnly ? 0 : direction ? 2 : (selected?.minutes ?? (narratorCheck ? 20 : 5));
+    const minutes = oocOnly || blockedCheck ? 0 : direction ? 2 : (selected?.minutes ?? (narratorCheck ? 20 : 5));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }
@@ -1744,8 +1765,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&ctx.journalRecall?.length&&narrateCtx.conversation.focus){
       narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.npc===narrateCtx.conversation.focus.id);
     }
-    const told = await narrator.narrate(narrateCtx);
-    record.calls.push(told.usage);
+    const told = blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
+    if(!blockedCheck)record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
@@ -1916,7 +1937,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...publicState,
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
-      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier}:null,
+      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode)}:null,
       preferences: normalizeNarrative(state.preferences),
       localScene: roomScene(state),
       lodging: roomView(state),
@@ -1933,7 +1954,7 @@ export function createEngine({ world, scenarios = [] }) {
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
-      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: {...a.check,...skillBonus(state.character,a.check.skill)} } : {}) })),
+      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: previewCheck(state,a.check) } : {}) })),
     };
   }
 
