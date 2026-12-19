@@ -4,6 +4,7 @@
 import { createCharacter, normalizeNarrative, SKILLS } from '../../character.mjs';
 import { RULES_VERSION, ATTRIBUTES, DIFFICULTIES } from '../../rules.mjs';
 import { validateContacts } from './contacts.mjs';
+import { NPC_MEMORY_KINDS } from './conversation-memory.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
 
@@ -135,7 +136,7 @@ export function validateState(state, world) {
     if (!world.isPlace(n.placeId) || (n.siteId != null && !world.siteOf(n.placeId, n.siteId))) fail('npc place');
     for (const k of ['trust', 'respect', 'affection']) if (!isInt(n.relationship?.[k], -LIMITS.relationship, LIMITS.relationship)) fail('relationship');
     if (!Array.isArray(n.relationship.grievances) || n.relationship.grievances.length > 10) fail('grievances');
-    if (!Array.isArray(n.memory) || n.memory.length > LIMITS.npcMemory || !n.memory.every(m => isInt(m.turn, 0, 1e7) && isText(m.text, LIMITS.memoryText))) fail('npc memory');
+    if (!Array.isArray(n.memory) || n.memory.length > LIMITS.npcMemory || !n.memory.every(m => isInt(m.turn, 0, 1e7) && isText(m.text, LIMITS.memoryText) && (m.kind==null||NPC_MEMORY_KINDS.includes(m.kind)))) fail('npc memory');
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateContacts(state,world);
@@ -151,6 +152,7 @@ export function validateState(state, world) {
   if (Object.keys(state.flags || {}).length > LIMITS.flags) fail('flags');
   const hist = state.history;
   if (!isInt(hist?.turns, 0, 1e7) || !Array.isArray(hist.recent) || hist.recent.length > LIMITS.recentTurns || !isText(hist.summary, LIMITS.summary)) fail('history');
+  if(hist.recent.some(t=>t?.dialogue!=null&&(typeof t.dialogue.npc!=='string'||!ID.test(t.dialogue.npc)||typeof t.dialogue.question!=='boolean')))fail('history dialogue marker');
   if(hist.bookmarks!=null&&(!Array.isArray(hist.bookmarks)||hist.bookmarks.length>200||new Set(hist.bookmarks).size!==hist.bookmarks.length||hist.bookmarks.some(n=>!isInt(n,1,hist.turns))))fail('journal bookmarks');
   if(hist.purchaseOffer!=null){
     const q=hist.purchaseOffer;
