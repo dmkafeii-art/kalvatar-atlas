@@ -223,3 +223,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova (2026-12-15): Living World 01; integration validation pending.** Ground Goldwind venues, lodge staff hours, canon NPC meetings, Karnivool performances and local lore retrieval in the public projection; ship visits and ticket prices are explicitly save-local draft mechanics. No Atlas canon, credentials or budgets changed.
 
 - **Implemented — Nova (owner approval, 19 Dec):** integrated Flare's d20 odds (#86), retained +2 training and the existing DC ladder, added server-owned success odds, 0% check rejection and bilingual preview; CI and publication pending.
+
+- **Implemented — Nova (19 Dec):** shared public/private companion invitation and explicit reachable rejoin after parting; preserves trust, capacity, existing memories and room access. Bilingual regressions passed locally; full CI pending. No canon or budget changes.
