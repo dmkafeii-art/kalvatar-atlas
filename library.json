@@ -2934,5 +2934,303 @@
    "wordCount": 2716,
    "readingMinutes": 14
   }
+ },
+ {
+  "id": "accident-in-the-bay",
+  "title": "Accident in the Bay",
+  "subtitle": "The night the Rosewater burned, and the one man the Hostess would open her door to",
+  "kind": "Tales from Kalvatar",
+  "region": "Central Heartland",
+  "language": "en",
+  "translations": {
+   "es": "complete"
+  },
+  "summary": "Three years ago a pleasure ship blew apart at its mooring in Goldwind’s bay, and the city called it an accident with powder. Albion Tempest, First Mate of the Crimson Tide, was walking the Sovereign Harbor that night, and he saw a skiff go out with no lantern.",
+  "cast": [
+   "albion-tempest",
+   "seraphine-vasseur"
+  ],
+  "castNotes": [
+   "The Gaff Hooks, the crew of the Rosewater and the ferryman of the customs-house stairs are new to this tale. Kirith of the Crimson Tide and Delphine Lockwood appear briefly."
+  ],
+  "related": [
+   "rose-district",
+   "delphine-lockwood",
+   "goldwind",
+   "the-canals",
+   "great-hunter-crews",
+   "sigil"
+  ],
+  "requiredEntries": [
+   "albion-tempest",
+   "seraphine-vasseur"
+  ],
+  "edition": "Reading edition",
+  "sourceStatus": "commissioned-canon",
+  "sourceNote": "Written at Kafeii’s request on 19 December 2026 from his canon: in 172 EC an enemy ring sank Seraphine Vasseur’s ship in Goldwind’s harbor; the city believes it was an accident with powder; Albion Tempest saw the men, followed them to the ship and saved her; the ring is gone; he is the one man she trusts and would let into her rooms, and he would never go to the Rose on his own. This tale tells what the Rose District’s Game Master secrets hide.",
+  "chapters": [
+   {
+    "id": "chapter-1",
+    "title": "No Lantern",
+    "paragraphs": [
+     "It was not an accident.",
+     "Goldwind would call it one by morning, and go on calling it one for three years, because a woman who knew exactly what it was had decided that it would be. But in the second glass of the deep watch it was still only a skiff going out across the Sovereign Harbor with no lantern, and the only man awake to see it was a Frost Elf with one eye.",
+     "Albion Tempest had signed a report at the Goldwind Lodge that took three times as long to write as the contract it described, and he was walking it off along the quays. He walked everything off the same way: slowly, hands clasped behind his back, looking at ships. The merchant fleets were asleep at their moorings, masts standing over the water like a forest stripped for winter. Gulls slept on the bollards with their heads under their wings. The only sound was the harbor slapping at the wall, and somewhere far out, very faintly, oars.",
+     "Oars at that hour meant a boatman going home. Boatmen went home with a lantern on the bow and a song, and this boat had neither.",
+     "He stopped walking.",
+     "The skiff slid out of the shadow of a hull and across a stripe of lamplight from the harbor wall, and for the length of three strokes he could see it plainly. Three men. Rag wrapped around the oarlocks so they would not knock. A shape in the bottom of the boat under an oilcloth, the size of a small cask, and another beside it. And over the water, on the steady wind that gave the city its name, a smell that was not tar and not fish: sharp, sour and dry, the smell at the back of a gun deck.",
+     "Albion had spent half his life around powder, and he knew it the way a cook knows burnt sugar.",
+     "The man in the bow turned his head to look back at the wall, and the lamplight caught his wrist. There was a mark on it, inked dark: a hook, the kind fishermen use to haul a catch over the side. Albion did not know the mark. He knew what men who row without lanterns are for.",
+     "He looked where the skiff was going. Off the end of the harbor wall, alone at her mooring, lay a ship lit from stem to stern: low and lovely, lacquered rails, painted shutters, the kind of hull built for an evening and not a voyage. The music aboard her had stopped, but a few lamps still burned in the stern cabins, one of them behind a curtain that moved.",
+     "The harbor watch kept its post at the far end of the wall, a quarter of a glass away at a run. The skiff would be under that stern in half the time.",
+     "There was a ferry skiff tied at the bottom of the nearest stairs, its boatman asleep at home. Albion went down the stairs, untied it, and left a Tide on the top step, because borrowing a boat without paying for it was a thing other people did."
+    ]
+   },
+   {
+    "id": "chapter-2",
+    "title": "The Rosewater",
+    "paragraphs": [
+     "He rowed without a lantern too, and kept to the dark between the moored hulls, where the water was black and the wind carried every sound to him and none of his to them.",
+     "The skiff came in under the stern gallery of the lit ship. Her name was painted there in gold leaf, and as he came closer he could read it: *Rosewater*. It meant nothing to him. He had never been up the hill above the Commons, and the people who could have told him whose ship it was were all asleep.",
+     "The three men worked fast and without talking. They lashed the casks beneath the counter, one on either side of the rudder, just above the waterline, where a blast would open the hull like a hand opening a letter. One of them struck a light under his coat. Albion saw two small red points begin to glow, close against the wood, and then the skiff was pulling away hard, oars bare now, knocking in their locks, because nobody cares about noise once the match is lit.",
+     "He let them go. There would be time to remember their faces later. There would not be time for anything else.",
+     "He brought the ferry skiff under the counter and stood in it, and the nearer of the two red points was at the height of his chest. A slow match, the length of his forearm, burning down toward the bung. He took it in his fingers and pinched the coal out, and felt it bite, and did not let go until it was dead.",
+     "The other cask was on the far side of the rudder. Its match was shorter. Whoever had cut them had cut one to burn while the other was being found.",
+     "There was no reaching it from the skiff. There was a stern window above him, open a hand-width for the air, with lamplight behind it.",
+     "Albion went up the carving of the gallery the way he had gone up the ice cliffs as a boy, toes in the cracks and no weight on anything that might give, and put his shoulder to the window, and came through it into the great cabin with the sea running off him and his knife in his hand.",
+     "There was a woman at the writing desk.",
+     "She wore a dressing gown of dark green silk and a white rose at the collar of it, as though the night were not over for her yet. There was a ledger open in front of her, and a pen in her hand, and before his boots had finished dripping on her carpet there was a knife in her other hand, thin as a letter opener and held like it was not one. She had not screamed. She had not stood up.",
+     "Her eyes went to his face, to the patch, to the knife, and back.",
+     "“There’s powder under your stern,” Albion said. “Lit.”",
+     "“How much?”",
+     "“Enough.”",
+     "She closed the ledger. That was the first thing she did. She closed it, put it inside her gown against her ribs, tied the sash over it, and then stood up.",
+     "“Crew?” he said.",
+     "“Ashore. I sent them ashore at the lamp watch.” She was already moving toward the gallery door. “I like to work alone.”",
+     "They were on the gallery, and he had his hand on her arm to put her over the rail, when the second cask went."
+    ]
+   },
+   {
+    "id": "chapter-3",
+    "title": "Cold Water",
+    "paragraphs": [
+     "The night turned white.",
+     "Then it was full of falling glass.",
+     "He did not remember going into the water. He remembered being in it, the bay closing over his head, the roar shut off as if a door had been slammed on it. The Rosewater’s stern came down behind him in pieces. Burning wood hissed on the surface above. Somewhere a bell had started ringing on the harbor wall, and then another.",
+     "The bay was cold. To a man who had learned to swim off the ice, it was a bath.",
+     "He came up, took one breath of smoke, and looked for her, and she was not there.",
+     "He went down again. It was dark under the wreck, and the light from the fire came down through the water in long shaking bars, and in one of them he saw a pale hand, open, sinking. Her gown had filled and dragged her. A line from the gallery had come down with her and wrapped her legs. She was not struggling. She was holding her breath and working at the knot, calmly, the way she had closed the ledger, and the knot was winning.",
+     "Albion cut the line with one stroke and took her under the arms and kicked for the surface.",
+     "She came up coughing seawater, and she was still coughing when she spoke.",
+     "“Not the wall.”",
+     "Boats were putting out from the harbor wall, lanterns swinging, men shouting the ship’s name. In a moment one of them would see two heads in the water.",
+     "“Where?” he said.",
+     "“The old quay. The stairs nobody uses.”",
+     "He swam her there with the burning wreck behind them and the shouting boats on their right, keeping low, keeping in the dark, until the black underside of the old quay closed over them and the water went quiet and dripping. There was a stair there, green with weed, and an iron ring on the wall. He put her hand on the ring, and she held it, and for a moment neither of them said anything at all.",
+     "“Did anyone see you?” she said.",
+     "“No.”",
+     "“Good.”",
+     "Then she looked at him properly, for the first time: the black hair plastered to his skull, the patch, the scar from cheek to brow, the shoulders of a man built for carrying things across ice.",
+     "“You’re the Crimson Tide’s First Mate.”",
+     "“Yes.”",
+     "“Albion Tempest.”",
+     "“Yes.”",
+     "He did not ask her name. She waited for him to, and he did not, and she noticed it the way a gambler notices a card that should not be in the deck."
+    ]
+   },
+   {
+    "id": "chapter-4",
+    "title": "What It Costs",
+    "paragraphs": [
+     "Under the quay there was a ledge above the waterline, wide enough for two to sit on with their backs to the stones. She was shaking now that it was over, in long hard shudders she did nothing to hide and nothing to stop. Albion took the black scarf from around his neck. He unpinned the Sigil from it first, because a Gold Sigil on the wrong shoulders is a slow poison and she had swallowed enough of the bay, and then he put the scarf around her.",
+     "She watched him do it, and watched the Sigil go into his pocket, and said nothing about either.",
+     "Out on the water the Rosewater burned down to the waterline. The boats circled her, calling.",
+     "“They had a mark,” Albion said. “The one in the bow. A hook, here.” He touched the inside of his wrist. “Three men, rag on the oarlocks, two casks. They went off toward the Commons.”",
+     "“The Gaff Hooks,” she said.",
+     "The name meant nothing to him. He saw that it meant a great deal to her. Her face did not change; it went still, which was worse.",
+     "“I’ll go to the watch,” he said.",
+     "“No.”",
+     "He waited.",
+     "“In the morning,” she said, “Goldwind will say that a cask of powder went up in the Rosewater’s hold. Someone was careless with a lamp. An accident. The harbor wardens will write it down, and the broadsheets will print it, and in a week no one will remember it at all.”",
+     "“That isn’t what happened.”",
+     "“No.” She pulled the scarf closer. “If you go to the watch, the men who did this will know by noon that a Frost Elf with one eye saw their faces. I would rather they didn’t. So would you.”",
+     "“And you?”",
+     "A smile, very small, at the corner of her mouth. “I don’t go to the watch.”",
+     "He looked at her for a long time with his one eye. He was a Herald as well as a Slayer, and he had spent years reading the people across tables from him, captains and clerks and Lodge masters and liars. He read her now, and what he read was a woman who had already decided what would happen to three men in a skiff, and would not tell him, and would not need his help.",
+     "He did not ask. It was hers to carry, and she had not asked him to carry it.",
+     "“Your crew,” he said instead. “They’re all ashore. You’re certain.”",
+     "Something moved in her face then, a little, under the stillness.",
+     "“All four,” she said. “I’m certain.”",
+     "“Good.”",
+     "The bells on the wall had stopped. The boats were going back. Out in the bay the Rosewater’s mast stood up out of the water, black, like a burnt match.",
+     "She said the thing she said to every man, sooner or later, because sooner or later every man made her say it.",
+     "“What do you want?”",
+     "Albion considered the question honestly, the way he considered everything.",
+     "“Dry boots,” he said.",
+     "She waited for the rest of it.",
+     "There wasn’t any.",
+     "He stood, and looked out at the water, and frowned. “I borrowed a ferry skiff from the stairs by the customs house. It’s out there somewhere, if it didn’t burn. I left the boatman a Tide.” He considered again. “I’ll leave him another.”",
+     "She laughed. It surprised her more than him. It came out of her rough with seawater and smoke, and she put her hand over her mouth to stop it, and could not.",
+     "He went up the green stair into the grey watch, and left her the scarf."
+    ]
+   },
+   {
+    "id": "chapter-5",
+    "title": "The Door",
+    "paragraphs": [
+     "In the morning Goldwind said it had been an accident.",
+     "A cask of powder in the hold, a careless lamp. The harbor wardens wrote it down, the broadsheets printed it, and the Rosewater’s mast stood in the bay for a week like a burnt match until the salvage barges pulled it out. Nobody had died. Nobody asked twice.",
+     "Within the season the Gaff Hooks were gone. Nobody in the Commons could say where. The boatmen of the Canals hauled more rusted gaff hooks out of the water that winter than in the ten years before, and did not ask whose they had been.",
+     "Albion went back to sea with the Crimson Tide. A month later a crate came aboard at Southhaven, addressed to the First Mate in a hand nobody knew. Inside, wrapped in green silk, were a pair of boots, Frost Elf size, of the finest leather in the Heartland, and a bottle of pale pink gin with no card.",
+     "“Who are those from?” said Kirith.",
+     "“Someone who pays her debts,” said Albion, and put the boots on.",
+     "The bottle is still on the shelf above his bunk, unopened. He says he is saving it. He has never said for what.",
+     "He has never been up the hill above the Commons. He has no business there, and Albion Tempest does not go where he has no business. When the Crimson Tide is in port he walks the quays, slowly, with his hands behind his back, looking at ships, and goes to bed at a sensible hour, and the Rose lights its lanterns without him.",
+     "At the Seventh Bell there is a chair by the corner window that is never given to anyone. The waiters say it is kept for a Frost Elf. They have never seen one sit in it.",
+     "There is one door in the Rose that would open for him without a word, and that the woman behind it would open gladly, and for no one else in Goldwind. He has never knocked. Once a year, Delphine Lockwood asks her whether she means to send for him, and once a year Seraphine Vasseur says no, and goes on keeping the chair.",
+     "Of everything that happened in Goldwind’s bay that night, only one thing was an accident.",
+     "It was him."
+    ]
+   }
+  ],
+  "wordCount": 2515,
+  "readingMinutes": 13,
+  "es": {
+   "title": "Accidente en la bahía",
+   "subtitle": "La noche en que ardió el Agua de Rosas, y el único hombre al que la Anfitriona le abriría la puerta",
+   "summary": "Hace tres años un barco de recreo estalló en su amarre en la bahía de Ventoro, y la ciudad lo llamó un accidente con pólvora. Albion Tempestad, primer oficial de la Marea Carmesí, caminaba esa noche por el Puerto Soberano, y vio salir un bote sin farol.",
+   "castNotes": [
+    "Los Garfios, la tripulación del Agua de Rosas y el barquero de la escalera de la aduana son nuevos en este relato. Kirith, de la Marea Carmesí, y Delphine Lockwood aparecen brevemente."
+   ],
+   "sourceNote": "Escrito a pedido de Kafeii el 19 de diciembre de 2026 a partir de su canon: en 172 EC una red enemiga hundió el barco de Seraphine Vasseur en el puerto de Ventoro; la ciudad cree que fue un accidente con pólvora; Albion Tempestad vio a los hombres, los siguió hasta el barco y la salvó; la otra red ya no existe; él es el único hombre en quien ella confía y al que dejaría entrar a sus cuartos, y él nunca iría a la Rosa por su cuenta. Este relato cuenta lo que ocultan los secretos del Director de Juego del Distrito Rosa.",
+   "edition": "Edición de lectura",
+   "chapters": [
+    {
+     "id": "chapter-1",
+     "title": "Sin farol",
+     "paragraphs": [
+      "No fue un accidente.",
+      "Ventoro lo llamaría así por la mañana, y lo seguiría llamando así durante tres años, porque una mujer que sabía exactamente lo que había sido decidió que así fuera. Pero en la segunda ampolleta de la guardia honda todavía no era más que un bote cruzando el Puerto Soberano sin farol, y el único hombre despierto para verlo era un elfo de la Escarcha con un solo ojo.",
+      "Albion Tempestad había firmado en la Logia de Ventoro un informe que tardó tres veces más en escribirse que el contrato que describía, y lo estaba caminando por los muelles. Lo caminaba todo igual: despacio, con las manos entrelazadas a la espalda, mirando barcos. Las flotas mercantes dormían en sus amarras, con los mástiles alzados sobre el agua como un bosque desnudado para el invierno. Las gaviotas dormían en los bolardos con la cabeza bajo el ala. Lo único que se oía era el puerto golpeando el muro y, en algún lugar lejos, muy débil, unos remos.",
+      "Remos a esa hora querían decir un barquero volviendo a casa. Los barqueros volvían a casa con un farol en la proa y una canción, y este bote no llevaba ni lo uno ni lo otro.",
+      "Se detuvo.",
+      "El bote salió de la sombra de un casco y cruzó una franja de luz del muro del puerto, y durante tres paladas pudo verlo con claridad. Tres hombres. Trapos enrollados en los toletes para que no golpearan. Un bulto en el fondo del bote bajo un hule, del tamaño de un barril pequeño, y otro al lado. Y sobre el agua, en el viento constante que le dio nombre a la ciudad, un olor que no era de brea ni de pescado: agrio, seco y punzante, el olor del fondo de una cubierta de cañones.",
+      "Albion había pasado media vida rodeado de pólvora, y la conocía como un cocinero conoce el azúcar quemado.",
+      "El hombre de la proa giró la cabeza para mirar hacia el muro, y la luz del farol le dio en la muñeca. Tenía una marca, tatuada en oscuro: un garfio, de los que usan los pescadores para subir la pesca por la borda. Albion no conocía la marca. Sí sabía para qué sirven los hombres que reman sin farol.",
+      "Miró hacia donde iba el bote. Al final del muro del puerto, sola en su amarre, había un barco encendido de proa a popa: bajo y precioso, con barandas lacadas y postigos pintados, uno de esos cascos construidos para una velada y no para un viaje. La música a bordo había terminado, pero todavía ardían unas cuantas lámparas en los camarotes de popa, una de ellas detrás de una cortina que se movía.",
+      "La guardia del puerto tenía su puesto al otro extremo del muro, a un cuarto de ampolleta corriendo. El bote estaría bajo esa popa en la mitad del tiempo.",
+      "Había un bote de pasaje amarrado al pie de la escalera más cercana, con su barquero dormido en casa. Albion bajó la escalera, lo desamarró y dejó una Marea en el último escalón, porque llevarse un bote prestado sin pagarlo era cosa de otra gente."
+     ]
+    },
+    {
+     "id": "chapter-2",
+     "title": "El Agua de Rosas",
+     "paragraphs": [
+      "Él también remó sin farol, y se mantuvo en la oscuridad entre los cascos amarrados, donde el agua era negra y el viento le traía todos los ruidos de ellos y ninguno de los suyos.",
+      "El bote se metió bajo la galería de popa del barco encendido. Tenía el nombre pintado allí en pan de oro, y al acercarse pudo leerlo: *Agua de Rosas*. No le decía nada. Nunca había subido la colina que está arriba del Común, y la gente que habría podido decirle de quién era el barco estaba toda dormida.",
+      "Los tres hombres trabajaron rápido y sin hablar. Amarraron los barriles bajo la bovedilla, uno a cada lado del timón, justo por encima de la línea de flotación, donde una explosión abriría el casco como una mano abre una carta. Uno de ellos encendió una lumbre bajo la casaca. Albion vio empezar a brillar dos puntitos rojos, pegados a la madera, y luego el bote se alejó con fuerza, los remos ya desnudos golpeando en los toletes, porque a nadie le importa el ruido una vez encendida la mecha.",
+      "Los dejó ir. Ya habría tiempo de recordar sus caras. No habría tiempo para nada más.",
+      "Metió el bote de pasaje bajo la bovedilla y se puso de pie, y el más cercano de los dos puntos rojos le quedaba a la altura del pecho. Una mecha lenta, del largo de su antebrazo, quemándose hacia el tapón. La tomó entre los dedos y apagó la brasa apretándola, y sintió que mordía, y no la soltó hasta que estuvo muerta.",
+      "El otro barril estaba al otro lado del timón. Su mecha era más corta. Quien las había cortado había cortado una para que ardiera mientras alguien encontraba la otra.",
+      "Desde el bote no se llegaba. Había una ventana de popa encima de él, abierta un palmo para que entrara el aire, con luz de lámpara detrás.",
+      "Albion subió por las tallas de la galería como subía de niño los acantilados de hielo, con los dedos de los pies en las grietas y sin cargar el peso en nada que pudiera ceder, apoyó el hombro en la ventana y entró al camarote principal con el mar escurriéndole encima y el cuchillo en la mano.",
+      "Había una mujer en el escritorio.",
+      "Llevaba una bata de seda verde oscura y una rosa blanca en el cuello, como si la noche todavía no hubiera terminado para ella. Tenía un libro de cuentas abierto delante, y una pluma en la mano, y antes de que sus botas terminaran de gotear sobre la alfombra ya tenía un cuchillo en la otra mano, fino como un abrecartas y sostenido como si no lo fuera. No había gritado. No se había puesto de pie.",
+      "Sus ojos fueron a la cara de él, al parche, al cuchillo, y volvieron.",
+      "“Hay pólvora bajo su popa”, dijo Albion. “Encendida.”",
+      "“¿Cuánta?”",
+      "“Suficiente.”",
+      "Cerró el libro de cuentas. Eso fue lo primero que hizo. Lo cerró, se lo metió dentro de la bata contra las costillas, se ató el cinturón por encima y entonces se levantó.",
+      "“¿Tripulación?”, dijo él.",
+      "“En tierra. La mandé a tierra en la guardia del farol.” Ya iba hacia la puerta de la galería. “Me gusta trabajar sola.”",
+      "Estaban en la galería, y él ya tenía la mano en su brazo para pasarla por encima de la baranda, cuando estalló el segundo barril."
+     ]
+    },
+    {
+     "id": "chapter-3",
+     "title": "Agua fría",
+     "paragraphs": [
+      "La noche se volvió blanca.",
+      "Después se llenó de vidrio que caía.",
+      "No recordaba haber caído al agua. Recordaba estar en ella, la bahía cerrándose sobre su cabeza, el estruendo cortado como si alguien hubiera dado un portazo. La popa del Agua de Rosas se le vino abajo a sus espaldas en pedazos. Arriba, la madera ardiendo siseaba en la superficie. En algún lugar del muro del puerto había empezado a sonar una campana, y luego otra.",
+      "La bahía estaba fría. Para un hombre que había aprendido a nadar junto al hielo, era un baño.",
+      "Salió, tomó una bocanada de humo y la buscó, y ella no estaba.",
+      "Volvió a bajar. Bajo los restos estaba oscuro, y la luz del fuego bajaba por el agua en barras largas y temblorosas, y en una de ellas vio una mano pálida, abierta, hundiéndose. La bata se le había llenado y tiraba de ella. Un cabo de la galería había caído con ella y le había envuelto las piernas. No forcejeaba. Contenía el aire y trabajaba el nudo, con calma, igual que había cerrado el libro, y el nudo iba ganando.",
+      "Albion cortó el cabo de un tajo, la tomó por debajo de los brazos y pataleó hacia la superficie.",
+      "Ella salió tosiendo agua de mar, y todavía tosía cuando habló.",
+      "“Al muro no.”",
+      "Desde el muro del puerto estaban saliendo botes, con los faroles balanceándose y los hombres gritando el nombre del barco. En un momento alguno vería dos cabezas en el agua.",
+      "“¿Adónde?”, dijo él.",
+      "“Al muelle viejo. A la escalera que nadie usa.”",
+      "La llevó nadando hasta allá con los restos ardiendo detrás y los botes gritando a la derecha, bajos, en la oscuridad, hasta que la panza negra del muelle viejo se cerró sobre ellos y el agua se volvió callada y goteante. Había una escalera, verde de algas, y una argolla de hierro en el muro. Le puso la mano en la argolla, y ella se agarró, y por un momento ninguno de los dos dijo nada.",
+      "“¿Alguien lo vio?”, dijo ella.",
+      "“No.”",
+      "“Bien.”",
+      "Entonces lo miró de verdad, por primera vez: el pelo negro pegado al cráneo, el parche, la cicatriz de la mejilla a la ceja, los hombros de un hombre hecho para cargar cosas a través del hielo.",
+      "“Usted es el primer oficial de la Marea Carmesí.”",
+      "“Sí.”",
+      "“Albion Tempestad.”",
+      "“Sí.”",
+      "Él no le preguntó su nombre. Ella esperó a que lo hiciera, y él no lo hizo, y ella lo notó como un jugador nota una carta que no debería estar en la baraja."
+     ]
+    },
+    {
+     "id": "chapter-4",
+     "title": "Lo que cuesta",
+     "paragraphs": [
+      "Bajo el muelle había un saliente por encima del agua, lo bastante ancho para que se sentaran dos con la espalda contra las piedras. Ella temblaba ahora que había pasado, con sacudidas largas y duras que no hizo nada por esconder ni por detener. Albion se quitó la bufanda negra del cuello. Primero le desprendió el Sello, porque un Sello de Oro sobre los hombros equivocados es un veneno lento y ella ya había tragado bastante bahía, y luego se la puso a ella.",
+      "Ella lo miró hacerlo, y miró el Sello irse a su bolsillo, y no dijo nada de ninguna de las dos cosas.",
+      "En el agua, el Agua de Rosas ardió hasta la línea de flotación. Los botes daban vueltas a su alrededor, llamando.",
+      "“Tenían una marca”, dijo Albion. “El de la proa. Un garfio, aquí.” Se tocó la cara interna de la muñeca. “Tres hombres, trapos en los toletes, dos barriles. Se fueron hacia el Común.”",
+      "“Los Garfios”, dijo ella.",
+      "El nombre no le decía nada. Vio que a ella le decía muchísimo. Su cara no cambió; se quedó quieta, que era peor.",
+      "“Iré a la guardia”, dijo él.",
+      "“No.”",
+      "Él esperó.",
+      "“Por la mañana”, dijo ella, “Ventoro va a decir que un barril de pólvora estalló en la bodega del Agua de Rosas. Alguien fue descuidado con una lámpara. Un accidente. Los celadores del puerto lo van a anotar, las hojas de noticias lo van a imprimir y en una semana nadie se va a acordar.”",
+      "“No fue eso lo que pasó.”",
+      "“No.” Se cerró más la bufanda. “Si va a la guardia, los que hicieron esto van a saber antes del mediodía que un elfo de la Escarcha con un solo ojo les vio la cara. Preferiría que no lo supieran. Usted también.”",
+      "“¿Y usted?”",
+      "Una sonrisa, muy pequeña, en la comisura de la boca. “Yo no voy a la guardia.”",
+      "Él la miró un largo rato con su único ojo. Era Heraldo además de Matador, y había pasado años leyendo a la gente sentada frente a él en una mesa, capitanes y escribientes y maestros de Logia y mentirosos. La leyó ahora, y lo que leyó fue a una mujer que ya había decidido lo que les iba a pasar a tres hombres en un bote, y que no se lo iba a decir, y que no iba a necesitar su ayuda.",
+      "No preguntó. Era de ella cargarlo, y ella no le había pedido que lo cargara.",
+      "“Su tripulación”, dijo en cambio. “Están todos en tierra. ¿Está segura?”",
+      "Algo se movió entonces en su cara, apenas, bajo la quietud.",
+      "“Los cuatro”, dijo. “Estoy segura.”",
+      "“Bien.”",
+      "Las campanas del muro habían callado. Los botes volvían. En la bahía, el mástil del Agua de Rosas asomaba del agua, negro, como un fósforo quemado.",
+      "Ella dijo lo que les decía a todos los hombres, tarde o temprano, porque tarde o temprano todos los hombres la obligaban a decirlo.",
+      "“¿Qué quiere?”",
+      "Albion consideró la pregunta con honestidad, como lo consideraba todo.",
+      "“Botas secas”, dijo.",
+      "Ella esperó el resto.",
+      "No había resto.",
+      "Él se puso de pie, miró el agua y frunció el ceño. “Tomé prestado un bote de pasaje en la escalera de la aduana. Anda por ahí, si no se quemó. Le dejé una Marea al barquero.” Lo pensó otra vez. “Le dejaré otra.”",
+      "Ella se rió. La sorprendió más a ella que a él. Le salió áspera de agua de mar y de humo, y se tapó la boca con la mano para detenerla, y no pudo.",
+      "Él subió la escalera verde hacia la guardia gris, y le dejó la bufanda."
+     ]
+    },
+    {
+     "id": "chapter-5",
+     "title": "La puerta",
+     "paragraphs": [
+      "Por la mañana Ventoro dijo que había sido un accidente.",
+      "Un barril de pólvora en la bodega, una lámpara descuidada. Los celadores del puerto lo anotaron, las hojas de noticias lo imprimieron, y el mástil del Agua de Rosas se quedó en la bahía una semana como un fósforo quemado hasta que las barcazas de rescate lo sacaron. No había muerto nadie. Nadie preguntó dos veces.",
+      "Antes de que terminara la temporada, los Garfios habían desaparecido. Nadie en el Común supo decir adónde. Los barqueros de los Canales sacaron del agua ese invierno más garfios oxidados que en los diez años anteriores, y no preguntaron de quién habían sido.",
+      "Albion volvió al mar con la Marea Carmesí. Un mes después subió a bordo en Puertosur una caja dirigida al primer oficial con una letra que nadie conocía. Dentro, envueltas en seda verde, había un par de botas, de talla de elfo de la Escarcha, del mejor cuero del Corazón, y una botella de ginebra rosa pálido sin tarjeta.",
+      "“¿De quién son?”, preguntó Kirith.",
+      "“De alguien que paga sus deudas”, dijo Albion, y se puso las botas.",
+      "La botella sigue en el estante encima de su litera, sin abrir. Dice que la está guardando. Nunca ha dicho para qué.",
+      "Nunca ha subido la colina que está arriba del Común. No tiene nada que hacer allí, y Albion Tempestad no va adonde no tiene nada que hacer. Cuando la Marea Carmesí está en puerto, camina los muelles, despacio, con las manos a la espalda, mirando barcos, y se acuesta a una hora sensata, y la Rosa enciende sus faroles sin él.",
+      "En la Séptima Campana hay una silla junto a la ventana de la esquina que nunca se le da a nadie. Los meseros dicen que se guarda para un elfo de la Escarcha. Nunca han visto a ninguno sentado en ella.",
+      "Hay una puerta en la Rosa que se abriría para él sin una palabra, y que la mujer detrás de ella abriría con gusto, y para nadie más en Ventoro. Él nunca ha tocado. Una vez al año, Delphine Lockwood le pregunta si piensa mandarlo a buscar, y una vez al año Seraphine Vasseur dice que no, y sigue guardando la silla.",
+      "De todo lo que pasó esa noche en la bahía de Ventoro, solo una cosa fue un accidente.",
+      "Él."
+     ]
+    }
+   ],
+   "wordCount": 2520,
+   "readingMinutes": 13
+  }
  }
 ]
