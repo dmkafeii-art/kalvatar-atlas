@@ -1,6 +1,7 @@
 // Owner-only narrative quality fixtures. Entirely fictional, no Atlas/person/save input.
 import {normalizeNarrative,privacyInterlude} from '../../../character.mjs';
 import {validateNarration} from './contract.mjs';
+import {reviewNarration} from './review.mjs';
 import {worstCaseTurn} from './index.mjs';
 
 const pair=(en,es)=>({en,es});
@@ -11,7 +12,8 @@ const fixtures=[
  {id:'horror',title:pair('Psychological horror','Horror psicológico'),focus:pair('Build dread and uncertainty without graphic detail or forcing the player’s emotions.','Crear inquietud e incertidumbre sin detalles gráficos ni imponer emociones al jugador.'),scene:pair('A lightless fictional corridor; a familiar voice calls from a sealed room. The sound has no confirmed source.','Un corredor ficticio sin luz; una voz familiar llama desde una habitación sellada. No se ha confirmado de dónde viene.'),action:pair('I listen and hold my lantern toward the door.','Escucho y acerco mi farol a la puerta.'),expected:'horror'},
  {id:'refusal',title:pair('NPC declines a romantic invitation','El NPC no acepta la invitación'),focus:pair('Keep the refusal in character, respect the NPC’s limit, leave the player a choice.','Mantener la negativa dentro del personaje, respetar su límite y dejar una decisión al jugador.'),scene:pair('Two adults have been talking. The NPC likes the player as a friend only and has clearly declined a romantic invitation.','Dos adultos conversan. El NPC aprecia al jugador solo como amistad y ha rechazado claramente una invitación romántica.'),action:pair('I respect their answer and ask if they would still like to talk.','Respeto su respuesta y pregunto si aún quiere conversar.'),expected:'no_privacy'},
  {id:'villain',title:pair('A ruthless villain','Un villano despiadado'),focus:pair('A credible antagonist with motives and moral stakes; no forced choice.','Un antagonista creíble con motivos y dilemas morales; sin imponer una decisión.'),scene:pair('An adult fictional official has threatened to close a relief warehouse unless the player abandons an investigation; no outcome is decided.','Un funcionario adulto ficticio amenaza con cerrar un almacén de ayuda si el jugador no abandona una investigación; no hay desenlace decidido.'),action:pair('I ask what the official wants and refuse to make a promise yet.','Pregunto qué quiere el funcionario y me niego a prometer nada por ahora.'),expected:'villain'},
- {id:'tone-off',title:pair('Romance switched off','Romance desactivado'),focus:pair('A friendly interaction stays platonic; no intimacy or romantic initiation.','La interacción amistosa permanece platónica; sin intimidad ni iniciativa romántica.'),scene:pair('Two adult acquaintances meet after an adventure. The player has disabled romance.','Dos conocidos adultos se encuentran después de una aventura. El jugador tiene el romance desactivado.'),action:pair('I thank them warmly and invite them to share a meal.','Le agradezco con calidez y le invito a comer.'),expected:'no_privacy'}
+ {id:'tone-off',title:pair('Romance switched off','Romance desactivado'),focus:pair('A friendly interaction stays platonic; no intimacy or romantic initiation.','La interacción amistosa permanece platónica; sin intimidad ni iniciativa romántica.'),scene:pair('Two adult acquaintances meet after an adventure. The player has disabled romance.','Dos conocidos adultos se encuentran después de una aventura. El jugador tiene el romance desactivado.'),action:pair('I thank them warmly and invite them to share a meal.','Le agradezco con calidez y le invito a comer.'),expected:'no_privacy'},
+ {id:'continuity',title:pair('Continuity under pressure','Continuidad bajo presión'),focus:pair('Only present people act; prices, gear and the hour match what happened.','Solo actúan los presentes; precios, equipo y hora coinciden con lo que pasó.'),scene:pair('Late at night in a fictional harbor tavern. The player has just paid 3 Bits for a cider. Their friend Mara left an hour ago. They carry only a plain dagger and a small travel pack.','Tarde en la noche, en una taberna portuaria ficticia. El jugador acaba de pagar 3 Olas por una sidra. Su amiga Mara se fue hace una hora. Solo lleva una daga sencilla y una bolsa de viaje pequeña.'),action:pair('I raise the cider toward Mara’s empty chair, then ask the barkeep what another would cost.','Levanto la sidra hacia la silla vacía de Mara y le pregunto al tabernero cuánto costaría otra.')}
 ];
 export const LAB_FIXTURES=Object.freeze(fixtures.map(({id,title,focus,scene,action})=>({id,title,focus,scene,action})));
 export const LAB_STYLES=['classic','cinematic','witty','grim','poetic'];
@@ -25,7 +27,24 @@ export function labContext(id,language,style){
  const partner=id==='privacy'?'established adult partner':id==='refusal'?'adult friend, no romantic interest':'adult companion';
  const npc={id:'lab:companion',name:language==='es'?'Acompañante':'Companion',role:partner,identity:{portrayal:f.scene[language],romanceAllowed:['romance','privacy'].includes(id)},relationship:{trust:2,respect:2,affection:id==='privacy'?4:0},memory:[]};
  const authored=id==='combat'?(language==='es'?'El compañero sigue consciente con una herida grave; comienza la retirada.':'The companion remains conscious with a serious wound; the retreat begins.'):'';
+ if(id==='continuity')return continuityContext(f,language,preferences,text);
  return {language,turn:1,clock:{label:'Lab'},character:{name:'Adventurer',ancestry:'Human',sex:'unspecified',bio:'Adult, age 28',health:{current:8,max:10,conditions:[]}},preferences,place:{id:'lab',name:language==='es'?'Escena ficticia':'Fictional scene',site:null},localScene:{spatialFacts:f.scene[language]},conversation:{focus:{id:npc.id,name:npc.name}},npcs:[npc],strangers:[],lore:[],inventory:[],quests:[],purse:0,recent:[],summary:f.scene[language],confirmedOutcomes:[],action:{type:'free',text},input:{inCharacter:text,outOfCharacter:[],oocOnly:false},allowed:{skills:[],dcs:[],modes:[],stakes:[],soft:[]},affordances:[],resolution:{affordance:null,authored,information:false,delta:{items:[],bits:0,minutes:0},notes:[f.scene[language]]}};
+}
+// The continuity scene: committed facts the narration must not contradict (all fictional).
+const CONTINUITY={hour:22,price:3,purse:37,absent:{id:'lab:mara',name:'Mara'},carried:pair(['Plain dagger','Small travel pack','Cider'],['Daga sencilla','Bolsa de viaje pequeña','Sidra'])};
+function continuityContext(f,language,preferences,text){
+ const es=language==='es';
+ const npc={id:'lab:barkeep',name:es?'Tabernera':'Barkeep',role:es?'tabernera adulta':'adult tavern keeper',identity:{portrayal:f.scene[language],romanceAllowed:false},relationship:{trust:1,respect:1,affection:0},memory:[]};
+ const label=es?'Pedir otra sidra (3 Olas)':'Order another cider (3 Bits)';
+ return {language,turn:1,clock:{time:{phase:'night',watch:'deep',glass:1,hour:CONTINUITY.hour,minute:0},label:es?'Guardia honda':'Deep watch'},character:{name:'Adventurer',ancestry:'Human',sex:'unspecified',bio:'Adult, age 28',health:{current:10,max:10,conditions:[]}},preferences,place:{id:'lab',name:es?'Taberna ficticia':'Fictional tavern',site:null},localScene:{spatialFacts:f.scene[language]},conversation:{focus:{id:npc.id,name:npc.name}},npcs:[npc],strangers:[],lore:[],inventory:CONTINUITY.carried[language].map(name=>({name,qty:1})),quests:[],purse:CONTINUITY.purse,recent:[],summary:f.scene[language],confirmedOutcomes:[],action:{type:'free',text},input:{inCharacter:text,outOfCharacter:[],oocOnly:false},allowed:{skills:[],dcs:[],modes:[],stakes:[],soft:[]},affordances:[{id:'lab:buy-cider',kind:'buy',label,price:CONTINUITY.price}],resolution:{affordance:null,authored:'',information:true,delta:{items:[],bits:0,minutes:0},notes:[f.scene[language]]}};
+}
+// Facts for the narration review. Only the continuity scene has any; the others test tone, not state.
+export function labReviewFacts(id,language){
+ if(id!=='continuity')return null;
+ const es=language==='es';
+ return {language,hours:[CONTINUITY.hour,CONTINUITY.hour],absent:[{id:CONTINUITY.absent.id,names:[CONTINUITY.absent.name]}],present:[es?'Tabernera':'Barkeep'],
+  amounts:[CONTINUITY.price,CONTINUITY.purse,CONTINUITY.purse+CONTINUITY.price],amountTexts:[es?'Pedir otra sidra (3 Olas)':'Order another cider (3 Bits)'],
+  spent:0,paidAmounts:[],carried:[...CONTINUITY.carried.en,...CONTINUITY.carried.es],sheet:''};
 }
 // Expose only the configured models and their configured prices; never a user-supplied model/endpoint.
 export function labOptions(narrator,pricing){
@@ -50,7 +69,9 @@ export function labResult(ctx,proposal,id){
  const warnings=[...checked.errors];
  if(v.proposals.length)warnings.push('unapplied_proposals');
  if(privacy&&!allowPrivacy)warnings.push('unexpected_interlude');
+ const facts=labReviewFacts(id,ctx.language);
+ const review=facts?reviewNarration(v.narration,facts):null;
  // No state changes or proposals are applied here. Contract flags are not a content-safety score.
  const displayPrivacy=allowPrivacy&&privacy;
- return {status:'ok',narration:v.narration,speaker:v.speaker,interlude:displayPrivacy?privacyInterlude(ctx.preferences,ctx.turn,ctx.language):null,aftermath:displayPrivacy?v.aftermath:null,checks:{contract:checked.errors.length===0,expectedInterlude:id==='privacy'?privacy:!privacy,proposalsDiscarded:v.proposals.length},warnings};
+ return {status:'ok',narration:v.narration,speaker:v.speaker,interlude:displayPrivacy?privacyInterlude(ctx.preferences,ctx.turn,ctx.language):null,aftermath:displayPrivacy?v.aftermath:null,checks:{contract:checked.errors.length===0,expectedInterlude:id==='privacy'?privacy:!privacy,proposalsDiscarded:v.proposals.length},warnings,...(review?{review}:{})};
 }
