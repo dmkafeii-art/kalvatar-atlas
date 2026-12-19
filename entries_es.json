@@ -11008,7 +11008,7 @@
   "title": "Monedas y precios",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Las monedas del Consejo",
     "paragraphs": [
      "Las monedas del [[Consejo|Council]]:",
      "Ola: de cobre, con un agujero en el medio para ensartarla. Treinta en un cordón hacen una sarta, el Ciclo de un trabajador.",
@@ -11019,7 +11019,7 @@
     ]
    },
    {
-    "title": "De un vistazo",
+    "title": "Lo que significa el dinero",
     "paragraphs": [
      "Lo que significa el dinero:",
      "Con una Ola se compra un [[panpescado|fishbread]], una jarra de cerveza o una taza de [[hoja clara|brightleaf]].",
@@ -11071,7 +11071,7 @@
     }
    },
    {
-    "title": "De un vistazo",
+    "title": "Precios y trueque",
     "paragraphs": [
      "La magia nunca es un catálogo. Un pueblo con mercado tiene una o dos piezas trabajadas a la venta, si es que tiene. [[Ventoro|Goldwind]] tiene decenas. Cada venta legal paga el diezmo del [[Registro|Registry]].",
      "Dos hechuras: todo lo común viene en [[hechura de puerto|harbor make]], local y barata, y en [[hechura probada|proof make]], con sello de gremio y como diez veces más cara.",
@@ -20973,22 +20973,36 @@
   "subtitle": "Los dioses de los pueblos del Consejo",
   "summary": "El panteón de los imperiales y de los pueblos del Consejo: cinco Dioses Mayores sobre los Dioses con Nombre, por alineamiento, y los diez dioses de los meses.",
   "title": "Los dioses del Panteón",
-  "facts": [],
+  "facts": [
+   [
+    "Dioses Mayores",
+    "Eo, Law el Rey Sol, Skaia, Caos, Mhavros"
+   ],
+   [
+    "Dioses de los meses",
+    "Diez, uno por cada mes del calendario de la Carta"
+   ],
+   [
+    "Casi todos los isleños",
+    "Politeístas prácticos"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Politeístas prácticos",
     "paragraphs": [
      "El panteón de los imperiales y de los pueblos del [[Consejo|Council]], por alineamiento. Casi todos los isleños son politeístas prácticos: un pescador le da las gracias a Okram, le teme a Mhavros, respeta a Lilim y le sirve una copa a Cael en las fiestas, y no ve ninguna contradicción. Diez de los dioses son además los patrones de los meses del calendario de la Carta, más abajo."
     ]
    },
    {
     "title": "Los Dioses Mayores",
-    "paragraphs": [
-     "Eo: la familia, la tierra, la curación, la comunidad. El año empieza en su mes.",
-     "Law, el [[Rey Sol|Sun King]]: la ley, el sol, el fuego, la purificación. El Primer Nombrador, como lo conocen sus fieles.",
-     "Skaia: los sueños, el destino, el cielo, las estrellas. Toca la pena más vieja de todas, porque cada estrella es un dios muerto.",
-     "Caos: la destrucción y la locura. El primer ser, enjaulado, al que solo le rezan los locos y los desesperados.",
-     "Mhavros: las profundidades del océano, el odio, el sufrimiento, el abismo. Señor de las cosas de Abyssara."
+    "paragraphs": [],
+    "list": [
+     "**Eo.** La familia, la tierra, la curación, la comunidad. El año empieza en su mes.",
+     "**Law, el [[Rey Sol|Sun King]].** La ley, el sol, el fuego, la purificación. El Primer Nombrador, como lo conocen sus fieles.",
+     "**Skaia.** Los sueños, el destino, el cielo, las estrellas. Toca la pena más vieja de todas, porque cada estrella es un dios muerto.",
+     "**Caos.** La destrucción y la locura. El primer ser, enjaulado, al que solo le rezan los locos y los desesperados.",
+     "**Mhavros.** Las profundidades del océano, el odio, el sufrimiento, el abismo. Señor de las cosas de Abyssara."
     ]
    },
    {
@@ -23072,8 +23086,10 @@
   "facts": [],
   "sections": [
    {
-    "title": "De un vistazo",
-    "paragraphs": [],
+    "title": "Un patrón para cada pueblo",
+    "paragraphs": [
+     "Cada pueblo honra a un patrón propio, o comparte uno, junto al panteón más amplio y la Concordia."
+    ],
     "table": {
      "headers": [
       "Pueblo",
@@ -23571,26 +23587,34 @@
   "subtitle": "Los poderes viejos, a los que se les reza directamente",
   "summary": "Más antiguos y más extraños que la Concordia: Agua, Fuego, Tierra, Cielo, Vida y Muerte, a quienes los pueblos nativos les rezan directamente.",
   "title": "Los Seis Aspectos",
-  "facts": [],
+  "facts": [
+   [
+    "Los seis",
+    "Agua, Fuego, Tierra, Cielo, Vida, Muerte"
+   ],
+   [
+    "El más venerado",
+    "El Agua, la Madre que Ahoga"
+   ],
+   [
+    "Se les reza",
+    "Directamente, los pueblos nativos"
+   ],
+   [
+    "Aspectos derivados",
+    "Tormenta, Ceniza, Pantano, Espíritu, Hielo, Magma"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Se les reza directamente",
     "paragraphs": [
      "Los nativos de Kalvatar nunca se molestaron con las máscaras de los dioses. Les rezan a los [[Primordiales|Primordials]] directamente, como Aspectos, por sus nombres primordiales en los lugares hondos y por sus nombres cotidianos junto al fuego."
     ]
    },
    {
-    "title": "De un vistazo",
-    "paragraphs": [
-     "Los Aspectos derivados, hijos menores de los seis, que los chamanes invocan para trabajos particulares:",
-     "Tormenta: Agua y Cielo.",
-     "Ceniza: Fuego y Muerte.",
-     "Pantano: Agua y Tierra.",
-     "Espíritu: Cielo y Vida.",
-     "Hielo: Agua y Muerte.",
-     "Magma: Fuego y Tierra.",
-     "\"Ustedes, los imperiales, le rezan a un hombre con una espada y lo llaman Guerra. Nosotros no le rezamos a la Guerra. La guerra no es más que Fuego que aprendió a caminar.\" Un anciano del sur."
-    ],
+    "title": "Los seis",
+    "paragraphs": [],
     "table": {
      "headers": [
       "Aspecto",
@@ -23645,8 +23669,26 @@
      ],
      "caption": ""
     }
+   },
+   {
+    "title": "Los Aspectos derivados",
+    "paragraphs": [
+     "Los hijos menores de los seis, que los chamanes invocan para trabajos particulares."
+    ],
+    "list": [
+     "**Tormenta:** Agua y Cielo.",
+     "**Ceniza:** Fuego y Muerte.",
+     "**Pantano:** Agua y Tierra.",
+     "**Espíritu:** Cielo y Vida.",
+     "**Hielo:** Agua y Muerte.",
+     "**Magma:** Fuego y Tierra."
+    ]
    }
-  ]
+  ],
+  "epigraph": {
+   "quote": "Ustedes, los imperiales, le rezan a un hombre con una espada y lo llaman Guerra. Nosotros no le rezamos a la Guerra. La guerra no es más que Fuego que aprendió a caminar.",
+   "by": "Un anciano del sur"
+  }
  },
  "skaia": {
   "subtitle": "El Cielo que Sueña: los sueños, el destino y las estrellas",
@@ -29268,14 +29310,42 @@
   "subtitle": "El mar no es de nadie",
   "summary": "Piratería con credo: el mar no es de nadie. La Última Sonrisa está juntando los restos de la armada de Corazón Negro en algo parecido a una nación pirata.",
   "title": "La Marea Libre",
-  "facts": [],
+  "facts": [
+   [
+    "Credo",
+    "El mar no es de nadie"
+   ],
+   [
+    "Reina",
+    "La Última Sonrisa"
+   ],
+   [
+    "Bandera",
+    "Una media luna pálida que sonríe sobre negro"
+   ],
+   [
+    "El mayor Feudo Libre",
+    "Cayo Hueco"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Un credo",
     "paragraphs": [
-     "La [[Marea Libre|Free Tide]] es piratería con credo: el mar no es de nadie.",
+     "La [[Marea Libre|Free Tide]] es piratería con credo: el mar no es de nadie."
+    ]
+   },
+   {
+    "title": "La Última Sonrisa",
+    "paragraphs": [
      "La [[Última Sonrisa|Last Smile]], su reina pirata, cuya bandera es una media luna pálida que sonríe sobre negro, está juntando los restos de la armada de [[Corazón Negro|Blackheart]] en algo parecido a una nación pirata, y la gente la sigue con gusto.",
-     "Se dice que su buque insignia es un monstruo forjado con Krysta que lleva un arma llamada la [[Estrella que se Ahoga|Drowning Star]], capaz de borrar un puerto. Algunos marineros viejos juran que es el propio *[[Soberano del Pavor|Dread Sovereign]]* de Corazón Negro, sacado de las Fauces, cosa que es imposible, admiten, y siguen jurándolo igual.",
+     "Se dice que su buque insignia es un monstruo forjado con Krysta que lleva un arma llamada la [[Estrella que se Ahoga|Drowning Star]], capaz de borrar un puerto. Algunos marineros viejos juran que es el propio *[[Soberano del Pavor|Dread Sovereign]]* de Corazón Negro, sacado de las Fauces, cosa que es imposible, admiten, y siguen jurándolo igual."
+    ]
+   },
+   {
+    "title": "El resto de la Marea",
+    "paragraphs": [],
+    "list": [
      "[[Harrow Melena|Harrow Mane]] guía a las tripulaciones de manada de lobos, demasiado brutales hasta para la Última Sonrisa.",
      "Los [[Restos de Corazón Negro|Remnants of Blackheart]] son las tripulaciones que sobrevivieron a las Fauces.",
      "[[Cayo Hueco|Hollowkey]] es el más grande de los [[Feudos Libres Piratas|Pirate Freeholds]], un mercado flotante donde no ondea ninguna bandera del [[Consejo|Council]]."
@@ -30388,30 +30458,64 @@
   "subtitle": "La corriente bajo cada puerto",
   "summary": "No es una banda sino una corriente: la red de contrabandistas que mueve lo que los puertos no quieren mover. Encuéntrala por el anzuelo vuelto y pregunta por la Tía Salmuera.",
   "title": "La Resaca",
-  "facts": [],
+  "facts": [
+   [
+    "Cómo encontrarla",
+    "El anzuelo vuelto; pregunta por “la Tía Salmuera”"
+   ],
+   [
+    "El Código",
+    "Nada de papel; un trato cerrado se cumple; nada para la Inquisición"
+   ],
+   [
+    "El Destello",
+    "2 Mareas la pizca"
+   ],
+   [
+    "Una patente falsificada",
+    "300 Anclas"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Una corriente, no una banda",
     "paragraphs": [
      "La [[Resaca|Undertow]] no es una banda. Es una corriente: la red de contrabandistas que mueve lo que los puertos no quieren mover. Todo el mundo tiene un primo que conoce a alguien.",
-     "Cómo encontrarla: busca el [[anzuelo vuelto|turned hook]], un anzuelo tallado con la punta para arriba, y pregunta por \"la [[Tía Salmuera|Aunt Brine]]\".",
-     "El [[Código|Code]]. Rómpelo y te sueltan:",
+     "Cómo encontrarla: busca el [[anzuelo vuelto|turned hook]], un anzuelo tallado con la punta para arriba, y pregunta por \"la [[Tía Salmuera|Aunt Brine]]\"."
+    ]
+   },
+   {
+    "title": "El Código",
+    "paragraphs": [
+     "Si rompes el [[Código|Code]], te sueltan."
+    ],
+    "list": [
      "Nada de negocios junto a un fuego del alba.",
      "Nada de papel.",
      "Un trato cerrado se cumple.",
      "Nada para la [[Inquisición|Inquisition]].",
-     "No ahogues el puerto.",
-     "La jerga:",
-     "Vidrio oscuro: Krysta sin registrar.",
-     "Mercancía mojada: carga que salió del mar.",
-     "La Campana: la ley.",
-     "Una marea larga: la cárcel.",
-     "Piedra, tinta y anillos de latón: sellos, patentes y licencias falsificados.",
-     "[[Anclas|Anchors]] ahogadas: moneda falsa.",
-     "Obra brillante: conjuros del [[Tercer Círculo|Third Circle]] o más sin [[Mandato|Writ]].",
-     "Pagar sal: un soborno.",
-     "Carga fantasma: mercancía que nunca estuvo a bordo.",
-     "Las bandas de las que todo el mundo ha oído hablar:",
+     "No ahogues el puerto."
+    ]
+   },
+   {
+    "title": "La jerga",
+    "paragraphs": [],
+    "list": [
+     "**Vidrio oscuro:** Krysta sin registrar.",
+     "**Mercancía mojada:** carga que salió del mar.",
+     "**La Campana:** la ley.",
+     "**Una marea larga:** la cárcel.",
+     "**Piedra, tinta y anillos de latón:** sellos, patentes y licencias falsificados.",
+     "**[[Anclas|Anchors]] ahogadas:** moneda falsa.",
+     "**Obra brillante:** conjuros del [[Tercer Círculo|Third Circle]] o más sin [[Mandato|Writ]].",
+     "**Pagar sal:** un soborno.",
+     "**Carga fantasma:** mercancía que nunca estuvo a bordo."
+    ]
+   },
+   {
+    "title": "Las bandas de las que todo el mundo ha oído hablar",
+    "paragraphs": [],
+    "list": [
      "Los [[Corredores de la Niebla|Fogrunners]] de [[Puerto Negro|Black Harbor]], bajo Wenna Hollis, \"la [[Señora de las Campanas|Bellmistress]]\", que hablan con códigos de campanas a través de la [[Bruma|Murk]].",
      "Los [[Peajeros|Tollmen]] en el camino del mar, bajo Brann Fessick, \"el [[Maestro del Peaje|Tollmaster]]\".",
      "La [[Madeja|Skein]], los corredores de secretos.",
@@ -30424,7 +30528,12 @@
      "Los [[Corredores de la Hoja Negra|Blackleaf Runners]], bajo Lumai Okonja, \"la [[Hermana Humo|Sister Smoke]]\".",
      "El [[Consorcio de Buentiempo|Fairweather Combine]] de [[Puerto Varan|Varan Port]], bajo la [[Madre Kess|Mother Kess]].",
      "Las [[Luces Falsas|False Lights]], los naufragadores de [[Refugio de Cristal|Crystalhaven]], bajo la Abuela Ylva Skerrow. \"No toda costa amable es amable.\"",
-     "La [[Subasta Callada|Quiet Auction]], el mercado negro flotante del mar.",
+     "La [[Subasta Callada|Quiet Auction]], el mercado negro flotante del mar."
+    ]
+   },
+   {
+    "title": "Lo que cuesta",
+    "paragraphs": [
      "El [[Destello|Glint]], rapé de polvo de Krysta, cuesta 2 [[Mareas|Tides]] la pizca. Un sello falsificado cuesta 50 Anclas, y una patente falsificada 300."
     ]
    },
