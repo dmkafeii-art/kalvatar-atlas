@@ -471,7 +471,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Only witnesses in the same public scene get a transition; don't report travel,
     // parting, room scenes, companions, unseen NPCs or private whereabouts.
     if(JSON.stringify(before.location)!==JSON.stringify(next.location)||privateScene(before)||privateScene(next)||
-      before.time.elapsedMinutes===next.time.elapsedMinutes||['part','dismiss','approach'].includes(selected?.kind))return [];
+      before.time.elapsedMinutes===next.time.elapsedMinutes||['part','dismiss','approach','recruit'].includes(selected?.kind))return [];
     const a=new Set(npcsHere(before).filter(n=>n.met&&hasLocalRoutine(before,n)).map(n=>n.id));
     const b=new Set(npcsHere(next).filter(n=>n.met&&hasLocalRoutine(next,n)).map(n=>n.id));
     const notes=[];
@@ -713,6 +713,23 @@ export function createEngine({ world, scenarios = [] }) {
     const probability=checkProbability(bonus.modifier,c.dc,c.mode||'normal');
     return {...c,...bonus,probability};
   }
+  // Recruitment is a relationship/party operation, independent of the room or district.
+  // A separated NPC can be invited again if physically reachable; no remote recruitment.
+  function companionInvitation(state,n,add) {
+    if(!n.met||n.status!=='present')return;
+    const def=scenarioOf(state)?.npcIndex.get(n.id),personal=personalCompanion(state,n);
+    if(!def?.recruitable&&!personal)return;
+    const full=state.party.companions.length>=LIMITS.companions;
+    const need=def?.recruitable?(def.recruitTrust??DRAFT.recruitTrust):null;
+    const reason=full?'party_full':need!=null&&n.relationship.trust<need?'not_enough_trust':null;
+    const name=n.name;
+    add({id:'recruit:'+n.id,kind:'recruit',npc:n.id,minutes:personal?2:10,
+      label:{en:'Ask '+name.en+' to join your party',es:'Invita a '+name.es+' a unirse a tu grupo'},
+      keywords:['join','travel with','recruit','come with','companion','acompa','unete','grupo','viaja conmigo',name.en.toLowerCase().split(' ')[0]],
+      available:!reason,reason,outcome:personal?{text:null,effects:[]}:{
+        text:{en:name.en+' agrees to accompany you and joins your party.',es:name.es+' acepta acompañarte y se une a tu grupo.'},
+        effects:[{type:'recruit',npc:n.id},{type:'npc_memory',npc:n.id,text:'Agreed to travel with the player.'}]}});
+  }
   function affordances(state) {
     const lang = state.language, loc = here(state), list = [];
     const add = a => {
@@ -747,15 +764,12 @@ export function createEngine({ world, scenarios = [] }) {
     for(const n of npcsHere(state).filter(n=>n.met&&n.status!=='companion')){
       add({id:'part:'+n.id,kind:'part',npc:n.id,label:{en:'Part ways with '+n.name.en,es:'Despídete de '+n.name.es},minutes:2,outcome:{text:{en:'You part ways with '+n.name.en+'.',es:'Te despides de '+n.name.es+'.'},effects:[]}});
     }
+    for(const n of physicallyHere(state))companionInvitation(state,n,add);
     if(privateScene(state)){
       add({id:'look',kind:'look',label:activePersonalPlace(state)?{en:'Look around '+activePersonalPlace(state).name,es:'Observa '+activePersonalPlace(state).name}:{en:'Look around your room',es:'Observa tu cuarto'},minutes:2,outcome:{text:null,effects:[]}});
       add({id:'wait',kind:'wait',label:{en:'Wait a while',es:'Espera un rato'},minutes:60,outcome:{text:null,effects:[]}});
       for(const n of npcsHere(state)){
         add({id:'talk:'+n.id,kind:'talk',npc:n.id,label:{en:'Talk with '+n.name.en,es:'Habla con '+n.name.es},minutes:2,outcome:{text:null,effects:[]}});
-        if(personalCompanion(state,n)&&n.status==='present'){
-          const full=state.party.companions.length>=LIMITS.companions;
-          add({id:'recruit:'+n.id,kind:'recruit',npc:n.id,minutes:2,label:{en:'Ask '+n.name.en+' to accompany you',es:'Pídele a '+n.name.es+' que te acompañe'},available:!full,reason:full?'party_full':null,outcome:{text:null,effects:[]}});
-        }
         if(n.status==='companion')add({id:'dismiss:'+n.id,kind:'dismiss',npc:n.id,minutes:2,label:{en:'Part ways with '+n.name.en,es:'Sepárate de '+n.name.es},outcome:{text:null,effects:[{type:'dismiss',npc:n.id}]}});
       }
       return list;
@@ -812,22 +826,6 @@ export function createEngine({ world, scenarios = [] }) {
     for (const n of npcsHere(state)) {
       if(!n.met)add({id:'meet:'+n.id,kind:'talk',npc:n.id,label:{en:'Speak with '+(n.saveLocal?n.role.en:n.name.en),es:'Habla con '+(n.saveLocal?n.role.es:n.name.es)},minutes:2,outcome:{text:{en:n.name.en+' is '+n.role.en+' and is now known to you.',es:n.name.es+' es '+n.role.es+' y ahora le conoces.'},effects:[{type:'meet',npc:n.id},...(!n.saveLocal?[{type:'discover',ref:n.entry+'#/summary',kind:'atlas'}]:[])]}});
       if (n.met || n.status === 'companion') add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 2, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
-      const def = scenario?.npcIndex.get(n.id);
-      if (def?.recruitable && n.met && n.status === 'present') {
-        const need = def.recruitTrust ?? DRAFT.recruitTrust;
-        const full = state.party.companions.length >= LIMITS.companions;
-        add({ id: `recruit:${n.id}`, kind: 'recruit', npc: n.id, label: { en: `Ask ${n.name.en} to travel with you`, es: `Pídele a ${n.name.es} que viaje contigo` }, minutes: 10,
-          keywords: ['join', 'travel with', 'recruit', 'come with', 'acompa', 'unete', 'viaja conmigo', n.name.en.toLowerCase().split(' ')[0]],
-          available: !full && n.relationship.trust >= need, reason: full ? 'party_full' : n.relationship.trust < need ? 'not_enough_trust' : null,
-          outcome: { text: null, effects: [{ type: 'recruit', npc: n.id }, { type: 'npc_memory', npc: n.id, text: 'Agreed to travel with the player.' }] } });
-      }
-      if(personalCompanion(state,n)&&n.status==='present'){
-        const full=state.party.companions.length>=LIMITS.companions;
-        add({id:'recruit:'+n.id,kind:'recruit',npc:n.id,minutes:2,
-          label:{en:'Ask '+n.name.en+' to accompany you',es:'Pídele a '+n.name.es+' que te acompañe'},
-          keywords:['join','come with','accompany','acompaña','acompañe',n.name.en.toLowerCase()],
-          available:!full,reason:full?'party_full':null,outcome:{text:null,effects:[]}});
-      }
       if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 10, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
     }
     for (const it of world.marketAt(loc.placeId)) {
@@ -1434,10 +1432,12 @@ export function createEngine({ world, scenarios = [] }) {
         const togetherId=together&&activeRoom(state)?.invitedId?'lodging:return:'+activeRoom(state).invitedId:together&&ctx.conversation.focus?'lodging:invite:'+ctx.conversation.focus.id:null;
         const directRoom=roomRent?'lodging:rent':roomReturn?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
         const mentionOnly=activeRoom(state)&&/^(?:(?:i (?:already )?(?:have|rented|have rented|booked)|i've rented)|(?:ya )?(?:tengo|alquile|he alquilado|reserve)) (?:a |my |un |una |mi )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText.replace(/^["“«]+|["”»]+$/gu,''));
-        const companionText=roomText.match(/^(?:(?:i|i want to|quiero|yo)\s+)?(?:ask|invite|le pido a|invito a|pido a) (.+?) (?:to (?:come with me|accompany me|travel with me|join me)|que (?:me acompañe|me acompane|venga conmigo|viaje conmigo)|a acompañarme|a acompanarme)$/u);
-        const spokenInvite=roomText.match(/^(?:(.+?)[,!:]\s*)?(?:please |por favor,? )?(?:come with me|accompany me|travel with me|join me|let's go together|ven conmigo|acompaname|viaja conmigo|vamos juntos|vamos juntas)(?:,? por favor|,? please)?$/u);
-        const companionName=companionText?.[1]||spokenInvite?.[1]||(spokenInvite?folded(textOf(state.npcs[ctx.conversation.focus?.id]?.name,lang)):null);
-        const companionHits=companionName?npcsHere(state).filter(n=>[n.name.en,n.name.es,n.name.en.split(' ')[0],n.name.es.split(' ')[0]].some(n=>folded(n)===companionName)):[];
+        const invitationText=roomText.replace(/¿/gu,'').replace(/\?+$/u,'').trim();
+        const companionText=invitationText.match(/^(?:(?:i|i want to|quiero|yo)\s+)?(?:ask|invite|le pido a|invito a|pido a) (.+?) (?:to (?:come with me|accompany me|travel with me|join me|join my party|be(?:come)? my companion|rejoin my party)|que (?:me acompane|venga conmigo|viaje conmigo|se una a mi grupo|sea mi companer[oa]|vuelva a acompanarme)|a (?:acompanarme|unirse a mi grupo|ser mi companer[oa]))(?: again| de nuevo| otra vez)?$/u);
+        const spokenInvite=invitationText.match(/^(?:(.+?)[,!:]\s*)?(?:please |por favor,? )?(?:(?:will you|would you like to|would you|can you|could you) )?(?:come with me|accompany me|travel with me|join me|join my party|be(?:come)? my companion|rejoin my party|let's go together|ven conmigo|acompaname|viaja conmigo|vamos juntos|vamos juntas|quieres (?:venir conmigo|acompanarme|unirte a mi grupo|ser mi companer[oa]|volver a acompanarme|volver a unirte a mi grupo)|te gustaria (?:acompanarme|unirte a mi grupo|ser mi companer[oa])|unete a mi grupo|vuelve a acompanarme)(?: again| de nuevo| otra vez)?(?:,? por favor|,? please)?$/u);
+        const soleGuest=privateScene(state)&&npcsHere(state).length===1?npcsHere(state)[0]:null;
+        const companionName=companionText?.[1]||spokenInvite?.[1]||(spokenInvite?folded(textOf(state.npcs[ctx.conversation.focus?.id]?.name||soleGuest?.name,lang)):null);
+        const companionHits=companionName?physicallyHere(state).filter(n=>[n.name.en,n.name.es,n.name.en.split(' ')[0],n.name.es.split(' ')[0]].some(n=>folded(n)===companionName)):[];
         const companionChoice=companionHits.length===1?offered.find(a=>a.id==='recruit:'+companionHits[0].id&&a.available):null;
         const partId=separationTarget(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met||n.status==='companion'),state.history.focus,lang);
         const partAction=partId?offered.find(a=>a.available&&a.npc===partId&&['part','dismiss'].includes(a.kind)):null;
@@ -1517,9 +1517,9 @@ export function createEngine({ world, scenarios = [] }) {
     // Personal interior transitions require the button or a conservative exact typed action.
     if(!resume&&action.type==='free'&&selected?.personalPlaceId&&record.interpretation?.source!=='local-personal-place'){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'personal place requires explicit entry, exit or invitation'});}
     // A contact invitation is a commitment; ordinary chat may not recruit by model guess.
-    if(!resume&&action.type==='free'&&selected?.kind==='recruit'&&personalCompanion(state,state.npcs[selected.npc])&&record.interpretation?.source!=='local-companion-invite'){
+    if(!resume&&action.type==='free'&&selected?.kind==='recruit'&&(personalCompanion(state,state.npcs[selected.npc])||(state.history.sceneApart||[]).includes(selected.npc))&&record.interpretation?.source!=='local-companion-invite'){
       const name=selected.npc;
-      record.rejected.push({stage:'interpret',why:'personal companion requires explicit invitation'});
+      record.rejected.push({stage:'interpret',why:'personal or separated companion requires explicit invitation'});
       selected=offered.find(a=>a.available&&a.id==='talk:'+name)||null;
       narratorCheck=null;
     }
@@ -1710,7 +1710,7 @@ export function createEngine({ world, scenarios = [] }) {
         next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),selected.npc])];
         next.history.focus=null;next.history.lastExchange=null;
         clearPrivateGuest(next,selected.npc);
-      }else if(selected?.kind==='approach'){
+      }else if(['approach','recruit'].includes(selected?.kind)){
         next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>id!==selected.npc);
         next.history.lastExchange=null;
       }else if(ctx.conversation.newAddressee){
