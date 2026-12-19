@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner approved 19 Dec):** private save-local persistent locations for established homes, rooms and refuges; bounded registration, entry/exit, guest presence, bilingual regressions. Branch `nova/solo-persistent-locations`.
+
 - **Implemented — Nova (owner report 19 Dec; CI pending):** persistent met personal companions, explicit accepted invitations, same-city attested legacy repair, room presence and travel/focus regressions. Branch `nova/solo-companion-continuity`.
 
 - **Implemented in review branch — Nova (owner approved 19 Dec; CI pending):** owner-only DM narrative QA lab with bounded fictional scenarios, model comparison under existing budgets and immersive, non-graphic transitions; no real character, quest, GM secret, or save effects. Branch `nova/solo-dm-lab`.
