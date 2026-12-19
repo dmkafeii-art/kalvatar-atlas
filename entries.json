@@ -62400,7 +62400,7 @@
     "title": "Who runs the street",
     "paragraphs": [
      "The Rose belongs, in every way that can be written down, to Seraphine Vasseur: half-elf, distiller, owner of the Velvet Anchor, the Turning Tide and every lease on the street. The one door she does not own is the Lacquered Cup, and its mistress, Delphine Lockwood, is the only person in the Rose who walks into the Turning Tide without being announced. Goldwind calls Seraphine the Hostess, and she has never once corrected anyone.",
-     "The capital has two women who are said to know everything. One keeps the Hunters' Desk at the Goldwind Lodge. The other keeps the Rose. Emma Lindholm and Seraphine Vasseur have never been seen in the same room, and neither of them has ever said why."
+     "The capital has two women who are said to know everything. One keeps the Hunters' Desk at the Goldwind Lodge. The other keeps the Rose. Emma Lindholm and Seraphine Vasseur do not seek each other out. They have ended up in the same room more than once, and nobody who was there has forgotten it."
     ]
    },
    {
@@ -62521,7 +62521,7 @@
     "title": "Emma Lindholm",
     "paragraphs": [
      "The capital says it has two women who know everything. Emma Lindholm hears it across the Hunters' Desk; Seraphine Vasseur hears it in the Rose, after the seventh bell. Both are half-elves, both have turned down more proposals than anyone can count, and both keep a book that half of Goldwind would pay to watch burn.",
-     "They have never been seen in the same room. Emma tells every new Bronze to stay out of the Rose's back rooms, and never says why. Every year, on the night of the Maw, a single rose arrives at the Hunters' Desk with no card. Emma gives it to the first Bronze through the door."
+     "They have been in the same room more than once, and every time the room has gone quiet around them: two smiles, nobody’s voice raised, and every guest suddenly remembering somewhere else to be. Emma tells every new Bronze to stay out of the Rose's back rooms, and never says why. Every year, on the night of the Maw, a single rose arrives at the Hunters' Desk with no card. Emma gives it to the first Bronze through the door."
     ]
    },
    {
@@ -62543,7 +62543,7 @@
      "“The night the Rosewater burned in the bay, somebody pulled the Hostess out of the water. Half the captains in Goldwind have claimed it since. She has believed none of them.” (a boatman of the Sovereign Harbor)",
      "“Albion Tempest has never once set foot in the Rose. The Hostess keeps a chair for him at the Seventh Bell anyway.” (a waiter of the Seventh Bell)",
      "“The Hostess knows when the Crimson Tide is due in before the harbormaster does. She owns no share in her.” (a boatman of the Sovereign Harbor)",
-     "“At a gala the trick is to keep them apart. Put the Hostess in the ballroom and Miss Lindholm on the terrace, and the Frost Elf spends the whole night carrying glasses from one to the other, and never once works out why.” (a steward of a great house)"
+     "“At a gala the trick is to keep them apart: the Hostess in the ballroom, Miss Lindholm on the terrace. It has never once worked. By midnight they are in the same room, smiling at each other like two drawn knives, and the Frost Elf standing between them asks whether anyone would like a drink.” (a steward of a great house)"
     ]
    },
    {
@@ -71811,7 +71811,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkFsYmlvbi4qKiBFbW1hIExpbmRob2xtIGhhcyBoYWQgYSBjcnVzaCBvbiBBbGJpb24gVGVtcGVzdCBmb3IgbG9uZ2VyIHRoYW4gc2hlIHdvdWxkIGV2ZXIgYWRtaXQsIGFuZCBoYXMgdHVybmVkIGRvd24gaGFsZiBvZiBHb2xkd2luZCBmb3IgYSBtYW4gd2hvIGhhcyBuZXZlciBvbmNlIG5vdGljZWQuIFNoZSBsb29rcyBhZnRlciBoaW0gdGhlIG9ubHkgd2F5IHRoZSBEZXNrIGFsbG93cy4gU2hlIGtub3dzIHRoZSBDcmltc29uIFRpZGXigJlzIHNhaWxpbmcgZGF0ZXMgYmVmb3JlIGhlciBjYXB0YWluIGRvZXMsIGFuZCBzaGUgc2VlcyB0aGF0IHRoZSB3b3JzdCBjb250cmFjdHMgb24gdGhlIEJvYXJkIG5ldmVyIHJlYWNoIGhpbS4gU2hlIHNlbmRzIG9uIGV2ZXJ5IGNvbnRyYWN0IHRoYXQgbmFtZXMgaGltLCB0aG91Z2ggc2hlIGtub3dzIGV4YWN0bHkgd2hvIGFycmFuZ2VzIHRoZW0sIGJlY2F1c2UgZXZlcnkgb25lIG9mIHRoZW0ga2VlcHMgaGltIGluIEdvbGR3aW5kLiIsICIqKlRoZSBIb3N0ZXNzLioqIFNoZSBrbm93cyBTZXJhcGhpbmUgVmFzc2V1ciBpcyB3YXRjaGluZyBoaW0gdG9vLiBJdCBpcyB0aGUgb25lIHRoaW5nIGluIEdvbGR3aW5kIHRoZSB0d28gb2YgdGhlbSBhZ3JlZSBvbiwgYW5kIG5laXRoZXIgd2lsbCBldmVyIHNheSBzby4gU2VyYXBoaW5lIGtub3dzIGFib3V0IEVtbWEgYXMgd2VsbC4gU2hlIGhhcyB0cmllZCB0aHJlZSB0aW1lcyB0byBidXkgRW1tYSwgb25jZSB3aXRoIGEgc2VjcmV0IGFib3V0IEhvdXNlIEFsZGVybWVyZSwgYW5kIG5ldmVyIG9uY2Ugd2l0aCB0aGlzIG9uZS4iLCAiKipUaGUgZ2FsYXMuKiogV2hlbiBzb21lIGxvcmQgZmluYWxseSBtYW5hZ2VzIHRvIGRyYWcgQWxiaW9uIHRvIGEgZ2FsYSwgRW1tYSBnZXRzIGFuIGludml0YXRpb24gdGhyb3VnaCBoZXIgZmF0aGVy4oCZcyBob3VzZSBhbmQgZ29lcyBhcyBFbW1lbGluZSBBbGRlcm1lcmUsIHRoZSBvbmx5IG5pZ2h0cyBvZiB0aGUgeWVhciBzaGUgdXNlcyB0aGUgbmFtZS4gU2VyYXBoaW5lIGdldHMgaGVycyB0aHJvdWdoIHRoZSBob3N04oCZcyBkZWJ0cy4gSG9zdHMgd2hvIGtub3cgcHV0IHRoZW0gaW4gZGlmZmVyZW50IHJvb21zLCBhbmQgc28gdGhlIHR3byBvZiB0aGVtIGhhdmUgc3RpbGwgbmV2ZXIgYmVlbiBzZWVuIGluIHRoZSBzYW1lIG9uZS4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkFsYmlvbi4qKiBFbW1hIExpbmRob2xtIGhhcyBoYWQgYSBjcnVzaCBvbiBBbGJpb24gVGVtcGVzdCBmb3IgbG9uZ2VyIHRoYW4gc2hlIHdvdWxkIGV2ZXIgYWRtaXQsIGFuZCBoYXMgdHVybmVkIGRvd24gaGFsZiBvZiBHb2xkd2luZCBmb3IgYSBtYW4gd2hvIGhhcyBuZXZlciBvbmNlIG5vdGljZWQuIFNoZSBsb29rcyBhZnRlciBoaW0gdGhlIG9ubHkgd2F5IHRoZSBEZXNrIGFsbG93cy4gU2hlIGtub3dzIHRoZSBDcmltc29uIFRpZGXigJlzIHNhaWxpbmcgZGF0ZXMgYmVmb3JlIGhlciBjYXB0YWluIGRvZXMsIGFuZCBzaGUgc2VlcyB0aGF0IHRoZSB3b3JzdCBjb250cmFjdHMgb24gdGhlIEJvYXJkIG5ldmVyIHJlYWNoIGhpbS4gU2hlIHNlbmRzIG9uIGV2ZXJ5IGNvbnRyYWN0IHRoYXQgbmFtZXMgaGltLCB0aG91Z2ggc2hlIGtub3dzIGV4YWN0bHkgd2hvIGFycmFuZ2VzIHRoZW0sIGJlY2F1c2UgZXZlcnkgb25lIG9mIHRoZW0ga2VlcHMgaGltIGluIEdvbGR3aW5kLiIsICIqKlRoZSBIb3N0ZXNzLioqIFNoZSBrbm93cyBTZXJhcGhpbmUgVmFzc2V1ciBpcyB3YXRjaGluZyBoaW0gdG9vLiBJdCBpcyB0aGUgb25lIHRoaW5nIGluIEdvbGR3aW5kIHRoZSB0d28gb2YgdGhlbSBhZ3JlZSBvbiwgYW5kIG5laXRoZXIgd2lsbCBldmVyIHNheSBzby4gU2VyYXBoaW5lIGtub3dzIGFib3V0IEVtbWEgYXMgd2VsbC4gU2hlIGhhcyB0cmllZCB0aHJlZSB0aW1lcyB0byBidXkgRW1tYSwgb25jZSB3aXRoIGEgc2VjcmV0IGFib3V0IEhvdXNlIEFsZGVybWVyZSwgYW5kIG5ldmVyIG9uY2Ugd2l0aCB0aGlzIG9uZS4iLCAiKipUaGUgZ2FsYXMuKiogV2hlbiBzb21lIGxvcmQgZmluYWxseSBtYW5hZ2VzIHRvIGRyYWcgQWxiaW9uIHRvIGEgZ2FsYSwgRW1tYSBnZXRzIGFuIGludml0YXRpb24gdGhyb3VnaCBoZXIgZmF0aGVy4oCZcyBob3VzZSBhbmQgZ29lcyBhcyBFbW1lbGluZSBBbGRlcm1lcmUsIHRoZSBvbmx5IG5pZ2h0cyBvZiB0aGUgeWVhciBzaGUgdXNlcyB0aGUgbmFtZS4gU2VyYXBoaW5lIGdldHMgaGVycyB0aHJvdWdoIHRoZSBob3N04oCZcyBkZWJ0cy4gSG9zdHMgd2hvIGtub3cgdHJ5IHRvIGtlZXAgdGhlbSBpbiBkaWZmZXJlbnQgcm9vbXMsIGFuZCBpdCBuZXZlciBsYXN0cyB0aGUgbmlnaHQuIFNvb25lciBvciBsYXRlciBib3RoIG9mIHRoZW0gYXJlIGF0IEFsYmlvbuKAmXMgZWxib3csIHBlcmZlY3RseSBwb2xpdGUsIHdoaWxlIGhlIHdvbmRlcnMgd2h5IHRoZSByb29tIGhhcyBnb25lIHNvIHF1aWV0LiJdfQ=="
    }
   ],
   "related": [
