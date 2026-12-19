@@ -1,4 +1,8 @@
 # HANDOFF.md: who is doing what right now
+## 2026-12-19, Nova: Seraphine Vasseur approved art
+
+- Kafeii approved the standalone half-elf illustrations. Registered the close-up Emerald Gaze as the primary portrait of existing entry `seraphine-vasseur` and seven standalone gallery alternatives (including the candlelit rose-petal bath), in both languages. Earlier concept art and the montage are excluded. No changes to canonical text or secrets.
+- 24 uncropped responsive WebP assets in `assets/folk/seraphine-vasseur-*-approved-v1-*.webp`, with true native dimensions; each uploaded Git blob verified against its local hash. Updated the two share previews and bumped `app.js` to v290. All 23 local `tests/*-check.mjs` scripts passed. Local browser executable unavailable; deployed responsive visual verification pending.
 
 ## 2026-12-18, Flare: old entries, batch 1 (the Hunters)
 
