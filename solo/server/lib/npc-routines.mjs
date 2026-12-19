@@ -16,7 +16,8 @@ const minute=clock=>clock.time.hour*60+clock.time.minute;
 const slotAt=(slots,m)=>slots.find(s=>m>=s.start&&m<s.end)||null;
 const sameSite=(a,b)=>a.placeId===b.placeId&&(a.siteId??null)===(b.siteId??null);
 const apart=(state,id)=>(state.history?.sceneApart||[]).includes(id);
-const roomAt=state=>state.lodging&&state.time.elapsedMinutes<state.lodging.expiresAt?state.lodging:null;
+import { activePersonalPlace } from './personal-places.mjs';
+const roomAt=state=>activePersonalPlace(state)||(state.lodging&&state.time.elapsedMinutes<state.lodging.expiresAt?state.lodging:null);
 export function hasLocalRoutine(state,n){
   return Boolean(state.start?.scenario==='goldwind-alpha'&&n?.saveLocal&&n.placeId===PLACE&&Object.hasOwn(LOCAL_ROUTINES,n.id)&&n.status!=='gone'&&n.status!=='companion'&&!state.party?.companions?.includes(n.id));
 }
@@ -33,7 +34,7 @@ function protectedEncounter(state,n){
   // candidate in the same paid room. Do not create or grant any invitation.
   if(room?.inside&&sameSite(room,state.location)&&sameSite(room,n))return true;
   if(!sameSite(state.location,n))return false;
-  return room?.invitedId===n.id||state.history?.focus===n.id;
+  return room?.invitedId===n.id||(state.personalPlaces||[]).some(p=>p.invitedId===n.id)||state.history?.focus===n.id;
 }
 export function syncLocalRoutines(world,state,clock){
   for(const n of Object.values(state.npcs||{})){

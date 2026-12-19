@@ -123,7 +123,7 @@ export function createMockNarrator() {
         narration=ctx.language==='es'?'«Claro, voy contigo.»':'“Of course, I’ll come with you.”';
         proposals.push({type:'companion_join',npc:a.npc});speech=[{index:0,npc:a.npc}];
       }
-      if(a?.id.startsWith('lodging:invite:')&&a.npc){
+      if((a?.id.startsWith('lodging:invite:')||a?.id.startsWith('home:invite:'))&&a.npc){
         narration=ctx.language==='es'?'«Sí, podemos conversar allí en privado.»':'“Yes, we can talk there in private.”';
         proposals.push({type:'room_guest',npc:a.npc});
         speech=[{index:0,npc:a.npc}];
