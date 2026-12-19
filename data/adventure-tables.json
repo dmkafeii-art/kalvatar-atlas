@@ -15838,6 +15838,20 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Ask who runs the Rose and you hear a woman's name. Ask who runs it for her and you hear another. You will never hear a man's.",
+      "es": "Pregunta quién manda en la Rosa y oirás el nombre de una mujer. Pregunta quién manda por ella y oirás otro. Nunca oirás el de un hombre."
+     },
+     "teller": {
+      "en": "a clerk of the Hunters' Desk",
+      "es": "un escribiente del Mostrador de los Cazadores"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "She has never lost at her own tables. She has never played at them either.",
       "es": "Nunca ha perdido en sus propias mesas. Tampoco ha jugado nunca en ellas."
      },
@@ -15876,6 +15890,48 @@
      "entry": "seraphine-vasseur",
      "category": "folk",
      "ref": "seraphine-vasseur#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She calls every man in the Turning Tide ‘darling’. In her mouth it is the coldest word in Goldwind.",
+      "es": "A todos los hombres de la Marea que Gira les dice ‘querido’. En su boca es la palabra más fría de Ventoro."
+     },
+     "teller": {
+      "en": "a hostess of the Velvet Anchor",
+      "es": "una anfitriona del Ancla de Terciopelo"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Captains go up to her rooms like lions and come down like lapdogs, and every one of them thanks her for it.",
+      "es": "Los capitanes suben a sus cuartos como leones y bajan como perritos falderos, y todos le dan las gracias."
+     },
+     "teller": {
+      "en": "a doorman of the Velvet Anchor",
+      "es": "un portero del Ancla de Terciopelo"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Seraphine Vasseur has respected exactly two men in her life. One of them is dead, and she has never said who the other one is.",
+      "es": "Seraphine Vasseur ha respetado exactamente a dos hombres en su vida. Uno está muerto, y nunca ha dicho quién es el otro."
+     },
+     "teller": {
+      "en": "an old dancer of the Lantern Revue",
+      "es": "una vieja bailarina de la Revista de los Faroles"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/5"
     },
     {
      "kind": "atlas",
@@ -27543,7 +27599,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 351,
+   "rumors": 355,
    "hooks": 140,
    "sea": 1,
    "contracts": 5,
