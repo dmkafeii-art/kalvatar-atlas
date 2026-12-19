@@ -35479,6 +35479,49 @@
   "aliases": [],
   "gloss": "The Canals"
  },
+ "rose-district": {
+  "title": "El Distrito Rosa",
+  "gloss": "The Rose District",
+  "subtitle": "Los mejores masajes de Ventoro, y las mejores atenciones",
+  "summary": "El distrito rosa de Ventoro, justo arriba del Común. No es oficial, pero todo el mundo sabe dónde está y para qué sirve: los mejores masajes de la ciudad y las mejores atenciones. Si caminas derecho por su calle, sales a los Canales.",
+  "facts": [
+   [
+    "Ciudad",
+    "[[Ventoro|Goldwind]]"
+   ],
+   [
+    "Estado",
+    "no oficial"
+   ],
+   [
+    "Dónde",
+    "justo arriba del [[Común|Commons]]"
+   ],
+   [
+    "Conocido por",
+    "los mejores masajes, y las mejores atenciones"
+   ],
+   [
+    "Su calle",
+    "baja derecho hasta los [[Canales|Canals]]"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Panorama",
+    "paragraphs": [
+     "Pregunta en cualquier puerto y te dirán lo mismo: los mejores masajes del lugar, y las mejores atenciones, están en su distrito rosa.",
+     "Ventoro también tiene uno. No es oficial, y ninguna lista de los barrios de la ciudad te dirá dónde queda. Igual todo el mundo lo sabe: justo arriba del Común."
+    ]
+   },
+   {
+    "title": "Cómo llegar",
+    "paragraphs": [
+     "Su calle lo atraviesa derecho. Entra, sigue caminando derecho, y la calle te deja en los Canales, entre los puentes."
+    ]
+   }
+  ]
+ },
  "gullmarket": {
   "title": "El Mercado de las Gaviotas",
   "subtitle": "El mercado de la gente común, donde todo cuesta Olas",

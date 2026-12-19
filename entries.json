@@ -62019,7 +62019,8 @@
    "drowning-mother",
    "morgha-wall-holder",
    "wrack-cow",
-   "vice-and-the-black-market"
+   "vice-and-the-black-market",
+   "rose-district"
   ],
   "aliases": [],
   "source": "Kalvatar Library · 175 EC",
@@ -62175,10 +62176,71 @@
   "related": [
    "the-commons",
    "goldwind",
-   "wrack-cow"
+   "wrack-cow",
+   "rose-district"
   ],
   "aliases": [],
   "source": "Kalvatar Library · 175 EC",
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "rose-district",
+  "title": "The Rose District",
+  "category": "place",
+  "region": "Central Heartland",
+  "subtitle": "The best massages in Goldwind, and the finest attentions",
+  "summary": "Goldwind's rose district, directly above the Commons. It is not official, but everyone knows where it is and what it is for: the best massages in the city, and the finest attentions. Walk straight down its street and you come out at the Canals.",
+  "facts": [
+   [
+    "City",
+    "Goldwind"
+   ],
+   [
+    "Status",
+    "unofficial"
+   ],
+   [
+    "Where",
+    "directly above the Commons"
+   ],
+   [
+    "Known for",
+    "the best massages, and the finest attentions"
+   ],
+   [
+    "Its street",
+    "runs straight down to the Canals"
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "Ask in any port and you will be told the same thing: the best massages in town, and the finest attentions, are found in its rose district.",
+     "Goldwind has one too. It is not official, and no list of the city's wards will tell you where it is. Everyone knows anyway: directly above the Commons."
+    ]
+   },
+   {
+    "title": "Getting there",
+    "paragraphs": [
+     "Its street runs straight through. Walk in, keep going straight, and the street lets you out at the Canals, among the bridges."
+    ]
+   }
+  ],
+  "related": [
+   "goldwind",
+   "the-commons",
+   "the-canals"
+  ],
+  "aliases": [
+   "Rose District",
+   "Pink District",
+   "Distrito Rosa"
+  ],
+  "illustration": null,
+  "source": "Kafeii · place canon",
   "translations": {
    "es": "complete"
   }

@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 97
+   "linkedFrom": 98
   },
   {
    "id": "hunters-citadel",
@@ -2746,7 +2746,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 14
+   "linkedFrom": 15
   },
   {
    "id": "lower-harbor",
@@ -2833,6 +2833,36 @@
      "approximate": true
     }
    ],
+   "worldMap": null,
+   "linkedFrom": 3
+  },
+  {
+   "id": "rose-district",
+   "name": {
+    "en": "The Rose District",
+    "es": "El Distrito Rosa"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "directly above the Commons",
+      "es": "justo arriba del Común"
+     },
+     "ref": "rose-district#/facts/2"
+    }
+   },
+   "port": null,
+   "chart": [],
    "worldMap": null,
    "linkedFrom": 2
   },
@@ -5083,7 +5113,7 @@
      "en": "Central Heartland",
      "es": "Corazón Central"
     },
-    "places": 34,
+    "places": 35,
     "withCoordinates": 0,
     "ports": 10,
     "portsWithCoordinates": 0,
@@ -5472,7 +5502,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 97,
+    "linkedFrom": 98,
     "legs": 8
    }
   ]
