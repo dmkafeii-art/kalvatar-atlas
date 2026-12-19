@@ -595,7 +595,7 @@
      "kind": "atlas",
      "text": {
       "en": "A lodge hound at the Jakupur Lodge has started tracking something the Board has not posted a contract for.",
-      "es": "Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que la Junta no ha publicado ningún contrato."
+      "es": "Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que el Tablero no ha publicado ningún contrato."
      },
      "teller": {
       "en": "heard at the Jakupur Lodge",
@@ -1985,7 +1985,7 @@
      },
      "teller": {
       "en": "a Hunter of the southern Board",
-      "es": "un Cazador de la Junta del sur"
+      "es": "un Cazador del Tablero del sur"
      },
      "entry": "khagun-the-rotmother",
      "category": "gods",
@@ -4519,7 +4519,7 @@
      },
      "teller": {
       "en": "a Hunter of the southern Board",
-      "es": "una Cazadora de la Junta del sur"
+      "es": "una Cazadora del Tablero del sur"
      },
      "entry": "warforged",
      "category": "people",

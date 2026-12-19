@@ -6303,8 +6303,8 @@
       "es": "Dónde se encuentra"
      },
      "value": {
-      "en": "The Hunters' Lodges, beside their Scouts and monster hunters",
-      "es": "Las Logias de los Cazadores, junto a sus Exploradores y cazadores de monstruos"
+      "en": "The Hunters' Lodges, beside their Pathfinders and monster hunters",
+      "es": "Las Logias de los Cazadores, junto a sus Rastreadores y cazadores de monstruos"
      },
      "ref": "lodge-hound#/facts/1"
     }
@@ -6317,8 +6317,8 @@
        "es": "Dónde se encuentra"
       },
       "value": {
-       "en": "The Hunters' Lodges, beside their Scouts and monster hunters",
-       "es": "Las Logias de los Cazadores, junto a sus Exploradores y cazadores de monstruos"
+       "en": "The Hunters' Lodges, beside their Pathfinders and monster hunters",
+       "es": "Las Logias de los Cazadores, junto a sus Rastreadores y cazadores de monstruos"
       },
       "ref": "lodge-hound#/facts/1"
      }
@@ -6400,8 +6400,8 @@
       "es": "¿Puede tenerlo un aventurero?"
      },
      "text": {
-      "en": "Only for a Hunter of the Scout branch, or one who takes monster contracts, and only when the Lodge assigns one.",
-      "es": "Solo un Cazador de la rama de los Exploradores, o uno que acepta contratos de monstruo, y solo cuando la Logia le asigna uno."
+      "en": "Only for a Hunter of the Pathfinder branch, or one who takes monster contracts, and only when the Lodge assigns one.",
+      "es": "Solo un Cazador de la rama de los Rastreadores, o uno que acepta contratos de monstruo, y solo cuando la Logia le asigna uno."
      },
      "ref": "lodge-hound#/sections/2"
     },
@@ -6438,7 +6438,7 @@
     {
      "text": {
       "en": "A lodge hound at the Jakupur Lodge has started tracking something the Board has not posted a contract for.",
-      "es": "Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que la Junta no ha publicado ningún contrato."
+      "es": "Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que el Tablero no ha publicado ningún contrato."
      },
      "teller": {
       "en": "heard at the Jakupur Lodge",

@@ -4132,7 +4132,7 @@
    {
     "title": "Del Bronce al Platino",
     "paragraphs": [
-     "El Bronce es el primer metal, y se prende después de las Pruebas de Ascensión y el Juramento. Los Cazadores de Plata ya probaron lo que valen, y votan en las asambleas de la Logia. Los Cazadores de Oro son maestros. Los de Platino son los Diez, y sus identidades son secretas; Lactinius es el único Platino conocido públicamente."
+     "El Bronce es el primer metal, y se prende después de las Pruebas de Ascensión y el Juramento; todos los Bronces llevan el mismo Sello sencillo. Los Cazadores de Plata ya probaron lo que valen: eligen una rama, diseñan su propio Sello y votan en las asambleas de la Logia. Los Cazadores de Oro son maestros. Los de Platino son los Diez, y sus identidades son secretas; Lactinius es el único Platino conocido públicamente."
     ]
    },
    {
@@ -4150,7 +4150,7 @@
    {
     "title": "El precio de un contrato",
     "paragraphs": [
-     "La Logia cobra su diezmo: un Ancla de cada diez. Los contratos publicados en la Junta son legales y se pagan con modestia. El trabajo del Mercado Gris, sin publicar, paga el doble, y le cuesta reputación a un Cazador si alguna vez sale a la luz. Los contratos de Platino no se publican nunca."
+     "La Logia cobra su diezmo: un Ancla de cada diez. Los contratos publicados en el Tablero son legales y se pagan con modestia. El trabajo del Mercado Gris, sin publicar, paga el doble, y le cuesta reputación a un Cazador si alguna vez sale a la luz. Los contratos de Platino no se publican nunca."
     ],
     "table": {
      "headers": [
@@ -6485,7 +6485,7 @@
    ],
    [
     "Dónde se encuentra",
-    "Las [[Logias|Lodges]] de los [[Cazadores|Hunters]], junto a sus Exploradores y cazadores de monstruos"
+    "Las [[Logias|Lodges]] de los [[Cazadores|Hunters]], junto a sus Rastreadores y cazadores de monstruos"
    ]
   ],
   "title": "Sabueso de Logia",
@@ -6505,7 +6505,7 @@
    {
     "title": "¿Puede tenerlo un aventurero?",
     "paragraphs": [
-     "Solo un Cazador de la rama de los Exploradores, o uno que acepta contratos de monstruo, y solo cuando la Logia le asigna uno."
+     "Solo un Cazador de la rama de los Rastreadores, o uno que acepta contratos de monstruo, y solo cuando la Logia le asigna uno."
     ]
    },
    {
@@ -6520,7 +6520,7 @@
    {
     "title": "Rumores",
     "paragraphs": [
-     "“Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que la Junta no ha publicado ningún contrato.” (se oye en la Logia de Jakupur)"
+     "“Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que el Tablero no ha publicado ningún contrato.” (se oye en la Logia de Jakupur)"
     ]
    }
   ]
@@ -14614,28 +14614,62 @@
  },
  "great-hunter-crews": {
   "gloss": "The Great Hunter Crews",
-  "subtitle": "Los nombres de la Junta",
-  "summary": "Las tripulaciones que cualquier isleño sabe nombrar, de la Marea Carmesí al Karnivool, y las tripulaciones rivales de la Junta.",
+  "subtitle": "Los nombres del Tablero",
+  "summary": "Las tripulaciones que cualquier isleño sabe nombrar, de la Marea Carmesí al Karnivool, y las cuatro tripulaciones rivales del Tablero: quién las navega, por qué son famosas y cuánto tiempo lleva su nombre en el Libro.",
   "title": "Las grandes tripulaciones de Cazadores",
-  "facts": [],
+  "facts": [
+   [
+    "El nombre más viejo",
+    "los [[Nueve Nacidos de la Sal|Saltborn Nine]], 160 años"
+   ],
+   [
+    "La más alta en el Escalafón",
+    "Titania del [[Cisne de Hierro|Iron Swan]], undécima"
+   ],
+   [
+    "Más de los Treinta",
+    "la [[Marea Carmesí|Crimson Tide]], cinco"
+   ],
+   [
+    "Más brazos",
+    "la [[Última Palabra|Last Word]], 584 en tres cascos"
+   ],
+   [
+    "Firmadas en",
+    "[[Ventoro|Goldwind]], Puertosur y Confín de Sal"
+   ],
+   [
+    "En ningún Registro",
+    "los [[Desolladores|Flensers]]"
+   ]
+  ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Las tripulaciones que todos saben nombrar",
     "paragraphs": [
-     "Tripulaciones famosas:",
-     "[[Marea Carmesí|Crimson Tide]]: el capitán Bramgard, que abrió y hundió la *[[Mirada del Abismo|Gaze of Abyss]]* en las [[Fauces del Kraken|Kraken's Maw]], y su primer oficial [[Albion Tempestad|Albion Tempest]].",
-     "[[Trueno Rodante|Rolling Thunder]]: los cocapitanes Uther y Gunther [[Malatormenta|Banestorm]].",
-     "[[Jubiloso|Jubilant]]: el capitán Johann Faust de la Casa Faust.",
-     "La [[Última Palabra|Last Word]]: el capitán Khaz'Aimar Maa'iq, el [[Manonegra|Blackhand]], con tres cascos bajo una mano negra abierta.",
-     "[[Céfiro|Zephyr]]: Sandros Magnus.",
-     "Karnivool: un barco de [[Cazadores|Hunters]] y un espectáculo ambulante a la vez, bajo el capitán y maestro de pista Avalan Grant.",
-     "[[Ira de la Retribución|Retribution's Wrath]]: Reinhardt Holst, desheredado por la Casa Holst; el Oro más joven, decimoséptimo en el [[Escalafón|Ranking]].",
-     "[[Cisne de Hierro|Iron Swan]]: Titania, que atravesó la línea pirata una y otra vez en las Fauces.",
-     "Las tripulaciones rivales de las que todo el mundo ha oído hablar:",
-     "La [[Estela Dorada|Gilded Wake]]: los niños mimados patrocinados por una casa de la capitana Odessa Braith, que llegan segundos y se llevan el crédito primero.",
-     "Los [[Nueve Nacidos de la Sal|Saltborn Nine]]: los nueve profesionales fríos, exactamente nueve, de la guardiana Rhona Cravoch, todos de acero tarvan.",
-     "Los [[Segundos Hijos|Second Sons]]: los nobles caídos en desgracia del capitán Lucan Alastor, temerarios, queribles y sin un centavo.",
-     "Los [[Desolladores|Flensers]]: los cazadores furtivos sin insignia de Petra [[Sauce|Sallow]], \"[[Cuchillo Viejo|Old Knife]]\", a los que ninguna [[Logia|Lodge]] decente nombra."
+     "Una compañía con barco toma el nombre del barco, como manda la costumbre, y estos son los barcos que conoce cada puerto."
+    ],
+    "list": [
+     "**Marea Carmesí.** El galeón del capitán Bramgard [[Yunquesal|Saltanvil]], firmado en Puertosur hace ciento treinta años. En las [[Fauces del Kraken|Kraken's Maw]] su tripulación le abrió el casco a la colosal *[[Mirada del Abismo|Gaze of Abyss]]* y la hundió, a un precio terrible, y en el alcázar de la propia Mirada su primer oficial, [[Albion Tempestad|Albion Tempest]], mató a su capitán. Su gente viste de rojo y negro.",
+     "**Cisne de Hierro.** El barco de metal sin velas de Titania, tripulado por fuego vivo: el único barco de vapor del mundo. En las Fauces atravesó una y otra vez la línea pirata. Su línea en el Registro tiene seis Cazadores y ni un solo brazo.",
+     "**La Última Palabra.** Khaz'Aimar Maa'iq, el [[Manonegra|Blackhand]], con tres cascos bajo una mano negra abierta: el galeón La Última Palabra y las fragatas El [[Martín Pescador|Kingfisher]] y La [[Garza|Heron]]. Ninguna compañía del Registro ha firmado más brazos, y las [[Logias|Lodges]] han aprendido que un contrato que toma la Última Palabra es un contrato que el Tablero puede cerrar.",
+     "**[[Trueno Rodante|Rolling Thunder]].** Una fragata pesada con dos capitanes, los hermanos Uther y Gunther [[Malatormenta|Banestorm]]. Firman juntos cada contrato, hasta la última Ola, y aun así cada temporada Uther queda un lugar por encima de Gunther en el [[Escalafón|Ranking]].",
+     "**[[Jubiloso|Jubilant]].** La fragata de Johann Faust, cabeza de la Casa Faust, cuyo plan ganó las Fauces del Kraken. En la batalla, el Jubiloso sostuvo la defensa de la Coalición.",
+     "**[[Céfiro|Zephyr]].** La balandra chica y rápida de Sandros Magnus, que le llena las velas con hechizos. La contratan por la velocidad, y las Logias dicen que ningún contrato que haya tomado ha llegado tarde.",
+     "**Karnivool.** Un barco de [[Cazadores|Hunters]] y un espectáculo ambulante a la vez, y la única compañía del Registro que vende boletos. Avalan Grant es su capitán y maestro de pista, un Plata a quien le han dicho más de una vez que puede ser Oro, y que cada vez se ha quedado en Plata.",
+     "**[[Ira de la Retribución|Retribution's Wrath]].** La balandra de Reinhardt Holst, con tres años en el Registro. Su capitán fue desheredado por la Casa Holst, es el Oro más joven de la historia y está decimoséptimo en el Escalafón sin haber preguntado nunca dónde está."
+    ]
+   },
+   {
+    "title": "Los rivales del Tablero",
+    "paragraphs": [
+     "Cuatro tripulaciones salen en cuanto se habla del Tablero, y solo tres de ellas están en el Registro."
+    ],
+    "list": [
+     "**La [[Estela Dorada|Gilded Wake]].** Los consentidos patrocinados de la capitana Odessa Braith. Una gran casa les paga los colores, los criados y el barco. Llegan segundos, se llevan el mérito primero y pelean con titulares y abogados tan a gusto como con espadas.",
+     "**Los Nueve Nacidos de la Sal.** Los profesionales fríos de la guardiana Rhona Cravoch, todos de acero tarvan, que se quedan con contratos ajenos terminándolos más rápido que nadie. Han firmado exactamente nueve Cazadores durante ciento sesenta años, y la silla de un miembro muerto se gana en una prueba.",
+     "**Los [[Segundos Hijos|Second Sons]].** Los nobles repudiados y oficiales expulsados del capitán Lucan Alastor, en busca de redención en el mar: temerarios, generosos y siempre sin un cobre. Te roban un contrato y después reparten la bolsa con la tripulación a la que se lo robaron.",
+     "**Los Desolladores.** Los [[ex-Cazadores|ex-Hunters]] sin insignia de Petra [[Sauce|Sallow]], \"[[Cuchillo Viejo|Old Knife]]\", que despiezan bestias protegidas en las [[Tierras Salvajes|Wilds]] y las [[Tierras de Huesos|Bonewilds]] y venden las partes a través de la [[Resaca|Undertow]]. No están en ningún Libro y por eso en ningún Registro, y ninguna Logia decente los nombra, aunque cada escribiente de Logia sabe dónde beben."
     ]
    },
    {
@@ -14732,6 +14766,15 @@
      ],
      "caption": "Las tripulaciones famosas, 175 EC"
     }
+   },
+   {
+    "title": "¿Sabías que?",
+    "list": [
+     "Cinco de los Treinta de esta temporada navegan en la Marea Carmesí: Bramgard, Albion Tempestad, el [[Ahorcador|Hangman]], Gorman y Kirith. Ninguna otra compañía tiene más de dos.",
+     "Los hermanos Malatormenta son los únicos capitanes del Registro impresos como uno solo, y comparten una sola carta del Escalafón. Cada año piden dos y cada año se las niegan.",
+     "La Ira de la Retribución es la compañía más joven del Registro con un capitán de Oro.",
+     "Nadie ha visto nunca al Cisne de Hierro cargar carbón."
+    ]
    }
   ]
  },
@@ -14746,7 +14789,7 @@
    ],
    [
     "Precio en el Crisol",
-    "10 [[Orsales|Orsals]], dos por año como máximo"
+    "10 [[Anclas|Anchors]], dos por año como máximo"
    ],
    [
     "Precio en el mercado negro",
@@ -14760,16 +14803,33 @@
   "title": "El Hierro",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "No es un rango",
     "paragraphs": [
-     "No hay un rango de Hierro. Para presentarte a las [[Pruebas de Ascensión|Trials of Ascension]] anuales necesitas el aval de un Cazador, que casi siempre es un hierro: una moneda de hierro acuñada con el escudo de los [[Cazadores|Hunters]].",
-     "Solo se acuñan 300 hierros por año.",
-     "Quien presenta un hierro se presenta a las Pruebas. Si pierdes el tuyo y otro lo usa, ese es tu problema.",
-     "A un candidato que lleva uno se le dice un hierro, y \"todavía lleva hierro\" quiere decir un novato que todavía no se ha presentado a las Pruebas.",
-     "Los Cazadores compran hierros en el [[Crisol|Crucible]] de [[Fuerte de Hierro|Ironfort]], hasta dos por año a 10 Orsales cada uno, o se los ganan en contratos importantes. Algunos contratos pagan con un hierro, y un Cazador puede pedir uno como parte de la paga.",
-     "La mayoría de los candidatos trabaja bajo el Cazador que les dio el hierro. Solo es un deber si el hierro se dio con esa condición; un hierro dado sin ataduras no obliga a nada.",
+     "No hay un rango de Hierro. Para presentarte a las [[Pruebas de Ascensión|Trials of Ascension]] anuales necesitas el aval de un Cazador, que casi siempre es un hierro: una moneda de hierro acuñada con el escudo de los [[Cazadores|Hunters]]. Solo se acuñan 300 por año.",
+     "A un candidato que lleva uno se le dice un hierro, y \"todavía lleva hierro\" quiere decir un novato que todavía no se ha presentado a las Pruebas."
+    ]
+   },
+   {
+    "title": "Cómo conseguir uno",
+    "list": [
+     "**Del Crisol.** Un Cazador puede comprar hasta dos por año en el [[Crisol|Crucible]] de [[Fuerte de Hierro|Ironfort]], a 10 [[Anclas|Anchors]] cada uno.",
+     "**De un contrato.** Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de la paga.",
+     "**En el mercado negro.** En la [[Resaca|Undertow]] un hierro vale de 150 a 300 [[Anclas|Anchors]] en la última temporada antes de las Pruebas.",
+     "**Quien lo presenta, se presenta.** Si pierdes el tuyo y otro lo usa, ese es tu problema."
+    ]
+   },
+   {
+    "title": "El Cazador que lo dio",
+    "paragraphs": [
+     "La mayoría de los candidatos trabaja bajo el Cazador que les dio el hierro. Solo es un deber si el hierro se dio con esa condición; un hierro dado sin ataduras no obliga a nada."
+    ]
+   },
+   {
+    "title": "El cuño de un año",
+    "paragraphs": [
      "Los hierros de cada año se acuñan con un cuño nuevo, así que el del año pasado no vale nada. Puedes presentarte a las Pruebas cuantas veces quieras, si sobrevives, pero cada intento necesita un hierro nuevo.",
-     "El mercado de hierros es de temporada. El Crisol acuña los hierros del año uno o dos meses después de las Pruebas, así que el mercado cierra durante esa ventana y vuelve a abrir el resto del año, con su punto más alto cuando se acercan las siguientes Pruebas. En la [[Resaca|Undertow]] un hierro vale de 150 a 300 Anclas en esa última temporada."
+     "El mercado de hierros es de temporada. El Crisol acuña los hierros del año uno o dos meses después de las Pruebas, así que el mercado cierra durante esa ventana y vuelve a abrir el resto del año, con su punto más alto cuando se acercan las siguientes Pruebas.",
+     "En el Voto el hierro se engasta en el reverso del [[Sello|Sigil]] de Bronce nuevo, y desde entonces se va con su Cazador, de Sello en Sello."
     ]
    }
   ]
@@ -14777,7 +14837,7 @@
  "sigil": {
   "gloss": "The Sigil",
   "subtitle": "La insignia que conoce a su portador",
-  "summary": "La insignia de rango de un Cazador, forjada en la Logia de Ventoro. Está atada a su portador: cualquier otro que la tenga sufre, y peor mientras más alto sea el rango.",
+  "summary": "La insignia de rango de un Cazador, hecha en un solo cuarto de la Logia de Ventoro y maldita contra cualquiera que no sea su portador. Todos los Bronces llevan el mismo disco sencillo; en Plata, el Cazador elige una rama y diseña el suyo.",
   "facts": [
    [
     "Forjado en",
@@ -14785,31 +14845,40 @@
    ],
    [
     "Ramas",
-    "Mago, Explorador, Diplomático, Guerrero"
+    "Matador, Canalizador, Rastreador, Heraldo, Guardián, Artífice, Explorador de profundidades"
+   ],
+   [
+    "Ramas por Cazador",
+    "dos como máximo"
+   ],
+   [
+    "La maldición",
+    "peor con cada rango, y nunca mortal"
+   ],
+   [
+    "En el reverso",
+    "un nombre, un año y el hierro"
    ]
   ],
   "title": "El Sello",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Un solo cuarto",
     "paragraphs": [
-     "Todos los Sellos de los Cazadores se hacen en un solo lugar: la Forja de Sellos de la Logia de Ventoro, a manos de los [[Forjasellos|Sigilwrights]] bajo el [[Maestro Forjasellos|Master Sigilwright]], uno de los títulos más prestigiosos del gremio.",
-     "La maldición se forja adentro. Un [[Sello|Sigil]] que lleva cualquiera que no sea su portador legítimo obra sobre él, y mientras más tiempo lo tenga, peor se pone. Nada de eso mata.",
-     "Bronce: un dolor de cabeza leve, y un adormecimiento en la mano que se extiende con el tiempo.",
-     "Plata: náuseas y vómitos, desmayos y una pérdida lenta de fuerza.",
-     "Oro: como un veneno mortal que se apodera del cuerpo: fiebre, debilidad y un dolor que crece hora tras hora.",
-     "El rango protege. Un [[Cazador de Plata|Silver Hunter]] es inmune a un Sello de Bronce, y un [[Cazador de Oro|Gold Hunter]] a los de Plata y Bronce.",
-     "Ramas. Cada [[Cazador|Hunter]] pertenece a una rama, y la rama se trabaja en el Sello:",
-     "Mago: motivos arcanos, cristales y glifos.",
-     "Explorador: plumas, flechas y depredadores.",
-     "Diplomático: pergaminos, ramas de olivo y símbolos de unión.",
-     "Guerrero: escudos, armas y líneas audaces.",
-     "Diseño por rango:",
-     "Bronce: una sola pieza simple de bronce, con el hierro del Cazador que respondió por él engastado en el reverso.",
-     "Plata: grabado, muchas veces con incrustaciones de gemas o detalles finos.",
-     "Oro: recargado y hecho de varios materiales, mostrando las hazañas del portador. Un Sello de Oro puede llevar dos ramas.",
-     "Platino: platino encantado de una hechura que nadie más puede igualar.",
-     "Sellos despiertos. Rara vez, un Sello despierta: se vuelve una cosa consciente con una personalidad propia y se une a su portador como un compañero."
+     "Todos los Sellos de las islas se hacen en un solo lugar: la Forja de Sellos de la Logia de Ventoro, a manos de los [[Forjasellos|Sigilwrights]] bajo el [[Maestro Forjasellos|Master Sigilwright]], uno de los títulos más prestigiosos del gremio. Un Cazador de la Logia de Frosthold y una Cazadora de la Logia de Jakupur llevan insignias salidas del mismo cuarto.",
+     "Un Sello es prestado, como dice el [[Código|Code]], y vuelve a la Logia cuando su Cazador cae."
+    ]
+   },
+   {
+    "title": "La maldición",
+    "paragraphs": [
+     "La maldición se forja adentro. Un [[Sello|Sigil]] que lleva cualquiera que no sea su portador legítimo obra sobre él, y mientras más tiempo lo tenga, peor se pone. Nada de eso mata."
+    ],
+    "list": [
+     "**Bronce:** un dolor de cabeza leve, y un adormecimiento en la mano que se extiende con el tiempo.",
+     "**Plata:** náuseas y vómitos, desmayos y una pérdida lenta de fuerza.",
+     "**Oro:** como un veneno mortal que se apodera del cuerpo: fiebre, debilidad y un dolor que crece hora tras hora.",
+     "**El rango protege.** Un [[Cazador de Plata|Silver Hunter]] es inmune a un Sello de Bronce, y un [[Cazador de Oro|Gold Hunter]] a los de Plata y Bronce."
     ]
    },
    {
@@ -14818,13 +14887,13 @@
      "Un Sello muestra para qué sirve su portador. Todos se hacen en la Forja de Sellos."
     ],
     "list": [
-     "**El Bronce es igual para todos.** Un [[Cazador de Bronce|Bronze Hunter]] todavía no tiene rama. Todos los Sellos de Bronce son el mismo disco sencillo con la marca común de la orden, la [[Estrella y la Ola|Star and Wave]], y el hierro del Cazador que respondió por el portador engastado en el reverso.",
+     "**El Bronce es igual para todos.** Un [[Cazador de Bronce|Bronze Hunter]] todavía no tiene rama. Todos los Sellos de Bronce son el mismo disco sencillo con la marca común de la orden, la [[Estrella y la Ola|Star and Wave]], y el hierro del Cazador que respondió por el portador engastado en el reverso. El hierro se queda con su Cazador: cada vez que sube y recibe un Sello nuevo, el mismo hierro se engasta en el reverso.",
      "**En Plata, eliges.** Un Plata nuevo declara una rama y diseña su propio Sello con un Forjasellos. El emblema de la rama tiene que estar en el centro. La forma, el campo, el adorno y la piedra son suyos.",
      "**Dos ramas:** un Cazador puede pertenecer a más de una rama, y dos es el límite. Los emblemas se cruzan, el primero ganado encima, como la hoja y la pluma de [[Albion Tempestad|Albion Tempest]].",
      "**Ramas honorarias:** un maestro de una rama puede apadrinar a un Cazador y nombrarlo miembro honorario, por un trabajo bien hecho por alguien que no puede dedicarle todo su tiempo. El maestro responde por ese trabajo. No lleva emblema. Se muestra con la piedra de esa rama, puesta pequeña al pie del Sello. Albion Tempestad es Artífice honorario.",
      "**Oro:** se vuelve a fundir en oro según el diseño del portador, con un clavo por cada gran hazaña del Libro, hasta ocho.",
      "**Platino:** pálido, y desnudo. Muestra su diseño a su portador y a nadie más.",
-     "**El pie y el reverso:** la marca de la [[Logia|Lodge]] al pie; en el reverso, un nombre y un año."
+     "**El pie y el reverso:** la marca de la [[Logia|Lodge]] al pie; en el reverso, un nombre, un año y el hierro."
     ]
    },
    {
@@ -14887,6 +14956,12 @@
     }
    },
    {
+    "title": "Sellos despiertos",
+    "paragraphs": [
+     "Muy rara vez, un Sello despierta. Se vuelve una cosa consciente con una personalidad propia, se une a su portador como un compañero y cambia con él a medida que sube de rango."
+    ]
+   },
+   {
     "title": "Dibuja el tuyo",
     "paragraphs": [
      "La sección de [[Aventureros|Adventurers]] tiene un banco de Sellos: elige un rango y una o dos ramas, y dibuja la insignia."
@@ -14897,7 +14972,7 @@
     "paragraphs": [],
     "list": [
      "Cada Sello de las islas se hace en un solo cuarto, la Forja de Sellos de la Logia de Ventoro.",
-     "El reverso de un Sello lleva un nombre y un año, y nada más.",
+     "El reverso de un Sello lleva un nombre, un año y el hierro que dejó a su portador presentarse a las Pruebas, donde todavía se ve el cuño de ese año.",
      "Nadie más que los Diez sabe lo que hay en un Sello de Platino.",
      "A un Bronce que dice que ya sabe cuál es su rama le piden, con cariño, que lo vuelva a decir dentro de tres años.",
      "Un Cazador con tres ramas es un chiste que cuentan los Cazadores sobre la gente que no sabe decir que no."
@@ -14908,40 +14983,64 @@
  "trials-of-ascension": {
   "gloss": "The Trials of Ascension",
   "subtitle": "La prueba de cada año",
-  "summary": "El examen anual de los Cazadores, que se hace en el mes de Ezra. Su último tramo es el Voto, donde el hierro del candidato se engasta en un Sello de Bronce nuevo.",
+  "summary": "El examen anual de los Cazadores, que se hace en el mes de Ezra en varios puertos con Logia, los mismos días. Necesitas un hierro para presentarte, y su último tramo es el Voto, donde el hierro del candidato se engasta en un Sello de Bronce nuevo.",
   "facts": [
    [
     "Cuándo",
     "una vez al año, en Ezra"
    ],
    [
+    "Dónde",
+    "varios puertos con [[Logia|Lodge]], los mismos días"
+   ],
+   [
     "Entrada",
-    "un hierro"
+    "un hierro con el cuño de ese año"
    ],
    [
     "Termina con",
     "el [[Voto|Vow]] y el [[Juramento|Oath]]"
+   ],
+   [
+    "Después",
+    "el Escalafón publicado completo, y la temporada de firmas"
    ]
   ],
   "title": "Las Pruebas de Ascensión",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Una vez al año, en Ezra",
     "paragraphs": [
-     "Las [[Pruebas de Ascensión|Trials of Ascension]] son el examen de los [[Cazadores|Hunters]], y se hacen una vez al año, en Ezra, el mes de [[Mástil y Vela|Mast and Sail]].",
-     "Necesitas un hierro para presentarte.",
-     "Los que aprueban hacen el Juramento y quedan hechos Bronce.",
-     "A un candidato que reprueba se le anima a presentarse otra vez; a unos pocos se les ofrecen en cambio puestos de apoyo: escribientes, intendentes, personal de la [[Logia|Lodge]] y las manos que mantienen en el mar los barcos de los Cazadores.",
-     "Soltar el hierro. El último tramo de las [[Pruebas|Trials]] es el Voto, donde el candidato hace el Juramento ante el salón. El hierro que llevaba se engasta en el reverso de su nuevo [[Sello|Sigil]] de Bronce mientras el salón mira.",
-     "Dale la vuelta al Sello de cualquier Cazador y se ve el cuño de ese año.",
-     "Por eso cada Sello de Bronce lleva el hierro del Cazador que respondió por él.",
-     "El hierro queda gastado en el Sello, así que no se puede vender, empeñar ni volver a presentar."
+     "Las [[Pruebas de Ascensión|Trials of Ascension]] son el examen de los [[Cazadores|Hunters]]. Se hacen una vez al año, en Ezra, el mes de [[Mástil y Vela|Mast and Sail]], bajo el escudo de Ezra, y en varios puertos con Logia los mismos días. Los que aprueban hacen el Juramento y quedan hechos Bronce.",
+     "Los sacerdotes de Ezra bendicen a cada candidato la mañana de la primera prueba. Para el mediodía, la mitad de los candidatos se pintó un ala negra en la cara interna de la muñeca, por Kyrrathul, a quien le rezan la noche antes los Cazadores que quieren subir de rango."
     ]
    },
    {
-    "title": "Copiar los Artículos",
+    "title": "La manera de entrar",
     "paragraphs": [
-     "Antes de las Pruebas cada candidato copia a mano los [[Artículos de Fuerte de Hierro|Ironfort Articles]] y entrega la copia. En el Voto, el candidato dice solo seis versos del [[Código|Code]], y el salón responde con el séptimo."
+     "Necesitas un hierro para presentarte a las Pruebas: el aval de un Cazador, una moneda de hierro que el [[Crisol|Crucible]] acuña con un cuño nuevo cada año. El hierro del año pasado no vale nada.",
+     "Antes de las Pruebas cada candidato copia a mano los [[Artículos de Fuerte de Hierro|Ironfort Articles]] y entrega la copia."
+    ]
+   },
+   {
+    "title": "Soltar el hierro",
+    "paragraphs": [
+     "El último tramo de las Pruebas es el Voto. Ante el salón, el candidato dice solo los primeros seis versos del [[Código|Code]], y el salón responde con el séptimo. Después hace el Juramento, y el hierro que llevaba se engasta en el reverso de su nuevo [[Sello|Sigil]] de Bronce mientras el salón mira.",
+     "Dale la vuelta al Sello de cualquier Cazador y se ve el cuño de ese año. Cada Sello de Bronce lleva el hierro del Cazador que respondió por él, y el hierro queda gastado: no se puede vender, empeñar ni volver a presentar. En cambio, se va con su Cazador, de Sello en Sello a medida que sube."
+    ]
+   },
+   {
+    "title": "Los que reprueban",
+    "paragraphs": [
+     "A un candidato que reprueba se le anima a presentarse otra vez a las Pruebas, cuantas veces quiera, si sobrevive, con un hierro nuevo cada vez. A unos pocos se les ofrecen en cambio puestos de apoyo: escribientes, intendentes, personal de la Logia y las manos que mantienen en el mar los barcos de los Cazadores."
+    ]
+   },
+   {
+    "title": "Después del Voto",
+    "list": [
+     "**El Escalafón.** El día del Voto se publica completo el [[Escalafón|Ranking]] del año, y el [[Círculo de los Entintadores|Inkers' Circle]] saca la nueva temporada de las Cartas del Escalafón.",
+     "**La temporada de firmas.** En las semanas después del Voto, las compañías viejas cortejan a los Bronces nuevos de cada puerto con Logia, con cenas, retos y ofertas. Un Bronce con tres invitaciones es la comidilla de la Logia. Uno sin ninguna firma una línea nueva, y algunos de los grandes nombres empezaron justo así.",
+     "**Los hierros nuevos.** El Crisol acuña los hierros del año siguiente uno o dos meses después de las Pruebas, y el mercado de hierros cierra hasta que están listos."
     ]
    }
   ]
@@ -20402,7 +20501,7 @@
    {
     "title": "Los fieles",
     "paragraphs": [
-     "En la práctica la [[Universidad|University]] de [[Ventoro|Goldwind]] es su casa, aunque nunca lo ha dicho en sus estatutos. Los gnomos se inclinan hacia él, junto a Rhor y a su propio Tik. Sus sacerdotes son más a menudo bibliotecarios y examinadores que predicadores."
+     "En la práctica la [[Universidad de Kalvatar|University of Kalvatar]] es su casa, aunque nunca lo ha dicho en sus estatutos. Los gnomos se inclinan hacia él, junto a Rhor y a su propio Tik. Sus sacerdotes son más a menudo bibliotecarios y examinadores que predicadores."
     ]
    },
    {
@@ -21593,7 +21692,7 @@
     "title": "Rumores",
     "paragraphs": [
      "“La historia de Halvenir, la que los campesinos no cuentan, la tiene a ella adentro.” (un guardián del canto de las Tierras Salvajes)",
-     "“Los sporrn no le tienen nada de miedo. Dicen que ella es la mitad de algo, y que ellos guardan la otra mitad.” (un Cazador de la Junta del sur)"
+     "“Los sporrn no le tienen nada de miedo. Dicen que ella es la mitad de algo, y que ellos guardan la otra mitad.” (un Cazador del Tablero del sur)"
     ]
    }
   ]
@@ -32183,14 +32282,14 @@
  },
  "khaz-aimar-maa-iq": {
   "title": "Khaz'Aimar Maa'iq",
-  "subtitle": "El Manonegra: un contrato que la Junta puede cerrar",
+  "subtitle": "El Manonegra: un contrato que el Tablero puede cerrar",
   "summary": "Capitán de la compañía de Cazadores La Última Palabra: un antiguo corsario de las islas secas con un brazo de obsidiana negra, cuya palabra es lo único que no vende.",
   "sections": [
    {
     "title": "Historia",
     "paragraphs": [
      "Khaz'Aimar Maa'iq capitanea La Última Palabra, una de las grandes tripulaciones de Cazadores, y la compañía lleva el nombre de su nave insignia, como manda la costumbre. Toma los contratos de las Logias y no jura lealtad a ninguna casa, corona ni bandera; como todo Cazador, solo responde a los [[Artículos de Fuerte de Hierro|Ironfort Articles]]. Su primera oficial es su esposa, Imra; en su tripulación están Ashok y Tecton; y a todos los llama la familia que eligió.",
-     "Un contrato que toma La Última Palabra es un contrato que la Junta puede cerrar: eso significa el nombre, y las Logias han aprendido a creerlo.",
+     "Un contrato que toma La Última Palabra es un contrato que el Tablero puede cerrar: eso significa el nombre, y las Logias han aprendido a creerlo.",
      "Antes del sello navegó como corsario con patente de corso, desde las islas secas de las Tierras Salvajes del Sur. Todavía viste como uno: turbante ornamentado, prendas oscuras con detalles dorados, capa, faja verde, y los anillos y brazaletes de las islas secas subiéndole por el antebrazo, pero solo por el izquierdo."
     ]
    },
@@ -32214,7 +32313,7 @@
    {
     "title": "Su palabra",
     "paragraphs": [
-     "Miente, engaña, negocia y pelea sucio, y no finge lo contrario: es un corsario de oficio, no un caballero. Pero cuando da su palabra, la promesa deja de estar en venta, y ni un rey, ni un enemigo, ni una fortuna pueden comprarla de vuelta. Por eso la Junta confía en La Última Palabra: los Cazadores juran que los contratos atan, y él es de los pocos que lo cumple sin que nadie lo vigile.",
+     "Miente, engaña, negocia y pelea sucio, y no finge lo contrario: es un corsario de oficio, no un caballero. Pero cuando da su palabra, la promesa deja de estar en venta, y ni un rey, ni un enemigo, ni una fortuna pueden comprarla de vuelta. Por eso el Tablero confía en La Última Palabra: los Cazadores juran que los contratos atan, y él es de los pocos que lo cumple sin que nadie lo vigile.",
      "“[[Todo tiene precio hasta que Khaz'Aimar te da su palabra. Después de eso, no hay Orsales suficientes en todas las islas.|Everything has a price until Khaz'Aimar gives you his word. After that, there aren't enough Orsals in all the islands.]]”"
     ]
    },
@@ -32409,19 +32508,19 @@
  "odessa-braith": {
   "title": "Odessa Braith",
   "subtitle": "Segunda en llegar, primera en los pliegos",
-  "summary": "Capitana de la Estela Dorada, los consentidos patrocinados de la Junta, que llegan segundos, se llevan el mérito primero y pelean con titulares y abogados tan a gusto como con espadas.",
+  "summary": "Capitana de la Estela Dorada, los consentidos patrocinados del Tablero, que llegan segundos, se llevan el mérito primero y pelean con titulares y abogados tan a gusto como con espadas.",
   "sections": [
    {
     "title": "La Estela Dorada",
     "paragraphs": [
-     "La Estela Dorada es una de las tripulaciones rivales con nombre de la Junta, y la más famosa de todas en los pliegos de noticias. Su gente son consentidos patrocinados: una gran casa les paga los colores, los criados y el barco, y espera ver su nombre en cada historia que traen a casa. Llegan segundos y se llevan el mérito primero.",
+     "La Estela Dorada es una de las tripulaciones rivales con nombre del Tablero, y la más famosa de todas en los pliegos de noticias. Su gente son consentidos patrocinados: una gran casa les paga los colores, los criados y el barco, y espera ver su nombre en cada historia que traen a casa. Llegan segundos y se llevan el mérito primero.",
      "Pelean con titulares y abogados tan a gusto como con espadas, y ganan más contratos en los pliegos que en el agua. El [[Círculo de los Entintadores|Inkers’ Circle]] imprime sus cartas, y las cartas se venden."
     ]
    },
    {
     "title": "El patrocinio",
     "paragraphs": [
-     "Las grandes casas y las firmas del Congreso patrocinan tripulaciones de Cazadores como patrocinan cuadras de carreras: colores, criados y expectativas. La gloria sube; el escándalo baja. La Estela Dorada es el modelo del arreglo, y la razón por la que media Junta no comparte muelle con una tripulación patrocinada."
+     "Las grandes casas y las firmas del Congreso patrocinan tripulaciones de Cazadores como patrocinan cuadras de carreras: colores, criados y expectativas. La gloria sube; el escándalo baja. La Estela Dorada es el modelo del arreglo, y la razón por la que la mitad de las tripulaciones del Tablero no comparte muelle con una tripulación patrocinada."
     ]
    },
    {
@@ -32472,13 +32571,13 @@
    {
     "title": "Exactamente nueve",
     "paragraphs": [
-     "Los Nueve Nacidos de la Sal son una de las tripulaciones rivales con nombre de la Junta: profesionales fríos e impecables que se quedan con contratos ajenos simplemente terminándolos más rápido que nadie. Siempre son nueve. Nadie los ha visto reclutar, y nadie los ha visto enterrar a nadie."
+     "Los Nueve Nacidos de la Sal son una de las tripulaciones rivales con nombre del Tablero: profesionales fríos e impecables que se quedan con contratos ajenos simplemente terminándolos más rápido que nadie. Siempre son nueve. Nadie los ha visto reclutar, y nadie los ha visto enterrar a nadie."
     ]
    },
    {
     "title": "Cómo trabajan",
     "paragraphs": [
-     "Los Nueve leen la Junta antes de que nadie más en la Logia esté despierto, toman el contrato que nadie supo ponerle bien el precio, y están de vuelta antes de que la tripulación que pensaba tomarlo haya terminado de desayunar. Las otras tripulaciones lo llaman robar contratos. Las [[Logias|Lodges]] lo llaman un contrato cerrado, y pagan."
+     "Los Nueve leen el Tablero antes de que nadie más en la Logia esté despierto, toman el contrato que nadie supo ponerle bien el precio, y están de vuelta antes de que la tripulación que pensaba tomarlo haya terminado de desayunar. Las otras tripulaciones lo llaman robar contratos. Las [[Logias|Lodges]] lo llaman un contrato cerrado, y pagan."
     ]
    },
    {
@@ -32529,18 +32628,18 @@
  "lucan-alastor": {
   "title": "Lucan Alastor",
   "subtitle": "Repudiado, generoso, siempre sin un cobre",
-  "summary": "Capitán de los Segundos Hijos, una tripulación rival de la Junta hecha de nobles repudiados y oficiales expulsados en busca de redención: temerarios, generosos y siempre sin un cobre.",
+  "summary": "Capitán de los Segundos Hijos, una tripulación rival del Tablero hecha de nobles repudiados y oficiales expulsados en busca de redención: temerarios, generosos y siempre sin un cobre.",
   "sections": [
    {
     "title": "Los Segundos Hijos",
     "paragraphs": [
-     "Los Segundos Hijos son una de las tripulaciones rivales con nombre de la Junta: nobles repudiados y oficiales expulsados que buscan su redención en el mar. Son temerarios, generosos y están siempre sin un cobre. Cada tripulación de la Junta tiene una historia de los Segundos Hijos salvándola, y otra de los Segundos Hijos empeorando las cosas."
+     "Los Segundos Hijos son una de las tripulaciones rivales con nombre del Tablero: nobles repudiados y oficiales expulsados que buscan su redención en el mar. Son temerarios, generosos y están siempre sin un cobre. Cada tripulación del Tablero tiene una historia de los Segundos Hijos salvándola, y otra de los Segundos Hijos empeorando las cosas."
     ]
    },
    {
     "title": "Amigos-enemigos",
     "paragraphs": [
-     "Las otras tripulaciones de la Junta los llaman amigos-enemigos, y lo dicen por las dos mitades. Los Segundos Hijos te roban un contrato y después reparten la bolsa con la tripulación a la que se lo robaron; se quedan con un muelle y después invitan una ronda a todos los que están en él. Pierden más peleas contra los abogados de la [[Estela Dorada|Gilded Wake]] que contra cualquier bestia."
+     "Las otras tripulaciones del Tablero los llaman amigos-enemigos, y lo dicen por las dos mitades. Los Segundos Hijos te roban un contrato y después reparten la bolsa con la tripulación a la que se lo robaron; se quedan con un muelle y después invitan una ronda a todos los que están en él. Pierden más peleas contra los abogados de la [[Estela Dorada|Gilded Wake]] que contra cualquier bestia."
     ]
    },
    {
@@ -33010,7 +33109,7 @@
     "title": "Antecedentes",
     "paragraphs": [
      "Crys es un forjado y un paladín, que juró el juramento de los antiguos: el viejo juramento de las cosas verdes, de la luz y de la alegría que vale la pena defender.",
-     "Crys es un [[Cazador|Hunter]] con cierta fama en el sur. Nadie en la Junta sabe quién construyó a Crys, y Crys no lo dice."
+     "Crys es un [[Cazador|Hunter]] con cierta fama en el sur. Nadie en el Tablero sabe quién construyó a Crys, y Crys no lo dice."
     ]
    },
    {
@@ -41196,7 +41295,7 @@
    ],
    [
     "Un hierro",
-    "10 [[Orsales|Orsals]] en el [[Crisol|Crucible]], dos al año como máximo"
+    "10 [[Anclas|Anchors]] en el [[Crisol|Crucible]], dos al año como máximo"
    ]
   ],
   "sections": [
@@ -41253,7 +41352,7 @@
      "No existe el rango de Hierro. Para presentarse a las **[[Pruebas de Ascensión|Trials of Ascension]]** de cada año un candidato necesita el aval de un Cazador, casi siempre un **hierro**: una moneda de hierro acuñada con el escudo de los Cazadores, solo 300 al año."
     ],
     "list": [
-     "**El costo.** Un hierro le cuesta a un Cazador 10 Orsales en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo. Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de su paga.",
+     "**El costo.** Un hierro le cuesta a un Cazador 10 Anclas en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo. Algunos contratos importantes pagan con un hierro, y un Cazador puede pedir uno como parte de su paga.",
      "**El candidato.** Un candidato que lleva un hierro no toma contratos propios. Casi todos trabajan bajo el Cazador que les dio el hierro, por la comida y de 2 a 5 Mareas el trabajo, hasta las [[Pruebas|Trials]].",
      "**El cuño.** Los hierros de cada año se acuñan con un cuño nuevo, y los del año pasado no valen nada. Vendérselo a un esperanzado que no sabe distinguir los cuños es la estafa más vieja de los muelles.",
      "**En los muelles,** un hierro se vende por 150 a 300 Anclas en la temporada antes de las Pruebas, y nadie pregunta de dónde salió."
@@ -47227,11 +47326,11 @@
    ],
    [
     "La primera campana",
-    "1,000 [[Orsales|Orsals]]"
+    "1,000 [[Anclas|Anchors]]"
    ],
    [
     "La última campana de oro",
-    "23,000 Orsales"
+    "23,000 Anclas"
    ],
    [
     "Cada campana",
@@ -47246,8 +47345,8 @@
    {
     "title": "El precio de una campana",
     "paragraphs": [
-     "Cada campana cuesta una cuarta parte más que la anterior, redondeada como les gustan las cuentas a los Cronistas. Una compañía nueva hace sonar su primera campana de bronce por mil Orsales. La primera campana de plata y la primera de oro son las campanas del Ascenso: una compañía solo las llena cuando la mayoría de sus [[Cazadores|Hunters]] tiene ese rango, y cuando una suena, las campanas viejas salen del cordón.",
-     "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Orsales en su cuenta. Menos de una docena de compañías de las islas lo ha logrado alguna vez, y todas son más viejas que su miembro más viejo."
+     "Cada campana cuesta una cuarta parte más que la anterior, redondeada como les gustan las cuentas a los Cronistas. Una compañía nueva hace sonar su primera campana de bronce por mil Anclas. La primera campana de plata y la primera de oro son las campanas del Ascenso: una compañía solo las llena cuando la mayoría de sus [[Cazadores|Hunters]] tiene ese rango, y cuando una suena, las campanas viejas salen del cordón.",
+     "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Anclas en su cuenta. Menos de una docena de compañías de las islas lo ha logrado alguna vez, y todas son más viejas que su miembro más viejo."
     ],
     "table": {
      "headers": [
@@ -47284,14 +47383,14 @@
        "23,000"
       ]
      ],
-     "caption": "El precio de cada campana, en Orsales"
+     "caption": "El precio de cada campana, en Anclas"
     }
    },
    {
     "title": "Llenar una campana",
     "paragraphs": [
-     "Tres cosas llenan una campana: las hazañas (la paga entera de cada contrato que la compañía cumple), la parte del cordón (lo que sus miembros pagan a su cofre) y los regalos (donaciones en moneda o en especie, entre ellas las bolsas de los patrocinadores). Cada una de las tres tiene que poner por lo menos una quinta parte de cada campana. De ahí en adelante, la compañía la llena como quiera.",
-     "Así, una compañía de Bronce con dos campanas necesita mil quinientos Orsales para la tercera, y por lo menos trescientos de cada fuente. Derriba un draco de río por novecientos, sus miembros meten trescientos al cofre durante la temporada, y un proveedor de barcos que quiere su marca bajo sus colores da otros trescientos. El [[Cronista|Chronicler]] lo pesa, y la campana suena."
+     "Tres cosas llenan una campana: las hazañas (la paga entera de cada contrato que la compañía cumple), la parte del cordón (lo que sus miembros pagan a su cofre) y los regalos (donaciones en moneda o en especie, entre ellas las bolsas de los patrocinadores). Cada una de las tres tiene que poner por lo menos una quinta parte de cada campana. De ahí en adelante, la compañía la llena como quiera. Los Orsales y las demás monedas se convierten a su valor en Anclas antes de que el Cronista las anote en la cuenta.",
+     "Así, una compañía de Bronce con dos campanas necesita 1,500 Anclas para la tercera, al menos 300 de cada fuente. A lo largo de varias temporadas, sus contratos suman 900 Anclas, incluida la caza de un draco de río. Sus miembros aportan 300 Anclas al cofre, y un proveedor de barcos que quiere su marca bajo sus colores dona otras 300 Anclas. El Cronista lo pesa, y la campana suena."
     ]
    },
    {
@@ -49725,7 +49824,7 @@
     "paragraphs": [
      "“Los que los hicieron ya no están, y la Universidad no quiere decir quiénes eran. Yo creo que la Universidad lo sabe.” (un encuadernador de Ventoro)",
      "“Hay más de ellos dormidos bajo lo Salvaje que despiertos arriba. Salones enteros, parados en filas.” (un guía de Jakupur)",
-     "“No todos se hicieron con forma de persona. Una tripulación que venía del sur jura que vio un dragón de metal dorado que estaba quieto como una estatua hasta que se movió.” (una Cazadora de la Junta del sur)"
+     "“No todos se hicieron con forma de persona. Una tripulación que venía del sur jura que vio un dragón de metal dorado que estaba quieto como una estatua hasta que se movió.” (una Cazadora del Tablero del sur)"
     ]
    },
    {
@@ -50490,7 +50589,7 @@
    "Logia de los Cazadores"
   ],
   "subtitle": "El cuartel de los Cazadores en Ventoro",
-  "summary": "Un salón, una logia y una fortaleza suben por los acantilados de Ventoro junto a una sola catarata que ruge.",
+  "summary": "Tres niveles suben por los acantilados de Ventoro junto a una sola catarata que ruge: el Salón de los Cazadores al pie, la Logia de Ventoro en la terraza del medio y el recinto de los Cazadores de Platino sobre la cascada. En la Logia se hace cada Sello de las islas.",
   "facts": [
    [
     "Ciudad",
@@ -50503,25 +50602,39 @@
    [
     "Niveles",
     "Salón, [[Logia|Lodge]] y campos de entrenamiento, recinto de los Cazadores de Platino"
+   ],
+   [
+    "Se hace aquí",
+    "cada [[Sello|Sigil]] de las islas, en la [[Forja de Sellos|Sigil-Forge]]"
+   ],
+   [
+    "Nunca cierra",
+    "el vestíbulo de la Logia"
    ]
   ],
   "sections": [
    {
     "title": "El Salón al pie de la cascada",
     "paragraphs": [
-     "La catarata hace tanto ruido que tapa una conversación en el camino hacia el [[Salón de los Cazadores|Hunters’ Hall]]. El Salón está junto a la poza donde cae el agua, donde empieza la subida. Desde sus escalones se puede seguir con la vista el camino que vuelve sobre sí mismo a través del acantilado."
+     "La catarata hace tanto ruido que tapa una conversación en el camino hacia el [[Salón de los Cazadores|Hunters’ Hall]]. El Salón está junto a la poza donde cae el agua, donde empieza la subida, y desde sus escalones se puede seguir con la vista el camino que va y vuelve por el acantilado."
     ]
    },
    {
     "title": "La Logia y los campos de entrenamiento",
     "paragraphs": [
-     "El camino sube hasta la Logia de los Cazadores, en la terraza del medio. Los Cazadores se quedan aquí, cerca de los cuarteles de entrenamiento y de su patio de práctica. Desde el patio se ve el mar más allá del acantilado. El camino sigue más allá de la Logia, subiendo hacia lo alto de la cascada."
+     "El camino sube hasta la [[Logia de Ventoro|Goldwind Lodge]], en la terraza del medio. Los Cazadores se quedan aquí, cerca de los cuarteles de entrenamiento y de su patio de práctica, y desde el patio se ve el mar más allá del acantilado. El camino sigue más allá de la Logia, subiendo hacia lo alto de la cascada.",
+     "Como a cada Logia, la dirigen su Maestro de Logia y una Junta. El Maestro de Contratos publica el trabajo, el [[Intendente|Quartermaster]] lo equipa y el [[Cronista|Chronicler]] lleva el [[Libro de Hazañas|Ledger of Deeds]]."
+    ],
+    "list": [
+     "**La Forja de Sellos.** Cada Sello de las islas se hace en un solo cuarto de esta Logia, a manos de los [[Forjasellos|Sigilwrights]] bajo el Maestro Forjasellos.",
+     "**La perrera.** Casi todas las Logias tienen dos o tres [[sabuesos de logia|lodge hounds]]. La Logia de Ventoro tiene una perrera del tamaño de una capilla.",
+     "**Los muros.** Cada compañía firmada aquí cuelga su cordón bajo sus colores en la Logia, y los colores de las compañías tachadas se quedan en la pared. Cuando un sabueso de logia muere en un contrato, su collar cuelga junto a los nombres de los Cazadores caídos."
     ]
    },
    {
     "title": "El recinto de los Cazadores de Platino",
     "paragraphs": [
-     "El nivel más alto les pertenece a los Cazadores de Platino. Su recinto está sobre el borde de la catarata. Desde abajo, sus muros son lo último de la Ciudadela que se ve antes de que la roca le deje lugar al cielo."
+     "El nivel más alto les pertenece a los Cazadores de Platino. Su recinto está sobre el borde de la catarata, y desde abajo sus muros son lo último de la Ciudadela que se ve antes de que la roca le deje lugar al cielo."
     ]
    },
    {
@@ -51629,7 +51742,7 @@
    ],
    [
     "Campanas",
-    "cinco en cada rango, de 1,000 a 23,000 [[Orsales|Orsals]]"
+    "cinco en cada rango, de 1,000 a 23,000 [[Anclas|Anchors]]"
    ],
    [
     "Una campana pide",
@@ -51676,10 +51789,10 @@
    {
     "title": "Llenar el cordón",
     "paragraphs": [
-     "Las campanas se cuentan en Orsales, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Orsales, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
+     "Las campanas se cuentan en Anclas, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Anclas, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
     ],
     "list": [
-     "**Hazañas.** La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Orsales pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Orsales oye llegar sus campanas por temporada.",
+     "**Hazañas.** La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Anclas pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Anclas oye llegar sus campanas por temporada.",
      "**La parte del cordón.** Lo que los miembros pagan al cofre de la compañía de su propia bolsa, según la tasa que los artículos fijan para cada puesto. Cuenta conforme entra.",
      "**Regalos.** Donaciones a la compañía, en moneda o en especie: la bolsa de un patrocinador, el regalo de un mecenas, una cosa rara dada al salón. El Cronista pesa cada una por lo que vale."
     ]
