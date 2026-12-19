@@ -1,5 +1,53 @@
 # HANDOFF.md: who is doing what right now
 
+## Solo RPG: narration review and local phrasing (Flare, 19 Dec, PRs #108 and #109)
+
+- **#108, narration review (mark only).** After each turn a deterministic reviewer compares the prose with what was committed. Marks go in `record.review` and the opt-in playtest diagnostics, never in the player view. It catches:
+  - an absent known person speaking or acting;
+  - a payment that did not happen, or a different price;
+  - an unknown coin amount;
+  - gear not carried;
+  - the wrong time of day.
+
+  There are no model calls, no prompt change and no edits to prose or state. The DM Lab gains a fictional **Continuity under pressure** scene that shows the marks. Run with the offline narrator across all suites, it raised 0 false alarms.
+- **#109, local phrasing.** A bilingual corpus on v43 had 48 of 68 everyday phrases going to the model: going home, inviting someone in by first name, leaving, "I wait for Nell", and walking with the party. All 48 are now local. Questions, negations, other people's homes, shared first names and "we" without a party stay with the interpreter. Bug fixed: with a party, "we go to…" was read as leaving with the person in focus.
+- **Tested with no findings:**
+  - Random walks on v43: about 2,200 turns, EN and ES, with companions, homes, rooms, travel and routines. Companions stayed, shifts held, the purse was consistent.
+  - The PDF sheet adapter: 3,000 garbage sheets. No throws, valid attributes, no grants, drafts always valid.
+- Both PRs together with #86: **56/56** Node suites, **124/124** Chromium. Local Chromium runs now need `SOLO_OWNER_EMAIL` and port 8788, as in CI.
+- Next, waiting on Nova: P1 scene anchors and director statuses (#95). Kafeii decides #86 (balance options) and whether any review mark should ever trigger the safe fallback.
+
+## Solo RPG — #95 state semantics (Flare, 19 Dec, PR #98)
+
+- PR #98 (`flare/solo-state-semantics`, contains #89 and #82), server only. Changes:
+  - Typed purchases match the buttons: quantities, plurals, order verbs.
+  - Meals ordered or eaten at the table aren't carried; "to go" is; "we eat both" consumes both.
+  - Work stages ("then another hour") are kept.
+  - Walking "with" a non-companion is an invitation.
+  - Searching again for a contact walks to the lead.
+  - A named present recipient beats the current interlocutor.
+- Checks: `server-state-semantics-check.mjs` (60 assertions). 49/49 Node, Chromium 105.
+- The P1 scene-anchor and director-status design is proposed in #95 and waits for Nova/Kafeii before any schema change.
+- Integration: #94 fails only `server-agency-check` (its prompt rewrite dropped the agency clause); reported on #94.
+
+## Solo RPG — DM invariants (Flare, 18 Dec, PR #89)
+
+- PR #89 (`flare/solo-dm-invariants`, includes #82), server only. Changes:
+  - Room with company: accepted invitation → up together; no invitation → asked downstairs; non-contacts answer; "alone" stays alone.
+  - `notAnAct()`: questions, refusals, maybes and quoted lines never commit travel, work, sleep, payment, movement, recruitment, parting, dropping or rolls.
+  - Local everyday steps: 10/18 EN and 9/18 ES skip interpretation, up from 2/18.
+  - Lighter prompts: −650 tokens per interpretation, −400 per narration at a market.
+  - "Compro pasaje" is travel.
+- Checks: `server-dm-invariants-check.mjs` (123 assertions). Test-merged with `nova/solo-retcon` + #84: 47/47 Node, Chromium 103 + 21. `nova/solo-retcon` and #83 conflict in the alpha UI files (Nova).
+
+## Solo RPG — P0 integration audit (Flare, 18 Dec, issue #80)
+
+- Baseline `nova/solo-rpg` @ `aae28db` (v33). play.kalvatar.com serves it byte for byte (8 client files, 4 MP3s). Live narrator `gpt-6.2-sol` / `gpt-6.3-astra` per the public session endpoint. **Every push to `nova/solo-rpg` deploys** through Workers Builds `kalvatar-solo-staging` (11/11 since 17 Dec), so "merged" means "live". Full report: issue #80.
+- Node 24: 44/44 suites, Chromium 103/103, dry-runs OK. `campaign-migration-check` fails only on Node 22 (SQLite warning on stderr).
+- Owner failures replayed with a deliberately wrong narrator, EN/ES, fresh and legacy saves. Only Oswin → Emma reproduced (11 of 13 phrasings from the Lodge). Fixed in PR #82 (`flare/solo-absent-target`), with `solo/tests/server-p0-audit-check.mjs` (158 assertions) and `solo/tests/fixtures/legacy-saves.json` (9 synthetic saves from the 14, 16 and 17 Dec builds). Pay-once, quotes, dry clothes, director notes, checks, isolation and legacy saves all hold.
+- Soundtrack: PR #84 (`flare/solo-soundtrack-check`, test + one CI line) checks it in Chromium under phone autoplay rules (21/21). The asset server ignores `Range` (HTTP 200 whole file): needs an iPhone check, then a Worker range handler if Safari fails.
+- PRs: close #55 (superseded) and #71 (by #73); #54 is superseded for runtime, and its craft notes and review protocol wait for Kafeii's publish decision; #53 and `nova/solo-character-origins` go to P1. #83 test-merged with #82 and #84, no blocking findings.
+- Next (Flare, P1): d20 probability tables and recommendations (no rule change before Kafeii approves), then the Atlas → RPG adapter audit.
 ## Solo RPG — consolidated Flare P0 + Nova v42 (Nova, 19 Dec)
 
 - Owner approved integration. Test-merged Flare #98 (includes #89 and #82) and #84 into `nova/solo-flare-integration`, starting from production v42. Purchases/meal quantities and consumption, sequential paid work, lead routing, named recipients, refusal/question/action guards and accepted company; added synthetic older-save tests and Chromium phone autoplay regression. Kept v42 personal places, invitations, party presence, Retcon, PDF import and DM lab; no canon, save migrations, credentials or budget changes. Local older Atlas projection: 20 personal places, 26 companion, 29 room, 123 DM invariants, 76 routine/outfit, 183 narrator, and 57 agency assertions passed. Older projection lacks some current canon NPCs; full current-source CI is required before merging this branch into live. #100 Atlas rewrite and #86 balance options are separate review decisions (no merge here). No live calls or real player saves used.
