@@ -21,6 +21,11 @@ export function hasLocalRoutine(state,n){
   return Boolean(state.start?.scenario==='goldwind-alpha'&&n?.saveLocal&&n.placeId===PLACE&&Object.hasOwn(LOCAL_ROUTINES,n.id)&&n.status!=='gone'&&n.status!=='companion'&&!state.party?.companions?.includes(n.id));
 }
 function slotsFor(world,n){return (LOCAL_ROUTINES[n.id]||[]).filter(s=>world.siteOf(PLACE,s.siteId))}
+const phaseKey=(clock,slot)=>clock.dayOfStory+':'+(slot?slot.siteId:'away');
+// An authored placement (e.g. dismissing a companion) takes precedence for this phase.
+export function holdRoutinePhase(world,state,n,clock){
+  if(hasLocalRoutine(state,n))n.routineStamp=phaseKey(clock,slotAt(slotsFor(world,n),minute(clock)));
+}
 function protectedEncounter(state,n){
   if(!n.met||n.status!=='present'||apart(state,n.id))return false;
   const room=roomAt(state);
@@ -35,7 +40,16 @@ export function syncLocalRoutines(world,state,clock){
     if(!hasLocalRoutine(state,n)||protectedEncounter(state,n))continue;
     const slots=slotsFor(world,n);
     if(!slots.length)continue; // No new or missing Atlas location.
-    const slot=slotAt(slots,minute(clock));
+    const slot=slotAt(slots,minute(clock)),stamp=phaseKey(clock,slot);
+    // Repeated reads / short turns must not undo an independently established
+    // placement within a phase. Legacy co-present met NPCs retain their scene
+    // until a later shift. Protected conversations defer, rather than consume,
+    // the new phase so that the routine can resume after the encounter.
+    if(n.routineStamp===stamp)continue;
+    if(n.routineStamp==null&&n.met&&n.status==='present'&&sameSite(state.location,n)){
+      n.routineStamp=stamp;continue;
+    }
+    n.routineStamp=stamp;
     const oldStatus=n.status,oldSite=n.siteId;
     if(slot){n.status='present';n.siteId=slot.siteId}
     else n.status='away'; // Retain last public site. Never invent a home or private whereabouts.

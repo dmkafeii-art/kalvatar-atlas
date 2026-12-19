@@ -4,7 +4,7 @@
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
 import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext } from './living-world.mjs';
-import { hasLocalRoutine } from './npc-routines.mjs';
+import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
 import { DIFFICULTIES } from '../../rules.mjs';
 import { SKILLS, skillBonus, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
@@ -1401,7 +1401,10 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     const reunited=selected?.routinePlan?null:advanceContact(next,selected);
-    if(!selected?.routinePlan&&!restoring&&!oocOnly)preserveRoutineEncounter(state,next,selected,ctx.conversation.addressed?.id);
+    if(!selected?.routinePlan&&!restoring&&!oocOnly){
+      preserveRoutineEncounter(state,next,selected,ctx.conversation.addressed?.id);
+      if(selected?.kind==='dismiss')holdRoutinePhase(world,next,next.npcs[selected.npc],clockOf(next));
+    }
     syncLiving(world,next,clockOf(next));
     const routineNotes=restoring||oocOnly?[]:routineTransitions(state,next,selected,lang);
     if(selected?.routinePlan){if(selected.routinePlan.finalNpc)next.history.focus=selected.routinePlan.finalNpc;}

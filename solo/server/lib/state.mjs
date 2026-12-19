@@ -136,6 +136,7 @@ export function validateState(state, world) {
     for (const k of ['trust', 'respect', 'affection']) if (!isInt(n.relationship?.[k], -LIMITS.relationship, LIMITS.relationship)) fail('relationship');
     if (!Array.isArray(n.relationship.grievances) || n.relationship.grievances.length > 10) fail('grievances');
     if (!Array.isArray(n.memory) || n.memory.length > LIMITS.npcMemory || !n.memory.every(m => isInt(m.turn, 0, 1e7) && isText(m.text, LIMITS.memoryText))) fail('npc memory');
+    if(n.routineStamp!=null&&(typeof n.routineStamp!=='string'||!/^\d{1,5}:(?:sentinel-docks|commons-harbor|sovereign-harbor|away)$/.test(n.routineStamp)))fail('npc routine phase');
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateContacts(state,world);

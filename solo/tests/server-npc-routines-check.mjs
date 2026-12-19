@@ -49,6 +49,12 @@ ok(E.playerView(saved).localScene.routines.some(n=>n.id==='local:nell'&&n.presen
 ok(JSON.stringify(saved)===snapshot,'rendering view does not mutate persisted state');
 ok(JSON.stringify(E.playerView(saved).localScene.routines)===JSON.stringify(E.playerView(saved).localScene.routines),'reload deterministic');
 
+s=fresh();nell(s).met=true;oswin(s).met=true;at(s,12,0);
+oswin(s).siteId='sentinel-docks';s.history.focus='local:nell';
+syncLiving(W,s,clock(s));
+ok(oswin(s).siteId==='sentinel-docks'&&actions(s,'talk:local:oswin'),'authored co-present placement survives same-phase sync');
+const other=await play(s,'talk:local:oswin');
+ok(other.state.history.focus==='local:oswin'&&oswin(other.state).siteId==='sentinel-docks','named conversation partner stays in the shared scene');
 s=fresh();nell(s).met=true;at(s,16,30);s.history.focus='local:nell';
 const wait=await play(s,'wait');
 ok(nell(wait.state).status==='away'&&!wait.state.history.focus,'long unrelated wait releases stale focus');
