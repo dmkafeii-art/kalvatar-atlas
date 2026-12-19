@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const en=Object.fromEntries(JSON.parse(readFileSync(new URL('../entries.json',import.meta.url),'utf8')).map(e=>[e.id,e]));
 const es=JSON.parse(readFileSync(new URL('../entries_es.json',import.meta.url),'utf8'));
 const econ=JSON.parse(readFileSync(new URL('../data/economy.json',import.meta.url),'utf8'));
-assert.match(en.iron.facts[1][1],/^10 Anchors/);assert.match(es.iron.facts[1][1],/^10 \\[\\[Anclas\\|Anchors\\]\\]/);
+assert.match(en.iron.facts[1][1],/^10 Anchors/);assert.ok(es.iron.facts[1][1].startsWith('10 [[Anclas|Anchors]]'));
 const iron=econ.mentions.find(m=>m.entry==='iron'&&m.ref.endsWith('/facts/1'));assert.deepEqual(iron.bits[0],[1000,1000]);
 const bells=en['cord-and-bells'],spanish=es['cord-and-bells'];
 assert.equal(bells.facts[2][1],'1,000 Anchors');assert.equal(bells.facts[3][1],'23,000 Anchors');assert.match(spanish.facts[2][1],/1,000 .*Anclas/);
