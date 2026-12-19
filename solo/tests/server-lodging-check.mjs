@@ -112,6 +112,26 @@ for(const lang of ['en','es']){
   ok(result.state.party.companions.includes(id)&&result.state.lodging.guestId===id&&result.state.lodging.inside,'private recruitment does not leave or clear room '+lang);
   ok(result.state.purse.bits===state.purse.bits&&!result.response.check,'joining neither pays nor rolls '+lang);
   validateState(JSON.parse(JSON.stringify(result.state)),E.world);
+  // Legacy story agreement was accepted, but the party mutation was never committed.
+  // The explicit continuity repair must work even if historic trust is below the recruit threshold.
+  const legacy=structuredClone(state);
+  legacy.npcs[id].relationship.trust=0;
+  const beforeRepair=JSON.stringify({relationship:legacy.npcs[id].relationship,memory:legacy.npcs[id].memory,room:legacy.lodging,purse:legacy.purse,time:legacy.time});
+  ok(E.playerView(legacy).companionRepairCandidates.some(n=>n.id===id),'registered Nell guest has explicit party repair '+lang);
+  ok(E.affordances(legacy).find(a=>a.id===invite)?.reason==='not_enough_trust','ordinary recruitment still gated '+lang);
+  const repair=E.repairRoomGuest(JSON.parse(JSON.stringify(legacy)),id,'party');
+  const fixed=repair.state;
+  ok(fixed.party.companions.filter(n=>n===id).length===1&&fixed.npcs[id].status==='companion'&&repair.response.action.id==='continuity:companion:'+id,'repair registers party instead of merely presence '+lang);
+  ok(JSON.stringify({relationship:fixed.npcs[id].relationship,memory:fixed.npcs[id].memory,room:fixed.lodging,purse:fixed.purse,time:fixed.time})===beforeRepair,'repair preserves relationship, room, money and clock '+lang);
+  ok(repair.record.calls.length===0&&repair.response.delta.minutes===0&&!repair.response.check,'no AI, elapsed time or dice '+lang);
+  ok(!E.playerView(fixed).companionRepairCandidates.some(n=>n.id===id),'cannot duplicate companion repair '+lang);
+  const gone=structuredClone(legacy);gone.npcs[id].status='away';
+  ok(!E.playerView(gone).companionRepairCandidates.some(n=>n.id===id),'away guest cannot be added remotely '+lang);
+  const separated=structuredClone(legacy);separated.history.sceneApart=[id];separated.npcs[id].companionSeparated=true;
+  ok(!E.playerView(separated).companionRepairCandidates.some(n=>n.id===id),'explicit separation cannot be overwritten '+lang);
+  const fullRoom=structuredClone(legacy);for(const other of full.party.companions){fullRoom.npcs[other]=structuredClone(full.npcs[other]);fullRoom.party.companions.push(other);}
+  ok(!E.playerView(fullRoom).companionRepairCandidates.some(n=>n.id===id),'repair respects party capacity '+lang);
+  validateState(JSON.parse(JSON.stringify(fixed)),E.world);
 }
 
 console.log('Lodging checks:',counter.count);
