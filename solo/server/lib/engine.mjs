@@ -11,6 +11,7 @@ import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
+import { NPC_MEMORY_KINDS, memoryKey, rememberNpcFact, dialogueMomentum, responseEndsQuestion } from './conversation-memory.mjs';
 import { contactsHere, advanceContact, contactContext, contactPortrayal, restoreContacts, directContactSearch } from './contacts.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
@@ -83,7 +84,6 @@ function conversationExcerpt(value,max){
   return text.slice(0,start)+' … '+text.slice(-(max-3-start));
 }
 
-const memoryKey = text => String(text||'').trim().toLowerCase().replace(/\s+/gu,' ');
 const MEMORY_STOP = new Set('that this there where when with from have had your you they them their want would could should does did what about tell talk remember player character the and not was were are for por para con que como cuando donde entonces este esta estos estas sus tus mis los las del una uno unos unas sobre quiero puedes podria deberia recuerdas recordar hablo habla dijo tiene tenia jugador personaje'.split(' '));
 const memoryWords = text => new Set((folded(text).match(/[\p{L}\p{N}]{3,}/gu)||[]).filter(w=>!MEMORY_STOP.has(w)));
 // Prioritize fresh knowledge and older memories matching the actual in-character words.
@@ -91,13 +91,16 @@ const memoryWords = text => new Set((folded(text).match(/[\p{L}\p{N}]{3,}/gu)||[
 export function recallNpcMemory(memories, inCharacter='') {
   const unique=[],seen=new Set();
   for(const m of [...(memories||[])].reverse()){
-    const k=memoryKey(m.text);if(!k||seen.has(k))continue;seen.add(k);unique.push(m.text);
+    const k=memoryKey(m.text);if(!k||seen.has(k))continue;seen.add(k);unique.push(m);
   }
   if(!unique.length)return [];
   const query=memoryWords(inCharacter);
-  const relevant=unique.slice(1).map((text,i)=>({text,i,score:[...memoryWords(text)].filter(w=>query.has(w)).length}))
+  const relevant=unique.slice(1).map(({text},i)=>({text,i,score:[...memoryWords(text)].filter(w=>query.has(w)).length}))
     .filter(m=>m.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2).map(m=>m.text);
-  return [...new Set([unique[0],...relevant,...unique])].slice(0,4);
+  // Prefer a confirmed plan and a durable personal fact over generic chatter, but never
+  // displace the latest fact or the two topic matches. Legacy untagged memories work unchanged.
+  const plan=unique.find(m=>m.kind==='plan')?.text,personal=unique.find(m=>m.kind==='personal')?.text;
+  return [...new Set([unique[0].text,...relevant,plan,personal,...unique.map(m=>m.text)].filter(Boolean))].slice(0,4);
 }
 // The GM's ledger is separate from model-written recaps and private NPC memories.
 export function recallOutcomes(outcomes, inCharacter='', lang='en', placeId=null, siteId=null){
@@ -747,9 +750,7 @@ export function createEngine({ world, scenarios = [] }) {
         }
         case 'npc_memory': {
           const m = s.npcs[e.npc].memory;
-          if(m.some(old=>memoryKey(old.text)===memoryKey(e.text)))break;
-          m.push({ turn, text: e.text });
-          if (m.length > LIMITS.npcMemory) m.shift();
+          rememberNpcFact(m,{turn,text:e.text,kind:e.kind},LIMITS.npcMemory);
           break;
         }
         case 'meet': s.npcs[e.npc].met = true; break;
@@ -787,7 +788,8 @@ export function createEngine({ world, scenarios = [] }) {
       switch (p.type) {
         case 'npc_memory':
           if (!present.has(p.npc) || typeof p.text !== 'string' || !p.text.trim() || p.text.length > LIMITS.memoryText) { reject('npc not present or text invalid'); continue; }
-          out.push({ type: 'npc_memory', npc: p.npc, text: p.text.trim() }); break;
+          if(p.kind!=null&&!NPC_MEMORY_KINDS.includes(p.kind)){reject('unknown memory anchor kind');continue;}
+          out.push({ type: 'npc_memory', npc: p.npc, text: p.text.trim(), ...(p.kind?{kind:p.kind}:{}) }); break;
         case 'relationship': {
           const deltas = ['trust', 'respect', 'affection'].filter(k => p[k] != null);
           if (!present.has(p.npc) || deltas.length === 0 || deltas.some(k => ![-1, 0, 1].includes(p[k]))) { reject('relationship out of bounds'); continue; }
@@ -838,13 +840,14 @@ export function createEngine({ world, scenarios = [] }) {
     const prioritized=prioritizeActions(offered,{text:input.inCharacter,lang,target:addressed?.id||visit?.id||roleTarget,visit,questSteps:quests.map(q=>q.next?.id).filter(Boolean),choiceId:action.choiceId});
     const last = state.history.lastExchange;
     const lastExchange = !other&&last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
+    const momentum=lastExchange?dialogueMomentum(state.history.recent,focus?.id):null;
     const recentScene=state.history.recent.filter(t=>t.action!=='ooc').slice(-3);
     const pacing=recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
     return {
       input,
       ...(pacing?{pacing}:{}),
       sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
-      conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
+      conversation: { apart, ...(momentum?{momentum}:{}), ...(other?{newAddressee:other,roleTarget}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
       personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
       localScene: roomScene(state),
@@ -868,7 +871,7 @@ export function createEngine({ world, scenarios = [] }) {
       affordances: prioritized.slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
-      recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
+      recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4).map(({turn,action,summary})=>({turn,action,summary})),
       summary: state.history.summary,
       confirmedOutcomes: recallOutcomes(state.history.outcomes,input.inCharacter,lang,loc.placeId,loc.siteId),
       action,
@@ -1404,6 +1407,7 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation.focus=narrateCtx.npcs[0]?{id:narrateCtx.npcs[0].id,name:narrateCtx.npcs[0].name}:null;
       narrateCtx.conversation.lastExchange=null;
       delete narrateCtx.conversation.previousWithFocus;
+      delete narrateCtx.conversation.momentum;
     }
     if(!restoring&&!oocOnly&&ctx.journalRecall?.length&&narrateCtx.conversation.focus){
       narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.npc===narrateCtx.conversation.focus.id);
@@ -1479,11 +1483,13 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
     next.history.turns = turn;
-    if(!oocOnly){
-      const outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
-      if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
-    }
-    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : 'free', summary: summaryLine });
+    const outcome=!oocOnly?confirmedOutcome(state,next,selected,check,turn,restoring):null;
+    if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
+    const dialogue=!outcome&&!oocOnly&&!direction&&!restoring&&!soft.some(e=>e.type==='event')&&
+      nv.value.speaker&&nv.value.speaker===next.history.focus&&canFocus(nv.value.speaker)&&
+      (!selected||['talk','social'].includes(selected.kind))?
+      {npc:nv.value.speaker,question:responseEndsQuestion(nv.value.narration)}:null;
+    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : 'free', summary: summaryLine,...(dialogue?{dialogue}:{}) });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
       if (old.action !== 'ooc') next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
