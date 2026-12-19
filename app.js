@@ -1115,6 +1115,11 @@ const entryIllustrations = {
  "evelyne-vaelmont": ['folk', "Magister Evelyne Vaelmont in a violet scholar’s robe, her chin resting on her hand, in a candlelit study beside an armillary sphere.", "La magíster Evelyne Vaelmont con una túnica violeta de erudita, la barbilla apoyada en la mano, en un estudio iluminado por velas junto a una esfera armilar.", "evelyne-vaelmont-portrait-v2", {width:1024, height:1536}]
 };
 const galleryScenes = {
+ "nell-brackwater": [
+  ["nell-brackwater-apple-approved-v1","A dockside break","Un descanso en los muelles","Nell takes a break on a crate with a green apple and a mischievous smile.","Nell descansa sobre un cajón con una manzana verde y una sonrisa pícara.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}],
+  ["nell-brackwater-mooring-approved-v1","At work beneath the Sentinel","Al trabajo bajo el Centinela","Nell braces herself as she hauls a thick mooring rope along the docks.","Nell se afianza mientras tira de un grueso cabo de amarre en los muelles.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}],
+  ["nell-brackwater-hazel-gaze-approved-v1","Hazel eyes","Ojos avellana","A close-up of Nell’s freckled face, hazel eyes and knowing smile.","Un primer plano del rostro pecoso de Nell, sus ojos avellana y su sonrisa cómplice.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}]
+ ],
  "seraphine-vasseur": [
   ["seraphine-vasseur-candlelight-approved-v1","Crimson candlelight","Velas carmesí","Seraphine looks back over her shoulder, with a red rose in her dark hair.","Seraphine mira por encima del hombro, con una rosa roja entre su cabello oscuro.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}],
   ["seraphine-vasseur-opulence-approved-v1","A rose in her hair","Una rosa en el cabello","Seraphine in profile, framed by warm candlelight and crimson velvet.","Seraphine de perfil, enmarcada por la cálida luz de las velas y el terciopelo carmesí.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}],
