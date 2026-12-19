@@ -225,3 +225,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova (owner approval, 19 Dec):** integrated Flare's d20 odds (#86), retained +2 training and the existing DC ladder, added server-owned success odds, 0% check rejection and bilingual preview; CI and publication pending.
 
 - **Implemented — Nova (19 Dec):** shared public/private companion invitation and explicit reachable rejoin after parting; preserves trust, capacity, existing memories and room access. Bilingual regressions passed locally; full CI pending. No canon or budget changes.
+
+- **In progress — Nova (19 Dec):** alpha continuity recovery for already-accepted party invitations while the NPC remains a registered room guest. Preserve existing private guest and trust; require explicit attestation, no automatic OOC or narrative state mutation, no remote recruitment.
