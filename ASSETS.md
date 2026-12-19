@@ -13,6 +13,7 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 
 | Date | File | Where | Note |
 | --- | --- | --- | --- |
+| 2026-12-18 | `assets/folk/nell-brackwater-portrait-approved-v1-{480,960,1536}.webp` | Nell Brackwater, main portrait | Kafeii-approved portrait; 480 and 960 responsive widths; full native 1086 × 1448, without cropping or upscaling. |
 | 2026-12-13 | `assets/tales/fables-of-sir-lachlan-cover-approved-v1-{480,960,1536}.webp` | The Fables of Sir Lachlan, library cover | Approved illuminated book cover; 1024 × 1536 native full image, uncropped. |
 | 2026-12-13 | `assets/folk/emma-lindholm-balcony-approved-v1-{480,960,1536}.webp` | Emma Lindholm, gallery | Kafeii-approved book and balcony scene; native full image 1024 × 1536, uncropped. |
 | 2026-12-13 | `assets/folk/emma-lindholm-songbird-approved-v1-{480,960,1536}.webp` | Emma Lindholm, gallery | Kafeii-approved garden scene; 480 and 960 responsive widths, 1024 × 1536 native full image. No crop or upscale. |

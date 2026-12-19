@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Done (source) — Nova:** Nell Brackwater's approved portrait and bilingual public character entry, with responsive assets and share pages. Full CI and deployment validation pending.
+
 - **Implemented (branch) — Nova:** dedicated bilingual portal Campaigns section, existing public journal / member hall and invitation entry points, 90 static checks passed. `campaigns.kalvatar.com` requested on the existing host; DNS/TLS and signed-in permission validation pending before link cutover. No private campaign data or storage changes.
 
 - **Implemented in review branch — Nova:** bilingual public Dante Hunter profile. No private campaign details; no inferred affiliations, dates or location beyond owner-provided public facts.
