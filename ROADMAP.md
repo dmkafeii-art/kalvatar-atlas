@@ -59,6 +59,7 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 20 | World data expansion, P3–P5: cartography inventory, regional adventurer tables, economy audit | **Done (data) — Flare** | `data/places.json` (places, existing coordinates, sea network, routes, hazards, map needs), `data/economy.json` (coins, Price List, 740 amounts, pay, fees, catalogue coverage, checks), `data/adventure-tables.json` (1,850 Atlas rows and 53 procedural rows by region). Checks: `places-check`, `economy-check`, `tables-check`. Questions in `data/REVIEW.md`. |
 | 21 | **Shared campaign ledger: offline safety, review and server plan** | **Review done — Flare; deployment and signed-in tests with Nova** | `sw.js` never keeps signed-in data; `tests/ledger-check.mjs`; findings, test plan and API plan in `CAMPAIGN-LEDGER.md`. |
 | 22 | **Old entries audit**: rewrite the entries imported from the Library (one Overview, label lines, no facts) from what the Atlas already says, EN/ES | **In progress — Flare** | Batch 1, the Hunters (crews, Sigil, Trials, iron, Citadel, lodge hound, Hunters, Eliol): PR `flare/atlas-entry-audit`. Next batches and questions for Kafeii in `audits/OLD-ENTRIES-AUDIT-2026-12-18.md`. |
+| 23 | **Krysta appraiser** in Adventurers (Crafting & downtime): price a stone from its size, craft, purity, color, maker and papers, from the Atlas prices and the color rules | **In progress — Flare** | Kafeii asked for it, 20 Dec |
 
 ## Look and exploration (Nova)
 
