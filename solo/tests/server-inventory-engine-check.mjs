@@ -97,6 +97,11 @@ for(const language of ['en','es']){
  assert(!blockedPaper.state.inventory.find(x=>x.id===i.id).examination.writtenAppraisal);
  assert(!E.isLocalAppraisal(noRemotePaper,{type:'free',text:'Give me the paper'}));
  assert(!E.isLocalAppraisal(paperState,{type:'free',text:language==='en'?"Don't give me the paper":"No quiero el papel"}));
+ assert(!E.isLocalAppraisal(paperState,{type:'free',text:language==='en'?'I hand him the appraisal paper':'Le entrego el papel de tasación'}));
+ assert(E.isLocalAppraisal(paperState,{type:'free',text:language==='en'?'The paper, please.':'El papel, por favor.'}));
+ assert(E.isLocalAppraisal(paperState,{type:'free',text:language==='en'?'Give me the appraisal paper so I can sell it':'Dame el papel de tasación para poder venderlo'}));
+ assert(!E.isLocalAppraisal(paperState,{type:'free',text:language==='en'?'Give me the paper and then sell the crystal':'Dame el papel y luego vende el cristal'}));
+
 
  // Existing v51 quote parses, but is replaced once (no new time or charge).
  const stale=structuredClone(s);
