@@ -181,6 +181,13 @@ export function createWorld(lore, { passages = null } = {}) {
       const mentioned = text ? world.mentioned(text) : [];
       const wanted = [...new Set([placeId, ...priorityIds, ...entryIds, ...mentioned])].filter(id => entries.has(id));
       const loaded = new Map(await Promise.all(wanted.map(async id => [id, await sectionsOf(id)])));
+      // Explicitly asked-for public topics go before ambient city excerpts, at most two entries.
+      for(const id of mentioned.filter(id=>id!==placeId).slice(0,2)){
+        const e=entries.get(id);if(!e)continue;
+        take(summaryOf(e),450);
+        const best=(loaded.get(id)||[]).filter(s=>!/^rumou?rs$|^rumores$/i.test(s.title[lang]||'')&&s.text[lang]).map((s,i)=>({s,score:overlap(s)*10-i*.1})).sort((a,b)=>b.score-a.score)[0];
+        if(best)take(sectionOf(e,best.s),400);
+      }
       // A named person or venue in the scene must not lose its lore to generic city descriptions.
       for(const id of [...new Set(priorityIds)].slice(0,4)){
         const e=entries.get(id);if(!e)continue;
