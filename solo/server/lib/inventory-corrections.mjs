@@ -21,7 +21,9 @@ export function validateCustomInventory(s,limits){
  for(const i of s.inventory){
   if(i.source!=='alpha-inventory'&&!i.localId?.startsWith('custom:item:')&&!i.details)continue;
   if(!customItem(i)||ids.has(i.id)||!names(i.name)||!validCustomDetails(i.details)||!Number.isInteger(i.acquiredTurn)||i.acquiredTurn<1||i.acquiredTurn>s.history.turns||!Number.isInteger(i.qty)||i.qty<1||i.qty>limits.stack)throw new TypeError('Invalid custom inventory item');
-  if(i.examination!=null&&(!keys(i.examination,['turn','status','appraisal'])||i.details.kind!=='krysta'||i.examination.status!=='examined' || !Number.isInteger(i.examination.turn)||i.examination.turn<i.acquiredTurn||i.examination.turn>s.history.turns||i.examination.appraisal!=null&&(!validKrystaEstimate(i.examination.appraisal)||i.examination.appraisal.turn<i.examination.turn||i.examination.appraisal.turn>s.history.turns)))throw new TypeError('Invalid inventory examination');
+  if(i.examination!=null&&(!keys(i.examination,['turn','status','appraisal','writtenAppraisal'])||i.details.kind!=='krysta'||i.examination.status!=='examined' || !Number.isInteger(i.examination.turn)||i.examination.turn<i.acquiredTurn||i.examination.turn>s.history.turns||i.examination.appraisal!=null&&(!validKrystaEstimate(i.examination.appraisal)||i.examination.appraisal.turn<i.examination.turn||i.examination.appraisal.turn>s.history.turns)))throw new TypeError('Invalid inventory examination');
+  const paper=i.examination?.writtenAppraisal,quote=i.examination?.appraisal;
+  if(paper!=null&&(!keys(paper,['turn','quoteTurn'])||!currentKrystaEstimate(quote)||paper.quoteTurn!==quote.turn||!Number.isSafeInteger(paper.turn)||paper.turn<quote.turn||paper.turn>s.history.turns))throw new TypeError('Invalid written appraisal');
   ids.add(i.id);
  }
 }
@@ -106,8 +108,8 @@ export function examinationActions(s,present,appraiser,access=null){
  if(!present.includes(appraiser)&&!access)return [];
  return s.inventory.filter(appraisableKrysta).map(i=>({
    id:(i.examination?'review-appraisal:':'appraise:')+i.id,kind:'activity',npc:appraiser,minutes:(i.examination?0:10)+(access==='meet'?10:access==='rejoin'?2:0),examineItem:i.id,...(access?{appraiserAccess:access}:{}),
-   label:i.examination?pair((currentKrystaEstimate(i.examination.appraisal)?'Review the appraisal of ':'Finish the appraisal of ')+i.name.en,(currentKrystaEstimate(i.examination.appraisal)?'Consulta la tasación de ':'Completa la tasación de ')+i.name.es):pair('Ask the Krystawright to appraise '+i.name.en,'Pide al tasador que tase '+i.name.es),
-   keywords:['appraise','examine','assess','value','tasar','examinar','valorar','krysta'],
+   label:i.examination?pair((currentKrystaEstimate(i.examination.appraisal)?i.examination.writtenAppraisal?'Review the appraisal of ':'Collect the written appraisal for ':'Finish the appraisal of ')+i.name.en,(currentKrystaEstimate(i.examination.appraisal)?i.examination.writtenAppraisal?'Consulta la tasación de ':'Recoge la tasación escrita de ':'Completa la tasación de ')+i.name.es):pair('Ask the Krystawright to appraise '+i.name.en,'Pide al tasador que tase '+i.name.es),
+   keywords:['appraise','examine','assess','value','tasar','examinar','valorar','krysta','written appraisal','paper','tasación escrita','papel'],
    outcome:{text:i.examination?pair('The Krystawright discusses the previous examination of '+i.name.en+'. No sale or payment occurs.','El artesano comenta el examen previo de '+i.name.es+'. No hay venta ni pago.'):pair('The Krystawright examines '+i.name.en+'. No sale or payment occurs, and the crystal remains in your possession.','El artesano examina '+i.name.es+'. No hay venta ni pago, y el cristal sigue en tu poder.'),effects:[]}
  }));
 }
@@ -118,7 +120,12 @@ export function recordExamination(s,id,turn,world){
  if(!i.examination)i.examination={status:'examined',turn};
  if(!currentKrystaEstimate(i.examination.appraisal)&&world){
    const quote=estimateKrysta(world,i,s.location.placeId,turn);
-   if(quote)i.examination.appraisal=quote;
+   if(quote){i.examination.appraisal=quote;delete i.examination.writtenAppraisal;}
  }
+ // The physical note is a distinct, persistent document attached to this
+ // possession, not a transferable Registry credential or a duplicate item.
+ // One per quote; never grant a paper if the Atlas estimate could not be made.
+ const q=i.examination.appraisal;
+ if(currentKrystaEstimate(q)&&!i.examination.writtenAppraisal)i.examination.writtenAppraisal={turn,quoteTurn:q.turn};
  return i;
 }
