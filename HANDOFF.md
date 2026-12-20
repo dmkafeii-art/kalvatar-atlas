@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-20 — Origins UX/UI refinement (Nova)
+
+- Kafeii requested a more polished quiz. Shared `origins.js?v=2` and `origins.css?v=2`: six-option catalog pagination with accent-insensitive bilingual search; illustrated race/place cards; clear selection, segmented progress, editable answer history, sticky action controls, two-column review dossier with homeland art, readable attributes and proficiencies, compact mobile stack, parchment and dark colors. Manual/PDF entry and existing final handoff remain available.
+- Editing an earlier answer preserves the remaining valid answers; any invalidated dependent choice is requested again. No rules, canon, saves, model usage, or server contract changed. Local checks: 1,400 bilingual paths plus seven paging/search assertions. Extended the connected Chromium regression to mobile catalog pagination/search, Spanish selection, final dossier, direct answer editing and manual/PDF flow. Full branch CI and production verification pending.
+
 ## 20 Dec — actual written Krysta appraisal (Nova)
 
 - Owner reported the appraiser never delivered the requested paper. v53 issues one persistent written valuation note per valid saved quote, attached to the crystal in Inventory (readable independently of the appraiser), with journal/confirmed outcome and bilingual delivery prose. Legacy v52 quotes can be collected without new examination time, additional fee, or model call. Direct paper/document requests, shorthand and mixed/OOC requests are local only when scoped to the appraisal; multiple stones require selection and remote issuance remains blocked. No duplicate, separate inventory slot, sale, Registry certificate, new canon or migration. If material details change, existing invalidation rules apply. Local bilingual engine tests passed including six repeated paper requests, legacy recovery, remote block and validation; full service/browser CI and deployment pending. No real save edited. Branch `nova/solo-appraisal-document`.
