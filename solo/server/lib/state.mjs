@@ -1,3 +1,4 @@
+import { validateCustomInventory } from './inventory-corrections.mjs';
 // Versioned save state for Kalvatar: Tales of the Isles.
 // A save is two JSON documents: `state` (everything the player may see) and `secret` (server only: the dice seed
 // and the hidden truths of save-local scenes). Nothing in either is ever written back to the Atlas.
@@ -115,6 +116,7 @@ export function validateState(state, world) {
     if (!ID.test(it.id) || !isInt(it.qty, 1, LIMITS.stack) || !isBilingual(it.name, 200) || typeof it.source !== 'string') fail('inventory item');
     if (it.itemId && !world.item(it.itemId)) fail('unknown item ' + it.itemId);
   }
+  validateCustomInventory(state,LIMITS);
   if(state.outfit!=null&&(!state.outfit||typeof state.outfit!=='object'||(state.outfit.worn!=null&&!ID.test(state.outfit.worn))||!Array.isArray(state.outfit.wet)||state.outfit.wet.length>LIMITS.inventory||state.outfit.wet.some(id=>typeof id!=='string'||!ID.test(id))))fail('outfit');
   if (!world.isPlace(state.location?.placeId)) fail('location');
   if (state.location.siteId !== null && !world.siteOf(state.location.placeId, state.location.siteId)) fail('site');

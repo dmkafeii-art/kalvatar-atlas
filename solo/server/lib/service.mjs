@@ -1,3 +1,4 @@
+import { normalizeCorrection } from './inventory-corrections.mjs';
 // HTTP API of the solo Worker. Every route is private, no-store and JSON. Saves belong to one signed-in,
 // invited account; any other account gets 404, never a hint that the save exists.
 //
@@ -32,7 +33,7 @@ const MAX_ACTION_TEXT = 500;
 const RETCON_ALPHA = true, MAX_RETCON_BYTES = 512 * 1024;
 const liveTurnSql = "COALESCE(json_extract(response,'$.retconned'),0)=0";
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/locations|\/profile|\/bookmarks|\/retcon|\/continuity)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/locations|\/profile|\/bookmarks|\/retcon|\/continuity|\/inventory)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -499,9 +500,20 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const b=await readBody(request);
     if(!REQUEST_ID.test(b?.requestId||'')||!Number.isInteger(b.expectedVersion)||b.expectedVersion<1||
        typeof b.npcId!=='string'||b.npcId.length>120||b.confirmed!==true||(b.repairKind!==undefined&&!['party','presence'].includes(b.repairKind)))return error(400,'invalid_continuity');
+    const action={type:'correction',npcId:b.npcId,...(b.repairKind?{repairKind:b.repairKind}:{})};
+    return commitCorrection(id,user,b,action,s=>engine.repairRoomGuest(s.state,b.npcId,b.repairKind));
+  }
+  async function repairInventory(request,id,user){
+    if(!RETCON_ALPHA)return error(403,'inventory_disabled');
+    const b=await readBody(request),correction=normalizeCorrection(b?.correction);
+    if(!b||!REQUEST_ID.test(b.requestId||'')||!Number.isInteger(b.expectedVersion)||b.expectedVersion<1||b.confirmed!==true||!correction||
+       typeof b.reason!=='string'||!b.reason.trim()||b.reason.length>240||Object.keys(b).some(k=>!['requestId','expectedVersion','confirmed','reason','correction'].includes(k)))return error(400,'invalid_inventory_correction');
+    const action={type:'correction',correction,reason:b.reason.trim()};
+    return commitCorrection(id,user,b,action,s=>engine.repairInventory(s.state,correction,action.reason));
+  }
+  async function commitCorrection(id,user,b,action,resolve){
     const s=await loadSave(id,user.userId);
     if(!s)return error(404,'not_found');
-    const action={type:'correction',npcId:b.npcId,...(b.repairKind?{repairKind:b.repairKind}:{})};
     const requestHash=await sha256Hex(canonical({expectedVersion:b.expectedVersion,action}));
     const prior=await stmt('SELECT request_hash,response FROM solo_turns WHERE save_id=? AND turn_id=?',id,b.requestId).first();
     if(prior){
@@ -512,7 +524,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }
     if(s.row.version!==b.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     if(s.state.pendingCheck)return error(409,'roll_required');
-    const result=engine.repairRoomGuest(s.state,b.npcId,b.repairKind);
+    const result=resolve(s);
     const version=b.expectedVersion+1,stored={saveId:id,version,turn:result.response,journal:journalEntry(s.state,result,action)};
     const secret=nextSecretForTurn(s,version,b.requestId,action,s.secret.retconDiceBasis??b.expectedVersion,s.state);
     try{
@@ -709,7 +721,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (path === '/api/solo/session' && method === 'GET') {
           const alpha = await invited(user);
           return json(200, {
-            signedIn: Boolean(user), alpha, features:{retcon:RETCON_ALPHA&&alpha,continuityRepair:RETCON_ALPHA&&alpha}, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
+            signedIn: Boolean(user), alpha, features:{retcon:RETCON_ALPHA&&alpha,continuityRepair:RETCON_ALPHA&&alpha,inventoryCorrection:RETCON_ALPHA&&alpha}, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
             narrator: { mode: narrator.live ? 'live' : 'mock', ...(narrator.live&&narrator.model?{model:narrator.model,...(narrator.interpretModel?{interpretModel:narrator.interpretModel}:{})}:{}) }, quotas: user && alpha ? await budget.status(user.userId) : null,
           });
         }
@@ -740,6 +752,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         const [, id, sub] = m;
         if (!sub && method === 'GET') return await getSave(id, user);
         if (!sub && method === 'DELETE') return await deleteSave(request, id, user);
+        if (sub === '/inventory' && method === 'POST') return await repairInventory(request,id,user);
         if (sub === '/continuity' && method === 'POST') return await repairContinuity(request,id,user);
         if (sub === '/retcon' && method === 'POST') return await retconTurn(request,id,user);
         if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);

@@ -176,6 +176,10 @@ try{
  check(await ev("document.querySelector('#objectiveProgress').textContent.includes('Paused')"),'objective paused');
  await click('#objectiveActions button:first-child');await waitIdle();
  check(await ev("document.querySelector('#objectiveSummary').textContent.includes('Find the missing chart')"),'objective resumed');
+ await click('#inventoryShortcut');await click('#inventoryAdd');
+ await ev("document.querySelector('#inventoryNameEn').value='Browser test crystal';document.querySelector('#inventoryNameEs').value='Cristal de prueba';document.querySelector('#inventoryKind').value='krysta';document.querySelector('#inventoryDescription').value='Clear, unassessed';document.querySelector('#inventoryReason').value='Synthetic continuity test';document.querySelector('#inventoryConfirmed').checked=true;true");
+ await click('#inventorySave');await waitIdle();
+ check(await ev("document.querySelector('#inventory').textContent.includes('Browser test crystal') && document.querySelector('#inventoryStatus').textContent.includes('Correction saved') && document.documentElement.scrollWidth<=innerWidth+1"),'inventory correction persisted and fits mobile');
  await click('#lang');await until(()=>ev("document.documentElement.lang==='es' && !document.querySelector('#lang').disabled"),'companion UI Spanish');
  check(await ev("document.querySelector('#objectiveSummary').textContent.startsWith('Objetivo:')"),'objective UI localized');
 
