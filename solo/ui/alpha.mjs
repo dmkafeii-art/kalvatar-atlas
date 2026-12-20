@@ -208,7 +208,8 @@ function showOriginsQuiz(reset=false){
  if(!globalThis.KalvatarOrigins)return showManualCreation();
  $('originsReturn').hidden=true;$('originsQuiz').hidden=false;$('createForm').hidden=true;
  const people=catalog.peoples.filter(p=>p.playable).map(p=>({id:p.id,label:p.name,description:p.tagline,image:asset(p.image?.thumb)}));
- const homes=[...catalog.starts.filter(p=>p.status!=='blocked').map(p=>({id:p.id,label:p.name,description:p.sites?.[0]?.label,region:p.region,image:asset(p.image?.thumb),homeland:false})),...catalog.homelands.map(p=>({id:p.id,label:p.name,region:p.region}))];
+ const regions={'northern-frontier':tr('Frontera Norte','Northern Frontier'),heartland:tr('Corazón Central','Central Heartland'),'southern-wilds':tr('Tierras Salvajes del Sur','Southern Wilds'),'icy-expanse':tr('Extensión Helada','Icy Expanse'),'coral-kingdoms':tr('Reinos de Coral','Coral Kingdoms')};
+ const homes=[...catalog.starts.filter(p=>p.status!=='blocked'&&p.port!=='hidden').map(p=>({id:p.id,label:p.name,description:p.sites?.[0]?.label||tr(p.port==='great'?'Gran puerto de la región: ':'Puerto de la región: ',p.port==='great'?'Great port in the region: ':'Port in the region: ')+(regions[p.region]||p.region),region:p.region,image:asset(p.image?.thumb),homeland:false})),...catalog.homelands.map(p=>({id:p.id,label:p.name,description:tr('Tierra natal de la región: ','Homeland in the region: ')+(regions[p.region]||p.region),region:p.region}))];
  globalThis.KalvatarOrigins.mount($('originsQuiz'),{lang,people,homes,onManual:showManualCreation,onApply:applyOrigins},originsState);
 }
 function showManualCreation(){
