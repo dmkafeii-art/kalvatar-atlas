@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (20 Dec; full CI and rollout pending):** engine-owned persistent Krysta appraisal document delivery and repeat-safe review, bilingual inventory/journal, no invented Registry authorization or sale. Branch `nova/solo-appraisal-document`.
+
 - **Implemented — Nova (owner correction, 20 Dec; full CI/rollout pending):** recalibrate two closed fists of pure Krysta to 600–1,000 Anchors in Goldwind and repair local appraisal access for existing saves; no sale or paid narrator calls. Branch `nova/solo-krysta-price-and-access`.
 
 - **Implemented — Nova (owner playtest, 20 Dec; full CI/rollout pending):** persistent numeric appraisal quote, local no-model repeated review, legacy examination upgrade, direct requests and clear missing-item blocker. No sale or new canon. Branch `nova/solo-appraisal-completion`.

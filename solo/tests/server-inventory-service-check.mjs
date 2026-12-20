@@ -1,7 +1,9 @@
 // Real D1-compatible API: owner/version/origin, idempotent commit, audit, quota and Retcon.
 import assert from 'node:assert/strict';
 import {makeService,signIn,client,CHARACTER,rid} from './server-helpers.mjs';
-const {db,service}=makeService();
+let testClock=Date.now();
+const now=()=>testClock;
+const {db,service}=makeService({now});
 const cookie=signIn(db,{email:'inventory@example.test'}).cookie;
 const a=client(service,cookie),b=client(service,signIn(db,{email:'other-inventory@example.test'}).cookie);
 const created=await a.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'en'});
@@ -43,15 +45,27 @@ const met=await act({type:'choice',choiceId:'look:krysta-appraiser'});assert.equ
 const crystal=v.inventory.find(i=>i.details?.kind==='krysta');
 db.sql.prepare("UPDATE solo_settings SET value='0' WHERE key='ai_enabled'").run();
 const forbidden={id:'forbidden-live',live:true,interpret(){throw Error('unexpected paid interpretation')},narrate(){throw Error('unexpected paid narration')}};
-const local=client(makeService({db,narrator:forbidden}).service,cookie);
+const local=client(makeService({db,narrator:forbidden,now}).service,cookie);
 const request={turnId:rid(),expectedVersion:ver,action:{type:'choice',choiceId:'appraise:'+crystal.id}};
 const first=await local.post(path+'/turns',request);assert.equal(first.status,200);
 assert.equal(first.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
 assert.equal(first.body.turn.delta.bits,0);assert.equal(first.body.turn.delta.minutes,10);
+assert.equal(first.body.turn.delta.appraisalDocuments[0].id,crystal.id);
+const paper=first.body.view.inventory.find(i=>i.id===crystal.id).examination.writtenAppraisal;assert(paper);
+
 assert((await local.post(path+'/turns',request)).body.replayed);
 const repeat=await local.post(path+'/turns',{turnId:rid(),expectedVersion:first.body.version,action:{type:'free',text:'How much is my crystal worth? (It is about 75 thumb portions.)'}});
 assert.equal(repeat.status,200);assert.equal(repeat.body.turn.delta.minutes,0);assert.equal(repeat.body.turn.delta.bits,0);assert(!repeat.body.turn.delta.appraised);
 assert.equal(repeat.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
 const reread=await local.get(path);assert.equal(reread.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
+let paperVersion=repeat.body.version;
+for(let n=0;n<6;n++){
+ testClock+=60_000; // Let the actual per-minute admission window reset.
+ const delivery=await local.post(path+'/turns',{turnId:rid(),expectedVersion:paperVersion,action:{type:'free',text:'Please give me the written appraisal document.'}});
+ assert.equal(delivery.status,200);assert.equal(delivery.body.turn.delta.bits,0);assert.equal(delivery.body.turn.delta.minutes,0);assert(!delivery.body.turn.delta.appraisalDocuments);assert.deepEqual(delivery.body.view.inventory.find(i=>i.id===crystal.id).examination.writtenAppraisal,paper);
+ paperVersion=delivery.body.version;
+}
+assert.deepEqual((await local.get(path)).body.view.inventory.find(i=>i.id===crystal.id).examination.writtenAppraisal,paper);
+
 console.log('Appraisal API: live kill switch off, zero model calls, persistent canonical-price estimate, repeat and replay passed.');
 console.log('Inventory correction API: private owner, origin, version, consent, idempotency, journal, no quota, Retcon and currency validation passed.');
