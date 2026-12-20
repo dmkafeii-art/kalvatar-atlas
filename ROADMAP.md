@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner approval, 20 Dec):** Living World Director phase 1, persistent timed save-local optional opportunities with grounded actions, relationship/context gating and committed consequences. No canon, background model calls, mandatory encounters or budget changes. Branch `nova/solo-world-director`.
+
 - **Implemented — Nova (owner approval, 20 Dec; full CI and rollout pending):** persistent save-local personal objectives, engine-evidenced milestones, stalled-pursuit detection and real offered leads; optional bilingual mobile panel and zero-model goal controls. No canon, extra calls or budget change. Branch `nova/solo-persistent-objectives`.
 
 - **Implemented — Nova (19 Dec; full CI and deployment pending):** fix city inquiry loops, preserve explicit named-lore and recent referral context across districts, and provide an optional Goldwind Krystawright contact grounded in public Congress lore. No new canonical geography or item grants. Branch `nova/solo-investigation-progression`.
