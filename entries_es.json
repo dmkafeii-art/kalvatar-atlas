@@ -10947,24 +10947,52 @@
    ],
    [
     "Luna cercana",
-    "Valtaire, 36 días"
+    "Valtaire, 36 días: el mes"
    ],
    [
     "Luna lejana",
     "Ciel, 57 días"
+   ],
+   [
+    "Marea Rey",
+    "Más o menos cada tres años; la última en 174 EC, la próxima en 177"
    ]
   ],
   "title": "Las dos lunas y las mareas",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Ors",
     "paragraphs": [
-     "Ors es el sol. Te levantas con Ors, juras por Ors, y entrecierras los ojos contra Ors al mediodía.",
+     "Ors es el sol. Te levantas con Ors, juras por Ors, y entrecierras los ojos contra Ors al mediodía."
+    ]
+   },
+   {
+    "title": "Valtaire, la luna cercana",
+    "paragraphs": [
      "Valtaire, la gran luna plateada cercana, da la vuelta en 36 días. Su vuelta es el mes.",
+     "Diez vueltas hacen el año de la Carta, y los cinco [[Días Quietos|Still Days]] después de Okram no son de ningún dios: las deudas se detienen, los tribunales cierran y vencen los tratos con las hadas."
+    ]
+   },
+   {
+    "title": "Ciel, la luna lejana",
+    "paragraphs": [
      "Ciel, chica, pálida y lejana, da la vuelta en 57 días.",
+     "Ciel vaga. Los sacerdotes de Tramica la llaman su lámpara, y cuando vuelve al cielo sus fieles se quedan despiertos para verla. La fuerza de los Aethyn crece y mengua con las dos lunas."
+    ]
+   },
+   {
+    "title": "Las mareas",
+    "paragraphs": [
      "Cuando las lunas tiran juntas, las mareas suben alto; cuando tiran separadas, las mareas se aflojan.",
-     "Los enamorados de Liora. Los puertos dicen que las dos lunas aman a Liora. Valtaire llega llena el 18 de Liora para cortejarla; Ciel se va por ahí y vuelve. Cuando las dos la visitan a la vez, la [[Marea Rey|King Tide]] sube con la pelea.",
      "Los niños del puerto aprenden las lunas marcando con tiza la línea de pleamar de la mañana en las escaleras del puerto: la [[Marea de Tiza|Chalk Tide]]."
+    ]
+   },
+   {
+    "title": "La Marea Rey",
+    "paragraphs": [
+     "Los enamorados de Liora. Los puertos dicen que las dos lunas aman a Liora. Valtaire llega llena el 18 de Liora para cortejarla; Ciel se va por ahí y vuelve. Cuando las dos la visitan a la vez, la [[Marea Rey|King Tide]] sube con la pelea.",
+     "Más o menos cada tres años, las dos lunas y Ors se ponen en línea, llega la Marea Rey y el mar entra en tierra durante tres días. Las islas llaman a esas noches las Tres Noches, y todos los puertos cierran durante ellas. Una vez por generación la línea es mayor, y la Marea Rey se vuelve el [[Rey Hondo|Deep King]], que redibuja las costas.",
+     "La última Marea Rey llegó en 174 EC. La próxima toca en el 177, y los [[Llamamareas|Tidecallers]], que están de acuerdo en el año, discuten en público por la semana."
     ]
    },
    {
@@ -11330,13 +11358,28 @@
   "title": "Assios y el mundo más allá",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Al otro lado del estrecho",
     "paragraphs": [
-     "Assios está al norte de la [[Frontera|Frontier]], cruzando el estrecho, y en un día claro solo se ve su costa sur desde el muelle de [[Fuerte de Hierro|Ironfort]].",
+     "Assios está al norte de la [[Frontera|Frontier]], cruzando el estrecho, y en un día claro solo se ve su costa sur desde el muelle de [[Fuerte de Hierro|Ironfort]]."
+    ]
+   },
+   {
+    "title": "El Imperio",
+    "paragraphs": [
      "Es la sede del [[Imperio Kohr|Kohr Imperium]], bajo el Emperador Therroc Vol Kohr’Hal y su [[Inquisición|Inquisition]]: el credo militante de la herencia humana, que arranca la herejía, vigila la magia y quema lo que no puede convertir.",
      "El [[Imperio|Imperium]] es el imperio del que huyó el [[Éxodo|Exodus]]. Todavía pelea la Guerra de los Mil Años contra la [[Alianza de las Baronías|Alliance of Baronies]] y las [[Ciudades Libres|Free Cities]], y presiona a Kalvatar con monedas y con cultos más que con flotas abiertas.",
-     "Refugiados y espías llegan al sur todo el tiempo. Acero, vino y libros entran por la puerta; los contrabandistas llevan al sur armas de fuego de las Ciudades Libres; la Krysta registrada va al norte.",
-     "Los dracónidos del archipiélago vinieron de Assios, como refugiados, exiliados y comerciantes de la larga guerra.",
+     "Refugiados y espías llegan al sur todo el tiempo. Acero, vino y libros entran por la puerta; los contrabandistas llevan al sur armas de fuego de las Ciudades Libres; la Krysta registrada va al norte."
+    ]
+   },
+   {
+    "title": "Los dracónidos",
+    "paragraphs": [
+     "Los dracónidos del archipiélago vinieron de Assios, como refugiados, exiliados y comerciantes de la larga guerra."
+    ]
+   },
+   {
+    "title": "Khard Muur y más allá",
+    "paragraphs": [
      "Khard Muur es un continente salvaje más allá del océano del oeste, de reinos en ruinas y tierras sin asentar. Frente a su costa suroeste está Xathnatraz.",
      "El mundo más allá tiene otros continentes, que el archipiélago conoce solo por rumores y por algún naufragio de vez en cuando."
     ]
@@ -11371,19 +11414,40 @@
    [
     "Nombre de los marineros",
     "la [[Costa Equivocada|Wrong Coast]]"
+   ],
+   [
+    "Seguro",
+    "A ningún precio"
    ]
   ],
   "title": "La Costa Equivocada",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Selladas",
     "paragraphs": [
      "Las [[Aguas Selladas|Sealed Waters]] del lejano sur, donde las [[Tierras Salvajes|Wilds]] se deshilachan en el hielo, están cerradas por orden del [[Consejo|Council]] desde el 148 EC como \"aguas de peste\".",
+     "Los mapas del Consejo se detienen en Zal'Kareth, donde la selva se vuelve espesa y sin sonido hacia las Aguas Selladas. El [[Reconocimiento del Sur|Southern Survey]] les prohíbe a sus tripulaciones entrar en ellas. Ningún comercio va hacia allá, y la [[Casa de los Tesoreros|Reckoners’ Hall]] no asegura un viaje hacia ellas a ningún precio. Aun así, en el mercado negro se venden cartas náuticas de las Aguas Selladas."
+    ]
+   },
+   {
+    "title": "Lo que dicen los marineros",
+    "paragraphs": [
      "Los marineros del sur las llaman la Costa Equivocada.",
      "Cuentan historias de barcos grises sin nombre que navegan sin faroles.",
      "Cuentan del [[Zumbido|Hum]], una nota por debajo de lo que se oye que se siente en el casco en las noches calmas. Nunca la tararees.",
-     "Costumbre del sur: lleva una [[Marea|Tide]] de plata en la bota cuando navegues al sur, y pon una Marea de plata en la lengua de los muertos.",
+     "Hasta las [[Brazas Grises|Grey Fathoms]] rechazan a los muertos de la Costa Equivocada."
+    ]
+   },
+   {
+    "title": "Aguantando la respiración",
+    "paragraphs": [
      "Ahí las brújulas se portan bien, las estrellas se portan bien, el mar se porta bien, y eso, dicen los marineros, es lo que tiene de malo: se porta como si estuviera aguantando la respiración."
+    ]
+   },
+   {
+    "title": "Navegando al sur",
+    "paragraphs": [
+     "Costumbre del sur: lleva una [[Marea|Tide]] de plata en la bota cuando navegues al sur, y pon una Marea de plata en la lengua de los muertos."
     ]
    },
    {
@@ -11706,15 +11770,42 @@
   "facts": [
    [
     "Región",
-    "La [[Extensión Helada|Icy Expanse]]"
+    "La Extensión Helada, la costa de hielo azul"
+   ],
+   [
+    "Conocido por",
+    "Las Luces Falsas, sus naufragadores"
+   ],
+   [
+    "Cabeza de las Luces Falsas",
+    "La Abuela Ylva Skerrow"
+   ],
+   [
+    "Puerto del Consejo",
+    "Ninguno en las costas de hielo azul"
    ]
   ],
   "title": "Refugio de Cristal",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "Un puerto de cascos",
     "paragraphs": [
-     "El puerto de [[Refugio de Cristal|Crystalhaven]] es una media luna de agua helada, y sus calles están bordeadas de cascos de barcos que entraron con una luz en los ojos y nunca volvieron a salir. Las [[Luces Falsas|False Lights]] son los naufragadores del pueblo, que cuelgan faroles falsos en los acantilados para atraer a los barcos hacia el hielo, y después desvalijan el naufragio. La Abuela Ylva Skerrow es la matriarca de los naufragadores, una mujer diminuta con una voz como de sirena de niebla y una memoria para cada barco que ha atraído. Los capitanes del sur dicen \"no toda costa amable es amable\" cuando pasan frente a los acantilados del hielo azul, y hacen la señal de la [[Luz que Responde|Answering Light]] mientras siguen de largo."
+     "[[Refugio de Cristal|Crystalhaven]] es un pueblo de saqueadores de naufragios en la costa de hielo azul de la [[Extensión Helada|Icy Expanse]], y en las costas de hielo azul no hay ningún puerto del Consejo.",
+     "El puerto de Refugio de Cristal es una media luna de agua helada, y sus calles están bordeadas de cascos de barcos que entraron con una luz en los ojos y nunca volvieron a salir."
+    ]
+   },
+   {
+    "title": "Las Luces Falsas",
+    "paragraphs": [
+     "Las [[Luces Falsas|False Lights]] son los naufragadores del pueblo, que cuelgan faroles falsos en los acantilados para atraer a los barcos hacia el hielo, y después desvalijan el naufragio.",
+     "No son una banda sino una familia, el clan Skerrow del Refugio de Cristal, y la [[Resaca|Undertow]] las cuenta entre las bandas de las que todo el mundo ha oído hablar. La Abuela Ylva Skerrow es la matriarca de los naufragadores, una mujer diminuta con una voz como de sirena de niebla y una memoria para cada barco que ha atraído."
+    ]
+   },
+   {
+    "title": "Al pasar los acantilados",
+    "paragraphs": [
+     "Los capitanes del sur dicen \"no toda costa amable es amable\" cuando pasan frente a los acantilados del hielo azul, y hacen la señal de la [[Luz que Responde|Answering Light]] mientras siguen de largo.",
+     "Las Luces Falsas son el espejo oscuro de la Luz que Responde. Un capitán que ve tres luces en la costa de hielo azul tiene que decidir si está viendo amabilidad o a los Skerrow, y los que deciden mal no vuelven a casa a contarlo."
     ]
    },
    {
@@ -13004,21 +13095,37 @@
    ],
    [
     "Último bastión",
-    "Valengrad"
+    "Valengrad, sitiada desde hace treinta y cinco mil años"
    ],
    [
     "Rey",
     "[[Rune Bermellón|Rune Vermillion]]"
+   ],
+   [
+    "Desembarcos",
+    "Ninguno en la memoria de los vivos sin la fiebre"
    ]
   ],
   "title": "Xathnatraz",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "La isla negra",
     "paragraphs": [
      "Xathnatraz es una isla negra frente a la costa suroeste de Khard Muur, el continente salvaje más allá del océano del oeste.",
-     "Todo niño aprende que hace mucho un [[Eón de la Oscuridad|Eon of Darkness]] sin sol se tragó el mundo, y que su oscuridad se selló dentro de Xathnatraz.",
+     "Es una isla maldita con su propia leyenda, una roca negra muy al oeste.",
+     "Todo niño aprende que hace mucho un [[Eón de la Oscuridad|Eon of Darkness]] sin sol se tragó el mundo, y que su oscuridad se selló dentro de Xathnatraz."
+    ]
+   },
+   {
+    "title": "Alcyor y Valengrad",
+    "paragraphs": [
      "Su reino perdido de Alcyor cayó hace mucho. Solo resiste el último bastión, Valengrad, bajo el Rey Rune Bermellón.",
+     "Cuando el [[Rey Traidor|Traitor King]] abrió el portal y condenó a Xathnatraz, el reino de Alcyor cayó con ella, todo menos una fortaleza. Valengrad ha resistido treinta y cinco mil años en un asedio sin fin, y se dice que una Luminaria, un sol hecho por los dioses en el Eón de la Oscuridad, todavía arde sobre ella."
+    ]
+   },
+   {
+    "title": "No navegues al oeste",
+    "paragraphs": [
      "Ningún barco ha desembarcado ahí en la memoria de los vivos sin que la tripulación cayera con una fiebre que quema en la sangre.",
      "\"No navegues al oeste\", dicen los marineros. Los barcos que van a buscarla vuelven con menos gente, o no vuelven."
     ]
@@ -25076,9 +25183,14 @@
   "title": "El Perseguido",
   "sections": [
    {
-    "title": "Panorama",
+    "title": "El medio",
     "paragraphs": [
-     "El Perseguido: un depredador supremo joven al que los otros Señores se unen para matar.",
+     "Se conocen diez [[Señores Salvajes|Savage Lords]] y medio, y el undécimo. El medio es el Perseguido: un depredador supremo joven al que los otros Señores se unen para matar."
+    ]
+   },
+   {
+    "title": "Rivales que cazan juntos",
+    "paragraphs": [
      "En todas las regiones, los observadores cuentan lo imposible: progenies de Señores rivales, bestias que deberían despedazarse entre ellas, cazando juntas. Un [[pájaro del trueno|thunderbird]] junto a un lagarto de fuego. Un girallón junto a una cría del cieno. Una manada de Dientespada junto a una cosa de sombra salida de las [[Tierras de Huesos|Bonewilds]]. Ignoran cualquier otra presa y persiguen a un solo animal que huye, por territorios que para cada una de ellas no deberían significar más que la muerte. No es una elección; es un instinto más viejo que el territorio, escrito en la sangre de todo lo que un Señor ha tocado alguna vez."
     ]
    },
@@ -27814,12 +27926,23 @@
   ],
   "sections": [
    {
-    "title": "Panorama",
+    "title": "148 EC",
     "paragraphs": [
      "En 148 EC, una fiebre mató a la colonia de [[Buenaesperanza|Fairhope]] y a un escuadrón de exploración de la Carta en el extremo sur.",
-     "El Consejo selló esas aguas como \"aguas de peste\", y siguen cerradas desde entonces.",
+     "El Consejo selló esas aguas como \"aguas de peste\", y siguen cerradas desde entonces."
+    ]
+   },
+   {
+    "title": "Desde entonces",
+    "paragraphs": [
+     "La cuarentena sigue en pie. El [[Reconocimiento del Sur|Southern Survey]] les prohíbe a sus tripulaciones entrar en las [[Aguas Selladas|Sealed Waters]], y la [[Casa de los Tesoreros|Reckoners’ Hall]] no asegura un viaje hacia ellas a ningún precio.",
      "Los marineros del sur las llaman la [[Costa Equivocada|Wrong Coast]], y cuentan historias de barcos grises y del Zumbido.",
-     "Costumbre del sur: una [[Marea|Tide]] de plata en la bota cuando navegas al sur, \"para pagarle al mar si lo pide\", y una Marea de plata en la lengua de los muertos.",
+     "Costumbre del sur: una [[Marea|Tide]] de plata en la bota cuando navegas al sur, \"para pagarle al mar si lo pide\", y una Marea de plata en la lengua de los muertos."
+    ]
+   },
+   {
+    "title": "Ver también",
+    "paragraphs": [
      "Mira la Costa Equivocada para saber lo que dicen los marineros."
     ]
    },

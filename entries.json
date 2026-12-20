@@ -14607,14 +14607,38 @@
   "summary": "Valtaire turns in 36 days and makes the month; Ciel turns in 57. When they pull together the tides run high.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Ors",
     "paragraphs": [
-     "Ors is the sun. You rise with Ors, swear by Ors, and squint against Ors at noon.",
+     "Ors is the sun. You rise with Ors, swear by Ors, and squint against Ors at noon."
+    ]
+   },
+   {
+    "title": "Valtaire, the near moon",
+    "paragraphs": [
      "Valtaire, the great near silver moon, turns in 36 days. Its turn is the month.",
+     "Ten turns make the Charter year, and the five Still Days after Okram belong to no god: debts pause, the courts close, and fae bargains come due."
+    ]
+   },
+   {
+    "title": "Ciel, the far moon",
+    "paragraphs": [
      "Ciel, small, pale, and far, turns in 57 days.",
+     "Ciel wanders. Tramica’s priests call it her lamp, and when it comes back into the sky her faithful sit up to see it. The Aethyn’s strength rises and falls with both moons."
+    ]
+   },
+   {
+    "title": "The tides",
+    "paragraphs": [
      "When the moons pull together the tides run high; when they pull apart the tides go slack.",
-     "Liora's lovers. The harbors say both moons love Liora. Valtaire comes full on Liora 18th to court her; Ciel wanders off and comes back. When both call on her at once, the King Tide rises with the quarrel.",
      "Harbor children learn the moons by chalking the morning's high-water line on the harbor steps: the Chalk Tide."
+    ]
+   },
+   {
+    "title": "The King Tide",
+    "paragraphs": [
+     "Liora's lovers. The harbors say both moons love Liora. Valtaire comes full on Liora 18th to court her; Ciel wanders off and comes back. When both call on her at once, the King Tide rises with the quarrel.",
+     "Roughly every third year the two moons and Ors come into line, the King Tide comes, and the sea comes ashore for three days. The islands call those nights the Three Nights, and every port closes for them. Once in a generation the line is greater, and the King Tide becomes the Deep King, which redraws coastlines.",
+     "The last King Tide came in 174 EC. The next is due in 177, and the Tidecallers, who agree on the year, are publicly arguing over the week."
     ]
    },
    {
@@ -14631,11 +14655,15 @@
    ],
    [
     "Near moon",
-    "Valtaire, 36 days"
+    "Valtaire, 36 days: the month"
    ],
    [
     "Far moon",
     "Ciel, 57 days"
+   ],
+   [
+    "King Tide",
+    "Roughly every third year; last 174 EC, next 177"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -15052,13 +15080,28 @@
   "summary": "North across the strait lies Assios and the Kohr Imperium. West lies Khard Muur, and cursed Xathnatraz. Most of the world is only rumor.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Across the strait",
     "paragraphs": [
-     "Assios lies north of the Frontier across the strait, and only its southern coast is in view from the Ironfort quay on a clear day.",
+     "Assios lies north of the Frontier across the strait, and only its southern coast is in view from the Ironfort quay on a clear day."
+    ]
+   },
+   {
+    "title": "The Imperium",
+    "paragraphs": [
      "It is the seat of the Kohr Imperium under Emperor Therroc Vol Kohr’Hal and his Inquisition: the militant creed of human inheritance, which roots out heresy, polices magic, and burns what it cannot convert.",
      "The Imperium is the empire the Exodus fled. It still fights the Thousand-Year War against the Alliance of Baronies and the Free Cities, and it presses Kalvatar with coin and cult rather than open fleets.",
-     "Refugees and spies wash south constantly. Steel, wine, and books come through the gate; Free City firearms are carried south by smugglers; registered Krysta goes north.",
-     "The archipelago's dragonborn came from Assios, as refugees, exiles, and traders of the long war.",
+     "Refugees and spies wash south constantly. Steel, wine, and books come through the gate; Free City firearms are carried south by smugglers; registered Krysta goes north."
+    ]
+   },
+   {
+    "title": "The dragonborn",
+    "paragraphs": [
+     "The archipelago's dragonborn came from Assios, as refugees, exiles, and traders of the long war."
+    ]
+   },
+   {
+    "title": "Khard Muur and beyond",
+    "paragraphs": [
      "Khard Muur is a wild continent beyond the western ocean, of ruined kingdoms and unsettled wilds. Off its southwest coast lies Xathnatraz.",
      "The wider world holds other continents, known to the archipelago only by rumor and the occasional wreck."
     ]
@@ -15121,14 +15164,31 @@
   "summary": "The quarantined waters of the far south, closed since 148 EC. The Council calls them plague waters. Sailors tell of grey ships and the Hum.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "Sealed",
     "paragraphs": [
      "The Sealed Waters of the far south, where the Wilds fray into the ice, have been closed by Council order since 148 EC as \"plague waters.\"",
+     "The Council’s maps of the south stop at Zal'Kareth, where the jungle grows thick and soundless toward the Sealed Waters. The Southern Survey forbids its crews to enter them. No trade flows there, and the Reckoners’ Hall will not insure a voyage into them at any price. Charts of the Sealed Waters are sold anyway, on the black market."
+    ]
+   },
+   {
+    "title": "What the sailors say",
+    "paragraphs": [
      "Southern sailors call them the Wrong Coast.",
      "They tell stories of grey ships with no names that sail without lanterns.",
      "They tell of the Hum, a note under hearing that you feel in the hull on calm nights. Never hum along.",
-     "Southern custom: carry a silver Tide in your boot when you sail south, and lay a silver Tide on the tongue of the dead.",
+     "Even the Grey Fathoms refuse the dead of the Wrong Coast."
+    ]
+   },
+   {
+    "title": "Holding its breath",
+    "paragraphs": [
      "Compasses behave there, the stars behave, the sea behaves, and that, the sailors say, is what is wrong with it: it behaves as if it is holding its breath."
+    ]
+   },
+   {
+    "title": "Sailing south",
+    "paragraphs": [
+     "Southern custom: carry a silver Tide in your boot when you sail south, and lay a silver Tide on the tongue of the dead."
     ]
    },
    {
@@ -15153,8 +15213,12 @@
     "plague"
    ],
    [
-    "Sailors' name",
+    "Sailors’ name",
     "the Wrong Coast"
+   ],
+   [
+    "Insurance",
+    "Not at any price"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -15569,9 +15633,24 @@
   "summary": "Crystalhaven is a wrecking-town on the blue-ice coast.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "A harbor of hulls",
     "paragraphs": [
-     "Crystalhaven’s harbor is a half-moon of frozen water, and its streets are lined with the hulls of ships that came in with a light in their eyes and never went out. The False Lights are the town's wreckers, who hang false lanterns on the cliffs to lure ships onto the ice, and then strip the wreck. Granny Ylva Skerrow is the wreckers' matriarch, a tiny woman with a voice like a foghorn and a memory for every ship she has ever lured. Southern captains say \"not every kind coast is kind\" when they pass the blue-ice cliffs, and they make the sign of the Answering Light as they sail on."
+     "Crystalhaven is a wrecking-town on the blue-ice coast of the Icy Expanse, and there is no Council port on the blue-ice coasts.",
+     "Crystalhaven’s harbor is a half-moon of frozen water, and its streets are lined with the hulls of ships that came in with a light in their eyes and never went out."
+    ]
+   },
+   {
+    "title": "The False Lights",
+    "paragraphs": [
+     "The False Lights are the town's wreckers, who hang false lanterns on the cliffs to lure ships onto the ice, and then strip the wreck.",
+     "They are not a gang but a family, the Skerrow clan of Crystalhaven, and the Undertow counts them among the outfits everyone has heard of. Granny Ylva Skerrow is the wreckers' matriarch, a tiny woman with a voice like a foghorn and a memory for every ship she has ever lured."
+    ]
+   },
+   {
+    "title": "Passing the cliffs",
+    "paragraphs": [
+     "Southern captains say \"not every kind coast is kind\" when they pass the blue-ice cliffs, and they make the sign of the Answering Light as they sail on.",
+     "The False Lights are the dark mirror of the Answering Light. A captain who sees three lights on the blue-ice coast has to decide whether he is looking at kindness or at the Skerrows, and the ones who decide wrong do not come home to say so."
     ]
    },
    {
@@ -15584,7 +15663,19 @@
   "facts": [
    [
     "Region",
-    "The Icy Expanse"
+    "The Icy Expanse, the blue-ice coast"
+   ],
+   [
+    "Known for",
+    "The False Lights, its wreckers"
+   ],
+   [
+    "Head of the False Lights",
+    "Granny Ylva Skerrow"
+   ],
+   [
+    "Council port",
+    "None on the blue-ice coasts"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -17285,11 +17376,23 @@
   "summary": "A cursed black isle off the southwest coast of Khard Muur, where the dark of the old Eon was sealed. Ships that go looking come back with fewer people, or not at all.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The black isle",
     "paragraphs": [
      "Xathnatraz is a black isle off the southwest coast of Khard Muur, the wild continent beyond the western ocean.",
-     "Every child learns that long ago a sunless Eon of Darkness swallowed the world, and that its dark was sealed inside Xathnatraz.",
+     "It is a cursed isle with a legend of its own, a black rock far to the west.",
+     "Every child learns that long ago a sunless Eon of Darkness swallowed the world, and that its dark was sealed inside Xathnatraz."
+    ]
+   },
+   {
+    "title": "Alcyor and Valengrad",
+    "paragraphs": [
      "Its lost kingdom of Alcyor fell long ago. Only the last bastion, Valengrad, still holds, under King Rune Vermillion.",
+     "When the Traitor King opened the portal and damned Xathnatraz, the realm of Alcyor fell with it, all but one stronghold. Valengrad has held for thirty-five thousand years in an unending siege, and it is said that a Luminaria, a god-made sun from the Eon of Darkness, still burns over it."
+    ]
+   },
+   {
+    "title": "Don’t sail west",
+    "paragraphs": [
      "No ship has landed there in living memory without the crew falling to a fever that burns in the blood.",
      "\"Don't sail west,\" the sailors say. Ships that go looking for it come back with fewer people, or not at all."
     ]
@@ -17314,11 +17417,15 @@
    ],
    [
     "Last bastion",
-    "Valengrad"
+    "Valengrad, besieged for thirty-five thousand years"
    ],
    [
     "King",
     "Rune Vermillion"
+   ],
+   [
+    "Landings",
+    "None in living memory without the fever"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -31486,9 +31593,14 @@
   "summary": "A juvenile apex the other Lords unite to kill. Everywhere, fleeing.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "The half",
     "paragraphs": [
-     "The Hunted: A juvenile apex the other Lords unite to kill.",
+     "There are ten and a half known Savage Lords, and the eleventh. The half is the Hunted: a juvenile apex the other Lords unite to kill."
+    ]
+   },
+   {
+    "title": "Rivals hunting together",
+    "paragraphs": [
      "Across every region, observers report the impossible: progeny of rival Lords, beasts that should tear each other apart, hunting together. A thunderbird beside a fire-lizard. A girallon beside a mire-spawn. A pack of Swordtooths beside a shadow-thing out of the Bonewilds. They ignore all other prey and pursue a single fleeing animal, across territories that should mean nothing but death to each of them. It is not a choice; it is an instinct older than territory, written into the blood of everything a Lord has ever touched."
     ]
    },
@@ -34979,12 +35091,23 @@
   "summary": "148 EC: a fever killed the colony of Fairhope and a Charter survey squadron in the far south, and the Council sealed those waters.",
   "sections": [
    {
-    "title": "Overview",
+    "title": "148 EC",
     "paragraphs": [
      "In 148 EC a fever killed the colony of Fairhope and a Charter survey squadron in the far south.",
-     "The Council sealed those waters as \"plague waters,\" and they have been closed ever since.",
+     "The Council sealed those waters as \"plague waters,\" and they have been closed ever since."
+    ]
+   },
+   {
+    "title": "Since then",
+    "paragraphs": [
+     "The quarantine still holds. The Southern Survey forbids its crews to enter the Sealed Waters, and the Reckoners’ Hall will not insure a voyage into them at any price.",
      "Southern sailors call them the Wrong Coast, and tell stories of grey ships and of the Hum.",
-     "Southern custom: a silver Tide in your boot when you sail south, \"to pay the sea if it asks,\" and a silver Tide on the tongue of the dead.",
+     "Southern custom: a silver Tide in your boot when you sail south, \"to pay the sea if it asks,\" and a silver Tide on the tongue of the dead."
+    ]
+   },
+   {
+    "title": "See also",
+    "paragraphs": [
      "See the Wrong Coast for what the sailors say."
     ]
    },
