@@ -25,7 +25,7 @@ priceEntry.facts=[{label:pair('In Goldwind','En Ventoro'),value:pair('a third hi
 priceEntry.sections=[{ref:'price-list#/sections/11',title:pair("Magic, Krysta, and the Registry's tenth","Magia, Krysta y el diezmo del Registro"),text:pair('Every legal sale carries a tenth.','Toda venta legal lleva un diezmo.')}];
 projection.entries.push(priceEntry);
 for(const [index,name] of ['A thumb of raw Krysta','A small refined battery','A worked battery','A refined focus','A masterpiece stone'].entries()){
- projection.economy.priceList.push({id:'pl-11-'+index,ref:'price-list#/sections/11/table/rows/'+index,section:pair('Magic, Krysta','Magia, Krysta'),item:pair(name),price:pair('7 Anchors','7 Anclas'),bits:[[700,700]]});
+ projection.economy.priceList.push({id:'pl-11-'+index,ref:'price-list#/sections/11/table/rows/'+index,section:pair('Magic, Krysta','Magia, Krysta'),item:pair(name),price:pair(index===0?'2 to 10 Anchors':'7 Anchors',index===0?'2 a 10 Anclas':'7 Anclas'),bits:index===0?[[200,1000]]:[[700,700]]});
 }
 const W=createWorld(projection),E=createEngine({world:W}),narrator=createMockNarrator();
 const characterInput={name:'Ilse Varrow',ancestry:'Human',pronouns:'she/her',appearance:'Salt-stiff coat',profession:'scholar',customProfession:'',background:'traveler',customBackground:'',bio:'Came to read old charts.',goal:'Visit the archives.',deathMode:'consequences',attributes:{might:0,finesse:1,endurance:1,intellect:3,insight:2,presence:-1}};
@@ -52,12 +52,12 @@ for(const language of ['en','es']){
  const noCalls={id:'no-calls',interpret(){throw Error('unexpected interpretation')},narrate(){throw Error('unexpected narration')}};
  const legacy=structuredClone(s);legacy.inventory.find(x=>x.id===i.id).examination={status:'examined',turn:legacy.history.turns};
  const first=await E.playTurn({state:legacy,action:{type:'choice',choiceId:'review-appraisal:'+i.id},narrator:noCalls,dice:diceRoller([10])});
- assert.equal(first.response.delta.minutes,0);assert.equal(first.response.delta.appraised[0].appraisal.valueBits,11200);
+ assert.equal(first.response.delta.minutes,0);assert.equal(first.response.delta.appraised[0].appraisal.valueBits,80000);
  assert.equal(first.response.delta.bits,0);assert.equal(first.record.calls.length,0);
  r=await E.playTurn({state:s,action:{type:'choice',choiceId:examine.id},narrator:noCalls,dice:diceRoller([10])});s=r.state;
  const quote=structuredClone(s.inventory.find(x=>x.id===i.id).examination.appraisal);
- assert.equal(quote.valueBits,11200);assert.equal(quote.units,12);assert.equal(quote.rateBits,700);assert.equal(r.response.delta.minutes,10);
- assert(r.response.narration.includes(language==='en'?'112 Anchors':'112 anclas'));assert.equal(r.response.delta.examined[0].id,i.id);assert.equal(r.response.delta.appraised[0].id,i.id);
+ assert.equal(quote.valueBits,80000);assert.equal(quote.units,75);assert.equal(quote.rateBits,800);assert.equal(r.response.delta.minutes,10);
+ assert(r.response.narration.includes(language==='en'?'800 Anchors':'800 anclas'));assert.equal(r.response.delta.examined[0].id,i.id);assert.equal(r.response.delta.appraised[0].id,i.id);
  assert.equal(r.record.calls.length,0);
  for(let n=0;n<7;n++){
    const action=n===0?{type:'choice',choiceId:'review-appraisal:'+i.id}:{type:'free',text:language==='en'?'How much is my crystal worth?':'¿Cuánto vale mi cristal?'};
@@ -65,10 +65,34 @@ for(const language of ['en','es']){
    r=await E.playTurn({state:s,action,narrator:noCalls,dice:diceRoller([10])});s=r.state;
    assert.equal(r.record.calls.length,0);assert.equal(r.response.delta.minutes,0);assert(!r.response.delta.examined&&!r.response.delta.appraised);
    assert.deepEqual(s.inventory.find(x=>x.id===i.id).examination.appraisal,quote);
-   assert.equal(s.purse.bits,cash);assert(r.response.narration.includes(language==='en'?'112 Anchors':'112 anclas'));
+   assert.equal(s.purse.bits,cash);assert(r.response.narration.includes(language==='en'?'800 Anchors':'800 anclas'));
  }
  assert(!E.isLocalAppraisal(s,{type:'free',text:language==='en'?"I don't want to appraise my crystal":"No quiero tasar mi cristal"}));
- assert(!E.isLocalAppraisal({...s,location:{...s.location,siteId:'market'}},{type:'free',text:'Appraise my crystal'}));
+ const elsewhere={...s,history:{...s.history,focus:null},location:{...s.location,siteId:'market'}};
+ const remote=await E.playTurn({state:elsewhere,action:{type:'free',text:'Appraise my crystal'},narrator:noCalls,dice:diceRoller([10])});assert.equal(remote.response.delta.minutes,0);assert.deepEqual(remote.state.inventory,elsewhere.inventory);assert(remote.response.narration.includes(language==='en'?'banking quarter':'barrio bancario'));
+ assert.equal(quote.lowBits,60000);assert.equal(quote.highBits,100000);
+ // Existing v51 quote parses, but is replaced once (no new time or charge).
+ const stale=structuredClone(s);
+ stale.inventory.find(x=>x.id===i.id).examination.appraisal={turn:quote.turn,ref:quote.ref,size:'twoFists',units:12,quality:'clear',minBits:200,maxBits:1000,rateBits:800,n:4,d:3,lowBits:3200,highBits:16000,valueBits:12800};
+ validateState(stale,W);
+ const upgraded=await E.playTurn({state:stale,action:{type:'choice',choiceId:'review-appraisal:'+i.id},narrator:noCalls,dice:diceRoller([10])});
+ assert.equal(upgraded.response.delta.minutes,0);assert.equal(upgraded.response.delta.appraised[0].appraisal.valueBits,80000);assert.equal(upgraded.state.purse.bits,cash);
+ // A mixed IC action with a GM note now completes the existing appraisal.
+ const mixed=await E.playTurn({state:legacy,action:{type:'free',text:language==='en'?'How much is my crystal worth? (It is about 75 thumb portions.)':'¿Cuánto vale mi cristal? (Tiene unos 75 pulgares de volumen.)'},narrator:noCalls,dice:diceRoller([10])});
+ assert.equal(mixed.response.delta.appraised[0].appraisal.valueBits,80000);
+ const command=await E.playTurn({state:legacy,action:{type:'free',text:language==='en'?'(Please finish the appraisal of my crystal.)':'(Por favor completa la tasación de mi cristal.)'},narrator:noCalls,dice:diceRoller([10])});
+ assert.equal(command.response.delta.appraised[0].appraisal.valueBits,80000);
+ assert(!E.isLocalAppraisal(s,{type:'free',text:'(What is the value per thumb of Krysta?)'}));
+ assert(!E.isLocalAppraisal(elsewhere,{type:'free',text:'I examine a stone in the street'}));
+ // Legacy misclassified crystal and an appraiser only present in narrative:
+ // the local action establishes the physical encounter and corrects the kind.
+ const missing=structuredClone(legacy);delete missing.npcs[KRYSTA_APPRAISER_ID];missing.history.focus=null;
+ const misfiled=missing.inventory.find(x=>x.id===i.id);delete misfiled.examination;misfiled.details.kind='other';
+ const found=await E.playTurn({state:missing,action:{type:'free',text:language==='en'?'Appraise my crystal':'Tasa mi cristal'},narrator:noCalls,dice:diceRoller([10])});
+ assert(found.state.npcs[KRYSTA_APPRAISER_ID]?.met);assert.equal(found.response.delta.minutes,20);assert.equal(found.state.inventory.find(x=>x.id===i.id).details.kind,'krysta');assert.equal(found.response.delta.appraised[0].appraisal.valueBits,80000);
+ const apart=structuredClone(legacy);apart.history.sceneApart=[KRYSTA_APPRAISER_ID];apart.history.focus=null;
+ const rejoined=await E.playTurn({state:apart,action:{type:'free',text:'Appraise my crystal'},narrator:noCalls,dice:diceRoller([10])});
+ assert.equal(rejoined.response.delta.minutes,2);assert.equal(rejoined.response.delta.appraised[0].appraisal.valueBits,80000);assert(!rejoined.state.history.sceneApart.includes(KRYSTA_APPRAISER_ID));
  const bad=structuredClone(s);bad.inventory.find(x=>x.id===i.id).examination.appraisal.valueBits=9;
  assert.throws(()=>validateState(bad,W),/inventory examination/);
  assert.equal((await krystaAppraisalLore(W,language,'goldwind')).comparables.length,5);

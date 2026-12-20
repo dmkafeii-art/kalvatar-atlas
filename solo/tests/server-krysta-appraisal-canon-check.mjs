@@ -11,7 +11,7 @@ const light=createWorld(index,{passages:async id=>({sections:full.entry(id)?.sec
 for(const lang of ['en','es']){
  const item={name:{en:'Large crystal',es:'Cristal grande'},details:{description:lang==='en'?'Completely transparent, two closed fists':'Completamente transparente, dos puños cerrados'}};
  const quote=estimateKrysta(full,item,'goldwind',1);
- assert(validKrystaEstimate(quote));assert.equal(quote.valueBits,12800);assert.deepEqual(estimateKrysta(light,item,'goldwind',1),quote);
+ assert(validKrystaEstimate(quote));assert.equal(quote.valueBits,80000);assert.equal(quote.lowBits,60000);assert.equal(quote.highBits,100000);assert.equal(quote.units,75);assert.deepEqual(estimateKrysta(light,item,'goldwind',1),quote);
  const a=await krystaAppraisalLore(full,lang,'goldwind');
  assert(a,'Current Atlas must have Krysta appraisal rules');
  assert.deepEqual(await krystaAppraisalLore(light,lang,'goldwind'),a);
