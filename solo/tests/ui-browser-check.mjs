@@ -53,11 +53,11 @@ try{
  check(await ev("document.querySelectorAll('#originsQuiz .ko-choice:not([hidden])').length===6 && document.documentElement.scrollWidth<=innerWidth+1 && getComputedStyle(document.querySelector('.ko-dock')).position==='sticky' && document.querySelector('.ko-primary').disabled"),'compact mobile catalog and persistent disabled continue');
  await click('#originsQuiz .ko-pager button:last-child');
  check(await ev("document.querySelector('.ko-results').textContent.startsWith('7–') && document.querySelectorAll('#originsQuiz .ko-choice:not([hidden])').length===6"),'catalog next page');
- await ev("const s=document.querySelector('#originsQuiz .ko-search');s.value='humans';s.dispatchEvent(new Event('input'));true");
+ await ev("(()=>{const field=document.querySelector('#originsQuiz .ko-search');field.value='humans';field.dispatchEvent(new Event('input'));return true})()");
  check(await ev("document.querySelector('#originsQuiz [data-option=humans]').hidden===false && document.querySelectorAll('#originsQuiz .ko-choice:not([hidden])').length<6"),'search narrows results');
- await ev("const s=document.querySelector('#originsQuiz .ko-search');s.value='zzzz-no-match';s.dispatchEvent(new Event('input'));true");
+ await ev("(()=>{const field=document.querySelector('#originsQuiz .ko-search');field.value='zzzz-no-match';field.dispatchEvent(new Event('input'));return true})()");
  check(await ev("!document.querySelector('.ko-empty').hidden && document.querySelector('.ko-primary').disabled"),'empty search state');
- await ev("const s=document.querySelector('#originsQuiz .ko-search');s.value='';s.dispatchEvent(new Event('input'));true");
+ await ev("(()=>{const field=document.querySelector('#originsQuiz .ko-search');field.value='';field.dispatchEvent(new Event('input'));return true})()");
  await click('#originsQuiz [data-option=humans]');
  check(await ev("document.querySelector('.ko-selection').textContent.includes('Human') && !document.querySelector('.ko-primary').disabled && document.querySelector('.ko-progress').getAttribute('aria-valuenow')==='1'"),'selected race stays visible in action dock');
  await click('#lang');
