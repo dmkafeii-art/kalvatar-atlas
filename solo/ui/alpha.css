@@ -172,3 +172,13 @@
 .opportunity-entry p{margin:.35rem 0 .6rem}
 .opportunity-entry+.opportunity-entry{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(196,168,110,.25)}
 .world-opportunity button{max-width:100%;white-space:normal;text-align:left}
+
+/* Alpha inventory corrections, using the established journal aesthetic. */
+.inventory-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.45rem 0}
+.inventory-tools button{white-space:normal;max-width:100%;text-align:left}
+#inventoryEditor form label,#inventoryEditor form input:not([type=checkbox]),#inventoryEditor form select{display:block;width:100%;box-sizing:border-box}
+#inventoryEditor form label{margin-top:.7rem}
+#inventoryEditor form .inventory-confirm{display:flex;align-items:flex-start;gap:.5rem}
+#inventoryEditor form .inventory-confirm input{flex:none;width:auto}
+.inventory-details p{font-size:.86rem;overflow-wrap:anywhere;margin:.3rem 0}
+#inventoryDraft{margin-top:1rem}

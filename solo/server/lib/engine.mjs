@@ -1,3 +1,4 @@
+import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination } from './inventory-corrections.mjs';
 // The validated game engine. It owns every authoritative change: dice, money, items, health, place, quests,
 // party and standing. The narrator only (1) picks one of the actions the engine offers or asks for a check
 // within fixed bounds, and (2) narrates a result the engine has already decided, with a few small, bounded
@@ -820,6 +821,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     for(const a of livingActions(world,state,clockOf(state)))add(a);
     const appraiser=krystaAppraiserAction(world,state,LIMITS.npcs);if(appraiser)add(appraiser);
+    for(const a of examinationActions(state,npcsHere(state).map(n=>n.id),KRYSTA_APPRAISER_ID))add(a);
     for(const a of contactsHere(state,world,LIMITS.npcs))add(a);
     // Draft short jobs, in the public wage ranges. A local ledger prevents rounding
     // one-Bit jobs into an unlimited hourly income. No named employer is invented.
@@ -1080,6 +1082,8 @@ export function createEngine({ world, scenarios = [] }) {
     const pacing=objective?.stalled||investigation?.revisited?'possible_stall':recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
     return {
       input,
+      ...(correctionRequest(input)?{inventoryCorrectionRequest:draftInstructions}:{}),
+      customInventory:customInventoryContext(state,input.inCharacter||action.text||'',action.choiceId||'',focus?.id||''),
       ...(pacing?{pacing}:{}),
       ...(investigation?{investigation}:{}),...(lead?{inquiryLead:lead}:{}),...(objective?{objective}:{}),
       sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
@@ -1135,6 +1139,7 @@ export function createEngine({ world, scenarios = [] }) {
     return {
       bits: after.purse.bits - before.purse.bits,
       items,
+      ...(after.inventory.some(i=>i.examination&&!before.inventory.find(b=>b.id===i.id)?.examination)?{examined:after.inventory.filter(i=>i.examination&&!before.inventory.find(b=>b.id===i.id)?.examination).map(i=>({id:i.id,name:i.name}))}:{}),
       health: after.health.current - before.health.current,
       conditions: { added: after.health.conditions.filter(c => !before.health.conditions.includes(c)), removed: before.health.conditions.filter(c => !after.health.conditions.includes(c)) },
       location: JSON.stringify(after.location) !== JSON.stringify(before.location) ? after.location : null,
@@ -1157,7 +1162,7 @@ export function createEngine({ world, scenarios = [] }) {
   function confirmedOutcome(before,after,selected,check,turn,restoring){
     const d=summarizeDelta(before,after);
     const important=restoring||check||d.bits!==0||d.items.length||d.location||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
-      d.quests.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
+      d.quests.length||d.examined?.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
     if(!important)return null;
     const sign=n=>n>0?'+'+n:String(n);
     const describe=lang=>{
@@ -1174,6 +1179,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(Object.hasOwn(d,'personalPlace')&&selected?.personalPlaceVerb!=='invite')parts.push(d.personalPlace?(es?'Dentro de ':'Inside ')+d.personalPlace:(es?'Fuera del lugar personal.':'Outside the personal location.'));
       if(d.quests.length)parts.push(...d.quests.slice(0,3).map(q=>(es?'Misión: ':'Quest: ')+textOf(q.title,lang)+' · '+q.status+'/'+q.stage+(q.rewarded?(es?' · recompensada':' · rewarded'):'')));
       for(const e of d.director)parts.push((es?'Oportunidad: ':'Opportunity: ')+textOf(e.title,lang)+' · '+(es?({open:'disponible',resolved:'resuelta',expired:'vencida'})[e.status]:e.status));
+      if(d.examined?.length)parts.push((es?'Examinado, valor sin confirmar: ':'Examined, value unconfirmed: ')+d.examined.map(i=>textOf(i.name,lang)).join(', '));
       if(d.items.length)parts.push((es?'Objetos: ':'Items: ')+d.items.slice(0,5).map(it=>sign(it.qty)+' '+textOf(it.name,lang)).join(', '));
       if(d.outfit)parts.push((es?'Ropa puesta: ':'Worn outfit: ')+textOf(d.outfit,lang));
       if(selected?.routinePlan)parts.push((es?'Pasos: ':'Steps: ')+selected.routinePlan.steps.map(s=>textOf(s.label,lang).slice(0,60)+(s.bits?' ('+sign(s.bits)+')':'')).join(' → '));
@@ -1753,6 +1759,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
     if(selected?.id==='look:krysta-appraiser'&&!oocOnly&&!restoring)meetKrystaAppraiser(next);
+    if(selected?.examineItem&&!oocOnly&&!restoring)recordExamination(next,selected.examineItem,turn);
     // A save-local food seller is an actual persistent, optional conversation partner, not new Atlas canon.
     if(selected?.id==='look:meal'){
       const loc=next.location, id=('local:food:'+loc.placeId+':'+(loc.siteId||'center')).slice(0,96);
@@ -1866,7 +1873,7 @@ export function createEngine({ world, scenarios = [] }) {
       Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
       delete nv.value.interlude;delete nv.value.aftermath;
     }
-    if(selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
+    if(selected?.examineItem||selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
       const fact=narrateCtx.resolution.authored;
       Object.assign(nv.value,{narration:fact,speaker:null,speech:[],proposals:[],summary:fact.slice(0,200)});
       delete nv.value.interlude;delete nv.value.aftermath;
@@ -1950,6 +1957,7 @@ export function createEngine({ world, scenarios = [] }) {
       turn,
       language: lang,
       narration: nv.value.narration,
+      ...(oocOnly&&nv.value.inventoryCorrection?{inventoryCorrection:nv.value.inventoryCorrection}:{}),
       ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
       ...(!oocOnly && Array.isArray(nv.value.speech) ? { speech: nv.value.speech.map(({index,npc}) => ({index,id:npc,name:next.npcs[npc]?.name||null})) } : {}),
@@ -1964,6 +1972,23 @@ export function createEngine({ world, scenarios = [] }) {
       ...(restoring ? { restored: { turn: state.checkpoint.turn, reason: state.checkpoint.reason, placeId: state.checkpoint.placeId } } : {}),
     };
     return { state: next, response, record, checkpoint: takeCheckpoint ? next.checkpoint : null };
+  }
+
+  // Same journal/Retcon semantics as an explicit continuity repair. No in-world action,
+  // time, AI, quest state, faction state or economic wage/reward effects.
+  function repairInventory(state,correction,reason){
+    if(state.status!=='active'||state.pendingCheck)throw new TurnError('inventory_unavailable','Inventory correction unavailable',409);
+    const next=structuredClone(state),turn=state.history.turns+1,lang=state.language;
+    next.history.turns=turn;
+    const fixed=applyInventoryCorrection(next,correction,scenarioOf(next),LIMITS,turn);
+    if(fixed.error)throw new TurnError(fixed.error,'Inventory correction refused',422);
+    const fact={en:fixed.fact.en+' Confirmed by the player; no story time passes.',es:fixed.fact.es+' Confirmado por el jugador; no pasa tiempo.'};
+    next.history.outcomes=[...(next.history.outcomes||[]),{turn,placeId:next.location.placeId,siteId:next.location.siteId,text:{en:fact.en.slice(0,LIMITS.outcomeText),es:fact.es.slice(0,LIMITS.outcomeText)}}].slice(-LIMITS.outcomes);
+    next.history.recent.push({turn,action:'inventory-correction',summary:fact[lang].slice(0,200)});
+    if(next.history.recent.length>LIMITS.recentTurns){const old=next.history.recent.shift();if(old.action!=='ooc')next.history.summary=(next.history.summary+' ['+old.turn+'] '+old.summary).slice(-LIMITS.summary);}
+    validateState(next,world);
+    const choices=suggestedActions(affordances(next).filter(a=>a.available),[],next.history.focus).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    return {state:next,response:{turn,language:lang,narration:fact[lang],speaker:null,speech:[],action:{id:'inventory-correction',kind:'inventory-correction',label:fixed.label},check:null,delta:summarizeDelta(state,next),choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:'alpha-inventory-correction',reason,rejected:[],calls:[],dice:[]},checkpoint:null};
   }
 
   // Temporary alpha repair: the player attests that a known local actor was already
@@ -2033,6 +2058,7 @@ export function createEngine({ world, scenarios = [] }) {
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode)}:null,
       preferences: normalizeNarrative(state.preferences),
+      inventoryEditable:state.inventory.filter(i=>editableItem(i,scenarioOf(state))).map(i=>i.id),
       worldOpportunities: directorView(state,offered),
       localScene: roomScene(state),
       lodging: roomView(state),
@@ -2053,7 +2079,7 @@ export function createEngine({ world, scenarios = [] }) {
     };
   }
 
-  return { world, startable, createState, affordances, playTurn, playerView, repairRoomGuest, contextFor, scenarioOf };
+  return { world, startable, createState, affordances, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 

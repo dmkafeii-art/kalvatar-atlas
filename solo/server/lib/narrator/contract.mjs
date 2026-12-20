@@ -1,3 +1,4 @@
+import { correctionDraft } from '../inventory-corrections.mjs';
 // The narrator contract. Any narrator (the mock, or a model behind the provider adapter) returns plain JSON
 // that this module checks before the engine reads it. A proposal is advice: the engine decides.
 //
@@ -43,7 +44,7 @@ export function validateNarration(obj, ctx) {
   const errors = [];
   if (!isObj(obj)) return { ok: false, value: null, errors: ['not an object'] };
   if (typeof obj.narration !== 'string' || !obj.narration.trim()) return { ok: false, value: null, errors: ['missing narration'] };
-  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath', 'speech'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
+  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath', 'speech', 'inventoryCorrection'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
   const value = { narration: cleanText(obj.narration, LIMITS.narration), speaker: null, choices: [], proposals: [], summary: '' };
   if (obj.narration.length > LIMITS.narration) errors.push('narration truncated');
   if (obj.speaker != null) {
@@ -81,6 +82,11 @@ export function validateNarration(obj, ctx) {
      typeof obj.aftermath === 'string' && obj.aftermath.trim()){
     value.interlude='privacy';value.aftermath=cleanText(obj.aftermath,800);
   } else if(obj.interlude != null) errors.push('private interlude not allowed');
+  if(obj.inventoryCorrection!=null){
+    const draft=ctx.inventoryCorrectionRequest&&ctx.resolution?.oocOnly?correctionDraft(obj.inventoryCorrection):null;
+    if(draft)value.inventoryCorrection=draft;
+    else errors.push('inventory correction is not an authorized OOC draft');
+  }
   if (typeof obj.summary === 'string') value.summary = cleanText(obj.summary, LIMITS.summary);
   return { ok: true, value, errors };
 }
