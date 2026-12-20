@@ -48,6 +48,15 @@ try{
  await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'DM lab fits mobile viewport');
  await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='Laboratorio del DM'"),'Spanish lab');await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='DM Testing Lab'"),'English lab');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await click('#home');await waitVisible('library');await click('#newGame');await waitVisible('creation');
+ check(await ev("!document.querySelector('#originsQuiz').hidden && document.querySelector('#createForm').hidden && !!document.querySelector('#originsQuiz [data-option=humans]')"),'origins starts with playable race');
+ for(const answer of ['humans','goldwind','trade','orphanage','orphanage','quick','artisan','journey','hunter','home']){
+  await click('#originsQuiz [data-option='+answer+']');await click('#originsQuiz .ko-primary');
+ }
+ check(await ev("document.querySelector('.ko-bio').textContent.includes('Goldwind') && document.querySelectorAll('.ko-stat').length===6 && document.querySelectorAll('.ko-chips span').length===4"),'ten choices yield character preview');
+ await click('#originsQuiz .ko-primary');
+ check(await ev("!document.querySelector('#createForm').hidden && document.querySelector('#people').value==='humans' && document.querySelector('#background').value==='orphan' && document.querySelector('#bio').value.includes('Goldwind') && document.querySelectorAll('#createSkills input:checked').length===2 && !document.querySelector('#create').disabled"),'quiz applies valid editable RPG sheet');
+ await click('#home');await waitVisible('library');await click('#newGame');await waitVisible('creation');
+ await click('#originsQuiz .ko-manual');
  await uploadSheet('create',['Character Name: UI Smoke','Backstory: An apprentice sailor','Equipment: Old silver dagger']);
  check(await ev("document.querySelector('#name').value==='' && !!document.querySelector('#createSheetResult input[value=name]')"),'local PDF extracts draft without changing character');
  await click('#createSheetResult button.primary');
