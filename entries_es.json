@@ -33668,7 +33668,9 @@
      "Robin Faust es una bruja kalashtar y Cazadora, con un nombre propio en las páginas de abajo del [[Escalafón|Ranking]].",
      "Es sobrina del señor Johann Faust del *[[Jubiloso|Jubilant]]*, el jefe de la Casa Faust, y creció con sus historias.",
      "Como todo kalashtar, Robin nació humana. Los sueños vinieron después.",
-     "Su magia viene de un lugar que no nombra. Lleva un broche en el cuello, y lo toca cuando está pensando."
+     "Su magia viene de un lugar que no nombra. Lleva un broche en el cuello, y lo toca cuando está pensando.",
+     "Es la menor de los siete hijos de Seraphina Faust. Seraphina, clériga dedicada a la sanación, es la única de los hermanos de Johann que está con él.",
+     "Robin se fue al sur, tan lejos de Bastión como lo permiten las islas, para que la conozcan por su propio trabajo y no por el de su tío, y la familia aprendió a no mencionar su nombre en las Logias."
     ]
    },
    {
@@ -33690,6 +33692,10 @@
    [
     "Mesa",
     "El [[Año de la Tormenta|Year of the Storm]]"
+   ],
+   [
+    "Madre",
+    "Seraphina Faust"
    ]
   ],
   "aliases": [
@@ -33943,18 +33949,38 @@
   ]
  },
  "agari": {
-  "title": "Agari of Casa Alastor",
+  "title": "Agari de la Casa Alastor",
   "subtitle": "Tiflin · Maga nigromante",
   "summary": "Agari habla por la Casa de la Rosa con el aire de quien preferiría estar en otro lugar.",
   "sections": [
    {
     "title": "En las islas del sur",
     "paragraphs": [
-     "Agari representa los intereses de la Casa Alastor como emisaria y practica la nigromancia por cuenta propia. En Monumak asistió a la mascarada de Hadros Kelloran con Beck y Grolsh como escolta personal, de modo que su visita tuvo la forma visible de una delegación noble."
+     "Agari representa los intereses de la Casa Alastor como emisaria y practica la nigromancia por cuenta propia. En Monumak asistió a la mascarada de Hadros Kelloran con Beck y Grolsh como escolta personal, de modo que su visita tuvo la forma visible de una delegación noble.",
+     "Agari es tiflin, sirvienta y emisaria de la Casa Alastor y no de su sangre, y la mejor amiga de Hyacinth Alastor: la única persona con la que Hyacinth deja la actuación a un lado. Viaja con dos guardaespaldas, Beck y Grolsh, que hablan menos que ella.",
+     "En [[Bocapizarra|Slatemouth]] ella y sus compañeros conocieron a Veyren Quill, que disfrutó especialmente de burlarse de la enviada."
     ]
    }
   ],
-  "gloss": "Agari of House Alastor"
+  "gloss": "Agari of House Alastor",
+  "facts": [
+   [
+    "Pueblo",
+    "Tiflin"
+   ],
+   [
+    "Sirve a",
+    "La Casa Alastor, como emisaria"
+   ],
+   [
+    "Mejor amiga",
+    "Hyacinth Alastor"
+   ],
+   [
+    "Escolta",
+    "Beck y Grolsh"
+   ]
+  ]
  },
  "hadros-morvain": {
   "title": "Hadros Kelloran",
@@ -33964,9 +33990,24 @@
    {
     "title": "En las islas del sur",
     "paragraphs": [
-     "Kelloran se proclamó rey de Monumak y celebró una mascarada por su coronación. La fiesta reunió invitados en su corte. Las minas de [[Piedranegra|Blackstone]], una fuente importante de Krysta, daban a su aspiración de poder un respaldo que iba más allá de la ceremonia."
+     "Kelloran se proclamó rey de Monumak y celebró una mascarada por su coronación. La fiesta reunió invitados en su corte. Las minas de [[Piedranegra|Blackstone]], una fuente importante de Krysta, daban a su aspiración de poder un respaldo que iba más allá de la ceremonia.",
+     "Hizo su fortuna como señor mercader, comprando parte de las minas y del puerto hasta que quedó poco en la isla que no le pagara a él. Cuando se proclamó rey de Monumak, [[Bocapizarra|Slatemouth]] fue donde la isla lo discutió."
     ]
    }
+  ],
+  "facts": [
+   [
+    "Reclamó",
+    "La corona de Monumak"
+   ],
+   [
+    "Fortuna",
+    "La de un señor mercader: las minas y el puerto"
+   ],
+   [
+    "Las minas de Piedranegra",
+    "Una fuente importante de Krysta"
+   ]
   ]
  },
  "veyren-quill": {
@@ -34032,9 +34073,20 @@
    {
     "title": "En las islas del sur",
     "paragraphs": [
-     "Beck comparte con Grolsh la escolta personal de Agari. En la mascarada de Hadros Kelloran, su labor de guardia estuvo ligada a un acto público de la casa: acompañaba a Agari mientras ella asistía como emisaria de los Alastor."
+     "Beck comparte con Grolsh la escolta personal de Agari. En la mascarada de Hadros Kelloran, su labor de guardia estuvo ligada a un acto público de la casa: acompañaba a Agari mientras ella asistía como emisaria de los Alastor.",
+     "Agari viaja con dos guardaespaldas, Beck y Grolsh, que hablan menos que ella."
     ]
    }
+  ],
+  "facts": [
+   [
+    "Sirve a",
+    "Agari de la Casa Alastor, como su escolta"
+   ],
+   [
+    "Junto a",
+    "Grolsh"
+   ]
   ]
  },
  "grolsh": {
@@ -34045,9 +34097,20 @@
    {
     "title": "En las islas del sur",
     "paragraphs": [
-     "Grolsh viajó a Monumak como uno de los dos guardias de Agari. Allí, su deber de proteger a la emisaria lo llevó junto con Beck a la mascarada del hombre que se había proclamado rey de la isla."
+     "Grolsh viajó a Monumak como uno de los dos guardias de Agari. Allí, su deber de proteger a la emisaria lo llevó junto con Beck a la mascarada del hombre que se había proclamado rey de la isla.",
+     "Agari viaja con dos guardaespaldas, Beck y Grolsh, que hablan menos que ella."
     ]
    }
+  ],
+  "facts": [
+   [
+    "Sirve a",
+    "Agari de la Casa Alastor, como su escolta"
+   ],
+   [
+    "Junto a",
+    "Beck"
+   ]
   ]
  },
  "twincrest": {
@@ -54947,12 +55010,22 @@
   "gloss": "Hugo Goldvein",
   "subtitle": "Regente de Kaskan",
   "summary": "El regente de Kaskan escucha con atención cuando un visitante le propone un trato. Tiene que pesar la independencia de una isla contra el precio.",
-  "facts": [],
+  "facts": [
+   [
+    "Gobierna",
+    "Kaskan, como regente"
+   ],
+   [
+    "Hijo",
+    "Viktor Vetaoro"
+   ]
+  ],
   "sections": [
    {
     "title": "En las islas del sur",
     "paragraphs": [
-     "Hugo gobierna una isla mercante rica, con minas de oro, un ejército privado y barcos propios. Valora la estabilidad y los acuerdos que dejan ganancia. Quien le pida que elija un bando va a tener que explicarle qué gana Kaskan con eso."
+     "Hugo gobierna una isla mercante rica, con minas de oro, un ejército privado y barcos propios. Valora la estabilidad y los acuerdos que dejan ganancia. Quien le pida que elija un bando va a tener que explicarle qué gana Kaskan con eso.",
+     "Pesa cada oferta contra la independencia de la isla: un tratado vale la pena firmarse solo si Kaskan sigue siendo Kaskan después. Su hijo, Viktor, es la primera persona que conocen casi todos los visitantes importantes."
     ]
    }
   ],
@@ -54962,12 +55035,22 @@
   "gloss": "Viktor Goldvein",
   "subtitle": "Hijo del Regente",
   "summary": "Viktor hace que una respuesta rápida parezca fácil, incluso en compañía donde se pesa cada palabra.",
-  "facts": [],
+  "facts": [
+   [
+    "Padre",
+    "Hugo Vetaoro, regente de Kaskan"
+   ],
+   [
+    "Hogar",
+    "Kaskan"
+   ]
+  ],
   "sections": [
    {
     "title": "En las islas del sur",
     "paragraphs": [
-     "El hijo de Hugo [[Vetaoro|Goldvein]] es listo, relajado y muy consciente de sus propios talentos. Tiene la réplica rápida y se defiende bien entre los mercaderes de Kaskan y los dignatarios de visita."
+     "El hijo de Hugo [[Vetaoro|Goldvein]] es listo, relajado y muy consciente de sus propios talentos. Tiene la réplica rápida y se defiende bien entre los mercaderes de Kaskan y los dignatarios de visita.",
+     "Es la primera persona que conocen casi todos los visitantes importantes de Kaskan."
     ]
    }
   ],
@@ -54976,12 +55059,22 @@
  "rhal": {
   "subtitle": "Tabernero en Kaskan",
   "summary": "Rhal lleva en Kaskan el tiempo suficiente para saber qué presentaciones vale la pena pedir.",
-  "facts": [],
+  "facts": [
+   [
+    "Nació",
+    "En el Imperio"
+   ],
+   [
+    "Tiene",
+    "Una taberna en el puerto de Kaskan"
+   ]
+  ],
   "sections": [
    {
     "title": "En las islas del sur",
     "paragraphs": [
-     "Nacido en el Imperio y asentado hace mucho en la isla, Rhal tiene una taberna y conoce gente en toda la comunidad mercante de Kaskan. Para los recién llegados que necesitan orientarse, su local es una buena primera parada."
+     "Nacido en el Imperio y asentado hace mucho en la isla, Rhal tiene una taberna y conoce gente en toda la comunidad mercante de Kaskan. Para los recién llegados que necesitan orientarse, su local es una buena primera parada.",
+     "Su taberna está en el puerto. Los visitantes que necesitan saber quién importa en la isla le preguntan a él, y él sabe qué presentaciones vale la pena pedir."
     ]
    }
   ],

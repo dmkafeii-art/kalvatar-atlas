@@ -42508,7 +42508,9 @@
      "Robin Faust is a kalashtar warlock and a Hunter, with a name of her own in the Ranking's lower pages.",
      "She is the niece of Lord Johann Faust of the Jubilant, the head of House Faust, and she grew up on his stories.",
      "Like every kalashtar, Robin was born human. The dreams came later.",
-     "Her magic comes from somewhere she does not name. She wears a brooch at her throat, and touches it when she is thinking."
+     "Her magic comes from somewhere she does not name. She wears a brooch at her throat, and touches it when she is thinking.",
+     "She is the youngest of Seraphina Faust’s seven children. Seraphina, a cleric devoted to healing, is the only one of Johann’s siblings who stands with him.",
+     "Robin has gone south, as far from Bastion as the islands allow, to be known for her own work and not her uncle’s, and the family has learned not to mention her name in the Lodges."
     ]
    },
    {
@@ -42530,6 +42532,10 @@
    [
     "Table",
     "The Year of the Storm"
+   ],
+   [
+    "Mother",
+    "Seraphina Faust"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -44506,11 +44512,30 @@
     "title": "In the southern islands",
     "paragraphs": [
      "She serves House Alastor as an emissary. The name she travels under tells you whose interests she represents. Her command of necromancy is her own.",
-     "In Monumak, Agari’s visit to Hadros Kelloran’s masquerade put the Rose House’s emissary in the company of his guests. Beck and Grolsh accompanied her as her personal escort, giving the visit the visible form of a noble delegation."
+     "In Monumak, Agari’s visit to Hadros Kelloran’s masquerade put the Rose House’s emissary in the company of his guests. Beck and Grolsh accompanied her as her personal escort, giving the visit the visible form of a noble delegation.",
+     "Agari is a tiefling, a servant-emissary of House Alastor and not of its blood, and Hyacinth Alastor’s closest friend: the one person with whom Hyacinth puts the performance down. She travels with two bodyguards, Beck and Grolsh, who say less than she does.",
+     "In Slatemouth she and her companions met Veyren Quill, who took particular pleasure in teasing the envoy."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "People",
+    "Tiefling"
+   ],
+   [
+    "Serves",
+    "House Alastor, as emissary"
+   ],
+   [
+    "Closest friend",
+    "Hyacinth Alastor"
+   ],
+   [
+    "Escort",
+    "Beck and Grolsh"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [
    "Agari"
@@ -44556,11 +44581,21 @@
    {
     "title": "In the southern islands",
     "paragraphs": [
-     "Hugo rules a wealthy trading island with gold mines, a private army and ships of its own. He prizes stability and profitable agreements. Anyone asking him to pick a side will have to explain what Kaskan gains by doing so."
+     "Hugo rules a wealthy trading island with gold mines, a private army and ships of its own. He prizes stability and profitable agreements. Anyone asking him to pick a side will have to explain what Kaskan gains by doing so.",
+     "He weighs every offer against the island’s independence: a treaty is worth signing only if Kaskan is still Kaskan afterward. His son, Viktor, is the first person most important visitors meet."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Rules",
+    "Kaskan, as Regent"
+   ],
+   [
+    "Son",
+    "Viktor Goldvein"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -44582,11 +44617,21 @@
    {
     "title": "In the southern islands",
     "paragraphs": [
-     "Hugo Goldvein’s son is clever, relaxed and quite aware of his own talents. He’s quick with a comeback and can hold his own in the company of Kaskan’s merchants and visiting dignitaries."
+     "Hugo Goldvein’s son is clever, relaxed and quite aware of his own talents. He’s quick with a comeback and can hold his own in the company of Kaskan’s merchants and visiting dignitaries.",
+     "He is the first person most important visitors to Kaskan meet."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Father",
+    "Hugo Goldvein, Regent of Kaskan"
+   ],
+   [
+    "Home",
+    "Kaskan"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -44608,11 +44653,21 @@
    {
     "title": "In the southern islands",
     "paragraphs": [
-     "Imperial-born and long settled on the island, Rhal runs a tavern and knows people across Kaskan’s trading community. For arrivals who need to get their bearings, his place is a good first stop."
+     "Imperial-born and long settled on the island, Rhal runs a tavern and knows people across Kaskan’s trading community. For arrivals who need to get their bearings, his place is a good first stop.",
+     "His tavern is on the harbor. Visitors who need to know who matters on the island ask him, and he knows which introductions are worth asking for."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Born",
+    "In the Imperium"
+   ],
+   [
+    "Keeps",
+    "A tavern on Kaskan’s harbor"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -44634,11 +44689,25 @@
     "title": "In the southern islands",
     "paragraphs": [
      "Kelloran styled himself king of Monumak. The Blackstone Mines, a major source of Krysta, were central to the power he sought to build on the island.",
-     "Kelloran put his claim on display by holding a masquerade for his coronation. The celebration brought guests to his court, while the Blackstone Mines gave his bid for power something more tangible than ceremony: a major source of Krysta."
+     "Kelloran put his claim on display by holding a masquerade for his coronation. The celebration brought guests to his court, while the Blackstone Mines gave his bid for power something more tangible than ceremony: a major source of Krysta.",
+     "He made his fortune as a merchant lord, buying into the mines and the port until there was little left on the island that did not pay him. When he styled himself king of Monumak, Slatemouth was where the island argued about it."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Claimed",
+    "The crown of Monumak"
+   ],
+   [
+    "Fortune",
+    "A merchant lord’s: the mines and the port"
+   ],
+   [
+    "The Blackstone Mines",
+    "A major source of Krysta"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -44753,11 +44822,21 @@
     "title": "In the southern islands",
     "paragraphs": [
      "Beck and Grolsh make up the envoy’s personal escort. Both accompanied her to Hadros Kelloran’s masquerade.",
-     "Beck’s presence at the masquerade shows how close the duties of an escort can run to a noble house’s public business. He and Grolsh were there in Agari’s service while she attended as the emissary of House Alastor."
+     "Beck’s presence at the masquerade shows how close the duties of an escort can run to a noble house’s public business. He and Grolsh were there in Agari’s service while she attended as the emissary of House Alastor.",
+     "Agari travels with two bodyguards, Beck and Grolsh, who say less than she does."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Serves",
+    "Agari of House Alastor, as her escort"
+   ],
+   [
+    "Alongside",
+    "Grolsh"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -44778,11 +44857,21 @@
     "title": "In the southern islands",
     "paragraphs": [
      "Alongside Beck, Grolsh accompanied the Rose House’s emissary to Monumak and attended Hadros Kelloran’s masquerade as part of her escort.",
-     "Traveling with Agari to Monumak put Grolsh’s duties alongside the Rose House’s dealings on the island. At the masquerade he and Beck remained her personal escort in a gathering hosted by the man who claimed its crown."
+     "Traveling with Agari to Monumak put Grolsh’s duties alongside the Rose House’s dealings on the island. At the masquerade he and Beck remained her personal escort in a gathering hosted by the man who claimed its crown.",
+     "Agari travels with two bodyguards, Beck and Grolsh, who say less than she does."
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Serves",
+    "Agari of House Alastor, as her escort"
+   ],
+   [
+    "Alongside",
+    "Beck"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
