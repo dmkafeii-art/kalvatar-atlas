@@ -31,15 +31,22 @@ export async function krystaAppraisalLore(world,lang,placeId){
  return JSON.stringify(result).length<=2600?result:null;
 }
 
-// Alpha table ruling, not new Atlas canon: the Atlas quotes a thumb-sized raw portion.
-// A fist is treated as six such portions for this provisional material estimate. The
-// actual stone is not weighed, certified, imbued or sold. The basis is saved and shown.
-const SIZE_UNITS=Object.freeze({twoFists:12,fist:6,large:6,palm:3,thumb:1,unknown:1});
+// Owner's 20 Dec calibration: two closed fists of pure Krysta in Goldwind
+// are worth 600–1,000 Anchors at the current Atlas rates. 75 thumb-volumes
+// and the upper half of the raw rate produce that range; 38 and 15 are
+// provisional game approximations for a fist and palm, not canonical dimensions.
+// Keep v51 arithmetic readable for old saves, but never reuse its obsolete quote.
+const LEGACY_SIZE_UNITS=Object.freeze({twoFists:12,fist:6,large:6,palm:3,thumb:1,unknown:1});
+const SIZE_UNITS=Object.freeze({...LEGACY_SIZE_UNITS,twoFists:75,fist:38,palm:15});
+export const KRYSTA_ESTIMATE_VERSION=2;
+export const currentKrystaEstimate=q=>q?.version===KRYSTA_ESTIMATE_VERSION;
+
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const safe=n=>Number.isSafeInteger(n)&&n>0&&n<=1_000_000_000;
-const sizeOf=s=>/\b(?:two|2|dos)\s+(?:closed\s+)?(?:fists?|punos?)(?:\s+cerrados?)?\b/u.test(s)?'twoFists':/\b(?:fist(?:-sized)?|puno)\b/u.test(s)?'fist':/\b(?:palm(?:-sized)?|palma)\b/u.test(s)?'palm':/\b(?:thumb(?:-sized)?|pulgar)\b/u.test(s)?'thumb':/\b(?:large|big|huge|grande|enorme)\b/u.test(s)?'large':'unknown';
-const clearOf=s=>/\b(?:transparent(?:e)?|flawless|utterly clear|completely clear|crystal clear|sin defectos|incolor[oa])\b/u.test(s)&&!/\b(?:cloudy|opaque|clouded|opac[oa]|turbia|turbio)\b/u.test(s);
+const sizeOf=s=>/\b(?:two|2|dos)\s+(?:(?:closed|clenched)\s+)?(?:fists?|punos?)(?:\s+cerrados?)?\b/u.test(s)||/\b(?:75|seventy[- ]five|setenta y cinco)\s+(?:thumb(?:s|[- ]sized portions)|pulgares|porciones de un pulgar)\b/u.test(s)?'twoFists':/\b(?:fist(?:-sized)?|puno)\b/u.test(s)?'fist':/\b(?:palm(?:-sized)?|palma)\b/u.test(s)?'palm':/\b(?:thumb(?:-sized)?|pulgar)\b/u.test(s)?'thumb':/\b(?:large|big|huge|grande|enorme)\b/u.test(s)?'large':'unknown';
+const clearOf=s=>/\b(?:transparent(?:e)?|flawless|utterly clear|completely clear|crystal clear|pure krysta|krysta pur[oa]|sin defectos|incolor[oa])\b/u.test(s)&&!/\b(?:cloudy|opaque|clouded|opac[oa]|turbia|turbio)\b/u.test(s);
 const estimateRate=(min,max,quality)=>min+Math.round((max-min)*(quality==='clear'?0.75:0.5));
+const lowRate=(min,max,quality,version)=>version===KRYSTA_ESTIMATE_VERSION&&quality==='clear'?estimateRate(min,max,'ordinary'):min;
 const total=(unit,units,n,d)=>Math.round(unit*units*n/d);
 export function estimateKrysta(world,item,placeId,turn){
  const row=world.lore.economy.priceList.find(r=>grades[0].test(r.item.en)&&/Magic, Krysta/i.test(r.section.en));
@@ -53,23 +60,24 @@ export function estimateKrysta(world,item,placeId,turn){
  const n=placeId==='goldwind'?4:1,d=placeId==='goldwind'?3:1;
  const description=fold([item.details.description,item.name.en,item.name.es].join(' '));
  const size=sizeOf(description),units=SIZE_UNITS[size],quality=clearOf(description)?'clear':'ordinary',rateBits=estimateRate(minBits,maxBits,quality);
- const q={turn,ref:row.ref,size,units,quality,minBits,maxBits,rateBits,n,d,lowBits:total(minBits,units,n,d),highBits:total(maxBits,units,n,d),valueBits:total(rateBits,units,n,d)};
+ const q={version:KRYSTA_ESTIMATE_VERSION,turn,ref:row.ref,size,units,quality,minBits,maxBits,rateBits,n,d,lowBits:total(lowRate(minBits,maxBits,quality,KRYSTA_ESTIMATE_VERSION),units,n,d),highBits:total(maxBits,units,n,d),valueBits:total(rateBits,units,n,d)};
  return validKrystaEstimate(q)?q:null;
 }
 export function validKrystaEstimate(q){
- if(!q||typeof q!=='object'||Array.isArray(q)||Object.keys(q).some(k=>!['turn','ref','size','units','quality','minBits','maxBits','rateBits','n','d','lowBits','highBits','valueBits'].includes(k)))return false;
- return Number.isSafeInteger(q.turn)&&q.turn>0&&typeof q.ref==='string'&&/^price-list#\/sections\/\d+\/table\/rows\/\d+$/u.test(q.ref)&&Object.hasOwn(SIZE_UNITS,q.size)&&q.units===SIZE_UNITS[q.size]&&['clear','ordinary'].includes(q.quality)&&[q.minBits,q.maxBits,q.rateBits,q.lowBits,q.highBits,q.valueBits].every(safe)&&q.minBits<=q.maxBits&&((q.n===4&&q.d===3)||(q.n===1&&q.d===1))&&q.rateBits===estimateRate(q.minBits,q.maxBits,q.quality)&&q.lowBits===total(q.minBits,q.units,q.n,q.d)&&q.highBits===total(q.maxBits,q.units,q.n,q.d)&&q.valueBits===total(q.rateBits,q.units,q.n,q.d);
+ if(!q||typeof q!=='object'||Array.isArray(q)||Object.keys(q).some(k=>!['version','turn','ref','size','units','quality','minBits','maxBits','rateBits','n','d','lowBits','highBits','valueBits'].includes(k)))return false;
+ const table=q.version===undefined?LEGACY_SIZE_UNITS:q.version===KRYSTA_ESTIMATE_VERSION?SIZE_UNITS:null;
+ return !!table&&Number.isSafeInteger(q.turn)&&q.turn>0&&typeof q.ref==='string'&&/^price-list#\/sections\/\d+\/table\/rows\/\d+$/u.test(q.ref)&&Object.hasOwn(table,q.size)&&q.units===table[q.size]&&['clear','ordinary'].includes(q.quality)&&[q.minBits,q.maxBits,q.rateBits,q.lowBits,q.highBits,q.valueBits].every(safe)&&q.minBits<=q.maxBits&&((q.n===4&&q.d===3)||(q.n===1&&q.d===1))&&q.rateBits===estimateRate(q.minBits,q.maxBits,q.quality)&&q.lowBits===total(lowRate(q.minBits,q.maxBits,q.quality,q.version),q.units,q.n,q.d)&&q.highBits===total(q.maxBits,q.units,q.n,q.d)&&q.valueBits===total(q.rateBits,q.units,q.n,q.d);
 }
 const number=(n,lang)=>n.toLocaleString(lang==='es'?'es-PA':'en-US',{maximumFractionDigits:3});
 export function appraisalMoney(bits,lang){
  return number(bits/100,lang)+(lang==='es'?' anclas':' Anchors')+' ('+number(bits/1000,lang)+(lang==='es'?' orsales':' Orsals')+')';
 }
-export function appraisalText(item,lang,already=false){
+export function appraisalText(item,lang,already=false,recalculated=false){
  const q=item.examination?.appraisal;
  const name=item.name[lang]||item.name.en;
- if(!q)return lang==='es'?'El tasador no dispone de una referencia válida de precios del Atlas. No se ha cobrado ni vendido nada; no repitas el examen.':'The appraiser cannot access a valid Atlas price reference. Nothing was charged or sold; there is no need to repeat the examination.';
+ if(!currentKrystaEstimate(q))return lang==='es'?'El tasador no dispone de una referencia válida de precios del Atlas. No se ha cobrado ni vendido nada; no repitas el examen.':'The appraiser cannot access a valid Atlas price reference. Nothing was charged or sold; there is no need to repeat the examination.';
  const size=({twoFists:['two fists','dos puños'],fist:['one fist','un puño'],large:['large stone','piedra grande'],palm:['palm-sized','tamaño de la palma'],thumb:['thumb-sized','tamaño de un pulgar'],unknown:['unmeasured stone','piedra sin medida']})[q.size][lang==='es'?1:0];
  const rate=appraisalMoney(q.rateBits,lang),amount=appraisalMoney(q.valueBits,lang),range=appraisalMoney(q.lowBits,lang)+' – '+appraisalMoney(q.highBits,lang);
- if(lang==='es')return (already?'«La tasación que te di sigue siendo la misma. ':'«He terminado el examen. ')+name+': mi estimación es de '+amount+' por pieza.»\n\nReferencia del Atlas: '+number(q.minBits/100,lang)+'–'+number(q.maxBits/100,lang)+' anclas por pulgar de Krysta en bruto. Se estiman '+q.units+' porciones ('+size+'; equivalencia aproximada de juego, no medida certificada), a '+rate+' por porción'+(q.n===4?', con un tercio adicional por Goldwind':'')+'. '+(q.quality==='clear'?'La transparencia favorece la valoración, sin certificar pureza. ':'')+'Rango de referencia: '+range+'. Es una tasación de material, no una oferta de compra. No se ha cobrado ni vendido nada.';
- return (already?'“The appraisal I gave you still stands. ':'“I have finished the examination. ')+name+': my estimate is '+amount+' per piece.”\n\nAtlas reference: '+number(q.minBits/100,lang)+'–'+number(q.maxBits/100,lang)+' Anchors per thumb of raw Krysta. Estimated '+q.units+' portions ('+size+'; approximate game equivalence, not a certified measurement), at '+rate+' per portion'+(q.n===4?', with Goldwind’s one-third markup':'')+'. '+(q.quality==='clear'?'Clarity favors the valuation, without certifying purity. ':'')+'Reference range: '+range+'. This is a material appraisal, not a purchase offer. Nothing was charged or sold.';
+ if(lang==='es')return (already?'«La tasación que te di sigue siendo la misma. ':recalculated?'«He actualizado la tasación anterior. ':'«He terminado el examen. ')+name+': mi estimación es de '+amount+' por pieza.»\n\nReferencia del Atlas: '+number(q.minBits/100,lang)+'–'+number(q.maxBits/100,lang)+' anclas por pulgar de Krysta en bruto. Se estiman '+q.units+' porciones ('+size+'; equivalencia aproximada de juego, no medida certificada), a '+rate+' por porción'+(q.n===4?', con un tercio adicional por Goldwind':'')+'. '+(q.quality==='clear'?'La transparencia favorece la valoración, sin certificar pureza. ':'')+'Rango estimado según su claridad: '+range+'. Es una tasación de material, no una oferta de compra. No se ha cobrado ni vendido nada.';
+ return (already?'“The appraisal I gave you still stands. ':recalculated?'“I have updated the previous appraisal. ':'“I have finished the examination. ')+name+': my estimate is '+amount+' per piece.”\n\nAtlas reference: '+number(q.minBits/100,lang)+'–'+number(q.maxBits/100,lang)+' Anchors per thumb of raw Krysta. Estimated '+q.units+' portions ('+size+'; approximate game equivalence, not a certified measurement), at '+rate+' per portion'+(q.n===4?', with Goldwind’s one-third markup':'')+'. '+(q.quality==='clear'?'Clarity favors the valuation, without certifying purity. ':'')+'Estimated range for its clarity: '+range+'. This is a material appraisal, not a purchase offer. Nothing was charged or sold.';
 }

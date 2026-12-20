@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (owner correction, 20 Dec; full CI/rollout pending):** recalibrate two closed fists of pure Krysta to 600–1,000 Anchors in Goldwind and repair local appraisal access for existing saves; no sale or paid narrator calls. Branch `nova/solo-krysta-price-and-access`.
+
 - **Implemented — Nova (owner playtest, 20 Dec; full CI/rollout pending):** persistent numeric appraisal quote, local no-model repeated review, legacy examination upgrade, direct requests and clear missing-item blocker. No sale or new canon. Branch `nova/solo-appraisal-completion`.
 
 - **Implemented — Nova (owner request, 20 Dec; CI and rollout pending):** public Atlas appraisal references, provisional narrative estimates, legacy examination follow-up, and verified objective milestones. No canon, market sale, budget or migration. Branch `nova/solo-krysta-appraisal`.

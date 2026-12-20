@@ -1,4 +1,4 @@
-import {validKrystaEstimate,estimateKrysta} from './krysta-appraisal.mjs';
+import {validKrystaEstimate,estimateKrysta,currentKrystaEstimate} from './krysta-appraisal.mjs';
 // Explicit alpha bookkeeping. Custom possessions are private save-local data, not catalogue entries,
 // quest rewards, equipment powers, or a source of cash. Narrator drafts carry no authority.
 const pair=(en,es=en)=>({en,es});
@@ -6,6 +6,10 @@ const clean=(v,max)=>typeof v==='string'&&v.trim()===v&&v.length<=max&&!/[\u0000
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const idPattern=/^custom:item:[0-9]+$/;
 export const customItem=i=>i?.source==='alpha-inventory'&&idPattern.test(i.localId||'')&&i.id===i.localId&&!i.itemId;
+// Legacy custom objects may have been filed as "other" by a narrator draft.
+ // Only an expressly named KRYSTA STONE is eligible; jewelry and other materials
+ // are not converted. Kind is corrected only when the owner explicitly appraises it.
+export const appraisableKrysta=i=>customItem(i)&&(i.details?.kind==='krysta'||(i.details?.kind==='other'&&/\bkrysta\b/u.test(fold(Object.values(i.name||{}).join(' ')))&&/\b(?:crystal|cristal|stone|piedra|raw|bruto|unimbued|imbuir)\b/u.test(fold(Object.values(i.name||{}).join(' ')))&&!/\b(?:ring|anillo|pendant|colgante|necklace|collar|battery|bateria|focus|foco|refined|refinad[oa]|imbued|imbuid[oa])\b/u.test(fold(Object.values(i.name||{}).join(' ')))));
 const keys=(v,allowed)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>allowed.includes(k));
 const names=v=>keys(v,['en','es'])&&clean(v.en,120)&&v.en.length>0&&clean(v.es,120)&&v.es.length>0;
 const detailsKeys=['kind','description','origin','acquisition','documentation','assessment'];
@@ -92,26 +96,27 @@ export function customInventoryContext(s,text='',choiceId='',focus=''){
  const words=new Set(q.split(' ').filter(w=>w.length>=4));
  return s.inventory.filter(customItem).map(i=>{
   const n=fold(Object.values(i.name).join(' '));
-  const priority=choiceId.includes(i.id)?100:(i.details.kind==='krysta'&&(/krysta|apprais|tasacion|tasar|tasador|cristal|crystal/u.test(q)||focus==='local:goldwind-krysta-appraiser'))?50:n.split(' ').filter(w=>words.has(w)).length;
+  const priority=choiceId.includes(i.id)?100:(appraisableKrysta(i)&&(/krysta|apprais|tasacion|tasar|tasador|cristal|crystal/u.test(q)||focus==='local:goldwind-krysta-appraiser'))?50:n.split(' ').filter(w=>words.has(w)).length;
   return {i,priority};
- }).filter(x=>x.priority>0).sort((a,b)=>b.priority-a.priority).slice(0,2).map(({i})=>({id:i.id,name:i.name[s.language]||i.name.en,qty:i.qty,examination:i.examination||null,attested:{kind:i.details.kind,description:i.details.description.slice(0,160),origin:i.details.origin.slice(0,100),acquisition:i.details.acquisition.slice(0,100),documentation:i.details.documentation.slice(0,100),assessment:i.details.assessment.slice(0,100)}}));
+ }).filter(x=>x.priority>0).sort((a,b)=>b.priority-a.priority).slice(0,2).map(({i})=>({id:i.id,name:i.name[s.language]||i.name.en,qty:i.qty,examination:i.examination?{...i.examination,appraisal:currentKrystaEstimate(i.examination.appraisal)?i.examination.appraisal:null}:null,attested:{kind:i.details.kind,description:i.details.description.slice(0,160),origin:i.details.origin.slice(0,100),acquisition:i.details.acquisition.slice(0,100),documentation:i.details.documentation.slice(0,100),assessment:i.details.assessment.slice(0,100)}}));
 }
 
 // Examination and follow-up appraisal are not a market purchase or certified price.
-export function examinationActions(s,present,appraiser){
- if(!present.includes(appraiser))return [];
- return s.inventory.filter(i=>customItem(i)&&i.details.kind==='krysta').map(i=>({
-   id:(i.examination?'review-appraisal:':'appraise:')+i.id,kind:'activity',npc:appraiser,minutes:i.examination?0:10,examineItem:i.id,
-   label:i.examination?pair((i.examination.appraisal?'Review the appraisal of ':'Finish the appraisal of ')+i.name.en,(i.examination.appraisal?'Consulta la tasación de ':'Completa la tasación de ')+i.name.es):pair('Ask the Krystawright to appraise '+i.name.en,'Pide al tasador que tase '+i.name.es),
+export function examinationActions(s,present,appraiser,access=null){
+ if(!present.includes(appraiser)&&!access)return [];
+ return s.inventory.filter(appraisableKrysta).map(i=>({
+   id:(i.examination?'review-appraisal:':'appraise:')+i.id,kind:'activity',npc:appraiser,minutes:(i.examination?0:10)+(access==='meet'?10:access==='rejoin'?2:0),examineItem:i.id,...(access?{appraiserAccess:access}:{}),
+   label:i.examination?pair((currentKrystaEstimate(i.examination.appraisal)?'Review the appraisal of ':'Finish the appraisal of ')+i.name.en,(currentKrystaEstimate(i.examination.appraisal)?'Consulta la tasación de ':'Completa la tasación de ')+i.name.es):pair('Ask the Krystawright to appraise '+i.name.en,'Pide al tasador que tase '+i.name.es),
    keywords:['appraise','examine','assess','value','tasar','examinar','valorar','krysta'],
    outcome:{text:i.examination?pair('The Krystawright discusses the previous examination of '+i.name.en+'. No sale or payment occurs.','El artesano comenta el examen previo de '+i.name.es+'. No hay venta ni pago.'):pair('The Krystawright examines '+i.name.en+'. No sale or payment occurs, and the crystal remains in your possession.','El artesano examina '+i.name.es+'. No hay venta ni pago, y el cristal sigue en tu poder.'),effects:[]}
  }));
 }
 export function recordExamination(s,id,turn,world){
- const i=s.inventory.find(i=>i.id===id&&customItem(i)&&i.details.kind==='krysta');
+ const i=s.inventory.find(i=>i.id===id&&appraisableKrysta(i));
  if(!i)return null;
+ i.details.kind='krysta';
  if(!i.examination)i.examination={status:'examined',turn};
- if(!i.examination.appraisal&&world){
+ if(!currentKrystaEstimate(i.examination.appraisal)&&world){
    const quote=estimateKrysta(world,i,s.location.placeId,turn);
    if(quote)i.examination.appraisal=quote;
  }

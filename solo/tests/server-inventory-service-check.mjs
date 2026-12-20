@@ -46,12 +46,12 @@ const forbidden={id:'forbidden-live',live:true,interpret(){throw Error('unexpect
 const local=client(makeService({db,narrator:forbidden}).service,cookie);
 const request={turnId:rid(),expectedVersion:ver,action:{type:'choice',choiceId:'appraise:'+crystal.id}};
 const first=await local.post(path+'/turns',request);assert.equal(first.status,200);
-assert.equal(first.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,12800);
+assert.equal(first.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
 assert.equal(first.body.turn.delta.bits,0);assert.equal(first.body.turn.delta.minutes,10);
 assert((await local.post(path+'/turns',request)).body.replayed);
-const repeat=await local.post(path+'/turns',{turnId:rid(),expectedVersion:first.body.version,action:{type:'free',text:'How much is my crystal worth?'}});
+const repeat=await local.post(path+'/turns',{turnId:rid(),expectedVersion:first.body.version,action:{type:'free',text:'How much is my crystal worth? (It is about 75 thumb portions.)'}});
 assert.equal(repeat.status,200);assert.equal(repeat.body.turn.delta.minutes,0);assert.equal(repeat.body.turn.delta.bits,0);assert(!repeat.body.turn.delta.appraised);
-assert.equal(repeat.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,12800);
-const reread=await local.get(path);assert.equal(reread.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,12800);
+assert.equal(repeat.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
+const reread=await local.get(path);assert.equal(reread.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
 console.log('Appraisal API: live kill switch off, zero model calls, persistent canonical-price estimate, repeat and replay passed.');
 console.log('Inventory correction API: private owner, origin, version, consent, idempotency, journal, no quota, Retcon and currency validation passed.');

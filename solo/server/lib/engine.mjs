@@ -1,5 +1,5 @@
-import { krystaAppraisalLore, appraisalText, appraisalMoney } from './krysta-appraisal.mjs';
-import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination } from './inventory-corrections.mjs';
+import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
+import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
 // The validated game engine. It owns every authoritative change: dice, money, items, health, place, quests,
 // party and standing. The narrator only (1) picks one of the actions the engine offers or asks for a check
 // within fixed bounds, and (2) narrates a result the engine has already decided, with a few small, bounded
@@ -822,7 +822,11 @@ export function createEngine({ world, scenarios = [] }) {
     }
     for(const a of livingActions(world,state,clockOf(state)))add(a);
     const appraiser=krystaAppraiserAction(world,state,LIMITS.npcs);if(appraiser)add(appraiser);
-    for(const a of examinationActions(state,npcsHere(state).map(n=>n.id),KRYSTA_APPRAISER_ID))add(a);
+    // The explicit appraisal action can find or rejoin the known local expert
+    // in the banking quarter, rather than requiring another narrative-only conversation.
+    const presentExpert=npcsHere(state).some(n=>n.id===KRYSTA_APPRAISER_ID&&n.met);
+    const expertAccess=presentExpert?null:appraiser?'meet':physicallyHere(state).some(n=>n.id===KRYSTA_APPRAISER_ID&&n.met)?'rejoin':null;
+    for(const a of examinationActions(state,presentExpert?[KRYSTA_APPRAISER_ID]:[],KRYSTA_APPRAISER_ID,expertAccess))add(a);
     for(const a of contactsHere(state,world,LIMITS.npcs))add(a);
     // Draft short jobs, in the public wage ranges. A local ledger prevents rounding
     // one-Bit jobs into an unlimited hourly income. No named employer is invented.
@@ -1141,7 +1145,7 @@ export function createEngine({ world, scenarios = [] }) {
       bits: after.purse.bits - before.purse.bits,
       items,
       ...(after.inventory.some(i=>i.examination&&!before.inventory.find(b=>b.id===i.id)?.examination)?{examined:after.inventory.filter(i=>i.examination&&!before.inventory.find(b=>b.id===i.id)?.examination).map(i=>({id:i.id,name:i.name}))}:{}),
-      ...(after.inventory.some(i=>i.examination?.appraisal&&!before.inventory.find(b=>b.id===i.id)?.examination?.appraisal)?{appraised:after.inventory.filter(i=>i.examination?.appraisal&&!before.inventory.find(b=>b.id===i.id)?.examination?.appraisal).map(i=>({id:i.id,name:i.name,appraisal:i.examination.appraisal}))}:{}),
+      ...(after.inventory.some(i=>currentKrystaEstimate(i.examination?.appraisal)&&!currentKrystaEstimate(before.inventory.find(b=>b.id===i.id)?.examination?.appraisal))?{appraised:after.inventory.filter(i=>currentKrystaEstimate(i.examination?.appraisal)&&!currentKrystaEstimate(before.inventory.find(b=>b.id===i.id)?.examination?.appraisal)).map(i=>({id:i.id,name:i.name,appraisal:i.examination.appraisal}))}:{}),
       health: after.health.current - before.health.current,
       conditions: { added: after.health.conditions.filter(c => !before.health.conditions.includes(c)), removed: before.health.conditions.filter(c => !after.health.conditions.includes(c)) },
       location: JSON.stringify(after.location) !== JSON.stringify(before.location) ? after.location : null,
@@ -1428,27 +1432,38 @@ export function createEngine({ world, scenarios = [] }) {
   function localAppraisalAction(state,action,offered){
     if(state.status!=='active'||!['choice','free'].includes(action.type))return null;
     const people=npcsHere(state),expert=people.find(n=>n.id===KRYSTA_APPRAISER_ID&&n.met);
-    if(!expert)return null;
     const options=offered.filter(a=>a.available&&a.examineItem);
     if(action.type==='choice')return options.find(a=>a.id===action.choiceId)||null;
-    const input=splitPlayerInput(action.text||'');if(input.outOfCharacter.length)return null;
-    const q=folded(input.inCharacter).replace(/^[*\s"“«¿¡]+|[*\s"”»?!]+$/gu,'').trim();
-    if(!q||/\b(?:don't|do not|never|no quiero|no lo|no la|nunca|not yet|later|tomorrow|maybe|quizas|manana|despues|luego|mas tarde|si pudiera|if|where|donde|who|quien|sell|buy|vender|comprar|venta|purchase|and then|y luego|per thumb|por pulgar|another|different|other crystal|otro cristal|otra piedra|distinto)\b/u.test(q))return null;
-    const named=resolveNamedAddress(input.inCharacter,people,state.language);
-    if(named&&named.id!==expert.id)return null;
-    if(people.some(n=>n.id!==expert.id&&n.met&&Object.values(n.name||{}).some(v=>v&&folded(v).length>=4&&q.includes(folded(v)))))return null;
-    const asks=/\b(?:apprais\w*|examin\w*|valuat\w*|tas(?:a|ar|alo|ala|ame|acion|e|en|es|arlo|arla|ado|ada)|valor(?:ar|acion|alo|ala|ame)|cuanto (?:vale|valdria|cuesta|es|me das)|how much.{0,30}(?:worth|value|would you|is it)|what.{0,20}(?:worth|value)|(?:give|tell) me.{0,25}(?:price|value|estimate|number|result)|(?:dame|dime|digame|decime).{0,25}(?:precio|valor|cifra|tasacion|resultado|cantidad))\b/u.test(q);
+    if(objectiveCommand(action.text))return null;
+    const input=splitPlayerInput(action.text||'');
+    // IC requests remain actionable with private notes attached. A standalone GM
+    // note must explicitly ask to execute the appraisal, not merely discuss prices.
+    const privateRequest=input.oocOnly?folded(input.outOfCharacter.join(' ')):'';
+    if(input.oocOnly&&!/^(?:(?:gm|dm|ooc)[,: ]+)?(?:(?:please|por favor|can you|puedes|podrias|quiero que|necesito que)\s+)?(?:complete|finish|perform|appraise|reappraise|recalculate|tasa(?:r|lo|la|me|s)?|tases|recalcula(?:r|lo|la)?|completa(?:r)?|termina(?:r)?|haz|realiza(?:r)?)\b/u.test(privateRequest))return null;
+    const request=input.oocOnly?privateRequest:input.inCharacter;
+    const q=folded(request).replace(/^[*\s"“«¿¡]+|[*\s"”»?!]+$/gu,'').trim();
+    if(!q||/\b(?:don't|do not|never|no quiero|no lo|no la|nunca|not yet|later|tomorrow|maybe|quizas|manana|despues|luego|mas tarde|si pudiera|if|where|donde|who|quien|sell|buy|vender|comprar|venta|purchase|and then|y luego|another|different|other crystal|otro cristal|otra piedra|distinto)\b/u.test(q))return null;
+    // Asking a unit price is not asking for a physical appraisal.
+    if(/\b(?:per thumb|por pulgar)\b/u.test(q)&&!/\b(?:my crystal|mi cristal|my stone|mi piedra|the crystal|el cristal)\b/u.test(q))return null;
+    const named=resolveNamedAddress(request,people,state.language);
+    if(named&&named.id!==KRYSTA_APPRAISER_ID)return null;
+    if(people.some(n=>n.id!==KRYSTA_APPRAISER_ID&&n.met&&Object.values(n.name||{}).some(v=>v&&folded(v).length>=4&&q.includes(folded(v)))))return null;
+    const asks=/\b(?:apprais(?:e|ed|es|ing|al|als)|reapprais\w*|recalcula\w*|examin\w*|valuat\w*|tas(?:a|ar|alo|ala|ame|acion|e|en|es|arlo|arla|ado|ada)|valor(?:ar|acion|alo|ala|ame)|cuanto (?:vale|valdria|cuesta|es|me das)|how much.{0,30}(?:worth|value|would you|is it)|what.{0,20}(?:worth|value)|(?:give|tell) me.{0,25}(?:price|value|estimate|number|result)|(?:dame|dime|digame|decime).{0,25}(?:precio|valor|cifra|tasacion|resultado|cantidad))\b/u.test(q);
     const itemMention=/\b(?:krysta|crystal|cristal|stone|piedra)\b/u.test(q);
-    const addressing=state.history.focus===expert.id||named?.id===expert.id||/\b(?:tasador|krystawright|appraiser)\b/u.test(q);
+    const addressing=state.history.focus===KRYSTA_APPRAISER_ID||named?.id===KRYSTA_APPRAISER_ID||/\b(?:tasador|krystawright|appraiser)\b/u.test(q);
     if(!asks||(!addressing&&!itemMention))return null;
+    // Away from an appraiser, do not intercept generic exploration, examination or
+    // lore questions about arbitrary stones; only explicit personal Krysta appraisal.
+    if(!expert&&!options.length&&!addressing&&!(/\b(?:apprais(?:e|al|ing)|reapprais\w*|tas(?:a|ar|acion|alo|ala|ame)|valoracion|recalcula\w*|cuanto vale|how much.{0,30}worth)\b/u.test(q)&&/\b(?:krysta|my crystal|mi cristal|my stone|mi piedra|the crystal|el cristal)\b/u.test(q)))return null;
     // Multiple stones require an unambiguous name or a button; no item is guessed.
     const exact=options.filter(a=>{const item=state.inventory.find(i=>i.id===a.examineItem);return Object.values(item?.name||{}).some(v=>folded(v).length>=5&&q.includes(folded(v)));});
     if(exact.length===1)return exact[0];
     if(options.length===1)return options[0];
     if(!addressing&&!itemMention)return null;
     const label={en:'Clarify appraisal',es:'Aclara la tasación'};
-    const text=options.length?{en:'Which crystal? Select its appraisal action in Inventory. No time, item or money has been spent.',es:'¿Qué cristal? Selecciona su tasación en Inventario. No se ha gastado tiempo, objetos ni dinero.'}:{en:'There is no Krysta crystal registered in your inventory. Restore the established possession in Inventory → Add item (kind: Krysta), or correct its kind. Then select Appraise. Nothing has been charged.',es:'No hay un cristal de Krysta registrado en tu inventario. Restáuralo en Inventario → Añadir objeto (tipo: Krysta), o corrige su tipo. Después selecciona Tasar. No se ha cobrado nada.'};
-    return {id:'appraisal:clarify',kind:'activity',npc:expert.id,minutes:0,label,appraisalClarification:true,outcome:{text,effects:[]}};
+    const hasStone=state.inventory.some(appraisableKrysta);
+    const text=options.length?{en:'Which crystal? Select its appraisal action in Inventory. No time, item or money has been spent.',es:'¿Qué cristal? Selecciona su tasación en Inventario. No se ha gastado tiempo, objetos ni dinero.'}:hasStone?{en:privateScene(state)?'Leave the private room and visit the Krystawright in Goldwind’s banking quarter. Select Appraise in Inventory when available; your crystal is intact and nothing was charged.':'The crystal is registered. Go to Goldwind’s banking quarter and select its appraisal in Inventory. No payment or time has been spent.',es:privateScene(state)?'Sal del cuarto privado y visita al tasador en el barrio bancario de Goldwind. Selecciona Tasar en Inventario; conservas tu cristal y no se ha cobrado nada.':'El cristal está registrado. Ve al barrio bancario de Goldwind y selecciona su tasación en Inventario. No se ha gastado dinero ni tiempo.'}:{en:'There is no Krysta crystal registered in your inventory. Restore the established possession in Inventory → Add item (kind: Krysta), or correct its kind. Then select Appraise. Nothing has been charged.',es:'No hay un cristal de Krysta registrado en tu inventario. Restáuralo en Inventario → Añadir objeto (tipo: Krysta), o corrige su tipo. Después selecciona Tasar. No se ha cobrado nada.'};
+    return {id:'appraisal:clarify',kind:'activity',...(expert?{npc:expert.id}:{}),minutes:0,label,appraisalClarification:true,outcome:{text,effects:[]}};
   }
   function isLocalAppraisal(state,action){
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
@@ -1490,7 +1505,7 @@ export function createEngine({ world, scenarios = [] }) {
     const appraisalLore=appraisalTopic?await krystaAppraisalLore(world,lang,here(state).placeId):null;
     if(appraisalLore)ctx.krystaAppraisal=appraisalLore;
     if(goalCommand)ctx.input={inCharacter:'',outOfCharacter:[action.text],oocOnly:true};
-    const oocOnly = action.type === 'free' && ctx.input.oocOnly;
+    const oocOnly = action.type === 'free' && ctx.input.oocOnly && !directAppraisal;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
       try{ctx.journalRecall=await recallJournal(ctx)}catch{ctx.journalRecall=[]}
@@ -1802,9 +1817,12 @@ export function createEngine({ world, scenarios = [] }) {
     if(selected?.id==='look:krysta-appraiser'&&!oocOnly&&!restoring)meetKrystaAppraiser(next);
     let appraisalMessage=null;
     if(selected?.examineItem&&!oocOnly&&!restoring){
-      const already=Boolean(state.inventory.find(i=>i.id===selected.examineItem)?.examination?.appraisal);
+      if(selected.appraiserAccess==='meet')meetKrystaAppraiser(next);
+      if(selected.appraiserAccess==='rejoin')next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>id!==KRYSTA_APPRAISER_ID);
+      const oldQuote=state.inventory.find(i=>i.id===selected.examineItem)?.examination?.appraisal;
+      const already=currentKrystaEstimate(oldQuote);
       const item=recordExamination(next,selected.examineItem,turn,world);
-      if(item)appraisalMessage=appraisalText(item,lang,already);
+      if(item)appraisalMessage=appraisalText(item,lang,already,Boolean(oldQuote&&!already));
     }else if(selected?.appraisalClarification)appraisalMessage=textOf(branch.text,lang);
     // A save-local food seller is an actual persistent, optional conversation partner, not new Atlas canon.
     if(selected?.id==='look:meal'){

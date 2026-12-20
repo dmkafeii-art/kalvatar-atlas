@@ -1,3 +1,4 @@
+import { currentKrystaEstimate } from './krysta-appraisal.mjs';
 // Save-local, player-owned objectives. Only committed engine effects count as evidence.
 // No model can create, complete, or reward an objective.
 import { krystaLead, KRYSTA_APPRAISER_ID } from './investigation.mjs';
@@ -83,7 +84,7 @@ export function objectiveLead(world,state,offered){
  const g=activeObjective(state);if(!g)return null;
  const open=offered.filter(a=>a.available&&(g.attempts<STALL_AFTER||!g.tried.includes(a.id)));
  if(g.kind==='krysta'){
-  const examination=open.find(a=>a.examineItem&&!state.inventory.find(i=>i.id===a.examineItem)?.examination?.appraisal);if(examination)return examination.id;
+  const examination=open.find(a=>a.examineItem&&!currentKrystaEstimate(state.inventory.find(i=>i.id===a.examineItem)?.examination?.appraisal));if(examination)return examination.id;
   if(g.milestones.some(m=>m.kind==='appraisal'))return null;
   const id=krystaLead(world,state)?.route;
   if(id&&open.some(a=>a.id===id))return id;
@@ -136,5 +137,5 @@ export function recordObjective(world,before,next,{selected,delta,engaged,turn,c
  if(g.kind==='work'&&selected?.kind==='work'&&delta.bits>0)push('work','work:'+selected.id,{en:'Completed paid work',es:'Completaste trabajo remunerado'});
  // A successful skill check without a concrete state effect is not evidence of completing a goal.
  if(evidence.length){g.milestones=[...g.milestones,...evidence].slice(0,MAX_MILESTONES);g.attempts=0;g.tried=[];}
- else if(!(selected?.examineItem&&next.inventory.find(i=>i.id===selected.examineItem)?.examination?.appraisal)){g.attempts=Math.min(99,g.attempts+1);if(selected?.id&&selected.id.length<=180&&!g.tried.includes(selected.id))g.tried=[...g.tried,selected.id].slice(-8);}
+ else if(!(selected?.examineItem&&currentKrystaEstimate(next.inventory.find(i=>i.id===selected.examineItem)?.examination?.appraisal))){g.attempts=Math.min(99,g.attempts+1);if(selected?.id&&selected.id.length<=180&&!g.tried.includes(selected.id))g.tried=[...g.tried,selected.id].slice(-8);}
 }
