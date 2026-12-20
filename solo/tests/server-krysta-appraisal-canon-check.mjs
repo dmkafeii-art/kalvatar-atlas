@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { buildProjection } from '../data/build.mjs';
 import { createWorld } from '../server/lib/world.mjs';
-import { krystaAppraisalLore } from '../server/lib/krysta-appraisal.mjs';
+import { krystaAppraisalLore, estimateKrysta, validKrystaEstimate } from '../server/lib/krysta-appraisal.mjs';
 
 // Check the *current* public Atlas at build time, in both Worker projection modes.
 const {lore}=buildProjection();
@@ -9,6 +9,9 @@ const full=createWorld(lore);
 const index={...lore,schema:'kalvatar-solo-lore-index/1',entries:lore.entries.map(e=>({...e,sections:e.sections.map(({ref,title})=>({ref,title}))}))};
 const light=createWorld(index,{passages:async id=>({sections:full.entry(id)?.sections||[]})});
 for(const lang of ['en','es']){
+ const item={name:{en:'Large crystal',es:'Cristal grande'},details:{description:lang==='en'?'Completely transparent, two closed fists':'Completamente transparente, dos puños cerrados'}};
+ const quote=estimateKrysta(full,item,'goldwind',1);
+ assert(validKrystaEstimate(quote));assert.equal(quote.valueBits,12800);assert.deepEqual(estimateKrysta(light,item,'goldwind',1),quote);
  const a=await krystaAppraisalLore(full,lang,'goldwind');
  assert(a,'Current Atlas must have Krysta appraisal rules');
  assert.deepEqual(await krystaAppraisalLore(light,lang,'goldwind'),a);

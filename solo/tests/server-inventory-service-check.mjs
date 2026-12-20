@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import {makeService,signIn,client,CHARACTER,rid} from './server-helpers.mjs';
 const {db,service}=makeService();
-const a=client(service,signIn(db,{email:'inventory@example.test'}).cookie),b=client(service,signIn(db,{email:'other-inventory@example.test'}).cookie);
+const cookie=signIn(db,{email:'inventory@example.test'}).cookie;
+const a=client(service,cookie),b=client(service,signIn(db,{email:'other-inventory@example.test'}).cookie);
 const created=await a.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'en'});
 assert.equal(created.status,201);
 const path='/api/solo/saves/'+created.body.save.id,initial=created.body.view;
@@ -31,4 +32,26 @@ r=await a.post(path+'/inventory',{requestId:rid(),expectedVersion:undo.body.save
 assert.equal(r.status,200);assert.equal(r.body.view.purse.bits,88);
 assert.equal(r.body.turn.delta.bits,88-initial.purse.bits);
 assert.equal((await a.post(path+'/inventory',{requestId:rid(),expectedVersion:r.body.version,confirmed:true,reason:'Invalid',correction:{op:'coins',bits:1e10}})).status,422);
+// Real game turns, appraiser presence, then a live narrator with the kill switch off.
+// An appraisal is a local transaction even if every live call would be forbidden.
+let ready=await a.post(path+'/inventory',{requestId:rid(),expectedVersion:r.body.version,confirmed:true,reason:'Synthetic established stone',correction:{...correction,details:{...correction.details,description:'Completely transparent; approximately two closed fists'}}});
+assert.equal(ready.status,200);
+let v=ready.body.view,ver=ready.body.version;
+const act=async(action)=>a.post(path+'/turns',{turnId:rid(),expectedVersion:ver,action});
+if(v.location.siteId!=='banking-quarter'){const moved=await act({type:'choice',choiceId:'move:banking-quarter'});assert.equal(moved.status,200);v=moved.body.view;ver=moved.body.version;}
+const met=await act({type:'choice',choiceId:'look:krysta-appraiser'});assert.equal(met.status,200);v=met.body.view;ver=met.body.version;
+const crystal=v.inventory.find(i=>i.details?.kind==='krysta');
+db.sql.prepare("UPDATE solo_settings SET value='0' WHERE key='ai_enabled'").run();
+const forbidden={id:'forbidden-live',live:true,interpret(){throw Error('unexpected paid interpretation')},narrate(){throw Error('unexpected paid narration')}};
+const local=client(makeService({db,narrator:forbidden}).service,cookie);
+const request={turnId:rid(),expectedVersion:ver,action:{type:'choice',choiceId:'appraise:'+crystal.id}};
+const first=await local.post(path+'/turns',request);assert.equal(first.status,200);
+assert.equal(first.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,12800);
+assert.equal(first.body.turn.delta.bits,0);assert.equal(first.body.turn.delta.minutes,10);
+assert((await local.post(path+'/turns',request)).body.replayed);
+const repeat=await local.post(path+'/turns',{turnId:rid(),expectedVersion:first.body.version,action:{type:'free',text:'How much is my crystal worth?'}});
+assert.equal(repeat.status,200);assert.equal(repeat.body.turn.delta.minutes,0);assert.equal(repeat.body.turn.delta.bits,0);assert(!repeat.body.turn.delta.appraised);
+assert.equal(repeat.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,12800);
+const reread=await local.get(path);assert.equal(reread.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,12800);
+console.log('Appraisal API: live kill switch off, zero model calls, persistent canonical-price estimate, repeat and replay passed.');
 console.log('Inventory correction API: private owner, origin, version, consent, idempotency, journal, no quota, Retcon and currency validation passed.');

@@ -49,23 +49,28 @@ for(const language of ['en','es']){
  s.location.siteId='banking-quarter';r=await E.playTurn({state:s,action:{type:'choice',choiceId:'look:krysta-appraiser'},narrator,dice:diceRoller([10])});s=r.state;
  const examine=E.affordances(s).find(a=>a.id==='appraise:'+i.id);assert(examine?.available);
  const cash=s.purse.bits;
- const estimateText=language==='en'?'A provisional estimate based on seven Anchors per thumb.':'Una estimación provisional basada en siete Anclas por pulgar.';
- const quoteNarrator={...narrator,narrate(ctx){
-   assert.equal(ctx.resolution.appraisalItem,i.id);
-   const p=buildPrompt('narrate',ctx),scene=JSON.parse(p.scene);
-   assert(scene.krystaAppraisal.comparables[0].text.endsWith(language==='en'?'7 Anchors':'7 Anclas'));
-   assert(scene.krystaAppraisal.criteria.some(c=>c.ref==='krysta#/sections/1'));
-   assert(p.scene.length<=BUDGET.narrate.scene&&p.turn.length<=BUDGET.narrate.turn);
-   assert(JSON.parse(p.turn).state.customInventory.items.some(x=>x.id===i.id));
-   return {proposal:{narration:estimateText,speaker:KRYSTA_APPRAISER_ID,choices:[],proposals:[{type:'time',minutes:60}],summary:estimateText},usage:null};
- }};
- r=await E.playTurn({state:s,action:{type:'choice',choiceId:examine.id},narrator:quoteNarrator,dice:diceRoller([10])});s=r.state;
- assert.equal(r.response.narration,estimateText);assert.equal(r.response.delta.minutes,10);assert.equal(r.response.delta.examined[0].id,i.id);
- const review=E.affordances(s).find(a=>a.id==='review-appraisal:'+i.id);assert(review?.available);
- r=await E.playTurn({state:s,action:{type:'free',text:language==='en'?'Appraise my crystal':'Tasar mi cristal'},narrator:quoteNarrator,dice:diceRoller([10])});s=r.state;
- assert.equal(r.response.narration,estimateText);assert.equal(r.response.delta.minutes,5);
- assert(!r.response.delta.examined);
- assert.equal(s.purse.bits,cash);
+ const noCalls={id:'no-calls',interpret(){throw Error('unexpected interpretation')},narrate(){throw Error('unexpected narration')}};
+ const legacy=structuredClone(s);legacy.inventory.find(x=>x.id===i.id).examination={status:'examined',turn:legacy.history.turns};
+ const first=await E.playTurn({state:legacy,action:{type:'choice',choiceId:'review-appraisal:'+i.id},narrator:noCalls,dice:diceRoller([10])});
+ assert.equal(first.response.delta.minutes,0);assert.equal(first.response.delta.appraised[0].appraisal.valueBits,11200);
+ assert.equal(first.response.delta.bits,0);assert.equal(first.record.calls.length,0);
+ r=await E.playTurn({state:s,action:{type:'choice',choiceId:examine.id},narrator:noCalls,dice:diceRoller([10])});s=r.state;
+ const quote=structuredClone(s.inventory.find(x=>x.id===i.id).examination.appraisal);
+ assert.equal(quote.valueBits,11200);assert.equal(quote.units,12);assert.equal(quote.rateBits,700);assert.equal(r.response.delta.minutes,10);
+ assert(r.response.narration.includes(language==='en'?'112 Anchors':'112 anclas'));assert.equal(r.response.delta.examined[0].id,i.id);assert.equal(r.response.delta.appraised[0].id,i.id);
+ assert.equal(r.record.calls.length,0);
+ for(let n=0;n<7;n++){
+   const action=n===0?{type:'choice',choiceId:'review-appraisal:'+i.id}:{type:'free',text:language==='en'?'How much is my crystal worth?':'¿Cuánto vale mi cristal?'};
+   assert(E.isLocalAppraisal(s,action));
+   r=await E.playTurn({state:s,action,narrator:noCalls,dice:diceRoller([10])});s=r.state;
+   assert.equal(r.record.calls.length,0);assert.equal(r.response.delta.minutes,0);assert(!r.response.delta.examined&&!r.response.delta.appraised);
+   assert.deepEqual(s.inventory.find(x=>x.id===i.id).examination.appraisal,quote);
+   assert.equal(s.purse.bits,cash);assert(r.response.narration.includes(language==='en'?'112 Anchors':'112 anclas'));
+ }
+ assert(!E.isLocalAppraisal(s,{type:'free',text:language==='en'?"I don't want to appraise my crystal":"No quiero tasar mi cristal"}));
+ assert(!E.isLocalAppraisal({...s,location:{...s.location,siteId:'market'}},{type:'free',text:'Appraise my crystal'}));
+ const bad=structuredClone(s);bad.inventory.find(x=>x.id===i.id).examination.appraisal.valueBits=9;
+ assert.throws(()=>validateState(bad,W),/inventory examination/);
  assert.equal((await krystaAppraisalLore(W,language,'goldwind')).comparables.length,5);
 
  assert.equal(s.purse.bits,cash);assert.equal(s.inventory.find(x=>x.id===i.id).examination.status,'examined');

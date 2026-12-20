@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner playtest, 20 Dec):** stop the repeated Krysta appraisal loop by returning a persistent, concrete Atlas-priced provisional quote on an actual owned item, with explicit gameplay assumptions and no purchase/sale or additional narration call. Branch `nova/solo-appraisal-completion`.
+- **Implemented — Nova (owner playtest, 20 Dec; full CI/rollout pending):** persistent numeric appraisal quote, local no-model repeated review, legacy examination upgrade, direct requests and clear missing-item blocker. No sale or new canon. Branch `nova/solo-appraisal-completion`.
 
 - **Implemented — Nova (owner request, 20 Dec; CI and rollout pending):** public Atlas appraisal references, provisional narrative estimates, legacy examination follow-up, and verified objective milestones. No canon, market sale, budget or migration. Branch `nova/solo-krysta-appraisal`.
 
