@@ -4435,6 +4435,25 @@
     ]
    },
    {
+    "title": "Stones that carry a color",
+    "paragraphs": [
+     "Not every seam gives up clear stone. Some Krysta leaves the rock already stained with a color, and a Krystawright who opens a crate and finds one feels the day go sour. A colored stone is low-grade Krysta. Its color is a leash: it will hold only the magic that answers to that color, and any other working poured into it simply will not take.",
+     "Only clear Krysta, the pure stone, is robust. Every colored stone is brittle. It cracks under the chisel, splinters at its edges and punishes the cutter for the smallest haste. The full colors are a little kinder to the bench than the intermediate ones, but only a little.",
+     "The full colors are red, yellow and blue, and they carry the one consolation a colored stone can offer: a working that matches its color comes out one circle stronger than it went in. A Fireball of the Third Circle stored in red Krysta is loosed as one of the Fourth. That boost is the only good thing anyone has ever said about colored Krysta, and the clear stone remains a thousand times its superior.",
+     "The intermediate colors give nothing back. They only limit. They are the most brittle Krysta of all: only small pieces come out whole, fit for workings of the Second or Third Circle, and a masterpiece cut from one is so rare that the trade calls it luck, not craft.",
+     "Some magic has no color at all, and only clear Krysta will hold it: force, protection, divination and necromancy. In a colored stone, a matching working does not drift in the depths as it does in clear crystal. The whole stone seems to wake and glow from within."
+    ],
+    "list": [
+     "**Clear (pure):** any working, any size. Robust, able to become a masterpiece, and the only stone that holds the colorless magics.",
+     "**Red (full color):** fire and heat. A matching working rises one circle.",
+     "**Yellow (full color):** lightning, thunder and light. A matching working rises one circle.",
+     "**Blue (full color):** water, ice and cold. A matching working rises one circle.",
+     "**Orange (intermediate):** fire and fury: rage, courage, daring. Limits only.",
+     "**Green (intermediate):** life and venom: plants, lesser healing, poisons. Limits only.",
+     "**Violet (intermediate):** mind and sleep: charms, illusions, fear. Limits only."
+    ]
+   },
+   {
     "title": "Focus and battery",
     "paragraphs": [
      "Alone, Krysta is inert. As a focus it strengthens a caster’s magic. As a battery it holds a stored spell that someone else can release. Larger stones carry stronger workings; better craft preserves them for longer.",
@@ -4472,6 +4491,7 @@
      "Size is capacity: a small stone holds about one first-circle working; the next size up, one second-circle working or two of the first.",
      "Craft is duration: a refined stone leaks its spell in days; a masterpiece holds it indefinitely.",
      "The tiers: raw, refined, worked, and masterpiece.",
+     "Color is a leash: a colored stone is low-grade and brittle and holds only its color's magic; red, yellow and blue lift a matching working by one circle.",
      "Dark glass is unregistered Krysta, not a color or a purity grade; it costs one and a half to three times as much as registered material of comparable grade.",
      "Glint is the Undertow's drug: Krysta-dust snuff, wild magic, and glassed eyes.",
      "Where it comes from: the Darlath mines under Everfall, refined in the Heartland; raw Krysta from Karn Sorroch and the Vossreth mines in the south."
@@ -4514,6 +4534,14 @@
    [
     "Once imbued",
     "The spell’s color is visible inside"
+   ],
+   [
+    "Colored stones",
+    "Low grade and brittle; hold only their color's magic"
+   ],
+   [
+    "Full colors",
+    "Red, yellow, blue; a matching working rises one circle"
    ],
    [
     "Outside Kalvatar",

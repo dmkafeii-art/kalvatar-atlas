@@ -3436,6 +3436,14 @@
     "El color del conjuro se ve dentro del cristal"
    ],
    [
+    "Piedras de color",
+    "De baja calidad y quebradizas; solo guardan la magia de su color"
+   ],
+   [
+    "Colores plenos",
+    "Rojo, amarillo, azul; el conjuro afín sube un círculo"
+   ],
+   [
     "Fuera de Kalvatar",
     "Yacimientos escasos de calidad variable"
    ]
@@ -3447,6 +3455,25 @@
     "paragraphs": [
      "La mejor Krysta es completamente transparente antes de imbuirla: ni color natural, ni vetas, ni motas, ni burbujas, ni nubosidad en ninguna parte de su interior. Su claridad se valora por encima de cualquier otro grado. Una piedra con inclusiones todavía se puede trabajar, pero no es la de más valor.",
      "Cuando se le imbuye un conjuro, su color aparece dentro del cristal transparente. Se puede ver la obra desplegándose en sus profundidades, un espectáculo que hace que una pieza terminada sea tan fascinante de mirar como útil. El color es del conjuro, no de la piedra intacta."
+    ]
+   },
+   {
+    "title": "Las piedras de color",
+    "paragraphs": [
+     "No toda veta entrega piedra clara. Parte de la Krysta sale de la roca ya teñida de un color, y el artesano que abre un cajón y la encuentra siente que el día se le agria. Una piedra de color es Krysta de baja calidad. Su color es una correa: solo guarda la magia que responde a ese color, y cualquier otro conjuro que se le vierta sencillamente no agarra.",
+     "Solo la Krysta clara, la piedra pura, es robusta. Toda piedra de color es quebradiza: se raja bajo el cincel, se astilla en los bordes y castiga al tallador por la menor prisa. Los colores plenos son un poco más amables con el banco que los intermedios, pero solo un poco.",
+     "Los colores plenos son el rojo, el amarillo y el azul, y traen el único consuelo que puede ofrecer una piedra de color: un conjuro afín sale un círculo más fuerte del que entró. Una Bola de Fuego de tercer círculo guardada en Krysta roja se libera como una de cuarto. Ese impulso es lo único bueno que alguien ha dicho jamás de la Krysta de color, y aun así la piedra clara sigue siendo mil veces superior.",
+     "Los colores intermedios no dan nada a cambio. Solo limitan. Son la Krysta más quebradiza de todas: solo salen enteras las piezas chicas, aptas para conjuros de segundo o tercer círculo, y una obra maestra tallada en una de ellas es tan rara que el oficio la llama suerte, no maestría.",
+     "Hay magia que no tiene color, y solo la Krysta clara la guarda: la fuerza, la protección, la adivinación y la necromancia. En una piedra de color, el conjuro afín no flota en las profundidades como en el cristal claro. La piedra entera parece despertar y encenderse por dentro."
+    ],
+    "list": [
+     "**Clara (pura):** cualquier conjuro, de cualquier tamaño. Robusta, puede llegar a obra maestra y es la única que guarda la magia sin color.",
+     "**Roja (color pleno):** fuego y calor. Un conjuro afín sube un círculo.",
+     "**Amarilla (color pleno):** rayo, trueno y luz. Un conjuro afín sube un círculo.",
+     "**Azul (color pleno):** agua, hielo y frío. Un conjuro afín sube un círculo.",
+     "**Naranja (color intermedio):** fuego y furia: rabia, valor, arrojo. Solo limita.",
+     "**Verde (color intermedio):** vida y veneno: plantas, sanación menor, toxinas. Solo limita.",
+     "**Violeta (color intermedio):** mente y sueño: encantamientos, ilusiones, miedo. Solo limita."
     ]
    },
    {
@@ -3487,6 +3514,7 @@
      "El tamaño es la capacidad: una piedra chica guarda más o menos una obra de primer círculo; el tamaño siguiente, una de segundo círculo o dos de primero.",
      "El oficio es la duración: una piedra refinada deja escapar su conjuro en días; una obra maestra lo guarda para siempre.",
      "Los grados: en bruto, refinada, trabajada y obra maestra.",
+     "El color es una correa: una piedra de color es de baja calidad y quebradiza, y solo guarda la magia de su color; la roja, la amarilla y la azul suben un círculo el conjuro afín.",
      "El vidrio oscuro es Krysta sin registrar, no un color ni un grado de pureza; cuesta entre una vez y media y tres veces lo que cuesta un material registrado de grado parecido.",
      "El [[Destello|Glint]] es la droga de la [[Resaca|Undertow]]: rapé de polvo de Krysta, magia salvaje y ojos vidriosos.",
      "De dónde viene: de las minas de Darlath bajo Caída Eterna, refinada en el [[Corazón|Heartland]]; la Krysta en bruto, de Karn Sorroch y de las minas Vossreth en el sur."
