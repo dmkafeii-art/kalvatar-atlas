@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { krystaAppraisalLore } from '../server/lib/krysta-appraisal.mjs';
 import { normalizeCorrection } from '../server/lib/inventory-corrections.mjs';
 import { activeObjective, objectiveCommand, objectiveContext, autoObjective, objectiveEngaged, objectiveLead, recordObjective, validateObjectives } from '../server/lib/objectives.mjs';
 import { validateState } from '../server/lib/state.mjs';
@@ -13,6 +14,19 @@ const pair=(en,es=en)=>({en,es});
 const sites=['banking-quarter','market','sovereign-harbor'].map(id=>({id,kind:'district',name:pair(id),label:pair(id)}));
 const entry=(id,title,category='factions')=>({id,title:pair(title),category,summary:pair(title+' public summary'),facts:[],sections:[],related:[],aliases:{en:[title],es:[title]},region:'heartland'});
 const projection={schema:'kalvatar-solo-lore/1',worldVersion:'synthetic',entries:[entry('goldwind','Goldwind','place'),entry('krystawrights','Krystawrights'),entry('guilds-of-the-congress','Guilds of the Congress'),entry('mercantile-congress','Mercantile Congress'),entry('krysta','Krysta')],places:[{id:'goldwind',sites,region:'heartland'}],starts:[{id:'goldwind',status:'ready',sites:[{id:'banking-quarter'}]}],economy:{priceList:[]},travel:{modes:[],legs:[],routes:[]},factions:[],rumors:[],homelands:[],peoples:[]};
+const crystal=projection.entries.find(e=>e.id==='krysta');
+crystal.facts=[{label:pair('Finest unimbued grade','Pureza máxima'),value:pair('Completely clear','Totalmente transparente')}];
+crystal.sections=[
+ {ref:'krysta#/sections/1',title:pair('Focus and battery','Foco y batería'),text:pair('Size and workmanship are different.','El tamaño y el oficio son distintos.')},
+ {ref:'krysta#/sections/6',title:pair('In the islands','En las islas'),text:pair('Purity is separate.\nDark glass is unregistered.','La pureza es distinta.\nEl vidrio oscuro no está registrado.')},
+];
+const priceEntry=entry('price-list','The Price List');
+priceEntry.facts=[{label:pair('In Goldwind','En Ventoro'),value:pair('a third higher','un tercio más')}];
+priceEntry.sections=[{ref:'price-list#/sections/11',title:pair("Magic, Krysta, and the Registry's tenth","Magia, Krysta y el diezmo del Registro"),text:pair('Every legal sale carries a tenth.','Toda venta legal lleva un diezmo.')}];
+projection.entries.push(priceEntry);
+for(const [index,name] of ['A thumb of raw Krysta','A small refined battery','A worked battery','A refined focus','A masterpiece stone'].entries()){
+ projection.economy.priceList.push({id:'pl-11-'+index,ref:'price-list#/sections/11/table/rows/'+index,section:pair('Magic, Krysta','Magia, Krysta'),item:pair(name),price:pair('7 Anchors','7 Anclas'),bits:[[700,700]]});
+}
 const W=createWorld(projection),E=createEngine({world:W}),narrator=createMockNarrator();
 const characterInput={name:'Ilse Varrow',ancestry:'Human',pronouns:'she/her',appearance:'Salt-stiff coat',profession:'scholar',customProfession:'',background:'traveler',customBackground:'',bio:'Came to read old charts.',goal:'Visit the archives.',deathMode:'consequences',attributes:{might:0,finesse:1,endurance:1,intellect:3,insight:2,presence:-1}};
 
@@ -34,8 +48,27 @@ for(const language of ['en','es']){
  const p=buildPrompt('interpret',ctx);assert(p.turn.includes('customInventory'));assert(p.turn.length<=BUDGET.interpret.turn);
  s.location.siteId='banking-quarter';r=await E.playTurn({state:s,action:{type:'choice',choiceId:'look:krysta-appraiser'},narrator,dice:diceRoller([10])});s=r.state;
  const examine=E.affordances(s).find(a=>a.id==='appraise:'+i.id);assert(examine?.available);
- const cash=s.purse.bits;r=await E.playTurn({state:s,action:{type:'choice',choiceId:examine.id},narrator,dice:diceRoller([10])});s=r.state;
- assert.equal(s.purse.bits,cash);assert.equal(s.inventory.find(x=>x.id===i.id).examination.status,'examined');assert.equal(r.response.delta.examined[0].id,i.id);
+ const cash=s.purse.bits;
+ const estimateText=language==='en'?'A provisional estimate based on seven Anchors per thumb.':'Una estimación provisional basada en siete Anclas por pulgar.';
+ const quoteNarrator={...narrator,narrate(ctx){
+   assert.equal(ctx.resolution.appraisalItem,i.id);
+   const p=buildPrompt('narrate',ctx),scene=JSON.parse(p.scene);
+   assert(scene.krystaAppraisal.comparables[0].text.endsWith(language==='en'?'7 Anchors':'7 Anclas'));
+   assert(scene.krystaAppraisal.criteria.some(c=>c.ref==='krysta#/sections/1'));
+   assert(p.scene.length<=BUDGET.narrate.scene&&p.turn.length<=BUDGET.narrate.turn);
+   assert(JSON.parse(p.turn).state.customInventory.items.some(x=>x.id===i.id));
+   return {proposal:{narration:estimateText,speaker:KRYSTA_APPRAISER_ID,choices:[],proposals:[{type:'time',minutes:60}],summary:estimateText},usage:null};
+ }};
+ r=await E.playTurn({state:s,action:{type:'choice',choiceId:examine.id},narrator:quoteNarrator,dice:diceRoller([10])});s=r.state;
+ assert.equal(r.response.narration,estimateText);assert.equal(r.response.delta.minutes,10);assert.equal(r.response.delta.examined[0].id,i.id);
+ const review=E.affordances(s).find(a=>a.id==='review-appraisal:'+i.id);assert(review?.available);
+ r=await E.playTurn({state:s,action:{type:'free',text:language==='en'?'Appraise my crystal':'Tasar mi cristal'},narrator:quoteNarrator,dice:diceRoller([10])});s=r.state;
+ assert.equal(r.response.narration,estimateText);assert.equal(r.response.delta.minutes,5);
+ assert(!r.response.delta.examined);
+ assert.equal(s.purse.bits,cash);
+ assert.equal((await krystaAppraisalLore(W,language,'goldwind')).comparables.length,5);
+
+ assert.equal(s.purse.bits,cash);assert.equal(s.inventory.find(x=>x.id===i.id).examination.status,'examined');
  assert(!E.affordances(s).some(a=>a.id===examine.id));assert.deepEqual(s.quests,before.quests);
  validateState(s,W);
  const coin=E.repairInventory(s,{op:'coins',bits:777},'Attested balance');assert.equal(coin.state.purse.bits,777);assert.equal(coin.response.delta.bits,777-cash);

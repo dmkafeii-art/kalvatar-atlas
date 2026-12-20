@@ -1,3 +1,4 @@
+import { krystaAppraisalLore } from './krysta-appraisal.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination } from './inventory-corrections.mjs';
 // The validated game engine. It owns every authoritative change: dice, money, items, health, place, quests,
 // party and standing. The narrator only (1) picks one of the actions the engine offers or asks for a check
@@ -1445,11 +1446,14 @@ export function createEngine({ world, scenarios = [] }) {
     if(state.status==='active'&&action.type==='free'&&!goalCommand&&!split.outOfCharacter.length)autoObjective(state,inquiryText,turn);
     const initialLead=objectiveLead(world,state,offered);
     const pursuing=!goalCommand&&!direction&&!split.oocOnly&&objectiveEngaged(state,inquiryText,action.choiceId,initialLead,turn);
-    const krystaTopic=(!(state.objectives||[]).length&&activeKrystaInquiry(state.history,inquiryText))||krystaInquiry(state.history,inquiryText)||pursuing&&activeObjective(state)?.kind==='krysta'||action.choiceId==='look:krysta-appraiser'||action.choiceId==='talk:'+KRYSTA_APPRAISER_ID;
+    const krystaTopic=(!(state.objectives||[]).length&&activeKrystaInquiry(state.history,inquiryText))||krystaInquiry(state.history,inquiryText)||pursuing&&activeObjective(state)?.kind==='krysta'||action.choiceId==='look:krysta-appraiser'||action.choiceId==='talk:'+KRYSTA_APPRAISER_ID||/^(?:appraise|review-appraisal):/.test(action.choiceId||'');
     const topicIds=krystaTopic?['krystawrights','guilds-of-the-congress','krysta','price-list','mercantile-congress']:[];
     const lookupText=krystaTopic?inquiryText+' Krystawrights Krysta appraisal':pursuing?inquiryText+' '+activeObjective(state).target:inquiryText;
     const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,state,clockOf(state))], entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
+    const appraisalTopic=!direction&&!goalCommand&&(krystaTopic||ctx.customInventory.some(i=>i.attested.kind==='krysta')||/\bkrysta\b/i.test(action.text||''));
+    const appraisalLore=appraisalTopic?await krystaAppraisalLore(world,lang,here(state).placeId):null;
+    if(appraisalLore)ctx.krystaAppraisal=appraisalLore;
     if(goalCommand)ctx.input={inCharacter:'',outOfCharacter:[action.text],oocOnly:true};
     const oocOnly = action.type === 'free' && ctx.input.oocOnly;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
@@ -1511,7 +1515,11 @@ export function createEngine({ world, scenarios = [] }) {
         const homeAction=!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null;
         const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
         const appraiserRequest=!ctx.input.outOfCharacter.length&&krystaInquiry(state.history,ctx.input.inCharacter)&&ctx.inquiryLead==='look:krysta-appraiser'?offered.find(a=>a.available&&a.id===ctx.inquiryLead):null;
-        if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
+        const examinations=offered.filter(a=>a.available&&a.examineItem);
+        const explicitAppraisal=!ctx.input.outOfCharacter.length&&examinations.length===1&&/^(?:(?:i (?:want to|would like to|ask to)|quiero|quisiera) )?(?:appraise|examine|tasar|examinar|valorar) (?:my |the |this |mi |el |este )?(?:krysta(?: crystal)?|cristal(?: de krysta)?|crystal)$/u.test(roomText);
+        if(explicitAppraisal){
+          selected=examinations[0];record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-appraisal'};
+        }else if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
         else if(requestedRest){
           selected=offered.find(a=>a.id===requestedRest&&a.available)||{id:'look:room-rest-unavailable',kind:'look',minutes:0,label:{en:'Check your room reservation',es:'Comprueba tu reserva'},outcome:{text:{en:'Your remaining paid room time is too short for that rest. You have not slept, paid, or advanced time.',es:'El tiempo que te queda de cuarto pagado no alcanza para ese descanso. No has dormido, pagado ni avanzado el tiempo.'},effects:[]}};
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-paid-room-rest'};
@@ -1813,6 +1821,11 @@ export function createEngine({ world, scenarios = [] }) {
     const after = affordances(next);
     const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,next,clockOf(next),selected)], entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
     const narrateBase=contextFor(next, action, after, lore);
+    const appraisal=selected?.examineItem?await krystaAppraisalLore(world,lang,here(next).placeId):appraisalLore;
+    if(appraisal)narrateBase.krystaAppraisal=appraisal;
+    if(selected?.examineItem){
+      narrateBase.customInventory=customInventoryContext(next,ctx.input.inCharacter,selected.id,KRYSTA_APPRAISER_ID);
+    }
     // A real, optional offer, not a new player objective or an NPC commitment.
     if(newOpportunity)narrateBase.directorOffer=directorView(next,after).find(e=>e.id===newOpportunity.id);
     if(goalCommand)narrateBase.input=ctx.input;
@@ -1836,6 +1849,7 @@ export function createEngine({ world, scenarios = [] }) {
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
         authored: [branch.text?textOf(branch.text,lang).slice(0,routineNotes.length?850:1100):null,...routineNotes].filter(Boolean).join(' ')||null,
         ...(selected?.marketResult?{marketResult:selected.marketResult}:{}),
+        ...(selected?.examineItem?{appraisalItem:selected.examineItem}:{}),
         ...(selected?.wearItem?{outfitChange:true}:{}),
         ...(selected?.routinePlan?{steps:selected.routinePlan.steps.map(s=>({id:s.id,label:textOf(s.label,lang).slice(0,100),bits:s.bits,minutes:s.minutes}))}:{}),
         delta: summarizeDelta(state, next),
@@ -1873,7 +1887,16 @@ export function createEngine({ world, scenarios = [] }) {
       Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
       delete nv.value.interlude;delete nv.value.aftermath;
     }
-    if(selected?.examineItem||selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
+    if(selected?.examineItem){
+      // A present guild expert may narrate a provisional estimate using the public comparables. No
+      // model proposal can change time, money, grade, registration, ownership or relationship.
+      nv.value.proposals=[];delete nv.value.interlude;delete nv.value.aftermath;
+      if(!appraisal){
+        const fact=narrateCtx.resolution.authored+' '+(lang==='es'?'No hay referencias de precios disponibles en el Atlas ahora; la tasación queda pendiente.':'The Atlas price references are unavailable now; the valuation remains pending.');
+        Object.assign(nv.value,{narration:fact,speaker:null,speech:[],summary:fact.slice(0,200)});
+      }
+    }
+    if(selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
       const fact=narrateCtx.resolution.authored;
       Object.assign(nv.value,{narration:fact,speaker:null,speech:[],proposals:[],summary:fact.slice(0,200)});
       delete nv.value.interlude;delete nv.value.aftermath;
@@ -1930,7 +1953,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Keep an individual conversation's last beat through site changes, independent of the global recap.
     // Do not store a GM aside, movement, or unrelated actions as something the NPC heard.
     if(!restoring&&!oocOnly&&!direction&&!ctx.input.outOfCharacter.length&&JSON.stringify(state.location)===JSON.stringify(next.location)){
-      const partner=selected?.npc&&(['talk','quest'].includes(selected.kind)||(selected.kind==='social'&&selected.check.skill!=='insight'))?selected.npc:!selected?(ctx.conversation.addressed?.id||nv.value.speaker):null;
+      const partner=selected?.npc&&(['talk','quest'].includes(selected.kind)||selected.examineItem||(selected.kind==='social'&&selected.check.skill!=='insight'))?selected.npc:!selected?(ctx.conversation.addressed?.id||nv.value.speaker):null;
       if(canFocus(partner))next.npcs[partner].lastExchange={player:conversationExcerpt(next.history.lastExchange.player,180),reply:conversationExcerpt(next.history.lastExchange.reply,280)};
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));

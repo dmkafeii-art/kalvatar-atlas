@@ -96,14 +96,14 @@ export function customInventoryContext(s,text='',choiceId='',focus=''){
  }).filter(x=>x.priority>0).sort((a,b)=>b.priority-a.priority).slice(0,2).map(({i})=>({id:i.id,name:i.name[s.language]||i.name.en,qty:i.qty,examination:i.examination||null,attested:{kind:i.details.kind,description:i.details.description.slice(0,160),origin:i.details.origin.slice(0,100),acquisition:i.details.acquisition.slice(0,100),documentation:i.details.documentation.slice(0,100),assessment:i.details.assessment.slice(0,100)}}));
 }
 
-// A real, local examination is not a market purchase or an invented certified price.
+// Examination and follow-up appraisal are not a market purchase or certified price.
 export function examinationActions(s,present,appraiser){
  if(!present.includes(appraiser))return [];
- return s.inventory.filter(i=>customItem(i)&&i.details.kind==='krysta'&&!i.examination).map(i=>({
-   id:'appraise:'+i.id,kind:'activity',npc:appraiser,minutes:10,examineItem:i.id,
-   label:pair('Ask the Krystawright to examine '+i.name.en,'Pide al tasador que examine '+i.name.es),
-   keywords:['appraise','examine','assess','tasar','examinar','krysta'],
-   outcome:{text:pair('The Krystawright examines '+i.name.en+'. Its recorded visible properties and provenance are available for discussion. A certified grade, authenticity of paperwork and market price still require evidence; no sale, fee or valuation is assumed.','El artesano examina '+i.name.es+'. Sus propiedades visibles y procedencia registradas pueden discutirse. La calidad certificada, la autenticidad de los documentos y el precio todavía requieren evidencia; no se supone venta, cobro ni tasación definitiva.'),effects:[]}
+ return s.inventory.filter(i=>customItem(i)&&i.details.kind==='krysta').map(i=>({
+   id:(i.examination?'review-appraisal:':'appraise:')+i.id,kind:'activity',npc:appraiser,minutes:i.examination?5:10,examineItem:i.id,
+   label:i.examination?pair('Discuss the appraisal of '+i.name.en,'Consulta la tasación de '+i.name.es):pair('Ask the Krystawright to appraise '+i.name.en,'Pide al tasador que tase '+i.name.es),
+   keywords:['appraise','examine','assess','value','tasar','examinar','valorar','krysta'],
+   outcome:{text:i.examination?pair('The Krystawright discusses the previous examination of '+i.name.en+'. No sale or payment occurs.','El artesano comenta el examen previo de '+i.name.es+'. No hay venta ni pago.'):pair('The Krystawright examines '+i.name.en+'. No sale or payment occurs, and the crystal remains in your possession.','El artesano examina '+i.name.es+'. No hay venta ni pago, y el cristal sigue en tu poder.'),effects:[]}
  }));
 }
 export function recordExamination(s,id,turn){

@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner request, 20 Dec):** ground Krysta appraisal in the current public Atlas price and grade rules, allow bounded save-local estimate, keep the engine in charge of inventory and money. Branch `nova/solo-krysta-appraisal`.
+- **Implemented — Nova (owner request, 20 Dec; CI and rollout pending):** public Atlas appraisal references, provisional narrative estimates, legacy examination follow-up, and verified objective milestones. No canon, market sale, budget or migration. Branch `nova/solo-krysta-appraisal`.
 
 - **Implemented — Nova (owner approval, 20 Dec; CI and rollout pending):** save-local inventory corrections, custom possessions and confirmed GM correction workflow. Protect quest rewards and currency, owner/version/idempotency/Retcon and bilingual UI. Branch `nova/solo-inventory-corrections`.
 
