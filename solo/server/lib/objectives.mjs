@@ -13,7 +13,7 @@ const krysta=s=>/\b(?:krysta|krystawrights?)\b/u.test(fold(s));
 const work=s=>/\b(?:job|work|employment|trabajo|empleo|jornal|chamba)\b/u.test(fold(s));
 const targetMatches=(g,value)=>g.kind==='krysta'?krysta(value):g.kind==='work'?work(value):match(g.target,value);
 const statusSet=new Set(['active','paused','completed','cancelled']);
-const milestones=new Set(['contact','conversation','arrival','item','quest','work','examination']);
+const milestones=new Set(['contact','conversation','arrival','item','quest','work','examination','appraisal']);
 const int=(n,max=1e7)=>Number.isInteger(n)&&n>=0&&n<=max;
 const str=(s,max)=>typeof s==='string'&&s.length>0&&s.length<=max;
 export function validateObjectives(state){
@@ -83,7 +83,8 @@ export function objectiveLead(world,state,offered){
  const g=activeObjective(state);if(!g)return null;
  const open=offered.filter(a=>a.available&&(g.attempts<STALL_AFTER||!g.tried.includes(a.id)));
  if(g.kind==='krysta'){
-  const examination=open.find(a=>a.id.startsWith('appraise:'));if(examination)return examination.id;
+  const examination=open.find(a=>a.examineItem&&!state.inventory.find(i=>i.id===a.examineItem)?.examination?.appraisal);if(examination)return examination.id;
+  if(g.milestones.some(m=>m.kind==='appraisal'))return null;
   const id=krystaLead(world,state)?.route;
   if(id&&open.some(a=>a.id===id))return id;
  }
@@ -128,11 +129,12 @@ export function recordObjective(world,before,next,{selected,delta,engaged,turn,c
   const loc=delta.location,site=world.siteOf(loc.placeId,loc.siteId),name=site?.name||site?.label||world.entry(loc.placeId)?.title;
   if(name&&targetMatches(g,both(name)))push('arrival','arrival:'+loc.placeId+':'+(loc.siteId||'center'),prefix('Reached: ','Llegaste a: ',name));
  }
+ for(const it of delta.appraised||[])if(g.kind==='krysta')push('appraisal','appraised:'+it.id,prefix('Provisional appraisal received: ','Tasación provisional recibida: ',it.name));
  for(const it of delta.examined||[])if(g.kind==='krysta')push('examination','examined:'+it.id,prefix('Examined: ','Examinado: ',it.name));
  for(const it of delta.items||[])if(it.qty>0&&targetMatches(g,both(it.name)))push('item','item:'+it.id,prefix('Obtained: ','Conseguiste: ',it.name));
  for(const q of delta.quests||[])if(targetMatches(g,both(q.title))&&q.status!=='failed')push('quest','quest:'+q.id+':'+q.status+':'+q.stage,prefix('Quest advanced: ','Misión avanzó: ',q.title));
  if(g.kind==='work'&&selected?.kind==='work'&&delta.bits>0)push('work','work:'+selected.id,{en:'Completed paid work',es:'Completaste trabajo remunerado'});
  // A successful skill check without a concrete state effect is not evidence of completing a goal.
  if(evidence.length){g.milestones=[...g.milestones,...evidence].slice(0,MAX_MILESTONES);g.attempts=0;g.tried=[];}
- else {g.attempts=Math.min(99,g.attempts+1);if(selected?.id&&selected.id.length<=180&&!g.tried.includes(selected.id))g.tried=[...g.tried,selected.id].slice(-8);}
+ else if(!(selected?.examineItem&&next.inventory.find(i=>i.id===selected.examineItem)?.examination?.appraisal)){g.attempts=Math.min(99,g.attempts+1);if(selected?.id&&selected.id.length<=180&&!g.tried.includes(selected.id))g.tried=[...g.tried,selected.id].slice(-8);}
 }

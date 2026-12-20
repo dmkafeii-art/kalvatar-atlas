@@ -1,4 +1,4 @@
-import { krystaAppraisalLore } from './krysta-appraisal.mjs';
+import { krystaAppraisalLore, appraisalText, appraisalMoney } from './krysta-appraisal.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination } from './inventory-corrections.mjs';
 // The validated game engine. It owns every authoritative change: dice, money, items, health, place, quests,
 // party and standing. The narrator only (1) picks one of the actions the engine offers or asks for a check
@@ -1141,6 +1141,7 @@ export function createEngine({ world, scenarios = [] }) {
       bits: after.purse.bits - before.purse.bits,
       items,
       ...(after.inventory.some(i=>i.examination&&!before.inventory.find(b=>b.id===i.id)?.examination)?{examined:after.inventory.filter(i=>i.examination&&!before.inventory.find(b=>b.id===i.id)?.examination).map(i=>({id:i.id,name:i.name}))}:{}),
+      ...(after.inventory.some(i=>i.examination?.appraisal&&!before.inventory.find(b=>b.id===i.id)?.examination?.appraisal)?{appraised:after.inventory.filter(i=>i.examination?.appraisal&&!before.inventory.find(b=>b.id===i.id)?.examination?.appraisal).map(i=>({id:i.id,name:i.name,appraisal:i.examination.appraisal}))}:{}),
       health: after.health.current - before.health.current,
       conditions: { added: after.health.conditions.filter(c => !before.health.conditions.includes(c)), removed: before.health.conditions.filter(c => !after.health.conditions.includes(c)) },
       location: JSON.stringify(after.location) !== JSON.stringify(before.location) ? after.location : null,
@@ -1163,7 +1164,7 @@ export function createEngine({ world, scenarios = [] }) {
   function confirmedOutcome(before,after,selected,check,turn,restoring){
     const d=summarizeDelta(before,after);
     const important=restoring||check||d.bits!==0||d.items.length||d.location||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
-      d.quests.length||d.examined?.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
+      d.quests.length||d.examined?.length||d.appraised?.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
     if(!important)return null;
     const sign=n=>n>0?'+'+n:String(n);
     const describe=lang=>{
@@ -1180,7 +1181,8 @@ export function createEngine({ world, scenarios = [] }) {
       if(Object.hasOwn(d,'personalPlace')&&selected?.personalPlaceVerb!=='invite')parts.push(d.personalPlace?(es?'Dentro de ':'Inside ')+d.personalPlace:(es?'Fuera del lugar personal.':'Outside the personal location.'));
       if(d.quests.length)parts.push(...d.quests.slice(0,3).map(q=>(es?'Misión: ':'Quest: ')+textOf(q.title,lang)+' · '+q.status+'/'+q.stage+(q.rewarded?(es?' · recompensada':' · rewarded'):'')));
       for(const e of d.director)parts.push((es?'Oportunidad: ':'Opportunity: ')+textOf(e.title,lang)+' · '+(es?({open:'disponible',resolved:'resuelta',expired:'vencida'})[e.status]:e.status));
-      if(d.examined?.length)parts.push((es?'Examinado, valor sin confirmar: ':'Examined, value unconfirmed: ')+d.examined.map(i=>textOf(i.name,lang)).join(', '));
+      if(d.appraised?.length)parts.push(...d.appraised.map(i=>(es?'Tasación provisional: ':'Provisional appraisal: ')+textOf(i.name,lang)+' · '+appraisalMoney(i.appraisal.valueBits,lang)));
+      if(d.examined?.length&&!d.appraised?.length)parts.push((es?'Examinado, valor sin confirmar: ':'Examined, value unconfirmed: ')+d.examined.map(i=>textOf(i.name,lang)).join(', '));
       if(d.items.length)parts.push((es?'Objetos: ':'Items: ')+d.items.slice(0,5).map(it=>sign(it.qty)+' '+textOf(it.name,lang)).join(', '));
       if(d.outfit)parts.push((es?'Ropa puesta: ':'Worn outfit: ')+textOf(d.outfit,lang));
       if(selected?.routinePlan)parts.push((es?'Pasos: ':'Steps: ')+selected.routinePlan.steps.map(s=>textOf(s.label,lang).slice(0,60)+(s.bits?' ('+sign(s.bits)+')':'')).join(' → '));
@@ -1421,6 +1423,38 @@ export function createEngine({ world, scenarios = [] }) {
 
   // ------------------------------------------------------------ a turn
 
+  // Exact buttons and unmistakable requests to the present appraiser are local, free
+  // appraisal results, not another AI-assisted conversation or a transaction.
+  function localAppraisalAction(state,action,offered){
+    if(state.status!=='active'||!['choice','free'].includes(action.type))return null;
+    const people=npcsHere(state),expert=people.find(n=>n.id===KRYSTA_APPRAISER_ID&&n.met);
+    if(!expert)return null;
+    const options=offered.filter(a=>a.available&&a.examineItem);
+    if(action.type==='choice')return options.find(a=>a.id===action.choiceId)||null;
+    const input=splitPlayerInput(action.text||'');if(input.outOfCharacter.length)return null;
+    const q=folded(input.inCharacter).replace(/^[*\s"“«¿¡]+|[*\s"”»?!]+$/gu,'').trim();
+    if(!q||/\b(?:don't|do not|never|no quiero|no lo|no la|nunca|not yet|later|tomorrow|maybe|quizas|manana|despues|luego|mas tarde|si pudiera|if|where|donde|who|quien|sell|buy|vender|comprar|venta|purchase|and then|y luego|per thumb|por pulgar|another|different|other crystal|otro cristal|otra piedra|distinto)\b/u.test(q))return null;
+    const named=resolveNamedAddress(input.inCharacter,people,state.language);
+    if(named&&named.id!==expert.id)return null;
+    if(people.some(n=>n.id!==expert.id&&n.met&&Object.values(n.name||{}).some(v=>v&&folded(v).length>=4&&q.includes(folded(v)))))return null;
+    const asks=/\b(?:apprais\w*|examin\w*|valuat\w*|tas(?:a|ar|alo|ala|ame|acion|e|en|es|arlo|arla|ado|ada)|valor(?:ar|acion|alo|ala|ame)|cuanto (?:vale|valdria|cuesta|es|me das)|how much.{0,30}(?:worth|value|would you|is it)|what.{0,20}(?:worth|value)|(?:give|tell) me.{0,25}(?:price|value|estimate|number|result)|(?:dame|dime|digame|decime).{0,25}(?:precio|valor|cifra|tasacion|resultado|cantidad))\b/u.test(q);
+    const itemMention=/\b(?:krysta|crystal|cristal|stone|piedra)\b/u.test(q);
+    const addressing=state.history.focus===expert.id||named?.id===expert.id||/\b(?:tasador|krystawright|appraiser)\b/u.test(q);
+    if(!asks||(!addressing&&!itemMention))return null;
+    // Multiple stones require an unambiguous name or a button; no item is guessed.
+    const exact=options.filter(a=>{const item=state.inventory.find(i=>i.id===a.examineItem);return Object.values(item?.name||{}).some(v=>folded(v).length>=5&&q.includes(folded(v)));});
+    if(exact.length===1)return exact[0];
+    if(options.length===1)return options[0];
+    if(!addressing&&!itemMention)return null;
+    const label={en:'Clarify appraisal',es:'Aclara la tasación'};
+    const text=options.length?{en:'Which crystal? Select its appraisal action in Inventory. No time, item or money has been spent.',es:'¿Qué cristal? Selecciona su tasación en Inventario. No se ha gastado tiempo, objetos ni dinero.'}:{en:'There is no Krysta crystal registered in your inventory. Restore the established possession in Inventory → Add item (kind: Krysta), or correct its kind. Then select Appraise. Nothing has been charged.',es:'No hay un cristal de Krysta registrado en tu inventario. Restáuralo en Inventario → Añadir objeto (tipo: Krysta), o corrige su tipo. Después selecciona Tasar. No se ha cobrado nada.'};
+    return {id:'appraisal:clarify',kind:'activity',npc:expert.id,minutes:0,label,appraisalClarification:true,outcome:{text,effects:[]}};
+  }
+  function isLocalAppraisal(state,action){
+    state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
+    return Boolean(localAppraisalAction(state,action,affordances(state)));
+  }
+
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
@@ -1434,6 +1468,7 @@ export function createEngine({ world, scenarios = [] }) {
     const inputParts=splitPlayerInput(action.text||'');
     const directDirector=action.type==='free'&&!inputParts.outOfCharacter.length?matchDirectorAction(allOffered,inputParts.inCharacter):null;
     const offered=action.type==='free'?allOffered.filter(a=>!a.directorId||a===directDirector):allOffered;
+    const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -1473,6 +1508,8 @@ export function createEngine({ world, scenarios = [] }) {
       selected = offered.find(a => a.id === action.choiceId) || null;
       if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
+    } else if(directAppraisal){
+      selected=directAppraisal;record.interpretation={affordance:selected.id,intent:inputParts.inCharacter.slice(0,200),check:null,source:'local-appraisal'};
     } else if(directDirector){
       selected=directDirector;record.interpretation={affordance:selected.id,intent:inputParts.inCharacter,check:null,source:'local-world-director'};
     } else {
@@ -1515,11 +1552,7 @@ export function createEngine({ world, scenarios = [] }) {
         const homeAction=!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null;
         const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
         const appraiserRequest=!ctx.input.outOfCharacter.length&&krystaInquiry(state.history,ctx.input.inCharacter)&&ctx.inquiryLead==='look:krysta-appraiser'?offered.find(a=>a.available&&a.id===ctx.inquiryLead):null;
-        const examinations=offered.filter(a=>a.available&&a.examineItem);
-        const explicitAppraisal=!ctx.input.outOfCharacter.length&&examinations.length===1&&/^(?:(?:i (?:want to|would like to|ask to)|quiero|quisiera) )?(?:appraise|examine|tasar|examinar|valorar) (?:my |the |this |mi |el |este )?(?:krysta(?: crystal)?|cristal(?: de krysta)?|crystal)$/u.test(roomText);
-        if(explicitAppraisal){
-          selected=examinations[0];record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-appraisal'};
-        }else if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
+        if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
         else if(requestedRest){
           selected=offered.find(a=>a.id===requestedRest&&a.available)||{id:'look:room-rest-unavailable',kind:'look',minutes:0,label:{en:'Check your room reservation',es:'Comprueba tu reserva'},outcome:{text:{en:'Your remaining paid room time is too short for that rest. You have not slept, paid, or advanced time.',es:'El tiempo que te queda de cuarto pagado no alcanza para ese descanso. No has dormido, pagado ni avanzado el tiempo.'},effects:[]}};
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-paid-room-rest'};
@@ -1767,7 +1800,12 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
     if(selected?.id==='look:krysta-appraiser'&&!oocOnly&&!restoring)meetKrystaAppraiser(next);
-    if(selected?.examineItem&&!oocOnly&&!restoring)recordExamination(next,selected.examineItem,turn);
+    let appraisalMessage=null;
+    if(selected?.examineItem&&!oocOnly&&!restoring){
+      const already=Boolean(state.inventory.find(i=>i.id===selected.examineItem)?.examination?.appraisal);
+      const item=recordExamination(next,selected.examineItem,turn,world);
+      if(item)appraisalMessage=appraisalText(item,lang,already);
+    }else if(selected?.appraisalClarification)appraisalMessage=textOf(branch.text,lang);
     // A save-local food seller is an actual persistent, optional conversation partner, not new Atlas canon.
     if(selected?.id==='look:meal'){
       const loc=next.location, id=('local:food:'+loc.placeId+':'+(loc.siteId||'center')).slice(0,96);
@@ -1868,8 +1906,9 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&ctx.journalRecall?.length&&narrateCtx.conversation.focus){
       narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.npc===narrateCtx.conversation.focus.id);
     }
-    const told = goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
-    if(!blockedCheck&&!goalMessage)record.calls.push(told.usage);
+    const appraisalSpeaker=selected?.npc&&narrateCtx.npcs.some(n=>n.id===selected.npc)?selected.npc:null;
+    const told = appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
+    if(!blockedCheck&&!goalMessage&&!appraisalMessage)record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
@@ -1886,15 +1925,6 @@ export function createEngine({ world, scenarios = [] }) {
         : (lang==='es'?'Puedes dirigirte a la persona que buscas. El interlocutor anterior no responde en esta escena.':'You can approach the person you seek. Your previous interlocutor does not answer in this scene.');
       Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
       delete nv.value.interlude;delete nv.value.aftermath;
-    }
-    if(selected?.examineItem){
-      // A present guild expert may narrate a provisional estimate using the public comparables. No
-      // model proposal can change time, money, grade, registration, ownership or relationship.
-      nv.value.proposals=[];delete nv.value.interlude;delete nv.value.aftermath;
-      if(!appraisal){
-        const fact=narrateCtx.resolution.authored+' '+(lang==='es'?'No hay referencias de precios disponibles en el Atlas ahora; la tasación queda pendiente.':'The Atlas price references are unavailable now; the valuation remains pending.');
-        Object.assign(nv.value,{narration:fact,speaker:null,speech:[],summary:fact.slice(0,200)});
-      }
     }
     if(selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
       const fact=narrateCtx.resolution.authored;
@@ -2102,7 +2132,7 @@ export function createEngine({ world, scenarios = [] }) {
     };
   }
 
-  return { world, startable, createState, affordances, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, startable, createState, affordances, isLocalAppraisal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 

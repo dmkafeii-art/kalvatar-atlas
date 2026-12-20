@@ -1,3 +1,4 @@
+import {validKrystaEstimate,estimateKrysta} from './krysta-appraisal.mjs';
 // Explicit alpha bookkeeping. Custom possessions are private save-local data, not catalogue entries,
 // quest rewards, equipment powers, or a source of cash. Narrator drafts carry no authority.
 const pair=(en,es=en)=>({en,es});
@@ -16,7 +17,7 @@ export function validateCustomInventory(s,limits){
  for(const i of s.inventory){
   if(i.source!=='alpha-inventory'&&!i.localId?.startsWith('custom:item:')&&!i.details)continue;
   if(!customItem(i)||ids.has(i.id)||!names(i.name)||!validCustomDetails(i.details)||!Number.isInteger(i.acquiredTurn)||i.acquiredTurn<1||i.acquiredTurn>s.history.turns||!Number.isInteger(i.qty)||i.qty<1||i.qty>limits.stack)throw new TypeError('Invalid custom inventory item');
-  if(i.examination!=null&&(!keys(i.examination,['turn','status'])||i.details.kind!=='krysta'||i.examination.status!=='examined' || !Number.isInteger(i.examination.turn)||i.examination.turn<i.acquiredTurn||i.examination.turn>s.history.turns))throw new TypeError('Invalid inventory examination');
+  if(i.examination!=null&&(!keys(i.examination,['turn','status','appraisal'])||i.details.kind!=='krysta'||i.examination.status!=='examined' || !Number.isInteger(i.examination.turn)||i.examination.turn<i.acquiredTurn||i.examination.turn>s.history.turns||i.examination.appraisal!=null&&(!validKrystaEstimate(i.examination.appraisal)||i.examination.appraisal.turn<i.examination.turn||i.examination.appraisal.turn>s.history.turns)))throw new TypeError('Invalid inventory examination');
   ids.add(i.id);
  }
 }
@@ -77,7 +78,7 @@ export function applyInventoryCorrection(s,v,scenario,limits,turn){
   if(!customItem(i))return bad('inventory_protected');
   if(duplicates(s.inventory,v.name,i.id))return bad('inventory_duplicate');
   if(JSON.stringify([i.name,i.qty,i.details])===JSON.stringify([v.name,v.qty,v.details]))return bad('inventory_unchanged');
-  if(JSON.stringify(i.details)!==JSON.stringify(v.details)||i.qty!==v.qty)delete i.examination;
+  if(JSON.stringify(i.details)!==JSON.stringify(v.details)||i.qty!==v.qty||JSON.stringify(i.name)!==JSON.stringify(v.name))delete i.examination;
   i.name=v.name;i.qty=v.qty;i.details=v.details;
  }else{
   if(i.qty===v.qty)return bad('inventory_unchanged');
@@ -100,13 +101,19 @@ export function customInventoryContext(s,text='',choiceId='',focus=''){
 export function examinationActions(s,present,appraiser){
  if(!present.includes(appraiser))return [];
  return s.inventory.filter(i=>customItem(i)&&i.details.kind==='krysta').map(i=>({
-   id:(i.examination?'review-appraisal:':'appraise:')+i.id,kind:'activity',npc:appraiser,minutes:i.examination?5:10,examineItem:i.id,
-   label:i.examination?pair('Discuss the appraisal of '+i.name.en,'Consulta la tasación de '+i.name.es):pair('Ask the Krystawright to appraise '+i.name.en,'Pide al tasador que tase '+i.name.es),
+   id:(i.examination?'review-appraisal:':'appraise:')+i.id,kind:'activity',npc:appraiser,minutes:i.examination?0:10,examineItem:i.id,
+   label:i.examination?pair((i.examination.appraisal?'Review the appraisal of ':'Finish the appraisal of ')+i.name.en,(i.examination.appraisal?'Consulta la tasación de ':'Completa la tasación de ')+i.name.es):pair('Ask the Krystawright to appraise '+i.name.en,'Pide al tasador que tase '+i.name.es),
    keywords:['appraise','examine','assess','value','tasar','examinar','valorar','krysta'],
    outcome:{text:i.examination?pair('The Krystawright discusses the previous examination of '+i.name.en+'. No sale or payment occurs.','El artesano comenta el examen previo de '+i.name.es+'. No hay venta ni pago.'):pair('The Krystawright examines '+i.name.en+'. No sale or payment occurs, and the crystal remains in your possession.','El artesano examina '+i.name.es+'. No hay venta ni pago, y el cristal sigue en tu poder.'),effects:[]}
  }));
 }
-export function recordExamination(s,id,turn){
+export function recordExamination(s,id,turn,world){
  const i=s.inventory.find(i=>i.id===id&&customItem(i)&&i.details.kind==='krysta');
- if(i&&!i.examination)i.examination={status:'examined',turn};
+ if(!i)return null;
+ if(!i.examination)i.examination={status:'examined',turn};
+ if(!i.examination.appraisal&&world){
+   const quote=estimateKrysta(world,i,s.location.placeId,turn);
+   if(quote)i.examination.appraisal=quote;
+ }
+ return i;
 }
