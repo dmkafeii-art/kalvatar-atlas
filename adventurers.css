@@ -425,3 +425,8 @@ html.sb-open{overflow:hidden}
 .adventurers .kr-price{font:normal 34px/1.15 var(--serif);color:var(--ink);margin:8px 0 2px}
 .kr-sheet .adv-note .adv-copy{margin-left:6px;vertical-align:middle}
 #kr .pack-actions{margin-top:20px}
+
+/* Character origins: preserve readable gold accents on the parchment theme. */
+html[data-theme='day'] .ko-root .ko-kicker,html[data-theme='day'] .ko-root .ko-identity,html[data-theme='day'] .ko-root .ko-stat strong{color:#77531f}
+html[data-theme='day'] .ko-root .ko-search{background:rgba(255,255,255,.38)}
+html[data-theme='day'] .ko-root .ko-sheet{background:rgba(255,255,255,.25)}
