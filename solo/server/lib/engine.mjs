@@ -1448,7 +1448,11 @@ export function createEngine({ world, scenarios = [] }) {
     const request=input.oocOnly?privateRequest:input.inCharacter;
     const q=folded(request).replace(/^[*\s"“«¿¡]+|[*\s"”»?!]+$/gu,'').trim();
     const paper=paperRequest(q);
-    if(!q||/\b(?:don't|do not|never|no quiero|no necesito|no me des|no me entregues|no lo|no la|nunca|not yet|later|tomorrow|maybe|quizas|manana|despues|luego|mas tarde|si pudiera|if|who|quien|sell|buy|vender|comprar|venta|purchase|and then|y luego|another|different|other crystal|otro cristal|otra piedra|distinto)\b/u.test(q)||/\b(?:where|donde)\b/u.test(q)&&!(paper&&/^(?:(?:dm|gm|ooc)[,: ]+)?(?:where is|donde esta)\b/u.test(q)))return null;
+    // Do not turn handing over one's own paper into receiving a new document.
+    if(/\b(?:paper|papers|paperwork|document|receipt|certificate|report|papel|papeles|documento|recibo|certificado|informe)\b/u.test(q)&&/\b(?:i\s+(?:give|hand|pass|deliver|write|sign|prepare)|(?:yo\s+)?(?:le\s+)?(?:doy|entrego|paso|firmo|escribo|preparo))\b/u.test(q)&&!/\b(?:can i have|i ask|i need|i want|i would like|quiero|necesito|pido)\b/u.test(q))return null;
+    // Asking for a record to use in a later sale is not authorizing the sale.
+    const guard=paper?q.replace(/\b(?:so (?:that )?i can sell(?: it| the crystal| my crystal| the krysta)?|para (?:poder )?vender(?:lo|la| el cristal| mi cristal| la krysta)?)[.!? ]*$/u,''):q;
+    if(!q||/\b(?:don't|do not|never|no quiero|no necesito|no me des|no me entregues|no lo|no la|nunca|not yet|later|tomorrow|maybe|quizas|manana|despues|luego|mas tarde|si pudiera|if|who|quien|sell|buy|vender|comprar|venta|purchase|and then|y luego|another|different|other crystal|otro cristal|otra piedra|distinto)\b/u.test(guard)||/\b(?:where|donde)\b/u.test(q)&&!(paper&&/^(?:(?:dm|gm|ooc)[,: ]+)?(?:where is|donde esta)\b/u.test(q)))return null;
     // Asking a unit price is not asking for a physical appraisal.
     if(/\b(?:per thumb|por pulgar)\b/u.test(q)&&!/\b(?:my crystal|mi cristal|my stone|mi piedra|the crystal|el cristal)\b/u.test(q))return null;
     const named=resolveNamedAddress(request,people,state.language);
