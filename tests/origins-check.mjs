@@ -21,3 +21,15 @@ for(const lang of ['en','es'])for(const family of questions(a,ctx)[2].options)fo
 }
 assert.equal(derive({...a,race:'custom',raceText:'Traveler',home:'custom',homeText:'A forgotten isle',ambition:'custom',ambitionText:'Find a friend'},ctx).goal,'Find a friend');
 console.log(count+' bilingual life paths validated');
+
+// Catalog browsing is deterministic, limited to six items, and accent insensitive.
+const {catalogPage}=globalThis.KalvatarOrigins;
+const entries=Array.from({length:15},(_,i)=>({id:String(i),label:{en:'Port '+i,es:'Puerto '+i},description:{en:'Northern sea',es:'Región marítima'}}));
+assert.equal(catalogPage(entries,'',0,'en').items.length,6);
+assert.equal(catalogPage(entries,'',1,'en').items[0].id,'6');
+assert.equal(catalogPage(entries,'',999,'en').page,2);
+assert.equal(catalogPage(entries,'',-3,'en').page,0);
+assert.equal(catalogPage(entries,'region maritima',0,'es').total,15);
+assert.equal(catalogPage(entries,'puerto 14',0,'es').items[0].id,'14');
+assert.equal(catalogPage(entries,'nothing matches',0,'en').total,0);
+console.log('7 catalog pagination and bilingual search checks passed');
