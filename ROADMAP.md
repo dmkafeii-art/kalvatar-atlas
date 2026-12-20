@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (20 Dec):** owner-approved Origins UX/UI refinement: illustrated responsive choices, compact catalog navigation, accessible progress, persistent action bar, and redesigned review sheet. Branch `nova/atlas-origins-ux`.
+- **Implemented in review branch — Nova (20 Dec):** owner-approved Origins UX/UI refinement: illustrated responsive choices, compact catalog navigation, accessible progress, sticky action bar, and redesigned review sheet. Branch `nova/atlas-origins-ux`.
 
 - **Implemented in review branch — Nova (20 Dec):** owner-approved Story Origins quiz, race and life choices, editable bilingual character summary, deterministic balanced training and no paid AI. Branch `nova/atlas-origins-quiz`.
 
