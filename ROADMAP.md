@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova (20 Dec):** owner-approved Origins UX/UI refinement: illustrated responsive choices, compact catalog navigation, accessible progress, sticky action bar, and redesigned review sheet. Branch `nova/solo-origins-ux`.
+
 - **Implemented in review branch — Nova (20 Dec):** owner-approved Story Origins quiz, race and life choices, editable bilingual character summary, deterministic balanced training and no paid AI. Branch `nova/solo-origins-quiz`.
 
 - **Implemented — Nova (20 Dec; full CI and rollout pending):** engine-owned persistent Krysta appraisal document delivery and repeat-safe review, bilingual inventory/journal, no invented Registry authorization or sale. Branch `nova/solo-appraisal-document`.

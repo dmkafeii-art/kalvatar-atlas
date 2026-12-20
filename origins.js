@@ -133,45 +133,163 @@ function derive(answers,ctx){
  const goal=(answers.ambition==='custom'?label('ambition'):desc('ambition')).slice(0,300);
  return {name:String(answers.name||'').trim().slice(0,60),race:label('race'),peopleId:answers.race==='custom'?null:answers.race,home:label('home'),homelandId:selected.home?.homeland===false||['unknown','custom'].includes(answers.home)?null:answers.home,profession,professionLabel:label('profession'),customProfession:profession==='custom'?label('profession').slice(0,100):'',background:bg,bio,goal,attributes,electiveSkills,trained:[...base,...electiveSkills],choices:steps.map(q=>({question:resolve(q.title,lang),answer:label(q.id)}))};
 }
+/* UI-only catalog helpers. Choices and character mechanics remain unchanged. */
+const shortNames={
+ race:pair('Heritage','Herencia'),home:pair('Homeland','Tierra natal'),family:pair('Family','Familia'),guardian:pair('Caregivers','Crianza'),childhood:pair('Childhood','Infancia'),talent:pair('Talent','Talento'),mentor:pair('Training','Formación'),event:pair('Turning point','Punto de inflexión'),profession:pair('Calling','Profesión'),ambition:pair('Ambition','Ambición')
+};
+const foldSearch=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase().trim();
+const CATALOG_PAGE_SIZE=6;
+function catalogPage(options,query,page,lang='en'){
+ const words=foldSearch(query).split(/\s+/).filter(Boolean);
+ const filtered=options.filter(o=>words.every(w=>foldSearch(resolve(o.label,lang)+' '+resolve(o.description,lang)).includes(w)));
+ const pages=Math.max(1,Math.ceil(filtered.length/CATALOG_PAGE_SIZE));
+ const current=Math.min(Math.max(0,Number.isInteger(page)?page:0),pages-1);
+ return {items:filtered.slice(current*CATALOG_PAGE_SIZE,(current+1)*CATALOG_PAGE_SIZE),total:filtered.length,pages,page:current};
+}
 function mount(root,ctx,state={answers:{},step:0}){
  const lang=ctx.lang==='es'?'es':'en', L=(a,b)=>lang==='es'?b:a;
  const a=state.answers;
  const elt=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
  const button=(label,callback,classes='')=>{const b=elt('button','ko-button '+classes,label);b.type='button';b.addEventListener('click',callback);return b};
+ const hasAnswer=q=>q.options.some(o=>o.id===a[q.id])&&(a[q.id]!=='custom'||!!String(a[q.id+'Text']||'').trim());
+ const answerLabel=q=>a[q.id]==='custom'?String(a[q.id+'Text']||'').trim():resolve(q.options.find(o=>o.id===a[q.id])?.label,lang);
+ const imageFor=o=>{
+  const src=o?.image;
+  if(!src||! /^(?:\/)?assets\/[a-z0-9_./-]+\.(?:webp|jpg|jpeg|png)$/i.test(src)||src.split('/').includes('..'))return null;
+  const img=elt('img','ko-art');img.src=src;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>{const parent=img.parentElement;img.remove();parent?.classList.remove('ko-has-art')};return img;
+ };
+ const go=(step,fromReview=false)=>{state.step=step;state.fromReview=fromReview;render(true)};
+ const reviewOrMissing=()=>{const all=questions(a,ctx);const missing=all.findIndex(q=>!hasAnswer(q));go(missing<0?all.length:missing,missing>=0)};
+ function answerList(steps,fromReview){
+  const list=elt('div','ko-answer-list');
+  steps.forEach((question,i)=>{
+   if(!hasAnswer(question))return;
+   const edit=button('',()=>{state.resumeStep=fromReview?null:state.step;go(i,fromReview)},'ko-answer');
+   const num=elt('span','ko-answer-number',String(i+1).padStart(2,'0'));
+   const copy=elt('span','ko-answer-copy');
+   copy.append(elt('small','',resolve(shortNames[question.id],lang)),elt('strong','',answerLabel(question)));
+   const action=elt('span','ko-answer-edit',L('Edit','Editar'));
+   edit.setAttribute('aria-label',L('Edit ','Editar ')+resolve(shortNames[question.id],lang)+': '+answerLabel(question));
+   edit.append(num,copy,action);list.append(edit);
+  });return list;
+ }
  function render(focus=false){
   root.replaceChildren();root.classList.add('ko-root');
-  const steps=questions(a,ctx),q=steps[state.step], shell=elt('div','ko-shell');root.append(shell);
-  const top=elt('div','ko-top');top.append(elt('span','ko-kicker',L('A life in the Isles','Una vida en las islas')),elt('span','ko-count',q?L('Chapter ','Capítulo ')+(state.step+1)+' / '+steps.length:L('Your story','Tu historia')));shell.append(top);
-  const progress=elt('progress','ko-progress');progress.max=steps.length;progress.value=q?state.step:steps.length;progress.setAttribute('aria-label',L('Creation progress','Progreso de creación'));shell.append(progress);
-  const title=elt('h2','ko-title',q?resolve(q.title,lang):L('The road that brought you here','El camino que te trajo hasta aquí'));title.tabIndex=-1;shell.append(title);
+  const steps=questions(a,ctx);
+  if(state.step>=steps.length&&steps.some(q=>!hasAnswer(q)))state.step=steps.findIndex(q=>!hasAnswer(q));
+  const q=steps[state.step], shell=elt('div','ko-shell');root.append(shell);
+  const head=elt('header','ko-head'), top=elt('div','ko-top'), label=elt('div','ko-stage');
+  label.append(elt('span','ko-kicker',q?resolve(shortNames[q.id],lang):L('Character ready','Personaje listo')),elt('span','ko-count',q?L('Question ','Pregunta ')+(state.step+1)+' / '+steps.length:L('10 / 10 answered','10 / 10 respuestas')));
+  top.append(label);
+  if(ctx.onManual)top.append(button(L('Manual / Import PDF','Manual / Importar PDF'),ctx.onManual,'ko-manual'));
+  head.append(top);
+  const progress=elt('div','ko-progress');progress.setAttribute('role','progressbar');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(steps.length));progress.setAttribute('aria-label',L('Questions answered','Preguntas respondidas'));
+  const countAnswers=()=>{progress.setAttribute('aria-valuenow',String(steps.filter(hasAnswer).length));[...progress.children].forEach((seg,i)=>{seg.classList.toggle('ko-complete',hasAnswer(steps[i]));seg.classList.toggle('ko-current',i===state.step)})};
+  for(const step of steps){const seg=elt('span','ko-segment');seg.setAttribute('aria-hidden','true');progress.append(seg)}
+  countAnswers();head.append(progress);shell.append(head);
+  const title=elt('h2','ko-title',q?resolve(q.title,lang):L('Your character','Tu personaje'));title.tabIndex=-1;shell.append(title);
   if(q){
    if(q.hint)shell.append(elt('p','ko-hint',resolve(q.hint,lang)));
-   const grid=elt('div','ko-options');grid.setAttribute('role','group');grid.setAttribute('aria-label',resolve(q.title,lang));
-   const search=q.options.length>12?elt('input','ko-search'):null;
-   if(search){search.type='search';search.placeholder=L('Search places or peoples…','Busca lugares o pueblos…');search.setAttribute('aria-label',search.placeholder);shell.append(search)}
-   const custom=elt('input','ko-search');custom.type='text';custom.maxLength=q.id==='ambition'?250:80;custom.placeholder=L('Write your own…','Escribe tu opción…');custom.setAttribute('aria-label',custom.placeholder);custom.value=a[q.id+'Text']||'';custom.hidden=a[q.id]!=='custom';
-   const controls=elt('div','ko-controls'), next=button(L('Continue','Continuar'),()=>{if(!q.options.some(o=>o.id===a[q.id])||a[q.id]==='custom'&&!custom.value.trim())return;state.step++;render(true)},'ko-primary');
-   const sync=()=>{next.disabled=!q.options.some(o=>o.id===a[q.id])||(a[q.id]==='custom'&&!custom.value.trim());custom.hidden=a[q.id]!=='custom'};
-   const cards=q.options.map(o=>{const name=resolve(o.label,lang),description=resolve(o.description,lang),card=button('',()=>{const prior=a[q.id];a[q.id]=o.id;if(prior!==o.id&&q.id==='family'&&a.family==='unknown'&&a.guardian==='parents')delete a.guardian;if(prior!==o.id&&q.id==='guardian'&&a.childhood==='orphanage'&&a.guardian!=='orphanage')delete a.childhood;for(const c of grid.children)c.setAttribute('aria-pressed',String(c.dataset.option===o.id));sync();if(o.id==='custom')custom.focus()},'ko-choice');card.dataset.option=o.id;card.setAttribute('aria-pressed',String(a[q.id]===o.id));
-     if(o.image&&/^(?:\/)?assets\/[a-z0-9_./-]+\.(?:webp|jpg|jpeg|png)$/i.test(o.image)&&!o.image.split('/').includes('..')){const img=elt('img','ko-art');img.src=o.image;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();card.append(img)}
-     const copy=elt('div','ko-copy');copy.append(elt('strong','',name));if(description)copy.append(elt('span','',description));card.append(copy);grid.append(card);return {card,hay:(name+' '+description).toLowerCase()}});
-   if(search)search.addEventListener('input',()=>{const value=search.value.toLowerCase().trim();for(const c of cards)c.card.hidden=!c.hay.includes(value)});
+   const previous=steps.filter((step,i)=>i!==state.step&&hasAnswer(step));
+   if(previous.length){
+    const overview=elt('details','ko-overview'),summary=elt('summary','',L('Your answers so far','Tus respuestas hasta ahora')+' · '+previous.length);
+    overview.append(summary,answerList(steps,false));shell.append(overview);
+   }
+   const catalog=q.id==='race'||q.id==='home';
+   const options=[...q.options];
+   if(catalog){
+    const priority=q.id==='race'?['humans','elves','half-elves','dwarves']:['goldwind'];
+    const rank=id=>priority.includes(id)?priority.indexOf(id):['unknown','custom'].includes(id)?200:100;
+    options.sort((x,y)=>rank(x.id)-rank(y.id)||resolve(x.label,lang).localeCompare(resolve(y.label,lang),lang));
+   }
+   const grid=elt('div','ko-options'+(catalog?' ko-catalog':''));grid.setAttribute('role','group');grid.setAttribute('aria-label',resolve(q.title,lang));
+   const search=catalog?elt('input','ko-search'):null;
+   const catalogBar=catalog?elt('div','ko-catalog-bar'):null;
+   let page=0;
+   if(catalog&&a[q.id]){const i=options.findIndex(o=>o.id===a[q.id]);page=Math.max(0,Math.floor(i/CATALOG_PAGE_SIZE))}
+   const customWrap=elt('div','ko-custom'),customLabel=elt('label','ko-field-label',L('Your own answer','Tu propia respuesta')),custom=elt('input','ko-search');
+   custom.type='text';custom.maxLength=q.id==='ambition'?250:80;custom.placeholder=L('Write your own…','Escribe tu opción…');custom.setAttribute('aria-label',customLabel.textContent);custom.value=a[q.id+'Text']||'';customLabel.append(custom);customWrap.append(customLabel);customWrap.hidden=a[q.id]!=='custom';
+   const dock=elt('div','ko-dock'), selection=elt('div','ko-selection');selection.setAttribute('aria-live','polite');
+   const controls=elt('div','ko-controls');
+   const back=button(L('← Back','← Atrás'),()=>{if(state.step>0)go(state.step-1,state.fromReview)},'ko-secondary');back.disabled=state.step===0;
+   const next=button((state.fromReview||Number.isInteger(state.resumeStep))?L('Save answer','Guardar respuesta'):state.step===steps.length-1?L('Review character','Ver personaje'):L('Continue →','Continuar →'),()=>{if(!hasAnswer(q))return;if(state.fromReview){reviewOrMissing();return}if(Number.isInteger(state.resumeStep)){const target=state.resumeStep;state.resumeStep=null;const missing=questions(a,ctx).findIndex((step,i)=>i<target&&!hasAnswer(step));go(missing<0?target:missing);return}go(state.step+1)},'ko-primary');
+   controls.append(back,next);dock.append(selection,controls);
+   const sync=()=>{
+    next.disabled=!hasAnswer(q);customWrap.hidden=a[q.id]!=='custom';countAnswers();
+    selection.textContent=hasAnswer(q)?answerLabel(q):L('Choose one answer','Elige una respuesta');
+    selection.classList.toggle('ko-picked',hasAnswer(q));
+    for(const c of grid.children)c.setAttribute('aria-pressed',String(c.dataset.option===a[q.id]));
+   };
+   const cards=options.map(o=>{
+    const name=resolve(o.label,lang),description=resolve(o.description,lang);
+    const card=button('',()=>{
+     const before=a[q.id];a[q.id]=o.id;
+     if(before!==o.id&&q.id==='family'&&a.family==='unknown'&&a.guardian==='parents')delete a.guardian;
+     if(before!==o.id&&q.id==='guardian'&&a.childhood==='orphanage'&&a.guardian!=='orphanage')delete a.childhood;
+     sync();if(o.id==='custom')custom.focus();
+    },'ko-choice');
+    card.dataset.option=o.id;card.setAttribute('aria-pressed',String(a[q.id]===o.id));
+    const img=imageFor(o);if(img){card.classList.add('ko-has-art');card.append(img)}
+    const copy=elt('div','ko-copy');copy.append(elt('strong','',name));if(description)copy.append(elt('span','',description));
+    const mark=elt('span','ko-choice-mark');mark.setAttribute('aria-hidden','true');
+    card.append(copy,mark);grid.append(card);return {card,option:o};
+   });
+   if(search){
+    search.type='search';search.placeholder=q.id==='race'?L('Search peoples…','Buscar pueblos…'):L('Search homelands…','Buscar tierras natales…');search.setAttribute('aria-label',search.placeholder);search.autocomplete='off';
+    const count=elt('span','ko-results');count.setAttribute('aria-live','polite');
+    const pager=elt('div','ko-pager');
+    const prev=button('‹',()=>{page--;showPage()},'ko-page'),forward=button('›',()=>{page++;showPage()},'ko-page');
+    prev.setAttribute('aria-label',L('Previous choices','Opciones anteriores'));forward.setAttribute('aria-label',L('More choices','Más opciones'));pager.append(prev,forward);catalogBar.append(search,count,pager);shell.append(catalogBar);
+    const empty=elt('div','ko-empty',L('No matches. Try another search.','No hay resultados. Prueba otra búsqueda.'));
+    empty.hidden=true;
+    function showPage(){
+     const result=catalogPage(options,search.value,page,lang);page=result.page;
+     const visible=new Set(result.items.map(o=>o.id));
+     for(const c of cards)c.card.hidden=!visible.has(c.option.id);
+     count.textContent=result.total?String(page*CATALOG_PAGE_SIZE+1)+'–'+String(Math.min((page+1)*CATALOG_PAGE_SIZE,result.total))+' / '+result.total:L('No results','Sin resultados');
+     prev.disabled=page===0;forward.disabled=page>=result.pages-1;empty.hidden=result.total!==0;
+    }
+    search.addEventListener('input',()=>{page=0;showPage()});
+    shell.append(customWrap,grid,empty);showPage();
+   }else shell.append(customWrap,grid);
    custom.addEventListener('input',()=>{a[q.id+'Text']=custom.value;sync()});
-   shell.append(grid,custom);if(state.step>0)controls.append(button(L('Back','Atrás'),()=>{state.step--;render(true)}));controls.append(next);shell.append(controls);sync();
+   shell.append(dock);sync();
   }else{
-   const result=derive(a,ctx), name=elt('input','ko-search');name.type='text';name.maxLength=60;name.value=a.name||'';name.placeholder=L('Character name (optional here)','Nombre del personaje (opcional aquí)');name.setAttribute('aria-label',name.placeholder);name.addEventListener('input',()=>{a.name=name.value});shell.append(name);
-   const sheet=elt('div','ko-sheet'), identity=elt('p','ko-identity',[result.race,result.home,result.professionLabel].filter(Boolean).join(' · '));sheet.append(identity,elt('h3','',L('Backstory','Historia personal')),elt('p','ko-bio',result.bio),elt('h3','',L('Ambition','Ambición')),elt('p','ko-bio',result.goal));
-   sheet.append(elt('h3','',L('Suggested attributes','Atributos sugeridos')));const stats=elt('div','ko-stats');for(const k of Object.keys(attrNames)){const cell=elt('div','ko-stat');cell.append(elt('span','',resolve(attrNames[k],lang)),elt('strong','',(result.attributes[k]>=0?'+':'')+result.attributes[k]));stats.append(cell)}sheet.append(stats,elt('h3','',L('Suggested proficiencies','Competencias sugeridas')));const chips=elt('div','ko-chips');for(const k of result.trained)chips.append(elt('span','',resolve(skillNames[k],lang)));sheet.append(chips);if(!ctx.onApply)sheet.append(elt('p','ko-hint',L('These suggestions use the Tales rules. Adapt them to your tabletop system.','Estas sugerencias usan las reglas de Tales. Adáptalas a tu sistema de mesa.')));shell.append(sheet);
-   const history=elt('details','ko-history');history.append(elt('summary','',L('Review your ten answers','Revisa tus diez respuestas')));result.choices.forEach((x,i)=>{const row=elt('div','ko-answer');row.append(elt('span','',x.question),button(x.answer,()=>{state.step=i;render(true)}));history.append(row)});shell.append(history);
-   const controls=elt('div','ko-controls');controls.append(button(L('Back','Atrás'),()=>{state.step--;render(true)}));
-   if(ctx.onApply)controls.append(button(L('Use this character · Review sheet','Usar este personaje · Revisar ficha'),()=>ctx.onApply(derive(a,ctx)),'ko-primary'));
-   else {const download=button(L('Download character','Descargar personaje'),()=>{const r=derive(a,ctx),content=[r.name||L('Kalvatar adventurer','Aventurero de Kalvatar'),r.race+' · '+r.home+' · '+r.professionLabel,r.bio,L('Ambition: ','Ambición: ')+r.goal,Object.keys(attrNames).map(k=>resolve(attrNames[k],lang)+': '+r.attributes[k]).join(' | '),r.trained.map(k=>resolve(skillNames[k],lang)).join(', '),...r.choices.map(x=>x.question+' — '+x.answer)].join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const link=elt('a');link.href=url;link.download='kalvatar-character.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)},'ko-primary');controls.append(download)}
-   shell.append(controls,button(L('Start a new story','Comenzar otra historia'),()=>{if(!confirm(L('Clear these answers and start again?','¿Borrar estas respuestas y volver a empezar?')))return;for(const k of Object.keys(a))delete a[k];state.step=0;render(true)},'ko-restart'));
+   const result=derive(a,ctx), sheet=elt('div','ko-sheet');
+   const hero=elt('section','ko-hero');
+   const homeArt=imageFor(steps[1].options.find(o=>o.id===a.home)),raceArt=imageFor(steps[0].options.find(o=>o.id===a.race));
+   const art=homeArt||raceArt;if(art){hero.classList.add('ko-has-art');hero.append(art)}
+   const heroCopy=elt('div','ko-hero-copy'),nameLabel=elt('label','ko-field-label',L('Character name','Nombre del personaje')),name=elt('input','ko-name');
+   name.type='text';name.maxLength=60;name.value=a.name||'';name.placeholder=L('Enter your name','Escribe tu nombre');name.addEventListener('input',()=>{a.name=name.value});nameLabel.append(name);heroCopy.append(nameLabel);
+   const identity=elt('dl','ko-identity');for(const [key,value] of [[L('People','Pueblo'),result.race],[L('Homeland','Tierra natal'),result.home],[L('Calling','Profesión'),result.professionLabel]]){const cell=elt('div','ko-identity-cell');cell.append(elt('dt','',key),elt('dd','',value));identity.append(cell)}
+   heroCopy.append(identity);hero.append(heroCopy);sheet.append(hero);
+   const columns=elt('div','ko-sheet-columns'),story=elt('section','ko-sheet-panel ko-story');
+   story.append(elt('h3','ko-section-title',L('Backstory','Historia personal')),elt('p','ko-bio',result.bio));
+   const ambition=elt('div','ko-ambition');ambition.append(elt('h3','ko-section-title',L('Ambition','Ambición')),elt('p','ko-goal',result.goal));story.append(ambition);
+   const mechanics=elt('section','ko-sheet-panel ko-mechanics');mechanics.append(elt('h3','ko-section-title',L('Suggested attributes','Atributos sugeridos')));
+   const stats=elt('div','ko-stats');
+   for(const k of Object.keys(attrNames)){
+    const cell=elt('div','ko-stat'),v=result.attributes[k],bar=elt('div','ko-stat-bar');bar.setAttribute('aria-hidden','true');
+    for(let i=-1;i<=3;i++){const seg=elt('i',i<=v?'ko-fill':'');bar.append(seg)}
+    cell.append(elt('span','ko-stat-label',resolve(attrNames[k],lang)),bar,elt('strong','',(v>=0?'+':'')+v));stats.append(cell)
+   }
+   mechanics.append(stats,elt('h3','ko-section-title ko-skills-title',L('Suggested proficiencies','Competencias sugeridas')));
+   const chips=elt('div','ko-chips');for(const k of result.trained){const chip=elt('span','',resolve(skillNames[k],lang));chips.append(chip)}mechanics.append(chips);
+   if(!ctx.onApply)mechanics.append(elt('p','ko-hint ko-rules-note',L('Tales rules; adapt these suggestions to your tabletop system.','Reglas de Tales; adapta estas sugerencias a tu sistema de mesa.')));
+   columns.append(story,mechanics);sheet.append(columns);shell.append(sheet);
+   const history=elt('details','ko-history');history.append(elt('summary','',L('Edit your ten answers','Edita tus diez respuestas')),answerList(steps,true));shell.append(history);
+   const dock=elt('div','ko-dock ko-final-dock'),controls=elt('div','ko-controls');
+   controls.append(button(L('← Back','← Atrás'),()=>go(steps.length-1),'ko-secondary'));
+   if(ctx.onApply)controls.append(button(L('Review & start','Revisar y comenzar'),()=>ctx.onApply(derive(a,ctx)),'ko-primary'));
+   else controls.append(button(L('Download character','Descargar personaje'),()=>{
+    const r=derive(a,ctx),content=[r.name||L('Kalvatar adventurer','Aventurero de Kalvatar'),r.race+' · '+r.home+' · '+r.professionLabel,r.bio,L('Ambition: ','Ambición: ')+r.goal,Object.keys(attrNames).map(k=>resolve(attrNames[k],lang)+': '+r.attributes[k]).join(' | '),r.trained.map(k=>resolve(skillNames[k],lang)).join(', '),...r.choices.map(x=>x.question+' — '+x.answer)].join('\n\n');
+    const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'})),link=elt('a');link.href=url;link.download='kalvatar-character.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   },'ko-primary'));
+   dock.append(button(L('Start over','Empezar de nuevo'),()=>{if(!confirm(L('Clear these answers and start again?','¿Borrar estas respuestas y volver a empezar?')))return;for(const k of Object.keys(a))delete a[k];state.resumeStep=null;go(0)},'ko-restart'),controls);shell.append(dock);
   }
-  if(ctx.onManual)shell.append(button(L('Create manually / Import PDF','Crear manualmente / Importar PDF'),ctx.onManual,'ko-manual'));
   if(focus){title.focus({preventScroll:true});root.scrollIntoView({block:'start',behavior:'instant'})}
  }
  render();return state;
 }
-globalThis.KalvatarOrigins=Object.freeze({mount,derive,questions});
+globalThis.KalvatarOrigins=Object.freeze({mount,derive,questions,catalogPage});
 })();

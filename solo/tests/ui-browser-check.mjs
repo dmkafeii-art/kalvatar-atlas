@@ -49,10 +49,33 @@ try{
  await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='Laboratorio del DM'"),'Spanish lab');await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='DM Testing Lab'"),'English lab');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await click('#home');await waitVisible('library');await click('#newGame');await waitVisible('creation');
  check(await ev("!document.querySelector('#originsQuiz').hidden && document.querySelector('#createForm').hidden && !!document.querySelector('#originsQuiz [data-option=humans]')"),'origins starts with playable race');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ check(await ev("document.querySelectorAll('#originsQuiz .ko-choice:not([hidden])').length===6 && document.documentElement.scrollWidth<=innerWidth+1 && getComputedStyle(document.querySelector('.ko-dock')).position==='sticky' && document.querySelector('.ko-primary').disabled"),'compact mobile catalog and persistent disabled continue');
+ await click('#originsQuiz .ko-pager button:last-child');
+ check(await ev("document.querySelector('.ko-results').textContent.startsWith('7–') && document.querySelectorAll('#originsQuiz .ko-choice:not([hidden])').length===6"),'catalog next page');
+ await ev("(()=>{const field=document.querySelector('#originsQuiz .ko-search');field.value='humans';field.dispatchEvent(new Event('input'));return true})()");
+ check(await ev("document.querySelector('#originsQuiz [data-option=humans]').hidden===false && document.querySelectorAll('#originsQuiz .ko-choice:not([hidden])').length<6"),'search narrows results');
+ await ev("(()=>{const field=document.querySelector('#originsQuiz .ko-search');field.value='zzzz-no-match';field.dispatchEvent(new Event('input'));return true})()");
+ check(await ev("!document.querySelector('.ko-empty').hidden && document.querySelector('.ko-primary').disabled"),'empty search state');
+ await ev("(()=>{const field=document.querySelector('#originsQuiz .ko-search');field.value='';field.dispatchEvent(new Event('input'));return true})()");
+ await click('#originsQuiz [data-option=humans]');
+ check(await ev("document.querySelector('.ko-selection').textContent.includes('Human') && !document.querySelector('.ko-primary').disabled && document.querySelector('.ko-progress').getAttribute('aria-valuenow')==='1'"),'selected race stays visible in action dock');
+ await click('#lang');
+ check(await ev("document.querySelector('#originsQuiz .ko-title').textContent.includes('pueblo') && document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('[data-option=humans]').getAttribute('aria-pressed')==='true'"),'Spanish mobile preserves selection');
+ await click('#lang');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
  for(const answer of ['humans','goldwind','trade','orphanage','orphanage','quick','artisan','journey','hunter','home']){
   await click('#originsQuiz [data-option='+answer+']');await click('#originsQuiz .ko-primary');
  }
  check(await ev("document.querySelector('.ko-bio').textContent.includes('Goldwind') && document.querySelectorAll('.ko-stat').length===6 && document.querySelectorAll('.ko-chips span').length===4"),'ten choices yield character preview');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('.ko-hero .ko-name') && document.querySelectorAll('.ko-stat-bar').length===6"),'mobile final dossier');
+ await click('.ko-history summary');await click('.ko-history .ko-answer:first-child');
+ check(await ev("document.querySelector('.ko-title').textContent.includes('roots')"),'edit any response from final sheet');
+ await click('#originsQuiz [data-option=elves]');await click('#originsQuiz .ko-primary');
+ check(await ev("document.querySelector('.ko-bio').textContent.includes('Elves') && document.querySelector('.ko-bio').textContent.includes('Goldwind')"),'single edited answer returns directly to review without losing answers');
+ await click('.ko-history summary');await click('.ko-history .ko-answer:first-child');await click('#originsQuiz [data-option=humans]');await click('#originsQuiz .ko-primary');
+ await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
  await click('#originsQuiz .ko-primary');
  check(await ev("!document.querySelector('#createForm').hidden && document.querySelector('#people').value==='humans' && document.querySelector('#background').value==='orphan' && document.querySelector('#bio').value.includes('Goldwind') && document.querySelectorAll('#createSkills input:checked').length===2 && !document.querySelector('#create').disabled"),'quiz applies valid editable RPG sheet');
  await click('#home');await waitVisible('library');await click('#newGame');await waitVisible('creation');
