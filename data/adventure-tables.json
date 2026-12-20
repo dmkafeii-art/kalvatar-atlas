@@ -21086,6 +21086,34 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Beck could talk a toll-keeper out of his own toll. Grolsh would know the man meant to ask for a bribe before he opened his mouth.",
+      "es": "Beck podría convencer a un peajero de que le perdone su propio peaje. Grolsh sabría que el hombre iba a pedir un soborno antes de que abriera la boca."
+     },
+     "teller": {
+      "en": "a Slatemouth innkeeper",
+      "es": "un posadero de Bocapizarra"
+     },
+     "entry": "beck",
+     "category": "folk",
+     "ref": "beck#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Ask Grolsh what he thinks and he’ll tell you. Ask him what he saw and he’ll ask you what it’s worth.",
+      "es": "Pregúntale a Grolsh qué piensa y te lo dice. Pregúntale qué vio y te pregunta cuánto vale."
+     },
+     "teller": {
+      "en": "a Slatemouth fence",
+      "es": "un perista de Bocapizarra"
+     },
+     "entry": "grolsh",
+     "category": "folk",
+     "ref": "grolsh#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "His lordship says the second pool is for a different color. The man who delivered the fish asked where the guests would place their wagers.",
       "es": "Su señoría dice que el segundo estanque es para otro color. El hombre que entregó el pez preguntó dónde iban a hacer sus apuestas los invitados."
      },
@@ -27804,7 +27832,7 @@
    "travel": 2
   },
   "southern-wilds": {
-   "rumors": 169,
+   "rumors": 171,
    "hooks": 73,
    "sea": 2,
    "contracts": 5,
