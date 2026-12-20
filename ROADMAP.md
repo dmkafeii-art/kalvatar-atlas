@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented in review branch — Nova (20 Dec):** owner-approved Story Origins quiz, race and life choices, editable bilingual character summary, deterministic balanced training and no paid AI. Branch `nova/atlas-origins-quiz`.
+
 - **Done (source) — Nova:** recalibrated Ranking points while preserving all Thirty positions; updated EN/ES rules, example, ordered totals and regression check. Public-data integrity review and cache updates; live CI/deployment pending.
 
 - **Done (source) — Nova:** Nell Brackwater's approved portrait and bilingual public character entry, with responsive assets and share pages. Full CI and deployment validation pending.
