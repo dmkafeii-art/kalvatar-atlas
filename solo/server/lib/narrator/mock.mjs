@@ -109,6 +109,10 @@ export function createMockNarrator() {
       }
       if(r.direction){const narration=ctx.language==='es'?'Se oyen pasos que se detienen cerca. Una voz desconocida pregunta por alguien que pueda ayudar; aún puedes decidir si prestar atención.':'Footsteps pause nearby. An unfamiliar voice asks for someone who can help; you can decide whether to pay attention.';return {proposal:{narration,speaker:null,choices:[],proposals:[{type:'event',text:narration}],summary:narration.slice(0,120)},usage:usageFor('narrate',ctx)};}
       let narration = r.authored || '', speech;
+      if(r.appraisalItem&&ctx.krystaAppraisal){
+        const raw=ctx.krystaAppraisal.comparables[0].text;
+        narration+=' '+(ctx.language==='es'?'Referencia del Atlas: '+raw+'. El precio de esta pieza depende de su tamaño, pureza y trabajo; el narrador de prueba no fija una estimación.':'Atlas reference: '+raw+'. This piece’s value depends on size, purity and craftsmanship; the offline mock does not calculate an estimate.');
+      }
       if(a?.kind==='talk'&&/^(?:talk|meet):/.test(a.id)&&npcId&&(/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(fold(ctx.input?.inCharacter).trim())||ctx.conversation.addressed?.greeting===true)){
         const greet=npcId==='canon:emma-lindholm'?(ctx.language==='es'?'Emma levanta la vista y sonríe. «¡Bien! Una cara nueva. ¿Qué te trae por Goldwind?»':'Emma looks up with a smile. “Well! A new face. What brings you to Goldwind?”'):
           npcId.startsWith('local:food:')?(ctx.language==='es'?'«¡Buenas! ¿Vienes con hambre o solo por conversación?»':'“Welcome! Hungry, or just here for a good chat?”'):

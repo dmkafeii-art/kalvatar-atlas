@@ -13,7 +13,7 @@ const krysta=s=>/\b(?:krysta|krystawrights?)\b/u.test(fold(s));
 const work=s=>/\b(?:job|work|employment|trabajo|empleo|jornal|chamba)\b/u.test(fold(s));
 const targetMatches=(g,value)=>g.kind==='krysta'?krysta(value):g.kind==='work'?work(value):match(g.target,value);
 const statusSet=new Set(['active','paused','completed','cancelled']);
-const milestones=new Set(['contact','conversation','arrival','item','quest','work']);
+const milestones=new Set(['contact','conversation','arrival','item','quest','work','examination']);
 const int=(n,max=1e7)=>Number.isInteger(n)&&n>=0&&n<=max;
 const str=(s,max)=>typeof s==='string'&&s.length>0&&s.length<=max;
 export function validateObjectives(state){
@@ -83,6 +83,7 @@ export function objectiveLead(world,state,offered){
  const g=activeObjective(state);if(!g)return null;
  const open=offered.filter(a=>a.available&&(g.attempts<STALL_AFTER||!g.tried.includes(a.id)));
  if(g.kind==='krysta'){
+  const examination=open.find(a=>a.id.startsWith('appraise:'));if(examination)return examination.id;
   const id=krystaLead(world,state)?.route;
   if(id&&open.some(a=>a.id===id))return id;
  }
@@ -103,7 +104,7 @@ export function objectiveEngaged(state,text,choiceId,lead,turn=state.history.tur
  const g=activeObjective(state);if(!g)return false;
  const t=fold(text);
  if(/\b(?:never mind|forget it|stop looking|not looking|no longer|ya no|olvidalo|no quiero|no estoy buscando)\b/u.test(t))return false;
- if(choiceId&&choiceId===lead)return true;
+ if(choiceId&&(choiceId===lead||g.kind==='krysta'&&/^(?:appraise|review-appraisal):/.test(choiceId)))return true;
  if(t&&targetMatches(g,t))return true;
  if(turn-g.lastAttempt<=3&&/^(?:[ *]*)(?:where (?:is|are|can|do|should)|who (?:can|should)|ask around|i ask (?:around|another)|where next|which way|donde (?:esta|estan|puedo|queda|debo)|a quien (?:pregunto|puedo)|pregunto (?:por ahi|a otro|a otra)|pido indicaciones)/u.test(t.replace(/^[¿¡]/u,'')))return true;
  // An optional route taken while actively pursuing counts as an attempt, never as a milestone by itself.
@@ -127,6 +128,7 @@ export function recordObjective(world,before,next,{selected,delta,engaged,turn,c
   const loc=delta.location,site=world.siteOf(loc.placeId,loc.siteId),name=site?.name||site?.label||world.entry(loc.placeId)?.title;
   if(name&&targetMatches(g,both(name)))push('arrival','arrival:'+loc.placeId+':'+(loc.siteId||'center'),prefix('Reached: ','Llegaste a: ',name));
  }
+ for(const it of delta.examined||[])if(g.kind==='krysta')push('examination','examined:'+it.id,prefix('Examined: ','Examinado: ',it.name));
  for(const it of delta.items||[])if(it.qty>0&&targetMatches(g,both(it.name)))push('item','item:'+it.id,prefix('Obtained: ','Conseguiste: ',it.name));
  for(const q of delta.quests||[])if(targetMatches(g,both(q.title))&&q.status!=='failed')push('quest','quest:'+q.id+':'+q.status+':'+q.stage,prefix('Quest advanced: ','Misión avanzó: ',q.title));
  if(g.kind==='work'&&selected?.kind==='work'&&delta.bits>0)push('work','work:'+selected.id,{en:'Completed paid work',es:'Completaste trabajo remunerado'});
