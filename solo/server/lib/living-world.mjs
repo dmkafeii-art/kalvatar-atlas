@@ -91,6 +91,7 @@ export function syncLiving(world,state,clock){
  return state;
 }
 const LOCAL_PORTRAYAL=Object.freeze({
+ 'local:goldwind-krysta-appraiser':pair('Professional and direct. This is the requested appraisal contact, not another referrer. Ask only for missing size, clarity, origin or registration evidence; distinguish provisional valuation from a sale and use public trade references. Never invent an authoritative item or price.','Profesional y directo. Es el contacto de tasación solicitado, no otro intermediario. Pregunta solo por tamaño, claridad, origen o registro que falten; distingue la tasación provisional de una venta y usa referencias comerciales públicas. No inventes artículos registrados ni precios.') ,
  'local:oswin':pair('Meticulous and earnest, prone to fussing over a tally; genuinely grateful for kindness. Dry little jokes about his work.','Meticuloso y sincero, tiende a preocuparse por sus cuentas; agradece la amabilidad. Humor seco sobre el trabajo.'),
  'local:nell':pair('Restless, candid and practical; curious about travelers and eager to exchange stories, but not gullible.','Inquieta, franca y práctica; siente curiosidad por los viajeros e intercambia historias, pero no es crédula.')
 });

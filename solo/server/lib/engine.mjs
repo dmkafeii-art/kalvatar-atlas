@@ -13,6 +13,7 @@ import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
 import { activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
+import { investigationTrail, krystaInquiry, activeKrystaInquiry, krystaLead, krystaAppraiserAction, meetKrystaAppraiser, KRYSTA_APPRAISER_ID } from './investigation.mjs';
 import { contactsHere, advanceContact, contactContext, contactPortrayal, restoreContacts, directContactSearch } from './contacts.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
@@ -711,11 +712,12 @@ export function createEngine({ world, scenarios = [] }) {
   }
   // Reserve two approaches whenever a present, known interlocutor exists,
   // without replacing quest beats, ordinary talk or the opportunity to leave.
-  function suggestedActions(open,preferred=[],focus=null){
+  function suggestedActions(open,preferred=[],focus=null,lead=null){
     const ordinary=open.filter(a=>a.kind!=='social'&&a.kind!=='drop');
     const social=open.filter(a=>a.kind==='social');
     const reserved=social.length?2:0, out=[];
     const add=(a,cap)=>{if(a&&out.length<cap&&!out.some(x=>x.id===a.id))out.push(a)};
+    if(lead)add(ordinary.find(a=>a.id===lead),5-reserved);
     for(const ch of preferred)add(ordinary.find(a=>a.id===ch.id),5-reserved);
     const focusExit=ordinary.find(a=>a.npc===focus&&['part','dismiss'].includes(a.kind));
     add(focusExit,5-reserved);
@@ -815,6 +817,7 @@ export function createEngine({ world, scenarios = [] }) {
         outcome: { text: null, effects: [{ type: 'move', placeId: loc.placeId, siteId: site.id }] } });
     }
     for(const a of livingActions(world,state,clockOf(state)))add(a);
+    const appraiser=krystaAppraiserAction(world,state,LIMITS.npcs);if(appraiser)add(appraiser);
     for(const a of contactsHere(state,world,LIMITS.npcs))add(a);
     // Draft short jobs, in the public wage ranges. A local ledger prevents rounding
     // one-Bit jobs into an unlimited hourly income. No named employer is invented.
@@ -1064,10 +1067,14 @@ export function createEngine({ world, scenarios = [] }) {
     const last = state.history.lastExchange;
     const lastExchange = !other&&last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
     const recentScene=state.history.recent.filter(t=>t.action!=='ooc').slice(-3);
-    const pacing=recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
+    const investigation=investigationTrail(state,input.inCharacter);
+    const activeLead=activeKrystaInquiry(state.history,input.inCharacter)?krystaLead(world,state):null;
+    const lead=activeLead&&offered.some(a=>a.available&&a.id===activeLead.route)?activeLead.route:null;
+    const pacing=investigation?.revisited?'possible_stall':recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
     return {
       input,
       ...(pacing?{pacing}:{}),
+      ...(investigation?{investigation}:{}),...(lead?{inquiryLead:lead}:{}),
       sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
       conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
@@ -1093,7 +1100,7 @@ export function createEngine({ world, scenarios = [] }) {
       quests,
       purse: state.purse.bits,
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
-      affordances: prioritized.slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
+      affordances: (lead?[...prioritized.filter(a=>a.id===lead),...prioritized.filter(a=>a.id!==lead)]:prioritized).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
@@ -1414,7 +1421,11 @@ export function createEngine({ world, scenarios = [] }) {
 
     let selected = null, narratorCheck = null;
     const direction=action.type==='direction';
-    const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text: direction?'':action.text || '', language: lang, priorityIds: sceneLoreIds(world,state,clockOf(state)), entryIds: [] });
+    const inquiryText=direction?'':splitPlayerInput(action.text||'').inCharacter;
+    const krystaTopic=activeKrystaInquiry(state.history,inquiryText)||action.choiceId==='look:krysta-appraiser'||action.choiceId==='talk:'+KRYSTA_APPRAISER_ID;
+    const topicIds=krystaTopic?['krystawrights','guilds-of-the-congress','krysta','price-list','mercantile-congress']:[];
+    const lookupText=krystaTopic?inquiryText+' Krystawrights Krysta appraisal':inquiryText;
+    const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,state,clockOf(state))], entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
     const oocOnly = action.type === 'free' && ctx.input.oocOnly;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
@@ -1473,7 +1484,9 @@ export function createEngine({ world, scenarios = [] }) {
         const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'Nothing was consumed. Specify one owned food, drink or ration.',es:'No consumiste nada. Indica una comida, bebida o ración que poseas.'},effects:[]}}):null;
         const homeAction=!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null;
         const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
-        if(requestedRest){
+        const appraiserRequest=!ctx.input.outOfCharacter.length&&krystaInquiry(state.history,ctx.input.inCharacter)&&ctx.inquiryLead==='look:krysta-appraiser'?offered.find(a=>a.available&&a.id===ctx.inquiryLead):null;
+        if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
+        else if(requestedRest){
           selected=offered.find(a=>a.id===requestedRest&&a.available)||{id:'look:room-rest-unavailable',kind:'look',minutes:0,label:{en:'Check your room reservation',es:'Comprueba tu reserva'},outcome:{text:{en:'Your remaining paid room time is too short for that rest. You have not slept, paid, or advanced time.',es:'El tiempo que te queda de cuarto pagado no alcanza para ese descanso. No has dormido, pagado ni avanzado el tiempo.'},effects:[]}};
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-paid-room-rest'};
         }else if(homeAction){selected=homeAction;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-personal-place'};}else if(sequence){
@@ -1719,6 +1732,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
+    if(selected?.id==='look:krysta-appraiser'&&!oocOnly&&!restoring)meetKrystaAppraiser(next);
     // A save-local food seller is an actual persistent, optional conversation partner, not new Atlas canon.
     if(selected?.id==='look:meal'){
       const loc=next.location, id=('local:food:'+loc.placeId+':'+(loc.siteId||'center')).slice(0,96);
@@ -1758,8 +1772,9 @@ export function createEngine({ world, scenarios = [] }) {
     else if(ctx.conversation.addressed && !oocOnly && JSON.stringify(state.location)===JSON.stringify(next.location) && npcsHere(next).some(n=>n.id===ctx.conversation.addressed.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.addressed.id;
     // Narrate the decided result.
     const after = affordances(next);
-    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text: direction?'':action.text || '', language: lang, priorityIds: sceneLoreIds(world,next,clockOf(next),selected), entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
+    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,next,clockOf(next),selected)], entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
     const narrateBase=contextFor(next, action, after, lore);
+    if(selected?.id==='look:krysta-appraiser')narrateBase.inquiryLead='talk:'+KRYSTA_APPRAISER_ID;
     // The market list stays in the interface; the narrator sees it in full only when the turn is about
     // buying, otherwise the four most relevant goods (ranked by the player's words) are enough for choices.
     const marketTurn=['buy','change'].includes(selected?.kind)||/^look:(?:market|quote)/.test(selected?.id||'');
@@ -1810,7 +1825,7 @@ export function createEngine({ world, scenarios = [] }) {
       Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
       delete nv.value.interlude;delete nv.value.aftermath;
     }
-    if(selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
+    if(selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
       const fact=narrateCtx.resolution.authored;
       Object.assign(nv.value,{narration:fact,speaker:null,speech:[],proposals:[],summary:fact.slice(0,200)});
       delete nv.value.interlude;delete nv.value.aftermath;
@@ -1884,7 +1899,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
-    const choices = suggestedActions(open,nv.value.choices,next.history.focus).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    const choices = suggestedActions(open,nv.value.choices,next.history.focus,narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     record.dice = dice.used;
     record.affordance = selected?.id || null;
@@ -1990,7 +2005,7 @@ export function createEngine({ world, scenarios = [] }) {
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
-      choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
+      choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus,activeKrystaInquiry(state.history)?krystaLead(world,state)?.route:null).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
       actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: previewCheck(state,a.check) } : {}) })),
     };
   }

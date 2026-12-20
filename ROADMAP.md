@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (19 Dec; full CI and deployment pending):** fix city inquiry loops, preserve explicit named-lore and recent referral context across districts, and provide an optional Goldwind Krystawright contact grounded in public Congress lore. No new canonical geography or item grants. Branch `nova/solo-investigation-progression`.
+
 - **Implemented — Nova (owner approved 19 Dec; rollout pending):** raise only the shared monthly live Solo AI ceiling from USD 20 to USD 30; retain the ledger, personal caps, model routing, mock default and kill switch. Branch `nova/solo-budget-thirty`.
 
 - **Implemented — Nova/Flare (owner approved 19 Dec):** test-merged Flare #98 (includes #89/#82) and #84 into v42, with private locations/companion regressions preserved; current-source combined CI pending before live integration. `nova/solo-flare-integration`.

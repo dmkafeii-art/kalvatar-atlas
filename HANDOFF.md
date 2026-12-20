@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 19 Dec — city inquiry progression (Nova)
+
+- Player reports a long multi-district cycle of vague referrals for an appraiser. Public Atlas: Krystawrights are under the Mercantile Congress; Guilds of the Congress confirms Goldwind and Everfall. No exact guildhall address is published. Added a bounded cross-district inquiry trail from recent committed arrivals and summaries, explicit named topic precedence over ambient lore, and a validated free look action in Goldwind's banking quarter that introduces a persistent save-local independent Krystawright contact. Available follow-up is direct conversation, not another referral. No permanent canonical NPC, invented valuation, inventory grant, sale, debit, save migration, additional model calls or budget change; importing/selling unique campaign possessions requires a separate authoritative item workflow. History stays server-private; tests use synthetic text only. Actual engine and mock narration passed focused EN/ES regressions plus prompt/route/refusal and syntax checks; full current-source CI and deployment pending. Branch `nova/solo-investigation-progression`.
+
 ## 19 Dec — Solo shared monthly AI budget (Nova)
 
 - Kafeii approved raising the existing shared live OpenAI monthly ceiling from USD 20 to USD 30. Only the generated live-profile cap changes; mock stays zero. All prior D1 spend and holds, user/owner monetary limits, minute protection, model routing, API credentials, kill switch and saves stay unchanged. No credit purchase or auto-reload. Local staging configuration (49 assertions) and four targeted actual-budget/D1-compatible SQLite assertions passed using the existing migrations. Full CI and live Worker rollout pending. Branch `nova/solo-budget-thirty`.
