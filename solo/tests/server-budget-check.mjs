@@ -214,6 +214,17 @@ ok(spent.s === usage.cost && spent.h === 0, 'budget spent equals measured cost; 
 const everything = JSON.stringify([off.body, last.body, refused.body, (await P.get(`/api/solo/saves/${sid}/export`)).body]) + JSON.stringify(svc.db.sql.prepare('SELECT * FROM solo_turns').all()) + JSON.stringify(svc.db.sql.prepare('SELECT * FROM solo_usage').all());
 ok(!everything.includes('sk-never-shown'), 'the API key appears in no response, turn record or usage row');
 
+// Local objective management stays available at the AI cutoff without bypassing paid admission.
+const localBefore=(await P.get(`/api/solo/saves/${sid}`)).body;
+const goalBody={turnId:rid('t'),expectedVersion:v,action:{type:'free',text:'Goal: Find the missing chart (private)'}};
+const goalResult=await P.post(`/api/solo/saves/${sid}/turns`,goalBody);
+ok(goalResult.status===200&&goalResult.body.view.objectives[0].title==='Find the missing chart (private)','local objective can be set at exhausted AI budget');
+ok(providerCalls===callsAtCutoff,'local goal never calls paid narrator');
+ok(JSON.stringify(goalResult.body.view.time)===JSON.stringify(localBefore.view.time)&&goalResult.body.view.purse.bits===localBefore.view.purse.bits,'local goal does not advance time or change currency');
+const replayGoal=await P.post(`/api/solo/saves/${sid}/turns`,goalBody);
+ok(replayGoal.status===200&&replayGoal.body.replayed&&replayGoal.body.view.objectives.length===1,'local objective command is idempotent');
+ok(svc.db.sql.prepare('SELECT COUNT(*) AS n FROM solo_usage').get().n===usage.n,'local objective writes no AI usage');
+
 // Mock telemetry: what live play would have cost, measured on a mock playthrough.
 const mock = makeService({ env: { SOLO_USER_TURNS_PER_MINUTE: '1000' } });
 const mu = signIn(mock.db, { email: 'mock@example.test' });

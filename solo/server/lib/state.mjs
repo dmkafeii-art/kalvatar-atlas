@@ -4,6 +4,7 @@
 import { createCharacter, normalizeNarrative, SKILLS } from '../../character.mjs';
 import { RULES_VERSION, ATTRIBUTES, DIFFICULTIES } from '../../rules.mjs';
 import { validatePersonalPlaces } from './personal-places.mjs';
+import { validateObjectives } from './objectives.mjs';
 import { validateContacts } from './contacts.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
@@ -142,6 +143,7 @@ export function validateState(state, world) {
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateContacts(state,world);
+  validateObjectives(state);
   validatePersonalPlaces(state,world);
   const companions = state.party?.companions;
   if (!Array.isArray(companions) || companions.length > LIMITS.companions || !companions.every(id => state.npcs[id]?.status === 'companion')) fail('party');

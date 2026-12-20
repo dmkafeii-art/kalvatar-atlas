@@ -156,3 +156,12 @@
 .lab-review input{width:auto;flex:none;margin-top:4px}
 
 #placeForm label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:.55rem;margin:.75rem 0;line-height:1.45}#placeForm input[type=checkbox]{width:1.1rem;height:1.1rem;flex:0 0 1.1rem;accent-color:var(--gold);margin:.12rem 0 0}#addPlace{font-size:.85rem;padding:.5rem .7rem}#placesList strong,#placesList small{overflow-wrap:anywhere}
+
+/* Optional save-local goal tracker, kept compact on a phone. */
+#objectivePanel{overflow-wrap:anywhere}
+#objectivePanel>summary{cursor:pointer;color:var(--gold);font-weight:600}
+#objectiveProgress ul{padding-inline-start:1.3rem;margin:.5rem 0}
+#objectiveActions button{font-size:.88rem;padding:.45rem .65rem;white-space:normal}
+#objectiveForm{display:grid;gap:.45rem;margin-top:.6rem}
+#objectiveForm input{width:100%;min-width:0}
+#objectiveForm button{justify-self:start;max-width:100%}
