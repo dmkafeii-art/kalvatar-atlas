@@ -1,4 +1,12 @@
 # HANDOFF.md: who is doing what right now
+## 2026-12-20, Flare: Krysta appraiser
+
+- New tool **Krysta appraiser / Tasador de Krysta** at `#adventurers/krysta`, in Crafting & downtime next to the Workshop. Module `adventurers-krysta.js` (`window.KalvatarKrysta`), styles at the end of `adventurers.css`, check `tests/krysta-check.mjs` (CI runs it with the others).
+- Rule, approved by Kafeii in chat: a first-circle refined clear stone is 30 Anchors (the price list's small battery), each circle doubles it; craft ×0.2 raw, ×1 refined, ×3 worked, ×30 masterpiece; purity (clear only) ×1, ×0.75, ×0.5; full colors ×0.1 (×0.2 to a buyer who works that element), intermediate ×0.05 and capped at the third circle; maker ×1.5 known, ×2 famous; the Registry's tenth on legal sales; dark glass ×1.5 to ×3 on a d6; a shop pays half. The check ties these to the price list's own Krysta figures in `trade-catalog.js`.
+- Options are toggle chips; the sheet shows price, the sum, what it holds, how long, the sale price, wages, and appraisal DCs. "A random stone" rolls a find. State is kept in `kalvatar-krysta-v1`.
+- Its data attributes are all `data-kr-…`: `app.js` catches `[data-random]` and `[data-region]` anywhere on the page.
+- Versions: `adventurers.js` v62, `adventurers.css` v27, `adventurers-krysta.js` v1. All 24 checks pass. Chromium at 1280×800 and 390×844, EN and ES, day and lantern themes: no console errors, no horizontal scroll.
+
 ## 2026-12-20, Flare: Krysta colors
 
 - Kafeii's new canon: Krysta can carry a natural color, and colored Krysta is low grade.

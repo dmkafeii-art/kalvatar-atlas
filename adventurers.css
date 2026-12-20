@@ -410,3 +410,18 @@ html.sb-open{overflow:hidden}
 .twist-collection :focus-visible,.twist-save-card:focus-visible,.twist-collection-button:focus-visible{outline:2px solid #b99a57;outline-offset:3px}
 #sq-save-status:not(:empty){padding:8px 0;font-weight:650}
 @media(max-width:480px){.twist-collection-button{width:100%;justify-content:center}.twist-capacity strong{flex:1 1 140px}.twist-bulk{padding:8px}}
+/* Krysta appraiser */
+.kr-group{margin:16px 0 0}
+.kr-group[hidden]{display:none}
+.adventurers .kr-group h3{font:11px/1.6 var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.kr-chips{display:flex;flex-wrap:wrap;gap:7px}
+.kr-chips .adv-chip{min-height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.kr-chips [aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kr-chips .adv-chip:disabled{opacity:.35;cursor:not-allowed}
+.kr-dot{width:12px;height:12px;border-radius:50%;background:var(--kr);border:1px solid rgba(0,0,0,.25);flex:none}
+.kr-dot.clear{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(176,214,222,.55));border-color:var(--muted)}
+.kr-group .adv-check[hidden],.kr-group .adv-hint[hidden]{display:none}
+.kr-group .adv-hint{margin:8px 0 0}
+.adventurers .kr-price{font:normal 34px/1.15 var(--serif);color:var(--ink);margin:8px 0 2px}
+.kr-sheet .adv-note .adv-copy{margin-left:6px;vertical-align:middle}
+#kr .pack-actions{margin-top:20px}
