@@ -269,6 +269,17 @@ function renderStory(text,ooc,turn){
   }else root.append(document.createTextNode(part.text));
  }
 }
+function renderWorldOpportunities(locked){
+ const root=$('worldOpportunityPanel'),all=view.worldOpportunities||[];
+ root.replaceChildren();root.hidden=!all.length;
+ if(!all.length)return;
+ root.append(el('h3',tr('Sucede cerca de ti','Happening nearby')));
+ for(const e of all){
+   const card=el('div',null,'opportunity-entry');
+   card.append(el('strong',loc(e.title)),el('p',loc(e.description)),el('p',tr('Disponible durante ','Available for ')+Math.floor(e.minutesLeft/60)+'h '+e.minutesLeft%60+' min · '+tr('tiempo del mundo','world time'),'muted'),choiceButton(loc(e.label),e.actionId,locked,'local-action'));
+   root.append(card);
+ }
+}
 function renderObjectives(locked){
  const all=view.objectives||[],active=all.find(g=>g.status==='active'),paused=all.find(g=>g.status==='paused'),g=active||paused||all[0];
  const root=$('objectiveProgress'),actions=$('objectiveActions');
@@ -339,7 +350,7 @@ function renderGame(){if(!view||!save)return;const v=view;const actual=v.languag
  const hs=$('heroSkills');hs.replaceChildren();for(const [key,skill] of Object.entries(SKILLS)){const b=skillBonus(c,key),row=el('div',null,'stat');row.append(el('span',loc(skill.label)+(b.proficiency?' ★':'')),el('strong',signed(b.modifier)));hs.append(row)}
  const npc=n=>{const row=line(loc(n?.name),loc(n?.role)+' · '+tr('Confianza ','Trust ')+(n?.relationship?.trust??0)+' · '+tr('Respeto ','Respect ')+(n?.relationship?.respect??0)+' · '+tr('Afecto ','Affection ')+(n?.relationship?.affection??0));if(n?.memory?.length){const d=el('details');d.append(el('summary',tr('Recuerdos','Memories')));for(const m of n.memory.slice(-5).reverse())d.append(el('p',m.text,'muted'));row.append(d)}return row};
  textList('party',(v.party?.companions||[]).map(id=>{const row=npc(v.npcs[id]),presence=v.companionPresence?.find(n=>n.id===id);if(presence)row.append(el('p',presence.present?tr('Contigo','With you'):tr('Espera afuera','Waiting outside'),'muted'));return row}));textList('npcs',Object.values(v.npcs||{}).map(npc));set('preferencesShortcut',tr('Session Zero','Session Zero'));$('preferencesShortcut').disabled=busy||!!pending||!!waitingRoll;$('savePreferences').disabled=busy||!!pending||!!waitingRoll;set('inventoryShortcut',tr('Inventario','Inventory')+' · '+(v.inventory||[]).reduce((n,i)=>n+i.qty,0));textList('inventory',(v.inventory||[]).map(i=>{const row=line(loc(i.name),'×'+i.qty);const drop=(v.actions||[]).find(a=>a.id==='drop:'+i.id&&a.available);if(drop)row.append(choiceButton(tr('Desechar uno','Discard one'),drop.id,locked,'discard-button'));return row}),tr('Tu bolsa está vacía.','Your pack is empty.'));textList('quests',Object.values(v.quests||{}).map(q=>line(loc(q.title),loc(statusLabels[q.status]||q.status))));textList('factions',Object.entries(v.factions||{}).map(([id,f])=>line(loc(catalog.factions.find(x=>x.id===id)?.name||id),signed(f.standing))));
- renderObjectives(locked||defeated||ended);renderConnections(locked||defeated);renderPlaces(locked||defeated);renderJournal();$('export').href='/api/solo/saves/'+save.id+'/export';$('journalExport').href=$('export').href;$('exportText').href=$('export').href+'?format=text';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
+ renderWorldOpportunities(locked||defeated||ended);renderObjectives(locked||defeated||ended);renderConnections(locked||defeated);renderPlaces(locked||defeated);renderJournal();$('export').href='/api/solo/saves/'+save.id+'/export';$('journalExport').href=$('export').href;$('exportText').href=$('export').href+'?format=text';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
 }
 const connectionKinds={friend:['Amistad','Friend'],family:['Familiar','Family'],mentor:['Mentor','Mentor'],rival:['Rival','Rival'],partner:['Vínculo romántico','Romantic connection'],other:['Otro vínculo','Other connection']};
 function resetConnectionForm(){editingContact=null;$('contactForm').hidden=true;$('contactName').value='';$('contactKind').value='other';$('contactRole').value='';$('contactNotes').value='';$('contactLead').value=''}
@@ -460,6 +471,7 @@ function journalCard(r,chronicle){
  if(q.action?.steps?.length){const steps=el('details');steps.append(el('summary',q.action.steps.length+' '+tr('acciones realizadas','actions completed')));const list=el('ol');for(const s of q.action.steps)list.append(el('li',loc(s.label)+(s.bits?' · '+signed(s.bits)+' '+tr('Olas','Bits'):'')));steps.append(list);card.append(steps)}
  const events=[];if(q.check)events.push(loc(SKILLS[q.check.skill]?.label||q.check.skill)+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?tr('Éxito','Success'):tr('Fallo','Failure')));
  if(q.delta?.bits&&!q.restored)events.push(tr('Bolsa: ','Purse: ')+signed(q.delta.bits)+' '+tr('Olas','Bits'));
+ for(const e of (q.delta?.director||[]))events.push(loc(e.title)+' · '+loc(({open:{en:'Available',es:'Disponible'},resolved:{en:'Resolved',es:'Resuelta'},expired:{en:'Expired',es:'Vencida'}})[e.status]));
  for(const it of (q.delta?.items||[]))events.push(signed(it.qty)+' '+loc(it.name));
  if(events.length)card.append(el('p',events.join(' · '),'journal-events'));
  return card;
