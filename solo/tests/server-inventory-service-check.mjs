@@ -48,10 +48,21 @@ const request={turnId:rid(),expectedVersion:ver,action:{type:'choice',choiceId:'
 const first=await local.post(path+'/turns',request);assert.equal(first.status,200);
 assert.equal(first.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
 assert.equal(first.body.turn.delta.bits,0);assert.equal(first.body.turn.delta.minutes,10);
+assert.equal(first.body.turn.delta.appraisalDocuments[0].id,crystal.id);
+const paper=first.body.view.inventory.find(i=>i.id===crystal.id).examination.writtenAppraisal;assert(paper);
+
 assert((await local.post(path+'/turns',request)).body.replayed);
 const repeat=await local.post(path+'/turns',{turnId:rid(),expectedVersion:first.body.version,action:{type:'free',text:'How much is my crystal worth? (It is about 75 thumb portions.)'}});
 assert.equal(repeat.status,200);assert.equal(repeat.body.turn.delta.minutes,0);assert.equal(repeat.body.turn.delta.bits,0);assert(!repeat.body.turn.delta.appraised);
 assert.equal(repeat.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
 const reread=await local.get(path);assert.equal(reread.body.view.inventory.find(i=>i.id===crystal.id).examination.appraisal.valueBits,80000);
+let paperVersion=repeat.body.version;
+for(let n=0;n<6;n++){
+ const delivery=await local.post(path+'/turns',{turnId:rid(),expectedVersion:paperVersion,action:{type:'free',text:'Please give me the written appraisal document.'}});
+ assert.equal(delivery.status,200);assert.equal(delivery.body.turn.delta.bits,0);assert.equal(delivery.body.turn.delta.minutes,0);assert(!delivery.body.turn.delta.appraisalDocuments);assert.deepEqual(delivery.body.view.inventory.find(i=>i.id===crystal.id).examination.writtenAppraisal,paper);
+ paperVersion=delivery.body.version;
+}
+assert.deepEqual((await local.get(path)).body.view.inventory.find(i=>i.id===crystal.id).examination.writtenAppraisal,paper);
+
 console.log('Appraisal API: live kill switch off, zero model calls, persistent canonical-price estimate, repeat and replay passed.');
 console.log('Inventory correction API: private owner, origin, version, consent, idempotency, journal, no quota, Retcon and currency validation passed.');
