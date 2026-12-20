@@ -170,7 +170,7 @@ window.Adventurers = (() => {
  }
 
  const toolGroups = [
-  ["✦", "Generators", "Generadores", [["names", "#adventurers/names", "Name generator", "Generador de nombres"], ["folk", "#adventurers/folk", "Folk generator", "Generador de PNJ"], ["side", "#adventurers/side-quests", "Side quests", "Misiones secundarias"], ["treasure", "#adventurers/treasure", "Treasure", "Tesoro"], ["sigil", "#adventurers/sigil", "Sigil", "Sello"], ["encounters", "#adventurers/encounters", "Encounters", "Encuentros"]]],
+  ["✦", "Generators", "Generadores", [["origins", "#adventurers/origins", "Character origins", "Orígenes del personaje"], ["names", "#adventurers/names", "Name generator", "Generador de nombres"], ["folk", "#adventurers/folk", "Folk generator", "Generador de PNJ"], ["side", "#adventurers/side-quests", "Side quests", "Misiones secundarias"], ["treasure", "#adventurers/treasure", "Treasure", "Tesoro"], ["sigil", "#adventurers/sigil", "Sigil", "Sello"], ["encounters", "#adventurers/encounters", "Encounters", "Encuentros"]]],
   ["⚓", "Voyages & ships", "Viajes y barcos", [["purse", "#adventurers/purse", "Ship’s purse", "Bolsa del barco"], ["travel", "#adventurers/travel", "Passages", "Travesías"], ["sea", "#adventurers/sea", "At sea", "En altamar"], ["trade", "#adventurers/trade", "Cargo and trade", "Carga y comercio"]]],
   ["◇", "Crafting & downtime", "Taller y tiempo libre", [["workshop", "#adventurers/workshop", "Workshop", "Taller"], ["krysta", "#adventurers/krysta", "Krysta appraiser", "Tasador de Krysta"], ["downtime", "#adventurers/downtime", "Downtime", "Tiempo libre"], ["tavern", "#adventurers/tavern", "Taverns", "Tabernas"], ["games", "#adventurers/games", "Tavern games", "Juegos de taberna"]]],
   ["▤", "People & reference", "Pueblos y referencias", [["traits", "#adventurers/traits", "Peoples and traits", "Pueblos y rasgos"], ["almanac", "#adventurers/almanac", "Almanac", "Almanaque"], ["hall", "#adventurers/hall", "The Reckoners’ Hall", "La Casa de los Tesoreros"], ["coinsday", "#adventurers/coinsday", "Coinsday Reading", "Lectura de Monedía"]]],
@@ -295,6 +295,17 @@ window.Adventurers = (() => {
   return `<option value="">${t('No tribe', 'Sin tribu')}</option><option value="any"${state.home === 'any' ? ' selected' : ''}>${t('Any tribe', 'Cualquier tribu')}</option>${groups}`;
  }
 
+ let originsState={answers:{},step:0};
+ function renderOrigins(){
+  frame('origins','<div id="adv-origins"></div>');
+  if(!window.KalvatarOrigins){$('#adv-origins').textContent=t('The character creator could not load. Refresh the page.','No se pudo cargar el creador. Recarga la página.');return}
+  const image=id=>canSee(id)?atlasById()[id]?.illustration?.thumb:null;
+  const description=(id,fallback)=>{const e=canSee(id)?atlasById()[id]:null;const value=e?.summary||e?.tagline||e?.description;return typeof value==='string'&&value.length<260?value:fallback};
+  const people=data.peoples.map(p=>({id:p.id,label:p.name,description:p.tagline||p.hint,image:image(p.id)}));
+  const homes=Object.entries(data.homelands).filter(([id,p])=>!p.entry||canSee(p.entry)).map(([id,p])=>({id,label:isEs()?esLine(p.name):p.name,description:description(p.entry,regionName(p.region)),image:image(p.entry)}));
+  for(const port of data.travel.ports.filter(p=>p.kind!=='hidden'&&canSee(p.id)))homes.unshift({id:port.id,label:titleOf(port.id)||port.name,description:description(port.id,t('Port · ','Puerto · ')+port.region),image:image(port.id),homeland:false});
+  window.KalvatarOrigins.mount($('#adv-origins'),{lang:isEs()?'es':'en',people,homes},originsState);
+ }
  function renderNames() {
   const peoples = data.peoples.map(p => [p.id, p.name]).sort((a, b) => a[1].replace(/^(The|Los|Las) /, '').localeCompare(b[1].replace(/^(The|Los|Las) /, '')));
   const regions = Object.entries(data.regions).map(([id, r]) => [id, isEs() ? esLine(r.name) : r.name]);
@@ -2889,7 +2900,7 @@ window.Adventurers = (() => {
       return [f(false),f(true)];
     };
     window.KalvatarFieldkit.render(parts[1],{h,t,frame,sel,data,linkTo,regionName,canSee,titleOf,goods:tradeIndex,regionPair,portPair,pricePair,ports:(enData?.travel||data.travel).ports});
-   } else if(parts[1] === 'krysta' && window.KalvatarKrysta) window.KalvatarKrysta.render({h,t,frame,titleOf,canSee}); else if(parts[1] === 'traits') renderTraits(parts[2]); else if(parts[1] === 'workshop') renderWorkshop(); else if(parts[1] === 'downtime') renderDowntime(); else if(parts[1] === 'side-quests') renderSide(); else if(parts[1] === 'treasure') renderTreasure(); else if(parts[1] === 'sigil') renderSigil(); else if(parts[1] === 'travel') renderTravel(); else if(parts[1] === 'sea') renderSea(); else if(parts[1] === 'hall') renderHall(); else if(parts[1] === 'wanted') renderWanted(); else if(parts[1] === 'coinsday') renderCoinsday(); else if(parts[1] === 'black-market') renderBlack(); else if(parts[1] === 'law') renderLaw(); else if(parts[1] === 'games') renderGames(); else if(parts[1] === 'almanac') renderAlmanac(); else if(parts[1] === 'trade') renderTrade(); else if(parts[1] === 'purse') renderPurse(); else if(parts[1] === 'folk') renderFolk(); else if(parts[1] === 'tavern') renderTavern(); else if(parts[1] === 'encounters') renderEncounters(); else if(parts[1] === 'names') renderNames(); else renderToolHub();
+   } else if(parts[1] === 'origins') renderOrigins(); else if(parts[1] === 'krysta' && window.KalvatarKrysta) window.KalvatarKrysta.render({h,t,frame,titleOf,canSee}); else if(parts[1] === 'traits') renderTraits(parts[2]); else if(parts[1] === 'workshop') renderWorkshop(); else if(parts[1] === 'downtime') renderDowntime(); else if(parts[1] === 'side-quests') renderSide(); else if(parts[1] === 'treasure') renderTreasure(); else if(parts[1] === 'sigil') renderSigil(); else if(parts[1] === 'travel') renderTravel(); else if(parts[1] === 'sea') renderSea(); else if(parts[1] === 'hall') renderHall(); else if(parts[1] === 'wanted') renderWanted(); else if(parts[1] === 'coinsday') renderCoinsday(); else if(parts[1] === 'black-market') renderBlack(); else if(parts[1] === 'law') renderLaw(); else if(parts[1] === 'games') renderGames(); else if(parts[1] === 'almanac') renderAlmanac(); else if(parts[1] === 'trade') renderTrade(); else if(parts[1] === 'purse') renderPurse(); else if(parts[1] === 'folk') renderFolk(); else if(parts[1] === 'tavern') renderTavern(); else if(parts[1] === 'encounters') renderEncounters(); else if(parts[1] === 'names') renderNames(); else renderToolHub();
   };
   if(data || failed) draw(); else {frame('hub', `<p class="adv-hint">${t('Loading…', 'Cargando…')}</p>`); load().then(draw);}
   return true;
