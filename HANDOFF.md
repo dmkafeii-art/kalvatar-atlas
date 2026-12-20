@@ -1,4 +1,12 @@
 # HANDOFF.md: who is doing what right now
+## 2026-12-20, Flare: NPC personality, Albion first
+
+- Kafeii approved a mold for NPC personality: a public **Personality / Personalidad** section with what anyone can see (temperament, how they speak, what draws them out, what people say), closed by a short list (voice, hands, humor, never, wins their respect, loses it). The inner side (motives, fears, who they are with the few they let in) goes behind the secrets wall, added to the entry's existing secret.
+- Done: `albion-tempest`, section placed before Rumors, five new secret paragraphs (EN and ES). Next, per Kafeii: the ten Platinum, the known captains, the Council.
+- Watch out: `tools/world-data/build.mjs` reads "tide" and "marea" as coin mentions, so "as plain as a tide table" landed in `data/economy.json`. The metaphor is now "a ship's log" / "una bitácora".
+- The secrets wall waits on the outside counter (abacus.jasoncameron.dev) before it shows anything; to test it offline, block that host.
+- Versions: `entries.json` v164, `pack2` 167 / v175, `app.js` v306, expedition data v28 / js v30 (adventure-table refs to Albion's rumors moved by one section). All 24 checks pass; Chromium 1280×800 and 390×844, EN and ES, secrets revealed in both languages.
+
 ## 2026-12-20, Flare: Krysta appraiser
 
 - New tool **Krysta appraiser / Tasador de Krysta** at `#adventurers/krysta`, in Crafting & downtime next to the Workshop. Module `adventurers-krysta.js` (`window.KalvatarKrysta`), styles at the end of `adventurers.css`, check `tests/krysta-check.mjs` (CI runs it with the others).
