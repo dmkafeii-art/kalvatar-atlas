@@ -14,6 +14,7 @@ import { validateInterpretation, validateNarration } from './narrator/contract.m
 import { splitPlayerInput } from './narrator/prompt.mjs';
 import { activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
 import { investigationTrail, krystaInquiry, activeKrystaInquiry, krystaLead, krystaAppraiserAction, meetKrystaAppraiser, KRYSTA_APPRAISER_ID } from './investigation.mjs';
+import { activeObjective, objectiveCommand, applyObjectiveCommand, autoObjective, objectiveLead, objectiveEngaged, objectiveContext, recordObjective } from './objectives.mjs';
 import { contactsHere, advanceContact, contactContext, contactPortrayal, restoreContacts, directContactSearch } from './contacts.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
@@ -1068,13 +1069,17 @@ export function createEngine({ world, scenarios = [] }) {
     const lastExchange = !other&&last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
     const recentScene=state.history.recent.filter(t=>t.action!=='ooc').slice(-3);
     const investigation=investigationTrail(state,input.inCharacter);
-    const activeLead=activeKrystaInquiry(state.history,input.inCharacter)?krystaLead(world,state):null;
-    const lead=activeLead&&offered.some(a=>a.available&&a.id===activeLead.route)?activeLead.route:null;
-    const pacing=investigation?.revisited?'possible_stall':recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
+    const goalLead=objectiveLead(world,state,offered);
+    const engaged=action.type!=='direction'&&!input.oocOnly&&objectiveEngaged(state,input.inCharacter,action.choiceId,goalLead);
+    const legacyKrysta=!(state.objectives||[]).length&&activeKrystaInquiry(state.history,input.inCharacter);
+    const activeLead=(legacyKrysta||activeObjective(state)?.kind!=='krysta'&&krystaInquiry(state.history,input.inCharacter))?krystaLead(world,state):null;
+    const lead=(activeLead&&offered.some(a=>a.available&&a.id===activeLead.route)?activeLead.route:null)||(engaged?goalLead:null);
+    const objective=objectiveContext(state,engaged,lead);
+    const pacing=objective?.stalled||investigation?.revisited?'possible_stall':recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
     return {
       input,
       ...(pacing?{pacing}:{}),
-      ...(investigation?{investigation}:{}),...(lead?{inquiryLead:lead}:{}),
+      ...(investigation?{investigation}:{}),...(lead?{inquiryLead:lead}:{}),...(objective?{objective}:{}),
       sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
       conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
@@ -1421,12 +1426,18 @@ export function createEngine({ world, scenarios = [] }) {
 
     let selected = null, narratorCheck = null;
     const direction=action.type==='direction';
-    const inquiryText=direction?'':splitPlayerInput(action.text||'').inCharacter;
-    const krystaTopic=activeKrystaInquiry(state.history,inquiryText)||action.choiceId==='look:krysta-appraiser'||action.choiceId==='talk:'+KRYSTA_APPRAISER_ID;
+    const split=splitPlayerInput(action.text||'');
+    const goalCommand=state.status==='active'&&action.type==='free'?objectiveCommand(action.text):null;
+    const inquiryText=direction||goalCommand?'':split.inCharacter;
+    if(state.status==='active'&&action.type==='free'&&!goalCommand&&!split.outOfCharacter.length)autoObjective(state,inquiryText,turn);
+    const initialLead=objectiveLead(world,state,offered);
+    const pursuing=!goalCommand&&!direction&&!split.oocOnly&&objectiveEngaged(state,inquiryText,action.choiceId,initialLead,turn);
+    const krystaTopic=(!(state.objectives||[]).length&&activeKrystaInquiry(state.history,inquiryText))||krystaInquiry(state.history,inquiryText)||pursuing&&activeObjective(state)?.kind==='krysta'||action.choiceId==='look:krysta-appraiser'||action.choiceId==='talk:'+KRYSTA_APPRAISER_ID;
     const topicIds=krystaTopic?['krystawrights','guilds-of-the-congress','krysta','price-list','mercantile-congress']:[];
-    const lookupText=krystaTopic?inquiryText+' Krystawrights Krysta appraisal':inquiryText;
+    const lookupText=krystaTopic?inquiryText+' Krystawrights Krysta appraisal':pursuing?inquiryText+' '+activeObjective(state).target:inquiryText;
     const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,state,clockOf(state))], entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
+    if(goalCommand)ctx.input={inCharacter:'',outOfCharacter:[action.text],oocOnly:true};
     const oocOnly = action.type === 'free' && ctx.input.oocOnly;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
@@ -1722,7 +1733,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const notes = [...(selected?.routinePlan?.notes||[])];
     // Explicit table-talk corrections can redirect the conversation, never move or meet anyone.
-    if (oocOnly) {
+    if (oocOnly && !goalCommand) {
       const fold = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       const correction = fold(ctx.input.outOfCharacter.join(' ')).match(/(?:me referia a|me refiero a|hablaba con|le hablaba a|i meant|i was talking to|i am talking to|i'm talking to)\s+([^.!?,;]+)/);
       if (correction) {
@@ -1770,10 +1781,23 @@ export function createEngine({ world, scenarios = [] }) {
     else if(selected?.npc&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     else if(ctx.conversation.visit&&selected&&npcsHere(next).some(n=>n.id===ctx.conversation.visit.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.visit.id;
     else if(ctx.conversation.addressed && !oocOnly && JSON.stringify(state.location)===JSON.stringify(next.location) && npcsHere(next).some(n=>n.id===ctx.conversation.addressed.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.addressed.id;
+    // Record only decided engine changes, not NPC promises or prose.
+    const goalMessage=goalCommand?applyObjectiveCommand(next,goalCommand,turn):null;
+    if(!restoring&&!oocOnly&&!direction){
+      const relevant=pursuing||objectiveEngaged(state,inquiryText,selected?.id,initialLead,turn);
+      recordObjective(world,state,next,{selected,delta:summarizeDelta(state,next),engaged:relevant,turn,check});
+    }
     // Narrate the decided result.
     const after = affordances(next);
     const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,next,clockOf(next),selected)], entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
     const narrateBase=contextFor(next, action, after, lore);
+    if(goalCommand)narrateBase.input=ctx.input;
+    if(pursuing&&!oocOnly&&activeObjective(next)){
+      const lead=objectiveLead(world,next,after);
+      narrateBase.objective=objectiveContext(next,true,lead);
+      if(narrateBase.objective.stalled)narrateBase.pacing='possible_stall';
+      if(lead){narrateBase.inquiryLead=lead;narrateBase.affordances.sort((a,b)=>Number(b.id===lead)-Number(a.id===lead));}
+    }
     if(selected?.id==='look:krysta-appraiser')narrateBase.inquiryLead='talk:'+KRYSTA_APPRAISER_ID;
     // The market list stays in the interface; the narrator sees it in full only when the turn is about
     // buying, otherwise the four most relevant goods (ranked by the player's words) are enough for choices.
@@ -1806,8 +1830,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&ctx.journalRecall?.length&&narrateCtx.conversation.focus){
       narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.npc===narrateCtx.conversation.focus.id);
     }
-    const told = blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
-    if(!blockedCheck)record.calls.push(told.usage);
+    const told = goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
+    if(!blockedCheck&&!goalMessage)record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
@@ -1899,7 +1923,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
-    const choices = suggestedActions(open,nv.value.choices,next.history.focus,narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    const choices = suggestedActions(open,nv.value.choices,next.history.focus,objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     record.dice = dice.used;
     record.affordance = selected?.id || null;
@@ -2005,7 +2029,7 @@ export function createEngine({ world, scenarios = [] }) {
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
-      choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus,activeKrystaInquiry(state.history)?krystaLead(world,state)?.route:null).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
+      choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus,objectiveLead(world,state,offered)||(!(state.objectives||[]).length&&activeKrystaInquiry(state.history)?krystaLead(world,state)?.route:null)).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
       actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: previewCheck(state,a.check) } : {}) })),
     };
   }

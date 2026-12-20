@@ -14,6 +14,7 @@
 //   POST   /api/solo/saves/:id/turns         { turnId, expectedVersion, action: { type: 'choice', choiceId } | { type: 'free', text } }
 import { createCharacter, normalizeNarrative } from '../../character.mjs';
 import { TurnError } from './engine.mjs';
+import { objectiveCommand } from './objectives.mjs';
 import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
 import { validateState, migrateState, newSecret } from './state.mjs';
@@ -592,9 +593,12 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }
     const release = () => stmt('UPDATE solo_saves SET lease_token = NULL, lease_until = NULL WHERE id = ? AND lease_token = ?', id, lease).run();
 
+    // Objective bookkeeping is private, local and zero-model. Keep the same lease, version,
+    // idempotency and minute guard; refuse any unexpected model call on this path.
+    const localObjective=save.state.status==='active'&&action.type==='free'&&Boolean(objectiveCommand(action.text));
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null, turnNarrator=narrator;
-    if (narrator.live) {
+    if (narrator.live && !localObjective) {
       const reserveFor=n=>budget.reserve({userId:user.userId,saveId:id,turnId:body.turnId,amountMicro:Math.max(1,worstCaseTurn(pricing,action.type==='roll'?'choice':action.type,n.plan).micro)});
       reservation = await reserveFor(turnNarrator);
       // If an expensive model's retry allowance does not fit, a single-attempt turn can still run.
@@ -609,8 +613,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const usages = [];
     const tracked = {
       id: narrator.id, live: narrator.live,
-      interpret: async ctx => { try { const r = await turnNarrator.interpret(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
-      narrate: async ctx => { try { const r = await turnNarrator.narrate(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      interpret: async ctx => { if(localObjective)throw new TurnError('objective_model_call','Objective bookkeeping must not call a model',409); try { const r = await turnNarrator.interpret(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      narrate: async ctx => { if(localObjective)throw new TurnError('objective_model_call','Objective bookkeeping must not call a model',409); try { const r = await turnNarrator.narrate(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
     };
     const finish = async outcome => {
       const actual = usages.reduce((t, u) => t + (u.costMicro || 0), 0);

@@ -167,7 +167,17 @@ try{
  check(await ev("document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you')"),'private interior survives reload');
  await click('#placesShortcut');await action('home:leave:local:place:1');
  check(await ev("!document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you') && document.documentElement.scrollWidth<=innerWidth+1"),'exit restores district and party; mobile fits');
+ await click('#objectivePanel summary');await ev("document.querySelector('#objectiveText').value='Find the missing chart';true");
+ await click('#objectiveSet');await waitIdle();
+ check(await ev("document.querySelector('#objectiveSummary').textContent.includes('Find the missing chart')"),'player objective tracked from mobile panel');
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'objective panel fits mobile');
+ await click('#objectiveActions button:first-child');await waitIdle();
+ check(await ev("document.querySelector('#objectiveProgress').textContent.includes('Paused')"),'objective paused');
+ await click('#objectiveActions button:first-child');await waitIdle();
+ check(await ev("document.querySelector('#objectiveSummary').textContent.includes('Find the missing chart')"),'objective resumed');
  await click('#lang');await until(()=>ev("document.documentElement.lang==='es' && !document.querySelector('#lang').disabled"),'companion UI Spanish');
+ check(await ev("document.querySelector('#objectiveSummary').textContent.startsWith('Objetivo:')"),'objective UI localized');
+
  check(await ev("document.querySelector('#party').textContent.includes('Contigo') && document.documentElement.scrollWidth<=innerWidth+1"),'companion status localized and fits mobile');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
  check(errors.length===0,'no JS exceptions: '+errors.join('; '));console.log(assertions+' browser assertions passed');
