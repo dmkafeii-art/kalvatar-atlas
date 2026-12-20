@@ -1,4 +1,13 @@
 # HANDOFF.md: who is doing what right now
+## 2026-12-20, Flare: Krysta colors
+
+- Kafeii's new canon: Krysta can carry a natural color, and colored Krysta is low grade.
+  - Added the section "Stones that carry a color" / "Las piedras de color" to `krysta`, plus one line in "In the islands" and two facts. EN and ES match.
+  - Kafeii's rules: pure colors limit the stone to their magic and lift a matching working one circle (a Third Circle Fireball in red comes out as Fourth). Intermediate colors only limit; they splinter easily, only small pieces (Second or Third Circle) come out whole, and a masterpiece almost never. Only clear stone is robust; pure colors are only slightly less brittle than intermediates.
+  - Naming: "pure" already means clear stone, so Kafeii's pure colors are called **full colors / colores plenos** (red, yellow, blue) in the Atlas.
+  - Proposed by Flare and approved by Kafeii: the color table (red fire; yellow lightning, thunder, light; blue water, ice, cold; orange fire and fury; green life and venom; violet mind and sleep), the colorless magics only clear stone holds (force, protection, divination, necromancy), and a matching working making the whole stone glow.
+- Not done yet: the trade catalogue and the crafting calculators have no colored Krysta.
+- Versions: `entries.json` v163, `pack2` 166 / v174, `app.js` v305, expedition data v27 / js v29 (only the adventure-table refs to Krysta's rumors moved). Share pages unchanged. All Atlas checks pass (migration check on Node 24). Chromium at 1280×800 and 390×844, EN and ES: no console errors, no horizontal scroll.
 ## 2026-12-19, Nova: Seraphine gallery curation
 
 - At Kafeii’s request, removed four repetitive gallery records (opulence, burgundy, emerald, crimson rose), retaining the official Emerald Gaze close-up, over-the-shoulder Crimson Candlelight, wider Lanternlight and Rosewater bath. Unlisted art files remain in the repository for possible future use; nothing was regenerated or deleted.
