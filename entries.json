@@ -44513,7 +44513,7 @@
     "paragraphs": [
      "She serves House Alastor as an emissary. The name she travels under tells you whose interests she represents. Her command of necromancy is her own.",
      "In Monumak, Agari’s visit to Hadros Kelloran’s masquerade put the Rose House’s emissary in the company of his guests. Beck and Grolsh accompanied her as her personal escort, giving the visit the visible form of a noble delegation.",
-     "Agari is a tiefling, a servant-emissary of House Alastor and not of its blood, and Hyacinth Alastor’s closest friend: the one person with whom Hyacinth puts the performance down. She travels with two bodyguards, Beck and Grolsh, who say less than she does.",
+     "Agari is a tiefling, a servant-emissary of House Alastor and not of its blood, and Hyacinth Alastor’s closest friend: the one person with whom Hyacinth puts the performance down. She travels with two mercenary bodyguards, Beck and Grolsh, who say less than she does.",
      "In Slatemouth she and her companions met Veyren Quill, who took particular pleasure in teasing the envoy."
     ]
    }
@@ -44815,9 +44815,18 @@
   "title": "Beck",
   "category": "folk",
   "region": "Southern Wilds",
-  "subtitle": "Bodyguard to Agari",
-  "summary": "Beck travels with Agari on House Alastor’s southern business.",
+  "subtitle": "Mercenary cleric, and the face of a pair",
+  "summary": "A mercenary cleric and the face of the pair he works with: handsome, well-spoken, courteous, well-read and very good at his work. He and Grolsh travel together, and served as Agari’s escort on House Alastor’s southern business.",
   "sections": [
+   {
+    "title": "The face of the pair",
+    "paragraphs": [
+     "Beck and Grolsh are mercenaries who travel and work together, and both of them are very good at what they do.",
+     "Beck is the one who talks. He is handsome, courteous and well-read, a cleric with a scholar’s education and a good speaker’s timing, and he is the one a client remembers meeting. He knows which fork to use at a lord’s table and which prayer to say over a stranger’s grave, and he means both.",
+     "It is easy to take him for the soft half of the pair. The people who do are usually talking to him while Grolsh watches them.",
+     "They are both clever, and they fit together like a key and its lock: Beck opens the door, and Grolsh notices who is waiting behind it."
+    ]
+   },
    {
     "title": "In the southern islands",
     "paragraphs": [
@@ -44825,16 +44834,30 @@
      "Beck’s presence at the masquerade shows how close the duties of an escort can run to a noble house’s public business. He and Grolsh were there in Agari’s service while she attended as the emissary of House Alastor.",
      "Agari travels with two bodyguards, Beck and Grolsh, who say less than she does."
     ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Beck could talk a toll-keeper out of his own toll. Grolsh would know the man meant to ask for a bribe before he opened his mouth.” (a Slatemouth innkeeper)"
+    ]
    }
   ],
   "facts": [
    [
-    "Serves",
-    "Agari of House Alastor, as her escort"
+    "Trade",
+    "Mercenary"
    ],
    [
-    "Alongside",
+    "Calling",
+    "Cleric"
+   ],
+   [
+    "Travels with",
     "Grolsh"
+   ],
+   [
+    "Serves",
+    "Agari of House Alastor, as her escort"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -44850,9 +44873,18 @@
   "title": "Grolsh",
   "category": "folk",
   "region": "Southern Wilds",
-  "subtitle": "Bodyguard to Agari",
-  "summary": "Grolsh is one of the two guards charged with Agari’s safety.",
+  "subtitle": "Mercenary, and the eyes of a pair",
+  "summary": "A mercenary fighter with a rogue’s habits and the sharper-eyed half of the pair he works with: cunning, watchful, very hard to lie to, and rarely pleasant about any of it. He and Beck travel together, and served as Agari’s escort on House Alastor’s southern business.",
   "sections": [
+   {
+    "title": "The one who watches",
+    "paragraphs": [
+     "Grolsh fights like a soldier and thinks like a thief, though he would tell you the soldier does the work. He is cunning and never off his guard, and almost nothing that happens in a room gets past him: the hand that drifts toward a purse, the guard who has moved two steps from his post, the smile that arrives a beat too late. Lying to him is a waste of a good lie.",
+     "What he does with what he sees is another matter. If it does not touch him, or Beck, or the job in hand, he keeps it to himself and lets it happen.",
+     "He is sarcastic, cynical and smug, and an outright bastard when it suits him, which is often. He also has his moments, and would deny them if anyone were rude enough to mention one. He is handsome in the rough, weathered way of a man who has never once tried to be.",
+     "They are both clever, and they fit together like a key and its lock: Beck opens the door, and Grolsh notices who is waiting behind it."
+    ]
+   },
    {
     "title": "In the southern islands",
     "paragraphs": [
@@ -44860,16 +44892,30 @@
      "Traveling with Agari to Monumak put Grolsh’s duties alongside the Rose House’s dealings on the island. At the masquerade he and Beck remained her personal escort in a gathering hosted by the man who claimed its crown.",
      "Agari travels with two bodyguards, Beck and Grolsh, who say less than she does."
     ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Ask Grolsh what he thinks and he’ll tell you. Ask him what he saw and he’ll ask you what it’s worth.” (a Slatemouth fence)"
+    ]
    }
   ],
   "facts": [
    [
-    "Serves",
-    "Agari of House Alastor, as her escort"
+    "Trade",
+    "Mercenary"
    ],
    [
-    "Alongside",
+    "Fights as",
+    "A fighter, with a rogue’s habits"
+   ],
+   [
+    "Travels with",
     "Beck"
+   ],
+   [
+    "Serves",
+    "Agari of House Alastor, as her escort"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",

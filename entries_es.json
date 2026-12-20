@@ -33957,7 +33957,7 @@
     "title": "En las islas del sur",
     "paragraphs": [
      "Agari representa los intereses de la Casa Alastor como emisaria y practica la nigromancia por cuenta propia. En Monumak asistió a la mascarada de Hadros Kelloran con Beck y Grolsh como escolta personal, de modo que su visita tuvo la forma visible de una delegación noble.",
-     "Agari es tiflin, sirvienta y emisaria de la Casa Alastor y no de su sangre, y la mejor amiga de Hyacinth Alastor: la única persona con la que Hyacinth deja la actuación a un lado. Viaja con dos guardaespaldas, Beck y Grolsh, que hablan menos que ella.",
+     "Agari es tiflin, sirvienta y emisaria de la Casa Alastor y no de su sangre, y la mejor amiga de Hyacinth Alastor: la única persona con la que Hyacinth deja la actuación a un lado. Viaja con dos guardaespaldas mercenarios, Beck y Grolsh, que hablan menos que ella.",
      "En [[Bocapizarra|Slatemouth]] ella y sus compañeros conocieron a Veyren Quill, que disfrutó especialmente de burlarse de la enviada."
     ]
    }
@@ -34067,49 +34067,95 @@
  },
  "beck": {
   "title": "Beck",
-  "subtitle": "Guardaespaldas de Agari",
-  "summary": "Beck acompaña a Agari en los asuntos de la Casa Alastor en el sur.",
+  "subtitle": "Clérigo mercenario, y la cara de un dúo",
+  "summary": "Un clérigo mercenario y la cara del dúo con el que trabaja: apuesto, elocuente, educado, estudiado y muy bueno en lo suyo. Él y Grolsh viajan juntos, y fueron la escolta de Agari en los asuntos de la Casa Alastor en el sur.",
   "sections": [
+   {
+    "title": "La cara del dúo",
+    "paragraphs": [
+     "Beck y Grolsh son mercenarios que viajan y trabajan juntos, y los dos son muy buenos en lo que hacen.",
+     "Beck es el que habla. Es apuesto, cortés y leído, un clérigo con educación de erudito y el sentido del tiempo de un buen orador, y es a quien el cliente recuerda haber conocido. Sabe qué tenedor usar en la mesa de un lord y qué oración decir sobre la tumba de un desconocido, y en las dos cosas va en serio.",
+     "Es fácil tomarlo por la mitad blanda del dúo. Los que lo hacen suelen estar hablando con él mientras Grolsh los mira.",
+     "Los dos son listos, y encajan como una llave en su cerradura: Beck abre la puerta, y Grolsh se fija en quién está esperando detrás."
+    ]
+   },
    {
     "title": "En las islas del sur",
     "paragraphs": [
      "Beck comparte con Grolsh la escolta personal de Agari. En la mascarada de Hadros Kelloran, su labor de guardia estuvo ligada a un acto público de la casa: acompañaba a Agari mientras ella asistía como emisaria de los Alastor.",
      "Agari viaja con dos guardaespaldas, Beck y Grolsh, que hablan menos que ella."
     ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Beck podría convencer a un peajero de que le perdone su propio peaje. Grolsh sabría que el hombre iba a pedir un soborno antes de que abriera la boca.” (un posadero de [[Bocapizarra|Slatemouth]])"
+    ]
    }
   ],
   "facts": [
    [
-    "Sirve a",
-    "Agari de la Casa Alastor, como su escolta"
+    "Oficio",
+    "Mercenario"
    ],
    [
-    "Junto a",
+    "Vocación",
+    "Clérigo"
+   ],
+   [
+    "Viaja con",
     "Grolsh"
+   ],
+   [
+    "Sirve a",
+    "Agari de la Casa Alastor, como su escolta"
    ]
   ]
  },
  "grolsh": {
   "title": "Grolsh",
-  "subtitle": "Guardaespaldas de Agari",
-  "summary": "Grolsh es uno de los dos guardias encargados de la seguridad de Agari.",
+  "subtitle": "Mercenario, y los ojos de un dúo",
+  "summary": "Un guerrero mercenario con mañas de pícaro y la mitad del dúo que mejor ve: astuto, alerta, muy difícil de engañar y rara vez agradable al respecto. Él y Beck viajan juntos, y fueron la escolta de Agari en los asuntos de la Casa Alastor en el sur.",
   "sections": [
+   {
+    "title": "El que mira",
+    "paragraphs": [
+     "Grolsh pelea como un soldado y piensa como un ladrón, aunque él diría que el trabajo lo hace el soldado. Es astuto y nunca baja la guardia, y casi nada de lo que pasa en un salón se le escapa: la mano que se va hacia una bolsa, el guardia que se movió dos pasos de su puesto, la sonrisa que llega un instante tarde. Mentirle es desperdiciar una buena mentira.",
+     "Lo que hace con lo que ve es otro asunto. Si no lo toca a él, ni a Beck, ni al trabajo del momento, se lo guarda y deja que pase.",
+     "Es sarcástico, cínico y creído, y un desgraciado hecho y derecho cuando le conviene, que es a menudo. También tiene sus momentos, y los negaría si alguien fuera tan maleducado como para mencionar uno. Es guapo a la manera tosca y curtida de un hombre que nunca ha hecho nada por serlo.",
+     "Los dos son listos, y encajan como una llave en su cerradura: Beck abre la puerta, y Grolsh se fija en quién está esperando detrás."
+    ]
+   },
    {
     "title": "En las islas del sur",
     "paragraphs": [
      "Grolsh viajó a Monumak como uno de los dos guardias de Agari. Allí, su deber de proteger a la emisaria lo llevó junto con Beck a la mascarada del hombre que se había proclamado rey de la isla.",
      "Agari viaja con dos guardaespaldas, Beck y Grolsh, que hablan menos que ella."
     ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Pregúntale a Grolsh qué piensa y te lo dice. Pregúntale qué vio y te pregunta cuánto vale.” (un perista de [[Bocapizarra|Slatemouth]])"
+    ]
    }
   ],
   "facts": [
    [
-    "Sirve a",
-    "Agari de la Casa Alastor, como su escolta"
+    "Oficio",
+    "Mercenario"
    ],
    [
-    "Junto a",
+    "Pelea como",
+    "Guerrero, con mañas de pícaro"
+   ],
+   [
+    "Viaja con",
     "Beck"
+   ],
+   [
+    "Sirve a",
+    "Agari de la Casa Alastor, como su escolta"
    ]
   ]
  },
