@@ -50029,8 +50029,8 @@
   "title": "Sargento Dace"
  },
  "tamsin-reyle": {
-  "subtitle": "Surveyor de la costa sur",
-  "summary": "Una surveyor precisa que viaja con mapas, instrumentos de latón, muchos bolsillos y preguntas muy cuidadosas.",
+  "subtitle": "Agrimensora de la costa sur",
+  "summary": "Una agrimensora precisa que viaja con mapas, instrumentos de latón, muchos bolsillos y preguntas muy cuidadosas.",
   "facts": [
    [
     "Edad",
@@ -50038,7 +50038,7 @@
    ],
    [
     "Profesión",
-    "surveyor"
+    "agrimensora"
    ],
    [
     "Viaja por",
@@ -50057,12 +50057,12 @@
   "title": "Tamsin Reyle"
  },
  "orla-dane": {
-  "subtitle": "Assistant quartermaster de Stormwatch",
-  "summary": "Una administradora fácil de pasar por alto, con dedos manchados de tinta, un ledger y las llaves de demasiados almacenes.",
+  "subtitle": "Intendente adjunta de Stormwatch",
+  "summary": "Una administradora fácil de pasar por alto, con dedos manchados de tinta, un libro de cuentas y las llaves de demasiados almacenes.",
   "facts": [
    [
     "Puesto",
-    "Assistant quartermaster"
+    "Intendente adjunta"
    ],
    [
     "Trabaja en",
@@ -50070,7 +50070,7 @@
    ],
    [
     "Conocida por",
-    "ledgers, almacenes y dedos manchados de tinta"
+    "libros de cuentas, almacenes y dedos manchados de tinta"
    ]
   ],
   "sections": [
