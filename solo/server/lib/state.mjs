@@ -4,6 +4,7 @@
 import { createCharacter, normalizeNarrative, SKILLS } from '../../character.mjs';
 import { RULES_VERSION, ATTRIBUTES, DIFFICULTIES } from '../../rules.mjs';
 import { validatePersonalPlaces } from './personal-places.mjs';
+import { validateDirector } from './world-director.mjs';
 import { validateObjectives } from './objectives.mjs';
 import { validateContacts } from './contacts.mjs';
 
@@ -144,6 +145,7 @@ export function validateState(state, world) {
   }
   validateContacts(state,world);
   validateObjectives(state);
+  validateDirector(state,world);
   validatePersonalPlaces(state,world);
   const companions = state.party?.companions;
   if (!Array.isArray(companions) || companions.length > LIMITS.companions || !companions.every(id => state.npcs[id]?.status === 'companion')) fail('party');

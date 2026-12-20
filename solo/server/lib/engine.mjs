@@ -3,6 +3,7 @@
 // within fixed bounds, and (2) narrates a result the engine has already decided, with a few small, bounded
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
+import { advanceDirector, expireDirector, resolveDirector, directorActions, directorView, matchDirectorAction, directorChanges } from './world-director.mjs';
 import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext } from './living-world.mjs';
 import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
@@ -888,6 +889,7 @@ export function createEngine({ world, scenarios = [] }) {
       add({ id: 'drop:'+it.id, kind:'drop', label:{en:'Discard: '+it.name.en,es:'Desecha: '+it.name.es}, minutes: 1,
         outcome:{text:{en:'You set aside one '+it.name.en.toLowerCase()+'.',es:'Dejas un objeto: '+it.name.es+'.'},effects:[{type:'item_remove',item:it.localId,qty:1}]} });
     }
+    for(const a of directorActions(world,state,list,npcsHere(state).map(n=>n.id)))add(a);
     return list;
   }
 
@@ -1141,6 +1143,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(JSON.stringify(before.lodging||null)!==JSON.stringify(after.lodging||null)?{lodging:roomView(after),...(before.lodging&&!after.lodging?{lodgingExpired:true}:{})}:{}),
       ...(JSON.stringify(before.personalPlaces||[])!==JSON.stringify(after.personalPlaces||[])?{personalPlace:activePersonalPlace(after)?.name||null}:{}),
       quests,
+      director: directorChanges(before,after),
       relationships: rel,
       party: JSON.stringify(after.party.companions) !== JSON.stringify(before.party.companions) ? after.party.companions : null,
       met: Object.values(after.npcs).filter(n => n.met && !before.npcs[n.id]?.met).map(n => ({ id: n.id, name: n.name })),
@@ -1154,7 +1157,7 @@ export function createEngine({ world, scenarios = [] }) {
   function confirmedOutcome(before,after,selected,check,turn,restoring){
     const d=summarizeDelta(before,after);
     const important=restoring||check||d.bits!==0||d.items.length||d.location||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
-      d.quests.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
+      d.quests.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
     if(!important)return null;
     const sign=n=>n>0?'+'+n:String(n);
     const describe=lang=>{
@@ -1170,6 +1173,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
       if(Object.hasOwn(d,'personalPlace')&&selected?.personalPlaceVerb!=='invite')parts.push(d.personalPlace?(es?'Dentro de ':'Inside ')+d.personalPlace:(es?'Fuera del lugar personal.':'Outside the personal location.'));
       if(d.quests.length)parts.push(...d.quests.slice(0,3).map(q=>(es?'Misión: ':'Quest: ')+textOf(q.title,lang)+' · '+q.status+'/'+q.stage+(q.rewarded?(es?' · recompensada':' · rewarded'):'')));
+      for(const e of d.director)parts.push((es?'Oportunidad: ':'Opportunity: ')+textOf(e.title,lang)+' · '+(es?({open:'disponible',resolved:'resuelta',expired:'vencida'})[e.status]:e.status));
       if(d.items.length)parts.push((es?'Objetos: ':'Items: ')+d.items.slice(0,5).map(it=>sign(it.qty)+' '+textOf(it.name,lang)).join(', '));
       if(d.outfit)parts.push((es?'Ropa puesta: ':'Worn outfit: ')+textOf(d.outfit,lang));
       if(selected?.routinePlan)parts.push((es?'Pasos: ':'Steps: ')+selected.routinePlan.steps.map(s=>textOf(s.label,lang).slice(0,60)+(s.bits?' ('+sign(s.bits)+')':'')).join(' → '));
@@ -1419,7 +1423,10 @@ export function createEngine({ world, scenarios = [] }) {
     // A pending plan is owned by the service, never provided by the player.
     if(resume) {action=resume.action;delete state.pendingCheck;}
     const lang = state.language;
-    const offered = affordances(state);
+    const allOffered = affordances(state);
+    const inputParts=splitPlayerInput(action.text||'');
+    const directDirector=action.type==='free'&&!inputParts.outOfCharacter.length?matchDirectorAction(allOffered,inputParts.inCharacter):null;
+    const offered=action.type==='free'?allOffered.filter(a=>!a.directorId||a===directDirector):allOffered;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -1456,6 +1463,8 @@ export function createEngine({ world, scenarios = [] }) {
       selected = offered.find(a => a.id === action.choiceId) || null;
       if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
+    } else if(directDirector){
+      selected=directDirector;record.interpretation={affordance:selected.id,intent:inputParts.inCharacter,check:null,source:'local-world-director'};
     } else {
       if (state.status === 'defeated') { selected = offered[0]; }
       else {
@@ -1788,9 +1797,17 @@ export function createEngine({ world, scenarios = [] }) {
       recordObjective(world,state,next,{selected,delta:summarizeDelta(state,next),engaged:relevant,turn,check});
     }
     // Narrate the decided result.
+    let newOpportunity=null;
+    if(!restoring&&!oocOnly&&!direction){
+      resolveDirector(next,selected);
+      const current=affordances(next);
+      newOpportunity=advanceDirector(world,next,{clock:clockOf(next),turn,present:npcsHere(next).map(n=>n.id),offered:current,privateScene:privateScene(next),pursuing:pursuing&&activeObjective(next)?.kind!=='work',advanced:next.time.elapsedMinutes>state.time.elapsedMinutes});
+    }
     const after = affordances(next);
     const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,next,clockOf(next),selected)], entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
     const narrateBase=contextFor(next, action, after, lore);
+    // A real, optional offer, not a new player objective or an NPC commitment.
+    if(newOpportunity)narrateBase.directorOffer=directorView(next,after).find(e=>e.id===newOpportunity.id);
     if(goalCommand)narrateBase.input=ctx.input;
     if(pursuing&&!oocOnly&&activeObjective(next)){
       const lead=objectiveLead(world,next,after);
@@ -1874,6 +1891,7 @@ export function createEngine({ world, scenarios = [] }) {
     if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
+    if(!restoring&&!oocOnly&&!direction)expireDirector(next);
     expireRoom(next);
     syncLiving(world,next,clockOf(next));
 
@@ -2015,6 +2033,7 @@ export function createEngine({ world, scenarios = [] }) {
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode)}:null,
       preferences: normalizeNarrative(state.preferences),
+      worldOpportunities: directorView(state,offered),
       localScene: roomScene(state),
       lodging: roomView(state),
       roomRepairCandidates:roomRepairCandidates(state),
