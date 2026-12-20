@@ -202,7 +202,31 @@ function fillAdventure(prefix){fill(prefix+'Class',Object.entries(ADVENTURE_CLAS
 function readAdventure(prefix){const key=$(prefix+'Class').value;return key?normalizeAdventure({class:key,level:Number($(prefix+'Level').value),capabilities:$(prefix+'Capabilities').value}):null}
 function renderCreation(){fillAdventure('createAdventure');const root=$('starts');root.replaceChildren();for(const s of starts.filter(s=>s.status==='alpha')){const b=btn('',()=>{startId=s.id;renderCreation()},false,'start-card');b.setAttribute('aria-pressed',String(startId===s.id));const url=asset(s.image?.thumb)||asset(s.image?.src);if(url){const img=el('img');img.src=url;img.alt='';b.append(img)}b.append(el('span',loc(s.name)));root.append(b)}
  fill('people',catalog.peoples.filter(p=>p.playable).map(p=>[p.id,p.name]),tr('Personalizado','Custom'));fill('homeland',catalog.homelands.map(p=>[p.id,p.name]),tr('Sin especificar','Unspecified'));fill('faith',catalog.faiths.map(p=>[p.id,p.name]),tr('Sin especificar','Unspecified'));fill('profession',Object.entries(PROFESSIONS).map(([k,v])=>[k,v.name]));fill('background',Object.entries(BACKGROUNDS));fill('deathMode',Object.entries(DEATH_MODES));fill('sex',Object.entries(SEXES));fill('orientation',Object.entries(ORIENTATIONS));buildPreferences('createPreferences',$('createPreferences').preferenceValue?.());professionChange();drawStats()}
-function newGame(){if(busy)return;clearError();creationRequest=null;portraitJob++;draftPortrait=null;$('createPortraitPanel').open=true;$('createPortraitText').hidden=true;set('createPortraitStatus','');renderPortrait('create',null);HTMLFormElement.prototype.reset.call($('createForm'));resetSheet('create');resetSheet('edit');$('createSkills').replaceChildren();$('createPreferences').preferenceValue=null;attributes={...DEFAULT_ATTRIBUTES};startId=starts.find(s=>s.status==='alpha')?.id||'';show('creation');renderCreation();$('deathMode').value='consequences'}
+let originsState={answers:{},step:0};
+function showOriginsQuiz(reset=false){
+ if(reset)originsState={answers:{},step:0};
+ if(!globalThis.KalvatarOrigins)return showManualCreation();
+ $('originsReturn').hidden=true;$('originsQuiz').hidden=false;$('createForm').hidden=true;
+ const people=catalog.peoples.filter(p=>p.playable).map(p=>({id:p.id,label:p.name,description:p.tagline,image:asset(p.image?.thumb)}));
+ const homes=[...catalog.starts.filter(p=>p.status!=='blocked').map(p=>({id:p.id,label:p.name,description:p.sites?.[0]?.label,region:p.region,image:asset(p.image?.thumb),homeland:false})),...catalog.homelands.map(p=>({id:p.id,label:p.name,region:p.region}))];
+ globalThis.KalvatarOrigins.mount($('originsQuiz'),{lang,people,homes,onManual:showManualCreation,onApply:applyOrigins},originsState);
+}
+function showManualCreation(){
+ $('originsQuiz').hidden=true;$('createForm').hidden=false;$('originsReturn').hidden=false;
+ set('originsReturn',tr('Volver al cuestionario de orígenes','Return to the origins quiz'));
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function applyOrigins(r){
+ if(r.name)$('name').value=r.name;
+ $('people').value=r.peopleId||'';$('ancestry').value=r.peopleId?'':r.race;
+ $('homeland').value=r.homelandId&&catalog.homelands.some(p=>p.id===r.homelandId)?r.homelandId:'';
+ $('profession').value=r.profession;$('customProfession').value=r.customProfession;
+ $('background').value=r.background;$('customBackground').value='';
+ $('bio').value=r.bio;$('goal').value=r.goal;attributes={...r.attributes};
+ professionChange();drawSkillPicker('createSkills',r.profession,r.electiveSkills);drawStats();showManualCreation();
+}
+$('originsReturn').onclick=()=>{if(!busy)showOriginsQuiz()};
+function newGame(){if(busy)return;clearError();creationRequest=null;portraitJob++;draftPortrait=null;$('createPortraitPanel').open=true;$('createPortraitText').hidden=true;set('createPortraitStatus','');renderPortrait('create',null);HTMLFormElement.prototype.reset.call($('createForm'));resetSheet('create');resetSheet('edit');$('createSkills').replaceChildren();$('createPreferences').preferenceValue=null;attributes={...DEFAULT_ATTRIBUTES};startId=starts.find(s=>s.status==='alpha')?.id||'';show('creation');renderCreation();$('deathMode').value='consequences';showOriginsQuiz(true)}
 function characterInput(){const people=$('people').value;const origin={people:people||null,homeland:$('homeland').value||null,faith:$('faith').value||null};const ancestry=people?loc(catalog.peoples.find(p=>p.id===people)?.name):$('ancestry').value;const character=createCharacter({name:$('name').value,ancestry,sex:$('sex').value,orientation:$('orientation').value,appearance:$('appearance').value,profession:$('profession').value,customProfession:$('customProfession').value,background:$('background').value,customBackground:$('customBackground').value,bio:$('bio').value,goal:$('goal').value,sheetReference:$('createSheetReference').value,adventure:readAdventure('createAdventure'),electiveSkills:readSkills('createSkills'),deathMode:$('deathMode').value,attributes});return {character,origin,startId,language:lang,preferences:$('createPreferences').preferenceValue()}}
 async function createSave(e){e.preventDefault();if(busy||!allocationStatus())return;clearError();let input;try{input=characterInput()}catch(err){error(err);return}const fingerprint=JSON.stringify(input);if(creationRequest&&creationRequest.fingerprint!==fingerprint){error(new Error(tr('La creación anterior no está confirmada. Vuelve a Mis partidas antes de cambiar los datos.','Previous creation is unconfirmed. Return to My saves before changing details.')));return}
  if(!creationRequest)creationRequest={fingerprint,body:{requestId:crypto.randomUUID(),...input}};busy=true;allocationStatus();try{const result=await api('saves','POST',creationRequest.body);creationRequest=null;const image=draftPortrait,kept=!image||storePortrait(result.save.id,image);applySave(result);if(!kept){currentPortrait=image;set('gamePortraitStatus',tr('No hay espacio para guardar el retrato en este navegador.','No space to save the portrait in this browser.'))}draftPortrait=null;show('game');renderGame();}catch(err){if(err.status>=400&&err.status<500&&err.status!==429)creationRequest=null;error(err)}finally{busy=false;allocationStatus();if(screen==='game')renderGame()}}
@@ -642,7 +666,7 @@ async function reloadCurrent(){if(busy||!save)return;const id=save.id;await open
 $('lang').onclick=async()=>{if(busy||pending)return;const next=lang==='es'?'en':'es';if(screen==='game'){
  if(!save||!view)return;busy=true;clearError();$('languageStatus').hidden=true;renderGame();
  try{const r=await api('saves/'+save.id+'/language','POST',{expectedVersion:save.version,language:next});save=r.save;view=r.view;lang=view.language;rememberLanguage(lang);translate();selectedChoice=null;if($('gamePreferencesPanel').open)buildPreferences('gamePreferences',view.preferences);set('languageStatus',tr('Idioma guardado: español. El DM y las acciones futuras usarán este idioma; el diario anterior no cambia.','Language saved: English. The GM and future actions will use this language; earlier journal entries stay unchanged.'));$('languageStatus').hidden=false}catch(e){error(e)}finally{busy=false;renderGame()}return
- }lang=next;rememberLanguage(lang);translate();if(screen==='library')renderLibrary();if(screen==='creation')renderCreation();if(screen==='admin')loadAdmin();if(screen==='gate')boot()
+ }lang=next;rememberLanguage(lang);translate();if(screen==='library')renderLibrary();if(screen==='creation'){renderCreation();if(!$('originsQuiz').hidden)showOriginsQuiz();else set('originsReturn',tr('Volver al cuestionario de orígenes','Return to the origins quiz'))}if(screen==='admin')loadAdmin();if(screen==='gate')boot()
 };
 $('musicShortcut').onclick=()=>{const panel=$('soloMusic');panel.open=!panel.open;if(panel.open)panel.scrollIntoView({block:'nearest',behavior:'smooth'})};
 function renderPortrait(mode,value){const img=$(mode+'PortraitPreview');img.hidden=!value;if(value){if(img.getAttribute('src')!==value)img.src=value;img.alt=tr('Retrato del personaje','Character portrait')}else img.removeAttribute('src');$(mode+'PortraitRemove').hidden=!value}
