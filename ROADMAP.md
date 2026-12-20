@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (20 Dec):** owner-approved Story Origins quiz, race and life choices, editable bilingual character summary, deterministic balanced training and no paid AI. Branch `nova/solo-origins-quiz`.
+- **Implemented in review branch — Nova (20 Dec):** owner-approved Story Origins quiz, race and life choices, editable bilingual character summary, deterministic balanced training and no paid AI. Branch `nova/solo-origins-quiz`.
 
 - **Implemented — Nova (20 Dec; full CI and rollout pending):** engine-owned persistent Krysta appraisal document delivery and repeat-safe review, bilingual inventory/journal, no invented Registry authorization or sale. Branch `nova/solo-appraisal-document`.
 
