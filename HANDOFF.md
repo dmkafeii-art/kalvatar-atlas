@@ -1,4 +1,9 @@
 # HANDOFF.md: who is doing what right now
+
+## 2026-12-20 — Origins UX/UI refinement (Nova)
+
+- Kafeii requested a more polished quiz. Shared `origins.js?v=2` and `origins.css?v=2`: six-option catalog pagination with accent-insensitive bilingual search; illustrated race/place cards; clear selection, segmented progress, editable answer history, sticky action controls, two-column review dossier with homeland art, readable attributes and proficiencies, compact mobile stack, parchment and dark colors. Manual/PDF entry and existing final handoff remain available.
+- Editing an earlier answer preserves the remaining valid answers; any invalidated dependent choice is requested again. No rules, canon, saves, model usage, or server contract changed. Local checks: 1,400 bilingual paths plus seven paging/search assertions. Atlas route remains `#adventurers/origins`. Full branch CI and production verification pending.
 ## 2026-12-20, Flare: NPC personality, Albion first
 
 - Kafeii approved a mold for NPC personality: a public **Personality / Personalidad** section with what anyone can see (temperament, how they speak, what draws them out, what people say), closed by a short list (voice, hands, humor, never, wins their respect, loses it). The inner side (motives, fears, who they are with the few they let in) goes behind the secrets wall, added to the entry's existing secret.
