@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner approval, 20 Dec):** bounded save-local player objectives, persistent evidence-backed milestones and stall detection; no invented canon, forced quests, extra calls or budget changes. Branch `nova/solo-persistent-objectives`.
+
 - **Implemented — Nova (19 Dec; full CI and deployment pending):** fix city inquiry loops, preserve explicit named-lore and recent referral context across districts, and provide an optional Goldwind Krystawright contact grounded in public Congress lore. No new canonical geography or item grants. Branch `nova/solo-investigation-progression`.
 
 - **Implemented — Nova (owner approved 19 Dec; rollout pending):** raise only the shared monthly live Solo AI ceiling from USD 20 to USD 30; retain the ledger, personal caps, model routing, mock default and kill switch. Branch `nova/solo-budget-thirty`.
