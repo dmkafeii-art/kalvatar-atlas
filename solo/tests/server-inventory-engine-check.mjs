@@ -58,7 +58,7 @@ for(const language of ['en','es']){
  const quote=structuredClone(s.inventory.find(x=>x.id===i.id).examination.appraisal);
  assert.equal(quote.valueBits,80000);assert.equal(quote.units,75);assert.equal(quote.rateBits,800);assert.equal(r.response.delta.minutes,10);
  assert(r.response.narration.includes(language==='en'?'800 Anchors':'800 anclas'));assert.equal(r.response.delta.examined[0].id,i.id);assert.equal(r.response.delta.appraised[0].id,i.id);
- assert.equal(r.record.calls.length,0);
+ assert.equal(r.record.calls.length,0);assert.equal(r.response.delta.appraisalDocuments[0].id,i.id);assert(s.inventory.find(x=>x.id===i.id).examination.writtenAppraisal);
  for(let n=0;n<7;n++){
    const action=n===0?{type:'choice',choiceId:'review-appraisal:'+i.id}:{type:'free',text:language==='en'?'How much is my crystal worth?':'¿Cuánto vale mi cristal?'};
    assert(E.isLocalAppraisal(s,action));
@@ -71,8 +71,36 @@ for(const language of ['en','es']){
  const elsewhere={...s,history:{...s.history,focus:null},location:{...s.location,siteId:'market'}};
  const remote=await E.playTurn({state:elsewhere,action:{type:'free',text:'Appraise my crystal'},narrator:noCalls,dice:diceRoller([10])});assert.equal(remote.response.delta.minutes,0);assert.deepEqual(remote.state.inventory,elsewhere.inventory);assert(remote.response.narration.includes(language==='en'?'banking quarter':'barrio bancario'));
  assert.equal(quote.lowBits,60000);assert.equal(quote.highBits,100000);
+ // A v52 save has the price but not the actual paper. Explicit handover is
+ // local, creates exactly one attached document, and is never paid narration.
+ const noPaper=structuredClone(s);delete noPaper.inventory.find(x=>x.id===i.id).examination.writtenAppraisal;
+ validateState(noPaper,W);
+ assert(E.affordances(noPaper).find(a=>a.id==='review-appraisal:'+i.id).label[language].includes(language==='en'?'Collect the written appraisal':'Recoge la tasación escrita'));
+ let paperState=noPaper,document=null;
+ const requests=language==='en'?['Give me the paper','Please hand me the written appraisal','I take the paper','Can I have the appraisal document?','(DM, give me the appraisal paper.)','I need it in writing.']:['Dame el papel','Entrégame la tasación escrita','Recojo el papel','¿Me das el documento de la tasación?','(DM, dame el papel de la tasación.)','Necesito la tasación por escrito.'];
+ for(const [n,text] of requests.entries()){
+   const action={type:'free',text};
+   assert(E.isLocalAppraisal(paperState,action),text);
+   const result=await E.playTurn({state:paperState,action,narrator:noCalls,dice:diceRoller([10])});
+   paperState=result.state;const stored=paperState.inventory.find(x=>x.id===i.id).examination;
+   assert.deepEqual(stored.appraisal,quote);assert.equal(result.record.calls.length,0);assert.equal(result.response.delta.minutes,0);assert.equal(result.response.delta.bits,0);
+   assert.equal(result.response.delta.appraisalDocuments?.length||0,n===0?1:0);
+   if(n===0){document=structuredClone(stored.writtenAppraisal);assert.equal(document.turn,paperState.history.turns);assert.equal(document.quoteTurn,quote.turn);assert(result.response.narration.includes(language==='en'?'hands you the written appraisal':'te entrega la tasación por escrito'));}
+   else assert.deepEqual(stored.writtenAppraisal,document);
+   assert.deepEqual(paperState.inventory.map(x=>x.id),s.inventory.map(x=>x.id));
+   validateState(paperState,W);
+ }
+ const invalidPaper=structuredClone(paperState);invalidPaper.inventory.find(x=>x.id===i.id).examination.writtenAppraisal.turn=999999;
+ assert.throws(()=>validateState(invalidPaper,W),/written appraisal/);
+ const noRemotePaper={...noPaper,history:{...noPaper.history,focus:null},location:{...noPaper.location,siteId:'market'}};
+ const blockedPaper=await E.playTurn({state:noRemotePaper,action:{type:'free',text:language==='en'?'Give me the Krysta appraisal document':'Dame el documento de tasación de Krysta'},narrator:noCalls,dice:diceRoller([10])});
+ assert(!blockedPaper.state.inventory.find(x=>x.id===i.id).examination.writtenAppraisal);
+ assert(!E.isLocalAppraisal(noRemotePaper,{type:'free',text:'Give me the paper'}));
+ assert(!E.isLocalAppraisal(paperState,{type:'free',text:language==='en'?"Don't give me the paper":"No quiero el papel"}));
+
  // Existing v51 quote parses, but is replaced once (no new time or charge).
  const stale=structuredClone(s);
+ delete stale.inventory.find(x=>x.id===i.id).examination.writtenAppraisal;
  stale.inventory.find(x=>x.id===i.id).examination.appraisal={turn:quote.turn,ref:quote.ref,size:'twoFists',units:12,quality:'clear',minBits:200,maxBits:1000,rateBits:800,n:4,d:3,lowBits:3200,highBits:16000,valueBits:12800};
  validateState(stale,W);
  const upgraded=await E.playTurn({state:stale,action:{type:'choice',choiceId:'review-appraisal:'+i.id},narrator:noCalls,dice:diceRoller([10])});
