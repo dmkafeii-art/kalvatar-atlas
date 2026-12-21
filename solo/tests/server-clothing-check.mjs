@@ -1,0 +1,67 @@
+// Clothes and boots by quality. Kafeii, 21 December 2026: decent everyday clothes at 1 to 1½ Anchors; 2 to 15
+// Anchors is high fashion; good boots at 1 Anchor. Published prices are read from the Atlas price list.
+import { engine, CHARACTER, makeCounter, world } from './server-helpers.mjs';
+import { diceRoller } from '../server/lib/rng.mjs';
+import { epochAt } from '../server/lib/calendar.mjs';
+import { validateState } from '../server/lib/state.mjs';
+import { coinAmounts } from '../server/lib/continuity.mjs';
+import { buildGoods, spokenPrice, wantedGarment } from '../server/lib/goods.mjs';
+import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
+
+const E = engine(), W = world(), counter = makeCounter(), ok = counter.assert;
+let told = null;
+const play = (state, action) => E.playTurn({ state, action: typeof action === 'string' ? { type: 'free', text: action } : action, dice: diceRoller([10]), narrator: { id: 'script', live: false,
+  async interpret() { return { proposal: { affordance: null, intent: 'x', check: null }, usage: {} }; }, async narrate(ctx) { told = ctx; return { proposal: { narration: 'x', speaker: null, choices: [], proposals: [], summary: 'x' }, usage: {} }; } } });
+function start(lang = 'es', bits = 5000) {
+  const s = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T15:00:00Z')) }), nell = s.npcs['local:nell'];
+  s.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; s.history.focus = nell.id; s.purse.bits = bits; return s;
+}
+const got = s => s.inventory.filter(i => i.localId?.startsWith('goods:') || i.itemId).map(i => i.qty + ' ' + (i.localId || i.itemId)).join(',');
+
+// ---------------------------------------------------------------- the shelf
+const row = re => W.lore.economy.priceList.find(r => re.test(r.item.en)), turning = row(/^clothes fit for the turning/i), boots = row(/^good boots/i);
+const price = id => W.good('goods:' + id)?.price;
+ok(price('clothes-good') === 100 && price('clothes-fitted') === 150, 'everyday clothes cost 1 and 1½ Anchors');
+ok(price('clothes-fine') === turning.bits[0][0] && price('clothes-salon') === turning.bits[0][1] && price('clothes-formal') > price('clothes-fine') && price('clothes-formal') < price('clothes-salon'), 'high fashion stays inside the published range');
+ok(price('boots-harbor') === boots.bits[0][0] && price('boots-good') === boots.bits[1][0] && price('boots-good') === 100, 'boots keep both published makes');
+ok(new Set(['good', 'fitted', 'fine', 'formal', 'salon'].map(t => price('clothes-' + t))).size === 5 && price('dress-fine') === price('suit-fine'), 'five qualities above working clothes, the same for a dress or a suit');
+ok(buildGoods([]).size === 0, 'no price list, no goods');
+{ const small = [...W.lore.places].map(p => p.id ?? p).find(id => W.clothesAt(id).length && !W.clothesAt(id).some(g => g.high)); ok(!small || W.clothesAt(small).some(g => g.tier === 'good'), 'smaller ports sell everyday clothes, not high fashion'); }
+
+// ---------------------------------------------------------------- the way people ask
+for (const [text, id, bits] of [
+  ['Compro ropa buena, cómoda y resistente', 'clothes-good', 100], ['Compro ropa práctica que se vea decente', 'clothes-good', 100], ['I buy good, sturdy clothes', 'clothes-good', 100], ['Compro ropa buena por 1.5 Anclas', 'clothes-fitted', 150],
+  ['Compro ropa buena por un Ancla y media', 'clothes-fitted', 150], ['Compro un traje a la medida', 'suit-fitted', 150], ['Compro un vestido', 'dress-good', 100], ['Le compro un vestido a Nell por 1½ Anclas', 'dress-fitted', 150], ['Compro ropa elegante', 'clothes-fine', 200],
+  ['I buy a silk dress', 'dress-fine', 200], ['Compro un vestido de gala', 'dress-formal', price('dress-formal')], ['Compro el mejor traje', 'suit-salon', 1500], ['Compro un vestido por 5 Anclas', 'dress-fine', 200], ['Compro botas buenas', 'boots-good', 100], ['Compro unas botas', 'boots-harbor', 10], ['Compro una camisa blanca y un pantalón negro', 'clothes-good', 100],
+]) for (const lang of ['es', 'en']) {
+  const s = start(lang), r = await play(s, text);
+  ok(s.purse.bits - r.state.purse.bits === bits && got(r.state) === '1 goods:' + id, lang + ' save: ' + text); validateState(JSON.parse(JSON.stringify(r.state)), W);
+}
+{ const r = await play(start(), 'Compro un vestido para Nell y un traje para mí'); ok(got(r.state) === '1 goods:dress-good,1 goods:suit-good', 'two people, two garments'); }
+{ const r = await play(start(), 'Compro 2 vestidos buenos'); ok(got(r.state) === '2 goods:dress-good' && r.response.delta.bits === -200, 'a number means a number'); }
+{ const r = await play(start(), 'Quiero comprar ropa'); ok(r.response.delta.bits === -5, 'plain "clothes" are still the 5-Bit working clothes'); }
+for (const text of ['Compro una cota de malla', 'Compro un abrigo encerado']) { const r = await play(start(), text); ok(!got(r.state).includes('goods:'), 'other goods keep their own row: ' + text); }
+ok(!wantedGarment('jubon de cuero') && !wantedGarment('leather boots of armor'), 'armor is not clothing');
+
+// ---------------------------------------------------------------- prices first
+{
+  let r = await play(start(), '¿Cuánto cuesta un vestido?');
+  ok(r.response.delta.bits === 0 && ['1 Ancla', '1½ Anclas', '2 Anclas', '15 Anclas'].every(p => r.response.narration.includes(p)), 'asking shows every quality and its price');
+  r = await play(start(), 'Cuánto cuesta un vestido fino'); ok(/2 Anclas/.test(r.response.narration) && r.response.delta.bits === 0, 'or just the one asked for');
+  r = await play(r.state, 'Lo compro'); ok(got(r.state) === '1 goods:dress-fine' && r.response.delta.bits === -200, 'and "lo compro" buys that same dress');
+  r = await play(start(), 'Compro un vestido por 5 Mareas'); ok(r.response.delta.bits === 0 && /1 Ancla/.test(r.response.narration), 'too little: the price, and nothing spent');
+  r = await play(start('es', 90), 'Compro ropa buena'); ok(r.response.delta.bits === 0 && !got(r.state), 'never beyond the purse');
+}
+ok(coinAmounts('1.5 anclas')[0] === 150 && coinAmounts('1,5 Anclas')[0] === 150 && coinAmounts('an anchor and a half')[0] === 150 && coinAmounts('una Ola y media')[0] === undefined && !coinAmounts('1.500 olas').length, 'halves are read, and only when they make whole Bits');
+ok(spokenPrice(100, 'es') === '1 Ancla' && spokenPrice(150, 'en') === '1½ Anchors' && spokenPrice(10, 'es') === '1 Marea' && spokenPrice(5, 'es') === '5 Olas', 'prices in the coins people say');
+
+// ---------------------------------------------------------------- they are real clothes
+{
+  let r = await play(start(), 'Compro un traje a la medida y me lo pongo'); const worn = r.state;
+  ok(worn.outfit?.worn === 'goods:suit-fitted' && /medida/.test(E.playerView(worn).wornOutfit?.es || ''), 'bought and worn');
+  r = await play(start(), { type: 'choice', choiceId: 'buy:goods:clothes-good' }); ok(got(r.state) === '1 goods:clothes-good', 'the button works too');
+  ok(E.affordances(r.state).some(a => a.id === 'change:goods:clothes-good' && a.available), 'and can be put on later');
+  const broke = start('es', 50); ok(E.affordances(broke).some(a => a.id === 'buy:goods:clothes-good' && !a.available && a.reason === 'purse'), 'too dear is shown as too dear');
+}
+for (const lang of ['en', 'es']) { await play(start(lang), 'Busco una tienda de vestidos'); ok(told.resolution.market.onSale.some(g => /1 (?:Ancla|Anchor)/.test(g)) && buildPrompt('narrate', told).turn.length <= BUDGET.narrate.turn, lang + ' the narrator knows the new shelf'); }
+console.log(`${counter.count} clothing assertions passed`);

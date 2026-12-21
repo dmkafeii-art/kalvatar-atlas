@@ -1,5 +1,6 @@
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES } from './npc-names.mjs';
 import { SERVICES, coinAmounts, agreementIntent, paymentIntent, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
+import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
@@ -190,6 +191,7 @@ const HELD_NOTES=Object.freeze({
   bookkeeping:'The previous reply talked about records. Stay inside the story.',
 });
 const CLOTHES=Object.freeze('clothes clothing outfit outfits dress dresses gown suit garment garments shirt trousers tailor dressmaker boutique ropa vestido vestidos traje trajes prenda prendas camisa pantalon atuendo sastre sastreria modista'.split(' '));
+const BOOTS=Object.freeze('boots footwear shoes cobbler botas calzado zapatos zapatero'.split(' '));
 const SHOPPING=/\b(?:buy|buying|purchase|shop|shops|shopping|store|stall|market|tailor|dressmaker|boutique|compr(?:o|a|as|amos|ar|arle|arles|arme|arnos|arte|emos|as)|tiendas?|puestos?|mercado|sastre(?:ria)?|modista)\b/u;
 // A private note that holds the purchase back ("don't pay yet"). Any other note leaves it standing.
 const HOLDS_BACK=/\b(?:no|not|don'?t|do not|sin|todavia no|aun no|before|antes de)\b[^.;!?]{0,25}\b(?:compr\w*|buy\w*|purchas\w*|pag\w*|pay\w*|gast\w*|spend\w*|cobr\w*|charge\w*)|\b(?:wait|espera|cancel\w*|olvidalo|forget it|how much|cuanto)\b/u;
@@ -264,13 +266,13 @@ export function createEngine({ world, scenarios = [] }) {
   const byStart = new Map([...byScenario.values()].map(s => [s.start.placeId, s]));
 
   const scenarioOf = state => (state.start.scenario ? byScenario.get(state.start.scenario) : null);
-  const itemName = (state, id) => scenarioOf(state)?.items?.[id]?.name || world.item(id)?.item || null;
+  const itemName = (state, id) => scenarioOf(state)?.items?.[id]?.name || world.item(id)?.item || world.good(id)?.name || null;
   const clockOf = state => clockAt(state.time.epoch, state.time.elapsedMinutes);
   const here = state => state.location;
   const workLedger=(state,day)=>state.workDay?.day===day?state.workDay:state.lastWorkDay===day?{day,minutes:480,base:5,bonus:0}:{day,minutes:0,base:0,bonus:0};
 
   // Full outfits, not a coat, boots or an accessory. Other goods retain their normal effects.
-  const fullOutfit = it => it.localId==='gear:clothes'||/^(?:working clothes|ropa de trabajo)\b/i.test(it.name?.en||'');
+  const fullOutfit = it => it.localId==='gear:clothes'||isOutfitKey(it.localId)||/^(?:working clothes|ropa de trabajo)\b/i.test(it.name?.en||'');
   const itemKey = it => it.itemId||it.localId;
   const immutableCharacter=({bio,goal,appearance,adventure,sheetReference,electiveSkills,trained,advanced,...base})=>base;
   function outfitState(state){
@@ -406,7 +408,8 @@ export function createEngine({ world, scenarios = [] }) {
     const takeOnly=!!buy&&/^(?:yes[, ]+)?(?:i (?:take|will take)|i'll take)\b/.test(t);
     // What is really on sale here, closest to what was asked for: an honest answer instead of a dead end.
     const both=a=>['en','es'].map(l=>textOf(a.label,l).replace(/^[^:]+:/u,'')).join(' ');
-    const near=()=>{const q=memoryWords(t),cloth=CLOTHES.some(w=>q.has(w));return offered.filter(a=>a.kind==='buy'&&a.item&&a.available).map((a,i)=>({a,i,n:(cloth&&a.topics?10:0)+[...memoryWords(both(a))].filter(w=>q.has(w)).length})).filter(x=>x.n).sort((x,y)=>y.n-x.n||x.i-y.i).slice(0,3).map(x=>x.a);};
+    const near=()=>{const q=memoryWords(t),cloth=CLOTHES.some(w=>q.has(w));return offered.filter(a=>a.kind==='buy'&&a.item&&a.available).map((a,i)=>({a,i,n:(cloth&&a.topics?10:0)+[...memoryWords(both(a))].filter(w=>q.has(w)).length})).filter(x=>x.n).sort((x,y)=>y.n-x.n||x.i-y.i).slice(0,4).map(x=>x.a);};
+    const sold=world.clothesAt(state.location.placeId);
     const cannot=()=>{
       if(takeOnly&&!validQuote)return null;
       const goods=near(),list=l=>goods.map(a=>textOf(a.label,l).replace(/^[^:]+:\s*/u,'')).join(l==='es'?'; ':'; ');
@@ -433,7 +436,7 @@ export function createEngine({ world, scenarios = [] }) {
     let raw=buy?.[1]||quote?.[1]||'',wear=tail.test(raw);
     raw=raw.replace(tail,'').trim();
     const stated=buy?coinAmounts(raw):[];
-    if(stated.length)raw=raw.replace(/\s*,?\s*\b(?:for|at|por|a)\s+(?:\d+|[\p{L}]+)\s+(?:bits?|olas?|tides?|mareas?|anchors?|anclas?|orsals?|orsales)\b.*$/u,'').trim();
+    if(stated.length)raw=raw.replace(/\s*,?\s*\b(?:for|at|por|a)\s+(?:\d+(?:[.,]\d+)?½?|½|[\p{L}]+(?: and a half| y medi[ao])?)\s+(?:bits?|olas?|tides?|mareas?|anchors?|anclas?|orsals?|orsales)\b.*$/u,'').trim();
     if(forWhom)raw=raw.replace(/\s+a\s+(?:mi |nuestr[oa] )?[\p{L}]+$/u,'').trim();
     // Eaten at the table or taken away: food and drink ordered or bought to eat here are served, not carried.
     // Ordering at a table means eating there unless the player asks to take it away.
@@ -455,12 +458,15 @@ export function createEngine({ world, scenarios = [] }) {
     let basket=[];
     if(accept||bareYes||/^(?:it|them|that|those|eso|ese|esa|esos|esas)$/.test(raw)){
       if(!validQuote||validQuote.turn!==state.history.turns||validQuote.placeId!==state.location.placeId||validQuote.siteId!==state.location.siteId)return cannot();
-      basket=validQuote.items.map(x=>({a:market.find(a=>a.item===x.id&&a.price===x.price),qty:x.qty}));
+      basket=validQuote.items.map(x=>({a:market.find(a=>a.item===x.id&&a.price===x.price),qty:x.qty,...(x.good?{good:world.good(x.good)}:{})}));
     }else{
+      for(let i=parts.length-1;i>0;i--)if(onlyDescribes(parts[i])&&wantedGarment(parts.slice(0,i).join(' ')))parts[i-1]+=' '+parts.splice(i,1)[0];
+      for(let i=parts.length-2;i>=0;i--)if(onlyDescribes(parts[i])&&wantedGarment(parts[i+1]))parts.splice(i,2,parts[i]+' '+parts[i+1]);
       for(const part of parts){
         const m=part.match(/^(\d{1,2}|two|three|four|five|six|a couple of|dos|tres|cuatro|cinco|seis|un par de)\s+(.+)$/u),qty=m?(Number(m[1])||words[m[1]]):(pair?2:1),name=productName(m?m[2]:part);
         const plain=n=>productName(n).replace(/\s+(?:at a tavern|en una taberna|en la taberna|de taberna)$/u,'');
         const hits=market.filter(a=>{
+          if(a.good)return false;
           const item=world.item(a.item).item;
           return [productName(item.en),productName(item.es),plain(item.en),plain(item.es)].some(n=>n===name||singular(n)===singular(name))||
             (/^(?:meals?|comidas?|plates? of food|platos? de comida|common.table meals?|comidas? de mesa comun)$/.test(name)&&/^a common-table meal/i.test(item.en))||
@@ -471,26 +477,44 @@ export function createEngine({ world, scenarios = [] }) {
             (/^(?:meal|comida)$/.test(name)&&/^a common-table meal/i.test(item.en))||
             (/^(?:coffee|cafe)$/.test(name)&&/^cup of southhaven coffee/i.test(item.en));
         });
+        // Clothes by quality: "un vestido", "ropa buena", "a fine suit", "algo de gala por 6 Anclas".
+        const want=!hits.length&&qty>=1&&qty<=20?wantedGarment(name):null;
+        if(want){
+          if(quote&&!want.tier){
+            const list=garmentPrices(want.style,sold);
+            if(list.length){const say=l=>list.map(g=>g.name[l]+', '+spokenPrice(g.price,l)).join('; ');
+              return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},marketResult:'quote',outcome:{text:{en:'By quality: '+say('en')+'. Nothing has been bought yet.',es:'Según la calidad: '+say('es')+'. Aún no has comprado nada.'},effects:[]}};}
+          }
+          const good=pickGarment(want,sold,stated.length===1?stated[0]/qty:null),a=good&&market.find(a=>a.item===good.row&&a.price===good.price);
+          if(a){
+            const same=basket.find(x=>x.good?.id===good.id);
+            // A shirt and trousers are one outfit, not two.
+            if(!same)basket.push({a,qty,good,piece:want.piece});else if(!(same.piece&&want.piece))same.qty+=qty;
+            continue;
+          }
+        }
         if(hits.length!==1||qty<1||qty>20)return ordered&&!hits.length?null:cannot();
-        const existing=basket.find(x=>x.a.item===hits[0].item);
+        const existing=basket.find(x=>!x.good&&x.a.item===hits[0].item);
         if(existing)existing.qty+=qty;else basket.push({a:hits[0],qty});
       }
     }
     if(!basket.length||basket.length>8||basket.some(x=>!x.a||x.qty>20))return cannot();
     const total=basket.reduce((n,x)=>n+x.a.price*x.qty,0);
-    const names=lang=>basket.map(x=>x.qty+' × '+world.item(x.a.item).item[lang]).join(', ');
-    if(quote)return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},quote:basket.map(x=>({id:x.a.item,qty:x.qty,price:x.a.price})),marketResult:'quote',outcome:{text:{en:names('en')+' — '+total+' Bits. Nothing has been bought yet.',es:names('es')+' — '+total+' Olas. Aún no has comprado nada.'},effects:[]}};
+    const keyOf=x=>x.good?.id||x.a.item,nameOf=x=>x.good?.name||world.item(x.a.item).item;
+    const names=lang=>basket.map(x=>x.qty+' × '+nameOf(x)[lang]).join(', ');
+    const cost=lang=>basket.some(x=>x.good)?spokenPrice(total,lang):total+(lang==='es'?' Olas':' Bits');
+    if(quote)return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},quote:basket.map(x=>({id:x.a.item,qty:x.qty,price:x.a.price,...(x.good?{good:x.good.id}:{})})),marketResult:'quote',outcome:{text:{en:names('en')+' — '+cost('en')+'. Nothing has been bought yet.',es:names('es')+' — '+cost('es')+'. Aún no has comprado nada.'},effects:[]}};
     // The player named less than it costs: say the price, never charge more than they meant to pay.
-    if(stated.length===1&&stated[0]<total)return fail('The price is '+total+' Bits for '+names('en')+'. You have spent nothing.','El precio es de '+total+' Olas por '+names('es')+'. No has gastado nada.');
-    if(total>state.purse.bits)return fail('You cannot afford this purchase ('+total+' Bits). Nothing was charged.','No puedes pagar esta compra ('+total+' Olas). No se descontó nada.');
-    const atTable=x=>eatIn&&served(world.item(x.a.item).item.en);
+    if(stated.length===1&&stated[0]<total)return fail('The price is '+cost('en')+' for '+names('en')+'. You have spent nothing.','El precio es de '+cost('es')+' por '+names('es')+'. No has gastado nada.');
+    if(total>state.purse.bits)return fail('You cannot afford this purchase ('+cost('en')+'). Nothing was charged.','No puedes pagar esta compra ('+cost('es')+'). No se descontó nada.');
+    const atTable=x=>eatIn&&served(nameOf(x).en);
     const carried=basket.filter(x=>!atTable(x)),table=basket.filter(atTable);
-    if(state.inventory.length+carried.filter(x=>!state.inventory.some(i=>itemKey(i)===x.a.item)).length>LIMITS.inventory||carried.some(x=>(state.inventory.find(i=>itemKey(i)===x.a.item)?.qty||0)+x.qty>LIMITS.stack))return fail('There is no room for these goods. Nothing was charged.','No tienes espacio para esos artículos. No se descontó nada.');
-    const outfits=basket.filter(x=>fullOutfit({name:world.item(x.a.item).item}));
-    const wearItem=wear&&outfits.length===1?outfits[0].a.item:null;
+    if(state.inventory.length+carried.filter(x=>!state.inventory.some(i=>itemKey(i)===keyOf(x))).length>LIMITS.inventory||carried.some(x=>(state.inventory.find(i=>itemKey(i)===keyOf(x))?.qty||0)+x.qty>LIMITS.stack))return fail('There is no room for these goods. Nothing was charged.','No tienes espacio para esos artículos. No se descontó nada.');
+    const outfits=basket.filter(x=>fullOutfit({name:nameOf(x),localId:keyOf(x)}));
+    const wearItem=wear&&outfits.length===1?keyOf(outfits[0]):null;
     return {id:basket.length===1?basket[0].a.id:'buy:bundle',kind:'buy',price:total,minutes:15*basket.length,wearItem,marketResult:'paid',label:{en:'Buy '+names('en'),es:'Compra '+names('es')},
       ...(table.length?{servedAtTable:table.map(x=>({item:x.a.item,qty:x.qty}))}:{}),
-      outcome:{text:{en:'You purchase '+names('en')+' for '+total+' Bits.'+(table.length?' It is served and eaten at the table; nothing is carried away.':'')+(wearItem?' You change into the fresh outfit.':''),es:'Compras '+names('es')+' por '+total+' Olas.'+(table.length?' Se sirve y se consume en la mesa; no te llevas nada.':'')+(wearItem?' Te cambias al conjunto seco.':'')},effects:[{type:'bits',delta:-total,why:'purchase'},...carried.map(x=>({type:'item_add',item:x.a.item,qty:x.qty})),...(wearItem?[{type:'condition_remove',condition:'soaked'}]:[])]}};
+      outcome:{text:{en:'You purchase '+names('en')+' for '+cost('en')+'.'+(table.length?' It is served and eaten at the table; nothing is carried away.':'')+(wearItem?' You change into the fresh outfit.':''),es:'Compras '+names('es')+' por '+cost('es')+'.'+(table.length?' Se sirve y se consume en la mesa; no te llevas nada.':'')+(wearItem?' Te cambias al conjunto seco.':'')},effects:[{type:'bits',delta:-total,why:'purchase'},...carried.map(x=>({type:'item_add',item:keyOf(x),qty:x.qty})),...(wearItem?[{type:'condition_remove',condition:'soaked'}]:[])]}};
   }
 
   function startable() {
@@ -856,7 +880,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Shopping that the engine did not settle: the narrator gets the real goods and prices, so nobody in the story
   // denies what is on sale, invents a price or explains what the program can do.
   function shopNote(state,text,offered,lang){
-    const goods=prioritizeActions(offered.filter(a=>a.kind==='buy'&&a.item),{text,lang}).slice(0,4).map(a=>textOf(a.label,lang).replace(/^[^:]+:\s*/u,''));
+    const goods=prioritizeActions(offered.filter(a=>a.kind==='buy'&&a.item),{text,lang}).slice(0,5).map(a=>textOf(a.label,lang).replace(/^[^:]+:\s*/u,''));
     if(!goods.length)return null;
     return {bought:false,onSale:goods,note:'Nothing was bought in this turn. If it fits, somebody in the scene names what is really on sale and its price. Keep it in the story: no controls, menus or what you can process.'};
   }
@@ -1139,10 +1163,19 @@ export function createEngine({ world, scenarios = [] }) {
     bondActions(state,add);
     for (const it of world.marketAt(loc.placeId)) {
       add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, label: { en: `Buy: ${it.name.en} (${it.price} ${it.price === 1 ? 'Bit' : 'Bits'})`, es: `Compra: ${it.name.es} (${it.price} ${it.price === 1 ? 'Ola' : 'Olas'})` }, minutes: 15,
-        ...(it.section.en==='Clothing'?{topics:CLOTHES}:{}),
+        ...(it.section.en==='Clothing'&&/clothes|coat/i.test(it.name.en)?{topics:CLOTHES}:{}),
         keywords: ['buy', 'purchase', 'compra', ...it.name.en.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3)],
         available: state.purse.bits >= it.price && (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty<LIMITS.stack:state.inventory.length<LIMITS.inventory), reason: state.purse.bits < it.price ? 'purse' : (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty>=LIMITS.stack:state.inventory.length>=LIMITS.inventory)?'inventory_full':null,
         outcome: { text: null, effects: [{ type: 'bits', delta: -it.price, why: 'purchase' }, { type: 'item_add', item: it.id, qty: 1 }] } });
+    }
+    // One button per quality; the words the player types decide whether it is a dress, a suit or clothes.
+    for(const g of world.clothesAt(loc.placeId).filter(g=>['clothes','boots'].includes(g.style))){
+      const have=state.inventory.find(x=>itemKey(x)===g.id),room=have?have.qty<LIMITS.stack:state.inventory.length<LIMITS.inventory;
+      add({id:'buy:'+g.id,kind:'buy',item:g.row,good:g.id,price:g.price,minutes:15,topics:g.style==='boots'?BOOTS:CLOTHES,
+        label:{en:'Buy: '+g.name.en+' ('+spokenPrice(g.price,'en')+')',es:'Compra: '+g.name.es+' ('+spokenPrice(g.price,'es')+')'},
+        keywords:['buy','purchase','compra',...g.name.en.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>4)],
+        available:state.purse.bits>=g.price&&room,reason:state.purse.bits<g.price?'purse':room?null:'inventory_full',
+        outcome:{text:null,effects:[{type:'bits',delta:-g.price,why:'purchase'},{type:'item_add',item:g.id,qty:1}]}});
     }
     companionMealActions(state,add);
     const bed = world.lodgingAt(loc.placeId);
@@ -1218,8 +1251,8 @@ export function createEngine({ world, scenarios = [] }) {
           const have = s.inventory.find(i => (i.itemId || i.localId) === e.item);
           if (have) have.qty = Math.min(LIMITS.stack, have.qty + e.qty);
           else if (s.inventory.length < LIMITS.inventory) {
-            const local = scenario?.items?.[e.item];
-            s.inventory.push({ id: e.item.replace(/[^a-z0-9:._-]/g, '-'), itemId: local ? null : e.item, localId: local ? e.item : undefined, name: itemName(s, e.item), qty: e.qty, source: local ? `save-local:${scenario.id}` : world.item(e.item).ref, acquiredTurn: turn });
+            const local = scenario?.items?.[e.item], good = world.good(e.item);
+            s.inventory.push({ id: e.item.replace(/[^a-z0-9:._-]/g, '-'), itemId: local || good ? null : e.item, localId: local || good ? e.item : undefined, name: itemName(s, e.item), qty: e.qty, source: local ? `save-local:${scenario.id}` : good ? good.ref : world.item(e.item).ref, acquiredTurn: turn });
           }
           break;
         }

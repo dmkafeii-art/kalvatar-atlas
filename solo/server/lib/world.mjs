@@ -3,13 +3,14 @@
 // light index (.solo-build/lore.index.json) with a `passages` loader that fetches one entry's section text on
 // demand. Both are built by solo/data/build.mjs; the engine and the narrator never see the raw Atlas files.
 
+import { buildGoods } from './goods.mjs';
 import { VENUES } from './living-world.mjs';
 
 export const PASSENGER_MODES = Object.freeze(['deck', 'rations', 'cabin']);
 
 // Draft availability rule (game design, not canon): what a market in a port of each kind sells from the
-// Price List. Rows with more than one price, no price, or a price range are left out until Nova decides
-// how haggling and regional prices work.
+// Price List. Rows with more than one price, no price, or a price range are left out until somebody decides
+// how haggling and regional prices work. Clothes and boots are decided: see goods.mjs.
 export const MARKET_SECTIONS = Object.freeze({
   great: ['Food and drink', 'Clothing', 'Letters and news', 'Arms, armor, and firearms', 'Healing'],
   legal: ['Food and drink', 'Clothing', 'Letters and news', 'Healing'],
@@ -56,7 +57,7 @@ export function createWorld(lore, { passages = null } = {}) {
     if(!p.sites.some(s=>s.id===v.id))places.set(p.id,{...p,sites:[...p.sites,{id:v.id,kind:'venue',name:v.name,label:v.label,entry:v.entry,image:v.image?{src:v.image}:null}]});
   }
   const starts = new Map(lore.starts.map(s => [s.id, s]));
-  const items = new Map(lore.economy.priceList.map(r => [r.id, r]));
+  const items = new Map(lore.economy.priceList.map(r => [r.id, r])), goods = buildGoods(lore.economy.priceList);
   const modes = new Map(lore.travel.modes.map(m => [m.id, m]));
   const factions = new Map(lore.factions.map(f => [f.id, f]));
   const rumorsByEntry = new Map();
@@ -128,6 +129,14 @@ export function createWorld(lore, { passages = null } = {}) {
         && (r.section.en !== 'Healing' || HEALING_GOODS.test(r.item.en))
         && r.bits.length === 1 && r.bits[0][0] === r.bits[0][1] && r.bits[0][0] > 0)
         .map(r => ({ id: r.id, name: r.item, section: r.section, price: r.bits[0][0], ref: r.ref }));
+    },
+
+    // Clothes and boots by quality, where clothing is sold. High fashion needs a great port.
+    good: id => goods.get(id) || null,
+    clothesAt(placeId) {
+      const port = places.get(placeId)?.port;
+      if (!(MARKET_SECTIONS[port] || []).includes('Clothing')) return [];
+      return [...goods.values()].filter(g => !g.high || port === 'great');
     },
 
     lodgingAt(placeId) {

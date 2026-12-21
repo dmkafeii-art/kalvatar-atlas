@@ -67,7 +67,7 @@ for (const text of ["(don't pay yet) I buy the clothes", '(no pagues todavía) C
   ok(r.state.purse.bits === s.purse.bits && r.response.narration.includes(String(coat.price)), 'never charged more than the player named');
   const p = start('en', 1), q = await play(p, 'I buy the clothes'); ok(q.state.purse.bits === 1 && !q.state.inventory.some(i => i.itemId === clothes.id), 'nor more than they carry');
 }
-for (const [lang, text, real] of [['en', 'I buy a velvet gown', /Working clothes/], ['es', 'Compro un vestido de terciopelo', /Ropa de trabajo/], ['en', 'Compro un vestido de terciopelo', /Working clothes/]]) {
+for (const [lang, text, real] of [['en', 'I buy a sapphire gown', /everyday clothes/], ['es', 'Compro un vestido de zafiro', /Ropa buena/], ['en', 'Compro un vestido de zafiro', /everyday clothes/]]) {
   const s = start(lang), r = await play(s, text);
   ok(real.test(r.response.narration) && r.state.purse.bits === s.purse.bits && !/market|available|mercado|disponible|control/i.test(r.response.narration), lang + ' an honest answer with the real goods: ' + text);
 }

@@ -40,16 +40,18 @@ export const serviceIn = text => { const t = fold(text); return Object.keys(SERV
 // ---------------------------------------------------------------- coins
 const COINS = { bit: 1, bits: 1, ola: 1, olas: 1, tide: 10, tides: 10, marea: 10, mareas: 10, anchor: 100, anchors: 100, ancla: 100, anclas: 100, orsal: 1000, orsals: 1000, orsales: 1000 };
 const NUMBERS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, quince: 15, veinte: 20, treinta: 30, cuarenta: 40, cincuenta: 50, cien: 100 };
-const AMOUNT = new RegExp(`(?<![\\p{L}\\p{N}.,])(\\d{1,7}|${Object.keys(NUMBERS).join('|')})\\s+(${Object.keys(COINS).sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}])`, 'gu');
+const HALF = '(?:y medi[ao]|and a half)';
+const AMOUNT = new RegExp(`(?<![\\p{L}\\p{N}.,½])(\\d{1,7}(?:[.,]5)?½?|½|${Object.keys(NUMBERS).join('|')})(\\s+${HALF})?\\s+(${Object.keys(COINS).sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}])(\\s+${HALF})?`, 'gu');
 // Every separate coin amount in a text, in Bits. "1 Anchor and 2 Tides" is one amount of 120.
 export function coinAmounts(text) {
   const t = fold(text), out = [];
   let last = null;
   for (const m of t.matchAll(AMOUNT)) {
-    const n = /^\d/.test(m[1]) ? Number(m[1]) : NUMBERS[m[1]], bits = n * COINS[m[2]];
+    // "1.5 Anchors", "1½ Anclas", "un Ancla y media": halves count when they come out in whole Bits.
+    const n = (m[1] === '½' ? 0 : /^\d/.test(m[1]) ? Number(m[1].replace('½', '').replace(',', '.')) : NUMBERS[m[1]]) + (m[1].includes('½') || m[2] || m[4] ? 0.5 : 0), bits = n * COINS[m[3]];
     if (!Number.isSafeInteger(bits) || bits <= 0) continue;
-    if (last && /^\s*(?:,|and|y|con|plus|mas)?\s*$/u.test(t.slice(last.end, m.index)) && COINS[m[2]] < last.unit) { last.bits += bits; last.unit = COINS[m[2]]; last.end = m.index + m[0].length; continue; }
-    out.push(last = { bits, unit: COINS[m[2]], end: m.index + m[0].length });
+    if (last && /^\s*(?:,|and|y|con|plus|mas)?\s*$/u.test(t.slice(last.end, m.index)) && COINS[m[3]] < last.unit) { last.bits += bits; last.unit = COINS[m[3]]; last.end = m.index + m[0].length; continue; }
+    out.push(last = { bits, unit: COINS[m[3]], end: m.index + m[0].length });
   }
   return out.map(a => a.bits);
 }

@@ -19,6 +19,7 @@ solo/
     rng.mjs                 server dice, ids, hashing
     engine.mjs              the rules engine: actions, checks, typed effects, turns
     continuity.mjs          people, agreements and voices the story confirmed; journal recovery (see CONTINUITY.md)
+    goods.mjs               clothes and boots by quality, from the published price list
     narrator/               contract, prompts, mock, provider adapter, switches
     budget.mjs              rate limits, quotas, reservations, global cutoff
     service.mjs             HTTP API
@@ -74,6 +75,7 @@ node solo/server/tools/eval-narrators.mjs      # mock baseline, offline
 | `server-client-check` | the browser package: allowlisted files only, no lore files, server code, credentials or GM secret, strict CSP, same-origin fetches, no HTML injection paths |
 | `server-narrative-continuity-check` | improvised people, hires, single payments, who answers, bookkeeping talk, company across districts, older saves recovered from their journal without repeating anything, Retcon, provider repair within its allowance, objectives, loops (EN/ES) |
 | `server-shopping-voice-check` | purchases as people say them in either language, notes that hold one back, never above the named figure, real goods in every refusal, the DM never speaking as a program |
+| `server-clothing-check` | clothes, dresses, suits and boots by quality, prices in Anchors and halves, quotes, wearing them, smaller ports |
 | `server-staging-check` | the staging config and all its refusals; a fresh database with paid calls off and no invites; admin commands validated |
 
 The same checks, dry-run builds of the development and staging configs, and Nova's Chromium smoke test against a local Worker and D1 run in GitHub Actions.

@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 21 Dec — Clothes and boots by quality (Flare), ordered by Kafeii as an exception to the freeze
+
+- Branch `flare/solo-clothing-qualities`, on top of #181. Prices and names in `solo/server/lib/goods.mjs`; rules in `solo/server/CONTINUITY.md`.
+- Price-list row ids are positional (`pl-6-3`): **only append rows** to the Atlas price list, never insert, or saved items change identity.
+
 ## 21 Dec — Shopping and the DM's voice (Flare), found in the first live session after #178
 
 - Branch `flare/solo-shopping-voice` on `a677f2f`. Fixes only: goods ranked in both languages, purchases with a private note, "le compro…", never charging more than the player named, honest answers with the real goods, and no program talk in the story. Details in `solo/server/CONTINUITY.md`.
