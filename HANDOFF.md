@@ -1140,3 +1140,8 @@ None. Everything is on `main`.
 
 ### Living Relationships — Nova, 20 Dec 2026
 Branch `nova/solo-living-relationships` targeting `nova/solo-rpg`. Private per-save bounded social continuity tracks committed contact, party changes, travel, accomplishments and standing deltas. NPC-to-NPC ties require witnessed adjacent attributed dialogue or actual shared travel; rapport changes are limited, contextual and not canonical or romantic claims. Current scene only in bounded narrator context; direct relationship actions and optional director initiatives never force the player's acceptance. New bilingual accessible relationship panel, independent signed trust/respect/affection meters, milestones, familiar conversation choices and observed NPC links; assets alpha CSS v29 / JS v56. Legacy saves acquire history prospectively; no new model calls, schema migrations, secrets, or budget changes. Pure social regression and syntax checks passed locally; full narrator, server and browser CI required before merge.
+
+
+## 21 Dec — Solo shared monthly AI budget (Nova)
+
+- Owner reports adding USD 30 in provider credits and explicitly approves raising the shared monthly live ceiling from USD 30 to USD 60. Only the existing generated live-profile cap and its log/test expectations change; mock remains zero. Existing D1 spend, reservations, per-user/owner caps, minute protection, model routing, credentials, kill switch and saves remain unchanged. No payment or provider setting change performed. Actual config generator verified locally in all four profiles against the previous output, identical except for the approved global limit. Full CI and rollout pending. Branch `nova/solo-budget-sixty`.
