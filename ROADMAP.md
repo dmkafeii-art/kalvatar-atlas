@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (21 Dec):** persist temporary save-local companions from in-character willing accompaniment, prioritize party context, require explicit separation, and support player-attested recovery of narrative-only local companions via private correction. No canon, magic or paid calls changes. `nova/solo-temporary-companions`.
+
 - **Implemented — Nova (21 Dec; CI pending):** save-local narrator NPC name pool; reserve Atlas names/aliases/house members and save names; enforce candidate IDs and protect explicit canonical introductions; persist new actors. Spellcasting deferred by owner. Branch `nova/solo-npc-name-pool`.
 
 - **Mechanical sheet implemented; class resources pending — Nova (21 Dec):** owner-approved optional advanced RPG sheet: imported six ability scores, class/level, true proficiency and trained skills, max HP; existing-save profile edit must preserve equipment, purse, relationships, progress and injuries. Legacy origin rules stay intact. Class resources and spellcasting are subsequent mechanical work; no lore changes. `nova/solo-advanced-sheet`.
