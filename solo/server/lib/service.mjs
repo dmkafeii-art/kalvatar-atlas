@@ -647,7 +647,12 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       await release();
       await finish(e.code || 'error');
       if (e instanceof TurnError) return error(e.status, e.code);
-      if (e?.code?.startsWith?.('narrator_')) return error(503, e.code);
+      if (e?.code?.startsWith?.('narrator_')) {
+        // The lease has been released and usage settled; this request did not
+        // commit. Return only safe structured metadata, never provider bodies.
+        const retryAfter=e.code==='narrator_rate_limited'&&Number.isSafeInteger(e.retryAfter)&&e.retryAfter>0?e.retryAfter:null;
+        return error(503,e.code,{notCommitted:true,...(retryAfter!=null?{retryAfter}:{}),quotas:await budget.status(user.userId)},retryAfter!=null?{'Retry-After':String(retryAfter)}:{});
+      }
       throw e;
     }
 

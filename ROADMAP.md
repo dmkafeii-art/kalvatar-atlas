@@ -263,3 +263,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova (21 Dec; CI pending):** distinguish NPC dialogue direction from player speech in mixed/parenthesized roleplay; route explicit private speaker requests through scene direction; preserve NPC presence and player agency. Branch `nova/solo-npc-dialogue-direction`.
 
 - **Implemented — Nova (21 Dec; pending CI):** restore player-attested scene participants not registered by earlier narration; scoped confirmation, preserve pending dialogue, no party/quest/economy or canonical changes. Branch `nova/solo-scene-cast-repair`.
+
+- **Implemented — Nova (21 Dec; pending CI):** distinguish provider rate limits from provider billing exhaustion; bounded retries within reserved attempts, retry guidance and accessible recovery without changing model routing or budget caps. Branch `nova/solo-provider-recovery`.
