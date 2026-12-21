@@ -1,3 +1,4 @@
+import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, NAME_ROLES } from './npc-names.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
@@ -2111,6 +2112,9 @@ export function createEngine({ world, scenarios = [] }) {
     const mealMessage=oocOnly&&mealRequest?textOf(mealRequest.message,lang):(selected?.mealFor||selected?.id==='look:meal-order')?textOf(branch.text,lang):null;
     const directedUnavailableText=directionUnavailable?(castDraft?(lang==='es'?'La presencia de '+castDraft.name.es+' no quedó registrada. Si ya estaba en esta escena, confirma abajo para restaurarla y continuar su respuesta. Tu personaje no ha hablado ni actuado.':'The scene record is missing '+castDraft.name.en+'. If they were already here, confirm below to restore their presence and continue their reply. Your character has not spoken or acted.'):(lang==='es'?'No encuentro un PNJ conocido y presente que coincida con «'+requestedSpeaker+'». Tu personaje no ha hablado ni actuado. Comprueba su identidad o ubicación; no puedo restaurar a alguien ausente de otro lugar ni añadir invitados a un cuarto privado.':'No unique known NPC named “'+requestedSpeaker+'” is present. Your character has not spoken or acted. Check their identity or location; an absent NPC elsewhere or an extra private-room guest cannot be restored here.')):null;
     const brokerMessage=selected?.broker?textOf(branch.text,lang):null;
+    if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage){
+      narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs);
+    }
     const told = brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
     if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage)record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
@@ -2118,7 +2122,7 @@ export function createEngine({ world, scenarios = [] }) {
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
     // Dropping a bad speaker label is not enough: that would leave impossible dialogue in prose.
-    const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id);
+    const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id)&&nv.value.newNpc?.id!==id;
     const apartIds=new Set((next.history.sceneApart||[]));
     const wrongScene=id=>absentSpeaker(id)&&(apartIds.has(id)||Boolean(ctx.conversation.newAddressee)||Boolean(state.npcs[id]?.met));
     if(!oocOnly&&(wrongScene(told.proposal?.speaker)||(Array.isArray(told.proposal?.speech)&&told.proposal.speech.some(x=>wrongScene(x?.npc))))){
@@ -2128,7 +2132,7 @@ export function createEngine({ world, scenarios = [] }) {
         ? (lang==='es'?'Te despides y cada uno sigue su camino.':'You part company and each go your own way.')
         : (lang==='es'?'Puedes dirigirte a la persona que buscas. El interlocutor anterior no responde en esta escena.':'You can approach the person you seek. Your previous interlocutor does not answer in this scene.');
       Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
-      delete nv.value.interlude;delete nv.value.aftermath;
+      delete nv.value.interlude;delete nv.value.aftermath;delete nv.value.newNpc;
     }
     // In a directed NPC beat, every dialogue quote must belong to a present
     // NPC, including the requested speaker. Never relabel words guessed by the
@@ -2150,7 +2154,23 @@ export function createEngine({ world, scenarios = [] }) {
     if(selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
       const fact=narrateCtx.resolution.authored;
       Object.assign(nv.value,{narration:fact,speaker:null,speech:[],proposals:[],summary:fact.slice(0,200)});
-      delete nv.value.interlude;delete nv.value.aftermath;
+      delete nv.value.interlude;delete nv.value.aftermath;delete nv.value.newNpc;
+    }
+    // Naming is an engine-owned identity, never a change to public Atlas lore.
+    if(!oocOnly&&!direction){
+      const conflict=conflictingIntroduction(nv.value.narration,narrateCtx,reservedNpcNames(world,next),nv.value.newNpc);
+      if(conflict||told.proposal?.newNpc&&!nv.value.newNpc){
+        record.rejected.push({stage:'narrate',why:'discarded an unauthorized NPC introduction'});
+        const fact=narrateCtx.resolution.authored;
+        const fallback=lang==='es'?'La persona permanece sin presentarse. Puedes continuar la conversación.':'The person has not introduced themselves. You can continue the conversation.';
+        Object.assign(nv.value,{narration:fact||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:(fact||fallback).slice(0,200)});
+        delete nv.value.newNpc;delete nv.value.interlude;delete nv.value.aftermath;
+      }
+    }
+    if(nv.value.newNpc){
+      const n=nv.value.newNpc, name={en:n.name,es:n.name},role=NAME_ROLES[n.role];
+      next.npcs[n.id]={id:n.id,entry:null,saveLocal:true,name,role,placeId:next.location.placeId,siteId:next.location.siteId??null,status:'present',met:true,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
+      narrateCtx.npcs.push({id:n.id,name:n.name,role:textOf(role,lang),companion:false,relationship:next.npcs[n.id].relationship,memory:[]});
     }
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
