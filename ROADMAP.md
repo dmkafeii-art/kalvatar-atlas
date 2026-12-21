@@ -161,4 +161,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (owner approval, 19 Dec):** test-merged Flare's Hunter-cluster audit (#100), synchronized the Iron price and bell counts in Anchors, Spanish contract Board terminology, rebuilt derived world data; full CI and publication pending.
 
-- **In progress — Nova (20 Dec):** Living Origins: broader bilingual life-path choices, personal memory hooks, save-local opportunities and conservative repeated-request guidance. No canon, secrets, budget or stat balance changes.
+- **Implemented — Nova (20 Dec):** Living Origins adds 39 bilingual life-path choices and potential personal connection prompts; RPG stores validated choices, offers grounded opportunities and a conservative repeat-request signal. 3,840 bilingual combinations and targeted local regressions pass. Full CI and deployment pending. No canon, secrets, budget or stat balance changes.
