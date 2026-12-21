@@ -172,6 +172,10 @@ export function validateState(state, world) {
     const q=hist.castOffer;
     if(!q||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!isText(q.name,120)||!q.name.trim()||!isText(q.note,500)||!q.note.trim()||!isText(q.candidateId,96)||!ID.test(q.candidateId))fail('scene cast offer');
   }
+  if(hist.krystaBrokerQuote!=null){
+    const q=hist.krystaBrokerQuote;
+    if(!isInt(q.turn,1,hist.turns)||!/^custom:item:[0-9]+$/u.test(q.itemId)||!isInt(q.appraisalTurn,1,q.turn)||!isInt(q.paperTurn,q.appraisalTurn,q.turn)||!isInt(q.gross,1,LIMITS.bits)||q.tax!==Math.ceil(q.gross/10)||q.net!==q.gross-q.tax||q.net<=0)fail('Krysta broker quote');
+  }
   if(hist.purchaseOffer!=null){
     const q=hist.purchaseOffer;
     if(!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits)))fail('market quote');

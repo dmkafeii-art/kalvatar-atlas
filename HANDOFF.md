@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 21 Dec — Solo Krysta broker continuity
+
+- The inventory action now brings an appraised, documented crystal to a save-local Exchange buyer in Goldwind's banking quarter. It registers that broker in the engine, shows gross, Registry tenth and net, and stores the firm quote. The quote is not a sale. Direct-playtest offers use the current appraisal midpoint with no brokerage commission; no Atlas canon changed. Confirming Registry presentation and the exact offer is a separate double-tap action; only then does the server settle one crystal and credit net coins. Quote expiry by replacement, stale acceptance, missing item, changed appraisal, remote sale and insufficient purse capacity fail closed. No model calls, save migration or provider changes. Real player saves were not used to test this patch. Branch `blub/solo-krysta-broker`.
+
+
 ## 2026-12-20 — Origins UX/UI refinement (Nova)
 
 - Kafeii requested a more polished quiz. Shared `origins.js?v=2` and `origins.css?v=2`: six-option catalog pagination with accent-insensitive bilingual search; illustrated race/place cards; clear selection, segmented progress, editable answer history, sticky action controls, two-column review dossier with homeland art, readable attributes and proficiencies, compact mobile stack, parchment and dark colors. Manual/PDF entry and existing final handoff remain available.
