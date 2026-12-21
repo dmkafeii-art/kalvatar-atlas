@@ -265,9 +265,38 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const buy=engine.affordances(state).find(a=>a.id==='buy:pl-6-3');assert(buy?.available);
   const ctx=engine.contextFor(state,{type:'free',text:en?'Didi, can we find fine clothes?':'Didi, ¿dónde compramos ropa elegante?'},engine.affordances(state),[]);
   assert(ctx.clothingMarket.some(a=>a.id==='buy:pl-6-3'));
-  const browse=await run(state,en?'Didi, let us find a tailor and buy a black shirt with trousers.':'Didi, vamos a buscar un sastre para comprar una camisa negra con pantalones.');
+  const browse=await run(state,en?'Didi, where can we buy fine clothes?':'Didi, ¿dónde compramos ropa elegante?');
   assert.equal(browse.response.delta.bits,0);assert.equal(browse.response.delta.minutes,0);assert.deepEqual(browse.state.party,state.party);
   assert(browse.response.choices.some(a=>a.id.startsWith('buy:pl-6-')));
+  assert(browse.response.choices.some(a=>a.id==='shop:clothing'));
+  const visit=await run(state,en?'Didi, let us find a tailor and buy a black shirt with trousers.':'Didi, vamos a buscar un sastre para comprar una camisa negra con pantalones.');
+  const keeper=visit.state.history.clothingShop;
+  assert(keeper&&keeper!==person.id);assert.equal(visit.state.history.focus,keeper);
+  assert.equal(visit.response.delta.minutes,5);assert.equal(visit.response.delta.bits,0);assert.deepEqual(visit.state.inventory,state.inventory);assert.deepEqual(visit.state.party,state.party);
+  assert.equal(visit.response.speaker?.id,keeper);assert(visit.response.choices.some(a=>a.id==='talk:'+keeper));
+  const saved=JSON.parse(JSON.stringify(visit.state));validateState(saved,world);
+  const shopCtx=engine.contextFor(saved,{type:'free',text:en?'Good morning. What fabrics do you have?':'Buenos días. ¿Qué telas tiene?'},engine.affordances(saved),[]);
+  assert.equal(shopCtx.conversation.focus.id,keeper);assert.equal(shopCtx.clothingShop.keeper,keeper);
+  assert(shopCtx.npcs.some(n=>n.id===person.id));assert(shopCtx.npcs.some(n=>n.id===keeper));for(const id of ['pl-6-0','pl-6-1','pl-6-2','pl-6-3'])assert(shopCtx.clothingMarket.some(a=>a.id==='buy:'+id));
+  assert(buildPrompt('narrate',shopCtx).turn.includes('clothingShop'));
+  const talker={...createMockNarrator(),narrate(ctx){assert.equal(ctx.clothingShop.keeper,keeper);assert(ctx.npcs.some(n=>n.id===keeper));return {proposal:{narration:en?'“Have a look at the cloth here.”':'“Mira las telas de aquí.”',speaker:keeper,speech:[{index:0,npc:keeper}],choices:[],proposals:[],summary:'Conversation with shopkeeper'},usage:null};}};
+  const talk=await run(saved,en?'Good morning, what fabrics do you have?':'Buenos días, ¿qué telas tiene?',talker);
+  assert.equal(talk.response.speaker?.id,keeper);assert.equal(talk.state.history.focus,keeper);assert.equal(talk.response.delta.bits,0);
+  const named=saved.npcs[keeper].name[language];
+  const inShopQuote=await run(talk.state,en?named+', how much are fine clothes?':named+', ¿cuánto cuesta la ropa elegante?');
+  assert.equal(inShopQuote.response.speaker?.id,keeper);assert.equal(inShopQuote.response.delta.bits,0);assert(inShopQuote.state.history.purchaseOffer);
+  const inspect=await run(inShopQuote.state,en?'May I inspect the stitching?':'¿Puedo mirar las costuras?',talker);
+  assert(inspect.state.history.purchaseOffer?.explicitOnly);assert.equal(inspect.response.delta.bits,0);
+  const casual=await run(inspect.state,en?'Yes':'Sí',talker);
+  assert.equal(casual.response.delta.bits,0);assert(casual.state.history.purchaseOffer?.explicitOnly);
+  const inShopBuy=await run(casual.state,en?"I'll take it":'Me lo llevo');
+  assert.equal(inShopBuy.response.speaker?.id,keeper);assert.equal(inShopBuy.response.delta.bits,-200);assert.equal(inShopBuy.state.inventory.find(x=>x.itemId==='pl-6-3').qty,1);
+  const leave=await run(inShopBuy.state,en?'I leave the shop':'Salgo de la tienda');
+  assert(!leave.state.history.clothingShop);assert(!engine.contextFor(leave.state,{type:'free',text:'hello'},engine.affordances(leave.state),[]).npcs.some(n=>n.id===keeper));
+  const again=await run(leave.state,en?'I return to the clothing shop':'Regreso a la tienda de ropa');
+  assert.equal(again.state.history.clothingShop,keeper);assert.equal(Object.keys(again.state.npcs).length,Object.keys(visit.state.npcs).length);
+  const move=await run(again.state,{type:'choice',choiceId:'move:market'},createMockNarrator());
+  assert(!move.state.history.clothingShop);assert.deepEqual(move.state.party,state.party);
   const descriptive=await run(state,en?'I buy a black tailored outfit':'Compro un conjunto negro elegante');
   assert.equal(descriptive.response.delta.bits,0); assert.equal(descriptive.state.history.purchaseOffer.items[0].id,'pl-6-3');
   assert(descriptive.response.choices.some(a=>a.id.startsWith('buy:confirm:')));
@@ -298,5 +327,5 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const remote=structuredClone(result.state);remote.location.siteId='market';remote.npcs[person.id].siteId='market';
   assert(!engine.affordances(remote).some(a=>a.id.startsWith('buy:confirm:')));
  }
- console.log('P0 clothing market: canonical price range, browse, OOC no-pay, persisted quote, chat/button confirmation, stale quote, funds, companion, and outfit checks passed (EN/ES).');
+ console.log('P0 clothing market: persistent shopkeeper, companion, return, conversation and explicit post-conversation acceptance; canonical price range, browse, OOC no-pay, persisted quote, chat/button confirmation, stale quote, funds, companion, and outfit checks passed (EN/ES).');
 }

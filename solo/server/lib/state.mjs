@@ -150,6 +150,7 @@ export function validateState(state, world) {
     if(n.companionSeparated!=null&&typeof n.companionSeparated!=='boolean')fail('companion separation');
     // Optional, for people born in the story: the last turn they were in the scene, whether they still have no
     // name of their own, and the agreement they made with the player (settled terms, never a pending charge).
+    if(n.shopKind!=null&&(n.shopKind!=='clothing'||!n.saveLocal||n.entry!=null))fail('shopkeeper');
     if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
     if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
@@ -187,13 +188,14 @@ export function validateState(state, world) {
   }
   if(hist.purchaseOffer!=null){
     const q=hist.purchaseOffer;
-    if(!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||(i.good!=null&&!world.good(i.good))||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits)))fail('market quote');
+    if(q.explicitOnly!=null&&q.explicitOnly!==true||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||(i.good!=null&&!world.good(i.good))||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits)))fail('market quote');
   }
   if (hist.lastExchange != null) {
     const x = hist.lastExchange;
     if (!world.isPlace(x.placeId) || (x.siteId != null && !world.siteOf(x.placeId, x.siteId)) ||
       !isText(x.player, 220) || !isText(x.reply, 360)) fail('history exchange');
   }
+  if(hist.clothingShop!=null&&state.npcs[hist.clothingShop]?.shopKind!=='clothing')fail('clothing shop');
   if (hist.focus != null && (typeof hist.focus !== 'string' || !ID.test(hist.focus))) fail('history focus');
   if (hist.sceneApart != null && (!Array.isArray(hist.sceneApart) || hist.sceneApart.length > LIMITS.npcs ||
     new Set(hist.sceneApart).size !== hist.sceneApart.length || hist.sceneApart.some(id=>typeof id!=='string'||!ID.test(id)||!state.npcs[id]))) fail('history scene separation');

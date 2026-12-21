@@ -79,7 +79,7 @@ Reported in play: a player looking for clothes was told what "the shop controls"
 - Goods were ranked with labels in the save's language only. Somebody who plays in English and writes in Spanish made the narrator lose the clothes from its short list, and it denied they existed. Labels now count in both languages.
 - A private note in the same line blocked every purchase. Now only a note that holds the purchase back does ("don't pay yet").
 - "Le compro ropa a X", "I'll buy her…", "X, compro…" and "por 2 Mareas" are read. The player is never charged more than the figure they named.
-- Nova's market work (`c947988`) is the base: a local clothing catalogue, a saved quote with a confirm button and receipts without a model call. This adds the rest: other goods reach the narrator with real prices (`resolution.market`), and a refusal lists the closest ones.
+- Nova's market and shop work (`c947988`, #184) is the base: a clothing shop with its keeper, a local catalogue, a saved quote with a confirm button and receipts without a model call. This adds the rest: other goods reach the narrator with real prices (`resolution.market`), and a refusal lists the closest ones.
 - Clothes are in half the scenes of a story. Her catalogue opened on words as common as "quiero", "dónde" or "take" next to any garment ("quiero que Nell se ponga el vestido"). Now it needs a trade word, or wanting, needing or looking for a garment that is nobody's yet.
 - The DM speaking as the program ("I can't deduct the money", "shop controls") is removed from the story. Measured on 20,000 published paragraphs: nothing legitimate was cut.
 - Regression from #178, fixed: the clean answer to a private note was removed together with the bookkeeping.

@@ -60,6 +60,8 @@ ok(spokenPrice(100, 'es') === '1 Ancla' && spokenPrice(150, 'en') === '1½ Ancho
 
 // ---------------------------------------------------------------- they are real clothes
 {
+  const quoted = (await play(start(), 'Compro botas buenas')).state, labels = E.affordances(quoted).filter(a => a.kind === 'buy').map(a => a.label.es);
+  ok(labels.some(l => /^Confirma: .* · 1 Ancla$/.test(l)) && labels.includes('Compra: Botas buenas (1 Ancla)') && !labels.some(l => /1 anclas|0\.1 orsales/i.test(l)), 'the buttons say the price the same way');
   let r = await play(start(), 'Compro un traje a la medida y me lo pongo'); ok(r.response.delta.bits === 0 && /1½ Anclas/.test(r.response.narration), 'buying to wear it shows the price too');
   r = await play(r.state, 'Lo compro y me lo pongo'); const worn = r.state;
   ok(worn.outfit?.worn === 'goods:suit-fitted' && /medida/.test(E.playerView(worn).wornOutfit?.es || ''), 'bought and worn');
@@ -67,8 +69,26 @@ ok(spokenPrice(100, 'es') === '1 Ancla' && spokenPrice(150, 'en') === '1½ Ancho
   ok(E.affordances(r.state).some(a => a.id === 'change:goods:clothes-good' && a.available), 'and can be put on later');
   const broke = start('es', 50); ok(E.affordances(broke).some(a => a.id === 'buy:goods:clothes-good' && !a.available && a.reason === 'purse'), 'too dear is shown as too dear');
 }
-for (const lang of ['en', 'es']) { const r = await play(start(lang), 'Busco una tienda de vestidos'); ok(/1 (?:Ancla|Anchor)\b/.test(r.response.narration) && /1½/.test(r.response.narration) && r.response.choices.some(c => c.id.startsWith('buy:')) && r.record.calls.length === 0, lang + ' looking for a shop shows the whole shelf, with no model call');
-  await play(start(lang), 'Nell, ¿me ayudas a elegir ropa a la venta?'); }
+// ---------------------------------------------------------------- the clothing shop and its keeper (Nova, #184)
+for (const lang of ['en', 'es']) for (const text of ['Busco una tienda de vestidos', 'Nell, llévame a una tienda de ropa', 'I look for a dress shop', 'Take me to a tailor', 'Busco un zapatero']) {
+  const r = await play(start(lang), text), keeper = r.state.history.clothingShop;
+  ok(keeper && r.response.speaker?.id === keeper && r.response.delta.bits === 0 && r.record.calls.length === 0, lang + ' looking for a shop finds one: ' + text);
+  const sale = E.affordances(r.state).filter(a => a.id.startsWith('buy:')).map(a => a.id);
+  ok(['buy:goods:clothes-good', 'buy:pl-6-2', 'buy:goods:boots-harbor'].every(id => sale.includes(id)), lang + ' with every quality on its shelves: ' + text);
+}
+for (const lang of ['en', 'es']) {
+  const say = (en, es) => lang === 'es' ? es : en, shop = (await play(start(lang), say('I enter the clothing shop', 'Entro en la tienda de ropa'))).state, keeper = shop.history.clothingShop;
+  let r = await play(shop, say('How much is a dress?', '¿Cuánto cuesta un vestido?'));
+  ok(r.response.speaker?.id === keeper && /1 (?:Anchor|Ancla)\b/.test(r.response.narration) && /1½/.test(r.response.narration) && /15/.test(r.response.narration) && r.response.delta.bits === 0, lang + ' the keeper names the price of each quality');
+  r = await play(r.state, say('I buy the good dress', 'Compro el vestido bueno'));
+  ok(r.response.speaker?.id === keeper && r.response.delta.bits === 0 && !/×|Confirm/.test(r.response.narration.replace(/^\d+ × /, '')) && /1 (?:Anchor|Ancla)\b/.test(r.response.narration), lang + ' the keeper quotes it by its own name: ' + r.response.narration);
+  const inspect = await play(r.state, say('I look at the stitching', 'Miro las costuras'));
+  ok(inspect.state.history.purchaseOffer?.explicitOnly === true && inspect.state.history.purchaseOffer.items[0].good, lang + ' the quote keeps its quality while they talk');
+  r = await play(inspect.state, say("I'll take it", 'Lo compro')); ok(r.response.delta.bits === -100 && got(r.state) === '1 goods:dress-good', lang + ' and is paid once, when accepted');
+  r = await play(shop, say('I buy a dress for 5 Tides', 'Compro un vestido por 5 Mareas')); ok(r.response.speaker?.id === keeper && r.response.delta.bits === 0 && /1 (?:Anchor|Ancla)\b/.test(r.response.narration), lang + ' the keeper turns down too little, and says the price');
+  const ctx = E.contextFor(shop, { type: 'free', text: say('Which would you wear?', '¿Cuál usarías tú?') }, E.affordances(shop), []);
+  ok(ctx.clothingMarket.some(g => g.price === 1500) && buildPrompt('narrate', { ...ctx, resolution: {} }).turn.length <= BUDGET.narrate.turn, lang + ' the narrator knows the whole shelf, inside its budget');
+}
 { const s = start(), ctx = E.contextFor(s, { type: 'free', text: 'Nell, ¿dónde venden vestidos?' }, E.affordances(s), []); ok(ctx.clothingMarket.some(g => g.name === 'Ropa buena de diario' && g.price === 100) && buildPrompt('narrate', { ...ctx, resolution: {} }).turn.length <= BUDGET.narrate.turn, 'and the narrator knows it when it speaks'); }
 // ---------------------------------------------------------------- clothes in a scene are not a shop
 for (const text of ['Nell, ¿dónde dejaste tu abrigo?', 'Quiero que Nell se ponga el vestido azul', 'Llevo mi abrigo sobre los hombros', 'Me quito las botas y busco una silla', 'I want to take off my coat', 'I take her coat and find a chair', 'I need to wash my shirt', 'Busco a Nell entre la gente, lleva un vestido rojo', '(quiero que Nell use un vestido rojo)'])

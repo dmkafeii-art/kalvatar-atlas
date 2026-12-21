@@ -45,7 +45,8 @@ for (const lang of ['en', 'es']) {
 // ---------------------------------------------------------------- what is on sale is on sale in any language
 for (const save of ['en', 'es']) for (const text of ['I look for a dress shop', 'Busco una tienda de vestidos', 'Take me somewhere to buy clothes', 'Llévame a una tienda de ropa']) {
   const r = await play(start(save), text);
-  ok(/working clothes|ropa de trabajo/i.test(r.response.narration) && r.response.delta.bits === 0, save + ' save, the real goods: ' + text);
+  ok((r.state.history.clothingShop || /working clothes|ropa de trabajo/i.test(r.response.narration)) && r.response.delta.bits === 0, save + ' save, a shop or its real goods: ' + text);
+  ok(E.affordances(r.state).some(a => a.id === 'buy:' + clothes.id), save + ' save, and they can be bought there: ' + text);
 }
 for (const save of ['en', 'es']) for (const text of ['I look for a stall that sells bread', 'Busco un puesto donde comprar pan']) {
   await play(start(save), text);
