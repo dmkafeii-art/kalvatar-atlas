@@ -3,7 +3,7 @@ import { validateCustomInventory } from './inventory-corrections.mjs';
 // Versioned save state for Kalvatar: Tales of the Isles.
 // A save is two JSON documents: `state` (everything the player may see) and `secret` (server only: the dice seed
 // and the hidden truths of save-local scenes). Nothing in either is ever written back to the Atlas.
-import { createCharacter, normalizeNarrative, SKILLS } from '../../character.mjs';
+import { createCharacter, normalizeNarrative, SKILLS, characterMaxHealth, skillBonus } from '../../character.mjs';
 import { RULES_VERSION, ATTRIBUTES, DIFFICULTIES } from '../../rules.mjs';
 import { validatePersonalPlaces } from './personal-places.mjs';
 import { validateDirector } from './world-director.mjs';
@@ -67,7 +67,7 @@ export function newState({ characterInput, preferences, origin = {}, start, lang
   if (homeland !== null && !world.lore.homelands.some(h => h.id === homeland)) fail('unknown homeland');
   if (faith !== null && world.entry(faith)?.category !== 'gods') fail('unknown faith');
   if (people !== null && !world.lore.peoples.some(p => p.id === people && p.playable)) fail('unknown people');
-  const max = DRAFT.maxHealth(character.attributes);
+  const max = characterMaxHealth(character);
   return {
     schemaVersion: STATE_SCHEMA_VERSION,
     worldVersion,
@@ -107,6 +107,7 @@ export function validateState(state, world) {
   if (!ATTRIBUTES.every(a => Number.isInteger(state.character.attributes[a]))) fail('attributes');
   const h = state.health;
   if (!isInt(h?.max, 1, 999) || !isInt(h.current, 0, h.max) || !Array.isArray(h.conditions) || h.conditions.length > LIMITS.conditions || !h.conditions.every(c => DRAFT.conditions.includes(c))) fail('health');
+  if(state.character.advanced&&h.max!==characterMaxHealth(state.character))fail('advanced health maximum');
   if (!isInt(state.purse?.bits, 0, LIMITS.bits)) fail('purse');
   validateBanking(state,LIMITS);
   if (state.workDay != null) {
@@ -200,7 +201,7 @@ export function validateState(state, world) {
     if(state.status!=='active'||!isInt(p.baseVersion,1,1e9)||!isText(p.requestId,64)||!isText(p.requestHash,64)||!(/^[a-f0-9]{64}$/).test(p.requestHash)||
       typeof p.diagnostics!=='boolean'||!(a&&(a.type==='free'&&isText(a.text,500)&&a.text.trim()||a.type==='choice'&&isText(a.choiceId,120)))||
       !(p.selected===null||isText(p.selected,120))||!c||!Object.hasOwn(SKILLS,c.skill)||!DIFFICULTIES.includes(c.dc)||!['normal','advantage','disadvantage'].includes(c.mode)||
-      !['harm','time','trust','opportunity','none'].includes(c.stakes)||!isText(c.reason,160)||!isInt(p.modifier,-1,5))fail('pending check');
+      !['harm','time','trust','opportunity','none'].includes(c.stakes)||!isText(c.reason,160)||!isInt(p.modifier,state.character.advanced?-5:-1,state.character.advanced?16:5)||p.modifier!==skillBonus(state.character,c.skill).modifier)fail('pending check');
   }
   const cp = state.checkpoint;
   if (cp != null && (!isInt(cp.turn, 0, hist.turns) || !CHECKPOINT_REASONS.includes(cp.reason) || !world.isPlace(cp.placeId))) fail('checkpoint');
@@ -238,3 +239,6 @@ export function newSecret(seed) {
 
 
 
+
+// A sheet correction changes capacity, not the proportion of injury. No healing and no lost conditions.
+export function rebaseProfileHealth(state){const max=characterMaxHealth(state.character),old=state.health;if(old.max!==max)state.health={...old,max,current:old.current===0?0:Math.max(1,Math.min(max,Math.floor(old.current*max/old.max)))};return state}
