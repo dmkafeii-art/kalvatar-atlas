@@ -160,3 +160,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova**: Alpha 01.6 A Living World (first daily-life pass): randomized starting possessions, sex selection, two-tap discard, food/rest status, rations, everyday actions, elapsed time and calendar. 156 simulated regression assertions pass; browser QA pending.
 
 - **Implemented — Nova (owner approval, 19 Dec):** test-merged Flare's Hunter-cluster audit (#100), synchronized the Iron price and bell counts in Anchors, Spanish contract Board terminology, rebuilt derived world data; full CI and publication pending.
+
+- **In progress — Nova (20 Dec):** Living Origins: broader bilingual life-path choices, personal memory hooks, save-local opportunities and conservative repeated-request guidance. No canon, secrets, budget or stat balance changes.
