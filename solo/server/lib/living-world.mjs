@@ -101,7 +101,9 @@ const FOOD_PORTRAYALS=[
  pair('Patient, observant and quietly kind; asks thoughtful questions, offers practical suggestions without pressure.','Paciente, observador y discretamente amable; hace preguntas atentas y ofrece sugerencias prácticas sin presión.'),
  pair('Blunt but good-hearted; likes stories of travel, speaks plainly, offers a joke rather than mockery.','Directo pero de buen corazón; disfruta las historias de viaje, habla con franqueza y bromea sin burlarse.')
 ];
+export const isScheduledRosterNpc=entry=>Object.hasOwn(NPCS,entry);
 export const npcIdentity=(n,lang='en')=>{
+ if(n?.saveLocal&&n.id.startsWith('local:scene:')){const approved=npcPersonality(n.entry,lang);return {saveLocal:true,sceneVisitor:true,...(n.entry?{atlasRef:n.entry}:{}),...(approved?{portrayal:approved}:{})};}
  const approved=!n?.saveLocal?npcPersonality(n?.entry,lang):null;
  if(!n?.saveLocal&&(Object.hasOwn(NPCS,n?.entry)||approved))return {entry:n.entry,romanceAllowed:false,...(NPCS[n.entry]?.age!=null?{age:NPCS[n.entry].age}:{}),...(approved?{portrayal:approved}:{})};
  if(!n?.saveLocal)return null;
