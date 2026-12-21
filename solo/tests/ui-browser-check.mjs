@@ -116,7 +116,7 @@ try{
  check(await ev("document.querySelector('#hero').textContent==='UI Smoke'"),'character rendered');
  await click('#preferencesShortcut');
  await until(()=>ev("!!document.querySelector('#gamePreferences-narrator')"),'Session Zero controls');
- await ev("const n=document.querySelector('#gamePreferences-narrator');n.value='witty';n.dispatchEvent(new Event('change'));true");
+ await ev("(()=>{const n=document.querySelector('#gamePreferences-narrator');n.value='witty';n.dispatchEvent(new Event('change'));return true})()");
  await click('#savePreferences');await waitIdle();
  check(await ev("document.querySelector('#preferencesStatus').textContent.includes('Preferences saved')"),'preferences update without turn');
  check(await ev("document.querySelector('#gamePreferences-narrator').value==='witty'"),'narrator style visible');
@@ -124,13 +124,14 @@ try{
  check(await ev("document.querySelector('#inventoryPanel').open && document.querySelector('#inventory').textContent.includes('Plain dagger')"),'starting inventory visible');
  check(await ev("!!document.querySelector('#inventoryShortcut') && !document.querySelector('#pronouns')"),'inventory shortcut and revised identity form');
  check(await ev("document.querySelector('#bits').textContent==='6 Tides'"),'starting purse uses Atlas denominations');
- await ev("const n=document.querySelector('#purseUnit');n.value='1';n.dispatchEvent(new Event('change'));true");
+ await ev("(()=>{const n=document.querySelector('#purseUnit');n.value='1';n.dispatchEvent(new Event('change'));return true})()");
  check(await ev("document.querySelector('#bits').textContent==='60 Bits'"),'purse can show exact Bits without changing money');
  await click('#lang');await until(()=>ev("document.documentElement.lang==='es' && !document.querySelector('#lang').disabled"),'purse language Spanish');
  check(await ev("document.querySelector('#bits').textContent==='60 Olas'"),'localized denomination');
  await click('#lang');await until(()=>ev("document.documentElement.lang==='en' && !document.querySelector('#lang').disabled"),'purse language English');
- await ev("const n=document.querySelector('#purseUnit');n.value='100';n.dispatchEvent(new Event('change'));true");
+ await ev("(()=>{const n=document.querySelector('#purseUnit');n.value='100';n.dispatchEvent(new Event('change'));return true})()");
  check(await ev("document.querySelector('#bits').textContent==='6 Tides'"),'purse returns to higher denominations');
+ check(await ev("!!document.querySelector('#bankPanel')&&!!document.querySelector('#bankTransferForm')&&!!document.querySelector('#coinExchangeForm')"),'banking and exact coin exchange controls are rendered');
  check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.includes('Adventure begins')"),'initial checkpoint visible');
  check(await ev("document.querySelector('#deathModeLabel').textContent.length>0"),'death preference visible');
  check(await ev("document.querySelector('#lifeNotice').hidden && !document.querySelector('#freeForm').hidden"),'active adventure controls');

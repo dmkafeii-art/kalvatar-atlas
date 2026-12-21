@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 21 Dec — Reckoners savings and exact cash (Nova)
+
+- Owner approved an independent physical purse and a savings deposit at the Hall. v63 introduces save-local principal (no unratified interest or fees), explicit Goldwind banking-quarter deposit/withdraw and exact denomination exchange, validated nonnegative integers and equal-value conservation. Old saves remain valid; tracked purse counts are reconciled for wages, purchases, sales, corrections and other trusted coin effects, with exact change. Banking uses the existing save owner/version/lease/idempotency/Retcon transaction; zero narration, zero time, no remote or private-room transaction. The narrator sees the separate principal as unspendable cash. EN/ES account and coin controls on the character sheet/Bank shortcut. Synthetic engine checks and 26,740 conservation checks passed locally; full CI/production verification pending. No production save or private info in this code commit. Branch `nova/solo-reckoners-account`.
+
 ## 21 Dec — Purse denominations (Nova)
 
 - Owner asked for Anchors/Tides instead of a purse shown as tens of thousands of Bits. v62 uses the Atlas exact ratios: 1 Tide=10 Bits, 1 Anchor=100 Bits, 1 Orsal=1,000 Bits. The purse defaults to Anchors and remainders, with an EN/ES display-only local preference for Orsals, Anchors, Tides or Bits; receipt and journal use compact highest denominations. No physical coin inventory, change-making fees, balance/ledger migration, prices, AI or save effects. Syntax and more than 21,000 exact-value arithmetic checks passed locally; browser assertions extended, full CI pending. Branch `nova/solo-purse-denominations`.

@@ -1,3 +1,4 @@
+import { bankChoice, bankView, applyBanking, reconcilePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
@@ -1227,6 +1228,7 @@ export function createEngine({ world, scenarios = [] }) {
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang) })),
       quests,
       purse: state.purse.bits,
+      ...(state.reckonersAccount?{reckonersSavingsBits:state.reckonersAccount.balanceBits}:{}),
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
       affordances: (lead?[...prioritized.filter(a=>a.id===lead),...prioritized.filter(a=>a.id!==lead)]:prioritized).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
@@ -1255,6 +1257,8 @@ export function createEngine({ world, scenarios = [] }) {
     const quests = Object.values(after.quests).filter(q => JSON.stringify(q) !== JSON.stringify(before.quests[q.id])).map(q => ({ id: q.id, title: q.title, status: q.status, stage: q.stage, rewarded: q.rewarded }));
     return {
       bits: after.purse.bits - before.purse.bits,
+      ...((after.reckonersAccount?.balanceBits||0)!==(before.reckonersAccount?.balanceBits||0)||Boolean(after.reckonersAccount)!==Boolean(before.reckonersAccount)?{bank:{institution:'reckoners-hall',deltaBits:(after.reckonersAccount?.balanceBits||0)-(before.reckonersAccount?.balanceBits||0),balanceBits:after.reckonersAccount?.balanceBits||0}}:{}),
+      ...(JSON.stringify(after.purse.coins||null)!==JSON.stringify(before.purse.coins||null)?{coins:after.purse.coins||null}:{}),
       items,
       ...(after.inventory.some(i=>i.examination&&!before.inventory.find(b=>b.id===i.id)?.examination)?{examined:after.inventory.filter(i=>i.examination&&!before.inventory.find(b=>b.id===i.id)?.examination).map(i=>({id:i.id,name:i.name}))}:{}),
       ...(after.inventory.some(i=>currentKrystaEstimate(i.examination?.appraisal)&&!currentKrystaEstimate(before.inventory.find(b=>b.id===i.id)?.examination?.appraisal))?{appraised:after.inventory.filter(i=>currentKrystaEstimate(i.examination?.appraisal)&&!currentKrystaEstimate(before.inventory.find(b=>b.id===i.id)?.examination?.appraisal)).map(i=>({id:i.id,name:i.name,appraisal:i.examination.appraisal}))}:{}),
@@ -1329,6 +1333,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(restoring){delete next.history.purchaseOffer;delete next.history.krystaBrokerQuote;}
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
+    if(!restoring)reconcilePurseCoins(before,next);
 
     // No room state can be created or moved by arbitrary narrator proposals.
     if(!restoring&&!oocOnly){
@@ -1600,9 +1605,26 @@ export function createEngine({ world, scenarios = [] }) {
     return affordances(state).some(a=>a.id===action.choiceId&&a.broker&&a.available);
   }
 
+  // The bank uses only explicit, validated local choice IDs. It never asks a narrator to
+  // determine money or authorization. Same versioned journal/Retcon transaction as a normal turn.
+  function isLocalBanking(state,action){return action.type==='choice'&&bankChoice(action.choiceId)}
+  function settleBanking(state,action){
+    const next=structuredClone(state),turn=state.history.turns+1,lang=state.language;
+    next.history.turns=turn;
+    const result=applyBanking(world,next,action.choiceId,turn,LIMITS);
+    if(result.error)throw new TurnError(result.error,'Reckoners transaction refused',422);
+    next.history.outcomes=[...(next.history.outcomes||[]),{turn,placeId:next.location.placeId,siteId:next.location.siteId,text:{en:result.fact.en.slice(0,LIMITS.outcomeText),es:result.fact.es.slice(0,LIMITS.outcomeText)}}].slice(-LIMITS.outcomes);
+    next.history.recent.push({turn,action:action.choiceId,summary:result.fact[lang].slice(0,200)});
+    if(next.history.recent.length>LIMITS.recentTurns){const old=next.history.recent.shift();if(old.action!=='ooc')next.history.summary=(next.history.summary+' ['+old.turn+'] '+old.summary).slice(-LIMITS.summary);}
+    validateState(next,world);
+    const choices=suggestedActions(affordances(next).filter(a=>a.available),[],next.history.focus).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    return {state:next,response:{turn,language:lang,narration:result.fact[lang],speaker:null,speech:[],action:{id:action.choiceId,kind:'banking',label:result.label},check:null,delta:summarizeDelta(state,next),choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:'local-reckoners',affordance:action.choiceId,rejected:[],calls:[],dice:[]},checkpoint:null};
+  }
+
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
+    if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
     if(action.type==='direction'&&state.status!=='active')throw new TurnError('save_ended','Story direction requires an active character',409);
     state=syncLiving(world,structuredClone(state),clockOf(state));
     expireRoom(state);
@@ -2246,6 +2268,7 @@ export function createEngine({ world, scenarios = [] }) {
     next.history.turns=turn;
     const fixed=applyInventoryCorrection(next,correction,scenarioOf(next),LIMITS,turn);
     if(fixed.error)throw new TurnError(fixed.error,'Inventory correction refused',422);
+    reconcilePurseCoins(state,next);
     const fact={en:fixed.fact.en+' Confirmed by the player; no story time passes.',es:fixed.fact.es+' Confirmado por el jugador; no pasa tiempo.'};
     next.history.outcomes=[...(next.history.outcomes||[]),{turn,placeId:next.location.placeId,siteId:next.location.siteId,text:{en:fact.en.slice(0,LIMITS.outcomeText),es:fact.es.slice(0,LIMITS.outcomeText)}}].slice(-LIMITS.outcomes);
     next.history.recent.push({turn,action:'inventory-correction',summary:fact[lang].slice(0,200)});
@@ -2318,6 +2341,7 @@ export function createEngine({ world, scenarios = [] }) {
     const {pendingCheck,...publicState}=state;
     return {
       ...publicState,
+      banking:bankView(world,state),
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode)}:null,
@@ -2344,7 +2368,7 @@ export function createEngine({ world, scenarios = [] }) {
     };
   }
 
-  return { world, startable, createState, affordances, isLocalAppraisal, isLocalBroker, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, startable, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalBanking, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 

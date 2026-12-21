@@ -426,6 +426,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         lines.push((input?.type==='direction'?(es?'Sugerencia privada al DM: ':'Private GM suggestion: '):(es?'Tú: ':'You: '))+(['free','direction'].includes(input?.type)?input.text:input?.label||shown(q.action?.label,q.language)||(es?'Texto original no registrado.':'Original input not recorded.')));
         lines.push('DM: '+q.narration);
         if(q.check)lines.push(q.check.skill+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?(es?'Éxito':'Success'):(es?'Fallo':'Failure')));
+        if(q.delta?.bank&&!q.restored)lines.push((es?'Saldo de ahorro en los Tesoreros: ':'Reckoners savings balance: ')+q.delta.bank.balanceBits+' Bits');
         if(q.delta?.bits&&!q.restored)lines.push((es?'Bolsa: ':'Purse: ')+(q.delta.bits>0?'+':'')+q.delta.bits+' Bits');
         if(q.interlude&&s.state.preferences?.romance==='private')lines.push(q.interlude,q.aftermath||'');
         lines.push('');
@@ -609,7 +610,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     // idempotency and minute guard; refuse any unexpected model call on this path.
     const localObjective=save.state.status==='active'&&action.type==='free'&&Boolean(objectiveCommand(action.text));
     const localAppraisal=!plan&&engine.isLocalAppraisal?.(save.state,action);
-    const localOnly=localObjective||localAppraisal||!plan&&engine.isLocalBroker?.(save.state,action);
+    const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action));
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null, turnNarrator=narrator;
     if (narrator.live && !localOnly) {
