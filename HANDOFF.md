@@ -976,3 +976,9 @@ None. Everything is on `main`.
 
 - Owner approved Flare’s editorial Hunter batch; integrated PR #100 in a test branch before publication. Trials are held across multiple ports on the same dates; the original iron transfers with the Hunter’s Sigil. Iron at the Crucible: 10 Anchors. Company bell ladder measured in Anchors (unchanged numeric thresholds), with currency conversion at 10 Anchors per Orsal, not an inflated contract pay scale. The river-drake example now represents work across seasons, not a single typical Bronze bounty. Individual Ranking positions and score rules are unchanged. Contract Board translated as Tablero; governing Board remains Junta.
 - All world-data builders reproduced the pre-edit output byte-for-byte and were rerun against the bilingual edits. Spanish share metadata and cache versions updated. Existing legacy secret payloads were compared by entry and remain identical to main; no secret text was added or revealed. Full private storage migration remains separate and necessary. CI and live Pages validation pending.
+
+
+### Nova — 20 Dec 2026 — Living Origins
+- Shared `origins.js?v=3`: 39 new bilingual options across family, caregivers, childhood, talent, mentor, turning point and ambition; ten-question flow and stat allocation unchanged. The final dossier offers possible personal connections, not canonical NPCs.
+- Atlas dossier includes personal connection prompts and downloadable text; tabletop use remains advisory.
+- Local checks: 3,840 bilingual combinations and targeted regressions. Full CI / live verification pending at branch handoff.
