@@ -1,3 +1,4 @@
+import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
 // The validated game engine. It owns every authoritative change: dice, money, items, health, place, quests,
@@ -1084,12 +1085,13 @@ export function createEngine({ world, scenarios = [] }) {
     const activeLead=(legacyKrysta||activeObjective(state)?.kind!=='krysta'&&krystaInquiry(state.history,input.inCharacter))?krystaLead(world,state):null;
     const lead=(activeLead&&offered.some(a=>a.available&&a.id===activeLead.route)?activeLead.route:null)||(engaged?goalLead:null);
     const objective=objectiveContext(state,engaged,lead);
-    const pacing=objective?.stalled||investigation?.revisited?'possible_stall':recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
+    const repeated=repeatedRequest(state,input,action);
+    const pacing=repeated?.count>=2||objective?.stalled||investigation?.revisited?'possible_stall':recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
     return {
       input,
       ...(correctionRequest(input)?{inventoryCorrectionRequest:draftInstructions}:{}),
       customInventory:customInventoryContext(state,input.inCharacter||action.text||'',action.choiceId||'',focus?.id||''),
-      ...(pacing?{pacing}:{}),
+      ...(pacing?{pacing}:{}),...(repeated?.count>=2?{repeatedRequest:{attempt:repeated.count}}:{}),
       ...(investigation?{investigation}:{}),...(lead?{inquiryLead:lead}:{}),...(objective?{objective}:{}),
       sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
       conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
@@ -1104,7 +1106,7 @@ export function createEngine({ world, scenarios = [] }) {
       character: {
         name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: playerSocialContext(world,state), sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
         background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: c.attributes, trained: c.trained,
-        ...(c.adventure?{adventure:c.adventure}:{}),
+        ...(c.lifePath?{lifePath:c.lifePath}:{}),...(c.adventure?{adventure:c.adventure}:{}),
         ...(c.sheetReference?{sheetReference:sheetRecall(c.sheetReference,input.inCharacter||action.text||'')}:{}),
         wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
@@ -1911,6 +1913,7 @@ export function createEngine({ world, scenarios = [] }) {
     // buying, otherwise the four most relevant goods (ranked by the player's words) are enough for choices.
     const marketTurn=['buy','change'].includes(selected?.kind)||/^look:(?:market|quote)/.test(selected?.id||'');
     if(!marketTurn){let goods=0;narrateBase.affordances=narrateBase.affordances.filter(a=>a.kind!=='buy'||++goods<=4);}
+    if(ctx.repeatedRequest){const d=summarizeDelta(state,next);if(!confirmedOutcome(state,next,selected,check,turn,restoring)&&!d.discovered.length&&!d.relationships.length)narrateBase.repeatedRequest=ctx.repeatedRequest;else delete narrateBase.repeatedRequest;}
     const narrateCtx = {
       ...narrateBase,
       resolution: {
@@ -2024,6 +2027,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(!oocOnly){
       const outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
       if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
+      const d=summarizeDelta(state,next);
+      updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress:d.discovered.length>0||d.relationships.length>0||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[])});
     }
     next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
