@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 21 Dec — Nova: P0 clothing market resolution
+
+- Sovereign Harbor and other existing port markets no longer omit ordinary clothing with canonical variable prices. Ready-made fine clothing uses the lower published range bound; ordinary boots use the harbor-make price. Restricted reefpurple and gifted kin-knit clothing are not offered. No Atlas price or lore change. Descriptive outfit purchase requests can quote the closest fine-clothing category, without claiming exact tailoring, fabric or color.
+- Local bilingual market browse surfaces real offers and an explicit confirmation for a saved, current-location quote. Confirmations debit once and add the purchased item atomically; stale or unaffordable offers do not charge. OOC browsing is informational only. Deterministic receipts prevent the narrator from vetoing a valid purchase or discussing shop controls; direct purchase choices bypass the AI budget. Existing companions and continuity remain intact. Exact custom appearance of garments is not yet an inventory field.
+- Existing inventory, banking and advanced-sheet regressions plus new synthetic EN/ES Sovereign Harbor scenario (Didi, browse/quote/confirm, stale, insufficient funds, dress, remote) passed locally; full CI/deployment pending. No live save changed.
+
 ## 21 Dec — P0 solo engine continuity (Flare), reviewed by Nova, #178
 
 - Kafeii froze new features until the engine is stable. Branch `flare/solo-continuity` on `nova/solo-rpg` `9c5583b`. Root causes, changes, recovery and open points: `solo/server/CONTINUITY.md`.
