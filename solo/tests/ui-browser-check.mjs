@@ -105,6 +105,30 @@ try{
  check(await ev("!document.querySelector('#gamePortraitPreview').hidden && document.querySelector('#gamePortraitPreview').src.startsWith('data:image/jpeg;')"),'portrait carried into the save');
  check(await ev("document.querySelector('#dmResponse #story') && document.querySelector('#dmResponse #speakerCard') && document.querySelector('#dmResponse #aftermath') && document.querySelector('#dmResponseLabel').textContent==='DM' && !document.querySelector('#dmResponse').contains(document.querySelector('#freeForm'))"),'unified DM response card with separate composer');
  check(await ev("!!(document.querySelector('#freeForm').compareDocumentPosition(document.querySelector('#localLife')) & Node.DOCUMENT_POSITION_FOLLOWING) && !document.querySelector('#localLife').open"),'composer before collapsed local life');
+ // The live play workspace must be usable at phone size, not merely present in the DOM.
+ await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await until(()=>ev("getComputedStyle(document.querySelector('#gameNav')).position==='fixed' && getComputedStyle(document.querySelector('#freeForm')).position==='fixed' && document.querySelector('#freeForm').getBoundingClientRect().bottom<=document.querySelector('#gameNav').getBoundingClientRect().top+1"),'mobile navigation and composer do not overlap');
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('#gameNav').getBoundingClientRect().bottom<=innerHeight+1 && document.querySelector('#freeForm').getBoundingClientRect().top>0"),'mobile roleplay navigation and writing controls fit viewport');
+ await ev("(()=>{const t=document.querySelector('#freeText');t.value='Unsaved roleplay draft';t.dispatchEvent(new Event('input'));return true})()");
+ const beforeBrowseStory=await ev("document.querySelector('#story').textContent"),beforeBrowsePurse=await ev("document.querySelector('#bits').textContent");
+ await click('#gameActionsNav');check(await ev("document.querySelector('#gameStoryPane').hidden && !document.querySelector('#gameActionsPane').hidden && document.querySelector('#gameActionsNav').getAttribute('aria-selected')==='true'"),'actions tab reveals one workspace');
+ await ev("(()=>{const t=document.querySelector('#actionSearch');t.value='move:';t.dispatchEvent(new Event('input'));return true})()");
+ check(await ev("!!document.querySelector('#actionGroups .action-family[open] .action-subgroup[open] [data-action-id=\"move:sentinel-docks\"]')"),'action search opens matching nested menus');
+ await click('#actionGroups [data-action-id="move:sentinel-docks"]');
+ check(await ev("!document.querySelector('#actionsSelection').hidden && !document.querySelector('#actionsConfirm').disabled"),'selection presents explicit confirmation');
+ await click('#actionsCancel');check(await ev("document.querySelector('#actionsSelection').hidden && document.querySelector('#actionGroups [data-action-id=\"move:sentinel-docks\"]').getAttribute('aria-pressed')==='false'"),'cancel clears uncommitted selection');
+ await click('#clearActionSearch');
+ await click('#gameCharacterNav');check(await ev("!document.querySelector('#gameCharacterPane').hidden && document.querySelector('#inventoryPanel').open"),'character tab reveals sheet and pack');
+ await ev("(()=>{const t=document.querySelector('#inventorySearch');t.value='dagger';t.dispatchEvent(new Event('input'));return true})()");
+ check(await ev("Array.from(document.querySelectorAll('#inventory>.line')).some(n=>!n.hidden&&n.textContent.includes('Plain dagger')) && Array.from(document.querySelectorAll('#inventory>.line')).some(n=>n.hidden)"),'pack search filters inventory locally');
+ await ev("(()=>{const t=document.querySelector('#inventorySearch');t.value='';t.dispatchEvent(new Event('input'));return true})()");
+ await click('#gameWorldNav');check(await ev("!document.querySelector('#gameWorldPane').hidden && document.querySelector('#localLife').open"),'world tab presents local life');
+ await click('#gameJournalNav');check(await ev("!document.querySelector('#gameJournalPane').hidden && document.querySelector('#journalPanel').open"),'journal tab opens campaign journal');
+ await click('#gameStoryNav');check(await ev("document.querySelector('#freeText').value==='Unsaved roleplay draft' && document.querySelector('#replyCounter').textContent===document.querySelector('#freeText').value.length+'/500'"),'draft and counter survive navigation');
+ check(await ev("document.querySelector('#story').textContent")===beforeBrowseStory && await ev("document.querySelector('#bits').textContent")===beforeBrowsePurse,'navigation, search and cancelled selection change neither story nor money');
+ await ev("(()=>{const t=document.querySelector('#freeText');t.value='';t.dispatchEvent(new Event('input'));return true})()");
+ await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1 && getComputedStyle(document.querySelector('#gameNav')).position==='sticky' && getComputedStyle(document.querySelector('#freeForm')).position!=='fixed'"),'desktop reading workspace fits viewport');
  check(await ev("document.querySelector('#soloMusicTrack').options.length===4 && document.querySelector('#soloMusicAudio').paused"),'four original tracks without autoplay');
  await click('#musicShortcut');check(await ev("document.querySelector('#soloMusic').open"),'music inside game');
  await click('#musicShortcut');
@@ -152,7 +176,7 @@ try{
  await action('beat:oswin-ask');
  check(await ev("Array.from(document.querySelectorAll('#choices .choice-check')).some(n=>n.textContent.includes('Persuasion')&&n.textContent.includes('DC')&&n.textContent.includes('Proficiency +2'))"),'suggested action shows applicable check and proficiency');
  check(await ev("Array.from(document.querySelectorAll('#choices .choice-check')).some(n=>n.textContent.includes('Deception'))"),'deception suggested in conversation');
- await action('move:sentinel-docks');await action('beat:satchel-search',true);
+ await click('#gameActionsNav');await ev("(()=>{const t=document.querySelector('#actionSearch');t.value='move:';t.dispatchEvent(new Event('input'));return true})()");await click('#actionGroups [data-action-id=\"move:sentinel-docks\"]');await click('#actionsConfirm');await waitIdle();check(await ev("!document.querySelector('#gameStoryPane').hidden && document.querySelector('#error').hidden"),'explicit confirmation performs movement and returns to story');await click('#clearActionSearch');await action('beat:satchel-search',true);
  check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden && document.querySelector('#freeForm').hidden"),'check waits for player, no result or second action');
  check(await ev("document.querySelector('#rollButton').textContent==='Roll the dice' && !document.querySelector('#rollButton').disabled"),'roll button is ready');
  const beforeRollStory=await ev("document.querySelector('#story').textContent"),beforeRollBits=await ev("document.querySelector('#bits').textContent");
@@ -212,6 +236,7 @@ try{
  await click('#journalCharacters');check(await ev("document.querySelector('#journal').textContent.includes('Iven Browser') && document.querySelector('#journal .journal-conversations')"),'character history');
  await click('#journalTranscript');check(await ev("document.querySelector('#exportText').href.endsWith('/export?format=text')"),'readable export link');
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'journal fits mobile viewport');
+ await click('#gameStoryNav');
  check(await ev("(()=>{const r=document.querySelector('#dmResponse').getBoundingClientRect(),s=document.querySelector('#dmResponse .npc-dialogue').getBoundingClientRect();return s.left>=r.left&&s.right<=r.right&&s.width>0})()"),'nested dialogue fits mobile response card');
  check(await ev("!document.querySelector('#directorPanel').hidden && !document.querySelector('#directorPanel').open && document.querySelector('#directorPanel summary').textContent==='Suggest to the GM'"),'private GM panel is optional and collapsed');
  await click('#directorPanel summary');await click('#directorComplicate');
@@ -233,7 +258,7 @@ try{
  check(await ev("window.testRecoveryRequests.length===3 && window.testRecoveryRequests[1].turnId===window.testRecoveryRequests[2].turnId && JSON.stringify(window.testRecoveryRequests[1])===JSON.stringify(window.testRecoveryRequests[2])"),'same idempotent action sent after cooldown and reload');
  check(await ev("!document.querySelector('#directorPanel').open && document.querySelector('#story').textContent.includes('Footsteps pause nearby') && document.querySelector('#directorText').value===''"),'director advances scene and collapses after commit');
  check(await ev("!document.querySelector('#continuityOpen').hidden && !document.querySelector('#continuityOpen').disabled"),'companion correction available outside room');
- await click('#continuityOpen');await ev("document.querySelector('#continuityNpc').value='local:contact:1';true");await click('#continuityConfirm');await waitIdle();
+ await click('#repairTools summary');await click('#continuityOpen');await ev("document.querySelector('#continuityNpc').value='local:contact:1';true");await click('#continuityConfirm');await waitIdle();
  check(await ev("document.querySelector('#party').textContent.includes('Iven Browser') && document.querySelector('#party').textContent.includes('With you')"),'restored contact shown as persistent companion');
  await click('#placesShortcut');check(await ev("document.querySelector('#placesPanel').open"),'personal locations panel opens on mobile');
  await click('#addPlace');await ev("document.querySelector('#personalPlaceName').value='Willow Cottage';document.querySelector('#personalPlaceKind').value='home';document.querySelector('#personalPlaceTerms').value='Already have permission and a key.';document.querySelector('#personalPlaceGuests').checked=true;document.querySelector('#personalPlaceConfirmed').checked=true;true");
@@ -246,7 +271,7 @@ try{
  check(await ev("document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you')"),'private interior survives reload');
  await click('#placesShortcut');await action('home:leave:local:place:1');
  check(await ev("!document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you') && document.documentElement.scrollWidth<=innerWidth+1"),'exit restores district and party; mobile fits');
- await click('#objectivePanel summary');await ev("document.querySelector('#objectiveText').value='Find the missing chart';true");
+ await click('#gameWorldNav');await click('#objectivePanel summary');await ev("document.querySelector('#objectiveText').value='Find the missing chart';true");
  await click('#objectiveSet');await waitIdle();
  check(await ev("document.querySelector('#objectiveSummary').textContent.includes('Find the missing chart')"),'player objective tracked from mobile panel');
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'objective panel fits mobile');
