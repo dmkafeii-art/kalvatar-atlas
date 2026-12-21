@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (21 Dec, P0 owner playtest):** real clothing-shop encounters with a persistent save-local shopkeeper, free roleplay and authoritative purchase settlement. No canon or budget changes. Branch `nova/solo-shop-roleplay`.
+- **Implemented — Nova (21 Dec, P0 owner playtest; EN/ES engine regression passed, CI/rollout pending):** real clothing-shop visits with persistent save-local shopkeeper, companion continuity, roleplay dialogue, retained explicit quotes and authoritative settlement. No new canon or budget changes. Branch `nova/solo-shop-roleplay`.
 
 - **Implemented — Nova (21 Dec, P0; local regression passed, CI pending):** clothing and market-loop recovery, range-aware grounded offers and bilingual free-text settlement; preserve existing continuity. Branch `nova/solo-market-resolution`.
 
