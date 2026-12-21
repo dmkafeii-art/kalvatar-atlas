@@ -142,6 +142,8 @@ try{
  await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');check(await ev("document.querySelector('#checkpointText').textContent.includes('Quest completed')"),'quest checkpoint visible');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
  check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
  check(await ev("!!document.querySelector('#party details')"),'companion memories visible');
+ check(await ev("document.querySelectorAll('#party [role=meter]').length===3"),'three independent companion standing meters');
+ check(await ev("!!document.querySelector('#npcs .relationship-card .relationship-history') && !!document.querySelector('#relationshipShortcut')"),'relationship histories and shortcut rendered');
  await action('drop:gear:dagger');check(await ev("!document.querySelector('#inventory').textContent.includes('Plain dagger')"),'discard confirmed and applied');
  await action('buy:pl-6-1');check(await ev("document.querySelector('#inventory').textContent.includes('oilskin')"),'inventory shown');
  await action('move:hunters-lodge');check(await ev("document.querySelector('#sceneArt').src.includes('hunters-citadel')"),'Lodge art');
