@@ -603,6 +603,11 @@
        "Las agujas con anillos de cobre de la Universidad, sus dos grandes escuelas, y las imprentas y tabernas que aceptan vales."
       ],
       [
+       "El Anillo de Seda",
+       "los anillos altos, del lado del atardecer",
+       "Las mansiones de las grandes casas, las casas de moda, la Última Ración y la escalera mejor vestida de las islas. Tiene su propia página."
+      ],
+      [
        "El anillo del Consejo",
        "más arriba todavía",
        "Las salas blancas del Consejo de las Islas Cartografiadas, y las oficinas del Alcalde Mayor."
@@ -62728,5 +62733,146 @@
    "quote": "Me han echado de muchísimos comedores, y nunca con vino todavía en la copa.",
    "by": "Kiera Tallis, en una cata de Bastión del Sol"
   }
+ },
+ "silk-ring": {
+  "title": "El Anillo de Seda",
+  "gloss": "The Silk Ring",
+  "aliases": [
+   "Anillo de Seda"
+  ],
+  "subtitle": "Sombreros, cenas y la alta alcurnia de Ventoro",
+  "summary": "La calle donde las grandes casas de Ventoro tienen sus mansiones, y adonde la capital va a que la miren: tres casas de moda rivales, un restaurante con cuatro meses de lista, una taberna en el sótano de una mansión que su dueño perdió en la ruleta, y una viuda en un balcón que decide, con una taza de té, quién pertenece.",
+  "facts": [
+   [
+    "Ciudad",
+    "[[Ventoro|Goldwind]]"
+   ],
+   [
+    "Dónde",
+    "el lado del atardecer de los anillos altos"
+   ],
+   [
+    "Le dicen",
+    "la Seda"
+   ],
+   [
+    "Quién va",
+    "las grandes casas, y cualquiera que quiera pasar por una"
+   ],
+   [
+    "Casas de moda",
+    "Ombeline, Marivelle y Estoque e Hija"
+   ],
+   [
+    "La mesa que todos quieren",
+    "la Última Ración, 6 Anclas por persona"
+   ],
+   [
+    "La taberna",
+    "la Segunda Mejor"
+   ],
+   [
+    "Quién decide",
+    "la Viuda Augusta Merriwane, de forma no oficial"
+   ]
+  ],
+  "epigraph": {
+   "quote": "En la Seda nadie pregunta cuánto cuesta algo. Preguntan quién más lo tiene.",
+   "by": "una vendedora del Anillo de Seda"
+  },
+  "sections": [
+   {
+    "title": "La escalera blanca",
+    "paragraphs": [
+     "La calle más cara de Ventoro no parece vender nada.",
+     "En una vitrina de la Seda hay un guante, o una pera, o nada más que muy buena luz. Si tienes que preguntar qué vende la tienda, a ti no te lo vende.",
+     "El Anillo de Seda recorre el lado del atardecer de los anillos altos, por encima de los estudiosos y por debajo del Consejo, donde las grandes casas tienen sus mansiones y el empedrado se lava dos veces al día. La Casa Aldermere está en el extremo tranquilo, con sus siete invernaderos echando vapor detrás. Una escalera blanca de doscientos escalones baja por el medio de todo, y nada de lo que pasa en la Seda ha pasado de verdad hasta que alguien lo ve desde ahí.",
+     "La Rosa abre cuando se encienden los faroles, que es cuando la Seda cierra. Oficialmente, nadie de una ha puesto jamás un pie en la otra. Hay una escalera de servicio entre las dos, y es la más gastada de la capital."
+    ]
+   },
+   {
+    "title": "El abrigo mostaza",
+    "paragraphs": [
+     "Cualquiera puede caminar por la Seda. A quien llega con la ropa sucia del viaje lo recibe en el primer escalón un lacayo con un abrigo amarillo mostaza en el brazo, prestado, gratis y con muchísima cortesía, para que ningún visitante se sienta fuera de lugar. Se ve desde el puerto.",
+     "La temporada pasada, Bastian Marivelle le puso ese mismo abrigo a su lacayo más guapo, lo mandó escalera abajo y pidió 40 Anclas por él. Al final del Ciclo lo llevaba puesto la mitad de los herederos de la ciudad. Los lacayos ya no distinguen al hijo de un señor de un marinero, y varios marineros han almorzado de maravilla."
+    ]
+   },
+   {
+    "title": "Las casas que visten a las casas",
+    "list": [
+     "**Ombeline.** El nombre más antiguo de la Seda, y el más callado. Madame Ombeline viste a un cliente a la vez, de negro, hueso y azul medianoche, y ha mandado a damas de los Veinte de vuelta a su casa a aprender a pararse derechas antes de tomarles las medidas. Un abrigo empieza en 30 Anclas. Vellune, cuesta abajo, hace uno muy bueno por 3. La diferencia, según Tessa Bellfold, son 27 Anclas.",
+     "**Marivelle.** Hebillas de oro, forros escandalosos y una gaviota en todo. Bastian Marivelle creció detrás de un puesto de pescado en el [[Mercado de las Gaviotas|Gullmarket]] y nunca ha dejado que nadie lo olvide. Las casas viejas dicen que lo suyo es vulgar, y lo encargan a nombre de sus doncellas. Él manda bordar esa palabra por dentro de cada chaqueta.",
+     "**[[Estoque e Hija|Tuck & Daughter]].** Abrigos para gente que quizá tenga que desenvainar con ellos puestos. El viejo Tobiah Estoque era maestro de esgrima. Su hija Ottoline es la que corta, y no vende una manga hasta que el cliente ha tirado una estocada con ella. Los Cazadores ahorran una temporada entera para comprarse uno.",
+     "**[[La Casa de la Novena Cola|The House of the Ninth Tail]].** Una perfumería a cargo de Bombalur el Inmaculado, Dos Veces Macerado, Desesperación de las Narices Menores, un Pocchin de un metro de alto que recita el resto de sus títulos antes de abrir un frasco. Primero huele al cliente. Después da su opinión, y no es opcional.",
+     "**Lumley.** Joyeros. Las piedras de la vitrina son de verdad. En el cuarto de atrás, el señor Lumley las copia en vidrio, tan bien que solo él sabe cuál es cuál, para las familias que tuvieron que vender las originales. Lo invitan a todas las fiestas de la Seda, y siempre lo sientan muy lejos de la dueña de la casa."
+    ]
+   },
+   {
+    "title": "La Última Ración",
+    "paragraphs": [
+     "El mejor restaurante de Ventoro se llama como la peor comida que ha servido su cocinera.",
+     "Hester Caldero era cocinera de una fragata en las [[Fauces del Kraken|Kraken's Maw]]. Hoy tiene doce mesas, una lista de cuatro meses y una cena de nueve platos a 6 Anclas por persona: anguila ahumada con sarmientos, cangrejo en mantequilla tostada, una pera de [[Bastión del Sol|Sunhold]] que lleva dos días en vino tinto. No hay menú. Ella lo cocina y tú te lo comes.",
+     "El noveno plato es siempre el mismo. Es una taza de lata con caldo aguado y una galleta de barco partida adentro. Los clientes de la Seda creen que es una broma, y casi todos la dejan.",
+     "Quien estuvo en las Fauces come gratis en la Última Ración. No entra por la cocina. Entra por el frente, con el abrigo que tenga, y Hester le da la siguiente mesa, por delante de la lista, esté quien esté en ella. Nunca pide pruebas."
+    ]
+   },
+   {
+    "title": "La Segunda Mejor",
+    "paragraphs": [
+     "El letrero de la puerta dice LA SEGUNDA MEJOR TABERNA DE VENTORO, y es verdad. La mejor es la Séptima Campana, abajo en la Rosa, donde ningún noble respetable se dejaría ver jamás. Van todos. Bajan por la escalera de servicio con el cuello del abrigo subido, y a la mañana siguiente dicen que pasaron la noche en la Segunda Mejor. Peregrine Sintierra, el dueño, se lo confirma a quien pregunte. Lo considera parte del servicio.",
+     "Peregrine era heredero de una mansión en la Seda hasta la noche en que la apostó en la ruleta de la Marea que Gira. Cuando Seraphine Vasseur mandó por las llaves, él se sentó a leer la escritura. Le daba a ella la casa, desde el escalón de la entrada hasta las chimeneas. Del sótano no decía nada.",
+     "Así que la taberna está en el sótano: bóvedas de ladrillo, cuarenta velas y un kellum más viejo que los cantineros. Dos veces al año, la Anfitriona pasa a ver si ya se fue. Él le da la mejor mesa, y ella paga el precio completo. Un vaso cuesta 5 Mareas y una Ola. Las 5 Mareas son lo que cobran en la Séptima Campana. La Ola, dice él, es por la compañía.",
+     "En la Rosa dejas la espada en la puerta. Aquí dejas el título. El portero lo anota en un libro y te lo devuelve a la salida, y quien diga “mi señor” de las escaleras para abajo le paga una ronda a todo el salón. Es el único lugar de Ventoro donde un consejero puede perder una discusión contra su propio cochero, y varios van exactamente a eso."
+    ]
+   },
+   {
+    "title": "Cómo comportarse",
+    "list": [
+     "**Nunca preguntes un precio.** Va escrito en una tarjeta, boca abajo. Darle la vuelta cuenta como decir que sí.",
+     "**Nunca cargues tus propios paquetes.** Si no tienes quién los cargue, hoy no compraste nada.",
+     "**Apréndete las tres inclinaciones de cabeza.** La primera dice *te vi.* La segunda dice *sé quién eres.* La tercera dice *sé cuánto debes.*",
+     "**Nunca repitas vestido en el mismo Ciclo.** Emma Lindholm lo hace todo el tiempo, y nadie ha logrado tomárselo a mal.",
+     "**Apréndete los nombres de los lacayos.** Esta nadie te la va a decir, y es la única que funciona."
+    ]
+   },
+   {
+    "title": "El Descenso",
+    "paragraphs": [
+     "Cuatro veces al año, en el último atardecer de cada estación, las casas de moda mandan su ropa nueva por la escalera blanca, una figura a la vez. La Seda mira desde los balcones. Medio Común mira desde los tejados de abajo, con catalejos prestados. No hay música. Se oye la tela.",
+     "A la mañana siguiente, las costureras del Común ya lo copiaron todo en lana, y se vende en el Mercado de las Gaviotas por 4 Mareas."
+    ]
+   },
+   {
+    "title": "Quién decide",
+    "paragraphs": [
+     "Ninguna oficina gobierna la Seda. La Viuda Augusta Merriwane tiene un balcón a media escalera, y ahí toma el té todas las tardes. Si levanta la taza cuando pasas, se te abren todas las puertas del anillo. Si se cierran sus postigos, más te vale seguir caminando hasta llegar al puerto.",
+     "Nadie le ha oído jamás una palabra cruel sobre nadie. Ella dice que está preocupada por ellos."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "list": [
+     "La pieza central de la colección de Ombeline desapareció la víspera del Descenso. La Viuda quiere que aparezca sin escándalo, y les ha dicho a tres grupos distintos de Cazadores que son los únicos en quienes confía.",
+     "Un desconocido con abrigo mostaza cenó en nueve grandes casas en nueve noches. Fue encantador y no robó nada. Los anfitriones pagarían mucho por saber qué estaba buscando.",
+     "Alguien está vendiendo lugares en la lista de Hester Caldero. El último se compró a nombre de un hombre que murió en las Fauces.",
+     "Un consejero se fue furioso de la Segunda Mejor y olvidó recoger su título. Sigue en el libro del portero, y alguien ha ofrecido 500 Anclas por la página."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“La Viuda le dijo a mi señora que estaba preocupada por ella. Antes de que acabara el Ciclo ya habíamos vendido la casa.” (una doncella de la Seda)",
+     "“El viejo Lumley fue a un baile en casa de los Merriwane y se rio tanto que tuvieron que llevárselo. Lo único que hizo fue mirar los collares.” (un cochero)",
+     "“Un consejero hizo un chiste sobre la taza de lata. Hester Caldero se la quitó de la mano y se la tomó ella, de pie, hasta la última gota. Después volvió a la cocina.” (un mesero de la Última Ración)",
+     "“En ese libro hay un título que nadie volvió a buscar. No digo de quién. Es de los buenos.” (el portero de la Segunda Mejor)",
+     "“Pagué 40 Anclas por este abrigo. Esta mañana un lacayo intentó quitármelo.” (el heredero de una gran casa)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsIGNhbGRvIGRlIEhlc3Rlci4qKiBEZXNwdVx1MDBlOXMgZGUgbGEgYmF0YWxsYSwgc3UgZnJhZ2F0YSBlc3R1dm8gY3VhdHJvIGRcdTAwZWRhcyBhIGxhIGRlcml2YSB5IHNpbiB0aW1cdTAwZjNuLiBFbCBcdTAwZmFsdGltbyBkXHUwMGVkYSBxdWVkYWJhIGNhbGRvIHBhcmEgY3VhcmVudGEsIHkgYSBib3JkbyBlcmFuIG5vdmVudGEuIEhlc3RlciBkZWNpZGlcdTAwZjMgYSBxdWlcdTAwZTluIGxlIHRvY2FiYSwgeSByZWN1ZXJkYSBsYSBjYXJhIGRlIHRvZG9zIGEgbG9zIHF1ZSBuby4gTnVuY2Egc2UgbG8gaGEgY29udGFkbyBhIG5hZGllLiBMb3MgdmV0ZXJhbm9zIHF1ZSB2YW4gYSBjb21lciBudW5jYSBsZSBoYW4gZGljaG8gcXVlIGxvIHNhYmVuLiIsICIqKkxhIGZvcnR1bmEgZGUgbGEgVml1ZGEuKiogTm8gZXhpc3RlLiBFbCBkaW5lcm8gZGUgbG9zIE1lcnJpd2FuZSBzZSBhY2FiXHUwMGYzIGhhY2UgYVx1MDBmMW9zLCBzdXMgY29sbGFyZXMgc29uIHZpZHJpbyBkZSBMdW1sZXksIHkgdml2ZSBkZSBsbyBxdWUgbGFzIHRpZW5kYXMgeSBsYXMgY2FzYXMgbGUgbWFuZGFuIHBhcmEgcXVlIHN1IHRhemEgc2Ugc2lnYSBsZXZhbnRhbmRvLiBUcmVzIHBlcnNvbmFzIGxvIGhhbiBkZXNjdWJpZXJ0by4gTGFzIHRyZXMgbGEgZGVqYXJvbiBtdXkgcHJlb2N1cGFkYS4iLCAiKipEZWJham8gZGUgbGEgY2FzYS4qKiBQZXJlZ3JpbmUgY3JlZSBxdWUgU2VyYXBoaW5lIFZhc3NldXIgbnVuY2EgbGV5XHUwMGYzIGxhIGVzY3JpdHVyYS4gTGEgbGV5XHUwMGYzIGFudGVzIHF1ZSBcdTAwZTlsLiBDYWRhIHBhbGFicmEgcXVlIHNlIGRpY2UgZW4gZWwgc1x1MDBmM3Rhbm8gc3ViZSBwb3IgbGEgY2hpbWVuZWEgdmllamEgaGFzdGEgdW4gY3VhcnRvIGNlcnJhZG8gZGVsIHBpc28gZGUgYXJyaWJhLCBkb25kZSBhbGd1aWVuIGRlbCBaYXJ6YWwgc2Ugc2llbnRhIGNhZGEgbm9jaGUgY29uIHVuYSB0ZXRlcmEgeSB1bmEgcGx1bWEuIExhIGdlbnRlIHF1ZSBkZWpcdTAwZjMgc3UgdFx1MDBlZHR1bG8gZW4gbGEgcHVlcnRhIGRpY2UgY29zYXMgbWFyYXZpbGxvc2FzLiIsICIqKkxhIGdhdmlvdGEuKiogQmFzdGlhbiBNYXJpdmVsbGUgbm8gaGEgZGlidWphZG8gdW4gYWJyaWdvIGVuIHN1IHZpZGEuIExvcyBkaWJ1amEgc3UgbWFkcmUsIGVuIGVsIHB1ZXN0byBkZSBwZXNjYWRvLCBlbiBwYXBlbCBkZSBlbnZvbHZlci4gXHUwMGM5bCBsZSBoYSBvZnJlY2lkbyBvbmNlIHZlY2VzIHVuYSBjYXNhIGVuIGxhIFNlZGEuIEVsbGEgZGljZSBxdWUgaHVlbGUgbWFsLiIsICIqKkVsIGludml0YWRvIGRlbCBhYnJpZ28gbW9zdGF6YS4qKiBFcyB0YXNhZG9yIGRlIGxhIFN1YmFzdGEgQ2FsbGFkYSwgeSBlc3RcdTAwZTEgYXZlcmlndWFuZG8gcXVcdTAwZTkgam95YXMgc29uIGRlIHZlcmRhZC4iXX0="
+   }
+  ]
  }
 }
