@@ -72,13 +72,34 @@ export function skillBonus(character,skill){
   const proficiency=character.trained.includes(skill)?TRAINING_BONUS:0;
   return {attribute,attributeModifier,proficiency,modifier:attributeModifier+proficiency};
 }
+// The quiz records only validated choices, not arbitrary lore, rewards, or NPC identities.
+export const LIFE_PATH_CHOICES=Object.freeze({
+  family:Object.freeze(['farm','trade','sea','craft','guard','faith','noble','scholar','labor','unknown','dockwork','inn','herd','healer','performer','miners']),
+  guardian:Object.freeze(['parents','kin','orphanage','caretaker','community','alone','crew','elder','foster','temple']),
+  childhood:Object.freeze(['streets','fields','docks','barracks','page','temple','workshop','books','wander','inn','caravan','market','mines','infirmary','stage','orphanage']),
+  talent:Object.freeze(['strong','quick','curious','observant','charming','resourceful','gentle','direction','bargain','stories','patient','quiet']),
+  mentor:Object.freeze(['hunter','sailor','guard','scholar','merchant','healer','artisan','rogue','self','cartographer','performer','priest','mercenary','relative','scribe']),
+  event:Object.freeze(['rescue','loss','journey','discovery','injustice','mistake','trade','ordinary','escape','debt','reunion','promise','invitation','apprentice']),
+  ambition:Object.freeze(['home','wealth','explore','protect','renown','truth','belong','freedom','missing','repay','mastery','crew','duty','reconcile','custom']),
+});
+export function normalizeLifePath(profile){
+ if(profile==null)return null;
+ if(typeof profile!=='object'||Array.isArray(profile)||Object.keys(profile).length!==Object.keys(LIFE_PATH_CHOICES).length)throw new TypeError('Invalid life path');
+ const result={};
+ for(const [key,allowed] of Object.entries(LIFE_PATH_CHOICES)){
+  if(!Object.hasOwn(profile,key)||!allowed.includes(profile[key]))throw new TypeError('Invalid life path choice');
+  result[key]=profile[key];
+ }
+ if(result.childhood==='orphanage'&&result.guardian!=='orphanage'||result.family==='unknown'&&result.guardian==='parents')throw new TypeError('Inconsistent life path');
+ return result;
+}
 export function createCharacter(input){
   if(!input||!Object.hasOwn(PROFESSIONS,input.profession)||!Object.hasOwn(BACKGROUNDS,input.background)||!Object.hasOwn(DEATH_MODES,input.deathMode))throw new TypeError('Invalid character selection');
   const sex=input.sex??'unspecified',orientation=input.orientation??'unspecified';
   if(!Object.hasOwn(SEXES,sex)||!Object.hasOwn(ORIENTATIONS,orientation))throw new TypeError('Invalid identity selection');
-  const attributes=validateAttributes(input.attributes),electiveSkills=electiveTraining(input.profession,input.electiveSkills??[]);
+  const attributes=validateAttributes(input.attributes),electiveSkills=electiveTraining(input.profession,input.electiveSkills??[]),lifePath=normalizeLifePath(input.lifePath);
   const sheetReference=clean(input.sheetReference===undefined?'':input.sheetReference,MAX_SHEET_REFERENCE).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'');
-  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(input.adventure!=null?{adventure:normalizeAdventure(input.adventure)}:{}),...(sheetReference?{sheetReference}:{}),...(electiveSkills.length?{electiveSkills}:{}),trained:[...PROFESSIONS[input.profession].trained,...electiveSkills]};
+  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(lifePath?{lifePath}:{}),...(input.adventure!=null?{adventure:normalizeAdventure(input.adventure)}:{}),...(sheetReference?{sheetReference}:{}),...(electiveSkills.length?{electiveSkills}:{}),trained:[...PROFESSIONS[input.profession].trained,...electiveSkills]};
 }
 // A reviewed source sheet is only private narrative reference, never a rules or inventory source.
 export function sheetRecall(reference,query='',max=650){
