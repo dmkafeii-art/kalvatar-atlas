@@ -1,4 +1,12 @@
 # HANDOFF.md: who is doing what right now
+## 2026-12-20, Flare: NPC personality, Ranking Hunters and the Council
+
+- Kafeii approved Flare's proposals, drawn from what the entries, rumors and Library already say, and rewrote one: Khaz'Aimar is cold and calculating, with dry, sarcastic humor and a somewhat arrogant charm.
+- **Personality / Personalidad** added before Rumors to `lactinius-windcaller`, `titania-and-the-iron-swan`, `khaz-aimar-maa-iq`, `johann-faust`, `captain-bramgard`, `avalan-grant`, `halsof-varselis`, `horace-goldspire`, `arios-and-alina-fafner` (Alina only; nothing invented about Arios), `thessaly-kane`. `cassius` and `emma-lindholm` already had their personality written, so they get only the short list.
+- Secrets: one or two paragraphs each, added to the existing wall; `johann-faust`, `captain-bramgard`, `halsof-varselis` and `arios-and-alina-fafner` get a new Game Master's secrets section. Lactinius's nature stays hidden: his secrets only say there is more to keep.
+- Next, same method: the 16 captains (proposal first, Kafeii answers yes or no).
+- Versions: `entries.json` v165, `pack2` 168 / v176, `app.js` v307, expedition data v29 / js v31 (adventure-table refs moved). All 25 checks pass; Chromium 1280×800 and 390×844, EN and ES, secrets revealed.
+
 
 ## 2026-12-20 — Origins UX/UI refinement (Nova)
 
