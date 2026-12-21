@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (21 Dec, owner requested UX/UI focus):** mobile-first roleplay workspace, fixed quick navigation and composer, searchable nested action categories, accessible character/world/journal panels. Presentation only; preserve engine, APIs, saves, checks and economy. Branch `nova/solo-play-ux`.
+
 - **Implemented — Nova (21 Dec, P0 owner playtest; EN/ES engine regression passed, CI/rollout pending):** real clothing-shop visits with persistent save-local shopkeeper, companion continuity, roleplay dialogue, retained explicit quotes and authoritative settlement. No new canon or budget changes. Branch `nova/solo-shop-roleplay`.
 
 - **Implemented — Nova (21 Dec, P0; local regression passed, CI pending):** clothing and market-loop recovery, range-aware grounded offers and bilingual free-text settlement; preserve existing continuity. Branch `nova/solo-market-resolution`.
