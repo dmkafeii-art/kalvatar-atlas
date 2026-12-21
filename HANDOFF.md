@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Nova: Campaigns custom-domain cutover
+
+- Owner requested that Campaigns stay within the Kalvatar domain. Existing Site `campaigns.kalvatar.com` reports active DNS and TLS; anonymous campaign hall and sign-in action load on the custom origin. Public Atlas metadata and initial sidebar, portal hall and invitation links, and README updated. Standalone campaign packager normalizes the initial sidebar and hydrated navigation to `#campaigns`.
+- Seven targeted route assertions and standalone fixture package check passed. Public Pages rollout and signed-in owner/player/DM permission verification remain pending. No private records, ownership, invitations, account authentication or storage bindings were changed. Keep the former host available as a fallback until signed-in testing succeeds.
+
 ## 2026-12-21, Flare: the Working Account and the Krysta checkbook
 
 - New bilingual trade entry `working-account` / La Cuenta que Trabaja, at Kafeii's request, and four lines added to `reckoners-hall`.

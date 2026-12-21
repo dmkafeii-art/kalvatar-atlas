@@ -21,7 +21,7 @@ The build copies only media actually referenced in the portal and the font licen
 - Atlas: https://atlas.kalvatar.com/
 - Tales of the Isles (private alpha): https://play.kalvatar.com/
 - Campaigns: the dedicated public portal section is `#campaigns` (apex target: `https://kalvatar.com/#campaigns`). Its buttons open the current Campaigns host at `#campaigns` and `#use-invitation`. The public portal does not load campaign data.
-- Owner-approved Campaigns hostname: `https://campaigns.kalvatar.com/`. The custom hostname has been requested on the existing hosted Campaigns app rather than moving accounts, tables or storage. Keep the current host links working until DNS and TLS are active and anonymous journals, sign-in, member permissions, invitations and DM-only views have passed validation. Then change only the two external Campaigns link origins. Do not copy campaign records into the portal.
+- Owner-approved Campaigns hostname: `https://campaigns.kalvatar.com/`. The existing hosted Campaigns app serves this custom hostname with active DNS and TLS. Both public portal actions use this origin, as does the static Atlas navigation. The hosted Campaigns build retains an internal `#campaigns` route. The existing host and authentication/storage remain unchanged; signed-in invitations and DM permissions must be verified by the owner after the domain switch. Do not copy campaign records into the portal.
 
 Language preference and music volume are local to the portal; this is not a single sign-on service. No login or session migration is performed here.
 
