@@ -3,7 +3,9 @@ import { coinTotal, changeCoins, coinsForBits } from '../server/lib/banking.mjs'
 import { krystaAppraisalLore } from '../server/lib/krysta-appraisal.mjs';
 import { normalizeCorrection } from '../server/lib/inventory-corrections.mjs';
 import { activeObjective, objectiveCommand, objectiveContext, autoObjective, objectiveEngaged, objectiveLead, recordObjective, validateObjectives } from '../server/lib/objectives.mjs';
-import { validateState } from '../server/lib/state.mjs';
+import { skillBonus, skillCheck, createCharacter, effectiveAttributes, proficiencyBonus } from '../character.mjs';
+import { checkProbability } from '../rules.mjs';
+import { validateState, rebaseProfileHealth } from '../server/lib/state.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
 import { KRYSTA_APPRAISER_ID } from '../server/lib/investigation.mjs';
 import { createWorld } from '../server/lib/world.mjs';
@@ -215,3 +217,22 @@ for(const language of ['en','es']){
 }
 for(let n=0;n<10000;n+=43){const c=coinsForBits(n);for(const d of [-n,-Math.floor(n/3),0,101,1000])assert.equal(coinTotal(changeCoins(c,d)),n+d);}
 console.log('Reckoners banking: bilingual zero-model transfers, exact cash exchange, saved account, remote guard, insufficient funds and subsequent purse reconciliation passed.');
+
+for(const language of ['en','es']){
+ const state=E.createState({characterInput,startId:'goldwind',language,origin:{},epoch:epochAt(new Date('2026-12-19T15:00:00Z'))});
+ const before=structuredClone(state);
+ const profile={adventure:{class:'fighter',level:7,capabilities:'Reviewed character training'},advanced:{scores:{might:18,finesse:16,endurance:14,intellect:12,insight:14,presence:16},maxHp:51,trained:['athletics','medicine','intimidation','stealth'],subclass:'Tactician'}};
+ state.character={...createCharacter({...state.character,...profile}),origin:state.character.origin};
+ rebaseProfileHealth(state);validateState(state,W);
+ assert.equal(state.health.max,51);assert.equal(state.health.current,51);
+ assert.deepEqual(state.inventory,before.inventory);assert.deepEqual(state.party,before.party);assert.deepEqual(state.purse,before.purse);assert.deepEqual(state.history,before.history);
+ assert.equal(proficiencyBonus(state.character),3);
+ assert.equal(skillBonus(state.character,'athletics').modifier,7);assert.equal(skillBonus(state.character,'intimidation').modifier,6);
+ assert.equal(skillBonus(state.character,'medicine').modifier,5);assert.equal(skillBonus(state.character,'medicine').attribute,'insight');
+ const rolled=skillCheck(state.character,'athletics',{dc:16,rollD20:()=>9});assert.equal(rolled.modifier,7);assert.equal(rolled.total,16);assert.equal(rolled.success,true);assert.equal(checkProbability(7,16,'normal',true),.6);
+ assert.throws(()=>checkProbability(7,16),/Invalid check/);
+ state.health.current=25;state.character.advanced.maxHp=102;rebaseProfileHealth(state);assert.equal(state.health.current,50);assert.equal(state.health.max,102);
+ validateState(state,W);
+ const invalid=structuredClone(state);invalid.character.advanced.trained=['athletics','athletics'];assert.throws(()=>validateState(invalid,W),/advanced/);
+}
+console.log('Advanced sheet: original ability scores, derived proficiency, exact d20 totals, health resizing without healing, legacy guard and unchanged existing possessions/history passed.');

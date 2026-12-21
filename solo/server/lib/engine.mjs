@@ -14,8 +14,8 @@ import { advanceDirector, expireDirector, resolveDirector, directorActions, dire
 import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, isScheduledRosterNpc } from './living-world.mjs';
 import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
-import { sheetRecall, SKILLS, skillBonus, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } from './state.mjs';
+import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
+import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
@@ -258,7 +258,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Full outfits, not a coat, boots or an accessory. Other goods retain their normal effects.
   const fullOutfit = it => it.localId==='gear:clothes'||/^(?:working clothes|ropa de trabajo)\b/i.test(it.name?.en||'');
   const itemKey = it => it.itemId||it.localId;
-  const immutableCharacter=({bio,goal,appearance,adventure,sheetReference,electiveSkills,trained,...base})=>base;
+  const immutableCharacter=({bio,goal,appearance,adventure,sheetReference,electiveSkills,trained,advanced,...base})=>base;
   function outfitState(state){
     const owned=state.inventory.filter(fullOutfit);
     const worn=owned.find(i=>itemKey(i)===state.outfit?.worn)||owned.find(i=>i.localId==='gear:clothes')||null;
@@ -843,7 +843,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Every action the engine will accept this turn, with its mechanics already decided.
   function previewCheck(state,c) {
     const bonus=skillBonus(state.character,c.skill);
-    const probability=checkProbability(bonus.modifier,c.dc,c.mode||'normal');
+    const probability=checkProbability(bonus.modifier,c.dc,c.mode||'normal',Boolean(state.character.advanced));
     return {...c,...bonus,probability};
   }
   // Recruitment is a relationship/party operation, independent of the room or district.
@@ -1216,7 +1216,7 @@ export function createEngine({ world, scenarios = [] }) {
       turn: state.history.turns + 1,
       character: {
         name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: playerSocialContext(world,state), sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
-        background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: c.attributes, trained: c.trained,
+        background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: effectiveAttributes(c), trained: effectiveTraining(c),...(c.advanced?{advanced:{scores:c.advanced.scores,proficiency:proficiencyBonus(c),subclass:c.advanced.subclass,maxHp:c.advanced.maxHp}}:{}),
         ...(c.lifePath?{lifePath:c.lifePath}:{}),...(c.adventure?{adventure:c.adventure}:{}),
         ...(c.sheetReference?{sheetReference:sheetRecall(c.sheetReference,input.inCharacter||action.text||'')}:{}),
         wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
@@ -1967,7 +1967,9 @@ export function createEngine({ world, scenarios = [] }) {
       if (!checkpoint || checkpoint.checkpoint?.turn !== state.checkpoint?.turn || checkpoint.checkpoint?.reason !== state.checkpoint?.reason) throw new TurnError('checkpoint_invalid', 'The checkpoint does not match this save', 409);
       next = validateState(migrateState(structuredClone(checkpoint)), world);
       if (next.status !== 'active' || next.health.current < 1 || JSON.stringify(immutableCharacter(next.character)) !== JSON.stringify(immutableCharacter(state.character))) throw new TurnError('checkpoint_invalid', 'The checkpoint is not a playable state', 409);
+      const advancedChanged=Boolean(next.character.advanced)||Boolean(state.character.advanced);
       next.character=structuredClone(state.character);
+      if(advancedChanged)rebaseProfileHealth(next);
       next.preferences = normalizeNarrative(state.preferences);
       next.language = state.language;
       restoreContacts(next,state);
@@ -2345,7 +2347,7 @@ export function createEngine({ world, scenarios = [] }) {
       banking:bankView(world,state),
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
-      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode)}:null,
+      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode,Boolean(state.character.advanced))}:null,
       preferences: normalizeNarrative(state.preferences),
       inventoryEditable:state.inventory.filter(i=>editableItem(i,scenarioOf(state))).map(i=>i.id),
       worldOpportunities: directorView(state,offered),

@@ -18,7 +18,7 @@ import { TurnError } from './engine.mjs';
 import { objectiveCommand } from './objectives.mjs';
 import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
-import { validateState, migrateState, newSecret } from './state.mjs';
+import { validateState, migrateState, newSecret, rebaseProfileHealth } from './state.mjs';
 import { isOwner, normalizeEmail, OWNER_LIMITS } from './budget.mjs';
 import { editPersonalPlace, activePersonalPlace } from './personal-places.mjs';
 import { editContact } from './contacts.mjs';
@@ -292,9 +292,10 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(s.state.status!=='active')return error(409,'save_ended');
     try{
       const profile=body.profile;
-      if(typeof profile!=='object'||Array.isArray(profile)||Object.keys(profile).some(k=>!['bio','goal','appearance','adventure','electiveSkills','sheetReference'].includes(k)))throw new TypeError('Invalid profile');
+      if(typeof profile!=='object'||Array.isArray(profile)||Object.keys(profile).some(k=>!['bio','goal','appearance','adventure','electiveSkills','sheetReference','advanced'].includes(k)))throw new TypeError('Invalid profile');
       const current=s.state.character;
       s.state.character={...createCharacter({...current,...profile}),origin:current.origin};
+      if(current.advanced||s.state.character.advanced)rebaseProfileHealth(s.state);
       validateState(s.state,engine.world);
     }catch{return error(422,'invalid_profile')}
     const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
