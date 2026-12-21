@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (21 Dec):** Reckoners' investment account integration for the solo RPG, coordinated with Flare's separate Atlas canon work. Preserve existing savings and physical coins. No yields, fees, valuation or trading before public EN/ES terms are approved and projected into the game. Branch `nova/solo-reckoners-investments`.
+
 - **Implemented — Nova (21 Dec, engine checks passed; full CI pending):** Reckoners savings account and optional exact physical purse denominations; deterministic counter transactions, no model, no invented rates, preserve owner/version/Retcon. Branch `nova/solo-reckoners-account`.
 
 - **Implemented — Nova (21 Dec; full CI/deployment pending):** bilingual purse denominations with player-selectable highest displayed coin; exact conversion, no balance, save or canon changes. Branch `nova/solo-purse-denominations`.
