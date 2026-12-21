@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (21 Dec, owner approval):** raise shared live monthly AI ceiling from USD 30 to USD 60 only; preserve individual limits, existing spend and holds, kill switch and model routing. Branch `nova/solo-budget-sixty`.
+- **Implemented — Nova (21 Dec, owner approval; CI and rollout pending):** raise shared live monthly AI ceiling from USD 30 to USD 60 only; preserve individual limits, existing spend and holds, kill switch and model routing. Branch `nova/solo-budget-sixty`.
 
 - **Implemented in review branch — Nova (20 Dec):** owner-approved Origins UX/UI refinement: illustrated responsive choices, compact catalog navigation, accessible progress, sticky action bar, and redesigned review sheet. Branch `nova/solo-origins-ux`.
 
