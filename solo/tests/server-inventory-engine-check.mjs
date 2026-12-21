@@ -90,6 +90,37 @@ for(const language of ['en','es']){
    assert.deepEqual(paperState.inventory.map(x=>x.id),s.inventory.map(x=>x.id));
    validateState(paperState,W);
  }
+ // Existing saves can walk directly from the written appraisal to a persistent
+ // buyer quote and then one explicit sale, with no model calls or invented payment.
+ const quoteAction={type:'choice',choiceId:'krysta-quote:'+i.id};
+ const run=(state,action,model=noCalls)=>E.playTurn({state,action,narrator:model,dice:diceRoller([10])});
+ assert(!E.isLocalBroker(noPaper,quoteAction));
+ assert(!E.isLocalBroker(elsewhere,quoteAction));
+ assert(E.isLocalBroker(paperState,quoteAction));
+ let broker=await run(paperState,quoteAction);
+ assert.equal(broker.response.delta.minutes,0);
+ assert.equal(broker.response.delta.bits,0);
+ assert.deepEqual(broker.state.inventory,paperState.inventory);
+ assert(broker.state.npcs['local:goldwind-krysta-broker'].met);
+ const rejectedSale=broker.state.history.krystaBrokerQuote;
+ assert.equal(rejectedSale.gross,80000);assert.equal(rejectedSale.tax,8000);assert.equal(rejectedSale.net,72000);
+ const findAccept=state=>E.playerView(state).actions.find(a=>a.id.startsWith('krysta-sell:'));
+ const acceptBefore=findAccept(broker.state);assert(acceptBefore?.available);
+ assert.equal(findAccept(JSON.parse(JSON.stringify(broker.state))).id,acceptBefore.id);
+ broker=await run(broker.state,quoteAction);
+ const accept=findAccept(broker.state);assert(accept?.available&&accept.id!==acceptBefore.id);
+ await assert.rejects(run(broker.state,{type:'choice',choiceId:acceptBefore.id}),/choice is not available/i);
+ assert(!E.isLocalBroker({...broker.state,location:{placeId:'goldwind',siteId:'market'}},{type:'choice',choiceId:accept.id}));
+ const cannotSellViaText={id:'cant-select-sale',interpret(ctx){assert(!ctx.affordances.some(a=>a.id===accept.id));return narrator.interpret(ctx)},narrate:ctx=>narrator.narrate(ctx)};
+ const proseOnly=await run(broker.state,{type:'free',text:language==='en'?'I accept the offer':'Acepto la oferta'},cannotSellViaText);
+ assert.equal(proseOnly.state.purse.bits,cash);assert(proseOnly.state.inventory.some(x=>x.id===i.id));
+ const issued=JSON.parse(JSON.stringify(broker.state)),saleAction={type:'choice',choiceId:accept.id};
+ assert(E.isLocalBroker(issued,saleAction));assert(!E.isLocalBroker({...issued,purse:{bits:1e9}},saleAction));
+ const sold=await run(issued,saleAction);
+ assert.equal(sold.state.purse.bits,cash+72000);assert.equal(sold.response.delta.items.find(x=>x.id===i.id)?.qty,-1);
+ assert(!sold.state.inventory.some(x=>x.id===i.id));assert(!sold.state.history.krystaBrokerQuote);
+ assert.equal(sold.response.delta.minutes,0);assert.equal(sold.record.calls.length,0);
+ assert(!findAccept(sold.state));await assert.rejects(run(sold.state,saleAction),/choice is not available/i);
  const invalidPaper=structuredClone(paperState);invalidPaper.inventory.find(x=>x.id===i.id).examination.writtenAppraisal.turn=999999;
  assert.throws(()=>validateState(invalidPaper,W),/written appraisal/);
  const noRemotePaper={...noPaper,history:{...noPaper.history,focus:null},location:{...noPaper.location,siteId:'market'}};

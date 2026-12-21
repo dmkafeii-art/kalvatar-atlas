@@ -2,6 +2,7 @@ import { parseMealOrder } from './meal-orders.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
+import { brokerActions, applyBrokerStep, isBrokerChoice, KRYSTA_BROKER_ID } from './krysta-broker.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
 // The validated game engine. It owns every authoritative change: dice, money, items, health, place, quests,
 // party and standing. The narrator only (1) picks one of the actions the engine offers or asks for a check
@@ -933,6 +934,7 @@ export function createEngine({ world, scenarios = [] }) {
     const presentExpert=npcsHere(state).some(n=>n.id===KRYSTA_APPRAISER_ID&&n.met);
     const expertAccess=presentExpert?null:appraiser?'meet':physicallyHere(state).some(n=>n.id===KRYSTA_APPRAISER_ID&&n.met)?'rejoin':null;
     for(const a of examinationActions(state,presentExpert?[KRYSTA_APPRAISER_ID]:[],KRYSTA_APPRAISER_ID,expertAccess))add(a);
+    for(const a of brokerActions(world,state,LIMITS))add(a);
     for(const a of contactsHere(state,world,LIMITS.npcs))add(a);
     // Draft short jobs, in the public wage ranges. A local ledger prevents rounding
     // one-Bit jobs into an unlimited hourly income. No named employer is invented.
@@ -1320,11 +1322,12 @@ export function createEngine({ world, scenarios = [] }) {
     applyEffects(next, effects, turn, scenario, notes);
     if(!restoring&&!oocOnly&&!direction){
       delete next.history.purchaseOffer;
+      if(selected?.broker)applyBrokerStep(next,selected.broker,turn);
       if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote};
       if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
       else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
     }
-    if(restoring)delete next.history.purchaseOffer;
+    if(restoring){delete next.history.purchaseOffer;delete next.history.krystaBrokerQuote;}
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
 
     // No room state can be created or moved by arbitrary narrator proposals.
@@ -1591,6 +1594,12 @@ export function createEngine({ world, scenarios = [] }) {
     return Boolean(localAppraisalAction(state,action,affordances(state)));
   }
 
+  function isLocalBroker(state,action){
+    if(action.type!=='choice'||!isBrokerChoice(action.choiceId))return false;
+    state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
+    return affordances(state).some(a=>a.id===action.choiceId&&a.broker&&a.available);
+  }
+
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
@@ -1621,7 +1630,7 @@ export function createEngine({ world, scenarios = [] }) {
     const allOffered = affordances(state);
     const inputParts=splitPlayerInput(action.text||'');
     const directDirector=action.type==='free'&&!inputParts.outOfCharacter.length?matchDirectorAction(allOffered,inputParts.inCharacter):null;
-    const offered=action.type==='free'?allOffered.filter(a=>!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
+    const offered=action.type==='free'?allOffered.filter(a=>!isBrokerChoice(a.id)&&!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
@@ -2076,8 +2085,9 @@ export function createEngine({ world, scenarios = [] }) {
     const appraisalSpeaker=selected?.npc&&narrateCtx.npcs.some(n=>n.id===selected.npc)?selected.npc:null;
     const mealMessage=oocOnly&&mealRequest?textOf(mealRequest.message,lang):(selected?.mealFor||selected?.id==='look:meal-order')?textOf(branch.text,lang):null;
     const directedUnavailableText=directionUnavailable?(castDraft?(lang==='es'?'La presencia de '+castDraft.name.es+' no quedó registrada. Si ya estaba en esta escena, confirma abajo para restaurarla y continuar su respuesta. Tu personaje no ha hablado ni actuado.':'The scene record is missing '+castDraft.name.en+'. If they were already here, confirm below to restore their presence and continue their reply. Your character has not spoken or acted.'):(lang==='es'?'No encuentro un PNJ conocido y presente que coincida con «'+requestedSpeaker+'». Tu personaje no ha hablado ni actuado. Comprueba su identidad o ubicación; no puedo restaurar a alguien ausente de otro lugar ni añadir invitados a un cuarto privado.':'No unique known NPC named “'+requestedSpeaker+'” is present. Your character has not spoken or acted. Check their identity or location; an absent NPC elsewhere or an extra private-room guest cannot be restored here.')):null;
-    const told = directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
-    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText)record.calls.push(told.usage);
+    const brokerMessage=selected?.broker?textOf(branch.text,lang):null;
+    const told = brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
+    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage)record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
@@ -2202,7 +2212,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
     const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
-    const choices = suggestedActions(open,nv.value.choices,next.history.focus,castOffer(next)?.actionId||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    const choices = suggestedActions(open,nv.value.choices,next.history.focus,castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     record.dice = dice.used;
     record.affordance = selected?.id || null;
@@ -2325,7 +2335,7 @@ export function createEngine({ world, scenarios = [] }) {
       personalPlaceSites:placeSites(world,state.location.placeId),
       personalConnections:(state.personalContacts||[]).map(c=>({...c,placeName:world.entry(c.placeId)?.title,siteName:c.stage==='unsearched'||!c.siteId?null:(world.siteOf(c.placeId,c.siteId)?.name||world.siteOf(c.placeId,c.siteId)?.label)})),
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
-      localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&(hasLocalRoutine(state,n)||n.id.startsWith('local:scene:')||personalCompanion(state,n)))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
+      localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&(hasLocalRoutine(state,n)||n.id.startsWith('local:scene:')||n.id===KRYSTA_BROKER_ID||personalCompanion(state,n)))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
@@ -2334,7 +2344,7 @@ export function createEngine({ world, scenarios = [] }) {
     };
   }
 
-  return { world, startable, createState, affordances, isLocalAppraisal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, startable, createState, affordances, isLocalAppraisal, isLocalBroker, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 
