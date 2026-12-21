@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (21 Dec; full CI/deployment pending):** bilingual purse denominations with player-selectable highest displayed coin; exact conversion, no balance, save or canon changes. Branch `nova/solo-purse-denominations`.
+
 - **In review — 21 Dec:** Solo Krysta broker recovery, firm quote, paper-gated explicit confirmation, atomic item-for-coins settlement and legacy-save regression. Branch `blub/solo-krysta-broker`.
 
 - **Implemented — Nova (21 Dec, pending CI):** fix explicit purchases of meals for present known NPCs, independent owned-ration consumption, deterministic OOC confirmation and transactional accounting. No new prices, invented consent, currency, or save migration. Branch `nova/solo-companion-meals`.
