@@ -62,7 +62,7 @@ Undoing the hire returns the coins and removes the guide, and the journal does n
 
 ## Rollback
 
-Tag `rollback/solo-before-178` marks `9c5583b`, the last version before this change. To go back, revert the merge commit on `nova/solo-rpg` (never force-push); Cloudflare builds the reverted branch. Saves need nothing.
+Branch `flare/rollback-solo-before-178` marks `9c5583b`, the last version before this change. Do not commit to it. To go back, revert the merge commit on `nova/solo-rpg` (never force-push); Cloudflare builds the reverted branch. Saves need nothing.
 
 ## Tests
 

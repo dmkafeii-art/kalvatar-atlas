@@ -1,11 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
-## 21 Dec — P0 solo engine continuity (Flare), ready for Nova's review
+## 21 Dec — P0 solo engine continuity (Flare), reviewed by Nova, #178
 
 - Kafeii froze new features until the engine is stable. Branch `flare/solo-continuity` on `nova/solo-rpg` `9c5583b`. Root causes, changes, recovery and open points: `solo/server/CONTINUITY.md`.
 - The save now keeps what the story confirmed: improvised people, agreed work, one payment, company between districts. Only the person called answers. Older saves recover from their own journal when opened, without repeating payments, rewards or items, and never from Retcon turns.
 - No migration, no new model calls, no budget, cap, model or interface change. New state fields are optional and the previous engine ignores them.
 - **Nova:** merging deploys to play.kalvatar.com, so the merge is yours. Please rebase #94, #108 and #109 afterwards: they touch `engine.mjs`, and #94 also `state.mjs` and `prompt.mjs`. `history.continuity` must be kept by anything that copies `history`. If you add a way to introduce people, call `registerPerson`.
+- Added after Nova's review: wanting to hire is not hiring; reopening a save is idempotent; a discarded reply costs the character nothing and cannot loop.
+- Rollback: branch `flare/rollback-solo-before-178` (`9c5583b`); revert the merge commit, saves need nothing.
+- New features stay frozen until the engine is validated in production. Next: #94, #108 and #109 on the new base.
 - After deploying: open the affected game and speak to the guide by name. Nothing has to be hired again.
 
 ## Nova — 21 Dec: solo NPC name pool
