@@ -800,7 +800,6 @@ export function createEngine({ world, scenarios = [] }) {
     lodgingActions(state,add);
     personalPlaceActions(state,add);
     socialActions(state,add);
-    bondActions(state,add);
     // Being in the same district is not the same as being in the same encounter.
     for(const n of physicallyHere(state).filter(n=>n.met&&(state.history.sceneApart||[]).includes(n.id))){
       add({id:'approach:'+n.id,kind:'approach',npc:n.id,label:{en:'Rejoin '+n.name.en,es:'Vuelve con '+n.name.es},minutes:2,outcome:{text:{en:'You approach '+n.name.en+' again.',es:'Vuelves a acercarte a '+n.name.es+'.'},effects:[]}});
@@ -816,6 +815,7 @@ export function createEngine({ world, scenarios = [] }) {
         add({id:'talk:'+n.id,kind:'talk',npc:n.id,label:{en:'Talk with '+n.name.en,es:'Habla con '+n.name.es},minutes:2,outcome:{text:null,effects:[]}});
         if(n.status==='companion')add({id:'dismiss:'+n.id,kind:'dismiss',npc:n.id,minutes:2,label:{en:'Part ways with '+n.name.en,es:'Sepárate de '+n.name.es},outcome:{text:null,effects:[{type:'dismiss',npc:n.id}]}});
       }
+      bondActions(state,add);
       return list;
     }
     const scenario = scenarioOf(state);
@@ -878,6 +878,7 @@ export function createEngine({ world, scenarios = [] }) {
       if (n.met || n.status === 'companion') add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 2, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
       if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 10, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
     }
+    bondActions(state,add);
     for (const it of world.marketAt(loc.placeId)) {
       add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, label: { en: `Buy: ${it.name.en} (${it.price} ${it.price === 1 ? 'Bit' : 'Bits'})`, es: `Compra: ${it.name.es} (${it.price} ${it.price === 1 ? 'Ola' : 'Olas'})` }, minutes: 15,
         keywords: ['buy', 'purchase', 'compra', ...it.name.en.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3)],
