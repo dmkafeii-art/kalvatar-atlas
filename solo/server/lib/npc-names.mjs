@@ -23,6 +23,20 @@ function canonicalNames(world){
  for(const n of world.lore?.npcs||[]){add(names,n.name);add(names,n.title);add(names,n.aliases);}
  canonCache.set(world,names);return names;
 }
+// Whether a name is a published figure: the full title or an alias, or the given name they go by.
+// A family name or an epithet shared with canon is not an identity.
+const identityCache=new WeakMap();
+export function canonIdentity(world,name){
+ let ids=identityCache.get(world);
+ if(!ids){
+  ids=new Set();
+  const people=['folk','outlaws','gods'];
+  for(const e of world.entries.values())for(const v of [...variants(e.title),...variants(e.aliases)]){const f=foldNpcName(v);if(!f)continue;ids.add(f);if(people.includes(e.category)&&f.split(' ')[0].length>=3&&!['the','los','las','captain','capitan'].includes(f.split(' ')[0]))ids.add(f.split(' ')[0]);}
+  for(const n of world.lore?.npcs||[])for(const v of [...variants(n.name),...variants(n.title),...variants(n.aliases)]){const f=foldNpcName(v);if(f){ids.add(f);if(f.split(' ')[0].length>=3)ids.add(f.split(' ')[0]);}}
+  identityCache.set(world,ids);
+ }
+ return ids.has(foldNpcName(name));
+}
 export function reservedNpcNames(world,state){
  const names=new Set(canonicalNames(world));
  for(const n of Object.values(state.npcs||{}))add(names,n.name);

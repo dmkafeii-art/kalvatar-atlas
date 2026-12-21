@@ -15,6 +15,7 @@ import { normalizeCorrection } from './inventory-corrections.mjs';
 //   POST   /api/solo/saves/:id/turns         { turnId, expectedVersion, action: { type: 'choice', choiceId } | { type: 'free', text } }
 import { createCharacter, normalizeNarrative } from '../../character.mjs';
 import { TurnError } from './engine.mjs';
+import { ANCHOR_WORDS, ANCHOR_ROWS, MENTION_ROWS } from './continuity.mjs';
 import { objectiveCommand } from './objectives.mjs';
 import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
@@ -73,8 +74,44 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
   async function loadSave(id, userId) {
     const row = await stmt('SELECT * FROM solo_saves WHERE id = ? AND owner_id = ?', id, userId).first();
     if (!row) return null;
-    const state = validateState(migrateState(JSON.parse(row.state)), engine.world);
+    const state = await upToDate(id, validateState(migrateState(JSON.parse(row.state)), engine.world));
     return { row, state, secret: JSON.parse(row.secret) };
+  }
+
+  // The confirmed journal as evidence of people and agreements: this save only, never undone (Retcon) turns
+  // or other timelines, only the fields needed, always bounded.
+  const inputSql = `COALESCE(json_extract(response,'$.journal.input.text'),json_extract(response,'$.playtest.input.text'),'')`;
+  const narrationSql = `COALESCE(json_extract(response,'$.turn.narration'),'')`, turnSql = `json_extract(response,'$.turn.turn')`;
+  const lowerAscii = v => String(v).replace(/[A-Z]/g, c => c.toLowerCase()); // as SQLite's lower()
+  const thisTimeline = `save_id=? AND ${liveTurnSql} AND COALESCE(json_extract(response,'$.journal.era'),0)=? AND ${turnSql}>? AND ${turnSql}<=?`;
+  async function confirmedTurns(id, state, { after = 0, name = null, ranges = null }) {
+    const only = name ? `(instr(lower(${narrationSql}),?)>0 OR instr(lower(${inputSql}),?)>0)` : `(${ranges.map(() => `${turnSql} BETWEEN ? AND ?`).join(' OR ')})`;
+    const rows = (await stmt(`SELECT ${turnSql} AS turn, json_extract(response,'$.turn.action.kind') AS kind, json_extract(response,'$.turn.action.id') AS actionId, ${inputSql} AS text, ${narrationSql} AS narration,
+        COALESCE(json_extract(response,'$.journal.end.placeId'),json_extract(response,'$.turn.delta.location.placeId')) AS placeId,
+        COALESCE(json_extract(response,'$.journal.end.siteId'),json_extract(response,'$.turn.delta.location.siteId')) AS siteId
+      FROM solo_turns WHERE ${thisTimeline} AND ${only} ORDER BY base_version DESC LIMIT ?`, id, state.history.restores || 0, after, state.history.turns,
+      ...(name ? [lowerAscii(name), lowerAscii(name)] : ranges.flat()), MENTION_ROWS * 2).all()).results || [];
+    return rows.reverse().map(({ placeId, siteId, ...t }) => ({ ...t, end: placeId ? { placeId, siteId: siteId ?? null } : null }));
+  }
+  // An older save catches up with its own story when it is read. Nothing is written here: the next turn
+  // commits it. If the journal cannot be read or does not fit, the save is used exactly as it was.
+  async function upToDate(id, state) {
+    if (!engine.continuityBehind?.(state)) return state;
+    try {
+      const after = state.history.continuity ?? 0, has = (sql, words) => words.map(() => `instr(lower(${sql}),?)>0`).join(' OR ');
+      const anchors = (await stmt(`SELECT ${turnSql} AS turn, ${inputSql} AS text, (${has(narrationSql, ANCHOR_WORDS.narration)}) AS slip FROM solo_turns
+        WHERE ${thisTimeline} AND (${has(inputSql, ANCHOR_WORDS.input)} OR ${has(narrationSql, ANCHOR_WORDS.narration)}) ORDER BY base_version DESC LIMIT ?`,
+        ...ANCHOR_WORDS.narration, id, state.history.restores || 0, after, state.history.turns, ...ANCHOR_WORDS.input, ...ANCHOR_WORDS.narration, ANCHOR_ROWS).all()).results || [];
+      const ranges = engine.agreementScenes(anchors);
+      if (!ranges.length) return engine.reconcile(state, []);
+      const scenes = await confirmedTurns(id, state, { after, ranges }), first = engine.reconcile(state, scenes);
+      // Whoever comes back into the party may have left it many turns later: read what the story said of them.
+      const names = first.party.companions.filter(x => !state.party.companions.includes(x)).map(x => first.npcs[x]).filter(n => !n.unnamed).map(n => n.name.en).slice(0, 3);
+      if (!names.length) return first;
+      const known = new Map(scenes.map(t => [t.turn, t]));
+      for (const name of names) for (const t of await confirmedTurns(id, state, { after, name })) if (!known.has(t.turn)) known.set(t.turn, t);
+      return engine.reconcile(state, [...known.values()]);
+    } catch { return state; }
   }
 
   const canRetcon=(row,secrets)=>RETCON_ALPHA&&Boolean(secrets?.undo?.targetVersion===row.version&&secrets.undo.turnId);
@@ -327,7 +364,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
     const input=action.type==='correction'?{type:'correction',label:shown(q.action?.label,lang)}:(action.type==='direction'||q.action?.kind==='direction')?{type:'direction',text:action.text??before.history.castOffer?.note??''}:action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
     const parsed=splitPlayerInput(input.type==='free'?input.text:'');
-    const summary=after.history.recent.at(-1)?.summary||'';
+    const summary=after.history.held?.turn===q.turn?'':after.history.recent.at(-1)?.summary||'';
     const names=[q.speaker?.name,...(q.speech||[]).map(x=>x.name)].flatMap(n=>[shown(n,'en'),shown(n,'es')]);
     // Fold both languages for accent-insensitive search. No hidden audit data is indexed.
     const search=foldJournal([input.text,input.label,q.narration,summary,...names,shown(start.place,'en'),shown(start.place,'es'),shown(start.site,'en'),shown(start.site,'es'),shown(end.place,'en'),shown(end.place,'es'),shown(end.site,'en'),shown(end.site,'es')].filter(Boolean).join(' '));
@@ -396,7 +433,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!terms.length)return [];
     const rows=(await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND base_version>=?
       AND ${liveTurnSql} AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
-      AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction')
+      AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction','held')
       AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0
       AND json_extract(response,'$.turn.interlude') IS NULL
       AND ${participantSql}
@@ -491,7 +528,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!updated.meta.changes)return error(409,'stale_version');
     if(!marked.meta.changes)throw new Error('retcon journal marker missing');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{save:meta(row),view:engine.playerView(state),retryText,replayed:false});
+    return json(200,{save:meta(row),view:engine.playerView(await upToDate(id,state)),retryText,replayed:false});
   }
 
   // Versioned zero-cost repair for already-met room companions. The request cannot
@@ -644,7 +681,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     try {
       const dice = diceRoller(await turnDice(save.secret.seed, id, basis));
       const checkpoint = save.state.status === 'defeated' && save.row.checkpoint_state ? JSON.parse(save.row.checkpoint_state) : null;
-      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx) });
+      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx), recallPerson:name=>confirmedTurns(id,save.state,{name}) });
     } catch (e) {
       await release();
       await finish(e.code || 'error');
