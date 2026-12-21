@@ -236,6 +236,7 @@ try{
  await click('#journalCharacters');check(await ev("document.querySelector('#journal').textContent.includes('Iven Browser') && document.querySelector('#journal .journal-conversations')"),'character history');
  await click('#journalTranscript');check(await ev("document.querySelector('#exportText').href.endsWith('/export?format=text')"),'readable export link');
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'journal fits mobile viewport');
+ await click('#gameStoryNav');
  check(await ev("(()=>{const r=document.querySelector('#dmResponse').getBoundingClientRect(),s=document.querySelector('#dmResponse .npc-dialogue').getBoundingClientRect();return s.left>=r.left&&s.right<=r.right&&s.width>0})()"),'nested dialogue fits mobile response card');
  check(await ev("!document.querySelector('#directorPanel').hidden && !document.querySelector('#directorPanel').open && document.querySelector('#directorPanel summary').textContent==='Suggest to the GM'"),'private GM panel is optional and collapsed');
  await click('#directorPanel summary');await click('#directorComplicate');
@@ -257,7 +258,7 @@ try{
  check(await ev("window.testRecoveryRequests.length===3 && window.testRecoveryRequests[1].turnId===window.testRecoveryRequests[2].turnId && JSON.stringify(window.testRecoveryRequests[1])===JSON.stringify(window.testRecoveryRequests[2])"),'same idempotent action sent after cooldown and reload');
  check(await ev("!document.querySelector('#directorPanel').open && document.querySelector('#story').textContent.includes('Footsteps pause nearby') && document.querySelector('#directorText').value===''"),'director advances scene and collapses after commit');
  check(await ev("!document.querySelector('#continuityOpen').hidden && !document.querySelector('#continuityOpen').disabled"),'companion correction available outside room');
- await click('#continuityOpen');await ev("document.querySelector('#continuityNpc').value='local:contact:1';true");await click('#continuityConfirm');await waitIdle();
+ await click('#repairTools summary');await click('#continuityOpen');await ev("document.querySelector('#continuityNpc').value='local:contact:1';true");await click('#continuityConfirm');await waitIdle();
  check(await ev("document.querySelector('#party').textContent.includes('Iven Browser') && document.querySelector('#party').textContent.includes('With you')"),'restored contact shown as persistent companion');
  await click('#placesShortcut');check(await ev("document.querySelector('#placesPanel').open"),'personal locations panel opens on mobile');
  await click('#addPlace');await ev("document.querySelector('#personalPlaceName').value='Willow Cottage';document.querySelector('#personalPlaceKind').value='home';document.querySelector('#personalPlaceTerms').value='Already have permission and a key.';document.querySelector('#personalPlaceGuests').checked=true;document.querySelector('#personalPlaceConfirmed').checked=true;true");
@@ -270,7 +271,7 @@ try{
  check(await ev("document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you')"),'private interior survives reload');
  await click('#placesShortcut');await action('home:leave:local:place:1');
  check(await ev("!document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you') && document.documentElement.scrollWidth<=innerWidth+1"),'exit restores district and party; mobile fits');
- await click('#objectivePanel summary');await ev("document.querySelector('#objectiveText').value='Find the missing chart';true");
+ await click('#gameWorldNav');await click('#objectivePanel summary');await ev("document.querySelector('#objectiveText').value='Find the missing chart';true");
  await click('#objectiveSet');await waitIdle();
  check(await ev("document.querySelector('#objectiveSummary').textContent.includes('Find the missing chart')"),'player objective tracked from mobile panel');
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'objective panel fits mobile');
