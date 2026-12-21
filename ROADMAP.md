@@ -264,4 +264,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (21 Dec; pending CI):** restore player-attested scene participants not registered by earlier narration; scoped confirmation, preserve pending dialogue, no party/quest/economy or canonical changes. Branch `nova/solo-scene-cast-repair`.
 
-- **In progress — Nova (21 Dec):** distinguish provider rate limits from provider billing exhaustion; bounded retries within reserved attempts, retry guidance and accessible recovery without changing model routing or budget caps. Branch `nova/solo-provider-recovery`.
+- **Implemented — Nova (21 Dec; pending CI):** distinguish provider rate limits from provider billing exhaustion; bounded retries within reserved attempts, retry guidance and accessible recovery without changing model routing or budget caps. Branch `nova/solo-provider-recovery`.
