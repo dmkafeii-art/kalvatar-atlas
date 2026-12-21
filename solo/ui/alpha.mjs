@@ -6,6 +6,9 @@ import {readCharacterPdf,adaptPdf} from '/ui/sheet-import.mjs?v=2';
 
 const $=id=>document.getElementById(id);
 const words={
+ navStory:['Rol','Roleplay'],navActions:['Acciones','Actions'],navCharacter:['Personaje','Character'],navWorld:['Mundo','World'],navJournal:['Diario','Journal'],quickLinks:['Accesos rápidos','Quick links'],
+ replyLabel:['Tu acción','Your action'],replyHelp:['Cómo escribir al DM','How to write to the GM'],repairTools:['Deshacer y continuidad','Undo & continuity'],allActions:['Ver todas las acciones','Browse all actions'],selectedAction:['Acción seleccionada','Selected action'],confirmAction:['Confirmar','Confirm'],
+ actionSearch:['Buscar acciones','Search actions'],showUnavailable:['Mostrar opciones no disponibles','Show unavailable options'],noActions:['No hay acciones que coincidan.','No matching actions.'],inventorySearch:['Buscar en la mochila','Search your pack'],noInventoryMatches:['No hay objetos que coincidan.','No matching items.'],
  sheetImport:['Importar ficha (PDF)','Import character sheet (PDF)'],sheetImportHint:['Lee una ficha de D&D o personalizada en este dispositivo. Revisa cada propuesta antes de aplicarla. Hasta 15 MB y 30 páginas; requiere texto o campos rellenables.','Read a D&D or custom sheet on this device. Review every proposed change before applying. Up to 15 MB and 30 pages; requires text or fillable fields.'],sheetEditHint:['Importa solo los datos que elijas. No cambia la identidad, atributos, inventario, dinero, relaciones ni progreso de esta partida.','Import only chosen details. This does not change this save’s identity, attributes, inventory, money, relationships or progress.'],sheetPick:['Elegir archivo PDF','Choose PDF'],sheetReferenceLabel:['Notas privadas de la ficha para el DM','Private sheet notes for the GM'],sheetReferenceHint:['Referencia narrativa revisable. Equipo, dinero, atributos y conjuros de la ficha original no conceden objetos, recursos ni poderes en el juego.','Editable narrative reference. Original equipment, money, scores and spells do not grant game items, resources or powers.'],
  directorTitle:['Sugerir al DM','Suggest to the GM'],directorHint:['Nota privada, fuera de personaje. El DM puede adaptarla a la escena; tú decides cómo reaccionar. Avanza un turno de narración.','Private, out-of-character note. The GM can adapt it to the scene; you decide how to react. Advances one narration turn.'],directorNote:['¿Qué te gustaría que ocurriera?','What would you like to happen?'],directorAdvance:['Avanzar la escena','Advance the scene'],directorComplicate:['Introducir una complicación','Introduce a complication'],directorLead:['Un nuevo descubrimiento','A new lead'],directorSend:['Enviar sugerencia','Send suggestion'],
  skillSheet:['Habilidades y competencias','Skills and proficiencies'],
@@ -15,7 +18,7 @@ adventureClass:['Clase de aventura (opcional)','Adventure class (optional)'],adv
 suggestions:['Acciones sugeridas','Suggested actions'],portraitTitle:['Retrato del personaje (opcional)','Character portrait (optional)'],portraitHint:['Sube una ilustración o crea un prompt a partir de tu apariencia. El retrato se guarda solo en este navegador; no se envía al servidor ni consume IA.','Upload an illustration or create a prompt from your appearance. Your portrait is saved only in this browser; it is not uploaded to the server or charged to AI.'],portraitUpload:['Elegir imagen (JPG, PNG o WebP)','Choose image (JPG, PNG or WebP)'],portraitPrompt:['Crear prompt de retrato','Create portrait prompt'],portraitRemove:['Quitar retrato','Remove portrait'],
 localLife:['VIDA LOCAL','LOCAL LIFE'],saveSettings:['Guardar preferencias','Save preferences'],privateAlpha:['ALPHA PRIVADA · LIVING WORLD 01','PRIVATE ALPHA · LIVING WORLD 01'],welcome:['Tu historia comienza aquí.','Your story begins here.'],retry:['Reintentar','Retry'],reload:['Recargar partida','Reload save'],chronicles:['Tus crónicas','Your chronicles'],newGame:['Nueva partida','New game'],saves:['Partidas guardadas','Saved games'],origins:['ORÍGENES','ORIGINS'],who:['¿Quién eres?','Who are you?'],start:['Dónde comienza tu viaje','Where your journey begins'],startHint:['Goldwind es la primera apertura completa. Las demás ubicaciones llegarán tras su revisión.','Goldwind is the first complete opening. Other locations will follow after review.'],identity:['Identidad','Identity'],name:['Nombre','Name'],people:['Linaje del Atlas','Atlas ancestry'],ancestry:['Linaje personalizado','Custom ancestry'],homeland:['Tierra natal (opcional)','Homeland (optional)'],faith:['Fe (opcional)','Faith (optional)'],profession:['Profesión','Profession'],customProfession:['Tu profesión','Your profession'],background:['Trasfondo','Background'],customBackground:['Tu trasfondo','Your background'],attributes:['Atributos','Attributes'],allocation:['Distribuye +3, +2, +1, +1, 0 y −1 exactamente una vez cada uno.','Allocate +3, +2, +1, +1, 0 and −1 exactly once each.'],reset:['Restaurar','Reset'],details:['Tu historia','Your story'],sex:['Sexo del personaje','Character sex'],orientation:['Orientación (opcional)','Orientation (optional)'],appearance:['Apariencia','Appearance'],backstory:['Historia personal','Backstory'],goal:['Ambición personal','Personal ambition'],death:['Modo de derrota','Defeat mode'],deathHint:['Checkpoint restaura tu último punto seguro; Consecuencias te devuelve con 1 HP y agotamiento; Permadeath termina la historia.','Checkpoint restores your last safe point; Consequences brings you back at 1 HP and exhausted; Permadeath ends the story.'],begin:['Comenzar aventura','Begin adventure'],cancel:['Volver','Back'],whatDo:['¿QUÉ HACES?','WHAT DO YOU DO?'],free:['Escribe tu propia acción','Write your own action'],perform:['Actuar','Act'],pending:['Hay una acción sin confirmar. Reintenta el mismo turno o recarga para comprobar el estado.','An action is unconfirmed. Retry the same turn or reload to check the state.'],explore:['Explorar y otras acciones','Explore and other actions'],sheet:['FICHA DE PERSONAJE','CHARACTER SHEET'],health:['Salud','Health'],purse:['Bolsa','Purse'],purseDisplay:['Ver monedas como','Show coins as'],purseOrsals:['Orsales','Orsals'],purseAnchors:['Anclas','Anchors'],purseTides:['Mareas','Tides'],purseBits:['Olas','Bits'],party:['Compañeros','Companions'],inventory:['Inventario','Inventory'],quests:['Misiones','Quests'],peopleMet:['Personas conocidas','People met'],journal:['Diario','Journal'],older:['Cargar entradas anteriores','Load older entries'],standing:['Reputación','Faction standing'],export:['Exportar partida','Export save'],autoSave:['Guardado automático en el servidor tras cada turno confirmado.','Automatically saved on the server after each confirmed turn.']};
 const labels={might:['Fuerza','Might'],finesse:['Destreza','Finesse'],endurance:['Resistencia','Endurance'],intellect:['Intelecto','Intellect'],insight:['Intuición','Insight'],presence:['Presencia','Presence']};
-const groupLabels={consume:['Comida y bebida','Food and drink'],social:['Enfoques sociales','Social approaches'],change:["Cambiar de ropa","Change clothes"],lodging:['Alojamiento','Lodging'],contact:['Conexiones personales','Personal connections'],work:['Trabajos remunerados','Paid work'],activity:['Actividades','Activities'],quest:['Misiones','Quests'],talk:['Conversaciones','Conversations'],recruit:['Reclutar','Recruit'],dismiss:['Despedir','Dismiss'],look:['Observar','Look'],wait:['Esperar','Wait'],move:['Distritos','Districts'],buy:['Mercado','Market'],drop:['Desechar objetos','Discard items'],rest:['Descansar','Rest'],travel:['Pasajes','Passages'],recover:['Recuperarse','Recover']};
+const groupLabels={consume:['Comida y bebida','Food and drink'],social:['Enfoques sociales','Social approaches'],change:["Cambiar de ropa","Change clothes"],lodging:['Alojamiento','Lodging'],contact:['Conexiones personales','Personal connections'],work:['Trabajos remunerados','Paid work'],activity:['Actividades','Activities'],quest:['Misiones','Quests'],talk:['Conversaciones','Conversations'],recruit:['Reclutar','Recruit'],dismiss:['Despedir','Dismiss'],look:['Observar','Look'],wait:['Esperar','Wait'],move:['Distritos','Districts'],buy:['Mercado','Market'],drop:['Desechar objetos','Discard items'],rest:['Descansar','Rest'],travel:['Pasajes','Passages'],recover:['Recuperarse','Recover'],part:['Despedirse','Part ways'],approach:['Acercarse','Approach'],pay:['Pagar','Pay'],restore:['Restaurar','Restore'],examine:['Examinar','Examine'],initiative:['Oportunidades','Opportunities']};
 const checkpointReasons={start:['Inicio de la aventura','Adventure begins'],arrival:['Llegada a puerto','Arrival at port'],rest:['Descanso en posada','Rest at an inn'],quest:['Misión completada','Quest completed']};
 const conditionNames={bruised:['Magullado','Bruised'],exhausted:['Agotado','Exhausted'],soaked:['Empapado','Soaked'],shaken:['Alterado','Shaken'],seasick:['Mareado','Seasick'],wounded:['Herido','Wounded']};
 const statusLabels={active:['Activa','Active'],completed:['Completada','Completed'],failed:['Fallida','Failed'],offered:['Ofrecida','Offered'],defeated:['Derrotado','Defeated'],ended:['Finalizada','Ended']};
@@ -30,6 +33,71 @@ let retryDeadline=0,retryTimer=null,confirmedUncommitted=false;
 let lang=interfaceLang,session=null,catalog=null,starts=[],saves=[],startId='goldwind',attributes={...DEFAULT_ATTRIBUTES},save=null,view=null,turns=[],nextPage=null,busy=false,pending=null,creationRequest=null,screen='gate',lastTurn=null,reloadRequired=false,selectedChoice=null;
 const tr=(es,en)=>lang==='es'?es:en, loc=v=>Array.isArray(v)?v[lang==='es'?0:1]:(typeof v==='object'&&v!==null?v[lang]??v.en??v.es??'':String(v??'')), t=k=>loc(words[k]), signed=n=>n>=0?'+'+n:String(n);
 const set=(id,value)=>{$(id).textContent=value??''};
+// A view-only workspace. Tabs never send a request, discard a draft, or alter the save.
+const playPanes=['story','actions','character','world','journal'];
+const paneId=p=>'game'+p[0].toUpperCase()+p.slice(1)+(p==='story'?'Pane':'Pane');
+let activePane='story',actionGroupsOpen=new Set(),actionGroupsInitialized=false,actionFilterWasSearching=false;
+const motion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+function clearChoice(){
+ selectedChoice=null;
+ for(const node of document.querySelectorAll('[data-action-id]')){node.setAttribute('aria-pressed','false');node.classList.remove('selected-choice')}
+ renderChoiceSelection();
+}
+function showGamePane(pane,{scroll=true,clear=true}={}){
+ if(!playPanes.includes(pane))return;
+ const changed=activePane!==pane;
+ if(changed&&clear)clearChoice();
+ activePane=pane;$('game').dataset.pane=pane;
+ for(const p of playPanes){
+  const panel=$(paneId(p)),tab=document.querySelector('#gameNav [data-pane="'+p+'"]'),selected=p===pane;
+  panel.hidden=!selected;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
+ }
+ if(pane==='journal'){$('journalPanel').open=true;if(view&&save)renderJournal()}
+ if(pane==='world'&&!$('localLife').hidden)$('localLife').open=true;
+ $('gameQuickMenu').open=false;
+ measureDock();
+ if(scroll&&screen==='game')$(paneId(pane)).scrollIntoView({block:'start',behavior:'instant'});
+}
+function openGameSection(pane,id){
+ showGamePane(pane,{scroll:false});
+ const target=$(id);if(target.tagName==='DETAILS')target.open=true;
+ for(let node=target.parentElement;node&&node.id!=='game';node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+ target.scrollIntoView({block:'start',behavior:motion()});
+}
+function resetWorkspace(){
+ $('actionSearch').value='';$('showUnavailable').checked=false;$('inventorySearch').value='';actionGroupsOpen.clear();actionGroupsInitialized=false;actionFilterWasSearching=false;showGamePane('story',{scroll:false,clear:false});
+}
+function measureDock(){
+ const nav=$('gameNav'),form=$('freeForm'),game=$('game');
+ game.style.setProperty('--nav-height',(nav.offsetHeight||64)+'px');
+ game.style.setProperty('--reply-height',form.offsetHeight+'px');
+}
+function updateReplyCounter(){set('replyCounter',$('freeText').value.length+'/500')}
+function installPlayNavigation(){
+ $('gameNav').addEventListener('click',e=>{const b=e.target.closest('button[data-pane]');if(b)showGamePane(b.dataset.pane)});
+ $('gameNav').addEventListener('keydown',e=>{
+  const i=playPanes.indexOf(activePane);let next=null;
+  if(e.key==='ArrowRight')next=playPanes[(i+1)%playPanes.length];if(e.key==='ArrowLeft')next=playPanes[(i+playPanes.length-1)%playPanes.length];if(e.key==='Home')next=playPanes[0];if(e.key==='End')next=playPanes.at(-1);
+  if(next){e.preventDefault();showGamePane(next);document.querySelector('#gameNav [data-pane="'+next+'"]').focus({preventScroll:true})}
+ });
+ $('allActions').onclick=()=>showGamePane('actions');
+ $('hudHealth').onclick=()=>openGameSection('character','hp');
+ $('hudWallet').onclick=()=>openGameSection('character','bits');
+ $('hudParty').onclick=()=>openGameSection('character','partyPanel');
+ for(const prefix of ['story','actions']){
+  $(prefix+'Confirm').onclick=()=>{if(!busy&&!pending&&selectedChoice&&view?.actions?.some(a=>a.id===selectedChoice&&a.available)&&!view.pendingCheck)act({type:'choice',choiceId:selectedChoice})};
+  $(prefix+'Cancel').onclick=clearChoice;
+ }
+ $('actionSearch').addEventListener('input',()=>renderActionGroups());
+ $('clearActionSearch').onclick=()=>{$('actionSearch').value='';renderActionGroups();$('actionSearch').focus()};
+ $('showUnavailable').addEventListener('change',()=>renderActionGroups());
+ $('inventorySearch').addEventListener('input',filterInventory);
+ $('freeText').addEventListener('input',updateReplyCounter);
+ $('freeText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing&&!$('perform').disabled){e.preventDefault();$('freeForm').requestSubmit()}});
+ if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(measureDock);observer.observe($('gameNav'));observer.observe($('freeForm'))}
+ window.addEventListener('resize',measureDock);
+}
+
 // The selector displays equivalents; tracked physical denominations and bank principal are server-owned.
 const purseUnitKey='kalvatar-solo-purse-unit-v1';
 const coinUnits=[[1000,['Orsal','Orsal'],['Orsales','Orsals']],[100,['Ancla','Anchor'],['Anclas','Anchors']],[10,['Marea','Tide'],['Mareas','Tides']],[1,['Ola','Bit'],['Olas','Bits']]];
@@ -95,7 +163,7 @@ function renderBank(locked){
 
 function renderPurse(){
  if(!view?.purse)return;
- set('bits',formatCoins(view.purse.bits,purseUnit));
+ set('bits',formatCoins(view.purse.bits,purseUnit));set('hudCoins',formatCoins(view.purse.bits,purseUnit));
  $('bits').title=formatCoins(view.purse.bits,1);
  $('purseUnit').value=String(purseUnit);
  $('physicalCoins').hidden=!view.purse.coins;
@@ -131,8 +199,8 @@ function restorePendingInput(request){
   if(action?.type==='free')$('freeText').value=action.text;
   if(action?.type==='direction'){$('directorText').value=action.text;$('directorPanel').open=true}
 }
-function show(which){if(screen==='creation'&&which!=='creation')resetSheet('create');if(screen==='game'&&which!=='game')resetSheet('edit');screen=which;if(which!=='game')syncSoundtrack('world',lang);$('lang').disabled=which==='game'&&(busy||!!pending);for(const id of ['gate','library','creation','game','admin'])$(id).hidden=id!==which;$('home').hidden=which==='gate'||which==='library';$('adminOpen').hidden=!session?.admin||which==='gate'||which==='admin';renderBudget();set('home',tr('Mis partidas','My saves'));window.scrollTo({top:0,behavior:'instant'})}
-function translate(){syncSoundtrack(screen==='game'?(view?.place?.region||starts.find(s=>s.id===view?.place?.id)?.region):'world',lang);document.documentElement.lang=lang;for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=t(node.dataset.i18n);set('lang',lang==='es'?'EN':'ES');$('lang').setAttribute('aria-label',lang==='es'?'Idioma actual: español. Cambiar a inglés.':'Current language: English. Switch to Spanish.');$('musicShortcut').setAttribute('aria-label',tr('Banda sonora','Soundtrack'));$('createPortraitText').setAttribute('aria-label',tr('Prompt de retrato','Portrait prompt'));$('gamePortraitText').setAttribute('aria-label',tr('Prompt de retrato','Portrait prompt'));set('login',tr('Entrar con Google','Sign in with Google'));set('logout',tr('Cerrar sesión','Sign out'));set('adminOpen',tr('Administración','Admin'));renderBudget();set('home',tr('Mis partidas','My saves'));repaintSheet('create');repaintSheet('edit')}
+function show(which){if(screen==='creation'&&which!=='creation')resetSheet('create');if(screen==='game'&&which!=='game')resetSheet('edit');screen=which;document.body.dataset.screen=which;if(which==='game')showGamePane('story',{scroll:false,clear:false});if(which!=='game')syncSoundtrack('world',lang);$('lang').disabled=which==='game'&&(busy||!!pending);for(const id of ['gate','library','creation','game','admin'])$(id).hidden=id!==which;$('home').hidden=which==='gate'||which==='library';$('adminOpen').hidden=!session?.admin||which==='gate'||which==='admin';renderBudget();set('home',tr('Mis partidas','My saves'));window.scrollTo({top:0,behavior:'instant'})}
+function translate(){syncSoundtrack(screen==='game'?(view?.place?.region||starts.find(s=>s.id===view?.place?.id)?.region):'world',lang);document.documentElement.lang=lang;$('gameNav').setAttribute('aria-label',tr('Navegación de partida','Game navigation'));for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=t(node.dataset.i18n);set('lang',lang==='es'?'EN':'ES');$('lang').setAttribute('aria-label',lang==='es'?'Idioma actual: español. Cambiar a inglés.':'Current language: English. Switch to Spanish.');$('musicShortcut').setAttribute('aria-label',tr('Banda sonora','Soundtrack'));$('createPortraitText').setAttribute('aria-label',tr('Prompt de retrato','Portrait prompt'));$('gamePortraitText').setAttribute('aria-label',tr('Prompt de retrato','Portrait prompt'));set('login',tr('Entrar con Google','Sign in with Google'));set('logout',tr('Cerrar sesión','Sign out'));set('adminOpen',tr('Administración','Admin'));renderBudget();set('home',tr('Mis partidas','My saves'));repaintSheet('create');repaintSheet('edit')}
 function gate(message){show('gate');set('gateMessage',message)}
 function loginMessage(session, status){
  if(session.signedIn)return tr('Tu cuenta no tiene acceso a la alpha.','Your account has not been invited.');
@@ -331,11 +399,11 @@ function newGame(){if(busy)return;clearError();creationRequest=null;portraitJob+
 function characterInput(){const people=$('people').value;const origin={people:people||null,homeland:$('homeland').value||null,faith:$('faith').value||null};const ancestry=people?loc(catalog.peoples.find(p=>p.id===people)?.name):$('ancestry').value;const character=createCharacter({name:$('name').value,ancestry,sex:$('sex').value,orientation:$('orientation').value,appearance:$('appearance').value,profession:$('profession').value,customProfession:$('customProfession').value,background:$('background').value,customBackground:$('customBackground').value,bio:$('bio').value,goal:$('goal').value,sheetReference:$('createSheetReference').value,adventure:readAdventure('createAdventure'),electiveSkills:readSkills('createSkills'),deathMode:$('deathMode').value,attributes,lifePath:$('originsKeep').checked?draftLifePath:null});return {character,origin,startId,language:lang,preferences:$('createPreferences').preferenceValue()}}
 async function createSave(e){e.preventDefault();if(busy||!allocationStatus())return;clearError();let input;try{input=characterInput()}catch(err){error(err);return}const fingerprint=JSON.stringify(input);if(creationRequest&&creationRequest.fingerprint!==fingerprint){error(new Error(tr('La creación anterior no está confirmada. Vuelve a Mis partidas antes de cambiar los datos.','Previous creation is unconfirmed. Return to My saves before changing details.')));return}
  if(!creationRequest)creationRequest={fingerprint,body:{requestId:crypto.randomUUID(),...input}};busy=true;allocationStatus();try{const result=await api('saves','POST',creationRequest.body);creationRequest=null;const image=draftPortrait,kept=!image||storePortrait(result.save.id,image);applySave(result);if(!kept){currentPortrait=image;set('gamePortraitStatus',tr('No hay espacio para guardar el retrato en este navegador.','No space to save the portrait in this browser.'))}draftPortrait=null;show('game');renderGame();}catch(err){if(err.status>=400&&err.status<500&&err.status!==429)creationRequest=null;error(err)}finally{busy=false;allocationStatus();if(screen==='game')renderGame()}}
-function applySave(result){resetRecovery();closeInventoryEditor();set('inventoryStatus','');resetSheet('create');resetSheet('edit');$('continuityForm').hidden=true;set('continuityStatus','');continuityRequest=null;$('retconForm').hidden=true;$('retconReason').value='';set('retconStatus','');retconRequest=null;$('directorText').value='';$('directorPanel').open=false;resetJournal();$('journalPanel').open=false;$('profileEditor').hidden=true;set('profileStatus','');resetConnectionForm();resetPlaceForm();$('placesPanel').open=false;set('placeStatus','');$('connectionsPanel').open=false;set('contactStatus','');$('playtestConsent').checked=false;$('gamePreferencesPanel').open=false;$('gamePreferences').preferenceValue=null;set('preferencesStatus','');selectedChoice=null;save=result.save;view=result.view;lang=view.language==='es'?'es':'en';portraitJob++;currentPortrait=loadPortrait(save.id);$('gamePortraitPanel').open=false;$('gamePortraitFile').value='';$('gamePortraitText').hidden=true;set('gamePortraitStatus','');$('localLife').open=false;$('languageStatus').hidden=true;pending=null;reloadRequired=false;turns=[];nextPage=null;lastTurn=null;translate()}
+function applySave(result){resetWorkspace();resetRecovery();closeInventoryEditor();set('inventoryStatus','');resetSheet('create');resetSheet('edit');$('continuityForm').hidden=true;set('continuityStatus','');continuityRequest=null;$('retconForm').hidden=true;$('retconReason').value='';set('retconStatus','');retconRequest=null;$('directorText').value='';$('directorPanel').open=false;resetJournal();$('journalPanel').open=false;$('profileEditor').hidden=true;set('profileStatus','');resetConnectionForm();resetPlaceForm();$('placesPanel').open=false;set('placeStatus','');$('connectionsPanel').open=false;set('contactStatus','');$('playtestConsent').checked=false;$('gamePreferencesPanel').open=false;$('gamePreferences').preferenceValue=null;set('preferencesStatus','');selectedChoice=null;save=result.save;view=result.view;lang=view.language==='es'?'es':'en';portraitJob++;currentPortrait=loadPortrait(save.id);$('gamePortraitPanel').open=false;$('gamePortraitFile').value='';$('gamePortraitText').hidden=true;set('gamePortraitStatus','');$('localLife').open=false;$('languageStatus').hidden=true;pending=null;reloadRequired=false;turns=[];nextPage=null;lastTurn=null;translate()}
 async function openSave(id){if(busy)return;$('directorText').value='';$('directorPanel').open=false;busy=true;$('home').disabled=true;clearError();try{applySave(await api('saves/'+id));await loadHistory(true);show('game')}catch(e){error(e)}finally{busy=false;if(view&&screen==='game')renderGame();else $('home').disabled=false}}
 function clockText(c){if(!c)return '';const month=c.month===null?tr('Días Quietos','Still Days'):loc(catalog?.calendar.months?.[c.month]?.name);const ti=c.time||{};let time='';if(ti.phase==='day'){const bells=[null,tr('Primera campana','First bell'),tr('Segunda campana','Second bell'),tr('Tercera campana','Third bell'),tr('Campana del mediodía','Noon bell'),tr('Quinta campana','Fifth bell'),tr('Sexta campana','Sixth bell')];time=(ti.half?tr('Media después de ','Half after '):'')+(bells[ti.bell]||'')}else if(ti.phase==='night'){const w={lamp:['Guardia de la lámpara','Lamp watch'],deep:['Guardia profunda','Deep watch'],grey:['Guardia gris','Grey watch']};time=ti.hour===18&&ti.minute===0?tr('Campana del atardecer','Evening bell'):loc(w[ti.watch])+' · '+tr('Vaso ','Glass ')+ti.glass}return c.day+' '+month+' · '+c.year+' EC · '+time}
 function checkpointText(cp){if(!cp)return '';const where=loc(starts.find(x=>x.id===cp.placeId)?.name||cp.placeId||'');return [loc(checkpointReasons[cp.reason]||cp.reason),where,cp.turn!=null?tr('Turno ','Turn ')+cp.turn:''].filter(Boolean).join(' · ')}
-function scrollStory(){document.querySelector('.scene-body')?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function scrollStory(){showGamePane('story',{scroll:false,clear:false});const target=$('rollPanel').hidden?$('dmResponse'):$('rollPanel');target.scrollIntoView({block:'start',behavior:motion()})}
 function checkCaption(check){
  if(!check)return '';
  const sk=loc(SKILLS[check.skill]?.label||check.skill),bonus=Number.isInteger(check.modifier)?' '+signed(check.modifier):'';
@@ -349,11 +417,93 @@ function checkBreakdown(check){
   signed(check.modifier)
 }
 function choiceButton(label,id,disabled,cls=''){
- const b=btn(label,()=>{if(busy||pending)return;if(selectedChoice!==id){selectedChoice=id;for(const n of document.querySelectorAll('[data-action-id]')){const on=n.dataset.actionId===id;n.setAttribute('aria-pressed',String(on));n.classList.toggle('selected-choice',on)}set('choiceHint',tr('Toca la misma opción para confirmar.','Tap the same choice again to confirm.'));return}selectedChoice=null;act({type:'choice',choiceId:id})},disabled,cls);
- b.dataset.actionId=id;b.setAttribute('aria-pressed',String(selectedChoice===id));b.classList.toggle('selected-choice',selectedChoice===id);return b
+ const b=btn(label,()=>{if(busy||pending)return;if(selectedChoice!==id){selectedChoice=id;for(const n of document.querySelectorAll('[data-action-id]')){const on=n.dataset.actionId===id;n.setAttribute('aria-pressed',String(on));n.classList.toggle('selected-choice',on)}renderChoiceSelection();return}selectedChoice=null;act({type:'choice',choiceId:id})},disabled,cls);
+ b.dataset.actionId=id;const a=view?.actions?.find(x=>x.id===id);if(a)b.dataset.family=actionFamily(a);b.setAttribute('aria-pressed',String(selectedChoice===id));b.classList.toggle('selected-choice',selectedChoice===id);return b
 }
 // Preserve all narrator text and its order. Only clearly delimited speech is styled;
 // do not guess which NPC uttered each quote in a multi-speaker scene.
+const actionFamilyInfo={
+ social:{label:['Conversar y relacionarte','Talk & relationships'],tone:'social'},
+ travel:{label:['Moverte y explorar','Travel & explore'],tone:'travel'},
+ trade:{label:['Comprar y gestionar equipo','Trade & equipment'],tone:'trade'},
+ rest:{label:['Comer, descansar y alojarte','Food, rest & lodging'],tone:'rest'},
+ adventure:{label:['Misiones, trabajo y actividades','Quests, work & activities'],tone:'adventure'},
+ other:{label:['Otras acciones','Other actions'],tone:'other'}
+};
+const textFold=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+function actionFamily(a){
+ if(a.id.startsWith('shop:')||/^(?:buy:|bank:|krysta-|appraise:|review-appraisal:|change:|drop:|pay:)/u.test(a.id)||['buy','change','drop','pay','examine'].includes(a.kind))return 'trade';
+ if(['talk','social','recruit','dismiss','part','approach'].includes(a.kind)||/^(?:talk:|meet:|cast:|part:|approach:)/u.test(a.id))return 'social';
+ if(['move','travel','look'].includes(a.kind))return 'travel';
+ if(['consume','rest','lodging','wait','recover','restore'].includes(a.kind)||/^(?:lodging:|home:)/u.test(a.id))return 'rest';
+ if(['work','activity','quest','contact','initiative'].includes(a.kind)||/^(?:beat:|search:|director:)/u.test(a.id))return 'adventure';
+ return 'other';
+}
+const actionReasons={bonus_limit:['Límite de bonificación diaria','Daily bonus limit'],worked_today:['Límite de trabajo o paga diaria','Daily work or wage limit'],work_hours:['La tarea debe terminar antes de las 18:00','Task must finish by 18:00'],too_exhausted:['Necesitas descansar','You need rest'],purse_full:['Bolsa llena','Purse full'],party_full:['Grupo completo','Party full'],not_enough_trust:['Falta confianza','Not enough trust'],purse:['Fondos insuficientes','Insufficient funds'],graveday:['No se zarpa en Graveday','No sailing on Graveday'],impossible_check:['No es posible con este enfoque','Not achievable with this approach'],inventory_full:['Inventario lleno','Inventory full']};
+function subgroup(a){return a.id.startsWith('shop:')?'shop':a.kind||'other'}
+function subgroupLabel(kind){return kind==='shop'?tr('Visitar tiendas','Shop visits'):loc(groupLabels[kind]||['Otras opciones','Other options'])}
+function composeActionRow(a,locked){
+ const b=choiceButton(loc(a.label),a.id,locked||!a.available,'action-row');
+ if(a.reason)b.append(el('small',loc(actionReasons[a.reason]||a.reason),'action-reason'));
+ if(a.check)b.append(el('small',checkCaption(a.check),'choice-check'));
+ return b;
+}
+function renderActionGroups(){
+ if(!view)return;
+ const root=$('actionGroups'),all=view.actions||[],search=textFold($('actionSearch').value),includeUnavailable=$('showUnavailable').checked;
+ if(!actionFilterWasSearching)for(const d of root.querySelectorAll('details[data-menu-key]')){if(d.open)actionGroupsOpen.add(d.dataset.menuKey);else actionGroupsOpen.delete(d.dataset.menuKey)}
+ actionFilterWasSearching=Boolean(search);
+ const locked=busy||!!pending||!!view.pendingCheck||view.status==='ended';
+ const visible=all.filter(a=>(includeUnavailable||a.available)&&(!search||textFold([loc(a.label),a.id,loc(actionFamilyInfo[actionFamily(a)].label),subgroupLabel(subgroup(a)),a.check?checkCaption(a.check):'',a.reason?loc(actionReasons[a.reason]||a.reason):''].join(' ')).includes(search)));
+ set('actionCount',tr('Disponibles: ','Available: ')+all.filter(a=>a.available).length+' / '+all.length+' · '+tr('Mostrando ','Showing ')+visible.length);
+ $('clearActionSearch').disabled=!search;$('actionEmpty').hidden=visible.length!==0;
+ root.replaceChildren();
+ let first=true;
+ for(const [family,meta] of Object.entries(actionFamilyInfo)){
+  const rows=visible.filter(a=>actionFamily(a)===family);if(!rows.length)continue;
+  const details=el('details',null,'action-family');details.dataset.family=family;details.dataset.menuKey='family:'+family;
+  const title=el('summary');title.append(el('span',loc(meta.label)),el('small',String(rows.length),'group-count'));details.append(title);
+  const initial=!actionGroupsInitialized&&first;
+  details.open=Boolean(search)||actionGroupsOpen.has(details.dataset.menuKey)||initial;if(initial)actionGroupsOpen.add(details.dataset.menuKey);
+  const subgroups=new Map();for(const a of rows){const key=subgroup(a);if(!subgroups.has(key))subgroups.set(key,[]);subgroups.get(key).push(a)}
+  let subfirst=true;
+  for(const [kind,actions] of subgroups){
+   const sub=el('details',null,'action-subgroup');sub.dataset.menuKey=family+':'+kind;
+   const sum=el('summary');sum.append(el('span',subgroupLabel(kind)),el('small',String(actions.length),'group-count'));sub.append(sum);
+   const defaultOpen=initial&&subfirst;
+   sub.open=Boolean(search)||actionGroupsOpen.has(sub.dataset.menuKey)||defaultOpen;if(defaultOpen)actionGroupsOpen.add(sub.dataset.menuKey);
+   const list=el('div',null,'action-list');for(const a of actions)list.append(composeActionRow(a,locked));sub.append(list);details.append(sub);subfirst=false;
+  }root.append(details);first=false;
+ }
+ if(!search)actionGroupsInitialized=true;
+}
+function renderChoiceSelection(){
+ const a=view?.actions?.find(x=>x.id===selectedChoice&&x.available);
+ const locked=busy||!!pending||!!view?.pendingCheck||view?.status==='ended';
+ for(const prefix of ['story','actions']){
+  $(prefix+'Selection').hidden=!a;
+  set(prefix+'SelectionLabel',a?loc(a.label):'');
+  $(prefix+'Confirm').disabled=locked||!a;$(prefix+'Cancel').disabled=locked;
+ }
+ set('choiceHint',a?tr('Confirma la acción seleccionada o toca la misma opción.','Confirm the selected action or tap the same choice again.'):tr('Elige una acción y confirma.','Choose an action and confirm.'));
+}
+function filterInventory(){
+ const search=textFold($('inventorySearch').value),rows=[...$('inventory').querySelectorAll(':scope > .line')];
+ let shown=0;for(const row of rows){const match=!search||textFold(row.dataset.search||row.textContent).includes(search);row.hidden=!match;if(match)shown++}
+ set('inventoryCount',tr('Objetos: ','Items: ')+shown+' / '+rows.length);$('inventoryEmpty').hidden=rows.length===0||shown!==0;
+}
+function renderWorkspaceHud(v,c,focus){
+ set('hudHero',c.name);set('hudArea',[$('place').textContent,$('district').textContent].filter(Boolean).join(' · '));set('hudTime',$('clock').textContent);
+ set('hudHp',v.health.current+' / '+v.health.max);$('hudHpBar').max=v.health.max;$('hudHpBar').value=v.health.current;
+ $('hudHealth').classList.toggle('low',v.health.current/v.health.max<=.3);set('hudPartyCount',(v.party?.companions||[]).length);
+ set('actionLocation',$('hudArea').textContent);set('worldLocation',$('hudArea').textContent);
+ set('composerFocus',focus?tr('Con ','With ')+loc(focus.name):'');$('composerFocus').hidden=!focus;
+ $('actionSearch').placeholder=tr('Ej. tienda, viaje, hablar','E.g. shop, travel, talk');$('inventorySearch').placeholder=tr('Nombre del objeto','Item name');
+ $('repairTools').hidden=$('retconPanel').hidden&&$('continuityPanel').hidden;
+ const storyTab=$('gameStoryNav');storyTab.classList.toggle('needs-roll',Boolean(v.pendingCheck));
+ storyTab.setAttribute('aria-label',v.pendingCheck?tr('Rol · tirada pendiente','Roleplay · roll pending'):t('navStory'));
+ updateReplyCounter();renderChoiceSelection();filterInventory();measureDock();
+}
 function storyParts(value,ooc=false,speech=[]){
  const text=String(value??'');
  if(ooc)return [{kind:'narration',text}];
@@ -410,6 +560,7 @@ const inventoryDetailLabels={description:{en:'Description',es:'Descripción'},or
 function closeInventoryEditor(){inventoryEdit=null;inventoryRequest=null;$('inventoryForm').hidden=true;}
 function openInventoryEditor(op,item=null,draft=null){
  if(!session?.features?.inventoryCorrection||busy||pending||!save||view?.pendingCheck||view?.status!=='active')return;
+ showGamePane('character',{scroll:false});
  inventoryEdit={op,id:item?.id||null,saveId:save.id,version:save.version,item};inventoryRequest=null;
  const custom=op==='add'||op==='edit',data=draft||item||{};
  $('inventoryCustomFields').hidden=!custom;$('inventoryQtyBox').hidden=!['add','edit','quantity'].includes(op);$('inventoryBitsBox').hidden=op!=='coins';
@@ -435,7 +586,7 @@ function renderInventoryEditor(locked){
 }
 $('inventoryAdd').onclick=()=>openInventoryEditor('add');
 $('inventoryCoins').onclick=()=>openInventoryEditor('coins');
-$('inventoryAskGM').onclick=()=>{if(!busy&&!pending&&!view?.pendingCheck){$('freeText').value=tr('OOC: Corrección de inventario: ','OOC: Inventory correction: ');$('freeText').scrollIntoView({block:'center',behavior:'smooth'});$('freeText').focus();}};
+$('inventoryAskGM').onclick=()=>{if(!busy&&!pending&&!view?.pendingCheck){showGamePane('story',{scroll:false});$('freeText').value=tr('OOC: Corrección de inventario: ','OOC: Inventory correction: ');updateReplyCounter();$('freeText').scrollIntoView({block:'center',behavior:'smooth'});$('freeText').focus();}};
 $('inventoryCancel').onclick=closeInventoryEditor;
 $('inventoryForm').onsubmit=async e=>{
  e.preventDefault();if(!inventoryEdit||busy||pending||!save||view.pendingCheck||!$('inventoryConfirmed').checked)return;
@@ -562,7 +713,7 @@ function renderRelationships(locked){
   }network.append(details)
  }
 }
-$('relationshipShortcut').onclick=()=>{$('relationshipsPanel').open=true;$('relationshipsPanel').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
+$('relationshipShortcut').onclick=()=>openGameSection('character','relationshipsPanel');
 function renderGame(){if(!view||!save)return;const v=view;const actual=v.language==='es'?'es':'en';if(lang!==actual){lang=actual;translate()}syncSoundtrack(v.place?.region||starts.find(s=>s.id===v.place?.id)?.region,lang);renderPortrait('game',currentPortrait);const c=v.character,waitingRoll=v.pendingCheck,locked=busy||!!pending||!!waitingRoll||v.status==='ended';
  const defeated=v.status==='defeated',ended=v.status==='ended',cp=v.checkpoint;
  const retconEnabled=!!session?.features?.retcon,canUndo=!!save.retconAvailable&&!waitingRoll&&!busy&&!pending; $('retconPanel').hidden=!retconEnabled;set('retconOpen',tr('Deshacer último turno','Retcon last turn'));$('retconOpen').disabled=!canUndo;set('retconInfo',save.retconAvailable?tr('Solo el último turno confirmado.','Last committed turn only.'):tr('Disponible tras un nuevo turno confirmado, sin cambios posteriores.','Available after a new committed turn, with no later edits.'));set('retconLabel',tr('¿Qué salió mal? (opcional)','What went wrong? (optional)'));set('retconHint',tr('Restaurarás el estado anterior y podrás corregir tu acción. El turno descartado no contará en el diario. El gasto de IA no se devuelve.','Restore the previous state and edit your action. The discarded turn will not count in the journal. AI usage is not refunded.'));set('retconConfirm',tr('Confirmar Retcon','Confirm retcon'));set('retconCancel',tr('Cancelar','Cancel'));$('retconReason').disabled=busy;$('retconConfirm').disabled=!canUndo;$('retconCancel').disabled=busy;if(!retconEnabled||waitingRoll||!save.retconAvailable)$('retconForm').hidden=true;
@@ -577,7 +728,7 @@ function renderGame(){if(!view||!save)return;const v=view;const actual=v.languag
  set('notice',session?.narrator?.mode==='live'?(tr('Narrador IA · Alpha','AI narrator · Alpha')+(session?.narrator?.interpretModel==='gpt-6.2-sol'&&session?.narrator?.model==='gpt-6.3-astra'?' · Sol → Astra':session?.narrator?.model==='gpt-6.3-astra'?' · Astra':session?.narrator?.model==='gpt-6.2-sol'?' · Sol':'')):tr('Narrador simulado · Sin consumo de IA','Mock narrator · No AI usage'));
  const home=(v.personalPlaces||[]).find(p=>p.inside),p=starts.find(s=>s.id===v.place?.id);const url=home?null:asset(v.place?.site?.image?.src)||asset(p?.image?.src);$('sceneArt').hidden=!url;if(url)$('sceneArt').src=url;else $('sceneArt').removeAttribute('src');$('sceneArt').alt=v.place?.site?.image?loc(v.place.site.name):p?.image?.alt||'';set('place',loc(v.place?.name));set('district',home?[home.name,loc(home.siteName)].filter(Boolean).join(' · '):v.lodging?.inside?tr('Tu cuarto privado','Your private room'):loc(v.place?.site?.name||v.place?.site?.label));set('clock',clockText(v.clock));set('hero',c.name);set('heroDetails',(loc(catalog?.peoples?.find(p=>p.id===c.origin?.people)?.name)||c.ancestry)+' · '+loc(SEXES[c.sex||'unspecified'])+' · '+(c.profession==='custom'?c.customProfession:loc(PROFESSIONS[c.profession]?.name)));set('hp',v.health.current+' / '+v.health.max);$('hpBar').max=v.health.max;$('hpBar').value=v.health.current;renderPurse();renderBank(locked||defeated||ended);set('conditions',v.health.conditions.map(x=>loc(conditionNames[x]||x)).join(' · '));set('speaker',loc(lastTurn?.speaker?.name));$('speakerCard').setAttribute('data-tone',dialogueTone(lastTurn?.speaker?.id));$('speakerCard').hidden=!lastTurn?.speaker?.name;const portrait=asset(lastTurn?.speaker?.image);$('speakerPortrait').hidden=!portrait;if(portrait)$('speakerPortrait').src=portrait;else $('speakerPortrait').removeAttribute('src');
  const room=v.lodging,roomBox=$('lodgingCard');roomBox.hidden=!room;roomBox.replaceChildren();if(room){const where=[loc(room.town),loc(room.district)].filter(Boolean).join(' · ');const remaining=Math.max(0,room.minutesLeft);roomBox.append(el('strong',tr('Cuarto privado pagado','Paid private room')),el('p',[where,tr('Quedan ','Remaining: ')+Math.floor(remaining/60)+'h '+remaining%60+'m',room.inside?tr('Estás dentro','You are inside'):null,room.guest?tr('Con ','With ')+loc(room.guest):null,room.invited?loc(room.invited)+tr(' aceptó conversar',' agreed to talk'):null].filter(Boolean).join(' · '),'muted'));for(const a of (v.actions||[]).filter(a=>a.id.startsWith('lodging:')&&a.available))roomBox.append(choiceButton(loc(a.label),a.id,locked,'local-action'));}
- const focus=v.conversationFocus?v.npcs?.[v.conversationFocus]:null;$('conversationFocus').hidden=!focus;set('conversationFocus',focus?tr('Conversando con ','Talking with ')+loc(focus.name):'');const ooc=lastTurn?.action?.kind==='ooc';$('oocLabel').hidden=!ooc;set('oocLabel',tr('Fuera de personaje · DM','Out of character · GM'));$('story').classList.toggle('ooc-story',Boolean(ooc));set('roleplayHint',tr('Habla con el DM entre paréntesis. Para indicar qué dice o hace un PNJ, usa «Sugerir al DM». *Acciones* y diálogo libre para tu personaje.','Use parentheses for GM notes. To direct NPC dialogue or actions, use “Suggest to the GM”. *Actions* and free dialogue are your character’s.'));$('freeText').placeholder=tr('¿Qué haces o dices?','What do you do or say?');
+ const focus=v.conversationFocus?v.npcs?.[v.conversationFocus]:null;$('conversationFocus').hidden=!focus;set('conversationFocus',focus?tr('Conversando con ','Talking with ')+loc(focus.name):'');const ooc=lastTurn?.action?.kind==='ooc';$('oocLabel').hidden=!ooc;set('oocLabel',tr('Fuera de personaje · DM','Out of character · GM'));$('story').classList.toggle('ooc-story',Boolean(ooc));set('roleplayHint',tr('Habla con el DM entre paréntesis. Para indicar qué dice o hace un PNJ, usa «Sugerir al DM». *Acciones* y diálogo libre para tu personaje.','Use parentheses for GM notes. To direct NPC dialogue or actions, use “Suggest to the GM”. *Actions* and free dialogue are your character’s. Ctrl/⌘ + Enter sends your reply.'));$('freeText').placeholder=tr('¿Qué haces o dices?','What do you do or say?');
  const first=tr('El puerto despierta. Las velas se despliegan sobre la bahía y, entre el ruido de las carretas y las voces de los mercaderes, comienza tu historia.','The harbor stirs. Sails unfurl over the bay, and amid the clatter of carts and the calls of merchants, your story begins.');renderStory(lastTurn?.narration||v.history?.recent?.at(-1)?.summary||(v.history?.turns?tr('Continúas tu aventura.','Your adventure continues.'):first),Boolean(ooc)||!lastTurn?.narration,lastTurn);const privateMoment=Boolean(lastTurn?.interlude)&&view.preferences?.romance==='private';$('privateInterlude').hidden=!privateMoment;set('privateRemark',privateMoment?lastTurn.interlude:'');set('aftermath',privateMoment?lastTurn.aftermath:'');$('aftermath').hidden=!privateMoment;$('check').hidden=!!waitingRoll||!lastTurn?.check;if(lastTurn?.check&&!waitingRoll){const a=lastTurn.check;const n=$('check');n.replaceChildren(el('strong',loc(SKILLS[a.skill]?.label||a.skill)+' · '+(a.success?tr('Éxito','Success'):tr('Fallo','Failure'))),el('p','d20 '+a.dice.join(' / ')+' · '+checkBreakdown(a)+' = '+a.total+' / DC '+a.dc))}
  const rolling=busy&&pending?.action?.type==='roll';
  $('rollPanel').hidden=!waitingRoll;$('rollPanel').classList.toggle('is-rolling',Boolean(rolling));
@@ -606,13 +757,13 @@ function renderGame(){if(!view||!save)return;const v=view;const actual=v.languag
  $('choices').replaceChildren();for(const a of displayed){const canonical=v.actions.find(x=>x.id===a.id);const b=choiceButton(loc(canonical.label),a.id,locked,a.id==='restore'||a.id.startsWith('cast:confirm:')?'primary':'');if(canonical.check)b.append(el('small',checkCaption(canonical.check),'choice-check'));$('choices').append(b)}
  set('playtestTitle',tr('Ayudar a mejorar el DM','Help improve the GM'));set('playtestConsentLabel',tr('Guardar diagnóstico de mis próximos turnos','Record diagnostics for my next turns'));set('playtestHint',tr('El diario privado guarda tus acciones y las respuestas del DM. Activa esta opción solo si deseas guardar además la interpretación y el consumo de IA para diagnóstico.','Your private journal saves your actions and the GM’s replies. Enable this only to additionally record model interpretation and usage for diagnostics.'));$('playtestConsent').disabled=busy||!!pending;
  $('freeForm').hidden=defeated||ended||!!waitingRoll;$('directorPanel').hidden=defeated||ended||!!waitingRoll;for(const control of $('directorForm').querySelectorAll('button,textarea'))control.disabled=locked||defeated;$('freeText').disabled=locked||defeated;$('perform').disabled=locked||defeated;renderRecovery();$('home').disabled=busy||!!pending;$('lang').disabled=busy||!!pending||!!waitingRoll;
- const groups=$('actionGroups');groups.replaceChildren();for(const [kind,label] of Object.entries(groupLabels)){const all=(v.actions||[]).filter(a=>a.kind===kind);if(!all.length)continue;const d=el('details');d.append(el('summary',loc(label)+' · '+all.length));for(const a of all){const b=choiceButton(loc(a.label),a.id,locked||!a.available,'action-row');if(a.reason){const reasons={bonus_limit:['Límite de bonificación diaria','Daily bonus limit'],worked_today:['Límite de trabajo o paga diaria','Daily work or wage limit'],work_hours:['La tarea debe terminar antes de las 18:00','Task must finish by 18:00'],too_exhausted:['Necesitas descansar','You need rest'],purse_full:['Bolsa llena','Purse full'],party_full:['Grupo completo','Party full'],not_enough_trust:['Falta confianza','Not enough trust'],purse:['Fondos insuficientes','Insufficient funds'],graveday:['No se zarpa en Graveday','No sailing on Graveday'],impossible_check:['No es posible con este enfoque','Not achievable with this approach']};b.append(el('small',loc(reasons[a.reason]||a.reason)))}if(a.check)b.append(el('small',checkCaption(a.check),'choice-check'));d.append(b)}groups.append(d)}
+ renderActionGroups();
  const advanced=c.advanced,activeAttributes=effectiveAttributes(c);$('advancedSummary').hidden=!advanced;
  if(advanced)set('advancedSummary',[loc(ADVENTURE_CLASSES[c.adventure.class]),tr('Nivel ','Level ')+c.adventure.level,advanced.subclass,tr('Competencia ','Proficiency ')+signed(proficiencyBonus(c)),tr('Iniciativa ','Initiative ')+signed(activeAttributes.finesse)].filter(Boolean).join(' · '));
  const stats=$('heroStats');stats.replaceChildren();for(const key of ATTRIBUTES){const item=el('div',null,'stat');item.append(el('span',loc(labels[key])+(advanced?' · '+advanced.scores[key]:'')),el('strong',signed(activeAttributes[key])));stats.append(item)}
  const hs=$('heroSkills');hs.replaceChildren();for(const [key,skill] of Object.entries(SKILLS)){const b=skillBonus(c,key),row=el('div',null,'stat');row.append(el('span',loc(skill.label)+(b.proficiency?' ★':'')),el('strong',signed(b.modifier)));hs.append(row)}
- renderRelationships(locked||defeated||ended);set('preferencesShortcut',tr('Session Zero','Session Zero'));$('preferencesShortcut').disabled=busy||!!pending||!!waitingRoll;$('savePreferences').disabled=busy||!!pending||!!waitingRoll;set('inventoryShortcut',tr('Inventario','Inventory')+' · '+(v.inventory||[]).reduce((n,i)=>n+i.qty,0));textList('inventory',(v.inventory||[]).map(i=>{const row=line(loc(i.name),'×'+i.qty);const drop=(v.actions||[]).find(a=>a.id==='drop:'+i.id&&a.available);if(drop)row.append(choiceButton(tr('Desechar uno','Discard one'),drop.id,locked,'discard-button'));if(i.details){const d=el('details',null,'inventory-details');d.append(el('summary',tr('Detalles del objeto','Item details')));for(const [k,label] of Object.entries(inventoryDetailLabels)){if(i.details[k])d.append(el('p',loc(label)+': '+i.details[k]))}if(i.details.kind==='krysta'){const q=i.examination?.appraisal;if(q?.version===2){const money=bits=>Number(bits/100).toLocaleString(lang==='es'?'es-PA':'en-US',{maximumFractionDigits:2})+tr(' anclas',' Anchors')+' ('+Number(bits/1000).toLocaleString(lang==='es'?'es-PA':'en-US',{maximumFractionDigits:3})+tr(' orsales',' Orsals')+')';d.firstChild.textContent=tr('Tasación provisional · ','Provisional appraisal · ')+money(q.valueBits)+tr(' por pieza',' per piece');d.append(el('p',tr('Rango estimado: ','Estimated range: ')+money(q.lowBits)+' – '+money(q.highBits)),el('p',tr('Porciones aproximadas de un pulgar: ','Estimated thumb-sized portions: ')+q.units+tr('. Valor de material, no precio de venta certificado.','. Material value, not a certified sale price.'),'muted'))}else d.append(el('p',q?tr('Tasación anterior desactualizada; selecciona completar la tasación.','Outdated appraisal; select Finish the appraisal.'):i.examination?tr('Examinado; falta completar la tasación.','Examined; appraisal still needs completion.'):tr('Valor no verificado; requiere tasación.','Value unverified; appraisal required.'),'muted'))}row.append(d);const paper=i.examination?.writtenAppraisal,q=i.examination?.appraisal;if(paper&&q?.version===2){const doc=el('details',null,'inventory-details');doc.append(el('summary',tr('📜 Tasación escrita · en tu poder','📜 Written appraisal · in your possession')),el('p',loc(i.name)),el('p',tr('Emitida por el tasador de Krysta · Goldwind','Issued by the Krystawright · Goldwind')),el('p',tr('Valor estimado por pieza: ','Estimated value per piece: ')+Number(q.valueBits/100).toLocaleString(lang==='es'?'es-PA':'en-US',{maximumFractionDigits:2})+tr(' anclas',' Anchors')),el('p',tr('Rango: ','Range: ')+Number(q.lowBits/100).toLocaleString()+' – '+Number(q.highBits/100).toLocaleString()+tr(' anclas',' Anchors')),el('p',tr('Nota de valoración provisional, no certificado del Registro ni oferta de compra.','Provisional valuation note, not a Registry certificate or purchase offer.'),'muted'));row.append(doc)}const appraisal=(v.actions||[]).find(a=>(a.id==='appraise:'+i.id||a.id==='review-appraisal:'+i.id)&&a.available);if(appraisal)row.append(choiceButton(loc(appraisal.label),appraisal.id,locked,'local-action'));for(const action of (v.actions||[]).filter(a=>a.id==='krysta-quote:'+i.id||a.id.startsWith('krysta-sell:'+i.id+':')))row.append(choiceButton(loc(action.label),action.id,locked||!action.available,'local-action'))}if(session?.features?.inventoryCorrection&&(v.inventoryEditable||[]).includes(i.id)){const controls=el('div',null,'inventory-tools');controls.append(btn(tr('Corregir','Correct'),()=>openInventoryEditor(i.details?'edit':'quantity',i),locked||defeated),btn(tr('Retirar','Remove'),()=>openInventoryEditor('remove',i),locked||defeated));row.append(controls)}return row}),tr('Tu bolsa está vacía.','Your pack is empty.'));renderInventoryEditor(locked||defeated||ended);textList('quests',Object.values(v.quests||{}).map(q=>line(loc(q.title),loc(statusLabels[q.status]||q.status))));textList('factions',Object.entries(v.factions||{}).map(([id,f])=>line(loc(catalog.factions.find(x=>x.id===id)?.name||id),signed(f.standing))));
- renderWorldOpportunities(locked||defeated||ended);renderObjectives(locked||defeated||ended);renderLivingOrigins(locked||defeated||ended);renderRequestStall(locked||defeated||ended);renderConnections(locked||defeated);renderPlaces(locked||defeated);renderJournal();$('export').href='/api/solo/saves/'+save.id+'/export';$('journalExport').href=$('export').href;$('exportText').href=$('export').href+'?format=text';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
+ renderRelationships(locked||defeated||ended);set('preferencesShortcut',tr('Session Zero','Session Zero'));$('preferencesShortcut').disabled=busy||!!pending||!!waitingRoll;$('savePreferences').disabled=busy||!!pending||!!waitingRoll;set('inventoryShortcut',tr('Inventario','Inventory')+' · '+(v.inventory||[]).reduce((n,i)=>n+i.qty,0));textList('inventory',(v.inventory||[]).map(i=>{const row=line(loc(i.name),'×'+i.qty);row.dataset.search=[loc(i.name),...(i.details?Object.values(i.details).filter(x=>typeof x==='string'):[])].join(' ');const drop=(v.actions||[]).find(a=>a.id==='drop:'+i.id&&a.available);if(drop)row.append(choiceButton(tr('Desechar uno','Discard one'),drop.id,locked,'discard-button'));if(i.details){const d=el('details',null,'inventory-details');d.append(el('summary',tr('Detalles del objeto','Item details')));for(const [k,label] of Object.entries(inventoryDetailLabels)){if(i.details[k])d.append(el('p',loc(label)+': '+i.details[k]))}if(i.details.kind==='krysta'){const q=i.examination?.appraisal;if(q?.version===2){const money=bits=>Number(bits/100).toLocaleString(lang==='es'?'es-PA':'en-US',{maximumFractionDigits:2})+tr(' anclas',' Anchors')+' ('+Number(bits/1000).toLocaleString(lang==='es'?'es-PA':'en-US',{maximumFractionDigits:3})+tr(' orsales',' Orsals')+')';d.firstChild.textContent=tr('Tasación provisional · ','Provisional appraisal · ')+money(q.valueBits)+tr(' por pieza',' per piece');d.append(el('p',tr('Rango estimado: ','Estimated range: ')+money(q.lowBits)+' – '+money(q.highBits)),el('p',tr('Porciones aproximadas de un pulgar: ','Estimated thumb-sized portions: ')+q.units+tr('. Valor de material, no precio de venta certificado.','. Material value, not a certified sale price.'),'muted'))}else d.append(el('p',q?tr('Tasación anterior desactualizada; selecciona completar la tasación.','Outdated appraisal; select Finish the appraisal.'):i.examination?tr('Examinado; falta completar la tasación.','Examined; appraisal still needs completion.'):tr('Valor no verificado; requiere tasación.','Value unverified; appraisal required.'),'muted'))}row.append(d);const paper=i.examination?.writtenAppraisal,q=i.examination?.appraisal;if(paper&&q?.version===2){const doc=el('details',null,'inventory-details');doc.append(el('summary',tr('📜 Tasación escrita · en tu poder','📜 Written appraisal · in your possession')),el('p',loc(i.name)),el('p',tr('Emitida por el tasador de Krysta · Goldwind','Issued by the Krystawright · Goldwind')),el('p',tr('Valor estimado por pieza: ','Estimated value per piece: ')+Number(q.valueBits/100).toLocaleString(lang==='es'?'es-PA':'en-US',{maximumFractionDigits:2})+tr(' anclas',' Anchors')),el('p',tr('Rango: ','Range: ')+Number(q.lowBits/100).toLocaleString()+' – '+Number(q.highBits/100).toLocaleString()+tr(' anclas',' Anchors')),el('p',tr('Nota de valoración provisional, no certificado del Registro ni oferta de compra.','Provisional valuation note, not a Registry certificate or purchase offer.'),'muted'));row.append(doc)}const appraisal=(v.actions||[]).find(a=>(a.id==='appraise:'+i.id||a.id==='review-appraisal:'+i.id)&&a.available);if(appraisal)row.append(choiceButton(loc(appraisal.label),appraisal.id,locked,'local-action'));for(const action of (v.actions||[]).filter(a=>a.id==='krysta-quote:'+i.id||a.id.startsWith('krysta-sell:'+i.id+':')))row.append(choiceButton(loc(action.label),action.id,locked||!action.available,'local-action'))}if(session?.features?.inventoryCorrection&&(v.inventoryEditable||[]).includes(i.id)){const controls=el('div',null,'inventory-tools');controls.append(btn(tr('Corregir','Correct'),()=>openInventoryEditor(i.details?'edit':'quantity',i),locked||defeated),btn(tr('Retirar','Remove'),()=>openInventoryEditor('remove',i),locked||defeated));row.append(controls)}return row}),tr('Tu bolsa está vacía.','Your pack is empty.'));renderInventoryEditor(locked||defeated||ended);textList('quests',Object.values(v.quests||{}).map(q=>line(loc(q.title),loc(statusLabels[q.status]||q.status))));textList('factions',Object.entries(v.factions||{}).map(([id,f])=>line(loc(catalog.factions.find(x=>x.id===id)?.name||id),signed(f.standing))));
+ renderWorldOpportunities(locked||defeated||ended);renderObjectives(locked||defeated||ended);renderLivingOrigins(locked||defeated||ended);renderRequestStall(locked||defeated||ended);renderConnections(locked||defeated);renderPlaces(locked||defeated);renderJournal();renderWorkspaceHud(v,c,focus);$('export').href='/api/solo/saves/'+save.id+'/export';$('journalExport').href=$('export').href;$('exportText').href=$('export').href+'?format=text';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
 }
 const connectionKinds={friend:['Amistad','Friend'],family:['Familiar','Family'],mentor:['Mentor','Mentor'],rival:['Rival','Rival'],partner:['Vínculo romántico','Romantic connection'],other:['Otro vínculo','Other connection']};
 function resetConnectionForm(){editingContact=null;$('contactForm').hidden=true;$('contactName').value='';$('contactKind').value='other';$('contactRole').value='';$('contactNotes').value='';$('contactLead').value=''}
@@ -640,7 +791,7 @@ function renderConnections(locked){
   card.append(btn(tr('Editar notas','Edit notes'),()=>openContact(c),locked));return card;
  });textList('contactsList',cards,tr('Todavía no has registrado conexiones.','No registered connections yet.'));
 }
-$('contactsShortcut').onclick=()=>{$('connectionsPanel').open=true;$('connectionsPanel').scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
+$('contactsShortcut').onclick=()=>openGameSection('world','connectionsPanel');
 $('addContact').onclick=()=>openContact();
 $('cancelContact').onclick=()=>{resetConnectionForm();set('contactStatus','')};
 $('contactForm').onsubmit=async e=>{
@@ -676,7 +827,7 @@ function renderPlaces(locked){
   card.append(btn(tr('Editar acceso','Edit access'),()=>openPlace(p),locked||p.inside||p.placeId!==here));return card;
  });textList('placesList',cards,tr('Todavía no tienes lugares registrados.','No registered locations yet.'));
 }
-$('placesShortcut').onclick=()=>{$('placesPanel').open=true;$('placesPanel').scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
+$('placesShortcut').onclick=()=>openGameSection('world','placesPanel');
 $('addPlace').onclick=()=>openPlace();
 $('cancelPlace').onclick=()=>{resetPlaceForm();set('placeStatus','')};
 $('placeForm').onsubmit=async e=>{
@@ -820,7 +971,7 @@ async function sendTurn(){if(busy||!pending||!save||reloadRequired||Date.now()<r
   if(Number.isSafeInteger(err.detail?.retryAfter)&&err.detail.retryAfter>0)retryDeadline=Date.now()+Math.min(err.detail.retryAfter,86400)*1000;
   if(err.code==='narrator_boundary'){pending=null;selectedChoice=null}else if(err.status===429&&['user_budget_exhausted','global_budget_exhausted'].includes(err.code)){pending=null}else if(err.status===409&&['stale_version','turn_id_reused','turn_retconned','save_ended','checkpoint_invalid','roll_required','no_pending_roll','pending_check_invalid'].includes(err.code)){reloadRequired=true}else if(err.status>=400&&err.status<500&&err.status!==409&&err.status!==429){pending=null}}finally{busy=false;renderGame();if(advanced){const story=$('story');story.classList.remove('story-arrival');void story.offsetWidth;story.classList.add('story-arrival');scrollStory()}else if(pending){$('error').scrollIntoView({block:'start',behavior:'instant'})}}}
 $('rollButton').onclick=()=>act({type:'roll'});
-$('retconOpen').onclick=()=>{$('continuityForm').hidden=true;if(busy||pending||!save?.retconAvailable||view?.pendingCheck)return;$('retconForm').hidden=!$('retconForm').hidden;if(!$('retconForm').hidden)$('retconReason').focus()};
+$('retconOpen').onclick=()=>{$('repairTools').open=true;$('continuityForm').hidden=true;if(busy||pending||!save?.retconAvailable||view?.pendingCheck)return;$('retconForm').hidden=!$('retconForm').hidden;if(!$('retconForm').hidden)$('retconReason').focus()};
 $('retconCancel').onclick=()=>{$('retconForm').hidden=true;retconRequest=null};
 $('retconForm').onsubmit=async e=>{
  e.preventDefault();if(busy||pending||!save?.retconAvailable||view?.pendingCheck)return;
@@ -835,7 +986,7 @@ $('retconForm').onsubmit=async e=>{
  }catch(err){if(err.status===409){save.retconAvailable=false;$('retconForm').hidden=true;set('retconStatus',tr('No se pudo deshacer. Recarga la partida para comprobar el estado.','Could not undo. Reload the save to check the state.'))}error(err)}
  finally{busy=false;renderGame();scrollStory()}
 };
-$('continuityOpen').onclick=()=>{if(busy||pending||view?.pendingCheck||!((view?.roomRepairCandidates?.length||0)+(view?.companionRepairCandidates?.length||0)))return;$('retconForm').hidden=true;$('continuityForm').hidden=!$('continuityForm').hidden;if(!$('continuityForm').hidden)$('continuityNpc').focus()};
+$('continuityOpen').onclick=()=>{$('repairTools').open=true;if(busy||pending||view?.pendingCheck||!((view?.roomRepairCandidates?.length||0)+(view?.companionRepairCandidates?.length||0)))return;$('retconForm').hidden=true;$('continuityForm').hidden=!$('continuityForm').hidden;if(!$('continuityForm').hidden)$('continuityNpc').focus()};
 $('continuityCancel').onclick=()=>{$('continuityForm').hidden=true;continuityRequest=null};
 $('continuityForm').onsubmit=async e=>{
  e.preventDefault();const npcId=$('continuityNpc').value;
@@ -916,11 +1067,11 @@ $('editAdventureLevel').oninput=renderAdvancedProficiency;
 $('editProfile').onclick=()=>{if(busy||pending||!view||view.pendingCheck||view.status!=='active')return;const c=view.character;resetSheet('edit');$('editSheetReference').value=c.sheetReference||'';fillAdventure('editAdventure');$('editBio').value=c.bio||'';$('editGoal').value=c.goal||'';$('editAppearance').value=c.appearance||'';$('editAdventureClass').value=c.adventure?.class||'';$('editAdventureLevel').value=c.adventure?.level||1;$('editAdventureCapabilities').value=c.adventure?.capabilities||'';drawSkillPicker('editSkills',c.profession,c.electiveSkills||[]);drawAdvanced(c);$('profileEditor').hidden=false;set('profileStatus','');$('editBio').focus()};
 $('cancelProfile').onclick=()=>{resetSheet('edit');$('profileEditor').hidden=true};
 $('saveProfile').onclick=async()=>{if(busy||pending||!save||view.pendingCheck||view.status!=='active')return;let profile;try{profile={bio:$('editBio').value,goal:$('editGoal').value,appearance:$('editAppearance').value,sheetReference:$('editSheetReference').value,adventure:readAdventure('editAdventure'),electiveSkills:readSkills('editSkills')};profile.advanced=readAdvanced(profile.adventure)}catch(e){error(e);return}busy=true;clearError();renderGame();try{const r=await api('saves/'+save.id+'/profile','POST',{expectedVersion:save.version,profile});save=r.save;view=r.view;resetSheet('edit');$('profileEditor').hidden=true;set('profileStatus',tr('Ficha guardada. El DM la leerá desde el siguiente turno.','Profile saved. The GM will read it from your next turn.'))}catch(e){error(e)}finally{busy=false;renderGame()}};
-$('preferencesShortcut').onclick=()=>{if(busy||pending||!view)return;buildPreferences('gamePreferences',view.preferences);$('gamePreferencesPanel').open=true;$('gamePreferencesPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
+$('preferencesShortcut').onclick=()=>{if(busy||pending||!view)return;buildPreferences('gamePreferences',view.preferences);openGameSection('character','gamePreferencesPanel')};
 $('gamePreferencesPanel').ontoggle=()=>{if($('gamePreferencesPanel').open&&view&&!busy&&!pending&&!$('gamePreferences').preferenceValue)buildPreferences('gamePreferences',view.preferences)};
 $('savePreferences').onclick=async()=>{if(busy||pending||!save||!$('gamePreferences').preferenceValue)return;const p=$('gamePreferences').preferenceValue();busy=true;clearError();$('savePreferences').disabled=true;$('preferencesShortcut').disabled=true;renderGame();try{const r=await api('saves/'+save.id+'/preferences','POST',{expectedVersion:save.version,preferences:p});save=r.save;view=r.view;buildPreferences('gamePreferences',view.preferences);set('preferencesStatus',tr('Preferencias guardadas. Se aplican al siguiente turno.','Preferences saved. They apply to your next turn.'));}catch(e){error(e)}finally{busy=false;renderGame()}};
-$('inventoryShortcut').onclick=()=>{ $('inventoryPanel').open=true;$('inventoryPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
-$('bankShortcut').onclick=()=>{$('bankPanel').open=true;$('bankPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
+$('inventoryShortcut').onclick=()=>openGameSection('character','inventoryPanel');
+$('bankShortcut').onclick=()=>openGameSection('character','bankPanel');
 $('investmentRegister').onclick=()=>{
  if(busy||pending||!view?.banking?.available||!view.banking.investment||view.banking.investment.registered)return;
  resetBankReview();
@@ -1053,15 +1204,15 @@ $('editPendingTurn').onclick=()=>{
   if(busy||!pending||!confirmedUncommitted)return;
   const request=pending;pending=null;selectedChoice=null;reloadRequired=false;resetRecovery();clearError();restorePendingInput(request);renderGame();
   const target=request.action.type==='direction'?$('directorText'):request.action.type==='free'?$('freeText'):null;
-  if(target){target.scrollIntoView({block:'center',behavior:'instant'});target.focus()}else scrollStory();
+  if(target){showGamePane('story',{scroll:false});target.scrollIntoView({block:'center',behavior:'instant'});target.focus()}else scrollStory();
 };
-$('journalShortcut').onclick=()=>{$('journalPanel').open=true;renderJournal();$('journalPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
+$('journalShortcut').onclick=()=>showGamePane('journal');
 for(const [mode,id] of Object.entries(journalModes))$(id).onclick=()=>{journalMode=mode;renderJournal()};
 $('journalFilters').onsubmit=e=>{e.preventDefault();searchJournal()};
 $('journalClear').onclick=()=>{$('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;searchJournal()};
 $('older').onclick=async()=>{if(journalQuery){if(journalNext!==null)await searchJournal(true);return}if(busy||nextPage===null)return;busy=true;try{await loadHistory();renderJournal()}catch(e){error(e)}finally{busy=false;renderJournal()}};
 $('logout').onclick=async e=>{e.preventDefault();if(busy||pending)return;const path=safeAuth(session?.links?.signOut);if(!path)return;try{await fetch(path,{method:'POST',credentials:'same-origin',cache:'no-store'});location.assign('/')}catch(err){error(err)}};
-translate();boot();
+installPlayNavigation();translate();boot();
 
 
 
