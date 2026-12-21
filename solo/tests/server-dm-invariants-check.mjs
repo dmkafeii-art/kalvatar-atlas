@@ -173,9 +173,12 @@ for (const [lang, list] of Object.entries(STEPS)) for (const [text, id] of list)
   const full = E.contextFor(s, free('I study the crowd around the clerks'), E.affordances(s), []);
   ok(buildPrompt('interpret', ictx).turn.length < buildPrompt('interpret', full).turn.length * 0.85, 'the interpretation prompt is at least 15% lighter at a harbor market');
   seen.length = 0;
-  await play(s, free('How much is an oilskin coat?'));
-  const quote = seen.find(([k]) => k === 'narrate')[1];
-  ok(quote.affordances.filter(a => a.kind === 'buy').length > 4, 'a market turn keeps the full list');
+  const quote = await play(s, free('How much is an oilskin coat?'));
+  ok(seen.length === 0 && quote.record.calls.length === 0, 'authoritative local quote needs neither interpretation nor narration');
+  ok(quote.state.purse.bits === s.purse.bits && quote.state.history.purchaseOffer?.items[0]?.id === 'pl-6-1', 'quote preserves the purse and records the canonical item');
+  ok(quote.response.choices.some(a => a.id.startsWith('buy:confirm:')), 'quote provides a real versioned confirmation');
+  const clothes = E.contextFor(s, free('Where can I buy clothes?'), E.affordances(s), []);
+  ok(clothes.clothingMarket.some(a => a.id === 'buy:pl-6-3'), 'clothing context includes the actual fine-outfit offer even if ordinary choices are trimmed');
 }
 
 console.log(counter.count + ' DM invariant assertions passed (room company, talk is not action, local steps, lighter prompts; EN/ES)');
