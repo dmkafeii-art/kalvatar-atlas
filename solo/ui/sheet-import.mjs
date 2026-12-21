@@ -1,8 +1,8 @@
 // Solo RPG PDF adapter. The existing Atlas PDF reader runs locally in the browser.
 // This adapter produces a review draft, never a save, an inventory grant or a rules override.
 import {readCharacterPdf} from '../../character-pdf.mjs?v=2';
-import {ATTRIBUTES,MODIFIERS,validateAttributes} from '../rules.mjs?v=1';
-import {ADVENTURE_CLASSES,SKILLS,MAX_TRAINED_SKILLS,MAX_SHEET_REFERENCE} from '../character.mjs?v=6';
+import {ATTRIBUTES,MODIFIERS,validateAttributes} from '../rules.mjs?v=2';
+import {ADVENTURE_CLASSES,SKILLS,MAX_TRAINED_SKILLS,MAX_SHEET_REFERENCE} from '../character.mjs?v=7';
 
 export {readCharacterPdf};
 const clean=(v,max=2400)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,max):'';
@@ -10,7 +10,7 @@ const fold=v=>clean(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCa
 const AB=Object.freeze({str:'might',dex:'finesse',con:'endurance',int:'intellect',wis:'insight',cha:'presence'});
 const DND_SKILLS=Object.freeze({
  athletics:['athletics','str'],perception:['awareness','wis'],investigation:['investigation','int'],
- persuasion:['persuasion','cha'],survival:['survival','wis'],stealth:['stealth','dex'],
+ persuasion:['persuasion','cha'],intimidation:['intimidation','cha'],survival:['survival','wis'],stealth:['stealth','dex'],
  deception:['deception','cha'],medicine:['medicine','wis'],insight:['insight','wis'],
  arcana:['lore','int'],history:['lore','int'],nature:['lore','int'],religion:['lore','int']
 });
@@ -76,6 +76,16 @@ export function adaptPdf(result,language='en'){
  const attrs=adaptAttributes(m.scores);
  if(attrs)draft.attributes=attrs;
  const skills=suggestTraining(m);if(skills.length)draft.skills=skills;
+ // Original statistics are an explicit optional review in an existing save. Never
+ // copy the sheet's equipment, currency, or current HP into the game.
+ if(draft.adventure&&Number.isInteger(m.stats?.hpMax)&&m.stats.hpMax>=1&&m.stats.hpMax<=999&&Object.keys(AB).every(k=>Number.isInteger(m.scores?.[k])&&m.scores[k]>=1&&m.scores[k]<=30)){
+  const trained=[];
+  for(const [skill,[id,ability]] of Object.entries(DND_SKILLS)){
+   const raw=m.skills?.[skill];if(Number.isInteger(raw)&&raw-Math.floor((m.scores[ability]-10)/2)>=2&&!trained.includes(id))trained.push(id);
+  }
+  draft.advanced={scores:Object.fromEntries(Object.entries(AB).map(([k,v])=>[v,m.scores[k]])),maxHp:m.stats.hpMax,trained,subclass:text('subclass',80)};
+ }
+
  const lines=[];
  for(const k of ['class','subclass','level','ancestry_name','background']){
   const value=k==='level'?(result.levelDetected?s.level:null):text(k,180);
