@@ -39,7 +39,7 @@ if (/atlas|campaign/i.test(dbName) || dbName === devDb.database_name || dbName =
 if (env.SOLO_DEV_USER) fail('unset SOLO_DEV_USER: staging signs in with Google only.');
 if ((env.SOLO_AI_MODE && env.SOLO_AI_MODE !== 'mock') || env.SOLO_AI_KEY) fail('staging runs the mock narrator; paid calls are not authorized.');
 
-// Owner-approved USD 30 global monthly pilot ceiling, 19 Dec 2026.
+// Owner-approved USD 60 global monthly pilot ceiling, 21 Dec 2026.
 // GPT-6.2 Sol interprets; GPT-6.3 Astra narrates. Standard prices verified 17 Dec.
 // https://developers.openai.com/api/docs/pricing
 const profile = env.SOLO_STAGING_AI_PROFILE || 'mock';
@@ -75,7 +75,7 @@ const config = {
         SOLO_INTERPRET_PRICE_CACHED_INPUT_PER_MTOK:'0.10',
         SOLO_INTERPRET_PRICE_CACHE_WRITE_PER_MTOK:'2.50',
       } : {}),
-      SOLO_GLOBAL_MONTHLY_MICROUSD: '30000000',
+      SOLO_GLOBAL_MONTHLY_MICROUSD: '60000000',
       SOLO_USER_DAILY_MICROUSD: '3000000',
       SOLO_USER_MONTHLY_MICROUSD: '6000000',
     } : {}),
@@ -88,6 +88,6 @@ const config = {
 const out = env.SOLO_STAGING_OUT ? new URL(env.SOLO_STAGING_OUT, 'file://' + process.cwd() + '/') : new URL('wrangler.staging.json', here);
 writeFileSync(out, JSON.stringify(config, null, 2) + '\n');
 console.log(`Staging config written: ${out.pathname}`);
-console.log(`Worker ${worker}, D1 ${dbName}, origin ${origin}${workersDev ? ' (workers.dev)' : ' (custom domain)'}; ${pilot ? 'OpenAI '+(hybrid?'Sol → Astra':astra?'Astra':'Sol')+' pilot, $30 monthly / $3 user daily, D1 switch required' : 'mock narrator, AI budget 0'}.`);
+console.log(`Worker ${worker}, D1 ${dbName}, origin ${origin}${workersDev ? ' (workers.dev)' : ' (custom domain)'}; ${pilot ? 'OpenAI '+(hybrid?'Sol → Astra':astra?'Astra':'Sol')+' pilot, $60 monthly / $3 user daily, D1 switch required' : 'mock narrator, AI budget 0'}.`);
 console.log(`Google OAuth authorized JavaScript origin: ${origin}`);
 console.log(`Google OAuth authorized redirect URI: ${origin}/auth/google/callback`);
