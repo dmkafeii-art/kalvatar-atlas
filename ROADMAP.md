@@ -251,3 +251,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova (19 Dec):** alpha v45 explicit party repair for known registered guests with an already narrated agreement. Local regression passed; full CI pending. No automatic OOC mutation, no migration or budget change.
 
 - **Implemented — Nova (19 Dec):** v46 allows paid-room sleep with registered guests and exact dawn skip. Short rest does not grant full recovery; no extra payment. Bilingual local tests pass, full CI pending; no canon or budget changes.
+
+- **In progress — Nova (20 Dec):** Living Origins: broader bilingual life-path choices, personal memory hooks, save-local opportunities and conservative repeated-request guidance. No canon, secrets, budget or stat balance changes.
