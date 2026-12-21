@@ -10186,6 +10186,21 @@
    "entry": "reckoners-hall",
    "kind": "documented",
    "text": {
+    "en": "In a working account, from 250 Anchors: ships, grain, herds, rents and parts, for a tenth of what they earn.",
+    "es": "En una cuenta de inversión, desde 250 Anclas: barcos, grano, ganado, rentas y partes, por un décimo de lo que ganen."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/0/list/1"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
     "en": "A raised voice costs one Tide, entered against the name of whoever raised it.",
     "es": "Alzar la voz cuesta una Marea, anotado contra el nombre de quien la alzó."
    },
@@ -10226,6 +10241,55 @@
     ]
    ],
    "ref": "reckoners-hall#/sections/3/list/9"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
+    "en": "From 250 Anchors, upstairs in the Gallery, with an agent of your own for 1 Anchor a month.",
+    "es": "Desde 250 Anclas, arriba en la Galería, con un agente propio por 1 Ancla al mes."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/6/list/1"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
+    "en": "Fifty leaves for 1 Orsal.",
+    "es": "Cincuenta hojas por 1 Orsal."
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/6/list/2"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
+    "en": "20 Orsals.",
+    "es": "20 Orsales."
+   },
+   "bits": [
+    [
+     20000,
+     20000
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/6/list/3"
   },
   {
    "entry": "reckoners-hall",
@@ -21718,6 +21782,299 @@
     ]
    ],
    "ref": "silk-ring#/sections/9/paragraphs/4"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "To open one: 250 Anchors (25 Orsals)",
+    "es": "Para abrir una: 250 Anclas (25 Orsales)"
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ],
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "working-account#/facts/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "A dedicated agent: 1 Anchor a month",
+    "es": "Un agente dedicado: 1 Ancla al mes"
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/facts/2"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "A Krysta checkbook: 1 Orsal for 50 leaves",
+    "es": "Una chequera de Krysta: 1 Orsal por 50 hojas"
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "working-account#/facts/5"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "The black signet: 20 Orsals, by invitation",
+    "es": "El anillo negro: 20 Orsales, por invitación"
+   },
+   "bits": [
+    [
+     20000,
+     20000
+    ]
+   ],
+   "ref": "working-account#/facts/6"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "It shrinks, by one Anchor in every hundred, every year, because geese and guards have to eat.",
+    "es": "Se encoge, un Ancla de cada cien, todos los años, porque los gansos y los guardias tienen que comer."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/0/paragraphs/0"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "250 Anchors, in coin or from your own deposit.",
+    "es": "250 Anclas, en monedas o desde tu propio depósito."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "working-account#/sections/1/list/0"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "You divide the money among ten books, at least 50 Anchors in each one you choose.",
+    "es": "Repartes el dinero entre diez cuadernos, con al menos 50 Anclas en cada uno que elijas."
+   },
+   "bits": [
+    [
+     5000,
+     5000
+    ]
+   ],
+   "ref": "working-account#/sections/1/list/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Between Share-outs the Hall has to sell in a hurry: it takes a Cycle, and you lose one Anchor in ten.",
+    "es": "Entre un Reparto y otro, la Casa tiene que vender con prisa: tarda un Ciclo, y pierdes un Ancla de cada diez."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/1/list/3"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "For 1 Anchor a month, paid at each Share-out, the account has an agent of its own: somebody who knows your name, argues with you about it, and sends a letter to whatever port you are in.",
+    "es": "Por 1 Ancla al mes, que se cobra en cada Reparto, la cuenta tiene su propio agente: alguien que se sabe tu nombre, discute contigo y te manda una carta al puerto donde estés."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/3/paragraphs/0"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "1 Orsal for fifty leaves: 2 Tides a leaf.",
+    "es": "1 Orsal por cincuenta hojas: 2 Mareas la hoja."
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ],
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "working-account#/sections/4/list/0"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Above 10 Anchors a check is cheaper.",
+    "es": "Por encima de 10 Anclas, el cheque sale más barato."
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "working-account#/sections/4/list/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "But if you hold a seat, a title, a fleet or a Gold Sigil, or have once saved the Hall from something it would rather not write down, your agent may call on you one morning with a small black box and an account for 20 Orsals.",
+    "es": "Pero si tienes un asiento, un título, una flota o un Sello de Oro de los Cazadores, o si alguna vez salvaste a la Casa de algo que ella prefiere no anotar, puede que tu agente te visite una mañana con una cajita negra y una cuenta por 20 Orsales."
+   },
+   "bits": [
+    [
+     20000,
+     20000
+    ]
+   ],
+   "ref": "working-account#/sections/5/paragraphs/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Marivelle sells a very handsome copy for 15 Anchors.",
+    "es": "Marivelle vende una copia muy bonita por 15 Anclas."
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ]
+   ],
+   "ref": "working-account#/sections/5/list/6"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Then take off the Hall’s tenth of any gain, and 5 Anchors if you have an agent, for five months of letters.",
+    "es": "Después resta el décimo de la Casa si hubo ganancia, y 5 Anclas si tienes agente, por cinco meses de cartas."
+   },
+   "bits": [
+    [
+     500,
+     500
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "250 Anchors in the Harbor Book, with Captain Tarn, and an 8 on the dice.",
+    "es": "250 Anclas en el Cuaderno del Puerto, con la capitana Tarn, y un 8 en los dados."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/3"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "The book gains 20 Anchors.",
+    "es": "El cuaderno gana 20 Anclas."
+   },
+   "bits": [
+    [
+     2000,
+     2000
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/3"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "You are 13 Anchors richer for having done nothing at all, which is about what the man who unloaded the ship will earn all year.",
+    "es": "Tienes 13 Anclas más por no haber hecho nada, que es más o menos lo que ganará en todo el año el hombre que descargó el barco."
+   },
+   "bits": [
+    [
+     1300,
+     1300
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/3"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "In coin, from about 350 Anchors in a lively book, and 600 in a steady or a wild one.",
+    "es": "En dinero, desde unas 350 Anclas en un cuaderno inquieto, y unas 600 en uno tranquilo o bravo."
+   },
+   "bits": [
+    [
+     35000,
+     35000
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/4"
+  },
+  {
+   "entry": "working-account",
+   "kind": "rumor",
+   "text": {
+    "en": "“I put in 250 Anchors so that I’d sleep better.",
+    "es": "“Metí 250 Anclas para dormir mejor."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "working-account#/sections/9/paragraphs/3"
   }
  ],
  "pay": [
@@ -22009,6 +22366,22 @@
    "entry": "reckoners-hall",
    "kind": "documented",
    "text": {
+    "en": "In a working account, from 250 Anchors: ships, grain, herds, rents and parts, for a tenth of what they earn.",
+    "es": "En una cuenta de inversión, desde 250 Anclas: barcos, grano, ganado, rentas y partes, por un décimo de lo que ganen."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/0/list/1",
+   "period": null
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
     "en": "A counter earns three Anchors a month.",
     "es": "Un contable gana tres Anclas al mes."
    },
@@ -22019,6 +22392,26 @@
     ]
    ],
    "ref": "reckoners-hall#/sections/3/list/6",
+   "period": "month"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
+    "en": "From 250 Anchors, upstairs in the Gallery, with an agent of your own for 1 Anchor a month.",
+    "es": "Desde 250 Anclas, arriba en la Galería, con un agente propio por 1 Ancla al mes."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/6/list/1",
    "period": "month"
   },
   {
@@ -25290,6 +25683,70 @@
    ],
    "ref": "nell-brackwater#/sections/0/paragraphs/2",
    "period": "day"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "A dedicated agent: 1 Anchor a month",
+    "es": "Un agente dedicado: 1 Ancla al mes"
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/facts/2",
+   "period": "month"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Between Share-outs the Hall has to sell in a hurry: it takes a Cycle, and you lose one Anchor in ten.",
+    "es": "Entre un Reparto y otro, la Casa tiene que vender con prisa: tarda un Ciclo, y pierdes un Ancla de cada diez."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/1/list/3",
+   "period": "cycle"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "For 1 Anchor a month, paid at each Share-out, the account has an agent of its own: somebody who knows your name, argues with you about it, and sends a letter to whatever port you are in.",
+    "es": "Por 1 Ancla al mes, que se cobra en cada Reparto, la cuenta tiene su propio agente: alguien que se sabe tu nombre, discute contigo y te manda una carta al puerto donde estés."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/3/paragraphs/0",
+   "period": "month"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "You are 13 Anchors richer for having done nothing at all, which is about what the man who unloaded the ship will earn all year.",
+    "es": "Tienes 13 Anclas más por no haber hecho nada, que es más o menos lo que ganará en todo el año el hombre que descargó el barco."
+   },
+   "bits": [
+    [
+     1300,
+     1300
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/3",
+   "period": null
   }
  ],
  "fees": [

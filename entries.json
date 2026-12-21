@@ -18900,6 +18900,7 @@
     ],
     "list": [
      "**Keeps deposits.** One Anchor in every hundred, a year.",
+     "**Puts money to work.** In a working account, from 250 Anchors: ships, grain, herds, rents and parts, for a tenth of what they earn.",
      "**Lends.** To nearly everyone, at a price that depends on who you are.",
      "**Writes reckonings.** A sealed letter of credit, payable at any counting-house to the person named on it, for two in every hundred.",
      "**Insures.** Through the bottomry bond, a sea-loan on a ship and its cargo that is forgiven if the ship is lost.",
@@ -18981,6 +18982,9 @@
     "paragraphs": [],
     "list": [
      "**An account.** Bring the coin and a name, and choose a **counter-word**, which is written in the Ledger beside your name and never said aloud in the Hall again. You get a small black deposit-book, and any counting-house pays on the book and the word. A large draw away from home waits for the next Coinsday's pages from Goldwind.",
+     "**A working account.** From 250 Anchors, upstairs in the Gallery, with an agent of your own for 1 Anchor a month. It has a page of its own.",
+     "**A Krysta checkbook.** Fifty leaves for 1 Orsal. The paper will not take the ink if the money is not there.",
+     "**A black signet.** 20 Orsals. Do not ask for one.",
      "**A reckoning.** Two in every hundred. It pays only the person named on it, and only on their counter-word. A stolen reckoning is a piece of paper, and it is written in ledger ink, which shows a red stain wherever it is altered.",
      "**Borrowing, a year:** the Council or one of the Five, 1 in 20. A great house or a Flag, 1 in 12. A merchant with a warehouse, 1 in 8. A captain against a ship, 1 in 6. A tradesman against a shop, 1 in 5.",
      "**Nothing to pledge?** The Hall lends against something: a ship, a shop, a title, a post. Ask a Lodge Quartermaster for a chit, or the Ledger Wolves, and do not.",
@@ -76536,6 +76540,359 @@
     "title": "Game Master’s secrets",
     "paragraphs": [],
     "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkhlc3Rlclx1MjAxOXMgYnJvdGguKiogQWZ0ZXIgdGhlIGJhdHRsZSBoZXIgZnJpZ2F0ZSBkcmlmdGVkIGZvdXIgZGF5cyB3aXRob3V0IGEgcnVkZGVyLiBPbiB0aGUgbGFzdCBvZiB0aGVtIHRoZXJlIHdhcyBicm90aCBmb3IgZm9ydHksIGFuZCBuaW5ldHkgYWJvYXJkLiBIZXN0ZXIgZGVjaWRlZCB3aG8gZ290IGl0LCBhbmQgc2hlIHJlbWVtYmVycyB0aGUgZmFjZSBvZiBldmVyeW9uZSB3aG8gZGlkIG5vdC4gU2hlIGhhcyBuZXZlciB0b2xkIGEgc291bC4gVGhlIHZldGVyYW5zIHdobyBjb21lIHRvIGVhdCBoYXZlIG5ldmVyIHRvbGQgaGVyIHRoYXQgdGhleSBrbm93LiIsICIqKlRoZSBEb3dhZ2VyXHUyMDE5cyBmb3J0dW5lLioqIFRoZXJlIGlzblx1MjAxOXQgb25lLiBUaGUgTWVycml3YW5lIG1vbmV5IHdlbnQgeWVhcnMgYWdvLCBoZXIgbmVja2xhY2VzIGFyZSBMdW1sZXlcdTIwMTlzIGdsYXNzLCBhbmQgc2hlIGxpdmVzIG9uIHdoYXQgdGhlIHNob3BzIGFuZCB0aGUgaG91c2VzIHNlbmQgaGVyIHNvIHRoYXQgaGVyIGN1cCBrZWVwcyBnb2luZyB1cC4gVGhyZWUgcGVvcGxlIGhhdmUgZm91bmQgb3V0LiBTaGUgd2FzIHZlcnkgd29ycmllZCBhYm91dCBhbGwgdGhyZWUuIiwgIioqVW5kZXIgdGhlIGhvdXNlLioqIFBlcmVncmluZSBiZWxpZXZlcyB0aGF0IFNlcmFwaGluZSBWYXNzZXVyIG5ldmVyIHJlYWQgdGhlIGRlZWQuIFNoZSByZWFkIGl0IGJlZm9yZSBoZSBkaWQuIEV2ZXJ5IHdvcmQgc3Bva2VuIGluIHRoZSBjZWxsYXIgY2xpbWJzIHRoZSBvbGQgY2hpbW5leSB0byBhIHNodXR0ZXJlZCByb29tIHVwc3RhaXJzLCB3aGVyZSBvbmUgb2YgdGhlIEJyYW1ibGUgc2l0cyBlYWNoIG5pZ2h0IHdpdGggYSBwb3Qgb2YgdGVhIGFuZCBhIHBlbi4gUGVvcGxlIHdobyBoYXZlIGxlZnQgdGhlaXIgdGl0bGVzIGF0IHRoZSBkb29yIHNheSB3b25kZXJmdWwgdGhpbmdzLiIsICIqKlRoZSBndWxsLioqIEJhc3RpYW4gTWFyaXZlbGxlIGhhcyBuZXZlciBkcmF3biBhIGNvYXQgaW4gaGlzIGxpZmUuIEhpcyBtb3RoZXIgZHJhd3MgdGhlbSwgYXQgdGhlIGZpc2ggc3RhbGwsIG9uIHdyYXBwaW5nIHBhcGVyLiBIZSBoYXMgb2ZmZXJlZCBoZXIgYSBob3VzZSBvbiB0aGUgU2lsayBlbGV2ZW4gdGltZXMuIFNoZSBzYXlzIGl0IHNtZWxscy4iLCAiKipUaGUgZ3Vlc3QgaW4gdGhlIG11c3RhcmQgY29hdC4qKiBIZSBpcyBhbiBhcHByYWlzZXIgZm9yIHRoZSBRdWlldCBBdWN0aW9uLCBhbmQgaGUgaXMgZmluZGluZyBvdXQgd2hvc2UgamV3ZWxzIGFyZSByZWFsLiJdfQ=="
+   }
+  ]
+ },
+ {
+  "id": "working-account",
+  "title": "The Working Account",
+  "category": "trade",
+  "region": "Central Heartland",
+  "subtitle": "Investment at the Reckoners’ Hall, and the checkbook that cannot lie",
+  "summary": "Since 168 EC the Reckoners’ Hall has offered a second kind of account: 250 Anchors or more, put to work in ships, grain, herds, rents and the parts on the Board. For an Anchor a month an agent looks after it and writes to you wherever you are. The Hall also sells the Krysta checkbook, whose paper will not take the ink if the money is not there, and offers a very few people the black signet, which never says no.",
+  "facts": [
+   [
+    "Where",
+    "the Gallery, under the roof of the Reckoners’ Hall, on the harbor side"
+   ],
+   [
+    "To open one",
+    "250 Anchors (25 Orsals)"
+   ],
+   [
+    "A dedicated agent",
+    "1 Anchor a month"
+   ],
+   [
+    "The Hall’s cut",
+    "a tenth of what the money earns, and nothing if it earns nothing"
+   ],
+   [
+    "Paid out",
+    "at the Share-out, in Idel and in Okram"
+   ],
+   [
+    "A Krysta checkbook",
+    "1 Orsal for 50 leaves"
+   ],
+   [
+    "The black signet",
+    "20 Orsals, by invitation"
+   ]
+  ],
+  "related": [
+   "reckoners-hall",
+   "coinsday-reading",
+   "coins-and-prices",
+   "maera-blackstrand",
+   "reckoners-ledger",
+   "goldwind",
+   "spire-floor",
+   "rose-district",
+   "silk-ring",
+   "kobolds"
+  ],
+  "aliases": [
+   "black signet",
+   "investment account",
+   "investment accounts",
+   "working accounts",
+   "Krysta checkbook",
+   "Krysta checkbooks"
+  ],
+  "source": "Kafeii · trade canon",
+  "translations": {
+   "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Anyone can guard your money. We thought we would introduce it to people.",
+   "by": "a Reckoner of the Gallery"
+  },
+  "sections": [
+   {
+    "title": "Money that sleeps",
+    "paragraphs": [
+     "Money left in the vaults of the Reckoners’ Hall does not grow. It shrinks, by one Anchor in every hundred, every year, because geese and guards have to eat.",
+     "For nearly a hundred and forty years that was the only choice an islander had. Then came the Kraken’s Maw, and after it a great many Hunters, captains and widows with more gold than they had places to put it. In 168 EC the Hall opened the Gallery, a long bright room up under the roof, with a row of windows over the harbor. People like to watch their money come in.",
+     "Counters call the old kind a sleeping account. The new kind works."
+    ]
+   },
+   {
+    "title": "Opening one",
+    "list": [
+     "**The door.** 250 Anchors, in coin or from your own deposit. The Gallery does not haggle over it. A name in the Ledger may not open one.",
+     "**The books.** You divide the money among ten books, at least 50 Anchors in each one you choose. Each book is hundreds of holdings, so that no single storm can sink you.",
+     "**The Hall’s tenth.** The Hall keeps a tenth of whatever the money earns. If it earns nothing, the Hall takes nothing, and is very quiet about it.",
+     "**Calling it back.** Free at any Share-out. Between Share-outs the Hall has to sell in a hurry: it takes a Cycle, and you lose one Anchor in ten.",
+     "**Falling short.** If the account drops under 250, you have until the next Share-out to fill it up again, or it goes back to sleep in the vaults.",
+     "**The black line.** Every client may draw one line through the list and forbid the Hall one thing: the Charterhouse Company, say, or the war. Most people never ask what is on the list."
+    ]
+   },
+   {
+    "title": "The ten books",
+    "paragraphs": [
+     "Clients who cannot decide are lent a ten-sided die. Some of the best accounts in the Gallery started that way, and so did most of the worst."
+    ],
+    "table": {
+     "caption": "What the Hall buys with your money",
+     "headers": [
+      "Book",
+      "What is in it",
+      "Temper"
+     ],
+     "rows": [
+      [
+       "1. The Paper Book",
+       "the Council’s Charter Notes and the guilds’ bonds",
+       "steady"
+      ],
+      [
+       "2. The Stone Book",
+       "rents: warehouses, coffee-houses, half a street in Silverport",
+       "steady"
+      ],
+      [
+       "3. The Cup Book",
+       "vineyards, stillhouses and brightleaf terraces; people drink when things go well, and when they do not",
+       "steady"
+      ],
+      [
+       "4. The Harbor Book",
+       "ships: packets, shipyards, rope, and forty voyages at a time",
+       "lively"
+      ],
+      [
+       "5. The Granary Book",
+       "grain, salt and drinkseed, bought before the harvest",
+       "lively"
+      ],
+      [
+       "6. The Herd Book",
+       "aurocs, goats and wrack cows, but no grommoths; the Pocchin were asked, and are still offended",
+       "lively"
+      ],
+      [
+       "7. The Silk Book",
+       "cloth, scent, and next season’s coats, before anyone knows what color they are",
+       "lively"
+      ],
+      [
+       "8. The Hunters’ Book",
+       "a sponsor’s share in companies you have read about, and in two kite lofts",
+       "wild"
+      ],
+      [
+       "9. The Wreck Book",
+       "salvage claims: a tenth of a great many ships that nobody has found yet",
+       "wild"
+      ],
+      [
+       "10. The Bold Book",
+       "parts in the wild concerns on the Board: Krysta brokers, whalers, and the Front’s own paper",
+       "wild"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The agents",
+    "paragraphs": [
+     "For 1 Anchor a month, paid at each Share-out, the account has an agent of its own: somebody who knows your name, argues with you about it, and sends a letter to whatever port you are in. Each has a book they know best."
+    ],
+    "list": [
+     "**Wilmot Grey,** Paper. He has never lost a client’s money, and never been asked to supper. Add 1 to the Paper Book’s roll.",
+     "**Grunda Deepledger,** Stone. A dwarf who reads every lease aloud, to the tenant, slowly. Add 1 to the Stone Book’s roll.",
+     "**Hortense Dell,** Cup. She tastes everything she buys. Never call on her after the noon bell. Add 1 to the Cup Book’s roll.",
+     "**Captain Ines Tarn,** Harbor, retired. She can smell a bad hull from the window. In the Harbor Book, any roll below 5 counts as a 5.",
+     "**Dunstan Reed,** Granary. His knee has called the rain right for thirty years. In the Granary Book, any roll below 5 counts as a 5.",
+     "**Zilpa Threebit,** Herd. A halfling who visits the cows in person, and reports on them by name. In the Herd Book, any roll below 5 counts as a 5.",
+     "**Valentin Ruche,** Silk. He knows what everyone will be wearing next season, because he is the one who tells them. In the Silk Book, any roll below 5 counts as a 5.",
+     "**Rufus Tassel,** Hunters. He reads the contracts on the Board before breakfast, and the death notices after it. The Hunters’ Book never loses more than 20 in a hundred.",
+     "**Merta Fathom,** Wrecks. A retired diver with nine fingers, who will not say which ship has the other one. The Wreck Book never loses more than 20 in a hundred.",
+     "**Cosmo Bright,** Bold. Twenty-six, handsome, and wrong as often as he is right. His parties are the best on the Silk. In the Bold Book, doubles count double, whichever way they go.",
+     "**Blot,** at the desk by the coal-scuttle. A kobold. He has room for ten clients and has two. Add 1 to any one book’s roll, named before the dice, except the Bold Book. He says that one is gambling."
+    ]
+   },
+   {
+    "title": "The Krysta checkbook",
+    "paragraphs": [
+     "A merchant of Goldwind does not look at your face when you write him a check. He looks at your pen.",
+     "The Hall’s paper is made with the dust of colored Krysta, the brittle, second-rate stones nobody else would buy, and all fifty leaves of a book are cut from a single sheet. The sheet does not know it has been cut. Whatever is written on one leaf, the others know about.",
+     "So the counter stamps the cover with the sum the book is good for, and the Hall sets that much aside. You write, and the leaves keep count. When the money is spent, the paper stops taking ink. It beads, and runs off the page like rain off a duck, in front of everybody.",
+     "All over the islands, when somebody has lost everything, people say *his ink ran.*"
+    ],
+    "list": [
+     "**Price.** 1 Orsal for fifty leaves: 2 Tides a leaf. The stamp can be raised at any counting-house.",
+     "**When to use one.** A reckoning costs two in every hundred. Above 10 Anchors a check is cheaper. Below that, pay in coin like everybody else.",
+     "**Only your hand.** The paper takes ink only from the hand that signed the cover. A stolen checkbook is fifty very expensive bookmarks.",
+     "**No changing it.** Checks are written in ledger ink, which stains red wherever it is altered.",
+     "**The small mistake.** Every owner agrees on one with the counter: a missing loop, a dot too many. If somebody is holding a knife to you, sign with the mistake. The leaf looks perfect. It turns red in the hands of the first counter who touches it.",
+     "**Where it fails.** In the Faewild, where Krysta is only glass. And in Varan Port, where nobody has ever trusted paper, or anything else."
+    ]
+   },
+   {
+    "title": "The black signet",
+    "paragraphs": [
+     "Nobody has ever bought a black signet. People have been sent one, with a bill.",
+     "You cannot ask for it. Asking is the surest way never to be asked. But if you hold a seat, a title, a fleet or a Gold Sigil, or have once saved the Hall from something it would rather not write down, your agent may call on you one morning with a small black box and an account for 20 Orsals. The Chapter votes on every name. One black bean, and the box goes back in its drawer. There are fewer than three hundred in all the islands.",
+     "It is a heavy ring in ledger-black enamel, cut to your own design, with your seal carved into a stone of clear Krysta. Under the stone the Hall sets a single drop of ledger ink. Say a sum aloud and press the ring to anything at all: a page, a napkin, a cask. It leaves your seal and the sum, in ink that is already dry, and any counting-house in the islands will pay on it. A Fleetlord once bought an auroc by sealing the auroc. The Hall cashed it. The auroc had to be led up the steps."
+    ],
+    "list": [
+     "**It never says no.** The checkbook knows what you have. The ring does not ask. Whatever your deposit cannot cover, the Hall lends you, at 1 in 12 a year. It mentions this once, quietly, while it is sliding the ring onto your finger.",
+     "**It is only yours.** The stone is clear while it can feel your pulse. On any other hand, or on no hand at all, it clouds over white and will not mark. People have tried taking the finger too.",
+     "**The turned stone.** Give the ring a half-turn before you press it, and the seal looks perfect. It goes red in the hands of the first counter who touches it.",
+     "**No line on Coinsday.** A bearer goes in by the side door, is given a chair and good wine, and never pays an agent’s fee again.",
+     "**The Question.** Once a year a bearer may ask the Hall one question about money, anybody’s money. The Hall must answer truthfully, or say that it will not. It writes down who asked.",
+     "**When it ends.** At your death the stone goes white, and the Hall sends for it. Your heirs are not promised another. And if your name is ever entered in the Ledger, the ring simply stops fitting. It slides off. It generally happens at dinner.",
+     "**Wearing one.** On the Silk it is worn with the stone turned in. Marivelle sells a very handsome copy for 15 Anchors. It is easy to tell them apart: the people with the real one are not showing it to you."
+    ]
+   },
+   {
+    "title": "Playing the account",
+    "paragraphs": [
+     "The Coinsday Reading is for people who like to watch the Board. A working account is for people who are at sea."
+    ],
+    "list": [
+     "**Twice a year,** at the Share-outs of Idel and Okram, roll 2d6 for each book you hold and read the table below. The numbers are Anchors gained or lost for every hundred.",
+     "**Then** take off the Hall’s tenth of any gain, and 5 Anchors if you have an agent, for five months of letters.",
+     "**Then,** if you have an agent, roll on the letters.",
+     "**An example.** 250 Anchors in the Harbor Book, with Captain Tarn, and an 8 on the dice. The book gains 20 Anchors. The Hall takes 2, and the captain 5. You are 13 Anchors richer for having done nothing at all, which is about what the man who unloaded the ship will earn all year.",
+     "**Is the agent worth it?** In coin, from about 350 Anchors in a lively book, and 600 in a steady or a wild one. Below that, you are paying for the letters. They are good letters."
+    ],
+    "table": {
+     "caption": "2d6 for each book, twice a year: Anchors in every hundred",
+     "headers": [
+      "2d6",
+      "Steady",
+      "Lively",
+      "Wild"
+     ],
+     "rows": [
+      [
+       "2",
+       "−4",
+       "−15",
+       "−50"
+      ],
+      [
+       "3 or 4",
+       "no change",
+       "−6",
+       "−20"
+      ],
+      [
+       "5 or 6",
+       "+2",
+       "+1",
+       "−5"
+      ],
+      [
+       "7",
+       "+3",
+       "+4",
+       "+5"
+      ],
+      [
+       "8 or 9",
+       "+4",
+       "+8",
+       "+18"
+      ],
+      [
+       "10 or 11",
+       "+5",
+       "+14",
+       "+35"
+      ],
+      [
+       "12",
+       "+8",
+       "+25",
+       "+80"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The agent’s letter",
+    "paragraphs": [
+     "Roll a d10 at each Share-out. The letter finds you wherever you are."
+    ],
+    "table": {
+     "caption": "d10, with the letter",
+     "headers": [
+      "d10",
+      "What it says"
+     ],
+     "rows": [
+      [
+       "1",
+       "Your grain ship is being held at Southhaven. The captain says the papers are missing. The papers say the captain is."
+      ],
+      [
+       "2",
+       "One of your cows has taken first ribbon at the fair. Her name is Duchess. A portrait is enclosed."
+      ],
+      [
+       "3",
+       "A village has written to thank you for the bridge. You did not know you had built a bridge."
+      ],
+      [
+       "4",
+       "The dockers of a wharf you partly own have put down their hooks. They would like to speak to the owner."
+      ],
+      [
+       "5",
+       "Somebody has offered double for your part in one small, old ship. Nobody can say why."
+      ],
+      [
+       "6",
+       "Your money is on both sides of the same quarrel. One side has hired Hunters."
+      ],
+      [
+       "7",
+       "A captain has named her ship after you, and hopes you will come and break the bottle."
+      ],
+      [
+       "8",
+       "The warehouse burned down. It was insured for a good deal more than it was worth, and a wreck-clerk would like a word."
+      ],
+      [
+       "9",
+       "A polite stranger asked your agent for a list of what you own. The agent refused, and was followed home."
+      ],
+      [
+       "10",
+       "You own a twelfth of something the letter will not name. Come in person."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Adventure hooks",
+    "list": [
+     "A check has come in signed by a captain who went down at the Kraken’s Maw. The hand is his, and the ink held.",
+     "An agent has disappeared from the Gallery. No money is missing. The list of what the clients own is.",
+     "A widow wants to know what her savings really do, and will pay the party to follow a single Anchor for a season, wherever it goes.",
+     "One client sold everything she had in the Granary Book in a single morning, because she dreamed of rain. The harvest is a month away, and the sky is clear.",
+     "The party’s own company turns up in the Hunters’ Book. A great many strangers own a little of it, and some of them have opinions.",
+     "A lord’s ring slid off at supper, into somebody else’s soup. He will pay well to have it back before the host works out what it means."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Never marry a man until you’ve watched him write a check.” (a Goldwind matchmaker)",
+     "“In the Rose they only take coin. I asked the doorman why, and he told me it was tradition. He said it very fast.” (a Sword-Lieutenant)",
+     "“Nobody wants the kobold for an agent. His clients are very happy with him. Both of them.” (a counter of the Gallery)",
+     "“I put in 250 Anchors so that I’d sleep better. Now I know the price of barley in four ports, and I don’t sleep at all.” (a retired Hunter)",
+     "“I saw one come off at supper. Nobody said a word. By the time they brought the fruit, he hadn’t a friend at the table.” (a footman of the Silk)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlRoZSBzYWZlc3QgYm9vay4qKiBNYWVyYSBCbGFja3N0cmFuZCBob2xkcyBhIGdyZWF0IGRlYWwgb2YgR29sZHNwaXJlXHUyMDE5cyBwYXBlciwgYW5kIGtub3dzIHdoYXQgaXQgaXMgd29ydGguIEZvciB0d28geWVhcnMgc2hlIGhhcyBiZWVuIG1vdmluZyBpdCwgYSBmZXcgbm90ZXMgYXQgYSB0aW1lLCBpbnRvIHRoZSBQYXBlciBCb29rLCB3aGVyZSBmb3VyIGh1bmRyZWQgY2FyZWZ1bCBwZW9wbGUga2VlcCB0aGVpciBzYXZpbmdzLiBJZiBHb2xkc3BpcmUgZmFsbHMsIGl0IHdpbGwgZmFsbCBvbiB0aGVtIGFuZCBub3Qgb24gdGhlIEhhbGwuIFNoZSBiZWxpZXZlcyBzaGUgaXMgcHJvdGVjdGluZyB0aGUgb25seSB0aGluZyBpbiB0aGUgaXNsYW5kcyB0aGF0IGNhbm5vdCBiZSBhbGxvd2VkIHRvIGZhaWwuIiwgIioqQmxvdCBrbm93cy4qKiBIZSBoYXMgYWRkZWQgdGhlIFBhcGVyIEJvb2sgdGhyZWUgdGltZXMsIGFuZCBpdCBoYXMgY29tZSBvdXQgd3JvbmcgdGhyZWUgdGltZXMgYnkgdGhlIHNhbWUgYW1vdW50LiBIZSBoYXMgbm90IHRvbGQgYW55b25lLiBIZSBjYW5ub3QgdGhpbmsgb2YgYW55b25lIHdobyB3b3VsZCB0YWtlIGEga29ib2xkXHUyMDE5cyB3b3JkIGFnYWluc3QgdGhlIEZpcnN0IFJlY2tvbmVyXHUyMDE5cy4iLCAiKipUaGUgbGVhdmVzIGNvbWUgaG9tZS4qKiBFdmVyeSBjaGVjayB0aGF0IGlzIHBhaWQgcmV0dXJucyB0byB0aGUgSGFsbCwgYW5kIHRoZSBIYWxsIGtlZXBzIGl0LiBUd2VsdmUgY2xlcmtzIGluIGEgbG9ja2VkIHJvb20gc29ydCB0aGVtIGJ5IHdobyBwYWlkIHdob20uIFRoZSBIYWxsIGhhcyBuZXZlciBzb2xkIHdoYXQgaXQgbGVhcm5zIHRoZXJlLiBJdCBoYXMgbmV2ZXIgbmVlZGVkIHRvLiBTZXJhcGhpbmUgVmFzc2V1ciB3b3JrZWQgaXQgb3V0IGluIGEgd2VlaywgYW5kIHRoYXQgaXMgd2h5IHRoZSBSb3NlIHRha2VzIG9ubHkgY29pbi4iLCAiKipUaGUgb2xkZXN0IGFjY291bnQuKiogSXQgaXMgbm90IGluIGEgbGl2aW5nIG5hbWUuIEl0IGJlbG9uZ3MgdG8gQ2FycmljaywgdGhlIGZvdW5kZXIgd2hvIHdhcyB0aGUgZmlyc3QgbmFtZSBpbiB0aGUgTGVkZ2VyLCBhbmQgaXQgaGFzIGJlZW4gcGF5aW5nIG9mZiBoaXMgZGVidCwgYSBsaXR0bGUgYXQgZXZlcnkgU2hhcmUtb3V0LCBzaW5jZSB0aGUgR2FsbGVyeSBvcGVuZWQuIFRocmFpbSBJcm9ucXVpbGwgb3BlbmVkIGl0IHdpdGggaGlzIG93biB3YWdlcy4gSXQgaGFzIGVsZXZlbiBBbmNob3JzIHRvIGdvLiIsICIqKlRoZSBjYXB0YWluXHUyMDE5cyBjaGVjay4qKiBJZiB0aGUgcGFydHkgbG9va3MgaW50byBpdCwgdGhlIGhhbmQgaXMgcmVhbCwgdGhlIGluayBoZWxkLCBhbmQgdGhlIHNoZWV0IHdhcyBjdXQgdGhpcyB5ZWFyLiBUaGUgSGFsbCBzb2xkIHRoYXQgYm9vayB0byBzb21lYm9keSB3aG8gc2lnbmVkIHRoZSBjb3ZlciBpbiBmcm9udCBvZiBhIGNvdW50ZXIuIFRoZSBjb3VudGVyIHJlbWVtYmVycyBhIHdldCBjb2F0LiIsICIqKldoYXQgdGhlIHJpbmcgaXMgZm9yLioqIEVsZXZlbiBvZiB0aGUgVHdlbnR5IG93ZSBtb3JlIG9uIHRoZWlyIHJpbmdzIHRoYW4gdGhleSBjb3VsZCByYWlzZSBieSBzZWxsaW5nIHRoZSBob3VzZS4gTWFlcmEgQmxhY2tzdHJhbmQgaGFzIG5ldmVyIGFza2VkIGFueSBvZiB0aGVtIGZvciB0aGUgbW9uZXkuIE9uY2UgYSB5ZWFyIHNoZSBhc2tzIGVhY2ggZm9yIGEgZmF2b3IgaW5zdGVhZCwgc28gc21hbGwgdGhhdCBub2JvZHkgaGFzIGV2ZXIgdGhvdWdodCBvZiByZWZ1c2luZzogYSBzZWF0IGNoYW5nZWQgYXQgYSBzdXBwZXIsIGEgbGV0dGVyIHNlbnQgYSBkYXkgbGF0ZSwgYSBuYW1lIGxlZnQgb2ZmIGEgbGlzdC4gVGhyZWUgdm90ZXMgb2YgdGhlIENvdW5jaWwgaGF2ZSBnb25lIGhlciB3YXkgb24gdGhlIHN0cmVuZ3RoIG9mIGl0LCBhbmQgbm90IG9uZSBvZiB0aGUgdm90ZXJzIGtub3dzLiIsICIqKlRoZSBEb3dhZ2VyXHUyMDE5cyByaW5nKiogaXMgYSBNYXJpdmVsbGUsIDE1IEFuY2hvcnMuIFRoZSByZWFsIG9uZSBzbGlkIG9mZiB0aHJlZSB3aW50ZXJzIGFnbywgYXQgaGVyIG93biB0YWJsZSwgb24gdGhlIGRheSBoZXIgbmFtZSB3ZW50IGludG8gdGhlIExlZGdlci4gT2xkIEx1bWxleSBwaWNrZWQgaXQgdXAsIGFuZCBoYXMgbmV2ZXIgbWVudGlvbmVkIGl0LiBCeSBtb3JuaW5nIHRoZSBGaXJzdCBSZWNrb25lciBoYWQgcGFpZCB0aGUgZGVidCBoZXJzZWxmIGFuZCB0aGUgbGluZSB3YXMgc3RydWNrIHRocm91Z2guIEV2ZXIgc2luY2UsIHdoZW4gdGhlIEhhbGwgd291bGQgbGlrZSBzb21lYm9keSB0byBoYXZlIGEgYmFkIHNlYXNvbiwgdGhlIERvd2FnZXIgTWVycml3YW5lIGZpbmRzIHRoYXQgc2hlIGlzIHdvcnJpZWQgYWJvdXQgdGhlbS4iLCAiKipTZXJhcGhpbmUgVmFzc2V1cioqIHdhcyBvZmZlcmVkIG9uZS4gU2hlIHBhaWQgdGhlIDIwIE9yc2FscyB0aGUgc2FtZSBkYXksIHNlbnQgYSB2ZXJ5IHByZXR0eSBub3RlIG9mIHRoYW5rcywgYW5kIGhhcyBuZXZlciBwdXQgaXQgb24uIFNoZSByZWFkcyBjb250cmFjdHMuIl19"
    }
   ]
  }

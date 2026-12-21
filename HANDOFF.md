@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Flare: the Working Account and the Krysta checkbook
+
+- New bilingual trade entry `working-account` / La Cuenta que Trabaja, at Kafeii's request, and four lines added to `reckoners-hall`.
+- From Kafeii: investment accounts at the Reckoners' Hall, 250 Anchors (25 Orsals) to open, a broad portfolio (ships, grain, livestock, stocks), a dedicated agent for 1 Anchor a month, a checkbook of Krysta-imbued paper at 1 Orsal for 50 leaves, ten portfolios, and a custom signet ring at 20 Orsals that replaces the checkbook and is offered only to nobles and important people.
+- From the Atlas: deposits cost 1 in 100 a year, reckonings 2 in 100, the Board of Parts and its Share-out in Idel and Okram, ledger ink, brittle colored Krysta. It sits beside the Coinsday Reading and changes none of its rules.
+- Invented by Flare and approved by Kafeii on 21 December: the Gallery (168 EC), what is in the ten books, the eleven agents, the 2d6 return table, the d10 letters, how the paper works, how the black signet works and ends, and everything behind the secrets wall.
+- Numbers, after the Hall's tenth and before any agent: steady about 5 in 100 a year, lively 7.5, wild 11.5 with a loss in about four rolls of ten.
+- Versions: `entries.json` v168, `pack2` 171 / v179, `app.js` v310, expedition data v32 / js v34. All 25 checks pass; Chromium at 1280x800 and 390x844, EN and ES.
+
 ## 2026-12-21, Flare: the Silk Ring
 
 - New bilingual place entry `silk-ring` / El Anillo de Seda, at Kafeii's request: the high-society street of Goldwind, a daytime mirror to the Rose District. One row added to Goldwind's table of parts, EN and ES.

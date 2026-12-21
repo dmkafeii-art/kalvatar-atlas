@@ -14318,6 +14318,7 @@
     ],
     "list": [
      "**Guarda depósitos.** Un [[Ancla|Anchor]] de cada cien, al año.",
+     "**Pone el dinero a trabajar.** En una cuenta de inversión, desde 250 Anclas: barcos, grano, ganado, rentas y partes, por un décimo de lo que ganen.",
      "**Presta.** A casi todo el mundo, a un precio que depende de quién seas.",
      "**Escribe [[libranzas|reckonings]].** Una carta de crédito sellada, pagadera a la persona nombrada en ella en cualquier [[casa de cuentas|counting-house]], por dos de cada cien.",
      "**Asegura.** Con el [[préstamo a la gruesa|bottomry bond]], un préstamo de mar sobre un barco y su carga que se perdona si el barco se pierde.",
@@ -14399,6 +14400,10 @@
     "paragraphs": [],
     "list": [
      "**Una cuenta.** Trae la moneda y un nombre, y elige una **[[palabra de cuenta|counter-word]]**, que se escribe en el Libro Mayor junto a tu nombre y nunca se vuelve a decir en voz alta dentro de la Casa. Recibes una pequeña [[libreta de depósitos|deposit-book]] negra, y cualquier casa de cuentas paga contra la libreta y la palabra. Un retiro grande lejos de casa espera a las páginas del siguiente Monedía que llegan de Ventoro.",
+     "**Una cuenta de inversión.** Desde 250 Anclas, arriba en la Galería, con un agente propio por 1 Ancla al mes. Tiene su propia página.",
+     "**Una chequera de Krysta.** Cincuenta hojas por 1 Orsal. El papel no acepta la tinta si el dinero no está.",
+     "**Un anillo negro.** 20 Orsales. No lo pidas.",
+     "**Un sello negro.** 20 Orsales. No lo pidas.",
      "**[[Una libranza|A reckoning]].** Dos de cada cien. Solo le paga a la persona nombrada en ella, y solo con su palabra de cuenta. Una libranza robada es un pedazo de papel, y está escrita en [[tinta de libro mayor|ledger ink]], que deja una mancha roja donde sea que la alteren.",
      "**Pedir prestado, al año:** el Consejo o uno de los [[Cinco|the Five]], 1 de cada 20. Una gran casa o una [[Bandera|Flag]], 1 de cada 12. Un mercader con almacén, 1 de cada 8. Un capitán contra su barco, 1 de cada 6. Un artesano contra su taller, 1 de cada 5.",
      "**¿Nada que empeñar?** La Casa presta contra algo: un barco, un taller, un título, un cargo. Pídele un vale a un [[Intendente|Quartermaster]] de una [[Logia|Lodge]]. O a los [[Lobos del Libro Mayor|Ledger Wolves]], y mejor no.",
@@ -62872,6 +62877,340 @@
     "title": "Game Master’s secrets",
     "paragraphs": [],
     "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsIGNhbGRvIGRlIEhlc3Rlci4qKiBEZXNwdVx1MDBlOXMgZGUgbGEgYmF0YWxsYSwgc3UgZnJhZ2F0YSBlc3R1dm8gY3VhdHJvIGRcdTAwZWRhcyBhIGxhIGRlcml2YSB5IHNpbiB0aW1cdTAwZjNuLiBFbCBcdTAwZmFsdGltbyBkXHUwMGVkYSBxdWVkYWJhIGNhbGRvIHBhcmEgY3VhcmVudGEsIHkgYSBib3JkbyBlcmFuIG5vdmVudGEuIEhlc3RlciBkZWNpZGlcdTAwZjMgYSBxdWlcdTAwZTluIGxlIHRvY2FiYSwgeSByZWN1ZXJkYSBsYSBjYXJhIGRlIHRvZG9zIGEgbG9zIHF1ZSBuby4gTnVuY2Egc2UgbG8gaGEgY29udGFkbyBhIG5hZGllLiBMb3MgdmV0ZXJhbm9zIHF1ZSB2YW4gYSBjb21lciBudW5jYSBsZSBoYW4gZGljaG8gcXVlIGxvIHNhYmVuLiIsICIqKkxhIGZvcnR1bmEgZGUgbGEgVml1ZGEuKiogTm8gZXhpc3RlLiBFbCBkaW5lcm8gZGUgbG9zIE1lcnJpd2FuZSBzZSBhY2FiXHUwMGYzIGhhY2UgYVx1MDBmMW9zLCBzdXMgY29sbGFyZXMgc29uIHZpZHJpbyBkZSBMdW1sZXksIHkgdml2ZSBkZSBsbyBxdWUgbGFzIHRpZW5kYXMgeSBsYXMgY2FzYXMgbGUgbWFuZGFuIHBhcmEgcXVlIHN1IHRhemEgc2Ugc2lnYSBsZXZhbnRhbmRvLiBUcmVzIHBlcnNvbmFzIGxvIGhhbiBkZXNjdWJpZXJ0by4gTGFzIHRyZXMgbGEgZGVqYXJvbiBtdXkgcHJlb2N1cGFkYS4iLCAiKipEZWJham8gZGUgbGEgY2FzYS4qKiBQZXJlZ3JpbmUgY3JlZSBxdWUgU2VyYXBoaW5lIFZhc3NldXIgbnVuY2EgbGV5XHUwMGYzIGxhIGVzY3JpdHVyYS4gTGEgbGV5XHUwMGYzIGFudGVzIHF1ZSBcdTAwZTlsLiBDYWRhIHBhbGFicmEgcXVlIHNlIGRpY2UgZW4gZWwgc1x1MDBmM3Rhbm8gc3ViZSBwb3IgbGEgY2hpbWVuZWEgdmllamEgaGFzdGEgdW4gY3VhcnRvIGNlcnJhZG8gZGVsIHBpc28gZGUgYXJyaWJhLCBkb25kZSBhbGd1aWVuIGRlbCBaYXJ6YWwgc2Ugc2llbnRhIGNhZGEgbm9jaGUgY29uIHVuYSB0ZXRlcmEgeSB1bmEgcGx1bWEuIExhIGdlbnRlIHF1ZSBkZWpcdTAwZjMgc3UgdFx1MDBlZHR1bG8gZW4gbGEgcHVlcnRhIGRpY2UgY29zYXMgbWFyYXZpbGxvc2FzLiIsICIqKkxhIGdhdmlvdGEuKiogQmFzdGlhbiBNYXJpdmVsbGUgbm8gaGEgZGlidWphZG8gdW4gYWJyaWdvIGVuIHN1IHZpZGEuIExvcyBkaWJ1amEgc3UgbWFkcmUsIGVuIGVsIHB1ZXN0byBkZSBwZXNjYWRvLCBlbiBwYXBlbCBkZSBlbnZvbHZlci4gXHUwMGM5bCBsZSBoYSBvZnJlY2lkbyBvbmNlIHZlY2VzIHVuYSBjYXNhIGVuIGxhIFNlZGEuIEVsbGEgZGljZSBxdWUgaHVlbGUgbWFsLiIsICIqKkVsIGludml0YWRvIGRlbCBhYnJpZ28gbW9zdGF6YS4qKiBFcyB0YXNhZG9yIGRlIGxhIFN1YmFzdGEgQ2FsbGFkYSwgeSBlc3RcdTAwZTEgYXZlcmlndWFuZG8gcXVcdTAwZTkgam95YXMgc29uIGRlIHZlcmRhZC4iXX0="
+   }
+  ]
+ },
+ "working-account": {
+  "title": "La Cuenta que Trabaja",
+  "gloss": "The Working Account",
+  "aliases": [
+   "anillo negro",
+   "cuenta de inversión",
+   "cuentas de inversión",
+   "chequera de Krysta",
+   "chequeras de Krysta"
+  ],
+  "subtitle": "Inversiones en la Casa de los Tesoreros, y la chequera que no sabe mentir",
+  "summary": "Desde 168 EC, la Casa de los Tesoreros ofrece una segunda clase de cuenta: 250 Anclas o más, puestas a trabajar en barcos, grano, ganado, rentas y las partes del Tablero. Por un Ancla al mes, un agente la cuida y te escribe adonde estés. La Casa también vende la chequera de Krysta, cuyo papel no acepta la tinta si el dinero no está, y les ofrece a unos pocos el anillo negro, que nunca dice que no.",
+  "facts": [
+   [
+    "Dónde",
+    "la Galería, bajo el tejado de la [[Casa de los Tesoreros|Reckoners' Hall]], del lado del puerto"
+   ],
+   [
+    "Para abrir una",
+    "250 Anclas (25 Orsales)"
+   ],
+   [
+    "Un agente dedicado",
+    "1 Ancla al mes"
+   ],
+   [
+    "La parte de la Casa",
+    "un décimo de lo que gane el dinero, y nada si no gana nada"
+   ],
+   [
+    "Se paga",
+    "en el Reparto, en Idel y en Okram"
+   ],
+   [
+    "Una chequera de Krysta",
+    "1 Orsal por 50 hojas"
+   ],
+   [
+    "El anillo negro",
+    "20 Orsales, por invitación"
+   ]
+  ],
+  "epigraph": {
+   "quote": "Cuidar tu dinero lo hace cualquiera. Nosotros pensamos en presentarle gente.",
+   "by": "un Tesorero de la Galería"
+  },
+  "sections": [
+   {
+    "title": "El dinero que duerme",
+    "paragraphs": [
+     "El dinero que se deja en las bóvedas de la Casa de los Tesoreros no crece. Se encoge, un Ancla de cada cien, todos los años, porque los gansos y los guardias tienen que comer.",
+     "Durante casi ciento cuarenta años, esa fue la única opción que tuvo la gente de las islas. Después vinieron las [[Fauces del Kraken|Kraken's Maw]], y detrás de ellas muchísimos Cazadores, capitanes y viudas con más oro que lugares donde ponerlo. En 168 EC la Casa abrió la Galería, un salón largo y luminoso bajo el tejado, con una fila de ventanas que dan al puerto. A la gente le gusta ver llegar su dinero.",
+     "Los contables le dicen a la de antes cuenta dormida. La nueva trabaja."
+    ]
+   },
+   {
+    "title": "Cómo abrir una",
+    "list": [
+     "**La puerta.** 250 Anclas, en monedas o desde tu propio depósito. La Galería no regatea eso. Un nombre en el Libro Mayor no puede abrir una.",
+     "**Los cuadernos.** Repartes el dinero entre diez cuadernos, con al menos 50 Anclas en cada uno que elijas. Cada cuaderno son cientos de inversiones, para que ninguna tormenta te hunda sola.",
+     "**El décimo de la Casa.** La Casa se queda con un décimo de lo que gane el dinero. Si no gana nada, la Casa no cobra nada, y lo lleva con mucha discreción.",
+     "**Sacarlo.** Gratis en cualquier Reparto. Entre un Reparto y otro, la Casa tiene que vender con prisa: tarda un Ciclo, y pierdes un Ancla de cada diez.",
+     "**Quedarse corto.** Si la cuenta baja de 250, tienes hasta el siguiente Reparto para completarla, o vuelve a dormir en las bóvedas.",
+     "**La raya negra.** Cada cliente puede tachar una línea de la lista y prohibirle una cosa a la Casa: la Compañía Casacarta, por ejemplo, o la guerra. Casi nadie pregunta qué hay en la lista."
+    ]
+   },
+   {
+    "title": "Los diez cuadernos",
+    "paragraphs": [
+     "A los clientes que no se deciden les prestan un dado de diez caras. Algunas de las mejores cuentas de la Galería empezaron así, y casi todas las peores también."
+    ],
+    "table": {
+     "caption": "Lo que la Casa compra con tu dinero",
+     "headers": [
+      "Cuaderno",
+      "Qué tiene",
+      "Carácter"
+     ],
+     "rows": [
+      [
+       "1. El Cuaderno del Papel",
+       "las Notas de la Carta del Consejo y los bonos de los gremios",
+       "tranquilo"
+      ],
+      [
+       "2. El Cuaderno de la Piedra",
+       "rentas: almacenes, casas de café, media calle de Puerto Plata",
+       "tranquilo"
+      ],
+      [
+       "3. El Cuaderno de la Copa",
+       "viñas, destilerías y terrazas de hoja clara; la gente bebe cuando le va bien, y también cuando no",
+       "tranquilo"
+      ],
+      [
+       "4. El Cuaderno del Puerto",
+       "barcos: paquebotes, astilleros, cuerda y cuarenta viajes a la vez",
+       "inquieto"
+      ],
+      [
+       "5. El Cuaderno del Granero",
+       "grano, sal y bebegrano, comprados antes de la cosecha",
+       "inquieto"
+      ],
+      [
+       "6. El Cuaderno de la Manada",
+       "uros, cabras y vacas del alga, pero ningún grommoth; se lo preguntaron a los Pocchin, que siguen ofendidos",
+       "inquieto"
+      ],
+      [
+       "7. El Cuaderno de la Seda",
+       "telas, perfumes y los abrigos de la próxima temporada, antes de que nadie sepa de qué color son",
+       "inquieto"
+      ],
+      [
+       "8. El Cuaderno de los Cazadores",
+       "la parte del patrocinador en compañías que has leído en las crónicas, y en dos escuadras de cometas",
+       "bravo"
+      ],
+      [
+       "9. El Cuaderno de los Naufragios",
+       "reclamos de rescate: un décimo de muchísimos barcos que nadie ha encontrado todavía",
+       "bravo"
+      ],
+      [
+       "10. El Cuaderno Audaz",
+       "partes de los negocios bravos del Tablero: corredores de Krysta, balleneros y el papel del propio Frente",
+       "bravo"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Los agentes",
+    "paragraphs": [
+     "Por 1 Ancla al mes, que se cobra en cada Reparto, la cuenta tiene su propio agente: alguien que se sabe tu nombre, discute contigo y te manda una carta al puerto donde estés. Cada uno tiene el cuaderno que mejor conoce."
+    ],
+    "list": [
+     "**[[Wilmot Gris|Wilmot Grey]],** Papel. Nunca ha perdido el dinero de un cliente, y nunca lo han invitado a cenar. Suma 1 a la tirada del Cuaderno del Papel.",
+     "**[[Grunda Librohondo|Grunda Deepledger]],** Piedra. Una enana que le lee cada contrato al inquilino, en voz alta y despacio. Suma 1 a la tirada del Cuaderno de la Piedra.",
+     "**Hortense Dell,** Copa. Prueba todo lo que compra. Nunca la visites después de la campana del mediodía. Suma 1 a la tirada del Cuaderno de la Copa.",
+     "**La capitana Ines Tarn,** Puerto, retirada. Huele un casco podrido desde la ventana. En el Cuaderno del Puerto, toda tirada menor que 5 cuenta como 5.",
+     "**[[Dunstan Junco|Dunstan Reed]],** Granero. Su rodilla lleva treinta años acertando la lluvia. En el Cuaderno del Granero, toda tirada menor que 5 cuenta como 5.",
+     "**[[Zilpa Tresolas|Zilpa Threebit]],** Manada. Una mediana que visita a las vacas en persona y manda noticias de cada una por su nombre. En el Cuaderno de la Manada, toda tirada menor que 5 cuenta como 5.",
+     "**[[Valentin Volante|Valentin Ruche]],** Seda. Sabe qué se va a poner todo el mundo la próxima temporada, porque es él quien se lo dice. En el Cuaderno de la Seda, toda tirada menor que 5 cuenta como 5.",
+     "**[[Rufus Borla|Rufus Tassel]],** Cazadores. Lee los contratos del Tablero antes del desayuno, y los avisos de defunción después. El Cuaderno de los Cazadores nunca pierde más de 20 por cada cien.",
+     "**[[Merta Braza|Merta Fathom]],** Naufragios. Una buza retirada con nueve dedos, que no quiere decir en qué barco está el otro. El Cuaderno de los Naufragios nunca pierde más de 20 por cada cien.",
+     "**[[Cosmo Brillante|Cosmo Bright]],** Audaz. Veintiséis años, guapo, y se equivoca tanto como acierta. Sus fiestas son las mejores de la Seda. En el Cuaderno Audaz, los dobles cuentan doble, para donde vayan.",
+     "**[[Borrón|Blot]],** en el escritorio junto al cubo del carbón. Un kóbold. Tiene lugar para diez clientes y tiene dos. Suma 1 a la tirada de cualquier cuaderno, elegido antes de lanzar los dados, menos el Audaz. Dice que eso es apostar."
+    ]
+   },
+   {
+    "title": "La chequera de Krysta",
+    "paragraphs": [
+     "Un mercader de Ventoro no te mira la cara cuando le escribes un cheque. Te mira la pluma.",
+     "El papel de la Casa se hace con polvo de Krysta de color, las piedras quebradizas y de segunda que nadie más quería comprar, y las cincuenta hojas de una chequera se cortan de un solo pliego. El pliego no sabe que lo cortaron. Lo que se escribe en una hoja, las demás lo saben.",
+     "Así que la contable sella la cubierta con la suma que respalda la chequera, y la Casa aparta ese dinero. Tú escribes, y las hojas llevan la cuenta. Cuando el dinero se acaba, el papel deja de aceptar la tinta. Se hace gotas y resbala de la página como agua en el lomo de un pato, delante de todo el mundo.",
+     "En todas las islas, cuando alguien lo ha perdido todo, la gente dice que *se le corrió la tinta.*"
+    ],
+    "list": [
+     "**Precio.** 1 Orsal por cincuenta hojas: 2 Mareas la hoja. El sello se puede subir en cualquier casa de cuentas.",
+     "**Cuándo usarla.** Una libranza cuesta dos de cada cien. Por encima de 10 Anclas, el cheque sale más barato. Por debajo, paga con monedas como todo el mundo.",
+     "**Solo tu mano.** El papel solo acepta la tinta de la mano que firmó la cubierta. Una chequera robada son cincuenta marcapáginas carísimos.",
+     "**No se puede alterar.** Los cheques se escriben con tinta de libro mayor, que se mancha de rojo donde la cambien.",
+     "**El pequeño error.** Cada dueño acuerda uno con la contable: un rizo que falta, un punto de más. Si alguien te tiene un cuchillo encima, firma con el error. La hoja se ve perfecta. Se pone roja en las manos del primer contable que la toca.",
+     "**Dónde no sirve.** En el [[Feérico|Faewild]], donde la Krysta es solo vidrio. Y en Puerto Varan, donde nadie ha confiado jamás en el papel, ni en nada más."
+    ]
+   },
+   {
+    "title": "El anillo negro",
+    "paragraphs": [
+     "Nadie ha comprado jamás un [[anillo negro|black signet]]. A algunos se lo han mandado, con la cuenta.",
+     "No se puede pedir. Pedirlo es la manera más segura de que nunca te lo ofrezcan. Pero si tienes un asiento, un título, una flota o un Sello de Oro de los Cazadores, o si alguna vez salvaste a la Casa de algo que ella prefiere no anotar, puede que tu agente te visite una mañana con una cajita negra y una cuenta por 20 Orsales. El Cabildo vota cada nombre. Un solo frijol negro, y la cajita vuelve a su cajón. Hay menos de trescientos en todas las islas.",
+     "Es un anillo pesado, de esmalte negro de libro mayor, hecho a tu diseño, con tu sello tallado en una piedra de Krysta transparente. Debajo de la piedra, la Casa pone una sola gota de tinta de libro mayor. Dices una suma en voz alta y presionas el anillo contra lo que sea: una hoja, una servilleta, un tonel. Deja tu sello y la suma, en tinta que ya está seca, y cualquier casa de cuentas de las islas lo paga. Una vez, un Señor de Flota compró un uro sellando al uro. La Casa lo cobró. Hubo que subir al uro por la escalinata."
+    ],
+    "list": [
+     "**Nunca dice que no.** La chequera sabe cuánto tienes. El anillo no pregunta. Lo que tu depósito no cubre, la Casa te lo presta, a 1 de cada 12 al año. Lo menciona una sola vez, en voz baja, mientras te pone el anillo en el dedo.",
+     "**Es solo tuyo.** La piedra se mantiene clara mientras siente tu pulso. En otra mano, o en ninguna, se nubla de blanco y no marca. También han probado a llevarse el dedo.",
+     "**La piedra volteada.** Dale media vuelta al anillo antes de presionarlo, y el sello se ve perfecto. Se pone rojo en las manos del primer contable que lo toca.",
+     "**Sin fila en Monedía.** Quien lo lleva entra por la puerta lateral, le dan una silla y buen vino, y no vuelve a pagarle a un agente.",
+     "**La Pregunta.** Una vez al año, quien lo lleva puede hacerle a la Casa una pregunta sobre dinero, el de cualquiera. La Casa tiene que contestar con la verdad, o decir que no va a contestar. Y anota quién preguntó.",
+     "**Cómo termina.** Cuando mueres, la piedra se pone blanca y la Casa manda por ella. A tus herederos no les prometen otro. Y si tu nombre entra alguna vez en el Libro Mayor, el anillo simplemente deja de quedarte. Se resbala. Suele pasar en la cena. En Ventoro, decir que a alguien *se le cayó el anillo* no tiene nada que ver con la humildad.",
+     "**Cómo se lleva.** En la Seda se usa con la piedra hacia adentro. Marivelle vende una copia muy bonita por 15 Anclas. Distinguirlos es fácil: quien tiene el de verdad no te lo está enseñando."
+    ]
+   },
+   {
+    "title": "Cómo jugar la cuenta",
+    "paragraphs": [
+     "La Lectura de Monedía es para quien disfruta mirando el Tablero. La cuenta que trabaja es para quien está en altamar."
+    ],
+    "list": [
+     "**Dos veces al año,** en los Repartos de Idel y de Okram, tira 2d6 por cada cuaderno que tengas y mira la tabla de abajo. Los números son las Anclas que ganas o pierdes por cada cien.",
+     "**Después** resta el décimo de la Casa si hubo ganancia, y 5 Anclas si tienes agente, por cinco meses de cartas.",
+     "**Al final,** si tienes agente, tira en la tabla de las cartas.",
+     "**Un ejemplo.** 250 Anclas en el Cuaderno del Puerto, con la capitana Tarn, y un 8 en los dados. El cuaderno gana 20 Anclas. La Casa toma 2, y la capitana 5. Tienes 13 Anclas más por no haber hecho nada, que es más o menos lo que ganará en todo el año el hombre que descargó el barco.",
+     "**¿Vale la pena el agente?** En dinero, desde unas 350 Anclas en un cuaderno inquieto, y unas 600 en uno tranquilo o bravo. Por debajo de eso, pagas por las cartas. Son buenas cartas."
+    ],
+    "table": {
+     "caption": "2d6 por cada cuaderno, dos veces al año: Anclas por cada cien",
+     "headers": [
+      "2d6",
+      "Tranquilo",
+      "Inquieto",
+      "Bravo"
+     ],
+     "rows": [
+      [
+       "2",
+       "−4",
+       "−15",
+       "−50"
+      ],
+      [
+       "3 o 4",
+       "sin cambio",
+       "−6",
+       "−20"
+      ],
+      [
+       "5 o 6",
+       "+2",
+       "+1",
+       "−5"
+      ],
+      [
+       "7",
+       "+3",
+       "+4",
+       "+5"
+      ],
+      [
+       "8 o 9",
+       "+4",
+       "+8",
+       "+18"
+      ],
+      [
+       "10 o 11",
+       "+5",
+       "+14",
+       "+35"
+      ],
+      [
+       "12",
+       "+8",
+       "+25",
+       "+80"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "La carta del agente",
+    "paragraphs": [
+     "Tira un d10 en cada Reparto. La carta te encuentra donde estés."
+    ],
+    "table": {
+     "caption": "d10, con la carta",
+     "headers": [
+      "d10",
+      "Lo que dice"
+     ],
+     "rows": [
+      [
+       "1",
+       "Tienen retenido tu barco de grano en Puerto Sur. El capitán dice que faltan los papeles. Los papeles dicen que falta el capitán."
+      ],
+      [
+       "2",
+       "Una de tus vacas ganó el primer listón de la feria. Se llama Duquesa. Se adjunta un retrato."
+      ],
+      [
+       "3",
+       "Un pueblo te escribe para darte las gracias por el puente. No sabías que habías construido un puente."
+      ],
+      [
+       "4",
+       "Los estibadores de un muelle que es en parte tuyo soltaron los ganchos. Quieren hablar con el dueño."
+      ],
+      [
+       "5",
+       "Alguien ofrece el doble por tu parte de un barco pequeño y viejo. Nadie sabe decir por qué."
+      ],
+      [
+       "6",
+       "Tu dinero está en los dos lados del mismo pleito. Uno de los lados contrató Cazadores."
+      ],
+      [
+       "7",
+       "Una capitana le puso tu nombre a su barco, y espera que vayas a romper la botella."
+      ],
+      [
+       "8",
+       "Se quemó el almacén. Estaba asegurado por bastante más de lo que valía, y un investigador de naufragios quiere hablar contigo."
+      ],
+      [
+       "9",
+       "Un desconocido muy educado le pidió a tu agente la lista de lo que tienes. Tu agente se negó, y lo siguieron hasta su casa."
+      ],
+      [
+       "10",
+       "Eres dueño de la doceava parte de algo que la carta no quiere nombrar. Ven en persona."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Ganchos de aventura",
+    "list": [
+     "Llegó un cheque firmado por un capitán que se hundió en las Fauces del Kraken. La letra es suya, y la tinta agarró.",
+     "Un agente desapareció de la Galería. No falta dinero. Falta la lista de lo que tienen los clientes.",
+     "Una viuda quiere saber qué hacen de verdad sus ahorros, y le paga al grupo por seguir una sola Ancla durante una temporada, vaya adonde vaya.",
+     "Una clienta vendió en una sola mañana todo lo que tenía en el Cuaderno del Granero, porque soñó con lluvia. Falta un mes para la cosecha, y el cielo está despejado.",
+     "La propia compañía del grupo aparece en el Cuaderno de los Cazadores. Muchísimos desconocidos son dueños de un pedacito, y algunos tienen opiniones.",
+     "A un señor se le resbaló el anillo en la cena, dentro de la sopa de otro. Pagará bien por recuperarlo antes de que el anfitrión entienda lo que significa."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Nunca te cases con un hombre sin haberlo visto escribir un cheque.” (una casamentera de Ventoro)",
+     "“En la Rosa solo aceptan monedas. Le pregunté al portero por qué, y me dijo que era tradición. Lo dijo muy rápido.” (un Teniente de Espada)",
+     "“Nadie quiere al kóbold de agente. Sus clientes están contentísimos con él. Los dos.” (una contable de la Galería)",
+     "“Metí 250 Anclas para dormir mejor. Ahora me sé el precio de la cebada en cuatro puertos, y no duermo nada.” (un Cazador retirado)",
+     "“Vi cómo se le caía a uno en la cena. Nadie dijo nada. Cuando trajeron la fruta, ya no le quedaba un amigo en la mesa.” (un lacayo de la Seda)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsIGN1YWRlcm5vIG1cdTAwZTFzIHNlZ3Vyby4qKiBNYWVyYSBCbGFja3N0cmFuZCB0aWVuZSBtdWNoXHUwMGVkc2ltbyBwYXBlbCBkZSBsb3MgRG9yYWd1amEsIHkgc2FiZSBsbyBxdWUgdmFsZS4gTGxldmEgZG9zIGFcdTAwZjFvcyBwYXNcdTAwZTFuZG9sbywgdW5hcyBwb2NhcyBub3RhcyBjYWRhIHZleiwgYWwgQ3VhZGVybm8gZGVsIFBhcGVsLCBkb25kZSBjdWF0cm9jaWVudGFzIHBlcnNvbmFzIHBydWRlbnRlcyBndWFyZGFuIHN1cyBhaG9ycm9zLiBTaSBsb3MgRG9yYWd1amEgY2FlbiwgY2Flclx1MDBlMW4gc29icmUgZWxsYXMgeSBubyBzb2JyZSBsYSBDYXNhLiBFbGxhIGNyZWUgcXVlIHByb3RlZ2UgbG8gXHUwMGZhbmljbyBlbiBsYXMgaXNsYXMgcXVlIG5vIHB1ZWRlIHBlcm1pdGlyc2UgZmFsbGFyLiIsICIqKkJvcnJcdTAwZjNuIGxvIHNhYmUuKiogSGEgc3VtYWRvIHRyZXMgdmVjZXMgZWwgQ3VhZGVybm8gZGVsIFBhcGVsLCB5IGxhcyB0cmVzIGxlIGhhIHNhbGlkbyBtYWwgcG9yIGxhIG1pc21hIGNhbnRpZGFkLiBObyBzZSBsbyBoYSBkaWNobyBhIG5hZGllLiBObyBzZSBsZSBvY3VycmUgcXVpXHUwMGU5biBsZSBjcmVlclx1MDBlZGEgYSB1biBrXHUwMGYzYm9sZCBhbnRlcyBxdWUgYSBsYSBQcmltZXJhIFRlc29yZXJhLiIsICIqKkxhcyBob2phcyB2dWVsdmVuIGEgY2FzYS4qKiBDYWRhIGNoZXF1ZSBxdWUgc2UgcGFnYSByZWdyZXNhIGEgbGEgQ2FzYSwgeSBsYSBDYXNhIGxvIGd1YXJkYS4gRG9jZSBlc2NyaWJpZW50ZXMgZW4gdW4gY3VhcnRvIGNvbiBsbGF2ZSBsb3Mgb3JkZW5hbiBzZWdcdTAwZmFuIHF1aVx1MDBlOW4gbGUgcGFnXHUwMGYzIGEgcXVpXHUwMGU5bi4gTGEgQ2FzYSBudW5jYSBoYSB2ZW5kaWRvIGxvIHF1ZSBhcHJlbmRlIGFoXHUwMGVkLiBOdW5jYSBsZSBoYSBoZWNobyBmYWx0YS4gU2VyYXBoaW5lIFZhc3NldXIgbG8gZGVkdWpvIGVuIHVub3MgZFx1MDBlZGFzLCB5IHBvciBlc28gZW4gbGEgUm9zYSBzb2xvIGFjZXB0YW4gbW9uZWRhcy4iLCAiKipMYSBjdWVudGEgbVx1MDBlMXMgYW50aWd1YS4qKiBObyBlc3RcdTAwZTEgYSBub21icmUgZGUgdW4gdml2by4gRXMgZGUgQ2FycmljaywgZWwgZnVuZGFkb3IgY3V5byBub21icmUgZnVlIGVsIHByaW1lcm8gZGVsIExpYnJvIE1heW9yLCB5IGxsZXZhIHBhZ2FuZG8gc3UgZGV1ZGEsIHVuIHBvY28gZW4gY2FkYSBSZXBhcnRvLCBkZXNkZSBxdWUgYWJyaVx1MDBmMyBsYSBHYWxlclx1MDBlZGEuIExhIGFicmlcdTAwZjMgVGhyYWltIElyb25xdWlsbCBjb24gc3UgcHJvcGlvIHN1ZWxkby4gTGUgZmFsdGFuIG9uY2UgQW5jbGFzLiIsICIqKkVsIGNoZXF1ZSBkZWwgY2FwaXRcdTAwZTFuLioqIFNpIGVsIGdydXBvIGxvIGludmVzdGlnYSwgbGEgbGV0cmEgZXMgYXV0XHUwMGU5bnRpY2EsIGxhIHRpbnRhIGFnYXJyXHUwMGYzIHkgbGEgaG9qYSBzZSBjb3J0XHUwMGYzIGVzdGUgYVx1MDBmMW8uIExhIENhc2EgbGUgdmVuZGlcdTAwZjMgZXNhIGNoZXF1ZXJhIGEgYWxndWllbiBxdWUgZmlybVx1MDBmMyBsYSBjdWJpZXJ0YSBkZWxhbnRlIGRlIHVuYSBjb250YWJsZS4gRWxsYSByZWN1ZXJkYSB1biBhYnJpZ28gbW9qYWRvLiIsICIqKlBhcmEgcXVcdTAwZTkgc2lydmUgZWwgYW5pbGxvLioqIE9uY2UgZGUgbG9zIFZlaW50ZSBkZWJlbiBtXHUwMGUxcyBwb3Igc3VzIGFuaWxsb3MgZGUgbG8gcXVlIHNhY2FyXHUwMGVkYW4gdmVuZGllbmRvIGxhIGNhc2EuIE1hZXJhIEJsYWNrc3RyYW5kIG51bmNhIGxlIGhhIHBlZGlkbyBlbCBkaW5lcm8gYSBuaW5ndW5vLiBVbmEgdmV6IGFsIGFcdTAwZjFvIGxlIHBpZGUgYSBjYWRhIHVubyB1biBmYXZvciwgdGFuIHBlcXVlXHUwMGYxbyBxdWUgYSBuYWRpZSBzZSBsZSBoYSBvY3VycmlkbyBuZWdhcnNlOiBjYW1iaWFyIHVuIGFzaWVudG8gZW4gdW5hIGNlbmEsIG1hbmRhciB1bmEgY2FydGEgdW4gZFx1MDBlZGEgdGFyZGUsIGRlamFyIHVuIG5vbWJyZSBmdWVyYSBkZSB1bmEgbGlzdGEuIENvbiBlc28gaGEgZ2FuYWRvIHRyZXMgdm90b3MgZGVsIENvbnNlam8sIHkgbmluZ3VubyBkZSBsb3MgcXVlIHZvdGFyb24gbG8gc2FiZS4iLCAiKipFbCBhbmlsbG8gZGUgbGEgVml1ZGEgTWVycml3YW5lKiogZXMgdW4gTWFyaXZlbGxlLCBkZSAxNSBBbmNsYXMuIEVsIGRlIHZlcmRhZCBzZSBsZSByZXNiYWxcdTAwZjMgaGFjZSB0cmVzIGludmllcm5vcywgZW4gc3UgcHJvcGlhIG1lc2EsIGVsIGRcdTAwZWRhIHF1ZSBzdSBub21icmUgZW50clx1MDBmMyBlbiBlbCBMaWJybyBNYXlvci4gTG8gcmVjb2dpXHUwMGYzIGVsIHZpZWpvIEx1bWxleSwgcXVlIG51bmNhIGxvIGhhIG1lbmNpb25hZG8uIEEgbGEgbWFcdTAwZjFhbmEgc2lndWllbnRlIGxhIFByaW1lcmEgVGVzb3JlcmEgaGFiXHUwMGVkYSBwYWdhZG8gbGEgZGV1ZGEgZGUgc3UgYm9sc2lsbG8geSBsYSBsXHUwMGVkbmVhIGVzdGFiYSB0YWNoYWRhLiBEZXNkZSBlbnRvbmNlcywgY3VhbmRvIGEgbGEgQ2FzYSBsZSBjb252aWVuZSBxdWUgYWxndWllbiB0ZW5nYSB1bmEgbWFsYSB0ZW1wb3JhZGEsIGxhIFZpdWRhIE1lcnJpd2FuZSBkZXNjdWJyZSBxdWUgZXN0XHUwMGUxIHByZW9jdXBhZGEgcG9yIGVzYSBwZXJzb25hLiIsICIqKkEgU2VyYXBoaW5lIFZhc3NldXIqKiBsZSBvZnJlY2llcm9uIHVuby4gUGFnXHUwMGYzIGxvcyAyMCBPcnNhbGVzIGVzZSBtaXNtbyBkXHUwMGVkYSwgbWFuZFx1MDBmMyB1bmEgbm90YSBkZSBhZ3JhZGVjaW1pZW50byBwcmVjaW9zYSB5IG51bmNhIHNlIGxvIGhhIHB1ZXN0by4gRWxsYSBsZWUgbG9zIGNvbnRyYXRvcy4iXX0="
    }
   ]
  }
