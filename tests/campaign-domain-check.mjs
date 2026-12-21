@@ -11,4 +11,5 @@ assert.ok(portal.includes(`href="${origin}/#campaigns"`), 'Portal campaign hall'
 assert.ok(portal.includes(`href="${origin}/#use-invitation"`), 'Portal invitation');
 assert.ok(!atlas.includes(legacy) && !portal.includes(legacy), 'No legacy host in public entry points');
 assert.ok(read('tools/prepare-campaign-site.mjs').includes('<meta name="campaigns-url" content="#campaigns">'), 'Standalone keeps same-origin navigation');
-console.log('Campaign domain links: 6 assertions passed.');
+assert.ok(read('tools/prepare-campaign-site.mjs').includes("'href=\"#campaigns\" data-nav=\"campaigns\"'"), 'Initial standalone sidebar stays on the current host');
+console.log('Campaign domain links: 7 assertions passed.');
