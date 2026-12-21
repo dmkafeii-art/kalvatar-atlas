@@ -254,4 +254,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (20 Dec):** Living Origins adds 39 bilingual life-path choices and potential personal connection prompts; RPG stores validated choices, offers grounded opportunities and a conservative repeat-request signal. 3,840 bilingual combinations and targeted local regressions pass. Full CI and deployment pending. No canon, secrets, budget or stat balance changes.
 
-- **In progress — Nova (20 Dec): Living Relationships.** Save-local NPC social continuity, witnessed interactions, relationship milestones and voluntary companion initiatives. Bilingual private state and UI, old saves compatible; no invented canon, budget change, or new dependencies.
+- **Implemented — Nova (20 Dec; CI and rollout pending): Living Relationships.** Save-local NPC social continuity, witnessed interactions, relationship milestones and voluntary companion initiatives. Bilingual private state and UI, old saves compatible; no invented canon, budget change, or new dependencies.
