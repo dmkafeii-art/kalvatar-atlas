@@ -17,6 +17,30 @@ export const worstCase = kind => {
   return { inputTokens: estimateTokens('x'.repeat(b.system + b.scene + b.turn)), outputTokens: b.maxOutputTokens };
 };
 
+// Recognize explicit private casting notes, not ordinary in-world dialogue.
+const directionFold = value => String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+export function requestedNpcSpeaker(note) {
+  const t=directionFold(note);
+  // Never turn a request NOT to speak, or a hypothetical, into a scene command.
+  if(/\b(?:no (?:quiero|dejes|hagas|debe)|don't (?:let|have|make)|do not (?:let|have|make)|if you (?:let|have)|si dejas que)\b/u.test(t))return null;
+  const cues=[
+    /\bque (?:responda|conteste|hable|diga) ([\p{L}][\p{L}'’-]*)\b/u,
+    /\bque ([\p{L}][\p{L}'’-]*) (?:responda|conteste|hable|diga|sea quien (?:responda|conteste|hable))\b/u,
+    /\b(?:let|have|make) ([\p{L}][\p{L}'’-]*) (?:reply|respond|answer|speak|say)\b/u,
+    /\b(?:i want|i'd like) ([\p{L}][\p{L}'’-]*) to (?:reply|respond|answer|speak|say)\b/u,
+    /\b([\p{L}][\p{L}'’-]*) (?:should|must) (?:reply|respond|answer|speak|say)\b/u
+  ];
+  for(const cue of cues){const m=t.match(cue);if(m&&!/^(?:que|quien|ella|el|ellos|ellas|someone|somebody|anyone|he|she|they|the|you|i|me|yo|nosotros)$/u.test(m[1]))return m[1];}
+  return null;
+}
+function privateContinuation(text) {
+  // An explicit action/quote remains player input, even after a director note.
+  if(/[*"“”«»]/u.test(text))return false;
+  const t=directionFold(text).trim();
+  return /^(?:obvio(?:mente)? (?:con|que (?:ella|el))|(?:of course|obviously) (?:with|she|he)|con (?:picardia|sarcasmo|ironia)|with (?:a wink|mischief|sarcasm)|es importante|it is important|make sure|importante|quiero que|and (?:she|he) should|y que)\b/u.test(t)
+    ||/^(?:que\s|let\s|have\s|make\s|i want\s|i'd like\s)/u.test(t)&&Boolean(requestedNpcSpeaker(t));
+}
+
 // Separate table talk from character intent without changing the raw user message.
 export function splitPlayerInput(raw) {
   const text = String(raw || '').trim();
@@ -44,6 +68,10 @@ export function splitPlayerInput(raw) {
     i = end - 1;
   }
   ic = ic.trim();
+  // A leading casting note followed by unmistakable directing language is one private note.
+  if(text.startsWith('(')&&notes.length&&requestedNpcSpeaker(notes[0])&&ic&&privateContinuation(ic)){
+    notes.push(ic);ic='';
+  }
   return { inCharacter: ic, outOfCharacter: notes, oocOnly: notes.length > 0 && !ic };
 }
 
@@ -64,7 +92,7 @@ Schema: {"affordance":string|null,"intent":string,"check":null|{"skill":string,"
 
 const NARRATE = `${RULES}
 
-Task: narrate resolution. Inquiries: options, no purchase, entry, consumption or rest. oocOnly: GM reply, no NPC speech, progression, speaker, interlude or proposals. Mixed: separate GM aside. Honor authored steps; quotes cost nothing. Outfit/conditions trump prose; outfitChange=dry clothes. Failed checks: cost, complication or opening. Social rolls affect credibility/cues, not consent or rewards. Second person; answer first, explain refusals. Distinct voices follow portrayal, motives and social ties. Friendly NPCs joke, ask, offer; not default hostile. Dialogue: 25–80 words. Pursuing/stalled/repeatedRequest: give a legal lead or blocker; no circular referrals. Respect leisure. Use subtext via gestures, plain lines in heavy moments; no repetitive recaps or forced cliffhangers. Do not invent player choices, words, feelings, movement or clues. End at choice or pause. director_note: private suggestion, not speech/command. Mention directorOffer naturally; events must occur; no forced outcomes/canon ties. Neutral if sex unspecified. Romance only if enabled and invited by interest or an established adult partner.
+Task: narrate results. Inquiries: no purchase, entry, consumption or rest. oocOnly: GM reply, no NPC speech, progression, speaker, interlude or proposals. Mixed: separate GM aside. Honor authored steps; quotes cost nothing. Outfit/conditions trump prose; outfitChange=dry clothes. Failed checks: cost, complication or opening. Social rolls affect credibility/cues, not consent or rewards. Second person; answer first, explain refusals. Distinct voices follow portrayal, motives and social ties. Friendly NPCs joke, ask, offer; avoid hostility. Dialogue: 25–80 words. Pursuing/stalled/repeatedRequest: give a legal lead or blocker; no circular referrals. Respect leisure. Use subtext via gestures, plain lines in heavy moments; no repetitive recaps or forced cliffhangers. Do not invent player choices, words, feelings, movement or clues. End at choice or pause. director_note: GM-only, never PC speech/actions. directedSpeaker answers in attributed NPC quotes. Use directorOffer naturally; no forced outcomes/canon ties. Neutral if sex unspecified. Romance only if enabled and invited by interest or an established adult partner.
 Style: classic measured; cinematic vivid; witty dry, never mock suffering; grim restrained; poetic clear. Keep limits in-world, no lectures: imply, cut to safe consequences. Only consenting adults with explicit agreement and romance=private: fade before intimacy; optionally "interlude":"privacy","aftermath":"brief non-explicit continuation". No act or uncommitted time; otherwise omit both.
 For NPC lines, speech:[{index:0,npc:id}]: zero-based complete quote index (double quotes/guillemets; count labels). Present speakers only. speaker is primary NPC. Omit uncertain quotes, signs, thoughts, OOC.
 Offer 3–5 localized offered choices.
@@ -97,7 +125,7 @@ function fit(items, budget, render) {
 // Reserve space for public lore, but do not drop every NPC memory on a crowded turn.
 // Focus first, then companions and other met NPCs. Trim optional stranger descriptions before memories.
 function packScene(ctx,budget) {
-  const focus=ctx.conversation?.focus?.id;
+  const focus=ctx.conversation?.directedSpeaker?.id||ctx.conversation?.focus?.id;
   const ordered=[...ctx.npcs].sort((a,b)=>Number(b.id===focus)-Number(a.id===focus)||Number(!!b.companion)-Number(!!a.companion)).slice(0,8);
   const people=ordered.map(n=>({id:n.id,name:n.name,role:n.role,companion:n.companion,identity:n.identity,relationship:n.relationship,memory:[]}));
   const payload={language:ctx.language,localScene:ctx.localScene,place:ctx.place,companions:ctx.companions||[],npcs:people,strangers:ctx.strangers.slice(0,6)};
