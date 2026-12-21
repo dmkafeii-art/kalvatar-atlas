@@ -260,4 +260,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (20 Dec; CI and rollout pending): Living Relationships.** Save-local NPC social continuity, witnessed interactions, relationship milestones and voluntary companion initiatives. Bilingual private state and UI, old saves compatible; no invented canon, budget change, or new dependencies.
 
-- **In progress — Nova (21 Dec):** distinguish NPC dialogue direction from player speech in mixed/parenthesized roleplay; route explicit private speaker requests through scene direction; preserve NPC presence and player agency. Branch `nova/solo-npc-dialogue-direction`.
+- **Implemented — Nova (21 Dec; CI pending):** distinguish NPC dialogue direction from player speech in mixed/parenthesized roleplay; route explicit private speaker requests through scene direction; preserve NPC presence and player agency. Branch `nova/solo-npc-dialogue-direction`.
