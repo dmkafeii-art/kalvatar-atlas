@@ -80,7 +80,24 @@ export function clearlyWrongLanguage(proposal,language){
   return wrong>=6&&wrong>=expected*3+2;
  });
 }
-export const ATTEMPTS_PER_CALL = 2; // one repair retry for malformed JSON or clear language drift
+export const ATTEMPTS_PER_CALL = 2; // one bounded repair OR transport retry per model phase
+// A provider's billing balance is independent of Kalvatar's local budget. Only
+// allowlisted machine-readable codes cross this boundary, never raw error text.
+const BILLING_CODES=new Set(['insufficient_quota','billing_hard_limit_reached','billing_not_active','credit_balance_too_low','insufficient_credits','credits_exhausted','payment_required']);
+function retryDelay(res){
+  const header=res.headers.get('retry-after');
+  if(header==null||!header.trim())return null;
+  const secs=/^\d+(?:\.\d+)?$/.test(header.trim())?Number(header):(Date.parse(header)-Date.now())/1000;
+  return Number.isFinite(secs)?Math.max(1,Math.ceil(secs)):null;
+}
+async function providerRejection(res){
+  if(res.status!==429&&res.status!==402)return null;
+  const body=await res.json().catch(()=>null);
+  const codes=[body?.error?.code,body?.error?.type,body?.code,body?.type];
+  if(res.status===402||codes.some(c=>BILLING_CODES.has(c)))return {code:'narrator_provider_credit'};
+  const retryAfter=retryDelay(res);
+  return {code:'narrator_rate_limited',retryAfter:retryAfter??10,shortRetry:retryAfter==null?2:retryAfter<=2?retryAfter:null};
+}
 
 // The flagship must have space for reasoning AND visible JSON. The same policy is used by the
 // provider and reservation; never expand one without the other. Low effort is deliberate for live play.
@@ -89,7 +106,7 @@ export const isAstra = (format, model) => format==='openai' && model==='gpt-6.3-
 export const isSol = (format, model) => format==='openai' && model==='gpt-6.2-sol';
 export const isReasoningPilot = (format, model) => isAstra(format,model)||isSol(format,model);
 
-export function createProviderNarrator({ format, model, apiKey, endpoint, pricing, fetchImpl = fetch, timeoutMs = 20000, maxAttempts = ATTEMPTS_PER_CALL }) {
+export function createProviderNarrator({ format, model, apiKey, endpoint, pricing, fetchImpl = fetch, timeoutMs = 20000, maxAttempts = ATTEMPTS_PER_CALL, sleep = ms=>new Promise(resolve=>setTimeout(resolve,ms)) }) {
   const f = FORMATS[format];
   if (!f) throw new NarratorError('narrator_misconfigured', 'Unknown provider format');
   if (!model || !apiKey) throw new NarratorError('narrator_misconfigured', 'Missing model or key');
@@ -119,12 +136,22 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
         unknownUsage(attempt,started);
         throw Object.assign(new NarratorError('narrator_unreachable'), { usages });
       }
+      // Rate limiting normally rejects before inference. Honor a long Retry-After
+      // in the client instead of burning the save lease or making an unbounded
+      // number of paid requests. A short retry shares the existing attempt cap.
+      const rejection=await providerRejection(res);
+      if(rejection){
+        if(rejection.code==='narrator_rate_limited'&&rejection.shortRetry!=null&&attempt<maxAttempts){
+          repair='transport';await sleep(rejection.shortRetry*1000);continue;
+        }
+        throw Object.assign(new NarratorError(rejection.code),{usages,...(rejection.retryAfter!=null?{retryAfter:rejection.retryAfter}:{})});
+      }
       // Manual redirect handling works on older Workers; never forward credentials.
       if([500,502,503,504,529].includes(res.status)){
         unknownUsage(attempt,started);
         if(attempt<maxAttempts){repair='transport';continue;}
       }
-      if (!res.ok) throw Object.assign(new NarratorError(res.status === 429 ? 'narrator_rate_limited' : 'narrator_failed', `Provider status ${res.status}`), { usages });
+      if (!res.ok) throw Object.assign(new NarratorError('narrator_failed', `Provider status ${res.status}`), { usages });
       const body = await res.json().catch(() => null);
       const out = f.fromResponse(body);
       if(plan.reasoningEffort&&!out.measured)unknownUsage(attempt,started);
@@ -149,7 +176,7 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
   return {
     id: `${format}:${model}`,
     model, live: true, plan,
-    withAttempts: count=>createProviderNarrator({format,model,apiKey,endpoint,pricing,fetchImpl,timeoutMs,maxAttempts:count}),
+    withAttempts: count=>createProviderNarrator({format,model,apiKey,endpoint,pricing,fetchImpl,timeoutMs,maxAttempts:count,sleep}),
     interpret: ctx => call('interpret', ctx),
     narrate: ctx => call('narrate', ctx),
   };
