@@ -135,6 +135,20 @@ try{
  check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.includes('Adventure begins')"),'initial checkpoint visible');
  check(await ev("document.querySelector('#deathModeLabel').textContent.length>0"),'death preference visible');
  check(await ev("document.querySelector('#lifeNotice').hidden && !document.querySelector('#freeForm').hidden"),'active adventure controls');
+ // Advanced mode is explicit on an existing save, including the real persisted health.
+ const baseHP=await ev("document.querySelector('#hpBar').max"),purseBeforeAdvanced=await ev("document.querySelector('#bits').textContent"),inventoryBeforeAdvanced=await ev("document.querySelector('#inventory').textContent");
+ await ev("(()=>{const d=document.querySelector('#characterDetailTitle').parentElement;d.open=true;return true})()");
+ await click('#editProfile');
+ const oldClass=await ev("document.querySelector('#editAdventureClass').value"),oldLevel=await ev("document.querySelector('#editAdventureLevel').value");
+ await ev("(()=>{document.querySelector('#editAdventureClass').value='fighter';document.querySelector('#editAdventureLevel').value='7';return true})()");
+ await click('#advancedEnabled');
+ await ev("(()=>{document.querySelector('#advancedHP').value='51';document.querySelector('#advancedScore-might').value='18';document.querySelector('#advancedTraining input[value=athletics]').checked=true;return true})()");
+ await click('#saveProfile');await until(()=>ev("document.querySelector('#hpBar').max===51 && document.querySelector('#profileEditor').hidden"),'advanced profile persisted');
+ check(await ev("document.querySelector('#heroStats').textContent.includes('18')&&document.querySelector('#advancedSummary').textContent.includes('Proficiency +3')"),'advanced scores and derived proficiency rendered');
+ check(await ev("document.querySelector('#bits').textContent==="+JSON.stringify(purseBeforeAdvanced)+"&&document.querySelector('#inventory').textContent==="+JSON.stringify(inventoryBeforeAdvanced)),'profile edit preserves purse and equipment');
+ await click('#editProfile');await click('#advancedEnabled');
+ await ev("(()=>{document.querySelector('#editAdventureClass').value="+JSON.stringify(oldClass)+";document.querySelector('#editAdventureLevel').value="+JSON.stringify(oldLevel)+";return true})()");
+ await click('#saveProfile');await until(()=>ev("document.querySelector('#hpBar').max==="+baseHP+" && document.querySelector('#profileEditor').hidden"),'legacy profile restored');
  await action('beat:oswin-ask');
  check(await ev("Array.from(document.querySelectorAll('#choices .choice-check')).some(n=>n.textContent.includes('Persuasion')&&n.textContent.includes('DC')&&n.textContent.includes('Proficiency +2'))"),'suggested action shows applicable check and proficiency');
  check(await ev("Array.from(document.querySelectorAll('#choices .choice-check')).some(n=>n.textContent.includes('Deception'))"),'deception suggested in conversation');
