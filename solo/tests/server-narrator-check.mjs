@@ -9,6 +9,7 @@ import { narratorConfig, createNarrator, worstCaseTurn } from '../server/lib/nar
 import { epochAt } from '../server/lib/calendar.mjs';
 import { recallNpcMemory, resolveNamedAddress, resolveNamedVisit, recallOutcomes, prioritizeActions } from '../server/lib/engine.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
+import { npcNameCandidates, reservedNpcNames, foldNpcName } from '../server/lib/npc-names.mjs';
 
 const counter = makeCounter(), ok = counter.assert;
 const E = engine(), W = world();
@@ -107,6 +108,36 @@ const namedSpeaker={...flatterer,async narrate(){return {proposal:{narration:'Ne
 const speechTurn=await E.playTurn({state:fs,action:{type:'choice',choiceId:'talk:local:nell'},narrator:namedSpeaker,dice:diceRoller([10])});
 ok(speechTurn.response.speech.length===1&&speechTurn.response.speech[0].id==='local:nell'&&speechTurn.response.speech[0].name.en===fs.npcs['local:nell'].name.en,'validated speech carries known name into turn response without changing narration');
 ok(speechTurn.response.narration==='Nell nods. “Of course.”','presentation leaves narration intact');
+
+
+// Generated strangers are uniquely named by the engine and stay in the save.
+const namingState=structuredClone(fs);
+const pool=npcNameCandidates(W,namingState);
+const blockedNames=reservedNpcNames(W,namingState);
+ok(pool.length===4&&pool.every(n=>!foldNpcName(n.name).split(' ').some(part=>blockedNames.has(part))),'name pool excludes public and existing save identities');
+ok(JSON.stringify(pool)===JSON.stringify(npcNameCandidates(W,namingState)),'name pool is deterministic');
+const fakeNamingWorld={entries:new Map([['folk',{category:'folk',title:{en:'Áderic Ashmere',es:'Áderic Ashmere'},aliases:{en:['Aevren Amberquay'],es:['Ailwen']}}]]),lore:{npcs:[{name:{en:'Anveth',es:'Anveth'}}]}};
+const fakeNamingState={npcs:{'local:given':{name:{en:'Arlune',es:'Arlune'}}},personalContacts:[{name:'Auvik'}],character:{name:'Bairen'},location:{placeId:'goldwind'},history:{turns:0}};
+ok(['aderic','ashmere','aevren','ailwen','anveth','arlune','auvik','bairen'].every(n=>reservedNpcNames(fakeNamingWorld,fakeNamingState).has(n)),'reserved identity sources include accents, aliases, house-only names, contacts and player');
+let introduced;
+const newFace={...flatterer, async narrate(c){
+  introduced=c.nameCandidates?.[0];ok(Boolean(introduced),'narrator receives an approved candidate');
+  const prompt=buildPrompt('narrate',c);ok(prompt.scene.includes(introduced.name)&&prompt.system.length<=BUDGET.narrate.system,'name candidates fit the narration budget');
+  return {proposal:{narration:'A worker named '+introduced.name+' smiles. “Morning.”',newNpc:{id:introduced.id,role:'worker'},speaker:introduced.id,speech:[{index:0,npc:introduced.id}],proposals:[]},usage:{}};
+}};
+const debut=await E.playTurn({state:namingState,action:{type:'free',text:'I ask a worker their name.'},narrator:newFace,dice:diceRoller([10])});
+const persisted=JSON.parse(JSON.stringify(debut.state));
+ok(persisted.npcs[introduced.id]?.name.en===introduced.name&&persisted.npcs[introduced.id].entry===null&&persisted.npcs[introduced.id].saveLocal,'new identity is persisted and never attached to Atlas');
+ok(debut.response.speech[0]?.id===introduced.id,'new speaker uses the persistent ID');
+ok(npcNameCandidates(W,persisted).every(n=>!n.name.startsWith(introduced.name.split(' ')[0]+' ')&&n.id!==introduced.id),'later candidates never reuse a saved identity');
+const collision={...flatterer,async narrate(){return {proposal:{narration:'A merchant named Emma Lindholm greets you.',proposals:[]},usage:{}};}};
+const collisionTurn=await E.playTurn({state:namingState,action:{type:'free',text:'I meet a new merchant.'},narrator:collision,dice:diceRoller([10])});
+ok(!collisionTurn.response.narration.includes('Emma Lindholm')&&Object.keys(collisionTurn.state.npcs).length===Object.keys(namingState.npcs).length,'canonical identity cannot be recycled by an invented merchant');
+const badIntro={...flatterer,async narrate(){return {proposal:{narration:'A worker smiles.',newNpc:{id:'local:scene:199',role:'worker'},proposals:[]},usage:{}};}};
+const badTurn=await E.playTurn({state:namingState,action:{type:'free',text:'I meet a worker.'},narrator:badIntro,dice:diceRoller([10])});
+ok(!badTurn.state.npcs['local:scene:199'],'unapproved model ID never creates an NPC');
+const namesOoc={...flatterer,async narrate(c){ok(!c.nameCandidates?.length,'OOC has no name allocation');return {proposal:{narration:'Nothing has changed.',proposals:[]},usage:{}};}};
+await E.playTurn({state:namingState,action:{type:'free',text:'(What is going on?)'},narrator:namesOoc,dice:diceRoller([10])});
 
 // NPC knowledge is enduring, individual and bounded. Repeated mundane recollections cannot evict distinct facts.
 const memoryFact='The player promised to bring a blue lantern.';
