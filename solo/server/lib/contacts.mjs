@@ -60,6 +60,18 @@ export function contactsHere(state,world,maxNpcs=200){
   return {id:'search:'+c.id,kind:'contact',contactId:c.id,contactSite:siteId,minutes:15,label:{en,es},keywords:[c.name],outcome:{text:outcome,effects:[]}};
  });
 }
+// A confirmed continuity repair is not a search or a new relationship.
+export function restoreContactHere(state,world,id){
+ const c=(state.personalContacts||[]).find(x=>x.id===id);
+ if(!c||c.placeId!==state.location.placeId)throw new TypeError('Contact is not in this town');
+ const old=state.npcs[id];
+ if(old&&(!old.saveLocal||old.status!=='present'||old.companionSeparated||(state.history.sceneApart||[]).includes(id)))throw new TypeError('Contact cannot be restored');
+ c.stage='met';c.siteId=state.location.siteId??null;
+ if(old){old.met=true;old.siteId=c.siteId;}
+ else state.npcs[id]={id,entry:null,saveLocal:true,name:pair(c.name),role:roleFor(c),placeId:c.placeId,siteId:c.siteId,status:'present',met:true,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
+ validateContacts(state,world);
+ return state.npcs[id];
+}
 export function advanceContact(state,action){
  if(action?.kind!=='contact')return null;
  const c=state.personalContacts.find(x=>x.id===action.contactId);

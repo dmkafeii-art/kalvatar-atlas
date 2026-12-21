@@ -25,9 +25,9 @@ export function requestedNpcSpeaker(note) {
   if(/\b(?:no (?:quiero|dejes|hagas|debe)|don't (?:let|have|make)|do not (?:let|have|make)|if you (?:let|have)|si dejas que)\b/u.test(t))return null;
   const cues=[
     /\bque (?:responda|conteste|hable|diga) ([\p{L}][\p{L}'’-]*)\b/u,
-    /\bque ([\p{L}][\p{L}'’-]*) (?:responda|conteste|hable|diga|sea quien (?:responda|conteste|hable))\b/u,
-    /\b(?:let|have|make) ([\p{L}][\p{L}'’-]*) (?:reply|respond|answer|speak|say)\b/u,
-    /\b(?:i want|i'd like) ([\p{L}][\p{L}'’-]*) to (?:reply|respond|answer|speak|say)\b/u,
+    /\bque ([\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*){0,2}?) (?:responda|conteste|hable|diga|sea quien (?:responda|conteste|hable))\b/u,
+    /\b(?:let|have|make) ([\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*){0,2}?) (?:reply|respond|answer|speak|say)\b/u,
+    /\b(?:i want|i'd like) ([\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*){0,2}?) to (?:reply|respond|answer|speak|say)\b/u,
     /\b([\p{L}][\p{L}'’-]*) (?:should|must) (?:reply|respond|answer|speak|say)\b/u
   ];
   for(const cue of cues){const m=t.match(cue);if(m&&!/^(?:que|quien|ella|el|ellos|ellas|someone|somebody|anyone|he|she|they|the|you|i|me|yo|nosotros)$/u.test(m[1]))return m[1];}

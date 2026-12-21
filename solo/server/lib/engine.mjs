@@ -9,7 +9,7 @@ import { applyInventoryCorrection, customInventoryContext, correctionRequest, dr
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
 import { advanceDirector, expireDirector, resolveDirector, directorActions, directorView, matchDirectorAction, directorChanges } from './world-director.mjs';
-import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext } from './living-world.mjs';
+import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, isScheduledRosterNpc } from './living-world.mjs';
 import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, normalizeNarrative, privacyInterlude } from '../../character.mjs';
@@ -21,7 +21,7 @@ import { splitPlayerInput, requestedNpcSpeaker } from './narrator/prompt.mjs';
 import { activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
 import { investigationTrail, krystaInquiry, activeKrystaInquiry, krystaLead, krystaAppraiserAction, meetKrystaAppraiser, KRYSTA_APPRAISER_ID } from './investigation.mjs';
 import { activeObjective, objectiveCommand, applyObjectiveCommand, autoObjective, objectiveLead, objectiveEngaged, objectiveContext, recordObjective } from './objectives.mjs';
-import { contactsHere, advanceContact, contactContext, contactPortrayal, restoreContacts, directContactSearch } from './contacts.mjs';
+import { contactsHere, advanceContact, contactContext, contactPortrayal, restoreContacts, directContactSearch, restoreContactHere } from './contacts.mjs';
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
@@ -489,6 +489,55 @@ export function createEngine({ world, scenarios = [] }) {
     ? n.id===privateInterior(state).guestId && n.met && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
     : n.status === 'companion' || (n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
   const npcsHere = state => physicallyHere(state).filter(n=>!(state.history.sceneApart||[]).includes(n.id));
+  // Restore an already narrated public-scene visitor only after explicit player
+  // confirmation. Do not replace a scheduled actor, move a known remote NPC,
+  // grant room access, revive anyone, recruit, or create canonical lore.
+  const castNames=(name,query)=>[name?.en,name?.es].filter(Boolean).some(n=>folded(n)===query||folded(n.split(/\s+/u)[0])===query);
+  function castCandidate(state,query){
+    if(state.status!=='active'||state.pendingCheck||privateScene(state)||typeof query!=='string'||!query.trim()||query.length>60)return null;
+    const actors=Object.values(state.npcs).filter(n=>castNames(n.name,query));
+    const contacts=(state.personalContacts||[]).filter(c=>!state.npcs[c.id]&&castNames({en:c.name,es:c.name},query));
+    if(actors.length+contacts.length>1)return null;
+    if(actors.length===1){
+      const n=actors[0],contact=(state.personalContacts||[]).find(c=>c.id===n.id);
+      if(n.status!=='present'||n.companionSeparated||(state.history.sceneApart||[]).includes(n.id))return null;
+      if(physicallyHere(state).some(x=>x.id===n.id))return {id:n.id,name:n.name,kind:contact?'contact':'existing'};
+      if(contact&&contact.placeId===state.location.placeId)return {id:n.id,name:n.name,kind:'contact'};
+      // Save-local visitors in the same town can have their earlier scene restored.
+      if(n.saveLocal&&n.id.startsWith('local:scene:')&&n.placeId===state.location.placeId)return {id:n.id,name:n.name,kind:'visitor'};
+      return null;
+    }
+    if(Object.keys(state.npcs).length>=LIMITS.npcs)return null;
+    if(contacts.length===1){
+      const c=contacts[0];
+      return c.placeId===state.location.placeId?{id:c.id,name:{en:c.name,es:c.name},kind:'contact'}:null;
+    }
+    const folk=[...world.entries.values()].filter(e=>e.category==='folk'&&castNames(e.title,query));
+    if(folk.length>1)return null;
+    const entry=folk[0];
+    if(entry&&(isScheduledRosterNpc(entry.id)||Object.values(state.npcs).some(n=>n.entry===entry.id)||(state.personalContacts||[]).some(c=>c.atlasId===entry.id)))return null;
+    if(!/^[\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*){0,2}$/u.test(query))return null;
+    const name=query.split(' ').map(n=>n[0].toUpperCase()+n.slice(1)).join(' ');
+    const id='local:scene:'+Array.from({length:LIMITS.npcs},(_,i)=>i+1).find(i=>!state.npcs['local:scene:'+i]);
+    return {id,name:entry?.title||{en:name,es:name},kind:'new',entry:entry?.id||null};
+  }
+  function castOffer(state){
+    const q=state.history.castOffer;
+    if(!q||q.turn!==state.history.turns||q.placeId!==state.location.placeId||q.siteId!==(state.location.siteId??null))return null;
+    const candidate=castCandidate(state,q.name);
+    return candidate?.id===q.candidateId?{...q,candidate,actionId:'cast:confirm:'+q.turn}:null;
+  }
+  function restoreCast(state,candidate){
+    if(candidate.kind==='contact')return restoreContactHere(state,world,candidate.id);
+    if(candidate.kind==='new'){
+      state.npcs[candidate.id]={id:candidate.id,entry:candidate.entry,saveLocal:true,name:candidate.name,role:{en:'Visitor in this scene',es:'Visitante en esta escena'},placeId:state.location.placeId,siteId:state.location.siteId??null,status:'present',met:true,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
+    }else{
+      const n=state.npcs[candidate.id];
+      n.met=true;
+      if(candidate.kind==='visitor')n.siteId=state.location.siteId??null;
+    }
+    return state.npcs[candidate.id];
+  }
   const personalCompanion = (state,n) => n?.met&&n.saveLocal&&(state.personalContacts||[]).some(c=>c.id===n.id&&c.stage==='met');
   const partyPresence = state => state.party.companions.map(id=>({
     id,name:state.npcs[id].name,present:npcsHere(state).some(n=>n.id===id),
@@ -834,6 +883,8 @@ export function createEngine({ world, scenarios = [] }) {
       return list;
     }
     if (state.status !== 'active') return list;
+    const cast=castOffer(state);
+    if(cast)add({id:cast.actionId,kind:'continuity',label:{en:'Confirm '+cast.candidate.name.en+' is already here · Continue their reply',es:'Confirma que '+cast.candidate.name.es+' ya está aquí · Continuar su respuesta'},minutes:0,outcome:{text:null,effects:[]}});
     for(const it of dryOutfits(state))add({id:'change:'+itemKey(it),kind:'change',wearItem:itemKey(it),minutes:5,label:{en:'Change into '+it.name.en,es:'Ponte '+it.name.es},outcome:{text:{en:'You change into dry clothes.',es:'Te cambias a ropa seca.'},effects:[{type:'condition_remove',condition:'soaked'}]}});
     consumeActions(state,add);
     lodgingActions(state,add);
@@ -1550,19 +1601,27 @@ export function createEngine({ world, scenarios = [] }) {
     if(resume) {action=resume.action;delete state.pendingCheck;}
     // Explicit private casting notes use the existing director turn, not an
     // interpretation of the player's words. No new NPC or travel is implied.
+    const casting=action.type==='choice'&&action.choiceId?.startsWith('cast:confirm:')?castOffer(state):null;
+    if(action.type==='choice'&&action.choiceId?.startsWith('cast:confirm:')){
+      if(!casting||casting.actionId!==action.choiceId||resume)throw new TurnError('choice_unavailable','Scene confirmation is no longer available',422);
+      restoreCast(state,casting.candidate);
+      action={type:'direction',text:casting.note};
+    }
+    delete state.history.castOffer;
     const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
     const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;
     const requestedSpeaker=!resume&&state.status==='active'&&directorNote?requestedNpcSpeaker(directorNote):null;
     const speakerHits=requestedSpeaker?npcsHere(state).filter(n=>(n.met||n.status==='companion')&&[n.name.en,n.name.es,n.name.en.split(' ')[0],n.name.es.split(' ')[0]].some(name=>folded(name)===requestedSpeaker)):[];
     const directedNpc=speakerHits.length===1?speakerHits[0]:null;
     const directionUnavailable=Boolean(requestedSpeaker&&!directedNpc);
+    const castDraft=directionUnavailable?castCandidate(state,requestedSpeaker):null;
     if(directedNpc)action={type:'direction',text:directorNote};
     else if(directionUnavailable)action={type:'free',text:'GM: '+directorNote};
     const lang = state.language;
     const allOffered = affordances(state);
     const inputParts=splitPlayerInput(action.text||'');
     const directDirector=action.type==='free'&&!inputParts.outOfCharacter.length?matchDirectorAction(allOffered,inputParts.inCharacter):null;
-    const offered=action.type==='free'?allOffered.filter(a=>!a.directorId||a===directDirector):allOffered;
+    const offered=action.type==='free'?allOffered.filter(a=>!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
@@ -2016,7 +2075,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const appraisalSpeaker=selected?.npc&&narrateCtx.npcs.some(n=>n.id===selected.npc)?selected.npc:null;
     const mealMessage=oocOnly&&mealRequest?textOf(mealRequest.message,lang):(selected?.mealFor||selected?.id==='look:meal-order')?textOf(branch.text,lang):null;
-    const directedUnavailableText=directionUnavailable?(lang==='es'?'No encuentro un PNJ conocido y presente que coincida con «'+requestedSpeaker+'». Tu personaje no ha hablado ni actuado. Comprueba que esté en la escena antes de pedir su respuesta.':'No unique known NPC named “'+requestedSpeaker+'” is present. Your character has not spoken or acted. Make sure they are in this scene before requesting their reply.'):null;
+    const directedUnavailableText=directionUnavailable?(castDraft?(lang==='es'?'La presencia de '+castDraft.name.es+' no quedó registrada. Si ya estaba en esta escena, confirma abajo para restaurarla y continuar su respuesta. Tu personaje no ha hablado ni actuado.':'The scene record is missing '+castDraft.name.en+'. If they were already here, confirm below to restore their presence and continue their reply. Your character has not spoken or acted.'):(lang==='es'?'No encuentro un PNJ conocido y presente que coincida con «'+requestedSpeaker+'». Tu personaje no ha hablado ni actuado. Comprueba su identidad o ubicación; no puedo restaurar a alguien ausente de otro lugar ni añadir invitados a un cuarto privado.':'No unique known NPC named “'+requestedSpeaker+'” is present. Your character has not spoken or acted. Check their identity or location; an absent NPC elsewhere or an extra private-room guest cannot be restored here.')):null;
     const told = directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
     if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText)record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
@@ -2122,6 +2181,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
     next.history.turns = turn;
+    if(castDraft&&oocOnly)next.history.castOffer={turn,placeId:state.location.placeId,siteId:state.location.siteId??null,name:requestedSpeaker,note:directorNote.slice(0,500),candidateId:castDraft.id};
     if(!restoring&&!oocOnly&&!direction&&state.status==='active'){
       const speech=nv.value.speech||[],witnesses=narrateCtx.npcs.map(n=>n.id);
       recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude,rejected:record.rejected});
@@ -2142,7 +2202,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
     const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
-    const choices = suggestedActions(open,nv.value.choices,next.history.focus,mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    const choices = suggestedActions(open,nv.value.choices,next.history.focus,castOffer(next)?.actionId||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     record.dice = dice.used;
     record.affordance = selected?.id || null;
@@ -2265,11 +2325,11 @@ export function createEngine({ world, scenarios = [] }) {
       personalPlaceSites:placeSites(world,state.location.placeId),
       personalConnections:(state.personalContacts||[]).map(c=>({...c,placeName:world.entry(c.placeId)?.title,siteName:c.stage==='unsearched'||!c.siteId?null:(world.siteOf(c.placeId,c.siteId)?.name||world.siteOf(c.placeId,c.siteId)?.label)})),
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
-      localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&hasLocalRoutine(state,n))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
+      localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&(hasLocalRoutine(state,n)||n.id.startsWith('local:scene:')||personalCompanion(state,n)))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
-      choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus,objectiveLead(world,state,offered)||(!(state.objectives||[]).length&&activeKrystaInquiry(state.history)?krystaLead(world,state)?.route:null)).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
+      choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus,castOffer(state)?.actionId||objectiveLead(world,state,offered)||(!(state.objectives||[]).length&&activeKrystaInquiry(state.history)?krystaLead(world,state)?.route:null)).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
       actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: previewCheck(state,a.check) } : {}) })),
     };
   }
