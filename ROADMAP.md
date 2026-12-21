@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (21 Dec):** fix explicit purchases of meals for present known NPCs, independent owned-ration consumption, deterministic OOC confirmation and transactional accounting. No new prices, invented consent, currency, or save migration. Branch `nova/solo-companion-meals`.
+- **Implemented — Nova (21 Dec, pending CI):** fix explicit purchases of meals for present known NPCs, independent owned-ration consumption, deterministic OOC confirmation and transactional accounting. No new prices, invented consent, currency, or save migration. Branch `nova/solo-companion-meals`.
 
 - **Implemented — Nova (21 Dec, owner approval; CI and rollout pending):** raise shared live monthly AI ceiling from USD 30 to USD 60 only; preserve individual limits, existing spend and holds, kill switch and model routing. Branch `nova/solo-budget-sixty`.
 
