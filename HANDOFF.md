@@ -1145,3 +1145,7 @@ Branch `nova/solo-living-relationships` targeting `nova/solo-rpg`. Private per-s
 ## 21 Dec — Solo shared monthly AI budget (Nova)
 
 - Owner reports adding USD 30 in provider credits and explicitly approves raising the shared monthly live ceiling from USD 30 to USD 60. Only the existing generated live-profile cap and its log/test expectations change; mock remains zero. Existing D1 spend, reservations, per-user/owner caps, minute protection, model routing, credentials, kill switch and saves remain unchanged. No payment or provider setting change performed. Actual config generator verified locally in all four profiles against the previous output, identical except for the approved global limit. Full CI and rollout pending. Branch `nova/solo-budget-sixty`.
+
+
+### 21 Dec — Nova: companion meals
+- Explicit EN/ES breakfast/common-table meal orders for a known present NPC now select a trusted, priced local action, with optional personal travel ration consumption in the same transaction. Pure GM requests return the real confirmation choice with zero time/cost; authored purchase receipts do not need a narrator call. No new price, forced affection, NPC recruitment or invented physical presence. The companion/relationship cards show the two meal actions when available. Existing general market actions remain separate. Added bilingual state semantics regression cases including no funds, absent recipient, missing ration, quote, and OOC confirmation. UI cache v57.
