@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 102
+   "linkedFrom": 103
   },
   {
    "id": "hunters-citadel",
@@ -2864,7 +2864,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 6
+   "linkedFrom": 7
   },
   {
    "id": "gullmarket",
@@ -3410,7 +3410,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 10
+   "linkedFrom": 11
   },
   {
    "id": "the-skystair",
@@ -3855,7 +3855,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 0
+   "linkedFrom": 1
   }
  ],
  "network": {
@@ -5532,7 +5532,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 102,
+    "linkedFrom": 103,
     "legs": 8
    }
   ]

@@ -17252,6 +17252,76 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Never marry a man until you’ve watched him write a check.",
+      "es": "Nunca te cases con un hombre sin haberlo visto escribir un cheque."
+     },
+     "teller": {
+      "en": "a Goldwind matchmaker",
+      "es": "una casamentera de Ventoro"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "In the Rose they only take coin. I asked the doorman why, and he told me it was tradition. He said it very fast.",
+      "es": "En la Rosa solo aceptan monedas. Le pregunté al portero por qué, y me dijo que era tradición. Lo dijo muy rápido."
+     },
+     "teller": {
+      "en": "a Sword-Lieutenant",
+      "es": "un Teniente de Espada"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Nobody wants the kobold for an agent. His clients are very happy with him. Both of them.",
+      "es": "Nadie quiere al kóbold de agente. Sus clientes están contentísimos con él. Los dos."
+     },
+     "teller": {
+      "en": "a counter of the Gallery",
+      "es": "una contable de la Galería"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I put in 250 Anchors so that I’d sleep better. Now I know the price of barley in four ports, and I don’t sleep at all.",
+      "es": "Metí 250 Anclas para dormir mejor. Ahora me sé el precio de la cebada en cuatro puertos, y no duermo nada."
+     },
+     "teller": {
+      "en": "a retired Hunter",
+      "es": "un Cazador retirado"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I saw one come off at supper. Nobody said a word. By the time they brought the fruit, he hadn’t a friend at the table.",
+      "es": "Vi cómo se le caía a uno en la cena. Nadie dijo nada. Cuando trajeron la fruta, ya no le quedaba un amigo en la mesa."
+     },
+     "teller": {
+      "en": "a footman of the Silk",
+      "es": "un lacayo de la Seda"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Tana Sukuun has sold a Dreadmaw to the Heartland. The buyer is a Vol Kaern agent, and the saurian is named after the Vol Kaern tower.",
       "es": "Tana Sukuun le vendió una Mandíbula Terrible al Corazón. El comprador es un agente de los Vol Kaern, y el saurio lleva el nombre de la torre de los Vol Kaern."
      },
@@ -19854,6 +19924,66 @@
      "entry": "silk-ring",
      "category": "place",
      "ref": "silk-ring#/sections/8/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A check has come in signed by a captain who went down at the Kraken’s Maw. The hand is his, and the ink held.",
+      "es": "Llegó un cheque firmado por un capitán que se hundió en las Fauces del Kraken. La letra es suya, y la tinta agarró."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "An agent has disappeared from the Gallery. No money is missing. The list of what the clients own is.",
+      "es": "Un agente desapareció de la Galería. No falta dinero. Falta la lista de lo que tienen los clientes."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A widow wants to know what her savings really do, and will pay the party to follow a single Anchor for a season, wherever it goes.",
+      "es": "Una viuda quiere saber qué hacen de verdad sus ahorros, y le paga al grupo por seguir una sola Ancla durante una temporada, vaya adonde vaya."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "One client sold everything she had in the Granary Book in a single morning, because she dreamed of rain. The harvest is a month away, and the sky is clear.",
+      "es": "Una clienta vendió en una sola mañana todo lo que tenía en el Cuaderno del Granero, porque soñó con lluvia. Falta un mes para la cosecha, y el cielo está despejado."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The party’s own company turns up in the Hunters’ Book. A great many strangers own a little of it, and some of them have opinions.",
+      "es": "La propia compañía del grupo aparece en el Cuaderno de los Cazadores. Muchísimos desconocidos son dueños de un pedacito, y algunos tienen opiniones."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A lord’s ring slid off at supper, into somebody else’s soup. He will pay well to have it back before the host works out what it means.",
+      "es": "A un señor se le resbaló el anillo en la cena, dentro de la sopa de otro. Pagará bien por recuperarlo antes de que el anfitrión entienda lo que significa."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/5"
     }
    ],
    "sea": [
@@ -27989,8 +28119,8 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 372,
-   "hooks": 144,
+   "rumors": 377,
+   "hooks": 150,
    "sea": 1,
    "contracts": 5,
    "notices": 4,
