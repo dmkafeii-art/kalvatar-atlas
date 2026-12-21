@@ -55,31 +55,42 @@ export function coinAmounts(text) {
 }
 
 // ---------------------------------------------------------------- bookkeeping talk that must stay out of the fiction
-const META = /\b(?:game state|state of the game|saved? (?:state|game|file)|game engine|game record|the save\b|continuity (?:error|issue)|internal error|system error|as (?:the|your) (?:gm|dm|narrator|game master)|out of character|estado (?:del|de la) (?:juego|partida)|motor del juego|registro (?:del|de la) (?:juego|partida)|partida guardada|error (?:interno|de continuidad|del sistema)|como (?:gm|dm|narrador[a]?|director[a]? de juego)|fuera de personaje|affordances?|newnpc|namecandidates)\b/u;
+const META = /\b(?:game state|state of the game|saved? (?:state|game|file)|game engine|game record|the save\b|continuity (?:error|issue)|internal error|system error|as (?:the|your) (?:gm|dm|narrator|game master)|out of character|estado (?:del|de la) (?:juego|partida)|motor del juego|registro (?:del|de la) (?:juego|partida)|partida guardada|error (?:interno|de continuidad|del sistema)|como (?:gm|dm|narrador[a]?|director[a]? de juego)|fuera de personaje|affordances?|newnpc|namecandidates|(?:shop|store|market|purchase|buying|inventory|bank|game|player) (?:controls?|interface|menus?|buttons?|options? menu)|user interface|controles? (?:de|del) (?:la |el |los )?(?:tienda|tiendas|mercado|compras?|inventario|juego|banco)|interfaz|(?:available|offered) actions?|acciones? (?:disponibles?|ofrecidas?))\b/u;
 const UNRECORDED = /\b(?:(?:was|were|is|has|have)(?: not|n't)(?: been)? (?:recorded|registered|logged|saved)|(?:not|never) (?:recorded|registered|logged)|no (?:qued[oa]|fue|esta|se) (?:registr\w*|guardad\w*|anotad\w*)|sin registrar)\b/u;
+// The DM speaking as the program behind the table ("I can't deduct the money or add an outfit"). Read outside
+// quotes only: a clerk may say the same thing about a ledger.
+const PROGRAM = /\b(?:(?:i|we) (?:can(?:'t|not)?|could(?:n't)?|won't|will|am (?:not )?able to|am unable to)|(?:no )?(?:puedo|podemos|podre)|no (?:es|me es) posible) [^.!?]{0,40}?(?:deduct|process|charge|register|record|track|add|remove|complete the purchase|descontar|procesar|cobrar|registrar|agregar|anadir|sumar|quitar|completar la compra)\w*\b/u;
+// Narration is in the second person, so a sentence that opens with "I" outside quotes and talks about the table is
+// the DM, not the story. A letter read aloud ("I will wait") says nothing about scenes, turns or purchases.
+const TABLE = /\b(?:keep(?:ing)? (?:the |this |it )?(?:\w+ )?(?:short|brief|simple|moving|straightforward|clear)|shopping|purchases?|scenes?|story|turns?|rules?|players?|characters?|options?|actions?|clarif\w*|sorry|apologi\w*|request|escenas?|historia|turnos?|compras?|reglas?|jugador\w*|personajes?|opcion(?:es)?|aclar\w*|disculp\w*|peticion|mas (?:breve|sencill\w*|directo))\b/u;
+const ASIDE = /^\s*(?:(?:unfortunately|sadly|okay|ok|sure|understood|got it|noted|right|alright|well|entendido|lamentablemente|por desgracia|claro|de acuerdo|vale),?\s+)?(?:i(?:'ll|'m|'ve|'d| will| can| can't| cannot| won't| am| have| need| understand| see)\b|(?:mantendre|hare|no puedo|entiendo que|te confirmo|lamento)\b)/u;
 const LABEL = /^[[(]\s*(?:gm|dm|ooc|meta|system|sistema|narrator|narrador[a]?|game master|director[a]?(?: de juego)?|nota(?: del (?:gm|dm|director|narrador))?|note(?: from the gm)?|aviso|notice)\b\s*[:.\-–—]?/u;
 const QUOTED = /"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu;
 // One cheap look before the careful one: most narration has nothing to clean.
-const MAYBE_META = /[[(]|\b(?:GM|DM|OOC)\b|\b(?:state|saved?|engine|record|error|issue|narrator|character|affordance|newNpc|nameCandidates|estado|motor|registro|partida|personaje|narrador|director)\b/iu;
-function systemRanges(text) {
+const MAYBE_META = /[[(]|\b(?:GM|DM|OOC)\b|\b(?:state|saved?|engine|record|error|issue|narrator|character|affordance|newNpc|nameCandidates|estado|motor|registro|partida|personaje|narrador|director|controls?|interface|menus?|buttons?|actions?|controles?|interfaz|acciones?|puedo|podemos|podr[eé]|posible|mantendr[eé]|har[eé]|entiendo|confirmo|lamento)\b|\bI(?:['’ ]|$)/iu;
+// `aside`: the player also wrote a private note, so a clean answer from the DM belongs in the reply.
+function systemRanges(text, aside = false) {
   const src = String(text || ''), out = [];
   if (!MAYBE_META.test(src)) return out;
   for (const m of src.matchAll(/\[[^\][]*\]|\([^()]*\)/gu)) {
     const f = fold(m[0]);
-    if (LABEL.test(f) || META.test(f) || m[0][0] === '[' && UNRECORDED.test(f)) out.push([m.index, m.index + m[0].length]);
+    if (!aside && LABEL.test(f) || META.test(f) || PROGRAM.test(f) && LABEL.test(f) || m[0][0] === '[' && UNRECORDED.test(f)) out.push([m.index, m.index + m[0].length]);
   }
   const inside = i => out.some(([a, b]) => i >= a && i < b);
   // A whole sentence about the save is not a line of the story, wherever it stands. The label "GM:" alone opens one.
+  const count = c => src.split(c).length - 1, even = count('"') % 2 === 0 && count('“') === count('”') && count('«') === count('»'), plain = even ? src.replace(QUOTED, m => '"' + '_'.repeat(Math.max(0, m.length - 2)) + '"') : null;
   for (const m of src.matchAll(/[^.!?…\n]+(?:[.!?…]+["”»]?|(?=\n)|$)/gu)) {
     if (inside(m.index + m[0].search(/\S|$/u))) continue;
-    if (META.test(fold(m[0])) || /^\s*(?:GM|DM|OOC)\s*:/u.test(m[0])) out.push([m.index, m.index + m[0].length]);
+    // Outside quotes and outside dash dialogue, the voice is the DM's own.
+    const own = plain && !/[—–]/u.test(m[0]) ? fold(plain.slice(m.index, m.index + m[0].length)) : '';
+    if (META.test(fold(m[0])) || !aside && /^\s*(?:GM|DM|OOC)\s*:/u.test(m[0]) || own && !own.includes('_') && (PROGRAM.test(own) || !aside && ASIDE.test(own) && TABLE.test(own))) out.push([m.index, m.index + m[0].length]);
   }
   return out.sort((a, b) => a[0] - b[0]);
 }
 export const systemTalk = text => systemRanges(text).map(([a, b]) => String(text).slice(a, b)).join(' ');
 // Removes bookkeeping talk. keep[i] is the new index of the original quote i, or null when it was removed.
-export function stripSystemTalk(text) {
-  const src = String(text || ''), ranges = systemRanges(src);
+export function stripSystemTalk(text, { aside = false } = {}) {
+  const src = String(text || ''), ranges = systemRanges(src, aside);
   if (!ranges.length) return { text: src, removed: 0, keep: null };
   let out = '', at = 0;
   for (const [a, b] of ranges) { if (a > at) out += src.slice(at, a); at = Math.max(at, b); }
@@ -89,11 +100,11 @@ export function stripSystemTalk(text) {
   return { text: out.replace(/[ \t]{2,}/g, ' ').replace(/ +([.,;!?])/g, '$1').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(), removed: ranges.length, keep };
 }
 // The same cleaning over a whole narrator reply, with its quote attributions kept in step.
-export function cleanReply(proposal) {
+export function cleanReply(proposal, options) {
   if (!proposal || typeof proposal.narration !== 'string') return { proposal, removed: 0 };
-  const main = stripSystemTalk(proposal.narration);
-  const summary = typeof proposal.summary === 'string' ? stripSystemTalk(proposal.summary) : null;
-  const aftermath = typeof proposal.aftermath === 'string' ? stripSystemTalk(proposal.aftermath) : null;
+  const main = stripSystemTalk(proposal.narration, options);
+  const summary = typeof proposal.summary === 'string' ? stripSystemTalk(proposal.summary, options) : null;
+  const aftermath = typeof proposal.aftermath === 'string' ? stripSystemTalk(proposal.aftermath, options) : null;
   if (!main.removed && !summary?.removed && !aftermath?.removed) return { proposal, removed: 0 };
   return { removed: main.removed + (summary?.removed || 0) + (aftermath?.removed || 0), proposal: { ...proposal, narration: main.text,
     ...(summary ? { summary: summary.text } : {}), ...(aftermath ? { aftermath: aftermath.text } : {}),
@@ -536,7 +547,7 @@ export function wrongVoice(proposal, ctx) {
 export function replyFault(proposal, ctx) {
   if (!proposal || typeof proposal.narration !== 'string' || ctx?.input?.oocOnly || ctx?.resolution?.oocOnly) return null;
   if (wrongVoice(proposal, ctx)) { const { name } = ctx.conversation.addressed; return { code: 'addressee', hint: `The player is speaking to ${name}. ${name} answers, not someone else.` }; }
-  if (stripSystemTalk(proposal.narration).text.length < 40 && proposal.narration.length >= 40) return { code: 'bookkeeping', hint: 'Stay inside the story. Never mention records, the game state or errors; narrate the scene.' };
+  if (stripSystemTalk(proposal.narration, { aside: Boolean(ctx.input?.outOfCharacter?.length) }).text.length < 40 && proposal.narration.length >= 40) return { code: 'bookkeeping', hint: 'Stay inside the story. Never mention records, the game state or errors; narrate the scene.' };
   if (ctx.resolution?.agreement?.undecided && /\b(?:pockets?|takes?|snatches) (?:the|your) (?:coins?|money|tides?|bits?)\b|\b(?:se guarda|toma|guarda) (?:las|la|el|tus) (?:monedas?|mareas?|olas?|dinero|paga)\b/u.test(fold(proposal.narration))) return { code: 'premature', hint: 'The player has not agreed or paid yet. The person may state terms and then waits for the answer.' };
   if (repeatsReply(proposal.narration, ctx.conversation?.lastExchange?.reply)) return { code: 'repeat', hint: 'That repeats the previous reply. Move the scene forward with something new.' };
   return null;

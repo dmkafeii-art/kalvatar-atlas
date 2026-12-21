@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 21 Dec — Shopping and the DM's voice (Flare), found in the first live session after #178
+
+- Branch `flare/solo-shopping-voice` on `a677f2f`. Fixes only: goods ranked in both languages, purchases with a private note, "le compro…", never charging more than the player named, honest answers with the real goods, and no program talk in the story. Details in `solo/server/CONTINUITY.md`.
+- No price, item or canon was added. Goods with several published prices still wait for Kafeii's decision.
+
 ## 21 Dec — P0 solo engine continuity (Flare), reviewed by Nova, #178
 
 - Kafeii froze new features until the engine is stable. Branch `flare/solo-continuity` on `nova/solo-rpg` `9c5583b`. Root causes, changes, recovery and open points: `solo/server/CONTINUITY.md`.

@@ -66,7 +66,22 @@ Branch `flare/rollback-solo-before-178` marks `9c5583b`, the last version before
 
 ## Tests
 
+`node solo/tests/server-shopping-voice-check.mjs`: purchases as people say them, honest answers, both languages mixed, and the DM's voice.
+
 `node solo/tests/server-narrative-continuity-check.mjs`: synthetic, both languages, engine, service, D1, Retcon and a fake provider. It includes ten differently written hires played twice, live and as a journal that wrote nobody down, which must reach the same company.
+
+## Shopping and the DM's voice (21 December, second pass)
+
+Reported in play: a player looking for clothes was told what "the shop controls" could not do, and could not buy anything. Causes and fixes:
+
+- Goods were ranked with labels in the save's language only. Somebody who plays in English and writes in Spanish made the narrator lose the clothes from its short list, and it denied they existed. Labels now count in both languages.
+- A private note in the same line blocked every purchase. Now only a note that holds the purchase back does ("don't pay yet").
+- "Le compro ropa a X", "I'll buy her…", "X, compro…" and "por 2 Mareas" are read. The player is never charged more than the figure they named.
+- When a purchase is not settled the narrator receives the real goods and prices (`resolution.market`), and the engine's own answer lists the closest ones.
+- The DM speaking as the program ("I can't deduct the money", "shop controls") is removed from the story. Measured on 20,000 published paragraphs: nothing legitimate was cut.
+- Regression from #178, fixed: the clean answer to a private note was removed together with the bookkeeping.
+
+**Waiting for Kafeii:** goods with more than one published price (fine clothes, 2 to 15 Anchors; good boots, a Tide or an Anchor; swords, muskets, wine) are still not on sale. `world.mjs` leaves them out until somebody decides how their price is chosen.
 
 ## Still open
 
