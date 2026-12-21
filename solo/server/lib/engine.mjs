@@ -1,3 +1,4 @@
+import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
@@ -25,7 +26,7 @@ export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
 const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
-export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join']);
+export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join', 'npc_tie']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
 const LOCAL_MOVE_MINUTES = 30; // draft: crossing between two districts of a city
 const GRAVEDAY = 6; // cycle index of Graveday: "never set sail on a Graveday" (calendar.json, cycle#/facts/3)
@@ -715,6 +716,19 @@ export function createEngine({ world, scenarios = [] }) {
       label:{en:a.en,es:a.es},check:{skill:a.skill,dc:a.dc},
       success:{text:{en:a.good[0],es:a.good[1]},effects:[]},failure:{text:{en:a.bad[0],es:a.bad[1]},effects:[]}});
   }
+  function bondActions(state,add){
+    const known=npcsHere(state).filter(n=>n.met&&state.socialContinuity?.bonds?.[n.id]);
+    const n=known.find(n=>n.id===state.history.focus)||(known.length===1?known[0]:null);
+    if(!n)return;
+    const mood=bondMood(n);
+    const options=[
+      ['past',{en:'Ask '+n.name.en+' about their past',es:'Pregunta a '+n.name.es+' por su pasado'},{en:'You ask about their own life, leaving them free to answer or decline.',es:'Preguntas por su propia vida, dejando que decida si quiere responder o no.'}],
+      ['plans',{en:'Ask '+n.name.en+' what matters to them',es:'Pregunta a '+n.name.es+' qué le importa'},{en:'You ask about their goals and priorities; no promise or commitment is made.',es:'Preguntas por sus metas y prioridades; no se hace ninguna promesa ni compromiso.'}],
+      ...(['wary','strained'].includes(mood)?[['reconcile',{en:'Clear the air with '+n.name.en,es:'Aclara las cosas con '+n.name.es},{en:'You open a conversation about the strained relationship. They may respond honestly; forgiveness is not assumed.',es:'Abres una conversación sobre la relación tensa. Puede responder con sinceridad; no se da por hecho el perdón.'}]]:[])
+    ];
+    for(const [topic,label,text] of options)add({id:'bond:'+topic+':'+n.id,kind:'talk',npc:n.id,minutes:3,label,outcome:{text,effects:[]}});
+  }
+
   // Reserve two approaches whenever a present, known interlocutor exists,
   // without replacing quest beats, ordinary talk or the opportunity to leave.
   function suggestedActions(open,preferred=[],focus=null,lead=null){
@@ -786,6 +800,7 @@ export function createEngine({ world, scenarios = [] }) {
     lodgingActions(state,add);
     personalPlaceActions(state,add);
     socialActions(state,add);
+    bondActions(state,add);
     // Being in the same district is not the same as being in the same encounter.
     for(const n of physicallyHere(state).filter(n=>n.met&&(state.history.sceneApart||[]).includes(n.id))){
       add({id:'approach:'+n.id,kind:'approach',npc:n.id,label:{en:'Rejoin '+n.name.en,es:'Vuelve con '+n.name.es},minutes:2,outcome:{text:{en:'You approach '+n.name.en+' again.',es:'Vuelves a acercarte a '+n.name.es+'.'},effects:[]}});
@@ -1089,6 +1104,7 @@ export function createEngine({ world, scenarios = [] }) {
     const pacing=repeated?.count>=2||objective?.stalled||investigation?.revisited?'possible_stall':recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
     return {
       input,
+      social: socialContext(state,known.map(n=>n.id),focus?.id),
       ...(correctionRequest(input)?{inventoryCorrectionRequest:draftInstructions}:{}),
       customInventory:customInventoryContext(state,input.inCharacter||action.text||'',action.choiceId||'',focus?.id||''),
       ...(pacing?{pacing}:{}),...(repeated?.count>=2?{repeatedRequest:{attempt:repeated.count}}:{}),
@@ -1918,7 +1934,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...narrateBase,
       resolution: {
         information: action.type==='free'&&!oocOnly&&record.interpretation?.source!=='local-sequence'?informationIntent(ctx.input.inCharacter):null,
-        oocOnly, ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
+        oocOnly, ...(selected?.initiative?{personalInitiative:selected.initiative}:{}), ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
         authored: [branch.text?textOf(branch.text,lang).slice(0,routineNotes.length?850:1100):null,...routineNotes].filter(Boolean).join(' ')||null,
@@ -1969,7 +1985,8 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
-    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join');
+    const tieRequests=nv.value.proposals.filter(p=>p.type==='npc_tie');
+    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie');
     const invitedContact=selected?.kind==='recruit'&&personalCompanion(next,next.npcs[selected.npc]);
     if(!restoring&&!oocOnly&&!direction&&invitedContact&&next.npcs[selected.npc].status==='present'){
       const accepted=joinRequests.length===1&&joinRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&checkEffect(next,{type:'recruit',npc:selected.npc},scenario);
@@ -2024,6 +2041,10 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
     next.history.turns = turn;
+    if(!restoring&&!oocOnly&&!direction&&state.status==='active'){
+      const speech=nv.value.speech||[],witnesses=narrateCtx.npcs.map(n=>n.id);
+      recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude,rejected:record.rejected});
+    }else if(tieRequests.length)record.rejected.push({stage:'social',why:'no NPC tie changes during OOC, direction or restore'});
     if(!oocOnly){
       const outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
       if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
@@ -2151,6 +2172,7 @@ export function createEngine({ world, scenarios = [] }) {
       preferences: normalizeNarrative(state.preferences),
       inventoryEditable:state.inventory.filter(i=>editableItem(i,scenarioOf(state))).map(i=>i.id),
       worldOpportunities: directorView(state,offered),
+      socialRelationships:{bonds:Object.fromEntries(Object.values(state.npcs).filter(n=>n.met).map(n=>[n.id,{mood:bondMood(n),...(state.socialContinuity?.bonds?.[n.id]||{})}])),ties:(state.socialContinuity?.ties||[]).filter(t=>state.npcs[t.a]?.met&&state.npcs[t.b]?.met).map(t=>({...t,mood:tieMood(t)}))},
       localScene: roomScene(state),
       lodging: roomView(state),
       roomRepairCandidates:roomRepairCandidates(state),
