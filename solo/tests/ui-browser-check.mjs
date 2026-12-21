@@ -78,8 +78,17 @@ try{
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
  await click('#originsQuiz .ko-primary');
  check(await ev("!document.querySelector('#createForm').hidden && document.querySelector('#people').value==='humans' && document.querySelector('#background').value==='orphan' && document.querySelector('#bio').value.includes('Goldwind') && document.querySelectorAll('#createSkills input:checked').length===2 && !document.querySelector('#create').disabled"),'quiz applies valid editable RPG sheet');
+ check(await ev("!document.querySelector('#originsKeepWrap').hidden && document.querySelector('#originsKeep').checked"),'review can retain or remove structured origins');
+ await ev("document.querySelector('#name').value='Origins Smoke';true");
+ await click('#create');await waitVisible('game');await waitIdle();
+ check(await ev("!document.querySelector('#livingOriginsPanel').hidden && document.querySelector('#livingOriginsBody').textContent.includes('An orphanage')"),'saved profile appears in game');
+ await click('#livingOriginsPanel summary');
+ await ev("(()=>{const b=[...document.querySelectorAll('#livingOriginsBody button')].find(x=>x.textContent==='Someone from your childhood');b.click();return true})()");
+ check(await ev("!document.querySelector('#contactForm').hidden && document.querySelector('#contactName').value==='' && document.querySelector('#contactKind').value==='friend' && document.querySelector('#contactNotes').value.includes('childhood')"),'origin connection is a draft, not an invented person');
+ await click('#cancelContact');
  await click('#home');await waitVisible('library');await click('#newGame');await waitVisible('creation');
  await click('#originsQuiz .ko-manual');
+ check(await ev("document.querySelector('#originsKeepWrap').hidden"),'manual character has no inherited quiz profile');
  await uploadSheet('create',['Character Name: UI Smoke','Backstory: An apprentice sailor','Equipment: Old silver dagger']);
  check(await ev("document.querySelector('#name').value==='' && !!document.querySelector('#createSheetResult input[value=name]')"),'local PDF extracts draft without changing character');
  await click('#createSheetResult button.primary');
