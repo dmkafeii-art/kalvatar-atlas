@@ -42850,12 +42850,13 @@
   "category": "folk",
   "region": "Southern Wilds",
   "subtitle": "The stories begin after sunset",
-  "summary": "A storyteller who sleeps through the day, lives by night, and tells his tales in shadow-theater.",
+  "summary": "A star-skinned fae storyteller who floats above the ground, sleeps by day, and brings his tales to life in shadow-theater at night.",
   "sections": [
    {
     "title": "Background",
     "paragraphs": [
-     "Araye Moss sleeps through the day and lives by night. Daytime scenes find him in a hammock below decks, and night scenes are his.",
+     "Araye is a fae who looks like a boy of about fourteen. His platinum-white hair contrasts with skin as dark as a star-filled night sky. He is always floating, often with his legs crossed, with a distant, otherworldly expression. His shadow does not always follow his movements.",
+     "Araye Moss sleeps through the day and lives by night. By day he can be found floating above his hammock below decks, and night scenes are his.",
      "He tells his stories in shadow-theater, with his hands, a lantern, and a little magic: ships, monsters, and kings walk across the sail-cloth while the crew goes quiet.",
      "He loves cold food and cold drink, and he forgets things, sometimes as recent as this morning."
     ]
@@ -42868,6 +42869,18 @@
    }
   ],
   "facts": [
+   [
+    "Species",
+    "Fae"
+   ],
+   [
+    "Apparent age",
+    "About fourteen"
+   ],
+   [
+    "Movement",
+    "Always floating"
+   ],
    [
     "Hours",
     "Night"
@@ -42894,7 +42907,8 @@
   },
   "related": [
    "games-and-pastimes",
-   "food-of-the-islands"
+   "food-of-the-islands",
+   "fae"
   ]
  },
  {

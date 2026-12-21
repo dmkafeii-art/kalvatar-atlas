@@ -33979,12 +33979,13 @@
  "araye-moss": {
   "title": "Araye Moss",
   "subtitle": "Las historias empiezan después del atardecer",
-  "summary": "Un cuentacuentos que duerme de día, vive de noche y cuenta sus historias en teatro de sombras.",
+  "summary": "Un cuentacuentos fae de piel estrellada que flota sobre el suelo, duerme de día y da vida a sus historias en el teatro de sombras por la noche.",
   "sections": [
    {
     "title": "Antecedentes",
     "paragraphs": [
-     "Araye Moss duerme durante el día y vive de noche. Las escenas de día lo encuentran en una hamaca bajo cubierta, y las de noche son suyas.",
+     "Araye es un fae con el aspecto de un chico de unos catorce años. Su cabello blanco platino contrasta con una piel tan oscura como un cielo nocturno lleno de estrellas. Siempre está flotando, a menudo con las piernas cruzadas, con una expresión distante y de otro mundo. Su sombra no siempre sigue sus movimientos.",
+     "Araye Moss duerme durante el día y vive de noche. De día se le encuentra flotando sobre su hamaca bajo cubierta, y las escenas de noche son suyas.",
      "Cuenta sus historias en teatro de sombras, con las manos, un farol y un poco de magia: barcos, monstruos y reyes cruzan la lona de la vela mientras la tripulación se queda callada.",
      "Le encanta la comida fría y la bebida fría, y se olvida de las cosas, a veces tan recientes como de esta mañana."
     ]
@@ -33997,6 +33998,18 @@
    }
   ],
   "facts": [
+   [
+    "Especie",
+    "Fae"
+   ],
+   [
+    "Edad aparente",
+    "Unos catorce años"
+   ],
+   [
+    "Movimiento",
+    "Siempre flotando"
+   ],
    [
     "Horario",
     "La noche"

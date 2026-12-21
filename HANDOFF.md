@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Nova: Araye Moss official Fae portrait
+
+- Owner approved the final illustration: Araye appears about fourteen (actual age unspecified), with dark star-like skin, platinum-white hair, a distant fae demeanor, and cross-legged levitation while his shadow tells the tale independently. Replaced the incompatible human depiction with the approved vertical portrait. Old artwork is unlisted, not deleted or reassigned.
+- Added owner-confirmed appearance in EN/ES; reconciled the existing hammock detail with constant levitation by placing him over his hammock. No other character or campaign changes. Three uncropped responsive WebPs (480 × 640, 960 × 1280, native 1086 × 1448); srcset, bilingual captions and share previews; entries data v169/172, app v311 and pack2 v180. Targeted validation and full CI before merge.
+
 ## 2026-12-21, Nova: Campaigns custom-domain cutover
 
 - Owner requested that Campaigns stay within the Kalvatar domain. Existing Site `campaigns.kalvatar.com` reports active DNS and TLS; anonymous campaign hall and sign-in action load on the custom origin. Public Atlas metadata and initial sidebar, portal hall and invitation links, and README updated. Standalone campaign packager normalizes the initial sidebar and hydrated navigation to `#campaigns`.
