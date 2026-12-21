@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 21 Dec — Purse denominations (Nova)
+
+- Owner asked for Anchors/Tides instead of a purse shown as tens of thousands of Bits. v62 uses the Atlas exact ratios: 1 Tide=10 Bits, 1 Anchor=100 Bits, 1 Orsal=1,000 Bits. The purse defaults to Anchors and remainders, with an EN/ES display-only local preference for Orsals, Anchors, Tides or Bits; receipt and journal use compact highest denominations. No physical coin inventory, change-making fees, balance/ledger migration, prices, AI or save effects. Syntax and more than 21,000 exact-value arithmetic checks passed locally; browser assertions extended, full CI pending. Branch `nova/solo-purse-denominations`.
+
 ## 21 Dec — Solo Krysta broker continuity
 
 - The inventory action now brings an appraised, documented crystal to a save-local Exchange buyer in Goldwind's banking quarter. It registers that broker in the engine, shows gross, Registry tenth and net, and stores the firm quote. The quote is not a sale. Direct-playtest offers use the current appraisal midpoint with no brokerage commission; no Atlas canon changed. Confirming Registry presentation and the exact offer is a separate double-tap action; only then does the server settle one crystal and credit net coins. Quote expiry by replacement, stale acceptance, missing item, changed appraisal, remote sale and insufficient purse capacity fail closed. No model calls, save migration or provider changes. Real player saves were not used to test this patch. Branch `blub/solo-krysta-broker`.
