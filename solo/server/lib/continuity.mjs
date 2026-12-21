@@ -55,7 +55,7 @@ export function coinAmounts(text) {
 }
 
 // ---------------------------------------------------------------- bookkeeping talk that must stay out of the fiction
-const META = /\b(?:game state|state of the game|saved? (?:state|game|file)|game engine|game record|the save\b|continuity (?:error|issue)|internal error|system error|as (?:the|your) (?:gm|dm|narrator|game master)|out of character|estado (?:del|de la) (?:juego|partida)|motor del juego|registro (?:del|de la) (?:juego|partida)|partida guardada|error (?:interno|de continuidad|del sistema)|como (?:gm|dm|narrador[a]?|director[a]? de juego)|fuera de personaje|affordances?|newnpc|namecandidates)\b/u;
+const META = /\b(?:game state|state of the game|saved? (?:state|game|file)|game engine|game record|the save\b|continuity (?:error|issue)|internal error|system error|as (?:the|your) (?:gm|dm|narrator|game master)|out of character|estado (?:del|de la) (?:juego|partida)|motor del juego|registro (?:del|de la) (?:juego|partida)|partida guardada|error (?:interno|de continuidad|del sistema)|como (?:gm|dm|narrador[a]?|director[a]? de juego)|fuera de personaje|shop controls|market controls|purchase controls|controles (?:de la tienda|del mercado|de compra)|affordances?|newnpc|namecandidates)\b/u;
 const UNRECORDED = /\b(?:(?:was|were|is|has|have)(?: not|n't)(?: been)? (?:recorded|registered|logged|saved)|(?:not|never) (?:recorded|registered|logged)|no (?:qued[oa]|fue|esta|se) (?:registr\w*|guardad\w*|anotad\w*)|sin registrar)\b/u;
 const LABEL = /^[[(]\s*(?:gm|dm|ooc|meta|system|sistema|narrator|narrador[a]?|game master|director[a]?(?: de juego)?|nota(?: del (?:gm|dm|director|narrador))?|note(?: from the gm)?|aviso|notice)\b\s*[:.\-–—]?/u;
 const QUOTED = /"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu;
