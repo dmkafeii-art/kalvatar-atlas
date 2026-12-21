@@ -17,7 +17,7 @@ import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists } f
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
-import { splitPlayerInput } from './narrator/prompt.mjs';
+import { splitPlayerInput, requestedNpcSpeaker } from './narrator/prompt.mjs';
 import { activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
 import { investigationTrail, krystaInquiry, activeKrystaInquiry, krystaLead, krystaAppraiserAction, meetKrystaAppraiser, KRYSTA_APPRAISER_ID } from './investigation.mjs';
 import { activeObjective, objectiveCommand, applyObjectiveCommand, autoObjective, objectiveLead, objectiveEngaged, objectiveContext, recordObjective } from './objectives.mjs';
@@ -1548,6 +1548,16 @@ export function createEngine({ world, scenarios = [] }) {
     expireRoom(state);
     // A pending plan is owned by the service, never provided by the player.
     if(resume) {action=resume.action;delete state.pendingCheck;}
+    // Explicit private casting notes use the existing director turn, not an
+    // interpretation of the player's words. No new NPC or travel is implied.
+    const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
+    const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;
+    const requestedSpeaker=!resume&&state.status==='active'&&directorNote?requestedNpcSpeaker(directorNote):null;
+    const speakerHits=requestedSpeaker?npcsHere(state).filter(n=>(n.met||n.status==='companion')&&[n.name.en,n.name.es,n.name.en.split(' ')[0],n.name.es.split(' ')[0]].some(name=>folded(name)===requestedSpeaker)):[];
+    const directedNpc=speakerHits.length===1?speakerHits[0]:null;
+    const directionUnavailable=Boolean(requestedSpeaker&&!directedNpc);
+    if(directedNpc)action={type:'direction',text:directorNote};
+    else if(directionUnavailable)action={type:'free',text:'GM: '+directorNote};
     const lang = state.language;
     const allOffered = affordances(state);
     const inputParts=splitPlayerInput(action.text||'');
@@ -1963,6 +1973,7 @@ export function createEngine({ world, scenarios = [] }) {
     // A real, optional offer, not a new player objective or an NPC commitment.
     if(newOpportunity)narrateBase.directorOffer=directorView(next,after).find(e=>e.id===newOpportunity.id);
     if(goalCommand)narrateBase.input=ctx.input;
+    if(directedNpc)narrateBase.conversation.directedSpeaker={id:directedNpc.id,name:textOf(directedNpc.name,lang)};
     if(pursuing&&!oocOnly&&activeObjective(next)){
       const lead=objectiveLead(world,next,after);
       narrateBase.objective=objectiveContext(next,true,lead);
@@ -2005,8 +2016,9 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const appraisalSpeaker=selected?.npc&&narrateCtx.npcs.some(n=>n.id===selected.npc)?selected.npc:null;
     const mealMessage=oocOnly&&mealRequest?textOf(mealRequest.message,lang):(selected?.mealFor||selected?.id==='look:meal-order')?textOf(branch.text,lang):null;
-    const told = mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
-    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage)record.calls.push(told.usage);
+    const directedUnavailableText=directionUnavailable?(lang==='es'?'No encuentro un PNJ conocido y presente que coincida con «'+requestedSpeaker+'». Tu personaje no ha hablado ni actuado. Comprueba que esté en la escena antes de pedir su respuesta.':'No unique known NPC named “'+requestedSpeaker+'” is present. Your character has not spoken or acted. Make sure they are in this scene before requesting their reply.'):null;
+    const told = directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
+    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText)record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
@@ -2023,6 +2035,23 @@ export function createEngine({ world, scenarios = [] }) {
         : (lang==='es'?'Puedes dirigirte a la persona que buscas. El interlocutor anterior no responde en esta escena.':'You can approach the person you seek. Your previous interlocutor does not answer in this scene.');
       Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
       delete nv.value.interlude;delete nv.value.aftermath;
+    }
+    // In a directed NPC beat, every dialogue quote must belong to a present
+    // NPC, including the requested speaker. Never relabel words guessed by the
+    // model as that character's. Reject explicit player-speech narration too.
+    let directedReply=false;
+    if(directedNpc){
+      const quoteCount=[...nv.value.narration.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)].length;
+      const playerSpeech=/\b(?:you (?:say|said|ask|asked|tell|told|reply|replied|answer|answered|explain|explained|recall aloud|announce|confess|respond)|(?:tu )?(?:dices|dijiste|preguntas|preguntaste|respondes|respondiste|contestas|contestaste|explicas|explicaste|confiesas|relatas|le cuentas|les cuentas))\b/u.test(folded(nv.value.narration.replace(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu,'')));
+      directedReply=Boolean(quoteCount&&nv.value.speech?.length===quoteCount&&nv.value.speech.some(q=>q.npc===directedNpc.id)&&!playerSpeech);
+      if(directedReply)nv.value.speaker=directedNpc.id;
+      else{
+        record.rejected.push({stage:'narrate',why:'directed NPC reply lacked safe speaker attribution'});
+        const name=textOf(directedNpc.name,lang);
+        const message=lang==='es'?'La respuesta de '+name+' no quedó correctamente atribuida. Tu personaje no ha dicho ni hecho nada. Puedes volver a pedir que '+name+' responda.':name+'’s reply was not correctly attributed. Your character has not said or done anything. You can ask '+name+' to answer again.';
+        Object.assign(nv.value,{narration:message,speaker:null,speech:[],choices:[],proposals:[],summary:message.slice(0,200)});
+        delete nv.value.interlude;delete nv.value.aftermath;
+      }
     }
     if(selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
       const fact=narrateCtx.resolution.authored;
@@ -2077,7 +2106,13 @@ export function createEngine({ world, scenarios = [] }) {
       const addressed = selected?.routinePlan?selected.routinePlan.finalNpc:reunited || selected?.npc || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
       next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : (!moved||next.party.companions.includes(previous)) && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
-    if (restoring||direction) next.history.lastExchange = null;
+    if(restoring)next.history.lastExchange=null;
+    else if(direction){
+      if(directedReply){
+        next.history.lastExchange={placeId:next.location.placeId,siteId:next.location.siteId??null,player:'',reply:conversationExcerpt(nv.value.narration,360)};
+        if(canFocus(directedNpc.id))next.npcs[directedNpc.id].lastExchange={player:'',reply:conversationExcerpt(nv.value.narration,280)};
+      }else if(!directedNpc)next.history.lastExchange=null;
+    }
     else if (!oocOnly&&!direction&&!['part','dismiss'].includes(selected?.kind)) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.narration,360) };
     // Keep an individual conversation's last beat through site changes, independent of the global recap.
     // Do not store a GM aside, movement, or unrelated actions as something the NPC heard.

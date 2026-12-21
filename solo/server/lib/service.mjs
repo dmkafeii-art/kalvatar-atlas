@@ -324,7 +324,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     };
     const start=location(before),end=location(after);
     const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
-    const input=action.type==='correction'?{type:'correction',label:shown(q.action?.label,lang)}:action.type==='direction'?{type:'direction',text:action.text}:action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
+    const input=action.type==='correction'?{type:'correction',label:shown(q.action?.label,lang)}:(action.type==='direction'||q.action?.kind==='direction')?{type:'direction',text:action.text}:action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
     const parsed=splitPlayerInput(input.type==='free'?input.text:'');
     const summary=after.history.recent.at(-1)?.summary||'';
     const names=[q.speaker?.name,...(q.speech||[]).map(x=>x.name)].flatMap(n=>[shown(n,'en'),shown(n,'es')]);
