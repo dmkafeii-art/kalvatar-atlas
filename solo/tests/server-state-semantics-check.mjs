@@ -60,6 +60,37 @@ for (const lang of ['en', 'es']) {
   ok(spoken.state.purse.bits === s.purse.bits, `${lang}: an order in quotes is dialogue, nothing charged`);
 }
 
+// ---------------------------------------------------------------- a named recipient's breakfast and the player's own ration
+for (const lang of ['en', 'es']) {
+  let s=(await play(fresh(lang),'move:sentinel-docks')).state;
+  s=(await play(s,'meet:local:nell')).state;
+  s.purse.bits=7;
+  const rationCount=state=>state.inventory.find(i=>i.localId==='gear:rations')?.qty||0;
+  const order=L(lang,'I want to buy Nell a decent breakfast and eat my own travel rations','Quiero comprarle a Nell un desayuno decente y comer mis propias raciones de viaje');
+  const single=L(lang,'I buy a decent breakfast for Nell','Compro un desayuno decente para Nell');
+  const assertReceipt=(r,before)=> {
+    ok(r.response.action.id==='meal:with-ration:local:nell'&&r.state.purse.bits===before.purse.bits-3&&rationCount(r.state)===rationCount(before)-1&&held(r.state,MEAL)===held(before,MEAL),lang+': breakfast served to Nell, one payment, one personal ration, no carried meal');
+    ok(/Nell/.test(r.response.narration)&&r.record.calls.length===0,lang+': truthful local receipt without an AI call');
+  };
+  assertReceipt(await play(s,free(order)),s);
+  const ooc=await play(s,free('('+order+')'));
+  ok(ooc.response.action.kind==='ooc'&&ooc.state.purse.bits===7&&rationCount(ooc.state)===rationCount(s)&&ooc.response.delta.minutes===0&&ooc.response.choices.some(x=>x.id==='meal:with-ration:local:nell'),lang+': GM clarification offers a real confirmation without spending');
+  assertReceipt(await play(ooc.state,'meal:with-ration:local:nell'),ooc.state);
+  const just=await play(s,free(single));
+  ok(just.response.action.id==='meal:for:local:nell'&&just.state.purse.bits===4&&rationCount(just.state)===rationCount(s),lang+': buying only her breakfast leaves own rations alone');
+  const poor=structuredClone(s);poor.purse.bits=2;
+  const cannot=await play(poor,free(order));
+  ok(cannot.state.purse.bits===2&&rationCount(cannot.state)===rationCount(poor)&&cannot.response.action.id==='look:meal-order',lang+': insufficient money never consumes food');
+  const empty=structuredClone(s);empty.inventory=empty.inventory.filter(i=>i.localId!=='gear:rations');
+  const noRation=await play(empty,free(order));
+  ok(noRation.state.purse.bits===7&&noRation.response.action.id==='look:meal-order'&&noRation.response.choices.some(x=>x.id==='meal:for:local:nell'),lang+': no ration means no charge; meal alone remains an explicit option');
+  const away=(await play(s,'move:old-quarter')).state;
+  const absent=await play(away,free(single));
+  ok(absent.state.purse.bits===away.purse.bits&&absent.response.action.id==='look:meal-order',lang+': absent recipient not charged');
+  const quote=await play(s,free(L(lang,'How much is a decent breakfast for Nell?','¿Cuánto cuesta un desayuno decente para Nell?')));
+  ok(quote.state.purse.bits===7&&rationCount(quote.state)===rationCount(s),lang+': price inquiry never purchases');
+}
+
 // ---------------------------------------------------------------- work stages are kept
 for (const lang of ['en', 'es']) {
   const s = (await play(fresh(lang), 'move:commons-harbor')).state;

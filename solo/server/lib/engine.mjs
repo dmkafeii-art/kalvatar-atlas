@@ -1,3 +1,4 @@
+import { parseMealOrder } from './meal-orders.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
@@ -338,6 +339,44 @@ export function createEngine({ world, scenarios = [] }) {
       add({id:'consume:'+key,kind:'consume',consumeMode:mode,item:key,minutes:mode==='eat'?10:5,label:{en:en+': '+name.en,es:es+': '+name.es},outcome:{text:{en:'You '+mode+' one unit of '+name.en+'.',es:'Consumes una unidad de '+name.es+'.'},effects:[{type:'item_remove',item:key,qty:1}]}});
     }
   }
+  // The meal belongs to the recipient, not the player's inventory. Its price
+  // comes from the same local market as other meals. Both parts of a shared
+  // breakfast commit together, or neither does.
+  function companionMealActions(state,add){
+    const row=world.marketAt(state.location.placeId).find(it=>/^a common-table meal/i.test(it.name.en));
+    if(!row||!Number.isInteger(row.price)||row.price<1)return;
+    const ration=state.inventory.find(i=>i.localId==='gear:rations'&&i.qty>0);
+    for(const n of npcsHere(state).filter(n=>n.met||n.status==='companion')){
+      for(const ownRation of [false,true]){
+        if(ownRation&&!ration)continue;
+        const price=row.price;
+        add({id:'meal:'+(ownRation?'with-ration:':'for:')+n.id,kind:'buy',npc:n.id,mealFor:n.id,ownRation,price,minutes:15,
+          available:state.purse.bits>=price,reason:state.purse.bits<price?'purse':null,marketResult:'paid',
+          label:{en:'Buy a meal for '+n.name.en+(ownRation?' and eat your own ration':'')+' · '+price+' Bits',es:'Compra comida para '+n.name.es+(ownRation?' y come tu propia ración':'')+' · '+price+' Olas'},
+          outcome:{text:{en:'You pay '+price+' Bits for a common-table meal served to '+n.name.en+'.'+(ownRation?' You eat one of your own travel rations.':''),
+            es:'Pagas '+price+' Olas por una comida de mesa común servida a '+n.name.es+'.'+(ownRation?' Comes una de tus propias raciones de viaje.':'')},
+            effects:[{type:'bits',delta:-price,why:'purchase'},...(ownRation?[{type:'item_remove',item:itemKey(ration),qty:1}]:[]),
+              {type:'npc_memory',npc:n.id,text:state.language==='es'?'El jugador me compró una comida.':'The player bought me a meal.'}]}});
+      }
+    }
+  }
+  function resolveCompanionMeal(state,offered,text){
+    const order=parseMealOrder(text);
+    if(!order)return null;
+    const fail=(en,es,fallback=null)=>({offer:null,fallback,message:{en,es}});
+    const present=npcsHere(state).filter(n=>n.met||n.status==='companion');
+    const pronoun=/^(?:her|him|them|ella|el)$/u.test(order.recipient);
+    const hits=present.filter(n=>pronoun?n.id===state.history.focus:[n.name.en,n.name.es,n.name.en.split(' ')[0],n.name.es.split(' ')[0]].some(name=>folded(name)===order.recipient));
+    if(hits.length!==1)return fail('The meal recipient is not uniquely identified and present here. Nothing was charged.','No hay un destinatario identificado y presente aquí. No se descontó nada.');
+    const n=hits[0],single=offered.find(a=>a.id==='meal:for:'+n.id);
+    if(!single)return fail('There is no common-table meal offered here. Nothing was charged.','Aquí no se ofrece una comida de mesa común. No se descontó nada.',offered.find(a=>a.available&&a.id==='lodging:leave')?.id||null);
+    if(!single.available)return fail('A meal for '+n.name.en+' costs '+single.price+' Bits. You have '+state.purse.bits+'. Nothing was charged.','Una comida para '+n.name.es+' cuesta '+single.price+' Olas. Tienes '+state.purse.bits+'. No se descontó nada.');
+    const offer=order.ownRation?offered.find(a=>a.id==='meal:with-ration:'+n.id&&a.available):single;
+    if(!offer)return fail('You have no travel ration to eat. Nothing was charged or consumed. You can still confirm a meal just for '+n.name.en+'.','No tienes una ración de viaje para comer. No se descontó ni consumió nada. Puedes confirmar una comida solo para '+n.name.es+'.',single.id);
+    return {offer,message:{en:'A meal for '+n.name.en+' costs '+offer.price+' Bits.'+(order.ownRation?' You will also eat one of your own travel rations.':'')+' Nothing has been charged yet. Confirm the action below to proceed.',
+      es:'Una comida para '+n.name.es+' cuesta '+offer.price+' Olas.'+(order.ownRation?' También comerás una de tus propias raciones de viaje.':'')+' Todavía no se ha descontado nada. Confirma la acción de abajo para continuar.'}};
+  }
+
   function marketRequest(state,offered,text){
     const t=folded(text).replace(/^[*"“¿¡]+|[.!?*"”]+$/gu,'').trim();
     const ordered=/^(?:yes[, ]+|si[, ]+)?(?:i (?:order|ask for|will have|would like)|i'll have|i'd like|order|pido|me pido|ordeno|nos trae|me trae|traiganos|traigame)\s+/u.test(t);
@@ -364,7 +403,7 @@ export function createEngine({ world, scenarios = [] }) {
       return offered.find(a=>a.id==='change:'+itemKey(chosen))||null;
     }
     if(buy&&informationIntent(text))return null;
-    const market=offered.filter(a=>a.kind==='buy');
+    const market=offered.filter(a=>a.kind==='buy'&&a.id.startsWith('buy:'));
     let raw=buy?.[1]||quote?.[1]||'',wear=tail.test(raw);
     raw=raw.replace(tail,'').trim();
     // Eaten at the table or taken away: food and drink ordered or bought to eat here are served, not carried.
@@ -885,6 +924,7 @@ export function createEngine({ world, scenarios = [] }) {
         available: state.purse.bits >= it.price && (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty<LIMITS.stack:state.inventory.length<LIMITS.inventory), reason: state.purse.bits < it.price ? 'purse' : (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty>=LIMITS.stack:state.inventory.length>=LIMITS.inventory)?'inventory_full':null,
         outcome: { text: null, effects: [{ type: 'bits', delta: -it.price, why: 'purchase' }, { type: 'item_add', item: it.id, qty: 1 }] } });
     }
+    companionMealActions(state,add);
     const bed = world.lodgingAt(loc.placeId);
     if (bed && activeRoom(state)?.placeId!==loc.placeId) {
       const clock = clockOf(state), now = clock.time.hour * 60 + clock.time.minute;
@@ -1332,7 +1372,7 @@ export function createEngine({ world, scenarios = [] }) {
   function resolveRoutineStep(state,offered,clause,lastBought=[]){
     const t=routineNorm(clause),family=routineFamily(clause),get=id=>offered.find(a=>a.id===id&&a.available)||null;
     if(!family||unsafeRoutine(clause))return null;
-    if(family==='buy')return marketRequest(state,offered,clause);
+    if(family==='buy'){const meal=resolveCompanionMeal(state,offered,clause);return meal?meal.offer:marketRequest(state,offered,clause);}
     if(family==='consume')return consumeRequest(state,offered,clause,lastBought);
     if(family==='change'){
       if(/^(?:put (?:it|them) on|change into (?:it|them)|wear (?:it|them)|me lo pongo|me la pongo|me los pongo|me las pongo)$/u.test(t)){
@@ -1411,7 +1451,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(!family||!chosen||chosen.marketResult==='unresolved'||chosen.marketResult==='quote'||chosen.available===false)
         return fail(i+1,{en:'This step is unclear or unavailable',es:'Este paso es ambiguo o no está disponible'});
       const final=i===meaningful.length-1;
-      if(chosen.check||!chosen.outcome||!['buy','consume','change','lodging','move','work','rest','wait','look','talk','part'].includes(chosen.kind)||chosen.npc&&!['talk','part'].includes(chosen.kind)||['rest','talk','look'].includes(chosen.kind)&&!final)
+      if(chosen.check||!chosen.outcome||!['buy','consume','change','lodging','move','work','rest','wait','look','talk','part'].includes(chosen.kind)||chosen.npc&&!chosen.mealFor&&!['talk','part'].includes(chosen.kind)||['rest','talk','look'].includes(chosen.kind)&&!final)
         return fail(i+1,{en:'This step needs its own turn or a final position in the sequence',es:'Este paso requiere su propio turno o estar al final de la secuencia'});
       if(chosen.kind==='work'&&chosen.check)return fail(i+1,{en:'Roll this check in a separate turn',es:'Tira esta prueba en un turno separado'});
       const effects=chosen.outcome.effects||[];
@@ -1536,6 +1576,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(appraisalLore)ctx.krystaAppraisal=appraisalLore;
     if(goalCommand)ctx.input={inCharacter:'',outOfCharacter:[action.text],oocOnly:true};
     const oocOnly = action.type === 'free' && ctx.input.oocOnly && !directAppraisal;
+    const mealRequest=!resume&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
       try{ctx.journalRecall=await recallJournal(ctx)}catch{ctx.journalRecall=[]}
@@ -1557,6 +1598,9 @@ export function createEngine({ world, scenarios = [] }) {
       selected=directAppraisal;record.interpretation={affordance:selected.id,intent:inputParts.inCharacter.slice(0,200),check:null,source:'local-appraisal'};
     } else if(directDirector){
       selected=directDirector;record.interpretation={affordance:selected.id,intent:inputParts.inCharacter,check:null,source:'local-world-director'};
+    } else if(mealRequest){
+      selected=mealRequest.offer||{id:'look:meal-order',kind:'look',minutes:0,label:{en:'Meal order',es:'Pedido de comida'},marketResult:'unresolved',outcome:{text:mealRequest.message,effects:[]}};
+      record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-market'};
     } else {
       if (state.status === 'defeated') { selected = offered[0]; }
       else {
@@ -1960,8 +2004,9 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.npc===narrateCtx.conversation.focus.id);
     }
     const appraisalSpeaker=selected?.npc&&narrateCtx.npcs.some(n=>n.id===selected.npc)?selected.npc:null;
-    const told = appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
-    if(!blockedCheck&&!goalMessage&&!appraisalMessage)record.calls.push(told.usage);
+    const mealMessage=oocOnly&&mealRequest?textOf(mealRequest.message,lang):(selected?.mealFor||selected?.id==='look:meal-order')?textOf(branch.text,lang):null;
+    const told = mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
+    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage)record.calls.push(told.usage);
     const nv = validateNarration(told.proposal, narrateCtx);
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
@@ -2061,7 +2106,8 @@ export function createEngine({ world, scenarios = [] }) {
 
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
-    const choices = suggestedActions(open,nv.value.choices,next.history.focus,objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
+    const choices = suggestedActions(open,nv.value.choices,next.history.focus,mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     record.dice = dice.used;
     record.affordance = selected?.id || null;
