@@ -8,6 +8,7 @@ import { validatePersonalPlaces } from './personal-places.mjs';
 import { validateDirector } from './world-director.mjs';
 import { validateObjectives } from './objectives.mjs';
 import { validateContacts } from './contacts.mjs';
+import { validateSocialContinuity } from './social-continuity.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
 
@@ -146,6 +147,7 @@ export function validateState(state, world) {
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateContacts(state,world);
+  validateSocialContinuity(state);
   validateObjectives(state);
   validateDirector(state,world);
   validatePersonalPlaces(state,world);
