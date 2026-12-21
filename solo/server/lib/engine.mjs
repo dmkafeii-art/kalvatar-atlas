@@ -406,7 +406,7 @@ export function createEngine({ world, scenarios = [] }) {
     const takeOnly=!!buy&&/^(?:yes[, ]+)?(?:i (?:take|will take)|i'll take)\b/.test(t);
     // What is really on sale here, closest to what was asked for: an honest answer instead of a dead end.
     const both=a=>['en','es'].map(l=>textOf(a.label,l).replace(/^[^:]+:/u,'')).join(' ');
-    const near=()=>{const q=memoryWords(t),cloth=CLOTHES.some(w=>q.has(w));return offered.filter(a=>a.kind==='buy'&&a.available).map((a,i)=>({a,i,n:(cloth&&a.topics?10:0)+[...memoryWords(both(a))].filter(w=>q.has(w)).length})).filter(x=>x.n).sort((x,y)=>y.n-x.n||x.i-y.i).slice(0,3).map(x=>x.a);};
+    const near=()=>{const q=memoryWords(t),cloth=CLOTHES.some(w=>q.has(w));return offered.filter(a=>a.kind==='buy'&&a.item&&a.available).map((a,i)=>({a,i,n:(cloth&&a.topics?10:0)+[...memoryWords(both(a))].filter(w=>q.has(w)).length})).filter(x=>x.n).sort((x,y)=>y.n-x.n||x.i-y.i).slice(0,3).map(x=>x.a);};
     const cannot=()=>{
       if(takeOnly&&!validQuote)return null;
       const goods=near(),list=l=>goods.map(a=>textOf(a.label,l).replace(/^[^:]+:\s*/u,'')).join(l==='es'?'; ':'; ');
@@ -856,7 +856,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Shopping that the engine did not settle: the narrator gets the real goods and prices, so nobody in the story
   // denies what is on sale, invents a price or explains what the program can do.
   function shopNote(state,text,offered,lang){
-    const goods=prioritizeActions(offered.filter(a=>a.kind==='buy'),{text,lang}).slice(0,4).map(a=>textOf(a.label,lang).replace(/^[^:]+:\s*/u,''));
+    const goods=prioritizeActions(offered.filter(a=>a.kind==='buy'&&a.item),{text,lang}).slice(0,4).map(a=>textOf(a.label,lang).replace(/^[^:]+:\s*/u,''));
     if(!goods.length)return null;
     return {bought:false,onSale:goods,note:'Nothing was bought in this turn. If it fits, somebody in the scene names what is really on sale and its price. Keep it in the story: no controls, menus or what you can process.'};
   }
