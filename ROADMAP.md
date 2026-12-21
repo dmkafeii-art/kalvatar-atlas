@@ -252,4 +252,4 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 - **Implemented — Nova (19 Dec):** v46 allows paid-room sleep with registered guests and exact dawn skip. Short rest does not grant full recovery; no extra payment. Bilingual local tests pass, full CI pending; no canon or budget changes.
 
-- **In progress — Nova (20 Dec):** Living Origins: broader bilingual life-path choices, personal memory hooks, save-local opportunities and conservative repeated-request guidance. No canon, secrets, budget or stat balance changes.
+- **Implemented — Nova (20 Dec):** Living Origins adds 39 bilingual life-path choices and potential personal connection prompts; RPG stores validated choices, offers grounded opportunities and a conservative repeat-request signal. 3,840 bilingual combinations and targeted local regressions pass. Full CI and deployment pending. No canon, secrets, budget or stat balance changes.
