@@ -319,6 +319,7 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 #game .pane-heading p{font:13px/1.45 Arial,sans-serif;margin:6px 0 0}
 #game .game-pane:not(#gameStoryPane,#gameJournalPane){padding:clamp(14px,3vw,26px);border-radius:11px}
 #game .actions-pane{max-width:900px;margin:auto}
+#game #actionsSelection{position:sticky;top:calc(var(--nav-height) + 8px);z-index:12;box-shadow:0 4px 14px #06161b80}
 .action-filter{background:#0e292e;border:1px solid #5f7a6d85;border-radius:10px;padding:12px;display:grid;gap:7px;margin-bottom:14px}
 .action-filter label,.inventory-search label{font:600 13px/1.4 Arial,sans-serif;color:#dfd7be;margin:0}
 .action-filter-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
@@ -371,6 +372,8 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
  .game-nav button{flex-direction:column;gap:2px;font:600 10.5px/1.25 Arial,sans-serif;min-height:51px;padding:5px 2px;white-space:normal;overflow-wrap:anywhere}
  .game-nav .nav-glyph{font-size:20px}.game-nav button.needs-roll::after{position:absolute;top:8px;margin-inline-start:24px}
  #game{padding-bottom:calc(var(--nav-height) + 12px)}
+ #game[data-pane="actions"]:has(#actionsSelection:not([hidden])){padding-bottom:calc(var(--nav-height) + 168px)}
+ #game #actionsSelection{position:fixed;top:auto;bottom:var(--nav-height);inset-inline:8px;margin:0 0 6px;z-index:29;max-height:35dvh;overflow:auto}
  #game[data-pane="story"]{padding-bottom:calc(var(--nav-height) + var(--reply-height) + 18px)}
  #game .game-pane,#game .game-pane [id]{scroll-margin-top:10px;scroll-margin-bottom:calc(var(--nav-height) + 16px)}
  #game[data-pane="story"] .game-pane [id]{scroll-margin-bottom:calc(var(--nav-height) + var(--reply-height) + 12px)}
