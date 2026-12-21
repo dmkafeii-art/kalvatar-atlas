@@ -33,3 +33,11 @@ assert.equal(catalogPage(entries,'region maritima',0,'es').total,15);
 assert.equal(catalogPage(entries,'puerto 14',0,'es').items[0].id,'14');
 assert.equal(catalogPage(entries,'nothing matches',0,'en').total,0);
 console.log('7 catalog pagination and bilingual search checks passed');
+
+const {livingProfile,originActions}=globalThis.KalvatarOrigins;
+assert.equal(Object.keys(r.lifePath).length,7);
+assert.equal(livingProfile(r.lifePath,'en').ties.length,3);
+assert.equal(livingProfile(r.lifePath,'es').ties[0].kind,'friend');
+assert.equal(livingProfile({...r.lifePath,mentor:'self'},'en').ties.length,2);
+assert.deepEqual(originActions(r.lifePath,'hunter',[{id:'lodge:board',available:true},{id:'work:hour',available:false}]).map(a=>a.id),['lodge:board']);
+console.log('Living origins hooks and grounded action filters passed');
