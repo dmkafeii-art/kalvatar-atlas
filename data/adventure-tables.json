@@ -17126,6 +17126,62 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "There’s a cask in the third cellar with no name on it. Everything down there has a name but that one. I asked her whose it was, and she talked to me about the harvest for an hour.",
+      "es": "En la tercera bodega hay un tonel sin nombre. Allá abajo todo tiene nombre menos ese. Le pregunté de quién era y me habló una hora de la cosecha."
+     },
+     "teller": {
+      "en": "a Tallis cellarman",
+      "es": "un bodeguero de los Tallis"
+     },
+     "entry": "kiera-tallis",
+     "category": "folk",
+     "ref": "kiera-tallis#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I saw Kiera Tallis of Sunhold go into a Goldwind coffee-house by the kitchen door, with her collar up. I’d know those fingers anywhere.",
+      "es": "Vi a Kiera Tallis, la de Bastión del Sol, entrar a una casa de café de Ventoro por la puerta de la cocina, con el cuello del abrigo subido. Esos dedos los reconozco donde sea."
+     },
+     "teller": {
+      "en": "a Goldwind coffee-house waiter",
+      "es": "un mesero de una casa de café de Ventoro"
+     },
+     "entry": "kiera-tallis",
+     "category": "folk",
+     "ref": "kiera-tallis#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Her brother Joss carries the tray at every tasting, and she won’t let anyone else touch it. Not a footman, not a steward. I took it for manners.",
+      "es": "Su hermano Joss lleva la bandeja en todas las catas, y ella no deja que nadie más la toque. Ni un lacayo, ni un mayordomo. Yo pensaba que eran modales."
+     },
+     "teller": {
+      "en": "a steward of the Spire Floor",
+      "es": "un mayordomo del Piso de la Aguja"
+     },
+     "entry": "kiera-tallis",
+     "category": "folk",
+     "ref": "kiera-tallis#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She told my father his wine was vinegar, his hat was a mistake and his son was in love with the baker. My father has changed his wine.",
+      "es": "Le dijo a mi padre que su vino era vinagre, que su sombrero era un error y que su hijo estaba enamorado de la panadera. Mi padre ya cambió de vino."
+     },
+     "teller": {
+      "en": "a Sunhold baker’s husband",
+      "es": "el marido de una panadera de Bastión del Sol"
+     },
+     "entry": "kiera-tallis",
+     "category": "folk",
+     "ref": "kiera-tallis#/sections/5/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Tana Sukuun has sold a Dreadmaw to the Heartland. The buyer is a Vol Kaern agent, and the saurian is named after the Vol Kaern tower.",
       "es": "Tana Sukuun le vendió una Mandíbula Terrible al Corazón. El comprador es un agente de los Vol Kaern, y el saurio lleva el nombre de la torre de los Vol Kaern."
      },
@@ -27823,7 +27879,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 363,
+   "rumors": 367,
    "hooks": 140,
    "sea": 1,
    "contracts": 5,

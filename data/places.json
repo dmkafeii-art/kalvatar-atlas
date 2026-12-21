@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 100
+   "linkedFrom": 101
   },
   {
    "id": "hunters-citadel",
@@ -1847,7 +1847,7 @@
    },
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 6
+   "linkedFrom": 7
   },
   {
    "id": "xathnatraz",
@@ -3410,7 +3410,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 9
+   "linkedFrom": 10
   },
   {
    "id": "the-skystair",
@@ -5274,7 +5274,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": false,
-    "linkedFrom": 6,
+    "linkedFrom": 7,
     "legs": 2
    },
    {
@@ -5502,7 +5502,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 100,
+    "linkedFrom": 101,
     "legs": 8
    }
   ]

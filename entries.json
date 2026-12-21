@@ -76248,5 +76248,130 @@
    "quote": "I’ve spent too long watching ships leave from the wrong side of the dock.",
    "by": "Nell Brackwater, at the Sentinel Docks"
   }
+ },
+ {
+  "id": "kiera-tallis",
+  "title": "Kiera Tallis",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The tongue of the Tallis vintners",
+  "summary": "Taster and bargainer for the Tallis vintners of Sunhold, who can tell a bank what its wine is worth and a lord how his dinner went in the same breath. She wants one harvest to leave the harbor with her family’s name on the outside of the bottle, and until it does she intends to be charming.",
+  "facts": [
+   [
+    "People",
+    "Human"
+   ],
+   [
+    "Age",
+    "31"
+   ],
+   [
+    "Home",
+    "Sunhold"
+   ],
+   [
+    "Family",
+    "The Tallis vintners, sworn to House Goldspire"
+   ],
+   [
+    "Trade",
+    "Taster and bargainer"
+   ],
+   [
+    "Wants",
+    "A harvest under the Tallis name"
+   ],
+   [
+    "Appearance",
+    "Black curls, sun-browned skin, grape-stained fingers"
+   ]
+  ],
+  "related": [
+   "sunhold",
+   "horace-goldspire",
+   "celestine-goldspire",
+   "spire-floor",
+   "goldwind",
+   "cael-the-vintner",
+   "terrace-ducks"
+  ],
+  "epigraph": {
+   "quote": "I have been thrown out of a great many dining rooms, and never once with wine still in the cup.",
+   "by": "Kiera Tallis, at a Sunhold tasting"
+  },
+  "source": "Kafeii · character canon",
+  "aliases": [
+   "Tallis vintners"
+  ],
+  "dossier": {
+   "format": "character-v1",
+   "status": "expanded"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "sections": [
+   {
+    "title": "What a bottle is worth",
+    "paragraphs": [
+     "Kiera Tallis has ruined more dinners in the Heartland than bad fish.",
+     "The Goldwind banks judge Sunhold’s wine by taste, and the price of a year’s work can hang on what a banker had for lunch. The Tallises learned long ago to send somebody who could judge the banker back, and that is Kiera. She sits down across from the buyer, lets him drink first, and watches him do it. Then she drinks, sets the cup on the table, and tells him what he has just had, what it is worth and, if he tried to look unimpressed, how long he has been practicing.",
+     "She is as hard on her own casks. One thin year a merchant came from Silverport for forty casks of Tallis red, and before he had his coat off she had told him it would be vinegar by midwinter. He went home with nothing. He has bought from nobody else since."
+    ]
+   },
+   {
+    "title": "Harvest by lantern",
+    "paragraphs": [
+     "At home nobody is impressed. The Tallises cut their grapes by lantern, in the cold before dawn, and Kiera cuts them beside the pickers, with her curls tied up in whatever was nearest and her fingers stained to the second knuckle. When the terrace ducks come down at sunrise she stops to watch them go by. She says she is resting her back.",
+     "Her grandmother, Benna Tallis, rules the vines, and has never told her that a wine of hers was good. The most she has ever said is “It goes down.” Kiera keeps count. It has happened four times.",
+     "In the cellars she gives the casks names. The ones that turn out well are called after her aunts. The ones that disappoint her are called after old lovers, and that is how she introduces them to visitors."
+    ]
+   },
+   {
+    "title": "The name on the cork",
+    "paragraphs": [
+     "The Tallises are bannermen of House Goldspire, and their wine goes to market under the house’s seal. The gold spire goes on the outside of the bottle, where the whole table can see it. The name Tallis is burned into the cork, where nobody reads it until the wine is already open.",
+     "Kiera wants one harvest to leave the harbor with the name on the outside. On the highest terrace there are twelve rows the family gave up for lost, because the sea wind comes over the wall and tears the blossom off them. She has tended them for six years, on her days off. So far they have given her eleven bottles. She opened one, and will not say how it was."
+    ]
+   },
+   {
+    "title": "What the Heartland is sorry for",
+    "paragraphs": [
+     "In the Heartland an apology is a great vintage opened in front of witnesses, and a good part of the Heartland buys the bottle from Kiera. She asks every one of them what they did, because a forgotten birthday and a broken betrothal do not call for the same year. So she has heard nearly all of it: the debts, the duels, the wrong brother.",
+     "She is capable of telling a lord that his hat is a mistake and a groom that the bride is getting bored. But ask her who took last week’s bottle, and she will ask you how the crossing was."
+    ]
+   },
+   {
+    "title": "Personality",
+    "paragraphs": [
+     "Kiera looks at people the way she looks at a cup: slowly, against the light, and without pretending to look at anything else.",
+     "She says what she thinks, to a lord or to a picker, and she is nearly always laughing when she does. She goes on being invited because she never uses it to humble anyone: she will tell you the truth to your face, and defend you behind your back."
+    ],
+    "list": [
+     "**Voice:** low, amused and unhurried; it drops lower still when she is about to say something terrible.",
+     "**At the table:** “You first. I like to watch somebody change their mind.”",
+     "**Humor:** constant. She flirts the way other people say good morning, and it promises about as much.",
+     "**Never:** flatters a wine that has not earned it, or says who an apology was for.",
+     "**Wins her respect:** anyone who answers her back, and anyone who washes their own cup.",
+     "**Loses it:** anyone who agrees with her twice in a row.",
+     "**When something hurts:** she starts talking about the harvest.",
+     "**With the few she loves:** she fills their cup before her own, and does not say a word about the hat."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“There’s a cask in the third cellar with no name on it. Everything down there has a name but that one. I asked her whose it was, and she talked to me about the harvest for an hour.” (a Tallis cellarman)",
+     "“I saw Kiera Tallis of Sunhold go into a Goldwind coffee-house by the kitchen door, with her collar up. I’d know those fingers anywhere.” (a Goldwind coffee-house waiter)",
+     "“Her brother Joss carries the tray at every tasting, and she won’t let anyone else touch it. Not a footman, not a steward. I took it for manners.” (a steward of the Spire Floor)",
+     "“She told my father his wine was vinegar, his hat was a mistake and his son was in love with the baker. My father has changed his wine.” (a Sunhold baker’s husband)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlRoZSBwYWxhdGUuKiogVHdvIHdpbnRlcnMgYWdvIGEgZmV2ZXIgdG9vayBLaWVyYVx1MjAxOXMgdGFzdGUgYW5kIG5lYXJseSBhbGwgaGVyIHNlbnNlIG9mIHNtZWxsLCBhbmQgdGhleSBoYXZlIG5vdCBjb21lIGJhY2suIFRoZSBiZXN0IHRhc3RlciBpbiBTdW5ob2xkIGhhcyBub3QgdGFzdGVkIGEgd2luZSBzaW5jZS4gU2hlIGdvZXMgYnkgdGhlIGNvbG9yLCBieSB0aGUgd2F5IHRoZSB3aW5lIGNsaW5ncyB0byB0aGUgY3VwLCBieSBtZW1vcnksIGFuZCBhYm92ZSBhbGwgYnkgdGhlIGZhY2Ugb2Ygd2hvZXZlciBpcyBzaXR0aW5nIGFjcm9zcyBmcm9tIGhlci4gVGhhdCBpcyB3aHkgc2hlIGFsd2F5cyBsZXRzIHRoZSBvdGhlciBwZXJzb24gZHJpbmsgZmlyc3QuIiwgIioqVGhlIHRyYXkuKiogVGhlIHBhbGF0ZSBiZWxvbmdzIHRvIGhlciBicm90aGVyIEpvc3Mgbm93LiBJZiB0aGUgd2luZSBpcyBzb3VuZCBoZSBzZXRzIGhlciBjdXAgZG93biBieSBoZXIgcmlnaHQgaGFuZCwgYW5kIGlmIGl0IGlzIG5vdCwgYnkgaGVyIGxlZnQuIElmIGl0IGlzIGV4dHJhb3JkaW5hcnkgaGUgc3RhbmRzIHRoZXJlIGEgbW9tZW50IGxvbmdlciBiZWZvcmUgaGUgc3RlcHMgYmFjay4gTm9ib2R5IGVsc2Uga25vd3M6IG5vdCB0aGUgcGlja2Vycywgbm90IHRoZSBHb2xkc3BpcmVzLCBhbmQgbm90IEJlbm5hLiIsICIqKlRoZSBlbGV2ZW4gYm90dGxlcy4qKiBUaGUgb25lIHNoZSBvcGVuZWQgZnJvbSB0aGUgdHdlbHZlIHJvd3MgdGFzdGVkIG9mIG5vdGhpbmcgYXQgYWxsLiBTaGUgc2F0IHdpdGggaXQgdW50aWwgaXQgd2FzIGVtcHR5LiBKb3NzIHNheXMgaXQgaXMgdGhlIGJlc3Qgd2luZSB0aGUgZmFtaWx5IGhhcyBldmVyIG1hZGUuIE1vc3QgZGF5cywgc2hlIGJlbGlldmVzIGhpbS4iLCAiKipUaGUgY29mZmVlLioqIFNoZSBsaWtlcyBpdCBiZWNhdXNlIGl0IGlzIHRoZSBvbmx5IHRoaW5nIGJpdHRlciBlbm91Z2ggZm9yIGhlciB0byBmZWVsLiIsICIqKldoYXQgc2hlIHN0YW5kcyB0byBsb3NlLioqIElmIHRoZSBFeGNoYW5nZSBmaW5kcyBvdXQsIGV2ZXJ5IHByaWNlIHNoZSBoYXMgYWdyZWVkIGluIHR3byB5ZWFycyBpcyBvcGVuIHRvIHF1ZXN0aW9uLCBhbmQgdGhlIFRhbGxpc2VzIGFuc3dlciBmb3IgYWxsIG9mIHRoZW0uIENlbGVzdGluZSBHb2xkc3BpcmUsIHdobyBub3RpY2VzIG51bWJlcnMsIGhhcyBub3RpY2VkIHRoYXQgS2llcmEgdXNlZCB0byBiZSB3cm9uZyBub3cgYW5kIHRoZW4sIGFuZCB0aGF0IGZvciB0d28geWVhcnMgc2hlIGhhcyBub3QgYmVlbi4iLCAiKipUaGUgY2FzayB3aXRoIG5vIG5hbWUuKiogSXQgaXMgZm9yIHNvbWVib2R5IHdobyBsZWZ0IHdpdGhvdXQgc2F5aW5nIGdvb2RieWUuIFdobyB0aGF0IHdhcyBpcyBmb3IgZWFjaCB0YWJsZSB0byBkZWNpZGUuIiwgIioqSG9vazogdGhlIGVtcHR5IHRyYXkuKiogSm9zcyBicmVha3MgYSBsZWcgdGhlIGRheSBiZWZvcmUgYSBncmVhdCB0YXN0aW5nIGluIEdvbGR3aW5kLiBCeSBuaWdodGZhbGwgS2llcmEgbmVlZHMgc29tZWJvZHkgd2l0aCBhIGdvb2QgcGFsYXRlLCBzdGVhZHkgaGFuZHMgYW5kIGEgY2xvc2VkIG1vdXRoLiIsICIqKkhvb2s6IHRoZSBlYXJseSBhcG9sb2d5LioqIEEgY2xpZW50IG9yZGVycyB0aHJlZSBhcG9sb2d5IGJvdHRsZXMgYW5kLCB3aGVuIHNoZSBhc2tzIHdoYXQgaGUgZGlkLCB0ZWxscyBoZXIgbm90aGluZyB5ZXQuIEtpZXJhIGRvZXMgbm90IGJyZWFrIGEgY2xpZW50XHUyMDE5cyBjb25maWRlbmNlLiBTaGUgaGFzIG5vdCBzbGVwdCB3ZWxsIHNpbmNlLCBlaXRoZXIuIl19"
+   }
+  ]
  }
 ]

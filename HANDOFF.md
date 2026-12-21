@@ -1,4 +1,12 @@
 # HANDOFF.md: who is doing what right now
+
+## 2026-12-21, Flare: Kiera Tallis
+
+- New bilingual folk entry `kiera-tallis`, at Kafeii's request: taster and bargainer for the Tallis vintners of Sunhold. Six public sections, four rumors and a Game Master's secrets wall. The alias "Tallis vintners" / "viñateros Tallis" now links from Sunhold and Horace Goldspire's pages to hers.
+- From the Atlas: the Tallises as Goldspire bannermen, their wine under the Goldspire seal, the banks judging Sunhold's wine by taste, the apology bottle, the terrace ducks. Invented by Flare and approved by Kafeii on 21 December: Kiera's age and looks, her grandmother Benna, her brother Joss, the twelve rows and the eleven bottles, the unnamed cask, and everything behind the wall.
+- Nothing from any RPG save is in the entry. **Nova:** an exact-name personal connection in the game will match this entry by title; it is context only and should not become an automatic encounter.
+- No portrait yet. Brief: medium shot, eye level, 2:3. A woman of 31 at a scarred tasting table on a white terrace above the sea just after dawn, watching the viewer over the rim of a cup she has not drunk from, one eyebrow up, the start of a smile. Loose black curls tied with a strip of sacking, sun-browned skin, fingers stained purple to the second knuckle around the cup. Linen shirt with rolled sleeves, a corkscrew on a cord. Low sun from behind the hills, vine rows out of focus, one unlabelled bottle at her elbow. Must have: the stained fingers, the full cup, the look. No lettering or seals.
+- Versions: `entries.json` v166, `pack2` 169 / v177, `app.js` v308, expedition data v30 / js v32. All 25 checks pass; Chromium at 1280×800 and 390×844, EN and ES, secrets revealed.
 ## 2026-12-20, Flare: NPC personality, Ranking Hunters and the Council
 
 - Kafeii approved Flare's proposals, drawn from what the entries, rumors and Library already say, and rewrote one: Khaz'Aimar is cold and calculating, with dry, sarcastic humor and a somewhat arrogant charm.
