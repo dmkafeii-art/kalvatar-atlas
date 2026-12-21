@@ -13,6 +13,7 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 
 | Date | File | Where | Note |
 | --- | --- | --- | --- |
+| 2026-12-21 | `assets/folk/araye-moss-fae-approved-v1-{480,960,1536}.webp` | Araye Moss, main portrait | Owner-approved star-skinned Fae, apparent age fourteen, levitating cross-legged with independent storytelling shadow. Uncropped native full image 1086 × 1448; the incompatible old art remains unlisted. |
 | 2026-12-19 | `assets/folk/nell-brackwater-{apple,mooring,hazel-gaze}-approved-v1-{480,960,1536}.webp` | Nell Brackwater, gallery | Three approved standalone images; 480 and 960 responsive widths, uncropped 1086 × 1448 native full images. |
 | 2026-12-19 | `assets/folk/seraphine-vasseur-*-approved-v1-{480,960,1536}.webp` | Seraphine Vasseur, portrait and three curated gallery scenes | Kafeii-approved standalone half-elf art; four repetitive alternatives are now unlisted but kept as reusable assets. Full variants retain native 1086 × 1448 or 1199 × 1312 dimensions. No crop, regeneration or upscaling. |
 | 2026-12-18 | `assets/folk/nell-brackwater-portrait-approved-v1-{480,960,1536}.webp` | Nell Brackwater, main portrait | Kafeii-approved portrait; 480 and 960 responsive widths; full native 1086 × 1448, without cropping or upscaling. |

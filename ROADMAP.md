@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (21 Dec):** Kafeii identified Araye Moss's current illustration as the wrong subject. Prepare a corrected Fae portrait (star-like skin, platinum-white hair, visibly levitating), preserve his shadow-theater lore, and await owner approval before replacing the public art. Both language entries will receive the owner-confirmed appearance.
+- **Done (source) — Nova (21 Dec):** owner-approved canonical Araye Moss portrait: young-appearing fae with star-black skin, platinum-white hair, cross-legged levitation and independent shadow. EN/ES entry, responsive art, and share previews updated; CI and live verification pending.
 
 - **Done (source) — Nova (21 Dec):** owner-requested Campaigns custom-domain cutover. Static Atlas, portal and README use `campaigns.kalvatar.com`; hosted packaging keeps same-origin nav. DNS/TLS active and anonymous hall verified. Seven route assertions and fixture package check passed. Pages deployment and owner sign-in verification pending.
 

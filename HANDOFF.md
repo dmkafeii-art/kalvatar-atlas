@@ -1,9 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
-## 2026-12-21, Nova: Araye Moss art correction (draft)
+## 2026-12-21, Nova: Araye Moss official Fae portrait
 
-- Kafeii directly confirmed Araye Moss is male Fae, has skin like stars, platinum-white hair, and is always floating. The current `araye-moss-shadow-theater-v1` image shows an ordinary human, inconsistent with the owner-confirmed design. Current EN/ES entries mention shadow-theater and nighttime but omit these appearance traits.
-- A new standalone vertical full-body draft depicts the star-skinned, white-haired Fae levitating over a ship's deck during shadow-theater, retaining the existing nocturnal setting. Existing artwork has not been removed or reassigned. Awaiting Kafeii's approval of the new portrait before public asset upload, bilingual appearance facts/text, registry, cache and share-preview changes.
+- Owner approved the final illustration: Araye appears about fourteen (actual age unspecified), with dark star-like skin, platinum-white hair, a distant fae demeanor, and cross-legged levitation while his shadow tells the tale independently. Replaced the incompatible human depiction with the approved vertical portrait. Old artwork is unlisted, not deleted or reassigned.
+- Added owner-confirmed appearance in EN/ES; reconciled the existing hammock detail with constant levitation by placing him over his hammock. No other character or campaign changes. Three uncropped responsive WebPs (480 × 640, 960 × 1280, native 1086 × 1448); srcset, bilingual captions and share previews; entries data v169/172, app v311 and pack2 v180. Targeted validation and full CI before merge.
 
 ## 2026-12-21, Nova: Campaigns custom-domain cutover
 

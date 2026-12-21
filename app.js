@@ -893,7 +893,7 @@ const entryIllustrations = {
  "nameless-god": ["scenes", "A hermit keeps the silent hour with a prisoner beside the faceless image of the Nameless God.", "Un ermitaño comparte la hora de silencio con una prisionera junto a la imagen sin rostro del Dios Sin Nombre.", "nameless-god-silent-hour-v1", {width:1086,height:1448}],
  "coats-and-ranks-of-the-armada": ["powers", "A Grey Coat receives a blue coat at an Armada muster in Goldwind harbor.", "Un Recluta de Abrigo Gris recibe su abrigo azul durante una revista de la Armada en el puerto de Ventoro.", "armada-coats-ranks-muster-v1", {height:864}],
  "kaida-dragonfire": ["folk", "Kaida Dragonfire commands the pursuit of an Imperial ship as black fire burns across the wet rail.", "Kaida Dragonfire dirige la persecución de una nave imperial mientras su fuego negro arde sobre la baranda mojada.", "kaida-dragonfire-chase-v1", {height:864}],
- "araye-moss": ["folk", "Araye Moss makes ships, monsters, and kings walk across a sailcloth in a midnight shadow tale.", "Araye Moss hace caminar barcos, monstruos y reyes por una lona con su teatro de sombras a medianoche.", "araye-moss-shadow-theater-v1", {height:864}],
+ "araye-moss": ["folk", "Araye Moss floats cross-legged above the deck while his shadow stands and tells a midnight tale across the sailcloth.", "Araye Moss flota con las piernas cruzadas sobre la cubierta, mientras su sombra cuenta de pie una historia de medianoche sobre la lona.", "araye-moss-fae-approved-v1", {width:1086,height:1448}],
  "maela-the-mender": ["scenes", "A healer offers tea after an all-night watch in a hospice of Maela.", "Una sanadora ofrece té tras pasar la noche velando en un hospicio de Maela.", "maela-hospice-watch-v1", {height:864}],
  "returned-crown-and-the-tollmen": ["scenes", "Northern gentry of the Returned Crown pass their pamphlets around a parlor table.", "Los nobles norteños de la Corona Retornada se pasan sus panfletos en una reunión de salón.", "returned-crown-pamphlets-v1", {height:864}],
  "naxithe-the-dream-eater": ["scenes", "Three neighbors wake from the same nightmare beneath the weeping eye of Naxithe.", "Tres vecinos despiertan de la misma pesadilla bajo el ojo lloroso de Naxithe.", "naxithe-shared-nightmare-v1", {width:1086,height:1448}],
@@ -1336,7 +1336,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=168'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=169'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  let tableTwelve=null;
  if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{
