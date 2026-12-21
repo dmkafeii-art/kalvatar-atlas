@@ -17,12 +17,15 @@ export const STYLES = Object.freeze(['clothes', 'dress', 'suit']);
 export function buildGoods(priceList) {
   const rows = priceList.filter(r => r.section.en === 'Clothing'), goods = new Map();
   const turning = rows.find(r => /^clothes fit for the turning/i.test(r.item.en) && r.bits.length === 1), boots = rows.find(r => /^good boots/i.test(r.item.en) && r.bits.length === 2);
-  const add = (id, name, price, row, extra) => { if (Number.isSafeInteger(price) && price > 0) goods.set('goods:' + id, Object.freeze({ id: 'goods:' + id, name, price, row: row.id, ref: row.ref, ...extra })); };
+  const add = (id, name, price, row, extra) => { if (Number.isSafeInteger(price) && price > 0) goods.set('goods:' + id, Object.freeze({ id: 'goods:' + id, key: 'goods:' + id, name, price, row: row.id, ref: row.ref, ...extra })); };
+  // "Clothes fit for the Turning" at its published start and "Good boots" of proof make are the rows themselves.
+  const asRow = id => { const g = goods.get('goods:' + id); if (g) goods.set(g.id, Object.freeze({ ...g, key: g.row })); };
   if (turning) for (const t of TIERS) for (const style of STYLES) add(style + '-' + t.key, t[style], t.bits(turning.bits[0]), turning, { style, tier: t.key, high: Boolean(t.high), outfit: true });
   if (boots) {
     add('boots-harbor', pair('Harbor-make boots', 'Botas de hechura de puerto'), boots.bits[0][0], boots, { style: 'boots', tier: 'harbor' });
     add('boots-good', pair('Good boots, proof make', 'Botas buenas, hechura probada'), boots.bits[1][0], boots, { style: 'boots', tier: 'good' });
   }
+  asRow('clothes-fine'); asRow('boots-good');
   return goods;
 }
 export const isOutfitKey = id => /^goods:(?:clothes|dress|suit)-/.test(id || '');
@@ -39,7 +42,7 @@ const QUALITY = [
   ['salon', /\b(?:salon|luxur\w*|lujos?|lujos[oa]s?|finest|best|most expensive|mejor(?:es)?|mas car[oa]s?|exquisit\w*|high[- ]?(?:class|end|fashion)|alta (?:costura|clase|sociedad))\b/u],
   ['formal', /\b(?:formal|ball|gala|baile|evening|fiesta|ceremon\w*|party)\b/u],
   ['fitted', /\b(?:cut to measure|made to measure|tailored|fitted|bespoke|a (?:la|mi|su) medida|entallad\w*|bien cortad\w*)\b/u],
-  ['fine', /\b(?:fine|elegan\w*|fancy|pretty|beautiful|silk\w*|velvet|lace|brocade|embroidered|fin[oa]s?|bonit\w*|hermos\w*|lind[oa]s?|sedas?|terciopelo|encajes?|brocados?|bordad\w*|turning|vuelta)\b/u],
+  ['fine', /\b(?:fine|elegan\w*|fancy|pretty|beautiful|silk\w*|velvet|lace|brocade|embroidered|fin[oa]s?|bonit\w*|hermos\w*|lind[oa]s?|sedas?|terciopelo|encajes?|brocados?|bordad\w*|turning|vuelta|de vestir|dressy|smart)\b/u],
   ['good', /\b(?:good|decent|nice|practical|comfortable|comfy|sturdy|durable|lasting|everyday|travel\w*|buen[oa]s?|decentes?|practic\w*|comod\w*|resistentes?|durader\w*|diario|viaje|proof)\b/u],
   ['plain', /\b(?:plain|simple|cheap\w*|humble|harbor|harbour|working|work|sencill\w*|barat\w*|humildes?|puerto|trabajo)\b/u],
 ];

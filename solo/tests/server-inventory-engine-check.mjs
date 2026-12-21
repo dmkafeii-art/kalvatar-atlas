@@ -236,3 +236,67 @@ for(const language of ['en','es']){
  const invalid=structuredClone(state);invalid.character.advanced.trained=['athletics','athletics'];assert.throws(()=>validateState(invalid,W),/advanced/);
 }
 console.log('Advanced sheet: original ability scores, derived proficiency, exact d20 totals, health resizing without healing, legacy guard and unchanged existing possessions/history passed.');
+
+// P0 Sovereign Harbor: valid Atlas-priced everyday and elegant clothes must not
+// vanish from the market merely because the source price is a range.
+{
+ const {registerPerson}=await import('../server/lib/continuity.mjs');
+ const local=structuredClone(projection);
+ local.places[0].port='great';
+ const rows=[
+  ['Working clothes in oat-and-blue (shirt, trousers, jerkin)','Ropa de trabajo de avena y azul (camisa, pantalón, jubón)',[[5,5]]],
+  ['An oilskin coat','Un abrigo de lona encerada',[[30,30]]],
+  ['Good boots','Botas buenas',[[10,10],[100,100]]],
+  ['Clothes fit for the Turning','Ropa digna de la Vuelta',[[200,1500]]],
+  ['A reefpurple sash','Una banda de púrpura de arrecife',[[5000,5000]]],
+  ['A kin-knit sweater','Un suéter de tejido de la familia',[]]
+ ];
+ for(const [i,[en,es,bits]] of rows.entries())local.economy.priceList.push({id:'pl-6-'+i,section:pair('Clothing','Ropa'),item:pair(en,es),price:pair('Atlas price'),bits,ref:'price-list#/sections/6/table/rows/'+i});
+ const world=createWorld(local),engine=createEngine({world});
+ assert.deepEqual(world.marketAt('goldwind').map(x=>[x.id,x.price]),[['pl-6-0',5],['pl-6-1',30],['pl-6-2',100],['pl-6-3',200]]);
+ const noCalls={id:'no-calls',interpret(){throw Error('unexpected interpretation')},narrate(){throw Error('unexpected narration')}};
+ for(const language of ['en','es']){
+  const en=language==='en';
+  let state=engine.createState({characterInput,startId:'goldwind',language,origin:{},epoch:epochAt(new Date('2026-12-19T15:00:00Z'))});
+  state.location.siteId='sovereign-harbor';state.purse.bits=1000;
+  const person=registerPerson(state,{name:'Didi',role:pair('Guide','Guía'),placeId:'goldwind',siteId:'sovereign-harbor',turn:0,limit:30,status:'companion'});
+  state.party.companions=[person.id];state.history.focus=person.id;
+  const run=(state,text,n=noCalls)=>engine.playTurn({state,action:typeof text==='string'?{type:'free',text}:text,narrator:n,dice:diceRoller([10])});
+  const buy=engine.affordances(state).find(a=>a.id==='buy:pl-6-3');assert(buy?.available);
+  const ctx=engine.contextFor(state,{type:'free',text:en?'Didi, can we find fine clothes?':'Didi, ¿dónde compramos ropa elegante?'},engine.affordances(state),[]);
+  assert(ctx.clothingMarket.some(a=>a.id==='buy:pl-6-3'));
+  const browse=await run(state,en?'Didi, let us find a tailor and buy a black shirt with trousers.':'Didi, vamos a buscar un sastre para comprar una camisa negra con pantalones.');
+  assert.equal(browse.response.delta.bits,0);assert.equal(browse.response.delta.minutes,0);assert.deepEqual(browse.state.party,state.party);
+  assert(browse.response.choices.some(a=>a.id.startsWith('buy:pl-6-')));
+  const descriptive=await run(state,en?'I buy a black tailored outfit':'Compro un conjunto negro elegante');
+  assert.equal(descriptive.response.delta.bits,0); assert.equal(descriptive.state.history.purchaseOffer.items[0].id,'pl-6-3');
+  assert(descriptive.response.choices.some(a=>a.id.startsWith('buy:confirm:')));
+  const ooc=await run(state,en?'(DM, I want to buy fine clothes.)':'(DM, quiero comprar ropa elegante.)');
+  assert.equal(ooc.response.delta.bits,0);assert(ooc.response.choices.some(a=>a.id.startsWith('buy:pl-6-')));
+  let result=await run(state,en?'I buy fine clothes':'Compro ropa elegante');
+  assert.equal(result.response.delta.bits,0);assert.equal(result.state.history.purchaseOffer.items[0].price,200);
+  const confirm=result.response.choices.find(a=>a.id.startsWith('buy:confirm:'));assert(confirm);
+  assert(engine.isLocalMarket(result.state,{type:'choice',choiceId:confirm.id}));
+  const accepted=await run(result.state,en?"I'll take it":'Me lo llevo');
+  assert.equal(accepted.response.delta.bits,-200);assert.equal(accepted.state.inventory.find(x=>x.itemId==='pl-6-3').qty,1);
+  assert.deepEqual(accepted.state.party,state.party);assert.equal(accepted.record.calls.length,0);
+  assert(!accepted.state.history.purchaseOffer);assert(!engine.isLocalMarket(accepted.state,{type:'choice',choiceId:confirm.id}));
+  await assert.rejects(run(accepted.state,{type:'choice',choiceId:confirm.id}),/not available/);
+  const clicked=await run(result.state,{type:'choice',choiceId:confirm.id});
+  assert.equal(clicked.state.purse.bits,800);assert.equal(clicked.state.inventory.find(x=>x.itemId==='pl-6-3').qty,1);
+  const change=engine.affordances(accepted.state).find(a=>a.id==='change:pl-6-3');assert(change?.available);
+  const poor=structuredClone(state);poor.purse.bits=10;
+  const poorQuote=await run(poor,en?'How much are fine clothes?':'¿Cuánto cuesta la ropa elegante?');
+  assert(!poorQuote.response.choices.some(a=>a.id.startsWith('buy:confirm:')));
+  const denied=await run(poorQuote.state,en?"I'll take it":'Me lo llevo');
+  assert.equal(denied.response.delta.bits,0);assert.deepEqual(denied.state.inventory,poor.inventory);
+  const simple=await run(state,en?'I buy working clothes':'Compro ropa de trabajo');
+  assert.equal(simple.response.delta.bits,-5);assert.equal(simple.state.inventory.find(x=>x.itemId==='pl-6-0').qty,1);
+  assert.equal(simple.record.calls.length,0);
+  const inquiry=await run(state,en?'Do you have fine clothes to buy?':'¿Tienen ropa elegante para comprar?');
+  assert.equal(inquiry.response.delta.bits,0);
+  const remote=structuredClone(result.state);remote.location.siteId='market';remote.npcs[person.id].siteId='market';
+  assert(!engine.affordances(remote).some(a=>a.id.startsWith('buy:confirm:')));
+ }
+ console.log('P0 clothing market: canonical price range, browse, OOC no-pay, persisted quote, chat/button confirmation, stale quote, funds, companion, and outfit checks passed (EN/ES).');
+}

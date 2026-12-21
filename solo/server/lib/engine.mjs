@@ -272,7 +272,7 @@ export function createEngine({ world, scenarios = [] }) {
   const workLedger=(state,day)=>state.workDay?.day===day?state.workDay:state.lastWorkDay===day?{day,minutes:480,base:5,bonus:0}:{day,minutes:0,base:0,bonus:0};
 
   // Full outfits, not a coat, boots or an accessory. Other goods retain their normal effects.
-  const fullOutfit = it => it.localId==='gear:clothes'||isOutfitKey(it.localId)||/^(?:working clothes|ropa de trabajo)\b/i.test(it.name?.en||'');
+  const fullOutfit = it => it.localId==='gear:clothes'||isOutfitKey(it.localId)||/^(?:working clothes|ropa de trabajo|clothes fit for the turning|ropa digna de la vuelta)\b/i.test(it.name?.en||'');
   const itemKey = it => it.itemId||it.localId;
   const immutableCharacter=({bio,goal,appearance,adventure,sheetReference,electiveSkills,trained,advanced,...base})=>base;
   function outfitState(state){
@@ -395,6 +395,30 @@ export function createEngine({ world, scenarios = [] }) {
       es:'Una comida para '+n.name.es+' cuesta '+offer.price+' Olas.'+(order.ownRation?' También comerás una de tus propias raciones de viaje.':'')+' Todavía no se ha descontado nada. Confirma la acción de abajo para continuar.'}};
   }
 
+  // The catalog is authoritative, not the narrator's truncated choices. A
+  // clothing lead gives concrete alternatives even if the request uses a
+  // descriptive name the Price List does not have.
+  const clothingWords=/\b(?:clothes|clothing|outfits?|attire|garments?|shirts?|trousers|pants|jerkins?|collars?|cuffs?|tailor|boots?|coats?|suits?|dress(?:es)?|gowns?|ropa|conjuntos?|vestimenta|atuendos?|camisas?|pantalones?|jubones?|sastre|costurera|botas?|abrigos?|vestidos?|trajes?)\b/u;
+  // Clothes are in half the scenes of a story. Shopping is a trade word next to them, or wanting, needing or looking
+  // for a garment that is nobody's yet; "I want to take off my coat" or "she wears a red dress" is the scene itself.
+  const tradeWords=/\b(?:buy|buying|purchase|shop|shops|shopping|store|stalls?|sell|sells|selling|seller|sellers|vendors?|market|tailors?|dressmaker|boutique|for sale|price|prices|cost|costs|how much|compr\w*|tiendas?|puestos? de|mercado|vend(?:e|en|es|er|edor\w*)|venden|sastre\w*|modista|costurera|precios?|cuest\w*|a la venta)\b/u;
+  const wantsOne=new RegExp('\\b(?:i want|we want|i need|we need|need|looking for|look for|search for|find|get|show me|show us|quiero|queremos|quisiera|necesit\\w+|busc\\w+|consig\\w+|conseguir\\w*|muestr\\w+|ensena\\w*|do you have|tienes?|tienen)\\s+(?!(?:to|that|que|a)\\b)(?:(?!(?:my|your|his|her|their|our|mi|mis|tu|tus|su|sus|nuestr[oa]s?|to|that|que|a|with|con|la|el|the)\\b)[\\p{L}]+\\s+){0,3}?'+clothingWords.source.replace(/^\\b/,''),'u');
+  const clothingTopic=text=>{const t=folded(text);return clothingWords.test(t)&&(tradeWords.test(t)||wantsOne.test(t));};
+  const offerName=a=>(a.good?world.good(a.good)?.name:null)||world.item(a.item).item;
+  const clothingOffers=offered=>offered.filter(a=>a.kind==='buy'&&a.item&&world.item(a.item)?.section.en==='Clothing').sort((a,b)=>a.price-b.price);
+  function clothingLead(state,offered,text){
+    if(!clothingTopic(text)||notAnAct(text)==='negation')return null;
+    const rows=clothingOffers(offered);
+    const list=lang=>rows.map(a=>offerName(a)[lang]+' — '+spokenPrice(a.price,lang)).join('; ');
+    const exit=offered.find(a=>a.available&&(a.id==='lodging:leave'||a.id.startsWith('home:leave:')));
+    return {id:'look:clothing',kind:'look',minutes:0,marketResult:'browse',
+      marketChoices:rows.filter(a=>a.available).map(a=>a.id).concat(exit?[exit.id]:[]),
+      label:{en:'Browse the clothing stalls',es:'Mira los puestos de ropa'},
+      outcome:{text:rows.length?{en:'The local clothing sellers have these ready-made offers: '+list('en')+'. Choose an outfit or ask for an exact quote. No money has changed hands.',
+        es:'Los vendedores de ropa ofrecen estas prendas listas para llevar: '+list('es')+'. Elige un conjunto o pide un precio concreto. No ha cambiado de manos ninguna moneda.'}:
+        {en:exit?'You are in a private interior. Return outside to reach the town’s sellers.':'There is no clothing market recorded for this port. No purchase was made.',
+         es:exit?'Estás en un interior privado. Sal para acceder a los vendedores de la ciudad.':'No hay un mercado de ropa registrado en este puerto. No se realizó ninguna compra.'},effects:[]}};
+  }
   function marketRequest(state,offered,text){
     const t=folded(text).replace(/^[*"“¿¡]+|[.!?*"”]+$/gu,'').trim();
     const ordered=/^(?:yes[, ]+|si[, ]+)?(?:i (?:order|ask for|will have|would like)|i'll have|i'd like|order|pido|me pido|ordeno|nos trae|me trae|traiganos|traigame)\s+/u.test(t);
@@ -403,23 +427,46 @@ export function createEngine({ world, scenarios = [] }) {
     const buy=(forWhom?t.replace(/^(yes[, ]+|si[, ]+)?(?:le|les|te|nos|me)\s+(?=compro|quiero|voy)/u,'$1').replace(/\bcomprar(?:le|les|te|nos|me)\b/u,'comprar').replace(/\b(buy|get) (?:her|him|them|us|me|you)\b/u,'buy'):t).match(/^(?:yes[, ]+|si[, ]+)?(?:i (?:buy|purchase|will buy|would like to buy|want to buy|take|will take|order|ask for|will have|would like)|i'll (?:buy|take|have)|i'd like|buy|order|compro|comprar|quiero comprar|voy a comprar|me llevo|lo compro|la compro|los compro|las compro|pido|me pido|ordeno|nos trae|me trae|traiganos|traigame)\s*(.*)$/u);
     const quote=t.match(/^(?:how much (?:is|are|for)|how much (?:does|do)|what is the price of|cuanto (?:cuesta|cuestan|sale)|cual es el precio de)\s+(.+?)(?: cost)?$/u);
     const change=t.match(/^(?:i (?:change|put on|wear)|i'll (?:change|put on)|change|me cambio|me pongo|me visto|cambio de ropa)\b(.*)$/u);
-    const tail=/\s*(?:and (?:i )?(?:change|put (?:it|them) on|put on|wear)|y (?:me )?(?:cambio|pongo|visto))\b.*$/u;
-    const fail=(en,es)=>({id:'look:market',kind:'look',minutes:2,label:{en:'Clarify the request',es:'Aclara la petición'},outcome:{text:{en,es},effects:[]},marketResult:'unresolved'});
+    const tail=/\s*(?:and (?:i )?(?:change|put (?:it|them) on|put on|wear)|y (?:me )?(?:(?:lo|la|los|las) )?(?:cambio|pongo|visto))\b.*$/u;
+    const fail=(en,es)=>({id:'look:market',kind:'look',minutes:0,label:{en:'Clarify the request',es:'Aclara la petición'},outcome:{text:{en,es},effects:[]},marketResult:'unresolved'});
     const takeOnly=!!buy&&/^(?:yes[, ]+)?(?:i (?:take|will take)|i'll take)\b/.test(t);
+    const alternative=()=>{
+      // Descriptive full-outfit requests can receive a concrete comparable
+      // without inventing color, fabric, tailor services or a price. A quote
+      // is explicitly a category offer, not an automatic substitute.
+      if((buy||quote)&&!change&&!['hypothetical','negation'].includes(notAnAct(text))){
+        const requested=buy?.[1]||quote?.[1]||'';
+        const outfit=/\b(?:outfit|clothes|clothing|attire|ropa|atuendo|conjunto|vestimenta)\b/u.test(requested)
+          ||/\b(?:shirt|camisa)\b/u.test(requested)&&/\b(?:trousers|pants|pantalon(?:es)?)\b/u.test(requested);
+        const style=/\b(?:fine|elegant|formal|fancy|tailored|smart|nice|black|white|silk|linen|elegante|formal|fino|fina|negro|negra|blanco|blanca|seda|lino)\b/u.test(requested);
+        const restricted=/\b(?:reefpurple|kin-knit|purple|purpura|enchanted|magic|magical|magia|encantad[oa]|armor|armadura|boots?|botas?|coats?|abrigos?|dresses?|vestidos?|two|three|dos|tres|[0-9]+)\b/u.test(requested);
+        if(outfit&&style&&!restricted&&clothingOffers(offered).some(a=>/^Clothes fit for the Turning$/i.test(world.item(a.item).item.en))){
+          const comparable=marketRequest(state,offered,'How much are fine clothes?');
+          if(comparable?.quote){
+            comparable.outcome.text.en='A ready-made fine outfit is offered as the closest clothing category (exact cut and color are not guaranteed). '+comparable.outcome.text.en;
+            comparable.outcome.text.es='Te ofrecen un conjunto elegante listo para llevar como la categoría más cercana (el corte y color exactos no están garantizados). '+comparable.outcome.text.es;
+            return comparable;
+          }
+        }
+      }
+      return clothingLead(state,offered,text);
+    };
     // What is really on sale here, closest to what was asked for: an honest answer instead of a dead end.
     const both=a=>['en','es'].map(l=>textOf(a.label,l).replace(/^[^:]+:/u,'')).join(' ');
     const near=()=>{const q=memoryWords(t),cloth=CLOTHES.some(w=>q.has(w));return offered.filter(a=>a.kind==='buy'&&a.item&&a.available).map((a,i)=>({a,i,n:(cloth&&a.topics?10:0)+[...memoryWords(both(a))].filter(w=>q.has(w)).length})).filter(x=>x.n).sort((x,y)=>y.n-x.n||x.i-y.i).slice(0,4).map(x=>x.a);};
     const sold=world.clothesAt(state.location.placeId);
     const cannot=()=>{
+      const other=alternative();
+      if(other)return other;
       if(takeOnly&&!validQuote)return null;
       const goods=near(),list=l=>goods.map(a=>textOf(a.label,l).replace(/^[^:]+:\s*/u,'')).join(l==='es'?'; ':'; ');
       return goods.length?fail('You do not find exactly that here. The closest on sale: '+list('en')+'. You have spent nothing.','No encuentras exactamente eso por aquí. Lo más parecido a la venta: '+list('es')+'. No has gastado nada.')
         :fail('Nobody here sells that. You have spent nothing.','Aquí nadie vende eso. No has gastado nada.');
     };
     const validQuote=state.history.purchaseOffer;
-    const accept= /^(?:yes[, ]+|si[, ]+)?(?:i'll take (?:it|them|that|those)|i (?:buy|take) (?:it|them|that|those)|lo compro|la compro|los compro|las compro|me lo llevo|me los llevo|compro eso|compro (?:ese|esa|esos|esas))$/u.test(t);
-    const bareYes=Boolean(validQuote)&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho)$/.test(t);
-    if(!buy&&!quote&&!change&&!accept&&!bareYes)return null;
+    const accept= /^(?:yes[, ]+|si[, ]+)?(?:i'll take (?:it|them|that|those)|i (?:buy|take|will take) (?:it|them|that|those)|buy (?:it|them)|i'll buy (?:it|them)|lo compro|la compro|los compro|las compro|me lo llevo|me los llevo|compro eso|compro (?:ese|esa|esos|esas))$/u.test(t.replace(tail,''));
+    const bareYes=Boolean(validQuote)&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto)$/.test(t);
+    if(!buy&&!quote&&!change&&!accept&&!bareYes)return clothingLead(state,offered,text);
     // Passage is bought at the harbor, not at a market stall: leave it to the travel offers.
     if((buy||quote)&&/\b(?:passage|ticket|fare|berth|voyage|pasaje|boleto|billete|pasaje|travesia|plaza a bordo)\b/u.test(t)&&offered.some(a=>a.kind==='travel'))return null;
     if(change&&!buy){
@@ -431,9 +478,9 @@ export function createEngine({ world, scenarios = [] }) {
       if(!chosen)return fail('You have not changed clothes: specify an owned dry outfit.','No te has cambiado: indica un conjunto seco que ya poseas.');
       return offered.find(a=>a.id==='change:'+itemKey(chosen))||null;
     }
-    if(buy&&informationIntent(text))return null;
-    const market=offered.filter(a=>a.kind==='buy'&&a.id.startsWith('buy:'));
-    let raw=buy?.[1]||quote?.[1]||'',wear=tail.test(raw);
+    if(buy&&(informationIntent(text)||['question','negation','hypothetical'].includes(notAnAct(text))))return clothingLead(state,offered,text);
+    const market=offered.filter(a=>a.kind==='buy'&&a.id.startsWith('buy:')&&a.item&&world.item(a.item));
+    let raw=buy?.[1]||quote?.[1]||'',wear=tail.test(raw)||accept&&tail.test(t);
     raw=raw.replace(tail,'').trim();
     const stated=buy?coinAmounts(raw):[];
     if(stated.length)raw=raw.replace(/\s*,?\s*\b(?:for|at|por|a)\s+(?:\d+(?:[.,]\d+)?½?|½|[\p{L}]+(?: and a half| y medi[ao])?)\s+(?:bits?|olas?|tides?|mareas?|anchors?|anclas?|orsals?|orsales)\b.*$/u,'').trim();
@@ -478,34 +525,36 @@ export function createEngine({ world, scenarios = [] }) {
             (/^(?:coffee|cafe)$/.test(name)&&/^cup of southhaven coffee/i.test(item.en));
         });
         // Clothes by quality: "un vestido", "ropa buena", "a fine suit", "algo de gala por 6 Anclas".
-        const want=!hits.length&&qty>=1&&qty<=20?wantedGarment(name):null;
+        const want=(!hits.length||hits.length===1&&sold.some(g=>g.key===hits[0].item))&&qty>=1&&qty<=20?wantedGarment(name):null;
         if(want){
           if(quote&&!want.tier){
             const list=garmentPrices(want.style,sold);
             if(list.length){const say=l=>list.map(g=>g.name[l]+', '+spokenPrice(g.price,l)).join('; ');
-              return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},marketResult:'quote',outcome:{text:{en:'By quality: '+say('en')+'. Nothing has been bought yet.',es:'Según la calidad: '+say('es')+'. Aún no has comprado nada.'},effects:[]}};}
+              return {id:'look:quote',kind:'look',minutes:0,label:{en:'Ask the price',es:'Pregunta el precio'},marketResult:'quote',...(want.style==='clothes'||want.style==='boots'?{marketChoices:market.filter(a=>a.available&&list.some(g=>g.row===a.item&&g.price===a.price)).map(a=>a.id)}:{}),outcome:{text:{en:'By quality: '+say('en')+'. Nothing has been bought yet.',es:'Según la calidad: '+say('es')+'. Aún no has comprado nada.'},effects:[]}};}
           }
           const good=pickGarment(want,sold,stated.length===1?stated[0]/qty:null),a=good&&market.find(a=>a.item===good.row&&a.price===good.price);
+          // Nothing of an Anchor or more is charged before the player has seen or named its price.
+          const confirm=Boolean(good)&&!stated.length&&good.price>=100;
           if(a){
             const same=basket.find(x=>x.good?.id===good.id);
             // A shirt and trousers are one outfit, not two.
-            if(!same)basket.push({a,qty,good,piece:want.piece});else if(!(same.piece&&want.piece))same.qty+=qty;
+            if(!same)basket.push({a,qty,good,piece:want.piece,confirm});else if(!(same.piece&&want.piece))same.qty+=qty;
             continue;
           }
         }
-        if(hits.length!==1||qty<1||qty>20)return ordered&&!hits.length?null:cannot();
+        if(hits.length!==1||qty<1||qty>20)return alternative()||(ordered&&!hits.length?null:cannot());
         const existing=basket.find(x=>!x.good&&x.a.item===hits[0].item);
         if(existing)existing.qty+=qty;else basket.push({a:hits[0],qty});
       }
     }
     if(!basket.length||basket.length>8||basket.some(x=>!x.a||x.qty>20))return cannot();
     const total=basket.reduce((n,x)=>n+x.a.price*x.qty,0);
-    const keyOf=x=>x.good?.id||x.a.item,nameOf=x=>x.good?.name||world.item(x.a.item).item;
+    const keyOf=x=>x.good?.key||x.a.item,nameOf=x=>x.good?.name||world.item(x.a.item).item;
     const names=lang=>basket.map(x=>x.qty+' × '+nameOf(x)[lang]).join(', ');
     const cost=lang=>basket.some(x=>x.good)?spokenPrice(total,lang):total+(lang==='es'?' Olas':' Bits');
-    if(quote)return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},quote:basket.map(x=>({id:x.a.item,qty:x.qty,price:x.a.price,...(x.good?{good:x.good.id}:{})})),marketResult:'quote',outcome:{text:{en:names('en')+' — '+cost('en')+'. Nothing has been bought yet.',es:names('es')+' — '+cost('es')+'. Aún no has comprado nada.'},effects:[]}};
     // The player named less than it costs: say the price, never charge more than they meant to pay.
     if(stated.length===1&&stated[0]<total)return fail('The price is '+cost('en')+' for '+names('en')+'. You have spent nothing.','El precio es de '+cost('es')+' por '+names('es')+'. No has gastado nada.');
+    if(quote||(!accept&&!bareYes&&!/^(?:it|them|that|those|eso|ese|esa|esos|esas)$/.test(raw)&&basket.some(x=>x.confirm||!x.good&&x.a.variable)))return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},quote:basket.map(x=>({id:x.a.item,qty:x.qty,price:x.a.price,...(x.good?{good:x.good.id}:{})})),marketResult:'quote',outcome:{text:{en:names('en')+' — '+cost('en')+'. Confirm this offer to complete the purchase; nothing has been charged.',es:names('es')+' — '+cost('es')+'. Confirma esta oferta para completar la compra; no se ha descontado nada.'},effects:[]}};
     if(total>state.purse.bits)return fail('You cannot afford this purchase ('+cost('en')+'). Nothing was charged.','No puedes pagar esta compra ('+cost('es')+'). No se descontó nada.');
     const atTable=x=>eatIn&&served(nameOf(x).en);
     const carried=basket.filter(x=>!atTable(x)),table=basket.filter(atTable);
@@ -1162,20 +1211,24 @@ export function createEngine({ world, scenarios = [] }) {
     }
     bondActions(state,add);
     for (const it of world.marketAt(loc.placeId)) {
-      add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, label: { en: `Buy: ${it.name.en} (${it.price} ${it.price === 1 ? 'Bit' : 'Bits'})`, es: `Compra: ${it.name.es} (${it.price} ${it.price === 1 ? 'Ola' : 'Olas'})` }, minutes: 15,
+      add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, variable:!!it.variable, label: { en: `Buy: ${it.name.en} (${it.price} ${it.price === 1 ? 'Bit' : 'Bits'})`, es: `Compra: ${it.name.es} (${it.price} ${it.price === 1 ? 'Ola' : 'Olas'})` }, minutes: 15,
         ...(it.section.en==='Clothing'&&/clothes|coat/i.test(it.name.en)?{topics:CLOTHES}:{}),
         keywords: ['buy', 'purchase', 'compra', ...it.name.en.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3)],
         available: state.purse.bits >= it.price && (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty<LIMITS.stack:state.inventory.length<LIMITS.inventory), reason: state.purse.bits < it.price ? 'purse' : (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty>=LIMITS.stack:state.inventory.length>=LIMITS.inventory)?'inventory_full':null,
-        outcome: { text: null, effects: [{ type: 'bits', delta: -it.price, why: 'purchase' }, { type: 'item_add', item: it.id, qty: 1 }] } });
+        outcome: { text: {en:'You buy '+it.name.en+' for '+appraisalMoney(it.price,'en')+'.',es:'Compras '+it.name.es+' por '+appraisalMoney(it.price,'es')+'.'}, effects: [{ type: 'bits', delta: -it.price, why: 'purchase' }, { type: 'item_add', item: it.id, qty: 1 }] } });
     }
     // One button per quality; the words the player types decide whether it is a dress, a suit or clothes.
-    for(const g of world.clothesAt(loc.placeId).filter(g=>['clothes','boots'].includes(g.style))){
+    for(const g of world.clothesAt(loc.placeId).filter(g=>['clothes','boots'].includes(g.style)&&g.key===g.id)){
       const have=state.inventory.find(x=>itemKey(x)===g.id),room=have?have.qty<LIMITS.stack:state.inventory.length<LIMITS.inventory;
       add({id:'buy:'+g.id,kind:'buy',item:g.row,good:g.id,price:g.price,minutes:15,topics:g.style==='boots'?BOOTS:CLOTHES,
         label:{en:'Buy: '+g.name.en+' ('+spokenPrice(g.price,'en')+')',es:'Compra: '+g.name.es+' ('+spokenPrice(g.price,'es')+')'},
         keywords:['buy','purchase','compra',...g.name.en.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>4)],
         available:state.purse.bits>=g.price&&room,reason:state.purse.bits<g.price?'purse':room?null:'inventory_full',
-        outcome:{text:null,effects:[{type:'bits',delta:-g.price,why:'purchase'},{type:'item_add',item:g.id,qty:1}]}});
+        outcome:{text:{en:'You buy '+g.name.en+' for '+spokenPrice(g.price,'en')+'.',es:'Compras '+g.name.es+' por '+spokenPrice(g.price,'es')+'.'},effects:[{type:'bits',delta:-g.price,why:'purchase'},{type:'item_add',item:g.id,qty:1}]}});
+    }
+    if(state.history.purchaseOffer?.turn===state.history.turns){
+      const confirmation=marketRequest(state,list,'yes');
+      if(confirmation?.kind==='buy')add({...confirmation,id:'buy:confirm:'+state.history.turns,label:{en:'Confirm: '+confirmation.label.en+' · '+appraisalMoney(confirmation.price,'en'),es:'Confirma: '+confirmation.label.es+' · '+appraisalMoney(confirmation.price,'es')}});
     }
     companionMealActions(state,add);
     const bed = world.lodgingAt(loc.placeId);
@@ -1437,6 +1490,7 @@ export function createEngine({ world, scenarios = [] }) {
       purse: state.purse.bits,
       ...(state.reckonersAccount?{reckonersSavingsBits:state.reckonersAccount.balanceBits}:{}),
       ...((state.reckonersInvestmentAccount||state.reckonersAccount||state.location.siteId==='banking-quarter')?{reckonersInvestment:{registered:Boolean(state.reckonersInvestmentAccount),investedBits:0,subscriptionsAvailable:false}}:{}),
+      ...(clothingTopic(input.inCharacter||input.outOfCharacter.join(' '))?{clothingMarket:clothingOffers(offered).map(a=>({id:a.id,name:textOf(offerName(a),lang),price:a.price,affordable:a.available}))}:{}),
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
       affordances: (lead?[...prioritized.filter(a=>a.id===lead),...prioritized.filter(a=>a.id!==lead)]:prioritized).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
@@ -1715,6 +1769,8 @@ export function createEngine({ world, scenarios = [] }) {
     for(let i=0;i<meaningful.length;i++){
       const clause=meaningful[i],family=routineFamily(clause),offered=affordances(draft);
       const chosen=resolveRoutineStep(draft,offered,clause,lastBought);
+      // Buying something to wear at once: the price comes first, and the rest waits for the yes.
+      if(i===0&&family==='buy'&&chosen?.marketResult==='quote'&&chosen.quote)return chosen;
       if(!family||!chosen||chosen.marketResult==='unresolved'||chosen.marketResult==='quote'||chosen.available===false)
         return fail(i+1,{en:'This step is unclear or unavailable',es:'Este paso es ambiguo o no está disponible'});
       const final=i===meaningful.length-1;
@@ -1815,6 +1871,11 @@ export function createEngine({ world, scenarios = [] }) {
 
   // The bank uses only explicit, validated local choice IDs. It never asks a narrator to
   // determine money or authorization. Same versioned journal/Retcon transaction as a normal turn.
+  function isLocalMarket(state,action){
+    if(action.type!=='choice'||!action.choiceId?.startsWith('buy:'))return false;
+    state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
+    return affordances(state).some(a=>a.id===action.choiceId&&a.kind==='buy'&&a.available&&a.outcome?.text);
+  }
   function isLocalBanking(state,action){return action.type==='choice'&&bankChoice(action.choiceId)}
   function settleBanking(state,action){
     const next=structuredClone(state),turn=state.history.turns+1,lang=state.language;
@@ -1891,7 +1952,7 @@ export function createEngine({ world, scenarios = [] }) {
     const oocOnly = action.type === 'free' && ctx.input.oocOnly && !directAppraisal;
     // Work, company and coins offered to a person are settled by the engine, never by prose alone.
     const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
-    const agreement=spokenAct&&!privateScene(state)?agreementFor(state,ctx):null;
+    const agreement=spokenAct&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
     const payment=spokenAct&&!agreement?paymentFor(state,ctx):null;
     const mealRequest=!resume&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
@@ -2307,7 +2368,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(selected?.id==='look:krysta-appraiser')narrateBase.inquiryLead='talk:'+KRYSTA_APPRAISER_ID;
     // The market list stays in the interface; the narrator sees it in full only when the turn is about
     // buying, otherwise the four most relevant goods (ranked by the player's words) are enough for choices.
-    const marketTurn=['buy','change'].includes(selected?.kind)||/^look:(?:market|quote)/.test(selected?.id||'');
+    const marketTurn=clothingTopic(ctx.input.inCharacter||ctx.input.outOfCharacter.join(' '))||['buy','change'].includes(selected?.kind)||/^look:(?:market|quote)/.test(selected?.id||'');
     if(!marketTurn){let goods=0;narrateBase.affordances=narrateBase.affordances.filter(a=>a.kind!=='buy'||++goods<=4);}
     if(ctx.repeatedRequest){const d=summarizeDelta(state,next);if(!confirmedOutcome(state,next,selected,check,turn,restoring)&&!d.discovered.length&&!d.relationships.length)narrateBase.repeatedRequest=ctx.repeatedRequest;else delete narrateBase.repeatedRequest;}
     const shopTalk=!restoring&&!oocOnly&&!direction&&!marketTurn&&action.type==='free'&&SHOPPING.test(folded(ctx.input.inCharacter))?shopNote(next,ctx.input.inCharacter,after,lang):null;
@@ -2351,11 +2412,14 @@ export function createEngine({ world, scenarios = [] }) {
     const mealMessage=oocOnly&&mealRequest?textOf(mealRequest.message,lang):(selected?.mealFor||selected?.id==='look:meal-order')?textOf(branch.text,lang):null;
     const directedUnavailableText=directionUnavailable?(castDraft?(lang==='es'?'No veo a '+castDraft.name.es+' en esta escena. Si ya estaba contigo, confírmalo abajo y continúo con su respuesta. Tu personaje no ha hablado ni actuado.':'I do not see '+castDraft.name.en+' in this scene. If they were already with you, confirm below and I will continue with their reply. Your character has not spoken or acted.'):(lang==='es'?'No encuentro un PNJ conocido y presente que coincida con «'+requestedSpeaker+'». Tu personaje no ha hablado ni actuado. Comprueba su identidad o ubicación; no puedo restaurar a alguien ausente de otro lugar ni añadir invitados a un cuarto privado.':'No unique known NPC named “'+requestedSpeaker+'” is present. Your character has not spoken or acted. Check their identity or location; an absent NPC elsewhere or an extra private-room guest cannot be restored here.')):null;
     const brokerMessage=selected?.broker?textOf(branch.text,lang):null;
-    if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage){
+    const marketMessage=!oocOnly&&!direction&&!selected?.routinePlan&&(selected?.marketResult||selected?.kind==='buy')&&branch.text?textOf(branch.text,lang):null;
+    const oocClothing=oocOnly&&!mealRequest&&!goalCommand&&clothingTopic(ctx.input.outOfCharacter.join(' '))?clothingLead(state,offered,ctx.input.outOfCharacter.join(' ')):null;
+    const shoppingMessage=marketMessage||(oocClothing?textOf(oocClothing.outcome.text,lang):null);
+    if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage){
       narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs);
     }
-    const told = brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
-    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage)record.calls.push(told.usage);
+    const told = shoppingMessage?{proposal:{narration:shoppingMessage,speaker:null,speech:[],choices:[],proposals:[],summary:shoppingMessage.slice(0,200)}}:brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
+    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage)record.calls.push(told.usage);
     // A reply the engine has to discard is not a turn of the story when the player only spoke or tried something
     // undecided: it is held (see heldTurn). Whatever the engine had already resolved is committed and told.
     const costless=!restoring&&!oocOnly&&!check&&!blockedCheck&&!narrateCtx.resolution.authored&&(!selected||selected.kind==='talk'&&!effects.length);
@@ -2542,7 +2606,9 @@ export function createEngine({ world, scenarios = [] }) {
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
     const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
-    const choices = suggestedActions(open,nv.value.choices,next.history.focus,castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    const marketChoices=(selected?.marketChoices||oocClothing?.marketChoices||[]).map(id=>({id}));
+    const quoteLead=selected?.quote?open.find(a=>a.id==='buy:confirm:'+turn)?.id:null;
+    const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     record.dice = dice.used;
     record.affordance = selected?.id || null;
@@ -2706,7 +2772,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   const agreementScenes = rows => sceneRanges(rows.map(inCharacterTurn),{judge:notAnAct});
 
-  return { world, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalBanking, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalBanking, isLocalMarket, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 

@@ -79,7 +79,8 @@ Reported in play: a player looking for clothes was told what "the shop controls"
 - Goods were ranked with labels in the save's language only. Somebody who plays in English and writes in Spanish made the narrator lose the clothes from its short list, and it denied they existed. Labels now count in both languages.
 - A private note in the same line blocked every purchase. Now only a note that holds the purchase back does ("don't pay yet").
 - "Le compro ropa a X", "I'll buy her…", "X, compro…" and "por 2 Mareas" are read. The player is never charged more than the figure they named.
-- When a purchase is not settled the narrator receives the real goods and prices (`resolution.market`), and the engine's own answer lists the closest ones.
+- Nova's market work (`c947988`) is the base: a local clothing catalogue, a saved quote with a confirm button and receipts without a model call. This adds the rest: other goods reach the narrator with real prices (`resolution.market`), and a refusal lists the closest ones.
+- Clothes are in half the scenes of a story. Her catalogue opened on words as common as "quiero", "dónde" or "take" next to any garment ("quiero que Nell se ponga el vestido"). Now it needs a trade word, or wanting, needing or looking for a garment that is nobody's yet.
 - The DM speaking as the program ("I can't deduct the money", "shop controls") is removed from the story. Measured on 20,000 published paragraphs: nothing legitimate was cut.
 - Regression from #178, fixed: the clean answer to a private note was removed together with the bookkeeping.
 
@@ -91,6 +92,7 @@ Decided by Kafeii on 21 December: decent, practical, comfortable, lasting clothe
 - Good everyday clothes: 1 Anchor. Cut to measure: 1½ Anchors.
 - Fine: 2 Anchors. Formal: 6 Anchors. Goldwind salon: 15 Anchors. Great ports only.
 - Harbor-make boots: 1 Tide. Good boots, proof make: 1 Anchor.
+- Anything of 1 Anchor or more is quoted first and charged on the yes, unless the player named a figure.
 
 The ends of the published ranges are read from the price list; 1, 1½ and 6 Anchors are game values. "Vestido" and "traje" change the garment, not the price. A stated figure buys the best quality it reaches. Goods are stored as save-local items, so the engine before this change still opens those saves.
 

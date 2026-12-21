@@ -1,14 +1,17 @@
 # HANDOFF.md: who is doing what right now
 
-## 21 Dec — Clothes and boots by quality (Flare), ordered by Kafeii as an exception to the freeze
+## 21 Dec — Clothes by quality, on top of Nova's market work (Flare, #183; replaces #181)
 
-- Branch `flare/solo-clothing-qualities`, on top of #181. Prices and names in `solo/server/lib/goods.mjs`; rules in `solo/server/CONTINUITY.md`.
+- Kafeii set the qualities: decent, practical, lasting clothes at 1 to 1½ Anchors; 2 to 15 Anchors is high fashion; good boots at 1 Anchor. Prices and names in `solo/server/lib/goods.mjs`; rules in `solo/server/CONTINUITY.md`.
+- Built on `c947988` and keeps its catalogue, quote, confirmation and local receipts. **Two changes to it:** "Good boots" cost 100 Bits, not 10 (harbor make is its own offer), and the catalogue no longer opens in scenes that only mention clothes.
+- Also from #181: purchases with a private note, "le compro…", never above the figure the player named, goods ranked in both languages, no program talk in the story, and clean answers to private notes, which #178 removed by mistake.
 - Price-list row ids are positional (`pl-6-3`): **only append rows** to the Atlas price list, never insert, or saved items change identity.
 
-## 21 Dec — Shopping and the DM's voice (Flare), found in the first live session after #178
+## 21 Dec — Nova: P0 clothing market resolution
 
-- Branch `flare/solo-shopping-voice` on `a677f2f`. Fixes only: goods ranked in both languages, purchases with a private note, "le compro…", never charging more than the player named, honest answers with the real goods, and no program talk in the story. Details in `solo/server/CONTINUITY.md`.
-- No price, item or canon was added. Goods with several published prices still wait for Kafeii's decision.
+- Sovereign Harbor and other existing port markets no longer omit ordinary clothing with canonical variable prices. Ready-made fine clothing uses the lower published range bound; ordinary boots use the harbor-make price. Restricted reefpurple and gifted kin-knit clothing are not offered. No Atlas price or lore change. Descriptive outfit purchase requests can quote the closest fine-clothing category, without claiming exact tailoring, fabric or color.
+- Local bilingual market browse surfaces real offers and an explicit confirmation for a saved, current-location quote. Confirmations debit once and add the purchased item atomically; stale or unaffordable offers do not charge. OOC browsing is informational only. Deterministic receipts prevent the narrator from vetoing a valid purchase or discussing shop controls; direct purchase choices bypass the AI budget. Existing companions and continuity remain intact. Exact custom appearance of garments is not yet an inventory field.
+- Existing inventory, banking and advanced-sheet regressions plus new synthetic EN/ES Sovereign Harbor scenario (Didi, browse/quote/confirm, stale, insufficient funds, dress, remote) passed locally; full CI/deployment pending. No live save changed.
 
 ## 21 Dec — P0 solo engine continuity (Flare), reviewed by Nova, #178
 

@@ -648,7 +648,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     // idempotency and minute guard; refuse any unexpected model call on this path.
     const localObjective=save.state.status==='active'&&action.type==='free'&&Boolean(objectiveCommand(action.text));
     const localAppraisal=!plan&&engine.isLocalAppraisal?.(save.state,action);
-    const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action));
+    const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action)||engine.isLocalMarket?.(save.state,action));
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null, turnNarrator=narrator;
     if (narrator.live && !localOnly) {

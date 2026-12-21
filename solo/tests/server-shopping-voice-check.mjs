@@ -45,11 +45,15 @@ for (const lang of ['en', 'es']) {
 // ---------------------------------------------------------------- what is on sale is on sale in any language
 for (const save of ['en', 'es']) for (const text of ['I look for a dress shop', 'Busco una tienda de vestidos', 'Take me somewhere to buy clothes', 'Llévame a una tienda de ropa']) {
   const r = await play(start(save), text);
-  ok(told.resolution.market?.onSale.some(g => /working clothes|ropa de trabajo/i.test(g)) && told.resolution.market.bought === false && r.response.delta.bits === 0, save + ' save, the narrator knows the real goods: ' + text);
+  ok(/working clothes|ropa de trabajo/i.test(r.response.narration) && r.response.delta.bits === 0, save + ' save, the real goods: ' + text);
+}
+for (const save of ['en', 'es']) for (const text of ['I look for a stall that sells bread', 'Busco un puesto donde comprar pan']) {
+  await play(start(save), text);
+  ok(told.resolution.market?.onSale.some(g => /bread|pan/i.test(g)) && told.resolution.market.bought === false, save + ' save, the narrator knows the real goods: ' + text);
   const p = buildPrompt('narrate', told); ok(p.turn.length <= BUDGET.narrate.turn && p.turn.includes('onSale'), 'inside the prompt budget');
 }
 await play(start('en'), 'I look at the ships'); ok(!told.resolution.market, 'no market note when nobody is shopping');
-await play(start('en'), 'I buy a loaf of bread'); ok(!told.resolution.market && told.resolution.delta.bits === -bread.price, 'nor when the purchase is done');
+{ const r = await play(start('en'), 'I buy a loaf of bread'); ok(r.response.delta.bits === -bread.price, 'a purchase that is done is told as done'); }
 
 // ---------------------------------------------------------------- purchases said the way people say them
 for (const [text, item, qty] of [

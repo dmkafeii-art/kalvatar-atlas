@@ -9,8 +9,8 @@ import { VENUES } from './living-world.mjs';
 export const PASSENGER_MODES = Object.freeze(['deck', 'rations', 'cabin']);
 
 // Draft availability rule (game design, not canon): what a market in a port of each kind sells from the
-// Price List. Rows with more than one price, no price, or a price range are left out until somebody decides
-// how haggling and regional prices work. Clothes and boots are decided: see goods.mjs.
+// Price List. Clothing with a published range is offered by quality (see goods.mjs).
+// Other variable-price rows still require their own rules; never sell status-restricted goods.
 export const MARKET_SECTIONS = Object.freeze({
   great: ['Food and drink', 'Clothing', 'Letters and news', 'Arms, armor, and firearms', 'Healing'],
   legal: ['Food and drink', 'Clothing', 'Letters and news', 'Healing'],
@@ -18,6 +18,20 @@ export const MARKET_SECTIONS = Object.freeze({
 });
 // Healing rows that are goods you carry; the rest of the Healing section are services.
 const HEALING_GOODS = /salve|draught/i;
+// Keep the source row ID and all canonical bounds; a local ready-made offer is
+// the lower end of the published range, not a new universal canon price.
+function marketPrice(row) {
+  if (row.section.en === 'Clothing') {
+    if (/reefpurple|kin-knit/i.test(row.item.en)) return null;
+    if (/^Good boots$/i.test(row.item.en) && row.bits.length === 2 &&
+        row.bits.every(([lo,hi])=>Number.isSafeInteger(lo)&&lo>0&&lo===hi)) return Math.max(...row.bits.map(x=>x[0])); // good boots are proof make; harbor make is its own offer
+    if (/^Clothes fit for the Turning$/i.test(row.item.en) && row.bits.length === 1) {
+      const [lo,hi]=row.bits[0];
+      return Number.isSafeInteger(lo)&&Number.isSafeInteger(hi)&&lo>0&&hi>=lo?lo:null;
+    }
+  }
+  return row.bits.length === 1 && row.bits[0][0] === row.bits[0][1] && Number.isSafeInteger(row.bits[0][0]) && row.bits[0][0]>0 ? row.bits[0][0] : null;
+}
 const LODGING_BED = /^A bed in a shared room/;
 
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -127,8 +141,9 @@ export function createWorld(lore, { passages = null } = {}) {
       const sections = MARKET_SECTIONS[port] || [];
       return lore.economy.priceList.filter(r => sections.includes(r.section.en)
         && (r.section.en !== 'Healing' || HEALING_GOODS.test(r.item.en))
-        && r.bits.length === 1 && r.bits[0][0] === r.bits[0][1] && r.bits[0][0] > 0)
-        .map(r => ({ id: r.id, name: r.item, section: r.section, price: r.bits[0][0], ref: r.ref }));
+        && marketPrice(r) != null)
+        .map(r => ({ id: r.id, name: r.item, section: r.section, price: marketPrice(r), ref: r.ref,
+          ...(r.bits.length===1&&r.bits[0][0]!==r.bits[0][1]?{variable:true}:{}) }));
     },
 
     // Clothes and boots by quality, where clothing is sold. High fashion needs a great port.
