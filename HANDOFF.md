@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## Nova — 21 Dec: solo NPC name pool
+
+- `nova/solo-npc-name-pool`: server-generated name candidates exclude public Atlas identities (EN/ES names/aliases, named house members, gods), all save NPCs, contacts and the PC. Narrative introductions consume a validated candidate, attach a stable save-local ID and role, and preserve existing identities. Explicit canonical-name recycling in naming formulas is rejected; legitimate lore mentions remain allowed. No extra model calls, schema migration, Atlas edits or existing-save renames. Existing private casting and spellcasting are unchanged. Synthetic naming/contract/prompt checks passed; full narrator/CI regressions pending.
+
 ## 2026-12-21, Nova: optional advanced sheet, first mechanical phase
 
 - Owner approved adapting an existing character's original sheet without replacing inventory, purse, story, companions or setting biography. Runtime advanced profile is private: `advanced:{scores,maxHp,trained,subclass}`, requires adventure class and level; non-advanced characters still use the original allocation and +2 training. Six exact scores derive modifiers; proficiency derives from level (2–6), and advanced Medicine uses Insight. Intimidation is now an independent skill. Engine previews, d20 totals, pending-check validation and GM context use the same derived values.
