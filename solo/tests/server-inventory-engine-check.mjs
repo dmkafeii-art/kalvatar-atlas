@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { coinTotal, changeCoins, coinsForBits } from '../server/lib/banking.mjs';
 import { krystaAppraisalLore } from '../server/lib/krysta-appraisal.mjs';
 import { normalizeCorrection } from '../server/lib/inventory-corrections.mjs';
 import { activeObjective, objectiveCommand, objectiveContext, autoObjective, objectiveEngaged, objectiveLead, recordObjective, validateObjectives } from '../server/lib/objectives.mjs';
@@ -23,7 +24,7 @@ crystal.sections=[
 const priceEntry=entry('price-list','The Price List');
 priceEntry.facts=[{label:pair('In Goldwind','En Ventoro'),value:pair('a third higher','un tercio más')}];
 priceEntry.sections=[{ref:'price-list#/sections/11',title:pair("Magic, Krysta, and the Registry's tenth","Magia, Krysta y el diezmo del Registro"),text:pair('Every legal sale carries a tenth.','Toda venta legal lleva un diezmo.')}];
-projection.entries.push(priceEntry);
+projection.entries.push(priceEntry,entry('reckoners-hall','The Reckoners’ Hall'));
 for(const [index,name] of ['A thumb of raw Krysta','A small refined battery','A worked battery','A refined focus','A masterpiece stone'].entries()){
  projection.economy.priceList.push({id:'pl-11-'+index,ref:'price-list#/sections/11/table/rows/'+index,section:pair('Magic, Krysta','Magia, Krysta'),item:pair(name),price:pair(index===0?'2 to 10 Anchors':'7 Anchors',index===0?'2 a 10 Anclas':'7 Anclas'),bits:index===0?[[200,1000]]:[[700,700]]});
 }
@@ -169,3 +170,31 @@ for(const language of ['en','es']){
  const removed=E.repairInventory(s,{op:'remove',id:i.id},'Not owned');assert(!removed.state.inventory.some(x=>x.id===i.id));
 }
 console.log('Inventory corrections: bilingual draft without effects, confirmed unique items, duplicate protection, prompt context, grounded examination, money and removal passed.');
+
+for(const language of ['en','es']){
+ const state=E.createState({characterInput,startId:'goldwind',language,origin:{},epoch:epochAt(new Date('2026-12-19T15:00:00Z'))});
+ state.location={placeId:'goldwind',siteId:'banking-quarter'};state.purse.bits=72004;
+ const noCalls={id:'must-not-call',interpret(){throw new Error('bank called interpretation')},narrate(){throw new Error('bank called narration')}};
+ const settle=(s,id)=>E.playTurn({state:s,action:{type:'choice',choiceId:id},narrator:noCalls,dice:diceRoller([10])});
+ assert(E.playerView(state).banking.available);
+ let deposited=await settle(state,'bank:deposit:60000');
+ assert.equal(deposited.state.purse.bits,12004);assert.equal(deposited.state.reckonersAccount.balanceBits,60000);
+ assert.equal(deposited.response.delta.bank.deltaBits,60000);assert.equal(deposited.response.delta.minutes,0);assert.equal(deposited.record.calls.length,0);
+ assert.deepEqual(deposited.state.party,state.party);assert.equal(deposited.state.time.elapsedMinutes,state.time.elapsedMinutes);
+ assert.equal(coinTotal(deposited.state.purse.coins),12004);validateState(deposited.state,W);
+ await assert.rejects(settle(deposited.state,'bank:deposit:60000'),/Reckoners transaction refused/);
+ const remote=structuredClone(deposited.state);remote.location.siteId='market';
+ assert(!E.playerView(remote).banking.available);await assert.rejects(settle(remote,'bank:withdraw:1000'),/Reckoners transaction refused/);
+ await assert.rejects(settle(deposited.state,'bank:change:4:77:20:50'),/Reckoners transaction refused/);
+ const changed=await settle(deposited.state,'bank:change:4:77:25:54');
+ assert.deepEqual(changed.state.purse.coins,{orsals:4,anchors:77,tides:25,bits:54});assert.equal(changed.state.purse.bits,12004);
+ assert.equal(changed.state.reckonersAccount.balanceBits,60000);assert.equal(changed.response.delta.bits,0);assert.equal(changed.record.calls.length,0);
+ const corrected=E.repairInventory(changed.state,{op:'coins',bits:12001},'Synthetic spending test');
+ assert.equal(corrected.state.purse.coins.bits,51);assert.equal(coinTotal(corrected.state.purse.coins),12001);assert.equal(corrected.state.reckonersAccount.balanceBits,60000);
+ const withdrawn=await settle(changed.state,'bank:withdraw:1000');
+ assert.equal(withdrawn.state.purse.bits,13004);assert.equal(withdrawn.state.reckonersAccount.balanceBits,59000);assert.equal(coinTotal(withdrawn.state.purse.coins),13004);
+ const corrupt=structuredClone(changed.state);corrupt.purse.coins.bits+=1;assert.throws(()=>validateState(corrupt,W),/purse coin denominations/);
+ assert.equal(E.playerView(changed.state).banking.balanceBits,60000);
+}
+for(let n=0;n<10000;n+=43){const c=coinsForBits(n);for(const d of [-n,-Math.floor(n/3),0,101,1000])assert.equal(coinTotal(changeCoins(c,d)),n+d);}
+console.log('Reckoners banking: bilingual zero-model transfers, exact cash exchange, saved account, remote guard, insufficient funds and subsequent purse reconciliation passed.');
