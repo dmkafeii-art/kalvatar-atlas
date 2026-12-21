@@ -144,6 +144,18 @@ const thrower = { id: 'down', live: false, async interpret() { throw Object.assi
 const down = makeService({ db: svc.db, env: ENV, narrator: thrower });
 const dr = await client(down.service, u.cookie).post(`/api/solo/saves/${sid}/turns`, { turnId: rid('t'), expectedVersion: 2, action: { type: 'choice', choiceId: 'look' } });
 ok(dr.status === 503 && dr.body.error === 'narrator_unreachable', 'unreachable narrator is a 503 with no change');
+const limitedNarrator={...thrower,async narrate(){throw Object.assign(new Error('private provider payload'),{code:'narrator_rate_limited',retryAfter:37});}};
+const limitSvc=makeService({db:svc.db,env:ENV,narrator:limitedNarrator});
+const exactRequest={turnId:rid('t'),expectedVersion:2,action:{type:'choice',choiceId:'look'}};
+const blocked=await client(limitSvc.service,u.cookie).post('/api/solo/saves/'+sid+'/turns',exactRequest);
+ok(blocked.status===503&&blocked.headers.get('Retry-After')==='37'&&blocked.body.retryAfter===37&&blocked.body.notCommitted===true&&Boolean(blocked.body.quotas)&&!JSON.stringify(blocked.body).includes('private provider payload'),'rate limit explicitly returns safe delay, updated quotas and uncommitted state');
+const creditSvc=makeService({db:svc.db,env:ENV,narrator:{...thrower,async narrate(){throw new NarratorError('narrator_provider_credit');}}});
+const creditBlocked=await client(creditSvc.service,u.cookie).post('/api/solo/saves/'+sid+'/turns',exactRequest);
+ok(creditBlocked.status===503&&creditBlocked.body.error==='narrator_provider_credit'&&creditBlocked.body.notCommitted===true&&!creditBlocked.body.retryAfter,'provider credit failure has distinct code without a misleading cooldown');
+ok((await U.get('/api/solo/saves/'+sid)).body.save.version===2&&svc.db.sql.prepare('SELECT lease_token FROM solo_saves WHERE id = ?').get(sid).lease_token===null,'rejected requests do not advance or lock save');
+const recovered=await client(fixed.service,u.cookie).post('/api/solo/saves/'+sid+'/turns',exactRequest);
+const replayedRecovery=await client(fixed.service,u.cookie).post('/api/solo/saves/'+sid+'/turns',exactRequest);
+ok(recovered.status===200&&recovered.body.version===3&&replayedRecovery.status===200&&replayedRecovery.body.replayed&&replayedRecovery.body.currentVersion===3,'exact retry after provider recovery commits once');
 
 // ---------------------------------------------------------------- conversational continuity and OOC
 const pureOoc = splitPlayerInput('(¿Cuántos años tiene Andy?)');
@@ -467,6 +479,28 @@ ok(err instanceof NarratorError && err.code === 'narrator_invalid' && err.usages
 const failing = createProviderNarrator({ format: 'anthropic', model: 'm', apiKey: 'k', pricing, fetchImpl: fakeFetch(() => new Response('{"error":"overloaded"}', { status: 529 })) });
 err = null; try { await failing.narrate({ ...ctx, resolution: {} }); } catch (e) { err = e; }
 ok(err?.code === 'narrator_failed', 'provider errors surface as narrator errors');
+// Provider credit exhaustion is distinct from transient throttling; no raw error crosses the boundary.
+for(const [status,body] of [[429,{error:{code:'insufficient_quota',message:'private diagnostic'}}],[429,{error:{type:'billing_hard_limit_reached'}}],[402,{}]]){
+  calls.length=0;let sleeps=0;
+  const limited=createProviderNarrator({format:'openai',model:'m',apiKey:'k',pricing,fetchImpl:fakeFetch(()=>new Response(JSON.stringify(body),{status})),sleep:async()=>{sleeps++;}});
+  err=null;try{await limited.interpret(ctx)}catch(e){err=e;}
+  ok(err?.code==='narrator_provider_credit'&&!err.message.includes('private diagnostic')&&calls.length===1&&sleeps===0,'provider billing rejection is not retried');
+}
+calls.length=0;const pauses=[];
+const brieflyLimited=createProviderNarrator({format:'openai',model:'m',apiKey:'k',pricing,sleep:async ms=>{pauses.push(ms)},fetchImpl:fakeFetch(()=>calls.length===1?new Response(JSON.stringify({error:{code:'rate_limit_exceeded'}}),{status:429,headers:{'Retry-After':'1'}}):new Response(JSON.stringify(okBody('openai','{"affordance":"look"}')),{status:200}))});
+const recovered429=await brieflyLimited.interpret(ctx);
+ok(calls.length===2&&pauses.join()==='1000'&&recovered429.proposal.affordance==='look'&&recovered429.usage.attempts===1,'short throttle retries within existing reserved attempt count with no charge for rejected inference');
+calls.length=0;pauses.length=0;
+const longLimit=createProviderNarrator({format:'openai',model:'m',apiKey:'k',pricing,sleep:async ms=>{pauses.push(ms)},fetchImpl:fakeFetch(()=>new Response('{}',{status:429,headers:{'Retry-After':'37'}}))});
+err=null;try{await longLimit.interpret(ctx)}catch(e){err=e;}
+ok(err?.code==='narrator_rate_limited'&&err.retryAfter===37&&calls.length===1&&!pauses.length,'long provider retry header is returned rather than occupying the lease');
+calls.length=0;pauses.length=0;
+err=null;try{await brieflyLimited.withAttempts(1).interpret(ctx)}catch(e){err=e;}
+ok(err?.code==='narrator_rate_limited'&&calls.length===1&&!pauses.length,'single-attempt budget never retries throttled inference');
+calls.length=0;pauses.length=0;
+const continuousLimit=createProviderNarrator({format:'openai',model:'m',apiKey:'k',pricing,sleep:async ms=>{pauses.push(ms)},fetchImpl:fakeFetch(()=>new Response('{}',{status:429}))});
+err=null;try{await continuousLimit.interpret(ctx)}catch(e){err=e;}
+ok(err?.code==='narrator_rate_limited'&&err.retryAfter===10&&calls.length===2&&pauses.join()==='2000','unknown throttle has one bounded retry and a client cooldown');
 // A redirect must fail without ever making a second request or forwarding the API key.
 calls.length = 0;
 const redirecting = createProviderNarrator({ format: 'openai', model: 'm', apiKey: 'k', pricing, fetchImpl: fakeFetch(() => new Response(null, { status: 307, headers: { Location: 'https://example.invalid/' } })) });
