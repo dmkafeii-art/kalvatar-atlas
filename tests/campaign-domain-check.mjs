@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const origin = 'https://campaigns.kalvatar.com';
+const legacy = 'https://kalvatar-atlas.dmkafeii.chatgpt.site';
+const atlas = read('index.html');
+const portal = read('portal/index.html');
+assert.ok(atlas.includes(`<meta name="campaigns-url" content="${origin}/#campaigns">`), 'Atlas navigation target');
+assert.ok(atlas.includes(`href="${origin}/#campaigns"`), 'Atlas initial sidebar target');
+assert.ok(portal.includes(`href="${origin}/#campaigns"`), 'Portal campaign hall');
+assert.ok(portal.includes(`href="${origin}/#use-invitation"`), 'Portal invitation');
+assert.ok(!atlas.includes(legacy) && !portal.includes(legacy), 'No legacy host in public entry points');
+assert.ok(read('tools/prepare-campaign-site.mjs').includes('<meta name="campaigns-url" content="#campaigns">'), 'Standalone keeps same-origin navigation');
+console.log('Campaign domain links: 6 assertions passed.');
