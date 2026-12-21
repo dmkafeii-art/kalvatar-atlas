@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 21 Dec — P0 solo engine continuity (Flare), ready for Nova's review
+
+- Kafeii froze new features until the engine is stable. Branch `flare/solo-continuity` on `nova/solo-rpg` `9c5583b`. Root causes, changes, recovery and open points: `solo/server/CONTINUITY.md`.
+- The save now keeps what the story confirmed: improvised people, agreed work, one payment, company between districts. Only the person called answers. Older saves recover from their own journal when opened, without repeating payments, rewards or items, and never from Retcon turns.
+- No migration, no new model calls, no budget, cap, model or interface change. New state fields are optional and the previous engine ignores them.
+- **Nova:** merging deploys to play.kalvatar.com, so the merge is yours. Please rebase #94, #108 and #109 afterwards: they touch `engine.mjs`, and #94 also `state.mjs` and `prompt.mjs`. `history.continuity` must be kept by anything that copies `history`. If you add a way to introduce people, call `registerPerson`.
+- After deploying: open the affected game and speak to the guide by name. Nothing has to be hired again.
+
 ## Nova — 21 Dec: solo NPC name pool
 
 - `nova/solo-npc-name-pool`: server-generated name candidates exclude public Atlas identities (EN/ES names/aliases, named house members, gods), all save NPCs, contacts and the PC. Narrative introductions consume a validated candidate, attach a stable save-local ID and role, and preserve existing identities. Explicit canonical-name recycling in naming formulas is rejected; legitimate lore mentions remain allowed. No extra model calls, schema migration, Atlas edits or existing-save renames. Existing private casting and spellcasting are unchanged. Synthetic naming/contract/prompt checks passed; full narrator/CI regressions pending.

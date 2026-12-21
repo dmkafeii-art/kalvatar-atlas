@@ -4,6 +4,7 @@
 // current documentation before the first authorized call; the request shape is isolated in toRequest().
 import { buildPrompt, worstCase } from './prompt.mjs';
 import { extractJSON } from './contract.mjs';
+import { replyFault } from '../continuity.mjs';
 
 export class NarratorError extends Error {
   constructor(code, message) { super(message || code); this.code = code; }
@@ -119,7 +120,7 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
     const base=buildPrompt(kind, ctx);
     const prompt = plan.reasoningEffort ? {...base,reasoningEffort:plan.reasoningEffort,maxOutputTokens:plan.maxOutputTokens[kind]} : base;
     const usages = [];
-    let repair='json';
+    let repair='json',hint='';
     // No usage returned after an ambiguous remote failure: reserve conservatively rather than report zero.
     const unknownUsage = (attempt,started) => {
       if(!plan.reasoningEffort)return;
@@ -128,7 +129,7 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
     };
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       const started = Date.now();
-      const p = attempt === 1 || repair==='transport' ? prompt : { ...prompt, turn: prompt.turn + (repair==='language'?'\nWrong language. Rewrite in the locked output language. JSON only.':'\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.') };
+      const p = attempt === 1 || repair==='transport' ? prompt : { ...prompt, turn: prompt.turn + (repair==='language'?'\nWrong language. Rewrite in the locked output language. JSON only.':repair==='story'?'\n'+hint+' Same JSON shape. JSON only.':'\nYour previous reply was not one valid JSON object. Reply again with only the JSON object.') };
       let res;
       try {
         res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
@@ -166,6 +167,10 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
       const proposal = extractJSON(out.text);
       if (proposal) {
         if(kind==='narrate'&&clearlyWrongLanguage(proposal,ctx.language)){repair='language';continue}
+        // Someone else answering, bookkeeping talk or a repeated reply gets the same single bounded repair,
+        // never an extra call: on the last attempt the engine settles what it can.
+        const fault=kind==='narrate'&&attempt<maxAttempts?replyFault(proposal,ctx):null;
+        if(fault){repair='story';hint=fault.hint;continue}
         return { proposal, usage: sumUsage(usages) };
       }
       repair='json';

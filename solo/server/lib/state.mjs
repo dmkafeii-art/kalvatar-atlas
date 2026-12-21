@@ -10,6 +10,7 @@ import { validateDirector } from './world-director.mjs';
 import { validateObjectives } from './objectives.mjs';
 import { validateContacts } from './contacts.mjs';
 import { validateSocialContinuity } from './social-continuity.mjs';
+import { SERVICES } from './continuity.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
 
@@ -147,6 +148,11 @@ export function validateState(state, world) {
     if (!Array.isArray(n.memory) || n.memory.length > LIMITS.npcMemory || !n.memory.every(m => isInt(m.turn, 0, 1e7) && isText(m.text, LIMITS.memoryText))) fail('npc memory');
     if(n.routineStamp!=null&&(typeof n.routineStamp!=='string'||!/^\d{1,5}:(?:sentinel-docks|commons-harbor|sovereign-harbor|away)$/.test(n.routineStamp)))fail('npc routine phase');
     if(n.companionSeparated!=null&&typeof n.companionSeparated!=='boolean')fail('companion separation');
+    // Optional, for people born in the story: the last turn they were in the scene, whether they still have no
+    // name of their own, and the agreement they made with the player (settled terms, never a pending charge).
+    if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
+    if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
+    if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateContacts(state,world);
@@ -194,6 +200,8 @@ export function validateState(state, world) {
   if(hist.outcomes!=null&&(!Array.isArray(hist.outcomes)||hist.outcomes.length>LIMITS.outcomes||hist.outcomes.some((f,i)=>
     !f||!isInt(f.turn,1,hist.turns)||(i>0&&f.turn<=hist.outcomes[i-1].turn)||!world.isPlace(f.placeId)||
     (f.siteId!=null&&!world.siteOf(f.placeId,f.siteId))||!isBilingual(f.text,LIMITS.outcomeText)||!f.text.en.trim()||!f.text.es.trim())))fail('confirmed outcomes');
+  // The last turn whose confirmed narration is already reflected in this state (absent on older saves).
+  if (hist.continuity != null && !isInt(hist.continuity, 0, hist.turns)) fail('history continuity');
   if (hist.restores != null && !isInt(hist.restores, 0, 1e7)) fail('history restores');
   // Optional, backward-compatible server-staged check. No die is stored or exposed.
   if(state.pendingCheck!=null){

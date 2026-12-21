@@ -3,7 +3,7 @@ import { currentKrystaEstimate } from './krysta-appraisal.mjs';
 // No model can create, complete, or reward an objective.
 import { krystaLead, KRYSTA_APPRAISER_ID } from './investigation.mjs';
 
-export const MAX_OBJECTIVES=5, MAX_MILESTONES=8, STALL_AFTER=3;
+export const MAX_OBJECTIVES=5, MAX_MILESTONES=8, STALL_AFTER=3, IDLE_AFTER=12;
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const clean=s=>String(s||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim();
 const stop=new Set('a an the to for of in at my our your some and or with on look looking seek seeking search searching find locate visit meet talk speak ask get obtain buy sell appraisal appraise want need i we would like today now again right hoy ahora nuevo otra vez el la los las un una unos unas de del al a en por para mi mis nuestro nuestra y o con buscar busco busca buscando encontrar encuentra localizar localiza visitar visita conocer hablar preguntar conseguir comprar vender tasar quiero necesito'.split(' '));
@@ -23,7 +23,7 @@ export function validateObjectives(state){
  if(!Array.isArray(all)||all.length>MAX_OBJECTIVES||all.filter(g=>g?.status==='active').length>1)throw new TypeError('Invalid state: objectives');
  const ids=new Set(), max=state.history?.turns??0;
  for(const g of all){
-  if(!g||!/^goal-\d{1,8}$/.test(g.id)||ids.has(g.id)||!str(g.title,140)||!str(g.target,120)||!['search','krysta','work'].includes(g.kind)||!statusSet.has(g.status)||!int(g.created,max)||!int(g.lastAttempt,max)||g.lastAttempt<g.created||!int(g.attempts,99)||!Array.isArray(g.milestones)||g.milestones.length>MAX_MILESTONES||!Array.isArray(g.tried)||g.tried.length>8||new Set(g.tried).size!==g.tried.length||g.tried.some(id=>!str(id,180)))throw new TypeError('Invalid state: objective');
+  if(!g||!/^goal-\d{1,8}$/.test(g.id)||ids.has(g.id)||!str(g.title,140)||!str(g.target,120)||!['search','krysta','work'].includes(g.kind)||!statusSet.has(g.status)||!int(g.created,max)||!int(g.lastAttempt,max)||g.lastAttempt<g.created||!int(g.attempts,99)||!Array.isArray(g.milestones)||g.milestones.length>MAX_MILESTONES||!Array.isArray(g.tried)||(g.auto!=null&&typeof g.auto!=='boolean')||(g.replaced!=null&&g.replaced!==true)||g.tried.length>8||new Set(g.tried).size!==g.tried.length||g.tried.some(id=>!str(id,180)))throw new TypeError('Invalid state: objective');
   ids.add(g.id);const keys=new Set();
   for(const m of g.milestones){
    if(!m||!str(m.key,180)||keys.has(m.key)||!milestones.has(m.kind)||!int(m.turn,max)||m.turn<g.created||!str(m.label?.en,140)||!str(m.label?.es,140))throw new TypeError('Invalid state: objective milestone');
@@ -44,12 +44,15 @@ function targetOf(title){return clean(title.replace(/^(?:(?:i (?:am |want to |ne
 function makeGoal(title,turn){
  return {id:'goal-'+turn,title:clean(title).slice(0,140),target:targetOf(title)||clean(title).slice(0,120),kind:krysta(title)?'krysta':work(title)?'work':'search',status:'active',created:turn,lastAttempt:turn,attempts:0,tried:[],milestones:[]};
 }
-function addGoal(state,title,turn){
+const SEARCH=/^(?:(?:i (?:am |want to |need to )?|i'm |we (?:are |want to )?|yo |estoy |quiero |necesito )?)(?:look(?:ing)? for|search(?:ing)? for|seek(?:ing)?|try to find|find|locate|buscar|busco|buscando|encontrar|localizar)\s+(.+)$/iu;
+// Captured from the player's own words (not written as "Goal: …"). Older saves have no mark: their wording says it.
+const captured=g=>g.auto===true||g.auto==null&&g.kind!=='work'&&SEARCH.test(g.title);
+function addGoal(state,title,turn,auto=false){
  const all=state.objectives||[];
  const prior=all.find(g=>g.status==='active'&&fold(g.title)===fold(title));
  if(prior)return prior;
- for(const g of all)if(g.status==='active')g.status='paused';
- const next=makeGoal(title,turn);
+ for(const g of all)if(g.status==='active'){g.status='paused';if(auto)g.replaced=true;}
+ const next={...makeGoal(title,turn),auto};
  state.objectives=[next,...all].slice(0,MAX_OBJECTIVES);
  return next;
 }
@@ -61,7 +64,7 @@ export function applyObjectiveCommand(state,cmd,turn){
   if(g)return say('An objective is already active. Pause it before resuming another.','Ya hay un objetivo activo. Páusalo antes de reanudar otro.');
   const paused=(state.objectives||[]).find(x=>x.status==='paused');
   if(!paused)return say('There is no paused objective.','No hay un objetivo pausado.');
-  paused.status='active';paused.lastAttempt=turn;
+  paused.status='active';paused.lastAttempt=turn;delete paused.replaced;
   return say('Objective resumed: ','Objetivo reanudado: ')+paused.title;
  }
  if(cmd.verb==='invalid')return say('Use Goal: followed by a specific objective (3–140 characters), or pause, resume, complete, cancel.','Usa Objetivo: seguido de un objetivo concreto (3–140 caracteres), o pausar, reanudar, completar, cancelar.');
@@ -72,13 +75,31 @@ export function applyObjectiveCommand(state,cmd,turn){
 }
 // Only clear player-owned, affirmative searches start automatically, never NPC speech or casual questions.
 export function autoObjective(state,text,turn){
- if(activeObjective(state)||(state.objectives||[]).some(g=>g.status==='paused'))return null;
+ // A new search replaces one that was only captured in passing. An objective the player wrote or paused stays theirs.
+ const current=activeObjective(state);
+ if(current&&!captured(current)||(state.objectives||[]).some(g=>g.status==='paused'&&!g.replaced))return null;
  const t=clean(text).replace(/^\*+|[*.!]+$/gu,'').trim();
  if(!t||t.length>140||/["“”«»?¿;]|\b(?:not|never|don't|if|maybe|no|nunca|si|quizas)\b/u.test(fold(t)))return null;
- const explicit=/^(?:(?:i (?:am |want to |need to )?|i'm |we (?:are |want to )?|yo |estoy |quiero |necesito )?)(?:look(?:ing)? for|search(?:ing)? for|seek(?:ing)?|try to find|find|locate|buscar|busco|buscando|encontrar|localizar)\s+(.+)$/iu.exec(t);
+ const explicit=SEARCH.exec(t);
  if(!explicit||!tokens(explicit[1]).length)return null;
  if((state.objectives||[]).some(g=>['completed','cancelled'].includes(g.status)&&fold(g.target)===fold(targetOf(t))))return null;
- return addGoal(state,t,turn);
+ if(current&&fold(current.target)===fold(targetOf(t)))return null;
+ return addGoal(state,t,turn,true);
+}
+// Somebody the scene itself introduced and the engine registered can be exactly who was being looked for.
+export function objectiveMet(state,npc,turn){
+ const g=activeObjective(state);
+ if(!g||!npc?.met||g.kind!=='search'||!captured(g)||!targetMatches(g,both(npc.name)+' '+both(npc.role))||g.milestones.length>=MAX_MILESTONES||g.milestones.some(m=>m.key==='met:'+npc.id))return false;
+ const label=(lead,name)=>(lead+name).slice(0,140);
+ g.milestones=[...g.milestones,{kind:'contact',key:'met:'+npc.id,turn,label:{en:label('Met: ',npc.name.en||npc.name),es:label('Conociste a: ',npc.name.es||npc.name)}}];
+ g.lastAttempt=turn;g.attempts=0;g.tried=[];g.status='completed';
+ return true;
+}
+// A captured search the player has clearly left behind stops steering the story. It stays in the list and
+// "Goal: resume" brings it back; nothing is completed, rewarded or lost.
+export function restIdleObjective(state,turn){
+ const g=activeObjective(state);
+ if(g&&g.kind==='search'&&captured(g)&&turn-g.lastAttempt>=IDLE_AFTER){g.status='paused';g.replaced=true;}
 }
 export function objectiveLead(world,state,offered){
  const g=activeObjective(state);if(!g)return null;
@@ -89,7 +110,7 @@ export function objectiveLead(world,state,offered){
   const id=krystaLead(world,state)?.route;
   if(id&&open.some(a=>a.id===id))return id;
  }
- const known=Object.values(state.npcs||{}).filter(n=>n.met&&targetMatches(g,both(n.name)));
+ const known=Object.values(state.npcs||{}).filter(n=>n.met&&targetMatches(g,both(n.name)+' '+both(n.role)));
  if(known.length===1){
   const n=known[0],id=['talk:','approach:'].map(p=>p+n.id).find(id=>open.some(a=>a.id===id));if(id)return id;
   // Only already-known public district locations. No hidden routines, guessed addresses, or remote summons.
@@ -122,9 +143,11 @@ export function recordObjective(world,before,next,{selected,delta,engaged,turn,c
  const evidence=[];
  const push=(kind,key,label)=>{if(g.milestones.length+evidence.length>=MAX_MILESTONES||!key||key.length>180||!label?.en||!label?.es||g.milestones.some(m=>m.key===key)||evidence.some(m=>m.key===key))return;evidence.push({kind,key,turn,label:{en:label.en.slice(0,140),es:label.es.slice(0,140)}});};
  const prefix=(en,es,name)=>({en:en+name.en,es:es+name.es});
- for(const n of delta.met||[])if((g.kind==='krysta'&&n.id===KRYSTA_APPRAISER_ID)||targetMatches(g,both(n.name)))push('contact','met:'+n.id,prefix('Met: ','Conociste a: ',n.name));
+ // People are looked for by trade as often as by name ("a guide", "the commodities broker").
+ const who=n=>both(n.name)+' '+both(next.npcs[n.id]?.role||'');
+ for(const n of delta.met||[])if((g.kind==='krysta'&&n.id===KRYSTA_APPRAISER_ID)||targetMatches(g,who(n)))push('contact','met:'+n.id,prefix('Met: ','Conociste a: ',n.name));
  if(selected?.kind==='talk'&&selected.npc&&next.npcs[selected.npc]?.met){
-  const n=next.npcs[selected.npc];if((g.kind==='krysta'&&n.id===KRYSTA_APPRAISER_ID)||targetMatches(g,both(n.name)))push('conversation','talk:'+n.id,prefix('Spoke with: ','Hablaste con: ',n.name));
+  const n=next.npcs[selected.npc];if((g.kind==='krysta'&&n.id===KRYSTA_APPRAISER_ID)||targetMatches(g,who(n)))push('conversation','talk:'+n.id,prefix('Spoke with: ','Hablaste con: ',n.name));
  }
  if(delta.location){
   const loc=delta.location,site=world.siteOf(loc.placeId,loc.siteId),name=site?.name||site?.label||world.entry(loc.placeId)?.title;
@@ -136,6 +159,10 @@ export function recordObjective(world,before,next,{selected,delta,engaged,turn,c
  for(const q of delta.quests||[])if(targetMatches(g,both(q.title))&&q.status!=='failed')push('quest','quest:'+q.id+':'+q.status+':'+q.stage,prefix('Quest advanced: ','Misión avanzó: ',q.title));
  if(g.kind==='work'&&selected?.kind==='work'&&delta.bits>0)push('work','work:'+selected.id,{en:'Completed paid work',es:'Completaste trabajo remunerado'});
  // A successful skill check without a concrete state effect is not evidence of completing a goal.
- if(evidence.length){g.milestones=[...g.milestones,...evidence].slice(0,MAX_MILESTONES);g.attempts=0;g.tried=[];}
+ if(evidence.length){
+  g.milestones=[...g.milestones,...evidence].slice(0,MAX_MILESTONES);g.attempts=0;g.tried=[];
+  // Looking for a person or a thing ends when the engine confirms you found it. Reaching a place does not.
+  if(g.kind==='search'&&captured(g)&&evidence.some(m=>['contact','conversation','item'].includes(m.kind)))g.status='completed';
+ }
  else if(!(selected?.examineItem&&currentKrystaEstimate(next.inventory.find(i=>i.id===selected.examineItem)?.examination?.appraisal))){g.attempts=Math.min(99,g.attempts+1);if(selected?.id&&selected.id.length<=180&&!g.tried.includes(selected.id))g.tried=[...g.tried,selected.id].slice(-8);}
 }
