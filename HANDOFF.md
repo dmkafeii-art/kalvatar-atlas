@@ -1,5 +1,7 @@
 # HANDOFF.md: who is doing what right now
 
+**Nova — 21 Dec, P0 clothing-shop roleplay (branch `nova/solo-shop-roleplay`):** Explicit typed visits or the shop action open a district-anchored save-local clothing shop with a persistent keeper chosen from the collision-safe NPC pool. Companions remain, other street NPCs are outside, keeper returns on another visit. Greetings, exact quotes and paid receipts stay in-world; ordinary conversation uses the narrator. A quote survives conversation in that shop, but a casual yes cannot pay after an intervening exchange; explicit acceptance or versioned confirmation required. Exit/move clears shop context, remote NPC recovery cannot teleport the keeper. EN/ES synthetic tests passed. No new public lore, price, budget, migration or save edits. CI/deployment pending.
+
 ## 21 Dec — Nova: P0 clothing market resolution
 
 - Sovereign Harbor and other existing port markets no longer omit ordinary clothing with canonical variable prices. Ready-made fine clothing uses the lower published range bound; ordinary boots use the harbor-make price. Restricted reefpurple and gifted kin-knit clothing are not offered. No Atlas price or lore change. Descriptive outfit purchase requests can quote the closest fine-clothing category, without claiming exact tailoring, fabric or color.
