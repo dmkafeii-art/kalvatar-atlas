@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (21 Dec, P0 owner playtest; EN/ES engine regression passed, CI/rollout pending):** real clothing-shop visits with persistent save-local shopkeeper, companion continuity, roleplay dialogue, retained explicit quotes and authoritative settlement. No new canon or budget changes. Branch `nova/solo-shop-roleplay`.
+
 - **Implemented — Nova (21 Dec, P0; local regression passed, CI pending):** clothing and market-loop recovery, range-aware grounded offers and bilingual free-text settlement; preserve existing continuity. Branch `nova/solo-market-resolution`.
 
 - **In review — Flare (21 Dec, P0, feature freeze requested by Kafeii):** solo engine continuity: improvised and hired people, correct addressee, recovery from the confirmed journal without repeating payments, rewards or items, single payments, objectives, loops, immersion, Retcon. Branch `flare/solo-continuity`; audit and open points in `solo/server/CONTINUITY.md`. Pending: Nova's review and merge, then a live session with Kafeii.
