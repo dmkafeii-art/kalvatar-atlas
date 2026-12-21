@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Nova: Araye Moss art correction (draft)
+
+- Kafeii directly confirmed Araye Moss is male Fae, has skin like stars, platinum-white hair, and is always floating. The current `araye-moss-shadow-theater-v1` image shows an ordinary human, inconsistent with the owner-confirmed design. Current EN/ES entries mention shadow-theater and nighttime but omit these appearance traits.
+- A new standalone vertical full-body draft depicts the star-skinned, white-haired Fae levitating over a ship's deck during shadow-theater, retaining the existing nocturnal setting. Existing artwork has not been removed or reassigned. Awaiting Kafeii's approval of the new portrait before public asset upload, bilingual appearance facts/text, registry, cache and share-preview changes.
+
 ## 2026-12-21, Nova: Campaigns custom-domain cutover
 
 - Owner requested that Campaigns stay within the Kalvatar domain. Existing Site `campaigns.kalvatar.com` reports active DNS and TLS; anonymous campaign hall and sign-in action load on the custom origin. Public Atlas metadata and initial sidebar, portal hall and invitation links, and README updated. Standalone campaign packager normalizes the initial sidebar and hydrated navigation to `#campaigns`.
