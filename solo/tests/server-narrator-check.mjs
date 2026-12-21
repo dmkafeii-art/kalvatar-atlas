@@ -209,6 +209,27 @@ const miscastResult=await E.playTurn({state:multiFixture,action:{type:'free',tex
 ok(!miscastResult.response.speaker&&!miscastResult.response.narration.includes('You say,')&&miscastResult.response.speech.length===0,'misattributed player speech is discarded, never silently relabeled');
 const missingCast=await E.playTurn({state:fs,action:{type:'free',text:'(Have UnregisteredPerson reply.)'},narrator:{...castingNarrator,async narrate(){throw new Error('unavailable named speaker should resolve locally');}},dice:diceRoller([10])});
 ok(missingCast.response.action.kind==='ooc'&&!missingCast.response.speaker&&missingCast.response.delta.minutes===0&&missingCast.response.delta.bits===0,'unregistered speaker has a concrete no-action blocker and does not invent presence');
+// A missing person was already narrated in this scene. The owner can attest to
+// that continuity repair, with the original casting note kept private.
+const restoreChoice=missingCast.response.choices.find(c=>c.id.startsWith('cast:confirm:'));
+ok(Boolean(restoreChoice)&&!Object.values(missingCast.state.npcs).some(n=>n.name.en==='Unregisteredperson')&&E.playerView(missingCast.state).choices.some(c=>c.id===restoreChoice.id),'explicit scene repair offer survives reload; no actor materialized yet');
+const restoredCastNarrator={id:'restored-cast',live:false,async interpret(){throw new Error('scene restoration is a directive, never player speech');},async narrate(c){
+  const p=c.conversation.directedSpeaker;
+  const actor=c.npcs.find(n=>n.id===p?.id);
+  ok(actor?.name.toLowerCase()==='unregisteredperson'&&c.npcs.some(n=>n.id==='local:nell')&&c.action.text.includes('UnregisteredPerson'),'confirmation restores named visitor alongside Nell and retains original private note');
+  return {proposal:{narration:'The visitor smiles. “I remember.” Nell turns toward them. “Go on.”',speaker:p.id,speech:[{index:0,npc:p.id},{index:1,npc:'local:nell'}],choices:[],proposals:[]},usage:{}};
+}};
+const sceneRestored=await E.playTurn({state:missingCast.state,action:{type:'choice',choiceId:restoreChoice.id},narrator:restoredCastNarrator,dice:diceRoller([10])});
+const visitor=Object.values(sceneRestored.state.npcs).find(n=>n.name.en.toLowerCase()==='unregisteredperson');
+ok(visitor?.met&&visitor.saveLocal&&visitor.placeId===fs.location.placeId&&visitor.siteId===fs.location.siteId&&sceneRestored.response.speaker?.id===visitor.id&&sceneRestored.response.action.kind==='direction','confirmed participant is registered and their pending reply runs in the same turn');
+ok(sceneRestored.response.delta.bits===0&&!sceneRestored.response.delta.location&&!sceneRestored.response.check&&sceneRestored.state.party.companions.join()===fs.party.companions.join()&&sceneRestored.state.history.lastExchange.player===''&&!sceneRestored.state.history.castOffer,'no funds, player words, movement, recruitment, or remaining confirmation');
+const castAgain=await E.playTurn({state:sceneRestored.state,action:{type:'free',text:'(Have UnregisteredPerson answer again.)'},narrator:restoredCastNarrator,dice:diceRoller([10])});
+ok(Object.values(castAgain.state.npcs).filter(n=>n.name.en.toLowerCase()==='unregisteredperson').length===1&&castAgain.response.speaker?.id===visitor.id,'later requests use same registered participant, never duplicate');
+let rejectedStale=false;try{await E.playTurn({state:sceneRestored.state,action:{type:'choice',choiceId:restoreChoice.id},narrator:restoredCastNarrator,dice:diceRoller([10])})}catch(e){rejectedStale=e.code==='choice_unavailable'||String(e.message).includes('no longer available');}
+ok(rejectedStale,'confirmation cannot be reused after it commits');
+const knownElsewhere=await E.playTurn({state:fs,action:{type:'free',text:'(Have Oswin answer.)'},narrator:{...castingNarrator,async narrate(){throw new Error('absent scheduled/scenario character must not be teleported');}},dice:diceRoller([10])});
+ok(!knownElsewhere.state.history.castOffer&&!knownElsewhere.response.speaker,'existing absent scenario NPC is not teleported or duplicated');
+
 
 const multiPeople=[multiFixture.npcs['local:nell'],multiFixture.npcs['local:oswin']];
 ok(resolveNamedAddress('¡Hola, Óswin!',multiPeople,'es')?.greeting,'bilingual accented named greeting');
