@@ -4,7 +4,7 @@ import { engine, CHARACTER, makeCounter, makeService, signIn, client, rid, world
 import * as C from '../server/lib/continuity.mjs';
 import { notAnAct } from '../server/lib/engine.mjs';
 import { canonIdentity } from '../server/lib/npc-names.mjs';
-import { diceRoller } from '../server/lib/rng.mjs';
+import { diceRoller, canonical } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { validateState, LIMITS } from '../server/lib/state.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
@@ -279,7 +279,7 @@ for (const lang of ['en', 'es']) {
 {
   const scenes = [
     ['a bare name with a gesture', 1, 20, [['contrato a un guia', 'A freckled boy peels off the wall. "Pim," he says, tapping his chest. "Two Tides and I\'ll show you every alley."'], ['"trato hecho"', 'Pim beams and bows so low his cap falls off.']]],
-    ['the narrator states it', 1, 0, [['quiero contratar a un muchacho que conozca la ciudad como guia', 'You hire Pim, a quick-footed dock boy, as your guide. Nell rolls her eyes.']]],
+    ['the narrator states it', 1, 0, [['contrato a un muchacho que conozca la ciudad como guia', 'You hire Pim, a quick-footed dock boy, as your guide. Nell rolls her eyes.']]],
     ['the name comes later', 1, 20, [['le pago al chico 2 mareas para que nos guie', 'The boy snatches the coins out of the air. "Follow me!"'], ['"como te llamas?"', '"Pim," he says over his shoulder.'], ['seguimos caminando', 'The street narrows.']]],
     ['you are our guide', 1, 0, [['"quien eres?"', '"Pim. Everybody knows Pim," the lad says.'], ['"ok pim, eres nuestro guia"', 'Pim salutes. "This way, then!"']]],
     ['Spanish prose', 1, 30, [['contrato al joven como guía por 3 mareas', 'El joven, que dice llamarse Pim, se guarda las monedas y les hace una seña. "Por aquí", dice.']]],
@@ -303,6 +303,134 @@ for (const lang of ['en', 'es']) {
   }
 }
 
+// ---------------------------------------------------------------- wanting to hire is not hiring
+// Asked by Nova before the merge. A wish, a price, a plan, a memory or "I'll think about it" hires nobody and
+// costs nothing, even when the person is willing and even when the model marks it as accepted.
+{
+  const known = async lang => (await play(start(lang), t(lang, '"What is your name?"', '"¿Cómo te llamas?"'), t(lang, '"Pim," the boy answers.', '"Pim", responde el chico.'))).state;
+  const wishes = {
+    en: ['I want to hire Pim as a guide for 2 Tides', "I'd like to hire Pim for 2 Tides", 'I am thinking about hiring Pim as our guide for 2 Tides', "I'll hire Pim as our guide for 2 Tides after lunch", 'I will hire Pim tomorrow for 2 Tides', "Let's hire Pim as a guide for 2 Tides", '"Should I hire you as a guide for 2 Tides, Pim?"', '"How much do you charge to guide us, Pim?"', 'I hired Pim yesterday for 2 Tides', 'I look for a way to hire Pim for 2 Tides'],
+    es: ['Quiero contratar a Pim como guía por 2 Mareas', 'Quisiera contratar a Pim por 2 Mareas', 'Estoy pensando en contratar a Pim como guía por 2 Mareas', 'Voy a contratar a Pim como guía por 2 Mareas', 'Contrataré a Pim por 2 Mareas', 'Contratemos a Pim como guía por 2 Mareas', '"Pim, ¿te contrato como guía por 2 Mareas?"', '"Pim, ¿cuánto cobras por guiarnos?"', 'Contraté a Pim ayer por 2 Mareas', 'Busco la forma de contratar a Pim por 2 Mareas', 'Le pago luego 2 Mareas a Pim'],
+  };
+  for (const lang of ['en', 'es']) {
+    const base = await known(lang), pim = local(base, 'Pim').id, yes = t(lang, 'Pim nods. "Happy to," he says.', 'Pim asiente. "Con gusto", dice.');
+    for (const text of wishes[lang]) for (const extra of [{}, { proposals: [{ type: 'agreement', npc: pim, accepted: true }] }]) {
+      const r = await play(structuredClone(base), text, { ...reply(yes), ...extra });
+      ok(!r.state.party.companions.length && !r.state.npcs[pim].service && r.state.purse.bits === base.purse.bits, lang + ' not a hire: ' + text);
+    }
+    // The person is willing and waits; the player's own yes closes it, once.
+    let r = await play(structuredClone(base), t(lang, 'I want to hire Pim as a guide for 2 Tides', 'Quiero contratar a Pim como guía por 2 Mareas'), yes);
+    ok(seen.narrate.resolution.agreement.undecided && seen.narrate.resolution.agreement.noPayment && r.response.narration.endsWith(t(lang, 'Pim waits for your decision.', 'Pim espera tu decisión.')), lang + ' the willing person waits for the player');
+    r = await play(r.state, t(lang, '"Deal, 2 Tides."', '"Trato hecho, 2 Mareas."'), t(lang, 'Pim pockets the coins. "This way," he says.', 'Pim se guarda las monedas. "Por aquí", dice.'));
+    ok(r.state.party.companions.includes(pim) && base.purse.bits - r.state.purse.bits === 20, lang + ' the player closes the deal and pays once');
+    r = await play(structuredClone(base), t(lang, '"Deal? I will think about it."', '"De acuerdo, lo pensaré."'), yes);
+    ok(!r.state.party.companions.length && r.state.purse.bits === base.purse.bits, lang + ' putting it off is not a deal');
+    // Somebody else's nod is not the hired person's yes.
+    r = await play(structuredClone(base), t(lang, '*I hire the boy as a guide for 2 Tides*', '*Contrato al chico como guía por 2 Mareas*'), t(lang, 'Nell nods. "Good idea," she says. The boy studies your boots.', 'Nell asiente. "Buena idea", dice. El chico te mira las botas.'));
+    ok(!r.state.party.companions.length && r.state.purse.bits === base.purse.bits, lang + ' only their own yes counts');
+    // An old journal: a wish recovers a hire only when the story itself settled it, and never charges.
+    const old = lines => { const s = start(lang); s.history.turns = lines.length; return E.reconcile(s, lines.map(([text, narration], i) => ({ turn: i + 1, kind: 'free', actionId: null, text, narration, end: null }))); };
+    const ask = [t(lang, '"What is your name?"', '"¿Cómo te llamas?"'), t(lang, '"Pim," the boy answers.', '"Pim", responde el chico.')], wish = wishes[lang][0];
+    let s = old([ask, [wish, yes]]); ok(local(s, 'Pim') && !s.party.companions.length, lang + ' an old wish stays a wish');
+    s = old([ask, [wish, t(lang, 'You hire Pim as your guide. "Deal," he says.', 'Contratas a Pim como guía. "Trato hecho", dice.')]]); ok(s.party.companions.length === 1 && s.purse.bits === start(lang).purse.bits, lang + ' an old hire the story settled is recovered for free');
+  }
+}
+
+// ---------------------------------------------------------------- opening and closing, again and again
+for (const lang of ['en', 'es']) {
+  let say = reply('…');
+  const narrator = { id: 'script', live: false, interpret: async () => ({ proposal: { affordance: null, intent: 'x', check: null }, usage: {} }), narrate: async () => ({ proposal: say, usage: {} }) };
+  const env = { SOLO_USER_TURNS_PER_MINUTE: '1000', SOLO_USER_DAILY_TURNS: '1000' };
+  const first = makeService({ narrator, env }), { db } = first, { cookie } = signIn(db, { email: `reopen-${lang}@example.test` });
+  // A new service each time: nothing can be remembered between openings except the database.
+  const open = () => client(makeService({ db, narrator, env }).service, cookie);
+  const made = await open().post('/api/solo/saves', { requestId: rid(), character: CHARACTER, startId: 'goldwind', language: lang });
+  const id = made.body.save.id, path = '/api/solo/saves/' + id, raw = () => db.sql.prepare('SELECT state,version FROM solo_saves WHERE id=?').get(id), state = () => JSON.parse(raw().state), put = s => db.sql.prepare('UPDATE solo_saves SET state=? WHERE id=?').run(JSON.stringify(s), id);
+  const act = async (action, words) => { say = reply(words); const r = await open().post(path + '/turns', { turnId: rid('t'), expectedVersion: raw().version, action: typeof action === 'string' ? free(action) : action }); if (r.status !== 200) throw new Error(JSON.stringify(r.body)); return r.body; };
+  const crowd = s => Object.values(s.npcs).filter(n => n.id.startsWith('local:scene:')).map(n => n.id + ':' + n.name.en + ':' + n.status + ':' + (n.service?.kind || '')).join('|');
+  { const s = state(); s.location = { placeId: s.npcs[NELL].placeId, siteId: s.npcs[NELL].siteId }; s.npcs[NELL].met = true; s.history.focus = NELL; put(s); }
+  await act(t(lang, '*I hire the boy as our guide and offer him 2 Tides* "What is your name?"', '*Contrato al muchacho como guía y le ofrezco 2 Mareas* "¿Cómo te llamas?"'), t(lang, '"Pim," he answers, and pockets the coins. "Deal."', '"Pim", responde, y se guarda las monedas. "Trato hecho."'));
+  await act(t(lang, '"And you?"', '"¿Y tú quién eres?"'), t(lang, '"Orrik," says the porter. "I carry crates."', '"Orrik", dice el cargador. "Cargo cajas."'));
+  { const s = state(); for (const n of Object.values(s.npcs)) if (n.id.startsWith('local:scene:')) delete s.npcs[n.id]; s.party.companions = []; delete s.socialContinuity; delete s.history.continuity; s.history.focus = NELL; s.history.lastExchange = null; put(s); }
+  const stored = raw().state, before = state();
+  const one = JSON.stringify((await open().get(path)).body);
+  for (let i = 0; i < 25; i++) { const A = open(); if (JSON.stringify((await A.get(path)).body) !== one) throw new Error('view changed'); await A.get(path + '/turns'); await A.get(path + '/export'); }
+  ok(raw().state === stored, lang + ' opening twenty-six times writes nothing');
+  const view = JSON.parse(one).view, cast = crowd(view), guide = view.party.companions[0];
+  ok(view.party.companions.length === 1 && view.npcs[guide].name.en === 'Pim' && view.purse.bits === before.purse.bits, lang + ' and always shows the same recovered guide');
+  // Writes that are not turns, then more openings, then play, then more openings.
+  for (const language of [lang === 'es' ? 'en' : 'es', lang]) ok((await open().post(path + '/language', { expectedVersion: raw().version, language })).status === 200, lang + ' language switch');
+  for (let i = 0; i < 5; i++) await open().get(path);
+  ok(crowd(state()) === cast && state().party.companions.length === 1 && state().purse.bits === before.purse.bits, lang + ' saved once by the first write, not once per write');
+  for (let i = 0; i < 4; i++) { await act(t(lang, 'I walk on', 'Sigo caminando'), t(lang, 'The street narrows.', 'La calle se estrecha.')); await open().get(path); }
+  ok(crowd(state()) === cast && state().npcs[guide].memory.filter(m => /guide/.test(m.text)).length === 1 && state().purse.bits === before.purse.bits, lang + ' playing and reopening adds nobody and nothing');
+  const undone = await open().post(path + '/retcon', { expectedVersion: raw().version, requestId: rid() });
+  for (let i = 0; i < 5; i++) await open().get(path);
+  ok(undone.status === 200 && crowd(state()) === cast, lang + ' nor does a Retcon in between');
+  // The id shown when opening is the id that can be acted on, and a goodbye survives every reopening.
+  await act({ type: 'choice', choiceId: 'dismiss:' + guide }, t(lang, 'You part ways.', 'Se separan.'));
+  for (let i = 0; i < 10; i++) await open().get(path);
+  ok(!state().party.companions.length && !(await open().get(path)).body.view.party.companions.length, lang + ' a dismissed guide stays dismissed');
+}
+
+// ---------------------------------------------------------------- the emergency reply
+// It waits with the player: no time, coins, items, health, attempts or memory, and never the same one twice.
+for (const lang of ['en', 'es']) {
+  const cost = s => { const c = structuredClone(s); for (const k of ['turns', 'continuity', 'held', 'focus']) delete c.history[k]; return canonical(c); };
+  let s = (await play(start(lang), t(lang, '"What is your name?"', '"¿Cómo te llamas?"'), t(lang, '"Pim," the boy answers.', '"Pim", responde el chico.'))).state;
+  const pim = local(s, 'Pim').id, room = E.affordances(s).find(a => a.id === 'lodging:rent');
+  if (room?.available) { s = (await play(s, { type: 'choice', choiceId: 'lodging:rent' }, 'x')).state; s = (await play(s, { type: 'choice', choiceId: 'lodging:leave' }, 'x')).state; s.time.elapsedMinutes = s.lodging.expiresAt - 8; s = (await play(s, t(lang, 'I walk on', 'Sigo caminando'), 'x')).state; }
+  ok(s.lodging && s.time.elapsedMinutes === s.lodging.expiresAt - 3, lang + ' a paid room with three minutes left');
+  const wrong = { ...reply(t(lang, 'Nell shrugs. "No idea," says Nell.', 'Nell se encoge de hombros. "Ni idea", dice Nell.')), speaker: NELL, proposals: [{ type: 'time', minutes: 60 }, { type: 'npc_memory', npc: NELL, text: 'x' }, { type: 'event', text: 'x' }] };
+  const line = t(lang, 'Pim, what do you think?', 'Pim, ¿qué opinas?');
+  let r = await play(s, line, wrong), h = r.state;
+  ok(r.response.action.kind === 'held' && r.response.narration.startsWith('Pim') && r.response.delta.minutes === 0 && r.response.delta.bits === 0, lang + ' the emergency reply is free');
+  ok(cost(h) === cost(s) && h.lodging && h.history.focus === pim && h.history.turns === s.history.turns + 1, lang + ' nothing of the character is spent, not even the room');
+  ok(!JSON.stringify([h.history.recent, h.history.lastExchange, h.history.summary, h.npcs[pim]]).includes(r.response.narration), lang + ' the narrator never reads it back');
+  // The same failure again does not produce it again: the scene goes on.
+  r = await play(h, line, wrong);
+  ok(seen.narrate.conversation.retryNote && r.response.action.kind !== 'held' && r.response.narration.includes('Nell') && !r.state.history.held, lang + ' never twice in a row');
+  r = await play(h, line, t(lang, 'Pim grins. "Left at the well," he says.', 'Pim sonríe. "A la izquierda en el pozo", dice.'));
+  ok(r.response.speaker.id === pim && !r.state.history.held, lang + ' and the conversation simply continues');
+  await play(r.state, line, 'x'); ok(!seen.narrate.conversation.retryNote, lang + ' the note to the narrator is given once');
+  // A hire caught by it is neither closed nor charged, and the offer on the table survives.
+  const offered = (await play(structuredClone(s), t(lang, '"How much to be our guide?"', '"¿Cuánto por ser nuestro guía?"'), { ...reply(t(lang, '"Two Tides," says Pim.', '"Dos Mareas", dice Pim.')), speaker: pim })).state;
+  r = await play(offered, t(lang, '*I hire Pim as our guide for 2 Tides*', '*Contrato a Pim como guía por 2 Mareas*'), wrong);
+  ok(r.response.action.kind === 'held' && !r.state.party.companions.length && r.state.purse.bits === offered.purse.bits, lang + ' no hire and no coins on an emergency reply');
+  r = await play(r.state, t(lang, '"Deal, here you go."', '"Trato hecho, aquí tienes."'), t(lang, 'Pim takes the coins. "This way," he says.', 'Pim toma las monedas. "Por aquí", dice.'));
+  ok(r.state.party.companions.includes(pim) && offered.purse.bits - r.state.purse.bits === 20, lang + ' the terms were not forgotten: closed and paid once');
+  // What the engine had already resolved is told as such: the coins the player handed over, once.
+  r = await play(offered, t(lang, 'I hand Pim 1 Tide', 'Le pago 1 Marea a Pim'), wrong);
+  ok(r.response.action.kind === 'pay' && offered.purse.bits - r.state.purse.bits === 10 && /10/.test(r.response.narration), lang + ' an ordered payment is reported, not hidden behind a neutral line');
+  // Turning to somebody else is the player's move, and stands even if the reply is unusable.
+  r = await play(s, t(lang, 'I ask another person about the tide', 'Pregunto a otra persona por la marea'), wrong);
+  ok(r.response.action.kind === 'held' && r.state.history.focus === null && r.state.history.lastExchange === null, lang + ' the previous conversation does not come back by itself');
+  // Other unusable replies: ten in a row cost nothing, and no two consecutive lines are the same.
+  const oswin = Object.values(s.npcs).find(n => n.id !== NELL && !n.id.startsWith('local:scene:') && n.saveLocal && (n.siteId ?? null) !== s.location.siteId); oswin.met = true;
+  const canon = [...W.entries.values()].find(e => e.category === 'folk' && /^\p{Lu}\p{Ll}{3,} \p{Lu}\p{Ll}+$/u.test(e.title.en)).title.en;
+  for (const [reason, bad] of [['absent', { ...reply('"x"'), speaker: oswin.id }], ['name', reply(t(lang, `A man named ${canon} nods.`, `Un hombre llamado ${canon} asiente.`))], ['bookkeeping', reply(t(lang, '[GM: not recorded in the game state.]', '[GM: no quedó registrado en el estado del juego.]'))]]) {
+    let now = structuredClone(s), last = ''; const begin = cost(now);
+    for (let i = 0; i < 10; i++) { const q = await play(now, t(lang, 'I look at the sails', 'Miro las velas'), bad); if (q.state.history.held?.reason !== reason) throw new Error('FAILED: ' + lang + ' ' + reason + ' ' + q.response.narration); if (q.response.narration === last) throw new Error('FAILED: repeated ' + reason); last = q.response.narration; now = q.state; }
+    ok(cost(now) === begin, lang + ' ten unusable replies in a row cost nothing: ' + reason);
+    validateState(now, W);
+  }
+}
+{
+  // Through the service: it is a turn like any other (version, journal, Retcon), and never evidence of anything.
+  let say; const narrator = { id: 'script', live: false, interpret: async () => ({ proposal: { affordance: null, intent: 'x', check: null }, usage: {} }), narrate: async () => ({ proposal: say, usage: {} }) };
+  const { db, service } = makeService({ narrator, env: { SOLO_USER_TURNS_PER_MINUTE: '1000', SOLO_USER_DAILY_TURNS: '1000' } }), { cookie } = signIn(db, { email: 'held@example.test' }), A = client(service, cookie);
+  const id = (await A.post('/api/solo/saves', { requestId: rid(), character: CHARACTER, startId: 'goldwind', language: 'en' })).body.save.id, path = '/api/solo/saves/' + id;
+  const row = () => db.sql.prepare('SELECT state,version FROM solo_saves WHERE id=?').get(id), act = async (text, p) => { say = p; return (await A.post(path + '/turns', { turnId: rid('t'), expectedVersion: row().version, action: free(text) })).body; };
+  { const s = JSON.parse(row().state); s.location = { placeId: s.npcs[NELL].placeId, siteId: s.npcs[NELL].siteId }; s.npcs[NELL].met = true; db.sql.prepare('UPDATE solo_saves SET state=? WHERE id=?').run(JSON.stringify(s), id); }
+  await act('"What is your name?"', reply('"Pim," the boy answers.'));
+  const purse = JSON.parse(row().state).purse.bits, clock = JSON.parse(row().state).time.elapsedMinutes;
+  const heldTurn = await act('Pim, I hire you as our guide for 2 Tides', { ...reply('Nell laughs. "Deal!" says Nell.'), speaker: NELL });
+  ok(heldTurn.turn.action.kind === 'held' && heldTurn.retconAvailable && JSON.parse(row().state).time.elapsedMinutes === clock, 'held through the service, with Retcon available');
+  { const s = JSON.parse(row().state); s.history.continuity = 0; for (const n of Object.values(s.npcs)) if (n.id.startsWith('local:scene:')) delete s.npcs[n.id]; delete s.socialContinuity; s.history.focus = null; delete s.history.held; db.sql.prepare('UPDATE solo_saves SET state=? WHERE id=?').run(JSON.stringify(s), id); }
+  const view = (await A.get(path)).body.view; ok(!view.party.companions.length && view.purse.bits === purse, 'an emergency reply is never read as an agreement');
+  ok((await A.get(path + '/turns')).body.turns.length === 2, 'the journal stays readable');
+}
+
 // ---------------------------------------------------------------- the provider repairs inside its allowance
 {
   const calls = [], answers = [];
@@ -316,6 +444,9 @@ for (const lang of ['en', 'es']) {
   calls.length = 0; answers.push(wrong, wrong); r = await n.narrate(ctx);
   ok(calls.length === 2 && r.proposal.speaker === NELL, 'never a third call; the engine settles the rest');
   calls.length = 0; answers.push(wrong); await n.withAttempts(1).narrate(ctx); ok(calls.length === 1, 'a single-attempt turn is respected');
+  calls.length = 0; answers.push(reply('Pim pockets the coins and grins. "Deal," he says.', { speaker: id }), right);
+  await n.narrate({ ...ctx, resolution: { affordance: null, delta: {}, agreement: { undecided: true, noPayment: true } } });
+  ok(calls.length === 2 && /has not agreed or paid/.test(calls[1].messages.at(-1).content), 'a wish narrated as a closed deal gets the same single repair');
   const echo = 'The clerk taps the counter and says the office opens at the third bell, that the queue forms by the blue door and that nobody gets in without a stamped slip from the harbor.';
   calls.length = 0; answers.push(reply(echo), right); await n.narrate({ ...ctx, conversation: { focus: null, lastExchange: { player: 'x', reply: echo } } });
   ok(calls.length === 2, 'the same reply twice in a row is asked to move on');

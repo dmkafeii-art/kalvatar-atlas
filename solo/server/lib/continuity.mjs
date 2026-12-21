@@ -256,6 +256,26 @@ export function isAcceptance(text, bits = null) {
   if (!ACCEPTS.test(t) || isRefusal(text)) return false;
   return CLOSED.test(t) || !coinAmounts(t).some(n => n !== bits);
 }
+// The scene itself calls the deal done. Needed to recover, from an old journal, a hire the player had only wished for.
+export const isSettled = (text, bits = null) => isAcceptance(text, bits) && CLOSED.test(fold(stripSystemTalk(text).text));
+// The prose without what other known people do and say, so that somebody else's nod is never the hired person's yes.
+export function withoutOthers(narration, names) {
+  let text = stripSystemTalk(narration).text;
+  const others = [...new Set(names.flatMap(n => [n, String(n).split(' ')[0]]).filter(n => n && n.length >= 2))];
+  if (!others.some(n => text.includes(n))) return text;
+  const mine = new Set(quoteNames(text).filter(q => others.some(n => first(n) === first(q.name))).map(q => q.index)), someone = new Set(quoteNames(text).map(q => q.index));
+  const spans = [...text.matchAll(QUOTED)].map((q, i) => ({ i, at: q.index, end: q.index + q[0].length })), cut = [];
+  for (const q of spans) if (mine.has(q.i)) cut.push([q.at, q.end]);
+  const outside = text.replace(QUOTED, m => '"' + '_'.repeat(Math.max(0, m.length - 2)) + '"');
+  for (const name of others) for (const m of outside.matchAll(named('others', name, esc => new RegExp(`(?<![\\p{L}])${esc}(?![\\p{L}'’])\\s+\\p{Ll}[^.,;:!?…"“«\\n]*?(?=[.,;:!?…"“«\\n]|\\s(?:and|while|as|but|y|e|mientras|pero)\\s|$)`, 'gu')))) {
+    cut.push([m.index, m.index + m[0].length]);
+    // Their next line, when it follows straight on and nobody else is given it.
+    const next = spans.find(q => q.at >= m.index + m[0].length);
+    if (next && !someone.has(next.i) && /^[\s.,:;!?…—–-]*$/u.test(outside.slice(m.index + m[0].length, next.at))) cut.push([next.at, next.end]);
+  }
+  for (const [a, b] of cut.sort((x, y) => y[0] - x[0])) text = text.slice(0, a) + ' ' + text.slice(b);
+  return text;
+}
 // Not a clear yes, but the person stays and nobody bargains: enough for company, never for coins.
 export function staysOn(text, name, bits) {
   if (isRefusal(text) || !name || !actsInProse(text, name)) return false;
@@ -274,6 +294,16 @@ export function agreementIntent(text, { judge = () => null, before = null } = {}
   const did = deeds(text), all = words(text);
   return did && did !== all && readIntent(did, judge(did), before) || readIntent(all, judge(all), before);
 }
+// How far the player has gone. Only the present, said as done, is a deal on their side:
+//   act      "contrato a Pim", "I hire the boy", "deal, here you go"
+//   request  "guía el camino", "can you guide us?": somebody may do it at once, but no coins move
+//   wish     "quiero contratar…", "I'll hire…", "¿cuánto cobras…?", "contraté…", "lo pensaré": wanting, asking,
+//            planning, remembering or putting it off. Nobody joins and nothing is paid until the player says so.
+const NOT_DONE = /\b(?:contratar(?:l[oa]s?|te|me|nos)?|contrat(?:e|emos|are|aremos|aria|ariamos|aba|abamos)|contratando|hiring|(?:to|will|would|could|can|may|might|should|shall|must|let'?s|let me|gonna|wanna|'ll|'d) (?:\w+ )?(?:hire|employ)|(?:he|has|ha|hemos|habia|habiamos) contratado|(?:have|had|has|'ve|'d|just|already|i|we) hired)\b/u;
+const DONE = /\b(?:(?:i'?ll|i will|we'?ll|we will) hire you|(?:you'?re|you are|consider yourself) hired|(?:quedas?|estas?|esta) contratad[oa])\b/u;
+const PUT_OFF = /\b(?:lo pensare|lo pienso|pensarlo|pensarmelo|lo pensamos|dejame (?:pensar|ver)|think (?:about it|it over)|let me (?:think|see)|sleep on it|(?:mas tarde|en otro momento|otro dia|despues de|antes de|en cuanto|cuando|apenas) [^.;!?]{2,}|(?:primero|first|luego|despues|later|then|tomorrow)[^.;,!?]{0,25}(?:contrat|hire|pag|pay)\w*|(?:pago|doy|entrego|contrato|pay|give|hire)(?: (?:you|him|her|them))? (?:luego|despues|mas tarde|manana|later|tomorrow)|(?:luego|despues|mas tarde|later on)[.!\s]*$|(?:later|after (?:the|we|i|lunch|dinner|that)|once (?:we|i)|when (?:we|i)|another (?:day|time)|ayer|yesterday|anoche|last night|hace (?:un|dos|tres|rato|unos)))\b/u;
+const PRICE = /\b(?:how much|what (?:do|would|will) you charge|your (?:price|rate|fee)|cuanto|cobras|cobra|cobrarias|que precio|tu precio|tu tarifa)\b/u;
+const levelOf = (t, form, asked) => PUT_OFF.test(t) || PRICE.test(t) ? 'wish' : ['hire', 'close'].includes(form) ? !DONE.test(t) && (asked || NOT_DONE.test(t)) ? 'wish' : 'act' : 'request';
 function readIntent(text, act, before) {
   const t = fold(text).replace(CONTRACT_NOUN, ' ');
   if (!t || act === 'negation' || act === 'hypothetical' || act === 'inquiry') return null;
@@ -288,13 +318,14 @@ function readIntent(text, act, before) {
   const asked = act === 'question';
   const own = coinAmounts(text), quoted = close && !own.length ? coinAmounts(before?.reply || '') : [];
   const named = [...new Set(own.length ? own : quoted)];
-  return { service: kind, form: hire ? 'hire' : close ? 'close' : serve ? 'serve' : 'invite', question: asked,
-    // Exactly one clear figure, in a statement, can move coins. Anything else is talk about money.
-    bits: named.length === 1 ? named[0] : null, pays: !asked && (hire || close) && named.length === 1 };
+  const form = hire ? 'hire' : close ? 'close' : serve ? 'serve' : 'invite', level = levelOf(t, form, asked);
+  return { service: kind, form, level,
+    // Exactly one clear figure, in a deal the player has closed, can move coins. Anything else is talk about money.
+    bits: named.length === 1 ? named[0] : null, pays: level === 'act' && named.length === 1 };
 }
 // The name inside "I hire Tavi as a guide" / "contrato a Tavi como guía".
 export function hiredName(text) {
-  const m = String(text || '').match(new RegExp(`(?<!\\p{L})(?:[Hh]ire|[Ee]mploy|[Cc]ontrat(?:o|amos|ar)(?:\\s+a)?|(?:guía|guide|chico|muchacho|joven|lad|boy|llamad[oa]|named|called))\\s+(?:a\\s+)?(${NAME})`, 'u'));
+  const m = String(text || '').match(new RegExp(`(?<!\\p{L})(?:[Hh]ire|[Ee]mploy|[Cc]ontrat(?:o|é|amos|ar|aré|ado|emos)(?:\\s+a)?|[Hh]ired|(?:guía|guide|chico|muchacho|joven|lad|boy|llamad[oa]|named|called))\\s+(?:a\\s+)?(${NAME})`, 'u'));
   return m ? properName(m[1]) : null;
 }
 
@@ -303,7 +334,7 @@ export function hiredName(text) {
 const GIVE = /^(?:(?:i|then i|yo|entonces) )?(?:pay|give|hand|tip|toss|slip|offer|(?:le|les|te) (?:pago|doy|entrego|paso|lanzo|deslizo)|pago|doy|entrego)\b/u;
 export function paymentIntent(text, { judge = () => null } = {}) {
   const did = deeds(text);
-  if (!did || judge(did)) return null;
+  if (!did || judge(did) || PUT_OFF.test(fold(did))) return null;
   const t = fold(did).replace(/^[\s*]+|[\s*.!]+$/gu, '').trim();
   if (!GIVE.test(t)) return null;
   const amounts = coinAmounts(t);
@@ -396,7 +427,7 @@ function admitted(narration, tableTalk = false) {
 // register anyone unasked; enough once the player calls that same person.
 const spokenOf = (narration, name) => { const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return new RegExp(`["“«][^"”»]*(?<![\\p{L}])${esc}\\s*[,!?.]`, 'u').test(stripSystemTalk(narration).text) && somebody(narration); };
 const somebody = narration => new RegExp(`(?<!\\p{L})${PERSON}(?!\\p{L})`, 'u').test(stripSystemTalk(narration).text);
-const SKIP_KINDS = new Set(['ooc', 'continuity', 'inventory-correction', 'bank', 'restore']);
+const SKIP_KINDS = new Set(['ooc', 'held', 'continuity', 'inventory-correction', 'bank', 'restore']);
 /**
  * Brings a save up to date with its own confirmed journal. Pure over its inputs: the same save and the same
  * turns always give the same result, and a second pass changes nothing. `turns` must already exclude undone
@@ -418,6 +449,9 @@ export function reconcileHistory(state, turns, { world, npcLimit, companionLimit
     if (gone) open.delete(gone);
     if (typeof t.narration !== 'string') continue;
     const slip = admitted(t.narration, t.kind === 'ooc');
+    // Known people other than whoever is being hired: their nods and lines are not the answer.
+    const others = Object.values(state.npcs).filter(n => n.met && !isImprovised(state, n)).map(n => both(n.name)[0]), answer = withoutOthers(t.narration, others);
+    const agreed = a => (a.level === 'wish' ? isSettled : isAcceptance)(answer, a.bits);
     if (SKIP_KINDS.has(t.kind) && !(t.kind === 'ooc' && slip)) continue;
     const table = t.kind === 'ooc', text = table ? '' : t.text || '', ask = table ? null : agreementIntent(text, { judge, before });
     const seen = table ? [] : introducedPeople(t.narration, { ask: text, world, self: state.character?.name, before: older });
@@ -425,7 +459,7 @@ export function reconcileHistory(state, turns, { world, npcLimit, companionLimit
     const call = calledName(text), hiring = ask ? hiredName(text) : null;
     for (const name of [only, call?.name, hiring, slip?.name].filter(Boolean)) {
       if (seen.some(p => first(p.name) === first(name)) || canonIdentity(world, name) || first(name) === first(state.character?.name || '')) continue;
-      if (slip && first(slip.name) === first(name) || actsInProse(t.narration, name) || only === name && spokenOf(t.narration, name) || ask && hiring === name && isAcceptance(t.narration, ask.bits)) seen.push({ name, via: 'acts' });
+      if (slip && first(slip.name) === first(name) || actsInProse(t.narration, name) || only === name && spokenOf(t.narration, name) || ask && hiring === name && agreed(ask)) seen.push({ name, via: 'acts' });
     }
     const here = [];
     for (const p of seen) {
@@ -449,14 +483,14 @@ export function reconcileHistory(state, turns, { world, npcLimit, companionLimit
     // Who the agreement was with: named outright, the person being addressed, or the only one who appeared.
     if (ask || slip) {
       const named = [slip?.name, hiring, call?.name].filter(Boolean).map(find).find(n => n && isImprovised(state, n));
-      const firm = ask && ['hire', 'close'].includes(ask.form), other = [hiring, call?.name].filter(Boolean).flatMap(n => knownAs(state, n)).some(n => !isImprovised(state, n));
+      const firm = ask && ask.level === 'act', other = [hiring, call?.name].filter(Boolean).flatMap(n => knownAs(state, n)).some(n => !isImprovised(state, n));
       let target = named || (here.length === 1 ? here[0] : null) || (firm && !other && before?.with ? state.npcs[before.with] : null);
       // They agreed without saying who they are: they join under the name of their work until they do.
-      if (!target && firm && !other && !only && created < MAX_FROM_HISTORY && isAcceptance(t.narration, ask.bits) && somebody(t.narration) && !quoteNames(t.narration).some(q => knownAs(state, q.name).length)) {
+      if (!target && ask && ['hire', 'close'].includes(ask.form) && !other && !only && created < MAX_FROM_HISTORY && agreed(ask) && somebody(t.narration) && !quoteNames(t.narration).some(q => knownAs(state, q.name).length)) {
         target = registerPerson(state, { serviceKind: ask.service, ...where, turn: t.turn, limit: npcLimit });
         if (target) { created++; here.push(target); changes.push({ type: 'person', id: target.id, turn: t.turn }); }
       }
-      if (target && isImprovised(state, target) && wanted(both(target.name)[0]) && (slip && (!slip.name || sameName(target, slip.name)) || ask && (isAcceptance(t.narration, ask.bits) || firm && both(target.name).some(n => staysOn(t.narration, n, ask.bits)))))
+      if (target && isImprovised(state, target) && wanted(both(target.name)[0]) && (slip && (!slip.name || sameName(target, slip.name)) || ask && (agreed(ask) || firm && both(target.name).some(n => staysOn(t.narration, n, ask.bits)))))
         open.set(target.id, { service: slip && !ask ? slip.service : ask.service, turn: t.turn, bits: ask?.bits || 0 });
     }
     for (const [id] of open) if (both(state.npcs[id].name).some(n => leavesInProse(t.narration, n))) open.delete(id);
@@ -491,8 +525,9 @@ export function repeatsReply(narration, last) {
 // player asked for (the other voice is named too) and whenever the person does anything at all in the prose.
 export function wrongVoice(proposal, ctx) {
   const to = ctx.conversation?.addressed, action = ctx.resolution?.affordance?.kind;
-  if (!to || !ctx.npcs?.some(n => n.id === to.id) || ctx.resolution?.delta?.location || action && !['talk', 'social', 'pay'].includes(action)) return false;
-  const voices = [...new Set([proposal.speaker, ...(Array.isArray(proposal.speech) ? proposal.speech.map(s => s?.npc) : [])].filter(Boolean))];
+  if (!to || !ctx.npcs?.some(n => n.id === to.id) || ctx.resolution?.check || ctx.resolution?.delta?.location || action && !['talk', 'social', 'pay'].includes(action)) return false;
+  const told = quoteNames(proposal.narration).map(q => ctx.npcs.find(n => first(n.name) === first(q.name))?.id);
+  const voices = [...new Set([proposal.speaker, ...(Array.isArray(proposal.speech) ? proposal.speech.map(s => s?.npc) : []), ...told].filter(Boolean))];
   if (!voices.length || voices.includes(to.id)) return false;
   if ([to.name, to.name.split(' ')[0]].some(n => actsInProse(proposal.narration, n) || quoteNames(proposal.narration).some(q => first(q.name) === first(n)))) return false;
   const said = ' ' + foldNpcName(ctx.input?.inCharacter) + ' ';
@@ -502,6 +537,7 @@ export function replyFault(proposal, ctx) {
   if (!proposal || typeof proposal.narration !== 'string' || ctx?.input?.oocOnly || ctx?.resolution?.oocOnly) return null;
   if (wrongVoice(proposal, ctx)) { const { name } = ctx.conversation.addressed; return { code: 'addressee', hint: `The player is speaking to ${name}. ${name} answers, not someone else.` }; }
   if (stripSystemTalk(proposal.narration).text.length < 40 && proposal.narration.length >= 40) return { code: 'bookkeeping', hint: 'Stay inside the story. Never mention records, the game state or errors; narrate the scene.' };
+  if (ctx.resolution?.agreement?.undecided && /\b(?:pockets?|takes?|snatches) (?:the|your) (?:coins?|money|tides?|bits?)\b|\b(?:se guarda|toma|guarda) (?:las|la|el|tus) (?:monedas?|mareas?|olas?|dinero|paga)\b/u.test(fold(proposal.narration))) return { code: 'premature', hint: 'The player has not agreed or paid yet. The person may state terms and then waits for the answer.' };
   if (repeatsReply(proposal.narration, ctx.conversation?.lastExchange?.reply)) return { code: 'repeat', hint: 'That repeats the previous reply. Move the scene forward with something new.' };
   return null;
 }

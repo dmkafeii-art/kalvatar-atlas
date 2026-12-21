@@ -27,8 +27,10 @@ Everything lives in `lib/continuity.mjs` (deterministic, bilingual, no model cal
 
 - **People.** After each narration the engine saves whoever the prose introduces by name, unless the name belongs to a published Atlas figure, the player or a personal contact still being searched for. Somebody who agrees without a name joins under their trade and is renamed, not duplicated, when they say it.
 - **Agreements.** Hiring, "deal", "lead the way" and "come with us" to an improvised person become an agreement: `npc.service = {kind, since, bits, paid}` and a place in the party, so they travel, wait outside private rooms and can be dismissed like any companion. Scenario, personal and Atlas people keep their own recruitment rules.
-- **Coins.** One clear figure, a statement (never a question) and a clear yes: paid once, by the engine. A named price is an offer back. An ambiguous reply can give company, never spend coins. Repeating a settled hire is free. "I hand X 2 Tides" is now a real transaction; goods, rent and passage keep their own actions.
+- **Wanting is not hiring.** Only the present, said as done, is a deal on the player's side: "contrato a Pim", "I hire the boy", "deal, here you go". Wishes, plans, prices, questions, memories and "I'll think about it" hire nobody and pay nothing, even if the person is willing and even if the model marks it as accepted: the person waits for the player's decision. "Lead the way" and "come with us" can bring company, never a charge. Only the hired person's own yes counts, not somebody else's nod.
+- **Coins.** One clear figure, a closed deal and a clear yes: paid once, by the engine. A named price is an offer back. An ambiguous reply can give company, never spend coins. Repeating a settled hire is free. "I hand X 2 Tides" is now a real transaction; goods, rent and passage keep their own actions.
 - **Who answers.** The person called by name is the addressee for both models. Absent or unknown people are marked as such and nobody answers for them. If only others reply, the provider asks once more **inside the existing two-attempt allowance**; if it still fails, the engine keeps the player with the person they addressed. Quote owners are corrected from the prose.
+- **Emergency reply.** When a reply has to be discarded and nothing had been resolved, the turn is *held*: a neutral line, no time, coins, items, health, attempts, room time or standing, and nothing written where the narrator reads (`history.held` keeps only the turn, the reason and a count). The next prompt says once what went wrong. Somebody else answering is held at most once in a row, then the scene goes on as told; other reasons change the line each time. What the engine had already resolved, such as an ordered payment, is committed and told as such.
 - **Immersion.** Bookkeeping talk is removed from in-character narration, summaries and memory, with quote indexes kept in step. Table talk (OOC) is untouched. Two engine fallbacks were reworded.
 - **Objectives.** A new search replaces one captured in passing, finding the person or thing completes it, and after 12 turns without interest it rests. Objectives the player wrote or paused stay theirs. Nothing is rewarded.
 - **Loops.** Word order, courtesy and filler no longer hide a repeated request; a reply that repeats the previous one is asked to move on, inside the same allowance.
@@ -43,10 +45,10 @@ Both receive the same addressee, cast and `service` from one engine context. Hir
 
 1. The database finds up to 60 turns where work or company was on the table, or where the DM admitted a slip.
 2. The engine reads only the scenes around the ten most telling ones, plus later mentions of whoever comes back (they may have left since).
-3. People, place, agreement and last exchange are restored. **Coins, items, quests, rewards, health, time and standing are never touched**, and the agreement is recorded as settled, so it cannot be charged again.
+3. People, place, agreement and last exchange are restored. A hire the player had only wished for is recovered only if the story itself called it settled. **Coins, items, quests, rewards, health, time and standing are never touched**, and the agreement is recorded as settled, so it cannot be charged again.
 4. Everyone else from an old scene returns when the player calls them by name.
 
-Undone (Retcon) turns and discarded branches are never evidence. Reading writes nothing; the next turn commits it. A second pass changes nothing. If the journal cannot be read, the save opens exactly as before. No migration, no script and no access to anybody's save is needed: an affected player opens the game and goes on.
+Undone (Retcon) turns and discarded branches are never evidence. Reading writes nothing; the next turn commits it. A second pass changes nothing: tested with 26 openings on fresh servers, and again between language changes, turns, a Retcon and a dismissal. If the journal cannot be read, the save opens exactly as before. No migration, no script and no access to anybody's save is needed: an affected player opens the game and goes on.
 
 ## Retcon
 
@@ -54,9 +56,13 @@ Undoing the hire returns the coins and removes the guide, and the journal does n
 
 ## Safety
 
-- No schema migration. New fields are optional (`history.continuity`, `npc.seenTurn`, `npc.unnamed`, `npc.service`, objective `auto` and `replaced`) and the previous engine ignores them, so a rollback is safe.
+- No schema migration. New fields are optional (`history.continuity`, `history.held`, `npc.seenTurn`, `npc.unnamed`, `npc.service`, objective `auto` and `replaced`) and the previous engine ignores them. Checked with the engine at `9c5583b` opening, playing and exporting a save written by this one, so a rollback is safe.
 - No new model call, no change to budgets, caps, models or reservations. Prompt budgets are unchanged and still enforced.
 - Opening an ordinary save adds one bounded query, only while it is behind; per-turn reading takes well under a millisecond.
+
+## Rollback
+
+Tag `rollback/solo-before-178` marks `9c5583b`, the last version before this change. To go back, revert the merge commit on `nova/solo-rpg` (never force-push); Cloudflare builds the reverted branch. Saves need nothing.
 
 ## Tests
 
@@ -70,4 +76,5 @@ Undoing the hire returns the coins and removes the guide, and the journal does n
 4. **Gifts and items narrated by an NPC are not granted.** That stays engine-owned (quests, market, inventory correction).
 5. **Agreements have no end date.** A guide hired "for the day" stays until dismissed or until the story says goodbye.
 6. **Retcon is still one step**, and a language or profile change still clears it.
-7. The journal shows nothing when somebody is recovered. If Kafeii wants a visible line, that is Nova's interface.
+7. **An emergency reply still spends the model call.** It costs the character nothing, but the provider was paid.
+8. The journal shows nothing when somebody is recovered. If Kafeii wants a visible line, that is Nova's interface.

@@ -364,7 +364,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
     const input=action.type==='correction'?{type:'correction',label:shown(q.action?.label,lang)}:(action.type==='direction'||q.action?.kind==='direction')?{type:'direction',text:action.text??before.history.castOffer?.note??''}:action.type==='free'?{type:'free',text:action.text}:{type:'choice',choiceId:action.choiceId,label:shown(q.action?.label,lang)||action.choiceId};
     const parsed=splitPlayerInput(input.type==='free'?input.text:'');
-    const summary=after.history.recent.at(-1)?.summary||'';
+    const summary=after.history.held?.turn===q.turn?'':after.history.recent.at(-1)?.summary||'';
     const names=[q.speaker?.name,...(q.speech||[]).map(x=>x.name)].flatMap(n=>[shown(n,'en'),shown(n,'es')]);
     // Fold both languages for accent-insensitive search. No hidden audit data is indexed.
     const search=foldJournal([input.text,input.label,q.narration,summary,...names,shown(start.place,'en'),shown(start.place,'es'),shown(start.site,'en'),shown(start.site,'es'),shown(end.place,'en'),shown(end.place,'es'),shown(end.site,'en'),shown(end.site,'es')].filter(Boolean).join(' '));
@@ -433,7 +433,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!terms.length)return [];
     const rows=(await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND base_version>=?
       AND ${liveTurnSql} AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
-      AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction')
+      AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction','held')
       AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0
       AND json_extract(response,'$.turn.interlude') IS NULL
       AND ${participantSql}

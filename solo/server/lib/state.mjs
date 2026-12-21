@@ -202,6 +202,7 @@ export function validateState(state, world) {
     (f.siteId!=null&&!world.siteOf(f.placeId,f.siteId))||!isBilingual(f.text,LIMITS.outcomeText)||!f.text.en.trim()||!f.text.es.trim())))fail('confirmed outcomes');
   // The last turn whose confirmed narration is already reflected in this state (absent on older saves).
   if (hist.continuity != null && !isInt(hist.continuity, 0, hist.turns)) fail('history continuity');
+  if (hist.held != null && (typeof hist.held !== 'object' || !isInt(hist.held.turn, 1, hist.turns) || !isInt(hist.held.count, 1, 99) || !['addressee', 'absent', 'name', 'bookkeeping', 'attribution'].includes(hist.held.reason) || (hist.held.npc != null && !ID.test(hist.held.npc)))) fail('held reply');
   if (hist.restores != null && !isInt(hist.restores, 0, 1e7)) fail('history restores');
   // Optional, backward-compatible server-staged check. No die is stored or exposed.
   if(state.pendingCheck!=null){

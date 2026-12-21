@@ -1,5 +1,5 @@
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES } from './npc-names.mjs';
-import { SERVICES, agreementIntent, paymentIntent, hiredName, isAcceptance, introducedPeople, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
+import { SERVICES, agreementIntent, paymentIntent, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
@@ -181,6 +181,13 @@ function newAddressee(text){
   if(!target||/^(?:(?:next|same|another|follow-up|siguiente|misma|mismo|otra|otro)\s+)*(?:question|favor|favour|price|cost|time|name|way|details|pregunta|precio|hora|nombre|camino|detalles|same person|misma persona|mismo personaje)$/u.test(target))return null;
   return target;
 }
+// What the narrator is told after a reply that could not be used, once.
+const HELD_NOTES=Object.freeze({
+  addressee:'In the previous reply somebody else answered. The person addressed speaks for themselves now.',
+  absent:'In the previous reply somebody who is not here spoke. Only people in this scene speak.',
+  name:'The previous reply used a reserved name. Use a name candidate exactly, or leave the person unnamed.',
+  bookkeeping:'The previous reply talked about records. Stay inside the story.',
+});
 const isCommitment = a => a && (['buy','rest','travel','work','drop','recruit','dismiss','lodging','consume'].includes(a.kind)||a.price!=null);
 const textOf = (v, lang) => (v && typeof v === 'object' ? v[lang] ?? v.en : v) ?? '';
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -817,11 +824,12 @@ export function createEngine({ world, scenarios = [] }) {
     const settled=Boolean(target?.service&&state.party.companions.includes(target.id));
     if(settled&&['serve','invite'].includes(intent.form))return null;
     return {...intent,target:target?.id||null,with:target?textOf(target.name,state.language):name||ctx.conversation.calledName?.name||null,
-      settled,full:!settled&&state.party.companions.length>=LIMITS.companions,affordable:!intent.bits||intent.bits<=state.purse.bits,pays:intent.pays&&!settled};
+      settled,undecided:!settled&&intent.level==='wish',full:!settled&&state.party.companions.length>=LIMITS.companions,affordable:!intent.bits||intent.bits<=state.purse.bits,pays:intent.pays&&!settled};
   }
   function agreementNote(a,lang){
     const as=textOf(SERVICES[a.service].role,lang);
     if(a.settled)return {as,with:a.with,settled:true,note:'Already agreed and settled earlier. Nothing is charged again and nobody asks to repeat it.'};
+    if(a.undecided)return {as,with:a.with,undecided:true,noPayment:true,note:'The player shows interest but has not agreed. This person may accept the idea, name terms or decline, then waits for the player to decide. Nobody joins, starts working or is paid in this turn.'};
     return {as,with:a.with,...(a.pays?{bits:a.bits,affordable:a.affordable}:{noPayment:true}),...(a.full?{partyFull:true}:{}),
       note:'If this person accepts, show it plainly and add {"type":"agreement","npc":id,"accepted":true} to proposals (a new person uses their newNpc id); if they decline or bargain, accepted:false. '+(a.pays?(a.affordable?'On acceptance exactly these Bits are paid, once, by the engine.':'The purse does not cover it: no coins change hands.'):'No coins change hands in this turn.')};
   }
@@ -878,10 +886,20 @@ export function createEngine({ world, scenarios = [] }) {
     // A newcomer who has just answered is who the player is talking to, unless the previous person spoke too.
     if(!out.focus&&fresh&&!ctx.conversation.addressed&&nv.value.speaker===fresh.id&&!(nv.value.speech||[]).some(x=>x.npc===before.history.focus))out.focus=fresh.id;
     if(agreement&&!direction&&!agreement.settled){
-      const said=terms.find(p=>typeof p.accepted==='boolean'),yes=said?said.accepted:isAcceptance(prose,agreement.bits);
+      const said=terms.find(p=>typeof p.accepted==='boolean');
+      const others=npcsHere(next).filter(n=>!isImprovised(next,n)&&(n.met||n.status==='companion')).map(n=>textOf(n.name,lang));
+      const yes=said?said.accepted:isAcceptance(withoutOthers(prose,others),agreement.bits);
       // Company needs only that they stay; coins need a clear yes.
-      const stays=!said&&!yes&&['hire','close'].includes(agreement.form)&&[agreement.target&&textOf(next.npcs[agreement.target]?.name,lang),fresh&&textOf(fresh.name,lang)].filter(Boolean).some(name=>staysOn(prose,name,agreement.bits));
-      if(yes||stays){
+      const stays=!said&&!yes&&agreement.level==='act'&&[agreement.target&&textOf(next.npcs[agreement.target]?.name,lang),fresh&&textOf(fresh.name,lang)].filter(Boolean).some(name=>staysOn(prose,name,agreement.bits));
+      if(agreement.undecided){
+        // Wanting to hire somebody hires nobody. If they are willing, they wait for the player's word.
+        const willing=yes&&[agreement.target,fresh?.id,said?.npc].map(id=>id&&next.npcs[id]).find(n=>n&&isImprovised(next,n)&&npcsHere(next).some(x=>x.id===n.id));
+        if(willing){
+          out.focus=willing.id;seen.add(willing.id);
+          const notice=textOf(willing.name,lang)+(lang==='es'?' espera tu decisión.':' waits for your decision.');
+          nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
+        }
+      }else if(yes||stays){
         const mine=id=>{const n=id&&next.npcs[id];return n&&isImprovised(next,n)&&npcsHere(next).some(x=>x.id===id)?n:null;};
         let n=agreement.target?mine(agreement.target):mine(said?.npc)||(agreement.with&&knownAs(next,agreement.with).length===1?mine(knownAs(next,agreement.with)[0].id):null)||mine(fresh?.id)||mine(nv.value.speaker);
         // They said yes but not who they are: they join under the name of their work until they say it.
@@ -1331,6 +1349,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(investigation?{investigation}:{}),...(lead?{inquiryLead:lead}:{}),...(objective?{objective}:{}),
       sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
       conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}),
+        ...(state.history.held?.turn===state.history.turns&&HELD_NOTES[state.history.held.reason]?{retryNote:HELD_NOTES[state.history.held.reason]}:{}),
         ...(absent?{absentAddressee:{id:absent.id,name:textOf(absent.name,lang),note:'Known, but not in this scene. Nobody answers as them; someone present may say so in the story.'}}:{}),
         ...(unmet?{calledName:{name:unmet.name,note:isContactName(state,unmet.name)?'A personal contact who has not been found yet. They are not here; nobody answers as them.':'If this is a name, the player is calling that person. If the story so far puts them here, they answer for themselves; otherwise nobody answers to it. No one else answers as them.'}}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
@@ -1777,7 +1796,10 @@ export function createEngine({ world, scenarios = [] }) {
     const castDraft=directionUnavailable?castCandidate(state,requestedSpeaker):null;
     if(directedNpc)action={type:'direction',text:directorNote};
     else if(directionUnavailable)action={type:'free',text:'GM: '+directorNote};
-    if(!resume&&state.status==='active'&&action.type==='free'&&!splitPlayerInput(action.text).oocOnly)await bringCalled(state,calledName(splitPlayerInput(action.text).inCharacter)?.name,recallPerson);
+    if(!resume&&state.status==='active'&&action.type==='free'&&!splitPlayerInput(action.text).oocOnly){
+      const line=splitPlayerInput(action.text).inCharacter;
+      for(const name of new Set([calledName(line)?.name,hiredName(line)].filter(Boolean)))await bringCalled(state,name,recallPerson);
+    }
     const lang = state.language;
     const allOffered = affordances(state);
     const inputParts=splitPlayerInput(action.text||'');
@@ -2240,6 +2262,12 @@ export function createEngine({ world, scenarios = [] }) {
         ...(agreement?{agreement:agreementNote(agreement,lang)}:{}),
       },
     };
+    // Whoever is being hired or paid is who the line is for, with or without a "Pim, …".
+    const partner=agreement?.target||(selected?.kind==='pay'?selected.npc:null);
+    if(partner&&!narrateCtx.conversation.addressed&&narrateCtx.npcs.some(n=>n.id===partner)){
+      const who={id:partner,name:textOf(next.npcs[partner].name,lang)};
+      narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
+    }
     // A selected separation is final for this encounter; a new addressee is not the old focus.
     if((selected?.routinePlan?.finalNpc||ctx.conversation.newAddressee&&!selected?.routinePlan)&&!oocOnly){
       const target=selected?.routinePlan?.finalNpc||ctx.conversation.roleTarget;
@@ -2262,13 +2290,21 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const told = brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
     if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage)record.calls.push(told.usage);
+    // A reply the engine has to discard is not a turn of the story when the player only spoke or tried something
+    // undecided: it is held (see heldTurn). Whatever the engine had already resolved is committed and told.
+    const costless=!restoring&&!oocOnly&&!check&&!blockedCheck&&!narrateCtx.resolution.authored&&(!selected||selected.kind==='talk'&&!effects.length);
+    const lastHeld=state.history.held?.turn===state.history.turns?state.history.held:null;
+    const again=reason=>lastHeld?.reason===reason&&lastHeld.count%2===1;
+    let held=null;
     if(!oocOnly){
       const cleaned=cleanReply(told.proposal);
       if(cleaned.removed){
         record.rejected.push({stage:'narrate',why:'bookkeeping talk removed from the scene'});
         if(!cleaned.proposal.narration){
-          const line=narrateCtx.resolution.authored||(narrateCtx.conversation.addressed?(lang==='es'?narrateCtx.conversation.addressed.name+' te escucha con atención.':narrateCtx.conversation.addressed.name+' listens to you.'):(lang==='es'?'La escena sigue su curso a tu alrededor.':'The scene goes on around you.'));
+          const to=narrateCtx.conversation.addressed?.name;
+          const line=narrateCtx.resolution.authored||(again('bookkeeping')?(to?(lang==='es'?to+' espera lo que quieras decir o hacer.':to+' waits for whatever you say or do.'):(lang==='es'?'El momento es tuyo.':'The moment is yours.')):to?(lang==='es'?to+' te escucha con atención.':to+' listens to you.'):(lang==='es'?'La escena sigue su curso a tu alrededor.':'The scene goes on around you.'));
           Object.assign(cleaned.proposal,{narration:line,speaker:null,speech:[],summary:line.slice(0,200)});
+          if(costless)held={reason:'bookkeeping',npc:narrateCtx.conversation.addressed?.id||null,line};
         }
         told.proposal=cleaned.proposal;
       }
@@ -2286,15 +2322,20 @@ export function createEngine({ world, scenarios = [] }) {
       const authored=narrateCtx.resolution.authored;
       const fallback=selected&&['part','dismiss'].includes(selected.kind)
         ? (lang==='es'?'Te despides y cada uno sigue su camino.':'You part company and each go your own way.')
-        : (lang==='es'?'Miras alrededor en busca de la persona con quien quieres hablar.':'You look around for the person you want to speak to.');
+        : (again('absent')?(lang==='es'?'No das con esa persona entre la gente que hay aquí.':'You do not find them among the people here.'):(lang==='es'?'Miras alrededor en busca de la persona con quien quieres hablar.':'You look around for the person you want to speak to.'));
+      if(costless)held={reason:'absent',npc:null,line:fallback};
       Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
       delete nv.value.interlude;delete nv.value.aftermath;delete nv.value.newNpc;
     }
     // The person the player spoke to is here: nobody else's answer takes its place.
-    if(!oocOnly&&!direction&&!directedNpc&&wrongVoice(nv.value,narrateCtx)){
+    // Never twice in a row: if it happens again the scene goes on as told, still facing the person addressed.
+    const misvoiced=!oocOnly&&!direction&&!directedNpc&&wrongVoice(nv.value,narrateCtx);
+    if(misvoiced&&lastHeld?.reason==='addressee'&&costless)record.rejected.push({stage:'narrate',why:'someone else answered again for '+narrateCtx.conversation.addressed.id+'; the scene goes on'});
+    else if(misvoiced){
       record.rejected.push({stage:'narrate',why:'someone else answered for '+narrateCtx.conversation.addressed.id});
       const name=narrateCtx.conversation.addressed.name,authored=narrateCtx.resolution.authored;
       const line=authored||(lang==='es'?name+' se vuelve hacia ti y te presta atención.':name+' turns to you and listens.');
+      if(costless)held={reason:'addressee',npc:narrateCtx.conversation.addressed.id,line};
       Object.assign(nv.value,{narration:line,speaker:null,speech:[],choices:[],proposals:[],summary:line.slice(0,200)});
       delete nv.value.interlude;delete nv.value.aftermath;delete nv.value.newNpc;
     }
@@ -2313,6 +2354,7 @@ export function createEngine({ world, scenarios = [] }) {
         const message=lang==='es'?'La respuesta de '+name+' no quedó correctamente atribuida. Tu personaje no ha dicho ni hecho nada. Puedes volver a pedir que '+name+' responda.':name+'’s reply was not correctly attributed. Your character has not said or done anything. You can ask '+name+' to answer again.';
         Object.assign(nv.value,{narration:message,speaker:null,speech:[],choices:[],proposals:[],summary:message.slice(0,200)});
         delete nv.value.interlude;delete nv.value.aftermath;
+        if(costless)held={reason:'attribution',npc:directedNpc.id,line:message};
       }
     }
     if(selected?.id==='look:krysta-appraiser'||selected?.marketResult==='unresolved'||selected?.marketResult==='quote'){
@@ -2328,11 +2370,13 @@ export function createEngine({ world, scenarios = [] }) {
       if(conflict||told.proposal?.newNpc&&!nv.value.newNpc){
         record.rejected.push({stage:'narrate',why:'discarded an unauthorized NPC introduction'});
         const fact=narrateCtx.resolution.authored;
-        const fallback=lang==='es'?'La persona te mira y todavía no te dice su nombre.':'The person looks at you and has not given a name yet.';
+        const fallback=again('name')?(lang==='es'?'La persona sigue atenta a ti, sin decir su nombre.':'They stay attentive to you, still without giving a name.'):lang==='es'?'La persona te mira y todavía no te dice su nombre.':'The person looks at you and has not given a name yet.';
+        if(costless)held={reason:'name',npc:null,line:fallback};
         Object.assign(nv.value,{narration:fact||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:(fact||fallback).slice(0,200)});
         delete nv.value.newNpc;delete nv.value.interlude;delete nv.value.aftermath;
       }
     }
+    if(held)return heldTurn(state,{...held,count:lastHeld?.reason===held.reason?Math.min(99,lastHeld.count+1):1,turnedAway:Boolean(ctx.conversation.newAddressee)},{turn,lang,record,dice,direction});
     if(nv.value.newNpc){
       const n=nv.value.newNpc, name={en:n.name,es:n.name},role=NAME_ROLES[n.role];
       next.npcs[n.id]={id:n.id,entry:null,saveLocal:true,name,role,placeId:next.location.placeId,siteId:next.location.siteId??null,status:'present',met:true,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
@@ -2341,7 +2385,7 @@ export function createEngine({ world, scenarios = [] }) {
     // People, lines and agreements the scene just made real are saved with it, whoever they are.
     const terms=nv.value.proposals.filter(p=>p.type==='agreement');
     nv.value.proposals=nv.value.proposals.filter(p=>p.type!=='agreement');
-    const kept=!oocOnly&&!restoring&&!directedUnavailableText&&!blockedCheck&&!goalMessage&&next.status==='active'?keepScene(state,next,{nv,narrateCtx,ctx,agreement,terms,turn,scenario,notes,rejected:record.rejected,direction}):null;
+    const kept=!oocOnly&&!restoring&&!directedUnavailableText&&!blockedCheck&&!goalMessage&&next.status==='active'?keepScene(state,next,{nv,narrateCtx,ctx,agreement:misvoiced?null:agreement,terms:misvoiced?[]:terms,turn,scenario,notes,rejected:record.rejected,direction}):null;
     if(kept&&!direction)for(const id of kept.seen)if(!state.npcs[id]?.met||state.npcs[id].status!==next.npcs[id].status)objectiveMet(next,next.npcs[id],turn);
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
@@ -2409,6 +2453,7 @@ export function createEngine({ world, scenarios = [] }) {
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
     next.history.turns = turn;
     next.history.continuity = turn;
+    delete next.history.held;
     if(!oocOnly&&!restoring)settleSeen(next,turn,new Set([...(kept?.seen||[]),next.history.focus,nv.value.speaker,...(nv.value.speech||[]).map(x=>x.npc)].filter(Boolean)));
     if(castDraft&&oocOnly)next.history.castOffer={turn,placeId:state.location.placeId,siteId:state.location.siteId??null,name:requestedSpeaker,note:directorNote.slice(0,500),candidateId:castDraft.id};
     if(!restoring&&!oocOnly&&!direction&&state.status==='active'){
@@ -2455,6 +2500,23 @@ export function createEngine({ world, scenarios = [] }) {
       ...(restoring ? { restored: { turn: state.checkpoint.turn, reason: state.checkpoint.reason, placeId: state.checkpoint.placeId } } : {}),
     };
     return { state: next, response, record, checkpoint: takeCheckpoint ? next.checkpoint : null };
+  }
+
+  // The model's reply could not be used and nothing had been decided: the moment waits for the player. The turn
+  // exists (journal, version, Retcon) but costs the character nothing, no time, coins, items, health, attempts or
+  // standing, and leaves no trace in what the narrator reads next, so an unusable reply cannot feed another one.
+  function heldTurn(state,held,{turn,lang,record,dice,direction}){
+    const next=structuredClone(state),h=next.history,who=held.npc&&npcsHere(next).some(n=>n.id===held.npc)?held.npc:null;
+    h.turns=turn;h.continuity=turn;
+    h.held={turn,reason:held.reason,count:held.count,...(who?{npc:who}:{})};
+    if(who)h.focus=who;
+    // The player had already turned to somebody else: the previous conversation does not come back by itself.
+    else if(held.turnedAway){h.focus=null;h.lastExchange=null;}
+    validateState(next,world);
+    const open=affordances(next).filter(a=>a.available);
+    record.dice=dice.used;record.affordance=null;record.notes=[];record.held=held.reason;
+    return {state:next,response:{turn,language:lang,narration:held.line,speaker:null,speech:[],action:{id:null,kind:direction?'direction':'held'},check:null,delta:summarizeDelta(state,next),
+      choices:suggestedActions(open,[],h.focus,castOffer(next)?.actionId||objectiveLead(world,next,open)).map(a=>({id:a.id,label:textOf(a.label,lang)})),lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record,checkpoint:null};
   }
 
   // Same journal/Retcon semantics as an explicit continuity repair. No in-world action,
