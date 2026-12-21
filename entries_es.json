@@ -28111,10 +28111,31 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "A Johann Faust una batalla le gusta más cuando cabe en una mesa. La pelea primero con barquitos de madera sobre una carta sujeta en las esquinas con pistolas, y para cuando empiezan los cañones ya la ha perdido dos veces y ganado una.",
+     "Es vanidoso con exactamente dos cosas: el bigote, rizado y hacia arriba todas las mañanas sin falta, y el plan. Todo lo demás se puede discutir. En combate su voz sale por la bocina tan tranquila como una invitación a cenar, y la línea aguanta porque él suena como si ya hubiera aguantado.",
+     "Es cortés en la corte y franco en cubierta, y espera que en los dos lugares se haga lo que dice. Los oficiales que navegan con él aprenden que escucha cada objeción, la agradece y después hace lo que ya había decidido."
+    ],
+    "list": [
+     "**Voz:** llega lejos sin gritar; la bocina hace el resto.",
+     "**Manos:** moviendo los barquitos de madera sobre la carta mientras habla, incluso en tiempos de paz.",
+     "**Humor:** cortesano, y casi siempre sobre el clima.",
+     "**Nunca:** deja que nadie lo vea dudar.",
+     "**Se gana su respeto:** un oficial que le trae el problema y la solución juntos.",
+     "**Lo pierde:** quien rompe la línea para ir tras la gloria."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“A Johann Faust lo vieron en una taberna de Puerto Gris con un hombre que lleva la insignia del Último Salmo. Nadie sabe de qué lado piensa ponerse.” (se oye en la Frontera del Norte)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlN1IGRlZmVjdG8gZXMgZWwgcXVlIGxhcyBpc2xhcyBhcGxhdWRlbi4qKiBFbCBkb24gZGUgSm9oYW5uIGVzIGVsIGNvbnRyb2wsIHkgdG9kb3Mgc2UgbG8gcHJlbWlhbjogbGFzIEZhdWNlcywgbGEgY2FzYSwgZWwgSnViaWxvc28uIExvIHF1ZSBlbCBjb250cm9sIG5vIHB1ZWRlIGhhY2VyIGVzIGVsZWdpciBlbnRyZSBzdSBzYW5ncmUgeSBzdSBqdXJhbWVudG8gc2luIHF1ZSBuYWRpZSBsbyB2ZWEgc29wZXNhcmxvcy4gRWxpamEgZWwgbGFkbyBxdWUgZWxpamEgYWwgZmluYWwsIGhhcsOhIHF1ZSBwYXJlemNhIHVuIHBsYW4uIl19"
    }
   ],
   "title": "Johann Faust",
@@ -28173,6 +28194,23 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Lactinius Llamavientos es el hombre más fácil de querer en Ventoro, y el más difícil de atrapar. Llega tarde, le pide disculpas a toda la sala a la vez y la tiene riéndose antes de que nadie se acuerde de enojarse.",
+     "Habla como otros sirven vino: con generosidad, y un poco por encima del borde. Historias, chismes del puerto, una broma contra sí mismo. En algún punto la conversación ha dado la vuelta, y después nadie sabe decir cuándo pasó, ni qué le estaban preguntando al principio.",
+     "Pregúntale algo directo sobre él, su edad o dónde estaba antes de que Ventoro conociera su cara, y responde otra pregunta, de maravilla. Casi nadie se da cuenta ya de que lo hace. Los que se dan cuenta dejaron de preguntar.",
+     "Es generoso con su tiempo con cualquiera que no tenga título: niños, escribientes, una Bronce en su primer contrato. Sabe el nombre de cada farolero del anillo del Consejo, y ellos saben que se va a detener a conversar."
+    ],
+    "list": [
+     "**Voz:** cálida y rápida, siempre a punto de reírse.",
+     "**Manos:** una palmada en el hombro de cada persona con la que se cruza, como si llevara todo el día esperando verla.",
+     "**Humor:** constante, y casi siempre a costa de sí mismo.",
+     "**Nunca:** una respuesta directa sobre él.",
+     "**Se gana su favor:** quien se atreve a decirle que está equivocado.",
+     "**Lo pierde:** quien usa el nombre de los Cazadores para vender algo."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Los niños de Ventoro dicen que la veleta de cobre del Salón del Consejo gira hacia Lactinius Llamavientos dondequiera que camine.” (un patio de escuela de Ventoro)"
@@ -28181,7 +28219,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlNvc3BlY2hhIG11Y2jDrXNpbW8qKiBzb2JyZSBsbyBxdWUgaGF5IFtbQWJham98QmVsb3ddXSwgeSBubyBsZSBoYSBkaWNobyBuYWRhIGRlIGVzbyBhbCBbW0NvbnNlam98Q291bmNpbF1dLiIsICIqKkVsIFtbRGVzYXRhZG98VW5ib3VuZF1dKiogdG9tYSBjYWbDqSBjb24gw6lsIGNhc2kgdG9kYXMgbGFzIGVzdGFjaW9uZXMsIHkgw6lsIG5vIGxlIHRpZW5lIG5pIGVsIG3DoXMgbcOtbmltbyBtaWVkby4gRXNhIGFtaXN0YWQgdGllbmUgbcOhcyBkZSBsbyBxdWUgdW4gQ29uc2VqZXJvIGRlIFtbVmVudG9yb3xHb2xkd2luZF1dIGRlYmVyw61hIHBvZGVyIGV4cGxpY2FyLiIsICIqKlF1acOpbiBzYWJlLCBhcnJpYmE6KiogZWwgW1tHcmFuIEFsbWlyYW50ZXxHcmFuZCBBZG1pcmFsXV0gKipLYWxpdm9zIER1cmFudCoqOyAqKmxhIFtbTW9ydGFqYXxTaHJvdWRdXSoqOyAqKltbVWhhIGxhIFNvbnJpZW50ZXxTbWlsaW5nIFVoYV1dKio7IGVsIGVzY2HDsW8gZGUgbGEgW1tVbml2ZXJzaWRhZHxVbml2ZXJzaXR5XV0sICoqVGhlc3NhbHkgS2FuZSoqOyB5IGVsIGVzY2HDsW8gZGUgbG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSwgKipMYWN0aW5pdXMgW1tMbGFtYXZpZW50b3N8V2luZGNhbGxlcl1dKiosIHF1ZSBzYWJlIG3DoXMgcXVlIG5hZGllIHkgZGljZSBtZW5vcy4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlNvc3BlY2hhIG11Y2jDrXNpbW8qKiBzb2JyZSBsbyBxdWUgaGF5IFtbQWJham98QmVsb3ddXSwgeSBubyBsZSBoYSBkaWNobyBuYWRhIGRlIGVzbyBhbCBbW0NvbnNlam98Q291bmNpbF1dLiIsICIqKkVsIFtbRGVzYXRhZG98VW5ib3VuZF1dKiogdG9tYSBjYWbDqSBjb24gw6lsIGNhc2kgdG9kYXMgbGFzIGVzdGFjaW9uZXMsIHkgw6lsIG5vIGxlIHRpZW5lIG5pIGVsIG3DoXMgbcOtbmltbyBtaWVkby4gRXNhIGFtaXN0YWQgdGllbmUgbcOhcyBkZSBsbyBxdWUgdW4gQ29uc2VqZXJvIGRlIFtbVmVudG9yb3xHb2xkd2luZF1dIGRlYmVyw61hIHBvZGVyIGV4cGxpY2FyLiIsICIqKlF1acOpbiBzYWJlLCBhcnJpYmE6KiogZWwgW1tHcmFuIEFsbWlyYW50ZXxHcmFuZCBBZG1pcmFsXV0gKipLYWxpdm9zIER1cmFudCoqOyAqKmxhIFtbTW9ydGFqYXxTaHJvdWRdXSoqOyAqKltbVWhhIGxhIFNvbnJpZW50ZXxTbWlsaW5nIFVoYV1dKio7IGVsIGVzY2HDsW8gZGUgbGEgW1tVbml2ZXJzaWRhZHxVbml2ZXJzaXR5XV0sICoqVGhlc3NhbHkgS2FuZSoqOyB5IGVsIGVzY2HDsW8gZGUgbG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSwgKipMYWN0aW5pdXMgW1tMbGFtYXZpZW50b3N8V2luZGNhbGxlcl1dKiosIHF1ZSBzYWJlIG3DoXMgcXVlIG5hZGllIHkgZGljZSBtZW5vcy4iLCAiKipFbCBkZXNvcmRlbiBlcyB1biBtw6l0b2RvLioqIExhY3Rpbml1cyBubyBlcyBpbXByZWRlY2libGU7IHNvbG8gZGVqYSBxdWUgZWwgQ29uc2VqbyBsbyBjcmVhLiBDYWRhIGxsZWdhZGEgdGFyZGUsIGNhZGEgYnJvbWEgYSBkZXN0aWVtcG8geSBjYWRhIGhpc3RvcmlhIHF1ZSBzZSBkZXN2w61hIGNhZSBqdXN0byBkb25kZSDDqWwgcXVlcsOtYSwgeSBjYXNpIHRvZG9zIGxvcyB2b3RvcyBxdWUgbXVldmUgeWEgc2UgbW92aWVyb24gYW50ZXMgZGUgcXVlIGFsZ3VpZW4gbG9zIGN1ZW50ZS4iLCAiKipQYXJhIHF1w6kgc2lydmUgZWwgZW5jYW50by4qKiBMYSBjYWxpZGV6IGVzIGRlIHZlcmRhZC4gVGFtYmnDqW4gZXMgZWwgbWVqb3IgbHVnYXIgcGFyYSB0ZW5lciBtdWNobyBmdWVyYSBkZSBsYSB2aXN0YSwgeSDDqWwgdGllbmUgbXVjaG8gcXVlIGd1YXJkYXIuIl19"
    }
   ],
   "title": "Lactinius Llamavientos",
@@ -28490,6 +28528,22 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Titania no tiene paciencia con nada que espere. Calmas, consejos, un capitán de puerto con un formulario: prefiere atravesarlos, y el Cisne de Hierro, que no necesita viento, le enseñó que casi siempre puede.",
+     "Dice exactamente lo que quiere decir, con las palabras justas, y mira a la gente un momento más de lo cómodo, como si leyera la sala por su calor. No duerme antes de una pelea. Su tripulación nunca se lo ha pedido.",
+     "Y sin embargo, las cosas más pequeñas la detienen en seco. Un plato de sopa de pescado en un muelle. Una canción de taberna que nadie canta bien. Un perro que se le acerca sin encogerse. Los marineros que lo han visto dicen que los mira como otros miran la puesta de sol, como si intentara aprendérselos de memoria."
+    ],
+    "list": [
+     "**Voz:** baja y directa, sin una palabra de sobra.",
+     "**Pies:** siempre descalzos; las tablas que pisa quedan tibias detrás de ella.",
+     "**Humor:** raro, y se le escapa por sorpresa, como la risa ante un chiste que no esperaba entender.",
+     "**Nunca:** duerme antes de una pelea, ni espera al viento.",
+     "**Se gana su respeto:** quien no tiene miedo de acercarse.",
+     "**Lo pierde:** quien trata a una tripulación como combustible."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Nadie ha visto nunca al Cisne de Hierro cargar carbón.” (todos los muelles de las islas)"
@@ -28498,7 +28552,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRpdGFuaWEqKiBlcywgZW4gcMO6YmxpY28sIHVuYSAqKkNhemFkb3JhIGRlIE9ybywgdW5kw6ljaW1hIGVuIGVsIFJhbmtpbmcqKiwgbGEgT3JvIG3DoXMgYWx0YSBkZXNkZSBoYWNlIG9jaG8gYcOxb3MgeSBlbCBmaWx0cm8gcXVlIHRvZG8gT3JvIGVuIGFzY2Vuc28gdGllbmUgcXVlIHN1cGVyYXI7IGVuIHZlcmRhZCBlcyB1biBBc3BlY3RvIGRlbCBmdWVnbyBxdWUgdG9tw7MgdW5hIGZvcm1hIHkgdW5hIG1lbnRlIGh1bWFuYXMsIHVuYSBjaGlzcGEgZGVsIFtbSGFtYnJlIHF1ZSBDYWxpZW50YXxIdW5nZXIgVGhhdCBXYXJtc11dIHF1ZSBkZXNwZXJ0w7MgeSBlbGlnacOzIHNlciBhbGd1aWVuLiBTdSAqKltbQ2lzbmUgZGUgSGllcnJvfElyb24gU3dhbl1dKiogZXMgZWwgw7puaWNvIGJhcmNvIGRlIHZhcG9yIGRlbCBtdW5kbywgeSBzdSBtb3RvciBlcyBsYSBwcm9waWEgVGl0YW5pYS4gTG9zIG11ZWxsZXMgbnVuY2EgaGFuIHZpc3RvIHVubywgeSBsb3MgbXVlbGxlcyBsbyB2ZW4gdG9kby4iLCAiKipMYSB2ZXJkYWQ6KiogVGl0YW5pYSBlcyAqKnVuIEFzcGVjdG8gZGVsIGZ1ZWdvIHF1ZSB0b23DsyB1bmEgZm9ybWEgaHVtYW5hIHkgdW5hIG1lbnRlIGh1bWFuYSoqOiB1bmEgY2hpc3BhIGRlbCBIYW1icmUgcXVlIENhbGllbnRhIHF1ZSB1biBkw61hIGRlc3BlcnTDsyB5IGRlY2lkacOzIHNlciBhbGd1aWVuLiBTdSB0cmlwdWxhY2nDs24gc29uIGVsZW1lbnRhbGVzIGRlIGZ1ZWdvIHF1ZSBsYSBzaXJ2ZW4gY29tbyBzZXJ2aXLDrWFuIGFsIGhvZ2FyIG1pc21vLiBOYWRpZSBzYWJlIHF1w6kgcXVpZXJlIGVsbGEgZW4gZWwgbWFyLiBMb3MgY2FzY29zIHNlY3JldG9zIGRlIGxhIEFybWFkYSBubyBmdW5jaW9uYW4gY29uIHZhcG9yOyBlbCBtb3RvciBkZWwgQ2lzbmUgZGUgSGllcnJvIGVzIGxhIHByb3BpYSBUaXRhbmlhLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlRpdGFuaWEqKiBlcywgZW4gcMO6YmxpY28sIHVuYSAqKkNhemFkb3JhIGRlIE9ybywgdW5kw6ljaW1hIGVuIGVsIFJhbmtpbmcqKiwgbGEgT3JvIG3DoXMgYWx0YSBkZXNkZSBoYWNlIG9jaG8gYcOxb3MgeSBlbCBmaWx0cm8gcXVlIHRvZG8gT3JvIGVuIGFzY2Vuc28gdGllbmUgcXVlIHN1cGVyYXI7IGVuIHZlcmRhZCBlcyB1biBBc3BlY3RvIGRlbCBmdWVnbyBxdWUgdG9tw7MgdW5hIGZvcm1hIHkgdW5hIG1lbnRlIGh1bWFuYXMsIHVuYSBjaGlzcGEgZGVsIFtbSGFtYnJlIHF1ZSBDYWxpZW50YXxIdW5nZXIgVGhhdCBXYXJtc11dIHF1ZSBkZXNwZXJ0w7MgeSBlbGlnacOzIHNlciBhbGd1aWVuLiBTdSAqKltbQ2lzbmUgZGUgSGllcnJvfElyb24gU3dhbl1dKiogZXMgZWwgw7puaWNvIGJhcmNvIGRlIHZhcG9yIGRlbCBtdW5kbywgeSBzdSBtb3RvciBlcyBsYSBwcm9waWEgVGl0YW5pYS4gTG9zIG11ZWxsZXMgbnVuY2EgaGFuIHZpc3RvIHVubywgeSBsb3MgbXVlbGxlcyBsbyB2ZW4gdG9kby4iLCAiKipMYSB2ZXJkYWQ6KiogVGl0YW5pYSBlcyAqKnVuIEFzcGVjdG8gZGVsIGZ1ZWdvIHF1ZSB0b23DsyB1bmEgZm9ybWEgaHVtYW5hIHkgdW5hIG1lbnRlIGh1bWFuYSoqOiB1bmEgY2hpc3BhIGRlbCBIYW1icmUgcXVlIENhbGllbnRhIHF1ZSB1biBkw61hIGRlc3BlcnTDsyB5IGRlY2lkacOzIHNlciBhbGd1aWVuLiBTdSB0cmlwdWxhY2nDs24gc29uIGVsZW1lbnRhbGVzIGRlIGZ1ZWdvIHF1ZSBsYSBzaXJ2ZW4gY29tbyBzZXJ2aXLDrWFuIGFsIGhvZ2FyIG1pc21vLiBOYWRpZSBzYWJlIHF1w6kgcXVpZXJlIGVsbGEgZW4gZWwgbWFyLiBMb3MgY2FzY29zIHNlY3JldG9zIGRlIGxhIEFybWFkYSBubyBmdW5jaW9uYW4gY29uIHZhcG9yOyBlbCBtb3RvciBkZWwgQ2lzbmUgZGUgSGllcnJvIGVzIGxhIHByb3BpYSBUaXRhbmlhLiIsICIqKkVsaWdlLCB0b2RvcyBsb3MgZMOtYXMuKiogTGEgY2hpc3BhIHF1ZSBkZXNwZXJ0w7MgeSBkZWNpZGnDsyBzZXIgYWxndWllbiB0aWVuZSBxdWUgc2VndWlyIGRlY2lkacOpbmRvbG8uIExhcyBzb3BhcywgbGFzIGNhbmNpb25lcyB5IGxvcyBwZXJyb3Mgc29uIHN1IGZvcm1hIGRlIHByYWN0aWNhciBzZXIgdW5hIHBlcnNvbmEuIExvIHF1ZSB0ZW1lIG5vIGVzIGVsIGFndWEgbmkgZWwgZnLDrW86IGVzIGVsIGTDrWEgZW4gcXVlIHNlIG9sdmlkZSBkZSBlbGVnaXIgeSB2dWVsdmEgYSBzZXIgc29sbyBmdWVnby4iXX0="
    }
   ],
   "title": "Titania y el Cisne de Hierro",
@@ -30815,10 +30869,31 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Halsof Varselis pesa cada frase antes de soltarla, como su casa lo pesa todo. Habla el último cuando puede, breve cuando debe y nunca en broma; el Consejo aprendió que un chiste contado delante de él cae sobre piedra.",
+     "Es cortés con todos y cercano a nadie, puntual al minuto, y tan cuidadoso con una promesa que la gente confunde el cuidado con frialdad. Quienes han visto que les cumpla una no vuelven a cometer ese error.",
+     "Ya son tres las veces que le ha dicho que no a la silla de los Cinco. Ventoro lo toma por paciencia, o por ambición que espera su momento. A nadie se le ha ocurrido preguntarle si es otra cosa."
+    ],
+    "list": [
+     "**Voz:** baja y precisa, nunca levantada.",
+     "**Manos:** cruzadas y quietas, en cualquier discusión.",
+     "**Humor:** existe, rarísimo, y desaparece antes de que estés seguro de que pasó.",
+     "**Nunca:** apuesta, por nada.",
+     "**Se gana su respeto:** una promesa cumplida aunque cueste.",
+     "**Lo pierde:** un voto comprado."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“A Halsof Varselis le han pedido que ocupe la silla de los Cinco, y ha dicho que no tres veces. La cuarta puede que diga que sí.” (se oye en Ventoro)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk5vIGVzIGZyw61vLiBUaWVuZSBtaWVkbyBkZSBkZXJyYW1hciBlbCB2YXNvLioqIEhhbHNvZiBsbGV2YSBsb3MgcHJpbmNpcGlvcyBkZSBzdSBwYWRyZSBjb21vIHVuIHZhc28gbGxlbm8gYSB0cmF2w6lzIGRlIHVuYSBzYWxhIGxsZW5hIGRlIGdlbnRlLCB5IHNhYmUgcXVlIGVzdGEgw6lwb2NhIHNlIHJlc3F1ZWJyYWphIG3DoXMgcsOhcGlkbyBkZSBsbyBxdWUgc2UgcmVzcXVlYnJhasOzIG51bmNhIGxhIGRlIExpbnVzLiBMbyBxdWUgdGVtZSBubyBlcyBwZXJkZXIgdW5hIHZvdGFjacOzbjsgZXMgc2VyIGVsIFZhcnNlbGlzIHF1ZSBwZXJkacOzIGVsIGVxdWlsaWJyaW8uIENhZGEgbm8gYSBsYSBzaWxsYSBkZSBsb3MgQ2luY28gZXMgZXNlIG1pZWRvLCBjb24gbG9zIG1vZGFsZXMgZGUgc3UgcGFkcmUuIl19"
    }
   ],
   "facts": [
@@ -30881,6 +30956,22 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Horace Doraguja entra en una sala como una barcaza dorada entra en un puerto: despacio, para que todos tengan tiempo de verlo. El abrigo es nuevo, los anillos son muchos, la risa llega al fondo de la cámara y de la propina que le deja al portero se habla una semana.",
+     "Es pomposo, lo sabe y decidió que es un servicio público: a los mercaderes del Piso de la Aguja les gusta ver que el dinero todavía se disfruta. También es puntual al minuto y nunca se ha retrasado con un voto, cosa que a sus colegas les cuesta más perdonarle que los abrigos.",
+     "Últimamente se ríe un poco más fuerte, y un poco antes, y los abrigos nuevos llegan más rápido de lo que sus sastres alcanzan a recordar."
+    ],
+    "list": [
+     "**Voz:** grande y cálida, hecha para un piso lleno de gente.",
+     "**Manos:** un anillo en cada dedo, y siempre buscando la cuenta para pagarla.",
+     "**Humor:** ruidoso, y casi siempre sobre sí mismo, como solo puede permitírselo un rico.",
+     "**Nunca:** repite un abrigo, ni se retrasa con un voto.",
+     "**Se gana su favor:** una buena botella, un cumplido mejor, un mercader que paga a tiempo.",
+     "**Lo pierde:** quien habla del dinero como si fuera algo vulgar."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Horace Doraguja nunca ha llevado dos veces la misma casaca al Consejo, y nunca, ni una vez, ha llegado tarde a un voto.” (un sastre de Ventoro)"
@@ -30889,7 +30980,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIHBsYW4gZGUgS2FzdGFuIFZvbCBLYWVybiB5YSBlc3TDoSBlbiBtYXJjaGEsIGF1bnF1ZSBubyBkb25kZSBtaXJhIFtbVmVudG9yb3xHb2xkd2luZF1dLioqIExhcyBjb21wcmFzIGRlIGRldWRhIHF1ZSBsb3Mgc2Fsb25lcyBsZSBhdHJpYnV5ZW4gc29uIGRlIGxhIENhc2EgWmFuZSwgcGFyYSBsYSBbW0NvbXBhw7HDrWEgQ2FzYWNhcnRhfENoYXJ0ZXJob3VzZSBDb21wYW55XV0geSBjb250cmEgZWwgcGFwZWwgZGUgbG9zIFtbRG9yYWd1amF8R29sZHNwaXJlXV0sIHkgYSDDqWwgbGUgcGFyZWNlIGJpZW4gcXVlIGxvIGN1bHBlbiAoVm9sdW1lbiBYWEkpLiBTdXMgcHJvcGlvcyBwYWdhcsOpcyBzb24gbG9zIGZhdm9yZXMgZGVsIE1vc3RyYWRvciBWaW9sZXRhLCBxdWUgc2Ugbm9tYnJhbiBkZXNwdcOpcy4gVG9kYXbDrWEgbm8gdGllbmUgZWwgW1tDb25zZWpvfENvdW5jaWxdXSwgcGVybyB0aWVuZSBsb3MgcGFnYXLDqXMgcXVlIHZhbiBhIGRlY2lkaXIgcXVpw6luIHNlIHNpZW50YSBlbiBzdXMgc2lsbGFzLiIsICIqKkxhIFtbQm9sc2EgRG9yYWd1amF8R29sZHNwaXJlIEV4Y2hhbmdlXV0gZXN0w6EgZW4gcXVpZWJyYS4qKiBMb3MgW1tIZWJyYW5lZ3JhfEJsYWNrc3RyYW5kXV0gdGllbmVuIHN1IHBhcGVsLCB5IGxhIENvbXBhw7HDrWEgQ2FzYWNhcnRhIGNvbXByw7MgbGEgZGV1ZGEgYSB0cmF2w6lzIGRlIGxhIENhc2EgWmFuZSBwYXJhIHF1ZWRhcnNlIGNvbiBlbCBwaXNvIGRlIGxhIEJvbHNhLiBbW0xhcyBEb2NlIEJhbmRlcmFzfFRoZSBUd2VsdmUgRmxhZ3NdXSBubyBsbyBzYWJlbi4gRWwgZGVjaW1vdGVyY2VyIGVuY2FqZSwgcXVlIG51bmNhIGhhIHRlbmlkbyBiYW5kZXJhLCBlcyBlbCB2ZXJkYWRlcm8gb2JqZXRpdm8gZGUgbGEgQ29tcGHDscOtYS4iLCAiMS4gKipEb3JhZ3VqYSBlc3TDoSBlbiBxdWllYnJhLioqIExhIGZpYW56YSBkZWwgcG9zdGUgZGUgbGEgcHJvcGlhIEJvbHNhIGVzLCBlbiB2ZXJkYWQsIGRpbmVybyBkZSBsb3MgSGVicmFuZWdyYSwgeSBNYWVyYSB0aWVuZSBzdWZpY2llbnRlcyBwYWdhcsOpcyBkZSBEb3JhZ3VqYSBwYXJhIGNlcnJhciBlbCBwaXNvIGVsIFtbTW9uZWTDrWF8Q29pbnNkYXldXSBxdWUgcXVpZXJhLiBFbCBjb21wcmFkb3IgcXVlIGp1bnRhIGRldWRhIGRlIERvcmFndWphIGVuIGxvdGVzIGNoaWNvcyBlbiBzZWlzIHB1ZXJ0b3MgZXMgKipsYSBDb21wYcOxw61hIENhc2FjYXJ0YSoqLCBhIHRyYXbDqXMgZGUgKipsYSBDYXNhIFphbmUqKiwgZWwgcHJvcGlvIGFiYW5kZXJhZG8gZGUgRG9yYWd1amEuIEltZWxkYSBSb3F1ZSBsZSBoYSBwcm9tZXRpZG8gYSBWZXNwZXIgWmFuZSB1biBwb3N0ZSBwcm9waW8uIFNpIGxhIENvbXBhw7HDrWEganVudGEgc3VmaWNpZW50ZXMgcGFnYXLDqXMgZGUgRG9yYWd1amEsIHZhIGEgc2VyIGR1ZcOxYSBkZWwgcGlzbyBxdWUgc2UgbmllZ2EgYSBkYXJsZSBhc2llbnRvLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVsIHBsYW4gZGUgS2FzdGFuIFZvbCBLYWVybiB5YSBlc3TDoSBlbiBtYXJjaGEsIGF1bnF1ZSBubyBkb25kZSBtaXJhIFtbVmVudG9yb3xHb2xkd2luZF1dLioqIExhcyBjb21wcmFzIGRlIGRldWRhIHF1ZSBsb3Mgc2Fsb25lcyBsZSBhdHJpYnV5ZW4gc29uIGRlIGxhIENhc2EgWmFuZSwgcGFyYSBsYSBbW0NvbXBhw7HDrWEgQ2FzYWNhcnRhfENoYXJ0ZXJob3VzZSBDb21wYW55XV0geSBjb250cmEgZWwgcGFwZWwgZGUgbG9zIFtbRG9yYWd1amF8R29sZHNwaXJlXV0sIHkgYSDDqWwgbGUgcGFyZWNlIGJpZW4gcXVlIGxvIGN1bHBlbiAoVm9sdW1lbiBYWEkpLiBTdXMgcHJvcGlvcyBwYWdhcsOpcyBzb24gbG9zIGZhdm9yZXMgZGVsIE1vc3RyYWRvciBWaW9sZXRhLCBxdWUgc2Ugbm9tYnJhbiBkZXNwdcOpcy4gVG9kYXbDrWEgbm8gdGllbmUgZWwgW1tDb25zZWpvfENvdW5jaWxdXSwgcGVybyB0aWVuZSBsb3MgcGFnYXLDqXMgcXVlIHZhbiBhIGRlY2lkaXIgcXVpw6luIHNlIHNpZW50YSBlbiBzdXMgc2lsbGFzLiIsICIqKkxhIFtbQm9sc2EgRG9yYWd1amF8R29sZHNwaXJlIEV4Y2hhbmdlXV0gZXN0w6EgZW4gcXVpZWJyYS4qKiBMb3MgW1tIZWJyYW5lZ3JhfEJsYWNrc3RyYW5kXV0gdGllbmVuIHN1IHBhcGVsLCB5IGxhIENvbXBhw7HDrWEgQ2FzYWNhcnRhIGNvbXByw7MgbGEgZGV1ZGEgYSB0cmF2w6lzIGRlIGxhIENhc2EgWmFuZSBwYXJhIHF1ZWRhcnNlIGNvbiBlbCBwaXNvIGRlIGxhIEJvbHNhLiBbW0xhcyBEb2NlIEJhbmRlcmFzfFRoZSBUd2VsdmUgRmxhZ3NdXSBubyBsbyBzYWJlbi4gRWwgZGVjaW1vdGVyY2VyIGVuY2FqZSwgcXVlIG51bmNhIGhhIHRlbmlkbyBiYW5kZXJhLCBlcyBlbCB2ZXJkYWRlcm8gb2JqZXRpdm8gZGUgbGEgQ29tcGHDscOtYS4iLCAiMS4gKipEb3JhZ3VqYSBlc3TDoSBlbiBxdWllYnJhLioqIExhIGZpYW56YSBkZWwgcG9zdGUgZGUgbGEgcHJvcGlhIEJvbHNhIGVzLCBlbiB2ZXJkYWQsIGRpbmVybyBkZSBsb3MgSGVicmFuZWdyYSwgeSBNYWVyYSB0aWVuZSBzdWZpY2llbnRlcyBwYWdhcsOpcyBkZSBEb3JhZ3VqYSBwYXJhIGNlcnJhciBlbCBwaXNvIGVsIFtbTW9uZWTDrWF8Q29pbnNkYXldXSBxdWUgcXVpZXJhLiBFbCBjb21wcmFkb3IgcXVlIGp1bnRhIGRldWRhIGRlIERvcmFndWphIGVuIGxvdGVzIGNoaWNvcyBlbiBzZWlzIHB1ZXJ0b3MgZXMgKipsYSBDb21wYcOxw61hIENhc2FjYXJ0YSoqLCBhIHRyYXbDqXMgZGUgKipsYSBDYXNhIFphbmUqKiwgZWwgcHJvcGlvIGFiYW5kZXJhZG8gZGUgRG9yYWd1amEuIEltZWxkYSBSb3F1ZSBsZSBoYSBwcm9tZXRpZG8gYSBWZXNwZXIgWmFuZSB1biBwb3N0ZSBwcm9waW8uIFNpIGxhIENvbXBhw7HDrWEganVudGEgc3VmaWNpZW50ZXMgcGFnYXLDqXMgZGUgRG9yYWd1amEsIHZhIGEgc2VyIGR1ZcOxYSBkZWwgcGlzbyBxdWUgc2UgbmllZ2EgYSBkYXJsZSBhc2llbnRvLiIsICIqKkNhZGEgYWJyaWdvIGVzIHVuIGFudW5jaW8uKiogQ2FkYSBhYnJpZ28gbnVldm8gbGUgZGljZSBhbCBQaXNvIGRlIGxhIEFndWphIHF1ZSBhIGxvcyBEb3JhZ3VqYSBsZXMgdmEgYmllbi4gSG9yYWNlIG5vIHNhYmUgY3XDoW4gZ3JhdmUgZXMsIHBlcm8gbG8gc29zcGVjaGEsIHkgbGEgcmlzYSBtw6FzIGZ1ZXJ0ZSBlcyBlbCBzb25pZG8gZGUgdW4gaG9tYnJlIHF1ZSBlbXBlesOzIGEgY29udGFyIGxhcyBwdWVydGFzLiJdfQ=="
    }
   ],
   "facts": [
@@ -30960,10 +31051,31 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "De Arios Fafner, el Consejo conoce el escaño y las cartas. De su hija está aprendiendo mucho más.",
+     "Alina lee primero y habla después. Llega con los papeles ya marcados, pide el expediente completo cuando le ofrecen el resumen y responde con frases cortas y exactas que dejan muy poco que discutir. No levanta la voz. Levanta una página.",
+     "Es cortés con los viejos aliados de su padre, y no les debe nada que ella pueda encontrar por escrito. Últimamente, cuando dice “la postura de la Armada”, en la sala se preguntan de quién es la postura."
+    ],
+    "list": [
+     "**Voz:** pareja y exacta; nunca una palabra que tenga que retirar.",
+     "**Manos:** un lápiz, y un margen lleno de notas.",
+     "**Humor:** muy seco, y solo después de la votación.",
+     "**Nunca:** habla de un asunto que no ha leído.",
+     "**Se gana su respeto:** quien también leyó el expediente.",
+     "**Lo pierde:** una orden que cuesta vidas por salvar un formulario."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Alina Fafner le pidió al Almirantazgo los expedientes del Rompeolas. Todos.” (un copista del Almirantazgo)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkVzdMOhIGFybWFuZG8gc3UgcHJvcGlhIHBvc3R1cmEsIGV4cGVkaWVudGUgcG9yIGV4cGVkaWVudGUuKiogTG9zIHBhcGVsZXMgZGVsIFJvbXBlb2xhcyBzb24gc29sbyBlbCBwcmluY2lwaW8uIEFsaW5hIGVzdMOhIGNvbnN0cnV5ZW5kbyB1bmEgaWRlYSBkZWwgZGViZXIgZGUgbGEgQXJtYWRhIHF1ZSBubyBlcyBsYSBkZSBzdSBwYWRyZSwgeSB0b2RhdsOtYSBubyBzZSBsbyBoYSBkaWNoby4iXX0="
    }
   ],
   "facts": [
@@ -31015,6 +31127,22 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "A Thessaly Kane no le interesa ser la persona más impresionante de la sala, y esa es una de las razones por las que tan a menudo termina dirigiéndola.",
+     "Es práctica y seca, rápida para decidir y lenta para dar discursos, y deja que su padre conteste las cartas dirigidas a ella porque le ahorra la tarde. Quienes van a la puerta del viejo para saber qué piensa ella suelen irse con la respuesta correcta y una idea equivocada de quién se la dio.",
+     "No acepta ningún mérito que pueda evitar y regala muchos. Los eruditos que trabajan para ella encuentran sus nombres en los artículos, y el de ella en ninguna parte."
+    ],
+    "list": [
+     "**Voz:** seca y enérgica, impaciente con las ceremonias.",
+     "**Manos:** tinta en los dedos; todavía firma sus propios libros de cuentas.",
+     "**Humor:** discreto, académico y demoledor en un comité.",
+     "**Nunca:** pelea por el mérito.",
+     "**Se gana su respeto:** una respuesta clara, dicha en pocas palabras.",
+     "**Lo pierde:** un sermón donde bastaba una frase."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“El viejo Thobias contesta las cartas dirigidas a su hija, y ella lo deja. Le ahorra tiempo.” (un portero de la Universidad)"
@@ -31023,7 +31151,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlF1acOpbiBzYWJlLCBhcnJpYmE6KiogZWwgW1tHcmFuIEFsbWlyYW50ZXxHcmFuZCBBZG1pcmFsXV0gKipLYWxpdm9zIER1cmFudCoqOyAqKmxhIFtbTW9ydGFqYXxTaHJvdWRdXSoqOyAqKltbVWhhIGxhIFNvbnJpZW50ZXxTbWlsaW5nIFVoYV1dKio7IGVsIGVzY2HDsW8gZGUgbGEgW1tVbml2ZXJzaWRhZHxVbml2ZXJzaXR5XV0sICoqVGhlc3NhbHkgS2FuZSoqOyB5IGVsIGVzY2HDsW8gZGUgbG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSwgKipMYWN0aW5pdXMgW1tMbGFtYXZpZW50b3N8V2luZGNhbGxlcl1dKiosIHF1ZSBzYWJlIG3DoXMgcXVlIG5hZGllIHkgZGljZSBtZW5vcy4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlF1acOpbiBzYWJlLCBhcnJpYmE6KiogZWwgW1tHcmFuIEFsbWlyYW50ZXxHcmFuZCBBZG1pcmFsXV0gKipLYWxpdm9zIER1cmFudCoqOyAqKmxhIFtbTW9ydGFqYXxTaHJvdWRdXSoqOyAqKltbVWhhIGxhIFNvbnJpZW50ZXxTbWlsaW5nIFVoYV1dKio7IGVsIGVzY2HDsW8gZGUgbGEgW1tVbml2ZXJzaWRhZHxVbml2ZXJzaXR5XV0sICoqVGhlc3NhbHkgS2FuZSoqOyB5IGVsIGVzY2HDsW8gZGUgbG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSwgKipMYWN0aW5pdXMgW1tMbGFtYXZpZW50b3N8V2luZGNhbGxlcl1dKiosIHF1ZSBzYWJlIG3DoXMgcXVlIG5hZGllIHkgZGljZSBtZW5vcy4iLCAiKipEZWphIHF1ZSBsYSBzdWJlc3RpbWVuLioqIExlIHNhbGUgbcOhcyBiYXJhdG8uIEVsIENvbnNlam8gdG9kYXbDrWEgdG9jYSBsYSBwdWVydGEgZGUgc3UgcGFkcmUsIHkgVGhlc3NhbHkgbG8gcGVybWl0ZSwgcG9ycXVlIHVuIGVzY2HDsW8gcXVlIHRvZG9zIGNyZWVuIHF1ZSBzaWd1ZSBzaWVuZG8gZGUgVGhvYmlhcyBlcyB1biBlc2Nhw7FvIHF1ZSBuYWRpZSB2aWdpbGEgZGUgY2VyY2EuIl19"
    }
   ],
   "facts": [
@@ -32810,10 +32938,32 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "El capitán Bramgard lleva la *Marea Carmesí* como una familia grande, ruidosa y malhumorada, y cada alma a bordo lo seguiría al fondo del mar. Le gruñe a la cubierta, al clima y al papeleo de la Logia más o menos por igual, y sabe cómo se llama la madre de cada marinero.",
+     "Antes de una pelea, y después, va de hamaca en hamaca con una botella de ron negro del Fuerte de Hierro, le sirve a cada uno exactamente un trago y le cuenta a cada uno el mismo chiste. Nadie de fuera de la tripulación lo ha oído nunca. Nadie de dentro lo va a contar.",
+     "No cuenta la historia de las Fauces. Los nombres tallados en el palo mayor la cuentan por él, y la tripulación ha notado que les pasa el pulgar por encima cada noche, camino a su camarote, como otros comprueban que una puerta quedó cerrada.",
+     "Es brusco con todo lo que parezca un elogio y blando con todo lo que parezca su tripulación. Los manda a tierra a bailar, a cortejar, a gastarse la paga, como si una vida lejos de la cubierta fuera una orden que espera ver cumplida."
+    ],
+    "list": [
+     "**Voz:** un gruñido que llena la cubierta sin esfuerzo.",
+     "**Manos:** el pulgar sobre los nombres tallados en el mástil cuando pasa.",
+     "**Humor:** ruidoso, grosero y muy enano, guardado para los peores momentos.",
+     "**Nunca:** deja subir a bordo una tabla de la *Mirada del Abismo*, ni cuenta lo de las Fauces.",
+     "**Se gana su respeto:** quien apoya a los Cazadores cuando eso le cuesta algo.",
+     "**Lo pierde:** quien deja atrás a un compañero."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Bramgard no deja subir a bordo de la Marea Carmesí ni una tabla de la Mirada del Abismo. Ni como trofeo, ni como leña.” (un marinero de cubierta de la Marea Carmesí)"
     ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlVuYSBwYXJ0ZSBkZSDDqWwgc2UgcXVlZMOzIGVuIGxhIE1pcmFkYS4qKiBBIEJyYW1nYXJkIGxvIHNhY2Fyb24gZGVsIGNvbG9zbyBwZWxlYW5kbyBwb3Igdm9sdmVyIGEgYmFqYXIgcG9yIGxvcyBzdXlvcywgeSB1bmEgcGFydGUgZGUgw6lsIHRvZGF2w61hIGNyZWUgcXVlIGRlYmnDsyBxdWVkYXJzZSBjb24gZWxsb3MuIFBvciBlc28gZW1wdWphIGEgQWxiaW9uLCB5IGEgdG9kb3MgbG9zIGRlbcOhcywgaGFjaWEgdW5hIHZpZGEgbcOhcyBhbGzDoSBkZSBsYSBjdWJpZXJ0YTogcXVpZXJlIHF1ZSBsb3MgcXVlIHZvbHZpZXJvbiB0ZW5nYW4gdW5hLiJdfQ=="
    }
   ],
   "facts": [
@@ -32961,6 +33111,23 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Khaz'Aimar Maa'iq no hace nada con prisa ni nada por accidente. Observa una sala antes de entrar en ella, pesa un contrato antes de leerlo y solo sonríe cuando la cuenta le sale a favor, que, según él, es casi siempre.",
+     "Su humor es tan seco que corta. Un cumplido suyo suele convertirse, en algún punto del camino a casa, en un insulto, y uno de sus suspiros ante la oferta de un Maestro de Contratos ha hecho más daño que los gritos de la mayoría. Rara vez es cruel. Muy a menudo tiene razón, y se encarga de que lo sepas.",
+     "Sabe que es encantador, sabe que tú lo sabes, y ambas cosas le hacen gracia. Negocia como quien ya decidió con qué te vas a conformar: dice una cifra, espera y deja que el silencio haga el trabajo.",
+     "Miente cuando le conviene, y lo admite cuando admitirlo le conviene más. Su palabra es lo único que no vende, y la da tan pocas veces que las Logias llevan la cuenta."
+    ],
+    "list": [
+     "**Voz:** baja y sin prisa, cada frase con un dejo de burla.",
+     "**Manos:** la izquierda hace girar los anillos de su propio antebrazo; el Manonegra se queda perfectamente quieto.",
+     "**Humor:** seco, sarcástico, y casi siempre a tu costa.",
+     "**Nunca:** cambia un precio después de decirlo, ni para arriba ni para abajo.",
+     "**Se gana su respeto:** quien ve venir su jugada.",
+     "**Lo pierde:** quien confunde a su tripulación con su punto débil."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Khaz'Aimar nunca discute una tarifa. Dice una cifra y espera, y el otro siempre habla primero.” (un Maestro de Contratos)",
@@ -32972,7 +33139,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkEgcXXDqSByZXNwb25kZSBlbCBicmF6by4qKiBFbCBwYXRyw7NuIGRlIEtoYXonQWltYXIgZXMgZWwgW1tSZXkgZGUgbG9zIExhZHJvbmVzfEtpbmcgb2YgVGhpZXZlc11dOiB1biBsaWNoIHkgdW4gYXJtYSB2aXZpZW50ZSwgY3V5byBjcsOhbmVvIGVzIGEgbGEgdmV6IHN1IGZpbGFjdGVyaWEgeSBzdSBwcmlzacOzbi4gQ29uY2VkZSB1biBwb2RlciBzb2JyZW5hdHVyYWwgdmVyZGFkZXJvLCB5IGZ1ZSDDqWwgcXVpZW4gbGUgZGV2b2x2acOzIGVsIGJyYXpvIGEgS2hheidBaW1hci4iLCAiKipEZSBsYSBjbGFzZSBkZWwgY29udHJhdG8uKiogU3UgcG9kZXIgZXMgaW5mZXJuYWwsIGRlbCB0aXBvIGRlIGxvcyBkaWFibG9zIChsYSBsZXksIGVsIGNvbnRyYXRvLCBsYSBwYWxhYnJhIHF1ZSBhdGEpLCB5IGZ1bmNpb25hIGNvbW8gdW4gY29udHJhdG86IGRhIGV4YWN0YW1lbnRlIGxvIHF1ZSBkaWNlLCBuaSB1bmEgcGFsYWJyYSBtw6FzLiIsICIqKkVsIGNhbWJpby4qKiBFbCBSZXkgZGUgbG9zIExhZHJvbmVzIHB1ZWRlIGNvbnZlcnRpcnNlIHBvY28gYSBwb2NvIGVuIHF1aWVuIGxvIGxsZXZhLiBFbiBLaGF6J0FpbWFyIHNlIG1hbmlmaWVzdGEgY29tbyB1bmEgaW5mbHVlbmNpYSBxdWUgYW1lbmF6YSBjb24gcmVlbXBsYXphciBsbyBxdWUgZXMuIE5vIG9kaWEgZWwgcG9kZXI7IGxvIHNhbHbDsy4gVGVtZSBxdWUgZWwgw7psdGltbyBwYWdvIHNlYSBkZWphciBkZSBzZXIgS2hheidBaW1hciBNYWEnaXEuIiwgIioqTGEgaGlzdG9yaWEgZGUgbGFzIGlzbGFzIHNlY2FzKiogcHVlZGUgc2VyIGRlIGVzdGEgY2FsYXZlcmEgbyBkZSBvdHJhLiBOYWRpZSBsbyBoYSBkaWNobywgbmkgc2lxdWllcmEgZWwgUmV5IGRlIGxvcyBMYWRyb25lcy4iLCAiKipUb2RhdsOtYSBhYmllcnRvLioqIE5vIHNlIGhhIGVzdGFibGVjaWRvIGPDs21vIHNlIHJlbGFjaW9uYW4gZWwgY3LDoW5lbywgZWwgYXJtYSB2aXZpZW50ZSwgZWwgYnJhem8gZGUgb2JzaWRpYW5hIHkgZWwgY2FtYmlvLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkEgcXXDqSByZXNwb25kZSBlbCBicmF6by4qKiBFbCBwYXRyw7NuIGRlIEtoYXonQWltYXIgZXMgZWwgW1tSZXkgZGUgbG9zIExhZHJvbmVzfEtpbmcgb2YgVGhpZXZlc11dOiB1biBsaWNoIHkgdW4gYXJtYSB2aXZpZW50ZSwgY3V5byBjcsOhbmVvIGVzIGEgbGEgdmV6IHN1IGZpbGFjdGVyaWEgeSBzdSBwcmlzacOzbi4gQ29uY2VkZSB1biBwb2RlciBzb2JyZW5hdHVyYWwgdmVyZGFkZXJvLCB5IGZ1ZSDDqWwgcXVpZW4gbGUgZGV2b2x2acOzIGVsIGJyYXpvIGEgS2hheidBaW1hci4iLCAiKipEZSBsYSBjbGFzZSBkZWwgY29udHJhdG8uKiogU3UgcG9kZXIgZXMgaW5mZXJuYWwsIGRlbCB0aXBvIGRlIGxvcyBkaWFibG9zIChsYSBsZXksIGVsIGNvbnRyYXRvLCBsYSBwYWxhYnJhIHF1ZSBhdGEpLCB5IGZ1bmNpb25hIGNvbW8gdW4gY29udHJhdG86IGRhIGV4YWN0YW1lbnRlIGxvIHF1ZSBkaWNlLCBuaSB1bmEgcGFsYWJyYSBtw6FzLiIsICIqKkVsIGNhbWJpby4qKiBFbCBSZXkgZGUgbG9zIExhZHJvbmVzIHB1ZWRlIGNvbnZlcnRpcnNlIHBvY28gYSBwb2NvIGVuIHF1aWVuIGxvIGxsZXZhLiBFbiBLaGF6J0FpbWFyIHNlIG1hbmlmaWVzdGEgY29tbyB1bmEgaW5mbHVlbmNpYSBxdWUgYW1lbmF6YSBjb24gcmVlbXBsYXphciBsbyBxdWUgZXMuIE5vIG9kaWEgZWwgcG9kZXI7IGxvIHNhbHbDsy4gVGVtZSBxdWUgZWwgw7psdGltbyBwYWdvIHNlYSBkZWphciBkZSBzZXIgS2hheidBaW1hciBNYWEnaXEuIiwgIioqTGEgaGlzdG9yaWEgZGUgbGFzIGlzbGFzIHNlY2FzKiogcHVlZGUgc2VyIGRlIGVzdGEgY2FsYXZlcmEgbyBkZSBvdHJhLiBOYWRpZSBsbyBoYSBkaWNobywgbmkgc2lxdWllcmEgZWwgUmV5IGRlIGxvcyBMYWRyb25lcy4iLCAiKipUb2RhdsOtYSBhYmllcnRvLioqIE5vIHNlIGhhIGVzdGFibGVjaWRvIGPDs21vIHNlIHJlbGFjaW9uYW4gZWwgY3LDoW5lbywgZWwgYXJtYSB2aXZpZW50ZSwgZWwgYnJhem8gZGUgb2JzaWRpYW5hIHkgZWwgY2FtYmlvLiIsICIqKkNhZGEgdmV6IGRhIG1lbm9zIHN1IHBhbGFicmEuKiogRGVzZGUgZWwgYnJhem8sIGNhZGEgcHJvbWVzYSBxdWUgbG8gYXRhIHNlIHNpZW50ZSBjb21vIHVuIGNvbnRyYXRvIHF1ZSBhbGd1aWVuIG3DoXMgZmlybWEgY29uIMOpbC4gSGEgZW1wZXphZG8gYSBwcmVndW50YXJzZSBjdcOhbCBkZSBsb3MgZG9zIGxhIGVzdMOhIGN1bXBsaWVuZG8uIl19"
    }
   ],
   "facts": [
@@ -33108,6 +33275,22 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Avalan Grant tiene un chiste para cada desastre y una reverencia para cada público, y lo dice en serio las dos veces. En cubierta es el maestro de ceremonias a todas horas: pelo rojo, una voz hecha para llegar a los asientos baratos y una sonrisa que le dice al pasajero asustado que el espectáculo va exactamente según lo previsto.",
+     "Tiene el genio tan rojo como el pelo. Sube rápido y baja más rápido todavía. Lucy tiene el mismo, y la tripulación del Karnivool aprendió a ponerse a cubierto más o menos lo que dura una canción y luego volver al trabajo.",
+     "Es generoso hasta la locura: tragos para los escribientes de la Logia que vienen a ofrecerle el Oro, un boleto para quien no puede pagar, una litera para quien la pide dos veces. Hace las cosas a su manera, y no le da ninguna vergüenza que su manera casi siempre sea la larga."
+    ],
+    "list": [
+     "**Voz:** de showman, pensada para la última fila.",
+     "**Manos:** nunca lejos de una botella, para cuando viene la Logia.",
+     "**Humor:** constante, malísimo y contagioso.",
+     "**Nunca:** deja que la tripulación lo vea en una mala mañana.",
+     "**Se gana su respeto:** quien sigue adelante cuando se acaban los aplausos.",
+     "**Lo pierde:** quien se ríe de la caída de otro."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“El Karnivool vende boletos para sus propios contratos. La primera fila cuesta más, y la primera fila se moja.” (un cartel de Puerto Plata)",
@@ -33118,7 +33301,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkFudWvDoWxpLCBbW01hcmVhIFJleXxLaW5nIFRpZGVdXSBkZWwgMTc0IEVDLioqIExhIERhbWEgVmljdG9yaWEgV2luZ2F0ZSwgcXVlIHNlIG1vcsOtYSBkZSB1bmEgdmllamEgaGVyaWRhLCB2aW5vIHBvciBlbCBbW0NvcmF6w7NuIGRlbCBNYXJ8SGVhcnQgb2YgdGhlIFNlYV1dLiBTdSBob21icmUsIExlb3JpYyBbW0VzcGlub3xUaG9ybmVdXSwgYXRhZG8gcG9yIHBhY3RvIGEgdW4gcG9kZXIgc2VsbGFkbywgbWF0w7MgZW4gbGEgY3VldmEgZGVsIENvcmF6w7NuIGEgbG9zIGrDs3ZlbmVzIENhemFkb3JlcyBxdWUgaGFiw61hbiBuYXZlZ2FkbyBjb24gc3UgaGVybWFubyBFZG1vbmQuIEVsIENvcmF6w7NuIHkgc3UgR3VhcmRpw6FuIHZvbGNhcm9uIHN1cyB2aWRhcyBlbiBlbGxvcy4gU2UgbGV2YW50YXJvbiBwYXJhIHVuYSDDumx0aW1hIHBlbGVhLCB2b2x2aWVyb24gYSBzZWxsYXIgYWwgcGF0csOzbiB5IGxlIHF1aXRhcm9uIHN1IHBvZGVyIGEgTGVvcmljLiBWaWN0b3JpYSwgbXVyacOpbmRvc2UsIHRvbcOzIGVsIGx1Z2FyIGRlbCBDb3JhesOzbiBtb3JpYnVuZG8uIiwgIioqRGVzcHXDqXMuKiogTG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSBkZSBBdmFsYW4gR3JhbnQgbGxldmFyb24gYSBMZW9yaWMgRXNwaW5vIGEgW1tWZW50b3JvfEdvbGR3aW5kXV0uIFtbQWxiaW9uIFRlbXBlc3RhZHxBbGJpb24gVGVtcGVzdF1dLCBkZSBsYSBbW01hcmVhIENhcm1lc8OtfENyaW1zb24gVGlkZV1dLCBsZSBqdXLDsyBwcm90ZWNjacOzbiBhIGxhIGlzbGEuIEFkZWx5biBbW1ZhbGVtYXJ8U2Vhd29ydGhdXSBzZSBxdWVkw7MgYSBndWFyZGFybGEuIEx1Y3kgc2UgdW5pw7MgYWwgS2Fybml2b29sLiIsICIqKlF1acOpbiBsbyBzYWJlLioqIExhIGdlbnRlIGNvbcO6biBubyBzYWJlIG5hZGEgZGUgZXNvLiBFbCBbW0NvbnNlam98Q291bmNpbF1dIHJlY2liacOzIGVsIGluZm9ybWUgY29tcGxldG8gZGUgbG9zIENhemFkb3JlcywgeSBsbyBzYWJlIHRvZG8uIl19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKkFudWvDoWxpLCBbW01hcmVhIFJleXxLaW5nIFRpZGVdXSBkZWwgMTc0IEVDLioqIExhIERhbWEgVmljdG9yaWEgV2luZ2F0ZSwgcXVlIHNlIG1vcsOtYSBkZSB1bmEgdmllamEgaGVyaWRhLCB2aW5vIHBvciBlbCBbW0NvcmF6w7NuIGRlbCBNYXJ8SGVhcnQgb2YgdGhlIFNlYV1dLiBTdSBob21icmUsIExlb3JpYyBbW0VzcGlub3xUaG9ybmVdXSwgYXRhZG8gcG9yIHBhY3RvIGEgdW4gcG9kZXIgc2VsbGFkbywgbWF0w7MgZW4gbGEgY3VldmEgZGVsIENvcmF6w7NuIGEgbG9zIGrDs3ZlbmVzIENhemFkb3JlcyBxdWUgaGFiw61hbiBuYXZlZ2FkbyBjb24gc3UgaGVybWFubyBFZG1vbmQuIEVsIENvcmF6w7NuIHkgc3UgR3VhcmRpw6FuIHZvbGNhcm9uIHN1cyB2aWRhcyBlbiBlbGxvcy4gU2UgbGV2YW50YXJvbiBwYXJhIHVuYSDDumx0aW1hIHBlbGVhLCB2b2x2aWVyb24gYSBzZWxsYXIgYWwgcGF0csOzbiB5IGxlIHF1aXRhcm9uIHN1IHBvZGVyIGEgTGVvcmljLiBWaWN0b3JpYSwgbXVyacOpbmRvc2UsIHRvbcOzIGVsIGx1Z2FyIGRlbCBDb3JhesOzbiBtb3JpYnVuZG8uIiwgIioqRGVzcHXDqXMuKiogTG9zIFtbQ2F6YWRvcmVzfEh1bnRlcnNdXSBkZSBBdmFsYW4gR3JhbnQgbGxldmFyb24gYSBMZW9yaWMgRXNwaW5vIGEgW1tWZW50b3JvfEdvbGR3aW5kXV0uIFtbQWxiaW9uIFRlbXBlc3RhZHxBbGJpb24gVGVtcGVzdF1dLCBkZSBsYSBbW01hcmVhIENhcm1lc8OtfENyaW1zb24gVGlkZV1dLCBsZSBqdXLDsyBwcm90ZWNjacOzbiBhIGxhIGlzbGEuIEFkZWx5biBbW1ZhbGVtYXJ8U2Vhd29ydGhdXSBzZSBxdWVkw7MgYSBndWFyZGFybGEuIEx1Y3kgc2UgdW5pw7MgYWwgS2Fybml2b29sLiIsICIqKlF1acOpbiBsbyBzYWJlLioqIExhIGdlbnRlIGNvbcO6biBubyBzYWJlIG5hZGEgZGUgZXNvLiBFbCBbW0NvbnNlam98Q291bmNpbF1dIHJlY2liacOzIGVsIGluZm9ybWUgY29tcGxldG8gZGUgbG9zIENhemFkb3JlcywgeSBsbyBzYWJlIHRvZG8uIiwgIioqUG9yIHF1w6kgc2lndWUgZW4gUGxhdGEuKiogVW4gY2FwaXTDoW4gZGUgT3JvIG1hbmRhIGdlbnRlIGEgbW9yaXIgY29uIHN1IG5vbWJyZSBlbiBsYSBvcmRlbi4gQXZhbGFuIGRlY2lkacOzIGF5dWRhciBkb25kZSBwdWVkYSBzaW4gY2FyZ2FyIGxhIG11ZXJ0ZSBkZSBuYWRpZSBlbiB1biBwYXBlbCwgeSBsYSBzb25yaXNhIHF1ZSBzZSBwb25lIGNhZGEgbWHDsWFuYSBlcywgZW4gcGFydGUsIGPDs21vIGN1bXBsZSBlc2EgcHJvbWVzYSBxdWUgc2UgaGl6byBhIHPDrSBtaXNtby4iXX0="
    }
   ],
   "facts": [
@@ -58805,6 +58988,20 @@
     ]
    },
    {
+    "title": "Personalidad",
+    "paragraphs": [
+     "En el Mostrador de los Cazadores hay un dicho sobre Emma Lindholm: sé amable, sé breve y no mientas sobre lo que debes."
+    ],
+    "list": [
+     "**Voz:** cálida y sin prisa; nunca ha tenido que levantarla.",
+     "**En el mostrador:** “Nombre, rango y lo que rompiste. En ese orden.”",
+     "**Humor:** rápido, y amable casi siempre.",
+     "**Nunca:** usa el apellido Aldermere en el mostrador, ni deja que nadie lo use.",
+     "**Se gana su respeto:** la honestidad sobre una deuda, y la cortesía con Ferrand.",
+     "**Lo pierde:** un Cazador que abandona un contrato y miente sobre el porqué."
+    ]
+   },
+   {
     "title": "Rumores",
     "paragraphs": [
      "“Emma, la del mostrador de la Logia, sabe lo que debes antes que tú. También sabe cuándo olvidarlo.” (un Plata de Ventoro)",
@@ -61391,6 +61588,20 @@
      "Cassius es el hombre más amargado de la Logia de Ventoro, y el más querido, y le gustaría que alguien le explicara lo segundo. Contesta cada pregunta con las menos palabras que la pregunta permite. Nunca, ni una vez, ha preguntado cómo salió un contrato. Suspira ante la campanilla antes de contestarla.",
      "Los Cazadores lo adoran. Las Platas entran con la marea de la noche y lo piden por su nombre en un mostrador donde no hay nadie más. Los Bronces le llevan pasteles que no se come e historias que no pidió, y cada Pleno Verano alguien deja una corona de flores en el mostrador de noche, que él baja al suelo sin decir nada. Su carta del Escalafón se agota en todas las tiendas de Ventoro. Está en el vigésimo octavo lugar, casi solo por los pedidos, y le ha pedido al Círculo de los Entintadores, por escrito, que pare.",
      "Nadie ha podido decirle nunca por qué. Él mismo lo ha investigado, con cuidado, como mira un sello falsificado, y no encontró nada. Es la única pregunta de la Logia que lo ha mantenido despierto después de la segunda campana."
+    ]
+   },
+   {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Los escribientes de noche tienen una lista corta de lo que se puede esperar de Cassius, y en todos estos años nunca les ha fallado."
+    ],
+    "list": [
+     "**Voz:** las palabras que la pregunta permite, y ni una más.",
+     "**Manos:** quietas sobre el escritorio; sus estrellas no se mueven, sienta lo que sienta.",
+     "**Humor:** tan seco que la mayoría de los Bronces lo toman por un regaño.",
+     "**Nunca:** pregunta cómo salió un contrato, ni le pregunta el nombre a nadie.",
+     "**Se gana su respeto:** quien detecta un sello falso antes que él.",
+     "**Lo pierde:** quien toca la campanilla por nada. Igual la contesta."
     ]
    },
    {
