@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Flare (21 Dec, P0, feature freeze requested by Kafeii):** engine continuity. Universal registration and recovery of improvised, hired and lasting NPCs; correct addressee; reconciliation of confirmed narration with state without repeating payments, rewards or items; hires that follow between districts; explicit payments; objective upkeep; no GM bookkeeping in the fiction; Retcon integrity. Branch `flare/solo-continuity`, base `nova/solo-rpg` at `9c5583b`. Files: new `solo/server/lib/continuity.mjs`, and small edits in `engine.mjs`, `service.mjs`, `state.mjs`, `objectives.mjs`, `narrator/prompt.mjs`, `narrator/provider.mjs`. **Nova: please avoid those files until the PR is reviewed.** UI, art and copy stay free.
+
 - **Implemented — Nova (21 Dec; CI pending):** save-local narrator NPC name pool; reserve Atlas names/aliases/house members and save names; enforce candidate IDs and protect explicit canonical introductions; persist new actors. Spellcasting deferred by owner. Branch `nova/solo-npc-name-pool`.
 
 - **Mechanical sheet implemented; class resources pending — Nova (21 Dec):** owner-approved optional advanced RPG sheet: imported six ability scores, class/level, true proficiency and trained skills, max HP; existing-save profile edit must preserve equipment, purse, relationships, progress and injuries. Legacy origin rules stay intact. Class resources and spellcasting are subsequent mechanical work; no lore changes. `nova/solo-advanced-sheet`.
