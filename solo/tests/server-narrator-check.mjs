@@ -183,6 +183,33 @@ ok(following.conversation.focus === null, 'absent NPC is not reused as addressee
 const multiFixture=structuredClone(fs);
 Object.assign(multiFixture.npcs['local:oswin'],{met:true,placeId:multiFixture.location.placeId,siteId:multiFixture.location.siteId});
 multiFixture.history.focus='local:nell';
+// Private casting note with an accidental early closing parenthesis: the
+// entire direction belongs to the GM, not to the player's dialogue.
+const privateCasting='(jaja que responda Oswin. El conoce el puerto y diría que recuerda la tormenta.) obvio con picardía y queriendo ver la reacción de Nell. es importante que Oswin sea quien responda.';
+const castingParts=splitPlayerInput(privateCasting);
+ok(castingParts.oocOnly&&castingParts.inCharacter===''&&castingParts.outOfCharacter.join(' ').includes('reacción de Nell'),'an obvious continuation of a private casting note is not player speech');
+ok(splitPlayerInput('(que responda Oswin) *I smile* "Good morning."').inCharacter.includes('"Good morning."'),'explicit player action and dialogue following a GM casting note stay in character');
+ok(splitPlayerInput('(que responda Oswin) Good morning, Nell.').inCharacter==='Good morning, Nell.','ordinary unmarked dialogue following casting note stays in character');
+let castingCalls=0;
+const castingNarrator={id:'casting-fixture',live:false,async interpret(){throw new Error('private direction must not interpret a player action');},async narrate(c){
+  castingCalls++;
+  const packed=JSON.parse(buildPrompt('narrate',c).turn).state;
+  ok(c.resolution.direction&&!c.resolution.oocOnly&&c.input.inCharacter===''&&packed.player_action.type==='direction'&&!packed.player_action.text&&packed.player_action.director_note.includes('Oswin'),'private note reaches actual model as director_note only');
+  ok(packed.conversation.directedSpeaker.id==='local:oswin'&&JSON.parse(buildPrompt('narrate',c).scene).scene.npcs[0].id==='local:oswin'&&c.npcs.some(n=>n.id==='local:nell'),'directed NPC has priority while other present speakers remain');
+  return {proposal:{narration:'Oswin raises an eyebrow. “I remember the storm.” Nell glances at him. “So do I.”',speaker:'local:nell',speech:[{index:0,npc:'local:oswin'},{index:1,npc:'local:nell'}],choices:[],proposals:[{type:'relationship',npc:'local:nell',trust:1}]},usage:{}};
+}};
+for(const action of [{type:'free',text:privateCasting},{type:'free',text:'(Have Oswin answer, with Nell reacting.)'},{type:'direction',text:'Let Oswin respond, with Nell reacting.'}]){
+  const r=await E.playTurn({state:multiFixture,action,narrator:castingNarrator,dice:diceRoller([10])});
+  ok(r.response.action.kind==='direction'&&r.response.speaker?.id==='local:oswin'&&r.response.speech?.map(x=>x.id).join(',')==='local:oswin,local:nell','NPC direction produces the requested speaker plus independent NPC reaction');
+  ok(r.response.delta.bits===0&&!r.response.delta.location&&!r.response.check&&r.response.delta.relationships.length===0&&r.state.history.lastExchange?.player===''&&!r.state.history.lastExchange.reply.includes('que responda'),'no player words, movement, roll, payment or relationship mutation; actual scene reply retained');
+}
+ok(castingCalls===3,'only one narration call per accepted private direction');
+const miscast={...castingNarrator,async narrate(){return {proposal:{narration:'You say, “I remember the storm.”',speaker:'local:oswin',speech:[{index:0,npc:'local:oswin'}],proposals:[]},usage:{}};}};
+const miscastResult=await E.playTurn({state:multiFixture,action:{type:'free',text:privateCasting},narrator:miscast,dice:diceRoller([10])});
+ok(!miscastResult.response.speaker&&!miscastResult.response.narration.includes('You say,')&&miscastResult.response.speech.length===0,'misattributed player speech is discarded, never silently relabeled');
+const missingCast=await E.playTurn({state:fs,action:{type:'free',text:'(Have UnregisteredPerson reply.)'},narrator:{...castingNarrator,async narrate(){throw new Error('unavailable named speaker should resolve locally');}},dice:diceRoller([10])});
+ok(missingCast.response.action.kind==='ooc'&&!missingCast.response.speaker&&missingCast.response.delta.minutes===0&&missingCast.response.delta.bits===0,'unregistered speaker has a concrete no-action blocker and does not invent presence');
+
 const multiPeople=[multiFixture.npcs['local:nell'],multiFixture.npcs['local:oswin']];
 ok(resolveNamedAddress('¡Hola, Óswin!',multiPeople,'es')?.greeting,'bilingual accented named greeting');
 ok(resolveNamedAddress('Nell, what do you think?',multiPeople)?.id==='local:nell','explicit vocative');
