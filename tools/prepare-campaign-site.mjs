@@ -28,7 +28,12 @@ const campaignScripts = `
 <link rel="stylesheet" href="campaign-guide.css?v=1">
 <script src="character-book.js?v=25" defer></script>
 <script src="campaigns.js?v=36" defer></script>`.trim();
-writeFileSync(join(assets, 'index.html'), html.replace(campaignLinks[0], campaignScripts));
+// The initial sidebar link must agree with the meta-driven hydrated navigation.
+const campaignNav = /href="[^"]+#campaigns" data-nav="campaigns"/g;
+const campaignNavLinks = html.match(campaignNav) || [];
+if (campaignNavLinks.length !== 1) throw new Error('Expected one initial Campaigns navigation link');
+writeFileSync(join(assets, 'index.html'), html.replace(campaignLinks[0], campaignScripts)
+  .replace(campaignNav, 'href="#campaigns" data-nav="campaigns"'));
 
 const entries = JSON.parse(readFileSync(join(root, 'entries.json'), 'utf8'));
 const index = entries.map(({ id, title, aliases }) => ({ id, title, aliases }));
