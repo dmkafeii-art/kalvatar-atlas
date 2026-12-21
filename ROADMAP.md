@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (21 Dec):** bilingual purse denominations and exact equivalent display, frontend only; no balance, save or canon changes. Branch `nova/solo-purse-denominations`.
+- **Implemented — Nova (21 Dec; full CI/deployment pending):** bilingual purse denominations with player-selectable highest displayed coin; exact conversion, no balance, save or canon changes. Branch `nova/solo-purse-denominations`.
 
 - **In review — 21 Dec:** Solo Krysta broker recovery, firm quote, paper-gated explicit confirmation, atomic item-for-coins settlement and legacy-save regression. Branch `blub/solo-krysta-broker`.
 
