@@ -206,6 +206,8 @@ const multiNarrator={id:'multi',live:false,async interpret(c){
 const multiTurn=await E.playTurn({state:multiFixture,action:{type:'free',text:'Oswin, can we talk?'},narrator:multiNarrator,dice:diceRoller([10])});
 ok(multiTurn.state.history.focus==='local:oswin'&&multiTurn.response.speech.length===3,'named focus survives misrouted talk and secondary speaker; individual quotes survive');
 ok(multiTurn.state.history.lastExchange.reply.length<=360&&multiTurn.state.history.lastExchange.reply.includes(' … ')&&multiTurn.state.history.lastExchange.reply.endsWith('Will you return tomorrow?”'),'bounded continuity excerpt preserves final question');
+const observedTie=multiTurn.state.socialContinuity?.ties.find(t=>t.a==='local:nell'&&t.b==='local:oswin');
+ok(observedTie?.exchanges===1&&observedTie.rapport===0,'verified alternating dialogue records a neutral NPC connection');
 const multiFollow=await E.playTurn({state:multiTurn.state,action:{type:'free',text:'What about tomorrow?'},narrator:multiNarrator,dice:diceRoller([10])});
 ok(multiFollow.state.history.focus==='local:oswin','secondary speaker never steals established conversation focus');
 const multiGreeting=await E.playTurn({state:multiFollow.state,action:{type:'free',text:'Hello, Nell!'},narrator:createMockNarrator(),dice:diceRoller([10])});
