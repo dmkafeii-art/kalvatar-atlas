@@ -63,12 +63,22 @@ function updateCoinValue(){
 }
 function renderBank(locked){
  const b=view?.banking;if(!b){$('bankPanel').hidden=true;$('bankShortcut').hidden=true;return}
- const show=b.available||b.opened;
+ const show=b.available||b.opened||b.investment?.registered;
  $('bankPanel').hidden=!show;$('bankShortcut').hidden=!show;
- set('bankTitle',tr('Cuenta · Los Tesoreros','Account · Reckoners’ Hall'));
+ set('bankTitle',tr('Banco · Los Tesoreros','Bank · Reckoners’ Hall'));
  set('bankShortcut',tr('Banco','Bank')+(b.opened?' · '+formatCoins(b.balanceBits):''));
  set('bankBalance',b.opened?tr('Ahorros: ','Savings: ')+formatCoins(b.balanceBits):tr('Sin cuenta abierta','No account opened'));
  set('bankInfo',b.available?tr('Deposita o retira oro en el mostrador. El capital se guarda por separado; aún no se calcula rendimiento ni comisión.','Deposit or withdraw at the counter. Principal is held separately; interest and fees are not yet simulated.'):tr('Regresa al distrito bancario de Ventoro para depositar, retirar o cambiar monedas.','Return to Goldwind’s banking quarter to deposit, withdraw or exchange coins.'));
+ const investment=b.investment;
+ $('investmentAccount').hidden=!investment;
+ if(investment){
+  set('investmentTitle',tr('Cuenta de inversión','Investment account'));
+  set('investmentBalance',investment.registered?tr('Capital invertido: ','Invested capital: ')+formatCoins(investment.investedBits):tr('Sin registrar','Not registered'));
+  set('investmentInfo',investment.registered?tr('Registro completado. Las operaciones de inversión se habilitarán con las condiciones aprobadas del Atlas.','Registered. Investment transactions will become available with the approved Atlas terms.'):tr('Registra una cuenta separada de tus ahorros. Las condiciones de inversión aún están pendientes; no se moverá dinero.','Register a separate account from your savings. Investment terms are pending; no money will be moved.'));
+  $('investmentRegister').hidden=!b.available||investment.registered;
+  $('investmentRegister').disabled=locked||!b.available||investment.registered;
+  set('investmentRegister',tr('Registrar cuenta','Register account'));
+ }
  $('bankControls').hidden=!b.available;
  set('bankOperationLabel',tr('Operación','Transaction'));$('bankOperation').options[0].textContent=tr('Depositar','Deposit');$('bankOperation').options[1].textContent=tr('Retirar','Withdraw');
  set('bankAmountLabel',tr('Importe','Amount'));coinUnits.forEach((unit,i)=>{$('bankUnit').options[i].textContent=unit[2][lang==='es'?0:1]});
@@ -877,6 +887,12 @@ $('gamePreferencesPanel').ontoggle=()=>{if($('gamePreferencesPanel').open&&view&
 $('savePreferences').onclick=async()=>{if(busy||pending||!save||!$('gamePreferences').preferenceValue)return;const p=$('gamePreferences').preferenceValue();busy=true;clearError();$('savePreferences').disabled=true;$('preferencesShortcut').disabled=true;renderGame();try{const r=await api('saves/'+save.id+'/preferences','POST',{expectedVersion:save.version,preferences:p});save=r.save;view=r.view;buildPreferences('gamePreferences',view.preferences);set('preferencesStatus',tr('Preferencias guardadas. Se aplican al siguiente turno.','Preferences saved. They apply to your next turn.'));}catch(e){error(e)}finally{busy=false;renderGame()}};
 $('inventoryShortcut').onclick=()=>{ $('inventoryPanel').open=true;$('inventoryPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
 $('bankShortcut').onclick=()=>{$('bankPanel').open=true;$('bankPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};
+$('investmentRegister').onclick=()=>{
+ if(busy||pending||!view?.banking?.available||!view.banking.investment||view.banking.investment.registered)return;
+ resetBankReview();
+ bankPreview('bank:investment:register',tr('Registrar cuenta de inversión · Sin transferir dinero.','Register investment account · No money transferred.'));
+ $('bankPreview').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
+};
 $('bankTransferForm').onsubmit=e=>{
  e.preventDefault();resetBankReview();if(busy||pending||!view?.banking?.available)return;
  const n=Number($('bankAmount').value),unit=Number($('bankUnit').value),amount=n*unit,op=$('bankOperation').value;
