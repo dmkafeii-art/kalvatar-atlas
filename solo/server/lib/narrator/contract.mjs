@@ -1,3 +1,4 @@
+import { approvedIntroduction } from '../npc-names.mjs';
 import { correctionDraft } from '../inventory-corrections.mjs';
 // The narrator contract. Any narrator (the mock, or a model behind the provider adapter) returns plain JSON
 // that this module checks before the engine reads it. A proposal is advice: the engine decides.
@@ -44,11 +45,17 @@ export function validateNarration(obj, ctx) {
   const errors = [];
   if (!isObj(obj)) return { ok: false, value: null, errors: ['not an object'] };
   if (typeof obj.narration !== 'string' || !obj.narration.trim()) return { ok: false, value: null, errors: ['missing narration'] };
-  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath', 'speech', 'inventoryCorrection'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
+  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath', 'speech', 'inventoryCorrection', 'newNpc'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
   const value = { narration: cleanText(obj.narration, LIMITS.narration), speaker: null, choices: [], proposals: [], summary: '' };
   if (obj.narration.length > LIMITS.narration) errors.push('narration truncated');
+  if (obj.newNpc != null) {
+    const intro=approvedIntroduction(obj.newNpc,ctx,value.narration);
+    if(intro)value.newNpc=intro;
+    else errors.push('unapproved new NPC identity');
+  }
+  const present=id=>ctx.npcs.some(n=>n.id===id)||value.newNpc?.id===id;
   if (obj.speaker != null) {
-    if (typeof obj.speaker === 'string' && ctx.npcs.some(n => n.id === obj.speaker)) value.speaker = obj.speaker;
+    if (typeof obj.speaker === 'string' && present(obj.speaker)) value.speaker = obj.speaker;
     else errors.push('speaker not present');
   }
   // Optional attribution: index into complete quoted spans, in reading order (including labels).
@@ -59,7 +66,7 @@ export function validateNarration(obj, ctx) {
     if (Array.isArray(obj.speech) && !ctx.resolution?.oocOnly && !ctx.input?.oocOnly) {
       const seen = new Set(), duplicates = new Set();
       for (const item of obj.speech.slice(0, 12)) {
-        if (!isObj(item) || !Number.isInteger(item.index) || item.index < 0 || item.index >= quotes.length || typeof item.npc !== 'string' || !ctx.npcs.some(n => n.id === item.npc)) { errors.push('invalid speech attribution'); continue; }
+        if (!isObj(item) || !Number.isInteger(item.index) || item.index < 0 || item.index >= quotes.length || typeof item.npc !== 'string' || !present(item.npc)) { errors.push('invalid speech attribution'); continue; }
         if (seen.has(item.index)) { duplicates.add(item.index); errors.push('duplicate speech attribution'); continue; }
         seen.add(item.index); value.speech.push({ index: item.index, npc: item.npc });
       }
