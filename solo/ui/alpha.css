@@ -226,3 +226,5 @@
 
 /* Reckoners account: visible principal, local counter controls, no story prompt. */
 .bank-panel{margin-top:14px}.bank-panel form{display:grid;gap:8px;margin-top:10px}.bank-panel input,.bank-panel select{width:100%;min-width:0}.bank-panel label{font:12px/1.4 Arial,sans-serif;color:var(--muted)}.bank-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.coin-fields{display:grid;grid-template-columns:1fr minmax(72px,1fr);align-items:center;gap:6px}.bank-panel #bankConfirm,.bank-panel #bankCancel{margin:6px 6px 0 0}#physicalCoins{font:12px/1.45 Arial,sans-serif;margin:7px 0 0;overflow-wrap:anywhere}#bankBalance{font-size:1.15rem;color:var(--gold);font-weight:bold;margin-top:8px}
+
+.bank-investment{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;padding:12px 0}.bank-investment h3{font-size:1rem;margin:0 0 8px;color:var(--gold)}.bank-investment p{margin:5px 0}.bank-investment button{margin-top:7px}

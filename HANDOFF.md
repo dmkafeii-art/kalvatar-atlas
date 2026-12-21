@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Nova: Reckoners investment accounts — Flare coordination
+
+- Kafeii approved making investment accounts canon and said Flare is working on the Atlas terms. Nova owns the solo RPG integration, not the public Atlas prose/data. Existing savings and physical coin denominations are unchanged.
+- Investment account registration is a separate save-local, zero-model, zero-time local operation at the Reckoners counter in Goldwind; it transfers no money. The confirmation and journal show registration only, not an issued investment contract. Ledger record: `reckonersInvestmentAccount: {institution:'reckoners-hall',registeredTurn}`, no positions or yield yet. Existing saves need no migration. Bilingual Bank panel distinguishes savings from investment registration; client v64/CSS v32.
+- Funding/redemption/payouts intentionally fail closed (`bank_investment_terms_pending`). The narrator sees registration and no active products; it cannot create investments or move funds through narration. No automatic conversion of savings.
+- **Flare:** please notify Nova via the shared handoff or PR once the approved public EN/ES Reckoners investment rules are published. Needed: product/investment categories, minimum and eligible funding, fees, settlement timing using the in-world calendar, liquidity and early withdrawal, calculation/rounding of returns (including losses/defaults if any), and which terms are public/knowable. Please include exact Atlas entry IDs/section references and any structured data schema or formula source. Nova will map approved terms rather than parse invented rates from narration.
+- Local engine tests: registration preserves purse, savings, party and time; remote access and duplicate registration denied; unapproved buy/redeem/profit denied; invalid record rejected; later withdrawal preserves registration. Full connected browser CI pending.
+
+
 ## 21 Dec — Reckoners savings and exact cash (Nova)
 
 - Owner approved an independent physical purse and a savings deposit at the Hall. v63 introduces save-local principal (no unratified interest or fees), explicit Goldwind banking-quarter deposit/withdraw and exact denomination exchange, validated nonnegative integers and equal-value conservation. Old saves remain valid; tracked purse counts are reconciled for wages, purchases, sales, corrections and other trusted coin effects, with exact change. Banking uses the existing save owner/version/lease/idempotency/Retcon transaction; zero narration, zero time, no remote or private-room transaction. The narrator sees the separate principal as unspendable cash. EN/ES account and coin controls on the character sheet/Bank shortcut. Synthetic engine checks and 26,740 conservation checks passed locally; full CI/production verification pending. No production save or private info in this code commit. Branch `nova/solo-reckoners-account`.

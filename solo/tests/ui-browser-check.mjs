@@ -131,7 +131,7 @@ try{
  await click('#lang');await until(()=>ev("document.documentElement.lang==='en' && !document.querySelector('#lang').disabled"),'purse language English');
  await ev("(()=>{const n=document.querySelector('#purseUnit');n.value='100';n.dispatchEvent(new Event('change'));return true})()");
  check(await ev("document.querySelector('#bits').textContent==='6 Tides'"),'purse returns to higher denominations');
- check(await ev("!!document.querySelector('#bankPanel')&&!!document.querySelector('#bankTransferForm')&&!!document.querySelector('#coinExchangeForm')"),'banking and exact coin exchange controls are rendered');
+ check(await ev("!!document.querySelector('#bankPanel')&&!!document.querySelector('#bankTransferForm')&&!!document.querySelector('#coinExchangeForm')&&!!document.querySelector('#investmentAccount')&&!!document.querySelector('#investmentRegister')"),'banking and exact coin exchange controls are rendered');
  check(await ev("!document.querySelector('#checkpointCard').hidden && document.querySelector('#checkpointText').textContent.includes('Adventure begins')"),'initial checkpoint visible');
  check(await ev("document.querySelector('#deathModeLabel').textContent.length>0"),'death preference visible');
  check(await ev("document.querySelector('#lifeNotice').hidden && !document.querySelector('#freeForm').hidden"),'active adventure controls');
