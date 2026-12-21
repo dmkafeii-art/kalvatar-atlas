@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Nova: optional advanced sheet, first mechanical phase
+
+- Owner approved adapting an existing character's original sheet without replacing inventory, purse, story, companions or setting biography. Runtime advanced profile is private: `advanced:{scores,maxHp,trained,subclass}`, requires adventure class and level; non-advanced characters still use the original allocation and +2 training. Six exact scores derive modifiers; proficiency derives from level (2–6), and advanced Medicine uses Insight. Intimidation is now an independent skill. Engine previews, d20 totals, pending-check validation and GM context use the same derived values.
+- Explicit existing-save editor (Character sheet → Identity → Edit profile → Advanced sheet). HP capacity rebases proportionally without removing conditions, no money, gear, relationship, history or location changes. Checkpoint restore retains the current profile and rebases old snapshot health. Reviewed PDF import can suggest original scores, max HP and detected training; the player must select and review, and no money/equipment copied. New characters can enable mode after creation. Client v65/CSS v33, rules v2, character v7, PDF adapter v2. 
+- Advanced class features in capabilities are still narrative metadata, not spendable resources. AC/equipment, maneuver dice, specific class abilities, spellbook/prepared spells, slots, concentration, rest recovery and spell effects require future deterministic implementation; no claim that these already work. User asked how magic works; existing narrator uses class context and general effects only.
+- Local syntax and synthetic engine regression passed; browser tests added for advanced profile activation, preserved cash/equipment and legacy reversion. CI/live verification pending. No actual player detail included in source.
+
 ## 2026-12-21, Nova: Reckoners investment accounts — Flare coordination
 
 - Kafeii approved making investment accounts canon and said Flare is working on the Atlas terms. Nova owns the solo RPG integration, not the public Atlas prose/data. Existing savings and physical coin denominations are unchanged.
