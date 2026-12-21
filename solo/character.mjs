@@ -1,4 +1,4 @@
-import { ATTRIBUTES, validateAttributes, resolveCheck, secureD20 } from './rules.mjs?v=1';
+import { ATTRIBUTES, validateAttributes, resolveCheck, secureD20 } from './rules.mjs?v=2';
 
 export const DEFAULT_ATTRIBUTES = Object.freeze({might:1,finesse:1,endurance:0,intellect:2,insight:3,presence:-1});
 export const PROFESSIONS = Object.freeze({
@@ -33,6 +33,7 @@ export const SKILLS=Object.freeze({
   awareness:{attribute:'insight',label:['Percepción','Awareness']},
   investigation:{attribute:'intellect',label:['Investigación','Investigation']},
   persuasion:{attribute:'presence',label:['Persuasión','Persuasion']},
+  intimidation:{attribute:'presence',label:['Intimidación','Intimidation']},
   survival:{attribute:'insight',label:['Supervivencia','Survival']},
   athletics:{attribute:'might',label:['Atletismo','Athletics']},
   navigation:{attribute:'intellect',label:['Navegación','Navigation']},
@@ -54,6 +55,20 @@ export function normalizeAdventure(input){
   if(!Object.hasOwn(ADVENTURE_CLASSES,input.class)||!Number.isInteger(input.level)||input.level<1||input.level>20)throw new TypeError('Invalid adventure profile');
   return {class:input.class,level:input.level,capabilities:clean(input.capabilities??'',600)};
 }
+// Optional reviewed sheet. Scores and training are explicitly selected by the player;
+// derived bonuses are always server-owned. No equipment or powers granted.
+export function normalizeAdvanced(input,adventure){
+ if(input==null)return null;
+ if(!adventure||!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['scores','maxHp','trained','subclass'].includes(k)))throw new TypeError('Invalid advanced profile');
+ const a=input.scores;
+ if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length!==ATTRIBUTES.length||!ATTRIBUTES.every(k=>Number.isInteger(a[k])&&a[k]>=1&&a[k]<=30))throw new TypeError('Invalid advanced scores');
+ if(!Number.isInteger(input.maxHp)||input.maxHp<1||input.maxHp>999||!Array.isArray(input.trained)||input.trained.length>Object.keys(SKILLS).length||input.trained.some(k=>!Object.hasOwn(SKILLS,k))||new Set(input.trained).size!==input.trained.length)throw new TypeError('Invalid advanced health or training');
+ return {scores:Object.fromEntries(ATTRIBUTES.map(k=>[k,a[k]])),maxHp:input.maxHp,trained:[...input.trained],subclass:clean(input.subclass??'',80)};
+}
+export function effectiveAttributes(c){return c.advanced?Object.fromEntries(ATTRIBUTES.map(k=>[k,Math.floor((c.advanced.scores[k]-10)/2)])):c.attributes}
+export function effectiveTraining(c){return c.advanced?.trained||c.trained}
+export function proficiencyBonus(c){return c.advanced?2+Math.floor((c.adventure.level-1)/4):TRAINING_BONUS}
+export function characterMaxHealth(c){return c.advanced?.maxHp??(10+2*c.attributes.endurance)}
 // Profession grants its fixed training; the player may choose enough additional
 // skills to make four total. No duplicated or client-supplied derived bonuses.
 export const MAX_SHEET_REFERENCE=2400;
@@ -68,8 +83,8 @@ export function electiveTraining(profession,input=[]){
 }
 export function skillBonus(character,skill){
   if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
-  const attribute=SKILLS[skill].attribute,attributeModifier=character.attributes[attribute];
-  const proficiency=character.trained.includes(skill)?TRAINING_BONUS:0;
+  const attribute=character.advanced&&skill==='medicine'?'insight':SKILLS[skill].attribute,attributeModifier=effectiveAttributes(character)[attribute];
+  const proficiency=effectiveTraining(character).includes(skill)?proficiencyBonus(character):0;
   return {attribute,attributeModifier,proficiency,modifier:attributeModifier+proficiency};
 }
 // The quiz records only validated choices, not arbitrary lore, rewards, or NPC identities.
@@ -98,8 +113,9 @@ export function createCharacter(input){
   const sex=input.sex??'unspecified',orientation=input.orientation??'unspecified';
   if(!Object.hasOwn(SEXES,sex)||!Object.hasOwn(ORIENTATIONS,orientation))throw new TypeError('Invalid identity selection');
   const attributes=validateAttributes(input.attributes),electiveSkills=electiveTraining(input.profession,input.electiveSkills??[]),lifePath=normalizeLifePath(input.lifePath);
+  const adventure=input.adventure==null?null:normalizeAdventure(input.adventure),advanced=normalizeAdvanced(input.advanced,adventure);
   const sheetReference=clean(input.sheetReference===undefined?'':input.sheetReference,MAX_SHEET_REFERENCE).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'');
-  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(lifePath?{lifePath}:{}),...(input.adventure!=null?{adventure:normalizeAdventure(input.adventure)}:{}),...(sheetReference?{sheetReference}:{}),...(electiveSkills.length?{electiveSkills}:{}),trained:[...PROFESSIONS[input.profession].trained,...electiveSkills]};
+  return {name:clean(input.name,60,true),ancestry:clean(input.ancestry,80,true),sex,orientation,pronouns:clean(input.pronouns??'',60),appearance:clean(input.appearance,600),profession:input.profession,customProfession:input.profession==='custom'?clean(input.customProfession,80,true):'',background:input.background,customBackground:input.background==='custom'?clean(input.customBackground,80,true):'',bio:clean(input.bio,1600),goal:clean(input.goal,300),deathMode:input.deathMode,attributes,...(lifePath?{lifePath}:{}),...(adventure?{adventure}:{}),...(advanced?{advanced}:{}),...(sheetReference?{sheetReference}:{}),...(electiveSkills.length?{electiveSkills}:{}),trained:[...PROFESSIONS[input.profession].trained,...electiveSkills]};
 }
 // A reviewed source sheet is only private narrative reference, never a rules or inventory source.
 export function sheetRecall(reference,query='',max=650){
@@ -117,7 +133,7 @@ export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD2
   if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
   const c=createCharacter(character);
   const bonus=skillBonus(c,skill);
-  return {...resolveCheck({attribute:bonus.attributeModifier,trained:bonus.proficiency>0,dc,mode,rollD20}),...bonus,skill};
+  return {...resolveCheck({attribute:bonus.attributeModifier,trained:bonus.proficiency>0,...(c.advanced?{proficiency:bonus.proficiency}:{}),dc,mode,rollD20}),...bonus,skill};
 }
 
 
