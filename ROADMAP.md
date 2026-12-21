@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (21 Dec, P0):** clothing and market-loop recovery, range-aware grounded offers and bilingual free-text settlement; preserve existing continuity. Branch `nova/solo-market-resolution`.
+
 - **In review — Flare (21 Dec, P0, feature freeze requested by Kafeii):** solo engine continuity: improvised and hired people, correct addressee, recovery from the confirmed journal without repeating payments, rewards or items, single payments, objectives, loops, immersion, Retcon. Branch `flare/solo-continuity`; audit and open points in `solo/server/CONTINUITY.md`. Pending: Nova's review and merge, then a live session with Kafeii.
 
 - **Implemented — Nova (21 Dec; CI pending):** save-local narrator NPC name pool; reserve Atlas names/aliases/house members and save names; enforce candidate IDs and protect explicit canonical introductions; persist new actors. Spellcasting deferred by owner. Branch `nova/solo-npc-name-pool`.
