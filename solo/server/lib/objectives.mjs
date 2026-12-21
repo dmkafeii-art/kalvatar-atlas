@@ -82,7 +82,7 @@ export function autoObjective(state,text,turn){
 }
 export function objectiveLead(world,state,offered){
  const g=activeObjective(state);if(!g)return null;
- const open=offered.filter(a=>a.available&&(g.attempts<STALL_AFTER||!g.tried.includes(a.id)));
+ const open=offered.filter(a=>a.available&&!a.id.startsWith('bond:')&&a.directorKind!=='social-initiative'&&(g.attempts<STALL_AFTER||!g.tried.includes(a.id)));
  if(g.kind==='krysta'){
   const examination=open.find(a=>a.examineItem&&!currentKrystaEstimate(state.inventory.find(i=>i.id===a.examineItem)?.examination?.appraisal));if(examination)return examination.id;
   if(g.milestones.some(m=>m.kind==='appraisal'))return null;
@@ -103,7 +103,7 @@ export function objectiveLead(world,state,offered){
  return candidates.sort((a,b)=>Number(['move','travel'].includes(a.kind))-Number(['move','travel'].includes(b.kind)))[0]?.id||null;
 }
 export function objectiveEngaged(state,text,choiceId,lead,turn=state.history.turns+1){
- const g=activeObjective(state);if(!g)return false;
+ const g=activeObjective(state);if(!g||choiceId?.startsWith('bond:'))return false;
  const t=fold(text);
  if(/\b(?:never mind|forget it|stop looking|not looking|no longer|ya no|olvidalo|no quiero|no estoy buscando)\b/u.test(t))return false;
  if(choiceId&&(choiceId===lead||g.kind==='krysta'&&/^(?:appraise|review-appraisal):/.test(choiceId)))return true;
