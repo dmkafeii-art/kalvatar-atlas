@@ -161,6 +161,10 @@ export function validateState(state, world) {
   if (Object.keys(state.flags || {}).length > LIMITS.flags) fail('flags');
   const hist = state.history;
   if (!isInt(hist?.turns, 0, 1e7) || !Array.isArray(hist.recent) || hist.recent.length > LIMITS.recentTurns || !isText(hist.summary, LIMITS.summary)) fail('history');
+  if(hist.requestStall!=null){
+    const r=hist.requestStall;
+    if(!r||typeof r.signature!=='string'||!/^([0-9a-f]{8}):[0-9]{1,3}$/.test(r.signature)||!isInt(r.count,1,9)||!world.isPlace(r.placeId)||(r.siteId!=null&&!world.siteOf(r.placeId,r.siteId)))fail('request stall');
+  }
   if(hist.bookmarks!=null&&(!Array.isArray(hist.bookmarks)||hist.bookmarks.length>200||new Set(hist.bookmarks).size!==hist.bookmarks.length||hist.bookmarks.some(n=>!isInt(n,1,hist.turns))))fail('journal bookmarks');
   if(hist.purchaseOffer!=null){
     const q=hist.purchaseOffer;

@@ -1129,3 +1129,10 @@ None. Everything is on `main`.
 
 - Remove the condition that hid eight-hour paid-room rest if a guest was registered. Add `lodging:morning` to reach the next first bell exactly (06:00) in one action, with no duplicate payment, room or party change while the rental remains active. Eight or more available hours grant the existing recovery/checkpoint; shorter sleep does not grant a full rest or checkpoint. If the rental ends too soon, exact typed requests do not spend money or advance the clock. Existing OOC remains read-only; explicit bilingual in-character phrasing routes locally, no interpretation call. The existing paid-room panel renders the new action. Bump the client query to v46 for deployment verification. Flare #109 remains separate.
 - 72 real-engine local assertions passed (22 new) against minimal public lore; full CI pending. No new dependencies, save migration, canon, model, or budget changes.
+
+
+### Nova — 20 Dec 2026 — Living Origins
+- Shared `origins.js?v=3`: 39 new bilingual options across family, caregivers, childhood, talent, mentor, turning point and ambition; ten-question flow and stat allocation unchanged. The final dossier offers possible personal connections, not canonical NPCs.
+- `lifePath` is a bounded optional ID-only profile, reviewed at creation and retained in private character state. Existing saves/manual creations remain valid. My Past offers actual available actions, objective drafting, and explicit contact drafts. The director can highlight a registered reachable personal contact (no fabricated contact, teleport or reward).
+- The request-stall signal tracks identical explicit requests with no material progress; it is advisory, never blocks actions, and asks the GM for a real next step or exact blocker. No additional model calls, spend, or schema migration. `alpha.mjs?v=55`.
+- Local checks: 3,840 bilingual combinations and targeted regressions. Full CI / live verification pending at branch handoff.
