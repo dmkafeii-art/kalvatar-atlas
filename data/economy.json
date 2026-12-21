@@ -21562,6 +21562,162 @@
     ]
    ],
    "ref": "nell-brackwater#/sections/0/paragraphs/2"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "The table to get: the Last Ration, 6 Anchors a head",
+    "es": "La mesa que todos quieren: la Última Ración, 6 Anclas por persona"
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "silk-ring#/facts/5"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "Last season Bastian Marivelle put the same coat on his handsomest footman, sent him down the stair, and asked 40 Anchors for it.",
+    "es": "La temporada pasada, Bastian Marivelle le puso ese mismo abrigo a su lacayo más guapo, lo mandó escalera abajo y pidió 40 Anclas por él."
+   },
+   "bits": [
+    [
+     4000,
+     4000
+    ]
+   ],
+   "ref": "silk-ring#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "A coat begins at 30 Anchors.",
+    "es": "Un abrigo empieza en 30 Anclas."
+   },
+   "bits": [
+    [
+     3000,
+     3000
+    ]
+   ],
+   "ref": "silk-ring#/sections/2/list/0"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "The difference, according to Tessa Bellfold, is 27 Anchors.",
+    "es": "La diferencia, según Tessa Bellfold, son 27 Anclas."
+   },
+   "bits": [
+    [
+     2700,
+     2700
+    ]
+   ],
+   "ref": "silk-ring#/sections/2/list/0"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "Now she has twelve tables, a list four months long, and a supper of nine plates at 6 Anchors a head: eel smoked over vine cuttings, crab in brown butter, a Sunhold pear that has spent two days in red wine.",
+    "es": "Hoy tiene doce mesas, una lista de cuatro meses y una cena de nueve platos a 6 Anclas por persona: anguila ahumada con sarmientos, cangrejo en mantequilla tostada, una pera de Bastión del Sol que lleva dos días en vino tinto."
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "silk-ring#/sections/3/paragraphs/1"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "A glass costs 5 Tides and a Bit.",
+    "es": "Así que la taberna está en el sótano: bóvedas de ladrillo, cuarenta velas y un kellum más viejo que los cantineros. Dos veces al año, la Anfitriona pasa a ver si ya se fue. Él le da la mejor mesa, y ella paga el precio completo. Un vaso cuesta 5 Mareas y una Ola. Las 5 Mareas son lo que cobran en la Séptima Campana. La Ola, dice él, es por la compañía."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     50,
+     50
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "silk-ring#/sections/4/paragraphs/2"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "The 5 Tides are what they charge at the Seventh Bell.",
+    "es": "Así que la taberna está en el sótano: bóvedas de ladrillo, cuarenta velas y un kellum más viejo que los cantineros. Dos veces al año, la Anfitriona pasa a ver si ya se fue. Él le da la mejor mesa, y ella paga el precio completo. Un vaso cuesta 5 Mareas y una Ola. Las 5 Mareas son lo que cobran en la Séptima Campana. La Ola, dice él, es por la compañía."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "silk-ring#/sections/4/paragraphs/2"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "By morning the seamstresses of the Commons have copied the lot in wool, and it is on sale in the Gullmarket for 4 Tides.",
+    "es": "A la mañana siguiente, las costureras del Común ya lo copiaron todo en lana, y se vende en el Mercado de las Gaviotas por 4 Mareas."
+   },
+   "bits": [
+    [
+     40,
+     40
+    ]
+   ],
+   "ref": "silk-ring#/sections/6/paragraphs/1"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "It is still in the doorman’s book, and someone has offered 500 Anchors for the page.",
+    "es": "Sigue en el libro del portero, y alguien ha ofrecido 500 Anclas por la página."
+   },
+   "bits": [
+    [
+     50000,
+     50000
+    ]
+   ],
+   "ref": "silk-ring#/sections/8/list/3"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "rumor",
+   "text": {
+    "en": "“I paid 40 Anchors for this coat.",
+    "es": "“Pagué 40 Anclas por este abrigo."
+   },
+   "bits": [
+    [
+     4000,
+     4000
+    ]
+   ],
+   "ref": "silk-ring#/sections/9/paragraphs/4"
   }
  ],
  "pay": [

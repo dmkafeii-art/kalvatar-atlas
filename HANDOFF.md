@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Flare: the Silk Ring
+
+- New bilingual place entry `silk-ring` / El Anillo de Seda, at Kafeii's request: the high-society street of Goldwind, a daytime mirror to the Rose District. One row added to Goldwind's table of parts, EN and ES.
+- From the Atlas: the townhouses of the upper rings, Aldermere House and its glasshouses, Vellune's prices, the Seventh Bell's claim to be the finest tavern in Goldwind (Kafeii, 21 December: it is the best; respectable nobles go in secret and say they were at the Second Best), and Seraphine Vasseur's Turning Tide.
+- Invented by Flare and approved by Kafeii on 21 December: the street and its name, Ombeline, Marivelle, Tuck & Daughter, the House of the Ninth Tail, Lumley's, Hester Kettle and the Last Ration, Peregrine Lackland and the Second Best, the Dowager Augusta Merriwane, the mustard coat, the Descent, and everything behind the secrets wall.
+- No illustration yet.
+- Versions: `entries.json` v167, `pack2` 170 / v178, `app.js` v309, expedition data v31 / js v33. All 25 checks pass; Chromium at 1280x800 and 390x844, EN and ES, secrets revealed.
+
 ## 2026-12-21, Flare: Kiera Tallis
 
 - New bilingual folk entry `kiera-tallis`, at Kafeii's request: taster and bargainer for the Tallis vintners of Sunhold. Six public sections, four rumors and a Game Master's secrets wall. The alias "Tallis vintners" / "viñateros Tallis" now links from Sunhold and Horace Goldspire's pages to hers.

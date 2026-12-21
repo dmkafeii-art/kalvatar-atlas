@@ -17182,6 +17182,76 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The Dowager told my mistress she was worried about her. The house was sold by the end of the Cycle.",
+      "es": "La Viuda le dijo a mi señora que estaba preocupada por ella. Antes de que acabara el Ciclo ya habíamos vendido la casa."
+     },
+     "teller": {
+      "en": "a lady’s maid of the Silk",
+      "es": "una doncella de la Seda"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Old Lumley went to a ball at the Merriwanes’ and laughed until he had to be taken home. All he’d done was look at the necklaces.",
+      "es": "El viejo Lumley fue a un baile en casa de los Merriwane y se rio tanto que tuvieron que llevárselo. Lo único que hizo fue mirar los collares."
+     },
+     "teller": {
+      "en": "a coachman",
+      "es": "un cochero"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A councillor made a joke about the tin cup. Hester Kettle took it out of his hand and drank it herself, standing up, to the last drop. Then she went back to the kitchen.",
+      "es": "Un consejero hizo un chiste sobre la taza de lata. Hester Caldero se la quitó de la mano y se la tomó ella, de pie, hasta la última gota. Después volvió a la cocina."
+     },
+     "teller": {
+      "en": "a waiter at the Last Ration",
+      "es": "un mesero de la Última Ración"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s a title in that book nobody ever came back for. I’m not saying whose. It’s a very good one.",
+      "es": "En ese libro hay un título que nadie volvió a buscar. No digo de quién. Es de los buenos."
+     },
+     "teller": {
+      "en": "the doorman of the Second Best",
+      "es": "el portero de la Segunda Mejor"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I paid 40 Anchors for this coat. This morning a footman tried to take it back.",
+      "es": "Pagué 40 Anclas por este abrigo. Esta mañana un lacayo intentó quitármelo."
+     },
+     "teller": {
+      "en": "the heir of a great house",
+      "es": "el heredero de una gran casa"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Tana Sukuun has sold a Dreadmaw to the Heartland. The buyer is a Vol Kaern agent, and the saurian is named after the Vol Kaern tower.",
       "es": "Tana Sukuun le vendió una Mandíbula Terrible al Corazón. El comprador es un agente de los Vol Kaern, y el saurio lleva el nombre de la torre de los Vol Kaern."
      },
@@ -19744,6 +19814,46 @@
      "entry": "house-aldermere",
      "category": "houses",
      "ref": "house-aldermere#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The centerpiece of Ombeline’s collection has vanished on the eve of the Descent. The Dowager wants it found quietly, and has told three different parties of Hunters that they are the only ones she trusts.",
+      "es": "La pieza central de la colección de Ombeline desapareció la víspera del Descenso. La Viuda quiere que aparezca sin escándalo, y les ha dicho a tres grupos distintos de Cazadores que son los únicos en quienes confía."
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A stranger in a mustard coat has dined at nine great houses in nine nights. He was charming, and he stole nothing. The hosts would pay a great deal to know what he was looking for.",
+      "es": "Un desconocido con abrigo mostaza cenó en nueve grandes casas en nueve noches. Fue encantador y no robó nada. Los anfitriones pagarían mucho por saber qué estaba buscando."
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody is selling places on Hester Kettle’s list. The last one was bought in the name of a man who died at the Maw.",
+      "es": "Alguien está vendiendo lugares en la lista de Hester Caldero. El último se compró a nombre de un hombre que murió en las Fauces."
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A councillor stormed out of the Second Best and forgot to take back his title. It is still in the doorman’s book, and someone has offered 500 Anchors for the page.",
+      "es": "Un consejero se fue furioso de la Segunda Mejor y olvidó recoger su título. Sigue en el libro del portero, y alguien ha ofrecido 500 Anclas por la página."
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/8/list/3"
     }
    ],
    "sea": [
@@ -27879,8 +27989,8 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 367,
-   "hooks": 140,
+   "rumors": 372,
+   "hooks": 144,
    "sea": 1,
    "contracts": 5,
    "notices": 4,

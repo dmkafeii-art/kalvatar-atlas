@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 101
+   "linkedFrom": 102
   },
   {
    "id": "hunters-citadel",
@@ -2448,7 +2448,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 4
+   "linkedFrom": 5
   },
   {
    "id": "slowwater",
@@ -2864,7 +2864,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 5
+   "linkedFrom": 6
   },
   {
    "id": "gullmarket",
@@ -2908,7 +2908,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 6
+   "linkedFrom": 7
   },
   {
    "id": "the-ropewalks",
@@ -3826,6 +3826,36 @@
    "chart": [],
    "worldMap": null,
    "linkedFrom": 2
+  },
+  {
+   "id": "silk-ring",
+   "name": {
+    "en": "The Silk Ring",
+    "es": "El Anillo de Seda"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the sunset side of the upper rings",
+      "es": "el lado del atardecer de los anillos altos"
+     },
+     "ref": "silk-ring#/facts/1"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 0
   }
  ],
  "network": {
@@ -5113,7 +5143,7 @@
      "en": "Central Heartland",
      "es": "Corazón Central"
     },
-    "places": 35,
+    "places": 36,
     "withCoordinates": 0,
     "ports": 10,
     "portsWithCoordinates": 0,
@@ -5502,7 +5532,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 101,
+    "linkedFrom": 102,
     "legs": 8
    }
   ]

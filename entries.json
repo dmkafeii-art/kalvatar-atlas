@@ -694,6 +694,11 @@
        "The University's copper-ringed spires, its two great schools, and the printers and taverns that take scrip."
       ],
       [
+       "The Silk Ring",
+       "the upper rings, on the sunset side",
+       "The great houses' townhouses, the fashion houses, the Last Ration, and the best-dressed stair in the islands. It has a page of its own."
+      ],
+      [
        "The Council ring",
        "higher still",
        "The white halls of the Council of the Charted Isles, and the Lord Mayor's offices."
@@ -76371,6 +76376,166 @@
     "title": "Game Master’s secrets",
     "paragraphs": [],
     "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlRoZSBwYWxhdGUuKiogVHdvIHdpbnRlcnMgYWdvIGEgZmV2ZXIgdG9vayBLaWVyYVx1MjAxOXMgdGFzdGUgYW5kIG5lYXJseSBhbGwgaGVyIHNlbnNlIG9mIHNtZWxsLCBhbmQgdGhleSBoYXZlIG5vdCBjb21lIGJhY2suIFRoZSBiZXN0IHRhc3RlciBpbiBTdW5ob2xkIGhhcyBub3QgdGFzdGVkIGEgd2luZSBzaW5jZS4gU2hlIGdvZXMgYnkgdGhlIGNvbG9yLCBieSB0aGUgd2F5IHRoZSB3aW5lIGNsaW5ncyB0byB0aGUgY3VwLCBieSBtZW1vcnksIGFuZCBhYm92ZSBhbGwgYnkgdGhlIGZhY2Ugb2Ygd2hvZXZlciBpcyBzaXR0aW5nIGFjcm9zcyBmcm9tIGhlci4gVGhhdCBpcyB3aHkgc2hlIGFsd2F5cyBsZXRzIHRoZSBvdGhlciBwZXJzb24gZHJpbmsgZmlyc3QuIiwgIioqVGhlIHRyYXkuKiogVGhlIHBhbGF0ZSBiZWxvbmdzIHRvIGhlciBicm90aGVyIEpvc3Mgbm93LiBJZiB0aGUgd2luZSBpcyBzb3VuZCBoZSBzZXRzIGhlciBjdXAgZG93biBieSBoZXIgcmlnaHQgaGFuZCwgYW5kIGlmIGl0IGlzIG5vdCwgYnkgaGVyIGxlZnQuIElmIGl0IGlzIGV4dHJhb3JkaW5hcnkgaGUgc3RhbmRzIHRoZXJlIGEgbW9tZW50IGxvbmdlciBiZWZvcmUgaGUgc3RlcHMgYmFjay4gTm9ib2R5IGVsc2Uga25vd3M6IG5vdCB0aGUgcGlja2Vycywgbm90IHRoZSBHb2xkc3BpcmVzLCBhbmQgbm90IEJlbm5hLiIsICIqKlRoZSBlbGV2ZW4gYm90dGxlcy4qKiBUaGUgb25lIHNoZSBvcGVuZWQgZnJvbSB0aGUgdHdlbHZlIHJvd3MgdGFzdGVkIG9mIG5vdGhpbmcgYXQgYWxsLiBTaGUgc2F0IHdpdGggaXQgdW50aWwgaXQgd2FzIGVtcHR5LiBKb3NzIHNheXMgaXQgaXMgdGhlIGJlc3Qgd2luZSB0aGUgZmFtaWx5IGhhcyBldmVyIG1hZGUuIE1vc3QgZGF5cywgc2hlIGJlbGlldmVzIGhpbS4iLCAiKipUaGUgY29mZmVlLioqIFNoZSBsaWtlcyBpdCBiZWNhdXNlIGl0IGlzIHRoZSBvbmx5IHRoaW5nIGJpdHRlciBlbm91Z2ggZm9yIGhlciB0byBmZWVsLiIsICIqKldoYXQgc2hlIHN0YW5kcyB0byBsb3NlLioqIElmIHRoZSBFeGNoYW5nZSBmaW5kcyBvdXQsIGV2ZXJ5IHByaWNlIHNoZSBoYXMgYWdyZWVkIGluIHR3byB5ZWFycyBpcyBvcGVuIHRvIHF1ZXN0aW9uLCBhbmQgdGhlIFRhbGxpc2VzIGFuc3dlciBmb3IgYWxsIG9mIHRoZW0uIENlbGVzdGluZSBHb2xkc3BpcmUsIHdobyBub3RpY2VzIG51bWJlcnMsIGhhcyBub3RpY2VkIHRoYXQgS2llcmEgdXNlZCB0byBiZSB3cm9uZyBub3cgYW5kIHRoZW4sIGFuZCB0aGF0IGZvciB0d28geWVhcnMgc2hlIGhhcyBub3QgYmVlbi4iLCAiKipUaGUgY2FzayB3aXRoIG5vIG5hbWUuKiogSXQgaXMgZm9yIHNvbWVib2R5IHdobyBsZWZ0IHdpdGhvdXQgc2F5aW5nIGdvb2RieWUuIFdobyB0aGF0IHdhcyBpcyBmb3IgZWFjaCB0YWJsZSB0byBkZWNpZGUuIiwgIioqSG9vazogdGhlIGVtcHR5IHRyYXkuKiogSm9zcyBicmVha3MgYSBsZWcgdGhlIGRheSBiZWZvcmUgYSBncmVhdCB0YXN0aW5nIGluIEdvbGR3aW5kLiBCeSBuaWdodGZhbGwgS2llcmEgbmVlZHMgc29tZWJvZHkgd2l0aCBhIGdvb2QgcGFsYXRlLCBzdGVhZHkgaGFuZHMgYW5kIGEgY2xvc2VkIG1vdXRoLiIsICIqKkhvb2s6IHRoZSBlYXJseSBhcG9sb2d5LioqIEEgY2xpZW50IG9yZGVycyB0aHJlZSBhcG9sb2d5IGJvdHRsZXMgYW5kLCB3aGVuIHNoZSBhc2tzIHdoYXQgaGUgZGlkLCB0ZWxscyBoZXIgbm90aGluZyB5ZXQuIEtpZXJhIGRvZXMgbm90IGJyZWFrIGEgY2xpZW50XHUyMDE5cyBjb25maWRlbmNlLiBTaGUgaGFzIG5vdCBzbGVwdCB3ZWxsIHNpbmNlLCBlaXRoZXIuIl19"
+   }
+  ]
+ },
+ {
+  "id": "silk-ring",
+  "title": "The Silk Ring",
+  "category": "place",
+  "region": "Central Heartland",
+  "subtitle": "Hats, suppers, and the best names in Goldwind",
+  "summary": "The street where Goldwind’s great houses keep their townhouses, and where the capital goes to be looked at: three rival fashion houses, a restaurant with a four-month list, a tavern in the cellar of a mansion its owner lost at the wheel, and a dowager on a balcony who decides, with a teacup, who belongs.",
+  "facts": [
+   [
+    "City",
+    "Goldwind"
+   ],
+   [
+    "Where",
+    "the sunset side of the upper rings"
+   ],
+   [
+    "Known as",
+    "the Silk"
+   ],
+   [
+    "Who goes",
+    "the great houses, and anyone who would like to be taken for one"
+   ],
+   [
+    "Fashion houses",
+    "Ombeline, Marivelle, and Tuck & Daughter"
+   ],
+   [
+    "The table to get",
+    "the Last Ration, 6 Anchors a head"
+   ],
+   [
+    "The tavern",
+    "the Second Best"
+   ],
+   [
+    "Who decides",
+    "the Dowager Augusta Merriwane, unofficially"
+   ]
+  ],
+  "related": [
+   "goldwind",
+   "rose-district",
+   "house-aldermere",
+   "vellune-finery-enchantments",
+   "luxuries-of-the-isles",
+   "dress-and-the-five-glance-read",
+   "household-and-service",
+   "seraphine-vasseur",
+   "emma-lindholm",
+   "gullmarket"
+  ],
+  "aliases": [
+   "Silk Ring"
+  ],
+  "illustration": null,
+  "source": "Kafeii · place canon",
+  "translations": {
+   "es": "complete"
+  },
+  "epigraph": {
+   "quote": "Nobody on the Silk asks what a thing costs. They ask who else has one.",
+   "by": "a Silk Ring shopgirl"
+  },
+  "sections": [
+   {
+    "title": "The white stair",
+    "paragraphs": [
+     "The most expensive street in Goldwind does not appear to sell anything.",
+     "A window on the Silk holds one glove, or one pear, or nothing but very good light. If you have to ask what the shop sells, it does not sell it to you.",
+     "The Silk Ring curves along the sunset side of the upper rings, above the scholars and below the Council, where the great houses keep their townhouses and the paving is washed twice a day. Aldermere House stands at the quiet end, with its seven glasshouses steaming behind it. A white stair of two hundred steps runs down through the middle of it all, and nothing that happens on the Silk has really happened until it has been seen from there.",
+     "The Rose opens when the lamps are lit, which is when the Silk closes. Officially, nobody from the one has ever set foot in the other. There is a back stair between them, and it is the most worn stair in the capital."
+    ]
+   },
+   {
+    "title": "The mustard coat",
+    "paragraphs": [
+     "Anyone may walk on the Silk. Anyone who arrives in travel-stained clothes is met at the first step by a footman with a mustard-yellow coat over his arm, lent free of charge and with the greatest courtesy, so that no visitor need feel out of place. It can be seen from the harbor.",
+     "Last season Bastian Marivelle put the same coat on his handsomest footman, sent him down the stair, and asked 40 Anchors for it. By the end of the Cycle half the heirs in the city were wearing one. The footmen can no longer tell a lord’s son from a deckhand, and a number of deckhands have had an excellent lunch."
+    ]
+   },
+   {
+    "title": "The houses that dress the houses",
+    "list": [
+     "**Ombeline.** The oldest name on the Silk, and the quietest. Madame Ombeline dresses one client at a time, in black, bone, and midnight blue, and has sent ladies of the Twenty home to learn to stand up straight before she would measure them. A coat begins at 30 Anchors. Vellune, down the hill, makes a very good one for 3. The difference, according to Tessa Bellfold, is 27 Anchors.",
+     "**Marivelle.** Gold buckles, loud linings, and a gull on everything. Bastian Marivelle grew up behind a fish stall in the Gullmarket and has never let anyone forget it. The old houses call his work vulgar, and order it in their maids’ names. He has the word embroidered inside every jacket.",
+     "**Tuck & Daughter.** Coats for people who may have to draw a blade in them. Old Tobiah Tuck was a fencing-master. His daughter Ottoline does the cutting, and will not sell a sleeve until the customer has lunged in it. Hunters save a whole season for one.",
+     "**The House of the Ninth Tail.** A perfumery kept by Bombalur the Immaculate, Twice-Steeped, Despair of Lesser Noses, a Pocchin three feet tall who recites the rest of his titles before he will open a bottle. He smells the client first. He then gives his opinion, which is not optional.",
+     "**Lumley’s.** Jewelers. The stones in the window are real. In the back room Mr. Lumley copies them in glass, so well that only he can tell which is which, for families who have had to sell the originals. He is invited to every party on the Silk, and always seated a long way from the lady of the house."
+    ]
+   },
+   {
+    "title": "The Last Ration",
+    "paragraphs": [
+     "The finest restaurant in Goldwind is named after the worst meal its cook ever served.",
+     "Hester Kettle was a galley cook on a frigate at the Kraken’s Maw. Now she has twelve tables, a list four months long, and a supper of nine plates at 6 Anchors a head: eel smoked over vine cuttings, crab in brown butter, a Sunhold pear that has spent two days in red wine. There is no menu. She cooks it, and you eat it.",
+     "The ninth plate is always the same. It is a tin cup of thin broth, with a ship’s biscuit broken into it. The guests of the Silk take it for a joke, and most of them leave it.",
+     "Anyone who was at the Maw eats at the Last Ration for nothing. They do not use the kitchen door. They come in at the front, in whatever coat they own, and Hester gives them the next table, ahead of the list, whoever happens to be on it. She never asks for proof."
+    ]
+   },
+   {
+    "title": "The Second Best",
+    "paragraphs": [
+     "The sign over the door reads THE SECOND BEST TAVERN IN GOLDWIND, and it is the truth. The best is the Seventh Bell, down in the Rose, where no respectable noble would dream of being seen. They all go. They take the back stair with their collars turned up, and in the morning they say they spent the evening at the Second Best. Peregrine Lackland, who keeps it, backs up every one of them. He considers it part of the service.",
+     "Peregrine was heir to a townhouse on the Silk until the night he staked it on the wheel at the Turning Tide. When Seraphine Vasseur sent for the keys, he sat down and read the deed. It gave her the house, from the front step to the chimney pots. It did not mention the cellar.",
+     "So the tavern is in the cellar: brick vaults, forty candles, and kellum older than the barmen. Twice a year the Hostess comes to see whether he has gone. He gives her the best table, and she pays full price. A glass costs 5 Tides and a Bit. The 5 Tides are what they charge at the Seventh Bell. The Bit, he says, is for the company.",
+     "In the Rose you leave your blade at the door. Here you leave your title. The doorman writes it in a book and gives it back to you on the way out, and anyone who says “my lord” below the stairs buys a round for the room. It is the one place in Goldwind where a councillor can lose an argument to his own coachman, and several of them come for exactly that."
+    ]
+   },
+   {
+    "title": "How to behave",
+    "list": [
+     "**Never ask a price.** It is written on a card and laid face down. Turning it over counts as saying yes.",
+     "**Never carry your own parcels.** If you have nobody to carry them, you have bought nothing today.",
+     "**Learn the three nods.** The first says *I have seen you.* The second says *I know who you are.* The third says *I know what you owe.*",
+     "**Never wear the same gown twice in a Cycle.** Emma Lindholm does it constantly, and nobody has ever managed to hold it against her.",
+     "**Learn the footmen’s names.** Nobody will tell you this one, and it is the only one that works."
+    ]
+   },
+   {
+    "title": "The Descent",
+    "paragraphs": [
+     "Four times a year, on the last evening of a season, the fashion houses send their new clothes down the white stair at sunset, one figure at a time. The Silk watches from its balconies. Half the Commons watches from the rooftops below, with borrowed spyglasses. There is no music. You can hear the cloth.",
+     "By morning the seamstresses of the Commons have copied the lot in wool, and it is on sale in the Gullmarket for 4 Tides."
+    ]
+   },
+   {
+    "title": "Who decides",
+    "paragraphs": [
+     "No office governs the Silk. The Dowager Augusta Merriwane has a balcony halfway down the stair, and she takes her tea there every afternoon. If she lifts her cup as you go by, every door on the ring will open for you. If her shutters close, you may as well keep walking until you reach the harbor.",
+     "She has never been heard to say an unkind word about anyone. She says she is worried about them."
+    ]
+   },
+   {
+    "title": "Adventure hooks",
+    "list": [
+     "The centerpiece of Ombeline’s collection has vanished on the eve of the Descent. The Dowager wants it found quietly, and has told three different parties of Hunters that they are the only ones she trusts.",
+     "A stranger in a mustard coat has dined at nine great houses in nine nights. He was charming, and he stole nothing. The hosts would pay a great deal to know what he was looking for.",
+     "Somebody is selling places on Hester Kettle’s list. The last one was bought in the name of a man who died at the Maw.",
+     "A councillor stormed out of the Second Best and forgot to take back his title. It is still in the doorman’s book, and someone has offered 500 Anchors for the page."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“The Dowager told my mistress she was worried about her. The house was sold by the end of the Cycle.” (a lady’s maid of the Silk)",
+     "“Old Lumley went to a ball at the Merriwanes’ and laughed until he had to be taken home. All he’d done was look at the necklaces.” (a coachman)",
+     "“A councillor made a joke about the tin cup. Hester Kettle took it out of his hand and drank it herself, standing up, to the last drop. Then she went back to the kitchen.” (a waiter at the Last Ration)",
+     "“There’s a title in that book nobody ever came back for. I’m not saying whose. It’s a very good one.” (the doorman of the Second Best)",
+     "“I paid 40 Anchors for this coat. This morning a footman tried to take it back.” (the heir of a great house)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkhlc3Rlclx1MjAxOXMgYnJvdGguKiogQWZ0ZXIgdGhlIGJhdHRsZSBoZXIgZnJpZ2F0ZSBkcmlmdGVkIGZvdXIgZGF5cyB3aXRob3V0IGEgcnVkZGVyLiBPbiB0aGUgbGFzdCBvZiB0aGVtIHRoZXJlIHdhcyBicm90aCBmb3IgZm9ydHksIGFuZCBuaW5ldHkgYWJvYXJkLiBIZXN0ZXIgZGVjaWRlZCB3aG8gZ290IGl0LCBhbmQgc2hlIHJlbWVtYmVycyB0aGUgZmFjZSBvZiBldmVyeW9uZSB3aG8gZGlkIG5vdC4gU2hlIGhhcyBuZXZlciB0b2xkIGEgc291bC4gVGhlIHZldGVyYW5zIHdobyBjb21lIHRvIGVhdCBoYXZlIG5ldmVyIHRvbGQgaGVyIHRoYXQgdGhleSBrbm93LiIsICIqKlRoZSBEb3dhZ2VyXHUyMDE5cyBmb3J0dW5lLioqIFRoZXJlIGlzblx1MjAxOXQgb25lLiBUaGUgTWVycml3YW5lIG1vbmV5IHdlbnQgeWVhcnMgYWdvLCBoZXIgbmVja2xhY2VzIGFyZSBMdW1sZXlcdTIwMTlzIGdsYXNzLCBhbmQgc2hlIGxpdmVzIG9uIHdoYXQgdGhlIHNob3BzIGFuZCB0aGUgaG91c2VzIHNlbmQgaGVyIHNvIHRoYXQgaGVyIGN1cCBrZWVwcyBnb2luZyB1cC4gVGhyZWUgcGVvcGxlIGhhdmUgZm91bmQgb3V0LiBTaGUgd2FzIHZlcnkgd29ycmllZCBhYm91dCBhbGwgdGhyZWUuIiwgIioqVW5kZXIgdGhlIGhvdXNlLioqIFBlcmVncmluZSBiZWxpZXZlcyB0aGF0IFNlcmFwaGluZSBWYXNzZXVyIG5ldmVyIHJlYWQgdGhlIGRlZWQuIFNoZSByZWFkIGl0IGJlZm9yZSBoZSBkaWQuIEV2ZXJ5IHdvcmQgc3Bva2VuIGluIHRoZSBjZWxsYXIgY2xpbWJzIHRoZSBvbGQgY2hpbW5leSB0byBhIHNodXR0ZXJlZCByb29tIHVwc3RhaXJzLCB3aGVyZSBvbmUgb2YgdGhlIEJyYW1ibGUgc2l0cyBlYWNoIG5pZ2h0IHdpdGggYSBwb3Qgb2YgdGVhIGFuZCBhIHBlbi4gUGVvcGxlIHdobyBoYXZlIGxlZnQgdGhlaXIgdGl0bGVzIGF0IHRoZSBkb29yIHNheSB3b25kZXJmdWwgdGhpbmdzLiIsICIqKlRoZSBndWxsLioqIEJhc3RpYW4gTWFyaXZlbGxlIGhhcyBuZXZlciBkcmF3biBhIGNvYXQgaW4gaGlzIGxpZmUuIEhpcyBtb3RoZXIgZHJhd3MgdGhlbSwgYXQgdGhlIGZpc2ggc3RhbGwsIG9uIHdyYXBwaW5nIHBhcGVyLiBIZSBoYXMgb2ZmZXJlZCBoZXIgYSBob3VzZSBvbiB0aGUgU2lsayBlbGV2ZW4gdGltZXMuIFNoZSBzYXlzIGl0IHNtZWxscy4iLCAiKipUaGUgZ3Vlc3QgaW4gdGhlIG11c3RhcmQgY29hdC4qKiBIZSBpcyBhbiBhcHByYWlzZXIgZm9yIHRoZSBRdWlldCBBdWN0aW9uLCBhbmQgaGUgaXMgZmluZGluZyBvdXQgd2hvc2UgamV3ZWxzIGFyZSByZWFsLiJdfQ=="
    }
   ]
  }
