@@ -5,6 +5,7 @@ const MAX_RECORDS=12, COOLDOWN=120;
 const specs={
  'dock-tally':{title:pair('A dockside errand','Un encargo en los muelles'),description:pair('A cargo tally needs an extra pair of hands before the shift ends.','Hace falta ayuda con el conteo de carga antes de que acabe el turno.'),command:['i accept the tally job','acepto el trabajo de conteo'],duration:120},
  'lodge-notice':{title:pair('Word from the Lodge','Noticias de la Logia'),description:pair('A notice directs prospective Hunters to the public contract board.','Un aviso dirige a los aspirantes al Tablero público de contratos.'),command:['i read the orientation notice','leo el aviso de orientacion'],duration:180},
+ 'origin-contact':{title:pair('A thread from your past','Un hilo de tu pasado'),description:pair('You could ask around for a person you have registered from your past. Nothing about their whereabouts is confirmed yet.','Podrías preguntar por alguien de tu pasado que hayas registrado. Su paradero aún no está confirmado.'),command:['i follow up on my past','sigo la pista de mi pasado'],duration:180},
  'local-rumor':{title:pair('Talk of the town','Lo que se comenta'),description:pair('Nearby conversation touches on local news. It might be worth listening.','Una conversación cercana trata de noticias locales. Quizá valga la pena escuchar.'),command:['i listen to the local rumor','escucho el rumor local'],duration:120},
  'companion-plan':{title:pair('A companion’s plans','Los planes de un compañero'),description:pair('Your companion has a moment to discuss what comes next.','Tu compañero tiene un momento para conversar sobre lo que viene.'),command:['i ask my companion about their plans','le pregunto a mi companero por sus planes','le pregunto a mi companera por sus planes'],duration:120}
 };
@@ -30,6 +31,10 @@ export function advanceDirector(w,s,{clock,turn,present=[],offered=[],privateSce
  const used=kind=>old.some(e=>e.kind===kind&&e.day===day);
  const has=id=>offered.some(a=>a.id===id&&a.available);
  const candidates=[];
+ // Personal history can surface a real search opportunity, only for a contact
+ // explicitly registered by this player and currently reachable via a real action.
+ const personal=s.character?.lifePath&&(s.personalContacts||[]).find(c=>['family','mentor','friend'].includes(c.kind)&&c.stage!=='met'&&has('search:'+c.id));
+ if(personal)candidates.push({kind:'origin-contact',contactId:personal.id});
  if(placeId==='goldwind'&&siteId==='commons-harbor'&&has('work:hour'))candidates.push({kind:'dock-tally'});
  if(placeId==='goldwind'&&siteId==='hunters-lodge'&&has('lodge:board')&&w.entry('hunters'))candidates.push({kind:'lodge-notice'});
  const npc=present.find(id=>withCompanion(s,id,present));
@@ -54,6 +59,9 @@ export function directorActions(w,s,offered,present){
   }else if(e.kind==='lodge-notice'){
    const board=offered.find(a=>a.id==='lodge:board'&&a.available);
    if(board)a={...board,label:pair('Read the orientation notice','Lee el aviso de orientación')};
+  }else if(e.kind==='origin-contact'){
+   const search=offered.find(a=>a.id==='search:'+e.contactId&&a.available&&a.kind==='contact');
+   if(search)a={...search};
   }else if(e.kind==='local-rumor'){
    const r=rumorFor(w,e);
    if(r)a={kind:'activity',minutes:5,label:pair('Listen to the local rumor','Escucha el rumor local'),outcome:{text:pair('You hear an unverified rumor: '+r.text.en,'Escuchas un rumor sin verificar: '+r.text.es),effects:[{type:'discover',kind:'rumor',ref:r.ref}]}};
@@ -90,6 +98,7 @@ export function validateDirector(s,w){
   if(e.status==='open'?e.closedAt!=null:!Number.isInteger(e.closedAt)||e.closedAt<e.openedAt||e.closedAt>now(s)||e.status==='expired'&&e.closedAt<e.expiresAt||e.status==='resolved'&&e.closedAt>e.expiresAt)fail();
   if(e.kind==='local-rumor'?!rumorFor(w,e):e.rumorRef!=null)fail();
   if(e.kind==='companion-plan'?!s.npcs[e.npc]?.met:e.npc!=null)fail();
+  if(e.kind==='origin-contact'?!s.character?.lifePath||!(s.personalContacts||[]).some(c=>c.id===e.contactId&&c.placeId===e.placeId):e.contactId!=null)fail();
   if(e.kind==='dock-tally'&&(e.placeId!=='goldwind'||e.siteId!=='commons-harbor')||e.kind==='lodge-notice'&&(e.placeId!=='goldwind'||e.siteId!=='hunters-lodge'))fail();
  }
 }
