@@ -441,8 +441,8 @@ function relationshipCard(n,locked,compact=false){
  if(n.memory?.length){for(const m of n.memory.slice(-5).reverse())history.append(el('p',m.text,'muted'))}
  if(!b.events?.length&&!n.memory?.length)history.append(el('p',tr('La historia se irá registrando durante tu aventura.','Your history will be recorded as you adventure.'),'muted'));
  card.append(history);
- if(!compact){
-  const actions=(view.actions||[]).filter(a=>a.available&&(a.id==='talk:'+n.id||a.id==='approach:'+n.id||a.id.startsWith('bond:')&&a.id.endsWith(':'+n.id)));
+ {
+  const actions=(view.actions||[]).filter(a=>a.available&&(a.id.startsWith('meal:')&&a.id.endsWith(':'+n.id)||!compact&&(a.id==='talk:'+n.id||a.id==='approach:'+n.id||a.id.startsWith('bond:')&&a.id.endsWith(':'+n.id))));
   if(actions.length){const box=el('div',null,'relationship-actions');for(const a of actions)box.append(choiceButton(loc(a.label),a.id,locked,'local-action'));card.append(box)}
  }
  return card;
