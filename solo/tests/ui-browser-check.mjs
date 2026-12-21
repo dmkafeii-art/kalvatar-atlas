@@ -124,7 +124,7 @@ try{
  await ev("(()=>{const t=document.querySelector('#inventorySearch');t.value='';t.dispatchEvent(new Event('input'));return true})()");
  await click('#gameWorldNav');check(await ev("!document.querySelector('#gameWorldPane').hidden && document.querySelector('#localLife').open"),'world tab presents local life');
  await click('#gameJournalNav');check(await ev("!document.querySelector('#gameJournalPane').hidden && document.querySelector('#journalPanel').open"),'journal tab opens campaign journal');
- await click('#gameStoryNav');check(await ev("document.querySelector('#freeText').value==='Unsaved roleplay draft' && document.querySelector('#replyCounter').textContent==='21/500'"),'draft and counter survive navigation');
+ await click('#gameStoryNav');check(await ev("document.querySelector('#freeText').value==='Unsaved roleplay draft' && document.querySelector('#replyCounter').textContent===document.querySelector('#freeText').value.length+'/500'"),'draft and counter survive navigation');
  check(await ev("document.querySelector('#story').textContent")===beforeBrowseStory && await ev("document.querySelector('#bits').textContent")===beforeBrowsePurse,'navigation, search and cancelled selection change neither story nor money');
  await ev("(()=>{const t=document.querySelector('#freeText');t.value='';t.dispatchEvent(new Event('input'));return true})()");
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
