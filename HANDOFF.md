@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-22, Flare: who hears the Ummari
+
+- Canon from Kafeii: the kalashtar and the fae hear the Ummari clearly, and so does anything fae-touched, such as a Warlock of an Archfey. New section Who can hear them in `tenants`, a line in `fae`, and a trait in `kalashtar` and `adventurers.json`, EN and ES.
+- Also from Kafeii: the Unbound's dreamers have mirror eyes (secrets wall), not clear ones as the note below says.
+- Written by Flare, awaiting Kafeii's yes or no: what everyone else hears, that it works in the same room without a roll, and the Fey Touched feat counting.
+
 ## 2026-12-22, Flare: kalashtar eye shades
 
 - From Kafeii: each season has a range of eye colors (Long Silence also blue, grey, electric blue; Burning Crown honey, amber, yellow), and some dreamers dream with the Unbound. Six shades a season; the season cards have buttons that recolor the eyes. Shades live in `boons.js`.

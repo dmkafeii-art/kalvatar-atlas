@@ -42118,6 +42118,20 @@
     ]
    },
    {
+    "title": "Quién puede oírlos",
+    "paragraphs": [
+     "Un ummar le habla a quien le da la gana, y no le da la gana seguido. Para casi todos, una pieza habitada es un zumbido, una tibieza en la mano, un sueño que no saben explicar. A su dueño quizá le lleguen palabras, con el tiempo, si al inquilino le cae bien.",
+     "Los feéricos nunca han tenido ese problema. Para un feérico, un ummar es simplemente alguien que está en el cuarto, y es de mala educación ignorarlo. A lo que los feéricos han tocado parece que se le pega el don, y el inquilino no puede hacer nada para evitarlo. No está acostumbrado a que lo escuchen, y cada uno se toma la noticia a su manera."
+    ],
+    "list": [
+     "**Los feéricos** los oyen a todos, y siempre los han oído.",
+     "**Los kalashtar** los oyen desde la mañana después de la [[Apertura|Opening]]. Muchos se enteran al contestar una pregunta que nadie más oyó.",
+     "**Los tocados por lo feérico,** nacidos cerca de un [[lugar delgado|thin place]], casi siempre crecen creyendo que todo el mundo puede.",
+     "**Los jurados a un [[Archifeérico|Archfey]]** los oyen en cuanto se cierra el pacto. Sus patronos rara vez se acuerdan de mencionarlo.",
+     "**En la mesa,** eso quiere decir un feérico, un kalashtar, un Brujo con patrono archifeérico, o cualquiera con la dote Tocado por lo Feérico (*Fey Touched*). Oyen a cualquier inquilino en el mismo cuarto sin tirar. Que lo oigan no vuelve a un inquilino honesto, ni amable."
+    ]
+   },
+   {
     "title": "Dejar para alquilar",
     "paragraphs": [
      "Se dice que muy pocos maestros forjadores saben hacer una pieza para alquilar: terminar una obra maestra de modo que venga un inquilino. Es casi leyenda. La pieza se termina en un [[lugar delgado|thin place]], o en el cambio de una [[Marea Rey|King Tide]], y se deja sin firmar una noche con la puerta abierta y un cuenco de sal limpia al lado.",
@@ -51253,6 +51267,7 @@
      "**El sueño.** Cuatro horas son para ellos una noche entera, y sueñan cada minuto. Un kalashtar al que no se lo deja soñar, por una fiebre, por un somnífero o por un carcelero que sabe lo que hace, se vuelve gris, después raro, después peligroso.",
      "**Dormir a voluntad.** Un kalashtar puede acostarse en medio de un vendaval, o en el piso de una celda, cerrar los ojos, y haberse ido entre una respiración y la siguiente. Tiene un precio. El soñador que se duerme poco a poco llega a la Errancia por el camino que conoce. El que se deja caer aparece donde el sueño esté abierto, solo, y a veces eso es junto a un [[Arrullo|Lull]]. Los que tienen mala suerte despiertan y no vuelven a dormir nunca, y los que sobreviven a eso se vuelven grises. Todo kalashtar lo sabe, y casi todos lo han hecho igual.",
      "**La voz sin oídos.** Casi todos pueden poner un pensamiento en una mente cercana, claro como un susurro y sin que nadie más lo oiga. A las islas eso no les cae cómodo. A un kalashtar que lo hace sin que lo inviten en la mesa de un señor no lo vuelven a invitar.",
+     "**Las voces pequeñas.** Un kalashtar oye a los **ummari**, los [[inquilinos|tenants]] que viven en las obras maestras, tan claro como a un vecino al otro lado de un muro. A los demás les llega un zumbido, una empuñadura tibia, un sueño raro. A un kalashtar le llega la conversación entera. Algunos evitan las armerías. A uno o dos les han pedido, con educación, que dejen de reírse en la [[Casa de los Tesoreros|Reckoners' Hall]].",
      "**El Velo.** Sienten un lugar delgado como un marinero siente una corriente de aire bajo cubierta. En la Marea Rey y en los [[Días Quietos|Still Days]] sus sueños se vuelven ruidosos.",
      "**La piedra fría.** La Krysta no hace nada del otro lado del Velo, y a un kalashtar le parece callada y fría. También apaga los sueños, así que las noches en que quieren descansar, algunos duermen con una piedra en la mano."
     ]
@@ -51306,7 +51321,7 @@
     ],
     "list": [
      "**[[Primera Flor|First Bloom]], verde.** Hierba mojada, y una mañana a la que apenas se le ocurrió entibiarse. Sus soñadores se ríen fácil, perdonan rápido, y empiezan más cosas de las que terminan. Sus ojos van del verde de la hoja nueva al del musgo hondo, y muy de vez en cuando al rosa de la flor.",
-     "**[[Corona Ardiente|Burning Crown]], dorado.** Un mediodía sin prisa por acabar, con estandartes. Sus soñadores despiertan con sed, cumplen su palabra, y son malísimos para echarse atrás. Miel, ámbar, amarillo limpio, el oro pálido del mediodía: ningún espejo se pone de acuerdo con otro.",
+     "**[[Corona Ardiente|Burning Crown]], dorado.** Un mediodía sin prisa por acabar, con estandartes. Sus soñadores despiertan con sed, cumplen su palabra, y son malísimos para echarse atrás. Miel, ámbar, amarillo limpio, el oro pálido del mediodía: no hay dos iguales.",
      "**[[Cosecha Roja|Red Harvest]], rojo.** Tardes largas, humo de leña, y alguien en la encrucijada con una balanza. Sus soñadores despiertan contando. Recuerdan lo que dijiste, y exactamente cómo lo dijiste. Carmesí, vino, óxido, el naranja de una brasa que alguien acaba de soplar.",
      "**[[Largo Silencio|Long Silence]], blanco.** Nieve, y ninguna huella más que las tuyas. Sus soñadores entran a un cuarto tan callados que la gente sigue hablando. No todos los tienen blancos. Unos los tienen grises como el hielo del puerto, y otros de un azul tan filoso que parece zumbar."
     ]
@@ -51338,7 +51353,8 @@
      "**Guarda del Soñador.** Resistencia al daño Psíquico, y Ventaja en las salvaciones contra el estado Hechizado.",
      "**Sueño Corto.** Un Descanso Largo en 4 horas, todas dormido.",
      "**Dormir a Voluntad.** Te duermes con una acción. Cada vez existe la posibilidad de que un Arrullo esté esperando.",
-     "**La Corriente.** Un lugar delgado a 300 pies o menos se hace sentir, y también el camino hacia él."
+     "**La Corriente.** Un lugar delgado a 300 pies o menos se hace sentir, y también el camino hacia él.",
+     "**Oído para los Ummari.** Oyes a cualquier inquilino en el mismo cuarto tan claro como a una persona, te estuviera hablando a ti o no."
     ],
     "table": {
      "caption": "Las cuatro estaciones de un kalashtar",
@@ -51387,7 +51403,8 @@
       "guard",
       "hours",
       "sleep",
-      "draft"
+      "draft",
+      "bell"
      ],
      "tones": [
       "bloom",
@@ -51429,7 +51446,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlBvciBxdcOpIHNvbG8gc2UgYWJyZW4gbG9zIGh1bWFub3MuKiogT25kcnkgVmFuZSBlcmEgaHVtYW5hLCBsYSBwcmltZXJhIG1vcnRhbCBxdWUgc2UganVyYW1lbnTDsyBhbGd1bmEgdmV6IGEgdW4gc2Fsw7NuIGZlw6lyaWNvLiBTdSBqdXJhbWVudG8gZXMgbG8gcXVlIG1hbnRpZW5lIGFiaWVydGEgbGEgcHVlcnRhIGRlIGxhIFtbRXJyYW5jaWF8Um9hbV1dIHBhcmEgbG9zIGRlIHN1IGVzcGVjaWUsIHkgcGFyYSBuaW5ndW5vcyBvdHJvcy4iLCAiKipMYSBFcnJhbmNpYSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgW1tGZcOpcmljb3xGYWV3aWxkXV0gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBbW0NvcnRlfENvdXJ0XV0gbG8gc2FiZSwgbmluZ8O6biBrYWxhc2h0YXIgbG8gc2FiZSwgeSDDqWwgbnVuY2EgbG8gaGEgbWVuY2lvbmFkby4iLCAiTG9zIFtbQXJydWxsb3N8THVsbHNdXSBzb24gZGUgTmF4aXRoZSwgeSBlbnRyYXJvbiBhIGxhIEVycmFuY2lhIGRlc3B1w6lzIGRlIHF1ZSBzdSBzZcOxb3IgbGEgZGVqw7MuIiwgIk5hZGllIGVsaWdlIGEgbG9zIGthbGFzaHRhciwgbmkgc2lxdWllcmEgbGFzIENvcnRlczogdW4gW1tsdWdhciBkZWxnYWRvfHRoaW4gcGxhY2VdXSwgdW5hIFtbTWFyZWEgUmV5fEtpbmcgVGlkZV1dLCBhbGd1aWVuIHF1ZSBkdWVybWUgY29uIGxhIHB1ZXJ0YSBhYmllcnRhLiBMYSBFcnJhbmNpYSBlcyBzdSBwcm9waWEgcmVhbGlkYWQsIG5pIGVsIEZlw6lyaWNvIG5pIGVsIG11bmRvIGRlc3BpZXJ0bywgeSB0b2NhIGEgbG9zIGRvcy4gTG9zIGZlw6lyaWNvcyBsYSBjcnV6YW4gY29uIGVsIGN1ZXJwbzsgdW4ga2FsYXNodGFyIGxhIGNydXphIHNvbG8gY29uIGxhIG1lbnRlLiBTdXMgY2FtaW5vcyBqdW50YW4gbHVnYXJlcyBxdWUgZW4gZWwgbXVuZG8gZGVzcGllcnRvIGVzdMOhbiBtdXkgbGVqb3MsIHkgc2kgdW4gY3VlcnBvIGRlc3BpZXJ0byBwdWVkZSByZWNvcnJlcmxvcyBlcyBsYSBjbGFzZSBkZSBwcmVndW50YSBwb3IgbGEgcXVlIHNpZ3VlbiBhIHVuIHNvw7FhZG9yLiBQZXJvIGxhcyBDb3J0ZXMgYXByZW5kaWVyb24gYSB1c2FybG9zLiBDYWRhIENvcnRlIGNvbm9jZSBhIHN1cyBzb8OxYWRvcmVzLCB5IGNhZGEgcG9jYXMgZ2VuZXJhY2lvbmVzIHVuYSBsZSBwaWRlIGEgdW4gc2/DsWFkb3IgYWxnbyBlbiBsYSBvcmlsbGEgbGVqYW5hLCB5IGVsIHNvw7FhZG9yIGxvIGhhY2UgZW4gZXN0YS4gRWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0gbm8gbmVjZXNpdGEgZWwgcGVybWlzbyBkZSBuaW5ndW5hIENvcnRlLiBVbiBzb8OxYWRvciBjdXlvcyBvam9zIG5vIHRvbWFuIG5pbmfDum4gY29sb3IgZXN0w6Egc2/DsWFuZG8gbG9zIHN1ZcOxb3MgZGUgw6lsLCB5IG5vIGxvIHNhYmUuIiwgIioqTG9zIGRlIG9qb3MgY2xhcm9zLioqIE1pcmEgZGUgY2VyY2EgYSB1biBzb8OxYWRvciBjdXlvcyBvam9zIG51bmNhIHRvbWFyb24gY29sb3IgeSB2ZXLDoXMgcXVlIG5vIGVzdMOhbiB2YWPDrW9zLiBTb24gdHJhbnNwYXJlbnRlcywgY29tbyBlbCB2aWRyaW8sIG8gY29tbyBsYSBLcnlzdGEgbcOhcyBmaW5hLCB5IHRvbWFuIHByZXN0YWRvIGVsIGNvbG9yIGRlIGxvIHF1ZSB0aWVuZW4gZW5mcmVudGU6IGF6dWwgYmFqbyBlbCBjaWVsbywgZG9yYWRvIGp1bnRvIGEgdW5hIGzDoW1wYXJhLCByb2pvIGFsIG90cm8gbGFkbyBkZSB1bmEgZm9nYXRhLiBTb24gbG9zIHNvw7FhZG9yZXMgZGVsIFtbRGVzYXRhZG98VW5ib3VuZF1dLiBTZSBhYnJlbiBlbiBlbCBwYcOtcyBzaW4gZXN0YWNpw7NuLCB5IGxhIGFudGlndWEgc2FsYSBkZWwgdHJvbm8gZGUgw6lsIGVyYSB1biBzYWzDs24gZGUgdmlkcmlvLiBMYSBLcnlzdGEgdHJhbnNwYXJlbnRlIGVzIGxhIMO6bmljYSBwaWVkcmEgcXVlIGd1YXJkYSBjdWFscXVpZXIgY29uanVyby4gQSBuYWRpZSBzZSBsZSBoYSBvY3VycmlkbyB0b2RhdsOtYSBwcmVndW50YXIgc2kgcGFzYSBsbyBtaXNtbyBjb24gbG9zIG9qb3MgdHJhbnNwYXJlbnRlcy4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlBvciBxdcOpIHNvbG8gc2UgYWJyZW4gbG9zIGh1bWFub3MuKiogT25kcnkgVmFuZSBlcmEgaHVtYW5hLCBsYSBwcmltZXJhIG1vcnRhbCBxdWUgc2UganVyYW1lbnTDsyBhbGd1bmEgdmV6IGEgdW4gc2Fsw7NuIGZlw6lyaWNvLiBTdSBqdXJhbWVudG8gZXMgbG8gcXVlIG1hbnRpZW5lIGFiaWVydGEgbGEgcHVlcnRhIGRlIGxhIFtbRXJyYW5jaWF8Um9hbV1dIHBhcmEgbG9zIGRlIHN1IGVzcGVjaWUsIHkgcGFyYSBuaW5ndW5vcyBvdHJvcy4iLCAiKipMYSBFcnJhbmNpYSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgW1tGZcOpcmljb3xGYWV3aWxkXV0gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBbW0NvcnRlfENvdXJ0XV0gbG8gc2FiZSwgbmluZ8O6biBrYWxhc2h0YXIgbG8gc2FiZSwgeSDDqWwgbnVuY2EgbG8gaGEgbWVuY2lvbmFkby4iLCAiTG9zIFtbQXJydWxsb3N8THVsbHNdXSBzb24gZGUgTmF4aXRoZSwgeSBlbnRyYXJvbiBhIGxhIEVycmFuY2lhIGRlc3B1w6lzIGRlIHF1ZSBzdSBzZcOxb3IgbGEgZGVqw7MuIiwgIk5hZGllIGVsaWdlIGEgbG9zIGthbGFzaHRhciwgbmkgc2lxdWllcmEgbGFzIENvcnRlczogdW4gW1tsdWdhciBkZWxnYWRvfHRoaW4gcGxhY2VdXSwgdW5hIFtbTWFyZWEgUmV5fEtpbmcgVGlkZV1dLCBhbGd1aWVuIHF1ZSBkdWVybWUgY29uIGxhIHB1ZXJ0YSBhYmllcnRhLiBMYSBFcnJhbmNpYSBlcyBzdSBwcm9waWEgcmVhbGlkYWQsIG5pIGVsIEZlw6lyaWNvIG5pIGVsIG11bmRvIGRlc3BpZXJ0bywgeSB0b2NhIGEgbG9zIGRvcy4gTG9zIGZlw6lyaWNvcyBsYSBjcnV6YW4gY29uIGVsIGN1ZXJwbzsgdW4ga2FsYXNodGFyIGxhIGNydXphIHNvbG8gY29uIGxhIG1lbnRlLiBTdXMgY2FtaW5vcyBqdW50YW4gbHVnYXJlcyBxdWUgZW4gZWwgbXVuZG8gZGVzcGllcnRvIGVzdMOhbiBtdXkgbGVqb3MsIHkgc2kgdW4gY3VlcnBvIGRlc3BpZXJ0byBwdWVkZSByZWNvcnJlcmxvcyBlcyBsYSBjbGFzZSBkZSBwcmVndW50YSBwb3IgbGEgcXVlIHNpZ3VlbiBhIHVuIHNvw7FhZG9yLiBQZXJvIGxhcyBDb3J0ZXMgYXByZW5kaWVyb24gYSB1c2FybG9zLiBDYWRhIENvcnRlIGNvbm9jZSBhIHN1cyBzb8OxYWRvcmVzLCB5IGNhZGEgcG9jYXMgZ2VuZXJhY2lvbmVzIHVuYSBsZSBwaWRlIGEgdW4gc2/DsWFkb3IgYWxnbyBlbiBsYSBvcmlsbGEgbGVqYW5hLCB5IGVsIHNvw7FhZG9yIGxvIGhhY2UgZW4gZXN0YS4gRWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0gbm8gbmVjZXNpdGEgZWwgcGVybWlzbyBkZSBuaW5ndW5hIENvcnRlLiBVbiBzb8OxYWRvciBjdXlvcyBvam9zIG5vIHRvbWFuIG5pbmfDum4gY29sb3IgZXN0w6Egc2/DsWFuZG8gbG9zIHN1ZcOxb3MgZGUgw6lsLCB5IG5vIGxvIHNhYmUuIiwgIioqTG9zIGRlIG9qb3MgZXNwZWpvLioqIE1pcmEgZGUgY2VyY2EgYSB1biBzb8OxYWRvciBjdXlvcyBvam9zIG51bmNhIHRvbWFyb24gY29sb3IgeSB2ZXLDoXMgcXVlIG5vIGVzdMOhbiB2YWPDrW9zLiBTb24gZXNwZWpvcy4gQWjDrSBlc3TDoSBsYSBsw6FtcGFyYSwgeSBsYSBwdWVydGEgYSB0dSBlc3BhbGRhLCB5IHTDuiwgbXV5IHBlcXVlw7FvLCBpbmNsaW7DoW5kb3RlIHBhcmEgdmVyIG1lam9yLiBTb24gbG9zIHNvw7FhZG9yZXMgZGVsIFtbRGVzYXRhZG98VW5ib3VuZF1dLiBTZSBhYnJlbiBlbiBlbCBwYcOtcyBzaW4gZXN0YWNpw7NuLiDDiWwgZW50cmVnw7Mgc3UgcmVpbm8sIHN1IGNvcm9uYSB5IHN1IG5vbWJyZSwgeSBubyBsZSBxdWVkYSBuYWRhIHByb3BpbyBxdWUgbW9zdHJhcmxlIGEgbmFkaWUsIHkgYSBsb3Mgb2pvcyBkZSBlbGxvcyB0YW1wb2NvLiBVbiBmZcOpcmljbyBxdWUgc2UgZW5jdWVudHJhIHN1IHByb3BpYSBjYXJhIGFow60gY2FzaSBzaWVtcHJlIHNlIGFjdWVyZGEgZGUgcXVlIGxvIGVzcGVyYW4gZW4gb3RyYSBwYXJ0ZS4iXX0="
    }
   ],
   "title": "Los Kalashtar"
@@ -51696,7 +51713,8 @@
      "La Krysta no hace nada en el Feérico. Una lámpara de Krysta que se lleva al otro lado es un pisapapeles de vidrio.",
      "“Gracias” admite una deuda. Los isleños que saben de feéricos dicen “bien hecho” en cambio, y algunos conservan la costumbre en casa.",
      "Vael Espinaluto es el único rey entre los cuatro soberanos.",
-     "Los feéricos cuentan el tiempo de otra manera. Un feérico que dice “pronto” puede estar hablando de tus nietos."
+     "Los feéricos cuentan el tiempo de otra manera. Un feérico que dice “pronto” puede estar hablando de tus nietos.",
+     "Un feérico oye a los ummari, los [[inquilinos|tenants]] de las obras maestras, tan claro como te oye a ti. También los kalashtar, los tocados por lo feérico y cualquiera que le haya jurado a un Archifeérico."
     ]
    },
    {

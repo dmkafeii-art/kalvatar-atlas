@@ -50117,6 +50117,7 @@
      "**The sleep.** Four hours is a whole night to them, and they dream every minute of it. A kalashtar kept from dreaming, by fever, by a sleeping-draught, or by a jailer who knows what he is doing, grows grey, then strange, then dangerous.",
      "**Sleep at will.** A kalashtar can lie down in a gale, or on a prison floor, close their eyes, and be gone between one breath and the next. It has a price. A dreamer who drifts off comes to the Roam by the road they know. One who drops into it lands wherever the dream happens to be open, alone, and sometimes that is beside a Lull. The unlucky ones wake up and never sleep again, and those who live through that go grey. Every kalashtar knows it, and most have done it anyway.",
      "**The voice without ears.** Most can lay a thought in a mind nearby, as plain as a whisper and heard by no one else. The islands are not comfortable with it. A kalashtar who does it uninvited at a lord's table will not be asked back.",
+     "**The small voices.** A kalashtar hears the **Ummari**, the tenants that live in masterpieces, as clearly as a neighbor over a wall. Other people get a hum, or a warm hilt, or an odd dream. A kalashtar gets the whole conversation. Some of them avoid armories. One or two have been asked, politely, to stop laughing in the Reckoners' Hall.",
      "**The Veil.** They feel a thin place the way a sailor feels a draft below decks. At the King Tide and the Still Days their dreams grow loud.",
      "**The cold stone.** Krysta does nothing across the Veil, and to a kalashtar it feels quiet and cold. It also dulls the dreams, so on the nights they want to rest, some sleep with a stone in their hand."
     ]
@@ -50170,7 +50171,7 @@
     ],
     "list": [
      "**First Bloom, green.** Wet grass, and a morning that has only just thought of being warm. Its dreamers laugh easily, forgive quickly, and begin more things than they finish. Their eyes run from new leaf to deep moss, and once in a long while to the pink of blossom.",
-     "**Burning Crown, gold.** A noon in no hurry to end, with banners in it. Its dreamers wake thirsty, keep their word, and are very bad at backing down. Honey, amber, plain yellow, the pale gold of noon: no two mirrors agree.",
+     "**Burning Crown, gold.** A noon in no hurry to end, with banners in it. Its dreamers wake thirsty, keep their word, and are very bad at backing down. Honey, amber, plain yellow, the pale gold of noon: no two of them match.",
      "**Red Harvest, red.** Long evenings, woodsmoke, and somebody at the crossroads with a set of scales. Its dreamers wake counting. They remember what you said, and the exact way you said it. Crimson, wine, rust, the orange of a coal somebody has just breathed on.",
      "**Long Silence, white.** Snow, and no footprints but your own. Its dreamers come into a room so quietly that people go on talking. Not all of them are white. Some are grey as harbor ice, and some a blue so sharp it seems to hum."
     ]
@@ -50202,7 +50203,8 @@
      "**Dreamer's Guard.** Resistance to Psychic damage, and Advantage on saves against being Charmed.",
      "**Short Sleep.** A Long Rest in 4 hours, all of them asleep.",
      "**Sleep at Will.** Fall asleep as an action. Each time, there is a chance that a Lull is waiting.",
-     "**The Draft.** A thin place within 300 feet makes itself known, and so does the way to it."
+     "**The Draft.** A thin place within 300 feet makes itself known, and so does the way to it.",
+     "**Ear for the Ummari.** Any tenant in the same room is as plain to hear as a person, whether or not it was talking to you."
     ],
     "table": {
      "caption": "The four seasons of a kalashtar",
@@ -50251,7 +50253,8 @@
       "guard",
       "hours",
       "sleep",
-      "draft"
+      "draft",
+      "bell"
      ],
      "tones": [
       "bloom",
@@ -50293,7 +50296,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKldoeSBvbmx5IGh1bWFucyBvcGVuLioqIE9uZHJ5IFZhbmUgd2FzIGh1bWFuLCB0aGUgZmlyc3QgbW9ydGFsIGV2ZXIgc3dvcm4gdG8gYSBmYWUgaGFsbC4gSGVyIG9hdGggaXMgd2hhdCBob2xkcyB0aGUgZG9vciBvZiB0aGUgUm9hbSBvcGVuIHRvIGhlciBraW5kLCBhbmQgdG8gbm8gb3RoZXIuIiwgIioqVGhlIFJvYW0gaXMgaGlzLioqIEhpcyByZWFsbSBjYW1lIGxvb3NlIGZyb20gdGhlIEZhZXdpbGQgd2hlbiBoZSBnYXZlIGl0IHVwLCBhbmQgbm9ib2R5IGV2ZXIgdG9vayBwb3NzZXNzaW9uLiBUaGUgdGl0bGUgaXMgc3RpbGwgZ29vZC4gTm8gQ291cnQga25vd3MsIG5vIGthbGFzaHRhciBrbm93cywgYW5kIGhlIGhhcyBuZXZlciBtZW50aW9uZWQgaXQuIiwgIlRoZSBMdWxscyBhcmUgTmF4aXRoZSdzLCBhbmQgdGhleSBjYW1lIGludG8gdGhlIFJvYW0gYWZ0ZXIgaXRzIGxvcmQgbGVmdCBpdC4iLCAiTm9ib2R5IGNob29zZXMgdGhlIGthbGFzaHRhciwgbm90IGV2ZW4gdGhlIENvdXJ0czogYSB0aGluIHBsYWNlLCBhIEtpbmcgVGlkZSwgYSBzbGVlcGVyIHdpdGggdGhlIGRvb3Igb3Blbi4gVGhlIFJvYW0gaXMgaXRzIG93biByZWFsaXR5LCBuZWl0aGVyIHRoZSBGYWV3aWxkIG5vciB0aGUgd2FraW5nIHdvcmxkLCBhbmQgaXQgdG91Y2hlcyBib3RoLiBUaGUgZmFlIGNyb3NzIGl0IGluIHRoZSBib2R5OyBhIGthbGFzaHRhciBjcm9zc2VzIG9ubHkgaW4gdGhlIG1pbmQuIEl0cyByb2FkcyBqb2luIHBsYWNlcyB0aGF0IGxpZSBmYXIgYXBhcnQgaW4gdGhlIHdha2luZyB3b3JsZCwgYW5kIHdoZXRoZXIgYSB3YWtpbmcgYm9keSBjYW4gd2FsayB0aGVtIGlzIHRoZSBraW5kIG9mIHF1ZXN0aW9uIHRoYXQgZ2V0cyBhIGRyZWFtZXIgZm9sbG93ZWQuIEJ1dCB0aGUgQ291cnRzIGhhdmUgbGVhcm5lZCB0byB1c2UgdGhlbS4gRWFjaCBDb3VydCBrbm93cyBpdHMgZHJlYW1lcnMsIGFuZCBldmVyeSBmZXcgZ2VuZXJhdGlvbnMgb25lIGFza3MgYSBkcmVhbWVyIGZvciBzb21ldGhpbmcgb24gdGhlIGZhciBzaG9yZSwgYW5kIHRoZSBkcmVhbWVyIGRvZXMgaXQgb24gdGhpcyBvbmUuIFRoZSBVbmJvdW5kIG5lZWRzIG5vIENvdXJ0J3MgbGVhdmUuIEEgZHJlYW1lciB3aG9zZSBleWVzIHRha2Ugbm8gY29sb3IgYXQgYWxsIGlzIGRyZWFtaW5nIGhpcyBkcmVhbXMsIGFuZCBkb2VzIG5vdCBrbm93IGl0LiIsICIqKlRoZSBjbGVhci1leWVkLioqIExvb2sgY2xvc2VseSBhdCBhIGRyZWFtZXIgd2hvc2UgZXllcyBuZXZlciB0b29rIGEgY29sb3IgYW5kIHlvdSB3aWxsIHNlZSB0aGV5IGFyZSBub3QgZW1wdHkuIFRoZXkgYXJlIGNsZWFyLCBsaWtlIGdsYXNzLCBvciBsaWtlIHRoZSBmaW5lc3QgS3J5c3RhLCBhbmQgdGhleSBib3Jyb3cgdGhlIGNvbG9yIG9mIHdoYXRldmVyIGlzIGluIGZyb250IG9mIHRoZW06IGJsdWUgdW5kZXIgdGhlIHNreSwgZ29sZCBiZXNpZGUgYSBsYW1wLCByZWQgYWNyb3NzIGEgZmlyZS4gVGhlc2UgYXJlIHRoZSBVbmJvdW5kJ3MgZHJlYW1lcnMuIFRoZXkgb3BlbiBpbiB0aGUgY291bnRyeSB3aXRoIG5vIHNlYXNvbiwgYW5kIGhpcyBvbGQgdGhyb25lIHJvb20gd2FzIGEgaGFsbCBvZiBnbGFzcy4gQ2xlYXIgS3J5c3RhIGlzIHRoZSBvbmx5IHN0b25lIHRoYXQgd2lsbCBob2xkIGFueSBzcGVsbCBhdCBhbGwuIE5vYm9keSBoYXMgeWV0IHRob3VnaHQgdG8gYXNrIHdoZXRoZXIgdGhlIHNhbWUgaXMgdHJ1ZSBvZiBjbGVhciBleWVzLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKldoeSBvbmx5IGh1bWFucyBvcGVuLioqIE9uZHJ5IFZhbmUgd2FzIGh1bWFuLCB0aGUgZmlyc3QgbW9ydGFsIGV2ZXIgc3dvcm4gdG8gYSBmYWUgaGFsbC4gSGVyIG9hdGggaXMgd2hhdCBob2xkcyB0aGUgZG9vciBvZiB0aGUgUm9hbSBvcGVuIHRvIGhlciBraW5kLCBhbmQgdG8gbm8gb3RoZXIuIiwgIioqVGhlIFJvYW0gaXMgaGlzLioqIEhpcyByZWFsbSBjYW1lIGxvb3NlIGZyb20gdGhlIEZhZXdpbGQgd2hlbiBoZSBnYXZlIGl0IHVwLCBhbmQgbm9ib2R5IGV2ZXIgdG9vayBwb3NzZXNzaW9uLiBUaGUgdGl0bGUgaXMgc3RpbGwgZ29vZC4gTm8gQ291cnQga25vd3MsIG5vIGthbGFzaHRhciBrbm93cywgYW5kIGhlIGhhcyBuZXZlciBtZW50aW9uZWQgaXQuIiwgIlRoZSBMdWxscyBhcmUgTmF4aXRoZSdzLCBhbmQgdGhleSBjYW1lIGludG8gdGhlIFJvYW0gYWZ0ZXIgaXRzIGxvcmQgbGVmdCBpdC4iLCAiTm9ib2R5IGNob29zZXMgdGhlIGthbGFzaHRhciwgbm90IGV2ZW4gdGhlIENvdXJ0czogYSB0aGluIHBsYWNlLCBhIEtpbmcgVGlkZSwgYSBzbGVlcGVyIHdpdGggdGhlIGRvb3Igb3Blbi4gVGhlIFJvYW0gaXMgaXRzIG93biByZWFsaXR5LCBuZWl0aGVyIHRoZSBGYWV3aWxkIG5vciB0aGUgd2FraW5nIHdvcmxkLCBhbmQgaXQgdG91Y2hlcyBib3RoLiBUaGUgZmFlIGNyb3NzIGl0IGluIHRoZSBib2R5OyBhIGthbGFzaHRhciBjcm9zc2VzIG9ubHkgaW4gdGhlIG1pbmQuIEl0cyByb2FkcyBqb2luIHBsYWNlcyB0aGF0IGxpZSBmYXIgYXBhcnQgaW4gdGhlIHdha2luZyB3b3JsZCwgYW5kIHdoZXRoZXIgYSB3YWtpbmcgYm9keSBjYW4gd2FsayB0aGVtIGlzIHRoZSBraW5kIG9mIHF1ZXN0aW9uIHRoYXQgZ2V0cyBhIGRyZWFtZXIgZm9sbG93ZWQuIEJ1dCB0aGUgQ291cnRzIGhhdmUgbGVhcm5lZCB0byB1c2UgdGhlbS4gRWFjaCBDb3VydCBrbm93cyBpdHMgZHJlYW1lcnMsIGFuZCBldmVyeSBmZXcgZ2VuZXJhdGlvbnMgb25lIGFza3MgYSBkcmVhbWVyIGZvciBzb21ldGhpbmcgb24gdGhlIGZhciBzaG9yZSwgYW5kIHRoZSBkcmVhbWVyIGRvZXMgaXQgb24gdGhpcyBvbmUuIFRoZSBVbmJvdW5kIG5lZWRzIG5vIENvdXJ0J3MgbGVhdmUuIEEgZHJlYW1lciB3aG9zZSBleWVzIHRha2Ugbm8gY29sb3IgYXQgYWxsIGlzIGRyZWFtaW5nIGhpcyBkcmVhbXMsIGFuZCBkb2VzIG5vdCBrbm93IGl0LiIsICIqKlRoZSBtaXJyb3ItZXllZC4qKiBMb29rIGNsb3NlbHkgYXQgYSBkcmVhbWVyIHdob3NlIGV5ZXMgbmV2ZXIgdG9vayBhIGNvbG9yIGFuZCB5b3Ugd2lsbCBzZWUgdGhleSBhcmUgbm90IGVtcHR5LiBUaGV5IGFyZSBtaXJyb3JzLiBUaGVyZSBpcyB0aGUgbGFtcCwgYW5kIHRoZSBkb29yIGJlaGluZCB5b3UsIGFuZCB5b3Vyc2VsZiwgdmVyeSBzbWFsbCwgbGVhbmluZyBpbi4gVGhlc2UgYXJlIHRoZSBVbmJvdW5kJ3MgZHJlYW1lcnMuIFRoZXkgb3BlbiBpbiB0aGUgY291bnRyeSB3aXRoIG5vIHNlYXNvbi4gSGUgZ2F2ZSB1cCBoaXMgcmVhbG0sIGhpcyBjcm93biwgYW5kIGhpcyBuYW1lLCBhbmQgaGFzIG5vdGhpbmcgb2YgaGlzIG93biBsZWZ0IHRvIHNob3cgYW55b25lLCBhbmQgbmVpdGhlciBkbyB0aGVpciBleWVzLiBBIGZhZSB3aG8gY2F0Y2hlcyBpdHMgb3duIGZhY2UgaW4gdGhlbSB1c3VhbGx5IHJlbWVtYmVycyBpdCBpcyBuZWVkZWQgZWxzZXdoZXJlLiJdfQ=="
    }
   ],
   "aliases": [
@@ -50318,7 +50321,8 @@
    "fae",
    "the-roam",
    "halfwake",
-   "dream-eaters"
+   "dream-eaters",
+   "tenants"
   ]
  },
  {
@@ -53540,6 +53544,20 @@
     ]
    },
    {
+    "title": "Who can hear them",
+    "paragraphs": [
+     "An Ummar talks to whoever it pleases, and it does not please often. For most people a tenanted piece is a hum, a warmth in the hand, a dream they can't account for. Its owner may get words, in time, if the tenant takes to them.",
+     "The fae have never had that trouble. To a fae an Ummar is simply someone in the room, and rather rude to ignore. Whatever the fae have touched seems to catch the knack of it, and the tenant can't do a thing about it. It is not used to being overheard, and it takes the news in different ways."
+    ],
+    "list": [
+     "**The fae** hear every one of them, and always have.",
+     "**The kalashtar** hear them from the morning after the Opening. Many learn it by answering a question nobody else heard.",
+     "**The fae-touched,** born near a thin place, usually grow up thinking everyone can.",
+     "**Those sworn to an Archfey** hear them once the pact is made. Their patrons seldom think to mention it.",
+     "**At the table,** that means a fae, a kalashtar, a Warlock with an Archfey patron, or anyone with the Fey Touched feat. They hear any tenant in the same room without a roll. Being heard does not make a tenant honest, or friendly."
+    ]
+   },
+   {
     "title": "Letting",
     "paragraphs": [
      "A very few master forgers are said to know how to make a piece to let: to finish a masterpiece so that a tenant will come. It is nearly legend. The piece is finished at a thin place, or on the turn of a King Tide, and left unsigned for one night with the door open and a bowl of clean salt beside it.",
@@ -53712,7 +53730,8 @@
    "hunters",
    "reckoners-hall",
    "king-tide",
-   "eight-doors"
+   "eight-doors",
+   "kalashtar"
   ],
   "aliases": [
    "tenant",
@@ -54295,7 +54314,8 @@
      "Krysta does nothing in the Faewild. A Krysta lamp carried across is a glass paperweight.",
      "“Thank you” admits a debt. Fae-wise islanders say “well done” instead, and some keep the habit at home.",
      "Vael Mournthorn is the only king among the four sovereigns.",
-     "The fae count time differently. A fae who says “soon” may mean your grandchildren."
+     "The fae count time differently. A fae who says “soon” may mean your grandchildren.",
+     "A fae hears the Ummari, the tenants of masterpieces, as plainly as it hears you. So do the kalashtar, the fae-touched, and anyone sworn to an Archfey."
     ]
    },
    {
