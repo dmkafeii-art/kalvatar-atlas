@@ -37,8 +37,9 @@ export function canonIdentity(world,name){
  }
  return ids.has(foldNpcName(name));
 }
-export function reservedNpcNames(world,state){
+export function reservedNpcNames(world,state,publicNames=[]){
  const names=new Set(canonicalNames(world));
+ for(const name of publicNames)add(names,name);
  for(const n of Object.values(state.npcs||{}))add(names,n.name);
  for(const n of state.personalContacts||[])add(names,n.name);
  add(names,state.character?.name);
@@ -47,8 +48,8 @@ export function reservedNpcNames(world,state){
 const hash=s=>{let h=2166136261;for(const c of String(s)){h=Math.imul(h^c.codePointAt(0),16777619);}return h>>>0;};
 // No randomness, new AI calls or extra save schema. One unique first name per candidate;
 // after names are used they remain reserved for the lifetime of the save.
-export function npcNameCandidates(world,state,limit=200){
- const used=reservedNpcNames(world,state), left=limit-Object.keys(state.npcs||{}).length;
+export function npcNameCandidates(world,state,limit=200,publicNames=[]){
+ const used=reservedNpcNames(world,state,publicNames), left=limit-Object.keys(state.npcs||{}).length;
  if(left<=0)return [];
  const seed=hash([state.character?.name,state.history?.turns,state.location?.placeId,state.location?.siteId].join('|'));
  const out=[];

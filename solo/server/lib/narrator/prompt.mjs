@@ -189,8 +189,11 @@ export function buildPrompt(kind, ctx) {
   // Give concrete quest continuity priority over optional general Atlas passages, not extra tokens.
   const questDetails=(ctx.quests||[]).reduce((n,q)=>n+JSON.stringify({giver:q.giver,brief:q.brief,next:q.next,rewarded:q.rewarded}).length-2,0);
   const continuity=Math.min(1400,questDetails+JSON.stringify(ctx.conversation?.previousWithFocus||{}).length-2+JSON.stringify(ctx.conversation?.visit||{}).length-2);
-  const lore = fit(ctx.lore, Math.max(0, b.scene - sceneHead.length - appraisalField.length - 25 - continuity), l => JSON.stringify({ ref: l.ref, kind: l.kind, title: l.title, text: l.text }));
-  const scene = `{"scene":${sceneHead},"lore":[${lore.join(',')}]${appraisalField}}`;
+  const availableLore=Math.max(0,b.scene-sceneHead.length-appraisalField.length-25-continuity);
+  const local=fit((ctx.localDiscoveries||[]).slice(0,8),Math.max(0,Math.min(650,availableLore-160)),v=>JSON.stringify({kind:v.kind,name:v.name?.[ctx.language],district:v.siteId,description:v.description?.[ctx.language]?.slice(0,140),keeper:v.keeper?.[ctx.language],owner:v.owner?.[ctx.language]?.slice(0,75)||undefined,staff:v.staff?.[ctx.language]?.slice(0,75)||undefined,quote:v.quote?.[ctx.language]?.slice(0,90)||undefined,specialty:v.specialty?.[ctx.language]?.slice(0,100)}));
+  const localField=local.length?',"approvedLocalDirectory":{"note":"Public lore; not proof of presence or movement. Use offered visit actions; never invent prices or services.","entries":['+local.join(',')+']}':'';
+  const lore = fit(ctx.lore, Math.max(0,availableLore-localField.length), l => JSON.stringify({ ref: l.ref, kind: l.kind, title: l.title, text: l.text }));
+  const scene = `{"scene":${sceneHead},"lore":[${lore.join(',')}]${appraisalField}${localField}}`;
 
   const confirmed=(ctx.confirmedOutcomes||[]).map(f=>({...f,text:String(f.text||'').slice(0,300)}));
   const confirmedOutcomes=fit(confirmed,850,f=>JSON.stringify(f)).map(JSON.parse);

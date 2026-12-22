@@ -1140,6 +1140,60 @@ function drawAdmin(d){
  textList('adminPlayers',cards,tr('Sin invitaciones.','No invitations.'));
  textList('adminGames',d.games.map(g=>{const row=el('article',null,'admin-game');const head=el('div',null,'admin-game-head');head.append(el('strong',g.email),el('strong',usd(g.costMicro)));const more=el('details');more.append(el('summary',g.turns+' '+(g.saveId==='dm-lab'?tr('pruebas del laboratorio','lab tests'):tr('turnos registrados','recorded turns'))),el('p',g.saveId,'muted'));row.append(head,more);return row}),tr('Sin consumo registrado.','No recorded usage.'));
 }
+// Owner-only local discoveries review. Values are rendered as text, never as markup.
+let discoveryStatus='draft',discoveryOffset=0,discoveryBusy=false;
+async function drawDiscoveries(){
+ if(!session?.admin)return;
+ const root=$('discoveryBody');root.replaceChildren();set('discoveryHeading',tr('Descubrimientos para el Atlas','Discoveries for the Atlas'));
+ const controls=el('div',null,'discovery-controls'),select=el('select');
+ select.setAttribute('aria-label',tr('Estado','Status'));
+ for(const [id,label] of [['draft',tr('Pendientes','Pending')],['published',tr('Publicados','Published')],['rejected',tr('Descartados','Discarded')]]){const o=el('option',label);o.value=id;select.append(o)}
+ select.value=discoveryStatus;select.onchange=()=>{discoveryStatus=select.value;discoveryOffset=0;drawDiscoveries()};
+ controls.append(select,btn(tr('Actualizar','Refresh'),()=>drawDiscoveries()));
+ root.append(el('p',tr('Solo tus descubrimientos en escenas públicas. Los nombres y descripciones propuestos son provisionales. Revisa ambos idiomas antes de publicar.','Only discoveries from your public scenes. Suggested titles and descriptions are provisional. Review both languages before publishing.'),'muted'),controls);
+ const content=el('div');root.append(content);
+ content.append(el('p',tr('Cargando…','Loading…'),'muted'));
+ let data;try{data=await api('admin/discoveries?status='+discoveryStatus+'&offset='+discoveryOffset)}catch(e){content.replaceChildren(el('p',tr('No se pudieron cargar los descubrimientos.','Could not load discoveries.'),'muted'));return}
+ if(!content.isConnected)return;
+ content.replaceChildren();
+ const entries=data.entries||[];
+ if(!entries.length)content.append(el('p',tr('No hay fichas en esta lista.','No records in this list.'),'muted'));
+ const labels={name:tr('Nombre','Name'),description:tr('Descripción breve','Short description'),owner:tr('Dueño y descripción (si se conoce)','Owner and description (if known)'),staff:tr('Empleados y descripción','Staff and description'),specialty:tr('Qué lo hace especial','What makes it special'),quote:tr('Cita y autor (opcional)','Attributed quote (optional)')};
+ for(const d of entries){
+  const card=el('details',null,'discovery-card'),title=loc(d.name)||loc(d.keeper)||tr('Sin nombre','Unnamed');
+  const kind=d.kind==='inn'?tr('Posada / taberna','Inn / tavern'):d.kind==='clothing'?tr('Tienda de ropa','Clothing shop'):tr('PNJ','NPC');
+  card.append(el('summary',title+' · '+kind),el('p',[d.placeId,d.siteId].filter(Boolean).join(' / '),'muted'));
+  if(d.keeper?.en)card.append(el('p',tr('Encargado registrado: ','Encountered keeper: ')+loc(d.keeper)));
+  else if(d.role?.en)card.append(el('p',tr('Oficio registrado: ','Encountered role: ')+loc(d.role)));
+  const form=el('form');const fields={};
+  for(const [field,label] of Object.entries(labels)){
+   if(d.kind==='npc'&&['owner','staff'].includes(field))continue;
+   const container=el('fieldset');container.append(el('legend',label));fields[field]={};
+   for(const language of ['es','en']){
+    const wrap=el('label',language==='es'?'Español':'English'),input=field==='name'?el('input'):el('textarea');
+    input.maxLength={name:100,description:500,owner:200,staff:300,specialty:240,quote:300}[field];
+    if(field!=='name')input.rows=2;input.value=d[field]?.[language]||'';wrap.append(input);container.append(wrap);fields[field][language]=input;
+   }
+   form.append(container);
+  }
+  const buttons=el('div',null,'discovery-controls'),status=el('p','','muted');status.setAttribute('role','status');
+  const write=async(action)=>{
+   if(discoveryBusy)return;
+   if(action==='publish'&&!confirm(tr('¿Publicar esta ficha en el Atlas y habilitarla para el DM?','Publish this record in the Atlas and enable it for the DM?')))return;
+   if(action==='reject'&&!confirm(tr('¿Descartar o retirar esta ficha del Atlas?','Discard or withdraw this record from the Atlas?')))return;
+   discoveryBusy=true;for(const b of buttons.querySelectorAll('button'))b.disabled=true;
+   const values=Object.fromEntries(Object.entries(fields).map(([f,p])=>[f,{es:p.es.value,en:p.en.value}]));
+   try{await api('admin/discoveries','POST',{id:d.id,revision:d.revision,action,fields:values});await drawDiscoveries()}catch(e){const messages={discovery_requires_bilingual_name_description:tr('Completa nombre y descripción en español e inglés.','Complete the name and description in both languages.'),discovery_canon_conflict:tr('Este nombre ya existe en el canon.','This name is already canonical.'),discovery_name_conflict:tr('Otra ficha ya usa este nombre.','Another record uses this name.'),stale_discovery:tr('Esta ficha cambió. Actualiza la lista.','This record changed. Refresh the list.')};status.textContent=messages[e.code]||tr('No se pudo guardar. Revisa los datos e inténtalo de nuevo.','Could not save. Check the data and retry.')}
+   finally{discoveryBusy=false;for(const b of buttons.querySelectorAll('button'))b.disabled=false}
+  };
+  if(d.status!=='published')buttons.append(btn(tr('Guardar borrador','Save draft'),()=>write('save')));
+  buttons.append(btn(d.status==='published'?tr('Publicar cambios','Publish changes'):tr('Aprobar y publicar','Approve and publish'),()=>write('publish'),false,'primary'));
+  if(d.status!=='rejected')buttons.append(btn(d.status==='published'?tr('Retirar del Atlas','Withdraw from Atlas'):tr('Descartar','Discard'),()=>write('reject')));
+  form.onsubmit=e=>e.preventDefault();form.append(buttons,status);card.append(form);content.append(card);
+ }
+ const pages=el('div',null,'discovery-controls');pages.append(btn(tr('Anterior','Previous'),()=>{discoveryOffset-=50;drawDiscoveries()},discoveryOffset===0),btn(tr('Siguiente','Next'),()=>{discoveryOffset+=50;drawDiscoveries()},entries.length<50));content.append(pages);
+}
+
 // Owner-only QA catalog; opening this panel never calls a model.
 let labData=null,labScenario='romance',labStyle='cinematic',labLang=null,labResults=new Map(),labRatings=new Map(),labRunning=null;
 const labStyles={classic:['El Cronista','The Chronicler'],cinematic:['El Cinematógrafo','The Cinematographer'],witty:['El Bardo','The Bard'],grim:['El Testigo Sombrío','The Grim Witness'],poetic:['El Poeta','The Poet']};
@@ -1191,7 +1245,7 @@ async function runLab(model){
  }catch(e){error(e);set('labStatus',tr('No se completó la solicitud. Revisa el presupuesto o intenta una prueba nueva.','Request not completed. Check the budget or start a new test.'))}
  finally{busy=false;labRunning=null;drawLab()}
 }
-async function loadAdmin(){if(!session?.admin||busy||pending)return;busy=true;clearError();try{const [d,lab]=await Promise.all([api('admin'),api('admin/lab').catch(()=>null)]);labData=lab;show('admin');drawAdmin(d);drawLab()}catch(e){error(e)}finally{busy=false}}
+async function loadAdmin(){if(!session?.admin||busy||pending)return;busy=true;clearError();try{const [d,lab]=await Promise.all([api('admin'),api('admin/lab').catch(()=>null)]);labData=lab;show('admin');drawAdmin(d);drawLab();drawDiscoveries()}catch(e){error(e)}finally{busy=false}}
 async function adminWrite(body){if(!session?.admin||busy)return;busy=true;clearError();try{const d=await api('admin','POST',body);drawAdmin(d);try{session=await api('session');renderBudget()}catch{} }catch(e){error(e)}finally{busy=false}}
 $('adminOpen').onclick=loadAdmin;$('inviteForm').onsubmit=e=>{e.preventDefault();adminWrite({action:'invite',email:$('inviteEmail').value})};
 mountSheet('create');mountSheet('edit');

@@ -399,11 +399,11 @@ export function createEngine({ world, scenarios = [] }) {
   // A shopkeeper is only present inside their own interior, even in the same district.
   const venueKeeperAt=(state,kind)=>Object.values(state.npcs).find(n=>n.shopKind===kind&&n.placeId===state.location.placeId&&(n.siteId??null)===(state.location.siteId??null)&&n.status!=='gone');
   const shopKeeperAt=state=>venueKeeperAt(state,'clothing');
-  const activeVenue=(state,kind)=>{const n=venueKeeperAt(state,kind);return !privateScene(state)&&n&&n.id===(kind==='inn'?state.history.publicInn:state.history.clothingShop)&&n.status==='present'?n:null;};
+  const activeVenue=(state,kind)=>{const n=state.npcs[state.history[kind==='inn'?'publicInn':'clothingShop']];return !privateScene(state)&&n?.shopKind===kind&&n.placeId===state.location.placeId&&(n.siteId??null)===(state.location.siteId??null)&&n.status==='present'?n:null;};
   const activeShop=state=>activeVenue(state,'clothing');
   const activeInn=state=>activeVenue(state,'inn');
   const publicKeeper=state=>activeShop(state)||activeInn(state);
-  const interiorName=state=>activeShop(state)?{en:'Clothing shop',es:'Tienda de ropa'}:activeInn(state)?{en:'Inn / tavern',es:'Posada / taberna'}:null;
+  const interiorName=state=>publicKeeper(state)?.venueName||(activeShop(state)?{en:'Clothing shop',es:'Tienda de ropa'}:activeInn(state)?{en:'Inn / tavern',es:'Posada / taberna'}:null);
   const clearPublicInterior=state=>{delete state.history.clothingShop;delete state.history.publicInn;};
   const hasLocalInn=state=>Boolean(world.lodgingAt(state.location.placeId)||world.privateRoomAt(state.location.placeId)||world.marketAt(state.location.placeId).some(it=>it.section.en==='Food and drink'));
   // Extract an actual movement or an order to a present companion. A question
@@ -1233,7 +1233,7 @@ export function createEngine({ world, scenarios = [] }) {
         text:{en:name.en+' agrees to accompany you and joins your party.',es:name.es+' acepta acompañarte y se une a tu grupo.'},
         effects:[{type:'recruit',npc:n.id},{type:'npc_memory',npc:n.id,text:'Agreed to travel with the player.'}]}});
   }
-  function affordances(state) {
+  function affordances(state,catalog=[]) {
     const lang = state.language, loc = here(state), list = [];
     const add = a => {
       const entry={available:true,reason:null,...a};
@@ -1289,6 +1289,17 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(!inn&&(venueKeeperAt(state,'inn')||Object.keys(state.npcs).length<LIMITS.npcs)&&hasLocalInn(state)){
       add({id:'shop:inn',kind:'look',shopVerb:'enter',venueKind:'inn',minutes:LOCAL_MOVE_MINUTES,label:{en:'Go to an inn or tavern',es:'Ve a una posada o taberna'},outcome:{text:{en:'You arrive at a local inn and enter its common room.',es:'Llegas a una posada del distrito y entras en su salón común.'},effects:[]}});
+    }
+    // Approved named venues are actual destinations, not narrative teleportation.
+    for(const v of catalog){
+      if(v.placeId!==loc.placeId||!['inn','clothing'].includes(v.kind)||v.siteId&&!world.siteOf(v.placeId,v.siteId)||!v.keeper?.en||canonIdentity(world,v.keeper.en))continue;
+      if(v.kind==='inn'?!hasLocalInn(state):!world.marketAt(loc.placeId).some(it=>it.section.en==='Clothing'))continue;
+      const same=Object.values(state.npcs).filter(n=>folded(n.name.en)===folded(v.keeper.en));
+      if(same.length&&(same.length!==1||same[0].shopKind!==v.kind||same[0].placeId!==v.placeId||(same[0].siteId??null)!==(v.siteId??null)||same[0].status==='gone'))continue;
+      if(!same.length&&Object.keys(state.npcs).length>=LIMITS.npcs)continue;
+      if(same[0]&&same[0].id===publicKeeper(state)?.id&&same[0].venueName?.en===v.name.en)continue;
+      add({id:'shop:catalog:'+v.id,kind:'look',shopVerb:'enter',venueKind:v.kind,discoveryVenue:v,minutes:LOCAL_MOVE_MINUTES,
+        label:{en:'Visit '+v.name.en,es:'Visita '+v.name.es},outcome:{text:{en:'You arrive at '+v.name.en+'.',es:'Llegas a '+v.name.es+'.'},effects:(v.siteId??null)===(loc.siteId??null)?[]:[{type:'move',placeId:v.placeId,siteId:v.siteId??null}]}});
     }
     const scenario = scenarioOf(state);
     for (const b of scenario?.beats || []) if (beatOpen(state, b)) add({ ...b, source: 'scenario' });
@@ -2028,16 +2039,27 @@ export function createEngine({ world, scenarios = [] }) {
 
   // The bank uses only explicit, validated local choice IDs. It never asks a narrator to
   // determine money or authorization. Same versioned journal/Retcon transaction as a normal turn.
-  function isLocalMarket(state,action){
+  function namedDiscoveryRequest(state,offered,text){
+    const line=folded(text).replace(/^[*\s]+|[.!*\s]+$/gu,'');
+    const address=line.match(/^([^,!:]{1,60})[,!:]\s*(.+)$/u);
+    const guide=address?npcsHere(state).find(n=>state.party.companions.includes(n.id)&&[n.name.en,n.name.es,n.name.en.split(' ')[0]].some(x=>folded(x)===address[1])):null;
+    if(address&&!guide)return null;
+    const t=(address?address[2]:line).replace(/^¿|\?$/gu,'').trim();
+    const match=t.match(/^(?:please\s+|por favor\s+)?(?:i (?:go to|head to|enter|visit)|we (?:go to|head to|enter|visit)|go to|head to|enter|visit|(?:can you |could you )?take (?:me|us) to|let'?s go to|voy a|vamos a|entro (?:a|en)|visito|visitemos|(?:puedes |podrias )?(?:llevame|llevanos|llevarme|llevarnos) (?:a|hasta))\s+(.+)$/u);
+    if(!match||/[?¿]/u.test(line)&&!guide)return null;
+    const matches=offered.filter(a=>a.available&&a.discoveryVenue&&[folded(a.discoveryVenue.name.en),folded(a.discoveryVenue.name.es)].includes(match[1]));
+    return matches.length===1?{...matches[0],...(guide?{guide:guide.id}:{})}:null;
+  }
+  function isLocalMarket(state,action,catalog=[]){
     if(action.type==='free'){
       const input=splitPlayerInput(action.text||'');
       if(input.outOfCharacter.length||state.status!=='active'||state.pendingCheck)return false;
       state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
-      const offered=affordances(state);return Boolean(shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter)||shopRequest(state,offered,input.inCharacter));
+      const offered=affordances(state,catalog);return Boolean(namedDiscoveryRequest(state,offered,input.inCharacter)||shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter)||shopRequest(state,offered,input.inCharacter));
     }
     if(action.type!=='choice'||!(/^(?:buy:|shop:)/u.test(action.choiceId||'')))return false;
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
-    return affordances(state).some(a=>a.id===action.choiceId&&(a.kind==='buy'||a.shopVerb)&&a.available&&a.outcome?.text);
+    return affordances(state,catalog).some(a=>a.id===action.choiceId&&(a.kind==='buy'||a.shopVerb)&&a.available&&a.outcome?.text);
   }
   function isLocalBanking(state,action){return action.type==='choice'&&bankChoice(action.choiceId)}
   function settleBanking(state,action){
@@ -2054,7 +2076,7 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
-  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null }) {
+  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, catalog = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
     if(action.type==='direction'&&state.status!=='active')throw new TurnError('save_ended','Story direction requires an active character',409);
@@ -2086,13 +2108,15 @@ export function createEngine({ world, scenarios = [] }) {
       for(const name of new Set([calledName(line)?.name,hiredName(line)].filter(Boolean)))await bringCalled(state,name,recallPerson);
     }
     const lang = state.language;
-    const allOffered = affordances(state);
+    const publicNames=catalog.flatMap(v=>v.kind==='npc'?[v.name]:[v.keeper]);
+    const allOffered = affordances(state,catalog);
     const inputParts=splitPlayerInput(action.text||'');
     const directDirector=action.type==='free'&&!inputParts.outOfCharacter.length?matchDirectorAction(allOffered,inputParts.inCharacter):null;
     const offered=action.type==='free'?allOffered.filter(a=>!isBrokerChoice(a.id)&&!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
     const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
-    const directNavigation=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?shopRequest(state,offered,inputParts.inCharacter):null;
+    const namedVenue=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
+    const directNavigation=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -2474,12 +2498,13 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(selected?.shopVerb==='enter'&&!oocOnly&&!restoring){
       const kind=selected.venueKind==='inn'?'inn':'clothing';
-      let vendor=venueKeeperAt(next,kind);
+      const named=selected.discoveryVenue;
+      let vendor=named?Object.values(next.npcs).find(n=>n.shopKind===kind&&n.placeId===named.placeId&&(n.siteId??null)===(named.siteId??null)&&folded(n.name.en)===folded(named.keeper.en)):venueKeeperAt(next,kind);
       if(!vendor){
-        vendor=registerPerson(next,{name:npcNameCandidates(world,next,LIMITS.npcs)[0]?.name||null,role:kind==='inn'?{en:'Innkeeper',es:'Posadero'}:{en:'Clothing shopkeeper',es:'Encargado de la tienda de ropa'},placeId:next.location.placeId,siteId:next.location.siteId,turn,limit:LIMITS.npcs});
+        vendor=registerPerson(next,{name:named?.keeper.en||npcNameCandidates(world,next,LIMITS.npcs,publicNames)[0]?.name||null,role:kind==='inn'?{en:'Innkeeper',es:'Posadero'}:{en:'Clothing shopkeeper',es:'Encargado de la tienda de ropa'},placeId:next.location.placeId,siteId:next.location.siteId,turn,limit:LIMITS.npcs});
         if(vendor)vendor.shopKind=kind;
       }
-      if(vendor){vendor.status='present';vendor.seenTurn=turn;next.history[kind==='inn'?'publicInn':'clothingShop']=vendor.id;selected={...selected,npc:vendor.id};}
+      if(vendor){if(named)vendor.venueName=named.name;vendor.status='present';vendor.seenTurn=turn;next.history[kind==='inn'?'publicInn':'clothingShop']=vendor.id;selected={...selected,npc:vendor.id};}
     }
     const sceneChanged=JSON.stringify(state.location)!==JSON.stringify(next.location)||privateScene(state)!==privateScene(next)||publicKeeper(state)?.id!==publicKeeper(next)?.id;
     if(!selected?.routinePlan&&(restoring||sceneChanged)){next.history.sceneApart=[];next.history.focus=null;next.history.lastExchange=null;}
@@ -2601,8 +2626,10 @@ export function createEngine({ world, scenarios = [] }) {
         const guide=selected.guide&&next.npcs[selected.guide];
         const lead=guide?(lang==='es'?guide.name.es+' os guía hasta la posada. ':guide.name.en+' leads you to the inn. '):'';
         shopDialogue=lead+(lang==='es'?'Entráis en el salón común. '+name+' os recibe desde el mostrador. “Bienvenidos. ¿Buscáis una mesa, algo de beber o una habitación?”':'You enter the common room. '+name+' greets you from the counter. “Welcome. Are you looking for a table, a drink, or a room?”');
+        if(selected.discoveryVenue)shopDialogue=(lang==='es'?'Llegas a ':'You arrive at ')+textOf(selected.discoveryVenue.name,lang)+'. '+shopDialogue;
       }else if(selected.shopVerb==='enter'){
         shopDialogue=lang==='es'?'Entre estantes de prendas dobladas y rollos de tela, '+name+' levanta la vista desde el mostrador. “Bienvenidos. ¿Buscan algo para viajar, para una ocasión especial, o prefieren mirar primero?”':'Between shelves of folded clothes and bolts of fabric, '+name+' looks up from the counter. “Welcome. Are you looking for something for the road, something for a special occasion, or would you rather have a look first?”';
+        if(selected.discoveryVenue)shopDialogue=(lang==='es'?'Llegas a ':'You arrive at ')+textOf(selected.discoveryVenue.name,lang)+'. '+shopDialogue;
       }else if(selected.quote){
         const names=selected.quote.map(x=>(x.qty>1?x.qty+' × ':'')+textOf(world.item(x.id).item,lang)).join(', ');
         const subtotal=selected.quote.reduce((sum,x)=>sum+x.qty*x.price,0),total=appraisalMoney(subtotal,lang);
@@ -2625,7 +2652,7 @@ export function createEngine({ world, scenarios = [] }) {
     const oocClothing=oocOnly&&!mealRequest&&!goalCommand&&clothingTopic(ctx.input.outOfCharacter.join(' '))?clothingLead(state,offered,ctx.input.outOfCharacter.join(' ')):null;
     const shoppingMessage=(selected?.checkoutSequence&&branch.text?textOf(branch.text,lang):null)||shopDialogue||marketMessage||(oocClothing?textOf(oocClothing.outcome.text,lang):null);
     if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage){
-      narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs);
+      narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs,publicNames);
     }
     const told = shoppingMessage?{proposal:{narration:shoppingMessage,speaker:shopDialogue?shoppingSpeaker:null,speech:shopDialogue?[{index:0,npc:shoppingSpeaker}]:[],choices:[],proposals:[],summary:shoppingMessage.slice(0,200)}}:brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
     if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage)record.calls.push(told.usage);
@@ -2706,7 +2733,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!oocOnly&&!direction){
       // Somebody the story already improvised may walk back in under their own name.
       const back=Object.values(next.npcs).filter(n=>isImprovised(next,n)&&n.status!=='gone').map(n=>({name:textOf(n.name,lang)}));
-      const conflict=conflictingIntroduction(nv.value.narration,{...narrateCtx,npcs:[...narrateCtx.npcs,...back]},reservedNpcNames(world,next),nv.value.newNpc);
+      const conflict=conflictingIntroduction(nv.value.narration,{...narrateCtx,npcs:[...narrateCtx.npcs,...back]},reservedNpcNames(world,next,publicNames),nv.value.newNpc);
       if(conflict||told.proposal?.newNpc&&!nv.value.newNpc){
         record.rejected.push({stage:'narrate',why:'discarded an unauthorized NPC introduction'});
         const fact=narrateCtx.resolution.authored;
@@ -2934,11 +2961,11 @@ export function createEngine({ world, scenarios = [] }) {
 
   // What the player's screen may show: no unmet strangers, the clock worked out, the suggested choices and the
   // full list of actions (markets, passages) the engine accepts right now.
-  function playerView(state) {
+  function playerView(state,catalog=[]) {
     state=syncLiving(world,structuredClone(state),clockOf(state));
     expireRoom(state);
     const lang = state.language;
-    const offered = affordances(state);
+    const offered = affordances(state,catalog);
     const {pendingCheck,...publicState}=state;
     return {
       ...publicState,

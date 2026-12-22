@@ -394,3 +394,6 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 }
 @media(max-width:360px){.game-nav button{font-size:10px}.game-hud{padding:7px;gap:5px}.game-quick>summary{font-size:11px;padding:8px}.hud-identity #hudArea{font-size:11px}#game .scene-body{padding:8px}}
 @media(prefers-reduced-motion:reduce){#game .action-family>summary::before,#game .action-subgroup>summary::before{transition:none}}
+
+/* Owner discovery queue */
+.discovery-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}.discovery-controls select{flex:1;min-width:10rem}.discovery-card{border:1px solid var(--line,rgba(160,190,180,.3));border-radius:10px;padding:.75rem;margin:.5rem 0}.discovery-card summary{cursor:pointer;font-weight:650}.discovery-card fieldset{border:1px solid var(--line,rgba(160,190,180,.3));border-radius:7px;padding:.75rem;margin:.75rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem}.discovery-card legend{font-size:.9rem;font-weight:600}.discovery-card label{display:block}.discovery-card textarea,.discovery-card input{width:100%;box-sizing:border-box}.discovery-card .discovery-controls button{flex:1 0 auto}
