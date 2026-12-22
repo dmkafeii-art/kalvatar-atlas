@@ -1611,6 +1611,11 @@
        "t": "li",
        "level": 0,
        "text": "**Factor's Ear.** When you make a Wisdom (Insight) or Charisma (Persuasion) check, you can give yourself Advantage on the roll; decide before you roll. You can do this a number of times equal to your Proficiency Bonus, and you regain all uses when you finish a Long Rest."
+      },
+      {
+       "t": "li",
+       "level": 0,
+       "text": "**Ear for the Ummari.** You hear the Ummari, the tenants of masterpieces, as clearly as spoken words when you are in the same room, even when they are not speaking to you."
       }
      ]
     },
@@ -1906,6 +1911,11 @@
        "t": "li",
        "level": 0,
        "text": "**Trance.** You don't need to sleep, and magic can't put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you stay conscious."
+      },
+      {
+       "t": "li",
+       "level": 0,
+       "text": "**Ear for the Ummari.** You hear the Ummari, the tenants of masterpieces, as clearly as spoken words when you are in the same room, even when they are not speaking to you."
       }
      ]
     },

@@ -50296,7 +50296,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKldoeSBvbmx5IGh1bWFucyBvcGVuLioqIE9uZHJ5IFZhbmUgd2FzIGh1bWFuLCB0aGUgZmlyc3QgbW9ydGFsIGV2ZXIgc3dvcm4gdG8gYSBmYWUgaGFsbC4gSGVyIG9hdGggaXMgd2hhdCBob2xkcyB0aGUgZG9vciBvZiB0aGUgUm9hbSBvcGVuIHRvIGhlciBraW5kLCBhbmQgdG8gbm8gb3RoZXIuIiwgIioqVGhlIFJvYW0gaXMgaGlzLioqIEhpcyByZWFsbSBjYW1lIGxvb3NlIGZyb20gdGhlIEZhZXdpbGQgd2hlbiBoZSBnYXZlIGl0IHVwLCBhbmQgbm9ib2R5IGV2ZXIgdG9vayBwb3NzZXNzaW9uLiBUaGUgdGl0bGUgaXMgc3RpbGwgZ29vZC4gTm8gQ291cnQga25vd3MsIG5vIGthbGFzaHRhciBrbm93cywgYW5kIGhlIGhhcyBuZXZlciBtZW50aW9uZWQgaXQuIiwgIlRoZSBMdWxscyBhcmUgTmF4aXRoZSdzLCBhbmQgdGhleSBjYW1lIGludG8gdGhlIFJvYW0gYWZ0ZXIgaXRzIGxvcmQgbGVmdCBpdC4iLCAiTm9ib2R5IGNob29zZXMgdGhlIGthbGFzaHRhciwgbm90IGV2ZW4gdGhlIENvdXJ0czogYSB0aGluIHBsYWNlLCBhIEtpbmcgVGlkZSwgYSBzbGVlcGVyIHdpdGggdGhlIGRvb3Igb3Blbi4gVGhlIFJvYW0gaXMgaXRzIG93biByZWFsaXR5LCBuZWl0aGVyIHRoZSBGYWV3aWxkIG5vciB0aGUgd2FraW5nIHdvcmxkLCBhbmQgaXQgdG91Y2hlcyBib3RoLiBUaGUgZmFlIGNyb3NzIGl0IGluIHRoZSBib2R5OyBhIGthbGFzaHRhciBjcm9zc2VzIG9ubHkgaW4gdGhlIG1pbmQuIEl0cyByb2FkcyBqb2luIHBsYWNlcyB0aGF0IGxpZSBmYXIgYXBhcnQgaW4gdGhlIHdha2luZyB3b3JsZCwgYW5kIHdoZXRoZXIgYSB3YWtpbmcgYm9keSBjYW4gd2FsayB0aGVtIGlzIHRoZSBraW5kIG9mIHF1ZXN0aW9uIHRoYXQgZ2V0cyBhIGRyZWFtZXIgZm9sbG93ZWQuIEJ1dCB0aGUgQ291cnRzIGhhdmUgbGVhcm5lZCB0byB1c2UgdGhlbS4gRWFjaCBDb3VydCBrbm93cyBpdHMgZHJlYW1lcnMsIGFuZCBldmVyeSBmZXcgZ2VuZXJhdGlvbnMgb25lIGFza3MgYSBkcmVhbWVyIGZvciBzb21ldGhpbmcgb24gdGhlIGZhciBzaG9yZSwgYW5kIHRoZSBkcmVhbWVyIGRvZXMgaXQgb24gdGhpcyBvbmUuIFRoZSBVbmJvdW5kIG5lZWRzIG5vIENvdXJ0J3MgbGVhdmUuIEEgZHJlYW1lciB3aG9zZSBleWVzIHRha2Ugbm8gY29sb3IgYXQgYWxsIGlzIGRyZWFtaW5nIGhpcyBkcmVhbXMsIGFuZCBkb2VzIG5vdCBrbm93IGl0LiIsICIqKlRoZSBtaXJyb3ItZXllZC4qKiBMb29rIGNsb3NlbHkgYXQgYSBkcmVhbWVyIHdob3NlIGV5ZXMgbmV2ZXIgdG9vayBhIGNvbG9yIGFuZCB5b3Ugd2lsbCBzZWUgdGhleSBhcmUgbm90IGVtcHR5LiBUaGV5IGFyZSBtaXJyb3JzLiBUaGVyZSBpcyB0aGUgbGFtcCwgYW5kIHRoZSBkb29yIGJlaGluZCB5b3UsIGFuZCB5b3Vyc2VsZiwgdmVyeSBzbWFsbCwgbGVhbmluZyBpbi4gVGhlc2UgYXJlIHRoZSBVbmJvdW5kJ3MgZHJlYW1lcnMuIFRoZXkgb3BlbiBpbiB0aGUgY291bnRyeSB3aXRoIG5vIHNlYXNvbi4gSGUgZ2F2ZSB1cCBoaXMgcmVhbG0sIGhpcyBjcm93biwgYW5kIGhpcyBuYW1lLCBhbmQgaGFzIG5vdGhpbmcgb2YgaGlzIG93biBsZWZ0IHRvIHNob3cgYW55b25lLCBhbmQgbmVpdGhlciBkbyB0aGVpciBleWVzLiBBIGZhZSB3aG8gY2F0Y2hlcyBpdHMgb3duIGZhY2UgaW4gdGhlbSB1c3VhbGx5IHJlbWVtYmVycyBpdCBpcyBuZWVkZWQgZWxzZXdoZXJlLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKldoeSBvbmx5IGh1bWFucyBvcGVuLioqIE9uZHJ5IFZhbmUgd2FzIGh1bWFuLCB0aGUgZmlyc3QgbW9ydGFsIGV2ZXIgc3dvcm4gdG8gYSBmYWUgaGFsbC4gSGVyIG9hdGggaXMgd2hhdCBob2xkcyB0aGUgZG9vciBvZiB0aGUgUm9hbSBvcGVuIHRvIGhlciBraW5kLCBhbmQgdG8gbm8gb3RoZXIuIiwgIioqVGhlIFJvYW0gaXMgaGlzLioqIEhpcyByZWFsbSBjYW1lIGxvb3NlIGZyb20gdGhlIEZhZXdpbGQgd2hlbiBoZSBnYXZlIGl0IHVwLCBhbmQgbm9ib2R5IGV2ZXIgdG9vayBwb3NzZXNzaW9uLiBUaGUgdGl0bGUgaXMgc3RpbGwgZ29vZC4gTm8gQ291cnQga25vd3MsIG5vIGthbGFzaHRhciBrbm93cywgYW5kIGhlIGhhcyBuZXZlciBtZW50aW9uZWQgaXQuIiwgIlRoZSBMdWxscyBhcmUgTmF4aXRoZSdzLCBhbmQgdGhleSBjYW1lIGludG8gdGhlIFJvYW0gYWZ0ZXIgaXRzIGxvcmQgbGVmdCBpdC4iLCAiTm9ib2R5IGNob29zZXMgdGhlIGthbGFzaHRhciwgbm90IGV2ZW4gdGhlIENvdXJ0czogYSB0aGluIHBsYWNlLCBhIEtpbmcgVGlkZSwgYSBzbGVlcGVyIHdpdGggdGhlIGRvb3Igb3Blbi4gVGhlIFJvYW0gaXMgaXRzIG93biByZWFsaXR5LCBuZWl0aGVyIHRoZSBGYWV3aWxkIG5vciB0aGUgd2FraW5nIHdvcmxkLCBhbmQgaXQgdG91Y2hlcyBib3RoLiBUaGUgZmFlIGNyb3NzIGl0IGluIHRoZSBib2R5OyBhIGthbGFzaHRhciBjcm9zc2VzIG9ubHkgaW4gdGhlIG1pbmQuIEl0cyByb2FkcyBqb2luIHBsYWNlcyB0aGF0IGxpZSBmYXIgYXBhcnQgaW4gdGhlIHdha2luZyB3b3JsZCwgYW5kIHdoZXRoZXIgYSB3YWtpbmcgYm9keSBjYW4gd2FsayB0aGVtIGlzIHRoZSBraW5kIG9mIHF1ZXN0aW9uIHRoYXQgZ2V0cyBhIGRyZWFtZXIgZm9sbG93ZWQuIEJ1dCB0aGUgQ291cnRzIGhhdmUgbGVhcm5lZCB0byB1c2UgdGhlbS4gRWFjaCBDb3VydCBrbm93cyBpdHMgZHJlYW1lcnMsIGFuZCBldmVyeSBmZXcgZ2VuZXJhdGlvbnMgb25lIGFza3MgYSBkcmVhbWVyIGZvciBzb21ldGhpbmcgb24gdGhlIGZhciBzaG9yZSwgYW5kIHRoZSBkcmVhbWVyIGRvZXMgaXQgb24gdGhpcyBvbmUuIFRoZSBVbmJvdW5kIG5lZWRzIG5vIENvdXJ0J3MgbGVhdmUuIEEgZHJlYW1lciB3aG9zZSBleWVzIHRha2Ugbm8gY29sb3IgYXQgYWxsIGlzIGRyZWFtaW5nIGhpcyBkcmVhbXMsIGFuZCBkb2VzIG5vdCBrbm93IGl0LiIsICIqKlRoZSBtaXJyb3ItZXllZC4qKiBMb29rIGNsb3NlbHkgYXQgYSBkcmVhbWVyIHdob3NlIGV5ZXMgbmV2ZXIgdG9vayBhIGNvbG9yIGFuZCB5b3Ugd2lsbCBzZWUgdGhleSBhcmUgbm90IGVtcHR5LiBUaGV5IGFyZSBtaXJyb3JzLiBUaGVyZSBpcyB0aGUgbGFtcCwgYW5kIHRoZSBkb29yIGJlaGluZCB5b3UsIGFuZCB5b3Vyc2VsZiwgdmVyeSBzbWFsbCwgbGVhbmluZyBpbi4gVGhlc2UgYXJlIHRoZSBVbmJvdW5kJ3MgZHJlYW1lcnMuIFRoZXkgb3BlbiBpbiB0aGUgY291bnRyeSB3aXRoIG5vIHNlYXNvbi4gSGUgZ2F2ZSB1cCBoaXMgcmVhbG0sIGhpcyBjcm93biwgYW5kIGhpcyBuYW1lLCBhbmQgaGFzIG5vdGhpbmcgb2YgaGlzIG93biBsZWZ0IHRvIHNob3cgYW55b25lLCBhbmQgbmVpdGhlciBkbyB0aGVpciBleWVzLiBBIGZhZSB3aG8gY2F0Y2hlcyBpdHMgb3duIGZhY2UgaW4gdGhlbSB1c3VhbGx5IHJlbWVtYmVycyBpdCBpcyBuZWVkZWQgZWxzZXdoZXJlLiBBdCB0aGUgdGFibGUsIGEgbWlycm9yLWV5ZWQga2FsYXNodGFyIGJlbG9uZ3MgdG8gbm8gc2Vhc29uLiBFYWNoIHRpbWUgdGhleSBmaW5pc2ggYSBMb25nIFJlc3QsIHRoZXkgY2hvb3NlIHdob3NlIGNhbnRyaXAgYW5kIHNwZWxscyB0aGV5IGhhdmUgdGhhdCBkYXkuIExldCB0aGUgcGxheWVyIGZpbmQgdGhhdCBvdXQgYmVmb3JlIHlvdSB0ZWxsIHRoZW0gd2h5LiJdfQ=="
    }
   ],
   "aliases": [
@@ -53552,10 +53552,44 @@
     "list": [
      "**The fae** hear every one of them, and always have.",
      "**The kalashtar** hear them from the morning after the Opening. Many learn it by answering a question nobody else heard.",
+     "**Elves and half-elves** hear them too. It is an old family's ear, and it does not fade with the mixing.",
      "**The fae-touched,** born near a thin place, usually grow up thinking everyone can.",
      "**Those sworn to an Archfey** hear them once the pact is made. Their patrons seldom think to mention it.",
-     "**At the table,** that means a fae, a kalashtar, a Warlock with an Archfey patron, or anyone with the Fey Touched feat. They hear any tenant in the same room without a roll. Being heard does not make a tenant honest, or friendly."
+     "**At the table,** that means a fae, a kalashtar, an elf, a half-elf, a Warlock with an Archfey patron, or anyone with the Fey Touched feat. They hear any tenant in the same room without a roll. Being heard does not make a tenant honest, or friendly."
     ]
+   },
+   {
+    "title": "Among themselves",
+    "paragraphs": [
+     "No Ummar has a quarrel with another. Fair or foul, put two of them in a room and they are courteous, even a little formal, like cousins who meet at weddings. They have opinions, naturally. Madam Tally will allow that Glutton can be rather a lot. She says it the way you would say it of your own sister, and you would be unwise to agree.",
+     "So a tenant will not be turned against another tenant. The greataxe goes heavy in the hand. The pistol does not fire. Nothing breaks and nobody shouts. The piece simply will not do it, and from that moment it has a grudge, and the grudge is not against the other piece.",
+     "A tenant with a grudge is a very fine axe and nothing more. It gives none of its gifts, says nothing to anyone who can hear it, and waits. It is better at waiting than you are. There are ways to be forgiven, and the price goes by the size of the insult."
+    ],
+    "table": {
+     "caption": "What it takes to be forgiven",
+     "headers": [
+      "The insult",
+      "The amends"
+     ],
+     "rows": [
+      [
+       "You asked it to act against another, and took no for an answer",
+       "An apology, out loud, in front of the piece you meant to harm"
+      ],
+      [
+       "You tried to force it",
+       "An atonement, sworn before a priest, and one thing given up that you will miss"
+      ],
+      [
+       "You harmed another with your own hands",
+       "A geas. The tenant names the task, and it does not take the short view"
+      ],
+      [
+       "You ended one",
+       "Nobody has ever been told"
+      ]
+     ]
+    }
    },
    {
     "title": "Letting",
@@ -53712,13 +53746,15 @@
     "title": "Rumors",
     "paragraphs": [
      "“Last Dog, the seventh of the Watches, isn’t lost. It was tenanted the night it was finished, and it walked.” (an Aurelion journeyman)",
-     "“There’s a letting-smith alive. One. The Smiths’ Guild knows where and pays to keep it quiet.” (a Quiet Auction porter)"
+     "“There’s a letting-smith alive. One. The Smiths’ Guild knows where and pays to keep it quiet.” (a Quiet Auction porter)",
+     "“There’s an old sledgehammer that won’t break. Dropped off a cliff, left in a forge, run over by a siege cart. Not a scratch. It says excuse me first.” (a Bastion quarryman)",
+     "“If a smith’s arms are burned on the inside, don’t ask him what he broke. He’ll tell you it was the stove.” (an Aurelion journeyman)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk1hZGFtIFRhbGx5IGFuZCB0aGUgVGVudGggQWNjb3VudC4qKiBUaGUgSGFsbCBoYXMgbmV2ZXIgYnJvdWdodCBNYWRhbSBUYWxseSBvdXQgZm9yIHRoZSBUZW50aCBBY2NvdW50LiBNYWVyYSBkb2VzIG5vdCB3YW50IHRvIGxlYXJuIHdoZXRoZXIgdGhlIGJlYWRzIHdvdWxkIHN0b3AuIl19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKk1hZGFtIFRhbGx5IGFuZCB0aGUgVGVudGggQWNjb3VudC4qKiBUaGUgSGFsbCBoYXMgbmV2ZXIgYnJvdWdodCBNYWRhbSBUYWxseSBvdXQgZm9yIHRoZSBUZW50aCBBY2NvdW50LiBNYWVyYSBkb2VzIG5vdCB3YW50IHRvIGxlYXJuIHdoZXRoZXIgdGhlIGJlYWRzIHdvdWxkIHN0b3AuIiwgIioqQmVnIFBhcmRvbi4qKiBUaGVyZSBpcyBhbiBlbGV2ZW50aCB0ZW5hbnQgdGhlIEd1aWxkIGRvZXMgbm90IGNvdW50LiBJdCBsaXZlcyBpbiBhIHBsYWluIGlyb24gc2xlZGdlaGFtbWVyIHRoYXQgbm90aGluZyBoYXMgZXZlciBjaGlwcGVkLCBiZW50LCBvciBtZWx0ZWQsIGFuZCBpdCBoYXMgYmVhdXRpZnVsIG1hbm5lcnMuIEl0IHNheXMgKmJlZyBwYXJkb24qIGJlZm9yZSBldmVyeSBibG93LiBJdCBiZWFycyB0aGUgb3RoZXIgVW1tYXJpIG5vIGlsbCB3aWxsIGF0IGFsbC4gSXQgc2ltcGx5IGRvZXMgbm90IG1pbmQsIGFuZCBpdCBpcyB0aGUgb25seSBvbmUgb2YgdGhlbSB0aGF0IGRvZXNuJ3QuIEluIGEgcm9vbSB3aXRoIGl0LCBldmVyeSBvdGhlciB0ZW5hbnQgaXMgc3RpbGwgcGVyZmVjdGx5IGNvdXJ0ZW91cywgYW5kIG5vbmUgb2YgdGhlbSBzYXlzIGEgd29yZCBpdCBkb2Vzbid0IGhhdmUgdG8uIiwgIioqQnJlYWtpbmcgdGhlIGhvdXNlLCBhbmQgZW5kaW5nIHRoZSBndWVzdC4qKiBCcmVhayBhIHRlbmFudGVkIHBpZWNlIGFuZCB0aGUgdGVuYW50IGdvZXMgZnJlZS4gVG8gZW5kIHRoZSB0ZW5hbnQgaXRzZWxmIGlzIGFub3RoZXIgdGhpbmcsIGFuZCBCZWcgUGFyZG9uIGlzIHRoZSBvbmUgc3VyZSB3YXkga25vd24uIEFuIFVtbWFyIGRvZXMgbm90IGdvIHF1aWV0bHkuIFdoYXQgaXQgd2FzIGxlYXZlcyBieSB0aGUgbmVhcmVzdCBkb29yLCBhbmQgdGhlIG5lYXJlc3QgZG9vciBpcyB3aG9ldmVyIGlzIGhvbGRpbmcgdGhlIGhhbW1lci4iLCAiKipXaGF0IGl0IGNvc3RzLioqIEV2ZW4gYnJlYWtpbmcgdGhlIGhvdXNlIGNhbiBidXJuIGEgc21pdGgncyBhcm1zIGZvciBsaWZlLiBXaG9ldmVyIGVuZHMgYW4gVW1tYXIgdGFrZXMgMTBkMTAgZGFtYWdlIHRoYXQgbm90aGluZyByZWR1Y2VzLCBhbmQgY2FycmllcyBhIG1hcmsgdGhhdCBubyBvcmRpbmFyeSBoZWFsaW5nIHRvdWNoZXMuIENob29zZSBvbmUgb3IgaW52ZW50IGEgd29yc2Ugb25lOiBib3RoIGFybXMgYnVybmVkIHRvIHRoZSBzaG91bGRlciwgYW5kIG5vIGZpbmUgd29yayBldmVyIGFnYWluOyBhIGhhbmQgdGhhdCBnb2VzIGNvbGQgbmVhciBhbnl0aGluZyB3ZWxsIG1hZGU7IHRoZSBkZWFkIHRlbmFudCdzIG9uZSBwaHJhc2UsIGhlYXJkIGV2ZXJ5IG5pZ2h0IG9uIHRoZSBlZGdlIG9mIHNsZWVwLiBBbmQgZXZlcnkgVW1tYXIgaW4gdGhlIGlzbGFuZHMga25vd3MgdGhlIGZhY2UuIE5vbmUgd2lsbCBzZXJ2ZSB0aGF0IHBlcnNvbiBhZ2FpbiB1bnRpbCBhIGdlYXMgaGFzIGJlZW4gY2FycmllZCB0byBpdHMgZW5kLCBhbmQgdGhleSB3aWxsIGJlIHZlcnkgcG9saXRlIGFib3V0IGl0LiJdfQ=="
    }
   ],
   "related": [
@@ -54315,7 +54351,7 @@
      "“Thank you” admits a debt. Fae-wise islanders say “well done” instead, and some keep the habit at home.",
      "Vael Mournthorn is the only king among the four sovereigns.",
      "The fae count time differently. A fae who says “soon” may mean your grandchildren.",
-     "A fae hears the Ummari, the tenants of masterpieces, as plainly as it hears you. So do the kalashtar, the fae-touched, and anyone sworn to an Archfey."
+     "A fae hears the Ummari, the tenants of masterpieces, as plainly as it hears you. So do the kalashtar, elves and half-elves, the fae-touched, and anyone sworn to an Archfey."
     ]
    },
    {

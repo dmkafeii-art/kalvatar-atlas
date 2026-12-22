@@ -4887,7 +4887,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/17/paragraphs/0"
+     "ref": "tenants#/sections/18/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -4901,7 +4901,35 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/17/paragraphs/1"
+     "ref": "tenants#/sections/18/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s an old sledgehammer that won’t break. Dropped off a cliff, left in a forge, run over by a siege cart. Not a scratch. It says excuse me first.",
+      "es": "Hay un mazo viejo que no se rompe. Lo tiraron de un acantilado, lo dejaron en una fragua, le pasó encima un carro de asedio. Ni un rasguño. Pide permiso antes."
+     },
+     "teller": {
+      "en": "a Bastion quarryman",
+      "es": "un cantero de Bastión"
+     },
+     "entry": "tenants",
+     "category": "culture",
+     "ref": "tenants#/sections/18/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "If a smith’s arms are burned on the inside, don’t ask him what he broke. He’ll tell you it was the stove.",
+      "es": "Si un herrero tiene los brazos quemados por dentro, no le preguntes qué rompió. Te va a decir que fue la estufa."
+     },
+     "teller": {
+      "en": "an Aurelion journeyman",
+      "es": "un oficial de Aurelion"
+     },
+     "entry": "tenants",
+     "category": "culture",
+     "ref": "tenants#/sections/18/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -10290,7 +10318,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/15/list/0"
+     "ref": "tenants#/sections/16/list/0"
     },
     {
      "kind": "atlas",
@@ -10300,7 +10328,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/15/list/1"
+     "ref": "tenants#/sections/16/list/1"
     },
     {
      "kind": "atlas",
@@ -10310,7 +10338,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/15/list/2"
+     "ref": "tenants#/sections/16/list/2"
     },
     {
      "kind": "atlas",
@@ -10320,7 +10348,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/15/list/3"
+     "ref": "tenants#/sections/16/list/3"
     },
     {
      "kind": "atlas",
@@ -28106,7 +28134,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 635,
+   "rumors": 637,
    "hooks": 186
   },
   "northern-frontier": {

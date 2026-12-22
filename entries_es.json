@@ -42126,10 +42126,44 @@
     "list": [
      "**Los feéricos** los oyen a todos, y siempre los han oído.",
      "**Los kalashtar** los oyen desde la mañana después de la [[Apertura|Opening]]. Muchos se enteran al contestar una pregunta que nadie más oyó.",
+     "**Los elfos y los semielfos** también los oyen. Es oído de familia vieja, y no se pierde con la mezcla.",
      "**Los tocados por lo feérico,** nacidos cerca de un [[lugar delgado|thin place]], casi siempre crecen creyendo que todo el mundo puede.",
      "**Los jurados a un [[Archifeérico|Archfey]]** los oyen en cuanto se cierra el pacto. Sus patronos rara vez se acuerdan de mencionarlo.",
-     "**En la mesa,** eso quiere decir un feérico, un kalashtar, un Brujo con patrono archifeérico, o cualquiera con la dote Tocado por lo Feérico (*Fey Touched*). Oyen a cualquier inquilino en el mismo cuarto sin tirar. Que lo oigan no vuelve a un inquilino honesto, ni amable."
+     "**En la mesa,** eso quiere decir un feérico, un kalashtar, un elfo, un semielfo, un Brujo con patrono archifeérico, o cualquiera con la dote Tocado por lo Feérico (*Fey Touched*). Oyen a cualquier inquilino en el mismo cuarto sin tirar. Que lo oigan no vuelve a un inquilino honesto, ni amable."
     ]
+   },
+   {
+    "title": "Entre ellos",
+    "paragraphs": [
+     "Ningún ummar está peleado con otro. Buenos o malos, pon a dos en un cuarto y son corteses, hasta un poco formales, como primos que se ven en las bodas. Opiniones tienen, claro. [[Doña Cuenta|Madam Tally]] admite que [[Glotón|Glutton]] puede ser algo intenso. Lo dice como tú lo dirías de tu propia hermana, y sería un error darle la razón.",
+     "Por eso a un inquilino no se lo puede volver contra otro. El hacha se pone pesada en la mano. La pistola no dispara. Nada se rompe y nadie grita. La pieza simplemente no lo hace, y desde ese momento guarda un rencor, y el rencor no es contra la otra pieza.",
+     "Un inquilino con rencor es un hacha muy fina y nada más. No da ninguno de sus dones, no le dice nada a nadie que pueda oírlo, y espera. Espera mejor que tú. Hay maneras de que te perdone, y el precio va según el tamaño del insulto."
+    ],
+    "table": {
+     "caption": "Lo que cuesta el perdón",
+     "headers": [
+      "El insulto",
+      "La reparación"
+     ],
+     "rows": [
+      [
+       "Le pediste que actuara contra otro, y aceptaste el no",
+       "Una disculpa, en voz alta, delante de la pieza a la que querías hacerle daño"
+      ],
+      [
+       "Trataste de obligarlo",
+       "Una expiación (*atonement*), jurada ante un sacerdote, y renunciar a una cosa que vas a extrañar"
+      ],
+      [
+       "Dañaste a otro con tus propias manos",
+       "Un geas. El inquilino pone la tarea, y no piensa a corto plazo"
+      ],
+      [
+       "Acabaste con uno",
+       "A nadie se lo han dicho nunca"
+      ]
+     ]
+    }
    },
    {
     "title": "Dejar para alquilar",
@@ -42286,13 +42320,15 @@
     "title": "Rumores",
     "paragraphs": [
      "“El Último Perro, el séptimo de las Guardias, no está perdido. Se habitó la noche en que lo terminaron, y se fue caminando.” (un oficial de Aurelion)",
-     "“Hay un herrero de alquiler vivo. Uno. El Gremio de Herreros sabe dónde y paga para que no se sepa.” (un mozo de la Subasta Callada)"
+     "“Hay un herrero de alquiler vivo. Uno. El Gremio de Herreros sabe dónde y paga para que no se sepa.” (un mozo de la Subasta Callada)",
+     "“Hay un mazo viejo que no se rompe. Lo tiraron de un acantilado, lo dejaron en una fragua, le pasó encima un carro de asedio. Ni un rasguño. Pide permiso antes.” (un cantero de Bastión)",
+     "“Si un herrero tiene los brazos quemados por dentro, no le preguntes qué rompió. Te va a decir que fue la estufa.” (un oficial de Aurelion)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbRG/DsWEgQ3VlbnRhfE1hZGFtIFRhbGx5XV0geSBsYSBbW0TDqWNpbWEgQ3VlbnRhfFRlbnRoIEFjY291bnRdXS4qKiBMYSBDYXNhIG51bmNhIGhhIHNhY2FkbyBhIERvw7FhIFtbQ3VlbnRhfFRhbGx5XV0gcGFyYSBsYSBEw6ljaW1hIEN1ZW50YS4gTWFlcmEgbm8gcXVpZXJlIHNhYmVyIHNpIGxhcyBjdWVudGFzIHNlIGRldGVuZHLDrWFuLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKltbRG/DsWEgQ3VlbnRhfE1hZGFtIFRhbGx5XV0geSBsYSBbW0TDqWNpbWEgQ3VlbnRhfFRlbnRoIEFjY291bnRdXS4qKiBMYSBDYXNhIG51bmNhIGhhIHNhY2FkbyBhIERvw7FhIFtbQ3VlbnRhfFRhbGx5XV0gcGFyYSBsYSBEw6ljaW1hIEN1ZW50YS4gTWFlcmEgbm8gcXVpZXJlIHNhYmVyIHNpIGxhcyBjdWVudGFzIHNlIGRldGVuZHLDrWFuLiIsICIqKltbQ29uIFBlcm1pc298QmVnIFBhcmRvbl1dLioqIEhheSB1biB1bmTDqWNpbW8gaW5xdWlsaW5vIHF1ZSBlbCBHcmVtaW8gbm8gY3VlbnRhLiBWaXZlIGVuIHVuIG1hem8gZGUgaGllcnJvIHNpbiBhZG9ybm9zIHF1ZSBuYWRhIGhhIGxvZ3JhZG8gbWVsbGFyLCBkb2JsYXIgbmkgZnVuZGlyLCB5IHRpZW5lIHVub3MgbW9kYWxlcyBwcmVjaW9zb3MuIERpY2UgKmNvbiBwZXJtaXNvKiBhbnRlcyBkZSBjYWRhIGdvbHBlLiBObyBsZXMgdGllbmUgbmluZ3VuYSBtYWxhIHZvbHVudGFkIGEgbG9zIGRlbcOhcyB1bW1hcmkuIFNpbXBsZW1lbnRlIG5vIGxlIGltcG9ydGEsIHkgZXMgZWwgw7puaWNvIGRlIHRvZG9zIGFsIHF1ZSBubyBsZSBpbXBvcnRhLiBFbiB1biBjdWFydG8gY29uIMOpbCwgbG9zIGRlbcOhcyBpbnF1aWxpbm9zIHNpZ3VlbiBzaWVuZG8gcGVyZmVjdGFtZW50ZSBjb3J0ZXNlcywgeSBuaW5ndW5vIGRpY2UgdW5hIHBhbGFicmEgZGUgbcOhcy4iLCAiKipSb21wZXIgbGEgY2FzYSwgeSBhY2FiYXIgY29uIGVsIGh1w6lzcGVkLioqIFJvbXBlIHVuYSBwaWV6YSBoYWJpdGFkYSB5IGVsIGlucXVpbGlubyBxdWVkYSBsaWJyZS4gQWNhYmFyIGNvbiBlbCBpbnF1aWxpbm8gbWlzbW8gZXMgb3RyYSBjb3NhLCB5IENvbiBQZXJtaXNvIGVzIGxhIMO6bmljYSBtYW5lcmEgc2VndXJhIHF1ZSBzZSBjb25vY2UuIFVuIHVtbWFyIG5vIHNlIHZhIGNhbGxhZG8uIExvIHF1ZSBmdWUgc2FsZSBwb3IgbGEgcHVlcnRhIG3DoXMgY2VyY2FuYSwgeSBsYSBwdWVydGEgbcOhcyBjZXJjYW5hIGVzIHF1aWVuIHRpZW5lIGVsIG1hem8gZW4gbGFzIG1hbm9zLiIsICIqKkxvIHF1ZSBjdWVzdGEuKiogU29sbyByb21wZXIgbGEgY2FzYSB5YSBwdWVkZSBxdWVtYXJsZSBsb3MgYnJhem9zIGEgdW4gaGVycmVybyBkZSBwb3IgdmlkYS4gUXVpZW4gYWNhYmEgY29uIHVuIHVtbWFyIHJlY2liZSAxMGQxMCBkZSBkYcOxbyBxdWUgbmFkYSByZWR1Y2UsIHkgbGxldmEgdW5hIG1hcmNhIHF1ZSBuaW5ndW5hIGN1cmFjacOzbiBjb23Dum4gdG9jYS4gRXNjb2dlIHVuYSBvIGludmVudGEgdW5hIHBlb3I6IGxvcyBkb3MgYnJhem9zIHF1ZW1hZG9zIGhhc3RhIGVsIGhvbWJybywgeSBudW5jYSBtw6FzIHVuIHRyYWJham8gZmlubzsgdW5hIG1hbm8gcXVlIHNlIGVuZnLDrWEgY2VyY2EgZGUgY3VhbHF1aWVyIGNvc2EgYmllbiBoZWNoYTsgbGEgw7puaWNhIGZyYXNlIGRlbCBpbnF1aWxpbm8gbXVlcnRvLCBvw61kYSBjYWRhIG5vY2hlIGFsIGJvcmRlIGRlbCBzdWXDsW8uIFkgdG9kb3MgbG9zIHVtbWFyaSBkZSBsYXMgaXNsYXMgY29ub2NlbiBlc2EgY2FyYS4gTmluZ3VubyB2dWVsdmUgYSBzZXJ2aXJsZSBhIGVzYSBwZXJzb25hIGhhc3RhIHF1ZSBjdW1wbGEgdW4gZ2VhcyBkZSBwcmluY2lwaW8gYSBmaW4sIHkgc2UgbG8gdmFuIGEgZGVjaXIgY29uIG11Y2hhIGVkdWNhY2nDs24uIl19"
    }
   ],
   "title": "Inquilinos"
@@ -51446,7 +51482,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlBvciBxdcOpIHNvbG8gc2UgYWJyZW4gbG9zIGh1bWFub3MuKiogT25kcnkgVmFuZSBlcmEgaHVtYW5hLCBsYSBwcmltZXJhIG1vcnRhbCBxdWUgc2UganVyYW1lbnTDsyBhbGd1bmEgdmV6IGEgdW4gc2Fsw7NuIGZlw6lyaWNvLiBTdSBqdXJhbWVudG8gZXMgbG8gcXVlIG1hbnRpZW5lIGFiaWVydGEgbGEgcHVlcnRhIGRlIGxhIFtbRXJyYW5jaWF8Um9hbV1dIHBhcmEgbG9zIGRlIHN1IGVzcGVjaWUsIHkgcGFyYSBuaW5ndW5vcyBvdHJvcy4iLCAiKipMYSBFcnJhbmNpYSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgW1tGZcOpcmljb3xGYWV3aWxkXV0gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBbW0NvcnRlfENvdXJ0XV0gbG8gc2FiZSwgbmluZ8O6biBrYWxhc2h0YXIgbG8gc2FiZSwgeSDDqWwgbnVuY2EgbG8gaGEgbWVuY2lvbmFkby4iLCAiTG9zIFtbQXJydWxsb3N8THVsbHNdXSBzb24gZGUgTmF4aXRoZSwgeSBlbnRyYXJvbiBhIGxhIEVycmFuY2lhIGRlc3B1w6lzIGRlIHF1ZSBzdSBzZcOxb3IgbGEgZGVqw7MuIiwgIk5hZGllIGVsaWdlIGEgbG9zIGthbGFzaHRhciwgbmkgc2lxdWllcmEgbGFzIENvcnRlczogdW4gW1tsdWdhciBkZWxnYWRvfHRoaW4gcGxhY2VdXSwgdW5hIFtbTWFyZWEgUmV5fEtpbmcgVGlkZV1dLCBhbGd1aWVuIHF1ZSBkdWVybWUgY29uIGxhIHB1ZXJ0YSBhYmllcnRhLiBMYSBFcnJhbmNpYSBlcyBzdSBwcm9waWEgcmVhbGlkYWQsIG5pIGVsIEZlw6lyaWNvIG5pIGVsIG11bmRvIGRlc3BpZXJ0bywgeSB0b2NhIGEgbG9zIGRvcy4gTG9zIGZlw6lyaWNvcyBsYSBjcnV6YW4gY29uIGVsIGN1ZXJwbzsgdW4ga2FsYXNodGFyIGxhIGNydXphIHNvbG8gY29uIGxhIG1lbnRlLiBTdXMgY2FtaW5vcyBqdW50YW4gbHVnYXJlcyBxdWUgZW4gZWwgbXVuZG8gZGVzcGllcnRvIGVzdMOhbiBtdXkgbGVqb3MsIHkgc2kgdW4gY3VlcnBvIGRlc3BpZXJ0byBwdWVkZSByZWNvcnJlcmxvcyBlcyBsYSBjbGFzZSBkZSBwcmVndW50YSBwb3IgbGEgcXVlIHNpZ3VlbiBhIHVuIHNvw7FhZG9yLiBQZXJvIGxhcyBDb3J0ZXMgYXByZW5kaWVyb24gYSB1c2FybG9zLiBDYWRhIENvcnRlIGNvbm9jZSBhIHN1cyBzb8OxYWRvcmVzLCB5IGNhZGEgcG9jYXMgZ2VuZXJhY2lvbmVzIHVuYSBsZSBwaWRlIGEgdW4gc2/DsWFkb3IgYWxnbyBlbiBsYSBvcmlsbGEgbGVqYW5hLCB5IGVsIHNvw7FhZG9yIGxvIGhhY2UgZW4gZXN0YS4gRWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0gbm8gbmVjZXNpdGEgZWwgcGVybWlzbyBkZSBuaW5ndW5hIENvcnRlLiBVbiBzb8OxYWRvciBjdXlvcyBvam9zIG5vIHRvbWFuIG5pbmfDum4gY29sb3IgZXN0w6Egc2/DsWFuZG8gbG9zIHN1ZcOxb3MgZGUgw6lsLCB5IG5vIGxvIHNhYmUuIiwgIioqTG9zIGRlIG9qb3MgZXNwZWpvLioqIE1pcmEgZGUgY2VyY2EgYSB1biBzb8OxYWRvciBjdXlvcyBvam9zIG51bmNhIHRvbWFyb24gY29sb3IgeSB2ZXLDoXMgcXVlIG5vIGVzdMOhbiB2YWPDrW9zLiBTb24gZXNwZWpvcy4gQWjDrSBlc3TDoSBsYSBsw6FtcGFyYSwgeSBsYSBwdWVydGEgYSB0dSBlc3BhbGRhLCB5IHTDuiwgbXV5IHBlcXVlw7FvLCBpbmNsaW7DoW5kb3RlIHBhcmEgdmVyIG1lam9yLiBTb24gbG9zIHNvw7FhZG9yZXMgZGVsIFtbRGVzYXRhZG98VW5ib3VuZF1dLiBTZSBhYnJlbiBlbiBlbCBwYcOtcyBzaW4gZXN0YWNpw7NuLiDDiWwgZW50cmVnw7Mgc3UgcmVpbm8sIHN1IGNvcm9uYSB5IHN1IG5vbWJyZSwgeSBubyBsZSBxdWVkYSBuYWRhIHByb3BpbyBxdWUgbW9zdHJhcmxlIGEgbmFkaWUsIHkgYSBsb3Mgb2pvcyBkZSBlbGxvcyB0YW1wb2NvLiBVbiBmZcOpcmljbyBxdWUgc2UgZW5jdWVudHJhIHN1IHByb3BpYSBjYXJhIGFow60gY2FzaSBzaWVtcHJlIHNlIGFjdWVyZGEgZGUgcXVlIGxvIGVzcGVyYW4gZW4gb3RyYSBwYXJ0ZS4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogWyIqKlBvciBxdcOpIHNvbG8gc2UgYWJyZW4gbG9zIGh1bWFub3MuKiogT25kcnkgVmFuZSBlcmEgaHVtYW5hLCBsYSBwcmltZXJhIG1vcnRhbCBxdWUgc2UganVyYW1lbnTDsyBhbGd1bmEgdmV6IGEgdW4gc2Fsw7NuIGZlw6lyaWNvLiBTdSBqdXJhbWVudG8gZXMgbG8gcXVlIG1hbnRpZW5lIGFiaWVydGEgbGEgcHVlcnRhIGRlIGxhIFtbRXJyYW5jaWF8Um9hbV1dIHBhcmEgbG9zIGRlIHN1IGVzcGVjaWUsIHkgcGFyYSBuaW5ndW5vcyBvdHJvcy4iLCAiKipMYSBFcnJhbmNpYSBlcyBzdXlhLioqIFN1IHJlaW5vIHNlIHNvbHTDsyBkZWwgW1tGZcOpcmljb3xGYWV3aWxkXV0gY3VhbmRvIMOpbCBsbyBhYmFuZG9uw7MsIHkgbmFkaWUgdG9tw7MgbnVuY2EgcG9zZXNpw7NuIGRlIMOpbC4gRWwgdMOtdHVsbyBzaWd1ZSBzaWVuZG8gdsOhbGlkby4gTmluZ3VuYSBbW0NvcnRlfENvdXJ0XV0gbG8gc2FiZSwgbmluZ8O6biBrYWxhc2h0YXIgbG8gc2FiZSwgeSDDqWwgbnVuY2EgbG8gaGEgbWVuY2lvbmFkby4iLCAiTG9zIFtbQXJydWxsb3N8THVsbHNdXSBzb24gZGUgTmF4aXRoZSwgeSBlbnRyYXJvbiBhIGxhIEVycmFuY2lhIGRlc3B1w6lzIGRlIHF1ZSBzdSBzZcOxb3IgbGEgZGVqw7MuIiwgIk5hZGllIGVsaWdlIGEgbG9zIGthbGFzaHRhciwgbmkgc2lxdWllcmEgbGFzIENvcnRlczogdW4gW1tsdWdhciBkZWxnYWRvfHRoaW4gcGxhY2VdXSwgdW5hIFtbTWFyZWEgUmV5fEtpbmcgVGlkZV1dLCBhbGd1aWVuIHF1ZSBkdWVybWUgY29uIGxhIHB1ZXJ0YSBhYmllcnRhLiBMYSBFcnJhbmNpYSBlcyBzdSBwcm9waWEgcmVhbGlkYWQsIG5pIGVsIEZlw6lyaWNvIG5pIGVsIG11bmRvIGRlc3BpZXJ0bywgeSB0b2NhIGEgbG9zIGRvcy4gTG9zIGZlw6lyaWNvcyBsYSBjcnV6YW4gY29uIGVsIGN1ZXJwbzsgdW4ga2FsYXNodGFyIGxhIGNydXphIHNvbG8gY29uIGxhIG1lbnRlLiBTdXMgY2FtaW5vcyBqdW50YW4gbHVnYXJlcyBxdWUgZW4gZWwgbXVuZG8gZGVzcGllcnRvIGVzdMOhbiBtdXkgbGVqb3MsIHkgc2kgdW4gY3VlcnBvIGRlc3BpZXJ0byBwdWVkZSByZWNvcnJlcmxvcyBlcyBsYSBjbGFzZSBkZSBwcmVndW50YSBwb3IgbGEgcXVlIHNpZ3VlbiBhIHVuIHNvw7FhZG9yLiBQZXJvIGxhcyBDb3J0ZXMgYXByZW5kaWVyb24gYSB1c2FybG9zLiBDYWRhIENvcnRlIGNvbm9jZSBhIHN1cyBzb8OxYWRvcmVzLCB5IGNhZGEgcG9jYXMgZ2VuZXJhY2lvbmVzIHVuYSBsZSBwaWRlIGEgdW4gc2/DsWFkb3IgYWxnbyBlbiBsYSBvcmlsbGEgbGVqYW5hLCB5IGVsIHNvw7FhZG9yIGxvIGhhY2UgZW4gZXN0YS4gRWwgW1tEZXNhdGFkb3xVbmJvdW5kXV0gbm8gbmVjZXNpdGEgZWwgcGVybWlzbyBkZSBuaW5ndW5hIENvcnRlLiBVbiBzb8OxYWRvciBjdXlvcyBvam9zIG5vIHRvbWFuIG5pbmfDum4gY29sb3IgZXN0w6Egc2/DsWFuZG8gbG9zIHN1ZcOxb3MgZGUgw6lsLCB5IG5vIGxvIHNhYmUuIiwgIioqTG9zIGRlIG9qb3MgZXNwZWpvLioqIE1pcmEgZGUgY2VyY2EgYSB1biBzb8OxYWRvciBjdXlvcyBvam9zIG51bmNhIHRvbWFyb24gY29sb3IgeSB2ZXLDoXMgcXVlIG5vIGVzdMOhbiB2YWPDrW9zLiBTb24gZXNwZWpvcy4gQWjDrSBlc3TDoSBsYSBsw6FtcGFyYSwgeSBsYSBwdWVydGEgYSB0dSBlc3BhbGRhLCB5IHTDuiwgbXV5IHBlcXVlw7FvLCBpbmNsaW7DoW5kb3RlIHBhcmEgdmVyIG1lam9yLiBTb24gbG9zIHNvw7FhZG9yZXMgZGVsIFtbRGVzYXRhZG98VW5ib3VuZF1dLiBTZSBhYnJlbiBlbiBlbCBwYcOtcyBzaW4gZXN0YWNpw7NuLiDDiWwgZW50cmVnw7Mgc3UgcmVpbm8sIHN1IGNvcm9uYSB5IHN1IG5vbWJyZSwgeSBubyBsZSBxdWVkYSBuYWRhIHByb3BpbyBxdWUgbW9zdHJhcmxlIGEgbmFkaWUsIHkgYSBsb3Mgb2pvcyBkZSBlbGxvcyB0YW1wb2NvLiBVbiBmZcOpcmljbyBxdWUgc2UgZW5jdWVudHJhIHN1IHByb3BpYSBjYXJhIGFow60gY2FzaSBzaWVtcHJlIHNlIGFjdWVyZGEgZGUgcXVlIGxvIGVzcGVyYW4gZW4gb3RyYSBwYXJ0ZS4gRW4gbGEgbWVzYSwgdW4ga2FsYXNodGFyIGRlIG9qb3MgZXNwZWpvIG5vIHBlcnRlbmVjZSBhIG5pbmd1bmEgZXN0YWNpw7NuLiBDYWRhIHZleiBxdWUgdGVybWluYSB1biBEZXNjYW5zbyBMYXJnbywgZWxpZ2UgZGUgY3XDoWwgdG9tYSBlbCB0cnVjbyB5IGxvcyBjb25qdXJvcyBlc2UgZMOtYS4gRGVqYSBxdWUgZWwganVnYWRvciBsbyBkZXNjdWJyYSBhbnRlcyBkZSBkZWNpcmxlIHBvciBxdcOpLiJdfQ=="
    }
   ],
   "title": "Los Kalashtar"
@@ -51714,7 +51750,7 @@
      "“Gracias” admite una deuda. Los isleños que saben de feéricos dicen “bien hecho” en cambio, y algunos conservan la costumbre en casa.",
      "Vael Espinaluto es el único rey entre los cuatro soberanos.",
      "Los feéricos cuentan el tiempo de otra manera. Un feérico que dice “pronto” puede estar hablando de tus nietos.",
-     "Un feérico oye a los ummari, los [[inquilinos|tenants]] de las obras maestras, tan claro como te oye a ti. También los kalashtar, los tocados por lo feérico y cualquiera que le haya jurado a un Archifeérico."
+     "Un feérico oye a los ummari, los [[inquilinos|tenants]] de las obras maestras, tan claro como te oye a ti. También los kalashtar, los elfos y semielfos, los tocados por lo feérico y cualquiera que le haya jurado a un Archifeérico."
     ]
    },
    {
