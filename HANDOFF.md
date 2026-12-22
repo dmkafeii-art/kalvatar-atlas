@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: several small acts in one roleplay message (`flare/solo-spoken-sequence`)
+
+- Cause: `routinePlan` read "I say goodbye to one person and go back to the table with another" as a list of orders. A goodbye to a hired companion had no matching offer and "the table" is not a district, so the whole turn was refused with a program message.
+- Now only plans that spend, take, sleep, change or work are all or nothing. Goodbyes, crossing the room and turning to someone are told as a scene.
+- New `isStaging` (furniture of the room is not travel) and `resolveRejoined` (the conversation passes to the person returned to). A goodbye in passing does not end a guide's work; said on its own, it still does.
+- Refused plans are now told in the story, with no step numbers or program words.
+- `solo/tests/server-scene-sequence-check.mjs`, EN/ES. No migration, model, budget, interface or canon change.
+- Open: a fee agreed for later (an appraiser paid out of a sale) is never recorded or deducted; "I take a sip" with no owned drink is still answered as a failed consumption.
+
 ## 22 Dec — Flare: inventory in the solo RPG (`flare/solo-inventory-ux`)
 
 - #193 is merged and live. Kafeii asked Flare to carry on with the solo RPG while Nova is out of resources.
