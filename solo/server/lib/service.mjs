@@ -653,7 +653,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const localObjective=save.state.status==='active'&&action.type==='free'&&Boolean(objectiveCommand(action.text));
     const localAppraisal=!plan&&engine.isLocalAppraisal?.(save.state,action);
     const localCatalog=await catalogFor(save.state.location.placeId);
-    const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action)||engine.isLocalMarket?.(save.state,action,localCatalog));
+    const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action)||engine.isLocalMarket?.(save.state,action,localCatalog)||engine.isLocalDeal?.(save.state,action,localCatalog));
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null, turnNarrator=narrator;
     if (narrator.live && !localOnly) {

@@ -42,16 +42,18 @@ const COINS = { bit: 1, bits: 1, ola: 1, olas: 1, tide: 10, tides: 10, marea: 10
 const NUMBERS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, quince: 15, veinte: 20, treinta: 30, cuarenta: 40, cincuenta: 50, cien: 100 };
 const AMOUNT = new RegExp(`(?<![\\p{L}\\p{N}.,])(\\d{1,7}|${Object.keys(NUMBERS).join('|')})\\s+(${Object.keys(COINS).sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}])`, 'gu');
 // Every separate coin amount in a text, in Bits. "1 Anchor and 2 Tides" is one amount of 120.
-export function coinAmounts(text) {
+export const coinAmounts = text => coinSpans(text).map(a => a.bits);
+// The same amounts with where they stand, so a caller can tell a tip from a price.
+export function coinSpans(text) {
   const t = fold(text), out = [];
   let last = null;
   for (const m of t.matchAll(AMOUNT)) {
     const n = /^\d/.test(m[1]) ? Number(m[1]) : NUMBERS[m[1]], bits = n * COINS[m[2]];
     if (!Number.isSafeInteger(bits) || bits <= 0) continue;
     if (last && /^\s*(?:,|and|y|con|plus|mas)?\s*$/u.test(t.slice(last.end, m.index)) && COINS[m[2]] < last.unit) { last.bits += bits; last.unit = COINS[m[2]]; last.end = m.index + m[0].length; continue; }
-    out.push(last = { bits, unit: COINS[m[2]], end: m.index + m[0].length });
+    out.push(last = { bits, unit: COINS[m[2]], start: m.index, end: m.index + m[0].length });
   }
-  return out.map(a => a.bits);
+  return out;
 }
 
 // Unlike coinAmounts (which scans prose), a payment amount must be entirely
