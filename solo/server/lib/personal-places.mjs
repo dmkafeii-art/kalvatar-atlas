@@ -72,5 +72,68 @@ export function directPersonalPlace(text,state,offered){
    if(t==='go to '+name+' with '+nn||t==='voy a '+name+' con '+nn)return action(p,'enter',n.id)||action(p,'invite',n.id);
   }
  }
+ return widePersonalPlace(t,state,here,generic,action);
+}
+
+// Everyday phrasing for the same three acts (enter, invite, leave), EN and ES. Each form names one place,
+// or the single home here, and at most one known person; anything else stays with the interpreter.
+const GO_EN='(?:go|head|walk|get|run|hurry|come|return|make (?:my|our) way)(?: back)?';
+const GO_ES='(?:voy|vamos|vuelvo|volvemos|regreso|regresamos|camino|caminamos|me voy|nos vamos|me dirijo|nos dirigimos)';
+const IN_ES='(?:entro|entramos|me meto|nos metemos|paso|pasamos)';
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function personNames(state,n){
+ const full=[...new Set([fold(n.name.en),fold(n.name.es)])],firsts=full.map(f=>f.split(/\s+/u)[0]).filter(f=>f.length>=3);
+ // A first name is trusted only when no other known person shares it.
+ const shared=f=>Object.values(state.npcs).some(o=>o.id!==n.id&&o.met&&[o.name.en,o.name.es].some(x=>fold(x).split(/\s+/u)[0]===f));
+ return [...new Set([...full,...firsts.filter(f=>!shared(f))])].sort((a,b)=>b.length-a.length);
+}
+function widePersonalPlace(t0,state,here,generic,action){
+ const inside=activePersonalPlace(state),companions=new Set(state.party?.companions||[]);
+ const people=Object.values(state.npcs).filter(n=>n.met&&n.name);
+ const companionNames=people.filter(n=>companions.has(n.id)).flatMap(n=>personNames(state,n));
+ // "We" and "Dante and I" are the player plus their own party; nobody else is implied.
+ let t=t0.replace(/^(?:we |let'?s |nosotros |nosotras )/u,'');
+ for(const n of companionNames)for(const lead of [n+' and i ',n+' y yo ','i and '+n+' ','yo y '+n+' '])if(t.startsWith(lead))t=t.slice(lead.length);
+ for(const n of companionNames)for(const tail of [' with '+n,' con '+n])if(t.endsWith(tail))t=t.slice(0,-tail.length);
+ t=t.replace(/\s+(?:together|juntos|juntas)$/u,'').trim();
+ const named=here.map(p=>({p,name:fold(p.name),bare:fold(p.name).replace(/^(?:the|my|our|la|el|mi|nuestra|nuestro)\s+/u,'')}));
+ const homeWord='(?:(?:my|our|the) (?:home|house|place)|home)',casaWord='(?:(?:mi|nuestra|la) )?casa';
+ const placeByText=x=>{const hit=named.filter(({name,bare})=>x===name||x===bare||x==='the '+bare||x==='la '+bare||x==='el '+bare);return hit.length===1?hit[0].p:null;};
+ const sameSite=p=>p&&p.siteId===state.location.siteId;
+ if(inside){
+  const leaveTarget=x=>!x||new RegExp('^(?:home|the house|my house|my home|our home|casa|la casa|mi casa)$','u').test(x)||placeByText(x)===inside;
+  let m=t.match(/^(?:leave|exit)(?: (.+))?$/u)||t.match(/^(?:step|go|head|walk|get) (?:back )?(?:out|outside)(?: of (.+))?$/u);
+  if(m&&leaveTarget(m[1]))return action(inside,'leave');
+  m=t.match(/^(?:salgo|salimos)(?: de (.+)| a la calle| afuera| fuera)?$/u)||t.match(/^(?:me voy|nos vamos) de (.+)$/u);
+  if(m&&leaveTarget(m[1]))return action(inside,'leave');
+  return null;
+ }
+ // Without a party, "we" brings someone along: an invitation for the interpreter, not a solo entry.
+ const plural=/^(?:we |let'?s |nosotros |nosotras |vamos|volvemos|regresamos|caminamos|nos vamos|nos dirigimos|nos metemos|entramos|pasamos)\b/u.test(t0);
+ if(plural&&!companionNames.length)return null;
+ // Inviting a known person who is here (never a companion: they come along anyway).
+ for(const n of people.filter(n=>!companions.has(n.id))){
+  for(const nn of personNames(state,n)){
+   const who=esc(nn);
+   const target=x=>!x?generic:new RegExp('^(?:to |into |over to )?'+homeWord+'$','u').test(x)||/^(?:inside|in|over)$/u.test(x)?generic:placeByText(x.replace(/^(?:to|into) /u,''));
+   let m=t.match(new RegExp('^invite '+who+'(?: (.+))?$','u'));
+   if(m){const p=target(m[1]);if(p)return action(p,'invite',n.id);}
+   m=t.match(new RegExp('^ask '+who+' to come (.+?)(?: with me)?$','u'));
+   if(m){const p=/^(?:home|inside|in|over)$/u.test(m[1])?generic:target(m[1]);if(p)return action(p,'invite',n.id);}
+   m=t.match(new RegExp('^'+GO_EN+' (?:back )?home with '+who+'$','u'))||t.match(new RegExp('^take '+who+' home$','u'))||t.match(new RegExp('^'+who+' and i '+GO_EN+' home$','u'));
+   if(m&&generic)return action(generic,'enter',n.id)||action(generic,'invite',n.id);
+   m=t.match(new RegExp('^invito a '+who+' a (.+)$','u'));
+   if(m){const x=m[1],p=new RegExp('^'+casaWord+'$','u').test(x)||/^(?:pasar|entrar)$/u.test(x)?generic:placeByText(x);if(p)return action(p,'invite',n.id);}
+   m=t.match(new RegExp('^le (?:pido|digo) a '+who+' que (?:venga|entre|pase)(?: a (.+?)| adentro)?(?: conmigo)?$','u'));
+   if(m){const p=!m[1]||new RegExp('^'+casaWord+'$','u').test(m[1])?generic:placeByText(m[1]);if(p)return action(p,'invite',n.id);}
+   m=t.match(new RegExp('^(?:'+GO_ES+' (?:a|para) '+casaWord+' con '+who+'|me llevo a '+who+' a '+casaWord+'|'+who+' y yo '+GO_ES+' a '+casaWord+')$','u'));
+   if(m&&generic)return action(generic,'enter',n.id)||action(generic,'invite',n.id);
+  }
+ }
+ // Going in, alone or with one's own party.
+ if(generic&&(new RegExp('^(?:(?:'+GO_EN+' )?(?:back )?home|'+GO_EN+' (?:back )?to '+homeWord+')$','u').test(t)||new RegExp('^(?:(?:'+GO_ES+' )?(?:de vuelta )?a casa|'+GO_ES+' (?:a|para|pa) '+casaWord+'|'+IN_ES+' (?:a|en) '+casaWord+')$','u').test(t)))return action(generic,'enter');
+ if(generic&&sameSite(generic)&&/^(?:(?:go|head|step|walk|get) )?(?:inside|in|indoors)$|^(?:entro|entramos|paso|pasamos)(?: adentro| dentro)?$/u.test(t))return action(generic,'enter');
+ let m=t.match(new RegExp('^(?:'+GO_EN+' (?:to|into|inside)|go in(?:side)?|enter) (.+)$','u'))||t.match(new RegExp('^(?:'+GO_ES+'|'+IN_ES+') (?:a|al|en) (.+)$','u'));
+ if(m){const p=placeByText(m[1]);if(p)return action(p,'enter');}
  return null;
 }

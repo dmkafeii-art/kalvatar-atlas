@@ -17,7 +17,7 @@ import { applyInventoryCorrection, customInventoryContext, correctionRequest, dr
 // proposes is dropped and recorded.
 import { advanceDirector, expireDirector, resolveDirector, directorActions, directorView, matchDirectorAction, directorChanges } from './world-director.mjs';
 import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, firstImpression, isScheduledRosterNpc } from './living-world.mjs';
-import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
+import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
@@ -1372,9 +1372,10 @@ export function createEngine({ world, scenarios = [] }) {
     const pronoun=/\b(?:take|bring|lead|guide|escort|walk|accompany) (?:him|her|them)\b|\b(?:la|lo|le|los|las) (?:llevo|guio|acompano|traigo|subo|invito)\b/u.test(text);
     const leading=named.length>0&&/\b(?:take|bring|lead|guide|escort|walk|accompany|with|llevo|guio|acompano|traigo|escolto|subo|con)\b/u.test(text);
     if(!plural&&!pronoun&&!leading)return null;
-    if(named.length>1)return {target:null};
+    const ids=named.map(n=>n.id);
+    if(named.length>1)return {target:null,named:ids,pronoun};
     const focus=npcsHere(state).some(n=>n.id===state.history.focus)?state.history.focus:null;
-    return {target:named[0]?.id||focus};
+    return {target:named[0]?.id||focus,named:ids,pronoun};
   }
 
   // Somebody the player calls by name: found in the saved cast, or in the confirmed journal when an earlier
@@ -2285,7 +2286,24 @@ export function createEngine({ world, scenarios = [] }) {
   }
   // One plain everyday step (walk to a district of this town, talk to someone here by name, wait, look
   // around, leave the room) needs no interpretation call: the engine already knows which offer it is.
+  // "We go to the Old Quarter", "Dante y yo vamos al Barrio Viejo": the player and their own party only.
+  // Spoken for the party, the step is the same as the player's; nobody outside the party is implied.
+  function companionVoice(state,text){
+    const party=(state.party?.companions||[]).map(id=>state.npcs[id]).filter(Boolean);
+    if(!party.length)return text;
+    const names=party.flatMap(n=>[...new Set([n.name.en,n.name.es].map(folded).flatMap(f=>[f,f.split(/\s+/u)[0]]))]).filter(f=>f.length>=3).sort((a,b)=>b.length-a.length);
+    let t=folded(text).replace(/[.!]+$/u,'').trim(),changed=false;
+    const lead=t.match(/^(?:we |let'?s |nosotros |nosotras )/u);if(lead){t=t.slice(lead[0].length);changed=true;}
+    for(const n of names)for(const l of [n+' and i ',n+' y yo ','i and '+n+' ','yo y '+n+' '])if(t.startsWith(l)){t=t.slice(l.length);changed=true;}
+    for(const n of names)for(const tail of [' with '+n,' con '+n])if(t.endsWith(tail)){t=t.slice(0,-tail.length);changed=true;}
+    if(/\s(?:together|juntos|juntas)$/u.test(t)){t=t.replace(/\s(?:together|juntos|juntas)$/u,'');changed=true;}
+    const plural={'vamos':'voy','nos vamos':'me voy','caminamos':'camino','regresamos':'regreso','volvemos':'vuelvo','salimos':'salgo','esperamos':'espero','miramos':'miro','nos dirigimos':'voy'};
+    const verb=t.match(/^(nos vamos|nos dirigimos|vamos|caminamos|regresamos|volvemos|salimos|esperamos|miramos)\b/u);
+    if(verb){t=plural[verb[1]]+t.slice(verb[1].length);changed=true;}
+    return changed?t:text;
+  }
   function singleRoutine(state,offered,text){
+    text=companionVoice(state,text);
     const clauses=routineClauses(text).filter(c=>!routineFlavor(c));
     if(clauses.length!==1||/["“”«»]/u.test(text)||notAnAct(text))return null;
     const family=routineFamily(clauses[0]);
@@ -2616,6 +2634,7 @@ export function createEngine({ world, scenarios = [] }) {
         const consumptionIntent=!ctx.input.outOfCharacter.length&&!/["“”«»?¿]/u.test(consumptionText)&&routineFamily(consumptionText)==='consume'&&!unsafeRoutine(consumptionText)&&!/\b(?:sorb(?:o|os|ito)|trag(?:o|os|uito)|bocad(?:o|os|ito)|mordis(?:co|cos)|sips?|gulps?|swigs?|bites?|nibbles?|mouthfuls?)\b/u.test(folded(consumptionText));
         const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'You look for it among your things and it is not there. Name something you carry, or order it where food is served.',es:'Lo buscas entre tus cosas y no está. Nombra algo que lleves encima o pídelo donde sirvan comida.'},effects:[]}}):null;
         const homeAction=!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null;
+        const shiftWait=!homeAction&&!ctx.input.outOfCharacter.length?directRoutineWait(ctx.input.inCharacter,state,offered):null;
         const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
         const appraiserRequest=!ctx.input.outOfCharacter.length&&krystaInquiry(state.history,ctx.input.inCharacter)&&ctx.inquiryLead==='look:krysta-appraiser'?offered.find(a=>a.available&&a.id===ctx.inquiryLead):null;
         if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
@@ -2628,7 +2647,7 @@ export function createEngine({ world, scenarios = [] }) {
         }else if(requestedRest){
           selected=offered.find(a=>a.id===requestedRest&&a.available)||{id:'look:room-rest-unavailable',kind:'look',minutes:0,label:{en:'Check your room reservation',es:'Comprueba tu reserva'},outcome:{text:{en:'Your remaining paid room time is too short for that rest. You have not slept, paid, or advanced time.',es:'El tiempo que te queda de cuarto pagado no alcanza para ese descanso. No has dormido, pagado ni avanzado el tiempo.'},effects:[]}};
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-paid-room-rest'};
-        }else if(homeAction){selected=homeAction;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-personal-place'};}else if(sequence){
+        }else if(homeAction){selected=homeAction;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-personal-place'};}else if(shiftWait){selected=shiftWait;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-routine-wait'};}else if(sequence){
           selected=sequence;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-sequence'};
         }else if(consume){
@@ -2762,7 +2781,9 @@ export function createEngine({ world, scenarios = [] }) {
     // person answers here and nobody leaves. Companions move with the player as before.
     if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&['move','travel'].includes(selected?.kind)){
       const company=companyIntent(state,ctx),t=company?.target,companion=t&&state.party.companions.includes(t);
-      if(t&&!companion&&!selected.sceneRoute){
+      // With a party, "we" is the party: only a named outsider or "take her" makes it an invitation.
+      const partyWalk=state.party.companions.length>0&&!company?.pronoun&&!(company?.named||[]).some(id=>!state.party.companions.includes(id));
+      if(t&&!companion&&!partyWalk&&!selected.sceneRoute){
         record.rejected.push({stage:'interpret',why:'left with '+t+' without agreement'});
         selected=offered.find(a=>a.available&&a.kind==='talk'&&a.npc===t)||null;narratorCheck=null;
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'walk-company'};
