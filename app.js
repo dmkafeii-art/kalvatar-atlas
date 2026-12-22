@@ -500,7 +500,11 @@ function articleSectionTitle(title){
 function renderArticleSection(s,i,current,art=''){
  if(s.title==='Rumors'||s.title==='Rumores')return Pack2.rumorSection(s,i,current);
  linkScope=new Set();
- let body=(s.paragraphs||[]).map(p=>'<p>'+linkify(p,current)+'</p>').join('');
+ let body=s.boons&&window.KalvatarBoons?'':(s.paragraphs||[]).map(p=>'<p>'+linkify(p,current)+'</p>').join('');
+ if(s.boons&&window.KalvatarBoons){
+  body=KalvatarBoons.section(s,x=>linkify(x,current));linkScope=null;
+  return '<section id="article-section-'+i+'"><h2>'+esc(s.title)+'</h2>'+art+body+'</section>';
+ }
  if(s.list?.length)body+='<ul>'+s.list.map(p=>'<li>'+linkify(p,current)+'</li>').join('')+'</ul>';
  if(s.table){
   const t=s.table;
@@ -1341,7 +1345,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=172'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=173'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  let tableTwelve=null;
  if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{

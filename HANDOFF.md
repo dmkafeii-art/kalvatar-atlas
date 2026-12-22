@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-22, Flare: cards for what a people gives you
+
+- At Kafeii's request, What the season gives in `kalashtar` is drawn as cards: shared traits with a line icon, and four night cards with the dreamer's eyes in the season's color. The season cards also replace the table on `#adventurers/traits/kalashtar`.
+- New `boons.js` and `boons.css`, tokens only, paper and lantern, reduced motion respected. Data-driven: add `"boons": {"icons": [...], "tones": [...]}` to a section that has paragraphs, list and table, or `"tones"` to a traits table. The text stays in the usual fields, so search and Spanish work as before. **Nova:** yours to restyle.
+- Versions: `entries.json` v173, `pack2` 176 / v184, `app.js` v315, `adventurers.json` v39 / js v67.
+
 ## 2026-12-21, Flare: kalashtar sleep at will
 
 - Canon from Kafeii: a kalashtar can fall asleep at will, and lives with the chance of becoming a Grey. Added to The touch and What the season gives in `kalashtar`, and to the traits in `adventurers.json`, EN and ES.

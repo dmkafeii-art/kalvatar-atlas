@@ -1,0 +1,30 @@
+/* Cards for what a people gives you (boons.js). Uses the Atlas tokens, so paper and lantern both work. */
+.boons{margin:24px 0 8px}
+.article-prose .boon-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 28px}
+.article-prose .boon-card{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;margin:0;padding:16px 0;border-top:1px solid var(--line)}
+.article-prose .boon-card::before{content:none}
+.boon-icon{width:34px;height:34px;margin-top:2px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.article-prose .boon-card h3{margin:0 0 3px;font:600 20px/1.25 var(--serif);color:var(--ink);letter-spacing:0;text-transform:none}
+.article-prose .boon-card p{margin:0;font:16px/1.55 var(--serif);color:var(--ink)}
+.article-prose .boon-heading{display:flex;align-items:center;gap:16px;margin:30px 0 16px;font:600 22px/1.25 var(--serif);color:var(--ink);letter-spacing:0;text-transform:none;text-align:center}
+.boon-heading::before,.boon-heading::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.55}
+.boon-seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:0 0 18px}
+.boon-season{--eye:#8fdc8a;--night:#12301f;padding:24px 22px 14px;border-radius:5px;text-align:center;color:#f3ead2;background:radial-gradient(ellipse 75% 95px at 50% 42px,color-mix(in srgb,var(--eye) 24%,transparent),transparent),linear-gradient(#0a1518,var(--night));border:1px solid color-mix(in srgb,var(--eye) 38%,#0a1518)}
+.boon-season[data-tone=crown]{--eye:#f6c652;--night:#35270c}
+.boon-season[data-tone=harvest]{--eye:#f0705a;--night:#361712}
+.boon-season[data-tone=silence]{--eye:#e6f3fb;--night:#1b2c3a}
+.boon-eyes{display:block;width:150px;height:auto;margin:0 auto 14px;overflow:visible;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--eye) 70%,transparent))}
+.boon-lid{fill:color-mix(in srgb,var(--eye) 16%,#081012);stroke:var(--eye);stroke-width:1.2}
+.boon-iris{fill:var(--eye)}.boon-pupil{fill:#081012}.boon-spark{fill:#fff}
+.article-prose .boon-season h3,.adventurers .boon-season h4{margin:0;font:600 25px/1.2 var(--serif);color:#fbf3dd;letter-spacing:0;text-transform:none}
+.article-prose .boon-season .boon-when,.adventurers .boon-season .boon-when{margin:3px 0 14px;font:italic 16px/1.4 var(--serif);color:var(--eye)!important}
+.boon-season dl{margin:0;text-align:left}
+.boon-season dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--eye) 24%,transparent)}
+.boon-season dt{font:14px/1.4 var(--serif);color:#c9c8b4;white-space:nowrap}
+.boon-season dd{margin:0;font:600 17px/1.3 var(--serif);color:#fbf3dd;text-align:right}
+.article-prose .boon-note{margin:0;padding:14px 0 0;border-top:1px solid var(--line);font:italic 16px/1.6 var(--serif);color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+ .boon-season:hover .boon-eyes{animation:boon-blink .42s ease-in-out}
+ @keyframes boon-blink{50%{transform:scaleY(.06)}}
+}
+@media print{.boon-season{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}

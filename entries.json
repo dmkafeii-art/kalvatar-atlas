@@ -50243,6 +50243,22 @@
        "*Invisibility*"
       ]
      ]
+    },
+    "boons": {
+     "icons": [
+      "eye",
+      "voice",
+      "guard",
+      "hours",
+      "sleep",
+      "draft"
+     ],
+     "tones": [
+      "bloom",
+      "crown",
+      "harvest",
+      "silence"
+     ]
     }
    },
    {

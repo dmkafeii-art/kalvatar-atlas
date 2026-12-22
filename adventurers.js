@@ -8,7 +8,7 @@ window.Adventurers = (() => {
  let data = null, failed = false;
  const state = {people: '', region: '', home: '', form: '', canonOnly: false, results: []};
  let loading = null;
- const load = () => loading ||= fetch('adventurers.json?v=38').then(async r => {
+ const load = () => loading ||= fetch('adventurers.json?v=39').then(async r => {
   if(!r.ok) throw Error();
   return JSON.parse(await r.text(), (_, value) =>
    typeof value === 'string' ? value.replace(/\bpan de pescado\b/g, 'panpescado') : value);
@@ -345,7 +345,8 @@ window.Adventurers = (() => {
     html += `<li>${md(b.text)}</li>`;
    } else {
     close(0);
-    if(b.t === 'table') html += `<div class="adv-table"><table><thead><tr>${b.rows[0].map(c => `<th>${md(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if(b.t === 'table' && b.tones && window.KalvatarBoons) html += window.KalvatarBoons.seasons(b.rows[0], b.rows.slice(1), b.tones, md, 'h4');
+    else if(b.t === 'table') html += `<div class="adv-table"><table><thead><tr>${b.rows[0].map(c => `<th>${md(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     else html += `<p>${md(b.text)}</p>`;
    }
   });

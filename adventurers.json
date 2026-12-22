@@ -1374,6 +1374,12 @@
          "*Silent Image*",
          "*Invisibility*"
         ]
+       ],
+       "tones": [
+        "bloom",
+        "crown",
+        "harvest",
+        "silence"
        ]
       }
      ]
