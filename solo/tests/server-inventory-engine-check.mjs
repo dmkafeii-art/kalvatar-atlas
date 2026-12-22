@@ -252,8 +252,10 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   ['A kin-knit sweater','Un suéter de tejido de la familia',[]]
  ];
  for(const [i,[en,es,bits]] of rows.entries())local.economy.priceList.push({id:'pl-6-'+i,section:pair('Clothing','Ropa'),item:pair(en,es),price:pair('Atlas price'),bits,ref:'price-list#/sections/6/table/rows/'+i});
+ local.economy.priceList.push({id:'pl-inn-room',section:pair('Lodging and rent','Alojamiento y alquiler'),item:pair('A private room at a decent inn','Un cuarto privado en una posada decente'),price:pair('2 Anchors'),bits:[[200,200]],ref:'price-list#/sections/7/table/rows/0'});
+ local.economy.priceList.push({id:'pl-inn-meal',section:pair('Food and drink','Comida y bebida'),item:pair('A common-table meal at a tavern','Una comida de mesa común en una taberna'),price:pair('1 Tide'),bits:[[10,10]],ref:'price-list#/sections/5/table/rows/0'});
  const world=createWorld(local),engine=createEngine({world});
- assert.deepEqual(world.marketAt('goldwind').map(x=>[x.id,x.price]),[['pl-6-0',5],['pl-6-1',30],['pl-6-2',10],['pl-6-3',200]]);
+ assert.deepEqual(world.marketAt('goldwind').filter(x=>x.section.en==='Clothing').map(x=>[x.id,x.price]),[['pl-6-0',5],['pl-6-1',30],['pl-6-2',10],['pl-6-3',200]]);
  const noCalls={id:'no-calls',interpret(){throw Error('unexpected interpretation')},narrate(){throw Error('unexpected narration')}};
  for(const language of ['en','es']){
   const en=language==='en';
@@ -403,6 +405,64 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   assert.deepEqual(blocked.state.inventory,notEnough.inventory);
   const leave=await run(inShopBuy.state,en?'I leave the shop':'Salgo de la tienda');
   assert(!leave.state.history.clothingShop);assert(!engine.contextFor(leave.state,{type:'free',text:'hello'},engine.affordances(leave.state),[]).npcs.some(n=>n.id===keeper));
+  // Reproduce the owner's real loop: the purchase is final; a natural goodbye
+  // and exit close the interior, then the hired companion leads the party to
+  // a different public interior. Same district does not mean same scene.
+  const withNell=structuredClone(inShopBuy.state);
+  const nell=registerPerson(withNell,{name:'Nell',role:pair('Companion','Compañera'),placeId:'goldwind',siteId:'sovereign-harbor',turn:withNell.history.turns,limit:30,status:'companion'});
+  withNell.party.companions.push(nell.id);
+  const farewell=await run(withNell,en?'I thank '+named+' and we leave the shop':'Nos despedimos de '+named+' y salimos del local');
+  assert(!farewell.state.history.clothingShop);assert.equal(farewell.response.delta.interior,null);assert.equal(farewell.record.calls.length,0);
+  assert(!engine.playerView(farewell.state).localPeople.some(n=>n.id===keeper));
+  for(const phrase of ['Didi, llévanos a la posada','Didi vamos a la posada','Didi, a la posada','Le digo a Didi que nos lleve a la posada','Didi, ¿puedes llevarnos a la posada?','Didi, take us to the inn','Didi, can you take us to the tavern?','I ask Didi to take us to the inn','Vamos a la posada']){
+    assert(engine.isLocalMarket(farewell.state,{type:'free',text:phrase}),phrase);
+    const arrived=await run(farewell.state,phrase);
+    assert(arrived.state.history.publicInn,phrase);assert(!arrived.state.history.clothingShop,phrase);
+    const host=arrived.state.history.publicInn;
+    assert.notEqual(host,keeper);assert.equal(arrived.state.npcs[host].shopKind,'inn');
+    assert.equal(arrived.response.speaker?.id,host);assert.equal(arrived.state.history.focus,host);
+    assert.equal(arrived.response.delta.bits,0);assert.equal(arrived.record.calls.length,0);
+    assert.deepEqual(arrived.state.inventory,withNell.inventory);assert.deepEqual(arrived.state.party,withNell.party);
+    assert(!arrived.state.lodging);assert(arrived.response.delta.interior);
+    const reloaded=JSON.parse(JSON.stringify(arrived.state));validateState(reloaded,world);
+    const view=engine.playerView(reloaded);
+    assert(view.place.interior);assert(view.localPeople.some(n=>n.id===host));assert(!view.localPeople.some(n=>n.id===keeper));
+    assert(view.companionPresence.every(c=>c.present));
+    assert(!view.actions.some(a=>a.id==='buy:pl-6-3'));
+    const ctx=engine.contextFor(reloaded,{type:'free',text:'Hello'},engine.affordances(reloaded),[]);
+    assert(ctx.publicInn);assert(!ctx.clothingShop);assert(!ctx.npcs.some(n=>n.id===keeper));assert(ctx.npcs.some(n=>n.id===host));
+    assert(buildPrompt('narrate',ctx).turn.includes('publicInn'));
+    const repeat=await run(reloaded,'Didi, take us to the inn');
+    assert.equal(repeat.response.delta.minutes,0);assert.equal(repeat.state.history.publicInn,host);assert.equal(Object.keys(repeat.state.npcs).length,Object.keys(reloaded.npcs).length);
+    // An inn is not a paid room. Explicit rental remains separate, and exiting
+    // the rental returns to the same common room and the same innkeeper.
+    const rented=await run(reloaded,{type:'choice',choiceId:'lodging:rent'},createMockNarrator());
+    assert.equal(rented.state.lodging.innId,host);assert(!rented.state.history.publicInn);assert.equal(rented.response.delta.bits,-200);
+    const downstairs=await run(rented.state,{type:'choice',choiceId:'lodging:leave'},createMockNarrator());
+    assert.equal(downstairs.state.history.publicInn,host);assert(!downstairs.state.lodging.inside);
+    const out=await run(reloaded,en?'We walk outside':'Salimos a la calle');
+    assert(!out.state.history.publicInn);assert(!out.state.history.clothingShop);
+  }
+  // Even if the previous DM said you left but kept the shop open in the save,
+  // the next unambiguous guide request exits it and arrives in one turn.
+  const stale=await run(withNell,'Didi, take us to the inn');
+  assert(stale.state.history.publicInn&&!stale.state.history.clothingShop);assert.deepEqual(stale.state.party,withNell.party);assert.equal(stale.response.delta.bits,0);
+  const wrongKeeper={...createMockNarrator(),narrate(ctx){assert(!ctx.npcs.some(n=>n.id===keeper));assert(ctx.publicInn);return {proposal:{narration:named+' says, “What about these clothes?”',speaker:keeper,speech:[{index:0,npc:keeper}],choices:[],proposals:[],summary:'Wrong shopkeeper'},usage:null}}};
+  const wrong=await run(stale.state,'Didi, what do you think of this place?',wrongKeeper);
+  assert(!wrong.state.history.clothingShop);assert.equal(wrong.state.history.publicInn,stale.state.history.publicInn);assert.notEqual(wrong.response.speaker?.id,keeper);assert(!wrong.response.narration.includes('What about these clothes?'));
+  const sameDistrict=await run(withNell,'Didi, take us to sovereign harbor');
+  assert(!sameDistrict.state.history.clothingShop);assert.equal(sameDistrict.state.location.siteId,'sovereign-harbor');
+  const vague=await run(farewell.state,'Didi, llévanos a la otra tienda');
+  assert(!vague.state.history.clothingShop);assert(!vague.state.history.publicInn);assert(vague.response.choices.some(a=>a.id==='shop:inn'));
+  const lead=structuredClone(farewell.state);lead.npcs[person.id].lastExchange={player:'Where next?',reply:'I can take you to an inn.'};
+  const referred=await run(lead,'Didi, take us to the next place');
+  assert(referred.state.history.publicInn&&!referred.state.history.clothingShop);
+  // A named district gets a real move, not a repetition of a walk.
+  const guidedMove=await run(withNell,'Didi, take us to the market');
+  assert.equal(guidedMove.state.location.siteId,'market');assert(!guidedMove.state.history.clothingShop);
+  assert(guidedMove.state.party.companions.every(id=>guidedMove.state.npcs[id].siteId==='market'));
+  assert(!engine.isLocalMarket(withNell,{type:'free',text:'Didi, where is the inn?'}));
+  assert(!engine.isLocalMarket(withNell,{type:'free',text:'Didi, take us to the inn tomorrow'}));
   const again=await run(leave.state,en?'I return to the clothing shop':'Regreso a la tienda de ropa');
   assert.equal(again.state.history.clothingShop,keeper);assert.equal(Object.keys(again.state.npcs).length,Object.keys(visit.state.npcs).length);
   const move=await run(again.state,{type:'choice',choiceId:'move:market'},createMockNarrator());
@@ -437,5 +497,5 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const remote=structuredClone(result.state);remote.location.siteId='market';remote.npcs[person.id].siteId='market';
   assert(!engine.affordances(remote).some(a=>a.id.startsWith('buy:confirm:')));
  }
- console.log('P0 clothing market: persistent shopkeeper, exact bilingual conversational payment, atomic mixed-currency tip and routine checkout, plural/multi-outfit basket, legacy quote recovery, repeat-safe settlement, named recipients, insufficient funds, no model calls, no duplicate debits, and persisted quote prioritization passed (EN/ES).');
+ console.log('P0 clothing market: persistent shopkeeper, exact bilingual conversational payment, atomic mixed-currency tip and routine checkout, plural/multi-outfit basket, legacy quote recovery, repeat-safe settlement, named recipients, insufficient funds, no model calls, no duplicate debits, persisted quote prioritization, guide-led inn arrival, public interior exits and wrong-keeper suppression passed (EN/ES).');
 }
