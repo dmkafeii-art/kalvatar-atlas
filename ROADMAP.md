@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (22 Dec, owner-approved):** approved-only local places/people directory in city articles. Branch `nova/atlas-local-discoveries`; CI/deploy pending.
+
 - **Done (source) — Nova (21 Dec):** owner-approved canonical Araye Moss portrait: young-appearing fae with star-black skin, platinum-white hair, cross-legged levitation and independent shadow. EN/ES entry, responsive art, and share previews updated; CI and live verification pending.
 
 - **Done (source) — Nova (21 Dec):** owner-requested Campaigns custom-domain cutover. Static Atlas, portal and README use `campaigns.kalvatar.com`; hosted packaging keeps same-origin nav. DNS/TLS active and anonymous hall verified. Seven route assertions and fixture package check passed. Pages deployment and owner sign-in verification pending.
