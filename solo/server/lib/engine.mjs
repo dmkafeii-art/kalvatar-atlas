@@ -1,5 +1,5 @@
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES } from './npc-names.mjs';
-import { SERVICES, agreementIntent, paymentIntent, coinAmounts, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
+import { SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
@@ -424,7 +424,24 @@ export function createEngine({ world, scenarios = [] }) {
         {en:exit?'You are in a private interior. Return outside to reach the town’s sellers.':'There is no clothing market recorded for this port. No purchase was made.',
          es:exit?'Estás en un interior privado. Sal para acceder a los vendedores de la ciudad.':'No hay un mercado de ropa registrado en este puerto. No se realizó ninguna compra.'},effects:[]}};
   }
-  function marketRequest(state,offered,text){
+  function checkoutMoney(bits,lang){
+    const units=lang==='es'?[[1000,'Orsal','Orsales'],[100,'Ancla','Anclas'],[10,'Marea','Mareas'],[1,'Ola','Olas']]:[[1000,'Orsal','Orsals'],[100,'Anchor','Anchors'],[10,'Tide','Tides'],[1,'Bit','Bits']];
+    return units.flatMap(([unit,one,many])=>{const qty=Math.floor(bits/unit);bits%=unit;return qty?[qty+' '+(qty===1?one:many)]:[];}).join(' + ');
+  }
+  function checkoutWithTip(state,result,tip){
+    if(!tip)return result;
+    const vendor=activeShop(state);
+    if(!vendor||vendor.id!==tip.npc||!Number.isSafeInteger(tip.bits)||tip.bits<=0||tip.bits>LIMITS.bits||result?.kind!=='buy'||result.price+tip.bits>state.purse.bits)return null;
+    const total=result.price+tip.bits;
+    const tipLabel={en:'Tip '+vendor.name.en+' ('+checkoutMoney(tip.bits,'en')+')',es:'Propina para '+vendor.name.es+' ('+checkoutMoney(tip.bits,'es')+')'};
+    const tipFact={en:'You leave '+checkoutMoney(tip.bits,'en')+' as a tip for '+vendor.name.en+'.',es:'Dejas '+checkoutMoney(tip.bits,'es')+' de propina para '+vendor.name.es+'.'};
+    const steps=[{id:result.id,kind:'buy',label:result.label,bits:-result.price,minutes:result.minutes,fact:result.outcome.text},{id:'tip:'+vendor.id,kind:'tip',label:tipLabel,bits:-tip.bits,minutes:0,fact:tipFact}];
+    return {...result,price:total,checkoutTip:tip,checkoutSteps:steps,shopPayment:true,label:{en:result.label.en+' + tip',es:result.label.es+' + propina'},
+      outcome:{text:{en:result.outcome.text.en+' '+tipFact.en+' Total paid: '+checkoutMoney(total,'en')+'.',es:result.outcome.text.es+' '+tipFact.es+' Total pagado: '+checkoutMoney(total,'es')+'.'},
+        effects:[...result.outcome.effects,{type:'bits',delta:-tip.bits,why:'tip'},{type:'npc_memory',npc:vendor.id,text:'Received a voluntary tip of '+tip.bits+' Bits after a purchase (turn '+(state.history.turns+1)+').'}]}};
+  }
+
+  function marketRequest(state,offered,text,{tipOverride}={}){
     const vendor=activeShop(state);
     if(vendor){const named=folded(text).match(/^([^,]{1,120}),\s*(.+)$/u);if(named&&[vendor.name.en,vendor.name.es,vendor.name.en.split(' ')[0],'shopkeeper','encargado','encargada','sir','senor','senora'].some(n=>folded(n)===named[1]))text=named[2];}
     const t=folded(text).replace(/^[*"“¿¡«]+|[.!?*"”»]+$/gu,'').trim();
@@ -523,20 +540,42 @@ export function createEngine({ world, scenarios = [] }) {
     const total=basket.reduce((n,x)=>n+x.a.price*x.qty,0);
     const names=lang=>basket.map(x=>x.qty+' × '+world.item(x.a.item).item[lang]).join(', ');
     if(quote||(!accept&&!bareYes&&!/^(?:it|them|that|those|eso|ese|esa|esos|esas)$/.test(raw)&&basket.some(x=>x.a.variable)))return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},quote:basket.map(x=>({id:x.a.item,qty:x.qty,price:x.a.price})),marketResult:'quote',outcome:{text:{en:names('en')+' — '+appraisalMoney(total,'en')+'. Confirm this offer to complete the purchase; nothing has been charged.',es:names('es')+' — '+appraisalMoney(total,'es')+'. Confirma esta oferta para completar la compra; no se ha descontado nada.'},effects:[]}};
-    if(total>state.purse.bits)return fail('You cannot afford this purchase ('+total+' Bits). Nothing was charged.','No puedes pagar esta compra ('+total+' Olas). No se descontó nada.');
+    if(total>state.purse.bits)return {...fail('You cannot afford this purchase ('+total+' Bits). Nothing was charged.','No puedes pagar esta compra ('+total+' Olas). No se descontó nada.'),...(validQuote?.tip&&(accept||bareYes)?{keepQuote:true,shopPayment:true}:{})};
     const atTable=x=>eatIn&&served(world.item(x.a.item).item.en);
     const carried=basket.filter(x=>!atTable(x)),table=basket.filter(atTable);
     if(state.inventory.length+carried.filter(x=>!state.inventory.some(i=>itemKey(i)===x.a.item)).length>LIMITS.inventory||carried.some(x=>(state.inventory.find(i=>itemKey(i)===x.a.item)?.qty||0)+x.qty>LIMITS.stack))return fail('There is no room for these goods. Nothing was charged.','No tienes espacio para esos artículos. No se descontó nada.');
     const outfits=basket.filter(x=>fullOutfit({name:world.item(x.a.item).item}));
     const wearItem=wear&&outfits.length===1?outfits[0].a.item:null;
-    return {id:basket.length===1?basket[0].a.id:'buy:bundle',kind:'buy',price:total,minutes:15*basket.length,wearItem,marketResult:'paid',label:{en:'Buy '+names('en'),es:'Compra '+names('es')},
+    const result={id:basket.length===1?basket[0].a.id:'buy:bundle',kind:'buy',price:total,minutes:15*basket.length,wearItem,marketResult:'paid',label:{en:'Buy '+names('en'),es:'Compra '+names('es')},
       ...(table.length?{servedAtTable:table.map(x=>({item:x.a.item,qty:x.qty}))}:{}),
       outcome:{text:{en:'You purchase '+names('en')+' for '+total+' Bits.'+(table.length?' It is served and eaten at the table; nothing is carried away.':'')+(wearItem?' You change into the fresh outfit.':''),es:'Compras '+names('es')+' por '+total+' Olas.'+(table.length?' Se sirve y se consume en la mesa; no te llevas nada.':'')+(wearItem?' Te cambias al conjunto seco.':'')},effects:[{type:'bits',delta:-total,why:'purchase'},...carried.map(x=>({type:'item_add',item:x.a.item,qty:x.qty})),...(wearItem?[{type:'condition_remove',condition:'soaked'}]:[])]}};
+    const confirms=accept||bareYes||/^(?:it|them|that|those|eso|ese|esa|esos|esas)$/.test(raw);
+    const tip=confirms?(tipOverride===undefined?validQuote?.tip:tipOverride):null;
+    return tip?checkoutWithTip(state,result,tip)||{...fail('The bill and tip cannot both be paid here with your current purse. Nothing was charged.','La cuenta y la propina no se pueden pagar juntas aquí con tu bolsa actual. No se descontó nada.'),keepQuote:true,shopPayment:true}:result;
   }
 
   // An explicit payment in a shop is a checkout, not improvised dialogue or
   // an unrelated gift. A spoken yes is still distinct from a payment after
   // browsing. A quote may only be settled at its actual location and price.
+  // Split a voluntary gratuity from the purchase amount. We accept common
+  // EN/ES phrasing and mixed currency, while refusing unspecified or
+  // differently addressed gratuities rather than silently paying a subset.
+  function checkoutGratuity(rest){
+    if(!/\b(?:tip|gratuity|propina)\b/u.test(rest))return {bill:rest,tip:undefined};
+    const boundaries=[...rest.matchAll(/(?:\s*,\s*|(?:^|\s+)(?:and(?: then)?|y(?: luego)?|plus|mas)\s+)/gu)];
+    const noTip=rest.match(/^(?:(.*?)\s+)?(?:no tip|sin propina|without (?:a )?tip)$/u);
+    if(noTip)return {bill:(noTip[1]||'').replace(/\s+(?:and|y)$/u,'').trim(),tip:0};
+    for(const m of boundaries){
+      const tail=rest.slice(m.index+m[0].length).trim();
+      if(/^(?:no tip|sin propina|without a tip)$/u.test(tail))return {bill:rest.slice(0,m.index).trim(),tip:0};
+      let amount=tail.match(/^(?:(?:(?:i|we) )?(?:leave|give|add|hand|put down|dejo|dejamos|le dejo|te dejo|le doy|te doy|doy|anado|agrego|sumo)\s+(?:(?:him|her|you)\s+)?)?(?:(?:a )?tip of\s+|(?:una )?propina de\s+)(.+)$/u)?.[1];
+      amount??=tail.match(/^(?:(?:(?:i|we) )?(?:leave|give|add|hand|put down|dejo|dejamos|le dejo|te dejo|le doy|te doy|doy|anado|agrego|sumo)\s+(?:(?:him|her|you)\s+)?)?(.+?)\s+(?:as (?:a )?tip|for the tip|in gratuity|as gratuity|de propina|como propina|para la propina|tip|propina)$/u)?.[1];
+      amount??=tail.match(/^(?:(?:i|we) )?tip\s+(?:(?:him|her|you)\s+)?(.+)$/u)?.[1];
+      const bits=amount?exactCoins(amount):null;
+      if(bits&&bits<=LIMITS.bits)return {bill:rest.slice(0,m.index).trim(),tip:bits};
+    }
+    return {bill:rest,tip:null};
+  }
   function shopPaymentRequest(state,offered,raw){
     const vendor=activeShop(state);
     if(!vendor||state.status!=='active'||/[?¿]/u.test(raw))return null;
@@ -548,7 +587,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(prefix&&[vendor.name.en,vendor.name.es,vendor.name.en.split(' ')[0],'shopkeeper','encargado','encargada','sir','senor','senora'].some(n=>folded(n)===prefix[1])){
       t=prefix[2];addressed=true;
     }
-    t=t.replace(/^(?:yes|si|okay|ok|vale|de acuerdo)[,! ]+/u,'').trim();
+    t=t.replace(/^(?:yes|si|okay|ok|vale|de acuerdo)[,! ]+/u,'').replace(/,\s*(?=(?:and|y|plus|mas)\b)/gu,' ').trim();
     // Only an explicit present-tense handover, or an unambiguous commitment to
     // pay now. Do not infer a payment from questions, conditionals or bargaining.
     const pay=t.match(/^(?:i pay|i'll pay|i will pay|we pay|we'll pay|we will pay|(?:yo )?(?:le |te |les )?pago|(?:yo )?voy a (?:pagarle|pagarte|pagar)|(?:yo )?le voy a pagar|paguemos|let's pay)(?:\s+(.*))?$/u);
@@ -562,15 +601,18 @@ export function createEngine({ world, scenarios = [] }) {
     rest=rest.replace(/^(?:(?:him|her|you|the shopkeeper|the seller|al encargado|a la encargada|al vendedor|a la vendedora)(?:\s+|$))/u,'').trim();
     // A named recipient other than the keeper must not settle the shop bill.
     if(!addressed&&state.history.focus&&state.history.focus!==vendor.id)return null;
-    const amounts=coinAmounts(rest);
-    const money=/^(?:\d{1,7}|one|two|three|four|five|six|seven|eight|nine|ten|twenty|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|veinte)\s+(?:bits?|tides?|anchors?|orsals?|olas?|mareas?|anclas?|orsales)(?:\s+(?:and|y)\s+(?:\d{1,7}|one|two|three|un|una|dos|tres)\s+(?:bits?|tides?|anchors?|orsals?|olas?|mareas?|anclas?|orsales))?$/u;
+    const gratuity=checkoutGratuity(rest);
+    rest=gratuity.bill;
     const whole=/^(?:it|them|all|everything|the bill|the full amount|the total|for (?:it|them|all(?: three)?|everything|the clothes|the outfits?|the three outfits)|all (?:three|of them)|the three outfits|todo|la cuenta|el total|lo acordado|las tres|los tres|por (?:todo|la ropa|los tres|las tres|los conjuntos|las prendas))$/u;
-    if(rest&&!whole.test(rest)&&!(money.test(rest)&&amounts.length===1))return null;
-    const amount=rest&&money.test(rest)?amounts[0]:null;
     const pending=state.history.purchaseOffer;
     const valid=pending&&pending.turn===state.history.turns&&pending.placeId===state.location.placeId&&(pending.siteId??null)===(state.location.siteId??null);
     const clarify=(en,es,keepQuote=false)=>({id:'look:market',kind:'look',minutes:0,marketResult:'unresolved',keepQuote,shopPayment:true,
       label:{en:'Check the bill',es:'Comprueba la cuenta'},marketChoices:clothingOffers(offered).filter(a=>a.available).map(a=>a.id),outcome:{text:{en,es},effects:[]}});
+    if(gratuity.tip===null)return clarify('Please specify the exact additional tip for the shopkeeper. Neither the purchase nor a tip was charged.','Indica la propina adicional exacta para el encargado. No se ha cobrado ni la compra ni la propina.',Boolean(valid));
+    const amount=rest&& !whole.test(rest)?exactCoins(rest):null;
+    if(rest&&!whole.test(rest)&&amount===null)return gratuity.tip!==undefined?clarify('The purchase amount is unclear. No part of the payment was charged.','El importe de la compra no está claro. No se ha cobrado ninguna parte del pago.',Boolean(valid)):null;
+    const tip=gratuity.tip===undefined?(valid?pending.tip||null:null):gratuity.tip?{bits:gratuity.tip,npc:vendor.id}:null;
+    if(tip&&tip.npc!==vendor.id)return clarify('This tip belongs to another counter. Nothing was charged.','Esta propina corresponde a otro mostrador. No se ha cobrado nada.',Boolean(valid));
     // Legacy saves may contain only the keeper's most recent narrated offer.
     // Recover a *reviewable* basket, never money, from a clear current-scene
     // canonical item and quoted unit price. Parcel count is a proposal, not
@@ -589,18 +631,20 @@ export function createEngine({ world, scenarios = [] }) {
     if(unpaid&&qty>=1&&qty<=20&&possible.length===1&&(!valid||pending.items.length===1&&pending.items[0].id===possible[0].item&&pending.items[0].qty!==qty)){
       const a=possible[0],item=world.item(a.item).item;
       const total=a.price*qty;
-      return {id:'look:quote',kind:'look',minutes:0,marketResult:'quote',shopPayment:true,recoveredQuote:true,quote:[{id:a.item,price:a.price,qty}],label:{en:'Review the complete order',es:'Revisa el pedido completo'},
+      return {id:'look:quote',kind:'look',minutes:0,marketResult:'quote',shopPayment:true,recoveredQuote:true,quote:[{id:a.item,price:a.price,qty}],...(tip?{quoteTip:tip}:{}),label:{en:'Review the complete order',es:'Revisa el pedido completo'},
         outcome:{text:{en:'The order is '+qty+' × '+item.en+' for '+appraisalMoney(total,'en')+'. Confirm this complete order; no money has changed hands.',es:'El pedido es '+qty+' × '+item.es+' por '+appraisalMoney(total,'es')+'. Confirma el pedido completo; no ha cambiado de manos ninguna moneda.'},effects:[]}};
     }
     if(!valid)return clarify('There is nothing outstanding on the bill. I have not taken any more coins. Tell me which garments you want and I can give you the total.','No hay ninguna cuenta pendiente. No he cobrado más monedas. Dime qué prendas quieres y te doy el total.');
     const total=pending.items.reduce((sum,x)=>sum+x.qty*x.price,0);
     if(amount!==null&&amount!==total)return clarify('The outstanding total is '+appraisalMoney(total,'en')+'. No money was taken. Confirm the exact bill or change the order.','El total pendiente es '+appraisalMoney(total,'es')+'. No se ha descontado nada. Confirma la cuenta exacta o cambia el pedido.',true);
-    const result=marketRequest(state,offered,"I'll take it");
+    const due=total+(tip?.bits||0);
+    if(due>state.purse.bits)return clarify('The purchase and tip total '+checkoutMoney(due,'en')+'. You do not have enough in your purse. Neither was charged.','La compra y la propina suman '+checkoutMoney(due,'es')+'. No tienes suficiente dinero en la bolsa. No se ha cobrado ninguna.',true);
+    const result=marketRequest(state,offered,"I'll take it",{tipOverride:tip});
     if(!result||result.kind!=='buy'){
-      if(total>state.purse.bits)return clarify('The bill is '+appraisalMoney(total,'en')+'. You do not have enough in your purse. No money was taken.','La cuenta es '+appraisalMoney(total,'es')+'. No tienes suficiente dinero en la bolsa. No se ha descontado nada.',true);
       return clarify(result?.outcome?.text?.en||'The previous order is no longer available at those terms. Nothing was charged.',result?.outcome?.text?.es||'El pedido anterior ya no está disponible en esas condiciones. No se ha descontado nada.',true);
     }
     const names=lang=>pending.items.map(x=>x.qty+' × '+textOf(world.item(x.id).item,lang)).join(', ');
+    if(tip)return result;
     return {...result,shopPayment:true,outcome:{...result.outcome,text:{en:'You pay '+appraisalMoney(total,'en')+' and receive '+names('en')+'.',es:'Pagas '+appraisalMoney(total,'es')+' y recibes '+names('es')+'.'}}};
   }
 
@@ -1256,7 +1300,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(state.history.purchaseOffer?.turn===state.history.turns){
       const confirmation=marketRequest(state,list,state.history.purchaseOffer.explicitOnly?"I'll take it":'yes');
-      if(confirmation?.kind==='buy')add({...confirmation,id:'buy:confirm:'+state.history.turns,label:{en:'Confirm: '+confirmation.label.en+' · '+appraisalMoney(confirmation.price,'en'),es:'Confirma: '+confirmation.label.es+' · '+appraisalMoney(confirmation.price,'es')}});
+      if(confirmation?.kind==='buy')add({...confirmation,id:'buy:confirm:'+state.history.turns,label:{en:'Confirm: '+confirmation.label.en+' · '+(confirmation.checkoutTip?checkoutMoney(confirmation.price,'en'):appraisalMoney(confirmation.price,'en')),es:'Confirma: '+confirmation.label.es+' · '+(confirmation.checkoutTip?checkoutMoney(confirmation.price,'es'):appraisalMoney(confirmation.price,'es'))}});
     }
     if(!shop)companionMealActions(state,add);
     const bed = world.lodgingAt(loc.placeId);
@@ -1599,7 +1643,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(d.examined?.length&&!d.appraised?.length)parts.push((es?'Examinado, valor sin confirmar: ':'Examined, value unconfirmed: ')+d.examined.map(i=>textOf(i.name,lang)).join(', '));
       if(d.items.length)parts.push((es?'Objetos: ':'Items: ')+d.items.slice(0,5).map(it=>sign(it.qty)+' '+textOf(it.name,lang)).join(', '));
       if(d.outfit)parts.push((es?'Ropa puesta: ':'Worn outfit: ')+textOf(d.outfit,lang));
-      if(selected?.routinePlan)parts.push((es?'Pasos: ':'Steps: ')+selected.routinePlan.steps.map(s=>textOf(s.label,lang).slice(0,60)+(s.bits?' ('+sign(s.bits)+')':'')).join(' → '));
+      if(selected?.routinePlan||selected?.checkoutSteps)parts.push((es?'Pasos: ':'Steps: ')+(selected.routinePlan?.steps||selected.checkoutSteps).map(s=>textOf(s.label,lang).slice(0,60)+(s.bits?' ('+sign(s.bits)+')':'')).join(' → '));
       if(d.met.length)parts.push((es?'Conociste a: ':'Met: ')+d.met.slice(0,4).map(n=>textOf(n.name,lang)).join(', '));
       if(d.location){const place=world.entry(d.location.placeId),site=d.location.siteId?world.siteOf(d.location.placeId,d.location.siteId):null;parts.push((es?'Llegada: ':'Arrival: ')+textOf(place?.title,lang)+(site?' / '+textOf(site.name||site.label,lang):''));}
       if(d.party!==null)parts.push((es?'Compañía: ':'Party: ')+(d.party.map(id=>textOf(after.npcs[id]?.name,lang)).join(', ')||(es?'ninguna':'none')));
@@ -1625,7 +1669,7 @@ export function createEngine({ world, scenarios = [] }) {
         next.history.purchaseOffer={...priorQuote,turn,explicitOnly:true};
       }
       if(selected?.broker)applyBrokerStep(next,selected.broker,turn);
-      if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote};
+      if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote,...(selected.quoteTip?{tip:selected.quoteTip}:{})};
       if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
       else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
     }
@@ -1791,9 +1835,9 @@ export function createEngine({ world, scenarios = [] }) {
     if(step?.npc&&offered.some(a=>a.available&&a.npc===step.npc&&/^beat:/.test(a.id)))return null;
     return step&&step.available!==false&&!step.check&&['move','talk','wait','look','lodging'].includes(step.kind)?step:null;
   }
-  function routinePlan(state,text,turn,scenario){
-    const clauses=routineClauses(text),meaningful=clauses.filter(c=>!routineFlavor(c));
-    const count=meaningful.filter(c=>routineFamily(c)).length;
+  function routinePlan(state,text,turn,scenario,checkoutClauses=null){
+    const clauses=checkoutClauses||routineClauses(text),meaningful=clauses.filter(c=>!routineFlavor(c));
+    const count=meaningful.filter((c,i)=>checkoutClauses&&i===0||routineFamily(c)).length;
     const fail=(at,reason)=>({id:'look:sequence',kind:'look',minutes:2,label:{en:'Clarify the action sequence',es:'Aclara la secuencia de acciones'},marketResult:'unresolved',outcome:{text:{
       en:'No steps were committed or charged. '+reason.en+' ('+at+'). Try that step separately or revise the sequence.',
       es:'No se ejecutó ni cobró ningún paso. '+reason.es+' ('+at+'). Intenta ese paso por separado o revisa la secuencia.'
@@ -1803,20 +1847,20 @@ export function createEngine({ world, scenarios = [] }) {
     // Do not treat a question, hypothetical or unrecognized clause as permission to transact.
     const draft=structuredClone(state),steps=[],notes=[];let lastBought=[],finalNpc=null,checkpointReason=null,wear=false;
     for(let i=0;i<meaningful.length;i++){
-      const clause=meaningful[i],family=routineFamily(clause),offered=affordances(draft);
-      const chosen=resolveRoutineStep(draft,offered,clause,lastBought);
+      const clause=meaningful[i],family=checkoutClauses&&i===0?'checkout':routineFamily(clause),offered=affordances(draft);
+      const chosen=family==='checkout'?shopPaymentRequest(draft,offered,clause):checkoutClauses&&family==='leave'&&/^(?:leave|exit) (?:the |this )?(?:clothing )?(?:shop|store)$|^(?:salgo|salir) de (?:la |esta )?(?:tienda(?: de ropa)?|sastreria)$/u.test(routineNorm(clause))?offered.find(a=>a.id==='shop:leave'&&a.available):resolveRoutineStep(draft,offered,clause,lastBought);
       if(!family||!chosen||chosen.marketResult==='unresolved'||chosen.marketResult==='quote'||chosen.available===false)
         return fail(i+1,{en:'This step is unclear or unavailable',es:'Este paso es ambiguo o no está disponible'});
       const final=i===meaningful.length-1;
-      if(chosen.check||!chosen.outcome||!['buy','consume','change','lodging','move','work','rest','wait','look','talk','part'].includes(chosen.kind)||chosen.npc&&!chosen.mealFor&&!['talk','part'].includes(chosen.kind)||['rest','talk','look'].includes(chosen.kind)&&!final)
+      if(chosen.check||!chosen.outcome||!['buy','consume','change','lodging','move','work','rest','wait','look','talk','part'].includes(chosen.kind)||chosen.npc&&!chosen.mealFor&&!['talk','part'].includes(chosen.kind)||['rest','talk','look'].includes(chosen.kind)&&!final&&chosen.shopVerb!=='leave')
         return fail(i+1,{en:'This step needs its own turn or a final position in the sequence',es:'Este paso requiere su propio turno o estar al final de la secuencia'});
       if(chosen.kind==='work'&&chosen.check)return fail(i+1,{en:'Roll this check in a separate turn',es:'Tira esta prueba en un turno separado'});
       const effects=chosen.outcome.effects||[];
       if(effects.some(x=>!TRUSTED_EFFECTS.has(x.type)||!checkEffect(draft,x,scenario)))return fail(i+1,{en:'The engine refused this step',es:'El motor rechazó este paso'});
       const before=structuredClone(draft);
       applyResolvedStep(before,draft,chosen,effects,chosen.minutes||0,turn,scenario,notes);
-      if(JSON.stringify(before.location)!==JSON.stringify(draft.location)||privateScene(before)!==privateScene(draft)){
-        draft.history.sceneApart=[];draft.history.focus=null;draft.history.lastExchange=null;
+      if(JSON.stringify(before.location)!==JSON.stringify(draft.location)||privateScene(before)!==privateScene(draft)||before.history.clothingShop!==draft.history.clothingShop){
+        finalNpc=null;draft.history.sceneApart=[];draft.history.focus=null;draft.history.lastExchange=null;
       }
       if(chosen.kind==='part'){
         if(personalCompanion(draft,draft.npcs[chosen.npc]))draft.npcs[chosen.npc].companionSeparated=true;
@@ -1832,15 +1876,31 @@ export function createEngine({ world, scenarios = [] }) {
       }
       if(chosen.kind==='rest'&&chosen.fullRest!==false)checkpointReason='rest';
       if(chosen.wearItem)wear=true;
-      if(chosen.kind==='buy')lastBought=effects.filter(x=>x.type==='item_add').map(x=>x.item);
+      if(chosen.kind==='buy'){lastBought=effects.filter(x=>x.type==='item_add').map(x=>x.item);if(checkoutClauses)finalNpc=activeShop(draft)?.id||null;}
       const delta=summarizeDelta(before,draft);
       const label=chosen.label;
       const fact=chosen.outcome.text||{en:chosen.kind==='move'?'You arrive at '+textOf(world.siteOf(draft.location.placeId,draft.location.siteId)?.name||world.siteOf(draft.location.placeId,draft.location.siteId)?.label,'en')+'.':label.en+'.',es:chosen.kind==='move'?'Llegas a '+textOf(world.siteOf(draft.location.placeId,draft.location.siteId)?.name||world.siteOf(draft.location.placeId,draft.location.siteId)?.label,'es')+'.':label.es+'.'};
-      steps.push({id:chosen.id,kind:chosen.kind,label,fact,bits:delta.bits,minutes:delta.minutes});
+      if(chosen.checkoutSteps)steps.push(...chosen.checkoutSteps);else steps.push({id:chosen.id,kind:chosen.kind,label,fact,bits:delta.bits,minutes:delta.minutes});
     }
     return {id:'routine:sequence',kind:'sequence',label:{en:'Routine sequence',es:'Secuencia de rutina'},minutes:draft.time.elapsedMinutes-state.time.elapsedMinutes,
       ...(finalNpc?{npc:finalNpc}:{}),...(wear?{wearItem:outfitState(draft).worn}:{}),
       routinePlan:{draft,steps,notes,checkpointReason,finalNpc},outcome:{text:{en:steps.map(s=>s.fact.en).join(' '),es:steps.map(s=>s.fact.es).join(' ')},effects:[]}};
+  }
+
+  // Route a checkout followed by known routine actions through the same
+  // all-or-nothing draft planner. Keep the tip attached to the bill, not
+  // confused with a "leave the shop" movement. Do not debit on partial plans.
+  function shopCheckoutSequence(state,offered,text){
+    if(!activeShop(state)||/["“”«»?¿]|\d[.,]\d/u.test(text)||notAnAct(text))return null;
+    const clauses=routineClauses(text).filter(c=>!routineFlavor(c));
+    if(clauses.length<2)return null;
+    // "I pay ... and leave ... as a tip" is one checkout clause.
+    if(/^((?:i |we )?leave)\b/u.test(clauses[1])&&/\b(?:tip|gratuity|propina)\b/u.test(clauses[1])){
+      clauses.splice(0,2,clauses[0]+' and '+clauses[1]);
+    }
+    if(clauses.length<2||!shopPaymentRequest(state,offered,clauses[0]))return null;
+    const plan=routinePlan(state,text,state.history.turns+1,scenarioOf(state),clauses);
+    return plan?{...plan,checkoutSequence:true,shopPayment:true,keepQuote:true}:null;
   }
 
   // ------------------------------------------------------------ a turn
@@ -1910,7 +1970,7 @@ export function createEngine({ world, scenarios = [] }) {
       const input=splitPlayerInput(action.text||'');
       if(input.outOfCharacter.length||state.status!=='active'||state.pendingCheck||!state.history.clothingShop)return false;
       state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
-      return Boolean(shopPaymentRequest(state,affordances(state),input.inCharacter));
+      const offered=affordances(state);return Boolean(shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter));
     }
     if(action.type!=='choice'||!(/^(?:buy:|shop:)/u.test(action.choiceId||'')))return false;
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
@@ -1968,7 +2028,7 @@ export function createEngine({ world, scenarios = [] }) {
     const directDirector=action.type==='free'&&!inputParts.outOfCharacter.length?matchDirectorAction(allOffered,inputParts.inCharacter):null;
     const offered=action.type==='free'?allOffered.filter(a=>!isBrokerChoice(a.id)&&!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
-    const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?shopPaymentRequest(state,offered,inputParts.inCharacter):null;
+    const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -2433,7 +2493,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(selected?.marketResult?{marketResult:selected.marketResult}:{}),
         ...(selected?.examineItem?{appraisalItem:selected.examineItem}:{}),
         ...(selected?.wearItem?{outfitChange:true}:{}),
-        ...(selected?.routinePlan?{steps:selected.routinePlan.steps.map(s=>({id:s.id,label:textOf(s.label,lang).slice(0,100),bits:s.bits,minutes:s.minutes}))}:{}),
+        ...(selected?.routinePlan||selected?.checkoutSteps?{steps:(selected.routinePlan?.steps||selected.checkoutSteps).map(s=>({id:s.id,label:textOf(s.label,lang).slice(0,100),bits:s.bits,minutes:s.minutes}))}:{}),
         delta: summarizeDelta(state, next),
         ...(agreement?{agreement:agreementNote(agreement,lang)}:{}),
       },
@@ -2474,13 +2534,14 @@ export function createEngine({ world, scenarios = [] }) {
         shopDialogue=lang==='es'?'Entre estantes de prendas dobladas y rollos de tela, '+name+' levanta la vista desde el mostrador. “Bienvenidos. ¿Buscan algo para viajar, para una ocasión especial, o prefieren mirar primero?”':'Between shelves of folded clothes and bolts of fabric, '+name+' looks up from the counter. “Welcome. Are you looking for something for the road, something for a special occasion, or would you rather have a look first?”';
       }else if(selected.quote){
         const names=selected.quote.map(x=>(x.qty>1?x.qty+' × ':'')+textOf(world.item(x.id).item,lang)).join(', ');
-        const total=appraisalMoney(selected.quote.reduce((sum,x)=>sum+x.qty*x.price,0),lang);
+        const subtotal=selected.quote.reduce((sum,x)=>sum+x.qty*x.price,0),total=appraisalMoney(subtotal,lang);
+        const fullDue=selected.quoteTip?(lang==='es'?' Más '+checkoutMoney(selected.quoteTip.bits,lang)+' de propina; total '+checkoutMoney(subtotal+selected.quoteTip.bits,lang)+'.':' Plus '+checkoutMoney(selected.quoteTip.bits,lang)+' as a tip; total '+checkoutMoney(subtotal+selected.quoteTip.bits,lang)+'.'):'';
         const comparable=/closest clothing category|categoría más cercana/u.test(marketMessage||'');
         if(selected.recoveredQuote){
-          shopDialogue=lang==='es'?name+' reúne los paquetes. “La cuenta de '+names+' asciende a '+total+'. ¿Confirmas el pedido completo?”':name+' gathers the parcels. “The bill for '+names+' comes to '+total+'. Shall I settle the whole order?”';
+          shopDialogue=lang==='es'?name+' reúne los paquetes. “La cuenta de '+names+' asciende a '+total+'.'+fullDue+' ¿Confirmas el pedido completo?”':name+' gathers the parcels. “The bill for '+names+' comes to '+total+'.'+fullDue+' Shall I settle the whole order?”';
         }else shopDialogue=lang==='es'?name+' te muestra las prendas. “'+(comparable?'Tengo algo parecido, aunque no puedo garantizar el corte ni el color exactos. ':'')+names+'. Te costaría '+total+'. ¿Te lo preparo?”':name+' shows you the garments. “'+(comparable?'I have something similar, although I cannot promise the exact cut or color. ':'')+names+'. That would be '+total+'. Shall I wrap it for you?”';
       }else if(selected.kind==='buy'){
-        shopDialogue=marketMessage+' '+name+(lang==='es'?' te atiende desde el mostrador. “Gracias por tu compra.”':' attends to you at the counter. “Thank you for your purchase.”');
+        shopDialogue=marketMessage+' '+name+(selected.checkoutTip?(lang==='es'?' recibe la propina. “Gracias por el detalle.”':' accepts the tip. “Thank you for that.”'):(lang==='es'?' te atiende desde el mostrador. “Gracias por tu compra.”':' attends to you at the counter. “Thank you for your purchase.”'));
       }else if(selected.marketResult==='browse'){
         const items=clothingOffers(after).map(a=>textOf(world.item(a.item).item,lang)+' ('+appraisalMoney(a.price,lang)+')').join('; ');
         shopDialogue=lang==='es'?name+' señala los estantes. “Tengo '+items+'. ¿Qué te gustaría ver?”':name+' gestures toward the shelves. “I have '+items+'. What would you like to see?”';
@@ -2491,7 +2552,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     const oocClothing=oocOnly&&!mealRequest&&!goalCommand&&clothingTopic(ctx.input.outOfCharacter.join(' '))?clothingLead(state,offered,ctx.input.outOfCharacter.join(' ')):null;
-    const shoppingMessage=shopDialogue||marketMessage||(oocClothing?textOf(oocClothing.outcome.text,lang):null);
+    const shoppingMessage=(selected?.checkoutSequence&&branch.text?textOf(branch.text,lang):null)||shopDialogue||marketMessage||(oocClothing?textOf(oocClothing.outcome.text,lang):null);
     if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage){
       narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs);
     }
@@ -2698,7 +2759,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
       ...(!oocOnly && Array.isArray(nv.value.speech) ? { speech: nv.value.speech.map(({index,npc}) => ({index,id:npc,name:next.npcs[npc]?.name||null})) } : {}),
-      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label, ...(selected.routinePlan?{steps:selected.routinePlan.steps.map(({id,kind,label,bits,minutes})=>({id,kind,label,bits,minutes}))}:{}) } : { id: null, kind: oocOnly ? 'ooc' : direction ? 'direction' : 'free' },
+      action: selected ? { id: selected.id, kind: selected.kind, label: selected.label, ...(selected.routinePlan||selected.checkoutSteps?{steps:(selected.routinePlan?.steps||selected.checkoutSteps).map(({id,kind,label,bits,minutes})=>({id,kind,label,bits,minutes}))}:{}) } : { id: null, kind: oocOnly ? 'ooc' : direction ? 'direction' : 'free' },
       check: check ? { skill: check.skill, attribute: check.attribute, dice: check.dice, die: check.die, modifier: check.modifier, attributeModifier:check.attributeModifier, proficiency:check.proficiency, dc: check.dc, total: check.total, success: check.success, natural: check.natural, mode: check.mode } : null,
       delta: summarizeDelta(state, next),
       choices,

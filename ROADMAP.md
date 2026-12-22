@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (21 Dec, P0):** atomic conversational checkout with separate voluntary tips, strict multilingual coin parsing and reusable routine-sequence checkout steps. Branch `nova/solo-compound-checkout`.
+- **Implemented — Nova (21 Dec, P0; synthetic EN/ES regression passed; full CI pending):** atomic conversational checkout with separate voluntary tips, strict multilingual coin parsing, persisted legacy-quote gratuity and all-or-nothing checkout/ordinary routine steps. Branch `nova/solo-compound-checkout`.
 
 - **Implemented — Nova (21 Dec, P0, synthetic EN/ES regressions passed; CI pending):** exact shop conversational checkout (`le pago`, `I pay her`), persisted quote and complete multi-outfit purchase, safe legacy re-quote, zero-model payment, retained confirmation and duplicate protection. Branch `nova/solo-shop-payment`.
 

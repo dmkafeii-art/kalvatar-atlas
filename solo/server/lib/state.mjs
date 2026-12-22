@@ -188,7 +188,7 @@ export function validateState(state, world) {
   }
   if(hist.purchaseOffer!=null){
     const q=hist.purchaseOffer;
-    if(q.explicitOnly!=null&&q.explicitOnly!==true||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits)))fail('market quote');
+    if(q.explicitOnly!=null&&q.explicitOnly!==true||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits))||(q.tip!=null&&(!isInt(q.tip.bits,1,LIMITS.bits)||typeof q.tip.npc!=='string'||state.npcs[q.tip.npc]?.shopKind!=='clothing'||q.tip.npc!==hist.clothingShop)))fail('market quote');
   }
   if (hist.lastExchange != null) {
     const x = hist.lastExchange;

@@ -258,7 +258,7 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
  for(const language of ['en','es']){
   const en=language==='en';
   let state=engine.createState({characterInput,startId:'goldwind',language,origin:{},epoch:epochAt(new Date('2026-12-19T15:00:00Z'))});
-  state.location.siteId='sovereign-harbor';state.purse.bits=1000;
+  state.location.siteId='sovereign-harbor';state.purse.bits=1000;state.purse.coins=coinsForBits(1000);
   const person=registerPerson(state,{name:'Didi',role:pair('Guide','Guía'),placeId:'goldwind',siteId:'sovereign-harbor',turn:0,limit:30,status:'companion'});
   state.party.companions=[person.id];state.history.focus=person.id;
   const run=(state,text,n=noCalls)=>engine.playTurn({state,action:typeof text==='string'?{type:'free',text}:text,narrator:n,dice:diceRoller([10])});
@@ -326,6 +326,46 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const sum=await run(bundle.state,en?'I pay for all three':'Le pago los tres');
   assert.equal(sum.response.delta.bits,-600);assert.equal(sum.state.inventory.find(x=>x.itemId==='pl-6-3').qty,3);
   assert.equal(sum.record.calls.length,0);assert.deepEqual(sum.state.party,state.party);
+  // Compound checkout: the same action pays the bill and an exact voluntary
+  // gratuity. Neither can settle without the other, and the item count remains
+  // that of the agreed basket, not the number of denominations mentioned.
+  for(const phrase of ['le pago 6 anclas y dejo 2 tides de propina','I pay her 6 anchors and leave 2 tides as a tip','le pago y le dejo dos mareas de propina','I pay the bill and tip her 2 tides','I pay 6 anchors, leave 2 tides as a tip','le pago 6 anclas y 2 tides de propina','le pago, y dejo 2 tides de propina','le pago 10 tides y 5 anclas y dejo 2 tides de propina']){
+    assert(engine.isLocalMarket(bundle.state,{type:'free',text:phrase}),phrase);
+    const paid=await run(bundle.state,phrase);
+    assert.equal(paid.response.delta.bits,-620,phrase);
+    assert.equal(paid.state.inventory.find(x=>x.itemId==='pl-6-3').qty,3);
+    assert.equal(paid.state.purse.bits,380);
+    assert.equal(coinTotal(paid.state.purse.coins),380);
+    assert.deepEqual(paid.response.action.steps.map(x=>[x.kind,x.bits]),[['buy',-600],['tip',-20]]);
+    assert(paid.state.npcs[keeper].memory.some(x=>String(x.text||x).includes('20 Bits')));
+    assert.equal(paid.record.calls.length,0);
+    assert.deepEqual(paid.state.party,state.party);
+    assert(!paid.state.history.purchaseOffer);
+    const repeated=await run(paid.state,phrase);
+    assert.equal(repeated.response.delta.bits,0);
+    assert.deepEqual(repeated.state.inventory,paid.state.inventory);
+  }
+  for(const phrase of ['le pago 5 anclas y dejo 2 tides de propina','I pay 6 anchors and leave a tip','I pay 6 anchors and leave 2 tides as a tip for Didi','le pago 6 anclas y dejo 2.5 tides de propina']){
+    assert(engine.isLocalMarket(bundle.state,{type:'free',text:phrase}),phrase);
+    const refused=await run(bundle.state,phrase);
+    assert.equal(refused.response.delta.bits,0,phrase);
+    assert(refused.state.history.purchaseOffer);
+    assert.deepEqual(refused.state.inventory,bundle.state.inventory);
+  }
+  const short=structuredClone(bundle.state);short.purse.bits=610;delete short.purse.coins;
+  const tipBlocked=await run(short,'le pago 6 anclas y dejo 2 tides de propina');
+  assert.equal(tipBlocked.response.delta.bits,0);assert(tipBlocked.state.history.purchaseOffer);
+  assert.deepEqual(tipBlocked.state.inventory,short.inventory);
+  const sequence=await run(bundle.state,en?'I pay 6 anchors and leave 2 tides as a tip, put it on and leave the shop':'Le pago 6 anclas y dejo 2 tides de propina, me lo pongo y salgo de la tienda');
+  assert.equal(sequence.response.delta.bits,-620);
+  assert.equal(sequence.state.inventory.find(x=>x.itemId==='pl-6-3').qty,3);
+  assert.equal(sequence.state.outfit.worn,'pl-6-3');assert(!sequence.state.history.clothingShop);
+  assert.deepEqual(sequence.response.action.steps.map(x=>x.kind),['buy','tip','change','look']);
+  assert.equal(sequence.record.calls.length,0);
+  assert.deepEqual(sequence.state.party,state.party);
+  const badSequence=await run(bundle.state,'I pay 6 anchors and leave 2 tides as a tip and go to Atlantis');
+  assert.equal(badSequence.response.delta.bits,0);assert(badSequence.state.history.purchaseOffer);
+  assert.deepEqual(badSequence.state.inventory,bundle.state.inventory);
   // Legacy save: prepared parcels and a canonical quote in current-scene
   // prose, but no authoritative order. Requote first, then settle once.
   const legacy=structuredClone(talk.state);
@@ -338,6 +378,17 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   assert.equal(recover.state.history.purchaseOffer.items[0].qty,3);
   const proposed=recover.response.choices.find(a=>a.id.startsWith('buy:confirm:'));assert(proposed);
   assert.equal(recover.record.calls.length,0);
+  const recoveredTip=await run(legacy,'le pago 6 anclas y dejo 2 tides de propina');
+  assert.equal(recoveredTip.response.delta.bits,0);assert.deepEqual(recoveredTip.state.history.purchaseOffer.tip,{bits:20,npc:keeper});
+  const reloadedTip=JSON.parse(JSON.stringify(recoveredTip.state));validateState(reloadedTip,world);
+  const tipChoice=engine.playerView(reloadedTip).choices.find(a=>a.id.startsWith('buy:confirm:'));assert(tipChoice);
+  for(const phrase of ['le pago',{type:'choice',choiceId:tipChoice.id}]){
+    const paid=await run(reloadedTip,phrase);
+    assert.equal(paid.response.delta.bits,-620);assert.equal(paid.state.inventory.find(x=>x.itemId==='pl-6-3').qty,3);
+    assert.deepEqual(paid.response.action.steps.map(x=>x.bits),[-600,-20]);
+  }
+  const noTip=await run(reloadedTip,'le pago 6 anclas sin propina');
+  assert.equal(noTip.response.delta.bits,-600);
   const recoveredPayment=await run(JSON.parse(JSON.stringify(recover.state)),'le pago');
   assert.equal(recoveredPayment.response.delta.bits,-600);assert.equal(recoveredPayment.state.inventory.find(x=>x.itemId==='pl-6-3').qty,3);
   assert.equal(recoveredPayment.record.calls.length,0);
@@ -373,7 +424,7 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const clicked=await run(result.state,{type:'choice',choiceId:confirm.id});
   assert.equal(clicked.state.purse.bits,800);assert.equal(clicked.state.inventory.find(x=>x.itemId==='pl-6-3').qty,1);
   const change=engine.affordances(accepted.state).find(a=>a.id==='change:pl-6-3');assert(change?.available);
-  const poor=structuredClone(state);poor.purse.bits=10;
+  const poor=structuredClone(state);poor.purse.bits=10;poor.purse.coins=coinsForBits(10);
   const poorQuote=await run(poor,en?'How much are fine clothes?':'¿Cuánto cuesta la ropa elegante?');
   assert(!poorQuote.response.choices.some(a=>a.id.startsWith('buy:confirm:')));
   const denied=await run(poorQuote.state,en?"I'll take it":'Me lo llevo');
@@ -386,5 +437,5 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const remote=structuredClone(result.state);remote.location.siteId='market';remote.npcs[person.id].siteId='market';
   assert(!engine.affordances(remote).some(a=>a.id.startsWith('buy:confirm:')));
  }
- console.log('P0 clothing market: persistent shopkeeper, exact bilingual conversational payment, plural/multi-outfit basket, legacy quote recovery, repeat-safe settlement, named recipients, insufficient funds, no model calls, no duplicate debits, and persisted quote prioritization passed (EN/ES).');
+ console.log('P0 clothing market: persistent shopkeeper, exact bilingual conversational payment, atomic mixed-currency tip and routine checkout, plural/multi-outfit basket, legacy quote recovery, repeat-safe settlement, named recipients, insufficient funds, no model calls, no duplicate debits, and persisted quote prioritization passed (EN/ES).');
 }
