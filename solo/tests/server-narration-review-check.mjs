@@ -122,7 +122,8 @@ for (const lang of ['en', 'es']) {
   const paid = await play(shop, choice(item.id), saying(es ? `Pagas 3 ${coin} y te lo entregan.` : `You pay 3 ${coin} and it is handed over.`));
   ok(paid.state.purse.bits === shop.purse.bits - 3 && !paid.record.review, lang + ': the committed price is not flagged');
   const off = await play(shop, choice(item.id), saying(es ? `Pagas 8 ${coin} y te lo entregan.` : `You pay 8 ${coin} and it is handed over.`));
-  ok(codes(off.record.review || []) === 'price_mismatch' && off.state.purse.bits === shop.purse.bits - 3, lang + ': a different price is marked, the purse moves by the real price');
+  // Receipts are written by the engine now, so a wrong price in the model's prose never reaches the player.
+  ok(!off.record.review && !/8/.test(off.response.narration) && off.state.purse.bits === shop.purse.bits - 3, lang + ': a different price never reaches the player, the purse moves by the real price');
 
   // Out-of-character turns are never reviewed.
   const ooc = await play(fresh(lang), {type: 'free', text: es ? '((¿Cuánto cuesta una cama?))' : '((How much is a bed?))'}, saying(es ? 'Una cama cuesta 99 Olas.' : 'A bed costs 99 Bits.'));
