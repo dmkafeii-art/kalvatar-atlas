@@ -1334,7 +1334,7 @@
       {
        "t": "li",
        "level": 0,
-       "text": "**Season of the Roam.** Choose the season you dream from the table below. Your eyes take its color. You know its cantrip, and you learn its spells at levels 3 and 5. (See Species spells.)"
+       "text": "**Season of the Roam.** Choose the season you dream from the table below. Your eyes take one of its colors; pick the shade. You know its cantrip, and you learn its spells at levels 3 and 5. (See Species spells.)"
       },
       {
        "t": "table",
@@ -32676,7 +32676,6 @@
   "**Dreamer's Guard.** You have Resistance to Psychic damage, and you have Advantage on saving throws you make to avoid or end the Charmed condition.": "**Guarda del Soñador.** Tienes Resistencia al daño Psíquico, y tienes Ventaja en las tiradas de salvación para evitar o terminar el estado Hechizado.",
   "**Short Sleep.** You can finish a Long Rest in 4 hours if you spend those hours asleep, and you dream every one of them.": "**Sueño Corto.** Puedes terminar un Descanso Largo en 4 horas si pasas esas horas dormido, y sueñas cada una de ellas.",
   "**The Draft.** You know when you are within 300 feet of a thin place, and in which direction it lies.": "**La Corriente.** Sabes cuándo estás a 300 pies o menos de un lugar delgado, y en qué dirección queda.",
-  "**Season of the Roam.** Choose the season you dream from the table below. Your eyes take its color. You know its cantrip, and you learn its spells at levels 3 and 5. (See Species spells.)": "**Estación de la Errancia.** Elige en la tabla de abajo la estación desde la que sueñas. Tus ojos toman su color. Conoces su truco, y aprendes sus conjuros en los niveles 3 y 5. (Ver Conjuros de especie.)",
   "Season": "Estación",
   "Eyes": "Ojos",
   "Level 1": "Nivel 1",
@@ -34602,7 +34601,8 @@
   "Frost on a man's eyelashes in high summer.": "Escarcha en las pestañas de un hombre en pleno verano.",
   "Species spells": "Conjuros de especie",
   "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level.": "Al escoger esta especie, elige Inteligencia, Sabiduría o Carisma como aptitud mágica para sus conjuros. Cuando aprendes un conjuro de nivel 3 o de nivel 5 de tu especie, siempre lo tienes preparado. Puedes lanzarlo una vez sin gastar un espacio de conjuro, y recuperas la capacidad de hacerlo cuando terminas un Descanso Largo. También puedes lanzarlo con cualquier espacio de conjuro del nivel adecuado que tengas.",
-  "**Sleep at Will.** As an action, you can fall asleep, even in pain, noise, or danger. You are asleep in the ordinary way and can be woken as usual. Sleep taken this way drops you into the Roam alone and off the roads you know, and a Lull may be near: the GM decides, or rolls in secret. A kalashtar eaten by a Lull never sleeps again, and may become one of the Greyed.": "**Dormir a Voluntad.** Con una acción puedes quedarte dormido, incluso con dolor, ruido o peligro. Duermes de la manera normal y te pueden despertar como siempre. Este sueño te deja caer en la Errancia solo y lejos de los caminos que conoces, y puede haber un Arrullo cerca: el GM lo decide, o tira en secreto. Un kalashtar al que se come un Arrullo no vuelve a dormir nunca, y puede volverse uno de los Agrisados."
+  "**Sleep at Will.** As an action, you can fall asleep, even in pain, noise, or danger. You are asleep in the ordinary way and can be woken as usual. Sleep taken this way drops you into the Roam alone and off the roads you know, and a Lull may be near: the GM decides, or rolls in secret. A kalashtar eaten by a Lull never sleeps again, and may become one of the Greyed.": "**Dormir a Voluntad.** Con una acción puedes quedarte dormido, incluso con dolor, ruido o peligro. Duermes de la manera normal y te pueden despertar como siempre. Este sueño te deja caer en la Errancia solo y lejos de los caminos que conoces, y puede haber un Arrullo cerca: el GM lo decide, o tira en secreto. Un kalashtar al que se come un Arrullo no vuelve a dormir nunca, y puede volverse uno de los Agrisados.",
+  "**Season of the Roam.** Choose the season you dream from the table below. Your eyes take one of its colors; pick the shade. You know its cantrip, and you learn its spells at levels 3 and 5. (See Species spells.)": "**Estación de la Errancia.** Elige en la tabla de abajo la estación desde la que sueñas. Tus ojos toman uno de sus colores; escoge el tono. Conoces su truco, y aprendes sus conjuros en los niveles 3 y 5. (Ver Conjuros de especie.)"
  },
  "credit": "Traits for dragonborn, dwarves, elves, gnomes, goliaths, halflings, humans, orcs, and tieflings follow the System Reference Document 5.2 by Wizards of the Coast LLC, used under the Creative Commons Attribution 4.0 International License. The other peoples are original to Kalvatar."
 }

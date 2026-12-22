@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-22, Flare: kalashtar eye shades
+
+- From Kafeii: each season has a range of eye colors (Long Silence also blue, grey, electric blue; Burning Crown honey, amber, yellow), and some dreamers dream with the Unbound. Six shades a season; the season cards have buttons that recolor the eyes. Shades live in `boons.js`.
+- Written by Flare, awaiting Kafeii's yes or no: the other shades, and the Unbound's dreamers having clear, glass-like eyes that borrow the color in front of them (secrets wall only; in public, only that a very few never take a color).
+
 ## 2026-12-22, Flare: cards for what a people gives you
 
 - At Kafeii's request, What the season gives in `kalashtar` is drawn as cards: shared traits with a line icon, and four night cards with the dreamer's eyes in the season's color. The season cards also replace the table on `#adventurers/traits/kalashtar`.

@@ -17,7 +17,13 @@
 .boon-lid{fill:color-mix(in srgb,var(--eye) 16%,#081012);stroke:var(--eye);stroke-width:1.2}
 .boon-iris{fill:var(--eye)}.boon-pupil{fill:#081012}.boon-spark{fill:#fff}
 .article-prose .boon-season h3,.adventurers .boon-season h4{margin:0;font:600 25px/1.2 var(--serif);color:#fbf3dd;letter-spacing:0;text-transform:none}
-.article-prose .boon-season .boon-when,.adventurers .boon-season .boon-when{margin:3px 0 14px;font:italic 16px/1.4 var(--serif);color:var(--eye)!important}
+.article-prose .boon-season .boon-when,.adventurers .boon-season .boon-when{margin:3px 0 6px;font:italic 16px/1.4 var(--serif);color:var(--eye)!important}
+.boon-shades{display:flex;justify-content:center;margin:0 0 8px}
+.boon-shade{appearance:none;flex:0 1 44px;min-width:0;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.boon-shade::before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#081012 0 3px,var(--shade) 3.6px);box-shadow:0 0 0 1px #0a1518;transition:box-shadow .15s}
+.boon-shade:hover::before{box-shadow:0 0 9px var(--shade)}
+.boon-shade[aria-pressed=true]::before{box-shadow:0 0 0 3px #0a1518,0 0 0 4.5px var(--shade)}
+.boon-shade:focus-visible{outline:2px solid var(--eye);outline-offset:-4px;border-radius:6px}
 .boon-season dl{margin:0;text-align:left}
 .boon-season dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--eye) 24%,transparent)}
 .boon-season dt{font:14px/1.4 var(--serif);color:#c9c8b4;white-space:nowrap}

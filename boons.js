@@ -14,11 +14,26 @@ window.KalvatarBoons = (() => {
  const lid = 'M4 21C15 5 37 3 54 19 40 32 17 33 4 21Z';
  const one = `<path class="boon-lid" d="${lid}"/><circle class="boon-iris" cx="30" cy="18" r="9.5"/><circle class="boon-pupil" cx="30" cy="18" r="3.6"/><circle class="boon-spark" cx="33.5" cy="14.5" r="1.5"/>`;
  const eyes = `<svg class="boon-eyes" viewBox="0 0 160 38" aria-hidden="true" focusable="false"><g>${one}</g><g transform="translate(160 0) scale(-1 1)">${one}</g></svg>`;
+ /* Shades by season: color, English, Spanish. The first is the one the card opens with. */
+ const shades = {
+  bloom: [['#8fdc8a', 'Spring green', 'Verde primavera'], ['#c9ea6b', 'New leaf', 'Hoja nueva'], ['#3fbf83', 'Jade', 'Jade'], ['#8fae4a', 'Moss', 'Musgo'], ['#8fe3cf', 'Sea glass', 'Vidrio de mar'], ['#f5a9c4', 'Blossom', 'Flor de cerezo']],
+  crown: [['#f6c652', 'Gold', 'Dorado'], ['#e8a33a', 'Honey', 'Miel'], ['#e0812b', 'Amber', 'Ámbar'], ['#ffe94a', 'Yellow', 'Amarillo'], ['#fbe9ae', 'Noon', 'Mediodía'], ['#d9925f', 'Copper', 'Cobre']],
+  harvest: [['#f0705a', 'Red', 'Rojo'], ['#e23a45', 'Crimson', 'Carmesí'], ['#c04a72', 'Wine', 'Vino'], ['#c96a3e', 'Rust', 'Óxido'], ['#ff8a3c', 'Ember', 'Brasa'], ['#b8735a', 'Dry leaf', 'Hoja seca']],
+  silence: [['#e6f3fb', 'White', 'Blanco'], ['#a3cdf0', 'Ice blue', 'Azul hielo'], ['#2fa8ff', 'Electric blue', 'Azul eléctrico'], ['#a9b4bd', 'Grey', 'Gris'], ['#5f86d8', 'Deep winter', 'Azul de invierno'], ['#bdb4ee', 'Frost violet', 'Violeta escarcha']]
+ };
+ const say = (en, es) => window.Pack2 ? window.Pack2.text(en, es) : en;
+ document.addEventListener('click', event => {
+  const b = event.target.closest('.boon-shade'); if(!b) return;
+  const card = b.closest('.boon-season');
+  card.style.setProperty('--eye', b.dataset.shade);
+  card.querySelectorAll('.boon-shade').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  card.querySelector('.boon-shade-name').textContent = b.getAttribute('aria-label');
+ });
  /* rows: [name, eye color, spell, spell, spell]; heads: the matching labels. fmt escapes and formats a cell. */
  function seasons(heads, rows, tones, fmt, tag = 'h3') {
   return `<div class="boon-seasons">${rows.map((r, i) => {
    const plain = r[0].replace(/\*\*/g, ''), m = plain.match(/^(.+?) \((.+)\)$/);
-   return `<article class="boon-season" data-tone="${tones[i]}">${eyes}<${tag}>${fmt(m ? m[1] : plain)}</${tag}><p class="boon-when">${m ? fmt(m[2]) + ' · ' : ''}${fmt(heads[1])}: ${fmt(r[1].toLowerCase())}</p><dl>${r.slice(2).map((s, j) => `<div><dt>${fmt(heads[j + 2])}</dt><dd>${fmt(s.replace(/\*/g, ''))}</dd></div>`).join('')}</dl></article>`;
+   return `<article class="boon-season" data-tone="${tones[i]}">${eyes}<${tag}>${fmt(m ? m[1] : plain)}</${tag}><p class="boon-when">${m ? fmt(m[2]) + ' · ' : ''}${fmt(heads[1])}: <span class="boon-shade-name" aria-live="polite">${say(shades[tones[i]][0][1], shades[tones[i]][0][2])}</span></p><div class="boon-shades" role="group" aria-label="${say('Eye shades', 'Tonos de ojos')}">${shades[tones[i]].map(([hex, en, es], k) => `<button type="button" class="boon-shade" data-shade="${hex}" style="--shade:${hex}" aria-label="${say(en, es)}" title="${say(en, es)}" aria-pressed="${k === 0}"></button>`).join('')}</div><dl>${r.slice(2).map((s, j) => `<div><dt>${fmt(heads[j + 2])}</dt><dd>${fmt(s.replace(/\*/g, ''))}</dd></div>`).join('')}</dl></article>`;
   }).join('')}</div>`;
  }
  function section(s, fmt) {
