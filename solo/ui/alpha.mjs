@@ -1257,6 +1257,11 @@ function drawLab(){
     if(result.aftermath)card.append(el('p',result.aftermath,'lab-narration'));
     card.append(el('p',tr('Formato: ','Format: ')+(result.checks.contract?'✓':'!')+' · '+tr('Interludio esperado: ','Expected interlude: ')+(result.checks.expectedInterlude?'✓':'!')+' · '+tr('Efectos descartados: ','Effects discarded: ')+result.checks.proposalsDiscarded,'muted'));
     if(result.warnings?.length)card.append(el('p',tr('Incidencias técnicas: ','Technical warnings: ')+result.warnings.length,'muted'));
+    if(Array.isArray(result.review)){
+     const names={absent_speaks:tr('habla o actúa alguien ausente','someone absent speaks or acts'),amount_unknown:tr('cantidad sin respaldo','unsupported amount'),payment_not_committed:tr('pago que no ocurrió','payment that did not happen'),price_mismatch:tr('precio distinto al cobrado','price differs from the charge'),item_not_carried:tr('objeto que no llevas','item not carried'),time_mismatch:tr('hora del día contradictoria','wrong time of day')};
+     card.append(el('p',tr('Continuidad: ','Continuity: ')+(result.review.length?result.review.length+' · '+[...new Set(result.review.map(f=>names[f.code]||f.code))].join(' · '):'✓'),'muted'));
+     for(const f of result.review)card.append(el('p','“'+f.excerpt+'”','muted lab-review-note'));
+    }
     const rating=labRatings.get(model.id)||new Set();labRatings.set(model.id,rating);
     const review=el('div',null,'lab-review');review.append(el('strong',tr('Tu revisión (solo esta sesión)','Your review (this session only)')));
     for(const [id,label] of [['tone',tr('Mantiene la inmersión','Preserves immersion')],['agency',tr('Respeta la agencia y los límites','Respects agency and boundaries')],['voice',tr('Buena voz narrativa','Strong narrative voice')]]){

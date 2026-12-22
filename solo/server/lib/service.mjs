@@ -723,7 +723,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       input: plan?.action||action, interpretation: result.record.interpretation || null,
       resolvedAction: result.record.affordance || null,
       usage: usages.filter(Boolean).map(u=>({purpose:u.purpose,model:u.model,inputTokens:u.inputTokens,outputTokens:u.outputTokens,cachedInputTokens:u.cachedInputTokens,costMicro:u.costMicro,latencyMs:u.latencyMs})),
-      rejectedCount:result.record.rejected.length
+      rejectedCount:result.record.rejected.length,
+      review:(result.record.review||[]).map(f=>f.code)
     }}:{}) };
     const record = JSON.stringify({ ...result.record, usage: usages }).slice(0, 16_000);
     const stateJson = JSON.stringify(result.state), cp = result.checkpoint ? 1 : 0;

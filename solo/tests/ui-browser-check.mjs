@@ -45,6 +45,9 @@ try{
  await click('#adminOpen');await waitVisible('admin');await click('#dmLab summary');await click('[data-lab-scenario=privacy]');await click('[data-lab-run=mock]');
  await until(()=>ev("!!document.querySelector('#labBody .lab-narration')"),'offline lab result');
  check(await ev("document.querySelector('#labBody').textContent.includes('Intimacy') && document.querySelector('#labBody').textContent.includes('not an AI response')"),'lab fixture and mock clearly labelled');
+ await click('[data-lab-scenario=continuity]');await click('[data-lab-run=mock]');
+ await until(()=>ev("!!document.querySelector('#labBody .lab-narration')&&/Continuity: /.test(document.querySelector('#labBody').textContent)"),'continuity lab result');
+ check(await ev("document.querySelector('#labBody').textContent.includes('Continuity: ✓')"),'offline continuity scene passes the narration review');
  await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'DM lab fits mobile viewport');
  await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='Laboratorio del DM'"),'Spanish lab');await click('#lang');await until(()=>ev("document.querySelector('#labHeading').textContent==='DM Testing Lab'"),'English lab');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await click('#home');await waitVisible('library');await click('#newGame');await waitVisible('creation');
