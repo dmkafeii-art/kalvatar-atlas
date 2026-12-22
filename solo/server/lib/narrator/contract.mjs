@@ -20,11 +20,17 @@ const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 export function validateInterpretation(obj, ctx) {
   const errors = [];
   if (!isObj(obj)) return { ok: false, value: null, errors: ['not an object'] };
-  for (const k of Object.keys(obj)) if (!['affordance', 'intent', 'check'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
+  for (const k of Object.keys(obj)) if (!['affordance', 'intent', 'check', 'deal'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
   const value = { affordance: null, intent: '', check: null };
   if (obj.affordance != null) {
     if (typeof obj.affordance === 'string' && ctx.affordances.some(a => a.id === obj.affordance)) value.affordance = obj.affordance;
     else errors.push('affordance not offered');
+  }
+  // A reading of the wish, never a price or a payment: the engine sets both.
+  if (value.affordance === 'deal:propose') {
+    const d = obj.deal;
+    if (isObj(d) && Number.isInteger(d.days) && d.days >= 1 && d.days <= 60) value.deal = { days: d.days, meals: [...new Set(Array.isArray(d.meals) ? d.meals.filter(m => ['breakfast', 'lunch', 'dinner'].includes(m)) : [])], companions: d.companions === true };
+    else errors.push('stay without a valid number of days');
   }
   if (obj.intent != null) value.intent = typeof obj.intent === 'string' ? cleanText(obj.intent, LIMITS.intent) : '';
   if (obj.check != null) {

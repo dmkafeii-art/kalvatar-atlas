@@ -2,6 +2,7 @@ import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIden
 import { SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
+import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealRates, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
@@ -13,7 +14,7 @@ import { applyInventoryCorrection, customInventoryContext, correctionRequest, dr
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
 import { advanceDirector, expireDirector, resolveDirector, directorActions, directorView, matchDirectorAction, directorChanges } from './world-director.mjs';
-import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, isScheduledRosterNpc } from './living-world.mjs';
+import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, firstImpression, isScheduledRosterNpc } from './living-world.mjs';
 import { hasLocalRoutine, holdRoutinePhase } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
@@ -593,7 +594,8 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(!basket.length||basket.length>8||basket.some(x=>!x.a||x.qty>20))return cannot();
-    const total=basket.reduce((n,x)=>n+x.a.price*x.qty,0);
+    const confirming=accept||bareYes||/^(?:it|them|that|those|eso|ese|esa|esos|esas)$/.test(raw);
+    const total=basket.reduce((n,x)=>n+x.a.price*x.qty,0)-(confirming?validQuote?.discount||0:0);
     const names=lang=>basket.map(x=>x.qty+' × '+world.item(x.a.item).item[lang]).join(', ');
     if(quote||(!accept&&!bareYes&&!/^(?:it|them|that|those|eso|ese|esa|esos|esas)$/.test(raw)&&basket.some(x=>x.a.variable)))return {id:'look:quote',kind:'look',minutes:2,label:{en:'Ask the price',es:'Pregunta el precio'},quote:basket.map(x=>({id:x.a.item,qty:x.qty,price:x.a.price})),marketResult:'quote',outcome:{text:{en:names('en')+' — '+appraisalMoney(total,'en')+'. Confirm this offer to complete the purchase; nothing has been charged.',es:names('es')+' — '+appraisalMoney(total,'es')+'. Confirma esta oferta para completar la compra; no se ha descontado nada.'},effects:[]}};
     if(total>state.purse.bits)return {...fail('You cannot afford this purchase ('+total+' Bits). Nothing was charged.','No puedes pagar esta compra ('+total+' Olas). No se descontó nada.'),...(validQuote?.tip&&(accept||bareYes)?{keepQuote:true,shopPayment:true}:{})};
@@ -691,7 +693,7 @@ export function createEngine({ world, scenarios = [] }) {
         outcome:{text:{en:'The order is '+qty+' × '+item.en+' for '+appraisalMoney(total,'en')+'. Confirm this complete order; no money has changed hands.',es:'El pedido es '+qty+' × '+item.es+' por '+appraisalMoney(total,'es')+'. Confirma el pedido completo; no ha cambiado de manos ninguna moneda.'},effects:[]}};
     }
     if(!valid)return clarify('There is nothing outstanding on the bill. I have not taken any more coins. Tell me which garments you want and I can give you the total.','No hay ninguna cuenta pendiente. No he cobrado más monedas. Dime qué prendas quieres y te doy el total.');
-    const total=pending.items.reduce((sum,x)=>sum+x.qty*x.price,0);
+    const total=pending.items.reduce((sum,x)=>sum+x.qty*x.price,0)-(pending.discount||0);
     if(amount!==null&&amount!==total)return clarify('The outstanding total is '+appraisalMoney(total,'en')+'. No money was taken. Confirm the exact bill or change the order.','El total pendiente es '+appraisalMoney(total,'es')+'. No se ha descontado nada. Confirma la cuenta exacta o cambia el pedido.',true);
     const due=total+(tip?.bits||0);
     if(due>state.purse.bits)return clarify('The purchase and tip total '+checkoutMoney(due,'en')+'. You do not have enough in your purse. Neither was charged.','La compra y la propina suman '+checkoutMoney(due,'es')+'. No tienes suficiente dinero en la bolsa. No se ha cobrado ninguna.',true);
@@ -702,6 +704,249 @@ export function createEngine({ world, scenarios = [] }) {
     const names=lang=>pending.items.map(x=>x.qty+' × '+textOf(world.item(x.id).item,lang)).join(', ');
     if(tip)return result;
     return {...result,shopPayment:true,outcome:{...result.outcome,text:{en:'You pay '+appraisalMoney(total,'en')+' and receive '+names('en')+'.',es:'Pagas '+appraisalMoney(total,'es')+' y recibes '+names('es')+'.'}}};
+  }
+
+  // ---------------------------------------------------------------- deals: stays, board, hires
+  // One path for everything paid by the day. Reads the line, prices it, and returns the single action that moves
+  // the deal one stage on. The purse, the service and the record change together in applyResolvedStep, or not at all.
+  const dealMoney=(bits,lang)=>checkoutMoney(bits,lang).replace(/ \+ (?=[^+]*$)/u,lang==='es'?' y ':' and ').replace(/ \+ /gu,', ');
+  const INNKEEPING=/\b(?:inn|tavern|hostel|lodging|posad\w*|tabern\w*|hosped\w*|hostal\w*)/u;
+  const keepsInn=n=>Boolean(n)&&(n.shopKind==='inn'||n.status!=='companion'&&INNKEEPING.test(folded(n.role?.en)+' '+folded(n.role?.es)));
+  function innHost(state,text=''){
+    if(activeShop(state)||privateScene(state))return null;
+    const here=npcsHere(state).filter(n=>n.met&&keepsInn(n));
+    return activeInn(state)||here.find(n=>text&&namesIn(text,n))||here.find(n=>n.id===state.history.focus)||(here.length===1?here[0]:null);
+  }
+  const sameSpot=(state,x)=>Boolean(x)&&x.placeId===state.location.placeId&&(x.siteId??null)===(state.location.siteId??null);
+  const openDeal=state=>{const d=state.history.deal;return sameSpot(state,d)&&state.history.turns-d.turn<DEAL_TURNS&&!privateScene(state)&&(!d.npc||npcsHere(state).some(n=>n.id===d.npc))?d:null;};
+  const recentlySettled=state=>{const s=state.history.settled;return sameSpot(state,s)&&state.history.turns-s.turn<SETTLED_TURNS?s:null;};
+  const name1=(n,lang)=>n?textOf(n.name,lang):null;
+  const vary=(state,xs)=>xs[(state.history.turns+xs.length)%xs.length];
+  // A line said by the keeper, with the same facts in plain words for the record.
+  const spoken=(npc,lang,lead,line,plain)=>npc?name1(npc,lang)+' '+lead+' “'+line+'”':plain;
+  const upper=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+  function dealAct(state,id,npc,label,text,say,{minutes=0,effects=[],deal=null,...extra}={}){
+    return {id:'deal:'+id,kind:'deal',...(npc?{npc:npc.id}:{}),minutes,label,outcome:{text,say,effects,deal},...extra};
+  }
+  function dealQuote(state,d,npc,{note=null,hold=false}={}){
+    const total=dealTotal(d),T=lang=>upper(termsText(d,dealMoney,state.npcs,lang)),again=state.history.deal&&dealTotal(state.history.deal)===total&&state.history.deal.days===d.days&&!note;
+    const people=1+d.guests.length,board=d.board?{en:' The room is '+dealMoney(d.unit,'en')+' a night, and each meal '+dealMoney(d.board/(d.days*people*Math.max(1,d.meals.length-(d.gift||[]).length)),'en')+' a head.',es:' El cuarto son '+dealMoney(d.unit,'es')+' por noche, y cada comida '+dealMoney(d.board/(d.days*people*Math.max(1,d.meals.length-(d.gift||[]).length)),'es')+' por persona.'}:{en:'',es:''};
+    if(d.kind!=='lodging'||d.addon){board.en='';board.es='';}
+    const money=lang=>dealMoney(total,lang),pre=lang=>note?note[lang]+' ':'';
+    const text={en:pre('en')+T('en')+': '+money('en')+'. Nothing has been paid yet.',es:pre('es')+T('es')+': '+money('es')+'. Todavía no se ha pagado nada.'};
+    const lead={es:hold?'niega con la cabeza, sin perder la calma.':again?'da un golpecito en la página.':vary(state,['hace la cuenta en el margen del libro.','lo piensa un momento, contando con los dedos.','pasa una página y apunta.']),
+      en:hold?'shakes their head, unbothered.':again?'taps the page.':vary(state,['works the sum in the margin of the ledger.','thinks it over, counting on their fingers.','turns a page and writes.'])};
+    const close={es:hold?' Es lo mejor que puedo hacer. Tuyo si lo quieres.':again?' Sigue en pie.':' Cuando quieras.',en:hold?' It’s the best I can do. Yours if you want it.':again?' It still stands.':' Whenever you like.'};
+    const say=lang=>spoken(npc,lang,lead[lang],pre(lang)+T(lang)+': '+money(lang)+'.'+board[lang]+close[lang],text[lang]);
+    return dealAct(state,'quote',npc,{en:'Price: '+T('en'),es:'Precio: '+T('es')},text,{en:say('en'),es:say('es')},{minutes:2,deal:{store:{...d,turn:state.history.turns+1}},dealStage:'quote'});
+  }
+  function dealClarify(state,npc,text,{keep=true,lead=null}={}){
+    return dealAct(state,'clarify',npc,{en:'Settle the terms',es:'Aclara el acuerdo'},text,{en:spoken(npc,'en',lead?.en||'looks up from the ledger.',text.en,text.en),es:spoken(npc,'es',lead?.es||'levanta la vista del libro.',text.es,text.es)},{deal:keep?null:{clear:true},dealStage:'clarify'});
+  }
+  function dealPay(state,d,npc,p={}){
+    const total=dealTotal(d),M=dealMoney,purse=state.purse.bits;
+    const given=p.given??p.amount??null;
+    if(given!=null&&given<total)return dealClarify(state,npc,{en:'That comes to '+M(total,'en')+', and '+M(given,'en')+' does not cover it. No coin has changed hands.',es:'Son '+M(total,'es')+', y '+M(given,'es')+' no alcanza. No ha cambiado de manos ninguna moneda.'});
+    const change=given!=null?given-total:0,tip=p.keep&&change?change:p.tip||0,back=change&&!p.keep?change-(p.tip&&p.tip<=change?p.tip:0):0;
+    if(total+tip>purse)return dealClarify(state,npc,{en:'It is '+M(total+tip,'en')+(tip?', tip included':'')+', and you are carrying '+M(purse,'en')+'. No coin has changed hands.',es:'Son '+M(total+tip,'es')+(tip?', con la propina':'')+', y llevas '+M(purse,'es')+'. No ha cambiado de manos ninguna moneda.'});
+    if(given!=null&&given>purse)return dealClarify(state,npc,{en:'You do not have '+M(given,'en')+' to hand over; you are carrying '+M(purse,'en')+'. The price is '+M(total,'en')+'. Nothing was taken.',es:'No tienes '+M(given,'es')+' para entregar; llevas '+M(purse,'es')+'. El precio es '+M(total,'es')+'. No se ha cobrado nada.'});
+    const room=activeRoom(state),extends_=d.kind==='lodging'&&!d.addon&&sameSpot(state,room);
+    const T=lang=>termsText(d,M,state.npcs,lang),brief=lang=>d.kind!=='lodging'||d.addon?upper(T(lang)):upper(daysText(d.days,d.kind,lang))+(d.meals.length?(lang==='es'?' con ':' with ')+mealText(d.meals,lang):''),who=lang=>npc?(lang==='es'?' a '+name1(npc,'es'):' '+name1(npc,'en')):'';
+    const text={en:'You pay'+who('en')+' '+M(total,'en')+': '+T('en')+(extends_?', added to the stay you already have':'')+'.'+(back?' You get '+M(back,'en')+' back from '+M(given,'en')+'.':'')+(tip?' You leave '+M(tip,'en')+' as a tip.':'')+' It is settled.',
+      es:'Le pagas'+who('es')+' '+M(total,'es')+': '+T('es')+(extends_?', que se suman a la estancia que ya tenías':'')+'.'+(back?' De '+M(given,'es')+' te devuelven '+M(back,'es')+'.':'')+(tip?' Dejas '+M(tip,'es')+' de propina.':'')+' Queda saldado.'};
+    if(!npc)text.es=text.es.replace('Le pagas','Pagas');
+    const lodging=d.kind==='lodging';
+    const lead={es:lodging?vary(state,['cuenta las monedas, las guarda en la caja y descuelga una llave.','desliza las monedas al cajón y escribe tu nombre en el libro.']):'cuenta las monedas y asiente.',en:lodging?vary(state,['counts the coins, drops them in the box and takes a key off its hook.','sweeps the coins into the drawer and writes your name in the ledger.']):'counts the coins and nods.'};
+    const line={es:(extends_?'Sumo '+daysText(d.days,d.kind,'es')+' más'+(d.meals.length?', con '+mealText(d.meals,'es'):'')+'. ':brief('es')+'. ')+'Todo pagado.'+(back?' Aquí tienes '+M(back,'es')+' de vuelta.':'')+(tip?' Y gracias por el detalle, no se me va a olvidar.':'')+(lodging&&!d.addon&&!extends_?' El cuarto es tuyo: entra y sal cuando quieras.':''),
+      en:(extends_?daysText(d.days,d.kind,'en')+' more'+(d.meals.length?', with '+mealText(d.meals,'en'):'')+'. ':brief('en')+'. ')+'All paid.'+(back?' Here’s '+M(back,'en')+' back.':'')+(tip?' And thank you for that. I won’t forget it.':'')+(lodging&&!d.addon&&!extends_?' The room’s yours: come and go as you please.':'')};
+    const label={en:upper(T('en')),es:upper(T('es'))},steps=[{id:'deal:'+d.kind,kind:'deal',label,bits:-total,minutes:5},...(tip?[{id:'tip',kind:'tip',label:{en:'Tip',es:'Propina'},bits:-tip,minutes:0}]:[])];
+    const payee=npc||(d.target?state.npcs[d.target]:null);
+    const effects=[{type:'bits',delta:-total,why:'service'},...(tip?[{type:'bits',delta:-tip,why:'tip'}]:[]),
+      ...(payee?[{type:'npc_memory',npc:payee.id,text:'The player paid in full: '+termsText(d,M,state.npcs,'en').slice(0,150)+' (turn '+(state.history.turns+1)+').'}]:[]),
+      ...(payee&&tip?[{type:'npc_memory',npc:payee.id,text:'Received a voluntary tip of '+tip+' Bits (turn '+(state.history.turns+1)+').'}]:[])];
+    return dealAct(state,'pay',npc,label,text,{en:spoken(npc,'en',lead.en,line.en,text.en),es:spoken(npc,'es',lead.es,line.es,text.es)},{minutes:5,effects,price:total+tip,checkoutSteps:steps,dealStage:'paid',deal:{settle:d,total,back}});
+  }
+  function tipOnly(state,npc,bits){
+    const M=dealMoney;
+    if(bits>state.purse.bits)return dealClarify(state,npc,{en:'You are carrying '+M(state.purse.bits,'en')+'. No tip was left.',es:'Llevas '+M(state.purse.bits,'es')+'. No has dejado propina.'},{lead:{en:'waits.',es:'espera.'}});
+    const text={en:'You leave '+M(bits,'en')+' as a tip for '+name1(npc,'en')+'.',es:'Dejas '+M(bits,'es')+' de propina para '+name1(npc,'es')+'.'};
+    return dealAct(state,'tip',npc,{en:'Tip for '+name1(npc,'en'),es:'Propina para '+name1(npc,'es')},text,{en:text.en+' “That’s kind of you.”',es:text.es+' “Muy amable.”'},{minutes:1,price:bits,dealStage:'paid',deal:{tip:bits},
+      effects:[{type:'bits',delta:-bits,why:'tip'},{type:'npc_memory',npc:npc.id,text:'Received a voluntary tip of '+bits+' Bits (turn '+(state.history.turns+1)+').'}]});
+  }
+
+  // Bargaining over a bill: granted outright, refused outright, or a Persuasion check when it could go either way.
+  function dealHaggle(state,d,npc,ask,{pays=null}={}){
+    if(d.haggled)return pays?null:dealQuote(state,d,npc,{hold:true});
+    const base=dealTotal(d),b=bargain(npc,d.days,d.base,ask);
+    if(b.granted){const n={...d,discount:Math.max(d.discount||0,b.granted)};return pays?dealPay(state,n,npc,pays):dealQuote(state,n,npc,{note:{en:'Fair enough, paying it all at once.',es:'Pagándolo todo de una vez, me parece justo.'}});}
+    if(b.absurd)return dealQuote(state,{...d,haggled:true},npc,{hold:true});
+    const won={...d,discount:Math.min(d.base-1,Math.max(d.discount||0,b.win)),haggled:true},lost={...d,discount:Math.max(d.discount||0,b.given||0),haggled:true};
+    const yes=pays&&dealTotal(won)<=(pays.amount??Infinity)?dealPay(state,won,npc,{tip:pays.tip}):dealQuote(state,won,npc,{note:{en:'You drive a fair bargain.',es:'Sabes negociar.'}});
+    const no=dealQuote(state,lost,npc,{hold:true});
+    return {id:'deal:haggle',kind:'deal',...(npc?{npc:npc.id}:{}),minutes:5,dealStage:'haggle',label:{en:'Bargain over the price ('+dealMoney(base,'en')+')',es:'Regatea el precio ('+dealMoney(base,'es')+')'},
+      check:{skill:'persuasion',dc:b.dc,mode:'normal'},success:{...yes.outcome,from:yes},failure:{...no.outcome,from:no}};
+  }
+
+  function dealRequest(state,raw,{ai=null}={}){
+    if(state.status!=='active'||activeShop(state)||privateScene(state))return null;
+    const heard=readDeal(raw,{judge:notAnAct}),p=ai?{...ai,text:folded(raw),act:heard?.act==='pay'?'pay':null,keep:heard?.keep,given:heard?.given,tip:heard?.tip}:heard;
+    if(!p||/\b(?:pasajes?|camarotes?|cubierta|travesia|passage|cabin|berth|deck|voyage|boletos?|tickets?)\b/u.test(p.text))return null;
+    const loc=state.location,rates=dealRates(world,loc.placeId),here=npcsHere(state).filter(n=>n.met||n.status==='companion');
+    const host=innHost(state,p.text),open=openDeal(state),done=recentlySettled(state),room=activeRoom(state),mine=sameSpot(state,room);
+    const named=here.filter(n=>namesIn(p.text,n)),focus=here.find(n=>n.id===state.history.focus)||null;
+    // Paid service by a person or a mount, unless the talk is about a room.
+    let kind='lodging',target=null;
+    if(p.hire&&!(p.lodging&&host)&&rates[p.hire]!=null){
+      if(isHiredPerson(p.hire)){
+        target=named.find(n=>hireKindOf(n)===p.hire)||here.filter(n=>hireKindOf(n)===p.hire).length===1&&here.find(n=>hireKindOf(n)===p.hire)||null;
+        if(!target&&!host)return null;
+      }
+      if(target||!isHiredPerson(p.hire))kind=p.hire;
+    }else if(!host&&!open&&focus&&hireKindOf(focus)&&p.days&&!p.lodging){kind=hireKindOf(focus);target=focus;}
+    const counterpart=kind==='lodging'?host||(open?.npc?state.npcs[open.npc]:null):target||(focus&&focus.status!=='companion'&&!focus.shopKind?focus:null);
+
+    // A tip on its own never needs a bill.
+    const pays=p.act==='pay';
+    if(!ai&&p.tip&&!p.days&&!open&&!p.meals.add.length&&!p.amount&&!notAnAct(raw)){
+      const to=named.find(n=>n.status!=='companion')||host||(focus&&focus.status!=='companion'?focus:null);
+      return to?tipOnly(state,to,p.tip):null;
+    }
+    if(open&&p.cancel&&!p.days)return dealClarify(state,counterpart,{en:'No harm done. Ask again if you change your mind.',es:'No pasa nada. Si cambias de idea, aquí estoy.'},{keep:false,lead:{en:'closes the ledger.',es:'cierra el libro.'}});
+    // Already paid moments ago: the same words again are not a second order.
+    if(done&&!open&&pays&&!p.more&&!p.wantsLess&&!p.asks&&!p.meals.add.length&&(!p.days||p.days===done.days)&&done.kind===kind){
+      if(p.keep&&done.back&&counterpart)return tipOnly(state,counterpart,done.back);
+      return dealAct(state,'settled',counterpart,{en:'Already paid',es:'Ya está pagado'},{en:'It is already paid: '+daysText(done.days,done.kind,'en')+'. Nothing more was charged.',es:'Ya está pagado: '+daysText(done.days,done.kind,'es')+'. No se ha cobrado nada más.'},
+        {en:spoken(counterpart,'en','waves the coin away.','You’ve paid already, '+daysText(done.days,done.kind,'en')+'. Put that away.','It is already paid. Nothing more was charged.'),es:spoken(counterpart,'es','aparta la moneda con un gesto.','Ya me pagaste, '+daysText(done.days,done.kind,'es')+'. Guarda eso.','Ya está pagado. No se ha cobrado nada más.')},{dealStage:'settled'});
+    }
+
+    // What the keeper already said counts: a stay talked over in the story becomes a real bill the first time
+    // the player acts on it, at the Atlas price, with a breakfast the keeper promised kept.
+    let days=p.days,gift=open?.gift||null,told=null,meals=new Set(open&&!p.week?open.meals:[]),addon=false;
+    if(!days&&!open&&mine&&host&&p.meals.add.length&&(pays||p.extra||p.asks||/\b(?:agreg|anad|inclu|sum|add|include)\w*/u.test(p.text))){days=nightsLeft(room,state.time.elapsedMinutes);addon=true;}
+    const last=host&&!open&&!done&&!addon?(host.lastExchange||(sameSpot(state,state.history.lastExchange)&&state.history.focus===host.id?state.history.lastExchange:null)):null;
+    if(last&&kind==='lodging'){
+      const reply=dealDays(last.reply),before=dealDays(last.player);
+      if(!days&&(p.act||p.wantsLess||p.offers||p.extra||p.meals.add.length)&&(reply.days||before.days))days=reply.days||before.days;
+      if(days&&(reply.days===days||before.days===days)){
+        told=coinAmounts(last.reply);
+        if(/\binclu\w+|\bincluded\b/u.test(folded(last.reply))&&dealMeals(last.reply).add.includes('breakfast')){meals.add('breakfast');gift=['breakfast'];}
+      }
+    }
+    if(!days&&open)days=open.days;
+    if(open?.addon&&!p.days)addon=true;
+    if(p.week)return kind==='lodging'&&!host?null:dealClarify(state,counterpart,{en:'A week? We count by the Cycle here, ten days. Seven nights, or a full Cycle?',es:'¿Una semana? Aquí contamos por jornadas, de diez días. ¿Siete noches, o la jornada completa?'});
+    if(!days&&host&&p.asks&&p.lodging)days=1;
+    if(!days)return null;
+    // Talk of days gone by, or of a voyage, is not an order.
+    if(!ai&&!open&&!pays&&!p.asks&&!p.wants&&!p.wantsLess&&!p.offers&&!p.extra&&!addon&&p.act!=='accept')return null;
+    if(p.partial&&(pays||p.act))return dealClarify(state,counterpart,{en:'I take it all at once or by the night, not in parts. Nothing was charged. Fewer nights, perhaps?',es:'Cobro todo de una vez o noche por noche, no por partes. No se ha cobrado nada. ¿Menos noches, tal vez?'});
+    if(kind==='lodging'){
+      if(rates.lodging==null||world.siteOf(loc.placeId,loc.siteId)?.kind==='venue')return null;
+      // Without a keeper in the scene, only an unmistakable request for a room books one at the district inn.
+      if(!host&&!open&&!(pays&&/\b(?:habitacion|cuarto|alojamiento|hospedaje|posada|room|lodgings?|inn)\b/u.test(p.text)))return null;
+      if(p.tonight&&!pays&&!p.asks)return null;
+      if(room&&!mine)return dealClarify(state,counterpart,{en:'You still hold a paid room in '+textOf(roomView(state).district||roomView(state).town,'en')+'. A second room was not booked and nothing was charged.',es:'Todavía tienes un cuarto pagado en '+textOf(roomView(state).district||roomView(state).town,'es')+'. No se reservó un segundo cuarto ni se cobró nada.'},{lead:{en:'raises an eyebrow.',es:'arquea una ceja.'}});
+    }
+    if(!Number.isInteger(days)||days<1||days>MAX_DAYS||mine&&!addon&&(room.nights||1)+days>400)return dealClarify(state,counterpart,{en:'I take bookings for up to '+MAX_DAYS+' days at a time. How many shall it be?',es:'Reservo hasta '+MAX_DAYS+' días de una vez. ¿Cuántos serían?'});
+    if(kind==='lodging'){for(const m of p.meals.add)meals.add(m);for(const m of p.meals.drop){meals.delete(m);if(gift)gift=gift.filter(x=>x!==m);}}else meals=new Set();
+    if(addon&&!p.meals.add.length&&!open)return null;
+    if(addon&&open?.addon)for(const m of open.meals)meals.add(m);
+    const party=state.party.companions.filter(id=>state.npcs[id]);
+    const guests=kind!=='lodging'?[]:[...new Set([...(open?.guests||(addon?room.guests||[]:[])),...(p.us?party:party.filter(id=>new RegExp('(?:para|con|for|with|y|and|e)\\s+(?:\\p{L}+\\s+)?'+folded(state.npcs[id].name.en).split(' ')[0].replace(/[^\p{L}]/gu,''),'u').test(p.text)))])].slice(0,6);
+    let d=priceDeal({placeId:loc.placeId,siteId:loc.siteId??null,npc:counterpart?.id||null,...(target?{target:target.id}:{}),kind,days,meals:MEALS.filter(m=>meals.has(m)),guests,...(gift?.length?{gift}:{}),...(addon?{addon:true}:{}),...(activeInn(state)&&kind==='lodging'?{innId:activeInn(state).id}:{}),...(open?.haggled?{haggled:true}:{})},addon?{...rates,lodging:0}:rates);
+    if(open?.discount)d.discount=Math.min(d.base-1,Math.floor(open.discount*d.base/open.base));
+    if(d.base<1||d.base>LIMITS.bits)return null;
+    const total=dealTotal(d);
+
+    // Less than the bill, said as an offer or a discount, is bargaining.
+    const extraFor=p.extra&&p.amount!=null&&p.meals.add.length?Math.max(0,p.meals.add.length*(1+guests.length)*days*(rates.meal||0)-p.amount):0;
+    const ask=p.less??(p.percent!=null?Math.max(1,Math.floor(d.base*p.percent/100)):extraFor||(p.offers&&p.amount!=null&&!p.extra&&p.amount<total&&(!pays||p.wantsLess||(p.days||open)&&p.amount*2>=total)?d.base-p.amount:null));
+    if(!ai&&(p.wantsLess||ask)){
+      const offer=pays&&(ask!=null)?{amount:p.offers?p.amount:undefined,tip:p.tip||0}:null;
+      const h=dealHaggle(state,d,counterpart,ask,{pays:offer});
+      if(h)return h;
+    }
+    const agreed=pays||(open||told?.includes(total))&&p.act==='accept'||open&&p.act==='yes'&&open.turn===state.history.turns;
+    // A figure the keeper gave in the story that does not match the Atlas is shown, never charged by surprise.
+    if(agreed&&!(p.asks&&p.act!=='pay')&&!(told?.length&&!told.includes(total)&&!(p.given>=total)&&!p.days))return dealPay(state,d,counterpart,p);
+    return p.asks||p.days||p.meals.add.length||p.meals.drop.length||p.extra||p.wantsLess||pays?dealQuote(state,d,counterpart):null;
+  }
+
+  // The clothing counter keeps its own basket (purchaseOffer); this adds bargaining, change and "keep it" to it.
+  function basketDeal(state,offered,raw){
+    const q=state.history.purchaseOffer;
+    if(!q||q.turn!==state.history.turns||!sameSpot(state,q)||state.status!=='active')return null;
+    const p=readDeal(raw,{judge:notAnAct}),vendor=activeShop(state);
+    if(!p||p.days||p.hire)return null;
+    const base=q.items.reduce((n,x)=>n+x.qty*x.price,0),total=base-(q.discount||0),M=dealMoney;
+    const names=lang=>q.items.map(x=>(x.qty>1?x.qty+' × ':'')+textOf(world.item(x.id).item,lang)).join(', ');
+    const quote=(discount,{hold=false,note=null}={})=>{
+      const due=base-discount,text={en:(note?note.en+' ':'')+names('en')+': '+M(due,'en')+'. Nothing has been paid yet.',es:(note?note.es+' ':'')+names('es')+': '+M(due,'es')+'. Todavía no se ha pagado nada.'};
+      const line=lang=>(note?note[lang]+' ':'')+names(lang)+': '+M(due,lang)+'.'+(hold?(lang==='es'?' No puedo bajar más.':' I can’t go lower.'):'');
+      return dealAct(state,'basket',vendor,{en:'Price: '+names('en'),es:'Precio: '+names('es')},text,{en:spoken(vendor,'en',hold?'smooths the cloth and shakes their head.':'smooths the cloth.',line('en'),text.en),es:spoken(vendor,'es',hold?'alisa la tela y niega con la cabeza.':'alisa la tela.',line('es'),text.es)},{minutes:3,dealStage:'quote',deal:{basket:{...q,discount,haggled:true}}});
+    };
+    if(p.given!=null&&p.given>=total&&(p.act==='pay')){
+      const tip=p.keep?p.given-total:p.tip||0;
+      if(p.given>state.purse.bits)return null;
+      const paid=marketRequest(state,offered,"I'll take it",{tipOverride:tip&&vendor?{bits:tip,npc:vendor.id}:null});
+      if(paid?.kind!=='buy')return paid;
+      const back=p.given-total-(p.keep?tip:0);
+      return {...paid,shopPayment:true,outcome:{...paid.outcome,text:{en:paid.outcome.text.en+(back&&!p.keep?' You get '+M(back,'en')+' back.':''),es:paid.outcome.text.es+(back&&!p.keep?' Te devuelven '+M(back,'es')+'.':'')}}};
+    }
+    const ask=p.less??(p.percent!=null?Math.max(1,Math.floor(base*p.percent/100)):p.offers&&p.amount<total&&p.act!=='pay'?base-p.amount:null);
+    if(!p.wantsLess&&ask==null)return null;
+    if(q.haggled)return quote(q.discount||0,{hold:true});
+    const b=bargain(vendor,1,base,ask);
+    if(b.granted)return quote(b.granted);
+    if(b.absurd)return quote(0,{hold:true});
+    const yes=quote(b.win,{note:{en:'You drive a fair bargain.',es:'Sabes negociar.'}}),no=quote(0,{hold:true});
+    return {id:'deal:haggle',kind:'deal',...(vendor?{npc:vendor.id}:{}),minutes:5,dealStage:'haggle',label:{en:'Bargain over the price ('+M(total,'en')+')',es:'Regatea el precio ('+M(total,'es')+')'},check:{skill:'persuasion',dc:b.dc,mode:'normal'},success:{...yes.outcome,from:yes},failure:{...no.outcome,from:no}};
+  }
+
+  // Meals that come with a paid room are served, not sold.
+  const mealToday=(state,r,m)=>r.mealDay?.day===clockOf(state).dayOfStory&&r.mealDay.taken.includes(m);
+  const minuteOf=state=>{const c=clockOf(state).time;return c.hour*60+c.minute;};
+  const servingNow=(state,m)=>{const now=minuteOf(state);return now>=MEAL_HOURS[m][0]&&now<MEAL_HOURS[m][1];};
+  function boardActions(state,r){
+    return MEALS.filter(m=>r.meals?.[m]>0&&!mealToday(state,r,m)&&servingNow(state,m)).map(m=>({id:'lodging:meal:'+m,kind:'lodging',mealUse:m,minutes:20,label:{en:'Have your '+MEAL_NAMES[m].en+' (included)',es:(m==='dinner'?'Toma tu ':'Toma tu ')+MEAL_NAMES[m].es+' ('+(m==='dinner'?'incluida':'incluido')+')'},
+      outcome:{text:{en:'Your '+MEAL_NAMES[m].en+' is served. It came with the room; there is nothing to pay.',es:(m==='dinner'?'Te sirven la cena. Venía':'Te sirven el '+MEAL_NAMES[m].es+'. Venía')+' con el cuarto; no hay nada que pagar.'},effects:[]}}));
+  }
+  function mealRequest_(state,offered,raw){
+    const r=activeRoom(state);
+    if(!r?.meals||!sameSpot(state,r)||openDeal(state)||activeShop(state)||readDeal(raw)?.days)return null;
+    const t=folded(raw),why=notAnAct(raw);
+    if(['negation','hypothetical','inquiry'].includes(why)||/\b(?:cuanto|how much|agreg\w*|anad\w*|incluye\w*|incluir|add|include|manana|tomorrow|compr\w+|buy|propina|tip)\b/u.test(t.replace(/\b(?:esta|por la|de la|in the|this) (?:manana|morning)\b/gu,'')))return null;
+    if(!/\b(?:pido|pedir|quiero|quisiera|tomo|tomar|como|comer|desayun\w+|almuerz\w+|almorz\w+|cen(?:o|ar|amos)|sirv\w+|trae\w*|traig\w+|bajo a|vengo a|vamos a|me siento|order|have|eat|want|like|bring|serve|sit down|ask for|come down)\b/u.test(t))return null;
+    const asked=MEALS.find(m=>dealMeals(raw).add.includes(m))||(/\b(?:desayunar|desayuno|desayunamos)\b/u.test(t)?'breakfast':/\b(?:almorzar|almorzamos)\b/u.test(t)?'lunch':/\b(?:ceno|cenar|cenamos)\b/u.test(t)?'dinner':/\b(?:comida|algo de comer|meal|something to eat)\b/u.test(t)?MEALS.find(m=>r.meals[m]>0&&!mealToday(state,r,m)&&servingNow(state,m)):null);
+    if(!asked||!r.meals[asked])return null;
+    const ready=offered.find(a=>a.id==='lodging:meal:'+asked&&a.available);
+    if(ready)return ready;
+    const es=MEAL_NAMES[asked].es,en=MEAL_NAMES[asked].en,la=asked==='dinner'?'La cena':'El '+es;
+    const text=mealToday(state,r,asked)?{en:'You already had today’s '+en+'. Nothing was charged.',es:'Hoy ya tomaste '+(asked==='dinner'?'la cena':'el '+es)+'. No se cobró nada.'}:{en:upper(en)+' is included with your room, but the kitchen is not serving it at this hour. Nothing was charged.',es:la+' está incluid'+(asked==='dinner'?'a':'o')+' con tu cuarto, pero a esta hora la cocina no '+(asked==='dinner'?'la':'lo')+' sirve. No se cobró nada.'};
+    return {id:'look:board',kind:'look',minutes:0,dealStage:'clarify',label:{en:'Ask for '+en,es:'Pide '+(asked==='dinner'?'la cena':'el '+es)},outcome:{text,effects:[]}};
+  }
+  const directDealOf=(state,offered,raw)=>mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
+  function isLocalDeal(state,action,catalog=[]){
+    if(state.status!=='active'||state.pendingCheck)return false;
+    if(action.type==='choice')return action.choiceId==='deal:confirm'||/^lodging:meal:/u.test(action.choiceId||'');
+    if(action.type!=='free')return false;
+    const input=splitPlayerInput(action.text||'');
+    if(input.outOfCharacter.length||!onlyBusiness(input.inCharacter))return false;
+    state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
+    const offered=affordances(state,catalog);
+    if(shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter)?.kind==='buy')return false;
+    const x=directDealOf(state,offered,input.inCharacter);
+    return Boolean(x&&!x.check);
+  }
+  // Who the keeper is, how they trade, and what is already closed. Facts for the narrator, never a new offer.
+  function tradeContext(state){
+    const lang=state.language,host=innHost(state)||activeShop(state),d=openDeal(state),s=recentlySettled(state),services=activeServices(state);
+    if(!host&&!d&&!s&&!services.length)return null;
+    return {...(host?{keeper:host.id,temper:temperOf(host),...(pastTips(host)?{rememberedTipsBits:pastTips(host)}:{})}:{}),
+      ...(d?{openQuote:{terms:termsText(d,dealMoney,state.npcs,lang),totalBits:dealTotal(d),paid:false,...(d.haggled?{final:true}:{})}}:{}),
+      ...(s?{settled:{paid:true,totalBits:s.total,days:s.days,note:'Closed. Never quote, ask for coins or confirm it again; move the scene on.'}}:{}),
+      ...(services.length?{services:services.map(x=>({what:HIRE_NAMES[x.kind][lang],...(x.npc?{npc:x.npc}:{}),paid:true,daysLeft:Math.ceil((x.expiresAt-state.time.elapsedMinutes)/DAY)}))}:{})};
   }
 
   function startable() {
@@ -820,7 +1065,7 @@ export function createEngine({ world, scenarios = [] }) {
   const roomView = state => {
     const r=activeRoom(state);if(!r)return null;
     const site=r.siteId?world.siteOf(r.placeId,r.siteId):null;
-    return {...r,town:world.entry(r.placeId)?.title,district:site?.name||site?.label||null,minutesLeft:r.expiresAt-state.time.elapsedMinutes,
+    return {...r,town:world.entry(r.placeId)?.title,district:site?.name||site?.label||null,minutesLeft:r.expiresAt-state.time.elapsedMinutes,nightsLeft:nightsLeft(r,state.time.elapsedMinutes),until:clockAt(state.time.epoch,r.expiresAt),board:MEALS.filter(m=>r.meals?.[m]>0).map(m=>({meal:m,name:MEAL_NAMES[m],left:r.meals[m],today:mealToday(state,r,m)})),shares:(r.guests||[]).map(id=>state.npcs[id]?.name).filter(Boolean),
       guest:r.guestId?state.npcs[r.guestId]?.name:null,invited:r.invitedId?state.npcs[r.invitedId]?.name:null};
   };
   const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:activePersonalPlace(state)?(state.language==='es'?'Dentro de '+activePersonalPlace(state).name+'. Acceso personal establecido; no es una posada. Solo los invitados están dentro; los demás compañeros esperan afuera.':'Inside '+activePersonalPlace(state).name+'. Established personal access; not an inn. Only invited guests are inside; other companions wait outside.'):(state.language==='es'?'Interior de tu cuarto privado en la posada. Solo las personas invitadas están dentro. Los compañeros no invitados esperan afuera, sin abandonar el grupo.':'Inside your rented private inn room. Only invited people are inside. Uninvited companions wait outside, without leaving the party.')} : publicKeeper(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Dentro de '+(activeInn(state)?'una posada':'una tienda de ropa')+' del distrito, atendida por '+publicKeeper(state).name.es+'. Los compañeros están contigo. No narres llegadas o salidas que no se hayan resuelto.':'Inside '+(activeInn(state)?'an inn':'a clothing shop')+' in this district, attended by '+publicKeeper(state).name.en+'. Your companions are here. Do not narrate uncommitted arrivals or exits.'}:(()=>{const scene=livingScene(world,state,clockOf(state));return {...scene,present:scene.present.filter(entry=>npcsHere(state).some(n=>n.entry===entry))};})();
@@ -850,6 +1095,7 @@ export function createEngine({ world, scenarios = [] }) {
       row('rent',{en:'Rent a private room for 24 hours ('+offer.price+' Bits)',es:'Alquila un cuarto privado por 24 horas ('+offer.price+' Olas)'},{en:'You pay for a private room for 24 hours and enter it. You have not slept; you may leave and return.',es:'Pagas un cuarto privado por 24 horas y entras. No has dormido; puedes salir y regresar.'},5,[{type:'bits',delta:-offer.price,why:'private-room-rental'}],{price:offer.price,available:state.purse.bits>=offer.price,reason:state.purse.bits>=offer.price?null:'purse'});
     }
     if(!r||r.placeId!==loc.placeId)return;
+    if(sameSpot(state,r))for(const a of boardActions(state,r))add(a);
     if(r.inside){
       row('leave',{en:'Leave your room',es:'Sal de tu cuarto'},{en:'You leave the private room; the reservation remains yours.',es:'Sales del cuarto privado; conservas la reserva.'},2);
       // A registered guest does not invalidate the player's paid room or forbid sleep.
@@ -872,8 +1118,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(r.expiresAt-state.time.elapsedMinutes<=duration)return;
     const move=loc.siteId===r.siteId?[]:[{type:'move',placeId:r.placeId,siteId:r.siteId}];
     row('return',{en:'Return to your paid room (free)',es:'Regresa a tu cuarto pagado (gratis)'},{en:'You return to the same room you already paid for. No further payment is due.',es:'Regresas al mismo cuarto que ya pagaste. No hay que pagar otra vez.'},duration,move);
-    for(const n of npcsHere(state).filter(n=>eligibleRoomGuest(state,n))){
-      if(r.invitedId===n.id)row('return:'+n.id,{en:'Go to your room with '+n.name.en,es:'Ve a tu cuarto con '+n.name.es},{en:n.name.en+' agreed to talk in private and accompanies you to your paid room.',es:n.name.es+' aceptó conversar en privado y te acompaña a tu cuarto pagado.'},duration,move,{npc:n.id});
+    for(const n of npcsHere(state).filter(n=>eligibleRoomGuest(state,n)||r.guests?.includes(n.id)&&n.met&&n.saveLocal&&n.status==='companion')){
+      if(r.invitedId===n.id||r.guests?.includes(n.id))row('return:'+n.id,{en:'Go to your room with '+n.name.en,es:'Ve a tu cuarto con '+n.name.es},r.guests?.includes(n.id)?{en:n.name.en+' comes with you to the room you paid for you both.',es:n.name.es+' va contigo al cuarto que pagaste para los dos.'}:{en:n.name.en+' agreed to talk in private and accompanies you to your paid room.',es:n.name.es+' aceptó conversar en privado y te acompaña a tu cuarto pagado.'},duration,move,{npc:n.id});
       else row('invite:'+n.id,{en:'Invite '+n.name.en+' to talk in your room',es:'Invita a '+n.name.es+' a conversar en tu cuarto'},null,2,[],{npc:n.id});
     }
   }
@@ -1072,7 +1318,7 @@ export function createEngine({ world, scenarios = [] }) {
     const here=npcsHere(state).filter(n=>n.met||n.status==='companion');
     const id=presentRecipient(state,ctx)||ctx.conversation.addressed?.id||(/\b(?:le|te|him|her|you)\b/u.test(folded(text))&&!ctx.conversation.calledName&&!ctx.conversation.absentAddressee?state.history.focus:null);
     const n=here.find(x=>x.id===id);
-    if(!n||n.shopKind)return null;
+    if(!n||n.shopKind==='clothing')return null;
     const ok=p.bits<=state.purse.bits,coins={en:p.bits+(p.bits===1?' Bit':' Bits'),es:p.bits+(p.bits===1?' Ola':' Olas')};
     return {id:'pay:'+n.id,kind:'pay',npc:n.id,minutes:2,price:p.bits,label:{en:'Give '+n.name.en+' '+coins.en,es:'Entrega '+coins.es+' a '+n.name.es},
       outcome:ok?{text:{en:'You hand '+n.name.en+' '+coins.en+'.',es:'Le entregas '+coins.es+' a '+n.name.es+'.'},effects:[{type:'bits',delta:-p.bits,why:'payment'}]}
@@ -1373,6 +1619,8 @@ export function createEngine({ world, scenarios = [] }) {
       const confirmation=marketRequest(state,list,state.history.purchaseOffer.explicitOnly?"I'll take it":'yes');
       if(confirmation?.kind==='buy')add({...confirmation,id:'buy:confirm:'+state.history.turns,label:{en:'Confirm: '+confirmation.label.en+' · '+(confirmation.checkoutTip?checkoutMoney(confirmation.price,'en'):appraisalMoney(confirmation.price,'en')),es:'Confirma: '+confirmation.label.es+' · '+(confirmation.checkoutTip?checkoutMoney(confirmation.price,'es'):appraisalMoney(confirmation.price,'es'))}});
     }
+    const deal=openDeal(state);
+    if(deal){const pay=dealPay(state,deal,deal.npc?state.npcs[deal.npc]:null);if(pay.dealStage==='paid')add({...pay,id:'deal:confirm',label:{en:'Pay: '+pay.label.en+' · '+checkoutMoney(pay.price,'en'),es:'Paga: '+pay.label.es+' · '+checkoutMoney(pay.price,'es')}});}
     if(!shop)companionMealActions(state,add);
     const bed = world.lodgingAt(loc.placeId);
     if (bed && activeRoom(state)?.placeId!==loc.placeId) {
@@ -1403,7 +1651,7 @@ export function createEngine({ world, scenarios = [] }) {
         outcome:{text:{en:'You set aside one '+it.name.en.toLowerCase()+'.',es:'Dejas un objeto: '+it.name.es+'.'},effects:[{type:'item_remove',item:it.localId,qty:1}]} });
     }
     for(const a of directorActions(world,state,list,npcsHere(state).map(n=>n.id)))add(a);
-    if(shop||inn)return list.filter(a=>a.shopVerb||a.id==='look'||a.id==='wait'||inn&&/^(?:lodging:|rest:|meal:)/u.test(a.id)||/^(?:buy:|talk:|social:|change:|consume:|drop:|move:|travel:|dismiss:|part:|approach:)/u.test(a.id));
+    if(shop||inn)return list.filter(a=>a.shopVerb||a.id==='look'||a.id==='wait'||inn&&/^(?:lodging:|rest:|meal:|deal:)/u.test(a.id)||/^(?:buy:|talk:|social:|change:|consume:|drop:|move:|travel:|dismiss:|part:|approach:)/u.test(a.id));
     return list;
   }
 
@@ -1617,7 +1865,8 @@ export function createEngine({ world, scenarios = [] }) {
       ...(activeShop(state)?{clothingShop:{keeper:activeShop(state).id,name:textOf(activeShop(state).name,lang)}}:{}),
       ...(activeInn(state)?{publicInn:{keeper:activeInn(state).id,name:textOf(activeInn(state).name,lang)}}:{}),
       companions:partyPresence(state).map(n=>({...n,name:textOf(n.name,lang)})),
-      lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:activeRoom(state).inside,minutesLeft:roomView(state).minutesLeft,guest:state.lodging.guestId,invited:state.lodging.invitedId}:null,
+      lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:activeRoom(state).inside,minutesLeft:roomView(state).minutesLeft,nightsLeft:roomView(state).nightsLeft,...(roomView(state).board.length?{mealsIncluded:roomView(state).board.map(b=>({meal:textOf(b.name,lang),left:b.left,...(b.today?{hadToday:true}:{})}))}:{}),...(roomView(state).shares.length?{alsoPaidFor:roomView(state).shares.map(n=>textOf(n,lang))}:{}),guest:state.lodging.guestId,invited:state.lodging.invitedId}:null,
+      ...(tradeContext(state)?{trade:tradeContext(state)}:{}),
       preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
       character: {
@@ -1630,8 +1879,8 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null, ...(interiorName(state)?{interior:textOf(interiorName(state),lang)}:{}) },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, memory: recallNpcMemory(n.memory,input.inCharacter) })),
-      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', ...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, memory: recallNpcMemory(n.memory,input.inCharacter) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang),...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}) })),
       quests,
       purse: state.purse.bits,
       ...(state.reckonersAccount?{reckonersSavingsBits:state.reckonersAccount.balanceBits}:{}),
@@ -1705,6 +1954,8 @@ export function createEngine({ world, scenarios = [] }) {
       if(d.bits||selected?.kind==='work')parts.push((es?'Cambio real de dinero: ':'Actual coin change: ')+sign(d.bits)+(es?' Olas':' Bits'));
       if(Object.hasOwn(d,'lodging')){
         if(!d.lodging)parts.push(es?'La habitación dejó de estar disponible.':'Rental ended.');
+        else if(selected?.kind==='deal')parts.push((es?'Pagado y vigente: ':'Paid and in force: ')+daysText(nightsLeft(after.lodging,after.time.elapsedMinutes),'lodging',lang));
+        else if(selected?.mealUse)parts.push(es?'Comida incluida en el alojamiento, sin cargo.':'Meal included with the room, no charge.');
         else if(selected?.id==='lodging:rent')parts.push(es?'Habitación alquilada y pagada.':'Room rented and paid.');
         else parts.push(es?(d.lodging.inside?'Dentro de la habitación alquilada.':'Fuera de la habitación alquilada.'):(d.lodging.inside?'Inside the rented room.':'Outside the rented room.'));
       }
@@ -1747,7 +1998,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
       else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
     }
-    if(restoring){delete next.history.purchaseOffer;delete next.history.krystaBrokerQuote;clearPublicInterior(next);}
+    if(restoring){delete next.history.deal;delete next.history.settled;delete next.history.purchaseOffer;delete next.history.krystaBrokerQuote;clearPublicInterior(next);}
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
     if(!restoring)reconcilePurseCoins(before,next);
 
@@ -1764,6 +2015,19 @@ export function createEngine({ world, scenarios = [] }) {
         home.inside=true;home.guestId=selected.npc||null;home.invitedId=null;
         if(home.guestId)placeNpc(next,home.guestId,home.placeId,home.siteId);
       }else if(home&&selected.personalPlaceVerb==='leave'){home.inside=false;home.guestId=null;home.invitedId=null;}
+      const plan=selected?.outcome?.deal;
+      if(plan?.store)next.history.deal=plan.store;
+      if(plan?.clear)delete next.history.deal;
+      if(plan?.basket)next.history.purchaseOffer={...plan.basket,turn};
+      if(plan?.settle){settleDeal(next,plan.settle,{turn,total:plan.total});if(plan.back)next.history.settled.back=plan.back;}
+      const open=next.history.deal;
+      if(open&&(!sameSpot(next,open)||turn-open.turn>=DEAL_TURNS||privateScene(next)||selected?.shopVerb||open.npc&&!npcsHere(next).some(n=>n.id===open.npc)))delete next.history.deal;
+      if(next.history.settled&&turn-next.history.settled.turn>=SETTLED_TURNS)delete next.history.settled;
+      if(next.services){next.services=activeServices(next);if(!next.services.length)delete next.services;}
+      if(selected?.mealUse&&next.lodging?.meals?.[selected.mealUse]>0){
+        const day=clockOf(next).dayOfStory,lodge=next.lodging;
+        lodge.meals[selected.mealUse]--;lodge.mealDay={day,taken:[...(lodge.mealDay?.day===day?lodge.mealDay.taken:[]),selected.mealUse]};
+      }
       if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:null,invitedId:null,...(activeInn(before)?{innId:activeInn(before).id}:{})};
       const r=activeRoom(next);
       if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;const keeper=r.innId&&next.npcs[r.innId];if(keeper?.shopKind==='inn'&&keeper.placeId===next.location.placeId&&(keeper.siteId??null)===(next.location.siteId??null)){keeper.status='present';next.history.publicInn=keeper.id;}}
@@ -2115,8 +2379,9 @@ export function createEngine({ world, scenarios = [] }) {
     const offered=action.type==='free'?allOffered.filter(a=>!isBrokerChoice(a.id)&&!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
     const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
-    const namedVenue=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
-    const directNavigation=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)):null;
+    const spokenDeal=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null;
+    const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
+    const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -2141,9 +2406,9 @@ export function createEngine({ world, scenarios = [] }) {
     const oocOnly = action.type === 'free' && ctx.input.oocOnly && !directAppraisal;
     // Work, company and coins offered to a person are settled by the engine, never by prose alone.
     const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
-    const agreement=spokenAct&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
-    const payment=spokenAct&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
-    const mealRequest=!resume&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
+    const agreement=spokenAct&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
+    const payment=spokenAct&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
+    const mealRequest=!resume&&!spokenDeal&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
       try{ctx.journalRecall=await recallJournal(ctx)}catch{ctx.journalRecall=[]}
@@ -2151,7 +2416,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     if(resume) {
       record.interpretation=resume.interpretation || null;
-      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) : null;
+      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) || (resume.selected==='deal:haggle'?directDealOf(state,offered,ctx.input.inCharacter):null) : null;
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
@@ -2161,6 +2426,8 @@ export function createEngine({ world, scenarios = [] }) {
       selected = offered.find(a => a.id === action.choiceId) || null;
       if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
+    } else if(spokenDeal&&state.status==='active'&&!goalCommand){
+      selected=spokenDeal;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-deal'};
     } else if(directShopPayment){
       selected=directShopPayment;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-shop-checkout'};
     } else if(directNavigation){
@@ -2183,7 +2450,7 @@ export function createEngine({ world, scenarios = [] }) {
         const contactSearch=!ctx.input.outOfCharacter.length&&(directContactSearch(ctx.input.inCharacter,offered)||contactLeadRoute(state,offered,ctx.input.inCharacter));
         const roomText=plain.replace(/^\*+|[.!*]+$/gu,'').trim();
         const roomRent=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:rent|book|alquilo|alquilar|reservo|reservar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText);
-        const roomReturn=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:return to|go back to|head back to|go to|regreso a|regresar a|vuelvo a|volver a|voy a)\s+(?:my room|my rented room|mi cuarto|mi cuarto alquilado|mi habitacion)$/u.test(roomText);
+        const roomReturn=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:return to|go back to|head back to|go to|go up to|head up to|subo a|subir a|me voy a|regreso a|regresar a|vuelvo a|volver a|voy a)\s+(?:my room|my rented room|mi cuarto|mi cuarto alquilado|mi habitacion)$/u.test(roomText);
         const roomLeave=/^(?:i leave (?:my|the) room|leave (?:my|the) room|salgo de (?:mi|el) cuarto|salgo de (?:mi|la) habitacion)$/u.test(roomText);
         const inviteMatch=roomText.match(/^(?:(?:i|quiero) )?(?:invite|ask|invito a|invitar a|le pido a) (.+?) (?:to(?: talk in| come to| go to)?|a(?: conversar en| hablar en| ir a| venir a)?) (?:my room|my rented room|mi cuarto|mi habitacion)$/u);
         const namedGuest=inviteMatch?npcsHere(state).filter(n=>[n.name.en,n.name.es,n.name.en.split(' ')[0],n.name.es.split(' ')[0]].some(x=>folded(x)===inviteMatch[1])): [];
@@ -2270,14 +2537,19 @@ export function createEngine({ world, scenarios = [] }) {
         // Social presets are deliberate button actions; typed requests retain their actual intent.
         // Purchases, outfit changes and consumption are only ever committed by the engine's own parsers
         // (an interpreted pick of them is refused below), so listing them would spend tokens on nothing.
-        const interpretCtx={...ctx,affordances:ctx.affordances.filter(a=>!['social','buy','change','consume'].includes(a.kind))};
+        const interpretCtx={...ctx,affordances:[...(innHost(state)?[{id:'deal:propose',kind:'deal',label:lang==='es'?'Acordar varias noches; indica deal: días (jornada=10), meals breakfast|lunch|dinner':'Arrange several nights; fill deal: days (Cycle=10), meals breakfast|lunch|dinner'}]:[]),...ctx.affordances.filter(a=>!['social','buy','change','consume','deal'].includes(a.kind))]};
         const res = await narrator.interpret(interpretCtx);
         record.calls.push(res.usage);
         const v = validateInterpretation(res.proposal, interpretCtx);
         record.interpretation = v.value;
         record.rejected.push(...v.errors.map(why => ({ stage: 'interpret', why })));
         if (!v.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable interpretation', 502);
-        if (v.value.affordance) {
+        if (v.value.affordance==='deal:propose') {
+          // The model only reads the wish. The engine prices it, and only the player's own words can pay.
+          const w=v.value.deal;
+          selected=w?dealRequest(state,ctx.input.inCharacter,{ai:{days:w.days,meals:{add:w.meals,drop:[]},us:w.companions,lodging:true,asks:false}}):null;
+          if(selected)record.interpretation={...v.value,affordance:selected.id,source:'local-deal'};else record.rejected.push({stage:'interpret',why:'the proposed stay could not be priced'});
+        } else if (v.value.affordance) {
           selected = offered.find(a => a.id === v.value.affordance && a.available) || null;
           if (!selected) record.rejected.push({ stage: 'interpret', why: 'affordance not available: ' + v.value.affordance });
         }
@@ -2376,16 +2648,16 @@ export function createEngine({ world, scenarios = [] }) {
     if(!resume && action.type==='free'&&!oocOnly&&state.status==='active'){
       const speech=folded(ctx.input.inCharacter);
       const bookedMention=/\b(?:i (?:already )?(?:have|rented|have rented|booked|paid for)|i've (?:rented|booked)|(?:ya )?(?:tengo|alquile|he alquilado|reserve|pague)) (?:a |my |the |un |una |mi |el |la )?(?:private room|room|cuarto|habitacion)\b/u.test(speech);
-      if(bookedMention && record.interpretation?.source!=='local-outfit' && (selected?.price!=null||selected?.kind==='rest'||selected?.kind==='travel'||selected?.kind==='move'||selected?.id==='lodging:return'||selected?.id==='lodging:leave')){
+      if(bookedMention && record.interpretation?.source!=='local-outfit' && record.interpretation?.source!=='local-deal' && (selected?.price!=null||selected?.kind==='rest'||selected?.kind==='travel'||selected?.kind==='move'||selected?.id==='lodging:return'||selected?.id==='lodging:leave')){
         selected=offered.find(a=>a.available&&a.id==='talk:'+ctx.conversation.focus?.id)||null;narratorCheck=null;
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'room-mention'};
       }
       if(selected?.id==='rest:inn'&&/\b(?:rent|book|alquil\w*|reserv\w*)\b/u.test(speech)&&/\b(?:room|cuarto|habitacion)\b/u.test(speech)){
         selected=null;narratorCheck=null;
       }
-      const inquiry=['local-sequence','local-shop-visit'].includes(record.interpretation?.source)?null:informationIntent(ctx.input.inCharacter);
+      const inquiry=['local-sequence','local-shop-visit','local-deal'].includes(record.interpretation?.source)?null:informationIntent(ctx.input.inCharacter);
       if(selected?.kind==='consume'&&record.interpretation?.source!=='local-consume'){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'consumption requires explicit owned item and consent'});}
-      if(['buy','change'].includes(selected?.kind)&&!['local-market','local-outfit','local-shop-checkout'].includes(record.interpretation?.source)){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'purchase requires an explicit confirmed market request'});}
+      if(['buy','change'].includes(selected?.kind)&&!['local-market','local-outfit','local-shop-checkout','local-deal'].includes(record.interpretation?.source)){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'purchase requires an explicit confirmed market request'});}
       if(inquiry==='meal'){
         selected=offered.find(a=>a.id==='look:meal')||offered.find(a=>a.id==='look');
         narratorCheck=null;
@@ -2422,6 +2694,7 @@ export function createEngine({ world, scenarios = [] }) {
       const r = skillCheck(state.character, selected.check.skill, { dc: selected.check.dc, mode: selected.check.mode || 'normal', rollD20: rollDie });
       check = { ...r, source: 'engine', stakes: null };
       branch = r.success ? selected.success : selected.failure;
+      if(branch.from)selected={...selected,...(branch.from.checkoutSteps?{checkoutSteps:branch.from.checkoutSteps}:{}),dealStage:branch.from.dealStage,...(branch.from.price!=null?{price:branch.from.price}:{}),outcome:branch};
     } else if (selected) {
       branch = selected.outcome;
     } else if (narratorCheck) {
@@ -2575,7 +2848,7 @@ export function createEngine({ world, scenarios = [] }) {
     const narrateCtx = {
       ...narrateBase,
       resolution: {
-        information: action.type==='free'&&!oocOnly&&!['local-sequence','local-shop-visit'].includes(record.interpretation?.source)?informationIntent(ctx.input.inCharacter):null,
+        information: action.type==='free'&&!oocOnly&&!['local-sequence','local-shop-visit','local-deal'].includes(record.interpretation?.source)?informationIntent(ctx.input.inCharacter):null,
         oocOnly, ...(selected?.initiative?{personalInitiative:selected.initiative}:{}), ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
@@ -2611,6 +2884,12 @@ export function createEngine({ world, scenarios = [] }) {
     const mealMessage=oocOnly&&mealRequest?textOf(mealRequest.message,lang):(selected?.mealFor||selected?.id==='look:meal-order')?textOf(branch.text,lang):null;
     const directedUnavailableText=directionUnavailable?(castDraft?(lang==='es'?'No veo a '+castDraft.name.es+' en esta escena. Si ya estaba contigo, confírmalo abajo y continúo con su respuesta. Tu personaje no ha hablado ni actuado.':'I do not see '+castDraft.name.en+' in this scene. If they were already with you, confirm below and I will continue with their reply. Your character has not spoken or acted.'):(lang==='es'?'No encuentro un PNJ conocido y presente que coincida con «'+requestedSpeaker+'». Tu personaje no ha hablado ni actuado. Comprueba su identidad o ubicación; no puedo restaurar a alguien ausente de otro lugar ni añadir invitados a un cuarto privado.':'No unique known NPC named “'+requestedSpeaker+'” is present. Your character has not spoken or acted. Check their identity or location; an absent NPC elsewhere or an extra private-room guest cannot be restored here.')):null;
     const brokerMessage=selected?.broker?textOf(branch.text,lang):null;
+    // Plain business is answered by the engine in the keeper's voice; talk around it goes to the narrator, who gets
+    // the same facts and is held to them.
+    const dealText=(selected?.dealStage||selected?.mealUse)&&!oocOnly&&!restoring?textOf(branch.say||branch.text,lang):null;
+    const dealSpeaker=dealText&&branch.say&&selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&/“/u.test(dealText)?selected.npc:null;
+    const dealProposal=dealText?{narration:dealText,speaker:dealSpeaker,speech:dealSpeaker?[{index:0,npc:dealSpeaker}]:[],choices:[],proposals:[],summary:textOf(branch.text,lang).slice(0,200)}:null;
+    const dealMessage=dealText&&!check&&(action.type==='choice'||onlyBusiness(ctx.input.inCharacter))?dealProposal:null;
     const shop=activeShop(next);
     const inn=activeInn(next);
     const innArrival=selected?.shopVerb==='enter'&&selected.venueKind==='inn'&&inn;
@@ -2651,11 +2930,12 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const oocClothing=oocOnly&&!mealRequest&&!goalCommand&&clothingTopic(ctx.input.outOfCharacter.join(' '))?clothingLead(state,offered,ctx.input.outOfCharacter.join(' ')):null;
     const shoppingMessage=(selected?.checkoutSequence&&branch.text?textOf(branch.text,lang):null)||shopDialogue||marketMessage||(oocClothing?textOf(oocClothing.outcome.text,lang):null);
-    if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage){
+    if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage&&!dealMessage){
       narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs,publicNames);
     }
-    const told = shoppingMessage?{proposal:{narration:shoppingMessage,speaker:shopDialogue?shoppingSpeaker:null,speech:shopDialogue?[{index:0,npc:shoppingSpeaker}]:[],choices:[],proposals:[],summary:shoppingMessage.slice(0,200)}}:brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrator.narrate(narrateCtx);
-    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage)record.calls.push(told.usage);
+    const narrated=async()=>{try{return await narrator.narrate(narrateCtx);}catch(e){if(!dealProposal||!/^narrator_/u.test(e?.code||''))throw e;record.rejected.push({stage:'narrate',why:'settled deal told by the engine: '+e.code});return {proposal:dealProposal,usage:null};}};
+    const told = dealMessage?{proposal:dealMessage}:shoppingMessage?{proposal:{narration:shoppingMessage,speaker:shopDialogue?shoppingSpeaker:null,speech:shopDialogue?[{index:0,npc:shoppingSpeaker}]:[],choices:[],proposals:[],summary:shoppingMessage.slice(0,200)}}:brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrated();
+    if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage&&!dealMessage&&told.usage)record.calls.push(told.usage);
     // A reply the engine has to discard is not a turn of the story when the player only spoke or tried something
     // undecided: it is held (see heldTurn). Whatever the engine had already resolved is committed and told.
     const costless=!restoring&&!oocOnly&&!check&&!blockedCheck&&!narrateCtx.resolution.authored&&(!selected||selected.kind==='talk'&&!effects.length);
@@ -2678,6 +2958,21 @@ export function createEngine({ world, scenarios = [] }) {
     const nv = validateNarration(told.proposal, narrateCtx);
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
+
+    // Words follow the ledger. No coin moved: nobody pockets one. A bill was closed: nobody asks for it again.
+    if(!oocOnly&&!restoring&&!dealMessage&&!shoppingMessage){
+      const moved=state.purse.bits!==next.purse.bits,closed=recentlySettled(next)||selected?.dealStage==='settled',talk=action.type==='free'?readDeal(ctx.input.inCharacter,{judge:notAnAct}):null;
+      if(dealProposal&&(moved?!withoutDunning(nv.value.narration).removed:!claimsPayment(nv.value.narration))===false){
+        record.rejected.push({stage:'narrate',why:'narration contradicted the committed deal'});
+        Object.assign(nv.value,{...dealProposal,choices:nv.value.choices,proposals:nv.value.proposals});
+      }else if(!moved&&claimsPayment(nv.value.narration)){
+        const clean=withoutDunning(nv.value.narration,claimsPayment);
+        if(clean.removed){nv.value.narration=clean.text;record.rejected.push({stage:'narrate',why:'removed a payment that did not happen'});}
+      }else if(closed&&!openDeal(next)&&!talk?.asks&&!talk?.days&&!talk?.more){
+        const clean=withoutDunning(nv.value.narration);
+        if(clean.removed){nv.value.narration=clean.text;record.rejected.push({stage:'narrate',why:'removed a request for money already paid'});}
+      }
+    }
 
     // Dropping a bad speaker label is not enough: that would leave impossible dialogue in prose.
     const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id)&&nv.value.newNpc?.id!==id;
@@ -2814,7 +3109,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Keep an individual conversation's last beat through site changes, independent of the global recap.
     // Do not store a GM aside, movement, or unrelated actions as something the NPC heard.
     if(!restoring&&!oocOnly&&!direction&&!ctx.input.outOfCharacter.length&&JSON.stringify(state.location)===JSON.stringify(next.location)){
-      const partner=selected?.npc&&(['talk','quest'].includes(selected.kind)||selected.examineItem||(selected.kind==='social'&&selected.check.skill!=='insight'))?selected.npc:!selected?(kept?.focus||ctx.conversation.addressed?.id||nv.value.speaker):null;
+      const partner=selected?.npc&&(['talk','quest','deal'].includes(selected.kind)||selected.examineItem||(selected.kind==='social'&&selected.check.skill!=='insight'))?selected.npc:!selected?(kept?.focus||ctx.conversation.addressed?.id||nv.value.speaker):null;
       if(canFocus(partner))next.npcs[partner].lastExchange={player:conversationExcerpt(next.history.lastExchange.player,180),reply:conversationExcerpt(next.history.lastExchange.reply,280)};
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
@@ -2844,7 +3139,7 @@ export function createEngine({ world, scenarios = [] }) {
     const open = affordances(next).filter(a => a.available);
     const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
     const marketChoices=(selected?.shopVerb==='enter'&&publicKeeper(next)?['talk:'+publicKeeper(next).id,'shop:leave',...(innArrival?['lodging:rent','rest:inn']:[])]:selected?.marketChoices||oocClothing?.marketChoices||[]).map(id=>({id}));
-    const quoteLead=next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:null;
+    const quoteLead=next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:next.history.deal?open.find(a=>a.id==='deal:confirm')?.id:null;
     const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     record.dice = dice.used;
@@ -2979,6 +3274,8 @@ export function createEngine({ world, scenarios = [] }) {
       socialRelationships:{bonds:Object.fromEntries(Object.values(state.npcs).filter(n=>n.met).map(n=>[n.id,{mood:bondMood(n),...(state.socialContinuity?.bonds?.[n.id]||{})}])),ties:(state.socialContinuity?.ties||[]).filter(t=>state.npcs[t.a]?.met&&state.npcs[t.b]?.met).map(t=>({...t,mood:tieMood(t)}))},
       localScene: roomScene(state),
       lodging: roomView(state),
+      services: activeServices(state).map(s=>({...s,label:HIRE_NAMES[s.kind],person:s.npc?state.npcs[s.npc]?.name:null,until:clockAt(state.time.epoch,s.expiresAt),daysLeft:Math.ceil((s.expiresAt-state.time.elapsedMinutes)/DAY)})),
+      deal: openDeal(state)?{terms:{en:termsText(openDeal(state),checkoutMoney,state.npcs,'en'),es:termsText(openDeal(state),checkoutMoney,state.npcs,'es')},total:dealTotal(openDeal(state))}:null,
       roomRepairCandidates:roomRepairCandidates(state),
       companionRepairCandidates:companionRepairCandidates(state),
       companionPresence:partyPresence(state),
@@ -3009,7 +3306,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   const agreementScenes = rows => sceneRanges(rows.map(inCharacterTurn),{judge:notAnAct});
 
-  return { world, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalBanking, isLocalMarket, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalBanking, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 

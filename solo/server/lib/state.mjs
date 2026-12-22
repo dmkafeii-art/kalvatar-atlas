@@ -11,6 +11,7 @@ import { validateObjectives } from './objectives.mjs';
 import { validateContacts } from './contacts.mjs';
 import { validateSocialContinuity } from './social-continuity.mjs';
 import { SERVICES } from './continuity.mjs';
+import { validateDeals } from './deals.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
 
@@ -131,7 +132,7 @@ export function validateState(state, world) {
     const r=state.lodging;
     if(!world.isPlace(r.placeId)||(r.siteId!=null&&!world.siteOf(r.placeId,r.siteId))||
       !isInt(r.paidBits,1,LIMITS.bits)||!isInt(r.startAt,0,LIMITS.elapsedMinutes)||
-      r.expiresAt!==r.startAt+1440||r.startAt>state.time.elapsedMinutes||typeof r.inside!=='boolean'||
+      r.expiresAt!==r.startAt+1440*(r.nights||1)||r.startAt>state.time.elapsedMinutes||typeof r.inside!=='boolean'||
       (r.inside&&(state.location.placeId!==r.placeId||state.location.siteId!==r.siteId||state.time.elapsedMinutes>=r.expiresAt))||
       (r.guestId!=null&&(!ID.test(r.guestId)||!state.npcs[r.guestId]?.met||!state.npcs[r.guestId]?.saveLocal||!r.inside))||
       (r.invitedId!=null&&(!ID.test(r.invitedId)||!state.npcs[r.invitedId]?.met||!state.npcs[r.invitedId]?.saveLocal||r.inside))||
@@ -158,6 +159,7 @@ export function validateState(state, world) {
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
+  validateDeals(state,world,LIMITS,fail);
   validateContacts(state,world);
   validateSocialContinuity(state);
   validateObjectives(state);
@@ -190,7 +192,7 @@ export function validateState(state, world) {
   }
   if(hist.purchaseOffer!=null){
     const q=hist.purchaseOffer;
-    if(q.explicitOnly!=null&&q.explicitOnly!==true||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits))||(q.tip!=null&&(!isInt(q.tip.bits,1,LIMITS.bits)||typeof q.tip.npc!=='string'||state.npcs[q.tip.npc]?.shopKind!=='clothing'||q.tip.npc!==hist.clothingShop)))fail('market quote');
+    if(q.explicitOnly!=null&&q.explicitOnly!==true||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits))||(q.discount!=null&&!isInt(q.discount,0,Array.isArray(q.items)?q.items.reduce((n,i)=>n+i.qty*i.price,0)-1:0))||(q.tip!=null&&(!isInt(q.tip.bits,1,LIMITS.bits)||typeof q.tip.npc!=='string'||state.npcs[q.tip.npc]?.shopKind!=='clothing'||q.tip.npc!==hist.clothingShop)))fail('market quote');
   }
   if (hist.lastExchange != null) {
     const x = hist.lastExchange;

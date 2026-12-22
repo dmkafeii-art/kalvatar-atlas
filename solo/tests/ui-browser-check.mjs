@@ -287,6 +287,14 @@ try{
  check(await ev("document.querySelector('#objectiveSummary').textContent.startsWith('Objetivo:')"),'objective UI localized');
 
  check(await ev("document.querySelector('#party').textContent.includes('Contigo') && document.documentElement.scrollWidth<=innerWidth+1"),'companion status localized and fits mobile');
+ // A week at an inn, asked and paid for in the player's own words.
+ const say=async text=>{await click('#gameStoryNav');await ev(`(()=>{const f=document.querySelector('#freeText');f.value=${JSON.stringify(text)};f.dispatchEvent(new Event('input'));return true})()`);await click('#perform');await waitIdle();return ev("document.querySelector('#story').textContent")};
+ await action('shop:inn');
+ const quoteText=await say('¿Cuánto cuesta una habitación por siete noches?');check(/7 noches/.test(quoteText)&&await ev("document.querySelector('#lodgingCard').hidden"),'a week is quoted, nothing sold: '+quoteText.slice(0,200));
+ await say('Te pago las siete noches ahora.');check(await ev("document.querySelector('#lodgingCard').hidden"),'a week beyond the purse is refused');
+ const paidText=await say('Entonces te pago tres noches.');check(await ev("!document.querySelector('#lodgingCard').hidden && /Quedan 3 noches/.test(document.querySelector('#lodgingCard').textContent) && /hasta el/.test(document.querySelector('#lodgingCard').textContent)"),'paid stay shows nights and last day: '+paidText.slice(0,200)+' | '+await ev("document.querySelector('#lodgingCard').textContent"));
+ await click('#gameWorldNav');check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'lodging card fits mobile');
+ if(process.env.SOLO_SHOT){await ev("document.querySelector('#lodgingCard').scrollIntoView({block:'center'});true");const s=await rpc('Page.captureScreenshot',{format:'png'});(await import('node:fs')).writeFileSync(process.env.SOLO_SHOT,Buffer.from(s.data,'base64'))}
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
  check(errors.length===0,'no JS exceptions: '+errors.join('; '));console.log(assertions+' browser assertions passed');
 }finally{if(ws)ws.close();if(chrome){chrome.kill();await delay(300)}try{rmSync(profile,{recursive:true,force:true})}catch{}}

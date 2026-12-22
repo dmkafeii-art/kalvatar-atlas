@@ -19,6 +19,7 @@ solo/
     rng.mjs                 server dice, ids, hashing
     engine.mjs              the rules engine: actions, checks, typed effects, turns
     continuity.mjs          people, agreements and voices the story confirmed; journal recovery (see CONTINUITY.md)
+    deals.mjs               stays, meals, tips, discounts and hired days: what was asked, its price, what is paid
     narrator/               contract, prompts, mock, provider adapter, switches
     budget.mjs              rate limits, quotas, reservations, global cutoff
     service.mjs             HTTP API
@@ -73,6 +74,7 @@ node solo/server/tools/eval-narrators.mjs      # mock baseline, offline
 | `server-runtime-check` | the light index plus passages retrieves exactly what the full projection does; size; the real `worker.mjs`: `/_lore/*` refused from outside, passages read through ASSETS, development sign-in only on loopback, Google sessions and invites enforced |
 | `server-client-check` | the browser package: allowlisted files only, no lore files, server code, credentials or GM secret, strict CSP, same-origin fetches, no HTML injection paths |
 | `server-narrative-continuity-check` | improvised people, hires, single payments, who answers, bookkeeping talk, company across districts, older saves recovered from their journal without repeating anything, Retcon, provider repair within its allowance, objectives, loops (EN/ES) |
+| `server-deals-check` | several nights in one charge, a cycle of ten days, change, tips, discounts by Persuasion, meals and companions included, returning to a paid room, refusals, retries, ordinary talk that is not an order, first-sight reactions (EN/ES) |
 | `server-staging-check` | the staging config and all its refusals; a fresh database with paid calls off and no invites; admin commands validated |
 
 The same checks, dry-run builds of the development and staging configs, and Nova's Chromium smoke test against a local Worker and D1 run in GitHub Actions.

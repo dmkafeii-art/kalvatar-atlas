@@ -1,5 +1,16 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: negotiated payments and services in the solo RPG (`flare/solo-transactions`)
+
+- Nova handed this over at Kafeii's request. Cause: the engine could only sell one night, so a longer stay lived in the narrator's prose and nothing was ever charged.
+- New `solo/server/lib/deals.mjs` reads what the player says and prices it from the Atlas; `engine.mjs` keeps the open quote, charges once and records the service. The narrator never moves money, and a reply that contradicts the ledger is corrected. Clear deals need no model call.
+- A jornada is a cycle of 10 days. One room at a time, up to 60 nights. Bargaining margins and keepers' tempers are game rules, not canon.
+- The private room keeps the engine's 10 Bits a night. The Atlas price map shows 2 Tides for the Heartland: Kafeii decides.
+- First-sight reactions use the published regional weights, once per person, never from someone who knows the player.
+- Not wired yet: selling the player's goods (except Krysta), scribes, healers and other trades, horse or cart rental where the Atlas gives no regional price, paying in instalments.
+- Saves: no migration; old saves open as they are. **Rollback:** the previous engine refuses a save that holds a stay of more than one night, so roll forward, or wait for those stays to end.
+- **Nova:** merging deploys to play.kalvatar.com, so the merge is yours. #94, #108, #109, #181 and #183 touch the same engine and will need a rebase.
+
 ## 22 Dec — Nova: local discoveries
 
 Owner-approved lightweight public city catalog: captures only named save-local people and active clothing/inn keepers from the owner's committed public scenes. No old transcript backfill, other-player capture, or automatic canon. Provisional bilingual headings/descriptions, optional editorial owner/staff/specialty/attributed quote. Owner review in RPG administration; approved records exposed by public GET /api/solo/discoveries?place=<id>, private queue stored under atlas.discovery: in existing D1 settings. Approved inns/clothing shops are authoritative named engine destinations, including multiple venues in one district, with persistent keepers. NPC directory facts are lore, not automatic NPC spawns. Synthetic SQLite/privacy/API and EN/ES engine regression passed; full CI and deployments pending.

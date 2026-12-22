@@ -162,3 +162,26 @@ export function livingActions(world,state,clock){
  }
  return [...out,...routineWaitActions(world,state,clock)];
 }
+
+// How somebody meeting the player for the first time takes in their people. What stands out comes from what can be
+// seen; how rare it is here comes from the published regional weights; how it shows depends on the person. It is
+// said once. Whoever already knows the player gets no cue at all, only the note that the novelty is over.
+const STANDS_OUT={
+ 'pride-kin':['intense curiosity and surprise, perhaps a flicker of fear','curiosidad intensa y sorpresa, quizá una pizca de miedo'],
+ goliaths:['caution, or respect for that size','cautela, o respeto por ese tamaño'],
+ vorthani:['admiration and wonder at the four arms','admiración y asombro ante los cuatro brazos'],
+ 'ivory-kin':['wonder at the size and the trunk','asombro ante el tamaño y la trompa'],
+ centaurs:['a quick look at the hooves, and at the furniture','una mirada rápida a los cascos, y a los muebles'],
+ warforged:['the question of whether it breathes, held back or not','la duda de si respira, dicha o callada'],
+};
+const MANNERS=[['shows it openly','lo muestra sin disimulo'],['hides it behind good manners','lo esconde detrás de los buenos modales'],['has met one before and says little','ya conoció a alguien así y dice poco'],['covers it with a practical question','lo tapa con una pregunta práctica']];
+const TRAVELLED=/\b(?:innkeeper|sailor|captain|merchant|trader|guard|hunter|guide|porter|dock\w*|harbor\w*)\b/iu;
+export const knowsPlayer=n=>Boolean(n&&(n.status==='companion'||n.service||n.lastExchange?.player||n.memory?.length||['trust','respect','affection'].some(k=>n.relationship?.[k])));
+export function firstImpression(social,npc,lang) {
+ if(!social?.people||!['uncommon','rare'].includes(social.familiarity))return null;
+ if(knowsPlayer(npc))return {knowsPlayer:true};
+ const es=lang==='es'?1:0,h=[...String(npc.id)].reduce((n,c)=>(n*33+c.codePointAt(0))>>>0,11);
+ const manner=MANNERS[TRAVELLED.test(npc.role?.en||'')?[1,2,3][h%3]:h%4][es];
+ const what=STANDS_OUT[social.people.id]?.[es]||(es?'una segunda mirada':'a second look');
+ return {firstSight:(es?'Gente de este pueblo es ':'This people is ')+(social.familiarity==='rare'?(es?'muy rara aquí: ':'very rare here: '):(es?'poco común aquí: ':'uncommon here: '))+what+'; '+manner+(es?'. Una sola vez, sin estereotipos.':'. Once only, no stereotypes.')};
+}
