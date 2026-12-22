@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Claimed — Nova (22 Dec, owner-approved):** private save-local discovery review queue, owner-reviewed bilingual city catalog and approved-only Atlas/RPG integration. No automatic publication or transcripts. Branch `nova/solo-discovery-catalog`.
+
 - **Implemented — Nova (22 Dec, P0 owner playtest; EN/ES synthetic regression passed; full CI pending):** authoritative public-interior exit and guide-directed departure/arrival; prevent stale clothing-shop context and accidental reentry; resolve inn/tavern and grounded destinations without narrative travel loops. Branch `nova/solo-guide-scene-exit`.
 
 - **Implemented — Nova (21 Dec, P0; synthetic EN/ES regression passed; full CI pending):** atomic conversational checkout with separate voluntary tips, strict multilingual coin parsing, persisted legacy-quote gratuity and all-or-nothing checkout/ordinary routine steps. Branch `nova/solo-compound-checkout`.
