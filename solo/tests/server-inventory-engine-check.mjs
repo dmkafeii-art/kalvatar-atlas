@@ -291,6 +291,65 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   assert.equal(casual.response.delta.bits,0);assert(casual.state.history.purchaseOffer?.explicitOnly);
   const inShopBuy=await run(casual.state,en?"I'll take it":'Me lo llevo');
   assert.equal(inShopBuy.response.speaker?.id,keeper);assert.equal(inShopBuy.response.delta.bits,-200);assert.equal(inShopBuy.state.inventory.find(x=>x.itemId==='pl-6-3').qty,1);
+  // Owner's exact checkout command, in either interface language, after
+  // conversation has marked the saved quote explicit-only.
+  for(const phrase of ['le pago','I pay her','I pay','pago',named+', le pago','Le pago a '+named,'I pay '+named,'I pay the bill','le pago todo']){
+    assert(engine.isLocalMarket(casual.state,{type:'free',text:phrase}),phrase);
+    const paid=await run(casual.state,phrase);
+    assert.equal(paid.response.delta.bits,-200,phrase);
+    assert.equal(paid.state.inventory.find(x=>x.itemId==='pl-6-3').qty,1);
+    assert.equal(paid.response.speaker?.id,keeper);
+    assert.deepEqual(paid.state.party,state.party);
+    assert.equal(paid.record.calls.length,0);
+    assert(!paid.state.history.purchaseOffer);
+    const repeated=await run(paid.state,phrase);
+    assert.equal(repeated.response.delta.bits,0);
+    assert.deepEqual(repeated.state.inventory,paid.state.inventory);
+  }
+  const reopened=JSON.parse(JSON.stringify(casual.state));
+  assert(engine.playerView(reopened).choices[0].id.startsWith('buy:confirm:'));
+  const wrongAmount=await run(reopened,'Le pago 1 ancla');
+  assert.equal(wrongAmount.response.delta.bits,0);assert(wrongAmount.state.history.purchaseOffer);
+  const exactAmount=await run(wrongAmount.state,'Le pago 2 anclas');
+  assert.equal(exactAmount.response.delta.bits,-200);
+  for(const phrase of ['¿Le pago?','No le pago','If I pay','Pagaría mañana','si le pago','DM: le pago',person.name.en+', le pago']){
+    assert(!engine.isLocalMarket(casual.state,{type:'free',text:phrase}),phrase);
+  }
+  const away=structuredClone(casual.state);away.location.siteId='market';
+  assert(!engine.isLocalMarket(away,{type:'free',text:'le pago'}));
+  const differentRecipient=structuredClone(casual.state);differentRecipient.history.focus=person.id;
+  assert(!engine.isLocalMarket(differentRecipient,{type:'free',text:'le pago'}));
+  assert(engine.isLocalMarket(differentRecipient,{type:'free',text:named+', le pago'}));
+  assert(engine.isLocalMarket(differentRecipient,{type:'free',text:'Le pago a '+named}));
+  const bundle=await run(talk.state,en?'I buy three fine outfits':'Compro tres conjuntos elegantes');
+  assert.equal(bundle.response.delta.bits,0);assert.equal(bundle.state.history.purchaseOffer.items[0].qty,3);
+  const sum=await run(bundle.state,en?'I pay for all three':'Le pago los tres');
+  assert.equal(sum.response.delta.bits,-600);assert.equal(sum.state.inventory.find(x=>x.itemId==='pl-6-3').qty,3);
+  assert.equal(sum.record.calls.length,0);assert.deepEqual(sum.state.party,state.party);
+  // Legacy save: prepared parcels and a canonical quote in current-scene
+  // prose, but no authoritative order. Requote first, then settle once.
+  const legacy=structuredClone(talk.state);
+  delete legacy.history.purchaseOffer;
+  legacy.history.lastExchange={placeId:'goldwind',siteId:'sovereign-harbor',player:en?'I pay her':'Le pago',
+    reply:en?'The keeper straightens the three parcels on the counter. “Clothes fit for the Turning are two Anchors an outfit. Shall we start with yours?” The payment is still pending. Your purse remains untouched.':'El encargado acomoda los tres paquetes en el mostrador. «Ropa digna de la Vuelta cuesta dos anclas por conjunto. ¿Empezamos por el tuyo?» El pago sigue pendiente.'};
+  validateState(legacy,world);
+  const recover=await run(legacy,'le pago');
+  assert.equal(recover.response.delta.bits,0);assert.deepEqual(recover.state.inventory,legacy.inventory);
+  assert.equal(recover.state.history.purchaseOffer.items[0].qty,3);
+  const proposed=recover.response.choices.find(a=>a.id.startsWith('buy:confirm:'));assert(proposed);
+  assert.equal(recover.record.calls.length,0);
+  const recoveredPayment=await run(JSON.parse(JSON.stringify(recover.state)),'le pago');
+  assert.equal(recoveredPayment.response.delta.bits,-600);assert.equal(recoveredPayment.state.inventory.find(x=>x.itemId==='pl-6-3').qty,3);
+  assert.equal(recoveredPayment.record.calls.length,0);
+  await assert.rejects(run(recoveredPayment.state,{type:'choice',choiceId:proposed.id}),/not available/);
+  const legacyWrong=structuredClone(legacy);legacyWrong.history.lastExchange.reply=en?'Three parcels. Clothes fit for the Turning are six Anchors an outfit. Payment is still pending.':'Tres paquetes. Ropa digna de la Vuelta cuesta seis anclas por conjunto. El pago sigue pendiente.';
+  const uncertain=await run(legacyWrong,'le pago');
+  assert.equal(uncertain.response.delta.bits,0);assert(!uncertain.state.history.purchaseOffer);assert.deepEqual(uncertain.state.inventory,legacyWrong.inventory);
+  // Insufficient money never discards the unpaid basket or partially buys it.
+  const notEnough=structuredClone(recover.state);notEnough.purse.bits=50;delete notEnough.purse.coins;
+  const blocked=await run(notEnough,'le pago');
+  assert.equal(blocked.response.delta.bits,0);assert.equal(blocked.state.history.purchaseOffer.items[0].qty,3);
+  assert.deepEqual(blocked.state.inventory,notEnough.inventory);
   const leave=await run(inShopBuy.state,en?'I leave the shop':'Salgo de la tienda');
   assert(!leave.state.history.clothingShop);assert(!engine.contextFor(leave.state,{type:'free',text:'hello'},engine.affordances(leave.state),[]).npcs.some(n=>n.id===keeper));
   const again=await run(leave.state,en?'I return to the clothing shop':'Regreso a la tienda de ropa');
@@ -327,5 +386,5 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const remote=structuredClone(result.state);remote.location.siteId='market';remote.npcs[person.id].siteId='market';
   assert(!engine.affordances(remote).some(a=>a.id.startsWith('buy:confirm:')));
  }
- console.log('P0 clothing market: persistent shopkeeper, companion, return, conversation and explicit post-conversation acceptance; canonical price range, browse, OOC no-pay, persisted quote, chat/button confirmation, stale quote, funds, companion, and outfit checks passed (EN/ES).');
+ console.log('P0 clothing market: persistent shopkeeper, exact bilingual conversational payment, plural/multi-outfit basket, legacy quote recovery, repeat-safe settlement, named recipients, insufficient funds, no model calls, no duplicate debits, and persisted quote prioritization passed (EN/ES).');
 }
