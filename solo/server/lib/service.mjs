@@ -1,3 +1,4 @@
+import { publicDiscoveries, reviewDiscoveries, captureDiscoveries, changeDiscovery } from './discoveries.mjs';
 import { normalizeCorrection } from './inventory-corrections.mjs';
 // HTTP API of the solo Worker. Every route is private, no-store and JSON. Saves belong to one signed-in,
 // invited account; any other account gets 404, never a hint that the save exists.
@@ -56,6 +57,9 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
   const stmt = (sql, ...args) => db.prepare(sql).bind(...args);
   const iso = () => new Date(now()).toISOString();
   const secs = () => Math.floor(now() / 1000);
+  const catalogCache=new Map();
+  const catalogFor=placeId=>{if(!catalogCache.has(placeId))catalogCache.set(placeId,publicDiscoveries(db,placeId).catch(()=>[]));return catalogCache.get(placeId);};
+  const view=async state=>engine.playerView(state,await catalogFor(state.location.placeId));
 
   async function invited(user) {
     if (!user?.email) return false;
@@ -213,7 +217,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const body = await readBody(request);
     if (!REQUEST_ID.test(body?.requestId || '')) return error(400, 'invalid_request_id');
     const existing = await stmt('SELECT * FROM solo_saves WHERE owner_id = ? AND create_request_id = ?', user.userId, body.requestId).first();
-    if (existing) return json(200, { save: meta(existing), view: engine.playerView(JSON.parse(existing.state)), replayed: true });
+    if (existing) return json(200, { save: meta(existing), view: await view(JSON.parse(existing.state)), replayed: true });
     let state;
     try {
       state = engine.createState({ characterInput: body.character, preferences: body.preferences, origin: body.origin || {}, startId: body.startId, language: body.language, epoch: epochAt(new Date(now())) });
@@ -236,16 +240,16 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     } catch (e) {
       if (!isUniqueViolation(e)) throw e;
       const row = await stmt('SELECT * FROM solo_saves WHERE owner_id = ? AND create_request_id = ?', user.userId, body.requestId).first();
-      return json(200, { save: meta(row), view: engine.playerView(JSON.parse(row.state)), replayed: true });
+      return json(200, { save: meta(row), view: await view(JSON.parse(row.state)), replayed: true });
     }
     const row = await stmt('SELECT * FROM solo_saves WHERE id = ?', id).first();
-    return json(201, { save: meta(row), view: engine.playerView(state) });
+    return json(201, { save: meta(row), view: await view(state) });
   }
 
   async function getSave(id, user) {
     const s = await loadSave(id, user.userId);
     if (!s) return error(404, 'not_found');
-    return json(200, { save: meta(s.row), view: engine.playerView(s.state) });
+    return json(200, { save: meta(s.row), view: await view(s.state) });
   }
 
   // Preferences are an owner-only, versioned write: no turn, no narrator call, no charge.
@@ -262,7 +266,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
     if(!changed.meta.changes)return error(409,'stale_version');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+    return json(200,{save:meta(row),view:await view(JSON.parse(row.state))});
   }
 
   // Narrator language is chosen by the owner of this save, never by the model or the browser locale.
@@ -274,14 +278,14 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!s)return error(404,'not_found');
     if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     if(s.state.pendingCheck)return error(409,'roll_required');
-    if(s.state.language===body.language)return json(200,{save:meta(s.row),view:engine.playerView(s.state)});
+    if(s.state.language===body.language)return json(200,{save:meta(s.row),view:await view(s.state)});
     s.state.language=body.language;
     const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
        WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
     if(!changed.meta.changes)return error(409,'stale_version');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+    return json(200,{save:meta(row),view:await view(JSON.parse(row.state))});
   }
 
   // Owner-only connection registration/edit; no gameplay turn, model call or new database table.
@@ -299,7 +303,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
     if(!changed.meta.changes)return error(409,'stale_version');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+    return json(200,{save:meta(row),view:await view(JSON.parse(row.state))});
   }
 
   async function updatePersonalPlace(request,id,user) {
@@ -316,7 +320,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
     if(!changed.meta.changes)return error(409,'stale_version');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+    return json(200,{save:meta(row),view:await view(JSON.parse(row.state))});
   }
 
   async function updateProfile(request,id,user) {
@@ -340,7 +344,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
     if(!changed.meta.changes)return error(409,'stale_version');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+    return json(200,{save:meta(row),view:await view(JSON.parse(row.state))});
   }
 
   async function deleteSave(request, id, user) {
@@ -419,7 +423,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
     if(!changed.meta.changes)return error(409,'stale_version');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{save:meta(row),view:engine.playerView(JSON.parse(row.state))});
+    return json(200,{save:meta(row),view:await view(JSON.parse(row.state))});
   }
 
   // Exact prior dialogue as private GM recall, not a new world fact. Only the same
@@ -502,7 +506,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(receipt?.requestId===body.requestId){
       if(receipt.fromVersion!==body.expectedVersion||receipt.reason!==reason)return error(409,'retcon_id_reused');
       if(receipt.resultVersion!==s.row.version)return error(409,'stale_version',{currentVersion:s.row.version});
-      return json(200,{save:meta(s.row),view:engine.playerView(s.state),retryText:receipt.retryText,replayed:true});
+      return json(200,{save:meta(s.row),view:await view(s.state),retryText:receipt.retryText,replayed:true});
     }
     if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     if(s.state.pendingCheck)return error(409,'roll_required');
@@ -528,7 +532,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(!updated.meta.changes)return error(409,'stale_version');
     if(!marked.meta.changes)throw new Error('retcon journal marker missing');
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{save:meta(row),view:engine.playerView(await upToDate(id,state)),retryText,replayed:false});
+    return json(200,{save:meta(row),view:await view(await upToDate(id,state)),retryText,replayed:false});
   }
 
   // Versioned zero-cost repair for already-met room companions. The request cannot
@@ -559,7 +563,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       if(prior.request_hash!==requestHash)return error(409,'turn_id_reused');
       const stored=JSON.parse(prior.response);
       if(stored.retconned||stored.version!==s.row.version)return error(409,'stale_version',{currentVersion:s.row.version});
-      return json(200,{...stored,save:meta(s.row),view:engine.playerView(s.state),replayed:true});
+      return json(200,{...stored,save:meta(s.row),view:await view(s.state),replayed:true});
     }
     if(s.row.version!==b.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     if(s.state.pendingCheck)return error(409,'roll_required');
@@ -579,7 +583,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       if(inserted.meta.changes!==1||updated.meta.changes!==1)return error(409,'stale_version');
     }catch(e){if(isUniqueViolation(e))return error(409,'stale_version');throw e}
     const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
-    return json(200,{...stored,save:meta(row),view:engine.playerView(result.state),replayed:false});
+    return json(200,{...stored,save:meta(row),view:await view(result.state),replayed:false});
   }
 
   // ---------------------------------------------------------------- turns
@@ -613,13 +617,13 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       if (prior.request_hash !== requestHash) return error(409, 'turn_id_reused');
       const saved=JSON.parse(prior.response);
       if(saved.retconned)return error(409,'turn_retconned',{currentVersion:save.row.version});
-      return json(200, { ...saved, retconAvailable:canRetcon(save.row,save.secret), replayed: true, view: engine.playerView(save.state), currentVersion: save.row.version });
+      return json(200, { ...saved, retconAvailable:canRetcon(save.row,save.secret), replayed: true, view: await view(save.state), currentVersion: save.row.version });
     }
     const plan=save.state.pendingCheck;
     // Lost response to the initial check request: replay exactly the same pending stage.
     if(plan?.requestId===body.turnId){
       if(plan.requestHash!==requestHash)return error(409,'turn_id_reused');
-      return json(200,{saveId:id,version:save.row.version,pendingRoll:true,retconAvailable:false,replayed:true,view:engine.playerView(save.state)});
+      return json(200,{saveId:id,version:save.row.version,pendingRoll:true,retconAvailable:false,replayed:true,view:await view(save.state)});
     }
     if (save.row.version !== body.expectedVersion) return error(409, 'stale_version', { currentVersion: save.row.version });
     if(plan&&action.type!=='roll')return error(409,'roll_required');
@@ -648,7 +652,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     // idempotency and minute guard; refuse any unexpected model call on this path.
     const localObjective=save.state.status==='active'&&action.type==='free'&&Boolean(objectiveCommand(action.text));
     const localAppraisal=!plan&&engine.isLocalAppraisal?.(save.state,action);
-    const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action)||engine.isLocalMarket?.(save.state,action));
+    const localCatalog=await catalogFor(save.state.location.placeId);
+    const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action)||engine.isLocalMarket?.(save.state,action,localCatalog));
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null, turnNarrator=narrator;
     if (narrator.live && !localOnly) {
@@ -664,10 +669,11 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }
 
     const usages = [];
+    const withCatalog=async ctx=>({...ctx,localDiscoveries:(await catalogFor(ctx.place?.id)).slice(0,8)});
     const tracked = {
       id: narrator.id, live: narrator.live,
-      interpret: async ctx => { if(localOnly)throw new TurnError('local_model_call','Local bookkeeping, appraisal or sale must not call a model',409); try { const r = await turnNarrator.interpret(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
-      narrate: async ctx => { if(localOnly)throw new TurnError('local_model_call','Local bookkeeping, appraisal or sale must not call a model',409); try { const r = await turnNarrator.narrate(ctx); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      interpret: async ctx => { if(localOnly)throw new TurnError('local_model_call','Local bookkeeping, appraisal or sale must not call a model',409); try { const r = await turnNarrator.interpret(await withCatalog(ctx)); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      narrate: async ctx => { if(localOnly)throw new TurnError('local_model_call','Local bookkeeping, appraisal or sale must not call a model',409); try { const r = await turnNarrator.narrate(await withCatalog(ctx)); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
     };
     const finish = async outcome => {
       const actual = usages.reduce((t, u) => t + (u.costMicro || 0), 0);
@@ -681,7 +687,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     try {
       const dice = diceRoller(await turnDice(save.secret.seed, id, basis));
       const checkpoint = save.state.status === 'defeated' && save.row.checkpoint_state ? JSON.parse(save.row.checkpoint_state) : null;
-      result = await engine.playTurn({ state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx), recallPerson:name=>confirmedTurns(id,save.state,{name}) });
+      result = await engine.playTurn({ catalog:localCatalog, state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx), recallPerson:name=>confirmedTurns(id,save.state,{name}) });
     } catch (e) {
       await release();
       await finish(e.code || 'error');
@@ -710,7 +716,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       }catch(e){await release();await finish('commit_error');throw e}
       await finish(changed.meta.changes?'pending_roll':'not_committed');
       if(!changed.meta.changes){await release();return error(409,'stale_version')}
-      return json(200,{saveId:id,version,pendingRoll:true,retconAvailable:false,replayed:false,view:engine.playerView(pendingState),quotas:await budget.status(user.userId)});
+      return json(200,{saveId:id,version,pendingRoll:true,retconAvailable:false,replayed:false,view:await view(pendingState),quotas:await budget.status(user.userId)});
     }
     // Private campaign transcript; optional playtest diagnostics remain a separate opt-in.
     const stored = { saveId: id, version, turn: result.response, journal:journalEntry(save.state,result,plan?.action||action), ...((plan?plan.diagnostics:diagnostics)?{playtest:{
@@ -750,7 +756,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       const cur = await stmt('SELECT version FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId).first();
       return error(409, 'stale_version', { currentVersion: cur?.version ?? null });
     }
-    return json(200, { ...stored, retconAvailable:Boolean(nextSecret.undo), replayed: false, view: engine.playerView(result.state), quotas: await budget.status(user.userId) });
+    if(isOwner(user,ownerEmail)){try{await captureDiscoveries(db,engine.world,result.state,iso());}catch{/* Optional catalog must never block a committed turn. */}}
+    return json(200, { ...stored, retconAvailable:Boolean(nextSecret.undo), replayed: false, view: await view(result.state), quotas: await budget.status(user.userId) });
   }
 
   // ---------------------------------------------------------------- routing
@@ -762,6 +769,12 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       try {
         if (path === '/api/solo/starts' && method === 'GET') {
           return json(200, { worldVersion: engine.world.worldVersion, starts: engine.startable().map(s => ({ id: s.id, name: s.name, region: s.region, status: s.status, note: s.note, port: s.port, image: s.image, sites: s.sites, scenario: s.scenario, ...(s.verified ? { verified: s.verified, missing: s.missing } : {}) })), blocked: engine.world.lore.starts.filter(s => s.status === 'blocked') });
+        }
+        if(path==='/api/solo/discoveries'&&method==='GET'){
+          const place=url.searchParams.get('place')||'';
+          if(!engine.world.isPlace(place))return error(400,'invalid_place');
+          const entries=(await publicDiscoveries(db,place)).map(v=>({...v,district:v.siteId?(engine.world.siteOf(place,v.siteId)?.name||engine.world.siteOf(place,v.siteId)?.label||null):null}));
+          return json(200,{entries},{'Access-Control-Allow-Origin':'*','Cross-Origin-Resource-Policy':'cross-origin','Cache-Control':'public, max-age=60'});
         }
         const user = await auth.user(request);
         if (path === '/api/solo/session' && method === 'GET') {
@@ -776,6 +789,19 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (!(await invited(user))) return error(403, 'alpha_invite_required');
         if (method !== 'GET' && request.headers.get('Origin') !== origin) return error(403, 'bad_origin');
 
+        if(path==='/api/solo/admin/discoveries'){
+          if(!isOwner(user,ownerEmail))return error(403,'owner_required');
+          if(method==='GET'){
+            const status=url.searchParams.get('status')||'draft',offset=Math.max(0,Math.min(1000,Number(url.searchParams.get('offset'))||0));
+            if(!Number.isInteger(offset)||!['draft','published','rejected'].includes(status))return error(422,'invalid_discovery');
+            return json(200,{entries:await reviewDiscoveries(db,status,offset)});
+          }
+          if(method==='POST'){
+            const result=await changeDiscovery(db,engine.world,await readBody(request),iso());
+            return result.error?error(result.status,result.error):json(200,result);
+          }
+          return error(405,'method_not_allowed');
+        }
         if (path === '/api/solo/admin/lab') {
           if(!isOwner(user,ownerEmail))return error(403,'owner_required');
           if(method==='GET')return json(200,labCatalog(labOptions(narrator,pricing)));

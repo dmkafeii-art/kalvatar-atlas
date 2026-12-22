@@ -152,6 +152,7 @@ export function validateState(state, world) {
     // Optional, for people born in the story: the last turn they were in the scene, whether they still have no
     // name of their own, and the agreement they made with the player (settled terms, never a pending charge).
     if(n.shopKind!=null&&(!['clothing','inn'].includes(n.shopKind)||!n.saveLocal||n.entry!=null))fail('shopkeeper');
+    if(n.venueName!=null&&(!n.shopKind||!isBilingual(n.venueName,100)||!n.venueName.en||!n.venueName.es))fail('venue name');
     if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
     if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');

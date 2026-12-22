@@ -457,6 +457,37 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const lead=structuredClone(farewell.state);lead.npcs[person.id].lastExchange={player:'Where next?',reply:'I can take you to an inn.'};
   const referred=await run(lead,'Didi, take us to the next place');
   assert(referred.state.history.publicInn&&!referred.state.history.clothingShop);
+  // Approved local directory: same keeper across saves, authoritative district move,
+  // two establishments in one district, no surprise charge or re-entry.
+  const catalog=[
+   {id:'1'.repeat(32),kind:'inn',placeId:'goldwind',siteId:'market',name:pair('The Lantern Bench','El Banco del Farol'),keeper:pair('Test Keeper One'),description:pair('A quiet inn','Una posada tranquila')},
+   {id:'2'.repeat(32),kind:'inn',placeId:'goldwind',siteId:'market',name:pair('The Copper Door','La Puerta de Cobre'),keeper:pair('Test Keeper Two'),description:pair('An old inn','Una posada antigua')}
+  ];
+  const catRun=(s,action)=>engine.playTurn({state:s,action,narrator:noCalls,dice:diceRoller([10]),catalog});
+  const catalogChoice='shop:catalog:'+catalog[0].id;
+  assert(engine.playerView(withNell,catalog).actions.some(a=>a.id===catalogChoice));
+  assert(engine.isLocalMarket(withNell,{type:'choice',choiceId:catalogChoice},catalog));
+  const phrase=en?'Didi, take us to The Lantern Bench':'Didi, llévanos a El Banco del Farol';
+  assert(engine.isLocalMarket(withNell,{type:'free',text:phrase},catalog));
+  const namedInn=await catRun(withNell,{type:'free',text:phrase});
+  const hostId=namedInn.state.history.publicInn;
+  assert(hostId&&!namedInn.state.history.clothingShop);
+  assert.equal(namedInn.state.location.siteId,'market');
+  assert.equal(namedInn.state.npcs[hostId].name.en,'Test Keeper One');
+  assert.equal(engine.playerView(namedInn.state,catalog).place.interior.en,'The Lantern Bench');
+  assert.equal(namedInn.response.delta.bits,0);
+  assert.deepEqual(namedInn.state.inventory,withNell.inventory);
+  assert.deepEqual(namedInn.state.party,withNell.party);
+  assert(namedInn.state.party.companions.every(id=>namedInn.state.npcs[id].siteId==='market'));
+  const different=await catRun(namedInn.state,{type:'choice',choiceId:'shop:catalog:'+catalog[1].id});
+  assert.notEqual(different.state.history.publicInn,hostId);
+  assert.equal(engine.playerView(different.state,catalog).place.interior.en,'The Copper Door');
+  assert(!engine.playerView(different.state,catalog).localPeople.some(n=>n.id===hostId));
+  const back=await catRun(different.state,{type:'choice',choiceId:catalogChoice});
+  assert.equal(back.state.history.publicInn,hostId);assert.equal(Object.keys(back.state.npcs).length,Object.keys(different.state.npcs).length);
+  assert(!engine.isLocalMarket(withNell,{type:'free',text:en?'Where is The Lantern Bench?':'¿Dónde queda El Banco del Farol?'},catalog));
+  assert(!engine.playerView(withNell,[]).actions.some(a=>a.id===catalogChoice));
+  validateState(back.state,world);
   // A named district gets a real move, not a repetition of a walk.
   const guidedMove=await run(withNell,'Didi, take us to the market');
   assert.equal(guidedMove.state.location.siteId,'market');assert(!guidedMove.state.history.clothingShop);
