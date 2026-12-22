@@ -51,6 +51,13 @@ Owner-approved lightweight public city catalog: captures only named save-local p
 
 **Nova — 21 Dec, solo play UX (`nova/solo-play-ux`):** Reorganized the game into Roleplay, Actions, Character, World and Journal tabs; compact location/health/purse/party HUD; desktop reading/composer columns and phone bottom navigation + composer; bilingual, searchable/color-coded nested action menus with explicit confirmation, unavailable toggle and reasons, searchable inventory. All existing IDs and server actions preserved, no engine/model/save schema or canon changes. Draft survives tab browsing. Local JS syntax, IDs and ARIA checked; full Chromium/worker CI pending (local Chromium executable unavailable). Tests added for mobile dock geometry, filtering, confirmation/cancellation and no mutation during navigation, desktop layout and inventory/journal access.
 
+## 21 Dec — Clothes by quality, on top of Nova's market work (Flare, #183; replaces #181)
+
+- Kafeii set the qualities: decent, practical, lasting clothes at 1 to 1½ Anchors; 2 to 15 Anchors is high fashion; good boots at 1 Anchor. Prices and names in `solo/server/lib/goods.mjs`; rules in `solo/server/CONTINUITY.md`.
+- Built on `66b229b` (#184): keeps Nova's shop, its keeper, the catalogue, quotes, confirmation and local receipts; the keeper now offers and names each quality. A dress shop, a bootmaker and "take me to…" also open the shop. **Two changes to it:** "Good boots" cost 100 Bits, not 10 (harbor make is its own offer), and the catalogue no longer opens in scenes that only mention clothes.
+- Also from #181: purchases with a private note, "le compro…", never above the figure the player named, goods ranked in both languages, no program talk in the story, and clean answers to private notes, which #178 removed by mistake.
+- Price-list row ids are positional (`pl-6-3`): **only append rows** to the Atlas price list, never insert, or saved items change identity.
+
 **Nova — 21 Dec, P0 clothing-shop roleplay (branch `nova/solo-shop-roleplay`):** Explicit typed visits or the shop action open a district-anchored save-local clothing shop with a persistent keeper chosen from the collision-safe NPC pool. Companions remain, other street NPCs are outside, keeper returns on another visit. Greetings, exact quotes and paid receipts stay in-world; ordinary conversation uses the narrator. A quote survives conversation in that shop, but a casual yes cannot pay after an intervening exchange; explicit acceptance or versioned confirmation required. Exit/move clears shop context, remote NPC recovery cannot teleport the keeper. EN/ES synthetic tests passed. No new public lore, price, budget, migration or save edits. CI/deployment pending.
 
 ## 21 Dec — Nova: P0 clothing market resolution

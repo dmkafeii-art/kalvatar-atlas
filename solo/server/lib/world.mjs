@@ -3,12 +3,13 @@
 // light index (.solo-build/lore.index.json) with a `passages` loader that fetches one entry's section text on
 // demand. Both are built by solo/data/build.mjs; the engine and the narrator never see the raw Atlas files.
 
+import { buildGoods } from './goods.mjs';
 import { VENUES } from './living-world.mjs';
 
 export const PASSENGER_MODES = Object.freeze(['deck', 'rations', 'cabin']);
 
 // Draft availability rule (game design, not canon): what a market in a port of each kind sells from the
-// Price List. Ordinary clothing with canonical ranges gets a deterministic local offer.
+// Price List. Clothing with a published range is offered by quality (see goods.mjs).
 // Other variable-price rows still require their own rules; never sell status-restricted goods.
 export const MARKET_SECTIONS = Object.freeze({
   great: ['Food and drink', 'Clothing', 'Letters and news', 'Arms, armor, and firearms', 'Healing'],
@@ -23,7 +24,7 @@ function marketPrice(row) {
   if (row.section.en === 'Clothing') {
     if (/reefpurple|kin-knit/i.test(row.item.en)) return null;
     if (/^Good boots$/i.test(row.item.en) && row.bits.length === 2 &&
-        row.bits.every(([lo,hi])=>Number.isSafeInteger(lo)&&lo>0&&lo===hi)) return Math.min(...row.bits.map(x=>x[0]));
+        row.bits.every(([lo,hi])=>Number.isSafeInteger(lo)&&lo>0&&lo===hi)) return Math.max(...row.bits.map(x=>x[0])); // good boots are proof make; harbor make is its own offer
     if (/^Clothes fit for the Turning$/i.test(row.item.en) && row.bits.length === 1) {
       const [lo,hi]=row.bits[0];
       return Number.isSafeInteger(lo)&&Number.isSafeInteger(hi)&&lo>0&&hi>=lo?lo:null;
@@ -70,7 +71,7 @@ export function createWorld(lore, { passages = null } = {}) {
     if(!p.sites.some(s=>s.id===v.id))places.set(p.id,{...p,sites:[...p.sites,{id:v.id,kind:'venue',name:v.name,label:v.label,entry:v.entry,image:v.image?{src:v.image}:null}]});
   }
   const starts = new Map(lore.starts.map(s => [s.id, s]));
-  const items = new Map(lore.economy.priceList.map(r => [r.id, r]));
+  const items = new Map(lore.economy.priceList.map(r => [r.id, r])), goods = buildGoods(lore.economy.priceList);
   const modes = new Map(lore.travel.modes.map(m => [m.id, m]));
   const factions = new Map(lore.factions.map(f => [f.id, f]));
   const rumorsByEntry = new Map();
@@ -145,7 +146,15 @@ export function createWorld(lore, { passages = null } = {}) {
         && (r.section.en !== 'Healing' || HEALING_GOODS.test(r.item.en))
         && marketPrice(r) != null)
         .map(r => ({ id: r.id, name: r.item, section: r.section, price: marketPrice(r), ref: r.ref,
-          ...(r.bits.length!==1||r.bits[0][0]!==r.bits[0][1]?{variable:true}:{}) }));
+          ...(r.bits.length===1&&r.bits[0][0]!==r.bits[0][1]?{variable:true}:{}) }));
+    },
+
+    // Clothes and boots by quality, where clothing is sold. High fashion needs a great port.
+    good: id => goods.get(id) || null,
+    clothesAt(placeId) {
+      const port = places.get(placeId)?.port;
+      if (!(MARKET_SECTIONS[port] || []).includes('Clothing')) return [];
+      return [...goods.values()].filter(g => !g.high || port === 'great');
     },
 
     lodgingAt(placeId) {
