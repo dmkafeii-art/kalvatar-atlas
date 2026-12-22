@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (22 Dec, owner-approved):** multi-night lodging, prepaid meal entitlements, voluntary tips, negotiation with Persuasion, context-aware ancestry reactions. Branch `nova/solo-extended-lodging`.
+
 - **Implemented — Nova (22 Dec, owner-approved; synthetic tests passed):** private local discovery queue, bilingual approval, approved-only public endpoint, named clothing/inn visits. Branch `nova/solo-discovery-catalog`; CI/deploy pending.
 
 - **Implemented — Nova (22 Dec, P0 owner playtest; EN/ES synthetic regression passed; full CI pending):** authoritative public-interior exit and guide-directed departure/arrival; prevent stale clothing-shop context and accidental reentry; resolve inn/tavern and grounded destinations without narrative travel loops. Branch `nova/solo-guide-scene-exit`.
