@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: inventory in the solo RPG (`flare/solo-inventory-ux`)
+
+- #193 is merged and live. Kafeii asked Flare to carry on with the solo RPG while Nova is out of resources.
+- New `solo/server/lib/pack.mjs`: an item's place on the body comes from its name, so Atlas goods, starting gear and restored possessions all work. `engine.mjs` adds `equip`, `stow`, `use`, `sell`, `give`, `drop` and `healer`, tapped or in plain words, with no model call. They are never listed to the model, which only learns what is worn and held.
+- Wearing and holding are facts for the story. They give no armour or weapon bonus.
+- Game rules, not canon: traders pay half the lowest published price for goods their port deals in; how much each draught, salve or healer mends.
+- Not wired yet: scribes and letters, haggling over a sale, selling goods without a published price.
+- Saves: one optional field, `equipment`. No migration; the previous engine ignores it. #183 changes clothing items in the same files and will need a rebase.
+
 ## 22 Dec — Flare: negotiated payments and services in the solo RPG (`flare/solo-transactions`)
 
 - Nova handed this over at Kafeii's request. Cause: the engine could only sell one night, so a longer stay lived in the narrator's prose and nothing was ever charged.

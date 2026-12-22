@@ -1,4 +1,5 @@
 import { validateBanking } from './banking.mjs';
+import { validateEquipment } from './pack.mjs';
 import { validateCustomInventory } from './inventory-corrections.mjs';
 // Versioned save state for Kalvatar: Tales of the Isles.
 // A save is two JSON documents: `state` (everything the player may see) and `secret` (server only: the dice seed
@@ -123,6 +124,8 @@ export function validateState(state, world) {
     if (it.itemId && !world.item(it.itemId)) fail('unknown item ' + it.itemId);
   }
   validateCustomInventory(state,LIMITS);
+  if(!validateEquipment(state,v=>typeof v==='string'&&ID.test(v)))fail('equipment');
+  if(state.history?.sellOffer!=null){const q=state.history.sellOffer;if(typeof q!=='object'||!isInt(q.turn,0,1e9)||typeof q.item!=='string'||!ID.test(q.item))fail('sell offer');}
   if(state.outfit!=null&&(!state.outfit||typeof state.outfit!=='object'||(state.outfit.worn!=null&&!ID.test(state.outfit.worn))||!Array.isArray(state.outfit.wet)||state.outfit.wet.length>LIMITS.inventory||state.outfit.wet.some(id=>typeof id!=='string'||!ID.test(id))))fail('outfit');
   if (!world.isPlace(state.location?.placeId)) fail('location');
   if (state.location.siteId !== null && !world.siteOf(state.location.placeId, state.location.siteId)) fail('site');

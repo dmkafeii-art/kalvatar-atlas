@@ -7,6 +7,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { brokerActions, applyBrokerStep, isBrokerChoice, KRYSTA_BROKER_ID } from './krysta-broker.mjs';
+import { SLOTS, equippedOf, setEquipped, slotOf, isOutfit, healingOf, healingEffects, categoryOf, resale, readPack, isPackChoice, PACK_KINDS } from './pack.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
 // The validated game engine. It owns every authoritative change: dice, money, items, health, place, quests,
 // party and standing. The narrator only (1) picks one of the actions the engine offers or asks for a check
@@ -30,7 +31,7 @@ import { contactsHere, advanceContact, contactContext, contactPortrayal, restore
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
-const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction']);
+const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join', 'npc_tie']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
@@ -127,7 +128,7 @@ export function recallOutcomes(outcomes, inCharacter='', lang='en', placeId=null
 // Relevance ordering happens before the bounded list/prompt pack, without creating new actions.
 export function prioritizeActions(offered,{text='',lang='en',target=null,visit=null,questSteps=[],choiceId=null}={}){
   const query=memoryWords(text);
-  return offered.filter(a=>a.available&&a.kind!=='drop').map((a,i)=>{
+  return offered.filter(a=>a.available&&!PACK_KINDS.includes(a.kind)).map((a,i)=>{
     const words=memoryWords([textOf(a.label,lang),a.id.replace(/[:_-]/g,' '),...(a.keywords||[])].join(' '));
     const match=[...query].filter(w=>words.has(w)).length;
     const directed=target&&a.npc===target&&['talk','approach','contact'].includes(a.kind);
@@ -189,7 +190,7 @@ const HELD_NOTES=Object.freeze({
   name:'The previous reply used a reserved name. Use a name candidate exactly, or leave the person unnamed.',
   bookkeeping:'The previous reply talked about records. Stay inside the story.',
 });
-const isCommitment = a => a && (['buy','rest','travel','work','drop','recruit','dismiss','lodging','consume'].includes(a.kind)||a.price!=null);
+const isCommitment = a => a && (['buy','rest','travel','work','drop','sell','give','use','recruit','dismiss','lodging','consume'].includes(a.kind)||a.price!=null);
 const textOf = (v, lang) => (v && typeof v === 'object' ? v[lang] ?? v.en : v) ?? '';
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 // "Go to the Sentinel Docks" / "Ve a los Muelles del Centinela": articles after a preposition.
@@ -245,7 +246,7 @@ export function loadScenario(scenario, world) {
 const PRIORITY = { restore: 0, recover: 0, quest: 0, lodging: 1, contact: 1, talk: 1, approach: 2, part: 9, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
-  const sorted = list.filter(a => a.kind !== 'drop').sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
+  const sorted = list.filter(a => !PACK_KINDS.includes(a.kind)).sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
   const out = [], perKind = {};
   for (const cap of [1, 2, Infinity]) for (const a of sorted) {
     if (out.length >= n) return out;
@@ -266,7 +267,7 @@ export function createEngine({ world, scenarios = [] }) {
   const workLedger=(state,day)=>state.workDay?.day===day?state.workDay:state.lastWorkDay===day?{day,minutes:480,base:5,bonus:0}:{day,minutes:0,base:0,bonus:0};
 
   // Full outfits, not a coat, boots or an accessory. Other goods retain their normal effects.
-  const fullOutfit = it => it.localId==='gear:clothes'||/^(?:working clothes|ropa de trabajo|clothes fit for the turning|ropa digna de la vuelta)\b/i.test(it.name?.en||'');
+  const fullOutfit = isOutfit;
   const itemKey = it => it.itemId||it.localId;
   const immutableCharacter=({bio,goal,appearance,adventure,sheetReference,electiveSkills,trained,advanced,...base})=>base;
   function outfitState(state){
@@ -343,6 +344,88 @@ export function createEngine({ world, scenarios = [] }) {
     if(/^(?:mug of|cup of|tot of|ironfort black ale)/i.test(name))return 'drink';
     if(/^(?:fishbread|three pickets|a loaf of bread|a bowl of chowder|a common-table meal|a good dinner|ship's rations)/i.test(name))return 'eat';
     return null;
+  }
+  // What a trader here would pay for one of these: only goods sold in this port, never at an inn or indoors.
+  function saleOffer(state,it){
+    const row=world.item(it.itemId);
+    if(!row||row.section.en==='Food and drink'||privateScene(state)||activeInn(state)||activeShop(state)&&row.section.en!=='Clothing')return 0;
+    return world.tradesIn(here(state).placeId,row.section.en)?resale(row):0;
+  }
+  const questItem=(state,it)=>Boolean(scenarioOf(state)?.items?.[itemKey(it)]);
+  function packActions(state,add){
+    const on=equippedOf(state),people=npcsHere(state).filter(n=>n.met||n.status==='companion').slice(0,6);
+    for(const it of state.inventory){
+      const key=itemKey(it),n=it.name,slot=slotOf(it),hand=['hand','off'].includes(slot),quest=questItem(state,it),step=(id,kind,en,es,minutes,text,effects,more={})=>add({id,kind,item:key,minutes,dealStage:'pack',label:{en:en+n.en,es:es+n.es},outcome:{text,effects},...more});
+      if(slot&&slot!=='outfit'){
+        if(on[slot]===key)step('stow:'+key,'stow',hand?'Put away: ':'Take off: ',hand?'Guarda: ':'Quítate: ',1,hand?{en:'You put it away: '+n.en+'.',es:'Lo guardas: '+n.es+'.'}:{en:'You take it off: '+n.en+'.',es:'Te lo quitas: '+n.es+'.'},[{type:'equip',slot,item:null}]);
+        else step('equip:'+key,'equip',hand?'Take in hand: ':'Put on: ',hand?'Empuña: ':'Ponte: ',slot==='armor'?5:1,hand?{en:'Now in your hand: '+n.en+'.',es:'Ahora en tu mano: '+n.es+'.'}:{en:'Now on you: '+n.en+'.',es:'Ahora lo llevas puesto: '+n.es+'.'},[{type:'equip',slot,item:key}]);
+      }
+      const heal=healingOf(it);
+      if(heal){
+        const effects=healingEffects(heal,state.health),hurt=state.health.current<state.health.max||effects.some(e=>e.type==='condition_remove');
+        step('use:'+key,'use',heal==='salve'?'Apply: ':'Drink: ',heal==='salve'?'Aplícate: ':'Bebe: ',heal==='salve'?10:1,heal==='salve'?{en:'The salve goes on cool. The pain eases.',es:'El ungüento entra frío. El dolor afloja.'}:{en:'You drain the draught. Warmth runs to where it hurts.',es:'Apuras la poción. El calor corre hacia donde duele.'},[{type:'item_remove',item:key,qty:1},...effects],hurt?{}:{available:false,reason:'not_hurt'});
+      }
+      const each=saleOffer(state,it);
+      if(each)for(const qty of it.qty>1?[1,it.qty]:[1])add({id:'sell:'+key+(qty>1?':all':''),kind:'sell',item:key,minutes:10,dealStage:'pack',label:{en:'Sell'+(qty>1?' all '+qty:'')+': '+n.en+' (+'+checkoutMoney(each*qty,'en')+')',es:'Vende'+(qty>1?' las '+qty+' unidades':'')+': '+n.es+' (+'+checkoutMoney(each*qty,'es')+')'},
+        outcome:{text:{en:'Sold'+(qty>1?' ('+qty+')':'')+': '+n.en+'. '+checkoutMoney(each*qty,'en')+' in your purse.',es:'Vendido'+(qty>1?' ('+qty+')':'')+': '+n.es+'. '+checkoutMoney(each*qty,'es')+' a tu bolsa.'},effects:[{type:'sale',item:key,qty,bits:each*qty}]}});
+      if(quest||it.details?.kind==='krysta')continue;
+      for(const p of people)step('give:'+key+':'+p.id,'give','Give ','Entrega ',1,{en:'You hand it to '+p.name.en+': '+n.en+'.',es:'Se lo entregas a '+p.name.es+': '+n.es+'.'},[{type:'item_remove',item:key,qty:1},{type:'npc_memory',npc:p.id,text:('The player gave me: '+n.en).slice(0,150)+' (turn '+(state.history.turns+1)+').'}],{npc:p.id,label:{en:'Give to '+p.name.en+': '+n.en,es:'Dale a '+p.name.es+': '+n.es}});
+      step('drop:'+it.id,'drop','Discard: ','Desecha: ',1,{en:'You set aside one '+n.en.toLowerCase()+'.',es:'Dejas un objeto: '+n.es+'.'},[{type:'item_remove',item:key,qty:1}]);
+    }
+  }
+  // Healers of the Price List: a physician in Goldwind, a village healer elsewhere, a surgeon in the great ports for
+  // real wounds. Prices are the published lower bound; how much each one mends is a game rule.
+  function healerActions(state,add){
+    const place=world.entry(here(state).placeId),h=state.health,port=here(state).placeId;
+    if(activeShop(state)||activeInn(state)||privateScene(state)||!world.tradesIn(port,'Food and drink')||!place)return;
+    if(h.current>=h.max&&!h.conditions.some(c=>['bruised','wounded'].includes(c)))return;
+    const offer=(id,re,how,minutes,en,es,text)=>{const row=world.lore.economy.priceList.find(x=>x.section.en==='Healing'&&re.test(x.item.en)),price=row?.bits[0]?.[0];if(!price)return;
+      const effects=[...healingEffects(how,h)];if(!effects.length)return;
+      add({id:'healer:'+id,kind:'service',price,minutes,dealStage:'pack',available:state.purse.bits>=price,reason:state.purse.bits>=price?null:'purse',label:{en:'See '+en+' ('+checkoutMoney(price,'en')+')',es:'Acude a '+es+' ('+checkoutMoney(price,'es')+')'},outcome:{text,effects:[{type:'bits',delta:-price,why:'healing'},...effects]}});};
+    if(port==='goldwind')offer('physician',/^A physician in Goldwind/i,'lesser',60,'a physician','un médico',{en:'The physician cleans, stitches and binds, and says little. You leave steadier than you came.',es:'El médico limpia, cose y venda, y habla poco. Sales con el paso más firme.'});
+    else offer('village',/^A village healer/i,'salve',45,'the local healer','la curandera del lugar',{en:'Strong hands, a bitter poultice, a clean bandage. The ache lets go.',es:'Manos fuertes, un emplasto amargo, una venda limpia. El dolor suelta.'});
+    if(h.conditions.includes('wounded')&&world.tradesIn(port,'Arms, armor, and firearms'))offer('surgeon',/^A surgeon/i,'greater',180,'a surgeon','un cirujano',{en:'It takes three hours and a strap to bite on. When it is over, the wound is closed.',es:'Son tres horas y una correa que morder. Cuando termina, la herida está cerrada.'});
+  }
+  function healerRequest(state,offered,raw){
+    const t=folded(raw).replace(/[.!¡]+$/u,'').trim(),m=t.match(/^(pago (?:al?|por)(?: la)?|le pago (?:al?)(?: la)?|i pay(?: for)?|busco|necesito|quiero ver|quiero|voy|voy a ver|acudo|llamo|i need|i look for|i see|i go to|i want) ?(?:al?|to)? ?(?:un|una|el|la|a|the)? ?(medico|curandera|curandero|huesero|sanador|sanadora|cirujan[oa]|physician|doctor|healer|bonesetter|surgeon)$/u);
+    if(!m)return null;
+    const list=offered.filter(a=>a.id.startsWith('healer:')),surgeon=/^(?:cirujan|surgeon)/u.test(m[2]),a=surgeon?list.find(x=>x.id==='healer:surgeon'):list.find(x=>x.id!=='healer:surgeon');
+    if(!a)return null;
+    if(a.available&&/pago|pay/u.test(m[1]))return {...a,packed:true};
+    const price=l=>checkoutMoney(a.price,l);
+    return {id:'look:healer',kind:'look',minutes:0,dealStage:'pack',packed:true,label:{en:'Ask for a healer',es:'Pregunta por un sanador'},outcome:{text:a.available?{en:'There is someone who can see you now, for '+price('en')+'. Nothing has been charged.',es:'Hay quien puede atenderte ahora, por '+price('es')+'. No se ha cobrado nada.'}:{en:'It costs '+price('en')+', more than you carry.',es:'Cuesta '+price('es')+', más de lo que llevas.'},effects:[]}};
+  }
+  // "I draw my dagger", "me quito las botas", "vendo la cuerda por dos olas": one clear act on one thing owned.
+  function packRequest(state,offered,raw){
+    const t=folded(raw).replace(/[.!¡]+$/u,'').trim(),open=state.history.sellOffer;
+    const note=(en,es,more={})=>({id:'look:pack',kind:'look',minutes:0,dealStage:'pack',packed:true,label:{en:'Check your pack',es:'Revisa tu mochila'},outcome:{text:{en,es},effects:[]},...more});
+    const ready=(id)=>{const a=offered.find(x=>x.id===id&&x.available);return a?{...a,packed:true}:null;};
+    if(open?.turn===state.history.turns&&/^(?:si|yes|vale|ok|acepto|trato hecho|deal|de acuerdo|i accept|i agree|sold|vendido|hecho|done|sell it|vendelo|vendela|lo vendo|la vendo|los vendo|las vendo)(?:,? (?:trato hecho|deal|gracias|thanks|lo vendo|la vendo))?$/u.test(t))return ready('sell:'+open.item+(open.all?':all':''));
+    const x=readPack(raw,state.inventory,npcsHere(state).filter(n=>n.met||n.status==='companion'));
+    if(!x)return null;
+    const key=itemKey(x.item),n=x.item.name,slot=slotOf(x.item);
+    if(x.act==='equip'||x.act==='stow'){
+      if(!slot||slot==='outfit')return null;
+      return ready(x.act+':'+key)||(x.act==='equip'?note('You already have it on you: '+n.en+'.','Ya lo llevas: '+n.es+'.'):note('It is already in your pack: '+n.en+'.','Ya está en tu mochila: '+n.es+'.'));
+    }
+    if(x.act==='use'){
+      if(!healingOf(x.item))return null;
+      return ready('use:'+key)||note('You are not hurt. You keep it: '+n.en+'.','No estás herido. Lo conservas: '+n.es+'.');
+    }
+    if(x.item.details?.kind==='krysta')return null;
+    if(x.act==='give')return ready('give:'+key+':'+x.npc)||note('That one stays with you: '+n.en+'.','Eso se queda contigo: '+n.es+'.');
+    const each=saleOffer(state,x.item),qty=x.all?x.item.qty:1,total=each*qty;
+    // Restored or personal belongings have no published price; bargaining over them belongs to the story.
+    if(!each)return x.item.itemId?note('Nobody here deals in that. You keep it: '+n.en+'.','Aquí nadie compra eso. Lo conservas: '+n.es+'.'):null;
+    const asked=x.price?coinAmounts(x.price)[0]:null;
+    if(asked!=null&&asked<=total)return ready('sell:'+key+(qty>1?':all':''));
+    return note('They offer '+checkoutMoney(total,'en')+' for it: '+n.en+(qty>1?' ×'+qty:'')+'. Sell it?','Te ofrecen '+checkoutMoney(total,'es')+': '+n.es+(qty>1?' ×'+qty:'')+'. ¿Lo vendes?',{sellQuote:{item:key,all:qty>1}});
+  }
+  function packView(state,offered){
+    const on=equippedOf(state),worn=outfitState(state).worn,held=new Set([...Object.values(on),worn].filter(Boolean));
+    return {slots:SLOTS.map(s=>({id:s.id,name:s.name,item:s.id==='outfit'?worn:on[s.id]})),
+      items:Object.fromEntries(state.inventory.map(it=>{const key=itemKey(it);return [it.id,{key,slot:slotOf(it),on:held.has(key),category:categoryOf(it,world.item(it.itemId)?.section.en,questItem(state,it)),
+        actions:offered.filter(a=>a.item===key&&PACK_KINDS.includes(a.kind)||a.id==='change:'+key||a.id==='consume:'+key).map(a=>a.id)}]}))};
   }
   function consumeActions(state,add){
     for(const it of state.inventory){
@@ -926,18 +1009,18 @@ export function createEngine({ world, scenarios = [] }) {
     const text=mealToday(state,r,asked)?{en:'You already had today’s '+en+'. Nothing was charged.',es:'Hoy ya tomaste '+(asked==='dinner'?'la cena':'el '+es)+'. No se cobró nada.'}:{en:upper(en)+' is included with your room, but the kitchen is not serving it at this hour. Nothing was charged.',es:la+' está incluid'+(asked==='dinner'?'a':'o')+' con tu cuarto, pero a esta hora la cocina no '+(asked==='dinner'?'la':'lo')+' sirve. No se cobró nada.'};
     return {id:'look:board',kind:'look',minutes:0,dealStage:'clarify',label:{en:'Ask for '+en,es:'Pide '+(asked==='dinner'?'la cena':'el '+es)},outcome:{text,effects:[]}};
   }
-  const directDealOf=(state,offered,raw)=>mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
+  const directDealOf=(state,offered,raw)=>packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
   function isLocalDeal(state,action,catalog=[]){
     if(state.status!=='active'||state.pendingCheck)return false;
-    if(action.type==='choice')return action.choiceId==='deal:confirm'||/^lodging:meal:/u.test(action.choiceId||'');
+    if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
     if(action.type!=='free')return false;
     const input=splitPlayerInput(action.text||'');
-    if(input.outOfCharacter.length||!onlyBusiness(input.inCharacter))return false;
+    if(input.outOfCharacter.length)return false;
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
     const offered=affordances(state,catalog);
     if(shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter)?.kind==='buy')return false;
     const x=directDealOf(state,offered,input.inCharacter);
-    return Boolean(x&&!x.check);
+    return Boolean(x&&!x.check&&(x.packed||onlyBusiness(input.inCharacter)));
   }
   // Who the keeper is, how they trade, and what is already closed. Facts for the narrator, never a new offer.
   function tradeContext(state){
@@ -1438,7 +1521,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Reserve two approaches whenever a present, known interlocutor exists,
   // without replacing quest beats, ordinary talk or the opportunity to leave.
   function suggestedActions(open,preferred=[],focus=null,lead=null){
-    const ordinary=open.filter(a=>a.kind!=='social'&&a.kind!=='drop');
+    const ordinary=open.filter(a=>a.kind!=='social'&&!PACK_KINDS.includes(a.kind));
     const social=open.filter(a=>a.kind==='social');
     const reserved=social.length?2:0, out=[];
     const add=(a,cap)=>{if(a&&out.length<cap&&!out.some(x=>x.id===a.id))out.push(a)};
@@ -1644,14 +1727,10 @@ export function createEngine({ world, scenarios = [] }) {
           outcome: { text: null, effects: [{ type: 'bits', delta: -fare.bits, why: 'passage' }, { type: 'move', placeId: r.to, siteId: null }] }, source: r.source });
       }
     }
-    // Only mundane starting possessions can be discarded in this first implementation.
-    // Quest items are never offered, and the server removes exactly one item.
-    for (const it of state.inventory.filter(i => i.source === 'starting-gear')) {
-      add({ id: 'drop:'+it.id, kind:'drop', label:{en:'Discard: '+it.name.en,es:'Desecha: '+it.name.es}, minutes: 1,
-        outcome:{text:{en:'You set aside one '+it.name.en.toLowerCase()+'.',es:'Dejas un objeto: '+it.name.es+'.'},effects:[{type:'item_remove',item:it.localId,qty:1}]} });
-    }
+    packActions(state,add);
+    healerActions(state,add);
     for(const a of directorActions(world,state,list,npcsHere(state).map(n=>n.id)))add(a);
-    if(shop||inn)return list.filter(a=>a.shopVerb||a.id==='look'||a.id==='wait'||inn&&/^(?:lodging:|rest:|meal:|deal:)/u.test(a.id)||/^(?:buy:|talk:|social:|change:|consume:|drop:|move:|travel:|dismiss:|part:|approach:)/u.test(a.id));
+    if(shop||inn)return list.filter(a=>a.shopVerb||a.id==='look'||a.id==='wait'||inn&&/^(?:lodging:|rest:|meal:|deal:)/u.test(a.id)||isPackChoice(a.id)||/^(?:buy:|talk:|social:|change:|consume:|move:|travel:|dismiss:|part:|approach:)/u.test(a.id));
     return list;
   }
 
@@ -1666,6 +1745,8 @@ export function createEngine({ world, scenarios = [] }) {
       }
       case 'bits': return Number.isInteger(e.delta) && (e.delta < 0 ? state.purse.bits + e.delta >= 0 : false);
       case 'item_add': return Number.isInteger(e.qty) && e.qty > 0 && e.qty <= 100 && Boolean(itemName(state, e.item));
+      case 'equip': return SLOTS.some(x=>x.id===e.slot&&x.id!=='outfit') && (e.item===null || state.inventory.some(i=>itemKey(i)===e.item&&slotOf(i)===e.slot));
+      case 'sale': { const it=state.inventory.find(i=>itemKey(i)===e.item); return Boolean(it) && Number.isInteger(e.qty) && e.qty>0 && it.qty>=e.qty && e.bits===saleOffer(state,it)*e.qty && e.bits>0 && state.purse.bits+e.bits<=LIMITS.bits; }
       case 'item_remove': return Number.isInteger(e.qty) && e.qty > 0 && (state.inventory.find(i => (i.itemId || i.localId) === e.item)?.qty || 0) >= e.qty;
       case 'move': return world.isPlace(e.placeId) && (e.siteId == null || Boolean(world.siteOf(e.placeId, e.siteId)));
       case 'health': return e.set === 'max' || e.set === 1 || (Number.isInteger(e.delta) && Math.abs(e.delta) <= 10);
@@ -1701,6 +1782,8 @@ export function createEngine({ world, scenarios = [] }) {
           }
           break;
         }
+        case 'equip': setEquipped(s,e.slot,e.item); break;
+        case 'sale': s.purse.bits+=e.bits; applyEffects(s,[{type:'item_remove',item:e.item,qty:e.qty}],turn,scenario,notes); break;
         case 'item_remove': {
           const have = s.inventory.find(i => (i.itemId || i.localId) === e.item);
           have.qty -= e.qty;
@@ -1875,6 +1958,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(c.lifePath?{lifePath:c.lifePath}:{}),...(c.adventure?{adventure:c.adventure}:{}),
         ...(c.sheetReference?{sheetReference:sheetRecall(c.sheetReference,input.inCharacter||action.text||'')}:{}),
         wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
+        equipped:Object.fromEntries(Object.entries(equippedOf(state)).filter(([,k])=>k).map(([slot,k])=>[slot,textOf(state.inventory.find(i=>itemKey(i)===k).name,lang)])),
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null, ...(interiorName(state)?{interior:textOf(interiorName(state),lang)}:{}) },
@@ -1925,6 +2009,7 @@ export function createEngine({ world, scenarios = [] }) {
       location: JSON.stringify(after.location) !== JSON.stringify(before.location) ? after.location : null,
       ...(publicKeeper(before)?.id!==publicKeeper(after)?.id?{interior:interiorName(after)}:{}),
       minutes: after.time.elapsedMinutes - before.time.elapsedMinutes,
+      ...(JSON.stringify(equippedOf(before))!==JSON.stringify(equippedOf(after))?{equipment:equippedOf(after)}:{}),
       ...(outfitState(before).worn!==outfitState(after).worn?{outfit:after.inventory.find(i=>itemKey(i)===outfitState(after).worn)?.name||null}:{}),
       ...(JSON.stringify(before.lodging||null)!==JSON.stringify(after.lodging||null)?{lodging:roomView(after),...(before.lodging&&!after.lodging?{lodgingExpired:true}:{})}:{}),
       ...(JSON.stringify(before.personalPlaces||[])!==JSON.stringify(after.personalPlaces||[])?{personalPlace:activePersonalPlace(after)?.name||null}:{}),
@@ -1943,7 +2028,7 @@ export function createEngine({ world, scenarios = [] }) {
   function confirmedOutcome(before,after,selected,check,turn,restoring){
     const d=summarizeDelta(before,after);
     const important=restoring||check||d.bits!==0||d.items.length||d.location||Object.hasOwn(d,'interior')||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
-      d.quests.length||d.examined?.length||d.appraised?.length||d.appraisalDocuments?.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
+      d.quests.length||d.examined?.length||d.appraised?.length||d.appraisalDocuments?.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume','equip','stow','use','sell','give'].includes(selected?.kind);
     if(!important)return null;
     const sign=n=>n>0?'+'+n:String(n);
     const describe=lang=>{
@@ -1987,6 +2072,7 @@ export function createEngine({ world, scenarios = [] }) {
     applyEffects(next, effects, turn, scenario, notes);
     if(!restoring&&!oocOnly&&!direction){
       const priorQuote=next.history.purchaseOffer;
+      if(selected?.sellQuote)next.history.sellOffer={turn,...selected.sellQuote};else delete next.history.sellOffer;
       delete next.history.purchaseOffer;
       // While browsing in the same shop, retain the offer but require explicit
       // acceptance after an intervening conversation: a casual "yes" cannot pay.
@@ -1998,7 +2084,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
       else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
     }
-    if(restoring){delete next.history.deal;delete next.history.settled;delete next.history.purchaseOffer;delete next.history.krystaBrokerQuote;clearPublicInterior(next);}
+    if(restoring){delete next.history.sellOffer;delete next.history.deal;delete next.history.settled;delete next.history.purchaseOffer;delete next.history.krystaBrokerQuote;clearPublicInterior(next);}
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
     if(!restoring)reconcilePurseCoins(before,next);
 
@@ -2426,6 +2512,8 @@ export function createEngine({ world, scenarios = [] }) {
       selected = offered.find(a => a.id === action.choiceId) || null;
       if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
+      // Tapped in the pack: plain bookkeeping, told by the engine at once.
+      if(['change','consume'].includes(selected.kind))selected={...selected,dealStage:'pack',packed:true};
     } else if(spokenDeal&&state.status==='active'&&!goalCommand){
       selected=spokenDeal;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-deal'};
     } else if(directShopPayment){
@@ -2889,7 +2977,7 @@ export function createEngine({ world, scenarios = [] }) {
     const dealText=(selected?.dealStage||selected?.mealUse)&&!oocOnly&&!restoring?textOf(branch.say||branch.text,lang):null;
     const dealSpeaker=dealText&&branch.say&&selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&/“/u.test(dealText)?selected.npc:null;
     const dealProposal=dealText?{narration:dealText,speaker:dealSpeaker,speech:dealSpeaker?[{index:0,npc:dealSpeaker}]:[],choices:[],proposals:[],summary:textOf(branch.text,lang).slice(0,200)}:null;
-    const dealMessage=dealText&&!check&&(action.type==='choice'||onlyBusiness(ctx.input.inCharacter))?dealProposal:null;
+    const dealMessage=dealText&&!check&&(action.type==='choice'||selected.packed||onlyBusiness(ctx.input.inCharacter))?dealProposal:null;
     const shop=activeShop(next);
     const inn=activeInn(next);
     const innArrival=selected?.shopVerb==='enter'&&selected.venueKind==='inn'&&inn;
@@ -3269,6 +3357,7 @@ export function createEngine({ world, scenarios = [] }) {
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode,Boolean(state.character.advanced))}:null,
       preferences: normalizeNarrative(state.preferences),
+      pack:packView(state,offered),
       inventoryEditable:state.inventory.filter(i=>editableItem(i,scenarioOf(state))).map(i=>i.id),
       worldOpportunities: directorView(state,offered),
       socialRelationships:{bonds:Object.fromEntries(Object.values(state.npcs).filter(n=>n.met).map(n=>[n.id,{mood:bondMood(n),...(state.socialContinuity?.bonds?.[n.id]||{})}])),ties:(state.socialContinuity?.ties||[]).filter(t=>state.npcs[t.a]?.met&&state.npcs[t.b]?.met).map(t=>({...t,mood:tieMood(t)}))},
@@ -3289,7 +3378,7 @@ export function createEngine({ world, scenarios = [] }) {
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), interior:interiorName(state), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus,offered.find(a=>a.available&&a.id==='buy:confirm:'+state.history.turns)?.id||castOffer(state)?.actionId||objectiveLead(world,state,offered)||(!(state.objectives||[]).length&&activeKrystaInquiry(state.history)?krystaLead(world,state)?.route:null)).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
-      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: previewCheck(state,a.check) } : {}) })),
+      actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.kind==='give'?{npc:a.npc}:{}), ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: previewCheck(state,a.check) } : {}) })),
     };
   }
 

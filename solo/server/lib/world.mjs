@@ -135,6 +135,9 @@ export function createWorld(lore, { passages = null } = {}) {
       return { mode: modeId, days: Math.max(1, Math.round(days * m.timeFactor)), bits: Math.ceil(m.bitsPerDay * days * m.timeFactor * factor), source: m.source };
     },
 
+    // Whether the traders of a port deal in this section of the Price List.
+    tradesIn: (placeId, section) => (MARKET_SECTIONS[places.get(placeId)?.port] || []).includes(section),
+
     marketAt(placeId) {
       const port = places.get(placeId)?.port;
       const sections = MARKET_SECTIONS[port] || [];
