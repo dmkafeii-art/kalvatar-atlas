@@ -50115,6 +50115,7 @@
     "list": [
      "**The eyes.** They keep a faint light in the dark, enough to give away a child who is supposed to be asleep. Over the first year they take the color of the season the kalashtar dreams: green for the First Bloom, gold for the Burning Crown, red for the Red Harvest, white for the Long Silence. Most dream one season all their lives, and the color stays.",
      "**The sleep.** Four hours is a whole night to them, and they dream every minute of it. A kalashtar kept from dreaming, by fever, by a sleeping-draught, or by a jailer who knows what he is doing, grows grey, then strange, then dangerous.",
+     "**Sleep at will.** A kalashtar can lie down in a gale, or on a prison floor, close their eyes, and be gone between one breath and the next. It has a price. A dreamer who drifts off comes to the Roam by the road they know. One who drops into it lands wherever the dream happens to be open, alone, and sometimes that is beside a Lull. The unlucky ones wake up and never sleep again, and those who live through that go grey. Every kalashtar knows it, and most have done it anyway.",
      "**The voice without ears.** Most can lay a thought in a mind nearby, as plain as a whisper and heard by no one else. The islands are not comfortable with it. A kalashtar who does it uninvited at a lord's table will not be asked back.",
      "**The Veil.** They feel a thin place the way a sailor feels a draft below decks. At the King Tide and the Still Days their dreams grow loud.",
      "**The cold stone.** Krysta does nothing across the Veil, and to a kalashtar it feels quiet and cold. It also dulls the dreams, so on the nights they want to rest, some sleep with a stone in their hand."
@@ -50200,6 +50201,7 @@
      "**The Voice Without Ears.** Mind-to-mind speech with any creature in sight within 30 feet that understands a language; 60 feet from level 5.",
      "**Dreamer's Guard.** Resistance to Psychic damage, and Advantage on saves against being Charmed.",
      "**Short Sleep.** A Long Rest in 4 hours, all of them asleep.",
+     "**Sleep at Will.** Fall asleep as an action. Each time, there is a chance that a Lull is waiting.",
      "**The Draft.** A thin place within 300 feet makes itself known, and so does the way to it."
     ],
     "table": {

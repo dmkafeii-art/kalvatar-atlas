@@ -1324,6 +1324,11 @@
       {
        "t": "li",
        "level": 0,
+       "text": "**Sleep at Will.** As an action, you can fall asleep, even in pain, noise, or danger. You are asleep in the ordinary way and can be woken as usual. Sleep taken this way drops you into the Roam alone and off the roads you know, and a Lull may be near: the GM decides, or rolls in secret. A kalashtar eaten by a Lull never sleeps again, and may become one of the Greyed."
+      },
+      {
+       "t": "li",
+       "level": 0,
        "text": "**The Draft.** You know when you are within 300 feet of a thin place, and in which direction it lies."
       },
       {
@@ -34590,7 +34595,8 @@
   "A painted rose that is still wet a year later, and smells of spring.": "Una rosa pintada que sigue húmeda un año después, y huele a primavera.",
   "Frost on a man's eyelashes in high summer.": "Escarcha en las pestañas de un hombre en pleno verano.",
   "Species spells": "Conjuros de especie",
-  "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level.": "Al escoger esta especie, elige Inteligencia, Sabiduría o Carisma como aptitud mágica para sus conjuros. Cuando aprendes un conjuro de nivel 3 o de nivel 5 de tu especie, siempre lo tienes preparado. Puedes lanzarlo una vez sin gastar un espacio de conjuro, y recuperas la capacidad de hacerlo cuando terminas un Descanso Largo. También puedes lanzarlo con cualquier espacio de conjuro del nivel adecuado que tengas."
+  "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level.": "Al escoger esta especie, elige Inteligencia, Sabiduría o Carisma como aptitud mágica para sus conjuros. Cuando aprendes un conjuro de nivel 3 o de nivel 5 de tu especie, siempre lo tienes preparado. Puedes lanzarlo una vez sin gastar un espacio de conjuro, y recuperas la capacidad de hacerlo cuando terminas un Descanso Largo. También puedes lanzarlo con cualquier espacio de conjuro del nivel adecuado que tengas.",
+  "**Sleep at Will.** As an action, you can fall asleep, even in pain, noise, or danger. You are asleep in the ordinary way and can be woken as usual. Sleep taken this way drops you into the Roam alone and off the roads you know, and a Lull may be near: the GM decides, or rolls in secret. A kalashtar eaten by a Lull never sleeps again, and may become one of the Greyed.": "**Dormir a Voluntad.** Con una acción puedes quedarte dormido, incluso con dolor, ruido o peligro. Duermes de la manera normal y te pueden despertar como siempre. Este sueño te deja caer en la Errancia solo y lejos de los caminos que conoces, y puede haber un Arrullo cerca: el GM lo decide, o tira en secreto. Un kalashtar al que se come un Arrullo no vuelve a dormir nunca, y puede volverse uno de los Agrisados."
  },
  "credit": "Traits for dragonborn, dwarves, elves, gnomes, goliaths, halflings, humans, orcs, and tieflings follow the System Reference Document 5.2 by Wizards of the Coast LLC, used under the Creative Commons Attribution 4.0 International License. The other peoples are original to Kalvatar."
 }

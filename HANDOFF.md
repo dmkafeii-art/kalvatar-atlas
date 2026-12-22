@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Flare: kalashtar sleep at will
+
+- Canon from Kafeii: a kalashtar can fall asleep at will, and lives with the chance of becoming a Grey. Added to The touch and What the season gives in `kalashtar`, and to the traits in `adventurers.json`, EN and ES.
+- Written by Flare, awaiting Kafeii's yes or no: why it is dangerous (a dreamer who drops into sleep lands off the roads they know, alone) and that it takes an action. No odds are published; the GM decides.
+- Versions: `entries.json` v172, `pack2` 175 / v183, `app.js` v314, `adventurers.json` v38 / js v66, expedition data v35 / js v37.
+
 ## 2026-12-21, Flare: the kalashtar entry rewritten, and Species spells
 
 - `kalashtar` rewritten in EN and ES at Kafeii's request, 14 sections. New: What follows them home, A dreamer in the house, The four seasons, Did you know. "Only humans" and "Halfwake and the Lulls" are folded into the first sections; "At the table" is now Adventure hooks. Rumors and Game Master's secrets are unchanged.
