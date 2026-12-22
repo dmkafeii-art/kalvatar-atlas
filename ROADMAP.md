@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In review — Flare (22 Dec, P0 owner playtest; EN/ES tests passed, full CI pending):** a roleplay message with several small acts (goodbye, back to the table, speak to someone else) is a scene, not a refused sequence. Branch `flare/solo-spoken-sequence`.
+
 - **In review — Flare (22 Dec, Kafeii's request; EN/ES synthetic tests passed; full CI pending):** inventory with places on the body, one-tap use, hold and wear, giving, selling to local traders, and healers. Branch `flare/solo-inventory-ux`.
 
 - **Live — Flare (22 Dec, P0, #193):** negotiated payments and lasting services for the solo RPG: several days in one charge, change, tips, discounts by Persuasion, meals included, companions covered, hired days, first-sight reactions by people. Replaces Nova's claim on `nova/solo-extended-lodging` (no code there). Branch `flare/solo-transactions`.

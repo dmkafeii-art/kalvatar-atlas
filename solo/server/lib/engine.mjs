@@ -68,6 +68,24 @@ export function resolveNamedAddress(text, people, lang='en') {
   const {npc,tail}=hits[0];
   return {id:npc.id,name:typeof npc.name==='object'?(npc.name[lang]||npc.name.en):npc.name,greeting:Boolean(greet&&/^[\s.,!?;:*"'”»¿¡]*$/u.test(tail))};
 }
+// Moving about inside the same room is staging, not travel: "I go back to our table", "vuelvo a la barra".
+const SEATS='(?:table|seat|chair|stool|bar|counter|corner|window|hearth|fire|fireplace|mesa|mesita|silla|asiento|taburete|barra|mostrador|rincon|ventana|chimenea|fuego)';
+const STAGE_VERB='(?:return|go|go back|head back|walk|walk back|walk over|come back|sit back down|sit down|sit|regreso|regresar|vuelvo|volver|voy|ir|camino|me acerco|me siento|me vuelvo a sentar|me vuelvo)';
+const STAGE_SPOT='(?:(?:to|at|by|al|a|en|hasta|junto a|cerca de) (?:(?:the|my|our|his|her|their|la|el|mi|nuestra|nuestro|su) )?'+SEATS+')';
+const STAGING=new RegExp('^(?:(?:i|we|yo) )?'+STAGE_VERB+'(?: (?:again|otra vez|de nuevo|nuevamente))? '+STAGE_SPOT+'(?: (?:again|otra vez|de nuevo|nuevamente))?(?: (?:with|beside|next to|con|junto a|al lado de) [\\p{L}\x27 ]{1,50})?$','u');
+const REJOIN=new RegExp('^(?:(?:i|we|yo) )?(?:rejoin|'+STAGE_VERB+'(?: (?:again|otra vez|de nuevo|nuevamente))?(?: '+STAGE_SPOT+')?(?: (?:again|otra vez|de nuevo|nuevamente))? (?:to|with|beside|next to|con|donde|junto a|al lado de)) (.+)$','u');
+export const isStaging=clause=>STAGING.test(folded(clause));
+// Who the player goes back to inside the scene ("I say goodbye to Ann and return to the table with Bo"):
+// from there on they are talking to that person. Quoted speech and questions never count.
+export function resolveRejoined(text,people,lang='en'){
+  const acts=folded(text).replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu,' ; ').split(/[*;.,\n]+|\s+(?:and then|and|then|y luego|y|luego|despues)\s+/u).map(c=>c.trim().replace(/!+$/u,'')).filter(Boolean);
+  for(const act of acts.reverse()){
+    const m=/[?¿]/u.test(act)?null:act.match(REJOIN);if(!m)continue;
+    const hits=(people||[]).filter(n=>(n.met||n.status==='companion')&&Object.values(n.name).some(v=>{const full=folded(v);return m[1]===full||m[1]===full.split(/\s+/u)[0];}));
+    return hits.length===1?{id:hits[0].id,name:hits[0].name[lang]||hits[0].name.en,greeting:false}:null;
+  }
+  return null;
+}
 // Clear requests to visit a named, already known person. Do not route questions or mere mentions.
 export function resolveNamedVisit(text,people,lang='en',quests=[]){
   const plain=folded(text).replace(/^[\s*]+|[\s.!*]+$/gu,'');
@@ -1901,7 +1919,7 @@ export function createEngine({ world, scenarios = [] }) {
     const c = state.character;
     const known = npcsHere(state).filter(n => n.met || n.status === 'companion');
     const input = splitPlayerInput(action.type==='direction'?'':action.text || '');
-    const addressed = action.type==='free'&&!input.oocOnly?resolveNamedAddress(input.inCharacter,physicallyHere(state),lang):null;
+    const addressed = action.type==='free'&&!input.oocOnly?(resolveRejoined(input.inCharacter,physicallyHere(state),lang)||resolveNamedAddress(input.inCharacter,physicallyHere(state),lang)):null;
     // A person called by name who is not in this scene. Whoever is in focus never answers in their place.
     const call = action.type==='free'&&!input.oocOnly&&!addressed?calledName(input.inCharacter):null;
     const callHits = call?knownAs(state,call.name).filter(n=>n.met||n.status==='companion'):[];
@@ -2160,7 +2178,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     return clauses;
   }
-  const routineFlavor=t=>/^(?:i (?:smile|laugh|nod|sigh|blush|grin)|(?:me )?(?:rio|sonrio|asiento|suspiro|sonrojo)|(?:i )?try not to (?:take too long|be long)|(?:trato de|intento) no (?:demorar|tardar)|no quiero tardar)\b/u.test(t);
+  const routineFlavor=t=>/^(?:i (?:smile|laugh|nod|sigh|blush|grin)|(?:me )?(?:rio|sonrio|asiento|suspiro|sonrojo)|(?:i )?try not to (?:take too long|be long)|(?:trato de|intento) no (?:demorar|tardar)|no quiero tardar)\b/u.test(t)||isStaging(t);
   const unsafeRoutine=t=>/[?¿]/u.test(t)||informationIntent(t)||/\b(?:don't|do not|if i|if we|unless|maybe|perhaps|could|would|no me|no voy|sin comprar|sin cambiar|si me|si puedo|quizas|tal vez|podria)\b/u.test(t);
   const normTarget=t=>productName(t).replace(/^(?:my |mi |mis |al |a los |a las |del |de la )/u,'').trim();
   function exactSite(state,noun,offered){
@@ -2260,27 +2278,39 @@ export function createEngine({ world, scenarios = [] }) {
     return step&&step.available!==false&&!step.check&&['move','talk','wait','look','lodging'].includes(step.kind)?step:null;
   }
   function routinePlan(state,text,turn,scenario,checkoutClauses=null){
-    const clauses=checkoutClauses||routineClauses(text),meaningful=clauses.filter(c=>!routineFlavor(c));
+    const clauses=checkoutClauses||routineClauses(text),told=clauses.filter(c=>!routineFlavor(c)&&!resolveRejoined(c,npcsHere(state)));
+    // A goodbye to somebody who travels with the player, in the middle of other acts, is manners: it does not
+    // end their work. (Said on its own, or on the way out, it keeps its usual meaning.)
+    const leaving=told.some(c=>['move','leave'].includes(routineFamily(c)));
+    const meaningful=told.filter(c=>{
+      if(leaving||routineFamily(c)!=='part'||told.length<2)return true;
+      const id=separationTarget(c,npcsHere(state).filter(n=>n.met),state.history.focus,state.language);
+      return !id||!state.party.companions.includes(id);
+    });
     const count=meaningful.filter((c,i)=>checkoutClauses&&i===0||routineFamily(c)).length;
-    const fail=(at,reason)=>({id:'look:sequence',kind:'look',minutes:2,label:{en:'Clarify the action sequence',es:'Aclara la secuencia de acciones'},marketResult:'unresolved',outcome:{text:{
-      en:'No steps were committed or charged. '+reason.en+' ('+at+'). Try that step separately or revise the sequence.',
-      es:'No se ejecutó ni cobró ningún paso. '+reason.es+' ('+at+'). Intenta ese paso por separado o revisa la secuencia.'
+    // Only a plan that spends, takes, sleeps or works needs every step settled or none. Goodbyes, crossing the
+    // room and turning to someone are roleplay: when a step is not a known offer the scene is simply told.
+    const binding=Boolean(checkoutClauses)||meaningful.some(c=>['buy','room','consume','change','rest','work'].includes(routineFamily(c)));
+    const refuse=reason=>({id:'look:sequence',kind:'look',minutes:2,label:{en:'Think the plan over',es:'Repasa el plan'},marketResult:'unresolved',outcome:{text:{
+      en:'You stop before you begin. '+reason.en+' You have not paid for anything or done any of it yet.',
+      es:'Te detienes antes de empezar. '+reason.es+' Todavía no has pagado ni hecho nada de eso.'
     },effects:[]}});
-    if(count<2){if(count===1&&meaningful.some(c=>/^(?:try|intento|ataco|attack|sneak|persuade|persuado)\b/u.test(routineNorm(c))&&!routineFlavor(c)))return fail(2,{en:'A risky action needs its own turn',es:'Una acción arriesgada requiere su propio turno'});return null;}
-    if(meaningful.length>4)return fail(5,{en:'A routine sequence supports at most four steps',es:'Una secuencia admite hasta cuatro pasos de rutina'});
+    const fail=(at,reason)=>binding||reason.risky?refuse(reason):null;
+    if(count<2){if(count===1&&meaningful.some(c=>/^(?:try|intento|ataco|attack|sneak|persuade|persuado)\b/u.test(routineNorm(c))&&!routineFlavor(c)))return fail(2,{risky:true,en:'Something that risky deserves your full attention, on its own.',es:'Algo tan arriesgado merece toda tu atención, por separado.'});return null;}
+    if(meaningful.length>4)return fail(5,{en:'That is a great deal to do at once; better a few things at a time.',es:'Es demasiado para hacerlo de una vez; mejor unas pocas cosas cada vez.'});
     // Do not treat a question, hypothetical or unrecognized clause as permission to transact.
     const draft=structuredClone(state),steps=[],notes=[];let lastBought=[],finalNpc=null,checkpointReason=null,wear=false;
     for(let i=0;i<meaningful.length;i++){
       const clause=meaningful[i],family=checkoutClauses&&i===0?'checkout':routineFamily(clause),offered=affordances(draft);
       const chosen=family==='checkout'?shopPaymentRequest(draft,offered,clause):checkoutClauses&&family==='leave'&&/^(?:leave|exit) (?:the |this )?(?:clothing )?(?:shop|store)$|^(?:salgo|salir) de (?:la |esta )?(?:tienda(?: de ropa)?|sastreria)$/u.test(routineNorm(clause))?offered.find(a=>a.id==='shop:leave'&&a.available):resolveRoutineStep(draft,offered,clause,lastBought);
       if(!family||!chosen||chosen.marketResult==='unresolved'||chosen.marketResult==='quote'||chosen.available===false)
-        return fail(i+1,{en:'This step is unclear or unavailable',es:'Este paso es ambiguo o no está disponible'});
+        return fail(i+1,{en:'Part of what you have in mind is unclear, or cannot be done here.',es:'Una parte de lo que tienes en mente no está clara o no se puede hacer aquí.'});
       const final=i===meaningful.length-1;
       if(chosen.check||!chosen.outcome||!['buy','consume','change','lodging','move','work','rest','wait','look','talk','part'].includes(chosen.kind)||chosen.npc&&!chosen.mealFor&&!['talk','part'].includes(chosen.kind)||['rest','talk','look'].includes(chosen.kind)&&!final&&chosen.shopVerb!=='leave')
-        return fail(i+1,{en:'This step needs its own turn or a final position in the sequence',es:'Este paso requiere su propio turno o estar al final de la secuencia'});
-      if(chosen.kind==='work'&&chosen.check)return fail(i+1,{en:'Roll this check in a separate turn',es:'Tira esta prueba en un turno separado'});
+        return fail(i+1,{en:'Part of it needs time of its own, or has to come last.',es:'Una parte necesita su propio momento, o tiene que ir al final.'});
+      if(chosen.kind==='work'&&chosen.check)return fail(i+1,{en:'Part of it could go wrong and needs time of its own.',es:'Una parte puede salir mal y necesita su propio momento.'});
       const effects=chosen.outcome.effects||[];
-      if(effects.some(x=>!TRUSTED_EFFECTS.has(x.type)||!checkEffect(draft,x,scenario)))return fail(i+1,{en:'The engine refused this step',es:'El motor rechazó este paso'});
+      if(effects.some(x=>!TRUSTED_EFFECTS.has(x.type)||!checkEffect(draft,x,scenario)))return fail(i+1,{en:'Part of it is not possible as things stand.',es:'Una parte no es posible tal como están las cosas.'});
       const before=structuredClone(draft);
       applyResolvedStep(before,draft,chosen,effects,chosen.minutes||0,turn,scenario,notes);
       if(JSON.stringify(before.location)!==JSON.stringify(draft.location)||privateScene(before)!==privateScene(draft)||publicKeeper(before)?.id!==publicKeeper(draft)?.id){
@@ -2295,7 +2325,7 @@ export function createEngine({ world, scenarios = [] }) {
       preserveRoutineEncounter(before,draft,chosen);
       syncLiving(world,draft,clockOf(draft));
       if(chosen.kind==='talk'){
-        if(!npcsHere(draft).some(n=>n.id===chosen.npc&&(n.met||n.status==='companion')))return fail(i+1,{en:'The conversation partner is not present',es:'El interlocutor no está presente'});
+        if(!npcsHere(draft).some(n=>n.id===chosen.npc&&(n.met||n.status==='companion')))return fail(i+1,{en:'The person you want to speak to is not here.',es:'La persona con quien quieres hablar no está aquí.'});
         draft.history.focus=chosen.npc;finalNpc=chosen.npc;
       }
       if(chosen.kind==='rest'&&chosen.fullRest!==false)checkpointReason='rest';
@@ -2306,6 +2336,8 @@ export function createEngine({ world, scenarios = [] }) {
       const fact=chosen.outcome.text||{en:chosen.kind==='move'?'You arrive at '+textOf(world.siteOf(draft.location.placeId,draft.location.siteId)?.name||world.siteOf(draft.location.placeId,draft.location.siteId)?.label,'en')+'.':label.en+'.',es:chosen.kind==='move'?'Llegas a '+textOf(world.siteOf(draft.location.placeId,draft.location.siteId)?.name||world.siteOf(draft.location.placeId,draft.location.siteId)?.label,'es')+'.':label.es+'.'};
       if(chosen.checkoutSteps)steps.push(...chosen.checkoutSteps);else steps.push({id:chosen.id,kind:chosen.kind,label,fact,bits:delta.bits,minutes:delta.minutes});
     }
+    // Going back to someone at the end of the errand: the conversation is with them.
+    if(!finalNpc&&!leaving)finalNpc=resolveRejoined(text,npcsHere(draft))?.id||null;
     return {id:'routine:sequence',kind:'sequence',label:{en:'Routine sequence',es:'Secuencia de rutina'},minutes:draft.time.elapsedMinutes-state.time.elapsedMinutes,
       ...(finalNpc?{npc:finalNpc}:{}),...(wear?{wearItem:outfitState(draft).worn}:{}),
       routinePlan:{draft,steps,notes,checkpointReason,finalNpc},outcome:{text:{en:steps.map(s=>s.fact.en).join(' '),es:steps.map(s=>s.fact.es).join(' ')},effects:[]}};
