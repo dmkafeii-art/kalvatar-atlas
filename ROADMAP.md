@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (21 Dec, P0):** settle explicit conversational payments in clothing shops, including retained quotes and safe recovery of an unrecorded order; preserve canonical prices and atomic accounting. Branch `nova/solo-shop-payment`.
+
 - **Implemented — Nova (21 Dec; CI pending):** responsive single-player RPG play workspace with five tabs, persistent mobile composer, compact player HUD, searchable nested action menus and pack, explicit action confirmation, bilingual UI and regression tests. Branch `nova/solo-play-ux`. No changes to game engine, canon, or saves.
 
 - **Implemented — Nova (21 Dec, P0 owner playtest; EN/ES engine regression passed, CI/rollout pending):** real clothing-shop visits with persistent save-local shopkeeper, companion continuity, roleplay dialogue, retained explicit quotes and authoritative settlement. No new canon or budget changes. Branch `nova/solo-shop-roleplay`.
