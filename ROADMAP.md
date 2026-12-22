@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Implemented — Nova (21 Dec, P0; synthetic EN/ES regression passed; full CI pending):** atomic conversational checkout with separate voluntary tips, strict multilingual coin parsing, persisted legacy-quote gratuity and all-or-nothing checkout/ordinary routine steps. Branch `nova/solo-compound-checkout`.
+
 - **Implemented — Nova (21 Dec, P0, synthetic EN/ES regressions passed; CI pending):** exact shop conversational checkout (`le pago`, `I pay her`), persisted quote and complete multi-outfit purchase, safe legacy re-quote, zero-model payment, retained confirmation and duplicate protection. Branch `nova/solo-shop-payment`.
 
 - **Implemented — Nova (21 Dec; CI pending):** responsive single-player RPG play workspace with five tabs, persistent mobile composer, compact player HUD, searchable nested action menus and pack, explicit action confirmation, bilingual UI and regression tests. Branch `nova/solo-play-ux`. No changes to game engine, canon, or saves.

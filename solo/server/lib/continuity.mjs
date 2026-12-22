@@ -54,6 +54,22 @@ export function coinAmounts(text) {
   return out.map(a => a.bits);
 }
 
+// Unlike coinAmounts (which scans prose), a payment amount must be entirely
+// composed of recognized denominations. No ignored words, fractions or
+// unmatched numbers. Mixed language and denomination order are legitimate.
+export function exactCoins(text) {
+  const t=fold(text),matches=[...t.matchAll(AMOUNT)];
+  if(!matches.length||matches[0].index!==0)return null;
+  let end=0,total=0;
+  for(const m of matches){
+    if(end&&!/^(?:\s*,\s*|\s+(?:(?:and|y|con|plus|mas)\s+)?)$/u.test(t.slice(end,m.index)))return null;
+    const quantity=Object.hasOwn(NUMBERS,m[1])?NUMBERS[m[1]]:Number(m[1]),value=quantity*COINS[m[2]];
+    if(!Number.isSafeInteger(value)||value<=0)return null;
+    total+=value;end=m.index+m[0].length;
+  }
+  return end===t.length&&Number.isSafeInteger(total)?total:null;
+}
+
 // ---------------------------------------------------------------- bookkeeping talk that must stay out of the fiction
 const META = /\b(?:game state|state of the game|saved? (?:state|game|file)|game engine|game record|the save\b|continuity (?:error|issue)|internal error|system error|as (?:the|your) (?:gm|dm|narrator|game master)|out of character|estado (?:del|de la) (?:juego|partida)|motor del juego|registro (?:del|de la) (?:juego|partida)|partida guardada|error (?:interno|de continuidad|del sistema)|como (?:gm|dm|narrador[a]?|director[a]? de juego)|fuera de personaje|shop controls|market controls|purchase controls|controles (?:de la tienda|del mercado|de compra)|affordances?|newnpc|namecandidates)\b/u;
 const UNRECORDED = /\b(?:(?:was|were|is|has|have)(?: not|n't)(?: been)? (?:recorded|registered|logged|saved)|(?:not|never) (?:recorded|registered|logged)|no (?:qued[oa]|fue|esta|se) (?:registr\w*|guardad\w*|anotad\w*)|sin registrar)\b/u;
