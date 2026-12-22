@@ -64,12 +64,12 @@ for (const lang of ['es', 'en']) {
   const inn = (await play(fresh(lang), tap('shop:inn'))).state; own(inn, /^A cutlass/); ok(!E.affordances(inn).some(a => a.kind === 'sell'), lang + ': an inn is no market');
 
   // Healers: only when hurt, at the published price, paid once.
-  s = fresh(lang); ok(!E.affordances(s).some(a => a.kind === 'service'), lang + ': no healer for the healthy');
-  s.health.current = 1; s.health.conditions = ['wounded'];
-  r = await play(s, w(['Busco un médico', 'I need a physician'])); ok(r.state.purse.bits === 100 && r.state.health.current === 1, lang + ': asking for a physician costs nothing');
-  r = await play(s, w(['Pago al médico', 'I pay the physician'])); ok(r.state.purse.bits === 90 && r.state.health.current > 1 && !r.state.health.conditions.length, lang + ': a Tide to the physician');
-  ok(act(s, 'healer:surgeon').price === 100 && !act(s, 'healer:village'), lang + ': surgeon for wounds, no village healer in Goldwind');
-  s.purse.bits = 3; ok(!act(s, 'healer:physician').available && (await play(s, w(['Pago al médico', 'I pay the physician']))).state.purse.bits === 3, lang + ': no credit');
+  const p = fresh(lang); ok(!E.affordances(p).some(a => a.kind === 'service'), lang + ': no healer for the healthy');
+  p.health.current = 1; p.health.conditions = ['wounded'];
+  r = await play(p, w(['Busco un médico', 'I need a physician'])); ok(r.state.purse.bits === 100 && r.state.health.current === 1, lang + ': asking for a physician costs nothing');
+  r = await play(p, w(['Pago al médico', 'I pay the physician'])); ok(r.state.purse.bits === 90 && r.state.health.current > 1 && !r.state.health.conditions.length, lang + ': a Tide to the physician');
+  ok(act(p, 'healer:surgeon').price === 100 && !act(p, 'healer:village'), lang + ': surgeon for wounds, no village healer in Goldwind');
+  p.purse.bits = 3; ok(!act(p, 'healer:physician').available && (await play(p, w(['Pago al médico', 'I pay the physician']))).state.purse.bits === 3, lang + ': no credit');
 
   // Giving is remembered, never affection by itself.
   const host = inn.history.publicInn, name = inn.npcs[host].name[lang].split(' ')[0];
