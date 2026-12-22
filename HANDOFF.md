@@ -7,7 +7,7 @@ Owner-approved lightweight public city catalog: captures only named save-local p
 ## 2026-12-22, Flare: the Ummari among themselves
 
 - Canon from Kafeii: no Ummar quarrels with another; one forced against another refuses and holds a grudge, forgiven by a geas or an atonement according to the insult. New section Among themselves in `tenants`, two rumors, and Game Master material behind its wall. Elves and half-elves hear the Ummari too (entries and traits).
-- Written by Flare, awaiting Kafeii's yes or no: the four steps of forgiveness, what a grudge does, and the details behind the wall.
+- Written by Flare and approved by Kafeii on 22 December: the four steps of forgiveness, what a grudge does, and the details behind the wall. One question behind the wall is still open.
 
 ## 2026-12-22, Flare: who hears the Ummari
 
