@@ -398,7 +398,7 @@ export function endAgreement(state, n) {
 }
 // An improvised person the player calls again: they were here a moment ago, or this is where they are found.
 export function returnToScene(state, n) {
-  if (!isImprovised(state, n) || n.status === 'gone' || n.companionSeparated || (state.history.sceneApart || []).includes(n.id) || n.placeId !== state.location.placeId) return false;
+  if (!isImprovised(state, n) || n.shopKind || n.status === 'gone' || n.companionSeparated || (state.history.sceneApart || []).includes(n.id) || n.placeId !== state.location.placeId) return false;
   const here = (n.siteId ?? null) === (state.location.siteId ?? null);
   if (!here && !(n.seenTurn >= state.history.turns - RECENT_TURNS)) return false;
   Object.assign(n, { status: n.status === 'companion' ? 'companion' : 'present', siteId: state.location.siteId ?? null });
@@ -490,7 +490,7 @@ export function reconcileHistory(state, turns, { world, npcLimit, companionLimit
         if (!n) continue;
         created++; changes.push({ type: 'person', id: n.id, turn: t.turn });
       }
-      if (!isImprovised(state, n)) continue;
+      if (!isImprovised(state, n) || n.shopKind) continue;
       here.push(n);
       if (n.status !== 'companion') Object.assign(n, where);
       n.seenTurn = Math.max(n.seenTurn ?? 0, t.turn);

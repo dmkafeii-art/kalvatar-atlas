@@ -134,7 +134,8 @@ export function validateState(state, world) {
       r.expiresAt!==r.startAt+1440||r.startAt>state.time.elapsedMinutes||typeof r.inside!=='boolean'||
       (r.inside&&(state.location.placeId!==r.placeId||state.location.siteId!==r.siteId||state.time.elapsedMinutes>=r.expiresAt))||
       (r.guestId!=null&&(!ID.test(r.guestId)||!state.npcs[r.guestId]?.met||!state.npcs[r.guestId]?.saveLocal||!r.inside))||
-      (r.invitedId!=null&&(!ID.test(r.invitedId)||!state.npcs[r.invitedId]?.met||!state.npcs[r.invitedId]?.saveLocal||r.inside)))fail('lodging');
+      (r.invitedId!=null&&(!ID.test(r.invitedId)||!state.npcs[r.invitedId]?.met||!state.npcs[r.invitedId]?.saveLocal||r.inside))||
+      (r.innId!=null&&(state.npcs[r.innId]?.shopKind!=='inn'||state.npcs[r.innId]?.placeId!==r.placeId||(state.npcs[r.innId]?.siteId??null)!==(r.siteId??null))))fail('lodging');
   }
   const npcs = Object.values(state.npcs || {});
   if (npcs.length > LIMITS.npcs) fail('npcs');
@@ -150,7 +151,7 @@ export function validateState(state, world) {
     if(n.companionSeparated!=null&&typeof n.companionSeparated!=='boolean')fail('companion separation');
     // Optional, for people born in the story: the last turn they were in the scene, whether they still have no
     // name of their own, and the agreement they made with the player (settled terms, never a pending charge).
-    if(n.shopKind!=null&&(n.shopKind!=='clothing'||!n.saveLocal||n.entry!=null))fail('shopkeeper');
+    if(n.shopKind!=null&&(!['clothing','inn'].includes(n.shopKind)||!n.saveLocal||n.entry!=null))fail('shopkeeper');
     if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
     if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
@@ -196,6 +197,7 @@ export function validateState(state, world) {
       !isText(x.player, 220) || !isText(x.reply, 360)) fail('history exchange');
   }
   if(hist.clothingShop!=null&&state.npcs[hist.clothingShop]?.shopKind!=='clothing')fail('clothing shop');
+  if(hist.publicInn!=null&&(state.npcs[hist.publicInn]?.shopKind!=='inn'||hist.clothingShop!=null))fail('public inn');
   if (hist.focus != null && (typeof hist.focus !== 'string' || !ID.test(hist.focus))) fail('history focus');
   if (hist.sceneApart != null && (!Array.isArray(hist.sceneApart) || hist.sceneApart.length > LIMITS.npcs ||
     new Set(hist.sceneApart).size !== hist.sceneApart.length || hist.sceneApart.some(id=>typeof id!=='string'||!ID.test(id)||!state.npcs[id]))) fail('history scene separation');

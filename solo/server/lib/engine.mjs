@@ -395,20 +395,76 @@ export function createEngine({ world, scenarios = [] }) {
   const shoppingWords=/\b(?:buy|purchase|shop|shopping|sell|seller|vendor|find|look for|looking for|where|show me|do you have|price|cost|pay|take|want|need|compr\w*|tienda|vend\w*|busc\w*|donde|muestrame|tienes|tienen|precio|cuesta|pagar|quiero|necesito|llevo)\b/u;
   const clothingTopic=text=>clothingWords.test(folded(text))&&shoppingWords.test(folded(text));
   const clothingOffers=offered=>offered.filter(a=>a.kind==='buy'&&a.item&&world.item(a.item)?.section.en==='Clothing');
-  // Shops are save-local encounters anchored to a district, not new Atlas sites.
-  const shopKeeperAt=state=>Object.values(state.npcs).find(n=>n.shopKind==='clothing'&&n.placeId===state.location.placeId&&(n.siteId??null)===(state.location.siteId??null)&&n.status!=='gone');
-  const activeShop=state=>{const n=shopKeeperAt(state);return !privateScene(state)&&n&&n.id===state.history.clothingShop&&n.status==='present'?n:null;};
+  // Public interiors are save-local encounters anchored to real districts.
+  // A shopkeeper is only present inside their own interior, even in the same district.
+  const venueKeeperAt=(state,kind)=>Object.values(state.npcs).find(n=>n.shopKind===kind&&n.placeId===state.location.placeId&&(n.siteId??null)===(state.location.siteId??null)&&n.status!=='gone');
+  const shopKeeperAt=state=>venueKeeperAt(state,'clothing');
+  const activeVenue=(state,kind)=>{const n=venueKeeperAt(state,kind);return !privateScene(state)&&n&&n.id===(kind==='inn'?state.history.publicInn:state.history.clothingShop)&&n.status==='present'?n:null;};
+  const activeShop=state=>activeVenue(state,'clothing');
+  const activeInn=state=>activeVenue(state,'inn');
+  const publicKeeper=state=>activeShop(state)||activeInn(state);
+  const interiorName=state=>activeShop(state)?{en:'Clothing shop',es:'Tienda de ropa'}:activeInn(state)?{en:'Inn / tavern',es:'Posada / taberna'}:null;
+  const clearPublicInterior=state=>{delete state.history.clothingShop;delete state.history.publicInn;};
+  const hasLocalInn=state=>Boolean(world.lodgingAt(state.location.placeId)||world.privateRoomAt(state.location.placeId)||world.marketAt(state.location.placeId).some(it=>it.section.en==='Food and drink'));
+  // Extract an actual movement or an order to a present companion. A question
+  // asking where a business is, a farewell alone, or a future plan is not travel.
   function shopRequest(state,offered,text){
-    const raw=folded(text).replace(/^[*\s]+|[.!*\s]+$/gu,'');
-    const addressed=raw.match(/^([^,]{1,60}),\s*(.+)$/u);
-    const t=addressed&&npcsHere(state).some(n=>[n.name.en,n.name.es,n.name.en.split(' ')[0]].some(name=>folded(name)===addressed[1]))?addressed[2]:raw;
-    if(notAnAct(text))return null;
-    if(activeShop(state)&&/^(?:(?:i|we) )?(?:leave|exit|walk out of|step out of|salgo de|salimos de|salir de|nos vamos de)\s+(?:the |la |esta |this )?(?:clothing |ropa )?(?:shop|store|tienda|sastreria)\b/u.test(t))return offered.find(a=>a.id==='shop:leave');
-    const travel=/^(?:(?:i|we) (?:want to |will )?|i'll |let(?:'s| us) |(?:yo |nosotros )?|quiero |vamos a |vayamos a )?(?:go (?:back )?to|head to|walk (?:to|into)|step into|enter|visit|find|look for|return to|voy a|vamos a|ir a|entro (?:a|en)|entramos (?:a|en)|entrar (?:a|en)|buscar|busco|buscamos|llego a|llegamos a|regreso a|volvemos a|vuelvo a)\b/u;
+    if(state.status!=='active'||privateScene(state))return null;
+    const raw=folded(text).replace(/[’]/g,"'").replace(/^[*\s"“«]+|[.!*\s"”»]+$/gu,'');
+    const people=npcsHere(state),matchPerson=name=>people.filter(n=>[n.name.en,n.name.es,n.name.en.split(' ')[0]].some(v=>folded(v)===name));
+    const addressed=raw.match(/^([^,!:]{1,60})[,!:]\s*(.+)$/u);
+    const indirect=raw.match(/^(?:i (?:ask|tell) |(?:le (?:digo|pido)|digo|pido) a )(.+?) (?:to |que )(.+)$/u);
+    const loose=people.filter(n=>state.party.companions.includes(n.id)).flatMap(n=>[...new Set([folded(n.name.en),folded(n.name.es),folded(n.name.en.split(' ')[0])])].filter(name=>raw.startsWith(name+' '))).sort((a,b)=>b.length-a.length)[0];
+    const named=addressed||indirect||(loose?[raw,loose,raw.slice(loose.length).trim()]:null),who=named?matchPerson(named[1]):[];
+    const guide=who.length===1&&state.party.companions.includes(who[0].id)?who[0]:!named?people.find(n=>n.id===state.history.focus&&state.party.companions.includes(n.id))||null:null;
+    let t=who.length===1?named[2]:raw;
+    // Strip stage directions, not quoted hypotheticals or another person's orders.
+    t=t.replace(/^[*\s¿]+|[.!*\s]+$/gu,'').replace(/^(?:okay|ok|vale|bien|alright|perfecto)[,! ]+/u,'').replace(/^(?:please|por favor)[, ]+/u,'').trim();
+    const judgment=notAnAct(text);
+    const polite=guide&&judgment==='question'&&/^(?:can you|could you|would you|puedes|podrias|nos llevas|me llevas)\b/u.test(t)&&!/\b(?:if|maybe|later|tomorrow|quizas|manana|mas tarde|si)\b/u.test(t);
+    if(judgment&&!(judgment==='speech'&&Boolean(guide))&&!polite)return null;
+    t=t.replace(/^[¿]+|[?]+$/gu,'').replace(/^(?:can you|could you|would you|puedes|podrias)\s+/u,'').replace(/^(?:please|por favor)[, ]+/u,'');
+    const get=id=>offered.find(a=>a.id===id&&a.available);
+    const current=publicKeeper(state),leave=get('shop:leave');
+    // The last explicit clause may follow thanks or a farewell; never require the
+    // player to repeat the exact name of the premises. A goodbye alone is not an exit.
+    const exit=/^(?:(?:i|we) )?(?:leave(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|premises|building))?|exit(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|premises|building))?|(?:step|walk|head|go) (?:outside|out(?: of (?:the|this) (?:shop|store|inn|tavern|building))?)|(?:salgo|salimos|salir)(?: (?:del local|de la (?:tienda(?: de ropa)?|posada|taberna|sastreria)|a la calle|afuera))?|(?:nos vamos|me voy)(?: (?:del local|de la (?:tienda|posada|taberna)|a la calle))?|vamonos|let's go outside)(?: together| juntos| juntas)?$/u;
+    const clauses=t.split(/(?:[;.]+|\s+(?:and then|and|then|y luego|y|luego|despues)\s+|,\s*)/gu).map(x=>x.trim().replace(/^[*"“«]+|[.*"”»]+$/gu,'').trim()).filter(Boolean);
+    if(current&&leave&&(exit.test(t)||clauses.length>1&&exit.test(clauses.at(-1))))return leave;
+    const travel=/^(?:(?:i|we) (?:want to |will )?|i'll |let(?:'s| us) |(?:yo |nosotros )?|quiero |vamos a |vayamos a )?(?:go (?:back )?to|head to|walk (?:to|into)|step into|enter|visit|find|look for|return to|voy a|vamos a|ir a|vayamos a|vamonos a|entro (?:a|en)|entramos (?:a|en)|entrar (?:a|en)|buscar|busco|buscamos|llego a|llegamos a|regreso a|volvemos a|vuelvo a)\s+(.+)$/u;
+    const lead=guide?t.match(/^(?:take|lead|guide|escort|bring) (?:me|us) (?:to|into)\s+(.+)$|^(?:show (?:me|us) the way to)\s+(.+)$|^(?:(?:nos|me) (?:lleve|lleves|lleva|llevas|guie|guias|acompanes)|llevanos|llevame|llevenos|llevarnos|llevarme|guianos|guiame|acompananos|acompaname)\s+(?:a|al|hasta)\s+(.+)$/u):null;
+    const target=(lead?.slice(1).find(Boolean)||t.match(travel)?.[1]||(guide&&named?t.match(/^(?:to|a|al|hasta)\s+(.+)$/u)?.[1]:null)||'').trim();
+    if(!target)return null;
+    const innNoun=/^(?:(?:the|an|a|our|la|una|mi|nuestra|al|el) )?(?:(?:nice|good|nearby|local|decent|buena|cercana|decente) )?(?:inn|tavern|posada|taberna)\b/u;
     const specific=/\b(?:clothes shop|clothing (?:shop|store|seller|vendor)|clothing market|tailor(?:'s)?|dressmaker|tienda de ropa|sastreria|sastre|costurera|vendedor de ropa)\b/u;
-    const general=/\b(?:(?:the|a) (?:shop|store)|(?:la|una) tienda)\b/u;
-    const recent=state.history.recent.slice(-3).some(r=>r.action==='look:clothing'||r.action==='shop:leave')||clothingTopic(state.history.lastExchange?.player||'')||clothingTopic(state.history.lastExchange?.reply||'');
-    if(!activeShop(state)&&travel.test(t)&&(specific.test(t)||general.test(t)&&(recent||clothingWords.test(t))))return offered.find(a=>a.id==='shop:clothing'&&a.available);
+    const other=/^(?:(?:the|a|an|la|el|una|un) )?(?:other|next|another|different|otra|otro|siguiente|proxima|proximo) (?:shop|store|place|stop|tienda|local|lugar|parada)\b|^(?:there|alli|alla|ahi|a donde dijiste|al otro lugar)$/u;
+    // Never use the last clothing purchase as a destination. Resolve an
+    // anaphoric guide request only from an unambiguous latest inn lead.
+    const previous=guide?[guide.lastExchange?.player,guide.lastExchange?.reply,state.history.lastExchange?.reply].filter(Boolean).join(' '):'';
+    const innLead=other.test(target)&&/\b(?:inn|tavern|posada|taberna)\b/u.test(folded(previous))&&!/\b(?:another|other|different|otra|otro) (?:inn|tavern|posada|taberna)\b/u.test(folded(previous));
+    const guideText=offer=>offer&&guide?{...offer,guide:guide.id}:offer;
+    // Exact chart destinations take precedence over categories (e.g. named venues).
+    const destination=exactSite(state,target,offered);
+    const hereSite=world.siteOf(state.location.placeId,state.location.siteId);
+    if(current&&leave&&hereSite&&[hereSite.id.replace(/-/g,' '),hereSite.name?.en,hereSite.name?.es,hereSite.label?.en,hereSite.label?.es].some(v=>v&&normTarget(v)===normTarget(target)))return guideText(leave);
+    if(destination&&(guide||current)){
+      const site=world.siteOf(state.location.placeId,destination.id.slice(5));
+      const label=site.name||site.label;
+      return guideText({...destination,sceneRoute:true,outcome:{...destination.outcome,text:{en:(guide?guide.name.en+' leads the way. ':'')+'You arrive at '+label.en+'.',es:(guide?guide.name.es+' te guía. ':'')+'Llegas a '+label.es+'.'}}});
+    }
+    if(innNoun.test(target)||innLead){
+      if(activeInn(state))return guideText({id:'look:inn-arrived',kind:'look',minutes:0,sceneRoute:true,label:{en:'You are already at the inn',es:'Ya estás en la posada'},outcome:{text:{en:'You are already inside the inn. The innkeeper is at the counter; you may ask about rooms, food or drink.',es:'Ya estás dentro de la posada. El encargado está en el mostrador; puedes preguntar por cuartos, comida o bebida.'},effects:[]}});
+      const inn=get('shop:inn');
+      if(inn)return guideText(inn);
+      return guideText({...(current&&leave?leave:{id:'look:inn-unavailable',kind:'look',minutes:0,label:{en:'Find an inn',es:'Busca una posada'}}),sceneRoute:true,outcome:{text:{en:(current?'You step outside. ':'')+'There is no inn offer in this port. Choose a known destination.',es:(current?'Sales a la calle. ':'')+'No hay una posada disponible en este puerto. Elige un destino conocido.'},effects:[]}});
+    }
+    // A bare "the shop" is allowed only as an immediate follow-up to
+    // an explicit clothing browse, never based on a previous exit or purchase.
+    const browseFollowup=state.history.recent.at(-1)?.action==='look:clothing'&&/^(?:the|a|la|una) (?:shop|store|tienda)$/u.test(target);
+    if(!activeShop(state)&&(specific.test(target)||browseFollowup)&&!other.test(target))return guideText(get('shop:clothing'))||null;
+    if(guide&&other.test(target)){
+      return guideText({...(current&&leave?leave:{id:'look:guide-destination',kind:'look',minutes:0,label:{en:'Choose the next destination',es:'Elige el próximo destino'}}),sceneRoute:true,marketChoices:[...offered.filter(a=>a.id==='shop:inn'||a.kind==='move').map(a=>a.id)],outcome:{text:{en:(current?'You step out into the street. ':'')+guide.name.en+' turns to you. “Which place next? The inn, or another district?”',es:(current?'Sales a la calle. ':'')+guide.name.es+' se vuelve hacia ti. “¿Adónde vamos ahora? ¿A la posada o a otro distrito?”'},effects:[]}});
+    }
     return null;
   }
   function clothingLead(state,offered,text){
@@ -673,7 +729,7 @@ export function createEngine({ world, scenarios = [] }) {
   const privateScene = state => Boolean(privateInterior(state));
   const physicallyHere = state => Object.values(state.npcs).filter(n => privateScene(state)
     ? n.id===privateInterior(state).guestId && n.met && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
-    : n.status === 'companion' || (n.shopKind==='clothing'?activeShop(state)?.id===n.id:!activeShop(state)&&n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
+    : n.status === 'companion' || (n.shopKind?publicKeeper(state)?.id===n.id:!publicKeeper(state)&&n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
   const npcsHere = state => physicallyHere(state).filter(n=>!(state.history.sceneApart||[]).includes(n.id));
   // Restore an already narrated public-scene visitor only after explicit player
   // confirmation. Do not replace a scheduled actor, move a known remote NPC,
@@ -686,7 +742,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(actors.length+contacts.length>1)return null;
     if(actors.length===1){
       const n=actors[0],contact=(state.personalContacts||[]).find(c=>c.id===n.id);
-      if(n.shopKind&&activeShop(state)?.id!==n.id)return null;
+      if(n.shopKind&&publicKeeper(state)?.id!==n.id)return null;
       if(n.status!=='present'||n.companionSeparated||(state.history.sceneApart||[]).includes(n.id))return null;
       if(physicallyHere(state).some(x=>x.id===n.id))return {id:n.id,name:n.name,kind:contact?'contact':'existing'};
       if(contact&&contact.placeId===state.location.placeId)return {id:n.id,name:n.name,kind:'contact'};
@@ -767,7 +823,7 @@ export function createEngine({ world, scenarios = [] }) {
     return {...r,town:world.entry(r.placeId)?.title,district:site?.name||site?.label||null,minutesLeft:r.expiresAt-state.time.elapsedMinutes,
       guest:r.guestId?state.npcs[r.guestId]?.name:null,invited:r.invitedId?state.npcs[r.invitedId]?.name:null};
   };
-  const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:activePersonalPlace(state)?(state.language==='es'?'Dentro de '+activePersonalPlace(state).name+'. Acceso personal establecido; no es una posada. Solo los invitados están dentro; los demás compañeros esperan afuera.':'Inside '+activePersonalPlace(state).name+'. Established personal access; not an inn. Only invited guests are inside; other companions wait outside.'):(state.language==='es'?'Interior de tu cuarto privado en la posada. Solo las personas invitadas están dentro. Los compañeros no invitados esperan afuera, sin abandonar el grupo.':'Inside your rented private inn room. Only invited people are inside. Uninvited companions wait outside, without leaving the party.')} : activeShop(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Dentro de una tienda de ropa del distrito, atendida por '+activeShop(state).name.es+'. Los compañeros pueden entrar contigo.':'Inside a clothing shop in this district, attended by '+activeShop(state).name.en+'. Your companions can enter with you.'}:(()=>{const scene=livingScene(world,state,clockOf(state));return {...scene,present:scene.present.filter(entry=>npcsHere(state).some(n=>n.entry===entry))};})();
+  const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:activePersonalPlace(state)?(state.language==='es'?'Dentro de '+activePersonalPlace(state).name+'. Acceso personal establecido; no es una posada. Solo los invitados están dentro; los demás compañeros esperan afuera.':'Inside '+activePersonalPlace(state).name+'. Established personal access; not an inn. Only invited guests are inside; other companions wait outside.'):(state.language==='es'?'Interior de tu cuarto privado en la posada. Solo las personas invitadas están dentro. Los compañeros no invitados esperan afuera, sin abandonar el grupo.':'Inside your rented private inn room. Only invited people are inside. Uninvited companions wait outside, without leaving the party.')} : publicKeeper(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Dentro de '+(activeInn(state)?'una posada':'una tienda de ropa')+' del distrito, atendida por '+publicKeeper(state).name.es+'. Los compañeros están contigo. No narres llegadas o salidas que no se hayan resuelto.':'Inside '+(activeInn(state)?'an inn':'a clothing shop')+' in this district, attended by '+publicKeeper(state).name.en+'. Your companions are here. Do not narrate uncommitted arrivals or exits.'}:(()=>{const scene=livingScene(world,state,clockOf(state));return {...scene,present:scene.present.filter(entry=>npcsHere(state).some(n=>n.entry===entry))};})();
   function expireRoom(state){
     if(state.lodging&&!activeRoom(state))delete state.lodging;
   }
@@ -976,7 +1032,7 @@ export function createEngine({ world, scenarios = [] }) {
       try{reconcileHistory(state,(await recallPerson(name)).map(inCharacterTurn),{world,npcLimit:LIMITS.npcs,companionLimit:LIMITS.companions,judge:notAnAct,only:name});}catch{ /* a journal read never blocks a turn */ }
       hits=knownAs(state,name);
     }
-    if(hits.length!==1||privateScene(state)||hits[0].shopKind&&activeShop(state)?.id!==hits[0].id)return null;
+    if(hits.length!==1||privateScene(state)||hits[0].shopKind&&publicKeeper(state)?.id!==hits[0].id)return null;
     if(!physicallyHere(state).some(n=>n.id===hits[0].id))returnToScene(state,hits[0]);
     return hits[0].id;
   }
@@ -1224,18 +1280,22 @@ export function createEngine({ world, scenarios = [] }) {
       bondActions(state,add);
       return list;
     }
-    const shop=activeShop(state);
-    if(shop){
-      add({id:'shop:leave',kind:'look',shopVerb:'leave',minutes:2,label:{en:'Leave the clothing shop',es:'Sal de la tienda de ropa'},outcome:{text:{en:'You step out of the clothing shop into the street.',es:'Sales de la tienda de ropa a la calle.'},effects:[]}});
-    }else if((shopKeeperAt(state)||Object.keys(state.npcs).length<LIMITS.npcs)&&world.marketAt(loc.placeId).some(it=>it.section.en==='Clothing')){
-      add({id:'shop:clothing',kind:'look',shopVerb:'enter',minutes:5,label:{en:'Visit a clothing shop',es:'Entra en una tienda de ropa'},outcome:{text:{en:'You enter a clothing shop.',es:'Entras en una tienda de ropa.'},effects:[]}});
+    const shop=activeShop(state),inn=activeInn(state);
+    if(shop||inn){
+      add({id:'shop:leave',kind:'look',shopVerb:'leave',minutes:2,label:inn?{en:'Leave the inn',es:'Sal de la posada'}:{en:'Leave the clothing shop',es:'Sal de la tienda de ropa'},outcome:{text:inn?{en:'You leave the inn and step into the street.',es:'Sales de la posada a la calle.'}:{en:'You step out of the clothing shop into the street.',es:'Sales de la tienda de ropa a la calle.'},effects:[]}});
+    }
+    if(!shop&&(shopKeeperAt(state)||Object.keys(state.npcs).length<LIMITS.npcs)&&world.marketAt(loc.placeId).some(it=>it.section.en==='Clothing')){
+      add({id:'shop:clothing',kind:'look',shopVerb:'enter',venueKind:'clothing',minutes:5,label:{en:'Visit a clothing shop',es:'Entra en una tienda de ropa'},outcome:{text:{en:'You enter a clothing shop.',es:'Entras en una tienda de ropa.'},effects:[]}});
+    }
+    if(!inn&&(venueKeeperAt(state,'inn')||Object.keys(state.npcs).length<LIMITS.npcs)&&hasLocalInn(state)){
+      add({id:'shop:inn',kind:'look',shopVerb:'enter',venueKind:'inn',minutes:LOCAL_MOVE_MINUTES,label:{en:'Go to an inn or tavern',es:'Ve a una posada o taberna'},outcome:{text:{en:'You arrive at a local inn and enter its common room.',es:'Llegas a una posada del distrito y entras en su salón común.'},effects:[]}});
     }
     const scenario = scenarioOf(state);
     for (const b of scenario?.beats || []) if (beatOpen(state, b)) add({ ...b, source: 'scenario' });
 
     add({ id: 'look', kind: 'look', label: { en: 'Take in your surroundings', es: 'Observa lo que te rodea' }, minutes: 10, keywords: ['look', 'around', 'observe', 'mira', 'observa', 'alrededor'],
       outcome: { text: null, effects: [{ type: 'discover', ref: `${loc.placeId}#/summary`, kind: 'atlas' }] } });
-    if((!loc.siteId||['commons-harbor','sovereign-harbor'].includes(loc.siteId))&&world.marketAt(loc.placeId).some(it=>it.section.en==='Food and drink')){
+    if(!shop&&!inn&&(!loc.siteId||['commons-harbor','sovereign-harbor'].includes(loc.siteId))&&world.marketAt(loc.placeId).some(it=>it.section.en==='Food and drink')){
       add({id:'look:meal',kind:'look',label:{en:'Look for somewhere to eat',es:'Busca un lugar donde comer'},minutes:5,outcome:{text:{
         en:'There are food sellers within reach of this market. You have only looked: you have not entered a premises, ordered or paid. A seller nearby is available to speak with.',
         es:'Hay vendedores de comida al alcance de este mercado. Solo has mirado: no has entrado a un local, pedido ni pagado. Puedes hablar con un vendedor cercano.'
@@ -1292,7 +1352,7 @@ export function createEngine({ world, scenarios = [] }) {
       if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 10, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
     }
     bondActions(state,add);
-    for (const it of world.marketAt(loc.placeId).filter(it=>!shop||it.section.en==='Clothing')) {
+    for (const it of world.marketAt(loc.placeId).filter(it=>shop?it.section.en==='Clothing':inn?it.section.en==='Food and drink':true)) {
       add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, variable:!!it.variable, label: { en: `Buy: ${it.name.en} (${it.price} ${it.price === 1 ? 'Bit' : 'Bits'})`, es: `Compra: ${it.name.es} (${it.price} ${it.price === 1 ? 'Ola' : 'Olas'})` }, minutes: 15,
         keywords: ['buy', 'purchase', 'compra', ...it.name.en.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3)],
         available: state.purse.bits >= it.price && (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty<LIMITS.stack:state.inventory.length<LIMITS.inventory), reason: state.purse.bits < it.price ? 'purse' : (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty>=LIMITS.stack:state.inventory.length>=LIMITS.inventory)?'inventory_full':null,
@@ -1332,7 +1392,7 @@ export function createEngine({ world, scenarios = [] }) {
         outcome:{text:{en:'You set aside one '+it.name.en.toLowerCase()+'.',es:'Dejas un objeto: '+it.name.es+'.'},effects:[{type:'item_remove',item:it.localId,qty:1}]} });
     }
     for(const a of directorActions(world,state,list,npcsHere(state).map(n=>n.id)))add(a);
-    if(shop)return list.filter(a=>a.shopVerb||a.id==='look'||a.id==='wait'||/^(?:buy:|talk:|social:|change:|consume:|drop:|move:|travel:|dismiss:|part:|approach:)/u.test(a.id));
+    if(shop||inn)return list.filter(a=>a.shopVerb||a.id==='look'||a.id==='wait'||inn&&/^(?:lodging:|rest:|meal:)/u.test(a.id)||/^(?:buy:|talk:|social:|change:|consume:|drop:|move:|travel:|dismiss:|part:|approach:)/u.test(a.id));
     return list;
   }
 
@@ -1544,6 +1604,7 @@ export function createEngine({ world, scenarios = [] }) {
       personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
       localScene: roomScene(state),
       ...(activeShop(state)?{clothingShop:{keeper:activeShop(state).id,name:textOf(activeShop(state).name,lang)}}:{}),
+      ...(activeInn(state)?{publicInn:{keeper:activeInn(state).id,name:textOf(activeInn(state).name,lang)}}:{}),
       companions:partyPresence(state).map(n=>({...n,name:textOf(n.name,lang)})),
       lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:activeRoom(state).inside,minutesLeft:roomView(state).minutesLeft,guest:state.lodging.guestId,invited:state.lodging.invitedId}:null,
       preferences: normalizeNarrative(state.preferences),
@@ -1556,7 +1617,7 @@ export function createEngine({ world, scenarios = [] }) {
         wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
         health: { current: state.health.current, max: state.health.max }, conditions: state.health.conditions,
       },
-      place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null },
+      place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null, ...(interiorName(state)?{interior:textOf(interiorName(state),lang)}:{}) },
       clock: clockOf(state),
       npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, memory: recallNpcMemory(n.memory,input.inCharacter) })),
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang) })),
@@ -1602,6 +1663,7 @@ export function createEngine({ world, scenarios = [] }) {
       health: after.health.current - before.health.current,
       conditions: { added: after.health.conditions.filter(c => !before.health.conditions.includes(c)), removed: before.health.conditions.filter(c => !after.health.conditions.includes(c)) },
       location: JSON.stringify(after.location) !== JSON.stringify(before.location) ? after.location : null,
+      ...(publicKeeper(before)?.id!==publicKeeper(after)?.id?{interior:interiorName(after)}:{}),
       minutes: after.time.elapsedMinutes - before.time.elapsedMinutes,
       ...(outfitState(before).worn!==outfitState(after).worn?{outfit:after.inventory.find(i=>itemKey(i)===outfitState(after).worn)?.name||null}:{}),
       ...(JSON.stringify(before.lodging||null)!==JSON.stringify(after.lodging||null)?{lodging:roomView(after),...(before.lodging&&!after.lodging?{lodgingExpired:true}:{})}:{}),
@@ -1620,7 +1682,7 @@ export function createEngine({ world, scenarios = [] }) {
   // It is historical evidence, not a grant of NPC knowledge or a replacement for current state.
   function confirmedOutcome(before,after,selected,check,turn,restoring){
     const d=summarizeDelta(before,after);
-    const important=restoring||check||d.bits!==0||d.items.length||d.location||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
+    const important=restoring||check||d.bits!==0||d.items.length||d.location||Object.hasOwn(d,'interior')||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
       d.quests.length||d.examined?.length||d.appraised?.length||d.appraisalDocuments?.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume'].includes(selected?.kind);
     if(!important)return null;
     const sign=n=>n>0?'+'+n:String(n);
@@ -1645,6 +1707,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(d.outfit)parts.push((es?'Ropa puesta: ':'Worn outfit: ')+textOf(d.outfit,lang));
       if(selected?.routinePlan||selected?.checkoutSteps)parts.push((es?'Pasos: ':'Steps: ')+(selected.routinePlan?.steps||selected.checkoutSteps).map(s=>textOf(s.label,lang).slice(0,60)+(s.bits?' ('+sign(s.bits)+')':'')).join(' → '));
       if(d.met.length)parts.push((es?'Conociste a: ':'Met: ')+d.met.slice(0,4).map(n=>textOf(n.name,lang)).join(', '));
+      if(Object.hasOwn(d,'interior'))parts.push(d.interior?(es?'Dentro de: ':'Inside: ')+textOf(d.interior,lang):(es?'Fuera del local, en la calle.':'Outside the premises, in the street.'));
       if(d.location){const place=world.entry(d.location.placeId),site=d.location.siteId?world.siteOf(d.location.placeId,d.location.siteId):null;parts.push((es?'Llegada: ':'Arrival: ')+textOf(place?.title,lang)+(site?' / '+textOf(site.name||site.label,lang):''));}
       if(d.party!==null)parts.push((es?'Compañía: ':'Party: ')+(d.party.map(id=>textOf(after.npcs[id]?.name,lang)).join(', ')||(es?'ninguna':'none')));
       if(d.health)parts.push((es?'Salud: ':'Health: ')+sign(d.health));
@@ -1673,7 +1736,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
       else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
     }
-    if(restoring){delete next.history.purchaseOffer;delete next.history.krystaBrokerQuote;delete next.history.clothingShop;}
+    if(restoring){delete next.history.purchaseOffer;delete next.history.krystaBrokerQuote;clearPublicInterior(next);}
     if (!restoring && !oocOnly) applyEffects(next, [{ type: 'time', minutes }], turn, scenario, notes);
     if(!restoring)reconcilePurseCoins(before,next);
 
@@ -1690,14 +1753,14 @@ export function createEngine({ world, scenarios = [] }) {
         home.inside=true;home.guestId=selected.npc||null;home.invitedId=null;
         if(home.guestId)placeNpc(next,home.guestId,home.placeId,home.siteId);
       }else if(home&&selected.personalPlaceVerb==='leave'){home.inside=false;home.guestId=null;home.invitedId=null;}
-      if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:null,invitedId:null};
+      if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:null,invitedId:null,...(activeInn(before)?{innId:activeInn(before).id}:{})};
       const r=activeRoom(next);
-      if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;}
+      if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;const keeper=r.innId&&next.npcs[r.innId];if(keeper?.shopKind==='inn'&&keeper.placeId===next.location.placeId&&(keeper.siteId??null)===(next.location.siteId??null)){keeper.status='present';next.history.publicInn=keeper.id;}}
       else if(r&&selected?.id.startsWith('lodging:return')){
         r.inside=true;r.guestId=selected.npc||null;r.invitedId=null;
         if(r.guestId)placeNpc(next,r.guestId,r.placeId,r.siteId);
       }else if(r&&JSON.stringify(before.location)!==JSON.stringify(next.location)){r.inside=false;r.guestId=null;r.invitedId=null;}
-      if(moved||privateScene(next)||selected?.shopVerb==='leave'||selected?.kind==='work'||selected?.broker||selected?.id==='look:meal'||selected?.id==='look:krysta-appraiser'){delete next.history.clothingShop;if(before.history.clothingShop)delete next.history.purchaseOffer;}
+      if(moved||privateScene(next)||selected?.shopVerb||selected?.kind==='work'||selected?.broker||selected?.id==='look:meal'||selected?.id==='look:krysta-appraiser'){clearPublicInterior(next);if(publicKeeper(before))delete next.history.purchaseOffer;}
     }
   }
 
@@ -1859,7 +1922,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(effects.some(x=>!TRUSTED_EFFECTS.has(x.type)||!checkEffect(draft,x,scenario)))return fail(i+1,{en:'The engine refused this step',es:'El motor rechazó este paso'});
       const before=structuredClone(draft);
       applyResolvedStep(before,draft,chosen,effects,chosen.minutes||0,turn,scenario,notes);
-      if(JSON.stringify(before.location)!==JSON.stringify(draft.location)||privateScene(before)!==privateScene(draft)||before.history.clothingShop!==draft.history.clothingShop){
+      if(JSON.stringify(before.location)!==JSON.stringify(draft.location)||privateScene(before)!==privateScene(draft)||publicKeeper(before)?.id!==publicKeeper(draft)?.id){
         finalNpc=null;draft.history.sceneApart=[];draft.history.focus=null;draft.history.lastExchange=null;
       }
       if(chosen.kind==='part'){
@@ -1968,9 +2031,9 @@ export function createEngine({ world, scenarios = [] }) {
   function isLocalMarket(state,action){
     if(action.type==='free'){
       const input=splitPlayerInput(action.text||'');
-      if(input.outOfCharacter.length||state.status!=='active'||state.pendingCheck||!state.history.clothingShop)return false;
+      if(input.outOfCharacter.length||state.status!=='active'||state.pendingCheck)return false;
       state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
-      const offered=affordances(state);return Boolean(shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter));
+      const offered=affordances(state);return Boolean(shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter)||shopRequest(state,offered,input.inCharacter));
     }
     if(action.type!=='choice'||!(/^(?:buy:|shop:)/u.test(action.choiceId||'')))return false;
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
@@ -2029,6 +2092,7 @@ export function createEngine({ world, scenarios = [] }) {
     const offered=action.type==='free'?allOffered.filter(a=>!isBrokerChoice(a.id)&&!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
     const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
+    const directNavigation=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?shopRequest(state,offered,inputParts.inCharacter):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -2053,8 +2117,8 @@ export function createEngine({ world, scenarios = [] }) {
     const oocOnly = action.type === 'free' && ctx.input.oocOnly && !directAppraisal;
     // Work, company and coins offered to a person are settled by the engine, never by prose alone.
     const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
-    const agreement=spokenAct&&!directShopPayment&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
-    const payment=spokenAct&&!agreement&&!directShopPayment?paymentFor(state,ctx):null;
+    const agreement=spokenAct&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
+    const payment=spokenAct&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
     const mealRequest=!resume&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
@@ -2075,6 +2139,8 @@ export function createEngine({ world, scenarios = [] }) {
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
     } else if(directShopPayment){
       selected=directShopPayment;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-shop-checkout'};
+    } else if(directNavigation){
+      selected=directNavigation;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-shop-visit'};
     } else if(directAppraisal){
       selected=directAppraisal;record.interpretation={affordance:selected.id,intent:inputParts.inCharacter.slice(0,200),check:null,source:'local-appraisal'};
     } else if(directDirector){
@@ -2113,8 +2179,7 @@ export function createEngine({ world, scenarios = [] }) {
         const partAction=partId?offered.find(a=>a.available&&a.npc===partId&&['part','dismiss'].includes(a.kind)):null;
         const returnId=ctx.conversation.addressed?.id||ctx.conversation.visit?.id;
         const approach=returnId?offered.find(a=>a.available&&a.id==='approach:'+returnId):null;
-        const directShop=!ctx.input.outOfCharacter.length?shopRequest(state,offered,ctx.input.inCharacter):null;
-        const directMarket=!directShop&&!ctx.input.outOfCharacter.length?marketRequest(state,offered,ctx.input.inCharacter):null;
+        const directMarket=!ctx.input.outOfCharacter.length?marketRequest(state,offered,ctx.input.inCharacter):null;
         const outfitSequence=!ctx.input.outOfCharacter.length&&(!directMarket||directMarket.kind==='change'||directMarket.id==='look:market')?typedOutfitSequence(state,offered,ctx.input.inCharacter):null;
         const sequence=!ctx.input.outOfCharacter.length?routinePlan(state,ctx.input.inCharacter,turn,scenario):null;
         const consumptionText=ctx.input.inCharacter.replace(/^[*]+|[*.!]+$/gu,'').trim();
@@ -2123,8 +2188,7 @@ export function createEngine({ world, scenarios = [] }) {
         const homeAction=!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null;
         const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
         const appraiserRequest=!ctx.input.outOfCharacter.length&&krystaInquiry(state.history,ctx.input.inCharacter)&&ctx.inquiryLead==='look:krysta-appraiser'?offered.find(a=>a.available&&a.id===ctx.inquiryLead):null;
-        if(directShop){selected=directShop;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-shop-visit'};}
-        else if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
+        if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
         else if(agreement&&['hire','close'].includes(agreement.form)){
           selected=null;
           record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-agreement'};
@@ -2263,7 +2327,7 @@ export function createEngine({ world, scenarios = [] }) {
     // person answers here and nobody leaves. Companions move with the player as before.
     if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&['move','travel'].includes(selected?.kind)){
       const company=companyIntent(state,ctx),t=company?.target,companion=t&&state.party.companions.includes(t);
-      if(t&&!companion){
+      if(t&&!companion&&!selected.sceneRoute){
         record.rejected.push({stage:'interpret',why:'left with '+t+' without agreement'});
         selected=offered.find(a=>a.available&&a.kind==='talk'&&a.npc===t)||null;narratorCheck=null;
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'walk-company'};
@@ -2295,7 +2359,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(selected?.id==='rest:inn'&&/\b(?:rent|book|alquil\w*|reserv\w*)\b/u.test(speech)&&/\b(?:room|cuarto|habitacion)\b/u.test(speech)){
         selected=null;narratorCheck=null;
       }
-      const inquiry=record.interpretation?.source==='local-sequence'?null:informationIntent(ctx.input.inCharacter);
+      const inquiry=['local-sequence','local-shop-visit'].includes(record.interpretation?.source)?null:informationIntent(ctx.input.inCharacter);
       if(selected?.kind==='consume'&&record.interpretation?.source!=='local-consume'){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'consumption requires explicit owned item and consent'});}
       if(['buy','change'].includes(selected?.kind)&&!['local-market','local-outfit','local-shop-checkout'].includes(record.interpretation?.source)){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'purchase requires an explicit confirmed market request'});}
       if(inquiry==='meal'){
@@ -2409,14 +2473,15 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(selected?.shopVerb==='enter'&&!oocOnly&&!restoring){
-      let vendor=shopKeeperAt(next);
+      const kind=selected.venueKind==='inn'?'inn':'clothing';
+      let vendor=venueKeeperAt(next,kind);
       if(!vendor){
-        vendor=registerPerson(next,{name:npcNameCandidates(world,next,LIMITS.npcs)[0]?.name||null,role:{en:'Clothing shopkeeper',es:'Encargado de la tienda de ropa'},placeId:next.location.placeId,siteId:next.location.siteId,turn,limit:LIMITS.npcs});
-        if(vendor)vendor.shopKind='clothing';
+        vendor=registerPerson(next,{name:npcNameCandidates(world,next,LIMITS.npcs)[0]?.name||null,role:kind==='inn'?{en:'Innkeeper',es:'Posadero'}:{en:'Clothing shopkeeper',es:'Encargado de la tienda de ropa'},placeId:next.location.placeId,siteId:next.location.siteId,turn,limit:LIMITS.npcs});
+        if(vendor)vendor.shopKind=kind;
       }
-      if(vendor){vendor.status='present';vendor.seenTurn=turn;next.history.clothingShop=vendor.id;selected={...selected,npc:vendor.id};}
+      if(vendor){vendor.status='present';vendor.seenTurn=turn;next.history[kind==='inn'?'publicInn':'clothingShop']=vendor.id;selected={...selected,npc:vendor.id};}
     }
-    const sceneChanged=JSON.stringify(state.location)!==JSON.stringify(next.location)||privateScene(state)!==privateScene(next)||state.history.clothingShop!==next.history.clothingShop;
+    const sceneChanged=JSON.stringify(state.location)!==JSON.stringify(next.location)||privateScene(state)!==privateScene(next)||publicKeeper(state)?.id!==publicKeeper(next)?.id;
     if(!selected?.routinePlan&&(restoring||sceneChanged)){next.history.sceneApart=[];next.history.focus=null;next.history.lastExchange=null;}
     if(!selected?.routinePlan&&!oocOnly&&!restoring){
       if(['part','dismiss'].includes(selected?.kind)){
@@ -2485,7 +2550,7 @@ export function createEngine({ world, scenarios = [] }) {
     const narrateCtx = {
       ...narrateBase,
       resolution: {
-        information: action.type==='free'&&!oocOnly&&record.interpretation?.source!=='local-sequence'?informationIntent(ctx.input.inCharacter):null,
+        information: action.type==='free'&&!oocOnly&&!['local-sequence','local-shop-visit'].includes(record.interpretation?.source)?informationIntent(ctx.input.inCharacter):null,
         oocOnly, ...(selected?.initiative?{personalInitiative:selected.initiative}:{}), ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
@@ -2522,15 +2587,21 @@ export function createEngine({ world, scenarios = [] }) {
     const directedUnavailableText=directionUnavailable?(castDraft?(lang==='es'?'No veo a '+castDraft.name.es+' en esta escena. Si ya estaba contigo, confírmalo abajo y continúo con su respuesta. Tu personaje no ha hablado ni actuado.':'I do not see '+castDraft.name.en+' in this scene. If they were already with you, confirm below and I will continue with their reply. Your character has not spoken or acted.'):(lang==='es'?'No encuentro un PNJ conocido y presente que coincida con «'+requestedSpeaker+'». Tu personaje no ha hablado ni actuado. Comprueba su identidad o ubicación; no puedo restaurar a alguien ausente de otro lugar ni añadir invitados a un cuarto privado.':'No unique known NPC named “'+requestedSpeaker+'” is present. Your character has not spoken or acted. Check their identity or location; an absent NPC elsewhere or an extra private-room guest cannot be restored here.')):null;
     const brokerMessage=selected?.broker?textOf(branch.text,lang):null;
     const shop=activeShop(next);
-    const shoppingSpeaker=!oocOnly&&!direction&&shop&&(selected?.shopVerb==='enter'||['browse','quote','paid'].includes(selected?.marketResult)||selected?.id==='look:market'||selected?.kind==='buy')?shop.id:null;
-    const marketMessage=!oocOnly&&!direction&&!selected?.routinePlan&&(selected?.shopVerb||selected?.marketResult||selected?.kind==='buy')&&branch.text?textOf(branch.text,lang):null;
+    const inn=activeInn(next);
+    const innArrival=selected?.shopVerb==='enter'&&selected.venueKind==='inn'&&inn;
+    const shoppingSpeaker=innArrival?inn.id:!oocOnly&&!direction&&shop&&(selected?.shopVerb==='enter'||['browse','quote','paid'].includes(selected?.marketResult)||selected?.id==='look:market'||selected?.kind==='buy')?shop.id:null;
+    const marketMessage=!oocOnly&&!direction&&!selected?.routinePlan&&(selected?.sceneRoute||selected?.shopVerb||selected?.marketResult||selected?.kind==='buy')&&branch.text?textOf(branch.text,lang):null;
     let shopDialogue=null;
     if(shoppingSpeaker){
-      const name=textOf(shop.name,lang);
-      const who={id:shop.id,name};
+      const keeper=innArrival?inn:shop,name=textOf(keeper.name,lang);
+      const who={id:keeper.id,name};
       narrateCtx.conversation={...narrateCtx.conversation,focus:who,addressed:who};
       delete narrateCtx.conversation.newAddressee;delete narrateCtx.conversation.absentAddressee;delete narrateCtx.conversation.calledName;
-      if(selected.shopVerb==='enter'){
+      if(innArrival){
+        const guide=selected.guide&&next.npcs[selected.guide];
+        const lead=guide?(lang==='es'?guide.name.es+' os guía hasta la posada. ':guide.name.en+' leads you to the inn. '):'';
+        shopDialogue=lead+(lang==='es'?'Entráis en el salón común. '+name+' os recibe desde el mostrador. “Bienvenidos. ¿Buscáis una mesa, algo de beber o una habitación?”':'You enter the common room. '+name+' greets you from the counter. “Welcome. Are you looking for a table, a drink, or a room?”');
+      }else if(selected.shopVerb==='enter'){
         shopDialogue=lang==='es'?'Entre estantes de prendas dobladas y rollos de tela, '+name+' levanta la vista desde el mostrador. “Bienvenidos. ¿Buscan algo para viajar, para una ocasión especial, o prefieren mirar primero?”':'Between shelves of folded clothes and bolts of fabric, '+name+' looks up from the counter. “Welcome. Are you looking for something for the road, something for a special occasion, or would you rather have a look first?”';
       }else if(selected.quote){
         const names=selected.quote.map(x=>(x.qty>1?x.qty+' × ':'')+textOf(world.item(x.id).item,lang)).join(', ');
@@ -2585,7 +2656,8 @@ export function createEngine({ world, scenarios = [] }) {
     const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id)&&nv.value.newNpc?.id!==id;
     const apartIds=new Set((next.history.sceneApart||[]));
     const wrongScene=id=>absentSpeaker(id)&&(apartIds.has(id)||Boolean(ctx.conversation.newAddressee)||Boolean(state.npcs[id]?.met));
-    if(!oocOnly&&(wrongScene(told.proposal?.speaker)||(Array.isArray(told.proposal?.speech)&&told.proposal.speech.some(x=>wrongScene(x?.npc))))){
+    const absentKeeperQuote=quoteNames(nv.value.narration).some(q=>knownAs(next,q.name).some(n=>n.shopKind&&!npcsHere(next).some(x=>x.id===n.id)));
+    if(!oocOnly&&(absentKeeperQuote||wrongScene(told.proposal?.speaker)||(Array.isArray(told.proposal?.speech)&&told.proposal.speech.some(x=>wrongScene(x?.npc))))){
       record.rejected.push({stage:'narrate',why:'discarded prose attributed to an absent or unrelated NPC'});
       const authored=narrateCtx.resolution.authored;
       const fallback=selected&&['part','dismiss'].includes(selected.kind)
@@ -2700,7 +2772,7 @@ export function createEngine({ world, scenarios = [] }) {
       const previous = next.history.focus;
       const speakers = [...new Set((nv.value.speech||[]).map(s=>s.npc).filter(canFocus))];
       const spoken = canFocus(nv.value.speaker)?nv.value.speaker:speakers.length===1?speakers[0]:null;
-      const addressed = selected?.routinePlan?selected.routinePlan.finalNpc:reunited || selected?.npc || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
+      const addressed = selected?.routinePlan?selected.routinePlan.finalNpc:reunited || selected?.npc || selected?.guide || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
       next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : (!moved||next.party.companions.includes(previous)) && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if(kept?.focus&&canFocus(kept.focus)&&!['part','dismiss'].includes(selected?.kind))next.history.focus=kept.focus;
@@ -2722,7 +2794,7 @@ export function createEngine({ world, scenarios = [] }) {
     next.history.turns = turn;
     next.history.continuity = turn;
     delete next.history.held;
-    if(!oocOnly&&!restoring)settleSeen(next,turn,new Set([...(kept?.seen||[]),activeShop(next)?.id,next.history.focus,nv.value.speaker,...(nv.value.speech||[]).map(x=>x.npc)].filter(Boolean)));
+    if(!oocOnly&&!restoring)settleSeen(next,turn,new Set([...(kept?.seen||[]),publicKeeper(next)?.id,next.history.focus,nv.value.speaker,...(nv.value.speech||[]).map(x=>x.npc)].filter(Boolean)));
     if(castDraft&&oocOnly)next.history.castOffer={turn,placeId:state.location.placeId,siteId:state.location.siteId??null,name:requestedSpeaker,note:directorNote.slice(0,500),candidateId:castDraft.id};
     if(!restoring&&!oocOnly&&!direction&&state.status==='active'){
       const speech=nv.value.speech||[],witnesses=narrateCtx.npcs.map(n=>n.id);
@@ -2744,7 +2816,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Choices: the narrator's, if they point at real actions; the engine fills the rest.
     const open = affordances(next).filter(a => a.available);
     const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
-    const marketChoices=(selected?.shopVerb==='enter'&&shop?['talk:'+shop.id,'shop:leave']:selected?.marketChoices||oocClothing?.marketChoices||[]).map(id=>({id}));
+    const marketChoices=(selected?.shopVerb==='enter'&&publicKeeper(next)?['talk:'+publicKeeper(next).id,'shop:leave',...(innArrival?['lodging:rent','rest:inn']:[])]:selected?.marketChoices||oocClothing?.marketChoices||[]).map(id=>({id}));
     const quoteLead=next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:null;
     const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
@@ -2891,7 +2963,7 @@ export function createEngine({ world, scenarios = [] }) {
       localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&(hasLocalRoutine(state,n)||n.id.startsWith('local:scene:')||n.id===KRYSTA_BROKER_ID||personalCompanion(state,n)))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
-      place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
+      place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), interior:interiorName(state), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus,offered.find(a=>a.available&&a.id==='buy:confirm:'+state.history.turns)?.id||castOffer(state)?.actionId||objectiveLead(world,state,offered)||(!(state.objectives||[]).length&&activeKrystaInquiry(state.history)?krystaLead(world,state)?.route:null)).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
       actions: offered.map(a => ({ id: a.id, kind: a.kind, label: a.label, available: a.available, reason: a.reason, ...(a.venue?{venue:a.venue}:{}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}), ...(a.check ? { check: previewCheck(state,a.check) } : {}) })),
     };
