@@ -1,5 +1,18 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: four waiting branches and player reports (`flare/solo-consolidated`)
+
+- Brings #109 (everyday phrases decided locally), #108 (narration review, marks only) and #183 (clothes and boots by quality, with #181 inside) onto the current engine, tested together. They conflicted with each other and with Nova's shop, payments and inventory, which stay as they were.
+- **Decided while joining them:**
+  - Clothes open the tailor's list only when garment and shopping share a sentence, nobody is wearing or removing them, and the tailor is not just mentioned.
+  - "I take off my boots" matched a purchase once the branches met. Outside a shop, taking something without naming a price buys nothing.
+  - Plain or working clothes are the published 5-Bit row.
+  - Halves are read in words ("un Ancla y media"); decimals in a payment are still asked about.
+  - Goods by quality are worn, and resold at half price, like the rest of the pack.
+- **New, "This went wrong" / "Esto salió mal":** sends the last turn, how the engine read it and a note to the owner (Administration → Player reports, with copy buttons). `reports.mjs`, kept in `solo_settings` under `atlas.report:`. No account data, no story effect, no AI. Deleting a save deletes its reports.
+- Client `alpha.mjs?v=71`, `alpha.css?v=37`. No migration, model, budget or canon change.
+- **Not done:** a session with the live models. It needs the owner's account and spends budget.
+
 ## 22 Dec — Flare: preventive pass over the solo engine (`flare/solo-preventive`)
 
 - Method: a long set of real play messages was replayed offline against the engine, and every one it took for an order was reviewed. Nothing from that journal is committed; the tests use invented lines.

@@ -3218,7 +3218,7 @@ export function createEngine({ world, scenarios = [] }) {
       aside=taken.aside||(asked?(lang==='es'?'Leí tu pregunta, pero no tengo una respuesta segura en medio de la escena. Envíamela sola, entre paréntesis, y te contesto sin que pase el tiempo.':'I read your question, but I have no sure answer in the middle of the scene. Send it on its own, in parentheses, and I will answer without any time passing.'):null);
     }
     if(!oocOnly){
-      const cleaned=cleanReply(told.proposal,{aside:ctx.input.outOfCharacter.length>0});
+      const cleaned=cleanReply(told.proposal);
       if(cleaned.removed){
         record.rejected.push({stage:'narrate',why:'bookkeeping talk removed from the scene'});
         if(!cleaned.proposal.narration){

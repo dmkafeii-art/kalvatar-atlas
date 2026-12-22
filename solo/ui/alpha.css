@@ -421,3 +421,4 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 #game #inventory .pack-actions button{min-height:44px;font-size:13px;margin:0}
 #game .pack-body .inventory-details>summary{font:600 13px/1.4 Arial,sans-serif;color:var(--muted)}
 .pack-actions .selected-choice::after{content:' · ' attr(data-confirm)}
+.report-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.5}

@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (22 Dec, Kafeii's request; EN/ES tests passed, full CI pending):** preventive pass: clothes mentioned in a scene never open a shop, private questions are always answered, fees agreed for later are remembered, a sip is roleplay. Branch `flare/solo-preventive`.
+- **In review — Flare (22 Dec, Kafeii's request; EN/ES and Chromium passed, full CI pending):** #108, #109, #181 and #183 joined on the current engine, and a "This went wrong" button that sends one turn to the owner. Branch `flare/solo-consolidated`.
+
+- **Merged — Flare (22 Dec, #196):** preventive pass: clothes mentioned in a scene never open a shop, private questions are always answered, fees agreed for later are remembered, a sip is roleplay. Branch `flare/solo-preventive`.
 
 - **Merged — Flare (22 Dec, P0 owner playtest, #195):** a roleplay message with several small acts (goodbye, back to the table, speak to someone else) is a scene, not a refused sequence. Branch `flare/solo-spoken-sequence`.
 

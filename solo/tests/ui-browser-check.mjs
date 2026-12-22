@@ -45,6 +45,7 @@ try{
  await click('#adminOpen');await waitVisible('admin');await click('#dmLab summary');await click('[data-lab-scenario=privacy]');await click('[data-lab-run=mock]');
  await until(()=>ev("!!document.querySelector('#labBody .lab-narration')"),'offline lab result');
  check(await ev("document.querySelector('#labBody').textContent.includes('Intimacy') && document.querySelector('#labBody').textContent.includes('not an AI response')"),'lab fixture and mock clearly labelled');
+ check(await ev("!!document.querySelector('#reportReview #reportBody select')"),'owner sees the report list');
  await click('[data-lab-scenario=continuity]');await click('[data-lab-run=mock]');
  await until(()=>ev("!!document.querySelector('#labBody .lab-narration')&&/Continuity: /.test(document.querySelector('#labBody').textContent)"),'continuity lab result');
  check(await ev("document.querySelector('#labBody').textContent.includes('Continuity: ✓')"),'offline continuity scene passes the narration review');
@@ -229,6 +230,13 @@ try{
  await action('search:local:contact:1');check(await ev("document.querySelector('#contactsList').textContent.includes('Reunited') && document.querySelector('#npcs').textContent.includes('Iven Browser')"),'reunion creates persistent participant');
  await action('talk:local:contact:1');
  await ev("document.querySelector('#freeText').value='Hello!';true");await click('#perform');await waitIdle();
+ await rpc('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await ev("document.querySelector('#freeText').value='Unsent draft';true");await click('#reportOpen');
+ check(await ev("!document.querySelector('#reportForm').hidden && document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('#reportOpen').getAttribute('aria-expanded')==='true'"),'report form opens on a phone');
+ await ev("document.querySelector('#reportNote').value='Expected another reply';true");await click('#reportConfirm');
+ await until(()=>ev("document.querySelector('#reportForm').hidden && document.querySelector('#reportStatus').textContent.includes('sent')"),'report sent');
+ check(await ev("document.querySelector('#freeText').value==='Unsent draft'"),'reporting keeps the draft');
+ await ev("document.querySelector('#freeText').value='';true");await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
  check(await ev("document.querySelector('#dmResponse [data-speaker-id=\"local:contact:1\"] .dialogue-name')?.textContent==='Iven Browser'"),'identified NPC dialogue nested in DM response');
  const contactTone=await ev("getComputedStyle(document.querySelector('#dmResponse [data-speaker-id=\"local:contact:1\"]')).borderInlineStartColor");
  check(await ev("getComputedStyle(document.querySelector('#speakerCard')).borderLeftColor")===contactTone,'speaker header shares dialogue signature');

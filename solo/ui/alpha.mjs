@@ -750,6 +750,9 @@ $('relationshipShortcut').onclick=()=>openGameSection('character','relationships
 function renderGame(){if(!view||!save)return;const v=view;const actual=v.language==='es'?'es':'en';if(lang!==actual){lang=actual;translate()}syncSoundtrack(v.place?.region||starts.find(s=>s.id===v.place?.id)?.region,lang);renderPortrait('game',currentPortrait);const c=v.character,waitingRoll=v.pendingCheck,locked=busy||!!pending||!!waitingRoll||v.status==='ended';
  const defeated=v.status==='defeated',ended=v.status==='ended',cp=v.checkpoint;
  const retconEnabled=!!session?.features?.retcon,canUndo=!!save.retconAvailable&&!waitingRoll&&!busy&&!pending; $('retconPanel').hidden=!retconEnabled;set('retconOpen',tr('Deshacer último turno','Retcon last turn'));$('retconOpen').disabled=!canUndo;set('retconInfo',save.retconAvailable?tr('Solo el último turno confirmado.','Last committed turn only.'):tr('Disponible tras un nuevo turno confirmado, sin cambios posteriores.','Available after a new committed turn, with no later edits.'));set('retconLabel',tr('¿Qué salió mal? (opcional)','What went wrong? (optional)'));set('retconHint',tr('Restaurarás el estado anterior y podrás corregir tu acción. El turno descartado no contará en el diario. El gasto de IA no se devuelve.','Restore the previous state and edit your action. The discarded turn will not count in the journal. AI usage is not refunded.'));set('retconConfirm',tr('Confirmar Retcon','Confirm retcon'));set('retconCancel',tr('Cancelar','Cancel'));$('retconReason').disabled=busy;$('retconConfirm').disabled=!canUndo;$('retconCancel').disabled=busy;if(!retconEnabled||waitingRoll||!save.retconAvailable)$('retconForm').hidden=true;
+ const reportTurn=lastTurn?.turn||0;$('reportPanel').hidden=!session?.features?.report;$('reportOpen').disabled=!reportTurn||busy||!!pending;
+ if(!reportTurn||$('reportForm').dataset.turn!==String(reportTurn)){$('reportForm').hidden=true;$('reportOpen').setAttribute('aria-expanded','false');if(reportTurn)set('reportStatus','')}
+ set('reportOpen',tr('Esto salió mal','This went wrong'));set('reportInfo',reportTurn?tr('Avisa del turno ','Report turn ')+reportTurn+'.':tr('Disponible después de un turno.','Available after a turn.'));set('reportLabel',tr('¿Qué esperabas que pasara? (opcional)','What did you expect to happen? (optional)'));set('reportHint',tr('Se envía a quien dirige el juego solo este turno: lo que escribiste, la respuesta, cómo la leyó el motor y tu nota. No cambia tu partida ni gasta IA.','Only this turn goes to whoever runs the game: what you wrote, the reply, how the engine read it and your note. It does not change your game or use AI.'));set('reportConfirm',tr('Enviar aviso','Send report'));set('reportCancel',tr('Cancelar','Cancel'));
  const repairCandidates=[...new Map([...(v.roomRepairCandidates||[]),...(v.companionRepairCandidates||[])].map(n=>[n.id,n])).values()],repairEnabled=!!session?.features?.continuityRepair&&(repairCandidates.length>0||!!v.lodging?.inside&&!v.lodging?.guestId),canRepair=repairEnabled&&repairCandidates.length>0&&!waitingRoll&&!busy&&!pending&&v.status==='active';
  $('continuityPanel').hidden=!repairEnabled&&lastTurn?.action?.kind!=='continuity';
  $('continuityOpen').hidden=!repairEnabled;$('continuityOpen').disabled=!canRepair;set('continuityOpen',tr('Corregir continuidad','Fix continuity'));set('continuityInfo',repairEnabled?(repairCandidates.length?tr('¿Falta alguien en tu grupo o en la escena?','Is someone missing from your party or scene?'):tr('No hay un acompañante local que se pueda recuperar.','No eligible local companion to restore.')):'');
@@ -1005,6 +1008,15 @@ async function sendTurn(){if(busy||!pending||!save||reloadRequired||Date.now()<r
   if(Number.isSafeInteger(err.detail?.retryAfter)&&err.detail.retryAfter>0)retryDeadline=Date.now()+Math.min(err.detail.retryAfter,86400)*1000;
   if(err.code==='narrator_boundary'){pending=null;selectedChoice=null}else if(err.status===429&&['user_budget_exhausted','global_budget_exhausted'].includes(err.code)){pending=null}else if(err.status===409&&['stale_version','turn_id_reused','turn_retconned','save_ended','checkpoint_invalid','roll_required','no_pending_roll','pending_check_invalid'].includes(err.code)){reloadRequired=true}else if(err.status>=400&&err.status<500&&err.status!==409&&err.status!==429){pending=null}}finally{busy=false;renderGame();if(advanced){const story=$('story');story.classList.remove('story-arrival');void story.offsetWidth;story.classList.add('story-arrival');scrollStory()}else if(pending){$('error').scrollIntoView({block:'start',behavior:'instant'})}}}
 $('rollButton').onclick=()=>act({type:'roll'});
+$('reportOpen').onclick=()=>{const form=$('reportForm'),turn=lastTurn?.turn;if(!turn||busy||pending)return;form.hidden=!form.hidden;form.dataset.turn=String(turn);$('reportOpen').setAttribute('aria-expanded',String(!form.hidden));if(!form.hidden){set('reportStatus','');$('reportNote').focus()}};
+$('reportCancel').onclick=()=>{$('reportForm').hidden=true;$('reportOpen').setAttribute('aria-expanded','false');$('reportOpen').focus()};
+$('reportForm').onsubmit=async e=>{
+ e.preventDefault();const turn=Number($('reportForm').dataset.turn),saveId=save?.id;if(!turn||!saveId||$('reportConfirm').disabled)return;
+ $('reportConfirm').disabled=true;
+ try{await api('saves/'+saveId+'/report','POST',{turn,note:$('reportNote').value.trim()});$('reportNote').value='';$('reportForm').hidden=true;$('reportOpen').setAttribute('aria-expanded','false');set('reportStatus',tr('Aviso enviado. Gracias. Puedes seguir jugando.','Report sent. Thank you. You can keep playing.'))}
+ catch(err){set('reportStatus',err.code==='report_limit'?tr('Ya hay muchos avisos pendientes. Inténtalo más tarde.','There are many reports pending. Try again later.'):tr('No se pudo enviar. Tu nota sigue aquí; inténtalo de nuevo.','Could not send it. Your note is still here; try again.'))}
+ finally{$('reportConfirm').disabled=false}
+};
 $('retconOpen').onclick=()=>{$('repairTools').open=true;$('continuityForm').hidden=true;if(busy||pending||!save?.retconAvailable||view?.pendingCheck)return;$('retconForm').hidden=!$('retconForm').hidden;if(!$('retconForm').hidden)$('retconReason').focus()};
 $('retconCancel').onclick=()=>{$('retconForm').hidden=true;retconRequest=null};
 $('retconForm').onsubmit=async e=>{
@@ -1173,6 +1185,31 @@ function drawAdmin(d){
  textList('adminPlayers',cards,tr('Sin invitaciones.','No invitations.'));
  textList('adminGames',d.games.map(g=>{const row=el('article',null,'admin-game');const head=el('div',null,'admin-game-head');head.append(el('strong',g.email),el('strong',usd(g.costMicro)));const more=el('details');more.append(el('summary',g.turns+' '+(g.saveId==='dm-lab'?tr('pruebas del laboratorio','lab tests'):tr('turnos registrados','recorded turns'))),el('p',g.saveId,'muted'));row.append(head,more);return row}),tr('Sin consumo registrado.','No recorded usage.'));
 }
+// Owner-only player reports. Values are rendered as text, never as markup.
+let reportStatus='open',reportOffset=0;
+const reportText=r=>['Tales of the Isles · '+tr('turno ','turn ')+r.turn+' · '+r.at+' · '+r.language,[loc(r.where?.place),loc(r.where?.site),loc(r.clock)].filter(Boolean).join(' / '),
+ tr('Nota: ','Note: ')+(r.note||'—'),tr('Jugador (','Player (')+r.input.type+'): '+(r.input.text||'—'),'DM'+(r.speaker?' ('+loc(r.speaker)+')':'')+': '+r.reply,
+ tr('Motor: ','Engine: ')+[r.engine.action||r.engine.kind,r.engine.source,r.engine.narrator,'Bits '+r.engine.bits,r.engine.minutes+' min'].filter(Boolean).join(' · '),
+ ...(r.engine.review.length?[tr('Marcas: ','Marks: ')+r.engine.review.join(', ')]:[]),...(r.engine.rejected.length?[tr('Descartado: ','Rejected: ')+r.engine.rejected.join(' | ')]:[])].filter(Boolean).join('\n');
+async function drawReports(){
+ if(!session?.admin)return;
+ const root=$('reportBody');root.replaceChildren();set('reportHeading',tr('Avisos de jugadores','Player reports'));
+ const controls=el('div',null,'discovery-controls'),select=el('select'),status=el('p','','muted');status.setAttribute('role','status');
+ select.setAttribute('aria-label',tr('Estado de los avisos','Report status'));
+ for(const [value,label] of [['open',tr('Pendientes','Open')],['done',tr('Resueltos','Resolved')]]){const o=el('option',label);o.value=value;select.append(o)}
+ select.value=reportStatus;select.onchange=()=>{reportStatus=select.value;reportOffset=0;drawReports()};
+ const copy=async list=>{const text=list.map(reportText).join('\n\n---\n\n');try{await navigator.clipboard.writeText(text);status.textContent=tr('Copiado.','Copied.')}catch{const box=el('textarea');box.value=text;box.rows=8;box.readOnly=true;status.replaceChildren(box);box.select()}};
+ controls.append(select,btn(tr('Actualizar','Refresh'),()=>drawReports()));root.append(controls,status);
+ let list;try{list=(await api('admin/reports?status='+reportStatus+'&offset='+reportOffset)).reports}catch{root.append(el('p',tr('No se pudieron cargar los avisos.','Could not load reports.'),'muted'));return}
+ if(list.length)controls.append(btn(tr('Copiar todos','Copy all'),()=>copy(list)));else root.append(el('p',tr('No hay avisos.','No reports.'),'muted'));
+ for(const r of list){
+  const card=el('details',null,'discovery-card'),pre=el('p',reportText(r),'report-text'),row=el('div',null,'discovery-controls');
+  card.append(el('summary',tr('Turno ','Turn ')+r.turn+' · '+(r.note||r.input.text||'—').slice(0,70)),pre);
+  row.append(btn(tr('Copiar','Copy'),()=>copy([r])),btn(reportStatus==='open'?tr('Marcar resuelto','Mark resolved'):tr('Volver a abrir','Reopen'),async()=>{try{await api('admin/reports','POST',{id:r.id,status:reportStatus==='open'?'done':'open'});await drawReports()}catch{status.textContent=tr('No se pudo guardar.','Could not save.')}}));
+  card.append(row);root.append(card);
+ }
+ if(reportOffset||list.length===50){const pages=el('div',null,'discovery-controls');pages.append(btn(tr('Anterior','Previous'),()=>{reportOffset-=50;drawReports()},reportOffset===0),btn(tr('Siguiente','Next'),()=>{reportOffset+=50;drawReports()},list.length<50));root.append(pages)}
+}
 // Owner-only local discoveries review. Values are rendered as text, never as markup.
 let discoveryStatus='draft',discoveryOffset=0,discoveryBusy=false;
 async function drawDiscoveries(){
@@ -1283,7 +1320,7 @@ async function runLab(model){
  }catch(e){error(e);set('labStatus',tr('No se completó la solicitud. Revisa el presupuesto o intenta una prueba nueva.','Request not completed. Check the budget or start a new test.'))}
  finally{busy=false;labRunning=null;drawLab()}
 }
-async function loadAdmin(){if(!session?.admin||busy||pending)return;busy=true;clearError();try{const [d,lab]=await Promise.all([api('admin'),api('admin/lab').catch(()=>null)]);labData=lab;show('admin');drawAdmin(d);drawLab();drawDiscoveries()}catch(e){error(e)}finally{busy=false}}
+async function loadAdmin(){if(!session?.admin||busy||pending)return;busy=true;clearError();try{const [d,lab]=await Promise.all([api('admin'),api('admin/lab').catch(()=>null)]);labData=lab;show('admin');drawAdmin(d);drawLab();drawReports();drawDiscoveries()}catch(e){error(e)}finally{busy=false}}
 async function adminWrite(body){if(!session?.admin||busy)return;busy=true;clearError();try{const d=await api('admin','POST',body);drawAdmin(d);try{session=await api('session');renderBudget()}catch{} }catch(e){error(e)}finally{busy=false}}
 $('adminOpen').onclick=loadAdmin;$('inviteForm').onsubmit=e=>{e.preventDefault();adminWrite({action:'invite',email:$('inviteEmail').value})};
 mountSheet('create');mountSheet('edit');
