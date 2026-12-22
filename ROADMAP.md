@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (22 Dec, P0, handed over by Nova at Kafeii's request; EN/ES synthetic tests passed; full CI pending):** negotiated payments and lasting services for the solo RPG: several days in one charge, change, tips, discounts by Persuasion, meals included, companions covered, hired days, first-sight reactions by people. Replaces Nova's claim on `nova/solo-extended-lodging` (no code there). Branch `flare/solo-transactions`.
+- **In review — Flare (22 Dec, Kafeii's request; EN/ES synthetic tests passed; full CI pending):** inventory with places on the body, one-tap use, hold and wear, giving, selling to local traders, and healers. Branch `flare/solo-inventory-ux`.
+
+- **Live — Flare (22 Dec, P0, #193):** negotiated payments and lasting services for the solo RPG: several days in one charge, change, tips, discounts by Persuasion, meals included, companions covered, hired days, first-sight reactions by people. Replaces Nova's claim on `nova/solo-extended-lodging` (no code there). Branch `flare/solo-transactions`.
 
 - **Implemented — Nova (22 Dec, owner-approved; synthetic tests passed):** private local discovery queue, bilingual approval, approved-only public endpoint, named clothing/inn visits. Branch `nova/solo-discovery-catalog`; CI/deploy pending.
 

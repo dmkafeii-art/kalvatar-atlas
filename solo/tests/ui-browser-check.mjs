@@ -190,6 +190,17 @@ try{
  check(await ev("!!document.querySelector('#party details')"),'companion memories visible');
  check(await ev("document.querySelectorAll('#party [role=meter]').length===3"),'three independent companion standing meters');
  check(await ev("!!document.querySelector('#npcs .relationship-card .relationship-history') && !!document.querySelector('#relationshipShortcut')"),'relationship histories and shortcut rendered');
+ // The pack: one tap to hold or put away, without leaving the screen; two to part with something.
+ await click('#gameCharacterNav');
+ check(await ev("document.querySelectorAll('#packSlots .pack-slot').length===8 && document.querySelectorAll('#packSlots .filled').length>=3"),'places on the body, boots, clothes and pack already on');
+ const shot=async(name,sel)=>{if(!process.env.SOLO_SHOTS)return;await ev(`(()=>{document.querySelector('${sel}').scrollIntoView({block:'start',behavior:'instant'});scrollBy(0,-90);return true})()`);await delay(250);const s=await rpc('Page.captureScreenshot',{format:'png'});(await import('node:fs')).writeFileSync(process.env.SOLO_SHOTS+name+'.png',Buffer.from(s.data,'base64'))};
+ await click('[data-pack-action="equip:gear:dagger"]');await waitIdle();await until(()=>ev("!!document.querySelector('[data-pack-action=\"stow:gear:dagger\"]')"),'dagger held');
+ check(await ev("!document.querySelector('#gameCharacterPane').hidden && document.querySelector('#packStatus').textContent.includes('Plain dagger') && document.querySelector('#packSlots .pack-slot').textContent.includes('Plain dagger')"),'held in one tap, result shown in place');
+ await click('[data-item="gear:dagger"] .pack-head');check(await ev("!document.querySelector('[data-item=\"gear:dagger\"] .pack-body').hidden && document.documentElement.scrollWidth<=innerWidth+1"),'item opens and fits');
+ await shot('pack','#inventoryPanel');
+ await click('#packFilters .pack-chip:nth-child(2)');check(await ev("[...document.querySelectorAll('#inventory>.line')].filter(r=>!r.hidden).every(r=>r.dataset.category==='arms')"),'filter shows one kind');await click('#packFilters .pack-chip:nth-child(1)');
+ await click('[data-item="gear:dagger"] .pack-actions button');check(await ev("document.querySelector('#freeText').value.startsWith('I use Plain dagger to') && !document.querySelector('#gameStoryPane').hidden"),'using something in the scene starts the player\'s own sentence');
+ await ev("(()=>{const f=document.querySelector('#freeText');f.value='';f.dispatchEvent(new Event('input'));return true})()");
  await action('drop:gear:dagger');check(await ev("!document.querySelector('#inventory').textContent.includes('Plain dagger')"),'discard confirmed and applied');
  await action('buy:pl-6-1');check(await ev("document.querySelector('#inventory').textContent.includes('oilskin')"),'inventory shown');
  await action('move:hunters-lodge');check(await ev("document.querySelector('#sceneArt').src.includes('hunters-citadel')"),'Lodge art');
@@ -287,6 +298,8 @@ try{
  check(await ev("document.querySelector('#objectiveSummary').textContent.startsWith('Objetivo:')"),'objective UI localized');
 
  check(await ev("document.querySelector('#party').textContent.includes('Contigo') && document.documentElement.scrollWidth<=innerWidth+1"),'companion status localized and fits mobile');
+ await click('#gameCharacterNav');await ev("document.querySelector('#inventoryPanel').open=true;true");
+ check(await ev("document.querySelector('#packSlots').textContent.includes('Calzado') && document.documentElement.scrollWidth<=innerWidth+1"),'pack in Spanish fits mobile');await shot('movil','#inventoryPanel');
  // A week at an inn, asked and paid for in the player's own words.
  const say=async text=>{await click('#gameStoryNav');await ev(`(()=>{const f=document.querySelector('#freeText');f.value=${JSON.stringify(text)};f.dispatchEvent(new Event('input'));return true})()`);await click('#perform');await waitIdle();return ev("document.querySelector('#story').textContent")};
  await action('shop:inn');

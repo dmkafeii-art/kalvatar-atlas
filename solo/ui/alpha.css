@@ -397,3 +397,27 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 
 /* Owner discovery queue */
 .discovery-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}.discovery-controls select{flex:1;min-width:10rem}.discovery-card{border:1px solid var(--line,rgba(160,190,180,.3));border-radius:10px;padding:.75rem;margin:.5rem 0}.discovery-card summary{cursor:pointer;font-weight:650}.discovery-card fieldset{border:1px solid var(--line,rgba(160,190,180,.3));border-radius:7px;padding:.75rem;margin:.75rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem}.discovery-card legend{font-size:.9rem;font-weight:600}.discovery-card label{display:block}.discovery-card textarea,.discovery-card input{width:100%;box-sizing:border-box}.discovery-card .discovery-controls button{flex:1 0 auto}
+
+/* Pack: what is on you, then everything you carry, with its actions one tap away. */
+.pack-icon{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pack-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:.5rem 0}
+#game .pack-slot{display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;min-height:92px;padding:9px 4px;border-style:dashed;color:var(--muted);text-align:center}
+#game .pack-slot.filled{border-style:solid;border-color:#a98e5b;background:#1d3431;color:var(--gold)}
+#game .pack-slot small{font:11px/1.3 Arial,sans-serif;color:var(--muted)}
+#game .pack-slot span{font:600 12px/1.3 Arial,sans-serif;color:var(--paper);max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#packStatus{margin:.4rem 0;color:var(--gold);font-size:15px}#packStatus:empty{margin:0}
+.pack-filters{display:flex;flex-wrap:wrap;gap:6px;margin:.5rem 0}
+#game .pack-chip{font:600 13px/1.3 Arial,sans-serif;min-height:40px;padding:7px 13px;border-radius:20px}
+#game .pack-chip[aria-pressed=true]{background:#d9b77b;border-color:#e6c98e;color:#102429}
+#game #inventory>.pack-item{display:block;padding:8px 0}
+.pack-top{display:flex;align-items:center;gap:8px}
+#game #inventory .pack-head{display:flex;flex:1;align-items:center;gap:11px;min-width:0;min-height:48px;padding:4px 2px;border:0;background:none;text-align:start;color:var(--gold)}
+.pack-copy{display:grid;gap:1px;min-width:0}
+.pack-copy strong{font:16px/1.35 var(--font);color:var(--paper);overflow-wrap:anywhere}
+.pack-copy small{font:12px/1.4 Arial,sans-serif;color:var(--muted)}.pack-copy .pack-on{color:#b8d39a;font-weight:700}
+#game #inventory .pack-quick{flex:none;min-height:44px;min-width:88px;border-color:#a98e5b;color:var(--gold);font-size:13px}
+.pack-body{padding:4px 0 8px}
+.pack-actions{display:flex;flex-wrap:wrap;gap:8px}
+#game #inventory .pack-actions button{min-height:44px;font-size:13px;margin:0}
+#game .pack-body .inventory-details>summary{font:600 13px/1.4 Arial,sans-serif;color:var(--muted)}
+.pack-actions .selected-choice::after{content:' · ' attr(data-confirm)}
