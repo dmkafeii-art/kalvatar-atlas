@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Flare: the kalashtar entry rewritten, and Species spells
+
+- `kalashtar` rewritten in EN and ES at Kafeii's request, 14 sections. New: What follows them home, A dreamer in the house, The four seasons, Did you know. "Only humans" and "Halfwake and the Lulls" are folded into the first sections; "At the table" is now Adventure hooks. Rumors and Game Master's secrets are unchanged.
+- From the Atlas: the Roam, Halfwake, Lulls, tells, Roam-salt, the Posting Wall. Written by Flare, awaiting Kafeii's yes or no: the temperament of each season's dreamers, how families and employers treat a dreamer, and the second sentence of three adventure hooks.
+- **Species spells** (approved by Kafeii, the 2024 rule: Int, Wis or Cha, each level 3 and 5 spell once per Long Rest without a slot) now sits under the traits of kalashtar, elves, cindren, coral-peoples, liriath, marked and sporrn in `adventurers.json`. This closes the open point in the note below.
+- Spanish traits: "el Errar" is now "la Errancia", as in the entries.
+- Versions: `entries.json` v171, `pack2` 174 / v182, `app.js` v313, `adventurers.json` v37 / js v65, expedition data v34 / js v36. Checks as below; Chromium at 1280x800 and 390x844, EN and ES.
+
 ## 2026-12-21, Flare: kalashtar traits in their entry
 
 - At Kafeii's request, `kalashtar` has a new section, **What the season gives / Lo que da la estación**, after Playing a kalashtar: the shared traits and the four-season table, taken from `adventurers.json`. If those traits change, change both.

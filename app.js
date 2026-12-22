@@ -986,7 +986,7 @@ const entryIllustrations = {
  "sea-customs": ["scenes", "A sailor slips a silver Tide into a boot before sailing south.", "Un marinero guarda una moneda de plata en la bota antes de zarpar hacia el sur.", "sea-customs-tide-in-a-boot-approved-v1"],
  "festivals-of-the-ice": ["scenes", "Families gather on the ice to watch the aurora at the Ghostlight Vigil.", "Las familias se reúnen sobre el hielo para ver la aurora durante la vigilia.", "festivals-of-the-ice-ghostlight-vigil-approved-v1"],
  "xathnatraz": ["scenes", "A ship keeps its distance from the black cliffs of Xathnatraz and the lights of Valengrad.", "Un barco guarda distancia de los acantilados negros de Xathnatraz y las luces de Valengrad.", "xathnatraz-valengrad-offshore-approved-v1"],
- "kalashtar": ["scenes", "A woman wakes from a true dream of the First Bloom, with a faint green glow in her eyes.", "Una mujer despierta de un sueño verdadero de la Primera Floración con un tenue brillo verde en los ojos.", "kalashtar-first-bloom-approved-v1"],
+ "kalashtar": ["scenes", "A woman wakes from a true dream of the First Bloom, with a faint green glow in her eyes.", "Una mujer despierta de un sueño verdadero de la Primera Flor con un tenue brillo verde en los ojos.", "kalashtar-first-bloom-approved-v1"],
  "dress-and-the-five-glance-read": ["scenes", "Three travelers on the Goldwind quay wear colors, metals and fabrics that tell where they come from.", "En el muelle de Ventoro, la ropa, los metales y los colores de tres viajeros dan pistas sobre su procedencia.", "five-glance-goldwind-quay-approved-v1"],
  "karn-sorroch": ["scenes", "Carts of raw Krysta leave the fortified mining camp at Karn Sorroch as the blue lamps light the river gate.", "Carros de Krysta en bruto salen del campamento minero de Karn Sorroch mientras las lámparas azules iluminan la puerta junto al río.", "karn-sorroch-river-gate-approved-v1"],
  "frost-elves": ["scenes", "Two Frost Elves return from fishing to a hall of bone, hide and packed snow.", "Dos elfos de la Escarcha regresan de pescar a un salón de hueso, piel y nieve apisonada.", "frost-elves-long-night-fishing-approved-v1"],
@@ -1341,7 +1341,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=170'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=171'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  let tableTwelve=null;
  if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{

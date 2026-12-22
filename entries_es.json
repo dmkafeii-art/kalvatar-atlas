@@ -51237,8 +51237,10 @@
    {
     "title": "La Apertura",
     "paragraphs": [
-     "El primer sueño verdadero se llama **la [[Apertura|Opening]]**, y todo kalashtar recuerda la noche en que pasó. Llega casi siempre entre la infancia y los primeros años de adulto, a veces más tarde, rara vez antes de los siete o después de los treinta. Les llega sobre todo a los que nacieron o se criaron cerca de un **[[lugar delgado|thin place]]**, donde el [[Velo|Veil]] se gasta, y en un año de [[Marea Rey|King Tide]] más que en cualquier otro. Un niño que despierta de ella llorando, o riéndose, o hablando un [[lisseth|Lisseth]] que nunca aprendió, se abrió, y la familia lo sabe para la mañana.",
-     "Corre en algunas familias más de lo que permite el azar. Los hijos de un kalashtar nacen humanos, como todos, y algunos empiezan a soñar."
+     "Empieza con una buena noche de sueño. Una niña de nueve años se acuesta en [[Puerto Gris|Greyhaven]] con sal en el pelo y un diente flojo. Por la mañana baja a desayunar, pide el pan en [[lisseth|Lisseth]], y no entiende por qué su madre soltó el cuchillo.",
+     "Los soñadores llaman a ese primer sueño verdadero **la [[Apertura|Opening]]**, y ningún kalashtar olvida la noche en que pasó. Llega casi siempre entre la infancia y los primeros años de adulto, a veces más tarde, rara vez antes de los siete o después de los treinta. Prefiere a los que nacieron o se criaron cerca de un **[[lugar delgado|thin place]]**, donde el [[Velo|Veil]] se gasta, y un año de [[Marea Rey|King Tide]] más que cualquier otro. Unos despiertan llorando. Otros despiertan riéndose, y eso asusta más en la casa.",
+     "Corre en algunas familias más de lo que permite el azar. Los hijos de un kalashtar nacen humanos, como todos. Sus padres se lo dicen, y siguen escuchando detrás de la puerta del cuarto.",
+     "Solo los humanos se abren. A un elfo, a un enano o a un galven se lo puede llevar al sueño como invitado, o puede caer en él en un lugar delgado, y hablará de esa noche el resto de su vida. El sueño no vuelve por ellos. Por un kalashtar vuelve cada vez que cierra los ojos."
     ]
    },
    {
@@ -51247,54 +51249,87 @@
      "Lo que deja la orilla lejana."
     ],
     "list": [
-     "**Los ojos.** Los ojos de un kalashtar guardan una luz tenue en la oscuridad, y durante el primer año toman el color de la estación que sueña: verde para la [[Primera Flor|First Bloom]], dorado para la [[Corona Ardiente|Burning Crown]], rojo para la [[Cosecha Roja|Red Harvest]], blanco para el [[Largo Silencio|Long Silence]]. Casi todos sueñan una sola estación toda la vida, y el color se queda.",
-     "**El sueño.** Duermen menos que los demás, y sueñan cada hora. Un kalashtar al que no se lo deja soñar, por una fiebre, por un somnífero o por un carcelero que sabe lo que hace, se vuelve gris, después raro, después peligroso.",
-     "**La voz sin oídos.** Casi todos pueden poner un pensamiento en una mente cercana, claro como un susurro y sin que nadie más lo oiga. A las islas eso no les cae cómodo, y a un kalashtar que lo hace sin que lo inviten en la mesa de un señor no lo vuelven a invitar.",
+     "**Los ojos.** Guardan una luz tenue en la oscuridad, suficiente para delatar a un niño que debería estar dormido. Durante el primer año toman el color de la estación que sueña el kalashtar: verde para la [[Primera Flor|First Bloom]], dorado para la [[Corona Ardiente|Burning Crown]], rojo para la [[Cosecha Roja|Red Harvest]], blanco para el [[Largo Silencio|Long Silence]]. Casi todos sueñan una sola estación toda la vida, y el color se queda.",
+     "**El sueño.** Cuatro horas son para ellos una noche entera, y sueñan cada minuto. Un kalashtar al que no se lo deja soñar, por una fiebre, por un somnífero o por un carcelero que sabe lo que hace, se vuelve gris, después raro, después peligroso.",
+     "**La voz sin oídos.** Casi todos pueden poner un pensamiento en una mente cercana, claro como un susurro y sin que nadie más lo oiga. A las islas eso no les cae cómodo. A un kalashtar que lo hace sin que lo inviten en la mesa de un señor no lo vuelven a invitar.",
      "**El Velo.** Sienten un lugar delgado como un marinero siente una corriente de aire bajo cubierta. En la Marea Rey y en los [[Días Quietos|Still Days]] sus sueños se vuelven ruidosos.",
-     "**La piedra fría.** La Krysta no hace nada del otro lado del Velo, y a un kalashtar le parece callada y fría. Las noches en que quieren descansar, algunos duermen con una piedra en la mano, porque apaga los sueños."
+     "**La piedra fría.** La Krysta no hace nada del otro lado del Velo, y a un kalashtar le parece callada y fría. También apaga los sueños, así que las noches en que quieren descansar, algunos duermen con una piedra en la mano."
     ]
    },
    {
     "title": "En la orilla lejana",
     "paragraphs": [
-     "Los kalashtar no se ponen de acuerdo en lo que sueñan. Unos sueñan una corte y su banquete sin fin, otros un bosque que sabe su nombre, otros un mar que corre cuesta arriba. Dicen que se encuentran allá, y que se reconocen al despertar, y más de un kalashtar se ha casado con alguien que conoció primero en la orilla lejana.",
-     "La orilla lejana no es el [[Feérico|Faewild]], digan lo que digan los libros viejos. Los soñadores la llaman **la [[Errancia|Roam]]**: un campo abierto detrás del sueño, sin señor y sin cercas, cruzado por caminos que llevan a todos los lugares donde ha estado alguna vez una mente. Tiene las cuatro estaciones de las Cortes, cada una en su propio país, y un soñador se abre en uno de ellos. Los feéricos entran a la Errancia con la misma facilidad con que se baja de un porche, y casi toda la gente que un soñador se encuentra allá son feéricos muy lejos de casa. No rige la ley de ninguna [[Corte|Court]]. Hay [[casas de camino|way-houses]], [[agentes de camino|road-agents]], reclamos de tierra, y la ley que pueda hacer cumplir el que esté más cerca.",
-     "Los feéricos se fijan en sus soñadores. Un trato cerrado en un sueño se cumple en el mundo despierto, así que todo kalashtar aprende temprano las reglas de los feéricos: nunca un nombre verdadero, nunca un gracias, cada trato contado tres veces. Tienen más razones que nadie."
+     "Lo que espera allá es campo abierto: cielo, clima, y caminos que llevan a todos los lugares donde ha estado alguna vez una mente. Los libros viejos decían que era parte del [[Feérico|Faewild]], y los libros viejos se equivocaban. Los soñadores la llaman **la [[Errancia|Roam]]**. No tiene señor ni cercas, solo [[casas de camino|way-houses]], [[agentes de camino|road-agents]], reclamos de tierra, y la ley que pueda hacer cumplir el que esté más cerca.",
+     "Tiene las cuatro estaciones de las Cortes, cada una en su propio país, y un soñador se abre en uno de ellos. De ahí en adelante se ponen de acuerdo en muy poco. Uno te habla de una corte y un banquete que todavía no termina, otra de un bosque que sabía su nombre, otro de un mar que corre cuesta arriba. Si insistes, se encogen de hombros. Es un país grande.",
+     "Todos sus caminos llegan tarde o temprano a **[[Duermevela|Halfwake]]**, el pueblo bajo la [[Cúpula|Dome]], donde se encuentran los soñadores. Una remendadora de redes de Puerto Gris y un práctico de [[Puerto Sur|Southhaven]] pueden conocerse veinte años, noche tras noche, sin haber estado nunca en el mismo cuarto. Más de un kalashtar se ha casado con alguien que conoció primero en la orilla lejana. Dicen que lo raro es descubrir cuánto mide."
+    ]
+   },
+   {
+    "title": "Lo que los sigue a casa",
+    "paragraphs": [
+     "Casi cualquier herida de allá desaparece por la mañana. Una promesa no. Un trato cerrado en un sueño se cumple en el mundo despierto, y casi toda la gente de esos caminos son feéricos muy lejos de casa, de memoria larga y modales preciosos. Así que todo kalashtar aprende temprano las reglas: nunca un nombre verdadero, nunca un gracias, cada trato contado tres veces.",
+     "Y están los **[[Arrullos|Lulls]]**, los comesueños, que cazan en los caminos fuera de la Cúpula. Primero el sueño se queda callado. Todo kalashtar lleva contra ellos una [[palabra de despertar|waking-word]], enseñada por otro soñador, que lo saca del sueño de golpe. Los que tardan demasiado despiertan enteros, en su propia cama, y no vuelven a dormir nunca.",
+     "Pregúntale a un kalashtar cuál es su palabra de despertar y te hablará del clima. Pregúntale quién se la enseñó, y quizá te quedes ahí toda la noche."
+    ]
+   },
+   {
+    "title": "Un soñador en la casa",
+    "paragraphs": [
+     "Casi todas las familias lo toman mal una semana, y después es simplemente como son las cosas. Se corta el pan. Alguien se acostumbra a una lucecita verde que anda por la cocina mucho antes del amanecer.",
+     "Algunas esperan que se pase, y les preguntan a todos los sacerdotes del puerto hasta dar con uno que diga que sí. Otras le encuentran uso. Un capitán paga por tener a un soñador dormido a bordo. Un mercader paga por poner una palabra en el oído correcto al otro lado de un salón lleno, y no siempre pregunta qué edad tiene el soñador.",
+     "Y algunas nunca dicen nada. Alejan la cama del niño de la ventana, le dejan cada noche una astilla de Krysta en la almohada, y la llaman piedra de la suerte."
     ]
    },
    {
     "title": "La fe y las islas",
     "paragraphs": [],
     "list": [
-     "**Fe.** Casi todos conservan la fe en la que se criaron, y le suman a **Skaia, el Cielo que Sueña**, cuyas lectoras de sueños de [[Puerto Gris|Greyhaven]] aconsejan a los soñadores desde que hay soñadores. Por encima de cualquier otro poder temen a **Naxithe, el Comesueños**, que pudre los sueños que guarda Skaia.",
-     "**La [[Concordia|Concord]].** A un kalashtar nuevo se lo bendice en una puerta en nombre de **Varneth**, el [[Guardián|Warden]] del Umbral que vigila la línea, y sus sacerdotes llevan la lista de los soñadores en cada puerto del [[Consejo|Council]], por costumbre y no por ley.",
-     "**El [[Registro|Registry]].** El [[Registro Arcano|Arcane Registry]] lleva cuarenta años discutiendo si un sueño es una obra. No registra a ningún kalashtar por soñar, y registra a cada kalashtar que lanza conjuros.",
-     "**Los marineros** están divididos. Unos dicen que un kalashtar a bordo sueña el naufragio antes de que pase, y así el barco nunca lo encuentra. Otros no navegan con uno por nada.",
-     "**El sur** es el que mejor los conoce, porque el sur tiene más lugares delgados. Los guardacantos dicen que un kalashtar *duerme con la puerta abierta*."
+     "**Fe.** Casi todos conservan la fe en la que se criaron, y le suman a **Skaia, el [[Cielo que Sueña|Dreaming Sky]]**, cuyas lectoras de sueños de [[Puerto Gris|Greyhaven]] aconsejan a los soñadores desde que hay soñadores. Por encima de cualquier otro poder temen a **Naxithe, el [[Comesueños|Dream-Eater]]**, que pudre los sueños que guarda Skaia.",
+     "**La [[Concordia|Concord]].** A un kalashtar nuevo se lo bendice en una puerta en nombre de **Varneth**, el [[Guardián|Warden]] del Umbral que vigila la línea. Sus sacerdotes llevan la lista de los soñadores en cada puerto del [[Consejo|Council]], por costumbre y no por ley. A los soñadores nadie les ha explicado nunca para qué sirve la lista.",
+     "**El [[Registro|Registry]].** El [[Registro Arcano|Arcane Registry]] lleva cuarenta años discutiendo si un sueño es una obra. Mientras discute, no registra a ningún kalashtar por soñar, y registra a todo kalashtar que lanza conjuros.",
+     "**Los marineros** están divididos. Unos dicen que un kalashtar a bordo sueña el naufragio antes de que pase, y así el barco nunca lo encuentra. Otros no navegan con uno por nada, y dan la misma razón.",
+     "**El sur** es el que mejor los conoce, porque el sur tiene más lugares delgados. Los guardacantos dicen que un kalashtar *duerme con la puerta abierta*. Lo dicen como advertencia, y lo dicen con cariño."
     ]
    },
    {
     "title": "Nombres, ropa y familia",
     "paragraphs": [
      "Los kalashtar conservan sus nombres humanos, sus familias humanas y sus vidas humanas; un Faust que empieza a soñar sigue siendo un Faust. A muchos también les dan un nombre en la orilla lejana. Solo se lo dan a otros kalashtar, porque un nombre que se da en la orilla lejana es un nombre verdadero.",
-     "Muchos llevan algo de su estación: un hilo verde, un anillo dorado, un pañuelo rojo, una piedra blanca. Los lentes ahumados de noche esconden la luz de sus ojos, y son la señal más segura de que alguien tiene algo que esconder."
+     "Muchos llevan algo de su estación: un hilo verde, un anillo dorado, un pañuelo rojo, una piedra blanca. Así un soñador encuentra a otro en una taberna llena sin decir una palabra en voz alta. Los lentes ahumados de noche esconden la luz de sus ojos, y son la señal más segura de que alguien tiene algo que esconder."
+    ]
+   },
+   {
+    "title": "Las cuatro estaciones",
+    "paragraphs": [
+     "Los soñadores te dirán que adivinan la estación de un extraño antes de verle los ojos. Los soñadores te dirán muchas cosas, pero en esto casi siempre aciertan."
+    ],
+    "list": [
+     "**[[Primera Flor|First Bloom]], verde.** Hierba mojada, y una mañana a la que apenas se le ocurrió entibiarse. Sus soñadores se ríen fácil, perdonan rápido, y empiezan más cosas de las que terminan.",
+     "**[[Corona Ardiente|Burning Crown]], dorado.** Un mediodía sin prisa por acabar, con estandartes. Sus soñadores despiertan con sed, cumplen su palabra, y son malísimos para echarse atrás.",
+     "**[[Cosecha Roja|Red Harvest]], rojo.** Tardes largas, humo de leña, y alguien en la encrucijada con una balanza. Sus soñadores despiertan contando. Recuerdan lo que dijiste, y exactamente cómo lo dijiste.",
+     "**[[Largo Silencio|Long Silence]], blanco.** Nieve, y ninguna huella más que las tuyas. Sus soñadores entran a un cuarto tan callados que la gente sigue hablando."
     ]
    },
    {
     "title": "Jugar con un kalashtar",
     "paragraphs": [
-     "Un kalashtar es un humano con algo más. Pregúntate:",
+     "Un kalashtar es un humano con algo más. Pregúntate:"
+    ],
+    "list": [
      "¿Qué estación hay en tus ojos, y alguien de las Cortes se ha fijado?",
+     "¿Cuál es tu palabra de despertar, y quién te la enseñó?",
      "¿Hiciste una promesa en un sueño que alguien del mundo despierto te está cobrando ahora?",
-     "¿Tu familia esperaba que se te pasaran los sueños?",
+     "¿Tu familia esperaba que se te pasaran los sueños? ¿Todavía lo espera?",
      "¿Hay un soñador al que solo has conocido en la orilla lejana?",
+     "[[Duermevela|Halfwake]] no acepta monedas, solo cosas verdaderas sobre ti, contadas una vez y nunca más. ¿Cuál vendiste ya?",
      "¿Qué ves cuando duermes junto a un lugar delgado?"
     ]
    },
    {
     "title": "Lo que da la estación",
     "paragraphs": [
-     "Todos los kalashtar llevan el mismo toque. La estación que sueñan le suma su propia magia pequeña: un truco desde la primera noche, un conjuro en el nivel 3 y otro en el nivel 5."
+     "Todos los kalashtar llevan el mismo toque. La estación que sueñan le suma su propia magia pequeña: un truco desde la primera noche, un conjuro en el nivel 3 y otro en el nivel 5.",
+     "Al crear el personaje, elige Inteligencia, Sabiduría o Carisma como aptitud mágica para estos conjuros. Puedes lanzar los conjuros de nivel 3 y de nivel 5 una vez cada uno sin gastar un espacio de conjuro, y los recuperas al terminar un Descanso Largo. También puedes lanzarlos con los espacios de conjuro del nivel adecuado que tengas."
     ],
     "list": [
      "**Ojos Encendidos.** Visión en la Oscuridad hasta 60 pies.",
@@ -51345,18 +51380,6 @@
     }
    },
    {
-    "title": "Solo humanos",
-    "paragraphs": [
-     "Solo los humanos se vuelven kalashtar. A otros pueblos se los puede llevar a la Errancia como invitados, o pueden caer en ella en un lugar delgado, pero no se abren, y el sueño no vuelve por ellos."
-    ]
-   },
-   {
-    "title": "Duermevela y los Arrullos",
-    "paragraphs": [
-     "Todos los caminos de la Errancia llegan a [[Duermevela|Halfwake]], el pueblo bajo la [[Cúpula|Dome]], donde se encuentran los soñadores. Fuera de la Cúpula están los [[Arrullos|Lulls]], los comesueños. Todo kalashtar lleva una [[palabra de despertar|waking-word]] contra ellos."
-    ]
-   },
-   {
     "title": "Rumores",
     "paragraphs": [
      "“Hay una soñadora en Ventoro cuyos ojos no tienen ningún color, y los otros kalashtar se cruzan de calle cuando ella pasa.” (un sacerdote de Varneth)",
@@ -51366,13 +51389,23 @@
     ]
    },
    {
-    "title": "En la mesa",
-    "paragraphs": [
-     "Un niño se abrió, y la familia quiere una lectora de sueños de Puerto Gris antes de que se den cuenta los vecinos.",
-     "Un kalashtar cerró un trato en un sueño, y vino un extraño a cobrarlo.",
-     "Alguien está drogando a kalashtar para que no sueñen, y dos ya se volvieron raros.",
-     "Un capitán pagará para que un kalashtar duerma a bordo a través de los [[Dientes de la Viuda|Widow's Teeth]].",
-     "Dos kalashtar que solo se conocieron en la orilla lejana quieren encontrarse en el mundo despierto."
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Un niño se abrió, y la familia quiere que traigan una lectora de sueños de Puerto Gris antes de que se den cuenta los vecinos. Los vecinos ya se dieron cuenta.",
+     "Un kalashtar cerró un trato en un sueño, y un extraño de modales excelentes llegó a la puerta a cobrarlo.",
+     "Alguien está drogando a kalashtar para que no sueñen. Dos ya se volvieron raros, y un tercero dejó de abrir la puerta.",
+     "Un capitán pagará para que un kalashtar duerma a bordo a través de los [[Dientes de la Viuda|Widow's Teeth]]. No quiere decir qué le pasó al último.",
+     "Dos kalashtar que solo se conocen de la orilla lejana quieren encontrarse en el mundo despierto. Uno de los dos ha mentido sobre dónde vive."
+    ]
+   },
+   {
+    "title": "¿Sabías que?",
+    "paragraphs": [],
+    "list": [
+     "El [[Muro de los Avisos|Posting Wall]] de Duermevela es el correo más rápido de las islas. No puede llevar nada que un dormido no pueda recordar.",
+     "Una pizca de [[sal de la Errancia|Roam-salt]] en el umbral cierra por una noche la puerta a los sueños.",
+     "Los marineros que no quieren navegar con un kalashtar casi siempre aceptan a un [[Agrisado|Grey]], uno de los soñadores que se comió un Arrullo. Dicen que a un Agrisado ya no le queda nada que lo siga a bordo."
     ]
    },
    {

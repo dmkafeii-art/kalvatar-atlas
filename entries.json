@@ -50101,8 +50101,10 @@
    {
     "title": "The Opening",
     "paragraphs": [
-     "The first true dream is called **the Opening**, and every kalashtar remembers the night of it. It comes most often between childhood and the first grown years, sometimes later, rarely before seven or after thirty. It comes most often to those born or raised near a **thin place**, where the Veil wears through, and in a King Tide year more than in any other. A child who wakes from it weeping, or laughing, or speaking Lisseth she never learned, has opened, and the family knows it by morning.",
-     "It runs in some families more than chance allows. The children of a kalashtar are born human, like everyone else, and some of them begin to dream."
+     "It begins with a good night's sleep. A girl of nine goes to bed in Greyhaven with salt in her hair and a loose tooth. In the morning she comes down to breakfast, asks for the bread in Lisseth, and does not understand why her mother has put down the knife.",
+     "Dreamers call that first true dream **the Opening**, and no kalashtar forgets the night of it. It comes most often between childhood and the first grown years, sometimes later, rarely before seven or after thirty. It favors those born or raised near a **thin place**, where the Veil wears through, and a King Tide year more than any other. Some wake from it weeping. Some wake laughing, which frightens the house more.",
+     "It runs in some families more than chance allows. The children of a kalashtar are born human, like everyone else. Their parents tell them so, and go on listening at the bedroom door.",
+     "Only humans open. An elf, a dwarf, or a Galven can be carried into the dream as a guest, or fall into it at a thin place, and will talk about that night for the rest of their life. It does not come back for them. It comes back for a kalashtar every time they close their eyes."
     ]
    },
    {
@@ -50111,19 +50113,35 @@
      "What the far shore leaves behind."
     ],
     "list": [
-     "**The eyes.** A kalashtar's eyes keep a faint light in the dark, and over the first year they take the color of the season the kalashtar dreams: green for the First Bloom, gold for the Burning Crown, red for the Red Harvest, white for the Long Silence. Most dream one season all their lives, and the color stays.",
-     "**The sleep.** They sleep less than other people, and dream every hour of it. A kalashtar kept from dreaming, by fever, by a sleeping-draught, or by a jailer who knows what he is doing, grows grey, then strange, then dangerous.",
-     "**The voice without ears.** Most can lay a thought in a mind nearby, as plain as a whisper and heard by no one else. The islands are not comfortable with it, and a kalashtar who does it uninvited at a lord's table will not be asked back.",
+     "**The eyes.** They keep a faint light in the dark, enough to give away a child who is supposed to be asleep. Over the first year they take the color of the season the kalashtar dreams: green for the First Bloom, gold for the Burning Crown, red for the Red Harvest, white for the Long Silence. Most dream one season all their lives, and the color stays.",
+     "**The sleep.** Four hours is a whole night to them, and they dream every minute of it. A kalashtar kept from dreaming, by fever, by a sleeping-draught, or by a jailer who knows what he is doing, grows grey, then strange, then dangerous.",
+     "**The voice without ears.** Most can lay a thought in a mind nearby, as plain as a whisper and heard by no one else. The islands are not comfortable with it. A kalashtar who does it uninvited at a lord's table will not be asked back.",
      "**The Veil.** They feel a thin place the way a sailor feels a draft below decks. At the King Tide and the Still Days their dreams grow loud.",
-     "**The cold stone.** Krysta does nothing across the Veil, and a kalashtar finds it quiet and cold. On the nights they want to rest, some sleep with a stone in their hand, because it dulls the dreams."
+     "**The cold stone.** Krysta does nothing across the Veil, and to a kalashtar it feels quiet and cold. It also dulls the dreams, so on the nights they want to rest, some sleep with a stone in their hand."
     ]
    },
    {
     "title": "On the far shore",
     "paragraphs": [
-     "Kalashtar do not agree on what they dream. Some dream a court and its endless feast, some a forest that knows their name, some a sea that runs uphill. They say they meet one another there, and know one another on waking, and more than one kalashtar has married someone met first on the far shore.",
-     "The far shore is not the Faewild, whatever the old books say. Dreamers call it **the Roam**: open country behind sleep, with no lord and no fence, crossed by roads that run to everywhere a mind has ever been. It has the four seasons of the Courts, each in its own country, and a dreamer opens in one of them. The fae step into the Roam as easily as off a porch, and most of the folk a dreamer meets out there are fae a long way from home. No Court's law holds. There are way-houses, road-agents, staked claims, and whatever law the nearest person can enforce.",
-     "The fae notice their dreamers. A bargain struck in a dream is kept in the waking world, so every kalashtar learns the fae's rules early: never a true name, never a thank-you, every bargain counted three times. They have more reason than anyone."
+     "What waits there is open country: sky, weather, and roads that run to everywhere a mind has ever been. The old books called it part of the Faewild, and the old books were wrong. Dreamers call it **the Roam**. It has no lord and no fence, only way-houses, road-agents, staked claims, and whatever law the nearest person can enforce.",
+     "It has the four seasons of the Courts, each in its own country, and a dreamer opens in one of them. After that they agree on very little. One will tell you about a court and a feast that has not ended yet, another about a forest that knew her name, another about a sea that runs uphill. Press them and they shrug. It is a big country.",
+     "Every road in it reaches **Halfwake** sooner or later, the town under the Dome, where dreamers meet. A net-mender in Greyhaven and a harbor pilot in Southhaven can know each other for twenty years, night after night, and never once stand in the same room. More than one kalashtar has married someone met first on the far shore. They say the odd part is finding out how tall they are."
+    ]
+   },
+   {
+    "title": "What follows them home",
+    "paragraphs": [
+     "Almost any wound taken out there is gone by morning. A promise is not. A bargain struck in a dream is kept in the waking world, and most of the folk on those roads are fae a long way from home, with long memories and beautiful manners. So every kalashtar learns the rules early: never a true name, never a thank-you, every bargain counted three times.",
+     "Then there are the **Lulls**, the dream-eaters, who hunt the roads outside the Dome. The dream goes quiet first. Every kalashtar carries a waking-word against them, taught by another dreamer, that throws them out of sleep. The ones who are too slow wake up whole, in their own beds, and never sleep again.",
+     "Ask a kalashtar for their waking-word and they will talk about the weather. Ask who taught it to them, and you may be there all evening."
+    ]
+   },
+   {
+    "title": "A dreamer in the house",
+    "paragraphs": [
+     "Most families take it badly for a week, and then it is simply how things are. The bread is cut. Someone gets used to a small green light moving around the kitchen long before dawn.",
+     "Some hope it will pass, and ask every priest in port until they find one who says so. Others find a use for it. A captain will pay to have a dreamer asleep aboard. A merchant will pay to have a word laid in the right ear across a crowded room, and does not always ask how old the dreamer is.",
+     "And some never say anything at all. They move the child's bed away from the window, and leave a chip of Krysta on the pillow every night, and call it a lucky stone."
     ]
    },
    {
@@ -50131,34 +50149,51 @@
     "paragraphs": [],
     "list": [
      "**Faith.** Most keep the faith they were raised in, and add **Skaia, the Dreaming Sky**, whose dream-readers in Greyhaven have counseled dreamers for as long as there have been dreamers. Above every other power they fear **Naxithe the Dream-Eater**, who rots the dreams Skaia keeps.",
-     "**The Concord.** A new kalashtar is blessed at a door in the name of **Varneth**, the Threshold Warden who watches the line, and his priests keep a roll of the dreamers in every Council port, by custom and not by law.",
-     "**The Registry.** The Arcane Registry has argued for forty years whether a dream is a working. It registers no kalashtar for dreaming, and registers every kalashtar who casts.",
-     "**Sailors** are split. Some say a kalashtar aboard dreams the wreck before it happens, and so the ship never meets it. Others will not sail with one at all.",
-     "**The south** knows them best, because the south has the most thin places. The chant-keepers say a kalashtar *sleeps with the door open*."
+     "**The Concord.** A new kalashtar is blessed at a door in the name of **Varneth**, the Threshold Warden who watches the line. His priests keep a roll of the dreamers in every Council port, by custom and not by law. Nobody has ever explained to the dreamers what the roll is for.",
+     "**The Registry.** The Arcane Registry has argued for forty years whether a dream is a working. While it argues, it registers no kalashtar for dreaming, and every kalashtar who casts.",
+     "**Sailors** are split. Some say a kalashtar aboard dreams the wreck before it happens, and so the ship never meets it. Others will not sail with one at all, and give the same reason.",
+     "**The south** knows them best, because the south has the most thin places. The chant-keepers say a kalashtar *sleeps with the door open*. They mean it as a warning, and they say it fondly."
     ]
    },
    {
     "title": "Names, dress, and family",
     "paragraphs": [
      "Kalashtar keep their human names, their human families, and their human lives; a Faust who begins to dream is still a Faust. Many are also given a name on the far shore. They give it only to other kalashtar, because a name given on the far shore is a true name.",
-     "Many wear something of their season: a green thread, a gold ring, a red scarf, a white stone. Smoked lenses at night hide the light in their eyes, and are the surest sign that someone has something to hide."
+     "Many wear something of their season: a green thread, a gold ring, a red scarf, a white stone. It is how one dreamer finds another in a full tavern without saying a word aloud. Smoked lenses at night hide the light in their eyes, and are the surest sign that someone has something to hide."
+    ]
+   },
+   {
+    "title": "The four seasons",
+    "paragraphs": [
+     "Dreamers will tell you they can guess a stranger's season before they see the eyes. Dreamers will tell you a good many things, but about this they are usually right."
+    ],
+    "list": [
+     "**First Bloom, green.** Wet grass, and a morning that has only just thought of being warm. Its dreamers laugh easily, forgive quickly, and begin more things than they finish.",
+     "**Burning Crown, gold.** A noon in no hurry to end, with banners in it. Its dreamers wake thirsty, keep their word, and are very bad at backing down.",
+     "**Red Harvest, red.** Long evenings, woodsmoke, and somebody at the crossroads with a set of scales. Its dreamers wake counting. They remember what you said, and the exact way you said it.",
+     "**Long Silence, white.** Snow, and no footprints but your own. Its dreamers come into a room so quietly that people go on talking."
     ]
    },
    {
     "title": "Playing a kalashtar",
     "paragraphs": [
-     "A kalashtar is a human with something more. Ask yourself:",
+     "A kalashtar is a human with something more. Ask yourself:"
+    ],
+    "list": [
      "What season is in your eyes, and has anyone in the Courts noticed it?",
+     "What is your waking-word, and who taught it to you?",
      "Have you made a promise in a dream that someone in the waking world is now holding you to?",
-     "Did your family hope the dreams would pass?",
+     "Did your family hope the dreams would pass? Do they still?",
      "Is there a dreamer you have met only on the far shore?",
+     "Halfwake takes no coin, only true things about yourself, told once and never again. Which one have you already sold?",
      "What do you see when you sleep beside a thin place?"
     ]
    },
    {
     "title": "What the season gives",
     "paragraphs": [
-     "Every kalashtar carries the same touch. The season they dream from adds its own small magic: one cantrip from the first night, a spell at level 3, and another at level 5."
+     "Every kalashtar carries the same touch. The season they dream from adds its own small magic: one cantrip from the first night, a spell at level 3, and another at level 5.",
+     "Choose Intelligence, Wisdom, or Charisma as your spellcasting ability for these spells when you make the character. You can cast the level 3 and level 5 spells once each without a spell slot, and you regain both when you finish a Long Rest. You can also cast them with any spell slots you have of the right level."
     ],
     "list": [
      "**Lit Eyes.** Darkvision to 60 feet.",
@@ -50209,18 +50244,6 @@
     }
    },
    {
-    "title": "Only humans",
-    "paragraphs": [
-     "Only humans become kalashtar. Other peoples can be carried into the Roam as guests, or fall into it at a thin place, but they do not open, and the dream does not come back for them."
-    ]
-   },
-   {
-    "title": "Halfwake and the Lulls",
-    "paragraphs": [
-     "Every road in the Roam reaches Halfwake, the town under the Dome, where dreamers meet. Outside the Dome there are Lulls, the dream-eaters. Every kalashtar carries a waking-word against them."
-    ]
-   },
-   {
     "title": "Rumors",
     "paragraphs": [
      "“There is a dreamer in Goldwind whose eyes have no color at all, and the other kalashtar cross the street when she passes.” (a priest of Varneth)",
@@ -50230,13 +50253,23 @@
     ]
    },
    {
-    "title": "At the table",
-    "paragraphs": [
-     "A child has opened, and the family wants a dream-reader from Greyhaven before the neighbors notice.",
-     "A kalashtar has made a bargain in a dream, and a stranger has come to collect it.",
-     "Someone is drugging kalashtar to keep them from dreaming, and two of them have already gone strange.",
-     "A ship's captain will pay for a kalashtar to sleep aboard through the Widow's Teeth.",
-     "Two kalashtar who met only on the far shore want to find each other in the waking world."
+    "title": "Adventure hooks",
+    "paragraphs": [],
+    "list": [
+     "A child has opened, and the family wants a dream-reader brought from Greyhaven before the neighbors notice. The neighbors have already noticed.",
+     "A kalashtar made a bargain in a dream, and a stranger with excellent manners has come to the door to collect it.",
+     "Someone is drugging kalashtar to keep them from dreaming. Two have already gone strange, and a third has stopped answering the door.",
+     "A ship's captain will pay for a kalashtar to sleep aboard through the Widow's Teeth. He will not say what happened to the last one.",
+     "Two kalashtar who met only on the far shore want to find each other in the waking world. One of them has been lying about where they live."
+    ]
+   },
+   {
+    "title": "Did you know?",
+    "paragraphs": [],
+    "list": [
+     "The Posting Wall at Halfwake is the fastest post in the islands. It can't carry anything a sleeper could not remember.",
+     "A pinch of Roam-salt across a threshold bars the doorway to dreams for a night.",
+     "Sailors who refuse to ship with a kalashtar will usually ship with a Grey, one of the dreamers a Lull has eaten. They say a Grey has nothing left to follow it aboard."
     ]
    },
    {
