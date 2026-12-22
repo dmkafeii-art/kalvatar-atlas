@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (22 Dec, P0 owner playtest; EN/ES tests passed, full CI pending):** a roleplay message with several small acts (goodbye, back to the table, speak to someone else) is a scene, not a refused sequence. Branch `flare/solo-spoken-sequence`.
+- **In review — Flare (22 Dec, Kafeii's request; EN/ES tests passed, full CI pending):** preventive pass: clothes mentioned in a scene never open a shop, private questions are always answered, fees agreed for later are remembered, a sip is roleplay. Branch `flare/solo-preventive`.
+
+- **Merged — Flare (22 Dec, P0 owner playtest, #195):** a roleplay message with several small acts (goodbye, back to the table, speak to someone else) is a scene, not a refused sequence. Branch `flare/solo-spoken-sequence`.
 
 - **In review — Flare (22 Dec, Kafeii's request; EN/ES synthetic tests passed; full CI pending):** inventory with places on the body, one-tap use, hold and wear, giving, selling to local traders, and healers. Branch `flare/solo-inventory-ux`.
 

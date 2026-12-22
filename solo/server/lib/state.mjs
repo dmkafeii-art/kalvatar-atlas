@@ -13,6 +13,7 @@ import { validateContacts } from './contacts.mjs';
 import { validateSocialContinuity } from './social-continuity.mjs';
 import { SERVICES } from './continuity.mjs';
 import { validateDeals } from './deals.mjs';
+import { validateDebts } from './debts.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
 
@@ -163,6 +164,7 @@ export function validateState(state, world) {
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateDeals(state,world,LIMITS,fail);
+  validateDebts(state,LIMITS,fail);
   validateContacts(state,world);
   validateSocialContinuity(state);
   validateObjectives(state);

@@ -51,7 +51,7 @@ export function validateNarration(obj, ctx) {
   const errors = [];
   if (!isObj(obj)) return { ok: false, value: null, errors: ['not an object'] };
   if (typeof obj.narration !== 'string' || !obj.narration.trim()) return { ok: false, value: null, errors: ['missing narration'] };
-  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath', 'speech', 'inventoryCorrection', 'newNpc'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
+  for (const k of Object.keys(obj)) if (!['narration', 'speaker', 'choices', 'proposals', 'summary', 'interlude', 'aftermath', 'speech', 'inventoryCorrection', 'newNpc', 'aside'].includes(k)) errors.push('unknown field ' + k.slice(0, 40));
   const value = { narration: cleanText(obj.narration, LIMITS.narration), speaker: null, choices: [], proposals: [], summary: '' };
   if (obj.narration.length > LIMITS.narration) errors.push('narration truncated');
   if (obj.newNpc != null) {

@@ -94,6 +94,21 @@ function systemRanges(text) {
   }
   return out.sort((a, b) => a[0] - b[0]);
 }
+// The GM's private answer to a note the player wrote beside their roleplay: a field of its own, or a labelled
+// "[GM: …]" inside the prose. Returned apart, without talk about records, so the scene stays clean.
+export const isQuestion = note => /[?¿]/u.test(String(note || '').replace(/(?:^|[\s,.])(?:sabes|verdad|no|ok|vale|you know|right|okay)\s*\?/giu, ' ')) || /^(?:pregunta\b|duda\b|question\b|(?:que|quien|quienes|donde|cuando|cuant[oa]s?|como|por que|cual) (?:hace|hacen|es|esta|estan|son|era|hay|se|puedo|podemos|paso|tengo|debo|cuesta|vale|significa|fue)\b|(?:puedo|podemos|debo|podria)\b|(?:what|who|where|when|why|how|which|is|are|do|does|did|can|could|should)\s)/u.test(fold(note));
+export function takeAside(proposal) {
+  if (!proposal || typeof proposal.narration !== 'string') return { proposal, aside: null };
+  const { aside: own, ...rest } = proposal, found = [];
+  const bare = s => String(s).replace(/^\s*[[(]?\s*(?:GM|DM|OOC)(?:\s+(?:aside|note|nota))?\s*[:.\-–—]\s*/iu, '').replace(/\s*[\])]\s*$/u, '');
+  const notes = [...rest.narration.matchAll(/\[[^\][]*\]|\([^()]*\)/gu)].filter(m => LABEL.test(fold(m[0]))).map(m => m[0]);
+  for (const n of [typeof own === 'string' ? own : '', ...notes]) {
+    const text = stripSystemTalk(bare(n)).text.trim();
+    if (text && !found.includes(text)) found.push(text);
+  }
+  return { proposal: rest, aside: found.join(' ').slice(0, 500) || null };
+}
+export const withAside = (narration, aside, lang) => aside ? narration + '\n\n[' + (lang === 'es' ? 'DM' : 'GM') + ': ' + aside.replace(/[[\]]/g, '') + ']' : narration;
 export const systemTalk = text => systemRanges(text).map(([a, b]) => String(text).slice(a, b)).join(' ');
 // Removes bookkeeping talk. keep[i] is the new index of the original quote i, or null when it was removed.
 export function stripSystemTalk(text) {
