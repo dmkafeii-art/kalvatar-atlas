@@ -1,11 +1,12 @@
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES } from './npc-names.mjs';
-import { SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
+import { isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealRates, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
+import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { brokerActions, applyBrokerStep, isBrokerChoice, KRYSTA_BROKER_ID } from './krysta-broker.mjs';
 import { SLOTS, equippedOf, setEquipped, slotOf, isOutfit, healingOf, healingEffects, categoryOf, resale, readPack, isPackChoice, PACK_KINDS } from './pack.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
@@ -495,7 +496,14 @@ export function createEngine({ world, scenarios = [] }) {
   // descriptive name the Price List does not have.
   const clothingWords=/\b(?:clothes|clothing|outfits?|attire|garments?|shirts?|trousers|pants|jerkins?|collars?|cuffs?|tailor|boots?|coat|suits?|dresses|ropa|conjuntos?|vestimenta|atuendos?|camisas?|pantalones?|jubones?|sastre|costurera|botas?|abrigos?|vestidos?|trajes?)\b/u;
   const shoppingWords=/\b(?:buy|purchase|shop|shopping|sell|seller|vendor|find|look for|looking for|where|show me|do you have|price|cost|pay|take|want|need|compr\w*|tienda|vend\w*|busc\w*|donde|muestrame|tienes|tienen|precio|cuesta|pagar|quiero|necesito|llevo)\b/u;
-  const clothingTopic=text=>clothingWords.test(folded(text))&&shoppingWords.test(folded(text));
+  // Somebody's own clothes, or taking them off, is a scene. A shopping word has to come before the garment, in
+  // the same breath: "I need something from you" and "her shirt" two lines apart are not a visit to a tailor.
+  const worn=/\b(?:(?:tu|tus|su|sus|mi|mis|your|his|her|their|my)\s+(?:\p{L}+\s+)?(?:clothes|clothing|outfits?|shirts?|trousers|pants|jerkins?|collars?|cuffs?|boots?|coat|suits?|dress(?:es)?|ropas?|camisas?|pantalones?|jubon(?:es)?|botas?|abrigos?|vestidos?|trajes?)|(?:quit|desabroch|desaboton|desnud|desvist|arranc|desgarr)\p{L}*|undress\p{L}*|unbutton\p{L}*|unlac\p{L}*|(?:take|takes|taking|slip|pull|peel) (?:it |them |off |\p{L}+ )*off)\b/u;
+  // "Algo que traje conmigo" is something brought, not a suit.
+  const clothingTopic=text=>folded(text).replace(/\b(que|lo|la|los|las|le|te|me|se|yo|no|ya|nos) traje\b/gu,'$1 ').split(/[*"“”«».!?¿¡…;\n]+/u).some(part=>{
+    const garment=part.match(clothingWords),ask=part.match(shoppingWords);
+    return garment&&ask&&!worn.test(part)&&(ask.index<garment.index||/\b(?:cost|price|cuesta|cuestan|precio|vend\w*|sell\w*|do you have|tienes|tienen)\b/u.test(part));
+  });
   const clothingOffers=offered=>offered.filter(a=>a.kind==='buy'&&a.item&&world.item(a.item)?.section.en==='Clothing');
   // Public interiors are save-local encounters anchored to real districts.
   // A shopkeeper is only present inside their own interior, even in the same district.
@@ -1413,8 +1421,16 @@ export function createEngine({ world, scenarios = [] }) {
       note:'If this person accepts, show it plainly and add {"type":"agreement","npc":id,"accepted":true} to proposals (a new person uses their newNpc id); if they decline or bargain, accepted:false. '+(a.pays?(a.affordable?'On acceptance exactly these Bits are paid, once, by the engine.':'The purse does not cover it: no coins change hands.'):'No coins change hands in this turn.')};
   }
   // Coins handed to a present person, outside shops, rent and passage.
+  const debtOffer=(state,d)=>({id:'debt:'+d.id,kind:'pay',npc:d.npc,minutes:2,price:d.bits,available:d.bits<=state.purse.bits,reason:d.bits<=state.purse.bits?null:'not_enough_bits',
+    label:{en:'Pay '+d.name.en+' what you owe ('+checkoutMoney(d.bits,'en')+')',es:'Págale a '+d.name.es+' lo que le debes ('+checkoutMoney(d.bits,'es')+')'},
+    outcome:{text:{en:'You hand '+d.name.en+' '+checkoutMoney(d.bits,'en')+'. The debt is settled.',es:'Le entregas '+checkoutMoney(d.bits,'es')+' a '+d.name.es+'. La deuda queda saldada.'},effects:[{type:'bits',delta:-d.bits,why:'payment'}]}});
   function paymentFor(state,ctx){
     const text=ctx.input.inCharacter,p=paymentIntent(text,{judge:notAnAct});
+    if(!p&&state.debts?.length&&!notAnAct(text)&&/\b(?:pay|settle|clear|pago|saldo|liquido|entrego|doy)\b[^.!?]{0,40}\b(?:i owe|my debt|the debt|lo que (?:le|te|les) debo|mi deuda|la deuda)\b/u.test(folded(text))){
+      const mine=state.debts.filter(d=>npcsHere(state).some(n=>n.id===d.npc)),d=mine.length===1?mine[0]:mine.find(x=>x.npc===(presentRecipient(state,ctx)||state.history.focus));
+      const offer=d&&debtOffer(state,d);
+      if(offer?.available)return offer;
+    }
     if(!p||state.history.purchaseOffer)return null;
     const here=npcsHere(state).filter(n=>n.met||n.status==='companion');
     const id=presentRecipient(state,ctx)||ctx.conversation.addressed?.id||(/\b(?:le|te|him|her|you)\b/u.test(folded(text))&&!ctx.conversation.calledName&&!ctx.conversation.absentAddressee?state.history.focus:null);
@@ -1706,6 +1722,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     for (const n of npcsHere(state)) {
       if(!n.met)add({id:'meet:'+n.id,kind:'talk',npc:n.id,label:{en:'Speak with '+(n.saveLocal?n.role.en:n.name.en),es:'Habla con '+(n.saveLocal?n.role.es:n.name.es)},minutes:2,outcome:{text:{en:n.name.en+' is '+n.role.en+' and is now known to you.',es:n.name.es+' es '+n.role.es+' y ahora le conoces.'},effects:[{type:'meet',npc:n.id},...(!n.saveLocal?[{type:'discover',ref:n.entry+'#/summary',kind:'atlas'}]:[])]}});
+      for(const d of state.debts||[])if(d.npc===n.id&&n.met)add(debtOffer(state,d));
       if (n.met || n.status === 'companion') add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 2, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
       if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 10, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
     }
@@ -1994,6 +2011,7 @@ export function createEngine({ world, scenarios = [] }) {
       lore,
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
       summary: state.history.summary,
+      ...(state.debts?.length?{debts:state.debts.map(d=>({to:textOf(d.name,lang),bits:d.bits,...(d.dueAt!=null?{daysLeft:Math.ceil((d.dueAt-state.time.elapsedMinutes)/1440)}:{})}))}:{}),
       confirmedOutcomes: recallOutcomes(state.history.outcomes,input.inCharacter,lang,loc.placeId,loc.siteId),
       action,
       allowed: { skills: Object.keys(SKILLS), dcs: [...DIFFICULTIES], maxDCBySkill:Object.fromEntries(Object.keys(SKILLS).map(skill=>[skill,DIFFICULTIES.filter(dc=>previewCheck(state,{skill,dc}).probability>0).at(-1)])), modes: [...MODES], stakes: [...STAKES], soft: [...SOFT_EFFECTS], conditions: DRAFT.conditions.filter(c => c !== 'wounded') },
@@ -2088,6 +2106,7 @@ export function createEngine({ world, scenarios = [] }) {
   function applyResolvedStep(before,next,selected,effects,minutes,turn,scenario,notes,{restoring=false,oocOnly=false,direction=false}={}){
     const priorOutfit=outfitState(next);
     applyEffects(next, effects, turn, scenario, notes);
+    if(selected?.kind==='pay')payDebts(next,selected.npc,-effects.filter(e=>e.type==='bits').reduce((n,e)=>n+e.delta,0));
     if(!restoring&&!oocOnly&&!direction){
       const priorQuote=next.history.purchaseOffer;
       if(selected?.sellQuote)next.history.sellOffer={turn,...selected.sellQuote};else delete next.history.sellOffer;
@@ -2594,8 +2613,8 @@ export function createEngine({ world, scenarios = [] }) {
         const outfitSequence=!ctx.input.outOfCharacter.length&&(!directMarket||directMarket.kind==='change'||directMarket.id==='look:market')?typedOutfitSequence(state,offered,ctx.input.inCharacter):null;
         const sequence=!ctx.input.outOfCharacter.length?routinePlan(state,ctx.input.inCharacter,turn,scenario):null;
         const consumptionText=ctx.input.inCharacter.replace(/^[*]+|[*.!]+$/gu,'').trim();
-        const consumptionIntent=!ctx.input.outOfCharacter.length&&!/["“”«»?¿]/u.test(consumptionText)&&routineFamily(consumptionText)==='consume'&&!unsafeRoutine(consumptionText);
-        const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'Nothing was consumed. Specify one owned food, drink or ration.',es:'No consumiste nada. Indica una comida, bebida o ración que poseas.'},effects:[]}}):null;
+        const consumptionIntent=!ctx.input.outOfCharacter.length&&!/["“”«»?¿]/u.test(consumptionText)&&routineFamily(consumptionText)==='consume'&&!unsafeRoutine(consumptionText)&&!/\b(?:sorb(?:o|os|ito)|trag(?:o|os|uito)|bocad(?:o|os|ito)|mordis(?:co|cos)|sips?|gulps?|swigs?|bites?|nibbles?|mouthfuls?)\b/u.test(folded(consumptionText));
+        const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'You look for it among your things and it is not there. Name something you carry, or order it where food is served.',es:'Lo buscas entre tus cosas y no está. Nombra algo que lleves encima o pídelo donde sirvan comida.'},effects:[]}}):null;
         const homeAction=!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null;
         const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
         const appraiserRequest=!ctx.input.outOfCharacter.length&&krystaInquiry(state.history,ctx.input.inCharacter)&&ctx.inquiryLead==='look:krysta-appraiser'?offered.find(a=>a.available&&a.id===ctx.inquiryLead):null;
@@ -3062,6 +3081,14 @@ export function createEngine({ world, scenarios = [] }) {
     const lastHeld=state.history.held?.turn===state.history.turns?state.history.held:null;
     const again=reason=>lastHeld?.reason===reason&&lastHeld.count%2===1;
     let held=null;
+    // The player asked the GM something beside their roleplay. The answer is theirs to read, outside the story:
+    // it is kept apart before the scene is cleaned, and a question is never dropped in silence.
+    let aside=null;
+    if(!oocOnly&&!direction&&ctx.input.outOfCharacter.length){
+      const asked=ctx.input.outOfCharacter.some(isQuestion),taken=takeAside(told.proposal);
+      told.proposal=taken.proposal;
+      aside=taken.aside||(asked?(lang==='es'?'Leí tu pregunta, pero no tengo una respuesta segura en medio de la escena. Envíamela sola, entre paréntesis, y te contesto sin que pase el tiempo.':'I read your question, but I have no sure answer in the middle of the scene. Send it on its own, in parentheses, and I will answer without any time passing.'):null);
+    }
     if(!oocOnly){
       const cleaned=cleanReply(told.proposal);
       if(cleaned.removed){
@@ -3158,7 +3185,7 @@ export function createEngine({ world, scenarios = [] }) {
         delete nv.value.newNpc;delete nv.value.interlude;delete nv.value.aftermath;
       }
     }
-    if(held)return heldTurn(state,{...held,count:lastHeld?.reason===held.reason?Math.min(99,lastHeld.count+1):1,turnedAway:Boolean(ctx.conversation.newAddressee)},{turn,lang,record,dice,direction});
+    if(held)return heldTurn(state,{...held,line:withAside(held.line,aside,lang),count:lastHeld?.reason===held.reason?Math.min(99,lastHeld.count+1):1,turnedAway:Boolean(ctx.conversation.newAddressee)},{turn,lang,record,dice,direction});
     if(nv.value.newNpc){
       const n=nv.value.newNpc, name={en:n.name,es:n.name},role=NAME_ROLES[n.role];
       next.npcs[n.id]={id:n.id,entry:null,saveLocal:true,name,role,placeId:next.location.placeId,siteId:next.location.siteId??null,status:'present',met:true,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
@@ -3168,6 +3195,15 @@ export function createEngine({ world, scenarios = [] }) {
     const terms=nv.value.proposals.filter(p=>p.type==='agreement');
     nv.value.proposals=nv.value.proposals.filter(p=>p.type!=='agreement');
     const kept=!oocOnly&&!restoring&&!directedUnavailableText&&!blockedCheck&&!goalMessage&&next.status==='active'?keepScene(state,next,{nv,narrateCtx,ctx,agreement:misvoiced?null:agreement,terms:misvoiced?[]:terms,turn,scenario,notes,rejected:record.rejected,direction}):null;
+    // A fee accepted now and paid later is a promise the engine remembers.
+    if(!oocOnly&&!restoring&&!direction&&!misvoiced&&!agreement&&!selected?.price&&action.type==='free'&&!['question','inquiry','negation','hypothetical'].includes(notAnAct(ctx.input.inCharacter))){
+      const later=readDeferred(nv.value.narration),who=later&&next.npcs[nv.value.speaker];
+      const debt=who&&!who.shopKind&&npcsHere(next).some(n=>n.id===who.id)?addDebt(next,who,later,turn):null;
+      if(debt){
+        const notice=lang==='es'?'Queda pendiente: '+checkoutMoney(debt.bits,'es')+' para '+textOf(debt.name,'es')+(later.days?', en un plazo de '+later.days+(later.days===1?' día.':' días.'):'.'):'Still to pay: '+checkoutMoney(debt.bits,'en')+' to '+textOf(debt.name,'en')+(later.days?', within '+later.days+(later.days===1?' day.':' days.'):'.');
+        nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
+      }
+    }
     if(kept&&!direction)for(const id of kept.seen)if(!state.npcs[id]?.met||state.npcs[id].status!==next.npcs[id].status)objectiveMet(next,next.npcs[id],turn);
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
@@ -3268,7 +3304,7 @@ export function createEngine({ world, scenarios = [] }) {
     const response = {
       turn,
       language: lang,
-      narration: nv.value.narration,
+      narration: withAside(nv.value.narration,aside,lang),
       ...(oocOnly&&nv.value.inventoryCorrection?{inventoryCorrection:nv.value.inventoryCorrection}:{}),
       ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,

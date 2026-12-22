@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: preventive pass over the solo engine (`flare/solo-preventive`)
+
+- Method: a long set of real play messages was replayed offline against the engine, and every one it took for an order was reviewed. Nothing from that journal is committed; the tests use invented lines.
+- **Clothes:** any "want", "need" or "why" near a shirt opened the tailor's list, even in private scenes. A shopping word must now come before the garment in the same sentence, and somebody's own clothes never count.
+- **Private questions beside roleplay:** the GM was told to answer in an aside, and the immersion filter then deleted it. The answer now travels apart (`aside`), shows as `[GM: …]` / `[DM: …]`, and never enters memory. A question is never dropped in silence.
+- **Fees agreed for later:** new `debts.mjs`. One clear amount accepted now and payable later is saved, shown to the GM and offered as a payment to that person. The Krysta broker does not deduct it: the player pays it.
+- **A sip or a bite** in passing is roleplay, not a failed consumption.
+- `solo/tests/server-roleplay-safety-check.mjs`, EN/ES, on the street, at the inn and in a private room.
+- Saves: one optional field, `debts`. No migration; the previous engine ignores it. Fees agreed before this change are not recovered; pay them in words. No model, budget or canon change.
+
 ## 22 Dec — Flare: several small acts in one roleplay message (`flare/solo-spoken-sequence`)
 
 - Cause: `routinePlan` read "I say goodbye to one person and go back to the table with another" as a list of orders. A goodbye to a hired companion had no matching offer and "the table" is not a district, so the whole turn was refused with a program message.
@@ -7,7 +17,7 @@
 - New `isStaging` (furniture of the room is not travel) and `resolveRejoined` (the conversation passes to the person returned to). A goodbye in passing does not end a guide's work; said on its own, it still does.
 - Refused plans are now told in the story, with no step numbers or program words.
 - `solo/tests/server-scene-sequence-check.mjs`, EN/ES. No migration, model, budget, interface or canon change.
-- Open: a fee agreed for later (an appraiser paid out of a sale) is never recorded or deducted; "I take a sip" with no owned drink is still answered as a failed consumption.
+- Its two open points are closed in `flare/solo-preventive`.
 
 ## 22 Dec — Flare: inventory in the solo RPG (`flare/solo-inventory-ux`)
 
