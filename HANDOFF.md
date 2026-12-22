@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-21, Flare: kalashtar traits in their entry
+
+- At Kafeii's request, `kalashtar` has a new section, **What the season gives / Lo que da la estación**, after Playing a kalashtar: the shared traits and the four-season table, taken from `adventurers.json`. If those traits change, change both.
+- A **Game traits / Rasgos de juego** button at the top of the entry opens `#adventurers/traits/kalashtar`. Add a people's id to `traitEntries` in `app.js` to give it the same button.
+- Spanish traits table: "Primera Floración" is now "Primera Flor", as in the entries.
+- Open: the traits say "See Species spells", but the site has no such rule (casting ability, uses per rest). Waiting on Kafeii.
+- Versions: `entries.json` v170, `pack2` 173 / v181, `app.js` v312, `adventurers.json` v36 / js v64, expedition data v33 / js v35. Checks pass except `campaign-migration-check` on local Node 22 (it fails the same way without this change; CI uses Node 24). Chromium at 1280x800 and 390x844, EN and ES.
+
 ## 2026-12-21, Nova: Araye Moss official Fae portrait
 
 - Owner approved the final illustration: Araye appears about fourteen (actual age unspecified), with dark star-like skin, platinum-white hair, a distant fae demeanor, and cross-legged levitation while his shadow tells the tale independently. Replaced the incompatible human depiction with the approved vertical portrait. Old artwork is unlisted, not deleted or reassigned.

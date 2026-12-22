@@ -51292,6 +51292,59 @@
     ]
    },
    {
+    "title": "Lo que da la estación",
+    "paragraphs": [
+     "Todos los kalashtar llevan el mismo toque. La estación que sueñan le suma su propia magia pequeña: un truco desde la primera noche, un conjuro en el nivel 3 y otro en el nivel 5."
+    ],
+    "list": [
+     "**Ojos Encendidos.** Visión en la Oscuridad hasta 60 pies.",
+     "**La Voz sin Oídos.** Habla de mente a mente con cualquier criatura a la vista, a 30 pies o menos, que entienda algún idioma; 60 pies desde el nivel 5.",
+     "**Guarda del Soñador.** Resistencia al daño Psíquico, y Ventaja en las salvaciones contra el estado Hechizado.",
+     "**Sueño Corto.** Un Descanso Largo en 4 horas, todas dormido.",
+     "**La Corriente.** Un lugar delgado a 300 pies o menos se hace sentir, y también el camino hacia él."
+    ],
+    "table": {
+     "caption": "Las cuatro estaciones de un kalashtar",
+     "headers": [
+      "Estación",
+      "Ojos",
+      "Nivel 1",
+      "Nivel 3",
+      "Nivel 5"
+     ],
+     "rows": [
+      [
+       "Primera Flor (Primavera)",
+       "Verdes",
+       "*Druidismo*",
+       "*Hechizar persona*",
+       "*Calmar emociones*"
+      ],
+      [
+       "Corona Ardiente (Verano)",
+       "Dorados",
+       "*Luz*",
+       "*Heroísmo*",
+       "*Zona de verdad*"
+      ],
+      [
+       "Cosecha Roja (Otoño)",
+       "Rojos",
+       "*Burla cruel*",
+       "*Susurros disonantes*",
+       "*Detectar pensamientos*"
+      ],
+      [
+       "Largo Silencio (Invierno)",
+       "Blancos",
+       "*Ilusión menor*",
+       "*Imagen silenciosa*",
+       "*Invisibilidad*"
+      ]
+     ]
+    }
+   },
+   {
     "title": "Solo humanos",
     "paragraphs": [
      "Solo los humanos se vuelven kalashtar. A otros pueblos se los puede llevar a la Errancia como invitados, o pueden caer en ella en un lugar delgado, pero no se abren, y el sueño no vuelve por ellos."

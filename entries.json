@@ -50156,6 +50156,59 @@
     ]
    },
    {
+    "title": "What the season gives",
+    "paragraphs": [
+     "Every kalashtar carries the same touch. The season they dream from adds its own small magic: one cantrip from the first night, a spell at level 3, and another at level 5."
+    ],
+    "list": [
+     "**Lit Eyes.** Darkvision to 60 feet.",
+     "**The Voice Without Ears.** Mind-to-mind speech with any creature in sight within 30 feet that understands a language; 60 feet from level 5.",
+     "**Dreamer's Guard.** Resistance to Psychic damage, and Advantage on saves against being Charmed.",
+     "**Short Sleep.** A Long Rest in 4 hours, all of them asleep.",
+     "**The Draft.** A thin place within 300 feet makes itself known, and so does the way to it."
+    ],
+    "table": {
+     "caption": "The four seasons of a kalashtar",
+     "headers": [
+      "Season",
+      "Eyes",
+      "Level 1",
+      "Level 3",
+      "Level 5"
+     ],
+     "rows": [
+      [
+       "First Bloom (Spring)",
+       "Green",
+       "*Druidcraft*",
+       "*Charm Person*",
+       "*Calm Emotions*"
+      ],
+      [
+       "Burning Crown (Summer)",
+       "Gold",
+       "*Light*",
+       "*Heroism*",
+       "*Zone of Truth*"
+      ],
+      [
+       "Red Harvest (Autumn)",
+       "Red",
+       "*Vicious Mockery*",
+       "*Dissonant Whispers*",
+       "*Detect Thoughts*"
+      ],
+      [
+       "Long Silence (Winter)",
+       "White",
+       "*Minor Illusion*",
+       "*Silent Image*",
+       "*Invisibility*"
+      ]
+     ]
+    }
+   },
+   {
     "title": "Only humans",
     "paragraphs": [
      "Only humans become kalashtar. Other peoples can be carried into the Roam as guests, or fall into it at a thin place, but they do not open, and the dream does not come back for them."
