@@ -8,6 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
+import { spokenExit } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { takesTime } from './scene-time.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
@@ -1672,7 +1673,22 @@ export function createEngine({ world, scenarios = [] }) {
     for(const a of suggest(ordinary,5))add(a,5-reserved);
     for(const a of social.filter(a=>a.check.skill==='persuasion'||a.check.skill==='deception'))add(a,5);
     for(const a of [...social,...ordinary])add(a,5);
+    // Indoors the way out is always in sight.
+    const door=ordinary.find(a=>['shop:leave','lodging:leave'].includes(a.id)||a.id.startsWith('home:leave:'));
+    if(door&&!out.includes(door)&&!out.some(a=>a.id===door.id))out.length<5?out.push(door):out.splice(4,1,door);
     return out;
+  }
+
+  // The way out a roleplay line takes, from the shop, the inn or a rented room.
+  function exitOffer(state,offered,text){
+    const where=spokenExit(text);if(!where)return null;
+    const get=id=>offered.find(a=>a.available&&a.id===id);
+    if(where==='street'){
+      const door=get('shop:leave');if(door)return door;
+      const room=get('lodging:leave');
+      return room?{...room,toStreet:true,outcome:{text:{en:'You leave the private room and the inn, out to the street; the reservation remains yours.',es:'Sales del cuarto y de la posada, a la calle; conservas la reserva.'},effects:[]}}:null;
+    }
+    return get('lodging:leave')||null;
   }
 
   // Every action the engine will accept this turn, with its mechanics already decided.
@@ -2270,7 +2286,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
       if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:null,invitedId:null,...(activeInn(before)?{innId:activeInn(before).id}:{})};
       const r=activeRoom(next);
-      if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;const keeper=r.innId&&next.npcs[r.innId];if(keeper?.shopKind==='inn'&&keeper.placeId===next.location.placeId&&(keeper.siteId??null)===(next.location.siteId??null)){keeper.status='present';next.history.publicInn=keeper.id;}}
+      if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;const keeper=!selected.toStreet&&r.innId&&next.npcs[r.innId];if(keeper?.shopKind==='inn'&&keeper.placeId===next.location.placeId&&(keeper.siteId??null)===(next.location.siteId??null)){keeper.status='present';next.history.publicInn=keeper.id;}}
       else if(r&&selected?.id.startsWith('lodging:return')){
         r.inside=true;r.guestId=selected.npc||null;r.invitedId=null;
         if(r.guestId)placeNpc(next,r.guestId,r.placeId,r.siteId);
@@ -2662,6 +2678,12 @@ export function createEngine({ world, scenarios = [] }) {
       action={type:'direction',text:casting.note};
     }
     delete state.history.castOffer;
+    // "(we leave the inn for a walk)": a private note that plainly leaves is the act itself. Telling the player to
+    // look for a button left them locked in.
+    if(!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
+      const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
+      if(note&&note.length<=480&&exitOffer(state,affordances(state,catalog),note))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
+    }
     const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
     const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;
     const requestedSpeaker=!resume&&state.status==='active'&&directorNote?requestedNpcSpeaker(directorNote):null;
@@ -2982,6 +3004,11 @@ export function createEngine({ world, scenarios = [] }) {
         selected=null;narratorCheck=null;
         record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'information-seeking'};
       }
+    }
+    // Walking out in the middle of a scene ("*I take her hand and we leave the inn* lead the way") really leaves.
+    if(!resume&&action.type==='free'&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&!narratorCheck&&(!agreement||agreement.level==='request'&&!agreement.bits)&&!payment&&(!selected||['talk','look'].includes(selected.kind)&&!selected.dealStage&&!selected.shopVerb&&!selected.price)){
+      const door=exitOffer(state,offered,ctx.input.inCharacter);
+      if(door){selected=door;record.interpretation={affordance:door.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-exit'};}
     }
     // Never stage or resolve a mathematically impossible check. Do not quietly reduce the DC:
     // the character can try another approach or obtain real preparation, rather than auto-succeed.
