@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: food ordered in talk is served and charged (`flare/solo-table-orders`)
+
+- Cause: the server took the order in prose, but an improvised dish matches no market row, so nothing reached the engine. The food never came and was never charged.
+- New `table-orders.mjs`: at an inn, "do you have roast?", "bring us two", "only one slice", "bring what we ordered" and "cancel the order" keep a real order. It comes by itself two turns later (pudding last) or when asked for, and each course is paid when it arrives. Leaving first costs nothing.
+- **Prices are published rows, for Kafeii to confirm:** roast or dinner as "A good dinner with wine" (10 Bits), other dishes as the common-table meal (3), soup as chowder (2), wine and other drinks as black ale (2), ale, tea, bread and pudding 1.
+- The narrator is told when food is on the way, arriving, or served and paid.
+- One optional save field, `table`. No migration, interface, model, budget or canon change. Orders made before this change are not recovered.
+- `solo/tests/server-table-orders-check.mjs`, EN/ES.
+
 ## 22 Dec — Flare: four waiting branches and player reports (`flare/solo-consolidated`)
 
 - Brings #109 (everyday phrases decided locally), #108 (narration review, marks only) and #183 (clothes and boots by quality, with #181 inside) onto the current engine, tested together. They conflicted with each other and with Nova's shop, payments and inventory, which stay as they were.

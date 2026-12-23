@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (22 Dec, Kafeii's request; EN/ES and Chromium passed, full CI pending):** #108, #109, #181 and #183 joined on the current engine, and a "This went wrong" button that sends one turn to the owner. Branch `flare/solo-consolidated`.
+- **In review — Flare (22 Dec, owner playtest; EN/ES tests passed, full CI pending):** food ordered in talk at an inn is kept, served and charged at published prices. Branch `flare/solo-table-orders`.
+
+- **Merged — Flare (22 Dec, #197):** #108, #109, #181 and #183 joined on the current engine, and a "This went wrong" button that sends one turn to the owner. Branch `flare/solo-consolidated`.
 
 - **Merged — Flare (22 Dec, #196):** preventive pass: clothes mentioned in a scene never open a shop, private questions are always answered, fees agreed for later are remembered, a sip is roleplay. Branch `flare/solo-preventive`.
 
