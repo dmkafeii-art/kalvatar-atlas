@@ -14,6 +14,7 @@ import { validateSocialContinuity } from './social-continuity.mjs';
 import { SERVICES } from './continuity.mjs';
 import { validateDeals } from './deals.mjs';
 import { validateDebts } from './debts.mjs';
+import { validateTable } from './table-orders.mjs';
 
 export const STATE_SCHEMA_VERSION = 1;
 
@@ -165,6 +166,7 @@ export function validateState(state, world) {
   }
   validateDeals(state,world,LIMITS,fail);
   validateDebts(state,LIMITS,fail);
+  validateTable(state,world,LIMITS,fail);
   validateContacts(state,world);
   validateSocialContinuity(state);
   validateObjectives(state);

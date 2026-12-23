@@ -1,0 +1,55 @@
+// Food ordered in talk at an inn is kept, brought and charged by the engine. Synthetic people and prose only.
+import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { diceRoller } from '../server/lib/rng.mjs';
+import { epochAt } from '../server/lib/calendar.mjs';
+import { validateState } from '../server/lib/state.mjs';
+import { buildPrompt } from '../server/lib/narrator/prompt.mjs';
+import { readTable } from '../server/lib/table-orders.mjs';
+const E = engine(), counter = makeCounter(), ok = counter.assert, NELL = 'local:nell', t = (l, en, es) => l === 'es' ? es : en;
+let seen = null, reply = null;
+const narrator = { id: 'script', live: false, async interpret() { return { proposal: { affordance: null, intent: 'x', check: null }, usage: {} }; },
+  async narrate(ctx) { seen = ctx; return { proposal: { narration: 'The evening goes on.', speaker: null, choices: [], proposals: [], summary: 'x', ...reply }, usage: {} }; } };
+const play = (state, a) => E.playTurn({ state: structuredClone(state), action: typeof a === 'string' ? { type: 'free', text: a } : a, narrator, dice: diceRoller([10]) });
+
+for (const lang of ['en', 'es']) {
+  const base = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T22:00:00Z')) }), n = base.npcs[NELL];
+  n.met = true; base.location = { placeId: n.placeId, siteId: n.siteId }; base.purse.bits = 500;
+  const inn = (await play(base, { type: 'choice', choiceId: 'shop:inn' })).state; inn.history.focus = NELL;
+  const steps = async (state, lines) => { let r; for (const x of lines) { r = await play(state, x); state = r.state; validateState(state, E.world); } return r; };
+
+  // Ask, order "two" of what was asked, chat, and the food comes by itself; the pudding last.
+  let r = await steps(inn, [t(lang, '*to the waitress* "Do you have roast? And potatoes?"', '*a la moza* "¿tienes asado? ¿y papas?"')]);
+  ok(r.state.purse.bits === 500 && !r.state.table.items.length, lang + ' asking what there is orders nothing');
+  r = await steps(r.state, [t(lang, '"Bring us two, and bring me a dessert with honey."', '"tráenos dos. Y resérvame algún postre con miel"')]);
+  ok(r.state.table.items.length === 2 && r.state.table.items[0].qty === 2 && r.state.purse.bits === 500, lang + ' the order is kept and not charged yet');
+  ok(/2 × /.test(r.response.narration) && seen.resolution.table.event === 'ordered', lang + ' dishes and price are shown');
+  r = await steps(r.state, [t(lang, '"You look lovely tonight."', '"Te ves hermosa esta noche."'), t(lang, '"I mean it."', '"Lo digo en serio."')]);
+  ok(r.state.purse.bits === 480 && r.state.table.served.length === 1, lang + ' the roast comes in the middle of the talk and is paid then');
+  ok(/arrives NOW/.test(buildPrompt('narrate', seen).turn) && r.response.delta.bits === -20, lang + ' the narrator is told to show it');
+  r = await steps(r.state, ['"Mmm."', '"Ha."', '"Mmm."']);
+  ok(r.state.purse.bits === 479 && !r.state.table.items.length && r.state.table.served.length === 2, lang + ' then the pudding');
+  const after = await steps(r.state, ['"Mmm."', '"Ha."', '"Mmm."', '"Ha."']);
+  ok(after.state.purse.bits === 479 && /servedAndPaid/.test(buildPrompt('narrate', seen).turn), lang + ' nothing is charged twice, and the DM knows it was served');
+  ok(after.state.history.outcomes.some(o => /You pay/.test(o.text.en)), lang + ' the payment is on record');
+
+  const order = t(lang, '"Bring us two beers and a stew."', '"Tráenos dos cervezas y un estofado."');
+  const typed = (await play(inn, order)).state;
+  ok(typed.table.items.length === 2 && typed.table.items.find(d => d.kind === 'ale').qty === 2, lang + ' several things in one line');
+  ok((await play(typed, t(lang, '"Bring us our order, please."', '"Tráenos el pedido, por favor."'))).state.purse.bits === 495, lang + ' asked for, it comes at once');
+  r = await play(typed, t(lang, '"Cancel the order."', '"Cancela el pedido."')); ok(!r.state.table.items.length && r.state.purse.bits === 500, lang + ' cancelled for free');
+  r = await play(typed, { type: 'choice', choiceId: E.affordances(typed).find(a => a.shopVerb === 'leave').id }); ok(!r.state.table && r.state.purse.bits === 500, lang + ' leaving first costs nothing');
+  r = await play(typed, t(lang, '(is the food paid?)', '(¿ya está pagada la comida?)')); ok(r.state.table.items.length === 2 && r.state.purse.bits === 500, lang + ' a private question neither serves nor charges');
+  const poor = structuredClone(inn); poor.purse.bits = 1; r = await play(poor, order); ok(!r.state.table?.items?.length && r.state.purse.bits === 1, lang + ' no order beyond the purse');
+  r = await play(inn, t(lang, '"Bring us what we ordered."', '"Trae lo que pedimos."')); ok(!r.state.table?.items?.length && seen.resolution.table.event === 'none', lang + ' with nothing on record the server asks, never pretends');
+  ok(!(await play(base, order)).state.table, lang + ' only where there is a table');
+
+  reply = { narration: '...', speaker: null };
+  for (const x of t(lang, ['"I want that in my mouth too."', '"Your sweet lips are my dessert."', '"I want to have dinner with you tomorrow."', '"Do not bring us beer."', '"We had a roast yesterday."'],
+    ['"yo también quiero eso en mi boca"', '"mi postre serán tus dulces labios"', '"quiero una cena contigo mañana"', '"no nos traigas cerveza"', '"ponme los pies encima"', '"ayer comimos asado"', '"trae esos dulces labios"'])) {
+    const q = await play(inn, x); ok(!q.state.table?.items?.length && q.state.purse.bits === 500, lang + ' not an order: ' + x);
+  }
+  reply = null;
+}
+const open = [{ kind: 'good', name: 'asado', qty: 2, price: 10 }];
+ok(readTable('"una sola rebanada está bien"', { open }).qty === 1 && !readTable('"solo cinco? y yo pensando"', { open }), 'a number is corrected only when it is about the food');
+console.log(counter.count + ' table order assertions passed');

@@ -8,6 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
+import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
 import { brokerActions, applyBrokerStep, isBrokerChoice, KRYSTA_BROKER_ID } from './krysta-broker.mjs';
 import { SLOTS, equippedOf, setEquipped, slotOf, isOutfit, healingOf, healingEffects, categoryOf, resale, readPack, isPackChoice, PACK_KINDS } from './pack.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
@@ -1511,6 +1512,17 @@ export function createEngine({ world, scenarios = [] }) {
   const debtOffer=(state,d)=>({id:'debt:'+d.id,kind:'pay',npc:d.npc,minutes:2,price:d.bits,available:d.bits<=state.purse.bits,reason:d.bits<=state.purse.bits?null:'not_enough_bits',
     label:{en:'Pay '+d.name.en+' what you owe ('+checkoutMoney(d.bits,'en')+')',es:'Págale a '+d.name.es+' lo que le debes ('+checkoutMoney(d.bits,'es')+')'},
     outcome:{text:{en:'You hand '+d.name.en+' '+checkoutMoney(d.bits,'en')+'. The debt is settled.',es:'Le entregas '+checkoutMoney(d.bits,'es')+' a '+d.name.es+'. La deuda queda saldada.'},effects:[{type:'bits',delta:-d.bits,why:'payment'}]}});
+  const tableText=(c,lang)=>{const what=tableNames(c.items),cost=checkoutMoney(tableTotal(c.items),lang),es=lang==='es';
+    return {ordered:es?'Pedido: '+what+'. Son '+cost+'; se paga cuando llegue a la mesa.':'Ordered: '+what+'. That is '+cost+', paid when it reaches the table.',
+      served:es?'Llega a la mesa: '+what+'. Pagas '+cost+'.':'Brought to the table: '+what+'. You pay '+cost+'.',
+      cancelled:es?'Pedido cancelado. No se cobra nada.':'Order cancelled. Nothing is charged.',
+      left:es?'Te vas antes de que llegue el resto del pedido. No se cobra.':'You leave before the rest of the order comes. It is not charged.',
+      short:es?'No te alcanza para '+what+' ('+cost+'). No se cobra nada.':'You cannot afford '+what+' ('+cost+'). Nothing is charged.'}[c.event];};
+  const tableNote=c=>({event:c.event,...(c.items.length?{dishes:tableNames(c.items)}:{}),note:{
+    ordered:'The order is taken. Food is NOT served yet. The price is shown apart; do not state or change it.',
+    served:'This food arrives NOW and is already paid. Show it being served in a sentence or two, then go on with the scene. Do not say it is late, pending or unpaid.',
+    cancelled:'The order is cancelled.',left:'They left before the food came.',short:'They cannot afford it; the server says so kindly.',
+    none:'Nothing is on order. The server asks what to bring; do not claim anything was ordered, served or paid.'}[c.event]});
   function paymentFor(state,ctx){
     const text=ctx.input.inCharacter,p=paymentIntent(text,{judge:notAnAct});
     if(!p&&state.debts?.length&&!notAnAct(text)&&/\b(?:pay|settle|clear|pago|saldo|liquido|entrego|doy)\b[^.!?]{0,40}\b(?:i owe|my debt|the debt|lo que (?:le|te|les) debo|mi deuda|la deuda)\b/u.test(folded(text))){
@@ -2109,6 +2121,7 @@ export function createEngine({ world, scenarios = [] }) {
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
       summary: state.history.summary,
       ...(state.debts?.length?{debts:state.debts.map(d=>({to:textOf(d.name,lang),bits:d.bits,...(d.dueAt!=null?{daysLeft:Math.ceil((d.dueAt-state.time.elapsedMinutes)/1440)}:{})}))}:{}),
+      ...(state.table&&(state.table.items.length||state.table.served.length)?{table:{...(state.table.items.length?{onTheWay:tableNames(state.table.items)}:{}),...(state.table.served.length?{servedAndPaid:tableNames(state.table.served)}:{})}}:{}),
       confirmedOutcomes: recallOutcomes(state.history.outcomes,input.inCharacter,lang,loc.placeId,loc.siteId),
       action,
       allowed: { skills: Object.keys(SKILLS), dcs: [...DIFFICULTIES], maxDCBySkill:Object.fromEntries(Object.keys(SKILLS).map(skill=>[skill,DIFFICULTIES.filter(dc=>previewCheck(state,{skill,dc}).probability>0).at(-1)])), modes: [...MODES], stakes: [...STAKES], soft: [...SOFT_EFFECTS], conditions: DRAFT.conditions.filter(c => c !== 'wounded') },
@@ -3062,6 +3075,11 @@ export function createEngine({ world, scenarios = [] }) {
     }
     syncLiving(world,next,clockOf(next));
     const routineNotes=restoring||oocOnly?[]:routineTransitions(state,next,selected,lang);
+    // Food ordered in talk: the engine keeps the order, brings it and charges it at the published price.
+    const tableTalk=!selected||['talk','social','wait'].includes(selected.kind)||selected.kind==='look'&&!selected.marketResult&&!selected.dealStage;
+    if(restoring)delete next.table;
+    const tableChange=restoring||oocOnly||next.status!=='active'?null:tableTurn(next,{raw:action.type==='free'&&!direction&&tableTalk&&!agreement?ctx.input.inCharacter:'',turn,market:world.marketAt(next.location.placeId),venue:activeInn(next)?.id||null,toServer:Boolean(activeInn(next)&&(ctx.conversation.addressed?.id||state.history.focus)===activeInn(next).id),quiet:direction||!tableTalk||Boolean(check)});
+    if(tableChange?.event==='served')applyEffects(next,[{type:'bits',delta:-tableChange.bits,why:'purchase'}],turn,scenario,notes);
     if(selected?.routinePlan){if(selected.routinePlan.finalNpc)next.history.focus=selected.routinePlan.finalNpc;}
     else if(reunited)next.history.focus=reunited;
     else if(sceneChanged&&next.party.companions.includes(state.history.focus)&&npcsHere(next).some(n=>n.id===state.history.focus)&&!selected?.npc&&!ctx.conversation.newAddressee)next.history.focus=state.history.focus;
@@ -3121,6 +3139,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(selected?.routinePlan||selected?.checkoutSteps?{steps:(selected.routinePlan?.steps||selected.checkoutSteps).map(s=>({id:s.id,label:textOf(s.label,lang).slice(0,100),bits:s.bits,minutes:s.minutes}))}:{}),
         delta: summarizeDelta(state, next),
         ...(shopTalk?{market:shopTalk}:{}),
+        ...(tableChange?{table:tableNote(tableChange)}:{}),
         ...(agreement?{agreement:agreementNote(agreement,lang)}:{}),
       },
     };
@@ -3332,6 +3351,10 @@ export function createEngine({ world, scenarios = [] }) {
         nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
       }
     }
+    if(tableChange&&tableChange.event!=='none'){
+      const notice=tableText(tableChange,lang);
+      nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
+    }
     if(kept&&!direction)for(const id of kept.seen)if(!state.npcs[id]?.met||state.npcs[id].status!==next.npcs[id].status)objectiveMet(next,next.npcs[id],turn);
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
@@ -3408,6 +3431,8 @@ export function createEngine({ world, scenarios = [] }) {
     }else if(tieRequests.length)record.rejected.push({stage:'social',why:'no NPC tie changes during OOC, direction or restore'});
     if(!oocOnly){
       const outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
+      // "-20 Bits" alone tells nobody what was paid.
+      if(outcome&&tableChange?.event==='served')for(const l of ['en','es'])outcome.text[l]=(tableText(tableChange,l)+' '+outcome.text[l]).slice(0,LIMITS.outcomeText);
       if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
       const d=summarizeDelta(state,next);
       updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress:d.discovered.length>0||d.relationships.length>0||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[])});
