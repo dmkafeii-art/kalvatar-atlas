@@ -56,6 +56,9 @@ const config = {
   ...(workersDev ? {} : { routes: [{ pattern: url.hostname, custom_domain: true }] }),
   assets: base.assets,
   observability: { enabled: true },
+  // Workers Paid, activated by Kafeii on 23 Dec 2026. A turn needs milliseconds; five seconds stops a runaway one.
+  // The Free plan refuses this setting, so remove it if the account ever goes back.
+  limits: { cpu_ms: 5000 },
   vars: {
     SOLO_ORIGIN: origin,
     SOLO_AI_MODE: 'mock',
