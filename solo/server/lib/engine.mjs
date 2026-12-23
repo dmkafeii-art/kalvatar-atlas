@@ -8,6 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
+import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { takesTime } from './scene-time.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
 import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
@@ -2597,6 +2598,37 @@ export function createEngine({ world, scenarios = [] }) {
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
     return affordances(state,catalog).some(a=>a.id===action.choiceId&&(a.kind==='buy'||a.shopVerb)&&a.available&&a.outcome?.text);
   }
+  // A private note that puts the clock back. Local: no narrator call and no cost.
+  function clockRequest(state,action){
+    if(state.status!=='active'||!['free','direction'].includes(action.type))return null;
+    const input=splitPlayerInput(action.text||'');
+    if(action.type==='free'&&!input.oocOnly)return null;
+    const note=input.oocOnly?input.outOfCharacter.join(' . '):input.inCharacter;
+    const read=readClockCorrection(note,state.time.elapsedMinutes);
+    return read&&{...read,note};
+  }
+  const isLocalClock=(state,action)=>Boolean(clockRequest(state,action));
+  function settleClock(state,action){
+    const {minutes,refused,note}=clockRequest(state,action),next=structuredClone(state),turn=state.history.turns+1,lang=state.language;
+    next.history.turns=turn;
+    let fact;
+    if(refused)fact={en:'The clock can only go back up to twelve hours, and never before your story began. It stays as it was.',es:'El reloj solo puede retroceder hasta doce horas, y nunca antes del comienzo de tu historia. Se queda como estaba.'};
+    else{
+      rewindClock(next,minutes);
+      const home=sentHome(note,physicallyHere(state),null,{note:true});sendHome(next,home.map(n=>n.id),note);
+      const t=clockOf(next).time,at=String(t.hour).padStart(2,'0')+':'+String(t.minute).padStart(2,'0');
+      const names=home.map(n=>textOf(n.name,lang)).join(', ');
+      fact={en:'Clock corrected: it is '+at+'. Any later hour mentioned before was a mistake. Everything that happened still stands.'+(names?' '+names+' went home and will return.':''),
+        es:'Reloj corregido: son las '+at+'. Cualquier hora más tardía mencionada antes fue un error. Todo lo que pasó sigue en pie.'+(names?' '+names+' se fue a su casa y volverá.':'')};
+      syncLiving(world,next,clockOf(next));
+      next.history.outcomes=[...(next.history.outcomes||[]),{turn,placeId:next.location.placeId,siteId:next.location.siteId,text:{en:fact.en.slice(0,LIMITS.outcomeText),es:fact.es.slice(0,LIMITS.outcomeText)}}].slice(-LIMITS.outcomes);
+      next.history.recent.push({turn,action:'clock',summary:fact[lang].slice(0,200)});
+      if(next.history.recent.length>LIMITS.recentTurns){const old=next.history.recent.shift();if(old.action!=='ooc')next.history.summary=(next.history.summary+' ['+old.turn+'] '+old.summary).slice(-LIMITS.summary);}
+    }
+    validateState(next,world);
+    const choices=suggestedActions(affordances(next).filter(a=>a.available),[],next.history.focus).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    return {state:next,response:{turn,language:lang,narration:fact[lang],speaker:null,speech:[],action:{id:'clock',kind:'clock',label:lang==='es'?'Corregir el reloj':'Correct the clock'},check:null,delta:{...summarizeDelta(state,next),minutes:0},choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:'local-clock',affordance:'clock',rejected:[],calls:[],dice:[]},checkpoint:null};
+  }
   function isLocalBanking(state,action){return action.type==='choice'&&bankChoice(action.choiceId)}
   function settleBanking(state,action){
     const next=structuredClone(state),turn=state.history.turns+1,lang=state.language;
@@ -2614,6 +2646,7 @@ export function createEngine({ world, scenarios = [] }) {
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, catalog = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
+    if(!resume&&isLocalClock(state,action))return settleClock(state,action);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
     if(action.type==='direction'&&state.status!=='active')throw new TurnError('save_ended','Story direction requires an active character',409);
     state=syncLiving(world,structuredClone(state),clockOf(state));
@@ -3643,7 +3676,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   const agreementScenes = rows => sceneRanges(rows.map(inCharacterTurn),{judge:notAnAct});
 
-  return { world, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalBanking, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalClock, isLocalBanking, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 

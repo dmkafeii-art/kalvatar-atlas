@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: put the clock back with a private note (`flare/solo-clock-correction`)
+
+- Asked for by Kafeii: the old 5 minutes per line had taken his supper to 1 in the morning. #200 stopped that but did not repair existing saves.
+- A private note such as "(rewind the clock to 7 pm)", "(atrasa el reloj 3 horas)" or "(it should be 7 pm)" puts the clock back. `clock-correction.mjs` decides it without the narrator, so it costs nothing. Said aloud or asked as a question, it does nothing.
+- Backwards only, up to twelve hours, never before the story began. Money, goods, health, people and the journal stay. Paid nights and hired days keep their length, and once-a-day limits are not reset.
+- The narrator is told that later hours mentioned before were a mistake. The same note can send home a hired person.
+- **Known limit:** health recovered by sleeping in those hours is kept.
+- No migration, interface, model, budget or canon change. `solo/tests/server-clock-correction-check.mjs`, EN/ES.
+
 ## 22 Dec — Flare: hired people go home, talk costs less time (`flare/solo-time-companions`)
 
 - **Hired people:** a guide told "see you tomorrow" stayed in every scene, because party members always counted as present. `off-duty.mjs` now sends them home on a goodbye (also in passing, inside a longer message) or on a private correction such as "(she should have gone home)". They keep the job and return at the hour said, or at 8:00 next morning, or when sent for. They only return in the town where they left, and can be let go from afar.
