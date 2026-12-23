@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (22 Dec, owner playtest; EN/ES tests passed, full CI pending):** food ordered in talk at an inn is kept, served and charged at published prices. Branch `flare/solo-table-orders`.
+- **In review — Flare (22 Dec, owner playtest; server tests passed, full CI pending):** hired people go home when told and come back as agreed; a line of talk takes 2 minutes instead of 5. Branch `flare/solo-time-companions`.
+
+- **Merged — Flare (22 Dec, #198, fixed in #199):** food ordered in talk at an inn is kept, served and charged at published prices. Branch `flare/solo-table-orders`.
 
 - **Merged — Flare (22 Dec, #197):** #108, #109, #181 and #183 joined on the current engine, and a "This went wrong" button that sends one turn to the owner. Branch `flare/solo-consolidated`.
 

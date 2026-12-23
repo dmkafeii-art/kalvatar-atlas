@@ -1,0 +1,45 @@
+// Somebody hired who goes home for the night: they leave the scene, keep the job, and come back at the hour agreed
+// (or next morning). A guide told "see you tomorrow" used to stay at the table until dawn. Only people with an
+// agreement are ever sent home by words; a friend or a partner who travels along is not.
+import { fold } from './continuity.mjs';
+
+const DAY = 1440, OPENING = 480;
+const GOING = /(?:^ ?|, ?|\b(?:y|and|o|or|pero|but) )(?:hasta manana|ven (?:pasado )?manana|vuelve manana|come (?:back )?tomorrow|go home|go (?:get some|and) (?:rest|sleep))\b|\b(?:me despido|nos despedimos|(?:say|saying|said) goodbye|part ways|vete a (?:tu )?casa|vete a (?:descansar|dormir)|ve a (?:tu casa|descansar|dormir)|vaya a (?:descansar|su casa)|puedes irte(?: a (?:tu )?casa|$)|puedes ir a (?:casa|descansar|dormir)|(?:nos vemos|te veo|mejor ven) (?:pasado )?manana|you (?:can|should|may) go(?: home| now)?$|you (?:can|should|may) go home|see you (?:tomorrow|in the morning))\b/u;
+const GONE = /\b(?:(?:debi[ao]|deberia|tenia que|tendria que) (?:haberse ido|estar en su casa|ir(?:se)? a (?:su |la )?casa|irse)|se (?:fue|habia ido|marcho)|ya (?:se fue|no esta)|no (?:esta|deberia estar) (?:aqui|con nosotros|ahi)|(?:esta|estaba) en su casa|(?:should have|had|has|already) (?:gone|went|left)(?: home)?|went home|is at home|(?:is|should) not (?:be )?here|isn.?t here|shouldn.?t be here)\b(?! (?:her|his|the|a|my|su|la|el)\b)/u;
+const NOT = /\b(?:no te (?:vayas|despid)|no me despido|don't go|do not go|sin despedir|without saying)\b/u;
+const named = (n, f) => Object.values(n.name || {}).some(v => { const full = fold(v), first = full.split(/\s+/u)[0]; return [full, first].some(x => x.length > 1 && new RegExp('(?:^|[^\\p{L}])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'u').test(f)); });
+export const isOff = n => Boolean(n?.offDuty);
+
+// Hired people this line sends home. `note` reads a correction written beside the story ("Didi went home already").
+export function sentHome(text, people, focus, { note = false } = {}) {
+  const f = fold(text).replace(/\s+/gu, ' ');
+  const hired = people.filter(n => n.service && n.status === 'companion' && !n.offDuty);
+  if (!hired.length || NOT.test(f)) return [];
+  // "Where is she?" or "why is she not here?" asks; only "she should have gone home!?" corrects.
+  const said = note ? f.replace(/[^.!?¿¡;\n]*\?/gu, q => /\b(?:deb|deberia|tenia que|should)/u.test(q) && !/\b(?:por que|donde|why|where)\b/u.test(q) ? q : ' ') : f;
+  const parts = said.split(/[.!?¿¡;\n"“”«»*]+/u).filter(p => (note ? GONE.test(p) || GOING.test(p) : GOING.test(p)));
+  if (!parts.length) return [];
+  const byName = hired.filter(n => parts.some(p => named(n, p)));
+  if (byName.length) return byName;
+  if (note) { const all = hired.filter(n => named(n, said)); return all.length === 1 ? all : []; }
+  // Said to the person in front: only when nobody else is named beside the goodbye.
+  const here = hired.find(n => n.id === focus);
+  return here && !people.some(n => n !== here && parts.some(p => named(n, p))) ? [here] : [];
+}
+// When they come back: the hour said in the line, else eight in the morning; never sooner than three hours.
+export function returnAt(text, elapsed) {
+  const f = fold(text), hour = /\b(?:despues del? medio ?dia|mediodia|medio dia|noon|midday)\b/u.test(f) ? 12 : /\b(?:por la tarde|en la tarde|(?:in the )?afternoon)\b/u.test(f) ? 14 : 8;
+  const now = OPENING + elapsed, target = Math.floor(now / DAY) * DAY + hour * 60;
+  let at = target; while (at < now + 180) at += DAY;
+  return at - OPENING;
+}
+export function sendHome(state, ids, text) {
+  for (const id of ids) state.npcs[id].offDuty = { until: returnAt(text, state.time.elapsedMinutes), placeId: state.location.placeId };
+  if (ids.includes(state.history.focus)) { state.history.focus = null; state.history.lastExchange = null; }
+}
+// Whoever is due joins the player again, in the town where they said goodbye; they do not cross the sea alone. Returns them, so the scene can show it.
+export function backOnDuty(state) {
+  const back = Object.values(state.npcs).filter(n => n.offDuty && (n.status !== 'companion' || state.time.elapsedMinutes >= n.offDuty.until && n.offDuty.placeId === state.location.placeId));
+  for (const n of back) delete n.offDuty;
+  return back.filter(n => n.status === 'companion');
+}
