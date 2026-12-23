@@ -5,6 +5,7 @@ import { epochAt } from '../server/lib/calendar.mjs';
 import { validateState } from '../server/lib/state.mjs';
 import { buildPrompt } from '../server/lib/narrator/prompt.mjs';
 import { readTable } from '../server/lib/table-orders.mjs';
+import { settlePurseCoins, coinTotal } from '../server/lib/banking.mjs';
 const E = engine(), counter = makeCounter(), ok = counter.assert, NELL = 'local:nell', t = (l, en, es) => l === 'es' ? es : en;
 let seen = null, reply = null;
 const narrator = { id: 'script', live: false, async interpret() { return { proposal: { affordance: null, intent: 'x', check: null }, usage: {} }; },
@@ -34,6 +35,12 @@ for (const lang of ['en', 'es']) {
 
   const order = t(lang, '"Bring us two beers and a stew."', '"Tráenos dos cervezas y un estofado."');
   const typed = (await play(inn, order)).state;
+  // A purse that tracks its actual coins (after using the bank) pays too, and still adds up.
+  for (const coins of [{ orsals: 0, anchors: 5, tides: 0, bits: 0 }, { orsals: 0, anchors: 0, tides: 49, bits: 10 }, { orsals: 0, anchors: 0, tides: 0, bits: 500 }]) {
+    const tracked = structuredClone(inn); tracked.purse.coins = coins; validateState(tracked, E.world);
+    const paid = (await steps(tracked, [order, '"Mmm."', '"Ha."'])).state, c = paid.purse.coins;
+    ok(paid.purse.bits === 495 && c.orsals * 1000 + c.anchors * 100 + c.tides * 10 + c.bits === 495, lang + ' tracked coins add up after the meal: ' + JSON.stringify(c));
+  }
   ok(typed.table.items.length === 2 && typed.table.items.find(d => d.kind === 'ale').qty === 2, lang + ' several things in one line');
   ok((await play(typed, t(lang, '"Bring us our order, please."', '"Tráenos el pedido, por favor."'))).state.purse.bits === 495, lang + ' asked for, it comes at once');
   r = await play(typed, t(lang, '"Cancel the order."', '"Cancela el pedido."')); ok(!r.state.table.items.length && r.state.purse.bits === 500, lang + ' cancelled for free');
@@ -52,4 +59,6 @@ for (const lang of ['en', 'es']) {
 }
 const open = [{ kind: 'good', name: 'asado', qty: 2, price: 10 }];
 ok(readTable('"una sola rebanada está bien"', { open }).qty === 1 && !readTable('"solo cinco? y yo pensando"', { open }), 'a number is corrected only when it is about the food');
+const was = { purse: { bits: 500, coins: { orsals: 0, anchors: 5, tides: 0, bits: 0 } } }, now = { purse: { bits: 479, coins: { ...was.purse.coins } } };
+settlePurseCoins(was, now); ok(coinTotal(now.purse.coins) === 479, 'a charge that forgets the coins never blocks a turn');
 console.log(counter.count + ' table order assertions passed');
