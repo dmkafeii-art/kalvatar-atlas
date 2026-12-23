@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: hotfix, a served meal blocked the turn (`flare/solo-turn-error`)
+
+- Regression from #198: serving a course moved the Bits but not the individual coins of a purse that tracks them (any save that used the bank). Validation refused the turn with `internal_error` on every retry.
+- The meal now settles its coins. `settlePurseCoins` also runs before the last validation of every turn, so a charge that forgets the coins is put right instead of blocking the turn.
+- `server-table-orders-check.mjs` now covers three kinds of tracked purse. Refused turns are never saved, so no stored data was damaged.
+
 ## 22 Dec — Flare: food ordered in talk is served and charged (`flare/solo-table-orders`)
 
 - Cause: the server took the order in prose, but an improvised dish matches no market row, so nothing reached the engine. The food never came and was never charged.

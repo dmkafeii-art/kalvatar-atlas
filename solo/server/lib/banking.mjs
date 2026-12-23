@@ -37,6 +37,12 @@ export function reconcilePurseCoins(before,after){
  if(!before.purse.coins)return;
  after.purse.coins=changeCoins(before.purse.coins,after.purse.bits-before.purse.bits);
 }
+// Last check of a turn: the Bits ledger is the authority. A charge that forgot the individual coins is put
+// right from the coins the turn began with, instead of refusing the player's whole turn.
+export function settlePurseCoins(before,after){
+ if(!after.purse.coins||coinTotal(after.purse.coins)===after.purse.bits)return;
+ after.purse.coins=before.purse.coins&&coinTotal(before.purse.coins)===before.purse.bits?changeCoins(before.purse.coins,after.purse.bits-before.purse.bits):coinsForBits(after.purse.bits);
+}
 export function validateBanking(s,limits){
  if(s.purse.coins!=null&&coinTotal(s.purse.coins,limits.bits)!==s.purse.bits)throw new TypeError('Invalid state: purse coin denominations');
  const a=s.reckonersAccount;
