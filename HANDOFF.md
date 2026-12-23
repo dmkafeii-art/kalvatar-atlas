@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: hired people go home, talk costs less time (`flare/solo-time-companions`)
+
+- **Hired people:** a guide told "see you tomorrow" stayed in every scene, because party members always counted as present. `off-duty.mjs` now sends them home on a goodbye (also in passing, inside a longer message) or on a private correction such as "(she should have gone home)". They keep the job and return at the hour said, or at 8:00 next morning, or when sent for. They only return in the town where they left, and can be let go from afar.
+- Only people with an agreement are sent home by words. Friends and partners are not.
+- **Clock:** every free line cost 5 minutes, and the narrator could add up to 60 more. Now a line that is only talk costs 2, like the "talk" action, and the narrator cannot add time to it. Walking, dancing, eating, searching, waiting and similar acts keep the old rule (`scene-time.mjs`).
+- One optional field, `npc.offDuty`. No migration, interface, model, budget or canon change. The clock of existing saves is not moved back.
+- `solo/tests/server-off-duty-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 22 Dec — Flare: hotfix, a served meal blocked the turn (`flare/solo-turn-error`)
 
 - Regression from #198: serving a course moved the Bits but not the individual coins of a purse that tracks them (any save that used the bank). Validation refused the turn with `internal_error` on every retry.

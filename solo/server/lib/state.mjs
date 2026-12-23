@@ -161,6 +161,7 @@ export function validateState(state, world) {
     if(n.venueName!=null&&(!n.shopKind||!isBilingual(n.venueName,100)||!n.venueName.en||!n.venueName.es))fail('venue name');
     if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
     if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
+    if(n.offDuty!=null&&(typeof n.offDuty!=='object'||!isInt(n.offDuty.until,0,LIMITS.elapsedMinutes+4320)||!isText(n.offDuty.placeId,120)))fail('npc off duty');
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
