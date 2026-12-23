@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In review — Flare (23 Dec, owner playtest; local tests passed, full CI pending):** nights, meals, bath and water in one inn bill, paid in the player's own words. Branch `flare/solo-inn-tab`.
+
 - **Merged — Flare (23 Dec, #207):** less processor time per turn, warm start, and the plain hour beside the watches. Branch `flare/solo-cpu`.
 
 - **Merged — Flare (23 Dec, #206):** the save is never left held after a cut or an error. Branch `flare/solo-lease`.
