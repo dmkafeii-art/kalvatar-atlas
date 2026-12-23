@@ -128,6 +128,9 @@ function conversationExcerpt(value,max){
 const memoryKey = text => String(text||'').trim().toLowerCase().replace(/\s+/gu,' ');
 const MEMORY_STOP = new Set('that this there where when with from have had your you they them their want would could should does did what about tell talk remember player character the and not was were are for por para con que como cuando donde entonces este esta estos estas sus tus mis los las del una uno unos unas sobre quiero puedes podria deberia recuerdas recordar hablo habla dijo tiene tenia jugador personaje'.split(' '));
 const memoryWords = text => new Set((folded(text).match(/[\p{L}\p{N}]{3,}/gu)||[]).filter(w=>!MEMORY_STOP.has(w)));
+// The words of an action's label are the same turn after turn. Bounded, read only.
+const labelWordCache = new Map();
+const labelWords = text => { let w=labelWordCache.get(text);if(!w){if(labelWordCache.size>=2000)labelWordCache.clear();labelWordCache.set(text,w=memoryWords(text))}return w; };
 // Prioritize fresh knowledge and older memories matching the actual in-character words.
 // Memory is still private to the NPC who originally learned it; no new world facts are inferred.
 export function recallNpcMemory(memories, inCharacter='') {
@@ -156,7 +159,7 @@ export function prioritizeActions(offered,{text='',lang='en',target=null,visit=n
   const query=memoryWords(text);
   return offered.filter(a=>a.available&&!PACK_KINDS.includes(a.kind)).map((a,i)=>{
     // Labels in both languages: a player may write in one and keep the save in the other.
-    const words=memoryWords([textOf(a.label,'en'),textOf(a.label,'es'),a.id.replace(/[:_-]/g,' '),...(a.keywords||[]),...(a.topics||[])].join(' '));
+    const words=labelWords([textOf(a.label,'en'),textOf(a.label,'es'),a.id.replace(/[:_-]/g,' '),...(a.keywords||[]),...(a.topics||[])].join(' '));
     const match=[...query].filter(w=>words.has(w)).length;
     const directed=target&&a.npc===target&&['talk','approach','contact'].includes(a.kind);
     const route=visit?.siteId&&a.id==='move:'+visit.siteId;
