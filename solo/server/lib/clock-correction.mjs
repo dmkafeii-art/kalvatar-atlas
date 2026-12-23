@@ -48,6 +48,7 @@ export function rewindClock(state, minutes) {
   if (state.worldDirector) state.worldDirector = state.worldDirector.filter(e => e.openedAt <= now && (e.closedAt == null || e.closedAt <= now));
   // Once-a-day limits keep counting for the day they are moved to, so going back earns nothing twice.
   if (state.workDay?.day > day) state.workDay.day = day;
+  if (state.gaming?.day > day) state.gaming.day = day;
   if (state.lastWorkDay > day) state.lastWorkDay = day;
   for (const n of Object.values(state.npcs)) if (n.softDay > day) n.softDay = day;
   for (const b of Object.values(state.socialContinuity?.bonds || {})) if (b.lastDay > day) b.lastDay = day;

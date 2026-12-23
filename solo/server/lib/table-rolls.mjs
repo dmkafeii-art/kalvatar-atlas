@@ -5,14 +5,16 @@ import { fold } from './continuity.mjs';
 
 export const ROLL = Object.freeze({ every: 8, remember: 40 });
 const WANDER = /\b(?:pase[aeo]\p{L}*|camin\p{L}*|recorr\p{L}*|explor\p{L}*|vag(?:o|amos|ar)|deambul\p{L}*|damos una vuelta|doy una vuelta|dar una vuelta|walk\p{L}*|stroll\p{L}*|wander\p{L}*|explor\p{L}*|look around|miro alrededor|miramos alrededor)(?![\p{L}])/u;
+const SETTLE = /\b(?:me siento|nos sentamos|tomamos asiento|buscamos (?:una )?mesa|a (?:una|la) mesa|bajamos al? (?:salon|comedor|sala)|i sit|we sit|sit down|take a (?:seat|table)|find a table)\b/u;
 const NEWS = /\b(?:que (?:hay de nuevo|se cuenta|se dice|esta pasando|pasa por aqui|novedades)|alguna noticia|noticias|rumores|novedades|what(?:'s| is) (?:new|going on|happening)|any news|the news|rumou?rs|gossip)\b/u;
 // Why this turn deserves a roll, or null.
-export function rollReason({ text = '', selected = null, moved = false }) {
+export function rollReason({ text = '', selected = null, moved = false, inn = false }) {
   if (selected?.kind === 'travel') return 'travel';
   if (moved) return 'arrive';
   const f = fold(String(text).replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' '));
   if (NEWS.test(fold(text))) return 'news';
   if (WANDER.test(f)) return 'wander';
+  if (inn && SETTLE.test(f)) return 'wander';
   if (selected?.kind === 'wait') return 'idle';
   return null;
 }
@@ -20,11 +22,12 @@ const SETS = { travel: ['sea', 'travel', 'roads'], arrive: ['notices', 'hooks', 
 // Same save, same turn, same row: a retry tells the same story.
 const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h; };
 
-export function rollTable(world, state, { reason, turn }) {
+export function rollTable(world, state, { reason, turn, inn = false }) {
   const past = state.history.tableRolls;
   if (!reason || past && turn - past.turn < ROLL.every) return null;
   const { placeId } = state.location, region = world.regionOf(placeId), used = new Set(past?.used || []);
-  const rows = SETS[reason].flatMap(set => [...world.tableRows(region, set), ...(set === 'sea' ? world.tableRows('the-sea', set) : [])]).filter(r => !used.has(r.id));
+  // Under a roof, the room itself: who is in it, what is being played, the rule chalked on the wall.
+  const rows = (inn && reason !== 'travel' && reason !== 'arrive' ? [...(reason === 'news' ? ['hooks'] : []), 'inn'] : SETS[reason]).flatMap(set => [...world.tableRows(region, set), ...(set === 'sea' ? world.tableRows('the-sea', set) : [])]).filter(r => !used.has(r.id));
   if (!rows.length) return null;
   // What is about this very town comes up more often than the rest of the region.
   const near = rows.filter(r => r.entry === placeId), seed = hash([state.character?.name, placeId, turn].join('|'));

@@ -12,6 +12,7 @@ import { spokenExit } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
 import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
+import { gameAction, gameChoices, readGame, countBet, PLAY } from './table-games.mjs';
 import { takesTime } from './scene-time.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
 import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
@@ -41,7 +42,7 @@ import { contactsHere, advanceContact, contactContext, contactPortrayal, restore
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
-const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale']);
+const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join', 'npc_tie']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
@@ -1159,7 +1160,7 @@ export function createEngine({ world, scenarios = [] }) {
     const answer=answersBill(raw,b,{judge:notAnAct,latest:b.turn===state.history.turns});
     return answer==='pay'?payBill(state,b):null;
   }
-  const directDealOf=(state,offered,raw)=>billRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
+  const directDealOf=(state,offered,raw)=>billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
   function isLocalDeal(state,action,catalog=[]){
     if(state.status!=='active'||state.pendingCheck)return false;
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
@@ -1756,9 +1757,24 @@ export function createEngine({ world, scenarios = [] }) {
         text:{en:name.en+' agrees to accompany you and joins your party.',es:name.es+' acepta acompañarte y se une a tu grupo.'},
         effects:[{type:'recruit',npc:n.id},{type:'npc_memory',npc:n.id,text:'Agreed to travel with the player.'}]}});
   }
+  // Games at the inn's table. The partner is whoever is being talked to, if they travel along and nothing is at stake.
+  const gameTable=(state,id)=>{
+    if(!activeInn(state)||privateScene(state)||state.status!=='active')return null;
+    const f=state.npcs[state.history.focus],friend=/:0$/u.test(id)&&f?.status==='companion'&&!isOff(f)?f.name:null;
+    return gameAction(state,id,{region:world.regionOf(state.location.placeId),day:clockOf(state).dayOfStory,preview:previewCheck,dcs:DIFFICULTIES,partner:friend,limit:LIMITS.bits});
+  };
+  function gameRequest(state,raw){
+    if(!activeInn(state)||privateScene(state))return null;
+    const id=readGame(raw,{region:world.regionOf(state.location.placeId),judge:notAnAct});if(!id)return null;
+    const a=gameTable(state,id);if(a?.available)return a;
+    const text=a?.reason==='bets'?{en:'You have placed your '+PLAY.bets+' bets for today. You can still play for fun. No coin changed hands.',es:'Ya hiciste tus '+PLAY.bets+' apuestas de hoy. Todavía puedes jugar sin apostar. No ha cambiado de manos ninguna moneda.'}
+      :a?{en:'You do not carry enough to cover that bet. No coin changed hands.',es:'No llevas suficiente para cubrir esa apuesta. No ha cambiado de manos ninguna moneda.'}
+      :{en:'The table takes bets of up to '+PLAY.most+' Bits. No coin changed hands.',es:'En la mesa se apuesta hasta '+PLAY.most+' Olas. No ha cambiado de manos ninguna moneda.'};
+    return {id:'look:game',kind:'look',minutes:0,label:{en:'Ask about the game',es:'Pregunta por la partida'},outcome:{text,effects:[]}};
+  }
   function affordances(state,catalog=[]) {
-    const list=affordancesHere(state,catalog),b=openBill(state);
-    return b?[...list,payBill(state,b)]:list;
+    const b=openBill(state),games=activeInn(state)&&!privateScene(state)?gameChoices(world.regionOf(state.location.placeId)).map(id=>gameTable(state,id)).filter(Boolean):[];
+    return [...affordancesHere(state,catalog),...games,...(b?[payBill(state,b)]:[])];
   }
   function affordancesHere(state,catalog=[]) {
     const lang = state.language, loc = here(state), list = [];
@@ -1955,6 +1971,7 @@ export function createEngine({ world, scenarios = [] }) {
         const day=clockOf(state).dayOfStory,w=workLedger(state,day);
         return e.day===day && Number.isInteger(e.minutes) && e.minutes>0 && w.minutes+e.minutes<=480 && Number.isInteger(e.base) && e.base>=0 && w.base+e.base<=5 && Number.isInteger(e.bonus) && e.bonus>=0 && w.bonus+e.bonus<=2 && state.purse.bits+e.base+e.bonus<=LIMITS.bits;
       }
+      case 'winnings': return Number.isInteger(e.bits) && e.bits >= 1 && e.bits <= PLAY.most && state.purse.bits + e.bits <= LIMITS.bits;
       case 'bits': return Number.isInteger(e.delta) && (e.delta < 0 ? state.purse.bits + e.delta >= 0 : false);
       case 'item_add': return Number.isInteger(e.qty) && e.qty > 0 && e.qty <= 100 && Boolean(itemName(state, e.item));
       case 'equip': return SLOTS.some(x=>x.id===e.slot&&x.id!=='outfit') && (e.item===null || state.inventory.some(i=>itemKey(i)===e.item&&slotOf(i)===e.slot));
@@ -1984,6 +2001,7 @@ export function createEngine({ world, scenarios = [] }) {
       switch (e.type) {
         case 'time': s.time.elapsedMinutes = Math.min(LIMITS.elapsedMinutes, s.time.elapsedMinutes + e.minutes); break;
         case 'wage': { const w=workLedger(s,e.day); s.purse.bits+=e.base+e.bonus; s.workDay={day:e.day,minutes:w.minutes+e.minutes,base:w.base+e.base,bonus:w.bonus+e.bonus}; s.lastWorkDay=e.day; break; }
+        case 'winnings': s.purse.bits += e.bits; break;
         case 'bits': s.purse.bits += e.delta; break;
         case 'item_add': {
           const have = s.inventory.find(i => (i.itemId || i.localId) === e.item);
@@ -2318,6 +2336,7 @@ export function createEngine({ world, scenarios = [] }) {
         if(home.guestId)placeNpc(next,home.guestId,home.placeId,home.siteId);
       }else if(home&&selected.personalPlaceVerb==='leave'){home.inside=false;home.guestId=null;home.invitedId=null;}
       const plan=selected?.outcome?.deal;
+      if(selected?.wager)countBet(next,selected.wager,clockOf(next).dayOfStory);
       if(selected?.billPaid&&selected.available){if(selected.billPaid.kind==='goods')keepGoods(next,selected.billPaid,turn,LIMITS);delete next.history.bill;}
       if(plan?.store)next.history.deal=plan.store;
       if(plan?.clear)delete next.history.deal;
@@ -2795,7 +2814,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     if(resume) {
       record.interpretation=resume.interpretation || null;
-      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) || (resume.selected==='deal:haggle'?directDealOf(state,offered,ctx.input.inCharacter):null) : null;
+      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) || (resume.selected==='deal:haggle'?directDealOf(state,offered,ctx.input.inCharacter):resume.selected.startsWith('game:')?gameTable(state,resume.selected):null) : null;
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
@@ -3249,8 +3268,8 @@ export function createEngine({ world, scenarios = [] }) {
     let tableMark=null;
     // A row of the Adventurers tables, as background. Not over anything that already has the scene.
     if(!restoring&&!direction&&!oocOnly&&!goalCommand&&!check&&!agreement&&!payment&&!tableChange&&!newOpportunity&&!pursuing&&!narrateBase.billRule&&!openBill(next)&&!openDeal(next)&&!selected?.dealStage&&!selected?.marketResult&&next.status==='active'&&!privateScene(next)&&!activeShop(next)){
-      const reason=rollReason({text:ctx.input.inCharacter,selected,moved:JSON.stringify(state.location)!==JSON.stringify(next.location)});
-      const rolled=rollTable(world,next,{reason,turn}),row=rolled?.row;
+      const reason=rollReason({inn:Boolean(activeInn(next)),text:ctx.input.inCharacter,selected,moved:JSON.stringify(state.location)!==JSON.stringify(next.location)});
+      const rolled=rollTable(world,next,{reason,turn,inn:Boolean(activeInn(next))}),row=rolled?.row;
       if(row){tableMark=rolled.mark;narrateBase.tableRoll=rollNote(row,lang);record.tableRoll={reason,id:row.id};}
     }
     if(openBill(next))narrateBase.openBill={name:next.history.bill.name,price:dealMoney(next.history.bill.bits,lang),paid:false};

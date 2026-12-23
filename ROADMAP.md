@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec, Kafeii's request; local tests passed, full CI pending):** the Adventurers tables as background for the DM. Branch `flare/solo-tables`.
+- **In review — Flare (23 Dec, Kafeii's request; local tests passed, full CI pending):** table games and tavern talk at the inn. Branch `flare/solo-games`.
+
+- **Merged — Flare (23 Dec, #211):** the Adventurers tables as background for the DM. Branch `flare/solo-tables`.
 
 - **Merged — Flare (23 Dec, #210):** bills that the DM proposes and the player pays. Branch `flare/solo-receipts`.
 
