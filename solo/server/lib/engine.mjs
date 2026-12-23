@@ -3,7 +3,7 @@ import { isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentInt
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
-import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealRates, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
+import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
@@ -913,6 +913,8 @@ export function createEngine({ world, scenarios = [] }) {
     const here=npcsHere(state).filter(n=>n.met&&keepsInn(n));
     return activeInn(state)||here.find(n=>text&&namesIn(text,n))||here.find(n=>n.id===state.history.focus)||(here.length===1?here[0]:null);
   }
+  // What the house charges, so that nobody says that a price is still unknown.
+  function innPrices(state,lang){const r=dealRates(world,state.location.placeId),M=n=>dealMoney(n,lang);return {...(r.lodging!=null?{roomPerNight:M(r.lodging)}:{}),mealPerHead:M(r.meal),hotBath:M(r.bath),twoExtraBuckets:M(r.water),note:'Final. The engine charges when the player says they pay.'};}
   const sameSpot=(state,x)=>Boolean(x)&&x.placeId===state.location.placeId&&(x.siteId??null)===(state.location.siteId??null);
   const openDeal=state=>{const d=state.history.deal;return sameSpot(state,d)&&state.history.turns-d.turn<DEAL_TURNS&&!privateScene(state)&&(!d.npc||npcsHere(state).some(n=>n.id===d.npc))?d:null;};
   const recentlySettled=state=>{const s=state.history.settled;return sameSpot(state,s)&&state.history.turns-s.turn<SETTLED_TURNS?s:null;};
@@ -927,8 +929,9 @@ export function createEngine({ world, scenarios = [] }) {
   }
   function dealQuote(state,d,npc,{note=null,hold=false}={}){
     const total=dealTotal(d),T=lang=>upper(termsText(d,dealMoney,state.npcs,lang)),again=state.history.deal&&dealTotal(state.history.deal)===total&&state.history.deal.days===d.days&&!note;
-    const people=1+d.guests.length,board=d.board?{en:' The room is '+dealMoney(d.unit,'en')+' a night, and each meal '+dealMoney(d.board/(d.days*people*Math.max(1,d.meals.length-(d.gift||[]).length)),'en')+' a head.',es:' El cuarto son '+dealMoney(d.unit,'es')+' por noche, y cada comida '+dealMoney(d.board/(d.days*people*Math.max(1,d.meals.length-(d.gift||[]).length)),'es')+' por persona.'}:{en:'',es:''};
+    const people=1+d.guests.length,board=d.board?{en:' The room is '+dealMoney(d.unit,'en')+' a night, and each meal '+dealMoney(d.per||d.board/(d.days*people*Math.max(1,d.meals.length-(d.gift||[]).length)),'en')+' a head.',es:' El cuarto son '+dealMoney(d.unit,'es')+' por noche, y cada comida '+dealMoney(d.per||d.board/(d.days*people*Math.max(1,d.meals.length-(d.gift||[]).length)),'es')+' por persona.'}:{en:'',es:''};
     if(d.kind!=='lodging'||d.addon){board.en='';board.es='';}
+    if(d.extra&&!(d.addon&&!d.meals.length)){board.en+=' '+upper(extrasText(d.extras,'en'))+': '+dealMoney(d.extra,'en')+'.';board.es+=' '+upper(extrasText(d.extras,'es'))+': '+dealMoney(d.extra,'es')+'.';}
     const money=lang=>dealMoney(total,lang),pre=lang=>note?note[lang]+' ':'';
     const text={en:pre('en')+T('en')+': '+money('en')+'. Nothing has been paid yet.',es:pre('es')+T('es')+': '+money('es')+'. Todavía no se ha pagado nada.'};
     const lead={es:hold?'niega con la cabeza, sin perder la calma.':again?'da un golpecito en la página.':vary(state,['hace la cuenta en el margen del libro.','lo piensa un momento, contando con los dedos.','pasa una página y apunta.']),
@@ -948,14 +951,15 @@ export function createEngine({ world, scenarios = [] }) {
     if(total+tip>purse)return dealClarify(state,npc,{en:'It is '+M(total+tip,'en')+(tip?', tip included':'')+', and you are carrying '+M(purse,'en')+'. No coin has changed hands.',es:'Son '+M(total+tip,'es')+(tip?', con la propina':'')+', y llevas '+M(purse,'es')+'. No ha cambiado de manos ninguna moneda.'});
     if(given!=null&&given>purse)return dealClarify(state,npc,{en:'You do not have '+M(given,'en')+' to hand over; you are carrying '+M(purse,'en')+'. The price is '+M(total,'en')+'. Nothing was taken.',es:'No tienes '+M(given,'es')+' para entregar; llevas '+M(purse,'es')+'. El precio es '+M(total,'es')+'. No se ha cobrado nada.'});
     const room=activeRoom(state),extends_=d.kind==='lodging'&&!d.addon&&sameSpot(state,room);
-    const T=lang=>termsText(d,M,state.npcs,lang),brief=lang=>d.kind!=='lodging'||d.addon?upper(T(lang)):upper(daysText(d.days,d.kind,lang))+(d.meals.length?(lang==='es'?' con ':' with ')+mealText(d.meals,lang):''),who=lang=>npc?(lang==='es'?' a '+name1(npc,'es'):' '+name1(npc,'en')):'';
+    const plus=lang=>d.extras?(lang==='es'?', más ':', plus ')+extrasText(d.extras,lang):'';
+    const T=lang=>termsText(d,M,state.npcs,lang),brief=lang=>d.kind!=='lodging'||d.addon?upper(T(lang)):upper(daysText(d.days,d.kind,lang))+(d.meals.length?(lang==='es'?' con ':' with ')+boardText(d,lang):'')+plus(lang),who=lang=>npc?(lang==='es'?' a '+name1(npc,'es'):' '+name1(npc,'en')):'';
     const text={en:'You pay'+who('en')+' '+M(total,'en')+': '+T('en')+(extends_?', added to the stay you already have':'')+'.'+(back?' You get '+M(back,'en')+' back from '+M(given,'en')+'.':'')+(tip?' You leave '+M(tip,'en')+' as a tip.':'')+' It is settled.',
       es:'Le pagas'+who('es')+' '+M(total,'es')+': '+T('es')+(extends_?', que se suman a la estancia que ya tenías':'')+'.'+(back?' De '+M(given,'es')+' te devuelven '+M(back,'es')+'.':'')+(tip?' Dejas '+M(tip,'es')+' de propina.':'')+' Queda saldado.'};
     if(!npc)text.es=text.es.replace('Le pagas','Pagas');
     const lodging=d.kind==='lodging';
-    const lead={es:lodging?vary(state,['cuenta las monedas, las guarda en la caja y descuelga una llave.','desliza las monedas al cajón y escribe tu nombre en el libro.']):'cuenta las monedas y asiente.',en:lodging?vary(state,['counts the coins, drops them in the box and takes a key off its hook.','sweeps the coins into the drawer and writes your name in the ledger.']):'counts the coins and nods.'};
-    const line={es:(extends_?'Sumo '+daysText(d.days,d.kind,'es')+' más'+(d.meals.length?', con '+mealText(d.meals,'es'):'')+'. ':brief('es')+'. ')+'Todo pagado.'+(back?' Aquí tienes '+M(back,'es')+' de vuelta.':'')+(tip?' Y gracias por el detalle, no se me va a olvidar.':'')+(lodging&&!d.addon&&!extends_?' El cuarto es tuyo: entra y sal cuando quieras.':''),
-      en:(extends_?daysText(d.days,d.kind,'en')+' more'+(d.meals.length?', with '+mealText(d.meals,'en'):'')+'. ':brief('en')+'. ')+'All paid.'+(back?' Here’s '+M(back,'en')+' back.':'')+(tip?' And thank you for that. I won’t forget it.':'')+(lodging&&!d.addon&&!extends_?' The room’s yours: come and go as you please.':'')};
+    const lead={es:lodging&&!d.addon&&!extends_?vary(state,['cuenta las monedas, las guarda en la caja y descuelga una llave.','desliza las monedas al cajón y escribe tu nombre en el libro.']):'cuenta las monedas y asiente.',en:lodging&&!d.addon&&!extends_?vary(state,['counts the coins, drops them in the box and takes a key off its hook.','sweeps the coins into the drawer and writes your name in the ledger.']):'counts the coins and nods.'};
+    const line={es:(extends_?'Sumo '+daysText(d.days,d.kind,'es')+' más'+(d.meals.length?', con '+boardText(d,'es'):'')+plus('es')+'. ':brief('es')+'. ')+(d.extras?'Son '+M(total,'es')+'. ':'')+'Todo pagado.'+(back?' Aquí tienes '+M(back,'es')+' de vuelta.':'')+(tip?' Y gracias por el detalle, no se me va a olvidar.':'')+(lodging&&!d.addon&&!extends_?' El cuarto es tuyo: entra y sal cuando quieras.':''),
+      en:(extends_?daysText(d.days,d.kind,'en')+' more'+(d.meals.length?', with '+boardText(d,'en'):'')+plus('en')+'. ':brief('en')+'. ')+(d.extras?M(total,'en')+'. ':'')+'All paid.'+(back?' Here’s '+M(back,'en')+' back.':'')+(tip?' And thank you for that. I won’t forget it.':'')+(lodging&&!d.addon&&!extends_?' The room’s yours: come and go as you please.':'')};
     const label={en:upper(T('en')),es:upper(T('es'))},steps=[{id:'deal:'+d.kind,kind:'deal',label,bits:-total,minutes:5},...(tip?[{id:'tip',kind:'tip',label:{en:'Tip',es:'Propina'},bits:-tip,minutes:0}]:[])];
     const payee=npc||(d.target?state.npcs[d.target]:null);
     const effects=[{type:'bits',delta:-total,why:'service'},...(tip?[{type:'bits',delta:-tip,why:'tip'}]:[]),
@@ -1000,6 +1004,11 @@ export function createEngine({ world, scenarios = [] }) {
       }
       if(target||!isHiredPerson(p.hire))kind=p.hire;
     }else if(!host&&!open&&focus&&hireKindOf(focus)&&p.days&&!p.lodging){kind=hireKindOf(focus);target=focus;}
+    // A bath is ordered from the keeper, not wished for in talk with somebody else.
+    const asksHost=Boolean(host)&&(state.history.focus===host.id||namesIn(p.text,host)||p.act==='pay');
+    const orders=/\b(?:quier\w+|quisier\w+|prepar\w+|necesit\w+|pid\w+|orden\w+|agreg\w+|anad\w+|sum\w+|inclu\w+|want|would like|prepare|draw|need|order|add|include|have)\b/u.test(p.text);
+    const extra=kind==='lodging'&&host&&p.extras?.bath&&asksHost&&(p.act==='pay'||p.asks||open||orders)?{bath:p.extras.bath,...(p.extras.bucket?{bucket:p.extras.bucket}:{})}:null;
+    if(p.again&&!asksHost)return null;
     const counterpart=kind==='lodging'?host||(open?.npc?state.npcs[open.npc]:null):target||(focus&&focus.status!=='companion'&&!focus.shopKind?focus:null);
 
     // A tip on its own never needs a bill.
@@ -1010,7 +1019,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(open&&p.cancel&&!p.days)return dealClarify(state,counterpart,{en:'No harm done. Ask again if you change your mind.',es:'No pasa nada. Si cambias de idea, aquí estoy.'},{keep:false,lead:{en:'closes the ledger.',es:'cierra el libro.'}});
     // Already paid moments ago: the same words again are not a second order.
-    if(done&&!open&&pays&&!p.more&&!p.wantsLess&&!p.asks&&!p.meals.add.length&&(!p.days||p.days===done.days)&&done.kind===kind){
+    if(done&&!open&&pays&&!p.more&&!p.wantsLess&&!p.asks&&!extra&&!p.meals.add.length&&(!p.days||p.days===done.days)&&done.kind===kind){
       if(p.keep&&done.back&&counterpart)return tipOnly(state,counterpart,done.back);
       return dealAct(state,'settled',counterpart,{en:'Already paid',es:'Ya está pagado'},{en:'It is already paid: '+daysText(done.days,done.kind,'en')+'. Nothing more was charged.',es:'Ya está pagado: '+daysText(done.days,done.kind,'es')+'. No se ha cobrado nada más.'},
         {en:spoken(counterpart,'en','waves the coin away.','You’ve paid already, '+daysText(done.days,done.kind,'en')+'. Put that away.','It is already paid. Nothing more was charged.'),es:spoken(counterpart,'es','aparta la moneda con un gesto.','Ya me pagaste, '+daysText(done.days,done.kind,'es')+'. Guarda eso.','Ya está pagado. No se ha cobrado nada más.')},{dealStage:'settled'});
@@ -1020,6 +1029,8 @@ export function createEngine({ world, scenarios = [] }) {
     // the player acts on it, at the Atlas price, with a breakfast the keeper promised kept.
     let days=p.days,gift=open?.gift||null,told=null,meals=new Set(open&&!p.week?open.meals:[]),addon=false;
     if(!days&&!open&&mine&&host&&p.meals.add.length&&(pays||p.extra||p.asks||/\b(?:agreg|anad|inclu|sum|add|include)\w*/u.test(p.text))){days=nightsLeft(room,state.time.elapsedMinutes);addon=true;}
+    // Only a bath, or a bath with meals for the room already paid.
+    if(!days&&!open&&extra){days=1;addon=true;}
     const last=host&&!open&&!done&&!addon?(host.lastExchange||(sameSpot(state,state.history.lastExchange)&&state.history.focus===host.id?state.history.lastExchange:null)):null;
     if(last&&kind==='lodging'){
       const reply=dealDays(last.reply),before=dealDays(last.player);
@@ -1035,7 +1046,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!days&&host&&p.asks&&p.lodging)days=1;
     if(!days)return null;
     // Talk of days gone by, or of a voyage, is not an order.
-    if(!ai&&!open&&!pays&&!p.asks&&!p.wants&&!p.wantsLess&&!p.offers&&!p.extra&&!addon&&p.act!=='accept')return null;
+    if(!ai&&!open&&!pays&&!p.asks&&!p.wants&&!p.wantsLess&&!p.offers&&!p.extra&&!addon&&!extra&&p.act!=='accept')return null;
     if(p.partial&&(pays||p.act))return dealClarify(state,counterpart,{en:'I take it all at once or by the night, not in parts. Nothing was charged. Fewer nights, perhaps?',es:'Cobro todo de una vez o noche por noche, no por partes. No se ha cobrado nada. ¿Menos noches, tal vez?'});
     if(kind==='lodging'){
       if(rates.lodging==null||world.siteOf(loc.placeId,loc.siteId)?.kind==='venue')return null;
@@ -1046,11 +1057,19 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(!Number.isInteger(days)||days<1||days>MAX_DAYS||mine&&!addon&&(room.nights||1)+days>400)return dealClarify(state,counterpart,{en:'I take bookings for up to '+MAX_DAYS+' days at a time. How many shall it be?',es:'Reservo hasta '+MAX_DAYS+' días de una vez. ¿Cuántos serían?'});
     if(kind==='lodging'){for(const m of p.meals.add)meals.add(m);for(const m of p.meals.drop){meals.delete(m);if(gift)gift=gift.filter(x=>x!==m);}}else meals=new Set();
-    if(addon&&!p.meals.add.length&&!open)return null;
+    if(addon&&!p.meals.add.length&&!extra&&!open)return null;
     if(addon&&open?.addon)for(const m of open.meals)meals.add(m);
-    const party=state.party.companions.filter(id=>state.npcs[id]);
-    const guests=kind!=='lodging'?[]:[...new Set([...(open?.guests||(addon?room.guests||[]:[])),...(p.us?party:party.filter(id=>new RegExp('(?:para|con|for|with|y|and|e)\\s+(?:\\p{L}+\\s+)?'+folded(state.npcs[id].name.en).split(' ')[0].replace(/[^\p{L}]/gu,''),'u').test(p.text)))])].slice(0,6);
-    let d=priceDeal({placeId:loc.placeId,siteId:loc.siteId??null,npc:counterpart?.id||null,...(target?{target:target.id}:{}),kind,days,meals:MEALS.filter(m=>meals.has(m)),guests,...(gift?.length?{gift}:{}),...(addon?{addon:true}:{}),...(activeInn(state)&&kind==='lodging'?{innId:activeInn(state).id}:{}),...(open?.haggled?{haggled:true}:{})},addon?{...rates,lodging:0}:rates);
+    if(addon&&!mine&&meals.size)return dealClarify(state,counterpart,{en:'Meals on the bill go with a room, and you have none here. I can charge the bath alone, or a night with it all. Nothing was charged.',es:'Las comidas en la cuenta van con un cuarto, y aquí no tienes. Puedo cobrarte solo el baño, o una noche con todo. No se ha cobrado nada.'});
+    // Whoever went home for the night is not lodged. "For the two of us" is one other person, the partner before the guide.
+    const party=state.party.companions.filter(id=>state.npcs[id]&&!isOff(state.npcs[id])).sort((a,b)=>Boolean(state.npcs[a].service)-Boolean(state.npcs[b].service));
+    const two=/\b(?:los dos|las dos|ambos|ambas|both|two of us|para dos|for two)\b/u.test(p.text),servings=kind==='lodging'?{...(open?.servings||{}),...(p.servings||{})}:{};
+    for(const m of Object.keys(servings))if(!meals.has(m))delete servings[m];
+    const extras=kind!=='lodging'||p.extras?.none?null:extra?{...(open?.extras||{}),...extra}:open?.extras||null;
+    const guests=kind!=='lodging'?[]:[...new Set([...(open?.guests||(addon?room?.guests||[]:[])),...(p.us?(two?party.slice(0,1):party):party.filter(id=>new RegExp('(?:para|con|for|with|y|and|e)\\s+(?:\\p{L}+\\s+)?'+folded(state.npcs[id].name.en).split(' ')[0].replace(/[^\p{L}]/gu,''),'u').test(p.text)))])].slice(0,6);
+    // Two breakfasts for one night are for two: the companion beside the player eats too.
+    for(const id of party)if(!guests.includes(id)&&guests.length<6&&Object.values(servings).some(n=>n>days*(1+guests.length)))guests.push(id);
+    let d=priceDeal({placeId:loc.placeId,siteId:loc.siteId??null,npc:counterpart?.id||null,...(target?{target:target.id}:{}),kind,days,meals:MEALS.filter(m=>meals.has(m)),guests,...(gift?.length?{gift}:{}),...(addon?{addon:true}:{}),...(Object.keys(servings).length?{servings}:{}),...(extras?{extras}:{}),...(activeInn(state)&&kind==='lodging'?{innId:activeInn(state).id}:{}),...(open?.haggled?{haggled:true}:{})},addon?{...rates,lodging:0}:rates);
+    if(pays&&d.extras&&done?.key===billKey(d)&&!/\b(?:otr[oa]|another|segund[oa]|second)\b/u.test(p.text.replace(/\b(?:otra noche|another night)\b/gu,'')))return dealAct(state,'settled',counterpart,{en:'Already paid',es:'Ya está pagado'},{en:'It is already paid: '+termsText(d,dealMoney,state.npcs,'en')+'. Nothing more was charged.',es:'Ya está pagado: '+termsText(d,dealMoney,state.npcs,'es')+'. No se ha cobrado nada más.'},{en:spoken(counterpart,'en','waves the coin away.','That is paid already. Put it away.','It is already paid.'),es:spoken(counterpart,'es','aparta la moneda con un gesto.','Eso ya está pagado. Guárdala.','Ya está pagado.')},{dealStage:'settled'});
     if(open?.discount)d.discount=Math.min(d.base-1,Math.floor(open.discount*d.base/open.base));
     if(d.base<1||d.base>LIMITS.bits)return null;
     const total=dealTotal(d);
@@ -1066,7 +1085,7 @@ export function createEngine({ world, scenarios = [] }) {
     const agreed=pays||(open||told?.includes(total))&&p.act==='accept'||open&&p.act==='yes'&&open.turn===state.history.turns;
     // A figure the keeper gave in the story that does not match the Atlas is shown, never charged by surprise.
     if(agreed&&!(p.asks&&p.act!=='pay')&&!(told?.length&&!told.includes(total)&&!(p.given>=total)&&!p.days))return dealPay(state,d,counterpart,p);
-    return p.asks||p.days||p.meals.add.length||p.meals.drop.length||p.extra||p.wantsLess||pays?dealQuote(state,d,counterpart):null;
+    return p.asks||p.days||p.meals.add.length||p.meals.drop.length||p.extra||extra||p.wantsLess||pays?dealQuote(state,d,counterpart):null;
   }
 
   // The clothing counter keeps its own basket (purchaseOffer); this adds bargaining, change and "keep it" to it.
@@ -2116,7 +2135,7 @@ export function createEngine({ world, scenarios = [] }) {
       personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
       localScene: roomScene(state),
       ...(activeShop(state)?{clothingShop:{keeper:activeShop(state).id,name:textOf(activeShop(state).name,lang)}}:{}),
-      ...(activeInn(state)?{publicInn:{keeper:activeInn(state).id,name:textOf(activeInn(state).name,lang)}}:{}),
+      ...(activeInn(state)?{publicInn:{keeper:activeInn(state).id,name:textOf(activeInn(state).name,lang),prices:innPrices(state,lang)}}:{}),
       companions:partyPresence(state).map(n=>({...n,name:textOf(n.name,lang)})),
       lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:activeRoom(state).inside,minutesLeft:roomView(state).minutesLeft,nightsLeft:roomView(state).nightsLeft,...(roomView(state).board.length?{mealsIncluded:roomView(state).board.map(b=>({meal:textOf(b.name,lang),left:b.left,...(b.today?{hadToday:true}:{})}))}:{}),...(roomView(state).shares.length?{alsoPaidFor:roomView(state).shares.map(n=>textOf(n,lang))}:{}),guest:state.lodging.guestId,invited:state.lodging.invitedId}:null,
       ...(tradeContext(state)?{trade:tradeContext(state)}:{}),
@@ -2685,7 +2704,9 @@ export function createEngine({ world, scenarios = [] }) {
     // look for a button left them locked in.
     if(!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
-      if(note&&note.length<=480&&exitOffer(state,affordances(state,catalog),note))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
+      // "(I pay the extra night and the bath)" pays: the note says it is done, and the keeper is here to take it.
+      const bill=note&&note.length<=480&&!/[?¿]/u.test(note)?dealRequest(state,note):null;
+      if(note&&note.length<=480&&(bill?.dealStage==='paid'||exitOffer(state,affordances(state,catalog),note)))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
     }
     const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
     const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;

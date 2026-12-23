@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: one bill at the inn (`flare/solo-inn-tab`)
+
+- Owner playtest: he said in a private note that he paid the extra night, two breakfasts and a hot bath with two extra buckets. The DM answered that the services still had to be priced and charged nothing.
+- The stay deal (`deals.mjs`) now takes counted meals ("two breakfasts"), "another night" without a number, a hot bath and extra buckets, all in one bill. It can be asked, bargained, accepted or paid, in a scene or in a private note that says it is paid. A bath can be paid alone.
+- **House prices, not canon:** the Atlas publishes none for a bath. It costs what a common-table meal does, 3 Bits. Water is a Bit for two buckets, as the Atlas says. Kafeii may set another price: `dealRates` in `deals.mjs`.
+- The DM receives the inn's prices. The same bill said again moments later is not charged twice. "For the two of us" is the partner, and whoever went home for the night is not lodged or charged.
+- No migration, client, model, budget or canon change. `solo/tests/server-inn-bill-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: Workers Paid limits (`flare/solo-paid-limits`)
 
 - Kafeii says that he has activated Workers Paid (USD 5 a month) after the turns cut by the Free plan's processor limit.

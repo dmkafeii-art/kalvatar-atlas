@@ -18,6 +18,7 @@ const N = `(\\d{1,4}|${Object.keys(NUM).sort((a, b) => b.length - a.length).join
 const COUNT = new RegExp(`(?<![\\p{L}\\p{N}.,])${N}\\s+(?:(?:mas|more|whole|full|extra|additional|another|proxim[oa]s|siguientes|next|enter[oa]s?|complet[oa]s?)\\s+)?(dias?|noches?|days?|nights?|jornadas?|ciclos?|cycles?|mes|meses|months?|semanas?|weeks?)(?![\\p{L}])`, 'gu');
 const COIN_BEFORE = /\b(?:bits?|olas?|tides?|mareas?|anchors?|anclas?|orsal(?:e?s)?)\s*$/u;
 
+const AGAIN = /\b(?:(?:otra|una segunda) noche|(?:la|una) noche (?:adicional|extra|mas|siguiente)|noche adicional|another night|(?:the|an) (?:extra|additional) night|one more night)\b/u;
 // A stay in days. A jornada, like the Cycle, is ten days in Kalvatar; the islands have no seven-day week, so
 // "a week" is never priced by guesswork: the keeper asks which one is meant.
 export function dealDays(text) {
@@ -31,6 +32,8 @@ export function dealDays(text) {
     const unit = /^(?:jornada|ciclo|cycle)/.test(m[2]) ? CYCLE : /^(?:mes|month)/.test(m[2]) ? MONTH : 1;
     return { days: Math.round((n + (unit > 1 ? half : 0)) * unit), ...(unit === CYCLE ? { cycles: n } : {}) };
   }
+  // "La noche adicional", "another night": one more, without a number.
+  if (AGAIN.test(t)) return { days: 1, again: true };
   if (/\b(?:esta noche|por hoy|tonight|for the night|por la noche|por una noche)\b/u.test(t)) return { days: 1, tonight: true };
   return { days: null };
 }
@@ -46,6 +49,35 @@ export function dealMeals(text) {
   }
   if (FULL_BOARD.test(t)) for (const k of MEALS) if (!add.includes(k) && !drop.includes(k)) add.push(k);
   return { add, drop };
+}
+
+// "Dos desayunos": how many plates, when the player counts them.
+export function dealServings(text) {
+  const t = fold(text), out = {};
+  for (const k of MEALS) {
+    const m = t.match(new RegExp(`(?<![\\p{L}\\p{N}])${N} (?:(?:buen(?:os|as)?|good|hot) )?${MEAL_WORDS[k]}(?![\\p{L}])`, 'u'));
+    if (m && !/^(?:a|an|un|una)$/u.test(m[1])) { const n = /^\d/.test(m[1]) ? Number(m[1]) : NUM[m[1]]; if (n >= 1 && n <= 60) out[k] = n; }
+  }
+  return out;
+}
+// A hot bath in the room, and buckets of water beyond the first filling.
+const BATH = new RegExp(`(?:(?<![\\p{L}\\p{N}])${N} |\\b(?:el|los|al|del|nuestro|mi|the|our|my|hot) )?\\b(?:ban[oa]s?|tinas?|baths?|bathtubs?|tubs?)\\b(?! (?:de|of) (?:sangre|arena|sol|multitudes|sand|blood))`, 'u');
+const NO_BATH = /\b(?:sin|no|without|skip|quita|quitame|drop|cancel\w*) (?:(?:el|la|the|un|una|a) )?(?:hot )?(?:ban[oa]s?|tina|baths?|tub)\b|\b(?:al|voy al|ir al|to the) (?:bano|bathroom)\b(?! caliente)/u;
+const BUCKETS = new RegExp(`(?:(?<![\\p{L}\\p{N}])${N} )?(?:(?:extra|more|additional) )?(?:cub(?:os|o|etas?)|baldes?|buckets?|pails?)(?![\\p{L}])`, 'u');
+export function dealExtras(text) {
+  const t = fold(text), out = {}, count = m => m[1] ? (/^\d/.test(m[1]) ? Number(m[1]) : NUM[m[1]]) : null;
+  if (NO_BATH.test(t)) return { none: true };
+  const bath = t.match(BATH); if (!bath) return out;
+  out.bath = Math.max(1, Math.min(EXTRA_MAX, count(bath) || 1));
+  const water = t.match(BUCKETS); if (water) out.bucket = Math.max(1, Math.min(EXTRA_MAX, count(water) || (/s$/u.test(water[0]) ? 2 : 1)));
+  return out;
+}
+const EXTRA_MAX = 12;
+export const extrasBits = (x, rates) => (x?.bath || 0) * rates.bath + Math.ceil((x?.bucket || 0) / 2) * rates.water;
+export function extrasText(x, lang) {
+  if (!x?.bath) return '';
+  const es = lang === 'es', n = x.bath, w = x.bucket || 0;
+  return (es ? (n > 1 ? n + ' baños calientes' : 'un baño caliente') : (n > 1 ? n + ' hot baths' : 'a hot bath')) + (w ? (es ? ' con ' + w + (w > 1 ? ' cubos extra' : ' cubo extra') : ' with ' + w + (w > 1 ? ' extra buckets' : ' extra bucket')) : '');
 }
 
 const LODGING = /\b(?:habitacion(?:es)?|cuartos?|alojamiento|hospedaje|hosped\w+|aloj\w+|estancia|estadia|posada|pieza|rooms?|lodgings?|stay(?:ing)?|inn|bed|cama|noches?|nights?|quedar(?:me|nos)|me quedo|nos quedamos)\b/u;
@@ -80,7 +112,7 @@ const clausesOf = raw => (String(raw || '').replace(/["“”«»]/gu, ' ').matc
 export function readDeal(raw, { judge = () => null } = {}) {
   const text = String(raw || '').replace(/["“”«»]/gu, ' '), t = fold(text).replace(/[*_]/gu, ' ').replace(/\s+/gu, ' ').trim();
   if (!t || t.length > 500) return null;
-  const clauses = clausesOf(raw), stay = dealDays(t), meals = dealMeals(t);
+  const clauses = clausesOf(raw), stay = dealDays(t), meals = dealMeals(t), extras = dealExtras(t);
   // A clause pays only when it is a plain act: not a question, a refusal, a maybe or a plan for later. Asking the
   // keeper to please charge a stated stay is itself the request.
   const acts = clauses.map(c => {
@@ -89,7 +121,7 @@ export function readDeal(raw, { judge = () => null } = {}) {
     if (why) return null;
     return PAY.test(f) ? 'pay' : ACCEPT.test(f) ? 'accept' : YES.test(f) ? 'yes' : null;
   });
-  const spans = coinSpans(t), out = { text: t, ...stay, meals, lodging: LODGING.test(t), us: US.test(t), more: MORE.test(t), cancel: CANCEL.test(t),
+  const spans = coinSpans(t), out = { text: t, ...stay, meals, servings: dealServings(t), extras, lodging: LODGING.test(t), us: US.test(t), more: MORE.test(t), cancel: CANCEL.test(t),
     act: acts.includes('pay') ? 'pay' : acts.includes('accept') ? 'accept' : acts.includes('yes') ? 'yes' : null,
     asks: ASKING.test(t), wants: WISH.test(t) && !PAST.test(t), partial: PARTIAL.test(t), keep: REST.test(t) && KEEP.test(t), hire: Object.keys(HIRES).find(k => HIRES[k].test(t)) || null,
     given: null, tip: null, less: null, offer: null, amount: null };
@@ -106,7 +138,7 @@ export function readDeal(raw, { judge = () => null } = {}) {
   out.wantsLess = out.less != null || out.percent != null || LESS.test(t);
   out.offers = out.amount != null && !out.keep && OFFER.test(t);
   out.extra = /\b(?:un|una|algo|a|some|little) ?(?:poco )?(?:extra|adicional|more|mas)\b/u.test(t) && meals.add.length > 0;
-  const said = out.days || out.week || meals.add.length || meals.drop.length || out.act || out.tip || out.given || out.wantsLess || out.offers || out.keep || out.hire || out.cancel || out.asks;
+  const said = out.days || extras.bath || out.week || meals.add.length || meals.drop.length || out.act || out.tip || out.given || out.wantsLess || out.offers || out.keep || out.hire || out.cancel || out.asks;
   return said ? out : null;
 }
 
@@ -118,7 +150,7 @@ export function onlyBusiness(raw) {
   const spoken = String(raw || '').replace(/\*[^*]*\*/gu, ' ');
   return clausesOf(spoken).every(c => {
     const f = fold(c).replace(/[.!?,]+/gu, ' ').trim();
-    return COURTESY.test(f) || BUSINESS.some(r => r.test(f)) || YES.test(f) || dealDays(f).days || dealMeals(f).add.length || coinSpans(f).length;
+    return COURTESY.test(f) || dealExtras(f).bath || BUSINESS.some(r => r.test(f)) || YES.test(f) || dealDays(f).days || dealMeals(f).add.length || coinSpans(f).length;
   });
 }
 
@@ -129,6 +161,9 @@ export function dealRates(world, placeId) {
   return {
     lodging: room?.price ?? null,
     meal: low(/^A common-table meal/i),
+    // House prices of this game, not Atlas canon: the Atlas publishes none for a bath. It costs what a common-table
+    // meal does; water is a Bit for two buckets, which the Atlas does say.
+    bath: low(/^A common-table meal/i) || 3, water: 1,
     horse: region === 'northern-frontier' ? low(/^A horse hired for a day/i) : null,
     cart: region === 'southern-wilds' ? low(/^A saurian-cart and driver for a day/i) : null,
     // jobs-and-wages, "Hiring by the day": the low end of each published range; guides cost double on the ice.
@@ -140,8 +175,9 @@ export const HIRE_NAMES = Object.freeze({ lodging: { en: 'private room', es: 'cu
 
 export function priceDeal(d, rates) {
   const people = 1 + (d.guests?.length || 0), charged = d.meals.filter(m => !(d.gift || []).includes(m));
-  const room = rates[d.kind] * d.days, board = charged.length * people * d.days * (rates.meal || 0);
-  return { ...d, unit: rates[d.kind], board, base: room + board };
+  const room = rates[d.kind] * d.days, plates = m => d.servings?.[m] || people * d.days, extra = d.extras ? extrasBits(d.extras, rates) : 0;
+  const board = charged.reduce((n, m) => n + plates(m), 0) * (rates.meal || 0);
+  return { ...d, unit: rates[d.kind], per: rates.meal || 0, board, ...(extra ? { extra } : {}), base: room + board + extra };
 }
 export const dealTotal = d => d.base - (d.discount || 0);
 
@@ -171,6 +207,10 @@ export function bargain(npc, days, base, ask) {
 const isInt = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
 const mealList = v => Array.isArray(v) && v.length <= 3 && new Set(v).size === v.length && v.every(m => MEALS.includes(m));
 const people = (v, state) => Array.isArray(v) && v.length <= 6 && new Set(v).size === v.length && v.every(id => typeof id === 'string' && state.npcs[id]);
+const goodExtras = x => x && typeof x === 'object' && Object.keys(x).every(k => ['bath', 'bucket'].includes(k) && isInt(x[k], 1, 12)) && x.bath >= 1;
+const goodServings = x => x && typeof x === 'object' && Object.keys(x).every(k => MEALS.includes(k) && isInt(x[k], 1, 60));
+// The same bill, word for word in what it buys.
+export const billKey = d => [d.kind, d.addon ? 0 : d.days, d.meals.join('+'), JSON.stringify(d.servings || {}), JSON.stringify(d.extras || {}), d.guests.length].join('|').slice(0, 160);
 export function validateDeals(state, world, LIMITS, fail) {
   const r = state.lodging;
   if (r) {
@@ -185,7 +225,9 @@ export function validateDeals(state, world, LIMITS, fail) {
   }
   const d = state.history?.deal;
   if (d != null && (!isInt(d.turn, 1, state.history.turns) || !world.isPlace(d.placeId) || !Object.hasOwn(HIRE_NAMES, d.kind) || !isInt(d.days, 1, MAX_DAYS) || !mealList(d.meals) || !people(d.guests, state) || !isInt(d.base, 1, LIMITS.bits) || !isInt(d.discount || 0, 0, d.base - 1) || (d.npc != null && !state.npcs[d.npc]))) fail('deal');
+  if (d != null && (d.extras != null && !goodExtras(d.extras) || d.servings != null && !goodServings(d.servings))) fail('deal extras');
   const s = state.history?.settled;
+  if (s != null && s.key != null && (typeof s.key !== 'string' || s.key.length > 160)) fail('settled key');
   if (s != null && (!isInt(s.turn, 1, state.history.turns) || !isInt(s.total, 1, LIMITS.bits) || !world.isPlace(s.placeId) || !Object.hasOwn(HIRE_NAMES, s.kind) || !isInt(s.days, 1, MAX_DAYS))) fail('settled deal');
 }
 export const activeServices = state => (state.services || []).filter(s => state.time.elapsedMinutes < s.expiresAt);
@@ -197,15 +239,17 @@ export function settleDeal(state, d, { turn, total }) {
   if (d.kind === 'lodging') {
     const old = state.lodging && now < state.lodging.expiresAt && state.lodging.placeId === loc.placeId && (state.lodging.siteId ?? null) === (loc.siteId ?? null) ? state.lodging : null;
     const r = old || { placeId: loc.placeId, siteId: loc.siteId ?? null, paidBits: 0, startAt: now, expiresAt: now, nights: 0, inside: false, guestId: null, invitedId: null, ...(d.innId ? { innId: d.innId } : {}) };
+    // A bath alone books nothing: without a room there is nothing to keep.
+    const nothing = d.addon && !d.meals.length;
     // "Add lunches" to nights already paid buys meals, not more nights.
     r.nights = (old ? old.nights || 1 : 0) + (d.addon ? 0 : d.days);
     r.expiresAt = r.startAt + r.nights * DAY;
     r.paidBits += total;
     const meals = { ...(r.meals || {}) };
-    for (const m of d.meals) meals[m] = (meals[m] || 0) + d.days;
+    for (const m of d.meals) meals[m] = (meals[m] || 0) + (d.servings?.[m] ? Math.ceil(d.servings[m] / (1 + d.guests.length)) : d.days);
     if (Object.keys(meals).length) r.meals = meals;
     r.guests = [...new Set([...(r.guests || []), ...d.guests])];
-    state.lodging = r;
+    if (!nothing || old) state.lodging = r;
   } else {
     const same = (state.services || []).find(s => s.kind === d.kind && (s.npc || null) === (d.target || null) && s.placeId === loc.placeId && now < s.expiresAt);
     if (same) { same.days += d.days; same.expiresAt += d.days * DAY; same.paidBits += total; }
@@ -213,18 +257,22 @@ export function settleDeal(state, d, { turn, total }) {
     if (d.target && state.npcs[d.target]?.service) state.npcs[d.target].service.paid = true;
   }
   delete state.history.deal;
-  state.history.settled = { turn, npc: d.npc || null, kind: d.kind, days: d.days, total, placeId: loc.placeId, siteId: loc.siteId ?? null };
+  state.history.settled = { turn, npc: d.npc || null, kind: d.kind, days: d.days, total, placeId: loc.placeId, siteId: loc.siteId ?? null, key: billKey(d) };
 }
 
 // ---------------------------------------------------------------- words for the player, both languages
 const list = (xs, lang) => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + (lang === 'es' ? ' y ' : ' and ') + xs.at(-1);
 export const daysText = (n, kind, lang) => { const night = kind === 'lodging', es = lang === 'es'; return n + ' ' + (es ? (night ? (n === 1 ? 'noche' : 'noches') : (n === 1 ? 'día' : 'días')) : (night ? (n === 1 ? 'night' : 'nights') : (n === 1 ? 'day' : 'days'))) + (n === CYCLE ? (es ? ' (una jornada)' : ' (a full Cycle)') : ''); };
 export const mealText = (meals, lang) => list(MEALS.filter(m => meals.includes(m)).map(m => MEAL_NAMES[m][lang]), lang);
+const PLATES = { breakfast: ['breakfasts', 'desayunos'], lunch: ['lunches', 'almuerzos'], dinner: ['dinners', 'cenas'] };
+export const boardText = (d, lang) => list(MEALS.filter(m => d.meals.includes(m)).map(m => d.servings?.[m] > 1 ? d.servings[m] + ' ' + PLATES[m][lang === 'es' ? 1 : 0] : MEAL_NAMES[m][lang]), lang);
 export function termsText(d, money, npcs, lang) {
   const es = lang === 'es', who = d.guests.map(id => npcs[id]?.name?.[lang] || npcs[id]?.name?.en).filter(Boolean);
-  const what = d.addon ? mealText(d.meals, lang) + (es ? ' por ' : ' for ') + daysText(d.days, d.kind, lang)
-    : HIRE_NAMES[d.kind][lang] + (es ? ' por ' : ' for ') + daysText(d.days, d.kind, lang) + (d.meals.length ? (es ? ', con ' : ', with ') + mealText(d.meals, lang) : '');
-  return what + (who.length ? (es ? ', para ti y ' : ', for you and ') + list(who, lang) : '') + (d.discount ? (es ? ', con ' + money(d.discount, lang) + ' de rebaja' : ', with ' + money(d.discount, lang) + ' off') : '');
+  const extra = extrasText(d.extras, lang);
+  if (d.addon && !d.meals.length) return extra + (d.discount ? (es ? ', con ' + money(d.discount, lang) + ' de rebaja' : ', with ' + money(d.discount, lang) + ' off') : '');
+  const what = d.addon ? boardText(d, lang) + (d.servings && Object.keys(d.servings).length ? '' : (es ? ' por ' : ' for ') + daysText(d.days, d.kind, lang))
+    : HIRE_NAMES[d.kind][lang] + (es ? ' por ' : ' for ') + daysText(d.days, d.kind, lang) + (d.meals.length ? (es ? ', con ' : ', with ') + boardText(d, lang) : '');
+  return what + (extra ? (es ? ', más ' : ', plus ') + extra : '') + (who.length ? (es ? ', para ti y ' : ', for you and ') + list(who, lang) : '') + (d.discount ? (es ? ', con ' + money(d.discount, lang) + ' de rebaja' : ', with ' + money(d.discount, lang) + ' off') : '');
 }
 
 // ---------------------------------------------------------------- keeping the story from reopening a closed bill
