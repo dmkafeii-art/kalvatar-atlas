@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: a turn whose answer was lost (`flare/solo-stuck-turn`)
+
+- Owner playtest: "The previous turn is still processing" with a 90-second wait. Most likely the phone lost the connection, the request was cut, and the save stayed held until the lease ran out.
+- The Worker now keeps working on the turn after the connection drops (`waitUntil`; the platform gives it about 30 more seconds).
+- The screen asks by itself every few seconds whether the turn arrived (`checkOnly`). Asking never plays, charges or calls a model. A saved turn appears alone; an unsaved one keeps its text, to retry or edit. It is never sent again without the player.
+- The wait shown is the time really left, and asking no longer uses the turns-per-minute allowance.
+- Client `alpha.mjs?v=72`. No migration, model, budget or canon change. `solo/tests/server-lost-turn-check.mjs` and new steps in `ui-browser-check.mjs`.
+- Kafeii (23 Dec): Flare publishes playtest fixes to `nova/solo-rpg` as soon as the checks pass, without asking each time.
+
 ## 23 Dec — Flare: nobody is locked in the inn (`flare/solo-leave-inn`)
 
 - Owner playtest: he wrote that he and his partner left the inn. The DM answered out of character that he should use "the option to leave", and that option was not among the suggested ones.
