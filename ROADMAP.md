@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec, owner playtest; local tests passed, full CI pending):** nights, meals, bath and water in one inn bill, paid in the player's own words. Branch `flare/solo-inn-tab`.
+- **In review — Flare (23 Dec, Kafeii's request; local tests passed, full CI pending):** bills that the DM proposes and the player pays. Next: the Adventurers tables. Branch `flare/solo-receipts`.
+
+- **Merged — Flare (23 Dec, #209):** nights, meals, bath and water in one inn bill, paid in the player's own words. Branch `flare/solo-inn-tab`.
 
 - **Merged — Flare (23 Dec, #207):** less processor time per turn, warm start, and the plain hour beside the watches. Branch `flare/solo-cpu`.
 

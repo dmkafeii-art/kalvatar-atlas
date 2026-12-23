@@ -1,3 +1,4 @@
+import { validateBill } from './receipts.mjs';
 import { validateBanking } from './banking.mjs';
 import { validateEquipment } from './pack.mjs';
 import { validateCustomInventory } from './inventory-corrections.mjs';
@@ -166,6 +167,7 @@ export function validateState(state, world) {
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateDeals(state,world,LIMITS,fail);
+  validateBill(state,LIMITS,world,fail);
   validateDebts(state,LIMITS,fail);
   validateTable(state,world,LIMITS,fail);
   validateContacts(state,world);
