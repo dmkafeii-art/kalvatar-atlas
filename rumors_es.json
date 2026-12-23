@@ -124,7 +124,7 @@
  },
  {
   "id": "rumor-12",
-  "text": "Los [[Elfos de la Escarcha|Frost Elves]] dejaron de saquear la [[Bóveda Auroral|Auroral Vault]]. Los Elfos de la Escarcha dicen que Vukharr está soñando con algo nuevo.",
+  "text": "Los [[elfoescarchas|Frost Elves]] dejaron de saquear la [[Bóveda Auroral|Auroral Vault]]. Los elfoescarchas dicen que Vukharr está soñando con algo nuevo.",
   "heardAt": "se oye en la [[Extensión Helada|Icy Expanse]]",
   "region": "Icy Expanse",
   "entries": [
@@ -576,7 +576,7 @@
  },
  {
   "id": "rumor-58",
-  "text": "Un gigante de [[Elfo de la Escarcha|Frost Elf]] camina por el hielo con un sacerdote encapuchado que nunca come. Los [[Cazadores|Hunters]] publicaron un contrato por él, y lo tomó [[Albion Tempestad|Albion Tempest]].",
+  "text": "Un [[elfoescarcha|Frost Elf]] gigante camina por el hielo con un sacerdote encapuchado que nunca come. Los [[Cazadores|Hunters]] publicaron un contrato por él, y lo tomó [[Albion Tempestad|Albion Tempest]].",
   "heardAt": "un escribiente de la [[Logia|Lodge]] de [[Bastión de Escarcha|Frosthold]]",
   "region": "All regions",
   "entries": [
@@ -878,7 +878,7 @@
  },
  {
   "id": "rumor-91",
-  "text": "Un [[Elfo de la Escarcha|Frost Elf]] dejó un armiño bufanda en la puerta de un forastero durante la [[Larga Noche|Long Night]], y el forastero sobrevivió.",
+  "text": "Un [[elfoescarcha|Frost Elf]] dejó un armiño bufanda en la puerta de un forastero durante la [[Larga Noche|Long Night]], y el forastero sobrevivió.",
   "heardAt": "se oye en [[Bastión de Escarcha|Frosthold]]",
   "region": "Icy Expanse",
   "entries": [
@@ -1195,7 +1195,7 @@
  },
  {
   "id": "rumor-126",
-  "text": "[[Hrothgar Vena de Hielo|Hrothgar Icevein]]: caza a los [[Elfos de la Escarcha|Frost Elves]] que lo desterraron.",
+  "text": "[[Hrothgar Vena de Hielo|Hrothgar Icevein]]: caza a los [[elfoescarchas|Frost Elves]] que lo desterraron.",
   "heardAt": "los muelles, sobre los [[Más Buscados|Most Wanted]]",
   "region": "All regions",
   "entries": [
@@ -2732,7 +2732,7 @@
  {
   "id": "rumor-frost-elves-2",
   "text": "Hay un cazador viejo en uno de los salones hondos que nunca se ha pintado. Ya era viejo cuando sus abuelas eran niñas. A él le dan de comer primero.",
-  "heardAt": "se lo oyó a un guía elfo de la Escarcha, después de la tercera copa",
+  "heardAt": "se lo oyó a un guía elfoescarcha, después de la tercera copa",
   "region": "Icy Expanse",
   "entries": [
    "frost-elves"

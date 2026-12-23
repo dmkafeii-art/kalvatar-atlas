@@ -43,7 +43,7 @@ ok(!/innerHTML\s*=|insertAdjacentHTML|outerHTML\s*=|document\.write|eval\(|new F
 const origins = readFileSync(new URL('.solo-build/client/origins.js',root),'utf8');
 ok(!/innerHTML\s*=|insertAdjacentHTML|outerHTML\s*=|document\.write|eval\(|new Function|fetch\(/.test(origins), 'origins never writes HTML strings, evaluates code or fetches data');
 const fetches = [...ui.matchAll(/fetch\(\s*([^,)]+)/g)].map(m => m[1].trim());
-ok(fetches.every(f => /^'\/api\/solo\/'\s*\+|^'\/data\/catalog\.public\.json|^path$/.test(f)), `same-origin fetches only (${fetches.join(' | ')})`);
+ok(fetches.every(f => /^'\/api\/solo\/'\s*\+|^'\/data\/catalog\.public\.json|^'\/'$|^path$/.test(f)), `same-origin fetches only (${fetches.join(' | ')})`);
 
 const headers = texts.find(([f]) => f === '_headers')[1];
 ok(/Content-Security-Policy: default-src 'self'/.test(headers) && !/unsafe-inline|unsafe-eval|\*/.test(headers.split('Content-Security-Policy:')[1].split('\n')[0]), 'strict CSP, no inline or eval, no wildcards');
