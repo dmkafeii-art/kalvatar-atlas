@@ -1356,7 +1356,7 @@ function applyEntryIllustrations(entries) {
  if(tableTwelve?.entries_es&&Pack2.data?.entries_es)Object.assign(Pack2.data.entries_es,tableTwelve.entries_es);
  addFishbreadEntry(input, Pack2.data.entries_es);
  applyEntryIllustrations(input);entries=await Pack2.prepare(input);await window.AtlasLibrary?.ready;byId=Object.fromEntries(entries.map(e=>[e.id,e]));
- const optional=async name=>{try{const r=await fetch(name+'?v=93');const data=r.ok?await r.json():[];return Array.isArray(data)?data:[]}catch{return []}};
+ const optional=async name=>{try{const r=await fetch(name+'?v=94');const data=r.ok?await r.json():[];return Array.isArray(data)?data:[]}catch{return []}};
  [rumors,timeline]=await Promise.all([optional('rumors.json'),optional('timeline.json')]);
  for(const e of entries)e.searchText=fold([e.title,e.summary,e.subtitle,e.region,categories[e.category].name,...(e.aliases||[]),...e.sections.flatMap(s=>[s.title,...(s.paragraphs||[]),...(s.list||[]),...(s.table?[s.table.caption,...s.table.headers,...s.table.rows.flat()]:[])]),...e.facts.flat(),creatureKinds[e.creatureKind]||''].join(' '));
  AtlasSearch.index(entries);

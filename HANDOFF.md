@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-23, Flare: elfoescarcha
+
+- From Kafeii: in Spanish both names are used, and "elfoescarcha" is the more common and colloquial one. The Spanish `frost-elves` entry says so. "Elfos de la Escarcha" stays as the full name in titles, cards and narration.
+- Rumors and quoted speech in Spanish now say "elfoescarcha", plural "elfoescarchas", the same for any gender. Three aliases added, so it links and can be searched. English is unchanged.
+- `data/adventure-tables.json` and `data/bestiary.json` rebuilt. Versions: `pack2.js` data v182, rumors v94.
+
 ## 22 Dec — Nova: local discoveries
 
 Owner-approved lightweight public city catalog: captures only named save-local people and active clothing/inn keepers from the owner's committed public scenes. No old transcript backfill, other-player capture, or automatic canon. Provisional bilingual headings/descriptions, optional editorial owner/staff/specialty/attributed quote. Owner review in RPG administration; approved records exposed by public GET /api/solo/discoveries?place=<id>, private queue stored under atlas.discovery: in existing D1 settings. Approved inns/clothing shops are authoritative named engine destinations, including multiple venues in one district, with persistent keepers. NPC directory facts are lore, not automatic NPC spawns. Synthetic SQLite/privacy/API and EN/ES engine regression passed; full CI and deployments pending.
