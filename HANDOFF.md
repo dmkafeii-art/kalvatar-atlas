@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: Workers Paid limits (`flare/solo-paid-limits`)
+
+- Kafeii says that he has activated Workers Paid (USD 5 a month) after the turns cut by the Free plan's processor limit.
+- The published configuration now asks for 5 seconds of processor time per request. The Free plan refuses that setting, so a successful deploy also confirms the plan. If the account goes back to Free, remove `limits` in `prepare-staging.mjs` or deploys will fail.
+- No change to the AI budget, model, migration or canon.
+
 ## 23 Dec — Flare: turns cut by the processor limit, and the plain hour (`flare/solo-cpu`)
 
 - Owner playtest: turns kept failing, the last with `unknown_error`. The game always names its errors, so that reply came from the platform. Best explanation, not confirmed in Workers Logs: the request passed the Free plan's 10 ms of processor time and was killed (error 1102). It also explains the saves left held (#203, #206).
