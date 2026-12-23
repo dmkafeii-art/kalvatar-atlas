@@ -192,12 +192,12 @@ function renderRecovery(){
   $('editPendingTurn').disabled=busy;
   set('retryTurn',checksLeft?tr('Comprobando…','Checking…'):remaining?tr('Reintentar en '+remaining+' s','Retry in '+remaining+'s'):tr('Reintentar misma acción','Retry same action'));
   set('editPendingTurn',tr('Editar mi acción','Edit my action'));
-  set('pendingMessage',checksLeft?tr('Tu turno puede seguir en camino. Se comprueba solo cada pocos segundos; no tienes que hacer nada.','Your turn may still be on its way. This checks by itself every few seconds; you do not have to do anything.'):confirmedUncommitted?tr('No se guardó este turno. Puedes reintentar la misma acción o editarla.','This turn was not saved. You can retry the same action or edit it.'):t('pending'));
+  set('pendingMessage',checksLeft?tr('La conexión se cortó un momento, pero tu turno sigue en camino. Aparecerá aquí solo; no tienes que hacer nada.','The connection dropped for a moment, but your turn is on its way. It will appear here by itself; you do not have to do anything.'):confirmedUncommitted?tr('No se guardó este turno. Puedes reintentar la misma acción o editarla.','This turn was not saved. You can retry the same action or edit it.'):t('pending'));
   if(pending&&!busy&&remaining)retryTimer=setTimeout(renderRecovery,1000);
 }
 // The answer to a turn can be lost while the server finishes it. Ask whether it arrived; asking never plays it,
 // so nothing is repeated or charged. A saved turn is then shown, and an unsaved one can be retried or edited.
-function startChecks(){if(!pending||reloadRequired)return;stopChecks();checksLeft=30;checkTimer=setTimeout(checkTurn,2500)}
+function startChecks(){if(!pending||reloadRequired)return;stopChecks();checksLeft=30;checkTimer=setTimeout(checkTurn,1500)}
 async function checkTurn(){
   checkTimer=null;const request=pending,id=save?.id;
   if(!request||!id||!checksLeft)return;
@@ -1057,7 +1057,7 @@ async function sendTurn(){if(busy||!pending||!save||reloadRequired||Date.now()<r
  if(r.replayed){try{await loadHistory(true)}catch(err){error(err);turns=[r,...turns.filter(t=>t.version!==r.version)]}}
  else{turns=[r,...turns.filter(t=>t.version!==r.version)];if(turns.length>50){turns=turns.slice(0,50);nextPage=turns.at(-1).version-1}}
  if(journalQuery){journalQuery=null;journalRows=[];journalNext=null;$('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false}
- }catch(err){error(err);if(err.detail?.notCommitted===true){confirmedUncommitted=true;}
+ }catch(err){if(err.code!=='turn_in_progress')error(err);if(err.detail?.notCommitted===true){confirmedUncommitted=true;}
   if(Number.isSafeInteger(err.detail?.retryAfter)&&err.detail.retryAfter>0)retryDeadline=Date.now()+Math.min(err.detail.retryAfter,86400)*1000;
   if(pending&&(err.code==='turn_in_progress'||err.code==='invalid_response'||err.status===undefined))startChecks();
   if(err.code==='narrator_boundary'){pending=null;selectedChoice=null}else if(err.status===429&&['user_budget_exhausted','global_budget_exhausted'].includes(err.code)){pending=null}else if(err.status===409&&['stale_version','turn_id_reused','turn_retconned','save_ended','checkpoint_invalid','roll_required','no_pending_roll','pending_check_invalid'].includes(err.code)){reloadRequired=true}else if(err.status>=400&&err.status<500&&err.status!==409&&err.status!==429){pending=null}}finally{busy=false;renderGame();if(advanced){const story=$('story');story.classList.remove('story-arrival');void story.offsetWidth;story.classList.add('story-arrival');scrollStory()}else if(pending){$('error').scrollIntoView({block:'start',behavior:'instant'})}}}

@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec, Kafeii's request; local tests passed, full CI pending):** a notice when a new version is out, keeping the unsent words. Branch `flare/solo-update-notice`.
+- **In review — Flare (23 Dec, owner playtest; local tests passed, full CI pending):** the save is never left held after a cut or an error. Branch `flare/solo-lease`.
+
+- **Merged — Flare (23 Dec, #205):** a notice when a new version is out, keeping the unsent words. Branch `flare/solo-update-notice`.
 
 - **Merged — Flare (23 Dec, #203):** a turn whose answer was lost finishes, and the screen finds it by itself. Branch `flare/solo-stuck-turn`.
 

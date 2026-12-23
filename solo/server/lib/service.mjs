@@ -31,7 +31,8 @@ import { splitPlayerInput } from './narrator/prompt.mjs';
 import {labOptions,labCatalog,labContext,labResult} from './narrator/lab.mjs';
 
 const MAX_BODY = 16 * 1024;
-const LEASE_SECONDS = 90;
+// Short, and renewed while the turn is alive: a turn cut off by the platform frees the save in half a minute.
+const LEASE_SECONDS = 30, LEASE_RENEW_MS = 10_000, LEASE_RENEWALS = 9;
 const MAX_ACTION_TEXT = 500;
 // Temporary alpha feature: disable here to hide the control and refuse writes.
 const RETCON_ALPHA = true, MAX_RETCON_BYTES = 512 * 1024;
@@ -664,6 +665,14 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       return error(409, 'turn_in_progress', { retryAfter: LEASE_SECONDS }, { 'Retry-After': String(LEASE_SECONDS) });
     }
     const release = () => stmt('UPDATE solo_saves SET lease_token = NULL, lease_until = NULL WHERE id = ? AND lease_token = ?', id, lease).run();
+    let renewals = 0, settle = null;
+    const beat = setInterval(() => {
+      if (++renewals > LEASE_RENEWALS) return clearInterval(beat);
+      stmt('UPDATE solo_saves SET lease_until = ? WHERE id = ? AND lease_token = ?', secs() + LEASE_SECONDS, id, lease).run().catch(() => {});
+    }, LEASE_RENEW_MS);
+    beat.unref?.();
+    // Whatever fails below, the save is never left held.
+    try {
 
     // Objective bookkeeping is private, local and zero-model. Keep the same lease, version,
     // idempotency and minute guard; refuse any unexpected model call on this path.
@@ -692,7 +701,9 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       interpret: async ctx => { if(localOnly)throw new TurnError('local_model_call','Local bookkeeping, appraisal or sale must not call a model',409); try { const r = await turnNarrator.interpret(await withCatalog(ctx)); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
       narrate: async ctx => { if(localOnly)throw new TurnError('local_model_call','Local bookkeeping, appraisal or sale must not call a model',409); try { const r = await turnNarrator.narrate(await withCatalog(ctx)); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
     };
-    const finish = async outcome => {
+    let settled = false;
+    const finish = settle = async outcome => {
+      if (settled) return; settled = true;
       const actual = usages.reduce((t, u) => t + (u.costMicro || 0), 0);
       if (reservation?.ok) await budget.settle(reservation.id, actual);
       await budget.recordUsage(usages.map(u => ({ ...u, userId: user.userId, saveId: id, turnId: body.turnId, outcome })));
@@ -776,6 +787,11 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }
     if(isOwner(user,ownerEmail)){try{await captureDiscoveries(db,engine.world,result.state,iso());}catch{/* Optional catalog must never block a committed turn. */}}
     return json(200, { ...stored, retconAvailable:Boolean(nextSecret.undo), replayed: false, view: await view(result.state), quotas: await budget.status(user.userId) });
+    } catch (e) {
+      await release().catch(() => {});
+      await settle?.('error').catch(() => {});
+      throw e;
+    } finally { clearInterval(beat); }
   }
 
   // ---------------------------------------------------------------- routing

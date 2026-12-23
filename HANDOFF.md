@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: the save is not left held (`flare/solo-lease`)
+
+- Owner playtest: "The previous turn is still processing" again, on the first send. Not confirmed from logs. The likely cause is a phone browser resending the request after a dropped connection, so the second copy meets the first one still running.
+- The hold on a save is now 30 seconds, renewed every 10 while the turn is alive (at most two minutes). It was a fixed 90. A turn cut off by the platform frees the save in half a minute.
+- Every failure after taking the hold releases it and settles usage once. Before, an error just before or after the narrator left it held for 90 seconds.
+- This case no longer shows a red error. The panel says that the turn is on its way and checks sooner. Client `alpha.mjs?v=74`.
+- No migration, model, budget or canon change. `solo/tests/server-lost-turn-check.mjs` extended.
+
 ## 23 Dec — Flare: new version notice, and elfoescarcha (`flare/solo-update-notice`)
 
 - Owner playtest: a page left open kept the old client after a release, so the fix he needed was not running.
