@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: new version notice, and elfoescarcha (`flare/solo-update-notice`)
+
+- Owner playtest: a page left open kept the old client after a release, so the fix he needed was not running.
+- The page now compares its own `alpha.mjs?v=` with the published one, when it comes back to the front and every five minutes. If a newer one is out, a notice offers "Update". It never reloads by itself.
+- The update keeps the open save, the unsent words and a turn still on its way (session storage, read once, ten minutes). It is not shown over the character form, whose answers would be lost.
+- **For every client release: bump `alpha.mjs?v=` in `alpha.html`, also when only the CSS changes, or the notice does not appear.** This one is v73, CSS v38.
+- Kafeii prefers "elfoescarcha" for a Frost Elf in Spanish: the entry, rumors and quoted lines are brought from `main` (#204) and the public catalog is rebuilt.
+- No migration, model, budget or engine change.
+
 ## 23 Dec — Flare: a turn whose answer was lost (`flare/solo-stuck-turn`)
 
 - Owner playtest: "The previous turn is still processing" with a 90-second wait. Most likely the phone lost the connection, the request was cut, and the save stayed held until the lease ran out.

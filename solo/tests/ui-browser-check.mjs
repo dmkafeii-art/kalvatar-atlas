@@ -289,6 +289,14 @@ try{
  await until(()=>ev("!document.querySelector('#editPendingTurn').hidden && !document.querySelector('#retryTurn').disabled"),'unsaved turn is reported');
  check(await ev("window.testSent===2 && document.querySelector('#pendingMessage').textContent.includes('was not saved') && document.querySelector('#freeText').value==='I nod once more'"),'an unsaved turn is never replayed on its own');
  await ev("window.testUnlose();true");await click('#editPendingTurn');await waitIdle();await ev("document.querySelector('#freeText').value='';true");
+ // A page left open learns that a newer version is out, and the reload keeps the unsent words and the save.
+ check(await ev("document.querySelector('#updateNotice').hidden"),'no notice while the page is current');
+ await ev("(()=>{const real=window.fetch.bind(window),now=Date.now;window.fetch=(url,init)=>url==='/'?Promise.resolve(new Response('<script src=\"/ui/alpha.mjs?v=9999\">')):real(url,init);Date.now=()=>now()+61000;document.dispatchEvent(new Event('visibilitychange'));Date.now=now;document.querySelector('#freeText').value='Words I had not sent';window.testOld=true;return true})()");
+ await until(()=>ev("!document.querySelector('#updateNotice').hidden"),'new version notice');
+ check(await ev("(()=>{const r=document.querySelector('#updateNotice').getBoundingClientRect(),b=document.querySelector('#updateNow').getBoundingClientRect();window.scrollTo(0,900);const s=document.querySelector('#updateNotice').getBoundingClientRect();return r.width<=innerWidth&&b.height>=44&&s.top>=0&&s.top<60&&document.documentElement.scrollWidth<=innerWidth+1})()"),'notice fits the phone and stays in sight');
+ await ev("document.querySelector('#updateNow').click();true");await until(()=>ev("!window.testOld && document.body.dataset.screen==='game' && document.querySelector('#freeText').value==='Words I had not sent'"),'same save and words after the update');await waitIdle();
+ check(await ev("document.querySelector('#updateNotice').hidden && document.querySelector('#pending').hidden && !sessionStorage.getItem('kalvatar-solo-resume-v1')"),'updated page is quiet and keeps no copy');
+ await ev("document.querySelector('#freeText').value='';true");
  check(await ev("!document.querySelector('#continuityOpen').hidden && !document.querySelector('#continuityOpen').disabled"),'companion correction available outside room');
  await click('#repairTools summary');await click('#continuityOpen');await ev("document.querySelector('#continuityNpc').value='local:contact:1';true");await click('#continuityConfirm');await waitIdle();
  check(await ev("document.querySelector('#party').textContent.includes('Iven Browser') && document.querySelector('#party').textContent.includes('With you')"),'restored contact shown as persistent companion');

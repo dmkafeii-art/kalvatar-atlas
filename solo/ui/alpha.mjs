@@ -222,7 +222,7 @@ function restorePendingInput(request){
   if(action?.type==='free')$('freeText').value=action.text;
   if(action?.type==='direction'){$('directorText').value=action.text;$('directorPanel').open=true}
 }
-function show(which){if(screen==='creation'&&which!=='creation')resetSheet('create');if(screen==='game'&&which!=='game')resetSheet('edit');screen=which;document.body.dataset.screen=which;if(which==='game')showGamePane('story',{scroll:false,clear:false});if(which!=='game')syncSoundtrack('world',lang);$('lang').disabled=which==='game'&&(busy||!!pending);for(const id of ['gate','library','creation','game','admin'])$(id).hidden=id!==which;$('home').hidden=which==='gate'||which==='library';$('adminOpen').hidden=!session?.admin||which==='gate'||which==='admin';renderBudget();set('home',tr('Mis partidas','My saves'));window.scrollTo({top:0,behavior:'instant'})}
+function show(which){queueMicrotask(renderUpdate);if(screen==='creation'&&which!=='creation')resetSheet('create');if(screen==='game'&&which!=='game')resetSheet('edit');screen=which;document.body.dataset.screen=which;if(which==='game')showGamePane('story',{scroll:false,clear:false});if(which!=='game')syncSoundtrack('world',lang);$('lang').disabled=which==='game'&&(busy||!!pending);for(const id of ['gate','library','creation','game','admin'])$(id).hidden=id!==which;$('home').hidden=which==='gate'||which==='library';$('adminOpen').hidden=!session?.admin||which==='gate'||which==='admin';renderBudget();set('home',tr('Mis partidas','My saves'));window.scrollTo({top:0,behavior:'instant'})}
 function translate(){syncSoundtrack(screen==='game'?(view?.place?.region||starts.find(s=>s.id===view?.place?.id)?.region):'world',lang);document.documentElement.lang=lang;$('gameNav').setAttribute('aria-label',tr('Navegación de partida','Game navigation'));for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=t(node.dataset.i18n);set('lang',lang==='es'?'EN':'ES');$('lang').setAttribute('aria-label',lang==='es'?'Idioma actual: español. Cambiar a inglés.':'Current language: English. Switch to Spanish.');$('musicShortcut').setAttribute('aria-label',tr('Banda sonora','Soundtrack'));$('createPortraitText').setAttribute('aria-label',tr('Prompt de retrato','Portrait prompt'));$('gamePortraitText').setAttribute('aria-label',tr('Prompt de retrato','Portrait prompt'));set('login',tr('Entrar con Google','Sign in with Google'));set('logout',tr('Cerrar sesión','Sign out'));set('adminOpen',tr('Administración','Admin'));renderBudget();set('home',tr('Mis partidas','My saves'));repaintSheet('create');repaintSheet('edit')}
 function gate(message){show('gate');set('gateMessage',message)}
 function loginMessage(session, status){
@@ -242,11 +242,41 @@ function loginMessage(session, status){
  if(Object.hasOwn(messages,status))return messages[status];
  return tr('Inicia sesión para comprobar tu invitación.','Sign in to check your invitation.');
 }
+// A page left open keeps the old client after a release. Say so, and carry the unsent words and a turn still on
+// its way through the reload. Never reloads by itself.
+const ownVersion=Number(new URL(import.meta.url).searchParams.get('v'))||0,resumeKey='kalvatar-solo-resume-v1';
+let newerVersion=false,versionAsked=0;
+async function askVersion(){
+  if(newerVersion||!ownVersion||document.visibilityState!=='visible'||Date.now()-versionAsked<60000)return;
+  versionAsked=Date.now();
+  try{const r=await fetch('/',{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;const v=Number((await r.text()).match(/\/ui\/alpha\.mjs\?v=(\d+)/)?.[1]);if(v>ownVersion){newerVersion=true;renderUpdate()}}catch{}
+}
+function renderUpdate(){
+  // Not over the character form: its answers would be lost.
+  $('updateNotice').hidden=!newerVersion||screen==='creation';$('updateNow').disabled=busy;
+  set('updateText',tr('Hay una versión nueva del juego. Lo que tengas escrito se conserva.','There is a new version of the game. What you have written is kept.'));set('updateNow',tr('Actualizar','Update'));
+}
+$('updateNow').onclick=()=>{
+  if(busy)return;
+  if(screen==='game'&&save)try{sessionStorage.setItem(resumeKey,JSON.stringify({at:Date.now(),saveId:save.id,free:$('freeText').value,director:$('directorText').value,pending:pending&&!confirmedUncommitted&&!reloadRequired?pending:null}))}catch{}
+  location.reload();
+};
+async function resumeAfterUpdate(){
+  let r=null;try{r=JSON.parse(sessionStorage.getItem(resumeKey));sessionStorage.removeItem(resumeKey)}catch{}
+  if(!r||!(Date.now()-r.at<600000)||!saves.some(s=>s.id===r.saveId))return;
+  await openSave(r.saveId);if(save?.id!==r.saveId)return;
+  const sent=r.pending,arrived=sent&&save.version!==sent.expectedVersion;
+  if(typeof r.free==='string'&&!(arrived&&sent.action?.type==='free'))$('freeText').value=r.free.slice(0,500);
+  if(typeof r.director==='string'&&r.director&&!(arrived&&sent.action?.type==='direction')){$('directorText').value=r.director.slice(0,500);$('directorPanel').open=true}
+  if(sent&&!arrived){pending=sent;startChecks()}
+  $('freeText').dispatchEvent(new Event('input',{bubbles:true}));renderGame();
+}
+document.addEventListener('visibilitychange',askVersion);setInterval(askVersion,300000);
 async function boot(){clearError();set('notice',tr('Conectando…','Connecting…'));show('gate');try{
  session=await api('session');renderBudget();const login=safeAuth(session.links?.signIn),logout=safeAuth(session.links?.signOut);$('login').hidden=!login;if(login)$('login').href=login;$('logout').hidden=!session.signedIn||!logout;if(logout)$('logout').href=logout;
  set('notice',session.narrator?.mode==='live'?(tr('Narrador IA · Alpha','AI narrator · Alpha')+(session?.narrator?.interpretModel==='gpt-6.2-sol'&&session?.narrator?.model==='gpt-6.3-astra'?' · Sol → Astra':session?.narrator?.model==='gpt-6.3-astra'?' · Astra':session?.narrator?.model==='gpt-6.2-sol'?' · Sol':'')):tr('Narrador simulado · Sin consumo de IA','Mock narrator · No AI usage'));
  if(!session.signedIn||!session.alpha){gate(loginMessage(session,new URLSearchParams(location.search).get('atlas_auth')));return}
- const [c,s]=await Promise.all([fetch('/data/catalog.public.json?v=2',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('catalog');return r.json()}),api('starts')]);if(c.worldVersion!==s.worldVersion)throw new Error('world_version_mismatch');catalog=c;starts=s.starts||[];await library();
+ const [c,s]=await Promise.all([fetch('/data/catalog.public.json?v=2',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('catalog');return r.json()}),api('starts')]);if(c.worldVersion!==s.worldVersion)throw new Error('world_version_mismatch');catalog=c;starts=s.starts||[];await library();await resumeAfterUpdate();askVersion();
  }catch(e){set('notice','');gate(tr('El servidor de pruebas no está disponible.','The test server is unavailable.'));error(e)}}
 async function library(){clearError();if(busy)return;busy=true;try{const result=await api('saves');saves=result.saves||[];pending=null;reloadRequired=false;creationRequest=null;save=null;view=null;lastTurn=null;turns=[];currentPortrait=null;lang=interfaceLang;$('languageStatus').hidden=true;translate();show('library');renderLibrary()}catch(e){error(e)}finally{busy=false;$('lang').disabled=false}}
 function renderLibrary(){set('welcomeUser',tr('Bienvenido, ','Welcome, ')+(session?.user?.name||''));textList('saveList',saves.map(s=>{const card=el('article',null,'save-card');card.dataset.saveId=s.id;card.append(el('h3',s.title),el('p',loc(starts.find(x=>x.id===s.startId)?.name||s.startId)+' · '+loc(statusLabels[s.status]||s.status),'muted'),btn(tr('Continuar','Continue'),()=>openSave(s.id),false,'primary'),btn(tr('Eliminar','Delete'),()=>removeSave(s.id)));return card}),tr('Todavía no hay partidas.','No saves yet.'))}
@@ -770,7 +800,7 @@ function renderRelationships(locked){
  }
 }
 $('relationshipShortcut').onclick=()=>openGameSection('character','relationshipsPanel');
-function renderGame(){if(!view||!save)return;const v=view;const actual=v.language==='es'?'es':'en';if(lang!==actual){lang=actual;translate()}syncSoundtrack(v.place?.region||starts.find(s=>s.id===v.place?.id)?.region,lang);renderPortrait('game',currentPortrait);const c=v.character,waitingRoll=v.pendingCheck,locked=busy||!!pending||!!waitingRoll||v.status==='ended';
+function renderGame(){$('updateNow').disabled=busy;if(!view||!save)return;const v=view;const actual=v.language==='es'?'es':'en';if(lang!==actual){lang=actual;translate()}syncSoundtrack(v.place?.region||starts.find(s=>s.id===v.place?.id)?.region,lang);renderPortrait('game',currentPortrait);const c=v.character,waitingRoll=v.pendingCheck,locked=busy||!!pending||!!waitingRoll||v.status==='ended';
  const defeated=v.status==='defeated',ended=v.status==='ended',cp=v.checkpoint;
  const retconEnabled=!!session?.features?.retcon,canUndo=!!save.retconAvailable&&!waitingRoll&&!busy&&!pending; $('retconPanel').hidden=!retconEnabled;set('retconOpen',tr('Deshacer último turno','Retcon last turn'));$('retconOpen').disabled=!canUndo;set('retconInfo',save.retconAvailable?tr('Solo el último turno confirmado.','Last committed turn only.'):tr('Disponible tras un nuevo turno confirmado, sin cambios posteriores.','Available after a new committed turn, with no later edits.'));set('retconLabel',tr('¿Qué salió mal? (opcional)','What went wrong? (optional)'));set('retconHint',tr('Restaurarás el estado anterior y podrás corregir tu acción. El turno descartado no contará en el diario. El gasto de IA no se devuelve.','Restore the previous state and edit your action. The discarded turn will not count in the journal. AI usage is not refunded.'));set('retconConfirm',tr('Confirmar Retcon','Confirm retcon'));set('retconCancel',tr('Cancelar','Cancel'));$('retconReason').disabled=busy;$('retconConfirm').disabled=!canUndo;$('retconCancel').disabled=busy;if(!retconEnabled||waitingRoll||!save.retconAvailable)$('retconForm').hidden=true;
  const reportTurn=lastTurn?.turn||0;$('reportPanel').hidden=!session?.features?.report;$('reportOpen').disabled=!reportTurn||busy||!!pending;
