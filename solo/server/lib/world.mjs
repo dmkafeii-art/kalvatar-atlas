@@ -120,6 +120,8 @@ export function createWorld(lore, { passages = null } = {}) {
     place: id => places.get(id) || null,
     isPlace: id => entries.get(id)?.category === 'place',
     regionOf: regionOfPlace,
+    // Rows of the Adventurers tables, from the light index or the full projection.
+    tableRows: (region, set) => lore.tables ? lore.tables[region]?.[set] || [] : (lore.encounterTables?.[region]?.[set] || []).filter(r => r.ref).map(r => ({ id: r.ref, kind: r.kind, text: r.text, ...(r.entry ? { entry: r.entry } : {}) })),
     siteOf: (placeId, siteId) => places.get(placeId)?.sites.find(s => s.id === siteId) || null,
     start: id => starts.get(id) || null,
     item: id => items.get(id) || null,

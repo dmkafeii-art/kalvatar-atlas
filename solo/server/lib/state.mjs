@@ -1,4 +1,5 @@
 import { validateBill } from './receipts.mjs';
+import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
 import { validateEquipment } from './pack.mjs';
 import { validateCustomInventory } from './inventory-corrections.mjs';
@@ -168,6 +169,7 @@ export function validateState(state, world) {
   }
   validateDeals(state,world,LIMITS,fail);
   validateBill(state,LIMITS,world,fail);
+  validateRolls(state,fail);
   validateDebts(state,LIMITS,fail);
   validateTable(state,world,LIMITS,fail);
   validateContacts(state,world);

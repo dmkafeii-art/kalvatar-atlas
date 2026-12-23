@@ -299,6 +299,8 @@ export const INDEX_SCHEMA = 'kalvatar-solo-lore-index/1';
 // places, passages and fares, prices, rumours, starts); the section text of each entry is a separate passage file
 // served privately from the Worker's static assets and fetched only when a scene needs it. Same public data,
 // split so the Worker stays small and quick to start (Cloudflare Free plan: 3 MB, 10 ms of CPU per request).
+export const compactTables = tables => Object.fromEntries(Object.entries(tables || {}).map(([region, sets]) => [region, Object.fromEntries(Object.entries(sets).filter(([set]) => set !== 'rumors').map(([set, rows]) => [set,
+  rows.filter(r => r.ref && r.text?.en).map(r => ({ id: r.ref, kind: r.kind, text: r.text, ...(r.entry ? { entry: r.entry } : {}) }))]))]));
 export function buildRuntime(lore) {
   const index = {
     schema: INDEX_SCHEMA, worldVersion: lore.worldVersion, regions: lore.regions,
@@ -311,6 +313,8 @@ export function buildRuntime(lore) {
     demographics: lore.demographics || {},
     homelands: lore.homelands, factions: lore.factions.map(f => ({ id: f.id, name: f.name, category: f.category, region: f.region })),
     starts: lore.starts,
+    // The Adventurers tables the narrator may draw from. Rumours already travel above.
+    tables: compactTables(lore.encounterTables),
   };
   const passages = lore.entries.map(e => ({ id: e.id, worldVersion: lore.worldVersion, sections: e.sections.map(s => ({ ref: s.ref, title: s.title, text: s.text })) }));
   return { index, passages };
