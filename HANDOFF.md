@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: the Adventurers tables reach the DM (`flare/solo-tables`)
+
+- Second half of what Kafeii asked for: the DM now gets rows from `data/adventure-tables.json` (hooks, notices, contracts, roads, sea and travel; rumours were already there).
+- The engine rolls one row of the region when the player arrives, travels, wanders, waits or asks for news, at most once every eight turns, and does not repeat the last forty. It goes to the narrator as optional background: one sentence, seen or heard, not proven. It starts no quest and moves nothing.
+- Never in a private room, in talk between two people, with a payment, a dice check, an offer from the world director or a lead being followed. Rows not from canon are marked as suggestions.
+- The Worker's index carries the rows (`tables` in `buildRuntime`). About 125 more tokens on those turns, no extra call. No migration, client, model, budget or canon change. `solo/tests/server-table-rolls-check.mjs`, EN/ES. Not tried with the live models.
+- Not used yet: the tavern, loot, games, law and Undertow generators in `adventurers.json`.
+
 ## 23 Dec — Flare: bills the DM may propose (`flare/solo-receipts`)
 
 - Kafeii asked for a DM with more power, to end the "nothing was charged" replies. Each new kind of purchase used to need its own rule in the engine.

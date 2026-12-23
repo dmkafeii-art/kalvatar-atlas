@@ -11,6 +11,7 @@ import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { spokenExit } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
+import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
 import { takesTime } from './scene-time.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
 import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
@@ -3245,6 +3246,13 @@ export function createEngine({ world, scenarios = [] }) {
     const billText=action.type==='free'?[ctx.input.inCharacter,...ctx.input.outOfCharacter].join(' . '):'';
     const billTurn=!restoring&&!direction&&!goalCommand&&next.status==='active'&&action.type==='free'&&!blockedCheck&&(!selected||['talk','look','social'].includes(selected.kind)&&!selected.marketResult&&!selected.dealStage||selected.kind==='pay')&&!tableChange&&!agreement;
     if(billTurn&&!activeShop(next)&&(unlisted||mayBill(billText))&&(!privateScene(next)||npcsHere(next).some(n=>n.status!=='companion')))narrateBase.billRule=billRule(dealRates(world,next.location.placeId),lang);
+    let tableMark=null;
+    // A row of the Adventurers tables, as background. Not over anything that already has the scene.
+    if(!restoring&&!direction&&!oocOnly&&!goalCommand&&!check&&!agreement&&!payment&&!tableChange&&!newOpportunity&&!pursuing&&!narrateBase.billRule&&!openBill(next)&&!openDeal(next)&&!selected?.dealStage&&!selected?.marketResult&&next.status==='active'&&!privateScene(next)&&!activeShop(next)){
+      const reason=rollReason({text:ctx.input.inCharacter,selected,moved:JSON.stringify(state.location)!==JSON.stringify(next.location)});
+      const rolled=rollTable(world,next,{reason,turn}),row=rolled?.row;
+      if(row){tableMark=rolled.mark;narrateBase.tableRoll=rollNote(row,lang);record.tableRoll={reason,id:row.id};}
+    }
     if(openBill(next))narrateBase.openBill={name:next.history.bill.name,price:dealMoney(next.history.bill.bits,lang),paid:false};
     if(directedNpc)narrateBase.conversation.directedSpeaker={id:directedNpc.id,name:textOf(directedNpc.name,lang)};
     if(pursuing&&!oocOnly&&activeObjective(next)){
@@ -3355,7 +3363,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage&&!dealMessage){
       narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs,publicNames);
     }
-    const narrated=async()=>{try{return await narrator.narrate(narrateCtx);}catch(e){if(!dealProposal||!/^narrator_/u.test(e?.code||''))throw e;record.rejected.push({stage:'narrate',why:'settled deal told by the engine: '+e.code});return {proposal:dealProposal,usage:null};}};
+    const narrated=async()=>{if(tableMark)next.history.tableRolls=tableMark;try{return await narrator.narrate(narrateCtx);}catch(e){if(!dealProposal||!/^narrator_/u.test(e?.code||''))throw e;record.rejected.push({stage:'narrate',why:'settled deal told by the engine: '+e.code});return {proposal:dealProposal,usage:null};}};
     const told = dealMessage?{proposal:dealMessage}:shoppingMessage?{proposal:{narration:shoppingMessage,speaker:shopDialogue?shoppingSpeaker:null,speech:shopDialogue?[{index:0,npc:shoppingSpeaker}]:[],choices:[],proposals:[],summary:shoppingMessage.slice(0,200)}}:brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrated();
     if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage&&!dealMessage&&told.usage)record.calls.push(told.usage);
     // A reply the engine has to discard is not a turn of the story when the player only spoke or tried something
