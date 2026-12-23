@@ -8,6 +8,7 @@ import { createWorld } from './lib/world.mjs';
 import { createEngine } from './lib/engine.mjs';
 import { createBudget, limitsFrom } from './lib/budget.mjs';
 import { createNarrator, narratorConfig } from './lib/narrator/index.mjs';
+import { warmUp } from './lib/warm-up.mjs';
 import { createSoloService } from './lib/service.mjs';
 
 // Section text lives in the Worker's static assets under /_lore/<worldVersion>/<id>.json. Outside requests for
@@ -21,6 +22,8 @@ async function loadPassage(id) {
 }
 // Built once, at startup, so the index work never counts against a request's CPU time.
 const engine = createEngine({ world: createWorld(index, { passages: loadPassage }), scenarios: [scenario] });
+// Compile the text patterns now, on the startup allowance, not inside the first player's turn.
+await warmUp(engine);
 
 // Local development only: a fixed user when the origin is plain-http loopback. Never active on https.
 export function devAuth(env) {

@@ -228,7 +228,7 @@ The Worker bundle carries a light lore index (titles, summaries, facts, section 
 - **Per turn, warm:** about 1 to 3 ms of engine CPU in Node for a chosen or typed action (state load and validation, actions, retrieval, mock narration, new state and view). Name matching now uses a word n-gram index and section text is folded once and cached; the Panama date formatter is built once.
 - **Locally under `wrangler dev`:** first request about 0.6 s (a cold local start), later requests 10 to 25 ms of wall time with the mock.
 
-Cloudflare's published limits (checked 14 December 2026, [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)): the Free plan allows a 3 MB Worker, 10 ms of CPU per request and 100,000 requests a day; startup is limited to 1 second. The solo Worker now fits the Free plan with room to spare. If Workers Logs ever show CPU-limit errors (error 1102), Workers Paid is the fallback, and that is Kafeii's decision.
+Cloudflare's published limits (checked 14 December 2026, [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)): the Free plan allows a 3 MB Worker, 10 ms of CPU per request and 100,000 requests a day; startup is limited to 1 second. The bundle fits, but processor time is tight: on 23 December a line of talk measured about 11 ms in Node on a slow machine (it had grown to 38). If Workers Logs ever show CPU-limit errors (error 1102), Workers Paid is the fallback, and that is Kafeii's decision.
 
 ## Private staging: what Kafeii does
 

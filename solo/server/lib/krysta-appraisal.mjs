@@ -68,9 +68,14 @@ export function validKrystaEstimate(q){
  const table=q.version===undefined?LEGACY_SIZE_UNITS:q.version===KRYSTA_ESTIMATE_VERSION?SIZE_UNITS:null;
  return !!table&&Number.isSafeInteger(q.turn)&&q.turn>0&&typeof q.ref==='string'&&/^price-list#\/sections\/\d+\/table\/rows\/\d+$/u.test(q.ref)&&Object.hasOwn(table,q.size)&&q.units===table[q.size]&&['clear','ordinary'].includes(q.quality)&&[q.minBits,q.maxBits,q.rateBits,q.lowBits,q.highBits,q.valueBits].every(safe)&&q.minBits<=q.maxBits&&((q.n===4&&q.d===3)||(q.n===1&&q.d===1))&&q.rateBits===estimateRate(q.minBits,q.maxBits,q.quality)&&q.lowBits===total(lowRate(q.minBits,q.maxBits,q.quality,q.version),q.units,q.n,q.d)&&q.highBits===total(q.maxBits,q.units,q.n,q.d)&&q.valueBits===total(q.rateBits,q.units,q.n,q.d);
 }
-const number=(n,lang)=>n.toLocaleString(lang==='es'?'es-PA':'en-US',{maximumFractionDigits:3});
+// Written by hand: toLocaleString builds a formatter each time, and every price on offer passes here. It was more
+// than half of a turn's processor time. Both languages use 1,234.567 (Panama's Spanish too).
+export const number=n=>{
+ const [whole,part='']=(Math.round(Math.abs(n)*1000)/1000).toFixed(3).split('.'),rest=part.replace(/0+$/u,'');
+ return (n<0?'-':'')+whole.replace(/\B(?=(?:\d{3})+$)/gu,',')+(rest?'.'+rest:'');
+};
 export function appraisalMoney(bits,lang){
- return number(bits/100,lang)+(lang==='es'?' anclas':' Anchors')+' ('+number(bits/1000,lang)+(lang==='es'?' orsales':' Orsals')+')';
+ return number(bits/100)+(lang==='es'?' anclas':' Anchors')+' ('+number(bits/1000)+(lang==='es'?' orsales':' Orsals')+')';
 }
 export function appraisalText(item,lang,already=false,recalculated=false){
  const q=item.examination?.appraisal;

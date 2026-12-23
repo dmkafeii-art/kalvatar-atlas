@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: turns cut by the processor limit, and the plain hour (`flare/solo-cpu`)
+
+- Owner playtest: turns kept failing, the last with `unknown_error`. The game always names its errors, so that reply came from the platform. Best explanation, not confirmed in Workers Logs: the request passed the Free plan's 10 ms of processor time and was killed (error 1102). It also explains the saves left held (#203, #206).
+- Measured in Node on a slow machine, one line of talk: median 38 ms before, 11 ms now. `number()` in `krysta-appraisal.mjs` called `toLocaleString` for every price on offer, more than half of each turn. It is now written by hand, with identical results.
+- The first turn after a restart took about 300 ms to compile text patterns, and every deploy restarts the Worker. `warm-up.mjs` plays two invented turns at startup, which has its own one-second limit. First turn now about 60 ms. Startup measured locally: about 600 ms. **If a deploy ever fails for startup time, trim the warm-up lines.**
+- A reply from the platform is now named ("The server stopped in the middle of the turn (1102)") and the turn is looked for by itself.
+- The plain hour stands beside the bells and watches: "Guardia de la lámpara · Vaso 4 (9:40 p. m.)". Asked for by Kafeii.
+- Still near the Free limit. Workers Paid would remove it; that is Kafeii's decision. Client v75. No migration, model, budget or canon change. `solo/tests/server-cpu-check.mjs`.
+
 ## 23 Dec — Flare: the save is not left held (`flare/solo-lease`)
 
 - Owner playtest: "The previous turn is still processing" again, on the first send. Not confirmed from logs. The likely cause is a phone browser resending the request after a dropped connection, so the second copy meets the first one still running.

@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec, owner playtest; local tests passed, full CI pending):** the save is never left held after a cut or an error. Branch `flare/solo-lease`.
+- **In review — Flare (23 Dec, owner playtest; local tests passed, full CI pending):** less processor time per turn, warm start, and the plain hour beside the watches. Branch `flare/solo-cpu`.
+
+- **Merged — Flare (23 Dec, #206):** the save is never left held after a cut or an error. Branch `flare/solo-lease`.
 
 - **Merged — Flare (23 Dec, #205):** a notice when a new version is out, keeping the unsent words. Branch `flare/solo-update-notice`.
 
