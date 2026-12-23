@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: bills the DM may propose (`flare/solo-receipts`)
+
+- Kafeii asked for a DM with more power, to end the "nothing was charged" replies. Each new kind of purchase used to need its own rule in the engine.
+- For something small that the engine does not know (a massage, a musician, flowers, an hour in a boat), the narrator may now add one proposal `{"type":"bill","name","bits","kind":"service"|"goods","npc"}`. `receipts.mjs` decides if it stands.
+- **No coin moves without the player's yes:** the button "Pay: …", or words that pay. In the same line it is charged only if the price had been said before. It waits four turns, where it was offered.
+- Limits: 60 Bits for a service, 40 for goods. Refused: weapons, gems, magic, and what the engine already sells (rooms, meals, travel, market goods). Goods are kept as a keepsake of the save, without power or resale.
+- "Nobody here sells that" no longer stops everyday things missing from the price list: the narrator may price them. If it does not, the old answer stands.
+- The rule goes to the model only on turns about buying, about 250 tokens. No extra call. No migration, client, model, budget or canon change. `solo/tests/server-receipts-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: one bill at the inn (`flare/solo-inn-tab`)
 
 - Owner playtest: he said in a private note that he paid the extra night, two breakfasts and a hot bath with two extra buckets. The DM answered that the services still had to be priced and charged nothing.

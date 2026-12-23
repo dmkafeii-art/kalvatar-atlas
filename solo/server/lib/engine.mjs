@@ -10,6 +10,7 @@ import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstima
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { spokenExit } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
+import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
 import { takesTime } from './scene-time.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
 import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
@@ -694,7 +695,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(takeOnly&&!validQuote)return null;
       const goods=near(),list=l=>goods.map(a=>textOf(a.label,l).replace(/^[^:]+:\s*/u,'')).join(l==='es'?'; ':'; ');
       return goods.length?fail('You do not find exactly that here. The closest on sale: '+list('en')+'. You have spent nothing.','No encuentras exactamente eso por aquí. Lo más parecido a la venta: '+list('es')+'. No has gastado nada.')
-        :fail('Nobody here sells that. You have spent nothing.','Aquí nadie vende eso. No has gastado nada.');
+        :{...fail('Nobody here sells that. You have spent nothing.','Aquí nadie vende eso. No has gastado nada.'),nobodySells:true};
     };
     const validQuote=state.history.purchaseOffer;
     const accept= /^(?:yes[, ]+|si[, ]+)?(?:i'll take (?:it|them|that|those)|i (?:buy|take|will take) (?:it|them|that|those)|buy (?:it|them)|i'll buy (?:it|them)|lo compro|la compro|los compro|las compro|me lo llevo|me los llevo|compro eso|compro (?:ese|esa|esos|esas))$/u.test(t.replace(tail,''));
@@ -1141,7 +1142,23 @@ export function createEngine({ world, scenarios = [] }) {
     const text=mealToday(state,r,asked)?{en:'You already had today’s '+en+'. Nothing was charged.',es:'Hoy ya tomaste '+(asked==='dinner'?'la cena':'el '+es)+'. No se cobró nada.'}:{en:upper(en)+' is included with your room, but the kitchen is not serving it at this hour. Nothing was charged.',es:la+' está incluid'+(asked==='dinner'?'a':'o')+' con tu cuarto, pero a esta hora la cocina no '+(asked==='dinner'?'la':'lo')+' sirve. No se cobró nada.'};
     return {id:'look:board',kind:'look',minutes:0,dealStage:'clarify',label:{en:'Ask for '+en,es:'Pide '+(asked==='dinner'?'la cena':'el '+es)},outcome:{text,effects:[]}};
   }
-  const directDealOf=(state,offered,raw)=>packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
+  // The bill the narrator proposed and the engine accepted. It waits a few turns, where it was offered.
+  const openBill=state=>{const b=state.history.bill;return b&&state.status==='active'&&sameSpot(state,b)&&state.history.turns-b.turn<BILL.turns&&(!b.npc||npcsHere(state).some(n=>n.id===b.npc))?b:null;};
+  function payBill(state,b){
+    const M=lang=>dealMoney(b.bits,lang),who=b.npc?state.npcs[b.npc]:null,to=lang=>who?(lang==='es'?' a ':' ')+textOf(who.name,lang):'';
+    const room=b.kind!=='goods'||state.inventory.length<LIMITS.inventory,available=state.purse.bits>=b.bits&&room;
+    return {id:'bill:pay',kind:'service',...(who?{npc:who.id}:{}),minutes:2,price:b.bits,billPaid:b,available,reason:available?null:room?'purse':'inventory_full',
+      label:{en:'Pay: '+b.name+' · '+M('en'),es:'Paga: '+b.name+' · '+M('es')},
+      outcome:available?{text:{en:'You pay'+to('en')+' '+M('en')+': '+b.name+'. It is settled.',es:(who?'Le pagas':'Pagas')+to('es')+' '+M('es')+': '+b.name+'. Queda saldado.'},
+        effects:[{type:'bits',delta:-b.bits,why:'service'},...(who?[{type:'npc_memory',npc:who.id,text:'The player paid '+b.bits+' Bits for '+b.name+'.'}]:[])]}
+        :{text:room?{en:'It is '+M('en')+', and you are carrying '+dealMoney(state.purse.bits,'en')+'. No coin changed hands.',es:'Son '+M('es')+', y llevas '+dealMoney(state.purse.bits,'es')+'. No ha cambiado de manos ninguna moneda.'}:{en:'You have no room for it. No coin changed hands.',es:'No tienes espacio. No ha cambiado de manos ninguna moneda.'},effects:[]}};
+  }
+  function billRequest(state,raw){
+    const b=openBill(state);if(!b||(state.history.deal?.turn||0)>b.turn)return null;
+    const answer=answersBill(raw,b,{judge:notAnAct,latest:b.turn===state.history.turns});
+    return answer==='pay'?payBill(state,b):null;
+  }
+  const directDealOf=(state,offered,raw)=>billRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
   function isLocalDeal(state,action,catalog=[]){
     if(state.status!=='active'||state.pendingCheck)return false;
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
@@ -1504,6 +1521,8 @@ export function createEngine({ world, scenarios = [] }) {
     const text=ctx.input.inCharacter,t=folded(text);
     const intent=agreementIntent(text,{judge:notAnAct,before:state.history.lastExchange});
     if(!intent)return null;
+    // A song, a portrait or a massage is a thing done once, not somebody who joins the party.
+    if(oneOff(text)&&!intent.bits)return null;
     const here=physicallyHere(state),name=hiredName(text),byName=name?knownAs(state,name):[];
     const focus=here.find(n=>n.id===state.history.focus)||null;
     const you=/\b(?:te contrat\w*|contratarte|te (?:pago|ofrezco)|(?:se|eres|seras) (?:mi|nuestr[oa])|trabaja(?:r)? para (?:mi|nosotros)|hire you|you'?re (?:hired|my|our)|(?:pay|offer) you|be (?:my|our)|work for (?:me|us))\b/u.test(t),them=/\b(?:lo|la) contrat\w*|\b(?:contratarl[oa]|hire (?:him|her|them))\b/u.test(t);
@@ -1737,6 +1756,10 @@ export function createEngine({ world, scenarios = [] }) {
         effects:[{type:'recruit',npc:n.id},{type:'npc_memory',npc:n.id,text:'Agreed to travel with the player.'}]}});
   }
   function affordances(state,catalog=[]) {
+    const list=affordancesHere(state,catalog),b=openBill(state);
+    return b?[...list,payBill(state,b)]:list;
+  }
+  function affordancesHere(state,catalog=[]) {
     const lang = state.language, loc = here(state), list = [];
     const add = a => {
       const entry={available:true,reason:null,...a};
@@ -2294,6 +2317,7 @@ export function createEngine({ world, scenarios = [] }) {
         if(home.guestId)placeNpc(next,home.guestId,home.placeId,home.siteId);
       }else if(home&&selected.personalPlaceVerb==='leave'){home.inside=false;home.guestId=null;home.invitedId=null;}
       const plan=selected?.outcome?.deal;
+      if(selected?.billPaid&&selected.available){if(selected.billPaid.kind==='goods')keepGoods(next,selected.billPaid,turn,LIMITS);delete next.history.bill;}
       if(plan?.store)next.history.deal=plan.store;
       if(plan?.clear)delete next.history.deal;
       if(plan?.basket)next.history.purchaseOffer={...plan.basket,turn};
@@ -2705,8 +2729,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       // "(I pay the extra night and the bath)" pays: the note says it is done, and the keeper is here to take it.
-      const bill=note&&note.length<=480&&!/[?¿]/u.test(note)?dealRequest(state,note):null;
-      if(note&&note.length<=480&&(bill?.dealStage==='paid'||exitOffer(state,affordances(state,catalog),note)))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
+      const bill=note&&note.length<=480&&!/[?¿]/u.test(note)?billRequest(state,note)||dealRequest(state,note):null;
+      if(note&&note.length<=480&&(bill?.dealStage==='paid'||bill?.billPaid||exitOffer(state,affordances(state,catalog),note)))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
     }
     const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
     const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;
@@ -2758,6 +2782,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(goalCommand)ctx.input={inCharacter:'',outOfCharacter:[action.text],oocOnly:true};
     const oocOnly = action.type === 'free' && ctx.input.oocOnly && !directAppraisal;
     // Work, company and coins offered to a person are settled by the engine, never by prose alone.
+    let unlisted=null;
     const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
     const agreement=spokenAct&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
     const payment=spokenAct&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
@@ -2828,7 +2853,10 @@ export function createEngine({ world, scenarios = [] }) {
         // "Didi, compro la ropa" and "(sin más charla) compro la ropa" are purchases too.
         const shopLine=ctx.conversation.addressed?ctx.input.inCharacter.replace(/^([\s*"'“«¡¿]*)[\p{L}'’-]+(?:\s+[\p{L}'’-]+)?\s*[,:!]\s*/u,'$1'):ctx.input.inCharacter;
         const noted=ctx.input.outOfCharacter.length>0;
-        const directMarket=(!noted||!ctx.input.outOfCharacter.some(n=>HOLDS_BACK.test(folded(n))))?marketRequest(state,offered,shopLine):null;
+        const marketAnswer=(!noted||!ctx.input.outOfCharacter.some(n=>HOLDS_BACK.test(folded(n))))?marketRequest(state,offered,shopLine):null;
+        // Flowers, a toy, a song: the price list does not know them, so the narrator may price them.
+        if(marketAnswer?.nobodySells&&!activeShop(state)&&everyday(ctx.input.inCharacter))unlisted=marketAnswer;
+        const directMarket=unlisted?null:marketAnswer;
         const outfitSequence=!ctx.input.outOfCharacter.length&&(!directMarket||directMarket.kind==='change'||directMarket.id==='look:market')?typedOutfitSequence(state,offered,ctx.input.inCharacter):null;
         const sequence=!ctx.input.outOfCharacter.length?routinePlan(state,ctx.input.inCharacter,turn,scenario):null;
         const consumptionText=ctx.input.inCharacter.replace(/^[*]+|[*.!]+$/gu,'').trim();
@@ -3214,6 +3242,10 @@ export function createEngine({ world, scenarios = [] }) {
     // A real, optional offer, not a new player objective or an NPC commitment.
     if(newOpportunity)narrateBase.directorOffer=directorView(next,after).find(e=>e.id===newOpportunity.id);
     if(goalCommand)narrateBase.input=ctx.input;
+    const billText=action.type==='free'?[ctx.input.inCharacter,...ctx.input.outOfCharacter].join(' . '):'';
+    const billTurn=!restoring&&!direction&&!goalCommand&&next.status==='active'&&action.type==='free'&&!blockedCheck&&(!selected||['talk','look','social'].includes(selected.kind)&&!selected.marketResult&&!selected.dealStage||selected.kind==='pay')&&!tableChange&&!agreement;
+    if(billTurn&&!activeShop(next)&&(unlisted||mayBill(billText))&&(!privateScene(next)||npcsHere(next).some(n=>n.status!=='companion')))narrateBase.billRule=billRule(dealRates(world,next.location.placeId),lang);
+    if(openBill(next))narrateBase.openBill={name:next.history.bill.name,price:dealMoney(next.history.bill.bits,lang),paid:false};
     if(directedNpc)narrateBase.conversation.directedSpeaker={id:directedNpc.id,name:textOf(directedNpc.name,lang)};
     if(pursuing&&!oocOnly&&activeObjective(next)){
       const lead=objectiveLead(world,next,after);
@@ -3357,6 +3389,26 @@ export function createEngine({ world, scenarios = [] }) {
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
+    // A bill the narrator wrote for something small. The engine decides if it stands, and if the player has paid it.
+    let billNotice=null;
+    const billAsked=nv.value.proposals.filter(p=>p.type==='bill');
+    nv.value.proposals=nv.value.proposals.filter(p=>p.type!=='bill');
+    if(billAsked.length){
+      const read=!narrateBase.billRule||billAsked.length>1?{why:'bill not asked for'}:readBill(billAsked[0],{here:npcsHere(next).map(n=>n.id),sold:f=>world.marketAt(next.location.placeId).some(r=>[r.name.en,r.name.es].some(n=>productName(n)===productName(f)))});
+      const b=read.bill,spent=state.purse.bits-next.purse.bits;
+      if(!b)record.rejected.push({stage:'narrate',why:read.why});
+      else if(spent>0){
+        // The coins were handed over in this very line: what they bought is kept.
+        if(b.kind==='goods'&&spent===b.bits&&selected?.kind==='pay'&&keepGoods(next,b,turn,LIMITS))billNotice={en:'You keep: '+b.name+'.',es:'Te quedas con: '+b.name+'.'};
+      }else{
+        const bill={turn,placeId:next.location.placeId,siteId:next.location.siteId??null,...b},pay=payBill(next,bill);
+        if(paysNow(billText,notAnAct)&&priceIsClear(b.bits,billText,state.history.lastExchange?.reply)&&pay.available&&(b.kind!=='goods'||keepGoods(next,b,turn,LIMITS))){
+          applyEffects(next,pay.outcome.effects,turn,scenario,notes);delete next.history.bill;billNotice=pay.outcome.text;
+        }else{next.history.bill=bill;const M=l=>dealMoney(b.bits,l);billNotice={en:b.name+': '+M('en')+'. Nothing has been charged yet.',es:b.name+': '+M('es')+'. Todavía no se ha cobrado nada.'};}
+      }
+    }
+    // Nobody priced it: the plain answer stands, not a sale that did not happen.
+    if(unlisted&&!billNotice&&!selected){const line=textOf(unlisted.outcome.text,lang);Object.assign(nv.value,{narration:line,speaker:null,speech:[],proposals:[],summary:line.slice(0,200)});}
     // Words follow the ledger. No coin moved: nobody pockets one. A bill was closed: nobody asks for it again.
     if(!oocOnly&&!restoring&&!dealMessage&&!shoppingMessage){
       const moved=state.purse.bits!==next.purse.bits,closed=recentlySettled(next)||selected?.dealStage==='settled',talk=action.type==='free'?readDeal(ctx.input.inCharacter,{judge:notAnAct}):null;
@@ -3455,6 +3507,10 @@ export function createEngine({ world, scenarios = [] }) {
         nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
       }
     }
+    if(billNotice){
+      const notice=textOf(billNotice,lang);
+      nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
+    }
     if(tableChange&&tableChange.event!=='none'){
       const notice=tableText(tableChange,lang);
       nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
@@ -3525,6 +3581,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
     next.history.turns = turn;
+    if(next.history.bill&&(restoring||!openBill(next)))delete next.history.bill;
     next.history.continuity = turn;
     delete next.history.held;
     if(!oocOnly&&!restoring)settleSeen(next,turn,new Set([...(kept?.seen||[]),publicKeeper(next)?.id,next.history.focus,nv.value.speaker,...(nv.value.speech||[]).map(x=>x.npc)].filter(Boolean)));
@@ -3553,7 +3610,7 @@ export function createEngine({ world, scenarios = [] }) {
     const open = affordances(next).filter(a => a.available);
     const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
     const marketChoices=(selected?.shopVerb==='enter'&&publicKeeper(next)?['talk:'+publicKeeper(next).id,'shop:leave',...(innArrival?['lodging:rent','rest:inn']:[])]:selected?.marketChoices||oocClothing?.marketChoices||[]).map(id=>({id}));
-    const quoteLead=next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:next.history.deal?open.find(a=>a.id==='deal:confirm')?.id:null;
+    const quoteLead=next.history.bill?.turn===turn?'bill:pay':next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:next.history.deal?open.find(a=>a.id==='deal:confirm')?.id:null;
     const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     // Mark, never mend: a private note of prose that disagrees with what the engine committed.
