@@ -1,4 +1,5 @@
 import { publicDiscoveries, reviewDiscoveries, captureDiscoveries, changeDiscovery } from './discoveries.mjs';
+import { saveReport, listReports, resolveReport, dropReports, REPORT_LIMITS } from './reports.mjs';
 import { normalizeCorrection } from './inventory-corrections.mjs';
 // HTTP API of the solo Worker. Every route is private, no-store and JSON. Saves belong to one signed-in,
 // invited account; any other account gets 404, never a hint that the save exists.
@@ -12,6 +13,7 @@ import { normalizeCorrection } from './inventory-corrections.mjs';
 //   GET    /api/solo/saves/:id/turns         journal of committed turns (?before=<version>&limit=<n>)
 //   POST   /api/solo/saves/:id/language      { expectedVersion, language: 'en'|'es' }
 //   POST   /api/solo/saves/:id/retcon        { requestId, expectedVersion, reason? } (alpha, one committed turn)
+//   POST   /api/solo/saves/:id/report        { turn, note? }  sends one committed turn to the owner; no story effect
 //   GET    /api/solo/saves/:id/export        everything the player may see, as a download
 //   POST   /api/solo/saves/:id/turns         { turnId, expectedVersion, action: { type: 'choice', choiceId } | { type: 'free', text } }
 import { createCharacter, normalizeNarrative } from '../../character.mjs';
@@ -35,7 +37,7 @@ const MAX_ACTION_TEXT = 500;
 const RETCON_ALPHA = true, MAX_RETCON_BYTES = 512 * 1024;
 const liveTurnSql = "COALESCE(json_extract(response,'$.retconned'),0)=0";
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/locations|\/profile|\/bookmarks|\/retcon|\/continuity|\/inventory)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/locations|\/profile|\/bookmarks|\/retcon|\/continuity|\/inventory|\/report)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -348,7 +350,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
   }
 
   async function deleteSave(request, id, user) {
-    const [, gone] = await db.batch([
+    const [, , gone] = await db.batch([
+      dropReports(db, id, user.userId),
       stmt('DELETE FROM solo_turns WHERE save_id IN (SELECT id FROM solo_saves WHERE id = ? AND owner_id = ?)', id, user.userId),
       stmt('DELETE FROM solo_saves WHERE id = ? AND owner_id = ?', id, user.userId),
     ]);
@@ -403,6 +406,15 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const rows = (await stmt(`SELECT base_version, response FROM solo_turns WHERE ${where.join(' AND ')} ORDER BY base_version DESC LIMIT ?`,...args,limit+1).all()).results || [];
     const page=rows.slice(0,limit);
     return json(200, { turns: page.map(r => JSON.parse(r.response)), next: rows.length>limit ? page.at(-1).base_version : null });
+  }
+
+  async function reportTurn(request,id,user){
+    const body=await readBody(request);
+    if(!Number.isInteger(body?.turn)||body.turn<1||(body.note!==undefined&&(typeof body.note!=='string'||body.note.length>REPORT_LIMITS.note)))return error(400,'invalid_report');
+    if(!await stmt('SELECT 1 AS ok FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first())return error(404,'not_found');
+    const row=await stmt(`SELECT turn_id,response,record FROM solo_turns WHERE save_id=? AND json_extract(response,'$.turn.turn')=? AND ${liveTurnSql} ORDER BY base_version DESC LIMIT 1`,id,body.turn).first();
+    if(!row)return error(404,'turn_not_found');
+    return await saveReport(db,user.userId,id,row,body.note||'',iso())?json(200,{reported:body.turn}):error(422,'report_limit');
   }
 
   async function bookmarkTurn(request,id,user){
@@ -723,7 +735,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       input: plan?.action||action, interpretation: result.record.interpretation || null,
       resolvedAction: result.record.affordance || null,
       usage: usages.filter(Boolean).map(u=>({purpose:u.purpose,model:u.model,inputTokens:u.inputTokens,outputTokens:u.outputTokens,cachedInputTokens:u.cachedInputTokens,costMicro:u.costMicro,latencyMs:u.latencyMs})),
-      rejectedCount:result.record.rejected.length
+      rejectedCount:result.record.rejected.length,
+      review:(result.record.review||[]).map(f=>f.code)
     }}:{}) };
     const record = JSON.stringify({ ...result.record, usage: usages }).slice(0, 16_000);
     const stateJson = JSON.stringify(result.state), cp = result.checkpoint ? 1 : 0;
@@ -780,7 +793,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (path === '/api/solo/session' && method === 'GET') {
           const alpha = await invited(user);
           return json(200, {
-            signedIn: Boolean(user), alpha, features:{retcon:RETCON_ALPHA&&alpha,continuityRepair:RETCON_ALPHA&&alpha,inventoryCorrection:RETCON_ALPHA&&alpha}, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
+            signedIn: Boolean(user), alpha, features:{retcon:RETCON_ALPHA&&alpha,continuityRepair:RETCON_ALPHA&&alpha,inventoryCorrection:RETCON_ALPHA&&alpha,report:alpha}, admin: alpha && isOwner(user,ownerEmail), user: user ? { name: user.displayName } : null, links: auth.links('/#solo'),
             narrator: { mode: narrator.live ? 'live' : 'mock', ...(narrator.live&&narrator.model?{model:narrator.model,...(narrator.interpretModel?{interpretModel:narrator.interpretModel}:{})}:{}) }, quotas: user && alpha ? await budget.status(user.userId) : null,
           });
         }
@@ -799,6 +812,20 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
           if(method==='POST'){
             const result=await changeDiscovery(db,engine.world,await readBody(request),iso());
             return result.error?error(result.status,result.error):json(200,result);
+          }
+          return error(405,'method_not_allowed');
+        }
+        if (path === '/api/solo/admin/reports') {
+          if(!isOwner(user,ownerEmail))return error(403,'owner_required');
+          if(method==='GET'){
+            const status=url.searchParams.get('status')||'open',offset=Number(url.searchParams.get('offset')||0);
+            if(!['open','done'].includes(status)||!Number.isInteger(offset)||offset<0||offset>REPORT_LIMITS.total)return error(422,'invalid_report');
+            return json(200,{reports:await listReports(db,status,offset)});
+          }
+          if(method==='POST'){
+            const body=await readBody(request);
+            if(!/^[a-f0-9]{32}$/.test(body?.id||'')||!['open','done'].includes(body.status))return error(422,'invalid_report');
+            return await resolveReport(db,body.id,body.status)?json(200,{id:body.id,status:body.status}):error(404,'not_found');
           }
           return error(405,'method_not_allowed');
         }
@@ -829,6 +856,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (sub === '/retcon' && method === 'POST') return await retconTurn(request,id,user);
         if (sub === '/preferences' && method === 'POST') return await updatePreferences(request,id,user);
         if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
+        if (sub === '/report' && method === 'POST') return await reportTurn(request,id,user);
         if (sub === '/bookmarks' && method === 'POST') return await bookmarkTurn(request,id,user);
         if (sub === '/profile' && method === 'POST') return await updateProfile(request,id,user);
         if (sub === '/locations' && method === 'POST') return await updatePersonalPlace(request,id,user);

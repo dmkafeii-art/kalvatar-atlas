@@ -255,7 +255,7 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
  local.economy.priceList.push({id:'pl-inn-room',section:pair('Lodging and rent','Alojamiento y alquiler'),item:pair('A private room at a decent inn','Un cuarto privado en una posada decente'),price:pair('2 Anchors'),bits:[[200,200]],ref:'price-list#/sections/7/table/rows/0'});
  local.economy.priceList.push({id:'pl-inn-meal',section:pair('Food and drink','Comida y bebida'),item:pair('A common-table meal at a tavern','Una comida de mesa común en una taberna'),price:pair('1 Tide'),bits:[[10,10]],ref:'price-list#/sections/5/table/rows/0'});
  const world=createWorld(local),engine=createEngine({world});
- assert.deepEqual(world.marketAt('goldwind').filter(x=>x.section.en==='Clothing').map(x=>[x.id,x.price]),[['pl-6-0',5],['pl-6-1',30],['pl-6-2',10],['pl-6-3',200]]);
+ assert.deepEqual(world.marketAt('goldwind').filter(x=>x.section.en==='Clothing').map(x=>[x.id,x.price]),[['pl-6-0',5],['pl-6-1',30],['pl-6-2',100],['pl-6-3',200]]);
  const noCalls={id:'no-calls',interpret(){throw Error('unexpected interpretation')},narrate(){throw Error('unexpected narration')}};
  for(const language of ['en','es']){
   const en=language==='en';
@@ -279,7 +279,7 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   const saved=JSON.parse(JSON.stringify(visit.state));validateState(saved,world);
   const shopCtx=engine.contextFor(saved,{type:'free',text:en?'Good morning. What fabrics do you have?':'Buenos días. ¿Qué telas tiene?'},engine.affordances(saved),[]);
   assert.equal(shopCtx.conversation.focus.id,keeper);assert.equal(shopCtx.clothingShop.keeper,keeper);
-  assert(shopCtx.npcs.some(n=>n.id===person.id));assert(shopCtx.npcs.some(n=>n.id===keeper));assert(shopCtx.clothingMarket.length===4);
+  assert(shopCtx.npcs.some(n=>n.id===person.id));assert(shopCtx.npcs.some(n=>n.id===keeper));for(const id of ['pl-6-0','pl-6-1','pl-6-2','pl-6-3'])assert(shopCtx.clothingMarket.some(a=>a.id==='buy:'+id));
   assert(buildPrompt('narrate',shopCtx).turn.includes('clothingShop'));
   const talker={...createMockNarrator(),narrate(ctx){assert.equal(ctx.clothingShop.keeper,keeper);assert(ctx.npcs.some(n=>n.id===keeper));return {proposal:{narration:en?'“Have a look at the cloth here.”':'“Mira las telas de aquí.”',speaker:keeper,speech:[{index:0,npc:keeper}],choices:[],proposals:[],summary:'Conversation with shopkeeper'},usage:null};}};
   const talk=await run(saved,en?'Good morning, what fabrics do you have?':'Buenos días, ¿qué telas tiene?',talker);

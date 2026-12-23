@@ -33,12 +33,12 @@ for (const lang of ['en', 'es']) {
   const scenes = t(lang, [
     '"I need something from you..." *I brush a crumb from her shirt*', '*I straighten my coat* "I want to remember this evening."',
     '"Why do you think I hold back?" *I look at the warehouse, my sleeves rolled and my shirt open at the collar*', '*I take off my boots and sit by the fire*',
-    '*I take a sip and look at the harbor*', '*I drink a gulp of wine*', '"I found where I belong." *I fold his jacket over the chair, dress and all*',
+    '"The tailor can come later, let us rest."', '*I take the coat and hang it by the door*', '*I take a sip and look at the harbor*', '*I drink a gulp of wine*', '"I found where I belong." *I fold his jacket over the chair, dress and all*',
     '*I take a bite, laugh and lean back in my chair*', '*I go back to my seat and look at her*',
   ], [
     '"necesito algo de ti..." *le quito una miga de la camisa*', '*me acomodo el abrigo* "quiero recordar esta noche."',
     '"¿por qué crees que me contengo?" *miro el almacén, con la camisa abierta en el cuello*', '*me quito las botas y me siento junto al fuego*',
-    '*bebo un sorbo y miro el puerto*', '*bebo un trago de vino*', '"necesito vender algo que traje conmigo.."',
+    '"el sastre puede venir después, ahora descansemos"', '*me llevo el abrigo al hombro*', '*bebo un sorbo y miro el puerto*', '*bebo un trago de vino*', '"necesito vender algo que traje conmigo.."',
     '*como un bocado, me río y me recuesto en la silla*', '*vuelvo a mi asiento y la miro*',
   ]);
   for (const [where, state] of Object.entries(places)) for (const text of scenes) {

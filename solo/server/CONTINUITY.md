@@ -66,7 +66,37 @@ Branch `flare/rollback-solo-before-178` marks `9c5583b`, the last version before
 
 ## Tests
 
+`node solo/tests/server-clothing-check.mjs`: every quality, how people ask for it, quotes, wearing it.
+
+`node solo/tests/server-shopping-voice-check.mjs`: purchases as people say them, honest answers, both languages mixed, and the DM's voice.
+
 `node solo/tests/server-narrative-continuity-check.mjs`: synthetic, both languages, engine, service, D1, Retcon and a fake provider. It includes ten differently written hires played twice, live and as a journal that wrote nobody down, which must reach the same company.
+
+## Shopping and the DM's voice (21 December, second pass)
+
+Reported in play: a player looking for clothes was told what "the shop controls" could not do, and could not buy anything. Causes and fixes:
+
+- Goods were ranked with labels in the save's language only. Somebody who plays in English and writes in Spanish made the narrator lose the clothes from its short list, and it denied they existed. Labels now count in both languages.
+- A private note in the same line blocked every purchase. Now only a note that holds the purchase back does ("don't pay yet").
+- "Le compro ropa a X", "I'll buy her…", "X, compro…" and "por 2 Mareas" are read. The player is never charged more than the figure they named.
+- Nova's market and shop work (`c947988`, #184) is the base: a clothing shop with its keeper, a local catalogue, a saved quote with a confirm button and receipts without a model call. This adds the rest: other goods reach the narrator with real prices (`resolution.market`), and a refusal lists the closest ones.
+- Clothes are in half the scenes of a story. Her catalogue opened on words as common as "quiero", "dónde" or "take" next to any garment ("quiero que Nell se ponga el vestido"). Now it needs a trade word, or wanting, needing or looking for a garment that is nobody's yet.
+- The DM speaking as the program ("I can't deduct the money", "shop controls") is removed from the story. Measured on 20,000 published paragraphs: nothing legitimate was cut.
+- Regression from #178, fixed: the clean answer to a private note was removed together with the bookkeeping.
+
+### Clothes and boots by quality
+
+Decided by Kafeii on 21 December: decent, practical, comfortable, lasting clothes cost 1 to 1½ Anchors, and the published 2 to 15 Anchors is high fashion. `lib/goods.mjs`:
+
+- Working clothes: 5 Bits (price list, unchanged).
+- Good everyday clothes: 1 Anchor. Cut to measure: 1½ Anchors.
+- Fine: 2 Anchors. Formal: 6 Anchors. Goldwind salon: 15 Anchors. Great ports only.
+- Harbor-make boots: 1 Tide. Good boots, proof make: 1 Anchor.
+- Anything of 1 Anchor or more is quoted first and charged on the yes, unless the player named a figure.
+
+The ends of the published ranges are read from the price list; 1, 1½ and 6 Anchors are game values. "Vestido" and "traje" change the garment, not the price. A stated figure buys the best quality it reaches. Goods are stored as save-local items, so the engine before this change still opens those saves.
+
+**Still out:** the other goods with several published prices (swords, muskets, pistols, breastplates, padded jerkins, wine).
 
 ## Still open
 

@@ -2,6 +2,7 @@
 // An item's place on the body comes from its name, so Atlas goods, starting gear and the owner's own restored
 // possessions all work alike. Wearing or holding something is a fact for the story, not a bonus: armour and
 // weapon statistics are not part of these rules. Healing amounts and the resale rate are game rules, not canon.
+import { isOutfitKey } from './goods.mjs';
 const T = (en, es) => ({ en, es });
 const fold = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/gu, '').toLowerCase().replace(/[’`]/gu, "'").trim();
 const names = it => fold((it?.name?.en || '') + ' | ' + (it?.name?.es || ''));
@@ -28,7 +29,7 @@ const PLACES = [
 ];
 const BOTH_HANDS = /\b(?:pike|(?:horn-|long|short)?bow|crossbow|musket|halberd|quarterstaff|greatsword|greataxe|glaive|pica|arco|ballesta|mosquete|alabarda|guja)\b/u;
 const OUTFIT = /^(?:working clothes|ropa de trabajo|clothes fit for the turning|ropa digna de la vuelta)\b/iu;
-export const isOutfit = it => it.localId === 'gear:clothes' || OUTFIT.test(it.name?.en || '');
+export const isOutfit = it => it.localId === 'gear:clothes' || isOutfitKey(it.localId) || OUTFIT.test(it.name?.en || '');
 export function slotOf(it) {
   if (!it || it.details?.kind === 'krysta') return null;
   if (isOutfit(it)) return 'outfit';

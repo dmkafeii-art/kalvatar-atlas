@@ -1,5 +1,18 @@
 # HANDOFF.md: who is doing what right now
 
+## 22 Dec — Flare: four waiting branches and player reports (`flare/solo-consolidated`)
+
+- Brings #109 (everyday phrases decided locally), #108 (narration review, marks only) and #183 (clothes and boots by quality, with #181 inside) onto the current engine, tested together. They conflicted with each other and with Nova's shop, payments and inventory, which stay as they were.
+- **Decided while joining them:**
+  - Clothes open the tailor's list only when garment and shopping share a sentence, nobody is wearing or removing them, and the tailor is not just mentioned.
+  - "I take off my boots" matched a purchase once the branches met. Outside a shop, taking something without naming a price buys nothing.
+  - Plain or working clothes are the published 5-Bit row.
+  - Halves are read in words ("un Ancla y media"); decimals in a payment are still asked about.
+  - Goods by quality are worn, and resold at half price, like the rest of the pack.
+- **New, "This went wrong" / "Esto salió mal":** sends the last turn, how the engine read it and a note to the owner (Administration → Player reports, with copy buttons). `reports.mjs`, kept in `solo_settings` under `atlas.report:`. No account data, no story effect, no AI. Deleting a save deletes its reports.
+- Client `alpha.mjs?v=71`, `alpha.css?v=37`. No migration, model, budget or canon change.
+- **Not done:** a session with the live models. It needs the owner's account and spends budget.
+
 ## 22 Dec — Flare: preventive pass over the solo engine (`flare/solo-preventive`)
 
 - Method: a long set of real play messages was replayed offline against the engine, and every one it took for an order was reviewed. Nothing from that journal is committed; the tests use invented lines.
@@ -50,6 +63,13 @@ Owner-approved lightweight public city catalog: captures only named save-local p
 **Nova — 21 Dec, P0 shop checkout loop (`nova/solo-shop-payment`):** explicit EN/ES free-text payment, including `le pago`, `I pay her`, named shopkeeper and exact coin amount, now settles a current local basket even after conversation made it explicit-only. No model reservation or calls on this route; real engine debits and item grants are atomic and repeat-safe, incompatible amount/funds preserves the quote. A legacy current-scene reply naming a canonical garment, unit price and parcel count can restore a reviewable basket, never charge based on prose alone; repeat payment or Confirm then settles it. Plural outfit counts and retained/reloaded quote priority. No price, canon, schema or live save edits. Synthetic bilingual inventory/checkout suite passed. Full CI pending.
 
 **Nova — 21 Dec, solo play UX (`nova/solo-play-ux`):** Reorganized the game into Roleplay, Actions, Character, World and Journal tabs; compact location/health/purse/party HUD; desktop reading/composer columns and phone bottom navigation + composer; bilingual, searchable/color-coded nested action menus with explicit confirmation, unavailable toggle and reasons, searchable inventory. All existing IDs and server actions preserved, no engine/model/save schema or canon changes. Draft survives tab browsing. Local JS syntax, IDs and ARIA checked; full Chromium/worker CI pending (local Chromium executable unavailable). Tests added for mobile dock geometry, filtering, confirmation/cancellation and no mutation during navigation, desktop layout and inventory/journal access.
+
+## 21 Dec — Clothes by quality, on top of Nova's market work (Flare, #183; replaces #181)
+
+- Kafeii set the qualities: decent, practical, lasting clothes at 1 to 1½ Anchors; 2 to 15 Anchors is high fashion; good boots at 1 Anchor. Prices and names in `solo/server/lib/goods.mjs`; rules in `solo/server/CONTINUITY.md`.
+- Built on `66b229b` (#184): keeps Nova's shop, its keeper, the catalogue, quotes, confirmation and local receipts; the keeper now offers and names each quality. A dress shop, a bootmaker and "take me to…" also open the shop. **Two changes to it:** "Good boots" cost 100 Bits, not 10 (harbor make is its own offer), and the catalogue no longer opens in scenes that only mention clothes.
+- Also from #181: purchases with a private note, "le compro…", never above the figure the player named, goods ranked in both languages, no program talk in the story, and clean answers to private notes, which #178 removed by mistake.
+- Price-list row ids are positional (`pl-6-3`): **only append rows** to the Atlas price list, never insert, or saved items change identity.
 
 **Nova — 21 Dec, P0 clothing-shop roleplay (branch `nova/solo-shop-roleplay`):** Explicit typed visits or the shop action open a district-anchored save-local clothing shop with a persistent keeper chosen from the collision-safe NPC pool. Companions remain, other street NPCs are outside, keeper returns on another visit. Greetings, exact quotes and paid receipts stay in-world; ordinary conversation uses the narrator. A quote survives conversation in that shop, but a casual yes cannot pay after an intervening exchange; explicit acceptance or versioned confirmation required. Exit/move clears shop context, remote NPC recovery cannot teleport the keeper. EN/ES synthetic tests passed. No new public lore, price, budget, migration or save edits. CI/deployment pending.
 
