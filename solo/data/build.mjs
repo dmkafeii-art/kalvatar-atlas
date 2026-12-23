@@ -214,6 +214,14 @@ export function buildProjection() {
   const encounterTables = Object.fromEntries(Object.entries(tables.tables).map(([region, set]) => [region,
     Object.fromEntries(Object.entries(set).map(([name, rows]) => [name, rows.map(r => ({ kind: r.kind, status: r.kind === 'procedural' ? 'suggestion' : (name === 'rumors' ? 'rumor' : 'atlas'), text: r.text, teller: r.teller || null, entry: r.entry || null, ref: r.ref || r.id || null }))]))]));
 
+  // The tavern generator, as talk of the common room. Suggestions, like the other procedural rows.
+  const tavern = adventurers.folk?.tavern || {}, roomLine = (set, i, region, en, es) => ({ kind: 'procedural', status: 'suggestion', text: pair(en, es), teller: null, entry: null, ref: `adventurers.json#folk.tavern.${set}/${region || 'any'}/${i}` });
+  for (const [key, region] of [['northern-frontier', 'northern-frontier'], ['central-heartland', 'heartland'], ['southern-wilds', 'southern-wilds'], ['icy-expanse', 'icy-expanse']]) if (encounterTables[region]) encounterTables[region].inn = ['', key].flatMap(k => [
+    ...(tavern.tonight?.[k] || []).map((r, i) => roomLine('tonight', i, k, 'Tonight in the common room: ' + r[0], 'Esta noche en el salón: ' + r[1])),
+    ...(tavern.crowd?.[k] || []).map((r, i) => roomLine('crowd', i, k, 'At the next tables: ' + r[0], 'En las mesas vecinas: ' + r[1])),
+    ...((k ? tavern.rules_region?.[k] : tavern.rules) || []).map((r, i) => roomLine('rules', i, k, 'A rule of the house on the wall: ' + r[0], 'Una regla de la casa en la pared: ' + r[1])),
+  ]);
+
   const cal = J('calendar.json'), calEs = J('calendar_es.json');
   const bells = byId['bells-and-watches'];
   const calendar = {

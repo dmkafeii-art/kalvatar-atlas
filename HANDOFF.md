@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: games and talk at the inn (`flare/solo-games`)
+
+- Kafeii asked to keep improving. Inside an inn the player can play Nine Ports, and the board or card game of the region (Council, Gatehold or the sowing board), for fun or for coins, with the buttons or in words.
+- One roll of the player's better skill decides. The opponent is chosen so that a bet is never better than even. Up to 20 Bits a bet and three bets a day; going back in time does not refill them. A game takes 40 minutes.
+- Names and turns of play come from the Atlas (`adventurers.json`, `games`). **The odds, limits and time are house rules, not canon.** `table-games.mjs`.
+- The tavern generator (who is there, what goes on tonight, rules on the wall) now feeds the table rolls inside an inn, marked as suggestions. The keeper's troubles and secrets are left out.
+- One optional field, `state.gaming`. Client v76, only for the reason "no bets left". No migration, model, budget or canon change. `solo/tests/server-table-games-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: the Adventurers tables reach the DM (`flare/solo-tables`)
 
 - Second half of what Kafeii asked for: the DM now gets rows from `data/adventure-tables.json` (hooks, notices, contracts, roads, sea and travel; rumours were already there).
