@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: nobody is locked in the inn (`flare/solo-leave-inn`)
+
+- Owner playtest: he wrote that he and his partner left the inn. The DM answered out of character that he should use "the option to leave", and that option was not among the suggested ones.
+- Cause: only a line that ended in the exact words "leave the inn" left. Inside a roleplay line, or in a private note, nothing happened, and a correct pick by the interpreter was refused.
+- `exits.mjs`: walking out in the middle of a line, a private note or a private suggestion now leaves the shop, the inn or the rented room (from the room, also straight to the street). Said aloud, asked, refused or planned for later, it does not. Prices, deals and hires keep priority.
+- Indoors, one of the five suggested actions is always the way out.
+- "I offer her my arm" was read as a job offer. Gestures no longer count as wages.
+- No migration, client, model, budget or canon change. `solo/tests/server-exits-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: put the clock back with a private note (`flare/solo-clock-correction`)
 
 - Asked for by Kafeii: the old 5 minutes per line had taken his supper to 1 in the morning. #200 stopped that but did not repair existing saves.

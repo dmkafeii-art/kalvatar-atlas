@@ -288,6 +288,8 @@ export function calledName(text) {
 // ---------------------------------------------------------------- agreements
 const NOT_PEOPLE = /\b(?:ships?|boats?|vessels?|carriages?|coach(?:es)?|wagons?|carts?|rooms?|horses?|passage|barcos?|botes?|naves?|navios?|carruajes?|carretas?|carros?|cuartos?|habitacion(?:es)?|caballos?|pasajes?)\b/u;
 const HIRE = /\b(?:hire|hires|hired|hiring|employ (?:him|her|them|you|the|a)|(?:i|we) (?:will )?(?:pay|offer) (?:you|him|her|them)[^.!?]{0,40} (?:to|for)|(?:be|you'?re|you are|you'?ll be) (?:my|our) (?:new |nuev[oa] )?(?:guide|porter|guard|bodyguard|escort|helper|interpreter|messenger|healer|cook|scribe|driver|guia|cargador[a]?|mozo|escolta|guardaespaldas|ayudante|interprete|mensajer[oa]|sanador[a]?|cociner[oa]|escriba|cocher[oa]|asistente)|work for (?:me|us)|contrat(?:o|amos|e|ar|arte|arlo|arla|arlos|arlas|arle|emos)|(?:lo|la|te|los|las) contrat\w+|(?:te|le) (?:pago|ofrezco)[^.!?]{0,40} (?:para que|por)|(?:se|eres|seras|es|sera) (?:mi|nuestr[oa]) (?:new |nuev[oa] )?(?:guide|porter|guard|bodyguard|escort|helper|interpreter|messenger|healer|cook|scribe|driver|guia|cargador[a]?|mozo|escolta|guardaespaldas|ayudante|interprete|mensajer[oa]|sanador[a]?|cociner[oa]|escriba|cocher[oa]|asistente)|trabaja(?:r)? para (?:mi|nosotros))\b/u;
+// An arm, a hand or a smile offered is a gesture, not wages.
+const GESTURE = /\b(?:(?:te|le|les) )?(?:ofrezco|ofrecemos|ofreciendo(?:le|les|te)?|offer(?:ing)?(?: (?:you|him|her|them))?) (?:mi|la|el|un|una|my|an?) (?:brazo|mano|sonrisa|beso|abrazo|hombro|asiento|silla|arm|hand|smile|kiss|hug|shoulder|seat|chair)\b/gu;
 const CONTRACT_NOUN = /\b(?:el|un|del|al|mi|tu|su|este|ese|este mismo|nuestro) contrato\b/gu;
 const SERVE = /\b(?:lead (?:the way|on|us|me)|show (?:me|us) (?:the way|around|the city|the town)|guide (?:me|us|the way)|guia (?:el camino|la marcha)|guia(?:me|nos)|llevanos|llevame|muestra(?:me|nos) (?:el camino|la ciudad)|ensena(?:me|nos) (?:el camino|la ciudad)|(?:nos|me) (?:guias|guie|guies|lleve|muestre|guiarias)|(?:can|could|will|would) you (?:guide|lead|show) (?:me|us))\b/u;
 const INVITE = /\b(?:come (?:along|with (?:me|us))|travel with (?:me|us)|join (?:me|us|my party|our party)|ven (?:conmigo|con nosotros)|venga (?:conmigo|con nosotros)|acompana(?:me|nos)|viaja (?:conmigo|con nosotros)|unete (?:a mi|a nosotros|a nuestro)|vienes (?:conmigo|con nosotros))\b/u;
@@ -353,7 +355,7 @@ const PUT_OFF = /\b(?:lo pensare|lo pienso|pensarlo|pensarmelo|lo pensamos|dejam
 const PRICE = /\b(?:how much|what (?:do|would|will) you charge|your (?:price|rate|fee)|cuanto|cobras|cobra|cobrarias|que precio|tu precio|tu tarifa)\b/u;
 const levelOf = (t, form, asked) => PUT_OFF.test(t) || PRICE.test(t) ? 'wish' : ['hire', 'close'].includes(form) ? !DONE.test(t) && (asked || NOT_DONE.test(t)) ? 'wish' : 'act' : 'request';
 function readIntent(text, act, before) {
-  const t = fold(text).replace(CONTRACT_NOUN, ' ');
+  const t = fold(text).replace(CONTRACT_NOUN, ' ').replace(GESTURE, ' ');
   if (!t || act === 'negation' || act === 'hypothetical' || act === 'inquiry') return null;
   const hire = HIRE.test(t), serve = SERVE.test(t), invite = INVITE.test(t), closing = CLOSE.test(t);
   if (!hire && !serve && !invite && !closing) return null;

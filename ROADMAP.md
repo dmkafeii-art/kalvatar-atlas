@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec, Kafeii's request; server tests passed, full CI pending):** a private note puts the clock back, without the narrator. Branch `flare/solo-clock-correction`.
+- **In review — Flare (23 Dec, owner playtest; server tests passed, full CI pending):** leaving the inn, a shop or a room works inside a roleplay line, and the way out is always suggested. Branch `flare/solo-leave-inn`.
+
+- **Merged — Flare (23 Dec, #201):** a private note puts the clock back, without the narrator. Branch `flare/solo-clock-correction`.
 
 - **Merged — Flare (22 Dec, #200):** hired people go home when told and come back as agreed; a line of talk takes 2 minutes instead of 5. Branch `flare/solo-time-companions`.
 
