@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: no limits at the table (`flare/solo-high-stakes`)
+
+- Kafeii's decision: no limit on stakes or on the number of games. Whoever wants to spend the day gambling may, with a real chance to win. Replaces the 20-Bit and three-a-day limits of #212.
+- The opponent is now the one closest to an even chance, so some characters have slightly more than half. Only the purse limits a bet. "I bet everything" works. Buttons for 5 and 50 Bits, any other amount in words.
+- `state.gaming` is gone and is dropped from saves that have it. Client v77. No migration, model, budget or canon change.
+
 ## 23 Dec — Flare: games and talk at the inn (`flare/solo-games`)
 
 - Kafeii asked to keep improving. Inside an inn the player can play Nine Ports, and the board or card game of the region (Council, Gatehold or the sowing board), for fun or for coins, with the buttons or in words.

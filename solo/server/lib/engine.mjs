@@ -12,7 +12,7 @@ import { spokenExit } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
 import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
-import { gameAction, gameChoices, readGame, countBet, PLAY } from './table-games.mjs';
+import { gameAction, gameChoices, readGame } from './table-games.mjs';
 import { takesTime } from './scene-time.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
 import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
@@ -1761,15 +1761,13 @@ export function createEngine({ world, scenarios = [] }) {
   const gameTable=(state,id)=>{
     if(!activeInn(state)||privateScene(state)||state.status!=='active')return null;
     const f=state.npcs[state.history.focus],friend=/:0$/u.test(id)&&f?.status==='companion'&&!isOff(f)?f.name:null;
-    return gameAction(state,id,{region:world.regionOf(state.location.placeId),day:clockOf(state).dayOfStory,preview:previewCheck,dcs:DIFFICULTIES,partner:friend,limit:LIMITS.bits});
+    return gameAction(state,id,{region:world.regionOf(state.location.placeId),preview:previewCheck,dcs:DIFFICULTIES,coins:dealMoney,partner:friend,limit:LIMITS.bits});
   };
   function gameRequest(state,raw){
     if(!activeInn(state)||privateScene(state))return null;
-    const id=readGame(raw,{region:world.regionOf(state.location.placeId),judge:notAnAct});if(!id)return null;
+    const id=readGame(raw,{region:world.regionOf(state.location.placeId),judge:notAnAct,purse:state.purse.bits});if(!id)return null;
     const a=gameTable(state,id);if(a?.available)return a;
-    const text=a?.reason==='bets'?{en:'You have placed your '+PLAY.bets+' bets for today. You can still play for fun. No coin changed hands.',es:'Ya hiciste tus '+PLAY.bets+' apuestas de hoy. Todavía puedes jugar sin apostar. No ha cambiado de manos ninguna moneda.'}
-      :a?{en:'You do not carry enough to cover that bet. No coin changed hands.',es:'No llevas suficiente para cubrir esa apuesta. No ha cambiado de manos ninguna moneda.'}
-      :{en:'The table takes bets of up to '+PLAY.most+' Bits. No coin changed hands.',es:'En la mesa se apuesta hasta '+PLAY.most+' Olas. No ha cambiado de manos ninguna moneda.'};
+    const text={en:'You do not carry enough to cover that bet. No coin changed hands.',es:'No llevas suficiente para cubrir esa apuesta. No ha cambiado de manos ninguna moneda.'};
     return {id:'look:game',kind:'look',minutes:0,label:{en:'Ask about the game',es:'Pregunta por la partida'},outcome:{text,effects:[]}};
   }
   function affordances(state,catalog=[]) {
@@ -1971,7 +1969,7 @@ export function createEngine({ world, scenarios = [] }) {
         const day=clockOf(state).dayOfStory,w=workLedger(state,day);
         return e.day===day && Number.isInteger(e.minutes) && e.minutes>0 && w.minutes+e.minutes<=480 && Number.isInteger(e.base) && e.base>=0 && w.base+e.base<=5 && Number.isInteger(e.bonus) && e.bonus>=0 && w.bonus+e.bonus<=2 && state.purse.bits+e.base+e.bonus<=LIMITS.bits;
       }
-      case 'winnings': return Number.isInteger(e.bits) && e.bits >= 1 && e.bits <= PLAY.most && state.purse.bits + e.bits <= LIMITS.bits;
+      case 'winnings': return Number.isInteger(e.bits) && e.bits >= 1 && state.purse.bits + e.bits <= LIMITS.bits;
       case 'bits': return Number.isInteger(e.delta) && (e.delta < 0 ? state.purse.bits + e.delta >= 0 : false);
       case 'item_add': return Number.isInteger(e.qty) && e.qty > 0 && e.qty <= 100 && Boolean(itemName(state, e.item));
       case 'equip': return SLOTS.some(x=>x.id===e.slot&&x.id!=='outfit') && (e.item===null || state.inventory.some(i=>itemKey(i)===e.item&&slotOf(i)===e.slot));
@@ -2336,7 +2334,6 @@ export function createEngine({ world, scenarios = [] }) {
         if(home.guestId)placeNpc(next,home.guestId,home.placeId,home.siteId);
       }else if(home&&selected.personalPlaceVerb==='leave'){home.inside=false;home.guestId=null;home.invitedId=null;}
       const plan=selected?.outcome?.deal;
-      if(selected?.wager)countBet(next,selected.wager,clockOf(next).dayOfStory);
       if(selected?.billPaid&&selected.available){if(selected.billPaid.kind==='goods')keepGoods(next,selected.billPaid,turn,LIMITS);delete next.history.bill;}
       if(plan?.store)next.history.deal=plan.store;
       if(plan?.clear)delete next.history.deal;
