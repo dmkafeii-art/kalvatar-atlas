@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec, owner playtest; server tests passed, full CI pending):** leaving the inn, a shop or a room works inside a roleplay line, and the way out is always suggested. Branch `flare/solo-leave-inn`.
+- **In review — Flare (23 Dec, owner playtest; local tests passed, full CI pending):** a turn whose answer was lost finishes, and the screen finds it by itself. Branch `flare/solo-stuck-turn`.
+
+- **Merged — Flare (23 Dec, #202):** leaving the inn, a shop or a room works inside a roleplay line, and the way out is always suggested. Branch `flare/solo-leave-inn`.
 
 - **Merged — Flare (23 Dec, #201):** a private note puts the clock back, without the narrator. Branch `flare/solo-clock-correction`.
 

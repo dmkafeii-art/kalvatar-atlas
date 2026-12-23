@@ -638,6 +638,11 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       return json(200,{saveId:id,version:save.row.version,pendingRoll:true,retconAvailable:false,replayed:true,view:await view(save.state)});
     }
     if (save.row.version !== body.expectedVersion) return error(409, 'stale_version', { currentVersion: save.row.version });
+    // Another request holds the turn: say how long it can still take. Asking costs no turn and no quota.
+    const held = save.row.lease_token ? save.row.lease_until - secs() : 0;
+    if (held >= 0 && save.row.lease_token) return error(409, 'turn_in_progress', { retryAfter: Math.max(1, held) }, { 'Retry-After': String(Math.max(1, held)) });
+    // "Did my turn arrive?": answered above when it did. This never plays, charges or calls a model.
+    if (body.checkOnly === true) return error(409, 'turn_not_saved', { notCommitted: true });
     if(plan&&action.type!=='roll')return error(409,'roll_required');
     if(!plan&&action.type==='roll')return error(409,'no_pending_roll');
     if (save.state.status === 'ended') return error(409, 'save_ended');

@@ -40,7 +40,7 @@ export function devAuth(env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/_lore/')) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
     if (!env.SOLO_DB) return new Response('{"error":"not_configured"}', { status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -63,6 +63,10 @@ export default {
       narrator: createNarrator(env), pricing: cfg.live ? cfg.pricing : null,
       limits, ownerEmail: env.SOLO_OWNER_EMAIL, budget: createBudget({ db: env.SOLO_DB, limits, ownerEmail: env.SOLO_OWNER_EMAIL }),
     });
-    return service.handle(request);
+    // A phone that sleeps or changes network drops the connection. The turn still finishes and is saved, so the
+    // player finds it instead of a lease that nobody will release.
+    const answer = service.handle(request);
+    ctx?.waitUntil?.(answer.then(() => {}, () => {}));
+    return answer;
   },
 };

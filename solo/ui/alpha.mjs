@@ -29,7 +29,7 @@ function rememberLanguage(value){interfaceLang=value;try{localStorage.setItem(la
 let inventoryEdit=null,inventoryRequest=null;
 let draftPortrait=null,currentPortrait=null,portraitJob=0,editingContact=null,retconRequest=null,continuityRequest=null;
 let journalMode='transcript',journalQuery=null,journalRows=[],journalNext=null,journalBusy=false;
-let retryDeadline=0,retryTimer=null,confirmedUncommitted=false;
+let retryDeadline=0,retryTimer=null,confirmedUncommitted=false,checkTimer=null,checksLeft=0;
 let lang=interfaceLang,session=null,catalog=null,starts=[],saves=[],startId='goldwind',attributes={...DEFAULT_ATTRIBUTES},save=null,view=null,turns=[],nextPage=null,busy=false,pending=null,creationRequest=null,screen='gate',lastTurn=null,reloadRequired=false,selectedChoice=null;
 const tr=(es,en)=>lang==='es'?es:en, loc=v=>Array.isArray(v)?v[lang==='es'?0:1]:(typeof v==='object'&&v!==null?v[lang]??v.en??v.es??'':String(v??'')), t=k=>loc(words[k]), signed=n=>n>=0?'+'+n:String(n);
 const set=(id,value)=>{$(id).textContent=value??''};
@@ -178,21 +178,44 @@ function asset(path){return typeof path==='string'&&/^assets\/[A-Za-z0-9_./-]+\.
 function safeAuth(path){if(typeof path!=='string')return null;try{const u=new URL(path,location.origin);return u.origin===location.origin&&u.pathname.startsWith('/auth/')?u.pathname+u.search:null}catch{return null}}
 class ApiError extends Error{constructor(status,code,detail={}){super(code);this.status=status;this.code=code;this.detail=detail}}
 async function api(path,method='GET',body){const options={method,credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}};if(body!==undefined){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}const r=await fetch('/api/solo/'+path,options);if(r.status===204)return null;let data;try{data=await r.json()}catch{throw new ApiError(r.status,'invalid_response')}if(!r.ok)throw new ApiError(r.status,data.error||'unknown_error',data);return data}
-function error(err){if(err?.detail?.quotas&&session){session.quotas=err.detail.quotas;renderBudget()}const messages={bank_unavailable:tr('La operación requiere estar en el distrito bancario de Ventoro, fuera de un lugar privado.','The transaction requires Goldwind’s banking quarter, outside a private location.'),bank_invalid_change:tr('Las monedas deben sumar exactamente tu saldo.','Coins must equal your exact purse balance.'),bank_insufficient_funds:tr('Fondos insuficientes o límite de saldo.','Insufficient funds or balance limit.'),bank_invalid_amount:tr('Importe no válido.','Invalid amount.'),narrator_boundary:tr('La escena queda en suspenso. Este turno no avanzó; puedes continuar desde el momento siguiente sin describir detalles.','The scene hangs in suspense. This turn did not advance; you can continue from the next moment without describing details.'),narrator_failed:tr('El servicio del DM no pudo responder. Este turno no se guardó; reintenta la misma acción.','The GM service could not respond. This turn was not saved; retry the same action.'),narrator_unreachable:tr('El DM está temporalmente desconectado. Reintenta la misma acción.','The GM is temporarily unreachable. Retry the same action.'),narrator_rate_limited:tr('El proveedor de IA está limitando temporalmente las solicitudes. Tu turno no avanzó.','The AI provider is temporarily limiting requests. Your turn did not advance.'),narrator_provider_credit:tr('El proveedor de IA rechazó el turno por falta de crédito o cuota de facturación. El saldo de Kalvatar es independiente. El administrador debe revisar el saldo del proveedor.','The AI provider rejected this turn because of its billing credit or quota. Kalvatar’s balance is separate. The administrator needs to check the provider balance.'),roll_required:tr('Hay una tirada pendiente. Pulsa Tirar el dado.','A roll is pending. Press Roll the dice.'),no_pending_roll:tr('No hay una tirada pendiente. Recarga tu partida.','No roll is pending. Reload your save.'),pending_check_invalid:tr('La prueba cambió. Contacta al administrador.','The check changed. Contact the administrator.'),narrator_language:tr('El DM respondió en otro idioma y el turno no se guardó. Reintenta la misma acción.','The GM replied in the wrong language and this turn was not saved. Retry the same action.'),stale_version:tr('La partida cambió. Recárgala antes de continuar.','The save changed. Reload before continuing.'),turn_in_progress:tr('El turno anterior sigue procesándose. Reintenta la misma acción.','The previous turn is still processing. Retry the same action.'),alpha_invite_required:tr('Esta cuenta aún no tiene invitación.','This account is not invited yet.'),sign_in_required:tr('Tu sesión expiró. Inicia sesión nuevamente.','Your session expired. Sign in again.'),rate_limited:tr('Demasiadas acciones seguidas. Reintenta más tarde.','Too many actions. Retry later.'),global_budget_exhausted:tr('Presupuesto de IA agotado.','AI budget exhausted.'),user_budget_exhausted:err?.detail?.period==='monthly'?tr('Presupuesto personal mensual agotado.','Monthly personal budget exhausted.'):err?.detail?.period==='daily'?tr('Presupuesto personal diario insuficiente para el siguiente turno.','Daily personal budget insufficient for the next turn.'):tr('Presupuesto personal agotado.','Personal budget exhausted.')};set('error',messages[err?.code]||tr('No se pudo completar la solicitud: ','Could not complete request: ')+(err?.code||err?.message||'network'));$('error').hidden=false}
+function error(err){if(err?.detail?.quotas&&session){session.quotas=err.detail.quotas;renderBudget()}const messages={bank_unavailable:tr('La operación requiere estar en el distrito bancario de Ventoro, fuera de un lugar privado.','The transaction requires Goldwind’s banking quarter, outside a private location.'),bank_invalid_change:tr('Las monedas deben sumar exactamente tu saldo.','Coins must equal your exact purse balance.'),bank_insufficient_funds:tr('Fondos insuficientes o límite de saldo.','Insufficient funds or balance limit.'),bank_invalid_amount:tr('Importe no válido.','Invalid amount.'),narrator_boundary:tr('La escena queda en suspenso. Este turno no avanzó; puedes continuar desde el momento siguiente sin describir detalles.','The scene hangs in suspense. This turn did not advance; you can continue from the next moment without describing details.'),narrator_failed:tr('El servicio del DM no pudo responder. Este turno no se guardó; reintenta la misma acción.','The GM service could not respond. This turn was not saved; retry the same action.'),narrator_unreachable:tr('El DM está temporalmente desconectado. Reintenta la misma acción.','The GM is temporarily unreachable. Retry the same action.'),narrator_rate_limited:tr('El proveedor de IA está limitando temporalmente las solicitudes. Tu turno no avanzó.','The AI provider is temporarily limiting requests. Your turn did not advance.'),narrator_provider_credit:tr('El proveedor de IA rechazó el turno por falta de crédito o cuota de facturación. El saldo de Kalvatar es independiente. El administrador debe revisar el saldo del proveedor.','The AI provider rejected this turn because of its billing credit or quota. Kalvatar’s balance is separate. The administrator needs to check the provider balance.'),roll_required:tr('Hay una tirada pendiente. Pulsa Tirar el dado.','A roll is pending. Press Roll the dice.'),no_pending_roll:tr('No hay una tirada pendiente. Recarga tu partida.','No roll is pending. Reload your save.'),pending_check_invalid:tr('La prueba cambió. Contacta al administrador.','The check changed. Contact the administrator.'),narrator_language:tr('El DM respondió en otro idioma y el turno no se guardó. Reintenta la misma acción.','The GM replied in the wrong language and this turn was not saved. Retry the same action.'),stale_version:tr('La partida cambió. Recárgala antes de continuar.','The save changed. Reload before continuing.'),turn_in_progress:tr('El turno anterior sigue procesándose.','The previous turn is still processing.'),turn_not_saved:tr('Este turno no se guardó.','This turn was not saved.'),alpha_invite_required:tr('Esta cuenta aún no tiene invitación.','This account is not invited yet.'),sign_in_required:tr('Tu sesión expiró. Inicia sesión nuevamente.','Your session expired. Sign in again.'),rate_limited:tr('Demasiadas acciones seguidas. Reintenta más tarde.','Too many actions. Retry later.'),global_budget_exhausted:tr('Presupuesto de IA agotado.','AI budget exhausted.'),user_budget_exhausted:err?.detail?.period==='monthly'?tr('Presupuesto personal mensual agotado.','Monthly personal budget exhausted.'):err?.detail?.period==='daily'?tr('Presupuesto personal diario insuficiente para el siguiente turno.','Daily personal budget insufficient for the next turn.'):tr('Presupuesto personal agotado.','Personal budget exhausted.')};set('error',messages[err?.code]||tr('No se pudo completar la solicitud: ','Could not complete request: ')+(err?.code||err?.message||'network'));$('error').hidden=false}
 function clearError(){$('error').hidden=true}
-function resetRecovery(){retryDeadline=0;confirmedUncommitted=false;if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null;}}
+function stopChecks(){checksLeft=0;if(checkTimer!==null){clearTimeout(checkTimer);checkTimer=null}}
+function resetRecovery(){stopChecks();retryDeadline=0;confirmedUncommitted=false;if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null;}}
 function renderRecovery(){
   if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null}
   const remaining=Math.max(0,Math.ceil((retryDeadline-Date.now())/1000));
   $('pending').hidden=!pending||busy||screen!=='game';
-  $('retryTurn').disabled=busy||reloadRequired||remaining>0;
+  $('retryTurn').disabled=busy||reloadRequired||remaining>0||checksLeft>0;
   $('reloadTurn').disabled=busy;
   $('editPendingTurn').hidden=!confirmedUncommitted;
   $('editPendingTurn').disabled=busy;
-  set('retryTurn',remaining?tr('Reintentar en '+remaining+' s','Retry in '+remaining+'s'):tr('Reintentar misma acción','Retry same action'));
+  set('retryTurn',checksLeft?tr('Comprobando…','Checking…'):remaining?tr('Reintentar en '+remaining+' s','Retry in '+remaining+'s'):tr('Reintentar misma acción','Retry same action'));
   set('editPendingTurn',tr('Editar mi acción','Edit my action'));
-  set('pendingMessage',confirmedUncommitted?tr('No se guardó este turno. Puedes reintentar la misma acción o editarla.','This turn was not saved. You can retry the same action or edit it.'):t('pending'));
+  set('pendingMessage',checksLeft?tr('Tu turno puede seguir en camino. Se comprueba solo cada pocos segundos; no tienes que hacer nada.','Your turn may still be on its way. This checks by itself every few seconds; you do not have to do anything.'):confirmedUncommitted?tr('No se guardó este turno. Puedes reintentar la misma acción o editarla.','This turn was not saved. You can retry the same action or edit it.'):t('pending'));
   if(pending&&!busy&&remaining)retryTimer=setTimeout(renderRecovery,1000);
+}
+// The answer to a turn can be lost while the server finishes it. Ask whether it arrived; asking never plays it,
+// so nothing is repeated or charged. A saved turn is then shown, and an unsaved one can be retried or edited.
+function startChecks(){if(!pending||reloadRequired)return;stopChecks();checksLeft=30;checkTimer=setTimeout(checkTurn,2500)}
+async function checkTurn(){
+  checkTimer=null;const request=pending,id=save?.id;
+  if(!request||!id||!checksLeft)return;
+  if(busy){checkTimer=setTimeout(checkTurn,2500);return}
+  const same=()=>pending===request&&save?.id===id&&checksLeft>0;
+  try{
+    await api('saves/'+id+'/turns','POST',{...request,checkOnly:true});
+    if(!same())return;
+    resetRecovery();if(busy){startChecks();return}await sendTurn();
+  }catch(err){
+    if(!same())return;
+    if(err.code==='turn_not_saved'){resetRecovery();confirmedUncommitted=true;clearError();renderRecovery();return}
+    const waiting=!err.status||err.status>=500||err.code==='turn_in_progress';
+    if(waiting&&--checksLeft>0){checkTimer=setTimeout(checkTurn,4000);return}
+    stopChecks();retryDeadline=0;
+    if(!waiting){error(err);if(['stale_version','turn_id_reused','turn_retconned','save_ended'].includes(err.code))reloadRequired=true}
+    renderRecovery();
+  }
 }
 function restorePendingInput(request){
   const action=request?.action;
@@ -1006,6 +1029,7 @@ async function sendTurn(){if(busy||!pending||!save||reloadRequired||Date.now()<r
  if(journalQuery){journalQuery=null;journalRows=[];journalNext=null;$('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false}
  }catch(err){error(err);if(err.detail?.notCommitted===true){confirmedUncommitted=true;}
   if(Number.isSafeInteger(err.detail?.retryAfter)&&err.detail.retryAfter>0)retryDeadline=Date.now()+Math.min(err.detail.retryAfter,86400)*1000;
+  if(pending&&(err.code==='turn_in_progress'||err.code==='invalid_response'||err.status===undefined))startChecks();
   if(err.code==='narrator_boundary'){pending=null;selectedChoice=null}else if(err.status===429&&['user_budget_exhausted','global_budget_exhausted'].includes(err.code)){pending=null}else if(err.status===409&&['stale_version','turn_id_reused','turn_retconned','save_ended','checkpoint_invalid','roll_required','no_pending_roll','pending_check_invalid'].includes(err.code)){reloadRequired=true}else if(err.status>=400&&err.status<500&&err.status!==409&&err.status!==429){pending=null}}finally{busy=false;renderGame();if(advanced){const story=$('story');story.classList.remove('story-arrival');void story.offsetWidth;story.classList.add('story-arrival');scrollStory()}else if(pending){$('error').scrollIntoView({block:'start',behavior:'instant'})}}}
 $('rollButton').onclick=()=>act({type:'roll'});
 $('reportOpen').onclick=()=>{const form=$('reportForm'),turn=lastTurn?.turn;if(!turn||busy||pending)return;form.hidden=!form.hidden;form.dataset.turn=String(turn);$('reportOpen').setAttribute('aria-expanded',String(!form.hidden));if(!form.hidden){set('reportStatus','');$('reportNote').focus()}};
@@ -1051,7 +1075,7 @@ $('continuityForm').onsubmit=async e=>{
 };
 async function reloadCurrent(){
   if(busy||!save)return;
-  const id=save.id,request=pending,deadline=retryDeadline,canEdit=confirmedUncommitted;
+  const id=save.id,request=pending,deadline=retryDeadline,canEdit=confirmedUncommitted,checking=checksLeft>0;
   if(!request){await openSave(id);return}
   busy=true;clearError();renderGame();
   try{
@@ -1060,7 +1084,7 @@ async function reloadCurrent(){
     // A reload reconciles the committed version. If unchanged, keep the exact
     // action/id (and its cooldown), so a retry cannot duplicate a turn.
     if(save.version===request.expectedVersion){
-      pending=request;retryDeadline=deadline;confirmedUncommitted=canEdit;restorePendingInput(request);
+      pending=request;retryDeadline=deadline;confirmedUncommitted=canEdit;restorePendingInput(request);if(!canEdit&&!deadline||checking)startChecks();
     }else{$('freeText').value='';}
     await loadHistory(true);
   }catch(err){error(err)}
