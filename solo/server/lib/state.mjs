@@ -1,5 +1,4 @@
 import { validateBill } from './receipts.mjs';
-import { validateGaming } from './table-games.mjs';
 import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
 import { validateEquipment } from './pack.mjs';
@@ -171,7 +170,8 @@ export function validateState(state, world) {
   validateDeals(state,world,LIMITS,fail);
   validateBill(state,LIMITS,world,fail);
   validateRolls(state,fail);
-  validateGaming(state,fail);
+  // Left by the first version of the table games, which counted bets. Nothing reads it.
+  delete state.gaming;
   validateDebts(state,LIMITS,fail);
   validateTable(state,world,LIMITS,fail);
   validateContacts(state,world);

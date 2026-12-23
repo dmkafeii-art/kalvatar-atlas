@@ -1,10 +1,11 @@
 // A game at an inn's table, for fun or for coins: Nine Ports everywhere, and the board or card game of the region.
 // Names, places and the turns of play are the Atlas's (adventurers.json, "games"); the odds are this game's. One
-// roll decides. The opponent is chosen so that a bet is never better than even, and there are three bets a day.
+// roll decides, as close to even as the dice allow. No limit on the stake or on how many games: whoever wants to
+// spend the day at the table, and win or lose a fortune, may (Kafeii, 23 December). Only the purse is a limit.
 import { fold, coinAmounts, isRefusal } from './continuity.mjs';
 
 const pair = (en, es) => ({ en, es });
-export const PLAY = Object.freeze({ bets: 3, most: 20, usual: 5, minutes: 40 });
+export const PLAY = Object.freeze({ stakes: [5, 50], minutes: 40 });
 const GAMES = {
   'nine-ports': { name: pair('Nine Ports', 'Nueve Puertos'), skills: ['deception', 'insight'], words: /\b(?:nueve puertos|nine ports)\b/u, beats: [
     pair('Somebody calls “Open the hold!” and the whole table leans in.', 'Alguien grita “¡Abre la bodega!” y toda la mesa se inclina.'),
@@ -24,19 +25,17 @@ const GAMES = {
     pair('A child watching whispers the right move, too late.', 'Un niño que mira susurra la jugada buena, demasiado tarde.')] },
 };
 export const gamesIn = region => Object.keys(GAMES).filter(k => !GAMES[k].region || GAMES[k].region === region);
-const ID = /^game:([a-z-]+):(\d{1,2})$/u;
-const betsLeft = (state, day) => PLAY.bets - (state.gaming?.day === day ? state.gaming.bets : 0);
-const coins = (n, l) => n + (l === 'es' ? (n === 1 ? ' Ola' : ' Olas') : (n === 1 ? ' Bit' : ' Bits'));
+const ID = /^game:([a-z-]+):(\d{1,9})$/u;
 
 // The action for a game and a stake, or null when it is not played here.
-export function gameAction(state, id, { region, day, preview, dcs, partner = null, limit = Infinity }) {
+export function gameAction(state, id, { region, preview, dcs, coins, partner = null, limit = Infinity }) {
   const m = ID.exec(id || ''), g = m && GAMES[m[1]], stake = m ? Number(m[2]) : 0;
-  if (!g || !gamesIn(region).includes(m[1]) || stake > PLAY.most) return null;
-  // The hand the player holds best, against somebody at least their match.
+  if (!g || !gamesIn(region).includes(m[1]) || !Number.isSafeInteger(stake)) return null;
+  // The hand the player holds best, against somebody about their match.
   const odds = g.skills.map(skill => dcs.map(dc => ({ skill, dc, p: preview(state, { skill, dc }).probability })));
   const best = odds.sort((a, b) => b[0].p - a[0].p)[0], half = best[0].p > 1 ? 50 : 0.5;
-  const check = best.find(x => x.p <= half) || best.at(-1);
-  const reason = stake && betsLeft(state, day) < 1 ? 'bets' : state.purse.bits < stake || state.purse.bits + stake > limit ? 'purse' : null;
+  const check = best.reduce((a, b) => Math.abs(b.p - half) < Math.abs(a.p - half) ? b : a);
+  const reason = state.purse.bits < stake || state.purse.bits + stake > limit ? 'purse' : null;
   const beat = g.beats[(state.history.turns + stake) % g.beats.length], who = l => partner ? (l === 'es' ? ' con ' : ' with ') + partner[l] : '';
   const upper = s => s[0].toUpperCase() + s.slice(1), n = l => l === 'es' ? g.name.es.replace(/^el /u, '') : g.name.en.replace(/^the /u, '');
   const end = (won, l) => l === 'es' ? beat.es + ' ' + (won ? 'Ganas la partida' + (stake ? ' y te llevas ' + coins(stake, l) + '.' : '.') : 'Pierdes la partida' + (stake ? ' y pagas ' + coins(stake, l) + '.' : '.'))
@@ -47,24 +46,19 @@ export function gameAction(state, id, { region, day, preview, dcs, partner = nul
     label: pair('Play ' + g.name.en + (stake ? ' · bet ' + coins(stake, 'en') : ' · for fun'), 'Juega a ' + g.name.es.replace(/^el /u, '') + (stake ? ' · apuesta ' + coins(stake, 'es') : ' · sin apuesta')),
     check: { skill: check.skill, dc: check.dc, mode: 'normal' }, success: side(true), failure: side(false) };
 }
-export const gameChoices = region => gamesIn(region).map(k => `game:${k}:${PLAY.usual}`).concat('game:nine-ports:0');
+export const gameChoices = region => gamesIn(region).flatMap(k => PLAY.stakes.map(n => `game:${k}:${n}`)).concat('game:nine-ports:0');
 
 const PLAYING = /\b(?:jug(?:amos|uemos|ar|ando)|juego (?:a|una|un)|echamos una partida|una partida|partida de|apuesto|apostamos|apostar|(?:i|we|let's|to) (?:play|bet)|play a (?:game|round)|a game of|a round of|(?:i|we) (?:bet|wager))\b/u;
 const NOT = /\b(?:no|nunca|never|don't|do not|not|manana|tomorrow|luego|later|algun dia|someday|si|if|ayer|yesterday|juego de palabras|jugar con(?:tigo| fuego| mi| tu| su))\b/u;
 // "*apuesto 10 Olas a Nueve Puertos*", "¿jugamos una partida?": the id of the game asked for, or null.
-export function readGame(text, { region, judge }) {
+export function readGame(text, { region, judge, purse = 0 }) {
   const f = fold(text).replace(/\s+/gu, ' ');
   if (!PLAYING.test(f) || NOT.test(f.replace(/\bsin apuesta\b/gu, ' ')) || isRefusal(text)) return null;
   const why = judge(text); if (why && !['speech', 'question'].includes(why)) return null;
-  const known = gamesIn(region), named = known.find(k => GAMES[k].words.test(f)), bits = coinAmounts(text)[0] || 0;
+  const known = gamesIn(region), named = known.find(k => GAMES[k].words.test(f)), all = /\b(?:apuesto|apostamos|(?:i|we) bet|(?:i|we) wager)\b[^.!?]{0,20}\b(?:todo|toda mi bolsa|todo mi dinero|todo lo que (?:tengo|llevo)|everything|it all|all (?:i have|my money|my coins|of it)|my whole purse)\b|\ball in\b/u.test(f), bits = all ? purse : coinAmounts(text).reduce((a, b) => a + b, 0);
   const table = /\b(?:partida|a la mesa|game of|round of|a game|a round|al? (?:juego|tablero))\b/u.test(f);
   if (!named && !table) return null;
   // A question only proposes; coins are never bet by one.
   if (bits && /[?¿]/u.test(text)) return null;
-  return `game:${named || 'nine-ports'}:${Math.min(bits, 99)}`;
-}
-export function countBet(state, stake, day) { if (stake) state.gaming = { day, bets: (state.gaming?.day === day ? state.gaming.bets : 0) + 1 }; }
-export function validateGaming(state, fail) {
-  const g = state.gaming;
-  if (g != null && (!Number.isSafeInteger(g.day) || g.day < 1 || !Number.isSafeInteger(g.bets) || g.bets < 1 || g.bets > PLAY.bets)) fail('gaming');
+  return `game:${named || 'nine-ports'}:${bits}`;
 }
