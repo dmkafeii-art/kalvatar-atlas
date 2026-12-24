@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec):** friends share the room, stats and weapons matter. Branch `flare/solo-stats`.
+- **In review — Flare (23 Dec):** presents, engagement and weddings. Branch `flare/solo-vows`.
+
+- **Merged — Flare (23 Dec, #220):** friends share the room, stats and weapons matter. Branch `flare/solo-stats`.
 
 - **Merged — Flare (23 Dec, #219):** a night out for two: rooms, shared time, going up together. Branch `flare/solo-evening`.
 
