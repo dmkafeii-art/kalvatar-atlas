@@ -178,6 +178,7 @@ export function validateState(state, world) {
   delete state.gaming;
   validateDebts(state,LIMITS,fail);
   validateFight(state,fail);
+  if(state.history?.intimate!=null){const h=state.history.intimate;if(typeof h!=='object'||!Object.hasOwn(state.npcs,h.npc)||!isInt(h.turn,0,1e7)||!world.isPlace(h.placeId)||h.siteId!=null&&typeof h.siteId!=='string')fail('intimate scene');}
   validateLaw(state,world,LIMITS,fail);
   validateTable(state,world,LIMITS,fail);
   validateContacts(state,world);

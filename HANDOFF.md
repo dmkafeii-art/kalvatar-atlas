@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: fading to black is the player's button (`flare/solo-fade-choice`)
+
+- Kafeii's decision: the DM never cuts a private scene. Whoever wants to fade uses the button, or writes "fade to black"; whoever does not, goes on.
+- The DM's `interlude` cue now only means that both have agreed. The engine then offers `romance:fade` first among the actions (`history.intimate`, optional), while the cue is at most two turns old and the person and place are the same. Tapping it gives the interlude, the aftermath and the hour, as before.
+- A scene that goes on is told by suggestion, one beat a reply, never explicit. It is remembered once a day even if it never fades. The gates are unchanged: adults, willing, present, not family, no dice.
+- Server only, no client change. `server-romance-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: blunt words become suggestion (`flare/solo-sensual`)
 
 - Kafeii asked that a player may write however they like in a private scene and the DM go on in suggestive, never explicit, language instead of stopping.

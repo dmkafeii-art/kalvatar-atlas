@@ -91,9 +91,8 @@ export function validateNarration(obj, ctx) {
   } else if (obj.proposals != null) errors.push('proposals is not a list');
   // A presentation cue, not a game effect. Only permitted by the active Session Zero settings.
   if(obj.interlude === 'privacy' && ctx.preferences?.romance === 'private' &&
-     ctx.preferences?.adultPlayer === true && ctx.preferences?.adultCharacter === true &&
-     typeof obj.aftermath === 'string' && obj.aftermath.trim()){
-    value.interlude='privacy';value.aftermath=cleanText(obj.aftermath,800);
+     ctx.preferences?.adultPlayer === true && ctx.preferences?.adultCharacter === true){
+    value.interlude='privacy';value.aftermath=typeof obj.aftermath==='string'?cleanText(obj.aftermath,800):'';
   } else if(obj.interlude != null) errors.push('private interlude not allowed');
   if(obj.inventoryCorrection!=null){
     const draft=ctx.inventoryCorrectionRequest&&ctx.resolution?.oocOnly?correctionDraft(obj.inventoryCorrection):null;
