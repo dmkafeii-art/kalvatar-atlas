@@ -16,6 +16,9 @@ const narrator = { id: 'script', live: false,
   async narrate(ctx) { seen = ctx; return { proposal: { speaker: null, choices: [], proposals: [], summary: 'x', narration: 'x' }, usage: {} }; } };
 const start = (lang, c) => { const s = E.createState({ characterInput: c, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T15:00:00Z')) }), n = s.npcs[NELL]; s.location = { placeId: n.placeId, siteId: n.siteId }; s.purse.bits = 5000; return s; };
 const play = async (state, action, dice = [10, 10, 10]) => { const r = await E.playTurn({ state: structuredClone(state), action: typeof action === 'string' ? { type: 'free', text: action } : action, narrator, dice: diceRoller(dice) }); validateState(r.state, E.world); return r; };
+// Low scores show as much as high ones, also at the ordinary -1 of a character without an advanced sheet.
+for (const k of ['might', 'finesse', 'endurance', 'intellect', 'insight', 'presence']) for (const v of [8, 6, 14, 18, 20]) ok(bearing(hero({ [k]: v }))?.[k], k + ' ' + v + ' shows');
+ok(!bearing(hero({ finesse: 12 })) && /clumsy/.test(bearing({ ...CHARACTER, attributes: { ...CHARACTER.attributes, finesse: -1 } }).finesse), 'an ordinary score says nothing, a low one does');
 const pick = choiceId => ({ type: 'choice', choiceId });
 
 for (const [n, k] of [['A dagger', 'quick'], ['Una daga', 'quick'], ['A cutlass', 'blade'], ['A boarding axe', 'heavy'], ['Una lanza o una pica de abordaje', 'reach'], ['A crossbow', 'bow'], ['An Aurelion fine-work pistol', 'gun'], ['A lantern', null]]) ok(weaponKind(n) === k, n + ' is ' + k);
@@ -25,6 +28,9 @@ for (const lang of ['en', 'es']) {
   ok(!bearing(hero({})) && /superhuman/.test(bearing(giant.character).might) && /heads turn/.test(bearing(beauty.character).presence) && /graceful/.test(bearing(cat.character).finesse), lang + ' the numbers in words');
   await play(giant, t(lang, '"Good evening."', '"Buenas noches."'));
   const prompt = buildPrompt('narrate', seen); ok(/superhuman/.test(prompt.turn) && /not consent/.test(prompt.turn) && prompt.turn.length <= BUDGET.narrate.turn, lang + ' and the DM reads them');
+  const mixed = start(lang, hero({ might: 20, finesse: 6, endurance: 18, intellect: 8, insight: 7, presence: 20 }));
+  await play(mixed, t(lang, '*I cross the room with the tray*', '*cruzo el salón con la bandeja*'));
+  const full = buildPrompt('narrate', seen); ok(/very clumsy/.test(full.turn) && /superhuman/.test(full.turn) && /never changes the result/.test(full.turn) && full.turn.length <= BUDGET.narrate.turn, lang + ' strong and clumsy at once, within budget');
   const sees = s => JSON.stringify([...E.contextFor(s, { type: 'free', text: 'x' }, E.affordances(s), []).strangers]);
   ok(/heartbeat|latido/.test(sees(beauty)) && /strength with their eyes|fuerza con la mirada/.test(sees(giant)) && !/heartbeat|latido/.test(sees(plain)), lang + ' strangers notice');
 

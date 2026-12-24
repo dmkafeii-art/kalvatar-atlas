@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: low scores show too (`flare/solo-manner`)
+
+- Kafeii likes scores to show in how a character does things: low finesse is clumsy in every movement. Low scores only showed from -2, which a character without an advanced sheet can never have. They now show from -1, and good ones from +2.
+- The DM is asked to let body and mind colour the way the player's own actions look, one touch at a time, without ever changing the result or mocking a weakness.
+- Server only. No migration, model, budget or canon change. `server-bearing-check.mjs`. Not tried with the live models.
+
 ## 23 Dec — Flare: two of Nova's proposals brought in (`flare/solo-nova-rescue`)
 
 - Kafeii asked to review Nova's open proposals and rescue what helps. Two were missing and are now joined on the current engine:
