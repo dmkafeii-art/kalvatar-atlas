@@ -28,7 +28,7 @@ for (const lang of ['es', 'en']) {
   ok(steps.length >= 3 && steps.length <= 5 && steps.every(([i], k) => !k || i - steps[k - 1][0] >= 5), lang + ' several first steps in twenty turns, with air between them: ' + steps.map(x => x[0]));
   ok(new Set(steps.map(x => x[1])).size >= 2, lang + ' and not always the same one');
   const first = await (async () => { let x = base; for (let i = 0; i < 8; i++) { x = (await play(x, plain)).state; if (STEP.test(seen.romanceRule || '')) return { rule: seen.romanceRule, state: x }; } })();
-  ok(/Who they are here: /.test(first.rule) && /Today: /.test(first.rule) && /never write the player’s answer/.test(first.rule) && /never explicit/.test(first.rule) && !bluntWords(first.rule), lang + ' a person, with a limit');
+  ok(/Who they are here: /.test(first.rule) && /Today: |Drawn by |They would like /.test(first.rule) && /never write the player’s answer/.test(first.rule) && /never explicit/.test(first.rule) && !bluntWords(first.rule), lang + ' a person, with a limit');
   ok(validateState(JSON.parse(JSON.stringify(first.state)), E.world).history.desire.npc === NELL, lang + ' survives a reload');
 
   // "Not now" is an answer.

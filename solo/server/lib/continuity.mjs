@@ -565,11 +565,25 @@ export function reconcileHistory(state, turns, { world, npcLimit, companionLimit
 // ---------------------------------------------------------------- a reply that needs another try
 // Used by the provider inside its existing attempt allowance (no extra calls are reserved or added).
 const grams = s => { const w = fold(s).match(/[\p{L}\p{N}]+/gu) || [], out = new Set(); for (let i = 0; i + 4 <= w.length; i++) out.add(w.slice(i, i + 4).join(' ')); return out; };
-export function repeatsReply(narration, last) {
+// The question a reply ends on, when it is long enough to be recognized again.
+const closing = s => { const q = [...fold(s).matchAll(/[^.!?¡¿“”"«»…\n]+(?=\?)/gu)].pop()?.[0].match(/[\p{L}\p{N}]+/gu) || []; return q.length >= 4 ? q.join(' ') : null; };
+// The last few replies, short, so a scene that circles back two or three turns is noticed too.
+export const ECHOES = 4, ECHO_TEXT = 600;
+export function keepReply(state, narration) {
+  const text = String(narration || '').replace(/\s+/gu, ' ').trim();
+  if (text.length < 40) return;
+  const short = text.length <= ECHO_TEXT ? text : text.slice(0, 340) + ' … ' + text.slice(-(ECHO_TEXT - 343));
+  state.history.replies = [...(state.history.replies || []), short].slice(-ECHOES);
+}
+export const circlesBack = (narration, replies = []) => replies.some(r => repeatsReply(narration, r, 0.45)) || Boolean(closing(narration)) && replies.some(r => closing(r) === closing(narration));
+// The player said yes, or is moving the scene along: whatever was proposed happens now.
+const ONWARD = /^(?:(?:si|yes|ok|okay|vale|claro|dale|bueno|perfecto|de acuerdo|esta bien|me gusta (?:el|ese|tu) plan|me parece bien|hecho|sure|fine|all right|alright|of course|sounds good)(?![\p{L}])|(?:ya )?(?:vamos|vamonos|sigamos|seguimos|continuemos|continuamos|adelante|hagamoslo|en marcha)(?![\p{L}])|let'?s (?:go|do it|move|continue|keep going)|(?:we|i) (?:keep going|move on|continue)|lead the way|go on|te sigo|la sigo|lo sigo|i follow)/u;
+export const goesOnward = text => { const t = fold(text).replace(/^[\s*"“«(¡¿]+/u, ''); return t.length <= 120 && !/[?¿]/u.test(text) && ONWARD.test(t); };
+export function repeatsReply(narration, last, share = 0.6) {
   const old = String(last || '').split(' … ').map(grams).reduce((a, b) => new Set([...a, ...b]), new Set());
   if (old.size < 18) return false;
   const now = grams(narration);
-  return [...old].filter(g => now.has(g)).length / old.size >= 0.6;
+  return [...old].filter(g => now.has(g)).length / old.size >= share;
 }
 // The player spoke to somebody present and only other people answered. Quiet on arrivals, on group scenes the
 // player asked for (the other voice is named too) and whenever the person does anything at all in the prose.
@@ -588,6 +602,7 @@ export function replyFault(proposal, ctx) {
   if (wrongVoice(proposal, ctx)) { const { name } = ctx.conversation.addressed; return { code: 'addressee', hint: `The player is speaking to ${name}. ${name} answers, not someone else.` }; }
   if (stripSystemTalk(proposal.narration, { aside: Boolean(ctx.input?.outOfCharacter?.length) }).text.length < 40 && proposal.narration.length >= 40) return { code: 'bookkeeping', hint: 'Stay inside the story. Never mention records, the game state or errors; narrate the scene.' };
   if (ctx.resolution?.agreement?.undecided && /\b(?:pockets?|takes?|snatches) (?:the|your) (?:coins?|money|tides?|bits?)\b|\b(?:se guarda|toma|guarda) (?:las|la|el|tus) (?:monedas?|mareas?|olas?|dinero|paga)\b/u.test(fold(proposal.narration))) return { code: 'premature', hint: 'The player has not agreed or paid yet. The person may state terms and then waits for the answer.' };
+  if (circlesBack(proposal.narration, ctx.replies)) return { code: 'repeat', hint: 'The scene is going in circles: that was already said, done or asked a few turns ago. Take what the player just said as settled and let something new happen, in the same register.' };
   if (repeatsReply(proposal.narration, ctx.conversation?.lastExchange?.reply)) return { code: 'repeat', hint: 'That repeats the previous reply. Move the scene forward with something new.' };
   return null;
 }
