@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: two of Nova's proposals brought in (`flare/solo-nova-rescue`)
+
+- Kafeii asked to review Nova's open proposals and rescue what helps. Two were missing and are now joined on the current engine:
+  - **#73** (includes #71): 29 more character portrayals, 49 in all, unchanged, with Nova's test.
+  - **#92**: what the player asks about goes before the ambient lore of the city, with a small guaranteed space, and Hunter ranks and companies are found by ordinary words. The place itself is not counted as the question.
+- Not brought in: #55 (the soundtrack is already in the game). For Kafeii and Nova to decide: #94 conversation pacing, #83 cinematic dice, #54 fiction craft, #53 work by profession, and on the Atlas #52 and #35. No pull request of Nova's was closed.
+- Server only. No migration, model, budget or canon change. Not tried with the live models.
+
 ## 23 Dec — Flare: promises and presents (`flare/solo-vows`)
 
 - A bond can now go from together to engaged to married, one step at a time. Engaged needs the question and the answer in the scene; the other person may want time or say no. The wedding is the player's to call, from Relationships or by writing "we get married today", with whoever is present.

@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec):** presents, engagement and weddings. Branch `flare/solo-vows`.
+- **In review — Flare (23 Dec):** Nova's #73 and #92 on the current engine. Branch `flare/solo-nova-rescue`.
+
+- **Merged — Flare (23 Dec, #221):** presents, engagement and weddings. Branch `flare/solo-vows`.
 
 - **Merged — Flare (23 Dec, #220):** friends share the room, stats and weapons matter. Branch `flare/solo-stats`.
 
