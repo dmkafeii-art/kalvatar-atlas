@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: people who want something themselves (`flare/solo-desire`)
+
+- Kafeii asked that characters feel real in intimacy: initiative and desire of their own, not only answers. New `solo/server/lib/heart.mjs`, no dice and no model call.
+- Each possible romance has a steady nature (direct, teasing, shy, tender, reserved, proud, intense, playful), taken first from the player's notes, then their portrayal, then fixed by who they are; something that draws them, a wish and a kind of day. Longing grows with days apart and eases after closeness.
+- **First steps.** The engine decides when they act unasked, at least six turns apart in public and three in private, never over business, a roll, a fight or the law. The DM ends there; the player's answer is never written. "Not tonight" keeps them from asking for twelve turns. If the player is badly hurt, they tend to it instead.
+- In a private scene every other reply is theirs to lead. People who are not a couple only do small things, with affection 3 or more and the romance topic on.
+- A partner who is elsewhere sends word after two days without seeing the player, on a quiet turn. They are never moved.
+- **Memory fix.** In romantic scenes the prompt was dropping to the last turn only. It now lets go of the pack first and keeps the last three.
+- Server only. Optional `history.desire` and `npc.wroteDay`. Gates unchanged; canon people stay locked. No migration, model, budget or canon change. `server-heart-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: closeness that does not repeat itself (`flare/solo-closeness`)
 
 - Kafeii asked for better intimacy. Every blunt sentence reached the DM as one of three fixed lines, so a long scene repeated itself. `suggestive()` now keeps what was wanted (undress, kiss, be together, give in), its order and its pace, with three wordings each that change by turn. Still never explicit.

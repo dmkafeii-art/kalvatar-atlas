@@ -33,6 +33,7 @@ import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-rout
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake } from './romance.mjs';
+import { heartOf, firstStep, noteStep, awayWord, saysNotNow } from './heart.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -3462,7 +3463,23 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(!restoring&&!oocOnly&&!direction){
       const near=(selected?.id==='romance:fade'||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
-      const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next),{bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going:Boolean(intimateWith(state,npcsHere(state))),wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
+      const day=clockOf(next).dayOfStory,here=npcsHere(next),going=Boolean(intimateWith(state,npcsHere(state))),special=selected?.id==='romance:fade'||selected?.wed;
+      // Nobody in particular was spoken to: whoever shares the player's life may speak first.
+      const loved=here.find(n=>n.id===near?.id)||(near?null:here.find(n=>isCouple(bondOf(next,n))))||null;
+      const busy=Boolean(special||check||inFight(next)||fightEnd||unwilling||selected?.price!=null||selected?.dealStage||['buy','sell','work','quest','service','pay'].includes(selected?.kind)||lawStop(next));
+      const refused=loved&&action.type==='free'&&saysNotNow(ctx.input.inCharacter)&&bondOf(next,loved);
+      const step=loved&&!special?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
+      if(refused)noteStep(next,loved,turn,12);else if(step)noteStep(next,loved,turn);
+      const heart=loved&&!special&&!refused?heartOf(next,loved,{day,going}):null;
+      // Word from a partner who is somewhere else, when the day has a quiet moment.
+      const away=!loved&&!near&&!busy&&!direction&&['rest','wait','look','move','lodging'].includes(selected?.kind)?awayWord(next,here.map(n=>n.id),day):null;
+      if(away){
+        const w=away.n,where=textOf(world.entry(w.placeId)?.title,lang),h=heartOf(next,w,{day});
+        w.wroteDay=day;noteStep(next,w,turn);
+        applyEffects(next,[{type:'npc_memory',npc:w.id,text:'Sent word to the player, day '+day+'.'}],turn,scenario,notes);
+        narrateCtx.romanceRule='Word arrives from '+textOf(w.name,lang)+', the player’s partner, who is not here'+(where?' but in '+where:'')+': a note, a messenger, or something small left for the player. After what the player did, tell in two or three lines what it says, reported, without quotation marks and without a speaker: something they miss, by who they are ('+h.nature+'), and a concrete wish to see the player. They do not appear, and nothing is agreed for the player. Suggestion only.';
+      }
+      const rule=away?null:romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=rule;
       const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
       if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;

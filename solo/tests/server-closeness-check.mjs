@@ -56,7 +56,7 @@ for (const lang of ['es', 'en']) {
 
   // A couple shows it now and then in ordinary life; friends do not.
   reply = speak; const plain = t(lang, 'What news is there from the harbor?', '¿Qué noticias hay del puerto?'); let shown = 0, wrong = 0;
-  for (let i = 0; i < 8; i++) for (const [who, add] of [[kept, 1], [strangers, 0]]) { const x = structuredClone(who); x.history.turns = 20 + i; x.history.lastExchange = null; x.history.recent = []; try { await play(x, plain); } catch { continue; } if (/are a couple/.test(seen?.romanceRule || '')) add ? shown++ : wrong++; }
+  for (let i = 0; i < 8; i++) for (const [who, add] of [[kept, 1], [strangers, 0]]) { const x = structuredClone(who); x.history.turns = 20 + i; x.history.lastExchange = null; x.history.recent = []; x.history.desire = { npc: NELL, turn: 20 + i }; try { await play(x, plain); } catch { continue; } if (/are a couple/.test(seen?.romanceRule || '')) add ? shown++ : wrong++; }
   ok(shown === 2 && wrong === 0, lang + ' twice in eight ordinary turns, never between friends: ' + shown + '/' + wrong);
 }
 // The list stays short and the first one stays.
