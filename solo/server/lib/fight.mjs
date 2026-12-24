@@ -101,6 +101,7 @@ export function readMove(raw, s, judge) {
   const down = !s.combat.left;
   if (down) {
     if (/\b(?:(?:le|les) perdono|(?:lo|la|los|las) (?:dejo (?:ir|vivir|en paz)|perdono|suelto)|le perdono la vida|i (?:spare|let) (?:him|her|them)|i spare)\b/u.test(f)) return 'fight:spare';
+    if (/\b(?:me voy|nos vamos|me alejo|huyo|corro|salgo corriendo|bajo (?:la mano|el arma|la guardia)|i (?:walk away|leave|run|back off|lower my))\b/u.test(f)) return 'fight:spare';
     if (/\b(?:(?:lo|la|los|las) (?:mato|remato|degollo|ejecuto)|acabo con (?:el|ella|ellos)|i (?:kill|finish|execute) (?:him|her|them)|i finish (?:him|her|them) off)\b/u.test(f)) return 'fight:finish';
     return null;
   }

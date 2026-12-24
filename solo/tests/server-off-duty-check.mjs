@@ -41,7 +41,7 @@ for (const lang of ['en', 'es']) {
   // Time.
   reply = { proposals: [{ type: 'time', minutes: 45 }] };
   ok((await play(hired, t(lang, '"You look lovely."', '"Te ves hermosa."'))).response.delta.minutes === 2, lang + ' one line of talk is two minutes, whatever the narrator adds');
-  ok((await play(hired, t(lang, '*we talk for an hour*', '*hablamos durante una hora*'))).response.delta.minutes === 50, lang + ' unless the player lets time pass');
+  ok((await play(hired, t(lang, '*we talk for an hour*', '*hablamos durante una hora*'))).response.delta.minutes === 60, lang + ' and an hour is an hour');
 }
 ok(returnAt('see you tomorrow', 14 * 60) === 24 * 60, 'next morning by default'); ok(returnAt('', 23 * 60 + 30) - (23 * 60 + 30) >= 180, 'never at once');
 ok(!sentHome('me despido de Ana', [{ id: 'a', status: 'companion', name: { en: 'Ana', es: 'Ana' } }], 'a').length, 'a companion without a job is not sent home');

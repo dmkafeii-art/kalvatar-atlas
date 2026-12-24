@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec):** fading to black is the player's choice. Branch `flare/solo-fade-choice`.
+- **In review — Flare (23 Dec):** a night out for two: rooms, shared time, going up together. Branch `flare/solo-evening`.
+
+- **Merged — Flare (23 Dec, #218):** fading to black is the player's choice. Branch `flare/solo-fade-choice`.
 
 - **Merged — Flare (23 Dec, #217):** blunt words in private scenes reach the DM as suggestion. Branch `flare/solo-sensual`.
 
