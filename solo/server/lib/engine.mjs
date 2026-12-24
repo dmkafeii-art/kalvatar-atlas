@@ -31,7 +31,7 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords } from './romance.mjs';
+import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, intimateWith, setIntimate, fadeAction, asksToFade } from './romance.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -1710,6 +1710,7 @@ export function createEngine({ world, scenarios = [] }) {
     const social=open.filter(a=>a.kind==='social');
     const reserved=social.length?2:0, out=[];
     const add=(a,cap)=>{if(a&&out.length<cap&&!out.some(x=>x.id===a.id))out.push(a)};
+    add(open.find(a=>a.id==='romance:fade'),5-reserved);
     if(lead)add(ordinary.find(a=>a.id===lead),5-reserved);
     for(const ch of preferred)add(ordinary.find(a=>a.id===ch.id),5-reserved);
     const focusExit=ordinary.find(a=>a.npc===focus&&['part','dismiss'].includes(a.kind));
@@ -1808,7 +1809,8 @@ export function createEngine({ world, scenarios = [] }) {
   function affordances(state,catalog=[]) {
     const fight=inFight(state)?fightHere(state):[],law=lawHere(state),stopped=Boolean(lawStop(state))||fight.length>0;
     const list=affordancesOpen(state,catalog);
-    return [...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:fight.length?'fight':'law'}:a):list),...fight.map(a=>({...a,stop:true})),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
+    const close=!stopped&&intimateWith(state,npcsHere(state));
+    return [...(close?[fadeAction(close)]:[]),...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:fight.length?'fight':'law'}:a):list),...fight.map(a=>({...a,stop:true})),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
   }
   function affordancesOpen(state,catalog=[]) {
     const b=openBill(state),games=activeInn(state)&&!privateScene(state)?gameChoices(world.regionOf(state.location.placeId)).map(id=>gameTable(state,id)).filter(Boolean):[];
@@ -2806,6 +2808,7 @@ export function createEngine({ world, scenarios = [] }) {
     delete state.history.castOffer;
     // Blunt words between adults reach the DM as suggestion, so the scene goes on instead of stopping. The journal
     // keeps what the player wrote.
+    if(!resume&&action.type==='free'&&asksToFade(action.text||'')&&intimateWith(state,npcsHere(state)))action={type:'choice',choiceId:'romance:fade'};
     let bold=null;const unwilling=action.type==='free'&&unwillingWords(action.text||'');
     if(action.type==='free'&&state.status==='active'&&!inFight(state)){
       const said=splitPlayerInput(action.text||'');
@@ -3398,8 +3401,8 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
     if(!restoring&&!oocOnly&&!direction){
-      const near=narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
-      const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next),bold!=null&&bold===near?.id);
+      const near=(selected?.id==='romance:fade'?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
+      const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next),{bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going:Boolean(intimateWith(state,npcsHere(state)))});
       if(rule&&!unwilling)narrateCtx.romanceRule=rule;
       const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
       if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;
@@ -3662,9 +3665,16 @@ export function createEngine({ world, scenarios = [] }) {
       const b=bondAsked[0],n=next.npcs[b.npc],said=action.type==='free'&&ctx.input.inCharacter.trim()&&!restoring&&!oocOnly&&!direction&&!check&&!misvoiced;
       if(!(bondAsked.length===1&&said&&n&&npcsHere(next).some(x=>x.id===n.id)&&(nv.value.speech||[]).some(q=>q.npc===n.id)&&romancePossible(next,n)&&setBond(next,n,b.stage,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'bond needs both people to say it in the scene'});
     }
+    const fading=selected?.id==='romance:fade'&&!restoring;
+    if(fading)nv.value.interlude='privacy';
     if(nv.value.interlude){
       const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id]);
-      if(partner){
+      if(partner&&!fading){
+        // Both agreed: the button appears, and the scene goes on.
+        setIntimate(next,partner,turn,clockOf(next).dayOfStory);
+        delete nv.value.interlude;delete nv.value.aftermath;
+      }else if(partner){
+        delete next.history.intimate;
         nv.value.aftermath=modest(nv.value.aftermath)||(lang==='es'?'Más tarde, el silencio entre los dos es cómodo, y nadie tiene prisa por romperlo.':'Later, the silence between you is easy, and nobody is in a hurry to break it.');
         recordPrivate(next,partner,clockOf(next).dayOfStory);
         for(let i=soft.length-1;i>=0;i--)if(soft[i].type==='time')soft.splice(i,1);

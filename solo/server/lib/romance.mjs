@@ -5,6 +5,7 @@ import { normalizeNarrative } from '../../character.mjs';
 export const BOND_STAGES = Object.freeze(['interest', 'together', 'ended']);
 export const PRIVATE_MINUTES = 60;
 // Accents go, ñ stays: "niña" must not turn into another word.
+const pair = (en, es) => ({ en, es });
 const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]|(?<!n)\u0303/giu, '').normalize('NFC').toLowerCase();
 const both = v => typeof v === 'string' ? v : [v?.en, v?.es].filter(Boolean).join(' | ');
 
@@ -63,6 +64,22 @@ export function recordPrivate(state, n, day) {
   n.bond = { ...b, moments: Math.min(999, b.moments + 1), lastDay: day };
 }
 
+// While both are willing the scene goes on for as long as the player likes. Fading to black is the player's button,
+// never the DM's cut. The DM's cue only says that both have agreed.
+export function intimateWith(state, present) {
+  const h = state.history?.intimate, n = h && present.find(x => x.id === h.npc);
+  if (!n || h.turn < state.history.turns - 2 || h.placeId !== state.location.placeId || h.siteId !== (state.location.siteId ?? null)) return null;
+  return normalizeNarrative(state.preferences).romance === 'private' && romancePossible(state, n) && bondOf(state, n)?.stage !== 'ended' ? n : null;
+}
+export function setIntimate(state, n, turn, day) {
+  const h = state.history.intimate, going = h?.npc === n.id && h.turn >= turn - 3;
+  state.history.intimate = { npc: n.id, turn, placeId: state.location.placeId, siteId: state.location.siteId ?? null };
+  // A scene that went on is remembered too, once a day, whether or not it ever fades.
+  if (going && bondOf(state, n)?.lastDay !== day) recordPrivate(state, n, day);
+}
+export const fadeAction = n => ({ id: 'romance:fade', kind: 'activity', npc: n.id, minutes: 0, available: true, reason: null, label: pair('Fade to black', 'Fundido a negro'), outcome: { text: null, effects: [] } });
+export const asksToFade = raw => /^[\s*("“«]*(?:(?:hacemos |haz |hagamos |pasamos a |usa(?:mos)? )?(?:el |un )?(?:fundido a negro|fade to black)|(?:let'?s |please )?(?:fade to black|fade out))[\s*)."”»!]*$/u.test(fold(raw));
+
 export function bondContext(state, n, day) {
   const b = bondOf(state, n);
   if (!b) return null;
@@ -111,17 +128,18 @@ export function boldWith(state, present, text) {
 }
 
 const CUE = /(?<!\p{L})(?:dese(?:o|as|a|amos|arte)|desire\p{L}*|i want (?:you|them)|kiss\p{L}*|bes(?:o|os|a|ar|arte|arla|arlo|ame|amos)|embrac\p{L}*|hug\p{L}*|abraz\p{L}*|caress\p{L}*|caric\p{L}*|flirt\p{L}*|coquet\p{L}*|te amo|te quiero|i love you|in love|enamorad\p{L}*|my love|mi amor|cariño|darling|dear|dance with|bail(?:a|ar|amos|emos|ando)\p{L}*|her hand|his hand|their hand|(?:su|tu) mano|la mano|her waist|his waist|cintura|be with you|estar contigo|pareja|novi[oa]|girlfriend|boyfriend|partner|cita|date|mejilla|cheek|labios|lips)(?!\p{L})/u;
-export function romanceRule(state, focus, text, day, alone = false, bold = false) {
+export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false } = {}) {
   if (!focus || !romancePossible(state, focus)) return null;
   const p = normalizeNarrative(state.preferences), b = bondOf(state, focus);
   const recent = b?.lastDay != null && day - b.lastDay <= 1 && day >= b.lastDay;
-  if (!bold && !CUE.test(fold(text)) && !(b && b.stage !== 'ended' && (alone || recent))) return null;
+  if (fading) return 'The player has chosen to fade to black. Close on one small image, then "interlude":"privacy" and aftermath: 2–4 sentences of later closeness made of their own details (a joke, a confidence, a plan), never the act.';
+  if (!bold && !going && !CUE.test(fold(text)) && !(b && b.stage !== 'ended' && (alone || recent))) return null;
   return [
     'This person has wants, moods and a past with the player: ' + (p.topics.npcRomance || b?.stage === 'together' ? 'they may begin, tease, hesitate or decline.' : 'they answer interest in their own way, and may decline.') + ' Show it in one specific gesture, not a list of praise. One beat, then leave the answer to the player.',
     p.romance === 'private'
-      ? 'Write desire by suggestion: breath, warmth, a pause, a button undone, what is almost said; sensual, never explicit, no anatomy, no act. However bluntly the player writes, answer in this register with the same heat, by who this person is; never correct, lecture or mention limits.' + ' Once both, clear-headed, have plainly agreed and are somewhere private, close on a small image and use interlude. aftermath: 2–4 sentences of later closeness made of their own details (a joke, a confidence, a plan), never the act. In public, look for privacy first.'
+      ? 'Write desire by suggestion: breath, warmth, a pause, a button undone, what is almost said; sensual, never explicit, no anatomy, no act. However bluntly the player writes, answer in this register with the same heat, by who this person is; never correct, lecture or mention limits.' + ' Never cut away, close the door on the scene or hurry to the morning: it lasts as long as the player wants, one beat a reply, each with something new (a word, a laugh, a memory, a change of pace). On every reply where both, clear-headed and somewhere private, have plainly agreed, add "interlude":"privacy": it only shows the player a button to fade when they wish. No aftermath. Leave it out if anyone hesitates. In public, look for privacy first.'
       : 'Tenderness and a kiss at most; the scene ends there.',
-    ...(recent ? ['Their last private moment is fresh: it shows in small ways between them. Do not retell it or let others know.'] : []),
+    ...(recent && !going ? ['Their last private moment is fresh: it shows in small ways between them. Do not retell it or let others know.'] : []),
     'If in this reply both plainly say what they are to each other: {"type":"bond","npc":id,"stage":"interest"|"together"|"ended"}. Never assume it.',
   ].join(' ');
 }

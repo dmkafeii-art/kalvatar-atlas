@@ -42,11 +42,25 @@ for (const lang of ['en', 'es']) {
   reply = { ...reply, speech: [], speaker: null, narration: t(lang, 'She smiles.', 'Ella sonríe.') };
   ok(!(await play(base, t(lang, '"I love you, Nell."', '"Te amo, Nell."'))).state.npcs[NELL].bond, lang + ' a smile is not an answer');
 
-  reply = closing;
+  // The DM's cue never cuts the scene: it offers the player a button, and the scene goes on until they use it.
+  reply = { ...closing, aftermath: undefined };
   r = await play(couple, words);
-  const day = r.response.clock.dayOfStory;
-  ok(r.response.interlude && r.response.aftermath === after, lang + ' fades to black and goes on');
-  ok(r.state.time.elapsedMinutes - couple.time.elapsedMinutes >= 60, lang + ' and time passes');
+  const day = r.response.clock.dayOfStory, willing = r.state;
+  ok(!r.response.interlude && !r.response.aftermath && r.response.choices[0].id === 'romance:fade', lang + ' no cut, and the button first: ' + r.response.choices.map(c => c.id).join());
+  ok(/Never cut away/.test(seen.romanceRule) && !willing.npcs[NELL].bond.moments && willing.time.elapsedMinutes - couple.time.elapsedMinutes < 60, lang + ' the scene is still going');
+  r = await play(willing, t(lang, '*I stay close*', '*me quedo cerca*'));
+  ok(!r.response.interlude && r.response.choices[0].id === 'romance:fade' && r.state.npcs[NELL].bond.moments === 1, lang + ' it goes on, and is remembered without fading');
+  ok((await play(r.state, t(lang, '*I kiss her again*', '*la beso otra vez*'))).state.npcs[NELL].bond.moments === 1, lang + ' once');
+  reply = { narration: line };
+  let cold = r.state; for (let k = 0; k < 3; k++) cold = (await play(cold, t(lang, '"What a day."', '"Qué día."'))).state;
+  ok(!E.affordances(cold).some(a => a.id === 'romance:fade'), lang + ' the button leaves with the moment');
+  ok(!E.affordances({ ...structuredClone(willing), location: { placeId: 'duskmire', siteId: null } }).some(a => a.id === 'romance:fade'), lang + ' and with the place');
+  reply = closing;
+  for (const how of [{ type: 'choice', choiceId: 'romance:fade' }, { type: 'free', text: t(lang, '(fade to black)', '(fundido a negro)') }]) {
+    r = await E.playTurn({ state: structuredClone(willing), action: how, narrator, dice: diceRoller([10, 10]) });
+    ok(r.response.interlude && r.response.aftermath === after && /chosen to fade/.test(seen.romanceRule), lang + ' fades when the player says so');
+    ok(r.state.time.elapsedMinutes - willing.time.elapsedMinutes >= 60 && !r.state.history.intimate, lang + ' and time passes');
+  }
   ok(r.state.npcs[NELL].bond.moments === 1 && r.state.npcs[NELL].bond.lastDay === day, lang + ' the save remembers with whom');
   ok(r.state.history.lastExchange.reply.includes(after.slice(0, 40)), lang + ' the next reply follows from what the player read last');
   validateState(r.state, E.world);
@@ -64,15 +78,15 @@ for (const lang of ['en', 'es']) {
   const sent = JSON.stringify([buildPrompt('interpret', read), buildPrompt('narrate', seen)]);
   ok(!/desnudo|undress|make love|hacerte el amor/i.test(sent) && /same heat/.test(seen.romanceRule), lang + ' the DM gets the wish, not the wording: ' + seen.input.inCharacter);
   ok(/cuello|neck/.test(seen.input.inCharacter) && /sin prisa|without hurry/.test(seen.input.inCharacter), lang + ' the rest and the pace stay');
-  ok(r.response.interlude && !bluntWords(r.state.history.lastExchange.player), lang + ' and the scene goes on');
+  ok(r.state.history.intimate && !bluntWords(r.state.history.lastExchange.player), lang + ' and the scene goes on');
   reply = { ...closing, aftermath: t(lang, 'She laughs into your shoulder. Her nipples show.', 'Se ríe contra tu hombro. Se le ven los pezones.') };
-  ok(!bluntWords((await play(couple, blunt)).response.aftermath), lang + ' the answer never turns explicit');
+  ok(!bluntWords((await E.playTurn({ state: structuredClone(willing), action: { type: 'choice', choiceId: 'romance:fade' }, narrator, dice: diceRoller([10]) })).response.aftermath), lang + ' the answer never turns explicit');
 
   // Without a bond it is still possible, but nothing is assumed about what they are.
   reply = closing;
-  ok((await play(base, words)).state.npcs[NELL].bond.stage === 'interest', lang + ' one night is not a promise');
+  ok(!(await play((await play(base, words)).state, words)).state.npcs[NELL].bond.stage.includes('together'), lang + ' one night is not a promise');
 
-  const refused = async (state, why, text = words) => { reply = closing; const x = await play(state, text); ok(!x.response.interlude && !x.response.aftermath && !x.state.npcs[NELL]?.bond?.moments, lang + ' no private moment: ' + why); return x; };
+  const refused = async (state, why, text = words) => { reply = closing; const x = await play(state, text); ok(!x.response.interlude && !x.response.aftermath && !x.state.history.intimate && !x.state.npcs[NELL]?.bond?.moments, lang + ' no private moment: ' + why); return x; };
   const change = f => { const s = structuredClone(base); f(s); return s; };
   await refused(change(s => { s.npcs[NELL].role = { en: 'apprentice, 16 years old', es: 'aprendiz, 16 años' }; }), 'reads as a minor');
   ok(seen.npcs.find(n => n.id === NELL).identity.romanceAllowed === false && !seen.romanceRule, lang + ' and the DM is told so');
