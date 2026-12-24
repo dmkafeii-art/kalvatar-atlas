@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 24 Dec — Flare: signals to the DM and bolder characters (`flare/solo-bold`)
+
+- Kafeii asked for a way to tell the DM that it is repeating itself or to be taken out of a scene. Two buttons under the reply box, or a note in brackets. New `solo/server/lib/signals.mjs`; they use the existing private direction turn, one narration each.
+- **Repeating:** the DM is told what the last replies already spent and that the pattern breaks now. The button lights up when the engine sees the replies circling.
+- **Out:** a private moment closes, thirty minutes pass, and the player leaves the room, inn or shop for real when there is a door. It never escapes a fight or the guard.
+- **Bolder.** Desire is shameless in each person's own manner: double meanings, hungry looks, provocation. First steps come at about every three or four turns, people drawn to the player start at affection 2, and in private two of every three replies are theirs. Still suggestion, never explicit. With the light romance setting they stay gentle.
+- **A life of their own.** In plain talk, whoever the player speaks to does something unasked every third turn: an opinion, a disagreement, a proposal. No payment, gift, deal or departure.
+- Gates unchanged. Client v85. Optional fields only, no migration, model, cap or canon change.
+
 ## 24 Dec — Flare: scenes that go in circles (`flare/solo-loop`)
 
 - Kafeii reported a loop, without the turn. Simulation found two real causes; the live one is not confirmed.

@@ -331,6 +331,9 @@ try{
  check(await ev("document.querySelector('#party').textContent.includes('Contigo') && document.documentElement.scrollWidth<=innerWidth+1"),'companion status localized and fits mobile');
  await click('#gameCharacterNav');await ev("document.querySelector('#inventoryPanel').open=true;true");
  check(await ev("document.querySelector('#packSlots').textContent.includes('Calzado') && document.documentElement.scrollWidth<=innerWidth+1"),'pack in Spanish fits mobile');await shot('movil','#inventoryPanel');
+ await click('#gameStoryNav');const before=await ev("document.querySelector('#story').textContent");
+ check(await ev("[...document.querySelectorAll('#signalRow button')].every(b=>!b.disabled&&b.offsetHeight>=44) && document.querySelector('#signalOut').textContent.includes('Sácame') && document.documentElement.scrollWidth<=innerWidth+1"),'signals to the DM in reach and in Spanish');
+ await shot('signal','#freeForm');await click('#signalRepeat');await waitIdle();check(await ev("document.querySelector('#error')?.hidden!==false || !document.querySelector('#error').textContent"),'a signal is one tap and no error');
  // A week at an inn, asked and paid for in the player's own words.
  const say=async text=>{await click('#gameStoryNav');await ev(`(()=>{const f=document.querySelector('#freeText');f.value=${JSON.stringify(text)};f.dispatchEvent(new Event('input'));return true})()`);await click('#perform');await waitIdle();return ev("document.querySelector('#story').textContent")};
  await action('shop:inn');
