@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 24 Dec — Flare: scenes that go in circles (`flare/solo-loop`)
+
+- Kafeii reported a loop, without the turn. Simulation found two real causes; the live one is not confirmed.
+- **Private scenes did not end.** Every reply was told not to cut away, even while the player dressed and left, and the moment renewed itself. Moving on now closes it at once, other matters close it after a few turns, and it starts again only if the player reaches for it.
+- **Same cue, same words (from #225).** Who leads, what they want and the keepsake were repeated almost every turn. They now rotate.
+- **All scenes.** `history.replies` keeps the last four replies, short, never sent to the model. A reply that circles back to any of them, or ends on the same question, gets the existing second attempt. A plain "yes, let's go" tells the DM that it happens now.
+- No migration, model, attempt cap or canon change; optional fields. The second attempt may be used a little more often. `server-loop-check.mjs`, EN/ES.
+
 ## 23 Dec — Flare: people who want something themselves (`flare/solo-desire`)
 
 - Kafeii asked that characters feel real in intimacy: initiative and desire of their own, not only answers. New `solo/server/lib/heart.mjs`, no dice and no model call.

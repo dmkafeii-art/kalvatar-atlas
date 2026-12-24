@@ -43,9 +43,9 @@ for (const lang of ['es', 'en']) {
   let r = await play(base, t(lang, '"I love you." *I kiss her*', '"Te amo." *la beso*'));
   ok(r.state.npcs[NELL].keepsakes?.[0]?.text === theirs && !r.state.npcs[NELL].memory.some(m => m.text === theirs), lang + ' kept apart from ordinary memories');
   ok(E.playerView(reload(r.state)).npcs[NELL].keepsakes.length === 1, lang + ' shown, and there after a reload');
-  const kept = r.state; r = await play(kept, t(lang, '*I kiss her again*', '*la beso otra vez*'));
-  ok(seen.romanceRule.includes(theirs) && r.state.npcs[NELL].keepsakes.length === 1, lang + ' it comes back, and is not kept twice');
-  const p = buildPrompt('narrate', seen); ok(p.turn.length <= BUDGET.narrate.turn && p.turn.includes(theirs.slice(0, 12)), lang + ' and it fits the prompt');
+  const kept = r.state; r = { state: kept }; let echoed = null; for (let i = 0; i < 4 && !echoed; i++) { r = await play(r.state, t(lang, '*I kiss her again*', '*la beso otra vez*')); if (seen.romanceRule.includes(theirs)) echoed = seen; }
+  ok(echoed && r.state.npcs[NELL].keepsakes.length === 1, lang + ' it comes back, and is not kept twice');
+  const p = buildPrompt('narrate', echoed); ok(p.turn.length <= BUDGET.narrate.turn && p.turn.includes(theirs.slice(0, 12)), lang + ' and it fits the prompt');
   for (const [why, text] of [['explicit', t(lang, 'The night they had sex on the table.', 'La noche en que tuvieron sexo en la mesa.')], ['unwilling', t(lang, 'The night she was drunk and laughed.', 'La noche que ella estaba borracha y reía.')], ['empty', ' '], ['endless', 'a '.repeat(120)]]) {
     reply = { ...speak, proposals: [{ type: 'keepsake', npc: NELL, text }] }; r = await play(base, t(lang, '*I kiss her*', '*la beso*'));
     ok(!r.state.npcs[NELL].keepsakes, lang + ' not kept: ' + why);

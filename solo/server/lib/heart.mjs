@@ -24,6 +24,7 @@ const DRAWS = ['the player’s voice when it drops', 'their hands at work', 'how
 const WANTS = ['to be asked, instead of guessed', 'to be held without talking', 'to lead for once', 'to hear the player say it first', 'a little longer outside, just the two of them', 'to forget the day they had', 'to dance, badly if need be', 'to be seen without their trade on them', 'to sleep beside the player and only that', 'to know where this is going'];
 const DAYS = ['a good day; it shows', 'tired, and softer for it', 'something on their mind they will not say at first', 'restless, needs to move', 'in high spirits', 'thin-skinned today; a careless word lands', 'at peace, in no hurry'];
 
+const LEADS = ['they change the place: the window, the floor by the fire, the doorway', 'they stop to say something true, and only then go on', 'they ask for one precise thing', 'they decide that it is time to rest, talk or eat, and start doing it', 'they tell what they will do tomorrow, with the player in it'];
 const contactOf = (state, id) => (state.personalContacts || []).find(c => c.id === id);
 export function natureOf(state, n) {
   const c = contactOf(state, n.id), told = fold([c?.notes, c?.role, npcIdentity(n, 'en')?.portrayal, n.role?.en, n.role?.es].filter(v => typeof v === 'string').join(' . ')), keys = Object.keys(NATURES);
@@ -66,16 +67,20 @@ export function firstStep(state, n, { day, alone = false, going = false, busy = 
   const list = [NATURES[kind].begin, ...(normalizeNarrative(state.preferences).romance === 'private' && alone ? TOGETHER.private : TOGETHER.public)];
   return list[at % list.length];
 }
-export function noteStep(state, n, turn, quiet = 0) { state.history.desire = { npc: n.id, turn, ...(quiet ? { quiet: turn + quiet } : {}) }; }
+export function noteStep(state, n, turn, quiet = 0) { const until = Math.max(quiet ? turn + quiet : 0, state.history.desire?.quiet > turn ? state.history.desire.quiet : 0); state.history.desire = { npc: n.id, turn, ...(until ? { quiet: until } : {}) }; }
+// While it is quiet, a private moment only starts again if the player reaches for it.
+export const quietNow = state => state.history.desire?.quiet > state.history.turns;
 
 // The person, in a few lines for the DM.
 export function heartOf(state, n, { day, going = false } = {}) {
   const want = longing(state, n, day);
   if (!want) return null;
   const x = NATURES[natureOf(state, n)], at = seed(n.id);
-  return { nature: x.manner, draws: DRAWS[at % DRAWS.length], wants: WANTS[(at + day) % WANTS.length], today: DAYS[(at + day * 3) % DAYS.length], longing: going ? 'they want the player and have stopped hiding it' : LONGING[want],
-    // In a private scene the two take turns: every other reply is theirs.
-    lead: going && (at + state.history.turns) % 2 === 0 ? x.lead : null };
+  // One side of them at a time: told whole in every reply, it would come back whole in every reply.
+  const now = at + state.history.turns, details = ['Drawn by ' + DRAWS[(at + Math.floor(now / 3)) % DRAWS.length] + '.', 'Today: ' + DAYS[(at + day * 3) % DAYS.length] + '.', 'They would like ' + WANTS[(at + day + Math.floor(now / 6)) % WANTS.length] + ' (never announced).'];
+  return { nature: x.manner, detail: details[now % 3], longing: going ? 'they want the player and have stopped hiding it' : LONGING[want],
+    // In a private scene the two take turns: every other reply is theirs, each time another way.
+    lead: going && now % 2 === 0 ? [x.lead, ...LEADS][Math.floor(now / 2) % (LEADS.length + 1)] : null };
 }
 
 // Somebody who loves the player does not vanish when the scene moves on: now and then, word arrives from them.
