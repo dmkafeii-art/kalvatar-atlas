@@ -8,7 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
-import { spokenExit, goesUp, byMyself } from './exits.mjs';
+import { spokenExit, goesUp, speaksOfRoom, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
 import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
@@ -2980,7 +2980,8 @@ export function createEngine({ world, scenarios = [] }) {
         const inviteId=namedGuest.length===1?'lodging:invite:'+namedGuest[0].id:null;
         const together=/^(?:let'?s go to my room|we go to my room|vamos a mi cuarto|vamos a mi habitacion)$/u.test(roomText);
         const togetherId=together&&activeRoom(state)?.invitedId?'lodging:return:'+activeRoom(state).invitedId:together&&ctx.conversation.focus?'lodging:invite:'+ctx.conversation.focus.id:null;
-        const directRoom=roomRent?'lodging:rent':roomReturn||activeRoom(state)&&!activeRoom(state).inside&&goesUp(ctx.input.inCharacter)?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
+        const goingUp=activeRoom(state)&&!activeRoom(state).inside&&(goesUp(ctx.input.inCharacter)||goesOnward(ctx.input.inCharacter)&&speaksOfRoom((state.history.lastExchange?.player||'')+' '+(state.history.lastExchange?.reply||'').split(/[.!\n]/u).filter(x=>/\?/u.test(x)).join(' ')));
+        const directRoom=roomRent?'lodging:rent':roomReturn||goingUp?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
         const mentionOnly=activeRoom(state)&&/^(?:(?:i (?:already )?(?:have|rented|have rented|booked)|i've rented)|(?:ya )?(?:tengo|alquile|he alquilado|reserve)) (?:a |my |un |una |mi )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText.replace(/^["“«]+|["”»]+$/gu,''));
         const invitationText=roomText.replace(/¿/gu,'').replace(/\?+$/u,'').trim();
         const companionText=invitationText.match(/^(?:(?:i|i want to|quiero|yo)\s+)?(?:ask|invite|le pido a|invito a|pido a) (.+?) (?:to (?:come with me|accompany me|travel with me|join me|join my party|be(?:come)? my companion|rejoin my party)|que (?:me acompane|venga conmigo|viaje conmigo|se una a mi grupo|sea mi companer[oa]|vuelva a acompanarme)|a (?:acompanarme|unirse a mi grupo|ser mi companer[oa]))(?: again| de nuevo| otra vez)?$/u);
@@ -3018,6 +3019,9 @@ export function createEngine({ world, scenarios = [] }) {
         }else if(payment&&!directMarket&&!sequence){
           selected=payment;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-payment'};
+        }else if(goingUp&&!sequence&&!outfitSequence&&!homeAction&&!ctx.input.outOfCharacter.length&&offered.some(a=>a.available&&a.id==='lodging:return')){
+          selected=offered.find(a=>a.available&&a.id==='lodging:return');
+          record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-lodging'};
         }else if(upstairs){
           selected=upstairs;
           record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-lodging'};
@@ -3178,7 +3182,9 @@ export function createEngine({ world, scenarios = [] }) {
       const why=notAnAct(ctx.input.inCharacter), said=folded(ctx.input.inCharacter);
       // Asking someone here to join you is the request itself; their trust still decides (recruit rules).
       const askToJoin=why==='question'&&selected?.kind==='recruit'&&/\b(?:will you|would you|can you|could you|won'?t you|join me|come with me|travel with me|vienes|vendrias|quieres venir|me acompanas|me acompanarias|te unes|unete|viajas conmigo|viajarias conmigo)\b/u.test(said)&&!/\b(?:someday|some day|one day|later|tomorrow|maybe|perhaps|algun dia|mas tarde|manana|quizas|tal vez)\b/u.test(said);
-      if(why&&!askToJoin){
+      // "Vamos al cuarto, Nell" said to whoever shares it is the act: nobody has to narrate it twice.
+      const letsGo=why==='speech'&&selected?.id?.startsWith('lodging:return')&&goesUp(ctx.input.inCharacter);
+      if(why&&!askToJoin&&!letsGo){
         record.rejected.push({stage:'interpret',why:'not an act ('+why+'): '+(selected?.id||'check')});
         const focus=npcsHere(state).some(n=>n.id===state.history.focus)?offered.find(a=>a.available&&a.id==='talk:'+state.history.focus):null;
         selected=focus||null;narratorCheck=null;

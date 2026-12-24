@@ -9,7 +9,9 @@
 - New `solo/server/lib/presence.mjs`. The player's words and the DM's goodbyes send somebody away (`offDuty.stays`; they keep their place in the party). They return when called, fetched, spoken to by name, sent for, or found in the room or inn where they stayed. Questions, wishes and conditions move nobody.
 - The DM gets a hidden `cast`: who is here and how they are (with the player, listening, waiting, impatient after being ignored) and who is away.
 - An absent voice gets the existing second attempt. If it persists, only those sentences are removed and the rest of the scene stays.
-- No migration, model, cap or canon change. Optional fields. `server-presence-check.mjs`, EN/ES.
+- **Going up to the room (owner screenshot).** The player told the guide "in an hour" and went up with Nell; the engine left them in the common room and the DM recited the reservation. Of fifteen ordinary wordings only five were understood. `goesUp()` now reads the player's movement plus a room or the way up, also when said aloud to the other, and a yes to that proposal. Questions, refusals, plans and mentions move nobody.
+- "See you in an hour" brings a hired person back in an hour. The DM's sentences about reservations and pending returns are removed.
+- No migration, model, cap or canon change. Optional fields. `server-presence-check.mjs` and `server-upstairs-check.mjs`, EN/ES.
 
 ## 24 Dec — Flare: signals to the DM and bolder characters (`flare/solo-bold`)
 

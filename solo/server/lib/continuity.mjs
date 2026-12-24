@@ -87,9 +87,11 @@ const PROGRAM = /\b(?:(?:i|we) (?:can(?:'t|not)?|could(?:n't)?|won't|will|am (?:
 const TABLE = /\b(?:keep(?:ing)? (?:the |this |it )?(?:\w+ )?(?:short|brief|simple|moving|straightforward|clear)|shopping|purchases?|scenes?|story|turns?|rules?|players?|characters?|options?|actions?|clarif\w*|sorry|apologi\w*|request|escenas?|historia|turnos?|compras?|reglas?|jugador\w*|personajes?|opcion(?:es)?|aclar\w*|disculp\w*|peticion|mas (?:breve|sencill\w*|directo))\b/u;
 const ASIDE = /^\s*(?:(?:unfortunately|sadly|okay|ok|sure|understood|got it|noted|right|alright|well|entendido|lamentablemente|por desgracia|claro|de acuerdo|vale),?\s+)?(?:i(?:'ll|'m|'ve|'d| will| can| can't| cannot| won't| am| have| need| understand| see)\b|(?:mantendre|hare|no puedo|entiendo que|te confirmo|lamento)\b)/u;
 const LABEL = /^[[(]\s*(?:gm|dm|ooc|meta|system|sistema|narrator|narrador[a]?|game master|director[a]?(?: de juego)?|nota(?: del (?:gm|dm|director|narrador))?|note(?: from the gm)?|aviso|notice)\b\s*[:.\-–—]?/u;
+// The DM reading the player their position off a list: "your room is still paid and available; you have yet to complete the return".
+const STATUS = /\b(?:(?:aun |todavia )?(?:falta|queda) (?:por )?(?:completar|confirmar|registrar)|sigue(?:n)? (?:pagad[oa]|reservad[oa]) y disponible|(?:has|have) yet to (?:complete|confirm)|(?:is|remains) (?:still )?(?:paid|booked) (?:for )?and available|(?:the )?return to (?:the|your) room (?:is|remains) (?:pending|incomplete))\b/u;
 const QUOTED = /"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu;
 // One cheap look before the careful one: most narration has nothing to clean.
-const MAYBE_META = /[[(]|\b(?:GM|DM|OOC)\b|\b(?:state|saved?|engine|record|error|issue|narrator|character|affordance|newNpc|nameCandidates|estado|motor|registro|partida|personaje|narrador|director|controls?|interface|menus?|buttons?|actions?|controles?|interfaz|acciones?|puedo|podemos|podr[eé]|posible|mantendr[eé]|har[eé]|entiendo|confirmo|lamento)\b|\bI(?:['’ ]|$)/iu;
+const MAYBE_META = /[[(]|\b(?:GM|DM|OOC)\b|\b(?:state|saved?|engine|record|error|issue|narrator|character|affordance|newNpc|nameCandidates|estado|motor|registro|partida|personaje|narrador|director|controls?|interface|menus?|buttons?|actions?|controles?|interfaz|acciones?|falta|queda|pagad[oa]|reservad[oa]|yet|available|pending|incomplete|puedo|podemos|podr[eé]|posible|mantendr[eé]|har[eé]|entiendo|confirmo|lamento)\b|\bI(?:['’ ]|$)/iu;
 // `aside`: the player also wrote a private note, so a clean answer from the DM belongs in the reply.
 function systemRanges(text, aside = false) {
   const src = String(text || ''), out = [];
@@ -105,7 +107,7 @@ function systemRanges(text, aside = false) {
     if (inside(m.index + m[0].search(/\S|$/u))) continue;
     // Outside quotes and outside dash dialogue, the voice is the DM's own.
     const own = plain && !/[—–]/u.test(m[0]) ? fold(plain.slice(m.index, m.index + m[0].length)) : '';
-    if (META.test(fold(m[0])) || !aside && /^\s*(?:GM|DM|OOC)\s*:/u.test(m[0]) || own && !own.includes('_') && (PROGRAM.test(own) || !aside && ASIDE.test(own) && TABLE.test(own))) out.push([m.index, m.index + m[0].length]);
+    if (META.test(fold(m[0])) || !aside && /^\s*(?:GM|DM|OOC)\s*:/u.test(m[0]) || own && !own.includes('_') && (PROGRAM.test(own) || STATUS.test(own) || !aside && ASIDE.test(own) && TABLE.test(own))) out.push([m.index, m.index + m[0].length]);
   }
   return out.sort((a, b) => a[0] - b[0]);
 }
