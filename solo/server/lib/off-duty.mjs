@@ -39,7 +39,7 @@ export function sendHome(state, ids, text) {
 }
 // Whoever is due joins the player again, in the town where they said goodbye; they do not cross the sea alone. Returns them, so the scene can show it.
 export function backOnDuty(state) {
-  const back = Object.values(state.npcs).filter(n => n.offDuty && (n.status !== 'companion' || state.time.elapsedMinutes >= n.offDuty.until && n.offDuty.placeId === state.location.placeId));
+  const back = Object.values(state.npcs).filter(n => n.offDuty && (n.status !== 'companion' || !n.offDuty.stays && state.time.elapsedMinutes >= n.offDuty.until && n.offDuty.placeId === state.location.placeId));
   for (const n of back) delete n.offDuty;
   return back.filter(n => n.status === 'companion');
 }

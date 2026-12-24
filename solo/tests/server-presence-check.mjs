@@ -1,0 +1,56 @@
+// Who is in the scene: the player's words and the story's goodbyes count, nobody away is heard or seen, whoever is
+// called comes back, and ordinary sentences send nobody away. Invented people, no provider.
+import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { diceRoller } from '../server/lib/rng.mjs';
+import { epochAt } from '../server/lib/calendar.mjs';
+import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
+import { validateState } from '../server/lib/state.mjs';
+import { leavesBehind, callsBack, partsInProse, absentVoice, withoutAbsent } from '../server/lib/presence.mjs';
+
+const E = engine(), counter = makeCounter(), ok = counter.assert, NELL = 'local:nell', t = (l, en, es) => l === 'es' ? es : en;
+let seen = null, line = 'x', label = null;
+const narrator = { id: 'script', live: false,
+  async interpret() { return { proposal: { affordance: null, intent: 'test', check: null }, usage: {} }; },
+  async narrate(ctx) { seen = ctx; const p = buildPrompt('narrate', ctx); ok(p.turn.length <= BUDGET.narrate.turn && !p.turn.includes('"absent":[') && p.turn.includes('"cast"'), 'the DM gets the cast and it fits'); return { proposal: { speaker: label, narration: line, speech: [], choices: [], proposals: [], summary: 'x' }, usage: {} }; } };
+const run = async (s, text, told = 'The street goes on with its business, and nobody pays attention to you.') => { line = told; return E.playTurn({ state: structuredClone(s), action: typeof text === 'string' ? { type: 'free', text } : text, narrator, dice: diceRoller([10]) }); };
+const here = () => seen.npcs.some(n => n.id === NELL);
+const base = lang => { const s = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T15:00:00Z')) }), n = s.npcs[NELL]; s.location = { placeId: n.placeId, siteId: n.siteId }; n.met = true; n.status = 'companion'; s.party.companions.push(NELL); s.history.focus = NELL; return s; };
+
+for (const lang of ['es', 'en']) {
+  const with_ = base(lang), look = t(lang, 'I watch the ships.', 'Miro los barcos.'), nellSays = t(lang, 'The masts creak in the wind and the gulls fight over a fish head. "Look at that one," Nell says beside you. A porter whistles.', 'Los mástiles crujen con el viento y las gaviotas se pelean por una cabeza de pescado. «Mira ese», dice Nell a tu lado. Un estibador silba.');
+  for (const x of t(lang, ['*I leave Nell at home and go out alone.*', '"Stay here, Nell." *I go to the harbor*', '(Nell is not here, she stayed home)', '*I say goodbye to Nell and leave.*', 'I go to the harbor alone.'], ['*Dejo a Nell en casa y salgo solo.*', 'Nell, quédate aquí. Voy solo al puerto.', '(Nell no está aquí, se quedó en casa)', '*Me despido de Nell y me voy.*', 'Voy solo al puerto.'])) {
+    const r = await run(with_, x); const q = await run(r.state, look, nellSays);
+    ok(!here() && !/Nell/.test(q.response.narration) && /porter|estibador/.test(q.response.narration), lang + ' away and silent, the rest of the scene stays: ' + x);
+    ok(seen.cast.away?.some(a => /Nell/.test(a.name)) && !seen.cast.here.some(a => /Nell/.test(a.name)), lang + ' the DM knows she is away');
+    ok(q.state.party.companions.includes(NELL) && validateState(JSON.parse(JSON.stringify(q.state)), E.world).npcs[NELL].offDuty.stays, lang + ' still a companion, saved');
+  }
+  const gone = (await run(with_, t(lang, '*I leave Nell at home.*', '*Dejo a Nell en casa.*'))).state;
+  // Mentioning her brings nobody; calling her does.
+  for (const x of t(lang, ['I think about Nell.', 'I buy a ribbon for Nell.', '"Have you seen Nell?" I ask the porter.'], ['Pienso en Nell.', 'Compro una cinta para Nell.', '«¿Has visto a Nell?», pregunto al estibador.'])) { await run(gone, x); ok(!here(), lang + ' only mentioned: ' + x); }
+  for (const x of t(lang, ['I go back to Nell.', '"Nell, are you awake?"', '(Nell is here with me)', '*I walk to the harbor with Nell*'], ['Voy a buscar a Nell.', '«Nell, ¿estás despierta?»', '(Nell está aquí conmigo)', '*Camino al puerto con Nell*'])) { await run(gone, x); ok(here(), lang + ' here again: ' + x); }
+  ok(E.affordances(gone).some(a => a.id === 'approach:' + NELL && a.available), lang + ' and she can be sent for');
+  // A goodbye told by the DM is a goodbye.
+  const left = (await run(with_, t(lang, '"Are you coming?"', '«¿Vienes?»'), t(lang, 'Nell shakes her head. "Not today," Nell says. She says goodbye and goes home.', 'Nell niega con la cabeza. «Hoy no puedo», dice Nell. Se despide y se marcha a casa.'))).state;
+  await run(left, look); ok(!here(), lang + ' she went home in the story and in the save');
+  // Somebody who was never here, without any label, and with a false one.
+  const far = base(lang); far.npcs[NELL].status = 'present'; far.party.companions = []; far.history.focus = null; far.location.siteId = E.world.place('goldwind').sites.find(x => x.id !== far.npcs[NELL].siteId).id;
+  for (const l of [null, NELL]) { label = l; const r = await run(far, look, nellSays); ok(!/Nell/.test(r.response.narration) && !r.response.speaker, lang + ' nobody speaks from another district, label ' + l); } label = null;
+  // Present means present.
+  const r = await run(with_, look, nellSays); ok(r.response.narration.includes('Nell') && here(), lang + ' she speaks when she is here');
+  // Kept waiting, she grows impatient; spoken to, she does not.
+  const idle = structuredClone(with_); idle.history.focus = null; idle.history.turns = 20; idle.npcs[NELL].voiceTurn = 11; await run(idle, look); ok(/impatient/.test(seen.cast.here.find(a => /Nell/.test(a.name)).state), lang + ' impatient after being ignored');
+  ok(!JSON.stringify(E.playerView(idle)).includes('impatient'), lang + ' and the player does not see it');
+}
+// Ordinary words send nobody away.
+const N = [{ id: NELL, name: { en: 'Nell Brackwater', es: 'Nell Brackwater' }, status: 'companion' }];
+for (const x of ['Dejo a Nell hablar', 'Dejo a Nell en la cama y la beso', 'Nell se queda conmigo', 'Nell se queda dormida', 'No quiero dejar a Nell', '¿Dejo a Nell en casa?', 'Si Nell se queda, yo también', 'No voy solo', 'Quédate conmigo, Nell', 'Beso a Nell', 'Un solo día más', 'Nell se fue conmigo', 'I let Nell speak', 'Nell stays with me', 'Stay with me, Nell', 'Should I leave Nell at home?', 'If Nell stays, I stay', 'I hold Nell', 'Only one more day'])
+  ok(!leavesBehind(x, N, NELL).length, 'nobody leaves: ' + x);
+for (const x of ['Voy sin Nell', 'Nell no viene hoy', 'Nell se queda en casa', 'Hasta mañana, Nell', 'I go without Nell', 'Nell stays home', 'See you later, Nell']) ok(leavesBehind(x, N, NELL).length === 1, 'left: ' + x);
+for (const x of ['Nell no está aquí', 'hablo de Nell con Didi', 'le escribo a Nell']) ok(!callsBack(x, N).length, 'not a call: ' + x);
+for (const x of ['Nell se va a casa contigo.', 'Nell se despide del tabernero y te sigue.', 'Nell se marcha a casa. Un minuto después, Nell vuelve por su bufanda.', '«Se marcha a casa», dice Nell.']) ok(!partsInProse(x, N).length, 'did not leave: ' + x);
+// The guard leaves letters and memories alone.
+{ const ctx = { language: 'es', npcs: [{ id: 'd', name: 'Didi' }], absent: [{ id: NELL, names: ['Nell Brackwater'] }] };
+  for (const x of ['Recuerdas cómo Nell sonríe cuando gana.', 'La nota de Nell dice que te espera.', 'Didi pregunta por Nell.', '«Nell es lista», dice Didi.']) ok(!absentVoice(x, ctx), 'allowed: ' + x);
+  for (const x of ['Nell sonríe desde la puerta.', '«Hola», murmura Nell.', 'Nell: «Hola».']) ok(absentVoice(x, ctx), 'caught: ' + x);
+  ok(withoutAbsent('Didi cuenta las monedas dos veces y frunce el ceño. Nell se ríe. «Falta una», dice Didi.', ctx) === 'Didi cuenta las monedas dos veces y frunce el ceño. «Falta una», dice Didi.', 'only her sentence goes'); }
+console.log(counter.count + ' presence assertions passed');

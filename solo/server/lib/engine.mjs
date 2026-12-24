@@ -17,6 +17,7 @@ import { STRENGTHS, weaponKind, inFight, makeFoe, canFight, fightActions, improv
 import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTick, stopText, readTheft, theftAction, readLaw, readsOffence, lawRule, lawContext, lawView } from './crime.mjs';
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
+import { leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
 import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
 import { brokerActions, applyBrokerStep, isBrokerChoice, KRYSTA_BROKER_ID } from './krysta-broker.mjs';
@@ -1226,6 +1227,8 @@ export function createEngine({ world, scenarios = [] }) {
   const physicallyHere = state => Object.values(state.npcs).filter(n => privateScene(state)
     ? n.id===privateInterior(state).guestId && n.met && !isOff(n) && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
     : n.status === 'companion' && !isOff(n) || n.status !== 'companion' && (n.shopKind?publicKeeper(state)?.id===n.id:!publicKeeper(state)&&n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
+  // The room, inn, shop or home somebody stayed in; a street or a district is not a place to find them again.
+  const spotOf = state => { const inside=privateInterior(state),keeper=publicKeeper(state),id=inside?'in:'+(inside.id||'room'):keeper?'at:'+keeper.id:null; return id?[state.location.placeId,state.location.siteId||'',id].join('|').slice(0,240):null; };
   const npcsHere = state => physicallyHere(state).filter(n=>!(state.history.sceneApart||[]).includes(n.id));
   // Restore an already narrated public-scene visitor only after explicit player
   // confirmation. Do not replace a scheduled actor, move a known remote NPC,
@@ -2260,6 +2263,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(pacing?{pacing}:{}),...(repeated?.count>=2?{repeatedRequest:{attempt:repeated.count}}:{}),
       ...(investigation?{investigation}:{}),...(lead?{inquiryLead:lead}:{}),...(objective?{objective}:{}),
       sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
+      cast:castOf(state,npcsHere(state).filter(n=>n.met||n.status==='companion'),{text:input.inCharacter||'',name:n=>textOf(n.name,lang),where:n=>textOf(world.entry(n.placeId)?.title,lang)||''}),
       conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}),
         ...(state.history.held?.turn===state.history.turns&&HELD_NOTES[state.history.held.reason]?{retryNote:HELD_NOTES[state.history.held.reason]}:{}),
         ...(absent?{absentAddressee:{id:absent.id,name:textOf(absent.name,lang),note:'Known, but not in this scene. Nobody answers as them; someone present may say so in the story.'}}:{}),
@@ -2879,7 +2883,14 @@ export function createEngine({ world, scenarios = [] }) {
       for(const name of new Set([calledName(line)?.name,hiredName(line)].filter(Boolean)))await bringCalled(state,name,recallPerson);
     }
     // "(Didi went home a while ago)": the player corrects who is here before anything is decided or told.
-    if(!resume&&action.type==='free'&&privateInput?.outOfCharacter.length){const note=privateInput.outOfCharacter.join(' . ');sendHome(state,sentHome(note,physicallyHere(state),null,{note:true}).map(n=>n.id),note);}
+    if(!resume&&action.type==='free'&&privateInput?.outOfCharacter.length){const note=privateInput.outOfCharacter.join(' . ');sendHome(state,sentHome(note,physicallyHere(state),null,{note:true}).map(n=>n.id),note);
+      // The same for a friend or a partner: "(Nell is not here, she stayed home)".
+      sendAway(state,leavesBehind(note,npcsHere(state).filter(n=>n.met&&!n.shopKind),null),spotOf(state));}
+    // Whoever the player calls, fetches or speaks to is here again.
+    if(!resume&&action.type==='free'&&state.status==='active'){
+      const gone=Object.values(state.npcs).filter(n=>n.offDuty?.stays&&n.status==='companion'&&n.offDuty.placeId===state.location.placeId||(state.history.sceneApart||[]).includes(n.id)&&physicallyHere(state).some(x=>x.id===n.id));
+      if(gone.length){const back=[...callsBack(action.text,gone.filter(n=>n.offDuty)),...callsBack(action.text,gone.filter(n=>!n.offDuty),{spoken:true})];bringBack(state,back);for(const n of back.filter(n=>n.status==='companion'))placeNpc(state,n.id,state.location.placeId,state.location.siteId);}
+    }
     const lang = state.language;
     const publicNames=catalog.flatMap(v=>v.kind==='npc'?[v.name]:[v.keeper]);
     const allOffered = affordances(state,catalog);
@@ -3377,6 +3388,11 @@ export function createEngine({ world, scenarios = [] }) {
     const wentHome=!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss'].includes(selected?.kind)?sentHome(ctx.input.inCharacter,physicallyHere(state),state.history.focus):[];
     if(selected?.kind==='approach'&&next.npcs[selected.npc]?.offDuty)delete next.npcs[selected.npc].offDuty;
     if(!restoring&&!oocOnly)for(const n of backOnDuty(next)){placeNpc(next,n.id,next.location.placeId,next.location.siteId);if(!privateScene(next))routineNotes.push(lang==='es'?textOf(n.name,lang)+' vuelve a acompañarte.':textOf(n.name,lang)+' joins you again.');}
+    // Friends and partners too: left behind in the player's own words, or found again where they stayed.
+    const leftBehind=!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss','approach','recruit'].includes(selected?.kind)?leavesBehind(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met&&!n.shopKind&&!wentHome.includes(n)),state.history.focus):[];
+    const stayedAt=spotOf(state);
+    if(leftBehind.length)sendAway(next,leftBehind,stayedAt);
+    else if(!restoring&&!oocOnly&&spotOf(next)&&spotOf(next)!==stayedAt){const there=Object.values(next.npcs).filter(n=>n.offDuty?.stays&&n.offDuty.spot===spotOf(next));bringBack(next,there);for(const n of there)placeNpc(next,n.id,next.location.placeId,next.location.siteId);}
     if(wentHome.length){sendHome(next,wentHome.map(n=>n.id),ctx.input.inCharacter);}
     // Food ordered in talk: the engine keeps the order, brings it and charges it at the published price.
     const tableTalk=!selected||['talk','social','wait'].includes(selected.kind)||selected.kind==='look'&&!selected.marketResult&&!selected.dealStage;
@@ -3460,6 +3476,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(shopTalk?{market:shopTalk}:{}),
         ...(tableChange?{table:tableNote(tableChange)}:{}),
         ...(spent?{timePassed:spent+' minutes have gone by doing this, as the player said; clock is the time now. Tell how they went.'}:{}),
+        ...(leftBehind.length?{parting:leftBehind.map(n=>textOf(n.name,lang)).join(', ')+' stays behind or takes leave now. At most a goodbye; after it they are not in the scene.'}:{}),
         ...(wentHome.length?{leaving:wentHome.map(n=>textOf(n.name,lang)).join(', ')+' takes leave and goes home now. They are still hired and return later. Do not keep them in the scene.'}:{}),
         ...(agreement?{agreement:agreementNote(agreement,lang)}:{}),
       },
@@ -3471,6 +3488,10 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
     let sceneOver=false;
+    // Everybody the player knows who is not in this scene. Never sent to the model as a list to use.
+    const leavingNow=new Set([...leftBehind,...wentHome].map(n=>n.id).concat(['part','dismiss'].includes(selected?.kind)?[selected.npc]:[]));
+    narrateCtx.absent=Object.values(next.npcs).filter(n=>n.met&&!n.unnamed&&n.status!=='gone'&&!leavingNow.has(n.id)&&!narrateCtx.npcs.some(x=>x.id===n.id)&&(n.offDuty||(next.history.sceneApart||[]).includes(n.id)||!isImprovised(next,n))).map(n=>({id:n.id,names:[...new Set([textOf(n.name,lang),n.name.en,n.name.es])]}));
+    narrateCtx.cast=castOf(next,npcsHere(next).filter(n=>n.met||n.status==='companion'),{text:ctx.input.inCharacter||'',name:n=>textOf(n.name,lang),where:n=>textOf(world.entry(n.placeId)?.title,lang)||''});
     if(!restoring&&!oocOnly&&(!direction||signal)&&state.history.replies?.length)narrateCtx.replies=state.history.replies;
     if(signal&&!restoring){narrateCtx.resolution.signal=signalRule(signal,state.history.replies);narrateCtx.conversation={...narrateCtx.conversation,lastExchange:null};delete next.history.requestStall;}
     if(!restoring&&!oocOnly&&!direction&&!selected&&!check&&ctx.conversation.lastExchange?.reply&&goesOnward(ctx.input.inCharacter))narrateCtx.resolution.onward='The player has agreed or is moving on. What was proposed happens now: show it under way or done, and do not ask again.';
@@ -3645,6 +3666,18 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
 
+    // Somebody who is not here was heard or seen: their sentences go, the rest of the scene stays.
+    const ghost=!oocOnly&&!restoring?absentVoice(nv.value.narration,narrateCtx):null;
+    if(ghost){
+      record.rejected.push({stage:'narrate',why:'removed lines of somebody who is not in the scene: '+ghost.id});
+      const kept=withoutAbsent(nv.value.narration,narrateCtx);
+      const text=kept||narrateCtx.resolution.authored||(lang==='es'?ghost.names[0]+' no está aquí. A tu alrededor, todo sigue su curso.':ghost.names[0]+' is not here. Around you, things go on.');
+      const voices=quoteNames(text).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
+      Object.assign(nv.value,{narration:text,summary:text.slice(0,200),speech:voices,speaker:voices[0]?.npc||null,choices:kept?nv.value.choices:[],proposals:(nv.value.proposals||[]).filter(p=>p.npc!==ghost.id)});
+      if(told.proposal){told.proposal.speaker=nv.value.speaker;told.proposal.speech=voices;}
+      delete nv.value.interlude;delete nv.value.aftermath;
+      if(!kept&&costless)held={reason:'absent',npc:null,line:text};
+    }
     // Dropping a bad speaker label is not enough: that would leave impossible dialogue in prose.
     const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id)&&nv.value.newNpc?.id!==id;
     const apartIds=new Set((next.history.sceneApart||[]));
@@ -3768,6 +3801,12 @@ export function createEngine({ world, scenarios = [] }) {
       if(!(i===0&&heard&&n&&npcsHere(next).some(x=>x.id===n.id)&&((nv.value.speech||[]).some(q=>q.npc===n.id)||nv.value.speaker===n.id||selected?.npc===n.id)&&addKeepsake(next,n,k.text,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'keepsake needs a present bond and one new, private line'});
     }
     const fading=selected?.id==='romance:fade'&&!restoring;
+    // Who had a voice, who was only listening, and who took their leave in what was told.
+    if(!restoring&&!oocOnly){
+      const heard=new Set([nv.value.speaker,...(nv.value.speech||[]).map(x=>x.npc),ctx.conversation.addressed?.id].filter(Boolean));
+      for(const n of npcsHere(next))if(heard.has(n.id)||n.voiceTurn==null)n.voiceTurn=turn;
+      if(!sceneChanged)sendAway(next,partsInProse(nv.value.narration,npcsHere(next).filter(n=>n.met&&!n.shopKind)),spotOf(next));
+    }
     if(sceneOver||signal==='out')delete next.history.intimate;
     if(fading)nv.value.interlude='privacy';
     if(nv.value.interlude){

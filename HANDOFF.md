@@ -1,5 +1,16 @@
 # HANDOFF.md: who is doing what right now
 
+## 24 Dec — Flare: who is in the scene (`flare/solo-presence`)
+
+- Kafeii reported Nell speaking while absent, and having to correct the DM each time. Reproduced with synthetic saves, three causes:
+  - A friend or partner in the party was always present. "I leave Nell at home", "I go alone" and even "(Nell is not here)" changed nothing; only hired people could be sent home.
+  - A goodbye told by the DM was never recorded.
+  - A line by somebody absent was only stopped with a speaker label, or for shopkeepers.
+- New `solo/server/lib/presence.mjs`. The player's words and the DM's goodbyes send somebody away (`offDuty.stays`; they keep their place in the party). They return when called, fetched, spoken to by name, sent for, or found in the room or inn where they stayed. Questions, wishes and conditions move nobody.
+- The DM gets a hidden `cast`: who is here and how they are (with the player, listening, waiting, impatient after being ignored) and who is away.
+- An absent voice gets the existing second attempt. If it persists, only those sentences are removed and the rest of the scene stays.
+- No migration, model, cap or canon change. Optional fields. `server-presence-check.mjs`, EN/ES.
+
 ## 24 Dec — Flare: signals to the DM and bolder characters (`flare/solo-bold`)
 
 - Kafeii asked for a way to tell the DM that it is repeating itself or to be taken out of a scene. Two buttons under the reply box, or a note in brackets. New `solo/server/lib/signals.mjs`; they use the existing private direction turn, one narration each.

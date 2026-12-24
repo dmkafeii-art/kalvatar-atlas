@@ -5,6 +5,7 @@
 import { buildPrompt, worstCase } from './prompt.mjs';
 import { extractJSON } from './contract.mjs';
 import { replyFault } from '../continuity.mjs';
+import { absentVoice } from '../presence.mjs';
 
 export class NarratorError extends Error {
   constructor(code, message) { super(message || code); this.code = code; }
@@ -169,7 +170,8 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
         if(kind==='narrate'&&clearlyWrongLanguage(proposal,ctx.language)){repair='language';continue}
         // Someone else answering, bookkeeping talk or a repeated reply gets the same single bounded repair,
         // never an extra call: on the last attempt the engine settles what it can.
-        const fault=kind==='narrate'&&attempt<maxAttempts?replyFault(proposal,ctx):null;
+        const ghost=kind==='narrate'&&attempt<maxAttempts&&!ctx?.input?.oocOnly?absentVoice(proposal?.narration,ctx):null;
+        const fault=ghost?{hint:`${ghost.names[0]} is not in this scene and cannot speak, act or arrive. Tell it again with only the people in cast.here.`}:kind==='narrate'&&attempt<maxAttempts?replyFault(proposal,ctx):null;
         if(fault){repair='story';hint=fault.hint;continue}
         return { proposal, usage: sumUsage(usages) };
       }

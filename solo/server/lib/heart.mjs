@@ -101,7 +101,7 @@ export const ownMove = (state, n) => (seed(n.id) + state.history.turns) % 3 ? nu
 export function awayWord(state, presentIds, day) {
   const turn = state.history.turns, sent = state.history.desire;
   if (sent && (sent.quiet > turn || turn - sent.turn < 6)) return null;
-  return Object.values(state.npcs).filter(n => !presentIds.includes(n.id) && n.status !== 'companion' && isCouple(bondOf(state, n)) && longing(state, n, day) >= 2).map(n => {
+  return Object.values(state.npcs).filter(n => !presentIds.includes(n.id) && (n.status !== 'companion' || n.offDuty) && isCouple(bondOf(state, n)) && longing(state, n, day) >= 2).map(n => {
     const seen = Math.max(state.socialContinuity?.bonds?.[n.id]?.lastDay || 0, bondOf(state, n).lastDay || 0, n.wroteDay || 0);
     return { n, days: seen ? day - seen : 0 };
   }).filter(x => x.days >= 2).sort((a, b) => b.days - a.days || a.n.id.localeCompare(b.n.id))[0] || null;
