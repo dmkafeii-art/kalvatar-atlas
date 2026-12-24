@@ -122,6 +122,30 @@ function fit(items, budget, render) {
   return out;
 }
 
+// Preserve the first relevant passage even when only a short excerpt fits. Render before
+// measuring so JSON escaping cannot push the scene beyond its character budget.
+function fitLore(items, budget) {
+  const out = [];
+  let used = 0;
+  const render = (l,text) => JSON.stringify({ref:l.ref,kind:l.kind,title:l.title,text});
+  for (const l of items) {
+    const room = budget-used-1;
+    let s=render(l,l.text);
+    if (s.length>room && l.query) {
+      let lo=0,hi=l.text.length;
+      while(lo<hi){
+        const mid=Math.ceil((lo+hi)/2);
+        if(render(l,l.text.slice(0,mid)+'…').length<=room)lo=mid;else hi=mid-1;
+      }
+      if(lo<100)continue;
+      s=render(l,l.text.slice(0,lo)+'…');
+    }
+    if(s.length>room)continue;
+    out.push(s);used+=s.length+1;
+  }
+  return out;
+}
+
 // Reserve space for public lore, but do not drop every NPC memory on a crowded turn.
 // Focus first, then companions and other met NPCs. Trim optional stranger descriptions before memories.
 function packScene(ctx,budget) {
@@ -189,10 +213,12 @@ export function buildPrompt(kind, ctx) {
   // Give concrete quest continuity priority over optional general Atlas passages, not extra tokens.
   const questDetails=(ctx.quests||[]).reduce((n,q)=>n+JSON.stringify({giver:q.giver,brief:q.brief,next:q.next,rewarded:q.rewarded}).length-2,0);
   const continuity=Math.min(1400,questDetails+JSON.stringify(ctx.conversation?.previousWithFocus||{}).length-2+JSON.stringify(ctx.conversation?.visit||{}).length-2);
-  const availableLore=Math.max(0,b.scene-sceneHead.length-appraisalField.length-25-continuity);
+  // An explicit question keeps a small floor of public lore inside the same scene budget.
+  const physical=Math.max(0,b.scene-sceneHead.length-appraisalField.length-25);
+  const availableLore=ctx.lore.some(l=>l.query)?Math.min(physical,Math.max(1200,physical-continuity)):Math.max(0,b.scene-sceneHead.length-appraisalField.length-25-continuity);
   const local=fit((ctx.localDiscoveries||[]).slice(0,8),Math.max(0,Math.min(650,availableLore-160)),v=>JSON.stringify({kind:v.kind,name:v.name?.[ctx.language],district:v.siteId,description:v.description?.[ctx.language]?.slice(0,140),keeper:v.keeper?.[ctx.language],owner:v.owner?.[ctx.language]?.slice(0,75)||undefined,staff:v.staff?.[ctx.language]?.slice(0,75)||undefined,quote:v.quote?.[ctx.language]?.slice(0,90)||undefined,specialty:v.specialty?.[ctx.language]?.slice(0,100)}));
   const localField=local.length?',"approvedLocalDirectory":{"note":"Public lore; not proof of presence or movement. Use offered visit actions; never invent prices or services.","entries":['+local.join(',')+']}':'';
-  const lore = fit(ctx.lore, Math.max(0,availableLore-localField.length), l => JSON.stringify({ ref: l.ref, kind: l.kind, title: l.title, text: l.text }));
+  const lore = fitLore(ctx.lore, Math.max(0,availableLore-localField.length));
   const scene = `{"scene":${sceneHead},"lore":[${lore.join(',')}]${appraisalField}${localField}}`;
 
   const confirmed=(ctx.confirmedOutcomes||[]).map(f=>({...f,text:String(f.text||'').slice(0,300)}));

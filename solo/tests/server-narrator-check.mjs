@@ -450,6 +450,17 @@ for(const kind of ['interpret','narrate']){
   ok(scene.scene.npcs.some(n=>n.id!==crowd[7].id&&n.memory.length>0),kind+' other NPC also retains memory');
   ok(scene.scene.npcs.every(n=>n.identity.romanceAllowed===false)&&scene.lore.some(l=>l.ref==='fixture:place'),kind+' identity boundaries and public lore retained');
 }
+// A specific public question is not lost to continuity deductions or an oversized passage.
+for(const kind of ['interpret','narrate']){
+  const focusedContext={...packedContext,quests:[{giver:'fixture',brief:'Quest fact '.repeat(100),next:'Return to giver',rewarded:false}],lore:[
+    {ref:'hunters#/ranks',kind:'atlas',title:'Hunters: ranks',query:true,text:'Public Hunter ranks. '+('Evidence \\"with quotes\\" '.repeat(150))},
+    ...packedContext.lore
+  ]};
+  const p=buildPrompt(kind,focusedContext),scene=JSON.parse(p.scene);
+  ok(p.scene.length<=BUDGET[kind].scene,kind+' focused lore stays bounded');
+  ok(scene.lore[0]?.ref==='hunters#/ranks'&&scene.lore[0]?.text.includes('Public Hunter ranks.'),kind+' focused lore survives scene and quest crowding');
+  ok(scene.scene.npcs[0].memory.includes(crowd[7].memory[0]),kind+' focused lore does not erase NPC memory');
+}
 const craft=buildPrompt('narrate',ctx);
 ok(craft.system.includes('subtext via gestures')&&craft.system.includes('plain lines in heavy moments')&&craft.system.includes('no repetitive recaps or forced cliffhangers'),'concise craft guidance in narration');
 ok(craft.system.includes('lasting fact, promise or preference learned by this NPC')&&craft.system.includes('own memories'),'distinct learned facts, not omniscience');
