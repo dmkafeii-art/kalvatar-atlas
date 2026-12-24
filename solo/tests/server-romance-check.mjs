@@ -6,7 +6,7 @@ import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
 import { validateState } from '../server/lib/state.mjs';
 import { normalizeNarrative } from '../character.mjs';
-import { readsYoung } from '../server/lib/romance.mjs';
+import { readsYoung, suggestive, bluntWords } from '../server/lib/romance.mjs';
 
 const E = engine(), counter = makeCounter(), ok = counter.assert, NELL = 'local:nell';
 const t = (l, en, es) => l === 'es' ? es : en;
@@ -15,9 +15,11 @@ for (const [role, notes] of [['cabin boy', ''], ['una niña del puerto', ''], ['
 for (const [role, notes] of [['sailor', 'We have known each other since we were children.'], ['marinera', 'Nos conocimos hace 10 años, cuando tenía 12 años.'], ['', 'Tiene 28 años y tiene 5 años de experiencia'], ['', 'llevamos 3 años juntos'], ['minor noble', 'Is 34 years old.'], ['funcionario menor', 'es 10 años mayor que yo'], ['criada', 'la niñez en el puerto'], ['', 'She is 5 years older than me'], ['', 'It was when she was 12 years old that we met']])
   ok(!readsYoung(role, notes), 'an adult life is not misread: ' + role + ' ' + notes);
 
-let seen = null, reply = {};
+for (const s of ['*agarro la espada y cojo el abrigo*', '*lamo la cuchara*', '*cock the pistol*', '*la beso despacio*', '"¿qué coño quieres?" *le doy la mano*', '*I suck in a breath*', '*me vengo de la taberna*', '*recojo un folleto entre el follaje*']) ok(!bluntWords(s), 'plain words stay: ' + s);
+ok(suggestive('*la fuerzo a tener sexo*', 'es') === null && suggestive('*I have sex with her while she is asleep*', 'en') === null, 'nothing unwilling is made to sound willing');
+let seen = null, reply = {}, read = null;
 const narrator = { id: 'script', live: false,
-  async interpret() { return { proposal: { affordance: null, intent: 'test', check: null }, usage: {} }; },
+  async interpret(ctx) { read = ctx; return { proposal: { affordance: null, intent: 'test', check: null }, usage: {} }; },
   async narrate(ctx) { seen = ctx; return { proposal: { speaker: null, choices: [], proposals: [], summary: 'x', narration: 'x', ...reply }, usage: {} }; } };
 const play = (state, text) => { seen = null; return E.playTurn({ state: structuredClone(state), action: { type: 'free', text }, narrator, dice: diceRoller([10, 10, 10]) }); };
 const PRIVATE = normalizeNarrative({ rating: 'mature', romance: 'private', adultPlayer: true, adultCharacter: true, topics: { npcRomance: true } });
@@ -55,6 +57,17 @@ for (const lang of ['en', 'es']) {
   ok(/romance_rule/.test(prompt.turn) && /lastPrivateMoment/.test(prompt.scene || JSON.stringify(prompt)), lang + ' it reaches the DM');
   ok(prompt.system.length <= BUDGET.narrate.system && prompt.turn.length <= BUDGET.narrate.turn, lang + ' within budget');
 
+  // Blunt words go on as suggestion: only the DM's copy changes.
+  const blunt = t(lang, '*I kiss her neck, undress her slowly* "I want to make love to you, Nell."', '*le beso el cuello, la desnudo despacio* "quiero hacerte el amor, Nell."');
+  reply = closing;
+  r = await play(couple, blunt);
+  const sent = JSON.stringify([buildPrompt('interpret', read), buildPrompt('narrate', seen)]);
+  ok(!/desnudo|undress|make love|hacerte el amor/i.test(sent) && /same heat/.test(seen.romanceRule), lang + ' the DM gets the wish, not the wording: ' + seen.input.inCharacter);
+  ok(/cuello|neck/.test(seen.input.inCharacter) && /sin prisa|without hurry/.test(seen.input.inCharacter), lang + ' the rest and the pace stay');
+  ok(r.response.interlude && !bluntWords(r.state.history.lastExchange.player), lang + ' and the scene goes on');
+  reply = { ...closing, aftermath: t(lang, 'She laughs into your shoulder. Her nipples show.', 'Se ríe contra tu hombro. Se le ven los pezones.') };
+  ok(!bluntWords((await play(couple, blunt)).response.aftermath), lang + ' the answer never turns explicit');
+
   // Without a bond it is still possible, but nothing is assumed about what they are.
   reply = closing;
   ok((await play(base, words)).state.npcs[NELL].bond.stage === 'interest', lang + ' one night is not a promise');
@@ -69,6 +82,10 @@ for (const lang of ['en', 'es']) {
   await refused(change(s => { s.preferences = normalizeNarrative({ rating: 'mature', romance: 'off', adultPlayer: true, adultCharacter: true }); }), 'romance is off');
   await refused(change(s => { s.npcs[NELL].bond = { stage: 'ended', since: 1, moments: 0 }; }), 'it ended');
   await refused(change(s => { s.npcs[NELL].status = 'away'; s.history.focus = null; }), 'the person is not here');
+  await refused(base, 'nobody is forced', t(lang, '*I force her to have sex*', '*la obligo a tener sexo*'));
+  ok(!/same heat/.test(seen.romanceRule || ''), lang + ' and it is not dressed up');
+  const light = change(s => { s.preferences = normalizeNarrative({ rating: 'mature', romance: 'light', adultPlayer: true, adultCharacter: true }); });
+  await play(light, blunt); ok(/undress|desnudo/.test(seen.input.inCharacter), lang + ' only with private romance on');
   await refused(base, 'a private note to the DM', t(lang, '(can we skip ahead?)', '(¿podemos adelantar?)'));
 
   reply = { narration: line };

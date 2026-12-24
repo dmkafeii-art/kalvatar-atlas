@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec):** fights, one exchange per turn. Branch `flare/solo-combat`.
+- **In review — Flare (23 Dec):** blunt words in private scenes reach the DM as suggestion. Branch `flare/solo-sensual`.
+
+- **Merged — Flare (23 Dec, #216):** fights, one exchange per turn. Branch `flare/solo-combat`.
 
 - **Merged — Flare (23 Dec, #215):** crime, the law and a name in each town. Branch `flare/solo-crime`.
 

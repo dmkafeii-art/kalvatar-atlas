@@ -31,7 +31,7 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule } from './romance.mjs';
+import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords } from './romance.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -2804,6 +2804,14 @@ export function createEngine({ world, scenarios = [] }) {
       action={type:'direction',text:casting.note};
     }
     delete state.history.castOffer;
+    // Blunt words between adults reach the DM as suggestion, so the scene goes on instead of stopping. The journal
+    // keeps what the player wrote.
+    let bold=null;const unwilling=action.type==='free'&&unwillingWords(action.text||'');
+    if(action.type==='free'&&state.status==='active'&&!inFight(state)){
+      const said=splitPlayerInput(action.text||'');
+      const who=said.oocOnly?null:boldWith(state,npcsHere(state).filter(n=>n.met),action.text),soft=who?suggestive(action.text,state.language):null;
+      if(soft){action={...action,text:soft};bold=who.id;state.history.focus=who.id;}
+    }
     // "(we leave the inn for a walk)": a private note that plainly leaves is the act itself. Telling the player to
     // look for a button left them locked in.
     if(!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
@@ -2869,7 +2877,7 @@ export function createEngine({ world, scenarios = [] }) {
     const mealRequest=!resume&&!spokenDeal&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
-      try{ctx.journalRecall=await recallJournal(ctx)}catch{ctx.journalRecall=[]}
+      try{ctx.journalRecall=(await recallJournal(ctx)).map(r=>({...r,player:suggestive(r.player,lang)||r.player}))}catch{ctx.journalRecall=[]}
     }
 
     if(resume) {
@@ -3391,8 +3399,8 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(!restoring&&!oocOnly&&!direction){
       const near=narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
-      const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next));
-      if(rule)narrateCtx.romanceRule=rule;
+      const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next),bold!=null&&bold===near?.id);
+      if(rule&&!unwilling)narrateCtx.romanceRule=rule;
       const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
       if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;
       const law=inFight(next)||fightEnd?null:lawRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',priv:privateScene(next),day:clockOf(next).dayOfStory,region:world.regionOf(next.location.placeId)});
@@ -3655,8 +3663,9 @@ export function createEngine({ world, scenarios = [] }) {
       if(!(bondAsked.length===1&&said&&n&&npcsHere(next).some(x=>x.id===n.id)&&(nv.value.speech||[]).some(q=>q.npc===n.id)&&romancePossible(next,n)&&setBond(next,n,b.stage,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'bond needs both people to say it in the scene'});
     }
     if(nv.value.interlude){
-      const partner=restoring||oocOnly||direction||check||misvoiced||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id]);
+      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id]);
       if(partner){
+        nv.value.aftermath=modest(nv.value.aftermath)||(lang==='es'?'Más tarde, el silencio entre los dos es cómodo, y nadie tiene prisa por romperlo.':'Later, the silence between you is easy, and nobody is in a hurry to break it.');
         recordPrivate(next,partner,clockOf(next).dayOfStory);
         for(let i=soft.length-1;i>=0;i--)if(soft[i].type==='time')soft.splice(i,1);
         soft.push({type:'time',minutes:PRIVATE_MINUTES});
