@@ -8,7 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
-import { spokenExit, goesUp, speaksOfRoom, byMyself } from './exits.mjs';
+import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
 import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
@@ -582,7 +582,8 @@ export function createEngine({ world, scenarios = [] }) {
     const guide=who.length===1&&state.party.companions.includes(who[0].id)?who[0]:!named?people.find(n=>n.id===state.history.focus&&state.party.companions.includes(n.id))||null:null;
     let t=who.length===1?named[2]:raw;
     // Strip stage directions, not quoted hypotheticals or another person's orders.
-    t=t.replace(/^[*\s¿]+|[.!*\s]+$/gu,'').replace(/^(?:okay|ok|vale|bien|alright|perfecto)[,! ]+/u,'').replace(/^(?:please|por favor)[, ]+/u,'').trim();
+    // "Nell y yo entramos a la posada": the player is one of them.
+    t=t.replace(/^[*\s¿]+|[.!*\s]+$/gu,'').replace(/^(?:[\p{L}'’-]+(?: [\p{L}'’-]+)? (?:y|and) (?:yo|i)|(?:yo|i) (?:y|and) [\p{L}'’-]+|(?:y|and) (?:yo|i)|(?:los|las) dos|both of us) /u,'').replace(/^(?:okay|ok|vale|bien|alright|perfecto)[,! ]+/u,'').replace(/^(?:please|por favor)[, ]+/u,'').trim();
     const judgment=notAnAct(text);
     const polite=guide&&judgment==='question'&&/^(?:can you|could you|would you|puedes|podrias|nos llevas|me llevas)\b/u.test(t)&&!/\b(?:if|maybe|later|tomorrow|quizas|manana|mas tarde|si)\b/u.test(t);
     if(judgment&&!(judgment==='speech'&&Boolean(guide))&&!polite)return null;
@@ -1756,7 +1757,8 @@ export function createEngine({ world, scenarios = [] }) {
 
   // The way out a roleplay line takes, from the shop, the inn or a rented room.
   function exitOffer(state,offered,text){
-    const where=spokenExit(text);if(!where)return null;
+    const inRoom=Boolean(activeRoom(state)?.inside),last=state.history.lastExchange;
+    const where=spokenExit(text)||headsOut(text,{inRoom})||(inRoom&&goesOnward(text)&&last&&speaksOfLeaving(text+' '+(last.player||'')+' '+(last.reply||''))?'room':null);if(!where)return null;
     const get=id=>offered.find(a=>a.available&&a.id===id);
     if(where==='street'){
       const door=get('shop:leave');if(door)return door;
@@ -2846,6 +2848,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Blunt words between adults reach the DM as suggestion, so the scene goes on instead of stopping. The journal
     // keeps what the player wrote.
     if(!resume&&action.type==='free'&&asksToFade(action.text||'')&&intimateWith(state,npcsHere(state)))action={type:'choice',choiceId:'romance:fade'};
+    if(!resume&&action.type==='free'&&action.text)action={...action,text:mendPlaces(action.text)};
     let bold=null;const unwilling=action.type==='free'&&unwillingWords(action.text||'');
     if(action.type==='free'&&state.status==='active'&&!inFight(state)){
       const said=splitPlayerInput(action.text||'');
@@ -3210,7 +3213,8 @@ export function createEngine({ world, scenarios = [] }) {
         selected=offered.find(a=>a.id==='look:meal')||offered.find(a=>a.id==='look');
         narratorCheck=null;
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'information-seeking'};
-      }else if(inquiry&&isCommitment(selected)){
+      }else if(inquiry&&isCommitment(selected)&&!(/^(?:lodging:(?:leave|return)|home:(?:leave|enter)|shop:leave)/u.test(selected.id)&&!/[?¿]/u.test(ctx.input.inCharacter))){
+        // Walking through a door of one's own costs nothing: a word that sounds like a question does not hold it shut.
         record.rejected.push({stage:'interpret',why:'inquiry does not authorize a transaction'});
         selected=null;narratorCheck=null;
         record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'information-seeking'};

@@ -441,3 +441,5 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 #game .signal-row button{font:600 13px/1.3 Arial,sans-serif;min-height:44px;padding:8px 13px;border-radius:22px}
 #game .signal-row .signal-on{border-color:#e6c98e;color:#102429;background:#d9b77b}
 .signal-row small{flex:1 1 180px;font:12px/1.4 Arial,sans-serif;color:var(--muted)}
+
+.story-gap{display:none}

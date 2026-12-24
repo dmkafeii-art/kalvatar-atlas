@@ -630,7 +630,11 @@ function renderStory(text,ooc,turn){
    const block=el('blockquote',null,'npc-dialogue dialogue-'+tone);
    if(name&&speaker?.id){block.setAttribute('data-speaker-id',speaker.id);block.append(el('span',name,'dialogue-name'))}
    block.append(el('span',part.text,'dialogue-text'));root.append(block);
-  }else root.append(document.createTextNode(part.text));
+  }else{
+// The cards bring their own margin: the blank lines around them stay in the text, folded out of sight.
+   const at=parts.indexOf(part),m=part.text.match(/^(\s*)([\s\S]*?)(\s*)$/u),gap=(s,fold)=>{if(s)root.append(fold&&s.includes('\n')?el('span',s,'story-gap'):document.createTextNode(s))};
+   gap(m[1],parts[at-1]?.kind==='dialogue');gap(m[2]);gap(m[3],parts[at+1]?.kind==='dialogue');
+  }
  }
 }
 function renderWorldOpportunities(locked){
