@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: blunt words become suggestion (`flare/solo-sensual`)
+
+- Kafeii asked that a player may write however they like in a private scene and the DM go on in suggestive, never explicit, language instead of stopping.
+- `suggestive()` in `romance.mjs` replaces each blunt clause with a first-person line of desire, keeping the pace (slow, urgent) and the rest of the message. Only the DM's copy changes; the journal keeps the original. The softened text is what recent history and recalled journal lines carry.
+- Only with private romance on, both adults confirmed, and a present person romance is possible with. Nothing is softened, and no private moment follows, when the words describe force, somebody asleep, drunk or unwilling, or anyone young.
+- The romance rule asks for sensual suggestion with the same heat and no lecturing. An explicit sentence in the aftermath is dropped. A model refusal is still not retried.
+- Server only, no client change. `server-romance-check.mjs`, EN/ES. Not tried with the live models; the word list will need additions.
+
 ## 23 Dec — Flare: fights (`flare/solo-combat`)
 
 - Third of Kafeii's three. `fight.mjs`: one exchange per turn and one roll. The foe has one to four hits left by strength; a miss wounds the player by a share of their maximum health, less with armour. **All numbers are house rules, not canon.**
