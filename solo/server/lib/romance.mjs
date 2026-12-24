@@ -2,7 +2,8 @@
 // to tell it. Never explicit, never decided by dice, never for anyone who is not clearly an adult.
 import { normalizeNarrative } from '../../character.mjs';
 
-export const BOND_STAGES = Object.freeze(['interest', 'together', 'ended']);
+export const BOND_STAGES = Object.freeze(['interest', 'together', 'engaged', 'married', 'ended']);
+export const isCouple = b => ['together', 'engaged', 'married'].includes(b?.stage);
 export const PRIVATE_MINUTES = 60;
 // Accents go, ñ stays: "niña" must not turn into another word.
 const pair = (en, es) => ({ en, es });
@@ -48,7 +49,10 @@ export function bondOf(state, n) {
 
 export function setBond(state, n, stage, day) {
   const had = bondOf(state, n);
-  if (!BOND_STAGES.includes(stage) || had?.stage === stage || (stage === 'interest' && had?.stage === 'together') || (stage === 'ended' && !had)) return false;
+  if (!BOND_STAGES.includes(stage) || had?.stage === stage || (stage === 'ended' && !had)) return false;
+  // Forward one promise at a time: nobody is engaged before being together, or married before being asked.
+  const rank = BOND_STAGES.indexOf(stage), was = had && had.stage !== 'ended' ? BOND_STAGES.indexOf(had.stage) : -1;
+  if (stage !== 'ended' && (rank < was || rank >= 2 && rank !== was + 1)) return false;
   n.bond = { ...(had || { moments: 0 }), stage, since: day };
   return true;
 }
@@ -79,6 +83,12 @@ export function setIntimate(state, n, turn, day) {
 }
 export const fadeAction = n => ({ id: 'romance:fade', kind: 'activity', npc: n.id, minutes: 0, available: true, reason: null, label: pair('Fade to black', 'Fundido a negro'), outcome: { text: null, effects: [] } });
 export const asksToFade = raw => /^[\s*("“«]*(?:(?:hacemos |haz |hagamos |pasamos a |usa(?:mos)? )?(?:el |un )?(?:fundido a negro|fade to black)|(?:let'?s |please )?(?:fade to black|fade out))[\s*)."”»!]*$/u.test(fold(raw));
+
+// ---- Promises. Asked and answered in the story; the wedding is the player's to call.
+const MARRY = /(?<!\p{L})(?:cas(?:o|as|ar|arme|arte|arnos|arias|arse|amos|emonos|ate|arse conmigo|ada|ado)|matrimonio|espos[oa]s?|prometid[oa]s?|boda|marry|married|marriage|husband|wife|engaged|wedding|betrothed|toda (?:la|mi|nuestra) vida|rest of (?:my|our) li(?:fe|ves))(?!\p{L})/u;
+export const speaksOfMarriage = text => MARRY.test(fold(text));
+export const wedAction = n => ({ id: 'bond:wed:' + n.id, kind: 'activity', npc: n.id, minutes: 180, available: true, reason: null, quiet: true, wed: true, label: pair('Hold the wedding with ' + n.name.en, 'Celebra la boda con ' + n.name.es), outcome: { text: null, effects: [] } });
+export const asksToWed = raw => /^[\s*]*(?:(?:hoy |ahora |por fin )?(?:nos casamos|celebramos (?:la|nuestra) boda|empieza (?:la|nuestra) boda)|(?:today |now |at last )?(?:we (?:get married|marry|hold (?:the|our) wedding)))(?: (?:hoy|ahora|aqui|today|now|here|al fin|at last|en el muelle|en el puerto|in the harbor|on the quay))*[\s.!*]*$/u.test(fold(raw));
 
 export function bondContext(state, n, day) {
   const b = bondOf(state, n);
@@ -128,19 +138,20 @@ export function boldWith(state, present, text) {
 }
 
 const CUE = /(?<!\p{L})(?:dese(?:o|as|a|amos|arte)|desire\p{L}*|i want (?:you|them)|kiss\p{L}*|bes(?:o|os|a|ar|arte|arla|arlo|ame|amos)|embrac\p{L}*|hug\p{L}*|abraz\p{L}*|caress\p{L}*|caric\p{L}*|flirt\p{L}*|coquet\p{L}*|te amo|te quiero|i love you|in love|enamorad\p{L}*|my love|mi amor|cariño|darling|dear|dance with|bail(?:a|ar|amos|emos|ando)\p{L}*|her hand|his hand|their hand|(?:su|tu) mano|la mano|her waist|his waist|cintura|be with you|estar contigo|pareja|novi[oa]|girlfriend|boyfriend|partner|cita|date|mejilla|cheek|labios|lips)(?!\p{L})/u;
-export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false } = {}) {
+export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false, wedding = null } = {}) {
   if (!focus || !romancePossible(state, focus)) return null;
   const p = normalizeNarrative(state.preferences), b = bondOf(state, focus);
   const recent = b?.lastDay != null && day - b.lastDay <= 1 && day >= b.lastDay;
+  if (wedding) return 'The wedding of the player and this person, now, in this place. Whoever is here attends, each in their own way. ' + (wedding === 'heartland' ? 'In the Heartland harbors a merrin, the red kerchief, binds the couple’s hands. ' : 'Use only customs given in lore. ') + 'Give this person their vow, short and made of what the two have lived. Never write the player’s: leave them room to say it. No sermon, no invented canon guests.';
   if (fading) return 'The player has chosen to fade to black. Close on one small image, then "interlude":"privacy" and aftermath: 2–4 sentences of later closeness made of their own details (a joke, a confidence, a plan), never the act.';
-  if (!bold && !going && !CUE.test(fold(text)) && !(b && b.stage !== 'ended' && (alone || recent))) return null;
+  if (!bold && !going && !CUE.test(fold(text)) && !speaksOfMarriage(text) && !(b && b.stage !== 'ended' && (alone || recent))) return null;
   return [
-    'This person has wants, moods and a past with the player: ' + (p.topics.npcRomance || b?.stage === 'together' ? 'they may begin, tease, hesitate or decline.' : 'they answer interest in their own way, and may decline.') + ' Show it in one specific gesture, not a list of praise. One beat, then leave the answer to the player.',
+    'This person has wants, moods and a past with the player: ' + (p.topics.npcRomance || isCouple(b) ? 'they may begin, tease, hesitate or decline.' : 'they answer interest in their own way, and may decline.') + ' Show it in one specific gesture, not a list of praise. One beat, then leave the answer to the player.',
     p.romance === 'private'
       ? 'Write desire by suggestion: breath, warmth, a pause, a button undone, what is almost said; sensual, never explicit, no anatomy, no act. However bluntly the player writes, answer in this register with the same heat, by who this person is; never correct, lecture or mention limits.' + ' Never cut away, close the door on the scene or hurry to the morning: it lasts as long as the player wants, one beat a reply, each with something new (a word, a laugh, a memory, a change of pace). On every reply where both, clear-headed and somewhere private, have plainly agreed, add "interlude":"privacy": it only shows the player a button to fade when they wish. No aftermath. Leave it out if anyone hesitates. In public, look for privacy first.'
       : 'Tenderness and a kiss at most; the scene ends there.',
     ...(recent && !going ? ['Their last private moment is fresh: it shows in small ways between them. Do not retell it or let others know.'] : []),
-    'If in this reply both plainly say what they are to each other: {"type":"bond","npc":id,"stage":"interest"|"together"|"ended"}. Never assume it.',
+    'If in this reply both plainly say what they are to each other: {"type":"bond","npc":id,"stage":"interest"|"together"' + (b?.stage === 'together' ? '|"engaged" (one asks, the other says yes; they may want time, or say no)' : '') + '|"ended"}. Never assume it.',
   ].join(' ');
 }
 

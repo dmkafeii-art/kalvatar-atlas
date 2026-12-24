@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: promises and presents (`flare/solo-vows`)
+
+- A bond can now go from together to engaged to married, one step at a time. Engaged needs the question and the answer in the scene; the other person may want time or say no. The wedding is the player's to call, from Relationships or by writing "we get married today", with whoever is present.
+- In Heartland harbors the DM is given the Atlas custom (the merrin binds the couple's hands, `merrin-games`); elsewhere only customs found in lore. The DM gives the other person's vow and never writes the player's.
+- A present given from the pack warms a companion or somebody with a bond by one, once a day; a stranger’s liking is not for sale. Canon people are unchanged.
+- Client v83. No migration, model, budget or canon change. `server-vows-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: the room, the body and the blade (`flare/solo-stats`)
 
 - **The room.** Renting or returning with the button still left a friend in the corridor, which is why "Fix continuity" was needed each time. Now whoever travels as a friend or partner (not for hire) goes where the player sleeps: rented rooms, registered homes, by button or in any ordinary words. "Alone" is its own button. Hired people are still invited.

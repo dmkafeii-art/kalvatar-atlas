@@ -32,7 +32,7 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, intimateWith, setIntimate, fadeAction, asksToFade } from './romance.mjs';
+import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade } from './romance.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -1164,7 +1164,7 @@ export function createEngine({ world, scenarios = [] }) {
     const answer=answersBill(raw,b,{judge:notAnAct,latest:b.turn===state.history.turns});
     return answer==='pay'?payBill(state,b):null;
   }
-  const directDealOf=(state,offered,raw)=>fightRequest(state,raw)||(inFight(state)?null:lawRequest(state,raw))||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw)||roomRequest(state,raw);
+  const directDealOf=(state,offered,raw)=>(asksToWed(raw)&&!inFight(state)?offered.find(a=>a.wed&&a.available):null)||fightRequest(state,raw)||(inFight(state)?null:lawRequest(state,raw))||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw)||roomRequest(state,raw);
   // "*alquilo un cuarto para los dos*", "¿nos das una habitación?": a room without a number of nights is tonight's.
   // The keeper names the price for whoever is staying; nothing is paid until the player says yes.
   function roomRequest(state,raw){
@@ -1330,7 +1330,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Whoever travels with the player as a friend or a partner, not for hire, goes where they sleep. Nobody has to
   // be asked at every door, and nobody is left in the corridor (owner playtest).
   const roommate=state=>npcsHere(state).filter(n=>n.status==='companion'&&n.met&&n.saveLocal&&!n.service&&!n.shopKind&&!isOff(n))
-    .sort((a,b)=>Number(bondOf(state,b)?.stage==='together')-Number(bondOf(state,a)?.stage==='together')||Number(b.id===state.history.focus)-Number(a.id===state.history.focus))[0]||null;
+    .sort((a,b)=>Number(isCouple(bondOf(state,b)))-Number(isCouple(bondOf(state,a)))||Number(b.id===state.history.focus)-Number(a.id===state.history.focus))[0]||null;
   // Exact paid-room sleep commands. OOC and quoted dialogue remain informational.
   function roomRestIntent(text){
     // "We sleep in each other's arms until morning" is still going to sleep.
@@ -1836,9 +1836,10 @@ export function createEngine({ world, scenarios = [] }) {
   function affordances(state,catalog=[]) {
     const fight=inFight(state)?fightHere(state):[],law=lawHere(state),stopped=Boolean(lawStop(state))||fight.length>0;
     // Sending your partner away is possible, never a suggestion.
-    const list=affordancesOpen(state,catalog).map(a=>a.kind==='dismiss'&&bondOf(state,state.npcs[a.npc])?.stage==='together'?{...a,quiet:true}:a);
+    const list=affordancesOpen(state,catalog).map(a=>a.kind==='dismiss'&&isCouple(bondOf(state,state.npcs[a.npc]))?{...a,quiet:true}:a);
     const close=!stopped&&intimateWith(state,npcsHere(state));
-    return [...(close?[fadeAction(close)]:[]),...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:fight.length?'fight':'law'}:a):list),...fight.map(a=>({...a,stop:true})),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
+    const betrothed=!stopped&&state.status==='active'?npcsHere(state).filter(n=>bondOf(state,n)?.stage==='engaged').map(wedAction):[];
+    return [...(close?[fadeAction(close)]:[]),...betrothed,...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:fight.length?'fight':'law'}:a):list),...fight.map(a=>({...a,stop:true})),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
   }
   function affordancesOpen(state,catalog=[]) {
     const b=openBill(state),games=activeInn(state)&&!privateScene(state)?gameChoices(world.regionOf(state.location.placeId)).map(id=>gameTable(state,id)).filter(Boolean):[];
@@ -3273,6 +3274,18 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
+    if(selected?.wed&&!restoring&&!oocOnly){
+      const n=next.npcs[selected.npc],day=clockOf(next).dayOfStory;
+      if(setBond(next,n,'married',day)){
+        applyEffects(next,npcsHere(next).filter(x=>x.met).map(x=>({type:'npc_memory',npc:x.id,text:(x.id===n.id?'Married the player':'Was at the player’s wedding with '+n.name.en)+', day '+day+'.'})),turn,scenario,notes);
+        if(!privateScene(next))addName(next,1,{en:'Married '+n.name.en,es:'Se casó con '+n.name.es},turn,day);
+      }
+    }
+    // A present warms a friend, once a day. A stranger's liking is not for sale.
+    if(selected?.kind==='give'&&selected.npc&&!restoring&&!oocOnly){
+      const n=next.npcs[selected.npc],day=clockOf(next).dayOfStory;
+      if(n?.saveLocal&&(n.status==='companion'||bondOf(next,n))&&n.softDay!==day)applyEffects(next,[{type:'relationship',npc:n.id,affection:1,soft:true}],turn,scenario,notes);
+    }
     let fightEnd=null;
     if(!restoring&&!oocOnly&&branch?.fight){
       const day=clockOf(next).dayOfStory,region=world.regionOf(next.location.placeId),foe=selected?.foe?structuredClone(selected.foe):null;
@@ -3448,8 +3461,8 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
     if(!restoring&&!oocOnly&&!direction){
-      const near=(selected?.id==='romance:fade'?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
-      const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next),{bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going:Boolean(intimateWith(state,npcsHere(state)))});
+      const near=(selected?.id==='romance:fade'||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
+      const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next),{bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going:Boolean(intimateWith(state,npcsHere(state))),wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=rule;
       const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
       if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;
@@ -3710,7 +3723,7 @@ export function createEngine({ world, scenarios = [] }) {
     const bondAsked=nv.value.proposals.filter(p=>p.type==='bond');
     if(bondAsked.length){
       const b=bondAsked[0],n=next.npcs[b.npc],said=action.type==='free'&&ctx.input.inCharacter.trim()&&!restoring&&!oocOnly&&!direction&&!check&&!misvoiced;
-      if(!(bondAsked.length===1&&said&&n&&npcsHere(next).some(x=>x.id===n.id)&&(nv.value.speech||[]).some(q=>q.npc===n.id)&&romancePossible(next,n)&&setBond(next,n,b.stage,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'bond needs both people to say it in the scene'});
+      if(!(bondAsked.length===1&&said&&n&&npcsHere(next).some(x=>x.id===n.id)&&(nv.value.speech||[]).some(q=>q.npc===n.id)&&romancePossible(next,n)&&b.stage!=='married'&&(b.stage!=='engaged'||speaksOfMarriage([ctx.input.inCharacter,state.history.lastExchange?.reply,nv.value.narration].join(' . ')))&&setBond(next,n,b.stage,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'bond needs both people to say it in the scene'});
     }
     const fading=selected?.id==='romance:fade'&&!restoring;
     if(fading)nv.value.interlude='privacy';
