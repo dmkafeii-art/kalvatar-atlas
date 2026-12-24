@@ -32,7 +32,7 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade } from './romance.mjs';
+import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake } from './romance.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -2843,7 +2843,7 @@ export function createEngine({ world, scenarios = [] }) {
     let bold=null;const unwilling=action.type==='free'&&unwillingWords(action.text||'');
     if(action.type==='free'&&state.status==='active'&&!inFight(state)){
       const said=splitPlayerInput(action.text||'');
-      const who=said.oocOnly?null:boldWith(state,npcsHere(state).filter(n=>n.met),action.text),soft=who?suggestive(action.text,state.language):null;
+      const who=said.oocOnly?null:boldWith(state,npcsHere(state).filter(n=>n.met),action.text),soft=who?suggestive(action.text,state.language,state.history.turns):null;
       if(soft){action={...action,text:soft};bold=who.id;state.history.focus=who.id;}
     }
     // "(we leave the inn for a walk)": a private note that plainly leaves is the act itself. Telling the player to
@@ -3703,7 +3703,7 @@ export function createEngine({ world, scenarios = [] }) {
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
     const tieRequests=nv.value.proposals.filter(p=>p.type==='npc_tie');
-    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='bond'&&p.type!=='crime'&&p.type!=='renown'&&p.type!=='fight'&&!(p.type==='time'&&spent)&&!(p.type==='harm'&&(branch?.fight||inFight(state))));
+    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='bond'&&p.type!=='keepsake'&&p.type!=='crime'&&p.type!=='renown'&&p.type!=='fight'&&!(p.type==='time'&&spent)&&!(p.type==='harm'&&(branch?.fight||inFight(state))));
     const invitedContact=selected?.kind==='recruit'&&personalCompanion(next,next.npcs[selected.npc]);
     if(!restoring&&!oocOnly&&!direction&&invitedContact&&next.npcs[selected.npc].status==='present'){
       const accepted=joinRequests.length===1&&joinRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&checkEffect(next,{type:'recruit',npc:selected.npc},scenario);
@@ -3724,6 +3724,11 @@ export function createEngine({ world, scenarios = [] }) {
     if(bondAsked.length){
       const b=bondAsked[0],n=next.npcs[b.npc],said=action.type==='free'&&ctx.input.inCharacter.trim()&&!restoring&&!oocOnly&&!direction&&!check&&!misvoiced;
       if(!(bondAsked.length===1&&said&&n&&npcsHere(next).some(x=>x.id===n.id)&&(nv.value.speech||[]).some(q=>q.npc===n.id)&&romancePossible(next,n)&&b.stage!=='married'&&(b.stage!=='engaged'||speaksOfMarriage([ctx.input.inCharacter,state.history.lastExchange?.reply,nv.value.narration].join(' . ')))&&setBond(next,n,b.stage,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'bond needs both people to say it in the scene'});
+    }
+    // Something that is only theirs: kept when the person it belongs to is here and answered in this scene.
+    for(const [i,k] of nv.value.proposals.filter(p=>p.type==='keepsake').entries()){
+      const n=next.npcs[k.npc],heard=narrateCtx.romanceRule&&!restoring&&!oocOnly&&!direction&&!check&&!misvoiced&&!unwilling;
+      if(!(i===0&&heard&&n&&npcsHere(next).some(x=>x.id===n.id)&&((nv.value.speech||[]).some(q=>q.npc===n.id)||nv.value.speaker===n.id||selected?.npc===n.id)&&addKeepsake(next,n,k.text,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'keepsake needs a present bond and one new, private line'});
     }
     const fading=selected?.id==='romance:fade'&&!restoring;
     if(fading)nv.value.interlude='privacy';

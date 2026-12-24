@@ -80,6 +80,7 @@ node solo/server/tools/eval-narrators.mjs      # mock baseline, offline
 | `server-pack-check` | places on the body, one or two hands, healing only when hurt, offers before sales, gifts remembered, healers, richer sentences left to the story, forged equipment refused (EN/ES) |
 | `server-shopping-voice-check` | purchases as people say them in either language, notes that hold one back, never above the named figure, real goods in every refusal, the DM never speaking as a program |
 | `server-clothing-check` | clothes, dresses, suits and boots by quality, prices in Anchors and halves, quotes, wearing them, smaller ports |
+| `server-closeness-check` | a long private scene that varies, keepsakes kept and echoed, refusals, couples in ordinary life (EN/ES) |
 | `server-staging-check` | the staging config and all its refusals; a fresh database with paid calls off and no invites; admin commands validated |
 
 The same checks, dry-run builds of the development and staging configs, and Nova's Chromium smoke test against a local Worker and D1 run in GitHub Actions.

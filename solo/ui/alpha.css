@@ -429,3 +429,9 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 .relationship-bond{display:block;color:#e1a7bc;font-style:italic}
 .fight-bar{margin:.25rem 0 .75rem;padding:.55rem .8rem;border:1px solid #a8574c88;border-radius:8px;color:#f0c9c0}
 .fight-bar[hidden]{display:none}
+
+/* What a couple keeps between them. */
+.relationship-keepsakes{margin:.6rem 0;padding:10px 12px;border-inline-start:3px solid #c98a8a;background:#1f2a2c;border-radius:0 8px 8px 0}
+.relationship-keepsakes strong{font:600 13px/1.4 Arial,sans-serif;color:#e8b9b0}
+.relationship-keepsakes p{margin:6px 0 0;font:italic 15px/1.5 var(--font);overflow-wrap:anywhere}
+.relationship-keepsakes small{display:block;font:12px/1.4 Arial,sans-serif}

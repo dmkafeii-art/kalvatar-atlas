@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: closeness that does not repeat itself (`flare/solo-closeness`)
+
+- Kafeii asked for better intimacy. Every blunt sentence reached the DM as one of three fixed lines, so a long scene repeated itself. `suggestive()` now keeps what was wanted (undress, kiss, be together, give in), its order and its pace, with three wordings each that change by turn. Still never explicit.
+- Each reply of a private scene is asked for one different small turn (they take the lead, a laugh, a confidence, the rain), by person and turn, no dice.
+- **Keepsakes:** a nickname, a joke, a confidence or a habit born between the two is kept in `npc.keepsakes` (eight at most, the first always stays) through a `keepsake` proposal, echoed later and shown in Relationships as "Only yours". It needs a bond, the person present and answering. Explicit, unwilling or young wording is refused.
+- A couple shows it once in passing about every fourth ordinary turn. Friends do not.
+- Client v84. The gates are unchanged: adults, willing, present, not family, no dice. No migration, model, budget or canon change; the field is optional. `server-closeness-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: low scores show too (`flare/solo-manner`)
 
 - Kafeii likes scores to show in how a character does things: low finesse is clumsy in every movement. Low scores only showed from -2, which a character without an advanced sheet can never have. They now show from -1, and good ones from +2.

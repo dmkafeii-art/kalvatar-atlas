@@ -1,6 +1,6 @@
 import { validateFight } from './fight.mjs';
 import { validateLaw } from './crime.mjs';
-import { validateBond } from './romance.mjs';
+import { validateBond, validateKeepsakes } from './romance.mjs';
 import { validateBill } from './receipts.mjs';
 import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
@@ -168,7 +168,7 @@ export function validateState(state, world) {
     if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
     if(n.offDuty!=null&&(typeof n.offDuty!=='object'||!isInt(n.offDuty.until,0,LIMITS.elapsedMinutes+4320)||!isText(n.offDuty.placeId,120)))fail('npc off duty');
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
-    validateBond(n,fail);
+    validateBond(n,fail);validateKeepsakes(n,fail);
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateDeals(state,world,LIMITS,fail);

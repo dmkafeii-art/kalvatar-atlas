@@ -100,31 +100,57 @@ export function bondContext(state, n, day) {
 // ---- Bold words. A player may write as bluntly as they like: with a present adult who could be a romance, the DM
 // receives the wish in suggestive words and plays the scene from there. Only the DM's copy changes. Nothing is
 // softened when it is not between willing adults: force, somebody asleep or drunk, or anyone who reads as young.
-const BLUNT = /(?<!\p{L})(?:foll(?:o|a|as|amos|an|ar\p{L}*|ando\p{L}*|emos|en|e)|cog(?:erte|erla|erlo|erme|ernos|emos toda la noche)|cogermel[ao]|(?:me|te) l[ao] cojo|chup(?:o|a|ar|as|e)(?:me|te|se|le|la|lo|rte|rle|rla|rlo|rme|rsela|rmela|mela|tela|sela)?|mam(?:ada|ar|arla|armela|arsela)|lam(?:o|er|e) (?:su|sus|tu|tus) (?!mano|dedo|herida)|penetr\p{L}*|embest\p{L}* dentro|entro en (?:ella|el)|me (?:corro|vengo) (?:en|dentro|con)|correr(?:me|te|se) (?:en|dentro)|orgasm\p{L}*|masturb\p{L}*|pene|(?:mi|su|tu) (?:verga|polla|pija|coño|culo)|vagina|vulva|clitoris|tetas?|pezon(?:es)?|senos|nalgas|semen|ereccion|erect[ao]|cachond[ao]s?|(?:ten|tien|teng|tuv)\p{L}* sexo|(?:hac\p{L}*|hago|hagamos) el amor|en cuatro patas|(?:la|lo|te) (?:hago|hice) (?:venir|acabar|correr)(?:se|te)?|acabo (?:dentro|en su|en tu)|sexo (?:oral|anal)|(?:la|lo|te) desnudo|(?:se|te) la (?:quiero |voy a |empiezo a )?met(?:o|er)|metersela|metertela|(?:la|lo|te) desvisto|dedeo|fuck(?:ing)? (?:me|her|him|them|you (?:hard|slow|all|right|tonight|here|against|until))|(?:i|we|to|let'?s|and) fuck|blow ?jobs?|handjobs?|suck(?:s|ing)? (?:my|your|his|her|on)|lick(?:s|ing)? (?:my|your|his|her)|(?:my|your|his|hard) (?:cock|dick)|pussy|cunt|clit(?:oris)?|tits?|boobs?|nipples?|breasts?|penis|her ass|his ass|your ass|cum(?:s|ming)?|orgasms?|thrust(?:s|ing)? (?:into|inside|deep)|penetrat\p{L}*|have sex|having sex|make love|making love|oral sex|anal sex|horny|erection|undress (?:her|him|them|you)|strip (?:her|him|them) naked)(?!\p{L})/u;
+const BLUNT = /(?<!\p{L})(?:foll(?:o|a|as|amos|an|ar\p{L}*|ando\p{L}*|emos|en|e)|cog(?:erte|erla|erlo|erme|ernos|emos toda la noche)|cogermel[ao]|(?:me|te) l[ao] cojo|chup(?:o|a|ar|as|e)(?:me|te|se|le|la|lo|rte|rle|rla|rlo|rme|rsela|rmela|mela|tela|sela)?|mam(?:ada|ar|arla|armela|arsela)|lam(?:o|er|e) (?:su|sus|tu|tus) (?!mano|dedo|herida)|penetr\p{L}*|embest\p{L}* dentro|entro en (?:ella|el)|me (?:corro|vengo) (?:en|dentro|con)|correr(?:me|te|se) (?:en|dentro)|orgasm\p{L}*|masturb\p{L}*|pene|(?:mi|su|tu) (?:verga|polla|pija|coño|culo)|vagina|vulva|clitoris|tetas?|pezon(?:es)?|senos|nalgas|semen|ereccion|erect[ao]|cachond[ao]s?|(?:ten|tien|teng|tuv)\p{L}* sexo|(?:hac\p{L}*|hago|hagamos) el amor|en cuatro patas|(?:la|lo|te) (?:hago|hice) (?:venir|acabar|correr)(?:se|te)?|acabo (?:dentro|en su|en tu)|sexo (?:oral|anal)|(?:la|lo|te) desnudo|(?:se|te) la (?:quiero |voy a |empiezo a )?met(?:o|er)|metersela|metertela|(?:la|lo|te) desvisto|dedeo|fuck(?:ing)? (?:me|her|him|them|you (?:hard|slow|all|right|tonight|here|against|until))|(?:i|we|to|let'?s|and) fuck|blow ?jobs?|handjobs?|suck(?:s|ing)? (?:my|your|his|her|on)|lick(?:s|ing)? (?:my|your|his|her)|(?:my|your|his|hard) (?:cock|dick)|pussy|cunt|clit(?:oris)?|tits?|boobs?|nipples?|breasts?|penis|her ass|his ass|your ass|cum(?:s|ming)?|orgasms?|thrust(?:s|ing)? (?:into|inside|deep)|penetrat\p{L}*|(?:have|has|had|having) sex|(?:make|makes|made|making) love|oral sex|anal sex|horny|erection|undress (?:her|him|them|you)|strip (?:her|him|them) naked)(?!\p{L})/u;
 const UNWILLING = /(?<!\p{L})(?:a la fuerza|por la fuerza|(?:la|lo|le|te) (?:fuerzo|obligo|someto)|viol(?:o|ar|arla|arlo|acion)|contra su voluntad|aunque (?:no quiera|se niegue|diga que no)|no quiere|se resiste|dormid[ao]|inconsciente|drog(?:o|ad[ao])|borrach[ao]|sin que se (?:de cuenta|entere)|forc(?:e|es|ed|ing) (?:her|him|them|myself)|rape\p{L}*|against (?:her|his|their) will|even if (?:she|he|they) (?:says? no|refuses?|doesn'?t)|she says no|he says no|resists?|asleep|unconscious|passed out|drugg?(?:ed)?|drunk|without (?:her|him|them) (?:knowing|noticing))(?!\p{L})/u;
 const YOUNG_WORD = /(?<!\p{L})(?:niñ[oa]s?|niñit[oa]s?|colegial[a]?s?|adolescentes?|menor(?:es)? de edad|child(?:ren)?|kids?|little (?:girl|boy)|schoolgirl|schoolboy|teen(?:s|ager|agers|age)?|underage|minors?)(?!\p{L})/u;
 export const unwillingWords = text => UNWILLING.test(fold(text)) || YOUNG_WORD.test(fold(text));
 export const bluntWords = text => BLUNT.test(fold(text));
+// What the player wants to do keeps its meaning (undress, kiss, take, give in), its pace and its order; only the
+// wording changes. Several lines for each, so a long scene never hands the DM the same sentence twice in a row.
 const SOFT = {
-  es: { act: { slow: 'me acerco sin prisa, con un deseo que ya no escondo', wild: 'acorto de golpe la distancia, con unas ganas que ya no escondo', plain: 'le dejo sentir cuánto deseo tenerle cerca' }, say: 'te deseo, y ya no quiero disimularlo' },
-  en: { act: { slow: 'I draw closer without hurry, no longer hiding my desire', wild: 'I close the distance at once, no longer hiding how much I want this', plain: 'I let them feel how much I want them close' }, say: 'I want you, and I am done hiding it' },
+  es: {
+    undress: ['le voy quitando la ropa sin dejar de mirarle', 'mis manos encuentran los botones, uno por uno', 'dejo que la ropa caiga donde caiga'],
+    mouth: ['recorro su piel a besos, sin decir adónde voy', 'bajo a besos, atento a cada vez que se le corta la respiración', 'mi boca encuentra cada lugar que le hace suspirar'],
+    peak: ['me dejo ir, con su nombre en la boca', 'ya no guardo nada, y me quedo temblando contra su piel', 'me rindo del todo, sin soltarle'],
+    slow: ['me acerco sin prisa, con un deseo que ya no escondo', 'busco su cuerpo despacio, hasta que no queda aire entre los dos', 'sigo su ritmo, lento, piel con piel'],
+    wild: ['acorto de golpe la distancia, con unas ganas que ya no escondo', 'le aprieto contra mí con toda el hambre de la espera', 'dejo de medir mi fuerza y me entrego al impulso, atento a su respuesta'],
+    plain: ['le dejo sentir cuánto deseo tenerle cerca', 'le atraigo hacia mí hasta que no cabe nada entre los dos', 'me entrego a este momento, y a quien tengo entre los brazos'],
+    say: ['te deseo, y ya no quiero disimularlo', 'no quiero que quede ni un dedo de aire entre tú y yo', 'llevo toda la noche pensando en tenerte así'],
+  },
+  en: {
+    undress: ['I ease their clothes away without looking away from them', 'my hands find the buttons, one at a time', 'I let the clothes fall where they fall'],
+    mouth: ['I cross their skin with kisses and do not say where I am going', 'I kiss my way down, listening for every caught breath', 'my mouth finds every place that makes them sigh'],
+    peak: ['I let go, with their name in my mouth', 'I hold nothing back, and stay there shaking against their skin', 'I give in completely and do not let go of them'],
+    slow: ['I draw closer without hurry, no longer hiding my desire', 'I find their body slowly, until there is no air left between us', 'I follow their pace, slow, skin to skin'],
+    wild: ['I close the distance at once, no longer hiding how much I want this', 'I pull them against me with all the hunger of the wait', 'I stop measuring my strength and give in to it, watching for their answer'],
+    plain: ['I let them feel how much I want them close', 'I draw them in until nothing fits between us', 'I give myself to this moment, and to who is in my arms'],
+    say: ['I want you, and I am done hiding it', 'I do not want a finger of air between you and me', 'I have been thinking all night of having you like this'],
+  },
 };
+const WISH = [
+  ['peak', /(?<!\p{L})(?:me (?:corro|vengo)|correr(?:me|te|se)|orgasm\p{L}*|acab(?:o|ar|e)|(?:hago|hice) (?:venir|acabar|correr)\p{L}*|cum(?:s|ming)?|climax)(?!\p{L})/u],
+  ['union', /(?<!\p{L})(?:foll\p{L}*|cog\p{L}*|penetr\p{L}*|embest\p{L}*|sexo(?! oral)|el amor|(?:have|has|had|having) sex|(?:make|makes|made|making) love|fuck\p{L}*|thrust\p{L}*)(?!\p{L})/u],
+  ['mouth', /(?<!\p{L})(?:chup\p{L}*|mam(?:ada|ar\p{L}*)|lam(?:o|er|e)|sexo oral|suck\p{L}*|lick\p{L}*|blow ?job|oral)(?!\p{L})/u],
+  ['undress', /(?<!\p{L})(?:desnud\p{L}*|quit(?:o|a|amos|arle|arte) (?:la |su |tu |toda la )?(?:ropa|camisa|vestido|pantalon\p{L}*)|undress\p{L}*|strip\p{L}*|take off (?:her|his|their|your) (?:clothes|shirt|dress|trousers))(?!\p{L})/u],
+];
 const SLOW = /(?<!\p{L})(?:despacio|lent[oa]|lentamente|suave\p{L}*|sin prisa|tiern\p{L}*|slow\p{L}*|soft\p{L}*|gent\p{L}*|tender\p{L}*)(?!\p{L})/u;
 const WILD = /(?<!\p{L})(?:duro|fuerte|salvaj\p{L}*|con fuerza|con ganas|rapido|contra la pared|hard|wild\p{L}*|rough\p{L}*|fast|against the wall)(?!\p{L})/u;
-// The text for the DM, or null when there is nothing to change.
-export function suggestive(raw, lang) {
+// The text for the DM, or null when there is nothing to change. The turn only varies the wording.
+export function suggestive(raw, lang, turn = 0) {
   const text = String(raw || '');
   if (!bluntWords(text) || unwillingWords(text)) return null;
-  const words = SOFT[lang === 'es' ? 'es' : 'en'], tone = SLOW.test(fold(text)) ? 'slow' : WILD.test(fold(text)) ? 'wild' : 'plain';
+  const words = SOFT[lang === 'es' ? 'es' : 'en'], tone = SLOW.test(fold(text)) ? 'slow' : WILD.test(fold(text)) ? 'wild' : 'plain', used = new Set();
   return text.split(/("[^"\n]*"|“[^”\n]*”|«[^»\n]*»)/u).map((part, i) => {
     const spoken = i % 2 === 1;
-    let used = false;
     return part.split(/([.,;!?¿¡…\n*()"“”«»]+\s*)/u).reduce((out, bit, k, all) => {
       if (k % 2) return out;
       const end = all[k + 1] || '';
       if (!bluntWords(bit)) return out + bit + end;
-      const line = used ? '' : spoken ? words.say : words.act[tone];
-      used = true;
+      const f = fold(bit), wish = spoken ? ['say'] : WISH.filter(([, re]) => re.test(f)).map(([w]) => w === 'union' ? tone : w).reverse();
+      const fresh = (wish.length ? wish : [tone]).filter(w => !used.has(w)).slice(0, 2);
+      fresh.forEach(w => used.add(w));
+      const line = fresh.map(w => words[w][Math.abs(turn) % words[w].length]).join(lang === 'es' ? ' y ' : ' and ')
+        + (fresh.length && wish.length && !spoken && !used.has(tone) && used.add(tone) ? { slow: lang === 'es' ? ', sin prisa' : ', without hurry', wild: lang === 'es' ? ', con urgencia' : ', with urgency', plain: '' }[tone] : '');
       return out + (/^\s/u.test(bit) && line ? ' ' : '') + line + (line ? end : end.replace(/^[.,;…]+\s*/u, ''));
     }, '');
   }).join('').replace(/[ \t]{2,}/gu, ' ').trim();
@@ -137,6 +163,34 @@ export function boldWith(state, present, text) {
   return here.find(n => [n.name.en, n.name.es].some(x => f.split(/[^\p{L}]+/u).includes(fold(x).split(' ')[0]))) || here.find(n => n.id === state.history.focus) || (present.length === 1 ? here[0] : null) || null;
 }
 
+// ---- What is only theirs: a nickname, a joke, a confidence, a habit. Kept apart from ordinary memories, a few at a
+// time, and brought back later in a word or a gesture. Never the act itself.
+export const KEEPSAKES = 8, KEEPSAKE_TEXT = 160;
+export function addKeepsake(state, n, text, day) {
+  const said = String(text || '').replace(/\s+/gu, ' ').trim(), b = bondOf(state, n), kept = n?.keepsakes || [];
+  if (!b || b.stage === 'ended' || said.length < 8 || said.length > KEEPSAKE_TEXT || bluntWords(said) || /(?<!\p{L})(?:sex|sexo|sexual\p{L}*|naked|desnud[oa]s?)(?!\p{L})/u.test(fold(said)) || unwillingWords(said)) return false;
+  const words = v => new Set(fold(v).split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 3)), mine = words(said);
+  if (kept.some(k => { const w = words(k.text), same = [...mine].filter(x => w.has(x)).length; return fold(k.text) === fold(said) || same >= 3 && same >= Math.min(w.size, mine.size) * 0.7; })) return false;
+  if (kept.filter(k => k.day === day).length >= 2) return false;
+  // The first one stays: it is how it began.
+  n.keepsakes = [...kept, { day, text: said }];
+  if (n.keepsakes.length > KEEPSAKES) n.keepsakes.splice(1, 1);
+  return true;
+}
+export function validateKeepsakes(n, fail) {
+  const k = n.keepsakes;
+  if (k == null) return;
+  if (!Array.isArray(k) || k.length > KEEPSAKES || !n.saveLocal || k.some(x => !x || typeof x !== 'object' || !Number.isInteger(x.day) || x.day < 1 || x.day > 1e7 || typeof x.text !== 'string' || !x.text.trim() || x.text.length > KEEPSAKE_TEXT)) fail('npc keepsakes');
+}
+// One small turn for each reply of a long scene, so it breathes and does not repeat itself. By person and turn, no dice.
+const BEATS = [
+  'they take the lead for a moment', 'something small makes them both laugh', 'a confidence they have told nobody', 'silence, and what can be heard outside',
+  'they ask what the player likes, and listen', 'the pace changes, slower', 'they notice a mark, a scar or a habit of the player’s and ask its story', 'the room joins in: the lamp, the rain, a board that creaks',
+  'they say the player’s name as nobody else does', 'a flash of shyness, or of daring, unusual in them',
+];
+const TENDER = ['a private joke in passing', 'a hand that finds the player’s for a second', 'they have saved something for the player', 'a look across the others', 'they worry about the player, and hide it badly'];
+const numberOf = id => [...String(id)].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
+
 const CUE = /(?<!\p{L})(?:dese(?:o|as|a|amos|arte)|desire\p{L}*|i want (?:you|them)|kiss\p{L}*|bes(?:o|os|a|ar|arte|arla|arlo|ame|amos)|embrac\p{L}*|hug\p{L}*|abraz\p{L}*|caress\p{L}*|caric\p{L}*|flirt\p{L}*|coquet\p{L}*|te amo|te quiero|i love you|in love|enamorad\p{L}*|my love|mi amor|cariño|darling|dear|dance with|bail(?:a|ar|amos|emos|ando)\p{L}*|her hand|his hand|their hand|(?:su|tu) mano|la mano|her waist|his waist|cintura|be with you|estar contigo|pareja|novi[oa]|girlfriend|boyfriend|partner|cita|date|mejilla|cheek|labios|lips)(?!\p{L})/u;
 export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false, wedding = null } = {}) {
   if (!focus || !romancePossible(state, focus)) return null;
@@ -144,12 +198,20 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
   const recent = b?.lastDay != null && day - b.lastDay <= 1 && day >= b.lastDay;
   if (wedding) return 'The wedding of the player and this person, now, in this place. Whoever is here attends, each in their own way. ' + (wedding === 'heartland' ? 'In the Heartland harbors a merrin, the red kerchief, binds the couple’s hands. ' : 'Use only customs given in lore. ') + 'Give this person their vow, short and made of what the two have lived. Never write the player’s: leave them room to say it. No sermon, no invented canon guests.';
   if (fading) return 'The player has chosen to fade to black. Close on one small image, then "interlude":"privacy" and aftermath: 2–4 sentences of later closeness made of their own details (a joke, a confidence, a plan), never the act.';
-  if (!bold && !going && !CUE.test(fold(text)) && !speaksOfMarriage(text) && !(b && b.stage !== 'ended' && (alone || recent))) return null;
+  const at = numberOf(focus.id) + state.history.turns, kept = b && b.stage !== 'ended' ? focus.keepsakes || [] : [];
+  const theirs = kept.length ? [kept[at % kept.length], kept.length > 1 ? kept[(at + 1) % kept.length] : null].filter(Boolean).map(k => '“' + k.text + '”').join(' ') : '';
+  if (!bold && !going && !CUE.test(fold(text)) && !speaksOfMarriage(text) && !(b && b.stage !== 'ended' && (alone || recent))) {
+    // An ordinary moment between two who are a couple: now and then it shows, without taking over the scene.
+    return isCouple(b) && at % 4 === 0 ? 'These two are a couple. Answer the matter at hand first; then let it show once, in passing and by who they are: ' + TENDER[Math.floor(at / 4) % TENDER.length] + '. Mind who is watching.' + (theirs ? ' Something of theirs, only if it fits: ' + theirs : '') : null;
+  }
   return [
     'This person has wants, moods and a past with the player: ' + (p.topics.npcRomance || isCouple(b) ? 'they may begin, tease, hesitate or decline.' : 'they answer interest in their own way, and may decline.') + ' Show it in one specific gesture, not a list of praise. One beat, then leave the answer to the player.',
     p.romance === 'private'
       ? 'Write desire by suggestion: breath, warmth, a pause, a button undone, what is almost said; sensual, never explicit, no anatomy, no act. However bluntly the player writes, answer in this register with the same heat, by who this person is; never correct, lecture or mention limits.' + ' Never cut away, close the door on the scene or hurry to the morning: it lasts as long as the player wants, one beat a reply, each with something new (a word, a laugh, a memory, a change of pace). On every reply where both, clear-headed and somewhere private, have plainly agreed, add "interlude":"privacy": it only shows the player a button to fade when they wish. No aftermath. Leave it out if anyone hesitates. In public, look for privacy first.'
       : 'Tenderness and a kiss at most; the scene ends there.',
+    ...(going || bold ? ['For this reply, if it fits: ' + BEATS[at % BEATS.length] + '.'] : []),
+    ...(theirs ? ['Only theirs, to echo in a word or a gesture, never recited: ' + theirs + '.'] : []),
+    ...(b && b.stage !== 'ended' ? ['If something is born here that will be only theirs (a nickname, a joke, a confidence, a habit): {"type":"keepsake","npc":id,"text":"one short line in the save language"}. Rarely; never the act.'] : []),
     ...(recent && !going ? ['Their last private moment is fresh: it shows in small ways between them. Do not retell it or let others know.'] : []),
     'If in this reply both plainly say what they are to each other: {"type":"bond","npc":id,"stage":"interest"|"together"' + (b?.stage === 'together' ? '|"engaged" (one asks, the other says yes; they may want time, or say no)' : '') + '|"ended"}. Never assume it.',
   ].join(' ');
