@@ -12,6 +12,7 @@ import { spokenExit } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
 import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
+import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTick, stopText, readTheft, theftAction, readLaw, readsOffence, lawRule, lawContext, lawView } from './crime.mjs';
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
 import { takesTime } from './scene-time.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
@@ -1161,7 +1162,7 @@ export function createEngine({ world, scenarios = [] }) {
     const answer=answersBill(raw,b,{judge:notAnAct,latest:b.turn===state.history.turns});
     return answer==='pay'?payBill(state,b):null;
   }
-  const directDealOf=(state,offered,raw)=>billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
+  const directDealOf=(state,offered,raw)=>lawRequest(state,raw)||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
   function isLocalDeal(state,action,catalog=[]){
     if(state.status!=='active'||state.pendingCheck)return false;
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
@@ -1667,7 +1668,8 @@ export function createEngine({ world, scenarios = [] }) {
     const known=npcsHere(state).filter(n=>n.met||n.status==='companion');
     const n=known.find(n=>n.id===state.history.focus)||(known.length===1?known[0]:null);
     if(!n)return;
-    const t=n.relationship.trust;
+    // Whoever travels with you judges for themselves; the rest have heard what the town says.
+    const fame=n.status==='companion'?0:nameHere(state,undefined,clockOf(state).dayOfStory),t=n.relationship.trust+(fame<=-4?-2:fame>=3?1:0);
     const approaches=[
       {skill:'persuasion',dc:t>=2?10:t<0?16:13,
        en:'Persuade '+n.name.en+' to offer a useful lead',es:'Intenta persuadir a '+n.name.es+' para que te dé una pista útil',
@@ -1702,7 +1704,8 @@ export function createEngine({ world, scenarios = [] }) {
   // Reserve two approaches whenever a present, known interlocutor exists,
   // without replacing quest beats, ordinary talk or the opportunity to leave.
   function suggestedActions(open,preferred=[],focus=null,lead=null){
-    const ordinary=open.filter(a=>a.kind!=='social'&&!PACK_KINDS.includes(a.kind));
+    if(open.some(a=>a.stop))return open.filter(a=>a.stop).slice(0,5);
+    const ordinary=open.filter(a=>a.kind!=='social'&&!PACK_KINDS.includes(a.kind)&&(!a.law||a.id==='law:pay'));
     const social=open.filter(a=>a.kind==='social');
     const reserved=social.length?2:0, out=[];
     const add=(a,cap)=>{if(a&&out.length<cap&&!out.some(x=>x.id===a.id))out.push(a)};
@@ -1771,7 +1774,27 @@ export function createEngine({ world, scenarios = [] }) {
     const text={en:'You do not carry enough to cover that bet. No coin changed hands.',es:'No llevas suficiente para cubrir esa apuesta. No ha cambiado de manos ninguna moneda.'};
     return {id:'look:game',kind:'look',minutes:0,label:{en:'Ask about the game',es:'Pregunta por la partida'},outcome:{text,effects:[]}};
   }
+  // What the law offers whoever it stops, and a fine paid of one's own accord.
+  const lawHere=state=>state.status!=='active'||!state.law?[]:lawActions(state,{region:world.regionOf(state.location.placeId),preview:c=>previewCheck(state,c),dcs:DIFFICULTIES,coins:dealMoney,priv:privateScene(state),
+    routes:world.routesFrom(state.location.placeId).slice(0,1).map(r=>({id:r.to,name:world.entry(r.to).title}))}).map(a=>a.check&&previewCheck(state,a.check).probability===0?{...a,available:false,reason:'impossible_check'}:a);
+  function lawRequest(state,raw){
+    if(state.status!=='active')return null;
+    const answer=readLaw(raw,state,notAnAct);
+    if(answer)return lawHere(state).find(a=>a.id===answer&&a.available)||null;
+    if(lawStop(state)||privateScene(state)&&!npcsHere(state).length)return null;
+    const read=readTheft(raw,notAnAct);if(!read)return null;
+    const owner=folded(read.owner),npc=npcsHere(state).find(n=>[n.name.en,n.name.es].some(x=>{const f=folded(x);return owner.includes(f)||owner.split(/[^\p{L}]+/u).includes(f.split(' ')[0]);})||n.role&&[n.role.en,n.role.es].some(x=>folded(x).length>3&&owner.includes(folded(x))))||null;
+    const a=theftAction(state,read,{coins:dealMoney,goods:world.marketAt(state.location.placeId),region:world.regionOf(state.location.placeId),npc,bold:(state.law?.records||[]).filter(r=>r.placeId===state.location.placeId&&!r.seen).length});
+    return previewCheck(state,a.check).probability===0?null:a;
+  }
+  // Nobody walks off, sleeps or goes to work with the watch holding their arm.
+  const HELD=new Set(['move','travel','rest','work','lodging','shop','approach','contact','recruit','buy']);
   function affordances(state,catalog=[]) {
+    const law=lawHere(state),stopped=Boolean(lawStop(state));
+    const list=affordancesOpen(state,catalog);
+    return [...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:'law'}:a):list),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
+  }
+  function affordancesOpen(state,catalog=[]) {
     const b=openBill(state),games=activeInn(state)&&!privateScene(state)?gameChoices(world.regionOf(state.location.placeId)).map(id=>gameTable(state,id)).filter(Boolean):[];
     return [...affordancesHere(state,catalog),...games,...(b?[payBill(state,b)]:[])];
   }
@@ -2080,6 +2103,13 @@ export function createEngine({ world, scenarios = [] }) {
     }
   }
 
+  // Whoever saw it remembers, and whoever it was done to remembers it better.
+  function witnessed(before,next,crime,victim,turn,scenario,notes){
+    for(const n of npcsHere(before).filter(n=>n.met&&next.npcs[n.id])){
+      const hurt=n.id===victim;
+      applyEffects(next,[{type:'npc_memory',npc:n.id,text:(hurt?'The player did this to them: ':'Saw the player commit: ')+CRIMES[crime][2].en.split(':')[0]+'.'},...(hurt?[{type:'relationship',npc:n.id,trust:-3,respect:-1}]:n.status==='companion'?[]:[{type:'relationship',npc:n.id,trust:-1}])],turn,scenario,notes);
+    }
+  }
   // Narrator proposals that may touch soft state, with tighter bounds than trusted effects.
   function softEffects(state, proposals, ctx, check, rejected) {
     const counts = {}, out = [];
@@ -2206,6 +2236,7 @@ export function createEngine({ world, scenarios = [] }) {
       lore,
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
       summary: state.history.summary,
+      ...(lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)?{law:lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)}:{}),
       ...(state.debts?.length?{debts:state.debts.map(d=>({to:textOf(d.name,lang),bits:d.bits,...(d.dueAt!=null?{daysLeft:Math.ceil((d.dueAt-state.time.elapsedMinutes)/1440)}:{})}))}:{}),
       ...(state.table&&(state.table.items.length||state.table.served.length)?{table:{...(state.table.items.length?{onTheWay:tableNames(state.table.items)}:{}),...(state.table.served.length?{servedAndPaid:tableNames(state.table.served)}:{})}}:{}),
       confirmedOutcomes: recallOutcomes(state.history.outcomes,input.inCharacter,lang,loc.placeId,loc.siteId),
@@ -2812,7 +2843,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     if(resume) {
       record.interpretation=resume.interpretation || null;
-      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) || (resume.selected==='deal:haggle'?directDealOf(state,offered,ctx.input.inCharacter):resume.selected.startsWith('game:')?gameTable(state,resume.selected):null) : null;
+      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) || (['deal:haggle','crime:theft'].includes(resume.selected)?directDealOf(state,offered,ctx.input.inCharacter):resume.selected.startsWith('game:')?gameTable(state,resume.selected):null) : null;
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
@@ -3155,6 +3186,12 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
+    if(!restoring&&!oocOnly&&(branch?.law||branch?.keep)){
+      const day=clockOf(next).dayOfStory,region=world.regionOf(next.location.placeId);
+      if(branch.keep)keepGoods(next,{name:branch.keep,bits:0,stolen:true},turn,LIMITS);
+      applyLaw(next,branch.law,{turn,day,region});
+      if(branch.law?.op==='crime'&&branch.law.seen)witnessed(state,next,branch.law.crime,branch.law.victim,turn,scenario,notes);
+    }
     if(selected?.kind==='pay'&&effects.length&&!restoring){
       const n=next.npcs[selected.npc];
       if(n?.service)n.service.paid=true;
@@ -3314,6 +3351,8 @@ export function createEngine({ world, scenarios = [] }) {
       const near=narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
       const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next));
       if(rule)narrateCtx.romanceRule=rule;
+      const law=lawRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',priv:privateScene(next),day:clockOf(next).dayOfStory,region:world.regionOf(next.location.placeId)});
+      if(law)narrateCtx.lawRule=law;
     }
     // A selected separation is final for this encounter; a new addressee is not the old focus.
     if(!selected?.shopVerb&&(selected?.routinePlan?.finalNpc||ctx.conversation.newAddressee&&!selected?.routinePlan)&&!oocOnly){
@@ -3549,7 +3588,7 @@ export function createEngine({ world, scenarios = [] }) {
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
     const tieRequests=nv.value.proposals.filter(p=>p.type==='npc_tie');
-    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='bond');
+    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='bond'&&p.type!=='crime'&&p.type!=='renown');
     const invitedContact=selected?.kind==='recruit'&&personalCompanion(next,next.npcs[selected.npc]);
     if(!restoring&&!oocOnly&&!direction&&invitedContact&&next.npcs[selected.npc].status==='present'){
       const accepted=joinRequests.length===1&&joinRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&checkEffect(next,{type:'recruit',npc:selected.npc},scenario);
@@ -3585,6 +3624,34 @@ export function createEngine({ world, scenarios = [] }) {
     if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
+    // The DM may report what the player did; the engine keeps the record, and only the engine brings the law.
+    const lawDay=clockOf(next).dayOfStory,lawRegion=world.regionOf(next.location.placeId),lawNotes=[];
+    const reported=nv.value.proposals.filter(p=>p.type==='crime'),talked=nv.value.proposals.filter(p=>p.type==='renown');
+    const did=!restoring&&!oocOnly&&!direction&&!misvoiced&&narrateCtx.lawRule&&next.status==='active'&&action.type==='free'&&!notAnAct(ctx.input.inCharacter);
+    if(reported.length){
+      const p=reported[0],known=Object.hasOwn(CRIMES,p.kind)&&!['theft','grand-theft'].includes(p.kind);
+      if(did&&known&&typeof p.seen==='boolean'&&readsOffence(ctx.input.inCharacter)&&!branch?.law){
+        const victim=typeof p.victim==='string'&&npcsHere(next).some(n=>n.id===p.victim)?p.victim:null;
+        commit(next,p.kind,{seen:p.seen,turn,day:lawDay,region:lawRegion,victim});
+        if(p.seen)witnessed(state,next,p.kind,victim,turn,scenario,notes);
+        const name=CRIMES[p.kind][2];
+        lawNotes.push(p.seen?{en:'There were witnesses. The law may come asking: '+name.en+'.',es:'Hubo testigos. La ley puede venir a preguntar: '+name.es+'.'}:{en:'Nobody who would tell saw it: '+name.en+'.',es:'Nadie que lo cuente te vio: '+name.es+'.'});
+      }else record.rejected.push({stage:'narrate',why:'no offence of the player’s to record'});
+    }
+    if(talked.length){
+      const p=talked[0],last=next.law?.names?.[next.location.placeId];
+      if(did&&!reported.length&&[1,-1].includes(p.delta)&&typeof p.text==='string'&&p.text.trim()&&p.text.length<=120&&!(last?.day===lawDay&&Math.abs(last.deeds.at(-1)?.delta)===1))addName(next,p.delta,{en:p.text.trim(),es:p.text.trim()},turn,lawDay);
+      else record.rejected.push({stage:'narrate',why:'a name changes once a day, by something the player did'});
+    }
+    if(!restoring&&!oocOnly&&!direction&&next.status==='active'&&!nv.value.interlude){
+      for(const q of Object.values(next.quests))if(q.status==='completed'&&state.quests[q.id]?.status!=='completed')addName(next,2,q.title,turn,lawDay);
+      const stopped=lawTick(next,{turn,day:lawDay,region:lawRegion,priv:privateScene(next),moved:JSON.stringify(state.location)!==JSON.stringify(next.location),roll:()=>{try{return dice.roll();}catch{return 20;}}});
+      if(stopped)lawNotes.push(stopped);
+    }
+    if(lawNotes.length){
+      const notice=lawNotes.map(n=>textOf(n,lang)).join(' ');
+      nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
+    }
     if(!restoring&&!oocOnly&&!direction)expireDirector(next);
     expireRoom(next);
     syncLiving(world,next,clockOf(next));
@@ -3809,6 +3876,7 @@ export function createEngine({ world, scenarios = [] }) {
       activePersonalPlace:activePersonalPlace(state)?.id||null,
       personalPlaceSites:placeSites(world,state.location.placeId),
       personalConnections:(state.personalContacts||[]).map(c=>({...c,placeName:world.entry(c.placeId)?.title,siteName:c.stage==='unsearched'||!c.siteId?null:(world.siteOf(c.placeId,c.siteId)?.name||world.siteOf(c.placeId,c.siteId)?.label)})),
+      law:lawView(state,clockOf(state).dayOfStory)&&{...lawView(state,clockOf(state).dayOfStory),places:lawView(state,clockOf(state).dayOfStory).places.map(p=>({...p,name:world.entry(p.id)?.title,here:p.id===state.location.placeId}))},
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
       localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&(hasLocalRoutine(state,n)||n.id.startsWith('local:scene:')||n.id===KRYSTA_BROKER_ID||personalCompanion(state,n)))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
       npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,bond:bondOf(state,n)||undefined,image:NPC_ART[n.entry]||null}])),

@@ -1,3 +1,4 @@
+import { validateLaw } from './crime.mjs';
 import { validateBond } from './romance.mjs';
 import { validateBill } from './receipts.mjs';
 import { validateRolls } from './table-rolls.mjs';
@@ -175,6 +176,7 @@ export function validateState(state, world) {
   // Left by the first version of the table games, which counted bets. Nothing reads it.
   delete state.gaming;
   validateDebts(state,LIMITS,fail);
+  validateLaw(state,world,LIMITS,fail);
   validateTable(state,world,LIMITS,fail);
   validateContacts(state,world);
   validateSocialContinuity(state);
