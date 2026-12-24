@@ -1,5 +1,5 @@
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES } from './npc-names.mjs';
-import { keepReply, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
+import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
@@ -33,7 +33,8 @@ import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-rout
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
-import { heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
+import { signalOf, signalRule } from './signals.mjs';
+import { ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -2847,9 +2848,17 @@ export function createEngine({ world, scenarios = [] }) {
       const who=said.oocOnly?null:boldWith(state,npcsHere(state).filter(n=>n.met),action.text),soft=who?suggestive(action.text,state.language,state.history.turns):null;
       if(soft){action={...action,text:soft};bold=who.id;state.history.focus=who.id;}
     }
+    // "You are repeating yourself", "get me out of here": a tap or a private note. Out of a room means out of the room.
+    let signal=null;
+    if(!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
+      const parts=splitPlayerInput(action.text||''),said=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
+      signal=signalOf(said);
+      if(signal==='out'&&(inFight(state)||lawStop(state)))signal='repeat';
+      if(signal){const door=signal==='out'?exitOffer(state,affordances(state,catalog),'salgo a la calle'):null;action=door?{type:'free',text:'*Salgo a la calle.*'}:{type:'direction',text:said};}
+    }
     // "(we leave the inn for a walk)": a private note that plainly leaves is the act itself. Telling the player to
     // look for a button left them locked in.
-    if(!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
+    if(!signal&&!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       // "(I pay the extra night and the bath)" pays: the note says it is done, and the keeper is here to take it.
       const bill=note&&note.length<=480&&!/[?¿]/u.test(note)?billRequest(state,note)||dealRequest(state,note):null;
@@ -3240,7 +3249,7 @@ export function createEngine({ world, scenarios = [] }) {
     const chatting=action.type==='free'&&!selected&&!narratorCheck&&!direction&&Boolean(ctx.conversation.focus)&&!takesTime(ctx.input.inCharacter);
     // "We dance for an hour" takes an hour.
     const spent=action.type==='free'&&!selected&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter)?spentMinutes(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
-    const minutes = oocOnly || blockedCheck ? 0 : direction ? 2 : (selected?.minutes ?? (narratorCheck ? 20 : spent ?? (chatting ? 2 : 5)));
+    const minutes = oocOnly || blockedCheck ? 0 : direction ? (signal==='out'?30:2) : (selected?.minutes ?? (narratorCheck ? 20 : spent ?? (chatting ? 2 : 5)));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }
@@ -3462,18 +3471,19 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
     let sceneOver=false;
-    if(!restoring&&!oocOnly&&!direction&&state.history.replies?.length)narrateCtx.replies=state.history.replies;
+    if(!restoring&&!oocOnly&&(!direction||signal)&&state.history.replies?.length)narrateCtx.replies=state.history.replies;
+    if(signal&&!restoring){narrateCtx.resolution.signal=signalRule(signal,state.history.replies);narrateCtx.conversation={...narrateCtx.conversation,lastExchange:null};delete next.history.requestStall;}
     if(!restoring&&!oocOnly&&!direction&&!selected&&!check&&ctx.conversation.lastExchange?.reply&&goesOnward(ctx.input.inCharacter))narrateCtx.resolution.onward='The player has agreed or is moving on. What was proposed happens now: show it under way or done, and do not ask again.';
-    if(!restoring&&!oocOnly&&!direction){
+    if(!restoring&&!oocOnly&&(!direction||signal)){
       const near=(selected?.id==='romance:fade'||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
-      const day=clockOf(next).dayOfStory,here=npcsHere(next),was=Boolean(intimateWith(state,npcsHere(state))),said=action.type==='free'?ctx.input.inCharacter:'',today=here.find(n=>n.id===near?.id&&isCouple(bondOf(next,n))&&bondOf(next,n).lastDay===day),over=Boolean(today)&&movesOn(said)||was&&(movesOn(said)||['move','travel','rest','work','buy','wait'].includes(selected?.kind)),going=was&&!over,special=selected?.id==='romance:fade'||selected?.wed;
+      const day=clockOf(next).dayOfStory,here=npcsHere(next),was=Boolean(intimateWith(state,npcsHere(state))),said=action.type==='free'?ctx.input.inCharacter:'',today=here.find(n=>n.id===near?.id&&isCouple(bondOf(next,n))&&bondOf(next,n).lastDay===day),over=signal==='out'&&(was||Boolean(today))||Boolean(today)&&movesOn(said)||was&&(movesOn(said)||['move','travel','rest','work','buy','wait'].includes(selected?.kind)),going=was&&!over,special=selected?.id==='romance:fade'||selected?.wed;
       // Nobody in particular was spoken to: whoever shares the player's life may speak first.
       const loved=here.find(n=>n.id===near?.id)||(near?null:here.find(n=>isCouple(bondOf(next,n))))||null;
       sceneOver=over;
       const busy=Boolean(over||special||check||inFight(next)||fightEnd||unwilling||selected?.price!=null||selected?.dealStage||['buy','sell','work','quest','service','pay'].includes(selected?.kind)||lawStop(next));
       const refused=loved&&action.type==='free'&&saysNotNow(ctx.input.inCharacter)&&bondOf(next,loved);
       const step=loved&&!special?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
-      if(refused)noteStep(next,loved,turn,12);else if(over&&loved)noteStep(next,loved,turn,6);else if(step)noteStep(next,loved,turn);
+      if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn);
       const heart=loved&&!special&&!refused?heartOf(next,loved,{day,going}):null;
       // Word from a partner who is somewhere else, when the day has a quiet moment.
       const away=!loved&&!near&&!busy&&!direction&&['rest','wait','look','move','lodging'].includes(selected?.kind)?awayWord(next,here.map(n=>n.id),day):null;
@@ -3484,9 +3494,13 @@ export function createEngine({ world, scenarios = [] }) {
         narrateCtx.romanceRule='Word arrives from '+textOf(w.name,lang)+', the player’s partner, who is not here'+(where?' but in '+where:'')+': a note, a messenger, or something small left for the player. After what the player did, tell in two or three lines what it says, reported, without quotation marks and without a speaker: something they miss, by who they are ('+h.nature+'), and a concrete wish to see the player. They do not appear, and nothing is agreed for the player. Suggestion only.';
       }
       // After the player has moved on, ordinary talk is ordinary talk until they reach for the other again.
-      const settled=!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
+      const settled=!step&&!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
       const rule=away||settled?null:romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over,bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=rule;
+      // Everybody else has a life too.
+      const talker=near&&here.find(n=>n.id===near.id);
+      const own=talker&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
+      if(own)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(talker.name,lang)+', unasked, '+own+'. By their own portrayal and motives; no payment, gift, deal or departure.';
       const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
       if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;
       const law=inFight(next)||fightEnd?null:lawRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',priv:privateScene(next),day:clockOf(next).dayOfStory,region:world.regionOf(next.location.placeId)});
@@ -3754,13 +3768,13 @@ export function createEngine({ world, scenarios = [] }) {
       if(!(i===0&&heard&&n&&npcsHere(next).some(x=>x.id===n.id)&&((nv.value.speech||[]).some(q=>q.npc===n.id)||nv.value.speaker===n.id||selected?.npc===n.id)&&addKeepsake(next,n,k.text,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'keepsake needs a present bond and one new, private line'});
     }
     const fading=selected?.id==='romance:fade'&&!restoring;
-    if(sceneOver)delete next.history.intimate;
+    if(sceneOver||signal==='out')delete next.history.intimate;
     if(fading)nv.value.interlude='privacy';
     if(nv.value.interlude){
       const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id]);
       const drifted=action.type==='free'&&!speaksOfCloseness(action.text||'')&&(quietNow(state)||next.history.intimate?.idle>=2);
       if(partner&&!fading&&(sceneOver||drifted)){
-        if(!sceneOver&&!quietNow(state))noteStep(next,partner,turn,6);
+        if(!sceneOver&&!quietNow(state))noteStep(next,partner,turn,{calm:6});
         // The player has left the moment, or has talked of other things for a while: it does not start again by itself.
         delete next.history.intimate;delete nv.value.interlude;delete nv.value.aftermath;
       }else if(partner&&!fading){
@@ -3852,7 +3866,7 @@ export function createEngine({ world, scenarios = [] }) {
       next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : (!moved||next.party.companions.includes(previous)) && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if(kept?.focus&&canFocus(kept.focus)&&!['part','dismiss'].includes(selected?.kind))next.history.focus=kept.focus;
-    if(restoring)delete next.history.replies;else if(!oocOnly&&!direction&&!selected?.dealStage)keepReply(next,nv.value.narration);
+    if(restoring)delete next.history.replies;else if(!oocOnly&&(!direction||signal)&&!selected?.dealStage)keepReply(next,nv.value.narration);
     if(restoring)next.history.lastExchange=null;
     else if(direction){
       if(directedReply){
@@ -4034,6 +4048,7 @@ export function createEngine({ world, scenarios = [] }) {
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode,Boolean(state.character.advanced))}:null,
       preferences: normalizeNarrative(state.preferences),
+      circling:Boolean(state.history.replies?.length>1&&circlesBack(state.history.replies.at(-1),state.history.replies.slice(0,-1))),
       pack:packView(state,offered),
       inventoryEditable:state.inventory.filter(i=>editableItem(i,scenarioOf(state))).map(i=>i.id),
       worldOpportunities: directorView(state,offered),

@@ -207,7 +207,7 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
   const theirs = kept.length ? [kept[at % kept.length], kept.length > 1 ? kept[(at + 1) % kept.length] : null].filter(Boolean).map(k => '“' + k.text + '”').join(' ') : '';
   if (over) return 'The player is moving on and the private moment is over. Follow them at once into what they do now, somewhere new or something new, and answer that. ' + (heart ? 'This person: ' + heart.nature + '. ' : '') + 'They may show in one brief touch that something happened, by who they are; they do not hold the player back, ask again or return to it unless the player does. No "interlude".';
   // A person, not an echo: how they want, what kind of day they have, and what they do about it unasked.
-  const person = heart ? 'Who they are here: ' + heart.nature + '. ' + heart.detail + ' Longing: ' + heart.longing + '. Their portrayal wins over any of this.' : '';
+  const person = heart ? 'Who they are here: ' + heart.nature + '. ' + heart.detail + ' Longing: ' + heart.longing + '.' + (heart.heat ? ' Shameless in their own way: ' + heart.heat + '.' : '') + ' Their portrayal wins over any of this.' : '';
   const theyBegin = step ? 'They do not wait to be spoken to. Answer the player first, briefly; then this person, unasked, ' + step + '. It is their own act, with its own reason, and it can go wrong. End there: never write the player’s answer.' : '';
   if (!bold && !going && !CUE.test(fold(text)) && !speaksOfMarriage(text) && !(b && b.stage !== 'ended' && (alone || recent))) {
     if (step) return [person, theyBegin, 'Suggestion only, never explicit. Mind who is watching.', theirs ? 'Only theirs, if it fits: ' + theirs + '.' : ''].filter(Boolean).join(' ');

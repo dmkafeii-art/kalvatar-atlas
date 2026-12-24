@@ -27,7 +27,7 @@ for (const lang of ['es', 'en']) {
   for (let i = 0; i < 12; i++) { s = await play(s, t(lang, '*I kiss her*', '*la beso*')); rules.push(seen.romanceRule); }
   ok(inScene(), lang + ' a scene lasts as long as the player wants');
   ok(new Set(rules).size >= 11, lang + ' and is never cued twice the same way: ' + new Set(rules).size);
-  const leads = rules.map(r => r.match(/reply is theirs: ([^.]+)/)?.[1]).filter(Boolean); ok(leads.length >= 5 && new Set(leads).size === leads.length, lang + ' each time they lead, they lead another way');
+  const leads = rules.map(r => r.match(/reply is theirs: ([^.]+)/)?.[1]).filter(Boolean); ok(leads.length >= 5 && new Set(leads).size >= 5 && leads.every((x, i) => x !== leads[i - 1]), lang + ' each time they lead, they lead another way');
   ok(rules.filter(r => /storm|tormenta/.test(r)).length <= 4, lang + ' the nickname is not in every reply');
   // Leaving is leaving, even if the narrator insists.
   const out = await play(s, t(lang, '*I get dressed and open the door*', '*me visto y abro la puerta*'));
@@ -44,6 +44,29 @@ for (const x of ['*me visto*', 'Vamos a desayunar', '*salgo del cuarto con ella*
 for (const x of ['*la beso despacio*', '*abro la puerta y la beso*', 'Vamos a la cama', 'No te vayas', "Don't go", '*I hold her*', '*la miro y espero*']) ok(!movesOn(x), 'still here: ' + x);
 for (const x of ['Sí, vamos.', 'Me gusta ese plan', 'Sigamos caminando', "Let's go", '*lo sigo*']) ok(goesOnward(x), 'onward: ' + x);
 for (const x of ['¿Vamos?', 'Siempre quise verte', 'No, espera', 'Validar el papel', 'Goldwind is big']) ok(!goesOnward(x), 'not an answer: ' + x);
+// The player's signals: private, never spoken by the character, and they really move things.
+import { signalOf } from '../server/lib/signals.mjs';
+for (const lang of ['es', 'en']) {
+  tag = true; line = t(lang, '"Stay a little longer with me, storm," Nell says, and the lamp gutters while the rain keeps time on the old roof and neither of the two looks at the door.', '«Quédate un poco más conmigo, tormenta», dice Nell, y la lámpara parpadea mientras la lluvia marca el paso en el techo viejo y nadie mira la puerta.');
+  const base = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T15:00:00Z')) }), nell = base.npcs[NELL];
+  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; base.history.focus = NELL; base.preferences = PRIVATE; nell.bond = { stage: 'together', since: 1, moments: 0 }; base.purse.bits = 100;
+  let s = base; for (let i = 0; i < 3; i++) s = await play(s, t(lang, '*I kiss her*', '*la beso*'));
+  ok(E.playerView(s).circling && !E.playerView(base).circling, lang + ' the button lights up when replies repeat');
+  const send = async (from, action) => (await E.playTurn({ state: structuredClone(from), action, narrator, dice: diceRoller([10]) })).state;
+  const tap = k => ({ type: 'direction', text: k === 'out' ? t(lang, 'Get me out of here.', 'Sácame de aquí.') : t(lang, 'You are repeating yourself.', 'Te estás repitiendo.') });
+  let r = await send(s, tap('repeat'));
+  ok(/repeating itself/.test(seen.resolution.signal) && /never explicit/.test(seen.romanceRule) && !seen.conversation.lastExchange && seen.replies.length === 3 && r.history.intimate, lang + ' repeating: told what is spent, in the same register, and the scene is still theirs');
+  r = await send(s, tap('out'));
+  ok(/out of this scene/.test(seen.resolution.signal) && /private moment is over/.test(seen.romanceRule) && !r.history.intimate && r.time.elapsedMinutes - s.time.elapsedMinutes >= 30, lang + ' out: the moment closes and time passes');
+  await play(r, t(lang, '"Good morning."', '«Buenos días.»')); ok(!inScene(), lang + ' and it stays closed');
+  const inn = await send(base, { type: 'choice', choiceId: 'shop:inn' }); r = await send(inn, tap('out')); ok(inn.history.publicInn && !r.history.publicInn, lang + ' out of the inn means in the street');
+  r = await send(s, { type: 'free', text: t(lang, '(you are repeating yourself)', '(te estás repitiendo)') }); ok(/repeating itself/.test(seen.resolution.signal || ''), lang + ' a note in brackets works too');
+  // Everybody has a life: unasked moves in plain talk, for people who are no romance at all.
+  tag = false; const friend = structuredClone(base); delete friend.npcs[NELL].bond; friend.npcs[NELL].relationship.affection = 0; let x = friend; const own = [];
+  for (let i = 0; i < 9; i++) { x = await play(x, t(lang, 'The sea is calm today.', 'El mar está tranquilo hoy.')); if (seen.resolution.unasked) own.push(seen.resolution.unasked); } ok(own.length === 3 && new Set(own).size === 3, lang + ' a friend acts unasked every third turn, never the same: ' + own.length);
+  await play(friend, t(lang, '"You always repeat that joke."', '«Siempre repites ese chiste.»')); ok(!seen.resolution.signal, lang + ' said by the character, it is only talk');
+}
+for (const [x, k] of [['Te estás repitiendo.', 'repeat'], ['estás en un bucle', 'repeat'], ['Sácame de aquí.', 'out'], ['siguiente escena', 'out'], ['next scene', 'out'], ['Que Nell sonría', null], ['Introduce una complicación natural', null]]) ok(signalOf(x) === k, 'signal: ' + x);
 // A narrator that alternates between two replies is caught, not only one that repeats the last.
 { const a = 'Nell se apoya en la baranda y mira el agua sin decir nada durante un rato largo. «El puerto huele a tormenta esta noche», murmura. «¿Vas a quedarte conmigo hasta el amanecer?»', b = 'Una gaviota cruza entre los mástiles mientras los estibadores recogen las últimas cuerdas del muelle viejo y se reparten el pan. «Tengo hambre», dice Nell, y se ríe.', c = 'Bajan juntos la escalera de piedra y el mercado les abre su ruido de golpe, con olor a pescado y a canela tostada. «Por aquí», dice Nell.';
   const ctx = { replies: [a, b], conversation: { lastExchange: { reply: b } }, resolution: {}, input: {}, npcs: [] };

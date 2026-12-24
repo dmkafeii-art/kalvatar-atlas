@@ -435,3 +435,9 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 .relationship-keepsakes strong{font:600 13px/1.4 Arial,sans-serif;color:#e8b9b0}
 .relationship-keepsakes p{margin:6px 0 0;font:italic 15px/1.5 var(--font);overflow-wrap:anywhere}
 .relationship-keepsakes small{display:block;font:12px/1.4 Arial,sans-serif}
+
+/* One tap to tell the DM that the scene has gone stale. */
+.signal-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+#game .signal-row button{font:600 13px/1.3 Arial,sans-serif;min-height:44px;padding:8px 13px;border-radius:22px}
+#game .signal-row .signal-on{border-color:#e6c98e;color:#102429;background:#d9b77b}
+.signal-row small{flex:1 1 180px;font:12px/1.4 Arial,sans-serif;color:var(--muted)}

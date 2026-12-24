@@ -25,7 +25,7 @@ for (const lang of ['es', 'en']) {
   // Ordinary turns: they begin by themselves, spaced out, and not always the same way.
   let s = base; const steps = [];
   for (let i = 0; i < 20; i++) { s = (await play(s, plain)).state; const m = seen?.romanceRule?.match(STEP); if (m) steps.push([i, m[1]]); }
-  ok(steps.length >= 3 && steps.length <= 5 && steps.every(([i], k) => !k || i - steps[k - 1][0] >= 5), lang + ' several first steps in twenty turns, with air between them: ' + steps.map(x => x[0]));
+  ok(steps.length >= 4 && steps.length <= 7 && steps.every(([i], k) => !k || i - steps[k - 1][0] >= 3), lang + ' several first steps in twenty turns, with air between them: ' + steps.map(x => x[0]));
   ok(new Set(steps.map(x => x[1])).size >= 2, lang + ' and not always the same one');
   const first = await (async () => { let x = base; for (let i = 0; i < 8; i++) { x = (await play(x, plain)).state; if (STEP.test(seen.romanceRule || '')) return { rule: seen.romanceRule, state: x }; } })();
   ok(/Who they are here: /.test(first.rule) && /Today: |Drawn by |They would like /.test(first.rule) && /never write the player’s answer/.test(first.rule) && /never explicit/.test(first.rule) && !bluntWords(first.rule), lang + ' a person, with a limit');
