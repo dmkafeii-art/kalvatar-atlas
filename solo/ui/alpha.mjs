@@ -310,7 +310,7 @@ function buildPreferences(id,initial,locked=false){
   inputs.romance.querySelector('[value=private]').disabled=!(p.rating==='mature'&&p.adultPlayer&&p.adultCharacter);
   inputs.violence.querySelector('[value=intense]').disabled=p.rating!=='mature';
   topics.npcRomance.disabled=locked||p.romance==='off';description.textContent=loc(narratorDescriptions[p.narrator]);
-  notice.textContent=tr('Los ajustes no anulan los límites de seguridad del narrador. La intimidad entre adultos queda fuera de escena.','Preferences never override the narrator’s safety limits. Adult intimacy stays off-screen.');
+  notice.textContent=tr('Los ajustes no anulan los límites de seguridad del narrador. La intimidad entre adultos se cuenta con insinuación, nunca de forma explícita, y tú decides si hay fundido a negro. Tu partida no la ven otros jugadores. Cada turno se envía a la IA que narra y queda guardado en el servidor del juego; si usas «Esto salió mal», ese turno le llega a quien dirige el juego.','Preferences never override the narrator’s safety limits. Adult intimacy is told by suggestion, never explicitly, and you decide whether it fades to black. Other players cannot see your game. Each turn is sent to the AI that narrates and is stored on the game’s server; if you use “This went wrong”, that turn goes to whoever runs the game.');
   root.preferenceValue=()=>structuredClone(p);
  };
  const update=(key,value)=>{if(key==='rating'){const q=narrativePreset(value);p={...q,adultPlayer:p.adultPlayer,adultCharacter:p.adultCharacter,narrator:p.narrator,interlude:p.interlude}}else p={...p,[key]:value};p=normalizeNarrative(p);sync()};

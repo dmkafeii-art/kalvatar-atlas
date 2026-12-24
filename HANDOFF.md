@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: a night out for two (`flare/solo-evening`)
+
+- Kafeii asked to keep improving the experience. Playing a whole evening against the engine showed that "we" was often not understood. Fixed for everybody.
+- Any way of asking the keeper for a room works ("a room for the two of us", "can we have a room?"). A wish gets a price to confirm; "I rent" pays. Companions present are counted. Before, only an exact phrase worked, and it left the companion outside.
+- "We go up to the room" takes whoever shares it, not the keeper. "We sleep in each other's arms until morning" sleeps; with the room paid but still downstairs, they go up first. "We go back to the inn" goes.
+- Time the player states goes by: an hour of dancing, until sunset, all night. Counted once, at most twelve hours. Not in speech, questions or memories.
+- What a theft, a fight or the law cost or gave is always printed after the DM's telling.
+- A partner is never suggested for dismissal. Two lines of peninsular Spanish at the inn corrected.
+- Session Zero now says how intimacy is told and where the text of a turn goes. Client v81. No migration, model, budget or canon change. `server-evening-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: fading to black is the player's button (`flare/solo-fade-choice`)
 
 - Kafeii's decision: the DM never cuts a private scene. Whoever wants to fade uses the button, or writes "fade to black"; whoever does not, goes on.

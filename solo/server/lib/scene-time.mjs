@@ -5,3 +5,32 @@ import { fold } from './continuity.mjs';
 const LONG = /\b(?:horas?|minutos?|(?:un|buen) rato|campanas?|esper\p{L}*|hasta|mas tarde|amanec\p{L}*|dorm\p{L}*|descans\p{L}*|camin\p{L}*|pase[aeo]\p{L}*|bail\p{L}*|cen(?:o|a|amos|ar|ando)|com(?:o|emos|er|iendo)|cocin\p{L}*|bebemos|busco|buscamos|registr\p{L}*|recorr\p{L}*|explor\p{L}*|entren\p{L}*|trabaj\p{L}*|viaj\p{L}*|bano|banarme|limpi\p{L}*|repar\p{L}*|le[eo]|leemos|estudi\p{L}*|hours?|minutes?|a while|wait\p{L}*|until|later|dawn|sleep\p{L}*|rest(?:ing)?|walk\p{L}*|stroll\p{L}*|danc\p{L}*|eat\p{L}*|dine|dining|cook\p{L}*|drink(?:ing)?|search\p{L}*|explor\p{L}*|train\p{L}*|work\p{L}*|travel\p{L}*|bath\p{L}*|clean\p{L}*|repair\p{L}*|read(?:ing)?|study\p{L}*)(?![\p{L}])/u;
 // Only what is done counts, not what is said: "we will dance later" is a sentence.
 export const takesTime = text => LONG.test(fold(String(text || '').replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' ')));
+
+// Time the player says goes by: "*bailamos una hora*", "*esperamos hasta el atardecer*", "*we walk for two hours*".
+// Never a time in speech, one already gone, or one still to come. Minutes from now, or null.
+const WORDS = { un: 1, una: 1, one: 1, an: 1, a: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6, siete: 7, seven: 7, ocho: 8, eight: 8, diez: 10, ten: 10, quince: 15, fifteen: 15, veinte: 20, twenty: 20, treinta: 30, thirty: 30 };
+const SPENT = new RegExp('(?<before>[\\p{L}]+ (?:[\\p{L}]+ )?)?(?<!\\p{L})(?:(?<half>media hora|half an hour)|(?<n>\\d{1,2}|' + Object.keys(WORDS).join('|') + ')(?: \\p{L}+)? (?<unit>horas?|hours?|minutos?|minutes?)(?<more> y media| and a half)?|(?<while>(?:un )?(?:buen |largo )?rato|(?:for )?a (?:good |long )?while))(?!\\p{L})(?! (?:antes|despues|atras|tarde|ago|before|after|later|earlier))', 'u');
+const NOT_NOW = /(?:^| )(?:hace|dentro de|en|desde|desde hace|cada|llevo|llevamos|faltan?|in|every|within|since|been|dentro|quedan?|left)(?: \p{L}+)? $/u;
+const UNTIL = [
+  [/(?<!\p{L})(?:hasta (?:el )?mediodia|until (?:noon|midday))(?!\p{L})/u, 12 * 60], [/(?<!\p{L})(?:hasta (?:el atardecer|que (?:se ponga|cae|caiga) el sol)|toda la tarde|until (?:sunset|dusk)|all afternoon)(?!\p{L})/u, 18 * 60],
+  [/(?<!\p{L})(?:hasta (?:el anochecer|la noche|que (?:anochezca|caiga la noche))|todo el dia|until (?:nightfall|night|evening)|all day)(?!\p{L})/u, 19 * 60 + 30], [/(?<!\p{L})(?:hasta (?:la )?(?:medianoche|media noche)|until midnight)(?!\p{L})/u, 24 * 60],
+  [/(?<!\p{L})(?:hasta (?:muy |bien )?tarde|until late|late into the night)(?!\p{L})/u, 23 * 60], [/(?<!\p{L})(?:hasta (?:el amanecer|que amanezca|el alba)|until (?:dawn|sunrise))(?!\p{L})/u, 30 * 60], [/(?<!\p{L})(?:toda la noche|all night(?: long)?)(?!\p{L})/u, 26 * 60],
+];
+export function spentMinutes(text, now) {
+  const f = fold(String(text || '').replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . ').replace(/[*_]/gu, ' ')).replace(/\s+/gu, ' ');
+  if (!LONG.test(f) || /[?¿]/u.test(f)) return null;
+  const m = SPENT.exec(f);
+  if (m && !NOT_NOW.test(m.groups.before || '')) {
+    const g = m.groups;
+    if (g.half) return 30;
+    if (g.while) return /buen|largo|good|long/u.test(g.while) ? 45 : 20;
+    const n = Number(g.n) || WORDS[g.n] || 0, min = /^m/u.test(g.unit) ? n : n * 60 + (g.more ? 30 : 0);
+    return min >= 1 && min <= 720 ? min : null;
+  }
+  for (const [re, at] of UNTIL) if (re.test(f)) {
+    // The late hours belong to a night already begun; dawn is the next one.
+    const t = at > 1440 && now < 6 * 60 ? at - 1440 : at, d = t - now;
+    if (d >= 5 && d <= 720) return d;
+  }
+  return null;
+}
