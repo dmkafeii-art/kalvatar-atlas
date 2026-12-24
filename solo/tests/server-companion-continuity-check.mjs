@@ -42,11 +42,13 @@ ok(JSON.parse(buildPrompt('narrate',seen).scene).scene.companions.some(n=>n.id==
 const street=E.affordances(s).find(a=>a.id==='lodging:rent')?null:E.affordances(s).find(a=>a.id==='move:commons-harbor');
 if(street)s=(await play(s,street.id)).state;
 s=(await play(s,'lodging:rent')).state;
-ok(s.party.companions.includes(id)&&!E.playerView(s).companionPresence[0].present,'private room: companion waiting outside, not dismissed');
+ok(E.playerView(s).companionPresence[0].present&&s.lodging.guestId===id,'a friend who travels along goes where the player sleeps');
+s=(await play(s,'lodging:leave')).state;s=(await play(s,'lodging:return')).state;
+ok(s.party.companions.includes(id)&&!E.playerView(s).companionPresence[0].present,'alone on purpose: companion waiting outside, not dismissed');
 ok(E.contextFor(s,free('Hello'),E.affordances(s),[]).companions.some(n=>n.id===id&&!n.present),'DM knows companion is waiting without giving them room dialogue');
 s=(await play(s,'lodging:leave')).state;
 ok(E.playerView(s).companionPresence[0].present,'leaving room automatically reunites companion');
-s=(await play(s,'lodging:invite:'+id)).state;s=(await play(s,'lodging:return:'+id)).state;
+s=(await play(s,'lodging:return:'+id)).state;
 ok(s.lodging.guestId===id&&E.playerView(s).companionPresence[0].present,'accepted room invitation brings companion inside');
 s=(await play(s,'dismiss:'+id)).state;
 ok(!s.party.companions.includes(id)&&!s.lodging.guestId,'explicit separation inside room really leaves party');

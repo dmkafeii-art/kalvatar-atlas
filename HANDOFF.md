@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: the room, the body and the blade (`flare/solo-stats`)
+
+- **The room.** Renting or returning with the button still left a friend in the corridor, which is why "Fix continuity" was needed each time. Now whoever travels as a friend or partner (not for hire) goes where the player sleeps: rented rooms, registered homes, by button or in any ordinary words. "Alone" is its own button. Hired people are still invited.
+- **Stats.** `bearing.mjs` turns scores into words for the DM: 18 is somebody people remember, 20 nearly more than human, low ones show too. Strangers react once to a striking presence or strength. Tasks far below a character (DC 10 at +4, DC 13 at +5) are not rolled; other people's minds always are. Beauty is never consent.
+- **Weapons.** By name: quick blades find the gap, swords guard better, heavy ones hit hard in strong hands, spears strike first, a missed bow shot at the start does not hurt, a pistol hits for two and must be reloaded. Strength 18 makes fists hit hard and lets a character cow people by strength, 20 more so; finesse 18 guards and escapes better; endurance 18 takes less.
+- Fighting rolls are now Strong fighting, Nimble fighting and Aim (`ARMS` in `character.mjs`), trained with an adventuring class or a physical skill. They are not sheet skills. **House rules, not canon.**
+- Client v82, `character.mjs` v8. No migration, model, budget or canon change. `server-bearing-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: a night out for two (`flare/solo-evening`)
 
 - Kafeii asked to keep improving the experience. Playing a whole evening against the engine showed that "we" was often not understood. Fixed for everybody.

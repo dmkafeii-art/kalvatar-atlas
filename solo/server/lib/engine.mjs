@@ -8,11 +8,12 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
-import { spokenExit } from './exits.mjs';
+import { spokenExit, goesUp, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
 import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
-import { STRENGTHS, inFight, makeFoe, canFight, fightActions, improvised, applyFight, readAttack, strengthOf, readMove, fightRule, fightContext } from './fight.mjs';
+import { bearing, BEARING_RULE, effortless } from './bearing.mjs';
+import { STRENGTHS, weaponKind, inFight, makeFoe, canFight, fightActions, improvised, applyFight, readAttack, strengthOf, readMove, fightRule, fightContext } from './fight.mjs';
 import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTick, stopText, readTheft, theftAction, readLaw, readsOffence, lawRule, lawContext, lawView } from './crime.mjs';
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
@@ -1326,6 +1327,10 @@ export function createEngine({ world, scenarios = [] }) {
     (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))&&
     ((state.personalContacts||[]).some(c=>c.id===n.id&&c.stage==='met')||
       Boolean(scenarioOf(state)?.npcs?.find(x=>x.id===n.id)?.recruitable));
+  // Whoever travels with the player as a friend or a partner, not for hire, goes where they sleep. Nobody has to
+  // be asked at every door, and nobody is left in the corridor (owner playtest).
+  const roommate=state=>npcsHere(state).filter(n=>n.status==='companion'&&n.met&&n.saveLocal&&!n.service&&!n.shopKind&&!isOff(n))
+    .sort((a,b)=>Number(bondOf(state,b)?.stage==='together')-Number(bondOf(state,a)?.stage==='together')||Number(b.id===state.history.focus)-Number(a.id===state.history.focus))[0]||null;
   // Exact paid-room sleep commands. OOC and quoted dialogue remain informational.
   function roomRestIntent(text){
     // "We sleep in each other's arms until morning" is still going to sleep.
@@ -1366,12 +1371,12 @@ export function createEngine({ world, scenarios = [] }) {
     const duration=loc.siteId===r.siteId?2:LOCAL_MOVE_MINUTES;
     if(r.expiresAt-state.time.elapsedMinutes<=duration)return;
     const move=loc.siteId===r.siteId?[]:[{type:'move',placeId:r.placeId,siteId:r.siteId}];
-    const mates=npcsHere(state).filter(n=>r.guests?.includes(n.id)&&n.met&&n.saveLocal&&n.status==='companion');
-    const alone=()=>row('return',{en:'Return to your paid room (free)',es:'Regresa a tu cuarto pagado (gratis)'},{en:'You return to the same room you already paid for. No further payment is due.',es:'Regresas al mismo cuarto que ya pagaste. No hay que pagar otra vez.'},duration,move);
+    const friend=roommate(state),mates=npcsHere(state).filter(n=>n===friend||r.guests?.includes(n.id)&&n.met&&n.saveLocal&&n.status==='companion');
+    const alone=()=>row('return',mates.length?{en:'Return to your paid room alone',es:'Regresa a tu cuarto a solas'}:{en:'Return to your paid room (free)',es:'Regresa a tu cuarto pagado (gratis)'},{en:'You return to the same room you already paid for. No further payment is due.',es:'Regresas al mismo cuarto que ya pagaste. No hay que pagar otra vez.'},duration,move);
     // Whoever shares the room comes first among the ways up.
     if(!mates.length)alone();
-    for(const n of npcsHere(state).filter(n=>eligibleRoomGuest(state,n)||r.guests?.includes(n.id)&&n.met&&n.saveLocal&&n.status==='companion')){
-      if(r.invitedId===n.id||r.guests?.includes(n.id))row('return:'+n.id,{en:'Go to your room with '+n.name.en,es:'Ve a tu cuarto con '+n.name.es},r.guests?.includes(n.id)?{en:n.name.en+' comes with you to the room you paid for you both.',es:n.name.es+' va contigo al cuarto que pagaste para los dos.'}:{en:n.name.en+' agreed to talk in private and accompanies you to your paid room.',es:n.name.es+' aceptó conversar en privado y te acompaña a tu cuarto pagado.'},duration,move,{npc:n.id});
+    for(const n of npcsHere(state).filter(n=>eligibleRoomGuest(state,n)||mates.includes(n))){
+      if(r.invitedId===n.id||mates.includes(n))row('return:'+n.id,{en:'Go to your room with '+n.name.en,es:'Ve a tu cuarto con '+n.name.es},r.guests?.includes(n.id)?{en:n.name.en+' comes with you to the room you paid for you both.',es:n.name.es+' va contigo al cuarto que pagaste para los dos.'}:n===friend?{en:n.name.en+' goes up to the room with you.',es:n.name.es+' sube contigo al cuarto.'}:{en:n.name.en+' agreed to talk in private and accompanies you to your paid room.',es:n.name.es+' aceptó conversar en privado y te acompaña a tu cuarto pagado.'},duration,move,{npc:n.id});
       else row('invite:'+n.id,{en:'Invite '+n.name.en+' to talk in your room',es:'Invita a '+n.name.es+' a conversar en tu cuarto'},null,2,[],{npc:n.id});
     }
     if(mates.length)alone();
@@ -1386,7 +1391,7 @@ export function createEngine({ world, scenarios = [] }) {
       const move=loc.siteId===p.siteId?[]:[{type:'move',placeId:p.placeId,siteId:p.siteId}],minutes=move.length?LOCAL_MOVE_MINUTES:2;
       row('enter',{en:'Enter '+p.name,es:'Entra en '+p.name},{en:'You enter '+p.name+' using your established access. No new payment or reservation.',es:'Entras en '+p.name+' con tu acceso establecido. No hay un nuevo pago ni reserva.'},minutes,move);
       if(p.guestsAllowed)for(const n of npcsHere(state).filter(n=>eligibleRoomGuest(state,n)&&n.placeId===loc.placeId&&n.siteId===loc.siteId)){
-        if(p.invitedId===n.id)row('enter',{en:'Go to '+p.name+' with '+n.name.en,es:'Ve a '+p.name+' con '+n.name.es},{en:n.name.en+' accompanies you into '+p.name+' after accepting the invitation.',es:n.name.es+' te acompaña a '+p.name+' tras aceptar la invitación.'},minutes,move,n.id);
+        if(p.invitedId===n.id||n===roommate(state))row('enter',{en:'Go to '+p.name+' with '+n.name.en,es:'Ve a '+p.name+' con '+n.name.es},{en:n.name.en+' goes into '+p.name+' with you.',es:n.name.es+' entra contigo en '+p.name+'.'},minutes,move,n.id);
         else row('invite',{en:'Invite '+n.name.en+' to '+p.name,es:'Invita a '+n.name.es+' a '+p.name},null,2,[],n.id);
       }
     }
@@ -1793,9 +1798,14 @@ export function createEngine({ world, scenarios = [] }) {
     return {id:'look:game',kind:'look',minutes:0,label:{en:'Ask about the game',es:'Pregunta por la partida'},outcome:{text,effects:[]}};
   }
   // One exchange of a fight. The first blow in the player's own words starts it.
-  const armedNow=(state,read=null)=>{const it=state.inventory.find(i=>itemKey(i)===equippedOf(state).hand),holds=Boolean(it)&&/\b(?:dagger|knife|sword|cutlass|axe|spear|pike|pistol|crossbow|bow|mace|hammer|club|staff|rapier|daga|cuchillo|navaja|espada|alfanje|hacha|lanza|pica|pistola|ballesta|arco|maza|martillo|garrote|baston|vara|estoque)\b/u.test(folded(it.name.en+' '+it.name.es));return read?read.blade||holds&&read.general:holds;};
-  const fightHere=(state,foe=state.combat,armed=armedNow(state))=>!foe?[]:fightActions(state,{preview:c=>previewCheck(state,c),armour:Boolean(equippedOf(state).armor),guarded:npcsHere(state).some(n=>n.status==='companion'&&n.service?.kind==='guard'),
-    mayKill:!foe.npc||Boolean(state.npcs[foe.npc]?.saveLocal&&!scenarioOf(state)?.npcIndex.get(foe.npc)),coins:dealMoney,foe,armed}).map(a=>a.check&&previewCheck(state,a.check).probability===0?{...a,available:false,reason:'impossible_check'}:a);
+  const armedNow=(state,read=null)=>{const it=state.inventory.find(i=>itemKey(i)===equippedOf(state).hand),holds=Boolean(it)&&/\b(?:dagger|knife|sword|cutlass|axe|spear|pike|pistol|crossbow|bow|mace|hammer|club|staff|rapier|daga|cuchillo|navaja|espada|alfanje|hacha|lanza|pica|pistola|ballesta|arco|maza|martillo|garrote|baston|vara|estoque)\b/u.test(folded(it.name.en+' '+it.name.es));return read?read.blade?read.text:holds&&read.general:holds;};
+  const weaponNow=(state,armed)=>{
+    const it=armed&&state.inventory.find(i=>itemKey(i)===equippedOf(state).hand),named=l=>(l==='es'?'tu ':'your ')+textOf(it.name,l).replace(/^(?:an?|the|una?|unos|unas|el|la) /iu,'').replace(/\s*\([^)]*\)/gu,'').toLowerCase().slice(0,40);
+    const kind=it?weaponKind(it.name.en+' '+it.name.es):null;
+    return {weapon:!armed?'fists':kind||(typeof armed==='string'?weaponKind(armed):null)||'other',held:kind?{en:named('en'),es:named('es')}:null,body:effectiveAttributes(state.character)};
+  };
+  const fightHere=(state,foe=state.combat,armed=armedNow(state)||state.combat?.arm||false)=>!foe?[]:fightActions(state,{preview:c=>previewCheck(state,c),armour:Boolean(equippedOf(state).armor),guarded:npcsHere(state).some(n=>n.status==='companion'&&n.service?.kind==='guard'),
+    mayKill:!foe.npc||Boolean(state.npcs[foe.npc]?.saveLocal&&!scenarioOf(state)?.npcIndex.get(foe.npc)),coins:dealMoney,foe,...weaponNow(state,armed)}).map(a=>a.check&&previewCheck(state,a.check).probability===0?{...a,available:false,reason:'impossible_check'}:a);
   function fightRequest(state,raw){
     if(state.status!=='active')return null;
     if(inFight(state)){const id=readMove(raw,state,notAnAct);return id?fightHere(state).find(a=>a.id===id&&a.available)||null:null;}
@@ -1803,7 +1813,8 @@ export function createEngine({ world, scenarios = [] }) {
     const here=npcsHere(state),named=read.who?here.find(n=>[n.name.en,n.name.es].some(x=>{const f=folded(x);return read.who===f||read.who.split(' ')[0]===f.split(' ')[0];})||[n.role?.en,n.role?.es].some(x=>x&&folded(x).length>3&&read.who===folded(x))):here.find(n=>n.id===state.history.focus);
     // Laying a hand on somebody who travels with you is a scene for the DM, not a brawl by default.
     if((!read.who||read.bare)&&!named||named?.status==='companion'||!canFight(state,named))return null;
-    const armed=armedNow(state,read),foe=makeFoe({name:named?named.name:read.called,npc:named?.id||null,strength:named?strengthOf(named.role?.en+' '+named.role?.es):read.strength,human:named?true:read.human,armed},{started:'player',lethal:(armed||!read.human)&&state.preferences?.violence!=='light',turn:state.history.turns+1});
+    const armed=armedNow(state,read),foe=makeFoe({name:named?named.name:read.called,npc:named?.id||null,strength:named?strengthOf(named.role?.en+' '+named.role?.es):read.strength,human:named?true:read.human,armed:Boolean(armed)},{started:'player',lethal:(armed||!read.human)&&state.preferences?.violence!=='light',turn:state.history.turns+1});
+    if(armed)foe.arm=weaponNow(state,armed).weapon;
     const a=fightHere(state,foe,armed).find(x=>x.id==='fight:attack');
     return a?.available?{...a,id:'fight:start',foe}:null;
   }
@@ -2263,6 +2274,7 @@ export function createEngine({ world, scenarios = [] }) {
       turn: state.history.turns + 1,
       character: {
         name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: playerSocialContext(world,state), sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
+        ...(bearing(c)?{bearing:bearing(c),bearingRule:BEARING_RULE}:{}),
         background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: effectiveAttributes(c), trained: effectiveTraining(c),...(c.advanced?{advanced:{scores:c.advanced.scores,proficiency:proficiencyBonus(c),subclass:c.advanced.subclass,maxHp:c.advanced.maxHp}}:{}),
         ...(c.lifePath?{lifePath:c.lifePath}:{}),...(c.adventure?{adventure:c.adventure}:{}),
         ...(c.sheetReference?{sheetReference:sheetRecall(c.sheetReference,input.inCharacter||action.text||'')}:{}),
@@ -2429,7 +2441,8 @@ export function createEngine({ world, scenarios = [] }) {
         const day=clockOf(next).dayOfStory,lodge=next.lodging;
         lodge.meals[selected.mealUse]--;lodge.mealDay={day,taken:[...(lodge.mealDay?.day===day?lodge.mealDay.taken:[]),selected.mealUse]};
       }
-      if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:null,invitedId:null,...(activeInn(before)?{innId:activeInn(before).id}:{})};
+      if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:selected.alone?null:roommate(before)?.id||null,invitedId:null,...(activeInn(before)?{innId:activeInn(before).id}:{})};
+      if(selected?.id==='lodging:rent'&&next.lodging.guestId)placeNpc(next,next.lodging.guestId,next.location.placeId,next.location.siteId);
       const r=activeRoom(next);
       if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;const keeper=!selected.toStreet&&r.innId&&next.npcs[r.innId];if(keeper?.shopKind==='inn'&&keeper.placeId===next.location.placeId&&(keeper.siteId??null)===(next.location.siteId??null)){keeper.status='present';next.history.publicInn=keeper.id;}}
       else if(r&&selected?.id.startsWith('lodging:return')){
@@ -2945,7 +2958,7 @@ export function createEngine({ world, scenarios = [] }) {
         const inviteId=namedGuest.length===1?'lodging:invite:'+namedGuest[0].id:null;
         const together=/^(?:let'?s go to my room|we go to my room|vamos a mi cuarto|vamos a mi habitacion)$/u.test(roomText);
         const togetherId=together&&activeRoom(state)?.invitedId?'lodging:return:'+activeRoom(state).invitedId:together&&ctx.conversation.focus?'lodging:invite:'+ctx.conversation.focus.id:null;
-        const directRoom=roomRent?'lodging:rent':roomReturn?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
+        const directRoom=roomRent?'lodging:rent':roomReturn||activeRoom(state)&&!activeRoom(state).inside&&goesUp(ctx.input.inCharacter)?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
         const mentionOnly=activeRoom(state)&&/^(?:(?:i (?:already )?(?:have|rented|have rented|booked)|i've rented)|(?:ya )?(?:tengo|alquile|he alquilado|reserve)) (?:a |my |un |una |mi )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText.replace(/^["“«]+|["”»]+$/gu,''));
         const invitationText=roomText.replace(/¿/gu,'').replace(/\?+$/u,'').trim();
         const companionText=invitationText.match(/^(?:(?:i|i want to|quiero|yo)\s+)?(?:ask|invite|le pido a|invito a|pido a) (.+?) (?:to (?:come with me|accompany me|travel with me|join me|join my party|be(?:come)? my companion|rejoin my party)|que (?:me acompane|venga conmigo|viaje conmigo|se una a mi grupo|sea mi companer[oa]|vuelva a acompanarme)|a (?:acompanarme|unirse a mi grupo|ser mi companer[oa]))(?: again| de nuevo| otra vez)?$/u);
@@ -3100,8 +3113,10 @@ export function createEngine({ world, scenarios = [] }) {
     // ended up alone inside and the NPC "vanished"). With an accepted invitation the pair goes together;
     // otherwise the invitation is asked, or the person answers here. No move, no charge, no assumed consent.
     if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&selected?.id==='lodging:return'){
-      const company=companyIntent(state,ctx);
-      if(company){
+      const company=companyIntent(state,ctx),along=!byMyself(ctx.input.inCharacter)&&(!company?.named.length||company.named.includes(roommate(state)?.id))?roommate(state):null;
+      const withThem=along&&offered.find(a=>a.available&&a.id==='lodging:return:'+along.id);
+      if(withThem){selected=withThem;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'room-company'};}
+      else if(company){
         // "We go up" after paying for two means the two, not the keeper who took the coins.
         const r=activeRoom(state),mate=!company.named.length&&!company.pronoun?npcsHere(state).find(n=>r?.guests?.includes(n.id)&&n.status==='companion'):null,t=mate?.id||company.target;
         const pick=t?((r?.invitedId===t||mate)&&offered.find(a=>a.available&&a.id==='lodging:return:'+t))||offered.find(a=>a.available&&a.id==='lodging:invite:'+t)||offered.find(a=>a.available&&a.kind==='talk'&&a.npc===t):null;
@@ -3110,6 +3125,8 @@ export function createEngine({ world, scenarios = [] }) {
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'room-company'};
       }
     }
+    if(!resume&&action.type==='free'&&!oocOnly&&!byMyself(ctx.input.inCharacter)&&selected?.personalPlaceVerb==='enter'&&!selected.npc&&roommate(state))selected=offered.find(a=>a.available&&a.id===selected.id+':'+roommate(state).id)||selected;
+    if(selected?.id==='lodging:rent'&&action.type==='free'&&byMyself(ctx.input.inCharacter||''))selected={...selected,alone:true};
     // The person the player names (or hands something to) is the one who answers: an interpreted pick for
     // someone else, the current interlocutor included, is replaced by that person (owner playtest).
     if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&selected?.npc&&!record.interpretation?.source){
@@ -3176,6 +3193,9 @@ export function createEngine({ world, scenarios = [] }) {
       const door=exitOffer(state,offered,ctx.input.inCharacter);
       if(door){selected=door;record.interpretation={affordance:door.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-exit'};}
     }
+    // What is far below this character's strength, hands or wits simply works.
+    let ease=null;
+    if(!resume&&narratorCheck&&!inFight(state)){ease=effortless(state.character,narratorCheck);if(ease){narratorCheck=null;record.rejected.push({stage:'interpret',why:'no roll: easy for their '+ease});}}
     // Never stage or resolve a mathematically impossible check. Do not quietly reduce the DC:
     // the character can try another approach or obtain real preparation, rather than auto-succeed.
     // Pending plans from the old version are also resolved without dice or in-world effects.
@@ -3201,7 +3221,7 @@ export function createEngine({ world, scenarios = [] }) {
     if (selected?.check) {
       const r = skillCheck(state.character, selected.check.skill, { dc: selected.check.dc, mode: selected.check.mode || 'normal', rollD20: rollDie });
       check = { ...r, source: 'engine', stakes: null };
-      branch = r.success ? (selected.critical&&(r.natural==='twenty'||r.total>=r.dc+5)?selected.critical:selected.success) : selected.failure;
+      branch = r.success ? (selected.critical&&(r.natural==='twenty'||r.total>=r.dc+(selected.margin||5))?selected.critical:selected.success) : selected.failure;
       if(branch.from)selected={...selected,...(branch.from.checkoutSteps?{checkoutSteps:branch.from.checkoutSteps}:{}),dealStage:branch.from.dealStage,...(branch.from.price!=null?{price:branch.from.price}:{}),outcome:branch};
     } else if (selected) {
       branch = selected.outcome;
@@ -3413,6 +3433,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(selected?.wearItem?{outfitChange:true}:{}),
         ...(selected?.routinePlan||selected?.checkoutSteps?{steps:(selected.routinePlan?.steps||selected.checkoutSteps).map(s=>({id:s.id,label:textOf(s.label,lang).slice(0,100),bits:s.bits,minutes:s.minutes}))}:{}),
         delta: summarizeDelta(state, next),
+        ...(ease?{ease:'No roll: with their '+ease+' this is easy. It works; show how little it costs them.'}:{}),
         ...(shopTalk?{market:shopTalk}:{}),
         ...(tableChange?{table:tableNote(tableChange)}:{}),
         ...(spent?{timePassed:spent+' minutes have gone by doing this, as the player said; clock is the time now. Tell how they went.'}:{}),

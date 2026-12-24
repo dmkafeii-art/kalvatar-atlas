@@ -18,12 +18,23 @@ export function makeFoe({ name, npc = null, strength = 'even', human = true, arm
 }
 export const canFight = (s, n) => allows(s) && !(n && (readsYoung([n.role?.en, n.role?.es].filter(Boolean).join(' | '), (n.memory || []).map(m => m.text).join(' . '))));
 
+// What is in the hand changes how it goes. Names only; the Atlas gives weapons no numbers.
+const ARMOURY = [
+  ['gun', /\b(?:pistola?s?|muskets?|mosquetes?|blunderbuss|trabuco)\b/u], ['bow', /\b(?:crossbow|bow|horn-bow|ballesta|arco)\b/u],
+  ['heavy', /\b(?:axe|hammer|mace|maul|club|greatsword|hacha|martillo|maza|garrote|mandoble)\b/u], ['reach', /\b(?:spear|pike|harpoon|halberd|staff|lanza|pica|arpon|alabarda|baston|vara)\b/u],
+  ['quick', /\b(?:dagger|knife|rapier|stiletto|daga|cuchillo|punal|navaja|estoque)\b/u], ['blade', /\b(?:sword|cutlass|sabre|saber|espada|alfanje|sable)\b/u],
+];
+export const WEAPONS = Object.freeze(['gun', 'bow', 'heavy', 'reach', 'quick', 'blade', 'other']);
+export const weaponKind = name => WEAPONS.includes(name) ? name : (ARMOURY.find(([, re]) => re.test(fold(name))) || [])[0] || null;
+const SKILL = { fists: ['melee'], quick: ['nimble', 'melee'], blade: ['melee', 'nimble'], heavy: ['melee'], reach: ['melee', 'nimble'], bow: ['aim'], gun: ['aim'], other: ['melee'] };
+
 // Everything open to the player in this exchange. `foe` overrides the saved one when the first blow starts it.
-export function fightActions(s, { preview, armour = false, guarded = false, mayKill = true, coins, foe = s.combat, armed = false }) {
+export function fightActions(s, { preview, armour = false, guarded = false, mayKill = true, coins, foe = s.combat, weapon = 'fists', held = null, body = { might: 0, finesse: 0, endurance: 0 } }) {
   if (!foe) return [];
   // "Attack the sailor", "Ataca al marinero", "El marinero te alcanza".
   const top = t => t[0].toUpperCase() + t.slice(1), to = foe.name.es.replace(/^(?:el )?/iu, m => m ? 'al ' : 'a ');
-  const out = [], n = l => foe.name[l], N = l => top(n(l)), big = Boolean(s.character.advanced), dc = (big ? HARD : EASY)[level(foe)], next = d => [10, 13, 16, 19, 22].find(x => x > d) || 22;
+  const out = [], n = l => foe.name[l], N = l => top(n(l)), big = Boolean(s.character.advanced), dc = (big ? HARD : EASY)[level(foe)], next = d => [10, 13, 16, 19, 22].find(x => x > d) || 22, prev = d => [19, 16, 13, 10].find(x => x < d) || 10;
+  const monk = s.character.adventure?.class === 'monk', fresh = !foe.near, nimble = body.finesse >= 4, empty = weapon === 'gun' && foe.fired, now = empty ? 'fists' : weapon;
   const add = a => out.push({ kind: 'activity', fight: true, minutes: 1, available: true, reason: null, ...a });
   if (!foe.left) {
     add({ id: 'fight:spare', label: pair('Let ' + n('en') + ' live', 'Perdónale la vida ' + to), outcome: { text: pair('You lower your hand. ' + N('en') + ' will remember it.', 'Bajas la mano. ' + N('es') + ' no lo va a olvidar.'), effects: [], fight: { op: 'over', how: 'spared' } } });
@@ -31,7 +42,7 @@ export function fightActions(s, { preview, armour = false, guarded = false, mayK
     return out.filter(a => a.available);
   }
   const best = (skills, d, mode = 'normal') => { const skill = skills.map(k => [k, preview({ skill: k, dc: d }).probability]).sort((a, b) => b[1] - a[1])[0][0]; return { skill, dc: d, mode }; };
-  const cur = s.health.current, raw = Math.max(1, Math.round(s.health.max * WOUND[level(foe)] * (armour ? 0.7 : 1)));
+  const cur = s.health.current, raw = Math.max(1, Math.round(s.health.max * WOUND[level(foe)] * (armour ? 0.7 : 1) * (body.endurance >= 4 ? 0.8 : 1)));
   const hurt = part => {
     const want = Math.max(1, Math.round(raw * part)), falls = foe.lethal ? cur - want <= 0 : cur - want < 1, n_ = foe.lethal ? Math.min(cur, want) : Math.max(0, Math.min(cur - 1, want));
     const effects = []; for (let left = n_; left > 0; left -= 10) effects.push({ type: 'health', delta: -Math.min(10, left) });
@@ -45,10 +56,15 @@ export function fightActions(s, { preview, armour = false, guarded = false, mayK
     const how = down ? (foe.human ? { op: 'mercy' } : { op: 'over', how: 'won' }) : { op: 'hit', hits };
     return { effects: [], fight: how, text: down ? (foe.human ? pair(N('en') + ' is beaten and at your mercy.', N('es') + ' cae, y queda a tu merced.') : pair(N('en') + ' is beaten.', N('es') + ' cae vencido.')) : pair('Your blow lands. ' + N('en') + (left === 1 ? ' is close to falling.' : ' is hurt.'), 'Tu golpe da en el blanco. ' + N('es') + (left === 1 ? ' está a punto de caer.' : ' acusa el golpe.')) };
   };
-  add({ id: 'fight:attack', label: pair('Attack ' + n('en'), 'Ataca ' + to), check: best(['athletics', 'stealth'], dc, foe.edge || guarded ? 'advantage' : 'normal'), success: win(1), ...(armed ? { critical: win(2) } : {}), failure: loss(1, N('en') + ' gets through.', N('es') + ' te alcanza.') });
-  add({ id: 'fight:guard', label: pair('Hold your guard and look for an opening', 'Defiéndete y busca un hueco'), check: best(['athletics', 'awareness'], (big ? HARD : EASY)[Math.max(0, level(foe) - 1)]), success: { effects: [], fight: { op: 'edge' }, text: pair('Nothing gets past you, and you see the opening. Your next attack has advantage.', 'Nada te pasa, y ves el hueco. Tu próximo ataque tiene ventaja.') }, failure: loss(0.5, 'You stop most of it.', 'Paras casi todo.') });
-  if (foe.human || foe.left < foe.max) add({ id: 'fight:daunt', label: pair('Make ' + n('en') + ' give up', 'Haz que ' + n('es') + ' se rinda'), check: best(['intimidation', 'persuasion'], foe.left < foe.max ? dc : next(dc)), success: { effects: [], fight: { op: 'over', how: 'yielded' }, text: pair(N('en') + ' has had enough, and stops.', N('es') + ' ya tuvo bastante, y se detiene.') }, failure: loss(1, N('en') + ' answers with a blow.', N('es') + ' responde con un golpe.') });
-  add({ id: 'fight:flee', label: pair('Get away', 'Escapa'), check: best(['athletics', 'stealth'], EASY[level(foe)]), success: { effects: [], fight: { op: 'over', how: 'fled' }, text: pair('You get away.', 'Consigues escapar.') }, failure: loss(1, 'You turn your back too soon.', 'Das la espalda demasiado pronto.') });
+  const withIt = l => held && !empty ? (l === 'es' ? ' con ' : ' with ') + held[l] : '';
+  // A hard blow counts double. Quick blades find the gap, great strength makes any blow a hard one.
+  const hard = now !== 'fists' || body.might >= 4 || monk, margin = body.might >= 5 && !['bow', 'gun'].includes(now) ? 2 : now === 'quick' || now === 'heavy' && body.might >= 3 ? 3 : 5;
+  const shot = now === 'gun' ? { fired: true } : {}, miss = now === 'bow' && fresh ? { effects: [], fight: { op: 'round' }, text: pair('The shot goes wide, and ' + n('en') + ' closes in.', 'El tiro se desvía, y ' + n('es') + ' se te echa encima.') } : loss(1, N('en') + ' gets through.', N('es') + ' te alcanza.');
+  const fired = b => ({ ...b, fight: { ...b.fight, ...shot } });
+  add({ id: 'fight:attack', margin, label: pair('Attack ' + n('en') + withIt('en'), 'Ataca ' + to + withIt('es')), check: best(monk && now === 'fists' ? ['melee', 'nimble'] : SKILL[now] || SKILL.other, dc, foe.edge || guarded || now === 'reach' && fresh ? 'advantage' : 'normal'), success: fired(win(now === 'gun' ? 2 : 1)), ...(hard ? { critical: fired(win(now === 'gun' ? 3 : 2)) } : {}), failure: fired(miss) });
+  add({ id: 'fight:guard', label: pair('Hold your guard and look for an opening', 'Defiéndete y busca un hueco'), check: best(['athletics', 'awareness'], (d => nimble ? prev(d) : d)((big ? HARD : EASY)[Math.max(0, level(foe) - 1)])), success: { effects: [], fight: { op: 'edge' }, text: pair('Nothing gets past you, and you see the opening.' + (empty ? ' You reload.' : '') + ' Your next attack has advantage.', 'Nada te pasa, y ves el hueco.' + (empty ? ' Recargas.' : '') + ' Tu próximo ataque tiene ventaja.') }, failure: loss(now === 'blade' ? 0.3 : 0.5, 'You stop most of it.', 'Paras casi todo.') });
+  if (foe.human || foe.left < foe.max) add({ id: 'fight:daunt', label: pair('Make ' + n('en') + ' give up', 'Haz que ' + n('es') + ' se rinda'), check: best(['intimidation', 'persuasion', ...(body.might >= 4 ? ['athletics'] : [])], foe.left < foe.max ? dc : next(dc)), success: { effects: [], fight: { op: 'over', how: 'yielded' }, text: pair(N('en') + ' has had enough, and stops.', N('es') + ' ya tuvo bastante, y se detiene.') }, failure: loss(1, N('en') + ' answers with a blow.', N('es') + ' responde con un golpe.') });
+  add({ id: 'fight:flee', label: pair('Get away', 'Escapa'), check: best(['athletics', 'stealth'], nimble ? prev(EASY[level(foe)]) : EASY[level(foe)]), success: { effects: [], fight: { op: 'over', how: 'fled' }, text: pair('You get away.', 'Consigues escapar.') }, failure: loss(1, 'You turn your back too soon.', 'Das la espalda demasiado pronto.') });
   const cost = foe.started === 'foe' ? Math.floor(s.purse.bits / 10) : 0;
   if (foe.human) add({ id: 'fight:yield', label: pair('Give in' + (cost ? ' (they take ' + coins(cost, 'en') + ')' : ''), 'Ríndete' + (cost ? ' (se llevan ' + coins(cost, 'es') + ')' : '')), outcome: { effects: cost ? [{ type: 'bits', delta: -cost, why: 'robbed' }] : [], fight: { op: 'over', how: 'lost' }, text: pair('You put your hands up, and it stops there.' + (cost ? ' They take ' + coins(cost, 'en') + '.' : ''), 'Levantas las manos, y ahí se acaba.' + (cost ? ' Se llevan ' + coins(cost, 'es') + '.' : '')) } });
   return out;
@@ -62,9 +78,11 @@ export function applyFight(s, fx, foe = null) {
   if (!c) return null;
   if (s.health.current < 1 || fx.op === 'over') { delete s.combat; return { how: s.health.current < 1 ? 'beaten' : fx.how, foe: c }; }
   if (fx.op !== 'edge') delete c.edge;
+  c.near = true;
+  if (fx.fired) c.fired = true;
   if (fx.op === 'hit') c.left = Math.max(1, c.left - fx.hits);
   if (fx.op === 'mercy') c.left = 0;
-  if (fx.op === 'edge') c.edge = true;
+  if (fx.op === 'edge') { c.edge = true; delete c.fired; }
   return null;
 }
 
@@ -90,7 +108,7 @@ export function readAttack(raw, judge) {
   if (!who && !pointing && !bare) return null;
   const about = who || '';
   const article = /^(?:al|a un|contra (?:el|un))\b/u.test(target) ? 'el ' : /^(?:a la|a una|contra (?:la|una))\b/u.test(target) ? 'la ' : /^a los\b/u.test(target) ? 'los ' : /^a las\b/u.test(target) ? 'las ' : /^(?:the|an?|this|that)\b/u.test(target) ? 'the ' : '';
-  return { called: article + who, who: who || bare, bare: Boolean(bare), pointing, blade: BLADE.test(f), general: /ataco|mato|kill|embisto|attack|strike|lunge|charge|swing/u.test(m[0]), strength: DEADLY.test(about) ? 'deadly' : STRONG.test(about) ? 'strong' : WEAK.test(about) ? 'weak' : 'even', human: !BEAST.test(about), young: readsYoung(about) || /(?<!\p{L})(?:nin[oa]s?|children|kids|boys|girls)(?!\p{L})/u.test(about) };
+  return { text: f, called: article + who, who: who || bare, bare: Boolean(bare), pointing, blade: BLADE.test(f), general: /ataco|mato|kill|embisto|attack|strike|lunge|charge|swing/u.test(m[0]), strength: DEADLY.test(about) ? 'deadly' : STRONG.test(about) ? 'strong' : WEAK.test(about) ? 'weak' : 'even', human: !BEAST.test(about), young: readsYoung(about) || /(?<!\p{L})(?:nin[oa]s?|children|kids|boys|girls)(?!\p{L})/u.test(about) };
 }
 export const strengthOf = role => STRONG.test(fold(role)) ? 'strong' : WEAK.test(fold(role)) ? 'weak' : 'even';
 
@@ -131,5 +149,5 @@ export function validateFight(s, fail) {
   const c = s.combat;
   if (c == null) return;
   const k = STRENGTHS.indexOf(c.strength);
-  if (k < 0 || c.max !== HITS[k] || !Number.isInteger(c.left) || c.left < 0 || c.left > c.max || !['en', 'es'].every(l => typeof c.name?.[l] === 'string' && c.name[l] && c.name[l].length <= 120) || !['player', 'foe'].includes(c.started) || ['human', 'armed', 'lethal'].some(x => typeof c[x] !== 'boolean') || !Number.isInteger(c.turn) || c.npc != null && !Object.hasOwn(s.npcs, c.npc) || c.edge != null && c.edge !== true || c.crime != null && typeof c.crime !== 'string') fail('fight');
+  if (k < 0 || c.max !== HITS[k] || !Number.isInteger(c.left) || c.left < 0 || c.left > c.max || !['en', 'es'].every(l => typeof c.name?.[l] === 'string' && c.name[l] && c.name[l].length <= 120) || !['player', 'foe'].includes(c.started) || ['human', 'armed', 'lethal'].some(x => typeof c[x] !== 'boolean') || !Number.isInteger(c.turn) || c.npc != null && !Object.hasOwn(s.npcs, c.npc) || c.arm != null && !WEAPONS.includes(c.arm) || ['edge', 'near', 'fired'].some(x => c[x] != null && c[x] !== true) || c.crime != null && typeof c.crime !== 'string') fail('fight');
 }

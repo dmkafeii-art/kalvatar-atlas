@@ -306,7 +306,7 @@ try{
  await click('#addPlace');await ev("document.querySelector('#personalPlaceName').value='Willow Cottage';document.querySelector('#personalPlaceKind').value='home';document.querySelector('#personalPlaceTerms').value='Already have permission and a key.';document.querySelector('#personalPlaceGuests').checked=true;document.querySelector('#personalPlaceConfirmed').checked=true;true");
  await click('#savePlace');await waitIdle();
  check(await ev("document.querySelector('#placesList').textContent.includes('Willow Cottage') && document.querySelector('#placeStatus').textContent.includes('Location saved')"),'owner registers established location');
- await action('home:invite:local:place:1:local:contact:1');await action('home:enter:local:place:1:local:contact:1');
+ await action('home:enter:local:place:1:local:contact:1');
  check(await ev("document.querySelector('#district').textContent.includes('Willow Cottage') && document.querySelector('#party').textContent.includes('With you') && document.querySelector('#sceneArt').hidden"),'private location and guest rendered, no outdoor art');
  check(await ev("document.querySelector('#worldOpportunityPanel').hidden"),'living opportunities never display in private interiors');
  await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();

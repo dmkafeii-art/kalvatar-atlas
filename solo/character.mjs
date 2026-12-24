@@ -45,6 +45,14 @@ export const SKILLS=Object.freeze({
   insight:{attribute:'insight',label:['Intuición','Insight']},
   craft:{attribute:'finesse',label:['Artesanía','Craft']}
 });
+// How a fight is rolled. Not skills to choose on the sheet: whoever has an adventuring class, or a trade that
+// hardens the body, is trained in them.
+export const ARMS=Object.freeze({
+  melee:{attribute:'might',label:['Combate con fuerza','Strong fighting']},
+  nimble:{attribute:'finesse',label:['Combate ágil','Nimble fighting']},
+  aim:{attribute:'finesse',label:['Puntería','Aim']}
+});
+export const CHECKS=Object.freeze({...SKILLS,...ARMS});
 function clean(value,max,required=false){
   if(typeof value!=='string'||value.length>max)throw new TypeError('Invalid text');
   const s=value.trim();if(required&&!s)throw new TypeError('Required field');return s;
@@ -82,9 +90,10 @@ export function electiveTraining(profession,input=[]){
   return Object.keys(SKILLS).filter(s=>input.includes(s));
 }
 export function skillBonus(character,skill){
-  if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
-  const attribute=character.advanced&&skill==='medicine'?'insight':SKILLS[skill].attribute,attributeModifier=effectiveAttributes(character)[attribute];
-  const proficiency=effectiveTraining(character).includes(skill)?proficiencyBonus(character):0;
+  if(!Object.hasOwn(CHECKS,skill))throw new TypeError('Unknown skill');
+  const attribute=character.advanced&&skill==='medicine'?'insight':CHECKS[skill].attribute,attributeModifier=effectiveAttributes(character)[attribute];
+  const known=effectiveTraining(character)||[],trained=Object.hasOwn(ARMS,skill)?Boolean(character.adventure)||['athletics','stealth','survival'].some(k=>known.includes(k)):known.includes(skill);
+  const proficiency=trained?proficiencyBonus(character):0;
   return {attribute,attributeModifier,proficiency,modifier:attributeModifier+proficiency};
 }
 // The quiz records only validated choices, not arbitrary lore, rewards, or NPC identities.
@@ -130,7 +139,7 @@ export function sheetRecall(reference,query='',max=650){
  return selected.map(x=>x.text).join('\n').slice(0,max);
 }
 export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD20}={}){
-  if(!Object.hasOwn(SKILLS,skill))throw new TypeError('Unknown skill');
+  if(!Object.hasOwn(CHECKS,skill))throw new TypeError('Unknown skill');
   const c=createCharacter(character);
   const bonus=skillBonus(c,skill);
   return {...resolveCheck({attribute:bonus.attributeModifier,trained:bonus.proficiency>0,...(c.advanced?{proficiency:bonus.proficiency}:{}),dc,mode,rollD20}),...bonus,skill};
@@ -139,7 +148,7 @@ export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD2
 
 export const NARRATIVE_OPTIONS=Object.freeze({
  rating:{pg:['PG · Ligero','PG · Light'],pg13:['PG-13 · Aventura','PG-13 · Adventure'],mature:['Adulto · Fantasía oscura (18+)','Mature · Dark fantasy (18+)']},
- romance:{off:['Desactivado','Off'],light:['Romance ligero','Light romance'],private:['Romance adulto discreto','Adult romance, off-screen']},
+ romance:{off:['Desactivado','Off'],light:['Romance ligero','Light romance'],private:['Romance adulto discreto','Adult romance, by suggestion']},
  violence:{off:['Evitar combate narrado','Avoid narrated combat'],light:['Ligera','Light'],standard:['Fantasía tradicional','Standard fantasy'],intense:['Intensa, no gráfica','Intense, non-graphic']},
  narrator:{classic:['El Cronista','The Chronicler'],cinematic:['El Cinematógrafo','The Cinematographer'],witty:['El Bardo','The Bard'],grim:['El Testigo Sombrío','The Grim Witness'],poetic:['El Poeta','The Poet']},
  interlude:{auto:['Según el narrador','Match narrator'],serious:['Discreto y romántico','Discreet and romantic'],witty:['Pícaro y gracioso','Playful and witty']}
