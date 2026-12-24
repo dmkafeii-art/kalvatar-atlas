@@ -28,6 +28,40 @@ const HALL = [
 const LATER = /\b(?:luego vamos|mas tarde|manana|algun dia|despues de|cuando|si|tal vez|quizas?|antes de|casi|a punto de|later|tomorrow|when|if|maybe|perhaps|someday|before|almost|about to|after)\b/u;
 const NOT = /\b(?:no|nunca|sin|todavia|aun|not|never|don't|without|yet)\b/u;
 
+// Thumbs slip: "salimos del cuanto", "la pozada", "la teinda". Only a word standing right where a place goes is mended,
+// and only when it is one slip away, so the rest of the engine never reads a room as "how much".
+const PLACES_M = ['cuarto'], PLACES_F = ['habitacion', 'posada', 'taberna', 'tienda'], REAL = new Set(['cuarzo', 'cuadro', 'cuatro', 'cuartos', 'cuento', 'canto', 'pasada', 'posados', 'tienta', 'tiende', 'tiendas', 'posadas', 'tabernas', 'parada', 'pesada', 'posado', 'tienen']);
+function slip(a, b) { // one letter wrong, missing, extra or swapped
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || x.length > 1 && x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2);
+}
+export function mendPlaces(text) {
+  return String(text || '').replace(/(?<!\p{L})(del|al|el|mi|nuestro|la|nuestra)(\s+)(\p{L}{5,11})(?!\p{L})/giu, (all, art, gap, word) => {
+    const w = fold(word), list = /^(?:la|nuestra)$/iu.test(art) ? PLACES_F : /^mi$/iu.test(art) ? [...PLACES_M, ...PLACES_F] : PLACES_M;
+    if (REAL.has(w) || list.includes(w)) return all;
+    const hit = list.find(p => slip(w, p));
+    return hit ? art + gap + hit.replace('habitacion', 'habitación') : all;
+  });
+}
+
+// Indoors, going down or going out needs no destination: "*bajamos*", "salgamos", "la llevo abajo". A thing after the
+// verb is something else ("bajo la voz", "le bajo la cremallera", "salgo de la cama").
+const AFTER = "(?= *$| (?:juntos|juntas|ya|rapido|corriendo|de la mano|del brazo|con|a|al|por|hacia|y|sin|para|abajo|together|with|now|and|to|hand)(?![\\p{L}]))";
+const DOWN = new RegExp("(?:^|[^\\p{L}])(?<!(?:le|la|lo|se|te|les|los|las|que) )(?:(?:bajo|bajamos|bajemos|salgo|salimos|salgamos)(?! (?:a|al) (?:su|sus) )" + AFTER + "|(?:voy|vamos|vayamos|vamonos|corremos|corro|(?:la|lo|las|los|te|me|nos) llev(?:o|amos)|guio|guiamos)(?: [\\p{L}']+){0,5}? (?:para |hacia )?abajo(?![\\p{L}])|(?:i|we|let'?s)(?:'ll| will|'re| are)? (?:\\p{L}+ )?(?:go(?:ing)?|head(?:ing)?|walk|run)(?: back)? (?:down|downstairs|out)" + AFTER + "|(?:take|lead) (?:her|him|them|you) downstairs|(?:leave|exit)(?: together)?$)", 'u');
+const AWAY = /(?<!\p{L})(?:voy|vamos|vayamos|vamonos|nos vamos|me voy|(?:la|lo|las|los|te|me|nos) llev(?:o|amos)|let'?s go|we go|we leave|i go)(?: (?!no )[\p{L}']+){0,3}? (?:afuera|a la calle|de aqui|de este lugar|outside|out of here|out to the street)(?!\p{L})|(?<!\p{L})(?:camin(?:o|amos)|voy|vamos|nos vamos|partimos|parto|(?:i|we) (?:walk|head|go))(?: (?:juntos|juntas|together))? (?:hacia (?:el|la|los|las)|al|a la|a los|to the|toward the|towards the) (?:puerto|muelles?|mercado|plaza|playa|faro|barco|harbor|harbour|docks?|market|square|beach|lighthouse|ship)(?!\p{L})/u;
+const SAID = /(?<!\p{L})(?:vamos|vayamos|vamonos|nos vamos|bajemos|bajamos|salgamos|salimos|let'?s|we)(?!\p{L})/u;
+export function headsOut(text, { inRoom = false } = {}) {
+  const src = String(text || ''), aloud = [...src.matchAll(/"[^"]*"|“[^”]*”|«[^»]*»/gu)].map(m => m[0]);
+  const read = (raw, spoken) => fold(raw).replace(/[^.!?;:\n*]*\?/gu, ' ').replace(/[¿¡"“”«»]/gu, ' ').split(/[.!;,:*()\n]+|\s(?:pero|but)\s/u).map(c => c.replace(/\s+/gu, ' ').trim()).flatMap(c => {
+    if (!c || PLANNED.test(c) || DENIED.test(c) || LATER.test(c)) return [];
+    return c.split(/\s(?:y|e|and|then)\s/u).map(p => spoken && !SAID.test(p) ? null : AWAY.test(p) ? 'street' : inRoom && DOWN.test(p) ? 'room' : null).filter(Boolean);
+  });
+  const hits = [...read(src.replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . '), false), ...aloud.flatMap(q => read(q, true))];
+  return hits.includes('street') ? 'street' : hits[0] || null;
+}
+
 export function spokenExit(text) {
   const f = fold(String(text || '').replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . ')).replace(/[^.!?;\n*]*\?/gu, ' ').replace(/[¿¡]/gu, ' ');
   let where = null;
@@ -65,5 +99,6 @@ export function goesUp(text) {
   return read(src.replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . '), false) || aloud.some(q => read(q, true));
 }
 // Somebody proposed going up, and the other says yes on the next line.
+export const speaksOfLeaving = text => /(?<!\p{L})(?:bajar|bajamos|bajemos|salir|salimos|salgamos|abajo|go down|downstairs|leave the room|head out)(?!\p{L})/u.test(fold(text));
 export const speaksOfRoom = text => new RegExp(TO_ROOM, 'u').test(fold(text));
 export const byMyself = text => /(?<!\p{L})(?:sol[oa]|a solas conmigo|por mi cuenta|sin (?:ella|el|ellos|nadie)|alone|by myself|without (?:her|him|them|anyone))(?!\p{L})/u.test(fold(text));

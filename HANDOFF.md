@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 24 Dec — Flare: walking through doors (`flare/solo-transitions`)
+
+- Owner screenshot: "*Nell y yo salimos del cuanto y bajamos*" left them in the room. The typo "cuanto" read as "how much", so the engine vetoed the exit even when the model had understood it. Bare "bajamos" and "salimos" did nothing in a room either.
+- `mendPlaces()` mends one slip in a place word, only right after its article. `headsOut()` reads going down or out without a named destination; objects ("bajo la voz"), refusals, questions and plans move nobody. A free door is no longer vetoed unless the line has a question mark.
+- "Nell y yo entramos a la posada" enters. Blank lines around dialogue cards are trimmed.
+- Client v86. No migration, model, cap or canon change. `server-transitions-check.mjs`, EN/ES.
+
 ## 24 Dec — Flare: who is in the scene (`flare/solo-presence`)
 
 - Kafeii reported Nell speaking while absent, and having to correct the DM each time. Reproduced with synthetic saves, three causes:
