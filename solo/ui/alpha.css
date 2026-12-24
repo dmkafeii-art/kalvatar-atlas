@@ -427,3 +427,5 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 .update-notice span{flex:1 1 12rem;min-width:0}
 .update-notice button{min-height:44px;margin:0}
 .relationship-bond{display:block;color:#e1a7bc;font-style:italic}
+.fight-bar{margin:.25rem 0 .75rem;padding:.55rem .8rem;border:1px solid #a8574c88;border-radius:8px;color:#f0c9c0}
+.fight-bar[hidden]{display:none}

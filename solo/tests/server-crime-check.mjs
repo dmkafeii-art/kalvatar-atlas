@@ -71,12 +71,12 @@ for (const lang of ['en', 'es']) {
   r = await play(caught, pick('law:pay'), [1]); ok(!r.state.law.records.length, lang + ' paid before anybody came');
 
   // Violence and worse are reported by the DM, only for what the player did.
-  const hit = t(lang, '*I stab the sailor with my knife*', '*apuñalo al marinero con el cuchillo*');
-  reply = { proposals: [{ type: 'crime', kind: 'assault', seen: true, victim: null }] };
-  r = await play(base, hit, [20, 20]); ok(r.state.law?.records[0].crime === 'assault' && /assault/.test(seen.lawRule), lang + ' an assault with witnesses');
+  const hit = t(lang, '*I smuggle a crate past the customs table*', '*paso de contrabando una caja frente a la aduana*');
+  reply = { proposals: [{ type: 'crime', kind: 'smuggling', seen: true, victim: null }] };
+  r = await play(base, hit, [20, 20]); ok(r.state.law?.records[0].crime === 'smuggling' && /assault/.test(seen.lawRule), lang + ' smuggling with witnesses');
   for (const text of [t(lang, '"I could kill for a pie."', '"Mataría por un pastel."'), t(lang, '*I sit by the fire*', '*me siento junto al fuego*'), t(lang, 'Do I attack him?', '¿Lo ataco?')]) { r = await play(base, text, [20, 20]); ok(!r.state.law?.records?.length, lang + ' no crime in: ' + text); }
   reply = { proposals: [{ type: 'crime', kind: 'murder', seen: true, victim: null }] };
-  const killer = (await play(base, t(lang, '*I kill the sailor*', '*mato al marinero*'), [20, 20])).state;
+  const killer = (await play(base, t(lang, '*I poison the sailor*', '*enveneno al marinero*'), [20, 20])).state;
   reply = {};
   ok(E.playerView(killer).law.places[0].bounty >= 10000 && !E.affordances(killer).some(a => a.id === 'law:pay'), lang + ' murder has a price on its head and no fine');
   r = await play(killer, pick('law:surrender'), [20]); ok(r.state.location.placeId !== 'goldwind' && !r.state.law.records.length, lang + ' prison, and then exile');

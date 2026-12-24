@@ -171,7 +171,7 @@ export function readLaw(raw, s, judge) {
 }
 
 // ---- For the DM.
-const OFFENCE = /(?<!\p{L})(?:golpe\p{L}*|pego|peg(?:arle|ar)|punetaz\p{L}*|patada\p{L}*|apunal\p{L}*|acuchill\p{L}*|atac\p{L}*|agred\p{L}*|amenaz\p{L}*|extorsion\p{L}*|chantaj\p{L}*|mat(?:o|ar|arlo|arla|arle)|asesin\p{L}*|deguell\p{L}*|incendi\p{L}*|contraband\p{L}*|falsific\p{L}*|profan\p{L}*|secuestr\p{L}*|asalt\p{L}*|rob(?:o|ar|arle|arlo|arla)|estaf\p{L}*|hit|punch\p{L}*|kick\p{L}*|stab\p{L}*|slash\p{L}*|attack\p{L}*|threaten\p{L}*|extort\p{L}*|blackmail\p{L}*|kill\p{L}*|murder\p{L}*|smuggl\p{L}*|forg(?:e|ing)|defil\p{L}*|kidnap\p{L}*|steal\p{L}*|rob|swindl\p{L}*|burn down|set fire)(?!\p{L})/u;
+const OFFENCE = /(?<!\p{L})(?:golpe\p{L}*|pego|peg(?:arle|ar)|punetaz\p{L}*|patada\p{L}*|apunal\p{L}*|acuchill\p{L}*|atac\p{L}*|agred\p{L}*|amenaz\p{L}*|extorsion\p{L}*|chantaj\p{L}*|mat(?:o|ar|arlo|arla|arle)|asesin\p{L}*|envenen\p{L}*|poison\p{L}*|deguell\p{L}*|incendi\p{L}*|contraband\p{L}*|falsific\p{L}*|profan\p{L}*|secuestr\p{L}*|asalt\p{L}*|rob(?:o|ar|arle|arlo|arla)|estaf\p{L}*|hit|punch\p{L}*|kick\p{L}*|stab\p{L}*|slash\p{L}*|attack\p{L}*|threaten\p{L}*|extort\p{L}*|blackmail\p{L}*|kill\p{L}*|murder\p{L}*|smuggl\p{L}*|forg(?:e|ing)|defil\p{L}*|kidnap\p{L}*|steal\p{L}*|rob|swindl\p{L}*|burn down|set fire)(?!\p{L})/u;
 const DEED = /(?<!\p{L})(?:ayud\p{L}*|salv\p{L}*|defiend\p{L}*|proteg\p{L}*|rescat\p{L}*|curo|sano|regal\p{L}*|don(?:o|ar)|devuelv\p{L}*|reparto|limosna|help\p{L}*|sav(?:e|ing)|defend\p{L}*|protect\p{L}*|rescu\p{L}*|heal\p{L}*|give away|donat\p{L}*|return the)(?!\p{L})/u;
 export const readsOffence = text => OFFENCE.test(fold(String(text || '').replace(quoted, ' ')));
 export function lawRule(s, { text, priv, day, region }) {

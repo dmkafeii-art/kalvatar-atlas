@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: fights (`flare/solo-combat`)
+
+- Third of Kafeii's three. `fight.mjs`: one exchange per turn and one roll. The foe has one to four hits left by strength; a miss wounds the player by a share of their maximum health, less with armour. **All numbers are house rules, not canon.**
+- Attack, guard for an opening, make them give up, get away or give in. An idea of the player's own, rolled as usual, counts as a blow. Talk costs nothing. A bodyguard gives advantage.
+- Fists never kill, on either side. With blades or beasts, zero health is the existing defeat, permanent if the character was made that way. Violence "light" is never to the death; "off" never starts a fight.
+- A beaten person is at the player's mercy: spare or kill. Killing is murder on record if seen. Canon people and those the scenario needs cannot be killed.
+- The player's first blow starts a fight and is a brawl or an assault. The DM may start one only when the scene already threatens it, with no wound. A companion or a child is never fought by reflex; a kiss, a table or a playful tap is not a blow.
+- Weapons have no separate damage beyond a hard hit counting double; skills used are Athletics or Stealth. Optional `state.combat`. Client v80, CSS v40. No migration, model, budget or canon change. `server-fight-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: crime, the law and a name in each town (`flare/solo-crime`)
 
 - Second of Kafeii's three. `crime.mjs`. Offences, fines, agencies, bribes and bounties are the Atlas's (`adventurers.json`, `law`); a test compares them. **How often the watch comes, sentence lengths in days, exile by ship and what a name is worth are house rules, not canon.**
