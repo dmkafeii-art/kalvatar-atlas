@@ -236,7 +236,10 @@ export function buildPrompt(kind, ctx) {
   };
   let headText = JSON.stringify(head);
   // History and inventory go first when space is short; the rules, the resolution and the player's words stay.
-  if (headText.length > b.turn * 0.6) headText = JSON.stringify({ ...head, summary: '', recent: head.recent.filter(t => t.action !== 'ooc').slice(-1), inventory: [] });
+  // Between two people the last words matter more than what is in the pack: a private scene lets go of that first.
+  const close=kind==='narrate'&&ctx.romanceRule?JSON.stringify({...head,summary:'',recent:head.recent.filter(t=>t.action!=='ooc').slice(-3),inventory:[],customInventory:undefined}):null;
+  if (close&&close.length<=b.turn*0.8) headText = close;
+  else if (headText.length > b.turn * 0.6) headText = JSON.stringify({ ...head, summary: '', recent: head.recent.filter(t => t.action !== 'ooc').slice(-1), inventory: [] });
   if(headText.length>b.turn-60&&journalRecall.length)headText=JSON.stringify({...head,summary:"",recent:head.recent.slice(-1),inventory:[],journalRecall:undefined});
   if(headText.length>b.turn-60&&head.directorOffer)headText=JSON.stringify({...JSON.parse(headText),directorOffer:undefined});
   if(headText.length>b.turn-60&&head.table_roll)headText=JSON.stringify({...JSON.parse(headText),table_roll:undefined});

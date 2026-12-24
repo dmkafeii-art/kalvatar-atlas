@@ -1,6 +1,7 @@
 import { validateFight } from './fight.mjs';
 import { validateLaw } from './crime.mjs';
 import { validateBond, validateKeepsakes } from './romance.mjs';
+import { validateHeart } from './heart.mjs';
 import { validateBill } from './receipts.mjs';
 import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
@@ -131,6 +132,7 @@ export function validateState(state, world) {
     if (it.itemId && !world.item(it.itemId)) fail('unknown item ' + it.itemId);
   }
   validateCustomInventory(state,LIMITS);
+  validateHeart(state,fail);
   if(!validateEquipment(state,v=>typeof v==='string'&&ID.test(v)))fail('equipment');
   if(state.history?.sellOffer!=null){const q=state.history.sellOffer;if(typeof q!=='object'||!isInt(q.turn,0,1e9)||typeof q.item!=='string'||!ID.test(q.item))fail('sell offer');}
   if(state.outfit!=null&&(!state.outfit||typeof state.outfit!=='object'||(state.outfit.worn!=null&&!ID.test(state.outfit.worn))||!Array.isArray(state.outfit.wet)||state.outfit.wet.length>LIMITS.inventory||state.outfit.wet.some(id=>typeof id!=='string'||!ID.test(id))))fail('outfit');

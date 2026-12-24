@@ -192,7 +192,7 @@ const TENDER = ['a private joke in passing', 'a hand that finds the player’s f
 const numberOf = id => [...String(id)].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
 
 const CUE = /(?<!\p{L})(?:dese(?:o|as|a|amos|arte)|desire\p{L}*|i want (?:you|them)|kiss\p{L}*|bes(?:o|os|a|ar|arte|arla|arlo|ame|amos)|embrac\p{L}*|hug\p{L}*|abraz\p{L}*|caress\p{L}*|caric\p{L}*|flirt\p{L}*|coquet\p{L}*|te amo|te quiero|i love you|in love|enamorad\p{L}*|my love|mi amor|cariño|darling|dear|dance with|bail(?:a|ar|amos|emos|ando)\p{L}*|her hand|his hand|their hand|(?:su|tu) mano|la mano|her waist|his waist|cintura|be with you|estar contigo|pareja|novi[oa]|girlfriend|boyfriend|partner|cita|date|mejilla|cheek|labios|lips)(?!\p{L})/u;
-export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false, wedding = null } = {}) {
+export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false, wedding = null, heart = null, step = null } = {}) {
   if (!focus || !romancePossible(state, focus)) return null;
   const p = normalizeNarrative(state.preferences), b = bondOf(state, focus);
   const recent = b?.lastDay != null && day - b.lastDay <= 1 && day >= b.lastDay;
@@ -200,12 +200,18 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
   if (fading) return 'The player has chosen to fade to black. Close on one small image, then "interlude":"privacy" and aftermath: 2–4 sentences of later closeness made of their own details (a joke, a confidence, a plan), never the act.';
   const at = numberOf(focus.id) + state.history.turns, kept = b && b.stage !== 'ended' ? focus.keepsakes || [] : [];
   const theirs = kept.length ? [kept[at % kept.length], kept.length > 1 ? kept[(at + 1) % kept.length] : null].filter(Boolean).map(k => '“' + k.text + '”').join(' ') : '';
+  // A person, not an echo: how they want, what kind of day they have, and what they do about it unasked.
+  const person = heart ? 'Who they are here: ' + heart.nature + '. Drawn by ' + heart.draws + '. Today: ' + heart.today + '. Tonight they would like ' + heart.wants + ' (never announced). Longing: ' + heart.longing + '. Their portrayal wins over any of this.' : '';
+  const theyBegin = step ? 'They do not wait to be spoken to. Answer the player first, briefly; then this person, unasked, ' + step + '. It is their own act, with its own reason, and it can go wrong. End there: never write the player’s answer.' : '';
   if (!bold && !going && !CUE.test(fold(text)) && !speaksOfMarriage(text) && !(b && b.stage !== 'ended' && (alone || recent))) {
+    if (step) return [person, theyBegin, 'Suggestion only, never explicit. Mind who is watching.', theirs ? 'Only theirs, if it fits: ' + theirs + '.' : ''].filter(Boolean).join(' ');
     // An ordinary moment between two who are a couple: now and then it shows, without taking over the scene.
     return isCouple(b) && at % 4 === 0 ? 'These two are a couple. Answer the matter at hand first; then let it show once, in passing and by who they are: ' + TENDER[Math.floor(at / 4) % TENDER.length] + '. Mind who is watching.' + (theirs ? ' Something of theirs, only if it fits: ' + theirs : '') : null;
   }
   return [
-    'This person has wants, moods and a past with the player: ' + (p.topics.npcRomance || isCouple(b) ? 'they may begin, tease, hesitate or decline.' : 'they answer interest in their own way, and may decline.') + ' Show it in one specific gesture, not a list of praise. One beat, then leave the answer to the player.',
+    ...(person ? [person] : []),
+    ...(theyBegin ? [theyBegin] : heart?.lead ? ['This reply is theirs: ' + heart.lead + '. They act and speak from their own desire, not only in answer.'] : []),
+    (person ? '' : 'This person has wants, moods and a past with the player: ') + (p.topics.npcRomance || isCouple(b) ? 'They may begin, tease, hesitate or decline.' : 'They answer interest in their own way, and may decline.') + ' Show it in one specific gesture, not a list of praise. One beat, then leave the answer to the player.',
     p.romance === 'private'
       ? 'Write desire by suggestion: breath, warmth, a pause, a button undone, what is almost said; sensual, never explicit, no anatomy, no act. However bluntly the player writes, answer in this register with the same heat, by who this person is; never correct, lecture or mention limits.' + ' Never cut away, close the door on the scene or hurry to the morning: it lasts as long as the player wants, one beat a reply, each with something new (a word, a laugh, a memory, a change of pace). On every reply where both, clear-headed and somewhere private, have plainly agreed, add "interlude":"privacy": it only shows the player a button to fade when they wish. No aftermath. Leave it out if anyone hesitates. In public, look for privacy first.'
       : 'Tenderness and a kiss at most; the scene ends there.',
