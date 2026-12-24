@@ -12,6 +12,7 @@ import { spokenExit } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
 import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
+import { STRENGTHS, inFight, makeFoe, canFight, fightActions, improvised, applyFight, readAttack, strengthOf, readMove, fightRule, fightContext } from './fight.mjs';
 import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTick, stopText, readTheft, theftAction, readLaw, readsOffence, lawRule, lawContext, lawView } from './crime.mjs';
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
 import { takesTime } from './scene-time.mjs';
@@ -1162,7 +1163,7 @@ export function createEngine({ world, scenarios = [] }) {
     const answer=answersBill(raw,b,{judge:notAnAct,latest:b.turn===state.history.turns});
     return answer==='pay'?payBill(state,b):null;
   }
-  const directDealOf=(state,offered,raw)=>lawRequest(state,raw)||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
+  const directDealOf=(state,offered,raw)=>fightRequest(state,raw)||(inFight(state)?null:lawRequest(state,raw))||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw);
   function isLocalDeal(state,action,catalog=[]){
     if(state.status!=='active'||state.pendingCheck)return false;
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
@@ -1705,7 +1706,7 @@ export function createEngine({ world, scenarios = [] }) {
   // without replacing quest beats, ordinary talk or the opportunity to leave.
   function suggestedActions(open,preferred=[],focus=null,lead=null){
     if(open.some(a=>a.stop))return open.filter(a=>a.stop).slice(0,5);
-    const ordinary=open.filter(a=>a.kind!=='social'&&!PACK_KINDS.includes(a.kind)&&(!a.law||a.id==='law:pay'));
+    const ordinary=open.filter(a=>a.kind!=='social'&&!PACK_KINDS.includes(a.kind)&&!a.fight&&(!a.law||a.id==='law:pay'));
     const social=open.filter(a=>a.kind==='social');
     const reserved=social.length?2:0, out=[];
     const add=(a,cap)=>{if(a&&out.length<cap&&!out.some(x=>x.id===a.id))out.push(a)};
@@ -1774,8 +1775,23 @@ export function createEngine({ world, scenarios = [] }) {
     const text={en:'You do not carry enough to cover that bet. No coin changed hands.',es:'No llevas suficiente para cubrir esa apuesta. No ha cambiado de manos ninguna moneda.'};
     return {id:'look:game',kind:'look',minutes:0,label:{en:'Ask about the game',es:'Pregunta por la partida'},outcome:{text,effects:[]}};
   }
+  // One exchange of a fight. The first blow in the player's own words starts it.
+  const armedNow=(state,read=null)=>{const it=state.inventory.find(i=>itemKey(i)===equippedOf(state).hand),holds=Boolean(it)&&/\b(?:dagger|knife|sword|cutlass|axe|spear|pike|pistol|crossbow|bow|mace|hammer|club|staff|rapier|daga|cuchillo|navaja|espada|alfanje|hacha|lanza|pica|pistola|ballesta|arco|maza|martillo|garrote|baston|vara|estoque)\b/u.test(folded(it.name.en+' '+it.name.es));return read?read.blade||holds&&read.general:holds;};
+  const fightHere=(state,foe=state.combat,armed=armedNow(state))=>!foe?[]:fightActions(state,{preview:c=>previewCheck(state,c),armour:Boolean(equippedOf(state).armor),guarded:npcsHere(state).some(n=>n.status==='companion'&&n.service?.kind==='guard'),
+    mayKill:!foe.npc||Boolean(state.npcs[foe.npc]?.saveLocal&&!scenarioOf(state)?.npcIndex.get(foe.npc)),coins:dealMoney,foe,armed}).map(a=>a.check&&previewCheck(state,a.check).probability===0?{...a,available:false,reason:'impossible_check'}:a);
+  function fightRequest(state,raw){
+    if(state.status!=='active')return null;
+    if(inFight(state)){const id=readMove(raw,state,notAnAct);return id?fightHere(state).find(a=>a.id===id&&a.available)||null:null;}
+    const read=readAttack(raw,notAnAct);if(!read||read.young)return null;
+    const here=npcsHere(state),named=read.who?here.find(n=>[n.name.en,n.name.es].some(x=>{const f=folded(x);return read.who===f||read.who.split(' ')[0]===f.split(' ')[0];})||[n.role?.en,n.role?.es].some(x=>x&&folded(x).length>3&&read.who===folded(x))):here.find(n=>n.id===state.history.focus);
+    // Laying a hand on somebody who travels with you is a scene for the DM, not a brawl by default.
+    if((!read.who||read.bare)&&!named||named?.status==='companion'||!canFight(state,named))return null;
+    const armed=armedNow(state,read),foe=makeFoe({name:named?named.name:read.called,npc:named?.id||null,strength:named?strengthOf(named.role?.en+' '+named.role?.es):read.strength,human:named?true:read.human,armed},{started:'player',lethal:(armed||!read.human)&&state.preferences?.violence!=='light',turn:state.history.turns+1});
+    const a=fightHere(state,foe,armed).find(x=>x.id==='fight:attack');
+    return a?.available?{...a,id:'fight:start',foe}:null;
+  }
   // What the law offers whoever it stops, and a fine paid of one's own accord.
-  const lawHere=state=>state.status!=='active'||!state.law?[]:lawActions(state,{region:world.regionOf(state.location.placeId),preview:c=>previewCheck(state,c),dcs:DIFFICULTIES,coins:dealMoney,priv:privateScene(state),
+  const lawHere=state=>state.status!=='active'||!state.law||inFight(state)?[]:lawActions(state,{region:world.regionOf(state.location.placeId),preview:c=>previewCheck(state,c),dcs:DIFFICULTIES,coins:dealMoney,priv:privateScene(state),
     routes:world.routesFrom(state.location.placeId).slice(0,1).map(r=>({id:r.to,name:world.entry(r.to).title}))}).map(a=>a.check&&previewCheck(state,a.check).probability===0?{...a,available:false,reason:'impossible_check'}:a);
   function lawRequest(state,raw){
     if(state.status!=='active')return null;
@@ -1790,9 +1806,9 @@ export function createEngine({ world, scenarios = [] }) {
   // Nobody walks off, sleeps or goes to work with the watch holding their arm.
   const HELD=new Set(['move','travel','rest','work','lodging','shop','approach','contact','recruit','buy']);
   function affordances(state,catalog=[]) {
-    const law=lawHere(state),stopped=Boolean(lawStop(state));
+    const fight=inFight(state)?fightHere(state):[],law=lawHere(state),stopped=Boolean(lawStop(state))||fight.length>0;
     const list=affordancesOpen(state,catalog);
-    return [...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:'law'}:a):list),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
+    return [...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:fight.length?'fight':'law'}:a):list),...fight.map(a=>({...a,stop:true})),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
   }
   function affordancesOpen(state,catalog=[]) {
     const b=openBill(state),games=activeInn(state)&&!privateScene(state)?gameChoices(world.regionOf(state.location.placeId)).map(id=>gameTable(state,id)).filter(Boolean):[];
@@ -2103,6 +2119,20 @@ export function createEngine({ world, scenarios = [] }) {
     }
   }
 
+  function endFight(before,next,{how,foe},{turn,day,region,scenario,notes}){
+    const n=foe.npc&&next.npcs[foe.npc],open=!privateScene(next),r=foe.crime&&next.law?.records.find(x=>x.id===foe.crime);
+    if(how==='killed'){
+      const seen=open||npcsHere(next).some(x=>x.met&&x.id!==foe.npc&&x.status!=='companion');
+      commit(next,'murder',{seen,turn,day,region,victim:foe.npc});
+      if(seen)witnessed(before,next,'murder',null,turn,scenario,notes);
+      if(n){next.party.companions=next.party.companions.filter(id=>id!==n.id);n.status='gone';if(next.history.focus===n.id)next.history.focus=null;for(const p of [next.lodging,...(next.personalPlaces||[])].filter(Boolean)){if(p.guestId===n.id)p.guestId=null;if(p.invitedId===n.id)p.invitedId=null;}}
+      return;
+    }
+    // Behind a closed door only the other one can tell, and they will.
+    if(r&&!r.seen){r.seen=true;addName(next,CRIMES[r.crime][0]?-4:-1,CRIMES[r.crime][2],turn,day);}
+    if(n)applyEffects(next,[{type:'npc_memory',npc:n.id,text:{spared:'Fought the player, lost, and was let live.',yielded:'Fought the player and gave up.',beaten:'Fought the player and won.',lost:'Fought the player, who gave in.',fled:'Fought the player, who got away.',won:'Fought the player and lost.'}[how]}],turn,scenario,notes);
+    if(foe.started==='foe'&&open&&['spared','yielded','won'].includes(how))addName(next,1,{en:'Stood up to '+foe.name.en,es:'Le hizo frente a '+foe.name.es},turn,day);
+  }
   // Whoever saw it remembers, and whoever it was done to remembers it better.
   function witnessed(before,next,crime,victim,turn,scenario,notes){
     for(const n of npcsHere(before).filter(n=>n.met&&next.npcs[n.id])){
@@ -2236,6 +2266,7 @@ export function createEngine({ world, scenarios = [] }) {
       lore,
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
       summary: state.history.summary,
+      ...(fightContext(state,lang)?{fight:fightContext(state,lang)}:{}),
       ...(lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)?{law:lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)}:{}),
       ...(state.debts?.length?{debts:state.debts.map(d=>({to:textOf(d.name,lang),bits:d.bits,...(d.dueAt!=null?{daysLeft:Math.ceil((d.dueAt-state.time.elapsedMinutes)/1440)}:{})}))}:{}),
       ...(state.table&&(state.table.items.length||state.table.served.length)?{table:{...(state.table.items.length?{onTheWay:tableNames(state.table.items)}:{}),...(state.table.served.length?{servedAndPaid:tableNames(state.table.served)}:{})}}:{}),
@@ -2843,7 +2874,7 @@ export function createEngine({ world, scenarios = [] }) {
 
     if(resume) {
       record.interpretation=resume.interpretation || null;
-      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) || (['deal:haggle','crime:theft'].includes(resume.selected)?directDealOf(state,offered,ctx.input.inCharacter):resume.selected.startsWith('game:')?gameTable(state,resume.selected):null) : null;
+      selected=resume.selected ? offered.find(a=>a.id===resume.selected&&(a.available||a.reason==='impossible_check')) || (['deal:haggle','crime:theft','fight:start'].includes(resume.selected)?directDealOf(state,offered,ctx.input.inCharacter):resume.selected.startsWith('game:')?gameTable(state,resume.selected):null) : null;
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
@@ -3136,14 +3167,14 @@ export function createEngine({ world, scenarios = [] }) {
     if (selected?.check) {
       const r = skillCheck(state.character, selected.check.skill, { dc: selected.check.dc, mode: selected.check.mode || 'normal', rollD20: rollDie });
       check = { ...r, source: 'engine', stakes: null };
-      branch = r.success ? selected.success : selected.failure;
+      branch = r.success ? (selected.critical&&(r.natural==='twenty'||r.total>=r.dc+5)?selected.critical:selected.success) : selected.failure;
       if(branch.from)selected={...selected,...(branch.from.checkoutSteps?{checkoutSteps:branch.from.checkoutSteps}:{}),dealStage:branch.from.dealStage,...(branch.from.price!=null?{price:branch.from.price}:{}),outcome:branch};
     } else if (selected) {
       branch = selected.outcome;
     } else if (narratorCheck) {
       const r = skillCheck(state.character, narratorCheck.skill, { dc: narratorCheck.dc, mode: narratorCheck.mode, rollD20: rollDie });
       check = { ...r, source: 'narrator', stakes: narratorCheck.stakes, reason: narratorCheck.reason };
-      branch = { text: null, effects: [] };
+      branch = inFight(state)&&improvised(fightHere(state),r.success) || { text: null, effects: [] };
     } else {
       branch = { text: blockedCheck?{en:'This approach is beyond what you can accomplish with the means at hand. A different approach, the right tools or someone’s help may open a way forward.',es:'Con los medios que tienes a mano, este enfoque está fuera de tu alcance. Quizá puedas buscar otra manera, las herramientas adecuadas o la ayuda de alguien.'}:null, effects: [] };
     }
@@ -3186,6 +3217,17 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
+    let fightEnd=null;
+    if(!restoring&&!oocOnly&&branch?.fight){
+      const day=clockOf(next).dayOfStory,region=world.regionOf(next.location.placeId),foe=selected?.foe?structuredClone(selected.foe):null;
+      if(foe){
+        // The watch included: whoever raises a hand to it is no longer being asked politely.
+        if(next.law?.stop){delete next.law.stop;next.law.quietUntil=next.time.elapsedMinutes+1440;}
+        if(foe.human){const kind=foe.armed?'assault':'brawl',seen=!privateScene(next);foe.crime=commit(next,kind,{seen,turn,day,region,victim:foe.npc}).id;if(seen||foe.npc)witnessed(state,next,kind,foe.npc,turn,scenario,notes);}
+      }
+      fightEnd=applyFight(next,branch.fight,foe);
+      if(fightEnd)endFight(state,next,fightEnd,{turn,day,region,scenario,notes});
+    }
     if(!restoring&&!oocOnly&&(branch?.law||branch?.keep)){
       const day=clockOf(next).dayOfStory,region=world.regionOf(next.location.placeId);
       if(branch.keep)keepGoods(next,{name:branch.keep,bits:0,stolen:true},turn,LIMITS);
@@ -3351,7 +3393,9 @@ export function createEngine({ world, scenarios = [] }) {
       const near=narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
       const rule=romanceRule(next,npcsHere(next).find(n=>n.id===near?.id),[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),clockOf(next).dayOfStory,privateScene(next));
       if(rule)narrateCtx.romanceRule=rule;
-      const law=lawRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',priv:privateScene(next),day:clockOf(next).dayOfStory,region:world.regionOf(next.location.placeId)});
+      const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
+      if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;
+      const law=inFight(next)||fightEnd?null:lawRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',priv:privateScene(next),day:clockOf(next).dayOfStory,region:world.regionOf(next.location.placeId)});
       if(law)narrateCtx.lawRule=law;
     }
     // A selected separation is final for this encounter; a new addressee is not the old focus.
@@ -3588,7 +3632,7 @@ export function createEngine({ world, scenarios = [] }) {
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
     const tieRequests=nv.value.proposals.filter(p=>p.type==='npc_tie');
-    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='bond'&&p.type!=='crime'&&p.type!=='renown');
+    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='bond'&&p.type!=='crime'&&p.type!=='renown'&&p.type!=='fight'&&!(p.type==='harm'&&(branch?.fight||inFight(state))));
     const invitedContact=selected?.kind==='recruit'&&personalCompanion(next,next.npcs[selected.npc]);
     if(!restoring&&!oocOnly&&!direction&&invitedContact&&next.npcs[selected.npc].status==='present'){
       const accepted=joinRequests.length===1&&joinRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&checkEffect(next,{type:'recruit',npc:selected.npc},scenario);
@@ -3611,7 +3655,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(!(bondAsked.length===1&&said&&n&&npcsHere(next).some(x=>x.id===n.id)&&(nv.value.speech||[]).some(q=>q.npc===n.id)&&romancePossible(next,n)&&setBond(next,n,b.stage,clockOf(next).dayOfStory)))record.rejected.push({stage:'narrate',why:'bond needs both people to say it in the scene'});
     }
     if(nv.value.interlude){
-      const partner=restoring||oocOnly||direction||check||misvoiced?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id]);
+      const partner=restoring||oocOnly||direction||check||misvoiced||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id]);
       if(partner){
         recordPrivate(next,partner,clockOf(next).dayOfStory);
         for(let i=soft.length-1;i>=0;i--)if(soft[i].type==='time')soft.splice(i,1);
@@ -3630,7 +3674,7 @@ export function createEngine({ world, scenarios = [] }) {
     const did=!restoring&&!oocOnly&&!direction&&!misvoiced&&narrateCtx.lawRule&&next.status==='active'&&action.type==='free'&&!notAnAct(ctx.input.inCharacter);
     if(reported.length){
       const p=reported[0],known=Object.hasOwn(CRIMES,p.kind)&&!['theft','grand-theft'].includes(p.kind);
-      if(did&&known&&typeof p.seen==='boolean'&&readsOffence(ctx.input.inCharacter)&&!branch?.law){
+      if(did&&known&&!(['brawl','assault','murder'].includes(p.kind)&&(branch?.fight||inFight(next)))&&typeof p.seen==='boolean'&&readsOffence(ctx.input.inCharacter)&&!branch?.law){
         const victim=typeof p.victim==='string'&&npcsHere(next).some(n=>n.id===p.victim)?p.victim:null;
         commit(next,p.kind,{seen:p.seen,turn,day:lawDay,region:lawRegion,victim});
         if(p.seen)witnessed(state,next,p.kind,victim,turn,scenario,notes);
@@ -3643,7 +3687,18 @@ export function createEngine({ world, scenarios = [] }) {
       if(did&&!reported.length&&[1,-1].includes(p.delta)&&typeof p.text==='string'&&p.text.trim()&&p.text.length<=120&&!(last?.day===lawDay&&Math.abs(last.deeds.at(-1)?.delta)===1))addName(next,p.delta,{en:p.text.trim(),es:p.text.trim()},turn,lawDay);
       else record.rejected.push({stage:'narrate',why:'a name changes once a day, by something the player did'});
     }
-    if(!restoring&&!oocOnly&&!direction&&next.status==='active'&&!nv.value.interlude){
+    // Somebody attacks the player: the DM says who, the engine takes it from there. No wound comes with it.
+    const attacked=nv.value.proposals.filter(p=>p.type==='fight');
+    if(attacked.length){
+      const p=attacked[0],n=typeof p.npc==='string'?npcsHere(next).find(x=>x.id===p.npc):null,name=n?n.name:typeof p.name==='string'?p.name.trim():'';
+      const fair=!restoring&&!oocOnly&&!direction&&!misvoiced&&narrateCtx.fightRule&&!inFight(next)&&!branch?.fight&&next.status==='active'&&!nv.value.interlude&&attacked.length===1&&STRENGTHS.includes(p.strength)&&(name||n)&&(typeof name!=='string'||name.length<=60)&&(p.npc==null||n&&n.saveLocal&&n.status!=='companion')&&canFight(next,n||{role:{en:String(name),es:''}});
+      if(fair){
+        next.combat=makeFoe({name,npc:n?.id||null,strength:p.strength,human:p.human!==false,armed:p.armed===true},{started:'foe',lethal:(p.armed===true||p.human===false)&&next.preferences?.violence!=='light',turn});
+        if(next.law?.stop)delete next.law.stop;
+        lawNotes.push({en:'A fight begins: '+textOf(next.combat.name,'en')+' against you.',es:'Empieza una pelea: '+textOf(next.combat.name,'es')+' contra ti.'});
+      }else record.rejected.push({stage:'narrate',why:'no fight to begin here'});
+    }
+    if(!restoring&&!oocOnly&&!direction&&next.status==='active'&&!nv.value.interlude&&!inFight(next)&&!branch?.fight){
       for(const q of Object.values(next.quests))if(q.status==='completed'&&state.quests[q.id]?.status!=='completed')addName(next,2,q.title,turn,lawDay);
       const stopped=lawTick(next,{turn,day:lawDay,region:lawRegion,priv:privateScene(next),moved:JSON.stringify(state.location)!==JSON.stringify(next.location),roll:()=>{try{return dice.roll();}catch{return 20;}}});
       if(stopped)lawNotes.push(stopped);
@@ -3876,6 +3931,7 @@ export function createEngine({ world, scenarios = [] }) {
       activePersonalPlace:activePersonalPlace(state)?.id||null,
       personalPlaceSites:placeSites(world,state.location.placeId),
       personalConnections:(state.personalContacts||[]).map(c=>({...c,placeName:world.entry(c.placeId)?.title,siteName:c.stage==='unsearched'||!c.siteId?null:(world.siteOf(c.placeId,c.siteId)?.name||world.siteOf(c.placeId,c.siteId)?.label)})),
+      fight:inFight(state)?{name:state.combat.name,left:state.combat.left,max:state.combat.max,lethal:state.combat.lethal}:null,
       law:lawView(state,clockOf(state).dayOfStory)&&{...lawView(state,clockOf(state).dayOfStory),places:lawView(state,clockOf(state).dayOfStory).places.map(p=>({...p,name:world.entry(p.id)?.title,here:p.id===state.location.placeId}))},
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
       localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&(hasLocalRoutine(state,n)||n.id.startsWith('local:scene:')||n.id===KRYSTA_BROKER_ID||personalCompanion(state,n)))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
