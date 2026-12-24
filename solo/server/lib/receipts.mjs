@@ -66,6 +66,6 @@ export function keepGoods(state, bill, turn, limits) {
   const id = 'custom:item:' + turn;
   if (state.inventory.length >= limits.inventory || state.inventory.some(i => i.id === id)) return false;
   state.inventory.push({ id, localId: id, name: { en: bill.name, es: bill.name }, qty: 1, source: 'alpha-inventory', acquiredTurn: turn,
-    details: { kind: 'other', description: '', origin: '', acquisition: 'Bought for ' + bill.bits + ' Bits', documentation: '', assessment: '' } });
+    details: { kind: 'other', description: '', origin: '', acquisition: bill.stolen ? 'Stolen' : 'Bought for ' + bill.bits + ' Bits', documentation: '', assessment: '' } });
   return true;
 }

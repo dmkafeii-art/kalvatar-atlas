@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: crime, the law and a name in each town (`flare/solo-crime`)
+
+- Second of Kafeii's three. `crime.mjs`. Offences, fines, agencies, bribes and bounties are the Atlas's (`adventurers.json`, `law`); a test compares them. **How often the watch comes, sentence lengths in days, exile by ship and what a name is worth are house rules, not canon.**
+- Theft in the player's own words is a Stealth roll. Unseen: coins or the thing itself, and nobody knows. Seen: nothing gained, a fine on record, the victim and witnesses remember. A stolen kiss, a question, a quote or somebody else's theft is not a crime.
+- Violence and other offences are reported by the DM (`{"type":"crime"}`), accepted only for what the player did in their own words that turn. Fists are a brawl; the DM decides self-defence.
+- Someone wanted may be stopped outdoors. Pay, give yourself up, talk, bribe or run; two of them can make it worse. Movement, sleep and work wait until it is settled. Fines can also be settled beforehand. Murder has no fine.
+- Each town keeps a name from -10 to 10: crimes lower it, finished quests and public good deeds raise it, a bad one fades with time. It changes how hard strangers are to persuade and what the DM knows they have heard.
+- Optional `state.law`. New panel "Your name and the law". Client v79. No migration, model, budget or canon change. `server-crime-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: private moments the save remembers (`flare/solo-intimacy`)
 
 - Kafeii asked for intimacy first, then crime and reputation, then combat. This is the first. It stays non-explicit: fade to black is unchanged.

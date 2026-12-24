@@ -496,7 +496,7 @@ function actionFamily(a){
  if(['work','activity','quest','contact','initiative'].includes(a.kind)||/^(?:beat:|search:|director:)/u.test(a.id))return 'adventure';
  return 'other';
 }
-const actionReasons={bonus_limit:['Límite de bonificación diaria','Daily bonus limit'],worked_today:['Límite de trabajo o paga diaria','Daily work or wage limit'],work_hours:['La tarea debe terminar antes de las 18:00','Task must finish by 18:00'],too_exhausted:['Necesitas descansar','You need rest'],purse_full:['Bolsa llena','Purse full'],party_full:['Grupo completo','Party full'],not_enough_trust:['Falta confianza','Not enough trust'],purse:['Fondos insuficientes','Insufficient funds'],graveday:['No se zarpa en Graveday','No sailing on Graveday'],impossible_check:['No es posible con este enfoque','Not achievable with this approach'],inventory_full:['Inventario lleno','Inventory full'],not_hurt:['No estás herido','You are not hurt']};
+const actionReasons={bonus_limit:['Límite de bonificación diaria','Daily bonus limit'],worked_today:['Límite de trabajo o paga diaria','Daily work or wage limit'],work_hours:['La tarea debe terminar antes de las 18:00','Task must finish by 18:00'],too_exhausted:['Necesitas descansar','You need rest'],purse_full:['Bolsa llena','Purse full'],party_full:['Grupo completo','Party full'],not_enough_trust:['Falta confianza','Not enough trust'],purse:['Fondos insuficientes','Insufficient funds'],graveday:['No se zarpa en Graveday','No sailing on Graveday'],impossible_check:['No es posible con este enfoque','Not achievable with this approach'],inventory_full:['Inventario lleno','Inventory full'],law:['La ley te tiene retenido','The law is holding you'],not_hurt:['No estás herido','You are not hurt']};
 function subgroup(a){return a.id==='shop:inn'?'inn':a.id.startsWith('shop:')?'shop':a.kind||'other'}
 function subgroupLabel(kind){return kind==='inn'?tr('Visitar posadas','Inn visits'):kind==='shop'?tr('Visitar tiendas','Shop visits'):loc(groupLabels[kind]||['Otras opciones','Other options'])}
 function composeActionRow(a,locked){
@@ -784,6 +784,16 @@ function relationshipCard(n,locked,compact=false){
  }
  return card;
 }
+function renderLaw(locked){
+ const places=view.law?.places||[],panel=$('lawPanel');set('lawTitle',tr('Tu nombre y la ley','Your name and the law')+(places.some(p=>p.wanted.length)?' · '+tr('Te buscan','Wanted'):''));
+ set('lawHint',tr('Lo que se dice de ti en cada población, y lo que la ley tiene anotado. Lo que nadie vio no aparece.','What each town says of you, and what the law has written down. What nobody saw is not here.'));
+ if(view.law?.stopped)panel.open=true;
+ textList('lawPlaces',places.map(p=>{const card=el('article',null,'connection-card');card.append(el('strong',loc(p.name)),el('small',loc(p.word)+(p.score?' ('+signed(p.score)+')':''),'muted'));
+  for(const w of p.wanted)card.append(el('p',loc(w.name)+' · '+tr('multa: ','fine: ')+w.fine+tr(' Olas',' Bits')+' · '+tr('día ','day ')+w.day));
+  if(p.bounty)card.append(el('p',tr('Precio por tu cabeza: ','Price on your head: ')+p.bounty+tr(' Olas',' Bits')));
+  for(const d of p.deeds)card.append(el('p',signed(d.delta)+' · '+loc(d.text),'muted'));
+  if(p.here)for(const a of (view.actions||[]).filter(a=>a.id.startsWith('law:')&&a.available))card.append(choiceButton(loc(a.label),a.id,locked,'local-action'));return card}),tr('Aquí todavía nadie tiene nada que decir de ti.','Nobody has anything to say about you yet.'));
+}
 function renderRelationships(locked){
  const met=Object.values(view.npcs||{}),bonds=view.socialRelationships?.bonds||{},ties=view.socialRelationships?.ties||[];
  const companionIds=view.party?.companions||[];
@@ -855,7 +865,7 @@ function renderGame(){$('updateNow').disabled=busy;if(!view||!save)return;const 
  if(advanced)set('advancedSummary',[loc(ADVENTURE_CLASSES[c.adventure.class]),tr('Nivel ','Level ')+c.adventure.level,advanced.subclass,tr('Competencia ','Proficiency ')+signed(proficiencyBonus(c)),tr('Iniciativa ','Initiative ')+signed(activeAttributes.finesse)].filter(Boolean).join(' · '));
  const stats=$('heroStats');stats.replaceChildren();for(const key of ATTRIBUTES){const item=el('div',null,'stat');item.append(el('span',loc(labels[key])+(advanced?' · '+advanced.scores[key]:'')),el('strong',signed(activeAttributes[key])));stats.append(item)}
  const hs=$('heroSkills');hs.replaceChildren();for(const [key,skill] of Object.entries(SKILLS)){const b=skillBonus(c,key),row=el('div',null,'stat');row.append(el('span',loc(skill.label)+(b.proficiency?' ★':'')),el('strong',signed(b.modifier)));hs.append(row)}
- renderRelationships(locked||defeated||ended);set('preferencesShortcut',tr('Session Zero','Session Zero'));$('preferencesShortcut').disabled=busy||!!pending||!!waitingRoll;$('savePreferences').disabled=busy||!!pending||!!waitingRoll;set('inventoryShortcut',tr('Inventario','Inventory')+' · '+(v.inventory||[]).reduce((n,i)=>n+i.qty,0));renderInventory(v,locked,defeated);renderInventoryEditor(locked||defeated||ended);textList('quests',Object.values(v.quests||{}).map(q=>line(loc(q.title),loc(statusLabels[q.status]||q.status))));textList('factions',Object.entries(v.factions||{}).map(([id,f])=>line(loc(catalog.factions.find(x=>x.id===id)?.name||id),signed(f.standing))));
+ renderRelationships(locked||defeated||ended);set('preferencesShortcut',tr('Session Zero','Session Zero'));$('preferencesShortcut').disabled=busy||!!pending||!!waitingRoll;$('savePreferences').disabled=busy||!!pending||!!waitingRoll;set('inventoryShortcut',tr('Inventario','Inventory')+' · '+(v.inventory||[]).reduce((n,i)=>n+i.qty,0));renderInventory(v,locked,defeated);renderInventoryEditor(locked||defeated||ended);renderLaw(locked||defeated||ended);textList('quests',Object.values(v.quests||{}).map(q=>line(loc(q.title),loc(statusLabels[q.status]||q.status))));textList('factions',Object.entries(v.factions||{}).map(([id,f])=>line(loc(catalog.factions.find(x=>x.id===id)?.name||id),signed(f.standing))));
  renderWorldOpportunities(locked||defeated||ended);renderObjectives(locked||defeated||ended);renderLivingOrigins(locked||defeated||ended);renderRequestStall(locked||defeated||ended);renderConnections(locked||defeated);renderPlaces(locked||defeated);renderJournal();renderWorkspaceHud(v,c,focus);$('export').href='/api/solo/saves/'+save.id+'/export';$('journalExport').href=$('export').href;$('exportText').href=$('export').href+'?format=text';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
 }
 const connectionKinds={friend:['Amistad','Friend'],family:['Familiar','Family'],mentor:['Mentor','Mentor'],rival:['Rival','Rival'],partner:['Vínculo romántico','Romantic connection'],other:['Otro vínculo','Other connection']};
