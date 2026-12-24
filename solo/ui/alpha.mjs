@@ -754,6 +754,7 @@ function relationshipCard(n,locked,compact=false){
  if(url){const img=el('img');img.src=url;img.alt='';img.loading='lazy';header.append(img)}
  const info=el('div',null,'relationship-identity');info.append(el('strong',loc(n.name)),el('small',loc(n.role),'muted'));
  const badge=el('span',loc(bondLabels[mood]||bondLabels.neutral),'relationship-mood '+mood);info.append(badge);
+ if(n.bond){const since=n.bond.since?tr(' desde el día ',' since day ')+n.bond.since:'';info.append(el('small',n.bond.stage==='together'?tr('Están juntos','Together')+since:n.bond.stage==='ended'?tr('Fueron pareja','Once together'):tr('Hay algo entre ustedes','There is something between you'),'relationship-bond'))}
  if(compact){
   const presence=view.companionPresence?.find(p=>p.id===n.id);
   if(presence)info.append(el('small',presence.present?tr('Contigo','With you'):tr('Espera afuera','Waiting outside'),'muted'));
