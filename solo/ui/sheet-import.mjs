@@ -2,7 +2,7 @@
 // This adapter produces a review draft, never a save, an inventory grant or a rules override.
 import {readCharacterPdf} from '../../character-pdf.mjs?v=2';
 import {ATTRIBUTES,MODIFIERS,validateAttributes} from '../rules.mjs?v=2';
-import {ADVENTURE_CLASSES,SKILLS,MAX_TRAINED_SKILLS,MAX_SHEET_REFERENCE} from '../character.mjs?v=7';
+import {ADVENTURE_CLASSES,SKILLS,MAX_TRAINED_SKILLS,MAX_SHEET_REFERENCE} from '../character.mjs?v=8';
 
 export {readCharacterPdf};
 const clean=(v,max=2400)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,max):'';

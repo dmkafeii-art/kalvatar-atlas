@@ -1,5 +1,6 @@
 // Living World 01: canonical anchors, with explicitly save-local scheduling.
 // This registry references only published Atlas entries. It is not a new geographic chart or timeline.
+import { effectiveAttributes } from '../../character.mjs';
 import { npcPersonality } from './npc-personalities.mjs';
 import { syncLocalRoutines, localRoutineView, routineWaitActions } from './npc-routines.mjs';
 const pair=(en,es)=>({en,es});
@@ -121,7 +122,7 @@ export function playerSocialContext(world,state) {
  const homeland=world.lore.homelands.find(h=>h.id===c.origin?.homeland);
  return { people:people?{id:people.id,name:people.name[lang],summary:(world.entry(people.id)?.summary?.[lang]||'').slice(0,240)}:null,
   homeland:homeland?{name:homeland.name[lang],region:homeland.region}:null,
-  familiarity,region,source:familiarity==='unknown'?null:'adventurers.json#folk.npc.weights',presence:c.attributes.presence };
+  familiarity,region,source:familiarity==='unknown'?null:'adventurers.json#folk.npc.weights',presence:effectiveAttributes(c).presence,might:effectiveAttributes(c).might };
 }
 export function livingScene(world,state,clock){
  const loc=state.location,venue=venueFor(loc.placeId,loc.siteId),visit=shipVisit(world,clock);
@@ -178,10 +179,14 @@ const MANNERS=[['shows it openly','lo muestra sin disimulo'],['hides it behind g
 const TRAVELLED=/\b(?:innkeeper|sailor|captain|merchant|trader|guard|hunter|guide|porter|dock\w*|harbor\w*)\b/iu;
 export const knowsPlayer=n=>Boolean(n&&(n.status==='companion'||n.service||n.lastExchange?.player||n.memory?.length||['trust','respect','affection'].some(k=>n.relationship?.[k])));
 export function firstImpression(social,npc,lang) {
- if(!social?.people||!['uncommon','rare'].includes(social.familiarity))return null;
+ const es=lang==='es'?1:0,stunning=social?.presence>=4,towering=social?.might>=5;
+ const look=[stunning?['the player’s presence stops them for a heartbeat; how they take it depends on who they are','la presencia del jugador los detiene un latido; cómo lo toman depende de quién es cada uno'][es]:'',towering?['they measure that strength with their eyes','miden esa fuerza con la mirada'][es]:''].filter(Boolean).join('; ');
+ const foreign=Boolean(social?.people)&&['uncommon','rare'].includes(social.familiarity);
+ if(!foreign&&!look)return null;
  if(knowsPlayer(npc))return {knowsPlayer:true};
- const es=lang==='es'?1:0,h=[...String(npc.id)].reduce((n,c)=>(n*33+c.codePointAt(0))>>>0,11);
+ if(!foreign)return {firstSight:look+(es?'. Una sola vez.':'. Once only.')};
+ const h=[...String(npc.id)].reduce((n,c)=>(n*33+c.codePointAt(0))>>>0,11);
  const manner=MANNERS[TRAVELLED.test(npc.role?.en||'')?[1,2,3][h%3]:h%4][es];
  const what=STANDS_OUT[social.people.id]?.[es]||(es?'una segunda mirada':'a second look');
- return {firstSight:(es?'Gente de este pueblo es ':'This people is ')+(social.familiarity==='rare'?(es?'muy rara aquí: ':'very rare here: '):(es?'poco común aquí: ':'uncommon here: '))+what+'; '+manner+(es?'. Una sola vez, sin estereotipos.':'. Once only, no stereotypes.')};
+ return {firstSight:(es?'Gente de este pueblo es ':'This people is ')+(social.familiarity==='rare'?(es?'muy rara aquí: ':'very rare here: '):(es?'poco común aquí: ':'uncommon here: '))+what+'; '+manner+(es?'':'')+(look?'; '+look:'')+(es?'. Una sola vez, sin estereotipos.':'. Once only, no stereotypes.')};
 }

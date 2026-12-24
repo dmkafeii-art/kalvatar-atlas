@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (23 Dec):** a night out for two: rooms, shared time, going up together. Branch `flare/solo-evening`.
+- **In review — Flare (23 Dec):** friends share the room, stats and weapons matter. Branch `flare/solo-stats`.
+
+- **Merged — Flare (23 Dec, #219):** a night out for two: rooms, shared time, going up together. Branch `flare/solo-evening`.
 
 - **Merged — Flare (23 Dec, #218):** fading to black is the player's choice. Branch `flare/solo-fade-choice`.
 

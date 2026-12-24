@@ -38,3 +38,16 @@ export function spokenExit(text) {
   }
   return where;
 }
+
+// Going up to one's own room, however it is told: "*tomo su mano y subimos juntos a la habitación*", "*entro al
+// cuarto con ella*", "*I lead her up to our room*". The caller decides who comes along.
+const UP = "(?:subo|subimos|subamos|voy|vamos|entro|entramos|entremos|regreso|regresamos|vuelvo|volvemos|nos vamos|me voy|nos retiramos|me retiro|(?:me )?(?:la|lo|los|las|te|nos) (?:llevo|subo|guio|conduzco|cargo)|(?:i|we|and|then) (?:\\p{L}+ )?(?:go|head|walk|climb|return|retire|step|slip|run|enter)|(?:i )?(?:lead|take|carry|bring) (?:her|him|them|you))";
+const ROOM_UP = [
+  new RegExp(LEAD + WISH + UP + WITH + " (?:de vuelta |las escaleras |en brazos )?(?:a|al|en|hacia|hasta) ?(?:(?:la|el|mi|nuestr[oa]) )?" + ROOM + '(?![\\p{L}])', 'u'),
+  new RegExp(LEAD + WISH + UP + " (?:\\p{L}+ )?(?:back )?(?:up )?(?:together )?(?:(?:in)?to |upstairs to )?(?:my|our|the) (?:rented )?room(?![\\p{L}])", 'u'),
+];
+export function goesUp(text) {
+  const f = fold(String(text || '').replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . ')).replace(/[^.!?;\n*]*\?/gu, ' ').replace(/[¿¡]/gu, ' ');
+  return f.split(/[.!;,:*\n]+|\s(?:y|e|and)\s/u).map(c => c.replace(/\s+/gu, ' ').trim()).some(c => c && !NOT.test(c) && !LATER.test(c) && ROOM_UP.some(r => r.test(c)));
+}
+export const byMyself = text => /(?<!\p{L})(?:sol[oa]|a solas conmigo|por mi cuenta|sin (?:ella|el|ellos|nadie)|alone|by myself|without (?:her|him|them|anyone))(?!\p{L})/u.test(fold(text));
