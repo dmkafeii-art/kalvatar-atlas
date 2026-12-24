@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In review — Flare (23 Dec, Kafeii's order: intimacy, crime and reputation, combat):** private moments remembered by the save, adults only. Branch `flare/solo-intimacy`.
+
 - **Merged — Flare (23 Dec, #212; limits removed at Kafeii's request):** table games and tavern talk at the inn. Branch `flare/solo-games`.
 
 - **Merged — Flare (23 Dec, #211):** the Adventurers tables as background for the DM. Branch `flare/solo-tables`.

@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 23 Dec — Flare: private moments the save remembers (`flare/solo-intimacy`)
+
+- Kafeii asked for intimacy first, then crime and reputation, then combat. This is the first. It stays non-explicit: fade to black is unchanged.
+- `romance.mjs`: a private moment needs a present, met, save-local adult who is not family. A role, note, memory or player biography that reads as under 18 locks romance, and the DM is told so. Never on a turn with a dice check. Canon people stay locked.
+- `npc.bond` (optional): stage (interest, together, ended), since which day, and the last private day. The stage changes only when the player says it in their own words and the other person answers in an attributed line. Partners registered under Connections count as together.
+- The DM gets a short `romance_rule` in the turn data only when it matters: one specific gesture, room to answer or decline, privacy first, an aftermath made of their own details. A moment takes an hour. The aftermath is now what the next reply follows from (before, it was lost).
+- Relationships panel shows the bond. Client v78, CSS v39. No migration, model, budget or canon change. `server-romance-check.mjs`, EN/ES. Not tried with the live models.
+
 ## 23 Dec — Flare: no limits at the table (`flare/solo-high-stakes`)
 
 - Kafeii's decision: no limit on stakes or on the number of games. Whoever wants to spend the day gambling may, with a real chance to win. Replaces the 20-Bit and three-a-day limits of #212.
