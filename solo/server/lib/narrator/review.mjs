@@ -207,6 +207,8 @@ function timeOfDay(text, facts, lang) {
   return out;
 }
 
+// The first check on its own, for the engine's guard.
+export const absentActs = (text, facts, lang) => absentSpeaks(String(text || ''), facts, lang === 'es' ? 'es' : 'en');
 export function reviewNarration(narration, facts = {}) {
   const text = String(narration || '');
   if (!text.trim()) return [];

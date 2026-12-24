@@ -19,8 +19,9 @@ const STREET = [
   new RegExp(LEAD + '(?:lead|take) (?:her|him|them|you) (?:outside|out of (?:the|this) (?:inn|tavern|shop|building)|out (?:in)?to the street)(?![\\p{L}])', 'u'),
 ];
 const HALL = [
+  new RegExp(LEAD + WISH + '(?:vuelvo|volvemos|volver|regreso|regresamos|regresar|voy|vamos|ir)' + WITH + ' al (?:salon|comedor)(?: comun)?(?![\\p{L}])', 'u'),
   new RegExp(LEAD + WISH + OUT + WITH + ' (?:de (?:la |mi |nuestra |esta )?|del (?:mi )?|de (?:el|nuestro|este) )' + ROOM + '(?![\\p{L}])', 'u'),
-  new RegExp(LEAD + WISH + '(?:bajo|bajamos|bajemos|bajar)' + WITH + ' (?:a (?:comer|cenar|desayunar|la posada|la taberna|la sala)|al (?:salon|comedor|comun)|las escaleras|por las escaleras|juntos|juntas)(?![\\p{L}])', 'u'),
+  new RegExp(LEAD + WISH + '(?:bajo|bajamos|bajemos|bajar)' + WITH + ' (?:a (?:comer|cenar|desayunar|la posada|la taberna|la sala)|al (?:salon|comedor|comun)|(?:las )?escaleras abajo|las escaleras|por las escaleras|juntos|juntas)(?![\\p{L}])', 'u'),
   new RegExp(LEAD + WISH + "(?:leave|exit|step out of|walk out of) (?:the|my|our|this) room(?![\\p{L}])", 'u'),
   new RegExp(LEAD + WISH + '(?:go|walk|head|come)(?: back)? (?:downstairs|down the stairs)(?![\\p{L}])', 'u'),
 ];
@@ -46,8 +47,23 @@ const ROOM_UP = [
   new RegExp(LEAD + WISH + UP + WITH + " (?:de vuelta |las escaleras |en brazos )?(?:a|al|en|hacia|hasta) ?(?:(?:la|el|mi|nuestr[oa]) )?" + ROOM + '(?![\\p{L}])', 'u'),
   new RegExp(LEAD + WISH + UP + " (?:\\p{L}+ )?(?:back )?(?:up )?(?:together )?(?:(?:in)?to |upstairs to )?(?:my|our|the) (?:rented )?room(?![\\p{L}])", 'u'),
 ];
+// Not a list of sentences: the player's own movement (I, we, or taking somebody along) and, a few words later in the
+// same breath, a room or the way up. Said aloud it counts when it includes the other: "vamos al cuarto, Nell".
+const ME = "(?:sub(?:o|imos|amos)|voy|vamos|vayamos|vamonos|(?:me|nos) (?:voy|vamos|retiro|retiramos|escapo|escapamos|meto|metemos|encierro|encerramos)|regres(?:o|amos|emos)|vuelvo|volvemos|volvamos|entr(?:o|amos|emos)|corr(?:o|emos|amos)|camin(?:o|amos|emos)|llev(?:o|amos|emos)|jal(?:o|amos)|arrastr(?:o|amos)|tir(?:o|amos) de|gui(?:o|amos)|conduzco|carg(?:o|amos)|empuj(?:o|amos)|acompan(?:o|amos)|(?:quiero|queremos|quisiera|voy a|vamos a|nos vamos a|me voy a|prefiero|necesito|toca|mejor) (?:subir|ir|irnos|irme|volver|regresar|entrar|llevar(?:la|lo|las|los|te|me)?|retirarnos|retirarme|escaparnos)|(?:i|we)(?:'ll| will|'re| are|'m| am)? (?:\\p{L}+ )?(?:go(?:ing)?|head(?:ing)?|walk|climb|run|slip|step|return|retire|enter|take|taking|lead|carry|pull|bring|drag|follow)|(?:want|going|need|like) to (?:go|head|return|take|bring|be)|let'?s (?:go|head|return|slip|get))";
+const TO_ROOM = "(?:(?:a|al|en|hacia|hasta|para|to|into|in|up to|back to|toward|towards)(?: (?:la|el|mi|tu|nuestr[oa]|the|my|our))? (?:cuarto|habitacion|recamara|alcoba|bedroom|room)|(?:hacia |para )?arriba(?! de)|(?:las )?escaleras(?! abajo)(?= (?:con|juntos|juntas|arriba|de la mano|hacia)|$)|upstairs|up the stairs)(?![\\p{L}])";
+const BOUND = new RegExp("(?<![\\p{L}'])" + ME + "(?![\\p{L}])(?: [\\p{L}']+){0,7}? " + TO_ROOM, 'u');
+const ALOUD = /(?<!\p{L})(?:vamos|vayamos|vamonos|subamos|subimos|volvamos|volvemos|regresemos|regresamos|nos vamos|nos retiramos|let'?s|we)(?!\p{L})/u;
+const PLANNED = /(?<!\p{L})(?:manana|mas tarde|algun dia|cuando|si|tal vez|quizas?|casi|a punto de|esta noche|tomorrow|when|if|maybe|perhaps|someday|almost|about to|tonight|later|antes de|before|luego vamos|despues de|after|otro cuarto|otra habitacion|(?:su|sus|his|her|their) (?:cuarto|habitacion|room)|recuerdo|remember|hablo|hablamos|talk)(?!\p{L})/u;
+const DENIED = /(?<!\p{L})(?:no|nunca|sin (?:subir|entrar|volver|ir)|todavia|aun|not|never|don'?t|without going)(?!\p{L})/u;
 export function goesUp(text) {
-  const f = fold(String(text || '').replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . ')).replace(/[^.!?;\n*]*\?/gu, ' ').replace(/[¿¡]/gu, ' ');
-  return f.split(/[.!;,:*\n]+|\s(?:y|e|and)\s/u).map(c => c.replace(/\s+/gu, ' ').trim()).some(c => c && !NOT.test(c) && !LATER.test(c) && ROOM_UP.some(r => r.test(c)));
+  const src = String(text || ''), aloud = [...src.matchAll(/"[^"]*"|“[^”]*”|«[^»]*»/gu)].map(m => m[0]);
+  const read = (raw, spoken) => fold(raw).replace(/[^.!?;:\n*]*\?/gu, ' ').replace(/[¿¡"“”«»]/gu, ' ').split(/[.!;,:*()\n]+|\s(?:pero|but)\s/u).map(c => c.replace(/\s+/gu, ' ').trim()).some(c => {
+    if (!c || PLANNED.test(c)) return false;
+    // "I take her hand and we go up": the refusal and the movement have to share the same half of the line.
+    return c.split(/\s(?:y|e|and|then)\s/u).concat(c).some(p => !DENIED.test(p) && !DENIED.test(c) && (!spoken || ALOUD.test(p)) && (BOUND.test(p) || !spoken && ROOM_UP.some(r => r.test(p))));
+  });
+  return read(src.replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . '), false) || aloud.some(q => read(q, true));
 }
+// Somebody proposed going up, and the other says yes on the next line.
+export const speaksOfRoom = text => new RegExp(TO_ROOM, 'u').test(fold(text));
 export const byMyself = text => /(?<!\p{L})(?:sol[oa]|a solas conmigo|por mi cuenta|sin (?:ella|el|ellos|nadie)|alone|by myself|without (?:her|him|them|anyone))(?!\p{L})/u.test(fold(text));

@@ -29,6 +29,9 @@ export function sentHome(text, people, focus, { note = false } = {}) {
 // When they come back: the hour said in the line, else eight in the morning; never sooner than three hours.
 export function returnAt(text, elapsed) {
   const f = fold(text), hour = /\b(?:despues del? medio ?dia|mediodia|medio dia|noon|midday)\b/u.test(f) ? 12 : /\b(?:por la tarde|en la tarde|(?:in the )?afternoon)\b/u.test(f) ? 14 : 8;
+  // "See you in an hour" is an hour.
+  const span = f.match(/(?<!\p{L})(?:en|dentro de|in) (media hora|half an hour|una?|an?|one|dos|two|tres|three|cuatro|four|\d{1,2})(?: (?:horas?|hours?))?(?!\p{L})/u), n = span && (/^(?:media|half)/u.test(span[1]) ? 0.5 : /^(?:una?|an?|one)$/u.test(span[1]) ? 1 : { dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4 }[span[1]] || Number(span[1]));
+  if (n && n <= 12 && /(?:hora|hour)/u.test(span[0])) return elapsed + Math.round(n * 60);
   const now = OPENING + elapsed, target = Math.floor(now / DAY) * DAY + hour * 60;
   let at = target; while (at < now + 180) at += DAY;
   return at - OPENING;
@@ -39,7 +42,7 @@ export function sendHome(state, ids, text) {
 }
 // Whoever is due joins the player again, in the town where they said goodbye; they do not cross the sea alone. Returns them, so the scene can show it.
 export function backOnDuty(state) {
-  const back = Object.values(state.npcs).filter(n => n.offDuty && (n.status !== 'companion' || state.time.elapsedMinutes >= n.offDuty.until && n.offDuty.placeId === state.location.placeId));
+  const back = Object.values(state.npcs).filter(n => n.offDuty && (n.status !== 'companion' || !n.offDuty.stays && state.time.elapsedMinutes >= n.offDuty.until && n.offDuty.placeId === state.location.placeId));
   for (const n of back) delete n.offDuty;
   return back.filter(n => n.status === 'companion');
 }
