@@ -8,6 +8,8 @@ const GOING = /(?:^ ?|, ?|\b(?:y|and|o|or|pero|but) )(?:hasta manana|ven (?:pasa
 const GONE = /\b(?:(?:debi[ao]|deberia|tenia que|tendria que) (?:haberse ido|estar en su casa|ir(?:se)? a (?:su |la )?casa|irse)|se (?:fue|habia ido|marcho)|ya (?:se fue|no esta)|no (?:esta|deberia estar) (?:aqui|con nosotros|ahi)|(?:esta|estaba) en su casa|(?:should have|had|has|already) (?:gone|went|left)(?: home)?|went home|is at home|(?:is|should) not (?:be )?here|isn.?t here|shouldn.?t be here)\b(?! (?:her|his|the|a|my|su|la|el)\b)/u;
 const NOT = /\b(?:no te (?:vayas|despid)|no me despido|don't go|do not go|sin despedir|without saying)\b/u;
 const named = (n, f) => Object.values(n.name || {}).some(v => { const full = fold(v), first = full.split(/\s+/u)[0]; return [full, first].some(x => x.length > 1 && new RegExp('(?:^|[^\\p{L}])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'u').test(f)); });
+// "Me despido de Didi y salgo con Nell a esperar a Merit": one goodbye, and it is not for whoever is waited for or comes along.
+const awaited = (n, f) => Object.values(n.name || {}).some(v => { const x = fold(v).split(/\s+/u)[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return new RegExp('(?<!\\p{L})(?:esper\\p{L}*(?: (?:afuera|fuera|aqui))? a(?: que (?:salga|venga|llegue))?|wait(?:ing)?(?: outside| here)? for|(?:salgo|salimos|voy|vamos|me voy|nos vamos|sigo|seguimos|go|leave|walk|step|head)(?: \\p{L}+){0,4} (?:con|with)) ' + x + '(?![\\p{L}])', 'u').test(f); });
 export const isOff = n => Boolean(n?.offDuty);
 
 // Hired people this line sends home. `note` reads a correction written beside the story ("Didi went home already").
@@ -19,7 +21,7 @@ export function sentHome(text, people, focus, { note = false } = {}) {
   const said = note ? f.replace(/[^.!?¿¡;\n]*\?/gu, q => /\b(?:deb|deberia|tenia que|should)/u.test(q) && !/\b(?:por que|donde|why|where)\b/u.test(q) ? q : ' ') : f;
   const parts = said.split(/[.!?¿¡;\n"“”«»*]+/u).filter(p => (note ? GONE.test(p) || GOING.test(p) : GOING.test(p)));
   if (!parts.length) return [];
-  const byName = hired.filter(n => parts.some(p => named(n, p)));
+  const byName = hired.filter(n => parts.some(p => named(n, p) && !awaited(n, p)));
   if (byName.length) return byName;
   if (note) { const all = hired.filter(n => named(n, said)); return all.length === 1 ? all : []; }
   // Said to the person in front: only when nobody else is named beside the goodbye.

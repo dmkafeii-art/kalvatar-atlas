@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: who is waited for, and who is not in the street (`flare/solo-waiting`)
+
+- Owner report: "¿qué hace ese tipo ahí? y Merit nada que sale". "Me despido de Didi y salgo de su casa con Nell a esperar a Merit" sent both hired companions home until morning, so she could never come out. `sentHome` no longer counts whoever is waited for or walks out with the player in the same clause.
+- Waiting for, calling or fetching a companion who went home (`waitsFor`) brings them back in that turn: `go:story:join`, 5 minutes in the same district and 20 in the same town. A question or a hope brings nobody.
+- People met at a story place ("the landlord", "Didi's mother") have no spot on the map and were stored in the district, so they showed up in the street once the scene changed. `storyFolk` keeps them apart on every scene change and when somebody joins; visiting them again finds them. Existing saves mend themselves on that turn.
+- No migration, save field, prompt or client change. `server-household-check.mjs`, EN/ES, plus the owner's scene replayed locally with a simulated DM.
+
 ## 25 Dec — Flare: out of the house, with whom they said (`flare/solo-outside`)
 
 - Owner report: "no me deja salir de la casa con Nell". At a story house only a bare "salimos" or "nos vamos" left; "salgo con Nell", "salimos de la casa" or "la esperamos afuera" stayed inside, so the DM put them back at the door. `leavesTrip` now reads those, clause by clause, also as a note to the DM.
