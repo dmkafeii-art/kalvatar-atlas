@@ -704,7 +704,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalClock?.(save.state,action)||engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action)||engine.isLocalMarket?.(save.state,action,localCatalog)||engine.isLocalDeal?.(save.state,action,localCatalog));
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null, turnNarrator=narrator;
-    if (narrator.live && !localOnly) {
+    const fund = async () => {
+      if (!narrator.live || reservation?.ok) return true;
       const reserveFor=n=>budget.reserve({userId:user.userId,saveId:id,turnId:body.turnId,amountMicro:Math.max(1,worstCaseTurn(pricing,action.type==='roll'?'choice':action.type==='direction'?'free':action.type,n.plan).micro)});
       reservation = await reserveFor(turnNarrator);
       // If an expensive model's retry allowance does not fit, a single-attempt turn can still run.
@@ -713,15 +714,20 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         turnNarrator=narrator.withAttempts(1);
         reservation=await reserveFor(turnNarrator);
       }
-      if (!reservation.ok) { await release(); return error(reservation.code === 'ai_disabled' ? 503 : 429, reservation.code, { period: reservation.period, quotas: await budget.status(user.userId) }); }
-    }
+      return reservation.ok;
+    };
+    const refused = async () => { await release(); return error(reservation.code === 'ai_disabled' ? 503 : 429, reservation.code, { period: reservation.period, quotas: await budget.status(user.userId) }); };
+    if (!localOnly && !await fund()) return refused();
+    // A turn foreseen as plain bookkeeping that turns out to need the DM is an ordinary turn: its money is reserved
+    // now, before the call, and the player never sees the difference.
+    const late = async () => { if (!localOnly || reservation?.ok) return; if (!await fund()) throw new TurnError(reservation.code, 'No budget for this turn', reservation.code === 'ai_disabled' ? 503 : 429); };
 
     const usages = [];
     const withCatalog=async ctx=>({...ctx,localDiscoveries:(await catalogFor(ctx.place?.id)).slice(0,8)});
     const tracked = {
       id: narrator.id, live: narrator.live,
-      interpret: async ctx => { if(localOnly)throw new TurnError('local_model_call','Local bookkeeping, appraisal or sale must not call a model',409); try { const r = await turnNarrator.interpret(await withCatalog(ctx)); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
-      narrate: async ctx => { if(localOnly)throw new TurnError('local_model_call','Local bookkeeping, appraisal or sale must not call a model',409); try { const r = await turnNarrator.narrate(await withCatalog(ctx)); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      interpret: async ctx => { await late(); try { const r = await turnNarrator.interpret(await withCatalog(ctx)); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
+      narrate: async ctx => { await late(); try { const r = await turnNarrator.narrate(await withCatalog(ctx)); usages.push(r.usage); return r; } catch (e) { usages.push(...(e.usages || [])); throw e; } },
     };
     let settled = false;
     const finish = settle = async outcome => {
