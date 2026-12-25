@@ -83,3 +83,21 @@ export function turnedVoice(before, quote, people) {
 // The prose names the speaker after the quote with a verb of saying. "Didi sonríe" opens a new beat and names nobody.
 const SAY = "(?:dice|dijo|pregunta|pregunto|responde|respondio|contesta|contesto|anade|anadio|murmura|murmuro|susurra|susurro|exclama|exclamo|comenta|comento|replica|replico|explica|explico|bromea|insiste|admite|continua|says|said|asks|asked|replies|replied|answers|answered|adds|added|murmurs|murmured|whispers|whispered|calls|continues|admits|jokes)";
 export const saidBy = tail => new RegExp(`^[\\s,—–-]*(?:(?:te|le|les|me|nos|se) )?(?:${SAY}${L}|[\\p{L}'’-]+(?: [\\p{L}'’-]+)? (?:(?:te|le|les|me|nos|se) )?${SAY}${L})`, 'u').test(fold(String(tail || '').slice(0, 90)));
+
+// What the player writes to the GM can be a wish for the story ("que llueva", "introduce una pista") or simply what
+// they do: "Compramos unas botas", "le pago a Didi", "quiero dormir". The second is done, not considered.
+const ONE = "(?:voy|compro|pago|doy|entrego|tomo|llevo|abrazo|beso|entro|salgo|subo|bajo|pregunto|pido|ordeno|hablo|saludo|duermo|descanso|espero|alquilo|reservo|vendo|uso|busco|miro|reviso|ataco|abro|cierro|agarro|recojo|invito|trabajo|juego|apuesto|bebo|visito|regreso|vuelvo|sigo|camino|corro|contrato|cambio|visto|pongo|quito|guardo|regalo|ofrezco|digo|acepto|rechazo|bailo|ceno|desayuno|almuerzo|exploro|investigo|leo|canto|sirvo|ayudo|enciendo|despierto|levanto|siento)";
+const MANY = "(?:vamos|vamonos|vayamos|(?!(?:quer|pod|deb|ten|est|sab|cre|somos|ser|nec|segu(?:imos)? sin))[\\p{L}]{2,}(?:amos|emos|imos))";
+const DO = "(?:comprar|ir|irnos|irme|llegar|entrar|salir|pagar|dormir|descansar|hablar|comer|cenar|desayunar|beber|subir|bajar|volver|regresar|visitar|buscar|alquilar|reservar|vender|trabajar|esperar|bailar|jugar|contratar|caminar|cambiarme|vestirme|abrazar|besar|preguntar|pedir)[\\p{L}]{0,4}";
+const ACTS = [
+  new RegExp(`^(?:(?:ya|ahora|entonces|bueno|ok|yo|nosotros|(?:[\\p{L}]+ y yo)|(?:los|las) (?:dos|tres)) )*(?:no )?(?:(?:me|nos|le|les|lo|la|los|las|te|se) ){0,2}(?:${ONE}|${MANY})${L}`, 'u'),
+  new RegExp(`^(?:(?:ya|ahora) )?(?:quiero|queremos|quisiera|necesito|necesitamos|prefiero|toca|hora de|voy a|vamos a|mejor) (?:ya )?${DO}${L}`, 'u'),
+  /^(?:let'?s|we(?:'ll| will)?|i(?:'ll| will)?|[\p{L}]+ and i) (?!(?:want|would|need|like|wish|feel|think|hope|prefer|could|should|might|can|don|do not|am|are|was|were|have|had)(?![\p{L}]))[\p{L}]+/u,
+  /^(?:i|we) (?:want|need|would like) to (?:buy|go|get|enter|leave|pay|sleep|rest|talk|eat|dine|drink|return|visit|rent|sell|work|wait|dance|play|hire|walk|kiss|hug|ask|order)(?![\p{L}])/u,
+];
+const WISH = new RegExp(`${B}(?:introduc\\p{L}*|haz(?:me)? que|que (?:pase|ocurra|suceda|aparezca|llegue|llueva)|escena|narra\\p{L}*|describ\\p{L}*|ritmo|tono|historia|dm|gm|introduce|make it|narrat\\p{L}*|scene|pace|tone|story|describe)${L}`, 'u');
+export function statesAct(note) {
+  const t = fold(note).replace(/[*_"“”«»¡]/gu, ' ').replace(/\s+/gu, ' ').trim();
+  if (!t || t.length > 400 || /[?¿]/u.test(note) || WISH.test(t) || PLANNED.test(t.split(/[.;]/u)[0]) || /^(?:no|don'?t)(?![\p{L}])/u.test(t)) return false;
+  return ACTS.some(r => r.test(t));
+}

@@ -8,7 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
-import { headedTo, agreesToGo, proposedPlace, turnedVoice, saidBy, PLACE_WORD } from './bound.mjs';
+import { headedTo, agreesToGo, proposedPlace, turnedVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
@@ -54,7 +54,10 @@ const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'winnings', 'item_add',
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join', 'npc_tie']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
-const LOCAL_MOVE_MINUTES = 30; // draft: crossing between two districts of a city
+const LOCAL_MOVE_MINUTES = 15; // draft: crossing between two districts of a city
+const NEAR_MINUTES = 5; // a door in this same district
+// Kafeii, 25 December 2026: a couple of lines must not eat the day. A spoken line is a minute; a day holds hundreds.
+const TALK_MINUTES = 1, ACT_MINUTES = 2, TRY_MINUTES = 5, DRIFT_MINUTES = 15;
 const GRAVEDAY = 6; // cycle index of Graveday: "never set sail on a Graveday" (calendar.json, cycle#/facts/3)
 // Clear information-seeking is never a transaction. Bilingual, conservative: explicit choice clicks
 // remain authoritative and ordinary ambiguous free text still goes through the interpreter.
@@ -812,7 +815,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(state.inventory.length+carried.filter(x=>!state.inventory.some(i=>itemKey(i)===keyOf(x))).length>LIMITS.inventory||carried.some(x=>(state.inventory.find(i=>itemKey(i)===keyOf(x))?.qty||0)+x.qty>LIMITS.stack))return fail('There is no room for these goods. Nothing was charged.','No tienes espacio para esos artículos. No se descontó nada.');
     const outfits=basket.filter(x=>fullOutfit({name:nameOf(x),localId:keyOf(x)}));
     const wearItem=wear&&outfits.length===1?keyOf(outfits[0]):null;
-    const result={id:basket.length===1?basket[0].a.id:'buy:bundle',kind:'buy',price:total,minutes:15*basket.length,wearItem,marketResult:'paid',label:{en:'Buy '+names('en'),es:'Compra '+names('es')},
+    const result={id:basket.length===1?basket[0].a.id:'buy:bundle',kind:'buy',price:total,minutes:5*basket.length,wearItem,marketResult:'paid',label:{en:'Buy '+names('en'),es:'Compra '+names('es')},
       ...(table.length?{servedAtTable:table.map(x=>({item:x.a.item,qty:x.qty}))}:{}),
       outcome:{text:{en:'You purchase '+names('en')+' for '+cost('en')+'.'+(table.length?' It is served and eaten at the table; nothing is carried away.':'')+(wearItem?' You change into the fresh outfit.':''),es:'Compras '+names('es')+' por '+cost('es')+'.'+(table.length?' Se sirve y se consume en la mesa; no te llevas nada.':'')+(wearItem?' Te cambias al conjunto seco.':'')},effects:[{type:'bits',delta:-total,why:'purchase'},...carried.map(x=>({type:'item_add',item:keyOf(x),qty:x.qty})),...(wearItem?[{type:'condition_remove',condition:'soaked'}]:[])]}};
     const confirms=accept||bareYes||/^(?:it|them|that|those|eso|ese|esa|esos|esas)$/.test(raw);
@@ -1716,7 +1719,7 @@ export function createEngine({ world, scenarios = [] }) {
        good:['You notice a meaningful observable cue, without reading thoughts or discovering hidden facts.','Notas una señal observable y relevante, sin leer pensamientos ni descubrir hechos ocultos.'],
        bad:['Their reactions are inconclusive; do not invent a false fact.','Sus reacciones no son concluyentes; no inventes un hecho falso.']}
     ];
-    for(const a of approaches)add({id:'social:'+a.skill+':'+n.id,kind:'social',npc:n.id,minutes:3,
+    for(const a of approaches)add({id:'social:'+a.skill+':'+n.id,kind:'social',npc:n.id,minutes:2,
       label:{en:a.en,es:a.es},check:{skill:a.skill,dc:a.dc},
       success:{text:{en:a.good[0],es:a.good[1]},effects:[]},failure:{text:{en:a.bad[0],es:a.bad[1]},effects:[]}});
   }
@@ -1788,7 +1791,7 @@ export function createEngine({ world, scenarios = [] }) {
     const need=def?.recruitable?(def.recruitTrust??DRAFT.recruitTrust):null;
     const reason=full?'party_full':need!=null&&n.relationship.trust<need?'not_enough_trust':null;
     const name=n.name;
-    add({id:'recruit:'+n.id,kind:'recruit',npc:n.id,minutes:personal?2:10,
+    add({id:'recruit:'+n.id,kind:'recruit',npc:n.id,minutes:personal?2:5,
       label:{en:'Ask '+name.en+' to join your party',es:'Invita a '+name.es+' a unirse a tu grupo'},
       keywords:['join','travel with','recruit','come with','companion','acompa','unete','grupo','viaja conmigo',name.en.toLowerCase().split(' ')[0]],
       available:!reason,reason,outcome:personal?{text:null,effects:[]}:{
@@ -1900,7 +1903,7 @@ export function createEngine({ world, scenarios = [] }) {
       add({id:'look',kind:'look',label:activePersonalPlace(state)?{en:'Look around '+activePersonalPlace(state).name,es:'Observa '+activePersonalPlace(state).name}:{en:'Look around your room',es:'Observa tu cuarto'},minutes:2,outcome:{text:null,effects:[]}});
       add({id:'wait',kind:'wait',label:{en:'Wait a while',es:'Espera un rato'},minutes:60,outcome:{text:null,effects:[]}});
       for(const n of npcsHere(state)){
-        add({id:'talk:'+n.id,kind:'talk',npc:n.id,label:{en:'Talk with '+n.name.en,es:'Habla con '+n.name.es},minutes:2,outcome:{text:null,effects:[]}});
+        add({id:'talk:'+n.id,kind:'talk',npc:n.id,label:{en:'Talk with '+n.name.en,es:'Habla con '+n.name.es},minutes:TALK_MINUTES,outcome:{text:null,effects:[]}});
         if(n.status==='companion')add({id:'dismiss:'+n.id,kind:'dismiss',npc:n.id,minutes:2,label:{en:'Part ways with '+n.name.en,es:'Sepárate de '+n.name.es},outcome:{text:null,effects:[{type:'dismiss',npc:n.id}]}});
       }
       bondActions(state,add);
@@ -1914,7 +1917,7 @@ export function createEngine({ world, scenarios = [] }) {
       add({id:'shop:clothing',kind:'look',shopVerb:'enter',venueKind:'clothing',minutes:5,label:{en:'Visit a clothing and footwear shop',es:'Entra en una tienda de ropa y calzado'},outcome:{text:{en:'You enter a clothing shop.',es:'Entras en una tienda de ropa.'},effects:[]}});
     }
     if(!inn&&(venueKeeperAt(state,'inn')||Object.keys(state.npcs).length<LIMITS.npcs)&&hasLocalInn(state)){
-      add({id:'shop:inn',kind:'look',shopVerb:'enter',venueKind:'inn',minutes:LOCAL_MOVE_MINUTES,label:{en:'Go to an inn or tavern',es:'Ve a una posada o taberna'},outcome:{text:{en:'You arrive at a local inn and enter its common room.',es:'Llegas a una posada del distrito y entras en su salón común.'},effects:[]}});
+      add({id:'shop:inn',kind:'look',shopVerb:'enter',venueKind:'inn',minutes:NEAR_MINUTES,label:{en:'Go to an inn or tavern',es:'Ve a una posada o taberna'},outcome:{text:{en:'You arrive at a local inn and enter its common room.',es:'Llegas a una posada del distrito y entras en su salón común.'},effects:[]}});
     }
     // Approved named venues are actual destinations, not narrative teleportation.
     for(const v of catalog){
@@ -1924,13 +1927,13 @@ export function createEngine({ world, scenarios = [] }) {
       if(same.length&&(same.length!==1||same[0].shopKind!==v.kind||same[0].placeId!==v.placeId||(same[0].siteId??null)!==(v.siteId??null)||same[0].status==='gone'))continue;
       if(!same.length&&Object.keys(state.npcs).length>=LIMITS.npcs)continue;
       if(same[0]&&same[0].id===publicKeeper(state)?.id&&same[0].venueName?.en===v.name.en)continue;
-      add({id:'shop:catalog:'+v.id,kind:'look',shopVerb:'enter',venueKind:v.kind,discoveryVenue:v,minutes:LOCAL_MOVE_MINUTES,
+      add({id:'shop:catalog:'+v.id,kind:'look',shopVerb:'enter',venueKind:v.kind,discoveryVenue:v,minutes:NEAR_MINUTES,
         label:{en:'Visit '+v.name.en,es:'Visita '+v.name.es},outcome:{text:{en:'You arrive at '+v.name.en+'.',es:'Llegas a '+v.name.es+'.'},effects:(v.siteId??null)===(loc.siteId??null)?[]:[{type:'move',placeId:v.placeId,siteId:v.siteId??null}]}});
     }
     const scenario = scenarioOf(state);
     for (const b of scenario?.beats || []) if (beatOpen(state, b)) add({ ...b, source: 'scenario' });
 
-    add({ id: 'look', kind: 'look', label: { en: 'Take in your surroundings', es: 'Observa lo que te rodea' }, minutes: 10, keywords: ['look', 'around', 'observe', 'mira', 'observa', 'alrededor'],
+    add({ id: 'look', kind: 'look', label: { en: 'Take in your surroundings', es: 'Observa lo que te rodea' }, minutes: 3, keywords: ['look', 'around', 'observe', 'mira', 'observa', 'alrededor'],
       outcome: { text: null, effects: [{ type: 'discover', ref: `${loc.placeId}#/summary`, kind: 'atlas' }] } });
     if(!shop&&!inn&&(!loc.siteId||['commons-harbor','sovereign-harbor'].includes(loc.siteId))&&world.marketAt(loc.placeId).some(it=>it.section.en==='Food and drink')){
       add({id:'look:meal',kind:'look',label:{en:'Look for somewhere to eat',es:'Busca un lugar donde comer'},minutes:5,outcome:{text:{
@@ -1986,12 +1989,12 @@ export function createEngine({ world, scenarios = [] }) {
     for (const n of npcsHere(state)) {
       if(!n.met)add({id:'meet:'+n.id,kind:'talk',npc:n.id,label:{en:'Speak with '+(n.saveLocal?n.role.en:n.name.en),es:'Habla con '+(n.saveLocal?n.role.es:n.name.es)},minutes:2,outcome:{text:{en:n.name.en+' is '+n.role.en+' and is now known to you.',es:n.name.es+' es '+n.role.es+' y ahora le conoces.'},effects:[{type:'meet',npc:n.id},...(!n.saveLocal?[{type:'discover',ref:n.entry+'#/summary',kind:'atlas'}]:[])]}});
       for(const d of state.debts||[])if(d.npc===n.id&&n.met)add(debtOffer(state,d));
-      if (n.met || n.status === 'companion') add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: 2, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
-      if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 10, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
+      if (n.met || n.status === 'companion') add({ id: `talk:${n.id}`, kind: 'talk', npc: n.id, label: { en: `Talk with ${n.name.en}`, es: `Habla con ${n.name.es}` }, minutes: TALK_MINUTES, keywords: [n.name.en.toLowerCase().split(' ')[0], 'talk', 'habla'], outcome: { text: null, effects: [] } });
+      if (n.status === 'companion') add({ id: `dismiss:${n.id}`, kind: 'dismiss', npc: n.id, label: { en: `Part ways with ${n.name.en}`, es: `Sepárate de ${n.name.es}` }, minutes: 2, keywords: ['part ways', 'dismiss', 'separ'], outcome: { text: null, effects: [{ type: 'dismiss', npc: n.id }] } });
     }
     bondActions(state,add);
     for (const it of world.marketAt(loc.placeId).filter(it=>shop?it.section.en==='Clothing':inn?it.section.en==='Food and drink':true)) {
-      add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, variable:!!it.variable, label: { en: `Buy: ${it.name.en} (${it.section.en==='Clothing' ? spokenPrice(it.price,'en') : it.price+(it.price === 1 ? ' Bit' : ' Bits')})`, es: `Compra: ${it.name.es} (${it.section.en==='Clothing' ? spokenPrice(it.price,'es') : it.price+(it.price === 1 ? ' Ola' : ' Olas')})` }, minutes: 15,
+      add({ id: `buy:${it.id}`, kind: 'buy', item: it.id, price: it.price, variable:!!it.variable, label: { en: `Buy: ${it.name.en} (${it.section.en==='Clothing' ? spokenPrice(it.price,'en') : it.price+(it.price === 1 ? ' Bit' : ' Bits')})`, es: `Compra: ${it.name.es} (${it.section.en==='Clothing' ? spokenPrice(it.price,'es') : it.price+(it.price === 1 ? ' Ola' : ' Olas')})` }, minutes: 5,
         ...(it.section.en==='Clothing'&&/clothes|coat/i.test(it.name.en)?{topics:CLOTHES}:{}),
         keywords: ['buy', 'purchase', 'compra', ...it.name.en.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3)],
         available: state.purse.bits >= it.price && (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty<LIMITS.stack:state.inventory.length<LIMITS.inventory), reason: state.purse.bits < it.price ? 'purse' : (state.inventory.find(x=>itemKey(x)===it.id)?state.inventory.find(x=>itemKey(x)===it.id).qty>=LIMITS.stack:state.inventory.length>=LIMITS.inventory)?'inventory_full':null,
@@ -2000,7 +2003,7 @@ export function createEngine({ world, scenarios = [] }) {
     // One button per quality; the words the player types decide whether it is a dress, a suit or clothes.
     for(const g of world.clothesAt(loc.placeId).filter(g=>['clothes','boots'].includes(g.style)&&g.key===g.id)){
       const have=state.inventory.find(x=>itemKey(x)===g.id),room=have?have.qty<LIMITS.stack:state.inventory.length<LIMITS.inventory;
-      add({id:'buy:'+g.id,kind:'buy',item:g.row,good:g.id,price:g.price,minutes:15,topics:g.style==='boots'?BOOTS:CLOTHES,
+      add({id:'buy:'+g.id,kind:'buy',item:g.row,good:g.id,price:g.price,minutes:5,topics:g.style==='boots'?BOOTS:CLOTHES,
         label:{en:'Buy: '+g.name.en+' ('+spokenPrice(g.price,'en')+')',es:'Compra: '+g.name.es+' ('+spokenPrice(g.price,'es')+')'},
         keywords:['buy','purchase','compra',...g.name.en.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>4)],
         available:state.purse.bits>=g.price&&room,reason:state.purse.bits<g.price?'purse':room?null:'inventory_full',
@@ -2212,9 +2215,11 @@ export function createEngine({ world, scenarios = [] }) {
           out.push({ type: 'event', text: p.text.trim() }); break;
         case 'time':
           if(ctx.resolution?.affordance?.kind==='work'||ctx.resolution?.affordance?.kind==='consume'||ctx.resolution?.steps||ctx.resolution?.outfitChange){reject('action duration already resolved');continue;}
-          if(ctx.input?.inCharacter&&ctx.conversation?.focus&&!ctx.resolution?.affordance&&!takesTime(ctx.input.inCharacter)){reject('a line of talk does not skip time');continue;}
+          // What the engine has already timed, and a line of talk, never take longer because the teller says so.
+          if(ctx.resolution?.timePassed||ctx.resolution?.affordance&&!['talk','look'].includes(ctx.resolution.affordance.kind)){reject('action duration already resolved');continue;}
+          if(!takesTime(ctx.input?.inCharacter)){reject('a line of talk does not skip time');continue;}
           if (!Number.isInteger(p.minutes) || p.minutes < 0 || p.minutes > SOFT_LIMITS.maxMinutes) { reject('time out of bounds'); continue; }
-          out.push({ type: 'time', minutes: p.minutes }); break;
+          out.push({ type: 'time', minutes: Math.min(DRIFT_MINUTES, p.minutes) }); break;
         case 'harm':
           if (!check || check.success || check.stakes !== 'harm' || check.source !== 'narrator') { reject('harm needs a failed risky check'); continue; }
           if (!Number.isInteger(p.amount) || p.amount < 1 || p.amount > SOFT_LIMITS.maxHarm) { reject('harm out of bounds'); continue; }
@@ -2816,10 +2821,11 @@ export function createEngine({ world, scenarios = [] }) {
     // No door for it in the engine, but plainly a place: the story takes them there instead of answering a note.
     return note&&!way&&PLACE_WORD.test(target)&&!exitOffer(state,offered,note)?{action:{type:'free',text:guide+(state.language==='es'?'vamos a '+target:'let\'s go to '+target)},leave:false}:null;
   }
+  const asAct=action=>action.type==='direction'&&!requestedNpcSpeaker(action.text)&&!signalOf(action.text)&&statesAct(action.text)?{type:'free',text:action.text.replace(/[()]/gu,' ').trim()}:null;
   function isLocalMarket(state,action,catalog=[]){
     if(['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck){
       state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
-      const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;}
+      const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;}else action=asAct(action)||action;
     }
     if(action.type==='free'){
       const input=splitPlayerInput(action.text||'');
@@ -2923,6 +2929,8 @@ export function createEngine({ world, scenarios = [] }) {
       const bill=note&&note.length<=480&&!/[?¿]/u.test(note)?billRequest(state,note)||dealRequest(state,note):null;
       if(note&&note.length<=480&&(bill?.dealStage==='paid'||bill?.billPaid||exitOffer(state,affordances(state,catalog),note)))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
     }
+    // "Sugerir al DM: compramos unas botas": what the player says they do is done, whichever box it was written in.
+    if(!signal&&!resume&&state.status==='active'&&asAct(action))action=asAct(action);
     const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
     const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;
     const requestedSpeaker=!resume&&state.status==='active'&&directorNote?requestedNpcSpeaker(directorNote):null;
@@ -3318,11 +3326,11 @@ export function createEngine({ world, scenarios = [] }) {
     }
 
     const effects = [...branch.effects];
-    // A line of talk takes as long as the "talk" action. Five minutes a sentence turned a supper into half a night.
+    // A line of talk takes as long as the "talk" action. Two minutes a sentence, and whatever the DM added, still ate the day.
     const chatting=action.type==='free'&&!selected&&!narratorCheck&&!direction&&Boolean(ctx.conversation.focus)&&!takesTime(ctx.input.inCharacter);
     // "We dance for an hour" takes an hour.
     const spent=action.type==='free'&&!selected&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter)?spentMinutes(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
-    const minutes = oocOnly || blockedCheck ? 0 : direction ? (signal==='out'?30:2) : (selected?.minutes ?? (narratorCheck ? 20 : spent ?? (chatting ? 2 : 5)));
+    const minutes = oocOnly || blockedCheck ? 0 : direction ? (signal==='out'?10:TALK_MINUTES) : (selected?.minutes ?? (narratorCheck ? TRY_MINUTES : spent ?? (chatting ? TALK_MINUTES : takesTime(ctx.input.inCharacter) ? 5 : ACT_MINUTES)));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }

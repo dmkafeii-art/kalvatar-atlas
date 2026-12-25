@@ -69,7 +69,7 @@ const note='An unexpected visitor asks about the harbor; let me choose what to d
 const direction=await play({type:'direction',text:note});
 const after=snapshot(),q=direction.r.body.turn;
 ok(interpreted===priorInterpret&&seen.resolution.direction===true&&!seen.input.inCharacter,'director skips interpretation and keeps suggestion out of character speech');
-ok(q.action.kind==='direction'&&!q.check&&q.delta.bits===0&&q.delta.minutes===2&&q.delta.items.length===0&&q.delta.health===0&&!q.delta.location,'director is a bounded narrative-only turn');
+ok(q.action.kind==='direction'&&!q.check&&q.delta.bits===0&&q.delta.minutes===1&&q.delta.items.length===0&&q.delta.health===0&&!q.delta.location,'director is a bounded narrative-only turn');
 ok(JSON.stringify(prior.inventory)===JSON.stringify(after.inventory)&&JSON.stringify(prior.purse)===JSON.stringify(after.purse)&&JSON.stringify(prior.npcs['local:oswin'].memory)===JSON.stringify(after.npcs['local:oswin'].memory)&&JSON.stringify(prior.npcs['local:oswin'].relationship)===JSON.stringify(after.npcs['local:oswin'].relationship),'director cannot spend, grant items, teach NPCs or change relationships');
 ok(after.events.length===prior.events.length+1&&after.events.at(-1).text===q.narration&&after.history.recent.at(-1).action==='direction','only actual scene event is recorded');
 ok(direction.r.body.journal.input.type==='direction'&&direction.r.body.journal.input.text===note,'journal keeps private suggestion apart from player dialogue');
