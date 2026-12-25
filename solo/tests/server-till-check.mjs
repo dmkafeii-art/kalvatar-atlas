@@ -8,7 +8,7 @@ const E = engine(), counter = makeCounter(), ok = counter.assert, NELL = 'local:
 let line = 'x', calls = 0;
 const narrator = { id: 'script', live: false, async interpret() { calls++; return { proposal: { affordance: null, intent: 'test', check: null }, usage: {} }; }, async narrate() { calls++; return { proposal: { speaker: null, narration: line, speech: [], choices: [], proposals: [], summary: 'x' }, usage: {} }; } };
 const play = (s, a) => { calls = 0; return E.playTurn({ state: structuredClone(s), action: typeof a === 'string' ? { type: 'free', text: a } : a, narrator, dice: diceRoller([10]) }); };
-const boots = s => s.inventory.filter(i => i.itemId === BOOTS).reduce((n, i) => n + i.qty, 0);
+const boots = s => s.inventory.filter(i => i.itemId === BOOTS).reduce((n, i) => n + i.qty, 0) + Object.values(s.npcs).flatMap(n => n.belongings || []).reduce((n, b) => n + b.qty, 0);
 const T = {
   es: { enter: 'Vamos a la zapatería', calm: 'Le pido que nos muestre con calma lo que tenga', told: 'Los tres pares de botas buenas cuestan 300 bits en total, 100 por cada par. La compra aún no se ha procesado.', quiet: 'La tarde sigue, tranquila, al otro lado del cristal.',
     pay: ['Pago los 3 pares', 'quiero pagar los 3 pares', 'pago', 'Vamos a pagar', 'Nos los llevamos', '(quiero pagar los 3 pares)', '(cóbrame ya)', 'Le pago 3 Anclas por las botas', 'Aquí tiene, 3 Anclas', '*saco la bolsa* Pago los tres pares', 'nos llevamos las buenas'], suggest: 'Pagamos los tres pares',

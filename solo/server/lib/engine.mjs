@@ -8,6 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
+import { receivers, forMe, share, handsOver } from './gifts.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { headedTo, agreesToGo, proposedPlace, turnedVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
@@ -51,7 +52,7 @@ import { contactsHere, advanceContact, contactContext, contactPortrayal, restore
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
-const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale']);
+const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale', 'npc_item']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join', 'npc_tie']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
@@ -441,7 +442,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(each)for(const qty of it.qty>1?[1,it.qty]:[1])add({id:'sell:'+key+(qty>1?':all':''),kind:'sell',item:key,minutes:10,dealStage:'pack',label:{en:'Sell'+(qty>1?' all '+qty:'')+': '+n.en+' (+'+checkoutMoney(each*qty,'en')+')',es:'Vende'+(qty>1?' las '+qty+' unidades':'')+': '+n.es+' (+'+checkoutMoney(each*qty,'es')+')'},
         outcome:{text:{en:'Sold'+(qty>1?' ('+qty+')':'')+': '+n.en+'. '+checkoutMoney(each*qty,'en')+' in your purse.',es:'Vendido'+(qty>1?' ('+qty+')':'')+': '+n.es+'. '+checkoutMoney(each*qty,'es')+' a tu bolsa.'},effects:[{type:'sale',item:key,qty,bits:each*qty}]}});
       if(quest||it.details?.kind==='krysta')continue;
-      for(const p of people)step('give:'+key+':'+p.id,'give','Give ','Entrega ',1,{en:'You hand it to '+p.name.en+': '+n.en+'.',es:'Se lo entregas a '+p.name.es+': '+n.es+'.'},[{type:'item_remove',item:key,qty:1},{type:'npc_memory',npc:p.id,text:('The player gave me: '+n.en).slice(0,150)+' (turn '+(state.history.turns+1)+').'}],{npc:p.id,label:{en:'Give to '+p.name.en+': '+n.en,es:'Dale a '+p.name.es+': '+n.es}});
+      for(const p of people)step('give:'+key+':'+p.id,'give','Give ','Entrega ',1,{en:'You hand it to '+p.name.en+': '+n.en+'.',es:'Se lo entregas a '+p.name.es+': '+n.es+'.'},[{type:'item_remove',item:key,qty:1},{type:'npc_item',npc:p.id,name:{en:n.en,es:n.es},qty:1},{type:'npc_memory',npc:p.id,text:('The player gave me: '+n.en).slice(0,150)+' (turn '+(state.history.turns+1)+').'}],{npc:p.id,label:{en:'Give to '+p.name.en+': '+n.en,es:'Dale a '+p.name.es+': '+n.es}});
       step('drop:'+it.id,'drop','Discard: ','Desecha: ',1,{en:'You set aside one '+n.en.toLowerCase()+'.',es:'Dejas un objeto: '+n.es+'.'},[{type:'item_remove',item:key,qty:1}]);
     }
   }
@@ -2067,6 +2068,7 @@ export function createEngine({ world, scenarios = [] }) {
       case 'quest': return Boolean(scenario?.quests?.[e.quest]) && ['offered', 'active', 'completed', 'failed'].includes(e.status) && typeof e.stage === 'string';
       case 'reward': return Boolean(scenario?.quests?.[e.quest]);
       case 'relationship': return Boolean(state.npcs[e.npc]) && ['trust', 'respect', 'affection'].every(k => e[k] == null || (Number.isInteger(e[k]) && Math.abs(e[k]) <= 3));
+      case 'npc_item': return Boolean(state.npcs[e.npc]) && typeof e.name?.en === 'string' && typeof e.name?.es === 'string' && Number.isInteger(e.qty) && e.qty > 0 && e.qty <= LIMITS.stack;
       case 'npc_memory': return Boolean(state.npcs[e.npc]) && typeof e.text === 'string' && e.text.length > 0 && e.text.length <= LIMITS.memoryText;
       case 'meet': return Boolean(state.npcs[e.npc]);
       case 'recruit': return !state.npcs[e.npc]?.shopKind && state.npcs[e.npc]?.status === 'present' && state.party.companions.length < LIMITS.companions;
@@ -2134,6 +2136,11 @@ export function createEngine({ world, scenarios = [] }) {
           for (const k of ['trust', 'respect', 'affection']) if (e[k]) r[k] = clamp(r[k] + e[k], -LIMITS.relationship, LIMITS.relationship);
           if (e.soft) s.npcs[e.npc].softDay = clockOf(s).dayOfStory;
           break;
+        }
+        case 'npc_item': {
+          const n=s.npcs[e.npc],own=n.belongings||[],old=own.find(b=>b.name.en===e.name.en);
+          if(old){old.qty=Math.min(LIMITS.stack,old.qty+e.qty);old.turn=turn;}else own.push({name:{en:e.name.en,es:e.name.es},qty:e.qty,turn});
+          n.belongings=own.slice(-12);break;
         }
         case 'npc_memory': {
           const m = s.npcs[e.npc].memory;
@@ -2303,7 +2310,7 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null, ...(interiorName(state)?{interior:textOf(interiorName(state),lang)}:{}) },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, memory: recallNpcMemory(n.memory,input.inCharacter) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter) })),
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang),...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}) })),
       quests,
       purse: state.purse.bits,
@@ -2425,7 +2432,7 @@ export function createEngine({ world, scenarios = [] }) {
         next.history.purchaseOffer={...priorQuote,turn,explicitOnly:true};
       }
       if(selected?.broker)applyBrokerStep(next,selected.broker,turn);
-      if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote,...(selected.quoteTip?{tip:selected.quoteTip}:{})};
+      if(selected?.quote)next.history.purchaseOffer={turn,placeId:next.location.placeId,siteId:next.location.siteId,items:selected.quote,...(selected.quoteFor?.ids.length?{for:selected.quoteFor}:{}),...(selected.quoteTip?{tip:selected.quoteTip}:{})};
       if(selected?.wearItem)next.outfit={worn:selected.wearItem,wet:priorOutfit.wet.filter(id=>id!==selected.wearItem)};
       else if(priorOutfit.worn)next.outfit={worn:priorOutfit.worn,wet:priorOutfit.wet.filter(id=>id!==priorOutfit.worn||next.health.conditions.includes('soaked'))};
     }
@@ -2822,6 +2829,45 @@ export function createEngine({ world, scenarios = [] }) {
     // No door for it in the engine, but plainly a place: the story takes them there instead of answering a note.
     return note&&!way&&PLACE_WORD.test(target)&&!exitOffer(state,offered,note)?{action:{type:'free',text:guide+(state.language==='es'?'vamos a '+target:'let\'s go to '+target)},leave:false}:null;
   }
+  // Named people get what was bought or given for them. `spoken` is what the player wrote, before any reading of ours.
+  const nearby=state=>npcsHere(state).filter(n=>(n.met||n.status==='companion')&&!n.shopKind).map(n=>({id:n.id,name:n.name.en}));
+  const partyHere=state=>nearby(state).filter(p=>state.party.companions.includes(p.id));
+  function forOthers(state,selected,spoken,offered){
+    const wish=spoken?{ids:receivers(spoken,nearby(state),partyHere(state)),mine:forMe(spoken)}:{ids:[],mine:false};
+    // "Unas botas para Nell y para Didi" are two pairs.
+    const need=wish.ids.length+(wish.mine?1:0),one=selected?.quote||selected?.marketResult==='paid'&&selected.outcome.effects.filter(e=>e.type==='item_add');
+    if(need>1&&one?.length===1&&one[0].qty===1&&thingIn(spoken)){
+      const more=marketRequest(state,offered,(selected.quote?'cuánto cuestan ':'compro ')+need+' '+thingIn(spoken));
+      if(more?.quote||more?.marketResult==='paid')selected=more;
+    }
+    if(selected?.quote)return wish.ids.length?{...selected,quoteFor:wish}:selected;
+    if(selected?.kind!=='buy'||selected.marketResult!=='paid'&&!selected.item)return selected;
+    const offer=state.history.purchaseOffer,to=wish.ids.length?wish:offer?.turn===state.history.turns&&offer.for||wish,here=new Set(nearby(state).map(p=>p.id));
+    const lines=selected.outcome.effects.filter(e=>e.type==='item_add'),parts=share(lines,to.ids.filter(id=>here.has(id)),to);
+    if(!parts.length)return selected;
+    const nameOf=e=>world.good(e.item)?.name||world.item(e.item)?.item;
+    // Food stays where the player can share it out at the table.
+    if(lines.some(e=>!nameOf(e)||world.item(world.good(e.item)?.row||e.item)?.section.en==='Food and drink'))return selected;
+    const left=lines.map((e,i)=>({...e,qty:e.qty-parts.filter(p=>p.line===i).reduce((n,p)=>n+p.qty,0)}));
+    const effects=[...selected.outcome.effects.filter(e=>e.type!=='item_add'),...left.filter(e=>e.qty>0),
+      ...parts.flatMap(p=>{const name=nameOf(lines[p.line]);return [{type:'npc_item',npc:p.id,name:{en:name.en,es:name.es},qty:p.qty},{type:'npc_memory',npc:p.id,text:('The player bought me: '+name.en).slice(0,150)+' (turn '+(state.history.turns+1)+').'}];})];
+    const who=lang=>parts.map(p=>textOf(state.npcs[p.id].name,lang).split(' ')[0]+' ('+p.qty+' × '+nameOf(lines[p.line])[lang]+')').reduce((s,x,i,a)=>s+(i?i===a.length-1?(lang==='es'?' y ':' and '):', ':'')+x,'');
+    const text=selected.outcome.text;
+    return {...selected,handed:parts.map(p=>p.id),outcome:{...selected.outcome,effects,text:{en:text.en+' It goes straight to '+who('en')+'.',es:text.es+' Se lo entregan a '+who('es')+'.'}}};
+  }
+  // "Le doy un par a Nell y otro a Didi", "(un par es para cada uno)".
+  function giftRequest(state,offered,text,note=false){
+    if(state.status!=='active'||inFight(state)||lawStop(state))return null;
+    const own=state.inventory.filter(i=>!questItem(state,i)&&i.details?.kind!=='krysta'),bought=[...own].reverse().find(i=>!String(itemKey(i)).startsWith('gear:'));
+    const hit=handsOver(text,own.map(i=>({key:itemKey(i),name:i.name,qty:i.qty,own:String(itemKey(i)).startsWith('gear:')})),nearby(state),partyHere(state),{note,last:bought?itemKey(bought):null});
+    if(!hit)return null;
+    // At a counter, "le regalo unas botas" with only one's old pair at hand is a purchase.
+    if(activeShop(state)&&hit.key.startsWith('gear:'))return null;
+    const steps=hit.ids.map(id=>offered.find(a=>a.id==='give:'+hit.key+':'+id&&a.available));if(steps.some(a=>!a))return null;
+    if(steps.length===1)return {...steps[0],packed:true,handed:hit.ids};
+    const name=own.find(i=>itemKey(i)===hit.key).name,list=lang=>hit.ids.map(id=>textOf(state.npcs[id].name,lang).split(' ')[0]).reduce((s,x,i,a)=>s+(i?i===a.length-1?(lang==='es'?' y ':' and '):', ':'')+x,'');
+    return {...steps[0],packed:true,handed:hit.ids,label:{en:'Give to '+list('en')+': '+name.en,es:'Dale a '+list('es')+': '+name.es},outcome:{text:{en:'You hand one each to '+list('en')+': '+name.en+'.',es:'Entregas uno a cada cual, '+list('es')+': '+name.es+'.'},effects:steps.flatMap(a=>a.outcome.effects)}};
+  }
   // What was said at the counter, in the form the engine charges. Its own parsers go first; this only catches what they
   // would have left to talk, where nothing is ever bought. A dear price is still told once before it is charged.
   function tillRequest(state,offered,action){
@@ -2863,6 +2909,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck){
       state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
       const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;}else action=asAct(action)||action;
+      if(giftRequest(state,affordances(state,catalog),action.text||''))return false;
       action=tillRequest(state,affordances(state,catalog),action)||action;
     }
     if(action.type==='free'){
@@ -2969,7 +3016,14 @@ export function createEngine({ world, scenarios = [] }) {
     }
     // "Sugerir al DM: compramos unas botas": what the player says they do is done, whichever box it was written in.
     if(!signal&&!resume&&state.status==='active'&&asAct(action))action=asAct(action);
-    if(!signal&&!resume)action=tillRequest(state,affordances(state,catalog),action)||action;
+    // Who things are for is read from the player's own words, before the counter puts them in its own.
+    const spoken=['free','direction'].includes(action.type)?action.text:'';let gift=null;
+    if(!signal&&!resume&&spoken){
+      const parts=splitPlayerInput(spoken),note=action.type==='direction'?spoken:parts.oocOnly?parts.outOfCharacter.join('. '):'';
+      gift=requestedNpcSpeaker(note)?null:giftRequest(state,affordances(state,catalog),note||parts.inCharacter,Boolean(note));
+      if(gift&&note)action={type:'free',text:note.replace(/[()]/gu,' ').trim()};
+    }
+    if(!signal&&!resume&&!gift)action=tillRequest(state,affordances(state,catalog),action)||action;
     const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
     const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;
     const requestedSpeaker=!resume&&state.status==='active'&&directorNote?requestedNpcSpeaker(directorNote):null;
@@ -3029,8 +3083,8 @@ export function createEngine({ world, scenarios = [] }) {
     // Work, company and coins offered to a person are settled by the engine, never by prose alone.
     let unlisted=null;
     const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
-    const agreement=spokenAct&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
-    const payment=spokenAct&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
+    const agreement=spokenAct&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
+    const payment=spokenAct&&!gift&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
     const mealRequest=!resume&&!spokenDeal&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
@@ -3051,6 +3105,8 @@ export function createEngine({ world, scenarios = [] }) {
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
       // Tapped in the pack: plain bookkeeping, told by the engine at once.
       if(['change','consume'].includes(selected.kind))selected={...selected,dealStage:'pack',packed:true};
+    } else if(gift){
+      selected=gift;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-deal'};
     } else if(spokenDeal&&state.status==='active'&&!goalCommand){
       selected=spokenDeal;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-deal'};
     } else if(directShopPayment){
@@ -3355,6 +3411,7 @@ export function createEngine({ world, scenarios = [] }) {
       branch = r.success ? (selected.critical&&(r.natural==='twenty'||r.total>=r.dc+(selected.margin||5))?selected.critical:selected.success) : selected.failure;
       if(branch.from)selected={...selected,...(branch.from.checkoutSteps?{checkoutSteps:branch.from.checkoutSteps}:{}),dealStage:branch.from.dealStage,...(branch.from.price!=null?{price:branch.from.price}:{}),outcome:branch};
     } else if (selected) {
+      if(!oocOnly&&!direction)selected=forOthers(state,selected,resume?'':spoken,offered);
       branch = selected.outcome;
     } else if (narratorCheck) {
       const r = skillCheck(state.character, narratorCheck.skill, { dc: narratorCheck.dc, mode: narratorCheck.mode, rollD20: rollDie });
@@ -3412,8 +3469,8 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     // A present warms a friend, once a day. A stranger's liking is not for sale.
-    if(selected?.kind==='give'&&selected.npc&&!restoring&&!oocOnly){
-      const n=next.npcs[selected.npc],day=clockOf(next).dayOfStory;
+    for(const id of !restoring&&!oocOnly?selected?.handed||(selected?.kind==='give'&&selected.npc?[selected.npc]:[]):[]){
+      const n=next.npcs[id],day=clockOf(next).dayOfStory;
       if(n?.saveLocal&&(n.status==='companion'||bondOf(next,n))&&n.softDay!==day)applyEffects(next,[{type:'relationship',npc:n.id,affection:1,soft:true}],turn,scenario,notes);
     }
     let fightEnd=null;
