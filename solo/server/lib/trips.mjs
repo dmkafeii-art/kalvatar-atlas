@@ -110,3 +110,21 @@ export function comesAlong(text, people) {
 }
 // "Solo Nell y yo", "just the three of us".
 export const onlyUs = text => re("solo|solos|solas|only|just|nada mas").test(even(text).f);
+// Whoever the player waits for, calls or goes to fetch: "esperamos hasta que salga Merit", "llamo a Merit", "Merit ya sale".
+// "Espero que Merit baile" is a hope, and brings nobody.
+const COMES = '(?:salga|venga|llegue|termine|aparezca|baje|regrese|vuelva|este list[oa]|nos alcance|se nos una|se una)';
+export function waitsFor(text, people) {
+  const parts = even(String(text || '').replace(/[«»“”"*]/gu, '.')).f.replace(/[^.!?¿;:\n()]*\?/gu, ' ').split(/[.!;:\n()]+/u).map(c => c.trim()).filter(c => c && !NOT_NOW.test(c));
+  return people.filter(n => {
+    const N = B + fold(n.name.en).split(' ')[0].replace(/[^\p{L}]/gu, '') + E, wait = `${B}(?:esper|aguard)\\p{L}*(?: \\p{L}+){0,4}?`;
+    const r = new RegExp([
+      `${B}(?:esper|aguard)\\p{L}*(?: (?:afuera|fuera|aqui|un (?:rato|poco|momento)|unos minutos))? a (?:que )?${N}`,
+      `${wait} (?:hasta|a) que (?:ya )?(?:${N} (?:ya )?${COMES}|${COMES} ${N})|${B}espera(?:mos|ndo)? que (?:${N} ${COMES}|${COMES} ${N})`,
+      `${B}(?:llamo|llamamos|busco|buscamos|recojo|recogemos|mando a (?:llamar|buscar)|(?:voy|vamos) a (?:buscar|recoger|llamar)) a ${N}|${B}(?:voy|vamos|vuelvo|volvemos) (?:a )?por ${N}`,
+      `${N} (?:ya )?(?:sale|salio|viene|llega|llego|aparece|nos alcanza|se nos une|se une)${E}`,
+      `${B}wait(?:s|ing)?(?: (?:outside|here|a (?:while|bit|moment)))? (?:for ${N}|(?:until|till) ${N})|${B}(?:call(?: for)?|fetch|pick up|go get|send for) ${N}`,
+      `${N} (?:now |finally )?(?:comes(?: out)?|arrives|joins|shows up|walks out|steps out)${E}`,
+    ].join('|'), 'u');
+    return parts.some(c => r.test(c));
+  });
+}
