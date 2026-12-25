@@ -31,6 +31,7 @@ ok(ui.storyParts('He starts, "Hello there.').length===1,'unclosed quote plain');
 ok(ui.storyParts('Plain narration only.').length===1,'plain narration');
 ui.renderStory(text,false);
 ok(get('story').children.filter(x=>x.tag==='blockquote').length===3,'semantic quote blocks');
+{const loose='Ella mira. «Un ancla», comenta Didi. «Mejor todavía».\n\nPor ahora, nada.';ui.renderStory(loose,false);const kids=get('story').children,flat=n=>n.tag==='text'?String(n.textContent??n.text??''):'';ok(!kids.some(k=>/^\s*[,.;:]/.test(flat(k)))&&ui.storyParts(loose).map(x=>x.text).join('')===loose,'no comma or period opens a line under a card, and the stored text is whole');}
 ui.renderStory(text,true);ok(get('story').children.length===1&&get('story').children[0].tag==='text','OOC remains text');
 ui.renderStory('“<img src=x onerror=alert(1)>”',false);
 ok(get('story').children[0].children[0].tag==='span'&&get('story').children[0].children[0].className==='dialogue-text'&&get('story').children[0].children[0].textContent==='“<img src=x onerror=alert(1)>”','markup remains inert text');

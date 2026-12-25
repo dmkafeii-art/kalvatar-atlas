@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: an armory to walk into (`flare/solo-armory`)
+
+- Owner screenshot: searching for an armory in Goldwind went on forever. The Price List sells arms in the great ports, but the engine had no such place, so the DM could only keep looking.
+- New public interior `shop:arms` wherever `tradesIn(place, 'Arms, armor, and firearms')`. Its keeper is save-local, like the tailor and the innkeeper. Prices are the Atlas rows; nothing was invented.
+- "Busco una espada larga" goes there. The list has no longsword: it is answered with the soldier's sword (1,500 Bits), by name and price, and charged only after a yes. "A good sword" is a 2,000 to 10,000 range in the Atlas, so it is not on sale until Kafeii sets a price.
+- An armory proposed in the story is the first button, and works with a yes, notes and suggestions.
+- Client v90: a comma or period after a quote no longer opens the next line alone. Display only.
+- New optional save fields: `history.armory`, `shopKind: 'arms'`. Rolling back the Worker below this version would reject saves that visited an armory. No migration, model or canon change. `server-armory-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: things for other people (`flare/solo-gifts`)
 
 - Kafeii wanted one pair of boots, with the other two for Nell and Didi. Everything bought went to the player's pack, and giving understood only one thing to one person ("le doy la daga a Nell").

@@ -35,7 +35,7 @@ export async function captureDiscoveries(db,world,state,now){
  const loc=state.location, contacts=(state.personalContacts||[]).map(c=>c.name);
  if(!world.isPlace(loc.placeId))return 0;
  const eligible=Object.values(state.npcs||{}).filter(n=>n.saveLocal&&!n.entry&&!n.unnamed&&n.met&&n.status==='present'&&n.placeId===loc.placeId&&(n.siteId??null)===(loc.siteId??null)&&n.name?.en&&n.name?.es&&!canonIdentity(world,n.name.en)&&!canonIdentity(world,n.name.es)&&!samePerson(n.name.en,state.character?.name)&&!contacts.some(c=>samePerson(c?.en||c,n.name.en)||samePerson(c?.es||c,n.name.es)));
- const candidates=eligible.filter(n=>n.shopKind?n.id===(n.shopKind==='inn'?state.history.publicInn:state.history.clothingShop):!state.history.publicInn&&!state.history.clothingShop&&n.id.startsWith('local:scene:')).slice(0,8);
+ const candidates=eligible.filter(n=>n.shopKind?n.id===(n.shopKind==='inn'?state.history.publicInn:state.history.clothingShop):!state.history.publicInn&&!state.history.clothingShop&&!state.history.armory&&n.id.startsWith('local:scene:')).slice(0,8);
  let n=0;
  for(const person of candidates){
   const kind=person.shopKind||'npc', who=bilingual(person.name,120);
