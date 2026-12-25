@@ -522,11 +522,18 @@ const failing = createProviderNarrator({ format: 'anthropic', model: 'm', apiKey
 err = null; try { await failing.narrate({ ...ctx, resolution: {} }); } catch (e) { err = e; }
 ok(err?.code === 'narrator_failed', 'provider errors surface as narrator errors');
 // Provider credit exhaustion is distinct from transient throttling; no raw error crosses the boundary.
-for(const [status,body] of [[429,{error:{code:'insufficient_quota',message:'private diagnostic'}}],[429,{error:{type:'billing_hard_limit_reached'}}],[402,{}]]){
+for(const [status,body,code] of [
+  [429,{error:{code:'insufficient_quota',message:'private diagnostic'}},'narrator_provider_credit'],[402,{},'narrator_provider_credit'],
+  [429,{error:{code:'credit_balance_exhausted',type:'insufficient_quota'}},'narrator_provider_credit'],[403,{error:{code:'billing_not_active'}},'narrator_provider_credit'],
+  // A spend limit in OpenAI's own dashboard also says insufficient_quota: a top-up would not lift it.
+  [429,{error:{code:'project_spend_limit_exceeded',type:'insufficient_quota'}},'narrator_provider_limit'],[429,{error:{code:'organization_spend_limit_exceeded'}},'narrator_provider_limit'],
+  [429,{error:{code:'organization_usage_limit_exceeded'}},'narrator_provider_limit'],[429,{error:{type:'billing_hard_limit_reached'}},'narrator_provider_limit'],
+  [401,{error:{code:'invalid_api_key',message:'private diagnostic'}},'narrator_provider_access'],[403,{},'narrator_provider_access'],[400,{error:{code:'x'}},'narrator_failed'],
+]){
   calls.length=0;let sleeps=0;
   const limited=createProviderNarrator({format:'openai',model:'m',apiKey:'k',pricing,fetchImpl:fakeFetch(()=>new Response(JSON.stringify(body),{status})),sleep:async()=>{sleeps++;}});
   err=null;try{await limited.interpret(ctx)}catch(e){err=e;}
-  ok(err?.code==='narrator_provider_credit'&&!err.message.includes('private diagnostic')&&calls.length===1&&sleeps===0,'provider billing rejection is not retried');
+  ok(err?.code===code&&!err.message.includes('private diagnostic')&&calls.length===1&&sleeps===0&&!err.usages.length,'provider refusal is named and never retried: '+status+' '+code);
 }
 calls.length=0;const pauses=[];
 const brieflyLimited=createProviderNarrator({format:'openai',model:'m',apiKey:'k',pricing,sleep:async ms=>{pauses.push(ms)},fetchImpl:fakeFetch(()=>calls.length===1?new Response(JSON.stringify({error:{code:'rate_limit_exceeded'}}),{status:429,headers:{'Retry-After':'1'}}):new Response(JSON.stringify(okBody('openai','{"affordance":"look"}')),{status:200}))});
@@ -555,6 +562,8 @@ ok(threw, 'no prices, no provider');
 ok(!narratorConfig({}).live && createNarrator({}).id === 'mock-1', 'default is the mock');
 const almost = { SOLO_AI_MODE: 'live', SOLO_AI_FORMAT: 'anthropic', SOLO_AI_MODEL: 'm', SOLO_AI_KEY: 'k', SOLO_PRICE_INPUT_PER_MTOK: '1', SOLO_PRICE_OUTPUT_PER_MTOK: '5' };
 ok(!narratorConfig(almost).live && narratorConfig(almost).missing.includes('SOLO_GLOBAL_MONTHLY_MICROUSD'), 'no global budget, no paid calls');
+ok(narratorConfig({ ...almost, SOLO_BUDGET_MODE: 'unlimited' }).live && !narratorConfig({ ...almost, SOLO_BUDGET_MODE: 'yes' }).live, 'the unlimited mode needs no amount, and only its exact name counts');
+ok(!narratorConfig({ ...almost, SOLO_BUDGET_MODE: 'unlimited', SOLO_AI_KEY: '' }).live, 'unlimited still needs the key');
 ok(!narratorConfig({ ...almost, SOLO_GLOBAL_MONTHLY_MICROUSD: '1000', SOLO_AI_KEY: '' }).live, 'no key, no paid calls');
 ok(!narratorConfig({ ...almost, SOLO_GLOBAL_MONTHLY_MICROUSD: '1000', SOLO_AI_MODE: 'mock' }).live, 'mode must say live');
 ok(narratorConfig({ ...almost, SOLO_GLOBAL_MONTHLY_MICROUSD: '1000' }).live && createNarrator({ ...almost, SOLO_GLOBAL_MONTHLY_MICROUSD: '1000' }).live, 'all switches on: live');

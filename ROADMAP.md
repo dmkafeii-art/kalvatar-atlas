@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In review — Flare (24 Dec, owner-approved):** unlimited DM budget with limits switched from the panel. Branch `flare/solo-unlimited`.
+
 - **In review — Flare (23 Dec):** low scores show in how a character moves. Branch `flare/solo-manner`.
 
 - **Merged — Flare (23 Dec, #222):** Nova's #73 and #92 on the current engine. Branch `flare/solo-nova-rescue`.

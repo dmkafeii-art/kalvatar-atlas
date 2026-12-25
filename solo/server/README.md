@@ -188,7 +188,7 @@ The engine owns every authoritative change. Each turn:
 5. `narrator.narrate` tells the result. It may add only small soft effects: an NPC memory, trust or respect ±1 for a present NPC, a public ref it was shown, a save-local event, up to 60 minutes, and harm 1 to 2 only after a failed check it asked for with stakes `harm`. Anything else is dropped and recorded.
 6. The state is validated and committed atomically with the turn record.
 
-`narrator/index.mjs` chooses the narrator. The mock is used unless **all** are set: `SOLO_AI_MODE=live`, `SOLO_AI_FORMAT` (`anthropic` or `openai`), `SOLO_AI_MODEL`, `SOLO_AI_KEY` (a Worker secret), `SOLO_PRICE_INPUT_PER_MTOK` and `SOLO_PRICE_OUTPUT_PER_MTOK` (confirmed by the owner at activation) and `SOLO_GLOBAL_MONTHLY_MICROUSD` above zero. Even then, every turn needs `solo_settings.ai_enabled = '1'` and a budget reservation. Both wire formats are written from the providers' public APIs and are tested only against a fake network; check them against current documentation before the first authorized call.
+`narrator/index.mjs` chooses the narrator. The mock is used unless **all** are set: `SOLO_AI_MODE=live`, `SOLO_AI_FORMAT` (`anthropic` or `openai`), `SOLO_AI_MODEL`, `SOLO_AI_KEY` (a Worker secret), `SOLO_PRICE_INPUT_PER_MTOK` and `SOLO_PRICE_OUTPUT_PER_MTOK` (confirmed by the owner at activation) and either `SOLO_BUDGET_MODE=unlimited` or `SOLO_GLOBAL_MONTHLY_MICROUSD` above zero. Even then, every turn needs `solo_settings.ai_enabled = '1'` and a budget reservation. Both wire formats are written from the providers' public APIs and are tested only against a fake network; check them against current documentation before the first authorized call.
 
 Prompts (`narrator/prompt.mjs`) are three segments, most stable first, so prefix caching can reuse them: the rules (identical for everyone), the scene (place, public lore with refs, people present), the turn (character, history, offered actions, and the player's words as a JSON string inside `player_action`). Each segment has a character budget; lore and history are trimmed to fit.
 
@@ -269,6 +269,13 @@ Everything below is free on Cloudflare's and Google's free tiers, and nothing is
 Optional extra lock: Cloudflare Access (Zero Trust, free for small teams) in front of the whole staging address, allowing only the alpha emails.
 
 Paid narration stays off: the staging config forces `SOLO_AI_MODE=mock` and `SOLO_GLOBAL_MONTHLY_MICROUSD=0`, the database starts with `ai_enabled = '0'`, and `staging-admin.mjs` has no command to turn it on. Turning it on later needs Kafeii's decision on provider, model, prices and budget (see Cost and `MODEL-EVALUATION.md`).
+
+## Budget modes and provider refusals
+
+- **Unlimited (production, approved by Kafeii 24 Dec 2026).** No global, daily or monthly ceiling is applied. A top-up at the provider needs no change here. Reservations, settlement and `solo_usage` are written exactly as before, so the ledger stays complete.
+- **Limited.** The owner turns it on and off in the panel (`POST /api/solo/admin` with `{action:'budget_mode', mode}` and `{action:'global_budget', monthlyMicro}`). The choice is stored in `solo_settings` (`budget.mode`, `budget.global_monthly`) and wins over the environment. Personal limits are kept while unlimited and return as saved. `SOLO_BUDGET_MODE` and the `*_MICROUSD` variables are only starting values.
+- **Always on:** turns per minute, one turn at a time per save, idempotent turn ids, two attempts per model phase, token caps, sign-in and invitation, and the `ai_enabled` switch.
+- **Refusals** (all `503` with `notCommitted: true`; the save, dice and turn are untouched and nothing is retried): `narrator_provider_credit` (no balance), `narrator_provider_limit` (a spend limit set at OpenAI, which a top-up does not lift), `narrator_provider_access` (key or permissions). `narrator_rate_limited` is temporary and carries `retryAfter`. Each leaves a zero-cost `refused` row that the panel lists apart from usage. The provider's balance is never queried.
 
 ## Owner administration and personal budgets
 
