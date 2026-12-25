@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-25, Flare: a god has more than one animal
+
+- Kafeii's rule: a god may keep several animals, each for a different face. `beasts-of-the-gods` now gives every god but Chaos at least two, with what each stands for, and the fact on their pages is `Animals` / `Animales`. The additional animals and their faces are Flare's, open to his corrections.
+- The ten gods of the months and Law have a section on their own page with a short tale for each animal. The entry also explains shared animals, how to read a visit (d8), and choosing the face a character follows, with no change to the rules.
+- **Nova:** when an animal appears beside a god in art or in the RPG, choose the one for the face the scene is about.
+- Versions: `entries.json` v183, `pack2` 187 / v195, `app.js` v327, expedition data v42 / js v44.
+
 ## 2026-12-25, Flare: everybody's birthday, and the beasts of the gods
 
 - 171 published characters now carry a `Birthday` / `Cumpleaños` fact, at Kafeii's request. Days chosen by Flare to fit each one's character, awaiting his corrections. Those who cannot have one say so instead (the Shroud, the Registrar, the cat).
