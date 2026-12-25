@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (25 Dec):** an armory in the ports that sell arms. Branch `flare/solo-armory`.
+- **In review — Flare (25 Dec):** a longsword at the armory. Branch `flare/solo-longsword`.
+
+- **Merged — Flare (25 Dec, #241):** an armory in the ports that sell arms. Branch `flare/solo-armory`.
 
 - **Merged — Flare (25 Dec, #240):** things bought or given belong to the person they are for. Branch `flare/solo-gifts`.
 

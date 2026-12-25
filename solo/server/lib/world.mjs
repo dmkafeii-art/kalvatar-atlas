@@ -156,8 +156,9 @@ export function createWorld(lore, { passages = null } = {}) {
     clothesAt(placeId) {
       const port = places.get(placeId)?.port;
       if (!(MARKET_SECTIONS[port] || []).includes('Clothing')) return [];
-      return [...goods.values()].filter(g => !g.high || port === 'great');
+      return [...goods.values()].filter(g => !g.arms && (!g.high || port === 'great'));
     },
+    armsAt: placeId => (MARKET_SECTIONS[places.get(placeId)?.port] || []).includes('Arms, armor, and firearms') ? [...goods.values()].filter(g => g.arms) : [],
 
     lodgingAt(placeId) {
       if (!places.get(placeId)?.port) return null;

@@ -25,6 +25,10 @@ export function buildGoods(priceList) {
     add('boots-harbor', pair('Harbor-make boots', 'Botas de hechura de puerto'), boots.bits[0][0], boots, { style: 'boots', tier: 'harbor' });
     add('boots-good', pair('Good boots, proof make', 'Botas buenas, hechura probada'), boots.bits[1][0], boots, { style: 'boots', tier: 'good' });
   }
+  // "A good sword, 20 to 100 Anchors" is a range, and Kafeii asked for a longsword (25 December 2026): it is that row, at
+  // the lowest price the Atlas prints for it.
+  const sword = priceList.find(r => r.section.en === 'Arms, armor, and firearms' && /^a good sword$/i.test(r.item.en) && r.bits.length);
+  if (sword) add('longsword', pair('Longsword', 'Espada larga'), sword.bits[0][0], sword, { style: 'arms', tier: 'good', arms: true });
   asRow('clothes-fine'); asRow('boots-good');
   return goods;
 }
