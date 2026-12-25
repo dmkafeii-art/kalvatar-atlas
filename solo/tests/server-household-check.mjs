@@ -49,6 +49,28 @@ for (const lang of ['es', 'en']) {
   const met = await run(bye.state, o.wait); eq(who(met.state), 'Didi,Merit,Nell', lang + ' she comes out later'); ok(seen.npcs.some(n => n.name === 'Merit'));
   const asked = await run(home, o.ask); eq(who(asked.state), 'Didi,Nell', lang + ' an invitation waits for her answer');
 }
+// "¿Qué hace ese tipo ahí? Y Merit nada que sale" (owner, 25 December). One goodbye sent two people home until morning,
+// and the landlord of an earlier visit turned up in the street.
+const OWNER = {
+  es: { rent: 'Vamos donde el arrendador', bye: '"entonces esperaremos afuera. nos vemos Didi" *me despido de Didi y salgo de su casa con Nell a esperar a Merit*', wait: ['esperamos hasta que salga Merit', 'Llamo a Merit', 'Merit ya sale', 'Espero a Merit'], hope: ['"tengo la esperanza de que tu y Merit bailen juntas"', 'Espero que Merit baile bien', '¿Dónde está Merit?', 'No esperamos a Merit'], look: 'Miro el mar', send: 'Me despido de Merit' },
+  en: { rent: 'We go to the landlord', bye: '"We will wait outside. See you tomorrow Didi" *I say goodbye to Didi and step outside with Nell to wait for Merit*', wait: ['We wait until Merit comes out', 'I call Merit', 'We wait for Merit'], hope: ['"I hope you and Merit dance together"', 'Where is Merit?', "We don't wait for Merit"], look: 'I look at the sea', send: 'I say goodbye to Merit' },
+};
+for (const lang of ['es', 'en']) {
+  const t = T[lang], o = OWNER[lang], who = st => Object.values(st.npcs).filter(n => n.status === 'companion' && !n.offDuty).map(n => n.name.en.split(' ')[0]).sort().join();
+  let s = (await run((await run(make(lang), t.ask, t.told)).state, o.rent)).state;
+  const lord = s.history.storyPlace.npc; ok(lord && seen.npcs.some(n => n.id === lord), lang + ' the landlord is met at his door');
+  s = (await run(s, t.go)).state; const merit = Object.values(s.npcs).find(n => n.name.en === 'Merit'), mother = s.history.storyPlace.folk.find(id => id !== merit.id);
+  Object.assign(s.npcs[merit.id], { status: 'companion', service: { kind: 'companion', since: 1, bits: 0, paid: true } }); s.party.companions.push(merit.id); s.npcs['local:scene:1'].service = { kind: 'guide', since: 1, bits: 0, paid: true };
+  const out = (await run(s, o.bye)).state; eq(who(out), 'Merit,Nell', lang + ' the goodbye is for Didi alone');
+  await run(out, o.look); ok(!seen.npcs.some(n => n.id === lord || n.id === mother), lang + ' nobody of the houses is in the street');
+  // The save as it stood: both at home until morning, the landlord standing there.
+  const stuck = structuredClone(out); stuck.npcs[merit.id].offDuty = { until: stuck.time.elapsedMinutes + 800, placeId: 'goldwind' }; stuck.history.sceneApart = [mother];
+  await run(stuck, o.look); ok(seen.npcs.some(n => n.id === lord), 'as the owner saw it');
+  for (const x of o.wait) { const r = await run(stuck, x); eq(who(r.state), 'Merit,Nell', lang + ' she comes: ' + x); ok(seen.npcs.some(n => n.id === merit.id) && !seen.npcs.some(n => n.id === lord || n.id === mother), lang + ' and he is gone: ' + x); }
+  for (const x of o.hope) eq(who((await run(stuck, x)).state), 'Nell', lang + ' brings nobody: ' + x);
+  eq(who((await run(out, o.send)).state), 'Nell', lang + ' a real goodbye still sends her home');
+  const back = (await run(out, o.rent)).state; ok(back.history.storyPlace.npc === lord && seen.npcs.some(n => n.id === lord), lang + ' he is still at his door');
+}
 { // A line with no name between two gestures of the same person.
   const home = (await run((await run(make('es'), T.es.ask, T.es.told)).state, T.es.go)).state, merit = Object.values(home.npcs).find(n => n.name.en === 'Merit').id;
   const r = await run(home, 'La miro', '', { narrator: { ...dm(''), async narrate(c) { return { proposal: { narration: 'Merit apoya la escoba. «Mamá me preguntó por el vestido bueno.» Se alisa una arruga de la falda con la palma. «Creo que me lo voy a poner para la Vuelta.» Su madre sonríe por encima del hombro de Merit.', speaker: merit, speech: [{ index: 0, npc: merit }], choices: [], proposals: [], summary: 'x' }, usage: {} }; } } });

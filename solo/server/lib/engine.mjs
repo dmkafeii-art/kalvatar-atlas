@@ -11,7 +11,7 @@ import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { receivers, forMe, share, handsOver } from './gifts.mjs';
 import { isHouse, kinTold } from './household.mjs';
 import { rentIntent, rentFigures, rentTotal, rentName, rentMeant } from './rent.mjs';
-import { storyTrip, pendingTrip, leavesTrip, comesAlong, onlyUs, sameRole } from './trips.mjs';
+import { storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, onlyUs, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
@@ -3050,8 +3050,15 @@ export function createEngine({ world, scenarios = [] }) {
     return ids;
   }
   const storyBack=state=>{const site=world.siteOf(state.location.placeId,state.location.siteId),n=site?.name||site?.label||world.entry(state.location.placeId).title;return {id:'go:story:leave',kind:'look',minutes:NEAR_MINUTES,label:{en:'Go back to '+n.en,es:'Regresa a '+n.es},outcome:{text:{en:'You leave and go back to '+n.en+'.',es:'Te vas y regresas a '+n.es+'.'},effects:[]}};};
+  // Companions who went home for now, in this same town: the player may wait for them or fetch them.
+  const resting = state => Object.values(state.npcs).filter(n=>n.offDuty&&n.status==='companion'&&n.offDuty.placeId===state.location.placeId);
+  // Whoever the story placed in a house or behind a door ("the landlord", "Didi's mother") is met there, not in the street.
+  const storyFolk = state => Object.values(state.npcs).filter(n=>n.status==='present'&&!n.shopKind&&isImprovised(state,n)&&n.memory?.some(m=>/^(?:Who they are in the story: |Lives with )/u.test(m.text))).map(n=>n.id);
   // Already outside, and she was the one they were waiting for.
   function storyJoin(state,text){
+    const back=privateScene(state)?null:waitsFor(text,resting(state))[0];
+    if(back){const near=(back.siteId??null)===(state.location.siteId??null);
+      return {id:'go:story:join',kind:'look',minutes:near?NEAR_MINUTES:20,along:[back.id],label:{en:'Meet '+back.name.en,es:'Reúnete con '+back.name.es},outcome:{text:{en:back.name.en+' comes to join you, and you are together.',es:back.name.es+' llega a reunirse contigo, y ya están juntos.'},effects:[]}};}
     if(storyHere(state)||privateScene(state)||publicKeeper(state)||/[?¿]/u.test(text))return null;
     const near=Object.values(state.npcs).filter(n=>ofTheHouse(state,n)&&n.status==='present'&&(state.history.sceneApart||[]).includes(n.id)&&n.placeId===state.location.placeId&&(n.siteId??null)===(state.location.siteId??null));
     const n=near.length?comesAlong(text,near)[0]:null;if(!n)return null;
@@ -3063,7 +3070,7 @@ export function createEngine({ world, scenarios = [] }) {
   function storyOut(state,text){
     const out=storyBack(state),p=storyHere(state),here=npcsHere(state),family=here.filter(n=>(p.folk||[]).includes(n.id)&&n.status==='present'&&!n.unnamed),room=LIMITS.companions-state.party.companions.length;
     const host=here.find(n=>n.id===p.host&&n.status==='companion'),stays=host&&onlyUs(text)&&!namesIn(folded(text),host)?host:null;
-    const along=comesAlong(text,family),join=along.filter(n=>ofTheHouse(state,n)).slice(0,Math.max(0,room)),list=(l,and)=>l.length>1?l.slice(0,-1).join(', ')+and+l.at(-1):l[0];
+    const along=[...comesAlong(text,family),...resting(state).filter(n=>n.id!==stays?.id&&(waitsFor(text,[n]).length||comesAlong(text,[n]).length))],join=along.filter(n=>ofTheHouse(state,n)).slice(0,Math.max(0,room)),list=(l,and)=>l.length>1?l.slice(0,-1).join(', ')+and+l.at(-1):l[0];
     const site=world.siteOf(state.location.placeId,state.location.siteId),at=site?.name||site?.label||world.entry(state.location.placeId).title;
     if(along.length||stays)out.outcome={text:{en:'You go out and are outside now, in '+at.en+'.'+(along.length?' '+list(along.map(n=>n.name.en),' and ')+(along.length>1?' come':' comes')+' out to join you, and you are together.':'')+(stays?' '+stays.name.en+' stays at home.':''),
       es:'Sales y ahora estás afuera, en '+at.es+'.'+(along.length?' '+list(along.map(n=>n.name.es),' y ')+(along.length>1?' salen':' sale')+' a reunirse contigo, y ya están juntos.':'')+(stays?' '+stays.name.es+' se queda en casa.':'')},
@@ -3853,8 +3860,12 @@ export function createEngine({ world, scenarios = [] }) {
       if(vendor){if(named)vendor.venueName=named.name;vendor.status='present';vendor.seenTurn=turn;next.history[VENUE_KEY[kind]]=vendor.id;selected={...selected,npc:vendor.id};}
     }
     const sceneChanged=selected?.id==='go:story'||selected?.id==='go:story:leave'||JSON.stringify(state.location)!==JSON.stringify(next.location)||privateScene(state)!==privateScene(next)||publicKeeper(state)?.id!==publicKeeper(next)?.id;
-    if(!selected?.routinePlan&&(restoring||sceneChanged)){next.history.sceneApart=[];next.history.focus=null;next.history.lastExchange=null;}
-    if(selected?.id==='go:story:join')next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>!selected.along.includes(id));
+    if(!selected?.routinePlan&&(restoring||sceneChanged)){next.history.sceneApart=storyFolk(next);next.history.focus=null;next.history.lastExchange=null;}
+    if(selected?.id==='go:story:join')next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),...storyFolk(next)])];
+    if(selected?.along?.length){
+      next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>!selected.along.includes(id));
+      for(const id of selected.along)if(next.npcs[id]?.offDuty){delete next.npcs[id].offDuty;placeNpc(next,id,next.location.placeId,next.location.siteId);}
+    }
     if(!restoring&&!oocOnly){
       const old=next.history.storyPlace,trip=selected?.storyTrip,visited=trip?trip.name:storyHere(next)&&!old.folk&&!['go:story:leave'].includes(selected?.id)?old.name:null;
       const host=visited&&hostOf(state,visited[lang]),family=host?await familyTexts(state,host,spoken,recallPerson):null;

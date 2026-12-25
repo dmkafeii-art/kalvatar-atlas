@@ -1,6 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (25 Dec):** the DM's rules and town lore are reused from the provider's cache, to lower the cost per turn. Branch `flare/solo-cache`.
+- **In review — Flare (25 Dec):** a goodbye is only for the person it names, whoever is waited for comes, and people of a house stay in it. Branch `flare/solo-waiting`.
+- **Merged — #255 — Flare (25 Dec):** the DM's rules and town lore are reused from the provider's cache, to lower the cost per turn. Branch `flare/solo-cache`.
 - **Merged — #253 — Flare (25 Dec, P0):** OpenAI's original refusal is kept and shown to the owner, and both models can be checked. Branch `flare/solo-provider-truth`.
 - **Merged — #252 — Flare (25 Dec):** relatives are at home when the player visits. Branch `flare/solo-household`.
 - **Merged — #251 — Flare (25 Dec):** lines after an unnamed gesture keep their speaker. Branch `flare/solo-voices`.
