@@ -13,6 +13,7 @@ import { isHouse, kinTold } from './household.mjs';
 import { rentIntent, rentFigures, rentTotal, rentName, rentMeant } from './rent.mjs';
 import { storyTrip, pendingTrip, leavesTrip, comesAlong, onlyUs, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
+import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
 import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, sameVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
@@ -3349,7 +3350,26 @@ export function createEngine({ world, scenarios = [] }) {
       if(gone.length){const back=[...callsBack(action.text,gone.filter(n=>n.offDuty)),...callsBack(action.text,gone.filter(n=>!n.offDuty),{spoken:true})];bringBack(state,back);for(const n of back.filter(n=>n.status==='companion'))placeNpc(state,n.id,state.location.placeId,state.location.siteId);}
     }
     if(!resume&&['free','direction'].includes(action.type)&&state.status==='active')await meetStranger(state,action,recallPerson);
-    const claimed=!resume&&['free','direction'].includes(action.type)?claimLife(state,action):null;
+    // "Let's go back to Lilibeth's", "I lead her home to Marco's": the same visit, said the way people say it. The
+    // names are the ones the save and the last lines hold; a keeper's name is still their shop.
+    let visit=null;
+    if(!resume&&action.type==='free'&&state.status==='active'&&!privateInput?.oocOnly){
+      const people=[...Object.values(state.npcs),...(state.personalContacts||[])],names=people.flatMap(n=>typeof n.name==='string'?[n.name]:[n.name.en,n.name.es]);
+      visit=spokenVisit(action.text,state.language,names);
+      if(visit&&people.some(n=>n.shopKind&&[n.name.en,n.name.es].some(x=>folded(x).split(' ')[0]===folded(visit.name).split(' ')[0])))visit=null;
+    }
+    const saidHome=visit?claimedHome(splitPlayerInput(action.text).inCharacter):null;
+    const claimed=!resume&&['free','direction'].includes(action.type)?claimLife(state,visit&&!(saidHome?.host&&saidHome.goes)?{...action,text:(saidHome?.host&&saidHome.room?(state.language==='es'?'Voy a mi cuarto en casa de '+visit.name:'I go to my room at '+visit.name+"'s"):visit.plain)+'. '+action.text}:action):null;
+    // "We walk to Lilibeth's together", said to a partner, a friend of the player's, or whoever just proposed it: they
+    // walk along, and are not left standing on the quay.
+    if(visit&&(claimed||storyAct(state,storyTrip(visit.plain)))&&state.party.companions.length<LIMITS.companions){
+      const said=folded(action.text),last=state.history.lastExchange,host=folded(visit.name).split(' ')[0];
+      const near=npcsHere(state).filter(n=>n.status==='present'&&n.met&&n.saveLocal&&!n.shopKind&&!n.unnamed&&!n.service&&!folded(n.name.en).startsWith(host));
+      const mate=near.find(n=>namesIn(said,n))||(goesTogether(action.text)?near.find(n=>n.id===state.history.focus):null);
+      if(mate&&(isCouple(bondOf(state,mate))||(state.personalContacts||[]).some(c=>c.id===mate.id)||sameSpot(state,last)&&folded(last.reply||'').includes(host))){
+        mate.status='companion';state.party.companions.push(mate.id);
+      }
+    }
     const rentPay=!signal&&!resume&&!gift?await rentRequest(state,action,recallPerson):null;
     if(rentPay){
       const parts=splitPlayerInput(action.text||'');
@@ -3400,7 +3420,7 @@ export function createEngine({ world, scenarios = [] }) {
     const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
     const known=ctx.conversation.visit?state.npcs[ctx.conversation.visit.id]:null;
     const storyGo=!resume&&!claimed&&!directPersonalPlace(inputParts.inCharacter,state,offered)&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!directAppraisal&&!directDirector&&action.type==='free'&&!inputParts.outOfCharacter.length&&(!known||isImprovised(state,known))
-      ?storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)):null;
+      ?(visit?storyAct(state,storyTrip(visit.plain)):null)||storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)):null;
     const agreement=spokenAct&&!storyGo&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
     const payment=spokenAct&&!gift&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
     const mealRequest=!resume&&!spokenDeal&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
@@ -3606,7 +3626,7 @@ export function createEngine({ world, scenarios = [] }) {
     // A known person the player names, or the recipient of a quest item they carry, who is not here
     // is never replaced by someone who is (owner playtest: Oswin's satchel went to Emma). The engine
     // routes toward that person's last known district in this town, or selects nothing.
-    if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&selected?.npc){
+    if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&selected?.npc&&selected.personalPlaceVerb!=='enter'){
       const absent=absentTarget(state,ctx);
       const focusSpeech=selected.npc===state.history.focus&&(!absent?.moving||/[?¿"“«]/u.test(ctx.input.inCharacter));
       if(absent&&selected.npc!==absent.id&&!focusSpeech){
@@ -4184,6 +4204,11 @@ export function createEngine({ world, scenarios = [] }) {
     }
     // Nobody priced it: the plain answer stands, not a sale that did not happen.
     if(unlisted&&!billNotice&&!selected){const line=textOf(unlisted.outcome.text,lang);Object.assign(nv.value,{narration:line,speaker:null,speech:[],proposals:[],summary:line.slice(0,200)});}
+    // "Not currently available as a travel destination" is the machine talking, never the story.
+    if(!oocOnly&&!restoring){
+      const clean=withoutMachineTalk(nv.value.narration);
+      if(clean.removed){nv.value.narration=clean.text||(lang==='es'?'Por ahora siguen donde están.':'For now you are still where you were.');record.rejected.push({stage:'narrate',why:'removed talk about the game’s own rules'});}
+    }
     // Words follow the ledger. No coin moved: nobody pockets one. A bill was closed: nobody asks for it again.
     if(!oocOnly&&!restoring&&!dealMessage&&!shoppingMessage){
       const moved=state.purse.bits!==next.purse.bits,closed=recentlySettled(next)||selected?.dealStage==='settled',talk=action.type==='free'?readDeal(ctx.input.inCharacter,{judge:notAnAct}):null;

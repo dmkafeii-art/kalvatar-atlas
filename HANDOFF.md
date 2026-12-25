@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: going to somebody's house (`flare/solo-visit-home`)
+
+- Owner screenshot: "Lilibeth's house isn't currently available as a travel destination, so the journey hasn't begun." The DM itself says "Lilibeth's", but the readers only knew "Lilibeth's house" with a few verbs. Of 160 tries in ten situations, 110 stayed put.
+- New `solo/server/lib/visits.mjs`. `spokenVisit` finds the visit in ordinary words, EN and ES ("let's go back to Lilibeth's", "la llevo a casa de Lilibeth", in or out of quotes) and hands `claimLife` and `storyTrip` the plain sentence. A question, a no, a plan, a memory or somebody else going moves nobody; a shopkeeper's name is still their shop.
+- With "we", or by name, a partner, a personal contact or whoever just proposed it joins the party and walks along. Somebody only standing near does not.
+- A registered house in another district is reached in one turn with company too (`absent-target` sent the player only to the district).
+- `withoutMachineTalk` removes sentences about destinations, routes or journeys "not available" from the narration, never from between quotes.
+- No migration, save field, prompt or client change. `server-visits-check.mjs`. Not tried with the live DM.
+
 ## 25 Dec — Flare: out of the house, with whom they said (`flare/solo-outside`)
 
 - Owner report: "no me deja salir de la casa con Nell". At a story house only a bare "salimos" or "nos vamos" left; "salgo con Nell", "salimos de la casa" or "la esperamos afuera" stayed inside, so the DM put them back at the door. `leavesTrip` now reads those, clause by clause, also as a note to the DM.
