@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-25, Flare: everybody's birthday, and the beasts of the gods
+
+- 171 published characters now carry a `Birthday` / `Cumpleaños` fact, at Kafeii's request. Days chosen by Flare to fit each one's character, awaiting his corrections. Those who cannot have one say so instead (the Shroud, the Registrar, the cat).
+- Player characters have provisional dates: their players may want to choose. Months and days live only in the entry's facts.
+- New `beasts-of-the-gods`: one animal for each god, as an `Animal` fact on every god's page, and a `Kept by` / `Lo guarda` fact on 63 companions and working beasts. From Kafeii: Liora's macaws, Okram's turtles, Eo's ox, Law's phoenix and the lampets being Okram's. The rest is Flare's. The older `Bird` facts (promise dove, mirror plover, net cormorant) stay as they were.
+- `birth-signs` has a new section with each month's beast.
+- Versions: `entries.json` v182, `pack2` 186 / v194, `app.js` v326, expedition data v41 / js v43.
+
 ## 2026-12-25, Flare: birthdays, birth-signs and a family at home
 
 - **Standing rule from Kafeii (25 Dec): every new entry about a person carries a `Birthday` / `Cumpleaños` fact,** written as `Idel 22nd, under the Full Hold` / `22 de Idel, bajo la Bodega Llena`. Months run from 1 to 36. Older entries have none yet.

@@ -2191,6 +2191,10 @@
    [
     "Dónde se encuentra",
     "Todos los puertos de las islas"
+   ],
+   [
+    "Lo guarda",
+    "Okram"
    ]
   ],
   "title": "Lapalumbre",
@@ -2253,6 +2257,10 @@
    [
     "Dónde se encuentra",
     "Graneros, molinos y desvanes de faros; más común en el [[Corazón Central|Central Heartland]]"
+   ],
+   [
+    "Lo guarda",
+    "Eo"
    ]
   ],
   "title": "Ratón Farol",
@@ -2307,6 +2315,10 @@
    [
     "Dónde se encuentra",
     "En todas partes a lo largo de las rutas comerciales; salieron primero de las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Lo guarda",
+    "Veshanna la de Dos Caras"
    ]
   ],
   "title": "Ranita de Lluvia de Bolsillo",
@@ -2361,6 +2373,10 @@
    [
     "Dónde se encuentra",
     "Setos, huertos y puertas traseras de sastres en todas partes"
+   ],
+   [
+    "Lo guarda",
+    "La Espada"
    ]
   ],
   "title": "Tejón de los Botones",
@@ -2415,6 +2431,10 @@
    [
     "Dónde se encuentra",
     "Casas de té, garitas de guardia y alféizares en todas partes"
+   ],
+   [
+    "Lo guarda",
+    "Castellyn"
    ]
   ],
   "title": "Polilla de Taza de Té",
@@ -2541,6 +2561,10 @@
    [
     "Gran uro",
     "Dos o tres pisos de altura"
+   ],
+   [
+    "Lo guarda",
+    "Eo"
    ]
   ],
   "gloss": "Aurocs"
@@ -5018,6 +5042,10 @@
    [
     "Dónde se encuentra",
     "Cada hogar de las islas"
+   ],
+   [
+    "Lo guardan",
+    "Eo y El Hambre que Calienta"
    ]
   ],
   "title": "Tritón del Hogar",
@@ -5072,6 +5100,10 @@
    [
     "Dónde se encuentra",
     "Barcos, posadas y casas de té en todas partes"
+   ],
+   [
+    "Lo guarda",
+    "Skaia"
    ]
   ],
   "title": "Grillo de Cuna",
@@ -5126,6 +5158,10 @@
    [
     "Dónde se encuentra",
     "En todas partes; se regalan en bodas, sociedades y separaciones largas"
+   ],
+   [
+    "Lo guardan",
+    "Liora del Corazón Abierto y Veriden el Guardián de Juramentos"
    ]
   ],
   "title": "Palomas de la Promesa",
@@ -5181,6 +5217,10 @@
    [
     "Dónde se encuentra",
     "En todas partes, y raro"
+   ],
+   [
+    "Lo guarda",
+    "Memnara"
    ]
   ],
   "title": "Chorlito Espejo",
@@ -5247,6 +5287,10 @@
    [
     "Dónde se encuentra",
     "Barcos, muelles y cordelerías"
+   ],
+   [
+    "Lo guarda",
+    "Rhor"
    ]
   ],
   "title": "Cangrejo de los Nudos",
@@ -5301,6 +5345,10 @@
    [
     "Dónde se encuentra",
     "Las sentinas de los barcos de todas partes"
+   ],
+   [
+    "Lo guarda",
+    "Hask"
    ]
   ],
   "title": "Rata de las Vías de Agua",
@@ -5354,6 +5402,10 @@
    [
     "Dónde se encuentra",
     "Refugios piratas y los puertos más bravos"
+   ],
+   [
+    "Lo guarda",
+    "Liora del Corazón Abierto"
    ]
   ],
   "title": "Loro de Alcantarilla",
@@ -5402,6 +5454,10 @@
    [
     "Dónde se encuentra",
     "Costas pesqueras de la [[Frontera del Norte|Northern Frontier]] al hielo"
+   ],
+   [
+    "Lo guarda",
+    "Okram"
    ]
   ],
   "title": "Cormorán de Red",
@@ -5450,6 +5506,10 @@
    [
     "Dónde se encuentra",
     "Las mesas nobles del [[Corazón|Heartland]]; nacidos en las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Lo guarda",
+    "Dhulvessa"
    ]
   ],
   "title": "Murciélago Catador",
@@ -5504,6 +5564,10 @@
    [
     "Dónde se encuentra",
     "Los mercados del [[Corazón|Heartland]]"
+   ],
+   [
+    "Lo guarda",
+    "Idel"
    ]
   ],
   "title": "Grajilla Contadora",
@@ -5558,6 +5622,10 @@
    [
     "Dónde se encuentra",
     "[[Casas de cuentas|Counting-houses]] y escritorios de escribientes en todos los puertos"
+   ],
+   [
+    "Lo guarda",
+    "Eliol"
    ]
   ],
   "title": "Pulpo de Tinta",
@@ -5606,6 +5674,10 @@
    [
     "Dónde se encuentra",
     "Talleres de velas y sastrerías, en el [[Corazón|Heartland]] y más allá"
+   ],
+   [
+    "Lo guarda",
+    "Nethis"
    ]
   ],
   "title": "Araña Zurcidora",
@@ -5654,6 +5726,10 @@
    [
     "Dónde se encuentra",
     "Los balcones y techos de [[Ventoro|Goldwind]]"
+   ],
+   [
+    "Lo guarda",
+    "Kessa de las Encrucijadas"
    ]
   ],
   "title": "Ardilla Planeadora",
@@ -5702,6 +5778,10 @@
    [
     "Dónde se encuentra",
     "[[Puerto Plata|Silverport]], y todas las casas de juego del [[Corazón|Heartland]]"
+   ],
+   [
+    "Lo guarda",
+    "Fortura la Voluble"
    ]
   ],
   "title": "Geco de la Fortuna",
@@ -5750,6 +5830,10 @@
    [
     "Dónde se encuentra",
     "La [[Universidad|University]] de Kalvatar, y todas las bibliotecas de las islas"
+   ],
+   [
+    "Lo guarda",
+    "Eliol"
    ]
   ],
   "title": "Pececillo Marcapáginas",
@@ -5804,6 +5888,10 @@
    [
     "Dónde se encuentra",
     "La [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "Lo guarda",
+    "La Sierpe del Doblez"
    ]
   ],
   "title": "Caracol de Regreso",
@@ -5863,6 +5951,10 @@
    [
     "Dónde se encuentra",
     "La [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "Lo guarda",
+    "Kessa de las Encrucijadas"
    ]
   ],
   "title": "Liebre Tamborilera",
@@ -5911,6 +6003,10 @@
    [
     "Dónde se encuentra",
     "La [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "Lo guarda",
+    "Memnara"
    ]
   ],
   "title": "Pinzón del Eco",
@@ -5959,6 +6055,10 @@
    [
     "Dónde se encuentra",
     "Los setos de la [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "Lo guarda",
+    "Skaia"
    ]
   ],
   "title": "Erizo Enroscasueños",
@@ -6007,6 +6107,10 @@
    [
     "Dónde se encuentra",
     "Las minas y aduanas de la [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "Lo guarda",
+    "Galdrhun"
    ]
   ],
   "title": "Hurón Chispa",
@@ -6061,6 +6165,10 @@
    [
     "Se encuentra en",
     "Las [[Tierras Salvajes del Sur|Southern Wilds]], y sobre todo Jakupur"
+   ],
+   [
+    "Lo guarda",
+    "Hermano Perro"
    ]
   ],
   "title": "Raptorpulgar",
@@ -6119,6 +6227,10 @@
    [
     "Dónde se encuentra",
     "Las [[Tierras Salvajes del Sur|Southern Wilds]], dondequiera que el [[Feérico|Faewild]] esté cerca"
+   ],
+   [
+    "Lo guarda",
+    "Varneth"
    ]
   ],
   "title": "Mariposa del Velo",
@@ -6167,6 +6279,10 @@
    [
     "Dónde se encuentra",
     "Las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Lo guarda",
+    "Maela la Remendadora"
    ]
   ],
   "title": "Perezoso de Musgo",
@@ -6214,6 +6330,10 @@
    [
     "Dónde se encuentra",
     "Las [[Tierras Salvajes del Sur|Southern Wilds]]"
+   ],
+   [
+    "Lo guarda",
+    "Kessa de las Encrucijadas"
    ]
   ],
   "title": "Mangosta Rastreadora",
@@ -6274,6 +6394,10 @@
    [
     "Dónde se encuentra",
     "La [[Extensión Helada|Icy Expanse]]"
+   ],
+   [
+    "Lo guarda",
+    "Morthryn"
    ]
   ],
   "title": "Armiño Bufanda",
@@ -6321,6 +6445,10 @@
    [
     "Dónde se encuentra",
     "La [[Extensión Helada|Icy Expanse]], y los cementerios de todas partes"
+   ],
+   [
+    "Lo guarda",
+    "Memnara"
    ]
   ],
   "title": "Lechuza Callada",
@@ -6369,6 +6497,10 @@
    [
     "Dónde se encuentra",
     "Los mares de niebla de la [[Extensión Helada|Icy Expanse]]"
+   ],
+   [
+    "Lo guarda",
+    "Ezra"
    ]
   ],
   "title": "Petrel de Recalada",
@@ -6417,6 +6549,10 @@
    [
     "Dónde se encuentra",
     "Los puertos de pescadores de perlas, y dondequiera que los [[Pueblos del Coral|Coral peoples]] tengan amigos"
+   ],
+   [
+    "Lo guarda",
+    "La Madre que Ahoga"
    ]
   ],
   "title": "Caballito de Burbuja",
@@ -6464,6 +6600,10 @@
    [
     "Dónde se encuentra",
     "Los alféizares de los amigos de las [[Cortes de Coral|Coral Courts]] en tierra"
+   ],
+   [
+    "Lo guarda",
+    "La Madre que Ahoga"
    ]
   ],
   "title": "Anémona de Marea",
@@ -6519,6 +6659,10 @@
    [
     "Dónde se encuentra",
     "Las [[Logias|Lodges]] de los [[Cazadores|Hunters]], junto a sus Rastreadores y cazadores de monstruos"
+   ],
+   [
+    "Lo guarda",
+    "Hermano Perro"
    ]
   ],
   "title": "Sabueso de Logia",
@@ -6574,6 +6718,10 @@
    [
     "Dónde se encuentra",
     "Las caravanas pocchin"
+   ],
+   [
+    "Lo guarda",
+    "Cael el Vinatero"
    ]
   ],
   "title": "Cabras de Tejado",
@@ -6627,6 +6775,10 @@
    [
     "Dónde se encuentra",
     "Todas las costas: los puestos de botes salvavidas y los grandes barcos de la Armada"
+   ],
+   [
+    "Lo guarda",
+    "Hermano Perro"
    ]
   ],
   "title": "Sabueso de Marea",
@@ -6686,6 +6838,10 @@
    [
     "Dónde se encuentra",
     "Todos los puertos con movimiento"
+   ],
+   [
+    "Lo guarda",
+    "Luzerrante"
    ]
   ],
   "title": "Charrán de Rada",
@@ -6744,6 +6900,10 @@
    [
     "Dónde se encuentra",
     "Los arrecifes y pasos difíciles de todas las regiones"
+   ],
+   [
+    "Lo guarda",
+    "Tholmar"
    ]
   ],
   "title": "Delfines Prácticos",
@@ -6802,6 +6962,10 @@
    [
     "Dónde se encuentra",
     "Los puertos de la [[Resaca|Undertow]]"
+   ],
+   [
+    "Lo guarda",
+    "Sruth el Susurro en la Moneda"
    ]
   ],
   "title": "Anguila Mensajera",
@@ -6860,6 +7024,10 @@
    [
     "Dónde se encuentra",
     "Los puertos y lechos de [[algamiel|honeywrack]] del [[Corazón|Heartland]]"
+   ],
+   [
+    "Lo guarda",
+    "Eo"
    ]
   ],
   "title": "Vaca del Alga",
@@ -6918,6 +7086,10 @@
    [
     "Dónde se encuentra",
     "Los canales entre las islas del [[Corazón|Heartland]]"
+   ],
+   [
+    "Lo guarda",
+    "Okram"
    ]
   ],
   "title": "Tortuga Balsera",
@@ -6971,6 +7143,10 @@
    [
     "Dónde se encuentra",
     "Los almacenes de [[Ventoro|Goldwind]] y las bóvedas de la [[Casa de los Tesoreros|Reckoners' Hall]]"
+   ],
+   [
+    "Lo guarda",
+    "Ezra"
    ]
   ],
   "title": "Gansos de la Bóveda",
@@ -7029,6 +7205,10 @@
    [
     "Dónde se encuentra",
     "Las calles bajas de [[Ventoro|Goldwind]]"
+   ],
+   [
+    "Lo guarda",
+    "Halvenir"
    ]
   ],
   "title": "Cerdos de Alcantarilla",
@@ -7087,6 +7267,10 @@
    [
     "Dónde se encuentra",
     "Las forjas de Aurelion, y las herrerías de todas partes"
+   ],
+   [
+    "Lo guarda",
+    "Rhor"
    ]
   ],
   "title": "Sapo Fuelle",
@@ -7157,6 +7341,10 @@
    [
     "Dónde se encuentra",
     "Las terrazas de [[hoja clara|brightleaf]] de [[Bastión del Sol|Sunhold]]"
+   ],
+   [
+    "Lo guarda",
+    "Halvenir"
    ]
   ],
   "title": "Patos de las Terrazas",
@@ -7215,6 +7403,10 @@
    [
     "Dónde se encuentra",
     "Las granjas de seda de [[Puerto Plata|Silverport]]"
+   ],
+   [
+    "Lo guarda",
+    "Iliriel"
    ]
   ],
   "title": "Polilla de la Seda de Puerto Plata",
@@ -7273,6 +7465,10 @@
    [
     "Dónde se encuentra",
     "La tierra tarvan y los páramos de [[Confín del Norte|Northreach]]"
+   ],
+   [
+    "Lo guarda",
+    "Eo"
    ]
   ],
   "title": "Cuerno del Páramo",
@@ -7331,6 +7527,10 @@
    [
     "Dónde se encuentra",
     "Los pueblos de pescadores de la [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "Lo guarda",
+    "Eo"
    ]
   ],
   "title": "Oveja de Lana Aceitosa",
@@ -7389,6 +7589,10 @@
    [
     "Dónde se encuentra",
     "Las minas de Krysta"
+   ],
+   [
+    "Lo guarda",
+    "El Gigante Dormido"
    ]
   ],
   "title": "Topo del Destello",
@@ -7447,6 +7651,10 @@
    [
     "Dónde se encuentra",
     "Los ríos de las [[Nueve Bocas|Nine Mouths]]"
+   ],
+   [
+    "Lo guarda",
+    "Aoifel"
    ]
   ],
   "title": "Nutria Pastora",
@@ -7505,6 +7713,10 @@
    [
     "Dónde se encuentra",
     "La [[Extensión Helada|Icy Expanse]]"
+   ],
+   [
+    "Lo guarda",
+    "Oorah"
    ]
   ],
   "title": "Perro de la Escarcha",
@@ -7563,6 +7775,10 @@
    [
     "Dónde se encuentra",
     "[[Bastión de Escarcha|Frosthold]] y los mares balleneros"
+   ],
+   [
+    "Lo guarda",
+    "Lilim"
    ]
   ],
   "title": "Lobos Balleneros",
@@ -7615,6 +7831,10 @@
    [
     "Dónde se encuentra",
     "Las [[Cortes de Coral|Coral Courts]], y los puertos de mercado que comercian con ellas"
+   ],
+   [
+    "Lo guarda",
+    "Rhor"
    ]
   ],
   "title": "Cangrejo Zancudo",
@@ -7673,6 +7893,10 @@
    [
     "Dónde se encuentra",
     "Las [[Cortes de Coral|Coral Courts]]"
+   ],
+   [
+    "Lo guarda",
+    "Lilim"
    ]
   ],
   "title": "Corcel de la Marea",
@@ -7731,6 +7955,10 @@
    [
     "Dónde se encuentra",
     "Las calles de las ciudades de coral"
+   ],
+   [
+    "Lo guarda",
+    "El Dios sin Nombre"
    ]
   ],
   "title": "Cardumen Farol",
@@ -7789,6 +8017,10 @@
    [
     "Dónde se encuentra",
     "Los corrales de arrecife de los [[Pueblos del Coral|Coral peoples]], y las tintorerías de [[Surco de Perlas|Pearl Groove]]"
+   ],
+   [
+    "Lo guarda",
+    "Iliriel"
    ]
   ],
   "title": "Caracol del Púrpura de Arrecife",
@@ -7847,6 +8079,10 @@
    [
     "Dónde se encuentra",
     "Los túneles enanos, y las minas de la [[Frontera del Norte|Northern Frontier]]"
+   ],
+   [
+    "Lo guarda",
+    "El Gigante Dormido"
    ]
   ],
   "title": "Escarabajo de Carga",
@@ -7909,6 +8145,10 @@
    [
     "Oficios",
     "Agrimensores, notarios, sanadores"
+   ],
+   [
+    "Lo guarda",
+    "Veriden el Guardián de Juramentos"
    ]
   ],
   "title": "Tortuga Lomo de Carta",
@@ -8029,6 +8269,10 @@
    [
     "Venta",
     "Nunca se vende"
+   ],
+   [
+    "Lo guarda",
+    "Castellyn"
    ]
   ],
   "title": "Grommoth",
@@ -19916,6 +20160,10 @@
     "una cadena enrollada alrededor de un puño"
    ],
    [
+    "Animal",
+    "la pitón"
+   ],
+   [
     "Culto",
     "entre las redes de esclavistas, y nunca abiertamente en tierras del [[Consejo|Council]]"
    ],
@@ -20029,6 +20277,10 @@
    [
     "Sede",
     "el [[Jardín que Ríe|Laughing Garden]]"
+   ],
+   [
+    "Animal",
+    "la nutria"
    ]
   ],
   "epigraph": {
@@ -20083,6 +20335,10 @@
    [
     "Símbolo",
     "una guirnalda marchita"
+   ],
+   [
+    "Animal",
+    "el mosquito"
    ],
    [
     "Culto",
@@ -20146,6 +20402,10 @@
     "una torre rota en llamas"
    ],
    [
+    "Animal",
+    "el toro suelto"
+   ],
+   [
     "Culto",
     "entre los saqueadores, en las playas, antes de un desembarco"
    ],
@@ -20205,6 +20465,10 @@
    [
     "Símbolo",
     "una espada que se enfría sobre un yunque negro"
+   ],
+   [
+    "Animal",
+    "el carnero"
    ],
    [
     "Ofrendas",
@@ -20286,6 +20550,10 @@
    [
     "Su gente",
     "los pueblos nativos, los aethyn, los galven, los marinos"
+   ],
+   [
+    "Animal",
+    "el vencejo"
    ]
   ],
   "gloss": "The Breath That Wanders",
@@ -20340,6 +20608,10 @@
    [
     "Símbolo",
     "una huella de pata"
+   ],
+   [
+    "Animal",
+    "el perro"
    ],
    [
     "Ofrendas",
@@ -20404,6 +20676,10 @@
     "una copa que rebalsa"
    ],
    [
+    "Animal",
+    "la cabra"
+   ],
+   [
     "Ofrendas",
     "la primera copa de un barril nuevo, derramada"
    ],
@@ -20464,6 +20740,10 @@
    [
     "Símbolo",
     "una puerta abierta, con pan en el alféizar"
+   ],
+   [
+    "Animal",
+    "la gallina"
    ],
    [
     "Ofrendas",
@@ -20535,6 +20815,10 @@
     "ninguno; sus fieles dibujan un anillo roto"
    ],
    [
+    "Animal",
+    "ninguno"
+   ],
+   [
     "Culto",
     "ni templo ni sacerdote, y rechazado en todas las costas"
    ],
@@ -20595,6 +20879,10 @@
    [
     "Símbolo",
     "un reloj de arena"
+   ],
+   [
+    "Animal",
+    "el escarabajo"
    ],
    [
     "Ofrendas",
@@ -20680,6 +20968,10 @@
    [
     "Su gente",
     "los pueblos nativos, los balleneros, las cortes de coral"
+   ],
+   [
+    "Animal",
+    "el salmón"
    ]
   ],
   "epigraph": {
@@ -20734,6 +21026,10 @@
    [
     "Símbolo",
     "una máscara que guiña un ojo"
+   ],
+   [
+    "Animal",
+    "el zorro"
    ],
    [
     "Ofrendas",
@@ -20808,6 +21104,10 @@
     "un libro abierto bajo una sola estrella"
    ],
    [
+    "Animal",
+    "el pulpo"
+   ],
+   [
     "Días sagrados",
     "las convocatorias de su mes"
    ],
@@ -20873,6 +21173,10 @@
     "una llama con forma de mano"
    ],
    [
+    "Animal",
+    "la polilla"
+   ],
+   [
     "Culto",
     "cultos entre la élite ambiciosa"
    ],
@@ -20936,6 +21240,10 @@
    [
     "Símbolo",
     "un puño con guantelete cerrado sobre un rayo"
+   ],
+   [
+    "Animal",
+    "el águila"
    ],
    [
     "Culto",
@@ -21014,6 +21322,10 @@
     "un hogar encendido"
    ],
    [
+    "Animal",
+    "el buey"
+   ],
+   [
     "Día sagrado",
     "el [[Día del Desembarco|Landing-Day]], 1 de Eo"
    ],
@@ -21090,6 +21402,10 @@
     "un escudo redondo"
    ],
    [
+    "Animal",
+    "el albatros"
+   ],
+   [
     "Día sagrado",
     "la [[Primera Vela|First-Sail]]"
    ],
@@ -21153,6 +21469,10 @@
    [
     "Símbolo",
     "un par de dados de hueso"
+   ],
+   [
+    "Animal",
+    "el geco"
    ],
    [
     "Compañero",
@@ -21365,6 +21685,10 @@
    [
     "Su gente",
     "los pueblos nativos, los liriath, los florianos, los druidas"
+   ],
+   [
+    "Animal",
+    "el jaguar"
    ]
   ],
   "epigraph": {
@@ -21419,6 +21743,10 @@
    [
     "Símbolo",
     "un cráneo con astas"
+   ],
+   [
+    "Animal",
+    "el ciervo"
    ],
    [
     "Ofrendas",
@@ -21492,6 +21820,10 @@
    [
     "Símbolo",
     "una hoz envuelta en trigo"
+   ],
+   [
+    "Animal",
+    "la cerda"
    ],
    [
     "Días sagrados",
@@ -21577,6 +21909,10 @@
    [
     "Su gente",
     "los pueblos nativos, los cindren, los herreros, los Corascua"
+   ],
+   [
+    "Animal",
+    "la salamandra"
    ]
   ],
   "epigraph": {
@@ -21642,6 +21978,10 @@
    [
     "Símbolo",
     "una moneda en un cordel"
+   ],
+   [
+    "Animal",
+    "la grajilla"
    ],
    [
     "Días sagrados",
@@ -21713,6 +22053,10 @@
     "un espejo enmarcado en laurel"
    ],
    [
+    "Animal",
+    "el pavo real"
+   ],
+   [
     "Ofrendas",
     "una obra con fallas destruida por quien la hizo"
    ],
@@ -21742,6 +22086,10 @@
    [
     "Símbolo",
     "una hoja y un diente, en equilibrio"
+   ],
+   [
+    "Animal",
+    "la abeja"
    ],
    [
     "Ofrendas",
@@ -21810,6 +22158,10 @@
     "tres caminos que se juntan"
    ],
    [
+    "Animal",
+    "la liebre"
+   ],
+   [
     "Ofrendas",
     "una moneda dejada en una encrucijada"
    ],
@@ -21865,6 +22217,10 @@
    [
     "Símbolo",
     "un arpa con cuerdas de oro"
+   ],
+   [
+    "Animal",
+    "el ruiseñor"
    ],
    [
     "Ofrendas",
@@ -21933,6 +22289,10 @@
     "una mosca sobre un cráneo"
    ],
    [
+    "Animal",
+    "la langosta"
+   ],
+   [
     "Culto",
     "lo celebran los sacerdotes de la hambruna, en los años malos, para pedirle que pase de largo"
    ],
@@ -21993,6 +22353,10 @@
    [
     "Símbolo",
     "una corona de hierro"
+   ],
+   [
+    "Animal",
+    "el león"
    ],
    [
     "Culto",
@@ -22057,6 +22421,10 @@
     "unas fauces con colmillos que sonríen"
    ],
    [
+    "Animal",
+    "la hiena"
+   ],
+   [
     "Ofrendas",
     "una noche pasada fuera de toda muralla"
    ],
@@ -22117,6 +22485,10 @@
    [
     "Símbolo",
     "un sol coronado"
+   ],
+   [
+    "Animal",
+    "el fénix"
    ],
    [
     "Hora sagrada",
@@ -22184,6 +22556,10 @@
    [
     "Símbolo",
     "una ola coronada de rayos"
+   ],
+   [
+    "Animal",
+    "la orca"
    ],
    [
     "Día sagrado",
@@ -22258,6 +22634,10 @@
    [
     "Símbolo",
     "dos manos entrelazadas"
+   ],
+   [
+    "Animal",
+    "la guacamaya"
    ],
    [
     "Día sagrado",
@@ -22337,6 +22717,10 @@
     "una lámpara blanca"
    ],
    [
+    "Animal",
+    "el cisne"
+   ],
+   [
     "Ofrendas",
     "una lámpara que se mantiene encendida durante una noche entera"
    ],
@@ -22399,6 +22783,10 @@
     "una cruz verde de juncos atados"
    ],
    [
+    "Animal",
+    "el perezoso"
+   ],
+   [
     "Ofrendas",
     "lino limpio, y una noche de vela junto a una cama"
    ],
@@ -22454,6 +22842,10 @@
    [
     "Símbolo",
     "una torre bajo una estrella que sube"
+   ],
+   [
+    "Animal",
+    "el caballo"
    ],
    [
     "Ofrendas",
@@ -22524,6 +22916,10 @@
    [
     "Símbolo",
     "un hilo sin cortes hilado entre dos manos"
+   ],
+   [
+    "Animal",
+    "la lechuza"
    ],
    [
     "Días sagrados",
@@ -22601,6 +22997,10 @@
    [
     "Símbolo",
     "una ola negra que se cierra sobre una mano"
+   ],
+   [
+    "Animal",
+    "el rape abisal"
    ],
    [
     "Ofrendas",
@@ -22681,6 +23081,10 @@
    [
     "Sede",
     "el [[Salón Pálido|Pale Hall]]"
+   ],
+   [
+    "Animal",
+    "el armiño"
    ]
   ],
   "title": "Morthryn, la Pálida Emperatriz del Aire y del Final",
@@ -22784,6 +23188,10 @@
     "una máscara sin rostro"
    ],
    [
+    "Animal",
+    "la luciérnaga"
+   ],
+   [
     "Ofrendas",
     "una hora de silencio"
    ],
@@ -22846,6 +23254,10 @@
     "un ojo sin párpado, que llora"
    ],
    [
+    "Animal",
+    "el chotacabras"
+   ],
+   [
     "Culto",
     "prohibido; los lectores de sueños de Skaia están atentos a él"
    ],
@@ -22906,6 +23318,10 @@
    [
     "Símbolo",
     "un pergamino sellado"
+   ],
+   [
+    "Animal",
+    "la araña"
    ],
    [
     "Ofrendas",
@@ -22971,6 +23387,10 @@
     "un rostro velado con un ojo abierto"
    ],
    [
+    "Animal",
+    "la serpiente"
+   ],
+   [
     "Ofrendas",
     "un secreto, que no se le cuenta a nadie más"
    ],
@@ -23034,6 +23454,10 @@
    [
     "Símbolo",
     "un anzuelo"
+   ],
+   [
+    "Animal",
+    "la tortuga marina"
    ],
    [
     "Noche sagrada",
@@ -23112,6 +23536,10 @@
     "un anillo de manos unidas alrededor de una llama"
    ],
    [
+    "Animal",
+    "el pingüino"
+   ],
+   [
     "Noche sagrada",
     "la [[Vigilia de la Luz Fantasma|Ghostlight Vigil]]"
    ],
@@ -23177,6 +23605,10 @@
     "una boca abierta sin nada detrás"
    ],
    [
+    "Animal",
+    "la gaviota"
+   ],
+   [
     "Culto",
     "ninguno que alguien admita; al dios se lo sirve por costumbre"
    ],
@@ -23237,6 +23669,10 @@
    [
     "Símbolo",
     "una mano blanca que sostiene un libro cerrado"
+   ],
+   [
+    "Animal",
+    "el buitre"
    ],
    [
     "Ofrendas",
@@ -23431,6 +23867,10 @@
    [
     "Sede",
     "el [[Alcázar del Mediodía|Noonhold]]"
+   ],
+   [
+    "Animal",
+    "el gallo de pelea"
    ]
   ],
   "title": "Pyraxis, la Llama que no se Inclina",
@@ -23531,6 +23971,10 @@
    [
     "Su gente",
     "los pueblos nativos, los sporrn, los sepultureros, los viejos"
+   ],
+   [
+    "Animal",
+    "el escarabajo enterrador"
    ]
   ],
   "title": "La Puerta Callada",
@@ -23596,6 +24040,10 @@
    [
     "Símbolo",
     "un martillo y una aguja de redes, cruzados"
+   ],
+   [
+    "Animal",
+    "el cangrejo"
    ],
    [
     "Días sagrados",
@@ -23679,6 +24127,10 @@
     "un trono de escarcha"
    ],
    [
+    "Animal",
+    "el leopardo de las nieves"
+   ],
+   [
     "Culto",
     "en las capillas de familia, detrás del altar público"
    ],
@@ -23739,6 +24191,10 @@
    [
     "Símbolo",
     "un collar de hierro partido"
+   ],
+   [
+    "Animal",
+    "la mula"
    ],
    [
     "Ofrendas",
@@ -23952,6 +24408,10 @@
     "un anillo de estrellas alrededor de un ojo cerrado"
    ],
    [
+    "Animal",
+    "la ballena"
+   ],
+   [
     "Noche sagrada",
     "la Lluvia de Estrellas, 30 de Eliol"
    ],
@@ -23998,6 +24458,10 @@
    [
     "Su gente",
     "los pueblos nativos, los tarvan, los mineros, los goliats"
+   ],
+   [
+    "Animal",
+    "el oso"
    ]
   ],
   "title": "El Gigante Dormido",
@@ -24066,6 +24530,10 @@
     "una moneda apretada contra los labios"
    ],
    [
+    "Animal",
+    "el cuco"
+   ],
+   [
     "Culto",
     "santuarios escondidos, en las casas que emplean espías"
    ],
@@ -24122,6 +24590,10 @@
    [
     "Símbolo",
     "una vela rasgada"
+   ],
+   [
+    "Animal",
+    "el pez volador"
    ],
    [
     "Ofrendas",
@@ -24190,6 +24662,10 @@
     "una espada sencilla, con la punta hacia abajo"
    ],
    [
+    "Animal",
+    "el tejón"
+   ],
+   [
     "Ofrendas",
     "un arma limpiada antes de dormir"
    ],
@@ -24250,6 +24726,10 @@
    [
     "Símbolo",
     "una estrella sobre la estela de un barco"
+   ],
+   [
+    "Animal",
+    "el delfín"
    ],
    [
     "Ofrendas",
@@ -24318,6 +24798,10 @@
    [
     "Símbolo",
     "una media luna pequeña dentro de un círculo"
+   ],
+   [
+    "Animal",
+    "el lobo"
    ],
    [
     "Su luna",
@@ -24396,6 +24880,10 @@
    [
     "La Primavera lo llama",
     "la Helada Tardía"
+   ],
+   [
+    "Animal",
+    "el gato"
    ]
   ],
   "title": "El Desatado",
@@ -24528,6 +25016,10 @@
     "un círculo negro"
    ],
    [
+    "Animal",
+    "la lamprea"
+   ],
+   [
     "Culto",
     "prohibido en todas partes; sus cultistas no esperan que se los perdone"
    ],
@@ -24606,6 +25098,10 @@
    [
     "Sede",
     "los [[Salones del Último Trato|Halls of the Last Bargain]]"
+   ],
+   [
+    "Animal",
+    "el cuervo"
    ]
   ],
   "title": "Vael Espinaluto, el Rey Segador Carmesí",
@@ -24696,6 +25192,10 @@
     "un marco de puerta sin nada adentro"
    ],
    [
+    "Animal",
+    "la mariposa"
+   ],
+   [
     "Ofrendas",
     "un umbral barrido, y un nombre dado antes de cruzar"
    ],
@@ -24764,6 +25264,10 @@
     "una pluma que gotea negro"
    ],
    [
+    "Animal",
+    "la garrapata"
+   ],
+   [
     "Culto",
     "en los escritorios, por gente que negaría que es un culto"
    ],
@@ -24819,6 +25323,10 @@
    [
     "Símbolo",
     "una moneda de oro con una cara sonriente"
+   ],
+   [
+    "Animal",
+    "la carpa dorada"
    ],
    [
     "Culto",
@@ -24889,6 +25397,10 @@
    [
     "Símbolo",
     "un anillo de plata sin cortes"
+   ],
+   [
+    "Animal",
+    "la garza"
    ],
    [
     "Días sagrados",
@@ -24969,6 +25481,10 @@
     "una moneda siempre en el aire"
    ],
    [
+    "Animal",
+    "la rana"
+   ],
+   [
     "Ofrendas",
     "algo de tu vida vieja, regalado"
    ],
@@ -25024,6 +25540,10 @@
    [
     "Símbolo",
     "un viento blanco sobre una puerta cerrada"
+   ],
+   [
+    "Animal",
+    "el carcayú"
    ],
    [
     "Noche sagrada",
@@ -25090,6 +25610,10 @@
    [
     "Símbolo",
     "una rosa de los vientos sin un norte fijo"
+   ],
+   [
+    "Animal",
+    "el charrán"
    ],
    [
     "Ofrendas",
@@ -28094,6 +28618,10 @@
    [
     "Ramas",
     "Matador y Heraldo; Artífice honorario"
+   ],
+   [
+    "Cumpleaños",
+    "22 de Rhor, bajo el Yunque"
    ]
   ],
   "gloss": "Albion Tempest",
@@ -28165,6 +28693,10 @@
    [
     "Se le recuerda por",
     "Sostener la defensa de la Coalición en las Fauces"
+   ],
+   [
+    "Cumpleaños",
+    "11 de Veriden, bajo la Balanza"
    ]
   ],
   "aliases": [
@@ -28253,6 +28785,10 @@
    [
     "Papel público",
     "La cara más conocida de los Cazadores"
+   ],
+   [
+    "Cumpleaños",
+    "17 de Liora, bajo las Manos Unidas"
    ]
   ],
   "gloss": "Lactinius Windcaller"
@@ -28321,6 +28857,10 @@
    [
     "Comercio",
     "Krysta en bruto, de minas trabajadas por los no libres"
+   ],
+   [
+    "Cumpleaños",
+    "anterior a los meses"
    ]
   ]
  },
@@ -28388,6 +28928,10 @@
    [
     "Su impuesto",
     "el décimo de Kess, sobre cada venta"
+   ],
+   [
+    "Cumpleaños",
+    "3 de Idel, bajo la Bodega Llena"
    ]
   ]
  },
@@ -28486,6 +29030,10 @@
     "19 (nació en el 156 EC)"
    ],
    [
+    "Cumpleaños",
+    "14 de Memnara, bajo la Campana"
+   ],
+   [
     "Profesión",
     "[[Cazador|Hunter]], ex oficial de la Armada, mago y espadachín, noble desheredado"
    ],
@@ -28582,6 +29130,10 @@
    [
     "Conocida por",
     "El único barco de vapor del mundo; tripulado por llamas vivas"
+   ],
+   [
+    "Cumpleaños",
+    "18 de Rhor, bajo el Yunque"
    ]
   ],
   "aliases": [
@@ -28613,6 +29165,10 @@
    [
     "Se deja ver en",
     "Los grandes puertos, con la cara de otra persona"
+   ],
+   [
+    "Cumpleaños",
+    "9 de Liora, bajo las Manos Unidas"
    ]
   ],
   "title": "Cora, \"la Pintada\"",
@@ -28697,6 +29253,10 @@
    [
     "Se deja ver en",
     "Las costas del sur y las rutas de los esclavistas"
+   ],
+   [
+    "Cumpleaños",
+    "27 de Memnara, bajo la Campana"
    ]
   ],
   "title": "Mara, \"la Roja\"",
@@ -28782,6 +29342,10 @@
    [
     "Se deja ver en",
     "En todas partes menos en tierra"
+   ],
+   [
+    "Cumpleaños",
+    "15 de Halvenir, bajo la Hoz"
    ]
   ],
   "title": "Davin, \"Aleta de Plata\"",
@@ -28867,6 +29431,10 @@
    [
     "Se deja ver en",
     "Las aguas de Confín de Tormentas, y dondequiera que el tiempo esté por cambiar"
+   ],
+   [
+    "Cumpleaños",
+    "31 de Eliol, bajo el Farol"
    ]
   ],
   "title": "Jorvik, \"Ojo de Tormenta\"",
@@ -28952,6 +29520,10 @@
    [
     "Se deja ver en",
     "Cayo Hueco, y las rutas que lo rodean"
+   ],
+   [
+    "Cumpleaños",
+    "6 de Rhor, bajo el Yunque"
    ]
   ],
   "title": "Arcturus Corazón de Hierro",
@@ -29037,6 +29609,10 @@
    [
     "Se deja ver en",
     "Las rutas cálidas del sur"
+   ],
+   [
+    "Cumpleaños",
+    "29 de Liora, bajo las Manos Unidas"
    ]
   ],
   "title": "Azura Pico Negro, \"la Sirena de los Mares\"",
@@ -29121,6 +29697,10 @@
    [
     "Se deja ver en",
     "Dondequiera que haya una horca de la que salvarse hablando"
+   ],
+   [
+    "Cumpleaños",
+    "7 de Halvenir, bajo la Hoz"
    ]
   ],
   "title": "Bellamy el Audaz",
@@ -29205,6 +29785,10 @@
    [
     "Se deja ver en",
     "Las rutas del norte y la niebla frente a [[Puerto Gris|Greyhaven]]"
+   ],
+   [
+    "Cumpleaños",
+    "33 de Memnara, bajo la Campana"
    ]
   ],
   "title": "Capitán Tormenta Negra",
@@ -29290,6 +29874,10 @@
    [
     "Se deja ver en",
     "Sobre aguas vacías, lejos de las rutas"
+   ],
+   [
+    "Cumpleaños",
+    "25 de Rhor, bajo el Yunque"
    ]
   ],
   "title": "Capitán Diente de Sable",
@@ -29375,6 +29963,10 @@
    [
     "Se deja ver en",
     "Noches sin luna en las rutas del [[Corazón|Heartland]]"
+   ],
+   [
+    "Cumpleaños",
+    "21 de Memnara, bajo la Campana"
    ]
   ],
   "title": "Capitán Umbrel",
@@ -29459,6 +30051,10 @@
    [
     "Se deja ver en",
     "Mar abierto, dentro de su propio tiempo"
+   ],
+   [
+    "Cumpleaños",
+    "34 de Ezra, bajo la Vela"
    ]
   ],
   "title": "Corvath Trae Tormentas",
@@ -29684,6 +30280,10 @@
    [
     "Se deja ver en",
     "Las aguas del sur y las costas orcas"
+   ],
+   [
+    "Cumpleaños",
+    "12 de Ezra, bajo la Vela"
    ]
   ],
   "title": "Grogar el Implacable",
@@ -29769,6 +30369,10 @@
    [
     "Se deja ver en",
     "La costa del hielo y los pueblos balleneros"
+   ],
+   [
+    "Cumpleaños",
+    "16 de Okram, bajo el Ancla"
    ]
   ],
   "title": "Hrothgar Vena de Hielo",
@@ -29853,6 +30457,10 @@
    [
     "Se dejan ver en",
     "La [[Extensión Helada|Icy Expanse]], y aguas cálidas que se vuelven frías"
+   ],
+   [
+    "Cumpleaños",
+    "5 de Memnara, bajo la Campana"
    ]
   ],
   "title": "Los Gemelos Hoja de Hielo",
@@ -29938,6 +30546,10 @@
    [
     "Se deja ver en",
     "El estrecho del norte, y dondequiera que navegue un casco imperial"
+   ],
+   [
+    "Cumpleaños",
+    "20 de Ezra, bajo la Vela"
    ]
   ],
   "title": "Kaida Fuego de Dragón",
@@ -30023,6 +30635,10 @@
    [
     "Se deja ver en",
     "Tabernas de puerto y caletas de contrabandistas"
+   ],
+   [
+    "Cumpleaños",
+    "28 de Okram, bajo el Ancla"
    ]
   ],
   "title": "Lirelai la Sirena",
@@ -30107,6 +30723,10 @@
    [
     "Se deja ver en",
     "Dondequiera que no estuvo el mes pasado"
+   ],
+   [
+    "Cumpleaños",
+    "26 de Halvenir, bajo la Hoz"
    ]
   ],
   "title": "Morga Tambor de Tormenta",
@@ -30462,6 +31082,10 @@
    [
     "Se deja ver en",
     "Las rutas del sur, [[Cayo Hueco|Hollowkey]] y dondequiera que se reúnan los Restos"
+   ],
+   [
+    "Cumpleaños",
+    "13 de Liora, bajo las Manos Unidas"
    ]
   ],
   "title": "Seren Corazón Negro, \"la Última Sonrisa\"",
@@ -30547,6 +31171,10 @@
    [
     "Se deja ver en",
     "En todas partes, y nunca por mucho tiempo"
+   ],
+   [
+    "Cumpleaños",
+    "2 de Ezra, bajo la Vela"
    ]
   ],
   "title": "Siroc el Veloz",
@@ -30700,6 +31328,10 @@
    [
     "Se deja ver en",
     "Los puertos, más a menudo que el mar"
+   ],
+   [
+    "Cumpleaños",
+    "17 de Idel, bajo la Bodega Llena"
    ]
   ],
   "title": "Theodora Belladona",
@@ -30930,6 +31562,10 @@
    [
     "Lema de la casa",
     "Pesado, no apostado"
+   ],
+   [
+    "Cumpleaños",
+    "24 de Veriden, bajo la Balanza"
    ]
   ]
  },
@@ -31017,6 +31653,10 @@
    [
     "Lema de familia",
     "[[El Precio Es la Verdad|The Price Is the Truth]]"
+   ],
+   [
+    "Cumpleaños",
+    "14 de Idel, bajo la Bodega Llena"
    ]
   ],
   "gloss": "Horace Goldspire"
@@ -31104,6 +31744,10 @@
    [
     "Padre e hija",
     "Arios Fafner; Alina Fafner"
+   ],
+   [
+    "Cumpleaños",
+    "Arios, 11 de Okram, bajo el Ancla; Alina, 9 de Veriden, bajo la Balanza"
    ]
   ],
   "aliases": [
@@ -31184,6 +31828,10 @@
    [
     "Señal de la Universidad",
     "El anillo de cobre"
+   ],
+   [
+    "Cumpleaños",
+    "16 de Eliol, bajo el Farol"
    ]
   ],
   "aliases": [
@@ -31244,6 +31892,10 @@
    [
     "Segundo Tesorero",
     "Ecler"
+   ],
+   [
+    "Cumpleaños",
+    "35 de Idel, bajo la Bodega Llena"
    ]
   ],
   "gloss": "Maera Blackstrand",
@@ -31318,6 +31970,10 @@
    [
     "Quiere",
     "el decimotercer encastre del [[Piso de la Aguja|Spire Floor]]"
+   ],
+   [
+    "Cumpleaños",
+    "30 de Veriden, bajo la Balanza"
    ]
   ],
   "aliases": [
@@ -31378,6 +32034,10 @@
    [
     "Nombre de hazaña",
     "[[Sostenmuros|Wall-Holder]], de su [[Relato|Telling]]"
+   ],
+   [
+    "Cumpleaños",
+    "13 de Okram, bajo el Ancla"
    ]
   ],
   "gloss": "Morgha Wall-Holder",
@@ -31436,6 +32096,10 @@
    [
     "Emblema",
     "dos manos entrelazadas rodeadas de laurel, sobre crema y oro rosa"
+   ],
+   [
+    "Cumpleaños",
+    "4 de Liora, bajo las Manos Unidas"
    ]
   ],
   "gloss": "Grand Dame Ottilie Veldane",
@@ -31506,6 +32170,10 @@
    [
     "Vestiduras",
     "oro de sol y azul de mar"
+   ],
+   [
+    "Cumpleaños",
+    "13 de Veriden, bajo la Balanza"
    ]
   ],
   "gloss": "Sunward Alesse Brightwater",
@@ -31565,6 +32233,10 @@
    [
     "Viste",
     "verde de mar, con concha en el cuello"
+   ],
+   [
+    "Cumpleaños",
+    "20 de Okram, bajo el Ancla"
    ]
   ],
   "gloss": "Tidecaller Ondrel Greywake",
@@ -31623,6 +32295,10 @@
    [
     "Barco",
     "[[Conquistador|Conqueror]] ([[Verdugo|Executioner]])"
+   ],
+   [
+    "Cumpleaños",
+    "15 de Rhor, bajo el Yunque"
    ]
   ],
   "gloss": "Grand Admiral Kalivos Durant",
@@ -31665,6 +32341,10 @@
    [
     "Casaca",
     "Primera del [[Mando de Marfil|Ivory Command]] ([[Casacas Blancas|White Coats]])"
+   ],
+   [
+    "Cumpleaños",
+    "23 de Eliol, bajo el Farol"
    ]
   ],
   "gloss": "Lady High Marshal Serane Marr",
@@ -31706,6 +32386,10 @@
    [
     "Casaca",
     "La de más rango de la [[Vanguardia Cerúlea|Cerulean Vanguard]] ([[Casacas Azules|Blue Coats]])"
+   ],
+   [
+    "Cumpleaños",
+    "18 de Ezra, bajo la Vela"
    ]
   ],
   "gloss": "Storm Marshal Brigid Thane",
@@ -31757,6 +32441,10 @@
    [
     "Casa",
     "Holst, el Orden Antes que la Piedad"
+   ],
+   [
+    "Cumpleaños",
+    "9 de Okram, bajo el Ancla"
    ]
   ],
   "gloss": "Lord Castellan Edran Holst",
@@ -31823,6 +32511,10 @@
    [
     "Nombre",
     "ninguno que alguien diga en voz alta"
+   ],
+   [
+    "Cumpleaños",
+    "tachado del registro"
    ]
   ],
   "gloss": "The Shroud",
@@ -31873,6 +32565,10 @@
    [
     "Barco",
     "[[Juramento de la Carta|Charter's Oath]] ([[Verdugo|Executioner]])"
+   ],
+   [
+    "Cumpleaños",
+    "31 de Okram, bajo el Ancla"
    ]
   ],
   "gloss": "Dastan Graylock",
@@ -31919,6 +32615,10 @@
    [
     "Barco",
     "Falkoner"
+   ],
+   [
+    "Cumpleaños",
+    "18 de Memnara, bajo la Campana"
    ]
   ],
   "gloss": "Falken Brightsight",
@@ -31965,6 +32665,10 @@
    [
     "Barco",
     "[[Punta de Lanza|Spearhead]]"
+   ],
+   [
+    "Cumpleaños",
+    "23 de Ezra, bajo la Vela"
    ]
   ],
   "aliases": [
@@ -32013,6 +32717,10 @@
    [
     "Primera Espada",
     "Haldan [[Pedernal|Flint]]"
+   ],
+   [
+    "Cumpleaños",
+    "17 de Eo, bajo el Fogón"
    ]
   ],
   "gloss": "Enara Torraflame",
@@ -32076,6 +32784,10 @@
    [
     "Rama",
     "los [[Casacas Negras|Black Coats]], la [[Hoja de Ébano|Ebon Blade]]"
+   ],
+   [
+    "Cumpleaños",
+    "28 de Eliol, bajo el Farol"
    ]
   ],
   "gloss": "Uha Farsight",
@@ -32130,6 +32842,10 @@
    [
     "Casa",
     "[[Paramogrís|Greymoor]]"
+   ],
+   [
+    "Cumpleaños",
+    "14 de Ezra, bajo la Vela"
    ]
   ],
   "gloss": "Zyanya Greymoor",
@@ -32180,6 +32896,10 @@
    [
     "Casa",
     "[[Kaldmarca|Kaldmark]]"
+   ],
+   [
+    "Cumpleaños",
+    "24 de Okram, bajo el Ancla"
    ]
   ],
   "gloss": "Runa Kaldmark",
@@ -32230,6 +32950,10 @@
    [
     "Pueblo",
     "Galven"
+   ],
+   [
+    "Cumpleaños",
+    "9 de Ezra, bajo la Vela"
    ]
   ],
   "gloss": "Skarrei Ninth-Squall",
@@ -32291,6 +33015,10 @@
    [
     "Lleva",
     "cada orden, de memoria"
+   ],
+   [
+    "Cumpleaños",
+    "32 de Rhor, bajo el Yunque"
    ]
   ],
   "epigraph": {
@@ -32351,6 +33079,10 @@
    [
     "Prima",
     "la Señora de Flota Enara [[Torrallama|Torraflame]]"
+   ],
+   [
+    "Cumpleaños",
+    "17 de Halvenir, bajo la Hoz"
    ]
   ],
   "gloss": "Hoskelis Torraflame",
@@ -32411,6 +33143,10 @@
    [
     "Clase",
     "Acorazado, el navío de línea que \"no le teme a nada\""
+   ],
+   [
+    "Cumpleaños",
+    "3 de Halvenir, bajo la Hoz"
    ]
   ],
   "gloss": "Maelis Windleaf",
@@ -32475,6 +33211,10 @@
    [
     "El barco",
     "un [[Guardián|Warden]] viejo, reconstruido tantas veces que solo el nombre es original"
+   ],
+   [
+    "Cumpleaños",
+    "3 de Okram, bajo el Ancla; el barco reclama el mismo día"
    ]
   ],
   "gloss": "Asim Kelu Manutar, \"the Helder\"",
@@ -32540,6 +33280,10 @@
    [
     "La bitácora",
     "no tiene columna para una persecución perdida"
+   ],
+   [
+    "Cumpleaños",
+    "19 de Rhor, bajo el Yunque"
    ]
   ],
   "epigraph": {
@@ -32600,6 +33344,10 @@
    [
     "Formada",
     "la decimoquinta, en los primeros años de la Armada; las catorce de antes ya no existen"
+   ],
+   [
+    "Cumpleaños",
+    "5 de Okram, bajo el Ancla"
    ]
   ],
   "gloss": "Innaro of the Fifteenth",
@@ -32655,6 +33403,10 @@
    [
     "Destino",
     "Murió de sus heridas después de la batalla"
+   ],
+   [
+    "Cumpleaños",
+    "16 de Ezra, bajo la Vela"
    ]
   ],
   "gloss": "Admiral Thulissa",
@@ -32717,6 +33469,10 @@
    [
     "Leoric",
     "Dejó el mando; volvió a [[Ventoro|Goldwind]] bajo custodia, 174 EC"
+   ],
+   [
+    "Cumpleaños",
+    "Magnus, 16 de Rhor, bajo el Yunque; Leoric, 30 de Eo, bajo el Fogón"
    ]
   ],
   "gloss": "Captain Magnus and Leoric",
@@ -32772,6 +33528,10 @@
    [
     "Cayó",
     "En las [[Fauces del Kraken|Kraken’s Maw]], 165 EC"
+   ],
+   [
+    "Cumpleaños",
+    "13 de Rhor, bajo el Yunque"
    ]
   ],
   "gloss": "Admiral Blackheart"
@@ -32835,6 +33595,10 @@
    [
     "En el cartel del Consejo",
     "no"
+   ],
+   [
+    "Cumpleaños",
+    "30 de Halvenir, bajo la Hoz"
    ]
   ],
   "gloss": "Harrow Mane",
@@ -32910,6 +33674,10 @@
    [
     "Llega",
     "después de un conjuro, nunca antes"
+   ],
+   [
+    "Cumpleaños",
+    "nadie ha vivido para preguntárselo"
    ]
   ],
   "gloss": "The Registrar"
@@ -33004,6 +33772,10 @@
    [
     "Conocido por",
     "haber hundido la [[Mirada del Abismo|Gaze of Abyss]] en las [[Fauces del Kraken|Kraken’s Maw]]"
+   ],
+   [
+    "Cumpleaños",
+    "23 de Memnara, bajo la Campana"
    ]
   ],
   "gloss": "Captain Bramgard",
@@ -33070,6 +33842,10 @@
    [
     "Cómo lo resuelven",
     "unas vencidas"
+   ],
+   [
+    "Cumpleaños",
+    "Uther, 20 de Rhor, bajo el Yunque; Gunther, 21 de Okram, bajo el Ancla"
    ]
   ],
   "gloss": "The Banestorm Brothers",
@@ -33192,6 +33968,10 @@
    [
     "Emblema",
     "una mano negra abierta"
+   ],
+   [
+    "Cumpleaños",
+    "19 de Veriden, bajo la Balanza"
    ]
   ],
   "aliases": [
@@ -33251,6 +34031,10 @@
    [
     "Lo contratan por",
     "la velocidad"
+   ],
+   [
+    "Cumpleaños",
+    "8 de Eliol, bajo el Farol"
    ]
   ],
   "epigraph": {
@@ -33334,6 +34118,10 @@
    [
     "Hija",
     "Lucy Grant (adoptada, 174 EC)"
+   ],
+   [
+    "Cumpleaños",
+    "21 de Liora, bajo las Manos Unidas"
    ]
   ],
   "epigraph": {
@@ -33388,6 +34176,10 @@
    [
     "Conocida por",
     "llegar segunda y llevarse el mérito primero"
+   ],
+   [
+    "Cumpleaños",
+    "11 de Idel, bajo la Bodega Llena"
    ]
   ],
   "aliases": [
@@ -33450,6 +34242,10 @@
    [
     "Número",
     "siempre nueve"
+   ],
+   [
+    "Cumpleaños",
+    "9 de Rhor, bajo el Yunque"
    ]
   ],
   "aliases": [
@@ -33507,6 +34303,10 @@
    [
     "Bolsa",
     "vacía, siempre"
+   ],
+   [
+    "Cumpleaños",
+    "21 de Halvenir, bajo la Hoz"
    ]
   ],
   "aliases": [
@@ -33576,6 +34376,10 @@
    [
     "Señal",
     "un gancho de desollar"
+   ],
+   [
+    "Cumpleaños",
+    "31 de Memnara, bajo la Campana"
    ]
   ],
   "gloss": "\"Old Knife\" Petra Sallow",
@@ -33682,6 +34486,10 @@
    [
     "Edad",
     "nacido en la era de los gigantes; lleva muerto más tiempo del que existe la Carta"
+   ],
+   [
+    "Cumpleaños",
+    "de antes de que hubiera meses; dice que entonces hasta los cumpleaños eran mejores"
    ],
    [
     "Estatura",
@@ -33801,6 +34609,10 @@
     "parece una niña; estaba viva hace generaciones"
    ],
    [
+    "Cumpleaños",
+    "1 de Memnara, bajo la Campana; es la fecha que ella recuerda"
+   ],
+   [
     "Profesión",
     "Clériga de la tumba de la [[Puerta Callada|Quiet Door]]; sanadora ambulante, exorcista, ermitaña y médium"
    ],
@@ -33884,6 +34696,10 @@
    [
     "Dice",
     "que es el gato de alguien"
+   ],
+   [
+    "Cumpleaños",
+    "cualquier día en que haya pescado"
    ]
   ],
   "gloss": "Fishbread",
@@ -33936,6 +34752,10 @@
    [
     "Madre",
     "Seraphina Faust"
+   ],
+   [
+    "Cumpleaños",
+    "34 de Eliol, bajo el Farol"
    ]
   ],
   "aliases": [
@@ -33973,6 +34793,10 @@
    [
     "Mesa",
     "El [[Año de la Tormenta|Year of the Storm]]"
+   ],
+   [
+    "Cumpleaños",
+    "no nació; despertó por primera vez el 4 de Rhor, bajo el Yunque"
    ]
   ]
  },
@@ -34021,6 +34845,10 @@
    [
     "Mesa",
     "El [[Año de la Tormenta|Year of the Storm]]"
+   ],
+   [
+    "Cumpleaños",
+    "14 de Eliol, bajo el Farol"
    ]
   ],
   "aliases": [
@@ -34058,6 +34886,10 @@
    [
     "Mesa",
     "La Cala de Caleón"
+   ],
+   [
+    "Cumpleaños",
+    "26 de Eliol, bajo el Farol"
    ]
   ]
  },
@@ -34092,6 +34924,10 @@
    [
     "Mesa",
     "La Cala de Caleón"
+   ],
+   [
+    "Cumpleaños",
+    "10 de Memnara, bajo la Campana"
    ]
   ]
  },
@@ -34126,6 +34962,10 @@
    [
     "Mesa",
     "La Cala de Caleón"
+   ],
+   [
+    "Cumpleaños",
+    "29 de Idel, bajo la Bodega Llena"
    ]
   ]
  },
@@ -34164,6 +35004,10 @@
    [
     "Mesa",
     "La Cala de Caleón"
+   ],
+   [
+    "Cumpleaños",
+    "12 de Okram, bajo el Ancla"
    ]
   ]
  },
@@ -34198,6 +35042,10 @@
    [
     "Mesa",
     "La Cala de Caleón"
+   ],
+   [
+    "Cumpleaños",
+    "19 de Idel, bajo la Bodega Llena"
    ]
   ]
  },
@@ -34232,6 +35080,10 @@
    [
     "Escolta",
     "Beck y Grolsh"
+   ],
+   [
+    "Cumpleaños",
+    "33 de Veriden, bajo la Balanza"
    ]
   ]
  },
@@ -34260,6 +35112,10 @@
    [
     "Las minas de Piedranegra",
     "Una fuente importante de Krysta"
+   ],
+   [
+    "Cumpleaños",
+    "27 de Ezra, bajo la Vela"
    ]
   ]
  },
@@ -34315,6 +35171,10 @@
    [
     "Comercia con",
     "reliquias, perlas y secretos"
+   ],
+   [
+    "Cumpleaños",
+    "13 de Idel, bajo la Bodega Llena"
    ]
   ]
  },
@@ -34362,6 +35222,10 @@
    [
     "Sirve a",
     "Agari de la Casa Alastor, como su escolta"
+   ],
+   [
+    "Cumpleaños",
+    "32 de Liora, bajo las Manos Unidas"
    ]
   ]
  },
@@ -34409,6 +35273,10 @@
    [
     "Sirve a",
     "Agari de la Casa Alastor, como su escolta"
+   ],
+   [
+    "Cumpleaños",
+    "8 de Memnara, bajo la Campana"
    ]
   ]
  },
@@ -34500,6 +35368,10 @@
    [
     "Dieta",
     "Herbívoro"
+   ],
+   [
+    "Lo guarda",
+    "Khadras"
    ]
   ],
   "aliases": [
@@ -34782,6 +35654,10 @@
    [
     "Las dos",
     "Imra, que manda; y Claire"
+   ],
+   [
+    "Cumpleaños",
+    "18 de Eo, bajo el Fogón, dice Claire; 18 de Memnara, bajo la Campana, dice Imra"
    ]
   ],
   "sections": [
@@ -36701,6 +37577,10 @@
    [
     "Aspecto",
     "cabello oscuro recogido, ojos verdes, una rosa fresca en el cuello cada noche"
+   ],
+   [
+    "Cumpleaños",
+    "14 de Liora, bajo las Manos Unidas"
    ]
   ],
   "sections": [
@@ -36788,6 +37668,10 @@
    [
     "Aspecto",
     "cabello negro cortado a la altura de la mandíbula, ojos grises, cuellos altos de seda negra"
+   ],
+   [
+    "Cumpleaños",
+    "22 de Okram, bajo el Ancla"
    ]
   ],
   "sections": [
@@ -37935,6 +38819,10 @@
     "unos veinticinco años"
    ],
    [
+    "Cumpleaños",
+    "19 de Liora, bajo las Manos Unidas"
+   ],
+   [
     "Baila",
     "en el Mercado de las Gaviotas de día; en la Colina de las Cometas y los salones de noche"
    ],
@@ -38718,6 +39606,10 @@
    [
     "Precio",
     "unas 20 Anclas; un [[Lomogreda|Loamback]] cuesta 100"
+   ],
+   [
+    "Lo guarda",
+    "Halvenir"
    ]
   ],
   "sections": [
@@ -41104,6 +41996,10 @@
    [
     "Antes",
     "Lucy Wingate, la hermana adoptiva de Edmond Wingate"
+   ],
+   [
+    "Cumpleaños",
+    "15 de Liora, bajo las Manos Unidas"
    ]
   ],
   "sections": [
@@ -44395,6 +45291,10 @@
     "la huella de una mano roja abierta"
    ],
    [
+    "Animal",
+    "la rata acorralada"
+   ],
+   [
     "Ofrendas",
     "ninguna; no toma nada"
    ],
@@ -44902,6 +45802,10 @@
    [
     "Cara",
     "nadie se pone de acuerdo en una"
+   ],
+   [
+    "Cumpleaños",
+    "28 de Idel, bajo la Bodega Llena"
    ]
   ],
   "sections": [
@@ -44985,6 +45889,10 @@
    [
     "La busca",
     "la [[Compañía Casacarta|Charterhouse Company]]"
+   ],
+   [
+    "Cumpleaños",
+    "19 de Eo, bajo el Fogón"
    ]
   ],
   "sections": [
@@ -45053,6 +45961,10 @@
    [
     "Juró contra él",
     "Leoric [[Espino|Thorne]], el hijo de Magnus"
+   ],
+   [
+    "Cumpleaños",
+    "29 de Memnara, bajo la Campana"
    ]
   ],
   "sections": [
@@ -45129,6 +46041,10 @@
    [
     "El cuerpo",
     "nunca lo encontraron"
+   ],
+   [
+    "Cumpleaños",
+    "36 de Liora, bajo las Manos Unidas"
    ]
   ],
   "sections": [
@@ -45193,6 +46109,10 @@
    [
     "Su silla",
     "vacía, en cada consejo de Fingrad"
+   ],
+   [
+    "Cumpleaños",
+    "28 de Veriden, bajo la Balanza"
    ]
   ],
   "sections": [
@@ -45280,6 +46200,10 @@
    [
     "Su puerta",
     "en algún lugar de la Maraña"
+   ],
+   [
+    "Cumpleaños",
+    "9 de Eo, bajo el Fogón"
    ]
   ],
   "sections": [
@@ -45344,6 +46268,10 @@
    [
     "Quiere",
     "un poste propio en el [[Piso de la Aguja|Spire Floor]]"
+   ],
+   [
+    "Cumpleaños",
+    "32 de Idel, bajo la Bodega Llena"
    ]
   ],
   "sections": [
@@ -45407,6 +46335,10 @@
    [
     "Lema",
     "El precio es la verdad"
+   ],
+   [
+    "Cumpleaños",
+    "18 de Idel, bajo la Bodega Llena"
    ]
   ],
   "sections": [
@@ -45471,6 +46403,10 @@
    [
     "Carácter",
     "peor de lo bueno que es su genio"
+   ],
+   [
+    "Cumpleaños",
+    "34 de Rhor, bajo el Yunque"
    ]
   ],
   "sections": [
@@ -45537,6 +46473,10 @@
    [
     "La ley",
     "una luz falsa es delito de horca en cada puerto del [[Consejo|Council]]"
+   ],
+   [
+    "Cumpleaños",
+    "12 de Memnara, bajo la Campana"
    ]
   ],
   "sections": [
@@ -45598,6 +46538,10 @@
    [
     "Le dicen",
     "el [[Lobo de las Serpientes|Wolf of the Serpents]]"
+   ],
+   [
+    "Cumpleaños",
+    "35 de Okram, bajo el Ancla"
    ]
   ],
   "sections": [
@@ -45658,6 +46602,10 @@
    [
     "Le dio a la Armada",
     "el [[Juramento|Oath]] del Marinero, según la propia Armada"
+   ],
+   [
+    "Cumpleaños",
+    "1 de Ezra, bajo la Vela"
    ]
   ],
   "sections": [
@@ -45729,6 +46677,10 @@
    [
     "Condiciones",
     "moneda en el muelle, y nunca crédito"
+   ],
+   [
+    "Cumpleaños",
+    "6 de Ezra, bajo la Vela"
    ]
   ],
   "sections": [
@@ -45785,6 +46737,10 @@
    [
     "Conocida como",
     "nigromante; se rumora que manda a los muertos"
+   ],
+   [
+    "Cumpleaños",
+    "20 de Memnara, bajo la Campana"
    ]
   ],
   "sections": [
@@ -46577,6 +47533,10 @@
     "cuarenta y uno"
    ],
    [
+    "Cumpleaños",
+    "22 de Eo, bajo el Fogón"
+   ],
+   [
     "Antes",
     "ayudante de cirujano de la Armada"
    ]
@@ -47092,6 +48052,10 @@
     "un ojo sellado atravesado por una hoja"
    ],
    [
+    "Animal",
+    "el halcón"
+   ],
+   [
     "Día sagrado",
     "la Escama Limpia, 9 de Veriden"
    ],
@@ -47202,6 +48166,10 @@
    [
     "Símbolo",
     "una urna con una garra de dragón en la tapa"
+   ],
+   [
+    "Animal",
+    "la tortuga de tierra"
    ],
    [
     "Día sagrado",
@@ -47316,6 +48284,10 @@
     "un ala negra con la punta dorada"
    ],
    [
+    "Animal",
+    "el cóndor"
+   ],
+   [
     "Día sagrado",
     "el Vuelo Alto, 18 de Ezra"
    ],
@@ -47423,6 +48395,10 @@
    [
     "Símbolo",
     "una corona con un engaste vacío"
+   ],
+   [
+    "Animal",
+    "el pájaro jardinero"
    ],
    [
     "Día sagrado",
@@ -47535,6 +48511,10 @@
     "un anillo de dientes"
    ],
    [
+    "Animal",
+    "el cocodrilo"
+   ],
+   [
     "Día sagrado",
     "la Toma, 31 de Idel"
    ],
@@ -47641,6 +48621,10 @@
    [
     "Símbolo",
     "un puño cerrado de fuego"
+   ],
+   [
+    "Animal",
+    "el avispón"
    ],
    [
     "Día sagrado",
@@ -47752,6 +48736,10 @@
     "dos gotas, una negra y una clara"
    ],
    [
+    "Animal",
+    "el escorpión"
+   ],
+   [
     "Día sagrado",
     "las Dos Gotas, 6 de Liora"
    ],
@@ -47860,6 +48848,10 @@
     "una máscara verde sin boca"
    ],
    [
+    "Animal",
+    "el camaleón"
+   ],
+   [
     "Día sagrado",
     "la Noche de las Máscaras, 22 de Eliol"
    ],
@@ -47966,6 +48958,10 @@
    [
     "Símbolo",
     "una moneda partida"
+   ],
+   [
+    "Animal",
+    "la urraca"
    ],
    [
     "Día sagrado",
@@ -48077,6 +49073,10 @@
    [
     "Símbolo",
     "una puerta entreabierta"
+   ],
+   [
+    "Animal",
+    "el caracol"
    ],
    [
     "Más cerca",
@@ -48972,6 +49972,10 @@
    [
     "Edad",
     "20"
+   ],
+   [
+    "Cumpleaños",
+    "24 de Liora, bajo las Manos Unidas"
    ],
    [
     "Estatura",
@@ -50123,6 +51127,10 @@
    [
     "Conocida por",
     "una sonrisa de zorro, una libreta y demasiadas llaves"
+   ],
+   [
+    "Cumpleaños",
+    "9 de Idel, bajo la Bodega Llena"
    ]
   ],
   "sections": [
@@ -50143,6 +51151,10 @@
    [
     "Edad",
     "5"
+   ],
+   [
+    "Cumpleaños",
+    "1 de Eo, bajo el Fogón"
    ],
    [
     "Hogar",
@@ -50173,6 +51185,10 @@
     "5"
    ],
    [
+    "Cumpleaños",
+    "1 de Eo, bajo el Fogón"
+   ],
+   [
     "Hogar",
     "Stormwatch Keep"
    ],
@@ -50199,6 +51215,10 @@
    [
     "Edad",
     "11"
+   ],
+   [
+    "Cumpleaños",
+    "16 de Idel, bajo la Bodega Llena"
    ],
    [
     "Linaje",
@@ -50233,6 +51253,10 @@
     "67"
    ],
    [
+    "Cumpleaños",
+    "24 de Eo, bajo el Fogón"
+   ],
+   [
     "Regenta",
     "The Crooked Gull"
    ],
@@ -50263,6 +51287,10 @@
    [
     "Edad",
     "12"
+   ],
+   [
+    "Cumpleaños",
+    "4 de Ezra, bajo la Vela"
    ],
    [
     "Barco",
@@ -50300,6 +51328,10 @@
    [
     "Conocida por",
     "una mirada nada impresionada y una pipa de arcilla"
+   ],
+   [
+    "Cumpleaños",
+    "15 de Okram, bajo el Ancla"
    ]
   ],
   "sections": [
@@ -50325,6 +51357,10 @@
    [
     "Edad",
     "alrededor de 70"
+   ],
+   [
+    "Cumpleaños",
+    "25 de Memnara, bajo la Campana"
    ],
    [
     "Se le encuentra en",
@@ -50365,6 +51401,10 @@
    [
     "Conocido por",
     "paciencia, discreción y una linterna después del anochecer"
+   ],
+   [
+    "Cumpleaños",
+    "29 de Okram, bajo el Ancla"
    ]
   ],
   "sections": [
@@ -50385,6 +51425,10 @@
    [
     "Edad",
     "38"
+   ],
+   [
+    "Cumpleaños",
+    "17 de Eliol, bajo el Farol"
    ],
    [
     "Profesión",
@@ -50421,6 +51465,10 @@
    [
     "Conocida por",
     "libros de cuentas, almacenes y dedos manchados de tinta"
+   ],
+   [
+    "Cumpleaños",
+    "32 de Eliol, bajo el Farol"
    ]
   ],
   "sections": [
@@ -50449,6 +51497,10 @@
    [
     "Conocida por",
     "una inspección que deja escapar muy poco"
+   ],
+   [
+    "Cumpleaños",
+    "11 de Rhor, bajo el Yunque"
    ]
   ],
   "sections": [
@@ -50469,6 +51521,10 @@
    [
     "Edad",
     "61"
+   ],
+   [
+    "Cumpleaños",
+    "12 de Eo, bajo el Fogón"
    ],
    [
     "Rol",
@@ -50497,6 +51553,10 @@
    [
     "Edad",
     "36"
+   ],
+   [
+    "Cumpleaños",
+    "7 de Liora, bajo las Manos Unidas"
    ],
    [
     "Profesión",
@@ -50534,6 +51594,10 @@
    [
     "Dieta",
     "hierba, cuerda y documentos de embarque cuando hay"
+   ],
+   [
+    "Cumpleaños",
+    "en disputa; la cabra se comió la página"
    ]
   ],
   "sections": [
@@ -50590,6 +51654,10 @@
    [
     "Arma",
     "Solbrand"
+   ],
+   [
+    "Cumpleaños",
+    "24 de Rhor, bajo el Yunque"
    ]
   ],
   "sections": [
@@ -50673,6 +51741,10 @@
    [
     "Edad",
     "35"
+   ],
+   [
+    "Cumpleaños",
+    "20 de Eliol, bajo el Farol"
    ],
    [
     "Rango",
@@ -50785,6 +51857,10 @@
    [
     "Lo mató",
     "[[Albion Tempestad|Albion Tempest]], de la [[Marea Carmesí|Crimson Tide]]"
+   ],
+   [
+    "Cumpleaños",
+    "36 de Memnara, bajo la Campana"
    ]
   ],
   "sections": [
@@ -55427,7 +56503,12 @@
   ],
   "subtitle": "Humano • Clérigo del Engaño",
   "summary": "Si un plan se viene abajo, Lyle casi siempre logra que suene como si tuviera que salir así.",
-  "facts": [],
+  "facts": [
+   [
+    "Cumpleaños",
+    "6 de Idel, bajo la Bodega Llena"
+   ]
+  ],
   "sections": [
    {
     "title": "En las islas del sur",
@@ -55442,7 +56523,12 @@
   "gloss": "Mithras Steelheart",
   "subtitle": "Humano • Pícaro / Monje",
   "summary": "Mithras tiene buen ojo y la costumbre de fijarse en lo que los demás pasan de largo.",
-  "facts": [],
+  "facts": [
+   [
+    "Cumpleaños",
+    "11 de Eliol, bajo el Farol"
+   ]
+  ],
   "sections": [
    {
     "title": "En las islas del sur",
@@ -55456,7 +56542,12 @@
  "cassian-virel": {
   "subtitle": "Aasimar • Paladín de la Conquista",
   "summary": "Un paladín aasimar que conoce el procedimiento imperial por dentro.",
-  "facts": [],
+  "facts": [
+   [
+    "Cumpleaños",
+    "4 de Veriden, bajo la Balanza"
+   ]
+  ],
   "sections": [
    {
     "title": "En las islas del sur",
@@ -55479,6 +56570,10 @@
    [
     "Hijo",
     "Viktor Vetaoro"
+   ],
+   [
+    "Cumpleaños",
+    "17 de Veriden, bajo la Balanza"
    ]
   ],
   "sections": [
@@ -55504,6 +56599,10 @@
    [
     "Hogar",
     "Kaskan"
+   ],
+   [
+    "Cumpleaños",
+    "25 de Idel, bajo la Bodega Llena"
    ]
   ],
   "sections": [
@@ -55528,6 +56627,10 @@
    [
     "Tiene",
     "Una taberna en el puerto de Kaskan"
+   ],
+   [
+    "Cumpleaños",
+    "18 de Okram, bajo el Ancla"
    ]
   ],
   "sections": [
@@ -55544,7 +56647,12 @@
  "otto-van-galen": {
   "subtitle": "Oficial imperial",
   "summary": "Un oficial imperial cuyos tratos llegan más allá del alcázar.",
-  "facts": [],
+  "facts": [
+   [
+    "Cumpleaños",
+    "28 de Rhor, bajo el Yunque"
+   ]
+  ],
   "sections": [
    {
     "title": "En las islas del sur",
@@ -55574,6 +56682,10 @@
    [
     "Se la recuerda por",
     "el [[Rompeolas|Breakwater]], 91 EC"
+   ],
+   [
+    "Cumpleaños",
+    "24 de Ezra, bajo la Vela"
    ]
   ],
   "sections": [
@@ -55610,6 +56722,10 @@
    [
     "Se lo recuerda por",
     "el [[Rompeolas|Breakwater]], 91 EC"
+   ],
+   [
+    "Cumpleaños",
+    "13 de Ezra, bajo la Vela"
    ]
   ],
   "sections": [
@@ -55651,6 +56767,10 @@
    [
     "Tiene",
     "varias islas tomadas después de las [[Fauces del Kraken|Kraken's Maw]]"
+   ],
+   [
+    "Cumpleaños",
+    "22 de Ezra, bajo la Vela"
    ]
   ],
   "sections": [
@@ -55706,6 +56826,10 @@
    [
     "Edad",
     "setenta y uno"
+   ],
+   [
+    "Cumpleaños",
+    "36 de Rhor, bajo el Yunque"
    ],
    [
     "Sede",
@@ -55781,6 +56905,10 @@
    [
     "Se arrodilla ante",
     "nada"
+   ],
+   [
+    "Cumpleaños",
+    "anterior a los meses; la Inquisición no lo celebra"
    ]
   ],
   "sections": [
@@ -55844,6 +56972,10 @@
    [
     "Edad",
     "veintisiete"
+   ],
+   [
+    "Cumpleaños",
+    "16 de Eo, bajo el Fogón"
    ],
    [
     "Reinado",
@@ -55918,6 +57050,10 @@
    [
     "Legado",
     "el [[Registro Arcano|Arcane Registry]] y sus anillos de cobre"
+   ],
+   [
+    "Cumpleaños",
+    "36 de Eliol, bajo el Farol"
    ]
   ],
   "sections": [
@@ -55978,6 +57114,10 @@
    [
     "Conocido por",
     "Una voz como de sentencia dictada, y una debilidad por todo lo dulce"
+   ],
+   [
+    "Cumpleaños",
+    "21 de Veriden, bajo la Balanza"
    ]
   ],
   "sections": [
@@ -56037,6 +57177,10 @@
    [
     "Dicen que yace",
     "en la [[Tumba del Fundador|Founder's Tomb]], debajo de la Universidad"
+   ],
+   [
+    "Cumpleaños",
+    "1 de Eliol, bajo el Farol"
    ]
   ],
   "sections": [
@@ -56191,6 +57335,10 @@
     "78"
    ],
    [
+    "Cumpleaños",
+    "22 de Eliol, bajo el Farol"
+   ],
+   [
     "Estatura",
     "Unos 3 pies / 90 cm; Pequeño"
    ],
@@ -56274,6 +57422,10 @@
    [
     "Edad",
     "34"
+   ],
+   [
+    "Cumpleaños",
+    "13 de Halvenir, bajo la Hoz"
    ],
    [
     "Oficio de siempre",
@@ -56371,6 +57523,10 @@
    [
     "Edad",
     "36"
+   ],
+   [
+    "Cumpleaños",
+    "21 de Rhor, bajo el Yunque"
    ],
    [
     "Oficio de siempre",
@@ -56498,6 +57654,10 @@
    [
     "Hermano",
     "Edmond Wingate, que sí volvió"
+   ],
+   [
+    "Cumpleaños",
+    "7 de Okram, bajo el Ancla"
    ]
   ],
   "sections": [
@@ -56580,6 +57740,10 @@
    [
     "Compañera",
     "Giliel, una boa constrictora gigante"
+   ],
+   [
+    "Cumpleaños",
+    "4 de Eliol, bajo el Farol"
    ]
   ],
   "sections": [
@@ -56666,6 +57830,10 @@
    [
     "Vino de",
     "de más allá del archipiélago, a través del estrecho y de la [[Frontera|Frontier]]"
+   ],
+   [
+    "Cumpleaños",
+    "hasta ahora ha dado once, una por cada persona que preguntó"
    ]
   ],
   "sections": [
@@ -56770,6 +57938,10 @@
    [
     "Familia",
     "su padre, Ioremir Lyrianis, jefe del pueblo"
+   ],
+   [
+    "Cumpleaños",
+    "21 de Idel, bajo la Bodega Llena"
    ]
   ],
   "sections": [
@@ -56868,6 +58040,10 @@
    [
     "Facción",
     "Los Cazadores (Rango Plata)"
+   ],
+   [
+    "Cumpleaños",
+    "31 de Ezra, bajo la Vela"
    ]
   ],
   "sections": [
@@ -56957,6 +58133,10 @@
    [
     "Familia",
     "su padre, el jefe de la aldea; su madre; seis hermanos. Todos perdidos la misma noche."
+   ],
+   [
+    "Cumpleaños",
+    "16 de Memnara, bajo la Campana"
    ]
   ],
   "sections": [
@@ -57049,6 +58229,10 @@
    [
     "Edad",
     "100, recién llegada a la mayoría de edad para los elfos"
+   ],
+   [
+    "Cumpleaños",
+    "19 de Eliol, bajo el Farol"
    ],
    [
     "Estatura",
@@ -57183,6 +58367,10 @@
    [
     "Papeles",
     "un permiso de paso del [[Consejo|Council]] de las [[Islas Cartografiadas|Charted Isles]]"
+   ],
+   [
+    "Cumpleaños",
+    "14 de Eo, bajo el Fogón"
    ]
   ],
   "sections": [
@@ -57281,6 +58469,10 @@
    [
     "Edad",
     "aparenta veintipocos años; su verdadera edad no se conoce"
+   ],
+   [
+    "Cumpleaños",
+    "se desconoce; celebra el 18 de Liora, bajo las Manos Unidas, la noche en que la encontraron"
    ],
    [
     "Estatura",
@@ -59029,6 +60221,10 @@
    [
     "Conocido por",
     "El guiso, cantar mal en enano y no presumir nunca"
+   ],
+   [
+    "Cumpleaños",
+    "20 de Eo, bajo el Fogón"
    ]
   ],
   "sections": [
@@ -59109,6 +60305,10 @@
    [
     "Aspecto",
     "rubia, de ojos azules"
+   ],
+   [
+    "Cumpleaños",
+    "28 de Eo, bajo el Fogón"
    ]
   ],
   "sections": [
@@ -59221,6 +60421,10 @@
     "quince años"
    ],
    [
+    "Cumpleaños",
+    "8 de Ezra, bajo la Vela"
+   ],
+   [
     "Puesto",
     "Mostrador, Logia de Ventoro"
    ],
@@ -59301,6 +60505,10 @@
    [
     "Rasgos distintivos",
     "Brazo derecho de madera y cornamenta de madera ramificada"
+   ],
+   [
+    "Cumpleaños",
+    "23 de Halvenir, bajo la Hoz"
    ]
   ],
   "sections": [
@@ -59433,6 +60641,10 @@
     "cuarenta y ocho"
    ],
    [
+    "Cumpleaños",
+    "17 de Ezra, bajo la Vela"
+   ],
+   [
     "Conocido por",
     "subir la Escalera del Cielo, 155 EC"
    ],
@@ -59504,6 +60716,10 @@
     "veintiuno"
    ],
    [
+    "Cumpleaños",
+    "13 de Eliol, bajo el Farol"
+   ],
+   [
     "Oficio",
     "cartógrafo, Liga de Exploradores"
    ],
@@ -59567,6 +60783,10 @@
    [
     "Perdida",
     "en la Escalera del Cielo, 155 EC"
+   ],
+   [
+    "Cumpleaños",
+    "25 de Eliol, bajo el Farol"
    ]
   ],
   "sections": [
@@ -59625,6 +60845,10 @@
    [
     "Quiere",
     "un hierro"
+   ],
+   [
+    "Cumpleaños",
+    "10 de Halvenir, bajo la Hoz, más o menos"
    ]
   ],
   "sections": [
@@ -59743,6 +60967,10 @@
    [
     "Conocida por",
     "no escribir nunca mal un nombre"
+   ],
+   [
+    "Cumpleaños",
+    "15 de Veriden, bajo la Balanza"
    ]
   ],
   "sections": [
@@ -59796,6 +61024,10 @@
    [
     "Colecciona",
     "la carta de los Entintadores de cada Cazador que ha patrocinado"
+   ],
+   [
+    "Cumpleaños",
+    "34 de Idel, bajo la Bodega Llena"
    ]
   ],
   "sections": [
@@ -59963,6 +61195,10 @@
    [
     "Récord",
     "nunca ha perdido un hilo"
+   ],
+   [
+    "Cumpleaños",
+    "17 de Rhor, bajo el Yunque"
    ]
   ],
   "sections": [
@@ -60004,6 +61240,10 @@
    [
     "Edad",
     "diecisiete"
+   ],
+   [
+    "Cumpleaños",
+    "29 de Ezra, bajo la Vela"
    ],
    [
     "De",
@@ -61739,6 +62979,10 @@
    [
     "Okram del 175 EC",
     "fuera de Ventoro por asuntos de la Logia, todo el mes"
+   ],
+   [
+    "Cumpleaños",
+    "17 de Okram, bajo el Ancla"
    ]
   ],
   "sections": [
@@ -61836,6 +63080,10 @@
    [
     "Escribe",
     "a Emma, cada semana"
+   ],
+   [
+    "Cumpleaños",
+    "26 de Veriden, bajo la Balanza"
    ]
   ],
   "sections": [
@@ -61890,6 +63138,10 @@
    [
     "Edad",
     "diecinueve años"
+   ],
+   [
+    "Cumpleaños",
+    "26 de Liora, bajo las Manos Unidas"
    ],
    [
     "Casa",
@@ -62730,6 +63982,10 @@
    [
     "Conocido por",
     "Fuerza, valentía y tácticas improvisadas"
+   ],
+   [
+    "Cumpleaños",
+    "15 de Ezra, bajo la Vela"
    ]
   ]
  },
@@ -62802,6 +64058,10 @@
    [
     "Aspecto",
     "Cabello castaño, pecas, complexión atlética"
+   ],
+   [
+    "Cumpleaños",
+    "11 de Ezra, bajo la Vela"
    ]
   ],
   "epigraph": {
@@ -62887,6 +64147,10 @@
    [
     "Edad",
     "31"
+   ],
+   [
+    "Cumpleaños",
+    "22 de Liora, bajo las Manos Unidas"
    ],
    [
     "Hogar",
@@ -63883,6 +65147,24 @@
     ]
    },
    {
+    "title": "La bestia que viene con él",
+    "paragraphs": [
+     "El dios de cada mes guarda un animal, y a quien nace en ese mes se lo prestan. A los niños se les dice que el suyo los va a reconocer en cuanto los vea. Hay quien nunca deja de comprobarlo."
+    ],
+    "list": [
+     "**Eo (Fogón):** el buey. Tira todo el día y se para de modo que el viento no le dé al ternero.",
+     "**Eliol (Farol):** el pulpo. Abre todos los frascos para saber qué hay adentro, y los vuelve a cerrar.",
+     "**Ezra (Vela):** el albatros. Duerme volando, con un tiempo que manda los barcos a casa.",
+     "**Liora (Manos Unidas):** la guacamaya. Vuela en pareja, ala con ala, y se lo cuenta a todo el mundo.",
+     "**Rhor (Yunque):** el cangrejo. Trabaja con las dos manos y no suelta lo que empezó.",
+     "**Idel (Bodega Llena):** la grajilla. Reconoce una moneda buena por cómo suena, y una mala por quién la ofrece.",
+     "**Veriden (Balanza):** la garza. Se queda quieta hasta estar segura. Entonces ataca una sola vez.",
+     "**Halvenir (Hoz):** la cerda. No desperdicia nada, alimenta a doce, y para cuando llega el invierno ya lo tiene resuelto.",
+     "**Memnara (Campana):** la lechuza. Gira la cabeza por completo para mirar lo que quedó atrás.",
+     "**Okram (Ancla):** la tortuga marina. Cruza un océano y vuelve a la misma playa."
+    ]
+   },
+   {
     "title": "Valtaire esa noche",
     "paragraphs": [
      "Cada mes dura una vuelta entera de Valtaire, así que la forma de la luna afina la lectura. Quien se sabe la suya la va a mencionar."
@@ -63945,6 +65227,658 @@
      "«Mi marido es Ancla. Le dije que la casa se estaba quemando. Preguntó qué parte.» (una panadera del Común)",
      "«El capitán solo contrata Hoces. Hemos naufragado cuatro veces. Nunca se ha lastimado nadie.» (un marinero del Puerto Bajo)",
      "«El invierno pasado hubo una estrella en la Puerta Abierta. Una sola noche, muy baja. Los Cunaestrella dicen que era una lámpara. ¿Una lámpara encima de qué?» (un sereno)"
+    ]
+   }
+  ]
+ },
+ "beasts-of-the-gods": {
+  "title": "Las bestias de los dioses",
+  "aliases": [],
+  "subtitle": "Cada dios guarda un animal, o al revés",
+  "summary": "Okram tiene la tortuga, Eo el buey, Liora la guacamaya, y nadie ha logrado nunca darle nada a Caos. Cada dios de las islas guarda un animal, y también tienen dueño las criaturas pequeñas de los puertos: la lapalumbre de tu ventana es de alguien.",
+  "facts": [
+   [
+    "Cada dios",
+    "guarda un animal, menos Caos"
+   ],
+   [
+    "El más común en los puertos",
+    "La tortuga de Okram, tallada en los marcos de las puertas"
+   ],
+   [
+    "El que nadie ha visto",
+    "El fénix de Law"
+   ],
+   [
+    "Mala suerte",
+    "matar al animal de tu propio mes"
+   ],
+   [
+    "Buena suerte",
+    "que te muerda, siempre que sea la grajilla"
+   ]
+  ],
+  "epigraph": {
+   "quote": "Le preguntamos a la tortuga cómo era el dios. Volvió al mar. Lo anotamos.",
+   "by": "Un Llamamareas de Easthold"
+  },
+  "sections": [
+   {
+    "title": "Cómo consigue un dios su animal",
+    "paragraphs": [
+     "Ningún dios escogió el suyo. Lo hizo la gente, mirando.",
+     "Un dios es difícil de explicarle a un niño. Una tortuga, no. Así que los pescadores señalaron a la tortuga que subía a rastras por la playa donde había nacido, y dijeron: así. Okram es así. El niño lo entendió, y desde entonces la tortuga es suya. Con los demás pasó más o menos lo mismo, un campo y un puerto a la vez, y los sacerdotes llegaron después a escribirlo y a fingir que había sido una revelación.",
+     "El animal no es el símbolo. El símbolo va en el altar, y se le saca brillo. El animal va en el cuento, y de vez en cuando en la sopa, aunque nunca en su propio mes."
+    ]
+   },
+   {
+    "title": "Los diez del calendario",
+    "paragraphs": [
+     "Estos se los sabe todo el mundo, porque cada uno viene con un cumpleaños. A quien nace en Okram le dicen de bebé que la tortuga ya sabe su nombre."
+    ],
+    "table": {
+     "caption": "Los dioses de los meses",
+     "headers": [
+      "Dios",
+      "Animal",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "Eo",
+       "El buey",
+       "Tira todo el día y se para de modo que el viento no le dé al ternero."
+      ],
+      [
+       "Eliol",
+       "El pulpo",
+       "Abre todos los frascos para saber qué hay adentro, y los vuelve a cerrar."
+      ],
+      [
+       "Ezra",
+       "El albatros",
+       "Duerme volando, con un tiempo que manda los barcos a casa."
+      ],
+      [
+       "Liora del Corazón Abierto",
+       "La guacamaya",
+       "Vuela en pareja, ala con ala, y se lo cuenta a todo el mundo."
+      ],
+      [
+       "Rhor",
+       "El cangrejo",
+       "Trabaja con las dos manos y no suelta lo que empezó."
+      ],
+      [
+       "Idel",
+       "La grajilla",
+       "Reconoce una moneda buena por cómo suena, y una mala por quién la ofrece."
+      ],
+      [
+       "Veriden el Guardián de Juramentos",
+       "La garza",
+       "Se queda quieta hasta estar segura. Entonces ataca una sola vez."
+      ],
+      [
+       "Halvenir, el Segador del Grano",
+       "La cerda",
+       "No desperdicia nada, alimenta a doce, y para cuando llega el invierno ya lo tiene resuelto."
+      ],
+      [
+       "Memnara, el Hilo que no se Rompe",
+       "La lechuza",
+       "Gira la cabeza por completo para mirar lo que quedó atrás."
+      ],
+      [
+       "Okram",
+       "La tortuga marina",
+       "Cruza un océano y vuelve a la misma playa."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "El hogar, la luz y la curación",
+    "paragraphs": [
+     "Los animales de los altares más amables son, casi todos, los que dejarías entrar en casa."
+    ],
+    "table": {
+     "caption": "La luz, el hogar y la curación",
+     "headers": [
+      "Dios",
+      "Animal",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "Law, el Rey Sol",
+       "El fénix",
+       "Termina en fuego cada tarde y cada mañana llega puntual."
+      ],
+      [
+       "Lunia, la Señora de la Luz",
+       "El cisne",
+       "Sale blanco del lodo."
+      ],
+      [
+       "Magnus",
+       "El caballo",
+       "La primera criatura que le permitió a una persona ver más lejos de lo que podía caminar."
+      ],
+      [
+       "Maela la Remendadora",
+       "El perezoso",
+       "Nunca le ha metido prisa a un enfermo."
+      ],
+      [
+       "Castellyn, el Hogar Abierto",
+       "La gallina",
+       "Se echa sobre cualquier huevo que le pongan, sin hacer preguntas."
+      ],
+      [
+       "Ilis",
+       "La abeja",
+       "Toma de la flor, y hay más flores."
+      ],
+      [
+       "Khadras",
+       "El ruiseñor",
+       "Pequeño, pardo, y se le oye al otro lado del valle."
+      ],
+      [
+       "Iliriel, la Forma Perfecta",
+       "El pavo real",
+       "Lo sabe."
+      ],
+      [
+       "Cael el Vinatero",
+       "La cabra",
+       "Encontró la primera vid, y a ella la encontraron debajo."
+      ],
+      [
+       "El Dios sin Nombre",
+       "La luciérnaga",
+       "De día nadie se fija en ella."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "El mar, el cielo y el camino",
+    "paragraphs": [
+     "Los marineros juran por cualquiera de estos. Por la orca juran en voz baja."
+    ],
+    "table": {
+     "caption": "El mar, el cielo y el camino",
+     "headers": [
+      "Dios",
+      "Animal",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "Lilim",
+       "La orca",
+       "Obedece una sola ley, y la hace cumplir."
+      ],
+      [
+       "Mhavros",
+       "El rape abisal",
+       "Su luz no está ahí para ayudarte."
+      ],
+      [
+       "Tholmar, la Estela de Estrellas",
+       "El delfín",
+       "Va delante de la proa como si se lo hubieran pedido."
+      ],
+      [
+       "Vael el que Llama a la Tormenta",
+       "El pez volador",
+       "Le dijeron que tenía que escoger, y no escogió."
+      ],
+      [
+       "Luzerrante, el que Anda Lejos",
+       "El charrán",
+       "Ve dos veranos al año y nunca ha preguntado el camino."
+      ],
+      [
+       "Kessa de las Encrucijadas",
+       "La liebre",
+       "Decide en el último instante, y acierta más que el perro."
+      ],
+      [
+       "Hermano Perro",
+       "El perro",
+       "¿Qué esperabas?"
+      ],
+      [
+       "Skaia",
+       "La ballena",
+       "Duerme en vertical bajo las estrellas, con media mente despierta."
+      ],
+      [
+       "Veshanna la de Dos Caras",
+       "La rana",
+       "Pregúntale por su infancia."
+      ],
+      [
+       "Oorah",
+       "El pingüino",
+       "Se queda en el borde del círculo hasta que le toca su turno de calor."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "La noche, la suerte y los secretos",
+    "paragraphs": [
+     "A estos los ves cuando andas fuera más tarde de lo que pensabas."
+    ],
+    "table": {
+     "caption": "La noche, la suerte y los secretos",
+     "headers": [
+      "Dios",
+      "Animal",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "Fortura la Voluble",
+       "El geco",
+       "Se cae del techo y aterriza de pie, casi siempre."
+      ],
+      [
+       "Elcifer",
+       "El zorro",
+       "Salió por la puerta que estabas vigilando."
+      ],
+      [
+       "Oda",
+       "La serpiente",
+       "Oye con el suelo, y contesta cuando la pisan."
+      ],
+      [
+       "Tramica",
+       "El lobo",
+       "Cuida a la manada desde donde se acaba la luz."
+      ],
+      [
+       "Daelhir",
+       "El escarabajo",
+       "Empuja el día rodando y no levanta la vista."
+      ],
+      [
+       "Nethis, la Palabra Sellada",
+       "La araña",
+       "La telaraña se lee después."
+      ],
+      [
+       "Varneth, el Guardián del Umbral",
+       "La mariposa",
+       "Ha estado a los dos lados de una puerta cerrada."
+      ],
+      [
+       "El Hombre Pálido",
+       "El buitre",
+       "No toma nada que no haya terminado."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "La guerra y la ira",
+    "paragraphs": [
+     "Ninguno de ellos empieza. Todos están ahí al final."
+    ],
+    "table": {
+     "caption": "La guerra, la forja y la ira",
+     "headers": [
+      "Dios",
+      "Animal",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "La Espada",
+       "El tejón",
+       "No busca a nadie y no retrocede ante nadie."
+      ],
+      [
+       "Brakkundr, la Forja de Guerra",
+       "El carnero",
+       "Trae su propio martillo."
+      ],
+      [
+       "Sevrin el Rompecadenas",
+       "La mula",
+       "Nadie la ha convencido jamás de nada."
+      ],
+      [
+       "Hask, la Mano Roja",
+       "La rata acorralada",
+       "Todos son más grandes, y nadie quiere ser el primero."
+      ],
+      [
+       "El Cazador Verde",
+       "El ciervo",
+       "La caza solo es libre si él también puede ganar."
+      ],
+      [
+       "La Bestia que Ríe",
+       "La hiena",
+       "Se ríe antes del chiste."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Los que nadie agradece",
+    "paragraphs": [
+     "Todo altar tiene su animal, también los que están en los sótanos. Los campesinos dicen que es injusto con los animales, que lo único que quieren es cenar."
+    ],
+    "table": {
+     "caption": "Los que nadie agradece",
+     "headers": [
+      "Dios",
+      "Animal",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "Elros",
+       "El águila",
+       "Desde allá arriba, todos son pequeños."
+      ],
+      [
+       "Korthax la Corona de Hierro",
+       "El león",
+       "Deja que otros cacen y come primero."
+      ],
+      [
+       "Saelthar el Trono Frío",
+       "El leopardo de las nieves",
+       "Nadie que esté por debajo lo ha visto nunca."
+      ],
+      [
+       "Abysm",
+       "La pitón",
+       "No aprieta. Eres tú quien suelta el aire."
+      ],
+      [
+       "Athuraz",
+       "El toro suelto",
+       "El buey de Eo, sin una casa detrás."
+      ],
+      [
+       "Elisse",
+       "La polilla",
+       "Entiende perfectamente lo que es la llama."
+      ],
+      [
+       "Venkovolkos",
+       "La carpa dorada",
+       "Crece hasta el tamaño del estanque, y entonces mira el de al lado."
+      ],
+      [
+       "Orphanos",
+       "La gaviota",
+       "Todos los pescadores están de acuerdo."
+      ],
+      [
+       "Sruth el Susurro en la Moneda",
+       "El cuco",
+       "Llevas semanas dándole de comer."
+      ],
+      [
+       "Vautun el Guardián del Libro Mayor",
+       "La garrapata",
+       "Tomó muy poco, muchísimas veces."
+      ],
+      [
+       "Asmodul",
+       "El mosquito",
+       "Lo oyes cuando se apaga la lámpara."
+      ],
+      [
+       "Khagun la Madre Podrida",
+       "La langosta",
+       "Una sola es un saltamontes."
+      ],
+      [
+       "Naxithe la Devoradora de Sueños",
+       "El chotacabras",
+       "Se posa de noche en el camino, con los ojos brillantes, y deja que te acerques."
+      ],
+      [
+       "Volvieg",
+       "El carcayú",
+       "Pesa menos que tu perro, y el oso ya se va."
+      ],
+      [
+       "Ungoreth el Hambre Hueca",
+       "La lamprea",
+       "Una boca, y después el resto, que también es para la boca."
+      ],
+      [
+       "Caos",
+       "Ninguno",
+       "Cuentan que le ofrecieron todas las bestias, y que todas huyeron."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Los Aspectos y los Archifey",
+    "paragraphs": [
+     "Los poderes antiguos no guardan a sus animales. Hay días en que se los ponen."
+    ],
+    "table": {
+     "caption": "Los Aspectos y los Archifey",
+     "headers": [
+      "Dios",
+      "Animal",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "El Hambre que Calienta",
+       "La salamandra",
+       "Duerme entre las brasas y es la última en irse del fuego."
+      ],
+      [
+       "La Madre que Ahoga",
+       "El salmón",
+       "Vuelve a donde empezó para terminar."
+      ],
+      [
+       "El Aliento que Vaga",
+       "El vencejo",
+       "Toca el suelo tan pocas veces que ya se le olvidó cómo."
+      ],
+      [
+       "El Gigante Dormido",
+       "El oso",
+       "Déjalo dormir."
+      ],
+      [
+       "El Fuego Verde",
+       "El jaguar",
+       "La selva, cuando decide mirarte."
+      ],
+      [
+       "La Puerta Callada",
+       "El escarabajo enterrador",
+       "Cava la cama, la arregla y se queda hasta que ya no hace falta."
+      ],
+      [
+       "Aoifel, la Risa Verde",
+       "La nutria",
+       "Ha convertido el desayuno en un juego."
+      ],
+      [
+       "Pyraxis, la Llama que no se Inclina",
+       "El gallo de pelea",
+       "Cree que el sol sale porque él se lo ordenó."
+      ],
+      [
+       "Vael Espinaluto, el Rey Segador Carmesí",
+       "El cuervo",
+       "Espera al borde del campo con excelentes modales."
+      ],
+      [
+       "Morthryn, la Pálida Emperatriz del Aire y del Final",
+       "El armiño",
+       "Todo blanco, menos la punta que lo delata."
+      ],
+      [
+       "El Desatado",
+       "El gato",
+       "No es suyo. Pregúntale al gato."
+      ],
+      [
+       "La Sierpe del Doblez",
+       "El caracol",
+       "Nunca está lejos de casa, porque la casa está en el pliegue."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Los dioses dragón",
+    "paragraphs": [
+     "Un dios dragón se considera el mejor animal que existe, y lo dice. Aun así, se sabe que cada uno tolera a otro más."
+    ],
+    "table": {
+     "caption": "Lo que toleran los dioses dragón",
+     "headers": [
+      "Dios",
+      "Animal",
+      "Lo que dice la gente"
+     ],
+     "rows": [
+      [
+       "Azhvorrak, la Escama Limpia",
+       "El halcón",
+       "Un solo descenso, sin apelación."
+      ],
+      [
+       "Ysveragh, la que No Olvida Nada",
+       "La tortuga de tierra",
+       "Sobrevive a todos los que le ponen nombre, y guarda los nombres."
+      ],
+      [
+       "Kyrrathul, el Quemado por el Sol",
+       "El cóndor",
+       "Se le acabó el cielo y anda buscando más."
+      ],
+      [
+       "Galdrhun, el Horno Dorado",
+       "El pájaro jardinero",
+       "Pone lo azul con lo azul y espera a que lo admiren."
+      ],
+      [
+       "Zhaimorra, la Reina de las Bocas",
+       "El cocodrilo",
+       "Casi todo es paciencia. Lo demás es boca."
+      ],
+      [
+       "Rhazgaul, el Rey de la Pira",
+       "El avispón",
+       "No sabe hacerlo poquito."
+      ],
+      [
+       "Dhulvessa, la Médica Amarga",
+       "El escorpión",
+       "La curandera guarda uno en un frasco. Pregúntale cuántas gotas."
+      ],
+      [
+       "Shaurrith, la Lengua Verde",
+       "El camaleón",
+       "Estuvo en la rama verde todo el tiempo que hablabas."
+      ],
+      [
+       "Uthrekk, el Rompetesoros",
+       "La urraca",
+       "Roba el anillo, y un invierno lo deja en la ventana de un pobre."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Los pequeños",
+    "paragraphs": [
+     "De las criaturas propias de las islas, las que duermen en capuchas, costureros y faroles de puerto, se dice que están prestadas por algún dios. Es de buena educación saber cuál. Una lapalumbre alumbra a cualquiera, pero las viejas del muelle todavía le dan las gracias a Okram cuando encienden una."
+    ],
+    "list": [
+     "**Eo:** uros, tritón del hogar, vaca del alga, ratón farol, cuerno del páramo y oveja de lana aceitosa.",
+     "**Eliol:** pulpo de tinta y pececillo marcapáginas.",
+     "**Ezra:** petrel de recalada y gansos de la bóveda.",
+     "**Liora del Corazón Abierto:** palomas de la promesa y loro de alcantarilla.",
+     "**Rhor:** cangrejo de los nudos, cangrejo zancudo y sapo fuelle.",
+     "**Idel:** grajilla contadora.",
+     "**Veriden el Guardián de Juramentos:** palomas de la promesa y tortuga lomo de carta.",
+     "**Halvenir:** cerdos de alcantarilla, patos de las terrazas y cuernociénaga.",
+     "**Memnara:** lechuza callada, chorlito espejo y pinzón del eco.",
+     "**Okram:** lapalumbre, cormorán de red y tortuga balsera.",
+     "**Maela la Remendadora:** perezoso de musgo.",
+     "**Castellyn:** polilla de taza de té y grommoth.",
+     "**Khadras:** cantocresta.",
+     "**Iliriel:** polilla de la seda de Puerto Plata y caracol del púrpura de arrecife.",
+     "**Cael el Vinatero:** cabras de tejado.",
+     "**El Dios sin Nombre:** cardumen farol.",
+     "**Lilim:** lobos balleneros y corcel de la marea.",
+     "**Tholmar:** delfines prácticos.",
+     "**Luzerrante:** charrán de rada.",
+     "**Kessa de las Encrucijadas:** liebre tamborilera, ardilla planeadora y mangosta rastreadora.",
+     "**Hermano Perro:** sabueso de marea, sabueso de logia y raptorpulgar.",
+     "**Skaia:** grillo de cuna y erizo enroscasueños.",
+     "**Veshanna la de Dos Caras:** ranita de lluvia de bolsillo.",
+     "**Oorah:** perro de la escarcha.",
+     "**Fortura la Voluble:** geco de la fortuna.",
+     "**Nethis:** araña zurcidora.",
+     "**Varneth:** mariposa del velo.",
+     "**La Espada:** tejón de los botones.",
+     "**Hask:** rata de las vías de agua.",
+     "**Sruth el Susurro en la Moneda:** anguila mensajera.",
+     "**El Hambre que Calienta:** tritón del hogar.",
+     "**La Madre que Ahoga:** caballito de burbuja y anémona de marea.",
+     "**El Gigante Dormido:** topo del destello y escarabajo de carga.",
+     "**Aoifel:** nutria pastora.",
+     "**Morthryn:** armiño bufanda.",
+     "**La Sierpe del Doblez:** caracol de regreso.",
+     "**Galdrhun:** hurón chispa.",
+     "**Dhulvessa:** murciélago catador."
+    ]
+   },
+   {
+    "title": "Cómo se les guarda",
+    "paragraphs": [
+     "Poco de esto es asunto de templos. Casi todo es buena educación."
+    ],
+    "list": [
+     "**En su mes, el animal anda libre.** El 1 de Eo no se les pone yugo a los bueyes. En Okram nadie atrapa una tortuga, y el capitán que lo hace por accidente le paga un trago a toda la tripulación.",
+     "**Un regalo de nacimiento.** A los recién nacidos se les da el animal de su mes en madera, en lana o en pan. Los de pan no duran. Se considera buena señal.",
+     "**Un juramento.** «Por la garza» obliga en cualquier mercado del Corazón Central. «Por el zorro» es una broma, y quedas advertido.",
+     "**Una disculpa.** Quien mata por necesidad al animal de un dios lo dice en voz alta, y se lo dice al animal."
+    ]
+   },
+   {
+    "title": "Cómo usarlas en la mesa",
+    "paragraphs": [
+     "Un animal es la manera más pequeña que tiene un dios de entrar en una escena."
+    ],
+    "list": [
+     "**Un presagio.** Cuando un personaje haga algo que su dios notaría, pon ahí al animal. No hace nada. Mira.",
+     "**Un familiar o un espíritu.** Un clérigo, druida o brujo que invoque a una criatura puede darle la forma del animal de su dios, sin cambiar ninguna regla.",
+     "**El animal equivocado.** Una gaviota en la ventana de Castellyn. Una lamprea en la palangana de Maela. No hace falta que hayan tocado el templo para que el grupo sepa que alguien estuvo ahí."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«Una guacamaya se le posó encima a la novia, y la otra al hombre equivocado. Seguimos con la boda que habíamos pagado. Al año resultó que las guacamayas tenían razón.» (un invitado en el Puerto Bajo)",
+     "«Mi abuelo vio al fénix. Era farolero. Decía que era más pequeño de lo que uno piensa, y que estaba cansado.» (un farolero de Ventoro)",
+     "«Encontraron un establo en un templo viejo que no tenía ningún nombre encima. Paja, agua, una cuerda. La cuerda estaba roída desde afuera.» (un excavador de la Universidad)"
     ]
    }
   ]

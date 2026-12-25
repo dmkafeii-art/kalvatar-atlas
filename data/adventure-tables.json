@@ -5629,7 +5629,7 @@
      },
      "entry": "birth-signs",
      "category": "culture",
-     "ref": "birth-signs#/sections/8/paragraphs/0"
+     "ref": "birth-signs#/sections/9/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -5643,7 +5643,7 @@
      },
      "entry": "birth-signs",
      "category": "culture",
-     "ref": "birth-signs#/sections/8/paragraphs/1"
+     "ref": "birth-signs#/sections/9/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -5657,7 +5657,49 @@
      },
      "entry": "birth-signs",
      "category": "culture",
-     "ref": "birth-signs#/sections/8/paragraphs/2"
+     "ref": "birth-signs#/sections/9/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A macaw landed on the bride, and the other one on the wrong man. We went ahead with the wedding we had paid for. A year later the macaws turned out to be right.",
+      "es": "Una guacamaya se le posó encima a la novia, y la otra al hombre equivocado. Seguimos con la boda que habíamos pagado. Al año resultó que las guacamayas tenían razón."
+     },
+     "teller": {
+      "en": "a guest in the Lower Harbor",
+      "es": "un invitado en el Puerto Bajo"
+     },
+     "entry": "beasts-of-the-gods",
+     "category": "culture",
+     "ref": "beasts-of-the-gods#/sections/12/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "My grandfather saw the phoenix. He was a lamplighter. He said it was smaller than you’d think, and tired.",
+      "es": "Mi abuelo vio al fénix. Era farolero. Decía que era más pequeño de lo que uno piensa, y que estaba cansado."
+     },
+     "teller": {
+      "en": "a lamplighter of Goldwind",
+      "es": "un farolero de Ventoro"
+     },
+     "entry": "beasts-of-the-gods",
+     "category": "culture",
+     "ref": "beasts-of-the-gods#/sections/12/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "They found a stall in an old temple with no name over it. Straw, water, a rope. The rope was chewed through from the outside.",
+      "es": "Encontraron un establo en un templo viejo que no tenía ningún nombre encima. Paja, agua, una cuerda. La cuerda estaba roída desde afuera."
+     },
+     "teller": {
+      "en": "a digger of the University",
+      "es": "un excavador de la Universidad"
+     },
+     "entry": "beasts-of-the-gods",
+     "category": "culture",
+     "ref": "beasts-of-the-gods#/sections/12/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -28316,7 +28358,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 640,
+   "rumors": 643,
    "hooks": 186
   },
   "northern-frontier": {
