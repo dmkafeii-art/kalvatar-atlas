@@ -17219,7 +17219,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/4/paragraphs/0"
+     "ref": "didi#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -17233,7 +17233,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/4/paragraphs/1"
+     "ref": "didi#/sections/5/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -17247,7 +17247,21 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/4/paragraphs/2"
+     "ref": "didi#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Marit had my books straight in nine days. They had been wrong for six years. Then my partner wouldn’t leave her alone, and I let her go, because he owns the building. The books are wrong again.",
+      "es": "Marit me puso los libros en orden en nueve días. Llevaban seis años mal. Después mi socio no la dejaba en paz, y la despedí a ella, porque él es el dueño del edificio. Los libros están mal otra vez."
+     },
+     "teller": {
+      "en": "a clerk of a Goldwind counting-room",
+      "es": "un empleado de una oficina de cuentas de Ventoro"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/5/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -28189,7 +28203,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 380,
+   "rumors": 381,
    "hooks": 150,
    "sea": 1,
    "contracts": 5,

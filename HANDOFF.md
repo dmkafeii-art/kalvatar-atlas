@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-24, Flare: Didi's family
+
+- From Kafeii: a mother too ill to work, a nineteen-year-old sister counted among the most beautiful women of the harbor who loses jobs to harassment, two little brothers, and Didi holding the house up. New section Five at the table in `didi`, one rumor, one fact, and more behind the wall, EN and ES.
+- Written by Flare, awaiting Kafeii's yes or no: the names Adda, Marit, Tob and Emmet, the mother's trade, Marit's gift for ledgers and her three dismissals, and the details behind the wall. The illness is left for the Game Master to name.
+- Versions: `entries.json` v180, `pack2` 184 / v192, `app.js` v324, expedition data v39 / js v41.
+
 ## 2026-12-24, Flare: Didi
 
 - New bilingual folk entry `didi`, at Kafeii's request: a guide in Goldwind. Five public sections, three rumors and a Game Master's secrets wall. Read the wall before writing about Didi, and keep what is there out of the public text, of rumors and of notes like this one.
