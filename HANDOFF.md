@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: paying less to read the same (`flare/solo-cache`)
+
+- Production, 25 Dec: about 6 cents a turn. Only Astra's rules were reused from the cache; the scene and the turn were stored at the write rate every time and never read again, because the scene opened with data that changes. Sol's rules alone are under the 1,024-token minimum.
+- `buildPrompt` now writes the lore before the scene: town and region summaries, then the passages of the place in page order, then the rest. The choice, cuts, budgets and words are the same; only the order changes. `world.retrieve` tags those passages (`ambient`, `at`), and `reusable` says where the text may be cut.
+- `provider.mjs` (GPT-6 on OpenAI only) sends `prompt_cache_options: explicit` and marks the rules and the town. The rest is billed at the plain rate.
+- If OpenAI answers 400 about the format, the same turn goes out once more in the plain form (`solo cache marks refused` in the log). Other refusals are not resent.
+- Simulated input cost for 15 turns: 7.2 to 4.2 cents. That is an estimate; the real figure must be read in `solo_usage`. Check: `server-cache-check.mjs`. No migration, save field, rule text, model or client change.
+
 ## 25 Dec — Flare, P0: what OpenAI really answered (`flare/solo-provider-truth`)
 
 - Owner report: "El DM llegó a un límite de gasto de su proveedor" with the panel on "Sin límite" and a balance at OpenAI. Audit: with `unlimited` no ceiling of ours is applied (`server-unlimited-check.mjs` plays past the old $60 month and $3 day), and there is no breaker, cache or stored "exhausted" state. The notice appears only when OpenAI itself refuses the request with a spending code. The amounts left in the staging profile (60, 3 and 6 USD) apply only if the owner turns limits back on.

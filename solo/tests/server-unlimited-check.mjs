@@ -15,7 +15,7 @@ const ERR = {
 const fetchImpl = async (_url, init) => {
   const body = JSON.parse(init.body); calls.push(body);
   if (gate) await gate;
-  const narrate = body.messages[0].content.includes('Task: narrate');
+  const narrate = JSON.stringify(body.messages[0].content).includes('Task: narrate');
   const fail = ERR[mode === 'credit-on-narrate' ? (narrate ? 'credit' : null) : mode];
   if (fail) return new Response(JSON.stringify(fail[1]), { status: fail[0], headers: fail[2] || {} });
   const out = narrate ? { narration: `The harbor smells of tar, scene ${calls.length}.`, choices: [], proposals: [], summary: 'looked ' + calls.length } : { affordance: 'look', intent: 'look' };
