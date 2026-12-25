@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-25, Flare: birthdays, birth-signs and a family at home
+
+- **Standing rule from Kafeii (25 Dec): every new entry about a person carries a `Birthday` / `Cumpleaños` fact,** written as `Idel 22nd, under the Full Hold` / `22 de Idel, bajo la Bodega Llena`. Months run from 1 to 36. Older entries have none yet.
+- New `birth-signs`: ten signs from the months, the Open Door for the Still Days, the moon's thirds, facing signs, birthday customs and use at the table. From Kafeii: the idea, that Eo is helpful and compassionate, and that Liora is passionate. The rest is Flare's, built on the calendar and on what the docks say in `month-names`, awaiting his yes or no.
+- New `house-of-four-chairs`: one ordinary day of Didi's family. `marit` rewritten so that she covers her face outside and sweeps for a living, both from Kafeii. The father is left open on purpose.
+
 ## 2026-12-25, Flare: Marit
 
 - New bilingual folk entry `marit`, Didi's older sister, at Kafeii's request, with a Game Master's secrets wall. `didi` gains a paragraph on taking whatever work the day brings, a link to her, and one line behind the wall.

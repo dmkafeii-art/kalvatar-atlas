@@ -20556,6 +20556,21 @@
    "ref": "azhani#/sections/7/paragraphs/2"
   },
   {
+   "entry": "birth-signs",
+   "kind": "rumor",
+   "text": {
+    "en": "“My husband is an Anchor.",
+    "es": "«Mi marido es Ancla."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "birth-signs#/sections/8/paragraphs/0"
+  },
+  {
    "entry": "mirehorn",
    "kind": "documented",
    "text": {

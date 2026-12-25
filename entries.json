@@ -3898,7 +3898,8 @@
    "kalvatar",
    "arbiters",
    "still-days",
-   "month-names"
+   "month-names",
+   "birth-signs"
   ]
  },
  {
@@ -65939,12 +65940,237 @@
    "goldwind",
    "hunters",
    "ranking-cards",
-   "hunter-companies"
+   "hunter-companies",
+   "birth-signs"
   ],
   "source": "Kalvatar Library · 175 EC",
   "translations": {
    "es": "complete"
   }
+ },
+ {
+  "id": "birth-signs",
+  "title": "The Birth-Signs",
+  "category": "culture",
+  "region": "All regions",
+  "subtitle": "What your month says about you, whether you asked or not",
+  "summary": "Ten months, ten signs, and one patch of sky with nothing in it. The islands read a person’s character from the month they were born in: the helpful come from Eo, the passionate from Liora, the stubborn from Rhor. Nobody believes in it, and everybody knows their own.",
+  "facts": [
+   [
+    "Signs",
+    "Ten, one for each month, and the Open Door for the Still Days"
+   ],
+   [
+    "Read from",
+    "The month of birth, and Valtaire’s shape that night"
+   ],
+   [
+    "Printed in",
+    "The last page of the Starborn Almanac, in small type"
+   ],
+   [
+    "Commonest sign",
+    "The Hearth, for reasons midwives do not discuss"
+   ],
+   [
+    "Asked at",
+    "Weddings, crew signings and every tavern after the second cup"
+   ]
+  ],
+  "related": [
+   "calendar",
+   "month-names",
+   "still-days",
+   "house-starborn",
+   "kalvatar"
+  ],
+  "epigraph": {
+   "quote": "I don’t believe in the signs. We of the Scales are skeptical by nature.",
+   "by": "A magistrate of Goldwind"
+  },
+  "source": "Kafeii · Kalvatar canon",
+  "aliases": [
+   "birth-sign",
+   "birth-signs"
+  ],
+  "translations": {
+   "es": "complete"
+  },
+  "sections": [
+   {
+    "title": "Nobody believes in them",
+    "paragraphs": [
+     "Ask anyone in the islands about the birth-signs and they will laugh. Then ask them theirs, and see how long they take to answer.",
+     "The Charter gave each month to a god and to the part of life that god keeps. It was only a matter of time before mothers began looking for the month in the child. Sailors did the rest. They took ten figures that had always been in the night sky, matched one to each month, and from then on a bosun could explain any quarrel aboard without having to listen to it.",
+     "The House of Starborn prints the signs on the last page of its Almanac. One year it left them out, on the grounds that they were not astronomy. The house received more letters about that page than about all the tides it has ever predicted. The signs were back the next Landing-Day, in smaller type."
+    ]
+   },
+   {
+    "title": "The ten signs",
+    "paragraphs": [
+     "Each month has its figure in the sky, its gift, and the same gift gone too far."
+    ],
+    "table": {
+     "headers": [
+      "Month",
+      "Sign",
+      "Gift",
+      "Gone too far"
+     ],
+     "rows": [
+      [
+       "Eo",
+       "The Hearth",
+       "Helpful, compassionate",
+       "Forgets to ask for help"
+      ],
+      [
+       "Eliol",
+       "The Lantern",
+       "Curious, thoughtful",
+       "Reads the map while the boat leaves"
+      ],
+      [
+       "Ezra",
+       "The Sail",
+       "Brave, restless",
+       "Leaves first, thinks at sea"
+      ],
+      [
+       "Liora",
+       "The Clasped Hands",
+       "Passionate, generous",
+       "Everything is the love of a lifetime"
+      ],
+      [
+       "Rhor",
+       "The Anvil",
+       "Steady, hardworking",
+       "Would rather break than bend"
+      ],
+      [
+       "Idel",
+       "The Full Hold",
+       "Shrewd, quick, charming",
+       "Keeps count of everything"
+      ],
+      [
+       "Veriden",
+       "The Scales",
+       "Honest, fair",
+       "Right at the wrong moment"
+      ],
+      [
+       "Halvenir",
+       "The Sickle",
+       "Lucky, open-handed",
+       "Trusts luck to do the work"
+      ],
+      [
+       "Memnara",
+       "The Bell",
+       "Loyal, deep, perceptive",
+       "Never forgets a slight"
+      ],
+      [
+       "Okram",
+       "The Anchor",
+       "Calm, patient",
+       "Will not move, even when it floods"
+      ],
+      [
+       "The Still Days",
+       "The Open Door",
+       "Sees what others miss",
+       "Never quite in the room"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "How to recognize them",
+    "paragraphs": [
+     "Any tavern keeper will tell you that a sign shows itself in small things."
+    ],
+    "list": [
+     "**The Hearth (Eo).** Notices who has not eaten. Feeds them, denies having gone to any trouble, and falls ill in secret. In love: they fix your roof, and it takes you a year to understand what they were saying.",
+     "**The Lantern (Eliol).** Answers a question with a better one. Owns three books they have not finished and is about to buy a fourth. In love: they learn everything about you, then forget your birthday.",
+     "**The Sail (Ezra).** First through the door, first out of the window. Cannot see a horizon without taking it personally. In love: they always say they are leaving. Watch whether they pack.",
+     "**The Clasped Hands (Liora).** Laughs loudest, weeps at weddings, fights at them too. Has never felt anything by halves. In love: yes. Immediately. Again.",
+     "**The Anvil (Rhor).** Says they will do it, and it is done. Says they are fine, and they are not. In love: slow to warm, impossible to cool.",
+     "**The Full Hold (Idel).** Knows what it cost, what it is worth, and what you would have taken for it. Funnier than they look when nobody owes them anything. In love: they stop counting. It is the only sign you need.",
+     "**The Scales (Veriden).** Will tell you the truth, and then where to sit while it sinks in. Has lost friends over a verb. In love: no games. They once wrote down what they wanted and read it aloud.",
+     "**The Sickle (Halvenir).** Falls in the harbor and comes up holding a fish. Shares it. In love: generous, late, and forgiven more often than is good for them.",
+     "**The Bell (Memnara).** Remembers what you were wearing. Remembers what you said. In love: they never ask twice, and they never love twice in the same way.",
+     "**The Anchor (Okram).** You come back after ten years and they have kept your chair. In love: they do not chase. They leave the lamp on."
+    ]
+   },
+   {
+    "title": "Valtaire on the night",
+    "paragraphs": [
+     "Every month lasts one full turn of Valtaire, so the moon’s shape gives the finer reading. People who know theirs will bring it up."
+    ],
+    "list": [
+     "**Born on the rising moon** (1st to 12th). The sign comes out early and loud. You could tell by the age of three.",
+     "**Born near the full** (13th to 24th). The purest of the sign, gift and fault alike. Grandmothers nod when they hear it.",
+     "**Born on the waning moon** (25th to 36th). The sign goes inward. They will tell you they are nothing like it, and their family will look at the ceiling."
+    ]
+   },
+   {
+    "title": "Across the table",
+    "paragraphs": [
+     "The ten signs are drawn in a ring, and each one sits facing another. The two are said to sit across the table from each other. They argue about everything, and neither gets up.",
+     "People marry across the table more often than the odds allow. Crews put them on different watches. In a family, they are usually the two holding up the roof, from opposite ends."
+    ],
+    "list": [
+     "**Hearth and Full Hold.** One gives it away, the other knows how much is left.",
+     "**Lantern and Scales.** One wants to know what happened, the other wants to know who did it.",
+     "**Sail and Sickle.** One trusts the wind, the other trusts it to be a good one.",
+     "**Clasped Hands and Bell.** One loves out loud, the other remembers every word.",
+     "**Anvil and Anchor.** They disagreed in 160 EC. They are both still sitting there."
+    ]
+   },
+   {
+    "title": "The Open Door",
+    "paragraphs": [
+     "In the five Still Days the sky over the harbors has a gap in it, a dark patch about the width of a hand, where no star has ever been charted. The Almanac leaves the space blank. Sailors call it the Open Door, and no sailor will tell you which side of it we are on.",
+     "Children born then belong to no month and have no sign. Most mothers say Eo, and midwives write down Eo, which is why there are so many Hearths in the islands, and why some of them do not feel much like one."
+    ]
+   },
+   {
+    "title": "Birthdays",
+    "paragraphs": [
+     "A birthday in the islands is a small thing, kept at home, and it follows the month."
+    ],
+    "list": [
+     "**Eo to Eliol:** somebody else does your chores. In Eliol you also get to ask one question, and it must be answered.",
+     "**Ezra to Liora:** the family walks you to the water. In Liora they hold your hands on the way, and there is no use resisting.",
+     "**Rhor to Veriden:** you are given something made, something bought or something true. It is polite not to ask which was cheapest.",
+     "**Halvenir to Memnara:** you eat first. In Memnara a place is laid beside you for somebody who cannot come.",
+     "**Okram:** nobody is allowed to wake you."
+    ]
+   },
+   {
+    "title": "Using it at the table",
+    "paragraphs": [
+     "A birth-sign is a quick way to give a character a heart and a flaw. Nothing in it is fate, and a good character argues with their sign."
+    ],
+    "list": [
+     "**Choose or roll.** Roll 1d10 for the month and pick any day from 1 to 36. Its third of the month gives you the moon.",
+     "**One gift, one fault.** Write both down as habits, not adjectives: not “compassionate”, but “gives away the gloves”.",
+     "**An optional rule.** When a character’s fault gets them into real trouble, the Game Master may give them Heroic Inspiration, once per session.",
+     "**Look across the table.** If two characters have facing signs, decide what they have been arguing about since before the campaign began."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“My husband is an Anchor. I told him the house was on fire. He asked which part.” (a baker of the Commons)",
+     "“The captain only hires Sickles. We’ve been shipwrecked four times. Nobody’s ever been hurt.” (a deckhand in the Lower Harbor)",
+     "“There was a star in the Open Door last winter. One night, very low. The Starborn say it was a lamp. A lamp on what?” (a night watchman)"
+    ]
+   }
+  ]
  },
  {
   "id": "mirehorn",
@@ -76578,6 +76804,10 @@
     "Fourteen, by the look of it"
    ],
    [
+    "Birthday",
+    "Eo 1st, under the Hearth"
+   ],
+   [
     "Height",
     "1.56 m"
    ],
@@ -76599,7 +76829,8 @@
    "goldwind",
    "nell-brackwater",
    "the-commons",
-   "jobs-and-wages"
+   "jobs-and-wages",
+   "house-of-four-chairs"
   ],
   "epigraph": {
    "quote": "The street on your map is very pretty. Do you want to see it, or do you want to arrive?",
@@ -76645,8 +76876,8 @@
      "There are four chairs at home. Didi eats standing up and says that guides think better that way.",
      "The best chair, by the window, is for Adda, their mother. She took in washing for half the street until she fell ill, and now a full basket is more than she can lift. She still inspects every collar before it goes out the door, and sends back the ones that fail.",
      "The two small ones are Tob and Emmet. Tob wants to know what every ship is carrying. Emmet wants to know whether there is any more bread. Didi answers the first question at length, so that there is less time for the second.",
-     "Then there is Marit, nineteen, the eldest. The harbor counts her among the most beautiful women it has, and says so loudly, often when she is trying to work. She can keep a ledger better than the clerks who were paid to teach her. Since spring she has lost a place at a chandler’s, one at an eating-house and one at a counting-room. Each time a man made remarks, then offers, then a scene. Each time she was the one asked to leave.",
-     "So she sews at home, and takes what day work she can get. Some weeks there is a coin more in the jar on the shelf than Didi put there. At home nobody mentions it."
+     "Then there is Marit, nineteen, the eldest. The harbor counts her among the most beautiful women it has, and says so loudly, often when she is trying to work. She goes out with a scarf up to her eyes and sweeps floors, and she can add faster than most of the clerks whose floors they are. Since spring she has lost a place at a chandler’s, one at an eating-house and one at a counting-room. Each time a man made remarks, then offers, then a scene. Each time she was the one asked to leave.",
+     "So she sews at home, and sweeps wherever they pay by the day. Some weeks there is a coin more in the jar on the shelf than Didi put there. At home nobody mentions it."
     ]
    },
    {
@@ -76672,7 +76903,7 @@
      "“I told the kid I knew the city. The kid said ‘of course, sir’ and let me lead. An hour later I was back at the same fountain, and the kid was sitting on it, eating my lunch.” (a wool buyer from Silverport)",
      "“Somebody tried to snatch that cap once, for a laugh. Never saw Didi run before. Never saw anybody run like that.” (a ferryman of the canals)",
      "“Wet or dry, that shirt’s clean. I do washing for a living and I couldn’t keep a boy that clean.” (a laundress of the Commons)",
-     "“Marit had my books straight in nine days. They had been wrong for six years. Then my partner wouldn’t leave her alone, and I let her go, because he owns the building. The books are wrong again.” (a clerk of a Goldwind counting-room)"
+     "“We hired Marit to sweep, and she had my books straight in nine days. They had been wrong for six years. Then my partner wouldn’t leave her alone, and I let her go, because he owns the building. The books are wrong again.” (a clerk of a Goldwind counting-room)"
     ]
    },
    {
@@ -76687,12 +76918,12 @@
   "title": "Marit",
   "category": "folk",
   "region": "Central Heartland",
-  "subtitle": "The best bookkeeper nobody will keep",
-  "summary": "Didi’s older sister, nineteen, counted among the most beautiful women of Goldwind’s harbor and far better at figures than the people who say so. Marit has lost three places since spring to men who would not leave her alone. She sews, takes work by the day, and goes on looking for one employer who will only want the books done.",
+  "subtitle": "The best bookkeeper in port sweeps floors",
+  "summary": "Didi’s older sister, nineteen, counted among the most beautiful women of Goldwind’s harbor. She goes out with a scarf wound up to her eyes and a broom on her shoulder, and sweeps floors by the day, because she has lost three steady places since spring to men who would not leave her alone. She is also, as almost nobody knows, brilliant with figures.",
   "facts": [
    [
     "Occupation",
-    "Bookkeeper without a post; sewing and day work"
+    "Sweeping, scrubbing and mending, by the day"
    ],
    [
     "Lives in",
@@ -76703,16 +76934,20 @@
     "Nineteen"
    ],
    [
+    "Birthday",
+    "Idel 22nd, under the Full Hold"
+   ],
+   [
     "Known for",
     "Her beauty, to her regret"
    ],
    [
     "Ought to be known for",
-    "Her ledgers"
+    "Her sums"
    ],
    [
     "Appearance",
-    "Dark hair pinned up with a pencil, a plain grey dress mended at the cuffs, ink on one finger"
+    "A grey scarf up to the eyes, dark hair pinned up with a pencil, a plain grey dress mended at the cuffs, a broom"
    ],
    [
     "Family",
@@ -76724,11 +76959,13 @@
    "goldwind",
    "lower-harbor",
    "nell-brackwater",
-   "jobs-and-wages"
+   "jobs-and-wages",
+   "house-of-four-chairs",
+   "birth-signs"
   ],
   "epigraph": {
    "quote": "You have told me about my eyes. Now tell me about the job.",
-   "by": "Marit, at an interview"
+   "by": "Marit, asking for work"
   },
   "source": "Kafeii · character canon",
   "aliases": [],
@@ -76744,30 +76981,39 @@
     "title": "The most beautiful woman in the harbor",
     "paragraphs": [
      "Marit would trade it for a month’s wages.",
-     "There is a skiff in the Lower Harbor with her name painted on the bow. The owner has never spoken to her. He tells people he named it after the prettiest thing in port, and he waves when she goes by. She has read the chalk marks on the mooring post beside it, and he is being charged twice for the same berth. She would have told him, if he had ever asked her anything.",
-     "That is how it goes. Everybody on the waterfront can describe her. Almost nobody can say what she is good at. She pins her hair up with a pencil because she uses the pencil. She wears the same grey dress, buttoned to the neck, and found out long ago that the dress makes no difference."
+     "There is a skiff in the Lower Harbor with her name painted on the bow. The owner has never spoken to her. He tells people he named it after the prettiest thing in port. She sweeps the quay beside it on certain mornings, with the scarf up, and he has never once known who she was. She has read the chalk marks on his mooring post, and he is being charged twice for the same berth. She would have told him, if he had ever asked the sweeper anything.",
+     "Everybody on the waterfront can describe her. Almost nobody can say what she is good at. She pins her hair up with a pencil because she uses the pencil. The dress is grey, plain and buttoned to the neck, and she found out long ago that the dress makes no difference."
+    ]
+   },
+   {
+    "title": "The broom",
+    "paragraphs": [
+     "What does make a difference is the broom.",
+     "She winds the scarf up to her eyes, in summer too, rubs a little soot across her nose and puts the broom on her shoulder, and she can cross half of Goldwind without a single person looking at her. Nobody looks at someone who has come to clean. It is the saddest thing she knows about the city, and the most useful.",
+     "She has swept the fish market after closing, the stairs of three boarding houses, the chapel steps after a wedding and the floor of a theater after a tragedy. She has scrubbed pots, blacked stoves and beaten carpets. She does it well, because she does not know how to do it otherwise. The trouble comes on warm days, when the scarf slips, or when an employer asks her to take it off so that he can see who he is paying."
     ]
    },
    {
     "title": "Nine days",
     "paragraphs": [
-     "On her first morning at the counting-room, Marit asked why an office that closed at four was buying candles for midnight.",
-     "Nobody knew. Nobody had wondered. She took off her gloves, sharpened the pencil and started at the first page of a set of books that had been wrong for six years. By the fourth day she had found the candles, a cart that had been repaired eleven times without ever being bought, and a clerk’s honest mistake, which she corrected without telling anyone whose it was. On the ninth day the columns agreed, top and bottom.",
-     "On the tenth she was let go. One of the partners had taken to standing behind her chair. She had asked him to stop, first quietly and then in front of witnesses, and it was decided that she was disrupting the office.",
-     "She put the pencil back in her hair, and asked to be paid for the nine days. She was paid for eight. She noticed."
+     "She was hired to sweep the counting-room, and on the first morning she asked why an office that closed at four had fresh candle wax on the floor.",
+     "Nobody knew. Nobody had wondered. She scraped it up, and on her way past a desk she saw a sum that was wrong, and before she could stop herself she had taken the pencil out of her hair and put it right.",
+     "The clerk found it the next day. He said nothing. That evening, before going home, he left the ledger open at the following page. It went on like that for a week: she swept, and in the last hour of the light she corrected six years of mistakes, standing up, with the broom against her shoulder. On the ninth day the columns agreed, top and bottom.",
+     "On the tenth she was let go. One of the partners had taken to standing in the doorway while she worked. She had asked him to stop, first quietly and then in front of witnesses, and it was decided that the sweeper was disrupting the office.",
+     "She asked to be paid for the nine days. She was paid for eight. She noticed."
     ]
    },
    {
     "title": "Three ways to say no",
     "paragraphs": [
-     "Marit has a polite no, a plain no, and a no that carries to the far side of a street. Most days she needs all three before noon.",
+     "Marit has a polite no, a plain no, and a no that carries to the far side of a street. On the days when the scarf slips, she needs all three before noon.",
      "She has learned which corners to cross early and which shopkeepers will let her stand inside for a moment without asking why. The fishwives make room for her among the baskets and talk loudly about nothing until whoever it was has gone. Once Nell Brackwater walked behind her the whole length of a quay with a crate on one shoulder, saying nothing at all. It was the quietest walk home Marit had all year."
     ]
    },
    {
     "title": "The coin in the jar",
     "paragraphs": [
-     "The work she can get is by the day: hems, sails, a week of somebody else’s inventory. She does it at the window, next to her mother’s chair, where the light is best and the needle can be seen by two pairs of eyes.",
+     "After the broom comes the needle. She takes in hems and sails, and sews them at the window, next to her mother’s chair, where the light is best and the stitches can be seen by two pairs of eyes. Her sums come from that chair as well: Adda taught her to add with the chalk marks of the laundry, so many shirts, so many owed.",
      "In the evening she teaches the little ones to add. Tob does it with cargoes. Emmet does it with loaves, and always arrives at one more than there are.",
      "What is left at the end of the week goes into the jar on the shelf. She waits until the room is empty to put it in. It is never as much as Didi’s, and she knows by how much."
     ]
@@ -76779,8 +77025,9 @@
     ],
     "list": [
      "**Voice:** low and even. The angrier she is, the better her grammar.",
+     "**On the street:** the scarf goes up at the door. At home it is the first thing to come off.",
      "**Habit:** adds things up. Steps, windows, exits.",
-     "**Never:** lowers her eyes first, or leaves a column unfinished.",
+     "**Never:** leaves a column unfinished, or a corner unswept.",
      "**Wins her trust:** talking to her about the work, and walking on the street side without announcing it.",
      "**Loses it:** a favor with a price that is mentioned later.",
      "**Proud of:** Didi, and says so to everyone except Didi.",
@@ -76790,15 +77037,152 @@
    {
     "title": "Rumors",
     "paragraphs": [
-     "“Prettiest girl in the port, and cold as a fish. I said good morning to her eleven times.” “Twelve,” said Marit, going past. (overheard on the Lower Harbor)",
-     "“She did my inventory in two days and told me which of my suppliers was a thief. I offered her the post. My wife offered her the post. She asked who else had a key to the shop. I had never thought about that question before.” (a cooper of Goldwind)",
+     "“Prettiest girl in the port, and cold as a fish. I said good morning to her eleven times and she never answered.” “Twelve,” said the sweeper behind him. (overheard on the Lower Harbor)",
+     "“I hired her to sweep the shop. In two days she told me which of my suppliers was a thief. I offered her the books. My wife offered her the books. She asked who else had a key. I had never thought about that question before.” (a cooper of Goldwind)",
      "“There’s a house on that street where the lamp is always the last one out. I thought somebody was sick. Somebody is. But that’s not who’s awake.” (a night watchman)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlNoZSBoZWFycyBpdC4qKiBTb21lIG5pZ2h0cyBEaWRpIGdvZXMgZG93biB0byB0aGUgeWFyZCB0byBjcnkgd2hlcmUgbm9ib2R5IHdpbGwgc2VlLiBNYXJpdCBoYXMgYmVlbiBhd2FrZSBldmVyeSB0aW1lLiBTaGUgd2VudCBkb3duIG9uY2UsIGFzIGZhciBhcyB0aGUgdHVybiBvZiB0aGUgc3RhaXJzLCBhbmQgc2F3IGhvdyBxdWlja2x5IHRoZSBzbGVldmUgd2VudCBhY3Jvc3MgdGhlIGZhY2UsIGFuZCBzaW5jZSB0aGVuIHNoZSBzdGF5cyB3aGVyZSBzaGUgaXMuIEluIHRoZSBtb3JuaW5nIHNoZSB0cmVhZHMgaGFyZCBvbiB0aGUgbm9pc3kgc3RlcCBiZWZvcmUgc2hlIGNvbWVzIGludG8gdGhlIGtpdGNoZW4sIHNvIHRoYXQgdGhlcmUgaXMgdGltZSB0byBwdXQgb24gYSBjaGVlcmZ1bCBmYWNlLiIsICIqKlRoZSBjYXAuKiogU2hlIGtub3dzIHdoYXQgaXQgaXMgZm9yLiBTaGUgc2V3ZWQgaGVyIG93biByaWJib24gaW50byB0aGUgbGluaW5nLiBTaGUgaGFzIG5ldmVyIGZvcmdpdmVuIGhlcnNlbGYgZm9yIGJlaW5nIHRoZSByZWFzb24gZm9yIGl0LCBhbHRob3VnaCBzaGUgd2FzIG5vdCB0aGUgcmVhc29uOyB0aGUgbWVuIHdlcmUuIiwgIioqVGhlIHBhcnRuZXIgYW5kIHRoZSBjYW5kbGVzLioqIFRoZSBtaWRuaWdodCBjYW5kbGVzLCB0aGUgY2FydCB0aGF0IG5ldmVyIGV4aXN0ZWQgYW5kIHRoZSBwYXJ0bmVyIHdobyB3b3VsZCBub3QgbGVhdmUgaGVyIGFsb25lIGFsbCBiZWxvbmcgdG8gdGhlIHNhbWUgbWFuLiBIZSBoYXMgYmVlbiByb2JiaW5nIHRoZSBmaXJtIGZvciBzaXggeWVhcnMuIEhlIHdhbnRlZCBoZXIgb3V0IG9mIHRoZSBvZmZpY2UgYXMgbXVjaCBhcyBoZSB3YW50ZWQgYW55dGhpbmcgZWxzZSwgYW5kIGhlIGdvdCByaWQgb2YgaGVyIGluIHRoZSB3YXkgbm9ib2R5IHdvdWxkIHF1ZXN0aW9uLiBNYXJpdCB3b3JrZWQgaXQgb3V0IG9uIHRoZSB3YWxrIGhvbWUuIFNoZSByZW1lbWJlcnMgZXZlcnkgZmlndXJlLiBOb2JvZHkgaGFzIGFza2VkIGhlci4iLCAiKipUaGUgbGV0dGVyIGluIHRoZSBmbG91ciB0aW4uKiogQSBzaGlwb3duZXIgaGFzIG9mZmVyZWQgdG8gcGF5IHRoZSBmYW1pbHlcdTIwMTlzIHJlbnQgZm9yIGEgeWVhci4gSGUgaGFzIG5vdCBzYWlkIGluIHJldHVybiBmb3Igd2hhdCwgYW5kIHNoZSBoYXMgbm90IG1pc3VuZGVyc3Rvb2QuIFNoZSBoYXMgbm90IGFuc3dlcmVkLiBPbiB0aGUgbmlnaHRzIHdoZW4gc2hlIGhlYXJzIHRoZSB5YXJkIGRvb3IsIHNoZSB0YWtlcyB0aGUgbGV0dGVyIG91dCBhbmQgcmVhZHMgaXQgYWdhaW4uIElmIERpZGkgZm91bmQgaXQsIHNoZSB3b3VsZCBidXJuIGl0IGFuZCB3b3JrIHR3aWNlIGFzIGhhcmQsIGFuZCB0aGF0IGlzIHdoeSBNYXJpdCBoaWRlcyBpdC4iLCAiKipUaGUgbWFuIG9uIHRoZSBjb3JuZXIuKiogU29tZWJvZHkgaGFzIGZvbGxvd2VkIGhlciBob21lIHR3aWNlIHRoaXMgd2Vlay4gSGUgbWF5IHdvcmsgZm9yIHRoZSBzaGlwb3duZXIsIG9yIGZvciB0aGUgcGFydG5lciwgd2hvIGhhcyBiZWd1biB0byB3b25kZXIgaG93IG11Y2ggc2hlIHJlbWVtYmVycy4gWW91IGRlY2lkZS4iLCAiKipXaGF0IHNoZSB3YW50cy4qKiBUbyBnaXZlIERpZGkgb25lIHdob2xlIHllYXIgd2l0aG91dCBoYXZpbmcgdG8gZWFybiBhbnl0aGluZy4gRm9yIGhlcnNlbGYsIGFuIG9mZmljZSB3aXRoIGhlciBvd24gbmFtZSBvbiB0aGUgZG9vciBhbmQgdGhlIG9ubHkga2V5IHRvIGl0LiIsICIqKldoYXQgd291bGQgY2hhbmdlIGV2ZXJ5dGhpbmcuKiogVGhyZWUgaG9uZXN0IHdpdG5lc3NlcyBhbmQgb25lIGhvdXIgd2l0aCB0aGUgZmlybVx1MjAxOXMgYm9va3MuIFRoZSByZXdhcmQgZm9yIHJlY292ZXJpbmcgc2l4IHllYXJzIG9mIHN0b2xlbiBtb25leSB3b3VsZCBrZWVwIHRoZSBob3VzZSBmb3IgYSBsb25nIHRpbWUuIFNoZSBuZWVkcyBwZW9wbGUgd2hvIHdpbGwgc3RhbmQgbmV4dCB0byBoZXIgd2hpbGUgc2hlIGRvZXMgdGhlIHN1bSwgbm90IHBlb3BsZSB3aG8gd2lsbCBkbyBpdCBmb3IgaGVyLiIsICIqKkF0IHRoZSB0YWJsZS4qKiBXaGF0IGhhcHBlbnMgdG8gTWFyaXQgaXMgYW4gaW5qdXN0aWNlLCBub3QgYSBmbGlydGF0aW9uLCBhbmQgbmV2ZXIgaGVyIGZhdWx0LiBTaG93IGl0IHRocm91Z2ggaXRzIGNvc3Q6IGEgcG9zdCwgYSBsb25nZXIgd2F5IGhvbWUsIGEgY29pbiBsZXNzIGluIHRoZSBqYXIuIExldCBoZXIgc29sdmUgaGFsZiBvZiBldmVyeSBwcm9ibGVtIHNoZSBpcyBwYXJ0IG9mLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlNoZSBoZWFycyBpdC4qKiBTb21lIG5pZ2h0cyBEaWRpIGdvZXMgZG93biB0byB0aGUgeWFyZCB0byBjcnkgd2hlcmUgbm9ib2R5IHdpbGwgc2VlLiBNYXJpdCBoYXMgYmVlbiBhd2FrZSBldmVyeSB0aW1lLiBTaGUgd2VudCBkb3duIG9uY2UsIGFzIGZhciBhcyB0aGUgdHVybiBvZiB0aGUgc3RhaXJzLCBhbmQgc2F3IGhvdyBxdWlja2x5IHRoZSBzbGVldmUgd2VudCBhY3Jvc3MgdGhlIGZhY2UsIGFuZCBzaW5jZSB0aGVuIHNoZSBzdGF5cyB3aGVyZSBzaGUgaXMuIEluIHRoZSBtb3JuaW5nIHNoZSB0cmVhZHMgaGFyZCBvbiB0aGUgbm9pc3kgc3RlcCBiZWZvcmUgc2hlIGNvbWVzIGludG8gdGhlIGtpdGNoZW4sIHNvIHRoYXQgdGhlcmUgaXMgdGltZSB0byBwdXQgb24gYSBjaGVlcmZ1bCBmYWNlLiIsICIqKlRoZSBjYXAuKiogU2hlIGtub3dzIHdoYXQgaXQgaXMgZm9yLiBTaGUgc2V3ZWQgaGVyIG93biByaWJib24gaW50byB0aGUgbGluaW5nLiBTaGUgaGFzIG5ldmVyIGZvcmdpdmVuIGhlcnNlbGYgZm9yIGJlaW5nIHRoZSByZWFzb24gZm9yIGl0LCBhbHRob3VnaCBzaGUgd2FzIG5vdCB0aGUgcmVhc29uOyB0aGUgbWVuIHdlcmUuIiwgIioqVGhlIHNjYXJmIGFuZCB0aGUgY2FwLioqIFR3byBvZiB0aGVtIGxlYXZlIHRoYXQgaG91c2UgZXZlcnkgbW9ybmluZyB3aXRoIHNvbWV0aGluZyBoaWRkZW4uIE1hcml0IGNvdmVycyBoZXIgZmFjZSBzbyB0aGF0IHNoZSBjYW4gd29yaywgRGlkaSBjb3ZlcnMgbW9yZSB0aGFuIHRoYXQsIGFuZCBuZWl0aGVyIGhhcyBldmVyIHNhaWQgdG8gdGhlIG90aGVyIHRoYXQgdGhleSBoYWQgdGhlIHNhbWUgaWRlYS4gQXQgbmlnaHQgYm90aCB0aGluZ3MgaGFuZyBvbiB0aGUgc2FtZSBuYWlsLiIsICIqKlRoZSBwYXJ0bmVyIGFuZCB0aGUgY2FuZGxlcy4qKiBUaGUgbWlkbmlnaHQgY2FuZGxlcywgdGhlIGNhcnQgdGhhdCBuZXZlciBleGlzdGVkIGFuZCB0aGUgcGFydG5lciB3aG8gd291bGQgbm90IGxlYXZlIGhlciBhbG9uZSBhbGwgYmVsb25nIHRvIHRoZSBzYW1lIG1hbi4gSGUgaGFzIGJlZW4gcm9iYmluZyB0aGUgZmlybSBmb3Igc2l4IHllYXJzLiBIZSB3YW50ZWQgaGVyIG91dCBvZiB0aGUgb2ZmaWNlIGFzIG11Y2ggYXMgaGUgd2FudGVkIGFueXRoaW5nIGVsc2UsIGFuZCBoZSBnb3QgcmlkIG9mIGhlciBpbiB0aGUgd2F5IG5vYm9keSB3b3VsZCBxdWVzdGlvbi4gTWFyaXQgd29ya2VkIGl0IG91dCBvbiB0aGUgd2FsayBob21lLiBTaGUgcmVtZW1iZXJzIGV2ZXJ5IGZpZ3VyZS4gTm9ib2R5IGhhcyBhc2tlZCBoZXIuIiwgIioqVGhlIGxldHRlciBpbiB0aGUgZmxvdXIgdGluLioqIEEgc2hpcG93bmVyIGhhcyBvZmZlcmVkIHRvIHBheSB0aGUgZmFtaWx5XHUyMDE5cyByZW50IGZvciBhIHllYXIuIEhlIGhhcyBub3Qgc2FpZCBpbiByZXR1cm4gZm9yIHdoYXQsIGFuZCBzaGUgaGFzIG5vdCBtaXN1bmRlcnN0b29kLiBTaGUgaGFzIG5vdCBhbnN3ZXJlZC4gT24gdGhlIG5pZ2h0cyB3aGVuIHNoZSBoZWFycyB0aGUgeWFyZCBkb29yLCBzaGUgdGFrZXMgdGhlIGxldHRlciBvdXQgYW5kIHJlYWRzIGl0IGFnYWluLiBJZiBEaWRpIGZvdW5kIGl0LCBzaGUgd291bGQgYnVybiBpdCBhbmQgd29yayB0d2ljZSBhcyBoYXJkLCBhbmQgdGhhdCBpcyB3aHkgTWFyaXQgaGlkZXMgaXQuIiwgIioqVGhlIG1hbiBvbiB0aGUgY29ybmVyLioqIFNvbWVib2R5IGhhcyBmb2xsb3dlZCBoZXIgaG9tZSB0d2ljZSB0aGlzIHdlZWsuIEhlIG1heSB3b3JrIGZvciB0aGUgc2hpcG93bmVyLCBvciBmb3IgdGhlIHBhcnRuZXIsIHdobyBoYXMgYmVndW4gdG8gd29uZGVyIGhvdyBtdWNoIHNoZSByZW1lbWJlcnMuIFlvdSBkZWNpZGUuIiwgIioqV2hhdCBzaGUgd2FudHMuKiogVG8gZ2l2ZSBEaWRpIG9uZSB3aG9sZSB5ZWFyIHdpdGhvdXQgaGF2aW5nIHRvIGVhcm4gYW55dGhpbmcuIEZvciBoZXJzZWxmLCBhbiBvZmZpY2Ugd2l0aCBoZXIgb3duIG5hbWUgb24gdGhlIGRvb3IgYW5kIHRoZSBvbmx5IGtleSB0byBpdC4iLCAiKipXaGF0IHdvdWxkIGNoYW5nZSBldmVyeXRoaW5nLioqIFRocmVlIGhvbmVzdCB3aXRuZXNzZXMgYW5kIG9uZSBob3VyIHdpdGggdGhlIGZpcm1cdTIwMTlzIGJvb2tzLiBUaGUgcmV3YXJkIGZvciByZWNvdmVyaW5nIHNpeCB5ZWFycyBvZiBzdG9sZW4gbW9uZXkgd291bGQga2VlcCB0aGUgaG91c2UgZm9yIGEgbG9uZyB0aW1lLiBTaGUgbmVlZHMgcGVvcGxlIHdobyB3aWxsIHN0YW5kIG5leHQgdG8gaGVyIHdoaWxlIHNoZSBkb2VzIHRoZSBzdW0sIG5vdCBwZW9wbGUgd2hvIHdpbGwgZG8gaXQgZm9yIGhlci4iLCAiKipBdCB0aGUgdGFibGUuKiogV2hhdCBoYXBwZW5zIHRvIE1hcml0IGlzIGFuIGluanVzdGljZSwgbm90IGEgZmxpcnRhdGlvbiwgYW5kIG5ldmVyIGhlciBmYXVsdC4gU2hvdyBpdCB0aHJvdWdoIGl0cyBjb3N0OiBhIHBvc3QsIGEgbG9uZ2VyIHdheSBob21lLCBhIGNvaW4gbGVzcyBpbiB0aGUgamFyLiBMZXQgaGVyIHNvbHZlIGhhbGYgb2YgZXZlcnkgcHJvYmxlbSBzaGUgaXMgcGFydCBvZi4iXX0="
+   }
+  ]
+ },
+ {
+  "id": "house-of-four-chairs",
+  "title": "The House of Four Chairs",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "Two rooms, five people, and a jar on the shelf",
+  "summary": "A narrow house near Goldwind’s Lower Harbor where Adda lives with her children: Marit, Didi, Tob and Emmet. There is very little in it, and everything is in its place. This is one ordinary day there, from the first bread to the last lamp.",
+  "facts": [
+   [
+    "Lives here",
+    "Adda, Marit, Didi, Tob and Emmet"
+   ],
+   [
+    "Where",
+    "A side street near the Lower Harbor, Goldwind"
+   ],
+   [
+    "The house",
+    "Two rooms, one stair, a shared yard with a rain barrel"
+   ],
+   [
+    "Adda’s birthday",
+    "Rhor 30th, under the Anvil"
+   ],
+   [
+    "Tob’s birthday",
+    "Ezra 5th, under the Sail; he is ten"
+   ],
+   [
+    "Emmet’s birthday",
+    "Halvenir 18th, under the Sickle; he is six"
+   ],
+   [
+    "Money",
+    "In the jar, when there is any"
+   ]
+  ],
+  "related": [
+   "marit",
+   "didi",
+   "lower-harbor",
+   "goldwind",
+   "birth-signs",
+   "jobs-and-wages"
+  ],
+  "epigraph": {
+   "quote": "We are not poor. We are between breads.",
+   "by": "Emmet, aged six, to the landlord"
+  },
+  "source": "Kafeii · character canon",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "sections": [
+   {
+    "title": "The fifth chair",
+    "paragraphs": [
+     "There used to be five chairs. Ask Emmet what became of the other one and he will tell you that it was a very cold week.",
+     "Nobody at home tells it as a sad story. The chair is spoken of with respect, as one speaks of a relative who was there when it counted."
+    ]
+   },
+   {
+    "title": "First bread",
+    "paragraphs": [
+     "The day starts before the window does. Didi is up first and brings the water. Marit lights the stove with exactly three sticks. Adda inspects collars from her chair, one at a time, turning each child by the shoulder toward the light, and sends Tob back to wash his neck. She has sent Tob back to wash his neck every morning for four years.",
+     "Marit cuts the loaf with a length of sewing thread, because a knife wastes crumbs. It is a rule of the house that whoever cuts the bread chooses last. She always offers to cut.",
+     "Then the two eldest get ready for the street. Didi pulls on the cap. Marit winds a grey scarf up to her eyes, puts the broom on her shoulder and stands in front of her mother to be checked. Adda looks at one, looks at the other, and straightens something on each of them that was already straight."
+    ]
+   },
+   {
+    "title": "While they are out",
+    "paragraphs": [
+     "Adda has good mornings and bad mornings. On a good one she mends, and sings under her breath the washing songs that go with the scrubbing, although there is no scrubbing. On a bad one she tells the boys that she feels like listening today, and Tob reads to her, very loudly, from the only thing in the house with print on it: an old harbor timetable. By now he does the voices.",
+     "Tob is in charge. He takes it seriously. He brings up the coal, keeps Emmet out of the rain barrel, and at noon goes to the corner to see which ships are in, so as to be able to report. Emmet is in charge of the cat. There is no cat. There is a cat that belongs to the neighbor, and Emmet has explained the situation to it.",
+     "Midday is soup. It is the same soup as yesterday with one new thing in it, and guessing the new thing is a game. Once it was a stone. Emmet had put it in to help."
+    ]
+   },
+   {
+    "title": "What the street brings home",
+    "paragraphs": [
+     "They come back at different hours, and each has a way of coming in. Didi arrives talking. Whatever happened that day has already become a funny story by the foot of the stairs, and a half lunch comes out of the coat as if it had been found there by surprise.",
+     "Marit arrives quietly. She leaves the broom behind the door, unwinds the scarf and stands a moment with her face bare, in the one place where nobody has anything to say about it. Then Emmet tells her that she has soot on her nose. She nearly always does. She puts it there.",
+     "The coins are set down on the table and nobody says how many. Tob writes the ships on a slate, Marit writes a sum beneath them, and for a while the only sound is chalk."
+    ]
+   },
+   {
+    "title": "Evening",
+    "paragraphs": [
+     "Supper is taken in turns, there being four chairs, and Didi stands. Afterwards there is the question. Each of them has to tell one thing they saw that day that nobody else at the table saw. Adda started it when she could no longer go out. She has never told them that this was the reason, and they have never asked.",
+     "Didi brings her whole streets. Marit brings small things: a floor in the theater where the chalk marks of a dance had been left behind, a captain who carries his boots so as not to dirty a step she has just swept. Tob brings ships. Emmet brings the cat.",
+     "The boys go up first. Then Adda. The lamp stays on for whoever is sewing, and it is always the last one on the street."
+    ]
+   },
+   {
+    "title": "The rules of the house",
+    "paragraphs": [
+     "They have never been written down. Emmet can recite them."
+    ],
+    "list": [
+     "Whoever cuts the bread chooses last.",
+     "Nobody says the number of coins out loud.",
+     "The good cup is for visitors. There have been two.",
+     "If you come home crying, you were cutting onions. We do not have onions. Nobody mentions that.",
+     "You may be angry until the lamp goes out.",
+     "The cap and the scarf hang on the same nail."
+    ]
+   },
+   {
+    "title": "Five birthdays",
+    "paragraphs": [
+     "There is no money for presents, so a birthday is one whole day of being first: first bread, first question, best chair. Adda gives up hers and will not hear a word about it."
+    ],
+    "list": [
+     "**Adda,** Rhor 30th, under the Anvil on the waning moon. She will tell you she is resting. She has been resting with a needle in her hand.",
+     "**Marit,** Idel 22nd, under the Full Hold near the full moon. She knows what everything costs. It is the first thing she wishes she did not know.",
+     "**Didi,** Eo 1st, under the Hearth on the first night of the year. All Goldwind lights bonfires on Landing-Day. When he was three, Emmet concluded that the bonfires were for Didi. Nobody has corrected him.",
+     "**Tob,** Ezra 5th, under the Sail. He owns one bag. It is packed.",
+     "**Emmet,** Halvenir 18th, under the Sickle at the full. He once fell down the whole stair and landed on a loaf of bread. The loaf was not theirs. They were allowed to keep it.",
+     "Marit and Didi sit across the table from each other among the birth-signs, the Hold and the Hearth: one knows what is left, and the other gives it away. Adda says that she could have told the stars as much."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“I collect the rent on that street. At that house a little boy gives me a chair and asks after my knees. I always mean to be firm.” (a landlord’s man in the Lower Harbor)",
+     "“They sing up there, some nights. All five. She starts it from the chair. Whole street opens its windows and pretends it’s for the air.” (a neighbor)",
+     "“I left a basket on their step at Landing-Day. In the morning it was back on mine, washed, with a mended shirt of my husband’s in it. I never told them which house it came from.” (a fishwife)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkV2ZXJ5Ym9keSBpcyBhd2FrZS4qKiBBdCBuaWdodCBEaWRpIGdvZXMgZG93biB0byB0aGUgeWFyZCwgc28gdGhhdCBNYXJpdCB3aWxsIG5vdCBzZWUuIE1hcml0IGhlYXJzLCBhbmQgc2F5cyBub3RoaW5nLCBzbyB0aGF0IERpZGkgd2lsbCBub3Qga25vdy4gQWRkYSBoZWFycyBNYXJpdCBzaXQgdXAsIGFuZCBicmVhdGhlcyBzbG93bHksIHNvIHRoYXQgTWFyaXQgd2lsbCB0aGluayBzaGUgaXMgYXNsZWVwLiBUb2IgaGVhcnMgYWxsIHRocmVlLCBhbmQgbGllcyB3aXRoIGhpcyBoYW5kIGluIEVtbWV0XHUyMDE5cyBzbyB0aGF0IEVtbWV0IHdpbGwgbm90IHdha2UgYW5kIGFzay4gRXZlcnkgb25lIG9mIHRoZW0gYmVsaWV2ZXMgdGhleSBhcmUgdGhlIG9ubHkgb25lIGtlZXBpbmcgdGhlIHNlY3JldC4gT25seSBFbW1ldCBzbGVlcHMuIiwgIioqV2hhdCBBZGRhIGtub3dzLioqIEFsbCBvZiBpdC4gSG93IG11Y2ggdGhlIGd1aWRlIGluIHRoZSBjYXAgcmVhbGx5IGVhcm5zLCB3aHkgTWFyaXQgY2hhbmdlZCBoZXIgcm9hZCwgYW5kIHdoYXQgdGhlIHJlbWVkaWVzIGNvc3QuIFNoZSBoYXMgc2FpZCBub3RoaW5nIGJlY2F1c2Ugc2hlIGhhcyBzZWVuIHdoYXQgaXQgY29zdHMgdGhlbSB0byBoaWRlIGl0IGZyb20gaGVyLCBhbmQgdGhpbmtzIHRoYXQgbGV0dGluZyB0aGVtIHN1Y2NlZWQgaXMgdGhlIGxhc3QgdGhpbmcgc2hlIGlzIGFibGUgdG8gZ2l2ZSB0aGVtLiIsICIqKlRvYlx1MjAxOXMgYmFnLioqIEhlIG1lYW5zIHRvIHNpZ24gb24gYXMgYSBzaGlwXHUyMDE5cyBib3kgaW4gRXpyYSwgb24gdGhlIGZpcnN0IGNhbG0gbW9ybmluZywgc28gdGhhdCB0aGVyZSB3aWxsIGJlIG9uZSBtb3V0aCBmZXdlciBhbmQgb25lIHdhZ2UgbW9yZS4gSGUgaGFzIHRvbGQgbm9ib2R5IGV4Y2VwdCBFbW1ldCwgd2hvIGhhcyBwcm9taXNlZCBub3QgdG8gdGVsbCBhbmQgaXMgbG9va2luZyBmb3Igc29tZW9uZSB0byB0ZWxsLiIsICIqKkRpZGlcdTIwMTlzIGJpcnRoZGF5IChvcHRpb25hbCkuKiogVGhlIG1pZHdpZmUgd3JvdGUgRW8gMXN0LiBBZGRhIHJlbWVtYmVycyB0aGF0IHRoZSBiZWxscyBmb3IgdGhlIE5ldyBZZWFyIGhhZCBub3QgcnVuZyB5ZXQuIElmIHlvdSB3YW50IGl0IHRvIGJlIHNvLCBEaWRpIHdhcyBib3JuIGluIHRoZSBsYXN0IGhvdXIgb2YgdGhlIGxhc3QgU3RpbGwgRGF5LCB1bmRlciB0aGUgT3BlbiBEb29yLCBhbmQgdGhlIGZhZSBtYXkgaGF2ZSBhbiBvcGluaW9uIGFib3V0IHRoZSBlaWdodGVlbnRoIGJpcnRoZGF5LiBJZiB5b3UgZG8gbm90IHdhbnQgaXQsIGl0IGlzIG9ubHkgYSBtb3RoZXIgcmVtZW1iZXJpbmcgYSBsb25nIG5pZ2h0LiIsICIqKldoYXQgd291bGQgaGVscC4qKiBOb3QgYSBzYWNrIG9mIGdvbGQgb24gdGhlIHN0ZXA6IGl0IHdvdWxkIGNvbWUgYmFjayB3YXNoZWQgYW5kIGZvbGRlZC4gQXNrIGZvciBzb21ldGhpbmcuIEJyaW5nIG1lbmRpbmcsIGJyaW5nIGEgc2V0IG9mIGJvb2tzLCBoaXJlIFRvYiB0byBjb3VudCBzaGlwcyBmcm9tIHRoZSBxdWF5LiBUaGV5IHdpbGwgYWNjZXB0IGFsbW9zdCBhbnl0aGluZyB0aGF0IGxldHMgdGhlbSBnaXZlIHNvbWV0aGluZyBpbiByZXR1cm4uIiwgIioqVGhlIGZhdGhlci4qKiBOb2JvZHkgaW4gdGhlIGhvdXNlIG1lbnRpb25zIGhpbSwgYW5kIHRoaXMgZW50cnkgZG9lcyBub3QgZWl0aGVyLiBEZWNpZGUgd2hvIGhlIHdhcyBiZWZvcmUgYSBwbGF5ZXIgYXNrcyBFbW1ldCwgYmVjYXVzZSBFbW1ldCB3aWxsIGFuc3dlci4iXX0="
    }
   ]
  },

@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 105
+   "linkedFrom": 106
   },
   {
    "id": "hunters-citadel",
@@ -2790,7 +2790,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 5
+   "linkedFrom": 6
   },
   {
    "id": "the-canals",
@@ -5532,7 +5532,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 105,
+    "linkedFrom": 106,
     "legs": 8
    }
   ]

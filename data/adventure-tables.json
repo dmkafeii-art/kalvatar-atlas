@@ -5620,6 +5620,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "My husband is an Anchor. I told him the house was on fire. He asked which part.",
+      "es": "Mi marido es Ancla. Le dije que la casa se estaba quemando. Preguntó qué parte."
+     },
+     "teller": {
+      "en": "a baker of the Commons",
+      "es": "una panadera del Común"
+     },
+     "entry": "birth-signs",
+     "category": "culture",
+     "ref": "birth-signs#/sections/8/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The captain only hires Sickles. We’ve been shipwrecked four times. Nobody’s ever been hurt.",
+      "es": "El capitán solo contrata Hoces. Hemos naufragado cuatro veces. Nunca se ha lastimado nadie."
+     },
+     "teller": {
+      "en": "a deckhand in the Lower Harbor",
+      "es": "un marinero del Puerto Bajo"
+     },
+     "entry": "birth-signs",
+     "category": "culture",
+     "ref": "birth-signs#/sections/8/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There was a star in the Open Door last winter. One night, very low. The Starborn say it was a lamp. A lamp on what?",
+      "es": "El invierno pasado hubo una estrella en la Puerta Abierta. Una sola noche, muy baja. Los Cunaestrella dicen que era una lámpara. ¿Una lámpara encima de qué?"
+     },
+     "teller": {
+      "en": "a night watchman",
+      "es": "un sereno"
+     },
+     "entry": "birth-signs",
+     "category": "culture",
+     "ref": "birth-signs#/sections/8/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "A mirehorn remembers your face for twenty years. Mine waited eleven to step on my foot.",
       "es": "Un cuernociénaga recuerda tu cara veinte años. El mío esperó once para pisarme el pie."
      },
@@ -17252,8 +17294,8 @@
     {
      "kind": "atlas",
      "text": {
-      "en": "Marit had my books straight in nine days. They had been wrong for six years. Then my partner wouldn’t leave her alone, and I let her go, because he owns the building. The books are wrong again.",
-      "es": "Marit me puso los libros en orden en nueve días. Llevaban seis años mal. Después mi socio no la dejaba en paz, y la despedí a ella, porque él es el dueño del edificio. Los libros están mal otra vez."
+      "en": "We hired Marit to sweep, and she had my books straight in nine days. They had been wrong for six years. Then my partner wouldn’t leave her alone, and I let her go, because he owns the building. The books are wrong again.",
+      "es": "A Marit la contratamos para barrer, y me puso los libros en orden en nueve días. Llevaban seis años mal. Después mi socio no la dejaba en paz, y la despedí a ella, porque él es el dueño del edificio. Los libros están mal otra vez."
      },
      "teller": {
       "en": "a clerk of a Goldwind counting-room",
@@ -17266,8 +17308,8 @@
     {
      "kind": "atlas",
      "text": {
-      "en": "“Prettiest girl in the port, and cold as a fish. I said good morning to her eleven times.” “Twelve,” said Marit, going past. (overheard on the Lower Harbor)",
-      "es": "«La muchacha más bonita del puerto, y fría como un pescado. Once veces le he dado los buenos días.» «Doce», dijo Marit al pasar. (oído en el Puerto Bajo)"
+      "en": "“Prettiest girl in the port, and cold as a fish. I said good morning to her eleven times and she never answered.” “Twelve,” said the sweeper behind him. (overheard on the Lower Harbor)",
+      "es": "«La muchacha más bonita del puerto, y fría como un pescado. Once veces le he dado los buenos días y nunca me ha contestado.» «Doce», dijo la que barría detrás. (oído en el Puerto Bajo)"
      },
      "teller": {
       "en": null,
@@ -17275,13 +17317,13 @@
      },
      "entry": "marit",
      "category": "folk",
-     "ref": "marit#/sections/5/paragraphs/0"
+     "ref": "marit#/sections/6/paragraphs/0"
     },
     {
      "kind": "atlas",
      "text": {
-      "en": "She did my inventory in two days and told me which of my suppliers was a thief. I offered her the post. My wife offered her the post. She asked who else had a key to the shop. I had never thought about that question before.",
-      "es": "Me hizo el inventario en dos días y me dijo cuál de mis proveedores era un ladrón. Le ofrecí el puesto. Mi esposa le ofreció el puesto. Ella preguntó quién más tenía llave de la tienda. A mí nunca se me había ocurrido pensar en esa pregunta."
+      "en": "I hired her to sweep the shop. In two days she told me which of my suppliers was a thief. I offered her the books. My wife offered her the books. She asked who else had a key. I had never thought about that question before.",
+      "es": "La contraté para barrer el taller. En dos días me dijo cuál de mis proveedores era un ladrón. Le ofrecí llevar los libros. Mi esposa le ofreció llevar los libros. Ella preguntó quién más tenía llave. A mí nunca se me había ocurrido pensar en esa pregunta."
      },
      "teller": {
       "en": "a cooper of Goldwind",
@@ -17289,7 +17331,7 @@
      },
      "entry": "marit",
      "category": "folk",
-     "ref": "marit#/sections/5/paragraphs/1"
+     "ref": "marit#/sections/6/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -17303,7 +17345,49 @@
      },
      "entry": "marit",
      "category": "folk",
-     "ref": "marit#/sections/5/paragraphs/2"
+     "ref": "marit#/sections/6/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I collect the rent on that street. At that house a little boy gives me a chair and asks after my knees. I always mean to be firm.",
+      "es": "Yo cobro el alquiler en esa calle. En esa casa un niño chiquito me ofrece silla y me pregunta por las rodillas. Siempre voy decidido a ser firme."
+     },
+     "teller": {
+      "en": "a landlord’s man in the Lower Harbor",
+      "es": "el cobrador de un casero del Puerto Bajo"
+     },
+     "entry": "house-of-four-chairs",
+     "category": "folk",
+     "ref": "house-of-four-chairs#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "They sing up there, some nights. All five. She starts it from the chair. Whole street opens its windows and pretends it’s for the air.",
+      "es": "Algunas noches cantan ahí arriba. Los cinco. Empieza ella, desde la silla. La calle entera abre las ventanas y hace como que es por el aire."
+     },
+     "teller": {
+      "en": "a neighbor",
+      "es": "una vecina"
+     },
+     "entry": "house-of-four-chairs",
+     "category": "folk",
+     "ref": "house-of-four-chairs#/sections/7/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I left a basket on their step at Landing-Day. In the morning it was back on mine, washed, with a mended shirt of my husband’s in it. I never told them which house it came from.",
+      "es": "Les dejé una canasta en el escalón el Día del Desembarco. Por la mañana estaba otra vez en el mío, lavada, con una camisa de mi marido ya zurcida adentro. Nunca les dije de qué casa venía."
+     },
+     "teller": {
+      "en": "a fishwife",
+      "es": "una pescadera"
+     },
+     "entry": "house-of-four-chairs",
+     "category": "folk",
+     "ref": "house-of-four-chairs#/sections/7/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -28232,7 +28316,7 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 637,
+   "rumors": 640,
    "hooks": 186
   },
   "northern-frontier": {
@@ -28245,7 +28329,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 384,
+   "rumors": 387,
    "hooks": 150,
    "sea": 1,
    "contracts": 5,
