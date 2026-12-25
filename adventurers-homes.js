@@ -56,6 +56,22 @@ window.KalvatarHomes=(()=>{
   leaks:{group:'bad',pct:-15},noise:{group:'bad',pct:-10,land:-10},smell:{group:'bad',pct:-15,land:-15},floods:{group:'bad',pct:-20,land:-20},name:{group:'bad',pct:-20,land:-20},haunted:{group:'bad',pct:-30,land:-30},
   servant:{group:'people',flat:60},cook:{group:'people',flat:100},guard:{group:'people',flat:150}
  };
+ /* What a place cannot have, and why. Each line comes from the town's own entry. */
+ const HIGH=['high',['water','dock','floods']],RIVER=['river',['floods']],WRIT=['writ',['wards']];
+ const ICE=[['frozen',['yard','well','stable']],['icebox',['cold']],['fire',['hearth']]];
+ const UPHILL=[HIGH,['ring',['smell']]];
+ const CANNOT={
+  highspire:[HIGH,['cliff',['stable','well']]],elyria:[HIGH],briarcrown:[HIGH],breathcount:[HIGH],northreach:[HIGH],namesake:[HIGH,['tents',['cellar','attic','strongroom']]],
+  highbough:[HIGH,['tree',['cellar','well','stable','yard']]],duskmire:[['fen',['cellar','well','stable','yard']],WRIT],blackharbor:[WRIT],
+  jakupur:[WRIT],kaskan:[WRIT],truce:[RIVER,WRIT],zalkareth:[RIVER],village:[WRIT],
+  varan:[...ICE,WRIT],frosthold:ICE,kaldmark:[HIGH,...ICE],firegate:[HIGH,...ICE],crystalhaven:[...ICE,WRIT],snowvah:[...ICE,WRIT]
+ };
+ const CANNOT_HERE={tangle:[['lanes',['stable','dock','street','yard']]],old:[HIGH],scholar:[HIGH],bank:UPHILL,rose:UPHILL,silk:UPHILL,council:[...UPHILL,['white',['noise']]]};
+ /* Rooms are part of somebody else's house. */
+ const PART=['bedroom','attic','cellar','yard','stable','shop','well','dock','strongroom','secret'];
+ const CANNOT_KIND={share:[...PART,'balcony','bath','lamps','cold','wards','servant','cook','guard'],room:[...PART,'bath','cold','cook','guard'],rooms:PART.filter(k=>k!=='bedroom')};
+ /* Kinds of home a small town does not have. */
+ const NO_KIND={namesake:['townhouse','mansion'],firegate:['townhouse','mansion'],snowvah:['townhouse','mansion'],crystalhaven:['townhouse','mansion'],highbough:['mansion'],truce:['mansion'],stillnote:['mansion'],breathcount:['mansion'],saltreach:['mansion'],duskmire:['mansion']};
  const FLOOR=.3;
  const DEFAULTS={mode:'rent',place:'goldwind',district:'commons',type:'cottage',state:'sound',extras:{}};
  const round2=n=>{if(n<100)return Math.max(1,Math.round(n));const p=10**(Math.floor(Math.log10(n))-1);return Math.round(n/p)*p};
@@ -67,18 +83,26 @@ window.KalvatarHomes=(()=>{
   if(place==='village')return VILLAGE;
   const f=PLACES[place][4],out={};
   /* A dear town is dear for whole houses; rooms climb more slowly, or nobody could work there. */
-  for(const k of TYPES)out[k]=TOWN[k]*(HOUSES.includes(k)?f:f>1?Math.sqrt(f):f);
+  for(const k of TYPES)if(!NO_KIND[place]?.includes(k))out[k]=TOWN[k]*(HOUSES.includes(k)?f:f>1?Math.sqrt(f):f);
   return out;
  }
  function blocked(s){
   const d=s.place==='goldwind'?DISTRICTS[s.district]:null;
   if(d?.only&&s.mode!=='rent')return d.only;
   if(d?.ground&&s.mode==='land')return d.ground;
+  if(s.place==='highbough'&&s.mode==='land')return 'tree';
   return null;
  }
  function allowed(s){
   const has=Object.keys(table(s.place,s.district));
   return TYPES.filter(k=>has.includes(k)&&(s.mode==='rent'||HOUSES.includes(k)));
+ }
+ /* [[why, [extras]]] for this town, district and kind of home. */
+ function missing(s){
+  const out=[...(s.place==='goldwind'?CANNOT_HERE[s.district]:CANNOT[s.place])||[]];
+  const kind=s.mode==='rent'&&CANNOT_KIND[s.type];
+  if(kind){const said=new Set(out.flatMap(([,x])=>x));out.push(['part',kind.filter(k=>!said.has(k))])}
+  return out;
  }
  function norm(o){
   o=o&&typeof o==='object'?o:{};
@@ -98,6 +122,7 @@ window.KalvatarHomes=(()=>{
    const at=TYPES.indexOf(s.type);
    s.type=can.find(k=>TYPES.indexOf(k)>=at)||can[can.length-1];
   }
+  for(const [,list] of missing(s))for(const k of list)delete s.extras[k];
   return s;
  }
  function quote(input){
@@ -159,9 +184,10 @@ window.KalvatarHomes=(()=>{
   const pick=a=>a[Math.floor(rand()*a.length)];
   const s=norm({...from,type:from.type,extras:{}});
   s.type=pick(allowed(s));s.state=pick(['ruin','worn','worn','sound','sound','sound','fine','restored']);
+  const gone=new Set(missing(s).flatMap(([,x])=>x));
   const big=['craft','townhouse','mansion'].includes(s.type);
-  const good=Object.keys(EXTRAS).filter(k=>['house','comfort','safe','place'].includes(EXTRAS[k].group)&&(big||!['stable','strongroom','dock','wards','shop','bath','cold'].includes(k)));
-  const bad=Object.keys(EXTRAS).filter(k=>EXTRAS[k].group==='bad');
+  const good=Object.keys(EXTRAS).filter(k=>['house','comfort','safe','place'].includes(EXTRAS[k].group)&&!gone.has(k)&&(big||!['stable','strongroom','dock','wards','shop','bath','cold'].includes(k)));
+  const bad=Object.keys(EXTRAS).filter(k=>EXTRAS[k].group==='bad'&&!gone.has(k));
   const n=1+Math.floor(rand()*(big?4:3));
   for(let i=0;i<n;i++)s.extras[pick(good)]=1;
   if(rand()<.55)s.extras[pick(bad)]=1;
@@ -182,7 +208,17 @@ window.KalvatarHomes=(()=>{
    leaks:['The roof leaks','El techo gotea'],noise:['A tavern next door','Taberna al lado'],smell:['It smells of fish or smoke','Huele a pescado o a humo'],floods:['Floods at the King Tide','Se inunda con la Marea Rey'],name:['Something happened there','Ahí pasó algo'],haunted:['Haunted','Embrujada'],
    servant:['A servant, found','Sirviente, con techo y comida'],cook:['A cook','Cocinera'],guard:['A guard at night','Guardia de noche']}
  };
+ const GONE={
+  high:['The sea does not come up here.','El mar no sube hasta aquí.'],river:['The town is upriver, out of reach of the King Tide.','El pueblo está río arriba, fuera del alcance de la Marea Rey.'],
+  frozen:['The ground is ice or bare rock, and there is nothing here for a horse to eat.','El suelo es hielo o roca, y aquí un caballo no tiene qué comer.'],icebox:['The whole house is a cold pantry.','La casa entera es una despensa fría.'],fire:['It comes with the house. On the ice, nobody lets a home without a fire.','Viene incluida. En el hielo nadie alquila una casa sin fuego.'],
+  cliff:['The town stands on a shelf above the clouds, and everything comes up by the cliff-road or the lift.','El pueblo está en una repisa sobre las nubes, y todo sube por el camino del acantilado o por el elevador.'],
+  tree:['The town hangs from a tree. There is no ground.','El pueblo cuelga de un árbol. No hay suelo.'],fen:['The houses stand on stilts over the fen.','Las casas están sobre pilotes, encima del pantano.'],tents:['Half the town is tents and wagons.','La mitad del pueblo son tiendas de campaña y carretas.'],
+  writ:['The Registry’s writ hardly reaches here, so there is nobody to register them.','La autoridad del Registro casi no llega hasta aquí, y no hay quien las registre.'],
+  lanes:['The alleys are too narrow.','Los callejones son demasiado estrechos.'],ring:['The smoke of the Commons does not climb this high.','El humo del Común no sube tan alto.'],white:['There are no taverns among the white halls.','Entre las salas blancas no hay tabernas.'],
+  part:['It is part of somebody else’s house.','Es parte de la casa de otra persona.']
+ };
  const WHY={
+  tree:['There is no ground to sell. Highbough hangs three hundred feet up a tree. What people buy there is a house and the branch it holds on to.','No hay suelo que vender. Ramalta cuelga de un árbol, a cien metros de altura. Lo que se compra ahí es una casa y la rama de la que se agarra.'],
   rose:['Not for sale. Seraphine Vasseur owns every lease on the street but one, and she is not looking for a neighbor.','No se vende. Seraphine Vasseur es dueña de todos los alquileres de la calle menos uno, y no anda buscando vecinos.'],
   kaern:['The ground is not for sale. Most of it belongs to House Vol Kaern, which leases it by the generation. You may buy the house and go on paying for what is under it.','El suelo no se vende. Casi todo es de la Casa Vol Kaern, que lo arrienda por generaciones. Puedes comprar la casa y seguir pagando por lo que tiene debajo.']
  };
@@ -209,6 +245,7 @@ window.KalvatarHomes=(()=>{
   ${group('state',t('Condition','Estado'),Object.keys(STATE).map(k=>chip('state',k,l(L.state[k]))).join(''))}
   <h2 class="hm-sub">${h(t('What it has','Comodidades'))}</h2>
   ${Object.keys(L.group).map(g=>group('x-'+g,l(L.group[g]),Object.keys(EXTRAS).filter(k=>EXTRAS[k].group===g).map(extra).join(''))).join('')}
+  <div class="hm-gone" data-hm-gone></div>
   <div class="pack-actions"><button type="button" class="button" data-hm-random>${h(t('Surprise me','Sorpréndeme'))} <span aria-hidden="true">✦</span></button><button type="button" class="adv-copy" data-hm-clear>${h(t('Remove the extras','Quitar comodidades'))}</button><button type="button" class="adv-copy" data-hm-copy>${h(t('Copy','Copiar'))}</button></div>
   <div data-hm-sheet></div></section>
   <p class="adv-credit">${h(t('Base prices','Precios base'))}: ${link('price-list',titleOf?.('price-list')||t('The Price List','La lista de precios'))}. ${h(t('Goldwind by district','Ventoro por barrios'))}: ${link('houses-and-rents',titleOf?.('houses-and-rents')||t('Houses and Rents','Casas y alquileres'))}. ${h(t('The other towns and the percentages are a table rule.','Las demás ciudades y los porcentajes son una regla de mesa.'))}</p>`);
@@ -238,7 +275,7 @@ window.KalvatarHomes=(()=>{
   const text=q=>[`${kind(q)}. ${where(q)}`,q.blocked?l(WHY[q.blocked]):`${l(L.mode[q.mode])}: ${show(q,q.total)}${suffix(q)}`,...(q.blocked?[]:rows(q).map(([a,b])=>`${a}: ${b}`))].join('\n');
   function sync(){
    st=norm(st);
-   const can=allowed(st),land=st.mode==='land',q=quote(st);
+   const can=allowed(st),land=st.mode==='land',q=quote(st),miss=missing(st).map(([w,x])=>[w,x.filter(k=>!land||EXTRAS[k].land!==undefined)]).filter(([,x])=>x.length),gone=new Set(miss.flatMap(([,x])=>x));
    root.querySelector('#hm-place').value=st.place;
    root.querySelector('[data-hm-group="district"]').hidden=st.place!=='goldwind';
    root.querySelector('[data-hm-group="state"]').hidden=land;
@@ -249,11 +286,12 @@ window.KalvatarHomes=(()=>{
    });
    root.querySelectorAll('[data-hm-x]').forEach(b=>{
     const k=b.dataset.hmX,x=EXTRAS[k],n=st.extras[k]||0,p=land?x.land:x.pct;
-    b.hidden=land&&p===undefined;
+    b.hidden=gone.has(k)||land&&(p===undefined);
     b.setAttribute('aria-pressed',String(n>0));
     b.querySelector('[data-hm-tag]').textContent=x.flat?'+'+money(x.flat,es):(n>1?'×'+n+' ':'')+(p===undefined?'':pct(p*Math.max(1,n)));
    });
    root.querySelectorAll('[data-hm-group^="x-"]').forEach(g=>{g.hidden=![...g.querySelectorAll('[data-hm-x]')].some(b=>!b.hidden)});
+   root.querySelector('[data-hm-gone]').innerHTML=miss.length?`<h3>${h(t('What there is not, here','Lo que aquí no hay'))}</h3><ul>${miss.map(([w,x])=>`<li><b>${h(x.map(k=>l(L.extra[k])).join(', '))}.</b> ${h(l(GONE[w]))}</li>`).join('')}</ul>`:'';
    root.querySelector('[data-hm-sheet]').innerHTML=sheet(q);
    root.querySelector('[data-hm-what]').textContent=kind(q);
    root.querySelector('[data-hm-total]').textContent=q.blocked?t('Not for sale','No se vende'):show(q,q.total)+suffix(q);
@@ -274,5 +312,5 @@ window.KalvatarHomes=(()=>{
   root.querySelector('#hm-place').addEventListener('change',e=>{st={...st,place:e.target.value};sync()});
   sync();
  }
- return {render,quote,norm,allowed,randomHome,money,rentMoney,labor,PLACES,DISTRICTS,EXTRAS,LABELS:L};
+ return {render,quote,norm,allowed,missing,randomHome,GONE,CANNOT,CANNOT_HERE,money,rentMoney,labor,PLACES,DISTRICTS,EXTRAS,LABELS:L};
 })();

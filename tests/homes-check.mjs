@@ -48,6 +48,17 @@ for (const p of Object.keys(H.PLACES)) for (const d of p === 'goldwind' ? Object
   let last = 0; for (const type of at) { const x = H.quote({ place: p, district: d, mode, type }); if (x.blocked) continue; ok(x.total >= last && x.total > 0, `${p} ${d} ${mode} ${type} costs no less than the one before`); last = x.total; }
 }
 
+// What a town cannot have: never chosen, never priced, always explained in both languages.
+const keeps = (o, k) => k in H.norm({ type: 'cottage', ...o, extras: { [k]: 1 } }).extras;
+for (const place of ['frosthold', 'snowvah', 'varan', 'kaldmark', 'firegate', 'crystalhaven']) for (const k of ['yard', 'well', 'stable', 'cold', 'hearth']) ok(!keeps({ place }, k), `${place} has no ${k}`);
+for (const [place, ks] of [['highspire', ['water', 'dock', 'floods', 'stable']], ['elyria', ['water', 'dock']], ['highbough', ['cellar', 'well', 'yard']], ['duskmire', ['cellar', 'wards']], ['blackharbor', ['wards']], ['truce', ['floods']]]) for (const k of ks) ok(!keeps({ place }, k), `${place} has no ${k}`);
+for (const [place, k] of [['silverport', 'yard'], ['silverport', 'dock'], ['zalkareth', 'dock'], ['southhaven', 'wards'], ['jakupur', 'stable'], ['northreach', 'stable']]) ok(keeps({ place }, k), `${place} may have ${k}`);
+ok(!keeps({ district: 'silk', type: 'townhouse' }, 'water') && !keeps({ district: 'silk', type: 'townhouse' }, 'smell') && keeps({ district: 'commons' }, 'water') && !keeps({ district: 'tangle' }, 'stable'), 'Goldwind by district');
+ok(!keeps({ type: 'room' }, 'stable') && !keeps({ type: 'share' }, 'servant') && keeps({ type: 'rooms' }, 'servant'), 'a room is not a house');
+eq(H.quote({ place: 'highbough', mode: 'land' }).blocked, 'tree', 'no ground in a tree');
+ok(!H.allowed(H.norm({ place: 'snowvah' })).includes('mansion'), 'no great houses in Snowvah');
+for (const [k, list] of [...Object.entries(H.CANNOT), ...Object.entries(H.CANNOT_HERE)]) { ok(k in H.PLACES || k in H.DISTRICTS, `${k} exists`); for (const [why, xs] of list) { ok(H.GONE[why]?.length === 2, `${why} is explained`); ok(xs.every(x => x in H.EXTRAS), `${k} ${why} lists real extras`); } }
+
 // Labels, places and bad input.
 for (const [set, keys] of [['extra', Object.keys(H.EXTRAS)], ['type', ['share', 'room', 'rooms', 'cottage', 'craft', 'townhouse', 'mansion']]]) for (const k of keys) ok(L[set][k]?.length === 2 && L[set][k].every(Boolean), `${set} ${k} in both languages`);
 const en = new Map(JSON.parse(read('entries.json')).map(e => [e.id, e.title])), es = JSON.parse(read('entries_es.json'));

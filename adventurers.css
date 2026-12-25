@@ -441,3 +441,7 @@ html[data-theme='day'] .ko-root .ko-sheet{background:rgba(255,255,255,.25)}
 .hm-bar{position:sticky;top:68px;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;margin:12px -2px 0;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.08)}
 .hm-bar span{color:var(--muted);font-size:13px}
 .hm-bar strong{font:normal 21px/1.25 var(--serif);color:var(--ink)}
+.hm-gone{margin-top:20px}
+.adventurers .hm-gone h3{font:11px/1.6 var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.hm-gone ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:var(--muted)}
+.hm-gone b{color:var(--ink);font-weight:600}

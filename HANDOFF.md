@@ -4,6 +4,7 @@
 
 - New tool **Houses and rents / Casas y alquileres** at `#adventurers/homes`, in Crafting & downtime, at Kafeii's request: rent, house or bare lot, by town (and district in Goldwind), kind, condition and extras. Module `adventurers-homes.js` (`window.KalvatarHomes`), styles at the end of `adventurers.css`, check `tests/homes-check.mjs`.
 - New entry `houses-and-rents`. Goldwind's prices were approved by Kafeii on 25 Dec: they start from the Price List, a house costs fifteen years of its rent, and a lot a third of the house. The other towns' factors and every percentage are a table rule by Flare, and the tool says so.
+- What a town cannot have (`CANNOT` in the module) comes from its own entry: the ice, the high towns, the fen, the tree, the places the Registry hardly reaches. The tool hides those extras and says why. If a town's entry changes, change it there too.
 - Upper-ring ground (Vol Kaern) and the Rose District are not for sale, as their own entries say.
 - Versions: `entries.json` v185, `pack2` 189 / v197, `app.js` v329, `adventurers.js` v71, `adventurers.css` v29, `adventurers-homes.js` v1, expedition data v44 / js v46.
 

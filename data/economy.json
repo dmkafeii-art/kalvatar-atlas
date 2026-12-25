@@ -21495,7 +21495,7 @@
    "kind": "documented",
    "text": {
     "en": "In an ordinary port, a craftsman’s house and workshop rents for 5 Tides a month and sells for 8 Orsals.",
-    "es": "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
+    "es": "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. Lo que puede tener una casa depende de dónde esté. Nadie cava un pozo en el hielo ni un sótano en un pantano, en Aguja Alta no hay establos, y en Ramalta no hay suelo que comprar. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
    },
    "esScope": "passage",
    "bits": [
@@ -26451,7 +26451,7 @@
    "kind": "documented",
    "text": {
     "en": "In an ordinary port, a craftsman’s house and workshop rents for 5 Tides a month and sells for 8 Orsals.",
-    "es": "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
+    "es": "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. Lo que puede tener una casa depende de dónde esté. Nadie cava un pozo en el hielo ni un sótano en un pantano, en Aguja Alta no hay establos, y en Ramalta no hay suelo que comprar. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
    },
    "esScope": "passage",
    "bits": [
