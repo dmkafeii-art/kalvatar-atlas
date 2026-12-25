@@ -17266,6 +17266,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "“Prettiest girl in the port, and cold as a fish. I said good morning to her eleven times.” “Twelve,” said Marit, going past. (overheard on the Lower Harbor)",
+      "es": "«La muchacha más bonita del puerto, y fría como un pescado. Once veces le he dado los buenos días.» «Doce», dijo Marit al pasar. (oído en el Puerto Bajo)"
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She did my inventory in two days and told me which of my suppliers was a thief. I offered her the post. My wife offered her the post. She asked who else had a key to the shop. I had never thought about that question before.",
+      "es": "Me hizo el inventario en dos días y me dijo cuál de mis proveedores era un ladrón. Le ofrecí el puesto. Mi esposa le ofreció el puesto. Ella preguntó quién más tenía llave de la tienda. A mí nunca se me había ocurrido pensar en esa pregunta."
+     },
+     "teller": {
+      "en": "a cooper of Goldwind",
+      "es": "un tonelero de Ventoro"
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s a house on that street where the lamp is always the last one out. I thought somebody was sick. Somebody is. But that’s not who’s awake.",
+      "es": "En esa calle hay una casa donde la lámpara siempre es la última en apagarse. Yo pensaba que había alguien enfermo. Lo hay. Pero no es quien está despierto."
+     },
+     "teller": {
+      "en": "a night watchman",
+      "es": "un sereno"
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "The Dowager told my mistress she was worried about her. The house was sold by the end of the Cycle.",
       "es": "La Viuda le dijo a mi señora que estaba preocupada por ella. Antes de que acabara el Ciclo ya habíamos vendido la casa."
      },
@@ -28203,7 +28245,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 381,
+   "rumors": 384,
    "hooks": 150,
    "sea": 1,
    "contracts": 5,

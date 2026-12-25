@@ -76567,7 +76567,7 @@
   "facts": [
    [
     "Occupation",
-    "Guide, errands and messages"
+    "Guide, errands, and whatever the day brings"
    ],
    [
     "Works in",
@@ -76595,6 +76595,7 @@
    ]
   ],
   "related": [
+   "marit",
    "goldwind",
    "nell-brackwater",
    "the-commons",
@@ -76627,6 +76628,7 @@
     "paragraphs": [
      "Other guides know the streets. Didi knows what the streets are like today: which bridge is up, which stair is wet, which corner has somebody new on it asking for a toll. A stranger who hires Didi is taken down an alley that is plainly wrong, through a laundry, across a yard with a goose in it, and arrives before the friends who took the avenue.",
      "Didi walks two steps ahead and talks without turning around. The fee is settled before the first corner. Lunch is settled by the second, and customers who say “we’ll see” discover at noon that Didi took it for a yes.",
+     "Guiding is the good work, and there is not always a stranger to guide. So Didi minds a stall while its owner eats, holds a horse, scrubs a pan as wide as a cartwheel, keeps somebody’s place in a line, finds a cat. Asked at dawn what the day’s trade is, Didi looks up the street and says it hasn’t come around the corner yet.",
      "Some work gets turned down. When the job is crates or barrels, Didi looks at the crate, looks up at the customer, and asks which of the two is supposed to carry the other. Then comes the name of a dockhand who can lift it, given free of charge. More often than not the name is Nell Brackwater’s."
     ]
    },
@@ -76676,7 +76678,127 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlVuZGVyIHRoZSBjYXAuKiogRGlkaSBpcyBhIGdpcmwuIFRoZSBjYXAgaGlkZXMgbG9uZyBoYWlyIHNoZSBoYXMgbmV2ZXIgYmVlbiB3aWxsaW5nIHRvIGN1dCwgYW5kIGZvbGRlZCBpbnRvIGl0cyBsaW5pbmcgaXMgYSByaWJib24gdGhhdCB1c2VkIHRvIGJlIE1hcml0XHUyMDE5cy4gU2hlIHB1dCB0aGUgY2FwIG9uIHRoZSB3ZWVrIE1hcml0IGxvc3QgaGVyIHNlY29uZCBqb2IuIFNoZSBoYWQgc2VlbiB3aGF0IGhlciBzaXN0ZXJcdTIwMTlzIGZhY2UgY29zdCB0aGUgZmFtaWx5LCBhbmQgc2hlIGRlY2lkZWQgdGhhdCBub2JvZHkgaW4gdGhlIGhhcmJvciB3YXMgZ29pbmcgdG8gbG9vayBhdCBoZXJzLiIsICIqKlNldmVudGVlbi4qKiBIZXIgaGVpZ2h0IGxldHMgdGhlIGNpdHkgdGFrZSBoZXIgZm9yIGZvdXJ0ZWVuLCBhbmQgc2hlIGhhcyBsZXQgaXQ6IHBlb3BsZSBoYWdnbGUgbGVzcyBoYXJkIHdpdGggYSBjaGlsZC4gU2hlIHR1cm5zIGVpZ2h0ZWVuIG9uIExhbmRpbmctRGF5LCB0aGUgZmlyc3Qgb2YgRW8sIHRoZSBtb3JuaW5nIGFmdGVyIHRoZSBTdGlsbCBEYXlzIGVuZC4gU2hlIGhhcyB0b2xkIG5vYm9keSB0aGF0IHRoZSBkYXkgaXMgY29taW5nLiIsICIqKlRoZSBvbmUgd2hvIGhvbGRzIGl0IHVwLioqIEF0IHNldmVudGVlbiwgRGlkaSBrZWVwcyBmaXZlIHBlb3BsZSBmZWQuIFJlbnQsIGJyZWFkIGFuZCB0aGVpciBtb3RoZXJcdTIwMTlzIHJlbWVkaWVzIGNvbWUgb3V0IG9mIGhlciBmZWVzLCBhbmQgTWFyaXQgYWRkcyB3aGF0IHNoZSBjYW4gd2hlbiBzaGUgY2FuLiBEaWRpIGtub3dzIHRvIHRoZSBjb2luIGhvdyBtYW55IGRheXMgYXJlIGxlZnQgaW4gdGhlIGphci4gU2hlIHRlbGxzIHRoZSBib3lzIGl0IGlzIHBsZW50eSwgdGVsbHMgdGhlaXIgbW90aGVyIGl0IGlzIGVub3VnaCwgYW5kIHRlbGxzIE1hcml0IHRoZSB0cnV0aC4iLCAiKipNYXJpdC4qKiBTaGUga25vd3Mgd2h5IERpZGkgd2VhcnMgdGhlIGNhcCwgYW5kIGl0IHNoYW1lcyBoZXIgbW9yZSB0aGFuIGFueSBvZiB0aGUgdGhyZWUgZGlzbWlzc2Fscy4gU2hlIHdhbnRzIHRvIGJlIHRoZSBvbmUgY2FycnlpbmcgdGhlIGhvdXNlLiBUaGV5IGhhdmUgaGFkIHRoYXQgYXJndW1lbnQgb25jZSwgaW4gd2hpc3BlcnMsIHdpdGggdGhlIGJveXMgYXNsZWVwLiBOb2JvZHkgd29uLiBOZXh0IG1vcm5pbmcgdGhlIHJpYmJvbiB3YXMgaW4gdGhlIGxpbmluZywgYW5kIE1hcml0IGhhZCBzZXduIGl0IGluIHNvIHRoYXQgaXQgd291bGQgbm90IHNob3cuIiwgIioqVGhlaXIgbW90aGVyLioqIEFkZGEgYmVsaWV2ZXMgdGhlIGZlZXMgYXJlIGJpZ2dlciB0aGFuIHRoZXkgYXJlLiBTaGUgY291bnRzIHRoZSBzaGlydHMgdGhhdCBuZWVkIG1lbmRpbmcsIGFuZCBoYXMgYmVndW4gdG8gc3VzcGVjdC4gSGVyIGlsbG5lc3MgaXMgeW91cnMgdG8gbmFtZTogc29tZXRoaW5nIGEgZ29vZCBoZWFsZXIgY291bGQgdHJlYXQsIGlmIGEgZ29vZCBoZWFsZXIgd2VyZSBhIHRoaW5nIHRoZSBmYW1pbHkgY291bGQgcGF5IGZvci4iLCAiKipJZGVtLioqIEhlIHNlZXMgaW4gaGVyIHRoZSBsaXR0bGUgc2lzdGVyIGhlIG5ldmVyIGhhZC4gSGUgd29ya2VkIG91dCB0aGUgaGFsZiBsdW5jaCBiZWZvcmUgaGUgd29ya2VkIG91dCB0aGUgY2FwLCBhbmQgYWJvdXQgbmVpdGhlciBoYXMgaGUgc2FpZCBtb3JlIHRoYW4gaGUgaGFkIHRvLiBGb3IgRGlkaSBoZSBpcyBwcm9vZiB0aGF0IGEgcGVyc29uIGNhbiBiZSBzdHJvbmcgYW5kIHN0aWxsIGJlIGdlbnRsZSwgYW5kIHdoZW4gc2hlIHRoaW5rcyBub2JvZHkgaXMgbG9va2luZyBzaGUgcHJhY3Rpc2VzIHN0YW5kaW5nIHRoZSB3YXkgaGUgc3RhbmRzLiBTaGUgaGFzIGJlZW4gdGhlIG9uZSBob2xkaW5nIGV2ZXJ5Ym9keSB1cCBmb3Igc28gbG9uZyB0aGF0IHNoZSBkb2VzIG5vdCBrbm93IHdoYXQgdG8gZG8gd2l0aCBzb21lb25lIHdobyBjaGVja3Mgd2hldGhlciBzaGUgaGFzIGVhdGVuLiBUaGV5IGFyZSBmYW1pbHkgdG8gZWFjaCBvdGhlciwgYW5kIHRoYXQgaXMgYWxsIGl0IGlzLiIsICIqKlRoZSBtZXNzYWdlLioqIE1lbiB3aG8gY2Fubm90IGdldCBuZWFyIE1hcml0IHNvbWV0aW1lcyBnaXZlIHRoZSBndWlkZSBpbiB0aGUgY2FwIGEgY29pbiB0byBjYXJyeSBoZXIgYSBub3RlLiBEaWRpIHRha2VzIHRoZSBjb2luLCByZWFkcyB0aGUgbm90ZSwgYW5kIGRlbGl2ZXJzIGl0IHRvIHRoZSBzZW5kZXJcdTIwMTlzIHdpZmUsIGhpcyBtb3RoZXIgb3IgaGlzIGVtcGxveWVyLiBTbyBmYXIgbm9ib2R5IGhhcyB3b3JrZWQgb3V0IGhvdy4iLCAiKipXYXlzIGluLioqIFNvbWVib2R5IGhhcyBmb2xsb3dlZCBNYXJpdCBob21lIHR3aWNlIHRoaXMgd2VlaywgYW5kIERpZGkgbmVlZHMgcGVvcGxlIGJpZ2dlciB0aGFuIHNoZSBpcy4gQSBjb3VudGluZy1yb29tIGlzIGxvc2luZyBtb25leSBhbmQgdGhlIG9ubHkgcGVyc29uIHdobyBjYW4gcHJvdmUgaXQgaXMgdGhlIG9uZSB0aGV5IGRpc21pc3NlZC4gT3IgRGlkaSBmYWlscyB0byB0dXJuIHVwIGZvciBhIGpvYiBhbHJlYWR5IHBhaWQsIHdoaWNoIGhhcyBuZXZlciBoYXBwZW5lZCBiZWZvcmUuIiwgIioqSWYgc29tZWJvZHkgZmluZHMgb3V0LioqIFNoZSB3aWxsIG5vdCBkZW55IGl0LiBTaGUgd2lsbCBhc2sgd2hvIGVsc2Uga25vd3MuIFdob2V2ZXIgZ29lcyBvbiBjYWxsaW5nIGhlciBEaWRpIGFuZCBwYXlpbmcgdGhlIHNhbWUgZmVlIGhhcyBhIGZyaWVuZCBmb3IgbGlmZS4iLCAiKipXaGF0IHNoZSB3YW50cy4qKiBBIHNlYXNvbiBpbiB3aGljaCBub2JvZHkgYXQgaG9tZSBoYXMgdG8gcHJldGVuZCB0aGV5IGFscmVhZHkgYXRlLCBhbmQgb25lIGhvbmVzdCBlbXBsb3llciBmb3IgTWFyaXQuIEFmdGVyIHRoYXQsIGEgc2lnbiB3aXRoIGhlciBuYW1lIG9uIGl0IG92ZXIgYSBkb29yLCB3aXRoIG90aGVyIGd1aWRlcyB3b3JraW5nIGZvciBoZXIgYW5kIGhlciBzaXN0ZXIga2VlcGluZyB0aGUgYm9va3MuIiwgIioqQXQgdGhlIHRhYmxlLioqIFNoZSBpcyBhIGNsZXZlciBraWQgZG9pbmcgYW4gYWR1bHRcdTIwMTlzIGpvYiwgYW5kIGV2ZXJ5b25lIGFyb3VuZCBoZXIgaXMgcmVzcG9uc2libGUgZm9yIGdldHRpbmcgaGVyIGhvbWUuIFBsYXkgaGVyIGFzIGEgZnJpZW5kLCBhIGxpdHRsZSBzaXN0ZXIgb3IgYW4gYXBwcmVudGljZSwgbmV2ZXIgYXMgYSByb21hbmNlLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlVuZGVyIHRoZSBjYXAuKiogRGlkaSBpcyBhIGdpcmwuIFRoZSBjYXAgaGlkZXMgbG9uZyBoYWlyIHNoZSBoYXMgbmV2ZXIgYmVlbiB3aWxsaW5nIHRvIGN1dCwgYW5kIGZvbGRlZCBpbnRvIGl0cyBsaW5pbmcgaXMgYSByaWJib24gdGhhdCB1c2VkIHRvIGJlIE1hcml0XHUyMDE5cy4gU2hlIHB1dCB0aGUgY2FwIG9uIHRoZSB3ZWVrIE1hcml0IGxvc3QgaGVyIHNlY29uZCBqb2IuIFNoZSBoYWQgc2VlbiB3aGF0IGhlciBzaXN0ZXJcdTIwMTlzIGZhY2UgY29zdCB0aGUgZmFtaWx5LCBhbmQgc2hlIGRlY2lkZWQgdGhhdCBub2JvZHkgaW4gdGhlIGhhcmJvciB3YXMgZ29pbmcgdG8gbG9vayBhdCBoZXJzLiIsICIqKlNldmVudGVlbi4qKiBIZXIgaGVpZ2h0IGxldHMgdGhlIGNpdHkgdGFrZSBoZXIgZm9yIGZvdXJ0ZWVuLCBhbmQgc2hlIGhhcyBsZXQgaXQ6IHBlb3BsZSBoYWdnbGUgbGVzcyBoYXJkIHdpdGggYSBjaGlsZC4gU2hlIHR1cm5zIGVpZ2h0ZWVuIG9uIExhbmRpbmctRGF5LCB0aGUgZmlyc3Qgb2YgRW8sIHRoZSBtb3JuaW5nIGFmdGVyIHRoZSBTdGlsbCBEYXlzIGVuZC4gU2hlIGhhcyB0b2xkIG5vYm9keSB0aGF0IHRoZSBkYXkgaXMgY29taW5nLiIsICIqKlRoZSBvbmUgd2hvIGhvbGRzIGl0IHVwLioqIEF0IHNldmVudGVlbiwgRGlkaSBrZWVwcyBmaXZlIHBlb3BsZSBmZWQuIFJlbnQsIGJyZWFkIGFuZCB0aGVpciBtb3RoZXJcdTIwMTlzIHJlbWVkaWVzIGNvbWUgb3V0IG9mIGhlciBmZWVzLCBhbmQgTWFyaXQgYWRkcyB3aGF0IHNoZSBjYW4gd2hlbiBzaGUgY2FuLiBEaWRpIGtub3dzIHRvIHRoZSBjb2luIGhvdyBtYW55IGRheXMgYXJlIGxlZnQgaW4gdGhlIGphci4gU2hlIHRlbGxzIHRoZSBib3lzIGl0IGlzIHBsZW50eSwgdGVsbHMgdGhlaXIgbW90aGVyIGl0IGlzIGVub3VnaCwgYW5kIHRlbGxzIE1hcml0IHRoZSB0cnV0aC4iLCAiKipBdCBuaWdodC4qKiBXaGVuIHRoZSBob3VzZSBpcyBhc2xlZXAgc2hlIGdvZXMgZG93biB0byB0aGUgeWFyZCBhbmQgY3JpZXMgaW50byB0aGUgY3Jvb2sgb2YgaGVyIGFybSwgYmVjYXVzZSB0aGUgeWFyZCBlY2hvZXMuIFNoZSBnb2VzIHRoZXJlIHNvIHRoYXQgTWFyaXQgd2lsbCBub3Qgc2VlLiBUaGVuIHNoZSB3YXNoZXMgaGVyIGZhY2UgaW4gdGhlIHJhaW4gYmFycmVsLCBjb3VudHMgdGhlIGphciBvbmNlIG1vcmUgYW5kIGdvZXMgYmFjayB1cCwgbWlzc2luZyB0aGUgc3RlcCB0aGF0IGNyZWFrcy4gU2hlIGJlbGlldmVzIHRoYXQgbm9ib2R5IGtub3dzLiBNYXJpdCBoYXMgYmVlbiBhd2FrZSBldmVyeSB0aW1lLiIsICIqKk1hcml0LioqIFNoZSBrbm93cyB3aHkgRGlkaSB3ZWFycyB0aGUgY2FwLCBhbmQgaXQgc2hhbWVzIGhlciBtb3JlIHRoYW4gYW55IG9mIHRoZSB0aHJlZSBkaXNtaXNzYWxzLiBTaGUgd2FudHMgdG8gYmUgdGhlIG9uZSBjYXJyeWluZyB0aGUgaG91c2UuIFRoZXkgaGF2ZSBoYWQgdGhhdCBhcmd1bWVudCBvbmNlLCBpbiB3aGlzcGVycywgd2l0aCB0aGUgYm95cyBhc2xlZXAuIE5vYm9keSB3b24uIE5leHQgbW9ybmluZyB0aGUgcmliYm9uIHdhcyBpbiB0aGUgbGluaW5nLCBhbmQgTWFyaXQgaGFkIHNld24gaXQgaW4gc28gdGhhdCBpdCB3b3VsZCBub3Qgc2hvdy4iLCAiKipUaGVpciBtb3RoZXIuKiogQWRkYSBiZWxpZXZlcyB0aGUgZmVlcyBhcmUgYmlnZ2VyIHRoYW4gdGhleSBhcmUuIFNoZSBjb3VudHMgdGhlIHNoaXJ0cyB0aGF0IG5lZWQgbWVuZGluZywgYW5kIGhhcyBiZWd1biB0byBzdXNwZWN0LiBIZXIgaWxsbmVzcyBpcyB5b3VycyB0byBuYW1lOiBzb21ldGhpbmcgYSBnb29kIGhlYWxlciBjb3VsZCB0cmVhdCwgaWYgYSBnb29kIGhlYWxlciB3ZXJlIGEgdGhpbmcgdGhlIGZhbWlseSBjb3VsZCBwYXkgZm9yLiIsICIqKklkZW0uKiogSGUgc2VlcyBpbiBoZXIgdGhlIGxpdHRsZSBzaXN0ZXIgaGUgbmV2ZXIgaGFkLiBIZSB3b3JrZWQgb3V0IHRoZSBoYWxmIGx1bmNoIGJlZm9yZSBoZSB3b3JrZWQgb3V0IHRoZSBjYXAsIGFuZCBhYm91dCBuZWl0aGVyIGhhcyBoZSBzYWlkIG1vcmUgdGhhbiBoZSBoYWQgdG8uIEZvciBEaWRpIGhlIGlzIHByb29mIHRoYXQgYSBwZXJzb24gY2FuIGJlIHN0cm9uZyBhbmQgc3RpbGwgYmUgZ2VudGxlLCBhbmQgd2hlbiBzaGUgdGhpbmtzIG5vYm9keSBpcyBsb29raW5nIHNoZSBwcmFjdGlzZXMgc3RhbmRpbmcgdGhlIHdheSBoZSBzdGFuZHMuIFNoZSBoYXMgYmVlbiB0aGUgb25lIGhvbGRpbmcgZXZlcnlib2R5IHVwIGZvciBzbyBsb25nIHRoYXQgc2hlIGRvZXMgbm90IGtub3cgd2hhdCB0byBkbyB3aXRoIHNvbWVvbmUgd2hvIGNoZWNrcyB3aGV0aGVyIHNoZSBoYXMgZWF0ZW4uIFRoZXkgYXJlIGZhbWlseSB0byBlYWNoIG90aGVyLCBhbmQgdGhhdCBpcyBhbGwgaXQgaXMuIiwgIioqVGhlIG1lc3NhZ2UuKiogTWVuIHdobyBjYW5ub3QgZ2V0IG5lYXIgTWFyaXQgc29tZXRpbWVzIGdpdmUgdGhlIGd1aWRlIGluIHRoZSBjYXAgYSBjb2luIHRvIGNhcnJ5IGhlciBhIG5vdGUuIERpZGkgdGFrZXMgdGhlIGNvaW4sIHJlYWRzIHRoZSBub3RlLCBhbmQgZGVsaXZlcnMgaXQgdG8gdGhlIHNlbmRlclx1MjAxOXMgd2lmZSwgaGlzIG1vdGhlciBvciBoaXMgZW1wbG95ZXIuIFNvIGZhciBub2JvZHkgaGFzIHdvcmtlZCBvdXQgaG93LiIsICIqKldheXMgaW4uKiogU29tZWJvZHkgaGFzIGZvbGxvd2VkIE1hcml0IGhvbWUgdHdpY2UgdGhpcyB3ZWVrLCBhbmQgRGlkaSBuZWVkcyBwZW9wbGUgYmlnZ2VyIHRoYW4gc2hlIGlzLiBBIGNvdW50aW5nLXJvb20gaXMgbG9zaW5nIG1vbmV5IGFuZCB0aGUgb25seSBwZXJzb24gd2hvIGNhbiBwcm92ZSBpdCBpcyB0aGUgb25lIHRoZXkgZGlzbWlzc2VkLiBPciBEaWRpIGZhaWxzIHRvIHR1cm4gdXAgZm9yIGEgam9iIGFscmVhZHkgcGFpZCwgd2hpY2ggaGFzIG5ldmVyIGhhcHBlbmVkIGJlZm9yZS4iLCAiKipJZiBzb21lYm9keSBmaW5kcyBvdXQuKiogU2hlIHdpbGwgbm90IGRlbnkgaXQuIFNoZSB3aWxsIGFzayB3aG8gZWxzZSBrbm93cy4gV2hvZXZlciBnb2VzIG9uIGNhbGxpbmcgaGVyIERpZGkgYW5kIHBheWluZyB0aGUgc2FtZSBmZWUgaGFzIGEgZnJpZW5kIGZvciBsaWZlLiIsICIqKldoYXQgc2hlIHdhbnRzLioqIEEgc2Vhc29uIGluIHdoaWNoIG5vYm9keSBhdCBob21lIGhhcyB0byBwcmV0ZW5kIHRoZXkgYWxyZWFkeSBhdGUsIGFuZCBvbmUgaG9uZXN0IGVtcGxveWVyIGZvciBNYXJpdC4gQWZ0ZXIgdGhhdCwgYSBzaWduIHdpdGggaGVyIG5hbWUgb24gaXQgb3ZlciBhIGRvb3IsIHdpdGggb3RoZXIgZ3VpZGVzIHdvcmtpbmcgZm9yIGhlciBhbmQgaGVyIHNpc3RlciBrZWVwaW5nIHRoZSBib29rcy4iLCAiKipBdCB0aGUgdGFibGUuKiogU2hlIGlzIGEgY2xldmVyIGtpZCBkb2luZyBhbiBhZHVsdFx1MjAxOXMgam9iLCBhbmQgZXZlcnlvbmUgYXJvdW5kIGhlciBpcyByZXNwb25zaWJsZSBmb3IgZ2V0dGluZyBoZXIgaG9tZS4gUGxheSBoZXIgYXMgYSBmcmllbmQsIGEgbGl0dGxlIHNpc3RlciBvciBhbiBhcHByZW50aWNlLCBuZXZlciBhcyBhIHJvbWFuY2UuIl19"
+   }
+  ]
+ },
+ {
+  "id": "marit",
+  "title": "Marit",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The best bookkeeper nobody will keep",
+  "summary": "Didi’s older sister, nineteen, counted among the most beautiful women of Goldwind’s harbor and far better at figures than the people who say so. Marit has lost three places since spring to men who would not leave her alone. She sews, takes work by the day, and goes on looking for one employer who will only want the books done.",
+  "facts": [
+   [
+    "Occupation",
+    "Bookkeeper without a post; sewing and day work"
+   ],
+   [
+    "Lives in",
+    "Goldwind, near the harbor"
+   ],
+   [
+    "Age",
+    "Nineteen"
+   ],
+   [
+    "Known for",
+    "Her beauty, to her regret"
+   ],
+   [
+    "Ought to be known for",
+    "Her ledgers"
+   ],
+   [
+    "Appearance",
+    "Dark hair pinned up with a pencil, a plain grey dress mended at the cuffs, ink on one finger"
+   ],
+   [
+    "Family",
+    "Adda, mother; Didi, Tob and Emmet, the younger ones"
+   ]
+  ],
+  "related": [
+   "didi",
+   "goldwind",
+   "lower-harbor",
+   "nell-brackwater",
+   "jobs-and-wages"
+  ],
+  "epigraph": {
+   "quote": "You have told me about my eyes. Now tell me about the job.",
+   "by": "Marit, at an interview"
+  },
+  "source": "Kafeii · character canon",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "expanded"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "sections": [
+   {
+    "title": "The most beautiful woman in the harbor",
+    "paragraphs": [
+     "Marit would trade it for a month’s wages.",
+     "There is a skiff in the Lower Harbor with her name painted on the bow. The owner has never spoken to her. He tells people he named it after the prettiest thing in port, and he waves when she goes by. She has read the chalk marks on the mooring post beside it, and he is being charged twice for the same berth. She would have told him, if he had ever asked her anything.",
+     "That is how it goes. Everybody on the waterfront can describe her. Almost nobody can say what she is good at. She pins her hair up with a pencil because she uses the pencil. She wears the same grey dress, buttoned to the neck, and found out long ago that the dress makes no difference."
+    ]
+   },
+   {
+    "title": "Nine days",
+    "paragraphs": [
+     "On her first morning at the counting-room, Marit asked why an office that closed at four was buying candles for midnight.",
+     "Nobody knew. Nobody had wondered. She took off her gloves, sharpened the pencil and started at the first page of a set of books that had been wrong for six years. By the fourth day she had found the candles, a cart that had been repaired eleven times without ever being bought, and a clerk’s honest mistake, which she corrected without telling anyone whose it was. On the ninth day the columns agreed, top and bottom.",
+     "On the tenth she was let go. One of the partners had taken to standing behind her chair. She had asked him to stop, first quietly and then in front of witnesses, and it was decided that she was disrupting the office.",
+     "She put the pencil back in her hair, and asked to be paid for the nine days. She was paid for eight. She noticed."
+    ]
+   },
+   {
+    "title": "Three ways to say no",
+    "paragraphs": [
+     "Marit has a polite no, a plain no, and a no that carries to the far side of a street. Most days she needs all three before noon.",
+     "She has learned which corners to cross early and which shopkeepers will let her stand inside for a moment without asking why. The fishwives make room for her among the baskets and talk loudly about nothing until whoever it was has gone. Once Nell Brackwater walked behind her the whole length of a quay with a crate on one shoulder, saying nothing at all. It was the quietest walk home Marit had all year."
+    ]
+   },
+   {
+    "title": "The coin in the jar",
+    "paragraphs": [
+     "The work she can get is by the day: hems, sails, a week of somebody else’s inventory. She does it at the window, next to her mother’s chair, where the light is best and the needle can be seen by two pairs of eyes.",
+     "In the evening she teaches the little ones to add. Tob does it with cargoes. Emmet does it with loaves, and always arrives at one more than there are.",
+     "What is left at the end of the week goes into the jar on the shelf. She waits until the room is empty to put it in. It is never as much as Didi’s, and she knows by how much."
+    ]
+   },
+   {
+    "title": "Personality",
+    "paragraphs": [
+     "She is courteous, exact, and funnier than people expect, because few of them stay on a subject long enough to find out. She does not trust compliments. She trusts receipts. Tell her that a sum she did was clever and she will look away and straighten something that was already straight."
+    ],
+    "list": [
+     "**Voice:** low and even. The angrier she is, the better her grammar.",
+     "**Habit:** adds things up. Steps, windows, exits.",
+     "**Never:** lowers her eyes first, or leaves a column unfinished.",
+     "**Wins her trust:** talking to her about the work, and walking on the street side without announcing it.",
+     "**Loses it:** a favor with a price that is mentioned later.",
+     "**Proud of:** Didi, and says so to everyone except Didi.",
+     "**Remembers:** every figure she has ever been told, and who told it."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Prettiest girl in the port, and cold as a fish. I said good morning to her eleven times.” “Twelve,” said Marit, going past. (overheard on the Lower Harbor)",
+     "“She did my inventory in two days and told me which of my suppliers was a thief. I offered her the post. My wife offered her the post. She asked who else had a key to the shop. I had never thought about that question before.” (a cooper of Goldwind)",
+     "“There’s a house on that street where the lamp is always the last one out. I thought somebody was sick. Somebody is. But that’s not who’s awake.” (a night watchman)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlNoZSBoZWFycyBpdC4qKiBTb21lIG5pZ2h0cyBEaWRpIGdvZXMgZG93biB0byB0aGUgeWFyZCB0byBjcnkgd2hlcmUgbm9ib2R5IHdpbGwgc2VlLiBNYXJpdCBoYXMgYmVlbiBhd2FrZSBldmVyeSB0aW1lLiBTaGUgd2VudCBkb3duIG9uY2UsIGFzIGZhciBhcyB0aGUgdHVybiBvZiB0aGUgc3RhaXJzLCBhbmQgc2F3IGhvdyBxdWlja2x5IHRoZSBzbGVldmUgd2VudCBhY3Jvc3MgdGhlIGZhY2UsIGFuZCBzaW5jZSB0aGVuIHNoZSBzdGF5cyB3aGVyZSBzaGUgaXMuIEluIHRoZSBtb3JuaW5nIHNoZSB0cmVhZHMgaGFyZCBvbiB0aGUgbm9pc3kgc3RlcCBiZWZvcmUgc2hlIGNvbWVzIGludG8gdGhlIGtpdGNoZW4sIHNvIHRoYXQgdGhlcmUgaXMgdGltZSB0byBwdXQgb24gYSBjaGVlcmZ1bCBmYWNlLiIsICIqKlRoZSBjYXAuKiogU2hlIGtub3dzIHdoYXQgaXQgaXMgZm9yLiBTaGUgc2V3ZWQgaGVyIG93biByaWJib24gaW50byB0aGUgbGluaW5nLiBTaGUgaGFzIG5ldmVyIGZvcmdpdmVuIGhlcnNlbGYgZm9yIGJlaW5nIHRoZSByZWFzb24gZm9yIGl0LCBhbHRob3VnaCBzaGUgd2FzIG5vdCB0aGUgcmVhc29uOyB0aGUgbWVuIHdlcmUuIiwgIioqVGhlIHBhcnRuZXIgYW5kIHRoZSBjYW5kbGVzLioqIFRoZSBtaWRuaWdodCBjYW5kbGVzLCB0aGUgY2FydCB0aGF0IG5ldmVyIGV4aXN0ZWQgYW5kIHRoZSBwYXJ0bmVyIHdobyB3b3VsZCBub3QgbGVhdmUgaGVyIGFsb25lIGFsbCBiZWxvbmcgdG8gdGhlIHNhbWUgbWFuLiBIZSBoYXMgYmVlbiByb2JiaW5nIHRoZSBmaXJtIGZvciBzaXggeWVhcnMuIEhlIHdhbnRlZCBoZXIgb3V0IG9mIHRoZSBvZmZpY2UgYXMgbXVjaCBhcyBoZSB3YW50ZWQgYW55dGhpbmcgZWxzZSwgYW5kIGhlIGdvdCByaWQgb2YgaGVyIGluIHRoZSB3YXkgbm9ib2R5IHdvdWxkIHF1ZXN0aW9uLiBNYXJpdCB3b3JrZWQgaXQgb3V0IG9uIHRoZSB3YWxrIGhvbWUuIFNoZSByZW1lbWJlcnMgZXZlcnkgZmlndXJlLiBOb2JvZHkgaGFzIGFza2VkIGhlci4iLCAiKipUaGUgbGV0dGVyIGluIHRoZSBmbG91ciB0aW4uKiogQSBzaGlwb3duZXIgaGFzIG9mZmVyZWQgdG8gcGF5IHRoZSBmYW1pbHlcdTIwMTlzIHJlbnQgZm9yIGEgeWVhci4gSGUgaGFzIG5vdCBzYWlkIGluIHJldHVybiBmb3Igd2hhdCwgYW5kIHNoZSBoYXMgbm90IG1pc3VuZGVyc3Rvb2QuIFNoZSBoYXMgbm90IGFuc3dlcmVkLiBPbiB0aGUgbmlnaHRzIHdoZW4gc2hlIGhlYXJzIHRoZSB5YXJkIGRvb3IsIHNoZSB0YWtlcyB0aGUgbGV0dGVyIG91dCBhbmQgcmVhZHMgaXQgYWdhaW4uIElmIERpZGkgZm91bmQgaXQsIHNoZSB3b3VsZCBidXJuIGl0IGFuZCB3b3JrIHR3aWNlIGFzIGhhcmQsIGFuZCB0aGF0IGlzIHdoeSBNYXJpdCBoaWRlcyBpdC4iLCAiKipUaGUgbWFuIG9uIHRoZSBjb3JuZXIuKiogU29tZWJvZHkgaGFzIGZvbGxvd2VkIGhlciBob21lIHR3aWNlIHRoaXMgd2Vlay4gSGUgbWF5IHdvcmsgZm9yIHRoZSBzaGlwb3duZXIsIG9yIGZvciB0aGUgcGFydG5lciwgd2hvIGhhcyBiZWd1biB0byB3b25kZXIgaG93IG11Y2ggc2hlIHJlbWVtYmVycy4gWW91IGRlY2lkZS4iLCAiKipXaGF0IHNoZSB3YW50cy4qKiBUbyBnaXZlIERpZGkgb25lIHdob2xlIHllYXIgd2l0aG91dCBoYXZpbmcgdG8gZWFybiBhbnl0aGluZy4gRm9yIGhlcnNlbGYsIGFuIG9mZmljZSB3aXRoIGhlciBvd24gbmFtZSBvbiB0aGUgZG9vciBhbmQgdGhlIG9ubHkga2V5IHRvIGl0LiIsICIqKldoYXQgd291bGQgY2hhbmdlIGV2ZXJ5dGhpbmcuKiogVGhyZWUgaG9uZXN0IHdpdG5lc3NlcyBhbmQgb25lIGhvdXIgd2l0aCB0aGUgZmlybVx1MjAxOXMgYm9va3MuIFRoZSByZXdhcmQgZm9yIHJlY292ZXJpbmcgc2l4IHllYXJzIG9mIHN0b2xlbiBtb25leSB3b3VsZCBrZWVwIHRoZSBob3VzZSBmb3IgYSBsb25nIHRpbWUuIFNoZSBuZWVkcyBwZW9wbGUgd2hvIHdpbGwgc3RhbmQgbmV4dCB0byBoZXIgd2hpbGUgc2hlIGRvZXMgdGhlIHN1bSwgbm90IHBlb3BsZSB3aG8gd2lsbCBkbyBpdCBmb3IgaGVyLiIsICIqKkF0IHRoZSB0YWJsZS4qKiBXaGF0IGhhcHBlbnMgdG8gTWFyaXQgaXMgYW4gaW5qdXN0aWNlLCBub3QgYSBmbGlydGF0aW9uLCBhbmQgbmV2ZXIgaGVyIGZhdWx0LiBTaG93IGl0IHRocm91Z2ggaXRzIGNvc3Q6IGEgcG9zdCwgYSBsb25nZXIgd2F5IGhvbWUsIGEgY29pbiBsZXNzIGluIHRoZSBqYXIuIExldCBoZXIgc29sdmUgaGFsZiBvZiBldmVyeSBwcm9ibGVtIHNoZSBpcyBwYXJ0IG9mLiJdfQ=="
    }
   ]
  },

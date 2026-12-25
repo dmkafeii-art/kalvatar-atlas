@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-25, Flare: Marit
+
+- New bilingual folk entry `marit`, Didi's older sister, at Kafeii's request, with a Game Master's secrets wall. `didi` gains a paragraph on taking whatever work the day brings, a link to her, and one line behind the wall.
+- From Kafeii: her age, her beauty, the jobs lost to harassment, the coin she adds now and then, and what is new behind the wall about the two of them. Written by Flare, awaiting Kafeii's yes or no: her look, the nine days, the skiff, the walk with Nell Brackwater, the rumors, the epigraph and the rest behind the wall.
+- **Nova:** no portrait yet. Brief: medium shot, eye level, 2:3. A woman of nineteen at a window, mending in her lap, looking up from a column of figures as if interrupted. Dark hair pinned with a pencil, plain grey dress buttoned to the neck with mended cuffs, ink on one finger. Morning light. Dignified, never a pin-up. No lettering.
+- Versions: `entries.json` v181, `pack2` 185 / v193, `app.js` v325, expedition data v40 / js v42.
+
 ## 2026-12-24, Flare: Didi's family
 
 - From Kafeii: a mother too ill to work, a nineteen-year-old sister counted among the most beautiful women of the harbor who loses jobs to harassment, two little brothers, and Didi holding the house up. New section Five at the table in `didi`, one rumor, one fact, and more behind the wall, EN and ES.
