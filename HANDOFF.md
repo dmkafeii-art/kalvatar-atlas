@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-25, Flare: birth patrons, short and symbolic
+
+- Kafeii's correction: the animals had too much of the stage. They are now only the patron of a birth. **A birthday is written `Liora · Dove · 18th` / `Liora · Paloma · 18`:** god of the month, animal, day. If that day is another god's feast, it is added: `Eliol · Cicada · 30th · Skaia rising` / `Eliol · Cigarra · 30 · ascendente Skaia`. This replaces every earlier format in this file.
+- The animal goes by the day: first from 1 to 12, second from 13 to 24, third from 25 to 36. Rising gods come from the fixed feasts in `calendar.json` and the holy days of the dragon gods. Both tables are in `birth-signs`.
+- Removed: the tales on the pages of the gods, the omens, the shared animals and the faces. `beasts-of-the-gods` is a plain list, and the gods' pages carry only the names.
+- **Nova:** no animals beside the gods in art or in the RPG unless Kafeii asks for one.
+- Versions: `entries.json` v184, `pack2` 188 / v196, `app.js` v328, expedition data v43 / js v45.
+
 ## 2026-12-25, Flare: a god has more than one animal
 
 - Kafeii's rule: a god may keep several animals, each for a different face. `beasts-of-the-gods` now gives every god but Chaos at least two, with what each stands for, and the fact on their pages is `Animals` / `Animales`. The additional animals and their faces are Flare's, open to his corrections.

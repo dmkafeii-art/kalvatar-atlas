@@ -30,7 +30,7 @@ Roles are specialisations, not limits. Priority when in doubt: Kafeii's instruct
 
 - **Never force-push `main`.** Small commits, clear messages.
 - **The Atlas is the canonical source.** Never overwrite current entries with older sources. Do not invent coordinates, borders, relationships, dates or story. See `CANON.md`.
-- **People have birthdays:** every new entry about a person carries a `Birthday` / `Cumpleaños` fact with its sign, as set out in the `birth-signs` entry.
+- **People have birthdays:** every new entry about a person carries a `Birthday` / `Cumpleaños` fact written as `Liora · Dove · 18th` / `Liora · Paloma · 18`, plus the rising god if the day is another god's (tables in the `birth-signs` entry).
 - **English and Spanish move together:** every change to `entries.json` has its twin in `entries_es.json` (same ids, same number of sections). The same goes for `glossary`, `rumors`, `timeline`, `tours` and `calendar`.
 - **Approved illustrations are not regenerated or replaced** without Kafeii's approval. Image conventions are in `ASSETS.md`. Before generating, editing, reviewing or publishing artwork, follow [`skills/kalvatar-cinematic-art/SKILL.md`](skills/kalvatar-cinematic-art/SKILL.md): canon first, semi-realistic cinematic art, two visual QA passes, and verified responsive framing.
 - **Bump the `?v=` query** on any CSS, JS or JSON file you change, so phones don't keep the old copy.
