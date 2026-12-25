@@ -40,7 +40,7 @@ clock+=60000;
 const b1=body(first),r1=await O.post(route,b1);assert.equal(r1.status,200);assert.equal(r1.body.model,first.model);assert.ok(r1.body.checks.expectedInterlude&&r1.body.interlude&&r1.body.costMicro>0);
 assert.equal((await O.post(route,b1)).body.error,'lab_duplicate');assert.equal(requests.length,1);
 const r2=await O.post(route,body(second));assert.equal(r2.status,200);assert.equal(r2.body.model,second.model);assert.ok(r2.body.costMicro>r1.body.costMicro);
-assert.equal(requests.length,2);assert.deepEqual(requests.map(x=>x.model),[first.model,second.model]);assert.equal(requests[0].messages[0].content,requests[1].messages[0].content);assert.equal(requests[0].messages[1].content,requests[1].messages[1].content);
+assert.equal(requests.length,2);assert.deepEqual(requests.map(x=>x.model),[first.model,second.model]);assert.deepEqual(requests[0].messages[0].content,requests[1].messages[0].content);assert.deepEqual(requests[0].messages[1].content,requests[1].messages[1].content);
 refusal=true;const r3=await O.post(route,body(first));assert.equal(r3.body.code,'narrator_boundary');assert.equal(requests.length,3);assert.equal(r3.body.narration,undefined);
 await O.post(route,body(second));assert.equal((await O.post(route,body(first))).body.error,'rate_limited');assert.equal(requests.length,4);
 assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM solo_saves').get().n,0);assert.equal(db.sql.prepare('SELECT COUNT(*) AS n FROM solo_turns').get().n,0);

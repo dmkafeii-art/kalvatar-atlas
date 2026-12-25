@@ -23,6 +23,17 @@ export function costMicro(pricing, usage) {
   return Math.ceil((uncached - written) * pricing.inputPerMTok + written * writePrice + read * (pricing.cachedInputPerMTok ?? pricing.inputPerMTok) + usage.outputTokens * pricing.outputPerMTok);
 }
 
+// The text in parts, each reusable one marked at its end. A prefix under the provider's 1,024-token minimum is not
+// worth a mark (five characters to a token is a cautious count for our rules and Spanish prose).
+const MIN_CACHED = 1024 * 5;
+function keep(text, ends, before = 0) {
+  const marks = ends.filter(n => n > 0 && before + n >= MIN_CACHED), parts = [];
+  let at = 0;
+  for (const n of marks) { parts.push({ type: 'text', text: text.slice(at, n), prompt_cache_breakpoint: { mode: 'explicit' } }); at = n; }
+  if (at < text.length) parts.push({ type: 'text', text: text.slice(at) });
+  return marks.length ? parts : text;
+}
+
 const FORMATS = {
   anthropic: {
     endpoint: 'https://api.anthropic.com/v1/messages',
@@ -47,11 +58,12 @@ const FORMATS = {
   openai: {
     endpoint: 'https://api.openai.com/v1/chat/completions',
     headers: key => ({ authorization: `Bearer ${key}`, 'content-type': 'application/json' }),
-    // Providers that cache prompt prefixes automatically reuse the identical system and scene messages.
+    // `p.cache`: say what to keep (the rules, the town) instead of paying to store a tail that never comes back.
     toRequest: (model, p) => ({
       model, max_completion_tokens: p.maxOutputTokens, response_format: { type: 'json_object' },
       ...(p.reasoningEffort ? { reasoning_effort: p.reasoningEffort, service_tier: 'default', store: false } : {}),
-      messages: [{ role: 'system', content: p.system }, { role: 'user', content: p.scene }, { role: 'user', content: p.turn }],
+      ...(p.cache ? { prompt_cache_options: { mode: 'explicit' } } : {}),
+      messages: [{ role: 'system', content: p.cache ? keep(p.system, [p.system.length]) : p.system }, { role: 'user', content: p.cache ? keep(p.scene, p.reusable || [], p.system.length) : p.scene }, { role: 'user', content: p.turn }],
     }),
     fromResponse: body => ({
       text: body?.choices?.[0]?.message?.content || '',
@@ -142,9 +154,11 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
   if(isReasoningPilot(format,model)&&!(pricing.cacheWriteInputPerMTok>=pricing.inputPerMTok))throw new NarratorError('narrator_misconfigured','Missing GPT-6 cache-write rate');
   if(!Number.isInteger(maxAttempts)||maxAttempts<1||maxAttempts>ATTEMPTS_PER_CALL)throw new NarratorError('narrator_misconfigured','Invalid attempt limit');
   const plan = { ...(isReasoningPilot(format,model)?ASTRA_POLICY:{}), attempts:maxAttempts };
+  // GPT-6 takes the marks. Should the provider refuse them, the same turn goes out once more in the plain form.
+  let cacheControls = format === 'openai' && Boolean(plan.reasoningEffort);
   async function call(kind, ctx) {
     const base=buildPrompt(kind, ctx);
-    const prompt = plan.reasoningEffort ? {...base,reasoningEffort:plan.reasoningEffort,maxOutputTokens:plan.maxOutputTokens[kind]} : base;
+    let prompt = plan.reasoningEffort ? {...base,cache:cacheControls,reasoningEffort:plan.reasoningEffort,maxOutputTokens:plan.maxOutputTokens[kind]} : base;
     const usages = [];
     let repair='json',hint='';
     // No usage returned after an ambiguous remote failure: reserve conservatively rather than report zero.
@@ -167,6 +181,10 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
       // in the client instead of burning the save lease or making an unbounded
       // number of paid requests. A short retry shares the existing attempt cap.
       const rejection=await providerRejection(res);
+      if(rejection&&res.status===400&&prompt.cache&&/cache|(unknown|unsupported|unrecognized|invalid)[^.]*(parameter|argument|content|type|value)/i.test(JSON.stringify([rejection.detail?.code,rejection.detail?.message]))&&!/policy|safety|moderation/i.test(JSON.stringify([rejection.detail?.code,rejection.detail?.message]))){
+        console.error('solo cache marks refused',JSON.stringify(rejection.detail));
+        cacheControls=false;prompt={...prompt,cache:false};attempt--;continue;
+      }
       if(rejection){
         if(rejection.code==='narrator_rate_limited'&&rejection.shortRetry!=null&&attempt<maxAttempts){
           repair='transport';await sleep(rejection.shortRetry*1000);continue;
@@ -207,7 +225,7 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
 
   // One tiny request, on the same address and key as a turn, never repeated. It says whether this model answers now.
   async function probe() {
-    const started = Date.now(), p = { system: 'Reply with the JSON object {"ok":true}.', scene: 'Connection check.', turn: 'JSON only.', maxOutputTokens: 64, ...(plan.reasoningEffort ? { reasoningEffort: plan.reasoningEffort } : {}) };
+    const started = Date.now(), p = { system: 'Reply with the JSON object {"ok":true}.', scene: 'Connection check.', turn: 'JSON only.', maxOutputTokens: 64, ...(plan.reasoningEffort ? { reasoningEffort: plan.reasoningEffort, cache: cacheControls } : {}) };
     let res;
     try { res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) }); }
     catch { return { model, ok: false, code: 'narrator_unreachable', provider: null, costMicro: 0, latencyMs: Date.now() - started }; }
