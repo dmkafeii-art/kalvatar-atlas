@@ -62,7 +62,7 @@ for (const [text, item, qty] of [
   ['(sin más charla, por favor) Compro la ropa', clothes, 1], ['(I do not want to talk about collars) I buy the clothes', clothes, 1], ['Compro la ropa por 2 Mareas', clothes, 1], ['Compro 2 panes', bread, 2],
 ]) {
   const s = start('en'), r = await play(s, text);
-  ok(s.purse.bits - r.state.purse.bits === item.price * qty && (r.state.inventory.find(i => i.itemId === item.id)?.qty || 0) === qty, 'bought at the listed price: ' + text);
+  ok(s.purse.bits - r.state.purse.bits === item.price * qty && (r.state.inventory.find(i => i.itemId === item.id)?.qty || 0) + Object.values(r.state.npcs).flatMap(n => n.belongings || []).reduce((n, b) => n + b.qty, 0) === qty, 'bought at the listed price: ' + text);
 }
 for (const text of ["(don't pay yet) I buy the clothes", '(no pagues todavía) Compro la ropa', '(espera) Compro la ropa', '(how much is it?) I buy the clothes']) {
   const s = start('en'), r = await play(s, text); ok(r.state.purse.bits === s.purse.bits, 'held back by the note: ' + text);

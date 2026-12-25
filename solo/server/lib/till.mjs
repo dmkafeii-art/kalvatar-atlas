@@ -4,8 +4,9 @@
 import { fold, coinAmounts } from './continuity.mjs';
 
 const B = '(?<![\\p{L}])', L = '(?![\\p{L}])', re = s => new RegExp(B + '(?:' + s + ')' + L, 'u');
-const PAY = re("pag(?:o|ar|arle|arte|arlos|arlas|arlo|arla|amos|uemos|a|ale|ue|ueles?)|cobr(?:a|e|ar|ame|anos|eme|enos|ale|as)|aqui (?:tiene|tienes|tienen|esta|estan|van?)|(?:le|te|les) (?:doy|entrego|damos|entregamos)|pay|paying|charge (?:me|us)|ring (?:me|us|it) up|here (?:is|are|you go)|here's");
-const BUY = re("compr(?:o|a|ar|arlos|arlas|arlo|arla|amos|emos|ale|ales)|(?:nos|me) (?:l[oa]s? )?llev(?:o|amos|ar|aremos|are)|l[oa]s? (?:llevo|llevamos|quiero|queremos)|quiero|queremos|quisiera|buy|purchase|(?:i|we)(?:'ll| will)? (?:take|want|get)|(?:i|we)'d like");
+const PAY = re("pag(?:o|ar|arle|arte|arlos|arlas|arlo|arla|amos|uemos|a|ale|ue|ueles?)|cobr(?:a|e|ar|ame|anos|eme|enos|ale|as)|aqui (?:tiene|tienes|tienen|esta|estan|van?)|pay|paying|charge (?:me|us)|ring (?:me|us|it) up|here (?:is|are|you go)|here's");
+const HANDS = re('(?:le|te|les) (?:doy|entrego|damos|entregamos)|(?:i|we) (?:give|hand)');
+const BUY = re("(?:le |les )?regal(?:o|amos|arle|arles)|compr(?:o|a|ar|arlos|arlas|arlo|arla|amos|emos|ale|ales)|(?:nos|me) (?:l[oa]s? )?llev(?:o|amos|ar|aremos|are)|l[oa]s? (?:llevo|llevamos|quiero|queremos)|quiero|queremos|quisiera|buy|purchase|(?:i|we)(?:'ll| will)? (?:take|want|get)|(?:i|we)'d like");
 const ASK = re("cuanto|cuanta|precio|que (?:cuesta|cuestan|valen?)|how much|price|what (?:do|does|would) (?:they|it|that)");
 const STOP = re("propina|tip|gratuity|devolver|devuelv\\p{L}*|vend(?:o|er|emos)|sell|refund|return");
 const NOT = re("no|nunca|tampoco|todavia no|aun no|don'?t|do not|not|never|si|cuando|manana|luego|despues|tal vez|quizas?|if|when|tomorrow|later|maybe|perhaps");
@@ -36,7 +37,7 @@ export function atTheTill(text, { note = false, heard = '', others = [] } = {}) 
   if (!t || t.length > 300 || STOP.test(t)) return null;
   const asks = ASK.test(t);
   if (!asks && (!note && /[?¿]/u.test(text) || NOT.test(/^[^\p{L}]*(?:sí|si,)/iu.test(String(text)) ? t.replace(/^si[ ,]+/u, '') : t))) return null;
-  const kind = asks ? 'ask' : PAY.test(t) ? 'pay' : BUY.test(t) ? 'buy' : null;
+  const kind = asks ? 'ask' : PAY.test(t) || HANDS.test(t) && coinAmounts(t).length ? 'pay' : BUY.test(t) ? 'buy' : null;
   if (!kind) return null;
   const past = thingIn(heard), noun = s => s && s.match(new RegExp(GARMENT, 'u'))[0].slice(0, 4);
   // "Las buenas", with boots on the counter, are good boots.

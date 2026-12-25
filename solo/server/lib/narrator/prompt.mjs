@@ -151,7 +151,7 @@ function fitLore(items, budget) {
 function packScene(ctx,budget) {
   const focus=ctx.conversation?.directedSpeaker?.id||ctx.conversation?.focus?.id;
   const ordered=[...ctx.npcs].sort((a,b)=>Number(b.id===focus)-Number(a.id===focus)||Number(!!b.companion)-Number(!!a.companion)).slice(0,8);
-  const people=ordered.map(n=>({id:n.id,name:n.name,role:n.role,companion:n.companion,...(n.reaction&&(n.id===focus||n.reaction.firstSight)?{reaction:n.reaction}:{}),...(n.service?{service:n.service}:{}),identity:n.identity,relationship:n.relationship,...(n.bond?{bond:n.bond}:{}),memory:[]}));
+  const people=ordered.map(n=>({id:n.id,name:n.name,role:n.role,companion:n.companion,...(n.reaction&&(n.id===focus||n.reaction.firstSight)?{reaction:n.reaction}:{}),...(n.service?{service:n.service}:{}),identity:n.identity,relationship:n.relationship,...(n.bond?{bond:n.bond}:{}),...(n.has?.length?{has:n.has}:{}),memory:[]}));
   const payload={language:ctx.language,localScene:ctx.localScene,place:ctx.place,companions:ctx.companions||[],npcs:people,...(people.some(n=>n.service)?{serviceRule:'service = work already agreed with the player. They do it and travel along; never hire, charge or introduce them again.'}:{}),strangers:ctx.strangers.slice(0,6),...(ctx.nameCandidates?.length?{nameCandidates:ctx.nameCandidates,nameRule:'If a genuinely new person is introduced, use one candidate exactly and return newNpc:{id,role}; role: local, worker, merchant, sailor, traveler, innkeeper, artisan, guard. Use that id for speech. Otherwise omit newNpc. Never reuse Atlas names or invent names; existing people keep their identities. Anonymous background people are fine.'}:{})};
   const json=()=>JSON.stringify(payload);
   const target=Math.floor(budget*.7),hard=budget-24;

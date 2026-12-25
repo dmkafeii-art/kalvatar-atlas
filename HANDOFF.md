@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: things for other people (`flare/solo-gifts`)
+
+- Kafeii wanted one pair of boots, with the other two for Nell and Didi. Everything bought went to the player's pack, and giving understood only one thing to one person ("le doy la daga a Nell").
+- New `solo/server/lib/gifts.mjs`. Buying: "uno para Nell, uno para Didi y uno para mí", "botas para los tres", "le compro unas botas a Nell". The offer remembers who it is for (`purchaseOffer.for`) until it is paid, by words or by the button. Food stays with the player.
+- Giving: "le doy un par a Nell y otro a Didi", "reparto las botas", also as a note or a suggestion. No model call. "Le doy un par de botas a Nell" had started to read as a purchase in a shop with #239; fixed.
+- People keep what they are given: optional `npc.belongings` (up to 12), shown on their card and sent to the DM as `has` (last four).
+- Client v89. No migration, model or canon change; both fields are optional and old saves validate. `server-gifts-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: paying at the counter (`flare/solo-pairs`)
 
 - Owner screenshot: "los tres pares cuestan 300 bits… la compra aún no se ha procesado", and nothing written after it ever charged. The shop only understood list-like orders in the first person ("compro 3 pares de botas buenas") and a bare "pago" after its own quote.

@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (25 Dec):** paying at the counter in ordinary words. Branch `flare/solo-pairs`.
+- **In review — Flare (25 Dec):** things bought or given belong to the person they are for. Branch `flare/solo-gifts`.
+
+- **Merged — Flare (25 Dec, #239):** paying at the counter in ordinary words. Branch `flare/solo-pairs`.
 
 - **Merged — Flare (25 Dec, #236):** gentler clock, and suggestions that state an act are played. Branch `flare/solo-pace`.
 

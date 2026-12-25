@@ -788,6 +788,7 @@ function relationshipCard(n,locked,compact=false){
   if(b.lastDay)card.append(el('p',days===0?tr('Último contacto: hoy','Last contact: today'):tr('Último contacto: hace ','Last contact: ')+days+tr(' días',' days ago'),'muted relationship-meta'));
  }
  if(!compact&&n.bond&&n.keepsakes?.length){const own=el('div',null,'relationship-keepsakes');own.append(el('strong',tr('Solo de ustedes','Only yours')));for(const k of n.keepsakes.slice().reverse()){const row=el('p',k.text);row.append(el('small',tr('Día ','Day ')+k.day,'muted'));own.append(row)}card.append(own)}
+ if(n.belongings?.length)card.append(el('p',tr('Tiene: ','Has: ')+n.belongings.map(b=>(b.qty>1?b.qty+' × ':'')+loc(b.name)).join(', '),'relationship-meta'));
  const history=el('details',null,'relationship-history');history.append(el('summary',tr('Recuerdos e historia','Memories & history')));
  if(b.events?.length){const list=el('ul',null,'relationship-timeline');for(const e of b.events.slice().reverse()){
   let title=loc(milestoneLabels[e.kind]||milestoneLabels.standing);

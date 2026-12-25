@@ -166,6 +166,7 @@ export function validateState(state, world) {
     // name of their own, and the agreement they made with the player (settled terms, never a pending charge).
     if(n.shopKind!=null&&(!['clothing','inn'].includes(n.shopKind)||!n.saveLocal||n.entry!=null))fail('shopkeeper');
     if(n.venueName!=null&&(!n.shopKind||!isBilingual(n.venueName,100)||!n.venueName.en||!n.venueName.es))fail('venue name');
+    if(n.belongings!=null&&(!Array.isArray(n.belongings)||!n.belongings.length||n.belongings.length>12||n.belongings.some(b=>!b||!isBilingual(b.name,120)||!isInt(b.qty,1,9999)||!isInt(b.turn,0,1e7))))fail('npc belongings');
     if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
     if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
     if(n.offDuty!=null&&(typeof n.offDuty!=='object'||!isInt(n.offDuty.until,0,LIMITS.elapsedMinutes+4320)||!isText(n.offDuty.placeId,120)||n.offDuty.stays!=null&&n.offDuty.stays!==true||n.offDuty.spot!=null&&!isText(n.offDuty.spot,240)))fail('npc off duty');
@@ -216,6 +217,7 @@ export function validateState(state, world) {
   }
   if(hist.purchaseOffer!=null){
     const q=hist.purchaseOffer;
+    if(q.for!=null&&(!Array.isArray(q.for.ids)||q.for.ids.length<1||q.for.ids.length>8||q.for.ids.some(id=>!state.npcs[id])||typeof q.for.mine!=='boolean'))fail('market quote for');
     if(q.explicitOnly!=null&&q.explicitOnly!==true||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!Array.isArray(q.items)||q.items.length<1||q.items.length>8||q.items.some(i=>!i||!world.item(i.id)||(i.good!=null&&!world.good(i.good))||!isInt(i.qty,1,20)||!isInt(i.price,1,LIMITS.bits))||(q.discount!=null&&!isInt(q.discount,0,Array.isArray(q.items)?q.items.reduce((n,i)=>n+i.qty*i.price,0)-1:0))||(q.tip!=null&&(!isInt(q.tip.bits,1,LIMITS.bits)||typeof q.tip.npc!=='string'||state.npcs[q.tip.npc]?.shopKind!=='clothing'||q.tip.npc!==hist.clothingShop)))fail('market quote');
   }
   if (hist.replies != null && (!Array.isArray(hist.replies) || hist.replies.length > 4 || hist.replies.some(r => typeof r !== 'string' || !r || r.length > 600))) fail('replies');

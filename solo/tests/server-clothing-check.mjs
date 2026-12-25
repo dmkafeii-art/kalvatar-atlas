@@ -18,6 +18,7 @@ function start(lang = 'es', bits = 5000) {
 }
 // What costs an Anchor or more is quoted first unless the player named a figure; "Lo compro" closes it.
 const buy = async (s, text) => { const r = await play(s, text); return r.state.history.purchaseOffer ? { first: r, ...(await play(r.state, 'Lo compro')) } : { first: null, ...r }; };
+const theirs = s => Object.values(s.npcs).flatMap(n => n.belongings || []); // what was bought for somebody is theirs
 const got = s => s.inventory.filter(i => i.localId?.startsWith('goods:') || i.itemId).map(i => i.qty + ' ' + (i.localId || { 'pl-6-3': 'goods:clothes-fine', 'pl-6-2': 'goods:boots-good' }[i.itemId] || i.itemId)).join(',');
 
 // ---------------------------------------------------------------- the shelf
@@ -38,7 +39,7 @@ for (const [text, id, bits] of [
 ]) for (const lang of ['es', 'en']) {
   const s = start(lang), r = await buy(s, text), named = /\b(?:por|for)\b/.test(text);
   ok(Boolean(r.first) === (bits >= 100 && !named) && (!r.first || r.first.response.delta.bits === 0 && r.first.response.choices.some(c => c.id.startsWith('buy:confirm:'))), lang + ' the price comes first: ' + text);
-  ok(s.purse.bits - r.state.purse.bits === bits && got(r.state) === '1 goods:' + id, lang + ' save: ' + text); validateState(JSON.parse(JSON.stringify(r.state)), W);
+  ok(s.purse.bits - r.state.purse.bits === bits && (got(r.state) === '1 goods:' + id || !got(r.state) && theirs(r.state).reduce((n, b) => n + b.qty, 0) === 1 && /Nell/.test(text)), lang + ' save: ' + text); validateState(JSON.parse(JSON.stringify(r.state)), W);
 }
 { const r = await buy(start(), 'Compro un vestido para Nell y un traje para mí'); ok(got(r.state) === '1 goods:dress-good,1 goods:suit-good', 'two people, two garments'); }
 { const r = await buy(start(), 'Compro 2 vestidos buenos'); ok(got(r.state) === '2 goods:dress-good' && r.response.delta.bits === -200, 'a number means a number'); }
