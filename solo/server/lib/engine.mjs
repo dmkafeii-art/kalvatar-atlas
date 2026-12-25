@@ -1799,7 +1799,8 @@ export function createEngine({ world, scenarios = [] }) {
     // A line belongs to whoever the prose says spoke it, not to whoever the label guessed.
     // Except a gesture that opens the next beat ("«…» Didi sonríe"), when the line before it had turned to another.
     const cards=[...prose.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],around=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
-    const nextBeat=q=>{const c=cards[q.index],p=cards[q.index-1];if(!c||saidBy(prose.slice(c.index+c[0].length)))return false;const before=prose.slice(p?p.index+p[0].length:0,c.index),said=knownAs(next,q.name)[0],who=turnedVoice(before,c[0],around)||said&&openingVoice(before,c[0],prose.slice(c.index+c[0].length,cards[q.index+1]?.index),said.id,around);return Boolean(who)&&!knownAs(next,q.name).some(n=>n.id===who);};
+    const named=quoteNames(prose),spokeAt=i=>{const q=named.find(x=>x.index===i),hit=q?knownAs(next,q.name):[];return hit.length===1?hit[0].id:(nv.value.speech||[]).find(x=>x.index===i)?.npc||null;};
+    const nextBeat=q=>{const c=cards[q.index],p=cards[q.index-1];if(!c||saidBy(prose.slice(c.index+c[0].length)))return false;const before=prose.slice(p?p.index+p[0].length:0,c.index),said=knownAs(next,q.name)[0],who=turnedVoice(before,c[0],around)||said&&openingVoice(before,c[0],prose.slice(c.index+c[0].length,cards[q.index+1]?.index),said.id,around,spokeAt(q.index-1));return Boolean(who)&&!knownAs(next,q.name).some(n=>n.id===who);};
     const quotes=quoteNames(prose).filter(q=>!nextBeat(q)).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
     if(quotes.length){
       const owner=new Map([...(nv.value.speech||[]).map(x=>[x.index,x.npc]),...quotes.map(q=>[q.index,q.npc])]);
@@ -4149,10 +4150,10 @@ export function createEngine({ world, scenarios = [] }) {
     if(!oocOnly&&!restoring&&nv.value.speech?.length>1){
       const text=nv.value.narration,quotes=[...text.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],people=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
       const gap=i=>text.slice(i>0?quotes[i-1].index+quotes[i-1][0].length:0,quotes[i]?.index??text.length);
-      for(let i=0;i<quotes.length-1;i++){
-        const mine=nv.value.speech.find(s=>s.index===i),after=nv.value.speech.find(s=>s.index===i+1);
-        if(!mine||mine.npc!==after?.npc||saidBy(text.slice(quotes[i].index+quotes[i][0].length)))continue;
-        const who=openingVoice(gap(i),quotes[i][0],gap(i+1),mine.npc,people);if(!who)continue;
+      for(let i=0;i<quotes.length;i++){
+        const mine=nv.value.speech.find(s=>s.index===i);
+        if(!mine||saidBy(text.slice(quotes[i].index+quotes[i][0].length)))continue;
+        const who=openingVoice(gap(i),quotes[i][0],gap(i+1),mine.npc,people,nv.value.speech.find(s=>s.index===i-1)?.npc);if(!who)continue;
         if(i===0&&nv.value.speaker===mine.npc)nv.value.speaker=who;
         mine.npc=who;
       }
