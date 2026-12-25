@@ -81,6 +81,7 @@ node solo/server/tools/eval-narrators.mjs      # mock baseline, offline
 | `server-shopping-voice-check` | purchases as people say them in either language, notes that hold one back, never above the named figure, real goods in every refusal, the DM never speaking as a program |
 | `server-clothing-check` | clothes, dresses, suits and boots by quality, prices in Anchors and halves, quotes, wearing them, smaller ports |
 | `server-transitions-check` | going down, out and in between room, hall, shop and street, typos, what moves nobody, no false veto (EN/ES) |
+| `server-young-check` | people under age, by name, notes or looks: no romance, fight or shared room, and nothing private while they are here (EN/ES) |
 | `server-upstairs-check` | going up to the paid room in many wordings, with whom, what moves nobody, a yes to the proposal, no bookkeeping in the prose (EN/ES) |
 | `server-presence-check` | leaving somebody behind, goodbyes in the story, absent voices removed, coming back when called, ordinary words that move nobody, hidden moods (EN/ES) |
 | `server-loop-check` | a private moment ends when the player moves on, cues never repeat, replies that circle back, a yes happens, the player's signals, unasked moves (EN/ES) |

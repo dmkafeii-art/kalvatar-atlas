@@ -22,10 +22,24 @@ const AGES = [
 const AGE_WORDS = /(?<!\p{L})(?:tiene|cumplio|es de|edad(?: de)?:?|age:?|aged|turned|is|she's|he's|they're)(?: just| only| apenas| solo)? (?:ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete)(?=\s*(?:years? old(?!\p{L})|años?(?! (?:de (?!edad)|mayor|menor|con|en))|[.,;)]|$))/u;
 export function readsYoung(role, notes = '') {
   const r = fold(role), n = fold(notes);
-  if (YOUNG_ROLE.test(r) || YOUNG_NOTE.test(n) || AGE_WORDS.test(n)) return true;
+  if (YOUNG_ROLE.test(r) || YOUNG_NOTE.test(n) || AGE_WORDS.test(n) || SEEMS.test(n) || SEEMS.test(r)) return true;
   if ([...r.matchAll(/(?<!\d)(\d{1,2})(?:[- ]years?| años)/gu)].some(m => Number(m[1]) < 18)) return true;
   return AGES.some(re => [...n.matchAll(re)].some(m => Number(m[1]) < 18 && !/(?:when|cuando|was|were|since|desde que|at)[^.;]{0,24}$/u.test(n.slice(0, m.index))));
 }
+
+// Somebody who looks, seems or passes for less than eighteen is treated as young, whatever is true underneath.
+const SEEMS = /(?<!\p{L})(?:parece|aparenta|aparentar|pasa por|looks?|looking|seems|passes for)(?: \p{L}+){0,5} (?:(?:de |about |like )?(1[0-7]|[1-9])(?!\d)(?! ?(?:%|personas|people|hombres|men))|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)(?!\p{L})(?! (?:menos|mas|menor|mayor|younger|older|less|more))(?=\s*(?:years?(?!\p{L})(?! (?:younger|older|less|more))|años?(?!\p{L})(?! (?:menos|mas|menor|mayor))|[.,;)|]|$))/u;
+// Kafeii's own characters who are under age, by name. No birthday, note, meeting or passing of time in a save unlocks them.
+const ALWAYS_YOUNG = new Set(['didi']);
+const namedYoung = who => (typeof who === 'string' ? [who] : [who?.en, who?.es]).some(x => fold(x).split(/[^\p{L}]+/u).some(w => ALWAYS_YOUNG.has(w)));
+// Whether this person is, or could be, under age. Never a romance, never a target, and nothing private happens near them.
+export function isYoung(state, n) {
+  if (!n) return false;
+  const c = contactOf(state, n.id);
+  return ALWAYS_YOUNG.has(n.entry) || namedYoung(n.name) || namedYoung(c?.name) || readsYoung(both(n.role), [c?.role, c?.notes, c?.lead, ...(n.memory || []).map(m => m.text)].filter(Boolean).join(' . '));
+}
+export const NEAR_YOUNG = 'Somebody young is in the scene: family company. Answer the matter at hand. Between adults, a hand or a kind look at most, no desire and no innuendo; whatever else they want waits for another moment, elsewhere. Nobody flirts with the young person, and no one describes their body.';
+export const youngHere = (state, present) => present.some(n => isYoung(state, n));
 
 const contactOf = (state, id) => (state.personalContacts || []).find(c => c.id === id);
 // Whether this person could ever be a romance in this save. Being possible is not being willing.
@@ -33,7 +47,7 @@ export function romanceLocked(state, n) {
   if (!n?.saveLocal) return true;
   const c = contactOf(state, n.id);
   if (c?.kind === 'family') return true;
-  return readsYoung(both(n.role), [c?.role, c?.notes, c?.lead, ...(n.memory || []).map(m => m.text)].filter(Boolean).join(' . '));
+  return isYoung(state, n);
 }
 export function romancePossible(state, n) {
   const p = normalizeNarrative(state.preferences);
@@ -49,7 +63,7 @@ export function bondOf(state, n) {
 
 export function setBond(state, n, stage, day) {
   const had = bondOf(state, n);
-  if (!BOND_STAGES.includes(stage) || had?.stage === stage || (stage === 'ended' && !had)) return false;
+  if (romanceLocked(state, n) || !BOND_STAGES.includes(stage) || had?.stage === stage || (stage === 'ended' && !had)) return false;
   // Forward one promise at a time: nobody is engaged before being together, or married before being asked.
   const rank = BOND_STAGES.indexOf(stage), was = had && had.stage !== 'ended' ? BOND_STAGES.indexOf(had.stage) : -1;
   if (stage !== 'ended' && (rank < was || rank >= 2 && rank !== was + 1)) return false;
@@ -60,6 +74,7 @@ export function setBond(state, n, stage, day) {
 export function privatePartner(state, present, ids) {
   const p = normalizeNarrative(state.preferences);
   if (p.romance !== 'private') return null;
+  if (youngHere(state, present)) return null;
   const id = ids.find(Boolean), n = id && present.find(x => x.id === id);
   return n && romancePossible(state, n) && bondOf(state, n)?.stage !== 'ended' ? n : null;
 }
@@ -72,7 +87,7 @@ export function recordPrivate(state, n, day) {
 // never the DM's cut. The DM's cue only says that both have agreed.
 export function intimateWith(state, present) {
   const h = state.history?.intimate, n = h && present.find(x => x.id === h.npc);
-  if (!n || h.turn < state.history.turns - 2 || h.placeId !== state.location.placeId || h.siteId !== (state.location.siteId ?? null)) return null;
+  if (!n || youngHere(state, present) || h.turn < state.history.turns - 2 || h.placeId !== state.location.placeId || h.siteId !== (state.location.siteId ?? null)) return null;
   return normalizeNarrative(state.preferences).romance === 'private' && romancePossible(state, n) && bondOf(state, n)?.stage !== 'ended' ? n : null;
 }
 // The player is getting up, getting dressed, eating, sleeping or going somewhere: the private moment is over, kindly.

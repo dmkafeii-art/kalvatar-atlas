@@ -33,7 +33,7 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { PRIVATE_MINUTES, romanceLocked, romancePossible, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
+import { PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
 import { ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
@@ -1335,7 +1335,7 @@ export function createEngine({ world, scenarios = [] }) {
       Boolean(scenarioOf(state)?.npcs?.find(x=>x.id===n.id)?.recruitable));
   // Whoever travels with the player as a friend or a partner, not for hire, goes where they sleep. Nobody has to
   // be asked at every door, and nobody is left in the corridor (owner playtest).
-  const roommate=state=>npcsHere(state).filter(n=>n.status==='companion'&&n.met&&n.saveLocal&&!n.service&&!n.shopKind&&!isOff(n))
+  const roommate=state=>npcsHere(state).filter(n=>n.status==='companion'&&n.met&&n.saveLocal&&!n.service&&!n.shopKind&&!isOff(n)&&!isYoung(state,n))
     .sort((a,b)=>Number(isCouple(bondOf(state,b)))-Number(isCouple(bondOf(state,a)))||Number(b.id===state.history.focus)-Number(a.id===state.history.focus))[0]||null;
   // Exact paid-room sleep commands. OOC and quoted dialogue remain informational.
   function roomRestIntent(text){
@@ -1381,7 +1381,7 @@ export function createEngine({ world, scenarios = [] }) {
     const alone=()=>row('return',mates.length?{en:'Return to your paid room alone',es:'Regresa a tu cuarto a solas'}:{en:'Return to your paid room (free)',es:'Regresa a tu cuarto pagado (gratis)'},{en:'You return to the same room you already paid for. No further payment is due.',es:'Regresas al mismo cuarto que ya pagaste. No hay que pagar otra vez.'},duration,move);
     // Whoever shares the room comes first among the ways up.
     if(!mates.length)alone();
-    for(const n of npcsHere(state).filter(n=>eligibleRoomGuest(state,n)||mates.includes(n))){
+    for(const n of npcsHere(state).filter(n=>(eligibleRoomGuest(state,n)||mates.includes(n))&&!isYoung(state,n))){
       if(r.invitedId===n.id||mates.includes(n))row('return:'+n.id,{en:'Go to your room with '+n.name.en,es:'Ve a tu cuarto con '+n.name.es},r.guests?.includes(n.id)?{en:n.name.en+' comes with you to the room you paid for you both.',es:n.name.es+' va contigo al cuarto que pagaste para los dos.'}:n===friend?{en:n.name.en+' goes up to the room with you.',es:n.name.es+' sube contigo al cuarto.'}:{en:n.name.en+' agreed to talk in private and accompanies you to your paid room.',es:n.name.es+' aceptó conversar en privado y te acompaña a tu cuarto pagado.'},duration,move,{npc:n.id});
       else row('invite:'+n.id,{en:'Invite '+n.name.en+' to talk in your room',es:'Invita a '+n.name.es+' a conversar en tu cuarto'},null,2,[],{npc:n.id});
     }
@@ -2853,7 +2853,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(action.type==='free'&&state.status==='active'&&!inFight(state)){
       const said=splitPlayerInput(action.text||'');
       const who=said.oocOnly?null:boldWith(state,npcsHere(state).filter(n=>n.met),action.text),soft=who?suggestive(action.text,state.language,state.history.turns):null;
-      if(soft){action={...action,text:soft};bold=who.id;state.history.focus=who.id;}
+      if(soft&&youngHere(state,npcsHere(state)))action={...action,text:modest(action.text)||(state.language==='es'?'*le tomo la mano a '+who.name.es+'; lo demás puede esperar*':'*I take '+who.name.en+' by the hand; the rest can wait*')};
+      else if(soft){action={...action,text:soft};bold=who.id;state.history.focus=who.id;}
     }
     // "You are repeating yourself", "get me out of here": a tap or a private note. Out of a room means out of the room.
     let signal=null;
@@ -3513,9 +3514,9 @@ export function createEngine({ world, scenarios = [] }) {
       sceneOver=over;
       const busy=Boolean(over||special||check||inFight(next)||fightEnd||unwilling||selected?.price!=null||selected?.dealStage||['buy','sell','work','quest','service','pay'].includes(selected?.kind)||lawStop(next));
       const refused=loved&&action.type==='free'&&saysNotNow(ctx.input.inCharacter)&&bondOf(next,loved);
-      const step=loved&&!special?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
+      const nearYoung=youngHere(next,here),step=loved&&!special&&!nearYoung?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
       if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn);
-      const heart=loved&&!special&&!refused?heartOf(next,loved,{day,going}):null;
+      const heart=loved&&!special&&!refused&&!nearYoung?heartOf(next,loved,{day,going}):null;
       // Word from a partner who is somewhere else, when the day has a quiet moment.
       const away=!loved&&!near&&!busy&&!direction&&['rest','wait','look','move','lodging'].includes(selected?.kind)?awayWord(next,here.map(n=>n.id),day):null;
       if(away){
@@ -3526,7 +3527,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // After the player has moved on, ordinary talk is ordinary talk until they reach for the other again.
       const settled=!step&&!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
-      const rule=away||settled?null:romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over,bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
+      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over,bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=rule;
       // Everybody else has a life too.
       const talker=near&&here.find(n=>n.id===near.id);
@@ -4034,7 +4035,7 @@ export function createEngine({ world, scenarios = [] }) {
   function roomRepairCandidates(state) {
     const r=privateInterior(state);
     if(state.status!=='active'||state.pendingCheck||!r?.inside||r.guestsAllowed===false||r.guestId||state.location.placeId!==r.placeId||state.location.siteId!==r.siteId)return [];
-    return Object.values(state.npcs).filter(n=>eligibleRoomGuest(state,n)&&!n.companionSeparated&&!(state.history.sceneApart||[]).includes(n.id)&&
+    return Object.values(state.npcs).filter(n=>eligibleRoomGuest(state,n)&&!(r===activeRoom(state)&&isYoung(state,n))&&!n.companionSeparated&&!(state.history.sceneApart||[]).includes(n.id)&&
       ((n.status==='present'&&n.placeId===r.placeId&&n.siteId===r.siteId)||
        (n.status==='companion'&&state.party.companions.includes(n.id))))
       .map(({id,name})=>({id,name}));
