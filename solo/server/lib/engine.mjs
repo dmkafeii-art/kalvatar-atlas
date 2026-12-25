@@ -9,6 +9,7 @@ import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { receivers, forMe, share, handsOver } from './gifts.mjs';
+import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
 import { headedTo, agreesToGo, proposedPlace, turnedVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
@@ -46,7 +47,7 @@ import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
 import { reviewNarration } from './narrator/review.mjs';
 import { splitPlayerInput, requestedNpcSpeaker } from './narrator/prompt.mjs';
-import { activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
+import { editPersonalPlace, activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
 import { investigationTrail, krystaInquiry, activeKrystaInquiry, krystaLead, krystaAppraiserAction, meetKrystaAppraiser, KRYSTA_APPRAISER_ID } from './investigation.mjs';
 import { activeObjective, objectiveCommand, applyObjectiveCommand, autoObjective, objectiveLead, objectiveEngaged, objectiveContext, recordObjective, restIdleObjective, objectiveMet } from './objectives.mjs';
 import { contactsHere, advanceContact, contactContext, contactPortrayal, restoreContacts, directContactSearch, restoreContactHere } from './contacts.mjs';
@@ -1199,7 +1200,7 @@ export function createEngine({ world, scenarios = [] }) {
       const got=npcsHere(state).flatMap(n=>n.memory.map(m=>({n,m,bits:Number(m.text.match(/^Received (\d+) Bits from the player\.$/u)?.[1]||0)}))).filter(x=>x.bits>=rent.price&&state.history.turns-x.m.turn<=40&&(namesIn(folded(raw),x.n)||ROOM.test(folded((x.n.lastExchange?.player||'')+' '+(x.n.lastExchange?.reply||''))))).at(-1);
       if(got)return {...rent,npc:got.n.id,price:0,available:true,reason:null,roomReceipt:{npc:got.n.id,turn:got.m.turn,text:got.m.text,bits:rent.price},label:{en:'Go up to the room you paid for',es:'Sube al cuarto que pagaste'},outcome:{text:{en:'You already paid '+got.n.name.en+' '+M(got.bits,'en')+'. The room is yours for 24 hours, and you go in. Nothing more is charged.',es:'Ya le pagaste '+M(got.bits,'es')+' a '+got.n.name.es+'. El cuarto es tuyo por 24 horas, y entras. No se cobra nada más.'},effects:[]}};
     }
-    if(!room&&rent&&!(state.personalPlaces||[]).length&&goesToRoom(raw)&&state.history.recent.at(-1)?.action!=='look:told-price')return clarify('You have no paid room here right now; a room lasts 24 hours from when it is paid. Another 24 hours is '+M(rent.price,'en')+'. Nothing has been charged; pay for the room and it is yours.','Ahora mismo no tienes un cuarto pagado aquí; cada cuarto dura 24 horas desde que se paga. Otras 24 horas son '+M(rent.price,'es')+'. No se ha cobrado nada; paga el cuarto y es tuyo.');
+    if(!room&&rent&&!(state.personalPlaces||[]).length&&goesToRoom(raw)&&state.history.recent.at(-1)?.action!=='look:told-price')return clarify('You have no paid room here right now; a room lasts 24 hours from when it is paid. Another 24 hours is '+M(rent.price,'en')+'. Nothing has been charged; pay for the room and it is yours. If you live here, say where: my house, or my room at somebody\'s.','Ahora mismo no tienes un cuarto pagado aquí; cada cuarto dura 24 horas desde que se paga. Otras 24 horas son '+M(rent.price,'es')+'. No se ha cobrado nada; paga el cuarto y es tuyo. Si vives aquí, di dónde: mi casa, o mi cuarto en casa de alguien.');
     const p=toldPayment(raw,{replies:heard,judge:notAnAct});
     if(!p){
       // The same coins again, right after paying.
@@ -1293,7 +1294,7 @@ export function createEngine({ world, scenarios = [] }) {
   const activeRoom = state => state.lodging && state.time.elapsedMinutes < state.lodging.expiresAt ? state.lodging : null;
   const privateScene = state => Boolean(privateInterior(state));
   const physicallyHere = state => Object.values(state.npcs).filter(n => privateScene(state)
-    ? n.id===privateInterior(state).guestId && n.met && !isOff(n) && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
+    ? [privateInterior(state).guestId,privateInterior(state).hostId].includes(n.id) && n.met && !isOff(n) && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
     : n.status === 'companion' && !isOff(n) || n.status !== 'companion' && (n.shopKind?publicKeeper(state)?.id===n.id:!publicKeeper(state)&&n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
   // The room, inn, shop or home somebody stayed in; a street or a district is not a place to find them again.
   const spotOf = state => { const inside=privateInterior(state),keeper=publicKeeper(state),id=inside?'in:'+(inside.id||'room'):keeper?'at:'+keeper.id:null; return id?[state.location.placeId,state.location.siteId||'',id].join('|').slice(0,240):null; };
@@ -1613,6 +1614,62 @@ export function createEngine({ world, scenarios = [] }) {
     if(hits.length!==1||privateScene(state)||hits[0].shopKind&&publicKeeper(state)?.id!==hits[0].id)return null;
     if(!physicallyHere(state).some(n=>n.id===hits[0].id))returnToScene(state,hits[0]);
     return hits[0].id;
+  }
+  // "Lilibeth is my teacher", "I go to my room at Lilibeth's", "voy a mi casa": the player tells their own life and the
+  // table says yes. The person and the place are saved in this save only. Nothing is paid or granted, nobody of the
+  // Atlas or of the adventure is claimed, and an innkeeper who just named a price is still an innkeeper.
+  function claimLife(state,action){
+    if(state.status!=='active'||state.pendingCheck||inFight(state))return null;
+    const parts=splitPlayerInput(action.text||''),note=action.type==='direction'||parts.oocOnly;
+    const text=action.type==='direction'?action.text:[parts.inCharacter,...parts.outOfCharacter].filter(Boolean).join('. ');
+    const ties=claimedTies(text),home=claimedHome(text);if(!ties.length&&!home)return null;
+    const turn=state.history.turns,loc=state.location,sites=placeSites(world,loc.placeId),siteId=sites.length?(sites.find(x=>x.id===loc.siteId)||sites[0]).id:null;
+    const contactOf=name=>(state.personalContacts||[]).find(c=>castNames({en:c.name,es:c.name},folded(name)));
+    const personOf=name=>{const hits=knownAs(state,name);return hits.length===1?hits[0]:null;};
+    const mine=n=>Boolean(n&&(isImprovised(state,n)||(state.personalContacts||[]).some(c=>c.id===n.id)));
+    const remember=(n,line)=>{const row=(HISTORY+line).slice(0,LIMITS.memoryText);if(!n.memory.some(m=>m.text===row)){n.memory.push({turn,text:row});if(n.memory.length>LIMITS.npcMemory)n.memory.shift();}};
+    const person=(name,tie,line)=>{
+      let n=personOf(name);
+      if(n){if(!mine(n))return null;if(tie&&isImprovised(state,n)&&!n.service)n.role={...tie};if(line)remember(n,line);return n;}
+      if(knownAs(state,name).length||contactOf(name)||canonIdentity(world,name))return null;
+      n=registerPerson(state,{name,role:tie||{en:'Someone you know',es:'Alguien que conoces'},placeId:loc.placeId,siteId,turn,limit:LIMITS.npcs});
+      if(!n)return null;
+      // Being spoken of is not being here.
+      state.history.sceneApart=[...new Set([...(state.history.sceneApart||[]),n.id])];
+      if(line)remember(n,line);return n;
+    };
+    for(const t of ties){
+      const name=t.name||home?.host||null;
+      if(name){const known=personOf(name),n=person(name,t.tie,t.line);if(n&&!known&&t.here&&!note&&!privateScene(state)){returnToScene(state,n);state.history.sceneApart=state.history.sceneApart.filter(id=>id!==n.id);state.history.focus=n.id;}}
+      else{const n=state.npcs[state.history.focus];if(n&&isImprovised(state,n)){if(!n.service)n.role={...t.tie};remember(n,t.line);}}
+    }
+    if(!home)return null;
+    // "Home" is the rented room, or a place already theirs, when there is one.
+    if(home.bare&&(activeRoom(state)||(state.personalPlaces||[]).some(p=>p.placeId===state.location.placeId)))return null;
+    let host=null,contact=null;
+    if(!home.own){
+      const tied=n=>n.memory.some(m=>m.text.startsWith(HISTORY));
+      if(!home.host){
+        const hits=Object.values(state.npcs).filter(n=>mine(n)&&(n.role?.en===home.tie?.en));
+        if(hits.length!==1)return null;host=hits[0];
+      }else{
+        contact=contactOf(home.host)||null;host=personOf(home.host);
+        if(!host&&!contact&&!home.room)return null;
+        if(host&&!mine(host))return null;
+        if(!contact&&!(host&&tied(host))&&(!home.room||toldPrice(heardLately(state),ROOM)))return null;
+        if(!host&&!contact){host=person(home.host,null,home.line);if(!host)return null;}
+      }
+      if((contact||host).placeId!==loc.placeId)return null;
+    }
+    const who=contact?.name||host?.name[state.language]||null,es=state.language==='es',name=(home.own?(es?'Mi casa':'My house'):es?'Casa de '+who:who+"'s house").slice(0,60);
+    const list=state.personalPlaces||[];
+    let place=home.own?list.find(p=>p.kind==='home'&&!p.hostId&&p.placeId===loc.placeId)||null:list.find(p=>p.placeId===loc.placeId&&(folded(p.name).includes(folded(who).split(' ')[0])));
+    if(!place){
+      try{editPersonalPlace(state,world,{name,kind:home.own?'home':'room',siteId,terms:(HISTORY+home.line).slice(0,300),guestsAllowed:true,confirmed:true});}catch{if(state.personalPlaces&&!state.personalPlaces.length)delete state.personalPlaces;return null;}
+      place=state.personalPlaces.find(p=>p.name===name);
+    }
+    if(!home.own&&place&&!place.hostId)place.hostId=contact?.id||host.id;
+    return place&&home.goes&&!note&&!place.inside?{id:place.id}:null;
   }
   // "The man" the story sent over, whom nobody has named: when the player turns to him he is somebody, with a place in
   // the scene, and answers. Only a person already told of counts, never the player's word alone.
@@ -2375,6 +2432,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(absent?{absentAddressee:{id:absent.id,name:textOf(absent.name,lang),note:'Known, but not in this scene. Nobody answers as them; someone present may say so in the story.'}}:{}),
         ...(unmet?{calledName:{name:unmet.name,note:isContactName(state,unmet.name)?'A personal contact who has not been found yet. They are not here; nobody answers as them.':'If this is a name, the player is calling that person. If the story so far puts them here, they answer for themselves; otherwise nobody answers to it. No one else answers as them.'}}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
       language: lang,
+      playerHistory: Object.values(state.npcs).filter(n=>!npcsHere(state).includes(n)&&n.memory.some(m=>m.text.startsWith(HISTORY))&&namesIn(folded((action.text||'')+' '+(state.history.lastExchange?.reply||'')),n)).slice(0,3).map(n=>({name:textOf(n.name,lang),tie:textOf(n.role,lang),said:n.memory.filter(m=>m.text.startsWith(HISTORY)).slice(-2).map(m=>m.text.slice(HISTORY.length)),here:false})),
       personalPlaces: (state.personalPlaces||[]).filter(p=>p.placeId===loc.placeId||folded(input.inCharacter).includes(folded(p.name))).map(p=>({id:p.id,name:p.name,district:textOf(world.siteOf(p.placeId,p.siteId)?.name||world.siteOf(p.placeId,p.siteId)?.label,lang),town:textOf(world.entry(p.placeId)?.title,lang),inside:p.inside,guestsAllowed:p.guestsAllowed,guest:p.guestId,invited:p.invitedId,...(p.inside||action.choiceId?.includes(p.id)||folded(input.inCharacter).includes(folded(p.name))||(state.personalPlaces||[]).filter(x=>x.placeId===loc.placeId).length===1&&p.placeId===loc.placeId?{terms:p.terms}:{})})),
       personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
       localScene: roomScene(state),
@@ -2540,6 +2598,12 @@ export function createEngine({ world, scenarios = [] }) {
         if(next.lodging)next.lodging.invitedId=null;
         home.inside=true;home.guestId=selected.npc||null;home.invitedId=null;
         if(home.guestId)placeNpc(next,home.guestId,home.placeId,home.siteId);
+        // Whoever lives there is in, unless they already travel with the player or are gone.
+        if(home.hostId&&home.hostId!==home.guestId){
+          const h=next.npcs[home.hostId],c=(next.personalContacts||[]).find(c=>c.id===home.hostId);
+          next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>id!==home.hostId);
+          if(h?.status==='present')placeNpc(next,h.id,home.placeId,home.siteId);else if(!h&&c&&c.placeId===home.placeId){try{restoreContactHere(next,world,c.id);}catch{ /* they are out */ }}
+        }
       }else if(home&&selected.personalPlaceVerb==='leave'){home.inside=false;home.guestId=null;home.invitedId=null;}
       const plan=selected?.outcome?.deal;
       if(selected?.billPaid&&selected.available){if(selected.billPaid.kind==='goods')keepGoods(next,selected.billPaid,turn,LIMITS);delete next.history.bill;}
@@ -3156,6 +3220,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(gone.length){const back=[...callsBack(action.text,gone.filter(n=>n.offDuty)),...callsBack(action.text,gone.filter(n=>!n.offDuty),{spoken:true})];bringBack(state,back);for(const n of back.filter(n=>n.status==='companion'))placeNpc(state,n.id,state.location.placeId,state.location.siteId);}
     }
     if(!resume&&['free','direction'].includes(action.type)&&state.status==='active')await meetStranger(state,action,recallPerson);
+    const claimed=!resume&&['free','direction'].includes(action.type)?claimLife(state,action):null;
     const lang = state.language;
     const publicNames=catalog.flatMap(v=>v.kind==='npc'?[v.name]:[v.keeper]);
     const allOffered = affordances(state,catalog);
@@ -3273,7 +3338,8 @@ export function createEngine({ world, scenarios = [] }) {
         const consumptionText=ctx.input.inCharacter.replace(/^[*]+|[*.!]+$/gu,'').trim();
         const consumptionIntent=!ctx.input.outOfCharacter.length&&!/["“”«»?¿]/u.test(consumptionText)&&routineFamily(consumptionText)==='consume'&&!unsafeRoutine(consumptionText)&&!/\b(?:sorb(?:o|os|ito)|trag(?:o|os|uito)|bocad(?:o|os|ito)|mordis(?:co|cos)|sips?|gulps?|swigs?|bites?|nibbles?|mouthfuls?)\b/u.test(folded(consumptionText));
         const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'You look for it among your things and it is not there. Name something you carry, or order it where food is served.',es:'Lo buscas entre tus cosas y no está. Nombra algo que lleves encima o pídelo donde sirvan comida.'},effects:[]}}):null;
-        const homeAction=!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null;
+        const claimedDoor=claimed?offered.find(a=>a.available&&a.personalPlaceId===claimed.id&&a.personalPlaceVerb==='enter'&&a.npc)||offered.find(a=>a.available&&a.personalPlaceId===claimed.id&&a.personalPlaceVerb==='enter'):null;
+        const homeAction=claimedDoor||(!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null);
         const shiftWait=!homeAction&&!ctx.input.outOfCharacter.length?directRoutineWait(ctx.input.inCharacter,state,offered):null;
         // Asleep on their feet in the common room: with a room paid upstairs, they go up first.
         const upstairs=!ctx.input.outOfCharacter.length&&activeRoom(state)&&!activeRoom(state).inside&&sameSpot(state,activeRoom(state))&&roomRestIntent(ctx.input.inCharacter)?offered.find(a=>a.available&&npcsHere(state).some(n=>n.status==='companion'&&a.id==='lodging:return:'+n.id))||offered.find(a=>a.available&&a.id==='lodging:return')||null:null;
