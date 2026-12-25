@@ -16384,6 +16384,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Three weeks I’ve been looking for a room under two Tides. I found one. It was a stair.",
+      "es": "Llevo tres semanas buscando un cuarto por menos de dos Mareas. Encontré uno. Era una escalera."
+     },
+     "teller": {
+      "en": "a deckhand in the Lower Harbor",
+      "es": "un marinero del Puerto Bajo"
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Number nine has been empty since spring at half the price. It’s dry, it’s quiet, it’s got a stove. The cat won’t go past the gate.",
+      "es": "La número nueve lleva vacía desde la primavera, a mitad de precio. Es seca, es tranquila, tiene estufa. El gato no pasa del portón."
+     },
+     "teller": {
+      "en": "a washerwoman of the Commons",
+      "es": "una lavandera del Común"
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/7/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A lease comes due on the Council ring this year. The house that holds it has started being very kind to the Vol Kaerns.",
+      "es": "Este año vence un arriendo en el anillo del Consejo. La casa que lo tiene ha empezado a ser muy amable con los Vol Kaern."
+     },
+     "teller": {
+      "en": "a notary’s clerk",
+      "es": "el empleado de un notario"
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/7/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "The Chorus sang a new note last turn. Nobody has found the door it opens.",
       "es": "El Coro cantó una nota nueva en el último giro. Nadie ha encontrado la puerta que abre."
      },
@@ -20084,6 +20126,46 @@
      "entry": "azhani",
      "category": "folk",
      "ref": "azhani#/sections/6/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The party inherits a house in the Tangle. The deed is real. So is the family that has been living there for eleven years.",
+      "es": "El grupo hereda una casa en la Maraña. La escritura es auténtica. También lo es la familia que lleva once años viviendo ahí."
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A landlord wants a tenant out before the Still Days freeze the debts, and offers the party half a year’s rent to see to it.",
+      "es": "Un casero quiere sacar a un inquilino antes de que los Días Quietos congelen las deudas, y le ofrece al grupo medio año de alquiler por encargarse."
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Someone sells the same house in the old quarter to three buyers on the same Coinsday, and one of the three is the party.",
+      "es": "Alguien le vende la misma casa del barrio viejo a tres compradores en la misma Monedía, y uno de los tres es el grupo."
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The cheap house is haunted, and the ghost has opinions about the curtains.",
+      "es": "La casa barata está embrujada, y el fantasma tiene opiniones sobre las cortinas."
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/8/list/3"
     },
     {
      "kind": "atlas",
@@ -28329,8 +28411,8 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 387,
-   "hooks": 150,
+   "rumors": 390,
+   "hooks": 154,
    "sea": 1,
    "contracts": 5,
    "notices": 4,

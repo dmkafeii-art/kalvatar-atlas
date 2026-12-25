@@ -520,6 +520,7 @@ function mapRegionFor(entry){
 // Peoples whose game traits are linked from the top of their article.
 const traitEntries=new Set(['kalashtar']);
 function entryTraitsAction(entry){
+ if(entry.id==='houses-and-rents')return `<a class="quick-action" href="#adventurers/homes">${Pack2.text('Price calculator','Calculadora de precios')}</a>`;
  return traitEntries.has(entry.id)?`<a class="quick-action" href="#adventurers/traits/${entry.id}">${Pack2.text('Game traits','Rasgos de juego')}</a>`:'';
 }
 function entryMapAction(entry){
@@ -1346,7 +1347,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=184'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=185'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  let tableTwelve=null;
  if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{

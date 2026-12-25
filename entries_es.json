@@ -66105,5 +66105,221 @@
     }
    }
   ]
+ },
+ "houses-and-rents": {
+  "title": "Casas y alquileres",
+  "aliases": [
+   "alquileres",
+   "bienes raíces",
+   "vivienda",
+   "precio de las casas"
+  ],
+  "subtitle": "Cuánto cuesta tener una puerta en Ventoro",
+  "summary": "Un cuarto en los anillos bajos cuesta 3 Mareas al mes, una casita en el Común cuesta un Ancla, y una casa de ciudad en el Anillo de Seda empieza en quince. Esto es lo que cobra Ventoro por un techo, anillo por anillo, para alquilar o para comprar, y cuál suelo no se vende a ningún precio.",
+  "facts": [
+   [
+    "Un cuarto en los anillos bajos",
+    "3 Mareas al mes"
+   ],
+   [
+    "Una casita en el Común",
+    "1 Ancla al mes, o 15 Orsales para comprar"
+   ],
+   [
+    "Una casa de ciudad en los anillos altos",
+    "desde 15 Anclas al mes, o 200 Orsales para comprar"
+   ],
+   [
+    "Regla rápida",
+    "Una casa cuesta quince años de su alquiler; el suelo vale un tercio de eso"
+   ],
+   [
+    "El alquiler se cobra",
+    "En Monedía, cada diez días"
+   ]
+  ],
+  "epigraph": {
+   "quote": "Tiene vista al puerto, si sabe dónde pararse y alguien le agarra el cinturón.",
+   "by": "El cobrador de un casero de la Maraña"
+  },
+  "sections": [
+   {
+    "title": "Mientras más alto, más seco",
+    "paragraphs": [
+     "En Ventoro nadie te pregunta cuánto ganas. Te preguntan cuántas escaleras subes para llegar a tu casa.",
+     "La ciudad sube en anillos y el alquiler sube con ella. Abajo, en la Maraña, un cuarto cuesta dos Mareas y comparte paredes con los pleitos de los vecinos. Arriba, en la Seda, un mes en una casa de ciudad cuesta más de lo que un obrero gana en un año. Entre una cosa y la otra vive toda la gente que espera mudarse una calle más arriba antes de que le fallen las rodillas.",
+     "El alquiler se cuenta por mes y se cobra por Ciclo. En Monedía, los cobradores de los caseros se paran al final de la fila de la paga, donde se les pueda ver."
+    ]
+   },
+   {
+    "title": "Para alquilar, al mes",
+    "paragraphs": [
+     "Por una vivienda en buen estado y sin nada especial."
+    ],
+    "table": {
+     "caption": "Alquileres en Ventoro",
+     "headers": [
+      "Dónde",
+      "Qué",
+      "Al mes"
+     ],
+     "rows": [
+      [
+       "La Maraña",
+       "Un cuarto",
+       "2 Mareas"
+      ],
+      [
+       "El Común",
+       "Parte de un cuarto, entre tres",
+       "1 Marea y 3 Olas"
+      ],
+      [
+       "Los anillos bajos",
+       "Cuarto propio",
+       "3 Mareas"
+      ],
+      [
+       "El Común",
+       "Dos cuartos, para una familia",
+       "5 Mareas"
+      ],
+      [
+       "El Común",
+       "Una casita",
+       "1 Ancla"
+      ],
+      [
+       "El Común",
+       "Casa de artesano con taller",
+       "2 Anclas"
+      ],
+      [
+       "El barrio viejo",
+       "Casa de ciudad",
+       "6 Anclas"
+      ],
+      [
+       "El barrio de los estudiosos",
+       "Un cuarto",
+       "5 Mareas"
+      ],
+      [
+       "El barrio de los estudiosos",
+       "Casa de ciudad",
+       "8 Anclas"
+      ],
+      [
+       "El barrio de la banca",
+       "Casa de ciudad",
+       "10 Anclas"
+      ],
+      [
+       "El Anillo de Seda",
+       "Casa de ciudad",
+       "15 Anclas para arriba"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Para comprar",
+    "paragraphs": [
+     "Una casa se vende por unos quince años de su alquiler. El terreno solo vale un tercio de la casa. Frente al agua, un lote cuesta el doble: en el Puerto Bajo, suelo para un taller con los pies en la bahía sale en unos 20 Orsales."
+    ],
+    "table": {
+     "caption": "Casas y lotes en Ventoro",
+     "headers": [
+      "Dónde",
+      "La casa",
+      "El lote solo"
+     ],
+     "rows": [
+      [
+       "La Maraña, una casita",
+       "5 Orsales",
+       "2 Orsales"
+      ],
+      [
+       "El Común, una casita",
+       "15 Orsales",
+       "5 Orsales"
+      ],
+      [
+       "Casa de artesano con taller",
+       "30 Orsales",
+       "10 Orsales"
+      ],
+      [
+       "El barrio viejo, casa de ciudad",
+       "90 Orsales",
+       "30 Orsales"
+      ],
+      [
+       "El barrio de la banca, casa de ciudad",
+       "150 Orsales",
+       "50 Orsales"
+      ],
+      [
+       "Los anillos altos, casa de ciudad",
+       "200 Orsales para arriba",
+       "No se vende"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Suelo que nadie te va a vender",
+    "paragraphs": [
+     "El dinero abre casi todas las puertas de Ventoro. A estas solo las toca."
+    ],
+    "list": [
+     "**Los dos anillos más altos.** Casi todo el suelo es de la Casa Vol Kaern, que lo arrienda por generaciones. Puedes comprar la casa, colgar tus armas sobre la puerta y morirte en ella, y tus nietos seguirán pagando por lo que hay debajo.",
+     "**El Distrito Rosa.** Seraphine Vasseur es dueña de todos los alquileres de la calle menos uno. Alquila con gusto. Nunca ha vendido ni un escalón."
+    ]
+   },
+   {
+    "title": "Lo que mueve el precio",
+    "paragraphs": [
+     "Dos casas de la misma calle nunca cuestan lo mismo, y los dos dueños te pueden explicar por qué."
+    ],
+    "list": [
+     "**Sube por** un pozo propio, un baño caliente, lámparas de Krysta, un establo, un local a la calle, protecciones registradas o una ventana al agua.",
+     "**Baja por** un techo que gotea, una taberna pared con pared, el olor de los Ahumaderos cuando cambia el viento, o un sótano que se acuerda de la última Marea Rey.",
+     "**Baja y nadie dice por qué.** Pregúntales a los vecinos. Si ellos te preguntan primero si ya firmaste, no firmes."
+    ]
+   },
+   {
+    "title": "Lo que significa",
+    "paragraphs": [
+     "Un obrero gana un Ancla al mes. Un tercio se le va en un cuarto, y los dos cuartos de una familia se llevan la mitad. Por eso en el Común trabaja todo el mundo en la casa, y los que no trabajan son los muy viejos, los muy pequeños y los enfermos.",
+     "Para comprar la casa más pequeña del Común, un obrero tendría que guardar cada Ola de quince años de sueldo y no comer mientras tanto. Casi todas las casas de ahí son de alguien que nunca ha subido sus escaleras."
+    ]
+   },
+   {
+    "title": "Fuera de la capital",
+    "paragraphs": [
+     "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. Lo que puede tener una casa depende de dónde esté. Nadie cava un pozo en el hielo ni un sótano en un pantano, en Aguja Alta no hay establos, y en Ramalta no hay suelo que comprar. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«Llevo tres semanas buscando un cuarto por menos de dos Mareas. Encontré uno. Era una escalera.» (un marinero del Puerto Bajo)",
+     "«La número nueve lleva vacía desde la primavera, a mitad de precio. Es seca, es tranquila, tiene estufa. El gato no pasa del portón.» (una lavandera del Común)",
+     "«Este año vence un arriendo en el anillo del Consejo. La casa que lo tiene ha empezado a ser muy amable con los Vol Kaern.» (el empleado de un notario)"
+    ]
+   },
+   {
+    "title": "En la mesa",
+    "paragraphs": [],
+    "list": [
+     "El grupo hereda una casa en la Maraña. La escritura es auténtica. También lo es la familia que lleva once años viviendo ahí.",
+     "Un casero quiere sacar a un inquilino antes de que los Días Quietos congelen las deudas, y le ofrece al grupo medio año de alquiler por encargarse.",
+     "Alguien le vende la misma casa del barrio viejo a tres compradores en la misma Monedía, y uno de los tres es el grupo.",
+     "La casa barata está embrujada, y el fantasma tiene opiniones sobre las cortinas."
+    ]
+   }
+  ]
  }
 }
