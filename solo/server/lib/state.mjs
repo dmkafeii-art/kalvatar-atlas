@@ -228,6 +228,7 @@ export function validateState(state, world) {
   }
   if(hist.clothingShop!=null&&state.npcs[hist.clothingShop]?.shopKind!=='clothing')fail('clothing shop');
   if(hist.armory!=null&&(state.npcs[hist.armory]?.shopKind!=='arms'||hist.clothingShop!=null||hist.publicInn!=null))fail('armory');
+  if(hist.storyPlace!=null){const q=hist.storyPlace;if(typeof q!=='object'||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||q.siteId!=null&&!world.siteOf(q.placeId,q.siteId)||!isBilingual(q.name,100)||!q.name.en||!q.name.es||q.npc!=null&&!state.npcs[q.npc])fail('story place');}
   if(hist.publicInn!=null&&(state.npcs[hist.publicInn]?.shopKind!=='inn'||hist.clothingShop!=null))fail('public inn');
   if (hist.focus != null && (typeof hist.focus !== 'string' || !ID.test(hist.focus))) fail('history focus');
   if (hist.sceneApart != null && (!Array.isArray(hist.sceneApart) || hist.sceneApart.length > LIMITS.npcs ||
