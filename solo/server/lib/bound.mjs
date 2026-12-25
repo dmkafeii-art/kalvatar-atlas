@@ -95,6 +95,11 @@ export function openingVoice(before, quote, after, label, people, prev = null) {
   if (!who || !mine || who.id === label || new RegExp(`${B}${fold(who.name).split(' ')[0]}${L}`, 'u').test(fold(quote))) return null;
   return SPEAKS.test(beat) || opens(fold(String(after || '').trim()), mine) ? who.id : null;
 }
+// Between two quotes nobody new is named and the gesture has no owner: the voice is still the same.
+export function sameVoice(gap, quote, id, people) {
+  const beat = fold(String(gap || '').trim()), me = people.find(p => p.id === id), has = (p, s) => new RegExp(`${B}${fold(p.name).split(' ')[0]}${L}`, 'u').test(s);
+  return Boolean(me) && !people.some(p => has(p, beat)) && GOES_ON.test(beat) && !has(me, fold(quote));
+}
 // The prose names the speaker after the quote with a verb of saying. "Didi sonríe" opens a new beat and names nobody.
 const SAY = "(?:dice|dijo|pregunta|pregunto|responde|respondio|contesta|contesto|anade|anadio|murmura|murmuro|susurra|susurro|exclama|exclamo|comenta|comento|replica|replico|explica|explico|bromea|insiste|admite|continua|says|said|asks|asked|replies|replied|answers|answered|adds|added|murmurs|murmured|whispers|whispered|calls|continues|admits|jokes)";
 export const saidBy = tail => new RegExp(`^[\\s,—–-]*(?:(?:te|le|les|me|nos|se) )?(?:${SAY}${L}|[\\p{L}'’-]+(?: [\\p{L}'’-]+)? (?:(?:te|le|les|me|nos|se) )?${SAY}${L})`, 'u').test(fold(String(tail || '').slice(0, 90)));

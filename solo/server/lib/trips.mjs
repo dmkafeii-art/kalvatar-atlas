@@ -80,5 +80,33 @@ export function storyTrip(text, { note = false, replies = [] } = {}) {
   if ((go === 'go' || onward && src.length < 120 || note && /llev|traslad|llega|arriv|take/u.test(fold(src)) && src.length < 160) && !NOT.test(fold(src).replace(/^(?:si|no)(?![\p{L}])/u, ''))) return pendingTrip(replies, { agreed: true });
   return null;
 }
-// "Volvemos a los muelles", "nos despedimos y salimos": away from there, back to the district.
-export const leavesTrip = text => !/[?¿]/u.test(text) && re("(?:salgo|salimos|nos vamos|me voy|volvemos|vuelvo|regreso|regresamos)(?: (?:de aqui|de alli|afuera|a la calle|a los muelles|al puerto|al distrito))?(?= *(?:$|[.,;!*]))|(?:i|we) (?:leave|go back|head back|head out|step outside|walk out)(?= *(?:$|[.,;!*]))").test(fold(quoteless(text)));
+// Away from there, back to the district: "volvemos a los muelles", "salgo con Nell", "la esperamos afuera". Read clause
+// by clause, so a goodbye beside it changes nothing. The patio and the bed are still the house.
+const INDOORS = "(?! (?:a(?: la| el|l)?|to(?: the)?|into(?: the)?) (?:cama|dormir|cocina|sala|mesa|cuarto|habitacion|patio|jardin|balcon|azotea|terraza|rincon|sentar\\p{L}*|bed|kitchen|table|room|patio|yard|garden|balcony|sleep))";
+const LEAVING = re([
+  "(?:salgo|salimos|salgamos|nos vamos|me voy|vamonos|nos marchamos|me marcho|partimos)" + INDOORS,
+  "(?:vamos|vayamos|voy|quiero|queremos|toca|hora de|listos para) (?:a |ya )?(?:salir|irnos|irme|marcharnos|marcharme)" + INDOORS,
+  "(?:volvemos|vuelvo|regreso|regresamos)(?: (?:de aqui|de alli|afuera|a la calle|a los muelles|al puerto|al distrito))?(?= *$)",
+  "(?:vamos|vayamos|voy|esper(?:o|amos|emos|aremos|are)|estamos|estoy|quedamos)(?: (?!mira)\\p{L}+){0,6}? (?:afuera|fuera|a la calle)",
+  "(?:cruzo|cruzamos) la puerta|(?:dejo|dejamos) la casa|(?:sacame|sacanos) de (?:aqui|la casa|esta casa)",
+  "(?:i|we|let's|let us)(?:'ll| will|'re| are|'m| am)? (?:now |both |all )?(?:leave|leaving)(?= *$| (?:the (?:house|home|place)|her house|his house|their house|with|together|now|and|here))",
+  "(?:i|we|let's|let us)(?:'ll| will|'re| are|'m| am)? (?:now |both |all )?(?:(?:go|going|head|heading|step|stepping|walk|walking|get|getting) (?:back )?out(?:side)?(?: of)?|(?:go|head) back(?= *$)|(?:wait|waiting)(?: [\\p{L}']+){0,4}? outside)" + INDOORS,
+].join('|'));
+const NOT_NOW = re("no(?! sin)|nunca|not|never|don'?t|won'?t|if|si|when|cuando|manana|tomorrow|mas tarde|later|ayer|yesterday|puedes|deberi\\p{L}+|quizas?|tal vez|maybe|perhaps|before|antes de|recuerdo|remember");
+export function leavesTrip(text) {
+  const src = String(text || '');
+  const says = t => even(t).f.replace(/[^.!?¿;:\n()*,]*\?/gu, ' ').split(/[.!;:\n()*,]+/u).some(c => LEAVING.test(c.trim()) && !NOT_NOW.test(c.trim()));
+  return says(quoteless(src)) || says(src.replace(/[«»“”"]/gu, '.'));
+}
+// Who of the house goes out with the player, in their own words: "esperamos a Merit afuera", "nos vamos Merit, Nell y yo".
+// A name in a goodbye is not company.
+export function comesAlong(text, people) {
+  const f = even(String(text || '').replace(/[«»“”"*]/gu, ' ')).f.replace(/\s+/gu, ' ');
+  return people.filter(n => {
+    const N = B + fold(n.name.en).split(' ')[0].replace(/[^\p{L}]/gu, '') + E;
+    if (new RegExp(`(?:sin|without) ${N}|${N},? (?:se queda|stays)|(?:me despido|nos despedimos) de ${N}|goodbye to ${N}`, 'u').test(f)) return false;
+    return new RegExp(`(?:te|la|lo|los|las) esper\\p{L}+[^.!?;]{0,30} ${N}|wait(?:ing)? for (?:you|her|him)[^.!?;]{0,30} ${N}|(?:esper\\p{L}+(?: (?:afuera|fuera|aqui))? a|wait(?:ing)?(?: outside| here)? for|junto a|con|with|and|y)(?: [\\p{L}]+,?){0,3}? ${N}|${N}(?:,| y| and)(?: [\\p{L}]+,?){0,3}? (?:yo|i|me)${E}|${N},? (?:viene|sale|vienes|ven|sal|nos acompana|nos alcanza|comes|come|joins)${E}`, 'u').test(f);
+  });
+}
+// "Solo Nell y yo", "just the three of us".
+export const onlyUs = text => re("solo|solos|solas|only|just|nada mas").test(even(text).f);

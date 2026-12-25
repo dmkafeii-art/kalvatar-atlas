@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: out of the house, with whom they said (`flare/solo-outside`)
+
+- Owner report: "no me deja salir de la casa con Nell". At a story house only a bare "salimos" or "nos vamos" left; "salgo con Nell", "salimos de la casa" or "la esperamos afuera" stayed inside, so the DM put them back at the door. `leavesTrip` now reads those, clause by clause, also as a note to the DM.
+- Whoever of the family the player names as company goes out and joins the party in the same turn (`comesAlong`, `storyOut`), or later from outside (`go:story:join`). "Solo nosotros" without naming the host leaves the host at home, and visiting again finds them there. Family can also be invited ("Merit, ven con nosotros"); there the DM answers for them (`mayJoin`). They are not guests of the player's room.
+- A line with no speaker, after a gesture that names nobody, belongs to whoever spoke before it (`sameVoice`).
+- No migration, save field or client change. `server-household-check.mjs`, EN/ES. Not tried with the live DM.
+
 ## 25 Dec — Flare: notes on known people, and secret ties (`flare/solo-ties`)
 
 - Owner report: a personal connection for somebody the story had already brought in was refused with `invalid_contact`. The household feature had saved her by that name. The refusal now says why (`contact_known`, `contact_exists`, `contact_full`, `contact_atlas`), and the form keeps the text as notes on that person instead.

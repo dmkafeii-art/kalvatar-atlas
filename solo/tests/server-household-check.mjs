@@ -32,5 +32,27 @@ for (const lang of ['es', 'en']) {
   const hers = (await run((await run(s, t.ask, lang === 'es' ? '«Mi hermano Tomás es marinero», dice Nell. Didi sonríe y mira el agua.' : '“My brother Thomas is a sailor,” says Nell. Didi smiles at the water.')).state, t.go)).state; eq(folk(hers), [], lang + ' Nell speaks of her own family');
   const gone = (await run((await run(s, t.ask, t.dead)).state, t.go)).state; eq(folk(gone), t.gran, lang + ' the dead stay dead');
 }
+// "No me deja salir de la casa con Nell" (owner, 25 December): out in any words, with whoever they said.
+const OUT = {
+  es: { alone: ['Salgo con Nell', 'Salimos de la casa', 'Tomo a Nell de la mano y salimos', 'Vamos afuera', '(salgamos de la casa)'], merit: ['Esperamos a Merit afuera', 'Salgo con Nell a esperar a Merit', 'Nos vamos Merit, Nell y yo', '"Te esperamos afuera, Merit." *salgo con Nell*', 'Nos vamos a la Vuelta con Merit'], us: 'Vamos a esperar a Merit afuera e irnos solo nosotros 3', no: ['¿Salimos ya?', 'No quiero salir todavía', 'Nell, espera afuera', 'Miro afuera por la ventana', 'Mañana salimos'], bye: 'Nos vamos, Merit. Cuida a tu mamá', wait: 'Esperamos a Merit', ask: 'Merit, ven con nosotros a la Vuelta', back: 'Vamos a casa de Didi' },
+  en: { alone: ['I go out with Nell', 'We leave the house', 'I take her hand and we step outside', "Let's go outside", '(we leave the house)'], merit: ['We wait for Merit outside', 'I step outside with Nell and Merit', 'We leave with Merit', '"We will wait for you outside, Merit."'], us: 'We wait outside for Merit, just the three of us', no: ['Do we leave now?', "I don't want to leave yet", 'Nell, wait outside', 'I look outside through the window', 'Tomorrow we leave'], bye: 'We leave. Take care of your mother, Merit', wait: 'We wait for Merit', ask: 'Merit, come with us', back: "We go to Didi's house" },
+};
+for (const lang of ['es', 'en']) {
+  const t = T[lang], o = OUT[lang], s = make(lang), home = (await run((await run(s, t.ask, t.told)).state, t.go)).state;
+  const who = st => Object.values(st.npcs).filter(n => n.status === 'companion' && !n.offDuty).map(n => n.name.en.split(' ')[0]).sort().join();
+  for (const x of o.alone) { const r = await run(home, x); ok(!r.state.history.storyPlace && who(r.state) === 'Didi,Nell', lang + ' out: ' + x); }
+  for (const x of o.merit) { const r = await run(home, x); ok(!r.state.history.storyPlace && who(r.state) === 'Didi,Merit,Nell' && seen.npcs.some(n => n.name === 'Merit'), lang + ' with her: ' + x); }
+  for (const x of o.no) ok((await run(home, x)).state.history.storyPlace, lang + ' still inside: ' + x);
+  const us = await run(home, o.us); eq(who(us.state), 'Merit,Nell', lang + ' only the three'); ok(!seen.npcs.some(n => n.name === 'Didi'), 'Didi stays');
+  const again = await run(us.state, o.back); eq(who(again.state), 'Didi,Merit,Nell', lang + ' and Didi is found at home');
+  const bye = await run(home, o.bye); eq(who(bye.state), 'Didi,Nell', lang + ' a goodbye is not company');
+  const met = await run(bye.state, o.wait); eq(who(met.state), 'Didi,Merit,Nell', lang + ' she comes out later'); ok(seen.npcs.some(n => n.name === 'Merit'));
+  const asked = await run(home, o.ask); eq(who(asked.state), 'Didi,Nell', lang + ' an invitation waits for her answer');
+}
+{ // A line with no name between two gestures of the same person.
+  const home = (await run((await run(make('es'), T.es.ask, T.es.told)).state, T.es.go)).state, merit = Object.values(home.npcs).find(n => n.name.en === 'Merit').id;
+  const r = await run(home, 'La miro', '', { narrator: { ...dm(''), async narrate(c) { return { proposal: { narration: 'Merit apoya la escoba. «Mamá me preguntó por el vestido bueno.» Se alisa una arruga de la falda con la palma. «Creo que me lo voy a poner para la Vuelta.» Su madre sonríe por encima del hombro de Merit.', speaker: merit, speech: [{ index: 0, npc: merit }], choices: [], proposals: [], summary: 'x' }, usage: {} }; } } });
+  eq(r.response.speech.map(x => [x.index, x.id]), [[0, merit], [1, merit]], 'both lines are hers');
+}
 eq(kinTold(['«La madre de Nell llora», dice Didi.'], 'Didi', ['nell']), [], 'another family');
 console.log('server-household-check: ' + checks + ' assertions passed');
