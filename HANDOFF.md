@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: somebody else's rent (`flare/solo-rent`)
+
+- Owner screenshot: he offered to pay a debt and two more months of rent; the DM kept it "pending" and no coin moved. "Te pago…" to the landlord could also recruit him.
+- New `solo/server/lib/rent.mjs`, engine `rentRequest`. Figures come from the story (monthly price, debt, written or in digits), here or in the journal (last 60 turns). The player's own figure wins. With no figure, the DM is told to have the collector name it, and "le pago" settles it. A private "you did not charge me the rent" charges what the player had offered. Never twice, never beyond the purse.
+- "Vamos a tu casa", said to a companion, names that companion's house.
+- No save fields, migration or prompt change. `server-rent-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: places only the story knows (`flare/solo-story-places`)
 
 - Owner screenshots: the DM set a scene with a landlord, then repeated that the walk was "pending" and had "no route", because the engine only moves between districts, shops and inns.
