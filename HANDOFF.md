@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 24 Dec — Flare: people under age (`flare/solo-didi`)
+
+- Didi has an Atlas entry now and is a minor. `isYoung()` in `romance.mjs` is the single check: Kafeii's own under-age characters are locked by name (`ALWAYS_YOUNG`), and no note, birthday or passing of time in a save unlocks them. An old bond with somebody locked is ignored.
+- Somebody who only seems young ("parece un chico de 14", "looks about fourteen") now counts as young as well.
+- Never a romance, a first step, a target in a fight or a guest in the rented room. While somebody young is in the scene the adults get no private scene, no desire in the DM's rule and no blunt words in the DM's copy; it returns when they are elsewhere.
+- **Nova:** add any other under-age character of Kafeii's to `ALWAYS_YOUNG`.
+- No migration, model, cap or canon change. `server-young-check.mjs`, EN/ES.
+
 ## 24 Dec — Flare: walking through doors (`flare/solo-transitions`)
 
 - Owner screenshot: "*Nell y yo salimos del cuanto y bajamos*" left them in the room. The typo "cuanto" read as "how much", so the engine vetoed the exit even when the model had understood it. Bare "bajamos" and "salimos" did nothing in a room either.

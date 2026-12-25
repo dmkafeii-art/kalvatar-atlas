@@ -2,7 +2,7 @@
 // owns wounds, who is still standing and how it ends; the DM tells the exchange. All numbers are house rules of
 // this game, not canon. Fists never kill anybody. At the end the player decides what happens to the loser.
 import { fold, isRefusal } from './continuity.mjs';
-import { readsYoung } from './romance.mjs';
+import { isYoung, readsYoung } from './romance.mjs';
 
 const pair = (en, es) => ({ en, es });
 export const STRENGTHS = Object.freeze(['weak', 'even', 'strong', 'deadly']);
@@ -16,7 +16,7 @@ export function makeFoe({ name, npc = null, strength = 'even', human = true, arm
   const max = HITS[STRENGTHS.indexOf(strength)];
   return { name: typeof name === 'string' ? pair(clip(name), clip(name)) : name, npc, strength, human, armed, left: max, max, started, lethal, turn };
 }
-export const canFight = (s, n) => allows(s) && !(n && (readsYoung([n.role?.en, n.role?.es].filter(Boolean).join(' | '), (n.memory || []).map(m => m.text).join(' . '))));
+export const canFight = (s, n) => allows(s) && !(n && isYoung(s, n));
 
 // What is in the hand changes how it goes. Names only; the Atlas gives weapons no numbers.
 const ARMOURY = [
