@@ -164,7 +164,7 @@ export function validateState(state, world) {
     if(n.companionSeparated!=null&&typeof n.companionSeparated!=='boolean')fail('companion separation');
     // Optional, for people born in the story: the last turn they were in the scene, whether they still have no
     // name of their own, and the agreement they made with the player (settled terms, never a pending charge).
-    if(n.shopKind!=null&&(!['clothing','inn'].includes(n.shopKind)||!n.saveLocal||n.entry!=null))fail('shopkeeper');
+    if(n.shopKind!=null&&(!['clothing','inn','arms'].includes(n.shopKind)||!n.saveLocal||n.entry!=null))fail('shopkeeper');
     if(n.venueName!=null&&(!n.shopKind||!isBilingual(n.venueName,100)||!n.venueName.en||!n.venueName.es))fail('venue name');
     if(n.belongings!=null&&(!Array.isArray(n.belongings)||!n.belongings.length||n.belongings.length>12||n.belongings.some(b=>!b||!isBilingual(b.name,120)||!isInt(b.qty,1,9999)||!isInt(b.turn,0,1e7))))fail('npc belongings');
     if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
@@ -227,6 +227,7 @@ export function validateState(state, world) {
       !isText(x.player, 220) || !isText(x.reply, 360)) fail('history exchange');
   }
   if(hist.clothingShop!=null&&state.npcs[hist.clothingShop]?.shopKind!=='clothing')fail('clothing shop');
+  if(hist.armory!=null&&(state.npcs[hist.armory]?.shopKind!=='arms'||hist.clothingShop!=null||hist.publicInn!=null))fail('armory');
   if(hist.publicInn!=null&&(state.npcs[hist.publicInn]?.shopKind!=='inn'||hist.clothingShop!=null))fail('public inn');
   if (hist.focus != null && (typeof hist.focus !== 'string' || !ID.test(hist.focus))) fail('history focus');
   if (hist.sceneApart != null && (!Array.isArray(hist.sceneApart) || hist.sceneApart.length > LIMITS.npcs ||

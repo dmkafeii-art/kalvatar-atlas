@@ -632,11 +632,20 @@ function dialogueTone(id){
  return DIALOGUE_PALETTE[(hash>>>0)%DIALOGUE_PALETTE.length];
 }
 function dialogueName(speaker){const name=speaker?.name;return typeof name==='string'?name:name?.[lang]||name?.en||name?.es||''}
+// A quote stands in its own card, so the comma or period that closed it in the prose would open the next line alone:
+// "«…», comenta Didi." reads "Comenta Didi." under the card. Display only; the stored text keeps its punctuation.
+function tidyBeats(parts){
+ return parts.map((p,at)=>{
+  if(p.kind!=='narration'||parts[at-1]?.kind!=='dialogue')return {...p,at};
+  const text=p.text.replace(/^\s*[,;:.](?![.\d])\s*/u,m=>/\n/.test(m)?'\n\n':' ');
+  return {...p,at,text:text===p.text?p.text:text.replace(/^(\s*[—–-]?\s*)(\p{Ll})/u,(m,a,b)=>a+b.toLocaleUpperCase(lang==='es'?'es':'en'))};
+ });
+}
 function renderStory(text,ooc,turn){
  const root=$('story');root.replaceChildren();
  const tagged=Array.isArray(turn?.speech),speech=tagged?turn.speech:[];
  const parts=storyParts(text,ooc,speech),count=parts.filter(p=>p.kind==='dialogue').length;
- for(const part of parts){
+ for(const part of tidyBeats(parts)){
   if(part.kind==='dialogue'){
    // Old turns have only a primary speaker; never assume it spoke multiple quotes.
    const speaker=tagged?speech.find(x=>x.index===part.index):count===1?turn?.speaker:null;
@@ -646,7 +655,7 @@ function renderStory(text,ooc,turn){
    block.append(el('span',part.text,'dialogue-text'));root.append(block);
   }else{
 // The cards bring their own margin: the blank lines around them stay in the text, folded out of sight.
-   const at=parts.indexOf(part),m=part.text.match(/^(\s*)([\s\S]*?)(\s*)$/u),gap=(s,fold)=>{if(s)root.append(fold&&s.includes('\n')?el('span',s,'story-gap'):document.createTextNode(s))};
+   const at=part.at,m=part.text.match(/^(\s*)([\s\S]*?)(\s*)$/u),gap=(s,fold)=>{if(s)root.append(fold&&s.includes('\n')?el('span',s,'story-gap'):document.createTextNode(s))};
    gap(m[1],parts[at-1]?.kind==='dialogue');gap(m[2]);gap(m[3],parts[at+1]?.kind==='dialogue');
   }
  }

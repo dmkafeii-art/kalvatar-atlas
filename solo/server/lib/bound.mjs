@@ -58,7 +58,7 @@ export function agreesToGo(text) {
 
 // The place somebody has just proposed. `asked` when it was the question the reply ends on.
 const CUE = new RegExp(`${B}(?:vamos|vayamos|vamonos|ir|vengan|ven|sigan(?:me)?|sigue(?:me)?|llev\\p{L}+|gui\\p{L}+|camino|rumbo|parada|destino|acompan\\p{L}+|conozco|tengo en mente|pas(?:ar|emos|amos)|desplazamiento|let'?s|go|head|come|follow|take you|lead|way|next stop|i know|have in mind|stop by)${L}`, 'u');
-const NOUN = new RegExp(`${B}((?:tienda de (?:ropa|vestidos|trajes|abrigos|botas|zapatos|calzado|moda)|(?:clothes|clothing|dress|boot|shoe|coat) (?:shop|store)|zapater[ií]a|zapatero|sastrer[ií]a|sastre|modista|costurera|tailor(?:'s)?|dressmaker|bootmaker|shoemaker|cobbler|boutique|posada|taberna|inn|tavern))${L}`, 'gu');
+const NOUN = new RegExp(`${B}((?:tienda de (?:ropa|vestidos|trajes|abrigos|botas|zapatos|calzado|moda)|(?:clothes|clothing|dress|boot|shoe|coat) (?:shop|store)|zapater[ií]a|zapatero|sastrer[ií]a|sastre|modista|costurera|tailor(?:'s)?|dressmaker|bootmaker|shoemaker|cobbler|boutique|armer[ií]a|armero|tienda de armas|armou?ry|armou?rer|weapon ?smith|weapons? shop|posada|taberna|inn|tavern))${L}`, 'gu');
 export function proposedPlace(text, sites = []) {
   const parts = clauses(String(text || '').replace(/,/gu, ' '), { aloud: true }), last = [...parts].reverse().find(c => /[?¿]/u.test(c));
   let hit = null;
