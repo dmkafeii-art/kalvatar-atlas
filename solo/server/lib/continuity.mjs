@@ -154,7 +154,7 @@ export function cleanReply(proposal, options) {
 const NAME = "\\p{Lu}[\\p{L}'’-]{1,24}(?:\\s+(?:de\\s+|del\\s+|of\\s+)?\\p{Lu}[\\p{L}'’-]{1,24}){0,2}";
 const NOT_NAMES = new Set(('i he she they we you it his her their our my your this that these those the a an and but so then now here there what who where when why how which nobody someone somebody everyone everybody nothing something anyone one both each another other '
   + 'yes no okay ok sure well please thanks thank sorry wait look listen come go let hello hi hey good great fine perfect right very maybe perhaps first second third next finally of course deal agreed done not never still just only also '
-  + 'el la los las un una unos unas lo le les yo tu su sus mi mis ella ellos ellas nosotros usted ustedes nadie alguien todos todo nada algo cada otro otra este esta estos estas ese esa eso aquel aquella y o pero entonces ahora aqui alli ahi alla que quien donde cuando como cual por para con sin '
+  + 'me te se nos os pues dicen puedes puede llamame llameme el la los las un una unos unas lo le les yo tu su sus mi mis ella ellos ellas nosotros usted ustedes nadie alguien todos todo nada algo cada otro otra este esta estos estas ese esa eso aquel aquella y o pero entonces ahora aqui alli ahi alla que quien donde cuando como cual por para con sin '
   + 'si no vale claro bueno buenas gracias perdon disculpa espera mira oye escucha ven vamos hola genial perfecto listo hecho trato quizas tal vez primero segundo tercero luego despues finalmente bien muy ya nunca tambien solo '
   + 'dawn dusk night morning evening noon midnight sunrise sunset rain wind sea sun moon silence laughter music alba noche tarde manana mediodia medianoche lluvia viento mar sol luna silencio risa musica '
   + 'as if in on at from to by for with without when while half every some any most as is was were are be been has have had do does did may can could would should will '
@@ -194,7 +194,8 @@ export function properName(raw) {
   while (words.length > 1 && NOT_NAMES.has(fold(words[0]))) words = words.slice(1);
   if (!words.length || words.length > 5) return null;
   if (words.length === 1 && (NOT_NAMES.has(fold(words[0])) || TITLES.has(fold(words[0])) || words[0].length < 2)) return null;
-  if (words.some(w => NOT_NAMES.has(fold(w)) && !/^(?:de|del|of)$/u.test(w))) return null;
+  // "Vale" alone is Spanish for okay; after a given name it is a surname (Nessa Vale).
+  if (words.some((w, i) => NOT_NAMES.has(fold(w)) && !/^(?:de|del|of)$/u.test(w) && !(i && fold(w) === 'vale'))) return null;
   return words.join(' ');
 }
 const first = name => foldNpcName(name).split(' ')[0];

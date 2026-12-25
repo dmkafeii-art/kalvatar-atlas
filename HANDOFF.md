@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: what the story told is true (`flare/solo-told`)
+
+- Three owner screenshots: breakfast from Nessa that could not be paid, a room at Lilibeth's that the save did not know, and a man the DM brought in and then refused to play because he was "not among those present".
+- New `solo/server/lib/told.mjs`. **Food** priced in talk is paid in words (also as a private note), for the price told, once. **A room** let by word of mouth is the town's room at the Atlas price; if the price told differs, the real one is said first. Coins already handed over for a room are honoured once, free. Going to a room that is not paid explains it and says how, with no model call.
+- **A stranger** with no name becomes an unnamed save-local person when the player turns to him, only if the recent story (or the journal, last 20 turns, same place) told of him. He takes his name when he gives it. Passers-by nobody speaks to are not saved.
+- "Nessa Vale" was never recognised because "vale" is Spanish for okay; "Me llamo…" could register somebody called "Me". Both fixed.
+- No new save fields, migration, model, prompt or canon change. `server-told-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: the longsword (`flare/solo-longsword`)
 
 - Kafeii asked for a real longsword. `goods:longsword` sells the Atlas row "A good sword" at its lowest printed price, 2,000 Bits (20 Anchors). The price is Flare's reading and Kafeii can change it in `goods.mjs`; the Atlas is untouched.
