@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: no more `local_model_call` (`flare/solo-local-turn`)
+
+- Owner screenshot: "Regresamos con el arrendador y le pago la deuda…" was refused with `local_model_call`. The service forecasts which turns need no DM (`isLocalDeal`, `isLocalMarket`…); when the forecast is wrong the turn was refused, and every retry too.
+- `service.mjs`: a wrong forecast now reserves its money late, before the model call, and goes on as an ordinary turn. The switch, limits and settlement are unchanged. `isLocalDeal` also leaves rent and story trips alone.
+- `server-foreseen-check.mjs` plays through the real service with a live fake narrator. New engine paths should be tried there too: engine-only checks cannot see this error.
+
 ## 25 Dec — Flare: going back, and who said it (`flare/solo-return`)
 
 - Owner screenshot: "regresar con el arrendador" was not read as a trip (only "vamos", "llévanos"…). Returning and looking for somebody now go too, and "volvemos con él y le pago la deuda" arrives first and then pays, in one turn.

@@ -1,6 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (25 Dec):** going back to people of the story, and lines given to the right voice. Branch `flare/solo-return`.
+- **In review — Flare (25 Dec):** a turn wrongly foreseen as bookkeeping is played, not refused. Branch `flare/solo-local-turn`.
+- **Merged — #249 — Flare (25 Dec):** going back to people of the story, and lines given to the right voice. Branch `flare/solo-return`.
 - **Merged — #248 — Flare (25 Dec):** paying somebody else's rent or debt. Branch `flare/solo-rent`.
 - **Merged — #247 — Flare (25 Dec):** the player can walk to places and people only the story knows. Branch `flare/solo-story-places`.
 - **Merged — #245 — Flare (25 Dec):** the DM accepts what players invent about their own life (ties, home). Branch `flare/solo-improv`.

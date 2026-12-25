@@ -1257,7 +1257,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
     if(action.type!=='free')return false;
     const input=splitPlayerInput(action.text||'');
-    if(input.outOfCharacter.length)return false;
+    if(input.outOfCharacter.length||rentIntent(input.inCharacter,{judge:notAnAct})||storyTrip(input.inCharacter,{replies:lately(state)}))return false;
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
     const offered=affordances(state,catalog);
     if(shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter)?.kind==='buy')return false;
