@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare, P0: what OpenAI really answered (`flare/solo-provider-truth`)
+
+- Owner report: "El DM llegó a un límite de gasto de su proveedor" with the panel on "Sin límite" and a balance at OpenAI. Audit: with `unlimited` no ceiling of ours is applied (`server-unlimited-check.mjs` plays past the old $60 month and $3 day), and there is no breaker, cache or stored "exhausted" state. The notice appears only when OpenAI itself refuses the request with a spending code. The amounts left in the staging profile (60, 3 and 6 USD) apply only if the owner turns limits back on.
+- The gap was ours: the original code was thrown away. `provider.mjs` now keeps status, code, type, message (keys, account ids and addresses cut out), request id, model and phase. It goes to the server log (`solo provider error`), to `solo_settings` `provider.last_error`, and to the owner's screen; other players never get it.
+- The specific code now decides before the broad type. `organization_usage_limit_exceeded` (assigned by OpenAI) is `narrator_provider_tier`, apart from the limits the owner sets. `model_not_found` is access.
+- Administration has "Comprobar los modelos": one minimal request to each model, on the owner's tap, three a minute at most, no retry, no save touched, recorded in the ledger. Client v91.
+- No migration, save field, prompt or model change. No automatic top-up.
+
 ## 25 Dec — Flare: the family is home (`flare/solo-household`)
 
 - Owner screenshot: at Didi's house she calls her mother and "nobody answers", because relatives named only in talk were not in the save and only those present may speak.
