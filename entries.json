@@ -795,7 +795,8 @@
    "eamos-goldwind",
    "house-wingate",
    "the-commons",
-   "spire-floor"
+   "spire-floor",
+   "houses-and-rents"
   ],
   "illustration": {
    "src": "assets/scenes/goldwind-painterly-v2-960.webp",
@@ -48471,7 +48472,8 @@
    "household-and-service",
    "swords-and-hunters",
    "field-mine-and-herd",
-   "reckoners-ledger"
+   "reckoners-ledger",
+   "houses-and-rents"
   ]
  },
  {
@@ -68856,7 +68858,8 @@
    "brightleaf",
    "food-of-the-islands",
    "arcane-registry",
-   "small-ways"
+   "small-ways",
+   "houses-and-rents"
   ],
   "sections": [
    {
@@ -69557,6 +69560,240 @@
   "translations": {
    "es": "complete"
   }
+ },
+ {
+  "id": "houses-and-rents",
+  "title": "Houses and Rents",
+  "category": "culture",
+  "region": "Central Heartland",
+  "subtitle": "What it costs to have a door in Goldwind",
+  "summary": "A room in the lower rings is 3 Tides a month, a small house in the Commons is an Anchor, and a townhouse on the Silk Ring starts at fifteen. This is what Goldwind charges for a roof, ring by ring, to rent or to buy, and which ground is not for sale at any price.",
+  "facts": [
+   [
+    "A room in the lower rings",
+    "3 Tides a month"
+   ],
+   [
+    "A small house in the Commons",
+    "1 Anchor a month, or 15 Orsals to buy"
+   ],
+   [
+    "An upper-ring townhouse",
+    "from 15 Anchors a month, or 200 Orsals to buy"
+   ],
+   [
+    "Rule of thumb",
+    "A house costs fifteen years of its rent; the ground is a third of that"
+   ],
+   [
+    "Rent falls due",
+    "On Coinsday, every ten days"
+   ]
+  ],
+  "related": [
+   "goldwind",
+   "the-commons",
+   "the-tangle",
+   "silk-ring",
+   "rose-district",
+   "house-vol-kaern",
+   "price-list",
+   "jobs-and-wages",
+   "house-of-four-chairs"
+  ],
+  "epigraph": {
+   "quote": "It has a view of the harbor, if you know where to stand and somebody holds your belt.",
+   "by": "A landlord’s man in the Tangle"
+  },
+  "source": "Kafeii · Kalvatar canon",
+  "aliases": [
+   "rents",
+   "real estate",
+   "housing",
+   "house prices"
+  ],
+  "translations": {
+   "es": "complete"
+  },
+  "sections": [
+   {
+    "title": "The higher, the drier",
+    "paragraphs": [
+     "In Goldwind nobody asks how much you earn. They ask how many stairs you climb to get home.",
+     "The city goes up in rings and so does the rent. At the bottom, in the Tangle, a room costs two Tides and shares its walls with the neighbors’ quarrels. At the top, on the Silk, a month in a townhouse is more than a laborer makes in a year. In between live all the people who hope to move up one street before their knees give out.",
+     "Rent is counted by the month and collected by the Cycle. On Coinsday the landlords’ men stand at the end of the pay line, where they can be seen."
+    ]
+   },
+   {
+    "title": "To rent, by the month",
+    "paragraphs": [
+     "For a home in sound condition, with nothing special about it."
+    ],
+    "table": {
+     "caption": "Rents in Goldwind",
+     "headers": [
+      "Where",
+      "What",
+      "A month"
+     ],
+     "rows": [
+      [
+       "The Tangle",
+       "A room",
+       "2 Tides"
+      ],
+      [
+       "The Commons",
+       "Share of a room, among three",
+       "1 Tide and 3 Bits"
+      ],
+      [
+       "The lower rings",
+       "A room of one’s own",
+       "3 Tides"
+      ],
+      [
+       "The Commons",
+       "Two rooms, for a family",
+       "5 Tides"
+      ],
+      [
+       "The Commons",
+       "A small house",
+       "1 Anchor"
+      ],
+      [
+       "The Commons",
+       "A craftsman’s house and workshop",
+       "2 Anchors"
+      ],
+      [
+       "The old quarter",
+       "A townhouse",
+       "6 Anchors"
+      ],
+      [
+       "The scholar-quarter",
+       "A room",
+       "5 Tides"
+      ],
+      [
+       "The scholar-quarter",
+       "A townhouse",
+       "8 Anchors"
+      ],
+      [
+       "The banking quarter",
+       "A townhouse",
+       "10 Anchors"
+      ],
+      [
+       "The Silk Ring",
+       "A townhouse",
+       "15 Anchors and up"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "To buy",
+    "paragraphs": [
+     "A house sells for about fifteen years of its rent. The bare lot is worth a third of the house. On the water, a lot costs double: in the Lower Harbor, a workshop’s worth of ground with its feet in the bay goes for some 20 Orsals."
+    ],
+    "table": {
+     "caption": "Houses and lots in Goldwind",
+     "headers": [
+      "Where",
+      "The house",
+      "The lot alone"
+     ],
+     "rows": [
+      [
+       "The Tangle, a small house",
+       "5 Orsals",
+       "2 Orsals"
+      ],
+      [
+       "The Commons, a small house",
+       "15 Orsals",
+       "5 Orsals"
+      ],
+      [
+       "A craftsman’s house and workshop",
+       "30 Orsals",
+       "10 Orsals"
+      ],
+      [
+       "The old quarter, a townhouse",
+       "90 Orsals",
+       "30 Orsals"
+      ],
+      [
+       "The banking quarter, a townhouse",
+       "150 Orsals",
+       "50 Orsals"
+      ],
+      [
+       "The upper rings, a townhouse",
+       "200 Orsals and up",
+       "Not for sale"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Ground nobody will sell you",
+    "paragraphs": [
+     "Money opens most doors in Goldwind. These it only knocks at."
+    ],
+    "list": [
+     "**The two highest rings.** Most of the ground is House Vol Kaern’s, leased by the generation. You can buy the house, hang your arms over the door and die in it, and your grandchildren will still be paying for what is underneath.",
+     "**The Rose District.** Seraphine Vasseur owns every lease on the street but one. She rents gladly. She has never sold so much as a doorstep."
+    ]
+   },
+   {
+    "title": "What moves the price",
+    "paragraphs": [
+     "Two houses on the same street are never the same price, and both owners can explain why."
+    ],
+    "list": [
+     "**It goes up for** a well of its own, a hot bath, Krysta lamps, a stable, a shopfront, registered wards, or a window on the water.",
+     "**It goes down for** a leaking roof, a tavern through the wall, the smell of the Smokes when the wind turns, or a cellar that remembers the last King Tide.",
+     "**It goes down and nobody says why.** Ask the neighbors. If they ask you first whether you have already signed, do not sign."
+    ]
+   },
+   {
+    "title": "What it means",
+    "paragraphs": [
+     "A laborer earns an Anchor a month. A third of it goes for a room, and a family’s two rooms take half, which is why in the Commons everybody in the house works, and why the ones who do not are the very old, the very small and the sick.",
+     "To buy the smallest house in the Commons, a laborer would have to put by every Bit of fifteen years’ pay and not eat in the meantime. Most of the houses there are owned by someone who has never climbed their stairs."
+    ]
+   },
+   {
+    "title": "Outside the capital",
+    "paragraphs": [
+     "In an ordinary port, a craftsman’s house and workshop rents for 5 Tides a month and sells for 8 Orsals. On an outer island a fisher’s cottage is a single Orsal, and it comes with the nets. The Houses and Rents tool in Adventurers works out the price for other towns, and for whatever the house has in it."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Three weeks I’ve been looking for a room under two Tides. I found one. It was a stair.” (a deckhand in the Lower Harbor)",
+     "“Number nine has been empty since spring at half the price. It’s dry, it’s quiet, it’s got a stove. The cat won’t go past the gate.” (a washerwoman of the Commons)",
+     "“A lease comes due on the Council ring this year. The house that holds it has started being very kind to the Vol Kaerns.” (a notary’s clerk)"
+    ]
+   },
+   {
+    "title": "At the table",
+    "paragraphs": [],
+    "list": [
+     "The party inherits a house in the Tangle. The deed is real. So is the family that has been living there for eleven years.",
+     "A landlord wants a tenant out before the Still Days freeze the debts, and offers the party half a year’s rent to see to it.",
+     "Someone sells the same house in the old quarter to three buyers on the same Coinsday, and one of the three is the party.",
+     "The cheap house is haunted, and the ghost has opinions about the curtains."
+    ]
+   }
+  ]
  },
  {
   "id": "first-dragons",

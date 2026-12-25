@@ -8866,6 +8866,676 @@
     ]
    ],
    "ref": "coinsday-reading#/sections/2/table/rows/12"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Tangle",
+     "A room",
+     "2 Tides"
+    ],
+    "es": [
+     "La Maraña",
+     "Un cuarto",
+     "2 Mareas"
+    ]
+   },
+   "bits": [
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons",
+     "Share of a room, among three",
+     "1 Tide and 3 Bits"
+    ],
+    "es": [
+     "El Común",
+     "Parte de un cuarto, entre tres",
+     "1 Marea y 3 Olas"
+    ]
+   },
+   "bits": [
+    [
+     10,
+     10
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/1"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The lower rings",
+     "A room of one’s own",
+     "3 Tides"
+    ],
+    "es": [
+     "Los anillos bajos",
+     "Cuarto propio",
+     "3 Mareas"
+    ]
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/2"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons",
+     "Two rooms, for a family",
+     "5 Tides"
+    ],
+    "es": [
+     "El Común",
+     "Dos cuartos, para una familia",
+     "5 Mareas"
+    ]
+   },
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/3"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons",
+     "A small house",
+     "1 Anchor"
+    ],
+    "es": [
+     "El Común",
+     "Una casita",
+     "1 Ancla"
+    ]
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/4"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons",
+     "A craftsman’s house and workshop",
+     "2 Anchors"
+    ],
+    "es": [
+     "El Común",
+     "Casa de artesano con taller",
+     "2 Anclas"
+    ]
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/5"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The old quarter",
+     "A townhouse",
+     "6 Anchors"
+    ],
+    "es": [
+     "El barrio viejo",
+     "Casa de ciudad",
+     "6 Anclas"
+    ]
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/6"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The scholar-quarter",
+     "A room",
+     "5 Tides"
+    ],
+    "es": [
+     "El barrio de los estudiosos",
+     "Un cuarto",
+     "5 Mareas"
+    ]
+   },
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/7"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The scholar-quarter",
+     "A townhouse",
+     "8 Anchors"
+    ],
+    "es": [
+     "El barrio de los estudiosos",
+     "Casa de ciudad",
+     "8 Anclas"
+    ]
+   },
+   "bits": [
+    [
+     800,
+     800
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/8"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The banking quarter",
+     "A townhouse",
+     "10 Anchors"
+    ],
+    "es": [
+     "El barrio de la banca",
+     "Casa de ciudad",
+     "10 Anclas"
+    ]
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/9"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Silk Ring",
+     "A townhouse",
+     "15 Anchors and up"
+    ],
+    "es": [
+     "El Anillo de Seda",
+     "Casa de ciudad",
+     "15 Anclas para arriba"
+    ]
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/10"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Tangle, a small house",
+     "5 Orsals",
+     "2 Orsals"
+    ],
+    "es": [
+     "La Maraña, una casita",
+     "5 Orsales",
+     "2 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     5000,
+     5000
+    ],
+    [
+     2000,
+     2000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons, a small house",
+     "15 Orsals",
+     "5 Orsals"
+    ],
+    "es": [
+     "El Común, una casita",
+     "15 Orsales",
+     "5 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     15000,
+     15000
+    ],
+    [
+     5000,
+     5000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/1"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "A craftsman’s house and workshop",
+     "30 Orsals",
+     "10 Orsals"
+    ],
+    "es": [
+     "Casa de artesano con taller",
+     "30 Orsales",
+     "10 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     30000,
+     30000
+    ],
+    [
+     10000,
+     10000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/2"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The old quarter, a townhouse",
+     "90 Orsals",
+     "30 Orsals"
+    ],
+    "es": [
+     "El barrio viejo, casa de ciudad",
+     "90 Orsales",
+     "30 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     90000,
+     90000
+    ],
+    [
+     30000,
+     30000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/3"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The banking quarter, a townhouse",
+     "150 Orsals",
+     "50 Orsals"
+    ],
+    "es": [
+     "El barrio de la banca, casa de ciudad",
+     "150 Orsales",
+     "50 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     150000,
+     150000
+    ],
+    [
+     50000,
+     50000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/4"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The upper rings, a townhouse",
+     "200 Orsals and up",
+     "Not for sale"
+    ],
+    "es": [
+     "Los anillos altos, casa de ciudad",
+     "200 Orsales para arriba",
+     "No se vende"
+    ]
+   },
+   "bits": [
+    [
+     200000,
+     200000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/5"
   }
  ],
  "mentions": [
@@ -20723,6 +21393,139 @@
    "ref": "price-list#/sections/11/paragraphs/0"
   },
   {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A room in the lower rings: 3 Tides a month",
+    "es": "Un cuarto en los anillos bajos: 3 Mareas al mes"
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A small house in the Commons: 1 Anchor a month, or 15 Orsals to buy",
+    "es": "Una casita en el Común: 1 Ancla al mes, o 15 Orsales para comprar"
+   },
+   "bits": [
+    [
+     100,
+     100
+    ],
+    [
+     15000,
+     15000
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/1"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "An upper-ring townhouse: from 15 Anchors a month, or 200 Orsals to buy",
+    "es": "Una casa de ciudad en los anillos altos: desde 15 Anclas al mes, o 200 Orsales para comprar"
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ],
+    [
+     200000,
+     200000
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/2"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "At the bottom, in the Tangle, a room costs two Tides and shares its walls with the neighbors’ quarrels.",
+    "es": "Abajo, en la Maraña, un cuarto cuesta dos Mareas y comparte paredes con los pleitos de los vecinos."
+   },
+   "bits": [
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/0/paragraphs/1"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "On the water, a lot costs double: in the Lower Harbor, a workshop’s worth of ground with its feet in the bay goes for some 20 Orsals.",
+    "es": "Frente al agua, un lote cuesta el doble: en el Puerto Bajo, suelo para un taller con los pies en la bahía sale en unos 20 Orsales."
+   },
+   "bits": [
+    [
+     20000,
+     20000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/paragraphs/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A laborer earns an Anchor a month.",
+    "es": "Un obrero gana un Ancla al mes."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/5/paragraphs/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "In an ordinary port, a craftsman’s house and workshop rents for 5 Tides a month and sells for 8 Orsals.",
+    "es": "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     50,
+     50
+    ],
+    [
+     8000,
+     8000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/6/paragraphs/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "rumor",
+   "text": {
+    "en": "“Three weeks I’ve been looking for a room under two Tides.",
+    "es": "«Llevo tres semanas buscando un cuarto por menos de dos Mareas."
+   },
+   "bits": [
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/7/paragraphs/0"
+  },
+  {
    "entry": "house-ostrel",
    "kind": "documented",
    "text": {
@@ -25570,6 +26373,99 @@
    ],
    "ref": "price-list#/sections/11/paragraphs/0",
    "period": null
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A room in the lower rings: 3 Tides a month",
+    "es": "Un cuarto en los anillos bajos: 3 Mareas al mes"
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/0",
+   "period": "month"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A small house in the Commons: 1 Anchor a month, or 15 Orsals to buy",
+    "es": "Una casita en el Común: 1 Ancla al mes, o 15 Orsales para comprar"
+   },
+   "bits": [
+    [
+     100,
+     100
+    ],
+    [
+     15000,
+     15000
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/1",
+   "period": "month"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "An upper-ring townhouse: from 15 Anchors a month, or 200 Orsals to buy",
+    "es": "Una casa de ciudad en los anillos altos: desde 15 Anclas al mes, o 200 Orsales para comprar"
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ],
+    [
+     200000,
+     200000
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/2",
+   "period": "month"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A laborer earns an Anchor a month.",
+    "es": "Un obrero gana un Ancla al mes."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/5/paragraphs/0",
+   "period": "month"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "In an ordinary port, a craftsman’s house and workshop rents for 5 Tides a month and sells for 8 Orsals.",
+    "es": "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     50,
+     50
+    ],
+    [
+     8000,
+     8000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/6/paragraphs/0",
+   "period": "month"
   },
   {
    "entry": "sunspine-run",

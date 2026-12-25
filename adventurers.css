@@ -430,3 +430,14 @@ html.sb-open{overflow:hidden}
 html[data-theme='day'] .ko-root .ko-kicker,html[data-theme='day'] .ko-root .ko-identity,html[data-theme='day'] .ko-root .ko-stat strong{color:#77531f}
 html[data-theme='day'] .ko-root .ko-search{background:rgba(255,255,255,.38)}
 html[data-theme='day'] .ko-root .ko-sheet{background:rgba(255,255,255,.25)}
+
+/* Houses and rents */
+.hm-select{width:100%;max-width:420px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);font-size:16px}
+#hm [hidden]{display:none!important}
+#hm .hm-sub{margin-top:28px}
+#hm .hm-extra b{font-weight:600;opacity:.7;white-space:nowrap}
+#hm .kr-chips .adv-chip{min-height:44px}
+#hm .pack-actions{margin-top:20px}
+.hm-bar{position:sticky;top:68px;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;margin:12px -2px 0;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.hm-bar span{color:var(--muted);font-size:13px}
+.hm-bar strong{font:normal 21px/1.25 var(--serif);color:var(--ink)}

@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 106
+   "linkedFrom": 107
   },
   {
    "id": "hunters-citadel",
@@ -2746,7 +2746,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 18
+   "linkedFrom": 19
   },
   {
    "id": "lower-harbor",
@@ -2864,7 +2864,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 7
+   "linkedFrom": 8
   },
   {
    "id": "gullmarket",
@@ -2998,7 +2998,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 4
+   "linkedFrom": 5
   },
   {
    "id": "kitehill",
@@ -3855,7 +3855,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 1
+   "linkedFrom": 2
   }
  ],
  "network": {
@@ -5532,7 +5532,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 106,
+    "linkedFrom": 107,
     "legs": 8
    }
   ]
