@@ -15,14 +15,16 @@ const MOD = "(?:(?:viej[oa]|antigu[oa]|buen|gran|pequen[oa]|old|abandoned|little
 const WHO = "(?:[\\p{L}'-]+'s )?";
 const OF = "(?: (?:abandonad[oa]|viej[oa]))?(?: (?:de(?: la| los| las)?|del|of(?: the)?) (?:(?:su|tu|mi|nuestra|her|his|their|your|my|our) )?[\\p{L}'-]+){0,3}";
 const HEAD = `${ART.slice(0, -1)}|[\\p{L}-]+'s) ${MOD}(?:${PERSON}|${PLACE})${E}(?:'s (?:${PLACE})${E})?${OF}`;
-const GO = "(?:vamos|vamonos|vayamos|voy|ir(?:nos|me)?|nos vamos|me voy|llegamos|lleguemos|llego|llegar|llev(?:a|e|es|as|en|ar)(?:nos|me)|(?:nos|me) llev(?:a|e|es|as|en)|gui(?:a|e|ar)(?:nos|me)|(?:nos|me) gui(?:a|e|es|as)|segu(?:imos|ir)|sigo|sigamos|caminamos|camino|caminemos|corremos|corro|salimos|salgo|partimos|pasemos|pasamos|continuamos|continuemos|acompan\\p{L}+|visit(?:o|amos|ar|emos)|go(?:ing)?|head(?:ing)?|walk|run|get|arrive|continue|(?:take|bring|lead|guide) (?:us|me)|follow|visit|set off)";
+const BACK = "(?:regres(?:o|a|amos|emos|ar)|volv(?:er|emos|amos)|vuelvo|return(?:ing)?(?= (?:now |back |all |together )?(?:to|with)(?![\\p{L}]))|(?:go|going|head|get|come) back|(?<=^\\s*)back)";
+const GO = "(?:" + BACK + "|busc(?:o|amos|ar)|vamos|vamonos|vayamos|voy|ir(?:nos|me)?|nos vamos|me voy|llegamos|lleguemos|llego|llegar|llev(?:a|e|es|as|en|ar)(?:nos|me)|(?:nos|me) llev(?:a|e|es|as|en)|gui(?:a|e|ar)(?:nos|me)|(?:nos|me) gui(?:a|e|es|as)|segu(?:imos|ir)|sigo|sigamos|caminamos|camino|caminemos|corremos|corro|salimos|salgo|partimos|pasemos|pasamos|continuamos|continuemos|acompan\\p{L}+|visit(?:o|amos|ar|emos)|go(?:ing)?|head(?:ing)?|walk|run|get|arrive|continue|(?:take|bring|lead|guide) (?:us|me)|follow|visit|set off)";
 const TO = "(?:donde|adonde|hasta|hacia|ante|frente a|a ver a|a buscar a|a hablar con|a visitar a?|a enfrentar a|a casa de|a|al|con|to see|to find|to talk (?:to|with)|to speak (?:to|with)|to meet|to confront|to visit|to|toward|towards|before|where|with)";
 const ASK = "(?:quiero|queremos|necesito|necesitamos|want to|need to|would like to) (?:ver a|hablar con|buscar a|encontrar a|enfrentar a|visitar a?|see|talk (?:to|with)|speak (?:to|with)|find|meet|confront|visit)";
-const TRIP = new RegExp(`${B}(?:${GO}(?: [\\p{L}'-]+){0,6}? ${TO}|(?:visito|visitamos|visitar|visit|${ASK})) ?(${HEAD}|${B}(?!(?:casas?|hogar|home|house)${E}(?! de| of))(?:${PERSON}|${PLACE})${E}${OF})`, 'u');
-const NOT = re("no|nunca|tampoco|ni|not|never|don'?t|won'?t|si|cuando|manana|mas tarde|luego|despues|algun dia|tal vez|quizas?|podriamos|recuerdo|if|when|tomorrow|later|maybe|perhaps|someday|could|might|remember|yesterday|ayer|dile|(?:dice|digo|pido) que|debia|deberia|debio|tenia que|tuvo que|tiene que|puede|puedes|should|supposed|had to|has to|you can|(?:she|he|they) can|fui|fuimos|went");
+const TRIP = new RegExp(`${B}(?:${GO}(?: [\\p{L}'-]+){0,6}? ${TO}|(?:visito|visitamos|visitar|visit|(?:busco|buscamos|busquemos|buscar)(?: al?)?|${ASK})) ?(${HEAD}|${B}(?!(?:casas?|hogar|home|house)${E}(?! de| of))(?:${PERSON}|${PLACE})${E}${OF})`, 'u');
+const NOT = re("no|nunca|tampoco|ni|not|never|don'?t|won'?t|si|cuando|manana|mas tarde|luego|despues|algun dia|tal vez|quizas?|podriamos|recuerdo|if|when|tomorrow|later|maybe|perhaps|someday|could|might|remember|yesterday|ayer|dile|debia|deberia|debio|tenia que|tuvo que|tiene que|puede|puedes|should|supposed|had to|has to|you can|(?:she|he|they) can|fui|fuimos|went");
 const quoteless = s => String(s).replace(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»/gu, m => ' '.repeat(m.length));
 // Folded letter by letter, so what matches can be given back with its accents and capitals.
-const even = s => { const n = String(s || '').normalize('NFC').replace(/’/gu, "'").replace(/\s/gu, ' '); return { n, f: [...n].map(c => { const x = fold(c); return x.length === c.length ? x : c.toLowerCase(); }).join('') }; };
+const even = s => { const n = String(s || '').normalize('NFC').replace(/’/gu, "'").replace(/\s/gu, ' '); // "Sí" is a yes, not an "if".
+  return { n, f: [...n.replace(/(?<![\p{L}])s[íÍ](?![\p{L}])/giu, 'sy')].map(c => { const x = fold(c); return x.length === c.length ? x : c.toLowerCase(); }).join('') }; };
 const tidy = s => s.replace(/\s+/gu, ' ').replace(/^(?:al|a) /iu, '').trim().slice(0, 70);
 
 function read(text, rule, open = false) {
@@ -32,9 +34,11 @@ function read(text, rule, open = false) {
     const start = at; at += part.length;
     if (!open && NOT.test(part.replace(/^\s*(?:si|no)\s*,/u, '')) || part.includes('¿') || f[start + part.length] === '?') continue;
     const m = part.match(rule); if (!m) continue;
+    // "Le digo que vuelva con el casero" sends somebody else.
+    if (!open && re('(?:dice|digo|pido|ask|tell) (?:que|(?:her|him|them) to)|dile').test(part.slice(0, m.index + m[0].length))) continue;
     const lead = m[0].slice(0, -m[1].length), tail = part.slice(m.index + m[0].length).trim();
     // "Camino con mi amiga" is company, not a destination; "llévanos con el casero" is.
-    if (!open && /(?:^| )(?:con|with) ?$/u.test(lead) && !/hablar|talk|speak/u.test(lead) && (!/llev|gui|vamos|take|bring|lead|guide/u.test(lead) || tail && !/^(?:ya|ahora|entonces|now|then|please|por favor|juntos)/u.test(tail))) continue;
+    if (!open && /(?:^| )(?:con|with) ?$/u.test(lead) && !/hablar|talk|speak/u.test(lead) && (!/llev|gui|vamos|regres|volv|vuelv|take|bring|lead|guide/u.test(lead) || tail && !/^(?:ya|ahora|entonces|now|then|please|por favor|juntos|juntas|y|para|a \p{L}+[aei]r(?:le|lo|la|les|los|las)?|and|to)(?![\p{L}])/u.test(tail))) continue;
     const i = start + m.index + m[0].length - m[1].length, bare = tidy(n.slice(i, i + m[1].length)), label = /(?:^| )(?:al|del) ?$/u.test(lead) && !/^(?:el|la) /iu.test(bare) ? 'el ' + bare : bare;
     if (!OWN_DOOR.test(fold(label).split(/ (?:de|del|of) /u)[0])) return label;
   }

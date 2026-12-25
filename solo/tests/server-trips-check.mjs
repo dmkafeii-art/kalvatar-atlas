@@ -50,3 +50,22 @@ for (const lang of ['es', 'en']) {
   const shop = await run(there, t.shop); ok(shop.state.history.clothingShop && !shop.state.history.storyPlace, lang + ' from there to a real shop');
 }
 console.log('server-trips-check: ' + checks + ' assertions passed');
+// "No me dejó regresar con el arrendador" and a line of Didi's given to Nell (owner, 25 December).
+{
+  const back = { es: ['Regresamos con el arrendador', 'Volvemos donde el arrendador', 'Quiero regresar con el arrendador', 'Regresamos con el arrendador y le digo que sí', 'Vamos con el arrendador a hablarle', 'Buscamos al arrendador', '(regresamos con el arrendador)'], en: ['We go back to the landlord', 'We return to the landlord', 'Back to the landlord', '(we return to the landlord)'] };
+  for (const lang of ['es', 'en']) {
+    const t = T[lang], s = make(lang), first = (await run(s, t.go[0], lang === 'es' ? '«Deben 180 Olas en total. La renta es de 60 Olas al mes», dice el arrendador.' : '“They owe 180 Bits in total. Rent is 60 Bits a month,” says the landlord.')).state, id = first.history.storyPlace.npc;
+    const home = (await run(first, lang === 'es' ? 'Nell, vamos a tu casa' : "Nell, let's go to your house")).state; ok(/Nell/.test(home.history.storyPlace.name[lang]) && home.history.storyPlace.npc !== id, lang + ' at her house');
+    for (const line of back[lang]) { const r = await run(home, line); eq(r.state.history.storyPlace?.npc, id, lang + ' back to him: ' + line); ok(seen.npcs.some(n => n.id === id), 'he is there'); }
+    const both = await run(home, lang === 'es' ? 'Regresamos con el arrendador y le pago la deuda y dos meses más' : 'We go back to the landlord and I pay the debt and two more months'); eq([both.state.history.storyPlace?.npc, both.state.purse.bits], [id, 200], lang + ' back and paid');
+    eq((await run(both.state, lang === 'es' ? 'Pago la deuda y dos meses más' : 'I pay the debt and two more months')).state.purse.bits, 200, 'once');
+  }
+  const { openingVoice } = await import('../server/lib/bound.mjs'), people = [{ id: 'n', name: 'Nell Brackwater' }, { id: 'd', name: 'Didi' }];
+  eq(openingVoice('Didi se aparta de la mesa y mira a Nell antes de dirigirse a ti.', '«Merit y yo pensamos seguir trabajando.»', ' Nell asiente. ', 'n', people), 'd');
+  eq(openingVoice('Didi sonríe.', '«Vamos.»', ' Nell asiente. ', 'n', people), 'd'); eq(openingVoice('Didi mira a Nell.', '«Vamos.»', ' El viento sopla. ', 'n', people), null);
+  const s = make('es'); s.npcs['local:didi'] = { ...structuredClone(s.npcs['local:nell']), id: 'local:didi', name: { en: 'Didi', es: 'Didi' }, status: 'present', memory: [] };
+  const text = 'Didi se aparta de la mesa y mira a Nell antes de dirigirse a ti. «Merit y yo pensamos seguir trabajando.» Nell asiente. «Me parece justo.»';
+  for (const first of ['local:nell', 'local:didi']) { const r = await E.playTurn({ state: structuredClone(s), action: { type: 'free', text: 'Las escucho' }, dice: diceRoller([10]), narrator: { ...dm(text), async narrate() { return { proposal: { narration: text, speaker: first, speech: [{ index: 0, npc: first }, { index: 1, npc: 'local:nell' }], choices: [], proposals: [], summary: 'x' }, usage: {} }; } } });
+  eq(r.response.speech.map(x => x.id), ['local:didi', 'local:nell'], 'each line to whoever said it'); eq(r.response.speaker.id, 'local:didi'); }
+  console.log('server-trips-check: ' + checks + ' assertions with returns and voices');
+}
