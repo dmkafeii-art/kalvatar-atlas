@@ -67,5 +67,17 @@ console.log('server-trips-check: ' + checks + ' assertions passed');
   const text = 'Didi se aparta de la mesa y mira a Nell antes de dirigirse a ti. «Merit y yo pensamos seguir trabajando.» Nell asiente. «Me parece justo.»';
   for (const first of ['local:nell', 'local:didi']) { const r = await E.playTurn({ state: structuredClone(s), action: { type: 'free', text: 'Las escucho' }, dice: diceRoller([10]), narrator: { ...dm(text), async narrate() { return { proposal: { narration: text, speaker: first, speech: [{ index: 0, npc: first }, { index: 1, npc: 'local:nell' }], choices: [], proposals: [], summary: 'x' }, usage: {} }; } } });
   eq(r.response.speech.map(x => x.id), ['local:didi', 'local:nell'], 'each line to whoever said it'); eq(r.response.speaker.id, 'local:didi'); }
+  // A beat with no name goes on with the speaker before it, whatever label came with the line.
+  const scenes = [
+    ['Didi se queda en silencio. «Bueno... esta es mi casa. Aquí vivimos todos.»\n\nSe vuelve hacia ti con una sonrisa enorme.\n\n«Idem, déjame decírselo yo a mamá, ¿sí?»\n\nNell sonríe y se lleva un dedo a los labios.', ['local:didi', 'local:didi']],
+    ['«Esta es mi casa», dice Didi. Nell se vuelve hacia ti. «Es preciosa.» Didi sonríe.', ['local:didi', 'local:nell']],
+    ['«Esta es mi casa», dice Didi. Se sonroja un poco. «Didi, es preciosa.» Nell sonríe.', ['local:didi', 'local:nell']],
+    ['«Esta es mi casa», dice Didi. Se vuelve hacia la puerta. «Es preciosa», dice Nell.', ['local:didi', 'local:nell']],
+  ];
+  for (const [text, want] of scenes) for (const second of ['local:nell', 'local:didi']) {
+    if (/Didi, es/.test(text) && second === 'local:didi') continue;
+    const r = await E.playTurn({ state: structuredClone(s), action: { type: 'free', text: 'Las escucho' }, dice: diceRoller([10]), narrator: { ...dm(text), async narrate() { return { proposal: { narration: text, speaker: 'local:didi', speech: [{ index: 0, npc: 'local:didi' }, { index: 1, npc: second }], choices: [], proposals: [], summary: 'x' }, usage: {} }; } } });
+    eq(r.response.speech.map(x => x.id), want, text + ' / ' + second);
+  }
   console.log('server-trips-check: ' + checks + ' assertions with returns and voices');
 }

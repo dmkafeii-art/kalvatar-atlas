@@ -84,10 +84,14 @@ export function turnedVoice(before, quote, people) {
 // The first line is Didi's. It takes the beat opening on one person and turning to speak, or the next beat opening on
 // the one the line was given to, as somebody who only then answers.
 const SPEAKS = new RegExp(`${B}(?:(?:antes de |para )?dirigir(?:se|te)|se dirige|toma la palabra|(?:te|les|nos) (?:habla|dice|pregunta|explica)|rompe el silencio|before (?:speaking|addressing|turning)|turns to you|speaks|addresses you|clears (?:her|his|their) throat)${L}`, 'u');
-export function openingVoice(before, quote, after, label, people) {
+// "«…» Se vuelve hacia ti con una sonrisa. «…» Nell sonríe": a beat with no name goes on with whoever spoke before it.
+const GOES_ON = new RegExp(`^[—–-]?\\s*(?:(?:luego|entonces|despues|y|then|and) )?(?:se|te|le|les|la|lo|baja|alza|levanta|sonrie|rie|suspira|asiente|niega|respira|traga|duda|mira|toma|aprieta|senala|hace|guarda|she|he|her|his)${L}`, 'u');
+export function openingVoice(before, quote, after, label, people, prev = null) {
   const sentences = String(before || '').trim().split(/(?<=[.!?…])\s+|\n+/u).filter(Boolean), beat = fold(sentences.at(-1) || '');
   const opens = (s, p) => new RegExp(`^[—–-]?\\s*${fold(p.name).split(' ')[0]}(?: [\\p{L}'’-]+)? \\p{L}`, 'u').test(s);
   const who = people.find(p => opens(beat, p)), mine = people.find(p => p.id === label);
+  const last = prev && prev !== label && people.find(p => p.id === prev), calls = p => new RegExp(`${B}${fold(p.name).split(' ')[0]}${L}`, 'u').test(fold(quote));
+  if (mine && last && GOES_ON.test(beat) && !people.some(p => new RegExp(`${B}${fold(p.name).split(' ')[0]}${L}`, 'u').test(fold(before))) && !calls(last) && opens(fold(String(after || '').trim()), mine)) return last.id;
   if (!who || !mine || who.id === label || new RegExp(`${B}${fold(who.name).split(' ')[0]}${L}`, 'u').test(fold(quote))) return null;
   return SPEAKS.test(beat) || opens(fold(String(after || '').trim()), mine) ? who.id : null;
 }

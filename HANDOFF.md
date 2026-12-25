@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: a beat with no name (`flare/solo-voices`)
+
+- Owner screenshot: "«…» Se vuelve hacia ti. «Idem, déjame decírselo yo a mamá» Nell sonríe…" gave Didi's line to Nell. A beat with no name now goes on with whoever spoke before it, unless the line calls them by name or the prose says who said it. `openingVoice`; checks in `server-trips-check.mjs`.
+
 ## 25 Dec — Flare: no more `local_model_call` (`flare/solo-local-turn`)
 
 - Owner screenshot: "Regresamos con el arrendador y le pago la deuda…" was refused with `local_model_call`. The service forecasts which turns need no DM (`isLocalDeal`, `isLocalMarket`…); when the forecast is wrong the turn was refused, and every retry too.
