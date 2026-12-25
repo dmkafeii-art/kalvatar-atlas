@@ -2951,6 +2951,10 @@
    [
     "Found in",
     "Every harbor in the islands"
+   ],
+   [
+    "Kept by",
+    "Okram"
    ]
   ],
   "source": "Beasts and Companions · p. 2",
@@ -3040,6 +3044,10 @@
    [
     "Found in",
     "Granaries, mills, and lighthouse lofts; most common in the Central Heartland"
+   ],
+   [
+    "Kept by",
+    "Eo"
    ]
   ],
   "source": "Beasts and Companions · p. 3",
@@ -3118,6 +3126,10 @@
    [
     "Found in",
     "Everywhere along the trade lanes; first came out of the Southern Wilds"
+   ],
+   [
+    "Kept by",
+    "Veshanna the Two-Faced"
    ]
   ],
   "source": "Beasts and Companions · p. 4",
@@ -3195,6 +3207,10 @@
    [
     "Found in",
     "Hedgerows, gardens, and tailors' back doors everywhere"
+   ],
+   [
+    "Kept by",
+    "The Sword"
    ]
   ],
   "source": "Beasts and Companions · p. 5",
@@ -3272,6 +3288,10 @@
    [
     "Found in",
     "Teahouses, watch-houses, and windowsills everywhere"
+   ],
+   [
+    "Kept by",
+    "Castellyn"
    ]
   ],
   "source": "Beasts and Companions · p. 6",
@@ -3386,6 +3406,10 @@
    [
     "Great auroc",
     "Two or three storeys tall"
+   ],
+   [
+    "Kept by",
+    "Eo"
    ]
   ],
   "source": "Volume VI; Beasts and Companions",
@@ -3751,7 +3775,8 @@
    "pocket-rainfrog",
    "button-badger",
    "teacup-moth",
-   "chartback-tortoise"
+   "chartback-tortoise",
+   "beasts-of-the-gods"
   ]
  },
  {
@@ -6537,6 +6562,10 @@
    [
     "Found in",
     "Every hearth in the islands"
+   ],
+   [
+    "Kept by",
+    "Eo and The Hunger That Warms"
    ]
   ],
   "source": "Beasts and Companions · p. 7",
@@ -6614,6 +6643,10 @@
    [
     "Found in",
     "Ships, inns, and teahouses everywhere"
+   ],
+   [
+    "Kept by",
+    "Skaia"
    ]
   ],
   "source": "Beasts and Companions · p. 7",
@@ -6691,6 +6724,10 @@
    [
     "Found in",
     "Everywhere; given at weddings, partnerships, and long partings"
+   ],
+   [
+    "Kept by",
+    "Liora of the Open Heart and Veriden the Oathkeeper"
    ]
   ],
   "source": "Beasts and Companions · p. 8",
@@ -6780,6 +6817,10 @@
    [
     "Found in",
     "Everywhere, and rare"
+   ],
+   [
+    "Kept by",
+    "Memnara"
    ]
   ],
   "source": "Beasts and Companions · p. 8",
@@ -6857,6 +6898,10 @@
    [
     "Found in",
     "Ships, wharves, and rope-walks"
+   ],
+   [
+    "Kept by",
+    "Rhor"
    ]
   ],
   "source": "Beasts and Companions · p. 10",
@@ -6932,6 +6977,10 @@
    [
     "Found in",
     "The bilges of ships everywhere"
+   ],
+   [
+    "Kept by",
+    "Hask"
    ]
   ],
   "source": "Beasts and Companions · p. 10",
@@ -7002,6 +7051,10 @@
    [
     "Found in",
     "Pirate havens and the rougher harbors"
+   ],
+   [
+    "Kept by",
+    "Liora of the Open Heart"
    ]
   ],
   "source": "Beasts and Companions · p. 11",
@@ -7072,6 +7125,10 @@
    [
     "Found in",
     "Fishing coasts from the Northern Frontier to the ice"
+   ],
+   [
+    "Kept by",
+    "Okram"
    ]
   ],
   "source": "Beasts and Companions · p. 11",
@@ -7148,6 +7205,10 @@
    [
     "Found in",
     "Noble tables of the Heartland; born in the Southern Wilds"
+   ],
+   [
+    "Kept by",
+    "Dhulvessa"
    ]
   ],
   "source": "Beasts and Companions · p. 12",
@@ -7224,6 +7285,10 @@
    [
     "Found in",
     "The markets of the Heartland"
+   ],
+   [
+    "Kept by",
+    "Idel"
    ]
   ],
   "source": "Beasts and Companions · p. 12",
@@ -7295,6 +7360,10 @@
    [
     "Found in",
     "Counting-houses and clerks' desks in every port"
+   ],
+   [
+    "Kept by",
+    "Eliol"
    ]
   ],
   "source": "Beasts and Companions · p. 13",
@@ -7366,6 +7435,10 @@
    [
     "Found in",
     "Sail-lofts and tailors' shops, in the Heartland and beyond"
+   ],
+   [
+    "Kept by",
+    "Nethis"
    ]
   ],
   "source": "Beasts and Companions · p. 13",
@@ -7437,6 +7510,10 @@
    [
     "Found in",
     "The balconies and roofs of Goldwind"
+   ],
+   [
+    "Kept by",
+    "Kessa of the Crossroads"
    ]
   ],
   "source": "Beasts and Companions · p. 14",
@@ -7507,6 +7584,10 @@
    [
     "Found in",
     "Silverport, and every gaming house in the Heartland"
+   ],
+   [
+    "Kept by",
+    "Fortura the Fickle"
    ]
   ],
   "source": "Beasts and Companions · p. 14",
@@ -7583,6 +7664,10 @@
    [
     "Found in",
     "The University of Kalvatar, and every library in the islands"
+   ],
+   [
+    "Kept by",
+    "Eliol"
    ]
   ],
   "source": "Beasts and Companions · p. 15",
@@ -7664,6 +7749,10 @@
    [
     "Found in",
     "The Northern Frontier"
+   ],
+   [
+    "Kept by",
+    "The Wyrm in the Fold"
    ]
   ],
   "source": "Beasts and Companions · p. 15",
@@ -7734,6 +7823,10 @@
    [
     "Found in",
     "The Northern Frontier"
+   ],
+   [
+    "Kept by",
+    "Kessa of the Crossroads"
    ]
   ],
   "source": "Beasts and Companions · p. 16",
@@ -7804,6 +7897,10 @@
    [
     "Found in",
     "The Northern Frontier"
+   ],
+   [
+    "Kept by",
+    "Memnara"
    ]
   ],
   "source": "Beasts and Companions · p. 17",
@@ -7874,6 +7971,10 @@
    [
     "Found in",
     "The hedgerows of the Northern Frontier"
+   ],
+   [
+    "Kept by",
+    "Skaia"
    ]
   ],
   "source": "Beasts and Companions · p. 17",
@@ -7951,6 +8052,10 @@
    [
     "Found in",
     "The mines and customs houses of the Northern Frontier"
+   ],
+   [
+    "Kept by",
+    "Galdrhun"
    ]
   ],
   "source": "Beasts and Companions · p. 18",
@@ -8027,6 +8132,10 @@
    [
     "Found in",
     "The Southern Wilds, and Jakupur above all"
+   ],
+   [
+    "Kept by",
+    "Brother Dog"
    ]
   ],
   "source": "Beasts and Companions · p. 18",
@@ -8095,6 +8204,10 @@
    [
     "Found in",
     "The Southern Wilds, wherever the Faewild is near"
+   ],
+   [
+    "Kept by",
+    "Varneth"
    ]
   ],
   "source": "Beasts and Companions · p. 19",
@@ -8170,6 +8283,10 @@
    [
     "Found in",
     "The Southern Wilds"
+   ],
+   [
+    "Kept by",
+    "Maela the Mender"
    ]
   ],
   "source": "Beasts and Companions · p. 19",
@@ -8253,6 +8370,10 @@
    [
     "Found in",
     "The Southern Wilds"
+   ],
+   [
+    "Kept by",
+    "Kessa of the Crossroads"
    ]
   ],
   "source": "Beasts and Companions · p. 20",
@@ -8322,6 +8443,10 @@
    [
     "Found in",
     "The Icy Expanse"
+   ],
+   [
+    "Kept by",
+    "Morthryn"
    ]
   ],
   "source": "Beasts and Companions · p. 20",
@@ -8392,6 +8517,10 @@
    [
     "Found in",
     "The Icy Expanse, and graveyards everywhere"
+   ],
+   [
+    "Kept by",
+    "Memnara"
    ]
   ],
   "source": "Beasts and Companions · p. 21",
@@ -8462,6 +8591,10 @@
    [
     "Found in",
     "The fog-seas of the Icy Expanse"
+   ],
+   [
+    "Kept by",
+    "Ezra"
    ]
   ],
   "source": "Beasts and Companions · p. 21",
@@ -8531,6 +8664,10 @@
    [
     "Found in",
     "Pearl-diving harbors, and wherever the Coral peoples have friends"
+   ],
+   [
+    "Kept by",
+    "The Drowning Mother"
    ]
   ],
   "source": "Beasts and Companions · p. 22",
@@ -8608,6 +8745,10 @@
    [
     "Found in",
     "The windowsills of the Coral Courts' friends ashore"
+   ],
+   [
+    "Kept by",
+    "The Drowning Mother"
    ]
   ],
   "source": "Beasts and Companions · p. 22",
@@ -8685,6 +8826,10 @@
    [
     "Found in",
     "The Hunters' Lodges, beside their Pathfinders and monster hunters"
+   ],
+   [
+    "Kept by",
+    "Brother Dog"
    ]
   ],
   "source": "Beasts and Companions · p. 25",
@@ -8761,6 +8906,10 @@
    [
     "Found in",
     "The Pocchin caravans"
+   ],
+   [
+    "Kept by",
+    "Cael the Vintner"
    ]
   ],
   "source": "Beasts and Companions · p. 27",
@@ -8843,6 +8992,10 @@
    [
     "Found in",
     "Every coast: the lifeboat stations, and the Armada's great ships"
+   ],
+   [
+    "Kept by",
+    "Brother Dog"
    ]
   ],
   "source": "Beasts and Companions · p. 28",
@@ -8924,6 +9077,10 @@
    [
     "Found in",
     "Every busy harbor"
+   ],
+   [
+    "Kept by",
+    "Wanderlight the Far-Strider"
    ]
   ],
   "source": "Beasts and Companions · p. 28",
@@ -9004,6 +9161,10 @@
    [
     "Found in",
     "The reefs and hard passages of every region"
+   ],
+   [
+    "Kept by",
+    "Tholmar"
    ]
   ],
   "source": "Beasts and Companions · p. 29",
@@ -9084,6 +9245,10 @@
    [
     "Found in",
     "The Undertow's harbors"
+   ],
+   [
+    "Kept by",
+    "Sruth the Whisper-in-Coin"
    ]
   ],
   "source": "Beasts and Companions · p. 29",
@@ -9164,6 +9329,10 @@
    [
     "Found in",
     "The harbors and honeywrack beds of the Heartland"
+   ],
+   [
+    "Kept by",
+    "Eo"
    ]
   ],
   "source": "Beasts and Companions · p. 29",
@@ -9240,6 +9409,10 @@
    [
     "Found in",
     "The channels between the Heartland's islands"
+   ],
+   [
+    "Kept by",
+    "Okram"
    ]
   ],
   "source": "Beasts and Companions · p. 30",
@@ -9320,6 +9493,10 @@
    [
     "Found in",
     "The warehouses of Goldwind and the vaults of the Reckoners' Hall"
+   ],
+   [
+    "Kept by",
+    "Ezra"
    ]
   ],
   "source": "Beasts and Companions · p. 30",
@@ -9400,6 +9577,10 @@
    [
     "Found in",
     "The lower streets of Goldwind"
+   ],
+   [
+    "Kept by",
+    "Halvenir"
    ]
   ],
   "source": "Beasts and Companions · p. 31",
@@ -9492,6 +9673,10 @@
    [
     "Found in",
     "The forges of Aurelion, and smithies everywhere"
+   ],
+   [
+    "Kept by",
+    "Rhor"
    ]
   ],
   "source": "Beasts and Companions · p. 31",
@@ -9573,6 +9758,10 @@
    [
     "Found in",
     "The brightleaf terraces of Sunhold"
+   ],
+   [
+    "Kept by",
+    "Halvenir"
    ]
   ],
   "source": "Beasts and Companions · p. 31",
@@ -9654,6 +9843,10 @@
    [
     "Found in",
     "The silk-farms of Silverport"
+   ],
+   [
+    "Kept by",
+    "Iliriel"
    ]
   ],
   "source": "Beasts and Companions · p. 32",
@@ -9734,6 +9927,10 @@
    [
     "Found in",
     "The Tarvan country and the moors of Northreach"
+   ],
+   [
+    "Kept by",
+    "Eo"
    ]
   ],
   "source": "Beasts and Companions · p. 33",
@@ -9815,6 +10012,10 @@
    [
     "Found in",
     "The fishing villages of the Northern Frontier"
+   ],
+   [
+    "Kept by",
+    "Eo"
    ]
   ],
   "source": "Beasts and Companions · p. 34",
@@ -9896,6 +10097,10 @@
    [
     "Found in",
     "The Krysta mines"
+   ],
+   [
+    "Kept by",
+    "The Sleeping Giant"
    ]
   ],
   "source": "Beasts and Companions · p. 34",
@@ -9976,6 +10181,10 @@
    [
     "Found in",
     "The rivers of the Nine Mouths"
+   ],
+   [
+    "Kept by",
+    "Aoifel"
    ]
   ],
   "source": "Beasts and Companions · p. 35",
@@ -10056,6 +10265,10 @@
    [
     "Found in",
     "The Icy Expanse"
+   ],
+   [
+    "Kept by",
+    "Oorah"
    ]
   ],
   "source": "Beasts and Companions · p. 35",
@@ -10130,6 +10343,10 @@
    [
     "Found in",
     "Frosthold and the whaling seas"
+   ],
+   [
+    "Kept by",
+    "Lilim"
    ]
   ],
   "source": "Beasts and Companions · p. 35",
@@ -10210,6 +10427,10 @@
    [
     "Found in",
     "The Coral Courts, and the market harbors that trade with them"
+   ],
+   [
+    "Kept by",
+    "Rhor"
    ]
   ],
   "source": "Beasts and Companions · p. 36",
@@ -10291,6 +10512,10 @@
    [
     "Found in",
     "The Coral Courts"
+   ],
+   [
+    "Kept by",
+    "Lilim"
    ]
   ],
   "source": "Beasts and Companions · p. 36",
@@ -10372,6 +10597,10 @@
    [
     "Found in",
     "The streets of the coral cities"
+   ],
+   [
+    "Kept by",
+    "The Nameless God"
    ]
   ],
   "source": "Beasts and Companions · p. 37",
@@ -10452,6 +10681,10 @@
    [
     "Found in",
     "The reef pens of the Coral peoples, and the dye-works of Pearl Groove"
+   ],
+   [
+    "Kept by",
+    "Iliriel"
    ]
   ],
   "source": "Beasts and Companions · p. 37",
@@ -10533,6 +10766,10 @@
    [
     "Found in",
     "The dwarven tunnels, and the mines of the Northern Frontier"
+   ],
+   [
+    "Kept by",
+    "The Sleeping Giant"
    ]
   ],
   "source": "Beasts and Companions · p. 37",
@@ -10673,6 +10910,10 @@
    [
     "Trades",
     "Surveyors, notaries, healers"
+   ],
+   [
+    "Kept by",
+    "Veriden the Oathkeeper"
    ]
   ],
   "source": "Beasts and Companions · pp. 23–25",
@@ -10761,6 +11002,10 @@
    [
     "Sale",
     "Never sold"
+   ],
+   [
+    "Kept by",
+    "Castellyn"
    ]
   ],
   "source": "Beasts and Companions · pp. 26–27",
@@ -25147,6 +25392,10 @@
     "a chain wound around a fist"
    ],
    [
+    "Animal",
+    "the python"
+   ],
+   [
     "Worship",
     "among the slaver-rings, and never openly in Council lands"
    ],
@@ -25165,7 +25414,8 @@
    "sevrin-the-chainbreaker",
    "vautun-the-ledger-keeper",
    "great-slave-rebellion",
-   "southern-wilds"
+   "southern-wilds",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25274,6 +25524,10 @@
    [
     "Seat",
     "the Laughing Garden"
+   ],
+   [
+    "Animal",
+    "the otter"
    ]
   ],
   "source": "The Pantheon",
@@ -25294,7 +25548,8 @@
    "spring-court",
    "faewild-politics",
    "morthryn-the-pale-empress-of-air-and-ending",
-   "wyrm-in-the-fold"
+   "wyrm-in-the-fold",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25351,6 +25606,10 @@
     "a wilted wreath"
    ],
    [
+    "Animal",
+    "the mosquito"
+   ],
+   [
     "Worship",
     "forbidden; the Menders and the Registry both hunt it"
    ],
@@ -25370,7 +25629,8 @@
    "maela-the-mender",
    "pale-man",
    "plague-of-the-burning-sea",
-   "arcane-registry"
+   "arcane-registry",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25427,6 +25687,10 @@
     "a broken tower in flames"
    ],
    [
+    "Animal",
+    "the loose bull"
+   ],
+   [
     "Worship",
     "among raiders, on beaches, before a landing"
    ],
@@ -25446,7 +25710,8 @@
    "chaos",
    "twelve-flags",
    "armada",
-   "northern-frontier"
+   "northern-frontier",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25503,6 +25768,10 @@
     "a sword cooling on a black anvil"
    ],
    [
+    "Animal",
+    "the ram"
+   ],
+   [
     "Offerings",
     "the first blade of a forging, given to someone who will need it"
    ],
@@ -25523,7 +25792,8 @@
    "house-emberheart",
    "house-sunforge",
    "armada",
-   "crafts-and-guilds"
+   "crafts-and-guilds",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25597,6 +25867,10 @@
    [
     "Its people",
     "the native peoples, the Aethyn, the Galven, sailors"
+   ],
+   [
+    "Animal",
+    "the swift"
    ]
   ],
   "source": "The Pantheon",
@@ -25615,7 +25889,8 @@
    "badron-queen-of-feathers",
    "skaia",
    "tramica",
-   "stormcaller-vael"
+   "stormcaller-vael",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25672,6 +25947,10 @@
     "a pawprint"
    ],
    [
+    "Animal",
+    "the dog"
+   ],
+   [
     "Offerings",
     "the last of your food, shared with an animal"
    ],
@@ -25692,7 +25971,8 @@
    "halflings",
    "travel",
    "castellyn-the-open-hearth",
-   "eo"
+   "eo",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25749,6 +26029,10 @@
     "an overflowing cup"
    ],
    [
+    "Animal",
+    "the goat"
+   ],
+   [
     "Offerings",
     "the first cup of a new cask, poured out"
    ],
@@ -25769,7 +26053,8 @@
    "sunhold",
    "festivals-everywhere",
    "food-of-the-islands",
-   "okram"
+   "okram",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25826,6 +26111,10 @@
     "an open door, with bread upon the sill"
    ],
    [
+    "Animal",
+    "the hen"
+   ],
+   [
     "Offerings",
     "a place at the table for whoever knocks"
    ],
@@ -25849,7 +26138,8 @@
    "icy-expanse",
    "brother-dog",
    "hask-the-red-hand",
-   "driftborn"
+   "driftborn",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25913,6 +26203,10 @@
     "none; its faithful draw a broken ring"
    ],
    [
+    "Animal",
+    "none"
+   ],
+   [
     "Worship",
     "no temple, no priest, and shunned on every coast"
    ],
@@ -25930,7 +26224,8 @@
   "related": [
    "gods-of-the-pantheon",
    "law-the-sun-king",
-   "ungoreth-the-hollow-hunger"
+   "ungoreth-the-hollow-hunger",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -25987,6 +26282,10 @@
     "an hourglass"
    ],
    [
+    "Animal",
+    "the scarab"
+   ],
+   [
     "Offerings",
     "an hour given to something that cannot repay it"
    ],
@@ -26005,7 +26304,8 @@
    "fortura-the-fickle",
    "pale-man",
    "quiet-door",
-   "crafts-and-guilds"
+   "crafts-and-guilds",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26084,6 +26384,10 @@
    [
     "Her people",
     "the native peoples, the whalers, the coral courts"
+   ],
+   [
+    "Animal",
+    "the salmon"
    ]
   ],
   "source": "The Pantheon",
@@ -26101,7 +26405,8 @@
    "lilim",
    "mhavros",
    "sea-customs",
-   "icy-expanse"
+   "icy-expanse",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26158,6 +26463,10 @@
     "a mask with a wink"
    ],
    [
+    "Animal",
+    "the fox"
+   ],
+   [
     "Offerings",
     "a trick that hurts nobody, played on someone who deserves it"
    ],
@@ -26176,7 +26485,8 @@
    "fortura-the-fickle",
    "idel",
    "arcane-registry",
-   "games-and-pastimes"
+   "games-and-pastimes",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26244,6 +26554,10 @@
     "an open book under a single star"
    ],
    [
+    "Animal",
+    "the octopus"
+   ],
+   [
     "Holy days",
     "the convocations of his month"
    ],
@@ -26269,7 +26583,8 @@
    "gnomes",
    "skaia",
    "rhor",
-   "calendar"
+   "calendar",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26326,6 +26641,10 @@
     "a flame shaped like a hand"
    ],
    [
+    "Animal",
+    "the moth"
+   ],
+   [
     "Worship",
     "cults among the ambitious elite"
    ],
@@ -26348,7 +26667,8 @@
    "liora-of-the-open-heart",
    "goldwind",
    "noble-houses",
-   "orphanos"
+   "orphanos",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26405,6 +26725,10 @@
     "a mailed fist closed on a lightning bolt"
    ],
    [
+    "Animal",
+    "the eagle"
+   ],
+   [
     "Worship",
     "in private, among the powerful"
    ],
@@ -26423,7 +26747,8 @@
    "lilim",
    "abysm",
    "korthax-the-iron-crown",
-   "law-the-sun-king"
+   "law-the-sun-king",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26495,6 +26820,10 @@
     "a lit hearth"
    ],
    [
+    "Animal",
+    "the ox"
+   ],
+   [
     "Holy day",
     "Landing-Day, Eo 1st"
    ],
@@ -26518,7 +26847,8 @@
    "concord",
    "halflings",
    "festivals-everywhere",
-   "gods-of-the-pantheon"
+   "gods-of-the-pantheon",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26586,6 +26916,10 @@
     "a round shield"
    ],
    [
+    "Animal",
+    "the albatross"
+   ],
+   [
     "Holy day",
     "First-Sail"
    ],
@@ -26612,7 +26946,8 @@
    "concord",
    "festivals-everywhere",
    "calendar",
-   "hask-the-red-hand"
+   "hask-the-red-hand",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26669,6 +27004,10 @@
     "a pair of bone dice"
    ],
    [
+    "Animal",
+    "the gecko"
+   ],
+   [
     "Companion",
     "the fortune gecko, which her priests feed"
    ],
@@ -26692,7 +27031,8 @@
    "daelhir",
    "elcifer",
    "games-and-pastimes",
-   "kessa-of-the-crossroads"
+   "kessa-of-the-crossroads",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26838,7 +27178,8 @@
    "abyssara-the-black-below",
    "concord",
    "hask-the-red-hand",
-   "first-dragons"
+   "first-dragons",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26912,6 +27253,10 @@
    [
     "Its people",
     "the native peoples, the Liriath, the Florians, druids"
+   ],
+   [
+    "Animal",
+    "the jaguar"
    ]
   ],
   "source": "The Pantheon",
@@ -26931,7 +27276,8 @@
    "southern-wilds",
    "savage-lords",
    "aoifel-the-green-laugh",
-   "verdant-pact"
+   "verdant-pact",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -26988,6 +27334,10 @@
     "an antlered skull"
    ],
    [
+    "Animal",
+    "the stag"
+   ],
+   [
     "Offerings",
     "the heart of a clean kill, left for the forest"
    ],
@@ -27008,7 +27358,8 @@
    "elves",
    "hunters",
    "savage-lords",
-   "southern-wilds"
+   "southern-wilds",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27076,6 +27427,10 @@
     "a sickle wrapped in wheat"
    ],
    [
+    "Animal",
+    "the sow"
+   ],
+   [
     "Holy days",
     "the Bounty of the Sea"
    ],
@@ -27099,7 +27454,8 @@
    "concord",
    "okram",
    "festivals-everywhere",
-   "calendar"
+   "calendar",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27173,6 +27529,10 @@
    [
     "Its people",
     "the native peoples, the Cindren, smiths, the Emberhearts"
+   ],
+   [
+    "Animal",
+    "the salamander"
    ]
   ],
   "source": "The Pantheon",
@@ -27191,7 +27551,8 @@
    "house-emberheart",
    "kakankal-emperor-of-flames",
    "hearth-customs",
-   "eo"
+   "eo",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27259,6 +27620,10 @@
     "a coin on a string"
    ],
    [
+    "Animal",
+    "the jackdaw"
+   ],
+   [
     "Holy days",
     "the Festival of Winds"
    ],
@@ -27287,7 +27652,8 @@
    "the-great-flows",
    "kessa-of-the-crossroads",
    "festivals-everywhere",
-   "calendar"
+   "calendar",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27344,6 +27710,10 @@
     "a mirror framed in laurel"
    ],
    [
+    "Animal",
+    "the peacock"
+   ],
+   [
     "Offerings",
     "a flawed work destroyed by its maker"
    ],
@@ -27363,7 +27733,8 @@
    "goldwind",
    "house-alastor",
    "dress-and-the-five-glance-read",
-   "luxuries-of-the-isles"
+   "luxuries-of-the-isles",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27420,6 +27791,10 @@
     "a leaf and a tooth, balanced"
    ],
    [
+    "Animal",
+    "the bee"
+   ],
+   [
     "Offerings",
     "something planted that you will not live to harvest"
    ],
@@ -27440,7 +27815,8 @@
    "liriath",
    "elves",
    "southern-wilds",
-   "verdant-pact"
+   "verdant-pact",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27497,6 +27873,10 @@
     "three roads meeting"
    ],
    [
+    "Animal",
+    "the hare"
+   ],
+   [
     "Offerings",
     "a coin left at a crossroads"
    ],
@@ -27515,7 +27895,8 @@
    "travel",
    "idel",
    "wanderlight-the-far-strider",
-   "fortura-the-fickle"
+   "fortura-the-fickle",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27572,6 +27953,10 @@
     "a harp strung with gold"
    ],
    [
+    "Animal",
+    "the nightingale"
+   ],
+   [
     "Offerings",
     "a song sung in full, to whoever is there"
    ],
@@ -27591,7 +27976,8 @@
    "maela-the-mender",
    "eo",
    "games-and-pastimes",
-   "gods-of-the-pantheon"
+   "gods-of-the-pantheon",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27648,6 +28034,10 @@
     "a fly upon a skull"
    ],
    [
+    "Animal",
+    "the locust"
+   ],
+   [
     "Worship",
     "by famine-priests, in bad years, to ask her to pass by"
    ],
@@ -27668,7 +28058,8 @@
    "maela-the-mender",
    "sporrn",
    "quiet-door",
-   "dhulvessa"
+   "dhulvessa",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27725,6 +28116,10 @@
     "an iron crown"
    ],
    [
+    "Animal",
+    "the lion"
+   ],
+   [
     "Worship",
     "in private; in the Imperium his feast is held behind closed doors, and every great house attends"
    ],
@@ -27743,7 +28138,8 @@
    "magnus",
    "assios-and-the-wider-world",
    "memnara-the-unbroken-thread",
-   "elros"
+   "elros",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27800,6 +28196,10 @@
     "a grinning fanged maw"
    ],
    [
+    "Animal",
+    "the hyena"
+   ],
+   [
     "Offerings",
     "a night spent outside every wall"
    ],
@@ -27819,7 +28219,8 @@
    "green-hunter",
    "savage-lords",
    "southern-wilds",
-   "hask-the-red-hand"
+   "hask-the-red-hand",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27886,6 +28287,10 @@
     "a crowned sun"
    ],
    [
+    "Animal",
+    "the phoenix"
+   ],
+   [
     "Holy hour",
     "dawn"
    ],
@@ -27907,7 +28312,8 @@
    "lunia-the-lady-of-light",
    "veriden-the-oathkeeper",
    "gods-of-the-pantheon",
-   "hask-the-red-hand"
+   "hask-the-red-hand",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -27964,6 +28370,10 @@
     "a wave crowned with lightning"
    ],
    [
+    "Animal",
+    "the orca"
+   ],
+   [
     "Holy day",
     "First-Sail"
    ],
@@ -27992,7 +28402,8 @@
    "armada",
    "sea-pacts",
    "sea-customs",
-   "tholmar-the-star-wake"
+   "tholmar-the-star-wake",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28060,6 +28471,10 @@
     "two clasped hands"
    ],
    [
+    "Animal",
+    "the macaw"
+   ],
+   [
     "Holy day",
     "the Untying, Liora 18th"
    ],
@@ -28089,7 +28504,8 @@
    "elisse",
    "tramica",
    "festivals-of-the-heartland",
-   "calendar"
+   "calendar",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28146,6 +28562,10 @@
     "a white lamp"
    ],
    [
+    "Animal",
+    "the swan"
+   ],
+   [
     "Offerings",
     "a lamp kept burning through one whole night"
    ],
@@ -28163,7 +28583,8 @@
   "related": [
    "law-the-sun-king",
    "concord",
-   "gods-of-the-pantheon"
+   "gods-of-the-pantheon",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28220,6 +28641,10 @@
     "a green cross of bound reeds"
    ],
    [
+    "Animal",
+    "the sloth"
+   ],
+   [
     "Offerings",
     "clean linen, and a night’s watch at a bedside"
    ],
@@ -28241,7 +28666,8 @@
    "khadras",
    "concord",
    "learned-work",
-   "gods-of-the-pantheon"
+   "gods-of-the-pantheon",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28298,6 +28724,10 @@
     "a tower under a rising star"
    ],
    [
+    "Animal",
+    "the horse"
+   ],
+   [
     "Offerings",
     "a stone laid in something that will outlast you"
    ],
@@ -28317,7 +28747,8 @@
    "korthax-the-iron-crown",
    "humans",
    "exodus-and-the-landing",
-   "goldwind"
+   "goldwind",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28386,6 +28817,10 @@
     "an unbroken thread spun between two hands"
    ],
    [
+    "Animal",
+    "the owl"
+   ],
+   [
     "Holy days",
     "Storm-Watch"
    ],
@@ -28415,7 +28850,8 @@
    "southern-wilds",
    "festivals-everywhere",
    "tholmar-the-star-wake",
-   "calendar"
+   "calendar",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28482,6 +28918,10 @@
     "a black wave closing over a hand"
    ],
    [
+    "Animal",
+    "the anglerfish"
+   ],
+   [
     "Offerings",
     "nothing given willingly; sailors pay him to look away"
    ],
@@ -28505,7 +28945,8 @@
    "coral-peoples",
    "okram",
    "lilim",
-   "tholmar-the-star-wake"
+   "tholmar-the-star-wake",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28615,6 +29056,10 @@
    [
     "Seat",
     "the Pale Hall"
+   ],
+   [
+    "Animal",
+    "the ermine"
    ]
   ],
   "source": "The Pantheon",
@@ -28636,7 +29081,8 @@
    "fae",
    "winter-court",
    "faewild-politics",
-   "aoifel-the-green-laugh"
+   "aoifel-the-green-laugh",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28693,6 +29139,10 @@
     "a faceless mask"
    ],
    [
+    "Animal",
+    "the firefly"
+   ],
+   [
     "Offerings",
     "an hour of silence"
    ],
@@ -28709,7 +29159,8 @@
   "aliases": [],
   "related": [
    "memnara-the-unbroken-thread",
-   "gods-of-the-pantheon"
+   "gods-of-the-pantheon",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28766,6 +29217,10 @@
     "a lidless eye, weeping"
    ],
    [
+    "Animal",
+    "the nightjar"
+   ],
+   [
     "Worship",
     "forbidden; Skaia’s dream-readers watch for it"
    ],
@@ -28787,7 +29242,8 @@
    "greyhaven",
    "tramica",
    "ungoreth-the-hollow-hunger",
-   "dream-eaters"
+   "dream-eaters",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28850,6 +29306,10 @@
     "a sealed scroll"
    ],
    [
+    "Animal",
+    "the spider"
+   ],
+   [
     "Offerings",
     "a debt paid in full, on the day"
    ],
@@ -28870,7 +29330,8 @@
    "veriden-the-oathkeeper",
    "house-alastor",
    "vautun-the-ledger-keeper",
-   "faewild"
+   "faewild",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -28927,6 +29388,10 @@
     "a veiled face with one eye open"
    ],
    [
+    "Animal",
+    "the serpent"
+   ],
+   [
     "Offerings",
     "a secret, told to no one else"
    ],
@@ -28945,7 +29410,8 @@
    "skaia",
    "veil-of-shadows",
    "tramica",
-   "gods-of-the-pantheon"
+   "gods-of-the-pantheon",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29013,6 +29479,10 @@
     "a fishhook"
    ],
    [
+    "Animal",
+    "the sea turtle"
+   ],
+   [
     "Holy night",
     "the Lanterns of Unity, the last night of Okram"
    ],
@@ -29045,7 +29515,8 @@
    "festivals-everywhere",
    "calendar",
    "brine-brotherhood",
-   "lucy-grant"
+   "lucy-grant",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29102,6 +29573,10 @@
     "a ring of joined hands around a flame"
    ],
    [
+    "Animal",
+    "the penguin"
+   ],
+   [
     "Holy night",
     "the Ghostlight Vigil"
    ],
@@ -29126,7 +29601,8 @@
    "volvieg",
    "festivals-of-the-ice",
    "frosthold",
-   "castellyn-the-open-hearth"
+   "castellyn-the-open-hearth",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29183,6 +29659,10 @@
     "an open mouth with nothing behind it"
    ],
    [
+    "Animal",
+    "the gull"
+   ],
+   [
     "Worship",
     "none that anyone admits; the god is served by habit"
    ],
@@ -29201,7 +29681,8 @@
    "venkovolkos",
    "halvenir-the-reaper-of-grain",
    "ungoreth-the-hollow-hunger",
-   "elisse"
+   "elisse",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29258,6 +29739,10 @@
     "a white hand holding a closed book"
    ],
    [
+    "Animal",
+    "the vulture"
+   ],
+   [
     "Offerings",
     "a true record of how someone died"
    ],
@@ -29277,7 +29762,8 @@
    "tholmar-the-star-wake",
    "arcane-registry",
    "university",
-   "daelhir"
+   "daelhir",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29512,6 +29998,10 @@
    [
     "Seat",
     "the Noonhold"
+   ],
+   [
+    "Animal",
+    "the gamecock"
    ]
   ],
   "source": "The Pantheon",
@@ -29529,7 +30019,8 @@
    "varneth-the-threshold-warden",
    "fae",
    "summer-court",
-   "faewild-politics"
+   "faewild-politics",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29608,6 +30099,10 @@
    [
     "Its people",
     "the native peoples, the Sporrn, gravediggers, the old"
+   ],
+   [
+    "Animal",
+    "the burying beetle"
    ]
   ],
   "source": "The Pantheon",
@@ -29624,7 +30119,8 @@
    "pale-man",
    "memnara-the-unbroken-thread",
    "daelhir",
-   "hearth-customs"
+   "hearth-customs",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29692,6 +30188,10 @@
     "a hammer and a netting needle, crossed"
    ],
    [
+    "Animal",
+    "the crab"
+   ],
+   [
     "Holy days",
     "the Artisans’ Faire"
    ],
@@ -29720,7 +30220,8 @@
    "gnomes",
    "eliol",
    "goldwind",
-   "calendar"
+   "calendar",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29777,6 +30278,10 @@
     "a throne of frost"
    ],
    [
+    "Animal",
+    "the snow leopard"
+   ],
+   [
     "Worship",
     "in family chapels, behind the public altar"
    ],
@@ -29795,7 +30300,8 @@
    "noble-houses",
    "the-moot-of-banners",
    "memnara-the-unbroken-thread",
-   "morthryn-the-pale-empress-of-air-and-ending"
+   "morthryn-the-pale-empress-of-air-and-ending",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -29858,6 +30364,10 @@
     "a snapped iron collar"
    ],
    [
+    "Animal",
+    "the mule"
+   ],
+   [
     "Offerings",
     "a lock broken and left open"
    ],
@@ -29880,7 +30390,8 @@
    "memnara-the-unbroken-thread",
    "azhani",
    "chainbreakers",
-   "brassfield"
+   "brassfield",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30072,6 +30583,10 @@
     "a ring of stars around a closed eye"
    ],
    [
+    "Animal",
+    "the whale"
+   ],
+   [
     "Holy night",
     "Starfall, Eliol 30th"
    ],
@@ -30096,7 +30611,8 @@
    "tramica",
    "tholmar-the-star-wake",
    "the-roam",
-   "dream-eaters"
+   "dream-eaters",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30175,6 +30691,10 @@
    [
     "Its people",
     "the native peoples, the Tarvan, miners, goliaths"
+   ],
+   [
+    "Animal",
+    "the bear"
    ]
   ],
   "source": "The Pantheon",
@@ -30191,7 +30711,8 @@
    "goliaths",
    "below",
    "field-mine-and-herd",
-   "quiet-door"
+   "quiet-door",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30248,6 +30769,10 @@
     "a coin pressed to the lips"
    ],
    [
+    "Animal",
+    "the cuckoo"
+   ],
+   [
     "Worship",
     "hidden shrines, in houses that employ spies"
    ],
@@ -30266,7 +30791,8 @@
    "oda",
    "house-alastor",
    "venkovolkos",
-   "chartwrights"
+   "chartwrights",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30323,6 +30849,10 @@
     "a torn sail"
    ],
    [
+    "Animal",
+    "the flying fish"
+   ],
+   [
     "Offerings",
     "a reef taken in a moment too late"
    ],
@@ -30343,7 +30873,8 @@
    "twelve-flags",
    "galven",
    "badron-queen-of-feathers",
-   "sea-customs"
+   "sea-customs",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30400,6 +30931,10 @@
     "a plain sword, point down"
    ],
    [
+    "Animal",
+    "the badger"
+   ],
+   [
     "Offerings",
     "a weapon cleaned before you sleep"
    ],
@@ -30418,7 +30953,8 @@
    "brakkundr-the-war-forge",
    "swords-and-hunters",
    "armada",
-   "bastion"
+   "bastion",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30482,6 +31018,10 @@
     "a star above a ship’s wake"
    ],
    [
+    "Animal",
+    "the dolphin"
+   ],
+   [
     "Offerings",
     "the captain’s first cup, poured overboard"
    ],
@@ -30509,7 +31049,8 @@
    "sea-customs",
    "reckoners-hall",
    "quiet-door",
-   "lighthouses"
+   "lighthouses",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30566,6 +31107,10 @@
     "a small crescent inside a circle"
    ],
    [
+    "Animal",
+    "the wolf"
+   ],
+   [
     "Her moon",
     "Ciel, the wandering moon"
    ],
@@ -30590,7 +31135,8 @@
    "two-moons-and-the-tides",
    "liora-of-the-open-heart",
    "skaia",
-   "naxithe-the-dream-eater"
+   "naxithe-the-dream-eater",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30729,6 +31275,10 @@
    [
     "Spring calls him",
     "the Late Frost"
+   ],
+   [
+    "Animal",
+    "the cat"
    ]
   ],
   "source": "The Pantheon",
@@ -30751,7 +31301,8 @@
    "halfwake",
    "the-grandfather",
    "veil",
-   "wyrm-in-the-fold"
+   "wyrm-in-the-fold",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30814,6 +31365,10 @@
     "a black circle"
    ],
    [
+    "Animal",
+    "the lamprey"
+   ],
+   [
     "Worship",
     "forbidden everywhere; his cultists do not expect to be forgiven"
    ],
@@ -30833,7 +31388,8 @@
    "chaos",
    "mhavros",
    "orphanos",
-   "naxithe-the-dream-eater"
+   "naxithe-the-dream-eater",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -30934,6 +31490,10 @@
    [
     "Seat",
     "the Halls of the Last Bargain"
+   ],
+   [
+    "Animal",
+    "the crow"
    ]
   ],
   "source": "The Pantheon",
@@ -30951,7 +31511,8 @@
    "varneth-the-threshold-warden",
    "fae",
    "autumn-court",
-   "faewild-politics"
+   "faewild-politics",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -31014,6 +31575,10 @@
     "a doorframe with nothing in it"
    ],
    [
+    "Animal",
+    "the butterfly"
+   ],
+   [
     "Offerings",
     "a threshold swept, and a name given before crossing"
    ],
@@ -31041,7 +31606,8 @@
    "thin-places",
    "still-days",
    "sacred-flame",
-   "wyrm-in-the-fold"
+   "wyrm-in-the-fold",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -31098,6 +31664,10 @@
     "a quill dripping black"
    ],
    [
+    "Animal",
+    "the tick"
+   ],
+   [
     "Worship",
     "at desks, by people who would deny it was worship"
    ],
@@ -31118,7 +31688,8 @@
    "abysm",
    "reckoners-hall",
    "assios-and-the-wider-world",
-   "reckoners-ledger"
+   "reckoners-ledger",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -31175,6 +31746,10 @@
     "a gold coin with a smiling face"
    ],
    [
+    "Animal",
+    "the golden carp"
+   ],
+   [
     "Worship",
     "in counting-rooms, as a private joke that is not a joke"
    ],
@@ -31194,7 +31769,8 @@
    "mercantile-congress",
    "orphanos",
    "sruth-the-whisper-in-coin",
-   "the-great-flows"
+   "the-great-flows",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -31263,6 +31839,10 @@
     "an unbroken silver ring"
    ],
    [
+    "Animal",
+    "the heron"
+   ],
+   [
     "Holy days",
     "the renewing of oaths, in his month"
    ],
@@ -31292,7 +31872,8 @@
    "sunhold",
    "council",
    "learned-work",
-   "calendar"
+   "calendar",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -31349,6 +31930,10 @@
     "a coin always mid-flip"
    ],
    [
+    "Animal",
+    "the frog"
+   ],
+   [
     "Offerings",
     "something from your old life, given away"
    ],
@@ -31368,7 +31953,8 @@
    "pocchin",
    "shifters",
    "kalashtar",
-   "quiet-door"
+   "quiet-door",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -31425,6 +32011,10 @@
     "a white wind over a closed door"
    ],
    [
+    "Animal",
+    "the wolverine"
+   ],
+   [
     "Holy night",
     "the Ghostlight Vigil, kept against as much as for"
    ],
@@ -31447,7 +32037,8 @@
    "morthryn-the-pale-empress-of-air-and-ending",
    "vukharr-the-white-hunger",
    "festivals-of-the-ice",
-   "auroral-vault"
+   "auroral-vault",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -31504,6 +32095,10 @@
     "a compass rose with no fixed north"
    ],
    [
+    "Animal",
+    "the tern"
+   ],
+   [
     "Offerings",
     "a new place, described truthfully to someone who has not seen it"
    ],
@@ -31522,7 +32117,8 @@
    "chartwrights",
    "travel",
    "kalvatar",
-   "kessa-of-the-crossroads"
+   "kessa-of-the-crossroads",
+   "beasts-of-the-gods"
   ],
   "translations": {
    "es": "complete"
@@ -35285,6 +35881,10 @@
    [
     "Branches",
     "Slayer and Herald; honorary Craftwright"
+   ],
+   [
+    "Birthday",
+    "Rhor 22nd, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -35386,6 +35986,10 @@
    [
     "Remembered for",
     "Holding the Coalition’s defense at the Maw"
+   ],
+   [
+    "Birthday",
+    "Veriden 11th, under the Scales"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -35503,6 +36107,10 @@
    [
     "Public role",
     "The Hunters’ best-known face"
+   ],
+   [
+    "Birthday",
+    "Liora 17th, under the Clasped Hands"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -35595,6 +36203,10 @@
    [
     "Trade",
     "raw Krysta, from mines worked by the unfree"
+   ],
+   [
+    "Birthday",
+    "older than the months"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -35681,6 +36293,10 @@
    [
     "Her tax",
     "Kess’s tenth, on every sale"
+   ],
+   [
+    "Birthday",
+    "Idel 3rd, under the Full Hold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -35800,6 +36416,10 @@
    [
     "Age",
     "19 (born 156 EC)"
+   ],
+   [
+    "Birthday",
+    "Memnara 14th, under the Bell"
    ],
    [
     "Profession",
@@ -35933,6 +36553,10 @@
    [
     "Known for",
     "The world’s only steamship; crewed by living flame"
+   ],
+   [
+    "Birthday",
+    "Rhor 18th, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36045,6 +36669,10 @@
    [
     "Seen in",
     "The great ports, wearing someone else’s face"
+   ],
+   [
+    "Birthday",
+    "Liora 9th, under the Clasped Hands"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36142,6 +36770,10 @@
    [
     "Seen in",
     "The southern coasts and the slavers’ routes"
+   ],
+   [
+    "Birthday",
+    "Memnara 27th, under the Bell"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36239,6 +36871,10 @@
    [
     "Seen in",
     "Everywhere but ashore"
+   ],
+   [
+    "Birthday",
+    "Halvenir 15th, under the Sickle"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36335,6 +36971,10 @@
    [
     "Seen in",
     "The Stormreach waters, and wherever the weather is about to turn"
+   ],
+   [
+    "Birthday",
+    "Eliol 31st, under the Lantern"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36431,6 +37071,10 @@
    [
     "Seen in",
     "Hollowkey, and the lanes around it"
+   ],
+   [
+    "Birthday",
+    "Rhor 6th, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36526,6 +37170,10 @@
    [
     "Seen in",
     "The warm southern lanes"
+   ],
+   [
+    "Birthday",
+    "Liora 29th, under the Clasped Hands"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36621,6 +37269,10 @@
    [
     "Seen in",
     "Wherever there is a gallows to be talked out of"
+   ],
+   [
+    "Birthday",
+    "Halvenir 7th, under the Sickle"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36717,6 +37369,10 @@
    [
     "Seen in",
     "The northern lanes and the fog off Greyhaven"
+   ],
+   [
+    "Birthday",
+    "Memnara 33rd, under the Bell"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36813,6 +37469,10 @@
    [
     "Seen in",
     "Over empty water, far from the lanes"
+   ],
+   [
+    "Birthday",
+    "Rhor 25th, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -36909,6 +37569,10 @@
    [
     "Seen in",
     "Moonless nights on the Heartland lanes"
+   ],
+   [
+    "Birthday",
+    "Memnara 21st, under the Bell"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37005,6 +37669,10 @@
    [
     "Seen in",
     "Open water, inside his own weather"
+   ],
+   [
+    "Birthday",
+    "Ezra 34th, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37300,6 +37968,10 @@
    [
     "Seen in",
     "The southern waters and the orc coasts"
+   ],
+   [
+    "Birthday",
+    "Ezra 12th, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37395,6 +38067,10 @@
    [
     "Seen in",
     "The ice coast and the whaling towns"
+   ],
+   [
+    "Birthday",
+    "Okram 16th, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37491,6 +38167,10 @@
    [
     "Seen in",
     "The Icy Expanse, and warm water that turns cold"
+   ],
+   [
+    "Birthday",
+    "Memnara 5th, under the Bell"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37587,6 +38267,10 @@
    [
     "Seen in",
     "The northern strait, and wherever an imperial hull is sailing"
+   ],
+   [
+    "Birthday",
+    "Ezra 20th, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37683,6 +38367,10 @@
    [
     "Seen in",
     "Harbor taverns and smugglers’ coves"
+   ],
+   [
+    "Birthday",
+    "Okram 28th, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -37779,6 +38467,10 @@
    [
     "Seen in",
     "Wherever she was not last month"
+   ],
+   [
+    "Birthday",
+    "Halvenir 26th, under the Sickle"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38202,6 +38894,10 @@
    [
     "Seen in",
     "The southern lanes, Hollowkey, and wherever the Remnants gather"
+   ],
+   [
+    "Birthday",
+    "Liora 13th, under the Clasped Hands"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38302,6 +38998,10 @@
    [
     "Seen in",
     "Everywhere, and never for long"
+   ],
+   [
+    "Birthday",
+    "Ezra 2nd, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38494,6 +39194,10 @@
    [
     "Seen in",
     "Port towns, more often than the sea"
+   ],
+   [
+    "Birthday",
+    "Idel 17th, under the Full Hold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38716,6 +39420,10 @@
    [
     "House motto",
     "Weighed, Not Wagered"
+   ],
+   [
+    "Birthday",
+    "Veriden 24th, under the Scales"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38834,6 +39542,10 @@
    [
     "Family motto",
     "The Price Is the Truth"
+   ],
+   [
+    "Birthday",
+    "Idel 14th, under the Full Hold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -38955,6 +39667,10 @@
    [
     "Father and daughter",
     "Arios Fafner; Alina Fafner"
+   ],
+   [
+    "Birthday",
+    "Arios, Okram 11th, under the Anchor; Alina, Veriden 9th, under the Scales"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39064,6 +39780,10 @@
    [
     "University sign",
     "The copper ring"
+   ],
+   [
+    "Birthday",
+    "Eliol 16th, under the Lantern"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39152,6 +39872,10 @@
    [
     "Second Reckoner",
     "Ecler"
+   ],
+   [
+    "Birthday",
+    "Idel 35th, under the Full Hold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39252,6 +39976,10 @@
    [
     "Wants",
     "the thirteenth socket on the Spire Floor"
+   ],
+   [
+    "Birthday",
+    "Veriden 30th, under the Scales"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39330,6 +40058,10 @@
    [
     "Deed-name",
     "Wall-Holder, from her Telling"
+   ],
+   [
+    "Birthday",
+    "Okram 13th, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39404,6 +40136,10 @@
    [
     "Sigil",
     "two clasped hands ringed in laurel, on cream and rose-gold"
+   ],
+   [
+    "Birthday",
+    "Liora 4th, under the Clasped Hands"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39487,6 +40223,10 @@
    [
     "Vestments",
     "sun-gold and sea-blue"
+   ],
+   [
+    "Birthday",
+    "Veriden 13th, under the Scales"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39562,6 +40302,10 @@
    [
     "Wears",
     "sea-green, with shell at the throat"
+   ],
+   [
+    "Birthday",
+    "Okram 20th, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39638,6 +40382,10 @@
    [
     "Ship",
     "Conqueror (Executioner)"
+   ],
+   [
+    "Birthday",
+    "Rhor 15th, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39725,6 +40473,10 @@
    [
     "Coat",
     "First of the Ivory Command (White Coats)"
+   ],
+   [
+    "Birthday",
+    "Eliol 23rd, under the Lantern"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39807,6 +40559,10 @@
    [
     "Coat",
     "Senior of the Cerulean Vanguard (Blue Coats)"
+   ],
+   [
+    "Birthday",
+    "Ezra 18th, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -39898,6 +40654,10 @@
    [
     "House",
     "Holst, Order Before Mercy"
+   ],
+   [
+    "Birthday",
+    "Okram 9th, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40005,6 +40765,10 @@
    [
     "Name",
     "none that anyone will say"
+   ],
+   [
+    "Birthday",
+    "struck from the record"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40093,6 +40857,10 @@
    [
     "Ship",
     "Charter's Oath (Executioner)"
+   ],
+   [
+    "Birthday",
+    "Okram 31st, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40166,6 +40934,10 @@
    [
     "Ship",
     "Falkoner"
+   ],
+   [
+    "Birthday",
+    "Memnara 18th, under the Bell"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40240,6 +41012,10 @@
    [
     "Ship",
     "Spearhead"
+   ],
+   [
+    "Birthday",
+    "Ezra 23rd, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40305,6 +41081,10 @@
    [
     "First Blade",
     "Haldan Flint"
+   ],
+   [
+    "Birthday",
+    "Eo 17th, under the Hearth"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40392,6 +41172,10 @@
    [
     "Branch",
     "the Black Coats, the Ebon Blade"
+   ],
+   [
+    "Birthday",
+    "Eliol 28th, under the Lantern"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40462,6 +41246,10 @@
    [
     "House",
     "Greymoor"
+   ],
+   [
+    "Birthday",
+    "Ezra 14th, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40531,6 +41319,10 @@
    [
     "House",
     "Kaldmark"
+   ],
+   [
+    "Birthday",
+    "Okram 24th, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40598,6 +41390,10 @@
    [
     "People",
     "Galven"
+   ],
+   [
+    "Birthday",
+    "Ezra 9th, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40685,6 +41481,10 @@
    [
     "Carries",
     "every order by heart"
+   ],
+   [
+    "Birthday",
+    "Rhor 32nd, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40762,6 +41562,10 @@
    [
     "Cousin",
     "Fleetlord Enara Torraflame"
+   ],
+   [
+    "Birthday",
+    "Halvenir 17th, under the Sickle"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40836,6 +41640,10 @@
    [
     "Class",
     "Dreadnought, the ship of the line that \"fears nothing\""
+   ],
+   [
+    "Birthday",
+    "Halvenir 3rd, under the Sickle"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40913,6 +41721,10 @@
    [
     "The ship",
     "an old Warden, rebuilt so often that only the name is original"
+   ],
+   [
+    "Birthday",
+    "Okram 3rd, under the Anchor; the ship claims the same day"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -40993,6 +41805,10 @@
    [
     "The log",
     "has no column for a chase lost"
+   ],
+   [
+    "Birthday",
+    "Rhor 19th, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41070,6 +41886,10 @@
    [
     "Raised",
     "fifteenth, in the Armada’s first years; the fourteen before it are gone"
+   ],
+   [
+    "Birthday",
+    "Okram 5th, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41140,6 +41960,10 @@
    [
     "Fate",
     "Died of her wounds after the battle"
+   ],
+   [
+    "Birthday",
+    "Ezra 16th, under the Sail"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41244,6 +42068,10 @@
    [
     "Leoric",
     "Gave up the command; returned to Goldwind under guard, 174 EC"
+   ],
+   [
+    "Birthday",
+    "Magnus, Rhor 16th, under the Anvil; Leoric, Eo 30th, under the Hearth"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41321,6 +42149,10 @@
    [
     "Fell",
     "At the Kraken's Maw, 165 EC"
+   ],
+   [
+    "Birthday",
+    "Rhor 13th, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41412,6 +42244,10 @@
    [
     "On the Council’s poster",
     "no"
+   ],
+   [
+    "Birthday",
+    "Halvenir 30th, under the Sickle"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41502,6 +42338,10 @@
    [
     "Comes",
     "after a working, never before"
+   ],
+   [
+    "Birthday",
+    "nobody has lived to ask"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41616,6 +42456,10 @@
    [
     "Known for",
     "sinking the Gaze of Abyss at the Kraken’s Maw"
+   ],
+   [
+    "Birthday",
+    "Memnara 23rd, under the Bell"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41705,6 +42549,10 @@
    [
     "Settling it",
     "an arm-wrestle"
+   ],
+   [
+    "Birthday",
+    "Uther, Rhor 20th, under the Anvil; Gunther, Okram 21st, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41841,6 +42689,10 @@
    [
     "Emblem",
     "an open black hand"
+   ],
+   [
+    "Birthday",
+    "Veriden 19th, under the Scales"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -41920,6 +42772,10 @@
    [
     "Hired for",
     "speed"
+   ],
+   [
+    "Birthday",
+    "Eliol 8th, under the Lantern"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42021,6 +42877,10 @@
    [
     "Daughter",
     "Lucy Grant (adopted, 174 EC)"
+   ],
+   [
+    "Birthday",
+    "Liora 21st, under the Clasped Hands"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42100,6 +42960,10 @@
    [
     "Known for",
     "arriving second and claiming credit first"
+   ],
+   [
+    "Birthday",
+    "Idel 11th, under the Full Hold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42179,6 +43043,10 @@
    [
     "Number",
     "always nine"
+   ],
+   [
+    "Birthday",
+    "Rhor 9th, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42251,6 +43119,10 @@
    [
     "Purse",
     "empty, always"
+   ],
+   [
+    "Birthday",
+    "Halvenir 21st, under the Sickle"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42335,6 +43207,10 @@
    [
     "Sign",
     "a flensing hook"
+   ],
+   [
+    "Birthday",
+    "Memnara 31st, under the Bell"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42456,6 +43332,10 @@
    [
     "Age",
     "born in the age of the giants; dead for longer than the Charter has existed"
+   ],
+   [
+    "Birthday",
+    "before there were months; he says birthdays were better then too"
    ],
    [
     "Height",
@@ -42601,6 +43481,10 @@
     "looks like a young girl; was alive generations ago"
    ],
    [
+    "Birthday",
+    "Memnara 1st, under the Bell; it is the date she remembers"
+   ],
+   [
     "Profession",
     "Grave Cleric of the Quiet Door; traveling healer, exorcist, hermit and medium"
    ],
@@ -42709,6 +43593,10 @@
    [
     "Says",
     "that he is somebody’s cat"
+   ],
+   [
+    "Birthday",
+    "any day on which there is fish"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42776,6 +43664,10 @@
    [
     "Mother",
     "Seraphina Faust"
+   ],
+   [
+    "Birthday",
+    "Eliol 34th, under the Lantern"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42830,6 +43722,10 @@
    [
     "Table",
     "The Year of the Storm"
+   ],
+   [
+    "Birthday",
+    "never born; first awake on Rhor 4th, under the Anvil"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42893,6 +43789,10 @@
    [
     "Table",
     "The Year of the Storm"
+   ],
+   [
+    "Birthday",
+    "Eliol 14th, under the Lantern"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42946,6 +43846,10 @@
    [
     "Table",
     "La Cala de Caleón"
+   ],
+   [
+    "Birthday",
+    "Eliol 26th, under the Lantern"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -42995,6 +43899,10 @@
    [
     "Table",
     "La Cala de Caleón"
+   ],
+   [
+    "Birthday",
+    "Memnara 10th, under the Bell"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -43045,6 +43953,10 @@
    [
     "Table",
     "La Cala de Caleón"
+   ],
+   [
+    "Birthday",
+    "Idel 29th, under the Full Hold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -43098,6 +44010,10 @@
    [
     "Table",
     "La Cala de Caleón"
+   ],
+   [
+    "Birthday",
+    "Okram 12th, under the Anchor"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -43148,6 +44064,10 @@
    [
     "Table",
     "La Cala de Caleón"
+   ],
+   [
+    "Birthday",
+    "Idel 19th, under the Full Hold"
    ]
   ],
   "source": "Kalvatar Library · 175 EC",
@@ -43249,6 +44169,10 @@
    [
     "Companion",
     "Giliel, a giant boa constrictor"
+   ],
+   [
+    "Birthday",
+    "Eliol 4th, under the Lantern"
    ]
   ],
   "source": "The Discord Roster · 175 EC; Kalvatar Library",
@@ -43380,6 +44304,10 @@
    [
     "Family",
     "his father, Ioremir Lyrianis, village chief"
+   ],
+   [
+    "Birthday",
+    "Idel 21st, under the Full Hold"
    ]
   ],
   "source": "The Discord Roster · 175 EC; Kalvatar Library",
@@ -43500,6 +44428,10 @@
    [
     "Age",
     "100, just come of age by elven standards"
+   ],
+   [
+    "Birthday",
+    "Eliol 19th, under the Lantern"
    ],
    [
     "Height",
@@ -43648,6 +44580,10 @@
    [
     "Came from",
     "beyond the archipelago, across the strait and through the Frontier"
+   ],
+   [
+    "Birthday",
+    "he has given eleven so far, one for each person who asked"
    ]
   ],
   "source": "The Discord Roster · 175 EC; Kalvatar Library",
@@ -43763,6 +44699,10 @@
    [
     "Faction",
     "The Hunters (Silver Rank)"
+   ],
+   [
+    "Birthday",
+    "Ezra 31st, under the Sail"
    ]
   ],
   "source": "The Discord Roster · 175 EC; Kalvatar Library",
@@ -43903,6 +44843,10 @@
    [
     "Papers",
     "a permit of passage from the Council of the Charted Isles"
+   ],
+   [
+    "Birthday",
+    "Eo 14th, under the Hearth"
    ]
   ],
   "source": "The Discord Roster · 175 EC; Kalvatar Library",
@@ -44026,6 +44970,10 @@
    [
     "Family",
     "his father, the village chief; his mother; six siblings. All lost the same night."
+   ],
+   [
+    "Birthday",
+    "Memnara 16th, under the Bell"
    ]
   ],
   "source": "The Discord Roster · 175 EC; Kalvatar Library",
@@ -44179,6 +45127,10 @@
    [
     "Age",
     "20"
+   ],
+   [
+    "Birthday",
+    "Liora 24th, under the Clasped Hands"
    ],
    [
     "Height",
@@ -44364,6 +45316,10 @@
    [
     "Age",
     "looks to be in her early twenties; her true age is unknown"
+   ],
+   [
+    "Birthday",
+    "unknown; she keeps Liora 18th, under the Clasped Hands, the night she was found"
    ],
    [
     "Height",
@@ -44717,7 +45673,12 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Birthday",
+    "Idel 6th, under the Full Hold"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [
    "Lacuna Lynx"
@@ -44744,7 +45705,12 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Birthday",
+    "Eliol 11th, under the Lantern"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -44788,6 +45754,10 @@
    [
     "Escort",
     "Beck and Grolsh"
+   ],
+   [
+    "Birthday",
+    "Veriden 33rd, under the Scales"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -44814,7 +45784,12 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Birthday",
+    "Veriden 4th, under the Scales"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -44848,6 +45823,10 @@
    [
     "Son",
     "Viktor Goldvein"
+   ],
+   [
+    "Birthday",
+    "Veriden 17th, under the Scales"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -44884,6 +45863,10 @@
    [
     "Home",
     "Kaskan"
+   ],
+   [
+    "Birthday",
+    "Idel 25th, under the Full Hold"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -44920,6 +45903,10 @@
    [
     "Keeps",
     "A tavern on Kaskan’s harbor"
+   ],
+   [
+    "Birthday",
+    "Okram 18th, under the Anchor"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -44960,6 +45947,10 @@
    [
     "The Blackstone Mines",
     "A major source of Krysta"
+   ],
+   [
+    "Birthday",
+    "Ezra 27th, under the Sail"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -45020,6 +46011,10 @@
    [
     "Deals in",
     "relics, pearls, and secrets"
+   ],
+   [
+    "Birthday",
+    "Idel 13th, under the Full Hold"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -45054,7 +46049,12 @@
     ]
    }
   ],
-  "facts": [],
+  "facts": [
+   [
+    "Birthday",
+    "Rhor 28th, under the Anvil"
+   ]
+  ],
   "source": "Southern Kalvatar campaign reference",
   "aliases": [],
   "related": [
@@ -45112,6 +46112,10 @@
    [
     "Serves",
     "Agari of House Alastor, as her escort"
+   ],
+   [
+    "Birthday",
+    "Liora 32nd, under the Clasped Hands"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -45170,6 +46174,10 @@
    [
     "Serves",
     "Agari of House Alastor, as her escort"
+   ],
+   [
+    "Birthday",
+    "Memnara 8th, under the Bell"
    ]
   ],
   "source": "Southern Kalvatar campaign reference",
@@ -45288,6 +46296,10 @@
    [
     "Diet",
     "Herbivorous"
+   ],
+   [
+    "Kept by",
+    "Khadras"
    ]
   ],
   "source": "Atlas expansion · Kafeii’s saurian additions",
@@ -45623,6 +46635,10 @@
     "34"
    ],
    [
+    "Birthday",
+    "Halvenir 13th, under the Sickle"
+   ],
+   [
     "Ordinary trade",
     "Odd jobs; sorcerer"
    ],
@@ -45768,6 +46784,10 @@
     "36"
    ],
    [
+    "Birthday",
+    "Rhor 21st, under the Anvil"
+   ],
+   [
     "Ordinary trade",
     "Fashion and enchanted-goods shop owner; illusionist"
    ],
@@ -45903,6 +46923,10 @@
    [
     "Age",
     "78"
+   ],
+   [
+    "Birthday",
+    "Eliol 22nd, under the Lantern"
    ],
    [
     "Height",
@@ -58433,6 +59457,10 @@
     "the print of an open red hand"
    ],
    [
+    "Animal",
+    "the cornered rat"
+   ],
+   [
     "Offerings",
     "none; he takes nothing"
    ],
@@ -58626,7 +59654,8 @@
    "concord",
    "armada",
    "long-war",
-   "rhazgaul"
+   "rhazgaul",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Him at the door",
@@ -58830,6 +59859,10 @@
    [
     "Known for",
     "A voice like a sentence being passed, and a weakness for anything sweet"
+   ],
+   [
+    "Birthday",
+    "Veriden 21st, under the Scales"
    ]
   ],
   "sections": [
@@ -59163,6 +60196,10 @@
    [
     "Said to lie",
     "in the Founder's Tomb, beneath the University"
+   ],
+   [
+    "Birthday",
+    "Eliol 1st, under the Lantern"
    ]
   ],
   "sections": [
@@ -59234,6 +60271,10 @@
    [
     "Legacy",
     "the Arcane Registry and its copper rings"
+   ],
+   [
+    "Birthday",
+    "Eliol 36th, under the Lantern"
    ]
   ],
   "sections": [
@@ -59303,6 +60344,10 @@
    [
     "Known as",
     "a necromancer, rumored to command the dead"
+   ],
+   [
+    "Birthday",
+    "Memnara 20th, under the Bell"
    ]
   ],
   "sections": [
@@ -59380,6 +60425,10 @@
    [
     "Motto",
     "The Price Is the Truth"
+   ],
+   [
+    "Birthday",
+    "Idel 18th, under the Full Hold"
    ]
   ],
   "sections": [
@@ -59461,6 +60510,10 @@
    [
     "Wants",
     "a post of his own on the Spire Floor"
+   ],
+   [
+    "Birthday",
+    "Idel 32nd, under the Full Hold"
    ]
   ],
   "sections": [
@@ -59537,6 +60590,10 @@
    [
     "Age",
     "forty-one"
+   ],
+   [
+    "Birthday",
+    "Eo 22nd, under the Hearth"
    ],
    [
     "Before",
@@ -59628,6 +60685,10 @@
    [
     "Terms",
     "coin on the quay, and no credit, ever"
+   ],
+   [
+    "Birthday",
+    "Ezra 6th, under the Sail"
    ]
   ],
   "sections": [
@@ -59706,6 +60767,10 @@
    [
     "Temper",
     "worse than his genius is good"
+   ],
+   [
+    "Birthday",
+    "Rhor 34th, under the Anvil"
    ]
   ],
   "sections": [
@@ -59784,6 +60849,10 @@
    [
     "Her door",
     "somewhere in the Tangle"
+   ],
+   [
+    "Birthday",
+    "Eo 9th, under the Hearth"
    ]
   ],
   "sections": [
@@ -59862,6 +60931,10 @@
    [
     "The law",
     "a false light is a hanging crime in every Council port"
+   ],
+   [
+    "Birthday",
+    "Memnara 12th, under the Bell"
    ]
   ],
   "sections": [
@@ -59941,6 +61014,10 @@
    [
     "Gave the Armada",
     "the Sailor’s Oath, in its own telling"
+   ],
+   [
+    "Birthday",
+    "Ezra 1st, under the Sail"
    ]
   ],
   "sections": [
@@ -60020,6 +61097,10 @@
    [
     "Remembered for",
     "the Breakwater, 91 EC"
+   ],
+   [
+    "Birthday",
+    "Ezra 24th, under the Sail"
    ]
   ],
   "sections": [
@@ -60077,6 +61158,10 @@
    [
     "Remembered for",
     "the Breakwater, 91 EC"
+   ],
+   [
+    "Birthday",
+    "Ezra 13th, under the Sail"
    ]
   ],
   "sections": [
@@ -60128,6 +61213,10 @@
    [
     "Called",
     "the Wolf of the Serpents"
+   ],
+   [
+    "Birthday",
+    "Okram 35th, under the Anchor"
    ]
   ],
   "sections": [
@@ -60207,6 +61296,10 @@
    [
     "Body",
     "never found"
+   ],
+   [
+    "Birthday",
+    "Liora 36th, under the Clasped Hands"
    ]
   ],
   "sections": [
@@ -60293,6 +61386,10 @@
    [
     "Sworn against him",
     "Leoric Thorne, Magnus’s son"
+   ],
+   [
+    "Birthday",
+    "Memnara 29th, under the Bell"
    ]
   ],
   "sections": [
@@ -60391,6 +61488,10 @@
    [
     "Wanted by",
     "the Charterhouse Company"
+   ],
+   [
+    "Birthday",
+    "Eo 19th, under the Hearth"
    ]
   ],
   "sections": [
@@ -60474,6 +61575,10 @@
    [
     "Holds",
     "several islands taken after the Kraken's Maw"
+   ],
+   [
+    "Birthday",
+    "Ezra 22nd, under the Sail"
    ]
   ],
   "sections": [
@@ -60544,6 +61649,10 @@
    [
     "Age",
     "seventy-one"
+   ],
+   [
+    "Birthday",
+    "Rhor 36th, under the Anvil"
    ],
    [
     "Seat",
@@ -60707,6 +61816,10 @@
    [
     "Kneels to",
     "nothing"
+   ],
+   [
+    "Birthday",
+    "older than the months; the Inquisition does not celebrate it"
    ]
   ],
   "sections": [
@@ -60805,6 +61918,10 @@
    [
     "Face",
     "nobody agrees on one"
+   ],
+   [
+    "Birthday",
+    "Idel 28th, under the Full Hold"
    ]
   ],
   "sections": [
@@ -60901,6 +62018,10 @@
    [
     "His chair",
     "empty, at every council in Fingrad"
+   ],
+   [
+    "Birthday",
+    "Veriden 28th, under the Scales"
    ]
   ],
   "sections": [
@@ -60995,6 +62116,10 @@
    [
     "Age",
     "twenty-seven"
+   ],
+   [
+    "Birthday",
+    "Eo 16th, under the Hearth"
    ],
    [
     "Reign",
@@ -61093,6 +62218,10 @@
    [
     "Brother",
     "Edmond Wingate, who did"
+   ],
+   [
+    "Birthday",
+    "Okram 7th, under the Anchor"
    ]
   ],
   "sections": [
@@ -61426,6 +62555,10 @@
    [
     "The two",
     "Imra, who leads; and Claire"
+   ],
+   [
+    "Birthday",
+    "Eo 18th, under the Hearth, says Claire; Memnara 18th, under the Bell, says Imra"
    ]
   ],
   "sections": [
@@ -63632,6 +64765,10 @@
    [
     "Looks",
     "dark hair worn up, green eyes, a fresh rose at her collar every night"
+   ],
+   [
+    "Birthday",
+    "Liora 14th, under the Clasped Hands"
    ]
   ],
   "sections": [
@@ -63746,6 +64883,10 @@
    [
     "Looks",
     "black hair cut at the jaw, grey eyes, high collars of black silk"
+   ],
+   [
+    "Birthday",
+    "Okram 22nd, under the Anchor"
    ]
   ],
   "sections": [
@@ -65048,6 +66189,10 @@
     "about twenty-five"
    ],
    [
+    "Birthday",
+    "Liora 19th, under the Clasped Hands"
+   ],
+   [
     "Dances",
     "the Gullmarket by day; Kitehill and the salons by night"
    ],
@@ -65983,7 +67128,8 @@
    "month-names",
    "still-days",
    "house-starborn",
-   "kalvatar"
+   "kalvatar",
+   "beasts-of-the-gods"
   ],
   "epigraph": {
    "quote": "I don’t believe in the signs. We of the Scales are skeptical by nature.",
@@ -66108,6 +67254,24 @@
     ]
    },
    {
+    "title": "The beast that comes with it",
+    "paragraphs": [
+     "Each month’s god keeps an animal, and whoever is born in that month is lent it. Children are told that theirs will know them on sight. Some never stop checking."
+    ],
+    "list": [
+     "**Eo (Hearth):** the ox. Pulls all day and stands so the calf is out of the wind.",
+     "**Eliol (Lantern):** the octopus. Opens every jar to learn what is inside, and closes it again.",
+     "**Ezra (Sail):** the albatross. Sleeps on the wing, in weather that sends ships home.",
+     "**Liora (Clasped Hands):** the macaw. Flies in pairs, wing over wing, and tells everybody about it.",
+     "**Rhor (Anvil):** the crab. Works with both hands and does not let go of the job.",
+     "**Idel (Full Hold):** the jackdaw. Knows a good coin by its ring, and a bad one by who is offering it.",
+     "**Veriden (Scales):** the heron. Stands still until it is certain. Then it strikes once.",
+     "**Halvenir (Sickle):** the sow. Wastes nothing, feeds twelve, and is never found thinking about winter in winter.",
+     "**Memnara (Bell):** the owl. Turns its head all the way round to look at what is behind.",
+     "**Okram (Anchor):** the sea turtle. Crosses an ocean and comes back to the same beach."
+    ]
+   },
+   {
     "title": "Valtaire on the night",
     "paragraphs": [
      "Every month lasts one full turn of Valtaire, so the moon’s shape gives the finer reading. People who know theirs will bring it up."
@@ -66175,6 +67339,676 @@
   ]
  },
  {
+  "id": "beasts-of-the-gods",
+  "title": "The Beasts of the Gods",
+  "category": "culture",
+  "region": "All regions",
+  "subtitle": "Every god keeps an animal, or the other way round",
+  "summary": "Okram has the turtle, Eo the ox, Liora the macaw, and nobody has ever managed to give Chaos anything. Every god in the islands keeps an animal, and so do the small creatures of the harbors: the lampet on your windowsill belongs to somebody.",
+  "facts": [
+   [
+    "Every god",
+    "keeps one animal, except Chaos"
+   ],
+   [
+    "The commonest in the harbors",
+    "Okram’s turtle, cut into doorposts"
+   ],
+   [
+    "The one nobody has seen",
+    "Law’s phoenix"
+   ],
+   [
+    "Bad luck",
+    "killing the animal of your own month"
+   ],
+   [
+    "Good luck",
+    "being bitten by it, provided it is the jackdaw"
+   ]
+  ],
+  "related": [
+   "gods-of-the-pantheon",
+   "birth-signs",
+   "companions",
+   "common-beasts",
+   "month-names",
+   "okram",
+   "eo",
+   "liora-of-the-open-heart",
+   "law-the-sun-king"
+  ],
+  "epigraph": {
+   "quote": "We asked the turtle what the god was like. It went back into the sea. We wrote that down.",
+   "by": "A Tidecaller of Easthold"
+  },
+  "source": "Kafeii · Kalvatar canon",
+  "aliases": [],
+  "translations": {
+   "es": "complete"
+  },
+  "sections": [
+   {
+    "title": "How a god gets an animal",
+    "paragraphs": [
+     "No god ever chose one. People did, by watching.",
+     "A god is a hard thing to explain to a child. A turtle is not. So the fishers pointed to the turtle hauling itself up the beach where it was born, and said: like that. Okram is like that. The child understood, and the turtle has been his ever since. The rest went much the same way, one field and one harbor at a time, and the priests came afterwards to write it down and to pretend it had been revealed.",
+     "An animal is not a symbol. The symbol goes on the altar, and is polished. The animal goes in the story, and now and then in the soup, although never in its own month."
+    ]
+   },
+   {
+    "title": "The ten of the calendar",
+    "paragraphs": [
+     "These are the ones everybody knows, because each of them comes with a birthday. Whoever is born in Okram is told as a baby that the turtle knows their name."
+    ],
+    "table": {
+     "caption": "The gods of the months",
+     "headers": [
+      "God",
+      "Animal",
+      "What people say of it"
+     ],
+     "rows": [
+      [
+       "Eo",
+       "The ox",
+       "Pulls all day and stands so the calf is out of the wind."
+      ],
+      [
+       "Eliol",
+       "The octopus",
+       "Opens every jar to learn what is inside, and closes it again."
+      ],
+      [
+       "Ezra",
+       "The albatross",
+       "Sleeps on the wing, in weather that sends ships home."
+      ],
+      [
+       "Liora of the Open Heart",
+       "The macaw",
+       "Flies in pairs, wing over wing, and tells everybody about it."
+      ],
+      [
+       "Rhor",
+       "The crab",
+       "Works with both hands and does not let go of the job."
+      ],
+      [
+       "Idel",
+       "The jackdaw",
+       "Knows a good coin by its ring, and a bad one by who is offering it."
+      ],
+      [
+       "Veriden the Oathkeeper",
+       "The heron",
+       "Stands still until it is certain. Then it strikes once."
+      ],
+      [
+       "Halvenir, the Reaper of Grain",
+       "The sow",
+       "Wastes nothing, feeds twelve, and is never found thinking about winter in winter."
+      ],
+      [
+       "Memnara, the Unbroken Thread",
+       "The owl",
+       "Turns its head all the way round to look at what is behind."
+      ],
+      [
+       "Okram",
+       "The sea turtle",
+       "Crosses an ocean and comes back to the same beach."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Hearth, light and healing",
+    "paragraphs": [
+     "The animals of the kinder altars are mostly the ones you would let into the house."
+    ],
+    "table": {
+     "caption": "Light, hearth and healing",
+     "headers": [
+      "God",
+      "Animal",
+      "What people say of it"
+     ],
+     "rows": [
+      [
+       "Law, the Sun King",
+       "The phoenix",
+       "Ends in fire every evening and is on time every morning."
+      ],
+      [
+       "Lunia, the Lady of Light",
+       "The swan",
+       "Comes out of the mud white."
+      ],
+      [
+       "Magnus",
+       "The horse",
+       "The first creature that let a person see farther than they could walk."
+      ],
+      [
+       "Maela the Mender",
+       "The sloth",
+       "Has never hurried a patient."
+      ],
+      [
+       "Castellyn, the Open Hearth",
+       "The hen",
+       "Will sit on any egg she is given and ask no questions about it."
+      ],
+      [
+       "Ilis",
+       "The bee",
+       "Takes from the flower, and there are more flowers."
+      ],
+      [
+       "Khadras",
+       "The nightingale",
+       "Small, brown, and heard across the valley."
+      ],
+      [
+       "Iliriel, the Perfect Form",
+       "The peacock",
+       "Knows."
+      ],
+      [
+       "Cael the Vintner",
+       "The goat",
+       "Found the first vine, and was found under it."
+      ],
+      [
+       "The Nameless God",
+       "The firefly",
+       "Nobody notices one by day."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Sea, sky and road",
+    "paragraphs": [
+     "Sailors will swear by any of these. The orca they swear by quietly."
+    ],
+    "table": {
+     "caption": "Sea, sky and road",
+     "headers": [
+      "God",
+      "Animal",
+      "What people say of it"
+     ],
+     "rows": [
+      [
+       "Lilim",
+       "The orca",
+       "Obeys one law, and enforces it."
+      ],
+      [
+       "Mhavros",
+       "The anglerfish",
+       "Its light is not there to help you."
+      ],
+      [
+       "Tholmar, the Star-Wake",
+       "The dolphin",
+       "Goes ahead of the bow as if it had been asked."
+      ],
+      [
+       "Stormcaller Vael",
+       "The flying fish",
+       "Was told it had to choose, and did not."
+      ],
+      [
+       "Wanderlight the Far-Strider",
+       "The tern",
+       "Sees two summers a year and has never asked for directions."
+      ],
+      [
+       "Kessa of the Crossroads",
+       "The hare",
+       "Decides at the last moment, and is right more often than the hound."
+      ],
+      [
+       "Brother Dog",
+       "The dog",
+       "What did you expect?"
+      ],
+      [
+       "Skaia",
+       "The whale",
+       "Sleeps upright beneath the stars, with half of its mind awake."
+      ],
+      [
+       "Veshanna the Two-Faced",
+       "The frog",
+       "Ask it about its childhood."
+      ],
+      [
+       "Oorah",
+       "The penguin",
+       "Stands on the outside of the circle until it is its turn to be warm."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Night, luck and secrets",
+    "paragraphs": [
+     "You will see these when you are out later than you meant to be."
+    ],
+    "table": {
+     "caption": "Night, luck and secrets",
+     "headers": [
+      "God",
+      "Animal",
+      "What people say of it"
+     ],
+     "rows": [
+      [
+       "Fortura the Fickle",
+       "The gecko",
+       "Falls off the ceiling and lands on its feet, usually."
+      ],
+      [
+       "Elcifer",
+       "The fox",
+       "Left by the door you were guarding."
+      ],
+      [
+       "Oda",
+       "The serpent",
+       "Hears with the ground, and answers when it is stepped on."
+      ],
+      [
+       "Tramica",
+       "The wolf",
+       "Watches over the pack from where the light ends."
+      ],
+      [
+       "Daelhir",
+       "The scarab",
+       "Rolls the day along and does not look up."
+      ],
+      [
+       "Nethis, the Sealed Word",
+       "The spider",
+       "You read the web afterwards."
+      ],
+      [
+       "Varneth, the Threshold Warden",
+       "The butterfly",
+       "Has been on both sides of a closed door."
+      ],
+      [
+       "The Pale Man",
+       "The vulture",
+       "Takes nothing that is not finished."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "War and wrath",
+    "paragraphs": [
+     "None of them starts it. All of them are there at the end."
+    ],
+    "table": {
+     "caption": "War, craft and wrath",
+     "headers": [
+      "God",
+      "Animal",
+      "What people say of it"
+     ],
+     "rows": [
+      [
+       "The Sword",
+       "The badger",
+       "Goes looking for nobody and backs away from nobody."
+      ],
+      [
+       "Brakkundr, the War-Forge",
+       "The ram",
+       "Brings its own hammer."
+      ],
+      [
+       "Sevrin the Chainbreaker",
+       "The mule",
+       "Has never once been persuaded."
+      ],
+      [
+       "Hask, the Red Hand",
+       "The cornered rat",
+       "Everybody is bigger, and nobody wants to be first."
+      ],
+      [
+       "The Green Hunter",
+       "The stag",
+       "The hunt is only free if he may win."
+      ],
+      [
+       "The Laughing Beast",
+       "The hyena",
+       "Laughs before the joke."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The ones nobody thanks",
+    "paragraphs": [
+     "Every altar has its animal, including those kept in cellars. Farmers say it is unfair to the animals, which only want to have supper."
+    ],
+    "table": {
+     "caption": "The ones nobody thanks",
+     "headers": [
+      "God",
+      "Animal",
+      "What people say of it"
+     ],
+     "rows": [
+      [
+       "Elros",
+       "The eagle",
+       "From up there, everyone is small."
+      ],
+      [
+       "Korthax the Iron Crown",
+       "The lion",
+       "Lets others hunt and eats first."
+      ],
+      [
+       "Saelthar the Cold Throne",
+       "The snow leopard",
+       "Has never been seen by anyone beneath it."
+      ],
+      [
+       "Abysm",
+       "The python",
+       "It is not squeezing. You are breathing out."
+      ],
+      [
+       "Athuraz",
+       "The loose bull",
+       "Eo’s ox, with no house behind it."
+      ],
+      [
+       "Elisse",
+       "The moth",
+       "Understands perfectly what the flame is."
+      ],
+      [
+       "Venkovolkos",
+       "The golden carp",
+       "Grows to the size of the pond, and then looks at the next pond."
+      ],
+      [
+       "Orphanos",
+       "The gull",
+       "Every fisherman agrees."
+      ],
+      [
+       "Sruth the Whisper-in-Coin",
+       "The cuckoo",
+       "You have been feeding it for weeks."
+      ],
+      [
+       "Vautun the Ledger-Keeper",
+       "The tick",
+       "Took very little, very many times."
+      ],
+      [
+       "Asmodul",
+       "The mosquito",
+       "You hear it when the lamp goes out."
+      ],
+      [
+       "Khagun the Rotmother",
+       "The locust",
+       "One is a grasshopper."
+      ],
+      [
+       "Naxithe the Dream-Eater",
+       "The nightjar",
+       "Sits on the path at night with its eyes shining, and lets you come close."
+      ],
+      [
+       "Volvieg",
+       "The wolverine",
+       "Weighs less than your dog, and the bear is leaving."
+      ],
+      [
+       "Ungoreth the Hollow Hunger",
+       "The lamprey",
+       "A mouth, and then the rest of it, which is also for the mouth."
+      ],
+      [
+       "Chaos",
+       "None",
+       "Every beast was offered to it, the story says, and every beast ran."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The Aspects and the Archfey",
+    "paragraphs": [
+     "The old powers do not keep their animals. They wear them, some days."
+    ],
+    "table": {
+     "caption": "The Aspects and the Archfey",
+     "headers": [
+      "God",
+      "Animal",
+      "What people say of it"
+     ],
+     "rows": [
+      [
+       "The Hunger That Warms",
+       "The salamander",
+       "Sleeps in the coals and is the last to leave the fire."
+      ],
+      [
+       "The Drowning Mother",
+       "The salmon",
+       "Goes back to where it began in order to end."
+      ],
+      [
+       "The Breath That Wanders",
+       "The swift",
+       "Touches the ground so rarely that it has forgotten how."
+      ],
+      [
+       "The Sleeping Giant",
+       "The bear",
+       "Let it sleep."
+      ],
+      [
+       "The Green Fire",
+       "The jaguar",
+       "The jungle, when it decides to look at you."
+      ],
+      [
+       "The Quiet Door",
+       "The burying beetle",
+       "Digs the bed, lines it, and stays until it is needed no more."
+      ],
+      [
+       "Aoifel, the Green Laugh",
+       "The otter",
+       "Has turned breakfast into a game."
+      ],
+      [
+       "Pyraxis, the Unbowed Flame",
+       "The gamecock",
+       "Believes the sun comes up because he told it to."
+      ],
+      [
+       "Vael Mournthorn, the Crimson Reaper-King",
+       "The crow",
+       "Waits at the edge of the field with excellent manners."
+      ],
+      [
+       "Morthryn, the Pale Empress of Air and Ending",
+       "The ermine",
+       "All white, except for the tip that gives it away."
+      ],
+      [
+       "The Unbound",
+       "The cat",
+       "It is not his. Ask the cat."
+      ],
+      [
+       "The Wyrm in the Fold",
+       "The snail",
+       "Is never far from home, because home is in the fold."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The dragon gods",
+    "paragraphs": [
+     "A dragon god considers itself the finest animal there is, and says so. Even so, each of them is known to put up with one other."
+    ],
+    "table": {
+     "caption": "What the dragon gods put up with",
+     "headers": [
+      "God",
+      "Animal",
+      "What people say of it"
+     ],
+     "rows": [
+      [
+       "Azhvorrak, the Clean Scale",
+       "The falcon",
+       "One descent, no appeal."
+      ],
+      [
+       "Ysveragh, Who Forgets Nothing",
+       "The tortoise",
+       "Outlives everyone who names it, and keeps the names."
+      ],
+      [
+       "Kyrrathul, the Sun-Scorched",
+       "The condor",
+       "Ran out of sky and is looking for more."
+      ],
+      [
+       "Galdrhun, the Gilded Furnace",
+       "The bowerbird",
+       "Arranges the blue things with the blue things and waits to be admired."
+      ],
+      [
+       "Zhaimorra, the Queen of Mouths",
+       "The crocodile",
+       "Mostly patience. The rest is mouth."
+      ],
+      [
+       "Rhazgaul, the Pyre-King",
+       "The hornet",
+       "Does not know how to do it a little."
+      ],
+      [
+       "Dhulvessa, the Bitter Physician",
+       "The scorpion",
+       "The healer keeps one in a jar. Ask how many drops."
+      ],
+      [
+       "Shaurrith, the Green Tongue",
+       "The chameleon",
+       "It was on the green branch the whole time you were talking."
+      ],
+      [
+       "Uthrekk, the Hoard-Breaker",
+       "The magpie",
+       "Steals the ring, and one winter leaves it on a poor man’s sill."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "The small ones",
+    "paragraphs": [
+     "The islands’ own creatures, the ones that sleep in hoods, sewing boxes and harbor lamps, are said to be on loan from one god or another. It is a courtesy to know which. A lampet will burn for anyone, but the old women on the pier still say thank you to Okram when they light one."
+    ],
+    "list": [
+     "**Eo:** aurocs, hearth newt, wrack cow, lantern mouse, moorhorn and oilfleece sheep.",
+     "**Eliol:** ink octopus and bookmark silverfish.",
+     "**Ezra:** landfall petrel and vault geese.",
+     "**Liora of the Open Heart:** promise doves and gutter parrot.",
+     "**Rhor:** knot crab, strider crab and bellows toad.",
+     "**Idel:** counting jackdaw.",
+     "**Veriden the Oathkeeper:** promise doves and chartback tortoise.",
+     "**Halvenir:** gutter pigs, terrace ducks and mirehorn.",
+     "**Memnara:** hush owl, mirror plover and echo finch.",
+     "**Okram:** lampet, net cormorant and ferry turtle.",
+     "**Maela the Mender:** moss sloth.",
+     "**Castellyn:** teacup moth and grommoth.",
+     "**Khadras:** songcrest.",
+     "**Iliriel:** Silverport silkmoth and reefpurple whelk.",
+     "**Cael the Vintner:** roof goats.",
+     "**The Nameless God:** lamp-shoal.",
+     "**Lilim:** whale-wolves and tidesteed.",
+     "**Tholmar:** pilot dolphins.",
+     "**Wanderlight the Far-Strider:** roadstead tern.",
+     "**Kessa of the Crossroads:** drum hare, glider squirrel and trail mongoose.",
+     "**Brother Dog:** tidehound, lodge hound and thumb raptor.",
+     "**Skaia:** lullaby cricket and dreamcurl hedgehog.",
+     "**Veshanna the Two-Faced:** pocket rainfrog.",
+     "**Oorah:** rimehound.",
+     "**Fortura the Fickle:** fortune gecko.",
+     "**Nethis:** darning spider.",
+     "**Varneth:** veil butterfly.",
+     "**The Sword:** button badger.",
+     "**Hask:** leak rat.",
+     "**Sruth the Whisper-in-Coin:** courier eel.",
+     "**The Hunger That Warms:** hearth newt.",
+     "**The Drowning Mother:** bubble seahorse and tide anemone.",
+     "**The Sleeping Giant:** glint mole and haulbeetle.",
+     "**Aoifel:** herd otter.",
+     "**Morthryn:** scarf stoat.",
+     "**The Wyrm in the Fold:** homeward snail.",
+     "**Galdrhun:** spark ferret.",
+     "**Dhulvessa:** taster bat."
+    ]
+   },
+   {
+    "title": "How they are kept",
+    "paragraphs": [
+     "Little of it is temple business. Most of it is manners."
+    ],
+    "list": [
+     "**In its month, the animal goes free.** Oxen are not yoked on Eo 1st. In Okram nobody nets a turtle, and a captain who does so by accident buys the whole crew a drink.",
+     "**A birth gift.** A newborn is given the animal of its month in wood, wool or bread. The bread ones do not last. That is considered a good sign.",
+     "**An oath.** “On the heron” is binding in a Heartland market. “On the fox” is a joke, and you have been warned.",
+     "**An apology.** Whoever kills a god’s animal by necessity says so aloud, to the animal."
+    ]
+   },
+   {
+    "title": "Using them at the table",
+    "paragraphs": [
+     "An animal is the smallest way a god can walk into a scene."
+    ],
+    "list": [
+     "**An omen.** When a character does something their god would notice, let the animal be there. It does nothing. It looks.",
+     "**A familiar or a spirit.** A cleric, druid or warlock who summons a creature may give it the shape of their god’s animal, with no change to the rules.",
+     "**The wrong animal.** A gull on Castellyn’s windowsill. A lamprey in Maela’s basin. The temple does not need to have been touched for the party to know that somebody has been there."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“A macaw landed on the bride, and the other one on the wrong man. We went ahead with the wedding we had paid for. A year later the macaws turned out to be right.” (a guest in the Lower Harbor)",
+     "“My grandfather saw the phoenix. He was a lamplighter. He said it was smaller than you’d think, and tired.” (a lamplighter of Goldwind)",
+     "“They found a stall in an old temple with no name over it. Straw, water, a rope. The rope was chewed through from the outside.” (a digger of the University)"
+    ]
+   }
+  ]
+ },
+ {
   "id": "mirehorn",
   "title": "Mirehorn",
   "category": "creature",
@@ -66206,6 +68040,10 @@
    [
     "Price",
     "about 20 Anchors; a Loamback costs 100"
+   ],
+   [
+    "Kept by",
+    "Halvenir"
    ]
   ],
   "aliases": [
@@ -67680,6 +69518,10 @@
     "a sealed eye crossed by a blade"
    ],
    [
+    "Animal",
+    "the falcon"
+   ],
+   [
     "Holy day",
     "the Clean Scale, Veriden 9th"
    ],
@@ -67764,7 +69606,8 @@
    "dragonborn",
    "patrons-of-the-peoples",
    "arbiters",
-   "veriden-the-oathkeeper"
+   "veriden-the-oathkeeper",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Azhvorrak",
@@ -67809,6 +69652,10 @@
    [
     "Symbol",
     "an urn with a dragon’s claw on the lid"
+   ],
+   [
+    "Animal",
+    "the tortoise"
    ],
    [
     "Holy day",
@@ -67891,7 +69738,8 @@
    "azhvorrak",
    "memnara-the-unbroken-thread",
    "quiet-door",
-   "pale-man"
+   "pale-man",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Ysveragh",
@@ -67935,6 +69783,10 @@
    [
     "Symbol",
     "a black wing tipped with gold"
+   ],
+   [
+    "Animal",
+    "the condor"
    ],
    [
     "Holy day",
@@ -68017,7 +69869,8 @@
    "goldwind-kites",
    "ezra",
    "breath-that-wanders",
-   "trials-of-ascension"
+   "trials-of-ascension",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Kyrrathul",
@@ -68062,6 +69915,10 @@
    [
     "Symbol",
     "a crown with one empty setting"
+   ],
+   [
+    "Animal",
+    "the bowerbird"
    ],
    [
     "Holy day",
@@ -68143,7 +70000,8 @@
    "quiet-auction",
    "crafts-and-guilds",
    "rhor",
-   "iliriel-the-perfect-form"
+   "iliriel-the-perfect-form",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Galdrhun",
@@ -68187,6 +70045,10 @@
    [
     "Symbol",
     "a ring of teeth"
+   ],
+   [
+    "Animal",
+    "the crocodile"
    ],
    [
     "Holy day",
@@ -68269,7 +70131,8 @@
    "dhulvessa",
    "shaurrith",
    "korthax-the-iron-crown",
-   "eo"
+   "eo",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Zhaimorra",
@@ -68314,6 +70177,10 @@
    [
     "Symbol",
     "a closed fist of fire"
+   ],
+   [
+    "Animal",
+    "the hornet"
    ],
    [
     "Holy day",
@@ -68395,7 +70262,8 @@
    "hask-the-red-hand",
    "pyraxis-the-unbowed-flame",
    "hunger-that-warms",
-   "kaida-dragonfire"
+   "kaida-dragonfire",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Rhazgaul",
@@ -68440,6 +70308,10 @@
    [
     "Symbol",
     "two drops, one black and one clear"
+   ],
+   [
+    "Animal",
+    "the scorpion"
    ],
    [
     "Holy day",
@@ -68519,7 +70391,8 @@
    "zhaimorra",
    "khagun-the-rotmother",
    "maela-the-mender",
-   "asmodul"
+   "asmodul",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Dhulvessa",
@@ -68563,6 +70436,10 @@
    [
     "Symbol",
     "a green mask with no mouth"
+   ],
+   [
+    "Animal",
+    "the chameleon"
    ],
    [
     "Holy day",
@@ -68641,7 +70518,8 @@
    "dragons",
    "zhaimorra",
    "elcifer",
-   "sruth-the-whisper-in-coin"
+   "sruth-the-whisper-in-coin",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Shaurrith",
@@ -68685,6 +70563,10 @@
    [
     "Symbol",
     "a broken coin"
+   ],
+   [
+    "Animal",
+    "the magpie"
    ],
    [
     "Holy day",
@@ -68766,7 +70648,8 @@
    "kobolds",
    "patrons-of-the-peoples",
    "venkovolkos",
-   "orphanos"
+   "orphanos",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "Uthrekk",
@@ -68810,6 +70693,10 @@
    [
     "Symbol",
     "a door left ajar"
+   ],
+   [
+    "Animal",
+    "the snail"
    ],
    [
     "Closest",
@@ -68890,7 +70777,8 @@
    "aoifel-the-green-laugh",
    "faewild",
    "varneth-the-threshold-warden",
-   "eight-doors"
+   "eight-doors",
+   "beasts-of-the-gods"
   ],
   "aliases": [
    "the Wyrm in the Fold",
@@ -70544,6 +72432,10 @@
    [
     "Known for",
     "a foxlike smile, a notebook and an alarming number of keys"
+   ],
+   [
+    "Birthday",
+    "Idel 9th, under the Full Hold"
    ]
   ],
   "sections": [
@@ -70580,6 +72472,10 @@
    [
     "Age",
     "5"
+   ],
+   [
+    "Birthday",
+    "Eo 1st, under the Hearth"
    ],
    [
     "Home",
@@ -70624,6 +72520,10 @@
    [
     "Age",
     "5"
+   ],
+   [
+    "Birthday",
+    "Eo 1st, under the Hearth"
    ],
    [
     "Home",
@@ -70672,6 +72572,10 @@
     "11"
    ],
    [
+    "Birthday",
+    "Idel 16th, under the Full Hold"
+   ],
+   [
     "Ancestry",
     "Aasimar"
    ],
@@ -70718,6 +72622,10 @@
    [
     "Age",
     "67"
+   ],
+   [
+    "Birthday",
+    "Eo 24th, under the Hearth"
    ],
    [
     "Keeps",
@@ -70770,6 +72678,10 @@
     "12"
    ],
    [
+    "Birthday",
+    "Ezra 4th, under the Sail"
+   ],
+   [
     "Ship",
     "Fair Ledger"
    ],
@@ -70820,6 +72732,10 @@
    [
     "Known for",
     "an unimpressed stare and a clay pipe"
+   ],
+   [
+    "Birthday",
+    "Okram 15th, under the Anchor"
    ]
   ],
   "sections": [
@@ -70860,6 +72776,10 @@
    [
     "Age",
     "about 70"
+   ],
+   [
+    "Birthday",
+    "Memnara 25th, under the Bell"
    ],
    [
     "Found in",
@@ -70921,6 +72841,10 @@
    [
     "Known for",
     "patience, discretion and a lantern after dark"
+   ],
+   [
+    "Birthday",
+    "Okram 29th, under the Anchor"
    ]
   ],
   "sections": [
@@ -70957,6 +72881,10 @@
    [
     "Age",
     "38"
+   ],
+   [
+    "Birthday",
+    "Eliol 17th, under the Lantern"
    ],
    [
     "Profession",
@@ -71009,6 +72937,10 @@
    [
     "Known for",
     "ledgers, storerooms and ink-stained fingers"
+   ],
+   [
+    "Birthday",
+    "Eliol 32nd, under the Lantern"
    ]
   ],
   "sections": [
@@ -71053,6 +72985,10 @@
    [
     "Known for",
     "an inspection that misses very little"
+   ],
+   [
+    "Birthday",
+    "Rhor 11th, under the Anvil"
    ]
   ],
   "sections": [
@@ -71089,6 +73025,10 @@
    [
     "Age",
     "61"
+   ],
+   [
+    "Birthday",
+    "Eo 12th, under the Hearth"
    ],
    [
     "Role",
@@ -71133,6 +73073,10 @@
    [
     "Age",
     "36"
+   ],
+   [
+    "Birthday",
+    "Liora 7th, under the Clasped Hands"
    ],
    [
     "Profession",
@@ -71185,6 +73129,10 @@
    [
     "Diet",
     "grass, rope, shipping papers when available"
+   ],
+   [
+    "Birthday",
+    "disputed; the goat ate the page"
    ]
   ],
   "sections": [
@@ -71254,6 +73202,10 @@
    [
     "Weapon",
     "Solbrand"
+   ],
+   [
+    "Birthday",
+    "Rhor 24th, under the Anvil"
    ]
   ],
   "sections": [
@@ -71359,6 +73311,10 @@
    [
     "Age",
     "35"
+   ],
+   [
+    "Birthday",
+    "Eliol 20th, under the Lantern"
    ],
    [
     "Rank",
@@ -71496,6 +73452,10 @@
    [
     "Killed by",
     "Albion Tempest of the Crimson Tide"
+   ],
+   [
+    "Birthday",
+    "Memnara 36th, under the Bell"
    ]
   ],
   "aliases": [
@@ -72911,6 +74871,10 @@
    [
     "Once",
     "Lucy Wingate, Edmond Wingate’s adopted sister"
+   ],
+   [
+    "Birthday",
+    "Liora 15th, under the Clasped Hands"
    ]
   ],
   "sections": [
@@ -73001,6 +74965,10 @@
    [
     "Known for",
     "Stew, bad singing in Dwarvish, and never boasting"
+   ],
+   [
+    "Birthday",
+    "Eo 20th, under the Hearth"
    ]
   ],
   "sections": [
@@ -73096,6 +75064,10 @@
    [
     "Looks",
     "fair hair, blue eyes"
+   ],
+   [
+    "Birthday",
+    "Eo 28th, under the Hearth"
    ]
   ],
   "sections": [
@@ -73239,6 +75211,10 @@
     "fifteen"
    ],
    [
+    "Birthday",
+    "Ezra 8th, under the Sail"
+   ],
+   [
     "Post",
     "Front desk, Goldwind Lodge"
    ],
@@ -73333,6 +75309,10 @@
    [
     "Distinguishing features",
     "Wooden right arm and branching wooden antlers"
+   ],
+   [
+    "Birthday",
+    "Halvenir 23rd, under the Sickle"
    ]
   ],
   "sections": [
@@ -73501,6 +75481,10 @@
     "forty-eight"
    ],
    [
+    "Birthday",
+    "Ezra 17th, under the Sail"
+   ],
+   [
     "Known for",
     "climbing the Skystair, 155 EC"
    ],
@@ -73587,6 +75571,10 @@
     "twenty-one"
    ],
    [
+    "Birthday",
+    "Eliol 13th, under the Lantern"
+   ],
+   [
     "Work",
     "cartographer, League of Explorers"
    ],
@@ -73664,6 +75652,10 @@
    [
     "Lost",
     "on the Skystair, 155 EC"
+   ],
+   [
+    "Birthday",
+    "Eliol 25th, under the Lantern"
    ]
   ],
   "sections": [
@@ -73735,6 +75727,10 @@
    [
     "Wants",
     "an iron"
+   ],
+   [
+    "Birthday",
+    "Halvenir 10th, under the Sickle, or thereabouts"
    ]
   ],
   "sections": [
@@ -73883,6 +75879,10 @@
    [
     "Known for",
     "never misspelling a name"
+   ],
+   [
+    "Birthday",
+    "Veriden 15th, under the Scales"
    ]
   ],
   "sections": [
@@ -73949,6 +75949,10 @@
    [
     "Collects",
     "the Inkers' card of every Hunter he has sponsored"
+   ],
+   [
+    "Birthday",
+    "Idel 34th, under the Full Hold"
    ]
   ],
   "sections": [
@@ -74158,6 +76162,10 @@
    [
     "Record",
     "never lost a line"
+   ],
+   [
+    "Birthday",
+    "Rhor 17th, under the Anvil"
    ]
   ],
   "sections": [
@@ -74211,6 +76219,10 @@
    [
     "Age",
     "seventeen"
+   ],
+   [
+    "Birthday",
+    "Ezra 29th, under the Sail"
    ],
    [
     "From",
@@ -76161,6 +78173,10 @@
    [
     "Okram 175 EC",
     "away from Goldwind on Lodge business, all month"
+   ],
+   [
+    "Birthday",
+    "Okram 17th, under the Anchor"
    ]
   ],
   "sections": [
@@ -76277,6 +78293,10 @@
    [
     "Writes",
     "to Emma, every week"
+   ],
+   [
+    "Birthday",
+    "Veriden 26th, under the Scales"
    ]
   ],
   "sections": [
@@ -76347,6 +78367,10 @@
    [
     "Age",
     "nineteen"
+   ],
+   [
+    "Birthday",
+    "Liora 26th, under the Clasped Hands"
    ],
    [
     "House",
@@ -76550,6 +78574,10 @@
    [
     "Known for",
     "Strength, courage and improvisational tactics"
+   ],
+   [
+    "Birthday",
+    "Ezra 15th, under the Sail"
    ]
   ],
   "source": "Kafeii · character canon",
@@ -76640,6 +78668,10 @@
    [
     "Appearance",
     "Brown hair, freckles, athletic build"
+   ],
+   [
+    "Birthday",
+    "Ezra 11th, under the Sail"
    ]
   ],
   "source": "Kafeii · character canon",
@@ -76675,6 +78707,10 @@
    [
     "Age",
     "31"
+   ],
+   [
+    "Birthday",
+    "Liora 22nd, under the Clasped Hands"
    ],
    [
     "Home",
