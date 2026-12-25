@@ -63387,5 +63387,94 @@
     "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsIGN1YWRlcm5vIG1cdTAwZTFzIHNlZ3Vyby4qKiBNYWVyYSBCbGFja3N0cmFuZCB0aWVuZSBtdWNoXHUwMGVkc2ltbyBwYXBlbCBkZSBsb3MgRG9yYWd1amEsIHkgc2FiZSBsbyBxdWUgdmFsZS4gTGxldmEgZG9zIGFcdTAwZjFvcyBwYXNcdTAwZTFuZG9sbywgdW5hcyBwb2NhcyBub3RhcyBjYWRhIHZleiwgYWwgQ3VhZGVybm8gZGVsIFBhcGVsLCBkb25kZSBjdWF0cm9jaWVudGFzIHBlcnNvbmFzIHBydWRlbnRlcyBndWFyZGFuIHN1cyBhaG9ycm9zLiBTaSBsb3MgRG9yYWd1amEgY2FlbiwgY2Flclx1MDBlMW4gc29icmUgZWxsYXMgeSBubyBzb2JyZSBsYSBDYXNhLiBFbGxhIGNyZWUgcXVlIHByb3RlZ2UgbG8gXHUwMGZhbmljbyBlbiBsYXMgaXNsYXMgcXVlIG5vIHB1ZWRlIHBlcm1pdGlyc2UgZmFsbGFyLiIsICIqKkJvcnJcdTAwZjNuIGxvIHNhYmUuKiogSGEgc3VtYWRvIHRyZXMgdmVjZXMgZWwgQ3VhZGVybm8gZGVsIFBhcGVsLCB5IGxhcyB0cmVzIGxlIGhhIHNhbGlkbyBtYWwgcG9yIGxhIG1pc21hIGNhbnRpZGFkLiBObyBzZSBsbyBoYSBkaWNobyBhIG5hZGllLiBObyBzZSBsZSBvY3VycmUgcXVpXHUwMGU5biBsZSBjcmVlclx1MDBlZGEgYSB1biBrXHUwMGYzYm9sZCBhbnRlcyBxdWUgYSBsYSBQcmltZXJhIFRlc29yZXJhLiIsICIqKkxhcyBob2phcyB2dWVsdmVuIGEgY2FzYS4qKiBDYWRhIGNoZXF1ZSBxdWUgc2UgcGFnYSByZWdyZXNhIGEgbGEgQ2FzYSwgeSBsYSBDYXNhIGxvIGd1YXJkYS4gRG9jZSBlc2NyaWJpZW50ZXMgZW4gdW4gY3VhcnRvIGNvbiBsbGF2ZSBsb3Mgb3JkZW5hbiBzZWdcdTAwZmFuIHF1aVx1MDBlOW4gbGUgcGFnXHUwMGYzIGEgcXVpXHUwMGU5bi4gTGEgQ2FzYSBudW5jYSBoYSB2ZW5kaWRvIGxvIHF1ZSBhcHJlbmRlIGFoXHUwMGVkLiBOdW5jYSBsZSBoYSBoZWNobyBmYWx0YS4gU2VyYXBoaW5lIFZhc3NldXIgbG8gZGVkdWpvIGVuIHVub3MgZFx1MDBlZGFzLCB5IHBvciBlc28gZW4gbGEgUm9zYSBzb2xvIGFjZXB0YW4gbW9uZWRhcy4iLCAiKipMYSBjdWVudGEgbVx1MDBlMXMgYW50aWd1YS4qKiBObyBlc3RcdTAwZTEgYSBub21icmUgZGUgdW4gdml2by4gRXMgZGUgQ2FycmljaywgZWwgZnVuZGFkb3IgY3V5byBub21icmUgZnVlIGVsIHByaW1lcm8gZGVsIExpYnJvIE1heW9yLCB5IGxsZXZhIHBhZ2FuZG8gc3UgZGV1ZGEsIHVuIHBvY28gZW4gY2FkYSBSZXBhcnRvLCBkZXNkZSBxdWUgYWJyaVx1MDBmMyBsYSBHYWxlclx1MDBlZGEuIExhIGFicmlcdTAwZjMgVGhyYWltIElyb25xdWlsbCBjb24gc3UgcHJvcGlvIHN1ZWxkby4gTGUgZmFsdGFuIG9uY2UgQW5jbGFzLiIsICIqKkVsIGNoZXF1ZSBkZWwgY2FwaXRcdTAwZTFuLioqIFNpIGVsIGdydXBvIGxvIGludmVzdGlnYSwgbGEgbGV0cmEgZXMgYXV0XHUwMGU5bnRpY2EsIGxhIHRpbnRhIGFnYXJyXHUwMGYzIHkgbGEgaG9qYSBzZSBjb3J0XHUwMGYzIGVzdGUgYVx1MDBmMW8uIExhIENhc2EgbGUgdmVuZGlcdTAwZjMgZXNhIGNoZXF1ZXJhIGEgYWxndWllbiBxdWUgZmlybVx1MDBmMyBsYSBjdWJpZXJ0YSBkZWxhbnRlIGRlIHVuYSBjb250YWJsZS4gRWxsYSByZWN1ZXJkYSB1biBhYnJpZ28gbW9qYWRvLiIsICIqKlBhcmEgcXVcdTAwZTkgc2lydmUgZWwgYW5pbGxvLioqIE9uY2UgZGUgbG9zIFZlaW50ZSBkZWJlbiBtXHUwMGUxcyBwb3Igc3VzIGFuaWxsb3MgZGUgbG8gcXVlIHNhY2FyXHUwMGVkYW4gdmVuZGllbmRvIGxhIGNhc2EuIE1hZXJhIEJsYWNrc3RyYW5kIG51bmNhIGxlIGhhIHBlZGlkbyBlbCBkaW5lcm8gYSBuaW5ndW5vLiBVbmEgdmV6IGFsIGFcdTAwZjFvIGxlIHBpZGUgYSBjYWRhIHVubyB1biBmYXZvciwgdGFuIHBlcXVlXHUwMGYxbyBxdWUgYSBuYWRpZSBzZSBsZSBoYSBvY3VycmlkbyBuZWdhcnNlOiBjYW1iaWFyIHVuIGFzaWVudG8gZW4gdW5hIGNlbmEsIG1hbmRhciB1bmEgY2FydGEgdW4gZFx1MDBlZGEgdGFyZGUsIGRlamFyIHVuIG5vbWJyZSBmdWVyYSBkZSB1bmEgbGlzdGEuIENvbiBlc28gaGEgZ2FuYWRvIHRyZXMgdm90b3MgZGVsIENvbnNlam8sIHkgbmluZ3VubyBkZSBsb3MgcXVlIHZvdGFyb24gbG8gc2FiZS4iLCAiKipFbCBhbmlsbG8gZGUgbGEgVml1ZGEgTWVycml3YW5lKiogZXMgdW4gTWFyaXZlbGxlLCBkZSAxNSBBbmNsYXMuIEVsIGRlIHZlcmRhZCBzZSBsZSByZXNiYWxcdTAwZjMgaGFjZSB0cmVzIGludmllcm5vcywgZW4gc3UgcHJvcGlhIG1lc2EsIGVsIGRcdTAwZWRhIHF1ZSBzdSBub21icmUgZW50clx1MDBmMyBlbiBlbCBMaWJybyBNYXlvci4gTG8gcmVjb2dpXHUwMGYzIGVsIHZpZWpvIEx1bWxleSwgcXVlIG51bmNhIGxvIGhhIG1lbmNpb25hZG8uIEEgbGEgbWFcdTAwZjFhbmEgc2lndWllbnRlIGxhIFByaW1lcmEgVGVzb3JlcmEgaGFiXHUwMGVkYSBwYWdhZG8gbGEgZGV1ZGEgZGUgc3UgYm9sc2lsbG8geSBsYSBsXHUwMGVkbmVhIGVzdGFiYSB0YWNoYWRhLiBEZXNkZSBlbnRvbmNlcywgY3VhbmRvIGEgbGEgQ2FzYSBsZSBjb252aWVuZSBxdWUgYWxndWllbiB0ZW5nYSB1bmEgbWFsYSB0ZW1wb3JhZGEsIGxhIFZpdWRhIE1lcnJpd2FuZSBkZXNjdWJyZSBxdWUgZXN0XHUwMGUxIHByZW9jdXBhZGEgcG9yIGVzYSBwZXJzb25hLiIsICIqKkEgU2VyYXBoaW5lIFZhc3NldXIqKiBsZSBvZnJlY2llcm9uIHVuby4gUGFnXHUwMGYzIGxvcyAyMCBPcnNhbGVzIGVzZSBtaXNtbyBkXHUwMGVkYSwgbWFuZFx1MDBmMyB1bmEgbm90YSBkZSBhZ3JhZGVjaW1pZW50byBwcmVjaW9zYSB5IG51bmNhIHNlIGxvIGhhIHB1ZXN0by4gRWxsYSBsZWUgbG9zIGNvbnRyYXRvcy4iXX0="
    }
   ]
+ },
+ "didi": {
+  "title": "Didi",
+  "aliases": [],
+  "subtitle": "El guía de la gorra de cuero",
+  "summary": "Un jovencito menudo, de gorra vieja de cuero, que guía forasteros por Ventoro y casi siempre los hace llegar antes que a los que tomaron la calle principal. Didi acepta cualquier trabajo que pida pies rápidos y buena memoria, rechaza todo lo que pida una espalda fuerte, y jamás olvida quién le prometió un almuerzo.",
+  "facts": [
+   [
+    "Ocupación",
+    "Guía, recados y mensajes"
+   ],
+   [
+    "Trabaja en",
+    "Ventoro"
+   ],
+   [
+    "Edad",
+    "Catorce, a simple vista"
+   ],
+   [
+    "Estatura",
+    "1.56 m"
+   ],
+   [
+    "Se le conoce por",
+    "Saber qué calles evitar hoy"
+   ],
+   [
+    "Aspecto",
+    "Gorra vieja de cuero y ropa gastada, una talla más grande, siempre limpia"
+   ]
+  ],
+  "epigraph": {
+   "quote": "La calle de su mapa es muy bonita. ¿Quiere verla, o quiere llegar?",
+   "by": "Didi, a un cliente en Ventoro"
+  },
+  "sections": [
+   {
+    "title": "La cara más fácil de olvidar",
+    "paragraphs": [
+     "En [[Ventoro|Goldwind]] nadie recuerda la cara de Didi. Recuerdan la gorra.",
+     "Es una gorra de niño, de cuero viejo, con la visera agrietada, hecha para una cabeza más grande. Los pantalones también los cortaron para alguien de otra talla, y se sostienen con un cordón anudado. Entre una cosa y la otra hay un jovencito menudo y rápido que a casi todos les llega al hombro y que ya va mirando la próxima esquina. La mayoría diría catorce años. Nadie ha preguntado dos veces.",
+     "La ropa está gastada en las rodillas y zurcida en los codos. También está limpia, todos los días sin falta. Pocos clientes se fijan. Los que se fijan suelen pagar un poco más, y no sabrían decir por qué."
+    ]
+   },
+   {
+    "title": "Dos pasos adelante",
+    "paragraphs": [
+     "Otros guías conocen las calles. Didi sabe cómo están las calles hoy: qué puente está levantado, qué escalera está mojada, en qué esquina hay alguien nuevo cobrando por pasar. Al forastero que contrata a Didi lo meten por un callejón que claramente no es, a través de una lavandería, por un patio donde vive un ganso, y llega antes que los amigos que tomaron la avenida.",
+     "Didi camina dos pasos adelante y habla sin voltearse. La tarifa queda acordada antes de la primera esquina. El almuerzo queda acordado en la segunda, y los clientes que dicen «ya veremos» descubren al mediodía que Didi lo entendió como un sí.",
+     "Hay trabajos que no acepta. Cuando se trata de cajas o barriles, Didi mira la caja, mira al cliente de abajo hacia arriba y pregunta cuál de los dos se supone que cargue al otro. Después da, sin cobrar, el nombre de alguien de los muelles que sí puede con ella. La mayoría de las veces ese nombre es el de Nell Brackwater."
+    ]
+   },
+   {
+    "title": "Medio almuerzo",
+    "paragraphs": [
+     "Si le preguntan cómo va el negocio, el negocio va bien. Ha ido bien todo el invierno, dice Didi, mientras cuenta por tercera vez las mismas cuatro monedas.",
+     "Al mediodía se come la mitad de lo prometido y envuelve la otra mitad en un paño, con las puntas bien metidas, con el cuidado con que otra persona guardaría una carta. Es para más tarde. El pan va dentro del abrigo, el abrigo se abotona, y el paso de vuelta a casa es más rápido que el que ningún cliente le haya pagado."
+    ]
+   },
+   {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Didi es alegre como es alegre un buen tendero, y cuesta saber dónde termina la tienda. Los chistes salen rápido, casi siempre cuando una pregunta cayó demasiado cerca. Pero la bondad es de verdad: a los ancianos los lleva por la ruta lenta, la del buen pasamanos, y les dice que es un atajo."
+    ],
+    "list": [
+     "**Voz:** rápida y viva, un poco ronca a propósito.",
+     "**En el camino:** «Cuidado con el escalón. Ese no, el otro».",
+     "**Nunca:** se quita la gorra, trabaja fiado ni deja a un cliente a medio camino.",
+     "**Se gana su confianza:** quien paga lo acordado sin que se lo recuerden, y no pregunta por el pan.",
+     "**La pierde:** la lástima, y las manos que van hacia la gorra.",
+     "**Cuando algo le duele:** el negocio va muy bien.",
+     "**Recuerda:** cada calle, cada deuda y cada almuerzo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«Le dije que yo conocía la ciudad. Me dijo “claro, señor” y me dejó ir adelante. Una hora después yo estaba otra vez en la misma fuente, y Didi estaba ahí sentado, comiéndose mi almuerzo.» (un comprador de lana de Puerto Plata)",
+     "«Una vez alguien quiso quitarle la gorra, por reírse. Yo nunca había visto correr a Didi. Nunca he visto a nadie correr así.» (un barquero de los canales)",
+     "«Llueva o no, esa camisa está limpia. Yo vivo de lavar ropa y no podría tener tan limpio a un muchacho.» (una lavandera del Común)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkRlYmFqbyBkZSBsYSBnb3JyYS4qKiBEaWRpIGVzIHVuYSBjaGljYS4gTGEgZ29ycmEgZXNjb25kZSB1biBjYWJlbGxvIGxhcmdvIHF1ZSBudW5jYSBoYSBxdWVyaWRvIGNvcnRhcnNlLCB5IGRvYmxhZGEgZW4gZWwgZm9ycm8gbGxldmEgdW5hIGNpbnRhIHF1ZSBqYW1cdTAwZTFzIHNlIGhhIHB1ZXN0byBmdWVyYSBkZSBjYXNhLiBBIHVuIG11Y2hhY2hvIHNvbG8gZW4gbGEgY2FsbGUgbGUgZGFuIHVuIHJlY2Fkby4gQSB1bmEgbXVjaGFjaGEgc29sYSBsZSBoYWNlbiBwcmVndW50YXMuIEVsbGEgcHJlZmllcmUgbG9zIHJlY2Fkb3MuIiwgIioqRGllY2lzaWV0ZS4qKiBDb24gc3UgZXN0YXR1cmEsIGxhIGNpdWRhZCBsZSBjYWxjdWxhIGNhdG9yY2UgeSBlbGxhIGRlamEgcXVlIHNlIGVxdWl2b3F1ZTogY29uIHVuIG5pXHUwMGYxbyBsYSBnZW50ZSByZWdhdGVhIG1lbm9zLiBDdW1wbGUgZGllY2lvY2hvIGVsIERcdTAwZWRhIGRlbCBEZXNlbWJhcmNvLCBlbCAxIGRlIEVvLCBsYSBtYVx1MDBmMWFuYSBlbiBxdWUgdGVybWluYW4gbG9zIERcdTAwZWRhcyBRdWlldG9zLiBObyBsZSBoYSBkaWNobyBhIG5hZGllIHF1ZSBsYSBmZWNoYSBzZSBhY2VyY2EuIiwgIioqRW4gY2FzYS4qKiBTdSBmYW1pbGlhIHBhc2EgYXB1cm9zIGRlIGRpbmVybywgeSBsbyBxdWUgZWxsYSBjb2JyYSBlcyBwYXJ0ZSBkZSBsbyBxdWUgbWFudGllbmUgbGEgcHVlcnRhIGFiaWVydGEuIE5vIHRpZW5lIGZ1ZXJ6YSBwYXJhIGxvcyBtdWVsbGVzLCBhc1x1MDBlZCBxdWUgdmVuZGUgbG8gcXVlIHRpZW5lOiBzdXMgcGllcyB5IHN1IG1lbW9yaWEuIEFoXHUwMGVkIHZhIGxhIG90cmEgbWl0YWQgZGVsIGFsbXVlcnpvLiIsICIqKlNpIGFsZ3VpZW4gbG8gZGVzY3VicmUuKiogTm8gbG8gdmEgYSBuZWdhci4gVmEgYSBwcmVndW50YXIgcXVpXHUwMGU5biBtXHUwMGUxcyBsbyBzYWJlLiBRdWllbiBzaWdhIGxsYW1cdTAwZTFuZG9sYSBEaWRpIHkgcGFnXHUwMGUxbmRvbGUgbGEgbWlzbWEgdGFyaWZhIHRpZW5lIHVuYSBhbWlnYSBwYXJhIHRvZGEgbGEgdmlkYS4iLCAiKipMbyBxdWUgcXVpZXJlLioqIFBvciBhaG9yYSwgdW5hIHRlbXBvcmFkYSBlbiBsYSBxdWUgbmFkaWUgZW4gY2FzYSB0ZW5nYSBxdWUgZmluZ2lyIHF1ZSB5YSBjb21pXHUwMGYzLiBEZXNwdVx1MDBlOXMsIHVuIGxldHJlcm8gY29uIHN1IG5vbWJyZSBzb2JyZSB1bmEgcHVlcnRhLCB5IG90cm9zIGd1XHUwMGVkYXMgdHJhYmFqYW5kbyBwYXJhIGVsbGEuIiwgIioqRW4gbGEgbWVzYS4qKiBFcyB1bmEgY2hpY2EgbGlzdGEgcXVlIGhhY2UgdW4gdHJhYmFqbyBkZSBhZHVsdG8sIHkgdG9kb3MgbG9zIHF1ZSBsYSByb2RlYW4gc29uIHJlc3BvbnNhYmxlcyBkZSBxdWUgbGxlZ3VlIGJpZW4gYSBjYXNhLiBKdVx1MDBlOWdhbGEgY29tbyBhbWlnYSwgaGVybWFuYSBtZW5vciBvIGFwcmVuZGl6LCBudW5jYSBjb21vIHVuIHJvbWFuY2UuIl19"
+   }
+  ]
  }
 }

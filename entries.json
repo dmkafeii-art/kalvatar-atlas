@@ -76558,6 +76558,112 @@
   ]
  },
  {
+  "id": "didi",
+  "title": "Didi",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The guide in the leather cap",
+  "summary": "A slight youngster in an old leather cap who guides strangers through Goldwind and usually gets them there before the ones who took the main road. Didi takes any work that needs quick feet and a good memory, turns down anything that needs a strong back, and never forgets who promised lunch.",
+  "facts": [
+   [
+    "Occupation",
+    "Guide, errands and messages"
+   ],
+   [
+    "Works in",
+    "Goldwind"
+   ],
+   [
+    "Age",
+    "Fourteen, by the look of it"
+   ],
+   [
+    "Height",
+    "1.56 m"
+   ],
+   [
+    "Known for",
+    "Knowing which streets to avoid today"
+   ],
+   [
+    "Appearance",
+    "An old leather cap, worn clothes a size too large, always clean"
+   ]
+  ],
+  "related": [
+   "goldwind",
+   "nell-brackwater",
+   "the-commons",
+   "jobs-and-wages"
+  ],
+  "epigraph": {
+   "quote": "The street on your map is very pretty. Do you want to see it, or do you want to arrive?",
+   "by": "Didi, to a customer in Goldwind"
+  },
+  "source": "Kafeii · character canon",
+  "aliases": [],
+  "dossier": {
+   "format": "character-v1",
+   "status": "expanded"
+  },
+  "translations": {
+   "es": "complete"
+  },
+  "sections": [
+   {
+    "title": "The easiest face to forget",
+    "paragraphs": [
+     "Nobody in Goldwind remembers Didi’s face. They remember the cap.",
+     "It is a boy’s cap of old leather, cracked along the brim, and it was made for a bigger head. The trousers were cut for somebody larger too, and stay up with a knotted cord. Between the two there is a small, quick youngster who comes up to most people’s shoulder and is already looking at the next corner. Most would say fourteen. Nobody has asked twice.",
+     "The clothes are worn through at the knees and darned at the elbows. They are also clean, every single day. Few customers notice. The ones who do tend to pay a little more, and could not tell you why."
+    ]
+   },
+   {
+    "title": "Two steps ahead",
+    "paragraphs": [
+     "Other guides know the streets. Didi knows what the streets are like today: which bridge is up, which stair is wet, which corner has somebody new on it asking for a toll. A stranger who hires Didi is taken down an alley that is plainly wrong, through a laundry, across a yard with a goose in it, and arrives before the friends who took the avenue.",
+     "Didi walks two steps ahead and talks without turning around. The fee is settled before the first corner. Lunch is settled by the second, and customers who say “we’ll see” discover at noon that Didi took it for a yes.",
+     "Some work gets turned down. When the job is crates or barrels, Didi looks at the crate, looks up at the customer, and asks which of the two is supposed to carry the other. Then comes the name of a dockhand who can lift it, given free of charge. More often than not the name is Nell Brackwater’s."
+    ]
+   },
+   {
+    "title": "Half a lunch",
+    "paragraphs": [
+     "Ask how business is, and business is good. Business has been good all winter, says Didi, counting the same four coins for the third time.",
+     "At noon Didi eats half of what was promised and folds the other half into a cloth, corners tucked in, as carefully as another person would put away a letter. It is for later. The bread goes into the coat, the coat gets buttoned, and the pace home is quicker than any customer ever paid for."
+    ]
+   },
+   {
+    "title": "Personality",
+    "paragraphs": [
+     "Didi is cheerful the way a good shopkeeper is cheerful, and it is hard to tell where the shop ends. The jokes come fast, usually when a question has landed too near. But the kindness is real: old people get the slow route and the good railing, and are told it is a shortcut."
+    ],
+    "list": [
+     "**Voice:** quick and bright, a little hoarse on purpose.",
+     "**On the road:** “Mind the step. The other one.”",
+     "**Never:** takes off the cap, works on credit, or leaves a customer halfway.",
+     "**Wins Didi’s trust:** paying what was agreed without being reminded, and not asking about the bread.",
+     "**Loses it:** pity, and hands that go for the cap.",
+     "**When something hurts:** business is very good.",
+     "**Remembers:** every street, every debt and every lunch."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“I told the kid I knew the city. The kid said ‘of course, sir’ and let me lead. An hour later I was back at the same fountain, and the kid was sitting on it, eating my lunch.” (a wool buyer from Silverport)",
+     "“Somebody tried to snatch that cap once, for a laugh. Never saw Didi run before. Never saw anybody run like that.” (a ferryman of the canals)",
+     "“Wet or dry, that shirt’s clean. I do washing for a living and I couldn’t keep a boy that clean.” (a laundress of the Commons)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlVuZGVyIHRoZSBjYXAuKiogRGlkaSBpcyBhIGdpcmwuIFRoZSBjYXAgaGlkZXMgbG9uZyBoYWlyIHNoZSBoYXMgbmV2ZXIgYmVlbiB3aWxsaW5nIHRvIGN1dCwgYW5kIGZvbGRlZCBpbnRvIGl0cyBsaW5pbmcgaXMgYSByaWJib24gc2hlIGhhcyBuZXZlciB3b3JuIG91dHNpZGUgdGhlIGhvdXNlLiBQZW9wbGUgZ2l2ZSBhIGJveSBhbG9uZSBpbiB0aGUgc3RyZWV0IGFuIGVycmFuZC4gVGhleSBnaXZlIGEgZ2lybCBhbG9uZSBxdWVzdGlvbnMuIFNoZSBwcmVmZXJzIGVycmFuZHMuIiwgIioqU2V2ZW50ZWVuLioqIEhlciBoZWlnaHQgbGV0cyB0aGUgY2l0eSB0YWtlIGhlciBmb3IgZm91cnRlZW4sIGFuZCBzaGUgaGFzIGxldCBpdDogcGVvcGxlIGhhZ2dsZSBsZXNzIGhhcmQgd2l0aCBhIGNoaWxkLiBTaGUgdHVybnMgZWlnaHRlZW4gb24gTGFuZGluZy1EYXksIHRoZSBmaXJzdCBvZiBFbywgdGhlIG1vcm5pbmcgYWZ0ZXIgdGhlIFN0aWxsIERheXMgZW5kLiBTaGUgaGFzIHRvbGQgbm9ib2R5IHRoYXQgdGhlIGRheSBpcyBjb21pbmcuIiwgIioqQXQgaG9tZS4qKiBIZXIgZmFtaWx5IGlzIGluIHRyb3VibGUgd2l0aCBtb25leSwgYW5kIGhlciBmZWVzIGFyZSBwYXJ0IG9mIHdoYXQga2VlcHMgdGhlIGRvb3Igb3Blbi4gU2hlIGlzIG5vdCBzdHJvbmcgZW5vdWdoIGZvciB0aGUgZG9ja3MsIHNvIHNoZSBzZWxscyB3aGF0IHNoZSBoYXM6IGhlciBmZWV0IGFuZCBoZXIgbWVtb3J5LiBUaGF0IGlzIHdoZXJlIHRoZSBvdGhlciBoYWxmIG9mIHRoZSBsdW5jaCBnb2VzLiIsICIqKklmIHNvbWVib2R5IGZpbmRzIG91dC4qKiBTaGUgd2lsbCBub3QgZGVueSBpdC4gU2hlIHdpbGwgYXNrIHdobyBlbHNlIGtub3dzLiBXaG9ldmVyIGdvZXMgb24gY2FsbGluZyBoZXIgRGlkaSBhbmQgcGF5aW5nIHRoZSBzYW1lIGZlZSBoYXMgYSBmcmllbmQgZm9yIGxpZmUuIiwgIioqV2hhdCBzaGUgd2FudHMuKiogRm9yIG5vdywgYSBzZWFzb24gaW4gd2hpY2ggbm9ib2R5IGF0IGhvbWUgaGFzIHRvIHByZXRlbmQgdGhleSBhbHJlYWR5IGF0ZS4gQWZ0ZXIgdGhhdCwgYSBzaWduIHdpdGggaGVyIG5hbWUgb24gaXQsIG92ZXIgYSBkb29yLCB3aXRoIG90aGVyIGd1aWRlcyB3b3JraW5nIGZvciBoZXIuIiwgIioqQXQgdGhlIHRhYmxlLioqIFNoZSBpcyBhIGNsZXZlciBraWQgZG9pbmcgYW4gYWR1bHRcdTIwMTlzIGpvYiwgYW5kIGV2ZXJ5b25lIGFyb3VuZCBoZXIgaXMgcmVzcG9uc2libGUgZm9yIGdldHRpbmcgaGVyIGhvbWUuIFBsYXkgaGVyIGFzIGEgZnJpZW5kLCBhIGxpdHRsZSBzaXN0ZXIgb3IgYW4gYXBwcmVudGljZSwgbmV2ZXIgYXMgYSByb21hbmNlLiJdfQ=="
+   }
+  ]
+ },
+ {
   "id": "silk-ring",
   "title": "The Silk Ring",
   "category": "place",

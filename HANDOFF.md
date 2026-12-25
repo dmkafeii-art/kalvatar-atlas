@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-24, Flare: Didi
+
+- New bilingual folk entry `didi`, at Kafeii's request: a guide in Goldwind. Five public sections, three rumors and a Game Master's secrets wall. Read the wall before writing about Didi, and keep what is there out of the public text, of rumors and of notes like this one.
+- From Kafeii: the height, the leather cap, the worn, oversized and clean clothes, the guide work, the family short of money, and the core of what is behind the wall. Written by Flare, awaiting Kafeii's yes or no: the way of working, the half lunch, the link with Nell Brackwater, the rumors, the epigraph and the remaining details behind the wall.
+- **Nova:** Didi is a minor in every story, picture and game. Never a romance, never sensual art. The solo RPG gets a lock by name.
+- No portrait yet. Brief: medium shot, eye level, 2:3. A slight youngster of about fourteen at the mouth of a Goldwind alley, already turning to go, looking back over one shoulder to see if the customer is following. Old cracked leather boy's cap pulled low, clean mended shirt buttoned to the neck, loose coat, oversized trousers held with a knotted cord. Morning light, wet stone. No lettering.
+- Versions: `entries.json` v179, `pack2` 183 / v191, `app.js` v323, expedition data v38 / js v40.
+
 ## 2026-12-23, Flare: elfoescarcha
 
 - From Kafeii: in Spanish both names are used, and "elfoescarcha" is the more common and colloquial one. The Spanish `frost-elves` entry says so. "Elfos de la Escarcha" stays as the full name in titles, cards and narration.
