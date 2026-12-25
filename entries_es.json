@@ -21073,6 +21073,17 @@
     ]
    },
    {
+    "title": "Sus animales",
+    "paragraphs": [
+     "Sus criaturas son pacientes, menos el pulpo, que tiene interés."
+    ],
+    "list": [
+     "**El pulpo, por la curiosidad.** Un examinador de la Universidad tenía uno en la sala. Durante un examen salió del tanque, cruzó el piso y se detuvo ante una alumna que no había contestado nada. Había escrito una pregunta mejor. Aprobó.",
+     "**El pececillo de plata, por el estudio.** Donde se come una página, los estudiosos leen el agujero. A veces el libro mejora.",
+     "**La cigarra, por el tiempo.** Pasa años bajo tierra y un verano cantando. Los viejos maestros le regalan una tallada al alumno que quiere irse antes de tiempo."
+    ]
+   },
+   {
     "title": "En las islas",
     "paragraphs": [
      "Un estudiante lleva un cabo de vela del último examen que aprobó. La Lluvia de Estrellas, el 30 de Eliol, cae en su mes y es de Skaia, y los dos sacerdocios han compartido esa noche sin pelearse desde antes de la Carta."
@@ -21287,6 +21298,17 @@
     ]
    },
    {
+    "title": "Sus animales",
+    "paragraphs": [
+     "A Eo se la encuentra en casa, y a las criaturas que hablan por ella también."
+    ],
+    "list": [
+     "**El buey, por el trabajo.** Al anochecer del 1 de Eo se cuelga el yugo encima de la estufa y al buey se le da la primera rebanada del pan. Los niños preguntan si él sabe qué día es. Sabe que por fin alguien reparte el pan en el orden correcto.",
+     "**El tritón del hogar, por el fuego.** Si aparece uno dormido entre las cenizas frías, nadie limpia la estufa. Ponen tres palitos y esperan. Puede que esa noche la casa no tenga nada más, pero no la olvidaron.",
+     "**La osa, por el umbral.** Cuentan de un recaudador que se llevó una cuna como pago. Nunca dijo con qué se topó en el camino. Volvió con la cuna, y alguien la había estado meciendo: el niño venía dormido."
+    ]
+   },
+   {
     "title": "En las islas",
     "paragraphs": [
      "La [[Concordia|Concord]] tiene un altar a Eo en cada uno de sus templos. El [[Corazón|Heartland]] tiene sus cultos del hogar, y en la [[Extensión Helada|Icy Expanse]], donde un fuego apagado puede matar a una familia entera, sus ritos del hogar se cumplen con más rigor que en ninguna otra parte."
@@ -21368,6 +21390,17 @@
      "**Los torneos de [[Bastión|Bastion]].** Se celebran en su mes en Bastión, la sede de la Casa Faust.",
      "**Las [[Pruebas de Ascensión|Trials of Ascension]].** Los [[Cazadores|Hunters]] celebran en Ezra su examen anual.",
      "**El voto del escudo.** Un guardia que acepta un protegido lo dice en voz alta, delante de la persona que va a proteger."
+    ]
+   },
+   {
+    "title": "Sus animales",
+    "paragraphs": [
+     "Cada uno va delante de alguien."
+    ],
+    "list": [
+     "**El albatros, por el viaje.** En la Armada nadie le hace daño a uno. Cuando sigue a un barco nueve días, el capitán le pone un plato en la mesa. Nunca ha bajado a comer, y nunca le han dado el puesto a otro.",
+     "**El ganso, por la guardia.** Las Doncellas Escuderas entrenan con ellos. A la recluta que logre pasar junto a los gansos a oscuras la libran de guardia un mes. Todavía no han librado a ninguna.",
+     "**El pez espada, por el valor.** Se pinta por debajo de la línea de flotación, donde solo lo vería alguien a punto de ahogarse."
     ]
    },
    {
@@ -21791,6 +21824,17 @@
     ]
    },
    {
+    "title": "Sus animales",
+    "paragraphs": [
+     "Sacerdotes, casi no tiene. Tiene a estos."
+    ],
+    "list": [
+     "**La cerda, por la abundancia.** La primera manzana de la cosecha es suya. Al campesino que la vende se lo recuerdan el resto de su vida.",
+     "**El ratón de campo, por lo que se guarda.** En la esquina de cada granero se deja un puñado de grano. No es caridad. En los años de hambre siguieron a los ratones hasta lo que habían guardado.",
+     "**La gata del granero, por lo que se defiende.** Ella y el ratón son los dos suyos. Si preguntas cómo puede ser, un campesino te dirá: eso es un granero."
+    ]
+   },
+   {
     "title": "En las islas",
     "paragraphs": [
      "Su mes abre el [[Agua de Tormenta|Storm Water]], y todos trabajan contra el clima. De una aldea que mete su cosecha antes de la primera tormenta se dice que llegó temprano para Halvenir, que es el mayor elogio que da un campesino."
@@ -21823,7 +21867,7 @@
    ],
    [
     "Animales",
-    "la cerda (la abundancia); el ratón de campo (lo que se guarda); el gato del granero (lo que se defiende)"
+    "la cerda (la abundancia); el ratón de campo (lo que se guarda); la gata del granero (lo que se defiende)"
    ],
    [
     "Días sagrados",
@@ -21946,6 +21990,17 @@
      "**La Fiesta de los Vientos.** Cometas, regatas y el [[Tirón Largo|Long Pull]] de la temporada.",
      "**Las semanas de las caravanas.** Las semanas más gordas del año para las caravanas pocchin.",
      "**La primera moneda.** La primera moneda de un día de comercio compra algo para otra persona."
+    ]
+   },
+   {
+    "title": "Los animales",
+    "paragraphs": [
+     "Los comerciantes dicen que saben cuál anda por el mercado según si todavía tienen la bolsa."
+    ],
+    "list": [
+     "**La grajilla, por el precio justo.** Si toma una moneda de tu balanza y la deja en el otro plato, estabas cobrando de más. Se permite discutir con ella, y siempre junta público.",
+     "**El mapache, por el trato astuto.** Lava lo que se robó antes de comérselo. Los sacerdotes de Idel dicen que esa es la diferencia entre un truco y un delito, y no dan más explicaciones.",
+     "**El camello de caravana, por el camino.** Se sabe el camino a todos los mercados, y lo que cada uno todavía debe."
     ]
    },
    {
@@ -22523,6 +22578,17 @@
     ]
    },
    {
+    "title": "Sus animales",
+    "paragraphs": [
+     "Los escribanos del Mirasol llevan una lista de animales aprobados. Son tres. El gallo se añadió después de una apelación."
+    ],
+    "list": [
+     "**El fénix, por el regreso.** Nadie ha visto uno, y el rito más antiguo gira alrededor de eso. Los fieles se paran a oscuras frente al lugar donde se puso el sol, y esperan. Tarda toda la noche. Ha funcionado siempre.",
+     "**El león del mediodía, por el rey.** No tiene sombra, porque caza a la hora en que nada la tiene. Es de los jueces, y de cualquiera que esté por dar una orden con la que después tendrá que vivir.",
+     "**El gallo, por la hora.** Ha anunciado el sol todos los días de su vida y nunca se ha atribuido el mérito, diga lo que diga el gallo de Pyraxis."
+    ]
+   },
+   {
     "title": "En las islas",
     "paragraphs": [
      "Law es un dios del norte y de las casas viejas más que de los muelles de pesca. El [[Imperio|Imperium]] también lo adora, como el [[Sol de Hierro|Iron Sun]] cuya luz el Emperador lleva en la tierra, y los sacerdotes de las islas tienen cuidado de decir que el sol sale para todos."
@@ -22678,6 +22744,17 @@
      "**Los [[Juegos del Merrin|Merrin Games]].** Durante su mes, los puertos del [[Corazón|Heartland]] celebran doce pruebas en el agua, y cada ganador se lleva un merrin, un pañuelo rojo.",
      "**El Desate.** Bajo la luna llena del 18 de Liora, una muchacha que quiere una tarde en el agua con un ganador le desata el merrin.",
      "**Las bodas.** Las bodas más afortunadas del año se celebran en Liora."
+    ]
+   },
+   {
+    "title": "Sus animales",
+    "paragraphs": [
+     "Tres personas pueden rezarle a Liora la misma tarde y que les contesten tres criaturas distintas. Las tres dirán que ella entendió."
+    ],
+    "list": [
+     "**La guacamaya, por la pasión.** Llegan en pareja y se posan en el balcón de quien todavía no lo ha dicho. No se van hasta que se diga. Los vecinos lo agradecen.",
+     "**La paloma de la promesa, por la palabra cumplida.** Una viuda de Ventoro todavía le da de comer a la que su marido le mandó en el 141 EC. Tenía un solo mensaje que entregar. Lo entrega todas las mañanas desde entonces.",
+     "**La pantera, por el deseo.** Nadie la ve llegar. La vela está más baja que antes, la conversación se detuvo, y los dos saben que hay algo más en el cuarto."
     ]
    },
    {
@@ -22961,6 +23038,17 @@
      "**La visita.** Las familias visitan a sus muertos en su mes.",
      "**El [[Relato|Telling]].** Los orcos recitan el Relato en Memnara.",
      "**Los pinzones.** Durante la Vigilia de la Tormenta se ponen pinzones del eco en las ventanas."
+    ]
+   },
+   {
+    "title": "Sus animales",
+    "paragraphs": [
+     "Llegan cuando la cosa ya pasó. Nunca llegan tarde."
+    ],
+    "list": [
+     "**La lechuza, por mirar atrás.** Cuando se calla encima de una casa, la familia se sienta y dice los nombres, empezando por el más antiguo. Al llegar al más reciente ya saben por quién vino, y son capaces de decirlo.",
+     "**El chorlito espejo, por el parecido.** Toma la cara de quien lo sostiene. A los que están de luto se les aconseja, con cariño, que lo sostenga otro.",
+     "**El elefante, por la familia.** Los guardianes de cantos del sur dicen que los elefantes caminan días enteros para pararse junto a sus muertos, tocan los huesos y vuelven a casa. Ese nunca ha hecho falta explicárselo a nadie."
     ]
    },
    {
@@ -23498,6 +23586,18 @@
      "**El cierre.** Las cuentas del año se cierran en Okram.",
      "**Los Faroles de la Unidad.** La última noche del mes se encienden faroles para guiar al año hasta el puerto.",
      "**El primer pescado.** El primer pescado del día nunca se vende. Con un cormorán de red a bordo, es el primero que sube el pájaro."
+    ]
+   },
+   {
+    "title": "Sus animales",
+    "paragraphs": [
+     "Tiene más que casi todos los dioses, porque a la orilla llega de todo."
+    ],
+    "list": [
+     "**La tortuga, por volver a casa.** Está tallada en los marcos de las puertas del puerto, a la altura de la mano. La gente la toca al salir, nunca al entrar. Al entrar abrazas a quien esté.",
+     "**El cormorán de red, por la pesca.** Suelta por la borda el primer pescado del día. Ese era de Okram, y es el único que el ave no mira dos veces.",
+     "**La lapalumbre, por la luz del muelle.** Una noche de niebla del 168 EC, todas las lapalumbres de un pueblo bajaron hasta la punta del muelle y se quedaron ahí, encendidas. No esperaban a nadie. Llegaron once personas remando.",
+     "**El cangrejo ermitaño, por el refugio.** Quien ha perdido su casa deja una concha en el altar. Quien ha encontrado una deja al lado otra más grande."
     ]
    },
    {
@@ -24084,6 +24184,17 @@
      "**El nombramiento de maestros.** Los gremios nombran a sus nuevos maestros en Rhor.",
      "**La [[Fundación de Ventoro|Founding of Goldwind]].** La capital celebra el día de su fundación en el mes de Rhor.",
      "**La primera pieza.** Un maestro nuevo regala lo primero que hace bajo su propia marca."
+    ]
+   },
+   {
+    "title": "Los animales",
+    "paragraphs": [
+     "En los altares de los gremios hay una herramienta en la repisa y, si te fijas, marcas de dientes en la repisa."
+    ],
+    "list": [
+     "**El cangrejo, por el trabajo.** Carga con su propio banco de taller. Los contramaestres dicen que un nudo sobre el que caminó un cangrejo no se suelta.",
+     "**El castor, por lo que dura.** En el borde de los páramos hay un puente que se ha caído cuatro veces. La presa del castor, justo al lado, es más vieja que el primer puente. Ahora el gremio manda a sus aprendices a mirar la presa.",
+     "**El sapo fuelle, por el aliento.** Cuando se detiene a media tarea, el herrero también se detiene. Casi siempre tiene razón sobre el metal."
     ]
    },
    {
@@ -25442,6 +25553,17 @@
      "**El [[Acuerdo de Bastión del Sol|Sunhold Accord]].** Se renueva en [[Bastión del Sol|Sunhold]] cada año, el 6 de Veriden.",
      "**Los [[Juegos de Guerra|Wargames]].** Los Juegos de Guerra anuales se celebran en su mes.",
      "**El anillo.** Un testigo de un juramento toca plata mientras se pronuncia."
+    ]
+   },
+   {
+    "title": "Sus animales",
+    "paragraphs": [
+     "A los abogados no les gusta ninguno de los tres."
+    ],
+    "list": [
+     "**La garza, por el juicio.** El magistrado que ve una antes de una audiencia vuelve a escuchar a las dos partes. La segunda vez, la gente suele callarse cosas distintas.",
+     "**La paloma de la promesa, por el juramento.** La crían juntos sus templos y los de Liora. El ave no distingue una boda de un contrato. Los sacerdotes dicen que esa es la enseñanza.",
+     "**El elefante, por el testigo.** En las islas no hay ninguno. En cada tribunal hay uno, tallado sobre la puerta por la que entra el acusado, mirando hacia abajo."
     ]
    },
    {
@@ -65282,7 +65404,8 @@
    {
     "title": "Los diez del calendario",
     "paragraphs": [
-     "Estos se los sabe todo el mundo, porque cada uno viene con un cumpleaños. A quien nace en Okram le dicen de bebé que la tortuga ya sabe su nombre."
+     "Estos se los sabe todo el mundo, porque cada uno viene con un cumpleaños. A quien nace en Okram le dicen de bebé que la tortuga ya sabe su nombre.",
+     "Lo que se cuenta de cada uno está en la página de su dios."
     ],
     "table": {
      "caption": "Los dioses de los meses",
@@ -65339,7 +65462,7 @@
        "Halvenir, el Segador del Grano",
        "La cerda",
        "No desperdicia nada, alimenta a doce, y para cuando llega el invierno ya lo tiene resuelto.",
-       "El ratón de campo: lo que se guarda. El gato del granero: lo que se defiende."
+       "El ratón de campo: lo que se guarda. La gata del granero: lo que se defiende."
       ],
       [
        "Memnara, el Hilo que no se Rompe",
@@ -65902,6 +66025,20 @@
     }
    },
    {
+    "title": "Cuando dos dioses comparten uno",
+    "paragraphs": [
+     "Algunas criaturas responden a más de un altar. Los sacerdotes lo llaman un entendimiento. Los campesinos lo llaman un ganso."
+    ],
+    "list": [
+     "**La paloma de la promesa.** Liora y Veriden. El amor y el juramento se crían en el mismo palomar y comen de la misma mano.",
+     "**El elefante.** Veriden y Memnara, y también Brakkundr, que lo tiene con armadura. Los dos primeros no hablan del tercero.",
+     "**El león.** Law y Korthax. Uno se para donde todos lo ven. El otro come primero.",
+     "**El ganso.** Ezra, Varneth y Hask. La guardia, el límite y la represalia. Cualquiera que haya conocido a un ganso sabe que es las tres cosas a la vez.",
+     "**El buey.** Eo y Vautun. Es el mismo buey. Lo que cambia es quién sostiene el yugo, y si alguna vez lo cuelga.",
+     "**El perro.** Hermano Perro, Castellyn, Lunia, Kessa, Abysm y la Bestia que Ríe. A él no le molesta. Dice que hay perro para todos."
+    ]
+   },
+   {
     "title": "Los pequeños",
     "paragraphs": [
      "De las criaturas propias de las islas, las que duermen en capuchas, costureros y faroles de puerto, se dice que están prestadas por algún dios. Es de buena educación saber cuál. Una lapalumbre alumbra a cualquiera, pero las viejas del muelle todavía le dan las gracias a Okram cuando encienden una."
@@ -65960,6 +66097,62 @@
     ]
    },
    {
+    "title": "Lo que hace cuando viene",
+    "paragraphs": [
+     "Una visita tiene su gramática, y todas las abuelas de las islas la hablan. El animal dice qué cara te está mirando. Lo que hace dice lo que piensa el dios."
+    ],
+    "table": {
+     "caption": "Cómo leer una visita",
+     "headers": [
+      "d8",
+      "El animal…",
+      "Quiere decir"
+     ],
+     "rows": [
+      [
+       "1",
+       "te mira, y se queda",
+       "Te han notado. No se te pide nada más."
+      ],
+      [
+       "2",
+       "camina delante y espera",
+       "Síguelo. No va a esperar dos veces."
+      ],
+      [
+       "3",
+       "se echa en tu camino",
+       "Hoy no."
+      ],
+      [
+       "4",
+       "te trae algo",
+       "Es un préstamo. Sabrás cuándo devolverlo."
+      ],
+      [
+       "5",
+       "no quiere acercarse",
+       "Llevas encima algo que es de otra persona."
+      ],
+      [
+       "6",
+       "va hacia otra persona del cuarto",
+       "La respuesta a tu oración es esa persona."
+      ],
+      [
+       "7",
+       "llega herido",
+       "El dios te lo está pidiendo a ti."
+      ],
+      [
+       "8",
+       "llega con el animal de otro dios",
+       "Han estado hablando de ti."
+      ]
+     ]
+    }
+   },
+   {
     "title": "Cómo usarlas en la mesa",
     "paragraphs": [
      "Un animal es la manera más pequeña que tiene un dios de entrar en una escena."
@@ -65969,6 +66162,18 @@
      "**¿Cuál vino?** El animal que aparece le dice al grupo qué cara del dios los está mirando. La paloma en el balcón es una conversación. La pantera es otra.",
      "**Un familiar o un espíritu.** Un clérigo, druida o brujo que invoque a una criatura puede darle la forma del animal de su dios, sin cambiar ninguna regla.",
      "**El animal equivocado.** Una gaviota en la ventana de Castellyn. Una lamprea en la palangana de Maela. No hace falta que hayan tocado el templo para que el grupo sepa que alguien estuvo ahí."
+    ]
+   },
+   {
+    "title": "Escoger tu cara",
+    "paragraphs": [
+     "Dos sacerdotes del mismo dios pueden pasarse la vida en desacuerdo. Casi siempre es porque uno siguió a la tortuga y el otro al cormorán."
+    ],
+    "list": [
+     "**Elige un animal.** Un clérigo, un paladín o cualquier personaje devoto puede escoger cuál sigue. Lo lleva puesto, lo talla o lo tiene cosido por dentro del puño.",
+     "**Deja que tiña la magia.** El hechizo y sus reglas no cambian. Lo que la gente ve, sí: la curación de Okram llega con olor a puerto al amanecer si sigues a la tortuga, y con un golpe de agua fría si sigues al cormorán.",
+     "**Cámbialo dentro de la historia.** Un personaje que pierde a alguien puede descubrir que la guacamaya dejó de venir y que hay una paloma en la ventana. Eso es una escena. Juéguenla.",
+     "**Cuidado con la oración equivocada.** Si le pides venganza al buey de Eo, te mandan un buey. Pedirle paciencia a la osa es peor."
     ]
    },
    {
