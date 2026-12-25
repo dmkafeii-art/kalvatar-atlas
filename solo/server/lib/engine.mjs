@@ -8,6 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
+import { atTheTill, thingIn } from './till.mjs';
 import { headedTo, agreesToGo, proposedPlace, turnedVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
@@ -2821,11 +2822,48 @@ export function createEngine({ world, scenarios = [] }) {
     // No door for it in the engine, but plainly a place: the story takes them there instead of answering a note.
     return note&&!way&&PLACE_WORD.test(target)&&!exitOffer(state,offered,note)?{action:{type:'free',text:guide+(state.language==='es'?'vamos a '+target:'let\'s go to '+target)},leave:false}:null;
   }
+  // What was said at the counter, in the form the engine charges. Its own parsers go first; this only catches what they
+  // would have left to talk, where nothing is ever bought. A dear price is still told once before it is charged.
+  function tillRequest(state,offered,action){
+    const vendor=activeShop(state);
+    if(!vendor||state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state)||!['free','direction'].includes(action.type))return null;
+    const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.outOfCharacter.join('. '),said=parts.inCharacter;
+    if(note&&requestedNpcSpeaker(note))return null;
+    const text=note||said,done=a=>a&&a.marketResult!=='unresolved'?a:null;
+    // An answer that names what is missing (too little money, no such garment) stands. Only a bare "los compro" is read again.
+    const answered=marketRequest(state,offered,said);
+    const counter=!note&&shopPaymentRequest(state,offered,said);
+    if(!note&&(shopCheckoutSequence(state,offered,said)||done(counter)||(answered&&(thingIn(said)||done(answered)))||directDealOf(state,offered,said)||typedOutfitSequence(state,offered,said)))return null;
+    const last=state.history.lastExchange,fresh=last&&last.placeId===state.location.placeId&&(last.siteId??null)===(state.location.siteId??null),reply=fresh?last.reply||'':'';
+    const others=npcsHere(state).filter(n=>n.id!==vendor.id).map(n=>n.name.en.split(' ')[0]);
+    const wish=atTheTill(text,{note:Boolean(note),heard:(fresh?last.player||'':'')+' . '+reply,others});
+    if(!wish||wish.kind==='pay'&&!wish.own&&!wish.pairs&&!wish.said&&!note&&state.history.focus&&state.history.focus!==vendor.id)return null;
+    const offer=state.history.purchaseOffer,valid=offer&&offer.turn===state.history.turns&&offer.placeId===state.location.placeId&&(offer.siteId??null)===(state.location.siteId??null);
+    if(counter?.keepQuote&&!wish.own&&!wish.pairs&&!wish.said)return null;
+    if(valid&&wish.paid&&wish.paid<offer.items.reduce((n,x)=>n+x.qty*x.price,0)-(offer.discount||0)&&!wish.own)return null;
+    // Paid a moment ago: "pago" again owes nothing. A few turns later, a price is told anew before any second charge.
+    const settledAgo=[...state.history.recent].reverse().slice(0,5).findIndex(x=>/^(?:compras|pagas|compra:|you (?:purchase|buy|pay)|buy:)/u.test(folded(x.summary||'').trim())||String(x.action||'').startsWith('buy:'));
+    if(!valid&&!wish.own&&settledAgo===0)return null;
+    const go=line=>({type:'free',text:line}),settleUp=go(vendor.name.en+', le pago'),count=offer?.items.reduce((n,x)=>n+x.qty,0);
+    if(valid&&wish.kind!=='ask'&&(!wish.said||wish.said===count)&&!wish.own)return settleUp;
+    if(!wish.name)return wish.pairs?go('cuánto cuestan las botas'):null;
+    const qty=Math.min(20,wish.qty||1),priced=marketRequest(state,offered,'cuánto cuestan '+(qty>1?qty+' ':'')+wish.name),total=priced?.quote?.reduce((n,x)=>n+x.qty*x.price,0);
+    if(valid&&priced?.quote&&wish.kind!=='ask'&&JSON.stringify(priced.quote.map(x=>[x.id,x.good,x.qty]))===JSON.stringify(offer.items.map(x=>[x.id,x.good,x.qty])))return settleUp;
+    // The keeper has just named this price, for all of them or for each.
+    const heardPrices=coinAmounts(folded(reply)),told=Boolean(total)&&(heardPrices.includes(total)||heardPrices.includes(total/qty));
+    // A bare "pago" with no price that fits: the keeper's own answer stands.
+    if(wish.kind==='pay'&&!told&&!wish.own&&!wish.pairs&&!wish.said&&!note)return null;
+    if(wish.kind==='ask'||wish.kind==='pay'&&!total||!wish.own&&(!told||settledAgo>0))return go('cuánto cuestan '+(qty>1?qty+' ':'')+wish.name);
+    // Paying what the keeper has just named settles it. Coins on the counter are what the player means to spend.
+    const coins=wish.paid||(told&&(wish.kind==='pay'||!wish.own)?total:null);
+    return go('compro '+(qty>1?qty+' ':'')+wish.name+(coins?' por '+coins+' olas':''));
+  }
   const asAct=action=>action.type==='direction'&&!requestedNpcSpeaker(action.text)&&!signalOf(action.text)&&statesAct(action.text)?{type:'free',text:action.text.replace(/[()]/gu,' ').trim()}:null;
   function isLocalMarket(state,action,catalog=[]){
     if(['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck){
       state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
       const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;}else action=asAct(action)||action;
+      action=tillRequest(state,affordances(state,catalog),action)||action;
     }
     if(action.type==='free'){
       const input=splitPlayerInput(action.text||'');
@@ -2931,6 +2969,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     // "Sugerir al DM: compramos unas botas": what the player says they do is done, whichever box it was written in.
     if(!signal&&!resume&&state.status==='active'&&asAct(action))action=asAct(action);
+    if(!signal&&!resume)action=tillRequest(state,affordances(state,catalog),action)||action;
     const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
     const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;
     const requestedSpeaker=!resume&&state.status==='active'&&directorNote?requestedNpcSpeaker(directorNote):null;
