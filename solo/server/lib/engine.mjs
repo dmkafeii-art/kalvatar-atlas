@@ -768,7 +768,7 @@ export function createEngine({ world, scenarios = [] }) {
         const m=part.match(/^(\d{1,2}|two|three|four|five|six|a couple of|dos|tres|cuatro|cinco|seis|un par de)\s+(.+)$/u),qty=m?(Number(m[1])||words[m[1]]):(pair?2:1),name=productName(m?m[2]:part);
         const plain=n=>productName(n).replace(/\s+(?:at a tavern|en una taberna|en la taberna|de taberna)$/u,'');
         const hits=market.filter(a=>{
-          if(a.good)return false;
+          if(a.good)return Boolean(world.good(a.good)?.arms)&&/^(?:(?:buenas? |nuevas? )?espadas? largas?(?: buenas?| nuevas?)?|(?:good |new )?long ?swords?)$/u.test(name);
           const item=world.item(a.item).item;
           return [productName(item.en),productName(item.es),plain(item.en),plain(item.es)].some(n=>n===name||singular(n)===singular(name))||
             (/^(?:meals?|comidas?|plates? of food|platos? de comida|common.table meals?|comidas? de mesa comun)$/.test(name)&&/^a common-table meal/i.test(item.en))||
@@ -803,8 +803,8 @@ export function createEngine({ world, scenarios = [] }) {
           }
         }
         if(hits.length!==1||qty<1||qty>20)return alternative()||(ordered&&!hits.length?null:cannot());
-        const existing=basket.find(x=>!x.good&&x.a.item===hits[0].item);
-        if(existing)existing.qty+=qty;else basket.push({a:hits[0],qty});
+        const existing=basket.find(x=>(x.good?.id||null)===(hits[0].good||null)&&x.a.item===hits[0].item);
+        if(existing)existing.qty+=qty;else basket.push({a:hits[0],qty,...(hits[0].good?{good:world.good(hits[0].good),confirm:!stated.length}:{})});
       }
     }
     if(!basket.length||basket.length>8||basket.some(x=>!x.a||x.qty>20))return cannot();
@@ -1925,7 +1925,7 @@ export function createEngine({ world, scenarios = [] }) {
       add({id:'shop:clothing',kind:'look',shopVerb:'enter',venueKind:'clothing',minutes:5,label:{en:'Visit a clothing and footwear shop',es:'Entra en una tienda de ropa y calzado'},outcome:{text:{en:'You enter a clothing shop.',es:'Entras en una tienda de ropa.'},effects:[]}});
     }
     // The Price List sells arms in the great ports; the engine only had no door to where they are kept.
-    if(!armory&&sellsArms(state)&&(venueKeeperAt(state,'arms')||Object.keys(state.npcs).length<LIMITS.npcs))add({id:'shop:arms',kind:'look',shopVerb:'enter',venueKind:'arms',minutes:NEAR_MINUTES,marketChoices:armsRows(state).filter(r=>r.price<=state.purse.bits&&/sword|cutlass|dagger|crossbow/i.test(world.item(r.item).item.en)).sort((a,b)=>/sword/i.test(world.item(b.item).item.en)-/sword/i.test(world.item(a.item).item.en)).slice(0,3).map(r=>'buy:'+r.item),label:{en:'Visit an armory',es:'Entra en una armería'},outcome:{text:{en:'You enter an armory.',es:'Entras en una armería.'},effects:[]}});
+    if(!armory&&sellsArms(state)&&(venueKeeperAt(state,'arms')||Object.keys(state.npcs).length<LIMITS.npcs))add({id:'shop:arms',kind:'look',shopVerb:'enter',venueKind:'arms',minutes:NEAR_MINUTES,marketChoices:armsRows(state).filter(r=>r.price<=state.purse.bits&&/sword|cutlass|dagger|crossbow/i.test(r.name.en)).sort((a,b)=>/sword/i.test(b.name.en)-/sword/i.test(a.name.en)||b.price-a.price).slice(0,3).map(r=>'buy:'+(r.good||r.item)),label:{en:'Visit an armory',es:'Entra en una armería'},outcome:{text:{en:'You enter an armory.',es:'Entras en una armería.'},effects:[]}});
     if(!inn&&(venueKeeperAt(state,'inn')||Object.keys(state.npcs).length<LIMITS.npcs)&&hasLocalInn(state)){
       add({id:'shop:inn',kind:'look',shopVerb:'enter',venueKind:'inn',minutes:NEAR_MINUTES,label:{en:'Go to an inn or tavern',es:'Ve a una posada o taberna'},outcome:{text:{en:'You arrive at a local inn and enter its common room.',es:'Llegas a una posada del distrito y entras en su salón común.'},effects:[]}});
     }
@@ -2011,9 +2011,9 @@ export function createEngine({ world, scenarios = [] }) {
         outcome: { text: {en:'You buy '+it.name.en+' for '+appraisalMoney(it.price,'en')+'.',es:'Compras '+it.name.es+' por '+appraisalMoney(it.price,'es')+'.'}, effects: [{ type: 'bits', delta: -it.price, why: 'purchase' }, { type: 'item_add', item: it.id, qty: 1 }] } });
     }
     // One button per quality; the words the player types decide whether it is a dress, a suit or clothes.
-    if(!armory)for(const g of world.clothesAt(loc.placeId).filter(g=>['clothes','boots'].includes(g.style)&&g.key===g.id)){
+    for(const g of [...(armory?[]:world.clothesAt(loc.placeId).filter(g=>['clothes','boots'].includes(g.style)&&g.key===g.id)),...(shop||inn?[]:world.armsAt(loc.placeId))]){
       const have=state.inventory.find(x=>itemKey(x)===g.id),room=have?have.qty<LIMITS.stack:state.inventory.length<LIMITS.inventory;
-      add({id:'buy:'+g.id,kind:'buy',item:g.row,good:g.id,price:g.price,minutes:5,topics:g.style==='boots'?BOOTS:CLOTHES,
+      add({id:'buy:'+g.id,kind:'buy',item:g.row,good:g.id,price:g.price,minutes:5,...(g.arms?{}:{topics:g.style==='boots'?BOOTS:CLOTHES}),
         label:{en:'Buy: '+g.name.en+' ('+spokenPrice(g.price,'en')+')',es:'Compra: '+g.name.es+' ('+spokenPrice(g.price,'es')+')'},
         keywords:['buy','purchase','compra',...g.name.en.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>4)],
         available:state.purse.bits>=g.price&&room,reason:state.purse.bits<g.price?'purse':room?null:'inventory_full',
@@ -2300,7 +2300,7 @@ export function createEngine({ world, scenarios = [] }) {
       personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
       localScene: roomScene(state),
       ...(activeShop(state)?{clothingShop:{keeper:activeShop(state).id,name:textOf(activeShop(state).name,lang)}}:{}),
-      ...(activeArmory(state)?{armory:{keeper:activeArmory(state).id,name:textOf(activeArmory(state).name,lang),sells:armsRows(state).map(a=>textOf(world.item(a.item).item,lang)+' '+spokenPrice(a.price,lang)).slice(0,10)}}:{}),
+      ...(activeArmory(state)?{armory:{keeper:activeArmory(state).id,name:textOf(activeArmory(state).name,lang),sells:armsRows(state).map(a=>textOf(a.name,lang)+' '+spokenPrice(a.price,lang)).slice(0,12)}}:{}),
       ...(activeInn(state)?{publicInn:{keeper:activeInn(state).id,name:textOf(activeInn(state).name,lang),prices:innPrices(state,lang)}}:{}),
       companions:partyPresence(state).map(n=>({...n,name:textOf(n.name,lang)})),
       lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:activeRoom(state).inside,minutesLeft:roomView(state).minutesLeft,nightsLeft:roomView(state).nightsLeft,...(roomView(state).board.length?{mealsIncluded:roomView(state).board.map(b=>({meal:textOf(b.name,lang),left:b.left,...(b.today?{hadToday:true}:{})}))}:{}),...(roomView(state).shares.length?{alsoPaidFor:roomView(state).shares.map(n=>textOf(n,lang))}:{}),guest:state.lodging.guestId,invited:state.lodging.invitedId}:null,
@@ -2877,9 +2877,9 @@ export function createEngine({ world, scenarios = [] }) {
     const name=own.find(i=>itemKey(i)===hit.key).name,list=lang=>hit.ids.map(id=>textOf(state.npcs[id].name,lang).split(' ')[0]).reduce((s,x,i,a)=>s+(i?i===a.length-1?(lang==='es'?' y ':' and '):', ':'')+x,'');
     return {...steps[0],packed:true,handed:hit.ids,label:{en:'Give to '+list('en')+': '+name.en,es:'Dale a '+list('es')+': '+name.es},outcome:{text:{en:'You hand one each to '+list('en')+': '+name.en+'.',es:'Entregas uno a cada cual, '+list('es')+': '+name.es+'.'},effects:steps.flatMap(a=>a.outcome.effects)}};
   }
-  const armsRows=state=>world.marketAt(state.location.placeId).filter(it=>it.section.en===ARMS&&!/^silvering/i.test(it.name.en)).map(it=>({item:it.id,price:it.price})).sort((a,b)=>a.price-b.price);
-  // "Busco una espada larga": where arms are sold, that is a walk to the armory or a price told there. The list has one
-  // everyday sword, the soldier's; a longsword is answered with it, by name and price, and never charged unasked.
+  const armsRows=state=>world.marketAt(state.location.placeId).filter(it=>it.section.en===ARMS&&!/^silvering/i.test(it.name.en)).map(it=>({item:it.id,price:it.price,name:it.name})).concat(world.armsAt(state.location.placeId).map(g=>({item:g.row,good:g.id,price:g.price,name:g.name}))).sort((a,b)=>a.price-b.price);
+  // "Busco una espada larga": where arms are sold, that is a walk to the armory or a price told there. A plain
+  // sword is the soldier's; a long or a good one is the longsword. The price is told, and never charged unasked.
   function armsRequest(state,offered,action){
     if(!sellsArms(state)||privateScene(state)||activeShop(state)||activeInn(state)||state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state)||!['free','direction'].includes(action.type))return null;
     const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.outOfCharacter.join('. '),text=note||parts.inCharacter,t=folded(text);
@@ -2888,10 +2888,12 @@ export function createEngine({ world, scenarios = [] }) {
     if(inside&&q?.turn===state.history.turns&&(note||/^(?:(?:quiero |vamos a |voy a )?pag(?:ar|o|amos)(?:la|lo|las|los)?|(?:me|nos) l[oa]s? llev(?:o|amos)|l[oa]s? compr(?:o|amos)|(?:i|we)(?:'ll)? (?:pay|take it))(?: (?:por )?(?:la|el|for the) [\p{L} ]{3,30})?[.! ]*$/u.test(t.trim()))&&/\b(?:pag\w*|cobr\w*|llev\w*|compr\w*|pay|charge|take|buy)\b/u.test(t)&&!/\bcuant|how much|otr[oa]|another/u.test(t))return go('lo compro');
     const seek=/\b(?:busc(?:o|amos|ar)|necesit(?:o|amos)|quier[oe]|queremos|quisiera|looking for|look for|need|want|find)\b/u.test(t),buy=/\b(?:compr(?:o|ar|arme|arle|amos)|buy|purchase)\b/u.test(t),ask=/\b(?:cuanto|cuanta|precio|cuestan?|how much|price)\b/u.test(t);
     // A wish about somebody else ("que Oswin me dé…, luego compro una daga") stays a wish.
+    if(!note&&buy&&['quote','paid'].includes(marketRequest(state,offered,text)?.marketResult))return null;
     if(!seek&&!buy&&!ask||note&&/^(?:que|haz|have|make|let|si|if)\b/u.test(t.replace(/^[^\p{L}]+/u,'')))return null;
     const sword=/\b(?:espada|espadas|espadon|mandoble|long ?swords?|swords?|broadsword)\b/u.test(t)&&!/\b(?:soldado|soldier|magic\w*|encantad\w*|plata|silver|mi espada|my sword|tu espada|your sword)\b/u.test(t);
     if(!inside&&!buy&&!ask&&/\b(?:un[oa]?s?|algun[ao]?s?|a|an|some|new) (?:[\p{L}]+ )?(?:espadas?|armas?|armaduras?|dagas?|ballestas?|hachas?|lanzas?|(?:long ?)?swords?|weapons?|armou?r|daggers?|crossbows?|axes?|spears?)\b/u.test(t))return go(state.language==='es'?'vamos a la armería':'let\'s go to the armory');
-    return sword?go(state.language==='es'?'cuánto cuesta una espada de soldado':"how much is a soldier's sword"):note&&(buy||ask)&&/\b(?:espadas?|dagas?|alfanjes?|hachas?|lanzas?|arcos?|ballestas?|pistolas?|cotas? de malla|jubon|swords?|daggers?|cutlass|axes?|spears?|bows?|crossbows?|pistols?|mail shirt|jerkin)\b/u.test(t)?go(note.replace(/[()]/gu,' ').trim()):null;
+    const long=/\b(?:largas?|buenas?|long ?swords?|good|bastarda|mandoble|espadon)\b/u.test(t);
+    return sword?go(state.language==='es'?'cuánto cuesta una espada '+(long?'larga':'de soldado'):'how much is a '+(long?'longsword':"soldier's sword")):note&&(buy||ask)&&/\b(?:espadas?|dagas?|alfanjes?|hachas?|lanzas?|arcos?|ballestas?|pistolas?|cotas? de malla|jubon|swords?|daggers?|cutlass|axes?|spears?|bows?|crossbows?|pistols?|mail shirt|jerkin)\b/u.test(t)?go(note.replace(/[()]/gu,' ').trim()):null;
   }
   // What was said at the counter, in the form the engine charges. Its own parsers go first; this only catches what they
   // would have left to talk, where nothing is ever bought. A dear price is still told once before it is charged.
@@ -3754,10 +3756,10 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation={...narrateCtx.conversation,focus:who,addressed:who};
       delete narrateCtx.conversation.newAddressee;delete narrateCtx.conversation.absentAddressee;delete narrateCtx.conversation.calledName;
       if(armory){
-        const priced=x=>textOf(x.item,lang).toLowerCase()+', '+spokenPrice(x.price,lang),stock=armsRows(next).map(r=>({item:world.item(r.item).item,price:r.price})),pick=stock.filter(x=>/dagger|cutlass|soldier|crossbow|mail/i.test(x.item.en));
+        const priced=x=>textOf(x.item,lang).toLowerCase()+', '+spokenPrice(x.price,lang),stock=armsRows(next).map(r=>({item:r.name,price:r.price})),pick=stock.filter(x=>/dagger|cutlass|soldier|longsword|crossbow|mail/i.test(x.item.en));
         if(selected.shopVerb==='enter')shopDialogue=lang==='es'?'Huele a aceite y a acero recién bruñido. Las hojas cuelgan en hileras a lo largo del muro, y '+name+' deja el paño sobre el mostrador. “Bienvenidos. Lo que más sale: '+pick.map(priced).join('; ')+'. Tomen la que quieran y prueben el peso.”':'It smells of oil and new-burnished steel. Blades hang in rows along the wall, and '+name+' sets the cloth down on the counter. “Welcome. What sells most: '+pick.map(priced).join('; ')+'. Take one down and try the weight.”';
-        else if(selected.quote){const names=selected.quote.map(x=>(x.qty>1?x.qty+' × ':'')+textOf(world.item(x.id).item,lang).toLowerCase()).join(', '),total=spokenPrice(selected.quote.reduce((sum,x)=>sum+x.qty*x.price,0),lang);
-          shopDialogue=lang==='es'?name+' descuelga la pieza y te la ofrece por la empuñadura. “'+(/\blargas?\b/u.test(folded(spoken))?'De las largas, la que tengo lista es esta: ':'Aquí tienes: ')+names+'. '+total+'. ¿Te la llevas?”':name+' takes the piece down and offers it hilt first. “'+(/\blong ?swords?\b/u.test(folded(spoken))?'Of the long ones, this is what I have ready: ':'Here you are: ')+names+'. '+total+'. Will you have it?”';}
+        else if(selected.quote){const names=selected.quote.map(x=>(x.qty>1?x.qty+' × ':'')+textOf(world.good(x.good)?.name||world.item(x.id).item,lang).toLowerCase()).join(', '),total=spokenPrice(selected.quote.reduce((sum,x)=>sum+x.qty*x.price,0),lang);
+          shopDialogue=lang==='es'?name+' descuelga la pieza y te la ofrece por la empuñadura. “Aquí tienes: '+names+'. '+total+'. ¿Te la llevas?”':name+' takes the piece down and offers it hilt first. “Here you are: '+names+'. '+total+'. Will you have it?”';}
         else shopDialogue=marketMessage+' '+name+(lang==='es'?' la envuelve en un paño aceitado. “Que te haga falta poco.”':' wraps it in an oiled cloth. “May you seldom need it.”');
       }else if(innArrival){
         const guide=selected.guide&&next.npcs[selected.guide];
