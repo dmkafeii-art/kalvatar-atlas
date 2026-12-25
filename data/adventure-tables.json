@@ -17210,6 +17210,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "I told the kid I knew the city. The kid said ‘of course, sir’ and let me lead. An hour later I was back at the same fountain, and the kid was sitting on it, eating my lunch.",
+      "es": "Le dije que yo conocía la ciudad. Me dijo “claro, señor” y me dejó ir adelante. Una hora después yo estaba otra vez en la misma fuente, y Didi estaba ahí sentado, comiéndose mi almuerzo."
+     },
+     "teller": {
+      "en": "a wool buyer from Silverport",
+      "es": "un comprador de lana de Puerto Plata"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody tried to snatch that cap once, for a laugh. Never saw Didi run before. Never saw anybody run like that.",
+      "es": "Una vez alguien quiso quitarle la gorra, por reírse. Yo nunca había visto correr a Didi. Nunca he visto a nadie correr así."
+     },
+     "teller": {
+      "en": "a ferryman of the canals",
+      "es": "un barquero de los canales"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/4/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Wet or dry, that shirt’s clean. I do washing for a living and I couldn’t keep a boy that clean.",
+      "es": "Llueva o no, esa camisa está limpia. Yo vivo de lavar ropa y no podría tener tan limpio a un muchacho."
+     },
+     "teller": {
+      "en": "a laundress of the Commons",
+      "es": "una lavandera del Común"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "The Dowager told my mistress she was worried about her. The house was sold by the end of the Cycle.",
       "es": "La Viuda le dijo a mi señora que estaba preocupada por ella. Antes de que acabara el Ciclo ya habíamos vendido la casa."
      },
@@ -28147,7 +28189,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 377,
+   "rumors": 380,
    "hooks": 150,
    "sea": 1,
    "contracts": 5,

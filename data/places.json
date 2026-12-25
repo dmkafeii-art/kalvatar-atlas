@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 103
+   "linkedFrom": 104
   },
   {
    "id": "hunters-citadel",
@@ -2746,7 +2746,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 17
+   "linkedFrom": 18
   },
   {
    "id": "lower-harbor",
@@ -5532,7 +5532,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 103,
+    "linkedFrom": 104,
     "legs": 8
    }
   ]
