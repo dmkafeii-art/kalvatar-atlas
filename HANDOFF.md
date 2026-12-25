@@ -9,7 +9,6 @@
 - `withoutMachineTalk` removes sentences about destinations, routes or journeys "not available" from the narration, never from between quotes.
 - No migration, save field, prompt or client change. `server-visits-check.mjs`. Not tried with the live DM.
 
-||||||| 160450f
 ## 25 Dec — Flare: who is waited for, and who is not in the street (`flare/solo-waiting`)
 
 - Owner report: "¿qué hace ese tipo ahí? y Merit nada que sale". "Me despido de Didi y salgo de su casa con Nell a esperar a Merit" sent both hired companions home until morning, so she could never come out. `sentHome` no longer counts whoever is waited for or walks out with the player in the same clause.
