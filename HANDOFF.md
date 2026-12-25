@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: places only the story knows (`flare/solo-story-places`)
+
+- Owner screenshots: the DM set a scene with a landlord, then repeated that the walk was "pending" and had "no route", because the engine only moves between districts, shops and inns.
+- New `solo/server/lib/trips.mjs`; engine `storyAct`, `storyBack`, `storyHere`. Naming a person or place of the story, a plain "vamos" after the DM leaves a walk hanging or offers to lead, a private note, or the new button (`go:story`) all arrive: 15 minutes, companions come, the person is there (`local:scene:*`), and the DM is told the walk is over.
+- The district does not change, so nothing on the Atlas map is invented. The header shows the place. Leaving goes back to the district (`go:story:leave`). Shops, inns, markets, ships and Atlas places keep their own doors.
+- Optional save field `history.storyPlace`. No migration, no prompt change. `server-trips-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: the DM says yes, and (`flare/solo-improv`)
 
 - Owner: Lilibeth is a player's teacher, and the DM should improvise when somebody invents something. #244 had answered "my room at Lilibeth's" as if it were an inn.
