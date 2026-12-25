@@ -38552,6 +38552,7 @@
      "Cada mes tiene su fama, y sus hijos la llevan les quede o no."
     ],
     "table": {
+     "caption": "Los meses y su fama",
      "headers": [
       "Mes",
       "Guarda",
@@ -63711,10 +63712,10 @@
    {
     "title": "Cinco cumpleaños",
     "paragraphs": [
-     "No hay dinero para regalos, así que un cumpleaños es un día entero de ir primero: el primer pan, la primera pregunta y la mejor silla. Adda entrega la suya y no quiere oír ni una palabra."
+     "No hay dinero para regalos, así que un cumpleaños es un día entero de ir primero: en el pan, en la pregunta y en la mejor silla. Adda entrega la suya y no quiere oír ni una palabra."
     ],
     "list": [
-     "**Adda,** 30 de Rhor, bajo el Yunque con la luna menguando. Te dirá que está descansando. Lleva todo este tiempo descansando con una aguja en la mano.",
+     "**Adda,** 30 de Rhor, bajo [[el Yunque|The Birth-Signs]] con la luna menguando. Te dirá que está descansando. Lleva todo este tiempo descansando con una aguja en la mano.",
      "**Marit,** 22 de Idel, bajo la Bodega Llena, cerca de la luna llena. Sabe cuánto cuesta todo. Es lo primero que quisiera no saber.",
      "**Didi,** 1 de Eo, bajo el Fogón, la primera noche del año. En el Día del Desembarco todo Ventoro enciende hogueras. A los tres años, Emmet llegó a la conclusión de que las hogueras eran para Didi. Nadie lo ha corregido.",
      "**Tob,** 5 de Ezra, bajo la Vela. Tiene un solo bolso. Está empacado.",
@@ -63786,6 +63787,7 @@
      "Cada mes tiene su figura en el cielo, su don, y ese mismo don cuando se pasa de la raya."
     ],
     "table": {
+     "caption": "Los diez signos y la Puerta Abierta",
      "headers": [
       "Mes",
       "Signo",
