@@ -1,6 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (25 Dec):** lines after an unnamed gesture keep their speaker. Branch `flare/solo-voices`.
+- **In review — Flare (25 Dec):** relatives are at home when the player visits. Branch `flare/solo-household`.
+- **Merged — #251 — Flare (25 Dec):** lines after an unnamed gesture keep their speaker. Branch `flare/solo-voices`.
 - **Merged — #250 — Flare (25 Dec):** a turn wrongly foreseen as bookkeeping is played, not refused. Branch `flare/solo-local-turn`.
 - **Merged — #249 — Flare (25 Dec):** going back to people of the story, and lines given to the right voice. Branch `flare/solo-return`.
 - **Merged — #248 — Flare (25 Dec):** paying somebody else's rent or debt. Branch `flare/solo-rent`.

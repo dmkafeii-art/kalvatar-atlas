@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: the family is home (`flare/solo-household`)
+
+- Owner screenshot: at Didi's house she calls her mother and "nobody answers", because relatives named only in talk were not in the save and only those present may speak.
+- New `solo/server/lib/household.mjs`; engine `hostOf`, `familyTexts`, `fillHouse`. At the house of somebody the player knows, up to four relatives the story (or the journal, or the player's own line) has named are saved and present, by name if one was given. Works for a visit already under way. The dead, those far away and other people's families stay out. They remain in the house when the player leaves.
+- Optional fields `history.storyPlace.folk` and `.host`. No migration or prompt change. `server-household-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: a beat with no name (`flare/solo-voices`)
 
 - Owner screenshot: "«…» Se vuelve hacia ti. «Idem, déjame decírselo yo a mamá» Nell sonríe…" gave Didi's line to Nell. A beat with no name now goes on with whoever spoke before it, unless the line calls them by name or the prose says who said it. `openingVoice`; checks in `server-trips-check.mjs`.
