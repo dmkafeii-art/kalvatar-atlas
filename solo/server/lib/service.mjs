@@ -159,10 +159,40 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       FROM solo_usage WHERE purpose!='refused' GROUP BY provider, model ORDER BY monthCostMicro DESC, costMicro DESC LIMIT 30`,monthStart,monthStart).all()).results || [];
     const failures = (await stmt(`SELECT outcome AS code, COUNT(DISTINCT turn_id) AS count, MAX(created_at) AS lastAt FROM solo_usage
       WHERE created_at>=? AND (outcome LIKE 'narrator_%' OR outcome IN ('error','commit_error')) GROUP BY outcome ORDER BY lastAt DESC LIMIT 12`,monthStart).all()).results || [];
-    return json(200,{players,games,models,months,failures,month,global:{mode:rule.unlimited?'unlimited':'limited',capMicro:rule.globalMonthlyMicro,spentMicro:global?.spent||0,heldMicro:global?.held||0,spentTodayMicro:today?.spent||0,spentTotalMicro:months.reduce((sum,m)=>sum+m.spentMicro,0)},defaults:{dailyMicro:limits.userDailyMicro,monthlyMicro:limits.userMonthlyMicro},ownerDefaults:OWNER_LIMITS});
+    return json(200,{providerError:await lastProviderError(),players,games,models,months,failures,month,global:{mode:rule.unlimited?'unlimited':'limited',capMicro:rule.globalMonthlyMicro,spentMicro:global?.spent||0,heldMicro:global?.held||0,spentTodayMicro:today?.spent||0,spentTotalMicro:months.reduce((sum,m)=>sum+m.spentMicro,0)},defaults:{dailyMicro:limits.userDailyMicro,monthlyMicro:limits.userMonthlyMicro},ownerDefaults:OWNER_LIMITS});
   }
-  async function adminChange(request) {
+  // The last thing the provider refused, kept for the owner until the next refusal. Never shown to other players.
+  const PROVIDER_KEY='provider.last_error';
+  async function noteProvider(e){
+    if(!e?.provider)return;
+    const row={...e.provider,kind:e.code,at:secs()};
+    console.error('solo provider error',JSON.stringify(row));
+    await stmt('INSERT INTO solo_settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',PROVIDER_KEY,JSON.stringify(row)).run().catch(()=>{});
+  }
+  async function lastProviderError(){
+    try{const row=await stmt('SELECT value FROM solo_settings WHERE key=?',PROVIDER_KEY).first();return row?JSON.parse(row.value):null;}catch{return null;}
+  }
+  // Asked for by the owner, one small request per model, outside every save. It changes no switch and no limit.
+  async function providerCheck(user){
+    if(!narrator.live)return error(409,'narrator_not_live');
+    if((await stmt("SELECT value FROM solo_settings WHERE key='ai_enabled'").first())?.value!=='1')return error(503,'ai_disabled');
+    const t=secs(),minute=Math.floor(t/60),rate=await stmt('INSERT INTO solo_rate(key,count,expires_at) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 WHERE count<3','provider-check:'+user.userId+':'+minute,(minute+2)*60).run();
+    if(!rate.meta.changes)return error(429,'rate_limited',{retryAfter:(minute+1)*60-t});
+    const checks=[],turnId='check-'+crypto.randomUUID();
+    for(const runner of (narrator.labRunners||[{runner:narrator}]).map(x=>x.runner)){
+      const reservation=await budget.reserve({userId:user.userId,saveId:'dm-check',turnId,amountMicro:10_000});
+      if(!reservation.ok)return error(reservation.code==='ai_disabled'?503:429,reservation.code,{period:reservation.period});
+      const r=await runner.probe();
+      await budget.settle(reservation.id,r.costMicro);
+      await budget.recordUsage([{purpose:r.ok?'check':'refused',provider:'openai',model:r.model,inputTokens:r.inputTokens,outputTokens:r.outputTokens,costMicro:r.costMicro,latencyMs:r.latencyMs,userId:user.userId,saveId:'dm-check',turnId,outcome:r.ok?'ok':'check_'+r.code}]);
+      if(!r.ok)await noteProvider({code:r.code,provider:r.provider});
+      checks.push(r);
+    }
+    return json(200,{checks,at:secs()});
+  }
+  async function adminChange(request,user) {
     const body=await readBody(request),email=normalizeEmail(body?.email);
+    if(body?.action==='provider_check')return providerCheck(user);
     const put='INSERT INTO solo_settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value';
     if(body?.action==='budget_mode'){
       if(!BUDGET_MODES.includes(body.mode))return error(422,'invalid_budget');
@@ -749,13 +779,13 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       // A refusal at the provider's door has no usage of its own. Leave a zero-cost mark for the owner's panel.
       if(narrator.live&&!usages.length&&e?.code?.startsWith?.('narrator_'))usages.push({purpose:'refused',provider:'provider',model:narrator.model,costMicro:0});
       await finish(e.code || 'error');
-      if(PROVIDER_REFUSALS.includes(e?.code))console.error('solo provider refusal',e.code);
+      await noteProvider(e);
       if (e instanceof TurnError) return error(e.status, e.code);
       if (e?.code?.startsWith?.('narrator_')) {
         // The lease has been released and usage settled; this request did not
         // commit. Return only safe structured metadata, never provider bodies.
         const retryAfter=e.code==='narrator_rate_limited'&&Number.isSafeInteger(e.retryAfter)&&e.retryAfter>0?e.retryAfter:null;
-        return error(503,e.code,{notCommitted:true,...(retryAfter!=null?{retryAfter}:{}),quotas:await budget.status(user.userId)},retryAfter!=null?{'Retry-After':String(retryAfter)}:{});
+        return error(503,e.code,{notCommitted:true,...(e.provider&&isOwner(user,ownerEmail)?{provider:e.provider}:{}),...(retryAfter!=null?{retryAfter}:{}),quotas:await budget.status(user.userId)},retryAfter!=null?{'Retry-After':String(retryAfter)}:{});
       }
       throw e;
     }
@@ -890,7 +920,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (path === '/api/solo/admin') {
           if(!isOwner(user,ownerEmail))return error(403,'owner_required');
           if(method==='GET')return await adminOverview();
-          if(method==='POST')return await adminChange(request);
+          if(method==='POST')return await adminChange(request,user);
           return error(405,'method_not_allowed');
         }
         if (path === '/api/solo/saves') {

@@ -87,7 +87,11 @@ export const ATTEMPTS_PER_CALL = 2; // one bounded repair OR transport retry per
 // boundary, never raw error text. OpenAI answers 429 for all three of throttling, an empty prepaid balance and a
 // spend limit set in its own dashboard; error.type 'insufficient_quota' alone does not tell the last two apart, so
 // the specific code is read first. https://developers.openai.com/api/docs/guides/error-codes (24 Dec 2026)
-const SPEND_LIMIT_CODES=new Set(['organization_spend_limit_exceeded','project_spend_limit_exceeded','api_key_spend_limit_exceeded','organization_usage_limit_exceeded','billing_hard_limit_reached']);
+const SPEND_LIMIT_CODES=new Set(['organization_spend_limit_exceeded','project_spend_limit_exceeded','api_key_spend_limit_exceeded','billing_hard_limit_reached']);
+// Assigned by OpenAI to the account's usage tier: nobody switches it off.
+const TIER_CODES=new Set(['organization_usage_limit_exceeded']);
+const THROTTLE_CODES=new Set(['rate_limit_exceeded','requests','tokens','slow_down']);
+const ACCESS_CODES=new Set(['invalid_api_key','model_not_found','permission_denied','insufficient_permissions','unsupported_country_region_territory']);
 const CREDIT_CODES=new Set(['credit_balance_exhausted','insufficient_quota','billing_not_active','credit_balance_too_low','insufficient_credits','credits_exhausted','payment_required','billing_error']);
 function retryDelay(res){
   const header=res.headers.get('retry-after');
@@ -98,16 +102,29 @@ function retryDelay(res){
 async function providerRejection(res){
   if(res.status<400||res.status>=500)return null;
   const body=await res.json().catch(()=>null);
-  const codes=[body?.error?.code,body?.error?.type,body?.code,body?.type];
-  if(codes.some(c=>SPEND_LIMIT_CODES.has(c)))return {code:'narrator_provider_limit'};
-  if(res.status===402||codes.some(c=>CREDIT_CODES.has(c)))return {code:'narrator_provider_credit'};
-  if(res.status===401||res.status===403)return {code:'narrator_provider_access'};
-  if(res.status!==429)return null;
+  const detail=providerDetail(res,body);
+  // The specific code decides before the broad type: a throttled request may still say insufficient_quota.
+  for(const c of [body?.error?.code,body?.code,body?.error?.type,body?.type]){
+    if(TIER_CODES.has(c))return {code:'narrator_provider_tier',detail};
+    if(SPEND_LIMIT_CODES.has(c))return {code:'narrator_provider_limit',detail};
+    if(CREDIT_CODES.has(c))return {code:'narrator_provider_credit',detail};
+    if(ACCESS_CODES.has(c))return {code:'narrator_provider_access',detail};
+    if(res.status===429&&THROTTLE_CODES.has(c))break;
+  }
+  if(res.status===402)return {code:'narrator_provider_credit',detail};
+  if(res.status===401||res.status===403)return {code:'narrator_provider_access',detail};
+  if(res.status!==429)return {code:'narrator_failed',detail};
   const retryAfter=retryDelay(res);
-  return {code:'narrator_rate_limited',retryAfter:retryAfter??10,shortRetry:retryAfter==null?2:retryAfter<=2?retryAfter:null};
+  return {code:'narrator_rate_limited',detail,retryAfter:retryAfter??10,shortRetry:retryAfter==null?2:retryAfter<=2?retryAfter:null};
+}
+// What the provider really answered, for the server log and the owner alone. Keys and account ids are cut out.
+const word=v=>typeof v==='string'&&/^[\w.:-]{1,80}$/.test(v)?v:null;
+export const redact=v=>typeof v==='string'?v.replace(/\b(?:sk|org|proj|user|key|sess)[-_][\w*.-]{4,}/giu,'[…]').replace(/[\w.+-]+@[\w.-]+/gu,'[…]').replace(/[\u0000-\u001f\u007f]+/gu,' ').trim().slice(0,300):'';
+function providerDetail(res,body){
+  return {status:res.status,code:word(body?.error?.code)||word(body?.code),type:word(body?.error?.type)||word(body?.type),message:redact(body?.error?.message??body?.message),requestId:word(res.headers.get('x-request-id'))};
 }
 // The request was refused at the door: no inference, no cost, and repeating it by itself cannot help.
-export const PROVIDER_REFUSALS=Object.freeze(['narrator_provider_credit','narrator_provider_limit','narrator_provider_access']);
+export const PROVIDER_REFUSALS=Object.freeze(['narrator_provider_credit','narrator_provider_limit','narrator_provider_tier','narrator_provider_access']);
 
 // The flagship must have space for reasoning AND visible JSON. The same policy is used by the
 // provider and reservation; never expand one without the other. Low effort is deliberate for live play.
@@ -154,14 +171,14 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
         if(rejection.code==='narrator_rate_limited'&&rejection.shortRetry!=null&&attempt<maxAttempts){
           repair='transport';await sleep(rejection.shortRetry*1000);continue;
         }
-        throw Object.assign(new NarratorError(rejection.code),{usages,...(rejection.retryAfter!=null?{retryAfter:rejection.retryAfter}:{})});
+        throw Object.assign(new NarratorError(rejection.code),{usages,provider:{...rejection.detail,model,phase:kind},...(rejection.retryAfter!=null?{retryAfter:rejection.retryAfter}:{})});
       }
       // Manual redirect handling works on older Workers; never forward credentials.
       if([500,502,503,504,529].includes(res.status)){
         unknownUsage(attempt,started);
         if(attempt<maxAttempts){repair='transport';continue;}
       }
-      if (!res.ok) throw Object.assign(new NarratorError('narrator_failed', `Provider status ${res.status}`), { usages });
+      if (!res.ok) throw Object.assign(new NarratorError('narrator_failed', `Provider status ${res.status}`), { usages, provider: { ...providerDetail(res, await res.json().catch(() => null)), model, phase: kind } });
       const body = await res.json().catch(() => null);
       const out = f.fromResponse(body);
       if(plan.reasoningEffort&&!out.measured)unknownUsage(attempt,started);
@@ -188,7 +205,23 @@ export function createProviderNarrator({ format, model, apiKey, endpoint, pricin
     throw Object.assign(new NarratorError(repair==='language'?'narrator_language':'narrator_invalid'), { usages });
   }
 
+  // One tiny request, on the same address and key as a turn, never repeated. It says whether this model answers now.
+  async function probe() {
+    const started = Date.now(), p = { system: 'Reply with the JSON object {"ok":true}.', scene: 'Connection check.', turn: 'JSON only.', maxOutputTokens: 64, ...(plan.reasoningEffort ? { reasoningEffort: plan.reasoningEffort } : {}) };
+    let res;
+    try { res = await fetchImpl(endpoint || f.endpoint, { method: 'POST', headers: f.headers(apiKey), body: JSON.stringify(f.toRequest(model, p)), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) }); }
+    catch { return { model, ok: false, code: 'narrator_unreachable', provider: null, costMicro: 0, latencyMs: Date.now() - started }; }
+    const account = { organization: word(res.headers.get('openai-organization')), project: word(res.headers.get('openai-project')) };
+    if (!res.ok) {
+      const rejection = await providerRejection(res);
+      return { model, ok: false, code: rejection?.code || 'narrator_failed', provider: { ...(rejection?.detail || providerDetail(res, null)), model, phase: 'check' }, ...account, costMicro: 0, latencyMs: Date.now() - started };
+    }
+    const out = f.fromResponse(await res.json().catch(() => null));
+    return { model, ok: true, code: null, provider: null, ...account, inputTokens: out.inputTokens, outputTokens: out.outputTokens, costMicro: costMicro(pricing, out), latencyMs: Date.now() - started };
+  }
+
   return {
+    probe,
     id: `${format}:${model}`,
     model, live: true, plan,
     withAttempts: count=>createProviderNarrator({format,model,apiKey,endpoint,pricing,fetchImpl,timeoutMs,maxAttempts:count,sleep}),

@@ -527,7 +527,8 @@ for(const [status,body,code] of [
   [429,{error:{code:'credit_balance_exhausted',type:'insufficient_quota'}},'narrator_provider_credit'],[403,{error:{code:'billing_not_active'}},'narrator_provider_credit'],
   // A spend limit in OpenAI's own dashboard also says insufficient_quota: a top-up would not lift it.
   [429,{error:{code:'project_spend_limit_exceeded',type:'insufficient_quota'}},'narrator_provider_limit'],[429,{error:{code:'organization_spend_limit_exceeded'}},'narrator_provider_limit'],
-  [429,{error:{code:'organization_usage_limit_exceeded'}},'narrator_provider_limit'],[429,{error:{type:'billing_hard_limit_reached'}},'narrator_provider_limit'],
+  [429,{error:{code:'organization_usage_limit_exceeded',type:'insufficient_quota'}},'narrator_provider_tier'],[429,{error:{type:'billing_hard_limit_reached'}},'narrator_provider_limit'],
+  [429,{error:{code:'api_key_spend_limit_exceeded'}},'narrator_provider_limit'],[404,{error:{code:'model_not_found',type:'invalid_request_error'}},'narrator_provider_access'],
   [401,{error:{code:'invalid_api_key',message:'private diagnostic'}},'narrator_provider_access'],[403,{},'narrator_provider_access'],[400,{error:{code:'x'}},'narrator_failed'],
 ]){
   calls.length=0;let sleeps=0;
@@ -535,6 +536,10 @@ for(const [status,body,code] of [
   err=null;try{await limited.interpret(ctx)}catch(e){err=e;}
   ok(err?.code===code&&!err.message.includes('private diagnostic')&&calls.length===1&&sleeps===0&&!err.usages.length,'provider refusal is named and never retried: '+status+' '+code);
 }
+// A real throttle stays a throttle, whatever broad type comes with it.
+{const t=createProviderNarrator({format:'openai',model:'m',apiKey:'k',pricing,sleep:async()=>{},fetchImpl:fakeFetch(()=>new Response(JSON.stringify({error:{code:'rate_limit_exceeded',type:'insufficient_quota',message:'Limit for org-AbC123456 with sk-proj-abcdef123 at a@b.co'}}),{status:429,headers:{'Retry-After':'30','x-request-id':'req_1'}}))});
+ err=null;try{await t.interpret(ctx)}catch(e){err=e;}
+ ok(err?.code==='narrator_rate_limited'&&err.provider.status===429&&err.provider.code==='rate_limit_exceeded'&&err.provider.requestId==='req_1'&&err.provider.phase==='interpret'&&!/AbC123|abcdef|a@b/.test(JSON.stringify(err.provider)),'the original answer is kept, without keys, account ids or addresses');}
 calls.length=0;const pauses=[];
 const brieflyLimited=createProviderNarrator({format:'openai',model:'m',apiKey:'k',pricing,sleep:async ms=>{pauses.push(ms)},fetchImpl:fakeFetch(()=>calls.length===1?new Response(JSON.stringify({error:{code:'rate_limit_exceeded'}}),{status:429,headers:{'Retry-After':'1'}}):new Response(JSON.stringify(okBody('openai','{"affordance":"look"}')),{status:200}))});
 const recovered429=await brieflyLimited.interpret(ctx);
