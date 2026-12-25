@@ -10,6 +10,7 @@ import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstima
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { receivers, forMe, share, handsOver } from './gifts.mjs';
 import { atTheTill, thingIn } from './till.mjs';
+import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
 import { headedTo, agreesToGo, proposedPlace, turnedVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
@@ -1179,7 +1180,62 @@ export function createEngine({ world, scenarios = [] }) {
     const answer=answersBill(raw,b,{judge:notAnAct,latest:b.turn===state.history.turns});
     return answer==='pay'?payBill(state,b):null;
   }
-  const directDealOf=(state,offered,raw)=>(asksToWed(raw)&&!inFight(state)?offered.find(a=>a.wed&&a.available):null)||fightRequest(state,raw)||(inFight(state)?null:lawRequest(state,raw))||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw)||roomRequest(state,raw);
+  const directDealOf=(state,offered,raw)=>(asksToWed(raw)&&!inFight(state)?offered.find(a=>a.wed&&a.available):null)||fightRequest(state,raw)||(inFight(state)?null:lawRequest(state,raw))||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw)||roomRequest(state,raw)||toldRequest(state,offered,raw);
+  // The last replies, without those from before the latest payment: a price that was paid is not owed again.
+  function heardLately(state){
+    const paid=state.history.recent.findLast?.(x=>['bill:pay','lodging:rent'].includes(x.action))?.turn??-1,since=state.history.turns-paid;
+    if(since<=0)return [];
+    const last=sameSpot(state,state.history.lastExchange)?state.history.lastExchange.reply||'':'',old=(state.history.replies||[]).slice(-since);
+    return last&&old.at(-1)?.slice(0,30)!==last.replace(/\s+/gu,' ').slice(0,30)?[...old,last]:old;
+  }
+  // A breakfast or a room whose price was only said in the story, and that the player now pays. The room is the one the
+  // town lets, at its own price; food costs what was asked for it. Nothing is charged without the player's word.
+  function toldRequest(state,offered,raw){
+    if(state.status!=='active'||state.pendingCheck||activeShop(state)||privateScene(state)||inFight(state)||state.table||state.history.purchaseOffer?.turn===state.history.turns||openDeal(state))return null;
+    const heard=heardLately(state),M=(n,l)=>dealMoney(n,l),clarify=(en,es,deal=null)=>({id:'look:told-price',kind:'look',minutes:0,dealStage:'clarify',label:{en:'Ask the price',es:'Pregunta el precio'},outcome:{text:{en,es},effects:[],...(deal?{deal}:{})}});
+    const rent=offered.find(a=>a.id==='lodging:rent'),room=activeRoom(state);
+    // Coins for the room were handed over as coins and nothing more. Going to it now makes it theirs, once.
+    if(!room&&rent&&claimsRoom(raw)){
+      const got=npcsHere(state).flatMap(n=>n.memory.map(m=>({n,m,bits:Number(m.text.match(/^Received (\d+) Bits from the player\.$/u)?.[1]||0)}))).filter(x=>x.bits>=rent.price&&state.history.turns-x.m.turn<=40&&(namesIn(folded(raw),x.n)||ROOM.test(folded((x.n.lastExchange?.player||'')+' '+(x.n.lastExchange?.reply||''))))).at(-1);
+      if(got)return {...rent,npc:got.n.id,price:0,available:true,reason:null,roomReceipt:{npc:got.n.id,turn:got.m.turn,text:got.m.text,bits:rent.price},label:{en:'Go up to the room you paid for',es:'Sube al cuarto que pagaste'},outcome:{text:{en:'You already paid '+got.n.name.en+' '+M(got.bits,'en')+'. The room is yours for 24 hours, and you go in. Nothing more is charged.',es:'Ya le pagaste '+M(got.bits,'es')+' a '+got.n.name.es+'. El cuarto es tuyo por 24 horas, y entras. No se cobra nada más.'},effects:[]}};
+    }
+    if(!room&&rent&&!(state.personalPlaces||[]).length&&goesToRoom(raw)&&state.history.recent.at(-1)?.action!=='look:told-price')return clarify('You have no paid room here right now; a room lasts 24 hours from when it is paid. Another 24 hours is '+M(rent.price,'en')+'. Nothing has been charged; pay for the room and it is yours.','Ahora mismo no tienes un cuarto pagado aquí; cada cuarto dura 24 horas desde que se paga. Otras 24 horas son '+M(rent.price,'es')+'. No se ha cobrado nada; paga el cuarto y es tuyo.');
+    const p=toldPayment(raw,{replies:heard,judge:notAnAct});
+    if(!p){
+      // The same coins again, right after paying.
+      const last=state.history.recent.at(-1);
+      return last?.action==='bill:pay'&&toldPayment(raw,{replies:state.history.replies||[],judge:notAnAct})&&!directSale(state,offered,raw)?clarify('It is already paid. Nothing more was charged.','Ya está pagado. No se ha cobrado nada más.'):null;
+    }
+    if(directSale(state,offered,raw))return null;
+    if(p.kind==='room'){
+      if(!rent||room)return null;
+      const told=toldPrice(heard,ROOM);
+      if(rent.price>state.purse.bits)return clarify('The room is '+M(rent.price,'en')+' for 24 hours, and you are carrying '+M(state.purse.bits,'en')+'. No coin changed hands.','El cuarto son '+M(rent.price,'es')+' por 24 horas, y llevas '+M(state.purse.bits,'es')+'. No ha cambiado de manos ninguna moneda.');
+      const asked=state.history.recent.at(-1)?.action==='look:told-price';
+      if(!asked&&(p.bits!=null?p.bits<rent.price:told&&told.bits!==rent.price))return clarify('The room is '+M(rent.price,'en')+' for 24 hours. Nothing has been charged yet; pay for the room and it is yours.','El cuarto son '+M(rent.price,'es')+' por 24 horas. Todavía no se ha cobrado nada; paga el cuarto y es tuyo.');
+      return rent;
+    }
+    const r=room;if(r?.meals&&Object.values(r.meals).some(n=>n>0)&&sameSpot(state,r))return null;
+    const last=state.history.recent.at(-1);
+    if(last?.action==='bill:pay'&&!toldPrice(heard,FOOD))return clarify('It is already paid. Nothing more was charged.','Ya está pagado. No se ha cobrado nada más.');
+    const open=openBill(state);
+    if(open)return p.bits==null||p.bits===open.bits?payBill(state,open):null;
+    const people=npcsHere(state).filter(n=>n.status!=='companion'),t=folded(raw),lines=folded(heard.at(-1)||'');
+    const who=people.find(n=>namesIn(t,n))||people.find(n=>namesIn(lines,n))||people.find(n=>n.id===state.history.focus)||null;
+    const heads=1+npcsHere(state).filter(n=>n.status==='companion').length,told=toldPrice(heard,FOOD),due=told&&(told.each?told.bits*heads:told.bits);
+    const bill=bits=>({turn:state.history.turns+1,placeId:state.location.placeId,siteId:state.location.siteId??null,name:mealName(raw,state.language).slice(0,60),kind:'service',bits,npc:who?.id||null});
+    if(p.bits==null&&due==null){
+      if(state.history.recent.slice(-3).some(x=>/^(?:compras|pagas|compra:|you (?:purchase|buy|pay)|buy:)/u.test(folded(x.summary||'').trim())||String(x.action||'').startsWith('buy:')))return null;
+      if(!who&&!heard.some(x=>FOOD.test(folded(x))))return null;
+      const bits=dealRates(world,state.location.placeId).meal*heads;
+      return bits>BILL.service?null:clarify('That is '+M(bits,'en')+' for '+(heads>1?heads+' of you':'you')+'. Nothing has been charged yet; say that you pay.','Son '+M(bits,'es')+' por '+(heads>1?'los '+heads:'tu comida')+'. Todavía no se ha cobrado nada; di que pagas.',{bill:bill(bits)});
+    }
+    const bits=p.bits??due;
+    if(p.bits!=null&&due!=null&&p.bits<due&&!told.each)return clarify('It is '+M(due,'en')+'. Nothing has been charged yet.','Son '+M(due,'es')+'. Todavía no se ha cobrado nada.',due<=BILL.service?{bill:bill(due)}:null);
+    if(due==null&&bits>BILL.service)return null;
+    return payBill(state,bill(bits));
+  }
+  const directSale=(state,offered,raw)=>{const m=marketRequest(state,offered,raw);return Boolean(m&&(m.kind==='buy'||m.quote));};
   // "*alquilo un cuarto para los dos*", "¿nos das una habitación?": a room without a number of nights is tonight's.
   // The keeper names the price for whoever is staying; nothing is paid until the player says yes.
   function roomRequest(state,raw){
@@ -1557,6 +1613,29 @@ export function createEngine({ world, scenarios = [] }) {
     if(hits.length!==1||privateScene(state)||hits[0].shopKind&&publicKeeper(state)?.id!==hits[0].id)return null;
     if(!physicallyHere(state).some(n=>n.id===hits[0].id))returnToScene(state,hits[0]);
     return hits[0].id;
+  }
+  // "The man" the story sent over, whom nobody has named: when the player turns to him he is somebody, with a place in
+  // the scene, and answers. Only a person already told of counts, never the player's word alone.
+  async function meetStranger(state,action,recallPerson){
+    if(privateScene(state))return null;
+    const parts=splitPlayerInput(action.text||''),note=action.type==='direction'||parts.oocOnly,text=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):parts.inCharacter;
+    const call=strangerCalled(text);if(!call||note&&!call.kind)return null;
+    const lang=state.language,here=npcsHere(state).filter(n=>n.met||n.status==='companion'),word=strangerWord(call,lang);
+    // Somebody here already goes by that word: a guard, a merchant, the man of a moment ago.
+    if(word&&here.some(n=>[n.name.en,n.name.es,n.role?.en,n.role?.es].some(x=>x&&strangerCalled('the '+x)?.kind===call.kind)))return null;
+    if(here.filter(n=>n.unnamed).length>=4||!note&&parts.inCharacter&&call.pronoun&&here.some(n=>n.unnamed))return null;
+    const known=Object.values(state.npcs).filter(n=>n.met&&!n.unnamed).flatMap(n=>[n.name.en,n.name.es]),last=state.history.lastExchange?.reply||'';
+    let told=strangerTold(call,[...(state.history.replies||[]),last].filter(Boolean),{known});
+    if(!told&&call.kind&&recallPerson){
+      try{const rows=(await recallPerson(word)).filter(r=>state.history.turns-r.turn<=20&&(!r.end||r.end.placeId===state.location.placeId&&(r.end.siteId??null)===(state.location.siteId??null)));told=strangerTold(call,rows.map(r=>r.narration).filter(x=>typeof x==='string'),{known});}catch{ /* a journal read never blocks a turn */ }
+    }
+    if(!told)return null;
+    const old=Object.values(state.npcs).find(n=>n.unnamed&&n.name.en===told.name.en&&n.placeId===state.location.placeId&&n.status!=='gone');
+    const n=old||registerPerson(state,{role:told.name,placeId:state.location.placeId,siteId:state.location.siteId,turn:state.history.turns,limit:LIMITS.npcs});
+    if(!n)return null;
+    if(old)returnToScene(state,old);else n.memory.push({turn:state.history.turns,text:('How they came into the story: '+told.line).slice(0,LIMITS.memoryText)});
+    if(!note)state.history.focus=n.id;
+    return n;
   }
   // An offer of work or company to somebody improvised. Scenario, personal and Atlas people keep their own
   // recruitment rules, so this returns null for them.
@@ -2464,6 +2543,8 @@ export function createEngine({ world, scenarios = [] }) {
       }else if(home&&selected.personalPlaceVerb==='leave'){home.inside=false;home.guestId=null;home.invitedId=null;}
       const plan=selected?.outcome?.deal;
       if(selected?.billPaid&&selected.available){if(selected.billPaid.kind==='goods')keepGoods(next,selected.billPaid,turn,LIMITS);delete next.history.bill;}
+      if(plan?.bill)next.history.bill=plan.bill;
+      if(selected?.roomReceipt){const x=selected.roomReceipt,m=next.npcs[x.npc]?.memory.find(m=>m.turn===x.turn&&m.text===x.text);if(m)m.text=x.text.slice(0,-1)+', for the room.';}
       if(plan?.store)next.history.deal=plan.store;
       if(plan?.clear)delete next.history.deal;
       if(plan?.basket)next.history.purchaseOffer={...plan.basket,turn};
@@ -2476,7 +2557,7 @@ export function createEngine({ world, scenarios = [] }) {
         const day=clockOf(next).dayOfStory,lodge=next.lodging;
         lodge.meals[selected.mealUse]--;lodge.mealDay={day,taken:[...(lodge.mealDay?.day===day?lodge.mealDay.taken:[]),selected.mealUse]};
       }
-      if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:selected.alone?null:roommate(before)?.id||null,invitedId:null,...(activeInn(before)?{innId:activeInn(before).id}:{})};
+      if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.roomReceipt?.bits??selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:selected.alone?null:roommate(before)?.id||null,invitedId:null,...(activeInn(before)?{innId:activeInn(before).id}:{})};
       if(selected?.id==='lodging:rent'&&next.lodging.guestId)placeNpc(next,next.lodging.guestId,next.location.placeId,next.location.siteId);
       const r=activeRoom(next);
       if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;const keeper=!selected.toStreet&&r.innId&&next.npcs[r.innId];if(keeper?.shopKind==='inn'&&keeper.placeId===next.location.placeId&&(keeper.siteId??null)===(next.location.siteId??null)){keeper.status='present';next.history.publicInn=keeper.id;}}
@@ -3038,8 +3119,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(!signal&&!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       // "(I pay the extra night and the bath)" pays: the note says it is done, and the keeper is here to take it.
-      const bill=note&&note.length<=480&&!/[?¿]/u.test(note)?billRequest(state,note)||dealRequest(state,note):null;
-      if(note&&note.length<=480&&(bill?.dealStage==='paid'||bill?.billPaid||exitOffer(state,affordances(state,catalog),note)))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
+      const bill=note&&note.length<=480&&!/[?¿]/u.test(note)?billRequest(state,note)||dealRequest(state,note)||toldRequest(state,affordances(state,catalog),note):null;
+      if(note&&note.length<=480&&(bill?.dealStage==='paid'||bill?.billPaid||bill?.id==='lodging:rent'||bill?.id==='look:told-price'||exitOffer(state,affordances(state,catalog),note)))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
     }
     // "Sugerir al DM: compramos unas botas": what the player says they do is done, whichever box it was written in.
     if(!signal&&!resume&&state.status==='active'&&asAct(action))action=asAct(action);
@@ -3074,6 +3155,7 @@ export function createEngine({ world, scenarios = [] }) {
       const gone=Object.values(state.npcs).filter(n=>n.offDuty?.stays&&n.status==='companion'&&n.offDuty.placeId===state.location.placeId||(state.history.sceneApart||[]).includes(n.id)&&physicallyHere(state).some(x=>x.id===n.id));
       if(gone.length){const back=[...callsBack(action.text,gone.filter(n=>n.offDuty)),...callsBack(action.text,gone.filter(n=>!n.offDuty),{spoken:true})];bringBack(state,back);for(const n of back.filter(n=>n.status==='companion'))placeNpc(state,n.id,state.location.placeId,state.location.siteId);}
     }
+    if(!resume&&['free','direction'].includes(action.type)&&state.status==='active')await meetStranger(state,action,recallPerson);
     const lang = state.language;
     const publicNames=catalog.flatMap(v=>v.kind==='npc'?[v.name]:[v.keeper]);
     const allOffered = affordances(state,catalog);
@@ -4150,7 +4232,7 @@ export function createEngine({ world, scenarios = [] }) {
       const d=summarizeDelta(state,next);
       updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress:d.discovered.length>0||d.relationships.length>0||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[])});
     }
-    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : 'free', summary: summaryLine });
+    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : ['bill:pay','lodging:rent','look:told-price'].includes(selected?.id) ? selected.id : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
       if (old.action !== 'ooc') next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
