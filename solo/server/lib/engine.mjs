@@ -8,6 +8,7 @@ import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-con
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
+import { headedTo, agreesToGo, proposedPlace, turnedVoice, saidBy, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
@@ -1646,7 +1647,10 @@ export function createEngine({ world, scenarios = [] }) {
       if(called&&folded(called).split(' ')[0]===folded(p.name).split(' ')[0])out.focus=n.id;
     }
     // A line belongs to whoever the prose says spoke it, not to whoever the label guessed.
-    const quotes=quoteNames(prose).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
+    // Except a gesture that opens the next beat ("«…» Didi sonríe"), when the line before it had turned to another.
+    const cards=[...prose.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],around=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
+    const nextBeat=q=>{const c=cards[q.index],p=cards[q.index-1];if(!c||saidBy(prose.slice(c.index+c[0].length)))return false;const who=turnedVoice(prose.slice(p?p.index+p[0].length:0,c.index),c[0],around);return Boolean(who)&&!knownAs(next,q.name).some(n=>n.id===who);};
+    const quotes=quoteNames(prose).filter(q=>!nextBeat(q)).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
     if(quotes.length){
       const owner=new Map([...(nv.value.speech||[]).map(x=>[x.index,x.npc]),...quotes.map(q=>[q.index,q.npc])]);
       if(quotes.some(q=>(nv.value.speech||[]).some(x=>x.index===q.index&&x.npc!==q.npc)))rejected.push({stage:'narrate',why:'quote attribution corrected from the prose'});
@@ -1907,7 +1911,7 @@ export function createEngine({ world, scenarios = [] }) {
       add({id:'shop:leave',kind:'look',shopVerb:'leave',minutes:2,label:inn?{en:'Leave the inn',es:'Sal de la posada'}:{en:'Leave the clothing shop',es:'Sal de la tienda de ropa'},outcome:{text:inn?{en:'You leave the inn and step into the street.',es:'Sales de la posada a la calle.'}:{en:'You step out of the clothing shop into the street.',es:'Sales de la tienda de ropa a la calle.'},effects:[]}});
     }
     if(!shop&&(shopKeeperAt(state)||Object.keys(state.npcs).length<LIMITS.npcs)&&world.marketAt(loc.placeId).some(it=>it.section.en==='Clothing')){
-      add({id:'shop:clothing',kind:'look',shopVerb:'enter',venueKind:'clothing',minutes:5,label:{en:'Visit a clothing shop',es:'Entra en una tienda de ropa'},outcome:{text:{en:'You enter a clothing shop.',es:'Entras en una tienda de ropa.'},effects:[]}});
+      add({id:'shop:clothing',kind:'look',shopVerb:'enter',venueKind:'clothing',minutes:5,label:{en:'Visit a clothing and footwear shop',es:'Entra en una tienda de ropa y calzado'},outcome:{text:{en:'You enter a clothing shop.',es:'Entras en una tienda de ropa.'},effects:[]}});
     }
     if(!inn&&(venueKeeperAt(state,'inn')||Object.keys(state.npcs).length<LIMITS.npcs)&&hasLocalInn(state)){
       add({id:'shop:inn',kind:'look',shopVerb:'enter',venueKind:'inn',minutes:LOCAL_MOVE_MINUTES,label:{en:'Go to an inn or tavern',es:'Ve a una posada o taberna'},outcome:{text:{en:'You arrive at a local inn and enter its common room.',es:'Llegas a una posada del distrito y entras en su salón común.'},effects:[]}});
@@ -2770,11 +2774,56 @@ export function createEngine({ world, scenarios = [] }) {
     const matches=offered.filter(a=>a.available&&a.discoveryVenue&&[folded(a.discoveryVenue.name.en),folded(a.discoveryVenue.name.es)].includes(match[1]));
     return matches.length===1?{...matches[0],...(guide?{guide:guide.id}:{})}:null;
   }
+  // The door that leads to a place the player or somebody else named, if this port has it. `leave`: it is reached
+  // only by stepping out of the rented room, which nobody should have to ask for apart.
+  function wayTo(state,offered,target,guide=''){
+    const line=guide+(state.language==='es'?'vamos a '+target:'let\'s go to '+target);
+    const find=(s,list)=>{const a=namedDiscoveryRequest(s,list,line)||shopRequest(s,list,line)||exactSite(s,target,list);return a&&(!a.id.startsWith('look:')||a.id==='look:inn-arrived')?a:null;};
+    const here=find(state,offered);if(here)return {line,offer:here};
+    if(!activeRoom(state)?.inside||!offered.some(a=>a.id==='lodging:leave'&&a.available))return null;
+    const out=structuredClone(state);stepOut(out);const offer=find(out,affordances(out));
+    return offer?{line,offer,leave:true}:null;
+  }
+  function arrival(state,offered,id){
+    const a=id&&offered.find(x=>x.id===id&&x.available);if(!a||a.kind!=='move')return null;
+    const site=world.siteOf(state.location.placeId,a.id.slice(5)),label=site?.name||site?.label;
+    return label?{...a,sceneRoute:true,outcome:{...a.outcome,text:{en:'You arrive at '+label.en+'.',es:'Llegas a '+label.es+'.'}}}:null;
+  }
+  function stepOut(state){const r=activeRoom(state);if(r)Object.assign(r,{inside:false,guestId:null,invitedId:null});clearPublicInterior(state);}
+  const siteNames=state=>(world.place(state.location.placeId)?.sites||[]).flatMap(s=>[s.name?.[state.language]||s.label?.[state.language]]).filter(Boolean);
+  // "(quiero llegar a la zapatería YA)", "sí, vamos" to whoever proposed it, or a destination said inside a longer
+  // line: the player goes. The same act as writing "vamos a la zapatería", never a promise that it will be settled later.
+  function setOff(state,offered,action){
+    if(state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state)||!['free','direction'].includes(action.type))return null;
+    const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.outOfCharacter.join('. '),said=parts.inCharacter;
+    if(note&&(note.length>480||requestedNpcSpeaker(note)))return null;
+    const named=state.party.companions.map(id=>state.npcs[id]).find(n=>n&&npcsHere(state).includes(n)&&folded(note||said).split(/[^\p{L}'’-]+/u).includes(folded(n.name.en.split(' ')[0])));
+    const guide=named?named.name.en.split(' ')[0]+', ':'';
+    let target=note?headedTo(note,{note:true}):null,agreed=false;
+    if(!note){
+      if(shopRequest(state,offered,said)||namedDiscoveryRequest(state,offered,said))return null;
+      target=headedTo(said);
+      const yes=target?null:agreesToGo(said),last=state.history.lastExchange;
+      if(yes&&last?.reply&&last.placeId===state.location.placeId&&!state.history.purchaseOffer&&!openDeal(state)&&!openBill(state)){const p=proposedPlace(last.reply,siteNames(state));if(p&&(yes==='go'||p.asked)){target=p.name;agreed=true;}}
+    }
+    if(!target)return null;
+    // A district by its own name, whole or by either half of a double one ("El Común · Puerto Bajo").
+    const bare=v=>folded(v).replace(/[^\p{L}\p{N}]+/gu,' ').replace(/^(?:the|el|la|los|las) /u,'').trim(),want=bare(target);
+    const all=' '+bare(note||said)+' ',district=siteNames(state).filter(n=>[n,...n.split('·')].some(x=>bare(x)===want)||bare(n).startsWith(want.split(' ')[0]+' ')&&all.includes(' '+bare(n)+' '));
+    if(district.length===1)target=district[0];
+    const way=wayTo(state,offered,target,guide);
+    if(way&&(note||agreed||way.offer.shopVerb==='enter'))return {action:{type:'free',text:way.line},leave:way.leave===true,offer:way.offer.id};
+    // No door for it in the engine, but plainly a place: the story takes them there instead of answering a note.
+    return note&&!way&&PLACE_WORD.test(target)&&!exitOffer(state,offered,note)?{action:{type:'free',text:guide+(state.language==='es'?'vamos a '+target:'let\'s go to '+target)},leave:false}:null;
+  }
   function isLocalMarket(state,action,catalog=[]){
+    if(['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck){
+      state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
+      const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;}
+    }
     if(action.type==='free'){
       const input=splitPlayerInput(action.text||'');
       if(input.outOfCharacter.length||state.status!=='active'||state.pendingCheck)return false;
-      state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
       const offered=affordances(state,catalog);return Boolean(namedDiscoveryRequest(state,offered,input.inCharacter)||shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter)||shopRequest(state,offered,input.inCharacter));
     }
     if(action.type!=='choice'||!(/^(?:buy:|shop:)/u.test(action.choiceId||'')))return false;
@@ -2864,6 +2913,8 @@ export function createEngine({ world, scenarios = [] }) {
       if(signal==='out'&&(inFight(state)||lawStop(state)))signal='repeat';
       if(signal){const door=signal==='out'?exitOffer(state,affordances(state,catalog),'salgo a la calle'):null;action=door?{type:'free',text:'*Salgo a la calle.*'}:{type:'direction',text:said};}
     }
+    let boundId=null;
+    if(!signal&&!resume){const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;boundId=off.offer;}}
     // "(we leave the inn for a walk)": a private note that plainly leaves is the act itself. Telling the player to
     // look for a button left them locked in.
     if(!signal&&!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
@@ -2905,7 +2956,7 @@ export function createEngine({ world, scenarios = [] }) {
     const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
     const spokenDeal=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null;
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
-    const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)):null;
+    const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -3578,7 +3629,8 @@ export function createEngine({ world, scenarios = [] }) {
         shopDialogue=lead+(lang==='es'?'Entras en el salón común. '+name+' saluda desde el mostrador. “Bienvenidos. ¿Buscan una mesa, algo de beber o una habitación?”':'You enter the common room. '+name+' greets you from the counter. “Welcome. Are you looking for a table, a drink, or a room?”');
         if(selected.discoveryVenue)shopDialogue=(lang==='es'?'Llegas a ':'You arrive at ')+textOf(selected.discoveryVenue.name,lang)+'. '+shopDialogue;
       }else if(selected.shopVerb==='enter'){
-        shopDialogue=lang==='es'?'Entre estantes de prendas dobladas y rollos de tela, '+name+' levanta la vista desde el mostrador. “Bienvenidos. ¿Buscan algo para viajar, para una ocasión especial, o prefieren mirar primero?”':'Between shelves of folded clothes and bolts of fabric, '+name+' looks up from the counter. “Welcome. Are you looking for something for the road, something for a special occasion, or would you rather have a look first?”';
+        const feet=action.type==='free'&&/\b(?:zapat\w*|botas?|calzado|boots?|shoes?|cobbler|shoemaker|bootmaker)\b/u.test(folded(action.text));
+        shopDialogue=feet?(lang==='es'?'Huele a cuero y a cera. Entre hormas de madera, botas alineadas y prendas dobladas, '+name+' levanta la vista desde el mostrador. “Bienvenidos. ¿Botas para el camino, algo más fino, o prefieren mirar primero?”':'It smells of leather and wax. Between wooden lasts, rows of boots and folded clothes, '+name+' looks up from the counter. “Welcome. Boots for the road, something finer, or would you rather have a look first?”'):lang==='es'?'Entre estantes de prendas dobladas y rollos de tela, '+name+' levanta la vista desde el mostrador. “Bienvenidos. ¿Buscan algo para viajar, para una ocasión especial, o prefieren mirar primero?”':'Between shelves of folded clothes and bolts of fabric, '+name+' looks up from the counter. “Welcome. Are you looking for something for the road, something for a special occasion, or would you rather have a look first?”';
         if(selected.discoveryVenue)shopDialogue=(lang==='es'?'Llegas a ':'You arrive at ')+textOf(selected.discoveryVenue.name,lang)+'. '+shopDialogue;
       }else if(selected.quote){
         const names=selected.quote.map(x=>(x.qty>1?x.qty+' × ':'')+textOf(world.good(x.good)?.name||world.item(x.id).item,lang)).join(', ');
@@ -3688,6 +3740,16 @@ export function createEngine({ world, scenarios = [] }) {
       if(told.proposal){told.proposal.speaker=nv.value.speaker;told.proposal.speech=voices;}
       delete nv.value.interlude;delete nv.value.aftermath;
       if(!kept&&costless)held={reason:'absent',npc:null,line:text};
+    }
+    // A line that only inherited the label of the one before it, after the prose had turned to somebody else.
+    if(!oocOnly&&!restoring&&nv.value.speech?.length>1){
+      const text=nv.value.narration,quotes=[...text.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],people=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
+      for(let i=1;i<quotes.length;i++){
+        const mine=nv.value.speech.find(s=>s.index===i),prev=nv.value.speech.find(s=>s.index===i-1);
+        if(!mine||!prev||mine.npc!==prev.npc||saidBy(text.slice(quotes[i].index+quotes[i][0].length)))continue;
+        const who=turnedVoice(text.slice(quotes[i-1].index+quotes[i-1][0].length,quotes[i].index),quotes[i][0],people);
+        if(who&&who!==mine.npc)mine.npc=who;
+      }
     }
     // Dropping a bad speaker label is not enough: that would leave impossible dialogue in prose.
     const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id)&&nv.value.newNpc?.id!==id;
@@ -3962,8 +4024,11 @@ export function createEngine({ world, scenarios = [] }) {
     const open = affordances(next).filter(a => a.available);
     const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
     const marketChoices=(selected?.shopVerb==='enter'&&publicKeeper(next)?['talk:'+publicKeeper(next).id,'shop:leave',...(innArrival?['lodging:rent','rest:inn']:[])]:selected?.marketChoices||oocClothing?.marketChoices||[]).map(id=>({id}));
+    // Somebody proposed a place in this reply: the way there is the first button.
+    const proposed=next.status==='active'&&!publicKeeper(next)?.shopKind?.startsWith('clothing')?proposedPlace(nv.value.narration,siteNames(next)):null;
+    const placeLead=proposed?wayTo(next,open,proposed.name)?.offer?.id||null:null;
     const quoteLead=next.history.bill?.turn===turn?'bill:pay':next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:next.history.deal?open.find(a=>a.id==='deal:confirm')?.id:null;
-    const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||placeLead||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     // Mark, never mend: a private note of prose that disagrees with what the engine committed.
     if (!restoring && !oocOnly) {
