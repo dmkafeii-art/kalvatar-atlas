@@ -1,6 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (25 Dec):** food and rooms priced in talk can be paid, and unnamed strangers can be spoken to. Branch `flare/solo-told`.
+- **In review — Flare (25 Dec):** the DM accepts what players invent about their own life (ties, home). Branch `flare/solo-improv`.
+- **Merged — #244 — Flare (25 Dec):** food and rooms priced in talk can be paid, and unnamed strangers can be spoken to. Branch `flare/solo-told`.
 - **Merged — #243 — Flare (25 Dec):** a longsword at the armory. Branch `flare/solo-longsword`.
 
 - **Merged — Flare (25 Dec, #241):** an armory in the ports that sell arms. Branch `flare/solo-armory`.

@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: the DM says yes, and (`flare/solo-improv`)
+
+- Owner: Lilibeth is a player's teacher, and the DM should improvise when somebody invents something. #244 had answered "my room at Lilibeth's" as if it were an inn.
+- New `solo/server/lib/claims.mjs`: family, teachers, friends, neighbours and bosses the player names, "my room at X's", "X's house" when X is theirs, and the player's own home. The engine saves the person (`local:scene:*`, memory "From the player's own history") and a personal place, free, in that save only. The host is inside with the player and one companion. Private notes register without moving anybody.
+- Never claimed: Atlas or adventure people, partners, coins, goods, ranks. Words in quotes are not a claim (they may be a bluff). An innkeeper who just named a price is still paid.
+- **DM prompt changed on the owner's request** ("Yes, and…"); narrate system budget 5500 to 5900 characters, so each turn reserves slightly more. New turn field `playerHistory`.
+- Optional save field `personalPlaces[].hostId`; older Workers ignore it. No migration. `server-claims-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: what the story told is true (`flare/solo-told`)
 
 - Three owner screenshots: breakfast from Nessa that could not be paid, a room at Lilibeth's that the save did not know, and a man the DM brought in and then refused to play because he was "not among those present".
