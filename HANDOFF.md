@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: notes on known people, and secret ties (`flare/solo-ties`)
+
+- Owner report: a personal connection for somebody the story had already brought in was refused with `invalid_contact`. The household feature had saved her by that name. The refusal now says why (`contact_known`, `contact_exists`, `contact_full`, `contact_atlas`), and the form keeps the text as notes on that person instead.
+- New `solo/server/lib/secret-ties.mjs`. **Notes:** any met, save-local person has "Añadir notas" on their relationship card (800 characters, `state.npcNotes`); they go beside the portrayal as `identity.playerNotes`, and `isYoung` reads them, so a note can close a door and never open one.
+- **Secret ties** (`state.secretTies`, three at most): two adults of the save, a stage (`unnamed`, `named`, `secret`, `open`) and "let it move on its own". `tie_rule` gives the DM one small thing about every four turns, never over business, a fight, a private scene or in front of somebody young, and forbids naming it before its time. The step to `open` is a scene: the player's partner tells it, and it only counts if it was said.
+- Same route as connections (`POST /contacts` with `contact`, `note` or `tie`), owner only, no turn and no model call. Restoring a checkpoint keeps both. Optional fields, no migration. `server-ties-check.mjs`, EN/ES. Client v92, CSS v45. Not tried with the live DM.
+
 ## 25 Dec — Flare: paying less to read the same (`flare/solo-cache`)
 
 - Production, 25 Dec: about 6 cents a turn. Only Astra's rules were reused from the cache; the scene and the turn were stored at the write rate every time and never read again, because the scene opened with data that changes. Sol's rules alone are under the 1,024-token minimum.

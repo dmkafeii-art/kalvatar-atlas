@@ -27,6 +27,7 @@ import { isOwner, normalizeEmail, OWNER_LIMITS, BUDGET_MODES, MODE_KEY, GLOBAL_K
 import { PROVIDER_REFUSALS } from './narrator/provider.mjs';
 import { editPersonalPlace, activePersonalPlace } from './personal-places.mjs';
 import { editContact } from './contacts.mjs';
+import { editNote, editTie } from './secret-ties.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
 import {labOptions,labCatalog,labContext,labResult} from './narrator/lab.mjs';
@@ -346,13 +347,13 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
   // Owner-only connection registration/edit; no gameplay turn, model call or new database table.
   async function updateContact(request,id,user) {
     const body=await readBody(request);
-    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!body.contact)return error(400,'invalid_contact');
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||[body.contact,body.note,body.tie].filter(Boolean).length!==1)return error(400,'invalid_contact');
     const s=await loadSave(id,user.userId);
     if(!s)return error(404,'not_found');
     if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     if(s.state.pendingCheck)return error(409,'roll_required');
     if(s.state.status!=='active')return error(409,'save_ended');
-    try{editContact(s.state,engine.world,body.contact);validateState(s.state,engine.world)}catch{return error(422,'invalid_contact')}
+    try{if(body.note)editNote(s.state,body.note);else if(body.tie)editTie(s.state,body.tie,{day:engine.dayOf(s.state)});else editContact(s.state,engine.world,body.contact);validateState(s.state,engine.world)}catch(e){return error(422,/^contact_[a-z]+$/u.test(e?.code||'')?e.code:body.contact?'invalid_contact':'invalid_note')}
     const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
        WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
       JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();

@@ -358,6 +358,21 @@ try{
  const paidText=await say('Entonces te pago tres noches.');check(await ev("!document.querySelector('#lodgingCard').hidden && /Quedan 3 noches/.test(document.querySelector('#lodgingCard').textContent) && /hasta el/.test(document.querySelector('#lodgingCard').textContent)"),'paid stay shows nights and last day: '+paidText.slice(0,200)+' | '+await ev("document.querySelector('#lodgingCard').textContent"));
  await click('#gameWorldNav');check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'lodging card fits mobile');
  if(process.env.SOLO_SHOT){await ev("document.querySelector('#lodgingCard').scrollIntoView({block:'center'});true");const s=await rpc('Page.captureScreenshot',{format:'png'});(await import('node:fs')).writeFileSync(process.env.SOLO_SHOT,Buffer.from(s.data,'base64'))}
+ // Notes on somebody already known, from their card; a connection by their name goes there too; and a tie between two of them.
+ const status=()=>ev("document.querySelector('#error').textContent");
+ await click('#relationshipShortcut');await click('.note-button');await ev("document.querySelector('#npcNote').value='Le debe un favor a la guardia.';document.querySelector('#npcNote').dispatchEvent(new Event('input'));true");
+ await shot('note','.note-form');await click('.note-form .primary');await waitIdle();
+ check(await ev("document.querySelector('#npcs').textContent.includes('Tus notas: Le debe un favor') && !document.querySelector('#npcNote')"),'note kept on the card: '+await status());
+ const knownName=await ev("document.querySelector('.player-note').closest('.relationship-card').querySelector('strong').textContent");
+ await click('#contactsShortcut');await click('#addContact');await ev(`(()=>{document.querySelector('#contactName').value=${JSON.stringify(knownName)};document.querySelector('#contactNotes').value='Y no lo cuenta.';return true})()`);await click('#saveContact');await waitIdle();
+ check(await ev("document.querySelector('#contactStatus').textContent.includes('ya está en tu partida') && document.querySelector('.player-note').textContent.includes('Y no lo cuenta.')"),'a connection by a known name becomes a note: '+await status());
+ check(await ev("document.querySelector('#secretTies').textContent.includes('Session Zero') && !document.querySelector('.tie-form')"),'no ties with romance off, and the reason is told');
+ await click('#preferencesShortcut');await until(()=>ev("!!document.querySelector('#gamePreferences').preferenceValue"),'preferences open');
+ await ev("(()=>{const g=document.querySelector('#gamePreferences'),p=g.preferenceValue();g.preferenceValue=()=>({...p,rating:'pg13',romance:'light',adultPlayer:true,adultCharacter:true});return true})()");await click('#savePreferences');await waitIdle();
+ await click('#relationshipShortcut');await ev("document.querySelector('#secretTies').open=true;true");await shot('ties','#secretTies');
+ {await click('.tie-form .primary');await waitIdle();check(await ev("document.querySelectorAll('.secret-tie').length===1 && document.querySelector('#secretTies').textContent.includes('1/3')"),'tie created: '+await status());await shot('tie','#secretTies');
+  await ev("(()=>{const s=document.querySelector('.secret-tie select');s.value='secret';s.onchange();return true})()");await waitIdle();check(await ev("document.querySelector('.secret-tie select').value==='secret'"),'stage by hand')}
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'notes and ties fit mobile');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'desktop width');
  check(errors.length===0,'no JS exceptions: '+errors.join('; '));console.log(assertions+' browser assertions passed');
 }finally{if(ws)ws.close();if(chrome){chrome.kill();await delay(300)}try{rmSync(profile,{recursive:true,force:true})}catch{}}

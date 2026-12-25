@@ -38,10 +38,13 @@ export function editContact(state,world,input){
   if(state.npcs[existing.id])state.npcs[existing.id].role=roleFor(existing);
   return validateContacts(state,world);
  }
- if(list.length>=CONTACT_LIMIT||list.some(c=>fold(c.name)===fold(name))||Object.values(state.npcs).some(n=>fold(n.name?.en)===fold(name)||fold(n.name?.es)===fold(name)))throw new TypeError('Duplicate or too many contacts');
+ const refuse=code=>{throw Object.assign(new TypeError('Contact refused: '+code),{code})};
+ if(list.some(c=>fold(c.name)===fold(name)))refuse('contact_exists');
+ if(Object.values(state.npcs).some(n=>fold(n.name?.en)===fold(name)||fold(n.name?.es)===fold(name)))refuse('contact_known');
+ if(list.length>=CONTACT_LIMIT)refuse('contact_full');
  // Exact public title match is context only, not permission to replace an Atlas roster person.
  const matches=[...world.entries.values()].filter(e=>e.category==='folk'&&(fold(title(e.title,'en'))===fold(name)||fold(title(e.title,'es'))===fold(name)||[...(e.aliases?.en||[]),...(e.aliases?.es||[])].some(a=>fold(a)===fold(name))));
- if(matches.some(e=>rosterEntries.has(e.id))||matches.length>1)throw new TypeError('Existing scheduled or ambiguous Atlas person');
+ if(matches.some(e=>rosterEntries.has(e.id))||matches.length>1)refuse('contact_atlas');
  const id='local:contact:'+Array.from({length:CONTACT_LIMIT},(_,i)=>i+1).find(i=>!list.some(c=>c.id==='local:contact:'+i));
  list.push({id,name,role,notes,lead,kind,atlasId:matches[0]?.id||null,placeId:state.location.placeId,siteId:null,stage:'unsearched'});
  validateContacts(state,world);
