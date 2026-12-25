@@ -314,7 +314,7 @@ console.log('Advanced sheet: original ability scores, derived proficiency, exact
   assert.equal(wrongAmount.response.delta.bits,0);assert(wrongAmount.state.history.purchaseOffer);
   const exactAmount=await run(wrongAmount.state,'Le pago 2 anclas');
   assert.equal(exactAmount.response.delta.bits,-200);
-  for(const phrase of ['¿Le pago?','No le pago','If I pay','Pagaría mañana','si le pago','DM: le pago',person.name.en+', le pago']){
+  for(const phrase of ['¿Le pago?','No le pago','If I pay','Pagaría mañana','si le pago',person.name.en+', le pago']){
     assert(!engine.isLocalMarket(casual.state,{type:'free',text:phrase}),phrase);
   }
   const away=structuredClone(casual.state);away.location.siteId='market';

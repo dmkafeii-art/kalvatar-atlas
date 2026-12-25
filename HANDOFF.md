@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: paying at the counter (`flare/solo-pairs`)
+
+- Owner screenshot: "los tres pares cuestan 300 bits… la compra aún no se ha procesado", and nothing written after it ever charged. The shop only understood list-like orders in the first person ("compro 3 pares de botas buenas") and a bare "pago" after its own quote.
+- Worse: "Le pago 3 Anclas por las botas" inside the shop was read as a payment to a person. The coins left and no goods came.
+- New `solo/server/lib/till.mjs` and `tillRequest()` in the engine: "pago los 3 pares", "nos los llevamos", "queremos botas buenas para los tres", private notes and suggestions become the order the shop already prices, charges and delivers. No model call.
+- A dear price is still told once before it is charged. If the keeper or the DM has just named the right price, paying settles it. With nothing chosen, the prices are shown. Never twice for the same goods, never for a smaller amount.
+- One earlier rule changed on purpose: a private note ("DM: le pago") now pays in a shop, as Kafeii asked for notes to act.
+- No migration, model, prompt or canon change. `server-till-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: the day's pace and the suggestion box (`flare/solo-pace`)
 
 - **Time.** Kafeii: a couple of lines ate ten minutes and the day ended with nothing done. Two causes: when the interpreter read a line as "talk with X", the DM could add up to an hour; and words like "como" (like) or "hasta" counted as a long activity.
