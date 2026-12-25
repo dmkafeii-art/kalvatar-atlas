@@ -80,6 +80,17 @@ export function turnedVoice(before, quote, people) {
   const who = fold(named[0].name).split(' ')[0];
   return new RegExp(`^[—–-]?\\s*${who}(?: [\\p{L}'’-]+)? \\p{L}`, 'u').test(fold(beat)) && !new RegExp(`${B}${who}${L}`, 'u').test(fold(quote)) ? named[0].id : null;
 }
+// A quote given to the wrong one of two: "Didi se aparta y mira a Nell antes de dirigirse a ti. «…» Nell asiente. «…»".
+// The first line is Didi's. It takes the beat opening on one person and turning to speak, or the next beat opening on
+// the one the line was given to, as somebody who only then answers.
+const SPEAKS = new RegExp(`${B}(?:(?:antes de |para )?dirigir(?:se|te)|se dirige|toma la palabra|(?:te|les|nos) (?:habla|dice|pregunta|explica)|rompe el silencio|before (?:speaking|addressing|turning)|turns to you|speaks|addresses you|clears (?:her|his|their) throat)${L}`, 'u');
+export function openingVoice(before, quote, after, label, people) {
+  const sentences = String(before || '').trim().split(/(?<=[.!?…])\s+|\n+/u).filter(Boolean), beat = fold(sentences.at(-1) || '');
+  const opens = (s, p) => new RegExp(`^[—–-]?\\s*${fold(p.name).split(' ')[0]}(?: [\\p{L}'’-]+)? \\p{L}`, 'u').test(s);
+  const who = people.find(p => opens(beat, p)), mine = people.find(p => p.id === label);
+  if (!who || !mine || who.id === label || new RegExp(`${B}${fold(who.name).split(' ')[0]}${L}`, 'u').test(fold(quote))) return null;
+  return SPEAKS.test(beat) || opens(fold(String(after || '').trim()), mine) ? who.id : null;
+}
 // The prose names the speaker after the quote with a verb of saying. "Didi sonríe" opens a new beat and names nobody.
 const SAY = "(?:dice|dijo|pregunta|pregunto|responde|respondio|contesta|contesto|anade|anadio|murmura|murmuro|susurra|susurro|exclama|exclamo|comenta|comento|replica|replico|explica|explico|bromea|insiste|admite|continua|says|said|asks|asked|replies|replied|answers|answered|adds|added|murmurs|murmured|whispers|whispered|calls|continues|admits|jokes)";
 export const saidBy = tail => new RegExp(`^[\\s,—–-]*(?:(?:te|le|les|me|nos|se) )?(?:${SAY}${L}|[\\p{L}'’-]+(?: [\\p{L}'’-]+)? (?:(?:te|le|les|me|nos|se) )?${SAY}${L})`, 'u').test(fold(String(tail || '').slice(0, 90)));

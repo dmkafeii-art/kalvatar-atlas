@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: going back, and who said it (`flare/solo-return`)
+
+- Owner screenshot: "regresar con el arrendador" was not read as a trip (only "vamos", "llévanos"…). Returning and looking for somebody now go too, and "volvemos con él y le pago la deuda" arrives first and then pays, in one turn.
+- Didi's line was shown as Nell's: "Nell asiente" after the quote was read as its speaker, or the model labelled both Nell. `openingVoice` in `bound.mjs` corrects the first when the prose opens on somebody else who then speaks.
+- No save fields, migration or prompt change. Checks added to `server-trips-check.mjs`.
+
 ## 25 Dec — Flare: somebody else's rent (`flare/solo-rent`)
 
 - Owner screenshot: he offered to pay a debt and two more months of rent; the DM kept it "pending" and no coin moved. "Te pago…" to the landlord could also recruit him.

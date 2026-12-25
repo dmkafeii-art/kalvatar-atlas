@@ -14,7 +14,7 @@ import { storyTrip, pendingTrip, leavesTrip, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
-import { headedTo, agreesToGo, proposedPlace, turnedVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
+import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
@@ -1799,7 +1799,7 @@ export function createEngine({ world, scenarios = [] }) {
     // A line belongs to whoever the prose says spoke it, not to whoever the label guessed.
     // Except a gesture that opens the next beat ("«…» Didi sonríe"), when the line before it had turned to another.
     const cards=[...prose.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],around=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
-    const nextBeat=q=>{const c=cards[q.index],p=cards[q.index-1];if(!c||saidBy(prose.slice(c.index+c[0].length)))return false;const who=turnedVoice(prose.slice(p?p.index+p[0].length:0,c.index),c[0],around);return Boolean(who)&&!knownAs(next,q.name).some(n=>n.id===who);};
+    const nextBeat=q=>{const c=cards[q.index],p=cards[q.index-1];if(!c||saidBy(prose.slice(c.index+c[0].length)))return false;const before=prose.slice(p?p.index+p[0].length:0,c.index),said=knownAs(next,q.name)[0],who=turnedVoice(before,c[0],around)||said&&openingVoice(before,c[0],prose.slice(c.index+c[0].length,cards[q.index+1]?.index),said.id,around);return Boolean(who)&&!knownAs(next,q.name).some(n=>n.id===who);};
     const quotes=quoteNames(prose).filter(q=>!nextBeat(q)).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
     if(quotes.length){
       const owner=new Map([...(nv.value.speech||[]).map(x=>[x.index,x.npc]),...quotes.map(q=>[q.index,q.npc])]);
@@ -3302,7 +3302,14 @@ export function createEngine({ world, scenarios = [] }) {
     const offered=action.type==='free'?allOffered.filter(a=>!isBrokerChoice(a.id)&&!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
     const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
-    const spokenDeal=rentPay||(!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
+    // "Regresamos con el arrendador y le pago la deuda": there first, and then the coins.
+    let payThere=null;
+    if(rentPay&&!rentPay.dealStage&&action.type==='free'){
+      const trip=storyAct(state,storyTrip(splitPlayerInput(action.text).inCharacter,{replies:lately(state)}));
+      if(trip){const join=l=>trip.outcome.text[l]+' '+rentPay.outcome.text[l],paid=rentPay.rentPaid&&rentPay.available;
+        payThere={...trip,...(paid?{price:rentPay.price,billPaid:rentPay.billPaid,available:true,label:{en:rentPay.label.en+' · '+trip.label.en,es:rentPay.label.es+' · '+trip.label.es}}:{rentAsk:rentPay.id==='look:rent'}),outcome:{text:{en:join('en'),es:join('es')},effects:paid?rentPay.outcome.effects:[]}};}
+    }
+    const spokenDeal=payThere||rentPay||(!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
     const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
@@ -4139,6 +4146,17 @@ export function createEngine({ world, scenarios = [] }) {
         if(who&&who!==mine.npc)mine.npc=who;
       }
     }
+    if(!oocOnly&&!restoring&&nv.value.speech?.length>1){
+      const text=nv.value.narration,quotes=[...text.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],people=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
+      const gap=i=>text.slice(i>0?quotes[i-1].index+quotes[i-1][0].length:0,quotes[i]?.index??text.length);
+      for(let i=0;i<quotes.length-1;i++){
+        const mine=nv.value.speech.find(s=>s.index===i),after=nv.value.speech.find(s=>s.index===i+1);
+        if(!mine||mine.npc!==after?.npc||saidBy(text.slice(quotes[i].index+quotes[i][0].length)))continue;
+        const who=openingVoice(gap(i),quotes[i][0],gap(i+1),mine.npc,people);if(!who)continue;
+        if(i===0&&nv.value.speaker===mine.npc)nv.value.speaker=who;
+        mine.npc=who;
+      }
+    }
     // Dropping a bad speaker label is not enough: that would leave impossible dialogue in prose.
     const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id)&&nv.value.newNpc?.id!==id;
     const apartIds=new Set((next.history.sceneApart||[]));
@@ -4400,7 +4418,7 @@ export function createEngine({ world, scenarios = [] }) {
       const d=summarizeDelta(state,next);
       updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress:d.discovered.length>0||d.relationships.length>0||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[])});
     }
-    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : ['bill:pay','lodging:rent','look:told-price','look:rent'].includes(selected?.id) ? selected.id : 'free', summary: summaryLine });
+    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : ['bill:pay','lodging:rent','look:told-price','look:rent'].includes(selected?.id) ? selected.id : selected?.rentAsk ? 'look:rent' : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
       if (old.action !== 'ooc') next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);
