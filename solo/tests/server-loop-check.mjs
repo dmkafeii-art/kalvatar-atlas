@@ -57,7 +57,7 @@ for (const lang of ['es', 'en']) {
   let r = await send(s, tap('repeat'));
   ok(/repeating itself/.test(seen.resolution.signal) && /never explicit/.test(seen.romanceRule) && !seen.conversation.lastExchange && seen.replies.length === 3 && r.history.intimate, lang + ' repeating: told what is spent, in the same register, and the scene is still theirs');
   r = await send(s, tap('out'));
-  ok(/out of this scene/.test(seen.resolution.signal) && /private moment is over/.test(seen.romanceRule) && !r.history.intimate && r.time.elapsedMinutes - s.time.elapsedMinutes >= 30, lang + ' out: the moment closes and time passes');
+  ok(/out of this scene/.test(seen.resolution.signal) && /private moment is over/.test(seen.romanceRule) && !r.history.intimate && r.time.elapsedMinutes - s.time.elapsedMinutes >= 10, lang + ' out: the moment closes and time passes');
   await play(r, t(lang, '"Good morning."', '«Buenos días.»')); ok(!inScene(), lang + ' and it stays closed');
   const inn = await send(base, { type: 'choice', choiceId: 'shop:inn' }); r = await send(inn, tap('out')); ok(inn.history.publicInn && !r.history.publicInn, lang + ' out of the inn means in the street');
   r = await send(s, { type: 'free', text: t(lang, '(you are repeating yourself)', '(te estás repitiendo)') }); ok(/repeating itself/.test(seen.resolution.signal || ''), lang + ' a note in brackets works too');

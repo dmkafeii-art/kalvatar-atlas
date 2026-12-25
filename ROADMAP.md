@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (25 Dec):** notes, a yes and proposals take the player to the place. Branch `flare/solo-go-now`.
+- **In review — Flare (25 Dec):** gentler clock, and suggestions that state an act are played. Branch `flare/solo-pace`.
+
+- **Merged — Flare (25 Dec, #234):** notes, a yes and proposals take the player to the place. Branch `flare/solo-go-now`.
 
 - **Merged — Flare (24 Dec, #233):** unlimited DM budget with limits switched from the panel. Branch `flare/solo-unlimited`.
 

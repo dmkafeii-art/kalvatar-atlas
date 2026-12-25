@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: the day's pace and the suggestion box (`flare/solo-pace`)
+
+- **Time.** Kafeii: a couple of lines ate ten minutes and the day ended with nothing done. Two causes: when the interpreter read a line as "talk with X", the DM could add up to an hour; and words like "como" (like) or "hasta" counted as a long activity.
+- Now a line is 1 minute, a small act 2, an attempt with a roll 5, a purchase 5, a door in the same district 5, crossing districts 15. The DM can add at most 15 and only to an activity that fills time (walking, dining, searching). Time the player states ("una hora", "hasta la noche") and the wait button are unchanged.
+- **Suggest to the GM.** What the player says they do ("Vamos a la zapatería", "Compramos unas botas") is played as an action. A wish for the story stays a private suggestion. `statesAct()` in `bound.mjs`.
+- Client v88 (new hint). No migration, model, prompt or canon change; the clock of existing saves is not touched. `server-pace-check.mjs`, EN/ES.
+
 ## 25 Dec — Flare: getting there (`flare/solo-go-now`)
 
 - Owner screenshots: a guide proposed the shoe shop with no way to go, "sí, vamos" did nothing, and "(quiero llegar a la zapatería YA)" was answered with "el desplazamiento todavía está pendiente". Private notes never moved anybody except out of an inn.

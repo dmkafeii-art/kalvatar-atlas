@@ -45,7 +45,7 @@ for(const lang of ['en','es']){
  assert.equal(notAccepted.state.worldDirector[0].status,'open');
  r=await choose(snapshot,'move:market');assert.equal(E.playerView(r.state).worldOpportunities.length,0);
  r=await choose(r.state,'move:commons-harbor');assert.equal(E.playerView(r.state).worldOpportunities[0].actionId,id);
- r=await choose(r.state,'wait');assert.equal(r.state.worldDirector[0].status,'expired');
+ r=await choose(r.state,'wait');r=await choose(r.state,'wait');assert.equal(r.state.worldDirector.find(e=>e.actionId===id||e.id===id.split(':').at(-1)).status,'expired');
  assert(!E.affordances(r.state).some(a=>a.id===id));
  // Cooldown and daily availability: the local public rumor is a genuine, unverified Atlas ref.
  s=start(lang);s.location.siteId='market';r=await choose(s,'wait');s=r.state;

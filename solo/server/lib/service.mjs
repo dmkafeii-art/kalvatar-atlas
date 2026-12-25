@@ -705,7 +705,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null, turnNarrator=narrator;
     if (narrator.live && !localOnly) {
-      const reserveFor=n=>budget.reserve({userId:user.userId,saveId:id,turnId:body.turnId,amountMicro:Math.max(1,worstCaseTurn(pricing,action.type==='roll'?'choice':action.type,n.plan).micro)});
+      const reserveFor=n=>budget.reserve({userId:user.userId,saveId:id,turnId:body.turnId,amountMicro:Math.max(1,worstCaseTurn(pricing,action.type==='roll'?'choice':action.type==='direction'?'free':action.type,n.plan).micro)});
       reservation = await reserveFor(turnNarrator);
       // If an expensive model's retry allowance does not fit, a single-attempt turn can still run.
       // The second reservation is independently atomic. The kill switch is never bypassed.
