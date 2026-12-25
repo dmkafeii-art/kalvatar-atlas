@@ -12,7 +12,7 @@ ok(!narratorConfig({...env,SOLO_PRICE_CACHE_WRITE_PER_MTOK:''}).live,'Astra fail
 const calls=[];
 const fake=async(url,init)=>{
  const req=JSON.parse(init.body);calls.push(req);
- const narrate=req.messages[0].content.includes('Task: narrate');
+ const narrate=JSON.stringify(req.messages[0].content).includes('Task: narrate');
  const data=narrate?{narration:'The quiet harbor smells of wood and salt.',choices:[],proposals:[],summary:'Looked around'}:{affordance:'look',intent:'Look'};
  return new Response(JSON.stringify({choices:[{message:{content:JSON.stringify(data)}}],usage:{prompt_tokens:2500,prompt_tokens_details:{cached_tokens:1000,cache_write_tokens:500},completion_tokens:200,completion_tokens_details:{reasoning_tokens:100}}}),{status:200});
 };

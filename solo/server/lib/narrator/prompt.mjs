@@ -125,7 +125,7 @@ function fit(items, budget, render) {
 // Preserve the first relevant passage even when only a short excerpt fits. Render before
 // measuring so JSON escaping cannot push the scene beyond its character budget.
 function fitLore(items, budget) {
-  const out = [];
+  const out = [], kept = [];
   let used = 0;
   const render = (l,text) => JSON.stringify({ref:l.ref,kind:l.kind,title:l.title,text});
   for (const l of items) {
@@ -141,9 +141,15 @@ function fitLore(items, budget) {
       s=render(l,l.text.slice(0,lo)+'…');
     }
     if(s.length>room)continue;
-    out.push(s);used+=s.length+1;
+    out.push(s);used+=s.length+1;kept.push(l);
   }
-  return out;
+  // What is always told of this town goes first, in a fixed order, so the provider can reuse it from turn to turn:
+  // the summaries, then the passages of the place. The rest (topics, people, rumours) keeps its order after them.
+  // The choice and the cuts above are the same as ever; only the order changes.
+  const first=[],place=[],rest=[];
+  kept.forEach((l,i)=>(l.ambient===1&&first.length<4?first:l.ambient===2?place:rest).push(i));
+  place.sort((a,b)=>kept[a].at-kept[b].at);
+  return {items:[...first,...place,...rest].map(i=>out[i]),groups:[first.length,place.length]};
 }
 
 // Reserve space for public lore, but do not drop every NPC memory on a crowded turn.
@@ -219,8 +225,11 @@ export function buildPrompt(kind, ctx) {
   const availableLore=ctx.lore.some(l=>l.query)?Math.min(physical,Math.max(1200,physical-continuity)):Math.max(0,b.scene-sceneHead.length-appraisalField.length-25-continuity);
   const local=fit((ctx.localDiscoveries||[]).slice(0,8),Math.max(0,Math.min(650,availableLore-160)),v=>JSON.stringify({kind:v.kind,name:v.name?.[ctx.language],district:v.siteId,description:v.description?.[ctx.language]?.slice(0,140),keeper:v.keeper?.[ctx.language],owner:v.owner?.[ctx.language]?.slice(0,75)||undefined,staff:v.staff?.[ctx.language]?.slice(0,75)||undefined,quote:v.quote?.[ctx.language]?.slice(0,90)||undefined,specialty:v.specialty?.[ctx.language]?.slice(0,100)}));
   const localField=local.length?',"approvedLocalDirectory":{"note":"Public lore; not proof of presence or movement. Use offered visit actions; never invent prices or services.","entries":['+local.join(',')+']}':'';
-  const lore = fitLore(ctx.lore, Math.max(0,availableLore-localField.length));
-  const scene = `{"scene":${sceneHead},"lore":[${lore.join(',')}]${appraisalField}${localField}}`;
+  const {items:lore,groups} = fitLore(ctx.lore, Math.max(0,availableLore-localField.length));
+  const scene = `{"lore":[${lore.join(',')}],"scene":${sceneHead}${appraisalField}${localField}}`;
+  // Where the repeated beginning may be cut: after the summaries and after the passages of the place.
+  const reusable=[];
+  for(let g=0,n=0;g<groups.length;g++){if(!groups[g])continue;n+=groups[g];reusable.push('{"lore":['.length+lore.slice(0,n).join(',').length);}
 
   const confirmed=(ctx.confirmedOutcomes||[]).map(f=>({...f,text:String(f.text||'').slice(0,300)}));
   const confirmedOutcomes=fit(confirmed,850,f=>JSON.stringify(f)).map(JSON.parse);
@@ -265,7 +274,7 @@ export function buildPrompt(kind, ctx) {
   const offered = fit(ctx.affordances, Math.max(0, Math.min(b.turn - headText.length - 40,economicalRoom)), a => JSON.stringify(a));
   const turn = `{"state":${headText},"offered":[${offered.join(',')}]}`;
   return {
-    kind, system, scene, turn, maxOutputTokens: b.maxOutputTokens,
+    kind, system, scene, reusable, turn, maxOutputTokens: b.maxOutputTokens,
     estimate: { inputTokens: estimateTokens(system + scene + turn), outputTokens: b.maxOutputTokens },
   };
 }

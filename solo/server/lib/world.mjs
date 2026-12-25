@@ -248,12 +248,12 @@ export function createWorld(lore, { passages = null } = {}) {
         take({...summaryOf(e),query:true},350);
       }
       if (place) {
-        take(summaryOf(place), 900);
+        take({...summaryOf(place),ambient:1}, 900);
         const site = siteId ? world.siteOf(placeId, siteId) : null;
         const siteWord = site ? fold(textOf(site.name || site.label, lang)).replace(/^(the|el|la|los|las) /, '').split(' ')[0] : null;
         const ranked = (loaded.get(placeId) || []).map((s, i) => ({ s, score: overlap(s) * 10 + (siteWord && foldedText(s, lang).includes(siteWord) ? 3 : 0) - i * 0.1 }))
           .sort((a, b) => b.score - a.score).slice(0, 3);
-        for (const { s } of ranked) take(sectionOf(place, s), 900);
+        for (const { s } of ranked) take({...sectionOf(place, s),ambient:2,at:(loaded.get(placeId)||[]).indexOf(s)}, 900);
       }
       for (const id of [...entryIds, ...mentioned]) {
         const e = entries.get(id);
@@ -263,9 +263,9 @@ export function createWorld(lore, { passages = null } = {}) {
         if (best) take(sectionOf(e, best.s), 700);
       }
       if (place) {
-        for (const id of place.related.slice(0, 4)) { const e = entries.get(id); if (e) take(summaryOf(e), 400); }
+        for (const id of place.related.slice(0, 4)) { const e = entries.get(id); if (e) take({...summaryOf(e),ambient:1}, 400); }
         const region = entries.get(regionOfPlace(placeId));
-        if (region) take(summaryOf(region), 400);
+        if (region) take({...summaryOf(region),ambient:1}, 400);
         for (const r of (rumorsByEntry.get(placeId) || []).slice(0, rumorLimit)) take({ ref: r.ref, entry: placeId, kind: 'rumor', title: r.heardAt[lang], text: r.text[lang] }, 300);
       }
       return out;
