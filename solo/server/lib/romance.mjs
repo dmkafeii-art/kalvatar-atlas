@@ -36,7 +36,7 @@ const namedYoung = who => (typeof who === 'string' ? [who] : [who?.en, who?.es])
 export function isYoung(state, n) {
   if (!n) return false;
   const c = contactOf(state, n.id);
-  return ALWAYS_YOUNG.has(n.entry) || namedYoung(n.name) || namedYoung(c?.name) || readsYoung(both(n.role), [c?.role, c?.notes, c?.lead, ...(n.memory || []).map(m => m.text)].filter(Boolean).join(' . '));
+  return ALWAYS_YOUNG.has(n.entry) || namedYoung(n.name) || namedYoung(c?.name) || readsYoung(both(n.role), [c?.role, c?.notes, c?.lead, state.npcNotes?.[n.id], ...(n.memory || []).map(m => m.text)].filter(Boolean).join(' . '));
 }
 export const NEAR_YOUNG = 'Somebody young is in the scene: family company. Answer the matter at hand. Between adults, a hand or a kind look at most, no desire and no innuendo; whatever else they want waits for another moment, elsewhere. Nobody flirts with the young person, and no one describes their body.';
 export const youngHere = (state, present) => present.some(n => isYoung(state, n));

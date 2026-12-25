@@ -2,6 +2,7 @@ import { validateFight } from './fight.mjs';
 import { validateLaw } from './crime.mjs';
 import { validateBond, validateKeepsakes } from './romance.mjs';
 import { validateHeart } from './heart.mjs';
+import { validateSecretTies } from './secret-ties.mjs';
 import { validateBill } from './receipts.mjs';
 import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
@@ -186,6 +187,7 @@ export function validateState(state, world) {
   validateLaw(state,world,LIMITS,fail);
   validateTable(state,world,LIMITS,fail);
   validateContacts(state,world);
+  validateSecretTies(state,fail);
   validateSocialContinuity(state);
   validateObjectives(state);
   validateDirector(state,world);

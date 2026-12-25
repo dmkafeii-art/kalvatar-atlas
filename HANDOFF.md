@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: notes on known people, and secret ties (`flare/solo-ties`)
+
+- Owner report: a personal connection for somebody the story had already brought in was refused with `invalid_contact`. The household feature had saved her by that name. The refusal now says why (`contact_known`, `contact_exists`, `contact_full`, `contact_atlas`), and the form keeps the text as notes on that person instead.
+- New `solo/server/lib/secret-ties.mjs`. **Notes:** any met, save-local person has "Añadir notas" on their relationship card (800 characters, `state.npcNotes`); they go beside the portrayal as `identity.playerNotes`, and `isYoung` reads them, so a note can close a door and never open one.
+- **Secret ties** (`state.secretTies`, three at most): two adults of the save, a stage (`unnamed`, `named`, `secret`, `open`) and "let it move on its own". `tie_rule` gives the DM one small thing about every four turns, never over business, a fight, a private scene or in front of somebody young, and forbids naming it before its time. The step to `open` is a scene: the player's partner tells it, and it only counts if it was said.
+- Same route as connections (`POST /contacts` with `contact`, `note` or `tie`), owner only, no turn and no model call. Restoring a checkpoint keeps both. Optional fields, no migration. `server-ties-check.mjs`, EN/ES. Client v92, CSS v45. Not tried with the live DM.
+
 ## 25 Dec — Flare, P0: what OpenAI really answered (`flare/solo-provider-truth`)
 
 - Owner report: "El DM llegó a un límite de gasto de su proveedor" with the panel on "Sin límite" and a balance at OpenAI. Audit: with `unlimited` no ceiling of ours is applied (`server-unlimited-check.mjs` plays past the old $60 month and $3 day), and there is no breaker, cache or stored "exhausted" state. The notice appears only when OpenAI itself refuses the request with a spending code. The amounts left in the staging profile (60, 3 and 6 USD) apply only if the owner turns limits back on.

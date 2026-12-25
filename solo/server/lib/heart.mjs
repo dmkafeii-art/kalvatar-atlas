@@ -28,7 +28,7 @@ const HEAT = ['a hungry look they do not hide', 'a remark that means two things,
 const LEADS = ['they turn the tables: it is the player who is made to wait', 'they say, low, what they have been wanting all day, leaving the last word out', 'they change the place: the window, the floor by the fire, the doorway', 'they stop to say something true, and only then go on', 'they ask for one precise thing', 'they decide that it is time to rest, talk or eat, and start doing it', 'they tell what they will do tomorrow, with the player in it'];
 const contactOf = (state, id) => (state.personalContacts || []).find(c => c.id === id);
 export function natureOf(state, n) {
-  const c = contactOf(state, n.id), told = fold([c?.notes, c?.role, npcIdentity(n, 'en')?.portrayal, n.role?.en, n.role?.es].filter(v => typeof v === 'string').join(' . ')), keys = Object.keys(NATURES);
+  const c = contactOf(state, n.id), told = fold([c?.notes, c?.role, state.npcNotes?.[n.id], npcIdentity(n, 'en')?.portrayal, n.role?.en, n.role?.es].filter(v => typeof v === 'string').join(' . ')), keys = Object.keys(NATURES);
   // What the player wrote about somebody decides first, then the portrayal they already have; whoever has no description is still always the same person.
   const hits = keys.map(k => [k, told.search(NATURES[k].from)]).filter(([, at]) => at >= 0).sort((a, b) => a[1] - b[1]);
   return hits.length ? hits[0][0] : keys[seed(n.id) % keys.length];

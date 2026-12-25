@@ -43,6 +43,7 @@ import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
+import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
@@ -1297,6 +1298,8 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   const activeRoom = state => state.lodging && state.time.elapsedMinutes < state.lodging.expiresAt ? state.lodging : null;
+  // What the player wrote about somebody they know goes beside the portrayal that person already has.
+  const withNote = (state, n, identity) => noteOf(state, n.id) ? { ...(identity || { saveLocal: true }), playerNotes: noteOf(state, n.id) } : identity;
   const privateScene = state => Boolean(privateInterior(state));
   const physicallyHere = state => Object.values(state.npcs).filter(n => privateScene(state)
     ? [privateInterior(state).guestId,privateInterior(state).hostId].includes(n.id) && n.met && !isOff(n) && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
@@ -2466,7 +2469,7 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null, ...(interiorName(state)?{interior:textOf(interiorName(state),lang)}:{}) },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:withNote(state,n,n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang)), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter) })),
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang),...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}) })),
       quests,
       purse: state.purse.bits,
@@ -3734,6 +3737,7 @@ export function createEngine({ world, scenarios = [] }) {
       next.preferences = normalizeNarrative(state.preferences);
       next.language = state.language;
       restoreContacts(next,state);
+      restoreTies(next,state);
       restorePersonalPlaces(next,state);
       const checkpointOutcomes=structuredClone(next.history.outcomes||[]);
       next.history = { ...structuredClone(state.history), outcomes:checkpointOutcomes, restores: (state.history.restores || 0) + 1 };
@@ -3973,7 +3977,7 @@ export function createEngine({ world, scenarios = [] }) {
       const who={id:partner,name:textOf(next.npcs[partner].name,lang)};
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
-    let sceneOver=false;
+    let sceneOver=false,tie=null;
     // Everybody the player knows who is not in this scene. Never sent to the model as a list to use.
     const leavingNow=new Set([...leftBehind,...wentHome].map(n=>n.id).concat(['part','dismiss'].includes(selected?.kind)?[selected.npc]:[]));
     narrateCtx.absent=Object.values(next.npcs).filter(n=>n.met&&!n.unnamed&&n.status!=='gone'&&!leavingNow.has(n.id)&&!narrateCtx.npcs.some(x=>x.id===n.id)&&(n.offDuty||(next.history.sceneApart||[]).includes(n.id)||!isImprovised(next,n))).map(n=>({id:n.id,names:[...new Set([textOf(n.name,lang),n.name.en,n.name.es])]}));
@@ -4008,6 +4012,8 @@ export function createEngine({ world, scenarios = [] }) {
       const talker=near&&here.find(n=>n.id===near.id);
       const own=talker&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
       if(own)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(talker.name,lang)+', unasked, '+own+'. By their own portrayal and motives; no payment, gift, deal or departure.';
+      // Something between two others, when one of them is here. One small thing at a time, never over business or a private scene.
+      if(!unwilling){tie=tieRule(next,here,{lang,day,calm:!busy&&!going&&!step&&!own&&!was&&!signal&&!away&&!special&&!direction&&!narrateCtx.resolution.onward,text:said});if(tie)narrateCtx.tieRule=tie.text;}
       const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
       if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;
       const law=inFight(next)||fightEnd?null:lawRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',priv:privateScene(next),day:clockOf(next).dayOfStory,region:world.regionOf(next.location.placeId)});
@@ -4322,6 +4328,7 @@ export function createEngine({ world, scenarios = [] }) {
       for(const n of npcsHere(next))if(heard.has(n.id)||n.voiceTurn==null)n.voiceTurn=turn;
       if(!sceneChanged)sendAway(next,partsInProse(nv.value.narration,npcsHere(next).filter(n=>n.met&&!n.shopKind)),spotOf(next));
     }
+    if(tie&&!misvoiced)settleTie(next,tie,{day:clockOf(next).dayOfStory,turn,narration:nv.value.narration});
     if(sceneOver||signal==='out')delete next.history.intimate;
     if(fading)nv.value.interlude='privacy';
     if(nv.value.interlude){
@@ -4625,7 +4632,8 @@ export function createEngine({ world, scenarios = [] }) {
       law:lawView(state,clockOf(state).dayOfStory)&&{...lawView(state,clockOf(state).dayOfStory),places:lawView(state,clockOf(state).dayOfStory).places.map(p=>({...p,name:world.entry(p.id)?.title,here:p.id===state.location.placeId}))},
       conversationFocus: npcsHere(state).filter(n => n.met || n.status === 'companion').find(n => n.id === state.history.focus)?.id || null,
       localPeople:npcsHere(state).filter(n=>!n.saveLocal||(n.met&&(hasLocalRoutine(state,n)||n.id.startsWith('local:scene:')||n.id===KRYSTA_BROKER_ID||personalCompanion(state,n)))).map(n=>({id:n.id,name:n.name,role:n.role,image:NPC_ART[n.entry]||null,entry:n.entry,met:n.met})),
-      npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,bond:bondOf(state,n)||undefined,image:NPC_ART[n.entry]||null}])),
+      ties: tiesView(state),
+      npcs: Object.fromEntries(Object.entries(state.npcs).filter(([, n]) => n.met).map(([id,n])=>[id,{...n,...(n.saveLocal&&!(state.personalContacts||[]).some(c=>c.id===id)?{canNote:true,playerNotes:noteOf(state,id)}:{}),bond:bondOf(state,n)||undefined,image:NPC_ART[n.entry]||null}])),
       clock: clockOf(state),
       place: { id: state.location.placeId, name: world.entry(state.location.placeId).title, region: world.regionOf(state.location.placeId), interior:interiorName(state), site: state.location.siteId ? world.siteOf(state.location.placeId, state.location.siteId) : null },
       choices: suggestedActions(offered.filter(a => a.available),[],state.history.focus,offered.find(a=>a.available&&a.id==='buy:confirm:'+state.history.turns)?.id||castOffer(state)?.actionId||objectiveLead(world,state,offered)||(!(state.objectives||[]).length&&activeKrystaInquiry(state.history)?krystaLead(world,state)?.route:null)).map(a => ({ id: a.id, label: textOf(a.label, lang) })),
@@ -4646,7 +4654,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   const agreementScenes = rows => sceneRanges(rows.map(inCharacterTurn),{judge:notAnAct});
 
-  return { world, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalClock, isLocalBanking, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, dayOf: state => clockOf(state).dayOfStory, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalClock, isLocalBanking, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 
