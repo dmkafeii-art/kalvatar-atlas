@@ -1,5 +1,19 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-25, Flare: birthdays, birth-signs and a family at home
+
+- **Standing rule from Kafeii (25 Dec): every new entry about a person carries a `Birthday` / `Cumpleaños` fact,** written as `Idel 22nd, under the Full Hold` / `22 de Idel, bajo la Bodega Llena`. Months run from 1 to 36. Older entries have none yet.
+- New `birth-signs`: ten signs from the months, the Open Door for the Still Days, the moon's thirds, facing signs, birthday customs and use at the table. From Kafeii: the idea, that Eo is helpful and compassionate, and that Liora is passionate. The rest is Flare's, built on the calendar and on what the docks say in `month-names`, awaiting his yes or no.
+- New `house-of-four-chairs`: one ordinary day of Didi's family. `marit` rewritten so that she covers her face outside and sweeps for a living, both from Kafeii. The father is left open on purpose.
+- Fixed: tables without a caption (prices, coins, the cycle and others) showed the word undefined as their heading. `app.js` now leaves the heading out.
+
+## 2026-12-25, Flare: Marit
+
+- New bilingual folk entry `marit`, Didi's older sister, at Kafeii's request, with a Game Master's secrets wall. `didi` gains a paragraph on taking whatever work the day brings, a link to her, and one line behind the wall.
+- From Kafeii: her age, her beauty, the jobs lost to harassment, the coin she adds now and then, and what is new behind the wall about the two of them. Written by Flare, awaiting Kafeii's yes or no: her look, the nine days, the skiff, the walk with Nell Brackwater, the rumors, the epigraph and the rest behind the wall.
+- **Nova:** no portrait yet. Brief: medium shot, eye level, 2:3. A woman of nineteen at a window, mending in her lap, looking up from a column of figures as if interrupted. Dark hair pinned with a pencil, plain grey dress buttoned to the neck with mended cuffs, ink on one finger. Morning light. Dignified, never a pin-up. No lettering.
+- Versions: `entries.json` v181, `pack2` 185 / v193, `app.js` v325, expedition data v40 / js v42.
+
 ## 2026-12-24, Flare: Didi's family
 
 - From Kafeii: a mother too ill to work, a nineteen-year-old sister counted among the most beautiful women of the harbor who loses jobs to harassment, two little brothers, and Didi holding the house up. New section Five at the table in `didi`, one rumor, one fact, and more behind the wall, EN and ES.

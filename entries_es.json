@@ -38552,6 +38552,7 @@
      "Cada mes tiene su fama, y sus hijos la llevan les quede o no."
     ],
     "table": {
+     "caption": "Los meses y su fama",
      "headers": [
       "Mes",
       "Guarda",
@@ -63396,7 +63397,7 @@
   "facts": [
    [
     "Ocupación",
-    "Guía, recados y mensajes"
+    "Guía, recados y lo que traiga el día"
    ],
    [
     "Trabaja en",
@@ -63405,6 +63406,10 @@
    [
     "Edad",
     "Catorce, a simple vista"
+   ],
+   [
+    "Cumpleaños",
+    "1 de Eo, bajo el Fogón"
    ],
    [
     "Estatura",
@@ -63441,6 +63446,7 @@
     "paragraphs": [
      "Otros guías conocen las calles. Didi sabe cómo están las calles hoy: qué puente está levantado, qué escalera está mojada, en qué esquina hay alguien nuevo cobrando por pasar. Al forastero que contrata a Didi lo meten por un callejón que claramente no es, a través de una lavandería, por un patio donde vive un ganso, y llega antes que los amigos que tomaron la avenida.",
      "Didi camina dos pasos adelante y habla sin voltearse. La tarifa queda acordada antes de la primera esquina. El almuerzo queda acordado en la segunda, y los clientes que dicen «ya veremos» descubren al mediodía que Didi lo entendió como un sí.",
+     "Guiar es el trabajo bueno, y no siempre hay un forastero a quien guiar. Entonces Didi cuida un puesto mientras el dueño almuerza, sujeta un caballo, friega una olla del ancho de una rueda, guarda el lugar de alguien en una fila, encuentra un gato. Si al amanecer le preguntan de qué trabaja hoy, mira calle arriba y dice que todavía no ha doblado la esquina.",
      "Hay trabajos que no acepta. Cuando se trata de cajas o barriles, Didi mira la caja, mira al cliente de abajo hacia arriba y pregunta cuál de los dos se supone que cargue al otro. Después da, sin cobrar, el nombre de alguien de los muelles que sí puede con ella. La mayoría de las veces ese nombre es el de Nell Brackwater."
     ]
    },
@@ -63457,8 +63463,8 @@
      "En casa hay cuatro sillas. Didi come de pie y dice que así los guías piensan mejor.",
      "La mejor silla, la de la ventana, es para Adda, la madre. Lavaba la ropa de media calle hasta que cayó enferma, y ahora no puede levantar ni una cesta llena. Todavía revisa cada cuello de camisa antes de que salga por la puerta, y devuelve los que no pasan.",
      "Los dos pequeños son Tob y Emmet. Tob quiere saber qué carga cada barco. Emmet quiere saber si queda pan. Didi contesta la primera pregunta con todo detalle, para que quede menos tiempo para la segunda.",
-     "Y está Marit, la mayor, de diecinueve años. El puerto la cuenta entre sus mujeres más hermosas, y lo dice en voz alta, casi siempre cuando ella intenta trabajar. Lleva las cuentas mejor que los empleados a los que les pagaban por enseñarle. Desde la primavera ha perdido un puesto en una tienda de efectos navales, otro en una casa de comidas y otro en una oficina de cuentas. Cada vez hubo un hombre que empezó con comentarios, siguió con ofertas y terminó con un escándalo. Cada vez le pidieron a ella que se fuera.",
-     "Así que cose en casa y toma los trabajos de un día que consigue. Hay semanas en que el frasco de la repisa tiene una moneda más de las que puso Didi. En casa nadie lo comenta."
+     "Y está Marit, la mayor, de diecinueve años. El puerto la cuenta entre sus mujeres más hermosas, y lo dice en voz alta, casi siempre cuando ella intenta trabajar. Sale con una bufanda hasta los ojos y barre pisos, y suma más rápido que casi todos los empleados de las oficinas que barre. Desde la primavera ha perdido un puesto en una tienda de efectos navales, otro en una casa de comidas y otro en una oficina de cuentas. Cada vez hubo un hombre que empezó con comentarios, siguió con ofertas y terminó con un escándalo. Cada vez le pidieron a ella que se fuera.",
+     "Así que cose en casa y barre donde le paguen por día. Hay semanas en que el frasco de la repisa tiene una moneda más de las que puso Didi. En casa nadie lo comenta."
     ]
    },
    {
@@ -63484,13 +63490,462 @@
      "«Le dije que yo conocía la ciudad. Me dijo “claro, señor” y me dejó ir adelante. Una hora después yo estaba otra vez en la misma fuente, y Didi estaba ahí sentado, comiéndose mi almuerzo.» (un comprador de lana de Puerto Plata)",
      "«Una vez alguien quiso quitarle la gorra, por reírse. Yo nunca había visto correr a Didi. Nunca he visto a nadie correr así.» (un barquero de los canales)",
      "«Llueva o no, esa camisa está limpia. Yo vivo de lavar ropa y no podría tener tan limpio a un muchacho.» (una lavandera del Común)",
-     "«Marit me puso los libros en orden en nueve días. Llevaban seis años mal. Después mi socio no la dejaba en paz, y la despedí a ella, porque él es el dueño del edificio. Los libros están mal otra vez.» (un empleado de una oficina de cuentas de Ventoro)"
+     "«A Marit la contratamos para barrer, y me puso los libros en orden en nueve días. Llevaban seis años mal. Después mi socio no la dejaba en paz, y la despedí a ella, porque él es el dueño del edificio. Los libros están mal otra vez.» (un empleado de una oficina de cuentas de Ventoro)"
     ]
    },
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkRlYmFqbyBkZSBsYSBnb3JyYS4qKiBEaWRpIGVzIHVuYSBjaGljYS4gTGEgZ29ycmEgZXNjb25kZSB1biBjYWJlbGxvIGxhcmdvIHF1ZSBudW5jYSBoYSBxdWVyaWRvIGNvcnRhcnNlLCB5IGRvYmxhZGEgZW4gZWwgZm9ycm8gbGxldmEgdW5hIGNpbnRhIHF1ZSBlcmEgZGUgTWFyaXQuIFNlIHB1c28gbGEgZ29ycmEgbGEgc2VtYW5hIGVuIHF1ZSBNYXJpdCBwZXJkaVx1MDBmMyBlbCBzZWd1bmRvIHRyYWJham8uIEhhYlx1MDBlZGEgdmlzdG8gbG8gcXVlIGxhIGNhcmEgZGUgc3UgaGVybWFuYSBsZSBjb3N0YWJhIGEgbGEgZmFtaWxpYSwgeSBkZWNpZGlcdTAwZjMgcXVlIGVuIGVsIHB1ZXJ0byBuYWRpZSBpYmEgYSBtaXJhciBsYSBzdXlhLiIsICIqKkRpZWNpc2lldGUuKiogQ29uIHN1IGVzdGF0dXJhLCBsYSBjaXVkYWQgbGUgY2FsY3VsYSBjYXRvcmNlIHkgZWxsYSBkZWphIHF1ZSBzZSBlcXVpdm9xdWU6IGNvbiB1biBuaVx1MDBmMW8gbGEgZ2VudGUgcmVnYXRlYSBtZW5vcy4gQ3VtcGxlIGRpZWNpb2NobyBlbCBEXHUwMGVkYSBkZWwgRGVzZW1iYXJjbywgZWwgMSBkZSBFbywgbGEgbWFcdTAwZjFhbmEgZW4gcXVlIHRlcm1pbmFuIGxvcyBEXHUwMGVkYXMgUXVpZXRvcy4gTm8gbGUgaGEgZGljaG8gYSBuYWRpZSBxdWUgbGEgZmVjaGEgc2UgYWNlcmNhLiIsICIqKkxhIHF1ZSBzb3N0aWVuZSBsYSBjYXNhLioqIEEgbG9zIGRpZWNpc2lldGUsIERpZGkgZGEgZGUgY29tZXIgYSBjaW5jbyBwZXJzb25hcy4gRWwgYWxxdWlsZXIsIGVsIHBhbiB5IGxvcyByZW1lZGlvcyBkZSBzdSBtYWRyZSBzYWxlbiBkZSBsbyBxdWUgZWxsYSBjb2JyYSwgeSBNYXJpdCBwb25lIGxvIHF1ZSBwdWVkZSBjdWFuZG8gcHVlZGUuIERpZGkgc2FiZSwgbW9uZWRhIHBvciBtb25lZGEsIGN1XHUwMGUxbnRvcyBkXHUwMGVkYXMgcXVlZGFuIGVuIGVsIGZyYXNjby4gQSBsb3MgbmlcdTAwZjFvcyBsZXMgZGljZSBxdWUgc29icmEsIGEgc3UgbWFkcmUgbGUgZGljZSBxdWUgYWxjYW56YSwgeSBhIE1hcml0IGxlIGRpY2UgbGEgdmVyZGFkLiIsICIqKk1hcml0LioqIFNhYmUgcG9yIHF1XHUwMGU5IERpZGkgbGxldmEgbGEgZ29ycmEsIHkgbGUgZGEgbVx1MDBlMXMgdmVyZ1x1MDBmY2VuemEgcXVlIGxvcyB0cmVzIGRlc3BpZG9zLiBRdWllcmUgc2VyIGVsbGEgcXVpZW4gY2FyZ3VlIGNvbiBsYSBjYXNhLiBMbyBkaXNjdXRpZXJvbiB1bmEgc29sYSB2ZXosIGVuIHN1c3Vycm9zLCBjb24gbG9zIG5pXHUwMGYxb3MgZG9ybWlkb3MuIE5vIGdhblx1MDBmMyBuYWRpZS4gQSBsYSBtYVx1MDBmMWFuYSBzaWd1aWVudGUgbGEgY2ludGEgZXN0YWJhIGVuIGVsIGZvcnJvLCB5IE1hcml0IGxhIGhhYlx1MDBlZGEgY29zaWRvIHBhcmEgcXVlIG5vIHNlIG5vdGFyYS4iLCAiKipMYSBtYWRyZS4qKiBBZGRhIGNyZWUgcXVlIERpZGkgY29icmEgbVx1MDBlMXMgZGUgbG8gcXVlIGNvYnJhLiBDdWVudGEgbGFzIGNhbWlzYXMgcXVlIGhheSBxdWUgenVyY2lyLCB5IGhhIGVtcGV6YWRvIGEgc29zcGVjaGFyLiBMYSBlbmZlcm1lZGFkIGxhIGRlY2lkZXMgdFx1MDBmYTogYWxnbyBxdWUgdW4gYnVlbiBzYW5hZG9yIHBvZHJcdTAwZWRhIHRyYXRhciwgc2kgdW4gYnVlbiBzYW5hZG9yIGZ1ZXJhIGFsZ28gcXVlIGVzdGEgZmFtaWxpYSBwdWRpZXJhIHBhZ2FyLiIsICIqKklkZW0uKiogVmUgZW4gZWxsYSBhIGxhIGhlcm1hbmEgbWVub3IgcXVlIG51bmNhIHR1dm8uIEVudGVuZGlcdTAwZjMgbG8gZGVsIG1lZGlvIGFsbXVlcnpvIGFudGVzIHF1ZSBsbyBkZSBsYSBnb3JyYSwgeSBkZSBuaW5ndW5hIGRlIGxhcyBkb3MgY29zYXMgaGEgZGljaG8gbVx1MDBlMXMgZGUgbG8gbmVjZXNhcmlvLiBQYXJhIERpZGkgZXMgbGEgcHJ1ZWJhIGRlIHF1ZSBhbGd1aWVuIHB1ZWRlIHNlciBmdWVydGUgeSB0YW1iaVx1MDBlOW4gYW1hYmxlLCB5IGN1YW5kbyBjcmVlIHF1ZSBuYWRpZSBsYSB2ZSBwcmFjdGljYSBwYXJhcnNlIGNvbW8gc2UgcGFyYSBcdTAwZTlsLiBMbGV2YSB0YW50byB0aWVtcG8gc29zdGVuaWVuZG8gYSB0b2RvcyBxdWUgbm8gc2FiZSBxdVx1MDBlOSBoYWNlciBjb24gYWxndWllbiBxdWUgc2UgZmlqYSBlbiBzaSBlbGxhIHlhIGNvbWlcdTAwZjMuIFNvbiBmYW1pbGlhIGVsIHVubyBwYXJhIGVsIG90cm8sIHkgbmFkYSBtXHUwMGUxcyBxdWUgZXNvLiIsICIqKkVsIHJlY2Fkby4qKiBMb3MgaG9tYnJlcyBxdWUgbm8gbG9ncmFuIGFjZXJjYXJzZSBhIE1hcml0IGEgdmVjZXMgbGUgZGFuIHVuYSBtb25lZGEgYWwgZ3VcdTAwZWRhIGRlIGxhIGdvcnJhIHBhcmEgcXVlIGxlIGxsZXZlIHVuYSBub3RhLiBEaWRpIHRvbWEgbGEgbW9uZWRhLCBsZWUgbGEgbm90YSB5IHNlIGxhIGVudHJlZ2EgYSBsYSBlc3Bvc2EgZGVsIHF1ZSBsYSBlc2NyaWJpXHUwMGYzLCBhIHN1IG1hZHJlIG8gYSBzdSBwYXRyXHUwMGYzbi4gSGFzdGEgYWhvcmEgbmFkaWUgaGEgZW50ZW5kaWRvIGNcdTAwZjNtbyBwYXNhLiIsICIqKkNcdTAwZjNtbyBlbnRyYXIuKiogQWxndWllbiBoYSBzZWd1aWRvIGEgTWFyaXQgaGFzdGEgc3UgY2FzYSBkb3MgdmVjZXMgZXN0YSBzZW1hbmEsIHkgRGlkaSBuZWNlc2l0YSBnZW50ZSBtXHUwMGUxcyBncmFuZGUgcXVlIGVsbGEuIFVuYSBvZmljaW5hIGRlIGN1ZW50YXMgZXN0XHUwMGUxIHBlcmRpZW5kbyBkaW5lcm8sIHkgbGEgXHUwMGZhbmljYSBxdWUgcHVlZGUgZGVtb3N0cmFybG8gZXMgbGEgcXVlIGRlc3BpZGllcm9uLiBPIERpZGkgbm8gc2UgcHJlc2VudGEgYSB1biB0cmFiYWpvIHlhIHBhZ2FkbywgY29zYSBxdWUgbm8gaGFiXHUwMGVkYSBwYXNhZG8gbnVuY2EuIiwgIioqU2kgYWxndWllbiBsbyBkZXNjdWJyZS4qKiBObyBsbyB2YSBhIG5lZ2FyLiBWYSBhIHByZWd1bnRhciBxdWlcdTAwZTluIG1cdTAwZTFzIGxvIHNhYmUuIFF1aWVuIHNpZ2EgbGxhbVx1MDBlMW5kb2xhIERpZGkgeSBwYWdcdTAwZTFuZG9sZSBsYSBtaXNtYSB0YXJpZmEgdGllbmUgdW5hIGFtaWdhIHBhcmEgdG9kYSBsYSB2aWRhLiIsICIqKkxvIHF1ZSBxdWllcmUuKiogVW5hIHRlbXBvcmFkYSBlbiBsYSBxdWUgbmFkaWUgZW4gY2FzYSB0ZW5nYSBxdWUgZmluZ2lyIHF1ZSB5YSBjb21pXHUwMGYzLCB5IHVuIHNvbG8gcGF0clx1MDBmM24gaG9ucmFkbyBwYXJhIE1hcml0LiBEZXNwdVx1MDBlOXMsIHVuIGxldHJlcm8gY29uIHN1IG5vbWJyZSBzb2JyZSB1bmEgcHVlcnRhLCBjb24gb3Ryb3MgZ3VcdTAwZWRhcyB0cmFiYWphbmRvIHBhcmEgZWxsYSB5IHN1IGhlcm1hbmEgbGxldmFuZG8gbGFzIGN1ZW50YXMuIiwgIioqRW4gbGEgbWVzYS4qKiBFcyB1bmEgY2hpY2EgbGlzdGEgcXVlIGhhY2UgdW4gdHJhYmFqbyBkZSBhZHVsdG8sIHkgdG9kb3MgbG9zIHF1ZSBsYSByb2RlYW4gc29uIHJlc3BvbnNhYmxlcyBkZSBxdWUgbGxlZ3VlIGJpZW4gYSBjYXNhLiBKdVx1MDBlOWdhbGEgY29tbyBhbWlnYSwgaGVybWFuYSBtZW5vciBvIGFwcmVuZGl6LCBudW5jYSBjb21vIHVuIHJvbWFuY2UuIl19"
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkRlYmFqbyBkZSBsYSBnb3JyYS4qKiBEaWRpIGVzIHVuYSBjaGljYS4gTGEgZ29ycmEgZXNjb25kZSB1biBjYWJlbGxvIGxhcmdvIHF1ZSBudW5jYSBoYSBxdWVyaWRvIGNvcnRhcnNlLCB5IGRvYmxhZGEgZW4gZWwgZm9ycm8gbGxldmEgdW5hIGNpbnRhIHF1ZSBlcmEgZGUgTWFyaXQuIFNlIHB1c28gbGEgZ29ycmEgbGEgc2VtYW5hIGVuIHF1ZSBNYXJpdCBwZXJkaVx1MDBmMyBlbCBzZWd1bmRvIHRyYWJham8uIEhhYlx1MDBlZGEgdmlzdG8gbG8gcXVlIGxhIGNhcmEgZGUgc3UgaGVybWFuYSBsZSBjb3N0YWJhIGEgbGEgZmFtaWxpYSwgeSBkZWNpZGlcdTAwZjMgcXVlIGVuIGVsIHB1ZXJ0byBuYWRpZSBpYmEgYSBtaXJhciBsYSBzdXlhLiIsICIqKkRpZWNpc2lldGUuKiogQ29uIHN1IGVzdGF0dXJhLCBsYSBjaXVkYWQgbGUgY2FsY3VsYSBjYXRvcmNlIHkgZWxsYSBkZWphIHF1ZSBzZSBlcXVpdm9xdWU6IGNvbiB1biBuaVx1MDBmMW8gbGEgZ2VudGUgcmVnYXRlYSBtZW5vcy4gQ3VtcGxlIGRpZWNpb2NobyBlbCBEXHUwMGVkYSBkZWwgRGVzZW1iYXJjbywgZWwgMSBkZSBFbywgbGEgbWFcdTAwZjFhbmEgZW4gcXVlIHRlcm1pbmFuIGxvcyBEXHUwMGVkYXMgUXVpZXRvcy4gTm8gbGUgaGEgZGljaG8gYSBuYWRpZSBxdWUgbGEgZmVjaGEgc2UgYWNlcmNhLiIsICIqKkxhIHF1ZSBzb3N0aWVuZSBsYSBjYXNhLioqIEEgbG9zIGRpZWNpc2lldGUsIERpZGkgZGEgZGUgY29tZXIgYSBjaW5jbyBwZXJzb25hcy4gRWwgYWxxdWlsZXIsIGVsIHBhbiB5IGxvcyByZW1lZGlvcyBkZSBzdSBtYWRyZSBzYWxlbiBkZSBsbyBxdWUgZWxsYSBjb2JyYSwgeSBNYXJpdCBwb25lIGxvIHF1ZSBwdWVkZSBjdWFuZG8gcHVlZGUuIERpZGkgc2FiZSwgbW9uZWRhIHBvciBtb25lZGEsIGN1XHUwMGUxbnRvcyBkXHUwMGVkYXMgcXVlZGFuIGVuIGVsIGZyYXNjby4gQSBsb3MgbmlcdTAwZjFvcyBsZXMgZGljZSBxdWUgc29icmEsIGEgc3UgbWFkcmUgbGUgZGljZSBxdWUgYWxjYW56YSwgeSBhIE1hcml0IGxlIGRpY2UgbGEgdmVyZGFkLiIsICIqKkRlIG5vY2hlLioqIEN1YW5kbyBsYSBjYXNhIGR1ZXJtZSwgYmFqYSBhbCBwYXRpbyB5IGxsb3JhIGNvbiBsYSBjYXJhIG1ldGlkYSBlbiBlbCBicmF6bywgcG9ycXVlIGVsIHBhdGlvIGhhY2UgZWNvLiBWYSBoYXN0YSBhbGxcdTAwZWQgcGFyYSBxdWUgTWFyaXQgbm8gbGEgdmVhLiBEZXNwdVx1MDBlOXMgc2UgbGF2YSBsYSBjYXJhIGVuIGVsIGJhcnJpbCBkZSBsYSBsbHV2aWEsIGN1ZW50YSBvdHJhIHZleiBlbCBmcmFzY28geSBzdWJlIHNpbiBwaXNhciBlbCBlc2NhbFx1MDBmM24gcXVlIHN1ZW5hLiBDcmVlIHF1ZSBuYWRpZSBsbyBzYWJlLiBNYXJpdCBoYSBlc3RhZG8gZGVzcGllcnRhIHRvZGFzIGxhcyB2ZWNlcy4iLCAiKipNYXJpdC4qKiBTYWJlIHBvciBxdVx1MDBlOSBEaWRpIGxsZXZhIGxhIGdvcnJhLCB5IGxlIGRhIG1cdTAwZTFzIHZlcmdcdTAwZmNlbnphIHF1ZSBsb3MgdHJlcyBkZXNwaWRvcy4gUXVpZXJlIHNlciBlbGxhIHF1aWVuIGNhcmd1ZSBjb24gbGEgY2FzYS4gTG8gZGlzY3V0aWVyb24gdW5hIHNvbGEgdmV6LCBlbiBzdXN1cnJvcywgY29uIGxvcyBuaVx1MDBmMW9zIGRvcm1pZG9zLiBObyBnYW5cdTAwZjMgbmFkaWUuIEEgbGEgbWFcdTAwZjFhbmEgc2lndWllbnRlIGxhIGNpbnRhIGVzdGFiYSBlbiBlbCBmb3JybywgeSBNYXJpdCBsYSBoYWJcdTAwZWRhIGNvc2lkbyBwYXJhIHF1ZSBubyBzZSBub3RhcmEuIiwgIioqTGEgbWFkcmUuKiogQWRkYSBjcmVlIHF1ZSBEaWRpIGNvYnJhIG1cdTAwZTFzIGRlIGxvIHF1ZSBjb2JyYS4gQ3VlbnRhIGxhcyBjYW1pc2FzIHF1ZSBoYXkgcXVlIHp1cmNpciwgeSBoYSBlbXBlemFkbyBhIHNvc3BlY2hhci4gTGEgZW5mZXJtZWRhZCBsYSBkZWNpZGVzIHRcdTAwZmE6IGFsZ28gcXVlIHVuIGJ1ZW4gc2FuYWRvciBwb2RyXHUwMGVkYSB0cmF0YXIsIHNpIHVuIGJ1ZW4gc2FuYWRvciBmdWVyYSBhbGdvIHF1ZSBlc3RhIGZhbWlsaWEgcHVkaWVyYSBwYWdhci4iLCAiKipJZGVtLioqIFZlIGVuIGVsbGEgYSBsYSBoZXJtYW5hIG1lbm9yIHF1ZSBudW5jYSB0dXZvLiBFbnRlbmRpXHUwMGYzIGxvIGRlbCBtZWRpbyBhbG11ZXJ6byBhbnRlcyBxdWUgbG8gZGUgbGEgZ29ycmEsIHkgZGUgbmluZ3VuYSBkZSBsYXMgZG9zIGNvc2FzIGhhIGRpY2hvIG1cdTAwZTFzIGRlIGxvIG5lY2VzYXJpby4gUGFyYSBEaWRpIGVzIGxhIHBydWViYSBkZSBxdWUgYWxndWllbiBwdWVkZSBzZXIgZnVlcnRlIHkgdGFtYmlcdTAwZTluIGFtYWJsZSwgeSBjdWFuZG8gY3JlZSBxdWUgbmFkaWUgbGEgdmUgcHJhY3RpY2EgcGFyYXJzZSBjb21vIHNlIHBhcmEgXHUwMGU5bC4gTGxldmEgdGFudG8gdGllbXBvIHNvc3RlbmllbmRvIGEgdG9kb3MgcXVlIG5vIHNhYmUgcXVcdTAwZTkgaGFjZXIgY29uIGFsZ3VpZW4gcXVlIHNlIGZpamEgZW4gc2kgZWxsYSB5YSBjb21pXHUwMGYzLiBTb24gZmFtaWxpYSBlbCB1bm8gcGFyYSBlbCBvdHJvLCB5IG5hZGEgbVx1MDBlMXMgcXVlIGVzby4iLCAiKipFbCByZWNhZG8uKiogTG9zIGhvbWJyZXMgcXVlIG5vIGxvZ3JhbiBhY2VyY2Fyc2UgYSBNYXJpdCBhIHZlY2VzIGxlIGRhbiB1bmEgbW9uZWRhIGFsIGd1XHUwMGVkYSBkZSBsYSBnb3JyYSBwYXJhIHF1ZSBsZSBsbGV2ZSB1bmEgbm90YS4gRGlkaSB0b21hIGxhIG1vbmVkYSwgbGVlIGxhIG5vdGEgeSBzZSBsYSBlbnRyZWdhIGEgbGEgZXNwb3NhIGRlbCBxdWUgbGEgZXNjcmliaVx1MDBmMywgYSBzdSBtYWRyZSBvIGEgc3UgcGF0clx1MDBmM24uIEhhc3RhIGFob3JhIG5hZGllIGhhIGVudGVuZGlkbyBjXHUwMGYzbW8gcGFzYS4iLCAiKipDXHUwMGYzbW8gZW50cmFyLioqIEFsZ3VpZW4gaGEgc2VndWlkbyBhIE1hcml0IGhhc3RhIHN1IGNhc2EgZG9zIHZlY2VzIGVzdGEgc2VtYW5hLCB5IERpZGkgbmVjZXNpdGEgZ2VudGUgbVx1MDBlMXMgZ3JhbmRlIHF1ZSBlbGxhLiBVbmEgb2ZpY2luYSBkZSBjdWVudGFzIGVzdFx1MDBlMSBwZXJkaWVuZG8gZGluZXJvLCB5IGxhIFx1MDBmYW5pY2EgcXVlIHB1ZWRlIGRlbW9zdHJhcmxvIGVzIGxhIHF1ZSBkZXNwaWRpZXJvbi4gTyBEaWRpIG5vIHNlIHByZXNlbnRhIGEgdW4gdHJhYmFqbyB5YSBwYWdhZG8sIGNvc2EgcXVlIG5vIGhhYlx1MDBlZGEgcGFzYWRvIG51bmNhLiIsICIqKlNpIGFsZ3VpZW4gbG8gZGVzY3VicmUuKiogTm8gbG8gdmEgYSBuZWdhci4gVmEgYSBwcmVndW50YXIgcXVpXHUwMGU5biBtXHUwMGUxcyBsbyBzYWJlLiBRdWllbiBzaWdhIGxsYW1cdTAwZTFuZG9sYSBEaWRpIHkgcGFnXHUwMGUxbmRvbGUgbGEgbWlzbWEgdGFyaWZhIHRpZW5lIHVuYSBhbWlnYSBwYXJhIHRvZGEgbGEgdmlkYS4iLCAiKipMbyBxdWUgcXVpZXJlLioqIFVuYSB0ZW1wb3JhZGEgZW4gbGEgcXVlIG5hZGllIGVuIGNhc2EgdGVuZ2EgcXVlIGZpbmdpciBxdWUgeWEgY29taVx1MDBmMywgeSB1biBzb2xvIHBhdHJcdTAwZjNuIGhvbnJhZG8gcGFyYSBNYXJpdC4gRGVzcHVcdTAwZTlzLCB1biBsZXRyZXJvIGNvbiBzdSBub21icmUgc29icmUgdW5hIHB1ZXJ0YSwgY29uIG90cm9zIGd1XHUwMGVkYXMgdHJhYmFqYW5kbyBwYXJhIGVsbGEgeSBzdSBoZXJtYW5hIGxsZXZhbmRvIGxhcyBjdWVudGFzLiIsICIqKkVuIGxhIG1lc2EuKiogRXMgdW5hIGNoaWNhIGxpc3RhIHF1ZSBoYWNlIHVuIHRyYWJham8gZGUgYWR1bHRvLCB5IHRvZG9zIGxvcyBxdWUgbGEgcm9kZWFuIHNvbiByZXNwb25zYWJsZXMgZGUgcXVlIGxsZWd1ZSBiaWVuIGEgY2FzYS4gSnVcdTAwZTlnYWxhIGNvbW8gYW1pZ2EsIGhlcm1hbmEgbWVub3IgbyBhcHJlbmRpeiwgbnVuY2EgY29tbyB1biByb21hbmNlLiJdfQ=="
+   }
+  ]
+ },
+ "marit": {
+  "title": "Marit",
+  "aliases": [],
+  "subtitle": "La mejor contadora del puerto barre pisos",
+  "summary": "La hermana mayor de Didi, de diecinueve años, a quien cuentan entre las mujeres más hermosas del puerto de Ventoro. Sale a la calle con una bufanda hasta los ojos y una escoba al hombro, y barre pisos por día, porque desde la primavera ha perdido tres puestos fijos por hombres que no la dejaban en paz. Además, y casi nadie lo sabe, es brillante con los números.",
+  "facts": [
+   [
+    "Ocupación",
+    "Barrer, fregar y coser, por día"
+   ],
+   [
+    "Vive en",
+    "Ventoro, cerca del puerto"
+   ],
+   [
+    "Edad",
+    "Diecinueve"
+   ],
+   [
+    "Cumpleaños",
+    "22 de Idel, bajo la Bodega Llena"
+   ],
+   [
+    "Se le conoce por",
+    "Su belleza, muy a su pesar"
+   ],
+   [
+    "Debería conocérsele por",
+    "Sus cuentas"
+   ],
+   [
+    "Aspecto",
+    "Bufanda gris hasta los ojos, cabello oscuro recogido con un lápiz, vestido gris sencillo con los puños remendados, una escoba"
+   ],
+   [
+    "Familia",
+    "Adda, la madre; Didi, Tob y Emmet, los menores"
+   ]
+  ],
+  "epigraph": {
+   "quote": "Ya me habló de mis ojos. Ahora hábleme del trabajo.",
+   "by": "Marit, al pedir empleo"
+  },
+  "sections": [
+   {
+    "title": "La mujer más hermosa del puerto",
+    "paragraphs": [
+     "Marit lo cambiaría por un mes de sueldo.",
+     "En el Puerto Bajo hay un bote con su nombre pintado en la proa. El dueño nunca ha hablado con ella. Cuenta que le puso el nombre de lo más bonito del puerto. Algunas mañanas ella barre el muelle justo al lado, con la bufanda puesta, y él no ha sabido ni una sola vez quién era. Ella ha leído las marcas de tiza de su poste, y a ese hombre le están cobrando dos veces el mismo amarre. Se lo habría dicho, si alguna vez le hubiera preguntado algo a la que barre.",
+     "En los muelles cualquiera puede describirla, y casi nadie sabe decir en qué es buena. Se recoge el cabello con un lápiz porque usa el lápiz. El vestido es gris, sencillo, abotonado hasta el cuello, y hace tiempo descubrió que el vestido no cambia nada."
+    ]
+   },
+   {
+    "title": "La escoba",
+    "paragraphs": [
+     "Lo que sí cambia algo es la escoba.",
+     "Se envuelve la bufanda hasta los ojos, también en verano, se pasa un poco de hollín por la nariz, se echa la escoba al hombro, y puede cruzar medio Ventoro sin que la mire una sola persona. Nadie mira a quien viene a limpiar. Es lo más triste que sabe de la ciudad, y también lo más útil.",
+     "Ha barrido el mercado de pescado después del cierre, las escaleras de tres pensiones, los escalones de una capilla después de una boda y el piso de un teatro después de una tragedia. Ha fregado ollas, ennegrecido estufas y sacudido alfombras. Lo hace bien, porque no sabe hacerlo de otra manera. El problema llega en los días de calor, cuando la bufanda se resbala, o cuando un patrón le pide que se la quite para ver a quién le está pagando."
+    ]
+   },
+   {
+    "title": "Nueve días",
+    "paragraphs": [
+     "La contrataron para barrer la oficina de cuentas, y la primera mañana preguntó por qué un negocio que cerraba a las cuatro tenía cera fresca de vela en el piso.",
+     "Nadie lo sabía. A nadie se le había ocurrido preguntarlo. Raspó la cera, y al pasar junto a un escritorio vio una suma que estaba mal, y antes de poder evitarlo ya se había sacado el lápiz del cabello y la había corregido.",
+     "El empleado la encontró al día siguiente. No dijo nada. Esa tarde, antes de irse, dejó el libro abierto en la página que seguía. Así pasó una semana: ella barría, y en la última hora de luz corregía seis años de errores, de pie, con la escoba apoyada en el hombro. Al noveno día las columnas cuadraban, arriba y abajo.",
+     "Al décimo la despidieron. Uno de los socios había tomado la costumbre de pararse en la puerta mientras ella trabajaba. Ella le pidió que dejara de hacerlo, primero en voz baja y después delante de testigos, y se decidió que la que barría alteraba el orden de la oficina.",
+     "Pidió que le pagaran los nueve días. Le pagaron ocho. Se dio cuenta."
+    ]
+   },
+   {
+    "title": "Tres maneras de decir que no",
+    "paragraphs": [
+     "Marit tiene un no cortés, un no a secas y un no que se oye hasta la otra acera. Los días en que la bufanda se resbala, necesita los tres antes del mediodía.",
+     "Ha aprendido en qué esquinas conviene cruzar antes, y qué tenderos la dejan quedarse un momento adentro sin preguntar por qué. Las pescaderas le hacen sitio entre las canastas y hablan a gritos de cualquier cosa hasta que se va quien sea que venía detrás. Una vez Nell Brackwater caminó tras ella todo el largo de un muelle, con una caja al hombro y sin decir una palabra. Fue el regreso a casa más tranquilo que tuvo Marit en todo el año."
+    ]
+   },
+   {
+    "title": "La moneda en el frasco",
+    "paragraphs": [
+     "Después de la escoba viene la aguja. Recibe dobladillos y velas de barco, y los cose junto a la ventana, al lado de la silla de su madre, donde la luz es mejor y a las puntadas las vigilan dos pares de ojos. De esa silla salieron también sus cuentas: Adda le enseñó a sumar con las marcas de tiza de la lavandería, tantas camisas, tantas por cobrar.",
+     "Al anochecer les enseña a sumar a los pequeños. Tob suma cargamentos. Emmet suma panes, y siempre le da uno más de los que hay.",
+     "Lo que queda al final de la semana va al frasco de la repisa. Espera a que no haya nadie en el cuarto para ponerlo. Nunca es tanto como lo que pone Didi, y ella sabe exactamente cuánto falta."
+    ]
+   },
+   {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Es cortés, exacta y más graciosa de lo que la gente espera, porque pocos se quedan en un tema el tiempo suficiente para averiguarlo. No confía en los cumplidos. Confía en los recibos. Si alguien le dice que una cuenta suya fue brillante, mira a otro lado y endereza algo que ya estaba derecho."
+    ],
+    "list": [
+     "**Voz:** baja y pareja. Cuanto más enojada está, mejor habla.",
+     "**En la calle:** la bufanda sube en la puerta. En casa es lo primero que se quita.",
+     "**Costumbre:** contar. Escalones, ventanas, salidas.",
+     "**Nunca:** deja una columna a medias ni un rincón sin barrer.",
+     "**Se gana su confianza:** quien le habla del trabajo, y quien camina del lado de la calle sin anunciarlo.",
+     "**La pierde:** un favor cuyo precio se menciona después.",
+     "**Su orgullo:** Didi, y se lo dice a todo el mundo menos a Didi.",
+     "**Recuerda:** cada cifra que le han dicho, y quién se la dijo."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«La muchacha más bonita del puerto, y fría como un pescado. Once veces le he dado los buenos días y nunca me ha contestado.» «Doce», dijo la que barría detrás. (oído en el Puerto Bajo)",
+     "«La contraté para barrer el taller. En dos días me dijo cuál de mis proveedores era un ladrón. Le ofrecí llevar los libros. Mi esposa le ofreció llevar los libros. Ella preguntó quién más tenía llave. A mí nunca se me había ocurrido pensar en esa pregunta.» (un tonelero de Ventoro)",
+     "«En esa calle hay una casa donde la lámpara siempre es la última en apagarse. Yo pensaba que había alguien enfermo. Lo hay. Pero no es quien está despierto.» (un sereno)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsbGEgbGEgb3llLioqIEFsZ3VuYXMgbm9jaGVzIERpZGkgYmFqYSBhbCBwYXRpbyBhIGxsb3JhciBkb25kZSBuYWRpZSBsYSB2ZWEuIE1hcml0IGhhIGVzdGFkbyBkZXNwaWVydGEgdG9kYXMgbGFzIHZlY2VzLiBVbmEgdmV6IGJhalx1MDBmMyBoYXN0YSBsYSB2dWVsdGEgZGUgbGEgZXNjYWxlcmEgeSB2aW8gbG8gclx1MDBlMXBpZG8gcXVlIGxhIG1hbmdhIHBhc1x1MDBmMyBwb3IgbGEgY2FyYSwgeSBkZXNkZSBlbnRvbmNlcyBzZSBxdWVkYSBkb25kZSBlc3RcdTAwZTEuIFBvciBsYSBtYVx1MDBmMWFuYSBwaXNhIGZ1ZXJ0ZSBlbCBlc2NhbFx1MDBmM24gcXVlIHN1ZW5hIGFudGVzIGRlIGVudHJhciBlbiBsYSBjb2NpbmEsIHBhcmEgcXVlIGhheWEgdGllbXBvIGRlIHBvbmVyIGJ1ZW5hIGNhcmEuIiwgIioqTGEgZ29ycmEuKiogU2FiZSBwYXJhIHF1XHUwMGU5IGVzLiBFbGxhIG1pc21hIGNvc2lcdTAwZjMgc3UgY2ludGEgZW4gZWwgZm9ycm8uIE51bmNhIHNlIGhhIHBlcmRvbmFkbyBzZXIgbGEgcmF6XHUwMGYzbiwgYXVucXVlIGxhIHJhelx1MDBmM24gbm8gZnVlIGVsbGE6IGZ1ZXJvbiBsb3MgaG9tYnJlcy4iLCAiKipMYSBidWZhbmRhIHkgbGEgZ29ycmEuKiogQ2FkYSBtYVx1MDBmMWFuYSBzYWxlbiBkb3MgZGUgZXNhIGNhc2EgY29uIGFsZ28gZXNjb25kaWRvLiBNYXJpdCBzZSB0YXBhIGxhIGNhcmEgcGFyYSBwb2RlciB0cmFiYWphciwgRGlkaSB0YXBhIG1cdTAwZTFzIHF1ZSBlc28sIHkgbmluZ3VuYSBsZSBoYSBkaWNobyBhIGxhIG90cmEgcXVlIHR1dmllcm9uIGxhIG1pc21hIGlkZWEuIERlIG5vY2hlIGxhcyBkb3MgY29zYXMgY3VlbGdhbiBkZWwgbWlzbW8gY2xhdm8uIiwgIioqRWwgc29jaW8geSBsYXMgdmVsYXMuKiogTGFzIHZlbGFzIGRlIG1lZGlhbm9jaGUsIGxhIGNhcnJldGEgcXVlIG51bmNhIGV4aXN0aVx1MDBmMyB5IGVsIHNvY2lvIHF1ZSBubyBsYSBkZWphYmEgZW4gcGF6IHNvbiBjb3NhIGRlbCBtaXNtbyBob21icmUuIExsZXZhIHNlaXMgYVx1MDBmMW9zIHJvYlx1MDBlMW5kb2xlIGEgbGEgZmlybWEuIFF1ZXJcdTAwZWRhIGEgTWFyaXQgZnVlcmEgZGUgbGEgb2ZpY2luYSB0YW50byBjb21vIHF1ZXJcdTAwZWRhIGxvIGRlbVx1MDBlMXMsIHkgc2UgZGVzaGl6byBkZSBlbGxhIGRlIGxhIG1hbmVyYSBxdWUgbmFkaWUgaWJhIGEgY3Vlc3Rpb25hci4gTWFyaXQgbG8gZW50ZW5kaVx1MDBmMyBjYW1pbm8gYSBjYXNhLiBSZWN1ZXJkYSBjYWRhIGNpZnJhLiBOYWRpZSBzZSBsYSBoYSBwcmVndW50YWRvLiIsICIqKkxhIGNhcnRhIGVuIGxhIGxhdGEgZGUgaGFyaW5hLioqIFVuIG5hdmllcm8gaGEgb2ZyZWNpZG8gcGFnYXIgZWwgYWxxdWlsZXIgZGUgbGEgZmFtaWxpYSBkdXJhbnRlIHVuIGFcdTAwZjFvLiBObyBoYSBkaWNobyBhIGNhbWJpbyBkZSBxdVx1MDBlOSwgeSBlbGxhIGxvIGVudGVuZGlcdTAwZjMgcGVyZmVjdGFtZW50ZS4gTm8gaGEgY29udGVzdGFkby4gTGFzIG5vY2hlcyBlbiBxdWUgb3llIGxhIHB1ZXJ0YSBkZWwgcGF0aW8sIHNhY2EgbGEgY2FydGEgeSBsYSB2dWVsdmUgYSBsZWVyLiBTaSBEaWRpIGxhIGVuY29udHJhcmEsIGxhIHF1ZW1hclx1MDBlZGEgeSB0cmFiYWphclx1MDBlZGEgZWwgZG9ibGUsIHkgcG9yIGVzbyBNYXJpdCBsYSBlc2NvbmRlLiIsICIqKkVsIGhvbWJyZSBkZSBsYSBlc3F1aW5hLioqIEFsZ3VpZW4gbGEgaGEgc2VndWlkbyBhIGNhc2EgZG9zIHZlY2VzIGVzdGEgc2VtYW5hLiBQdWVkZSB0cmFiYWphciBwYXJhIGVsIG5hdmllcm8sIG8gcGFyYSBlbCBzb2NpbywgcXVlIGhhIGVtcGV6YWRvIGEgcHJlZ3VudGFyc2UgY3VcdTAwZTFudG8gcmVjdWVyZGEgZWxsYS4gTG8gZGVjaWRlcyB0XHUwMGZhLiIsICIqKkxvIHF1ZSBxdWllcmUuKiogRGFybGUgYSBEaWRpIHVuIGFcdTAwZjFvIGVudGVybyBzaW4gdGVuZXIgcXVlIGdhbmFyIG5hZGEuIFBhcmEgZWxsYSwgdW5hIG9maWNpbmEgY29uIHN1IG5vbWJyZSBlbiBsYSBwdWVydGEgeSBsYSBcdTAwZmFuaWNhIGxsYXZlLiIsICIqKkxvIHF1ZSBsbyBjYW1iaWFyXHUwMGVkYSB0b2RvLioqIFRyZXMgdGVzdGlnb3MgaG9ucmFkb3MgeSB1bmEgaG9yYSBjb24gbG9zIGxpYnJvcyBkZSBsYSBmaXJtYS4gTGEgcmVjb21wZW5zYSBwb3IgcmVjdXBlcmFyIHNlaXMgYVx1MDBmMW9zIGRlIGRpbmVybyByb2JhZG8gbWFudGVuZHJcdTAwZWRhIGxhIGNhc2EgbXVjaG8gdGllbXBvLiBOZWNlc2l0YSBnZW50ZSBxdWUgc2UgcGFyZSBhIHN1IGxhZG8gbWllbnRyYXMgZWxsYSBoYWNlIGxhIGN1ZW50YSwgbm8gZ2VudGUgcXVlIGxhIGhhZ2EgcG9yIGVsbGEuIiwgIioqRW4gbGEgbWVzYS4qKiBMbyBxdWUgbGUgcGFzYSBhIE1hcml0IGVzIHVuYSBpbmp1c3RpY2lhLCBubyB1biBjb3F1ZXRlbywgeSBudW5jYSBlcyBjdWxwYSBzdXlhLiBNdVx1MDBlOXN0cmFsbyBwb3IgbG8gcXVlIGN1ZXN0YTogdW4gcHVlc3RvLCB1biBjYW1pbm8gbVx1MDBlMXMgbGFyZ28gYSBjYXNhLCB1bmEgbW9uZWRhIG1lbm9zIGVuIGVsIGZyYXNjby4gRFx1MDBlOWphbGEgcmVzb2x2ZXIgbGEgbWl0YWQgZGUgY2FkYSBwcm9ibGVtYSBlbiBlbCBxdWUgZXN0XHUwMGU5LiJdfQ=="
+   }
+  ]
+ },
+ "house-of-four-chairs": {
+  "title": "La casa de las cuatro sillas",
+  "aliases": [],
+  "subtitle": "Dos cuartos, cinco personas y un frasco en la repisa",
+  "summary": "Una casa angosta cerca del Puerto Bajo de Ventoro, donde vive Adda con sus hijos: Marit, Didi, Tob y Emmet. Hay muy poco en ella, y todo está en su sitio. Este es un día cualquiera en esa casa, desde el primer pan hasta la última lámpara.",
+  "facts": [
+   [
+    "Viven aquí",
+    "Adda, Marit, Didi, Tob y Emmet"
+   ],
+   [
+    "Dónde",
+    "Una calle lateral cerca del Puerto Bajo, en Ventoro"
+   ],
+   [
+    "La casa",
+    "Dos cuartos, una escalera y un patio compartido con un barril de lluvia"
+   ],
+   [
+    "Cumpleaños de Adda",
+    "30 de Rhor, bajo el Yunque"
+   ],
+   [
+    "Cumpleaños de Tob",
+    "5 de Ezra, bajo la Vela; tiene diez años"
+   ],
+   [
+    "Cumpleaños de Emmet",
+    "18 de Halvenir, bajo la Hoz; tiene seis años"
+   ],
+   [
+    "El dinero",
+    "En el frasco, cuando hay"
+   ]
+  ],
+  "epigraph": {
+   "quote": "No somos pobres. Estamos entre un pan y otro.",
+   "by": "Emmet, de seis años, al casero"
+  },
+  "sections": [
+   {
+    "title": "La quinta silla",
+    "paragraphs": [
+     "Antes eran cinco sillas. Si le preguntas a Emmet qué pasó con la otra, te dirá que fue una semana muy fría.",
+     "En la casa nadie lo cuenta como algo triste. De esa silla se habla con respeto, como de un pariente que estuvo ahí cuando hizo falta."
+    ]
+   },
+   {
+    "title": "El primer pan",
+    "paragraphs": [
+     "El día empieza antes que la ventana. Didi se levanta primero y trae el agua. Marit enciende la estufa con tres palitos exactos. Adda revisa los cuellos desde su silla, uno por uno, girando a cada hijo por el hombro hacia la luz, y manda a Tob a lavarse el pescuezo. Lleva cuatro años mandando a Tob a lavarse el pescuezo todas las mañanas.",
+     "Marit corta el pan con un hilo de coser, porque el cuchillo desperdicia migas. Es regla de la casa que quien corta el pan escoge de último. Ella siempre se ofrece a cortar.",
+     "Después los dos mayores se preparan para la calle. Didi se cala la gorra. Marit se envuelve una bufanda gris hasta los ojos, se echa la escoba al hombro y se para frente a su madre para que la revise. Adda mira a uno, mira al otro, y le endereza a cada cual algo que ya estaba derecho."
+    ]
+   },
+   {
+    "title": "Mientras están fuera",
+    "paragraphs": [
+     "Adda tiene mañanas buenas y mañanas malas. En las buenas zurce, y tararea las canciones de lavar que van con el restregado, aunque no haya nada que restregar. En las malas les dice a los niños que hoy tiene ganas de escuchar, y Tob le lee a todo pulmón lo único impreso que hay en la casa: un horario viejo del puerto. A estas alturas ya hace las voces.",
+     "Tob queda a cargo. Se lo toma en serio. Sube el carbón, mantiene a Emmet fuera del barril y al mediodía va hasta la esquina a ver qué barcos hay, para poder dar el informe. Emmet está a cargo del gato. No tienen gato. Hay un gato que es de la vecina, y Emmet ya le explicó la situación.",
+     "El almuerzo es sopa. Es la misma de ayer con una cosa nueva, y adivinar la cosa nueva es un juego. Una vez fue una piedra. La había puesto Emmet, para ayudar."
+    ]
+   },
+   {
+    "title": "Lo que trae la calle",
+    "paragraphs": [
+     "Vuelven a horas distintas, y cada cual tiene su manera de entrar. Didi llega hablando. Lo que haya pasado ese día ya es una historia graciosa al pie de la escalera, y del abrigo sale medio almuerzo como si lo hubiera encontrado ahí por sorpresa.",
+     "Marit llega callada. Deja la escoba detrás de la puerta, se quita la bufanda y se queda un momento con la cara descubierta, en el único lugar donde nadie tiene nada que decir de ella. Entonces Emmet le avisa que tiene hollín en la nariz. Casi siempre tiene. Se lo pone ella.",
+     "Las monedas se dejan en la mesa y nadie dice cuántas son. Tob escribe los barcos en una pizarra, Marit le pone una suma debajo, y durante un rato solo se oye la tiza."
+    ]
+   },
+   {
+    "title": "La noche",
+    "paragraphs": [
+     "Se cena por turnos, porque hay cuatro sillas, y Didi se queda de pie. Después viene la pregunta. Cada uno tiene que contar una cosa que vio ese día y que nadie más en la mesa haya visto. La inventó Adda cuando ya no pudo salir. Nunca les ha dicho que fue por eso, y ellos nunca se lo han preguntado.",
+     "Didi le trae calles enteras. Marit le trae cosas pequeñas: el piso de un teatro donde quedaron las marcas de tiza de un baile, un capitán que se quita las botas y las lleva en la mano para no ensuciar un escalón que ella acaba de barrer. Tob trae barcos. Emmet trae al gato.",
+     "Los niños suben primero. Después Adda. La lámpara se queda encendida para quien esté cosiendo, y siempre es la última de la calle."
+    ]
+   },
+   {
+    "title": "Las reglas de la casa",
+    "paragraphs": [
+     "Nunca se han escrito. Emmet las recita de memoria."
+    ],
+    "list": [
+     "Quien corta el pan escoge de último.",
+     "Nadie dice en voz alta cuántas monedas hay.",
+     "La taza buena es para las visitas. Ha habido dos.",
+     "Si llegas llorando, estabas cortando cebolla. No tenemos cebolla. Eso no se comenta.",
+     "Se puede estar enojado hasta que se apague la lámpara.",
+     "La gorra y la bufanda van en el mismo clavo."
+    ]
+   },
+   {
+    "title": "Cinco cumpleaños",
+    "paragraphs": [
+     "No hay dinero para regalos, así que un cumpleaños es un día entero de ir primero: en el pan, en la pregunta y en la mejor silla. Adda entrega la suya y no quiere oír ni una palabra."
+    ],
+    "list": [
+     "**Adda,** 30 de Rhor, de signo Yunque, con la luna menguando. Te dirá que está descansando. Lleva todo este tiempo descansando con una aguja en la mano.",
+     "**Marit,** 22 de Idel, bajo la Bodega Llena, cerca de la luna llena. Sabe cuánto cuesta todo. Es lo primero que quisiera no saber.",
+     "**Didi,** 1 de Eo, bajo el Fogón, la primera noche del año. En el Día del Desembarco todo Ventoro enciende hogueras. A los tres años, Emmet llegó a la conclusión de que las hogueras eran para Didi. Nadie lo ha corregido.",
+     "**Tob,** 5 de Ezra, bajo la Vela. Tiene un solo bolso. Está empacado.",
+     "**Emmet,** 18 de Halvenir, bajo la Hoz, en plena luna llena. Una vez rodó por toda la escalera y cayó encima de un pan. El pan no era de ellos. Les dejaron quedárselo.",
+     "Entre los signos de nacimiento, Marit y Didi se sientan a cada lado de la mesa, la Bodega y el Fogón: una sabe lo que queda, y el otro signo lo regala. Adda dice que eso se lo habría podido contar ella a las estrellas."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«Yo cobro el alquiler en esa calle. En esa casa un niño chiquito me ofrece silla y me pregunta por las rodillas. Siempre voy decidido a ser firme.» (el cobrador de un casero del Puerto Bajo)",
+     "«Algunas noches cantan ahí arriba. Los cinco. Empieza ella, desde la silla. La calle entera abre las ventanas y hace como que es por el aire.» (una vecina)",
+     "«Les dejé una canasta en el escalón el Día del Desembarco. Por la mañana estaba otra vez en el mío, lavada, con una camisa de mi marido ya zurcida adentro. Nunca les dije de qué casa venía.» (una pescadera)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlRvZG9zIGVzdFx1MDBlMW4gZGVzcGllcnRvcy4qKiBEZSBub2NoZSBEaWRpIGJhamEgYWwgcGF0aW8gcGFyYSBxdWUgTWFyaXQgbm8gbGEgdmVhLiBNYXJpdCBsYSBveWUgeSBubyBkaWNlIG5hZGEsIHBhcmEgcXVlIERpZGkgbm8gbG8gc2VwYS4gQWRkYSBveWUgcXVlIE1hcml0IHNlIHNpZW50YSBlbiBsYSBjYW1hLCB5IHJlc3BpcmEgZGVzcGFjaW8gcGFyYSBxdWUgTWFyaXQgbGEgY3JlYSBkb3JtaWRhLiBUb2Igb3llIGEgbGFzIHRyZXMsIHkgc2UgcXVlZGEgY29uIGxhIG1hbm8gZGUgRW1tZXQgZW50cmUgbGEgc3V5YSBwYXJhIHF1ZSBFbW1ldCBubyBzZSBkZXNwaWVydGUgeSBwcmVndW50ZS4gQ2FkYSB1bm8gY3JlZSBxdWUgZXMgZWwgXHUwMGZhbmljbyBxdWUgZ3VhcmRhIGVsIHNlY3JldG8uIEVsIFx1MDBmYW5pY28gcXVlIGR1ZXJtZSBlcyBFbW1ldC4iLCAiKipMbyBxdWUgc2FiZSBBZGRhLioqIFRvZG8uIEN1XHUwMGUxbnRvIGdhbmEgZGUgdmVyZGFkIGVsIGd1XHUwMGVkYSBkZSBsYSBnb3JyYSwgcG9yIHF1XHUwMGU5IE1hcml0IGNhbWJpXHUwMGYzIGRlIGNhbWlubyB5IGN1XHUwMGUxbnRvIGN1ZXN0YW4gbG9zIHJlbWVkaW9zLiBObyBoYSBkaWNobyBuYWRhIHBvcnF1ZSBoYSB2aXN0byBsbyBxdWUgbGVzIGN1ZXN0YSBlc2NvbmRcdTAwZTlyc2VsbywgeSBwaWVuc2EgcXVlIGRlamFyIHF1ZSBsbyBsb2dyZW4gZXMgbG8gXHUwMGZhbHRpbW8gcXVlIHRvZGF2XHUwMGVkYSBwdWVkZSBkYXJsZXMuIiwgIioqRWwgYm9sc28gZGUgVG9iLioqIFBpZW5zYSBlbnJvbGFyc2UgY29tbyBncnVtZXRlIGVuIEV6cmEsIGxhIHByaW1lcmEgbWFcdTAwZjFhbmEgZGUgbWFyIHRyYW5xdWlsbywgcGFyYSBxdWUgaGF5YSB1bmEgYm9jYSBtZW5vcyB5IHVuIHN1ZWxkbyBtXHUwMGUxcy4gTm8gc2UgbG8gaGEgZGljaG8gYSBuYWRpZSBtXHUwMGUxcyBxdWUgYSBFbW1ldCwgcXVlIHByb21ldGlcdTAwZjMgbm8gY29udGFybG8geSBlc3RcdTAwZTEgYnVzY2FuZG8gYSBxdWlcdTAwZTluIGNvbnRcdTAwZTFyc2Vsby4iLCAiKipFbCBjdW1wbGVhXHUwMGYxb3MgZGUgRGlkaSAob3BjaW9uYWwpLioqIExhIHBhcnRlcmEgYW5vdFx1MDBmMyBlbCAxIGRlIEVvLiBBZGRhIHJlY3VlcmRhIHF1ZSBsYXMgY2FtcGFuYXMgZGVsIEFcdTAwZjFvIE51ZXZvIHRvZGF2XHUwMGVkYSBubyBoYWJcdTAwZWRhbiBzb25hZG8uIFNpIHF1aWVyZXMgcXVlIHNlYSBhc1x1MDBlZCwgRGlkaSBuYWNpXHUwMGYzIGVuIGxhIFx1MDBmYWx0aW1hIGhvcmEgZGVsIFx1MDBmYWx0aW1vIERcdTAwZWRhIFF1aWV0bywgYmFqbyBsYSBQdWVydGEgQWJpZXJ0YSwgeSBsYXMgaGFkYXMgcHVlZGVuIHRlbmVyIGFsZ28gcXVlIGRlY2lyIGN1YW5kbyBjdW1wbGEgZGllY2lvY2hvLiBTaSBubyBxdWllcmVzLCBlcyBzb2xvIHVuYSBtYWRyZSByZWNvcmRhbmRvIHVuYSBub2NoZSBsYXJnYS4iLCAiKipMbyBxdWUgYXl1ZGFyXHUwMGVkYS4qKiBVbiBzYWNvIGRlIG9ybyBlbiBlbCBlc2NhbFx1MDBmM24sIG5vOiB2b2x2ZXJcdTAwZWRhIGxhdmFkbyB5IGRvYmxhZG8uIFBcdTAwZWRkZWxlcyBhbGdvLiBMbGV2YSByb3BhIHBhcmEgenVyY2lyLCBsbGV2YSB1bm9zIGxpYnJvcyBkZSBjdWVudGFzLCBjb250cmF0YSBhIFRvYiBwYXJhIGNvbnRhciBiYXJjb3MgZGVzZGUgZWwgbXVlbGxlLiBBY2VwdGFuIGNhc2kgY3VhbHF1aWVyIGNvc2EgcXVlIGxlcyBwZXJtaXRhIGRhciBhbGdvIGEgY2FtYmlvLiIsICIqKkVsIHBhZHJlLioqIEVuIGxhIGNhc2EgbmFkaWUgbG8gbWVuY2lvbmEsIHkgZXN0YSBlbnRyYWRhIHRhbXBvY28uIERlY2lkZSBxdWlcdTAwZTluIGVyYSBhbnRlcyBkZSBxdWUgdW4ganVnYWRvciBsZSBwcmVndW50ZSBhIEVtbWV0LCBwb3JxdWUgRW1tZXQgdmEgYSBjb250ZXN0YXIuIl19"
+   }
+  ]
+ },
+ "birth-signs": {
+  "title": "Los signos de nacimiento",
+  "aliases": [
+   "signo de nacimiento",
+   "signos de nacimiento"
+  ],
+  "subtitle": "Lo que tu mes dice de ti, lo hayas preguntado o no",
+  "summary": "Diez meses, diez signos y un pedazo de cielo en el que no hay nada. En las islas se lee el carácter de una persona en el mes en que nació: los serviciales son de Eo, los apasionados de Liora, los tercos de Rhor. Nadie cree en eso, y todo el mundo se sabe el suyo.",
+  "facts": [
+   [
+    "Signos",
+    "Diez, uno por mes, y la Puerta Abierta para los Días Quietos"
+   ],
+   [
+    "Se leen en",
+    "El mes de nacimiento, y la forma de Valtaire esa noche"
+   ],
+   [
+    "Se imprimen en",
+    "La última página del Almanaque Cunaestrella, en letra pequeña"
+   ],
+   [
+    "El signo más común",
+    "El Fogón, por razones que las parteras no comentan"
+   ],
+   [
+    "Se preguntan en",
+    "Las bodas, los enrolamientos y cualquier taberna después de la segunda copa"
+   ]
+  ],
+  "epigraph": {
+   "quote": "Yo no creo en los signos. Los de la Balanza somos escépticos por naturaleza.",
+   "by": "Un magistrado de Ventoro"
+  },
+  "sections": [
+   {
+    "title": "Nadie cree en ellos",
+    "paragraphs": [
+     "Si le preguntas a cualquiera en las islas por los signos de nacimiento, se va a reír. Pregúntale entonces cuál es el suyo, y fíjate en cuánto tarda en contestar.",
+     "La Carta le dio cada mes a un dios y a la parte de la vida que ese dios guarda. Era cuestión de tiempo que las madres empezaran a buscar el mes en el niño. Los marineros hicieron el resto. Tomaron diez figuras que siempre habían estado en el cielo, le dieron una a cada mes, y desde entonces un contramaestre puede explicar cualquier pelea a bordo sin tener que escucharla.",
+     "La Casa Cunaestrella imprime los signos en la última página de su Almanaque. Un año los quitó, porque aquello no era astronomía. Recibió más cartas por esa página que por todas las mareas que ha predicho en su historia. Al siguiente Día del Desembarco los signos estaban de vuelta, en letra más pequeña."
+    ]
+   },
+   {
+    "title": "Los diez signos",
+    "paragraphs": [
+     "Cada mes tiene su figura en el cielo, su don, y ese mismo don cuando se pasa de la raya."
+    ],
+    "table": {
+     "caption": "Los diez signos y la Puerta Abierta",
+     "headers": [
+      "Mes",
+      "Signo",
+      "Don",
+      "Cuando se pasa"
+     ],
+     "rows": [
+      [
+       "Eo",
+       "El Fogón",
+       "Servicial, compasivo",
+       "Se olvida de pedir ayuda"
+      ],
+      [
+       "Eliol",
+       "El Farol",
+       "Curioso, reflexivo",
+       "Lee el mapa mientras zarpa el barco"
+      ],
+      [
+       "Ezra",
+       "La Vela",
+       "Valiente, inquieto",
+       "Se va primero y piensa en alta mar"
+      ],
+      [
+       "Liora",
+       "Las Manos Unidas",
+       "Apasionado, generoso",
+       "Todo es el amor de su vida"
+      ],
+      [
+       "Rhor",
+       "El Yunque",
+       "Firme, trabajador",
+       "Se rompe antes que doblarse"
+      ],
+      [
+       "Idel",
+       "La Bodega Llena",
+       "Astuto, rápido, encantador",
+       "Lleva la cuenta de todo"
+      ],
+      [
+       "Veriden",
+       "La Balanza",
+       "Honesto, justo",
+       "Tiene razón en mal momento"
+      ],
+      [
+       "Halvenir",
+       "La Hoz",
+       "Afortunado, dadivoso",
+       "Le deja el trabajo a la suerte"
+      ],
+      [
+       "Memnara",
+       "La Campana",
+       "Leal, profundo, perceptivo",
+       "No olvida un desaire"
+      ],
+      [
+       "Okram",
+       "El Ancla",
+       "Sereno, paciente",
+       "No se mueve ni cuando se inunda"
+      ],
+      [
+       "Los Días Quietos",
+       "La Puerta Abierta",
+       "Ve lo que otros no ven",
+       "Nunca está del todo en el cuarto"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Cómo reconocerlos",
+    "paragraphs": [
+     "Cualquier tabernero te dirá que un signo se nota en las cosas pequeñas."
+    ],
+    "list": [
+     "**El Fogón (Eo).** Se da cuenta de quién no ha comido. Le da de comer, niega haberse molestado y se enferma en secreto. En el amor: te arregla el techo, y tardas un año en entender lo que te estaba diciendo.",
+     "**El Farol (Eliol).** Contesta una pregunta con otra mejor. Tiene tres libros sin terminar y está por comprar el cuarto. En el amor: aprende todo sobre ti, y después se le olvida tu cumpleaños.",
+     "**La Vela (Ezra).** Primera en entrar por la puerta y primera en salir por la ventana. No puede ver un horizonte sin tomárselo como algo personal. En el amor: siempre dice que se va. Fíjate en si hace la maleta.",
+     "**Las Manos Unidas (Liora).** Ríen más fuerte que nadie, lloran en las bodas y también se pelean en ellas. Nunca han sentido nada a medias. En el amor: sí. De inmediato. Otra vez.",
+     "**El Yunque (Rhor).** Dice que lo hará, y queda hecho. Dice que está bien, y no lo está. En el amor: tarda en calentarse, y no hay quien lo enfríe.",
+     "**La Bodega Llena (Idel).** Sabe cuánto costó, cuánto vale y por cuánto lo habrías dado. Tiene más gracia de la que parece cuando nadie le debe nada. En el amor: deja de llevar la cuenta. No hace falta más señal.",
+     "**La Balanza (Veriden).** Te dice la verdad, y luego dónde sentarte mientras la asimilas. Ha perdido amigos por un verbo. En el amor: sin juegos. Una vez escribió lo que quería y lo leyó en voz alta.",
+     "**La Hoz (Halvenir).** Se cae al puerto y sale con un pescado en la mano. Lo comparte. En el amor: generosa, impuntual, y perdonada más veces de las que le conviene.",
+     "**La Campana (Memnara).** Recuerda lo que llevabas puesto. Recuerda lo que dijiste. En el amor: no pregunta dos veces, y nunca ama dos veces igual.",
+     "**El Ancla (Okram).** Vuelves después de diez años y te ha guardado la silla. En el amor: no persigue a nadie. Deja la lámpara encendida."
+    ]
+   },
+   {
+    "title": "Valtaire esa noche",
+    "paragraphs": [
+     "Cada mes dura una vuelta entera de Valtaire, así que la forma de la luna afina la lectura. Quien se sabe la suya la va a mencionar."
+    ],
+    "list": [
+     "**Con la luna creciendo** (del 1 al 12). El signo sale pronto y a gritos. A los tres años ya se notaba.",
+     "**Cerca de la llena** (del 13 al 24). El signo en su forma más pura, tanto el don como el defecto. Las abuelas asienten al oírlo.",
+     "**Con la luna menguando** (del 25 al 36). El signo se va hacia adentro. Te dirá que no se le parece en nada, y su familia mirará al techo."
+    ]
+   },
+   {
+    "title": "Al otro lado de la mesa",
+    "paragraphs": [
+     "Los diez signos se dibujan en círculo, y cada uno queda sentado frente a otro. De esos dos se dice que están a cada lado de la mesa. Discuten por todo, y ninguno se levanta.",
+     "La gente se casa con quien tiene enfrente más a menudo de lo que permitiría el azar. Las tripulaciones los ponen en guardias distintas. En una familia suelen ser los dos que sostienen el techo, uno en cada punta."
+    ],
+    "list": [
+     "**El Fogón y la Bodega Llena.** Uno lo regala, el otro sabe cuánto queda.",
+     "**El Farol y la Balanza.** Uno quiere saber qué pasó, la otra quiere saber quién fue.",
+     "**La Vela y la Hoz.** Una confía en el viento, la otra confía en que será bueno.",
+     "**Las Manos Unidas y la Campana.** Unas aman en voz alta, la otra recuerda cada palabra.",
+     "**El Yunque y el Ancla.** Tuvieron un desacuerdo en el 160 EC. Los dos siguen ahí sentados."
+    ]
+   },
+   {
+    "title": "La Puerta Abierta",
+    "paragraphs": [
+     "En los cinco Días Quietos, el cielo sobre los puertos tiene un hueco, una mancha oscura del ancho de una mano donde nadie ha registrado jamás una estrella. El Almanaque deja ese espacio en blanco. Los marineros lo llaman la Puerta Abierta, y ninguno te va a decir de qué lado estamos nosotros.",
+     "Los niños que nacen entonces no son de ningún mes y no tienen signo. Casi todas las madres dicen Eo, y las parteras anotan Eo. Por eso hay tantos Fogones en las islas, y por eso algunos no se sienten muy Fogón."
+    ]
+   },
+   {
+    "title": "Los cumpleaños",
+    "paragraphs": [
+     "En las islas un cumpleaños es algo pequeño, que se celebra en casa y a la manera de su mes."
+    ],
+    "list": [
+     "**De Eo a Eliol:** otra persona hace tus tareas. En Eliol, además, puedes hacer una pregunta, y tienen que contestártela.",
+     "**De Ezra a Liora:** la familia te acompaña hasta el agua. En Liora te llevan de las manos, y no sirve de nada resistirse.",
+     "**De Rhor a Veriden:** te dan algo hecho, algo comprado o algo cierto. Es de buena educación no preguntar cuál salió más barato.",
+     "**De Halvenir a Memnara:** comes primero. En Memnara ponen a tu lado un plato para alguien que no puede venir.",
+     "**Okram:** nadie tiene permiso para despertarte."
+    ]
+   },
+   {
+    "title": "Cómo usarlos en la mesa",
+    "paragraphs": [
+     "Un signo es una manera rápida de darle a un personaje un corazón y un defecto. Nada de esto es destino, y un buen personaje discute con su signo."
+    ],
+    "list": [
+     "**Elige o tira.** Tira 1d10 para el mes y escoge un día del 1 al 36. El tercio del mes en que caiga te da la luna.",
+     "**Un don y un defecto.** Escribe los dos como costumbres, no como adjetivos: no «compasivo», sino «regala los guantes».",
+     "**Una regla opcional.** Cuando el defecto de un personaje lo meta en un problema de verdad, el Máster puede darle Inspiración Heroica, una vez por sesión.",
+     "**Mira al otro lado de la mesa.** Si dos personajes tienen signos enfrentados, decidan qué vienen discutiendo desde antes de que empezara la campaña."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«Mi marido es Ancla. Le dije que la casa se estaba quemando. Preguntó qué parte.» (una panadera del Común)",
+     "«El capitán solo contrata Hoces. Hemos naufragado cuatro veces. Nunca se ha lastimado nadie.» (un marinero del Puerto Bajo)",
+     "«El invierno pasado hubo una estrella en la Puerta Abierta. Una sola noche, muy baja. Los Cunaestrella dicen que era una lámpara. ¿Una lámpara encima de qué?» (un sereno)"
+    ]
    }
   ]
  }
