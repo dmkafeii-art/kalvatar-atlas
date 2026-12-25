@@ -9,6 +9,7 @@ import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { receivers, forMe, share, handsOver } from './gifts.mjs';
+import { rentIntent, rentFigures, rentTotal, rentName, rentMeant } from './rent.mjs';
 import { storyTrip, pendingTrip, leavesTrip, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { atTheTill, thingIn } from './till.mjs';
@@ -2968,12 +2969,48 @@ export function createEngine({ world, scenarios = [] }) {
     if(!trip.place&&trip.role&&npcsHere(state).some(n=>[n.role?.en,n.role?.es,n.name.en].some(x=>x&&sameRole(x,trip.role))))return null;
     // Districts and Atlas places keep their own ways and distances.
     if([...world.entries.values()].some(e=>[e.title?.en,e.title?.es].some(x=>x&&folded(x).length>4&&(folded(x)===f||folded(x)===bare))))return null;
+    // "Vamos a tu casa", said to Didi, is Didi's house.
+    if(trip.place&&/^(?:tus?|your) /iu.test(trip.label)){
+      const team=npcsHere(state).filter(n=>n.status==='companion'||n.id===state.history.focus),host=team.find(n=>namesIn(folded(trip.said||''),n))||team.find(n=>n.id===state.history.focus)||(team.length===1?team[0]:null);
+      if(host){const first=textOf(host.name,state.language).split(' ')[0],what=trip.label.replace(/^(?:tus?|your) /iu,'');trip={...trip,label:es?(/^(?:casas?|oficina|tienda|bodega|granja|finca|escuela)$/iu.test(what)?'la ':'el ')+what+' de '+first:first+"'s "+what};}
+    }
     const yours=trip.label.replace(/^mis? /iu,m=>/s /u.test(m)?'tus ':'tu ').replace(/^my /iu,'your '),cap=x=>x[0].toUpperCase()+x.slice(1);
     const where=es?(trip.place?('a '+yours).replace(/^a el /iu,'al '):'donde '+yours):(trip.place?'to ':'to see ')+yours;
     const mates=npcsHere(state).filter(n=>n.status==='companion').map(n=>textOf(n.name,state.language).split(' ')[0]),team=mates.length?(es?'con ':'with ')+mates.reduce((s,x,i)=>s+(i?i===mates.length-1?(es?' y ':' and '):', ':'')+x,''):'';
     const both=x=>({en:x,es:x}),name=trip.place?cap(yours.replace(/^(?:el|la|los|las|the) /iu,'')):(es?'Con ':'With ')+yours;
-    return {id:'go:story',kind:'look',minutes:LOCAL_MOVE_MINUTES,storyTrip:{...trip,name:both(name.slice(0,80))},label:both((es?'Ve ':'Go ')+where),
+    return {id:'go:story',kind:'look',minutes:LOCAL_MOVE_MINUTES,storyTrip:{place:trip.place,role:trip.role,label:trip.label,name:both(name.slice(0,80))},label:both((es?'Ve ':'Go ')+where),
       outcome:{text:both(es?'Llegas '+(team?team+' ':'')+where+'. El trayecto ya terminó.':'You arrive '+(trip.place?'at ':'to see ')+yours+(team?' '+team:'')+'. The walk is over.'),effects:[]}};
+  }
+  // Somebody else's rent or debt, paid by the player. The figures are the ones the story gave, here or in the journal;
+  // if it never gave one, whoever collects names it now and nothing is charged.
+  async function rentRequest(state,action,recallPerson){
+    if(state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state)||!['free','direction'].includes(action.type))return null;
+    const parts=splitPlayerInput(action.text||''),note=action.type==='direction'||parts.oocOnly,text=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):parts.inCharacter;
+    if(note&&requestedNpcSpeaker(text))return null;
+    const recent=state.history.recent,es=state.language==='es',turns=state.history.turns;
+    let want=rentIntent(text,{note,judge:notAnAct});
+    const look=(en,s2)=>({id:'look:rent',kind:'look',minutes:TALK_MINUTES,label:{en:'Settle the rent',es:'Arregla la renta'},outcome:{text:{en,es:s2},effects:[]}});
+    const settled=/(?:Paga: [^·]*(?:renta|deuda)|Pay: [^·]*(?:rent|debt))(?!\p{L})/u;
+    let paidAt=(state.history.outcomes||[]).filter(o=>settled.test(o.text.es)||settled.test(o.text.en)).at(-1)?.turn??-1;
+    const last=sameSpot(state,state.history.lastExchange)?state.history.lastExchange.reply:'';
+    const texts=[...(paidAt<0?state.history.replies||[]:[]),...(turns>paidAt?[last]:[])].filter(Boolean);
+    // "Le pago", said to the figure they have just named.
+    if(!want&&recent.at(-1)?.action==='look:rent'&&paysNow(text,notAnAct)&&!coinAmounts(text).length)want={bits:null,months:0,all:true,rent:false,named:true};
+    if(!want)return null;
+    let f=rentFigures(texts),bits=want.named?f.total??f.owed??f.month:rentTotal(want,f);
+    if((bits==null&&!want.named||want.nudge&&want.bits==null)&&recallPerson){
+      const rows=new Map();
+      for(const w of es?['renta','alquiler','deben','mes']:['rent','month','owe'])try{for(const x of await recallPerson(w))if(x.turn>paidAt&&turns-x.turn<=60&&typeof x.narration==='string'){rows.set(x.turn,x);if(x.actionId==='bill:pay'&&rentIntent(x.text||'',{told:true}))paidAt=Math.max(paidAt,x.turn);}}catch{ /* a journal read never blocks a turn */ }
+      const old=[...rows.values()].filter(x=>x.turn>paidAt).sort((a,b)=>a.turn-b.turn),meant=want.nudge&&want.bits==null?rentMeant(old,{judge:notAnAct}):null;
+      if(meant)want={...meant,nudge:true};
+      f=rentFigures([...old.map(x=>x.narration),...texts]);bits=rentTotal(want,f);
+    }
+    const name=rentName(want,state.language),collects=n=>[n.role?.en,n.role?.es].some(x=>x&&sameRole(x,'landlord'));
+    if(paidAt>=0&&(bits==null||turns-paidAt<=2&&want.bits!=null))return {...look('That rent is already paid. Nothing more was charged.','Esa renta ya está pagada. No se ha cobrado nada más.'),minutes:0,dealStage:'clarify'};
+    if(bits==null&&!want.named&&!want.sure)return null;
+    if(bits==null)return look('The player means to pay: '+name+'. No figure has been said yet. Whoever collects names it now in coins, for one month and in total. Nothing has been charged.','El jugador quiere pagar: '+name+'. Todavía nadie ha dicho la cifra. Quien cobra la dice ahora en monedas, por mes y en total. No se ha cobrado nada.');
+    const here=npcsHere(state).filter(n=>!n.shopKind),who=here.find(collects)||here.find(n=>n.status!=='companion'&&n.id===state.history.focus)||null;
+    return {...payBill(state,{turn:turns+1,name,kind:'service',bits,npc:who?.id||null}),rentPaid:true};
   }
   const storyBack=state=>{const site=world.siteOf(state.location.placeId,state.location.siteId),n=site?.name||site?.label||world.entry(state.location.placeId).title;return {id:'go:story:leave',kind:'look',minutes:NEAR_MINUTES,label:{en:'Go back to '+n.en,es:'Regresa a '+n.es},outcome:{text:{en:'You leave and go back to '+n.en+'.',es:'Te vas y regresas a '+n.es+'.'},effects:[]}};};
   function arrival(state,offered,id){
@@ -3252,6 +3289,11 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(!resume&&['free','direction'].includes(action.type)&&state.status==='active')await meetStranger(state,action,recallPerson);
     const claimed=!resume&&['free','direction'].includes(action.type)?claimLife(state,action):null;
+    const rentPay=!signal&&!resume&&!gift?await rentRequest(state,action,recallPerson):null;
+    if(rentPay){
+      const parts=splitPlayerInput(action.text||'');
+      if(action.type==='direction'||parts.oocOnly)action={type:'free',text:'*'+(action.type==='direction'?action.text:parts.outOfCharacter.join('. ')).replace(/[*()]/gu,' ').trim()+'*'};
+    }
     const lang = state.language;
     const publicNames=catalog.flatMap(v=>v.kind==='npc'?[v.name]:[v.keeper]);
     const allOffered = affordances(state,catalog);
@@ -3260,7 +3302,7 @@ export function createEngine({ world, scenarios = [] }) {
     const offered=action.type==='free'?allOffered.filter(a=>!isBrokerChoice(a.id)&&!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
     const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
-    const spokenDeal=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null;
+    const spokenDeal=rentPay||(!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
     const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
@@ -4358,7 +4400,7 @@ export function createEngine({ world, scenarios = [] }) {
       const d=summarizeDelta(state,next);
       updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress:d.discovered.length>0||d.relationships.length>0||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[])});
     }
-    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : ['bill:pay','lodging:rent','look:told-price'].includes(selected?.id) ? selected.id : 'free', summary: summaryLine });
+    next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : ['bill:pay','lodging:rent','look:told-price','look:rent'].includes(selected?.id) ? selected.id : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
       const old = next.history.recent.shift();
       if (old.action !== 'ooc') next.history.summary = (next.history.summary + (next.history.summary ? ' ' : '') + `[${old.turn}] ${old.summary}`).slice(-LIMITS.summary);

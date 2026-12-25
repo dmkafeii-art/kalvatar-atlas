@@ -71,7 +71,7 @@ export function storyTrip(text, { note = false, replies = [] } = {}) {
   const src = String(text || ''); if (!src.trim() || src.length > 500) return null;
   const plain = quoteless(src), said = plain.trim() ? read(plain, TRIP) : null;
   const label = said || read(src.replace(/[«»“”"]/gu, ' '), TRIP);
-  if (label) return about(label);
+  if (label) return { ...about(label), said: src };
   const go = agreesToGo(src), onward = re("(?:quiero |queremos |ya )?(?:llegar|lleguemos|continuemos|continuar|salta(?:r|emos)? (?:el|al) (?:traslado|camino|trayecto)|llegamos ya|vamos ya|vamonos ya|sigamos|get there|keep going|skip the (?:trip|walk)|let's go)").test(fold(src));
   if ((go === 'go' || onward && src.length < 120 || note && /llev|traslad|llega|arriv|take/u.test(fold(src)) && src.length < 160) && !NOT.test(fold(src).replace(/^(?:si|no)(?![\p{L}])/u, ''))) return pendingTrip(replies, { agreed: true });
   return null;
