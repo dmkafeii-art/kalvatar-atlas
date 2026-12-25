@@ -42,7 +42,15 @@ try{
  await rpc('Runtime.enable');await rpc('Page.enable');await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await rpc('Page.navigate',{url:base+'/'});
  await waitVisible('library');check(await ev("document.querySelector('#notice').textContent.includes('Mock')||document.querySelector('#notice').textContent.includes('simulado')"),'mock only');
  if(await ev("document.documentElement.lang==='es'"))await click('#lang');
- await click('#adminOpen');await waitVisible('admin');await click('#dmLab summary');await click('[data-lab-scenario=privacy]');await click('[data-lab-run=mock]');
+ await click('#adminOpen');await waitVisible('admin');
+ // Limits off and on from the panel, no release: no percentage anywhere while they are off.
+ await ev("window.confirm=()=>true");
+ await until(()=>ev("!!document.querySelector('#budgetMode')"),'budget switch');check(await ev("document.querySelector('#budgetMode').textContent==='Remove all limits' && !!document.querySelector('#adminSummary progress')"),'limited mode keeps its bar');
+ await click('#budgetMode');await until(()=>ev("document.querySelector('#budgetMode').textContent==='Turn limits on'"),'unlimited mode');
+ check(await ev("document.querySelector('#adminSummary strong').textContent==='Unlimited' && !document.querySelector('#admin progress') && !document.querySelector('#budgetMeter progress') && document.querySelector('#budgetMeter').textContent.includes('Unlimited') && !/NaN|undefined|null/.test(document.querySelector('#adminSummary').textContent+document.querySelector('#adminPlayers').textContent)"),'unlimited shows amounts and no percentage');
+ for(const width of [390,1280]){await rpc('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:800,deviceScaleFactor:1,mobile:width===390});check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'budget panel fits '+width);if(process.env.SHOT_DIR){const {writeFileSync}=await import('node:fs');await ev("document.querySelectorAll('.usage-details').forEach(d=>d.open=true);scrollTo(0,0)");writeFileSync(process.env.SHOT_DIR+'/admin-'+width+'.png',Buffer.from((await rpc('Page.captureScreenshot',{format:'png'})).data,'base64'))}}
+ await click('#budgetMode');await until(()=>ev("document.querySelector('#budgetMode').textContent==='Remove all limits'"),'limits back on');
+ await click('#dmLab summary');await click('[data-lab-scenario=privacy]');await click('[data-lab-run=mock]');
  await until(()=>ev("!!document.querySelector('#labBody .lab-narration')"),'offline lab result');
  check(await ev("document.querySelector('#labBody').textContent.includes('Intimacy') && document.querySelector('#labBody').textContent.includes('not an AI response')"),'lab fixture and mock clearly labelled');
  check(await ev("!!document.querySelector('#reportReview #reportBody select')"),'owner sees the report list');
@@ -268,9 +276,12 @@ try{
  // server. No paid calls, and the same retry id survives a save reload.
  await ev("(()=>{const real=window.fetch.bind(window);window.testRecoveryRequests=[];window.fetch=(url,init)=>{if(typeof url==='string'&&url.endsWith('/turns')&&init?.method==='POST'){window.testRecoveryRequests.push(JSON.parse(init.body));const n=window.testRecoveryRequests.length;if(n<=2)return Promise.resolve(new Response(JSON.stringify(n===1?{error:'narrator_provider_credit',notCommitted:true}:{error:'narrator_rate_limited',notCommitted:true,retryAfter:4}),{status:503}));window.fetch=real;}return real(url,init);};return true})()");
  await click('#directorSend');await until(()=>ev("!document.querySelector('#pending').hidden && !document.querySelector('#editPendingTurn').hidden"),'provider credit recovery');
- check(await ev("document.querySelector('#error').textContent.includes('billing credit') && document.querySelector('#directorText').value.includes('natural complication')"),'credit explanation and pending private note visible');
+ check(await ev("document.querySelector('#error').textContent.includes('Your turn was not spent') && document.querySelector('#error').textContent.includes('no change') && Object.keys(localStorage).some(k=>k.startsWith('kalvatar-solo-draft-v1:')) && document.querySelector('#directorText').value.includes('natural complication')"),'credit explanation and pending private note visible');
  await click('#editPendingTurn');await waitIdle();
  check(await ev("document.querySelector('#directorPanel').open && document.querySelector('#directorText').value.includes('natural complication') && !document.querySelector('#directorSend').disabled"),'edit uncommitted action unlocks composer without losing text');
+ // The phone may drop the page before the balance is back: leaving and reopening the save brings the words back.
+ await ev("document.querySelector('#directorText').value='';true");await click('#home');await waitVisible('library');await click('#saveList .primary');await waitVisible('game');await waitIdle();
+ check(await ev("document.querySelector('#directorText').value.includes('natural complication')"),'the refused message waits with its save');
  await click('#directorSend');await until(()=>ev("!document.querySelector('#pending').hidden && document.querySelector('#retryTurn').disabled"),'throttle cooldown');
  check(await ev("document.querySelector('#retryTurn').textContent.includes('Retry in') && document.querySelector('#error').nextElementSibling.id==='pending' && document.documentElement.scrollWidth<=innerWidth+1"),'mobile recovery next to error, countdown respected');
  await click('#reloadTurn');await until(()=>ev("!document.querySelector('#pending').hidden && !document.querySelector('#reloadTurn').disabled"),'reconcile uncommitted save');
@@ -278,7 +289,7 @@ try{
  await until(()=>ev("!document.querySelector('#retryTurn').disabled"),'retry ready');
  await click('#retryTurn');await waitIdle();
  check(await ev("window.testRecoveryRequests.length===3 && window.testRecoveryRequests[1].turnId===window.testRecoveryRequests[2].turnId && JSON.stringify(window.testRecoveryRequests[1])===JSON.stringify(window.testRecoveryRequests[2])"),'same idempotent action sent after cooldown and reload');
- check(await ev("!document.querySelector('#directorPanel').open && document.querySelector('#story').textContent.includes('Footsteps pause nearby') && document.querySelector('#directorText').value===''"),'director advances scene and collapses after commit');
+ check(await ev("!Object.keys(localStorage).some(k=>k.startsWith('kalvatar-solo-draft-v1:')) && !document.querySelector('#directorPanel').open && document.querySelector('#story').textContent.includes('Footsteps pause nearby') && document.querySelector('#directorText').value===''"),'director advances scene and collapses after commit');
  // The phone loses the answer after the server saved the turn: it appears by itself, played once.
  await ev("(()=>{const real=window.fetch.bind(window);window.testLost=[];window.fetch=async(url,init)=>{if(typeof url==='string'&&url.endsWith('/turns')&&init?.method==='POST'){window.testLost.push(JSON.parse(init.body));if(window.testLost.length===1){await real(url,init);throw new TypeError('Failed to fetch')}}return real(url,init)};window.testUnlose=()=>{window.fetch=real};document.querySelector('#freeText').value='I smile and nod';return true})()");
  await ev("document.querySelector('#freeForm').requestSubmit();true");await until(()=>ev("document.querySelector('#pendingMessage').textContent.includes('appear here by itself') && document.querySelector('#retryTurn').disabled"),'lost answer is being checked');

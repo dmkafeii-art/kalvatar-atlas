@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 24 Dec — Flare: unlimited DM budget (`flare/solo-unlimited`)
+
+- Owner request. Production runs in a real unlimited mode: the $60 month, the $3 day and the personal limits no longer apply. Top-ups at OpenAI need no change here.
+- Limits can be turned on and off, and the global amount set, from the administration panel without a release (`solo_settings`, no migration). The panel shows usage by day, month, all time, player and model, and why turns failed.
+- OpenAI's current codes are read: empty balance, a spend limit set in OpenAI, key or permissions, and temporary throttling are told apart. None spends the turn or retries by itself, and the player's words wait in their browser.
+- Kept: turns per minute, one turn at a time, duplicate protection, two attempts per phase, token caps, sign-in, `ai_enabled`.
+- Client v87, CSS v44. No model, prompt, continuity or canon change; saves untouched. `server-unlimited-check.mjs`.
+
 ## 24 Dec — Flare: people under age (`flare/solo-didi`)
 
 - Didi has an Atlas entry now and is a minor. `isYoung()` in `romance.mjs` is the single check: Kafeii's own under-age characters are locked by name (`ALWAYS_YOUNG`), and no note, birthday or passing of time in a save unlocks them. An old bond with somebody locked is ignored.

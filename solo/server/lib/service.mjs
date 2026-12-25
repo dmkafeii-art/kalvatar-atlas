@@ -23,7 +23,8 @@ import { objectiveCommand } from './objectives.mjs';
 import { epochAt } from './calendar.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
 import { validateState, migrateState, newSecret, rebaseProfileHealth } from './state.mjs';
-import { isOwner, normalizeEmail, OWNER_LIMITS } from './budget.mjs';
+import { isOwner, normalizeEmail, OWNER_LIMITS, BUDGET_MODES, MODE_KEY, GLOBAL_KEY } from './budget.mjs';
+import { PROVIDER_REFUSALS } from './narrator/provider.mjs';
 import { editPersonalPlace, activePersonalPlace } from './personal-places.mjs';
 import { editContact } from './contacts.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
@@ -132,7 +133,8 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const rows = (await stmt(`SELECT i.email, i.invited_at, i.revoked_at, u.id AS userId,
       d.value AS daily, m.value AS monthly,
       COALESCE(bd.spent,0) AS spentTodayMicro, COALESCE(bd.held,0) AS heldTodayMicro,
-      COALESCE(bm.spent,0) AS spentMonthMicro, COALESCE(bm.held,0) AS heldMonthMicro
+      COALESCE(bm.spent,0) AS spentMonthMicro, COALESCE(bm.held,0) AS heldMonthMicro,
+      COALESCE((SELECT SUM(b.spent) FROM solo_budget b WHERE b.scope>='user:'||u.id||':' AND b.scope<'user:'||u.id||';' AND length(b.scope)=length('user:'||u.id||':')+7),0) AS spentTotalMicro
       FROM solo_invites i LEFT JOIN users u ON lower(u.email)=i.email
       LEFT JOIN solo_settings d ON d.key='budget.daily:'||i.email
       LEFT JOIN solo_settings m ON m.key='budget.monthly:'||i.email
@@ -144,14 +146,34 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       return {...row,owner,registered:!!userId,dailyMicro:daily==null?(owner?OWNER_LIMITS.dailyMicro:limits.userDailyMicro):Number(daily),monthlyMicro:monthly==null?(owner?OWNER_LIMITS.monthlyMicro:limits.userMonthlyMicro):Number(monthly)};
     });
     const global = await stmt('SELECT held, spent FROM solo_budget WHERE scope=?','global:'+month).first();
+    const monthStart=Math.floor(Date.parse(month+'-01T00:00:00Z')/1000), rule=await budget.policy();
     const games = (await stmt(`SELECT x.save_id AS saveId, u.email, SUM(x.cost_micro) AS costMicro, COUNT(*) AS calls,
       COUNT(DISTINCT x.turn_id) AS turns FROM solo_usage x JOIN users u ON u.id=x.user_id
-      WHERE x.created_at>=? GROUP BY x.save_id,u.email ORDER BY costMicro DESC LIMIT 100`,
-      Math.floor(Date.parse(month+'-01T00:00:00Z')/1000)).all()).results || [];
-    return json(200,{players,games,month,global:{capMicro:limits.globalMonthlyMicro,spentMicro:global?.spent||0,heldMicro:global?.held||0},defaults:{dailyMicro:limits.userDailyMicro,monthlyMicro:limits.userMonthlyMicro},ownerDefaults:OWNER_LIMITS});
+      WHERE x.created_at>=? AND x.purpose!='refused' GROUP BY x.save_id,u.email ORDER BY costMicro DESC LIMIT 100`,
+      monthStart).all()).results || [];
+    // The ledger by month and by model. It is written the same way with or without limits.
+    const months = (await stmt("SELECT substr(scope,8) AS month, spent AS spentMicro FROM solo_budget WHERE scope>='global:' AND scope<'global;' ORDER BY scope DESC LIMIT 60").all()).results || [];
+    const today = await stmt("SELECT COALESCE(SUM(spent),0) AS spent FROM solo_budget WHERE scope>='user:' AND scope<'user;' AND substr(scope,-11)=?",':'+day).first();
+    const models = (await stmt(`SELECT provider, model, SUM(attempts) AS calls, SUM(cost_micro) AS costMicro, SUM(input_tokens) AS inputTokens, SUM(cached_input_tokens) AS cachedInputTokens, SUM(output_tokens) AS outputTokens,
+      SUM(CASE WHEN created_at>=? THEN attempts ELSE 0 END) AS monthCalls, SUM(CASE WHEN created_at>=? THEN cost_micro ELSE 0 END) AS monthCostMicro
+      FROM solo_usage WHERE purpose!='refused' GROUP BY provider, model ORDER BY monthCostMicro DESC, costMicro DESC LIMIT 30`,monthStart,monthStart).all()).results || [];
+    const failures = (await stmt(`SELECT outcome AS code, COUNT(DISTINCT turn_id) AS count, MAX(created_at) AS lastAt FROM solo_usage
+      WHERE created_at>=? AND (outcome LIKE 'narrator_%' OR outcome IN ('error','commit_error')) GROUP BY outcome ORDER BY lastAt DESC LIMIT 12`,monthStart).all()).results || [];
+    return json(200,{players,games,models,months,failures,month,global:{mode:rule.unlimited?'unlimited':'limited',capMicro:rule.globalMonthlyMicro,spentMicro:global?.spent||0,heldMicro:global?.held||0,spentTodayMicro:today?.spent||0,spentTotalMicro:months.reduce((sum,m)=>sum+m.spentMicro,0)},defaults:{dailyMicro:limits.userDailyMicro,monthlyMicro:limits.userMonthlyMicro},ownerDefaults:OWNER_LIMITS});
   }
   async function adminChange(request) {
     const body=await readBody(request),email=normalizeEmail(body?.email);
+    const put='INSERT INTO solo_settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value';
+    if(body?.action==='budget_mode'){
+      if(!BUDGET_MODES.includes(body.mode))return error(422,'invalid_budget');
+      await stmt(put,MODE_KEY,body.mode).run();
+      return adminOverview();
+    }
+    if(body?.action==='global_budget'){
+      if(!Number.isSafeInteger(body.monthlyMicro)||body.monthlyMicro<0||body.monthlyMicro>10_000_000_000)return error(422,'invalid_budget');
+      await stmt(put,GLOBAL_KEY,String(body.monthlyMicro)).run();
+      return adminOverview();
+    }
     if(!email)return error(422,'invalid_email');
     if(body.action==='invite'){
       await stmt('INSERT INTO solo_invites (email,invited_at) VALUES (?,?) ON CONFLICT(email) DO UPDATE SET revoked_at=NULL',email,iso()).run();
@@ -165,8 +187,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         await db.batch([stmt('DELETE FROM solo_settings WHERE key=?',daily),stmt('DELETE FROM solo_settings WHERE key=?',monthly)]);
       }else{
         if(![body.dailyMicro,body.monthlyMicro].every(v=>Number.isSafeInteger(v)&&v>=0&&v<=100_000_000)||body.dailyMicro>body.monthlyMicro)return error(422,'invalid_budget');
-        const sql='INSERT INTO solo_settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value';
-        await db.batch([stmt(sql,daily,String(body.dailyMicro)),stmt(sql,monthly,String(body.monthlyMicro))]);
+        await db.batch([stmt(put,daily,String(body.dailyMicro)),stmt(put,monthly,String(body.monthlyMicro))]);
       }
     }else return error(422,'invalid_admin_action');
     return adminOverview();
@@ -202,10 +223,11 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     }
     // Unknown paid telemetry is pessimistically charged at the reserved ceiling;
     // a crash leaves the ordinary hold to expire. No extra allowance or game turn.
-    if(selected.live&&!usages.length)usages.push({provider:'unknown',model:selected.model,attempts:1,costMicro:selected.maxMicro,estimated:true,latencyMs:Math.max(0,now()-started)});
+    const refused=PROVIDER_REFUSALS.includes(outcome)||outcome==='narrator_rate_limited';
+    if(selected.live&&!usages.length)usages.push(refused?{provider:'openai',model:selected.model,costMicro:0,latencyMs:Math.max(0,now()-started)}:{provider:'unknown',model:selected.model,attempts:1,costMicro:selected.maxMicro,estimated:true,latencyMs:Math.max(0,now()-started)});
     const costMicro=usages.reduce((sum,u)=>sum+(u.costMicro||0),0);
     if(reservation?.ok)await budget.settle(reservation.id,costMicro);
-    await budget.recordUsage(usages.map(u=>({...u,purpose:'lab_narrate',userId:user.userId,saveId,turnId,outcome})));
+    await budget.recordUsage(usages.map(u=>({...u,purpose:refused&&!u.costMicro?'refused':'lab_narrate',userId:user.userId,saveId,turnId,outcome})));
     return json(200,{scenario:body.scenario,language:body.language,style:body.style,model:selected.model,mode:selected.live?'live':'mock',...result,costMicro,estimated:usages.some(u=>u.estimated),latencyMs:Math.max(0,now()-started),quotas:await budget.status(user.userId)});
   }
 
@@ -718,7 +740,10 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       result = await engine.playTurn({ catalog:localCatalog, state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx), recallPerson:name=>confirmedTurns(id,save.state,{name}) });
     } catch (e) {
       await release();
+      // A refusal at the provider's door has no usage of its own. Leave a zero-cost mark for the owner's panel.
+      if(narrator.live&&!usages.length&&e?.code?.startsWith?.('narrator_'))usages.push({purpose:'refused',provider:'provider',model:narrator.model,costMicro:0});
       await finish(e.code || 'error');
+      if(PROVIDER_REFUSALS.includes(e?.code))console.error('solo provider refusal',e.code);
       if (e instanceof TurnError) return error(e.status, e.code);
       if (e?.code?.startsWith?.('narrator_')) {
         // The lease has been released and usage settled; this request did not

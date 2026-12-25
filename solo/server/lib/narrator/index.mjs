@@ -1,6 +1,6 @@
 // Chooses the narrator for a request. The mock is the default and the only narrator until Kafeii authorizes
 // paid calls. A live narrator needs ALL of: SOLO_AI_MODE=live, a provider format, a model, a key stored as a
-// Worker secret, owner-confirmed prices, and a global monthly budget above zero. The database kill switch
+// Worker secret, owner-confirmed prices, and a budget: the unlimited mode or a global monthly amount above zero. The database kill switch
 // (solo_settings.ai_enabled) and the budget reservation are checked again on every turn.
 import { createMockNarrator } from './mock.mjs';
 import { createProviderNarrator, ATTEMPTS_PER_CALL, isReasoningPilot } from './provider.mjs';
@@ -25,7 +25,7 @@ export function narratorConfig(env = {}) {
   if (!env.SOLO_AI_KEY) missing.push('SOLO_AI_KEY (Worker secret)');
   if (!validRates(pricing)) missing.push('SOLO_PRICE_INPUT_PER_MTOK and SOLO_PRICE_OUTPUT_PER_MTOK');
   if(isReasoningPilot(env.SOLO_AI_FORMAT,env.SOLO_AI_MODEL)&&!(pricing.cacheWriteInputPerMTok>=pricing.inputPerMTok))missing.push('SOLO_PRICE_CACHE_WRITE_PER_MTOK');
-  if (!(num(env.SOLO_GLOBAL_MONTHLY_MICROUSD) > 0)) missing.push('SOLO_GLOBAL_MONTHLY_MICROUSD');
+  if (env.SOLO_BUDGET_MODE !== 'unlimited' && !(num(env.SOLO_GLOBAL_MONTHLY_MICROUSD) > 0)) missing.push('SOLO_GLOBAL_MONTHLY_MICROUSD');
   // A phase-specific model is optional for legacy deployments, but an incomplete hybrid config
   // never silently uses the other model or the wrong rates.
   const splitConfigured=Object.keys(env).some(k=>k==='SOLO_INTERPRET_MODEL'||k.startsWith('SOLO_INTERPRET_PRICE_'));

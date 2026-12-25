@@ -443,3 +443,7 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 .signal-row small{flex:1 1 180px;font:12px/1.4 Arial,sans-serif;color:var(--muted)}
 
 .story-gap{display:none}
+/* Usage without limits: amounts only. */
+.spend-line{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}.spend-line p{margin:0!important;display:grid;gap:.1rem;font:12px/1.4 Arial,sans-serif;color:var(--muted)}.spend-line strong{color:var(--paper);font-size:15px;font-variant-numeric:tabular-nums}
+.budget-switch{margin:.9rem 0;padding-top:.8rem;border-top:1px solid #53625c66}.budget-switch button{margin-top:.7rem}.budget-switch form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-top:.7rem}.budget-switch label{flex:1 1 10rem;font:13px/1.5 Arial,sans-serif}.budget-switch input{width:100%;min-width:0}
+.usage-panel{padding-top:.9rem;border-top:1px solid #53625c66}.usage-details{margin-top:.8rem;font:13px/1.5 Arial,sans-serif}.usage-details summary{min-height:28px}.usage-row{padding:.55rem 0;border-top:1px solid #53625c44;overflow-wrap:anywhere}.usage-row p{margin:.2rem 0 0!important}

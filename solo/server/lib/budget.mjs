@@ -5,12 +5,19 @@
 // - No daily turn ceiling: monetary budgets remain authoritative even across long sessions.
 // - Money: before any paid call the Worker reserves the worst-case cost of the turn against three ceilings at once
 //   (global per month, user per day, user per month) and only if the kill switch solo_settings.ai_enabled is '1'.
+//   In the 'unlimited' mode no ceiling is applied at all; the reservation is still written, so the ledger, the
+//   settlement and the kill switch work the same. The owner switches modes from the panel (solo_settings
+//   'budget.mode'), without a release; SOLO_BUDGET_MODE is only the starting value.
 //   After the call the reservation settles at the measured cost. Holds that are never settled (a crashed request)
 //   expire after HOLD_TTL and are charged in full, so a crash can only overstate spending, never hide it.
 // All amounts are integers of micro-dollars (1 USD = 1,000,000).
 export const HOLD_TTL = 10 * 60;
 
+export const BUDGET_MODES = Object.freeze(['unlimited', 'limited']);
+export const MODE_KEY = 'budget.mode', GLOBAL_KEY = 'budget.global_monthly';
+
 export const DEFAULT_LIMITS = Object.freeze({
+  budgetMode: 'limited',
   globalMonthlyMicro: 0,          // no paid traffic until the owner sets a budget
   userDailyMicro: 500_000,        // USD 0.50 per player per day
   userMonthlyMicro: 3_000_000,    // USD 3 per player per month
@@ -22,6 +29,7 @@ const intEnv = (v, d) => (v == null || v === '' || !Number.isFinite(Number(v)) ?
 
 export function limitsFrom(env = {}) {
   return {
+    budgetMode: BUDGET_MODES.includes(env.SOLO_BUDGET_MODE) ? env.SOLO_BUDGET_MODE : DEFAULT_LIMITS.budgetMode,
     globalMonthlyMicro: intEnv(env.SOLO_GLOBAL_MONTHLY_MICROUSD, DEFAULT_LIMITS.globalMonthlyMicro),
     userDailyMicro: intEnv(env.SOLO_USER_DAILY_MICROUSD, DEFAULT_LIMITS.userDailyMicro),
     userMonthlyMicro: intEnv(env.SOLO_USER_MONTHLY_MICROUSD, DEFAULT_LIMITS.userMonthlyMicro),
@@ -40,6 +48,14 @@ export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now
   const day = () => new Date(now()).toISOString().slice(0, 10);
   const month = () => new Date(now()).toISOString().slice(0, 7);
   const scopes = userId => ({ global: `global:${month()}`, userDay: `user:${userId}:${day()}`, userMonth: `user:${userId}:${month()}` });
+
+  // The owner's switches, read inside the same transaction as the reservation.
+  const modeSql = `COALESCE((SELECT value FROM solo_settings WHERE key = '${MODE_KEY}' AND value IN ('unlimited', 'limited')), ?)`;
+  const globalCeiling = `COALESCE((SELECT CAST(value AS INTEGER) FROM solo_settings WHERE key = '${GLOBAL_KEY}'), ?)`;
+  async function policy() {
+    const row = await stmt(`SELECT ${modeSql} AS mode, ${globalCeiling} AS globalMonthlyMicro`, limits.budgetMode, limits.globalMonthlyMicro).first();
+    return { unlimited: row.mode === 'unlimited', globalMonthlyMicro: row.globalMonthlyMicro };
+  }
 
   // Read budget overrides inside the reservation SQL transaction, not from the browser.
   const personalCeiling = period => `COALESCE(
@@ -80,9 +96,10 @@ export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now
       stmt(`INSERT INTO solo_reservations (id, user_id, save_id, turn_id, scopes, amount, actual, status, created_at)
             SELECT ?, ?, ?, ?, ?, ?, NULL, 'held', ?
             WHERE (SELECT value FROM solo_settings WHERE key = 'ai_enabled') = '1'
-              AND ${headroom}? AND ${headroom}${personalCeiling('daily')} AND ${headroom}${personalCeiling('monthly')}`,
+              AND (${modeSql} = 'unlimited'
+                OR (${headroom}${globalCeiling} AND ${headroom}${personalCeiling('daily')} AND ${headroom}${personalCeiling('monthly')}))`,
       id, userId, saveId, turnId, JSON.stringify([s.global, s.userDay, s.userMonth]), amountMicro, t,
-      s.global, amountMicro, limits.globalMonthlyMicro, s.userDay, amountMicro, ...ceilingArgs(userId,'daily'), s.userMonth, amountMicro, ...ceilingArgs(userId,'monthly')),
+      limits.budgetMode, s.global, amountMicro, limits.globalMonthlyMicro, s.userDay, amountMicro, ...ceilingArgs(userId,'daily'), s.userMonth, amountMicro, ...ceilingArgs(userId,'monthly')),
       stmt(`UPDATE solo_budget SET held = held + ? WHERE scope IN (?, ?, ?)
             AND EXISTS (SELECT 1 FROM solo_reservations WHERE id = ? AND status = 'held')`, amountMicro, s.global, s.userDay, s.userMonth, id),
     ]);
@@ -90,7 +107,7 @@ export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now
     const enabled = (await stmt("SELECT value FROM solo_settings WHERE key = 'ai_enabled'").first())?.value === '1';
     if (!enabled) return { ok: false, code: 'ai_disabled' };
     const g = await stmt('SELECT held + spent AS used FROM solo_budget WHERE scope = ?', s.global).first();
-    if ((g?.used || 0) + amountMicro > limits.globalMonthlyMicro) return { ok: false, code: 'global_budget_exhausted' };
+    if ((g?.used || 0) + amountMicro > (await policy()).globalMonthlyMicro) return { ok: false, code: 'global_budget_exhausted' };
     const caps = await personalLimits(userId);
     const daily = await stmt('SELECT held + spent AS used FROM solo_budget WHERE scope = ?', s.userDay).first();
     return { ok: false, code: 'user_budget_exhausted', period: (daily?.used || 0) + amountMicro > caps.dailyMicro ? 'daily' : 'monthly' };
@@ -124,15 +141,16 @@ export function createBudget({ db, limits, ownerEmail = '', now = () => Date.now
     const s = scopes(userId);
     const rows = (await stmt('SELECT scope, held, spent FROM solo_budget WHERE scope IN (?, ?, ?)', s.global, s.userDay, s.userMonth).all()).results || [];
     const get = k => rows.find(r => r.scope === s[k]) || { held: 0, spent: 0 };
-    const caps = await personalLimits(userId);
+    const rule = await policy(), caps = rule.unlimited ? { dailyMicro: null, monthlyMicro: null } : await personalLimits(userId);
     return {
+      unlimited: rule.unlimited,
       heldTodayMicro: get('userDay').held, heldMonthMicro: get('userMonth').held,
-      globalRemainingMicro: Math.max(0, limits.globalMonthlyMicro - get('global').held - get('global').spent),
+      globalRemainingMicro: rule.unlimited ? null : Math.max(0, rule.globalMonthlyMicro - get('global').held - get('global').spent),
       dayResetsAt: new Date(Date.parse(day()+'T00:00:00Z')+86400000).toISOString(),
       spentTodayMicro: get('userDay').spent, dailyMicro: caps.dailyMicro,
       spentMonthMicro: get('userMonth').spent, monthlyMicro: caps.monthlyMicro,
     };
   }
 
-  return { admitTurn, reserve, settle, recordUsage, status, expireHolds, limits };
+  return { admitTurn, reserve, settle, recordUsage, status, policy, expireHolds, limits };
 }

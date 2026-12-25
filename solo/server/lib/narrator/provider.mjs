@@ -83,9 +83,12 @@ export function clearlyWrongLanguage(proposal,language){
  });
 }
 export const ATTEMPTS_PER_CALL = 2; // one bounded repair OR transport retry per model phase
-// A provider's billing balance is independent of Kalvatar's local budget. Only
-// allowlisted machine-readable codes cross this boundary, never raw error text.
-const BILLING_CODES=new Set(['insufficient_quota','billing_hard_limit_reached','billing_not_active','credit_balance_too_low','insufficient_credits','credits_exhausted','payment_required']);
+// Why a provider refused a request before doing any work. Only allowlisted machine-readable codes cross this
+// boundary, never raw error text. OpenAI answers 429 for all three of throttling, an empty prepaid balance and a
+// spend limit set in its own dashboard; error.type 'insufficient_quota' alone does not tell the last two apart, so
+// the specific code is read first. https://developers.openai.com/api/docs/guides/error-codes (24 Dec 2026)
+const SPEND_LIMIT_CODES=new Set(['organization_spend_limit_exceeded','project_spend_limit_exceeded','api_key_spend_limit_exceeded','organization_usage_limit_exceeded','billing_hard_limit_reached']);
+const CREDIT_CODES=new Set(['credit_balance_exhausted','insufficient_quota','billing_not_active','credit_balance_too_low','insufficient_credits','credits_exhausted','payment_required','billing_error']);
 function retryDelay(res){
   const header=res.headers.get('retry-after');
   if(header==null||!header.trim())return null;
@@ -93,13 +96,18 @@ function retryDelay(res){
   return Number.isFinite(secs)?Math.max(1,Math.ceil(secs)):null;
 }
 async function providerRejection(res){
-  if(res.status!==429&&res.status!==402)return null;
+  if(res.status<400||res.status>=500)return null;
   const body=await res.json().catch(()=>null);
   const codes=[body?.error?.code,body?.error?.type,body?.code,body?.type];
-  if(res.status===402||codes.some(c=>BILLING_CODES.has(c)))return {code:'narrator_provider_credit'};
+  if(codes.some(c=>SPEND_LIMIT_CODES.has(c)))return {code:'narrator_provider_limit'};
+  if(res.status===402||codes.some(c=>CREDIT_CODES.has(c)))return {code:'narrator_provider_credit'};
+  if(res.status===401||res.status===403)return {code:'narrator_provider_access'};
+  if(res.status!==429)return null;
   const retryAfter=retryDelay(res);
   return {code:'narrator_rate_limited',retryAfter:retryAfter??10,shortRetry:retryAfter==null?2:retryAfter<=2?retryAfter:null};
 }
+// The request was refused at the door: no inference, no cost, and repeating it by itself cannot help.
+export const PROVIDER_REFUSALS=Object.freeze(['narrator_provider_credit','narrator_provider_limit','narrator_provider_access']);
 
 // The flagship must have space for reasoning AND visible JSON. The same policy is used by the
 // provider and reservation; never expand one without the other. Low effort is deliberate for live play.
