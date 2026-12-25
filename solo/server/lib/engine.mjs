@@ -11,11 +11,11 @@ import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { receivers, forMe, share, handsOver } from './gifts.mjs';
 import { isHouse, kinTold } from './household.mjs';
 import { rentIntent, rentFigures, rentTotal, rentName, rentMeant } from './rent.mjs';
-import { storyTrip, pendingTrip, leavesTrip, sameRole } from './trips.mjs';
+import { storyTrip, pendingTrip, leavesTrip, comesAlong, onlyUs, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
-import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
+import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, sameVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
@@ -1357,6 +1357,9 @@ export function createEngine({ world, scenarios = [] }) {
     }
     return state.npcs[candidate.id];
   }
+  // Somebody of a companion's family, met at their house, may come along if asked. They are not guests of the player's room.
+  const ofTheHouse = (state,n) => Boolean(n?.met&&!n.unnamed&&!n.shopKind&&!n.service&&isImprovised(state,n)&&((state.history.storyPlace?.folk||[]).includes(n.id)||/'s (?:mother|father|(?:little )?(?:sister|brother)|grandmother|grandfather|aunt|uncle)$/u.test(n.role?.en||'')));
+  const mayJoin = (state,n) => personalCompanion(state,n)||ofTheHouse(state,n);
   const personalCompanion = (state,n) => n?.met&&n.saveLocal&&(state.personalContacts||[]).some(c=>c.id===n.id&&c.stage==='met');
   const partyPresence = state => state.party.companions.map(id=>({
     id,name:state.npcs[id].name,present:npcsHere(state).some(n=>n.id===id),...(isOff(state.npcs[id])?{away:'went home for now; still hired, returns later. Not in this scene.'}:{}),
@@ -1937,7 +1940,7 @@ export function createEngine({ world, scenarios = [] }) {
   // A separated NPC can be invited again if physically reachable; no remote recruitment.
   function companionInvitation(state,n,add) {
     if(!n.met||n.status!=='present')return;
-    const def=scenarioOf(state)?.npcIndex.get(n.id),personal=personalCompanion(state,n);
+    const def=scenarioOf(state)?.npcIndex.get(n.id),personal=mayJoin(state,n);
     if(!def?.recruitable&&!personal)return;
     const full=state.party.companions.length>=LIMITS.companions;
     const need=def?.recruitable?(def.recruitTrust??DRAFT.recruitTrust):null;
@@ -3047,6 +3050,26 @@ export function createEngine({ world, scenarios = [] }) {
     return ids;
   }
   const storyBack=state=>{const site=world.siteOf(state.location.placeId,state.location.siteId),n=site?.name||site?.label||world.entry(state.location.placeId).title;return {id:'go:story:leave',kind:'look',minutes:NEAR_MINUTES,label:{en:'Go back to '+n.en,es:'Regresa a '+n.es},outcome:{text:{en:'You leave and go back to '+n.en+'.',es:'Te vas y regresas a '+n.es+'.'},effects:[]}};};
+  // Already outside, and she was the one they were waiting for.
+  function storyJoin(state,text){
+    if(storyHere(state)||privateScene(state)||publicKeeper(state)||/[?¿]/u.test(text))return null;
+    const near=Object.values(state.npcs).filter(n=>ofTheHouse(state,n)&&n.status==='present'&&(state.history.sceneApart||[]).includes(n.id)&&n.placeId===state.location.placeId&&(n.siteId??null)===(state.location.siteId??null));
+    const n=near.length?comesAlong(text,near)[0]:null;if(!n)return null;
+    const joins=state.party.companions.length<LIMITS.companions;
+    return {id:'go:story:join',kind:'look',minutes:NEAR_MINUTES,along:[n.id],label:{en:'Meet '+n.name.en,es:'Reúnete con '+n.name.es},outcome:{text:{en:n.name.en+' comes out to join you, and you are together.',es:n.name.es+' sale a reunirse contigo, y ya están juntos.'},
+      effects:joins?[{type:'recruit',npc:n.id},{type:'npc_memory',npc:n.id,text:'Went out with the player.'}]:[]}};
+  }
+  // Out of the house in the player's own words, with whoever they said, and without the one who lives there when it is "only us".
+  function storyOut(state,text){
+    const out=storyBack(state),p=storyHere(state),here=npcsHere(state),family=here.filter(n=>(p.folk||[]).includes(n.id)&&n.status==='present'&&!n.unnamed),room=LIMITS.companions-state.party.companions.length;
+    const host=here.find(n=>n.id===p.host&&n.status==='companion'),stays=host&&onlyUs(text)&&!namesIn(folded(text),host)?host:null;
+    const along=comesAlong(text,family),join=along.filter(n=>ofTheHouse(state,n)).slice(0,Math.max(0,room)),list=(l,and)=>l.length>1?l.slice(0,-1).join(', ')+and+l.at(-1):l[0];
+    const site=world.siteOf(state.location.placeId,state.location.siteId),at=site?.name||site?.label||world.entry(state.location.placeId).title;
+    if(along.length||stays)out.outcome={text:{en:'You go out and are outside now, in '+at.en+'.'+(along.length?' '+list(along.map(n=>n.name.en),' and ')+(along.length>1?' come':' comes')+' out to join you, and you are together.':'')+(stays?' '+stays.name.en+' stays at home.':''),
+      es:'Sales y ahora estás afuera, en '+at.es+'.'+(along.length?' '+list(along.map(n=>n.name.es),' y ')+(along.length>1?' salen':' sale')+' a reunirse contigo, y ya están juntos.':'')+(stays?' '+stays.name.es+' se queda en casa.':'')},
+      effects:join.flatMap(n=>[{type:'recruit',npc:n.id},{type:'npc_memory',npc:n.id,text:'Went out with the player.'}])};
+    return {...out,along:along.map(n=>n.id),stays:stays?.id||null};
+  }
   function arrival(state,offered,id){
     const a=id&&offered.find(x=>x.id===id&&x.available);if(!a||a.kind!=='move')return null;
     const site=world.siteOf(state.location.placeId,a.id.slice(5)),label=site?.name||site?.label;
@@ -3280,6 +3303,10 @@ export function createEngine({ world, scenarios = [] }) {
       const trip=note&&!requestedNpcSpeaker(note)?storyTrip(note,{note:true,replies:lately(state)}):null;
       if(storyAct(state,trip)&&!exitOffer(state,affordances(state,catalog),note))action={type:'free',text:'*'+(state.language==='es'?'vamos donde ':"let's go to ")+trip.label+'*'};
     }
+    if(!signal&&!resume&&!boundId&&storyHere(state)&&['free','direction'].includes(action.type)){
+      const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
+      if(note&&note.length<=480&&!requestedNpcSpeaker(note)&&leavesTrip(note))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
+    }
     // "(we leave the inn for a walk)": a private note that plainly leaves is the act itself. Telling the player to
     // look for a button left them locked in.
     if(!signal&&!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
@@ -3373,7 +3400,7 @@ export function createEngine({ world, scenarios = [] }) {
     const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
     const known=ctx.conversation.visit?state.npcs[ctx.conversation.visit.id]:null;
     const storyGo=!resume&&!claimed&&!directPersonalPlace(inputParts.inCharacter,state,offered)&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!directAppraisal&&!directDirector&&action.type==='free'&&!inputParts.outOfCharacter.length&&(!known||isImprovised(state,known))
-      ?storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyBack(state):null):null;
+      ?storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)):null;
     const agreement=spokenAct&&!storyGo&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
     const payment=spokenAct&&!gift&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
     const mealRequest=!resume&&!spokenDeal&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
@@ -3434,9 +3461,11 @@ export function createEngine({ world, scenarios = [] }) {
         const goingUp=activeRoom(state)&&!activeRoom(state).inside&&(goesUp(ctx.input.inCharacter)||goesOnward(ctx.input.inCharacter)&&speaksOfRoom((state.history.lastExchange?.player||'')+' '+(state.history.lastExchange?.reply||'').split(/[.!\n]/u).filter(x=>/\?/u.test(x)).join(' ')));
         const directRoom=roomRent?'lodging:rent':roomReturn||goingUp?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
         const mentionOnly=activeRoom(state)&&/^(?:(?:i (?:already )?(?:have|rented|have rented|booked)|i've rented)|(?:ya )?(?:tengo|alquile|he alquilado|reserve)) (?:a |my |un |una |mi )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText.replace(/^["“«]+|["”»]+$/gu,''));
-        const invitationText=roomText.replace(/¿/gu,'').replace(/\?+$/u,'').trim();
-        const companionText=invitationText.match(/^(?:(?:i|i want to|quiero|yo)\s+)?(?:ask|invite|le pido a|invito a|pido a) (.+?) (?:to (?:come with me|accompany me|travel with me|join me|join my party|be(?:come)? my companion|rejoin my party)|que (?:me acompane|venga conmigo|viaje conmigo|se una a mi grupo|sea mi companer[oa]|vuelva a acompanarme)|a (?:acompanarme|unirse a mi grupo|ser mi companer[oa]))(?: again| de nuevo| otra vez)?$/u);
-        const spokenInvite=invitationText.match(/^(?:(.+?)[,!:]\s*)?(?:please |por favor,? )?(?:(?:will you|would you like to|would you|can you|could you) )?(?:come with me|accompany me|travel with me|join me|join my party|be(?:come)? my companion|rejoin my party|let's go together|ven conmigo|acompaname|viaja conmigo|vamos juntos|vamos juntas|quieres (?:venir conmigo|acompanarme|unirte a mi grupo|ser mi companer[oa]|volver a acompanarme|volver a unirte a mi grupo)|te gustaria (?:acompanarme|unirte a mi grupo|ser mi companer[oa])|unete a mi grupo|vuelve a acompanarme)(?: again| de nuevo| otra vez)?(?:,? por favor|,? please)?$/u);
+        // "Merit, come with us to the evening walk": for somebody of the house, where to is only talk. A room is never that.
+        const askedOut=roomText.replace(/¿/gu,'').replace(/\?+$/u,'').trim(),kinAsked=npcsHere(state).some(n=>ofTheHouse(state,n)&&namesIn(askedOut,n));
+        const invitationText=kinAsked&&!speaksOfRoom(askedOut)?askedOut.replace(/(?<=(?:me|us|conmigo|nosotr[oa]s)) (?:a|al|to|for|para) [\p{L} ]{2,40}$/u,''):askedOut;
+        const companionText=invitationText.match(/^(?:(?:i|i want to|quiero|yo)\s+)?(?:ask|tell|invite|le (?:pido|digo) a|invito a|pido a) (.+?) (?:to (?:come with (?:me|us)|accompany (?:me|us)|travel with me|join (?:me|us)|join my party|be(?:come)? my companion|rejoin my party)|que (?:(?:me|nos) acompane|venga (?:conmigo|con nosotr[oa]s)|viaje conmigo|se una a mi grupo|sea mi companer[oa]|vuelva a acompanarme)|a (?:(?:que )?ven(?:ir|ga) (?:conmigo|con nosotr[oa]s)|acompanar(?:me|nos)|unirse a mi grupo|ser mi companer[oa]))(?: again| de nuevo| otra vez)?$/u);
+        const spokenInvite=invitationText.match(/^(?:(.+?)[,!:]\s*)?(?:please |por favor,? )?(?:(?:will you|would you like to|would you|can you|could you) )?(?:come with (?:me|us)|accompany (?:me|us)|travel with me|join (?:me|us)|join my party|be(?:come)? my companion|rejoin my party|let's go together|ven(?:te)? (?:conmigo|con nosotr[oa]s)|acompana(?:me|nos)|viaja conmigo|vamos juntos|vamos juntas|quieres (?:venir (?:conmigo|con nosotr[oa]s)|acompanarme|unirte a mi grupo|ser mi companer[oa]|volver a acompanarme|volver a unirte a mi grupo)|te gustaria (?:acompanarme|unirte a mi grupo|ser mi companer[oa])|unete a mi grupo|vuelve a acompanarme)(?: again| de nuevo| otra vez)?(?:,? por favor|,? please)?$/u);
         const soleGuest=privateScene(state)&&npcsHere(state).length===1?npcsHere(state)[0]:null;
         const companionName=companionText?.[1]||spokenInvite?.[1]||(spokenInvite?folded(textOf(state.npcs[ctx.conversation.focus?.id]?.name||soleGuest?.name,lang)):null);
         const companionHits=companionName?physicallyHere(state).filter(n=>[n.name.en,n.name.es,n.name.en.split(' ')[0],n.name.es.split(' ')[0]].some(n=>folded(n)===companionName)):[];
@@ -3553,7 +3582,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Personal interior transitions require the button or a conservative exact typed action.
     if(!resume&&action.type==='free'&&selected?.personalPlaceId&&record.interpretation?.source!=='local-personal-place'){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'personal place requires explicit entry, exit or invitation'});}
     // A contact invitation is a commitment; ordinary chat may not recruit by model guess.
-    if(!resume&&action.type==='free'&&selected?.kind==='recruit'&&(personalCompanion(state,state.npcs[selected.npc])||(state.history.sceneApart||[]).includes(selected.npc))&&record.interpretation?.source!=='local-companion-invite'){
+    if(!resume&&action.type==='free'&&selected?.kind==='recruit'&&(mayJoin(state,state.npcs[selected.npc])||(state.history.sceneApart||[]).includes(selected.npc))&&record.interpretation?.source!=='local-companion-invite'){
       const name=selected.npc;
       record.rejected.push({stage:'interpret',why:'personal or separated companion requires explicit invitation'});
       selected=offered.find(a=>a.available&&a.id==='talk:'+name)||null;
@@ -3825,12 +3854,14 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const sceneChanged=selected?.id==='go:story'||selected?.id==='go:story:leave'||JSON.stringify(state.location)!==JSON.stringify(next.location)||privateScene(state)!==privateScene(next)||publicKeeper(state)?.id!==publicKeeper(next)?.id;
     if(!selected?.routinePlan&&(restoring||sceneChanged)){next.history.sceneApart=[];next.history.focus=null;next.history.lastExchange=null;}
+    if(selected?.id==='go:story:join')next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>!selected.along.includes(id));
     if(!restoring&&!oocOnly){
       const old=next.history.storyPlace,trip=selected?.storyTrip,visited=trip?trip.name:storyHere(next)&&!old.folk&&!['go:story:leave'].includes(selected?.id)?old.name:null;
       const host=visited&&hostOf(state,visited[lang]),family=host?await familyTexts(state,host,spoken,recallPerson):null;
       if(old&&(trip||selected?.id==='go:story:leave'||signal==='out'||JSON.stringify(state.location)!==JSON.stringify(next.location)||publicKeeper(next)||privateScene(next))){
         delete next.history.storyPlace;
-        if(sameSpot(next,old))next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),...[old.npc,...(old.folk||[])].filter(id=>next.npcs[id]?.status==='present')])];
+        if(sameSpot(next,old))next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),...[old.npc,...(old.folk||[])].filter(id=>next.npcs[id]?.status==='present'&&!selected?.along?.includes(id))])];
+        if(selected?.stays&&next.npcs[selected.stays])sendAway(next,[next.npcs[selected.stays]]);
       }
       if(trip){
         clearPublicInterior(next);
@@ -3850,6 +3881,8 @@ export function createEngine({ world, scenarios = [] }) {
         next.history.storyPlace={turn,placeId:next.location.placeId,siteId:next.location.siteId??null,name:trip.name,npc:n?.id||null};
       }
       if(host&&storyHere(next)){
+        // Whoever stayed at home is found there.
+        if(trip&&next.npcs[host.id].offDuty?.stays){bringBack(next,[next.npcs[host.id]]);placeNpc(next,host.id,next.location.placeId,next.location.siteId);}
         const folk=fillHouse(next,host,family,turn);
         if(folk.length)next.history.storyPlace={...next.history.storyPlace,folk,host:host.id};
       }
@@ -4178,6 +4211,15 @@ export function createEngine({ world, scenarios = [] }) {
       delete nv.value.interlude;delete nv.value.aftermath;
       if(!kept&&costless)held={reason:'absent',npc:null,line:text};
     }
+    // "«…» Se alisa la falda. «…»": a line nobody was given goes on with whoever spoke before it, when the prose names no one.
+    if(!oocOnly&&!restoring&&nv.value.speech?.length){
+      const text=nv.value.narration,quotes=[...text.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],people=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
+      for(let i=1;i<quotes.length;i++){
+        const prev=nv.value.speech.find(s=>s.index===i-1);
+        if(!prev||nv.value.speech.some(s=>s.index===i)||saidBy(text.slice(quotes[i].index+quotes[i][0].length))||!sameVoice(text.slice(quotes[i-1].index+quotes[i-1][0].length,quotes[i].index),quotes[i][0],prev.npc,people))continue;
+        nv.value.speech=[...nv.value.speech,{index:i,npc:prev.npc}].sort((a,b)=>a.index-b.index);
+      }
+    }
     // A line that only inherited the label of the one before it, after the prose had turned to somebody else.
     if(!oocOnly&&!restoring&&nv.value.speech?.length>1){
       const text=nv.value.narration,quotes=[...text.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],people=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
@@ -4295,7 +4337,7 @@ export function createEngine({ world, scenarios = [] }) {
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
     const tieRequests=nv.value.proposals.filter(p=>p.type==='npc_tie');
     const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='bond'&&p.type!=='keepsake'&&p.type!=='crime'&&p.type!=='renown'&&p.type!=='fight'&&!(p.type==='time'&&spent)&&!(p.type==='harm'&&(branch?.fight||inFight(state))));
-    const invitedContact=selected?.kind==='recruit'&&personalCompanion(next,next.npcs[selected.npc]);
+    const invitedContact=selected?.kind==='recruit'&&mayJoin(next,next.npcs[selected.npc]);
     if(!restoring&&!oocOnly&&!direction&&invitedContact&&next.npcs[selected.npc].status==='present'){
       const accepted=joinRequests.length===1&&joinRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&checkEffect(next,{type:'recruit',npc:selected.npc},scenario);
       if(accepted)applyEffects(next,[{type:'recruit',npc:selected.npc},{type:'npc_memory',npc:selected.npc,text:'Agreed to accompany the player.'}],turn,scenario,notes);
@@ -4566,7 +4608,7 @@ export function createEngine({ world, scenarios = [] }) {
       // reveal an absent NPC, reset trust, or turn an ordinary room visit into a join.
       if(room?.guestId)return n.id===room.guestId&&eligibleRoomGuest(state,n)&&n.siteId===room.siteId;
       // Preserve the existing missing-person repair for met personal contacts.
-      return personalCompanion(state,n);
+      return mayJoin(state,n);
     }).map(({id,name})=>({id,name}));
   }
   function repairRoomGuest(state,npcId,repairKind=null) {

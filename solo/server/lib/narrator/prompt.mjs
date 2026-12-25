@@ -103,7 +103,7 @@ Optional proposals:
 {"type":"discover","ref":lore ref} learned public fact
 {"type":"event","text":string} small save-local event
 {"type":"room_guest","npc":id} only if explicitly invited via lodging:invite: or home:invite: and NPC agrees to talk; not intimacy.
-{"type":"companion_join","npc":id} only on selected recruit:local:contact: and willing agreement.
+{"type":"companion_join","npc":id} only on selected recruit:local: and willing agreement.
 {"type":"time","minutes":0-60}
 {"type":"harm","amount":1-2,"condition":optional} only after failed harm check
 Schema: {"narration":string,"speaker":id|null,"speech"?:[{"index":number,"npc":id}],"choices":[{"id":string,"label":string}],"proposals":[],"summary":string,"interlude"?:"privacy","aftermath"?:string}`;
