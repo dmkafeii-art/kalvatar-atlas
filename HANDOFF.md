@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: getting there (`flare/solo-go-now`)
+
+- Owner screenshots: a guide proposed the shoe shop with no way to go, "sí, vamos" did nothing, and "(quiero llegar a la zapatería YA)" was answered with "el desplazamiento todavía está pendiente". Private notes never moved anybody except out of an inn.
+- New `solo/server/lib/bound.mjs` reads where the player is heading. `setOff()` in the engine turns a private note, a note to the GM, a longer line or a plain yes to the last proposal into the same act as "vamos a la zapatería": no model call, no cost. From the rented room it steps out first and keeps the reservation.
+- A place with no door in the engine ("la herrería") is told as a scene instead of answered as a note. Refusals, questions outside notes, plans, abstract goals and lines with a purchase keep their own reading.
+- When a reply proposes a place this port has, its action is the first suggested button.
+- Swapped voices: "«…» Didi sonríe" counted a gesture that opens the next beat as the speaker of the quote before it. If the prose had just turned to somebody else, the line is theirs.
+- The clothing shop says it sells footwear, and smells of leather when shoes were asked for.
+- No migration, model, prompt or canon change. `server-bound-check.mjs`, EN/ES.
+
 ## 24 Dec — Flare: unlimited DM budget (`flare/solo-unlimited`)
 
 - Owner request. Production runs in a real unlimited mode: the $60 month, the $3 day and the personal limits no longer apply. Top-ups at OpenAI need no change here.
