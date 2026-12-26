@@ -96,7 +96,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
   const thisTimeline = `save_id=? AND ${liveTurnSql} AND COALESCE(json_extract(response,'$.journal.era'),0)=? AND ${turnSql}>? AND ${turnSql}<=?`;
   async function confirmedTurns(id, state, { after = 0, name = null, ranges = null }) {
     const only = name ? `(instr(lower(${narrationSql}),?)>0 OR instr(lower(${inputSql}),?)>0)` : `(${ranges.map(() => `${turnSql} BETWEEN ? AND ?`).join(' OR ')})`;
-    const rows = (await stmt(`SELECT ${turnSql} AS turn, json_extract(response,'$.turn.action.kind') AS kind, json_extract(response,'$.turn.action.id') AS actionId, ${inputSql} AS text, ${narrationSql} AS narration,
+    const rows = (await stmt(`SELECT ${turnSql} AS turn, json_extract(response,'$.turn.action.kind') AS kind, json_extract(response,'$.turn.action.id') AS actionId, json_extract(response,'$.turn.delta.bits') AS bits, ${inputSql} AS text, ${narrationSql} AS narration,
         COALESCE(json_extract(response,'$.journal.end.placeId'),json_extract(response,'$.turn.delta.location.placeId')) AS placeId,
         COALESCE(json_extract(response,'$.journal.end.siteId'),json_extract(response,'$.turn.delta.location.siteId')) AS siteId
       FROM solo_turns WHERE ${thisTimeline} AND ${only} ORDER BY base_version DESC LIMIT ?`, id, state.history.restores || 0, after, state.history.turns,

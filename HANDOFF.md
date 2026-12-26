@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Flare: paid for work done in the story (`flare/solo-wages`)
+
+- Owner screenshot (another player's save): the GM admitted that four Bits had been earned and that it could not pay them. Only fixed harbor jobs and quests could pay the player. When an NPC paid in the prose, the engine removed the sentence as a payment that had not happened, so the NPC kept stalling.
+- `wages.mjs`. When work or pay is spoken of, `wage_rule` lets the GM add `{"type":"wage","bits","npc"}`. The engine moves the coins if the person is here, the sum is 1–500 a day, and anything over 10 Bits had already been said in the story. Never twice for the same work.
+- The player can also collect ("Oswin, pay me my four Bits", "(no me pagó)"): `wageRequest`. The figure is always the GM's, from the story or the journal since the last pay (60 turns); from an aside, up to 100 Bits. The player's own figure never counts by itself.
+- Saves: optional `history.wages` (last 20) and `history.gained`. No migration.
+- Bank panel: the investment account now says that it is registered in person at the banking quarter, and that it moves no money until Kafeii approves the Atlas terms. There are no such terms in the Atlas yet.
+- `server-wages-check.mjs`. Not tried with the live GM.
+
 ## 26 Dec — Flare: sleep, ordinary words and long games (`flare/solo-long-play`)
 
 - Kafeii asked for a hunt for faults. About 1,700 random turns with a simulated GM found no crash, broken save, hidden charge or clock going back. The faults were in the words. A short version stays as `server-long-play-check.mjs`, with the same acts in English and Spanish.

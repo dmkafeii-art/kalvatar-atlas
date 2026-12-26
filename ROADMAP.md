@@ -1,6 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (26 Dec):** sleep and ordinary words, long random games as a test; includes #259. Branch `flare/solo-long-play`.
+- **In review — Flare (26 Dec):** pay for work done in the story; clearer investment account. Branch `flare/solo-wages`.
+- **Merged — #274 — Flare (26 Dec):** sleep and ordinary words, long random games as a test; includes #259. Branch `flare/solo-long-play`.
 - **In review, Nova, 26 Dec** Filter GM notebook entries by kind and completion in both languages on `nova/solo-notebook-filters`. Client only.
 - **Merged — #271 — Flare (26 Dec):** what stays after a private moment, and the day after. Branch `flare/solo-morning-after`.
 - **Implemented, Nova, 26 Dec** Personal initiative grounded in shared history on `nova/solo-emotional-initiative`.

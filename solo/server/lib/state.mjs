@@ -1,3 +1,4 @@
+import { validateWages } from './wages.mjs';
 import { validateNight } from './night.mjs';
 import { validateSaid } from './intimate-voice.mjs';
 import { validNotebook } from './notebook.mjs';
@@ -214,6 +215,7 @@ export function validateState(state, world) {
     if(!r||typeof r.signature!=='string'||!/^([0-9a-f]{8}):[0-9]{1,3}$/.test(r.signature)||!isInt(r.count,1,9)||(r.scope!=null&&!isText(r.scope,512))||!world.isPlace(r.placeId)||(r.siteId!=null&&!world.siteOf(r.placeId,r.siteId)))fail('request stall');
   }
   if(hist.bookmarks!=null&&(!Array.isArray(hist.bookmarks)||hist.bookmarks.length>200||new Set(hist.bookmarks).size!==hist.bookmarks.length||hist.bookmarks.some(n=>!isInt(n,1,hist.turns))))fail('journal bookmarks');
+  validateWages(state,fail);
   if(!validNotebook(hist.notebook,hist.turns))fail('notebook');
   if(hist.castOffer!=null){
     const q=hist.castOffer;

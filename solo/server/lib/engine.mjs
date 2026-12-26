@@ -26,6 +26,7 @@ import { bearing, BEARING_RULE, effortless } from './bearing.mjs';
 import { STRENGTHS, weaponKind, inFight, makeFoe, canFight, fightActions, improvised, applyFight, readAttack, strengthOf, readMove, fightRule, fightContext } from './fight.mjs';
 import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTick, stopText, readTheft, theftAction, readLaw, readsOffence, lawRule, lawContext, lawView } from './crime.mjs';
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
+import { WAGE, wageIntent, wageFigures, wageOutcome, wageRule, mayWage, saidByGm, paidToday, noteWage } from './wages.mjs';
 import { bedtime, sleepMinutes } from './bedtime.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
 import { leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
@@ -67,7 +68,7 @@ import { contactsHere, advanceContact, contactContext, contactPortrayal, restore
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
-const TRUSTED_EFFECTS = new Set(['time', 'wage', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale', 'npc_item']);
+const TRUSTED_EFFECTS = new Set(['time', 'wage', 'earned', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale', 'npc_item']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join', 'npc_tie']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
@@ -1272,7 +1273,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
     if(action.type!=='free')return false;
     const input=splitPlayerInput(action.text||'');
-    if(input.outOfCharacter.length||rentIntent(input.inCharacter,{judge:notAnAct})||storyTrip(input.inCharacter,{replies:lately(state)}))return false;
+    if(input.outOfCharacter.length||rentIntent(input.inCharacter,{judge:notAnAct})||wageIntent(input.inCharacter)||storyTrip(input.inCharacter,{replies:lately(state)}))return false;
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
     const offered=affordances(state,catalog);
     if(shopCheckoutSequence(state,offered,input.inCharacter)||shopPaymentRequest(state,offered,input.inCharacter)?.kind==='buy')return false;
@@ -2242,6 +2243,7 @@ export function createEngine({ world, scenarios = [] }) {
         const day=clockOf(state).dayOfStory,w=workLedger(state,day);
         return e.day===day && Number.isInteger(e.minutes) && e.minutes>0 && w.minutes+e.minutes<=480 && Number.isInteger(e.base) && e.base>=0 && w.base+e.base<=5 && Number.isInteger(e.bonus) && e.bonus>=0 && w.bonus+e.bonus<=2 && state.purse.bits+e.base+e.bonus<=LIMITS.bits;
       }
+      case 'earned': return Number.isInteger(e.bits) && e.bits >= 1 && e.bits <= WAGE.most && paidToday(state, clockOf(state).dayOfStory) + e.bits <= WAGE.day && state.purse.bits + e.bits <= LIMITS.bits;
       case 'winnings': return Number.isInteger(e.bits) && e.bits >= 1 && state.purse.bits + e.bits <= LIMITS.bits;
       case 'bits': return Number.isInteger(e.delta) && (e.delta < 0 ? state.purse.bits + e.delta >= 0 : false);
       case 'item_add': return Number.isInteger(e.qty) && e.qty > 0 && e.qty <= 100 && Boolean(itemName(state, e.item));
@@ -2274,6 +2276,7 @@ export function createEngine({ world, scenarios = [] }) {
         case 'time': s.time.elapsedMinutes = Math.min(LIMITS.elapsedMinutes, s.time.elapsedMinutes + e.minutes); break;
         case 'wage': { const w=workLedger(s,e.day); s.purse.bits+=e.base+e.bonus; s.workDay={day:e.day,minutes:w.minutes+e.minutes,base:w.base+e.base,bonus:w.bonus+e.bonus}; s.lastWorkDay=e.day; break; }
         case 'winnings': s.purse.bits += e.bits; break;
+        case 'earned': s.purse.bits += e.bits; break;
         case 'bits': s.purse.bits += e.delta; break;
         case 'item_add': {
           const have = s.inventory.find(i => (i.itemId || i.localId) === e.item);
@@ -3056,6 +3059,35 @@ export function createEngine({ world, scenarios = [] }) {
     const here=npcsHere(state).filter(n=>!n.shopKind),who=here.find(collects)||here.find(n=>n.status!=='companion'&&n.id===state.history.focus)||null;
     return {...payBill(state,{turn:turns+1,name,kind:'service',bits,npc:who?.id||null}),rentPaid:true};
   }
+  // The player asks for what they have earned. The figure is the GM's, said in the story or in an aside after the last
+  // coins that came in; without one, or while the work is only offered, the narrator settles it with the wage rule.
+  async function wageRequest(state,action,recallPerson){
+    if(state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state)||!['free','direction'].includes(action.type))return null;
+    const parts=splitPlayerInput(action.text||''),note=action.type==='direction'||parts.oocOnly,text=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):parts.inCharacter;
+    const want=wageIntent(text,{note});if(!want)return null;
+    let since=Math.max(state.history.wages?.at(-1)?.turn??0,state.history.gained??0);
+    const turns=state.history.turns,texts=[],came=new Set();
+    if(recallPerson){
+      const rows=new Map();
+      for(const x of state.language==='es'?['ola','marea','ancla']:['bit','tide','anchor'])try{for(const r of await recallPerson(x))if(turns-r.turn<=WAGE.back&&typeof r.narration==='string')rows.set(r.turn,r);}catch{ /* a journal read never blocks a turn */ }
+      const old=[...rows.values()].sort((a,b)=>b.turn-a.turn);
+      since=Math.max(since,...old.filter(r=>r.bits>0&&/^(?:work|wage|quest)/u.test(r.actionId||'')).map(r=>r.turn));
+      for(const r of old)if(r.turn>since&&r.bits>0)came.add(r.bits);
+      // What was said in an aside settles everyday pay only.
+      for(const r of old)if(r.turn>since)texts.push({text:r.narration,aside:r.kind==='ooc'});
+    }else if(since<turns)texts.push(...[...(state.history.replies||[])].reverse().map(x=>({text:x})));
+    if(state.history.lastExchange?.reply&&since<turns)texts.push({text:state.history.lastExchange.reply});
+    const told=wageFigures(texts.filter(x=>!x.aside).map(x=>x.text)),aside=wageFigures(texts.filter(x=>x.aside).map(x=>x.text));
+    const all=wageFigures(texts.map(x=>x.text)),earned=told.earned!=null&&all.earned===told.earned?told.earned:all.earned!=null&&all.earned<=WAGE.aside?all.earned:told.earned;
+    const bits=earned??(want.done&&told.offer!=null?told.offer:null);
+    // The same sum already came in since then: it is not owed again.
+    if(bits==null||came.has(bits)||want.amounts.length&&!want.amounts.includes(bits))return null;
+    const here=npcsHere(state),f=folded(text),who=here.find(n=>n.status!=='companion'&&namesIn(f,n))||here.find(n=>n.id===state.history.focus&&n.status!=='companion')||here.find(n=>n.id===state.history.focus)||null;
+    const day=clockOf(state).dayOfStory,effect={type:'earned',bits};
+    if(!checkEffect(state,effect,null))return null;
+    return {id:'wage:collect',kind:'pay',...(who?{npc:who.id}:{}),minutes:2,available:true,earned:{bits,npc:who?.id||null,day},label:{en:'Collect your pay · '+dealMoney(bits,'en'),es:'Cobra tu paga · '+dealMoney(bits,'es')},
+      outcome:{text:wageOutcome(who,bits,dealMoney),effects:[effect]}};
+  }
   // The house of somebody the player knows: whose it is, or null. "Tu casa" is the one of whoever they are with.
   function hostOf(state,name){
     if(!name||!isHouse(name))return null;
@@ -3413,7 +3445,8 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     const rentPay=!signal&&!resume&&!gift?await rentRequest(state,action,recallPerson):null;
-    if(rentPay){
+    const wagePay=!rentPay&&!signal&&!resume&&!gift?await wageRequest(state,action,recallPerson):null;
+    if(rentPay||wagePay){
       const parts=splitPlayerInput(action.text||'');
       if(action.type==='direction'||parts.oocOnly)action={type:'free',text:'*'+(action.type==='direction'?action.text:parts.outOfCharacter.join('. ')).replace(/[*()]/gu,' ').trim()+'*'};
     }
@@ -3432,7 +3465,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(trip){const join=l=>trip.outcome.text[l]+' '+rentPay.outcome.text[l],paid=rentPay.rentPaid&&rentPay.available;
         payThere={...trip,...(paid?{price:rentPay.price,billPaid:rentPay.billPaid,available:true,label:{en:rentPay.label.en+' · '+trip.label.en,es:rentPay.label.es+' · '+trip.label.es}}:{rentAsk:rentPay.id==='look:rent'}),outcome:{text:{en:join('en'),es:join('es')},effects:paid?rentPay.outcome.effects:[]}};}
     }
-    const spokenDeal=payThere||rentPay||(!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
+    const spokenDeal=payThere||rentPay||wagePay||(!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
     const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
@@ -4037,6 +4070,11 @@ export function createEngine({ world, scenarios = [] }) {
     const billText=action.type==='free'?[ctx.input.inCharacter,...ctx.input.outOfCharacter].join(' . '):'';
     const billTurn=!restoring&&!direction&&!goalCommand&&next.status==='active'&&action.type==='free'&&!blockedCheck&&(!selected||['talk','look','social'].includes(selected.kind)&&!selected.marketResult&&!selected.dealStage||selected.kind==='pay')&&!tableChange&&!agreement;
     if(billTurn&&!activeShop(next)&&(unlisted||mayBill(billText))&&(!privateScene(next)||npcsHere(next).some(n=>n.status!=='companion')))narrateBase.billRule=billRule(dealRates(world,next.location.placeId),lang);
+    // Work that was agreed in the story can be paid by whoever agreed to it.
+    const heardLately=[...(state.history.replies||[]).slice(-6),state.history.lastExchange?.reply||''].filter(Boolean);
+    if(billTurn&&!wagePay&&selected?.kind!=='pay'&&next.purse.bits===state.purse.bits&&(state.history.wages?.at(-1)?.turn??-9)<turn-1&&npcsHere(next).length&&mayWage(billText)){
+      const f=wageFigures([...heardLately].reverse());narrateBase.wageRule=wageRule(f.earned??f.offer);
+    }
     let tableMark=null;
     // A row of the Adventurers tables, as background. Not over anything that already has the scene.
     if(!restoring&&!direction&&!oocOnly&&!goalCommand&&!check&&!agreement&&!payment&&!tableChange&&!newOpportunity&&!pursuing&&!narrateBase.billRule&&!openBill(next)&&!openDeal(next)&&!selected?.dealStage&&!selected?.marketResult&&next.status==='active'&&!privateScene(next)&&!activeShop(next)){
@@ -4322,7 +4360,7 @@ export function createEngine({ world, scenarios = [] }) {
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
     // A bill the narrator wrote for something small. The engine decides if it stands, and if the player has paid it.
-    let billNotice=null;
+    let billNotice=null,wagePaid=selected?.earned||null;
     const billAsked=nv.value.proposals.filter(p=>p.type==='bill');
     nv.value.proposals=nv.value.proposals.filter(p=>p.type!=='bill');
     if(billAsked.length){
@@ -4338,6 +4376,15 @@ export function createEngine({ world, scenarios = [] }) {
           applyEffects(next,pay.outcome.effects,turn,scenario,notes);delete next.history.bill;billNotice=pay.outcome.text;
         }else{next.history.bill=bill;const M=l=>dealMoney(b.bits,l);billNotice={en:b.name+': '+M('en')+'. Nothing has been charged yet.',es:b.name+': '+M('es')+'. Todavía no se ha cobrado nada.'};}
       }
+    }
+    // Paid for work, by somebody here, once: a small sum as the GM says it now, a larger one only if it was said before.
+    const wageAsked=nv.value.proposals.filter(p=>p.type==='wage');
+    nv.value.proposals=nv.value.proposals.filter(p=>p.type!=='wage');
+    if(wageAsked.length){
+      const p=wageAsked[0],n=npcsHere(next).find(x=>x.id===p.npc),effect={type:'earned',bits:p.bits};
+      const why=!narrateBase.wageRule||wageAsked.length>1?'wage not asked for':!n||n.status==='companion'&&n.service?'wage from somebody who is not here':next.purse.bits!==state.purse.bits?'coins already moved in this turn':!checkEffect(next,effect,scenario)?'wage outside its limits':p.bits>WAGE.small&&!saidByGm(p.bits,heardLately)?'a sum nobody had agreed':null;
+      if(why)record.rejected.push({stage:'narrate',why});
+      else{applyEffects(next,[effect],turn,scenario,notes);wagePaid={bits:p.bits,npc:n.id};billNotice??=wageOutcome(n,p.bits,dealMoney);}
     }
     // Nobody priced it: the plain answer stands, not a sale that did not happen.
     if(unlisted&&!billNotice&&!selected){const line=textOf(unlisted.outcome.text,lang);Object.assign(nv.value,{narration:line,speaker:null,speech:[],proposals:[],summary:line.slice(0,200)});}
@@ -4663,6 +4710,8 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
     next.history.turns = turn;
+    if(wagePaid)noteWage(next,wagePaid,turn,clockOf(state).dayOfStory);
+    if(!restoring&&next.purse.bits>state.purse.bits&&(wagePaid||['work','quest'].includes(selected?.kind)))next.history.gained=turn;
     // What must outlive the last few turns: the GM's own notes, and whatever the player dictated in an aside.
     if(!restoring){
       if(!oocOnly&&noteRequests.length)record.rejected.push(...takeNotes(next,noteRequests,{day:clockOf(next).dayOfStory,soften:x=>suggestive(x,lang)||x}).map(r=>({stage:'notebook',...r})));

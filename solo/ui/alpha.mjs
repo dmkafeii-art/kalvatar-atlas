@@ -142,10 +142,10 @@ function renderBank(locked){
  if(investment){
   set('investmentTitle',tr('Cuenta de inversión','Investment account'));
   set('investmentBalance',investment.registered?tr('Capital invertido: ','Invested capital: ')+formatCoins(investment.investedBits):tr('Sin registrar','Not registered'));
-  set('investmentInfo',investment.registered?tr('Registro completado. Las operaciones de inversión se habilitarán con las condiciones aprobadas del Atlas.','Registered. Investment transactions will become available with the approved Atlas terms.'):tr('Registra una cuenta separada de tus ahorros. Las condiciones de inversión aún están pendientes; no se moverá dinero.','Register a separate account from your savings. Investment terms are pending; no money will be moved.'));
-  $('investmentRegister').hidden=!b.available||investment.registered;
+  set('investmentInfo',investment.registered?tr('Ya está registrada. Por ahora no mueve dinero: faltan las condiciones aprobadas del Atlas.','It is registered. It moves no money for now: the approved Atlas terms are still missing.'):b.available?tr('Es una cuenta separada de tus ahorros. Puedes registrarla ya, pero todavía no mueve dinero: faltan las condiciones aprobadas del Atlas.','It is a separate account from your savings. You can register it now, but it moves no money yet: the approved Atlas terms are still missing.'):tr('Se registra en persona, en el mostrador de los Tesoreros, en el distrito bancario de Ventoro. Todavía no mueve dinero: faltan las condiciones aprobadas del Atlas.','It is registered in person, at the Reckoners’ counter in Goldwind’s banking quarter. It moves no money yet: the approved Atlas terms are still missing.'));
+  $('investmentRegister').hidden=investment.registered;
   $('investmentRegister').disabled=locked||!b.available||investment.registered;
-  set('investmentRegister',tr('Registrar cuenta','Register account'));
+  set('investmentRegister',b.available?tr('Registrar cuenta','Register account'):tr('Solo en el distrito bancario','Only at the banking quarter'));
  }
  $('bankControls').hidden=!b.available;
  set('bankOperationLabel',tr('Operación','Transaction'));$('bankOperation').options[0].textContent=tr('Depositar','Deposit');$('bankOperation').options[1].textContent=tr('Retirar','Withdraw');
