@@ -17,7 +17,7 @@ import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
-import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, sameVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
+import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, openedBy, sameVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, atTheTable, billRule, keepGoods } from './receipts.mjs';
@@ -26,6 +26,7 @@ import { bearing, BEARING_RULE, effortless } from './bearing.mjs';
 import { STRENGTHS, weaponKind, inFight, makeFoe, canFight, fightActions, improvised, applyFight, readAttack, strengthOf, readMove, fightRule, fightContext } from './fight.mjs';
 import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTick, stopText, readTheft, theftAction, readLaw, readsOffence, lawRule, lawContext, lawView } from './crime.mjs';
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
+import { bedtime, sleepMinutes } from './bedtime.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
 import { leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
@@ -617,7 +618,7 @@ export function createEngine({ world, scenarios = [] }) {
     const current=publicKeeper(state),leave=get('shop:leave');
     // The last explicit clause may follow thanks or a farewell; never require the
     // player to repeat the exact name of the premises. A goodbye alone is not an exit.
-    const exit=/^(?:(?:i|we) )?(?:leave(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|armou?ry|premises|building))?|exit(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|armou?ry|premises|building))?|(?:step|walk|head|go) (?:outside|out(?: of (?:the|this) (?:shop|store|inn|tavern|building))?)|(?:salgo|salimos|salir)(?: (?:del local|de la (?:tienda(?: de ropa)?|posada|taberna|sastreria|armeria)|a la calle|afuera))?|(?:nos vamos|me voy)(?: (?:del local|de la (?:tienda|posada|taberna)|a la calle))?|vamonos|let's go outside)(?: together| juntos| juntas)?$/u;
+    const exit=/^(?:(?:i|we) )?(?:leave(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|armou?ry|premises|building))?|exit(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|armou?ry|premises|building))?|(?:step|walk|head|go) (?:outside|out(?: of (?:the|this) (?:shop|store|inn|tavern|building))?)|(?:salgo|salimos|salir)(?: (?:del local|de la (?:tienda(?: de ropa)?|posada|taberna|sastreria|armeria)|a la calle|afuera))?|(?:nos vamos|me voy)(?: (?:del local|de la (?:tienda|posada|taberna)|a la calle))?|vamonos|let's go (?:outside|out))(?: together| juntos| juntas)?$/u;
     const clauses=t.split(/(?:[;.]+|\s+(?:and then|and|then|y luego|y|luego|despues)\s+|,\s*)/gu).map(x=>x.trim().replace(/^[*"“«]+|[.*"”»]+$/gu,'').trim()).filter(Boolean);
     if(current&&leave&&(exit.test(t)||clauses.length>1&&exit.test(clauses.at(-1))))return leave;
     const travel=/^(?:(?:i|we) (?:want to |will )?|i'll |let(?:'s| us) |(?:yo |nosotros )?|quiero |vamos a |vayamos a )?(?:go (?:back )?to|head to|walk (?:to|into)|step into|enter|visit|find|look for|return to|take (?:me|us) to|llevame a|llevanos a|voy a|vamos a|ir a|vayamos a|vamonos a|entro (?:a|en)|entramos (?:a|en)|entrar (?:a|en)|buscar|busco|buscamos|llego a|llegamos a|regreso a|regresamos a|regresar a|regresemos a|volvemos a|volver a|volvamos a|vuelvo a|entremos (?:a|en)|nos vamos a|we return to|we go back to|(?:walk|head|go|get) back (?:in)?to)\s+(.+)$/u;
@@ -731,6 +732,9 @@ export function createEngine({ world, scenarios = [] }) {
       if(other)return other;
       if(takeOnly&&!validQuote)return null;
       const goods=near(),list=l=>goods.map(a=>textOf(a.label,l).replace(/^[^:]+:\s*/u,'')).join(l==='es'?'; ':'; ');
+      // The price of a bed is no mystery, and it is not on the market stalls.
+      const bed=/(?<!\p{L})(?:rooms?|cuartos?|habitacion(?:es)?)(?!\p{L})/u.test(t)&&world.privateRoomAt(state.location.placeId);
+      if(bed&&!goods.length)return fail('A private room at the inn here costs '+checkoutMoney(bed.price,'en')+' for 24 hours.'+(activeRoom(state)?' Yours is already paid.':' You rent it at the inn. You have spent nothing.'),'Un cuarto privado en la posada de aquí cuesta '+checkoutMoney(bed.price,'es')+' por 24 horas.'+(activeRoom(state)?' El tuyo ya está pagado.':' Se alquila en la posada. No has gastado nada.'));
       return goods.length?fail('You do not find exactly that here. The closest on sale: '+list('en')+'. You have spent nothing.','No encuentras exactamente eso por aquí. Lo más parecido a la venta: '+list('es')+'. No has gastado nada.')
         :{...fail('Nobody here sells that. You have spent nothing.','Aquí nadie vende eso. No has gastado nada.'),nobodySells:true};
     };
@@ -787,8 +791,9 @@ export function createEngine({ world, scenarios = [] }) {
           if(a.good)return Boolean(world.good(a.good)?.arms)&&/^(?:(?:buenas? |nuevas? )?espadas? largas?(?: buenas?| nuevas?)?|(?:good |new )?long ?swords?)$/u.test(name);
           const item=world.item(a.item).item;
           return [productName(item.en),productName(item.es),plain(item.en),plain(item.es)].some(n=>n===name||singular(n)===singular(name))||
-            (/^(?:meals?|comidas?|plates? of food|platos? de comida|common.table meals?|comidas? de mesa comun)$/.test(name)&&/^a common-table meal/i.test(item.en))||
-            (/^(?:mugs? of ale|ales?|small ales?|cervezas?|cervezas? floja?s?|jarras? de cerveza)$/.test(name)&&/^mug of small ale/i.test(item.en))||
+            (/^(?:(?:travel |road )?rations?|raciones|racion|raciones de (?:viaje|camino)|racion de (?:viaje|camino))$/.test(name)&&/^ship's rations/i.test(item.en))||
+            (/^(?:food|some food|something to eat|algo de comer|algo para comer|meals?|comidas?|plates? of food|platos? de comida|common.table meals?|comidas? de mesa comun)$/.test(name)&&/^a common-table meal/i.test(item.en))||
+            (/^(?:mugs? of ale|ales?|beers?|(?:mugs?|tankards?|pints?|jugs?) of beer|small ales?|cervezas?|cervezas? floja?s?|jarras? de cerveza)$/.test(name)&&/^mug of small ale/i.test(item.en))||
             (/^(?:oilskin coat|waxed coat|waterproof coat|abrigo encerado|abrigo impermeable|abrigo de hule)$/.test(name)&&/oilskin coat/i.test(item.en))||
             (/^(?:working clothes|work clothes|new clothes|dry clothes|clothes|ropa de trabajo|ropa nueva|ropa seca|ropa)$/.test(name)&&/^working clothes\b/i.test(item.en))||
             (/^(?:breads?|loaf of bread|loaves(?: of bread)?|pan|panes|hogazas? de pan)$/.test(name)&&/^a loaf of bread$/i.test(item.en))||
@@ -1425,12 +1430,20 @@ export function createEngine({ world, scenarios = [] }) {
   const roommate=state=>npcsHere(state).filter(n=>n.status==='companion'&&n.met&&n.saveLocal&&!n.service&&!n.shopKind&&!isOff(n)&&!isYoung(state,n))
     .sort((a,b)=>Number(isCouple(bondOf(state,b)))-Number(isCouple(bondOf(state,a)))||Number(b.id===state.history.focus)-Number(a.id===state.history.focus))[0]||null;
   // Exact paid-room sleep commands. OOC and quoted dialogue remain informational.
-  function roomRestIntent(text){
+  function roomRestIntent(text,state=null){
+    const exact=exactRest(text),kind=exact?null:bedtime(text);
+    if(!kind)return exact;
+    if(kind==='nap')return null;
+    // At nightfall a night lasts until the first bell; at other hours it is eight hours of sleep.
+    const c=state&&clockOf(state).time,minutes=c?sleepMinutes(kind,c.hour*60+c.minute):480;
+    return kind==='dawn'||minutes!==480?'lodging:morning':'lodging:rest';
+  }
+  function exactRest(text){
     // "We sleep in each other's arms until morning" is still going to sleep.
     const t=folded(text).replace(/^\*+|[.!*]+$/gu,'').trim().replace(/^(?:me|nos) (?:duermo|dormimos|quedo dormid[oa]|quedamos dormid[oa]s)\b/u,m=>/^me/u.test(m)?'duermo':'dormimos').replace(/^(dormimos|duermo|descansamos|we sleep|sleep|we rest) (?:abrazad[oa]s?|juntos|juntas|bien|profundamente|together|soundly|in each other's arms|side by side)(?= |$)/u,'$1');
     if(/^(?:(?:i want to|i would like to|i|we|let's|quiero|quisiera|yo|vamos a|nos) )?(?:sleep|rest|duermo|dormimos|dormir|descanso|descansamos|descansar) (?:until (?:the )?(?:morning|tomorrow(?: morning)?|dawn|first bell)|through the night|hasta (?:la manana|manana(?: por la manana)?|el amanecer|la primera campana))$/u.test(t)||
       /^(?:quiero que (?:ya )?sea manana|que (?:ya )?sea manana|(?:skip|advance|fast.forward) to (?:the )?(?:morning|tomorrow(?: morning)?|dawn)|(?:quiero )?(?:avanzar|saltar|pasar) (?:a |hasta )?(?:manana|el amanecer|la manana siguiente))$/u.test(t))return 'lodging:morning';
-    if(/^(?:(?:i want to|i would like to|i|we|let's|quiero|quisiera|yo|vamos a|nos) )?(?:sleep|rest|duermo|dormimos|dormir|descanso|descansamos|descansar)(?: (?:for the night|overnight|for 8 hours|8 hours|8 horas|por la noche|en mi cuarto|in my room))?$/u.test(t))return 'lodging:rest';
+    if(/^(?:(?:i want to|i would like to|i|we|let's|quiero|quisiera|yo|vamos a|nos) )?(?:sleep|rest|duermo|dormimos|dormir|descanso|descansamos|descansar)(?: (?:for the night|overnight|for 8 hours|for eight hours|8 hours|eight hours|8 horas|ocho horas|por la noche|en mi cuarto|in my room))?$/u.test(t))return 'lodging:rest';
     return null;
   }
 
@@ -1816,7 +1829,12 @@ export function createEngine({ world, scenarios = [] }) {
     const cards=[...prose.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],around=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
     const named=quoteNames(prose),spokeAt=i=>{const q=named.find(x=>x.index===i),hit=q?knownAs(next,q.name):[];return hit.length===1?hit[0].id:(nv.value.speech||[]).find(x=>x.index===i)?.npc||null;};
     const nextBeat=q=>{const c=cards[q.index],p=cards[q.index-1];if(!c||saidBy(prose.slice(c.index+c[0].length)))return false;const before=prose.slice(p?p.index+p[0].length:0,c.index),said=knownAs(next,q.name)[0],who=turnedVoice(before,c[0],around)||said&&openingVoice(before,c[0],prose.slice(c.index+c[0].length,cards[q.index+1]?.index),said.id,around,spokeAt(q.index-1));return Boolean(who)&&!knownAs(next,q.name).some(n=>n.id===who);};
-    const quotes=quoteNames(prose).filter(q=>!nextBeat(q)).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
+    // A guess never overrules the label the DM gave; with no label, a gesture that leads into the next line names nobody
+    // here, unless the prose had already turned to one person before it.
+    const labelled=i=>(nv.value.speech||[]).some(x=>x.index===i&&around.some(p=>p.id===x.npc));
+    const beforeOf=i=>prose.slice(i?cards[i-1].index+cards[i-1][0].length:0,cards[i].index);
+    const reads=q=>{if(!q.guess)return !nextBeat(q)?[q]:[];if(labelled(q.index))return [];const t=openedBy(beforeOf(q.index),cards[q.index][0],around);if(t)return [{index:q.index,name:t.name}];return nextBeat(q)||q.leads&&around.length>1?[]:[q];};
+    const quotes=quoteNames(prose).flatMap(reads).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
     if(quotes.length){
       const owner=new Map([...(nv.value.speech||[]).map(x=>[x.index,x.npc]),...quotes.map(q=>[q.index,q.npc])]);
       if(quotes.some(q=>(nv.value.speech||[]).some(x=>x.index===q.index&&x.npc!==q.npc)))rejected.push({stage:'narrate',why:'quote attribution corrected from the prose'});
@@ -3500,7 +3518,7 @@ export function createEngine({ world, scenarios = [] }) {
         const target=candidates.find(a=>a.npc===ctx.conversation.focus?.id)||(!ctx.conversation.addressed&&candidates.length===1?candidates[0]:null);
         const contactSearch=!ctx.input.outOfCharacter.length&&(directContactSearch(ctx.input.inCharacter,offered)||contactLeadRoute(state,offered,ctx.input.inCharacter));
         const roomText=plain.replace(/^\*+|[.!*]+$/gu,'').trim();
-        const roomRent=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:rent|book|alquilo|alquilar|reservo|reservar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText);
+        const roomRent=/^(?:(?:i (?:want to|would like to)|i|we|quiero|queremos|quisiera|voy a|vamos a)\s+)?(?:rent|book|alquilo|alquilamos|alquilar|reservo|reservamos|reservar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?(?: (?:for (?:two|us|the two of us|both of us)|para (?:dos|nosotros|los dos|las dos|ambos)))?$/u.test(roomText);
         const roomReturn=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:return to|go back to|head back to|go to|go up to|head up to|subo a|subir a|me voy a|regreso a|regresar a|vuelvo a|volver a|voy a|subimos a|subamos a|vamos a|regresamos a|volvemos a|nos vamos a|we (?:go(?: back| up)? to|return to|head (?:back|up) to))\s*(?:l )?\s*(?:my room|our room|the room|my rented room|mi cuarto|mi cuarto alquilado|mi habitacion|nuestr[oa] (?:cuarto|habitacion)|la habitacion|el cuarto|cuarto)(?: (?:juntos|juntas|together|de la mano|hand in hand))?$/u.test(roomText);
         const roomLeave=/^(?:i leave (?:my|the) room|leave (?:my|the) room|salgo de (?:mi|el) cuarto|salgo de (?:mi|la) habitacion)$/u.test(roomText);
         const inviteMatch=roomText.match(/^(?:(?:i|quiero) )?(?:invite|ask|invito a|invitar a|le pido a) (.+?) (?:to(?: talk in| come to| go to)?|a(?: conversar en| hablar en| ir a| venir a)?) (?:my room|my rented room|mi cuarto|mi habitacion)$/u);
@@ -3540,8 +3558,8 @@ export function createEngine({ world, scenarios = [] }) {
         const homeAction=claimedDoor||(!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null);
         const shiftWait=!homeAction&&!ctx.input.outOfCharacter.length?directRoutineWait(ctx.input.inCharacter,state,offered):null;
         // Asleep on their feet in the common room: with a room paid upstairs, they go up first.
-        const upstairs=!ctx.input.outOfCharacter.length&&activeRoom(state)&&!activeRoom(state).inside&&sameSpot(state,activeRoom(state))&&roomRestIntent(ctx.input.inCharacter)?offered.find(a=>a.available&&npcsHere(state).some(n=>n.status==='companion'&&a.id==='lodging:return:'+n.id))||offered.find(a=>a.available&&a.id==='lodging:return')||null:null;
-        const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
+        const upstairs=!ctx.input.outOfCharacter.length&&activeRoom(state)&&!activeRoom(state).inside&&sameSpot(state,activeRoom(state))&&roomRestIntent(ctx.input.inCharacter,state)?offered.find(a=>a.available&&npcsHere(state).some(n=>n.status==='companion'&&a.id==='lodging:return:'+n.id))||offered.find(a=>a.available&&a.id==='lodging:return')||null:null;
+        const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter,state):null;
         const appraiserRequest=!ctx.input.outOfCharacter.length&&krystaInquiry(state.history,ctx.input.inCharacter)&&ctx.inquiryLead==='look:krysta-appraiser'?offered.find(a=>a.available&&a.id===ctx.inquiryLead):null;
         if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
         else if(agreement&&['hire','close'].includes(agreement.form)){
@@ -3798,7 +3816,12 @@ export function createEngine({ world, scenarios = [] }) {
     // A line of talk takes as long as the "talk" action. Two minutes a sentence, and whatever the DM added, still ate the day.
     const chatting=action.type==='free'&&!selected&&!narratorCheck&&!direction&&Boolean(ctx.conversation.focus)&&!takesTime(ctx.input.inCharacter);
     // "We dance for an hour" takes an hour.
-    const spent=action.type==='free'&&!selected&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter)?spentMinutes(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
+    // Asleep under any other roof, or none: the night goes by, without the rest of a paid bed. At an inn or a shop
+    // counter nobody lies down without a room, and the narrator is told so instead of telling a morning.
+    const bed=action.type==='free'&&!selected&&!ctx.input.outOfCharacter.length?bedtime(ctx.input.inCharacter):null;
+    const noBed=Boolean(bed&&bed!=='nap'&&!activeRoom(state)?.inside&&(publicKeeper(state)||activeRoom(state)));
+    const asleep=bed&&!noBed&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)?sleepMinutes(bed,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
+    const spent=action.type==='free'&&!selected&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter)?spentMinutes(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute)??asleep:asleep;
     const minutes = oocOnly || blockedCheck ? 0 : direction ? (signal==='out'?10:TALK_MINUTES) : (selected?.minutes ?? (narratorCheck ? TRY_MINUTES : spent ?? (chatting ? TALK_MINUTES : takesTime(ctx.input.inCharacter) ? 5 : ACT_MINUTES)));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
@@ -4074,6 +4097,9 @@ export function createEngine({ world, scenarios = [] }) {
       const replies=sceneReplies(state,narrateBase.sceneScope);if(replies.length)narrateCtx.replies=replies;
     }
     if(signal&&!restoring){narrateCtx.resolution.signal=signalRule(signal,sceneReplies(state,ctx.sceneScope));narrateCtx.conversation={...narrateCtx.conversation,lastExchange:null};delete next.history.requestStall;}
+    // Another night is paid downstairs; upstairs the narrator must not take it as paid.
+    if(action.type==='free'&&!selected&&!restoring&&!oocOnly&&activeRoom(state)?.inside&&/(?<!\p{L})(?:(?:otra|una) noche(?: mas)?|another night|one more night|an extra night)(?!\p{L})/u.test(folded(ctx.input.inCharacter))&&/(?<!\p{L})(?:pag\p{L}*|alquil\p{L}*|reserv\p{L}*|pay\p{L}*|rent|book|extend|extiend\p{L}*)(?!\p{L})/u.test(folded(ctx.input.inCharacter)))narrateCtx.resolution.room_counter='Another night is paid to the innkeeper at the counter downstairs. Nothing has been charged or added yet: say so in passing.';
+    if(noBed&&!restoring&&!oocOnly&&!direction)narrateCtx.resolution.no_bed=activeRoom(state)?'The player wants to sleep, but the room they have paid for is somewhere else: nobody has slept and it is still the same hour. Point them there, kindly.':'The player wants to sleep, but no room is paid for here: nobody has slept and it is still the same hour. Show it kindly, and the room that can be rented at the counter.';
     if(!restoring&&!oocOnly&&!direction&&!selected&&!check&&ctx.conversation.lastExchange?.reply&&ctx.sceneScope===narrateBase.sceneScope&&goesOnward(ctx.input.inCharacter)&&unqualifiedForward(ctx.input.inCharacter))narrateCtx.resolution.onward=ONWARD_DIRECTION;
     if(!restoring&&!oocOnly&&(!direction||signal)){
       const near=(selected?.id==='romance:fade'||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;

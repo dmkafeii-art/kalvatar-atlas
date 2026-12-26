@@ -76,5 +76,21 @@ for (const lang of ['es', 'en']) {
   const r = await run(home, 'La miro', '', { narrator: { ...dm(''), async narrate(c) { return { proposal: { narration: 'Merit apoya la escoba. «Mamá me preguntó por el vestido bueno.» Se alisa una arruga de la falda con la palma. «Creo que me lo voy a poner para la Vuelta.» Su madre sonríe por encima del hombro de Merit.', speaker: merit, speech: [{ index: 0, npc: merit }], choices: [], proposals: [], summary: 'x' }, usage: {} }; } } });
   eq(r.response.speech.map(x => [x.index, x.id]), [[0, merit], [1, merit]], 'both lines are hers');
 }
+// "De nuevo perdió el contexto de quién dice qué" (owner, 25 December): the laugh after a line is not the line's owner.
+for (const lang of ['es', 'en']) {
+  const t = T[lang], home = (await run((await run(make(lang), t.ask, t.told)).state, t.go)).state, out = (await run(home, OUT[lang].us)).state;
+  const M = Object.values(out.npcs).find(n => n.name.en === 'Merit').id, N = 'local:nell', es = lang === 'es';
+  const rest = es ? ' «Una rubia bien fría para mí. Y cuando dice pan, se refiere a dos panes.» Merit se ríe. «¿Dos para la mesa o dos para ti?» «Qué memoria tan inconveniente tienes.» «Sidra para mí, por favor», pide Merit, todavía sonriendo. La grasa gotea sobre el carbón.'
+    : ' “A cold blonde ale for me. And when he says bread, he means two loaves.” Merit laughs. “Two for the table or two for you?” “What an inconvenient memory you have.” “Cider for me, please,” says Merit, still smiling. Fat drips on the coals.';
+  const said = async (narration, owners) => (await run(out, es ? 'Las miro a las dos' : 'I look at them both', '', { narrator: { ...dm(''), async narrate() { return { proposal: { narration, speaker: owners[0]?.[1] || null, speech: owners.map(([index, npc]) => ({ index, npc })), choices: [], proposals: [], summary: 'x' }, usage: {} }; } } })).response.speech.map(x => x.id);
+  const right = [[0, N], [1, M], [2, N], [3, M]], wrong = [[0, M], [1, M], [2, N], [3, M]];
+  for (const open of es ? ['Te sientas entre las dos.', 'A tu lado, Nell levanta la mano.', 'Nell apoya los codos en la mesa.', 'La mesera espera.'] : ['You sit between them.', 'Beside you, Nell raises a hand.', 'Nell leans on the table.', 'The server waits.'])
+    eq(await said(open + rest, right), [N, M, N, M], lang + ' the DM was right: ' + open);
+  for (const open of es ? ['A tu lado, Nell levanta la mano.', 'Nell apoya los codos en la mesa.'] : ['Beside you, Nell raises a hand.', 'Nell leans on the table.'])
+    eq(await said(open + rest, wrong), [N, M, N, M], lang + ' and is corrected when the prose says so: ' + open);
+  // With no label at all, nobody is better than the wrong one; and a verb of saying still settles it.
+  ok(!(await run(out, 'x', (es ? 'La mesera espera.' : 'The server waits.') + rest)).response.speech.some(x => x.index === 0), lang + ' no guess');
+  eq(await said(es ? '«Dos panes», dice Nell. Merit asiente.' : '“Two loaves,” says Nell. Merit nods.', [[0, M]]), [N], lang + ' said outright');
+}
 eq(kinTold(['«La madre de Nell llora», dice Didi.'], 'Didi', ['nell']), [], 'another family');
 console.log('server-household-check: ' + checks + ' assertions passed');
