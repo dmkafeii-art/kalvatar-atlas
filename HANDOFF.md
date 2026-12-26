@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Flare: natural ways back to a paused scene (`flare/solo-resume-scene`)
+
+- Follow-up to #266. Its matcher knew "Quiero retomar la intimidad" and missed "¿Seguimos donde lo dejamos?", "ven a la cama conmigo", "I'm ready now" and most natural lines. Blunt lines were lost too, because the matcher read them after they had been reworded.
+- `asksToResume(text, {heard})` reads each sentence. Outright invitations count, as question or statement. Short ones ("ahora sí", "I'm ready") count only when the line or the last exchange was about closeness. A no, a limit ("solo dormir"), later, a memory, a dream or a doubt never counts. Something done now with a blunt word (`bold`) is the player's own step and counts.
+- **Kept:** only the player lifts the pause, a kiss or "te amo" alone does not, and the partner's valid `interlude` is still required. New optional `said.refusal.asked` (turn): for two turns after asking, closeness from the player still belongs to that question. A new no clears it, and so does resuming.
+- `RESUME_RULE` lets the partner be glad, unsure, want to talk or say not tonight, with no reproach, and begin again slowly from now.
+- More pauses recognised ("mejor otro día", "can we just cuddle?", "I'm not in the mood"). In a scene under way "espera" or "estoy cansada" is enough.
+- "Más despacio / slow down" is now `pace`, not a refusal: the scene goes on at that pace.
+- No migration, prompt, budget or client change. `server-resume-scene-check.mjs`. Not tried with the live GM.
+
 ## 26 Dec — Nova, dialogue voices
 
 - Branch `nova/solo-dialogue-voices` from #266. In free dialogue the resolved speaker gets a short delivery cue in `resolution.dialogue_director.voice`. Fourteen authored cues cover twelve approved Atlas identities plus local Nell and Oswin. Personal contacts use atlasRef. Never match display names. Others follow the eight existing natures. Adapts to narrator style and serious messages. No cue on a refusal, check, direction or ambiguous speaker.

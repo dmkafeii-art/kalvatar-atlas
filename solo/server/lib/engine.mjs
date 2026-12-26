@@ -45,7 +45,7 @@ import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
-import { asksToResume, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
+import { asksToResume, noteInvite, stillAsking, RESUME_RULE, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
 import { voiceDirection } from './dialogue-voice.mjs';
@@ -4083,7 +4083,11 @@ export function createEngine({ world, scenarios = [] }) {
       const refused=loved&&action.type==='free'&&(saysNotNow(ctx.input.inCharacter)||refusesCloseness(ctx.input.inCharacter,{going:was}))&&(was||bondOf(next,loved));
       if(refused)sceneOver=true;
       const paused=loved?.said?.refusal?.paused;
-      if(paused&&!refused&&!busy&&!special&&near?.id===loved.id&&!ctx.input.outOfCharacter.length&&asksToResume(said))resumeFor=loved.id;
+      if(paused&&!refused&&!busy&&!special&&near?.id===loved.id&&!ctx.input.outOfCharacter.length){
+        // Their own words, or a step only they can take; or going on with what they asked for a moment ago.
+        if(asksToResume(said,{heard:[last?.player,last?.reply].filter(Boolean).join(' . ')})||bold!=null&&bold===loved.id){resumeFor=loved.id;noteInvite(next.npcs[loved.id],turn);}
+        else if(stillAsking(loved,turn)&&speaksOfCloseness(said))resumeFor=loved.id;
+      }
       // What the line holds is answered first; a first step of their own waits for another reply.
       const holds=loved&&action.type==='free'&&!nearYoungNow&&(going||bondOf(next,loved)||speaksOfCloseness(said))?lineHolds(said,{going}):[],concrete=holds.some(k=>k!=='question'&&k!=='request')||holds.length>0&&(going||speaksOfCloseness(said));
       const nearYoung=nearYoungNow,step=loved&&!paused&&!special&&!nearYoung&&!concrete?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
@@ -4098,10 +4102,10 @@ export function createEngine({ world, scenarios = [] }) {
         narrateCtx.romanceRule='Word arrives from '+textOf(w.name,lang)+', the player’s partner, who is not here'+(where?' but in '+where:'')+': a note, a messenger, or something small left for the player. After what the player did, tell in two or three lines what it says, reported, without quotation marks and without a speaker: something they miss, by who they are ('+h.nature+'), and a concrete wish to see the player. They do not appear, and nothing is agreed for the player. Suggestion only.';
       }
       // After the player has moved on, ordinary talk is ordinary talk until they reach for the other again.
-      const settled=!step&&!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
-      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
+      const settled=!resumeFor&&!step&&!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
+      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],bold:bold!=null&&bold===near?.id||Boolean(resumeFor),fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=paused&&!resumeFor&&!refused&&!nearYoung&&!special
-        ? 'Respect the earlier pause. Answer warmly in character within the exact scope offered. No escalation, renewed invitation or interlude.' : rule;
+        ? 'Respect the earlier pause. Answer warmly in character within the exact scope offered. No escalation, renewed invitation or interlude.' : resumeFor&&!nearYoung ? RESUME_RULE+' '+rule : rule;
       // Only the recipient remembers what the player said.
       const activePartner=was&&state.history.intimate?.npc===loved?.id;
       if(loved&&(near?.id===loved.id||activePartner)&&!nearYoung&&!signal&&romancePossible(next,loved)){
@@ -4491,7 +4495,7 @@ export function createEngine({ world, scenarios = [] }) {
       }else if(partner&&!fading){
         const idle=action.type==='free'&&!speaksOfCloseness(action.text||'')?(next.history.intimate?.idle||0)+1:0;
         // Both agreed: the button appears, and the scene goes on.
-        if(resumeFor===partner.id&&partner.said?.refusal)delete partner.said.refusal.paused;
+        if(resumeFor===partner.id&&partner.said?.refusal){delete partner.said.refusal.paused;delete partner.said.refusal.asked;}
         setIntimate(next,partner,turn,clockOf(next).dayOfStory);
         if(idle)next.history.intimate.idle=idle;
         delete nv.value.interlude;delete nv.value.aftermath;

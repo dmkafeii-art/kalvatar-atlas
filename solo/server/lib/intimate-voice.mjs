@@ -49,16 +49,20 @@ export function plainMeaning(clause, { before = '', question = false }, spoken, 
 // ---- What the player's line holds. Kinds only, no copy of their words.
 const NEAR = "intim\\p{L}*|bes\\p{L}*|toqu\\p{L}*|toc(?:ar|arte|arme|arnos)|desnud\\p{L}*|desvest\\p{L}*|sexo|el amor|ir mas lejos|ir tan lejos|cama|kiss\\p{L}*|touch\\p{L}*|undress\\p{L}*|sex|make love|intimate|further|that far|bed";
 const NO = new RegExp("(?<!\\p{L})(?:no quiero|no queremos|no me apetece|no tengo ganas|no deberiamos|no vamos a|no voy a|prefiero no|preferiria no|mejor no|no estoy (?:list|segur)[oa]|no (?:la|lo|le|te|me|nos)|todavia no|aun no|i (?:don'?t|do not) (?:want|feel like)|i'?d rather not|let'?s not|we shouldn'?t|i'?m not (?:ready|sure)|not yet|i (?:won'?t|don'?t))(?!\\p{L})(?:[^.,;!?]{0,60}?(?<!\\p{L}))?(?:" + NEAR + ")(?!\\p{L})", 'u');
-const NOT_READY = word("(?:hoy|esta noche|ahora) no|no (?:esta noche|estoy list[oa]|sigas|sigamos|me toques|me beses)|necesito (?:parar|un momento)|vamos mas (?:despacio|lento)|dejemoslo (?:aqui|ahi)|quiero parar|para, por favor|me detengo|not (?:tonight|now)|i'?m not ready|(?:please|can we) stop|i (?:want|need) to stop|let'?s stop|slow down|don'?t (?:touch|kiss) me");
+const NOT_READY = word("(?:hoy|esta noche|ahora) no|no (?:esta noche|estoy list[oa]|sigas|sigamos|me toques|me beses)|necesito (?:parar|un momento|tiempo|espacio)|mejor (?:otro dia|lo dejamos|no)|no me siento (?:comod[oa]|list[oa]|segur[oa])|no estoy de (?:animo|humor)|(?:solo|nada mas) quiero (?:dormir|descansar|que me abraces|estar abrazad[oa]s?)|prefiero (?:dormir|parar|esperar|que paremos)|(?:podemos|quiero|vamos a) parar|paremos|hasta aqui|es suficiente por hoy|dejemoslo (?:aqui|ahi)|quiero parar|para, por favor|me detengo|not (?:tonight|now)|i'?m not ready|(?:please|can we) stop|i (?:want|need) to stop|let'?s stop|(?:can|could) we just (?:cuddle|sleep|talk|hold each other)|i(?:'?m| am) not (?:in the mood|comfortable|sure about this)|i(?:'?d| would) rather (?:stop|wait|sleep|just)|i need (?:a (?:minute|moment)|time|space)|that'?s enough|this is as far as|maybe another (?:time|night)|don'?t (?:touch|kiss) me");
 export function refusesCloseness(text, { going = false } = {}) {
+  // In the middle of it, a tired or hesitant word is enough.
+  if (going && /(?<!\p{L})(?:espera(?: un (?:momento|segundo|poco))?|estoy (?:muy )?cansad[oa]|me siento mal|no se si (?:quiero|estoy)|hold on|wait|i(?:'?m| am) (?:so |too )?tired|i(?:'?m| am) not sure|i don'?t know if)(?!\p{L})(?! (?:for|a que|toda))/u.test(bare(text))) return true;
   if (going && /^(?:no|stop|para|basta|not yet|todavia no)(?:[,.! ]+(?:please|por favor))?$/u.test(fold(text).replace(/[“”«»"*¡!.]/gu, "").trim())) return true;
   return fold(text).split(/(?<=[.!?;\n])/u).some(s => {
-    if (/\?/u.test(s) && !/(?<!\p{L})(?:can we|please|podemos) (?:stop|parar)/u.test(s)) return false;
+    if (/\?/u.test(s) && !/(?<!\p{L})(?:(?:can we|please|podemos) (?:stop|parar)|(?:can|could) we just (?:cuddle|sleep|talk|hold each other))/u.test(s)) return false;
     const bare = s.replace(new RegExp(EAGER.source, 'gu'), ' ');
     if (PAST.test(bare) && !/(?<!\p{L})(?:quiero|want|ahora|now|hoy|tonight)(?!\p{L})/u.test(bare)) return false;
     return NO.test(bare) || NOT_READY.test(bare) || going && /(?<!\p{L})(?:paro|paramos|i stop|we stop)(?!\p{L})/u.test(bare);
   });
 }
+// Slower is not stop: the scene goes on, at the pace that was asked for.
+const PACE = word("(?:vamos |ve |vayamos |hazlo )?mas (?:despacio|lento|suave)|(?:vas|vamos) (?:muy|demasiado) rapido|slow down|(?:you'?re|we'?re) going too fast|more (?:slowly|gently)|take it slow");
 const QUESTION = /\?|(?<!\p{L})(?:le pregunto|i ask (?:her|him|them) (?:if|whether|what|why|how|who|about))(?!\p{L})/u;
 const REQUEST = word("(?:cuenta|di|habla|abraza|besa|espera|mira|enseña|canta|lee|baila)me|(?:cuentame|dime|hablame|abrazame|besame|esperame|mirame|enseñame|cantame|leeme|quedate|acercate|duerme|le pido|te pido|quiero que)|tell me|show me|hold me|kiss me|stay|come (?:here|closer)|talk to me|sing|read to me|i ask (?:her|him|them) to|i want you to");
 const CONFIDES = word("tengo miedo|me da miedo|me asusta|estoy nervios[oa]|me da verguenza|nunca (?:se )?(?:lo |la |le |te )?(?:he|habia) (?:\\p{L}+ )?(?:dicho|contado|tenido|sentido|amado|querido|hecho|intimado)|no se lo (?:he dicho|he contado|digas) a nadie|te confieso|la verdad es que|me siento (?:sol[oa]|perdid[oa])|i'?m (?:scared|afraid|nervous|ashamed)|it scares me|i(?:'?ve| have) never|i never told|nobody knows|i confess|the truth is|i feel (?:alone|lost)");
@@ -67,6 +71,7 @@ const SORRY = word("perdoname|lo siento|te pido perdon|me equivoque|i'?m sorry|f
 export function lineHolds(text, opts) {
   const t = fold(text), out = [];
   if (refusesCloseness(text, opts)) out.push('refusal');
+  else if (opts?.going && PACE.test(t)) out.push('pace');
   if (CONFIDES.test(t)) out.push('confidence');
   if (LOVE.test(t)) out.push('love');
   if (SORRY.test(t)) out.push('sorry');
@@ -74,8 +79,8 @@ export function lineHolds(text, opts) {
   if (REQUEST.test(t)) out.push('request');
   return out;
 }
-const HOLDS = { refusal: 'a no, or a not yet', confidence: 'something hard to say', love: 'that they love this person', sorry: 'an apology', question: 'a question', request: 'a request' };
-const ANSWER = { confidence: 'take in what was confided before anything else, and answer that very thing', love: 'answer it in this person’s own way, which may be words, silence or fear', sorry: 'say what the apology changes and what it does not', question: 'give the question a real answer, with a detail of their own; a kiss is not an answer', request: 'grant it, refuse it or bargain, by who they are' };
+const HOLDS = { refusal: 'a no, or a not yet', pace: 'that they want it slower', confidence: 'something hard to say', love: 'that they love this person', sorry: 'an apology', question: 'a question', request: 'a request' };
+const ANSWER = { pace: 'slow down now and stay there, without going a step further or asking for more', confidence: 'take in what was confided before anything else, and answer that very thing', love: 'answer it in this person’s own way, which may be words, silence or fear', sorry: 'say what the apology changes and what it does not', question: 'give the question a real answer, with a detail of their own; a kiss is not an answer', request: 'grant it, refuse it or bargain, by who they are' };
 export const holdsRule = kinds => kinds.length ? 'The player’s line holds ' + kinds.map(k => HOLDS[k]).join(', ') + '. In order: ' + kinds.map(k => ANSWER[k]).filter(Boolean).slice(0, 3).join('; ') + '.' : '';
 export const NO_RULE = 'The player has said no to going further, or not now. This person takes it at once and kindly: no pleading, no wounded silence, no second try, no talk of patience as a favor. The closeness the player still offers (being held, talking, sleeping side by side) is welcome as it is: give that, and answer the rest of what they said. No "interlude".';
 
@@ -106,14 +111,48 @@ export function validateSaid(n, fail) {
   if (s == null) return;
   if (typeof s !== 'object' || Array.isArray(s) || !n.saveLocal || Object.keys(s).some(k => !SAID.includes(k)) || Object.entries(s).some(([k,x]) =>
     !x || !day(x.first) || !day(x.last) || x.last < x.first ||
-    Object.keys(x).some(key => !['first','last','days','paused'].includes(key)) ||
+    Object.keys(x).some(key => !['first','last','days','paused','asked'].includes(key)) ||
     ('days' in x && (!Number.isInteger(x.days) || x.days < 1 || x.days > Math.min(999,x.last-x.first+1))) ||
+    ('asked' in x && (k !== 'refusal' || x.paused !== true || !day(x.asked))) ||
     ('paused' in x && (k !== 'refusal' || x.paused !== true)))) fail('npc said');
 }
 
-// Only a present, explicit invitation can lift a pause, and only after the
-// existing partner and response checks succeed. Affection alone never does.
-export function asksToResume(text) {
-  const line = fold(text).replace(/[“”«»"*¡!.]/gu, '').trim();
-  return /^(?:(?:ahora si|si|yes|now|ahora|esta vez|esta noche|tonight)[, ]+)?(?:(?:ya )?quiero (?:retomar (?:la intimidad|lo de antes|nuestro momento)|(?:volver a )?intimar contigo|seguir con nuestra intimidad|estar a solas contigo y retomar la intimidad)|retomemos la intimidad|(?:i want|i[’']d like) to (?:resume (?:our )?intimacy|be intimate with you|continue our intimate moment)|i(?: am|[’']m) ready to be intimate with you|let['’]?s resume (?:our )?intimacy)(?: ahora| now)?$/u.test(line);
+// ---- Coming back to it. Only the player lifts their own pause, by saying so now and about the two of them; the other
+// person still has to want it too. Affection alone, a plan for later, a memory or a wish with a limit never does.
+const NOT_NOW = word("despues|luego|mas tarde|pronto|a la vuelta|later|soon|after (?:dinner|breakfast|this|that|work)|si (?:pudiera|pudieramos|estuvieramos|fuera|fueramos)|if (?:we|i) (?:could|were|was)|soñe|imagin\\p{L}*|quisiera haber|i wish|i dreamed|i dreamt|if only|no se si|i don'?t know (?:if|whether)|todavia no se|not sure");
+const LIMIT = word("solo|solamente|nada mas|unicamente|sin (?:ir|llegar|pasar)|just|only|nothing (?:more|else)|without going|dormir|descansar|tengo sueño|sleep|rest|sleepy|tired|cansad[oa]");
+const WITH = "(?:contigo|a tu lado|conmigo)";
+const INVITES = [
+  // Said outright.
+  "(?:retom|continu)(?:ar|amos|emos)(?: con)? (?:la intimidad|nuestra intimidad|lo (?:nuestro|de antes|de anoche|que (?:dejamos|empezamos|paramos))|nuestro momento|donde (?:lo dejamos|nos quedamos|paramos))",
+  "(?:segu(?:ir|imos)|sigamos)(?: con)? (?:(?:justo )?(?:donde|desde donde) (?:lo dejamos|nos quedamos|paramos)|lo (?:nuestro|de antes|de anoche|que (?:dejamos|empezamos|paramos))|nuestra intimidad)",
+  "(?:volv(?:er|amos)|volvemos) (?:a (?:lo de antes|donde (?:lo dejamos|nos quedamos)|intimar)|a empezar donde lo dejamos)",
+  "(?:quiero|quieres|queremos|quisiera|me gustaria|te gustaria|quieras) (?:que )?(?:volver a |volvamos a )?(?:intim(?:ar|emos)|tener intimidad|tengamos intimidad|ir mas lejos|vayamos mas lejos)",
+  "(?:cambie de (?:opinion|idea)|changed my mind).{0,14}(?:quiero estar contigo|te deseo|quiero contigo|i want you|i want to be with you)",
+  "intimemos", "(?:quiero|necesito|me gustaria) (?:hacerte el amor|que me hagas el amor|desnudarte|que me desnudes|pasar la noche " + WITH + "|entregarme a ti|ser (?:tuy[oa]|tu mujer|tu hombre) (?:esta noche|ahora))",
+  "(?:ven|vamos|vente|llevame|te llevo) (?:a|hasta) (?:la|mi|tu|nuestra) cama", "(?:quitame|desabrochame|ayudame a quitarme) (?:la|el|los|las|este|esta) (?:ropa|vestido|camisa|blusa|botones|corse|chaleco)",
+  "(?:pick|picking) up where we (?:left off|stopped)", "(?:continue|resume|go back to|finish|carry on (?:with|from)) (?:where we (?:left off|stopped)|what we (?:started|began|were doing)|(?:our )?intimacy|our (?:intimate )?moment)",
+  "(?:i want|i'?d like|i'?d love|i'?m ready|do you want|would you like|shall we|let'?s|do you still want|can we|i want us) (?:to )?(?:be intimate|make love|go further|go on where we left off|spend the night (?:with you|together))(?: again)?",
+  "(?:want|need) you to (?:undress me|make love to me|be intimate with me)", "(?:come|take me|let'?s go|come back) to (?:bed|my bed|your bed|our bed)", "(?:help me out of|unbutton|unlace) (?:my|this) (?:dress|shirt|clothes|bodice|vest)",
+].map(word);
+// Short answers that only mean this when closeness is what is being talked about.
+const READY = word("(?:ahora|esta vez|esta noche|hoy) si(?: quiero| puedo| estoy list[oa])?|ya (?:estoy list[oa]|me siento list[oa]|quiero|no quiero esperar(?: mas)?)|ya no quiero parar|estoy list[oa]|me siento list[oa]|cambie de (?:opinion|idea)|lo (?:he pensado|pense) (?:mejor|bien)|quiero (?:seguir|continuar|mas|que sigas|que sigamos)|sigamos|sigue|no te detengas|te deseo|quiero estar contigo|i'?m ready(?: now)?|now i(?:'m| am) ready|i feel ready|tonight[, ]+yes|yes[, ]+tonight|this time[, ]+yes|i(?:'ve| have)? changed my mind|i want (?:you|this|more|to (?:keep going|go on|continue))|let'?s (?:keep going|go on|continue)|keep going|don'?t stop|i want to be with you");
+const CLOSE = word(NEAR + "|te deseo|deseo tenerte|i want you|desire|closer|mas cerca");
+export function asksToResume(text, { heard = '' } = {}) {
+  if (refusesCloseness(text, { going: true })) return false;
+  // Two different answers in one line is not a yes.
+  const whole = fold(text).replace(/’/gu, "'");
+  if (LIMIT.test(whole) || /(?<!\p{L})(?:pero (?:no|todavia no)|but (?:not|no))(?!\p{L})/u.test(whole)) return false;
+  const near = CLOSE.test(whole) || CLOSE.test(fold(heard));
+  return whole.split(/(?<=[.!?;\n])|[*"“”«»]/u).some(s => {
+    const said = bare(s).replace(/[¿¡]/gu, ' ');
+    if (!said.trim() || PAST.test(said.replace(/lo de anoche/gu, ' ')) && !/(?<!\p{L})(?:lo de anoche|(?:lo |donde )?(?:lo )?(?:dejamos|paramos|quedamos)|left off|stopped)(?!\p{L})/u.test(said) || LATER.test(said) || NOT_NOW.test(said)) return false;
+    if (/(?<!\p{L})(?:retomemos)(?!\p{L}).*\?/u.test(s)) return false;
+    if (READY.test(fold(s)) && near && !/\?/u.test(s)) return true;
+    return !NEG.test(said) && INVITES.some(re => re.test(said));
+  });
 }
+// The player asked, and the answer may take a reply or two: until then their next step is still part of the asking.
+export function noteInvite(n, turn) { if (n.said?.refusal?.paused) n.said = { ...n.said, refusal: { ...n.said.refusal, asked: turn } }; }
+export const stillAsking = (n, turn) => n.said?.refusal?.paused === true && Number.isInteger(n.said.refusal.asked) && turn - n.said.refusal.asked <= 2;
+export const RESUME_RULE = 'The player had asked to wait and now says they want this. This person answers as themselves: glad, moved, playful, unsure, wanting to talk first, or not tonight; one short question to be sure is fine, a test or a reproach about the wait is not. If they have already said not now, it stands. If they accept, begin again from this moment and slowly, not where it stopped, and with something that shows they remember being asked to wait.';

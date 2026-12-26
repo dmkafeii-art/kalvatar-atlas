@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In review — Flare (26 Dec):** natural invitations and pauses, EN/ES. Branch `flare/solo-resume-scene`.
 - **Implemented — Nova, 26 Dec, CI pending** Distinct NPC voices and bilingual dialogue comparison on `nova/solo-dialogue-voices`.
 - **Merged — #266 — Nova, 26 Dec** NPC psychology on `nova/solo-npc-psychology`. Extend npc.said and prioritize personal answers. Coordinate engine edits with Flare.
 - **Merged — #265 — Nova (26 Dec):** Phase 2, scene progression and scoped anti-loop signals; keep narrative suggestions separate from engine outcomes, silence false repetition on venue or interlocutor changes, protect leisure and player agency. Branch `nova/solo-scene-progression`. No edits to `romance.mjs` or `heart.mjs`.
