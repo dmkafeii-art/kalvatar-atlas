@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, dialogue rhythm (`nova/solo-prose-rhythm`)
+
+- Based on Flare #268. No edits to scene state, romance, memory or consent. For free dialogue, prose.mjs checks up to four recent replies in the same scene for recurring narration and consecutive closing questions. Personal lines favor a direct answer with room for the player. Possible stops and pace changes suppress the hint.
+- The optional rhythm field follows voice in the narration turn budget. Only fixed hints travel, with no additional calls or system text. May add a few input tokens when space allows.
+- Run solo/tests/server-prose-rhythm-check.mjs. Lab fixture prose-rhythm uses a spare key and a promise in English and Spanish. Synthetic coverage only, no paid narration or live saves.
+
 ## 26 Dec — Flare: natural ways back to a paused scene (`flare/solo-resume-scene`)
 
 - Follow-up to #266. Its matcher knew "Quiero retomar la intimidad" and missed "¿Seguimos donde lo dejamos?", "ven a la cama conmigo", "I'm ready now" and most natural lines. Blunt lines were lost too, because the matcher read them after they had been reworded.

@@ -1,3 +1,4 @@
+import {proseDirection} from './prose.mjs';
 // Prompts for a model narrator, built from the bounded turn context only (never raw Atlas files).
 // Three segments, most stable first, so providers that cache prompt prefixes can reuse the first one
 // across every turn and the second across turns in the same place:
@@ -310,12 +311,16 @@ export function buildPrompt(kind, ctx) {
   const offered = fit(ctx.affordances, Math.max(0, Math.min(b.turn - headText.length - 40,economicalRoom)), a => JSON.stringify(a));
   const past = JSON.stringify(packPast(kind, ctx, limits.past - 20));
   let turn = `{"state":${headText.slice(0, -1)},${past.slice(1)},"offered":[${offered.join(',')}]}`;
-  if(voice){
-    const extra=JSON.stringify({voice}).length;
-    if(headText.length+extra<=b.turn && turn.length+extra<=limits.turn &&
+  const rhythm=kind==='narrate'?proseDirection(ctx):null;
+  let remaining=b.turn-headText.length;
+  for(const [key,value] of [['voice',voice],['rhythm',rhythm]]){
+    if(!value)continue;
+    const extra=JSON.stringify({[key]:value}).length;
+    if(extra<=remaining && turn.length+extra<=limits.turn &&
        estimateTokens(system+scene+turn)+Math.ceil(extra/CHARS_PER_TOKEN)<7200){
       const packed=JSON.parse(turn);
-      packed.state.resolution.dialogue_director.voice=voice;
+      packed.state.resolution.dialogue_director[key]=value;
+      remaining-=extra;
       turn=JSON.stringify(packed);
     }
   }

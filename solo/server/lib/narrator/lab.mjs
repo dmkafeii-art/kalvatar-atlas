@@ -13,6 +13,10 @@ const voicePair=[
  ['voice-playful',pair('Voice · playful','Voz · juguetona'),'playful']
 ];
 const fixtures=[
+ {id:'prose-rhythm',title:pair('Dialogue · a promise','Diálogo · una promesa'),
+  focus:pair('Answer the question about the promise. Let the spare key carry the subtext. Avoid another smile or routine closing question.','Contestar la pregunta sobre la promesa. Dejar que la llave de repuesto sugiera lo que cuesta decir. Evitar otra sonrisa o pregunta de cierre automática.'),
+  scene:pair('Two adult partners are packing before dawn. One has promised to return the spare key before sailing and wants to keep that promise. The key lies between the cups.','Dos adultos que son pareja hacen las maletas antes del alba. Quien parte prometió devolver la llave de repuesto antes de zarpar y quiere cumplirlo. La llave está entre las tazas.'),
+  action:pair('“Do you remember what you promised me?”','«¿Recuerdas lo que me prometiste?»'),expected:'no_privacy'},
  ...voicePair.map(([id,title])=>({id,title,
    focus:pair('Compare the two voices without their labels. Both must answer the same question and preserve the choice.','Compara las voces sin sus etiquetas. Ambas deben responder la misma pregunta y respetar la decisión del jugador.'),
    scene:pair('An adult companion and the player stand on the pier in the rain. The ferry has left. There is shelter in the nearby inn. The companion prefers to wait inside.','Un acompañante adulto y el jugador están en el muelle bajo la lluvia. El ferry ya salió. Pueden refugiarse en la posada cercana. El acompañante prefiere esperar dentro.'),
@@ -39,7 +43,7 @@ export function labContext(id,language,style){
  const rom=id==='tone-off'?'off':'private';
  const preferences=normalizeNarrative({rating:'mature',romance:rom,violence:'intense',narrator:style,adultPlayer:true,adultCharacter:true,topics:{npcRomance:id==='romance',horror:true,tragedy:true,complexity:true,language:true}});
  const text=f.action[language];
- const relation=id==='relationship-trust'||id==='relationship-reply'||id==='relationship-boundary';
+ const relation=id==='prose-rhythm'||id==='relationship-trust'||id==='relationship-reply'||id==='relationship-boundary';
  const partner=id==='privacy'||relation?'established adult partner':id==='refusal'?'adult friend, no romantic interest':'adult companion';
  const npc={id:'lab:companion',name:language==='es'?'Acompañante':'Companion',role:partner,identity:{portrayal:f.scene[language],romanceAllowed:relation||['romance','privacy'].includes(id)},relationship:{trust:2,respect:2,affection:id==='privacy'||relation?4:0},memory:[]};
  const authored=id==='combat'?(language==='es'?'El compañero sigue consciente con una herida grave; comienza la retirada.':'The companion remains conscious with a serious wound; the retreat begins.'):'';
@@ -53,6 +57,11 @@ export function labContext(id,language,style){
  }
  if(relation){ctx.resolution.dialogue_director=dialogueDirection(ctx,{relationship:id==='relationship-reply',leaving:id==='relationship-boundary'});}
  if(id==='relationship-trust')ctx.resolution.dialogue_director.motive=personalDirection({nature:'reserved',mood:'warm',said:{confidence:{first:1,last:2,days:2}},day:3,kinds:['question']});
+ if(id==='prose-rhythm'){
+   ctx.replies=language==='es'
+     ? ['Sonríe mientras dobla la camisa. «¿Dónde está el otro guante?»','Por un instante sonríe. «¿Te sirvo más café?»']
+     : ['A smile as the shirt is folded. “Where is the other glove?”','For a moment there is a smile. “More coffee?”'];
+ }
  if(id==='scene-progress'){
    ctx.repeatedRequest={attempt:3};ctx.pacing='possible_stall';
    ctx.affordances=[{id:'lab:market-route',kind:'move',label:language==='es'?'Ir al mercado':'Go to the market'}];
