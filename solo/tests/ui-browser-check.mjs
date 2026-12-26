@@ -302,6 +302,12 @@ try{
  await click('#directorPanel summary');await click('#directorComplicate');
  check(await ev("document.querySelector('#directorText').value.includes('natural complication') && document.querySelector('#freeText').value===''"),'director preset fills separate composer without player dialogue');
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'director fits mobile viewport');
+ // A rejected model payload is known not to have committed. Preserve the draft.
+ await ev("(()=>{const real=window.fetch.bind(window);window.fetch=(url,init)=>{if(typeof url==='string'&&url.endsWith('/turns')&&init?.method==='POST'){window.fetch=real;return Promise.resolve(new Response(JSON.stringify({error:'narrator_invalid',notCommitted:true}),{status:502}))}return real(url,init)};return true})()");
+ await click('#directorSend');await until(()=>ev("!document.querySelector('#pending').hidden && !document.querySelector('#editPendingTurn').hidden"),'invalid narration recovery');
+ check(await ev("document.querySelector('#error').textContent.includes('Your turn did not advance') && !document.querySelector('#error').textContent.includes('narrator_invalid')"),'invalid narration is explained');
+ await click('#editPendingTurn');await waitIdle();
+ check(await ev("document.querySelector('#directorText').value.includes('natural complication')"),'invalid reply retains draft');
  // Inject only synthetic provider failures; the third request goes to the mock
  // server. No paid calls, and the same retry id survives a save reload.
  await ev("(()=>{const real=window.fetch.bind(window);window.testRecoveryRequests=[];window.fetch=(url,init)=>{if(typeof url==='string'&&url.endsWith('/turns')&&init?.method==='POST'){window.testRecoveryRequests.push(JSON.parse(init.body));const n=window.testRecoveryRequests.length;if(n<=2)return Promise.resolve(new Response(JSON.stringify(n===1?{error:'narrator_provider_credit',notCommitted:true}:{error:'narrator_rate_limited',notCommitted:true,retryAfter:4}),{status:503}));window.fetch=real;}return real(url,init);};return true})()");
