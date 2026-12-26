@@ -11,7 +11,7 @@ export function signalOf(note) {
 export function signalRule(kind, replies = []) {
   const spent = replies.slice(-3).map(r => '“' + r.slice(0, 110) + '…”').join(' ');
   return 'Private signal from the player: ' + (kind === 'out'
-    ? 'take them out of this scene. Close it in one sentence, kindly, without a last word that holds them back. Then they are already elsewhere nearby or a little later, among other people or facing something concrete and different. Whoever travels with them comes too.'
+    ? 'take them out of this scene. Close it in one sentence, kindly, without a last word that holds them back. Continue at the resolved place and time. End the conversation. No invented walk, destination, regrouping or extra farewell. Respect who stayed behind. Use a concrete next beat at this location.'
     : 'the scene is repeating itself. Break the pattern now: somebody does what they had only been promising, or decides, or is interrupted, and the reply ends somewhere this scene has not been.')
     + ' Never mention the signal, apologize or explain. Do not act or speak for the player.' + (spent ? ' Already told, so no gesture, phrase, question or plan from here returns: ' + spent : '');
 }

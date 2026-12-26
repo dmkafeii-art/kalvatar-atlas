@@ -9,6 +9,11 @@
 - Bank panel: the investment account now says that it is registered in person at the banking quarter, and that it moves no money until Kafeii approves the Atlas terms. There are no such terms in the Atlas yet.
 - `server-wages-check.mjs`. Not tried with the live GM.
 
+## 26 Dec — Nova, farewell and next conversation (`nova/solo-goodbye-focus`)
+
+- A direct group farewell followed by looking for a known person is resolved together, including “when they leave” in Spanish and English. The group steps away temporarily. Only a physically present target can take focus. A remote contact gets a location hint if available. No fabricated speech.
+- The out signal can recover the immediately preceding matching player action in the same place. Otherwise release stale focus and ground narration at the resolved location. Keep combat, guard, room and shop exits. No changes to saved schema, intimacy, or player data. Synthetic coverage in server-presence-check.
+
 ## 26 Dec — Flare: sleep, ordinary words and long games (`flare/solo-long-play`)
 
 - Kafeii asked for a hunt for faults. About 1,700 random turns with a simulated GM found no crash, broken save, hidden charge or clock going back. The faults were in the words. A short version stays as `server-long-play-check.mjs`, with the same acts in English and Spanish.

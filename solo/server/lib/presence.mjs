@@ -19,6 +19,26 @@ const STAY = '(?:se (?:queda|quedo|ha quedado|quedara)' + STILL_HERE + '|(?:no (
 const ORDER = /(?:^|, ?)(?:quedate|espera(?:me)? (?:aqui|en casa|en el cuarto)|ve(?:te)? a (?:tu |la )?casa|vuelve a casa|descansa(?: tu)?$|hasta (?:luego|manana|pronto|la vista)|nos vemos (?:luego|manana|despues)|stay (?:here|home|behind)|wait (?:here|at home)|go home|see you (?:later|tomorrow|soon))(?! conmigo| with me)/u;
 const ALONE = /(?<!\p{L})(?<!no )(?:(?:voy|vuelvo|salgo|sigo|camino|bajo|subo|parto|viajo|me voy|continuo|regreso)(?: \p{L}+){0,4} (?:sol[oa]|a solas|por mi cuenta)|(?:estoy|vengo|ando) sol[oa]|i (?:go|leave|walk|head|set|am|travel|continue)(?: \p{L}+){0,4} (?:alone|on my own|by myself)|i'?m (?:alone|by myself))(?!\p{L})/u;
 
+// A completed farewell followed by a new addressee is one action. "When they
+// leave" orders the two beats here; it is not permission to act on any "when".
+export function farewellSearch(text) {
+  const t=fold(text).replace(/[*.,;!\s]+/gu,' ').trim();
+  const goodbye=t.match(/^(?:(?:yo )?me despido de (ellas|ellos|las dos|las tres|los dos|los tres|todos|todas|las chicas|los chicos)|(?:i )?say goodbye to (them|both of them|all three|the girls|the guys)) (.+)$/u);
+  if(!goodbye)return null;
+  const group=goodbye[1]||goodbye[2];
+  const then=goodbye[3].replace(/^(?:y |and )?(?:(?:luego|despues|entonces|then) )?(?:(?:cuando|una vez que|en cuanto) (?:se van|se marchan|se hayan ido|se alejan)(?: a los banos)? |(?:when|once|after) they (?:leave|are gone|walk away) )?/u,'');
+  const seek=then.replace(/ (?:a solas|en privado|alone|in private)$/u,'').match(/^(?:(?:yo )?(?:busco a|voy a buscar a|me acerco a|hablo con|voy a hablar con|voy a ver a)|(?:i )?(?:look for|go (?:to )?find|find|approach|talk to|go (?:to )?talk to|speak to)) ([\p{L}'’-]+(?: [\p{L}'’-]+)?)$/u);
+  if(!seek||/\b(?:para|con|sin|and|y|si|if|or|o|el|la|un|una|the|my|mi|su)\b/u.test(seek[1]))return null;
+  return {name:seek[1],count:/dos|both/u.test(group)?2:/tres|three/u.test(group)?3:null};
+}
+
+// Resolve only the active group. Bystanders and the person being sought do not leave.
+export function farewellGroup(state,people,target,count) {
+  const others=people.filter(n=>n.met&&!n.unnamed&&!n.shopKind&&n.id!==target);
+  const group=others.filter(n=>n.status==='companion'||n.id===state.history.focus);
+  return group.length>=2&&(!count||count===group.length)?group:[];
+}
+
 // People the player leaves behind, or says are not here. `focus` is who they were talking to.
 export function leavesBehind(text, people, focus) {
   const out = new Map(), quoted = [...String(text || '').matchAll(QUOTES)].flatMap(m => clauses(m[0]));
