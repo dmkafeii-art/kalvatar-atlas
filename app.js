@@ -464,7 +464,7 @@ function isAliasInContext(match,id,text){
 // Inside an article section, a name is linked the first time it appears; later mentions stay plain text.
 let linkScope=null;
 // Names that are also everyday words link only when the text capitalizes them ("the Sword", not "a sword").
-const everydayNames=new Set(['iron','below','light','lights','keeping','writ','sword','sigil','veil','knot','marked','hunted','grandfather','smokes','bosun','glint','velvet','mending','sill','bastion','lull','squint','unbound','chaos','council','armada','hunters','admiral','breakwater','long table','roll','dome','doors','rising','closing','nine','sixth','anvil','first word',
+const everydayNames=new Set(['merit','iron','below','light','lights','keeping','writ','sword','sigil','veil','knot','marked','hunted','grandfather','smokes','bosun','glint','velvet','mending','sill','bastion','lull','squint','unbound','chaos','council','armada','hunters','admiral','breakwater','long table','roll','dome','doors','rising','closing','nine','sixth','anvil','first word',
  'abajo','comun','registrar','bastion','carino','cambiado','consejo','abuelo','destello','contramaestre','caos','terciopelo','arbitro','sello','luces','puertas','hierro','lista','espada','cupula','alfeizar','mesa larga','nueve','guarda','almirante','asamblea','circulo','asentamiento','yunque','rompeolas','perseguido','toma','remiendo','velo','nudo','cierre','marana','ahumaderos','agua quieta','cazadores','primera palabra'].map(fold));
 const isEverydayWord=name=>{const core=name.replace(/^(?:the|el|la|los|las)[ \t]+/iu,'');return /^\p{Ll}/u.test(core)&&everydayNames.has(fold(core))};
 function linkify(text,current){
@@ -1347,7 +1347,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=186'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=187'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  let tableTwelve=null;
  if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{

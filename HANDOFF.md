@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-26, Flare: Merita Threadgold
+
+- From Kafeii: Didi's sister is Merita, called Merit by everybody (she was published as Marit), and the family name is Threadgold, Hilodoro in Spanish. Changed in every entry, rumor and wall. The entry id stays `marit`, so old links keep working.
+- Titled in full; `Merit` is an alias, so both link and both are found by search. `merit` joins the everyday words that only link with a capital.
+- Versions: `entries.json` v187, `pack2` 191 / v199, `app.js` v331, expedition data v46 / js v48, economy v15.
+
 ## 2026-12-26, Flare: Didi and Marit, second draft
 
 - Kafeii asked for better entries. Both had habits but few scenes. `didi` gains The purser's lunch, The chain of the Crooked Bridge, If you hire Didi and Adventure hooks; its family section no longer retells Marit's story. `marit` gains Thirty-one Bits, Eel and leeks (the two of them at night), The room over the sail-loft and Adventure hooks. New lines behind both walls. What was there before stays, apart from small edits.
