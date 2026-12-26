@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec 2026: Flare, the Working Account in the solo RPG (`flare/solo-working-account`)
+
+- Kafeii asked to invest and found nothing to press. The rules were already in the Atlas (`working-account`, approved 21 December, on `main`; the solo branch's copy of the Atlas does not have that entry yet). They are now in the game, in `solo/server/lib/working-account.mjs`: ten books, 250 Anchors to open and 50 in each book, 2d6 per book at the two Share-outs (last Coinsday of Idel and of Okram, noon), the Hall's tenth, the eleven agents with their gifts, the letters, taking money out free at a Share-out or in ten days for one in ten, and the "under 250" rule.
+- Opened and managed in person in Goldwind's banking quarter, in Character > Bank. Dice are the server's own; the narrator never sets a result, it only hears about it (`reckonersInvestment`).
+- Losses reduce the book; gains go to the savings, less the tenth and the fee. A corrected clock never repeats a Share-out.
+- Two readings of the entry to confirm if they ever matter: a fee that nothing can cover comes out of savings, then the books; money leaving at a Share-out still works that day.
+- Left for later: the black line, the Krysta checkbook and the black signet.
+- Check: `node solo/tests/server-working-account-check.mjs` (EN/ES, includes the entry's own worked example). Simulated GM only.
+
 ## 26 Dec — Flare: paid for work done in the story (`flare/solo-wages`)
 
 - Owner screenshot (another player's save): the GM admitted that four Bits had been earned and that it could not pay them. Only fixed harbor jobs and quests could pay the player. When an NPC paid in the prose, the engine removed the sentence as a payment that had not happened, so the NPC kept stalling.

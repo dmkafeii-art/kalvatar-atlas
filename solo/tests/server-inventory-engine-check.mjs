@@ -197,23 +197,10 @@ for(const language of ['en','es']){
  assert.equal(withdrawn.state.purse.bits,13004);assert.equal(withdrawn.state.reckonersAccount.balanceBits,59000);assert.equal(coinTotal(withdrawn.state.purse.coins),13004);
  const corrupt=structuredClone(changed.state);corrupt.purse.coins.bits+=1;assert.throws(()=>validateState(corrupt,W),/purse coin denominations/);
  assert.equal(E.playerView(changed.state).banking.balanceBits,60000);
- const registered=await settle(changed.state,'bank:investment:register');
- assert.equal(registered.state.reckonersInvestmentAccount.institution,'reckoners-hall');
- assert.equal(registered.state.reckonersInvestmentAccount.registeredTurn,registered.state.history.turns);
- assert.deepEqual(registered.state.reckonersAccount,changed.state.reckonersAccount);
- assert.deepEqual(registered.state.purse,changed.state.purse);
- assert.deepEqual(registered.state.party,changed.state.party);
- assert.equal(registered.response.delta.minutes,0);assert.equal(registered.record.calls.length,0);
- assert.deepEqual(E.playerView(registered.state).banking.investment,{registered:true,investedBits:0,subscriptionsAvailable:false});
- validateState(registered.state,W);
- await assert.rejects(settle(registered.state,'bank:investment:register'),/Reckoners transaction refused/);
- for(const action of ['bank:investment:buy:60000','bank:investment:redeem:1','bank:investment:profit:10'])await assert.rejects(settle(registered.state,action),/Reckoners transaction refused/);
- const badInvestment=structuredClone(registered.state);badInvestment.reckonersInvestmentAccount.balanceBits=60000;
- assert.throws(()=>validateState(badInvestment,W),/investment registration/);
- const remoteInvestment=structuredClone(changed.state);remoteInvestment.location.siteId='market';
- await assert.rejects(settle(remoteInvestment,'bank:investment:register'),/Reckoners transaction refused/);
- const subsequent=await settle(registered.state,'bank:withdraw:1000');
- assert.deepEqual(subsequent.state.reckonersInvestmentAccount,registered.state.reckonersInvestmentAccount);
+ // The rest of the Working Account has its own check: server-working-account-check.mjs.
+ for(const action of ['bank:investment:register','bank:investment:buy:60000','bank:investment:redeem:1','bank:investment:profit:10'])await assert.rejects(settle(changed.state,action),/Reckoners transaction refused/);
+ const old=structuredClone(changed.state);old.reckonersInvestmentAccount={institution:'reckoners-hall',registeredTurn:1};validateState(old,W);assert.equal(E.playerView(old).banking.investment.registered,false);
+ old.reckonersInvestmentAccount.balanceBits=60000;assert.throws(()=>validateState(old,W),/investment registration/);
 }
 for(let n=0;n<10000;n+=43){const c=coinsForBits(n);for(const d of [-n,-Math.floor(n/3),0,101,1000])assert.equal(coinTotal(changeCoins(c,d)),n+d);}
 console.log('Reckoners banking: bilingual zero-model transfers, exact cash exchange, saved account, remote guard, insufficient funds and subsequent purse reconciliation passed.');
