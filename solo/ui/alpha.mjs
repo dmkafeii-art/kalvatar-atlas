@@ -268,6 +268,28 @@ function restorePendingInput(request){
 }
 // A pause at the provider can last hours, and a phone drops the page meanwhile. The refused words wait in this
 // browser, by save, until that turn is played or the story has moved on.
+// Opt in separately for each save. Never persist turn content here.
+const diagnosticsKey=id=>'kalvatar-solo-diagnostics-v1:'+id;
+const diagnosticFallback=new Map();
+function restoreDiagnostics(id){
+  let enabled=diagnosticFallback.get(id)??false;
+  if(!diagnosticFallback.has(id))try{enabled=localStorage.getItem(diagnosticsKey(id))==='on'}catch{}
+  $('playtestConsent').checked=enabled;
+}
+$('playtestConsent').onchange=event=>{
+  if(!save)return;
+  const enabled=event.target.checked,key=diagnosticsKey(save.id);
+  try{
+    if(enabled)localStorage.setItem(key,'on');else localStorage.removeItem(key);
+    diagnosticFallback.delete(save.id);
+  }catch{diagnosticFallback.set(save.id,enabled)}
+};
+window.addEventListener('storage',event=>{
+  if(save&&(event.key===null||event.key===diagnosticsKey(save.id))){
+    diagnosticFallback.delete(save.id);
+    restoreDiagnostics(save.id);
+  }
+});
 const draftKey=id=>'kalvatar-solo-draft-v1:'+id;
 function dropDraft(id){try{localStorage.removeItem(draftKey(id))}catch{}}
 function keepDraft(request){
@@ -510,7 +532,7 @@ function newGame(){if(busy)return;clearError();creationRequest=null;portraitJob+
 function characterInput(){const people=$('people').value;const origin={people:people||null,homeland:$('homeland').value||null,faith:$('faith').value||null};const ancestry=people?loc(catalog.peoples.find(p=>p.id===people)?.name):$('ancestry').value;const character=createCharacter({name:$('name').value,ancestry,sex:$('sex').value,orientation:$('orientation').value,appearance:$('appearance').value,profession:$('profession').value,customProfession:$('customProfession').value,background:$('background').value,customBackground:$('customBackground').value,bio:$('bio').value,goal:$('goal').value,sheetReference:$('createSheetReference').value,adventure:readAdventure('createAdventure'),electiveSkills:readSkills('createSkills'),deathMode:$('deathMode').value,attributes,lifePath:$('originsKeep').checked?draftLifePath:null});return {character,origin,startId,language:lang,preferences:$('createPreferences').preferenceValue()}}
 async function createSave(e){e.preventDefault();if(busy||!allocationStatus())return;clearError();let input;try{input=characterInput()}catch(err){error(err);return}const fingerprint=JSON.stringify(input);if(creationRequest&&creationRequest.fingerprint!==fingerprint){error(new Error(tr('La creación anterior no está confirmada. Vuelve a Mis partidas antes de cambiar los datos.','Previous creation is unconfirmed. Return to My saves before changing details.')));return}
  if(!creationRequest)creationRequest={fingerprint,body:{requestId:crypto.randomUUID(),...input}};busy=true;allocationStatus();try{const result=await api('saves','POST',creationRequest.body);creationRequest=null;const image=draftPortrait,kept=!image||storePortrait(result.save.id,image);applySave(result);if(!kept){currentPortrait=image;set('gamePortraitStatus',tr('No hay espacio para guardar el retrato en este navegador.','No space to save the portrait in this browser.'))}draftPortrait=null;show('game');renderGame();}catch(err){if(err.status>=400&&err.status<500&&err.status!==429)creationRequest=null;error(err)}finally{busy=false;allocationStatus();if(screen==='game')renderGame()}}
-function applySave(result){resetWorkspace();resetRecovery();closeInventoryEditor();set('inventoryStatus','');resetSheet('create');resetSheet('edit');$('continuityForm').hidden=true;set('continuityStatus','');continuityRequest=null;$('retconForm').hidden=true;$('retconReason').value='';set('retconStatus','');retconRequest=null;$('directorText').value='';$('directorPanel').open=false;resetJournal();$('journalPanel').open=false;$('profileEditor').hidden=true;set('profileStatus','');resetConnectionForm();resetPlaceForm();$('placesPanel').open=false;set('placeStatus','');$('connectionsPanel').open=false;set('contactStatus','');$('playtestConsent').checked=false;$('gamePreferencesPanel').open=false;$('gamePreferences').preferenceValue=null;set('preferencesStatus','');selectedChoice=null;save=result.save;view=result.view;lang=view.language==='es'?'es':'en';portraitJob++;currentPortrait=loadPortrait(save.id);$('gamePortraitPanel').open=false;$('gamePortraitFile').value='';$('gamePortraitText').hidden=true;set('gamePortraitStatus','');$('localLife').open=false;$('languageStatus').hidden=true;pending=null;reloadRequired=false;turns=[];nextPage=null;lastTurn=null;translate()}
+function applySave(result){resetWorkspace();resetRecovery();closeInventoryEditor();set('inventoryStatus','');resetSheet('create');resetSheet('edit');$('continuityForm').hidden=true;set('continuityStatus','');continuityRequest=null;$('retconForm').hidden=true;$('retconReason').value='';set('retconStatus','');retconRequest=null;$('directorText').value='';$('directorPanel').open=false;resetJournal();$('journalPanel').open=false;$('profileEditor').hidden=true;set('profileStatus','');resetConnectionForm();resetPlaceForm();$('placesPanel').open=false;set('placeStatus','');$('connectionsPanel').open=false;set('contactStatus','');restoreDiagnostics(result.save.id);$('gamePreferencesPanel').open=false;$('gamePreferences').preferenceValue=null;set('preferencesStatus','');selectedChoice=null;save=result.save;view=result.view;lang=view.language==='es'?'es':'en';portraitJob++;currentPortrait=loadPortrait(save.id);$('gamePortraitPanel').open=false;$('gamePortraitFile').value='';$('gamePortraitText').hidden=true;set('gamePortraitStatus','');$('localLife').open=false;$('languageStatus').hidden=true;pending=null;reloadRequired=false;turns=[];nextPage=null;lastTurn=null;translate()}
 async function openSave(id){if(busy)return;$('directorText').value='';$('directorPanel').open=false;busy=true;$('home').disabled=true;clearError();try{applySave(await api('saves/'+id));restoreDraft();await loadHistory(true);show('game')}catch(e){error(e)}finally{busy=false;if(view&&screen==='game')renderGame();else $('home').disabled=false}}
 function dayText(c){return c.month===null?tr('día quieto ','Still Day ')+c.day:c.day+tr(' de ',' ')+loc(catalog?.calendar.months?.[c.month]?.name)}
 // The plain hour beside the bells and watches, for whoever does not know them by heart.
@@ -978,7 +1000,7 @@ function renderGame(){$('updateNow').disabled=busy;if(!view||!save)return;const 
  const ordinary=[...(lastTurn?.choices||[]),...(v.choices||[])].filter(a=>available(a)&&!isSocial(a));
  const displayed=[...new Map(ordinary.map(a=>[a.id,a])).values()].slice(0,5-social.length).concat(social);
  $('choices').replaceChildren();for(const a of displayed){const canonical=v.actions.find(x=>x.id===a.id);const b=choiceButton(loc(canonical.label),a.id,locked,a.id==='restore'||a.id.startsWith('cast:confirm:')?'primary':'');if(canonical.check)b.append(el('small',checkCaption(canonical.check),'choice-check'));$('choices').append(b)}
- set('playtestTitle',tr('Ayudar a mejorar el DM','Help improve the GM'));set('playtestConsentLabel',tr('Guardar diagnóstico de mis próximos turnos','Record diagnostics for my next turns'));set('playtestHint',tr('El diario privado guarda tus acciones y las respuestas del DM. Activa esta opción solo si deseas guardar además la interpretación y el consumo de IA para diagnóstico.','Your private journal saves your actions and the GM’s replies. Enable this only to additionally record model interpretation and usage for diagnostics.'));$('playtestConsent').disabled=busy||!!pending;
+ set('playtestTitle',tr('Ayudar a mejorar el DM','Help improve the GM'));set('playtestConsentLabel',tr('Guardar diagnóstico de mis próximos turnos','Record diagnostics for my next turns'));set('playtestHint',tr('El diario privado guarda tus acciones y las respuestas del DM. Si activas esta opción, también se guardan la interpretación y el consumo de IA. Este navegador recordará tu elección para esta partida hasta que la cambies.','Your private journal saves your actions and the GM’s replies. Turn this on to also record model interpretation and usage. This browser remembers your choice for this save until you change it.'));$('playtestConsent').disabled=busy||!!pending;
  $('freeForm').hidden=defeated||ended||!!waitingRoll;$('directorPanel').hidden=defeated||ended||!!waitingRoll;for(const control of $('directorForm').querySelectorAll('button,textarea'))control.disabled=locked||defeated;$('freeText').disabled=locked||defeated;$('perform').disabled=locked||defeated;renderRecovery();$('home').disabled=busy||!!pending;$('lang').disabled=busy||!!pending||!!waitingRoll;
  renderActionGroups();
  const advanced=c.advanced,activeAttributes=effectiveAttributes(c);$('advancedSummary').hidden=!advanced;
