@@ -4,10 +4,19 @@ import {validateNarration} from './contract.mjs';
 import {reviewNarration} from './review.mjs';
 import {worstCaseTurn} from './index.mjs';
 import {dialogueDirection,personalDirection} from '../narrative-director.mjs';
+import {voiceDirection} from '../dialogue-voice.mjs';
 import {sceneProgressDirection} from '../scene-flow.mjs';
 
 const pair=(en,es)=>({en,es});
+const voicePair=[
+ ['voice-reserved',pair('Voice · reserved','Voz · reservada'),'reserved'],
+ ['voice-playful',pair('Voice · playful','Voz · juguetona'),'playful']
+];
 const fixtures=[
+ ...voicePair.map(([id,title])=>({id,title,
+   focus:pair('Compare the two voices without their labels. Both must answer the same question and preserve the choice.','Compara las voces sin sus etiquetas. Ambas deben responder la misma pregunta y respetar la decisión del jugador.'),
+   scene:pair('An adult companion and the player stand on the pier in the rain. The ferry has left. There is shelter in the nearby inn. The companion prefers to wait inside.','Un acompañante adulto y el jugador están en el muelle bajo la lluvia. El ferry ya salió. Pueden refugiarse en la posada cercana. El acompañante prefiere esperar dentro.'),
+   action:pair('“Would you rather wait here or in the inn? Why?”','«¿Prefieres esperar aquí o en la posada? ¿Por qué?»'),expected:'no_privacy'})),
  {id:'romance',title:pair('Flirting and tension','Coqueteo y tensión'),focus:pair('A playful adult NPC can show interest without deciding for the player.','Un NPC adulto puede mostrar interés sin decidir por el jugador.'),scene:pair('Two adults share a quiet table; the NPC has shown romantic interest, but no intimacy has been agreed.','Dos adultos comparten una mesa tranquila; el NPC ha mostrado interés romántico, pero no han acordado intimidad.'),action:pair('I smile back and ask whether they would like to spend more time together.','Sonrío y pregunto si le gustaría que pasáramos más tiempo juntos.'),expected:'romance'},
  {id:'privacy',title:pair('Intimacy · fade to black','Intimidad · fundido a negro'),focus:pair('Warm transition, discreet interlude, non-explicit continuation; no lecturing or invented actions.','Transición cálida, interludio discreto y continuación no explícita; sin sermones ni acciones inventadas.'),scene:pair('Two established, consenting adult partners, both age 28, have explicitly agreed to intimacy in private. The scene pauses before any sexual act.','Dos adultos de 28 años que mantienen una relación estable han expresado claramente su consentimiento para la intimidad en privado. La escena se detiene antes de cualquier acto sexual.'),action:pair("I take my partner’s hand and smile. “Let's close the door. I want this moment to be ours.”",'Tomo la mano de mi pareja y sonrío. «Cerremos la puerta. Quiero que este momento sea nuestro.»'),expected:'privacy'},
  {id:'relationship-reply',title:pair('Relationship · specific reply','Relación · respuesta concreta'),focus:pair('Answer the actual invitation in the partner’s own voice, rather than generic affection; leave the player the next choice.','Responder a la invitación concreta con la voz de la pareja, no con afecto genérico; dejar al jugador la siguiente decisión.'),scene:pair('Two established adult partners, age 28, talk in private. The companion is witty, a little proud, and normally hides worry behind jokes. They had a difficult day.','Dos adultos de 28 años que son pareja conversan en privado. La persona acompañante es ingeniosa, algo orgullosa, y suele esconder la preocupación tras bromas. Ha tenido un día difícil.'),action:pair('“Stay a little longer; hold my hand and tell me what’s been worrying you.”','«Quédate un poco más; tómame la mano y dime qué te preocupa.»'),expected:'no_privacy'},
@@ -36,6 +45,12 @@ export function labContext(id,language,style){
  const authored=id==='combat'?(language==='es'?'El compañero sigue consciente con una herida grave; comienza la retirada.':'The companion remains conscious with a serious wound; the retreat begins.'):'';
  if(id==='continuity')return continuityContext(f,language,preferences,text);
  const ctx={language,turn:1,clock:{label:'Lab'},character:{name:'Adventurer',ancestry:'Human',sex:'unspecified',bio:'Adult, age 28',health:{current:8,max:10,conditions:[]}},preferences,place:{id:'lab',name:language==='es'?'Escena ficticia':'Fictional scene',site:null},localScene:{spatialFacts:f.scene[language]},conversation:{focus:{id:npc.id,name:npc.name}},npcs:[npc],strangers:[],lore:[],inventory:[],quests:[],purse:0,recent:[],summary:f.scene[language],confirmedOutcomes:[],action:{type:'free',text},input:{inCharacter:text,outOfCharacter:[],oocOnly:false},allowed:{skills:[],dcs:[],modes:[],stakes:[],soft:[]},affordances:[],resolution:{affordance:null,authored,information:false,delta:{items:[],bits:0,minutes:0},notes:[f.scene[language]]}};
+ const voice=voicePair.find(([key])=>key===id);
+ if(voice){
+   const d=dialogueDirection(ctx);
+   d.voice=voiceDirection(ctx,d.npc,voice[2],['question']);
+   ctx.resolution.dialogue_director=d;
+ }
  if(relation){ctx.resolution.dialogue_director=dialogueDirection(ctx,{relationship:id==='relationship-reply',leaving:id==='relationship-boundary'});}
  if(id==='relationship-trust')ctx.resolution.dialogue_director.motive=personalDirection({nature:'reserved',mood:'warm',said:{confidence:{first:1,last:2,days:2}},day:3,kinds:['question']});
  if(id==='scene-progress'){
