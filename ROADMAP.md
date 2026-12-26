@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 26 Dec** Remember the optional GM diagnostic checkbox by save in this browser. `nova/solo-remember-diagnostics`.
 - **In review — Flare (26 Dec):** the Working Account (investments), by the Atlas entry `working-account`. Branch `flare/solo-working-account`.
 - **In progress, Nova, 26 Dec** Pay a quoted meal separately from a settled stay. `nova/inn-meal-payment`.
 - **Merged — #277 — Flare (26 Dec):** pay for work done in the story; clearer investment account. Branch `flare/solo-wages`.
